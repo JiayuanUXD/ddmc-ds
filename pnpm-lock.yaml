@@ -10,6 +10,9 @@ importers:
 
   tools/figma:
     dependencies:
+      '@ddmc-ds/governance':
+        specifier: workspace:*
+        version: link:../governance
       zod:
         specifier: ^4.6.0
         version: 4.6.5

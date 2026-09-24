@@ -1,0 +1,81 @@
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
+import { FigmaClient, RateLimitError } from './client.js'
+import { loadCensusConfig, loadToken } from './config.js'
+import { describeSource } from './fetch-sources.js'
+import { REPO_ROOT, TOOL_ROOT } from './paths.js'
+import { loadSnapRules } from './rules.js'
+import { runCensus } from './run.js'
+
+const USAGE = `用法：
+  pnpm census pages                                   列出各来源文件的页面，以及是否纳入普查（✓）
+  pnpm census run [--offline] [--no-images] [--date YYYY-MM-DD]
+                                                      执行普查，输出到 governance/census/<日期>/
+    --offline     只用本地缓存，不访问 Figma（调整规则后重新分析时用）
+    --no-images   不下载候选组件截图`
+
+const OPTIONS = {
+  offline: { type: 'boolean', default: false },
+  'no-images': { type: 'boolean', default: false },
+  date: { type: 'string' },
+} as const
+
+export async function main(argv: string[]): Promise<number> {
+  const log = (message: string): void => console.log(message)
+  try {
+    const { positionals, values } = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS })
+    const cmd = positionals[0]
+    if (cmd !== 'pages' && cmd !== 'run') {
+      console.log(USAGE)
+      return cmd ? 1 : 0
+    }
+    const config = loadCensusConfig(join(TOOL_ROOT, 'census.config.json'))
+    const cacheDir = join(TOOL_ROOT, '.cache')
+
+    if (cmd === 'pages') {
+      const client = new FigmaClient({ token: loadToken(REPO_ROOT), cacheDir, minIntervalMs: config.minIntervalMs, log })
+      for (const source of config.sources) {
+        const info = await describeSource(client, source)
+        console.log(`\n「${info.label}」${info.fileName}（${info.fileKey}，版本 ${info.version}）`)
+        for (const p of info.pages) console.log(`  ${p.selected ? '✓' : ' '} ${p.id}  ${p.name}`)
+      }
+      console.log(`\n共发出 ${client.requestCount} 次接口请求。`)
+      return 0
+    }
+
+    const offline = values.offline === true
+    const date = values.date ?? new Date().toISOString().slice(0, 10)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      console.error('日期格式应为 YYYY-MM-DD')
+      return 1
+    }
+    const outcome = await runCensus({
+      root: REPO_ROOT,
+      cacheDir,
+      config,
+      rules: loadSnapRules(join(TOOL_ROOT, 'snap-rules.json')),
+      offline,
+      images: values['no-images'] !== true,
+      date,
+      token: offline ? null : loadToken(REPO_ROOT),
+      log,
+    })
+    const r = outcome.result
+    console.log(`\n普查完成：${outcome.outDir}`)
+    console.log(`  接口请求 ${outcome.requests} 次；取值 ${r.occurrenceCount} 次；候选覆盖率 ${(r.snap.overall * 100).toFixed(1)}%`)
+    console.log(
+      `  候选色 ${r.candidates.colors.clusters.length} 个；文字样式 ${r.candidates.typography.styles.length} 个；` +
+        `候选组件 ${r.structures.candidates.length} 组；疑似拆散的实例 ${r.structures.detached.length} 组`,
+    )
+    console.log(`  待确认项 ${outcome.pendingCount} 条（governance/pending/phase-0.json）`)
+    return 0
+  } catch (e) {
+    console.error(e instanceof RateLimitError ? `限流：${e.message}` : `出错：${(e as Error).message}`)
+    return 1
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main(process.argv.slice(2)).then((code) => process.exit(code))
+}
