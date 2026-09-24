@@ -956,6 +956,12 @@
         "$description": "阶段方案 §2 固定值（标准状态栏高度）；ddds「状态栏」mockup 组件自身高度 59px（含 Dynamic Island）属于该 mockup 组件的展示细节，不进入此通用版式变量",
         "label": "版式·顶部安全区"
       },
+      "layout/screen/height": {
+        "$type": "dimension",
+        "$value": "812px",
+        "$description": "与 layout.screen.width 同机型（iPhone X/11 Pro 等）的逻辑高度 812，与 packages/ui/test/browser/components.test.tsx 已经统一使用的 375×812 截图视口一致；供 DeviceProvider 的「手机框」容器固定尺寸使用，使 Sheet 的 height=\"max85\"（sheet.max-height 占容器高度的百分比）在预览/测试中有确定的换算结果",
+        "label": "版式·屏高"
+      },
       "layout/screen/width": {
         "$type": "dimension",
         "$value": "375px",
@@ -1895,6 +1901,18 @@
         "$value": "125px",
         "$description": "ddds 标题栏左右两栏的固定宽度，是该组件专属的结构尺寸，tokens/README 已预留为组件值",
         "label": "标题栏·侧栏宽度"
+      },
+      "sheet/header-height": {
+        "$type": "dimension",
+        "$value": "54px",
+        "$description": "旧仓库 半屏面板.tsx 标题行固定高度 54px（居中标题 + 右上角关闭图标），不在通用 space/size 阶梯里，登记为组件值",
+        "label": "半屏面板·标题栏高度"
+      },
+      "sheet/max-height": {
+        "$type": "number",
+        "$value": 0.85,
+        "$description": "height=\"max85\" 时面板高度占设备容器高度的比例；旧仓库 src/page-engine/templates/半屏面板.tsx 的「最大85%」高度模式固定写死 85%（height/maxHeight 均为 '85%'）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem 等长度单位，这个值本身是无单位比例，供 sheet.css 用 calc(var(--sheet-max-height) * 100%) 换算成相对设备容器高度的百分比",
+        "label": "半屏面板·最大高度比例"
       },
       "status-bar/height": {
         "$type": "dimension",

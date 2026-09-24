@@ -1,0 +1,93 @@
+# 半屏面板（Sheet）使用规则
+
+封装 antd-mobile `Popup`（`position="bottom"`）。参考：ddds `src/page-engine/templates/半屏面板.tsx`、
+`src/components/弹窗/`。
+
+## 什么时候用
+
+需要在页面内以半屏浮层展示一组内容/操作，且不需要打断到必须先做选择才能继续（对比 `弹窗`）——
+典型场景：优惠面板（预估价明细、优惠活动、优惠券列表）、筛选面板、规格选择。
+
+## 什么时候不用
+
+- 需要用户先确认/输入才能继续的打断式对话框 → 用 `弹窗`（尚未迁移）
+- 轻量非打断反馈 → 用 `Toast`
+- 内容能在一行内说清楚、不需要占用半屏空间 → 考虑 `Cell`/`Notification` 等更轻的组件
+
+## Props
+
+| 参数 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `visible` | `boolean` | 必填 | 是否显示 |
+| `title` | `string` | — | 头部居中标题；不传则头部只保留右上角关闭图标 |
+| `height` | `'auto' \| 'max85'` | `'auto'` | 见下 |
+| `onClose` | `() => void` | 必填 | 点遮罩或点关闭图标时触发；调用方负责把 `visible` 置为 `false` |
+| `children` | `ReactNode` | — | 内容区域（可滚动） |
+
+**`height`（高度，互斥）：**
+
+| 场景 | height |
+|------|--------|
+| 内容不定长、希望随内容收缩，但不超过设备容器高度的 85%（默认） | `auto` |
+| 内容较多、希望面板始终占满设备容器高度的 85%，内部滚动（如优惠券列表） | `max85` |
+
+85% 这个比例登记为组件值 `sheet.max-height`（`packages/tokens/src/component/sheet.json`），不是写死数值。
+
+## 挂载容器
+
+浮层通过 `getContainer={() => useDeviceContainer()}` 挂载到 `DeviceProvider` 提供的「手机框」容器，
+不是 `document.body`——预览、导出（页面被缩放/裁切展示）时浮层才能正确对齐、被裁切。调用 `Sheet`
+的页面/楼层必须在 `DeviceProvider` 内部渲染；没有 `DeviceProvider` 时会退回 `document.body`（不报错，
+但预览裁切场景下位置会不对）。
+
+## 决策：不用 `Popup` 自带的关闭按钮
+
+`Popup` 的 `showCloseButton` 用 `antd-mobile-icons` 渲染关闭图标，不是本设计系统的 `<Icon>` 组件。
+`Sheet` 固定 `showCloseButton={false}`，改为在头部自己渲染 `<Icon name="Close" size={16}>`——
+标题栏结构（54px 高、标题居中、关闭图标 `top:18/right:12`）按 ddds 半屏面板视觉还原。
+
+## 决策：样式覆盖只在 `.ddmc-sheet` 作用域
+
+`sheet.css` 把 antd-mobile 消费的 CSS 变量（`--adm-color-background` 等）映射到设计变量，并覆盖
+`.adm-popup`/`.adm-mask`/`.adm-popup-body` 默认的 `position: fixed`（改 `absolute`，相对设备容器定位/
+裁切）。遮罩颜色（`rgba(0,0,0,0.5)`，即 `color.overlay.mask`）由 antd-mobile 以内联样式写入、不是
+CSS 变量驱动，只能用 `!important` 覆盖——过渡动画用的是元素自身另一个属性（`opacity`，逐帧内联更新），
+不受这条规则影响。详细取舍写在 `sheet.css` 的注释里。
+
+## 层级
+
+`Sheet` 的 `--z-index` 显式设为 `var(--z-sheet)`（组件值 `z.sheet`，200），`Toast` 设为
+`var(--z-toast)`（300）——保证半屏面板打开时如果同时弹出轻提示（如"已加入购物车"），轻提示总在
+面板之上。不设置的话 antd-mobile 两者都退回各自的默认值（Popup body 1010、Toast mask 1000），
+反而是 Toast 更低，会被面板盖住。
+
+## 示例
+
+```tsx
+import { DeviceProvider, Sheet } from '@ddmc-ds/ui'
+
+function CouponPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <DeviceProvider>
+      {/* 页面其余内容 */}
+      <Sheet visible={open} title="优惠明细" onClose={onClose}>
+        <div>预估价明细 / 优惠活动 / 优惠券列表</div>
+      </Sheet>
+    </DeviceProvider>
+  )
+}
+```
+
+## 常见误用
+
+- 在 `DeviceProvider` 之外单独渲染 `Sheet`（浮层会退回挂到 `document.body`，预览裁切场景下位置不对）
+- 需要用户先确认/输入才能继续的场景用 `Sheet` 而不是 `弹窗`
+- 自己再传 `showCloseButton`/`closeIcon`：这两个 prop 不在 `Sheet` 的公开接口里，`Sheet` 固定用自己的
+  头部结构
+
+## 可替代组件
+
+| 场景 | 替代组件 |
+|------|---------|
+| 打断式确认/输入对话框 | `弹窗`（尚未迁移） |
+| 轻量非打断反馈 | `Toast` |

@@ -85,6 +85,7 @@ export const vars = {
       "top": "var(--layout-safe-area-top)"
     },
     "screen": {
+      "height": "var(--layout-screen-height)",
       "width": "var(--layout-screen-width)"
     }
   },
@@ -132,6 +133,10 @@ export const vars = {
     "level2": "var(--shadow-level-2)",
     "level3": "var(--shadow-level-3)",
     "level4": "var(--shadow-level-4)"
+  },
+  "sheet": {
+    "headerHeight": "var(--sheet-header-height)",
+    "maxHeight": "var(--sheet-max-height)"
   },
   "size": {
     "0": "var(--size-0)",
@@ -555,6 +560,7 @@ export const values = {
       "top": "44px"
     },
     "screen": {
+      "height": "812px",
       "width": "375px"
     }
   },
@@ -631,6 +637,10 @@ export const values = {
       "blur": "128px",
       "spread": "0px"
     }
+  },
+  "sheet": {
+    "headerHeight": "54px",
+    "maxHeight": 0.85
   },
   "size": {
     "0": "0px",
@@ -1228,6 +1238,7 @@ export const values = {
         "top": "44px"
       },
       "screen": {
+        "height": "812px",
         "width": "375px"
       }
     },
@@ -1616,6 +1627,10 @@ export const values = {
         "fontWeight": 600
       },
       "sideWidth": "125px"
+    },
+    "sheet": {
+      "headerHeight": "54px",
+      "maxHeight": 0.85
     },
     "statusBar": {
       "height": "59px",

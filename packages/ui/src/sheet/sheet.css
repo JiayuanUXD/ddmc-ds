@@ -1,0 +1,82 @@
+/*
+ * Sheet（半屏面板）：antd-mobile Popup 的包装层样式。
+ * 所有覆盖只在 .ddmc-sheet 类名作用域内生效——这个类名加在 <Popup className="ddmc-sheet"> 上，
+ * antd-mobile 的 withNativeProps 会把它合并到 Popup 最外层 .adm-popup 元素（不是新包一层容器），
+ * 所以下面每条规则都能通过「.ddmc-sheet 是不是祖先/自身」选中 Popup 渲染出的 .adm-mask、
+ * .adm-popup-body 等内部节点。
+ */
+
+.ddmc-sheet {
+  /* 把 antd-mobile 消费的 CSS 变量映射到本设计系统的语义变量（阶段方案 §4.3）。
+   * Popup 面板自身只直接用到 --adm-color-background；其余几个是为将来嵌入 Sheet 内容区的
+   * antd-mobile 组件（表单控件等）预先建立主题边界，成本很低，不是本任务的必需路径。 */
+  --adm-color-primary: var(--color-brand-default);
+  --adm-color-background: var(--color-bg-card);
+  --adm-color-text: var(--color-text-primary);
+  --adm-color-text-secondary: var(--color-text-secondary);
+  --adm-color-weak: var(--color-text-tertiary);
+  --adm-color-border: var(--color-border-default);
+  --adm-color-danger: var(--color-status-error);
+  --adm-color-success: var(--color-status-success);
+  --adm-color-warning: var(--color-status-warning);
+}
+
+/* antd-mobile 的 .adm-popup / .adm-mask / .adm-popup-body 默认 position: fixed（相对浏览器视口）。
+ * 覆盖为 absolute，让浮层相对 DeviceProvider 的「手机框」容器（position: relative + overflow: hidden）
+ * 定位与裁切，而不是整个浏览器视口——预览、导出时浮层才能正确对齐（阶段方案 §4.3「挂载容器」）。
+ * 用两个类名组合的选择器（而不是单独 .ddmc-sheet）让规则优先级高于 antd-mobile 自带的单类名样式，
+ * 不依赖两份样式表谁先被打包/加载。 */
+.adm-popup.ddmc-sheet {
+  position: absolute;
+  inset: 0;
+  /* Popup 根节点的层级：面板本体（.adm-popup-body）继承这个变量再 +10（见 antd-mobile 自带样式），
+   * 遮罩需要单独覆盖，见下——它不继承这里，是自己重新声明了同名变量。 */
+  --z-index: var(--z-sheet);
+}
+
+.ddmc-sheet .adm-mask {
+  position: absolute;
+  /* .adm-mask 自己的规则里重新声明了 --z-index（默认落到 --adm-mask-z-index 的兜底值 1000），
+   * 不会继承上面 .adm-popup 设的值，必须在这里单独覆盖成同一个 --z-sheet，
+   * 否则遮罩（1000）会盖在面板本体（--z-sheet+10）上面，标题栏的关闭图标点不到（会先点中遮罩）。 */
+  --z-index: var(--z-sheet);
+  /* Mask 的背景色由 antd-mobile 按 color/opacity 参数算出后以内联样式写入（不是 CSS 变量），
+   * 必须用 !important 才能覆盖；渐显/渐隐过渡用的是元素自身的 opacity（另一个属性，逐帧内联更新），
+   * 不受这条规则影响，转场动画照常工作。颜色取 ddds 半屏面板遮罩实际值 rgba(0,0,0,0.5)
+   * （即 color.overlay.mask / opacity.mask 的来源），而不是 antd-mobile 默认的 rgba(0,0,0,0.55)。 */
+  background: var(--color-overlay-mask) !important;
+}
+
+.ddmc-sheet .adm-popup-body {
+  position: absolute;
+  max-height: calc(var(--sheet-max-height) * 100%);
+}
+
+/* height="max85"：固定为设备容器高度的 85%（内容区域内部滚动）；height="auto"（默认，无此属性）时
+ * 只设了上面的 max-height，面板按内容自适应、但不超过 85%。 */
+.ddmc-sheet[data-ddmc-sheet-height='max85'] .adm-popup-body {
+  height: calc(var(--sheet-max-height) * 100%);
+}
+
+/* 标题行：ddds 半屏面板固定 54px 高，居中标题 + 右上角关闭图标 */
+.ddmc-sheet-header {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--sheet-header-height);
+}
+
+.ddmc-sheet-close {
+  position: absolute;
+  top: var(--space-18);
+  right: var(--space-12);
+  display: flex;
+  cursor: pointer;
+}
+
+.ddmc-sheet-content {
+  flex: 1;
+  overflow-y: auto;
+}

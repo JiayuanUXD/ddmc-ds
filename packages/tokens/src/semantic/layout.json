@@ -11,6 +11,17 @@
           }
         },
         "$description": "DESIGN.md canvas.width 390px 与 ddds 大量 375 基准并存；阶段方案 §2 固定取 375（iPhone 标准逻辑宽度），供导出/预览使用"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "812px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "版式·屏高",
+            "provisional": true
+          }
+        },
+        "$description": "与 layout.screen.width 同机型（iPhone X/11 Pro 等）的逻辑高度 812，与 packages/ui/test/browser/components.test.tsx 已经统一使用的 375×812 截图视口一致；供 DeviceProvider 的「手机框」容器固定尺寸使用，使 Sheet 的 height=\"max85\"（sheet.max-height 占容器高度的百分比）在预览/测试中有确定的换算结果"
       }
     },
     "safe-area": {

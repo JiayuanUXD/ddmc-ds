@@ -50,6 +50,7 @@
   --home-indicator-bar-width: 134px;
   --layout-safe-area-bottom: 34px;
   --layout-safe-area-top: 44px;
+  --layout-screen-height: 812px;
   --layout-screen-width: 375px;
   --nav-bar-badge-text: 600 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --nav-bar-side-width: 125px;
@@ -88,6 +89,8 @@
   --shadow-level-2: 0px 6px 24px 0px rgba(0,0,0,0.10);
   --shadow-level-3: 0px 10px 40px 0px rgba(0,0,0,0.12);
   --shadow-level-4: 0px 24px 128px 0px rgba(0,0,0,0.14);
+  --sheet-header-height: 54px;
+  --sheet-max-height: 0.85;
   --size-0: 0px;
   --size-0-5: 0.5px;
   --size-1: 1px;
