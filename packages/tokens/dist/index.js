@@ -262,6 +262,16 @@ export const vars = {
     }
   },
   "titleTag": {
+    "color": {
+      "baby": "var(--title-tag-color-baby)",
+      "brandDarkred": "var(--title-tag-color-brand-darkred)",
+      "frenzy": "var(--title-tag-color-frenzy)",
+      "select": "var(--title-tag-color-select)",
+      "trend": "var(--title-tag-color-trend)"
+    },
+    "gradient": {
+      "new": "var(--title-tag-gradient-new)"
+    },
     "textLg": "var(--title-tag-text-lg)",
     "textSm": "var(--title-tag-text-sm)"
   },
@@ -926,6 +936,19 @@ export const values = {
     }
   },
   "titleTag": {
+    "color": {
+      "baby": "#FE6999",
+      "brandDarkred": "#EA333E",
+      "frenzy": "#FC5455",
+      "select": "#C9A856",
+      "trend": "#FF8A00"
+    },
+    "gradient": {
+      "new": [
+        "#9DFF4C",
+        "#CBF529"
+      ]
+    },
     "textLg": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
@@ -1611,6 +1634,19 @@ export const values = {
       "bgRedSubtle": "#FFF5F5"
     },
     "titleTag": {
+      "color": {
+        "baby": "#FE6999",
+        "brandDarkred": "#EA333E",
+        "frenzy": "#FC5455",
+        "select": "#C9A856",
+        "trend": "#FF8A00"
+      },
+      "gradient": {
+        "new": [
+          "#9DFF4C",
+          "#CBF529"
+        ]
+      },
       "textLg": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",

@@ -13,11 +13,6 @@
   "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd", "WebkitLineClamp", "lineClamp"],
   "tokensManifest": "packages/tokens/dist/tokens.json",
   "ruleExemptions": [
-    { "rule": "TL_PRIMITIVE", "paths": ["apps/docs/src/pages/tokens/**"], "reason": "文档站的设计变量页需要展示原始值" },
-    {
-      "rule": "TL_COLOR",
-      "paths": ["packages/ui/src/title-tag/TitleTag.tsx"],
-      "reason": "标题前标签 6 个业务色（疯抢/趋势/宝妈严选/叮咚心选/美麒麟/新品渐变）是 Figma 专属值，色板里没有精确对应的色阶；按 CLAUDE.md 的例外条款与 packages/tokens/README.md 的既定迁移计划，在组件顶部定义为局部常量，不登记进 tokens 包"
-    }
+    { "rule": "TL_PRIMITIVE", "paths": ["apps/docs/src/pages/tokens/**"], "reason": "文档站的设计变量页需要展示原始值" }
   ]
 }

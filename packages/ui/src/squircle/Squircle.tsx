@@ -2,11 +2,12 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { values } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
+import { radiusToPx } from '../token-values.js'
+import type { RadiusToken } from '../token-values.js'
 import { squirclePath } from './squircle-path.js'
 import { squircleContract } from './squircle.contract.js'
 
-/** values.radius 里的阶梯名/用途名，"smoothing" 不是圆角取值，排除在外 */
-export type RadiusToken = Exclude<keyof typeof values.radius, 'smoothing'>
+export type { RadiusToken }
 
 export interface SquircleProps {
   /** 圆角：values.radius 中的阶梯名（如 "12"）或用途名（如 "card"、"full"） */
@@ -21,10 +22,6 @@ export interface SquircleProps {
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const markers = componentMarkers(squircleContract)
-
-function radiusToPx(token: RadiusToken): number {
-  return Number.parseFloat(values.radius[token])
-}
 
 /**
  * 平滑圆角容器：用 CSS `clip-path: path(...)` 按自身渲染尺寸裁切子内容（决策见 rules.md）。

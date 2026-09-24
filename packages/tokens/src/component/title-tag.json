@@ -1,5 +1,75 @@
 {
   "title-tag": {
+    "color": {
+      "frenzy": {
+        "$type": "color",
+        "$value": "#FC5455",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·疯抢色",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）"
+      },
+      "trend": {
+        "$type": "color",
+        "$value": "#FF8A00",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·趋势色",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等"
+      },
+      "baby": {
+        "$type": "color",
+        "$value": "#FE6999",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·宝妈严选色",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相"
+      },
+      "select": {
+        "$type": "color",
+        "$value": "#C9A856",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·叮咚心选色",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等"
+      },
+      "brand-darkred": {
+        "$type": "color",
+        "$value": "#EA333E",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·美麒麟色",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等"
+      }
+    },
+    "gradient": {
+      "new": {
+        "$type": "gradient",
+        "$value": ["#9DFF4C", "#CBF529"],
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·新品渐变",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 标题前标签「新品」类型的渐变背景，两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等"
+      }
+    },
     "text-sm": {
       "$type": "typography",
       "$value": {

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { values, vars } from '@ddmc-ds/tokens'
+import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
+import { spaceToPx, type RadiusToken, type SpaceStep } from '../token-values.js'
 import { tagContract } from './tag.contract.js'
 
 export type TagVariant = 'basic' | 'solid' | 'outline' | 'dashed'
@@ -27,15 +28,12 @@ const COLOR_TOKENS: Record<TagColor, { primary: string; subtleBg: string }> = {
   neutral: { primary: vars.color.text.primary, subtleBg: vars.color.bg.page },
 }
 
-/** values.space 的数字阶梯键；排除 "card"/"page" 两个带用途的嵌套对象（不是纯像素阶梯） */
-type SpaceStep = Exclude<keyof typeof values.space, 'card' | 'page'>
-
 interface SizeSpec {
   textClass: string
   paddingXKey: SpaceStep
   paddingYKey: SpaceStep
   pillExtraXKey: SpaceStep
-  radiusKey: keyof typeof values.radius
+  radiusKey: RadiusToken
 }
 
 const SIZE_SPEC: Record<TagSize, SizeSpec> = {
@@ -43,10 +41,6 @@ const SIZE_SPEC: Record<TagSize, SizeSpec> = {
   '24': { textClass: 'type-standard-12', paddingXKey: '9', paddingYKey: '5', pillExtraXKey: '2', radiusKey: '3' },
   '18': { textClass: 'type-standard-11', paddingXKey: '6', paddingYKey: '2', pillExtraXKey: '2', radiusKey: '3' },
   '14': { textClass: 'type-standard-10', paddingXKey: '3', paddingYKey: '1', pillExtraXKey: '2', radiusKey: '3' },
-}
-
-function px(key: SpaceStep): number {
-  return Number.parseFloat(values.space[key])
 }
 
 function variantStyle(variant: TagVariant, primary: string, subtleBg: string): CSSProperties {
@@ -68,7 +62,7 @@ const markers = componentMarkers(tagContract)
 export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, children, className }: TagProps) {
   const { primary, subtleBg } = COLOR_TOKENS[color]
   const spec = SIZE_SPEC[size]
-  const paddingX = px(spec.paddingXKey) + (pill ? px(spec.pillExtraXKey) : 0)
+  const paddingX = spaceToPx(spec.paddingXKey) + (pill ? spaceToPx(spec.pillExtraXKey) : 0)
 
   const style: CSSProperties = {
     ...variantStyle(variant, primary, subtleBg),

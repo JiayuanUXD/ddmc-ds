@@ -29,9 +29,9 @@
 | 商品卡片 | `small`（默认，10px） |
 | 商品详情页 | `large`（12px） |
 
-## 决策：6 个业务色仍是局部常量，不进 tokens 包
+## 决策：6 个业务色登记为组件设计变量，不用局部常量例外
 
-`frenzy`/`trend`/`momSelect`/`dingdongPick`/`meiQiLin` 的背景色与「新品」渐变的两个色标，在色板里都没有精确对应的色阶（ddds 源码本身就注释「Figma 专属值 — 与色板无精确对应」）。按 `CLAUDE.md` 的例外条款与 `packages/tokens/README.md` 里为这个组件写好的迁移计划，这 6 个颜色继续在组件顶部定义为局部常量，不登记进 `packages/tokens`。`presale`（预售）的绿色与品牌色完全一致（`#00B740`），已改为引用 `color.brand.default`；两种文字色（白/深色）也都精确对应 `color.text.inverse`/`color.text.primary`，同样已改为引用语义值，没有跟着一起做成局部常量。
+`frenzy`/`trend`/`momSelect`/`dingdongPick`/`meiQiLin` 的背景色与「新品」渐变的两个色标，在色板里都没有精确对应的色阶（ddds 源码本身就注释「Figma 专属值 — 与色板无精确对应」）。新仓库的架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，旧仓库 `CLAUDE.md` 的局部常量例外条款不是新仓库的权威依据。这 6 个取值已登记为 `packages/tokens/src/component/title-tag.json` 里的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`，组件内统一通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用，不出现字面量颜色。`presale`（预售）的绿色与品牌色完全一致（`#00B740`），引用 `color.brand.default`；两种文字色（白/深色）也都精确对应 `color.text.inverse`/`color.text.primary`，同样引用语义值，没有单独登记组件值。
 
 ## 示例
 

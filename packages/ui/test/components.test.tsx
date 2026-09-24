@@ -14,6 +14,7 @@ import { Tag } from '../src/tag/Tag.js'
 import { tagContract } from '../src/tag/tag.contract.js'
 import { TitleTag } from '../src/title-tag/TitleTag.js'
 import { titleTagContract } from '../src/title-tag/title-tag.contract.js'
+import type { TitleTagType } from '../src/title-tag/TitleTag.js'
 
 function expectMarkers(html: string, contract: { name: string; version: string }): void {
   expect(html).toContain(`data-ddmc-component="${contract.name}"`)
@@ -67,6 +68,14 @@ describe('TitleTag', () => {
     for (const [type, label] of cases) {
       const html = renderToStaticMarkup(<TitleTag type={type as never} />)
       expect(html).toContain(label)
+    }
+  })
+
+  it('业务色全部来自设计变量：渲染结果不出现十六进制颜色字面量', () => {
+    const types: Array<TitleTagType> = ['frenzy', 'presale', 'new', 'trend', 'momSelect', 'dingdongPick', 'meiQiLin']
+    for (const type of types) {
+      const html = renderToStaticMarkup(<TitleTag type={type} />)
+      expect(html).not.toMatch(/#[0-9A-Fa-f]{3,8}/)
     }
   })
 })

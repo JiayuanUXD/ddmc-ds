@@ -1858,7 +1858,7 @@
       "cell/avatar-placeholder-bg": {
         "$type": "color",
         "$value": "#353535",
-        "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间），按 CLAUDE.md 的 Figma 专属值惯例登记为组件值而不是就近取整",
+        "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间）；按架构方案 §3.5「不设局部常量例外：确实需要的特殊值，登记为组件值」登记为组件值，而不是就近取整或做成组件内局部常量",
         "label": "列表行·头像占位背景"
       },
       "home-indicator/bar-color-dark": {
@@ -1941,6 +1941,45 @@
         "$value": "{color.red.50}",
         "$description": "ddds 标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值",
         "label": "标签·红色浅底"
+      },
+      "title-tag/color/baby": {
+        "$type": "color",
+        "$value": "#FE6999",
+        "$description": "ddds 标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相",
+        "label": "标题前标签·宝妈严选色"
+      },
+      "title-tag/color/brand-darkred": {
+        "$type": "color",
+        "$value": "#EA333E",
+        "$description": "ddds 标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等",
+        "label": "标题前标签·美麒麟色"
+      },
+      "title-tag/color/frenzy": {
+        "$type": "color",
+        "$value": "#FC5455",
+        "$description": "ddds 标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）",
+        "label": "标题前标签·疯抢色"
+      },
+      "title-tag/color/select": {
+        "$type": "color",
+        "$value": "#C9A856",
+        "$description": "ddds 标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等",
+        "label": "标题前标签·叮咚心选色"
+      },
+      "title-tag/color/trend": {
+        "$type": "color",
+        "$value": "#FF8A00",
+        "$description": "ddds 标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等",
+        "label": "标题前标签·趋势色"
+      },
+      "title-tag/gradient/new": {
+        "$type": "gradient",
+        "$value": [
+          "#9DFF4C",
+          "#CBF529"
+        ],
+        "$description": "ddds 标题前标签「新品」类型的渐变背景，两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等",
+        "label": "标题前标签·新品渐变"
       },
       "title-tag/text-lg": {
         "$type": "typography",

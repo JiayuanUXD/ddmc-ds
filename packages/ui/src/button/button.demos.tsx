@@ -1,12 +1,6 @@
-import type { ReactNode } from 'react'
+import type { Demo } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Button } from './Button.js'
-
-export interface Demo {
-  name: string
-  label: string
-  render: () => ReactNode
-}
 
 export const demos: Demo[] = [
   {

@@ -1,12 +1,6 @@
-import type { ReactNode } from 'react'
+import type { Demo } from '../contract/index.js'
 import { Icon } from './Icon.js'
 import type { IconSize } from './Icon.js'
-
-export interface Demo {
-  name: string
-  label: string
-  render: () => ReactNode
-}
 
 const SIZES: IconSize[] = [12, 16, 24, 32]
 

@@ -186,9 +186,9 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 渐变的两个色标不是别名（不引用 `color.*` 色阶）：旧仓库这些渐变色标本身就不精确落在对应色相的阶梯上（例如 `gradient.green02` 的 `#24D64E`/`#2DBA59` 都不等于 `color.green.400`/`.500`），直接保留字面值更准确。
 
-### 未纳入 tokens 包的颜色（刻意保留为组件局部常量）
+### 曾计划保留为组件局部常量、后改为组件值的颜色
 
-`标题前标签`（TitleTag）组件里的 `FRENZY_RED`（疯抢）、`PRESALE_GREEN`（预售）、`TREND_ORANGE`（趋势）、`BABY_PINK`（宝妈严选）、`SELECT_GOLD`（叮咚心选）、`BRAND_DARKRED`（美麒麟）、`NEW_FROM`/`NEW_TO`（新品渐变）等，旧仓库自己的注释就写明「Figma 专属值 — 与色板无精确对应，定义为局部常量」，属于 `CLAUDE.md`/`DESIGN.md` 里「Figma 专属值可在组件顶部定义局部常量」的例外条款。迁移这个组件的任务应继续按局部常量处理，不需要在 tokens 包里补充。
+`标题前标签`（TitleTag）组件里的 `FRENZY_RED`（疯抢）、`TREND_ORANGE`（趋势）、`BABY_PINK`（宝妈严选）、`SELECT_GOLD`（叮咚心选）、`BRAND_DARKRED`（美麒麟）、`NEW_FROM`/`NEW_TO`（新品渐变）等，色板里都没有精确对应的色阶（旧仓库自己的注释写明「Figma 专属值 — 与色板无精确对应，定义为局部常量」）。**本节曾经的结论——沿用旧仓库 `CLAUDE.md` 的局部常量例外条款、不登记进 tokens 包——在 Task 4 review 中被推翻**：新仓库架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，旧仓库的例外条款不是新仓库的权威依据。这些取值现已登记为 `packages/tokens/src/component/title-tag.json` 的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`（组件内通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用），`PRESALE_GREEN`（预售）本就与 `color.brand.default` 精确相等，引用语义值即可，未单独登记。
 
 ## 语义颜色一览
 

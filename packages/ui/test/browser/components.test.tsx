@@ -9,7 +9,7 @@ import { navBarDemos } from '../../src/nav-bar/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
-import type { Demo } from '../../src/icon/icon.demos.js'
+import type { Demo } from '../../src/contract/index.js'
 
 describe('Button 交互', () => {
   it('点击触发 onPress', async () => {

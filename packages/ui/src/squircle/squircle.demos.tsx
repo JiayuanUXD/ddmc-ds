@@ -1,11 +1,5 @@
-import type { ReactNode } from 'react'
+import type { Demo } from '../contract/index.js'
 import { Squircle } from './Squircle.js'
-
-export interface Demo {
-  name: string
-  label: string
-  render: () => ReactNode
-}
 
 export const demos: Demo[] = [
   {

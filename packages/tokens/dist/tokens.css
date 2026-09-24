@@ -188,6 +188,12 @@
   --text-standard-9: 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-strike-10: 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-strike-12: 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --title-tag-color-baby: #FE6999;
+  --title-tag-color-brand-darkred: #EA333E;
+  --title-tag-color-frenzy: #FC5455;
+  --title-tag-color-select: #C9A856;
+  --title-tag-color-trend: #FF8A00;
+  --title-tag-gradient-new: linear-gradient(90deg, #9DFF4C, #CBF529);
   --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --z-base: 0;
