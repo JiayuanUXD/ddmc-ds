@@ -1,0 +1,12 @@
+{
+  "sources": [
+    { "fileKey": "An7YbG0EWIpL2ha3r1Wd0B", "label": "组件库", "role": "library", "pages": "all", "excludePages": [] },
+    { "fileKey": "AJikPirZmrpaP59L6Gqhnn", "label": "UI-Kits · App全链路页面", "role": "pages", "pages": ["25699:12512"] },
+    { "fileKey": "AJikPirZmrpaP59L6Gqhnn", "label": "UI-Kits · 其余页面", "role": "library", "pages": "all", "excludePages": ["App全链路页面"] }
+  ],
+  "batchSize": 8,
+  "minIntervalMs": 6500,
+  "imageScale": 1,
+  "maxImages": 60,
+  "structure": { "minOccurrences": 3, "minNodes": 3 }
+}
