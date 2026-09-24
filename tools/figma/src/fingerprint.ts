@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { round2 } from './color.js'
-import { walk } from './walk.js'
-import type { FigmaNode, LibraryUsage, SourceRef, SourceTree, StructureGroup, StructureReport } from './types.js'
+import { childContext, walk } from './walk.js'
+import type { FigmaNode, LibraryUsage, SourceRef, SourceTree, StructureGroup, StructureReport, WalkContext } from './types.js'
 
 const SHAPES = new Set(['RECTANGLE', 'ELLIPSE', 'VECTOR', 'BOOLEAN_OPERATION', 'STAR', 'LINE', 'REGULAR_POLYGON'])
 const CANDIDATE_TYPES = new Set(['FRAME', 'GROUP'])
@@ -67,6 +67,12 @@ function topNames(names: string[], limit = 5): { name: string; count: number }[]
     .slice(0, limit)
 }
 
+/** 祖先中的一个候选结构：签名哈希 + 所在容器节点的标识 */
+interface Ancestor {
+  hash: string
+  key: string
+}
+
 interface Hit {
   hash: string
   sig: Signature
@@ -74,8 +80,8 @@ interface Hit {
   ref: SourceRef
   width: number
   height: number
-  /** 祖先中候选结构的签名哈希 */
-  ancestors: string[]
+  /** 祖先中候选结构的签名哈希及所在容器 */
+  ancestors: Ancestor[]
 }
 
 export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: number; minNodes: number }): StructureReport {
@@ -98,14 +104,11 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
   for (const tree of trees) {
     if (tree.role !== 'pages') continue
     const sign = makeSigner(tree)
-    const visit = (node: FigmaNode, frame: FigmaNode | null, inInstance: boolean, inComponent: boolean, ancestors: string[]): void => {
+    const visit = (node: FigmaNode, parent: WalkContext | null, depth: number, ancestors: Ancestor[]): void => {
       if (node.visible === false) return
-      const isScreen = frame === null && node.type !== 'SECTION'
-      const currentFrame = frame ?? (node.type === 'SECTION' ? null : node)
-      const nowInInstance = inInstance || node.type === 'INSTANCE'
-      const nowInComponent = inComponent || node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'
+      const ctx = childContext(tree, node, parent, depth)
       let next = ancestors
-      if (!nowInInstance && !nowInComponent && !isScreen && CANDIDATE_TYPES.has(node.type)) {
+      if (!ctx.inInstance && !ctx.inComponent && ctx.frame !== node && CANDIDATE_TYPES.has(node.type)) {
         const s = sign(node)
         if (s && s.nodes >= opts.minNodes) {
           const hash = hashSig(s.sig)
@@ -117,8 +120,8 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
             ref: {
               fileKey: tree.fileKey,
               pageName: tree.pageName,
-              frameId: currentFrame?.id ?? null,
-              frameName: currentFrame?.name ?? null,
+              frameId: ctx.frame?.id ?? null,
+              frameName: ctx.frame?.name ?? null,
               nodeId: node.id,
               nodeName: node.name,
             },
@@ -126,12 +129,12 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
             height: round2(box?.height ?? 0),
             ancestors,
           })
-          next = [...ancestors, hash]
+          next = [...ancestors, { hash, key: `${tree.fileKey}|${node.id}` }]
         }
       }
-      for (const child of node.children ?? []) visit(child, currentFrame, nowInInstance, nowInComponent, next)
+      for (const child of node.children ?? []) visit(child, ctx, depth + 1, next)
     }
-    for (const root of tree.roots) visit(root, null, false, false, [])
+    for (const root of tree.roots) visit(root, null, 0, [])
   }
 
   // 3. 按签名分组
@@ -158,13 +161,19 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
   const counts = new Map([...byHash].map(([hash, list]) => [hash, list.length]))
   const isRedundant = (hash: string, list: Hit[]): boolean => {
     // 所有出现位置共同的祖先候选（list 至少有一项）
-    let common = new Set(list[0].ancestors)
+    let common = new Set(list[0].ancestors.map((a) => a.hash))
     for (const h of list.slice(1)) {
-      const own = new Set(h.ancestors)
+      const own = new Set(h.ancestors.map((a) => a.hash))
       common = new Set([...common].filter((x) => own.has(x)))
       if (common.size === 0) return false
     }
-    return [...common].some((other) => other !== hash && counts.get(other) === list.length)
+    return [...common].some(
+      (other) =>
+        other !== hash &&
+        counts.get(other) === list.length &&
+        // 每个 other 实例恰好包含一个本结构
+        new Set(list.map((h) => h.ancestors.filter((a) => a.hash === other).at(-1)?.key)).size === list.length,
+    )
   }
   const byCount = (a: StructureGroup, b: StructureGroup): number =>
     b.count - a.count || b.nodeCount - a.nodeCount || a.hash.localeCompare(b.hash)

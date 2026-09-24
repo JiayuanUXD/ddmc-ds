@@ -100,3 +100,27 @@ describe('analyzeStructures', () => {
     expect(report.libraryUsage).toEqual([{ key: 'KS-TAG', name: 'Tag', instances: 2, inLibrary: true }])
   })
 })
+
+describe('analyzeStructures：冗余判定按容器实例而非计数', () => {
+  it('同签名容器里分布不均的结构不会被误判为冗余', () => {
+    const x = (id: string, type: 'FRAME' | 'GROUP' | 'COMPONENT'): FigmaNode =>
+      n(type, `${id}:0`, { children: [text(`${id}:1`, 12, 400), text(`${id}:2`, 12, 400), n('RECTANGLE', `${id}:3`)] })
+    const y = (id: string, children: FigmaNode[]): FigmaNode => n('FRAME', `${id}:0`, { layoutMode: 'VERTICAL', children })
+
+    const uneven = tree([
+      n('FRAME', 'S:0', {
+        name: '屏',
+        children: [
+          y('Y1', [x('Y1A', 'FRAME'), x('Y1B', 'GROUP')]),
+          y('Y2', [x('Y2A', 'FRAME'), x('Y2B', 'COMPONENT')]),
+          y('Y3', [x('Y3A', 'COMPONENT'), x('Y3B', 'COMPONENT')]),
+        ],
+      }),
+    ])
+
+    const result = analyzeStructures([uneven], { minOccurrences: 3, minNodes: 3 })
+    expect(result.candidates).toHaveLength(2)
+    expect(result.candidates.map((g) => g.count)).toEqual([3, 3])
+    expect(result.candidates.map((g) => g.nodeCount).sort((a, b) => a - b)).toEqual([4, 9])
+  })
+})
