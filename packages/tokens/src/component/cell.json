@@ -1,0 +1,15 @@
+{
+  "cell": {
+    "avatar-placeholder-bg": {
+      "$type": "color",
+      "$value": "#353535",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "列表行·头像占位背景",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间），按 CLAUDE.md 的 Figma 专属值惯例登记为组件值而不是就近取整"
+    }
+  }
+}

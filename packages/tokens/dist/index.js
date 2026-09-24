@@ -3,6 +3,12 @@ export const vars = {
   "blur": {
     "glass": "var(--blur-glass)"
   },
+  "button": {
+    "labelMd": "var(--button-label-md)"
+  },
+  "cell": {
+    "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
+  },
   "color": {
     "bg": {
       "brand": "var(--color-bg-brand)",
@@ -68,6 +74,11 @@ export const vars = {
     "promoRedStrong": "var(--gradient-promo-red-strong)",
     "promoYellow": "var(--gradient-promo-yellow)"
   },
+  "homeIndicator": {
+    "barColorDark": "var(--home-indicator-bar-color-dark)",
+    "barColorLight": "var(--home-indicator-bar-color-light)",
+    "barWidth": "var(--home-indicator-bar-width)"
+  },
   "layout": {
     "safeArea": {
       "bottom": "var(--layout-safe-area-bottom)",
@@ -76,6 +87,10 @@ export const vars = {
     "screen": {
       "width": "var(--layout-screen-width)"
     }
+  },
+  "navBar": {
+    "badgeText": "var(--nav-bar-badge-text)",
+    "sideWidth": "var(--nav-bar-side-width)"
   },
   "opacity": {
     "disabled": "var(--opacity-disabled)",
@@ -189,6 +204,17 @@ export const vars = {
       "gutter": "var(--space-page-gutter)"
     }
   },
+  "statusBar": {
+    "height": "var(--status-bar-height)",
+    "pillBg": "var(--status-bar-pill-bg)",
+    "pillHeight": "var(--status-bar-pill-height)",
+    "pillWidth": "var(--status-bar-pill-width)",
+    "timeText": "var(--status-bar-time-text)"
+  },
+  "tag": {
+    "bgBlueSubtle": "var(--tag-bg-blue-subtle)",
+    "bgRedSubtle": "var(--tag-bg-red-subtle)"
+  },
   "text": {
     "header": {
       "14": "var(--text-header-14)",
@@ -235,6 +261,10 @@ export const vars = {
       "12": "var(--text-strike-12)"
     }
   },
+  "titleTag": {
+    "textLg": "var(--title-tag-text-lg)",
+    "textSm": "var(--title-tag-text-sm)"
+  },
   "z": {
     "base": "var(--z-base)",
     "overlay": "var(--z-overlay)",
@@ -247,6 +277,17 @@ export const vars = {
 export const values = {
   "blur": {
     "glass": "9.7px"
+  },
+  "button": {
+    "labelMd": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    }
+  },
+  "cell": {
+    "avatarPlaceholderBg": "#353535"
   },
   "color": {
     "bg": {
@@ -493,6 +534,11 @@ export const values = {
       "#FFB51C"
     ]
   },
+  "homeIndicator": {
+    "barColorDark": "#FFFFFF",
+    "barColorLight": "#000000",
+    "barWidth": "134px"
+  },
   "layout": {
     "safeArea": {
       "bottom": "34px",
@@ -501,6 +547,15 @@ export const values = {
     "screen": {
       "width": "375px"
     }
+  },
+  "navBar": {
+    "badgeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "9px",
+      "lineHeight": "10px",
+      "fontWeight": 600
+    },
+    "sideWidth": "125px"
   },
   "opacity": {
     "disabled": 0.4,
@@ -637,6 +692,22 @@ export const values = {
     "page": {
       "gutter": "9px"
     }
+  },
+  "statusBar": {
+    "height": "59px",
+    "pillBg": "#000000",
+    "pillHeight": "37px",
+    "pillWidth": "125px",
+    "timeText": {
+      "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
+      "fontSize": "17px",
+      "lineHeight": "22px",
+      "fontWeight": 600
+    }
+  },
+  "tag": {
+    "bgBlueSubtle": "#F2FAFF",
+    "bgRedSubtle": "#FFF5F5"
   },
   "text": {
     "header": {
@@ -852,6 +923,20 @@ export const values = {
         "lineHeight": "14px",
         "fontWeight": 400
       }
+    }
+  },
+  "titleTag": {
+    "textLg": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "textSm": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "11px",
+      "fontWeight": 500
     }
   },
   "z": {
@@ -1483,5 +1568,61 @@ export const values = {
       "toast": 300
     }
   },
-  "component": {}
+  "component": {
+    "button": {
+      "labelMd": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      }
+    },
+    "cell": {
+      "avatarPlaceholderBg": "#353535"
+    },
+    "homeIndicator": {
+      "barColorDark": "#FFFFFF",
+      "barColorLight": "#000000",
+      "barWidth": "134px"
+    },
+    "navBar": {
+      "badgeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": 600
+      },
+      "sideWidth": "125px"
+    },
+    "statusBar": {
+      "height": "59px",
+      "pillBg": "#000000",
+      "pillHeight": "37px",
+      "pillWidth": "125px",
+      "timeText": {
+        "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "17px",
+        "lineHeight": "22px",
+        "fontWeight": 600
+      }
+    },
+    "tag": {
+      "bgBlueSubtle": "#F2FAFF",
+      "bgRedSubtle": "#FFF5F5"
+    },
+    "titleTag": {
+      "textLg": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "textSm": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "11px",
+        "fontWeight": 500
+      }
+    }
+  }
 }

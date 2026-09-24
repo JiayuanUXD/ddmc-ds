@@ -1,0 +1,20 @@
+{
+  "button": {
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮·文字·中号",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值"
+    }
+  }
+}

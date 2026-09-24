@@ -1843,6 +1843,127 @@
         "label": "层级·轻提示"
       }
     },
-    "Component": {}
+    "Component": {
+      "button/label-md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值",
+        "label": "按钮·文字·中号"
+      },
+      "cell/avatar-placeholder-bg": {
+        "$type": "color",
+        "$value": "#353535",
+        "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间），按 CLAUDE.md 的 Figma 专属值惯例登记为组件值而不是就近取整",
+        "label": "列表行·头像占位背景"
+      },
+      "home-indicator/bar-color-dark": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$description": "mode=dark（深色页面）时的白色横条，取值与 color.bg.card 相同但语义不同（页面背景 vs 横条颜色），独立登记",
+        "label": "横条·深色页面横条颜色"
+      },
+      "home-indicator/bar-color-light": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "mode=light（浅色页面）时的黑色横条",
+        "label": "横条·浅色页面横条颜色"
+      },
+      "home-indicator/bar-width": {
+        "$type": "dimension",
+        "$value": "134px",
+        "$description": "ddds HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（与 ddds 34px 一致）",
+        "label": "横条·宽度"
+      },
+      "nav-bar/badge-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.9}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.semibold}"
+        },
+        "$description": "ddds 标题栏购物车角标数字：9px/10px、字重 semibold，现有组合文字样式没有这个字号",
+        "label": "标题栏·购物车角标文字"
+      },
+      "nav-bar/side-width": {
+        "$type": "dimension",
+        "$value": "125px",
+        "$description": "ddds 标题栏左右两栏的固定宽度，是该组件专属的结构尺寸，tokens/README 已预留为组件值",
+        "label": "标题栏·侧栏宽度"
+      },
+      "status-bar/height": {
+        "$type": "dimension",
+        "$value": "59px",
+        "$description": "ddds 状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值",
+        "label": "状态栏·高度"
+      },
+      "status-bar/pill-bg": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "Dynamic Island 胶囊固定为纯黑，不随 theme 切换；语义层没有暴露 neutral.1000 对应的背景工具类",
+        "label": "状态栏·灵动岛背景"
+      },
+      "status-bar/pill-height": {
+        "$type": "dimension",
+        "$value": "37px",
+        "label": "状态栏·灵动岛高度"
+      },
+      "status-bar/pill-width": {
+        "$type": "dimension",
+        "$value": "125px",
+        "$description": "ddds 状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记",
+        "label": "状态栏·灵动岛宽度"
+      },
+      "status-bar/time-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": "17px",
+          "lineHeight": "22px",
+          "fontWeight": 600
+        },
+        "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯；letter-spacing -0.41 因 typography 组合暂不支持该字段而省略（仅影响 mockup 专用组件的观感）",
+        "label": "状态栏·时间文字"
+      },
+      "tag/bg-blue-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$description": "ddds 标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值",
+        "label": "标签·蓝色浅底"
+      },
+      "tag/bg-red-subtle": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$description": "ddds 标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值",
+        "label": "标签·红色浅底"
+      },
+      "title-tag/text-lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 标题前标签「大」尺寸（商详页）：12px/14px、字重 medium",
+        "label": "标题前标签·文字·大"
+      },
+      "title-tag/text-sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.11}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合",
+        "label": "标题前标签·文字·小"
+      }
+    }
   }
 }

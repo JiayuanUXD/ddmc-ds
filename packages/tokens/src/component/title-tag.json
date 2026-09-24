@@ -1,0 +1,36 @@
+{
+  "title-tag": {
+    "text-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.11}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题前标签·文字·小",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合"
+    },
+    "text-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题前标签·文字·大",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 标题前标签「大」尺寸（商详页）：12px/14px、字重 medium"
+    }
+  }
+}

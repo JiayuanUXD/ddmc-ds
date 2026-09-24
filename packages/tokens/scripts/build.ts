@@ -294,9 +294,12 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   // 不把子字段展开成字面量——展开会绕过 tokens.css 的 CSS 变量，违反阶段方案 §3.3「主题里的值都引用
   // tokens.css 变量」的约束。若某个组合样式将来带 letter-spacing，需要 tokens.css 里也有对应变量
   // （如 --text-<样式>-letter-spacing）才能在这里引用；目前没有任何样式带 letter-spacing，不虚构。
+  // 组件值也可以是 typography 类型（如 button.label-md），但它们的第一段是组件名而不是 "text"，
+  // computeUtilities 不会为它们生成 type-* 工具类（按设计只在 vars.<组件>.<字段> 里以 CSS 变量引用使用）；
+  // 这里按 utilities 是否存在跳过，不假设每个 typography 条目都有工具类。
   for (const e of nonPrimitive) {
-    if (e.type !== 'typography') continue
-    const u = e.utilities![0]!
+    if (e.type !== 'typography' || !e.utilities) continue
+    const u = e.utilities[0]!
     lines.push(`@utility ${u} {`)
     lines.push(`  font: var(${e.cssVar});`)
     lines.push('}')

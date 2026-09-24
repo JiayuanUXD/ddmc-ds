@@ -1,0 +1,37 @@
+{
+  "home-indicator": {
+    "bar-width": {
+      "$type": "dimension",
+      "$value": "134px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "横条·宽度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（与 ddds 34px 一致）"
+    },
+    "bar-color-light": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "横条·浅色页面横条颜色",
+          "provisional": true
+        }
+      },
+      "$description": "mode=light（浅色页面）时的黑色横条"
+    },
+    "bar-color-dark": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "横条·深色页面横条颜色",
+          "provisional": true
+        }
+      },
+      "$description": "mode=dark（深色页面）时的白色横条，取值与 color.bg.card 相同但语义不同（页面背景 vs 横条颜色），独立登记"
+    }
+  }
+}

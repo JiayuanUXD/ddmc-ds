@@ -1,0 +1,63 @@
+{
+  "status-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "59px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值"
+    },
+    "pill-width": {
+      "$type": "dimension",
+      "$value": "125px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·灵动岛宽度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记"
+    },
+    "pill-height": {
+      "$type": "dimension",
+      "$value": "37px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·灵动岛高度",
+          "provisional": true
+        }
+      }
+    },
+    "pill-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·灵动岛背景",
+          "provisional": true
+        }
+      },
+      "$description": "Dynamic Island 胶囊固定为纯黑，不随 theme 切换；语义层没有暴露 neutral.1000 对应的背景工具类"
+    },
+    "time-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "17px",
+        "lineHeight": "22px",
+        "fontWeight": 600
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·时间文字",
+          "provisional": true
+        }
+      },
+      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯；letter-spacing -0.41 因 typography 组合暂不支持该字段而省略（仅影响 mockup 专用组件的观感）"
+    }
+  }
+}

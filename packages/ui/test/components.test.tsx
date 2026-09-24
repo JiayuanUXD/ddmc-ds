@@ -1,0 +1,119 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { Button } from '../src/button/Button.js'
+import { buttonContract } from '../src/button/button.contract.js'
+import { Cell } from '../src/cell/Cell.js'
+import { cellContract } from '../src/cell/cell.contract.js'
+import { HomeIndicator } from '../src/home-indicator/HomeIndicator.js'
+import { homeIndicatorContract } from '../src/home-indicator/home-indicator.contract.js'
+import { NavBar } from '../src/nav-bar/NavBar.js'
+import { navBarContract } from '../src/nav-bar/nav-bar.contract.js'
+import { StatusBar } from '../src/status-bar/StatusBar.js'
+import { statusBarContract } from '../src/status-bar/status-bar.contract.js'
+import { Tag } from '../src/tag/Tag.js'
+import { tagContract } from '../src/tag/tag.contract.js'
+import { TitleTag } from '../src/title-tag/TitleTag.js'
+import { titleTagContract } from '../src/title-tag/title-tag.contract.js'
+
+function expectMarkers(html: string, contract: { name: string; version: string }): void {
+  expect(html).toContain(`data-ddmc-component="${contract.name}"`)
+  expect(html).toContain(`data-ddmc-version="${contract.version}"`)
+}
+
+describe('Button', () => {
+  it('渲染默认变体：原生 button、文案、观测标记', () => {
+    const html = renderToStaticMarkup(<Button>去结算</Button>)
+    expect(html).toContain('<button')
+    expect(html).toContain('去结算')
+    expectMarkers(html, buttonContract)
+  })
+
+  it('disabled 时原生 disabled 属性存在', () => {
+    const html = renderToStaticMarkup(<Button disabled>去结算</Button>)
+    expect(html).toMatch(/<button[^>]*\sdisabled(=""|\s|>)/)
+  })
+
+  it('不传 disabled 时不带 disabled 属性', () => {
+    const html = renderToStaticMarkup(<Button>去结算</Button>)
+    expect(html).not.toMatch(/\sdisabled(=""|\s|>)/)
+  })
+})
+
+describe('Tag', () => {
+  it('渲染默认变体：文案、观测标记', () => {
+    const html = renderToStaticMarkup(<Tag>自营</Tag>)
+    expect(html).toContain('自营')
+    expectMarkers(html, tagContract)
+  })
+})
+
+describe('TitleTag', () => {
+  it('渲染默认变体：业务锁定文案、观测标记', () => {
+    const html = renderToStaticMarkup(<TitleTag type="frenzy" />)
+    expect(html).toContain('疯抢')
+    expectMarkers(html, titleTagContract)
+  })
+
+  it('类型与文案锁定，7 种类型各自渲染对应中文', () => {
+    const cases: Array<[string, string]> = [
+      ['frenzy', '疯抢'],
+      ['presale', '预售'],
+      ['new', '新品'],
+      ['trend', '趋势'],
+      ['momSelect', '宝妈严选'],
+      ['dingdongPick', '叮咚心选'],
+      ['meiQiLin', '美麒麟'],
+    ]
+    for (const [type, label] of cases) {
+      const html = renderToStaticMarkup(<TitleTag type={type as never} />)
+      expect(html).toContain(label)
+    }
+  })
+})
+
+describe('Cell', () => {
+  it('渲染默认变体：主标题、观测标记', () => {
+    const html = renderToStaticMarkup(<Cell title="家" subtitle="上海市浦东新区" />)
+    expect(html).toContain('家')
+    expect(html).toContain('上海市浦东新区')
+    expectMarkers(html, cellContract)
+  })
+
+  it('trailing="button" 渲染按钮文案', () => {
+    const html = renderToStaticMarkup(<Cell title="满减活动" trailing="button" buttonText="去凑单" />)
+    expect(html).toContain('去凑单')
+  })
+})
+
+describe('NavBar', () => {
+  it('渲染默认变体：标题、观测标记', () => {
+    const html = renderToStaticMarkup(<NavBar title="商品详情" />)
+    expect(html).toContain('商品详情')
+    expectMarkers(html, navBarContract)
+  })
+
+  it('appearance="immersive" 与 "standard" 都能渲染', () => {
+    expect(() => renderToStaticMarkup(<NavBar title="x" appearance="immersive" />)).not.toThrow()
+    expect(() => renderToStaticMarkup(<NavBar title="x" appearance="standard" />)).not.toThrow()
+  })
+
+  it('showCart 且 cartBadge > 0 时显示角标数字', () => {
+    const html = renderToStaticMarkup(<NavBar title="商详" showCart cartBadge={5} />)
+    expect(html).toContain('5')
+  })
+})
+
+describe('StatusBar', () => {
+  it('渲染默认变体：时间文案、观测标记', () => {
+    const html = renderToStaticMarkup(<StatusBar />)
+    expect(html).toContain('9:41')
+    expectMarkers(html, statusBarContract)
+  })
+})
+
+describe('HomeIndicator', () => {
+  it('渲染默认变体：观测标记', () => {
+    const html = renderToStaticMarkup(<HomeIndicator />)
+    expectMarkers(html, homeIndicatorContract)
+  })
+})

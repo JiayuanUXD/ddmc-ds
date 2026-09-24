@@ -1,0 +1,31 @@
+{
+  "nav-bar": {
+    "side-width": {
+      "$type": "dimension",
+      "$value": "125px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题栏·侧栏宽度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 标题栏左右两栏的固定宽度，是该组件专属的结构尺寸，tokens/README 已预留为组件值"
+    },
+    "badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.9}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题栏·购物车角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 标题栏购物车角标数字：9px/10px、字重 semibold，现有组合文字样式没有这个字号"
+    }
+  }
+}

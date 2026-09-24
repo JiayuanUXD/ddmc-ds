@@ -1,5 +1,7 @@
 :root {
   --blur-glass: 9.7px;
+  --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --cell-avatar-placeholder-bg: #353535;
   --color-bg-brand: #00B740;
   --color-bg-brand-subtle: #F2FBF5;
   --color-bg-card: #FFFFFF;
@@ -43,9 +45,14 @@
   --gradient-promo-red: linear-gradient(90deg, #FF5758, #EF3D3E);
   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F, #FF3333);
   --gradient-promo-yellow: linear-gradient(90deg, #FFC745, #FFB51C);
+  --home-indicator-bar-color-dark: #FFFFFF;
+  --home-indicator-bar-color-light: #000000;
+  --home-indicator-bar-width: 134px;
   --layout-safe-area-bottom: 34px;
   --layout-safe-area-top: 44px;
   --layout-screen-width: 375px;
+  --nav-bar-badge-text: 600 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --nav-bar-side-width: 125px;
   --opacity-disabled: 0.4;
   --opacity-mask: 0.5;
   --radius-0: 0px;
@@ -140,6 +147,13 @@
   --space-9: 9px;
   --space-card-padding: 9px;
   --space-page-gutter: 9px;
+  --status-bar-height: 59px;
+  --status-bar-pill-bg: #000000;
+  --status-bar-pill-height: 37px;
+  --status-bar-pill-width: 125px;
+  --status-bar-time-text: 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif;
+  --tag-bg-blue-subtle: #F2FAFF;
+  --tag-bg-red-subtle: #FFF5F5;
   --text-header-14: 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-16: 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-18: 500 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -174,6 +188,8 @@
   --text-standard-9: 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-strike-10: 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-strike-12: 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --z-base: 0;
   --z-overlay: 100;
   --z-sheet: 200;
