@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { readJsonFile } from './json-file.js'
 import { z } from './zod-zh.js'
 
 const sourceSchema = z.object({
@@ -36,7 +37,7 @@ export function parseCensusConfig(data: unknown, source = '普查配置'): Censu
 }
 
 export function loadCensusConfig(path: string): CensusConfig {
-  return parseCensusConfig(JSON.parse(readFileSync(path, 'utf8')), path)
+  return parseCensusConfig(readJsonFile(path, '普查配置'), path)
 }
 
 const TOKEN_HINT =
@@ -49,9 +50,11 @@ export function loadToken(root: string, env: NodeJS.ProcessEnv = process.env): s
   const file = join(root, '.env.local')
   if (existsSync(file)) {
     for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
-      const m = /^\s*FIGMA_TOKEN\s*=\s*(.*?)\s*$/.exec(line)
+      const m = /^\s*(?:export\s+)?FIGMA_TOKEN\s*=\s*(.*?)\s*$/.exec(line)
       if (!m) continue
-      const value = m[1].replace(/^(['"])(.*)\1$/, '$2').trim()
+      const quoted = /^(['"])([\s\S]*)\1$/.exec(m[1])
+      // 未加引号时，去掉以「空白 + #」开头的行内注释；加了引号则原样保留引号内的内容
+      const value = (quoted ? quoted[2] : m[1].replace(/\s+#.*$/, '')).trim()
       if (value) return value
     }
   }

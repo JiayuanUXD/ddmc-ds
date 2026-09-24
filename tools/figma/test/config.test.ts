@@ -45,4 +45,19 @@ describe('loadToken', () => {
   it('都没有时给出中文提示', () => {
     expect(() => loadToken(dir(), {})).toThrow('未找到 FIGMA_TOKEN')
   })
+  it('支持 export 前缀', () => {
+    const root = dir()
+    writeFileSync(join(root, '.env.local'), 'export FIGMA_TOKEN=figd_export\n')
+    expect(loadToken(root, {})).toBe('figd_export')
+  })
+  it('未加引号时去掉行内注释（# 前有空白）', () => {
+    const root = dir()
+    writeFileSync(join(root, '.env.local'), 'FIGMA_TOKEN=figd_file # 说明文字\n')
+    expect(loadToken(root, {})).toBe('figd_file')
+  })
+  it('加引号时 # 之后的内容不当作注释处理', () => {
+    const root = dir()
+    writeFileSync(join(root, '.env.local'), 'FIGMA_TOKEN="figd_file # not a comment"\n')
+    expect(loadToken(root, {})).toBe('figd_file # not a comment')
+  })
 })

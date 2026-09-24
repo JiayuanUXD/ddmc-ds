@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { loadPending } from '@ddmc-ds/governance'
 import { describe, expect, it } from 'vitest'
+import { FigmaClient } from '../src/client.js'
 import { parseCensusConfig } from '../src/config.js'
 import { downloadStructureImages, imageFileName, nodeIdFromImageFile } from '../src/images.js'
 import { parseSnapRules } from '../src/rules.js'
@@ -105,6 +106,39 @@ describe('runCensus', () => {
     expect(second.requests).toBe(0)
     expect(second.result.images).toEqual(first.result.images)
     expect(readFileSync(join(outDir, 'report.html'), 'utf8')).toContain('候选组件')
+  })
+
+  it('联网刷新了文件版本（如单独跑过 pnpm census pages）后，离线仍能用旧快照跑通', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
+
+    // 模拟之后单独联网跑了一次 pnpm census pages，文件版本已经变化，meta.json 被刷新
+    const bumpedFetch = (async (input: string | URL | Request) => {
+      const url = new URL(String(input))
+      if (url.pathname === '/v1/files/UIKIT') {
+        return new Response(
+          JSON.stringify({
+            name: 'UI-Kits',
+            version: '9',
+            lastModified: '2026-09-25',
+            document: { id: '0:0', type: 'DOCUMENT', children: FILES.UIKIT.pages.map((p) => ({ id: p.id, name: p.name })) },
+          }),
+        )
+      }
+      throw new Error(`意外的请求：${url}`)
+    }) as typeof fetch
+    const pagesClient = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl: bumpedFetch })
+    expect((await pagesClient.getFileMeta('UIKIT')).version).toBe('9')
+
+    const offlineFetch = (async () => {
+      throw new Error('离线时不应访问网络')
+    }) as typeof fetch
+    const second = await runCensus({ root, cacheDir, config, rules, offline: true, images: false, date: '2026-09-24', token: null, fetchImpl: offlineFetch, log: () => {} })
+    expect(second.requests).toBe(0)
+    expect(second.result.structures.candidates[0].count).toBe(first.result.structures.candidates[0].count)
+    expect(second.result.sources[0].version).toBe('7')
   })
 })
 

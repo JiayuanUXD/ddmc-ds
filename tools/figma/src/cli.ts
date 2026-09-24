@@ -10,13 +10,15 @@ import { runCensus } from './run.js'
 
 const USAGE = `用法：
   pnpm census pages                                   列出各来源文件的页面，以及是否纳入普查（✓）
-  pnpm census run [--offline] [--no-images] [--date YYYY-MM-DD]
+  pnpm census run [--offline] [--refresh] [--no-images] [--date YYYY-MM-DD]
                                                       执行普查，输出到 governance/census/<日期>/
     --offline     只用本地缓存，不访问 Figma（调整规则后重新分析时用）
+    --refresh     忽略节点与页面缓存，重新抓取并覆盖缓存
     --no-images   不下载候选组件截图`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
+  refresh: { type: 'boolean', default: false },
   'no-images': { type: 'boolean', default: false },
   date: { type: 'string' },
 } as const
@@ -56,6 +58,7 @@ export async function main(argv: string[]): Promise<number> {
       config,
       rules: loadSnapRules(join(TOOL_ROOT, 'snap-rules.json')),
       offline,
+      refresh: values.refresh === true,
       images: values['no-images'] !== true,
       date,
       token: offline ? null : loadToken(REPO_ROOT),

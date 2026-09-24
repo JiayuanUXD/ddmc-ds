@@ -31,7 +31,7 @@ function result(): AnalysisResult {
   return {
     ...core,
     generatedAt: '2026-09-24T10:00:00.000Z',
-    sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'] }],
+    sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'], versions: ['1'] }],
     images: {},
   }
 }
@@ -90,7 +90,7 @@ describe('renderMarkdown', () => {
     const r: AnalysisResult = {
       ...core,
       generatedAt: '2026-09-24T10:00:00.000Z',
-      sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'] }],
+      sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'], versions: ['1'] }],
       images: {},
     }
     const md = renderMarkdown(r)

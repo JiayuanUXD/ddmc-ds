@@ -1,6 +1,6 @@
 import { colorKey, hexToRgb } from './color.js'
 import { GROUP_LABELS, groupAnchor } from './labels.js'
-import { figmaLink, pct, sampleIndex, typographyLabel } from './report-md.js'
+import { figmaLink, MULTI_VERSION_NOTE, pct, sampleIndex, typographyLabel, versionsCell } from './report-md.js'
 import type {
   AnalysisResult, ColorCluster, ColorValue, GradientValue, NumericScale, ShadowValue, SourceRef, StructureGroup, TypographyValue,
 } from './types.js'
@@ -108,8 +108,9 @@ export function renderHtml(r: AnalysisResult): string {
       ].join('')}</div>` +
       table(
         ['来源', '文件', '角色', '版本', '扫描的页面'],
-        r.sources.map((s) => [esc(s.label), esc(s.fileName), s.role === 'library' ? '组件库' : '页面', esc(s.version), esc(s.pages.join('、'))]),
-      ),
+        r.sources.map((s) => [esc(s.label), esc(s.fileName), s.role === 'library' ? '组件库' : '页面', esc(versionsCell(s)), esc(s.pages.join('、'))]),
+      ) +
+      (r.sources.some((s) => s.versions.length > 1) ? `<p class="muted">${esc(MULTI_VERSION_NOTE)}</p>` : ''),
   })
 
   // 各分组覆盖率

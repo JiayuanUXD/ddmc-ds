@@ -19,6 +19,8 @@ export interface RunOptions {
   config: CensusConfig
   rules: SnapRules
   offline: boolean
+  /** 忽略节点缓存与页面缓存，重新抓取并覆盖缓存 */
+  refresh?: boolean
   images: boolean
   /** YYYY-MM-DD，决定输出目录 */
   date: string
@@ -40,6 +42,7 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
     token: o.token,
     cacheDir: o.cacheDir,
     offline: o.offline,
+    refresh: o.refresh,
     minIntervalMs: o.config.minIntervalMs,
     fetchImpl: o.fetchImpl,
     sleep: o.sleep,
@@ -48,11 +51,13 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
 
   const infos: SourceInfo[] = []
   const trees: SourceTree[] = []
+  const versionsBySource: string[][] = []
   for (const source of o.config.sources) {
     o.log(`读取「${source.label}」…`)
-    const fetched = await fetchSource(client, source, { batchSize: o.config.batchSize, log: o.log })
+    const fetched = await fetchSource(client, source, { batchSize: o.config.batchSize, offline: o.offline, cacheDir: o.cacheDir, log: o.log })
     infos.push(fetched.info)
     trees.push(...fetched.trees)
+    versionsBySource.push(fetched.versions)
   }
 
   o.log('分析取值与结构…')
@@ -75,13 +80,14 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
   const result: AnalysisResult = {
     ...core,
     generatedAt: new Date().toISOString(),
-    sources: infos.map((i) => ({
+    sources: infos.map((i, idx) => ({
       label: i.label,
       fileKey: i.fileKey,
       fileName: i.fileName,
       role: i.role,
       version: i.version,
       pages: i.pages.filter((p) => p.selected).map((p) => p.name),
+      versions: versionsBySource[idx],
     })),
     images,
   }

@@ -307,6 +307,8 @@ export interface SourceSummary {
   role: SourceRole
   version: string
   pages: string[]
+  /** 用到的节点里，不同 fetchedVersion 的去重列表；多于一个说明数据来自多个文件版本 */
+  versions: string[]
 }
 
 export interface AnalysisResult extends AnalysisCore {

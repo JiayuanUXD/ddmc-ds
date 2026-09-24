@@ -1,6 +1,6 @@
 import { colorKey } from './color.js'
 import { GROUP_LABELS } from './labels.js'
-import type { AnalysisResult, SourceRef, TypographyValue, ValueStat } from './types.js'
+import type { AnalysisResult, SourceRef, SourceSummary, TypographyValue, ValueStat } from './types.js'
 
 export function pct(x: number): string {
   return `${(x * 100).toFixed(1)}%`
@@ -35,6 +35,13 @@ export function mdCode(s: string): string {
   const padded = s.startsWith('`') || s.endsWith('`') ? ` ${s} ` : s
   return cell(`${fence}${padded}${fence}`)
 }
+
+/** 版本列：只有一个 fetchedVersion 时显示来源版本，多个时列出全部（说明数据跨了文件版本） */
+export function versionsCell(s: Pick<SourceSummary, 'version' | 'versions'>): string {
+  return s.versions.length > 1 ? s.versions.join('、') : s.version
+}
+
+export const MULTI_VERSION_NOTE = '数据来自多个文件版本，可用 --refresh 重新抓取'
 
 function where(ref: SourceRef | undefined): string {
   if (!ref) return '—'
@@ -71,7 +78,7 @@ export function renderMarkdown(r: AnalysisResult): string {
   push('## 概览', '')
   table(
     ['来源', '文件', '角色', '版本', '扫描的页面'],
-    r.sources.map((s) => [cell(s.label), cell(s.fileName), s.role === 'library' ? '组件库' : '页面', cell(s.version), cell(s.pages.join('、'))]),
+    r.sources.map((s) => [cell(s.label), cell(s.fileName), s.role === 'library' ? '组件库' : '页面', cell(versionsCell(s)), cell(s.pages.join('、'))]),
   )
   const frames = r.stats.sources.reduce((sum, s) => sum + s.frames, 0)
   push(
@@ -79,6 +86,7 @@ export function renderMarkdown(r: AnalysisResult): string {
     `- 取值共 ${r.occurrenceCount} 次，已绑定 Figma 变量或样式的 ${r.boundCount} 次（${pct(r.occurrenceCount ? r.boundCount / r.occurrenceCount : 0)}）`,
     `- 有 2 个以上子节点的容器 ${r.stats.containers} 个，其中使用自动布局的 ${r.stats.autoLayoutContainers} 个（${pct(r.stats.containers ? r.stats.autoLayoutContainers / r.stats.containers : 0)}）`,
     `- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：${pct(r.snap.overall)}`,
+    ...(r.sources.some((s) => s.versions.length > 1) ? [`- ${MULTI_VERSION_NOTE}`] : []),
     '',
   )
 

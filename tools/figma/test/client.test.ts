@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -8,13 +8,13 @@ type Reply = Response | ((url: string) => Response)
 const json = (body: unknown, init: ResponseInit = {}) => new Response(JSON.stringify(body), { status: 200, ...init })
 
 function setup(replies: Reply[], extra: Partial<FigmaClientOptions> = {}) {
-  const calls: { url: string; token: string | null }[] = []
+  const calls: { url: string; token: string | null; init?: RequestInit }[] = []
   const sleeps: number[] = []
   let t = 0
   const queue = [...replies]
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input)
-    calls.push({ url, token: new Headers(init?.headers).get('x-figma-token') })
+    calls.push({ url, token: new Headers(init?.headers).get('x-figma-token'), init })
     const next = queue.shift()
     if (!next) throw new Error(`意外的请求：${url}`)
     return typeof next === 'function' ? next(url) : next
@@ -35,7 +35,7 @@ function setup(replies: Reply[], extra: Partial<FigmaClientOptions> = {}) {
   return { client, calls, sleeps, cacheDir }
 }
 
-const META = { name: '文件', version: '42', lastModified: '2026-09-24', document: { children: [{ id: '0:1', name: '页面甲', type: 'CANVAS' }] } }
+const META = { name: '文件', version: '42', lastModified: '2026-09-24', document: { children: [{ id: '0:1', name: '页面甲' }] } }
 const NODES = { nodes: { '1:2': { document: { id: '1:2', name: '屏', type: 'FRAME' } } } }
 
 describe('FigmaClient', () => {
@@ -99,5 +99,101 @@ describe('FigmaClient', () => {
     expect(calls[0].token).toBeNull()
     expect(existsSync(dest)).toBe(true)
     expect(readFileSync(dest)).toHaveLength(4)
+  })
+
+  it('按节点缓存：getNodesBatch 第二次只请求缺失的 id', async () => {
+    const { client, calls } = setup([
+      json({ nodes: { '1:1': { document: { id: '1:1', name: 'A', type: 'FRAME' } }, '1:2': { document: { id: '1:2', name: 'B', type: 'FRAME' } } } }),
+      json({ nodes: { '1:3': { document: { id: '1:3', name: 'C', type: 'FRAME' } } } }),
+    ])
+    const first = await client.getNodesBatch('F', ['1:1', '1:2'], '42')
+    expect(first['1:1'].document.name).toBe('A')
+    expect(first['1:1'].fetchedVersion).toBe('42')
+    const second = await client.getNodesBatch('F', ['1:2', '1:3'], '42')
+    expect(second['1:2'].document.name).toBe('B')
+    expect(second['1:3'].document.name).toBe('C')
+    expect(calls).toHaveLength(2)
+    expect(new URL(calls[1].url).searchParams.get('ids')).toBe('1:3')
+  })
+
+  it('改变 batchSize 传入的分组不影响缓存命中（同一批里已缓存的 id 不重新请求）', async () => {
+    const { client, calls } = setup([
+      json({ nodes: { '1:1': { document: { id: '1:1', name: 'A', type: 'FRAME' } } } }),
+      json({ nodes: { '1:2': { document: { id: '1:2', name: 'B', type: 'FRAME' } } } }),
+    ])
+    await client.getNodesBatch('F', ['1:1'], '42')
+    await client.getNodesBatch('F', ['1:2'], '42')
+    expect(calls).toHaveLength(2)
+    const third = await client.getNodesBatch('F', ['1:1', '1:2'], '42')
+    expect(calls).toHaveLength(2)
+    expect(Object.keys(third)).toEqual(['1:1', '1:2'])
+  })
+
+  it('--refresh 时忽略节点缓存重新抓取', async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const calls: string[] = []
+    const responses = [json(NODES), json(NODES)]
+    const fetchImpl = (async (input: string | URL | Request) => {
+      calls.push(String(input))
+      const next = responses.shift()
+      if (!next) throw new Error('意外的请求')
+      return next
+    }) as typeof fetch
+    const client1 = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl })
+    await client1.getNodesBatch('F', ['1:2'], '42')
+    expect(calls).toHaveLength(1)
+    const client2 = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl, refresh: true })
+    await client2.getNodesBatch('F', ['1:2'], '42')
+    expect(calls).toHaveLength(2)
+  })
+
+  it('网络错误（TypeError）按退避重试后成功', async () => {
+    let n = 0
+    const fetchImpl = (async () => {
+      n++
+      if (n === 1) throw new TypeError('fetch failed')
+      return json(META)
+    }) as typeof fetch
+    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const sleeps: number[] = []
+    const client = new FigmaClient({
+      token: 'TOKEN',
+      cacheDir,
+      minIntervalMs: 0,
+      fetchImpl,
+      sleep: async (ms) => {
+        sleeps.push(ms)
+      },
+    })
+    const meta = await client.getFileMeta('F')
+    expect(meta.version).toBe('42')
+    expect(sleeps).toEqual([1000])
+    expect(n).toBe(2)
+  })
+
+  it('网络错误重试耗尽后报中文错误，带上原始信息', async () => {
+    const fetchImpl = (async () => {
+      throw new TypeError('boom')
+    }) as typeof fetch
+    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const client = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, maxRetries: 1, fetchImpl, sleep: async () => {} })
+    await expect(client.getFileMeta('F')).rejects.toThrow('网络请求失败')
+    await expect(client.getFileMeta('F')).rejects.toThrow('boom')
+  })
+
+  it('接口请求带 redirect: error，令牌不外泄给重定向目标', async () => {
+    const { client, calls } = setup([json(META)])
+    await client.getFileMeta('F')
+    expect(calls[0].init?.redirect).toBe('error')
+  })
+
+  it('缓存文件损坏时报中文路径错误', async () => {
+    const { client, cacheDir } = setup([json({ nodes: { '1:2': { document: { id: '1:2', name: 'X', type: 'FRAME' } } } })])
+    await client.getNodesBatch('F', ['1:2'], '42')
+    const file = join(cacheDir, 'F', 'nodes', '1-2.json')
+    expect(existsSync(file)).toBe(true)
+    writeFileSync(file, '{not json')
+    await expect(client.getNode('F', '1:2')).rejects.toThrow('不是合法的 JSON')
+    await expect(client.getNode('F', '1:2')).rejects.toThrow(file)
   })
 })

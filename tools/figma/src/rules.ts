@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readJsonFile } from './json-file.js'
 import { z } from './zod-zh.js'
 
 const exact = z.object({ mode: z.literal('exact') })
@@ -35,5 +35,5 @@ export function parseSnapRules(data: unknown, source = '取舍规则'): SnapRule
 }
 
 export function loadSnapRules(path: string): SnapRules {
-  return parseSnapRules(JSON.parse(readFileSync(path, 'utf8')), path)
+  return parseSnapRules(readJsonFile(path, '取舍规则'), path)
 }
