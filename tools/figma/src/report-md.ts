@@ -22,9 +22,23 @@ export function sampleIndex(values: ValueStat[]): Map<string, SourceRef | undefi
 /** 表格单元格里的纯文本：转义竖线、去掉换行 */
 const cell = (s: string | number): string => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
 
+/** 链接文字：先转义反斜杠与方括号（否则会破坏 `[text](url)` 语法），再套用与 cell() 相同的竖线、换行处理 */
+export function mdLinkText(s: string): string {
+  return cell(s.replace(/\\/g, '\\\\').replace(/\[/g, '\\[').replace(/\]/g, '\\]'))
+}
+
+/** 行内代码片段：围栏比 s 中最长的连续反引号多一个；首尾是反引号时两侧各补一个空格；同时按 cell() 处理竖线与换行 */
+export function mdCode(s: string): string {
+  const runs = s.match(/`+/g) ?? []
+  const maxRun = runs.reduce((max, run) => Math.max(max, run.length), 0)
+  const fence = '`'.repeat(maxRun + 1)
+  const padded = s.startsWith('`') || s.endsWith('`') ? ` ${s} ` : s
+  return cell(`${fence}${padded}${fence}`)
+}
+
 function where(ref: SourceRef | undefined): string {
   if (!ref) return '—'
-  return `[${cell(ref.frameName ?? ref.pageName)} / ${cell(ref.nodeName)}](${figmaLink(ref.fileKey, ref.nodeId)})`
+  return `[${mdLinkText(ref.frameName ?? ref.pageName)} / ${mdLinkText(ref.nodeName)}](${figmaLink(ref.fileKey, ref.nodeId)})`
 }
 
 function steps(list: { value: unknown; count: number }[]): string {
@@ -78,7 +92,7 @@ export function renderMarkdown(r: AnalysisResult): string {
   push(`## 颜色（候选 ${colors.clusters.length} 个，低频 ${colors.lowFrequency.length} 个）`, '')
   table(
     ['ID', '代表色', '出现次数', '组内取值数', '已绑定占比'],
-    colors.clusters.slice(0, 40).map((c) => [c.id, `\`${colorKey(c.representative)}\``, c.count, c.members.length, pct(c.boundRatio)]),
+    colors.clusters.slice(0, 40).map((c) => [c.id, mdCode(colorKey(c.representative)), c.count, c.members.length, pct(c.boundRatio)]),
   )
 
   const t = r.candidates.typography
@@ -106,7 +120,7 @@ export function renderMarkdown(r: AnalysisResult): string {
 
   const exactSection = (title: string, items: { id: string; key: string; count: number }[], lowCount: number): void => {
     push(`## ${title}（候选 ${items.length} 个，低频 ${lowCount} 个）`, '')
-    table(['ID', '取值', '出现次数'], items.map((i) => [i.id, `\`${cell(i.key)}\``, i.count]))
+    table(['ID', '取值', '出现次数'], items.map((i) => [i.id, mdCode(i.key), i.count]))
   }
   exactSection('渐变', r.candidates.gradients.items, r.candidates.gradients.lowFrequency.length)
   exactSection('阴影', r.candidates.shadows.items, r.candidates.shadows.lowFrequency.length)
@@ -118,9 +132,9 @@ export function renderMarkdown(r: AnalysisResult): string {
     ['分组', '取值', '出现次数', '最近的候选', '差距', '示例位置'],
     pending.slice(0, 50).map((d) => [
       GROUP_LABELS[d.group],
-      `\`${cell(d.key)}\``,
+      mdCode(d.key),
       d.count,
-      d.target ? `\`${cell(d.target)}\`` : '—',
+      d.target ? mdCode(d.target) : '—',
       d.distance ?? '—',
       where(samples.get(`${d.group}|${d.key}`)),
     ]),

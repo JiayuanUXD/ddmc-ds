@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { analyze, unboundByFrame } from '../src/analyze.js'
 import { renderHtml } from '../src/report-html.js'
-import { figmaLink, renderMarkdown } from '../src/report-md.js'
+import { figmaLink, mdCode, mdLinkText, renderMarkdown } from '../src/report-md.js'
 import { parseSnapRules } from '../src/rules.js'
 import type { AnalysisResult, FigmaNode } from '../src/types.js'
 import { n, occ, solid, tree } from './helpers.js'
@@ -55,6 +55,22 @@ describe('analyze', () => {
   })
 })
 
+describe('mdLinkText', () => {
+  it('转义反斜杠与方括号，并复用 cell 的竖线、换行处理', () => {
+    expect(mdLinkText('旧版[废弃]|x')).toBe('旧版\\[废弃\\]\\|x')
+  })
+})
+
+describe('mdCode', () => {
+  it('围栏比内容里最长的连续反引号多一个', () => {
+    expect(mdCode('a`b')).toBe('``a`b``')
+  })
+
+  it('内容首尾是反引号时两侧补一个空格', () => {
+    expect(mdCode('`x')).toBe('`` `x ``')
+  })
+})
+
 describe('renderMarkdown', () => {
   it('包含概览、覆盖率、颜色、候选组件等章节与 Figma 链接', () => {
     const md = renderMarkdown(result())
@@ -64,6 +80,22 @@ describe('renderMarkdown', () => {
     expect(md).toContain('## 候选组件（1 组')
     expect(md).toContain(figmaLink('FILE', '2:0'))
     expect(figmaLink('FILE', '25699:12512')).toBe('https://www.figma.com/design/FILE/?node-id=25699-12512')
+  })
+
+  it('候选组件示例位置的链接文字转义方括号，不破坏 [text](url) 语法', () => {
+    const pages = tree([
+      n('FRAME', '1:1', { name: '屏一', children: [card('2', '旧版[废弃]'), card('3', '商品卡'), card('4', '商品卡')] }),
+    ])
+    const core = analyze([pages], rules, { minOccurrences: 3, minNodes: 3 })
+    const r: AnalysisResult = {
+      ...core,
+      generatedAt: '2026-09-24T10:00:00.000Z',
+      sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'] }],
+      images: {},
+    }
+    const md = renderMarkdown(r)
+    expect(md).toContain('旧版\\[废弃\\]')
+    expect(md).not.toContain('[屏一 / 旧版[废弃]]')
   })
 })
 
