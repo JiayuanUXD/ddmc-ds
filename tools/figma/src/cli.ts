@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { localDate } from '@ddmc-ds/governance'
 import { FigmaClient, RateLimitError } from './client.js'
 import { loadCensusConfig, loadToken } from './config.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
@@ -10,17 +11,19 @@ import { runCensus } from './run.js'
 
 const USAGE = `用法：
   pnpm census pages                                   列出各来源文件的页面，以及是否纳入普查（✓）
-  pnpm census run [--offline] [--refresh] [--no-images] [--date YYYY-MM-DD]
+  pnpm census run [--offline] [--refresh] [--no-images] [--date YYYY-MM-DD] [--phase N]
                                                       执行普查，输出到 governance/census/<日期>/
     --offline     只用本地缓存，不访问 Figma（调整规则后重新分析时用）
     --refresh     忽略节点与页面缓存，重新抓取并覆盖缓存
-    --no-images   不下载候选组件截图`
+    --no-images   不下载候选组件截图
+    --phase       决定读写哪个阶段的 governance/pending、governance/decisions 文件，默认 0`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
   refresh: { type: 'boolean', default: false },
   'no-images': { type: 'boolean', default: false },
   date: { type: 'string' },
+  phase: { type: 'string', default: '0' },
 } as const
 
 export async function main(argv: string[]): Promise<number> {
@@ -51,9 +54,14 @@ export async function main(argv: string[]): Promise<number> {
     }
 
     const offline = values.offline === true
-    const date = values.date ?? new Date().toISOString().slice(0, 10)
+    const date = values.date ?? localDate()
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       console.error('日期格式应为 YYYY-MM-DD')
+      return 1
+    }
+    const phase = Number(values.phase)
+    if (!Number.isInteger(phase) || phase < 0) {
+      console.error(`阶段编号不对：${values.phase}`)
       return 1
     }
     const outcome = await runCensus({
@@ -65,6 +73,7 @@ export async function main(argv: string[]): Promise<number> {
       refresh: values.refresh === true,
       images: values['no-images'] !== true,
       date,
+      phase,
       token: offline ? null : loadToken(REPO_ROOT),
       log,
     })
@@ -75,7 +84,7 @@ export async function main(argv: string[]): Promise<number> {
       `  候选色 ${r.candidates.colors.clusters.length} 个；文字样式 ${r.candidates.typography.styles.length} 个；` +
         `候选组件 ${r.structures.candidates.length} 组；疑似拆散的实例 ${r.structures.detached.length} 组`,
     )
-    console.log(`  待确认项 ${outcome.pendingCount} 条（governance/pending/phase-0.json）`)
+    console.log(`  待确认项 ${outcome.pendingCount} 条（governance/pending/phase-${phase}.json）`)
     return 0
   } catch (e) {
     console.error(e instanceof RateLimitError ? `限流：${e.message}` : `出错：${(e as Error).message}`)

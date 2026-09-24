@@ -1,7 +1,7 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { loadPending } from '@ddmc-ds/governance'
+import { loadDecisions, loadPending, saveDecisions, savePending } from '@ddmc-ds/governance'
 import { describe, expect, it } from 'vitest'
 import { FigmaClient } from '../src/client.js'
 import { parseCensusConfig } from '../src/config.js'
@@ -107,6 +107,7 @@ describe('runCensus', () => {
       expect(html, `${item.id} 的 ref 锚点 ${anchor} 应存在于 report.html`).toContain(`id="${anchor}"`)
     }
 
+    const pendingAfterFirst = loadPending(root, 0)
     const offlineFetch = (async () => {
       throw new Error('离线时不应访问网络')
     }) as typeof fetch
@@ -114,6 +115,29 @@ describe('runCensus', () => {
     expect(second.requests).toBe(0)
     expect(second.result.images).toEqual(first.result.images)
     expect(readFileSync(join(outDir, 'report.html'), 'utf8')).toContain('候选组件')
+    // 同一天原样重跑：待确认文件不变（幂等）
+    expect(loadPending(root, 0)).toEqual(pendingAfterFirst)
+  })
+
+  it('结构配置变化导致某个候选组件不再够格时，旧的候选组件待确认项会被清理', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
+    const componentId = first.result.structures.candidates[0].id
+    expect(loadPending(root, 0).items.map((i) => i.id)).toContain(componentId)
+
+    const strictConfig = parseCensusConfig({
+      sources: [{ fileKey: 'UIKIT', label: '全链路页面', role: 'pages', pages: ['0:1'] }],
+      minIntervalMs: 0,
+      structure: { minOccurrences: 100, minNodes: 3 },
+    })
+    const second = await runCensus({
+      root, cacheDir, config: strictConfig, rules, offline: false, images: false, date: '2026-09-25', token: 'TOKEN',
+      fetchImpl: fakeFigma().fetchImpl, log: () => {},
+    })
+    expect(second.result.structures.candidates).toHaveLength(0)
+    expect(loadPending(root, 0).items.map((i) => i.id)).not.toContain(componentId)
   })
 
   it('联网刷新了文件版本（如单独跑过 pnpm census pages）后，离线仍能用旧快照跑通', async () => {
@@ -147,6 +171,68 @@ describe('runCensus', () => {
     expect(second.requests).toBe(0)
     expect(second.result.structures.candidates[0].count).toBe(first.result.structures.candidates[0].count)
     expect(second.result.sources[0].version).toBe('7')
+  })
+
+  it('已被决策引用的普查目录不会被覆盖：改写到下一个可用的 <date>-N，并把已有截图迁移过去', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: true, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
+    const firstReport = readFileSync(join(first.outDir, 'report.html'), 'utf8')
+
+    // 模拟已经有人基于第一次的报告在 governance/decisions 里做出了决定
+    saveDecisions(root, 0, {
+      version: 1,
+      decisions: [
+        {
+          id: 'rules.snap', phase: 0, kind: 'rule', title: 'x', summary: 'x',
+          ref: 'governance/census/2026-09-24/report.html#rules-snap', status: 'accepted', note: '', decidedAt: '2026-09-24',
+        },
+      ],
+    })
+
+    const second = await runCensus({ root, cacheDir, config, rules, offline: false, images: true, date: '2026-09-24', token: 'TOKEN', fetchImpl: fakeFigma().fetchImpl, log: () => {} })
+    const expectedDir = join(root, 'governance', 'census', '2026-09-24-2')
+    expect(second.outDir).toBe(expectedDir)
+    expect(readFileSync(join(first.outDir, 'report.html'), 'utf8')).toBe(firstReport) // 原目录内容原封不动
+    expect(existsSync(join(expectedDir, 'img'))).toBe(true)
+    expect(readdirSync(join(expectedDir, 'img')).length).toBeGreaterThan(0) // 截图从旧目录迁移过去
+    const someItem = loadPending(root, 0).items.find((i) => i.id.startsWith('scale.'))!
+    expect(someItem.ref.startsWith(`governance/census/2026-09-24-2/report.html#`)).toBe(true)
+  })
+
+  it('--phase 决定读写哪个阶段的待确认/决策文件，也写入生成项的 phase 字段', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {}, phase: 1 })
+    expect(existsSync(join(root, 'governance', 'pending', 'phase-1.json'))).toBe(true)
+    expect(existsSync(join(root, 'governance', 'pending', 'phase-0.json'))).toBe(false)
+    const items = loadPending(root, 1).items
+    expect(items.length).toBeGreaterThan(0)
+    expect(items.every((i) => i.phase === 1)).toBe(true)
+  })
+
+  it('已决定项的内容摘要变化后重新提请确认，并打印中文警告列出被重新提请的 id', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
+
+    const pending = loadPending(root, 0)
+    const spacingItem = pending.items.find((i) => i.id === 'scale.spacing')!
+    // 手动记一条「已决定」，但把 digest 改成跟当前内容不一样的值，模拟内容此后发生了变化
+    saveDecisions(root, 0, {
+      version: 1,
+      decisions: [{ ...spacingItem, digest: '000000000000', status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    })
+    savePending(root, 0, { version: 1, items: pending.items.filter((i) => i.id !== 'scale.spacing') })
+
+    const logs: string[] = []
+    await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-25', token: 'TOKEN', fetchImpl: fakeFigma().fetchImpl, log: (m) => logs.push(m) })
+    expect(logs.some((m) => m.includes('重新提请确认') && m.includes('scale.spacing'))).toBe(true)
+    expect(loadPending(root, 0).items.map((i) => i.id)).toContain('scale.spacing')
+    expect(loadDecisions(root, 0).decisions.some((d) => d.id === 'rules.snap' || d.digest === '000000000000')).toBe(true) // 决策历史没有被删除
   })
 })
 

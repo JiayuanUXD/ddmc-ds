@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { localDate } from '../src/local-date.js'
 import {
   checkPhase, loadPending, matchIds, mergeItems, resolveItems, savePending,
   type DecisionFile, type PendingFile, type PendingItem,
@@ -15,7 +16,7 @@ const emptyPending = (): PendingFile => ({ version: 1, items: [] })
 const emptyDecisions = (): DecisionFile => ({ version: 1, decisions: [] })
 
 describe('mergeItems', () => {
-  it('追加新项、同 id 替换、已有决定的跳过，按 id 排序', () => {
+  it('追加新项、同 id 替换、已有决定且内容未变的跳过，按 id 排序', () => {
     const decisions = emptyDecisions()
     decisions.decisions.push({ ...item('scale.radius'), status: 'accepted', note: '', decidedAt: '2026-09-24' })
     const merged = mergeItems({ version: 1, items: [item('scale.spacing', { summary: '旧' })] }, decisions, [
@@ -23,13 +24,77 @@ describe('mergeItems', () => {
       item('scale.color'),
       item('scale.radius'),
     ])
-    expect(merged.items.map((i) => [i.id, i.summary])).toEqual([
+    expect(merged.file.items.map((i) => [i.id, i.summary])).toEqual([
       ['scale.color', 'scale.color 的摘要'],
       ['scale.spacing', '新'],
     ])
+    expect(merged.reraised).toEqual([])
   })
   it('拒绝格式不对的 id', () => {
     expect(() => mergeItems(emptyPending(), emptyDecisions(), [item('坏的 id')])).toThrow()
+  })
+  it('拒绝格式不对的 digest（必须是 12 位十六进制）', () => {
+    expect(() => mergeItems(emptyPending(), emptyDecisions(), [item('scale.color', { digest: '不是十六进制' })])).toThrow()
+    expect(() => mergeItems(emptyPending(), emptyDecisions(), [item('scale.color', { digest: 'aaaaaaaaaaaa' })])).not.toThrow()
+  })
+
+  it('已决定的项若 digest 变化，重新提请确认并回到待确认列表；digest 相同则继续跳过', () => {
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [{ ...item('scale.spacing', { digest: 'aaaaaaaaaaaa' }), status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    }
+    const same = mergeItems(emptyPending(), decisions, [item('scale.spacing', { digest: 'aaaaaaaaaaaa', summary: '措辞变了但摘要没变' })])
+    expect(same.file.items).toEqual([])
+    expect(same.reraised).toEqual([])
+
+    const changed = mergeItems(emptyPending(), decisions, [item('scale.spacing', { digest: 'bbbbbbbbbbbb', summary: '内容真的变了' })])
+    expect(changed.file.items.map((i) => [i.id, i.summary, i.digest])).toEqual([['scale.spacing', '内容真的变了', 'bbbbbbbbbbbb']])
+    expect(changed.reraised).toEqual(['scale.spacing'])
+  })
+
+  it('决定或新内容任一方没有 digest 时，视为内容未变，不重新提请', () => {
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [{ ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    }
+    const merged = mergeItems(emptyPending(), decisions, [item('rules.snap', { kind: 'rule', summary: '换了措辞' })])
+    expect(merged.file.items).toEqual([])
+    expect(merged.reraised).toEqual([])
+  })
+
+  it('只看每个 id 最新（文件里最后）一条决定', () => {
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [
+        { ...item('scale.spacing', { digest: 'aaaaaaaaaaaa' }), status: 'accepted', note: '', decidedAt: '2026-09-24' },
+        { ...item('scale.spacing', { digest: 'bbbbbbbbbbbb' }), status: 'modified', note: '改了', decidedAt: '2026-09-25' },
+      ],
+    }
+    // 与最新一条（bbb...）摘要相同，不应重新提请
+    const merged = mergeItems(emptyPending(), decisions, [item('scale.spacing', { digest: 'bbbbbbbbbbbb' })])
+    expect(merged.file.items).toEqual([])
+    expect(merged.reraised).toEqual([])
+  })
+
+  it('replaceKinds：本次未再生成的候选组件/候选阶梯项会被清理，其余 kind 不受影响', () => {
+    const pending: PendingFile = {
+      version: 1,
+      items: [item('component.aaa', { kind: 'component' }), item('scale.color'), item('rules.snap', { kind: 'rule' })],
+    }
+    const merged = mergeItems(pending, emptyDecisions(), [item('scale.color')], { replaceKinds: ['scale', 'component'] })
+    expect(merged.file.items.map((i) => i.id)).toEqual(['rules.snap', 'scale.color'])
+  })
+  it('不传 replaceKinds 时不清理任何未出现在 incoming 里的项', () => {
+    const pending: PendingFile = { version: 1, items: [item('component.aaa', { kind: 'component' }), item('scale.color')] }
+    const merged = mergeItems(pending, emptyDecisions(), [])
+    expect(merged.file.items.map((i) => i.id)).toEqual(['component.aaa', 'scale.color'])
+  })
+})
+
+describe('localDate', () => {
+  it('返回本地日历日期（YYYY-MM-DD），不是 UTC', () => {
+    expect(localDate(new Date(2026, 8, 24, 23, 30))).toBe('2026-09-24')
+    expect(localDate(new Date(2026, 0, 5, 0, 0))).toBe('2026-01-05')
   })
 })
 

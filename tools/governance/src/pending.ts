@@ -11,6 +11,10 @@ export const itemSchema = z.object({
   summary: z.string().min(1),
   /** 相关文件或报告锚点（相对仓库根目录） */
   ref: z.string().min(1),
+  /** 内容摘要：sha1(detail) 取前 12 位十六进制。内容变化后与已有决定的 digest 不一致时会重新提请确认 */
+  digest: z.string().regex(/^[0-9a-f]{12}$/).optional(),
+  /** 完整候选内容（人类可读，不截断），用于生成 digest、也可在需要时展示全文 */
+  detail: z.string().optional(),
 })
 
 export const decisionSchema = itemSchema
@@ -61,14 +65,57 @@ export function saveDecisions(root: string, phase: number, file: DecisionFile): 
   writeJson(decisionsPath(root, phase), file)
 }
 
-/** 并入新生成的待确认项：已有决定的 id 跳过；同 id 的待确认项用新内容替换；其余追加。按 id 排序。 */
-export function mergeItems(pending: PendingFile, decisions: DecisionFile, incoming: PendingItem[]): PendingFile {
-  const decided = new Set(decisions.decisions.map((d) => d.id))
+export interface MergeOpts {
+  /**
+   * 这些 kind 的待确认项，如果这次没有再生成（不在 incoming 里）就从待确认列表删除——
+   * 比如页面结构变化后消失的候选组件、候选阶梯，不应该继续占着一条已经过期的待确认项。
+   * 不传时不清理任何项（governance seed 命令用：固定项不会因为某次没传而被误删）。
+   */
+  replaceKinds?: PendingItem['kind'][]
+}
+
+export interface MergeResult {
+  file: PendingFile
+  /** 已经决定过、但这次内容摘要（digest）变了、因此被重新放回待确认列表的 id */
+  reraised: string[]
+}
+
+/**
+ * 并入新生成的待确认项：
+ * - 已经决定的 id：内容没变（两边都没有 digest，或 digest 相同）就跳过；digest 变了就重新放回待确认（reraised）；
+ * - 其余同 id 的待确认项用新内容替换，不在两边的项原样保留；
+ * - opts.replaceKinds 指定的 kind 里，这次不在 incoming 中的项会被删除；
+ * - 结果按 id 排序。决策记录本身不在这里改动——历史决定永远不删除。
+ */
+export function mergeItems(pending: PendingFile, decisions: DecisionFile, incoming: PendingItem[], opts: MergeOpts = {}): MergeResult {
+  // 每个 id 只看文件里最后一条决定（即最新的决定）
+  const latestDecisionById = new Map<string, Decision>()
+  for (const d of decisions.decisions) latestDecisionById.set(d.id, d)
+
   const byId = new Map(pending.items.map((i) => [i.id, i]))
-  for (const item of incoming) {
-    if (!decided.has(item.id)) byId.set(item.id, itemSchema.parse(item))
+  const incomingIds = new Set(incoming.map((i) => i.id))
+  const reraised: string[] = []
+
+  for (const raw of incoming) {
+    const item = itemSchema.parse(raw)
+    const latest = latestDecisionById.get(item.id)
+    if (latest) {
+      const unchanged = !item.digest || !latest.digest || item.digest === latest.digest
+      if (unchanged) continue
+      reraised.push(item.id)
+    }
+    byId.set(item.id, item)
   }
-  return { version: 1, items: [...byId.values()].sort((a, b) => a.id.localeCompare(b.id)) }
+
+  const replaceKinds = new Set(opts.replaceKinds ?? [])
+  if (replaceKinds.size > 0) {
+    for (const [id, item] of byId) {
+      if (replaceKinds.has(item.kind) && !incomingIds.has(id)) byId.delete(id)
+    }
+  }
+
+  const file: PendingFile = { version: 1, items: [...byId.values()].sort((a, b) => a.id.localeCompare(b.id)) }
+  return { file, reraised }
 }
 
 /** 选择器：精确 id，或以 * 结尾的前缀（如 component.*） */

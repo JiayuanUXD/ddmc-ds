@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { localDate } from './local-date.js'
 import {
   checkPhase, loadDecisions, loadPending, mergeItems, resolveItems, saveDecisions, savePending, type DecisionStatus,
 } from './pending.js'
@@ -31,7 +32,7 @@ export function run(
   argv: string[],
   root: string = REPO_ROOT,
   out: Output = console,
-  today: () => string = () => new Date().toISOString().slice(0, 10),
+  today: () => string = () => localDate(),
 ): number {
   let parsed: ReturnType<typeof parse>
   try {
@@ -53,6 +54,15 @@ export function run(
     switch (cmd) {
       case 'list':
       case 'check': {
+        if (cmd === 'check') {
+          const decisions = loadDecisions(root, phase)
+          const known = new Set([...pending.items.map((i) => i.id), ...decisions.decisions.map((d) => d.id)])
+          const missingSeeds = (SEEDS[phase] ?? []).some((s) => !known.has(s.id))
+          if (missingSeeds) {
+            out.error(`尚未写入阶段 ${phase} 的固定待确认项，请先运行 pnpm governance seed --phase ${phase}`)
+            return 1
+          }
+        }
         const { ok, open } = checkPhase(pending)
         if (ok) {
           out.log(`阶段 ${phase} 没有待确认项。`)
@@ -64,8 +74,8 @@ export function run(
       }
       case 'seed': {
         const merged = mergeItems(pending, loadDecisions(root, phase), SEEDS[phase] ?? [])
-        savePending(root, phase, merged)
-        out.log(`已写入阶段 ${phase} 的固定待确认项，当前共 ${merged.items.length} 条待确认。`)
+        savePending(root, phase, merged.file)
+        out.log(`已写入阶段 ${phase} 的固定待确认项，当前共 ${merged.file.items.length} 条待确认。`)
         return 0
       }
       case 'resolve': {
@@ -79,8 +89,9 @@ export function run(
           return 1
         }
         const result = resolveItems(pending, loadDecisions(root, phase), rest, status, values.note ?? '', today())
-        savePending(root, phase, result.pending)
+        // 决策记录先落盘：即使随后写待确认失败，已经记下的决定也不会丢
         saveDecisions(root, phase, result.decisions)
+        savePending(root, phase, result.pending)
         out.log(`已记录 ${result.resolved.length} 条决定（${status}）；还剩 ${result.pending.items.length} 条待确认。`)
         return 0
       }

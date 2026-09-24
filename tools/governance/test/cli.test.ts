@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { chmodSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -36,5 +36,29 @@ describe('governance 命令行', () => {
     expect(run(['resolve', 'rules.snap'], root, out)).toBe(1)
     expect(run(['oops'], root, out)).toBe(1)
     expect(run([], root, out)).toBe(0)
+  })
+
+  it('resolve 先写决策记录、后写待确认：待确认写入失败也不影响决策已经落盘', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gov-cli-order-'))
+    const { out } = capture()
+    const today = () => '2026-09-25'
+    run(['seed'], root, out, today)
+
+    // 把待确认文件设为只读：还能正常读出已有内容，但写入时会失败（EACCES），
+    // 藉此验证决策记录是在待确认写入之前落盘的——不然待确认写入失败会让决策也没保存
+    const pendingFile = join(root, 'governance', 'pending', 'phase-0.json')
+    chmodSync(pendingFile, 0o444)
+
+    const code = run(['resolve', 'rules.snap', '--status', 'accepted'], root, out, today)
+    expect(code).toBe(1)
+    expect(loadDecisions(root, 0).decisions.map((d) => d.id)).toEqual(['rules.snap'])
+  })
+
+  it('check：阶段固定待确认项还没写入（既不在待确认也不在决策里）时报中文错误', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gov-cli-noseed-'))
+    const { logs, out } = capture()
+    expect(run(['check'], root, out)).toBe(1)
+    expect(logs.some((l) => l.includes('尚未写入阶段 0 的固定待确认项'))).toBe(true)
+    expect(logs.some((l) => l.includes('pnpm governance seed --phase 0'))).toBe(true)
   })
 })
