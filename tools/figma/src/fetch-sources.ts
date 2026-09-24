@@ -47,6 +47,12 @@ export interface FetchSourceOpts {
   offline: boolean
   cacheDir: string
   log?: (message: string) => void
+  /**
+   * 跨来源共享（同一次 run 里所有 fetchSource 调用传同一个 Map）：
+   * key 为 `<fileKey>|<pageId>`，value 为已经普查过它的来源 label。
+   * 同一个页面被多个来源配置到时，后面的来源跳过，避免重复普查、重复计入取值。
+   */
+  seenPages?: Map<string, string>
 }
 
 export interface FetchSourceResult {
@@ -90,6 +96,14 @@ async function fetchSourceOnline(client: FigmaReader, source: CensusSource, opts
       snapshotPages.push({ id: page.id, name: page.name, selected: false, childIds: [] })
       continue
     }
+    const pageKey = `${source.fileKey}|${page.id}`
+    const seenBy = opts.seenPages?.get(pageKey)
+    if (seenBy) {
+      opts.log?.(`页面 ${page.name} 已由「${seenBy}」普查，跳过`)
+      snapshotPages.push({ id: page.id, name: page.name, selected: true, childIds: [] })
+      continue
+    }
+    opts.seenPages?.set(pageKey, source.label)
     const shallow = await client.getNodes(source.fileKey, info.version, [page.id], 1)
     const pageNode = shallow.nodes[page.id]?.document
     if (!pageNode) throw new Error(`读取页面失败：${info.fileName} / ${page.name}`)
@@ -188,4 +202,24 @@ async function fetchSourceOffline(client: FigmaReader, source: CensusSource, opt
 
 export async function fetchSource(client: FigmaReader, source: CensusSource, opts: FetchSourceOpts): Promise<FetchSourceResult> {
   return opts.offline ? fetchSourceOffline(client, source, opts) : fetchSourceOnline(client, source, opts)
+}
+
+/**
+ * 依次 describeSource；某个来源配置的页面不存在等错误不中断整体流程，
+ * 报给 onError 后继续处理下一个来源，最终返回成功的那些来源的信息。
+ */
+export async function describeSourcesTolerant(
+  client: Pick<FigmaReader, 'getFileMeta'>,
+  sources: CensusSource[],
+  onError: (source: CensusSource, error: Error) => void,
+): Promise<SourceInfo[]> {
+  const infos: SourceInfo[] = []
+  for (const source of sources) {
+    try {
+      infos.push(await describeSource(client, source))
+    } catch (e) {
+      onError(source, e as Error)
+    }
+  }
+  return infos
 }

@@ -17,6 +17,7 @@ describe('取舍规则', () => {
     expect(rules.rules.lineHeight).toEqual({ mode: 'abs', max: 1 })
     expect(rules.rules.fontSize).toEqual({ mode: 'exact' })
     expect(rules.rules.shadow).toEqual({ mode: 'exact' })
+    expect(rules.rules.strokeWeight).toEqual({ mode: 'exact' })
   })
   it('格式错误时报出文件路径', () => {
     const dir = mkdtempSync(join(tmpdir(), 'snap-rules-'))

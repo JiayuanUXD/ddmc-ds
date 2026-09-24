@@ -61,6 +61,63 @@ describe('extractPaints', () => {
     expect(brief(node)).toEqual([['gradient', 'fill', 'GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF@0:1', null]])
   })
 
+  it('线性渐变按把手位置算出角度（CSS 约定：0=向上，90=向右），写入 key 的 @角度 后缀', () => {
+    const stops = [
+      { position: 0, color: { r: 1, g: 1, b: 1, a: 1 } },
+      { position: 1, color: { r: 0, g: 0, b: 0, a: 1 } },
+    ]
+    const withHandles = (gradientHandlePositions: { x: number; y: number }[]) =>
+      n('RECTANGLE', '1:1', { fills: [{ type: 'GRADIENT_LINEAR', gradientHandlePositions, gradientStops: stops }] })
+    expect(brief(withHandles([{ x: 0, y: 1 }, { x: 0, y: 0 }]))[0][2]).toMatch(/@0$/)
+    expect(brief(withHandles([{ x: 0, y: 0 }, { x: 1, y: 0 }]))[0][2]).toMatch(/@90$/)
+  })
+
+  it('没有把手位置时不带 @角度 后缀（兼容旧数据）', () => {
+    const node = n('RECTANGLE', '1:1', {
+      fills: [
+        {
+          type: 'GRADIENT_LINEAR',
+          gradientStops: [
+            { position: 0, color: { r: 1, g: 1, b: 1, a: 1 } },
+            { position: 1, color: { r: 0, g: 0, b: 0, a: 1 } },
+          ],
+        },
+      ],
+    })
+    expect(brief(node)[0][2]).not.toContain('@')
+  })
+
+  it('渐变色标全透明，或填充透明度为 0 时跳过', () => {
+    const handles = [{ x: 0, y: 1 }, { x: 0, y: 0 }]
+    const allTransparent = n('RECTANGLE', '1:1', {
+      fills: [
+        {
+          type: 'GRADIENT_LINEAR',
+          gradientHandlePositions: handles,
+          gradientStops: [
+            { position: 0, color: { r: 1, g: 1, b: 1, a: 0 } },
+            { position: 1, color: { r: 0, g: 0, b: 0, a: 0 } },
+          ],
+        },
+      ],
+    })
+    expect(run(allTransparent)).toEqual([])
+    const opacityZero = n('RECTANGLE', '1:2', {
+      fills: [
+        {
+          type: 'GRADIENT_LINEAR',
+          opacity: 0,
+          gradientHandlePositions: handles,
+          gradientStops: [
+            { position: 0, color: { r: 1, g: 1, b: 1, a: 1 } },
+            { position: 1, color: { r: 0, g: 0, b: 0, a: 1 } },
+          ],
+        },
+      ],
+    })
+    expect(run(opacityZero)).toEqual([])
+  })
+
   it('记录来源：屏、节点与是否在实例内', () => {
     const [o] = run(n('INSTANCE', '1:1', { name: '按钮', fills: [solid(0, 0, 0)] }))
     expect(o.inInstance).toBe(true)

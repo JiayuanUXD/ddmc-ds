@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { loadPending } from '@ddmc-ds/governance'
@@ -93,11 +93,19 @@ describe('runCensus', () => {
     const shot = first.result.images[group.samples[0].nodeId]
     expect(shot).toBe(`img/${imageFileName(group.samples[0].nodeId)}`)
     expect(existsSync(join(outDir, shot))).toBe(true)
-    const ids = loadPending(root, 0).items.map((i) => i.id)
+    const pendingItems = loadPending(root, 0).items
+    const ids = pendingItems.map((i) => i.id)
     expect(ids).toEqual(expect.arrayContaining(['scale.color', 'scale.textStyles', 'scale.spacing', group.id]))
     expect(first.pendingCount).toBe(ids.length)
     expect(first.requests).toBeGreaterThan(0)
     expect(paths.some((p) => p.startsWith('/v1/images/'))).toBe(true)
+
+    // 锚点契约：每条待确认项的 ref 里 # 后面的锚点，都要能在写出的 report.html 里找到对应的 id="…"
+    const html = readFileSync(join(outDir, 'report.html'), 'utf8')
+    for (const item of pendingItems) {
+      const anchor = item.ref.split('#')[1]
+      expect(html, `${item.id} 的 ref 锚点 ${anchor} 应存在于 report.html`).toContain(`id="${anchor}"`)
+    }
 
     const offlineFetch = (async () => {
       throw new Error('离线时不应访问网络')
@@ -162,12 +170,63 @@ describe('截图', () => {
       },
     }
     const group = (id: string): StructureGroup => ({
-      id: `component.${id}`, hash: id, signature: '', count: 3, nodeCount: 3, frames: 1, pages: [], names: [], detachedFrom: null,
+      id: `component.${id}`, hash: id, signature: '', count: 3, nodeCount: 3, frames: 1, pages: [], screens: [], names: [], detachedFrom: null,
       samples: [{ fileKey: 'F', pageName: 'p', frameId: null, frameName: null, nodeId: `${id}:1`, nodeName: 'n', width: 1, height: 1 }],
     })
     const result = await downloadStructureImages(client, [group('A'), group('B'), group('C'), group('D')], { outDir: '/tmp/x', scale: 1, max: 3, batchSize: 2 })
     expect(calls).toEqual([['A:1', 'B:1'], ['C:1']])
     expect(Object.keys(result)).toEqual(['A:1', 'C:1'])
     expect(downloaded).toEqual(['https://img.test/A:1', 'https://img.test/C:1'])
+  })
+
+  const group = (id: string): StructureGroup => ({
+    id: `component.${id}`, hash: id, signature: '', count: 3, nodeCount: 3, frames: 1, pages: [], screens: [], names: [], detachedFrom: null,
+    samples: [{ fileKey: 'F', pageName: 'p', frameId: null, frameName: null, nodeId: `${id}:1`, nodeName: 'n', width: 1, height: 1 }],
+  })
+
+  it('已有截图文件的节点跳过，不再请求地址或下载', async () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'img-skip-'))
+    mkdirSync(join(outDir, 'img'), { recursive: true })
+    writeFileSync(join(outDir, 'img', imageFileName('A:1')), 'x')
+    const calls: string[][] = []
+    const client = {
+      getImageUrls: async (_fileKey: string, ids: string[]) => {
+        calls.push(ids)
+        return Object.fromEntries(ids.map((id) => [id, `https://img.test/${id}`]))
+      },
+      download: async () => {},
+    }
+    const result = await downloadStructureImages(client, [group('A')], { outDir, scale: 1, max: 10 })
+    expect(calls).toEqual([])
+    expect(result).toEqual({})
+  })
+
+  it('某一批取地址失败、某次下载失败都不中断整体流程，会记录中文警告并继续后续批次', async () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'img-fail-'))
+    const logs: string[] = []
+    const downloaded: string[] = []
+    let urlCallCount = 0
+    const client = {
+      getImageUrls: async (_fileKey: string, ids: string[]) => {
+        urlCallCount++
+        if (urlCallCount === 1) throw new Error('限流')
+        return Object.fromEntries(ids.map((id) => [id, `https://img.test/${id}`]))
+      },
+      download: async (url: string) => {
+        if (url.includes('BAD')) throw new Error('下载出错')
+        downloaded.push(url)
+      },
+    }
+    const result = await downloadStructureImages(client, [group('A'), group('BAD'), group('C')], {
+      outDir,
+      scale: 1,
+      max: 10,
+      batchSize: 1,
+      log: (m) => logs.push(m),
+    })
+    expect(result).toEqual({ 'C:1': 'img/C-1.png' })
+    expect(downloaded).toEqual(['https://img.test/C:1'])
+    expect(logs.some((m) => m.includes('A:1'))).toBe(true)
+    expect(logs.some((m) => m.includes('BAD:1'))).toBe(true)
   })
 })

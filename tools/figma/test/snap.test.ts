@@ -71,4 +71,41 @@ describe('simulateSnap', () => {
     expect(result.overall).toBe(0.75)
     expect(ratio(0, 0)).toBe(1)
   })
+
+  it('阴影：只接受与候选完全一致，否则待确认', () => {
+    const SH = (key: string, times: number) =>
+      occ(
+        { category: 'shadow', prop: 'effect', key, value: { type: 'DROP_SHADOW', x: 0, y: 0, blur: 0, spread: 0, color: { hex: '#000000', alpha: 1 } } },
+        times,
+      )
+    const { by } = simulate([...SH('X', 3), ...SH('Y', 1)])
+    expect(by('X').outcome).toBe('exact')
+    expect(by('Y')).toMatchObject({ outcome: 'pending', target: null })
+  })
+})
+
+describe('数值分组按属性路由到各自的规则', () => {
+  it.each([
+    ['spacing', 'x', 'auto'],
+    ['radius', 'x', 'auto'],
+    ['smoothing', 'x', 'pending'],
+    ['size', 'width', 'auto'],
+    ['size', 'height', 'auto'],
+    ['size', 'strokeWeight', 'pending'],
+    ['blur', 'x', 'pending'],
+    ['opacity', 'x', 'pending'],
+  ] as const)('%s.%s：离候选档 1 时是 %s（由分组各自的规则决定，而不是统一按 size 处理）', (category, prop, expected) => {
+    const step = occ({ category, prop, key: '10', value: 10 }, 5)
+    const near = occ({ category, prop, key: '11', value: 11 }, 1)
+    const { by } = simulate([...step, ...near])
+    expect(by('11')).toMatchObject({ outcome: expected })
+  })
+
+  it('非正值永不自动归并，即使离候选档很近：以最近的候选档作为 target', () => {
+    const { by: bySpacing } = simulate([...occ({ category: 'spacing', prop: 'x', key: '0.5', value: 0.5 }, 5), ...occ({ category: 'spacing', prop: 'x', key: '-0.5', value: -0.5 }, 1)])
+    expect(bySpacing('-0.5')).toMatchObject({ outcome: 'pending', target: '0.5' })
+
+    const { by: byWidth } = simulate([...occ({ category: 'size', prop: 'width', key: '1', value: 1 }, 5), ...occ({ category: 'size', prop: 'width', key: '0', value: 0 }, 1)])
+    expect(byWidth('0')).toMatchObject({ outcome: 'pending', target: '1' })
+  })
 })

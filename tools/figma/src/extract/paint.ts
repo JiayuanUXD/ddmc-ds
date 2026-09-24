@@ -5,7 +5,21 @@ import type { BoundKind, FigmaNode, FigmaPaint, GradientValue, Occurrence, WalkC
 const GRADIENTS = new Set(['GRADIENT_LINEAR', 'GRADIENT_RADIAL', 'GRADIENT_ANGULAR', 'GRADIENT_DIAMOND'])
 
 export function gradientKey(v: GradientValue): string {
-  return `${v.type}|${v.stops.map((s) => `${colorKey(s.color)}:${s.position}`).join(',')}`
+  const base = `${v.type}|${v.stops.map((s) => `${colorKey(s.color)}:${s.position}`).join(',')}`
+  return v.type === 'GRADIENT_LINEAR' && v.angle !== undefined ? `${base}@${v.angle}` : base
+}
+
+/**
+ * 线性渐变方向：由把手 0 → 把手 1 算出 CSS 角度（0deg = 向上，90deg = 向右），整数，0–359。
+ * 把手信息缺失或两点重合时返回 undefined（兼容没有把手数据的旧缓存）。
+ */
+export function gradientAngle(handles: { x: number; y: number }[] | undefined): number | undefined {
+  if (!handles || handles.length < 2) return undefined
+  const dx = handles[1].x - handles[0].x
+  const dy = handles[1].y - handles[0].y
+  if (dx === 0 && dy === 0) return undefined
+  const deg = (Math.atan2(dx, -dy) * 180) / Math.PI
+  return Math.round((deg + 360) % 360) % 360
 }
 
 function styleRef(node: FigmaNode, kind: 'fill' | 'stroke'): string | undefined {
@@ -30,9 +44,13 @@ function pushPaints(
       if (value.alpha === 0) continue
       out.push({ category: 'color', prop, key: colorKey(value), value, bound: bound(paint), inInstance: ctx.inInstance, source: sourceRef(node, ctx) })
     } else if (GRADIENTS.has(paint.type) && paint.gradientStops) {
+      const stops = paint.gradientStops.map((s) => ({ position: round2(s.position), color: colorValue(s.color, opacity) }))
+      // 色标全透明，或填充本身透明度为 0：这个渐变在画面上不可见，不算取值
+      if (opacity === 0 || stops.every((s) => s.color.alpha === 0)) continue
       const value: GradientValue = {
         type: paint.type,
-        stops: paint.gradientStops.map((s) => ({ position: round2(s.position), color: colorValue(s.color, opacity) })),
+        stops,
+        ...(paint.type === 'GRADIENT_LINEAR' ? { angle: gradientAngle(paint.gradientHandlePositions) } : {}),
       }
       out.push({ category: 'gradient', prop, key: gradientKey(value), value, bound: bound(paint), inInstance: ctx.inInstance, source: sourceRef(node, ctx) })
     }

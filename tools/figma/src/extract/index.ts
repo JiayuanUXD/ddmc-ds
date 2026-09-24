@@ -9,10 +9,14 @@ export type Extractor = (node: FigmaNode, ctx: WalkContext, out: Occurrence[]) =
 
 export const EXTRACTORS: Extractor[] = [extractPaints, extractEffects, extractText, extractLayout]
 
+/** 组件集、分区是 Figma 的组织性容器：自身的填充、描边、圆角、间距是画布摆放痕迹，不算设计取值，但仍要继续遍历子节点 */
+const ORGANISATIONAL_TYPES = new Set(['COMPONENT_SET', 'SECTION'])
+
 export function extractOccurrences(trees: SourceTree[], extractors: Extractor[] = EXTRACTORS): Occurrence[] {
   const out: Occurrence[] = []
   for (const tree of trees) {
     walk(tree, (node, ctx) => {
+      if (ORGANISATIONAL_TYPES.has(node.type)) return
       for (const extract of extractors) extract(node, ctx, out)
     })
   }

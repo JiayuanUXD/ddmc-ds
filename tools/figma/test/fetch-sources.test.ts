@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import type { CachedNode } from '../src/client.js'
 import { FigmaClient } from '../src/client.js'
 import type { CensusSource } from '../src/config.js'
-import { fetchSource, selectPages, type FigmaReader } from '../src/fetch-sources.js'
+import { describeSourcesTolerant, fetchSource, selectPages, type FigmaReader } from '../src/fetch-sources.js'
 import { n } from './helpers.js'
 
 const source = (extra: Partial<CensusSource> = {}): CensusSource => ({
@@ -153,6 +153,26 @@ describe('fetchSource：离线', () => {
     )
   })
 
+  it('同一 (fileKey, pageId) 被多个来源配置到时只普查一次，第二次跳过并记录日志', async () => {
+    const reader: FigmaReader = {
+      getFileMeta: async () => ({ name: '文件', version: 'v1', lastModified: 'x', pages: [{ id: '0:1', name: '共享页' }] }),
+      getNodes: async () => ({ nodes: { '0:1': { document: n('CANVAS', '0:1', { children: [n('FRAME', 'A')] }) } } }),
+      getNodesBatch: async (_fileKey, ids, version) =>
+        Object.fromEntries(ids.map((id) => [id, { fetchedVersion: version, document: n('FRAME', id), components: {}, componentSets: {} }])),
+      getNode: async () => null,
+    }
+    const cacheDir = mkdtempSync(join(tmpdir(), 'seen-pages-'))
+    const seenPages = new Map<string, string>()
+    const logs: string[] = []
+    const src1 = source({ label: '来源一', pages: ['0:1'] })
+    const src2 = source({ label: '来源二', pages: ['0:1'] })
+    const r1 = await fetchSource(reader, src1, { batchSize: 8, offline: false, cacheDir, log: (m) => logs.push(m), seenPages })
+    const r2 = await fetchSource(reader, src2, { batchSize: 8, offline: false, cacheDir, log: (m) => logs.push(m), seenPages })
+    expect(r1.trees[0].roots).toHaveLength(1)
+    expect(r2.trees).toHaveLength(0)
+    expect(logs.some((m) => m.includes('已由「来源一」普查，跳过'))).toBe(true)
+  })
+
   it('快照存在但节点缓存缺失时，报错并点名缺失的节点', async () => {
     const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-offline-partial-'))
     const { fetchImpl } = fakeFigma()
@@ -167,5 +187,27 @@ describe('fetchSource：离线', () => {
     await expect(run()).rejects.toThrow('离线模式')
     await expect(run()).rejects.toThrow('缺少缓存')
     await expect(run()).rejects.toThrow('B')
+  })
+})
+
+describe('describeSourcesTolerant', () => {
+  it('某个来源的页面配置有问题时报错并继续处理其余来源', async () => {
+    const reader = {
+      getFileMeta: async (fileKey: string) => ({
+        name: fileKey === 'BAD' ? '坏文件' : '好文件',
+        version: '1',
+        lastModified: 'x',
+        pages: [{ id: '0:1', name: 'p' }],
+      }),
+    }
+    const errors: string[] = []
+    const infos = await describeSourcesTolerant(
+      reader,
+      [source({ fileKey: 'BAD', label: '坏来源', pages: ['9:9'] }), source({ fileKey: 'OK', label: '好来源', pages: ['0:1'] })],
+      (src, e) => errors.push(`${src.label}: ${e.message}`),
+    )
+    expect(infos.map((i) => i.fileName)).toEqual(['好文件'])
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('坏来源')
   })
 })

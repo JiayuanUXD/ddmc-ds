@@ -4,6 +4,7 @@
     "color": { "mode": "deltaE", "max": 2, "alphaTolerance": 0.01 },
     "spacing": { "mode": "abs", "max": 1 },
     "size": { "mode": "abs", "max": 1 },
+    "strokeWeight": { "mode": "exact" },
     "radius": { "mode": "abs", "max": 1 },
     "lineHeight": { "mode": "abs", "max": 1 },
     "fontSize": { "mode": "exact" },

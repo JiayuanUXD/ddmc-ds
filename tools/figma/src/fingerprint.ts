@@ -152,6 +152,7 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
     nodeCount: list[0].sig.nodes,
     frames: new Set(list.map((h) => h.ref.frameId)).size,
     pages: [...new Set(list.map((h) => h.ref.pageName))],
+    screens: [...new Set(list.map((h) => h.ref.frameName).filter((x): x is string => !!x))].slice(0, 8),
     names: topNames(list.map((h) => h.node.name)),
     samples: list.slice(0, 5).map((h) => ({ ...h.ref, width: h.width, height: h.height })),
     detachedFrom: componentByHash.get(hash) ?? null,
@@ -176,7 +177,7 @@ export function analyzeStructures(trees: SourceTree[], opts: { minOccurrences: n
     )
   }
   const byCount = (a: StructureGroup, b: StructureGroup): number =>
-    b.count - a.count || b.nodeCount - a.nodeCount || a.hash.localeCompare(b.hash)
+    b.count * b.nodeCount - a.count * a.nodeCount || b.count - a.count || a.hash.localeCompare(b.hash)
   const candidates = [...byHash]
     .filter(([hash, list]) => list.length >= opts.minOccurrences && !isRedundant(hash, list))
     .map(([hash, list]) => toGroup(hash, list))

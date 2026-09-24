@@ -29,8 +29,10 @@ function numericRuleFor(group: ScaleGroup, rules: SnapRules): NumericRule {
       return rules.rules.blur
     case 'opacity':
       return rules.rules.opacity
+    case 'size.strokeWeight':
+      return rules.rules.strokeWeight
     default:
-      return rules.rules.size // size.width / size.height / size.strokeWeight
+      return rules.rules.size // size.width / size.height
   }
 }
 
@@ -72,7 +74,8 @@ function snapNumeric(s: ValueStat, scale: NumericScale | undefined, rule: Numeri
   let best = steps[0]
   for (const step of steps) if (Math.abs(step - v) < Math.abs(best - v)) best = step
   const diff = round2(Math.abs(best - v))
-  const ok = rule.mode === 'abs' && diff <= rule.max + EPS
+  // 0 和负值不自动归并：候选阶梯本身只由正数取值构成，非正值即便与某个候选很接近也只能待确认
+  const ok = v > 0 && rule.mode === 'abs' && diff <= rule.max + EPS
   return { outcome: ok ? 'auto' : 'pending', target: String(best), distance: diff }
 }
 

@@ -1,5 +1,5 @@
 import type { PendingItem } from '@ddmc-ds/governance'
-import { GROUP_LABELS, groupAnchor } from './labels.js'
+import { GROUP_LABELS, groupAnchor, structureTitle } from './labels.js'
 import { pct } from './report-md.js'
 import type { AnalysisResult, ScaleGroup } from './types.js'
 
@@ -78,8 +78,8 @@ export function censusItems(r: AnalysisResult, reportRef: string): PendingItem[]
       id: g.id,
       phase: 0,
       kind: 'component',
-      title: `候选组件：${g.names[0]?.name ?? '未命名结构'}`,
-      summary: `出现 ${g.count} 次，分布在 ${g.frames} 屏；页面：${g.pages.join('、')}${detached}`,
+      title: `候选组件：${structureTitle(g.names)}`,
+      summary: `出现 ${g.count} 次，分布在 ${g.frames} 屏：${g.screens.join('、')}${detached}`,
       ref: ref(`component-${g.hash}`),
     })
   }

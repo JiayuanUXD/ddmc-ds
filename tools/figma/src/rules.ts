@@ -11,6 +11,8 @@ export const snapRulesSchema = z.object({
     color: z.object({ mode: z.literal('deltaE'), max: z.number().positive(), alphaTolerance: z.number().min(0) }),
     spacing: numericRule,
     size: numericRule,
+    /** 描边宽度单独成组，不与宽高共用 size 的规则 */
+    strokeWeight: numericRule,
     radius: numericRule,
     lineHeight: numericRule,
     /** 方案 §4.4：字号、字重不自动归并 */

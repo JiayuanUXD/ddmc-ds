@@ -19,3 +19,11 @@ export const GROUP_LABELS: Record<ScaleGroup, string> = {
 export function groupAnchor(group: ScaleGroup): string {
   return group.replace('.', '-')
 }
+
+/** Figma 自动生成的默认图层名：Frame 12、Auto layout、Section 3 之类，不能代表这个结构的业务含义 */
+const DEFAULT_LAYER_NAME = /^(Frame|Group|Rectangle|Ellipse|Vector|Auto layout|Section)\s*\d*$/i
+
+/** 候选组件的标题：取出现次数最多、且不是 Figma 默认名的图层名；names 已按次数降序 */
+export function structureTitle(names: { name: string; count: number }[]): string {
+  return names.find((x) => !DEFAULT_LAYER_NAME.test(x.name))?.name ?? '未命名结构'
+}

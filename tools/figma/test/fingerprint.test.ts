@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { analyzeStructures, hashSig, makeSigner } from '../src/fingerprint.js'
+import { structureTitle } from '../src/labels.js'
 import type { FigmaNode } from '../src/types.js'
 import { n, tree } from './helpers.js'
 
@@ -90,6 +91,7 @@ describe('analyzeStructures', () => {
     })
     expect(g.id).toBe(`component.${g.hash}`)
     expect(g.samples[0]).toMatchObject({ nodeId: '2:0', frameName: '屏一', width: 165, height: 240 })
+    expect(g.screens).toEqual(['屏一'])
   })
 
   it('与库组件结构一致的页面结构标为疑似拆散的实例', () => {
@@ -122,5 +124,43 @@ describe('analyzeStructures：冗余判定按容器实例而非计数', () => {
     expect(result.candidates).toHaveLength(2)
     expect(result.candidates.map((g) => g.count)).toEqual([3, 3])
     expect(result.candidates.map((g) => g.nodeCount).sort((a, b) => a - b)).toEqual([4, 9])
+  })
+})
+
+describe('analyzeStructures：候选按 count × nodeCount 排序', () => {
+  it('出现次数少但结构更大的候选排在前面（不是单纯按 count 排序）', () => {
+    // small：4 次出现，每次 3 个节点（乘积 12）；big：3 次出现，每次 5 个节点（乘积 15）→ big 应排第一
+    const small = (id: string): FigmaNode => n('FRAME', `${id}:0`, { children: [n('RECTANGLE', `${id}:1`), n('RECTANGLE', `${id}:2`)] })
+    const big = (id: string): FigmaNode =>
+      n('FRAME', `${id}:0`, {
+        children: [n('RECTANGLE', `${id}:1`), n('RECTANGLE', `${id}:2`), n('RECTANGLE', `${id}:3`), n('RECTANGLE', `${id}:4`)],
+      })
+    const screen = tree([
+      n('FRAME', 'S:0', { name: '屏', children: [small('A1'), small('A2'), small('A3'), small('A4'), big('B1'), big('B2'), big('B3')] }),
+    ])
+    const result = analyzeStructures([screen], { minOccurrences: 3, minNodes: 3 })
+    expect(result.candidates).toHaveLength(2)
+    expect(result.candidates[0]).toMatchObject({ count: 3, nodeCount: 5 })
+    expect(result.candidates[1]).toMatchObject({ count: 4, nodeCount: 3 })
+  })
+})
+
+describe('screens：出现过的屏名，去重且最多 8 个', () => {
+  it('同一结构出现在超过 8 个不同的屏时只保留 8 个', () => {
+    const item = (id: string): FigmaNode => n('FRAME', `${id}:0`, { children: [n('RECTANGLE', `${id}:1`), n('RECTANGLE', `${id}:2`)] })
+    const manyScreens = tree(Array.from({ length: 10 }, (_, i) => n('FRAME', `S${i}:0`, { name: `屏${i}`, children: [item(`${i}a`)] })))
+    const result = analyzeStructures([manyScreens], { minOccurrences: 3, minNodes: 3 })
+    expect(result.candidates).toHaveLength(1)
+    expect(result.candidates[0].screens).toHaveLength(8)
+    expect(new Set(result.candidates[0].screens).size).toBe(8)
+  })
+})
+
+describe('structureTitle：跳过 Figma 默认图层名', () => {
+  it('优先选出现次数最多的非默认名；全是默认名时兜底为「未命名结构」', () => {
+    expect(structureTitle([{ name: 'Frame 12', count: 5 }, { name: '商品卡', count: 3 }])).toBe('商品卡')
+    expect(structureTitle([{ name: 'Frame', count: 5 }, { name: 'Group 3', count: 2 }, { name: 'Auto layout', count: 1 }])).toBe('未命名结构')
+    expect(structureTitle([{ name: '价格行', count: 1 }])).toBe('价格行')
+    expect(structureTitle([])).toBe('未命名结构')
   })
 })

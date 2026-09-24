@@ -38,3 +38,33 @@ describe('extractOccurrences 默认提取器', () => {
     expect(new Set(extractOccurrences([t]).map((o) => o.category))).toEqual(new Set(['color', 'spacing', 'typography']))
   })
 })
+
+describe('extractOccurrences 不统计组件集与分区容器自身的取值', () => {
+  it('COMPONENT_SET 自身的描边、圆角、间距不算取值；子 COMPONENT 的取值照常提取', () => {
+    const t = tree([
+      n('COMPONENT_SET', '1:1', {
+        layoutMode: 'VERTICAL',
+        strokes: [solid(0.592, 0.278, 1)],
+        strokeWeight: 1,
+        cornerRadius: 5,
+        paddingLeft: 8,
+        itemSpacing: 4,
+        children: [n('COMPONENT', '1:2', { fills: [solid(1, 1, 1)], cornerRadius: 8 })],
+      }),
+    ])
+    const occs = extractOccurrences([t])
+    expect(occs.some((o) => o.source.nodeId === '1:1')).toBe(false)
+    expect(occs.filter((o) => o.source.nodeId === '1:2').map((o) => o.category)).toEqual(
+      expect.arrayContaining(['color', 'radius']),
+    )
+  })
+
+  it('SECTION 自身的填充不算取值；子节点的取值照常提取', () => {
+    const t = tree([
+      n('SECTION', '2:1', { fills: [solid(0, 0, 0)], children: [n('FRAME', '2:2', { fills: [solid(1, 1, 1)] })] }),
+    ])
+    const occs = extractOccurrences([t])
+    expect(occs.some((o) => o.source.nodeId === '2:1')).toBe(false)
+    expect(occs.some((o) => o.source.nodeId === '2:2' && o.category === 'color')).toBe(true)
+  })
+})

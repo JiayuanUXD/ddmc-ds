@@ -10,6 +10,8 @@ export interface FigmaPaint {
   opacity?: number
   color?: FigmaColor
   gradientStops?: { position: number; color: FigmaColor }[]
+  /** 渐变把手（归一化坐标）：[0] 起点、[1] 终点，线性渐变据此算出方向 */
+  gradientHandlePositions?: { x: number; y: number }[]
   boundVariables?: { color?: VariableAlias }
 }
 
@@ -127,7 +129,12 @@ export interface SourceRef {
 }
 
 export interface ColorValue { hex: string; alpha: number }
-export interface GradientValue { type: string; stops: { position: number; color: ColorValue }[] }
+export interface GradientValue {
+  type: string
+  stops: { position: number; color: ColorValue }[]
+  /** 仅线性渐变有意义：CSS 角度约定（0deg = 向上，90deg = 向右），整数，0–359 */
+  angle?: number
+}
 export interface TypographyValue {
   fontFamily: string
   fontWeight: number
@@ -249,6 +256,8 @@ export interface StructureGroup {
   /** 出现在多少个不同的屏 */
   frames: number
   pages: string[]
+  /** 出现过的屏名，去重，最多 8 个 */
+  screens: string[]
   names: { name: string; count: number }[]
   samples: StructureSample[]
   /** 与某个库组件结构一致时为该组件名（疑似拆散的实例） */

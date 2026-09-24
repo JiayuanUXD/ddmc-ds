@@ -1,5 +1,5 @@
 import { colorKey, hexToRgb } from './color.js'
-import { GROUP_LABELS, groupAnchor } from './labels.js'
+import { GROUP_LABELS, groupAnchor, structureTitle } from './labels.js'
 import { figmaLink, MULTI_VERSION_NOTE, pct, sampleIndex, typographyLabel, versionsCell } from './report-md.js'
 import type {
   AnalysisResult, ColorCluster, ColorValue, GradientValue, NumericScale, ShadowValue, SourceRef, StructureGroup, TypographyValue,
@@ -16,7 +16,7 @@ function rgba(c: ColorValue): string {
 
 function gradientCss(v: GradientValue): string {
   const stops = v.stops.map((s) => `${rgba(s.color)} ${Math.round(s.position * 100)}%`).join(', ')
-  return v.type === 'GRADIENT_LINEAR' ? `linear-gradient(90deg, ${stops})` : `radial-gradient(circle, ${stops})`
+  return v.type === 'GRADIENT_LINEAR' ? `linear-gradient(${v.angle ?? 90}deg, ${stops})` : `radial-gradient(circle, ${stops})`
 }
 
 function shadowCss(v: ShadowValue): string {
@@ -251,9 +251,9 @@ export function renderHtml(r: AnalysisResult): string {
     const detached = grp.detachedFrom ? `<br><span class="tag">与库组件「${esc(grp.detachedFrom)}」结构一致</span>` : ''
     return (
       `<div class="card"${anchor ? ` id="component-${esc(grp.hash)}"` : ''}><div class="shot">${shot}</div><div class="body">` +
-      `<b>${esc(grp.names[0]?.name ?? '未命名结构')}</b> <code class="muted">${esc(grp.id)}</code><br>` +
+      `<b>${esc(structureTitle(grp.names))}</b> <code class="muted">${esc(grp.id)}</code><br>` +
       `出现 ${esc(grp.count)} 次 · ${esc(grp.frames)} 屏 · ${esc(grp.nodeCount)} 个节点<br>` +
-      `<span class="muted">图层名：${esc(names)}</span><br><span class="muted">页面：${esc(grp.pages.join('、'))}</span>` +
+      `<span class="muted">图层名：${esc(names)}</span><br><span class="muted">屏：${esc(grp.screens.join('、'))}</span>` +
       `${detached}<br>${link(sample, '在 Figma 中打开')}</div></div>`
     )
   }

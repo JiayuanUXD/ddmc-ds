@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { FigmaClient, RateLimitError } from './client.js'
 import { loadCensusConfig, loadToken } from './config.js'
-import { describeSource } from './fetch-sources.js'
+import { describeSourcesTolerant } from './fetch-sources.js'
 import { REPO_ROOT, TOOL_ROOT } from './paths.js'
 import { loadSnapRules } from './rules.js'
 import { runCensus } from './run.js'
@@ -37,13 +37,17 @@ export async function main(argv: string[]): Promise<number> {
 
     if (cmd === 'pages') {
       const client = new FigmaClient({ token: loadToken(REPO_ROOT), cacheDir, minIntervalMs: config.minIntervalMs, log })
-      for (const source of config.sources) {
-        const info = await describeSource(client, source)
+      let failed = false
+      const infos = await describeSourcesTolerant(client, config.sources, (source, e) => {
+        failed = true
+        console.error(`「${source.label}」出错：${e.message}`)
+      })
+      for (const info of infos) {
         console.log(`\n「${info.label}」${info.fileName}（${info.fileKey}，版本 ${info.version}）`)
         for (const p of info.pages) console.log(`  ${p.selected ? '✓' : ' '} ${p.id}  ${p.name}`)
       }
       console.log(`\n共发出 ${client.requestCount} 次接口请求。`)
-      return 0
+      return failed ? 1 : 0
     }
 
     const offline = values.offline === true

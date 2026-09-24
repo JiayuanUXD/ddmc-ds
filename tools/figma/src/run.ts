@@ -52,9 +52,16 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
   const infos: SourceInfo[] = []
   const trees: SourceTree[] = []
   const versionsBySource: string[][] = []
+  const seenPages = new Map<string, string>()
   for (const source of o.config.sources) {
     o.log(`读取「${source.label}」…`)
-    const fetched = await fetchSource(client, source, { batchSize: o.config.batchSize, offline: o.offline, cacheDir: o.cacheDir, log: o.log })
+    const fetched = await fetchSource(client, source, {
+      batchSize: o.config.batchSize,
+      offline: o.offline,
+      cacheDir: o.cacheDir,
+      log: o.log,
+      seenPages,
+    })
     infos.push(fetched.info)
     trees.push(...fetched.trees)
     versionsBySource.push(fetched.versions)
