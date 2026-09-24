@@ -19,6 +19,26 @@ describe('scanTs', () => {
     expect(scan("const a = <div style={{ border: '1px solid var(--color-border-default)' }} />")).toEqual(['TL_LENGTH:1px'])
   })
 
+  it('条件、运算里的样式数字：三元、空值合并、加法、括号里的负号', () => {
+    expect(scan('const a = <div style={{ height: lg ? 48 : 36 }} />')).toEqual(['TL_LENGTH:48', 'TL_LENGTH:36'])
+    expect(scan('const a = <div style={{ width: w ?? 24 }} />')).toEqual(['TL_LENGTH:24'])
+    expect(scan('const a = <div style={{ width: base + 4 }} />')).toEqual(['TL_LENGTH:4'])
+    expect(scan('const a = <div style={{ marginTop: -(8) }} />')).toEqual(['TL_LENGTH:8'])
+  })
+
+  it('数组下标与函数调用参数里的数字不算样式写死值', () => {
+    expect(scan('const a = <div style={{ width: arr[0] }} />')).toEqual([])
+    expect(scan('const a = <div style={{ width: Math.max(1, x) }} />')).toEqual([])
+  })
+
+  it('无单位属性即使写在运算里也放行', () => {
+    expect(scan('const a = <div style={{ flex: on ? 1 : 2 }} />')).toEqual([])
+  })
+
+  it('WebkitLineClamp、lineClamp 是无单位属性，裸数字放行', () => {
+    expect(scan('const a = <div style={{ WebkitLineClamp: 3, lineClamp: 2 }} />')).toEqual([])
+  })
+
   it('颜色：字面量一律拦截；颜色属性不用变量也拦截', () => {
     expect(scan("const c = '#F7F7F7'")).toEqual(['TL_COLOR:#F7F7F7'])
     expect(scan("const a = <div style={{ color: 'red' }} />")).toEqual(['TL_COLOR:red'])
@@ -32,6 +52,18 @@ describe('scanTs', () => {
 
   it('CSSProperties 类型的对象按样式检查', () => {
     expect(scan("import type { CSSProperties } from 'react'\nconst s: CSSProperties = { gap: 8 }")).toEqual(['TL_LENGTH:8'])
+  })
+
+  it('变量名形如 styles/Styles 的对象字面量按样式检查，包括嵌套对象', () => {
+    expect(scan('const styles = { card: { padding: 12 } }')).toEqual(['TL_LENGTH:12'])
+    expect(scan('const cardStyles = { padding: 12 }')).toEqual(['TL_LENGTH:12'])
+    expect(scan('const buttonStyle = { gap: 8 }')).toEqual(['TL_LENGTH:8'])
+    expect(scan('const notAStyleThing = { padding: 12 }')).toEqual([])
+  })
+
+  it('声明返回类型为 CSSProperties 的函数，其返回的对象字面量按样式检查', () => {
+    expect(scan('function getStyle(): CSSProperties { return { padding: 8 } }')).toEqual(['TL_LENGTH:8'])
+    expect(scan('const getStyle = (): CSSProperties => ({ padding: 8 })')).toEqual(['TL_LENGTH:8'])
   })
 
   it('引用原始值：var() 与 Tailwind (--x) 写法', () => {

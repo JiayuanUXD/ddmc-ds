@@ -9,9 +9,21 @@ function position(text: string, index: number): { line: number; column: number }
 /** 把一段文字换成等长空白，保留换行（行号不变） */
 const blank = (s: string): string => s.replace(/[^\n]/g, ' ')
 
+/** TS 端 COLOR_PROPS 的 kebab-case 版本：这些属性即使值不是字面量颜色（比如颜色关键字 red）也要拦截 */
+const COLOR_PROPS_CSS = new Set([
+  'color', 'background', 'background-color', 'border-color', 'border-top-color', 'border-right-color',
+  'border-bottom-color', 'border-left-color', 'outline-color', 'fill', 'stroke', 'caret-color',
+  'text-decoration-color', 'box-shadow', 'text-shadow',
+])
+
+const BARE_NUMBER = /^-?(?:\d+\.?\d*|\.\d+)$/
+
+const camelToKebab = (s: string): string => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+
 export function scanCss(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null): Violation[] {
   const out: Violation[] = []
   const allowed = new Set(cfg.allowedValues)
+  const unitlessKebab = new Set(cfg.unitlessProperties.map(camelToKebab))
   const report = (index: number, rule: RuleId, snippet: string): void => {
     const { line, column } = position(text, index)
     out.push({ file, line, column, rule, message: MESSAGES[rule], text: snippet })
@@ -30,13 +42,24 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
   // 保留 { 本身与换行，行号不受影响
   const bodiesOnly = declarations.replace(/[^;{}]*\{/g, (m) => blank(m.slice(0, -1)) + '{')
   for (const m of bodiesOnly.matchAll(/([-\w]+)\s*:\s*([^;{}]+)/g)) {
+    const prop = m[1]
     const value = m[2].trim()
     if (value === '' || allowed.has(value)) continue
     const index = (m.index ?? 0) + m[0].indexOf(m[2])
-    const color = findColor(value)
+    const isCustomProp = prop.startsWith('--')
+    // background / background-image 引用图片地址时，url() 里的内容不是颜色（哪怕文件名看着像颜色）
+    const isUrlValue = (prop === 'background' || prop === 'background-image') && /^url\(/i.test(value)
+
+    const color = isUrlValue ? null : findColor(value)
     if (color) report(index, 'TL_COLOR', color)
+    else if (!isCustomProp && !isUrlValue && COLOR_PROPS_CSS.has(prop) && !value.includes('var(')) report(index, 'TL_COLOR', value)
+
     const length = findLength(value, cfg.allowPercentages)
     if (length) report(index, 'TL_LENGTH', length)
+    // 不在无单位清单里的属性，裸数字（没有单位、不是百分比）本身也算写死数值，比如 z-index、opacity、font-weight、line-height
+    else if (!isCustomProp && value !== '0' && BARE_NUMBER.test(value) && !unitlessKebab.has(prop) && !value.includes('var('))
+      report(index, 'TL_LENGTH', value)
+
     if (primitives) {
       for (const ref of findVarRefs(value)) if (primitives.has(ref)) report(index, 'TL_PRIMITIVE', ref)
     }

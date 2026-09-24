@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { main } from '../src/cli.js'
-import { loadLintConfig } from '../src/config.js'
+import { loadLintConfig, loadPrimitives } from '../src/config.js'
 import { lint } from '../src/lint.js'
 
 const configPath = fileURLToPath(new URL('../exemptions.json', import.meta.url))
@@ -63,6 +63,63 @@ describe('命令行', () => {
     const { out } = capture()
     const root = repo({ 'packages/ui/src/a.tsx': "const c = '#fff'", 'packages/ui/src/b.tsx': 'export const ok = 1' })
     expect(main(['packages/ui/src/b.tsx'], root, configPath, out)).toBe(0)
+  })
+
+  it('指定的文件路径不在 files.include/exclude 范围内时跳过，并给出中文提示', () => {
+    const { logs, out } = capture()
+    const root = repo({
+      'packages/ui/src/a.tsx': 'export const ok = 1',
+      'packages/tokens/src/x.ts': "const c = '#fff'", // 在 exclude 范围内（tokens 包）
+      'scripts/build.ts': "const c = '#fff'", // 不在 include 范围内
+    })
+    const code = main(['packages/ui/src/a.tsx', 'packages/tokens/src/x.ts', 'scripts/build.ts'], root, configPath, out)
+    expect(code).toBe(0)
+    expect(logs.some((l) => l.includes('跳过') && l.includes('packages/tokens/src/x.ts') && l.includes('scripts/build.ts'))).toBe(true)
+  })
+})
+
+describe('lint：显式路径按 files.include/exclude 过滤', () => {
+  it('结果里的 files 与 skipped 分别列出通过范围过滤、被跳过的路径', () => {
+    const root = repo({
+      'packages/ui/src/a.tsx': 'export const ok = 1',
+      'packages/tokens/src/x.ts': 'export const ok = 1',
+    })
+    const result = lint(root, cfg, ['packages/ui/src/a.tsx', 'packages/tokens/src/x.ts'])
+    expect(result.files).toEqual(['packages/ui/src/a.tsx'])
+    expect(result.skipped).toEqual(['packages/tokens/src/x.ts'])
+  })
+})
+
+describe('loadPrimitives：原始值检查失败关闭 vs 失败打开', () => {
+  it('tokens 包还不存在（阶段 0）：清单缺失时跳过检查，不报错', () => {
+    const root = repo({})
+    expect(loadPrimitives(root, 'packages/tokens/dist/tokens.json')).toBeNull()
+  })
+
+  it('tokens 包已存在但清单缺失：报错而不是静默跳过', () => {
+    const root = repo({ 'packages/tokens/package.json': '{}' })
+    expect(() => loadPrimitives(root, 'packages/tokens/dist/tokens.json')).toThrow('已存在 tokens 包')
+    expect(() => loadPrimitives(root, 'packages/tokens/dist/tokens.json')).toThrow('packages/tokens/dist/tokens.json')
+  })
+
+  it('清单存在且格式正确时正常读取', () => {
+    const root = repo({
+      'packages/tokens/package.json': '{}',
+      'packages/tokens/dist/tokens.json': JSON.stringify({ tokens: [{ cssVar: '--color-a', tier: 'primitive' }] }),
+    })
+    expect(loadPrimitives(root, 'packages/tokens/dist/tokens.json')).toEqual(new Set(['--color-a']))
+  })
+
+  it('清单里 cssVar 格式不对（不是 --开头）时报格式错误', () => {
+    const root = repo({ 'packages/tokens/dist/tokens.json': JSON.stringify({ tokens: [{ cssVar: 'color-a', tier: 'primitive' }] }) })
+    expect(() => loadPrimitives(root, 'packages/tokens/dist/tokens.json')).toThrow('设计变量清单格式错误')
+  })
+
+  it('命令行遇到「tokens 包存在但清单缺失」时以非零状态退出并报中文错误', () => {
+    const { logs, out } = capture()
+    const root = repo({ 'packages/tokens/package.json': '{}', 'packages/ui/src/a.tsx': 'export const ok = 1' })
+    expect(main([], root, configPath, out)).toBe(1)
+    expect(logs.some((l) => l.includes('已存在 tokens 包，但找不到设计变量清单'))).toBe(true)
   })
 })
 

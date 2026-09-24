@@ -15,6 +15,7 @@ export function main(argv: string[], root: string = REPO_ROOT, configPath: strin
   try {
     const cfg = loadLintConfig(configPath)
     const result = lint(root, cfg, argv)
+    if (result.skipped.length > 0) out.log(`不在检查范围内，已跳过：${result.skipped.join('、')}`)
     if (result.files.length === 0) {
       out.log('没有需要检查的文件。')
       return 0

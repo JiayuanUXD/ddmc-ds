@@ -12,6 +12,14 @@ describe('findArbitrary', () => {
     expect(findArbitrary('data-[state=open]:bg-page')).toBeNull()
     expect(findArbitrary('p-3 text-primary')).toBeNull()
   })
+  it('Tailwind v4：结尾的 !important 也要去掉再判断', () => {
+    expect(findArbitrary('p-[13px]!')).toBe('p-[13px]!')
+    expect(findArbitrary('hover:p-[13px]!')).toBe('hover:p-[13px]!')
+  })
+  it('Tailwind v4：带任意值修饰符（/[…]）的类也算任意值', () => {
+    expect(findArbitrary('bg-brand/[0.37]')).toBe('bg-brand/[0.37]')
+    expect(findArbitrary('hover:bg-brand/[0.37]')).toBe('hover:bg-brand/[0.37]')
+  })
 })
 
 describe('findColor / findLength', () => {

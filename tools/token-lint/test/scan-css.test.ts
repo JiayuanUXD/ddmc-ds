@@ -21,10 +21,48 @@ describe('scanCss', () => {
     expect(scan('.a { color: var(--color-green-500); }', new Set(['--color-green-500']))).toEqual(['TL_PRIMITIVE:--color-green-500@1'])
   })
 
+  it('@apply 支持 Tailwind v4 语法：结尾 !important、任意值修饰符', () => {
+    expect(scan('.a { @apply p-[3px]!; }')).toEqual(['TL_ARBITRARY:p-[3px]!@1'])
+    expect(scan('.a { @apply bg-brand/[0.37]; }')).toEqual(['TL_ARBITRARY:bg-brand/[0.37]@1'])
+  })
+
   it('选择器里的冒号、井号、带单位的属性值不算违规', () => {
-    expect(scan('.a:hover,\n#fff {\n  color: red;\n}')).toEqual([])
+    expect(scan('.a:hover,\n#fff {\n  color: var(--c);\n}')).toEqual([])
     expect(scan('.card:not([data-size="16px"]) {\n  color: var(--c);\n}')).toEqual([])
-    const css = '.a:hover,\n#fff {\n  color: red;\n}\n.b { padding: 12px; }'
+    const css = '.a:hover,\n#fff {\n  color: var(--c);\n}\n.b { padding: 12px; }'
     expect(scan(css)).toEqual(['TL_LENGTH:12px@5'])
+  })
+
+  it('颜色属性即使值不是 hex/颜色函数（如颜色关键字）也拦截，除非引用变量', () => {
+    expect(scan('.a { color: red; }')).toEqual(['TL_COLOR:red@1'])
+    expect(scan('.a { background-color: red; }')).toEqual(['TL_COLOR:red@1'])
+    expect(scan('.a { border-top-color: red; }')).toEqual(['TL_COLOR:red@1'])
+    expect(scan('.a { color: var(--color-text-primary); }')).toEqual([])
+    expect(scan('.a { color: currentColor; }')).toEqual([])
+  })
+
+  it('background/background-image 以 url( 开头的值不算颜色', () => {
+    expect(scan(".a { background: url('brand-red.png'); }")).toEqual([])
+    expect(scan(".a { background-image: url('brand-red.png'); }")).toEqual([])
+  })
+
+  it('不在无单位清单里的属性，裸数字（无单位）也算写死数值：z-index、opacity、font-weight、line-height', () => {
+    expect(scan('.a { z-index: 5; }')).toEqual(['TL_LENGTH:5@1'])
+    expect(scan('.a { opacity: 0.5; }')).toEqual(['TL_LENGTH:0.5@1'])
+    expect(scan('.a { font-weight: 700; }')).toEqual(['TL_LENGTH:700@1'])
+    expect(scan('.a { line-height: 1.5; }')).toEqual(['TL_LENGTH:1.5@1'])
+    expect(scan('.a { z-index: 0; }')).toEqual([])
+    expect(scan('.a { z-index: var(--z-modal); }')).toEqual([])
+  })
+
+  it('无单位清单里的属性，裸数字放行', () => {
+    expect(scan('.a { flex: 1; }')).toEqual([])
+    expect(scan('.a { order: 2; }')).toEqual([])
+  })
+
+  it('自定义属性（--x）只按通用取值规则检查，不套用属性专属规则（颜色属性名单、无单位清单）', () => {
+    expect(scan('.a { --my-count: 3; }')).toEqual([])
+    expect(scan('.a { --my-color: #fff; }')).toEqual(['TL_COLOR:#fff@1'])
+    expect(scan('.a { --my-gap: 12px; }')).toEqual(['TL_LENGTH:12px@1'])
   })
 })

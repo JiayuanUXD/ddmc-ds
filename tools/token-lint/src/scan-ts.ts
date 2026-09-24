@@ -7,14 +7,11 @@ const COLOR_PROPS = new Set([
   'borderLeftColor', 'outlineColor', 'fill', 'stroke', 'caretColor', 'textDecorationColor', 'boxShadow', 'textShadow',
 ])
 
+/** styles、cardStyles、buttonStyle 之类：一个专门用来放样式的对象 */
+const STYLE_VAR_NAME = /^styles?$|Styles?$/
+
 function propName(name: ts.PropertyName): string | null {
   if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name)) return name.text
-  return null
-}
-
-function numericValue(e: ts.Expression): number | null {
-  if (ts.isNumericLiteral(e)) return Number(e.text)
-  if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(e.operand)) return -Number(e.operand.text)
   return null
 }
 
@@ -46,6 +43,28 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     }
   }
 
+  /**
+   * 样式对象里任何非 0 的数字字面量都算写死数值——不再要求它是属性值的直接初始值，
+   * 覆盖 `height: lg ? 48 : 36`、`width: w ?? 24`、`width: base + 4`、`marginTop: -(8)` 这类写法。
+   * 数组下标（arr[0]）和函数调用的参数（Math.max(1, x)）不算。
+   */
+  const checkStyleNumber = (node: ts.NumericLiteral): void => {
+    if (Number(node.text) === 0) return
+    const parent: ts.Node = node.parent
+    if (ts.isElementAccessExpression(parent) && parent.argumentExpression === node) return
+    if (ts.isCallExpression(parent) && (parent.arguments as readonly ts.Node[]).includes(node)) return
+
+    let cur: ts.Node = node
+    while (cur.parent && !ts.isPropertyAssignment(cur.parent)) cur = cur.parent
+    const enclosing = cur.parent
+    if (!enclosing || !ts.isPropertyAssignment(enclosing)) return
+    const key = propName(enclosing.name)
+    if (!key || unitless.has(key)) return
+
+    const underPrefixMinus = ts.isPrefixUnaryExpression(parent) && parent.operator === ts.SyntaxKind.MinusToken && parent.operand === node
+    report(node, 'TL_LENGTH', underPrefixMinus ? `-${node.text}` : node.text)
+  }
+
   const visit = (node: ts.Node, inStyle: boolean): void => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const parent = node.parent
@@ -61,10 +80,8 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     } else if (ts.isTemplateExpression(node)) {
       checkString(node.head, node.head.text, inStyle, null)
       for (const span of node.templateSpans) checkString(span.literal, span.literal.text, inStyle, null)
-    } else if (inStyle && ts.isPropertyAssignment(node)) {
-      const key = propName(node.name)
-      const num = numericValue(node.initializer)
-      if (key && num !== null && num !== 0 && !unitless.has(key)) report(node.initializer, 'TL_LENGTH', node.initializer.getText(sf))
+    } else if (inStyle && ts.isNumericLiteral(node)) {
+      checkStyleNumber(node)
     }
 
     let childStyle = inStyle
@@ -72,6 +89,20 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     else if (ts.isVariableDeclaration(node) && node.type && isCssPropertiesType(node.type, sf)) childStyle = true
     else if (ts.isSatisfiesExpression(node) && isCssPropertiesType(node.type, sf)) childStyle = true
     else if (ts.isAsExpression(node) && isCssPropertiesType(node.type, sf)) childStyle = true
+    else if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      STYLE_VAR_NAME.test(node.name.text) &&
+      node.initializer &&
+      ts.isObjectLiteralExpression(node.initializer)
+    )
+      childStyle = true
+    else if (
+      (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) &&
+      node.type &&
+      isCssPropertiesType(node.type, sf)
+    )
+      childStyle = true
     ts.forEachChild(node, (child) => visit(child, childStyle))
   }
 

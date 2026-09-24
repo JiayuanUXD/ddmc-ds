@@ -67,12 +67,16 @@ function splitVariants(token: string): string[] {
   return parts
 }
 
-/** Tailwind 任意值（p-[13px]、bg-[#F7F7F7]）或任意属性（[mask-type:alpha]）；变体里的方括号不算 */
+/**
+ * Tailwind 任意值（p-[13px]、bg-[#F7F7F7]）、任意属性（[mask-type:alpha]），
+ * 或 v4 的任意值修饰符（bg-brand/[0.37]）；变体里的方括号不算。
+ * !important 不论写在开头（!p-[13px]，v3）还是结尾（p-[13px]!，v4）都先去掉再判断。
+ */
 export function findArbitrary(text: string): string | null {
   for (const token of text.split(/\s+/)) {
     if (!token.includes('[')) continue
-    const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/^-/, '')
-    if (/^\[[a-z-]+:.+\]$/.test(utility) || /^[a-z][a-z0-9-]*-\[.+\]$/.test(utility)) return token
+    const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
+    if (/^\[[a-z-]+:.+\]$/.test(utility) || /^[a-z][a-z0-9-]*-\[.+\]$/.test(utility) || /\/\[.+\]$/.test(utility)) return token
   }
   return null
 }

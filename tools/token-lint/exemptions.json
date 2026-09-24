@@ -10,6 +10,6 @@
   },
   "allowedValues": ["0", "auto", "none", "inherit", "initial", "unset", "transparent", "currentColor", "100%", "fit-content", "max-content", "min-content"],
   "allowPercentages": true,
-  "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd"],
+  "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd", "WebkitLineClamp", "lineClamp"],
   "tokensManifest": "packages/tokens/dist/tokens.json"
 }
