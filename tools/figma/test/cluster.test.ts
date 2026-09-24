@@ -25,6 +25,7 @@ describe('取舍规则', () => {
     bad.rules.fontSize = { mode: 'abs', max: 1 }
     writeFileSync(file, JSON.stringify(bad))
     expect(() => loadSnapRules(file)).toThrow('取舍规则文件格式错误')
+    expect(() => loadSnapRules(file)).toThrow(file)
   })
 })
 
