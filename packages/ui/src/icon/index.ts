@@ -1,0 +1,6 @@
+export { Icon } from './Icon.js'
+export type { IconProps, IconSize } from './Icon.js'
+export { iconContract } from './icon.contract.js'
+export { ICON_NAMES } from './names.js'
+export type { IconName } from './names.js'
+export { demos as iconDemos } from './icon.demos.js'

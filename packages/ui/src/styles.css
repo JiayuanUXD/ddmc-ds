@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@ddmc-ds/tokens/theme.css';
+@import '@ddmc-ds/tokens/tokens.css';
+
+@source '../../ui/src';
+@source '../../biz/src';
+@source '../../blocks/src';
