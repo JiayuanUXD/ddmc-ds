@@ -1,0 +1,18 @@
+# @ddmc-ds/ui
+
+DDMC 设计系统的基础组件包。三个入口：
+
+- `@ddmc-ds/ui`（`src/index.ts`）：主入口，导出全部组件（含 `Sheet`/`Toast`/`DeviceProvider`）、契约与示例。只有这个包依赖 antd-mobile，浏览器/Vite 环境（应用代码、`*.demos.tsx`、Vitest 浏览器模式测试）用这个入口。
+- `@ddmc-ds/ui/contracts`（`src/contracts.ts`）：不依赖 antd-mobile/CSS 的 node 安全入口，只导出组件契约（`contracts`）、契约辅助函数（`defineContract`/`componentMarkers`/`Demo`）与取值工具（`spaceToPx`/`radiusToPx`）。纯 node/tsx 脚本（清单生成脚本、页面校验器等，阶段方案 §6）没有 Vite 的转换管线帮不上 CSS/antd-mobile 的忙，必须用这个入口而不是主入口。
+- `@ddmc-ds/ui/vitest-preset`（`vitest-preset.ts`）：共享的 Vitest "unit"（node 环境）project 配置片段。antd-mobile 没有 package.json `exports` 字段，`main` 指向内部逐组件 `require` 自己 `.css` 的 CJS 版本；Vitest 默认把 node_modules 依赖当 SSR "external" 处理，外部化后这些 `require(".css")` 会直接报 `SyntaxError`。任何用 Vitest 在 node 环境（比如 `renderToStaticMarkup` 之类的 SSR 测试）里 import 主入口的包（`packages/ui` 自己、以及未来的 `packages/biz`、`packages/blocks`、`packages/page`）都要在各自 `vitest.config.ts` 的 "unit" project 里展开这个片段：
+
+  ```ts
+  import { uiVitestPreset } from '@ddmc-ds/ui/vitest-preset'
+  // ...
+  {
+    ...uiVitestPreset,
+    test: { name: 'unit', environment: 'node', include: [...], exclude: [...], ...uiVitestPreset.test },
+  }
+  ```
+
+  具体原理见 `vitest-preset.ts` 顶部注释。

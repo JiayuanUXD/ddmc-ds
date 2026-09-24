@@ -5,6 +5,8 @@
   "version": "0.1.0",
   "exports": {
     ".": "./src/index.ts",
+    "./contracts": "./src/contracts.ts",
+    "./vitest-preset": "./vitest-preset.ts",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {

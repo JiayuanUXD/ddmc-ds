@@ -1,0 +1,57 @@
+// node 安全入口（`@ddmc-ds/ui/contracts`）：只导出组件契约、契约辅助函数与不依赖 antd-mobile/CSS
+// 的取值工具，给纯 node 端工具用（阶段方案 §6 的清单生成脚本 `pnpm manifest`、页面校验器等；
+// 这些跑在 tsx/node 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙）。
+//
+// 不要在这里 `export *` 各组件目录下的 `index.ts`——那些会连带导出组件实现（`Sheet`、`Toast` 等），
+// 而组件实现 `import 'antd-mobile'` 和各自的 `.css`；antd-mobile 没有 package.json "exports" 字段，
+// "main" 指向 `./cjs/index.js`，内部逐组件 `require` 自己的 `.css`，纯 node 环境下会直接抛
+// `SyntaxError`（CSS 不是合法 JS）。这里改成直接从每个组件的 `<name>.contract.ts` 导入，
+// 绕开各组件目录的 `index.ts`，从源头避免碰到 antd-mobile。
+//
+// `packages/ui/src/index.ts`（主入口，给浏览器/Vite 环境用）保留自己那份等价的 `contracts` 数组，
+// 两边都来自同一批 `*.contract.ts`，不是重复维护两套定义。node 环境如果要经过 Vitest 跑主入口
+// （比如 SSR 测试），改用 `@ddmc-ds/ui/vitest-preset`（见 packages/ui/README.md），而不是这个入口。
+import type { ZodRawShape } from 'zod'
+import type { Contract } from './contract/index.js'
+import { buttonContract } from './button/button.contract.js'
+import { cellContract } from './cell/cell.contract.js'
+import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
+import { iconContract } from './icon/icon.contract.js'
+import { navBarContract } from './nav-bar/nav-bar.contract.js'
+import { sheetContract } from './sheet/sheet.contract.js'
+import { squircleContract } from './squircle/squircle.contract.js'
+import { statusBarContract } from './status-bar/status-bar.contract.js'
+import { tagContract } from './tag/tag.contract.js'
+import { titleTagContract } from './title-tag/title-tag.contract.js'
+import { toastContract } from './toast/toast.contract.js'
+
+export * from './contract/index.js'
+export * from './token-values.js'
+export {
+  buttonContract,
+  cellContract,
+  homeIndicatorContract,
+  iconContract,
+  navBarContract,
+  sheetContract,
+  squircleContract,
+  statusBarContract,
+  tagContract,
+  titleTagContract,
+  toastContract,
+}
+
+/** 本包全部组件的契约（内容与 `src/index.ts` 的 `contracts` 一致），供 node 端工具消费 */
+export const contracts: Contract<ZodRawShape>[] = [
+  iconContract,
+  squircleContract,
+  buttonContract,
+  tagContract,
+  titleTagContract,
+  cellContract,
+  navBarContract,
+  statusBarContract,
+  homeIndicatorContract,
+  sheetContract,
+  toastContract,
+]
