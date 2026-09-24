@@ -67,7 +67,13 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     report(node, 'TL_LENGTH', underPrefixMinus ? `-${node.text}` : node.text)
   }
 
-  const visit = (node: ts.Node, inStyle: boolean): void => {
+  /**
+   * inStyle：当前节点是否处于样式上下文（决定数字字面量要不要按 checkStyleNumber 检查）。
+   * returnIsStyle：当前节点是否处于「声明返回 CSSProperties 的函数」的函数体内——
+   * 只用来在遇到 return 语句时，把它返回的表达式升级为样式上下文；函数体内其余局部变量不受影响。
+   * 进入任意函数（含嵌套函数）时都会按这个函数自己的声明重新计算，不继承外层的 returnIsStyle。
+   */
+  const visit = (node: ts.Node, inStyle: boolean, returnIsStyle: boolean): void => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const parent = node.parent
       const isModuleSpecifier =
@@ -87,6 +93,7 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     }
 
     let childStyle = inStyle
+    let childReturnIsStyle = returnIsStyle
     if (ts.isJsxAttribute(node) && node.name.getText(sf) === 'style') childStyle = true
     else if (ts.isVariableDeclaration(node) && node.type && isCssPropertiesType(node.type, sf)) childStyle = true
     else if (ts.isSatisfiesExpression(node) && isCssPropertiesType(node.type, sf)) childStyle = true
@@ -99,15 +106,18 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
       ts.isObjectLiteralExpression(node.initializer)
     )
       childStyle = true
-    else if (
-      (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) &&
-      node.type &&
-      isCssPropertiesType(node.type, sf)
-    )
-      childStyle = true
-    ts.forEachChild(node, (child) => visit(child, childStyle))
+    else if (ts.isReturnStatement(node)) {
+      // 只把「被 return 的表达式」升级为样式上下文，函数体里其余内容不受影响
+      if (returnIsStyle) childStyle = true
+    } else if (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) {
+      const declaresCssReturn = !!node.type && isCssPropertiesType(node.type, sf)
+      childReturnIsStyle = declaresCssReturn
+      // 箭头函数的表达式体（没有 { }）本身就是返回值，没有 return 语句可言，直接按样式处理
+      if (declaresCssReturn && node.body && !ts.isBlock(node.body)) childStyle = true
+    }
+    ts.forEachChild(node, (child) => visit(child, childStyle, childReturnIsStyle))
   }
 
-  visit(sf, false)
+  visit(sf, false, false)
   return out
 }

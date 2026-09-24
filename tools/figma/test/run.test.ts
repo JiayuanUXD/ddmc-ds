@@ -201,6 +201,34 @@ describe('runCensus', () => {
     expect(someItem.ref.startsWith(`governance/census/2026-09-24-2/report.html#`)).toBe(true)
   })
 
+  it('判断普查目录是否被引用时会看所有阶段的决策记录，不只是当前 --phase', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const cacheDir = join(root, 'cache')
+    const { fetchImpl } = fakeFigma()
+    const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
+    const firstReport = readFileSync(join(first.outDir, 'report.html'), 'utf8')
+
+    // 阶段 0 的决策引用了这个普查目录
+    saveDecisions(root, 0, {
+      version: 1,
+      decisions: [
+        {
+          id: 'rules.snap', phase: 0, kind: 'rule', title: 'x', summary: 'x',
+          ref: 'governance/census/2026-09-24/report.html#rules-snap', status: 'accepted', note: '', decidedAt: '2026-09-24',
+        },
+      ],
+    })
+
+    // 同一天以 --phase 1 运行：phase-1.json 里没有任何决策，但阶段 0 的决策仍应生效，不能覆盖原目录
+    const second = await runCensus({
+      root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN',
+      fetchImpl: fakeFigma().fetchImpl, log: () => {}, phase: 1,
+    })
+    const expectedDir = join(root, 'governance', 'census', '2026-09-24-2')
+    expect(second.outDir).toBe(expectedDir)
+    expect(readFileSync(join(first.outDir, 'report.html'), 'utf8')).toBe(firstReport) // 原目录内容原封不动
+  })
+
   it('--phase 决定读写哪个阶段的待确认/决策文件，也写入生成项的 phase 字段', async () => {
     const root = mkdtempSync(join(tmpdir(), 'census-root-'))
     const cacheDir = join(root, 'cache')

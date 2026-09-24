@@ -151,13 +151,13 @@ export function renderMarkdown(r: AnalysisResult): string {
   const s = r.structures
   push(`## 候选组件（${s.candidates.length} 组，列前 40）`, '')
   table(
-    ['ID', '出现次数', '屏数', '常用图层名', '页面', '疑似拆散自', '示例'],
+    ['ID', '出现次数', '屏数', '常用图层名', '屏', '疑似拆散自', '示例'],
     s.candidates.slice(0, 40).map((g) => [
       g.id,
       g.count,
       g.frames,
       cell(g.names.map((x) => `${x.name}×${x.count}`).join('、')),
-      cell(g.pages.join('、')),
+      cell(g.screens.join('、')),
       g.detachedFrom ? cell(g.detachedFrom) : '—',
       where(g.samples[0]),
     ]),

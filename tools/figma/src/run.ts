@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { loadDecisions, loadPending, mergeItems, savePending } from '@ddmc-ds/governance'
+import { loadDecisions, loadPending, mergeItems, savePending, type Decision } from '@ddmc-ds/governance'
 import { analyze } from './analyze.js'
 import { FigmaClient } from './client.js'
 import type { CensusConfig } from './config.js'
@@ -49,16 +49,30 @@ function copyImagesForward(fromDir: string, toDir: string): void {
 }
 
 /**
+ * governance/decisions/ 下所有阶段（phase-<n>.json）的决策记录合并成一份——
+ * 判断普查目录是否已经「定型」不能只看当前 --phase：阶段 0 的决策一样可以引用阶段 1 写出的报告目录。
+ */
+function loadAllDecisions(root: string): Decision[] {
+  const dir = join(root, 'governance', 'decisions')
+  if (!existsSync(dir)) return []
+  const phases = readdirSync(dir)
+    .map((f) => /^phase-(\d+)\.json$/.exec(f)?.[1])
+    .filter((x): x is string => x !== undefined)
+    .map(Number)
+  return phases.flatMap((p) => loadDecisions(root, p).decisions)
+}
+
+/**
  * 选择本次普查要写入的目录：
- * - governance/census/<date>/ 不存在，或没有被 governance/decisions/phase-<n>.json 里任何决定引用，直接用它（可以覆盖）；
+ * - governance/census/<date>/ 不存在，或没有被任何阶段的 governance/decisions/phase-*.json 里的决定引用，直接用它（可以覆盖）；
  * - 否则说明有人已经基于这个目录的报告做了决定，改用第一个还不存在的 <date>-2、<date>-3……，
  *   并把最近一个已存在的同源目录的 img/ 复制过去，让截图继续可用。
  */
-function pickCensusDir(root: string, phase: number, date: string): { dir: string; rel: string } {
+function pickCensusDir(root: string, date: string): { dir: string; rel: string } {
   const rel0 = `governance/census/${date}`
   const dir0 = join(root, rel0)
-  const decisions = loadDecisions(root, phase)
-  const referenced = (rel: string): boolean => decisions.decisions.some((d) => d.ref.startsWith(`${rel}/`))
+  const decisions = loadAllDecisions(root)
+  const referenced = (rel: string): boolean => decisions.some((d) => d.ref.startsWith(`${rel}/`))
   if (!existsSync(dir0) || !referenced(rel0)) return { dir: dir0, rel: rel0 }
 
   let prevDir = dir0
@@ -107,7 +121,7 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
   o.log('分析取值与结构…')
   const core = analyze(trees, o.rules, o.config.structure)
 
-  const { dir: outDir, rel: outDirRel } = pickCensusDir(o.root, phase, o.date)
+  const { dir: outDir, rel: outDirRel } = pickCensusDir(o.root, o.date)
   mkdirSync(outDir, { recursive: true })
   let images = existingImages(outDir)
   if (o.images && !o.offline) {

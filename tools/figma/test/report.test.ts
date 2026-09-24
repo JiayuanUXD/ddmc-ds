@@ -82,6 +82,25 @@ describe('renderMarkdown', () => {
     expect(figmaLink('FILE', '25699:12512')).toBe('https://www.figma.com/design/FILE/?node-id=25699-12512')
   })
 
+  it('候选组件表显示出现的屏名（screens），与 HTML 卡片一致，而不是 Figma 页面名', () => {
+    const pages = tree([
+      n('FRAME', '1:1', { name: '屏一', children: [card('2', '商品卡'), card('3', '商品卡')] }),
+      n('FRAME', '1:2', { name: '屏二', children: [card('4', '商品卡')] }),
+    ])
+    const core = analyze([pages], rules, { minOccurrences: 3, minNodes: 3 })
+    const r: AnalysisResult = {
+      ...core,
+      generatedAt: '2026-09-24T10:00:00.000Z',
+      sources: [{ label: '测试', fileKey: 'FILE', fileName: '测试文件', role: 'pages', version: '1', pages: ['页面甲'], versions: ['1'] }],
+      images: {},
+    }
+    const group = r.structures.candidates[0]
+    expect(group.pages).toEqual(['页面甲'])
+    expect(group.screens).toEqual(['屏一', '屏二'])
+    const md = renderMarkdown(r)
+    expect(md).toContain('屏一、屏二')
+  })
+
   it('候选组件示例位置的链接文字转义方括号，不破坏 [text](url) 语法', () => {
     const pages = tree([
       n('FRAME', '1:1', { name: '屏一', children: [card('2', '旧版[废弃]'), card('3', '商品卡'), card('4', '商品卡')] }),

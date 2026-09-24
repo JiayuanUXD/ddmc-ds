@@ -73,6 +73,12 @@ describe('scanTs', () => {
     expect(scan('const getStyle = (): CSSProperties => ({ padding: 8 })')).toEqual(['TL_LENGTH:8'])
   })
 
+  it('声明返回 CSSProperties 的函数：只有被 return 的表达式才算样式上下文，函数体里其余局部变量不算', () => {
+    expect(scan('function getStyle(): CSSProperties { const meta = { retries: 1, weight: 3 }; return { padding: 12 } }')).toEqual([
+      'TL_LENGTH:12',
+    ])
+  })
+
   it('引用原始值：var() 与 Tailwind (--x) 写法', () => {
     const primitives = new Set(['--color-green-500'])
     const code = 'const a = <div style={{ color: \'var(--color-green-500)\' }} className="bg-(--color-green-500)" />'
