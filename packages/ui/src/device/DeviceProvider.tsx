@@ -26,17 +26,23 @@ unstableSetRender((node, container) => {
 const DeviceContainerContext = createContext<HTMLElement | null>(null)
 
 /**
- * 非 React 场景（如 `showToast`）读取"当前设备容器"用的模块级单例：只反映最近一个挂载中的
- * `DeviceProvider`，不支持多个 `DeviceProvider`同时挂载时的精确定位——与 ddds 页面引擎的全局
- * `#ddmc-portal-root`（`document.getElementById`）是同一个简化思路的 React 化版本。阶段 1
- * 预览/导出/测试都只有一个「手机框」在场，这个简化足够；真正基于组件树位置的 React 用法应使用
- * `useDeviceContainer()`。
+ * 非 React 场景（如 `showToast`）读取"当前设备容器"用的模块级栈：按挂载顺序记录所有仍在挂载中的
+ * `DeviceProvider` 容器，"当前容器"取栈顶（最近挂载且仍在挂载中的那个）。卸载时把自己从栈里移除
+ * （不管它在栈的什么位置——不一定是栈顶，比如先挂载 A 再挂载 B，B 仍在挂载时先卸载 A 也要正确处理），
+ * 卸载后"当前容器"回落到剩下的里最近挂载的那个；栈空了才回落到 `document.body`。
+ *
+ * 文档站同一页面渲染多个组件示例（多个 `DeviceProvider`）时是真实场景：早期版本用单个变量，
+ * 卸载时不管栈里还有没有别的容器直接置空，导致"卸载最近那个、但更早挂载的还在"时误回落到
+ * `document.body`（相当于假装没有任何 DeviceProvider 在挂载）。
+ *
+ * 这个栈只用来支持"取当前活跃容器"这一种查询；不支持按组件树位置精确解析多个同时挂载的容器
+ * （那是 `useDeviceContainer()` 该做的事，它用 React Context，天然按树位置隔离）。
  */
-let activeDeviceContainer: HTMLElement | null = null
+const deviceContainerStack: HTMLElement[] = []
 
 /** 供非组件场景（如 `showToast`）读取当前设备容器；没有挂载中的 `DeviceProvider` 时退回 `document.body` */
 export function getDeviceContainer(): HTMLElement {
-  return activeDeviceContainer ?? document.body
+  return deviceContainerStack.at(-1) ?? document.body
 }
 
 export interface DeviceProviderProps {
@@ -58,10 +64,12 @@ export function DeviceProvider({ children }: DeviceProviderProps) {
 
   useLayoutEffect(() => {
     const el = ref.current
+    if (!el) return
     setContainer(el)
-    activeDeviceContainer = el
+    deviceContainerStack.push(el)
     return () => {
-      if (activeDeviceContainer === el) activeDeviceContainer = null
+      const index = deviceContainerStack.lastIndexOf(el)
+      if (index !== -1) deviceContainerStack.splice(index, 1)
     }
   }, [])
 
