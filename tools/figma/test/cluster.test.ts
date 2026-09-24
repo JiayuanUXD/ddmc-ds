@@ -67,7 +67,7 @@ describe('buildCandidates', () => {
     expect(colors.lowFrequency.map((c) => colorKey(c.representative))).toEqual(['#FF0000'])
   })
 
-  it('数值:出现 ≥ 3 次的正数为候选档，其余(含负数)为低频，并给出基数分析', () => {
+  it('数值：出现 ≥ 3 次的正数为候选档，其余（含负数）为低频，并给出基数分析', () => {
     const { numeric } = buildCandidates(
       aggregate([
         ...occ({ category: 'spacing', prop: 'itemSpacing', key: '3', value: 3 }, 5),
