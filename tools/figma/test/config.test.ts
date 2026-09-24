@@ -19,6 +19,17 @@ describe('普查配置', () => {
   it('格式错误时报错', () => {
     expect(() => parseCensusConfig({ sources: [] })).toThrow('普查配置格式错误')
   })
+  it('格式错误的详情用中文，不夹杂英文', () => {
+    let message = ''
+    try {
+      parseCensusConfig({ sources: [] })
+    } catch (e) {
+      message = (e as Error).message
+    }
+    expect(message).toContain('过小')
+    expect(message).not.toContain('Too small')
+    expect(message).not.toContain('Invalid input')
+  })
 })
 
 describe('loadToken', () => {

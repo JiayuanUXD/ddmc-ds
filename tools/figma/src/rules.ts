@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { z } from 'zod'
+import { z } from './zod-zh.js'
 
 const exact = z.object({ mode: z.literal('exact') })
 const numericRule = z.discriminatedUnion('mode', [z.object({ mode: z.literal('abs'), max: z.number().nonnegative() }), exact])

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { z } from 'zod'
+import { z } from './zod-zh.js'
 
 const sourceSchema = z.object({
   fileKey: z.string().min(1),
