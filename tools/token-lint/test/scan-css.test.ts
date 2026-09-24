@@ -20,4 +20,11 @@ describe('scanCss', () => {
     expect(scan('.a { @apply p-[3px]; }')).toEqual(['TL_ARBITRARY:p-[3px]@1'])
     expect(scan('.a { color: var(--color-green-500); }', new Set(['--color-green-500']))).toEqual(['TL_PRIMITIVE:--color-green-500@1'])
   })
+
+  it('选择器里的冒号、井号、带单位的属性值不算违规', () => {
+    expect(scan('.a:hover,\n#fff {\n  color: red;\n}')).toEqual([])
+    expect(scan('.card:not([data-size="16px"]) {\n  color: var(--c);\n}')).toEqual([])
+    const css = '.a:hover,\n#fff {\n  color: red;\n}\n.b { padding: 12px; }'
+    expect(scan(css)).toEqual(['TL_LENGTH:12px@5'])
+  })
 })

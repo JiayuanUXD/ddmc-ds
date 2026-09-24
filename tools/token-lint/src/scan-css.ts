@@ -25,7 +25,11 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
 
   // 去掉 @media、@apply 等规则的前导部分，只看声明
   const declarations = noComments.replace(/@[^{;]+/g, blank)
-  for (const m of declarations.matchAll(/([-\w]+)\s*:\s*([^;{}]+)/g)) {
+  // 选择器/前导部分（伪类冒号 :hover、属性选择器里带引号的值 [data-size="16px"] 等）
+  // 会被下面的声明正则误当成 key: value，这里把每段选择器整体抹掉，只留规则体；
+  // 保留 { 本身与换行，行号不受影响
+  const bodiesOnly = declarations.replace(/[^;{}]*\{/g, (m) => blank(m.slice(0, -1)) + '{')
+  for (const m of bodiesOnly.matchAll(/([-\w]+)\s*:\s*([^;{}]+)/g)) {
     const value = m[2].trim()
     if (value === '' || allowed.has(value)) continue
     const index = (m.index ?? 0) + m[0].indexOf(m[2])
