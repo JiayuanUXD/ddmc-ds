@@ -290,15 +290,15 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   lines.push('')
 
   // ── 组合文字样式 @utility type-<样式> ────────────────────────
+  // 引用 tokens.css 里已经生成好的组合变量（CSS font 简写：<字重> <字号>/<行高> <字族>），
+  // 不把子字段展开成字面量——展开会绕过 tokens.css 的 CSS 变量，违反阶段方案 §3.3「主题里的值都引用
+  // tokens.css 变量」的约束。若某个组合样式将来带 letter-spacing，需要 tokens.css 里也有对应变量
+  // （如 --text-<样式>-letter-spacing）才能在这里引用；目前没有任何样式带 letter-spacing，不虚构。
   for (const e of nonPrimitive) {
     if (e.type !== 'typography') continue
-    const v = e.value as { fontFamily: string; fontSize: string; lineHeight: string; fontWeight: number | string }
     const u = e.utilities![0]!
     lines.push(`@utility ${u} {`)
-    lines.push(`  font-family: ${v.fontFamily};`)
-    lines.push(`  font-size: ${v.fontSize};`)
-    lines.push(`  line-height: ${v.lineHeight};`)
-    lines.push(`  font-weight: ${v.fontWeight};`)
+    lines.push(`  font: var(${e.cssVar});`)
     lines.push('}')
   }
   lines.push('')

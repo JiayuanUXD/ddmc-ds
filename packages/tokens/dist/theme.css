@@ -258,208 +258,106 @@
 }
 
 @utility type-header-14 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 500;
+  font: var(--text-header-14);
 }
 @utility type-header-16 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 500;
+  font: var(--text-header-16);
 }
 @utility type-header-18 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 18px;
-  line-height: 22px;
-  font-weight: 500;
+  font: var(--text-header-18);
 }
 @utility type-header-20 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 500;
+  font: var(--text-header-20);
 }
 @utility type-header-24 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 24px;
-  line-height: 28px;
-  font-weight: 500;
+  font: var(--text-header-24);
 }
 @utility type-header-28 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 500;
+  font: var(--text-header-28);
 }
 @utility type-header-32 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 32px;
-  line-height: 36px;
-  font-weight: 500;
+  font: var(--text-header-32);
 }
 @utility type-paragraph-10 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 10px;
-  line-height: 12px;
-  font-weight: 400;
+  font: var(--text-paragraph-10);
 }
 @utility type-paragraph-11 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 400;
+  font: var(--text-paragraph-11);
 }
 @utility type-paragraph-12 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
+  font: var(--text-paragraph-12);
 }
 @utility type-paragraph-14 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 400;
+  font: var(--text-paragraph-14);
 }
 @utility type-paragraph-16 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 400;
+  font: var(--text-paragraph-16);
 }
 @utility type-paragraph-18 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 18px;
-  line-height: 26px;
-  font-weight: 400;
+  font: var(--text-paragraph-18);
 }
 @utility type-paragraph-20 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 400;
+  font: var(--text-paragraph-20);
 }
 @utility type-paragraph-24 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 24px;
-  line-height: 34px;
-  font-weight: 400;
+  font: var(--text-paragraph-24);
 }
 @utility type-price-10 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 10px;
-  line-height: 12px;
-  font-weight: 700;
+  font: var(--text-price-10);
 }
 @utility type-price-12 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 700;
+  font: var(--text-price-12);
 }
 @utility type-price-12-medium {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 500;
+  font: var(--text-price-12-medium);
 }
 @utility type-price-14 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 700;
+  font: var(--text-price-14);
 }
 @utility type-price-16 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 700;
+  font: var(--text-price-16);
 }
 @utility type-price-20 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 20px;
-  line-height: 20px;
-  font-weight: 700;
+  font: var(--text-price-20);
 }
 @utility type-price-24 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 24px;
-  line-height: 28px;
-  font-weight: 700;
+  font: var(--text-price-24);
 }
 @utility type-price-28 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 28px;
-  line-height: 36px;
-  font-weight: 700;
+  font: var(--text-price-28);
 }
 @utility type-price-36 {
-  font-family: DdmcSans, 'PingFang SC', sans-serif;
-  font-size: 36px;
-  line-height: 44px;
-  font-weight: 700;
+  font: var(--text-price-36);
 }
 @utility type-standard-10 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 10px;
-  line-height: 12px;
-  font-weight: 400;
+  font: var(--text-standard-10);
 }
 @utility type-standard-11 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 400;
+  font: var(--text-standard-11);
 }
 @utility type-standard-12 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 400;
+  font: var(--text-standard-12);
 }
 @utility type-standard-14 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 400;
+  font: var(--text-standard-14);
 }
 @utility type-standard-16 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 400;
+  font: var(--text-standard-16);
 }
 @utility type-standard-20 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 400;
+  font: var(--text-standard-20);
 }
 @utility type-standard-24 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 24px;
-  line-height: 28px;
-  font-weight: 400;
+  font: var(--text-standard-24);
 }
 @utility type-standard-9 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 9px;
-  line-height: 10px;
-  font-weight: 400;
+  font: var(--text-standard-9);
 }
 @utility type-strike-10 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 10px;
-  line-height: 10px;
-  font-weight: 400;
+  font: var(--text-strike-10);
 }
 @utility type-strike-12 {
-  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 400;
+  font: var(--text-strike-12);
 }
 
 @utility z-base {

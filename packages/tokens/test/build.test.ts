@@ -82,6 +82,25 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(css).not.toContain('--dimension-9')
   })
 
+  it('组合文字样式工具类引用 tokens.css 的 CSS 变量，不展开成字面量（阶段方案 §3.3）', () => {
+    const css = readFileSync(join(outDir, 'theme.css'), 'utf8')
+    const firstUtilityIdx = css.indexOf('@utility')
+    expect(firstUtilityIdx).toBeGreaterThan(-1)
+    const utilitySection = css.slice(firstUtilityIdx)
+
+    // @theme 主题块本身是取值来源，理应含 px；@theme 之外的 @utility 区所有值都应该是
+    // var(--…) 引用，不应该出现任何裸的 px 字面量（否则就绕过了 tokens.css 的 CSS 变量）。
+    expect(utilitySection, '@utility 区不应出现裸的 px 字面量').not.toMatch(/\dpx/)
+
+    const typeBlocks = utilitySection.match(/@utility type-[\w-]+\s*\{[^}]*\}/g) ?? []
+    expect(typeBlocks.length).toBe(34)
+    for (const block of typeBlocks) {
+      expect(block, `${block} 应引用 var(--text-...)，不能展开成 font-family/font-size/line-height/font-weight 字面量`).toMatch(
+        /font:\s*var\(--text-[\w-]+\);/,
+      )
+    }
+  })
+
   it('tokens.json 满足共享接口 A', () => {
     const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
     const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
