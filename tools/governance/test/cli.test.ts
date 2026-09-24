@@ -1,0 +1,40 @@
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { run } from '../src/cli.js'
+import { loadDecisions } from '../src/pending.js'
+
+function capture() {
+  const logs: string[] = []
+  return { logs, out: { log: (s: string) => logs.push(s), error: (s: string) => logs.push(`错误：${s}`) } }
+}
+
+describe('governance 命令行', () => {
+  it('seed → check 不通过 → resolve 全部 → check 通过', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gov-cli-'))
+    const { logs, out } = capture()
+    const today = () => '2026-09-25'
+    expect(run(['seed'], root, out, today)).toBe(0)
+    expect(run(['check'], root, out, today)).toBe(1)
+    expect(logs.join('\n')).toContain('rules.snap')
+    expect(run(['resolve', 'rules.*', '--status', 'accepted'], root, out, today)).toBe(0)
+    expect(run(['resolve', 'conventions.naming', '--status', 'modified', '--note', '色阶改为 1–10'], root, out, today)).toBe(0)
+    expect(run(['check'], root, out, today)).toBe(0)
+    expect(loadDecisions(root, 0).decisions.map((d) => [d.id, d.status, d.decidedAt])).toEqual([
+      ['rules.lintExemptions', 'accepted', '2026-09-25'],
+      ['rules.snap', 'accepted', '2026-09-25'],
+      ['conventions.naming', 'modified', '2026-09-25'],
+    ])
+  })
+
+  it('驳回不写说明、缺少 --status、未知命令时以非零状态退出；无参数时打印用法', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gov-cli-'))
+    const { out } = capture()
+    run(['seed'], root, out)
+    expect(run(['resolve', 'rules.snap', '--status', 'rejected'], root, out)).toBe(1)
+    expect(run(['resolve', 'rules.snap'], root, out)).toBe(1)
+    expect(run(['oops'], root, out)).toBe(1)
+    expect(run([], root, out)).toBe(0)
+  })
+})
