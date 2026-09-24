@@ -1,0 +1,15 @@
+{
+  "description": "写死数值检查的范围与豁免（阶段 0 由设计负责人确认后生效）",
+  "files": {
+    "include": [
+      "packages/*/src/**/*.{ts,tsx,css}",
+      "apps/*/src/**/*.{ts,tsx,css}",
+      "content/pages/*/drafts/**/*.{ts,tsx,css}"
+    ],
+    "exclude": ["packages/tokens/**", "**/*.test.{ts,tsx}", "**/*.demos.tsx", "**/node_modules/**", "**/dist/**"]
+  },
+  "allowedValues": ["0", "auto", "none", "inherit", "initial", "unset", "transparent", "currentColor", "100%", "fit-content", "max-content", "min-content"],
+  "allowPercentages": true,
+  "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd"],
+  "tokensManifest": "packages/tokens/dist/tokens.json"
+}
