@@ -1,0 +1,17 @@
+{
+  "candidateMinCount": 3,
+  "rules": {
+    "color": { "mode": "deltaE", "max": 2, "alphaTolerance": 0.01 },
+    "spacing": { "mode": "abs", "max": 1 },
+    "size": { "mode": "abs", "max": 1 },
+    "radius": { "mode": "abs", "max": 1 },
+    "lineHeight": { "mode": "abs", "max": 1 },
+    "fontSize": { "mode": "exact" },
+    "fontWeight": { "mode": "exact" },
+    "gradient": { "mode": "exact" },
+    "shadow": { "mode": "exact" },
+    "smoothing": { "mode": "exact" },
+    "opacity": { "mode": "exact" },
+    "blur": { "mode": "exact" }
+  }
+}
