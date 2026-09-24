@@ -32,7 +32,7 @@ export function extractText(node: FigmaNode, ctx: WalkContext, out: Occurrence[]
   const base = toTypography(node.style)
   if (!base) return
   const vars = node.boundVariables ?? {}
-  const bound: BoundKind = node.styles?.text ? 'style' : TYPO_VARIABLES.some((k) => k in vars) ? 'variable' : null
+  const bound: BoundKind = (node.styles?.text ?? node.styles?.texts) ? 'style' : TYPO_VARIABLES.some((k) => k in vars) ? 'variable' : null
   const push = (value: TypographyValue, b: BoundKind): void => {
     out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: b, inInstance: ctx.inInstance, source: sourceRef(node, ctx) })
   }

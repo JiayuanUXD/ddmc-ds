@@ -28,6 +28,9 @@ describe('extractText', () => {
     const bound = n('TEXT', '1:2', { style: base, boundVariables: { fontSize: [{ type: 'VARIABLE_ALIAS', id: 'V:2' }] } })
     expect(run(bound).map((o) => o.bound)).toEqual(['variable'])
   })
+  it('文字样式引用兼容复数键 texts', () => {
+    expect(run(n('TEXT', '1:3', { style: base, styles: { texts: 'S:4' } })).map((o) => o.bound)).toEqual(['style'])
+  })
   it('局部样式覆盖改变了文字属性时多记一次；只改颜色的覆盖不记', () => {
     const node = n('TEXT', '1:1', { style: base, styleOverrideTable: { '1': { fontSize: 18 }, '2': { fills: [] } } })
     expect(run(node).map((o) => o.key)).toEqual(['PingFang SC|500|14|20|0', 'PingFang SC|500|18|20|0'])
