@@ -21,6 +21,11 @@ describe('scanCss', () => {
     expect(scan('.a { color: var(--color-green-500); }', new Set(['--color-green-500']))).toEqual(['TL_PRIMITIVE:--color-green-500@1'])
   })
 
+  it('@apply 里的 Tailwind 裸值工具类；豁免值放行', () => {
+    expect(scan('.a { @apply opacity-37; }')).toEqual(['TL_BARE:opacity-37@1'])
+    expect(scan('.a { @apply border-0; }')).toEqual([])
+  })
+
   it('@apply 支持 Tailwind v4 语法：结尾 !important、任意值修饰符', () => {
     expect(scan('.a { @apply p-[3px]!; }')).toEqual(['TL_ARBITRARY:p-[3px]!@1'])
     expect(scan('.a { @apply bg-brand/[0.37]; }')).toEqual(['TL_ARBITRARY:bg-brand/[0.37]@1'])

@@ -78,6 +78,34 @@ describe('命令行', () => {
   })
 })
 
+describe('ruleExemptions：按规则与路径豁免', () => {
+  it('命中路径只跳过配置里指定的规则，同一文件的其他规则照常报告', () => {
+    const root = repo({
+      'apps/docs/src/pages/tokens/x.tsx': "const a = 'var(--color-green-500)'\nconst b = '#fff'",
+      'packages/tokens/dist/tokens.json': JSON.stringify({ tokens: [{ cssVar: '--color-green-500', tier: 'primitive' }] }),
+    })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_COLOR'])
+  })
+
+  it('不在豁免路径内的文件，规则照常生效', () => {
+    const root = repo({
+      'packages/ui/src/x.tsx': "const a = 'var(--color-green-500)'",
+      'packages/tokens/dist/tokens.json': JSON.stringify({ tokens: [{ cssVar: '--color-green-500', tier: 'primitive' }] }),
+    })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_PRIMITIVE'])
+  })
+})
+
+describe('检查范围：exclude 新增 **/*.stories.tsx', () => {
+  it('.stories.tsx 不检查', () => {
+    const root = repo({ 'packages/ui/src/a.stories.tsx': "const c = '#fff'" })
+    const result = lint(root, cfg)
+    expect(result.files).toEqual([])
+  })
+})
+
 describe('lint：显式路径按 files.include/exclude 过滤', () => {
   it('结果里的 files 与 skipped 分别列出通过范围过滤、被跳过的路径', () => {
     const root = repo({

@@ -13,6 +13,13 @@ describe('scanTs', () => {
     expect(scan('const a = <div className={`p-[2px] ${x}`} />')).toEqual(['TL_ARBITRARY:p-[2px]'])
   })
 
+  it('className 里的 Tailwind 裸值工具类；主题命名类与豁免值放行', () => {
+    expect(scan('const a = <div className="opacity-37 flex" />')).toEqual(['TL_BARE:opacity-37'])
+    expect(scan('const a = <div className="hover:border-3" />')).toEqual(['TL_BARE:hover:border-3'])
+    expect(scan('const a = <div className={`-rotate-45 ${x}`} />')).toEqual(['TL_BARE:-rotate-45'])
+    expect(scan('const a = <div className="border-0 z-overlay opacity-disabled" />')).toEqual([])
+  })
+
   it('style 里写死的数字与长度；无单位属性、百分比、0 放行', () => {
     expect(scan("const a = <div style={{ padding: 12, flex: 1, width: '100%', top: '-26.08%', margin: 0 }} />")).toEqual(['TL_LENGTH:12'])
     expect(scan('const a = <div style={{ marginTop: -4 }} />')).toEqual(['TL_LENGTH:-4'])

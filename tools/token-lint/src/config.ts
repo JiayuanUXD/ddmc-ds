@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { RULE_IDS, type RuleId } from './checks.js'
 import { z } from './zod-zh.js'
+
+const ruleIdSchema = z.enum(RULE_IDS as [RuleId, ...RuleId[]])
 
 export const lintConfigSchema = z.object({
   description: z.string().optional(),
@@ -10,6 +13,8 @@ export const lintConfigSchema = z.object({
   unitlessProperties: z.array(z.string()),
   /** 设计变量清单（阶段 1 起由 tokens 包生成）：{ tokens: [{ cssVar, tier }] } */
   tokensManifest: z.string(),
+  /** 按规则 + 路径（相对仓库根目录的 glob）豁免；命中的文件跳过对应规则，其他规则照常检查 */
+  ruleExemptions: z.array(z.object({ rule: ruleIdSchema, paths: z.array(z.string()).min(1), reason: z.string().min(1) })),
 })
 
 export type LintConfig = z.infer<typeof lintConfigSchema>

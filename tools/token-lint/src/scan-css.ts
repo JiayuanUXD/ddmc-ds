@@ -1,4 +1,4 @@
-import { findArbitrary, findColor, findLength, findVarRefs, MESSAGES, type RuleId, type Violation } from './checks.js'
+import { findArbitrary, findBare, findColor, findLength, findVarRefs, MESSAGES, type RuleId, type Violation } from './checks.js'
 import type { LintConfig } from './config.js'
 
 function position(text: string, index: number): { line: number; column: number } {
@@ -33,6 +33,8 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
   for (const m of noComments.matchAll(/@apply\s+([^;}]+)/g)) {
     const arbitrary = findArbitrary(m[1])
     if (arbitrary) report(m.index ?? 0, 'TL_ARBITRARY', arbitrary)
+    const bare = findBare(m[1])
+    if (bare) report(m.index ?? 0, 'TL_BARE', bare)
   }
 
   // 去掉 @media、@apply 等规则的前导部分，只看声明

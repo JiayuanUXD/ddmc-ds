@@ -1,4 +1,4 @@
-export type RuleId = 'TL_ARBITRARY' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE'
+export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE'
 
 export interface Violation {
   file: string
@@ -11,10 +11,14 @@ export interface Violation {
 
 export const MESSAGES: Record<RuleId, string> = {
   TL_ARBITRARY: '禁止使用 Tailwind 任意值写法，请改用设计变量对应的类名',
+  TL_BARE: '禁止使用写死取值的 Tailwind 工具类，请改用设计变量对应的类名',
   TL_COLOR: '禁止写死颜色，请改用设计变量',
   TL_LENGTH: '禁止写死尺寸或数值，请改用设计变量',
   TL_PRIMITIVE: '不能直接引用原始值，请改用语义值或组件值',
 }
+
+/** 检查配置里 ruleExemptions[].rule 的合法取值：与 MESSAGES 的 key 保持一致，不单独维护一份列表 */
+export const RULE_IDS = Object.keys(MESSAGES) as RuleId[]
 
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])/
 const COLOR_FUNC = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i
@@ -77,6 +81,24 @@ export function findArbitrary(text: string): string | null {
     if (!token.includes('[')) continue
     const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
     if (/^\[[a-z-]+:.+\]$/.test(utility) || /^[a-z][a-z0-9-]*-\[.+\]$/.test(utility) || /\/\[.+\]$/.test(utility)) return token
+  }
+  return null
+}
+
+const BARE_UTILITY =
+  /^(opacity|z|ring|outline|stroke|duration|delay|rotate|scale|scale-[xy]|skew-[xy]|leading|tracking|border|border-[trblxy])-\d+(\.\d+)?$/
+/** 无边框是合法取值，不算写死数值 */
+const BARE_EXEMPT = new Set(['border-0', 'outline-0', 'ring-0'])
+
+/**
+ * Tailwind 裸值工具类：写死取值而非引用设计变量对应类名的数字类（opacity-37、z-12、hover:border-3、-rotate-45 等）。
+ * 去掉变体前缀、首尾 !、开头 - 之后匹配；border-0/outline-0/ring-0 豁免。
+ * 主题生成的命名工具类（z-overlay、opacity-disabled）值不是纯数字，天然不受影响。
+ */
+export function findBare(text: string): string | null {
+  for (const token of text.split(/\s+/)) {
+    const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
+    if (BARE_UTILITY.test(utility) && !BARE_EXEMPT.has(utility)) return token
   }
   return null
 }

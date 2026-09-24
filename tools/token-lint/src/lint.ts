@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, join, relative } from 'node:path'
 import { globSync } from 'tinyglobby'
-import type { Violation } from './checks.js'
+import type { RuleId, Violation } from './checks.js'
 import { loadPrimitives, type LintConfig } from './config.js'
 import { scanCss } from './scan-css.js'
 import { scanTs } from './scan-ts.js'
@@ -28,13 +28,16 @@ export function lint(root: string, cfg: LintConfig, paths: string[] = []): LintR
     files = globSync(cfg.files.include, { cwd: root, ignore: cfg.files.exclude }).sort()
   }
   const primitives = loadPrimitives(root, cfg.tokensManifest)
+  // 每条豁免配置命中的文件集合：提前算好，避免每条 violation 都重新 glob
+  const exemptions = cfg.ruleExemptions.map((e) => ({ rule: e.rule, files: new Set(globSync(e.paths, { cwd: root })) }))
+  const isExempt = (rule: RuleId, file: string): boolean => exemptions.some((e) => e.rule === rule && e.files.has(file))
   const violations: Violation[] = []
   for (const file of files) {
     const abs = join(root, file)
     if (!existsSync(abs)) throw new Error(`文件不存在：${file}`)
     const text = readFileSync(abs, 'utf8')
-    if (file.endsWith('.css')) violations.push(...scanCss(file, text, cfg, primitives))
-    else if (/\.tsx?$/.test(file)) violations.push(...scanTs(file, text, cfg, primitives))
+    const found = file.endsWith('.css') ? scanCss(file, text, cfg, primitives) : /\.tsx?$/.test(file) ? scanTs(file, text, cfg, primitives) : []
+    violations.push(...found.filter((v) => !isExempt(v.rule, v.file)))
   }
   return { files, violations, primitiveCheck: primitives !== null, skipped }
 }

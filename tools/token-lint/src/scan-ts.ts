@@ -1,5 +1,5 @@
 import ts from 'typescript'
-import { findArbitrary, findColor, findLength, findVarRefs, isWholeLength, MESSAGES, type RuleId, type Violation } from './checks.js'
+import { findArbitrary, findBare, findColor, findLength, findVarRefs, isWholeLength, MESSAGES, type RuleId, type Violation } from './checks.js'
 import type { LintConfig } from './config.js'
 
 const COLOR_PROPS = new Set([
@@ -33,6 +33,8 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     if (trimmed === '' || allowed.has(trimmed)) return
     const arbitrary = findArbitrary(value)
     if (arbitrary) report(node, 'TL_ARBITRARY', arbitrary)
+    const bare = findBare(value)
+    if (bare) report(node, 'TL_BARE', bare)
     const color = findColor(value)
     if (color) report(node, 'TL_COLOR', color)
     else if (styleKey && COLOR_PROPS.has(styleKey) && !value.includes('var(')) report(node, 'TL_COLOR', trimmed)

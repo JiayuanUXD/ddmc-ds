@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findArbitrary, findColor, findLength, findVarRefs, isWholeLength } from '../src/checks.js'
+import { findArbitrary, findBare, findColor, findLength, findVarRefs, isWholeLength } from '../src/checks.js'
 
 describe('findArbitrary', () => {
   it('识别任意值与任意属性（含变体、!important、负号）', () => {
@@ -19,6 +19,29 @@ describe('findArbitrary', () => {
   it('Tailwind v4：带任意值修饰符（/[…]）的类也算任意值', () => {
     expect(findArbitrary('bg-brand/[0.37]')).toBe('bg-brand/[0.37]')
     expect(findArbitrary('hover:bg-brand/[0.37]')).toBe('hover:bg-brand/[0.37]')
+  })
+})
+
+describe('findBare', () => {
+  it('识别 Tailwind 裸值工具类：去掉变体前缀、!important、开头负号之后匹配', () => {
+    expect(findBare('opacity-37')).toBe('opacity-37')
+    expect(findBare('z-12')).toBe('z-12')
+    expect(findBare('hover:border-3')).toBe('hover:border-3')
+    expect(findBare('-rotate-45')).toBe('-rotate-45')
+    expect(findBare('leading-7')).toBe('leading-7')
+    expect(findBare('duration-150')).toBe('duration-150')
+  })
+  it('反例：不带编号、不在前缀清单里、或值不是纯数字的命名工具类都不算', () => {
+    expect(findBare('border')).toBeNull()
+    expect(findBare('z-overlay')).toBeNull()
+    expect(findBare('opacity-disabled')).toBeNull()
+    expect(findBare('rounded-8')).toBeNull()
+    expect(findBare('p-9')).toBeNull()
+  })
+  it('例外：border-0、outline-0、ring-0（无边框）豁免', () => {
+    expect(findBare('border-0')).toBeNull()
+    expect(findBare('outline-0')).toBeNull()
+    expect(findBare('ring-0')).toBeNull()
   })
 })
 

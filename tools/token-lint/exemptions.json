@@ -6,10 +6,13 @@
       "apps/*/src/**/*.{ts,tsx,css}",
       "content/pages/*/drafts/**/*.{ts,tsx,css}"
     ],
-    "exclude": ["packages/tokens/**", "**/*.test.{ts,tsx}", "**/*.demos.tsx", "**/node_modules/**", "**/dist/**"]
+    "exclude": ["packages/tokens/**", "**/*.test.{ts,tsx}", "**/*.demos.tsx", "**/*.stories.tsx", "**/node_modules/**", "**/dist/**"]
   },
   "allowedValues": ["0", "auto", "none", "inherit", "initial", "unset", "transparent", "currentColor", "100%", "fit-content", "max-content", "min-content"],
   "allowPercentages": true,
   "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd", "WebkitLineClamp", "lineClamp"],
-  "tokensManifest": "packages/tokens/dist/tokens.json"
+  "tokensManifest": "packages/tokens/dist/tokens.json",
+  "ruleExemptions": [
+    { "rule": "TL_PRIMITIVE", "paths": ["apps/docs/src/pages/tokens/**"], "reason": "文档站的设计变量页需要展示原始值" }
+  ]
 }
