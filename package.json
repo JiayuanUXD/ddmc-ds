@@ -1,0 +1,14 @@
+{
+  "name": "ddmc-ds",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "census": "pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts",
+    "governance": "pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts",
+    "lint:tokens": "pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts"
+  }
+}
