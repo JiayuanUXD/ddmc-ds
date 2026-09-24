@@ -1,0 +1,115 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { AddToCartBar } from '../src/add-to-cart-bar/AddToCartBar.js'
+import { addToCartBarContract } from '../src/add-to-cart-bar/add-to-cart-bar.contract.js'
+import { CouponCard } from '../src/coupon-card/CouponCard.js'
+import { couponCardContract } from '../src/coupon-card/coupon-card.contract.js'
+import { MindBelt } from '../src/mind-belt/MindBelt.js'
+import { mindBeltContract } from '../src/mind-belt/mind-belt.contract.js'
+import { Price, splitPrice } from '../src/price/Price.js'
+import { priceContract } from '../src/price/price.contract.js'
+
+function expectMarkers(html: string, contract: { name: string; version: string }): void {
+  expect(html).toContain(`data-ddmc-component="${contract.name}"`)
+  expect(html).toContain(`data-ddmc-version="${contract.version}"`)
+}
+
+describe('splitPrice（价格拆分规则，与 ddds 一致）', () => {
+  it('按小数点拆分，小数部分保留前导的点，不做补零/截断', () => {
+    expect(splitPrice('38.76')).toEqual(['38', '.76'])
+    expect(splitPrice('9.9')).toEqual(['9', '.9'])
+    expect(splitPrice('3.5')).toEqual(['3', '.5'])
+  })
+  it('没有小数点时，小数部分为空字符串', () => {
+    expect(splitPrice('5')).toEqual(['5', ''])
+  })
+})
+
+describe('Price', () => {
+  it('渲染符号、整数、小数、单位与附加信息，带观测标记', () => {
+    const html = renderToStaticMarkup(<Price value="38.76" unit="/份" extra="约¥33.5/500g" />)
+    for (const t of ['¥', '38', '.76', '/份', '约¥33.5/500g']) expect(html).toContain(t)
+    expectMarkers(html, priceContract)
+  })
+
+  it('不传单位与附加信息时不渲染对应文字', () => {
+    const html = renderToStaticMarkup(<Price value="9.9" />)
+    expect(html).not.toContain('/份')
+    expect(html).not.toContain('约')
+  })
+
+  it('没有小数部分时不渲染小数 span（type-price-16 只出现一次，即 ¥ 符号）', () => {
+    const html = renderToStaticMarkup(<Price value="5" />)
+    expect(html.match(/type-price-16/g)).toHaveLength(1)
+  })
+})
+
+describe('MindBelt', () => {
+  it('渲染标签文字与观测标记', () => {
+    const html = renderToStaticMarkup(<MindBelt label="有机汇" />)
+    expect(html).toContain('有机汇')
+    expect(html).toContain('品质之爱')
+    expectMarkers(html, mindBeltContract)
+  })
+})
+
+describe('CouponCard', () => {
+  const base = { amount: '8', threshold: '满 55 元使用', title: '正大品牌会员券', expiry: '有效期至 2026-08-31 23:59' }
+
+  it('渲染面额、门槛、标题、有效期，默认按钮"去使用"，带观测标记', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} />)
+    for (const t of ['¥', '8', '满 55 元使用', '正大品牌会员券', '有效期至 2026-08-31 23:59', '去使用']) expect(html).toContain(t)
+    expectMarkers(html, couponCardContract)
+  })
+
+  it('会员券：绿卡角标、金色说明、已膨胀印章', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} type="member" memberBadge note="已膨胀" expanded />)
+    expect(html).toContain('alt="绿卡"')
+    expect(html).toContain('已膨胀')
+  })
+
+  it('剩余提示、使用范围、按钮变体', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} remainingHint="剩 3 天" scope="限指定商品可用" button="claim" />)
+    expect(html).toContain('剩 3 天')
+    expect(html).toContain('限指定商品可用')
+    expect(html).toContain('立即领取')
+    expect(renderToStaticMarkup(<CouponCard {...base} button="none" />)).not.toContain('去使用')
+  })
+
+  it('颜色全部来自设计变量：渲染结果不出现十六进制颜色字面量', () => {
+    const cases = [
+      <CouponCard key="regular" {...base} />,
+      <CouponCard key="member" {...base} type="member" memberBadge expanded note="已膨胀" />,
+      <CouponCard key="expand" {...base} button="expand" />,
+    ]
+    for (const el of cases) {
+      const html = renderToStaticMarkup(el)
+      expect(html).not.toMatch(/#[0-9A-Fa-f]{3,8}/)
+    }
+  })
+})
+
+describe('AddToCartBar', () => {
+  it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    expect(html).toContain('加入购物车')
+    for (const label of ['购物车', '收藏', 'AI助手']) expect(html).toContain(`aria-label="${label}"`)
+    expectMarkers(html, addToCartBarContract)
+  })
+
+  it('cartCount 大于 0 时显示购物车数量徽标，等于 0 时不显示', () => {
+    expect(renderToStaticMarkup(<AddToCartBar cartCount={3} />)).toContain('>3<')
+    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} />)).not.toContain('>0<')
+  })
+
+  it('outOfStock 时按钮置灰（disabled）且文案变化', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} outOfStock />)
+    expect(html).toMatch(/<button[^>]*\sdisabled(=""|\s|>)/)
+    expect(html).toContain('到货提醒')
+  })
+
+  it('favorited 时收藏图标切换为价格红色', () => {
+    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} favorited />)).toContain('text-price')
+    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} />)).not.toContain('text-price')
+  })
+})

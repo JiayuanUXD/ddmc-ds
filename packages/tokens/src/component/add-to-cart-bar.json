@@ -1,0 +1,36 @@
+{
+  "add-to-cart-bar": {
+    "badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "加购栏·购物车角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 加购栏购物车角标数字（对应 ddds 徽标 类型=数字 尺寸=小）：10px/12px、字重 medium；语义层 text.standard.10 是同尺寸的 regular，没有 medium 变体，登记为组件值"
+    },
+    "ai-badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.9}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "加购栏·AI 入口提示条文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值"
+    }
+  }
+}

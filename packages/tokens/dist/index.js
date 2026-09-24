@@ -1,5 +1,9 @@
 // 由 packages/tokens/scripts/build.ts 生成，请勿手改。
 export const vars = {
+  "addToCartBar": {
+    "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)",
+    "badgeText": "var(--add-to-cart-bar-badge-text)"
+  },
   "blur": {
     "glass": "var(--blur-glass)"
   },
@@ -64,6 +68,23 @@ export const vars = {
       "tertiary": "var(--color-text-tertiary)"
     }
   },
+  "couponCard": {
+    "amountWidth": "var(--coupon-card-amount-width)",
+    "buttonText": "var(--coupon-card-button-text)",
+    "ctaBg": "var(--coupon-card-cta-bg)",
+    "divider": "var(--coupon-card-divider)",
+    "expandBg": "var(--coupon-card-expand-bg)",
+    "hintText": "var(--coupon-card-hint-text)",
+    "memberAccent": "var(--coupon-card-member-accent)",
+    "memberBg": "var(--coupon-card-member-bg)",
+    "memberBorder": "var(--coupon-card-member-border)",
+    "memberButtonBg": "var(--coupon-card-member-button-bg)",
+    "memberDivider": "var(--coupon-card-member-divider)",
+    "regularBg": "var(--coupon-card-regular-bg)",
+    "regularBorder": "var(--coupon-card-regular-border)",
+    "stampColor": "var(--coupon-card-stamp-color)",
+    "stampSize": "var(--coupon-card-stamp-size)"
+  },
   "gradient": {
     "brand": "var(--gradient-brand)",
     "memberGold": "var(--gradient-member-gold)",
@@ -88,6 +109,9 @@ export const vars = {
       "height": "var(--layout-screen-height)",
       "width": "var(--layout-screen-width)"
     }
+  },
+  "mindBelt": {
+    "height": "var(--mind-belt-height)"
   },
   "navBar": {
     "badgeText": "var(--nav-bar-badge-text)",
@@ -290,6 +314,20 @@ export const vars = {
 }
 
 export const values = {
+  "addToCartBar": {
+    "aiBadgeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "9px",
+      "lineHeight": "10px",
+      "fontWeight": 500
+    },
+    "badgeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "12px",
+      "fontWeight": 500
+    }
+  },
   "blur": {
     "glass": "9.7px"
   },
@@ -445,6 +483,48 @@ export const values = {
       "700": "#D28C11"
     }
   },
+  "couponCard": {
+    "amountWidth": "102px",
+    "buttonText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "ctaBg": [
+      "#FF0D01",
+      "#FFA439"
+    ],
+    "divider": "#CCCCCC",
+    "expandBg": [
+      "#FF3133",
+      "#FFA439"
+    ],
+    "hintText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "memberAccent": "#955931",
+    "memberBg": [
+      "#FFF4D9",
+      "#FFFAED"
+    ],
+    "memberBorder": "rgba(229, 163, 0, 0.2)",
+    "memberButtonBg": [
+      "#FFECBE",
+      "#F1CE7C"
+    ],
+    "memberDivider": "#FFE796",
+    "regularBg": [
+      "#FFEDED",
+      "#FFF0F0"
+    ],
+    "regularBorder": "#FFD6D6",
+    "stampColor": "#F0CB72",
+    "stampSize": "40px"
+  },
   "dimension": {
     "0": "0px",
     "1": "1px",
@@ -563,6 +643,9 @@ export const values = {
       "height": "812px",
       "width": "375px"
     }
+  },
+  "mindBelt": {
+    "height": "52px"
   },
   "navBar": {
     "badgeText": {
@@ -1603,6 +1686,20 @@ export const values = {
     }
   },
   "component": {
+    "addToCartBar": {
+      "aiBadgeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": 500
+      },
+      "badgeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 500
+      }
+    },
     "button": {
       "labelMd": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -1614,10 +1711,55 @@ export const values = {
     "cell": {
       "avatarPlaceholderBg": "#353535"
     },
+    "couponCard": {
+      "amountWidth": "102px",
+      "buttonText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "ctaBg": [
+        "#FF0D01",
+        "#FFA439"
+      ],
+      "divider": "#CCCCCC",
+      "expandBg": [
+        "#FF3133",
+        "#FFA439"
+      ],
+      "hintText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "memberAccent": "#955931",
+      "memberBg": [
+        "#FFF4D9",
+        "#FFFAED"
+      ],
+      "memberBorder": "rgba(229, 163, 0, 0.2)",
+      "memberButtonBg": [
+        "#FFECBE",
+        "#F1CE7C"
+      ],
+      "memberDivider": "#FFE796",
+      "regularBg": [
+        "#FFEDED",
+        "#FFF0F0"
+      ],
+      "regularBorder": "#FFD6D6",
+      "stampColor": "#F0CB72",
+      "stampSize": "40px"
+    },
     "homeIndicator": {
       "barColorDark": "#FFFFFF",
       "barColorLight": "#000000",
       "barWidth": "134px"
+    },
+    "mindBelt": {
+      "height": "52px"
     },
     "navBar": {
       "badgeText": {

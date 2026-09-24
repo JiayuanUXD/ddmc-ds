@@ -1,0 +1,23 @@
+// node 安全入口（`@ddmc-ds/biz/contracts`）：只导出组件契约，供纯 node/tsx 脚本消费（清单生成脚本
+// `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node 里，
+// 没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
+//
+// 不要在这里 `export *` 各组件目录下的 `index.ts`——那些会连带导出组件实现（`Price`、`CouponCard`
+// 等），组件实现 `import '@ddmc-ds/ui'`（主入口），主入口又 `import 'antd-mobile'`；antd-mobile 的
+// CJS 版本内部逐组件 `require` 自己的 `.css`，纯 node 环境下会直接抛 `SyntaxError`（CSS 不是合法
+// JS）。这里改成直接从每个组件的 `<name>.contract.ts` 导入，绕开各组件目录的 `index.ts`，从源头
+// 避免碰到 antd-mobile。原理与 `packages/ui/src/contracts.ts` 完全一致。
+//
+// `packages/biz/src/index.ts`（主入口，给浏览器/Vite 环境用）的 `contracts` 直接从这里
+// `export { contracts } from './contracts.js'` 重新导出，不再手写第二份数组。
+import type { ZodRawShape } from 'zod'
+import type { Contract } from '@ddmc-ds/ui/contracts'
+import { addToCartBarContract } from './add-to-cart-bar/add-to-cart-bar.contract.js'
+import { couponCardContract } from './coupon-card/coupon-card.contract.js'
+import { mindBeltContract } from './mind-belt/mind-belt.contract.js'
+import { priceContract } from './price/price.contract.js'
+
+export { addToCartBarContract, couponCardContract, mindBeltContract, priceContract }
+
+/** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
+export const contracts: Contract<ZodRawShape>[] = [priceContract, mindBeltContract, couponCardContract, addToCartBarContract]

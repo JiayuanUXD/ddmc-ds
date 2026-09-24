@@ -1,0 +1,21 @@
+import type { Demo } from '@ddmc-ds/ui'
+import { addToCartBarDemos } from './add-to-cart-bar/index.js'
+import { couponCardDemos } from './coupon-card/index.js'
+import { mindBeltDemos } from './mind-belt/index.js'
+import { priceDemos } from './price/index.js'
+
+export * from './price/index.js'
+export * from './mind-belt/index.js'
+export * from './coupon-card/index.js'
+export * from './add-to-cart-bar/index.js'
+
+/** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/biz/contracts` 是同一份，不重复维护） */
+export { contracts } from './contracts.js'
+
+/** 组件英文名 → 该组件的示例列表 */
+export const demos: Record<string, Demo[]> = {
+  Price: priceDemos,
+  MindBelt: mindBeltDemos,
+  CouponCard: couponCardDemos,
+  AddToCartBar: addToCartBarDemos,
+}

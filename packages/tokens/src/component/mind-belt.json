@@ -1,0 +1,15 @@
+{
+  "mind-belt": {
+    "height": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "心智腰封·高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 心智腰封固定高度 52px，不在通用 dimension 阶梯里，登记为组件值"
+    }
+  }
+}

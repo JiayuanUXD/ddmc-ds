@@ -1850,6 +1850,28 @@
       }
     },
     "Component": {
+      "add-to-cart-bar/ai-badge-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.9}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+        "label": "加购栏·AI 入口提示条文字"
+      },
+      "add-to-cart-bar/badge-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 加购栏购物车角标数字（对应 ddds 徽标 类型=数字 尺寸=小）：10px/12px、字重 medium；语义层 text.standard.10 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+        "label": "加购栏·购物车角标文字"
+      },
       "button/label-md": {
         "$type": "typography",
         "$value": {
@@ -1866,6 +1888,121 @@
         "$value": "#353535",
         "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间）；按架构方案 §3.5「不设局部常量例外：确实需要的特殊值，登记为组件值」登记为组件值，而不是就近取整或做成组件内局部常量",
         "label": "列表行·头像占位背景"
+      },
+      "coupon-card/amount-width": {
+        "$type": "dimension",
+        "$value": "102px",
+        "$description": "ddds 优惠券卡片左侧面额区固定宽度 102px，决定面额区与右侧信息区的分栏比例，不在通用 dimension 阶梯里；与「已膨胀」印章直径、按钮内边距等纯装饰性数值不同，这是卡片的核心结构尺寸，因此登记为组件值而不是简化省略",
+        "label": "优惠券卡片·面额区宽度"
+      },
+      "coupon-card/button-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合",
+        "label": "优惠券卡片·按钮文字"
+      },
+      "coupon-card/cta-bg": {
+        "$type": "gradient",
+        "$value": [
+          "#FF0D01",
+          "#FFA439"
+        ],
+        "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变，在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用",
+        "label": "优惠券卡片·去使用/立即领取按钮背景渐变"
+      },
+      "coupon-card/divider": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "ddds 优惠券卡片「使用范围」行上方虚线分隔色（dark.black20），精确对应 color.neutral.200；语义层 border.default/subtle 分别别名到 neutral.100/50，都不精确对应",
+        "label": "优惠券卡片·使用范围分隔线"
+      },
+      "coupon-card/expand-bg": {
+        "$type": "gradient",
+        "$value": [
+          "#FF3133",
+          "#FFA439"
+        ],
+        "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变",
+        "label": "优惠券卡片·立即膨胀按钮背景渐变"
+      },
+      "coupon-card/hint-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.11}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "ddds 优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+        "label": "优惠券卡片·剩余提示文字"
+      },
+      "coupon-card/member-accent": {
+        "$type": "color",
+        "$value": "{color.rank-gold.800}",
+        "$description": "ddds 优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处在 ddds 源码里是同一个取值，登记为一个组件值复用",
+        "label": "优惠券卡片·会员券主色"
+      },
+      "coupon-card/member-bg": {
+        "$type": "gradient",
+        "$value": [
+          "#FFF4D9",
+          "#FFFAED"
+        ],
+        "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变；本系统渐变统一按构建脚本固定的 90deg 生成（阶段 1 任务 1 既有约定，语义层 gradient.* 均如此），与 ddds 原始 -1.07deg 的极小夹角、9.6%/63.5% 的渐变节点相比，视觉差异可忽略",
+        "label": "优惠券卡片·会员券左侧背景渐变"
+      },
+      "coupon-card/member-border": {
+        "$type": "color",
+        "$value": "rgba(229, 163, 0, 0.2)",
+        "$description": "ddds 优惠券卡片会员券卡片描边，Figma 专属半透明值，色板任何色阶都没有精确对应",
+        "label": "优惠券卡片·会员券描边"
+      },
+      "coupon-card/member-button-bg": {
+        "$type": "gradient",
+        "$value": [
+          "#FFECBE",
+          "#F1CE7C"
+        ],
+        "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变",
+        "label": "优惠券卡片·会员券按钮背景渐变"
+      },
+      "coupon-card/member-divider": {
+        "$type": "color",
+        "$value": "#FFE796",
+        "$description": "ddds 优惠券卡片会员券左右分区虚线颜色，Figma 专属值，色板任何色阶都没有精确对应",
+        "label": "优惠券卡片·会员券分隔线"
+      },
+      "coupon-card/regular-bg": {
+        "$type": "gradient",
+        "$value": [
+          "#FFEDED",
+          "#FFF0F0"
+        ],
+        "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变，90deg 归一化理由同 member-bg",
+        "label": "优惠券卡片·普通券左侧背景渐变"
+      },
+      "coupon-card/regular-border": {
+        "$type": "color",
+        "$value": "{color.red.150}",
+        "$description": "ddds 优惠券卡片普通券描边与虚线分隔线颜色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；两处在 ddds 源码里是同一个取值，登记为一个组件值复用",
+        "label": "优惠券卡片·普通券描边"
+      },
+      "coupon-card/stamp-color": {
+        "$type": "color",
+        "$value": "{color.member-gold.300}",
+        "$description": "ddds 优惠券卡片「已膨胀」印章描边/文字色（accentGoldMember.gold2 #F0CB72），精确对应 color.member-gold.300；与会员券主色（rank-gold 色相）不同色相，分开登记",
+        "label": "优惠券卡片·已膨胀印章色"
+      },
+      "coupon-card/stamp-size": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "ddds 优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里",
+        "label": "优惠券卡片·已膨胀印章直径"
       },
       "home-indicator/bar-color-dark": {
         "$type": "color",
@@ -1884,6 +2021,12 @@
         "$value": "134px",
         "$description": "ddds HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（与 ddds 34px 一致）",
         "label": "横条·宽度"
+      },
+      "mind-belt/height": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$description": "ddds 心智腰封固定高度 52px，不在通用 dimension 阶梯里，登记为组件值",
+        "label": "心智腰封·高度"
       },
       "nav-bar/badge-text": {
         "$type": "typography",
