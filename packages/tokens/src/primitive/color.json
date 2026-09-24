@@ -1,0 +1,730 @@
+{
+  "color": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "#F5F5F5",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black4 (#F5F5F5)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#E6E6E6",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·100",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black10 (#E6E6E6)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#CCCCCC",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black20 (#CCCCCC)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#B3B3B3",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black30 (#B3B3B3)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#808080",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black50 (#808080)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#4D4D4D",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black70 (#4D4D4D)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1A1A1A",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·900",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black90 (#1A1A1A)"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·1000",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 dark.black (#000000)"
+      },
+      "1000-a50": {
+        "$type": "color",
+        "$value": "rgba(0,0,0,0.5)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·1000·50%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 弹窗/半屏面板遮罩 rgba(0,0,0,0.5)（组件代码里的字面量，非 colors.ts 分组）"
+      }
+    },
+    "white": {
+      "1000": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.white (#FFFFFF)"
+      },
+      "1000-a93": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.93)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·93%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.primary (rgba(255,255,255,0.93))"
+      },
+      "1000-a65": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.65)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·65%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.secondary (rgba(255,255,255,0.65))"
+      },
+      "1000-a35": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.35)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·35%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.tertiary (rgba(255,255,255,0.35))"
+      },
+      "1000-a10": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.10)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·10%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.background (rgba(255,255,255,0.10))"
+      },
+      "1000-a02": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.02)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·2%透明",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 light.quaternary (rgba(255,255,255,0.02))"
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#F2FBF5",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.opacity5 (#F2FBF5)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B3E9C6",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.opacity30 (#B3E9C6)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80DB9F",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.opacity50 (#80DB9F)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#21CC46",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.hover (#21CC46)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00B740",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.primary (#00B740)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#00992B",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.pressed (#00992B)"
+      },
+      "500-a9": {
+        "$type": "color",
+        "$value": "rgba(0,183,64,0.09)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·500-a9",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen.opacity9 (rgba(0,183,64,0.09))"
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#F2FAFF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.opacity5 (#F2FAFF)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B3E1FF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.opacity30 (#B3E1FF)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80CDFF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.opacity50 (#80CDFF)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#33AFFF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.hover (#33AFFF)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#009BFF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.primary (#009BFF)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0088DF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentBlue.pressed (#0088DF)"
+      }
+    },
+    "orange": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF8F2",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.opacity5 (#FFF8F2)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFD7B3",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.opacity30 (#FFD7B3)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFBC80",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.opacity50 (#FFBC80)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FF9633",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.hover (#FF9633)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FF7A00",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.primary (#FF7A00)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#EA7000",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentOrange.pressed (#EA7000)"
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF5F5",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.opacity5 (#FFF5F5)"
+      },
+      "150": {
+        "$type": "color",
+        "$value": "#FFD6D6",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·150",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.opacity20 (#FFD6D6)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFC1C2",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.opacity30 (#FFC1C2)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FF9899",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.opacity50 (#FF9899)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FF5F5F",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.hover (#FF5F5F)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FF3133",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.primary (#FF3133)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#EC1212",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentRed.pressed (#EC1212)"
+      }
+    },
+    "yellow": {
+      "300": {
+        "$type": "color",
+        "$value": "#FFD86E",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentYellow.scale3 (#FFD86E)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FFC745",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentYellow.hover (#FFC745)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FFB51C",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentYellow.primary (#FFB51C)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#D28C11",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentYellow.pressed (#D28C11)"
+      }
+    },
+    "member-green": {
+      "50": {
+        "$type": "color",
+        "$value": "#EFF7F2",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.scale6 (#EFF7F2)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#B4E9BF",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·100",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.scale5 (#B4E9BF)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#86D299",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.scale4 (#86D299)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#5EBC79",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.scale3 (#5EBC79)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#3DA55E",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·400",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.hover (#3DA55E)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#218F47",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.primary (#218F47)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#006600",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·700",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2.pressed (#006600)"
+      }
+    },
+    "rank-gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF9E8",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.hover2 (#FFF9E8)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#F6EACE",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.hover (#F6EACE)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#E3CA9E",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.primary2 (#E3CA9E)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D0A874",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.primary (#D0A874)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#AF8049",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·600",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.pressed (#AF8049)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#955931",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·800",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.brown2 (#955931)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#55331D",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·900",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGold.brown1 (#55331D)"
+      }
+    },
+    "member-gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFECBE",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·50",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGoldMember.gold4 (#FFECBE)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFE3A0",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·200",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGoldMember.gold3 (#FFE3A0)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#F0CB72",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·300",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGoldMember.gold2 (#F0CB72)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D29F24",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·500",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGoldMember.gold1 (#D29F24)"
+      }
+    },
+    "member-aux": {
+      "900": {
+        "$type": "color",
+        "$value": "#0D2B2C",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员辅助色·900",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 special.memberAux1 会员辅助色-1 (#0D2B2C)"
+      }
+    }
+  }
+}

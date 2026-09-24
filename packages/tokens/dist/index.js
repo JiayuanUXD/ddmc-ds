@@ -1,0 +1,1487 @@
+// 由 packages/tokens/scripts/build.ts 生成，请勿手改。
+export const vars = {
+  "blur": {
+    "glass": "var(--blur-glass)"
+  },
+  "color": {
+    "bg": {
+      "brand": "var(--color-bg-brand)",
+      "brandSubtle": "var(--color-bg-brand-subtle)",
+      "card": "var(--color-bg-card)",
+      "mask": "var(--color-bg-mask)",
+      "page": "var(--color-bg-page)"
+    },
+    "border": {
+      "brand": "var(--color-border-brand)",
+      "default": "var(--color-border-default)",
+      "subtle": "var(--color-border-subtle)"
+    },
+    "brand": {
+      "default": "var(--color-brand-default)",
+      "pressed": "var(--color-brand-pressed)",
+      "subtle": "var(--color-brand-subtle)"
+    },
+    "icon": {
+      "brand": "var(--color-icon-brand)",
+      "inverse": "var(--color-icon-inverse)",
+      "primary": "var(--color-icon-primary)",
+      "secondary": "var(--color-icon-secondary)",
+      "tertiary": "var(--color-icon-tertiary)"
+    },
+    "member": {
+      "default": "var(--color-member-default)",
+      "gold": "var(--color-member-gold)",
+      "pressed": "var(--color-member-pressed)",
+      "subtle": "var(--color-member-subtle)",
+      "text": "var(--color-member-text)"
+    },
+    "overlay": {
+      "mask": "var(--color-overlay-mask)"
+    },
+    "price": {
+      "default": "var(--color-price-default)",
+      "member": "var(--color-price-member)"
+    },
+    "status": {
+      "error": "var(--color-status-error)",
+      "info": "var(--color-status-info)",
+      "success": "var(--color-status-success)",
+      "warning": "var(--color-status-warning)"
+    },
+    "text": {
+      "brand": "var(--color-text-brand)",
+      "disabled": "var(--color-text-disabled)",
+      "inverse": "var(--color-text-inverse)",
+      "price": "var(--color-text-price)",
+      "primary": "var(--color-text-primary)",
+      "secondary": "var(--color-text-secondary)",
+      "tertiary": "var(--color-text-tertiary)"
+    }
+  },
+  "gradient": {
+    "brand": "var(--gradient-brand)",
+    "memberGold": "var(--gradient-member-gold)",
+    "memberGreen": "var(--gradient-member-green)",
+    "memberGreenDeep": "var(--gradient-member-green-deep)",
+    "promoOrange": "var(--gradient-promo-orange)",
+    "promoRed": "var(--gradient-promo-red)",
+    "promoRedStrong": "var(--gradient-promo-red-strong)",
+    "promoYellow": "var(--gradient-promo-yellow)"
+  },
+  "layout": {
+    "safeArea": {
+      "bottom": "var(--layout-safe-area-bottom)",
+      "top": "var(--layout-safe-area-top)"
+    },
+    "screen": {
+      "width": "var(--layout-screen-width)"
+    }
+  },
+  "opacity": {
+    "disabled": "var(--opacity-disabled)",
+    "mask": "var(--opacity-mask)"
+  },
+  "radius": {
+    "0": "var(--radius-0)",
+    "1": "var(--radius-1)",
+    "2": "var(--radius-2)",
+    "3": "var(--radius-3)",
+    "4": "var(--radius-4)",
+    "5": "var(--radius-5)",
+    "6": "var(--radius-6)",
+    "8": "var(--radius-8)",
+    "9": "var(--radius-9)",
+    "10": "var(--radius-10)",
+    "12": "var(--radius-12)",
+    "14": "var(--radius-14)",
+    "15": "var(--radius-15)",
+    "16": "var(--radius-16)",
+    "18": "var(--radius-18)",
+    "20": "var(--radius-20)",
+    "24": "var(--radius-24)",
+    "28": "var(--radius-28)",
+    "30": "var(--radius-30)",
+    "32": "var(--radius-32)",
+    "36": "var(--radius-36)",
+    "42": "var(--radius-42)",
+    "44": "var(--radius-44)",
+    "72": "var(--radius-72)",
+    "0-5": "var(--radius-0-5)",
+    "1-5": "var(--radius-1-5)",
+    "card": "var(--radius-card)",
+    "full": "var(--radius-full)",
+    "smoothing": "var(--radius-smoothing)"
+  },
+  "shadow": {
+    "level1": "var(--shadow-level-1)",
+    "level2": "var(--shadow-level-2)",
+    "level3": "var(--shadow-level-3)",
+    "level4": "var(--shadow-level-4)"
+  },
+  "size": {
+    "0": "var(--size-0)",
+    "1": "var(--size-1)",
+    "2": "var(--size-2)",
+    "3": "var(--size-3)",
+    "4": "var(--size-4)",
+    "5": "var(--size-5)",
+    "6": "var(--size-6)",
+    "8": "var(--size-8)",
+    "9": "var(--size-9)",
+    "10": "var(--size-10)",
+    "12": "var(--size-12)",
+    "14": "var(--size-14)",
+    "15": "var(--size-15)",
+    "16": "var(--size-16)",
+    "18": "var(--size-18)",
+    "20": "var(--size-20)",
+    "24": "var(--size-24)",
+    "28": "var(--size-28)",
+    "30": "var(--size-30)",
+    "32": "var(--size-32)",
+    "36": "var(--size-36)",
+    "42": "var(--size-42)",
+    "44": "var(--size-44)",
+    "72": "var(--size-72)",
+    "0-5": "var(--size-0-5)",
+    "1-5": "var(--size-1-5)",
+    "icon": {
+      "12": "var(--size-icon-12)",
+      "16": "var(--size-icon-16)",
+      "24": "var(--size-icon-24)",
+      "32": "var(--size-icon-32)"
+    },
+    "touch": {
+      "min": "var(--size-touch-min)"
+    }
+  },
+  "space": {
+    "0": "var(--space-0)",
+    "1": "var(--space-1)",
+    "2": "var(--space-2)",
+    "3": "var(--space-3)",
+    "4": "var(--space-4)",
+    "5": "var(--space-5)",
+    "6": "var(--space-6)",
+    "8": "var(--space-8)",
+    "9": "var(--space-9)",
+    "10": "var(--space-10)",
+    "12": "var(--space-12)",
+    "14": "var(--space-14)",
+    "15": "var(--space-15)",
+    "16": "var(--space-16)",
+    "18": "var(--space-18)",
+    "20": "var(--space-20)",
+    "24": "var(--space-24)",
+    "28": "var(--space-28)",
+    "30": "var(--space-30)",
+    "32": "var(--space-32)",
+    "36": "var(--space-36)",
+    "42": "var(--space-42)",
+    "44": "var(--space-44)",
+    "72": "var(--space-72)",
+    "0-5": "var(--space-0-5)",
+    "1-5": "var(--space-1-5)",
+    "card": {
+      "padding": "var(--space-card-padding)"
+    },
+    "page": {
+      "gutter": "var(--space-page-gutter)"
+    }
+  },
+  "text": {
+    "header": {
+      "14": "var(--text-header-14)",
+      "16": "var(--text-header-16)",
+      "18": "var(--text-header-18)",
+      "20": "var(--text-header-20)",
+      "24": "var(--text-header-24)",
+      "28": "var(--text-header-28)",
+      "32": "var(--text-header-32)"
+    },
+    "paragraph": {
+      "10": "var(--text-paragraph-10)",
+      "11": "var(--text-paragraph-11)",
+      "12": "var(--text-paragraph-12)",
+      "14": "var(--text-paragraph-14)",
+      "16": "var(--text-paragraph-16)",
+      "18": "var(--text-paragraph-18)",
+      "20": "var(--text-paragraph-20)",
+      "24": "var(--text-paragraph-24)"
+    },
+    "price": {
+      "10": "var(--text-price-10)",
+      "12": "var(--text-price-12)",
+      "14": "var(--text-price-14)",
+      "16": "var(--text-price-16)",
+      "20": "var(--text-price-20)",
+      "24": "var(--text-price-24)",
+      "28": "var(--text-price-28)",
+      "36": "var(--text-price-36)",
+      "12Medium": "var(--text-price-12-medium)"
+    },
+    "standard": {
+      "9": "var(--text-standard-9)",
+      "10": "var(--text-standard-10)",
+      "11": "var(--text-standard-11)",
+      "12": "var(--text-standard-12)",
+      "14": "var(--text-standard-14)",
+      "16": "var(--text-standard-16)",
+      "20": "var(--text-standard-20)",
+      "24": "var(--text-standard-24)"
+    },
+    "strike": {
+      "10": "var(--text-strike-10)",
+      "12": "var(--text-strike-12)"
+    }
+  },
+  "z": {
+    "base": "var(--z-base)",
+    "overlay": "var(--z-overlay)",
+    "sheet": "var(--z-sheet)",
+    "sticky": "var(--z-sticky)",
+    "toast": "var(--z-toast)"
+  }
+}
+
+export const values = {
+  "blur": {
+    "glass": "9.7px"
+  },
+  "color": {
+    "bg": {
+      "brand": "#00B740",
+      "brandSubtle": "#F2FBF5",
+      "card": "#FFFFFF",
+      "mask": "rgba(0,0,0,0.5)",
+      "page": "#F5F5F5"
+    },
+    "blue": {
+      "50": "#F2FAFF",
+      "200": "#B3E1FF",
+      "300": "#80CDFF",
+      "400": "#33AFFF",
+      "500": "#009BFF",
+      "700": "#0088DF"
+    },
+    "border": {
+      "brand": "#00B740",
+      "default": "#E6E6E6",
+      "subtle": "#F5F5F5"
+    },
+    "brand": {
+      "default": "#00B740",
+      "pressed": "#00992B",
+      "subtle": "#F2FBF5"
+    },
+    "green": {
+      "50": "#F2FBF5",
+      "200": "#B3E9C6",
+      "300": "#80DB9F",
+      "400": "#21CC46",
+      "500": "#00B740",
+      "700": "#00992B",
+      "500A9": "rgba(0,183,64,0.09)"
+    },
+    "icon": {
+      "brand": "#00B740",
+      "inverse": "#FFFFFF",
+      "primary": "#1A1A1A",
+      "secondary": "#4D4D4D",
+      "tertiary": "#808080"
+    },
+    "memberAux": {
+      "900": "#0D2B2C"
+    },
+    "memberGold": {
+      "50": "#FFECBE",
+      "200": "#FFE3A0",
+      "300": "#F0CB72",
+      "500": "#D29F24"
+    },
+    "memberGreen": {
+      "50": "#EFF7F2",
+      "100": "#B4E9BF",
+      "200": "#86D299",
+      "300": "#5EBC79",
+      "400": "#3DA55E",
+      "500": "#218F47",
+      "700": "#006600"
+    },
+    "member": {
+      "default": "#218F47",
+      "gold": "#D29F24",
+      "pressed": "#006600",
+      "subtle": "#EFF7F2",
+      "text": "#006600"
+    },
+    "neutral": {
+      "50": "#F5F5F5",
+      "100": "#E6E6E6",
+      "200": "#CCCCCC",
+      "300": "#B3B3B3",
+      "500": "#808080",
+      "700": "#4D4D4D",
+      "900": "#1A1A1A",
+      "1000": "#000000",
+      "1000A50": "rgba(0,0,0,0.5)"
+    },
+    "orange": {
+      "50": "#FFF8F2",
+      "200": "#FFD7B3",
+      "300": "#FFBC80",
+      "400": "#FF9633",
+      "500": "#FF7A00",
+      "700": "#EA7000"
+    },
+    "overlay": {
+      "mask": "rgba(0,0,0,0.5)"
+    },
+    "price": {
+      "default": "#FF3133",
+      "member": "#218F47"
+    },
+    "rankGold": {
+      "50": "#FFF9E8",
+      "200": "#F6EACE",
+      "300": "#E3CA9E",
+      "500": "#D0A874",
+      "600": "#AF8049",
+      "800": "#955931",
+      "900": "#55331D"
+    },
+    "red": {
+      "50": "#FFF5F5",
+      "150": "#FFD6D6",
+      "200": "#FFC1C2",
+      "300": "#FF9899",
+      "400": "#FF5F5F",
+      "500": "#FF3133",
+      "700": "#EC1212"
+    },
+    "status": {
+      "error": "#FF3133",
+      "info": "#009BFF",
+      "success": "#00B740",
+      "warning": "#FFB51C"
+    },
+    "text": {
+      "brand": "#00B740",
+      "disabled": "#B3B3B3",
+      "inverse": "#FFFFFF",
+      "price": "#FF3133",
+      "primary": "#1A1A1A",
+      "secondary": "#4D4D4D",
+      "tertiary": "#808080"
+    },
+    "white": {
+      "1000": "#FFFFFF",
+      "1000A02": "rgba(255,255,255,0.02)",
+      "1000A10": "rgba(255,255,255,0.10)",
+      "1000A35": "rgba(255,255,255,0.35)",
+      "1000A65": "rgba(255,255,255,0.65)",
+      "1000A93": "rgba(255,255,255,0.93)"
+    },
+    "yellow": {
+      "300": "#FFD86E",
+      "400": "#FFC745",
+      "500": "#FFB51C",
+      "700": "#D28C11"
+    }
+  },
+  "dimension": {
+    "0": "0px",
+    "1": "1px",
+    "2": "2px",
+    "3": "3px",
+    "4": "4px",
+    "5": "5px",
+    "6": "6px",
+    "8": "8px",
+    "9": "9px",
+    "10": "10px",
+    "12": "12px",
+    "14": "14px",
+    "15": "15px",
+    "16": "16px",
+    "18": "18px",
+    "20": "20px",
+    "24": "24px",
+    "28": "28px",
+    "30": "30px",
+    "32": "32px",
+    "36": "36px",
+    "42": "42px",
+    "44": "44px",
+    "72": "72px",
+    "0-5": "0.5px",
+    "1-5": "1.5px"
+  },
+  "font": {
+    "family": {
+      "base": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "price": "DdmcSans, 'PingFang SC', sans-serif"
+    },
+    "lineHeight": {
+      "10": "10px",
+      "11": "11px",
+      "12": "12px",
+      "14": "14px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "22": "22px",
+      "24": "24px",
+      "26": "26px",
+      "28": "28px",
+      "34": "34px",
+      "36": "36px",
+      "44": "44px"
+    },
+    "size": {
+      "9": "9px",
+      "10": "10px",
+      "11": "11px",
+      "12": "12px",
+      "14": "14px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "32": "32px",
+      "36": "36px"
+    },
+    "weight": {
+      "bold": 700,
+      "medium": 500,
+      "regular": 400,
+      "semibold": 600
+    }
+  },
+  "gradient": {
+    "brand": [
+      "#24D64E",
+      "#2DBA59"
+    ],
+    "memberGold": [
+      "#FFE4A1",
+      "#E9BF5D"
+    ],
+    "memberGreen": [
+      "#128840",
+      "#128840"
+    ],
+    "memberGreenDeep": [
+      "#075A57",
+      "#071919"
+    ],
+    "promoOrange": [
+      "#FF9633",
+      "#FF7A00"
+    ],
+    "promoRed": [
+      "#FF5758",
+      "#EF3D3E"
+    ],
+    "promoRedStrong": [
+      "#FF5F5F",
+      "#FF3333"
+    ],
+    "promoYellow": [
+      "#FFC745",
+      "#FFB51C"
+    ]
+  },
+  "layout": {
+    "safeArea": {
+      "bottom": "34px",
+      "top": "44px"
+    },
+    "screen": {
+      "width": "375px"
+    }
+  },
+  "opacity": {
+    "disabled": 0.4,
+    "mask": 0.5
+  },
+  "radius": {
+    "0": "0px",
+    "1": "1px",
+    "2": "2px",
+    "3": "3px",
+    "4": "4px",
+    "5": "5px",
+    "6": "6px",
+    "8": "8px",
+    "9": "9px",
+    "10": "10px",
+    "12": "12px",
+    "14": "14px",
+    "15": "15px",
+    "16": "16px",
+    "18": "18px",
+    "20": "20px",
+    "24": "24px",
+    "28": "28px",
+    "30": "30px",
+    "32": "32px",
+    "36": "36px",
+    "42": "42px",
+    "44": "44px",
+    "72": "72px",
+    "0-5": "0.5px",
+    "1-5": "1.5px",
+    "card": "12px",
+    "full": "9999px",
+    "smoothing": 0.6
+  },
+  "shadow": {
+    "level1": {
+      "color": "rgba(0,0,0,0.08)",
+      "offsetX": "0px",
+      "offsetY": "2px",
+      "blur": "8px",
+      "spread": "0px"
+    },
+    "level2": {
+      "color": "rgba(0,0,0,0.10)",
+      "offsetX": "0px",
+      "offsetY": "6px",
+      "blur": "24px",
+      "spread": "0px"
+    },
+    "level3": {
+      "color": "rgba(0,0,0,0.12)",
+      "offsetX": "0px",
+      "offsetY": "10px",
+      "blur": "40px",
+      "spread": "0px"
+    },
+    "level4": {
+      "color": "rgba(0,0,0,0.14)",
+      "offsetX": "0px",
+      "offsetY": "24px",
+      "blur": "128px",
+      "spread": "0px"
+    }
+  },
+  "size": {
+    "0": "0px",
+    "1": "1px",
+    "2": "2px",
+    "3": "3px",
+    "4": "4px",
+    "5": "5px",
+    "6": "6px",
+    "8": "8px",
+    "9": "9px",
+    "10": "10px",
+    "12": "12px",
+    "14": "14px",
+    "15": "15px",
+    "16": "16px",
+    "18": "18px",
+    "20": "20px",
+    "24": "24px",
+    "28": "28px",
+    "30": "30px",
+    "32": "32px",
+    "36": "36px",
+    "42": "42px",
+    "44": "44px",
+    "72": "72px",
+    "0-5": "0.5px",
+    "1-5": "1.5px",
+    "icon": {
+      "12": "12px",
+      "16": "16px",
+      "24": "24px",
+      "32": "32px"
+    },
+    "touch": {
+      "min": "44px"
+    }
+  },
+  "space": {
+    "0": "0px",
+    "1": "1px",
+    "2": "2px",
+    "3": "3px",
+    "4": "4px",
+    "5": "5px",
+    "6": "6px",
+    "8": "8px",
+    "9": "9px",
+    "10": "10px",
+    "12": "12px",
+    "14": "14px",
+    "15": "15px",
+    "16": "16px",
+    "18": "18px",
+    "20": "20px",
+    "24": "24px",
+    "28": "28px",
+    "30": "30px",
+    "32": "32px",
+    "36": "36px",
+    "42": "42px",
+    "44": "44px",
+    "72": "72px",
+    "0-5": "0.5px",
+    "1-5": "1.5px",
+    "card": {
+      "padding": "9px"
+    },
+    "page": {
+      "gutter": "9px"
+    }
+  },
+  "text": {
+    "header": {
+      "14": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "16px",
+        "fontWeight": 500
+      },
+      "16": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 500
+      },
+      "18": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "22px",
+        "fontWeight": 500
+      },
+      "20": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "fontWeight": 500
+      },
+      "24": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 500
+      },
+      "28": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": 500
+      },
+      "32": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "32px",
+        "lineHeight": "36px",
+        "fontWeight": 500
+      }
+    },
+    "paragraph": {
+      "10": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 400
+      },
+      "11": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "16px",
+        "fontWeight": 400
+      },
+      "12": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 400
+      },
+      "14": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "16": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "18": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "26px",
+        "fontWeight": 400
+      },
+      "20": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 400
+      },
+      "24": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "34px",
+        "fontWeight": 400
+      }
+    },
+    "price": {
+      "10": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 700
+      },
+      "12": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 700
+      },
+      "14": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "16px",
+        "fontWeight": 700
+      },
+      "16": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 700
+      },
+      "20": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "24": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 700
+      },
+      "28": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "28px",
+        "lineHeight": "36px",
+        "fontWeight": 700
+      },
+      "36": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "36px",
+        "lineHeight": "44px",
+        "fontWeight": 700
+      },
+      "12Medium": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      }
+    },
+    "standard": {
+      "9": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
+      "10": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 400
+      },
+      "11": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 400
+      },
+      "12": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 400
+      },
+      "14": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "16px",
+        "fontWeight": 400
+      },
+      "16": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "20": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "24": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 400
+      }
+    },
+    "strike": {
+      "10": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
+      "12": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 400
+      }
+    }
+  },
+  "z": {
+    "base": 0,
+    "overlay": 100,
+    "sheet": 200,
+    "sticky": 10,
+    "toast": 300
+  },
+  "primitive": {
+    "color": {
+      "blue": {
+        "50": "#F2FAFF",
+        "200": "#B3E1FF",
+        "300": "#80CDFF",
+        "400": "#33AFFF",
+        "500": "#009BFF",
+        "700": "#0088DF"
+      },
+      "green": {
+        "50": "#F2FBF5",
+        "200": "#B3E9C6",
+        "300": "#80DB9F",
+        "400": "#21CC46",
+        "500": "#00B740",
+        "700": "#00992B",
+        "500A9": "rgba(0,183,64,0.09)"
+      },
+      "memberAux": {
+        "900": "#0D2B2C"
+      },
+      "memberGold": {
+        "50": "#FFECBE",
+        "200": "#FFE3A0",
+        "300": "#F0CB72",
+        "500": "#D29F24"
+      },
+      "memberGreen": {
+        "50": "#EFF7F2",
+        "100": "#B4E9BF",
+        "200": "#86D299",
+        "300": "#5EBC79",
+        "400": "#3DA55E",
+        "500": "#218F47",
+        "700": "#006600"
+      },
+      "neutral": {
+        "50": "#F5F5F5",
+        "100": "#E6E6E6",
+        "200": "#CCCCCC",
+        "300": "#B3B3B3",
+        "500": "#808080",
+        "700": "#4D4D4D",
+        "900": "#1A1A1A",
+        "1000": "#000000",
+        "1000A50": "rgba(0,0,0,0.5)"
+      },
+      "orange": {
+        "50": "#FFF8F2",
+        "200": "#FFD7B3",
+        "300": "#FFBC80",
+        "400": "#FF9633",
+        "500": "#FF7A00",
+        "700": "#EA7000"
+      },
+      "rankGold": {
+        "50": "#FFF9E8",
+        "200": "#F6EACE",
+        "300": "#E3CA9E",
+        "500": "#D0A874",
+        "600": "#AF8049",
+        "800": "#955931",
+        "900": "#55331D"
+      },
+      "red": {
+        "50": "#FFF5F5",
+        "150": "#FFD6D6",
+        "200": "#FFC1C2",
+        "300": "#FF9899",
+        "400": "#FF5F5F",
+        "500": "#FF3133",
+        "700": "#EC1212"
+      },
+      "white": {
+        "1000": "#FFFFFF",
+        "1000A02": "rgba(255,255,255,0.02)",
+        "1000A10": "rgba(255,255,255,0.10)",
+        "1000A35": "rgba(255,255,255,0.35)",
+        "1000A65": "rgba(255,255,255,0.65)",
+        "1000A93": "rgba(255,255,255,0.93)"
+      },
+      "yellow": {
+        "300": "#FFD86E",
+        "400": "#FFC745",
+        "500": "#FFB51C",
+        "700": "#D28C11"
+      }
+    },
+    "dimension": {
+      "0": "0px",
+      "1": "1px",
+      "2": "2px",
+      "3": "3px",
+      "4": "4px",
+      "5": "5px",
+      "6": "6px",
+      "8": "8px",
+      "9": "9px",
+      "10": "10px",
+      "12": "12px",
+      "14": "14px",
+      "15": "15px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "30": "30px",
+      "32": "32px",
+      "36": "36px",
+      "42": "42px",
+      "44": "44px",
+      "72": "72px",
+      "0-5": "0.5px",
+      "1-5": "1.5px"
+    },
+    "font": {
+      "family": {
+        "base": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "price": "DdmcSans, 'PingFang SC', sans-serif"
+      },
+      "lineHeight": {
+        "10": "10px",
+        "11": "11px",
+        "12": "12px",
+        "14": "14px",
+        "16": "16px",
+        "18": "18px",
+        "20": "20px",
+        "22": "22px",
+        "24": "24px",
+        "26": "26px",
+        "28": "28px",
+        "34": "34px",
+        "36": "36px",
+        "44": "44px"
+      },
+      "size": {
+        "9": "9px",
+        "10": "10px",
+        "11": "11px",
+        "12": "12px",
+        "14": "14px",
+        "16": "16px",
+        "18": "18px",
+        "20": "20px",
+        "24": "24px",
+        "28": "28px",
+        "32": "32px",
+        "36": "36px"
+      },
+      "weight": {
+        "bold": 700,
+        "medium": 500,
+        "regular": 400,
+        "semibold": 600
+      }
+    }
+  },
+  "semantic": {
+    "blur": {
+      "glass": "9.7px"
+    },
+    "color": {
+      "bg": {
+        "brand": "#00B740",
+        "brandSubtle": "#F2FBF5",
+        "card": "#FFFFFF",
+        "mask": "rgba(0,0,0,0.5)",
+        "page": "#F5F5F5"
+      },
+      "border": {
+        "brand": "#00B740",
+        "default": "#E6E6E6",
+        "subtle": "#F5F5F5"
+      },
+      "brand": {
+        "default": "#00B740",
+        "pressed": "#00992B",
+        "subtle": "#F2FBF5"
+      },
+      "icon": {
+        "brand": "#00B740",
+        "inverse": "#FFFFFF",
+        "primary": "#1A1A1A",
+        "secondary": "#4D4D4D",
+        "tertiary": "#808080"
+      },
+      "member": {
+        "default": "#218F47",
+        "gold": "#D29F24",
+        "pressed": "#006600",
+        "subtle": "#EFF7F2",
+        "text": "#006600"
+      },
+      "overlay": {
+        "mask": "rgba(0,0,0,0.5)"
+      },
+      "price": {
+        "default": "#FF3133",
+        "member": "#218F47"
+      },
+      "status": {
+        "error": "#FF3133",
+        "info": "#009BFF",
+        "success": "#00B740",
+        "warning": "#FFB51C"
+      },
+      "text": {
+        "brand": "#00B740",
+        "disabled": "#B3B3B3",
+        "inverse": "#FFFFFF",
+        "price": "#FF3133",
+        "primary": "#1A1A1A",
+        "secondary": "#4D4D4D",
+        "tertiary": "#808080"
+      }
+    },
+    "gradient": {
+      "brand": [
+        "#24D64E",
+        "#2DBA59"
+      ],
+      "memberGold": [
+        "#FFE4A1",
+        "#E9BF5D"
+      ],
+      "memberGreen": [
+        "#128840",
+        "#128840"
+      ],
+      "memberGreenDeep": [
+        "#075A57",
+        "#071919"
+      ],
+      "promoOrange": [
+        "#FF9633",
+        "#FF7A00"
+      ],
+      "promoRed": [
+        "#FF5758",
+        "#EF3D3E"
+      ],
+      "promoRedStrong": [
+        "#FF5F5F",
+        "#FF3333"
+      ],
+      "promoYellow": [
+        "#FFC745",
+        "#FFB51C"
+      ]
+    },
+    "layout": {
+      "safeArea": {
+        "bottom": "34px",
+        "top": "44px"
+      },
+      "screen": {
+        "width": "375px"
+      }
+    },
+    "opacity": {
+      "disabled": 0.4,
+      "mask": 0.5
+    },
+    "radius": {
+      "0": "0px",
+      "1": "1px",
+      "2": "2px",
+      "3": "3px",
+      "4": "4px",
+      "5": "5px",
+      "6": "6px",
+      "8": "8px",
+      "9": "9px",
+      "10": "10px",
+      "12": "12px",
+      "14": "14px",
+      "15": "15px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "30": "30px",
+      "32": "32px",
+      "36": "36px",
+      "42": "42px",
+      "44": "44px",
+      "72": "72px",
+      "0-5": "0.5px",
+      "1-5": "1.5px",
+      "card": "12px",
+      "full": "9999px",
+      "smoothing": 0.6
+    },
+    "shadow": {
+      "level1": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "8px",
+        "spread": "0px"
+      },
+      "level2": {
+        "color": "rgba(0,0,0,0.10)",
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "level3": {
+        "color": "rgba(0,0,0,0.12)",
+        "offsetX": "0px",
+        "offsetY": "10px",
+        "blur": "40px",
+        "spread": "0px"
+      },
+      "level4": {
+        "color": "rgba(0,0,0,0.14)",
+        "offsetX": "0px",
+        "offsetY": "24px",
+        "blur": "128px",
+        "spread": "0px"
+      }
+    },
+    "size": {
+      "0": "0px",
+      "1": "1px",
+      "2": "2px",
+      "3": "3px",
+      "4": "4px",
+      "5": "5px",
+      "6": "6px",
+      "8": "8px",
+      "9": "9px",
+      "10": "10px",
+      "12": "12px",
+      "14": "14px",
+      "15": "15px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "30": "30px",
+      "32": "32px",
+      "36": "36px",
+      "42": "42px",
+      "44": "44px",
+      "72": "72px",
+      "0-5": "0.5px",
+      "1-5": "1.5px",
+      "icon": {
+        "12": "12px",
+        "16": "16px",
+        "24": "24px",
+        "32": "32px"
+      },
+      "touch": {
+        "min": "44px"
+      }
+    },
+    "space": {
+      "0": "0px",
+      "1": "1px",
+      "2": "2px",
+      "3": "3px",
+      "4": "4px",
+      "5": "5px",
+      "6": "6px",
+      "8": "8px",
+      "9": "9px",
+      "10": "10px",
+      "12": "12px",
+      "14": "14px",
+      "15": "15px",
+      "16": "16px",
+      "18": "18px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "30": "30px",
+      "32": "32px",
+      "36": "36px",
+      "42": "42px",
+      "44": "44px",
+      "72": "72px",
+      "0-5": "0.5px",
+      "1-5": "1.5px",
+      "card": {
+        "padding": "9px"
+      },
+      "page": {
+        "gutter": "9px"
+      }
+    },
+    "text": {
+      "header": {
+        "14": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16px",
+          "fontWeight": 500
+        },
+        "16": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "18px",
+          "fontWeight": 500
+        },
+        "18": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "18px",
+          "lineHeight": "22px",
+          "fontWeight": 500
+        },
+        "20": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "24px",
+          "fontWeight": 500
+        },
+        "24": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28px",
+          "fontWeight": 500
+        },
+        "28": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "34px",
+          "fontWeight": 500
+        },
+        "32": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "32px",
+          "lineHeight": "36px",
+          "fontWeight": 500
+        }
+      },
+      "paragraph": {
+        "10": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "12px",
+          "fontWeight": 400
+        },
+        "11": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "11px",
+          "lineHeight": "16px",
+          "fontWeight": 400
+        },
+        "12": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "fontWeight": 400
+        },
+        "14": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "18px",
+          "fontWeight": 400
+        },
+        "16": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "22px",
+          "fontWeight": 400
+        },
+        "18": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "18px",
+          "lineHeight": "26px",
+          "fontWeight": 400
+        },
+        "20": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "fontWeight": 400
+        },
+        "24": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "34px",
+          "fontWeight": 400
+        }
+      },
+      "price": {
+        "10": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "12px",
+          "fontWeight": 700
+        },
+        "12": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "14px",
+          "fontWeight": 700
+        },
+        "14": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16px",
+          "fontWeight": 700
+        },
+        "16": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "18px",
+          "fontWeight": 700
+        },
+        "20": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "20px",
+          "fontWeight": 700
+        },
+        "24": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28px",
+          "fontWeight": 700
+        },
+        "28": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px",
+          "fontWeight": 700
+        },
+        "36": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "36px",
+          "lineHeight": "44px",
+          "fontWeight": 700
+        },
+        "12Medium": {
+          "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "14px",
+          "fontWeight": 500
+        }
+      },
+      "standard": {
+        "9": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "9px",
+          "lineHeight": "10px",
+          "fontWeight": 400
+        },
+        "10": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "12px",
+          "fontWeight": 400
+        },
+        "11": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "11px",
+          "lineHeight": "14px",
+          "fontWeight": 400
+        },
+        "12": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "14px",
+          "fontWeight": 400
+        },
+        "14": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16px",
+          "fontWeight": 400
+        },
+        "16": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "18px",
+          "fontWeight": 400
+        },
+        "20": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "24px",
+          "fontWeight": 400
+        },
+        "24": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28px",
+          "fontWeight": 400
+        }
+      },
+      "strike": {
+        "10": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "10px",
+          "fontWeight": 400
+        },
+        "12": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "14px",
+          "fontWeight": 400
+        }
+      }
+    },
+    "z": {
+      "base": 0,
+      "overlay": 100,
+      "sheet": 200,
+      "sticky": 10,
+      "toast": 300
+    }
+  },
+  "component": {}
+}

@@ -1,0 +1,72 @@
+{
+  "shadow": {
+    "level-1": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "8px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·1级",
+          "provisional": true
+        }
+      },
+      "$description": "DESIGN.md shadows.level-1，使用场景：轻微浮起，如需突出的卡片"
+    },
+    "level-2": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.10)",
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·2级",
+          "provisional": true
+        }
+      },
+      "$description": "DESIGN.md shadows.level-2，使用场景：下拉菜单、浮动操作条"
+    },
+    "level-3": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.12)",
+        "offsetX": "0px",
+        "offsetY": "10px",
+        "blur": "40px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·3级",
+          "provisional": true
+        }
+      },
+      "$description": "DESIGN.md shadows.level-3，使用场景：底部面板、侧滑抽屉"
+    },
+    "level-4": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.14)",
+        "offsetX": "0px",
+        "offsetY": "24px",
+        "blur": "128px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·4级",
+          "provisional": true
+        }
+      },
+      "$description": "DESIGN.md shadows.level-4，使用场景：全屏弹窗、大型浮层"
+    }
+  }
+}

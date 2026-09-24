@@ -1,0 +1,334 @@
+{
+  "font": {
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字族·基础",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md typography.family-ui"
+      },
+      "price": {
+        "$type": "fontFamily",
+        "$value": "DdmcSans, 'PingFang SC', sans-serif",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字族·价格",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md typography.family-price，后备栈取自组件代码 DDMC_SANS 常量"
+      }
+    },
+    "size": {
+      "9": {
+        "$type": "dimension",
+        "$value": "9px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·9",
+            "provisional": true
+          }
+        }
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·10",
+            "provisional": true
+          }
+        }
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "11px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·11",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·12",
+            "provisional": true
+          }
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·16",
+            "provisional": true
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·18",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·20",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·24",
+            "provisional": true
+          }
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·28",
+            "provisional": true
+          }
+        }
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·32",
+            "provisional": true
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·36",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "line-height": {
+      "10": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·10",
+            "provisional": true
+          }
+        }
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "11px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·11",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·12",
+            "provisional": true
+          }
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·16",
+            "provisional": true
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·18",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·20",
+            "provisional": true
+          }
+        }
+      },
+      "22": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·22",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·24",
+            "provisional": true
+          }
+        }
+      },
+      "26": {
+        "$type": "dimension",
+        "$value": "26px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·26",
+            "provisional": true
+          }
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·28",
+            "provisional": true
+          }
+        }
+      },
+      "34": {
+        "$type": "dimension",
+        "$value": "34px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·34",
+            "provisional": true
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·36",
+            "provisional": true
+          }
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·44",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·常规",
+            "provisional": true
+          }
+        }
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·中等",
+            "provisional": true
+          }
+        }
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·半粗",
+            "provisional": true
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·粗体",
+            "provisional": true
+          }
+        }
+      }
+    }
+  }
+}

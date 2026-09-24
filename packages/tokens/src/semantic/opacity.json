@@ -1,0 +1,26 @@
+{
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.4,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "透明度·禁用",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库「按钮」组件 disabled 态 opacity-40"
+    },
+    "mask": {
+      "$type": "number",
+      "$value": 0.5,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "透明度·遮罩",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)，取 0.5（非阶段方案 §2 建议默认值 0.6，以 ddds 实际值为准）"
+    }
+  }
+}

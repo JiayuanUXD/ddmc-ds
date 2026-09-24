@@ -1,0 +1,59 @@
+{
+  "z": {
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·基础",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·吸顶",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 100,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·浮层",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+    },
+    "sheet": {
+      "$type": "number",
+      "$value": 200,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·半屏面板",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 300,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·轻提示",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+    }
+  }
+}

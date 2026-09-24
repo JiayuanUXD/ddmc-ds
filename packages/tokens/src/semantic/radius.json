@@ -1,0 +1,297 @@
+{
+  "radius": {
+    "0": {
+      "$type": "dimension",
+      "$value": "{dimension.0}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·0",
+          "provisional": true
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "{dimension.1}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·1",
+          "provisional": true
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·2",
+          "provisional": true
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "{dimension.3}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·3",
+          "provisional": true
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·4",
+          "provisional": true
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "{dimension.5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·5",
+          "provisional": true
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "{dimension.6}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·6",
+          "provisional": true
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "{dimension.8}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·8",
+          "provisional": true
+        }
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "{dimension.9}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·9",
+          "provisional": true
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "{dimension.10}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·10",
+          "provisional": true
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·12",
+          "provisional": true
+        }
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "{dimension.14}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·14",
+          "provisional": true
+        }
+      }
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": "{dimension.15}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·15",
+          "provisional": true
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·16",
+          "provisional": true
+        }
+      }
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·18",
+          "provisional": true
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·20",
+          "provisional": true
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·24",
+          "provisional": true
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "{dimension.28}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·28",
+          "provisional": true
+        }
+      }
+    },
+    "30": {
+      "$type": "dimension",
+      "$value": "{dimension.30}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·30",
+          "provisional": true
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·32",
+          "provisional": true
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": "{dimension.36}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·36",
+          "provisional": true
+        }
+      }
+    },
+    "42": {
+      "$type": "dimension",
+      "$value": "{dimension.42}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·42",
+          "provisional": true
+        }
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": "{dimension.44}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·44",
+          "provisional": true
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "{dimension.72}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·72",
+          "provisional": true
+        }
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": "{dimension.0-5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·0-5",
+          "provisional": true
+        }
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·1-5",
+          "provisional": true
+        }
+      }
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·卡片",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库商详卡片圆角 12px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·全圆",
+          "provisional": true
+        }
+      },
+      "$description": "胶囊/全圆角；旧仓库多处用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯"
+    },
+    "smoothing": {
+      "$type": "number",
+      "$value": 0.6,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "圆角·平滑度",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/utils/squircle.ts 只导出了 Figma 精确路径（SQUIRCLE_18/22/26），没有单独的数值型平滑度常量。此处取 Figma/iOS「连续圆角」的通行默认值 60%（0.6）作为暂定值，供后续用 figma-squircle 一类库参数化重绘时使用；阶段 2 普查真实 Figma 节点后应可核实或替换。"
+    }
+  }
+}

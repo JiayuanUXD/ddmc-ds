@@ -1,0 +1,524 @@
+{
+  "text": {
+    "standard": {
+      "9": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.9}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·9",
+            "provisional": true
+          }
+        }
+      },
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·10",
+            "provisional": true
+          }
+        }
+      },
+      "11": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.11}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·11",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·12",
+            "provisional": true
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·16",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·20",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·24",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "header": {
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·16",
+            "provisional": true
+          }
+        }
+      },
+      "18": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.22}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·18",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·20",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·24",
+            "provisional": true
+          }
+        }
+      },
+      "28": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.28}",
+          "lineHeight": "{font.line-height.34}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·28",
+            "provisional": true
+          }
+        }
+      },
+      "32": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.32}",
+          "lineHeight": "{font.line-height.36}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·32",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "paragraph": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·10",
+            "provisional": true
+          }
+        }
+      },
+      "11": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.11}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·11",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·12",
+            "provisional": true
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.22}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·16",
+            "provisional": true
+          }
+        }
+      },
+      "18": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.26}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·18",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·20",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.34}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·24",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "strike": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·strike·10",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·strike·12",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "price": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·10",
+            "provisional": true
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·12",
+            "provisional": true
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·14",
+            "provisional": true
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·16",
+            "provisional": true
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·20",
+            "provisional": true
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·24",
+            "provisional": true
+          }
+        }
+      },
+      "28": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.28}",
+          "lineHeight": "{font.line-height.36}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·28",
+            "provisional": true
+          }
+        }
+      },
+      "36": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.36}",
+          "lineHeight": "{font.line-height.44}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·36",
+            "provisional": true
+          }
+        }
+      },
+      "12-medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·12-medium",
+            "provisional": true
+          }
+        }
+      }
+    }
+  }
+}

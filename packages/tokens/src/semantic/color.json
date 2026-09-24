@@ -1,0 +1,498 @@
+{
+  "color": {
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·主要",
+            "provisional": true
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·次要",
+            "provisional": true
+          }
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·辅助",
+            "provisional": true
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·禁用",
+            "provisional": true
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·反白",
+            "provisional": true
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·品牌",
+            "provisional": true
+          }
+        },
+        "$description": "别名：与 color.brand.default 同值，不单独生成 Tailwind 工具类，避免与 text-brand 重复"
+      },
+      "price": {
+        "$type": "color",
+        "$value": "{color.price.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·价格",
+            "provisional": true
+          }
+        },
+        "$description": "别名：与 color.price.default 同值，不单独生成 Tailwind 工具类，避免与 text-price 重复"
+      }
+    },
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "背景·页面",
+            "provisional": true
+          }
+        }
+      },
+      "card": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "背景·卡片",
+            "provisional": true
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "背景·品牌",
+            "provisional": true
+          }
+        },
+        "$description": "别名：与 color.brand.default 同值，不单独生成 Tailwind 工具类，避免与 bg-brand 重复"
+      },
+      "brand-subtle": {
+        "$type": "color",
+        "$value": "{color.brand.subtle}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "背景·品牌·浅",
+            "provisional": true
+          }
+        }
+      },
+      "mask": {
+        "$type": "color",
+        "$value": "{color.overlay.mask}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "背景·遮罩",
+            "provisional": true
+          }
+        },
+        "$description": "别名：与 color.overlay.mask 同值，供 bg-mask 工具类使用"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "描边·默认",
+            "provisional": true
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "描边·浅",
+            "provisional": true
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "描边·品牌",
+            "provisional": true
+          }
+        },
+        "$description": "别名：与 color.brand.default 同值，不单独生成 Tailwind 工具类，避免与 border-brand 重复"
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "图标·主要",
+            "provisional": true
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "图标·次要",
+            "provisional": true
+          }
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "图标·辅助",
+            "provisional": true
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "图标·反白",
+            "provisional": true
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "图标·品牌",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "品牌·默认",
+            "provisional": true
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "品牌·按下",
+            "provisional": true
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "品牌·浅",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "price": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.red.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "价格·默认",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库「价格」组件：text-accent-red-primary，价格用红色"
+      },
+      "member": {
+        "$type": "color",
+        "$value": "{color.member-green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "价格·会员",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 accentGreen2 注释「会员 (绿卡价)」，会员价用会员绿"
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·成功",
+            "provisional": true
+          }
+        },
+        "$description": "ddds 未定义独立的成功色，沿用品牌绿"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.yellow.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·警示",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md colors.warning"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·错误",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md colors.danger"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·信息",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md colors.info"
+      }
+    },
+    "member": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.member-green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员·默认",
+            "provisional": true
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员·按下",
+            "provisional": true
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.member-green.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员·浅",
+            "provisional": true
+          }
+        }
+      },
+      "gold": {
+        "$type": "color",
+        "$value": "{color.member-gold.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员·金",
+            "provisional": true
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员·文字",
+            "provisional": true
+          }
+        }
+      }
+    },
+    "overlay": {
+      "mask": {
+        "$type": "color",
+        "$value": "{color.neutral.1000-a50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "遮罩·默认",
+            "provisional": true
+          }
+        },
+        "$description": "旧仓库 弹窗/半屏面板均为 rgba(0,0,0,0.5)（非阶段方案 §2 建议的 0.6，以 ddds 实际值为准）"
+      }
+    }
+  },
+  "gradient": {
+    "brand": {
+      "$type": "gradient",
+      "$value": [
+        "#24D64E",
+        "#2DBA59"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·品牌",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变"
+    },
+    "promo-red": {
+      "$type": "gradient",
+      "$value": [
+        "#FF5758",
+        "#EF3D3E"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销红",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 gradient.red01"
+    },
+    "promo-red-strong": {
+      "$type": "gradient",
+      "$value": [
+        "#FF5F5F",
+        "#FF3333"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销红·强",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 gradient.red02"
+    },
+    "promo-orange": {
+      "$type": "gradient",
+      "$value": [
+        "#FF9633",
+        "#FF7A00"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销橙",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 gradient.orange02"
+    },
+    "promo-yellow": {
+      "$type": "gradient",
+      "$value": [
+        "#FFC745",
+        "#FFB51C"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销黄",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 gradient.yellow"
+    },
+    "member-green-deep": {
+      "$type": "gradient",
+      "$value": [
+        "#075A57",
+        "#071919"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员绿·深",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 memberGradient.green1"
+    },
+    "member-green": {
+      "$type": "gradient",
+      "$value": [
+        "#128840",
+        "#128840"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员绿",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 memberGradient.green2（首尾同色）"
+    },
+    "member-gold": {
+      "$type": "gradient",
+      "$value": [
+        "#FFE4A1",
+        "#E9BF5D"
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员金",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 memberGradient.gold1"
+    }
+  }
+}

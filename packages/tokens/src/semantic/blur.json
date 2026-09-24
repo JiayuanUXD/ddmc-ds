@@ -1,0 +1,15 @@
+{
+  "blur": {
+    "glass": {
+      "$type": "dimension",
+      "$value": "9.7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模糊·毛玻璃",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库「商品主图区」锚点胶囊 blur(9.7px)"
+    }
+  }
+}

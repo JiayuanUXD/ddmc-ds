@@ -21,9 +21,10 @@
 | `color` | 颜色 | `color.green.500` | `color.text.primary` |
 | `text` | 文字样式（字号、行高、字重、字族的组合） | — | `text.body.md` |
 | `font` | 文字样式的组成部分 | `font.size.14`、`font.weight.medium`、`font.line-height.20`、`font.family.base` | — |
-| `space` | 间距 | `space.3` | `space.page.gutter` |
-| `size` | 尺寸 | `size.24` | `size.icon.md`、`size.touch.min` |
-| `radius` | 圆角 | `radius.8` | `radius.card` |
+| `dimension` | 间距/尺寸/圆角共用的像素阶梯（阶段 1 修订，见 §2.2.1） | `dimension.3`、`dimension.0-5` | — |
+| `space` | 间距 | — | `space.3`（别名 `dimension.3`）、`space.page.gutter` |
+| `size` | 尺寸 | — | `size.24`（别名 `dimension.24`）、`size.icon.md`、`size.touch.min` |
+| `radius` | 圆角 | — | `radius.8`（别名 `dimension.8`）、`radius.card`、`radius.full`、`radius.smoothing` |
 | `shadow` | 阴影 | `shadow.1` | `shadow.card` |
 | `opacity` | 透明度 | `opacity.50` | `opacity.disabled` |
 | `blur` | 模糊 | `blur.10` | `blur.glass` |
@@ -33,11 +34,21 @@
 
 组件值的第一段是组件名（连字符小写），如 `button.height.md`、`coupon.bg.member`。
 
+#### 2.2.1 分级修订（阶段 1 · 阶段方案 §3.2）
+
+总体方案 §4.1 与本文件 v1 最初把 `space.3` 这类数值阶梯列为原始值。阶段 1 发现：若严格执行「组件只能用语义值」，每一处内边距都要先单独定义一个语义名，成本过高且名字会失控。**修订为**：
+
+- 原始值层新增 `dimension.<n>`（像素阶梯，如 `dimension.3` = 3px），作为间距、尺寸、圆角的共同来源；
+- `space.<n>`、`size.<n>`、`radius.<n>` 改为**语义层的阶梯**，别名引用 `dimension.<n>`；组件可以直接用这些数字阶梯，也可以用 `space.page.gutter`、`radius.card` 这类带用途的语义名；
+- 颜色、字号、行高、字重、字族的原始值仍然不可直接使用：组件必须用 `color.text.primary`、`text.body.md` 这类语义值，本条不受影响。
+
+代价：与总体方案 §4.1 的示例不一致，已在阶段方案 `docs/superpowers/specs/2026-09-25-phase1-pdp-slice-design.md` §3.2 记录并在阶段 0 待确认项 `conventions.naming` 中注明。
+
 ### 2.3 原始值
 
 - 色板：`color.<色相>.<色阶>`，色阶用 50、100 … 900，由浅到深；中性色用 `color.neutral.<色阶>`。
 - 带透明度的颜色：`color.<色相>.<色阶>-a<透明度百分比>`，如 `color.neutral.900-a50`。
-- 数值阶梯直接用数值命名：`space.3`、`radius.8`、`size.24`；小数把小数点换成连字符：`space.0-5`。
+- 间距/尺寸/圆角的像素阶梯统一定义在 `dimension.<n>`（见 §2.2.1），直接用数值命名，如 `dimension.3`、`dimension.8`；小数把小数点换成连字符，如 `dimension.0-5`（= 0.5px）。`space.<n>`、`size.<n>`、`radius.<n>` 是别名引用 `dimension.<n>` 的语义值，数字部分与被引用的 `dimension.<n>` 保持一致。
 - 字重用名称：`thin` 100、`light` 300、`regular` 400、`medium` 500、`semibold` 600、`bold` 700、`heavy` 900。
 
 ### 2.4 语义值的用途词（第二段）
@@ -70,7 +81,7 @@
 | CSS 变量 | 点换成连字符，前面加 `--` | `--color-text-primary` |
 | TS 常量 | 段内连字符转驼峰 | `vars.color.text.primary`、`vars.layout.safeArea.bottom` |
 | Figma 变量 | 点换成斜杠；集合按级别分为 Primitive / Semantic / Component | `color/text/primary` |
-| Tailwind 类名 | 受 Tailwind v4 主题命名空间约束，在阶段 1 的设计变量构建方案中确定 | — |
+| Tailwind 类名 | 规则见阶段方案 §3.3（已确定）：`space`/`size` 阶梯与带用途间距并入 `--spacing-*`（供 `p-`/`m-`/`gap-`/`w-`/`h-` 等原生前缀使用）；`radius`/`shadow`/`blur` 各自进 `--radius-*`/`--shadow-*`/`--blur-*`，由 Tailwind 自动生成 `rounded-*`/`shadow-*`/`blur-*`；颜色不进 Tailwind 的 `--color-*` 命名空间，改由构建脚本生成 `@utility text-<v>`/`bg-<v>`/`border-<v>`/`icon-<v>`（品牌/价格/状态/会员/遮罩三种都生成，且值为 `default` 时省略，如 `color.brand.default` → `bg-brand` 而非 `bg-brand-default`）；组合文字样式生成 `@utility type-<样式>-<字号>`；`z`/`opacity` 各自生成 `@utility z-<名>`/`opacity-<名>` | `space.9` → `p-9`；`radius.card` → `rounded-card`；`color.text.primary` → `text-primary`；`text.header.18` → `type-header-18` |
 
 ## 3. 代码
 

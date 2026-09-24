@@ -1,0 +1,323 @@
+{
+  "size": {
+    "0": {
+      "$type": "dimension",
+      "$value": "{dimension.0}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·0",
+          "provisional": true
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "{dimension.1}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·1",
+          "provisional": true
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·2",
+          "provisional": true
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "{dimension.3}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·3",
+          "provisional": true
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·4",
+          "provisional": true
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "{dimension.5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·5",
+          "provisional": true
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "{dimension.6}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·6",
+          "provisional": true
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "{dimension.8}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·8",
+          "provisional": true
+        }
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "{dimension.9}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·9",
+          "provisional": true
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "{dimension.10}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·10",
+          "provisional": true
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·12",
+          "provisional": true
+        }
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "{dimension.14}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·14",
+          "provisional": true
+        }
+      }
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": "{dimension.15}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·15",
+          "provisional": true
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·16",
+          "provisional": true
+        }
+      }
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·18",
+          "provisional": true
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·20",
+          "provisional": true
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·24",
+          "provisional": true
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "{dimension.28}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·28",
+          "provisional": true
+        }
+      }
+    },
+    "30": {
+      "$type": "dimension",
+      "$value": "{dimension.30}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·30",
+          "provisional": true
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·32",
+          "provisional": true
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": "{dimension.36}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·36",
+          "provisional": true
+        }
+      }
+    },
+    "42": {
+      "$type": "dimension",
+      "$value": "{dimension.42}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·42",
+          "provisional": true
+        }
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": "{dimension.44}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·44",
+          "provisional": true
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "{dimension.72}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·72",
+          "provisional": true
+        }
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": "{dimension.0-5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·0-5",
+          "provisional": true
+        }
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·1-5",
+          "provisional": true
+        }
+      }
+    },
+    "icon": {
+      "12": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·图标·12",
+            "provisional": true
+          }
+        },
+        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·图标·16",
+            "provisional": true
+          }
+        },
+        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "{dimension.24}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·图标·24",
+            "provisional": true
+          }
+        },
+        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "{dimension.32}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·图标·32",
+            "provisional": true
+          }
+        },
+        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+      }
+    },
+    "touch": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{dimension.44}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·最小触控",
+            "provisional": true
+          }
+        },
+        "$description": "iOS 人机界面指南最小触控尺寸 44pt，ddds 未显式定义，按行业标准补充"
+      }
+    }
+  }
+}

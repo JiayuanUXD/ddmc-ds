@@ -1,0 +1,41 @@
+{
+  "layout": {
+    "screen": {
+      "width": {
+        "$type": "dimension",
+        "$value": "375px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "版式·屏宽",
+            "provisional": true
+          }
+        },
+        "$description": "DESIGN.md canvas.width 390px 与 ddds 大量 375 基准并存；阶段方案 §2 固定取 375（iPhone 标准逻辑宽度），供导出/预览使用"
+      }
+    },
+    "safe-area": {
+      "top": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "版式·顶部安全区",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §2 固定值（标准状态栏高度）；ddds「状态栏」mockup 组件自身高度 59px（含 Dynamic Island）属于该 mockup 组件的展示细节，不进入此通用版式变量"
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": "34px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "版式·底部安全区",
+            "provisional": true
+          }
+        },
+        "$description": "与 ddds「HomeIndicator」组件高度 34px 一致"
+      }
+    }
+  }
+}
