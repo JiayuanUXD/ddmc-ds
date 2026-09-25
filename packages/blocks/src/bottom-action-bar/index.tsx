@@ -1,6 +1,5 @@
 import { AddToCartBar } from '@ddmc-ds/biz'
-import type { Demo } from '@ddmc-ds/ui'
-import { defineBlock, demoBlockContext } from '../define.js'
+import { defineBlock } from '../define.js'
 import { bottomActionBarDef } from './bottom-action-bar.contract.js'
 
 export const bottomActionBarBlock = defineBlock({
@@ -17,16 +16,3 @@ export const bottomActionBarBlock = defineBlock({
     />
   ),
 })
-
-export const demos: Demo[] = [
-  {
-    name: 'default',
-    label: '默认（正常可售）',
-    render: () => bottomActionBarBlock.render({ cartCount: 2 }, demoBlockContext('bottom-action-bar-demo')),
-  },
-  {
-    name: 'out-of-stock',
-    label: '缺货',
-    render: () => bottomActionBarBlock.render({ cartCount: 0, outOfStock: true }, demoBlockContext('bottom-action-bar-out-of-stock')),
-  },
-]

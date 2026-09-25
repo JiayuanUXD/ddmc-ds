@@ -180,6 +180,33 @@ describe('ServiceBar 交互', () => {
     await screen.getByRole('button').click()
     expect(emit).toHaveBeenCalledWith('press')
   })
+
+  // C3（final-fix-C）：资质列表原来用 `key={q}` 拿文案本身当 key，两条相同文案的资质
+  // （如两份"质检报告"）会撞出重复 key。改成 `key={`${q}-${i}`}`（与紧接着的服务列表同一种写法）后，
+  // 真实 DOM 渲染（这里用浏览器模式而不是 SSR：React 的重复 key 校验发生在客户端 Fiber 协调阶段，
+  // `renderToStaticMarkup` 走的是纯字符串序列化，不做这层校验，测不出区别）不应该再触发 React 那条
+  // "Encountered two children with the same key" 警告。
+  it('重复的资质文案不触发 React 的重复 key 警告（碰撞不安全的 key 已改为 q+下标）', async () => {
+    const errors: unknown[] = []
+    const originalError = console.error
+    console.error = (...args: unknown[]) => {
+      errors.push(args)
+      originalError(...args)
+    }
+    try {
+      await render(
+        <>
+          {blocks.ServiceBar.render(
+            { deliveryLabel: '明日送达', deliveryText: '文案', qualifications: ['质检报告', '质检报告'], services: [] },
+            { id: 'service-1', emit: () => {} },
+          )}
+        </>,
+      )
+    } finally {
+      console.error = originalError
+    }
+    expect(errors).toEqual([])
+  })
 })
 
 describe('PromoActivities 交互', () => {

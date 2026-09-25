@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import type { Demo } from '@ddmc-ds/ui'
-import { defineBlock, demoBlockContext } from '../define.js'
+import { defineBlock } from '../define.js'
 import { priceEstimateDef } from './price-estimate.contract.js'
 
 const cardBorder: CSSProperties = { borderWidth: vars.size['0-5'], borderStyle: 'solid', borderColor: vars.priceEstimate.border }
@@ -31,39 +30,3 @@ export const priceEstimateBlock = defineBlock({
     </div>
   ),
 })
-
-export const demos: Demo[] = [
-  {
-    name: 'default',
-    label: '购买 1 份',
-    render: () =>
-      priceEstimateBlock.render(
-        {
-          title: '购买 1 份享受以下优惠',
-          estimatedPrice: '16.9',
-          rows: [
-            { label: '商品金额（绿卡价）', value: '￥19.9' },
-            { label: '促销（满15.0元减3.0元）', value: '-￥3', discount: true },
-          ],
-        },
-        demoBlockContext('price-estimate-demo'),
-      ),
-  },
-  {
-    name: 'multi',
-    label: '购买 3 份',
-    render: () =>
-      priceEstimateBlock.render(
-        {
-          title: '购买 3 份享受以下优惠',
-          estimatedPrice: '11.94',
-          total: '合计 ¥47.76',
-          rows: [
-            { label: '商品金额（绿卡价）', value: '￥19.9', originalValue: '3 × ¥19.9' },
-            { label: '促销（满15.0元减3.0元）', value: '-￥3', discount: true },
-          ],
-        },
-        demoBlockContext('price-estimate-demo-multi'),
-      ),
-  },
-]

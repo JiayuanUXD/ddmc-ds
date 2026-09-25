@@ -1,10 +1,7 @@
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, Pressable } from '@ddmc-ds/ui'
-import type { Demo } from '@ddmc-ds/ui'
-import { defineBlock, demoBlockContext } from '../define.js'
+import { defineBlock } from '../define.js'
 import { productGalleryDef } from './product-gallery.contract.js'
-import radishMain from './radish-main.jpg'
-import radishThumbnail from './radish-thumbnail.jpg'
 
 // Figma 主图上下压暗渐变（25708:142881）的简化重制：ddds 原本是两条独立的斜向渐变叠加
 // （178.04deg 与 176.21deg，四个不同的停靠点），这里合并成一条竖直四段渐变，视觉效果等价
@@ -62,25 +59,3 @@ export const productGalleryBlock = defineBlock({
     )
   },
 })
-
-export const demos: Demo[] = [
-  {
-    name: 'default',
-    label: '默认（带锚点与养护手册）',
-    render: () =>
-      productGalleryBlock.render(
-        {
-          images: [radishMain, radishThumbnail],
-          totalCount: 6,
-          anchors: [{ label: '图片', active: true }, { label: '视频' }],
-          careGuide: '养护手册',
-        },
-        demoBlockContext('product-gallery-demo'),
-      ),
-  },
-  {
-    name: 'minimal',
-    label: '仅主图（无锚点）',
-    render: () => productGalleryBlock.render({ images: [radishMain], anchors: [] }, demoBlockContext('product-gallery-minimal')),
-  },
-]

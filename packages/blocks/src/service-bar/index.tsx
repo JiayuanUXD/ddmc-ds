@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, Pressable } from '@ddmc-ds/ui'
-import type { Demo, IconName } from '@ddmc-ds/ui'
-import { defineBlock, demoBlockContext } from '../define.js'
+import type { IconName } from '@ddmc-ds/ui'
+import { defineBlock } from '../define.js'
 import { serviceBarDef } from './service-bar.contract.js'
 
 const ICON: Record<'scale' | 'shield', IconName> = { scale: 'Balance', shield: 'Shield 1' }
@@ -49,8 +49,8 @@ export const serviceBarBlock = defineBlock({
         <span className="type-standard-14 whitespace-nowrap text-primary">{props.deliveryText}</span>
       </Row>
       <Row title="资质">
-        {props.qualifications.map((q) => (
-          <Chip key={q} label={q} icon="Check 2" />
+        {props.qualifications.map((q, i) => (
+          <Chip key={`${q}-${i}`} label={q} icon="Check 2" />
         ))}
       </Row>
       <Row title="服务">
@@ -61,24 +61,3 @@ export const serviceBarBlock = defineBlock({
     </Pressable>
   ),
 })
-
-export const demos: Demo[] = [
-  {
-    name: 'default',
-    label: '默认',
-    render: () =>
-      serviceBarBlock.render(
-        {
-          deliveryLabel: '明日送达',
-          deliveryText: '最快明日13:00-13:30送达',
-          qualifications: ['食品安全检测报告', '质检报告', '低GI'],
-          services: [
-            { label: '称重退差价', icon: 'scale' },
-            { label: '可切块/可削皮', icon: 'shield' },
-            { label: '坏果必退', icon: 'shield' },
-          ],
-        },
-        demoBlockContext('service-bar-demo'),
-      ),
-  },
-]
