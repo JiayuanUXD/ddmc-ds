@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon } from '@ddmc-ds/ui'
+import { Button, Icon, Pressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar.contract.js'
 import aiIcon from './assets/ai.svg'
@@ -42,12 +42,23 @@ function CartBadge({ count }: { count: number }) {
   )
 }
 
+// AI 提示条的非对称圆角：右上/左上/右下三个角用组件值 ai-badge-radius（7px），左下角沿用已有的
+// dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角，与 ddds 一致
+const aiBadgeStyle: CSSProperties = {
+  font: vars.addToCartBar.aiBadgeText,
+  borderTopLeftRadius: vars.addToCartBar.aiBadgeRadius,
+  borderTopRightRadius: vars.addToCartBar.aiBadgeRadius,
+  borderBottomRightRadius: vars.addToCartBar.aiBadgeRadius,
+  borderBottomLeftRadius: vars.radius['2'],
+}
+
 const markers = componentMarkers(addToCartBarContract)
 
 /**
  * 商详底部固定操作栏：左侧购物车/收藏/AI 助手三个图标入口，右侧加入购物车主按钮（见 rules.md）。
- * AI 入口用 ddds 迁移来的品牌资源图（`assets/ai.svg`），不是 `Icon` 集合里的通用图标，右上角的
- * "AI助手"提示条圆角做了简化（统一 `radius.3`，未迁移 ddds 原始的非对称圆角，见 rules.md）。
+ * 三个图标入口用 `Pressable`（原生 `<button>`），键盘 Tab 能聚焦、Enter/Space 能触发，不是手写
+ * `role="button"` 的 span。AI 入口用 ddds 迁移来的品牌资源图（`assets/ai.svg`），不是 `Icon`
+ * 集合里的通用图标。
  */
 export function AddToCartBar({
   cartCount,
@@ -62,27 +73,19 @@ export function AddToCartBar({
   return (
     <div {...markers} className={['flex w-full items-center gap-24 bg-card py-6 pl-16 pr-9', className].filter(Boolean).join(' ')} style={barStyle}>
       <div className="flex shrink-0 items-center gap-18">
-        <span role="button" aria-label="购物车" onClick={onCart} className={['relative flex', onCart && 'cursor-pointer'].filter(Boolean).join(' ')}>
+        <Pressable aria-label="购物车" onPress={onCart} className="relative flex">
           <Icon name="Cart" size={24} className="icon-primary" />
           {cartCount > 0 && <CartBadge count={cartCount} />}
-        </span>
-        <span role="button" aria-label="收藏" onClick={onFavorite} className={['flex', onFavorite && 'cursor-pointer'].filter(Boolean).join(' ')}>
+        </Pressable>
+        <Pressable aria-label="收藏" onPress={onFavorite} className="flex">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />
-        </span>
-        <span
-          role="button"
-          aria-label="AI助手"
-          onClick={onAssistant}
-          className={['relative flex', onAssistant && 'cursor-pointer'].filter(Boolean).join(' ')}
-        >
+        </Pressable>
+        <Pressable aria-label="AI助手" onPress={onAssistant} className="relative flex">
           <img src={aiIcon} alt="" className="size-24" />
-          <span
-            className="absolute left-9 -top-8 whitespace-nowrap rounded-3 bg-status-error px-3 py-2 text-inverse"
-            style={{ font: vars.addToCartBar.aiBadgeText }}
-          >
+          <span className="absolute left-9 -top-8 whitespace-nowrap bg-status-error px-3 py-2 text-inverse" style={aiBadgeStyle}>
             AI助手
           </span>
-        </span>
+        </Pressable>
       </div>
       <div className="min-w-0 flex-1">
         <Button size="xlarge" fullWidth disabled={outOfStock} onPress={onAdd}>

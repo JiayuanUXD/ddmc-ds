@@ -159,6 +159,83 @@
       },
       "$description": "ddds 优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值"
     },
+    "stamp-rotation": {
+      "$type": "number",
+      "$value": -18.5,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·已膨胀印章旋转角度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1deg)) 换算成角度，不写死角度数值"
+    },
+    "expand-height": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·立即膨胀按钮高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮固定高度 26px（其余两个按钮由内边距撑开，只有这一个按钮因为要给箭头贴图留白而设了固定高度），不在通用 dimension 阶梯里"
+    },
+    "expand-arrow-width": {
+      "$type": "dimension",
+      "$value": "17px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·立即膨胀箭头宽度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图宽度，不在通用 dimension 阶梯里"
+    },
+    "expand-arrow-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·立即膨胀箭头高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图高度，不在通用 dimension 阶梯里"
+    },
+    "expand-arrow-left": {
+      "$type": "dimension",
+      "$value": "57px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·立即膨胀箭头左偏移",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图的绝对定位左偏移（top 偏移 4px 复用已有 dimension.4），不在通用 dimension 阶梯里"
+    },
+    "panel-min-height": {
+      "$type": "dimension",
+      "$value": "99px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·面额区/信息区最小高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片左侧面额区与右侧信息区的最小高度都是 99px（min-h-[99px]），保证不同内容（有无说明/使用范围）的两张卡片高度一致，不在通用 dimension 阶梯里；左右两处在 ddds 源码里是同一个取值，登记为一个组件值复用"
+    },
+    "content-min-height": {
+      "$type": "dimension",
+      "$value": "71px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·标题信息区最小高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 优惠券卡片右侧信息区里标题/剩余提示/说明这一段的最小高度 71px（min-h-[71px]，不含「使用范围」行），不在通用 dimension 阶梯里"
+    },
     "button-text": {
       "$type": "typography",
       "$value": {

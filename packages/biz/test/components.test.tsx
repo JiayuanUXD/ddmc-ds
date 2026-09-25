@@ -87,6 +87,29 @@ describe('CouponCard', () => {
       expect(html).not.toMatch(/#[0-9A-Fa-f]{3,8}/)
     }
   })
+
+  it('expanded 时印章带旋转角度（引用 coupon-card.stamp-rotation 组件值，不写死角度）', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} type="member" expanded note="已膨胀" />)
+    expect(html).toContain('rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))')
+  })
+
+  it('button="expand" 时渲染箭头贴图与固定高度（引用组件值）', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} button="expand" />)
+    expect(html).toContain('expand-arrow')
+    expect(html).toContain('var(--coupon-card-expand-height)')
+    expect(html).toContain('var(--coupon-card-expand-arrow-width)')
+    expect(html).toContain('var(--coupon-card-expand-arrow-height)')
+    expect(html).toContain('var(--coupon-card-expand-arrow-left)')
+  })
+
+  it('面额区与信息区引用统一的最小高度组件值，保证不同内容的卡片高度一致', () => {
+    const bare = renderToStaticMarkup(<CouponCard {...base} />)
+    const withExtra = renderToStaticMarkup(<CouponCard {...base} note="已膨胀" scope="限指定商品可用" remainingHint="剩 3 天" />)
+    for (const html of [bare, withExtra]) {
+      expect(html).toContain('var(--coupon-card-panel-min-height)')
+      expect(html).toContain('var(--coupon-card-content-min-height)')
+    }
+  })
 })
 
 describe('AddToCartBar', () => {
@@ -111,5 +134,17 @@ describe('AddToCartBar', () => {
   it('favorited 时收藏图标切换为价格红色', () => {
     expect(renderToStaticMarkup(<AddToCartBar cartCount={0} favorited />)).toContain('text-price')
     expect(renderToStaticMarkup(<AddToCartBar cartCount={0} />)).not.toContain('text-price')
+  })
+
+  it('AI 提示条使用非对称圆角组件值（右上/左上/右下 7px，左下沿用已有的 2px 阶梯值）', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    expect(html).toContain('var(--add-to-cart-bar-ai-badge-radius)')
+    expect(html).toContain('var(--radius-2)')
+  })
+
+  it('购物车/收藏/AI 助手三个图标入口是原生 button（Pressable），不是手写 role="button" 的 span', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    expect(html).not.toContain('role="button"')
+    expect(html.match(/<button/g)?.length).toBeGreaterThanOrEqual(4) // 3 个图标 + 加入购物车主按钮
   })
 })

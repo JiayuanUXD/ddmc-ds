@@ -33,20 +33,19 @@ ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺�
 
 `Icon` 目前只有一个 "Star" 图标（没有描边/填充两种状态的星形变体），ddds 原始的 `加购栏` 也没有 `favorited` 这个 prop。本组件把 `favorited=true` 表现为图标颜色从 `icon-primary` 切换为 `text-price`（价格红），未收藏为默认的深色描边星形。如果后续设计确认需要一个真正的"实心星"图标，应该给 `Icon` 补充对应的图标资源，而不是在本组件里内联一个自定义 SVG。
 
-## 决策：AI 入口提示条的圆角做了简化
-
-ddds 原始的"AI助手"提示条是非对称圆角（右上/左上/右下 7px，左下 2px，做出"对话气泡"尖角效果）。这个精确形状既不在通用 `radius.*` 阶梯里，也不构成一个可复用的组件值（只有这一处用到、且不是任何测试覆盖的行为），因此统一用 `radius.3`（与其他小徽标一致），不迁移这个非对称细节。
-
 ## 决策：购物车数量徽标不描边
 
 ddds 加购栏调用徽标组件时没有传"描边"（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，默认无描边），本组件的 `CartBadge` 因此也不加白色描边——这与 `packages/ui/src/nav-bar` 的购物车徽标（额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
 
 ## 视觉规范
 
-- 三个图标入口间距 18px，图标尺寸均为 24px
+- 三个图标入口间距 18px，图标尺寸均为 24px；三个图标入口都用 `Pressable`（原生 `<button>`），
+  键盘 Tab 能依次聚焦、Enter/Space 能触发，不是手写 `role="button"` 的 span
 - 顶部 0.5px 分隔线，颜色 `color.border.subtle`
 - 购物车数量徽标文字用 `add-to-cart-bar.badge-text`（10px/12px medium，语义层没有这个尺寸的 medium 变体）
 - AI 提示条文字用 `add-to-cart-bar.ai-badge-text`（9px/10px medium，同样语义层没有对应变体）
+- AI 提示条圆角是非对称的：右上/左上/右下三个角用 `add-to-cart-bar.ai-badge-radius`（7px），左下角
+  沿用已有的 `radius.2`——朝 AI 图标一侧做出"对话气泡"尖角，与 ddds 一致
 
 ## 常见误用
 

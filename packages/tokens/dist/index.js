@@ -1,6 +1,7 @@
 // 由 packages/tokens/scripts/build.ts 生成，请勿手改。
 export const vars = {
   "addToCartBar": {
+    "aiBadgeRadius": "var(--add-to-cart-bar-ai-badge-radius)",
     "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)",
     "badgeText": "var(--add-to-cart-bar-badge-text)"
   },
@@ -71,18 +72,25 @@ export const vars = {
   "couponCard": {
     "amountWidth": "var(--coupon-card-amount-width)",
     "buttonText": "var(--coupon-card-button-text)",
+    "contentMinHeight": "var(--coupon-card-content-min-height)",
     "ctaBg": "var(--coupon-card-cta-bg)",
     "divider": "var(--coupon-card-divider)",
+    "expandArrowHeight": "var(--coupon-card-expand-arrow-height)",
+    "expandArrowLeft": "var(--coupon-card-expand-arrow-left)",
+    "expandArrowWidth": "var(--coupon-card-expand-arrow-width)",
     "expandBg": "var(--coupon-card-expand-bg)",
+    "expandHeight": "var(--coupon-card-expand-height)",
     "hintText": "var(--coupon-card-hint-text)",
     "memberAccent": "var(--coupon-card-member-accent)",
     "memberBg": "var(--coupon-card-member-bg)",
     "memberBorder": "var(--coupon-card-member-border)",
     "memberButtonBg": "var(--coupon-card-member-button-bg)",
     "memberDivider": "var(--coupon-card-member-divider)",
+    "panelMinHeight": "var(--coupon-card-panel-min-height)",
     "regularBg": "var(--coupon-card-regular-bg)",
     "regularBorder": "var(--coupon-card-regular-border)",
     "stampColor": "var(--coupon-card-stamp-color)",
+    "stampRotation": "var(--coupon-card-stamp-rotation)",
     "stampSize": "var(--coupon-card-stamp-size)"
   },
   "gradient": {
@@ -315,6 +323,7 @@ export const vars = {
 
 export const values = {
   "addToCartBar": {
+    "aiBadgeRadius": "7px",
     "aiBadgeText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "9px",
@@ -491,15 +500,20 @@ export const values = {
       "lineHeight": "14px",
       "fontWeight": 500
     },
+    "contentMinHeight": "71px",
     "ctaBg": [
       "#FF0D01",
       "#FFA439"
     ],
     "divider": "#CCCCCC",
+    "expandArrowHeight": "22px",
+    "expandArrowLeft": "57px",
+    "expandArrowWidth": "17px",
     "expandBg": [
       "#FF3133",
       "#FFA439"
     ],
+    "expandHeight": "26px",
     "hintText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "11px",
@@ -517,12 +531,14 @@ export const values = {
       "#F1CE7C"
     ],
     "memberDivider": "#FFE796",
+    "panelMinHeight": "99px",
     "regularBg": [
       "#FFEDED",
       "#FFF0F0"
     ],
     "regularBorder": "#FFD6D6",
     "stampColor": "#F0CB72",
+    "stampRotation": -18.5,
     "stampSize": "40px"
   },
   "dimension": {
@@ -1687,6 +1703,7 @@ export const values = {
   },
   "component": {
     "addToCartBar": {
+      "aiBadgeRadius": "7px",
       "aiBadgeText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "9px",
@@ -1719,15 +1736,20 @@ export const values = {
         "lineHeight": "14px",
         "fontWeight": 500
       },
+      "contentMinHeight": "71px",
       "ctaBg": [
         "#FF0D01",
         "#FFA439"
       ],
       "divider": "#CCCCCC",
+      "expandArrowHeight": "22px",
+      "expandArrowLeft": "57px",
+      "expandArrowWidth": "17px",
       "expandBg": [
         "#FF3133",
         "#FFA439"
       ],
+      "expandHeight": "26px",
       "hintText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "11px",
@@ -1745,12 +1767,14 @@ export const values = {
         "#F1CE7C"
       ],
       "memberDivider": "#FFE796",
+      "panelMinHeight": "99px",
       "regularBg": [
         "#FFEDED",
         "#FFF0F0"
       ],
       "regularBorder": "#FFD6D6",
       "stampColor": "#F0CB72",
+      "stampRotation": -18.5,
       "stampSize": "40px"
     },
     "homeIndicator": {

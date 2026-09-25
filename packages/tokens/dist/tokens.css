@@ -1,4 +1,5 @@
 :root {
+  --add-to-cart-bar-ai-badge-radius: 7px;
   --add-to-cart-bar-ai-badge-text: 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --add-to-cart-bar-badge-text: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --blur-glass: 9.7px;
@@ -41,18 +42,25 @@
   --color-text-tertiary: #808080;
   --coupon-card-amount-width: 102px;
   --coupon-card-button-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --coupon-card-content-min-height: 71px;
   --coupon-card-cta-bg: linear-gradient(90deg, #FF0D01, #FFA439);
   --coupon-card-divider: #CCCCCC;
+  --coupon-card-expand-arrow-height: 22px;
+  --coupon-card-expand-arrow-left: 57px;
+  --coupon-card-expand-arrow-width: 17px;
   --coupon-card-expand-bg: linear-gradient(90deg, #FF3133, #FFA439);
+  --coupon-card-expand-height: 26px;
   --coupon-card-hint-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --coupon-card-member-accent: #955931;
   --coupon-card-member-bg: linear-gradient(90deg, #FFF4D9, #FFFAED);
   --coupon-card-member-border: rgba(229, 163, 0, 0.2);
   --coupon-card-member-button-bg: linear-gradient(90deg, #FFECBE, #F1CE7C);
   --coupon-card-member-divider: #FFE796;
+  --coupon-card-panel-min-height: 99px;
   --coupon-card-regular-bg: linear-gradient(90deg, #FFEDED, #FFF0F0);
   --coupon-card-regular-border: #FFD6D6;
   --coupon-card-stamp-color: #F0CB72;
+  --coupon-card-stamp-rotation: -18.5;
   --coupon-card-stamp-size: 40px;
   --gradient-brand: linear-gradient(90deg, #24D64E, #2DBA59);
   --gradient-member-gold: linear-gradient(90deg, #FFE4A1, #E9BF5D);

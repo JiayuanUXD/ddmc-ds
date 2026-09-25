@@ -23,39 +23,39 @@
 - `remainingHint`：临期提醒（如 "剩 3 天"），红色显示在有效期前
 - `expanded`：左上角"已膨胀"印章，仅会员券使用
 - `scope`：传入时该行可点击，触发 `onScopePress`；不传则不渲染这一行
+- "使用范围"行与右侧按钮都用 `Pressable`（原生 `<button>`），键盘 Tab 能聚焦、Enter/Space 能触发，
+  不是手写 `role="button"` 的 div
 
-## 决策：三处布局细节做了简化，不是漏迁移
+## 决策：两处布局细节做了简化（fix round 1 复核后维持）
 
-对照 ddds 源码，以下三处细节被有意简化，均非任何已知测试覆盖的行为：
+对照 ddds 源码，以下两处细节仍然是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
 
-1. **卡片/信息区高度**：ddds 用 `min-h-[99px]`/`min-h-[71px]` 撑出固定最小高度；这两个像素值不在通用
-   `dimension` 阶梯里，且外层卡片本身是 `items-stretch`（左右两栏本来就会自动拉伸到同高），
-   因此改为完全由内容 + 内边距自然撑开，不强制最小高度。
-2. **"使用范围"分隔线延伸到按钮下方**：ddds 用负外边距（`mr-[-69px]` + `pr-[78px]`）让分隔线
+1. **"使用范围"分隔线不延伸到按钮下方**：ddds 用负外边距（`mr-[-69px]` + `pr-[78px]`）让分隔线
    视觉上延伸到按钮列下面；`69`/`78` 都不在 `dimension` 阶梯里，且这只影响分隔线右端在按钮下方
-   露出的几像素。简化为信息列（`flex-1`）与按钮列（`shrink-0`）两个普通 flex 兄弟节点，分隔线
+   露出的几像素。本组件用信息列（`flex-1`）与按钮列（`shrink-0`）两个普通 flex 兄弟节点，分隔线
    在信息列边界处结束。
-3. **"立即膨胀"按钮的箭头贴图**：ddds 在按钮内绝对定位一张 17×22 的箭头图，并把按钮改成固定
-   高度 26px、非对称左右内边距（`pl-9 pr-12`）来给箭头留白。这几个像素值（按钮高度、箭头宽高、
-   箭头偏移）都不在任何阶梯里，只服务于这一张装饰性贴图；本组件里"立即膨胀"按钮与"去使用"
-   "立即领取"两个按钮一样用 `px-9 py-6` 内容撑开，不渲染箭头，也不复制 `assets/膨胀箭头.svg`。
-4. **"立即领取"按钮不再固定 `w-[69px]`**：同样是因为不再需要跟按钮列的负外边距布局对齐，
+2. **"立即领取"按钮不固定 `w-[69px]`**：同样是因为不需要跟第 1 条的负外边距布局对齐，
    改为跟"去使用""立即膨胀"一样按内容撑开宽度。
-5. **"已膨胀"印章的旋转**：ddds 用 `transform: rotate(-18.5deg)`；本系统的设计变量类型
-   （`packages/tokens/dist/tokens.json` 的共享接口）没有"角度"这个 `$type`，登记一个只为了一次
-   旋转用的组件值不划算，因此印章保持不旋转，颜色/边框/文字与位置均保留。
 
-如果后续设计明确要求这几处必须像素级还原，应先在 `packages/tokens/src/component/coupon-card.json`
-补充对应的组件值（宽度/高度/箭头贴图尺寸），而不是在组件里写死数值。
+如果后续设计明确要求这两处必须像素级还原，应先在 `packages/tokens/src/component/coupon-card.json`
+补充对应的组件值，而不是在组件里写死数值。
 
-## 视觉规范
+## 视觉规范（含 fix round 1 补齐的三处还原）
 
 - 会员券（金色系）与普通券（红色系）的描边、分隔线、背景渐变、按钮渐变全部来自
   `packages/tokens/src/component/coupon-card.json` 登记的组件值，具体取值与登记理由见该文件
 - 渐变统一按本系统的 90deg 约定生成（阶段 1 任务 1 既有约定），与 ddds 原始的斜向渐变角度相比，
   视觉差异可忽略
-- 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸，因此单独登记，
-  不属于上面第 1–5 条可以简化的装饰性细节
+- 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸
+- **卡片/信息区最小高度**：面额区与信息区外层都引用 `coupon-card.panel-min-height`（99px），信息区
+  里标题/剩余提示/说明这一段（不含"使用范围"）引用 `coupon-card.content-min-height`（71px），
+  两层嵌套结构与 ddds 一致，保证有无"使用范围"/"说明"的卡片在列表里高度一致
+- **"已膨胀"印章旋转**：`coupon-card.stamp-rotation` 登记为不带单位的 `number`（-18.5，DTCG 没有
+  角度 `$type`），组件里用 `rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))` 换算成角度，
+  参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
+- **"立即膨胀"按钮的箭头贴图**：`assets/expand-arrow.svg`（迁移自 ddds `assets/膨胀箭头.svg`），
+  尺寸/偏移登记为 `coupon-card.expand-arrow-{width,height,left}`，按钮固定高度
+  `coupon-card.expand-height`（26px，其余两个按钮由内边距撑开）
 
 ## 常见误用
 

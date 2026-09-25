@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { AddToCartBar } from '../../src/add-to-cart-bar/AddToCartBar.js'
 import { addToCartBarDemos } from '../../src/add-to-cart-bar/index.js'
+import { CouponCard } from '../../src/coupon-card/CouponCard.js'
 import { couponCardDemos } from '../../src/coupon-card/index.js'
 import { mindBeltDemos } from '../../src/mind-belt/index.js'
 import { priceDemos } from '../../src/price/index.js'
@@ -32,6 +33,53 @@ describe('AddToCartBar 交互', () => {
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
     expect(onCart).toHaveBeenCalledTimes(1)
   })
+
+  it('Tab 到购物车图标、按 Enter 触发 onCart（原生 button 天生可通过 Tab 聚焦、Enter 激活，不是手写 role="button" 的 span）', async () => {
+    const onCart = vi.fn()
+    await render(<AddToCartBar cartCount={0} onCart={onCart} />)
+    // 购物车是渲染顺序里第一个可聚焦元素，从空白焦点状态 Tab 一次即可到达
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    expect(onCart).toHaveBeenCalledTimes(1)
+  })
+
+  it('Tab 两次到收藏图标、按 Space 触发 onFavorite', async () => {
+    const onFavorite = vi.fn()
+    await render(<AddToCartBar cartCount={0} onFavorite={onFavorite} />)
+    // 购物车、收藏依次是第一、第二个可聚焦元素
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.keyboard(' ')
+    expect(onFavorite).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('CouponCard', () => {
+  it('无「使用范围」的卡片与带「使用范围」的卡片渲染高度一致（面额区/信息区的最小高度组件值把两者都撑到同一个楼层）', async () => {
+    const base = { amount: '8', threshold: '满 55 元使用', title: '正大品牌优惠券', expiry: '有效期至 2026-08-31 23:59' }
+
+    // 内容最少：没有 scope/note，信息区自然高度（标题 + 有效期两行）远小于 content-min-height（71px），
+    // 外层也没有 scope 行，自然高度更小，全靠 panel-min-height（99px）撑到跟下面这张一样高
+    const bareScreen = await render(
+      <div style={{ width: 357 }}>
+        <CouponCard {...base} />
+      </div>,
+    )
+    const bareHeight = bareScreen.locator.element().getBoundingClientRect().height
+
+    // 带一行「使用范围」：信息区自然高度 = content-min-height（71px，同样被内层最小高度撑住）+
+    // 使用范围行自身高度，如果这个组件值取得准，应该正好落在 panel-min-height（99px）
+    const withScopeScreen = await render(
+      <div style={{ width: 357 }}>
+        <CouponCard {...base} scope="限指定商品可用" />
+      </div>,
+    )
+    const withScopeHeight = withScopeScreen.locator.element().getBoundingClientRect().height
+
+    // 允许 1px 的次像素舍入误差（不同内容触发的字体度量/边框取整可能差 1px），
+    // 但两者应该都被撑到同一个楼层，不是相差一整行内容的高度
+    expect(Math.abs(withScopeHeight - bareHeight)).toBeLessThanOrEqual(1)
+  })
 })
 
 const demoSets: Array<[string, Demo[]]> = [
@@ -50,4 +98,11 @@ describe('组件示例截图基准（375 宽视口）', () => {
       await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
     })
   }
+
+  it('coupon-card：会员券·已膨胀示例（覆盖印章旋转角度与立即膨胀箭头贴图）', async () => {
+    await page.viewport(375, 812)
+    const demo = couponCardDemos.find((d) => d.name === 'member-expanded')!
+    const screen = await render(<>{demo.render()}</>)
+    await expect.element(screen.locator).toMatchScreenshot(`coupon-card-${demo.name}`)
+  })
 })
