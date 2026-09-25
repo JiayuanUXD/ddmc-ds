@@ -175,6 +175,64 @@
     ]
   },
   {
+    "group": "spacing",
+    "key": "1",
+    "value": 1,
+    "count": 49,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "paddingLeft": 2,
+      "itemSpacing": 3,
+      "paddingRight": 1,
+      "paddingTop": 22,
+      "paddingBottom": 21
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:142952",
+        "frameName": "Vega",
+        "nodeId": "25708:142957",
+        "nodeName": "25708:142957"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "18716:9979",
+        "frameName": "配料干净",
+        "nodeId": "18716:9982",
+        "nodeName": "18716:9982"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143034",
+        "frameName": "营养成分",
+        "nodeId": "25708:143047",
+        "nodeName": "营养规格"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143034",
+        "frameName": "营养成分",
+        "nodeId": "25708:143047",
+        "nodeName": "营养规格"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143034",
+        "frameName": "营养成分",
+        "nodeId": "25708:143047",
+        "nodeName": "营养规格"
+      }
+    ]
+  },
+  {
     "group": "color",
     "key": "#1A1A1A",
     "value": {

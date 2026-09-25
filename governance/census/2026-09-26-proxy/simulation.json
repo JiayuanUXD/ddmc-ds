@@ -25,6 +25,14 @@
       "distance": 0
     },
     {
+      "group": "spacing",
+      "key": "1",
+      "count": 49,
+      "outcome": "exact",
+      "target": "1",
+      "distance": 0
+    },
+    {
       "group": "color",
       "key": "#1A1A1A",
       "count": 44,
@@ -573,8 +581,8 @@
       "key": "0.89",
       "count": 1,
       "outcome": "auto",
-      "target": "1.5",
-      "distance": 0.61
+      "target": "1",
+      "distance": 0.11
     },
     {
       "group": "size.strokeWeight",
@@ -980,11 +988,11 @@
     },
     {
       "group": "spacing",
-      "total": 320,
-      "exact": 307,
+      "total": 369,
+      "exact": 356,
       "auto": 5,
       "pending": 8,
-      "coverage": 0.975
+      "coverage": 0.9783
     },
     {
       "group": "radius",
@@ -1019,5 +1027,5 @@
       "coverage": 0
     }
   ],
-  "overall": 0.8912
+  "overall": 0.8981
 }

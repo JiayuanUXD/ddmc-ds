@@ -1,6 +1,6 @@
 # Figma 普查报告（2026-09-25）
 
-> 生成时间 2026-09-25T20:47:17.704Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
+> 生成时间 2026-09-25T21:11:17.636Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
 
 ## 概览
 
@@ -9,9 +9,9 @@
 | 设计上下文 | 设计上下文 | 代理数据 | 2026-09-23 | 设计上下文 |
 
 - 扫描节点 507 个，屏 29 个
-- 取值共 726 次，已绑定 Figma 变量或样式的 0 次（0.0%）
+- 取值共 775 次，已绑定 Figma 变量或样式的 0 次（0.0%）
 - 有 2 个以上子节点的容器 145 个，其中使用自动布局的 124 个（85.5%）
-- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：89.1%
+- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：89.8%
 
 ## 各分组候选覆盖率
 
@@ -20,7 +20,7 @@
 | 颜色 | 193 | 167 | 8 | 18 | 90.7% |
 | 渐变 | 10 | 0 | 0 | 10 | 0.0% |
 | 文字样式 | 104 | 73 | 2 | 29 | 72.1% |
-| 间距 | 320 | 307 | 5 | 8 | 97.5% |
+| 间距 | 369 | 356 | 5 | 8 | 97.8% |
 | 圆角 | 74 | 65 | 2 | 7 | 90.5% |
 | 描边宽度 | 20 | 18 | 0 | 2 | 90.0% |
 | 阴影 | 4 | 0 | 0 | 4 | 0.0% |
@@ -65,11 +65,11 @@
 
 ## 数值阶梯
 
-### 间距（取值 320 次）
+### 间距（取值 369 次）
 
-- 候选档：1.5（3） · 2（13） · 2.5（3） · 3（91） · 4（5） · 5（3） · 6（73） · 9（69） · 10（8） · 12（25） · 18（14）
+- 候选档：1（49） · 1.5（3） · 2（13） · 2.5（3） · 3（91） · 4（5） · 5（3） · 6（73） · 9（69） · 10（8） · 12（25） · 18（14）
 - 低频：3.5（2） · 15（2） · 24（2） · 0.89（1） · 8（1） · 11（1） · 14（1） · 30（1） · 69（1） · 227（1）
-- 基数分析：以 2 为基数覆盖 45.0%；以 3 为基数覆盖 87.0%；以 4 为基数覆盖 10.0%
+- 基数分析：以 2 为基数覆盖 39.0%；以 3 为基数覆盖 75.0%；以 4 为基数覆盖 9.0%
 
 ### 圆角（取值 74 次）
 
@@ -166,17 +166,17 @@
 
 | 页面 | 屏 | 取值次数 | 未绑定 | 链接 |
 |---|---|---|---|---|
-| 设计上下文 | 关联推荐 | 162 | 162 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143259) |
-| 设计上下文 | 营养成分 | 104 | 104 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143034) |
-| 设计上下文 | 评价区域 | 85 | 85 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143098) |
-| 设计上下文 | 推荐做法/灵魂菜谱 | 82 | 82 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143149) |
-| 设计上下文 | Content | 70 | 70 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8996) |
+| 设计上下文 | 关联推荐 | 186 | 186 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143259) |
+| 设计上下文 | 营养成分 | 108 | 108 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143034) |
+| 设计上下文 | 评价区域 | 87 | 87 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143098) |
+| 设计上下文 | 推荐做法/灵魂菜谱 | 84 | 84 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143149) |
+| 设计上下文 | Content | 81 | 81 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8996) |
 | 设计上下文 | 图文详情 | 52 | 52 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143256) |
 | 设计上下文 | 常见问题 | 40 | 40 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143133) |
+| 设计上下文 | Content | 26 | 26 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-9081) |
 | 设计上下文 | 关联一级分类 | 24 | 24 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143250) |
 | 设计上下文 | 商品图-三 | 24 | 24 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8953) |
-| 设计上下文 | Content | 22 | 22 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-9081) |
-| 设计上下文 | Vega | 17 | 17 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-142952) |
+| 设计上下文 | Vega | 18 | 18 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-142952) |
 | 设计上下文 | 商卡组 | 8 | 8 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143279) |
 | 设计上下文 | Button/_Button Medium | 7 | 7 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8909) |
 | 设计上下文 | 第一行 | 6 | 6 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8629) |
@@ -184,8 +184,8 @@
 | 设计上下文 | 价格 | 4 | 4 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8681) |
 | 设计上下文 | 会员角标 | 4 | 4 | [打开](https://www.figma.com/design/proxy:dc/?node-id=18716-9531) |
 | 设计上下文 | 单位 | 3 | 3 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8685) |
+| 设计上下文 | 配料干净 | 3 | 3 | [打开](https://www.figma.com/design/proxy:dc/?node-id=18716-9979) |
 | 设计上下文 | 23635:8138 | 2 | 2 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8138) |
 | 设计上下文 | 商品图标签-单 | 2 | 2 | [打开](https://www.figma.com/design/proxy:dc/?node-id=23635-8995) |
 | 设计上下文 | 猜你喜欢标题 | 2 | 2 | [打开](https://www.figma.com/design/proxy:dc/?node-id=25708-143278) |
-| 设计上下文 | 配料干净 | 2 | 2 | [打开](https://www.figma.com/design/proxy:dc/?node-id=18716-9979) |
 

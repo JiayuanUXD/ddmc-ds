@@ -1047,6 +1047,10 @@
       "group": "spacing",
       "steps": [
         {
+          "value": 1,
+          "count": 49
+        },
+        {
           "value": 1.5,
           "count": 3
         },
@@ -1136,18 +1140,18 @@
       "baseUnits": [
         {
           "base": 2,
-          "share": 0.45
+          "share": 0.39
         },
         {
           "base": 3,
-          "share": 0.87
+          "share": 0.75
         },
         {
           "base": 4,
-          "share": 0.1
+          "share": 0.09
         }
       ],
-      "total": 320
+      "total": 369
     },
     {
       "group": "radius",

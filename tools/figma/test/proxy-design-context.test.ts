@@ -124,6 +124,53 @@ describe('parseDesignContext', () => {
     expect(node.cornerRadius).toBe(1.69)
   })
 
+  // 摘自 042-18716-9979-agent-aade49.txt:67（营养规格）与 058-18716-9531-agent-afba1f.txt:41（评价区域标题）：
+  // Tailwind 的裸关键字 `-px` 固定表示 1px，不是 `[Npx]` 也不是 `-0`，此前两种写法都没有覆盖到它
+  it('裸关键字 p-px / gap-px 应记为 1px，不能被静默丢弃', () => {
+    const p = parseDesignContext(
+      `<div className="bg-[#f8f8f9] content-stretch flex items-center justify-end p-px relative rounded-[13px] shrink-0" data-node-id="25708:143047" data-name="营养规格"></div>`,
+      '042.txt',
+    )[0]
+    expect(p.paddingLeft).toBe(1)
+    expect(p.paddingRight).toBe(1)
+    expect(p.paddingTop).toBe(1)
+    expect(p.paddingBottom).toBe(1)
+
+    const gap = parseDesignContext(
+      `<div className="content-stretch flex gap-px items-center relative shrink-0 w-[339px]" data-node-id="25708:143099" data-name="标题"></div>`,
+      '058.txt',
+    )[0]
+    expect(gap.itemSpacing).toBe(1)
+    expect(gap.counterAxisSpacing).toBe(1)
+  })
+
+  // 摘自 058-18716-9531-agent-afba1f.txt:114：同一个节点上 pb-[2px] 与 pt-px 并存，pt-px 不应该被漏掉
+  it('单侧内边距 pt-px 与 pb-[Npx] 同时出现时都要生效', () => {
+    const text = `<div className="bg-[#fef2e5] content-stretch flex gap-[2px] items-center pb-[2px] pt-px px-[3px] relative rounded-[3px] shrink-0" data-node-id="25708:143120" data-name="标签"></div>`
+    const [node] = parseDesignContext(text, '058.txt')
+    expect(node.paddingBottom).toBe(2)
+    expect(node.paddingTop).toBe(1)
+    expect(node.paddingLeft).toBe(3)
+    expect(node.paddingRight).toBe(3)
+  })
+
+  // 摘自 061-25708-143149-agent-afba1f.txt:42（榜单横幅）：py-px 同时设置上下内边距
+  it('py-px 同时设置 paddingTop 与 paddingBottom 为 1', () => {
+    const text = `<div className="bg-[#ffdbb4] content-stretch flex h-[14px] items-center px-[2px] py-px relative rounded-[3px] shrink-0" data-node-id="25708:143163" data-name="榜单横幅"></div>`
+    const [node] = parseDesignContext(text, '061.txt')
+    expect(node.paddingTop).toBe(1)
+    expect(node.paddingBottom).toBe(1)
+    expect(node.paddingLeft).toBe(2)
+    expect(node.paddingRight).toBe(2)
+  })
+
+  // 摘自 048-23635-8904-agent-aade49.txt:409：裸关键字 -0 此前是「匹配了但解析不出值」的死代码，顺带修正
+  it('裸关键字 gap-y-0 能正确解析为 0（虽然 0 不会产生取值，但字段本身应该被设对）', () => {
+    const text = `<div className="content-start flex flex-wrap gap-y-0 items-start pb-[6px] pt-[12px] relative shrink-0 w-[357px]" data-node-id="25708:143267" data-name="商卡组"></div>`
+    const [node] = parseDesignContext(text, '048.txt')
+    expect(node.counterAxisSpacing).toBe(0)
+  })
+
   // 摘自 061-25708-143149-agent-afba1f.txt（灵魂菜谱封面文字投影）
   it('还原 text-shadow 效果；leading-[normal] 时行高记为 auto', () => {
     const text = `<p className="[word-break:break-word] col-1 font-['zihunbudingti:Regular'] leading-[normal] ml-[73px] mt-[98px] not-italic relative row-1 text-[24px] text-shadow-[0px_2px_0px_#c14500] text-white whitespace-nowrap" data-node-id="25708:143169">

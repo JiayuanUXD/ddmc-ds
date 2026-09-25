@@ -18,10 +18,16 @@ function resolveVarRef(raw: string): { value: string; bound: boolean } {
   return { value: (m[1] ?? '').trim(), bound: true }
 }
 
-/** 严格的「数字 + px」：不识别百分比、hypot()、min-content 等非字面量单位——这些不是可入普查的具体取值 */
+/**
+ * 严格的「数字 + px」：不识别百分比、hypot()、min-content 等非字面量单位——这些不是可入普查的具体取值。
+ * 另外兼容 Tailwind 间距刻度里两个没有方括号的裸关键字：`px`（固定 1px）与 `0`。
+ */
 function parsePx(raw: string): number | null {
   const { value } = resolveVarRef(raw)
-  const m = /^(-?\d+(?:\.\d+)?)px$/.exec(value.trim())
+  const trimmed = value.trim()
+  if (trimmed === 'px') return 1
+  if (trimmed === '0') return 0
+  const m = /^(-?\d+(?:\.\d+)?)px$/.exec(trimmed)
   return m ? round2(Number(m[1])) : null
 }
 
@@ -268,8 +274,8 @@ function applyOwnClasses(node: FigmaNode, className: string, layout: LayoutFlags
         for (const idx of CORNER_SIDES[m[1]]) radii[idx] = px
       }
 
-      // 内边距
-    } else if ((m = /^p-\[(.+)\]$/.exec(token)) || (m = /^p-(0)$/.exec(token))) {
+      // 内边距（Tailwind 间距刻度除了 [Npx]，还有两个裸关键字：0 与 px＝固定 1px）
+    } else if ((m = /^p-\[(.+)\]$/.exec(token)) || (m = /^p-(0|px)$/.exec(token))) {
       const px = parsePx(m[1])
       if (px !== null) {
         node.paddingLeft = px
@@ -277,7 +283,7 @@ function applyOwnClasses(node: FigmaNode, className: string, layout: LayoutFlags
         node.paddingTop = px
         node.paddingBottom = px
       }
-    } else if ((m = /^p([xytrbl])-\[(.+)\]$/.exec(token)) || (m = /^p([xytrbl])-(0)$/.exec(token))) {
+    } else if ((m = /^p([xytrbl])-\[(.+)\]$/.exec(token)) || (m = /^p([xytrbl])-(0|px)$/.exec(token))) {
       const px = parsePx(m[2])
       if (px !== null) {
         if (m[1] === 'x' || m[1] === 'l') node.paddingLeft = px
@@ -286,14 +292,14 @@ function applyOwnClasses(node: FigmaNode, className: string, layout: LayoutFlags
         if (m[1] === 'y' || m[1] === 'b') node.paddingBottom = px
       }
 
-      // 间距（gap）：按主轴/交叉轴分配到 itemSpacing / counterAxisSpacing
-    } else if ((m = /^gap-\[(.+)\]$/.exec(token)) || (m = /^gap-(0)$/.exec(token))) {
+      // 间距（gap）：按主轴/交叉轴分配到 itemSpacing / counterAxisSpacing；同样要兼容 0 与 px 两个裸关键字
+    } else if ((m = /^gap-\[(.+)\]$/.exec(token)) || (m = /^gap-(0|px)$/.exec(token))) {
       const px = parsePx(m[1])
       if (px !== null) {
         node.itemSpacing = px
         node.counterAxisSpacing = px
       }
-    } else if ((m = /^gap-([xy])-\[(.+)\]$/.exec(token)) || (m = /^gap-([xy])-(0)$/.exec(token))) {
+    } else if ((m = /^gap-([xy])-\[(.+)\]$/.exec(token)) || (m = /^gap-([xy])-(0|px)$/.exec(token))) {
       const px = parsePx(m[2])
       if (px !== null) {
         const isPrimary = layout.vertical ? m[1] === 'y' : m[1] === 'x'
@@ -444,6 +450,12 @@ function extractAttr(attrs: string, name: string): string | undefined {
   return m?.[1]
 }
 
+/**
+ * 只认字面量 className：`className="..."` 或变体切换组件常见的 `className={className || "..."}`。
+ * 模板字符串写法（如 `` className={`relative ${cond ? "a" : "b"}`} ``）不解析——这类写法目前只出现在
+ * 没有字面量 data-node-id 的变体包装层上（真实语料已核对过），不影响现有数据；如果未来出现在真实
+ * 节点上，会退化为「拿不到 class」，即该元素除了嵌套关系外不产生任何取值，不会误解析出错误的值。
+ */
 function extractClassName(attrs: string): string {
   let m = /className=\{\s*className\s*\|\|\s*"((?:[^"\\]|\\.)*)"\s*\}/.exec(attrs)
   if (m) return m[1]
