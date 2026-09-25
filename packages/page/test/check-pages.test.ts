@@ -66,3 +66,45 @@ describe('check-pages：坏页面夹具（--root 指向临时目录，不触碰�
     expect(result.stdout).toContain('bad-page')
   }, 30000)
 })
+
+function makeBadAssetPathRoot(): string {
+  const root = mkdtempSync(join(tmpdir(), 'ddmc-bad-asset-'))
+  mkdirSync(join(root, 'pages', 'bad-asset'), { recursive: true })
+  mkdirSync(join(root, 'assets'), { recursive: true })
+  writeFileSync(
+    join(root, 'pages', 'bad-asset', 'page.json'),
+    JSON.stringify({
+      id: 'bad-asset',
+      title: '坏资源引用夹具',
+      dsVersion: '1.0.0',
+      template: { type: 'secondary' },
+      slots: {
+        content: [{ id: 'a', type: 'ProductGallery', props: { images: [{ $asset: '../../../../../etc/passwd' }] } }],
+      },
+    }),
+    'utf8',
+  )
+  return root
+}
+
+describe('check-pages：$asset 路径穿越夹具（任务 9 fix round 1 #1）', () => {
+  it('报出 E_ASSET_PATH，退出码 1', () => {
+    const result = run(['--root', makeBadAssetPathRoot()])
+    expect(result.status).toBe(1)
+    expect(result.stdout).toContain('E_ASSET_PATH')
+    expect(result.stdout).toContain('bad-asset')
+  }, 30000)
+})
+
+describe('check-pages：格式错误的 page.json（任务 9 fix round 1 #3）', () => {
+  it('中文错误行点名文件，退出码 1，不输出原始 JS 异常堆栈', () => {
+    const root = mkdtempSync(join(tmpdir(), 'ddmc-malformed-'))
+    mkdirSync(join(root, 'pages', 'broken'), { recursive: true })
+    writeFileSync(join(root, 'pages', 'broken', 'page.json'), '{ 这不是合法 JSON', 'utf8')
+    const result = run(['--root', root])
+    expect(result.status).toBe(1)
+    expect(result.stdout).toContain('broken')
+    expect(result.stdout).not.toContain('at Object')
+    expect(result.stdout).not.toContain('SyntaxError')
+  }, 30000)
+})

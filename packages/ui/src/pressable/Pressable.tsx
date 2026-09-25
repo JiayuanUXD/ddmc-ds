@@ -45,3 +45,37 @@ export function Pressable({ onPress, disabled = false, 'aria-label': ariaLabel, 
     </button>
   )
 }
+
+export interface OptionalPressableProps {
+  /** 未提供时渲染视觉相同的不可交互元素（普通 `<span>`，不聚焦、没有点击语义），而不是一个按下去/
+   * Tab 过去什么都不会发生的按钮（P1-R11：不允许出现"看起来能点、其实是空操作"的可聚焦控件，
+   * 见 rules.md）。 */
+  onPress?: () => void
+  /** 内容只有图标（没有可读文字）时必须传；只在 `onPress` 存在、渲染成 `Pressable` 时生效——
+   * 不可交互的 `<span>` 没有控件语义，不需要无障碍名称。 */
+  'aria-label'?: string
+  className?: string
+  style?: CSSProperties
+  children?: ReactNode
+}
+
+/**
+ * `Pressable` 的可选版本：`onPress` 存在时就是一个真正的 `Pressable`（可聚焦、Enter/Space 可激活）；
+ * `onPress` 缺席时渲染一个 `className`/`style`/子节点完全相同的 `<span>`——同样的视觉，但不是一个
+ * 假装能交互、其实什么都不会发生的控件。用于"这个点击目标本来就是可选的"的场景（P1-R11 规则 a，
+ * 见 rules.md），比如标题栏的返回按钮在没有可返回的目标时、加购栏的收藏图标在调用方没有接收藏逻辑时。
+ */
+export function OptionalPressable({ onPress, 'aria-label': ariaLabel, className, style, children }: OptionalPressableProps) {
+  if (!onPress) {
+    return (
+      <span className={className} style={style}>
+        {children}
+      </span>
+    )
+  }
+  return (
+    <Pressable onPress={onPress} aria-label={ariaLabel} className={className} style={style}>
+      {children}
+    </Pressable>
+  )
+}

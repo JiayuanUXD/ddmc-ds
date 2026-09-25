@@ -16,7 +16,7 @@ export interface ResolveContext {
   event?: Record<string, unknown>
 }
 
-export type RefResolutionErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_VAR_UNKNOWN'
+export type RefResolutionErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_ASSET_PATH' | 'E_VAR_UNKNOWN'
 
 /** resolveRefs 解析失败时抛出：携带校验器复用的错误编号（需求 5、裁决 3） */
 export class RefResolutionError extends Error {
@@ -32,6 +32,20 @@ export class RefResolutionError extends Error {
 
 export function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * `$asset` 的取值必须是 content/assets/ 内的相对路径（任务 9 fix round 1 #1：`loadContent.assetUrl` 曾经
+ * 只检查目标文件是否存在，`{ "$asset": "../../../../etc/passwd" }` 这类值会穿出 content/assets
+ * 读到任意文件）。不安全：绝对路径（POSIX 的 `/` 开头、`\` 开头、Windows 盘符 `C:`），以及任意位置
+ * 出现的 `..` 段。`loadContent`（运行期存在性检查）、本文件的 `resolveRefs`（运行期解析）、
+ * `validate.ts`（静态校验，`E_ASSET_PATH`）三处共用这一个判断，规则只写一份。
+ */
+export function isSafeAssetPath(path: string): boolean {
+  if (!path) return false
+  if (path.startsWith('/') || path.startsWith('\\')) return false
+  if (/^[A-Za-z]:/.test(path)) return false
+  return path.split(/[\\/]+/).every((segment) => segment !== '..')
 }
 
 const REF_KEYS = ['$mock', '$asset', '$var', '$event'] as const
@@ -100,6 +114,13 @@ export function resolveRefs(value: unknown, ctx: ResolveContext): unknown {
       case '$mock':
         return { hit: true, value: lookupMock(ctx.content.mocks, ref.key) }
       case '$asset': {
+        if (!isSafeAssetPath(ref.key)) {
+          throw new RefResolutionError(
+            'E_ASSET_PATH',
+            ref.key,
+            `资源路径不合法：${ref.key}（必须是 content/assets 内的相对路径，不能以 / 开头，也不能包含 .. 段）`,
+          )
+        }
         const url = ctx.content.assetUrl(ref.key)
         if (url === undefined) throw new RefResolutionError('E_ASSET_MISSING', ref.key, `找不到资源：${ref.key}`)
         return { hit: true, value: url }

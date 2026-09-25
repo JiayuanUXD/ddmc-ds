@@ -243,6 +243,29 @@ describe('E_ASSET_MISSING：资源不存在', () => {
   })
 })
 
+describe('E_ASSET_PATH：$asset 路径穿越（任务 9 fix round 1 #1）', () => {
+  it('绝对路径：报 E_ASSET_PATH，不报 E_ASSET_MISSING（二选一，不重复报）', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0, image: { $asset: '/etc/passwd' } } }] } }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_ASSET_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/image')
+    expect(codesOf(issues)).not.toContain('E_ASSET_MISSING')
+  })
+
+  it('包含 .. 段：报 E_ASSET_PATH', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0, image: { $asset: '../../../../etc/passwd' } } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).toContain('E_ASSET_PATH')
+  })
+})
+
 describe('E_VAR_UNKNOWN：引用了未声明的页面变量', () => {
   it('props 里的 $var', () => {
     const issues = validatePage(

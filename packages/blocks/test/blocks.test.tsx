@@ -58,6 +58,16 @@ describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', ()
     expect(html).toContain('data-ddmc-template="secondary"')
   })
 
+  it('P1-R11：标题栏返回按钮不可交互——骨架自己没有页面动作可挂，不冒充一个真的接了线的按钮', () => {
+    const list = demos.SecondaryTemplate
+    const html = renderToStaticMarkup(list![0]!.render())
+    // NavBar 是这个骨架里唯一渲染 <button> 的地方（图片区/信息卡等楼层不含原生 button），
+    // 骨架不给 onBack 接任何写死的副作用（如 window.history.back()）之后，NavBar 的返回图标
+    // 变成不可交互的 span——这里只断言"骨架没有自己造一个假按钮"，NavBar 自身的行为已经在
+    // packages/ui/test/components.test.tsx 覆盖过。
+    expect(html).not.toContain('aria-label="返回"')
+  })
+
   // SheetTemplate 不在这里用 renderToStaticMarkup 渲染：它内部是 ui 的 Sheet（antd-mobile Popup），
   // Sheet 没有 DeviceProvider 时会退回 useDeviceContainer() 里的 `document.body`——这是纯浏览器 API，
   // 在本文件所在的 node 环境 project 里 `document` 未定义，SSR 会直接抛错。data-ddmc-template="sheet"

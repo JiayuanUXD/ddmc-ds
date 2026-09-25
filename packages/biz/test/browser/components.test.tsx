@@ -45,7 +45,9 @@ describe('AddToCartBar 交互', () => {
 
   it('Tab 两次到收藏图标、按 Space 触发 onFavorite', async () => {
     const onFavorite = vi.fn()
-    await render(<AddToCartBar cartCount={0} onFavorite={onFavorite} />)
+    // onCart 也要传：P1-R11 之后，没有回调的图标不再进 Tab 顺序（fix round 1 #2），
+    // 这里特意保留购物车可交互，才能验证"收藏是第二个可聚焦元素"这个 Tab 顺序
+    await render(<AddToCartBar cartCount={0} onCart={() => {}} onFavorite={onFavorite} />)
     // 购物车、收藏依次是第一、第二个可聚焦元素
     await userEvent.tab()
     await userEvent.tab()
@@ -79,6 +81,24 @@ describe('CouponCard', () => {
     // 允许 1px 的次像素舍入误差（不同内容触发的字体度量/边框取整可能差 1px），
     // 但两者应该都被撑到同一个楼层，不是相差一整行内容的高度
     expect(Math.abs(withScopeHeight - bareHeight)).toBeLessThanOrEqual(1)
+  })
+
+  describe('P1-R11：「使用范围」行的可选交互', () => {
+    const base = { amount: '8', threshold: '满 55 元使用', title: '正大品牌优惠券', expiry: '有效期至 2026-08-31 23:59', scope: '限指定商品可用' }
+
+    it('没有 onScopePress 时不渲染按钮（鼠标点不出东西，也 Tab 不到）', async () => {
+      const screen = await render(<CouponCard {...base} />)
+      await expect.element(screen.getByRole('button')).not.toBeInTheDocument()
+    })
+
+    it('提供 onScopePress 时，Tab 聚焦、Enter 激活（原生 button 天生可达，不是手写 role="button" 的 span）', async () => {
+      const onScopePress = vi.fn()
+      await render(<CouponCard {...base} onScopePress={onScopePress} />)
+      // 「使用范围」是唯一的可聚焦控件（button="use" 但没传 onButtonPress，去使用按钮此时不可交互）
+      await userEvent.tab()
+      await userEvent.keyboard('{Enter}')
+      expect(onScopePress).toHaveBeenCalledTimes(1)
+    })
   })
 })
 

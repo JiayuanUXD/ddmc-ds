@@ -51,6 +51,18 @@ describe('MindBelt', () => {
     expect(html).toContain('品质之爱')
     expectMarkers(html, mindBeltContract)
   })
+
+  it('P1-R11：没有 onPress 时右侧标签区不是可聚焦按钮（也不是手写的 role="button"）', () => {
+    const html = renderToStaticMarkup(<MindBelt label="有机汇" />)
+    expect(html).not.toContain('<button')
+    expect(html).not.toContain('role="button"')
+    expect(html).toContain('有机汇') // 视觉不变，文字与图标仍然渲染
+  })
+
+  it('P1-R11：提供 onPress 时渲染真正的按钮（原生可聚焦、Enter/Space 可激活）', () => {
+    const html = renderToStaticMarkup(<MindBelt label="有机汇" onPress={() => {}} />)
+    expect(html).toContain('<button')
+  })
 })
 
 describe('CouponCard', () => {
@@ -74,6 +86,28 @@ describe('CouponCard', () => {
     expect(html).toContain('限指定商品可用')
     expect(html).toContain('立即领取')
     expect(renderToStaticMarkup(<CouponCard {...base} button="none" />)).not.toContain('去使用')
+  })
+
+  it('P1-R11：有 scope 但没有 onScopePress 时，该行不是可聚焦按钮（文字仍然显示）', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} scope="限指定商品可用" />)
+    expect(html).not.toContain('<button')
+    expect(html).toContain('限指定商品可用')
+  })
+
+  it('P1-R11：有 scope 且提供 onScopePress 时，该行是可聚焦按钮', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} scope="限指定商品可用" onScopePress={() => {}} />)
+    expect(html).toContain('<button')
+  })
+
+  it('P1-R11：有按钮变体但没有 onButtonPress 时，按钮区不是可聚焦按钮（文案仍然显示）', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} button="claim" />)
+    expect(html).not.toContain('<button')
+    expect(html).toContain('立即领取')
+  })
+
+  it('P1-R11：提供 onButtonPress 时按钮区是可聚焦按钮', () => {
+    const html = renderToStaticMarkup(<CouponCard {...base} button="claim" onButtonPress={() => {}} />)
+    expect(html).toContain('<button')
   })
 
   it('颜色全部来自设计变量：渲染结果不出现十六进制颜色字面量', () => {
@@ -114,7 +148,7 @@ describe('CouponCard', () => {
 
 describe('AddToCartBar', () => {
   it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
     expect(html).toContain('加入购物车')
     for (const label of ['购物车', '收藏', 'AI助手']) expect(html).toContain(`aria-label="${label}"`)
     expectMarkers(html, addToCartBarContract)
@@ -142,9 +176,24 @@ describe('AddToCartBar', () => {
     expect(html).toContain('var(--radius-2)')
   })
 
-  it('购物车/收藏/AI 助手三个图标入口是原生 button（Pressable），不是手写 role="button" 的 span', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+  it('购物车/收藏/AI 助手三个图标入口提供回调时是原生 button（Pressable），不是手写 role="button" 的 span', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
     expect(html).not.toContain('role="button"')
     expect(html.match(/<button/g)?.length).toBeGreaterThanOrEqual(4) // 3 个图标 + 加入购物车主按钮
+  })
+
+  it('P1-R11：三个图标入口回调缺席时不是可聚焦按钮，只有「加入购物车」主按钮是（Button 总是渲染真正的按钮）', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    expect(html.match(/<button/g)?.length).toBe(1)
+    // 视觉不变：图标本身仍然渲染，只是外壳从 button 换成了不可交互的 span
+    expect(html).toContain('icon-primary')
+  })
+
+  it('P1-R11：单独提供某一个回调时，只有它对应的图标变成按钮', () => {
+    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} onCart={() => {}} />)
+    expect(html.match(/<button/g)?.length).toBe(2) // 购物车图标 + 加入购物车主按钮
+    expect(html).toContain('aria-label="购物车"')
+    expect(html).not.toContain('aria-label="收藏"')
+    expect(html).not.toContain('aria-label="AI助手"')
   })
 })

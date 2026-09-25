@@ -47,3 +47,27 @@ describe('loadContent', () => {
     expect(Object.keys(content.mocks).sort()).toEqual(['product', 'promo'])
   })
 })
+
+describe('loadContent：assetUrl 拒绝路径穿越（任务 9 fix round 1 #1）', () => {
+  it.each([['../package.json'], ['/etc/passwd'], ['product/../../x']])('%s 返回 undefined，不是一个真实路径', (unsafePath) => {
+    const content = loadContent(makeContentRoot())
+    expect(content.assetUrl(unsafePath)).toBeUndefined()
+  })
+
+  it('真实存在于 content/assets 之外、且穿越后确实存在的文件也拿不到（不是因为文件不存在才被拒绝）', () => {
+    const root = makeContentRoot()
+    // 仓库根目录下真实存在 package.json；'../package.json' 从 <root>/assets 出发能穿越到它，
+    // 证明拒绝是路径安全检查生效，不是因为目标文件恰好不存在
+    const content = loadContent(root)
+    expect(content.assetUrl('../../package.json')).toBeUndefined()
+  })
+
+  it('resolve 之后仍必须落在 assets 目录内部（trailing separator 防止 assets-evil 这类同前缀兄弟目录误判）', () => {
+    const root = makeContentRoot()
+    mkdirSync(join(root, 'assets-evil'), { recursive: true })
+    writeFileSync(join(root, 'assets-evil', 'x.jpg'), 'evil')
+    const content = loadContent(root)
+    // 不含 .. 段、不是绝对路径，但字符串前缀会撞上 "assets"："assets-evil" 不能被当作 assets 目录本身
+    expect(content.assetUrl('../assets-evil/x.jpg')).toBeUndefined()
+  })
+})

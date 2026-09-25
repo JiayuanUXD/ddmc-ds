@@ -38,7 +38,10 @@ export const couponListDef = {
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144209' },
   props: couponListProps,
   slots: ['content'],
-  events: [{ name: 'claim', label: '领取/使用优惠券' }],
+  events: [
+    { name: 'claim', label: '领取/使用优惠券' },
+    { name: 'scopePress', label: '查看使用范围' },
+  ],
   variants: [
     {
       name: 'member',

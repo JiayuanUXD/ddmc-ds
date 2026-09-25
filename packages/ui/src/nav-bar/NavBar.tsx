@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
-import { Pressable } from '../pressable/Pressable.js'
+import { OptionalPressable } from '../pressable/Pressable.js'
 import { navBarContract } from './nav-bar.contract.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
@@ -76,9 +76,9 @@ export function NavBar({
     >
       <div className="flex shrink-0 items-center px-9 py-9" style={sideStyle}>
         {leftAction !== 'none' && (
-          <Pressable aria-label={leftAction === 'close' ? '关闭' : '返回'} onPress={onBack} className="flex">
+          <OptionalPressable aria-label={leftAction === 'close' ? '关闭' : '返回'} onPress={onBack} className="flex">
             <Icon name={leftAction === 'close' ? 'Close' : 'Left 2'} size={24} className={iconClassName} />
-          </Pressable>
+          </OptionalPressable>
         )}
       </div>
 
@@ -88,21 +88,21 @@ export function NavBar({
 
       <div className="flex shrink-0 items-center justify-end gap-18 px-9 py-9" style={sideStyle}>
         {rightText != null ? (
-          <Pressable onPress={onRightTextPress} className={`type-header-16 whitespace-nowrap ${textClassName}`}>
+          <OptionalPressable onPress={onRightTextPress} className={`type-header-16 whitespace-nowrap ${textClassName}`}>
             {rightText}
-          </Pressable>
+          </OptionalPressable>
         ) : (
           <>
             {showShare && (
-              <Pressable aria-label="分享" onPress={onSharePress} className="flex">
+              <OptionalPressable aria-label="分享" onPress={onSharePress} className="flex">
                 <Icon name="Share" size={24} className={iconClassName} />
-              </Pressable>
+              </OptionalPressable>
             )}
             {showCart && (
-              <Pressable aria-label="购物车" onPress={onCartPress} className="relative flex">
+              <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex">
                 <Icon name="Cart" size={24} className={iconClassName} />
                 {cartBadge != null && cartBadge > 0 && <CartBadge count={cartBadge} />}
-              </Pressable>
+              </OptionalPressable>
             )}
           </>
         )}

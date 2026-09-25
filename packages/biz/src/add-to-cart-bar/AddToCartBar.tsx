@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon, Pressable } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar.contract.js'
 import aiIcon from './assets/ai.svg'
@@ -56,9 +56,10 @@ const markers = componentMarkers(addToCartBarContract)
 
 /**
  * 商详底部固定操作栏：左侧购物车/收藏/AI 助手三个图标入口，右侧加入购物车主按钮（见 rules.md）。
- * 三个图标入口用 `Pressable`（原生 `<button>`），键盘 Tab 能聚焦、Enter/Space 能触发，不是手写
- * `role="button"` 的 span。AI 入口用 ddds 迁移来的品牌资源图（`assets/ai.svg`），不是 `Icon`
- * 集合里的通用图标。
+ * 三个图标入口用 `OptionalPressable`：回调提供时是原生 `<button>`（键盘 Tab 能聚焦、Enter/Space
+ * 能触发），回调缺席时是视觉相同但不可交互的 `<span>`（P1-R11，不允许出现看起来能点、其实是空操作
+ * 的可聚焦控件；见 packages/ui/src/pressable/rules.md）。AI 入口用 ddds 迁移来的品牌资源图
+ * （`assets/ai.svg`），不是 `Icon` 集合里的通用图标。
  */
 export function AddToCartBar({
   cartCount,
@@ -73,19 +74,19 @@ export function AddToCartBar({
   return (
     <div {...markers} className={['flex w-full items-center gap-24 bg-card py-6 pl-16 pr-9', className].filter(Boolean).join(' ')} style={barStyle}>
       <div className="flex shrink-0 items-center gap-18">
-        <Pressable aria-label="购物车" onPress={onCart} className="relative flex">
+        <OptionalPressable aria-label="购物车" onPress={onCart} className="relative flex">
           <Icon name="Cart" size={24} className="icon-primary" />
           {cartCount > 0 && <CartBadge count={cartCount} />}
-        </Pressable>
-        <Pressable aria-label="收藏" onPress={onFavorite} className="flex">
+        </OptionalPressable>
+        <OptionalPressable aria-label="收藏" onPress={onFavorite} className="flex">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />
-        </Pressable>
-        <Pressable aria-label="AI助手" onPress={onAssistant} className="relative flex">
+        </OptionalPressable>
+        <OptionalPressable aria-label="AI助手" onPress={onAssistant} className="relative flex">
           <img src={aiIcon} alt="" className="size-24" />
           <span className="absolute left-9 -top-8 whitespace-nowrap bg-status-error px-3 py-2 text-inverse" style={aiBadgeStyle}>
             AI助手
           </span>
-        </Pressable>
+        </OptionalPressable>
       </div>
       <div className="min-w-0 flex-1">
         <Button size="xlarge" fullWidth disabled={outOfStock} onPress={onAdd}>

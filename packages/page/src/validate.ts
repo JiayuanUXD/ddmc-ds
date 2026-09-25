@@ -3,7 +3,7 @@
 // 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
 import type { z } from './zod-zh.js'
 import { pageConfigSchema, type Action, type BlockEntry, type PageConfig, type SurfaceRef } from './schema.js'
-import { isPlainObject, lookupMock, refOf, resolveRefs } from './refs.js'
+import { isPlainObject, isSafeAssetPath, lookupMock, refOf, resolveRefs } from './refs.js'
 import type { ContentSource } from './refs.js'
 import type { ContractRegistry } from './registry.js'
 
@@ -78,6 +78,10 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         }
       }
       if (ref.kind === '$asset') {
+        if (!isSafeAssetPath(ref.key)) {
+          err('E_ASSET_PATH', path, `资源路径不合法：${ref.key}`, '路径必须是 content/assets 内的相对路径，不能以 / 开头，也不能包含 .. 段')
+          return false
+        }
         if (content.assetUrl(ref.key) === undefined) {
           err('E_ASSET_MISSING', path, `找不到资源：${ref.key}`, '请检查 content/assets 下是否存在该文件')
           return false

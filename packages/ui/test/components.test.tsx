@@ -9,7 +9,7 @@ import { HomeIndicator } from '../src/home-indicator/HomeIndicator.js'
 import { homeIndicatorContract } from '../src/home-indicator/home-indicator.contract.js'
 import { NavBar } from '../src/nav-bar/NavBar.js'
 import { navBarContract } from '../src/nav-bar/nav-bar.contract.js'
-import { Pressable } from '../src/pressable/Pressable.js'
+import { OptionalPressable, Pressable } from '../src/pressable/Pressable.js'
 import { pressableContract } from '../src/pressable/pressable.contract.js'
 import { StatusBar } from '../src/status-bar/StatusBar.js'
 import { statusBarContract } from '../src/status-bar/status-bar.contract.js'
@@ -75,6 +75,32 @@ describe('Pressable', () => {
   })
 })
 
+describe('OptionalPressable（P1-R11：不允许出现看起来能点、其实是空操作的可聚焦控件）', () => {
+  it('onPress 存在时渲染真正的 Pressable（原生 button）', () => {
+    const html = renderToStaticMarkup(
+      <OptionalPressable aria-label="购物车" onPress={() => {}} className="flex">
+        <span>icon</span>
+      </OptionalPressable>,
+    )
+    expect(html).toContain('<button')
+    expect(html).toContain('aria-label="购物车"')
+    expect(html).toContain('class="flex"')
+  })
+
+  it('onPress 缺席时渲染不可交互的 span：没有 button、没有 role="button"、没有 aria-label', () => {
+    const html = renderToStaticMarkup(
+      <OptionalPressable aria-label="购物车" className="flex">
+        <span>icon</span>
+      </OptionalPressable>,
+    )
+    expect(html).not.toContain('<button')
+    expect(html).not.toContain('role="button"')
+    expect(html).not.toContain('aria-label')
+    expect(html).toContain('class="flex"')
+    expect(html).toContain('icon')
+  })
+})
+
 describe('Tag', () => {
   it('渲染默认变体：文案、观测标记', () => {
     const html = renderToStaticMarkup(<Tag>自营</Tag>)
@@ -134,6 +160,11 @@ describe('Cell', () => {
     expectMarkers(html, cellContract)
     expect(html).not.toContain('data-ddmc-component="Pressable"')
   })
+
+  it('P1-R11 sweep 确认：没有 onPress 时整行不是 Pressable（Cell 已经这样做了，非回归用例）', () => {
+    const html = renderToStaticMarkup(<Cell title="家" />)
+    expect(html).not.toContain('<button')
+  })
 })
 
 describe('NavBar', () => {
@@ -151,6 +182,31 @@ describe('NavBar', () => {
   it('showCart 且 cartBadge > 0 时显示角标数字', () => {
     const html = renderToStaticMarkup(<NavBar title="商详" showCart cartBadge={5} />)
     expect(html).toContain('5')
+  })
+
+  it('P1-R11：没有 onBack 时不渲染可聚焦的返回按钮，图标仍然显示（视觉不变，只是不可交互）', () => {
+    const html = renderToStaticMarkup(<NavBar title="商详" />)
+    expect(html).not.toContain('<button')
+    // 图标本身（Icon 组件的观测标记）仍然渲染，视觉不变——只是外壳从 button 换成了 span
+    expect(html).toContain('data-ddmc-component="Icon"')
+  })
+
+  it('P1-R11：提供 onBack 时渲染真正的按钮', () => {
+    const html = renderToStaticMarkup(<NavBar title="商详" onBack={() => {}} />)
+    expect(html).toContain('<button')
+    expect(html).toContain('aria-label="返回"')
+  })
+
+  it('P1-R11：showShare/showCart 为真但没有对应回调时，不渲染可聚焦按钮', () => {
+    const html = renderToStaticMarkup(<NavBar title="商详" leftAction="none" showCart cartBadge={5} showShare />)
+    expect(html).not.toContain('<button')
+    expect(html).toContain('5') // 角标文字仍然渲染
+  })
+
+  it('P1-R11：rightText 存在但没有 onRightTextPress 时不渲染可聚焦按钮', () => {
+    const html = renderToStaticMarkup(<NavBar leftAction="none" rightText="重置" />)
+    expect(html).not.toContain('<button')
+    expect(html).toContain('重置')
   })
 })
 

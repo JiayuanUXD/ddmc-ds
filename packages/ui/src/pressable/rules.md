@@ -79,3 +79,45 @@ import { Icon, Pressable } from '@ddmc-ds/ui'
 | 场景 | 替代组件 |
 |------|---------|
 | 页面/弹窗主次操作按钮 | `Button` |
+
+## 规则：不允许出现"看起来能点、其实是空操作"的可聚焦控件（P1-R11）
+
+这条规则分两半，分别管两类代码：
+
+**(a) ui/biz 组件**：当一个点击回调是可选的（`onPress?: () => void` 这类），组件必须在回调缺席时
+渲染一个**视觉完全相同、但不可交互**的元素（普通 `<span>`，没有 `<button>`、没有 `role="button"`、
+不进 Tab 顺序），而不是渲染一个 `onClick={undefined}` 的 `Pressable`——后者鼠标点没反应、键盘 Tab
+还能聚焦到它、Enter/Space 按下去也没反应，对键盘/屏幕阅读器用户来说是一个"存在但失灵"的控件，比
+完全不存在更让人困惑。
+
+标准写法是用 `OptionalPressable` 代替裸的 `Pressable`：
+
+```tsx
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+
+// onBack 有值时是一个可聚焦、Enter/Space 可激活的按钮；undefined 时是一个视觉相同的 <span>，
+// 图标还在原地，只是不可交互——不要因为"回调是可选的"就干脆不渲染图标，那样布局会跳
+<OptionalPressable aria-label="返回" onPress={onBack} className="flex">
+  <Icon name="Left 2" size={24} />
+</OptionalPressable>
+```
+
+不适用的情况：如果这个点击目标的**存在与否**（不是"是否可点"）本身就是可选的——比如 `NavBar` 的
+分享入口只在 `showShare` 为真时才出现——那个"是否渲染"的开关应该由专门的 prop（`showShare`）控制，
+和 `OptionalPressable` 处理"渲染出来了但没有回调"是两件事，两者可以叠加使用（先判断
+`showShare`，渲染出来的那个元素再交给 `OptionalPressable` 处理有没有 `onSharePress`）。
+
+**(b) 楼层（blocks）**：楼层渲染的每一个交互元素，都要接一个契约里声明过的 `ctx.emit` 事件（payload
+在楼层自己的 `rules.md` 写清楚），让页面配置总能绑上真正的动作——不能渲染一个"看起来能点，但楼层
+自己什么都不做、也没给页面机会接管"的控件。这条规则记在
+`packages/blocks/README.md`。例外：骨架（`secondary`/`sheet`）没有 `ctx.emit`（`TemplateDef` 的类型
+就没有 `events` 字段），骨架自己内置、且页面配置目前没有对应动作可挂的交互元素（比如 `secondary`
+骨架的标题栏返回按钮——阶段 1 没有"返回"这个页面动作），按 (a) 处理成不可交互，而不是塞一个
+写死的副作用（如直接调 `window.history.back()`）冒充"这是一个真正接了线的按钮"。
+
+## 可替代组件（续）
+
+| 场景 | 用 `OptionalPressable` 而不是 `Pressable` |
+|------|------|
+| 点击回调本身是可选 prop（`onPress?`），没传时应该视觉不变但不可交互 | 是 |
+| 点击回调是必填的（比如 `Sheet` 的 `onClose`），调用方总会提供 | 不需要，直接用 `Pressable` |

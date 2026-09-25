@@ -8,10 +8,9 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `@ddmc-ds/ui` 的 `DeviceProvider`/`showToast`，间接引入 antd-mobile，浏览器/Vite 环境用这个入口。
 - `@ddmc-ds/page/core`（`src/core.ts`）：不依赖 `@ddmc-ds/ui`/`@ddmc-ds/blocks` 主入口、antd-mobile
   或任何 CSS 的 node 安全入口，导出 `pageConfigSchema`、`resolveRefs`、`applyState`、
-  `validatePage`，以及 `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型。纯 node/tsx
-  脚本（任务 9 的 `pnpm check:pages`/`pnpm manifest`）必须用这个入口而不是主入口，原理见
-  `packages/blocks/README.md`。任务 9 会在这个入口追加 `loadContent(root)`（纯 node fs 读取
-  `content/` 目录）。
+  `validatePage`、`loadContent`，以及 `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型。
+  纯 node/tsx 脚本（`pnpm check:pages`/`pnpm manifest`，`packages/page/scripts/`）必须用这个入口而
+  不是主入口，原理见 `packages/blocks/README.md`。
 
 ## 模块划分（`src/`）
 
@@ -20,9 +19,15 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 - `schema.ts`：页面配置格式（共享接口 D）的 zod 定义：`pageConfigSchema`、`actionSchema`（8 种动作）、
   `jsonValue`（页面 JSON 里任意合法值，四种引用结构上都是它的子集）。
 - `refs.ts`：识别与解析四种引用。`$mock` 支持任意深度的点号路径（`file.a.b`、数组下标
-  `file.list.0`）；`$asset` 经 `content.assetUrl`；`$var` 取当前页面变量；`$event` 只在提供了事件
-  载荷（动作执行时）才解析，否则原样保留。解析失败抛 `RefResolutionError`（带
-  `E_MOCK_MISSING`/`E_ASSET_MISSING`/`E_VAR_UNKNOWN` 中的一个错误编号，校验器与 `PageView` 都复用它）。
+  `file.list.0`）；`$asset` 先过 `isSafeAssetPath`（拒绝绝对路径与任意 `..` 段，防止路径穿越读到
+  `content/assets` 之外的文件，任务 9 fix round 1 #1）再经 `content.assetUrl`；`$var` 取当前页面变量；
+  `$event` 只在提供了事件载荷（动作执行时）才解析，否则原样保留。解析失败抛 `RefResolutionError`
+  （带 `E_MOCK_MISSING`/`E_ASSET_MISSING`/`E_ASSET_PATH`/`E_VAR_UNKNOWN` 中的一个错误编号，校验器与
+  `PageView` 都复用它）。
+- `content-node.ts`：`loadContent(root)`，只用 `node:fs`/`node:path`。读 `<root>/mocks/*.json` 拼成
+  `ContentSource.mocks`；`assetUrl(path)` 用 `isSafeAssetPath` 挡掉不安全的 `path`，再 `resolve` 后
+  确认结果落在 `<root>/assets` 内部（比较时带尾部分隔符，防止 `assets-evil` 这类同前缀兄弟目录被
+  字符串前缀误判），最后才检查文件是否真实存在。
 - `state.ts`：`applyState(config, stateName?)` 计算某个状态的 `{ vars, patch, overlay? }`——vars 是
   「初始值 + 状态自己的 vars」，patch/overlay 整体替换（不与当前运行时状态合并，一个状态描述的是一份
   完整快照）。`applyPatch` 按楼层 id 把 patch 浅合并进原始 props。
@@ -62,6 +67,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_PROPS` | 解析引用后，props 不符合契约（楼层与骨架共用） | 校验器、`PageView` |
 | `E_MOCK_MISSING` | 模拟数据不存在 | 校验器、`PageView`（含动作 `set.value`） |
 | `E_ASSET_MISSING` | 资源不存在 | 校验器、`PageView`（含动作 `set.value`） |
+| `E_ASSET_PATH` | `$asset` 路径不合法：绝对路径或包含 `..` 段（路径穿越，任务 9 fix round 1 #1） | 校验器、`PageView`（含动作 `set.value`） |
 | `E_VAR_UNKNOWN` | 引用了未声明的页面变量 | 校验器、`PageView`（含动作 `set.value`） |
 | `E_EVENT_UNKNOWN` | 绑定了楼层契约没有声明的事件 | 校验器 |
 | `E_ACTION_TARGET` | 动作指向不存在的浮层或变量（`openOverlay`/`set`/`increment`/`toggle`） | 校验器、`PageView` |
@@ -72,6 +78,21 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 
 `E_ACTION_TARGET` 与 `E_STATE_OVERLAY` 的区分：前者专指*动作*（`{action:'openOverlay',…}` 等）
 指向的目标；状态自己的 `overlay` 字段不是动作，用独立编号（fix round 1 #1）。
+
+## `scripts/`：`check-pages`、`manifest`
+
+两个纯 tsx/node 脚本（`pnpm check:pages`、`pnpm manifest`），只导入本包的 `core` 入口与
+`@ddmc-ds/{blocks,ui,biz}/contracts`，不导入任何包的主入口（裁决 1）。都支持 `--root <content 目录>`
+覆盖内容根（默认仓库根目录下的 `content/`），`manifest` 另支持 `--out <输出目录>`（默认
+`dist-manifest/`）。两者都不会把原始 JS 异常堆栈打到终端（任务 9 fix round 1 #3）：
+
+- `check-pages.ts`：某个 `page.json` 不是合法 JSON 时，打印一行 `<页面 id>  E_JSON  <文件路径>
+  页面配置不是合法的 JSON：<原因>` 并继续检查其余页面（这个 `E_JSON` 是脚本自己在调用
+  `validatePage` 之前的预检查，不在上面的 `Issue.code` 表里）；其余任何意外错误也会被顶层捕获，
+  打成一行中文 `出错：...`，而不是让脚本崩溃。两种情况都返回退出码 1。
+- `manifest.ts`：`packages/tokens/dist/tokens.json` 不存在（忘记先 `pnpm tokens:build`，或
+  `--tokens` 指向了错误路径）时，打印 `出错：找不到设计变量清单：<路径>，请先运行 pnpm
+  tokens:build`，退出码 1。
 
 ## Schema 生成
 

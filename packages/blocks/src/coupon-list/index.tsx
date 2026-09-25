@@ -11,7 +11,16 @@ export const couponListBlock = defineBlock({
       <div className="flex flex-col gap-9">
         {props.coupons.map((coupon) => {
           const { id, ...cardProps } = coupon
-          return <CouponCard key={id} {...cardProps} onButtonPress={() => ctx.emit('claim', { couponId: id })} />
+          // onScopePress 总是传：CouponCard 内部只在 scope 有值时才渲染这一行（P1-R11 规则 a），
+          // 这里不需要重复判断一遍 scope 是否存在。
+          return (
+            <CouponCard
+              key={id}
+              {...cardProps}
+              onButtonPress={() => ctx.emit('claim', { couponId: id })}
+              onScopePress={() => ctx.emit('scopePress', { couponId: id })}
+            />
+          )
         })}
       </div>
     </div>

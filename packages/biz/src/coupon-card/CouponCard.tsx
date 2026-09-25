@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { couponCardContract } from './coupon-card.contract.js'
 import expandArrow from './assets/expand-arrow.svg'
@@ -116,9 +116,11 @@ const markers = componentMarkers(couponCardContract)
 
 /**
  * 优惠券卡片：左侧面额区 + 右侧信息区 + 右侧按钮，颜色/渐变按 `type` 整体切换主题（见 rules.md）。
- * 「使用范围」行与右侧按钮用 `Pressable`（原生 button，键盘可达）。对比 ddds 仍保留两处简化：
- * 「使用范围」分隔线不用负外边距延伸到按钮下方、「立即领取」按钮不固定 `w-[69px]`——评审已确认
- * 可以接受，详见 rules.md 的决策记录。
+ * 「使用范围」行与右侧按钮都用 `OptionalPressable`：`onScopePress`/`onButtonPress` 提供时是原生
+ * button（键盘可达），缺席时是视觉相同但不可交互的 span（P1-R11，见
+ * packages/ui/src/pressable/rules.md）——`scope`/`button` 只控制"要不要显示这一行/这个按钮"，
+ * 不代表它一定可交互，两件事分开判断。对比 ddds 仍保留两处简化：「使用范围」分隔线不用负外边距
+ * 延伸到按钮下方、「立即领取」按钮不固定 `w-[69px]`——评审已确认可以接受，详见 rules.md 的决策记录。
  */
 export function CouponCard({
   type = 'regular',
@@ -211,16 +213,16 @@ export function CouponCard({
             )}
           </div>
           {scope && (
-            <Pressable onPress={onScopePress} className="flex items-end gap-3 py-6 text-tertiary" style={scopeDividerStyle}>
+            <OptionalPressable onPress={onScopePress} className="flex items-end gap-3 py-6 text-tertiary" style={scopeDividerStyle}>
               <p className="min-w-0 flex-1 truncate type-paragraph-11">{scope}</p>
               <Icon name="Down 2" size={12} />
-            </Pressable>
+            </OptionalPressable>
           )}
         </div>
         {hasButton && (
-          <Pressable onPress={onButtonPress} className="flex shrink-0">
+          <OptionalPressable onPress={onButtonPress} className="flex shrink-0">
             <ButtonContent button={button} theme={theme} />
-          </Pressable>
+          </OptionalPressable>
         )}
       </div>
     </div>

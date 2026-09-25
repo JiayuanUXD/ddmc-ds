@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isPlainObject, refOf, RefResolutionError, resolveRefs } from '../src/refs.js'
+import { isPlainObject, isSafeAssetPath, refOf, RefResolutionError, resolveRefs } from '../src/refs.js'
 import type { ContentSource } from '../src/refs.js'
 
 const content: ContentSource = {
@@ -89,6 +89,51 @@ describe('resolveRefs：$asset', () => {
     } catch (e) {
       expect((e as RefResolutionError).code).toBe('E_ASSET_MISSING')
     }
+  })
+
+  it('路径穿越（绝对路径或 .. 段）抛 RefResolutionError(E_ASSET_PATH)，不调用 content.assetUrl（任务 9 fix round 1 #1）', () => {
+    let called = false
+    const guarded: ContentSource = {
+      mocks: {},
+      assetUrl: () => {
+        called = true
+        return '/assets/leaked'
+      },
+    }
+    for (const unsafe of ['../../../../etc/passwd', '/etc/passwd', 'product/../../x']) {
+      called = false
+      try {
+        resolveRefs({ $asset: unsafe }, { content: guarded, vars: {} })
+        expect.unreachable(`${unsafe} 应该抛出`)
+      } catch (e) {
+        expect(e).toBeInstanceOf(RefResolutionError)
+        expect((e as RefResolutionError).code).toBe('E_ASSET_PATH')
+      }
+      expect(called).toBe(false)
+    }
+  })
+})
+
+describe('isSafeAssetPath（任务 9 fix round 1 #1：$asset 路径穿越防护）', () => {
+  it('普通相对路径是安全的', () => {
+    expect(isSafeAssetPath('product/radish-main.jpg')).toBe(true)
+    expect(isSafeAssetPath('a.png')).toBe(true)
+  })
+
+  it('绝对路径（POSIX 的 / 、反斜杠、Windows 盘符）不安全', () => {
+    expect(isSafeAssetPath('/etc/passwd')).toBe(false)
+    expect(isSafeAssetPath('\\etc\\passwd')).toBe(false)
+    expect(isSafeAssetPath('C:\\Windows')).toBe(false)
+  })
+
+  it('包含 .. 段（任意位置）不安全', () => {
+    expect(isSafeAssetPath('../package.json')).toBe(false)
+    expect(isSafeAssetPath('product/../../x')).toBe(false)
+    expect(isSafeAssetPath('a/b/..')).toBe(false)
+  })
+
+  it('空字符串不安全', () => {
+    expect(isSafeAssetPath('')).toBe(false)
   })
 })
 

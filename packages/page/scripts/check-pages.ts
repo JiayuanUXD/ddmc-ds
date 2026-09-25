@@ -57,49 +57,71 @@ function formatIssue(pageId: string, issue: Issue): string {
   return `${pageId}  ${issue.code}  ${path}  ${issue.message}${hint}`
 }
 
+/** 读 file 并 JSON.parse；格式错误时返回 null 而不是让原始的 SyntaxError 冒出去（任务 9 fix round 1 #3：
+ * 一个页面的 JSON 写错了不该让整个 check-pages 崩溃、印一截 JS 堆栈，其余页面也应该继续检查）。 */
+function readPageConfig(file: string, id: string, out: Output): unknown | null {
+  const text = readFileSync(file, 'utf8')
+  try {
+    return JSON.parse(text)
+  } catch (e) {
+    out.log(`${id}  E_JSON  ${file}  页面配置不是合法的 JSON：${(e as Error).message}`)
+    return null
+  }
+}
+
 export function main(argv: string[], out: Output = console): number {
-  const { root } = parseArgs(argv)
-  const pageFiles = findPageFiles(join(root, 'pages'))
+  try {
+    const { root } = parseArgs(argv)
+    const pageFiles = findPageFiles(join(root, 'pages'))
 
-  if (pageFiles.length === 0) {
-    out.log(`没有找到页面（${join(root, 'pages')}）。`)
-    return 0
-  }
-
-  const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
-  const content = loadContent(root)
-
-  let errorCount = 0
-  let warningCount = 0
-  let pagesWithError = 0
-
-  for (const { id, file } of pageFiles) {
-    const config: unknown = JSON.parse(readFileSync(file, 'utf8'))
-    const issues = validatePage(config, registry, content)
-    if (issues.length === 0) continue
-    let pageHasError = false
-    for (const issue of issues) {
-      out.log(formatIssue(id, issue))
-      if (issue.level === 'error') {
-        errorCount++
-        pageHasError = true
-      } else {
-        warningCount++
-      }
+    if (pageFiles.length === 0) {
+      out.log(`没有找到页面（${join(root, 'pages')}）。`)
+      return 0
     }
-    if (pageHasError) pagesWithError++
-  }
 
-  if (errorCount > 0) {
-    out.error(`共 ${errorCount} 个错误、${warningCount} 个警告，涉及 ${pageFiles.length} 个页面中的 ${pagesWithError} 个。`)
+    const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
+    const content = loadContent(root)
+
+    let errorCount = 0
+    let warningCount = 0
+    let pagesWithError = 0
+
+    for (const { id, file } of pageFiles) {
+      const config = readPageConfig(file, id, out)
+      if (config === null) {
+        errorCount++
+        pagesWithError++
+        continue
+      }
+      const issues = validatePage(config, registry, content)
+      if (issues.length === 0) continue
+      let pageHasError = false
+      for (const issue of issues) {
+        out.log(formatIssue(id, issue))
+        if (issue.level === 'error') {
+          errorCount++
+          pageHasError = true
+        } else {
+          warningCount++
+        }
+      }
+      if (pageHasError) pagesWithError++
+    }
+
+    if (errorCount > 0) {
+      out.error(`共 ${errorCount} 个错误、${warningCount} 个警告，涉及 ${pageFiles.length} 个页面中的 ${pagesWithError} 个。`)
+      return 1
+    }
+    if (warningCount > 0) {
+      out.log(`检查了 ${pageFiles.length} 个页面，没有错误，共 ${warningCount} 个警告。`)
+      return 0
+    }
+    out.log(`检查了 ${pageFiles.length} 个页面，没有发现问题。`)
+    return 0
+  } catch (e) {
+    out.error(`出错：${(e as Error).message}`)
     return 1
   }
-  if (warningCount > 0) {
-    out.log(`检查了 ${pageFiles.length} 个页面，没有错误，共 ${warningCount} 个警告。`)
-    return 0
-  }
-  out.log(`检查了 ${pageFiles.length} 个页面，没有发现问题。`)
-  return 0
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -110,7 +110,7 @@ describe('ProductGallery 交互', () => {
 describe('ProductSummary 交互', () => {
   it('点击心智腰封触发 emit("beltPress")', async () => {
     const emit = vi.fn()
-    await render(
+    const screen = await render(
       <>
         {blocks.ProductSummary.render(
           { beltLabel: '有机汇', relatedSpecs: [], price: '9.9', unit: '/份', title: '标题', attributes: [] },
@@ -118,9 +118,9 @@ describe('ProductSummary 交互', () => {
         )}
       </>,
     )
-    const belt = document.querySelector('[data-ddmc-component="MindBelt"] [role="button"]') as HTMLElement | null
-    expect(belt).not.toBeNull()
-    belt!.click()
+    // MindBelt 的心智专区入口是 OptionalPressable：有 onPress 时是原生 <button>（隐式 role="button"，
+    // 不是显式属性），getByRole 走可访问性树能找到，[role="button"] 属性选择器找不到（fix round 1 #2）
+    await screen.getByRole('button', { name: '有机汇' }).click()
     expect(emit).toHaveBeenCalledWith('beltPress')
   })
 
@@ -191,5 +191,49 @@ describe('CouponList 交互', () => {
     )
     await screen.getByRole('button', { name: '去使用' }).click()
     expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9' })
+  })
+
+  it('点击「使用范围」行触发 emit("scopePress", { couponId })（fix round 1 #2）', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.CouponList.render(
+          {
+            title: '可用优惠券',
+            coupons: [
+              {
+                id: 'coupon-9',
+                amount: '9',
+                threshold: '满 99 元使用',
+                title: '优惠券名称',
+                expiry: '有效期至 2026-08-31 23:59',
+                scope: '限指定商品可用',
+              },
+            ],
+          },
+          { id: 'coupons-1', emit },
+        )}
+      </>,
+    )
+    await screen.getByRole('button', { name: '限指定商品可用' }).click()
+    expect(emit).toHaveBeenCalledWith('scopePress', { couponId: 'coupon-9' })
+  })
+
+  it('P1-R11：没有 scope 字段时不渲染使用范围行（也没有多余的可聚焦控件）', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.CouponList.render(
+          {
+            title: '可用优惠券',
+            coupons: [{ id: 'coupon-1', amount: '9', threshold: '满 99 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' }],
+          },
+          { id: 'coupons-1', emit },
+        )}
+      </>,
+    )
+    const buttons = screen.container.querySelectorAll('button')
+    // 只有「去使用」这一个按钮，没有额外的使用范围按钮
+    expect(buttons.length).toBe(1)
   })
 })

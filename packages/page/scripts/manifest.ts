@@ -41,9 +41,10 @@ export interface Output {
   error: (s: string) => void
 }
 
-function parseArgs(argv: string[]): { root: string; outDir: string } {
+function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: string } {
   let root = join(REPO_ROOT, 'content')
   let outDir = join(REPO_ROOT, 'dist-manifest')
+  let tokensPath = join(REPO_ROOT, 'packages/tokens/dist/tokens.json')
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--root' && argv[i + 1] !== undefined) {
       root = argv[i + 1]!
@@ -51,9 +52,14 @@ function parseArgs(argv: string[]): { root: string; outDir: string } {
     } else if (argv[i] === '--out' && argv[i + 1] !== undefined) {
       outDir = argv[i + 1]!
       i++
+    } else if (argv[i] === '--tokens' && argv[i + 1] !== undefined) {
+      // 主要给测试用：指向一个不存在的路径，验证"缺少 tokens.json"这条报错路径（任务 9 fix round 1 #3），
+      // 不需要真的删掉仓库里的 packages/tokens/dist/tokens.json。
+      tokensPath = argv[i + 1]!
+      i++
     }
   }
-  return { root, outDir }
+  return { root, outDir, tokensPath }
 }
 
 // ── 设计变量清单（复制自 tokens 包，需求 3） ────────────────────────
@@ -75,8 +81,7 @@ interface TokenManifest {
   tokens: TokenEntry[]
 }
 
-function loadTokenManifest(): TokenManifest {
-  const path = join(REPO_ROOT, 'packages/tokens/dist/tokens.json')
+function loadTokenManifest(path: string): TokenManifest {
   if (!existsSync(path)) throw new Error(`找不到设计变量清单：${path}，请先运行 pnpm tokens:build`)
   return JSON.parse(readFileSync(path, 'utf8')) as TokenManifest
 }
@@ -309,44 +314,51 @@ function findPageConfigs(pagesDir: string): PageConfigLike[] {
 }
 
 export function main(argv: string[], out: Output = console): number {
-  const { root, outDir } = parseArgs(argv)
-  mkdirSync(outDir, { recursive: true })
+  try {
+    const { root, outDir, tokensPath } = parseArgs(argv)
+    mkdirSync(outDir, { recursive: true })
 
-  const tokenManifest = loadTokenManifest()
-  writeFileSync(join(outDir, 'tokens.json'), `${JSON.stringify(tokenManifest, null, 2)}\n`)
+    const tokenManifest = loadTokenManifest(tokensPath)
+    writeFileSync(join(outDir, 'tokens.json'), `${JSON.stringify(tokenManifest, null, 2)}\n`)
 
-  const utilityMap = new Map<string, TokenEntry>()
-  const pathMap = new Map<string, TokenEntry>()
-  for (const t of tokenManifest.tokens) {
-    pathMap.set(t.path, t)
-    for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
+    const utilityMap = new Map<string, TokenEntry>()
+    const pathMap = new Map<string, TokenEntry>()
+    for (const t of tokenManifest.tokens) {
+      pathMap.set(t.path, t)
+      for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
+    }
+
+    const dirIndex = new Map<string, string>([
+      ...buildContractDirIndex(UI_SRC),
+      ...buildContractDirIndex(BIZ_SRC),
+      ...buildContractDirIndex(BLOCKS_SRC),
+    ])
+    const knownComponentNames = new Set<string>([...uiContracts, ...bizContracts].map((c) => c.name))
+
+    const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, utilityMap, pathMap))
+    writeFileSync(join(outDir, 'components.json'), `${JSON.stringify(components, null, 2)}\n`)
+
+    // 用 blockContracts/templateContracts（Record，值带 slots 字段的具体类型）而不是已经合并、
+    // 类型收窄成纯 Contract<ZodRawShape>（不含 slots）的 `blocksContracts` 数组，避免额外的类型断言。
+    const blocksAndTemplates = [...Object.values(blockContracts), ...Object.values(templateContracts)]
+    const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, utilityMap, pathMap), slots: c.slots }))
+    writeFileSync(join(outDir, 'blocks.json'), `${JSON.stringify(blocksManifest, null, 2)}\n`)
+
+    const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames))
+    writeFileSync(join(outDir, 'pages.json'), `${JSON.stringify(pages, null, 2)}\n`)
+
+    out.log(
+      `已生成 ${outDir}/：tokens.json（${tokenManifest.tokens.length} 个设计变量）、` +
+        `components.json（${components.length} 个组件）、blocks.json（${blocksManifest.length} 个楼层/骨架）、` +
+        `pages.json（${pages.length} 个页面）`,
+    )
+    return 0
+  } catch (e) {
+    // 任务 9 fix round 1 #3：缺少 tokens.json（或其它任何构建/文件错误）都不应该让原始异常堆栈冒出去，
+    // 统一收成一行中文错误 + 退出码 1（做法与 tools/token-lint/src/cli.ts 一致）。
+    out.error(`出错：${(e as Error).message}`)
+    return 1
   }
-
-  const dirIndex = new Map<string, string>([
-    ...buildContractDirIndex(UI_SRC),
-    ...buildContractDirIndex(BIZ_SRC),
-    ...buildContractDirIndex(BLOCKS_SRC),
-  ])
-  const knownComponentNames = new Set<string>([...uiContracts, ...bizContracts].map((c) => c.name))
-
-  const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, utilityMap, pathMap))
-  writeFileSync(join(outDir, 'components.json'), `${JSON.stringify(components, null, 2)}\n`)
-
-  // 用 blockContracts/templateContracts（Record，值带 slots 字段的具体类型）而不是已经合并、
-  // 类型收窄成纯 Contract<ZodRawShape>（不含 slots）的 `blocksContracts` 数组，避免额外的类型断言。
-  const blocksAndTemplates = [...Object.values(blockContracts), ...Object.values(templateContracts)]
-  const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, utilityMap, pathMap), slots: c.slots }))
-  writeFileSync(join(outDir, 'blocks.json'), `${JSON.stringify(blocksManifest, null, 2)}\n`)
-
-  const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames))
-  writeFileSync(join(outDir, 'pages.json'), `${JSON.stringify(pages, null, 2)}\n`)
-
-  out.log(
-    `已生成 ${outDir}/：tokens.json（${tokenManifest.tokens.length} 个设计变量）、` +
-      `components.json（${components.length} 个组件）、blocks.json（${blocksManifest.length} 个楼层/骨架）、` +
-      `pages.json（${pages.length} 个页面）`,
-  )
-  return 0
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -9,6 +9,22 @@ import { describe, expect, it } from 'vitest'
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
+interface RunResult {
+  status: number
+  stdout: string
+  stderr: string
+}
+
+function run(args: string[]): RunResult {
+  try {
+    const stdout = execFileSync('pnpm', ['exec', 'tsx', 'scripts/manifest.ts', ...args], { cwd: packageRoot, encoding: 'utf8' })
+    return { status: 0, stdout, stderr: '' }
+  } catch (e) {
+    const err = e as { status: number | null; stdout: string; stderr: string }
+    return { status: err.status ?? 1, stdout: err.stdout, stderr: err.stderr }
+  }
+}
+
 interface ComponentEntry {
   name: string
   label: string
@@ -31,7 +47,7 @@ interface PageEntry {
 }
 
 function runManifest(outDir: string): string {
-  return execFileSync('pnpm', ['exec', 'tsx', 'scripts/manifest.ts', '--out', outDir], { cwd: packageRoot, encoding: 'utf8' })
+  return run(['--out', outDir]).stdout
 }
 
 describe('manifest：生成 dist-manifest/{tokens,components,blocks,pages}.json', () => {
@@ -77,5 +93,17 @@ describe('manifest：生成 dist-manifest/{tokens,components,blocks,pages}.json'
     const tokens = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: unknown[] }
     expect(Array.isArray(tokens.tokens)).toBe(true)
     expect(tokens.tokens.length).toBeGreaterThan(0)
+  }, 30000)
+})
+
+describe('manifest：缺少 tokens.json（任务 9 fix round 1 #3）', () => {
+  it('中文错误建议先运行 pnpm tokens:build，退出码 1，不输出原始异常堆栈', () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'ddmc-manifest-'))
+    const missingTokensPath = join(mkdtempSync(join(tmpdir(), 'ddmc-no-tokens-')), 'tokens.json')
+    const result = run(['--out', outDir, '--tokens', missingTokensPath])
+    expect(result.status).toBe(1)
+    const combined = result.stdout + result.stderr
+    expect(combined).toContain('pnpm tokens:build')
+    expect(combined).not.toContain('at Object')
   }, 30000)
 })

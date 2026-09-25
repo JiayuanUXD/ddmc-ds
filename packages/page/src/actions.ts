@@ -26,7 +26,7 @@ export interface ActionRunContext {
 }
 
 /** 运行时动作失败复用的错误编号：ref 解析失败三种沿用校验器的编号；未知状态/浮层是运行时特有场景 */
-export type ActionRunErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_VAR_UNKNOWN' | 'E_STATE_UNKNOWN' | 'E_ACTION_TARGET'
+export type ActionRunErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_ASSET_PATH' | 'E_VAR_UNKNOWN' | 'E_STATE_UNKNOWN' | 'E_ACTION_TARGET'
 
 export interface ActionRunError {
   /** 出错动作在这批动作数组里的下标；调用方已知前缀（如 `/slots/footer/0/on/add`），据此拼出精确的
