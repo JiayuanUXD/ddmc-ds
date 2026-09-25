@@ -77,8 +77,16 @@ export const actionSchema = z.discriminatedUnion('action', [
     .meta({ description: 'navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示"将跳转到 <to>"）' }),
 ])
 
+/** 楼层实例 id：camelCase（需求 1；`docs/conventions/naming.md` §6："页面变量、状态名、楼层实例 id
+ * | camelCase"），如 "estimateSingle"（final-fix D6：此前允许 kebab-case，与命名规范不一致） */
+const CAMEL_CASE_ID = /^[a-z][a-zA-Z0-9]*$/
+
 export const blockEntrySchema = z.strictObject({
-  id: z.string().min(1).meta({ description: '楼层实例 id，页面内（含所有浮层）必须唯一' }),
+  id: z
+    .string()
+    .min(1)
+    .regex(CAMEL_CASE_ID, '楼层实例 id 必须是 camelCase（小写字母开头，仅包含字母与数字，不能有连字符/下划线），例如 "estimateSingle"')
+    .meta({ description: '楼层实例 id，页面内（含所有浮层）必须唯一，camelCase（如 "estimateSingle"）' }),
   type: z.string().min(1).meta({ description: '楼层注册表键（如 "ProductGallery"）' }),
   props: propsRecord.optional().meta({ description: '传给楼层的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用' }),
   on: z

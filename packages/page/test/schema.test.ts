@@ -31,7 +31,7 @@ describe('pageConfigSchema：结构校验', () => {
         content: [{ id: 'gallery', type: 'ProductGallery', props: { images: ['a.jpg'] }, on: { press: [{ action: 'toast', text: '你好' }] } }],
       },
       overlays: {
-        detail: { template: { type: 'sheet' }, slots: { content: [{ id: 'detail-content', type: 'Cell' }] } },
+        detail: { template: { type: 'sheet' }, slots: { content: [{ id: 'detailContent', type: 'Cell' }] } },
       },
       states: {
         empty: { label: '空态', vars: { count: 0 }, patch: { gallery: { images: [] } }, overlay: 'detail' },
@@ -43,6 +43,30 @@ describe('pageConfigSchema：结构校验', () => {
 
   it('拒绝非 kebab-case 的 id', () => {
     const result = pageConfigSchema.safeParse({ ...minimalPage, id: 'ProductDetail' })
+    expect(result.success).toBe(false)
+  })
+
+  it('拒绝 kebab-case 的楼层实例 id（final-fix D6：楼层 id 必须是 camelCase，见 docs/conventions/naming.md）', () => {
+    const result = pageConfigSchema.safeParse({
+      ...minimalPage,
+      slots: { content: [{ id: 'estimate-single', type: 'PriceEstimate' }] },
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('接受 camelCase 的楼层实例 id', () => {
+    const result = pageConfigSchema.safeParse({
+      ...minimalPage,
+      slots: { content: [{ id: 'estimateSingle', type: 'PriceEstimate' }] },
+    })
+    expect(result.success).toBe(true)
+  })
+
+  it('拒绝大写字母开头的楼层 id（camelCase 首字母必须小写）', () => {
+    const result = pageConfigSchema.safeParse({
+      ...minimalPage,
+      slots: { content: [{ id: 'EstimateSingle', type: 'PriceEstimate' }] },
+    })
     expect(result.success).toBe(false)
   })
 

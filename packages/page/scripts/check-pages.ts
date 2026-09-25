@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import type { ContractRegistry } from '@ddmc-ds/page/core'
-import { validatePage } from '@ddmc-ds/page/core'
+import { isPlainObject, validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
 import { loadContent } from '@ddmc-ds/page/node'
 
@@ -90,6 +90,19 @@ export function main(argv: string[], out: Output = console): number {
     for (const { id, file } of pageFiles) {
       const config = readPageConfig(file, id, out)
       if (config === null) {
+        errorCount++
+        pagesWithError++
+        continue
+      }
+      // E_PAGE_ID（final-fix D6）：page.json 的 id 字段必须与它所在的目录名一致——目录名是
+      // content/pages/<id>/ 这份路径约定本身认定的 id，页面配置自己又声明了一遍，两者一旦对不上，
+      // "这个页面到底是哪个 id" 会因为看的是文件系统还是页面 JSON 而给出不同答案（导出产物目录名、
+      // $mock 引用里出现的路径都以目录名为准，manifest/文档站按 JSON 的 id 分组，一旦不一致会
+      // 悄悄错位）。只在 id 字段确实是字符串且不一致时报错；不是字符串/缺失属于结构错误，
+      // 交给下面的 validatePage 走 E_SCHEMA。
+      const declaredId = isPlainObject(config) ? config.id : undefined
+      if (typeof declaredId === 'string' && declaredId !== id) {
+        out.log(`${id}  E_PAGE_ID  ${file}  页面配置里的 id「${declaredId}」与所在目录名「${id}」不一致，请改成一致（建议以目录名为准）`)
         errorCount++
         pagesWithError++
         continue

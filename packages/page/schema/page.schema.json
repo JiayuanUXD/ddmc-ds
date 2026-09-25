@@ -69,7 +69,8 @@
             "id": {
               "type": "string",
               "minLength": 1,
-              "description": "楼层实例 id，页面内（含所有浮层）必须唯一"
+              "pattern": "^[a-z][a-zA-Z0-9]*$",
+              "description": "楼层实例 id，页面内（含所有浮层）必须唯一，camelCase（如 \"estimateSingle\"）"
             },
             "type": {
               "type": "string",
@@ -320,7 +321,8 @@
                   "id": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "楼层实例 id，页面内（含所有浮层）必须唯一"
+                    "pattern": "^[a-z][a-zA-Z0-9]*$",
+                    "description": "楼层实例 id，页面内（含所有浮层）必须唯一，camelCase（如 \"estimateSingle\"）"
                   },
                   "type": {
                     "type": "string",
