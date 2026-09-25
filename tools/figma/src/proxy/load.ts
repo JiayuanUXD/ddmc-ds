@@ -122,7 +122,7 @@ export function loadDddsSource(root: string, log: (message: string) => void): Dd
     log(`提示：找不到旧仓库源码目录 ${dddsRoot}，跳过「${DDDS_SOURCE_LABEL}」这个来源，本次普查只使用设计上下文。`)
     return null
   }
-  const occurrences = scanDddsSource(dddsRoot, config.include)
+  const occurrences = scanDddsSource(dddsRoot, config.include, log)
   const version = dddsVersion(dddsRoot)
   return {
     occurrences,

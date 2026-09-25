@@ -136,7 +136,7 @@ describe('scanDddsSource — 内联样式对象', () => {
     expect(shadow!.value).toMatchObject({ type: 'DROP_SHADOW', x: 0, y: 2, blur: 8, spread: 0, color: { hex: '#000000', alpha: 0.12 } })
   })
 
-  it('负值 margin 是有意为之的写法，予以保留；0 值不计入', () => {
+  it('负 margin 与负 padding 一样不计入（Fix round 1：负 margin 大多是边框重叠/出血一类 CSS 技巧，没有设计含义）', () => {
     const root = mkTmp('ddds-margin-')
     write(
       root,
@@ -145,9 +145,15 @@ describe('scanDddsSource — 内联样式对象', () => {
     )
 
     const occ = scanDddsSource(root, ['src/components'])
-    expect(occ).toHaveLength(2)
-    expect(occ.find((o) => o.prop === 'marginLeft')).toMatchObject({ value: -9 })
-    expect(occ.find((o) => o.prop === 'marginRight')).toMatchObject({ value: -9 })
+    expect(occ).toHaveLength(0)
+  })
+
+  it('单独写的负 marginTop/marginBottom 也不计入', () => {
+    const root = mkTmp('ddds-margin-side-')
+    write(root, 'src/components/测试外边距2/测试外边距2.tsx', ['export function x() {', '  return <div style={{ marginTop: -1, marginBottom: 3 }} />', '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ).toHaveLength(1)
+    expect(occ[0]).toMatchObject({ prop: 'marginBottom', value: 3 })
   })
 })
 
@@ -187,6 +193,25 @@ describe('scanDddsSource — CSS 声明', () => {
     expect(occ.filter((o) => o.category === 'color')).toHaveLength(0)
     expect(occ.filter((o) => o.category === 'spacing')).toHaveLength(4)
   })
+
+  it('Fix round 1：CSS shorthand margin 的负值分量同样不计入', () => {
+    const root = mkTmp('ddds-css-neg-margin-')
+    write(root, 'src/components/测试负边距/测试负边距.css', ['.x {', '  margin: 0 -9px;', '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ).toHaveLength(0)
+  })
+
+  it('font-family 声明去掉引号（本来就正确，这里补一条回归测试）', () => {
+    const root = mkTmp('ddds-css-font-family-')
+    write(
+      root,
+      'src/components/测试字族/测试字族.css',
+      ['.title {', '  font-size: 12px;', '  font-family: "Source Han Serif CN", "Noto Serif CJK SC", serif;', '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontFamily: 'Source Han Serif CN', fontSize: 12 })
+  })
 })
 
 describe('scanDddsSource — 已引用 ddds token 常量的写法不计入', () => {
@@ -220,14 +245,173 @@ describe('scanDddsSource — 已引用 ddds token 常量的写法不计入', () 
 })
 
 describe('scanDddsSource — 跳过测试与示例', () => {
-  it('跳过 __tests__ 目录与 .test./.demo. 文件，只扫描真实源码', () => {
+  it('跳过 __tests__ 目录与 .test./.demo./.stories. 文件，只扫描真实源码', () => {
     const root = mkTmp('ddds-skip-')
     write(root, 'src/components/测试跳过/__tests__/深层.tsx', "export const x = <div style={{ color: '#FF0000' }} />")
     write(root, 'src/components/测试跳过/测试跳过.test.tsx', "export const y = <div style={{ color: '#00FF00' }} />")
+    write(root, 'src/components/测试跳过/测试跳过.demo.tsx', "export const d = <div style={{ color: '#AAAAAA' }} />")
+    write(root, 'src/components/测试跳过/测试跳过.stories.tsx', "export const s = <div style={{ color: '#BBBBBB' }} />")
     write(root, 'src/components/测试跳过/测试跳过.tsx', "export const z = <div style={{ color: '#0000FF' }} />")
 
     const occ = scanDddsSource(root, ['src/components'])
     expect(occ.map((o) => o.key)).toEqual(['#0000FF'])
+  })
+})
+
+describe('scanDddsSource — Fix round 1：无单位 lineHeight 是字号倍数，不是像素', () => {
+  it('裸数字 lineHeight 按「字号 × 倍数」换算为像素（摘自 今日疯抢.tsx:207）', () => {
+    const root = mkTmp('ddds-lh-multiplier-')
+    write(
+      root,
+      'src/components/今日疯抢/今日疯抢.tsx',
+      [
+        "const FONT = 'PingFang SC, sans-serif'",
+        'export function 今日疯抢() {',
+        '  return (',
+        '    <span style={{ fontSize: 12, fontWeight: 500, color: "#FF3133", fontFamily: FONT, lineHeight: 1 }}>',
+        '      :',
+        '    </span>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo).toBeDefined()
+    // lineHeight: 1 是无单位写法（表示「字号的 1 倍」），应换算成 12（= 12 × 1），不是 1px
+    expect(typo!.value).toMatchObject({ fontFamily: 'unknown', fontWeight: 500, fontSize: 12, lineHeight: 12, letterSpacing: 0 })
+    expect(typo!.key).toBe('unknown|500|12|12|0')
+  })
+
+  it('带 px 单位的字符串 lineHeight 仍按字面像素值解释，不受字号影响', () => {
+    const root = mkTmp('ddds-lh-px-')
+    write(root, 'src/components/测试行高/测试行高.tsx', ['export function 测试行高() {', '  return <span style={{ fontSize: 14, lineHeight: "18px" }} />', '}', ''].join('\n'))
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontSize: 14, lineHeight: 18 })
+  })
+
+  it('CSS 声明里裸数字 line-height 同样按倍数换算', () => {
+    const root = mkTmp('ddds-lh-css-')
+    write(root, 'src/components/测试行高css/测试行高css.css', ['.x {', '  font-size: 10px;', '  line-height: 1.4;', '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontSize: 10, lineHeight: 14 })
+  })
+
+  it('没有字号时，裸数字 lineHeight 无法换算，不产生文字样式取值', () => {
+    const root = mkTmp('ddds-lh-nofontsize-')
+    write(root, 'src/components/测试无字号/测试无字号.tsx', ['export function 测试无字号() {', '  return <span style={{ lineHeight: 1, color: "#123456" }} />', '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.filter((o) => o.category === 'typography')).toHaveLength(0)
+  })
+})
+
+describe('scanDddsSource — Fix round 1：CSS 渐变字面量（linear-gradient）', () => {
+  it('提取局部常量里的渐变字面量（摘自 疯抢价标签.tsx），角度与色标按 dc 来源同一套 gradientKey 归一化', () => {
+    const root = mkTmp('ddds-gradient-')
+    write(
+      root,
+      'src/components/疯抢价标签/疯抢价标签.tsx',
+      [
+        "const BADGE_GRAD = 'linear-gradient(90deg, #FF8080 0%, #FF3133 100%)'",
+        'export function 疯抢价标签() {',
+        '  return <div style={{ width: 31, height: 16, background: BADGE_GRAD }} />',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const gradients = occ.filter((o) => o.category === 'gradient')
+    expect(gradients).toHaveLength(1)
+    expect(gradients[0].prop).toBe('fill')
+    expect(gradients[0].bound).toBeNull()
+    expect(gradients[0].value).toMatchObject({
+      type: 'GRADIENT_LINEAR',
+      angle: 90,
+      stops: [
+        { position: 0, color: { hex: '#FF8080', alpha: 1 } },
+        { position: 1, color: { hex: '#FF3133', alpha: 1 } },
+      ],
+    })
+  })
+
+  it('同一个字符串里堆叠的两层渐变都要各自提取（摘自 今日疯抢.tsx:193）', () => {
+    const root = mkTmp('ddds-gradient-stack-')
+    write(
+      root,
+      'src/components/今日疯抢2/今日疯抢2.tsx',
+      [
+        'export function x() {',
+        '  return (',
+        '    <div',
+        '      style={{',
+        '        background:',
+        "          'linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%),linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)',",
+        '      }}',
+        '    />',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const gradients = occ.filter((o) => o.category === 'gradient')
+    expect(gradients).toHaveLength(2)
+    expect(gradients.map((g) => (g.value as { angle?: number }).angle).sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([90, 180])
+  })
+
+  it('渐变省略角度时不猜测 CSS 默认值，报中文提示并跳过', () => {
+    const root = mkTmp('ddds-gradient-noangle-')
+    write(root, 'src/components/测试无角度渐变/测试无角度渐变.tsx', ["export const x = <div style={{ background: 'linear-gradient(to left, #fff, #000)' }} />", ''].join('\n'))
+    const logs: string[] = []
+    const occ = scanDddsSource(root, ['src/components'], (m) => logs.push(m))
+    expect(occ.filter((o) => o.category === 'gradient')).toHaveLength(0)
+    expect(logs.some((m) => m.includes('渐变') && m.includes('角度'))).toBe(true)
+  })
+
+  it('无法解析的渐变写法也报中文提示并跳过，不抛错', () => {
+    const root = mkTmp('ddds-gradient-bad-')
+    write(root, 'src/components/测试损坏渐变/测试损坏渐变.tsx', ["export const x = 'linear-gradient(not a real gradient'", ''].join('\n'))
+    const logs: string[] = []
+    expect(() => scanDddsSource(root, ['src/components'], (m) => logs.push(m))).not.toThrow()
+    expect(logs.length).toBeGreaterThan(0)
+  })
+
+  it('不带 log 回调时默认不打印也不抛错', () => {
+    const root = mkTmp('ddds-gradient-nolog-')
+    write(root, 'src/components/测试无回调/测试无回调.tsx', ["export const x = 'linear-gradient(to left, #fff, #000)'", ''].join('\n'))
+    expect(() => scanDddsSource(root, ['src/components'])).not.toThrow()
+  })
+})
+
+describe('scanDddsSource — Fix round 1：TSX 内联样式 fontFamily 去掉引号', () => {
+  it('去掉字体名两侧的引号（摘自 叮咚特色.tsx:68）', () => {
+    const root = mkTmp('ddds-font-quote-')
+    write(
+      root,
+      'src/components/叮咚特色/叮咚特色.tsx',
+      [
+        'export function 叮咚特色() {',
+        '  return (',
+        '    <p',
+        '      style={{',
+        '        fontSize: 12,',
+        '        fontFamily: \'"Source Han Serif CN", "Noto Serif CJK SC", serif\',',
+        '      }}',
+        '    />',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontFamily: 'Source Han Serif CN', fontSize: 12 })
   })
 })
 

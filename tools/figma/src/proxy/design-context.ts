@@ -74,8 +74,11 @@ function paint(color: FigmaColor, bound: boolean): FigmaPaint {
   return bound ? { type: 'SOLID', color, boundVariables: { color: { type: 'VARIABLE_ALIAS', id: 'proxy' } } } : { type: 'SOLID', color }
 }
 
-/** 按顶层逗号切分（不切括号内的逗号），供渐变函数列表、渐变色标共用 */
-function splitTopLevel(s: string, sep = ','): string[] {
+/**
+ * 按顶层逗号切分（不切括号内的逗号），供渐变函数列表、渐变色标共用。
+ * 导出给 ddds-source.ts 复用：旧仓库源码里字面量渐变字符串的色标切分要用同一套规则。
+ */
+export function splitTopLevel(s: string, sep = ','): string[] {
   const out: string[] = []
   let depth = 0
   let start = 0
@@ -92,13 +95,19 @@ function splitTopLevel(s: string, sep = ','): string[] {
   return out
 }
 
-/** CSS 渐变角度（0deg=向上，顺时针）归一化为设计系统约定的 0–359 整数——与 paint.ts 的 gradientAngle 同一套约定 */
-function normalizeAngle(deg: number): number {
+/**
+ * CSS 渐变角度（0deg=向上，顺时针）归一化为设计系统约定的 0–359 整数——与 paint.ts 的 gradientAngle 同一套约定。
+ * 导出给 ddds-source.ts 复用。
+ */
+export function normalizeAngle(deg: number): number {
   return Math.round(((deg % 360) + 360) % 360)
 }
 
-/** 反推一组把手位置，使现有 gradientAngle() 重新算出同一个角度——这样渐变可以复用未改动的 REST 抽取逻辑 */
-function anglesToHandles(deg: number): { x: number; y: number }[] {
+/**
+ * 反推一组把手位置，使现有 gradientAngle() 重新算出同一个角度——这样渐变可以复用未改动的 REST 抽取逻辑。
+ * 导出给 ddds-source.ts 复用，保证两个来源的渐变角度按同一套规则归一化。
+ */
+export function anglesToHandles(deg: number): { x: number; y: number }[] {
   const rad = (deg * Math.PI) / 180
   return [
     { x: 0.5, y: 0.5 },

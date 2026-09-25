@@ -3,9 +3,14 @@ import { extname, join, relative } from 'node:path'
 import ts from 'typescript'
 import { colorKey, colorValue, round2 } from '../color.js'
 import { shadowKey } from '../extract/effects.js'
+import { gradientAngle, gradientKey } from '../extract/paint.js'
 import { toTypography, typographyKey } from '../extract/text.js'
-import type { Category, FigmaColor, FigmaTypeStyle, Occurrence, ShadowValue, SourceRef } from '../types.js'
-import { parseColorToken, parseFontToken, parsePx } from './design-context.js'
+import type { Category, FigmaColor, FigmaPaint, FigmaTypeStyle, GradientValue, Occurrence, ShadowValue, SourceRef } from '../types.js'
+import { anglesToHandles, normalizeAngle, parseColorToken, parseFontToken, parsePx, splitTopLevel } from './design-context.js'
+
+/** 中文提示：省略角度、或写法本身无法识别的渐变，跳过前打一条日志；不传时静默跳过（不影响 Occurrence 结果） */
+export type DddsLog = (message: string) => void
+const NOOP_LOG: DddsLog = () => {}
 
 /** 代理数据没有真实的 Figma 文件 key；用一个明显不是真实 key 的前缀标出，与 DESIGN_CONTEXT_FILE_KEY 同一约定 */
 export const DDDS_SOURCE_FILE_KEY = 'proxy:ddds'
@@ -49,15 +54,19 @@ function makeSourceRef(rel: string, line: number): SourceRef {
   return { fileKey: DDDS_SOURCE_FILE_KEY, pageName: DDDS_SOURCE_LABEL, frameId: null, frameName: rel, nodeId: `${rel}:${line}`, nodeName: `第${line}行` }
 }
 
-/** 扫描 ddds 旧仓库源码，提取「属性 + 字面量」取值。root 不存在时返回空数组（是否提示由调用方决定，这里只负责扫描）。 */
-export function scanDddsSource(root: string, include: string[]): Occurrence[] {
+/**
+ * 扫描 ddds 旧仓库源码，提取「属性 + 字面量」取值。root 不存在时返回空数组（是否提示由调用方决定，
+ * 这里只负责扫描）。log 用来报告扫描过程中遇到但跳过的写法（目前只有渐变：省略角度或无法解析时），
+ * 不传时静默跳过，不影响返回的 Occurrence 结果。
+ */
+export function scanDddsSource(root: string, include: string[], log: DddsLog = NOOP_LOG): Occurrence[] {
   const out: Occurrence[] = []
   if (!existsSync(root)) return out
   for (const file of collectFiles(root, include)) {
     const rel = relative(root, file).split(/[\\/]+/).join('/')
     const text = readFileSync(file, 'utf8')
-    if (file.endsWith('.css')) scanCssFile(rel, text, out)
-    else scanTsFile(rel, text, out)
+    if (file.endsWith('.css')) scanCssFile(rel, text, out, log)
+    else scanTsFile(rel, text, out, log)
   }
   return out
 }
@@ -106,15 +115,18 @@ function expandCorners(values: number[]): number[] | null {
   return null
 }
 
+/**
+ * Fix round 1：负 margin 一律不计入，与 padding 同规则（只保留 >0）。
+ * 真实 ddds 代码里的负 margin（选项卡.tsx 的边框重叠、步进器.tsx 的半像素边框折叠、灵魂菜谱/首屏信息区
+ * 的图层叠盖出血）都是没有 Figma 对应含义的 CSS 布局技巧，不是需要归入设计变量的间距取值。
+ */
 function expandAndPushBox(out: Occurrence[], key: 'padding' | 'margin', nums: number[], source: SourceRef): void {
   const box = expandBox(nums)
   if (!box) return
-  // padding 不应为负（CSS 规范不允许），写死的负 padding 视为异常数据不计入；margin 的负值是常见、有意为之的写法，只排除 0
-  const keep = key === 'margin' ? (v: number) => v !== 0 : (v: number) => v > 0
-  if (keep(box.top)) pushNumber(out, 'spacing', `${key}Top`, box.top, source)
-  if (keep(box.right)) pushNumber(out, 'spacing', `${key}Right`, box.right, source)
-  if (keep(box.bottom)) pushNumber(out, 'spacing', `${key}Bottom`, box.bottom, source)
-  if (keep(box.left)) pushNumber(out, 'spacing', `${key}Left`, box.left, source)
+  if (box.top > 0) pushNumber(out, 'spacing', `${key}Top`, box.top, source)
+  if (box.right > 0) pushNumber(out, 'spacing', `${key}Right`, box.right, source)
+  if (box.bottom > 0) pushNumber(out, 'spacing', `${key}Bottom`, box.bottom, source)
+  if (box.left > 0) pushNumber(out, 'spacing', `${key}Left`, box.left, source)
 }
 
 function expandAndPushRadius(out: Occurrence[], nums: number[], source: SourceRef): void {
@@ -158,6 +170,100 @@ function parseCssShadow(raw: string): ShadowValue | null {
 }
 
 const camelToKey = (kebab: string): string => kebab.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
+
+// ─── 渐变（Fix round 1 新增）：字符串里的 linear-gradient(...) 字面量，来自内联样式的 background/backgroundImage，
+// 或本文件顶层的字面量常量（如 `const BADGE_GRAD = 'linear-gradient(...)'`）。不区分这两种出处，统一在
+// 「逐字符串扫描」的入口调用（见 scanTsFile 的 visit()、handleCssBlock 的 background/background-image 分支）。
+
+/**
+ * 在字符串里找出所有 `linear-gradient(...)` 调用的完整原文（含外层括号），按括号深度配对，能正确跳过颜色
+ * 函数自带的括号（如 `rgba(0,0,0,.1)`）。排除 `repeating-linear-gradient(...)` 这类以字母/连字符紧接在前
+ * 的写法（ddds 里 `品控溯源/index.tsx` 有一处，且本身带插值已经会被判定为无法解析——这里的排除是双重保险）。
+ * 括号不配对（如手误写的残缺渐变）时，把从起点到字符串结尾的原样文本交给 parseDddsGradient 判断，它会
+ * 因为末尾没有闭合括号而识别失败，按「无法解析」处理，不会静默产生错误数据。
+ */
+function extractGradientCalls(text: string): string[] {
+  const out: string[] = []
+  let i = 0
+  const NEEDLE = 'linear-gradient('
+  while (true) {
+    const start = text.indexOf(NEEDLE, i)
+    if (start === -1) break
+    const before = text[start - 1]
+    if (before !== undefined && /[A-Za-z-]/.test(before)) {
+      i = start + 1
+      continue
+    }
+    let depth = 0
+    let j = start + NEEDLE.length - 1 // 指向那个左括号
+    for (; j < text.length; j++) {
+      if (text[j] === '(') depth++
+      else if (text[j] === ')') {
+        depth--
+        if (depth === 0) {
+          j++
+          break
+        }
+      }
+    }
+    out.push(text.slice(start, j))
+    i = j
+  }
+  return out
+}
+
+/**
+ * 解析单个 `linear-gradient(...)` 调用。省略角度时不假设 CSS 默认值（`to bottom` / 180deg）——
+ * 与 design-context.ts 的 parseOneGradient 不同：那里处理的是 Figma 设计上下文，省略角度极少见且
+ * 有专门测试兜底；这里处理的是手写源码，省略角度更常见（`to left`/`to right` 这类关键字方向），
+ * 贸然假设角度可能把方向完全不同的渐变错误归并到同一个候选，所以按调用方要求直接判定为「无法识别」。
+ */
+function parseDddsGradient(call: string): FigmaPaint | 'no-angle' | null {
+  const m = /^linear-gradient\(([\s\S]*)\)$/.exec(call.trim())
+  if (!m) return null
+  const parts = splitTopLevel(m[1]).map((p) => p.trim())
+  if (parts.length === 0) return null
+  const angleMatch = /^(-?[\d.]+)deg$/.exec(parts[0])
+  if (!angleMatch) return 'no-angle'
+  const angle = normalizeAngle(Number(angleMatch[1]))
+  const stops: { position: number; color: FigmaColor }[] = []
+  for (const part of parts.slice(1)) {
+    const stopMatch = /^(.*)\s+(-?[\d.]+)%$/.exec(part)
+    const colorRaw = stopMatch ? stopMatch[1] : part
+    const position = stopMatch ? round2(Number(stopMatch[2]) / 100) : stops.length === 0 ? 0 : 1
+    const c = parseColorToken(colorRaw)
+    if (!c) continue
+    stops.push({ position, color: c.color })
+  }
+  if (stops.length === 0) return null
+  return { type: 'GRADIENT_LINEAR', gradientStops: stops, gradientHandlePositions: anglesToHandles(angle) }
+}
+
+/**
+ * 一段文本（属性值或常量声明的字符串）里可能出现一个或多个 linear-gradient(...)（同一个 background
+ * 叠两层是常见写法）；每个都尝试解析成渐变取值，用 extract/paint.ts 现成的 gradientAngle/gradientKey
+ * 归一化，保证与 dc 来源的渐变落到同一个 key。省略角度或无法解析的，按要求打中文提示后跳过，不抛错。
+ */
+function scanGradients(text: string, out: Occurrence[], source: SourceRef, log: DddsLog): void {
+  if (!text.includes('linear-gradient(')) return
+  for (const call of extractGradientCalls(text)) {
+    const parsed = parseDddsGradient(call)
+    if (parsed === null) {
+      log(`提示：渐变写法无法解析，已跳过（${source.nodeId}）：${call}`)
+      continue
+    }
+    if (parsed === 'no-angle') {
+      log(`提示：渐变省略了角度，未假设默认值，已跳过（${source.nodeId}）：${call}`)
+      continue
+    }
+    const value: GradientValue = {
+      type: 'GRADIENT_LINEAR',
+      stops: parsed.gradientStops!.map((s) => ({ position: round2(s.position), color: colorValue(s.color) })),
+      angle: gradientAngle(parsed.gradientHandlePositions),
+    }
+    out.push({ category: 'gradient', prop: 'fill', key: gradientKey(value), value, bound: null, inInstance: false, source })
+  }
+}
 
 // ─── .tsx / .ts：TypeScript AST 扫描 ───
 
@@ -240,23 +346,38 @@ interface TypoBag {
   fontFamily?: string
   fontWeight?: number
   fontSize?: number
+  /** lineHeight 写成 'Npx'（字符串）或 CSS `line-height: Npx` 时的绝对像素值 */
   lineHeightPx?: number
+  /**
+   * Fix round 1：lineHeight 写成裸数字（JS `lineHeight: 1`）或 CSS 裸数字（`line-height: 1.4`）时，
+   * 这是「字号的倍数」，不是像素——CSS/React 的约定如此。先原样存倍数，等 fontSize 确定后在
+   * emitTypography 里换算成像素，这样不管 fontSize 与 lineHeight 谁先出现在源码里都能正确换算。
+   */
+  lineHeightMultiplier?: number
   letterSpacing?: number
   anchor?: ts.Node
 }
 
-function emitTypography(out: Occurrence[], bag: TypoBag, sourceAt: (node: ts.Node) => SourceRef, fallbackAnchor: ts.Node): void {
+/** lineHeightPx（显式像素）优先；否则用 lineHeightMultiplier × fontSize 换算；都没有则回落到 toTypography 的 'auto' */
+function resolveLineHeightPx(bag: Pick<TypoBag, 'fontSize' | 'lineHeightPx' | 'lineHeightMultiplier'>): number | undefined {
+  if (bag.lineHeightPx !== undefined) return bag.lineHeightPx
+  if (bag.lineHeightMultiplier !== undefined && bag.fontSize !== undefined) return round2(bag.fontSize * bag.lineHeightMultiplier)
+  return undefined
+}
+
+/** 三种写法（Tailwind 任意值类 / 内联样式对象 / CSS 声明）共用的组合文字样式落地逻辑 */
+function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef): void {
   if (bag.fontSize === undefined) return
   const style: FigmaTypeStyle = {
     fontFamily: bag.fontFamily,
     fontWeight: bag.fontWeight,
     fontSize: bag.fontSize,
-    lineHeightPx: bag.lineHeightPx,
+    lineHeightPx: resolveLineHeightPx(bag),
     letterSpacing: bag.letterSpacing,
   }
   const value = toTypography(style)
   if (!value) return
-  out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: null, inInstance: false, source: sourceAt(bag.anchor ?? fallbackAnchor) })
+  out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: null, inInstance: false, source })
 }
 
 /** style={{ ... }} 或 CSSProperties 类型变量里的一个对象字面量：逐属性提取字面量取值，同一对象内的文字属性合并成一条组合样式 */
@@ -283,8 +404,17 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
           bag.anchor = prop
         }
       } else if (key === 'lineHeight') {
-        const v = lit.isString ? parsePx(lit.text) : Number(lit.text)
-        if (v !== null && Number.isFinite(v)) bag.lineHeightPx = v
+        if (lit.isString) {
+          // 字符串形式：'18px' 这样带单位的是绝对像素；没有 px 单位（如 '1.5'）目前真实代码没有这种写法，
+          // parsePx 对它返回 null，按原样丢弃，不当作倍数处理（字符串里裸数字是否也是倍数，CSS 规范上是，
+          // 但缺少真实用例，保持与此前一致的保守做法）
+          const px = parsePx(lit.text)
+          if (px !== null) bag.lineHeightPx = px
+        } else {
+          // Fix round 1：裸数字（JS number）是「字号的倍数」，不是像素——CSS/React 对 lineHeight 的通用约定
+          const v = Number(lit.text)
+          if (Number.isFinite(v)) bag.lineHeightMultiplier = v
+        }
       } else if (key === 'fontWeight') {
         const v = Number(lit.text)
         if (Number.isFinite(v)) bag.fontWeight = v
@@ -292,7 +422,11 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
         const v = lit.isString ? parsePx(lit.text) : Number(lit.text)
         if (v !== null && Number.isFinite(v)) bag.letterSpacing = v
       } else if (key === 'fontFamily' && lit.isString) {
-        bag.fontFamily = lit.text.split(',')[0]!.trim()
+        // Fix round 1：字体名两侧可能带 CSS 惯用的引号（'"Source Han Serif CN", serif'），去掉引号再取第一个字体
+        bag.fontFamily = lit.text
+          .split(',')[0]!
+          .trim()
+          .replace(/^['"]|['"]$/g, '')
       }
       continue
     }
@@ -313,10 +447,9 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
       }
     } else if (SIDE_PROPS[key]) {
       const { box, side } = SIDE_PROPS[key]
-      const keep = box === 'margin' ? (v: number) => v !== 0 : (v: number) => v > 0
       for (const leaf of leaves) {
         const px = numericPx(leaf)
-        if (px !== null && keep(px)) pushNumber(out, 'spacing', `${box}${side}`, px, sourceAt(leaf.node))
+        if (px !== null && px > 0) pushNumber(out, 'spacing', `${box}${side}`, px, sourceAt(leaf.node))
       }
     } else if (key === 'gap') {
       for (const leaf of leaves) {
@@ -342,7 +475,7 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
     }
   }
 
-  emitTypography(out, bag, sourceAt, obj)
+  emitTypography(out, bag, sourceAt(bag.anchor ?? obj))
 }
 
 /** 一段 className 文本（一个字符串字面量/模板字面量片段）：Tailwind 任意值类映射同 design-context.ts；文字相关类名合并成一条组合样式 */
@@ -434,10 +567,7 @@ function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef)
     // ddds 源码里的 w-/h-/size- 多是布局容器尺寸而非受控组件尺寸，同理不计入，阴影类在 ddds 里也没有真实用例
   }
 
-  if (bag.fontSize !== undefined) {
-    const value = toTypography({ fontFamily: bag.fontFamily, fontWeight: bag.fontWeight, fontSize: bag.fontSize, lineHeightPx: bag.lineHeightPx, letterSpacing: bag.letterSpacing })
-    if (value) out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: null, inInstance: false, source })
-  }
+  emitTypography(out, bag, source)
   for (const r of radii) pushNumber(out, 'radius', 'cornerRadius', r, source)
 }
 
@@ -452,7 +582,7 @@ function isModuleSpecifier(node: ts.Node): boolean {
   )
 }
 
-function scanTsFile(rel: string, text: string, out: Occurrence[]): void {
+function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog): void {
   const sf = ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const sourceAt = (node: ts.Node): SourceRef => {
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
@@ -460,11 +590,21 @@ function scanTsFile(rel: string, text: string, out: Occurrence[]): void {
   }
 
   const visit = (node: ts.Node, inStyle: boolean): void => {
+    // 逐字符串扫描，不区分它出现在哪个属性/常量里——className、变体映射表、渐变常量声明都是普通字符串字面量，
+    // Tailwind 任意值类扫描与渐变扫描各自只认自己认识的形状，互不影响
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !isModuleSpecifier(node)) {
-      scanTailwindClasses(node.text, out, sourceAt(node))
+      const source = sourceAt(node)
+      scanTailwindClasses(node.text, out, source)
+      scanGradients(node.text, out, source, log)
     } else if (ts.isTemplateExpression(node)) {
-      scanTailwindClasses(node.head.text, out, sourceAt(node.head))
-      for (const span of node.templateSpans) scanTailwindClasses(span.literal.text, out, sourceAt(span.literal))
+      const headSource = sourceAt(node.head)
+      scanTailwindClasses(node.head.text, out, headSource)
+      scanGradients(node.head.text, out, headSource, log)
+      for (const span of node.templateSpans) {
+        const spanSource = sourceAt(span.literal)
+        scanTailwindClasses(span.literal.text, out, spanSource)
+        scanGradients(span.literal.text, out, spanSource, log)
+      }
     }
 
     let childInStyle = inStyle
@@ -492,7 +632,7 @@ function lineAt(text: string, index: number): number {
   return line
 }
 
-function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: number, out: Occurrence[]): void {
+function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: number, out: Occurrence[], log: DddsLog): void {
   const bag: TypoBag & { anchorIdx?: number } = {}
   const declRe = /([a-zA-Z-]+)\s*:\s*([^;]+);?/g
   let d: RegExpExecArray | null
@@ -527,8 +667,7 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
         const camel = camelToKey(prop)
         const { box, side } = SIDE_PROPS[camel]!
         const px = parsePx(rawValue)
-        const keep = box === 'margin' ? px !== null && px !== 0 : px !== null && px > 0
-        if (keep) pushNumber(out, 'spacing', `${box}${side}`, px!, source)
+        if (px !== null && px > 0) pushNumber(out, 'spacing', `${box}${side}`, px, source)
         break
       }
       case 'gap': {
@@ -551,6 +690,11 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
         if (Number.isFinite(v) && v < 1) pushNumber(out, 'opacity', 'layer', v, source)
         break
       }
+      case 'background':
+      case 'background-image': {
+        scanGradients(rawValue, out, source, log)
+        break
+      }
       case 'font-size': {
         const px = parsePx(rawValue)
         if (px !== null) {
@@ -562,6 +706,11 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
       case 'line-height': {
         const px = parsePx(rawValue)
         if (px !== null) bag.lineHeightPx = px
+        // Fix round 1：没有单位的裸数字（如 `line-height: 1.4;`）是字号的倍数，不是像素
+        else {
+          const multiplier = Number(rawValue)
+          if (Number.isFinite(multiplier)) bag.lineHeightMultiplier = multiplier
+        }
         break
       }
       case 'font-weight': {
@@ -586,20 +735,17 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
     }
   }
 
-  if (bag.fontSize !== undefined) {
-    const value = toTypography({ fontFamily: bag.fontFamily, fontWeight: bag.fontWeight, fontSize: bag.fontSize, lineHeightPx: bag.lineHeightPx, letterSpacing: bag.letterSpacing })
-    if (value) out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: null, inInstance: false, source: makeSourceRef(rel, lineAt(fullText, bag.anchorIdx ?? bodyStart)) })
-  }
+  emitTypography(out, bag, makeSourceRef(rel, lineAt(fullText, bag.anchorIdx ?? bodyStart)))
 }
 
 /** 逐个大括号块处理：ddds 组件级 CSS 目前没有嵌套 @media/@supports，简单的非嵌套匹配已够用 */
-function scanCssFile(rel: string, rawText: string, out: Occurrence[]): void {
+function scanCssFile(rel: string, rawText: string, out: Occurrence[], log: DddsLog): void {
   const text = stripComments(rawText)
   const blockRe = /\{([^{}]*)\}/g
   let m: RegExpExecArray | null
   while ((m = blockRe.exec(text))) {
     const body = m[1]
     const bodyStart = m.index + m[0].indexOf(body)
-    handleCssBlock(rel, text, body, bodyStart, out)
+    handleCssBlock(rel, text, body, bodyStart, out, log)
   }
 }
