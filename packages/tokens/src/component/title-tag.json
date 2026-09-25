@@ -60,14 +60,18 @@
     "gradient": {
       "new": {
         "$type": "gradient",
-        "$value": ["#9DFF4C", "#CBF529"],
+        "$value": [
+          { "color": "#9DFF4C", "position": 0 },
+          { "color": "#CBF529", "position": 1 }
+        ],
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·新品渐变",
-            "provisional": true
+            "provisional": true,
+            "angle": 90
           }
         },
-        "$description": "ddds 标题前标签「新品」类型的渐变背景，两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等"
+        "$description": "ddds 标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等"
       }
     },
     "text-sm": {

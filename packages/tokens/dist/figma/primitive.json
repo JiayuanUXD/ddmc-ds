@@ -1,0 +1,1446 @@
+{
+  "color": {
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#F2FAFF",
+        "$description": "旧仓库 accentBlue.opacity5 (#F2FAFF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·50",
+            "provisional": true,
+            "figmaPath": "color/blue/50"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B3E1FF",
+        "$description": "旧仓库 accentBlue.opacity30 (#B3E1FF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·200",
+            "provisional": true,
+            "figmaPath": "color/blue/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80CDFF",
+        "$description": "旧仓库 accentBlue.opacity50 (#80CDFF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·300",
+            "provisional": true,
+            "figmaPath": "color/blue/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#33AFFF",
+        "$description": "旧仓库 accentBlue.hover (#33AFFF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·400",
+            "provisional": true,
+            "figmaPath": "color/blue/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#009BFF",
+        "$description": "旧仓库 accentBlue.primary (#009BFF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·500",
+            "provisional": true,
+            "figmaPath": "color/blue/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0088DF",
+        "$description": "旧仓库 accentBlue.pressed (#0088DF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·700",
+            "provisional": true,
+            "figmaPath": "color/blue/700"
+          }
+        }
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#F2FBF5",
+        "$description": "旧仓库 accentGreen.opacity5 (#F2FBF5)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·50",
+            "provisional": true,
+            "figmaPath": "color/green/50"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B3E9C6",
+        "$description": "旧仓库 accentGreen.opacity30 (#B3E9C6)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·200",
+            "provisional": true,
+            "figmaPath": "color/green/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80DB9F",
+        "$description": "旧仓库 accentGreen.opacity50 (#80DB9F)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·300",
+            "provisional": true,
+            "figmaPath": "color/green/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#21CC46",
+        "$description": "旧仓库 accentGreen.hover (#21CC46)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·400",
+            "provisional": true,
+            "figmaPath": "color/green/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00B740",
+        "$description": "旧仓库 accentGreen.primary (#00B740)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·500",
+            "provisional": true,
+            "figmaPath": "color/green/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#00992B",
+        "$description": "旧仓库 accentGreen.pressed (#00992B)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·700",
+            "provisional": true,
+            "figmaPath": "color/green/700"
+          }
+        }
+      },
+      "500-a9": {
+        "$type": "color",
+        "$value": "rgba(0,183,64,0.09)",
+        "$description": "旧仓库 accentGreen.opacity9 (rgba(0,183,64,0.09))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·500-a9",
+            "provisional": true,
+            "figmaPath": "color/green/500-a9"
+          }
+        }
+      }
+    },
+    "member-aux": {
+      "900": {
+        "$type": "color",
+        "$value": "#0D2B2C",
+        "$description": "旧仓库 special.memberAux1 会员辅助色-1 (#0D2B2C)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员辅助色·900",
+            "provisional": true,
+            "figmaPath": "color/member-aux/900"
+          }
+        }
+      }
+    },
+    "member-gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFECBE",
+        "$description": "旧仓库 accentGoldMember.gold4 (#FFECBE)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·50",
+            "provisional": true,
+            "figmaPath": "color/member-gold/50"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFE3A0",
+        "$description": "旧仓库 accentGoldMember.gold3 (#FFE3A0)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·200",
+            "provisional": true,
+            "figmaPath": "color/member-gold/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#F0CB72",
+        "$description": "旧仓库 accentGoldMember.gold2 (#F0CB72)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·300",
+            "provisional": true,
+            "figmaPath": "color/member-gold/300"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D29F24",
+        "$description": "旧仓库 accentGoldMember.gold1 (#D29F24)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·500",
+            "provisional": true,
+            "figmaPath": "color/member-gold/500"
+          }
+        }
+      }
+    },
+    "member-green": {
+      "50": {
+        "$type": "color",
+        "$value": "#EFF7F2",
+        "$description": "旧仓库 accentGreen2.scale6 (#EFF7F2)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·50",
+            "provisional": true,
+            "figmaPath": "color/member-green/50"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#B4E9BF",
+        "$description": "旧仓库 accentGreen2.scale5 (#B4E9BF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·100",
+            "provisional": true,
+            "figmaPath": "color/member-green/100"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#86D299",
+        "$description": "旧仓库 accentGreen2.scale4 (#86D299)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·200",
+            "provisional": true,
+            "figmaPath": "color/member-green/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#5EBC79",
+        "$description": "旧仓库 accentGreen2.scale3 (#5EBC79)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·300",
+            "provisional": true,
+            "figmaPath": "color/member-green/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#3DA55E",
+        "$description": "旧仓库 accentGreen2.hover (#3DA55E)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·400",
+            "provisional": true,
+            "figmaPath": "color/member-green/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#218F47",
+        "$description": "旧仓库 accentGreen2.primary (#218F47)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·500",
+            "provisional": true,
+            "figmaPath": "color/member-green/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#006600",
+        "$description": "旧仓库 accentGreen2.pressed (#006600)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员绿·700",
+            "provisional": true,
+            "figmaPath": "color/member-green/700"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "#F5F5F5",
+        "$description": "旧仓库 dark.black4 (#F5F5F5)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·50",
+            "provisional": true,
+            "figmaPath": "color/neutral/50"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#E6E6E6",
+        "$description": "旧仓库 dark.black10 (#E6E6E6)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·100",
+            "provisional": true,
+            "figmaPath": "color/neutral/100"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#CCCCCC",
+        "$description": "旧仓库 dark.black20 (#CCCCCC)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·200",
+            "provisional": true,
+            "figmaPath": "color/neutral/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#B3B3B3",
+        "$description": "旧仓库 dark.black30 (#B3B3B3)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·300",
+            "provisional": true,
+            "figmaPath": "color/neutral/300"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#808080",
+        "$description": "旧仓库 dark.black50 (#808080)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·500",
+            "provisional": true,
+            "figmaPath": "color/neutral/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#4D4D4D",
+        "$description": "旧仓库 dark.black70 (#4D4D4D)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·700",
+            "provisional": true,
+            "figmaPath": "color/neutral/700"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1A1A1A",
+        "$description": "旧仓库 dark.black90 (#1A1A1A)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·900",
+            "provisional": true,
+            "figmaPath": "color/neutral/900"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "旧仓库 dark.black (#000000)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·1000",
+            "provisional": true,
+            "figmaPath": "color/neutral/1000"
+          }
+        }
+      },
+      "1000-a50": {
+        "$type": "color",
+        "$value": "rgba(0,0,0,0.5)",
+        "$description": "旧仓库 弹窗/半屏面板遮罩 rgba(0,0,0,0.5)（组件代码里的字面量，非 colors.ts 分组）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·1000·50%透明",
+            "provisional": true,
+            "figmaPath": "color/neutral/1000-a50"
+          }
+        }
+      }
+    },
+    "orange": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF8F2",
+        "$description": "旧仓库 accentOrange.opacity5 (#FFF8F2)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·50",
+            "provisional": true,
+            "figmaPath": "color/orange/50"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFD7B3",
+        "$description": "旧仓库 accentOrange.opacity30 (#FFD7B3)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·200",
+            "provisional": true,
+            "figmaPath": "color/orange/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFBC80",
+        "$description": "旧仓库 accentOrange.opacity50 (#FFBC80)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·300",
+            "provisional": true,
+            "figmaPath": "color/orange/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FF9633",
+        "$description": "旧仓库 accentOrange.hover (#FF9633)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·400",
+            "provisional": true,
+            "figmaPath": "color/orange/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FF7A00",
+        "$description": "旧仓库 accentOrange.primary (#FF7A00)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·500",
+            "provisional": true,
+            "figmaPath": "color/orange/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#EA7000",
+        "$description": "旧仓库 accentOrange.pressed (#EA7000)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·700",
+            "provisional": true,
+            "figmaPath": "color/orange/700"
+          }
+        }
+      }
+    },
+    "rank-gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF9E8",
+        "$description": "旧仓库 accentGold.hover2 (#FFF9E8)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·50",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/50"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#F6EACE",
+        "$description": "旧仓库 accentGold.hover (#F6EACE)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·200",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#E3CA9E",
+        "$description": "旧仓库 accentGold.primary2 (#E3CA9E)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·300",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/300"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D0A874",
+        "$description": "旧仓库 accentGold.primary (#D0A874)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·500",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/500"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#AF8049",
+        "$description": "旧仓库 accentGold.pressed (#AF8049)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·600",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/600"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#955931",
+        "$description": "旧仓库 accentGold.brown2 (#955931)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·800",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/800"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#55331D",
+        "$description": "旧仓库 accentGold.brown1 (#55331D)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·900",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/900"
+          }
+        }
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF5F5",
+        "$description": "旧仓库 accentRed.opacity5 (#FFF5F5)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·50",
+            "provisional": true,
+            "figmaPath": "color/red/50"
+          }
+        }
+      },
+      "150": {
+        "$type": "color",
+        "$value": "#FFD6D6",
+        "$description": "旧仓库 accentRed.opacity20 (#FFD6D6)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·150",
+            "provisional": true,
+            "figmaPath": "color/red/150"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFC1C2",
+        "$description": "旧仓库 accentRed.opacity30 (#FFC1C2)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·200",
+            "provisional": true,
+            "figmaPath": "color/red/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FF9899",
+        "$description": "旧仓库 accentRed.opacity50 (#FF9899)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·300",
+            "provisional": true,
+            "figmaPath": "color/red/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FF5F5F",
+        "$description": "旧仓库 accentRed.hover (#FF5F5F)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·400",
+            "provisional": true,
+            "figmaPath": "color/red/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FF3133",
+        "$description": "旧仓库 accentRed.primary (#FF3133)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·500",
+            "provisional": true,
+            "figmaPath": "color/red/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#EC1212",
+        "$description": "旧仓库 accentRed.pressed (#EC1212)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·700",
+            "provisional": true,
+            "figmaPath": "color/red/700"
+          }
+        }
+      }
+    },
+    "white": {
+      "1000": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "旧仓库 light.white (#FFFFFF)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000",
+            "provisional": true,
+            "figmaPath": "color/white/1000"
+          }
+        }
+      },
+      "1000-a02": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.02)",
+        "$description": "旧仓库 light.quaternary (rgba(255,255,255,0.02))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·2%透明",
+            "provisional": true,
+            "figmaPath": "color/white/1000-a02"
+          }
+        }
+      },
+      "1000-a10": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.10)",
+        "$description": "旧仓库 light.background (rgba(255,255,255,0.10))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·10%透明",
+            "provisional": true,
+            "figmaPath": "color/white/1000-a10"
+          }
+        }
+      },
+      "1000-a35": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.35)",
+        "$description": "旧仓库 light.tertiary (rgba(255,255,255,0.35))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·35%透明",
+            "provisional": true,
+            "figmaPath": "color/white/1000-a35"
+          }
+        }
+      },
+      "1000-a65": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.65)",
+        "$description": "旧仓库 light.secondary (rgba(255,255,255,0.65))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·65%透明",
+            "provisional": true,
+            "figmaPath": "color/white/1000-a65"
+          }
+        }
+      },
+      "1000-a93": {
+        "$type": "color",
+        "$value": "rgba(255,255,255,0.93)",
+        "$description": "旧仓库 light.primary (rgba(255,255,255,0.93))",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "白色·1000·93%透明",
+            "provisional": true,
+            "figmaPath": "color/white/1000-a93"
+          }
+        }
+      }
+    },
+    "yellow": {
+      "300": {
+        "$type": "color",
+        "$value": "#FFD86E",
+        "$description": "旧仓库 accentYellow.scale3 (#FFD86E)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·300",
+            "provisional": true,
+            "figmaPath": "color/yellow/300"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FFC745",
+        "$description": "旧仓库 accentYellow.hover (#FFC745)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·400",
+            "provisional": true,
+            "figmaPath": "color/yellow/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FFB51C",
+        "$description": "旧仓库 accentYellow.primary (#FFB51C)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·500",
+            "provisional": true,
+            "figmaPath": "color/yellow/500"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#D28C11",
+        "$description": "旧仓库 accentYellow.pressed (#D28C11)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·700",
+            "provisional": true,
+            "figmaPath": "color/yellow/700"
+          }
+        }
+      }
+    }
+  },
+  "dimension": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·0",
+          "provisional": true,
+          "figmaPath": "dimension/0"
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·1",
+          "provisional": true,
+          "figmaPath": "dimension/1"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·2",
+          "provisional": true,
+          "figmaPath": "dimension/2"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·3",
+          "provisional": true,
+          "figmaPath": "dimension/3"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·4",
+          "provisional": true,
+          "figmaPath": "dimension/4"
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·5",
+          "provisional": true,
+          "figmaPath": "dimension/5"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·6",
+          "provisional": true,
+          "figmaPath": "dimension/6"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·8",
+          "provisional": true,
+          "figmaPath": "dimension/8"
+        }
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·9",
+          "provisional": true,
+          "figmaPath": "dimension/9"
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·10",
+          "provisional": true,
+          "figmaPath": "dimension/10"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·12",
+          "provisional": true,
+          "figmaPath": "dimension/12"
+        }
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·14",
+          "provisional": true,
+          "figmaPath": "dimension/14"
+        }
+      }
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·15",
+          "provisional": true,
+          "figmaPath": "dimension/15"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·16",
+          "provisional": true,
+          "figmaPath": "dimension/16"
+        }
+      }
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·18",
+          "provisional": true,
+          "figmaPath": "dimension/18"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·20",
+          "provisional": true,
+          "figmaPath": "dimension/20"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·24",
+          "provisional": true,
+          "figmaPath": "dimension/24"
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·28",
+          "provisional": true,
+          "figmaPath": "dimension/28"
+        }
+      }
+    },
+    "30": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·30",
+          "provisional": true,
+          "figmaPath": "dimension/30"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·32",
+          "provisional": true,
+          "figmaPath": "dimension/32"
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·36",
+          "provisional": true,
+          "figmaPath": "dimension/36"
+        }
+      }
+    },
+    "42": {
+      "$type": "dimension",
+      "$value": "42px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·42",
+          "provisional": true,
+          "figmaPath": "dimension/42"
+        }
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·44",
+          "provisional": true,
+          "figmaPath": "dimension/44"
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "72px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·72",
+          "provisional": true,
+          "figmaPath": "dimension/72"
+        }
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": "0.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·0-5",
+          "provisional": true,
+          "figmaPath": "dimension/0-5"
+        }
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·1-5",
+          "provisional": true,
+          "figmaPath": "dimension/1-5"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "$description": "DESIGN.md typography.family-ui",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字族·基础",
+            "provisional": true,
+            "figmaPath": "font/family/base"
+          }
+        }
+      },
+      "price": {
+        "$type": "fontFamily",
+        "$value": "DdmcSans, 'PingFang SC', sans-serif",
+        "$description": "DESIGN.md typography.family-price，后备栈取自组件代码 DDMC_SANS 常量",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字族·价格",
+            "provisional": true,
+            "figmaPath": "font/family/price"
+          }
+        }
+      }
+    },
+    "line-height": {
+      "10": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·10",
+            "provisional": true,
+            "figmaPath": "font/line-height/10"
+          }
+        }
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "11px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·11",
+            "provisional": true,
+            "figmaPath": "font/line-height/11"
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·12",
+            "provisional": true,
+            "figmaPath": "font/line-height/12"
+          }
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·14",
+            "provisional": true,
+            "figmaPath": "font/line-height/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·16",
+            "provisional": true,
+            "figmaPath": "font/line-height/16"
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·18",
+            "provisional": true,
+            "figmaPath": "font/line-height/18"
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·20",
+            "provisional": true,
+            "figmaPath": "font/line-height/20"
+          }
+        }
+      },
+      "22": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·22",
+            "provisional": true,
+            "figmaPath": "font/line-height/22"
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·24",
+            "provisional": true,
+            "figmaPath": "font/line-height/24"
+          }
+        }
+      },
+      "26": {
+        "$type": "dimension",
+        "$value": "26px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·26",
+            "provisional": true,
+            "figmaPath": "font/line-height/26"
+          }
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·28",
+            "provisional": true,
+            "figmaPath": "font/line-height/28"
+          }
+        }
+      },
+      "34": {
+        "$type": "dimension",
+        "$value": "34px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·34",
+            "provisional": true,
+            "figmaPath": "font/line-height/34"
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·36",
+            "provisional": true,
+            "figmaPath": "font/line-height/36"
+          }
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·44",
+            "provisional": true,
+            "figmaPath": "font/line-height/44"
+          }
+        }
+      }
+    },
+    "size": {
+      "9": {
+        "$type": "dimension",
+        "$value": "9px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·9",
+            "provisional": true,
+            "figmaPath": "font/size/9"
+          }
+        }
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·10",
+            "provisional": true,
+            "figmaPath": "font/size/10"
+          }
+        }
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "11px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·11",
+            "provisional": true,
+            "figmaPath": "font/size/11"
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·12",
+            "provisional": true,
+            "figmaPath": "font/size/12"
+          }
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·14",
+            "provisional": true,
+            "figmaPath": "font/size/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·16",
+            "provisional": true,
+            "figmaPath": "font/size/16"
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·18",
+            "provisional": true,
+            "figmaPath": "font/size/18"
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·20",
+            "provisional": true,
+            "figmaPath": "font/size/20"
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·24",
+            "provisional": true,
+            "figmaPath": "font/size/24"
+          }
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·28",
+            "provisional": true,
+            "figmaPath": "font/size/28"
+          }
+        }
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·32",
+            "provisional": true,
+            "figmaPath": "font/size/32"
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·36",
+            "provisional": true,
+            "figmaPath": "font/size/36"
+          }
+        }
+      }
+    },
+    "weight": {
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·粗体",
+            "provisional": true,
+            "figmaPath": "font/weight/bold"
+          }
+        }
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·中等",
+            "provisional": true,
+            "figmaPath": "font/weight/medium"
+          }
+        }
+      },
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·常规",
+            "provisional": true,
+            "figmaPath": "font/weight/regular"
+          }
+        }
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·半粗",
+            "provisional": true,
+            "figmaPath": "font/weight/semibold"
+          }
+        }
+      }
+    }
+  }
+}

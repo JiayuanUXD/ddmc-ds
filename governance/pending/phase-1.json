@@ -14,7 +14,7 @@
       "phase": 1,
       "kind": "rule",
       "title": "Figma 回写插件验证",
-      "summary": "回写文件 packages/tokens/dist/figma/variables.json 与操作说明 docs/guides/figma-writeback.md 已就绪；候选插件（Tokens Studio 免费版的 DTCG 导入、社区维护的变量导入插件）的实际安装导入，以及总体方案 §4.6 四项条件（免费、按路径创建更新、更新时保留已有变量、支持别名）的验证，只能由设计负责人在 Figma 桌面端操作；如果没有插件同时满足四项条件，退回兜底方案：自写最小 Figma 插件（不需要企业版）。设计负责人验证通过后关闭本项。",
+      "summary": "回写文件 packages/tokens/dist/figma/{primitive,semantic,component,composite}.json（阶段 1 final-fix-A 任务 3 起改为按 DTCG 嵌套分组的四个文件，不再是旧版单一的 figma/variables.json 扁平结构）与操作说明 docs/guides/figma-writeback.md 已就绪；候选插件（Tokens Studio 免费版的 DTCG 导入、社区维护的变量导入插件）目前都未经实际验证，实际安装导入，以及总体方案 §4.6 四项条件（免费、按路径创建更新、更新时保留已有变量、支持别名）的验证，只能由设计负责人在 Figma 桌面端操作；如果没有插件同时满足四项条件，退回兜底方案：自写最小 Figma 插件（不需要企业版）。设计负责人验证通过后关闭本项。",
       "ref": "docs/guides/figma-writeback.md"
     },
     {

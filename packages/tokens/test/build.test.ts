@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { build } from '../scripts/build.js'
+import { build, requireFirstUtility } from '../scripts/build.js'
 
 const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REAL_SRC = join(PKG_ROOT, 'src')
@@ -23,7 +23,37 @@ function tmpSrcRepo(files: Record<string, unknown>): string {
   return dir
 }
 
+/**
+ * 独立扫描一个 tier 目录下的真实 JSON 源文件，得出它实际定义了哪些设计变量路径——不依赖
+ * build.ts 自己的 tierFromFilePath 计算，用于反向验证 tokens.json 里的 tier 字段没有算错
+ * （阶段 1 任务 6：build.test.ts 曾经的 `expectedDir` 是个没有实际用到的死断言）。
+ */
+function collectTokenPathsFromDir(dir: string): Set<string> {
+  const paths = new Set<string>()
+  function walkNode(node: unknown, prefix: string[]): void {
+    if (!node || typeof node !== 'object') return
+    if ('$type' in (node as Record<string, unknown>)) {
+      paths.add(prefix.join('.'))
+      return
+    }
+    for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+      if (key.startsWith('$')) continue
+      walkNode(value, [...prefix, key])
+    }
+  }
+  function walkDir(d: string): void {
+    for (const entry of readdirSync(d, { withFileTypes: true })) {
+      const full = join(d, entry.name)
+      if (entry.isDirectory()) walkDir(full)
+      else if (entry.isFile() && entry.name.endsWith('.json')) walkNode(JSON.parse(readFileSync(full, 'utf8')), [])
+    }
+  }
+  walkDir(dir)
+  return paths
+}
+
 // ── 接口 A：设计变量清单 zod 校验 ──────────────────────────────────
+const themeKeySchema = z.object({ namespace: z.string().min(1), key: z.string().min(1) })
 const tokenEntrySchema = z.object({
   path: z.string(),
   cssVar: z.string().regex(/^--[\w-]+$/),
@@ -35,6 +65,7 @@ const tokenEntrySchema = z.object({
   provisional: z.boolean(),
   figmaPath: z.string(),
   utilities: z.array(z.string()).optional(),
+  themeKey: themeKeySchema.optional(),
 })
 const tokenManifestSchema = z.object({
   version: z.literal(1),
@@ -55,7 +86,10 @@ describe('build（真实源目录 → 临时输出目录）', () => {
   })
 
   it('构建成功，产物齐全', () => {
-    for (const f of ['tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json', 'figma/variables.json']) {
+    for (const f of [
+      'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json',
+      'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
+    ]) {
       expect(existsSync(join(outDir, f)), `缺少产物 ${f}`).toBe(true)
     }
   })
@@ -105,13 +139,19 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
     const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
+    // tier 与源目录一致：独立扫描 src/{primitive,semantic,component} 下的真实 JSON 源文件得出每个
+    // 路径实际定义在哪个目录，而不是信任 build.ts 自己算出来的 tier（阶段 1 任务 6）
+    const pathsByTier = {
+      primitive: collectTokenPathsFromDir(join(REAL_SRC, 'primitive')),
+      semantic: collectTokenPathsFromDir(join(REAL_SRC, 'semantic')),
+      component: collectTokenPathsFromDir(join(REAL_SRC, 'component')),
+    } as const
+
     for (const t of manifest.tokens) {
       expect(t.label.length, `${t.path} 缺少中文名`).toBeGreaterThan(0)
-      const expectedDir = t.tier === 'primitive' ? 'primitive' : t.tier === 'semantic' ? 'semantic' : 'component'
-      // tier 与源目录一致：通过 figmaPath/path 与 tier 三者自洽即可，这里直接检查 cssVar 与 path 的映射关系
       expect(t.cssVar).toBe(`--${t.path.replace(/\./g, '-')}`)
       expect(t.figmaPath).toBe(t.path.replace(/\./g, '/'))
-      void expectedDir
+      expect(pathsByTier[t.tier].has(t.path), `${t.path} 的 tier 是 ${t.tier}，但 src/${t.tier}/ 下找不到这个路径`).toBe(true)
     }
 
     const textPrimary = byPath.get('color.text.primary')
@@ -123,18 +163,39 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(green500!.tier).toBe('primitive')
   })
 
-  it('figma/variables.json 按级别分三个集合，语义值保留别名写法', () => {
-    const fig = JSON.parse(readFileSync(join(outDir, 'figma/variables.json'), 'utf8'))
-    expect(fig.collections).toBeTruthy()
-    expect(Object.keys(fig.collections).sort()).toEqual(['Component', 'Primitive', 'Semantic'])
-    const semanticTextPrimary = fig.collections.Semantic['color/text/primary']
-    expect(semanticTextPrimary).toBeTruthy()
-    expect(semanticTextPrimary.$value).toBe('{color.neutral.900}')
+  it('渐变变量还原 ddds 的真实角度与色标位置，不再统一按 90deg/两段生成（阶段 1 任务 1）', () => {
+    const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+    // 语义层：按钮品牌渐变实测就是 90deg（bg-gradient-to-r），首尾各占 0%/100%
+    expect(css).toContain('--gradient-brand: linear-gradient(90deg, #24D64E 0%, #2DBA59 100%);')
+    // 促销栏「膨胀」「TOP」：ddds 是 180deg 竖向渐变，TOP 还有一个 55% 的中间色标
+    expect(css).toContain('--promo-bar-surge-bg: linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%);')
+    expect(css).toContain('--promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);')
+    // 优惠券卡片：斜向小角度渐变与非对称色标位置，cta-bg 的第二个色标超过 100%（合法 CSS，原样还原）
+    expect(css).toContain('--coupon-card-member-bg: linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%);')
+    expect(css).toContain('--coupon-card-member-button-bg: linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%);')
+    expect(css).toContain('--coupon-card-regular-bg: linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%);')
+    expect(css).toContain('--coupon-card-cta-bg: linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%);')
+    expect(css).toContain('--coupon-card-expand-bg: linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%);')
+    // 标题前标签「新品」渐变：ddds 也是 90deg
+    expect(css).toContain('--title-tag-gradient-new: linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%);')
+  })
+
+  it('space.9/size.9 与 radius 变量都带 themeKey，标注对应的 Tailwind 主题命名空间（阶段 1 任务 5）', () => {
+    const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
+    const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
+    expect(byPath.get('space.9')?.themeKey).toEqual({ namespace: 'spacing', key: '9' })
+    expect(byPath.get('size.9')?.themeKey).toEqual({ namespace: 'spacing', key: '9' })
+    expect(byPath.get('radius.card')?.themeKey).toEqual({ namespace: 'radius', key: 'card' })
+    // radius.smoothing 是 number 类型的平滑度系数，不进 theme.css，不该有 themeKey
+    expect(byPath.get('radius.smoothing')?.themeKey).toBeUndefined()
   })
 
   it('产物新鲜度：临时构建结果与仓库中提交的 dist/ 逐文件一致（忽略 generatedAt）', () => {
     expect(existsSync(REAL_DIST), '仓库中缺少已提交的 packages/tokens/dist/，请先运行 pnpm tokens:build').toBe(true)
-    for (const f of ['tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'figma/variables.json']) {
+    for (const f of [
+      'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts',
+      'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
+    ]) {
       const committed = readFileSync(join(REAL_DIST, f), 'utf8')
       const fresh = readFileSync(join(outDir, f), 'utf8')
       expect(fresh, `${f} 与已提交产物不一致，请重新运行 pnpm tokens:build`).toBe(committed)
@@ -166,5 +227,156 @@ describe('build：校验缺少中文名时构建失败', () => {
       rmSync(srcDir, { recursive: true, force: true })
       rmSync(outDir, { recursive: true, force: true })
     }
+  })
+})
+
+/** 用临时源目录跑一次 build()，跑完（不论成功失败）自动清理临时目录；返回 build() 的结果（含拒绝） */
+async function withTmpBuild<T>(files: Record<string, unknown>, fn: (outDir: string) => Promise<T> | T): Promise<T> {
+  const srcDir = tmpSrcRepo(files)
+  const outDir = tmpOutDir()
+  try {
+    await build({ srcDir, outDir })
+    return await fn(outDir)
+  } finally {
+    rmSync(srcDir, { recursive: true, force: true })
+    rmSync(outDir, { recursive: true, force: true })
+  }
+}
+/** 只关心 build() 是否拒绝、拒绝信息是什么，不需要构建产物 */
+function expectBuildRejects(files: Record<string, unknown>) {
+  const srcDir = tmpSrcRepo(files)
+  const outDir = tmpOutDir()
+  const cleanup = () => {
+    rmSync(srcDir, { recursive: true, force: true })
+    rmSync(outDir, { recursive: true, force: true })
+  }
+  return expect(build({ srcDir, outDir }).finally(cleanup)).rejects
+}
+
+// 一个完全合法、不参与任何冲突的基础色，混进每个 fixture 里，确认冲突检查不会误伤无关变量
+const OK_COLOR = {
+  'primitive/ok-color.json': { color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' } } } } },
+}
+
+describe('build：设计变量冲突/定义不完整时构建失败（架构风险 #2，阶段 1 任务 4）', () => {
+  it('两个不同路径的取值想生成同一个 Tailwind 工具类、但取值不同时报中文错误并点名两个路径', async () => {
+    // 复刻仓库里 color.bg.brand-subtle / color.brand.subtle 这种"单前缀词" vs "三态类目词" 都会
+    // 算出同一个工具类名的既有模式，但故意取不同的颜色，验证的是"取值不同必须报错"这条新规则
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/clash.json': {
+        color: {
+          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } } } },
+          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } } } },
+        },
+      },
+    }).toThrow(/color\.bg\.brand-clash-x/)
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/clash.json': {
+        color: {
+          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } } } },
+          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } } } },
+        },
+      },
+    }).toThrow(/color\.brand\.clash-x/)
+  })
+
+  it('两个不同路径想生成同一个工具类、取值相同时静默去重（沿用既有的 bg-brand-subtle 式约定），不报错', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'component/same.json': {
+          color: {
+            brand: { 'same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·brand' } } } },
+            bg: { 'brand-same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·bg' } } } },
+          },
+        },
+      },
+      (outDir) => {
+        const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+        const byPath = new Map(manifest.tokens.map((t: { path: string; utilities?: string[] }) => [t.path, t.utilities]))
+        expect(byPath.get('color.bg.brand-same-x')).toEqual(['bg-brand-same-x'])
+        expect(byPath.get('color.brand.same-x')).toEqual(expect.arrayContaining(['text-brand-same-x', 'border-brand-same-x']))
+        expect(byPath.get('color.brand.same-x')).not.toContain('bg-brand-same-x')
+      },
+    )
+  })
+
+  it('点号与连字符转换后两个不同路径撞出同一个 CSS 变量名时报中文错误并点名两个路径', async () => {
+    // "widget.foo-bar"（单段内带连字符）与 "widget.foo.bar"（两段）都会得到 --widget-foo-bar
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/widget.json': {
+        widget: {
+          'foo-bar': { $type: 'number', $value: 1, $extensions: { 'com.ddmc': { label: '撞名 A' } } },
+          foo: { bar: { $type: 'number', $value: 2, $extensions: { 'com.ddmc': { label: '撞名 B' } } } },
+        },
+      },
+    }).toThrow(/widget\.foo-bar[\s\S]*widget\.foo\.bar|widget\.foo\.bar[\s\S]*widget\.foo-bar/)
+  })
+
+  it('space.<n> 与 size.<n> 折进同一个 Tailwind 间距主题键、但取值不同时报中文错误并点名两个路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'semantic/space-x.json': { space: { 'clash9': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '间距冲突' } } } } },
+      'semantic/size-x.json': { size: { 'clash9': { $type: 'dimension', $value: '10px', $extensions: { 'com.ddmc': { label: '尺寸冲突' } } } } },
+    }).toThrow(/space\.clash9[\s\S]*size\.clash9|size\.clash9[\s\S]*space\.clash9/)
+  })
+
+  it('渐变变量缺少 $extensions["com.ddmc"].angle 时报中文错误并点名路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/badgrad.json': {
+        badgrad: {
+          test: {
+            $type: 'gradient',
+            $value: [{ color: '#ffffff', position: 0 }, { color: '#000000', position: 1 }],
+            $extensions: { 'com.ddmc': { label: '坏渐变' } },
+          },
+        },
+      },
+    }).toThrow(/badgrad\.test[\s\S]*angle/)
+  })
+
+  it('渐变变量的 $value 不是合法的色标数组时报中文错误并点名路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/badgrad2.json': {
+        badgrad2: {
+          test: {
+            $type: 'gradient',
+            $value: ['#ffffff', '#000000'],
+            $extensions: { 'com.ddmc': { label: '坏渐变2', angle: 90 } },
+          },
+        },
+      },
+    }).toThrow(/badgrad2\.test/)
+  })
+})
+
+describe('requireFirstUtility：z/opacity 工具类循环取不到 utilities 时报清晰的中文错误（阶段 1 任务 6）', () => {
+  // z/opacity 目前按 computeUtilities 的规则总会有 utilities，构造一个缺失 utilities 的 TokenEntry
+  // 属于"万一出现"的兜底场景，不代表真实数据会走到这里——见 build.ts 里 requireFirstUtility 的注释。
+  it('utilities 缺失时抛出中文错误，点名变量路径与用途，而不是原生的 TypeError', () => {
+    const fakeEntry = {
+      path: 'z.fake', cssVar: '--z-fake', tier: 'semantic', type: 'number', value: 5, label: '假 z', provisional: false, figmaPath: 'z/fake',
+    } as Parameters<typeof requireFirstUtility>[0]
+    expect(() => requireFirstUtility(fakeEntry, 'z-index')).toThrow(/z\.fake/)
+    expect(() => requireFirstUtility(fakeEntry, 'z-index')).toThrow(/z-index/)
+  })
+
+  it('utilities 是空数组时同样报错（而不是把 undefined 当成合法工具类名）', () => {
+    const fakeEntry = {
+      path: 'opacity.fake', cssVar: '--opacity-fake', tier: 'semantic', type: 'number', value: 0.5, label: '假 opacity', provisional: false, figmaPath: 'opacity/fake', utilities: [],
+    } as Parameters<typeof requireFirstUtility>[0]
+    expect(() => requireFirstUtility(fakeEntry, 'opacity')).toThrow(/opacity\.fake/)
+  })
+
+  it('utilities 存在时正常返回第一个工具类名', () => {
+    const fakeEntry = {
+      path: 'opacity.ok', cssVar: '--opacity-ok', tier: 'semantic', type: 'number', value: 0.5, label: '正常 opacity', provisional: false, figmaPath: 'opacity/ok', utilities: ['opacity-ok'],
+    } as Parameters<typeof requireFirstUtility>[0]
+    expect(requireFirstUtility(fakeEntry, 'opacity')).toBe('opacity-ok')
   })
 })

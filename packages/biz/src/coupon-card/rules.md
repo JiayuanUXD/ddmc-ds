@@ -44,8 +44,9 @@
 
 - 会员券（金色系）与普通券（红色系）的描边、分隔线、背景渐变、按钮渐变全部来自
   `packages/tokens/src/component/coupon-card.json` 登记的组件值，具体取值与登记理由见该文件
-- 渐变统一按本系统的 90deg 约定生成（阶段 1 任务 1 既有约定），与 ddds 原始的斜向渐变角度相比，
-  视觉差异可忽略
+- 渐变已还原 ddds 原始的斜向角度与真实色标位置（`member-bg`/`regular-bg` 的 -1.07deg/-0.91deg、
+  `member-button-bg` 的 92.53deg、`cta-bg`/`expand-bg` 的 -70.14deg/-70.66deg），
+  不再统一按构建默认的 90deg 简化，具体取值见 `packages/tokens/src/component/coupon-card.json`
 - 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸
 - **卡片/信息区最小高度**：面额区与信息区外层都引用 `coupon-card.panel-min-height`（99px），信息区
   里标题/剩余提示/说明这一段（不含"使用范围"）引用 `coupon-card.content-min-height`（71px），

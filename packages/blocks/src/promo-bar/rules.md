@@ -49,9 +49,8 @@ ddds 的券字段是 `z.union([z.string(), z.object({文字,样式})])`，字符
 - **"TOP"/"膨胀"标签文字**：ddds 是斜体+粗体。新实现统一用常规字重、非斜体的 `type-standard-12`/
   `type-standard-11`——语义层没有 11/12px 的 medium 字重变体，新增专属组件值的收益太小（只影响
   两个小标签的装饰性字重），予以简化。
-- **渐变方向**：组件值的 `gradient` 类型统一按 90deg（水平）生成，与 ddds 原始的 180deg（竖直）
-  不同方向；这是全仓库渐变 token 的既有约定（`coupon-card.json` 的渐变同样如此），不是本楼层
-  专属的简化。
+- **渐变方向**：`surge-bg`/`top-tag-bg` 已还原 ddds 原始的 180deg（竖直）角度与真实色标位置
+  （见 `packages/tokens/src/component/promo-bar.json`），不再统一按构建默认的 90deg 简化。
 
 ## 示例
 

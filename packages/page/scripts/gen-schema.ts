@@ -3,7 +3,7 @@
 // 作用的函数（供测试用freshness 校验），文件末尾的 CLI 入口只在直接执行本脚本时才落盘。
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pageConfigSchema } from '../src/schema.js'
 import { z } from '../src/zod-zh.js'
 
@@ -11,7 +11,7 @@ export function buildPageSchema(): unknown {
   return z.toJSONSchema(pageConfigSchema, { unrepresentable: 'any' })
 }
 
-const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
 if (isMain) {
   const pkgRoot = fileURLToPath(new URL('..', import.meta.url))
   const outPath = join(pkgRoot, 'schema', 'page.schema.json')

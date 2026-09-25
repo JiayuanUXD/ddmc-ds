@@ -385,114 +385,122 @@
     "brand": {
       "$type": "gradient",
       "$value": [
-        "#24D64E",
-        "#2DBA59"
+        { "color": "#24D64E", "position": 0 },
+        { "color": "#2DBA59", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·品牌",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变"
+      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变（`bg-gradient-to-r`，即 90deg，首尾各占 0%/100%）"
     },
     "promo-red": {
       "$type": "gradient",
       "$value": [
-        "#FF5758",
-        "#EF3D3E"
+        { "color": "#FF5758", "position": 0 },
+        { "color": "#EF3D3E", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销红",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.red01"
+      "$description": "旧仓库 gradient.red01；ddds 里只导出未被任何组件以渐变形式实际渲染，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%"
     },
     "promo-red-strong": {
       "$type": "gradient",
       "$value": [
-        "#FF5F5F",
-        "#FF3333"
+        { "color": "#FF5F5F", "position": 0 },
+        { "color": "#FF3333", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销红·强",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.red02"
+      "$description": "旧仓库 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "promo-orange": {
       "$type": "gradient",
       "$value": [
-        "#FF9633",
-        "#FF7A00"
+        { "color": "#FF9633", "position": 0 },
+        { "color": "#FF7A00", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销橙",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.orange02"
+      "$description": "旧仓库 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "promo-yellow": {
       "$type": "gradient",
       "$value": [
-        "#FFC745",
-        "#FFB51C"
+        { "color": "#FFC745", "position": 0 },
+        { "color": "#FFB51C", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销黄",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.yellow"
+      "$description": "旧仓库 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-green-deep": {
       "$type": "gradient",
       "$value": [
-        "#075A57",
-        "#071919"
+        { "color": "#075A57", "position": 0 },
+        { "color": "#071919", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员绿·深",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.green1"
+      "$description": "旧仓库 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-green": {
       "$type": "gradient",
       "$value": [
-        "#128840",
-        "#128840"
+        { "color": "#128840", "position": 0 },
+        { "color": "#128840", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员绿",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.green2（首尾同色）"
+      "$description": "旧仓库 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-gold": {
       "$type": "gradient",
       "$value": [
-        "#FFE4A1",
-        "#E9BF5D"
+        { "color": "#FFE4A1", "position": 0 },
+        { "color": "#E9BF5D", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员金",
-          "provisional": true
+          "provisional": true,
+          "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.gold1"
+      "$description": "旧仓库 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     }
   }
 }

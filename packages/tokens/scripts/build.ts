@@ -1,8 +1,8 @@
 // 设计变量构建脚本：读取 src/{primitive,semantic,component}/**/*.json（DTCG 格式），
-// 用 Style Dictionary 5 解析别名，输出 dist/ 下的 CSS 变量、Tailwind v4 主题、TS 常量、清单与 Figma 回写文件。
+// 用 Style Dictionary 5 解析别名，输出 dist/ 下的 CSS 变量、Tailwind v4 主题、TS 常量、清单与多份 Figma 回写文件。
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
 
 export interface BuildOptions {
@@ -11,6 +11,18 @@ export interface BuildOptions {
 }
 
 type Tier = 'primitive' | 'semantic' | 'component'
+
+/**
+ * 该变量对应的 Tailwind 主题键（阶段 1 任务 5）：命名空间 + 主题内的键名，与 `theme.css` 里
+ * `@theme` 块实际生成的 `--<namespace>-<key>` 一一对应。用于给下游消费者（如页面清单）把
+ * `p-9`/`gap-18`/`rounded-14` 这类"数值阶梯"类名映射回设计变量——这类变量对应的不是单一固定
+ * 类名（不适合塞进 `utilities`），而是一整族共享同一个 Tailwind 主题键的类名前缀
+ * （见 `packages/tokens/README.md` 的对照表）。
+ */
+interface ThemeKey {
+  namespace: string
+  key: string
+}
 
 interface TokenEntry {
   path: string
@@ -23,6 +35,7 @@ interface TokenEntry {
   provisional: boolean
   figmaPath: string
   utilities?: string[]
+  themeKey?: ThemeKey
 }
 
 interface TokenManifest {
@@ -52,16 +65,19 @@ function tierFromFilePath(filePath: string, srcDir: string): Tier {
 interface ExtShape {
   label?: string
   provisional?: boolean
+  /** 渐变角度（单位 deg），仅 `$type: "gradient"` 的变量需要（阶段 1 任务 1） */
+  angle?: number
+}
+
+/** 渐变色标：DTCG `$value` 数组的元素形状，`position` 是 0..1 的小数（对应 CSS 百分比 / 100） */
+interface GradientStop {
+  color: string
+  position: number
 }
 
 function getExt(token: { [key: string]: unknown }): ExtShape {
   const extensions = token['$extensions'] as Record<string, unknown> | undefined
   return (extensions?.['com.ddmc'] as ExtShape | undefined) ?? {}
-}
-
-/** 该值（或别名字符串）是否是纯别名引用，如 "{color.green.500}" */
-function isAliasRef(v: unknown): v is string {
-  return typeof v === 'string' && v.startsWith('{') && v.endsWith('}')
 }
 
 // ── 颜色 utility 生成规则（阶段方案 §3.3） ──────────────────────────
@@ -99,13 +115,48 @@ function computeUtilities(path: string[], type: string): string[] | undefined {
   return undefined
 }
 
-function cssValue(value: unknown, type: string): string {
+// ── Tailwind 主题键计算（阶段 1 任务 5） ────────────────────────────
+// 与 buildThemeCss 里 `@theme` 块实际生成的命名空间一一对应：space.*/size.* 两种源都折进
+// Tailwind 统一的 spacing 阶梯（Tailwind v4 下 p-*/m-*/gap-*/w-*/h-*/size-*/inset-*… 都读这一个
+// 主题键，没有单独的 --size-* 命名空间），因此两者的 namespace 都是 "spacing"，不是 "size"。
+function computeThemeKey(path: string[], type: string): ThemeKey | undefined {
+  if (type === 'dimension' && (path[0] === 'space' || path[0] === 'size')) {
+    return { namespace: 'spacing', key: path.slice(1).join('-') }
+  }
+  if (type === 'dimension' && path[0] === 'radius') {
+    return { namespace: 'radius', key: path.slice(1).join('-') }
+  }
+  if (type === 'dimension' && path[0] === 'blur') {
+    return { namespace: 'blur', key: path.slice(1).join('-') }
+  }
+  if (path[0] === 'shadow') {
+    return { namespace: 'shadow', key: path.slice(1).join('-') }
+  }
+  if (path[0] === 'font' && path[1] === 'family') {
+    return { namespace: 'font', key: path[2]! }
+  }
+  return undefined
+}
+
+/**
+ * 渐变色标的百分比格式化：`position`（0..1 小数）× 100 后可能有浮点误差（如 0.55×100 =
+ * 55.00000000000001），四舍五入到 6 位小数再转字符串消除误差，同时不产生多余的尾部 0
+ * （JS 数字转字符串本身就是"最短可回读"表示）。
+ */
+function formatGradientStopPercent(position: number): string {
+  const pct = Math.round(position * 100 * 1e6) / 1e6
+  return `${pct}%`
+}
+
+function cssValue(value: unknown, type: string, angle?: number): string {
   if (type === 'shadow' && value && typeof value === 'object') {
     const s = value as { offsetX: string; offsetY: string; blur: string; spread: string; color: string }
     return `${s.offsetX} ${s.offsetY} ${s.blur} ${s.spread} ${s.color}`
   }
   if (type === 'gradient' && Array.isArray(value)) {
-    return `linear-gradient(90deg, ${value[0]}, ${value[1]})`
+    const stops = value as GradientStop[]
+    const stopStrs = stops.map((s) => `${s.color} ${formatGradientStopPercent(s.position)}`)
+    return `linear-gradient(${angle}deg, ${stopStrs.join(', ')})`
   }
   if (type === 'typography' && value && typeof value === 'object') {
     // CSS 的 font 简写：font: <font-weight> <font-size>/<line-height> <font-family>;
@@ -129,26 +180,55 @@ export async function build(options: BuildOptions): Promise<void> {
 
   const dictionary = await sd.getPlatformTokens('all')
 
-  // ── 校验：每个变量必须有中文名 ────────────────────────────────
+  // ── 校验：每个变量必须有中文名；渐变必须声明角度与合法的色标数组 ──────
   const missingLabels: string[] = []
+  const badGradients: string[] = []
   for (const token of dictionary.allTokens) {
     const ext = getExt(token)
-    if (!ext.label || ext.label.trim() === '') missingLabels.push(`${token.path.join('.')}（${token.filePath}）`)
+    const dotted = (token.path as string[]).join('.')
+    if (!ext.label || ext.label.trim() === '') missingLabels.push(`${dotted}（${token.filePath}）`)
+    if (token.$type === 'gradient') {
+      if (typeof ext.angle !== 'number' || !Number.isFinite(ext.angle)) {
+        badGradients.push(`${dotted}：缺少 $extensions["com.ddmc"].angle（渐变角度，单位 deg）`)
+      }
+      const stops = token.$value as unknown
+      const stopsValid = Array.isArray(stops) && stops.length > 0
+        && stops.every((s) => s && typeof s === 'object' && typeof (s as GradientStop).color === 'string' && typeof (s as GradientStop).position === 'number')
+      if (!stopsValid) {
+        badGradients.push(`${dotted}：$value 必须是 [{ color, position }, …] 形式的非空渐变色标数组`)
+      }
+    }
   }
   if (missingLabels.length > 0) {
     throw new Error(`以下设计变量缺少中文名（$extensions["com.ddmc"].label）：\n${missingLabels.map((m) => `  - ${m}`).join('\n')}`)
   }
+  if (badGradients.length > 0) {
+    throw new Error(`以下渐变设计变量定义不完整：\n${badGradients.map((m) => `  - ${m}`).join('\n')}`)
+  }
 
-  // ── 组装 TokenEntry ──────────────────────────────────────────
+  // ── 组装 TokenEntry；顺带检查 CSS 变量名撞名（架构风险 #2）────────
+  // path 里的点号与段内连字符转换成 CSS 变量名时都变成 "-"，两个不同路径理论上可能撞出同一个
+  // cssVar（如 "a.b-c" 与 "a.b.c" 都会得到 --a-b-c）；一旦发生，后写入的会静默覆盖前一个的 CSS
+  // 变量声明，且两者共用同一个 theme.css 主题键，必须在构建期直接报错，而不是让某个变量的取值
+  // 神秘"消失"。
+  const cssVarOwner = new Map<string, string>()
+  const gradientAngleByPath = new Map<string, number>()
   const entries: TokenEntry[] = dictionary.allTokens.map((token) => {
     const path = token.path as string[]
     const dotted = path.join('.')
     const type = (token.$type as string) ?? 'string'
     const ext = getExt(token)
     const tier = tierFromFilePath(token.filePath as string, srcDir)
+    const cssVar = `--${path.join('-')}`
+    const owner = cssVarOwner.get(cssVar)
+    if (owner && owner !== dotted) {
+      throw new Error(`设计变量 ${owner} 与 ${dotted} 会生成同一个 CSS 变量 ${cssVar}（点号与连字符转换后撞名），请给其中一个改名`)
+    }
+    cssVarOwner.set(cssVar, dotted)
+    if (type === 'gradient') gradientAngleByPath.set(dotted, ext.angle!)
     const entry: TokenEntry = {
       path: dotted,
-      cssVar: `--${path.join('-')}`,
+      cssVar,
       tier,
       type,
       value: token.$value,
@@ -159,19 +239,37 @@ export async function build(options: BuildOptions): Promise<void> {
     if (token.$description) entry.description = token.$description as string
     const utilities = computeUtilities(path, type)
     if (utilities) entry.utilities = utilities
+    const themeKey = computeThemeKey(path, type)
+    if (themeKey) entry.themeKey = themeKey
     return entry
   })
   entries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
 
+  const entryCssValue = (e: TokenEntry): string => cssValue(e.value, e.type, e.type === 'gradient' ? gradientAngleByPath.get(e.path) : undefined)
+
   // 部分语义值互为别名（如 color.bg.brand-subtle 与 color.brand.subtle 同值），
   // 两者按各自类别规则都会想生成同名工具类（如 bg-brand-subtle）。按排序后的路径顺序，
   // 先出现的那个「拥有」这个工具类名，后出现的从自己的 utilities 里去掉，避免 theme.css 出现重复的
-  // @utility 同名定义，也让 tokens.json 的 utilities 字段与 theme.css 实际生成的内容保持一致。
-  const claimedUtilities = new Set<string>()
+  // @utility 同名定义，也让 tokens.json 的 utilities 字段与 theme.css 实际生成的内容保持一致——
+  // 但这只在两者取值确实相同时才安全；取值不同却抢占同一个工具类名，说明命名出了差错，必须报错
+  // 而不是让其中一个的样式被另一个悄悄顶替（架构风险 #2）。
+  const claimedUtilities = new Map<string, { path: string; cssVal: string }>()
   for (const e of entries) {
     if (!e.utilities) continue
-    const kept = e.utilities.filter((u) => !claimedUtilities.has(u))
-    for (const u of kept) claimedUtilities.add(u)
+    const thisVal = entryCssValue(e)
+    const kept: string[] = []
+    for (const u of e.utilities) {
+      const existing = claimedUtilities.get(u)
+      if (!existing) {
+        claimedUtilities.set(u, { path: e.path, cssVal: thisVal })
+        kept.push(u)
+        continue
+      }
+      if (existing.cssVal !== thisVal) {
+        throw new Error(`设计变量 ${existing.path} 与 ${e.path} 都想生成工具类 ${u}，但取值不同（${existing.cssVal} / ${thisVal}），请给其中一个改名`)
+      }
+      // 取值相同：静默去重，沿用先出现的那个（如 color.bg.brand-subtle 与 color.brand.subtle）
+    }
     if (kept.length > 0) e.utilities = kept
     else delete e.utilities
   }
@@ -180,7 +278,7 @@ export async function build(options: BuildOptions): Promise<void> {
 
   // ── tokens.css：:root 下语义值 + 组件值（已解析，不出现原始值变量） ──
   const nonPrimitive = entries.filter((e) => e.tier !== 'primitive')
-  const tokensCssLines = nonPrimitive.map((e) => `  ${e.cssVar}: ${cssValue(e.value, e.type)};`)
+  const tokensCssLines = nonPrimitive.map((e) => `  ${e.cssVar}: ${entryCssValue(e)};`)
   const tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
 
   // ── primitives.css：只含原始值，供文档站设计变量页使用 ──────────
@@ -200,8 +298,8 @@ export async function build(options: BuildOptions): Promise<void> {
   // ── tokens.json：共享接口 A ──────────────────────────────────
   const manifest: TokenManifest = { version: 1, generatedAt: new Date().toISOString(), tokens: entries }
 
-  // ── figma/variables.json：按级别分三个集合，语义/组件保留别名写法 ──
-  const figmaJson = buildFigmaVariables(entries, rawByPath)
+  // ── figma/{primitive,semantic,component,composite}.json：嵌套 DTCG 回写文件 ──
+  const figmaFiles = buildFigmaWriteback(entries, rawByPath, gradientAngleByPath)
 
   writeFile(join(outDir, 'tokens.css'), tokensCss)
   writeFile(join(outDir, 'primitives.css'), primitivesCss)
@@ -209,7 +307,10 @@ export async function build(options: BuildOptions): Promise<void> {
   writeFile(join(outDir, 'index.js'), indexJs)
   writeFile(join(outDir, 'index.d.ts'), indexDts)
   writeFile(join(outDir, 'tokens.json'), JSON.stringify(manifest, null, 2) + '\n')
-  writeFile(join(outDir, 'figma/variables.json'), JSON.stringify(figmaJson, null, 2) + '\n')
+  writeFile(join(outDir, 'figma/primitive.json'), JSON.stringify(figmaFiles.primitive, null, 2) + '\n')
+  writeFile(join(outDir, 'figma/semantic.json'), JSON.stringify(figmaFiles.semantic, null, 2) + '\n')
+  writeFile(join(outDir, 'figma/component.json'), JSON.stringify(figmaFiles.component, null, 2) + '\n')
+  writeFile(join(outDir, 'figma/composite.json'), JSON.stringify(figmaFiles.composite, null, 2) + '\n')
 }
 
 function writeFile(path: string, content: string): void {
@@ -226,40 +327,41 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   lines.push('  --*: initial;')
   lines.push('')
 
-  // spacing：space.* 与 size.* 的并集（阶梯 + 带用途），去重按 tail
-  const spacing = new Map<string, string>()
+  // spacing：space.* 与 size.* 的并集（阶梯 + 带用途），按 themeKey 对齐、去重按 key。
+  // space.<n> 与 size.<n> 折进同一个 --spacing-<n>，两者原本就该别名同一个 dimension.<n>、取值
+  // 相同；万一将来谁改错、取值对不上，last-wins 会让其中一个的样式悄悄失效，必须报错（架构风险 #2）。
+  const spacing = new Map<string, { path: string; value: string }>()
   for (const e of nonPrimitive) {
-    if (e.type !== 'dimension') continue
-    const path = e.path.split('.')
-    if (path[0] !== 'space' && path[0] !== 'size') continue
-    const tail = path.slice(1).join('-')
-    spacing.set(tail, cssValue(e.value, e.type))
+    if (e.themeKey?.namespace !== 'spacing') continue
+    const key = e.themeKey.key
+    const value = cssValue(e.value, e.type)
+    const existing = spacing.get(key)
+    if (existing && existing.value !== value) {
+      throw new Error(`设计变量 ${existing.path} 与 ${e.path} 都想生成 Tailwind 间距 --spacing-${key}，但取值不同（${existing.value} / ${value}），请给其中一个改名`)
+    }
+    spacing.set(key, { path: e.path, value })
   }
-  for (const [tail, value] of spacing) lines.push(`  --spacing-${tail}: ${value};`)
+  for (const [key, { value }] of spacing) lines.push(`  --spacing-${key}: ${value};`)
   lines.push('')
 
   // radius
   for (const e of nonPrimitive) {
-    if (e.type !== 'dimension') continue
-    const path = e.path.split('.')
-    if (path[0] !== 'radius') continue
-    lines.push(`  --radius-${path.slice(1).join('-')}: ${cssValue(e.value, e.type)};`)
+    if (e.themeKey?.namespace !== 'radius') continue
+    lines.push(`  --radius-${e.themeKey.key}: ${cssValue(e.value, e.type)};`)
   }
   lines.push('')
 
   // shadow
   for (const e of nonPrimitive) {
-    const path = e.path.split('.')
-    if (path[0] !== 'shadow') continue
-    lines.push(`  --shadow-${path.slice(1).join('-')}: ${cssValue(e.value, e.type)};`)
+    if (e.themeKey?.namespace !== 'shadow') continue
+    lines.push(`  --shadow-${e.themeKey.key}: ${cssValue(e.value, e.type)};`)
   }
   lines.push('')
 
   // blur
   for (const e of nonPrimitive) {
-    const path = e.path.split('.')
-    if (path[0] !== 'blur') continue
-    lines.push(`  --blur-${path.slice(1).join('-')}: ${cssValue(e.value, e.type)};`)
+    if (e.themeKey?.namespace !== 'blur') continue
+    lines.push(`  --blur-${e.themeKey.key}: ${cssValue(e.value, e.type)};`)
   }
   lines.push('')
 
@@ -309,7 +411,7 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   // ── z-index @utility ─────────────────────────────────────────
   for (const e of nonPrimitive) {
     if (e.path.split('.')[0] !== 'z') continue
-    const u = e.utilities![0]!
+    const u = requireFirstUtility(e, 'z-index')
     lines.push(`@utility ${u} {`)
     lines.push(`  z-index: var(${e.cssVar});`)
     lines.push('}')
@@ -319,13 +421,24 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   // ── opacity @utility ─────────────────────────────────────────
   for (const e of nonPrimitive) {
     if (e.path.split('.')[0] !== 'opacity') continue
-    const u = e.utilities![0]!
+    const u = requireFirstUtility(e, 'opacity')
     lines.push(`@utility ${u} {`)
     lines.push(`  opacity: var(${e.cssVar});`)
     lines.push('}')
   }
 
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n'
+}
+
+/**
+ * 取变量的第一个 Tailwind 工具类名，缺失时报中文错误而不是让 `utilities![0]!` 这种非空断言在
+ * 运行时抛出一条难懂的原生 TypeError（架构风险 #2 的收尾项）。z/opacity 这两类变量按
+ * computeUtilities 的规则总会有 utilities，这里只是给"万一没有"兜底。
+ */
+export function requireFirstUtility(e: TokenEntry, purpose: string): string {
+  const u = e.utilities?.[0]
+  if (!u) throw new Error(`设计变量 ${e.path} 缺少对应的 Tailwind 工具类名（utilities），无法生成${purpose}工具类`)
+  return u
 }
 
 // ============================================================
@@ -362,7 +475,9 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
     if (typeof v === 'string') return JSON.stringify(v)
     if (typeof v === 'number') return 'number'
     if (typeof v === 'boolean') return 'boolean'
-    if (Array.isArray(v)) return `[${v.map(() => 'string').join(', ')}]`
+    // 递归推导每个元素的类型，而不是不管三七二十一都当 string——渐变的 $value 是
+    // [{ color, position }, …]（阶段 1 任务 1），元素是对象，不是字符串。
+    if (Array.isArray(v)) return `[${v.map((el) => typeOf(el)).join(', ')}]`
     if (v && typeof v === 'object') return objType(v as Record<string, unknown>)
     return 'unknown'
   }
@@ -391,29 +506,67 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
 }
 
 // ============================================================
-// figma/variables.json
+// figma/{primitive,semantic,component,composite}.json
 // ============================================================
-function buildFigmaVariables(entries: TokenEntry[], rawByPath: Map<string, { original?: { $value?: unknown } }>): unknown {
-  const collectionName: Record<Tier, string> = { primitive: 'Primitive', semantic: 'Semantic', component: 'Component' }
-  const collections: Record<string, Record<string, unknown>> = { Primitive: {}, Semantic: {}, Component: {} }
+// 阶段 1 任务 3：旧版 figma/variables.json 把所有变量按 tier 摊平成 "collections.<Tier>['color/blue/200']"
+// 这种斜杠字符串键，DTCG 解析器没法靠"走嵌套分组"解出 {color.neutral.900} 这样的别名（它只会
+// 原样找一个叫 "color.neutral.900" 的字符串键，而不是顺着 color → neutral → 900 三层对象往下走）；
+// 而且 label 是挂在 token 对象上的非 $ 前缀字段，不符合 DTCG"token 对象只能有 $ 开头字段"的约定。
+// 新格式：按集合拆成独立文件、路径按段嵌套成对象、非 $ 元数据一律收进 $extensions["com.ddmc"]。
+const COMPOSITE_TYPES = new Set(['typography', 'shadow', 'gradient'])
+
+interface FigmaWritebackFiles {
+  primitive: Record<string, unknown>
+  semantic: Record<string, unknown>
+  component: Record<string, unknown>
+  /** typography/shadow/gradient：结构化取值，Figma 变量（Color/Number/String/Boolean）装不下，
+   * 对应的是文本/效果样式，不纳入按路径嵌套的三个"变量"集合，单独归档供参考 */
+  composite: Record<string, unknown>
+}
+
+/** 按路径段把一个 token 对象插入嵌套树；中间层是普通分组对象，叶子是 token 对象本身 */
+function insertFigmaToken(root: Record<string, unknown>, path: string[], token: Record<string, unknown>): void {
+  let cur = root
+  for (let i = 0; i < path.length - 1; i++) {
+    const seg = path[i]!
+    const next = cur[seg]
+    cur[seg] = next && typeof next === 'object' ? next : {}
+    cur = cur[seg] as Record<string, unknown>
+  }
+  cur[path.at(-1)!] = token
+}
+
+function buildFigmaWriteback(
+  entries: TokenEntry[],
+  rawByPath: Map<string, { original?: { $value?: unknown } }>,
+  gradientAngleByPath: Map<string, number>,
+): FigmaWritebackFiles {
+  const files: FigmaWritebackFiles = { primitive: {}, semantic: {}, component: {}, composite: {} }
 
   for (const e of entries) {
     const raw = rawByPath.get(e.path)
-    const rawValue = raw?.original?.$value
-    const isAlias = e.tier !== 'primitive' && (isAliasRef(rawValue) || (Array.isArray(rawValue) && rawValue.some(isAliasRef)) || (rawValue && typeof rawValue === 'object' && Object.values(rawValue).some(isAliasRef)))
-    collections[collectionName[e.tier]]![e.figmaPath] = {
-      $type: e.type,
-      $value: isAlias ? rawValue : e.value,
-      ...(e.description ? { $description: e.description } : {}),
-      label: e.label,
+    // 原始未解析的取值：别名字符串（"{color.brand.default}"）原样保留，供 DTCG 解析器自己解别名；
+    // 字面量则原始值与解析后的值相同（原始值层没有别名，两者本来就一致）。
+    const rawValue = raw?.original?.$value ?? e.value
+
+    const token: Record<string, unknown> = { $type: e.type, $value: rawValue }
+    if (e.description) token.$description = e.description
+    const ext: Record<string, unknown> = { label: e.label, provisional: e.provisional, figmaPath: e.figmaPath }
+    if (e.type === 'gradient') {
+      const angle = gradientAngleByPath.get(e.path)
+      if (angle !== undefined) ext.angle = angle
     }
+    token.$extensions = { 'com.ddmc': ext }
+
+    const target = COMPOSITE_TYPES.has(e.type) ? files.composite : files[e.tier]
+    insertFigmaToken(target, e.path.split('.'), token)
   }
 
-  return { collections }
+  return files
 }
 
 // ── CLI 入口 ─────────────────────────────────────────────────
-const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
 if (isMain) {
   const pkgRoot = fileURLToPath(new URL('..', import.meta.url))
   build({ srcDir: join(pkgRoot, 'src'), outDir: join(pkgRoot, 'dist') })

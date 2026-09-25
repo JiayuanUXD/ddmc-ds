@@ -35,25 +35,33 @@
     },
     "member-bg": {
       "$type": "gradient",
-      "$value": ["#FFF4D9", "#FFFAED"],
+      "$value": [
+        { "color": "#FFF4D9", "position": 0.096 },
+        { "color": "#FFFAED", "position": 0.635 }
+      ],
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券左侧背景渐变",
-          "provisional": true
+          "provisional": true,
+          "angle": -1.07
         }
       },
-      "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变；本系统渐变统一按构建脚本固定的 90deg 生成（阶段 1 任务 1 既有约定，语义层 gradient.* 均如此），与 ddds 原始 -1.07deg 的极小夹角、9.6%/63.5% 的渐变节点相比，视觉差异可忽略"
+      "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置"
     },
     "member-button-bg": {
       "$type": "gradient",
-      "$value": ["#FFECBE", "#F1CE7C"],
+      "$value": [
+        { "color": "#FFECBE", "position": 0.0079 },
+        { "color": "#F1CE7C", "position": 0.9918 }
+      ],
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券按钮背景渐变",
-          "provisional": true
+          "provisional": true,
+          "angle": 92.53
         }
       },
-      "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变"
+      "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置"
     },
     "regular-border": {
       "$type": "color",
@@ -68,36 +76,48 @@
     },
     "regular-bg": {
       "$type": "gradient",
-      "$value": ["#FFEDED", "#FFF0F0"],
+      "$value": [
+        { "color": "#FFEDED", "position": 0.096 },
+        { "color": "#FFF0F0", "position": 0.635 }
+      ],
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·普通券左侧背景渐变",
-          "provisional": true
+          "provisional": true,
+          "angle": -0.91
         }
       },
-      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变，90deg 归一化理由同 member-bg"
+      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置"
     },
     "cta-bg": {
       "$type": "gradient",
-      "$value": ["#FF0D01", "#FFA439"],
+      "$value": [
+        { "color": "#FF0D01", "position": 0 },
+        { "color": "#FFA439", "position": 1.1095 }
+      ],
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·去使用/立即领取按钮背景渐变",
-          "provisional": true
+          "provisional": true,
+          "angle": -70.14
         }
       },
-      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变，在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用"
+      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用"
     },
     "expand-bg": {
       "$type": "gradient",
-      "$value": ["#FF3133", "#FFA439"],
+      "$value": [
+        { "color": "#FF3133", "position": 0 },
+        { "color": "#FFA439", "position": 1 }
+      ],
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀按钮背景渐变",
-          "provisional": true
+          "provisional": true,
+          "angle": -70.66
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变"
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度"
     },
     "stamp-color": {
       "$type": "color",

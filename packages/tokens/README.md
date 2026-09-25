@@ -173,18 +173,22 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 ### 渐变 `gradient.*` / `memberGradient.*` → `gradient.*`（语义层，`$type: gradient`）
 
-| 旧名 | 新路径 | 值（首色 → 尾色） | 说明 |
-|---|---|---|---|
-| `gradient.green02` | `gradient.brand` | `#24D64E` → `#2DBA59` | 按钮 Primary 类型渐变，已核对与「按钮」组件代码一致 |
-| `gradient.red01` | `gradient.promo-red` | `#FF5758` → `#EF3D3E` | |
-| `gradient.red02` | `gradient.promo-red-strong` | `#FF5F5F` → `#FF3333` | |
-| `gradient.orange02` | `gradient.promo-orange` | `#FF9633` → `#FF7A00` | |
-| `gradient.yellow` | `gradient.promo-yellow` | `#FFC745` → `#FFB51C` | |
-| `memberGradient.green1` | `gradient.member-green-deep` | `#075A57` → `#071919` | 会员绿渐变色-1 |
-| `memberGradient.green2` | `gradient.member-green` | `#128840` → `#128840` | 会员绿渐变色-2，旧值首尾同色，原样保留 |
-| `memberGradient.gold1` | `gradient.member-gold` | `#FFE4A1` → `#E9BF5D` | 会员金渐变色-1 |
+**渐变取值形状（阶段 1 final-fix-A 任务 1 修订）**：`$value` 是 DTCG 色标数组 `[{ "color": "#…", "position": 0..1 }, …]`（`position` 是 0~1 的小数，对应 CSS 百分比 ÷ 100）；角度单独放在 `$extensions["com.ddmc"].angle`（单位 deg，CSS `linear-gradient()` 的角度约定：0deg 朝上、90deg 朝右）。构建脚本按 `linear-gradient(<angle>deg, <color> <position×100>%, …)` 拼出 `tokens.css` 里的 CSS 值——**此前的版本不读这两个字段，一律硬编码成 `linear-gradient(90deg, 首色, 尾色)`，把 ddds 里的真实角度和色标位置全部丢弃了，现在已改正**。`gradient.brand`（按钮 Primary，`bg-gradient-to-r` 即 90deg）与 `title-tag.gradient.new`（组件值，ddds 源码里也是 `linear-gradient(90deg, …)`）本来就是 90deg，两个色标各占 0%/100%，不受这次修订影响；下表「新角度」为空的几个语义渐变（`promo-red`/`promo-red-strong`/`promo-orange`/`promo-yellow`/`member-green-deep`/`member-green`/`member-gold`）在 ddds 里只是色板导出，从未被任何组件真的以渐变形式渲染过，没有可参照的真实角度，方向保留构建默认的 90deg、两个色标各占 0%/100%。
+
+| 旧名 | 新路径 | 值（首色 → 尾色） | 新角度 | 说明 |
+|---|---|---|---|---|
+| `gradient.green02` | `gradient.brand` | `#24D64E` → `#2DBA59` | 90deg | 按钮 Primary 类型渐变，已核对与「按钮」组件代码一致 |
+| `gradient.red01` | `gradient.promo-red` | `#FF5758` → `#EF3D3E` | （默认 90deg） | 未被实际渲染过，无可参照角度 |
+| `gradient.red02` | `gradient.promo-red-strong` | `#FF5F5F` → `#FF3333` | （默认 90deg） | 同上 |
+| `gradient.orange02` | `gradient.promo-orange` | `#FF9633` → `#FF7A00` | （默认 90deg） | 同上 |
+| `gradient.yellow` | `gradient.promo-yellow` | `#FFC745` → `#FFB51C` | （默认 90deg） | 同上 |
+| `memberGradient.green1` | `gradient.member-green-deep` | `#075A57` → `#071919` | （默认 90deg） | 会员绿渐变色-1；同上 |
+| `memberGradient.green2` | `gradient.member-green` | `#128840` → `#128840` | （默认 90deg） | 会员绿渐变色-2，旧值首尾同色，原样保留 |
+| `memberGradient.gold1` | `gradient.member-gold` | `#FFE4A1` → `#E9BF5D` | （默认 90deg） | 会员金渐变色-1；同上 |
 
 渐变的两个色标不是别名（不引用 `color.*` 色阶）：旧仓库这些渐变色标本身就不精确落在对应色相的阶梯上（例如 `gradient.green02` 的 `#24D64E`/`#2DBA59` 都不等于 `color.green.400`/`.500`），直接保留字面值更准确。
+
+**组件值里另有 6 个还原了 ddds 真实角度/色标位置的渐变**（也是这次修订的一部分，登记在各自的组件 JSON 里而不是这张表）：`promo-bar.surge-bg`（180deg）、`promo-bar.top-tag-bg`（180deg，多一个 55% 处的中间色标）、`coupon-card.member-bg`（-1.07deg）、`coupon-card.member-button-bg`（92.53deg）、`coupon-card.regular-bg`（-0.91deg）、`coupon-card.cta-bg`（-70.14deg，第二个色标在 110.95% 处——超过 100% 是合法 CSS，渐变在可见区域内还没到纯色就被截断）、`coupon-card.expand-bg`（-70.66deg）。
 
 ### 曾计划保留为组件局部常量、后改为组件值的颜色
 
@@ -214,7 +218,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 ## 字体、间距、圆角、阴影等其它取值
 
-- 字体：`~/App/ddds/DESIGN.md` 的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。
+- 字体：`~/App/ddds/DESIGN.md` 的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
 - 间距/尺寸/圆角：`dimension.<n>` 取 DESIGN.md 的 spacing（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与 rounded（`0/2/4/6/8/12/16/18/24/36`，均已含在上面）取值，并入 Task 4–9 要迁移的 ddds 商详组件与楼层源码中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
   - **未纳入的一次性数值**：优惠券卡片内部布局（`99`/`102`/`69`/`71`/`78` 等）、标题栏侧栏宽度 `125`、HomeIndicator 横条 `134×5`、状态栏高度 `59`（mockup 专用）等属于单个组件的专属结构尺寸，不具备跨组件复用价值，本阶段没有拉入共享的 `dimension` 阶梯，留给对应组件迁移任务时登记为组件值（`packages/tokens/src/component/`）。
   - `radius.smoothing`：旧仓库 `src/utils/squircle.ts` 只导出了三个尺寸的精确 SVG 路径（`SQUIRCLE_18/22/26`），没有单独的数值型「平滑度」常量。取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
@@ -228,6 +232,27 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 严格按阶段方案 §3.3：`@theme { --*: initial; … }` 清空默认主题，`--spacing-*` 收 `space`/`size` 阶梯与带用途间距的并集，`--radius-*`/`--shadow-*`/`--blur-*` 各自一个命名空间，颜色不进 `--color-*`（避免 `text-text-primary` 这种重复），改用手写的 `@utility`。唯一的例外是 `--font-base`/`--font-price`：`font.family.*` 没有语义层（本来就不存在 `font` 类别的语义值，见 `docs/conventions/naming.md` §2.2），但 §3.3 的 theme.css 骨架明确要求 `--font-<名>`，因此这两个变量直接从原始值进入 `theme.css`（`tokens.css`/`vars` 仍然完全不含它们，`values.primitive.font.family.*` 是唯一能拿到解析值的地方）。
 
-## Figma 回写文件（`dist/figma/variables.json`）
+## themeKey：数值阶梯类变量到 Tailwind 类名的映射（阶段 1 任务 5）
 
-`{ collections: { Primitive, Semantic, Component } }`，每个集合内是斜杠路径为键的扁平条目。语义值与组件值的 `$value` 保留别名写法（如 `"{color.green.500}"`），原始值集合里是解析后的字面量。渐变的两个色标不是别名（见上），因此语义集合里 `gradient.*` 条目的 `$value` 是字面量数组，不是别名字符串。
+`space.*`/`size.*`/`radius.*`/`shadow.*`/`blur.*`/`font.family.*` 这类"数值阶梯"变量，不像颜色/圆角单个变量那样对应一个固定的类名（`color.text.primary` → 固定的 `text-primary`），而是被 Tailwind 的一整族工具类前缀共用同一条主题刻度——`tokens.json` 里放不下"这个变量对应几十个类名前缀"，所以额外给这类变量加了 `themeKey: { namespace, key }` 字段，记录它在 `theme.css` 的 `@theme` 块里实际生成的 CSS 变量是 `--<namespace>-<key>`（与构建脚本 `computeThemeKey()` 的计算保持同步，不会跟 `theme.css` 的实际输出脱节）。
+
+`themeKey.namespace` 目前会出现的取值，以及各自被哪些 Tailwind 工具类前缀消费：
+
+| namespace | 来源 | 对应的 Tailwind 工具类前缀 |
+|---|---|---|
+| `spacing` | `space.*`、`size.*`（两者折进同一个 `--spacing-<n>`，因为 Tailwind v4 没有单独的 `--size-*` 主题命名空间，`w-*`/`h-*`/`size-*` 缺省也读 `--spacing-*`） | `p`/`px`/`py`/`pt`/`pr`/`pb`/`pl`、`m`/`mx`/`my`/`mt`/`mr`/`mb`/`ml`、`gap`/`gap-x`/`gap-y`、`space-x`/`space-y`、`inset`/`inset-x`/`inset-y`/`top`/`right`/`bottom`/`left`、`w`/`h`/`size`/`min-w`/`min-h`/`max-w`/`max-h`、`translate-x`/`translate-y` 等 |
+| `radius` | `radius.*`（`radius.smoothing` 是 `number` 类型的 squircle 平滑度系数，不进 `@theme`，没有 `themeKey`） | `rounded`、`rounded-t`/`-r`/`-b`/`-l`/`-tl`/`-tr`/`-br`/`-bl` |
+| `shadow` | `shadow.*` | `shadow` |
+| `blur` | `blur.*` | `blur`、`backdrop-blur` |
+| `font` | `font.family.*`（原始值，`theme.css` 直接暴露的唯一例外，见上） | `font` |
+
+例：`space.9`/`size.9` 都是 `{ namespace: 'spacing', key: '9' }`（对应 `--spacing-9`，所以 `p-9`/`gap-9`/`w-9`… 都能反查回它们）；`radius.card` 是 `{ namespace: 'radius', key: 'card' }`（对应 `--radius-card`，`rounded-card` 能反查回它）。
+
+## Figma 回写文件（`dist/figma/{primitive,semantic,component,composite}.json`）
+
+阶段 1 final-fix-A 任务 3 把回写文件从一份 `figma/variables.json` 改成四份，按 DTCG 惯例嵌套分组（不再是 `"color/blue/200"` 这种斜杠字符串键）——旧格式里一个 DTCG 解析器没法靠"走嵌套分组"解出别名 `{color.neutral.900}`（它只会去找一个字面量叫这个名字的键），`label` 也是非 `$` 前缀的字段，不符合"token 对象只能有 `$type`/`$value`/`$description`/`$extensions`"的约定；旧文件已删除，不再生成。
+
+- `dist/figma/primitive.json`、`semantic.json`、`component.json`：三个"变量"集合，能建成 Figma 原生变量（Color/Number/String/Boolean）的类型（`color`/`dimension`/`number`/`fontFamily`/`fontWeight`）都在这里，按点分路径的段落嵌套成对象（如 `{ color: { text: { primary: { $type, $value, … } } } }`），`$value` 是别名时保留原样写法（`"{color.neutral.900}"`），供支持 DTCG 的插件按路径走嵌套分组解析；字面量的 `$value` 与解析后的值相同。
+- `dist/figma/composite.json`：`typography`/`shadow`/`gradient` 三种组合类型（约 60 个变量），Figma 变量装不下结构化的值，这里单独归档供参考，不纳入前三个"变量"集合（对应 Figma 里的文本样式/效果样式，导入方式不同，不在这次回写范围内）。渐变的 `$extensions["com.ddmc"]` 额外带一个 `angle` 字段（渐变角度，deg）。
+- 每个 token 对象的字段严格是 `$type`/`$value`/`$description`（可选）/`$extensions` 的子集；原来挂在 token 上的非 `$` 字段 `label`，连同 `provisional`、`figmaPath`，都收进了 `$extensions["com.ddmc"]`。
+- 操作说明见 `docs/guides/figma-writeback.md`（面向设计负责人，含四个文件的导入顺序、别名怎么跨文件、候选插件的验证清单）。

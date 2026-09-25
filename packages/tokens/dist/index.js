@@ -550,16 +550,28 @@ export const values = {
     },
     "contentMinHeight": "71px",
     "ctaBg": [
-      "#FF0D01",
-      "#FFA439"
+      {
+        "color": "#FF0D01",
+        "position": 0
+      },
+      {
+        "color": "#FFA439",
+        "position": 1.1095
+      }
     ],
     "divider": "#CCCCCC",
     "expandArrowHeight": "22px",
     "expandArrowLeft": "57px",
     "expandArrowWidth": "17px",
     "expandBg": [
-      "#FF3133",
-      "#FFA439"
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#FFA439",
+        "position": 1
+      }
     ],
     "expandHeight": "26px",
     "hintText": {
@@ -570,19 +582,37 @@ export const values = {
     },
     "memberAccent": "#955931",
     "memberBg": [
-      "#FFF4D9",
-      "#FFFAED"
+      {
+        "color": "#FFF4D9",
+        "position": 0.096
+      },
+      {
+        "color": "#FFFAED",
+        "position": 0.635
+      }
     ],
     "memberBorder": "rgba(229, 163, 0, 0.2)",
     "memberButtonBg": [
-      "#FFECBE",
-      "#F1CE7C"
+      {
+        "color": "#FFECBE",
+        "position": 0.0079
+      },
+      {
+        "color": "#F1CE7C",
+        "position": 0.9918
+      }
     ],
     "memberDivider": "#FFE796",
     "panelMinHeight": "99px",
     "regularBg": [
-      "#FFEDED",
-      "#FFF0F0"
+      {
+        "color": "#FFEDED",
+        "position": 0.096
+      },
+      {
+        "color": "#FFF0F0",
+        "position": 0.635
+      }
     ],
     "regularBorder": "#FFD6D6",
     "stampColor": "#F0CB72",
@@ -667,36 +697,84 @@ export const values = {
   },
   "gradient": {
     "brand": [
-      "#24D64E",
-      "#2DBA59"
+      {
+        "color": "#24D64E",
+        "position": 0
+      },
+      {
+        "color": "#2DBA59",
+        "position": 1
+      }
     ],
     "memberGold": [
-      "#FFE4A1",
-      "#E9BF5D"
+      {
+        "color": "#FFE4A1",
+        "position": 0
+      },
+      {
+        "color": "#E9BF5D",
+        "position": 1
+      }
     ],
     "memberGreen": [
-      "#128840",
-      "#128840"
+      {
+        "color": "#128840",
+        "position": 0
+      },
+      {
+        "color": "#128840",
+        "position": 1
+      }
     ],
     "memberGreenDeep": [
-      "#075A57",
-      "#071919"
+      {
+        "color": "#075A57",
+        "position": 0
+      },
+      {
+        "color": "#071919",
+        "position": 1
+      }
     ],
     "promoOrange": [
-      "#FF9633",
-      "#FF7A00"
+      {
+        "color": "#FF9633",
+        "position": 0
+      },
+      {
+        "color": "#FF7A00",
+        "position": 1
+      }
     ],
     "promoRed": [
-      "#FF5758",
-      "#EF3D3E"
+      {
+        "color": "#FF5758",
+        "position": 0
+      },
+      {
+        "color": "#EF3D3E",
+        "position": 1
+      }
     ],
     "promoRedStrong": [
-      "#FF5F5F",
-      "#FF3333"
+      {
+        "color": "#FF5F5F",
+        "position": 0
+      },
+      {
+        "color": "#FF3333",
+        "position": 1
+      }
     ],
     "promoYellow": [
-      "#FFC745",
-      "#FFB51C"
+      {
+        "color": "#FFC745",
+        "position": 0
+      },
+      {
+        "color": "#FFB51C",
+        "position": 1
+      }
     ]
   },
   "homeIndicator": {
@@ -762,14 +840,30 @@ export const values = {
     "redChipBg": "#FFF5F5",
     "redChipBorder": "#FFC1C2",
     "surgeBg": [
-      "#FFEFC8",
-      "#FFE19E"
+      {
+        "color": "#FFEFC8",
+        "position": 0
+      },
+      {
+        "color": "#FFE19E",
+        "position": 1
+      }
     ],
     "surgeBorder": "#E3CA9E",
     "surgeText": "#955931",
     "topTagBg": [
-      "#ECDEC8",
-      "#BD9C72"
+      {
+        "color": "#ECDEC8",
+        "position": 0
+      },
+      {
+        "color": "#BD9C72",
+        "position": 0.55
+      },
+      {
+        "color": "#BD9C72",
+        "position": 1
+      }
     ],
     "topTagText": "#FFF9E8"
   },
@@ -1156,8 +1250,14 @@ export const values = {
     },
     "gradient": {
       "new": [
-        "#9DFF4C",
-        "#CBF529"
+        {
+          "color": "#9DFF4C",
+          "position": 0
+        },
+        {
+          "color": "#CBF529",
+          "position": 1
+        }
       ]
     },
     "textLg": {
@@ -1406,36 +1506,84 @@ export const values = {
     },
     "gradient": {
       "brand": [
-        "#24D64E",
-        "#2DBA59"
+        {
+          "color": "#24D64E",
+          "position": 0
+        },
+        {
+          "color": "#2DBA59",
+          "position": 1
+        }
       ],
       "memberGold": [
-        "#FFE4A1",
-        "#E9BF5D"
+        {
+          "color": "#FFE4A1",
+          "position": 0
+        },
+        {
+          "color": "#E9BF5D",
+          "position": 1
+        }
       ],
       "memberGreen": [
-        "#128840",
-        "#128840"
+        {
+          "color": "#128840",
+          "position": 0
+        },
+        {
+          "color": "#128840",
+          "position": 1
+        }
       ],
       "memberGreenDeep": [
-        "#075A57",
-        "#071919"
+        {
+          "color": "#075A57",
+          "position": 0
+        },
+        {
+          "color": "#071919",
+          "position": 1
+        }
       ],
       "promoOrange": [
-        "#FF9633",
-        "#FF7A00"
+        {
+          "color": "#FF9633",
+          "position": 0
+        },
+        {
+          "color": "#FF7A00",
+          "position": 1
+        }
       ],
       "promoRed": [
-        "#FF5758",
-        "#EF3D3E"
+        {
+          "color": "#FF5758",
+          "position": 0
+        },
+        {
+          "color": "#EF3D3E",
+          "position": 1
+        }
       ],
       "promoRedStrong": [
-        "#FF5F5F",
-        "#FF3333"
+        {
+          "color": "#FF5F5F",
+          "position": 0
+        },
+        {
+          "color": "#FF3333",
+          "position": 1
+        }
       ],
       "promoYellow": [
-        "#FFC745",
-        "#FFB51C"
+        {
+          "color": "#FFC745",
+          "position": 0
+        },
+        {
+          "color": "#FFB51C",
+          "position": 1
+        }
       ]
     },
     "layout": {
@@ -1845,16 +1993,28 @@ export const values = {
       },
       "contentMinHeight": "71px",
       "ctaBg": [
-        "#FF0D01",
-        "#FFA439"
+        {
+          "color": "#FF0D01",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1.1095
+        }
       ],
       "divider": "#CCCCCC",
       "expandArrowHeight": "22px",
       "expandArrowLeft": "57px",
       "expandArrowWidth": "17px",
       "expandBg": [
-        "#FF3133",
-        "#FFA439"
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1
+        }
       ],
       "expandHeight": "26px",
       "hintText": {
@@ -1865,19 +2025,37 @@ export const values = {
       },
       "memberAccent": "#955931",
       "memberBg": [
-        "#FFF4D9",
-        "#FFFAED"
+        {
+          "color": "#FFF4D9",
+          "position": 0.096
+        },
+        {
+          "color": "#FFFAED",
+          "position": 0.635
+        }
       ],
       "memberBorder": "rgba(229, 163, 0, 0.2)",
       "memberButtonBg": [
-        "#FFECBE",
-        "#F1CE7C"
+        {
+          "color": "#FFECBE",
+          "position": 0.0079
+        },
+        {
+          "color": "#F1CE7C",
+          "position": 0.9918
+        }
       ],
       "memberDivider": "#FFE796",
       "panelMinHeight": "99px",
       "regularBg": [
-        "#FFEDED",
-        "#FFF0F0"
+        {
+          "color": "#FFEDED",
+          "position": 0.096
+        },
+        {
+          "color": "#FFF0F0",
+          "position": 0.635
+        }
       ],
       "regularBorder": "#FFD6D6",
       "stampColor": "#F0CB72",
@@ -1939,14 +2117,30 @@ export const values = {
       "redChipBg": "#FFF5F5",
       "redChipBorder": "#FFC1C2",
       "surgeBg": [
-        "#FFEFC8",
-        "#FFE19E"
+        {
+          "color": "#FFEFC8",
+          "position": 0
+        },
+        {
+          "color": "#FFE19E",
+          "position": 1
+        }
       ],
       "surgeBorder": "#E3CA9E",
       "surgeText": "#955931",
       "topTagBg": [
-        "#ECDEC8",
-        "#BD9C72"
+        {
+          "color": "#ECDEC8",
+          "position": 0
+        },
+        {
+          "color": "#BD9C72",
+          "position": 0.55
+        },
+        {
+          "color": "#BD9C72",
+          "position": 1
+        }
       ],
       "topTagText": "#FFF9E8"
     },
@@ -1985,8 +2179,14 @@ export const values = {
       },
       "gradient": {
         "new": [
-          "#9DFF4C",
-          "#CBF529"
+          {
+            "color": "#9DFF4C",
+            "position": 0
+          },
+          {
+            "color": "#CBF529",
+            "position": 1
+          }
         ]
       },
       "textLg": {

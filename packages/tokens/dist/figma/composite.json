@@ -1,0 +1,1178 @@
+{
+  "add-to-cart-bar": {
+    "ai-badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.9}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "加购栏·AI 入口提示条文字",
+          "provisional": true,
+          "figmaPath": "add-to-cart-bar/ai-badge-text"
+        }
+      }
+    },
+    "badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 加购栏购物车角标数字（对应 ddds 徽标 类型=数字 尺寸=小）：10px/12px、字重 medium；语义层 text.standard.10 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "加购栏·购物车角标文字",
+          "provisional": true,
+          "figmaPath": "add-to-cart-bar/badge-text"
+        }
+      }
+    }
+  },
+  "button": {
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮·文字·中号",
+          "provisional": true,
+          "figmaPath": "button/label-md"
+        }
+      }
+    }
+  },
+  "coupon-card": {
+    "button-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·按钮文字",
+          "provisional": true,
+          "figmaPath": "coupon-card/button-text"
+        }
+      }
+    },
+    "cta-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF0D01",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1.1095
+        }
+      ],
+      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·去使用/立即领取按钮背景渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/cta-bg",
+          "angle": -70.14
+        }
+      }
+    },
+    "expand-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1
+        }
+      ],
+      "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·立即膨胀按钮背景渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/expand-bg",
+          "angle": -70.66
+        }
+      }
+    },
+    "hint-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·剩余提示文字",
+          "provisional": true,
+          "figmaPath": "coupon-card/hint-text"
+        }
+      }
+    },
+    "member-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF4D9",
+          "position": 0.096
+        },
+        {
+          "color": "#FFFAED",
+          "position": 0.635
+        }
+      ],
+      "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·会员券左侧背景渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/member-bg",
+          "angle": -1.07
+        }
+      }
+    },
+    "member-button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFECBE",
+          "position": 0.0079
+        },
+        {
+          "color": "#F1CE7C",
+          "position": 0.9918
+        }
+      ],
+      "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·会员券按钮背景渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/member-button-bg",
+          "angle": 92.53
+        }
+      }
+    },
+    "regular-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEDED",
+          "position": 0.096
+        },
+        {
+          "color": "#FFF0F0",
+          "position": 0.635
+        }
+      ],
+      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·普通券左侧背景渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/regular-bg",
+          "angle": -0.91
+        }
+      }
+    }
+  },
+  "gradient": {
+    "brand": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#24D64E",
+          "position": 0
+        },
+        {
+          "color": "#2DBA59",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变（`bg-gradient-to-r`，即 90deg，首尾各占 0%/100%）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·品牌",
+          "provisional": true,
+          "figmaPath": "gradient/brand",
+          "angle": 90
+        }
+      }
+    },
+    "member-gold": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFE4A1",
+          "position": 0
+        },
+        {
+          "color": "#E9BF5D",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员金",
+          "provisional": true,
+          "figmaPath": "gradient/member-gold",
+          "angle": 90
+        }
+      }
+    },
+    "member-green": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#128840",
+          "position": 0
+        },
+        {
+          "color": "#128840",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员绿",
+          "provisional": true,
+          "figmaPath": "gradient/member-green",
+          "angle": 90
+        }
+      }
+    },
+    "member-green-deep": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#075A57",
+          "position": 0
+        },
+        {
+          "color": "#071919",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·会员绿·深",
+          "provisional": true,
+          "figmaPath": "gradient/member-green-deep",
+          "angle": 90
+        }
+      }
+    },
+    "promo-orange": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF9633",
+          "position": 0
+        },
+        {
+          "color": "#FF7A00",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销橙",
+          "provisional": true,
+          "figmaPath": "gradient/promo-orange",
+          "angle": 90
+        }
+      }
+    },
+    "promo-red": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5758",
+          "position": 0
+        },
+        {
+          "color": "#EF3D3E",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 gradient.red01；ddds 里只导出未被任何组件以渐变形式实际渲染，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销红",
+          "provisional": true,
+          "figmaPath": "gradient/promo-red",
+          "angle": 90
+        }
+      }
+    },
+    "promo-red-strong": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5F5F",
+          "position": 0
+        },
+        {
+          "color": "#FF3333",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销红·强",
+          "provisional": true,
+          "figmaPath": "gradient/promo-red-strong",
+          "angle": 90
+        }
+      }
+    },
+    "promo-yellow": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFC745",
+          "position": 0
+        },
+        {
+          "color": "#FFB51C",
+          "position": 1
+        }
+      ],
+      "$description": "旧仓库 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "渐变·促销黄",
+          "provisional": true,
+          "figmaPath": "gradient/promo-yellow",
+          "angle": 90
+        }
+      }
+    }
+  },
+  "nav-bar": {
+    "badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.9}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "ddds 标题栏购物车角标数字：9px/10px、字重 semibold，现有组合文字样式没有这个字号",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题栏·购物车角标文字",
+          "provisional": true,
+          "figmaPath": "nav-bar/badge-text"
+        }
+      }
+    }
+  },
+  "product-summary": {
+    "sincerity-card-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "ddds 首屏信息区真诚卡文案：14px/22px、字重 regular；语义层 text.paragraph.14 是同字号的 14/18，行高不同，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·真诚卡文案",
+          "provisional": true,
+          "figmaPath": "product-summary/sincerity-card-text"
+        }
+      }
+    }
+  },
+  "promo-bar": {
+    "surge-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFC8",
+          "position": 0
+        },
+        {
+          "color": "#FFE19E",
+          "position": 1
+        }
+      ],
+      "$description": "ddds 促销栏「膨胀」标签左段渐变底：`linear-gradient(180deg, rgb(255,239,200) 0%, rgb(255,225,158) 100%)`，Figma 专属值，已还原真实角度；新实现简化为纯色渐变胶囊，不再还原原本的火焰箭头贴图（clip-path 绘制的装饰性图形，见 promo-bar/rules.md 的视觉简化说明）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·膨胀标签底色渐变",
+          "provisional": true,
+          "figmaPath": "promo-bar/surge-bg",
+          "angle": 180
+        }
+      }
+    },
+    "top-tag-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#ECDEC8",
+          "position": 0
+        },
+        {
+          "color": "#BD9C72",
+          "position": 0.55
+        },
+        {
+          "color": "#BD9C72",
+          "position": 1
+        }
+      ],
+      "$description": "ddds 促销栏「TOP」榜单标签金色渐变底：`linear-gradient(180deg, rgb(236,222,200) 0%, rgb(189,156,114) 55%, rgb(189,156,114) 100%)`（55% 后纯色平铺），Figma 专属值，已还原真实角度与三个色标",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·TOP 标签底色渐变",
+          "provisional": true,
+          "figmaPath": "promo-bar/top-tag-bg",
+          "angle": 180
+        }
+      }
+    }
+  },
+  "shadow": {
+    "level-1": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "8px",
+        "spread": "0px"
+      },
+      "$description": "DESIGN.md shadows.level-1，使用场景：轻微浮起，如需突出的卡片",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·1级",
+          "provisional": true,
+          "figmaPath": "shadow/level-1"
+        }
+      }
+    },
+    "level-2": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.10)",
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "$description": "DESIGN.md shadows.level-2，使用场景：下拉菜单、浮动操作条",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·2级",
+          "provisional": true,
+          "figmaPath": "shadow/level-2"
+        }
+      }
+    },
+    "level-3": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.12)",
+        "offsetX": "0px",
+        "offsetY": "10px",
+        "blur": "40px",
+        "spread": "0px"
+      },
+      "$description": "DESIGN.md shadows.level-3，使用场景：底部面板、侧滑抽屉",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·3级",
+          "provisional": true,
+          "figmaPath": "shadow/level-3"
+        }
+      }
+    },
+    "level-4": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.14)",
+        "offsetX": "0px",
+        "offsetY": "24px",
+        "blur": "128px",
+        "spread": "0px"
+      },
+      "$description": "DESIGN.md shadows.level-4，使用场景：全屏弹窗、大型浮层",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "阴影·4级",
+          "provisional": true,
+          "figmaPath": "shadow/level-4"
+        }
+      }
+    }
+  },
+  "status-bar": {
+    "time-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "17px",
+        "lineHeight": "22px",
+        "fontWeight": 600
+      },
+      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯；letter-spacing -0.41 因 typography 组合暂不支持该字段而省略（仅影响 mockup 专用组件的观感）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "状态栏·时间文字",
+          "provisional": true,
+          "figmaPath": "status-bar/time-text"
+        }
+      }
+    }
+  },
+  "text": {
+    "header": {
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·14",
+            "provisional": true,
+            "figmaPath": "text/header/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·16",
+            "provisional": true,
+            "figmaPath": "text/header/16"
+          }
+        }
+      },
+      "18": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.22}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·18",
+            "provisional": true,
+            "figmaPath": "text/header/18"
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·20",
+            "provisional": true,
+            "figmaPath": "text/header/20"
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·24",
+            "provisional": true,
+            "figmaPath": "text/header/24"
+          }
+        }
+      },
+      "28": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.28}",
+          "lineHeight": "{font.line-height.34}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·28",
+            "provisional": true,
+            "figmaPath": "text/header/28"
+          }
+        }
+      },
+      "32": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.32}",
+          "lineHeight": "{font.line-height.36}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·32",
+            "provisional": true,
+            "figmaPath": "text/header/32"
+          }
+        }
+      }
+    },
+    "paragraph": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·10",
+            "provisional": true,
+            "figmaPath": "text/paragraph/10"
+          }
+        }
+      },
+      "11": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.11}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·11",
+            "provisional": true,
+            "figmaPath": "text/paragraph/11"
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·12",
+            "provisional": true,
+            "figmaPath": "text/paragraph/12"
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·14",
+            "provisional": true,
+            "figmaPath": "text/paragraph/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.22}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·16",
+            "provisional": true,
+            "figmaPath": "text/paragraph/16"
+          }
+        }
+      },
+      "18": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.26}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·18",
+            "provisional": true,
+            "figmaPath": "text/paragraph/18"
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·20",
+            "provisional": true,
+            "figmaPath": "text/paragraph/20"
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.34}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·24",
+            "provisional": true,
+            "figmaPath": "text/paragraph/24"
+          }
+        }
+      }
+    },
+    "price": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·10",
+            "provisional": true,
+            "figmaPath": "text/price/10"
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·12",
+            "provisional": true,
+            "figmaPath": "text/price/12"
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·14",
+            "provisional": true,
+            "figmaPath": "text/price/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·16",
+            "provisional": true,
+            "figmaPath": "text/price/16"
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·20",
+            "provisional": true,
+            "figmaPath": "text/price/20"
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·24",
+            "provisional": true,
+            "figmaPath": "text/price/24"
+          }
+        }
+      },
+      "28": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.28}",
+          "lineHeight": "{font.line-height.36}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·28",
+            "provisional": true,
+            "figmaPath": "text/price/28"
+          }
+        }
+      },
+      "36": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.36}",
+          "lineHeight": "{font.line-height.44}",
+          "fontWeight": "{font.weight.bold}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·36",
+            "provisional": true,
+            "figmaPath": "text/price/36"
+          }
+        }
+      },
+      "12-medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.price}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·price·12-medium",
+            "provisional": true,
+            "figmaPath": "text/price/12-medium"
+          }
+        }
+      }
+    },
+    "standard": {
+      "9": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.9}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·9",
+            "provisional": true,
+            "figmaPath": "text/standard/9"
+          }
+        }
+      },
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·10",
+            "provisional": true,
+            "figmaPath": "text/standard/10"
+          }
+        }
+      },
+      "11": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.11}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·11",
+            "provisional": true,
+            "figmaPath": "text/standard/11"
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·12",
+            "provisional": true,
+            "figmaPath": "text/standard/12"
+          }
+        }
+      },
+      "14": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·14",
+            "provisional": true,
+            "figmaPath": "text/standard/14"
+          }
+        }
+      },
+      "16": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.18}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·16",
+            "provisional": true,
+            "figmaPath": "text/standard/16"
+          }
+        }
+      },
+      "20": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·20",
+            "provisional": true,
+            "figmaPath": "text/standard/20"
+          }
+        }
+      },
+      "24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·standard·24",
+            "provisional": true,
+            "figmaPath": "text/standard/24"
+          }
+        }
+      }
+    },
+    "strike": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.10}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·strike·10",
+            "provisional": true,
+            "figmaPath": "text/strike/10"
+          }
+        }
+      },
+      "12": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.14}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·strike·12",
+            "provisional": true,
+            "figmaPath": "text/strike/12"
+          }
+        }
+      }
+    }
+  },
+  "title-tag": {
+    "gradient": {
+      "new": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "#9DFF4C",
+            "position": 0
+          },
+          {
+            "color": "#CBF529",
+            "position": 1
+          }
+        ],
+        "$description": "ddds 标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "标题前标签·新品渐变",
+            "provisional": true,
+            "figmaPath": "title-tag/gradient/new",
+            "angle": 90
+          }
+        }
+      }
+    },
+    "text-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 标题前标签「大」尺寸（商详页）：12px/14px、字重 medium",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题前标签·文字·大",
+          "provisional": true,
+          "figmaPath": "title-tag/text-lg"
+        }
+      }
+    },
+    "text-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.11}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "ddds 标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题前标签·文字·小",
+          "provisional": true,
+          "figmaPath": "title-tag/text-sm"
+        }
+      }
+    }
+  }
+}
