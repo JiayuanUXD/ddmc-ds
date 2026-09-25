@@ -70,4 +70,16 @@ describe('scanCss', () => {
     expect(scan('.a { --my-color: #fff; }')).toEqual(['TL_COLOR:#fff@1'])
     expect(scan('.a { --my-gap: 12px; }')).toEqual(['TL_LENGTH:12px@1'])
   })
+
+  it('@font-face 声明块整体放行：font-weight/src url() 等描述符不支持 var()，写死是唯一合法写法（阶段 1 任务 2）', () => {
+    const css =
+      "@font-face {\n  font-family: 'DdmcSans';\n  src: url('./assets/fonts/DdmcSans-Medium.otf') format('opentype');\n  font-weight: 500;\n  font-style: normal;\n}\n" +
+      "@font-face {\n  font-family: 'DdmcSans';\n  src: url('./assets/fonts/DdmcSans-Bold.otf') format('opentype');\n  font-weight: 700;\n  font-style: normal;\n}\n"
+    expect(scan(css)).toEqual([])
+  })
+
+  it('@font-face 之外的普通规则仍然照常检查，不会被 @font-face 的豁免连累（行号也保持不变）', () => {
+    const css = "@font-face {\n  font-family: 'X';\n  src: url('x.otf');\n  font-weight: 500;\n}\n.a { font-weight: 700; }"
+    expect(scan(css)).toEqual(['TL_LENGTH:700@6'])
+  })
 })

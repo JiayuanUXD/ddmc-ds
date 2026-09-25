@@ -30,15 +30,21 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
   }
 
   const noComments = text.replace(/\/\*[\s\S]*?\*\//g, blank)
-  for (const m of noComments.matchAll(/@apply\s+([^;}]+)/g)) {
+  // @font-face 整块放行：它的描述符（font-weight、src 的 url()…）不支持 var()——CSS 自定义属性靠
+  // 级联在元素上解析，@font-face 不是元素，没有级联可言，浏览器一律按字面量解析——写死是唯一合法
+  // 写法，不是"图省事"。@font-face 内部不会再嵌套大括号，用非贪婪匹配到第一个 } 即可整体抹掉
+  // （用空白替换，保留换行，不影响后面报错的行号）。
+  const noFontFace = noComments.replace(/@font-face\s*\{[^}]*\}/g, blank)
+  for (const m of noFontFace.matchAll(/@apply\s+([^;}]+)/g)) {
     const arbitrary = findArbitrary(m[1])
     if (arbitrary) report(m.index ?? 0, 'TL_ARBITRARY', arbitrary)
     const bare = findBare(m[1])
     if (bare) report(m.index ?? 0, 'TL_BARE', bare)
   }
 
-  // 去掉 @media、@apply 等规则的前导部分，只看声明
-  const declarations = noComments.replace(/@[^{;]+/g, blank)
+  // 去掉 @media、@apply 等规则的前导部分，只看声明（@font-face 整块已经在上面抹掉，这里
+  // 处理的是它之外剩下的 @ 规则前导部分）
+  const declarations = noFontFace.replace(/@[^{;]+/g, blank)
   // 选择器/前导部分（伪类冒号 :hover、属性选择器里带引号的值 [data-size="16px"] 等）
   // 会被下面的声明正则误当成 key: value，这里把每段选择器整体抹掉，只留规则体；
   // 保留 { 本身与换行，行号不受影响
