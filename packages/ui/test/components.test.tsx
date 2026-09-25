@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { componentMarkers } from '../src/contract/index.js'
 import { Button } from '../src/button/Button.js'
 import { buttonContract } from '../src/button/button.contract.js'
 import { Cell } from '../src/cell/Cell.js'
@@ -64,6 +65,14 @@ describe('Pressable', () => {
     const html = renderToStaticMarkup(<Pressable>去看看</Pressable>)
     expect(html).not.toContain('aria-label')
   })
+
+  it('调用方通过 componentMarkers 传入自己的观测标记时覆盖 Pressable 自己的默认值（其他组件把 Pressable 当根元素用时靠这个保留自己的标记，见 Cell）', () => {
+    const callerMarkers = componentMarkers({ name: 'Cell', version: '2.0.0' })
+    const html = renderToStaticMarkup(<Pressable {...callerMarkers}>去看看</Pressable>)
+    expect(html).toContain('data-ddmc-component="Cell"')
+    expect(html).toContain('data-ddmc-version="2.0.0"')
+    expect(html).not.toContain('data-ddmc-component="Pressable"')
+  })
 })
 
 describe('Tag', () => {
@@ -117,6 +126,13 @@ describe('Cell', () => {
   it('trailing="button" 渲染按钮文案', () => {
     const html = renderToStaticMarkup(<Cell title="满减活动" trailing="button" buttonText="去凑单" />)
     expect(html).toContain('去凑单')
+  })
+
+  it('onPress 存在时整行可点击（渲染成 Pressable），但观测标记仍是 Cell 自己的，不是 Pressable 的', () => {
+    const html = renderToStaticMarkup(<Cell title="家" onPress={() => {}} />)
+    expect(html).toContain('<button')
+    expectMarkers(html, cellContract)
+    expect(html).not.toContain('data-ddmc-component="Pressable"')
   })
 })
 
