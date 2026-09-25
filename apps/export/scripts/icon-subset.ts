@@ -13,7 +13,14 @@
 //       形式出现"的情况，即使当前几个 mock 都不是这样）。
 // 每一类都提取字符串字面量（或 JSON 值），跟 `@ddmc-ds/ui/icon-names` 的 `ICON_NAMES`（生成的
 // 权威清单）取交集，命中的才算数——纯字符串匹配，不做类型/作用域分析，可能有极少量误报（多算入
-// 一两个实际未用到的图标），但绝不会漏算（宁可子集稍大，也不能让页面出现缺图标）。
+// 一两个实际未用到的图标）。
+// 注意这不是"绝不会漏算"：`extractStringLiterals` 只认整段写出来的字符串/模板字面量
+// （`'Cart'`、`"Cart"`、`` `Cart` ``），名字如果是拼接或插值算出来的（如 `'Ic' + 'on'`、
+// `` `Icon-${suffix}` ``），源码里根本不存在这个完整字符串可供正则命中，会被漏算——本仓库目前
+// 没有这种写法（都是整段字面量），但这是这套纯字符串匹配方案的固有限制，不是"过滤掉了不该算的"
+// 那种误报。真正兜底"漏算导致产物缺图标"的，是运行时的 `data-ddmc-icon-missing` 安全网标记
+// （`Icon` 组件查不到某个图标时会打上这个标记，见 apps/export/test/export.test.ts 的断言），
+// 不是这段静态扫描本身的数学保证。
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
@@ -125,11 +132,14 @@ export function collectPageIconNames(repoRoot: string, plan: PagePlan): string[]
  * 不需要额外跟踪"这一页具体用到哪几个尺寸"，SVG 本身很小，按名而不按尺寸子集化足够。
  */
 export function iconSubsetPlugin(opts: { iconNames: string[] }): Plugin {
+  // load() 有没有真的匹配到目标文件——只有匹配上才会把它改写成窄导入，见下方 buildEnd 的说明。
+  let matchedTargetFile = false
   return {
     name: 'ddmc-icon-subset',
     enforce: 'pre',
     load(id) {
       if (!id.endsWith('/icon/raw-svgs.ts')) return null
+      matchedTargetFile = true
       const importLines: string[] = []
       const entries: string[] = []
       let i = 0
@@ -142,6 +152,23 @@ export function iconSubsetPlugin(opts: { iconNames: string[] }): Plugin {
         }
       }
       return [...importLines, `export const RAW_SVGS = { ${entries.join(', ')} }`].join('\n')
+    },
+    /**
+     * 保险丝：`load()` 靠 `id.endsWith('/icon/raw-svgs.ts')` 认出目标文件，这个匹配一旦失效
+     * （文件被改名/挪动，比如变成 `raw-svg.ts` 或搬去了别的目录），`load()` 会对每一个模块都
+     * 返回 null，插件退化成静默的空操作——Vite 转而正常解析磁盘上真实的 `raw-svgs.ts`，
+     * `Icon.tsx` 拿到的就是全量 796 个 SVG（199 个图标 × 4 个尺寸），"子集"名存实亡，
+     * 而且不会有任何报错或警告提示这件事发生过。
+     * 构建正常收尾（没有其它错误）但 `load()` 全程没命中过目标文件时，在这里直接中止构建；
+     * `error` 非空说明构建已经因为别的原因失败，不重复报错掩盖原始错误。
+     */
+    buildEnd(error) {
+      if (matchedTargetFile || error) return
+      throw new Error(
+        '图标子集插件（ddmc-icon-subset）构建期间没有匹配到 packages/ui/src/icon/raw-svgs.ts，子集机制' +
+          '未生效，产物会带上全部图标而不是按页算出的子集。请检查该文件是否被改名或移动，' +
+          '并同步更新 apps/export/scripts/icon-subset.ts 里的路径匹配。',
+      )
     },
   }
 }

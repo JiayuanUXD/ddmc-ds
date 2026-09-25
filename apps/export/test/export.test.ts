@@ -102,6 +102,54 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 
+  // Track C 给 @ddmc-ds/ui 加了 "sideEffects": ["**/*.css"]（而不是跟 biz/blocks/page 一样直接
+  // false）：Sheet.tsx/Toast.tsx 的 `import './sheet.css'`/`import './toast.css'` 是纯副作用导入
+  // （没有绑定任何具名导入），如果 ui 也整包标 `sideEffects: false`，Rollup 会认为“没人用这次 import
+  // 的任何绑定，且这个模块无副作用”，可以连这条 import 一起摇掉——CSS 文件在生产构建里就会真的从
+  // 单文件产物里消失（组件本身还在，只是没样式）。这类回归不会被 packages/ui 自己的浏览器模式测试
+  // 抓到（那条流水线走的是 Vite 开发态转换，不经过 Rollup 生产构建的摇树），只有在这里对真实导出
+  // 产物做计算样式断言才测得出来。
+  it('Sheet 面板的样式来自 sheet.css，没有被摇树摇掉（antd-mobile 默认 position:fixed 被覆盖为 absolute）', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(`${fileUrl}#state=viewCoupons`)
+      const body = page.locator('[data-ddmc-template="sheet"] .adm-popup-body')
+      await body.waitFor({ state: 'visible' })
+      const position = await body.evaluate((el) => getComputedStyle(el).position)
+      expect(position).toBe('absolute')
+    } finally {
+      await page.close()
+    }
+  })
+
+  // 断言 borderRadius/backgroundColor 而不是 backdropFilter：调查过程中发现 Vite 生产构建默认开启的
+  // CSS 压缩会把 toast.css 里 `backdrop-filter: blur(...)` 与 `-webkit-backdrop-filter: blur(...)`
+  // 这一组同值双写压成只剩 `-webkit-` 前缀版本（cssMinify:false 时两条都在，默认 cssMinify:true 时
+  // 标准属性消失）；这台机器的 Chromium 只认标准属性，`getComputedStyle().backdropFilter` 因此测得
+  // 'none'——这是压缩器对"两条属性、相同 var() 取值"这种写法的既有缺陷，与本轮 sideEffects 改动无关
+  // （已用 cssMinify:false 单独构建验证过两条属性都在），不在 final-fix-C 的范围内，已用 spawn_task
+  // 另开任务跟进，这里不对着一个已知会失败、且不归这轮修的东西断言。
+  // borderRadius/backgroundColor 不受这个压缩器问题影响，且与 antd-mobile 自己的默认值（分别是
+  // 8px 与 rgba(0,0,0,0.7)，见 node_modules/antd-mobile/es/components/toast/toast.css）明显不同，
+  // 同样能证明 toast.css 的覆盖规则确实生效、没有被摇树摇掉。
+  it('Toast 气泡的样式来自 toast.css，没有被摇树摇掉（圆角/背景色与 antd-mobile 默认值不同）', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.getByRole('button', { name: '加入购物车' }).click()
+      const bubble = page.locator('.adm-toast-mask.ddmc-toast .adm-toast-main')
+      await bubble.waitFor({ state: 'visible' })
+      const style = await bubble.evaluate((el) => {
+        const cs = getComputedStyle(el)
+        return { borderRadius: cs.borderRadius, backgroundColor: cs.backgroundColor }
+      })
+      expect(style.borderRadius).toBe('12px')
+      expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0.8)')
+    } finally {
+      await page.close()
+    }
+  })
+
   // fix round 1 #2 安全网：图标子集算漏了的话，Icon 组件会渲染 [data-ddmc-icon-missing] 占位；
   // 默认态、每一个声明的状态、以及打开浮层后（viewCoupons 本身就会打开优惠浮层）都不应该出现。
   it('默认态：零个 data-ddmc-icon-missing', async () => {

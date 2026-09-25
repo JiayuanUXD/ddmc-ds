@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import { values } from '@ddmc-ds/tokens'
 import react from '@vitejs/plugin-react'
 import { build } from 'vite'
 import type { Logger } from 'vite'
@@ -136,8 +137,16 @@ export function discoverPageIds(repoRoot: string): string[] {
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
-/** 目录页：纯静态 HTML，链接到每个导出的页面；不计入体积预算（只有 <id>.html 才算） */
-function renderIndexHtml(results: PageBuildResult[]): string {
+/**
+ * 目录页：纯静态 HTML，链接到每个导出的页面；不计入体积预算（只有 <id>.html 才算）。
+ * 这份 HTML 不经过 Tailwind/PostCSS 管线（构建脚本直接拼字符串写盘，不是某一页的 Vite 产物），
+ * 用不了 Tailwind 工具类，样式改从 `@ddmc-ds/tokens` 的 `values`（解析后的字面量，不是
+ * `var(--x)` 引用）取值拼进 `<style>`，不再手写十六进制颜色/裸像素（全局规则：颜色必须引用
+ * token）。`main` 的 640px 最大宽度是这个目录页自己的排版取舍，不对应任何设计变量——本设计系统
+ * 只有移动端设备宽度（`values.layout.screen.width`）与文档站内容宽度（`values.docs.
+ * contentMaxWidth`，840px）两个现成宽度，都不是同一回事，硬套一个数值不同的变量反而失真。
+ */
+export function renderIndexHtml(results: PageBuildResult[]): string {
   const rows = results
     .map(
       (r) => `<a class="card" href="./${encodeURIComponent(r.id)}.html">
@@ -149,13 +158,13 @@ function renderIndexHtml(results: PageBuildResult[]): string {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>叮咚设计系统 · 页面导出</title>
 <style>
-body{margin:0;font-family:'PingFang SC',-apple-system,sans-serif;background:#F5F5F5;color:#1A1A1A}
-main{max-width:640px;margin:0 auto;padding:32px 16px}
-h1{font-size:20px;margin:0 0 24px}
-.grid{display:grid;gap:12px}
-.card{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:inherit}
-.name{font-size:16px;font-weight:600}
-.id{font-size:12px;color:#808080;margin-top:4px}
+body{margin:0;font-family:${values.font.family.base};background:${values.color.bg.page};color:${values.color.text.primary}}
+main{max-width:640px;margin:0 auto;padding:${values.space['32']} ${values.space['16']}}
+h1{font-size:${values.font.size['20']};margin:0 0 ${values.space['24']}}
+.grid{display:grid;gap:${values.space['12']}}
+.card{display:block;background:${values.color.bg.card};border-radius:${values.radius.card};padding:${values.space['16']};text-decoration:none;color:inherit}
+.name{font-size:${values.font.size['16']};font-weight:${values.font.weight.semibold}}
+.id{font-size:${values.font.size['12']};color:${values.color.text.tertiary};margin-top:${values.space['4']}}
 </style></head><body><main>
 <h1>叮咚设计系统 · 页面导出</h1>
 <div class="grid">${rows}</div>

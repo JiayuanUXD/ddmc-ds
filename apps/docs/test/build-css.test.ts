@@ -29,4 +29,23 @@ describe('构建产物冒烟检查：产物 CSS 含楼层与骨架用到的工�
       expect(hasRule, `构建产物 CSS 应该包含 ${selector} 规则（只在 packages/{ui,blocks}/src 的实现代码里用到）`).toBe(true)
     }
   }, 30000)
+
+  // final-fix-C：@ddmc-ds/ui 加了 "sideEffects": ["**/*.css"]（而不是跟 biz/blocks/page 一样直接
+  // false），就是为了保证 Sheet.tsx/Toast.tsx 里 `import './sheet.css'`/`import './toast.css'`
+  // 这类没有绑定任何具名导入的纯副作用导入，在文档站的生产构建里也不会被当成"没人用就可以摇掉"。
+  // 这两个是手写的 scoped CSS 文件（不是 Tailwind 工具类），不受上面那条测试注释里提到的
+  // "@tailwindcss/vite 从模块图兜底扫描"影响——要么整份文件被打进产物，要么整份消失，直接找
+  // 文件里独有的选择器文本即可。
+  it('生成的 CSS 包含 sheet.css / toast.css 的覆盖规则，没有被摇树摇掉', async () => {
+    await build({ root: APP_ROOT, configFile: join(APP_ROOT, 'vite.config.ts'), logLevel: 'silent' })
+
+    const assetsDir = join(APP_ROOT, 'dist', 'assets')
+    const cssFile = readdirSync(assetsDir).find((f) => f.endsWith('.css'))
+    expect(cssFile, 'dist/assets 下应该有一个 .css 产物文件').toBeDefined()
+    const css = readFileSync(join(assetsDir, cssFile!), 'utf8')
+
+    expect(css, 'sheet.css 的头部行选择器').toContain('.ddmc-sheet-header')
+    expect(css, 'sheet.css 把 antd-mobile 的 Popup 覆盖成 position:absolute').toContain('.adm-popup.ddmc-sheet')
+    expect(css, 'toast.css 的气泡覆盖选择器').toContain('.adm-toast-mask.ddmc-toast')
+  }, 30000)
 })
