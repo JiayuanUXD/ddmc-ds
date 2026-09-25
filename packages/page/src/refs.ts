@@ -16,7 +16,7 @@ export interface ResolveContext {
   event?: Record<string, unknown>
 }
 
-export type RefResolutionErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_ASSET_PATH' | 'E_VAR_UNKNOWN'
+export type RefResolutionErrorCode = 'E_MOCK_MISSING' | 'E_MOCK_CYCLE' | 'E_ASSET_MISSING' | 'E_ASSET_PATH' | 'E_VAR_UNKNOWN'
 
 /** resolveRefs 解析失败时抛出：携带校验器复用的错误编号（需求 5、裁决 3） */
 export class RefResolutionError extends Error {
@@ -107,12 +107,26 @@ function mapDeep(value: unknown, resolve: (ref: RefMatch) => MapResult): unknown
  * （载荷里没有对应字段时给 undefined，不抛错——运行时事件载荷是动态的，静态场景无法校验）；
  * 没有提供 `ctx.event` 时（props 解析、校验器）原样保留 `$event` 引用，不尝试解析（裁决 3：
  * 「$event 在 props 里…按解析跳过」）。
+ *
+ * `$mock` 查到的数据会递归展开它自己内部的引用（final-fix D2；参照只读的
+ * `~/App/ddds/src/page-engine/resolve.ts` 的 `resolveStatic`）：ddds 的 mock 数据依赖这一点
+ * （如 `推荐.json` 的条目内部用 `$asset` 引用图片），本仓库的导出插件已经会去 mock 数据里找
+ * `$asset` 一起打包，但运行时/校验器此前只把 `lookupMock` 的原始结果原样交给调用方，`{"$asset":…}`
+ * 这样的对象会被当成字面量传给楼层，从未真正解析。`resolving` 记录当前展开链上的 `$mock` key，
+ * 同一个 key 在链上重复出现（A→B→A，或直接自引用）就是循环，抛 `E_MOCK_CYCLE` 而不是死递归到栈溢出；
+ * 同一个 key 在不重叠的两个分支各出现一次不算循环——`resolving` 只跟踪"正在展开的链"，不是
+ * "全局用过的 key 集合"。
  */
-export function resolveRefs(value: unknown, ctx: ResolveContext): unknown {
+export function resolveRefs(value: unknown, ctx: ResolveContext, resolving: ReadonlySet<string> = new Set()): unknown {
   return mapDeep(value, (ref) => {
     switch (ref.kind) {
-      case '$mock':
-        return { hit: true, value: lookupMock(ctx.content.mocks, ref.key) }
+      case '$mock': {
+        if (resolving.has(ref.key)) {
+          throw new RefResolutionError('E_MOCK_CYCLE', ref.key, `循环引用的模拟数据：${[...resolving, ref.key].join(' → ')}`)
+        }
+        const raw = lookupMock(ctx.content.mocks, ref.key)
+        return { hit: true, value: resolveRefs(raw, ctx, new Set([...resolving, ref.key])) }
+      }
       case '$asset': {
         if (!isSafeAssetPath(ref.key)) {
           throw new RefResolutionError(

@@ -9,6 +9,16 @@ const content: ContentSource = {
       gallery: { images: ['a.jpg', 'b.jpg', 'c.jpg'] },
       nested: { deep: { value: 42 } },
     },
+    // final-fix D2 夹具：mock 数据内部嵌套 $asset/$mock 引用，参照 ddds「推荐.json」条目内部
+    // 用 $asset 引用图片的写法。
+    recommend: {
+      item: { title: '推荐商品', cover: { $asset: 'radish.png' } },
+      missingCover: { title: '坏图', cover: { $asset: 'does-not-exist.png' } },
+    },
+    aliasToProduct: { $mock: 'product.name' },
+    cycleA: { $mock: 'cycleB' },
+    cycleB: { $mock: 'cycleA' },
+    selfCycle: { $mock: 'selfCycle' },
   },
   assetUrl: (path) => (path === 'radish.png' ? '/assets/radish.png' : undefined),
 }
@@ -74,6 +84,57 @@ describe('resolveRefs：$mock', () => {
 
   it('路径不存在时抛 RefResolutionError(E_MOCK_MISSING)', () => {
     expect(() => resolveRefs({ $mock: 'product.doesNotExist' }, { content, vars: {} })).toThrow(RefResolutionError)
+  })
+})
+
+describe('resolveRefs：$mock 数据内部的引用会递归解析（final-fix D2，参照 ddds resolveStatic）', () => {
+  it('mock 数据内部嵌套的 $asset 解析成 URL', () => {
+    expect(resolveRefs({ $mock: 'recommend.item' }, { content, vars: {} })).toEqual({
+      title: '推荐商品',
+      cover: '/assets/radish.png',
+    })
+  })
+
+  it('mock 数据内部嵌套的 $mock（mock 引用 mock）也会被展开', () => {
+    expect(resolveRefs({ $mock: 'aliasToProduct' }, { content, vars: {} })).toBe('有机白萝卜')
+  })
+
+  it('mock 数据内部嵌套的 $asset 找不到资源时抛 RefResolutionError(E_ASSET_MISSING)，而不是原样返回一个未解析的引用对象', () => {
+    try {
+      resolveRefs({ $mock: 'recommend.missingCover' }, { content, vars: {} })
+      expect.unreachable('应该抛出')
+    } catch (e) {
+      expect(e).toBeInstanceOf(RefResolutionError)
+      expect((e as RefResolutionError).code).toBe('E_ASSET_MISSING')
+    }
+  })
+
+  it('mock → mock 互相引用（A → B → A）报 RefResolutionError(E_MOCK_CYCLE)，不会栈溢出', () => {
+    try {
+      resolveRefs({ $mock: 'cycleA' }, { content, vars: {} })
+      expect.unreachable('应该抛出')
+    } catch (e) {
+      expect(e).toBeInstanceOf(RefResolutionError)
+      expect((e as RefResolutionError).code).toBe('E_MOCK_CYCLE')
+    }
+  })
+
+  it('mock 直接引用自己也报 E_MOCK_CYCLE', () => {
+    try {
+      resolveRefs({ $mock: 'selfCycle' }, { content, vars: {} })
+      expect.unreachable('应该抛出')
+    } catch (e) {
+      expect((e as RefResolutionError).code).toBe('E_MOCK_CYCLE')
+    }
+  })
+
+  it('同一个 $mock 在不重叠的两个分支里各自出现一次不算循环（cycle 检测只沿着展开链，不是"曾经用过就不能再用"）', () => {
+    expect(
+      resolveRefs(
+        { list: [{ $mock: 'aliasToProduct' }, { $mock: 'aliasToProduct' }] },
+        { content, vars: {} },
+      ),
+    ).toEqual({ list: ['有机白萝卜', '有机白萝卜'] })
   })
 })
 

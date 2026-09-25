@@ -36,12 +36,30 @@ export interface ContractEvent {
   label: string
 }
 
+/**
+ * 契约级页面检查跑起来时能拿到的上下文（final-fix D1 第 5 条：`validatePage` 里补的最小 runner
+ * 调用 `check.run(ctx)` 时构造并传入）。`page`/`entry` 故意留成 `unknown`，不是 `@ddmc-ds/page` 的
+ * `PageConfig`/`BlockEntry`——依赖方向是单向的 `tokens ← ui ← biz ← blocks ← page ← apps`
+ * （global-constraints.md），`ui` 包不能反向 import `page` 包的类型；需要具体字段的 `check.run`
+ * 实现自己按需断言取用。
+ */
+export interface PageCheckContext {
+  /** 整个页面配置（页面校验器解析完 zod 结构后的对象） */
+  page: unknown
+  /** 当前检查的这个楼层/骨架在页面 JSON 里的原始条目（块：BlockEntry；骨架：{ type, props }） */
+  entry: unknown
+  /** 该条目解析引用、通过 props 契约校验后的 props（已是契约要求的形状，不是页面 JSON 原始值） */
+  props: Record<string, unknown>
+  /** 该条目在页面 JSON 里的 JSON Pointer（RFC 6901，已转义） */
+  path: string
+}
+
 /** 页面级规则：楼层/页面校验器复用，阶段 1 可为空 */
 export interface PageCheck {
   id: string
   level: 'error' | 'warning'
   message: string
-  run: (ctx: unknown) => boolean
+  run: (ctx: PageCheckContext) => boolean
 }
 
 export interface ContractDef<S extends ZodRawShape> {

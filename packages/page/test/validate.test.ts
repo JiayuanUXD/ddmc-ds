@@ -2,7 +2,8 @@
 // defineTemplateContract 现场定义（interfaces 说明："本任务在测试里定义夹具楼层与骨架；真实楼层
 // 在 Task 8 提供"），不依赖 @ddmc-ds/blocks 的真实楼层。
 import { defineBlockContract, defineTemplateContract } from '@ddmc-ds/blocks/contracts'
-import { describe, expect, it } from 'vitest'
+import type { PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { describe, expect, it, vi } from 'vitest'
 import type { ContentSource } from '../src/refs.js'
 import type { ContractRegistry } from '../src/registry.js'
 import { z } from '../src/zod-zh.js'
@@ -20,6 +21,19 @@ const counterContract = defineBlockContract({
   }),
   slots: ['content'],
   events: [{ name: 'add', label: '点击加一' }],
+})
+
+/** D1 第 5 条夹具：声明一条页面级检查，count 恰好等于 999 时判定不通过 */
+const checkRunSpy = vi.fn((ctx: PageCheckContext) => (ctx.props.count as number) !== 999)
+const checkedContract = defineBlockContract({
+  name: 'Checked',
+  label: '受检楼层',
+  version: '1.0.0',
+  status: 'stable',
+  summary: '测试夹具：声明一条页面级 checks',
+  props: z.object({ count: z.number().meta({ label: '计数' }) }),
+  slots: ['content'],
+  checks: [{ id: 'CHECK_NOT_999', level: 'warning', message: 'count 不应该等于 999', run: checkRunSpy }],
 })
 
 const pageTemplateContract = defineTemplateContract({
@@ -43,12 +57,21 @@ const sheetTemplateContract = defineTemplateContract({
 })
 
 const registry: ContractRegistry = {
-  blocks: { Counter: counterContract },
+  blocks: { Counter: counterContract, Checked: checkedContract },
   templates: { page: pageTemplateContract, sheet: sheetTemplateContract },
 }
 
 const content: ContentSource = {
-  mocks: { product: { name: '萝卜', gallery: { images: ['a.jpg', 'b.jpg'] } } },
+  mocks: {
+    product: { name: '萝卜', gallery: { images: ['a.jpg', 'b.jpg'] } },
+    full: { count: 5, image: 'ok.png' },
+    fullBogus: { count: 5, bogus: '多出来的字段' },
+    // final-fix D2 夹具：mock 数据内部嵌套引用
+    nestedAsset: { count: 1, image: { $asset: 'ok.png' } },
+    nestedAssetMissing: { count: 1, image: { $asset: 'missing.png' } },
+    cycleA: { $mock: 'cycleB' },
+    cycleB: { $mock: 'cycleA' },
+  },
   assetUrl: (path) => (path === 'ok.png' ? '/assets/ok.png' : undefined),
 }
 
@@ -230,6 +253,40 @@ describe('E_MOCK_MISSING：模拟数据不存在', () => {
   })
 })
 
+describe('校验器递归扫描 $mock 数据内部的引用（final-fix D2）', () => {
+  it('mock 内部嵌套的 $asset 存在时不报错', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { $mock: 'nestedAsset' } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_ASSET_MISSING')
+  })
+
+  it('mock 内部嵌套的 $asset 缺失时报 E_ASSET_MISSING，路径顺着 mock 的结构延伸到具体字段', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { $mock: 'nestedAssetMissing' } }] } }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_ASSET_MISSING')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/image')
+  })
+
+  it('mock → mock 循环引用报 E_MOCK_CYCLE，不会栈溢出，也不会掩盖成 E_PROPS', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { $mock: 'cycleA' } }] } }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_MOCK_CYCLE')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('error')
+    expect(codesOf(issues)).not.toContain('E_PROPS')
+  })
+})
+
 describe('E_ASSET_MISSING：资源不存在', () => {
   it('assetUrl 返回 undefined', () => {
     const issues = validatePage(
@@ -389,5 +446,234 @@ describe('W_EVENT_REF：$event 出现在动作之外', () => {
     expect(issue).toBeDefined()
     expect(issue!.level).toBe('warning')
     expect(issue!.path).toBe('/slots/content/0/props/image')
+  })
+
+  it('set 动作的 value 里出现 $event 不给警告（唯一合法出现的位置，final-fix D1 第 4 条）', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'set', var: 'count', value: { $event: 'delta' } }] } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('W_EVENT_REF')
+  })
+})
+
+describe('W_PROP_UNKNOWN：契约没有声明的参数（final-fix D1 第 1 条）', () => {
+  it('楼层 props 里多出契约没有的键，给警告并列出可用参数作为提示', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0, outOfStok: 'yes' } }] } }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'W_PROP_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('warning')
+    expect(issue!.path).toBe('/slots/content/0/props/outOfStok')
+    expect(issue!.message).toContain('outOfStok')
+    expect(issue!.hint).toContain('count')
+  })
+
+  it('骨架 props 多出未声明的键同样给警告', () => {
+    const issues = validatePage(basePage({ template: { type: 'page', props: { header: 'immersive', bogusProp: 1 } } }), registry, content)
+    const issue = issues.find((i) => i.code === 'W_PROP_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/template/props/bogusProp')
+  })
+
+  it('运行时仍然容错：W_PROP_UNKNOWN 是警告不是错误，不影响其余校验通过', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0, bogusProp: 1 } }] } }),
+      registry,
+      content,
+    )
+    expect(issues.every((i) => i.code !== 'W_PROP_UNKNOWN' || i.level === 'warning')).toBe(true)
+    expect(codesOf(issues)).not.toContain('E_PROPS')
+  })
+
+  it('整个 props 就是一个 $mock 引用时，不应该把 "$mock" 这个键本身误判成未知参数', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { $mock: 'full' } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('W_PROP_UNKNOWN')
+  })
+
+  it('整个 props 是 $mock 引用、且 mock 数据本身带了多余字段时，按解析后的键检查', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { $mock: 'fullBogus' } }] } }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'W_PROP_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/bogus')
+  })
+})
+
+describe('状态 patch 会重新校验合并后的 props（final-fix D1 第 2 条）', () => {
+  it('patch 覆盖出的值类型不对，报 E_PROPS，路径带状态名与楼层 id', () => {
+    const issues = validatePage(basePage({ states: { s1: { label: '状态1', patch: { c1: { count: '不是数字' } } } } }), registry, content)
+    const issue = issues.find((i) => i.code === 'E_PROPS')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/states/s1/patch/c1/count')
+  })
+
+  it('patch 引入契约未声明的键，报 W_PROP_UNKNOWN', () => {
+    const issues = validatePage(basePage({ states: { s1: { label: '状态1', patch: { c1: { outOfStok: 'yes' } } } } }), registry, content)
+    const issue = issues.find((i) => i.code === 'W_PROP_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/states/s1/patch/c1/outOfStok')
+  })
+
+  it('patch 与楼层自身的 props 浅合并：patch 没覆盖到的字段仍按楼层原有的值校验（这里是合法的 $var 引用）', () => {
+    const issues = validatePage(basePage({ states: { s1: { label: '状态1', patch: { c1: { image: 'ok.png' } } } } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_PROPS')
+    expect(codesOf(issues)).not.toContain('W_PROP_UNKNOWN')
+  })
+
+  it('patch 覆盖后的值解析引用时用"初始 vars ⊕状态 vars"，而不是当前运行时 vars', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0 },
+        states: { s1: { label: '状态1', vars: { count: 3 }, patch: { c1: { count: { $var: 'count' } } } } },
+      }),
+      registry,
+      content,
+    )
+    // c1 的 patch 把 count 换成 $var:count，应该用状态的 vars（3）解析，得到合法的 number，不报 E_PROPS
+    expect(codesOf(issues)).not.toContain('E_PROPS')
+  })
+
+  it('patch 指向不存在的楼层 id 时，不会因为找不到楼层而抛异常（既有 E_STATE_PATCH，不重复做 props 检查）', () => {
+    expect(() =>
+      validatePage(basePage({ states: { s1: { label: '状态1', patch: { doesNotExist: { count: 1 } } } } }), registry, content),
+    ).not.toThrow()
+  })
+})
+
+describe('E_VAR_TYPE：变量类型与初始值不符（final-fix D1 第 3 条）', () => {
+  it('increment 作用在非数字变量上', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0, name: '萝卜' },
+        slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'increment', var: 'name' }] } }] },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_VAR_TYPE')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('error')
+  })
+
+  it('toggle 作用在非布尔变量上', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0, flag: '不是布尔值' },
+        slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'toggle', var: 'flag' }] } }] },
+      }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).toContain('E_VAR_TYPE')
+  })
+
+  it('set 赋的字面量类型与变量初始值类型不符', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0 },
+        slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'set', var: 'count', value: '不是数字' } as never] } }] },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_VAR_TYPE')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/on/add/0/value')
+  })
+
+  it('set 赋的字面量类型与初始值一致时不报错', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0 },
+        slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'set', var: 'count', value: 5 } as never] } }] },
+      }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_VAR_TYPE')
+  })
+
+  it('set 赋值是引用（非字面量）时不做静态类型检查', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 0, other: 'x' },
+        slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'set', var: 'count', value: { $var: 'other' } }] } }] },
+      }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_VAR_TYPE')
+  })
+
+  it('状态的 vars 设置了与初始值不同类型的值', () => {
+    const issues = validatePage(basePage({ vars: { count: 0 }, states: { s1: { label: '状态1', vars: { count: '很多' } } } }), registry, content)
+    const issue = issues.find((i) => i.code === 'E_VAR_TYPE')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/states/s1/vars/count')
+  })
+
+  it('状态的 vars 类型一致时不报错', () => {
+    const issues = validatePage(basePage({ vars: { count: 0 }, states: { s1: { label: '状态1', vars: { count: 5 } } } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_VAR_TYPE')
+  })
+
+  it('状态的 vars 是引用时不做静态类型检查', () => {
+    const issues = validatePage(
+      basePage({ vars: { count: 0, other: 1 }, states: { s1: { label: '状态1', vars: { count: { $var: 'other' } } } } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_VAR_TYPE')
+  })
+})
+
+describe('契约级页面检查（PageCheck）的最小 runner（final-fix D1 第 5 条）', () => {
+  it('检查通过（count !== 999）：不产生对应编号的 issue', () => {
+    checkRunSpy.mockClear()
+    const issues = validatePage(basePage({ slots: { content: [{ id: 'k1', type: 'Checked', props: { count: 1 } }] } }), registry, content)
+    expect(checkRunSpy).toHaveBeenCalledTimes(1)
+    expect(codesOf(issues)).not.toContain('CHECK_NOT_999')
+  })
+
+  it('检查不通过（count === 999）：用 check 自己的 id 作为 code，level/message 取自声明', () => {
+    checkRunSpy.mockClear()
+    const issues = validatePage(basePage({ slots: { content: [{ id: 'k1', type: 'Checked', props: { count: 999 } }] } }), registry, content)
+    const issue = issues.find((i) => i.code === 'CHECK_NOT_999')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('warning')
+    expect(issue!.message).toBe('count 不应该等于 999')
+    expect(issue!.path).toBe('/slots/content/0/props')
+  })
+
+  it('传给 run() 的 ctx 带页面配置、原始条目、解析后的 props 与 JSON Pointer', () => {
+    checkRunSpy.mockClear()
+    const page = basePage({ slots: { content: [{ id: 'k1', type: 'Checked', props: { count: 999 } }] } })
+    validatePage(page, registry, content)
+    expect(checkRunSpy).toHaveBeenCalledTimes(1)
+    const ctx = checkRunSpy.mock.calls[0]![0]
+    expect(ctx.props).toEqual({ count: 999 })
+    expect(ctx.path).toBe('/slots/content/0/props')
+    expect((ctx.entry as { id: string }).id).toBe('k1')
+    expect((ctx.page as { id: string }).id).toBe('test-page')
+  })
+
+  it('props 没通过契约校验时不跑 checks（避免拿到形状不对的 props）', () => {
+    checkRunSpy.mockClear()
+    const issues = validatePage(basePage({ slots: { content: [{ id: 'k1', type: 'Checked', props: { count: '不是数字' } } as never] } }), registry, content)
+    expect(checkRunSpy).not.toHaveBeenCalled()
+    expect(codesOf(issues)).toContain('E_PROPS')
+    expect(codesOf(issues)).not.toContain('CHECK_NOT_999')
   })
 })

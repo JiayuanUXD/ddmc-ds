@@ -1,11 +1,13 @@
 // 中文校验器（需求 5）。做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`：先过一遍 zod 结构
 // 校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后逐个楼层解析引用并校验 props——
 // 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
+import type { PageCheck, PageCheckContext } from '@ddmc-ds/ui/contracts'
 import type { z } from './zod-zh.js'
 import { pageConfigSchema, type Action, type BlockEntry, type PageConfig, type SurfaceRef } from './schema.js'
 import { isPlainObject, isSafeAssetPath, lookupMock, refOf, resolveRefs } from './refs.js'
 import type { ContentSource } from './refs.js'
 import type { ContractRegistry } from './registry.js'
+import { applyPatch } from './state.js'
 
 export interface Issue {
   code: string
@@ -15,10 +17,13 @@ export interface Issue {
   hint?: string
 }
 
-type PathSegment = string | number
+export type PathSegment = string | number
 
-/** JSON Pointer（RFC 6901）：根路径是空字符串，每一段按 `~`→`~0`、`/`→`~1` 转义（裁决 3：Paths） */
-function pointer(parts: readonly PathSegment[]): string {
+/** JSON Pointer（RFC 6901）：根路径是空字符串，每一段按 `~`→`~0`、`/`→`~1` 转义（裁决 3：Paths）。
+ * 导出给 PageView.tsx 复用（final-fix D5 第 2 条）：运行时报出的路径此前是直接拼字符串模板
+ * （如 `${entryPath}/on/${event}`），事件名/楼层 id 万一包含 `~`/`/` 就会拼出一个读起来对、
+ * 实际指向错误位置的 JSON Pointer——校验器与运行时必须共用同一份转义规则，不能各写一份。 */
+export function pointer(parts: readonly PathSegment[]): string {
   if (parts.length === 0) return ''
   return `/${parts.map((p) => String(p).replace(/~/g, '~0').replace(/\//g, '~1')).join('/')}`
 }
@@ -65,17 +70,33 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   // 页面 JSON 的同一个引用在不同地方各写一次，各自的位置都应该被指出来（裁决 3：Paths）。
   // 返回 false 表示这一整棵子树至少有一处解析失败（$mock/$asset/$var），调用方据此决定是否
   // 还要继续跑 zod 的 props 校验（裁决 3："不可解析的引用…而不是 E_PROPS"）。
-  const scanRefs = (value: unknown, path: PathSegment[]): boolean => {
+  // `inAction`（final-fix D1 第 4 条）：$event 只在动作参数里有效，结构上唯一能携带它的地方是
+  // `set.value`（其余动作字段都是纯 string/number，见 schema.ts，zod 结构校验会先一步拦下非法形状）；
+  // 调用方在扫描 `set.value` 时传 true，$event 在这里不再触发 W_EVENT_REF，其它任何地方
+  // （props、其余动作字段）仍然按"$event 出现在动作之外"报警告。
+  // `resolving`（final-fix D2）：当前展开链上的 $mock key，与 refs.ts 的 resolveRefs 用同一套
+  // 循环检测——校验器与运行时对"什么算循环"必须给出一致的判断。
+  const scanRefs = (value: unknown, path: PathSegment[], inAction = false, resolving: ReadonlySet<string> = new Set()): boolean => {
     const ref = refOf(value)
     if (ref) {
       if (ref.kind === '$mock') {
+        if (resolving.has(ref.key)) {
+          err('E_MOCK_CYCLE', path, `循环引用的模拟数据：${[...resolving, ref.key].join(' → ')}`, '请检查 content/mocks 下这几个字段是否互相引用')
+          return false
+        }
+        let mockValue: unknown
         try {
-          lookupMock(content.mocks, ref.key)
-          return true
+          mockValue = lookupMock(content.mocks, ref.key)
         } catch (e) {
           err('E_MOCK_MISSING', path, (e as Error).message, '请检查 content/mocks 下对应文件与字段路径是否存在')
           return false
         }
+        // 递归扫描 mock 数据内部（资源是否存在/安全、有没有指向不存在的 mock、有没有 mock→mock
+        // 循环，final-fix D2）：与页面 JSON 里直接写的值用同一套 scanRefs，path 不在这一步往下延伸
+        // ——继续深入 mockValue 自己的对象/数组结构时，下面的分支会按字段名/下标自然延伸 path，
+        // 读起来就像这段 mock 数据是直接内联在页面 JSON 的这个位置一样（"JSON Pointer 里带着
+        // mock 内部路径"）。
+        return scanRefs(mockValue, path, inAction, new Set([...resolving, ref.key]))
       }
       if (ref.kind === '$asset') {
         if (!isSafeAssetPath(ref.key)) {
@@ -95,55 +116,142 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         }
         return true
       }
-      // $event：只在动作里有效；出现在 props 里只给警告，不算解析失败（裁决 3）
-      warn('W_EVENT_REF', path, '$event 只能在动作（on）里使用，这里不会被解析', '如果想引用页面变量，应该用 $var；如果想引用事件载荷，请把它写在 on 的动作参数里')
+      // $event：只在动作里有效；出现在 props 里只给警告，不算解析失败（裁决 3）。inAction 时
+      // （目前唯一的调用方是 set.value）这里是合法用法，不警告。
+      if (!inAction) {
+        warn('W_EVENT_REF', path, '$event 只能在动作（on）里使用，这里不会被解析', '如果想引用页面变量，应该用 $var；如果想引用事件载荷，请把它写在 on 的动作参数里')
+      }
       return true
     }
     if (Array.isArray(value)) {
       let ok = true
       value.forEach((item, i) => {
-        if (!scanRefs(item, [...path, i])) ok = false
+        if (!scanRefs(item, [...path, i], inAction, resolving)) ok = false
       })
       return ok
     }
     if (isPlainObject(value)) {
       let ok = true
       for (const [key, item] of Object.entries(value)) {
-        if (!scanRefs(item, [...path, key])) ok = false
+        if (!scanRefs(item, [...path, key], inAction, resolving)) ok = false
       }
       return ok
     }
     return true
   }
 
-  /** 解析引用后跑 props 契约校验（需求 5 E_PROPS；裁决 3 第一条）。contract 为空时（骨架/楼层类型
-   * 本身未知）跳过——那一层已经各自报了 E_TEMPLATE_UNKNOWN/E_BLOCK_UNKNOWN。 */
-  const checkProps = (contract: { props: z.ZodType } | undefined, rawProps: Record<string, unknown>, basePath: PathSegment[]) => {
+  /** 契约参数类型：props 契约本身（要能读 .shape 判断已声明的键，W_PROP_UNKNOWN）、中文名（提示/报错
+   * 文案）与可选的页面级 checks（需求 5 第 5 条）。`BlockContract`/`TemplateContract` 都满足这个形状。 */
+  interface PropsCheckable {
+    props: z.ZodObject<z.ZodRawShape>
+    label: string
+    checks?: PageCheck[]
+  }
+
+  /**
+   * 解析引用后跑 props 契约校验（需求 5 E_PROPS；裁决 3 第一条），外加两件新增的事（final-fix D1）：
+   * - W_PROP_UNKNOWN（第 1 条）：解析后的 props 里，契约没有声明的键给警告并列出可用参数——
+   *   注意是"解析后"的键，不是页面 JSON 原始的键：整个 props 可能就是一个 `{"$mock":"…"}`，
+   *   这时原始键是 "$mock"，检查它自己毫无意义，必须等 resolveRefs 展开成真正的 mock 数据之后
+   *   再看它有哪些键。
+   * - 页面级 checks（第 5 条）：props 通过契约校验后，逐条跑契约声明的 checks，`false` 变成一条
+   *   以 check 自己的 id 为 code 的 Issue。`runChecks` 默认 true；状态 patch 重新校验合并后的
+   *   props 时（见下方状态循环）传 false——那里的目的仅仅是复核 props 形状，不是把每个状态都当成
+   *   一次完整的页面渲染重新跑一遍业务规则检查（"最小 runner"，不无限扩大范围）。
+   *
+   * contract 为空时（骨架/楼层类型本身未知）跳过——那一层已经各自报了 E_TEMPLATE_UNKNOWN/
+   * E_BLOCK_UNKNOWN。`vars` 默认页面初始 vars；状态 patch 复核时传"初始 vars ⊕ 该状态的 vars"。
+   */
+  const checkProps = (
+    contract: PropsCheckable | undefined,
+    rawProps: Record<string, unknown>,
+    basePath: PathSegment[],
+    entry: unknown,
+    vars: Record<string, unknown> = pageVars,
+    runChecks = true,
+  ) => {
     const ok = scanRefs(rawProps, basePath)
-    if (!ok || !contract) return
-    const resolved = resolveRefs(rawProps, { content, vars: pageVars }) as Record<string, unknown>
+    if (!contract) return
+    if (!ok) return
+    const resolved = resolveRefs(rawProps, { content, vars }) as unknown
+    if (isPlainObject(resolved)) {
+      const knownKeys = new Set(Object.keys(contract.props.shape))
+      for (const key of Object.keys(resolved)) {
+        if (!knownKeys.has(key)) {
+          warn(
+            'W_PROP_UNKNOWN',
+            [...basePath, key],
+            `「${contract.label}」没有参数「${key}」，这个字段会被忽略`,
+            `可用参数：${[...knownKeys].sort().join('、') || '无'}`,
+          )
+        }
+      }
+    }
     const result = contract.props.safeParse(resolved)
     if (!result.success) {
       for (const issue of result.error.issues) {
         err('E_PROPS', [...basePath, ...(issue.path as PathSegment[])], issue.message)
       }
+      return
+    }
+    if (!runChecks) return
+    for (const check of contract.checks ?? []) {
+      const ctx: PageCheckContext = { page, entry, props: result.data, path: pointer(basePath) }
+      if (!check.run(ctx)) {
+        issues.push({ code: check.id, level: check.level, path: pointer(basePath), message: check.message })
+      }
     }
   }
+
+  /** 变量的运行时类型（final-fix D1 第 3 条 E_VAR_TYPE）：按初始值用 typeof 推断，数组单独分类
+   * （typeof [] === 'object'，但数组与普通对象在页面作者眼里是两种不同的东西，混为一谈会把
+   * "把数组当对象用"这种明显的笔误也判定为类型相符）。 */
+  type VarType = 'number' | 'boolean' | 'string' | 'object' | 'array'
+  const VAR_TYPE_LABEL: Record<VarType, string> = { number: '数字', boolean: '布尔值', string: '字符串', object: '对象', array: '数组' }
+  const inferVarType = (value: unknown): VarType => (Array.isArray(value) ? 'array' : (typeof value as VarType))
 
   const checkActionTarget = (action: Action, path: PathSegment[]) => {
     switch (action.action) {
       case 'set':
         if (!declaredVars.has(action.var)) {
           err('E_ACTION_TARGET', path, `变量未声明：${action.var}`, '请先在页面 vars 中声明该变量')
+        } else if (refOf(action.value) === null) {
+          // 只在 value 是字面量时检查类型：引用（$var/$mock/$asset/$event）的实际取值要运行时才知道，
+          // 静态阶段没法判断类型是否相符，不应该假装能判断（下面状态 vars 的检查同理）。
+          const expected = inferVarType(pageVars[action.var])
+          const actual = inferVarType(action.value)
+          if (actual !== expected) {
+            err(
+              'E_VAR_TYPE',
+              [...path, 'value'],
+              `变量「${action.var}」的初始值是${VAR_TYPE_LABEL[expected]}，这里赋的字面量是${VAR_TYPE_LABEL[actual]}`,
+              '如果确实要改变类型，请同时修改页面 vars 中该变量的初始值',
+            )
+          }
         }
         // value 是唯一能携带引用的动作字段（$var/$mock/$asset/$event，需求 3），同样要检查
         // $mock/$asset/$var 是否存在——不然一个写错的 $mock 会一路蒙混过校验，运行时才报错。
-        scanRefs(action.value, [...path, 'value'])
+        // 传 inAction=true：这是 $event 唯一合法出现的位置，不应该触发 W_EVENT_REF。
+        scanRefs(action.value, [...path, 'value'], true)
         break
       case 'increment':
+        if (!declaredVars.has(action.var)) {
+          err('E_ACTION_TARGET', path, `变量未声明：${action.var}`, '请先在页面 vars 中声明该变量')
+        } else {
+          const actual = inferVarType(pageVars[action.var])
+          if (actual !== 'number') {
+            err('E_VAR_TYPE', path, `变量「${action.var}」的初始值是${VAR_TYPE_LABEL[actual]}，不是数字，不能使用 increment`, '请检查页面 vars 中该变量的初始值类型')
+          }
+        }
+        break
       case 'toggle':
         if (!declaredVars.has(action.var)) {
           err('E_ACTION_TARGET', path, `变量未声明：${action.var}`, '请先在页面 vars 中声明该变量')
+        } else {
+          const actual = inferVarType(pageVars[action.var])
+          if (actual !== 'boolean') {
+            err('E_VAR_TYPE', path, `变量「${action.var}」的初始值是${VAR_TYPE_LABEL[actual]}，不是布尔值，不能使用 toggle`, '请检查页面 vars 中该变量的初始值类型')
+          }
         }
         break
       case 'openOverlay':
@@ -163,13 +271,18 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
     }
   }
 
+  // blockById（final-fix D1 第 2 条）：状态的 patch 要"重新校验合并后的 props"，需要拿到每个楼层
+  // 实例自己的契约与原始（未经 patch）props——只在下面主循环里发现楼层实例时才知道这两样东西，
+  // 记下来供状态循环复用，不必再重新遍历一次页面结构。
+  const blockById = new Map<string, { block: ContractRegistry['blocks'][string]; entry: BlockEntry }>()
+
   for (const surface of surfacesOf(page)) {
     const templatePath = [...surface.basePath, 'template']
     const template = registry.templates[surface.template.type]
     if (!template) {
       err('E_TEMPLATE_UNKNOWN', [...templatePath, 'type'], `未知骨架：${surface.template.type}`, `已注册骨架：${registeredTemplates}`)
     } else {
-      checkProps(template, surface.template.props ?? {}, [...templatePath, 'props'])
+      checkProps(template, surface.template.props ?? {}, [...templatePath, 'props'], surface.template)
     }
 
     for (const [slotName, entries] of Object.entries(surface.slots)) {
@@ -196,7 +309,8 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
           err('E_BLOCK_SLOT', entryPath, `楼层「${block.label}」不能放入插槽「${slotName}」`, `允许的插槽：${block.slots.join('、') || '无'}`)
         }
 
-        checkProps(block, entry.props ?? {}, [...entryPath, 'props'])
+        blockById.set(entry.id, { block, entry })
+        checkProps(block, entry.props ?? {}, [...entryPath, 'props'], entry)
 
         for (const [event, actions] of Object.entries(entry.on ?? {})) {
           const eventPath = [...entryPath, 'on', event]
@@ -221,14 +335,38 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         `已声明的浮层：${[...overlayNames].join('、') || '无'}`,
       )
     }
-    for (const blockId of Object.keys(state.patch ?? {})) {
+    // 状态生效时变量取"页面初始 vars ⊕ 该状态的 vars"（与 state.ts 的 applyState 一致），patch 覆盖出
+    // 的 props 里如果带了 $var 引用，应该按这份合并后的 vars 解析，而不是页面的初始 vars。
+    const stateVars = { ...pageVars, ...(state.vars ?? {}) }
+    for (const [blockId, patch] of Object.entries(state.patch ?? {})) {
+      const patchPath: PathSegment[] = [...statePath, 'patch', blockId]
       if (!allBlockIds.has(blockId)) {
-        err('E_STATE_PATCH', [...statePath, 'patch', blockId], `状态「${state.label}」的 patch 指向不存在的楼层 id：${blockId}`, '请检查楼层 id 是否拼写正确')
+        err('E_STATE_PATCH', patchPath, `状态「${state.label}」的 patch 指向不存在的楼层 id：${blockId}`, '请检查楼层 id 是否拼写正确')
+        continue
       }
+      const target = blockById.get(blockId)
+      if (!target) continue // 楼层类型未知（已报 E_BLOCK_UNKNOWN），没有契约可供复核
+      // 与运行时（state.ts 的 applyPatch/PageView.tsx）用的是同一个合并函数：patch 与楼层原有的
+      // props 浅合并，再整体解析引用——校验器诊断的必须是运行时真的会发生的形状，不是另一套合并规则。
+      const mergedProps = applyPatch(target.entry.props, patch)
+      checkProps(target.block, mergedProps, patchPath, { ...target.entry, props: mergedProps }, stateVars, false)
     }
-    for (const varName of Object.keys(state.vars ?? {})) {
+    for (const [varName, value] of Object.entries(state.vars ?? {})) {
+      const varPath = [...statePath, 'vars', varName]
       if (!declaredVars.has(varName)) {
-        err('E_VAR_UNKNOWN', [...statePath, 'vars', varName], `状态「${state.label}」设置了未声明的变量：${varName}`, '请先在页面 vars 中声明该变量')
+        err('E_VAR_UNKNOWN', varPath, `状态「${state.label}」设置了未声明的变量：${varName}`, '请先在页面 vars 中声明该变量')
+        continue
+      }
+      if (refOf(value)) continue // 引用的实际取值要运行时才知道，不做静态类型检查（与 set 的处理一致）
+      const expected = inferVarType(pageVars[varName])
+      const actual = inferVarType(value)
+      if (actual !== expected) {
+        err(
+          'E_VAR_TYPE',
+          varPath,
+          `状态「${state.label}」把变量「${varName}」设成了${VAR_TYPE_LABEL[actual]}，但它的初始值是${VAR_TYPE_LABEL[expected]}`,
+          '请检查这个状态的 vars 取值类型是否与页面 vars 中的初始值一致',
+        )
       }
     }
   }
