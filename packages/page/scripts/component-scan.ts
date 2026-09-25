@@ -64,6 +64,41 @@ export function readDirSourceText(dir: string): string {
   return text
 }
 
+/**
+ * 是否算"实现代码"：.ts/.tsx 文件，但排除示例（`*.demos.tsx`）、故事书（`*.stories.tsx`）、测试
+ * （`*.test.ts(x)`）与契约定义（`*.contract.ts`）——这四类文件都不是组件真正渲染时会执行到的代码，
+ * 混进"用到了什么设计变量/图标"这类扫描会把示例专属的默认值/背景装饰误算成组件本身的用量
+ * （final-fix D3：Squircle 的设计变量列表曾经因为 `squircle.demos.tsx` 里一处示例背景色
+ * `bg-status-warning` 而多出 `color.status.warning`，NavBar/StatusBar/HomeIndicator 同理多出
+ * `color.brand.pressed`——三处都只是 demos 文件里给示例内容打的背景色，组件自己从没用过）。
+ * `apps/export/scripts/icon-subset.ts` 的图标子集扫描与 `manifest.ts` 的设计变量扫描共用这一个
+ * 过滤器，不各自维护一份容易悄悄漂移的正则。
+ */
+export function isImplementationSourceFile(fileName: string): boolean {
+  if (!/\.(ts|tsx)$/.test(fileName)) return false
+  if (/\.(demos|stories|test)\.tsx?$/.test(fileName)) return false
+  if (fileName.endsWith('.contract.ts')) return false
+  return true
+}
+
+/** 目录下"实现代码"源码文本：readDirSourceText 排除 isImplementationSourceFile 判定为否的文件。
+ * 目录不存在时返回空字符串而不是抛异常（组件目录结构允许缺失某些可选文件）。 */
+export function readImplementationSourceText(dir: string): string {
+  let text = ''
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return text
+  }
+  for (const entry of entries) {
+    if (!entry.isFile() || !isImplementationSourceFile(entry.name)) continue
+    text += readFileSync(join(dir, entry.name), 'utf8')
+    text += '\n'
+  }
+  return text
+}
+
 /** 源码文本里出现的每一处字符串字面量/模板字面量（不做语法级解析，纯正则） */
 export function extractStringLiterals(source: string): string[] {
   const out: string[] = []

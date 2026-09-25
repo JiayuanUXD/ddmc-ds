@@ -21,11 +21,10 @@
 // 那种误报。真正兜底"漏算导致产物缺图标"的，是运行时的 `data-ddmc-icon-missing` 安全网标记
 // （`Icon` 组件查不到某个图标时会打上这个标记，见 apps/export/test/export.test.ts 的断言），
 // 不是这段静态扫描本身的数学保证。
-import { readFileSync, readdirSync } from 'node:fs'
-import type { Dirent } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
-import { buildContractDirIndex, componentsUsedBy, extractStringLiterals } from '@ddmc-ds/page/component-scan'
+import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from '@ddmc-ds/page/component-scan'
 import type { Plugin } from 'vite'
 import type { PagePlan } from './page-plugin.js'
 
@@ -40,29 +39,12 @@ const SIZES = [12, 16, 24, 32] as const
  */
 const ICON_COMPONENT_NAME = 'Icon'
 
-/**
- * 目录下非示例/测试文件的源码文本。图标子集只应该来自真正会执行到的实现代码——如果把
- * `*.demos.tsx` 也算进去，任何组件只要在示例里额外展示了别的图标（如 `icon.demos.tsx` 展示
- * "Search"/"Heart"/"User" 等，与 Icon 组件本身实际渲染无关），那些图标就会被误算进每一个用到
- * 该组件的页面的子集，"子集"同样会失去意义。
- */
-function readImplementationSourceText(dir: string): string {
-  let text = ''
-  let entries: Dirent<string>[]
-  try {
-    entries = readdirSync(dir, { withFileTypes: true })
-  } catch {
-    return text
-  }
-  for (const entry of entries) {
-    if (!entry.isFile()) continue
-    if (!/\.(ts|tsx)$/.test(entry.name)) continue
-    if (/\.(demos|stories|test)\.tsx?$/.test(entry.name)) continue
-    text += readFileSync(join(dir, entry.name), 'utf8')
-    text += '\n'
-  }
-  return text
-}
+// 目录下非示例/测试/契约文件的源码文本：`readImplementationSourceText`（`@ddmc-ds/page/component-scan`，
+// final-fix D3）——图标子集只应该来自真正会执行到的实现代码，如果把 `*.demos.tsx` 也算进去，任何
+// 组件只要在示例里额外展示了别的图标（如 `icon.demos.tsx` 展示 "Search"/"Heart"/"User" 等，与 Icon
+// 组件本身实际渲染无关），那些图标就会被误算进每一个用到该组件的页面的子集，"子集"同样会失去意义。
+// `manifest.ts` 的"用到的设计变量"扫描面对的是同一类问题（demos 背景装饰误算进组件自己的变量列表），
+// 两边共用这一个过滤器，不各自维护一份容易悄悄漂移的正则。
 
 /** value（页面配置或模拟数据的 JSON 值）里出现的字符串，与 knownIcons 取交集后并入 found */
 function collectFromJsonValue(value: unknown, knownIcons: ReadonlySet<string>, found: Set<string>): void {

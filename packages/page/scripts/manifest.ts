@@ -5,16 +5,33 @@
 // 用法：pnpm manifest [--root <content 目录>] [--out <输出目录>]
 //（默认分别是仓库根目录下的 content/ 与 dist-manifest/）
 //
-// 「用到的设计变量」算法（需求 5，两步都是字符串层面的匹配，不做真正的类型/作用域分析）：
-//   1. 读该组件/楼层/骨架目录下全部 .ts/.tsx 源码文件（含契约、实现、示例——目录级而不是只看
-//      实现文件），提取每一处字符串字面量/模板字面量，按空白拆分成候选 class token；命中
-//      tokens.json 某条目 `utilities` 列表里的类名，就算用到了该条目（覆盖 Tailwind 工具类，
-//      对应语义/原始层通过 @utility 生成的类名，如 text-primary、type-standard-12、rounded-12）。
-//   2. 同时提取源码里形如 `vars.aaa.bbb['c-d']` 的属性访问链，把每一段按 tokens 构建脚本
+// 「用到的设计变量」算法（需求 5，final-fix D3 修订，三步都是字符串层面的匹配，不做真正的
+// 类型/作用域分析）：
+//   1. 读该组件/楼层/骨架目录下"实现代码"源码文件（`isImplementationSourceFile`：.ts/.tsx，排除
+//      `*.demos.tsx`/`*.stories.tsx`/`*.test.ts(x)`/`*.contract.ts`——与 apps/export 的图标子集扫描
+//      共用同一个过滤器，见 component-scan.ts），提取每一处字符串字面量/模板字面量，按空白拆分成
+//      候选 class token；命中 tokens.json 某条目 `utilities` 列表里的类名，就算用到了该条目
+//      （覆盖颜色/排版/z/opacity/圆角单值这类"一个变量对应一个固定类名"的 Tailwind 工具类，如
+//      text-primary、type-standard-12、rounded-card）。排除示例/契约文件是因为它们不是组件真正
+//      渲染时会执行到的代码：Squircle 的设计变量列表曾经因为 demos 里一处示例背景色
+//      `bg-status-warning` 而多出 `color.status.warning`，NavBar/StatusBar/HomeIndicator 同理
+//      多出 `color.brand.pressed`，三处都只是 demos 给示例内容打的背景装饰，组件自己从未用过。
+//   2. 数值阶梯类变量（space.*/size.*/radius.*/shadow.*/blur.*/font.family.*）不对应固定类名，而是
+//      被 Tailwind 一整族工具类前缀共用同一条主题刻度（如 `--spacing-9` 同时被 p-9/gap-9/w-9/…
+//      消费）——用 Track A 的 `themeKey` 反查：候选 token 先去掉变体前缀（`hover:`、`focus:` 这类
+//      `xxx:` 前缀、`!` 重要标记、负值的前导 `-`），再从最长到最短匹配一张"类名前缀 → themeKey
+//      命名空间"表（`namespace-prefix.md` 数据即 packages/tokens/README.md 的对照表：p/px/…/gap/…/
+//      w/h/size/min-w/… → spacing；rounded/rounded-t/…→ radius；shadow → shadow；blur/backdrop-blur
+//      → blur；font → font），前缀之后剩下的部分当作 themeKey.key 去查（如 `p-9` → spacing/9，
+//      `rounded-t-12` → radius/12，`w-icon-24` → spacing/icon-24）。
+//   3. 同时提取源码里形如 `vars.aaa.bbb['c-d']` 的属性访问链，把每一段按 tokens 构建脚本
 //      `segmentToCamel` 的相反操作把驼峰还原成连字符（例如 promoBar → promo-bar），拼成
 //      "aaa.bbb.c-d" 去匹配 tokens.json 条目的 `path`（覆盖组件值，它们没有生成 utilities，
 //      只能通过 vars.* 内联样式消费）。
-//   两种途径命中的条目取并集，按 path 排序去重。
+//   三种途径命中的条目取并集，按 path 排序去重。`space.<n>`/`size.<n>` 是同一个 `dimension.<n>`
+//   的两个别名、themeKey 完全相同（如 `space.9`/`size.9` 都是 spacing/9），无法从类名本身分辨内容
+//   作者当初想引用哪一个别名；按 path 的字母序取第一个命中的条目（"size" < "space"），这两个别名
+//   取值/cssVar 完全相同，只是清单里显示哪一个名字的问题，不影响准确性。
 //
 // 「每页用到的组件」算法（需求 6）：页面用到的每个骨架/楼层类型，先换算成契约名（骨架的页面配置
 // 用的是注册表键如 "secondary"，契约名是 "SecondaryTemplate"），再用 `component-scan.ts` 共享的
@@ -28,7 +45,7 @@ import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractEvent, ContractFigmaRef, ContractVariant } from '@ddmc-ds/ui/contracts'
-import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readDirSourceText } from './component-scan.js'
+import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const UI_SRC = join(REPO_ROOT, 'packages/ui/src')
@@ -61,7 +78,11 @@ function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: 
   return { root, outDir, tokensPath }
 }
 
-// ── 设计变量清单（复制自 tokens 包，需求 3） ────────────────────────
+// ── 设计变量清单（复制自 tokens 包，需求 3；themeKey 是共享接口 A 阶段 1 新增字段） ──────
+interface ThemeKey {
+  namespace: string
+  key: string
+}
 interface TokenEntry {
   path: string
   cssVar: string
@@ -73,6 +94,7 @@ interface TokenEntry {
   provisional: boolean
   figmaPath: string
   utilities?: string[]
+  themeKey?: ThemeKey
 }
 interface TokenManifest {
   version: number
@@ -110,18 +132,125 @@ function extractVarsPaths(source: string): string[] {
   return paths
 }
 
-function tokensUsedIn(dir: string | undefined, utilityMap: Map<string, TokenEntry>, pathMap: Map<string, TokenEntry>): TokenEntry[] {
+// ── themeKey 反查表（final-fix D3；数据来自 packages/tokens/README.md 「themeKey」一节的
+// namespace → Tailwind 工具类前缀对照表） ───────────────────────────
+// 按前缀长度从长到短匹配（如先试 "min-w" 再试 "w"、先试 "rounded-tl" 再试 "rounded-t" 再试
+// "rounded"），避免短前缀抢先命中导致把剩余部分切错（"min-w-24" 如果先被 "w" 匹配，会把
+// "in-w-24" 当成 key，肯定查不到任何 themeKey）。
+const SPACING_PREFIXES = [
+  'min-w',
+  'min-h',
+  'max-w',
+  'max-h',
+  'translate-x',
+  'translate-y',
+  'gap-x',
+  'gap-y',
+  'space-x',
+  'space-y',
+  'inset-x',
+  'inset-y',
+  'px',
+  'py',
+  'pt',
+  'pr',
+  'pb',
+  'pl',
+  'mx',
+  'my',
+  'mt',
+  'mr',
+  'mb',
+  'ml',
+  'p',
+  'm',
+  'gap',
+  'inset',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'w',
+  'h',
+  'size',
+]
+const RADIUS_PREFIXES = ['rounded-tl', 'rounded-tr', 'rounded-br', 'rounded-bl', 'rounded-t', 'rounded-r', 'rounded-b', 'rounded-l', 'rounded']
+const BLUR_PREFIXES = ['backdrop-blur', 'blur']
+const SHADOW_PREFIXES = ['shadow']
+const FONT_PREFIXES = ['font']
+
+const THEME_KEY_PREFIX_TABLE: Array<{ prefix: string; namespace: string }> = [
+  ...SPACING_PREFIXES.map((prefix) => ({ prefix, namespace: 'spacing' })),
+  ...RADIUS_PREFIXES.map((prefix) => ({ prefix, namespace: 'radius' })),
+  ...BLUR_PREFIXES.map((prefix) => ({ prefix, namespace: 'blur' })),
+  ...SHADOW_PREFIXES.map((prefix) => ({ prefix, namespace: 'shadow' })),
+  ...FONT_PREFIXES.map((prefix) => ({ prefix, namespace: 'font' })),
+].sort((a, b) => b.prefix.length - a.prefix.length)
+
+/** 去掉变体前缀（`hover:`/`focus:` 这类任意数量的 `xxx:` 段）、`!` 重要标记与负值的前导 `-`
+ * （如 `hover:-mt-6` → `mt-6`），得到可以直接拿去匹配前缀表的候选类名。 */
+function stripVariants(token: string): string {
+  return token.replace(/^(?:[a-z0-9-]+:)+/i, '').replace(/^!/, '').replace(/^-/, '')
+}
+
+/** 候选类名按前缀表最长匹配，返回剩余部分作为 themeKey.key；一个都不匹配返回 null（不是数值阶梯
+ * 类的类名，比如颜色类，交给上面按 utilities 精确匹配那条路径处理，两边不重叠）。 */
+function themeKeyCandidateOf(token: string): ThemeKey | null {
+  const stripped = stripVariants(token)
+  for (const { prefix, namespace } of THEME_KEY_PREFIX_TABLE) {
+    if (stripped.startsWith(`${prefix}-`)) {
+      return { namespace, key: stripped.slice(prefix.length + 1) }
+    }
+  }
+  return null
+}
+
+/** 三张反查表打包在一起传递，省得每个用到"某个组件/楼层/页面用到了哪些设计变量"的函数都要单独
+ * 收三个 Map 参数（manifestEntryFor、pageManifestEntryFor 都要用）。 */
+interface TokenIndex {
+  utilityMap: Map<string, TokenEntry>
+  pathMap: Map<string, TokenEntry>
+  themeKeyMap: Map<string, TokenEntry>
+}
+
+function buildTokenIndex(tokenManifest: TokenManifest): TokenIndex {
+  const utilityMap = new Map<string, TokenEntry>()
+  const pathMap = new Map<string, TokenEntry>()
+  const themeKeyMap = new Map<string, TokenEntry>()
+  for (const t of tokenManifest.tokens) {
+    pathMap.set(t.path, t)
+    for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
+    if (t.themeKey) {
+      const key = `${t.themeKey.namespace}::${t.themeKey.key}`
+      // 先到先得：tokenManifest.tokens 已按 path 字母序排列（构建脚本的输出约定），"size.<n>" 排在
+      // "space.<n>" 前面（"size" < "space"）。两者是同一个 dimension.<n> 的别名、themeKey 完全相同
+      // （cssVar、取值都一样），无法从类名本身分辨内容作者当初想引用哪一个别名——固定选字母序更靠前
+      // 的那个，至少保证同一个类名每次都反查出同一个结果，不会在两次构建之间随机漂移。
+      if (!themeKeyMap.has(key)) themeKeyMap.set(key, t)
+    }
+  }
+  return { utilityMap, pathMap, themeKeyMap }
+}
+
+function tokensUsedIn(dir: string | undefined, index: TokenIndex): TokenEntry[] {
   if (!dir) return []
-  const source = readDirSourceText(dir)
+  const source = readImplementationSourceText(dir)
   const found = new Map<string, TokenEntry>()
   for (const literal of extractStringLiterals(source)) {
     for (const token of literal.split(/\s+/)) {
-      const hit = utilityMap.get(token)
-      if (hit) found.set(hit.path, hit)
+      const hit = index.utilityMap.get(token)
+      if (hit) {
+        found.set(hit.path, hit)
+        continue
+      }
+      const candidate = themeKeyCandidateOf(token)
+      if (!candidate) continue
+      const themeHit = index.themeKeyMap.get(`${candidate.namespace}::${candidate.key}`)
+      if (themeHit) found.set(themeHit.path, themeHit)
     }
   }
   for (const path of extractVarsPaths(source)) {
-    const hit = pathMap.get(path)
+    const hit = index.pathMap.get(path)
     if (hit) found.set(hit.path, hit)
   }
   return [...found.values()].sort((a, b) => a.path.localeCompare(b.path))
@@ -139,16 +268,12 @@ interface ManifestEntry {
   variants: ContractVariant[]
   events: ContractEvent[]
   figma: ContractFigmaRef | null
+  states: string[]
   tokens: Array<{ path: string; label: string; cssVar: string }>
 }
 
-function manifestEntryFor(
-  c: Contract<ZodRawShape>,
-  dirIndex: Map<string, string>,
-  utilityMap: Map<string, TokenEntry>,
-  pathMap: Map<string, TokenEntry>,
-): ManifestEntry {
-  const tokens = tokensUsedIn(dirIndex.get(c.name), utilityMap, pathMap)
+function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string>, index: TokenIndex): ManifestEntry {
+  const tokens = tokensUsedIn(dirIndex.get(c.name), index)
   return {
     name: c.name,
     label: c.label,
@@ -160,6 +285,7 @@ function manifestEntryFor(
     variants: c.variants ?? [],
     events: c.events ?? [],
     figma: c.figma ?? null,
+    states: c.states ?? [],
     tokens: tokens.map((t) => ({ path: t.path, label: t.label, cssVar: t.cssVar })),
   }
 }
@@ -194,9 +320,10 @@ interface PageManifestEntry {
   blocks: string[]
   components: string[]
   states: string[]
+  tokens: Array<{ path: string; label: string; cssVar: string }>
 }
 
-function pageManifestEntryFor(config: PageConfigLike, dirIndex: Map<string, string>, knownNames: Set<string>): PageManifestEntry {
+function pageManifestEntryFor(config: PageConfigLike, dirIndex: Map<string, string>, knownNames: Set<string>, index: TokenIndex): PageManifestEntry {
   const templateKeys = new Set<string>([config.template.type])
   for (const overlay of Object.values(config.overlays ?? {})) templateKeys.add(overlay.template.type)
 
@@ -206,6 +333,16 @@ function pageManifestEntryFor(config: PageConfigLike, dirIndex: Map<string, stri
 
   // 骨架注册表键（如 "secondary"）→ 契约名（如 "SecondaryTemplate"），组件扫描要用契约名去查源码目录
   const templateContractNames = [...templateKeys].map((key) => templateContracts[key]?.name).filter((n): n is string => Boolean(n))
+  const components = componentsUsedBy([...templateContractNames, ...blockTypes], dirIndex, knownNames)
+
+  // 每页用到的设计变量并集（final-fix D3 需求 5 第二部分）：页面用到的每个骨架/楼层/ui/biz 组件各自的
+  // 「用到的设计变量」取并集——一个页面实际用到的设计变量，就是它引用到的每一层东西各自用到的变量
+  // 加起来，不需要重新扫描页面 JSON 本身（页面 JSON 里没有 className/vars.* 这类源码级用法）。
+  const tokensByPath = new Map<string, TokenEntry>()
+  for (const name of new Set([...templateContractNames, ...blockTypes, ...components])) {
+    for (const t of tokensUsedIn(dirIndex.get(name), index)) tokensByPath.set(t.path, t)
+  }
+  const tokens = [...tokensByPath.values()].sort((a, b) => a.path.localeCompare(b.path))
 
   return {
     id: config.id,
@@ -213,8 +350,9 @@ function pageManifestEntryFor(config: PageConfigLike, dirIndex: Map<string, stri
     dsVersion: config.dsVersion,
     templates: [...templateKeys].sort(),
     blocks: [...blockTypes].sort(),
-    components: componentsUsedBy([...templateContractNames, ...blockTypes], dirIndex, knownNames),
+    components,
     states: Object.keys(config.states ?? {}),
+    tokens: tokens.map((t) => ({ path: t.path, label: t.label, cssVar: t.cssVar })),
   }
 }
 
@@ -238,12 +376,7 @@ export function main(argv: string[], out: Output = console): number {
     const tokenManifest = loadTokenManifest(tokensPath)
     writeFileSync(join(outDir, 'tokens.json'), `${JSON.stringify(tokenManifest, null, 2)}\n`)
 
-    const utilityMap = new Map<string, TokenEntry>()
-    const pathMap = new Map<string, TokenEntry>()
-    for (const t of tokenManifest.tokens) {
-      pathMap.set(t.path, t)
-      for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
-    }
+    const tokenIndex = buildTokenIndex(tokenManifest)
 
     const dirIndex = new Map<string, string>([
       ...buildContractDirIndex(UI_SRC),
@@ -252,16 +385,16 @@ export function main(argv: string[], out: Output = console): number {
     ])
     const knownComponentNames = new Set<string>([...uiContracts, ...bizContracts].map((c) => c.name))
 
-    const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, utilityMap, pathMap))
+    const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, tokenIndex))
     writeFileSync(join(outDir, 'components.json'), `${JSON.stringify(components, null, 2)}\n`)
 
     // 用 blockContracts/templateContracts（Record，值带 slots 字段的具体类型）而不是已经合并、
     // 类型收窄成纯 Contract<ZodRawShape>（不含 slots）的 `blocksContracts` 数组，避免额外的类型断言。
     const blocksAndTemplates = [...Object.values(blockContracts), ...Object.values(templateContracts)]
-    const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, utilityMap, pathMap), slots: c.slots }))
+    const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, tokenIndex), slots: c.slots }))
     writeFileSync(join(outDir, 'blocks.json'), `${JSON.stringify(blocksManifest, null, 2)}\n`)
 
-    const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames))
+    const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames, tokenIndex))
     writeFileSync(join(outDir, 'pages.json'), `${JSON.stringify(pages, null, 2)}\n`)
 
     out.log(
