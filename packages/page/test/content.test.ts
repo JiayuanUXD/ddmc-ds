@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { loadContent } from '../src/content-node.js'
+import { loadContent } from '@ddmc-ds/page/node'
 
 function makeContentRoot(): string {
   const root = mkdtempSync(join(tmpdir(), 'ddmc-content-'))

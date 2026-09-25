@@ -2,15 +2,22 @@
 
 DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page.json`）的 zod 定义与 JSON Schema、
 四种引用（`$mock`/`$asset`/`$var`/`$event`）的解析、8 种动作、状态应用、中文校验器与渲染器
-（`PageView`）。两个入口：
+（`PageView`）。三个入口：
 
-- `@ddmc-ds/page`（`src/index.ts`）：主入口，导出 `PageView` 与节点安全核心的全部内容。渲染要用到
+- `@ddmc-ds/page`（`src/index.ts`）：主入口，导出 `PageView` 与 `core` 的全部内容。渲染要用到
   `@ddmc-ds/ui` 的 `DeviceProvider`/`showToast`，间接引入 antd-mobile，浏览器/Vite 环境用这个入口。
-- `@ddmc-ds/page/core`（`src/core.ts`）：不依赖 `@ddmc-ds/ui`/`@ddmc-ds/blocks` 主入口、antd-mobile
-  或任何 CSS 的 node 安全入口，导出 `pageConfigSchema`、`resolveRefs`、`applyState`、
-  `validatePage`、`loadContent`，以及 `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型。
-  纯 node/tsx 脚本（`pnpm check:pages`/`pnpm manifest`，`packages/page/scripts/`）必须用这个入口而
-  不是主入口，原理见 `packages/blocks/README.md`。
+  跟 `core` 一样，不含任何 `node:*` 导入（`test/no-node-imports.test.ts` 钉住这件事）。
+- `@ddmc-ds/page/core`（`src/core.ts`）：浏览器 + node 都安全的纯逻辑入口，不依赖
+  `@ddmc-ds/ui`/`@ddmc-ds/blocks` 主入口、antd-mobile、任何 CSS，也不含任何 `node:*` 导入，导出
+  `pageConfigSchema`、`resolveRefs`、`applyState`、`validatePage`，以及
+  `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型。纯 node/tsx 脚本
+  （`pnpm check:pages`/`pnpm manifest`，`packages/page/scripts/`）与会打进浏览器 bundle 的场景
+  （`apps/export`、Task 11 文档站）都用这个入口，不用主入口，原理见 `packages/blocks/README.md`。
+- `@ddmc-ds/page/node`（`src/node.ts`，fix round 1 #1 新增）：只导出 `loadContent(root)`（用到
+  `node:fs`/`node:path`），只对 node 安全。以前挂在 `core` 上连带导出，会导致每个浏览器端 bundle
+  都夹带 `node:*`（被 Rolldown/Vite 打 "externalized for browser compatibility" 的警告，`vite dev`
+  这类不摇树的场景还会直接报错）；现在拆成独立入口，`core`/主入口都不再碰它。真正要读文件系统
+  （`check-pages`/`manifest`/`apps/export` 的导出期构建脚本）的地方改从这里拿。
 
 ## 模块划分（`src/`）
 
@@ -24,7 +31,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `$event` 只在提供了事件载荷（动作执行时）才解析，否则原样保留。解析失败抛 `RefResolutionError`
   （带 `E_MOCK_MISSING`/`E_ASSET_MISSING`/`E_ASSET_PATH`/`E_VAR_UNKNOWN` 中的一个错误编号，校验器与
   `PageView` 都复用它）。
-- `content-node.ts`：`loadContent(root)`，只用 `node:fs`/`node:path`。读 `<root>/mocks/*.json` 拼成
+- `content-node.ts`（经 `node.ts` 导出为 `@ddmc-ds/page/node`）：`loadContent(root)`，只用
+  `node:fs`/`node:path`。读 `<root>/mocks/*.json` 拼成
   `ContentSource.mocks`；`assetUrl(path)` 用 `isSafeAssetPath` 挡掉不安全的 `path`，再 `resolve` 后
   确认结果落在 `<root>/assets` 内部（比较时带尾部分隔符，防止 `assets-evil` 这类同前缀兄弟目录被
   字符串前缀误判），最后才检查文件是否真实存在。
@@ -81,8 +89,11 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 
 ## `scripts/`：`check-pages`、`manifest`
 
-两个纯 tsx/node 脚本（`pnpm check:pages`、`pnpm manifest`），只导入本包的 `core` 入口与
-`@ddmc-ds/{blocks,ui,biz}/contracts`，不导入任何包的主入口（裁决 1）。都支持 `--root <content 目录>`
+两个纯 tsx/node 脚本（`pnpm check:pages`、`pnpm manifest`），只导入本包的 `core`/`node` 入口与
+`@ddmc-ds/{blocks,ui,biz}/contracts`，不导入任何包的主入口（裁决 1）。`manifest.ts` 的"每页用到的
+组件"扫描（JSX 标签定点展开）抽在 `scripts/component-scan.ts`（`@ddmc-ds/page/component-scan`），
+`apps/export` 的导出期图标子集插件复用同一份，不各写一份（fix round 1 #2）。都支持
+`--root <content 目录>`
 覆盖内容根（默认仓库根目录下的 `content/`），`manifest` 另支持 `--out <输出目录>`（默认
 `dist-manifest/`）。两者都不会把原始 JS 异常堆栈打到终端（任务 9 fix round 1 #3）：
 
@@ -105,9 +116,11 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 - node：`test/schema.test.ts`、`test/refs.test.ts`、`test/state.test.ts`、`test/validate.test.ts`、
   `test/actions.test.ts`（用 `vi.mock('@ddmc-ds/ui', …)` 隔离 `showToast`，含动作失败不抛异常、按
   `error` 上报的用例）、`test/node-safe-core.test.ts`（用 `pnpm exec tsx` 在纯 node 环境验证
-  `@ddmc-ds/page/core`，做法与 `packages/blocks/test/node-safe-contracts.test.ts` 一致）、
-  `test/registry-assignability.test.ts`（纯编译期断言：`@ddmc-ds/blocks` 的 `blocks`/`templates`
-  不需要转换即可赋值给 `Registry`）。
+  `@ddmc-ds/page/core` 与 `@ddmc-ds/page/node`，做法与
+  `packages/blocks/test/node-safe-contracts.test.ts` 一致）、`test/no-node-imports.test.ts`
+  （静态遍历 `src/index.ts`/`src/core.ts` 可达的相对导入模块图，断言没有任何 `node:` 说明符，
+  fix round 1 #1）、`test/registry-assignability.test.ts`（纯编译期断言：`@ddmc-ds/blocks` 的
+  `blocks`/`templates` 不需要转换即可赋值给 `Registry`）。
 - 浏览器：`test/browser/page-view.test.tsx`，用现场定义的夹具楼层/骨架（`defineBlock`/
   `defineTemplate`，不依赖 `@ddmc-ds/blocks` 的真实楼层）验证点击触发动作、`$var` 响应式更新、
   `openOverlay`/`closeOverlay`、`setState` 应用 patch 并自动打开浮层、`toast`/`navigate` 在设备容器

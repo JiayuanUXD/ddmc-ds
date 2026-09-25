@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./contracts": "./src/contracts.ts",
+    "./icon-names": "./src/icon/names.ts",
     "./vitest-preset": "./vitest-preset.ts",
     "./styles.css": "./src/styles.css"
   },

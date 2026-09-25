@@ -32,6 +32,16 @@ describe('Icon', () => {
     expect(html).toContain('w-icon-32')
   })
 
+  it('未知图标带 data-ddmc-icon-missing="<name>/<size>" 标记（导出期图标子集的安全网，fix round 1 #2）', () => {
+    const html = renderToStaticMarkup(<Icon name={'__not_exists__' as never} size={32} />)
+    expect(html).toContain('data-ddmc-icon-missing="__not_exists__/32"')
+  })
+
+  it('已知图标不带 data-ddmc-icon-missing 标记', () => {
+    const html = renderToStaticMarkup(<Icon name="Right 2" size={12} />)
+    expect(html).not.toContain('data-ddmc-icon-missing')
+  })
+
   it('开发模式下未知图标触发 console.warn', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     renderToStaticMarkup(<Icon name={'__not_exists__' as never} size={24} />)

@@ -6,23 +6,28 @@ import { mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { chromium, type Browser } from 'playwright'
+import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { buildPage } from '../scripts/export.js'
+import { buildPage, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const MAX_BYTES = 2 * 1024 * 1024
 
+async function countMissingIcons(page: Page): Promise<number> {
+  return page.locator('[data-ddmc-icon-missing]').count()
+}
+
 describe('导出 product-detail（单文件 HTML）', () => {
   let outDir: string
   let fileUrl: string
   let fileSize: number
+  let result: PageBuildResult
   let browser: Browser
 
   beforeAll(async () => {
     outDir = mkdtempSync(join(tmpdir(), 'ddmc-export-test-'))
-    const result = await buildPage(REPO_ROOT, APP_ROOT, 'product-detail', outDir)
+    result = await buildPage(REPO_ROOT, APP_ROOT, 'product-detail', outDir)
     fileSize = statSync(result.file).size
     fileUrl = pathToFileURL(result.file).href
     browser = await chromium.launch({ headless: true })
@@ -36,6 +41,16 @@ describe('导出 product-detail（单文件 HTML）', () => {
   it('产物是单个文件且小于 2 MB', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it('构建日志里没有 "externalized for browser compatibility" 警告（fix round 1 #1：loadContent 已经不在浏览器端模块图里了）', () => {
+    const externalized = result.buildLogs.filter((line) => line.includes('externalized'))
+    expect(externalized).toEqual([])
+  })
+
+  it('打印了本页图标子集的数量，且远小于全量 199 个（fix round 1 #2）', () => {
+    expect(result.iconCount).toBeGreaterThan(0)
+    expect(result.iconCount).toBeLessThan(60)
   })
 
   it('能找到商品图区块 [data-ddmc-block="ProductGallery"]', async () => {
@@ -82,6 +97,41 @@ describe('导出 product-detail（单文件 HTML）', () => {
       const memberCoupons = page.getByText('会员专享品牌券')
       await memberCoupons.waitFor({ state: 'visible' })
       expect(await memberCoupons.isVisible()).toBe(true)
+    } finally {
+      await page.close()
+    }
+  })
+
+  // fix round 1 #2 安全网：图标子集算漏了的话，Icon 组件会渲染 [data-ddmc-icon-missing] 占位；
+  // 默认态、每一个声明的状态、以及打开浮层后（viewCoupons 本身就会打开优惠浮层）都不应该出现。
+  it('默认态：零个 data-ddmc-icon-missing', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator('[data-ddmc-block="ProductGallery"]').waitFor({ state: 'visible' })
+      expect(await countMissingIcons(page)).toBe(0)
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('#state=outOfStock：零个 data-ddmc-icon-missing', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(`${fileUrl}#state=outOfStock`)
+      await page.getByRole('button', { name: '到货提醒' }).waitFor({ state: 'visible' })
+      expect(await countMissingIcons(page)).toBe(0)
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('#state=viewCoupons（浮层打开）：零个 data-ddmc-icon-missing', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(`${fileUrl}#state=viewCoupons`)
+      await page.getByText('会员专享品牌券').waitFor({ state: 'visible' })
+      expect(await countMissingIcons(page)).toBe(0)
     } finally {
       await page.close()
     }

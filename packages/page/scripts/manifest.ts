@@ -17,12 +17,10 @@
 //   两种途径命中的条目取并集，按 path 排序去重。
 //
 // 「每页用到的组件」算法（需求 6）：页面用到的每个骨架/楼层类型，先换算成契约名（骨架的页面配置
-// 用的是注册表键如 "secondary"，契约名是 "SecondaryTemplate"），再扫描它的源码目录，找出形如
-// `<Xxx ...>`/`<Xxx/>` 的 JSX 标签，与 ui/biz 契约名取交集即为它直接用到的组件；新发现的组件
-// （多数情况下是 biz 组件）再展开扫描它自己的源码目录，如此反复直到不再发现新组件——这是一个
-// 通用的定点展开（不只是"biz 用到的 ui 组件"这一层，任何组件用到任何组件都会被发现），因为
-// "扫描 JSX 标签" 是同一条规则在任意一层重复应用的结果。
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// 用的是注册表键如 "secondary"，契约名是 "SecondaryTemplate"），再用 `component-scan.ts` 共享的
+// `componentsUsedBy` 按 JSX 标签展开可达的 ui/biz 组件闭包（同一份逻辑 `apps/export` 的导出期图标
+// 子集插件也在用，见 component-scan.ts 顶部注释，fix round 1 #2）。
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { ZodRawShape } from 'zod'
@@ -30,6 +28,7 @@ import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractEvent, ContractFigmaRef, ContractVariant } from '@ddmc-ds/ui/contracts'
+import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readDirSourceText } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const UI_SRC = join(REPO_ROOT, 'packages/ui/src')
@@ -86,63 +85,9 @@ function loadTokenManifest(path: string): TokenManifest {
   return JSON.parse(readFileSync(path, 'utf8')) as TokenManifest
 }
 
-// ── 组件源码目录索引：按契约名查找它的源码目录 ──────────────────────
-// 目录名不一定能从契约名机械推出（如骨架 SecondaryTemplate 的目录是 templates/secondary/，
-// 不是 secondary-template/），所以不猜目录名，而是读每个 *.contract.ts 的内容找它定义的契约名
-// （契约名固定是 PascalCase，用这一点跟同名的业务数据字段——如 giftSchema 里的 `name: z.string()`、
-// 示例数据里的 `name: '中文文案'`——区分开：后两者要么值不是字符串字面量，要么不是 PascalCase）。
-const CONTRACT_NAME_RE = /\bname:\s*['"]([A-Z][A-Za-z0-9]*)['"]/
-
-function listComponentDirs(root: string): string[] {
-  const dirs: string[] = []
-  const walk = (dir: string, depth: number): void => {
-    if (depth > 4) return
-    let entries
-    try {
-      entries = readdirSync(dir, { withFileTypes: true })
-    } catch {
-      return
-    }
-    if (entries.some((e) => e.isFile() && e.name.endsWith('.contract.ts'))) dirs.push(dir)
-    for (const e of entries) {
-      if (e.isDirectory() && e.name !== 'node_modules' && e.name !== 'assets') walk(join(dir, e.name), depth + 1)
-    }
-  }
-  walk(root, 0)
-  return dirs
-}
-
-function buildContractDirIndex(root: string): Map<string, string> {
-  const index = new Map<string, string>()
-  for (const dir of listComponentDirs(root)) {
-    for (const file of readdirSync(dir)) {
-      if (!file.endsWith('.contract.ts')) continue
-      const text = readFileSync(join(dir, file), 'utf8')
-      const m = CONTRACT_NAME_RE.exec(text)
-      if (m) index.set(m[1]!, dir)
-    }
-  }
-  return index
-}
-
-function readDirSourceText(dir: string): string {
-  let text = ''
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isFile() || !/\.(ts|tsx)$/.test(entry.name)) continue
-    text += readFileSync(join(dir, entry.name), 'utf8')
-    text += '\n'
-  }
-  return text
-}
-
 // ── 「用到的设计变量」：类名 token 匹配 utilities，vars. 访问路径匹配 path ─────────
-function extractStringLiterals(source: string): string[] {
-  const out: string[] = []
-  const re = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(source))) out.push(m[0].slice(1, -1))
-  return out
-}
+// （listComponentDirs/buildContractDirIndex/readDirSourceText/extractStringLiterals 已抽到
+// component-scan.ts 共享，见文件顶部 import）
 
 /** segmentToCamel（packages/tokens/scripts/build.ts）的逆操作：大写字母前插入连字符再转小写；
  * "0-5" 这类纯数字-连字符段没有大写字母，原样返回，与构建脚本的特例保持对称。 */
@@ -180,34 +125,6 @@ function tokensUsedIn(dir: string | undefined, utilityMap: Map<string, TokenEntr
     if (hit) found.set(hit.path, hit)
   }
   return [...found.values()].sort((a, b) => a.path.localeCompare(b.path))
-}
-
-// ── 「每页用到的组件」：扫描 JSX 标签，命中 ui/biz 契约名后继续展开 ────────────
-function jsxTagsIn(dir: string | undefined, knownNames: Set<string>): Set<string> {
-  const found = new Set<string>()
-  if (!dir) return found
-  const source = readDirSourceText(dir)
-  const re = /<([A-Z][A-Za-z0-9]*)\b/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(source))) {
-    if (knownNames.has(m[1]!)) found.add(m[1]!)
-  }
-  return found
-}
-
-function componentsUsedBy(startNames: string[], dirIndex: Map<string, string>, knownNames: Set<string>): string[] {
-  const found = new Set<string>()
-  const queue = [...startNames]
-  while (queue.length > 0) {
-    const name = queue.shift()!
-    for (const tag of jsxTagsIn(dirIndex.get(name), knownNames)) {
-      if (!found.has(tag)) {
-        found.add(tag)
-        queue.push(tag)
-      }
-    }
-  }
-  return [...found].sort()
 }
 
 // ── 组件/楼层清单条目（components.json、blocks.json 共用的形状） ───────────────

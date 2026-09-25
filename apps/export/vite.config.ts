@@ -12,25 +12,12 @@ import { imageCompressPlugin } from './scripts/images.js'
 import { ddmcPagePlugin, planPage } from './scripts/page-plugin.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
-const NODE_SHIM = fileURLToPath(new URL('./scripts/node-shim.js', import.meta.url))
 const pageId = process.env.DDMC_PAGE ?? 'product-detail'
 const plan = planPage(REPO_ROOT, pageId)
 
 export default defineConfig({
   server: {
     fs: { allow: [REPO_ROOT] },
-  },
-  resolve: {
-    alias: {
-      // `@ddmc-ds/page` 主入口按裁决 1 把 loadContent（node:fs/node:path）跟 PageView 一起从
-      // src/index.ts 导出；查看器只用 PageView，从不调用 loadContent，但这条 import 仍会出现在
-      // 浏览器端模块图里。生产导出（scripts/export.ts）走 Rollup 完整摇树会把这段死代码连同
-      // node:fs/node:path 一起删掉，不受影响；`pnpm dev`/`pnpm build` 是这里另一份不摇树的配置，
-      // 需要这个空壳别名避免 Vite 对 node 内置模块的"一碰就抛错"占位对象炸穿开发页面（见
-      // scripts/node-shim.js 顶部注释；不改 @ddmc-ds/page 本身，本任务范围只在 apps/export）。
-      'node:fs': NODE_SHIM,
-      'node:path': NODE_SHIM,
-    },
   },
   plugins: [react(), tailwindcss(), ddmcPagePlugin({ repoRoot: REPO_ROOT, plan }), imageCompressPlugin(), viteSingleFile()],
 })

@@ -11,7 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { build } from 'vite'
+import type { Logger } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import { collectPageIconNames, iconSubsetPlugin } from './icon-subset.js'
 import { imageCompressPlugin } from './images.js'
 import { ddmcPagePlugin, planPage } from './page-plugin.js'
 
@@ -59,25 +61,54 @@ export interface PageBuildResult {
   title: string
   file: string
   breakdown: HtmlBreakdown
+  /** 本页图标子集的图标数量（fix round 1 #2），供 CLI 打印与测试断言"远小于全量 199 个" */
+  iconCount: number
+  /** vite build 期间打印的每一条日志（info/warn/error），用于断言不再出现
+   * "externalized for browser compatibility"（fix round 1 #1）；同时也会照常打到标准输出，
+   * 不会让原有的构建可见性变差 */
+  buildLogs: string[]
+}
+
+/** 把 vite build 的每一条日志既收集起来（供断言）又照常打印（保留 CLI 下的可见性） */
+function createCapturingLogger(): { logger: Logger; logs: string[] } {
+  const logs: string[] = []
+  const record = (msg: string): void => {
+    logs.push(msg)
+    console.log(msg)
+  }
+  const logger: Logger = {
+    info: (msg) => record(msg),
+    warn: (msg) => record(msg),
+    warnOnce: (msg) => record(msg),
+    error: (msg) => record(msg),
+    hasWarned: false,
+    hasErrorLogged: () => false,
+    clearScreen: () => {},
+  }
+  return { logger, logs }
 }
 
 /**
- * 构建单个页面：校验 + 规划（planPage，失败时抛出中文错误，见 page-plugin.ts）、
- * 用一次性的临时目录跑 vite build（root 固定为 apps/export，virtual:ddmc-page 按 plan 生成），
- * 把 vite-plugin-singlefile 产出的单文件 HTML 复制到 outDir/<id>.html。
+ * 构建单个页面：校验 + 规划（planPage，失败时抛出中文错误，见 page-plugin.ts）、算出本页图标子集
+ * （collectPageIconNames，见 icon-subset.ts）、用一次性的临时目录跑 vite build（root 固定为
+ * apps/export，virtual:ddmc-page 按 plan 生成，Icon 组件全量 glob 换成本页子集），把
+ * vite-plugin-singlefile 产出的单文件 HTML 复制到 outDir/<id>.html。
  */
 export async function buildPage(repoRoot: string, appRoot: string, pageId: string, outDir: string): Promise<PageBuildResult> {
   const plan = planPage(repoRoot, pageId)
+  const iconNames = collectPageIconNames(repoRoot, plan)
   const tmpDir = mkdtempSync(join(tmpdir(), 'ddmc-export-build-'))
+  const { logger, logs } = createCapturingLogger()
   try {
     await build({
       root: appRoot,
       configFile: false,
-      logLevel: 'warn',
+      customLogger: logger,
       plugins: [
         react(),
         tailwindcss(),
         ddmcPagePlugin({ repoRoot, plan }),
+        iconSubsetPlugin({ iconNames }),
         imageCompressPlugin(),
         viteSingleFile(),
       ],
@@ -87,7 +118,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
     mkdirSync(outDir, { recursive: true })
     const file = join(outDir, `${pageId}.html`)
     writeFileSync(file, html)
-    return { id: pageId, title: plan.config.title, file, breakdown: analyzeHtml(html) }
+    return { id: pageId, title: plan.config.title, file, breakdown: analyzeHtml(html), iconCount: iconNames.length, buildLogs: logs }
   } finally {
     rmSync(tmpDir, { recursive: true, force: true })
   }
@@ -168,7 +199,8 @@ export async function main(argv: string[]): Promise<number> {
     console.log(`  ${ok ? '✅' : '❌'} ${r.id}.html  ${formatKb(r.breakdown.totalBytes)} / ${formatKb(MAX_BYTES)}（${headroom}）`)
     console.log(
       `     JS ${formatKb(r.breakdown.jsBytes)} · CSS ${formatKb(r.breakdown.cssBytes)} · ` +
-        `图片 ${formatKb(r.breakdown.imageBytes)}（${r.breakdown.imageCount} 张）· 其它 ${formatKb(r.breakdown.otherBytes)}`,
+        `图片 ${formatKb(r.breakdown.imageBytes)}（${r.breakdown.imageCount} 张）· 其它 ${formatKb(r.breakdown.otherBytes)} · ` +
+        `图标 ${r.iconCount} 个`,
     )
   }
   console.log(failed ? '\n❌ 导出未通过体积预算' : `\n✅ 导出完成：${OUT_DIR}`)

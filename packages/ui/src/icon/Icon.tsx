@@ -2,6 +2,7 @@ import type { ReactElement } from 'react'
 import { componentMarkers } from '../contract/index.js'
 import { iconContract } from './icon.contract.js'
 import type { IconName } from './names.js'
+import { RAW_SVGS } from './raw-svgs.js'
 
 export type IconSize = 12 | 16 | 24 | 32
 
@@ -13,12 +14,6 @@ export interface IconProps {
   /** 设计变量颜色工具类，如 "icon-primary"；不传则继承父元素 currentColor */
   className?: string
 }
-
-// 构建时把 svg/ 下全部 199×4 个 SVG 作为原始字符串预打包（Vite glob，eager 加载）。
-const RAW_SVGS = import.meta.glob('./svg/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<
-  string,
-  string
->
 
 const SVG_KEY_PATTERN = /^\.\/svg\/(.+)\/(12|16|24|32)\.svg$/
 
@@ -62,8 +57,11 @@ export function Icon({ name, size = 24, className }: IconProps): ReactElement {
     if (import.meta.env.DEV) {
       console.warn(`[Icon] 未找到图标：name="${name}" size=${size}`)
     }
-    // 占位元素：保持与正常渲染一致的尺寸，避免布局塌陷
-    return <span {...markers} className={rootClassName} />
+    // 占位元素：保持与正常渲染一致的尺寸，避免布局塌陷。`data-ddmc-icon-missing` 是安全网标记
+    // （fix round 1 #2）：apps/export 的导出期图标子集插件按页算出的子集如果漏算了某个图标，
+    // 导出产物里会出现这个标记而不是无声无息地少一个图标；导出测试对默认态/每个声明的状态/
+    // 打开浮层后分别断言这个标记出现次数为 0。
+    return <span {...markers} data-ddmc-icon-missing={`${name}/${size}`} className={rootClassName} />
   }
 
   return <span {...markers} className={rootClassName} dangerouslySetInnerHTML={{ __html: svg }} />

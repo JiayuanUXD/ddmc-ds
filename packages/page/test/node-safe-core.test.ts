@@ -11,8 +11,12 @@ const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 const script = `
 import { pageConfigSchema, validatePage } from '@ddmc-ds/page/core'
+import { loadContent } from '@ddmc-ds/page/node'
 import { defineBlockContract, defineTemplateContract } from '@ddmc-ds/blocks/contracts'
 import { z } from 'zod'
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 const block = defineBlockContract({
   name: 'Fixture',
@@ -42,21 +46,30 @@ const config = {
   slots: { content: [{ id: 'a', type: 'Fixture', props: { text: 'hi' } }] },
 }
 const issues = validatePage(config, registry, content)
-console.log(JSON.stringify({ issueCount: issues.length, hasPageConfigSchema: typeof pageConfigSchema === 'object' }))
+// @ddmc-ds/page/node 也在同一个纯 node 环境里验证一遍（fix round 1 #1）：loadContent 对一个
+// 空的临时目录应该返回"空但可用"的 ContentSource，而不是抛异常
+const emptyRoot = mkdtempSync(join(tmpdir(), 'ddmc-page-node-safe-'))
+const loaded = loadContent(emptyRoot)
+console.log(JSON.stringify({
+  issueCount: issues.length,
+  hasPageConfigSchema: typeof pageConfigSchema === 'object',
+  loadContentWorks: typeof loaded.mocks === 'object' && typeof loaded.assetUrl === 'function',
+}))
 `
 
-function run(): { issueCount: number; hasPageConfigSchema: boolean } {
+function run(): { issueCount: number; hasPageConfigSchema: boolean; loadContentWorks: boolean } {
   const output = execFileSync('pnpm', ['exec', 'tsx', '-e', script], { cwd: packageRoot, encoding: 'utf8' })
   return JSON.parse(output.trim())
 }
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/page/core 可在纯 node 环境加载；validatePage 对合法夹具配置返回空数组',
+    '@ddmc-ds/page/core 可在纯 node 环境加载；validatePage 对合法夹具配置返回空数组；@ddmc-ds/page/node 的 loadContent 同样可用',
     () => {
       const result = run()
       expect(result.issueCount).toBe(0)
       expect(result.hasPageConfigSchema).toBe(true)
+      expect(result.loadContentWorks).toBe(true)
     },
     20000,
   )

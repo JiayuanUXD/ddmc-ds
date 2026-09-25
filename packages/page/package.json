@@ -5,7 +5,9 @@
   "version": "0.1.0",
   "exports": {
     ".": "./src/index.ts",
-    "./core": "./src/core.ts"
+    "./core": "./src/core.ts",
+    "./node": "./src/node.ts",
+    "./component-scan": "./scripts/component-scan.ts"
   },
   "scripts": {
     "test": "vitest run",

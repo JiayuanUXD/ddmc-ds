@@ -1,18 +1,22 @@
-// 导出构建用：位图按最长边上限压缩后内联为 JPEG data URL（任务简报：默认 750px、质量 80，
+// 导出构建用：位图按最长边上限压缩后内联为 data URL（任务简报：默认 750px、JPEG 质量 80，
 // 两个值须原样使用）。参考只读的 ~/App/ddds/scripts/vite-plugins/image-compress.ts 重写：
-// 那边输出 WebP，这里按本任务的要求固定输出 JPEG。
+// 那边全部输出 WebP，这里按格式取舍（ruling P1-R13，fix round 1 #3）——真的带透明的图保持 PNG
+// （否则转 JPEG 会把透明拍平成一块不透明的实色，是有损的格式转换，不是单纯压缩），不透明的才转
+// JPEG q80。不再有硬编码的白色垫色：一张图該用什么格式，只取决于它自己有没有真透明，不取决于
+// 猜它大概率叠在什么背景上。
 //
 // 只拦截 .png/.jpg/.jpeg：SVG 是矢量图标/装饰图（如 @ddmc-ds/biz 的 ai.svg、ProductSummary 的
 // spec-avatar-icon.svg），交给 Vite 默认资源管线处理（连同 vite-plugin-singlefile 一起内联），
-// 不应该被栅格化压缩成 JPEG。
+// 不应该被栅格化压缩成位图。
 import { readFileSync } from 'node:fs'
 import sharp from 'sharp'
+import type { Sharp } from 'sharp'
 import type { Plugin } from 'vite'
 
 export interface ImageCompressOptions {
   /** 长边上限（像素），默认 750（任务简报固定值） */
   maxEdge?: number
-  /** JPEG 质量（0-100），默认 80（任务简报固定值） */
+  /** 不透明图转 JPEG 时的质量（0-100），默认 80（任务简报固定值） */
   quality?: number
 }
 
@@ -24,20 +28,32 @@ export const DEFAULT_QUALITY = 80
 const RASTER_IMAGE_RE = /\.(png|jpe?g)$/i
 
 /**
- * 压缩单个文件为 JPEG data URL。`fit: 'inside'` 让宽高都不超过 maxEdge（等比缩放），
- * `withoutEnlargement` 避免把本来就小的图片放大。JPEG 不支持透明通道，压缩前先按白色
- * （卡片背景色 color.bg.card 的字面值——sharp 在 node 侧运行，拿不到 CSS 变量，登记为下方局部
- * 常量并注释来源）拍平，避免带透明通道的 PNG（如 ProductSummary 的 sincerity-card.png）转出来
- * 出现意料之外的黑底。
+ * 图片是否带"真实透明"：不是简单看有没有 alpha 通道（很多 PNG 带 alpha 通道但每个像素其实都是
+ * 完全不透明的），而是看 alpha 通道的最小值是不是小于 255——只要有一个像素不是完全不透明，
+ * 就算真实透明，必须保留 PNG 才不会丢信息。JPEG 格式本身不支持 alpha 通道，`metadata().hasAlpha`
+ * 为 false 时（包括本来就是 JPEG 的输入）直接判定不透明，不需要再跑一次 `.stats()`。
  */
-const FLATTEN_BACKGROUND = '#ffffff' // 与设计变量 color.bg.card 的取值一致（packages/tokens/src/semantic/color.json）
+async function hasRealTransparency(pipeline: Sharp, hasAlphaChannel: boolean): Promise<boolean> {
+  if (!hasAlphaChannel) return false
+  const stats = await pipeline.clone().stats()
+  const alphaChannel = stats.channels.at(-1)
+  return alphaChannel !== undefined && alphaChannel.min < 255
+}
 
+/**
+ * 压缩单个文件为 data URL：先按最长边上限等比缩放（`fit: 'inside'` + `withoutEnlargement`，
+ * 两种格式都適用），再按有没有真实透明选格式——有则 PNG（sharp 默认的调色板/压缩），没有则 JPEG。
+ */
 export async function compressImage(file: string, maxEdge: number, quality: number): Promise<string> {
-  const buffer = await sharp(readFileSync(file))
-    .resize({ width: maxEdge, height: maxEdge, fit: 'inside', withoutEnlargement: true })
-    .flatten({ background: FLATTEN_BACKGROUND })
-    .jpeg({ quality })
-    .toBuffer()
+  const resized = sharp(readFileSync(file)).resize({ width: maxEdge, height: maxEdge, fit: 'inside', withoutEnlargement: true })
+  const metadata = await resized.clone().metadata()
+
+  if (await hasRealTransparency(resized, metadata.hasAlpha === true)) {
+    const buffer = await resized.clone().png().toBuffer()
+    return `data:image/png;base64,${buffer.toString('base64')}`
+  }
+
+  const buffer = await resized.clone().jpeg({ quality }).toBuffer()
   return `data:image/jpeg;base64,${buffer.toString('base64')}`
 }
 

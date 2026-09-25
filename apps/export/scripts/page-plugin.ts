@@ -10,8 +10,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import type { ContractRegistry, PageConfig } from '@ddmc-ds/page/core'
-import { isPlainObject, loadContent, pageConfigSchema, refOf, validatePage } from '@ddmc-ds/page/core'
+import { isPlainObject, pageConfigSchema, refOf, validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
+import { loadContent } from '@ddmc-ds/page/node'
 import type { Plugin } from 'vite'
 
 /** 页面校验未通过（存在 E_ 级别问题）时抛出；message 已经是格式化好的中文多行文本 */
@@ -28,8 +29,9 @@ function formatIssue(pageId: string, issue: Issue): string {
  * 约定：目录名是类型名转 kebab-case（"product-gallery"），导出名是类型名转 camelCase 加 Block
  * 后缀（"productGalleryBlock"）——与 packages/blocks/src/index.ts 里手写的映射保持一致，
  * packages/blocks/test/subpath-naming.test.ts 钉住了这个约定（每个注册的楼层/骨架都会被检查）。
+ * `apps/export/scripts/icon-subset.ts` 复用这个函数在磁盘上定位楼层的源码目录。
  */
-function kebabFromPascal(name: string): string {
+export function kebabFromPascal(name: string): string {
   return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
@@ -38,12 +40,14 @@ function camelFromPascal(name: string): string {
 }
 
 export interface BlockUsage {
-  /** 楼层注册表键（page.json 里 slots[].type 的取值），如 "ProductGallery" */
+  /** 楼层注册表键（page.json 里 slots[].type 的取值），如 "ProductGallery"；同时也是它的契约名 */
   type: string
   /** 子路径导入说明符，如 "@ddmc-ds/blocks/blocks/product-gallery" */
   subpath: string
   /** 该模块的具名导出，如 "productGalleryBlock" */
   exportName: string
+  /** 源码目录的绝对路径，如 <repoRoot>/packages/blocks/src/product-gallery（供图标子集扫描用） */
+  sourceDir: string
 }
 
 export interface TemplateUsage {
@@ -51,6 +55,10 @@ export interface TemplateUsage {
   type: string
   subpath: string
   exportName: string
+  /** 源码目录的绝对路径，如 <repoRoot>/packages/blocks/src/templates/secondary */
+  sourceDir: string
+  /** 契约名（如 "SecondaryTemplate"），来自 templateContracts 注册表而不是字符串拼接猜测 */
+  contractName: string
 }
 
 export interface PagePlan {
@@ -149,16 +157,20 @@ export function planPage(repoRoot: string, pageId: string): PagePlan {
   const { blockTypes, templateTypes } = collectUsage(config)
   const mockFiles = collectMockFileNames(config)
   const assetPaths = collectAssetPaths(config, content.mocks, mockFiles)
+  const blocksSrcRoot = join(repoRoot, 'packages/blocks/src')
 
   const blocks: BlockUsage[] = blockTypes.map((type) => ({
     type,
     subpath: `@ddmc-ds/blocks/blocks/${kebabFromPascal(type)}`,
     exportName: `${camelFromPascal(type)}Block`,
+    sourceDir: join(blocksSrcRoot, kebabFromPascal(type)),
   }))
   const templates: TemplateUsage[] = templateTypes.map((type) => ({
     type,
     subpath: `@ddmc-ds/blocks/templates/${type}`,
     exportName: `${type}Template`,
+    sourceDir: join(blocksSrcRoot, 'templates', type),
+    contractName: templateContracts[type]?.name ?? `${type.charAt(0).toUpperCase()}${type.slice(1)}Template`,
   }))
 
   return { id: pageId, config, blocks, templates, mockFiles, assetPaths }

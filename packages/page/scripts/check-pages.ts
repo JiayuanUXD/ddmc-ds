@@ -1,10 +1,10 @@
 // check-pages：校验 content/pages/*/page.json（阶段方案 §6，任务 9 需求 3）。
 // 用真实注册表（@ddmc-ds/blocks/contracts 的 blockContracts/templateContracts）与真实内容
-// （@ddmc-ds/page/core 的 loadContent）跑 validatePage，逐条打印「页面 id  编号  位置  说明（建议）」，
+// （@ddmc-ds/page/node 的 loadContent）跑 validatePage，逐条打印「页面 id  编号  位置  说明（建议）」，
 // 有 E_ 级别问题时退出码 1。
 //
 // 本脚本用纯 tsx/node 跑，不经过 Vite（裁决 1）：只导入 node 安全入口
-// （@ddmc-ds/page/core、@ddmc-ds/blocks/contracts），不导入任何包的主入口。
+// （@ddmc-ds/page/core、@ddmc-ds/page/node、@ddmc-ds/blocks/contracts），不导入任何包的主入口。
 //
 // 用法：pnpm check:pages [--root <content 目录>]（默认仓库根目录下的 content/）
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -12,8 +12,9 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import type { ContractRegistry } from '@ddmc-ds/page/core'
-import { loadContent, validatePage } from '@ddmc-ds/page/core'
+import { validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
+import { loadContent } from '@ddmc-ds/page/node'
 
 /** packages/page/scripts/ 向上 3 层是仓库根目录（与 tools/figma/src/paths.ts 的约定一致） */
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
