@@ -1,7 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { blocks, contracts, defineTemplate, demos, templates } from '../src/index.js'
+import { blocks, contracts, defineTemplate, demoBlockContext, demos, templates } from '../src/index.js'
+import type { BlockContext } from '../src/index.js'
+
+/** final-fix D4：模拟"页面完全没有给任何事件绑定动作"——handler 对任何事件名都返回 undefined，
+ * 与 PageView 在 entry.on[event] 为空/不存在时的行为一致。用来断言楼层此时不应该渲染出任何
+ * 一个按下去什么都不会发生的 <button>（P1-R11）。 */
+function noHandlerCtx(id: string): BlockContext {
+  return { id, emit: () => {}, handler: () => undefined }
+}
 
 const BLOCK_NAMES = [
   'ProductGallery',
@@ -121,7 +129,7 @@ describe('defineTemplate：ctx.markers（不经过 Sheet/antd-mobile，纯 node 
 
 describe('ProductGallery', () => {
   it('渲染第一张图片、锚点与养护手册文案', () => {
-    const ctx = { id: 'gallery-1', emit: () => {} }
+    const ctx = demoBlockContext('gallery-1')
     const html = renderToStaticMarkup(
       blocks.ProductGallery.render(
         {
@@ -146,7 +154,7 @@ describe('ProductGallery', () => {
 
 describe('ProductSummary', () => {
   it('渲染标题、价格与属性', () => {
-    const ctx = { id: 'summary-1', emit: () => {} }
+    const ctx = demoBlockContext('summary-1')
     const html = renderToStaticMarkup(
       blocks.ProductSummary.render(
         {
@@ -167,20 +175,20 @@ describe('ProductSummary', () => {
 })
 
 describe('PromoBar', () => {
-  it('点击整行触发 press 事件', () => {
-    const calls: unknown[][] = []
-    const ctx = { id: 'promo-1', emit: (...args: unknown[]) => calls.push(args) }
+  it('渲染行文案；SSR 渲染阶段不会触发 emit（没有交互，emit 完全不应该被调用）', () => {
+    const emit = vi.fn()
+    const ctx = demoBlockContext('promo-1', emit)
     const html = renderToStaticMarkup(
       blocks.PromoBar.render({ rows: [{ title: '活动', text: '第2件立享7.5折', coupons: [] }] }, ctx),
     )
     expect(html).toContain('第2件立享7.5折')
-    expect(calls).toHaveLength(0)
+    expect(emit).not.toHaveBeenCalled()
   })
 })
 
 describe('ServiceBar', () => {
   it('渲染配送、资质与服务', () => {
-    const ctx = { id: 'service-1', emit: () => {} }
+    const ctx = demoBlockContext('service-1')
     const html = renderToStaticMarkup(
       blocks.ServiceBar.render(
         {
@@ -200,7 +208,7 @@ describe('ServiceBar', () => {
 
 describe('BottomActionBar', () => {
   it('透传 AddToCartBar：cartCount 与 outOfStock', () => {
-    const ctx = { id: 'bar-1', emit: () => {} }
+    const ctx = demoBlockContext('bar-1')
     const html = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 2 }, ctx))
     expect(html).toContain('加入购物车')
     const outOfStockHtml = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 0, outOfStock: true }, ctx))
@@ -210,7 +218,7 @@ describe('BottomActionBar', () => {
 
 describe('PriceEstimate', () => {
   it('渲染标题、预估单价与明细行；减免行与划线原值', () => {
-    const ctx = { id: 'estimate-1', emit: () => {} }
+    const ctx = demoBlockContext('estimate-1')
     const html = renderToStaticMarkup(
       blocks.PriceEstimate.render(
         {
@@ -231,7 +239,7 @@ describe('PriceEstimate', () => {
   })
 
   it('没有 total 时不渲染合计', () => {
-    const ctx = { id: 'estimate-2', emit: () => {} }
+    const ctx = demoBlockContext('estimate-2')
     const html = renderToStaticMarkup(blocks.PriceEstimate.render({ title: '标题', estimatedPrice: '9.9', rows: [] }, ctx))
     expect(html).not.toContain('合计')
   })
@@ -239,7 +247,7 @@ describe('PriceEstimate', () => {
 
 describe('PromoActivities', () => {
   it('渲染活动标签、文案与赠品', () => {
-    const ctx = { id: 'activities-1', emit: () => {} }
+    const ctx = demoBlockContext('activities-1')
     const html = renderToStaticMarkup(
       blocks.PromoActivities.render(
         {
@@ -260,7 +268,7 @@ describe('PromoActivities', () => {
 
 describe('CouponList', () => {
   it('渲染标题与优惠券卡片列表', () => {
-    const ctx = { id: 'coupons-1', emit: () => {} }
+    const ctx = demoBlockContext('coupons-1')
     const html = renderToStaticMarkup(
       blocks.CouponList.render(
         {
@@ -275,5 +283,93 @@ describe('CouponList', () => {
     expect(html).toContain('可用优惠券（4张）')
     expect(html).toContain('优惠券名称')
     expect(html).toContain('满 109 元使用')
+  })
+})
+
+// final-fix D4（阶段方案 P1-R11）：楼层改用 ctx.handler('<event>') 而不是无条件的
+// () => ctx.emit(...)。页面完全没有绑定任何事件时（noHandlerCtx 对任何事件名都返回 undefined，
+// 模拟 PageView 在 entry.on 缺失/为空时的真实行为），依赖这些事件的控件应该渲染成不可交互的元素，
+// 不应该出现任何一个 <button>——不管控件在有绑定时用的是 OptionalPressable 还是 Button，"缺席时
+// 渲染不可交互元素" 都是它们自己的职责，这里只断言楼层把 ctx.handler 的结果如实转交，没有自己在
+// 中间垫一个恒真的 () => {} 把"没有绑定"这件事悄悄抹掉。
+describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P1-R11）', () => {
+  it('ProductGallery：anchorPress/careGuidePress 都未绑定，锚点与养护手册渲染成不可交互元素，但文案还在', () => {
+    const html = renderToStaticMarkup(
+      blocks.ProductGallery.render(
+        { images: ['/a.jpg'], anchors: [{ label: '图片', active: true }, { label: '视频' }], careGuide: '养护手册' },
+        noHandlerCtx('gallery-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('图片')
+    expect(html).toContain('视频')
+    expect(html).toContain('养护手册')
+  })
+
+  it('ProductSummary：beltPress/specPress 都未绑定', () => {
+    const html = renderToStaticMarkup(
+      blocks.ProductSummary.render(
+        {
+          beltLabel: '有机汇',
+          relatedSpecs: [{ name: '规格A' }],
+          price: '9.9',
+          unit: '/份',
+          title: '标题',
+          attributes: [],
+        },
+        noHandlerCtx('summary-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('有机汇')
+    expect(html).toContain('规格A')
+  })
+
+  it('PromoBar：press 未绑定，整卡渲染成不可交互元素', () => {
+    const html = renderToStaticMarkup(
+      blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, noHandlerCtx('promo-1')),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('文案')
+  })
+
+  it('ServiceBar：press 未绑定，整卡渲染成不可交互元素', () => {
+    const html = renderToStaticMarkup(
+      blocks.ServiceBar.render(
+        { deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] },
+        noHandlerCtx('service-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('明日送达')
+  })
+
+  it('BottomActionBar：add/cart/favorite/assistant 都未绑定（AddToCartBar 已是 OptionalPressable/Button）', () => {
+    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 2 }, noHandlerCtx('bar-1')))
+    expect(html).not.toContain('<button')
+    expect(html).toContain('加入购物车')
+  })
+
+  it('PromoActivities：viewAll 未绑定，"查看全部" 不是按钮', () => {
+    const html = renderToStaticMarkup(
+      blocks.PromoActivities.render({ activities: [{ badge: '满两件', text: '文案', gifts: [] }] }, noHandlerCtx('activities-1')),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('查看全部')
+  })
+
+  it('CouponList：claim/scopePress 都未绑定（CouponCard 已是 OptionalPressable）', () => {
+    const html = renderToStaticMarkup(
+      blocks.CouponList.render(
+        {
+          title: '可用优惠券',
+          coupons: [{ id: 'c1', amount: '9', threshold: '满 99 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59', scope: '限指定商品可用' }],
+        },
+        noHandlerCtx('coupons-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('优惠券名称')
+    expect(html).toContain('限指定商品可用')
   })
 })

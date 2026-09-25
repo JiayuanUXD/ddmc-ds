@@ -2,7 +2,7 @@ import type { Demo } from '@ddmc-ds/ui'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { blocks, demos, templates } from '../../src/index.js'
+import { blocks, demoBlockContext, demos, templates } from '../../src/index.js'
 
 const blockDemoSets: Array<[string, Demo[]]> = [
   ['product-gallery', demos.ProductGallery!],
@@ -68,14 +68,14 @@ describe('骨架示例截图基准（375 宽视口）', () => {
 describe('BottomActionBar 交互', () => {
   it('点击「加入购物车」触发 emit("add")', async () => {
     const emit = vi.fn()
-    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 0 }, { id: 'bar-1', emit })}</>)
+    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 0 }, demoBlockContext('bar-1', emit))}</>)
     await screen.getByRole('button', { name: '加入购物车' }).click()
     expect(emit).toHaveBeenCalledWith('add')
   })
 
   it('点击购物车图标触发 emit("cart")', async () => {
     const emit = vi.fn()
-    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 2 }, { id: 'bar-1', emit })}</>)
+    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 2 }, demoBlockContext('bar-1', emit))}</>)
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
     expect(emit).toHaveBeenCalledWith('cart')
   })
@@ -112,7 +112,7 @@ describe('ProductGallery 交互', () => {
       <>
         {blocks.ProductGallery.render(
           { images: ['/radish.jpg'], anchors: [{ label: '图片', active: true }, { label: '视频' }] },
-          { id: 'gallery-1', emit },
+          demoBlockContext('gallery-1', emit),
         )}
       </>,
     )
@@ -123,7 +123,7 @@ describe('ProductGallery 交互', () => {
   it('点击养护手册触发 emit("careGuidePress")', async () => {
     const emit = vi.fn()
     const screen = await render(
-      <>{blocks.ProductGallery.render({ images: ['/radish.jpg'], anchors: [], careGuide: '养护手册' }, { id: 'gallery-1', emit })}</>,
+      <>{blocks.ProductGallery.render({ images: ['/radish.jpg'], anchors: [], careGuide: '养护手册' }, demoBlockContext('gallery-1', emit))}</>,
     )
     await screen.getByRole('button', { name: '养护手册' }).click()
     expect(emit).toHaveBeenCalledWith('careGuidePress')
@@ -137,7 +137,7 @@ describe('ProductSummary 交互', () => {
       <>
         {blocks.ProductSummary.render(
           { beltLabel: '有机汇', relatedSpecs: [], price: '9.9', unit: '/份', title: '标题', attributes: [] },
-          { id: 'summary-1', emit },
+          demoBlockContext('summary-1', emit),
         )}
       </>,
     )
@@ -153,7 +153,7 @@ describe('ProductSummary 交互', () => {
       <>
         {blocks.ProductSummary.render(
           { beltLabel: '有机汇', relatedSpecs: [{ name: '规格A' }, { name: '规格B' }], price: '9.9', unit: '/份', title: '标题', attributes: [] },
-          { id: 'summary-1', emit },
+          demoBlockContext('summary-1', emit),
         )}
       </>,
     )
@@ -165,7 +165,7 @@ describe('ProductSummary 交互', () => {
 describe('PromoBar 交互', () => {
   it('点击整卡触发 emit("press")', async () => {
     const emit = vi.fn()
-    const screen = await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, { id: 'promo-1', emit })}</>)
+    const screen = await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, demoBlockContext('promo-1', emit))}</>)
     await screen.getByRole('button').click()
     expect(emit).toHaveBeenCalledWith('press')
   })
@@ -175,7 +175,7 @@ describe('ServiceBar 交互', () => {
   it('点击整卡触发 emit("press")', async () => {
     const emit = vi.fn()
     const screen = await render(
-      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, { id: 'service-1', emit })}</>,
+      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, demoBlockContext('service-1', emit))}</>,
     )
     await screen.getByRole('button').click()
     expect(emit).toHaveBeenCalledWith('press')
@@ -198,7 +198,7 @@ describe('ServiceBar 交互', () => {
         <>
           {blocks.ServiceBar.render(
             { deliveryLabel: '明日送达', deliveryText: '文案', qualifications: ['质检报告', '质检报告'], services: [] },
-            { id: 'service-1', emit: () => {} },
+            demoBlockContext('service-1'),
           )}
         </>,
       )
@@ -216,7 +216,7 @@ describe('PromoActivities 交互', () => {
       <>
         {blocks.PromoActivities.render(
           { activities: [{ badge: '满两件', text: '文案', gifts: [] }] },
-          { id: 'activities-1', emit },
+          demoBlockContext('activities-1', emit),
         )}
       </>,
     )
@@ -235,7 +235,7 @@ describe('CouponList 交互', () => {
             title: '可用优惠券',
             coupons: [{ id: 'coupon-9', amount: '9', threshold: '满 99 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' }],
           },
-          { id: 'coupons-1', emit },
+          demoBlockContext('coupons-1', emit),
         )}
       </>,
     )
@@ -261,7 +261,7 @@ describe('CouponList 交互', () => {
               },
             ],
           },
-          { id: 'coupons-1', emit },
+          demoBlockContext('coupons-1', emit),
         )}
       </>,
     )
@@ -278,7 +278,7 @@ describe('CouponList 交互', () => {
             title: '可用优惠券',
             coupons: [{ id: 'coupon-1', amount: '9', threshold: '满 99 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' }],
           },
-          { id: 'coupons-1', emit },
+          demoBlockContext('coupons-1', emit),
         )}
       </>,
     )

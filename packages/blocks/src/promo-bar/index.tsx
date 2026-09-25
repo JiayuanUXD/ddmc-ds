@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { promoBarDef } from './promo-bar.contract.js'
 
@@ -62,23 +62,28 @@ function CouponChip({ coupon }: { coupon: Coupon }) {
 
 export const promoBarBlock = defineBlock({
   ...promoBarDef,
-  render: (props, ctx) => (
-    <Pressable onPress={() => ctx.emit('press')} className="mx-page-gutter mt-page-gutter flex flex-col rounded-card bg-card p-card-padding">
-      {props.rows.map((row, i) => (
-        <div key={`${row.title}-${i}`} className="flex h-36 items-center gap-24">
-          <span className="type-standard-14 w-28 shrink-0 whitespace-nowrap text-secondary">{row.title}</span>
-          <div className="flex min-w-0 flex-1 items-center gap-6">
-            <div className="flex min-w-0 flex-1 items-center gap-6 overflow-hidden">
-              {row.badge && <RowBadge badge={row.badge} />}
-              {row.text && <span className="type-standard-14 whitespace-nowrap text-primary">{row.text}</span>}
-              {row.coupons.map((coupon, j) => (
-                <CouponChip key={`${coupon.label}-${j}`} coupon={coupon} />
-              ))}
+  render: (props, ctx) => {
+    // final-fix D4：page.json 里 promo.press 已绑定 openOverlay（打开优惠面板），但楼层本身不应该
+    // 假设"press 一定会被绑定"——换成 OptionalPressable + ctx.handler，没绑定时整卡不可交互（P1-R11）。
+    const press = ctx.handler('press')
+    return (
+      <OptionalPressable onPress={press && (() => press())} className="mx-page-gutter mt-page-gutter flex flex-col rounded-card bg-card p-card-padding">
+        {props.rows.map((row, i) => (
+          <div key={`${row.title}-${i}`} className="flex h-36 items-center gap-24">
+            <span className="type-standard-14 w-28 shrink-0 whitespace-nowrap text-secondary">{row.title}</span>
+            <div className="flex min-w-0 flex-1 items-center gap-6">
+              <div className="flex min-w-0 flex-1 items-center gap-6 overflow-hidden">
+                {row.badge && <RowBadge badge={row.badge} />}
+                {row.text && <span className="type-standard-14 whitespace-nowrap text-primary">{row.text}</span>}
+                {row.coupons.map((coupon, j) => (
+                  <CouponChip key={`${coupon.label}-${j}`} coupon={coupon} />
+                ))}
+              </div>
+              <Icon name="Right 2" size={16} className="icon-tertiary" />
             </div>
-            <Icon name="Right 2" size={16} className="icon-tertiary" />
           </div>
-        </div>
-      ))}
-    </Pressable>
-  ),
+        ))}
+      </OptionalPressable>
+    )
+  },
 })

@@ -1,5 +1,5 @@
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { productGalleryDef } from './product-gallery.contract.js'
 
@@ -19,6 +19,11 @@ export const productGalleryBlock = defineBlock({
   ...productGalleryDef,
   render: (props, ctx) => {
     const heroImage = props.images[0]
+    // final-fix D4：页面没绑定 anchorPress/careGuidePress 时（如 product-detail 故意不绑定
+    // anchorPress，see content/pages/product-detail/page.json），OptionalPressable 渲染成视觉相同
+    // 但不可交互的 <span>，不是一个按下去什么都不会发生的假按钮（P1-R11）。
+    const anchorPress = ctx.handler('anchorPress')
+    const careGuidePress = ctx.handler('careGuidePress')
     return (
       <div className="relative aspect-square w-full overflow-hidden">
         {/* Figma 裁切：图片高 136.85%、上移 26.08%（百分比不属于写死尺寸，token-lint 允许） */}
@@ -29,9 +34,9 @@ export const productGalleryBlock = defineBlock({
           {props.anchors.length > 0 && (
             <div className="flex h-20 items-center gap-9 rounded-full px-9 backdrop-blur-glass" style={{ background: vars.productGallery.pillBg }}>
               {props.anchors.map((anchor, i) => (
-                <Pressable
+                <OptionalPressable
                   key={`${i}-${anchor.label}`}
-                  onPress={() => ctx.emit('anchorPress', { anchor: anchor.label })}
+                  onPress={anchorPress && (() => anchorPress({ anchor: anchor.label }))}
                   className={
                     anchor.active
                       ? 'type-standard-11 flex items-center rounded-full px-9 py-3 whitespace-nowrap text-inverse'
@@ -40,19 +45,19 @@ export const productGalleryBlock = defineBlock({
                   style={anchor.active ? { background: vars.productGallery.pillSelectedBg } : undefined}
                 >
                   {anchor.active && props.totalCount ? `${anchor.label}1/${props.totalCount}` : anchor.label}
-                </Pressable>
+                </OptionalPressable>
               ))}
             </div>
           )}
           {props.careGuide && (
-            <Pressable
-              onPress={() => ctx.emit('careGuidePress')}
+            <OptionalPressable
+              onPress={careGuidePress && (() => careGuidePress())}
               className="type-standard-11 flex h-20 items-center gap-1 rounded-full pl-9 pr-4 whitespace-nowrap text-inverse backdrop-blur-glass"
               style={{ background: vars.productGallery.pillBg }}
             >
               {props.careGuide}
               <Icon name="Right 2" size={12} className="icon-inverse" />
-            </Pressable>
+            </OptionalPressable>
           )}
         </div>
       </div>

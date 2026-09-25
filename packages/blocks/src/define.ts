@@ -14,6 +14,15 @@ export interface BlockContext {
   id: string
   /** 触发一个楼层事件；页面配置里的 on.<event> 据此匹配（共享接口 D） */
   emit: (event: string, payload?: unknown) => void
+  /**
+   * 只在页面配置给这个事件绑定了动作（`on[event]` 非空）时才返回一个回调，否则返回 `undefined`
+   * （final-fix D4，阶段方案 P1-R11："不允许出现看起来能点、其实是空操作的可聚焦控件"）。楼层不再
+   * 无条件地传 `() => ctx.emit('xxx')` 给底层控件——那样即使页面完全没绑定这个事件，控件也会渲染成
+   * 一个按下去什么都不会发生的真按钮。改为 `const press = ctx.handler('press')`，再把 `press`
+   * （可能是 `undefined`）交给 `OptionalPressable`/`Button` 这类"回调缺席时渲染不可交互元素"的组件；
+   * 需要携带载荷时按 `press && (() => press(payload))` 包一层。
+   */
+  handler: (event: string) => ((payload?: unknown) => void) | undefined
 }
 
 export interface BlockDef<S extends ZodRawShape> extends Omit<ContractDef<S>, 'layer'> {
@@ -143,7 +152,16 @@ export function defineTemplate<S extends ZodRawShape>(def: TemplateDef<S>): Temp
   return { ...contract, render: wrappedRender }
 }
 
-/** 供示例（demos）构造一个最简 BlockContext；emit 默认为空实现，交互测试可自行传入 spy 覆盖 */
-export function demoBlockContext(id = 'demo'): BlockContext {
-  return { id, emit: () => {} }
+/**
+ * 供示例（demos）构造一个最简 BlockContext；`emit` 默认为空实现，交互测试可自行传入 spy 覆盖
+ * （第二个参数）。`handler` 对任何事件名都返回一个转发给 `emit` 的回调——示例场景没有"页面绑定了
+ * 哪些事件"这个概念，应该让每个控件都保持可交互（final-fix D4）；测试要断言"点击后 emit 被调用
+ * 成什么样"时，传入 `vi.fn()` 当 emit，`handler(event)` 返回的回调调用后会转发到这个 spy。
+ */
+export function demoBlockContext(id = 'demo', emit: BlockContext['emit'] = () => {}): BlockContext {
+  // `...args` 而不是显式的 `payload?: unknown` 形参：`press()`（0 个实参）要转发成 `emit('press')`
+  // （1 个实参），不是 `emit('press', undefined)`（2 个实参，长度不同）——两者对 `emit` 内部读
+  // `payload` 的值没有区别（都是 undefined），但会让 `expect(emit).toHaveBeenCalledWith('press')`
+  // 这类按实参列表逐一比较的断言意外落空，把这层"到底传没传第二个参数"的偶然细节悄悄改变了。
+  return { id, emit, handler: (event) => (...args: [payload?: unknown]) => emit(event, ...args) }
 }
