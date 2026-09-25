@@ -39,7 +39,10 @@ export const productSummaryDef = {
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142904' },
   props: productSummaryProps,
   slots: ['content'],
-  events: [],
+  events: [
+    { name: 'beltPress', label: '点击腰封' },
+    { name: 'specPress', label: '点击规格' },
+  ],
   variants: [
     {
       name: 'default',

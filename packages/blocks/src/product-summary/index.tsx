@@ -26,16 +26,17 @@ function SincerityText({ text, highlight }: { text: string; highlight?: string }
 
 export const productSummaryBlock = defineBlock({
   ...productSummaryDef,
-  render: (props) => (
+  render: (props, ctx) => (
     <div className="pt-6 px-page-gutter">
-      <MindBelt label={props.beltLabel} />
+      <MindBelt label={props.beltLabel} onPress={() => ctx.emit('beltPress')} />
       {/* 白色信息卡从腰封往上叠 radius.card 的高度，盖住腰封底部圆角（腰封已经是 rounded-t-card） */}
       <div className="relative -mt-12 flex flex-col gap-9 rounded-card bg-card p-card-padding">
         {props.relatedSpecs.length > 0 && (
           <div className="flex gap-9 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-            {props.relatedSpecs.map((spec) => (
+            {props.relatedSpecs.map((spec, i) => (
               <Pressable
-                key={spec.name}
+                key={`${i}-${spec.name}`}
+                onPress={() => ctx.emit('specPress', { spec: spec.name })}
                 className={
                   spec.selected
                     ? 'type-header-14 flex shrink-0 items-center gap-6 rounded-full pr-9 pl-2 whitespace-nowrap text-brand'

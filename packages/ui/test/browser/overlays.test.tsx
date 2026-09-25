@@ -40,6 +40,40 @@ describe('Sheet（半屏面板）', () => {
     expect(panel!.getAttribute('data-ddmc-version')).toBe(sheetContract.version)
   })
 
+  it('转发额外的 data-* 属性到 Popup 根节点，与 Sheet 自己的观测标记同一个元素', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose} data-ddmc-template="sheet">
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    const device = document.querySelector('[data-ddmc-device]')
+    const panel = device!.querySelector(`[data-ddmc-component="${sheetContract.name}"]`)
+    expect(panel).not.toBeNull()
+    // 转发的 data-* 属性与 Sheet 自己的 data-ddmc-component/data-ddmc-version 落在同一个元素上，
+    // 不是隔壁一个新包出来的空壳（供骨架 defineTemplate 的 ctx.markers 使用）
+    expect(panel!.getAttribute('data-ddmc-template')).toBe('sheet')
+  })
+
+  it('转发的 data-ddmc-version 与 Sheet 自己的组件版本冲突时，Sheet 自己的标记优先，不被覆盖', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose} data-ddmc-version="不应该生效">
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    const device = document.querySelector('[data-ddmc-device]')
+    const panel = device!.querySelector(`[data-ddmc-component="${sheetContract.name}"]`)
+    expect(panel).not.toBeNull()
+    expect(panel!.getAttribute('data-ddmc-version')).toBe(sheetContract.version)
+  })
+
   it('点遮罩触发 onClose', async () => {
     const onClose = vi.fn()
     await render(

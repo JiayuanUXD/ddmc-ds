@@ -21,7 +21,7 @@ function goBack(): void {
 
 export const secondaryTemplate = defineTemplate({
   ...secondaryDef,
-  render: (props, slots) => {
+  render: (props, slots, ctx) => {
     const immersive = props.header === 'immersive'
     const navBar = (
       <NavBar
@@ -34,7 +34,11 @@ export const secondaryTemplate = defineTemplate({
       />
     )
     return (
-      <div className="relative flex flex-col overflow-hidden bg-page" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+      <div
+        {...ctx.markers}
+        className="relative flex flex-col overflow-hidden bg-page"
+        style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+      >
         {!immersive && (
           <div className="shrink-0 bg-card">
             <StatusBar theme="dark" />

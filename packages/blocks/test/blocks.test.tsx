@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { blocks, contracts, demos, templates } from '../src/index.js'
+import { z } from 'zod'
+import { blocks, contracts, defineTemplate, demos, templates } from '../src/index.js'
 
 const BLOCK_NAMES = ['ProductGallery', 'ProductSummary', 'PromoBar', 'ServiceBar', 'BottomActionBar'] as const
 
@@ -51,9 +52,51 @@ describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', ()
   // SheetTemplate 不在这里用 renderToStaticMarkup 渲染：它内部是 ui 的 Sheet（antd-mobile Popup），
   // Sheet 没有 DeviceProvider 时会退回 useDeviceContainer() 里的 `document.body`——这是纯浏览器 API，
   // 在本文件所在的 node 环境 project 里 `document` 未定义，SSR 会直接抛错。data-ddmc-template="sheet"
-  // 的渲染验证放在 test/browser/blocks.test.tsx（有真实 DOM），这里只检查契约结构。
+  // 落在真正渲染面板内容的节点上（而不是一个空壳 div）这件事，放在 test/browser/blocks.test.tsx
+  // 验证（有真实 DOM，且需要确认 Sheet 的 portal 根节点收到了标记）；这里只检查契约结构。
   it('SheetTemplate 只提供 content 插槽', () => {
     expect(templates.sheet?.slots).toEqual(['content'])
+  })
+})
+
+describe('defineTemplate：ctx.markers（不经过 Sheet/antd-mobile，纯 node 可跑）', () => {
+  // 骨架不再由 defineTemplate 外包一层 <div data-ddmc-template>（那样包住 Sheet 时，Sheet 的内容会
+  // portal 到设备容器，外包的 div 变成零尺寸空壳）。改为把标记通过 ctx.markers 交给骨架自己的
+  // render，由骨架自己 spread 到"真正渲染可见内容"的那个根节点上——sheet 骨架 spread 到 <Sheet>，
+  // secondary 骨架 spread 到自己最外层的 div。这里直接用一个假骨架验证 defineTemplate 计算出的
+  // ctx.markers 形状是否正确，不依赖任何具体骨架的 render 实现。
+  it('ctx.markers 包含 data-ddmc-template（短名）与 data-ddmc-version（契约版本）', () => {
+    let captured: unknown
+    const fakeTemplate = defineTemplate({
+      name: 'FooTemplate',
+      label: '假骨架',
+      version: '1.2.3',
+      status: 'draft',
+      summary: '仅供测试',
+      props: z.object({}),
+      slots: [],
+      render: (_props, _slots, ctx) => {
+        captured = ctx.markers
+        return null
+      },
+    })
+    fakeTemplate.render({}, {}, {})
+    expect(captured).toEqual({ 'data-ddmc-template': 'foo', 'data-ddmc-version': '1.2.3' })
+  })
+
+  it('外部调用方不需要提供 markers：ctx 里没有 markers 也能正常调用（由 defineTemplate 内部注入）', () => {
+    const fakeTemplate = defineTemplate({
+      name: 'BarTemplate',
+      label: '假骨架2',
+      version: '0.1.0',
+      status: 'draft',
+      summary: '仅供测试',
+      props: z.object({}),
+      slots: [],
+      render: (_props, _slots, ctx) => (ctx.markers ? 'has-markers' : 'no-markers'),
+    })
+    // Template['render'] 对外的 ctx 类型只有 closeOverlay，不含 markers——这里传 {} 就是在验证这一点
+    expect(fakeTemplate.render({}, {}, {})).toBe('has-markers')
   })
 })
 

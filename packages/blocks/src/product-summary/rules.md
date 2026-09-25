@@ -30,10 +30,14 @@
 
 ## 事件
 
-本楼层目前不发出事件。任务书未在事件清单中列出 `ProductSummary`（只列了 `ProductGallery`/
-`PromoBar`/`ServiceBar`/`BottomActionBar` 四个），因此规格胶囊与心智腰封暂不接交互回调；规格胶囊
-仍用 `Pressable`（可聚焦，符合"press 目标必须用 Pressable"的全局规则），只是 `onPress` 未绑定，
-等后续阶段补充 `specPress` 事件契约时再接上。
+| 事件 | 载荷 | 说明 |
+|------|------|------|
+| `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与 ddds `点击腰封` 对应 |
+| `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与 ddds `点击规格`（载荷 `{ 名称 }`）对应 |
+
+fix round 1 之前的版本认为任务书事件清单未列出 `ProductSummary` 就是有意省略，因此没有给规格胶囊/
+心智腰封接事件——复核认定这是遗漏（ddds 原实现就有这两个事件），已按 ddds 补齐并接线：规格胶囊
+（已经是 `Pressable`）现在真正调用 `onPress`；`MindBelt` 传入 `onPress={() => ctx.emit('beltPress')}`。
 
 ## 视觉简化
 

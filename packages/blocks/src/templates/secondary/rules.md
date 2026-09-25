@@ -51,6 +51,19 @@ ddds 的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超
 外层容器固定 `layout.screen.width` × `layout.screen.height`（375×812），页面底色 `bg-page`；
 `HomeIndicator` 固定渲染在最底部，`footer` 插槽为空时也会显示。
 
+## 决策：`data-ddmc-template`/`data-ddmc-version` 通过 `ctx.markers` 交给骨架自己 spread
+
+`defineTemplate` 不会像早期实现那样外包一层 `<div data-ddmc-template=…>`：那样包住会 portal 内容的
+骨架（如 `sheet`）时，外层 div 是空壳，真正的内容在 DOM 别处（见 `sheet` 骨架的同类说明）。改为把
+标记算好放进 `ctx.markers`（`{ 'data-ddmc-template': string; 'data-ddmc-version': string }`），由
+骨架自己的 `render` 决定 spread 到哪个节点。`secondary` 自己的返回值就是最外层元素（一个固定
+375×812 的 div），直接 `<div {...ctx.markers} className="relative flex flex-col ...">` 即可——本骨架
+不涉及 portal，marker 的位置不会因为这次改动而变化，截图基准保持不变。
+
+外部调用方（页面引擎、`demos`、测试）调用 `templates.secondary.render(props, slots, ctx)` 时不需要
+自己提供 `markers`：`ctx` 参数仍然只是 `{ closeOverlay? }`，`markers` 是 `defineTemplate` 内部注入
+给骨架自己 `render` 用的，不是对外契约的一部分。
+
 ## 示例
 
 ```tsx

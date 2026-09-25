@@ -31,9 +31,9 @@ export const productGalleryBlock = defineBlock({
         <div className="absolute right-9 bottom-6 flex items-center gap-6">
           {props.anchors.length > 0 && (
             <div className="flex h-20 items-center gap-9 rounded-full px-9 backdrop-blur-glass" style={{ background: vars.productGallery.pillBg }}>
-              {props.anchors.map((anchor) => (
+              {props.anchors.map((anchor, i) => (
                 <Pressable
-                  key={anchor.label}
+                  key={`${i}-${anchor.label}`}
                   onPress={() => ctx.emit('anchorPress', { anchor: anchor.label })}
                   className={
                     anchor.active

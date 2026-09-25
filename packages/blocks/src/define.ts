@@ -54,20 +54,44 @@ export function defineBlock<S extends ZodRawShape>(def: BlockDef<S>): Block<S> {
   return { ...contract, render: wrappedRender }
 }
 
+/**
+ * 骨架的观测标记：`defineTemplate` 算好后通过 `ctx.markers` 交给骨架自己的 `render`，
+ * 由骨架 spread 到"真正渲染出骨架可见内容"的那个根节点上——不是由 `defineTemplate` 外包一层
+ * `<div>`。外包一层对 `secondary` 这类骨架（自己的返回值就是最外层元素）没问题，但对 `sheet`
+ * 这类内部用 `Popup`/`createPortal` 把内容传送到设备容器的骨架，会产生一个零尺寸的空壳
+ * `<div data-ddmc-template="sheet"></div>`，真正可见的面板在 DOM 别处，选择器完全找不到有意义
+ * 的内容（阶段方案 P1 fix round 1 #1）。
+ */
+export interface TemplateMarkers {
+  'data-ddmc-template': string
+  'data-ddmc-version': string
+}
+
 export interface TemplateDef<S extends ZodRawShape> extends Omit<ContractDef<S>, 'layer' | 'events'> {
   /** 骨架提供的插槽名，如 secondary: ['content', 'footer']；sheet: ['content'] */
   slots: string[]
+  /**
+   * `ctx.markers` 由 `defineTemplate` 注入，骨架作者必须把它 spread 到自己渲染出的、真正包含
+   * 可见内容的那个根节点上（有的骨架直接返回一个 div，spread 在那个 div 上；有的骨架包一层会
+   * portal 的 ui 组件，需要那个组件本身支持转发 data-* 属性，spread 给它）。
+   */
   render: (
     props: import('zod').infer<ZodObject<S>>,
     slots: Record<string, ReactNode>,
-    ctx: { closeOverlay?: () => void },
+    ctx: { closeOverlay?: () => void; markers: TemplateMarkers },
   ) => ReactNode
 }
 
 /** 骨架契约：Contract 加上 slots，不含 render */
 export type TemplateContract<S extends ZodRawShape> = Contract<S> & { slots: string[] }
-/** 完整骨架：契约 + render */
-export type Template<S extends ZodRawShape> = TemplateContract<S> & { render: TemplateDef<S>['render'] }
+/**
+ * 完整骨架：契约 + render。对外（页面引擎、demos、测试）的 `render` 签名比 `TemplateDef` 少一个
+ * `markers`——那是 `defineTemplate` 内部算好、注入给骨架自己 render 用的，外部调用方不需要
+ * （也不应该）自己构造它。
+ */
+export type Template<S extends ZodRawShape> = TemplateContract<S> & {
+  render: (props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: { closeOverlay?: () => void }) => ReactNode
+}
 
 /** 只生成骨架契约（不含 render），供 defineTemplate 与 `contracts.ts` 共用，理由同 defineBlockContract */
 export function defineTemplateContract<S extends ZodRawShape>(def: Omit<TemplateDef<S>, 'render'>): TemplateContract<S> {
@@ -88,15 +112,15 @@ function templateKeyOf(contractName: string): string {
 }
 
 /**
- * 定义一个完整骨架：内部调用 defineContract（layer 固定为 'block'，且不含 events），
- * 渲染时外包一层带 data-ddmc-template 观测标记的元素。
+ * 定义一个完整骨架：内部调用 defineContract（layer 固定为 'block'，且不含 events）。
+ * 不外包任何元素——把 `data-ddmc-template`/`data-ddmc-version` 通过 `ctx.markers` 交给骨架自己的
+ * `render`，由骨架 spread 到真正渲染可见内容的根节点（见 `TemplateMarkers` 的注释）。
  */
 export function defineTemplate<S extends ZodRawShape>(def: TemplateDef<S>): Template<S> {
   const { render, ...rest } = def
   const contract = defineTemplateContract(rest)
-  const key = templateKeyOf(contract.name)
-  const wrappedRender: Template<S>['render'] = (props, slots, ctx) =>
-    createElement('div', { 'data-ddmc-template': key }, render(props, slots, ctx))
+  const markers: TemplateMarkers = { 'data-ddmc-template': templateKeyOf(contract.name), 'data-ddmc-version': contract.version }
+  const wrappedRender: Template<S>['render'] = (props, slots, ctx) => render(props, slots, { ...ctx, markers })
   return { ...contract, render: wrappedRender }
 }
 

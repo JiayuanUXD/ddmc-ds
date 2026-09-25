@@ -2,7 +2,7 @@ import type { Demo } from '@ddmc-ds/ui'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { blocks, demos } from '../../src/index.js'
+import { blocks, demos, templates } from '../../src/index.js'
 
 const blockDemoSets: Array<[string, Demo[]]> = [
   ['product-gallery', demos.ProductGallery!],
@@ -52,5 +52,106 @@ describe('BottomActionBar 交互', () => {
     const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 2 }, { id: 'bar-1', emit })}</>)
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
     expect(emit).toHaveBeenCalledWith('cart')
+  })
+})
+
+describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上（不是空壳）', () => {
+  it('secondary：标记就是骨架自己的根节点，高度非零', async () => {
+    await page.viewport(375, 812)
+    const demo = demos.SecondaryTemplate![0]!
+    const screen = await render(<>{demo.render()}</>)
+    const marked = document.querySelector('[data-ddmc-template="secondary"]')
+    expect(marked).not.toBeNull()
+    expect(marked).toBe(screen.container.firstElementChild)
+    expect(marked!.getAttribute('data-ddmc-version')).toBe(templates.secondary.version)
+    expect((marked as HTMLElement).getBoundingClientRect().height).toBeGreaterThan(0)
+  })
+
+  it('sheet：标记落在 Sheet 实际渲染面板内容的节点上（含标题与 .adm-popup-body），高度非零', async () => {
+    await page.viewport(375, 812)
+    const demo = demos.SheetTemplate![0]!
+    await render(<>{demo.render()}</>)
+    const marked = document.querySelector('[data-ddmc-template="sheet"]')
+    expect(marked).not.toBeNull()
+    expect(marked!.textContent).toContain('优惠明细')
+    expect(marked!.querySelector('.adm-popup-body')).not.toBeNull()
+    expect((marked as HTMLElement).getBoundingClientRect().height).toBeGreaterThan(0)
+  })
+})
+
+describe('ProductGallery 交互', () => {
+  it('点击锚点触发 emit("anchorPress", { anchor })', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.ProductGallery.render(
+          { images: ['/radish.jpg'], anchors: [{ label: '图片', active: true }, { label: '视频' }] },
+          { id: 'gallery-1', emit },
+        )}
+      </>,
+    )
+    await screen.getByRole('button', { name: '视频' }).click()
+    expect(emit).toHaveBeenCalledWith('anchorPress', { anchor: '视频' })
+  })
+
+  it('点击养护手册触发 emit("careGuidePress")', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>{blocks.ProductGallery.render({ images: ['/radish.jpg'], anchors: [], careGuide: '养护手册' }, { id: 'gallery-1', emit })}</>,
+    )
+    await screen.getByRole('button', { name: '养护手册' }).click()
+    expect(emit).toHaveBeenCalledWith('careGuidePress')
+  })
+})
+
+describe('ProductSummary 交互', () => {
+  it('点击心智腰封触发 emit("beltPress")', async () => {
+    const emit = vi.fn()
+    await render(
+      <>
+        {blocks.ProductSummary.render(
+          { beltLabel: '有机汇', relatedSpecs: [], price: '9.9', unit: '/份', title: '标题', attributes: [] },
+          { id: 'summary-1', emit },
+        )}
+      </>,
+    )
+    const belt = document.querySelector('[data-ddmc-component="MindBelt"] [role="button"]') as HTMLElement | null
+    expect(belt).not.toBeNull()
+    belt!.click()
+    expect(emit).toHaveBeenCalledWith('beltPress')
+  })
+
+  it('点击规格胶囊触发 emit("specPress", { spec })', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.ProductSummary.render(
+          { beltLabel: '有机汇', relatedSpecs: [{ name: '规格A' }, { name: '规格B' }], price: '9.9', unit: '/份', title: '标题', attributes: [] },
+          { id: 'summary-1', emit },
+        )}
+      </>,
+    )
+    await screen.getByRole('button', { name: '规格B' }).click()
+    expect(emit).toHaveBeenCalledWith('specPress', { spec: '规格B' })
+  })
+})
+
+describe('PromoBar 交互', () => {
+  it('点击整卡触发 emit("press")', async () => {
+    const emit = vi.fn()
+    const screen = await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, { id: 'promo-1', emit })}</>)
+    await screen.getByRole('button').click()
+    expect(emit).toHaveBeenCalledWith('press')
+  })
+})
+
+describe('ServiceBar 交互', () => {
+  it('点击整卡触发 emit("press")', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, { id: 'service-1', emit })}</>,
+    )
+    await screen.getByRole('button').click()
+    expect(emit).toHaveBeenCalledWith('press')
   })
 })

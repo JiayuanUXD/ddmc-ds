@@ -9,7 +9,16 @@ import './sheet.css'
 
 export type SheetHeight = 'auto' | 'max85'
 
-export interface SheetProps {
+/**
+ * 额外转发的 data-* 属性：目前唯一的消费方是骨架 `defineTemplate`（`@ddmc-ds/blocks`）的
+ * `ctx.markers`——Sheet 内部用 `Popup`/`createPortal` 把内容传送到设备容器，骨架没法像
+ * `secondary` 那样直接在自己的根节点上 spread 标记，只能转交给 Sheet 转发到它实际的 portal 根节点
+ * （与 Sheet 自己的 `data-ddmc-component`/`data-ddmc-version` 同一个元素）。用模板字面量索引签名
+ * 精确限定只接受 `data-*` 键，不放开成任意 props。
+ */
+export type SheetDataAttributes = { [key: `data-${string}`]: string | undefined }
+
+export interface SheetProps extends SheetDataAttributes {
   /** 是否显示 */
   visible: boolean
   /** 标题，居中展示在头部；不传则头部只保留右上角关闭图标 */
@@ -32,13 +41,16 @@ const markers = componentMarkers(sheetContract)
  * 不使用 `Popup` 自带的 `showCloseButton`（内部用 antd-mobile-icons 渲染，不是本设计系统的 `<Icon>`），
  * 标题栏与关闭图标改为在 `children` 里自行渲染。
  */
-export function Sheet({ visible, title, height = 'auto', onClose, children }: SheetProps) {
+export function Sheet({ visible, title, height = 'auto', onClose, children, ...dataAttrs }: SheetProps) {
   const container = useDeviceContainer()
   // markers 与 data-ddmc-sheet-height 通过展开一个本地变量传入：Popup 的 TS 类型（PopupBaseProps &
   // NativeProps<'--z-index'>）没有声明 data-* 索引签名，直接写成具名 JSX 属性会被 tsc 拒绝；
   // antd-mobile 的 withNativeProps 在运行时按前缀转发 data-*/aria-* 键到根节点，不检查 TS 类型，
   // 展开一个变量（而不是对象字面量）不会触发多余属性检查，两边都满足。
-  const nativeAttrs = { ...markers, 'data-ddmc-sheet-height': height }
+  // dataAttrs（调用方透传的额外 data-* 属性，如骨架的 data-ddmc-template）排在最前面展开，
+  // markers/data-ddmc-sheet-height 排在后面——两者都可能出现同名键（如 data-ddmc-version）时，
+  // Sheet 自己的组件观测标记必须保留，不能被调用方传入的同名键覆盖。
+  const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height }
 
   return (
     <Popup

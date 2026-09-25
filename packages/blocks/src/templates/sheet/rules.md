@@ -35,6 +35,20 @@
 `DeviceProvider`——页面引擎在页面级别提供"手机框"容器，本骨架的示例（`index.tsx` 的 `demos`）为了能
 独立预览/截图，自行包了一层 `DeviceProvider`。
 
+## 决策：`data-ddmc-template`/`data-ddmc-version` 转交给 `<Sheet>` 转发，不外包 div
+
+`Sheet` 内部是 antd-mobile `Popup`，用 `createPortal` 把内容传送到设备容器，不是原地渲染——如果
+`defineTemplate` 像 `secondary` 那样外包一层 `<div data-ddmc-template="sheet">`，这层 div 会是空壳
+（零子节点、零尺寸），真正可见的面板在 DOM 的另一个位置，`[data-ddmc-template="sheet"]` 选择器找到
+的元素毫无意义（fix round 1 #1 修复的问题）。因此本骨架把 `ctx.markers` 直接 spread 到
+`<Sheet {...ctx.markers}>` 上；`@ddmc-ds/ui` 的 `Sheet` 已扩展为把额外的 `data-*` 属性转发到它自己
+的 `Popup` 根节点——与 `Sheet` 自身的 `data-ddmc-component`/`data-ddmc-version` 观测标记同一个元素。
+两者都可能出现 `data-ddmc-version` 这个键时，`Sheet` 自己的组件版本标记优先（不会被这里的骨架版本
+覆盖），实际落地的属性是：`data-ddmc-component="Sheet"`、`data-ddmc-version="<Sheet 自己的版本>"`、
+`data-ddmc-template="sheet"`（骨架的短名，不冲突，正常透传）。骨架自身的版本号因此不会单独出现在
+这个 DOM 节点上，只能从 `templates.sheet.version` 读取——这是两套观测标记共享同一个宿主元素时的
+必然取舍，不是遗漏。
+
 ## 示例
 
 ```tsx
