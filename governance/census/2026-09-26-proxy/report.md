@@ -1,154 +1,171 @@
 # Figma 普查报告（2026-09-25）
 
-> 生成时间 2026-09-25T21:11:17.636Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
+> 生成时间 2026-09-25T21:54:55.910Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
 
 ## 概览
 
 | 来源 | 文件 | 角色 | 版本 | 扫描的页面 |
 |---|---|---|---|---|
 | 设计上下文 | 设计上下文 | 代理数据 | 2026-09-23 | 设计上下文 |
+| 旧仓库源码 | 旧仓库源码 | 代理数据 | bc5471a | src/components、src/blocks |
 
 - 扫描节点 507 个，屏 29 个
-- 取值共 775 次，已绑定 Figma 变量或样式的 0 次（0.0%）
+- 取值共 1734 次，已绑定 Figma 变量或样式的 0 次（0.0%）
 - 有 2 个以上子节点的容器 145 个，其中使用自动布局的 124 个（85.5%）
-- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：89.8%
+- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：91.1%
 
 ## 各分组候选覆盖率
 
 | 分组 | 取值次数 | 完全一致 | 自动归并 | 待确认 | 覆盖率 |
 |---|---|---|---|---|---|
-| 颜色 | 193 | 167 | 8 | 18 | 90.7% |
+| 颜色 | 252 | 207 | 10 | 35 | 86.1% |
 | 渐变 | 10 | 0 | 0 | 10 | 0.0% |
-| 文字样式 | 104 | 73 | 2 | 29 | 72.1% |
-| 间距 | 369 | 356 | 5 | 8 | 97.8% |
-| 圆角 | 74 | 65 | 2 | 7 | 90.5% |
-| 描边宽度 | 20 | 18 | 0 | 2 | 90.0% |
-| 阴影 | 4 | 0 | 0 | 4 | 0.0% |
-| 图层透明度 | 1 | 0 | 0 | 1 | 0.0% |
+| 文字样式 | 275 | 201 | 2 | 72 | 73.8% |
+| 间距 | 982 | 957 | 7 | 18 | 98.2% |
+| 圆角 | 183 | 164 | 10 | 9 | 95.1% |
+| 描边宽度 | 23 | 22 | 0 | 1 | 95.7% |
+| 阴影 | 5 | 0 | 0 | 5 | 0.0% |
+| 图层透明度 | 4 | 0 | 0 | 4 | 0.0% |
 
-## 颜色（候选 12 个，低频 16 个）
+## 颜色（候选 13 个，低频 29 个）
 
 | ID | 代表色 | 出现次数 | 组内取值数 | 已绑定占比 |
 |---|---|---|---|---|
-| color-01 | `#1A1A1A` | 44 | 1 | 0.0% |
-| color-02 | `#FFFFFF` | 34 | 3 | 0.0% |
-| color-03 | `#4D4D4D` | 18 | 1 | 0.0% |
-| color-04 | `#00B740` | 17 | 1 | 0.0% |
-| color-05 | `#FF3133` | 14 | 2 | 0.0% |
-| color-06 | `#B3E9C6` | 8 | 1 | 0.0% |
-| color-07 | `#F2FBF5` | 8 | 1 | 0.0% |
-| color-08 | `#FFC1C2` | 8 | 1 | 0.0% |
-| color-09 | `#FFF5F5` | 8 | 1 | 0.0% |
-| color-10 | `#808080` | 7 | 1 | 0.0% |
+| color-01 | `#FFFFFF` | 52 | 3 | 0.0% |
+| color-02 | `#1A1A1A` | 47 | 1 | 0.0% |
+| color-03 | `#FF3133` | 23 | 2 | 0.0% |
+| color-04 | `#00B740` | 20 | 1 | 0.0% |
+| color-05 | `#4D4D4D` | 18 | 1 | 0.0% |
+| color-06 | `#808080` | 11 | 1 | 0.0% |
+| color-07 | `#B3E9C6` | 8 | 1 | 0.0% |
+| color-08 | `#F2FBF5` | 8 | 1 | 0.0% |
+| color-09 | `#FFC1C2` | 8 | 1 | 0.0% |
+| color-10 | `#FFF5F5` | 8 | 1 | 0.0% |
 | color-11 | `#E6E6E6` | 6 | 1 | 0.0% |
-| color-12 | `#333333` | 3 | 1 | 0.0% |
+| color-12 | `#333333` | 5 | 2 | 0.0% |
+| color-13 | `#000000` | 3 | 1 | 0.0% |
 
-## 文字样式（候选组合 10 个，低频 27 个）
+## 文字样式（候选组合 25 个，低频 65 个）
 
-- 字号：0（5） · 10（11） · 11（22） · 12（12） · 14（31） · 16（14）
-- 字重：400（75） · 500（19） · 600（5） · 700（5）
-- 行高：11（3） · 12（7） · 14（33） · 16（25） · 18（21） · 22（4）
-- 字族：DdmcSans（4） · PingFang SC（84） · unknown（11）
+- 字号：0（5） · 9（6） · 10（27） · 11（56） · 12（50） · 13（11） · 14（73） · 16（31） · 20（3） · 24（3）
+- 字重：400（194） · 500（51） · 600（10） · 700（18）
+- 行高：auto（20） · 1（6） · 8（3） · 10（5） · 11（6） · 12（22） · 13（3） · 14（84） · 16（57） · 18（46） · 22（13）
+- 字族：DdmcSans（12） · PingFang SC（121） · unknown（134） · zihunbudingti（3）
 
 | ID | 字族 | 字重 | 字号 | 行高 | 字间距 | 出现次数 |
 |---|---|---|---|---|---|---|
 | text-01 | PingFang SC | 500 | 16 | 18 | 0 | 8 |
-| text-02 | unknown | 400 | 16 | 18 | 0 | 3 |
-| text-03 | PingFang SC | 500 | 14 | 16 | 0 | 4 |
-| text-04 | PingFang SC | 400 | 14 | 16 | 0 | 16 |
-| text-05 | PingFang SC | 400 | 14 | 18 | 0 | 5 |
-| text-06 | PingFang SC | 400 | 14 | 22 | 0 | 3 |
-| text-07 | PingFang SC | 400 | 12 | 14 | 0 | 7 |
-| text-08 | PingFang SC | 400 | 11 | 14 | 0 | 21 |
-| text-09 | PingFang SC | 500 | 10 | 12 | 0 | 3 |
-| text-10 | PingFang SC | 400 | 10 | 12 | 0 | 3 |
+| text-02 | unknown | 500 | 16 | 18 | 0 | 6 |
+| text-03 | unknown | 400 | 16 | 18 | 0 | 10 |
+| text-04 | unknown | 400 | 16 | 22 | 0 | 3 |
+| text-05 | DdmcSans | 700 | 14 | 14 | 0 | 3 |
+| text-06 | PingFang SC | 500 | 14 | 16 | 0 | 7 |
+| text-07 | unknown | 500 | 14 | 16 | 0 | 5 |
+| text-08 | PingFang SC | 400 | 14 | 16 | 0 | 17 |
+| text-09 | unknown | 400 | 14 | 16 | 0 | 17 |
+| text-10 | PingFang SC | 400 | 14 | 18 | 0 | 7 |
+| text-11 | unknown | 400 | 14 | 18 | 0 | 6 |
+| text-12 | unknown | 400 | 14 | 22 | 0 | 4 |
+| text-13 | PingFang SC | 400 | 14 | 22 | 0 | 3 |
+| text-14 | unknown | 400 | 13 | auto | 0 | 3 |
+| text-15 | unknown | 400 | 12 | auto | 0 | 5 |
+| text-16 | unknown | 400 | 12 | 14 | 0 | 17 |
+| text-17 | PingFang SC | 400 | 12 | 14 | 0 | 12 |
+| text-18 | unknown | 400 | 12 | 16 | 0 | 3 |
+| text-19 | PingFang SC | 400 | 11 | 14 | 0 | 34 |
+| text-20 | unknown | 400 | 11 | 14 | 0 | 10 |
+| text-21 | DdmcSans | 700 | 10 | 12 | 0 | 4 |
+| text-22 | PingFang SC | 500 | 10 | 11 | 0 | 3 |
+| text-23 | PingFang SC | 500 | 10 | 12 | 0 | 6 |
+| text-24 | PingFang SC | 400 | 10 | 12 | 0 | 5 |
+| text-25 | unknown | 400 | 10 | 12 | 0 | 3 |
 
 ## 数值阶梯
 
-### 间距（取值 369 次）
+### 间距（取值 982 次）
 
-- 候选档：1（49） · 1.5（3） · 2（13） · 2.5（3） · 3（91） · 4（5） · 5（3） · 6（73） · 9（69） · 10（8） · 12（25） · 18（14）
-- 低频：3.5（2） · 15（2） · 24（2） · 0.89（1） · 8（1） · 11（1） · 14（1） · 30（1） · 69（1） · 227（1）
-- 基数分析：以 2 为基数覆盖 39.0%；以 3 为基数覆盖 75.0%；以 4 为基数覆盖 9.0%
+- 候选档：1（91） · 1.5（3） · 2（35） · 2.5（7） · 3（167） · 3.5（6） · 4（30） · 5（17） · 6（161） · 7（3） · 8（18） · 9（251） · 10（16） · 11（3） · 12（86） · 14（7） · 15（5） · 16（4） · 18（30） · 24（17）
+- 低频：3.43（2） · 32（2） · 60（2） · 0.89（1） · 0.9（1） · 4.5（1） · 17（1） · 19（1） · 30（1） · 34（1） · 69（1） · 78（1） · 227（1） · -1（5） · -9（2） · -0.5（1） · -12（1）
+- 基数分析：以 2 为基数覆盖 42.0%；以 3 为基数覆盖 74.0%；以 4 为基数覆盖 16.0%
 
-### 圆角（取值 74 次）
+### 圆角（取值 183 次）
 
-- 候选档：3（26） · 4（4） · 6（11） · 12（19） · 100（5）
-- 低频：1.69（2） · 8（2） · 3.33（1） · 9（1） · 13（1） · 14（1） · 22（1）
-- 基数分析：以 2 为基数覆盖 58.0%；以 3 为基数覆盖 77.0%；以 4 为基数覆盖 41.0%
+- 候选档：1.69（3） · 2（6） · 3（44） · 4（9） · 6（17） · 8（15） · 9（4） · 12（48） · 14（7） · 100（11）
+- 低频：2.5（2） · 7（2） · 13（2） · 0.5（1） · 3.33（1） · 3.43（1） · 7.5（1） · 10（1） · 10.22（1） · 16（1） · 20（1） · 22（1） · 30（1） · 31.2（1） · 40（1） · 45（1）
+- 基数分析：以 2 为基数覆盖 65.0%；以 3 为基数覆盖 63.0%；以 4 为基数覆盖 47.0%
 
-### 描边宽度（取值 20 次）
+### 描边宽度（取值 23 次）
 
-- 候选档：0.5（18）
-- 低频：0.6（1） · 1（1）
+- 候选档：0.5（19） · 1（3）
+- 低频：0.6（1）
 
-### 图层透明度（取值 1 次）
+### 图层透明度（取值 4 次）
 
 - 候选档：—
-- 低频：0（1）
+- 低频：0.3（1） · 0.4（1） · 0（2）
 
 ## 渐变（候选 0 个，低频 10 个）
 
 无
 
-## 阴影（候选 0 个，低频 3 个）
+## 阴影（候选 0 个，低频 4 个）
 
 无
 
-## 待确认的取值（共 70 个，按出现次数列前 50）
+## 待确认的取值（共 133 个，按出现次数列前 50）
 
 | 分组 | 取值 | 出现次数 | 最近的候选 | 差距 | 示例位置 |
 |---|---|---|---|---|---|
+| 间距 | `-1` | 5 | `1` | 2 | [src/components/选项卡/选项卡.tsx / 第43行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E9%80%89%E9%A1%B9%E5%8D%A1%2F%E9%80%89%E9%A1%B9%E5%8D%A1.tsx-43) |
+| 间距 | `-9` | 2 | `1` | 10 | [src/blocks/灵魂菜谱/index.tsx / 第42行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fblocks%2F%E7%81%B5%E9%AD%82%E8%8F%9C%E8%B0%B1%2Findex.tsx-42) |
 | 颜色 | `#B28E60` | 2 | `#808080` | 19.74 | [Content / I23635:9005;4079:55888](https://www.figma.com/design/proxy:dc/?node-id=I23635-9005%3B4079-55888) |
-| 圆角 | `1.69` | 2 | `3` | 1.31 | [关联推荐 / 下划线](https://www.figma.com/design/proxy:dc/?node-id=25708-143263) |
-| 间距 | `15` | 2 | `12` | 3 | [推荐做法/灵魂菜谱 / 菜谱信息](https://www.figma.com/design/proxy:dc/?node-id=25708-143170) |
-| 间距 | `24` | 2 | `18` | 6 | [推荐做法/灵魂菜谱 / 副标题](https://www.figma.com/design/proxy:dc/?node-id=25708-143173) |
-| 圆角 | `8` | 2 | `6` | 2 | [营养成分 / I25708:143097;1041:23396](https://www.figma.com/design/proxy:dc/?node-id=I25708-143097%3B1041-23396) |
+| 颜色 | `#FF4D4F` | 2 | `#FF3133` | 4.98 | [src/components/商品图标签-单/商品图标签-单.tsx / 第14行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-14) |
+| 颜色 | `#FFC745@0.1` | 2 | — | — | [Content / 榜单横幅](https://www.figma.com/design/proxy:dc/?node-id=I23635-9010%3B6980-22843) |
+| 图层透明度 | `0` | 2 | — | — | [关联推荐 / 下划线](https://www.figma.com/design/proxy:dc/?node-id=25708-143266) |
+| 间距 | `32` | 2 | `24` | 8 | [src/components/弹窗/弹窗.tsx / 第153行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%BC%B9%E7%AA%97%2F%E5%BC%B9%E7%AA%97.tsx-153) |
+| 间距 | `60` | 2 | `24` | 36 | [src/components/选项卡/选项卡.tsx / 第122行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E9%80%89%E9%A1%B9%E5%8D%A1%2F%E9%80%89%E9%A1%B9%E5%8D%A1.tsx-122) |
 | 阴影 | `DROP_SHADOW\|0,2,0,0\|#C14500` | 2 | — | — | [推荐做法/灵魂菜谱 / 25708:143169](https://www.figma.com/design/proxy:dc/?node-id=25708-143169) |
+| 文字样式 | `PingFang SC\|400\|10\|10\|0` | 2 | `PingFang SC\|400\|10\|12\|0` | 2 | [22765:49778 / 22765:49782](https://www.figma.com/design/proxy:dc/?node-id=22765-49782) |
+| 文字样式 | `PingFang SC\|500\|11\|11\|0` | 2 | — | — | [Content / I23635:9004;4079:55516;1161:21759](https://www.figma.com/design/proxy:dc/?node-id=I23635-9004%3B4079-55516%3B1161-21759) |
+| 文字样式 | `PingFang SC\|500\|12\|14\|0` | 2 | — | — | [关联一级分类 / I25708:143255;3036:23845](https://www.figma.com/design/proxy:dc/?node-id=I25708-143255%3B3036-23845) |
 | 文字样式 | `unknown\|400\|0\|16\|0` | 2 | — | — | [图文详情 / I25708:143257;10788:29984](https://www.figma.com/design/proxy:dc/?node-id=I25708-143257%3B10788-29984) |
-| 文字样式 | `unknown\|400\|12\|14\|0` | 2 | — | — | [图文详情 / I25708:143257;10788:29985](https://www.figma.com/design/proxy:dc/?node-id=I25708-143257%3B10788-29985) |
+| 文字样式 | `unknown\|400\|20\|20\|0` | 2 | — | — | [Content / I23635:9008;6804:26564](https://www.figma.com/design/proxy:dc/?node-id=I23635-9008%3B6804-26564) |
+| 文字样式 | `unknown\|400\|28\|36\|0` | 2 | — | — | [价格 / 23635:8683](https://www.figma.com/design/proxy:dc/?node-id=23635-8683) |
+| 文字样式 | `unknown\|500\|14\|auto\|0` | 2 | — | — | [src/blocks/优惠券列表区/index.tsx / 第27行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fblocks%2F%E4%BC%98%E6%83%A0%E5%88%B8%E5%88%97%E8%A1%A8%E5%8C%BA%2Findex.tsx-27) |
+| 文字样式 | `unknown\|700\|11\|1\|0` | 2 | — | — | [src/components/今日疯抢/今日疯抢.tsx / 第213行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2.tsx-213) |
 | 文字样式 | `zihunbudingti\|400\|24\|auto\|0` | 2 | — | — | [推荐做法/灵魂菜谱 / 25708:143169](https://www.figma.com/design/proxy:dc/?node-id=25708-143169) |
+| 间距 | `-0.5` | 1 | `1` | 1.5 | [src/components/步进器/步进器.tsx / 第133行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E6%AD%A5%E8%BF%9B%E5%99%A8%2F%E6%AD%A5%E8%BF%9B%E5%99%A8.tsx-133) |
+| 间距 | `-12` | 1 | `1` | 13 | [src/blocks/首屏信息区/index.tsx / 第52行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fblocks%2F%E9%A6%96%E5%B1%8F%E4%BF%A1%E6%81%AF%E5%8C%BA%2Findex.tsx-52) |
+| 文字样式 | `"Source Han Serif CN"\|700\|12\|14\|0` | 1 | — | — | [src/components/叮咚特色/叮咚特色.tsx / 第67行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%8F%AE%E5%92%9A%E7%89%B9%E8%89%B2%2F%E5%8F%AE%E5%92%9A%E7%89%B9%E8%89%B2.tsx-67) |
+| 文字样式 | `"Source Han Serif CN"\|700\|6.5\|auto\|-0.5` | 1 | — | — | [src/components/定位/定位.tsx / 第88行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%AE%9A%E4%BD%8D%2F%E5%AE%9A%E4%BD%8D.tsx-88) |
+| 颜色 | `#000000@0.5` | 1 | — | — | [src/components/弹窗/弹窗.tsx / 第137行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%BC%B9%E7%AA%97%2F%E5%BC%B9%E7%AA%97.tsx-137) |
+| 颜色 | `#000000@0.8` | 1 | — | — | [src/components/Toast/Toast.tsx / 第59行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2FToast%2FToast.tsx-59) |
 | 颜色 | `#218F47` | 1 | `#00B740` | 13.18 | [会员角标 / 18716:9535](https://www.figma.com/design/proxy:dc/?node-id=18716-9535) |
 | 颜色 | `#2EB057` | 1 | `#00B740` | 4.19 | [常见问题 / 回答标签](https://www.figma.com/design/proxy:dc/?node-id=25708-143146) |
+| 颜色 | `#3F292A` | 1 | `#333333` | 11.87 | [src/components/定位/定位.tsx / 第88行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%AE%9A%E4%BD%8D%2F%E5%AE%9A%E4%BD%8D.tsx-88) |
+| 颜色 | `#52C41A` | 1 | `#00B740` | 7.52 | [src/components/商品图标签-单/商品图标签-单.tsx / 第13行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-13) |
 | 颜色 | `#763900` | 1 | `#4D4D4D` | 23.6 | [推荐做法/灵魂菜谱 / 25708:143167](https://www.figma.com/design/proxy:dc/?node-id=25708-143167) |
+| 颜色 | `#8C8C8C` | 1 | `#808080` | 4.36 | [src/components/商品图标签-单/商品图标签-单.tsx / 第15行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-15) |
 | 颜色 | `#BE7022` | 1 | `#FF3133` | 23.27 | [评价区域 / I25708:143120;3620:17846](https://www.figma.com/design/proxy:dc/?node-id=I25708-143120%3B3620-17846) |
+| 颜色 | `#C0C0C0` | 1 | `#E6E6E6` | 8.98 | [src/components/今日疯抢/今日疯抢.tsx / 第160行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2.tsx-160) |
+| 颜色 | `#D9D9D9` | 1 | `#E6E6E6` | 2.91 | [src/components/商品图标签-单/商品图标签-单.tsx / 第15行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-15) |
 | 颜色 | `#E6F8EC` | 1 | `#F2FBF5` | 4.57 | [Content / 23635:9001](https://www.figma.com/design/proxy:dc/?node-id=23635-9001) |
 | 颜色 | `#E8F9EE` | 1 | `#F2FBF5` | 3.99 | [评价区域 / 标签](https://www.figma.com/design/proxy:dc/?node-id=25708-143119) |
+| 颜色 | `#F3F3F3` | 1 | `#FFFFFF` | 2.42 | [src/components/选项卡/选项卡.tsx / 第181行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E9%80%89%E9%A1%B9%E5%8D%A1%2F%E9%80%89%E9%A1%B9%E5%8D%A1.tsx-181) |
 | 颜色 | `#F5F5F5` | 1 | `#FFFFFF` | 2.01 | [营养成分 / item](https://www.figma.com/design/proxy:dc/?node-id=25708-143054) |
 | 颜色 | `#FEF2E5` | 1 | `#FFF5F5` | 6.25 | [评价区域 / 标签](https://www.figma.com/design/proxy:dc/?node-id=25708-143120) |
 | 颜色 | `#FF3333@0.3` | 1 | — | — | [Content / 促销信息](https://www.figma.com/design/proxy:dc/?node-id=I23635-9004%3B4079-55516%3B1161-21760) |
+| 颜色 | `#FF4D7E` | 1 | `#FF3133` | 16.59 | [src/components/商品图标签-单/商品图标签-单.tsx / 第10行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-10) |
 | 颜色 | `#FF4E15` | 1 | `#FF3133` | 9.27 | [商品图-三 / 右上角标](https://www.figma.com/design/proxy:dc/?node-id=23635-8959) |
+| 颜色 | `#FF6B35` | 1 | `#FF3133` | 11.95 | [src/components/商品图标签-单/商品图标签-单.tsx / 第11行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-11) |
 | 颜色 | `#FFB51C` | 1 | `#E6E6E6` | 29.66 | [常见问题 / 问题标签](https://www.figma.com/design/proxy:dc/?node-id=25708-143141) |
-| 颜色 | `#FFC745@0.1` | 1 | — | — | [Content / 榜单横幅](https://www.figma.com/design/proxy:dc/?node-id=I23635-9010%3B6980-22843) |
+| 颜色 | `#FFBB33` | 1 | `#E6E6E6` | 28.69 | [src/components/商品图标签-单/商品图标签-单.tsx / 第12行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95%2F%E5%95%86%E5%93%81%E5%9B%BE%E6%A0%87%E7%AD%BE-%E5%8D%95.tsx-12) |
 | 颜色 | `#FFDBB4` | 1 | `#FFF5F5` | 15.84 | [推荐做法/灵魂菜谱 / 榜单横幅](https://www.figma.com/design/proxy:dc/?node-id=25708-143163) |
 | 颜色 | `#FFEAD3` | 1 | `#FFF5F5` | 10.11 | [推荐做法/灵魂菜谱 / 食材图](https://www.figma.com/design/proxy:dc/?node-id=25708-143161) |
+| 颜色 | `#FFF0F0` | 1 | `#FFF5F5` | 2.19 | [src/components/疯抢价标签/疯抢价标签.tsx / 第21行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E7%96%AF%E6%8A%A2%E4%BB%B7%E6%A0%87%E7%AD%BE%2F%E7%96%AF%E6%8A%A2%E4%BB%B7%E6%A0%87%E7%AD%BE.tsx-21) |
 | 颜色 | `#FFF4CB` | 1 | `#F2FBF5` | 13.32 | [推荐做法/灵魂菜谱 / 25708:143168](https://www.figma.com/design/proxy:dc/?node-id=25708-143168) |
+| 颜色 | `#FFFFFF@0.3` | 1 | — | — | [src/components/定位/定位.tsx / 第45行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%AE%9A%E4%BD%8D%2F%E5%AE%9A%E4%BD%8D.tsx-45) |
 | 颜色 | `#FFFFFF@0.5` | 1 | — | — | [22765:49778 / 22765:49778](https://www.figma.com/design/proxy:dc/?node-id=22765-49778) |
-| 图层透明度 | `0` | 1 | — | — | [关联推荐 / 下划线](https://www.figma.com/design/proxy:dc/?node-id=25708-143266) |
-| 描边宽度 | `0.6` | 1 | `0.5` | 0.1 | [推荐做法/灵魂菜谱 / 食材图](https://www.figma.com/design/proxy:dc/?node-id=25708-143161) |
-| 描边宽度 | `1` | 1 | `0.5` | 0.5 | [营养成分 / I25708:143097;1041:23396](https://www.figma.com/design/proxy:dc/?node-id=I25708-143097%3B1041-23396) |
-| 间距 | `14` | 1 | `12` | 2 | [Vega / Vega](https://www.figma.com/design/proxy:dc/?node-id=25708-142952) |
-| 圆角 | `14` | 1 | `12` | 2 | [营养成分 / 规格1](https://www.figma.com/design/proxy:dc/?node-id=25708-143048) |
-| 圆角 | `22` | 1 | `12` | 10 | [关联一级分类 / 一级分类图](https://www.figma.com/design/proxy:dc/?node-id=25708-143251) |
-| 间距 | `227` | 1 | `18` | 209 | [常见问题 / 标题](https://www.figma.com/design/proxy:dc/?node-id=25708-143134) |
-| 间距 | `30` | 1 | `18` | 12 | [图文详情 / I25708:143257;10788:29970](https://www.figma.com/design/proxy:dc/?node-id=I25708-143257%3B10788-29970) |
-| 间距 | `69` | 1 | `18` | 51 | [商品图-三 / 右标签](https://www.figma.com/design/proxy:dc/?node-id=23635-8960) |
-| 圆角 | `9` | 1 | `6` | 3 | [商品图-三 / 商品图-三](https://www.figma.com/design/proxy:dc/?node-id=23635-8953) |
-| 文字样式 | `Alimama FangYuanTi VF\|700\|13\|18\|0.6` | 1 | — | — | [Vega / 25708:142955](https://www.figma.com/design/proxy:dc/?node-id=25708-142955) |
-| 文字样式 | `DdmcSans\|700\|10\|12\|0` | 1 | — | — | [第一行 / 23635:8630](https://www.figma.com/design/proxy:dc/?node-id=23635-8630) |
-| 文字样式 | `DdmcSans\|700\|13\|17.39\|-0.13` | 1 | — | — | [商品图-三 / I23635:8967;2260:3734](https://www.figma.com/design/proxy:dc/?node-id=I23635-8967%3B2260-3734) |
-| 文字样式 | `DdmcSans\|700\|14\|14\|0` | 1 | — | — | [第一行 / 23635:8631](https://www.figma.com/design/proxy:dc/?node-id=23635-8631) |
-| 文字样式 | `DdmcSans\|700\|9\|8\|0.63` | 1 | — | — | [会员角标 / 18716:9536](https://www.figma.com/design/proxy:dc/?node-id=18716-9536) |
-| 阴影 | `DROP_SHADOW\|0,0,0.5,0\|#275FED@0.5` | 1 | — | — | [商品图-三 / I23635:8961;2142:3451](https://www.figma.com/design/proxy:dc/?node-id=I23635-8961%3B2142-3451) |
-| 阴影 | `DROP_SHADOW\|0,0,4,0\|#000000@0.3` | 1 | — | — | [推荐做法/灵魂菜谱 / 25708:143168](https://www.figma.com/design/proxy:dc/?node-id=25708-143168) |
-| 文字样式 | `FZCuYuan-M03S\|400\|10\|10.5\|0` | 1 | — | — | [商品图-三 / I23635:8961;2142:3451](https://www.figma.com/design/proxy:dc/?node-id=I23635-8961%3B2142-3451) |
-| 渐变 | `GRADIENT_LINEAR\|#000000@0.58:0,#000000@0.05:1@81` | 1 | — | — | [推荐做法/灵魂菜谱 / 灵魂食材](https://www.figma.com/design/proxy:dc/?node-id=25708-143160) |
-| 渐变 | `GRADIENT_LINEAR\|#000000@0.6:0,#000000@0.6:1@90` | 1 | — | — | [Vega / 25708:142955](https://www.figma.com/design/proxy:dc/?node-id=25708-142955) |
-| 渐变 | `GRADIENT_LINEAR\|#007B40:0,#00924C:1@90` | 1 | — | — | [Vega / 25708:142955](https://www.figma.com/design/proxy:dc/?node-id=25708-142955) |
-| 渐变 | `GRADIENT_LINEAR\|#01784C:0.02,#015F42:0.86@105` | 1 | — | — | [商品图-三 / I23635:8969;2260:3653](https://www.figma.com/design/proxy:dc/?node-id=I23635-8969%3B2260-3653) |
-| 渐变 | `GRADIENT_LINEAR\|#3F72F2:0.18,#265BE1:0.96@164` | 1 | — | — | [商品图-三 / 标签/商品缩略图](https://www.figma.com/design/proxy:dc/?node-id=23635-8961) |
-| 渐变 | `GRADIENT_LINEAR\|#9DFF4C:0,#CBF529:1@90` | 1 | — | — | [Content / 标签/标题](https://www.figma.com/design/proxy:dc/?node-id=I23635-8998%3B8852-16778) |
-| 渐变 | `GRADIENT_LINEAR\|#ECFEF3:0.32,#D9F9E5:1.02@271` | 1 | — | — | [Vega / Vega](https://www.figma.com/design/proxy:dc/?node-id=25708-142952) |
 
 ## 候选组件（0 组，列前 40）
 

@@ -6,10 +6,10 @@
       "phase": 2,
       "kind": "scale",
       "title": "候选色板",
-      "summary": "12 个候选色，低频 16 个；候选覆盖率 90.7%",
+      "summary": "13 个候选色，低频 29 个；候选覆盖率 86.1%",
       "ref": "governance/census/2026-09-26-proxy/report.html#color",
-      "digest": "e48bd2e98ced",
-      "detail": "#1A1A1A×44; #FFFFFF×34; #4D4D4D×18; #00B740×17; #FF3133×14; #B3E9C6×8; #F2FBF5×8; #FFC1C2×8; #FFF5F5×8; #808080×7; #E6E6E6×6; #333333×3; #B28E60×2(低频); #E6F8EC×2(低频); #218F47×1(低频); #2EB057×1(低频); #763900×1(低频); #BE7022×1(低频); #F5F5F5×1(低频); #FEF2E5×1(低频); #FF3333@0.3×1(低频); #FF4E15×1(低频); #FFB51C×1(低频); #FFC745@0.1×1(低频); #FFDBB4×1(低频); #FFEAD3×1(低频); #FFF4CB×1(低频); #FFFFFF@0.5×1(低频)"
+      "digest": "baa246027ef1",
+      "detail": "#FFFFFF×52; #1A1A1A×47; #FF3133×23; #00B740×20; #4D4D4D×18; #808080×11; #B3E9C6×8; #F2FBF5×8; #FFC1C2×8; #FFF5F5×8; #E6E6E6×6; #333333×5; #000000×3; #B28E60×2(低频); #FF4D4F×2(低频); #FFC745@0.1×2(低频); #E6F8EC×2(低频); #F3F3F3×2(低频); #FFB51C×2(低频); #000000@0.5×1(低频); #000000@0.8×1(低频); #218F47×1(低频); #2EB057×1(低频); #3F292A×1(低频); #52C41A×1(低频); #763900×1(低频); #8C8C8C×1(低频); #BE7022×1(低频); #C0C0C0×1(低频); #D9D9D9×1(低频); #FEF2E5×1(低频); #FF3333@0.3×1(低频); #FF4D7E×1(低频); #FF4E15×1(低频); #FF6B35×1(低频); #FFDBB4×1(低频); #FFEAD3×1(低频); #FFF0F0×1(低频); #FFF4CB×1(低频); #FFFFFF@0.3×1(低频); #FFFFFF@0.5×1(低频); #FFFFFF@0.97×1(低频)"
     },
     {
       "id": "scale.gradient",
@@ -28,58 +28,58 @@
       "title": "候选图层透明度阶梯",
       "summary": "候选：无；候选覆盖率 0.0%",
       "ref": "governance/census/2026-09-26-proxy/report.html#opacity",
-      "digest": "b3b133130ad1",
-      "detail": "0×1(低频)"
+      "digest": "0096b72f89a2",
+      "detail": "0.3×1(低频); 0.4×1(低频); 0×2(低频)"
     },
     {
       "id": "scale.radius",
       "phase": 2,
       "kind": "scale",
       "title": "候选圆角阶梯",
-      "summary": "候选：3 / 4 / 6 / 12 / 100；以 3 为基数覆盖 77.0%；候选覆盖率 90.5%",
+      "summary": "候选：1.69 / 2 / 3 / 4 / 6 / 8 / 9 / 12 / 14 / 100；以 2 为基数覆盖 65.0%；候选覆盖率 95.1%",
       "ref": "governance/census/2026-09-26-proxy/report.html#radius",
-      "digest": "99b25012d6a6",
-      "detail": "3×26; 4×4; 6×11; 12×19; 100×5; 1.69×2(低频); 8×2(低频); 3.33×1(低频); 9×1(低频); 13×1(低频); 14×1(低频); 22×1(低频)"
+      "digest": "eebc49cc33b2",
+      "detail": "1.69×3; 2×6; 3×44; 4×9; 6×17; 8×15; 9×4; 12×48; 14×7; 100×11; 2.5×2(低频); 7×2(低频); 13×2(低频); 0.5×1(低频); 3.33×1(低频); 3.43×1(低频); 7.5×1(低频); 10×1(低频); 10.22×1(低频); 16×1(低频); 20×1(低频); 22×1(低频); 30×1(低频); 31.2×1(低频); 40×1(低频); 45×1(低频)"
     },
     {
       "id": "scale.shadow",
       "phase": 2,
       "kind": "scale",
       "title": "候选阴影",
-      "summary": "0 个候选，低频 3 个；候选覆盖率 0.0%",
+      "summary": "0 个候选，低频 4 个；候选覆盖率 0.0%",
       "ref": "governance/census/2026-09-26-proxy/report.html#shadow",
-      "digest": "e02592f21f95",
-      "detail": "DROP_SHADOW|0,2,0,0|#C14500×2(低频); DROP_SHADOW|0,0,0.5,0|#275FED@0.5×1(低频); DROP_SHADOW|0,0,4,0|#000000@0.3×1(低频)"
+      "digest": "2170b2b34ac4",
+      "detail": "DROP_SHADOW|0,2,0,0|#C14500×2(低频); DROP_SHADOW|0,0,0.5,0|#275FED@0.5×1(低频); DROP_SHADOW|0,0,4,0|#000000@0.3×1(低频); DROP_SHADOW|0,1,4,0|#000000@0.3×1(低频)"
     },
     {
       "id": "scale.size.strokeWeight",
       "phase": 2,
       "kind": "scale",
       "title": "候选描边宽度阶梯",
-      "summary": "候选：0.5；候选覆盖率 90.0%",
+      "summary": "候选：0.5 / 1；候选覆盖率 95.7%",
       "ref": "governance/census/2026-09-26-proxy/report.html#size-strokeWeight",
-      "digest": "b7ad03edce99",
-      "detail": "0.5×18; 0.6×1(低频); 1×1(低频)"
+      "digest": "1ff9e3adb5f8",
+      "detail": "0.5×19; 1×3; 0.6×1(低频)"
     },
     {
       "id": "scale.spacing",
       "phase": 2,
       "kind": "scale",
       "title": "候选间距阶梯",
-      "summary": "候选：1 / 1.5 / 2 / 2.5 / 3 / 4 / 5 / 6 / 9 / 10 / 12 / 18；以 3 为基数覆盖 75.0%；候选覆盖率 97.8%",
+      "summary": "候选：1 / 1.5 / 2 / 2.5 / 3 / 3.5 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 14 / 15 / 16 / 18 / 24；以 3 为基数覆盖 74.0%；候选覆盖率 98.2%",
       "ref": "governance/census/2026-09-26-proxy/report.html#spacing",
-      "digest": "78fd5affced8",
-      "detail": "1×49; 1.5×3; 2×13; 2.5×3; 3×91; 4×5; 5×3; 6×73; 9×69; 10×8; 12×25; 18×14; 3.5×2(低频); 15×2(低频); 24×2(低频); 0.89×1(低频); 8×1(低频); 11×1(低频); 14×1(低频); 30×1(低频); 69×1(低频); 227×1(低频)"
+      "digest": "72af4ab0f948",
+      "detail": "1×91; 1.5×3; 2×35; 2.5×7; 3×167; 3.5×6; 4×30; 5×17; 6×161; 7×3; 8×18; 9×251; 10×16; 11×3; 12×86; 14×7; 15×5; 16×4; 18×30; 24×17; 3.43×2(低频); 32×2(低频); 60×2(低频); 0.89×1(低频); 0.9×1(低频); 4.5×1(低频); 17×1(低频); 19×1(低频); 30×1(低频); 34×1(低频); 69×1(低频); 78×1(低频); 227×1(低频); -1×5(低频); -9×2(低频); -0.5×1(低频); -12×1(低频)"
     },
     {
       "id": "scale.textStyles",
       "phase": 2,
       "kind": "scale",
       "title": "候选文字样式",
-      "summary": "10 个组合；字号 0 / 10 / 11 / 12 / 14 / 16；字重 400 / 500 / 600 / 700；行高 11 / 12 / 14 / 16 / 18 / 22；候选覆盖率 72.1%",
+      "summary": "25 个组合；字号 0 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 20 / 24；字重 400 / 500 / 600 / 700；行高 auto / 1 / 8 / 10 / 11 / 12 / 13 / 14 / 16 / 18 / 22；候选覆盖率 73.8%",
       "ref": "governance/census/2026-09-26-proxy/report.html#typography",
-      "digest": "54c1f4e1fd26",
-      "detail": "PingFang SC 500 16/18×8; unknown 400 16/18×3; PingFang SC 500 14/16×4; PingFang SC 400 14/16×16; PingFang SC 400 14/18×5; PingFang SC 400 14/22×3; PingFang SC 400 12/14×7; PingFang SC 400 11/14×21; PingFang SC 500 10/12×3; PingFang SC 400 10/12×3; PingFang SC 500 10/11×2(低频); unknown 400 0/16×2(低频); unknown 400 12/14×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 700 10/12×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 14/14×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 0/16×1(低频); PingFang SC 400 10/10×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/11×1(低频); PingFang SC 500 12/14×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); unknown 400 14/16×1(低频); unknown 400 14/18×1(低频); unknown 400 20/20×1(低频); unknown 400 28/36×1(低频)"
+      "digest": "0c047aefeaee",
+      "detail": "PingFang SC 500 16/18×8; unknown 500 16/18×6; unknown 400 16/18×10; unknown 400 16/22×3; DdmcSans 700 14/14×3; PingFang SC 500 14/16×7; unknown 500 14/16×5; PingFang SC 400 14/16×17; unknown 400 14/16×17; PingFang SC 400 14/18×7; unknown 400 14/18×6; unknown 400 14/22×4; PingFang SC 400 14/22×3; unknown 400 13/auto×3; unknown 400 12/auto×5; unknown 400 12/14×17; PingFang SC 400 12/14×12; unknown 400 12/16×3; PingFang SC 400 11/14×34; unknown 400 11/14×10; DdmcSans 700 10/12×4; PingFang SC 500 10/11×3; PingFang SC 500 10/12×6; PingFang SC 400 10/12×5; unknown 400 10/12×3; PingFang SC 400 10/10×2(低频); PingFang SC 500 11/11×2(低频); PingFang SC 500 12/14×2(低频); unknown 400 0/16×2(低频); unknown 400 20/20×2(低频); unknown 400 28/36×2(低频); unknown 500 14/auto×2(低频); unknown 700 11/1×2(低频); zihunbudingti 400 24/auto×2(低频); \"Source Han Serif CN\" 700 12/14×1(低频); \"Source Han Serif CN\" 700 6.5/auto 字距 -0.5×1(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 500 11/12×1(低频); DdmcSans 700 12/14×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 14/16×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 0/16×1(低频); PingFang SC 400 11/1×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 13/14×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/14×1(低频); PingFang SC 500 15/16×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); unknown 400 10/1×1(低频); unknown 400 10/auto×1(低频); unknown 400 11/13×1(低频); unknown 400 11/16×1(低频); unknown 400 11/auto×1(低频); unknown 400 12/1×1(低频); unknown 400 12/12×1(低频); unknown 400 12/13×1(低频); unknown 400 12/18×1(低频); unknown 400 13/16×1(低频); unknown 400 13/18×1(低频); unknown 400 14/auto×1(低频); unknown 400 16/24×1(低频); unknown 400 20/auto×1(低频); unknown 400 36/44×1(低频); unknown 400 9/10×1(低频); unknown 400 9/auto×1(低频); unknown 500 10/12×1(低频); unknown 500 11/14×1(低频); unknown 500 12/1×1(低频); unknown 500 13/18×1(低频); unknown 500 13/auto×1(低频); unknown 500 18/22×1(低频); unknown 500 9/10×1(低频); unknown 600 12/18×1(低频); unknown 600 17/22 字距 -0.41×1(低频); unknown 600 8/8 字距 0.56×1(低频); unknown 600 9/10×1(低频); unknown 700 13/18 字距 0.6×1(低频); unknown 700 9/8 字距 0.63×1(低频); unknown 900 11/11 字距 -0.5×1(低频); unknown 900 12/12 字距 0.3×1(低频); zihunbudingti 600 24/auto×1(低频)"
     }
   ]
 }

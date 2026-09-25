@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-25T21:11:17.636Z",
+  "generatedAt": "2026-09-25T21:54:55.910Z",
   "sources": [
     {
       "label": "设计上下文",
@@ -12,6 +12,20 @@
       ],
       "versions": [
         "2026-09-23"
+      ]
+    },
+    {
+      "label": "旧仓库源码",
+      "fileKey": "proxy:ddds",
+      "fileName": "旧仓库源码",
+      "role": "proxy",
+      "version": "bc5471a",
+      "pages": [
+        "src/components",
+        "src/blocks"
+      ],
+      "versions": [
+        "bc5471a"
       ]
     }
   ],
@@ -30,7 +44,7 @@
     "containers": 145,
     "autoLayoutContainers": 124
   },
-  "occurrenceCount": 775,
+  "occurrenceCount": 1734,
   "boundCount": 0,
   "unboundFrames": [
     {

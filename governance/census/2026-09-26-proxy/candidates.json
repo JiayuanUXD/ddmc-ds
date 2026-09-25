@@ -4,29 +4,13 @@
       {
         "id": "color-01",
         "representative": {
-          "hex": "#1A1A1A",
-          "alpha": 1
-        },
-        "members": [
-          {
-            "key": "#1A1A1A",
-            "count": 44,
-            "deltaE": 0
-          }
-        ],
-        "count": 44,
-        "boundRatio": 0
-      },
-      {
-        "id": "color-02",
-        "representative": {
           "hex": "#FFFFFF",
           "alpha": 1
         },
         "members": [
           {
             "key": "#FFFFFF",
-            "count": 27,
+            "count": 45,
             "deltaE": 0
           },
           {
@@ -40,11 +24,64 @@
             "deltaE": 1.49
           }
         ],
-        "count": 34,
+        "count": 52,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-02",
+        "representative": {
+          "hex": "#1A1A1A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#1A1A1A",
+            "count": 47,
+            "deltaE": 0
+          }
+        ],
+        "count": 47,
         "boundRatio": 0
       },
       {
         "id": "color-03",
+        "representative": {
+          "hex": "#FF3133",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF3133",
+            "count": 22,
+            "deltaE": 0
+          },
+          {
+            "key": "#FF3333",
+            "count": 1,
+            "deltaE": 0.27
+          }
+        ],
+        "count": 23,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-04",
+        "representative": {
+          "hex": "#00B740",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#00B740",
+            "count": 20,
+            "deltaE": 0
+          }
+        ],
+        "count": 20,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-05",
         "representative": {
           "hex": "#4D4D4D",
           "alpha": 1
@@ -60,44 +97,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-04",
-        "representative": {
-          "hex": "#00B740",
-          "alpha": 1
-        },
-        "members": [
-          {
-            "key": "#00B740",
-            "count": 17,
-            "deltaE": 0
-          }
-        ],
-        "count": 17,
-        "boundRatio": 0
-      },
-      {
-        "id": "color-05",
-        "representative": {
-          "hex": "#FF3133",
-          "alpha": 1
-        },
-        "members": [
-          {
-            "key": "#FF3133",
-            "count": 13,
-            "deltaE": 0
-          },
-          {
-            "key": "#FF3333",
-            "count": 1,
-            "deltaE": 0.27
-          }
-        ],
-        "count": 14,
-        "boundRatio": 0
-      },
-      {
         "id": "color-06",
+        "representative": {
+          "hex": "#808080",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#808080",
+            "count": 11,
+            "deltaE": 0
+          }
+        ],
+        "count": 11,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-07",
         "representative": {
           "hex": "#B3E9C6",
           "alpha": 1
@@ -113,7 +129,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-07",
+        "id": "color-08",
         "representative": {
           "hex": "#F2FBF5",
           "alpha": 1
@@ -129,7 +145,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-08",
+        "id": "color-09",
         "representative": {
           "hex": "#FFC1C2",
           "alpha": 1
@@ -145,7 +161,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-09",
+        "id": "color-10",
         "representative": {
           "hex": "#FFF5F5",
           "alpha": 1
@@ -158,22 +174,6 @@
           }
         ],
         "count": 8,
-        "boundRatio": 0
-      },
-      {
-        "id": "color-10",
-        "representative": {
-          "hex": "#808080",
-          "alpha": 1
-        },
-        "members": [
-          {
-            "key": "#808080",
-            "count": 7,
-            "deltaE": 0
-          }
-        ],
-        "count": 7,
         "boundRatio": 0
       },
       {
@@ -203,6 +203,27 @@
             "key": "#333333",
             "count": 3,
             "deltaE": 0
+          },
+          {
+            "key": "#353535",
+            "count": 2,
+            "deltaE": 0.64
+          }
+        ],
+        "count": 5,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-13",
+        "representative": {
+          "hex": "#000000",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#000000",
+            "count": 3,
+            "deltaE": 0
           }
         ],
         "count": 3,
@@ -229,6 +250,38 @@
       {
         "id": "color-lf-02",
         "representative": {
+          "hex": "#FF4D4F",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF4D4F",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-03",
+        "representative": {
+          "hex": "#FFC745",
+          "alpha": 0.1
+        },
+        "members": [
+          {
+            "key": "#FFC745@0.1",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-04",
+        "representative": {
           "hex": "#E6F8EC",
           "alpha": 1
         },
@@ -248,7 +301,81 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-03",
+        "id": "color-lf-05",
+        "representative": {
+          "hex": "#F3F3F3",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#F3F3F3",
+            "count": 1,
+            "deltaE": 0
+          },
+          {
+            "key": "#F5F5F5",
+            "count": 1,
+            "deltaE": 0.41
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-06",
+        "representative": {
+          "hex": "#FFB51C",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFB51C",
+            "count": 1,
+            "deltaE": 0
+          },
+          {
+            "key": "#FFBB33",
+            "count": 1,
+            "deltaE": 1.86
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-07",
+        "representative": {
+          "hex": "#000000",
+          "alpha": 0.5
+        },
+        "members": [
+          {
+            "key": "#000000@0.5",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-08",
+        "representative": {
+          "hex": "#000000",
+          "alpha": 0.8
+        },
+        "members": [
+          {
+            "key": "#000000@0.8",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-09",
         "representative": {
           "hex": "#218F47",
           "alpha": 1
@@ -264,7 +391,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-04",
+        "id": "color-lf-10",
         "representative": {
           "hex": "#2EB057",
           "alpha": 1
@@ -280,7 +407,39 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-05",
+        "id": "color-lf-11",
+        "representative": {
+          "hex": "#3F292A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#3F292A",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-12",
+        "representative": {
+          "hex": "#52C41A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#52C41A",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-13",
         "representative": {
           "hex": "#763900",
           "alpha": 1
@@ -296,7 +455,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-06",
+        "id": "color-lf-14",
+        "representative": {
+          "hex": "#8C8C8C",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#8C8C8C",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-15",
         "representative": {
           "hex": "#BE7022",
           "alpha": 1
@@ -312,14 +487,14 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-07",
+        "id": "color-lf-16",
         "representative": {
-          "hex": "#F5F5F5",
+          "hex": "#C0C0C0",
           "alpha": 1
         },
         "members": [
           {
-            "key": "#F5F5F5",
+            "key": "#C0C0C0",
             "count": 1,
             "deltaE": 0
           }
@@ -328,7 +503,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-08",
+        "id": "color-lf-17",
+        "representative": {
+          "hex": "#D9D9D9",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#D9D9D9",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-18",
         "representative": {
           "hex": "#FEF2E5",
           "alpha": 1
@@ -344,7 +535,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-09",
+        "id": "color-lf-19",
         "representative": {
           "hex": "#FF3333",
           "alpha": 0.3
@@ -360,7 +551,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-10",
+        "id": "color-lf-20",
+        "representative": {
+          "hex": "#FF4D7E",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF4D7E",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-21",
         "representative": {
           "hex": "#FF4E15",
           "alpha": 1
@@ -376,14 +583,14 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-11",
+        "id": "color-lf-22",
         "representative": {
-          "hex": "#FFB51C",
+          "hex": "#FF6B35",
           "alpha": 1
         },
         "members": [
           {
-            "key": "#FFB51C",
+            "key": "#FF6B35",
             "count": 1,
             "deltaE": 0
           }
@@ -392,23 +599,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-12",
-        "representative": {
-          "hex": "#FFC745",
-          "alpha": 0.1
-        },
-        "members": [
-          {
-            "key": "#FFC745@0.1",
-            "count": 1,
-            "deltaE": 0
-          }
-        ],
-        "count": 1,
-        "boundRatio": 0
-      },
-      {
-        "id": "color-lf-13",
+        "id": "color-lf-23",
         "representative": {
           "hex": "#FFDBB4",
           "alpha": 1
@@ -424,7 +615,7 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-14",
+        "id": "color-lf-24",
         "representative": {
           "hex": "#FFEAD3",
           "alpha": 1
@@ -440,7 +631,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-15",
+        "id": "color-lf-25",
+        "representative": {
+          "hex": "#FFF0F0",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFF0F0",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-26",
         "representative": {
           "hex": "#FFF4CB",
           "alpha": 1
@@ -456,7 +663,23 @@
         "boundRatio": 0
       },
       {
-        "id": "color-lf-16",
+        "id": "color-lf-27",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 0.3
+        },
+        "members": [
+          {
+            "key": "#FFFFFF@0.3",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-28",
         "representative": {
           "hex": "#FFFFFF",
           "alpha": 0.5
@@ -464,6 +687,22 @@
         "members": [
           {
             "key": "#FFFFFF@0.5",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-29",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 0.97
+        },
+        "members": [
+          {
+            "key": "#FFFFFF@0.97",
             "count": 1,
             "deltaE": 0
           }
@@ -490,15 +729,48 @@
         "id": "text-02",
         "value": {
           "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 6
+      },
+      {
+        "id": "text-03",
+        "value": {
+          "fontFamily": "unknown",
           "fontWeight": 400,
           "fontSize": 16,
           "lineHeight": 18,
           "letterSpacing": 0
         },
+        "count": 10
+      },
+      {
+        "id": "text-04",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
         "count": 3
       },
       {
-        "id": "text-03",
+        "id": "text-05",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 14,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-06",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
@@ -506,10 +778,21 @@
           "lineHeight": 16,
           "letterSpacing": 0
         },
-        "count": 4
+        "count": 7
       },
       {
-        "id": "text-04",
+        "id": "text-07",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 5
+      },
+      {
+        "id": "text-08",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -517,10 +800,21 @@
           "lineHeight": 16,
           "letterSpacing": 0
         },
-        "count": 16
+        "count": 17
       },
       {
-        "id": "text-05",
+        "id": "text-09",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 17
+      },
+      {
+        "id": "text-10",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -528,10 +822,32 @@
           "lineHeight": 18,
           "letterSpacing": 0
         },
-        "count": 5
+        "count": 7
       },
       {
-        "id": "text-06",
+        "id": "text-11",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 6
+      },
+      {
+        "id": "text-12",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-13",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -542,7 +858,40 @@
         "count": 3
       },
       {
-        "id": "text-07",
+        "id": "text-14",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-15",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 5
+      },
+      {
+        "id": "text-16",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 17
+      },
+      {
+        "id": "text-17",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -550,10 +899,21 @@
           "lineHeight": 14,
           "letterSpacing": 0
         },
-        "count": 7
+        "count": 12
       },
       {
-        "id": "text-08",
+        "id": "text-18",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-19",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -561,10 +921,43 @@
           "lineHeight": 14,
           "letterSpacing": 0
         },
-        "count": 21
+        "count": 34
       },
       {
-        "id": "text-09",
+        "id": "text-20",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 10
+      },
+      {
+        "id": "text-21",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-22",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-23",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
@@ -572,12 +965,23 @@
           "lineHeight": 12,
           "letterSpacing": 0
         },
-        "count": 3
+        "count": 6
       },
       {
-        "id": "text-10",
+        "id": "text-24",
         "value": {
           "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 5
+      },
+      {
+        "id": "text-25",
+        "value": {
+          "fontFamily": "unknown",
           "fontWeight": 400,
           "fontSize": 10,
           "lineHeight": 12,
@@ -590,9 +994,29 @@
       {
         "value": {
           "fontFamily": "PingFang SC",
-          "fontWeight": 500,
+          "fontWeight": 400,
           "fontSize": 10,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 11,
           "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": 14,
           "letterSpacing": 0
         },
         "count": 2
@@ -611,8 +1035,38 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 12,
-          "lineHeight": 14,
+          "fontSize": 20,
+          "lineHeight": 20,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 28,
+          "lineHeight": 36,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 11,
+          "lineHeight": 1,
           "letterSpacing": 0
         },
         "count": 2
@@ -629,6 +1083,26 @@
       },
       {
         "value": {
+          "fontFamily": "\"Source Han Serif CN\"",
+          "fontWeight": 700,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "\"Source Han Serif CN\"",
+          "fontWeight": 700,
+          "fontSize": 6.5,
+          "lineHeight": "auto",
+          "letterSpacing": -0.5
+        },
+        "count": 1
+      },
+      {
+        "value": {
           "fontFamily": "Alimama FangYuanTi VF",
           "fontWeight": 700,
           "fontSize": 13,
@@ -640,9 +1114,19 @@
       {
         "value": {
           "fontFamily": "DdmcSans",
-          "fontWeight": 700,
-          "fontSize": 10,
+          "fontWeight": 500,
+          "fontSize": 11,
           "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 12,
+          "lineHeight": 14,
           "letterSpacing": 0
         },
         "count": 1
@@ -662,7 +1146,7 @@
           "fontFamily": "DdmcSans",
           "fontWeight": 700,
           "fontSize": 14,
-          "lineHeight": 14,
+          "lineHeight": 16,
           "letterSpacing": 0
         },
         "count": 1
@@ -711,8 +1195,8 @@
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
-          "fontSize": 10,
-          "lineHeight": 10,
+          "fontSize": 11,
+          "lineHeight": 1,
           "letterSpacing": 0
         },
         "count": 1
@@ -723,6 +1207,16 @@
           "fontWeight": 400,
           "fontSize": 12,
           "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 14,
           "letterSpacing": 0
         },
         "count": 1
@@ -752,7 +1246,7 @@
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
           "fontSize": 11,
-          "lineHeight": 11,
+          "lineHeight": 14,
           "letterSpacing": 0
         },
         "count": 1
@@ -761,8 +1255,8 @@
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
-          "fontSize": 12,
-          "lineHeight": 14,
+          "fontSize": 15,
+          "lineHeight": 16,
           "letterSpacing": 0
         },
         "count": 1
@@ -821,7 +1315,37 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 14,
+          "fontSize": 10,
+          "lineHeight": 1,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": 13,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 11,
           "lineHeight": 16,
           "letterSpacing": 0
         },
@@ -831,7 +1355,47 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 14,
+          "fontSize": 11,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 1,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 13,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
           "lineHeight": 18,
           "letterSpacing": 0
         },
@@ -841,8 +1405,8 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 20,
-          "lineHeight": 20,
+          "fontSize": 13,
+          "lineHeight": 16,
           "letterSpacing": 0
         },
         "count": 1
@@ -851,8 +1415,228 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 28,
-          "lineHeight": 36,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 20,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 36,
+          "lineHeight": 44,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 9,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": 1,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 13,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 18,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 600,
+          "fontSize": 17,
+          "lineHeight": 22,
+          "letterSpacing": -0.41
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 600,
+          "fontSize": 8,
+          "lineHeight": 8,
+          "letterSpacing": 0.56
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 600,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0.6
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 9,
+          "lineHeight": 8,
+          "letterSpacing": 0.63
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 900,
+          "fontSize": 11,
+          "lineHeight": 11,
+          "letterSpacing": -0.5
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 900,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0.3
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "zihunbudingti",
+          "fontWeight": 600,
+          "fontSize": 24,
+          "lineHeight": "auto",
           "letterSpacing": 0
         },
         "count": 1
@@ -865,53 +1649,69 @@
           "count": 5
         },
         {
+          "value": 9,
+          "count": 6
+        },
+        {
           "value": 10,
-          "count": 11
+          "count": 27
         },
         {
           "value": 11,
-          "count": 22
+          "count": 56
         },
         {
           "value": 12,
-          "count": 12
+          "count": 50
+        },
+        {
+          "value": 13,
+          "count": 11
         },
         {
           "value": 14,
-          "count": 31
+          "count": 73
         },
         {
           "value": 16,
-          "count": 14
+          "count": 31
+        },
+        {
+          "value": 20,
+          "count": 3
+        },
+        {
+          "value": 24,
+          "count": 3
         }
       ],
       "lowFrequency": [
         {
-          "value": 13,
-          "count": 2
-        },
-        {
-          "value": 24,
-          "count": 2
-        },
-        {
           "value": 6.5,
-          "count": 1
+          "count": 2
         },
         {
           "value": 8,
-          "count": 1
-        },
-        {
-          "value": 9,
-          "count": 1
-        },
-        {
-          "value": 20,
-          "count": 1
+          "count": 2
         },
         {
           "value": 28,
+          "count": 2
+        },
+        {
+          "value": 15,
+          "count": 1
+        },
+        {
+          "value": 17,
+          "count": 1
+        },
+        {
+          "value": 18,
+          "count": 1
+        },
+        {
+          "value": 36,
           "count": 1
         }
       ]
@@ -920,53 +1720,82 @@
       "steps": [
         {
           "value": 400,
-          "count": 75
+          "count": 194
         },
         {
           "value": 500,
-          "count": 19
+          "count": 51
         },
         {
           "value": 600,
-          "count": 5
+          "count": 10
         },
         {
           "value": 700,
-          "count": 5
-        }
-      ],
-      "lowFrequency": []
-    },
-    "lineHeights": {
-      "steps": [
-        {
-          "value": 11,
-          "count": 3
-        },
-        {
-          "value": 12,
-          "count": 7
-        },
-        {
-          "value": 14,
-          "count": 33
-        },
-        {
-          "value": 16,
-          "count": 25
-        },
-        {
-          "value": 18,
-          "count": 21
-        },
-        {
-          "value": 22,
-          "count": 4
+          "count": 18
         }
       ],
       "lowFrequency": [
         {
+          "value": 900,
+          "count": 2
+        }
+      ]
+    },
+    "lineHeights": {
+      "steps": [
+        {
           "value": "auto",
+          "count": 20
+        },
+        {
+          "value": 1,
+          "count": 6
+        },
+        {
+          "value": 8,
+          "count": 3
+        },
+        {
+          "value": 10,
+          "count": 5
+        },
+        {
+          "value": 11,
+          "count": 6
+        },
+        {
+          "value": 12,
+          "count": 22
+        },
+        {
+          "value": 13,
+          "count": 3
+        },
+        {
+          "value": 14,
+          "count": 84
+        },
+        {
+          "value": 16,
+          "count": 57
+        },
+        {
+          "value": 18,
+          "count": 46
+        },
+        {
+          "value": 22,
+          "count": 13
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 20,
+          "count": 2
+        },
+        {
+          "value": 36,
           "count": 2
         },
         {
@@ -978,19 +1807,7 @@
           "count": 1
         },
         {
-          "value": 8,
-          "count": 1
-        },
-        {
-          "value": 10,
-          "count": 1
-        },
-        {
           "value": 10.5,
-          "count": 1
-        },
-        {
-          "value": 13,
           "count": 1
         },
         {
@@ -998,11 +1815,11 @@
           "count": 1
         },
         {
-          "value": 20,
+          "value": 24,
           "count": 1
         },
         {
-          "value": 36,
+          "value": 44,
           "count": 1
         }
       ]
@@ -1011,20 +1828,24 @@
       "steps": [
         {
           "value": "DdmcSans",
-          "count": 4
+          "count": 12
         },
         {
           "value": "PingFang SC",
-          "count": 84
+          "count": 121
         },
         {
           "value": "unknown",
-          "count": 11
+          "count": 134
+        },
+        {
+          "value": "zihunbudingti",
+          "count": 3
         }
       ],
       "lowFrequency": [
         {
-          "value": "zihunbudingti",
+          "value": "\"Source Han Serif CN\"",
           "count": 2
         },
         {
@@ -1048,7 +1869,7 @@
       "steps": [
         {
           "value": 1,
-          "count": 49
+          "count": 91
         },
         {
           "value": 1.5,
@@ -1056,56 +1877,88 @@
         },
         {
           "value": 2,
-          "count": 13
+          "count": 35
         },
         {
           "value": 2.5,
-          "count": 3
+          "count": 7
         },
         {
           "value": 3,
-          "count": 91
+          "count": 167
+        },
+        {
+          "value": 3.5,
+          "count": 6
         },
         {
           "value": 4,
-          "count": 5
+          "count": 30
         },
         {
           "value": 5,
-          "count": 3
+          "count": 17
         },
         {
           "value": 6,
-          "count": 73
+          "count": 161
+        },
+        {
+          "value": 7,
+          "count": 3
+        },
+        {
+          "value": 8,
+          "count": 18
         },
         {
           "value": 9,
-          "count": 69
+          "count": 251
         },
         {
           "value": 10,
-          "count": 8
+          "count": 16
+        },
+        {
+          "value": 11,
+          "count": 3
         },
         {
           "value": 12,
-          "count": 25
+          "count": 86
+        },
+        {
+          "value": 14,
+          "count": 7
+        },
+        {
+          "value": 15,
+          "count": 5
+        },
+        {
+          "value": 16,
+          "count": 4
         },
         {
           "value": 18,
-          "count": 14
+          "count": 30
+        },
+        {
+          "value": 24,
+          "count": 17
         }
       ],
       "lowFrequency": [
         {
-          "value": 3.5,
+          "value": 3.43,
           "count": 2
         },
         {
-          "value": 15,
+          "value": 32,
           "count": 2
         },
         {
-          "value": 24,
+          "value": 60,
           "count": 2
         },
         {
@@ -1113,15 +1966,19 @@
           "count": 1
         },
         {
-          "value": 8,
+          "value": 0.9,
           "count": 1
         },
         {
-          "value": 11,
+          "value": 4.5,
           "count": 1
         },
         {
-          "value": 14,
+          "value": 17,
+          "count": 1
+        },
+        {
+          "value": 19,
           "count": 1
         },
         {
@@ -1129,99 +1986,179 @@
           "count": 1
         },
         {
+          "value": 34,
+          "count": 1
+        },
+        {
           "value": 69,
           "count": 1
         },
         {
+          "value": 78,
+          "count": 1
+        },
+        {
           "value": 227,
+          "count": 1
+        },
+        {
+          "value": -1,
+          "count": 5
+        },
+        {
+          "value": -9,
+          "count": 2
+        },
+        {
+          "value": -0.5,
+          "count": 1
+        },
+        {
+          "value": -12,
           "count": 1
         }
       ],
       "baseUnits": [
         {
           "base": 2,
-          "share": 0.39
+          "share": 0.42
         },
         {
           "base": 3,
-          "share": 0.75
+          "share": 0.74
         },
         {
           "base": 4,
-          "share": 0.09
+          "share": 0.16
         }
       ],
-      "total": 369
+      "total": 982
     },
     {
       "group": "radius",
       "steps": [
         {
+          "value": 1.69,
+          "count": 3
+        },
+        {
+          "value": 2,
+          "count": 6
+        },
+        {
           "value": 3,
-          "count": 26
+          "count": 44
         },
         {
           "value": 4,
-          "count": 4
+          "count": 9
         },
         {
           "value": 6,
-          "count": 11
+          "count": 17
+        },
+        {
+          "value": 8,
+          "count": 15
+        },
+        {
+          "value": 9,
+          "count": 4
         },
         {
           "value": 12,
-          "count": 19
+          "count": 48
+        },
+        {
+          "value": 14,
+          "count": 7
         },
         {
           "value": 100,
-          "count": 5
+          "count": 11
         }
       ],
       "lowFrequency": [
         {
-          "value": 1.69,
+          "value": 2.5,
           "count": 2
         },
         {
-          "value": 8,
+          "value": 7,
           "count": 2
+        },
+        {
+          "value": 13,
+          "count": 2
+        },
+        {
+          "value": 0.5,
+          "count": 1
         },
         {
           "value": 3.33,
           "count": 1
         },
         {
-          "value": 9,
+          "value": 3.43,
           "count": 1
         },
         {
-          "value": 13,
+          "value": 7.5,
           "count": 1
         },
         {
-          "value": 14,
+          "value": 10,
+          "count": 1
+        },
+        {
+          "value": 10.22,
+          "count": 1
+        },
+        {
+          "value": 16,
+          "count": 1
+        },
+        {
+          "value": 20,
           "count": 1
         },
         {
           "value": 22,
+          "count": 1
+        },
+        {
+          "value": 30,
+          "count": 1
+        },
+        {
+          "value": 31.2,
+          "count": 1
+        },
+        {
+          "value": 40,
+          "count": 1
+        },
+        {
+          "value": 45,
           "count": 1
         }
       ],
       "baseUnits": [
         {
           "base": 2,
-          "share": 0.58
+          "share": 0.65
         },
         {
           "base": 3,
-          "share": 0.77
+          "share": 0.63
         },
         {
           "base": 4,
-          "share": 0.41
+          "share": 0.47
         }
       ],
-      "total": 74
+      "total": 183
     },
     {
       "group": "smoothing",
@@ -1249,21 +2186,21 @@
       "steps": [
         {
           "value": 0.5,
-          "count": 18
+          "count": 19
+        },
+        {
+          "value": 1,
+          "count": 3
         }
       ],
       "lowFrequency": [
         {
           "value": 0.6,
           "count": 1
-        },
-        {
-          "value": 1,
-          "count": 1
         }
       ],
       "baseUnits": [],
-      "total": 20
+      "total": 23
     },
     {
       "group": "blur",
@@ -1277,12 +2214,20 @@
       "steps": [],
       "lowFrequency": [
         {
-          "value": 0,
+          "value": 0.3,
           "count": 1
+        },
+        {
+          "value": 0.4,
+          "count": 1
+        },
+        {
+          "value": 0,
+          "count": 2
         }
       ],
       "baseUnits": [],
-      "total": 1
+      "total": 4
     }
   ],
   "gradients": {
@@ -1569,6 +2514,21 @@
           "type": "DROP_SHADOW",
           "x": 0,
           "y": 0,
+          "blur": 4,
+          "spread": 0,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.3
+          }
+        },
+        "count": 1
+      },
+      {
+        "key": "DROP_SHADOW|0,1,4,0|#000000@0.3",
+        "value": {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 1,
           "blur": 4,
           "spread": 0,
           "color": {

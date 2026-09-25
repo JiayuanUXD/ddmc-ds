@@ -2,8 +2,16 @@
   "decisions": [
     {
       "group": "spacing",
+      "key": "9",
+      "count": 251,
+      "outcome": "exact",
+      "target": "9",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
       "key": "3",
-      "count": 91,
+      "count": 167,
       "outcome": "exact",
       "target": "3",
       "distance": 0
@@ -11,31 +19,39 @@
     {
       "group": "spacing",
       "key": "6",
-      "count": 73,
+      "count": 161,
       "outcome": "exact",
       "target": "6",
       "distance": 0
     },
     {
       "group": "spacing",
-      "key": "9",
-      "count": 69,
-      "outcome": "exact",
-      "target": "9",
-      "distance": 0
-    },
-    {
-      "group": "spacing",
       "key": "1",
-      "count": 49,
+      "count": 91,
       "outcome": "exact",
       "target": "1",
       "distance": 0
     },
     {
+      "group": "spacing",
+      "key": "12",
+      "count": 86,
+      "outcome": "exact",
+      "target": "12",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "12",
+      "count": 48,
+      "outcome": "exact",
+      "target": "12",
+      "distance": 0
+    },
+    {
       "group": "color",
       "key": "#1A1A1A",
-      "count": 44,
+      "count": 47,
       "outcome": "exact",
       "target": "#1A1A1A",
       "distance": 0
@@ -43,7 +59,7 @@
     {
       "group": "color",
       "key": "#FFFFFF",
-      "count": 27,
+      "count": 45,
       "outcome": "exact",
       "target": "#FFFFFF",
       "distance": 0
@@ -51,33 +67,65 @@
     {
       "group": "radius",
       "key": "3",
-      "count": 26,
+      "count": 44,
       "outcome": "exact",
       "target": "3",
       "distance": 0
     },
     {
       "group": "spacing",
-      "key": "12",
-      "count": 25,
+      "key": "2",
+      "count": 35,
       "outcome": "exact",
-      "target": "12",
+      "target": "2",
       "distance": 0
     },
     {
       "group": "typography",
       "key": "PingFang SC|400|11|14|0",
-      "count": 21,
+      "count": 34,
       "outcome": "exact",
       "target": "PingFang SC|400|11|14|0",
       "distance": 0
     },
     {
-      "group": "radius",
-      "key": "12",
+      "group": "spacing",
+      "key": "18",
+      "count": 30,
+      "outcome": "exact",
+      "target": "18",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "4",
+      "count": 30,
+      "outcome": "exact",
+      "target": "4",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FF3133",
+      "count": 22,
+      "outcome": "exact",
+      "target": "#FF3133",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#00B740",
+      "count": 20,
+      "outcome": "exact",
+      "target": "#00B740",
+      "distance": 0
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "0.5",
       "count": 19,
       "outcome": "exact",
-      "target": "12",
+      "target": "0.5",
       "distance": 0
     },
     {
@@ -89,59 +137,123 @@
       "distance": 0
     },
     {
-      "group": "size.strokeWeight",
-      "key": "0.5",
+      "group": "spacing",
+      "key": "8",
       "count": 18,
       "outcome": "exact",
-      "target": "0.5",
+      "target": "8",
       "distance": 0
     },
     {
-      "group": "color",
-      "key": "#00B740",
+      "group": "spacing",
+      "key": "24",
       "count": 17,
       "outcome": "exact",
-      "target": "#00B740",
-      "distance": 0
-    },
-    {
-      "group": "typography",
-      "key": "PingFang SC|400|14|16|0",
-      "count": 16,
-      "outcome": "exact",
-      "target": "PingFang SC|400|14|16|0",
+      "target": "24",
       "distance": 0
     },
     {
       "group": "spacing",
-      "key": "18",
-      "count": 14,
+      "key": "5",
+      "count": 17,
       "outcome": "exact",
-      "target": "18",
-      "distance": 0
-    },
-    {
-      "group": "color",
-      "key": "#FF3133",
-      "count": 13,
-      "outcome": "exact",
-      "target": "#FF3133",
-      "distance": 0
-    },
-    {
-      "group": "spacing",
-      "key": "2",
-      "count": 13,
-      "outcome": "exact",
-      "target": "2",
+      "target": "5",
       "distance": 0
     },
     {
       "group": "radius",
       "key": "6",
-      "count": 11,
+      "count": 17,
       "outcome": "exact",
       "target": "6",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|14|16|0",
+      "count": 17,
+      "outcome": "exact",
+      "target": "PingFang SC|400|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|14|0",
+      "count": 17,
+      "outcome": "exact",
+      "target": "unknown|400|12|14|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|16|0",
+      "count": 17,
+      "outcome": "exact",
+      "target": "unknown|400|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "10",
+      "count": 16,
+      "outcome": "exact",
+      "target": "10",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "8",
+      "count": 15,
+      "outcome": "exact",
+      "target": "8",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|12|14|0",
+      "count": 12,
+      "outcome": "exact",
+      "target": "PingFang SC|400|12|14|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#808080",
+      "count": 11,
+      "outcome": "exact",
+      "target": "#808080",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "100",
+      "count": 11,
+      "outcome": "exact",
+      "target": "100",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|11|14|0",
+      "count": 10,
+      "outcome": "exact",
+      "target": "unknown|400|11|14|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|16|18|0",
+      "count": 10,
+      "outcome": "exact",
+      "target": "unknown|400|16|18|0",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "4",
+      "count": 9,
+      "outcome": "exact",
+      "target": "4",
       "distance": 0
     },
     {
@@ -177,14 +289,6 @@
       "distance": 0
     },
     {
-      "group": "spacing",
-      "key": "10",
-      "count": 8,
-      "outcome": "exact",
-      "target": "10",
-      "distance": 0
-    },
-    {
       "group": "typography",
       "key": "PingFang SC|500|16|18|0",
       "count": 8,
@@ -193,19 +297,43 @@
       "distance": 0
     },
     {
-      "group": "color",
-      "key": "#808080",
+      "group": "spacing",
+      "key": "14",
       "count": 7,
       "outcome": "exact",
-      "target": "#808080",
+      "target": "14",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "14",
+      "count": 7,
+      "outcome": "exact",
+      "target": "14",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "2.5",
+      "count": 7,
+      "outcome": "exact",
+      "target": "2.5",
       "distance": 0
     },
     {
       "group": "typography",
-      "key": "PingFang SC|400|12|14|0",
+      "key": "PingFang SC|400|14|18|0",
       "count": 7,
       "outcome": "exact",
-      "target": "PingFang SC|400|12|14|0",
+      "target": "PingFang SC|400|14|18|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|14|16|0",
+      "count": 7,
+      "outcome": "exact",
+      "target": "PingFang SC|500|14|16|0",
       "distance": 0
     },
     {
@@ -226,42 +354,122 @@
     },
     {
       "group": "radius",
-      "key": "100",
-      "count": 5,
+      "key": "2",
+      "count": 6,
       "outcome": "exact",
-      "target": "100",
+      "target": "2",
       "distance": 0
     },
     {
       "group": "spacing",
-      "key": "4",
-      "count": 5,
+      "key": "3.5",
+      "count": 6,
       "outcome": "exact",
-      "target": "4",
+      "target": "3.5",
       "distance": 0
     },
     {
       "group": "typography",
-      "key": "PingFang SC|400|14|18|0",
+      "key": "PingFang SC|500|10|12|0",
+      "count": 6,
+      "outcome": "exact",
+      "target": "PingFang SC|500|10|12|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|18|0",
+      "count": 6,
+      "outcome": "exact",
+      "target": "unknown|400|14|18|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|16|18|0",
+      "count": 6,
+      "outcome": "exact",
+      "target": "unknown|500|16|18|0",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "-1",
+      "count": 5,
+      "outcome": "pending",
+      "target": "1",
+      "distance": 2
+    },
+    {
+      "group": "spacing",
+      "key": "15",
       "count": 5,
       "outcome": "exact",
-      "target": "PingFang SC|400|14|18|0",
+      "target": "15",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|10|12|0",
+      "count": 5,
+      "outcome": "exact",
+      "target": "PingFang SC|400|10|12|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|auto|0",
+      "count": 5,
+      "outcome": "exact",
+      "target": "unknown|400|12|auto|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|14|16|0",
+      "count": 5,
+      "outcome": "exact",
+      "target": "unknown|500|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "16",
+      "count": 4,
+      "outcome": "exact",
+      "target": "16",
       "distance": 0
     },
     {
       "group": "radius",
-      "key": "4",
+      "key": "9",
       "count": 4,
       "outcome": "exact",
-      "target": "4",
+      "target": "9",
       "distance": 0
     },
     {
       "group": "typography",
-      "key": "PingFang SC|500|14|16|0",
+      "key": "DdmcSans|700|10|12|0",
       "count": 4,
       "outcome": "exact",
-      "target": "PingFang SC|500|14|16|0",
+      "target": "DdmcSans|700|10|12|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|22|0",
+      "count": 4,
+      "outcome": "exact",
+      "target": "unknown|400|14|22|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#000000",
+      "count": 3,
+      "outcome": "exact",
+      "target": "#000000",
       "distance": 0
     },
     {
@@ -273,6 +481,14 @@
       "distance": 0
     },
     {
+      "group": "size.strokeWeight",
+      "key": "1",
+      "count": 3,
+      "outcome": "exact",
+      "target": "1",
+      "distance": 0
+    },
+    {
       "group": "spacing",
       "key": "1.5",
       "count": 3,
@@ -281,27 +497,35 @@
       "distance": 0
     },
     {
-      "group": "spacing",
-      "key": "2.5",
+      "group": "radius",
+      "key": "1.69",
       "count": 3,
       "outcome": "exact",
-      "target": "2.5",
+      "target": "1.69",
       "distance": 0
     },
     {
       "group": "spacing",
-      "key": "5",
+      "key": "11",
       "count": 3,
       "outcome": "exact",
-      "target": "5",
+      "target": "11",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "7",
+      "count": 3,
+      "outcome": "exact",
+      "target": "7",
       "distance": 0
     },
     {
       "group": "typography",
-      "key": "PingFang SC|400|10|12|0",
+      "key": "DdmcSans|700|14|14|0",
       "count": 3,
       "outcome": "exact",
-      "target": "PingFang SC|400|10|12|0",
+      "target": "DdmcSans|700|14|14|0",
       "distance": 0
     },
     {
@@ -314,19 +538,59 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|500|10|12|0",
+      "key": "PingFang SC|500|10|11|0",
       "count": 3,
       "outcome": "exact",
-      "target": "PingFang SC|500|10|12|0",
+      "target": "PingFang SC|500|10|11|0",
       "distance": 0
     },
     {
       "group": "typography",
-      "key": "unknown|400|16|18|0",
+      "key": "unknown|400|10|12|0",
       "count": 3,
       "outcome": "exact",
-      "target": "unknown|400|16|18|0",
+      "target": "unknown|400|10|12|0",
       "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|16|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "unknown|400|12|16|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|13|auto|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "unknown|400|13|auto|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|16|22|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "unknown|400|16|22|0",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "-9",
+      "count": 2,
+      "outcome": "pending",
+      "target": "1",
+      "distance": 10
+    },
+    {
+      "group": "color",
+      "key": "#353535",
+      "count": 2,
+      "outcome": "auto",
+      "target": "#333333",
+      "distance": 0.64
     },
     {
       "group": "color",
@@ -337,44 +601,76 @@
       "distance": 19.74
     },
     {
+      "group": "color",
+      "key": "#FF4D4F",
+      "count": 2,
+      "outcome": "pending",
+      "target": "#FF3133",
+      "distance": 4.98
+    },
+    {
+      "group": "color",
+      "key": "#FFC745@0.1",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "opacity",
+      "key": "0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
       "group": "radius",
-      "key": "1.69",
-      "count": 2,
-      "outcome": "pending",
-      "target": "3",
-      "distance": 1.31
-    },
-    {
-      "group": "spacing",
-      "key": "15",
-      "count": 2,
-      "outcome": "pending",
-      "target": "12",
-      "distance": 3
-    },
-    {
-      "group": "spacing",
-      "key": "24",
-      "count": 2,
-      "outcome": "pending",
-      "target": "18",
-      "distance": 6
-    },
-    {
-      "group": "spacing",
-      "key": "3.5",
+      "key": "13",
       "count": 2,
       "outcome": "auto",
-      "target": "3",
+      "target": "12",
+      "distance": 1
+    },
+    {
+      "group": "radius",
+      "key": "2.5",
+      "count": 2,
+      "outcome": "auto",
+      "target": "2",
       "distance": 0.5
     },
     {
-      "group": "radius",
-      "key": "8",
+      "group": "spacing",
+      "key": "3.43",
+      "count": 2,
+      "outcome": "auto",
+      "target": "3.5",
+      "distance": 0.07
+    },
+    {
+      "group": "spacing",
+      "key": "32",
       "count": 2,
       "outcome": "pending",
+      "target": "24",
+      "distance": 8
+    },
+    {
+      "group": "spacing",
+      "key": "60",
+      "count": 2,
+      "outcome": "pending",
+      "target": "24",
+      "distance": 36
+    },
+    {
+      "group": "radius",
+      "key": "7",
+      "count": 2,
+      "outcome": "auto",
       "target": "6",
-      "distance": 2
+      "distance": 1
     },
     {
       "group": "shadow",
@@ -386,11 +682,27 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|500|10|11|0",
+      "key": "PingFang SC|400|10|10|0",
       "count": 2,
-      "outcome": "auto",
-      "target": "PingFang SC|500|10|12|0",
-      "distance": 1
+      "outcome": "pending",
+      "target": "PingFang SC|400|10|12|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|11|11|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|12|14|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
     },
     {
       "group": "typography",
@@ -402,7 +714,31 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|12|14|0",
+      "key": "unknown|400|20|20|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|28|36|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|14|auto|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|11|1|0",
       "count": 2,
       "outcome": "pending",
       "target": null,
@@ -412,6 +748,54 @@
       "group": "typography",
       "key": "zihunbudingti|400|24|auto|0",
       "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "spacing",
+      "key": "-0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": "1",
+      "distance": 1.5
+    },
+    {
+      "group": "spacing",
+      "key": "-12",
+      "count": 1,
+      "outcome": "pending",
+      "target": "1",
+      "distance": 13
+    },
+    {
+      "group": "typography",
+      "key": "\"Source Han Serif CN\"|700|12|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "\"Source Han Serif CN\"|700|6.5|auto|-0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "color",
+      "key": "#000000@0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "color",
+      "key": "#000000@0.8",
+      "count": 1,
       "outcome": "pending",
       "target": null,
       "distance": null
@@ -434,6 +818,22 @@
     },
     {
       "group": "color",
+      "key": "#3F292A",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#333333",
+      "distance": 11.87
+    },
+    {
+      "group": "color",
+      "key": "#52C41A",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#00B740",
+      "distance": 7.52
+    },
+    {
+      "group": "color",
       "key": "#763900",
       "count": 1,
       "outcome": "pending",
@@ -442,11 +842,35 @@
     },
     {
       "group": "color",
+      "key": "#8C8C8C",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#808080",
+      "distance": 4.36
+    },
+    {
+      "group": "color",
       "key": "#BE7022",
       "count": 1,
       "outcome": "pending",
       "target": "#FF3133",
       "distance": 23.27
+    },
+    {
+      "group": "color",
+      "key": "#C0C0C0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#E6E6E6",
+      "distance": 8.98
+    },
+    {
+      "group": "color",
+      "key": "#D9D9D9",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#E6E6E6",
+      "distance": 2.91
     },
     {
       "group": "color",
@@ -463,6 +887,14 @@
       "outcome": "pending",
       "target": "#F2FBF5",
       "distance": 3.99
+    },
+    {
+      "group": "color",
+      "key": "#F3F3F3",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFFFFF",
+      "distance": 2.42
     },
     {
       "group": "color",
@@ -506,11 +938,27 @@
     },
     {
       "group": "color",
+      "key": "#FF4D7E",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FF3133",
+      "distance": 16.59
+    },
+    {
+      "group": "color",
       "key": "#FF4E15",
       "count": 1,
       "outcome": "pending",
       "target": "#FF3133",
       "distance": 9.27
+    },
+    {
+      "group": "color",
+      "key": "#FF6B35",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FF3133",
+      "distance": 11.95
     },
     {
       "group": "color",
@@ -522,11 +970,11 @@
     },
     {
       "group": "color",
-      "key": "#FFC745@0.1",
+      "key": "#FFBB33",
       "count": 1,
       "outcome": "pending",
-      "target": null,
-      "distance": null
+      "target": "#E6E6E6",
+      "distance": 28.69
     },
     {
       "group": "color",
@@ -546,11 +994,27 @@
     },
     {
       "group": "color",
+      "key": "#FFF0F0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFF5F5",
+      "distance": 2.19
+    },
+    {
+      "group": "color",
       "key": "#FFF4CB",
       "count": 1,
       "outcome": "pending",
       "target": "#F2FBF5",
       "distance": 13.32
+    },
+    {
+      "group": "color",
+      "key": "#FFFFFF@0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
     },
     {
       "group": "color",
@@ -561,12 +1025,36 @@
       "distance": null
     },
     {
-      "group": "opacity",
-      "key": "0",
+      "group": "color",
+      "key": "#FFFFFF@0.97",
       "count": 1,
       "outcome": "pending",
       "target": null,
       "distance": null
+    },
+    {
+      "group": "opacity",
+      "key": "0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "opacity",
+      "key": "0.4",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "radius",
+      "key": "0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": "1.69",
+      "distance": 1.19
     },
     {
       "group": "size.strokeWeight",
@@ -585,60 +1073,76 @@
       "distance": 0.11
     },
     {
-      "group": "size.strokeWeight",
-      "key": "1",
-      "count": 1,
-      "outcome": "pending",
-      "target": "0.5",
-      "distance": 0.5
-    },
-    {
       "group": "spacing",
-      "key": "11",
+      "key": "0.9",
       "count": 1,
       "outcome": "auto",
-      "target": "10",
+      "target": "1",
+      "distance": 0.1
+    },
+    {
+      "group": "radius",
+      "key": "10",
+      "count": 1,
+      "outcome": "auto",
+      "target": "9",
       "distance": 1
     },
     {
       "group": "radius",
-      "key": "13",
+      "key": "10.22",
+      "count": 1,
+      "outcome": "pending",
+      "target": "9",
+      "distance": 1.22
+    },
+    {
+      "group": "radius",
+      "key": "16",
+      "count": 1,
+      "outcome": "pending",
+      "target": "14",
+      "distance": 2
+    },
+    {
+      "group": "spacing",
+      "key": "17",
       "count": 1,
       "outcome": "auto",
-      "target": "12",
+      "target": "16",
       "distance": 1
     },
     {
       "group": "spacing",
-      "key": "14",
+      "key": "19",
       "count": 1,
-      "outcome": "pending",
-      "target": "12",
-      "distance": 2
+      "outcome": "auto",
+      "target": "18",
+      "distance": 1
     },
     {
       "group": "radius",
-      "key": "14",
+      "key": "20",
       "count": 1,
       "outcome": "pending",
-      "target": "12",
-      "distance": 2
+      "target": "14",
+      "distance": 6
     },
     {
       "group": "radius",
       "key": "22",
       "count": 1,
       "outcome": "pending",
-      "target": "12",
-      "distance": 10
+      "target": "14",
+      "distance": 8
     },
     {
       "group": "spacing",
       "key": "227",
       "count": 1,
       "outcome": "pending",
-      "target": "18",
-      "distance": 209
+      "target": "24",
+      "distance": 203
     },
     {
       "group": "radius",
@@ -649,36 +1153,92 @@
       "distance": 0.33
     },
     {
+      "group": "radius",
+      "key": "3.43",
+      "count": 1,
+      "outcome": "auto",
+      "target": "3",
+      "distance": 0.43
+    },
+    {
       "group": "spacing",
       "key": "30",
       "count": 1,
       "outcome": "pending",
-      "target": "18",
-      "distance": 12
+      "target": "24",
+      "distance": 6
+    },
+    {
+      "group": "radius",
+      "key": "30",
+      "count": 1,
+      "outcome": "pending",
+      "target": "14",
+      "distance": 16
+    },
+    {
+      "group": "radius",
+      "key": "31.2",
+      "count": 1,
+      "outcome": "pending",
+      "target": "14",
+      "distance": 17.2
+    },
+    {
+      "group": "spacing",
+      "key": "34",
+      "count": 1,
+      "outcome": "pending",
+      "target": "24",
+      "distance": 10
+    },
+    {
+      "group": "spacing",
+      "key": "4.5",
+      "count": 1,
+      "outcome": "auto",
+      "target": "4",
+      "distance": 0.5
+    },
+    {
+      "group": "radius",
+      "key": "40",
+      "count": 1,
+      "outcome": "pending",
+      "target": "14",
+      "distance": 26
+    },
+    {
+      "group": "radius",
+      "key": "45",
+      "count": 1,
+      "outcome": "pending",
+      "target": "14",
+      "distance": 31
     },
     {
       "group": "spacing",
       "key": "69",
       "count": 1,
       "outcome": "pending",
-      "target": "18",
-      "distance": 51
-    },
-    {
-      "group": "spacing",
-      "key": "8",
-      "count": 1,
-      "outcome": "auto",
-      "target": "9",
-      "distance": 1
+      "target": "24",
+      "distance": 45
     },
     {
       "group": "radius",
-      "key": "9",
+      "key": "7.5",
+      "count": 1,
+      "outcome": "auto",
+      "target": "8",
+      "distance": 0.5
+    },
+    {
+      "group": "spacing",
+      "key": "78",
       "count": 1,
       "outcome": "pending",
-      "target": "6",
-      "distance": 3
+      "target": "24",
+      "distance": 54
     },
     {
       "group": "typography",
@@ -690,7 +1250,15 @@
     },
     {
       "group": "typography",
-      "key": "DdmcSans|700|10|12|0",
+      "key": "DdmcSans|500|11|12|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|12|14|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -706,11 +1274,11 @@
     },
     {
       "group": "typography",
-      "key": "DdmcSans|700|14|14|0",
+      "key": "DdmcSans|700|14|16|0",
       "count": 1,
       "outcome": "pending",
-      "target": null,
-      "distance": null
+      "target": "DdmcSans|700|14|14|0",
+      "distance": 2
     },
     {
       "group": "typography",
@@ -731,6 +1299,14 @@
     {
       "group": "shadow",
       "key": "DROP_SHADOW|0,0,4,0|#000000@0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "shadow",
+      "key": "DROP_SHADOW|0,1,4,0|#000000@0.3",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -842,11 +1418,11 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|400|10|10|0",
+      "key": "PingFang SC|400|11|1|0",
       "count": 1,
       "outcome": "pending",
-      "target": "PingFang SC|400|10|12|0",
-      "distance": 2
+      "target": "PingFang SC|400|11|14|0",
+      "distance": 13
     },
     {
       "group": "typography",
@@ -855,6 +1431,14 @@
       "outcome": "pending",
       "target": "PingFang SC|400|12|14|0",
       "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|13|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
     },
     {
       "group": "typography",
@@ -874,7 +1458,7 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|500|11|11|0",
+      "key": "PingFang SC|500|11|14|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -882,7 +1466,7 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|500|12|14|0",
+      "key": "PingFang SC|500|15|16|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -930,7 +1514,15 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|14|16|0",
+      "key": "unknown|400|10|1|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|10|12|0",
+      "distance": 11
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|10|auto|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -938,7 +1530,23 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|14|18|0",
+      "key": "unknown|400|11|13|0",
+      "count": 1,
+      "outcome": "auto",
+      "target": "unknown|400|11|14|0",
+      "distance": 1
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|11|16|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|11|14|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|11|auto|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -946,7 +1554,39 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|20|20|0",
+      "key": "unknown|400|12|1|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|12|14|0",
+      "distance": 13
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|12|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|12|14|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|13|0",
+      "count": 1,
+      "outcome": "auto",
+      "target": "unknown|400|12|14|0",
+      "distance": 1
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|12|16|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|13|16|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -954,7 +1594,183 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|28|36|0",
+      "key": "unknown|400|13|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|auto|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|16|24|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|400|16|22|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|20|auto|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|36|44|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|9|10|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|9|auto|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|10|12|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|11|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|12|1|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|13|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|13|auto|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|18|22|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|9|10|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|600|12|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|600|17|22|-0.41",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|600|8|8|0.56",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|600|9|10|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|13|18|0.6",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|9|8|0.63",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|900|11|11|-0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|900|12|12|0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "zihunbudingti|600|24|auto|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -964,11 +1780,11 @@
   "coverage": [
     {
       "group": "color",
-      "total": 193,
-      "exact": 167,
-      "auto": 8,
-      "pending": 18,
-      "coverage": 0.9067
+      "total": 252,
+      "exact": 207,
+      "auto": 10,
+      "pending": 35,
+      "coverage": 0.8611
     },
     {
       "group": "gradient",
@@ -980,52 +1796,52 @@
     },
     {
       "group": "typography",
-      "total": 104,
-      "exact": 73,
+      "total": 275,
+      "exact": 201,
       "auto": 2,
-      "pending": 29,
-      "coverage": 0.7212
+      "pending": 72,
+      "coverage": 0.7382
     },
     {
       "group": "spacing",
-      "total": 369,
-      "exact": 356,
-      "auto": 5,
-      "pending": 8,
-      "coverage": 0.9783
+      "total": 982,
+      "exact": 957,
+      "auto": 7,
+      "pending": 18,
+      "coverage": 0.9817
     },
     {
       "group": "radius",
-      "total": 74,
-      "exact": 65,
-      "auto": 2,
-      "pending": 7,
-      "coverage": 0.9054
+      "total": 183,
+      "exact": 164,
+      "auto": 10,
+      "pending": 9,
+      "coverage": 0.9508
     },
     {
       "group": "size.strokeWeight",
-      "total": 20,
-      "exact": 18,
+      "total": 23,
+      "exact": 22,
       "auto": 0,
-      "pending": 2,
-      "coverage": 0.9
+      "pending": 1,
+      "coverage": 0.9565
     },
     {
       "group": "shadow",
+      "total": 5,
+      "exact": 0,
+      "auto": 0,
+      "pending": 5,
+      "coverage": 0
+    },
+    {
+      "group": "opacity",
       "total": 4,
       "exact": 0,
       "auto": 0,
       "pending": 4,
       "coverage": 0
-    },
-    {
-      "group": "opacity",
-      "total": 1,
-      "exact": 0,
-      "auto": 0,
-      "pending": 1,
-      "coverage": 0
     }
   ],
-  "overall": 0.8981
+  "overall": 0.9112
 }
