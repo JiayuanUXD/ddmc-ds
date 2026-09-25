@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
+import { Pressable } from '../pressable/Pressable.js'
 import { navBarContract } from './nav-bar.contract.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
@@ -75,9 +76,9 @@ export function NavBar({
     >
       <div className="flex shrink-0 items-center px-9 py-9" style={sideStyle}>
         {leftAction !== 'none' && (
-          <span onClick={onBack} className={onBack ? 'cursor-pointer' : undefined}>
+          <Pressable aria-label={leftAction === 'close' ? '关闭' : '返回'} onPress={onBack} className="flex">
             <Icon name={leftAction === 'close' ? 'Close' : 'Left 2'} size={24} className={iconClassName} />
-          </span>
+          </Pressable>
         )}
       </div>
 
@@ -87,21 +88,21 @@ export function NavBar({
 
       <div className="flex shrink-0 items-center justify-end gap-18 px-9 py-9" style={sideStyle}>
         {rightText != null ? (
-          <span onClick={onRightTextPress} className={['type-header-16 whitespace-nowrap', textClassName, onRightTextPress && 'cursor-pointer'].filter(Boolean).join(' ')}>
+          <Pressable onPress={onRightTextPress} className={`type-header-16 whitespace-nowrap ${textClassName}`}>
             {rightText}
-          </span>
+          </Pressable>
         ) : (
           <>
             {showShare && (
-              <span onClick={onSharePress} className={onSharePress ? 'cursor-pointer' : undefined}>
+              <Pressable aria-label="分享" onPress={onSharePress} className="flex">
                 <Icon name="Share" size={24} className={iconClassName} />
-              </span>
+              </Pressable>
             )}
             {showCart && (
-              <span onClick={onCartPress} className={['relative', onCartPress && 'cursor-pointer'].filter(Boolean).join(' ')}>
+              <Pressable aria-label="购物车" onPress={onCartPress} className="relative flex">
                 <Icon name="Cart" size={24} className={iconClassName} />
                 {cartBadge != null && cartBadge > 0 && <CartBadge count={cartBadge} />}
-              </span>
+              </Pressable>
             )}
           </>
         )}

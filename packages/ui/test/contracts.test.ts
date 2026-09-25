@@ -4,7 +4,9 @@ import { contracts } from '../src/contracts.js'
 describe('contracts（不依赖 antd-mobile/CSS 的 node 安全入口，@ddmc-ds/ui/contracts）', () => {
   it('包含全部组件的契约，包括 Sheet 与 Toast', () => {
     const names = contracts.map((c) => c.name).sort()
-    expect(names).toEqual(['Button', 'Cell', 'HomeIndicator', 'Icon', 'NavBar', 'Sheet', 'Squircle', 'StatusBar', 'Tag', 'TitleTag', 'Toast'].sort())
+    expect(names).toEqual(
+      ['Button', 'Cell', 'HomeIndicator', 'Icon', 'NavBar', 'Pressable', 'Sheet', 'Squircle', 'StatusBar', 'Tag', 'TitleTag', 'Toast'].sort(),
+    )
   })
 
   it('每个契约都有 jsonSchema（defineContract 已经跑过）', () => {

@@ -43,8 +43,10 @@
 ## 决策：不用 `Popup` 自带的关闭按钮
 
 `Popup` 的 `showCloseButton` 用 `antd-mobile-icons` 渲染关闭图标，不是本设计系统的 `<Icon>` 组件。
-`Sheet` 固定 `showCloseButton={false}`，改为在头部自己渲染 `<Icon name="Close" size={16}>`——
-标题栏结构（54px 高、标题居中、关闭图标 `top:18/right:12`）按 ddds 半屏面板视觉还原。
+`Sheet` 固定 `showCloseButton={false}`，改为在头部自己用 `<Pressable aria-label="关闭">` 包一个
+`<Icon name="Close" size={16}>`——`Pressable` 内部是原生 `<button>`，键盘 Tab 能聚焦到、Enter/Space
+能触发 `onClose`，不是手写 `role="button"` 的 span/div。标题栏结构（54px 高、标题居中、关闭图标
+`top:18/right:12`）按 ddds 半屏面板视觉还原。
 
 ## 决策：样式覆盖只在 `.ddmc-sheet` 作用域
 

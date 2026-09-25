@@ -3,6 +3,7 @@ import { Popup } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer } from '../device/index.js'
+import { Pressable } from '../pressable/Pressable.js'
 import { sheetContract } from './sheet.contract.js'
 import './sheet.css'
 
@@ -52,9 +53,9 @@ export function Sheet({ visible, title, height = 'auto', onClose, children }: Sh
     >
       <div className="ddmc-sheet-header">
         {title != null && <span className="type-header-16 text-primary">{title}</span>}
-        <span role="button" aria-label="关闭" onClick={onClose} className="ddmc-sheet-close">
+        <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close">
           <Icon name="Close" size={16} className="icon-tertiary" />
-        </span>
+        </Pressable>
       </div>
       <div className="ddmc-sheet-content">{children}</div>
     </Popup>

@@ -3,6 +3,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Button } from '../button/Button.js'
+import { Pressable } from '../pressable/Pressable.js'
 import { cellContract } from './cell.contract.js'
 
 export type CellTrailing = 'default' | 'button'
@@ -67,16 +68,10 @@ export function Cell({
   className,
 }: CellProps) {
   const hasTrailingInfo = trailingText != null || trailingTitle != null || trailingDescription != null
+  const rowClassName = ['flex items-center justify-between gap-6 border-b border-default bg-card px-9 py-12', className].filter(Boolean).join(' ')
 
-  return (
-    <div
-      {...markers}
-      onClick={onPress}
-      className={['flex items-center justify-between gap-6 border-b border-default bg-card px-9 py-12', onPress && 'cursor-pointer', className]
-        .filter(Boolean)
-        .join(' ')}
-      style={dividerStyle}
-    >
+  const content = (
+    <>
       <div className="flex shrink-0 items-center gap-6">
         {avatar &&
           (avatarSrc ? (
@@ -116,6 +111,24 @@ export function Cell({
           {showArrow && <Icon name="Right 2" size={16} className="text-disabled" />}
         </div>
       )}
+    </>
+  )
+
+  // trailing="button" 时整行内部已经有一个真正的 <button>（上面的 Button）；原生 <button> 不能再嵌套
+  // 一层 <button>（Pressable 内部也是 <button>），嵌套的可交互元素是无效 HTML，浏览器行为不可预期。
+  // 这种组合下整行不做成 Pressable，只保留鼠标可点（onClick），键盘只能到达内部的 Button——
+  // 这是有意的限制，不是遗漏，见 rules.md。
+  if (onPress != null && trailing !== 'button') {
+    return (
+      <Pressable {...markers} onPress={onPress} className={`${rowClassName} w-full text-left`} style={dividerStyle}>
+        {content}
+      </Pressable>
+    )
+  }
+
+  return (
+    <div {...markers} onClick={onPress} className={rowClassName} style={dividerStyle}>
+      {content}
     </div>
   )
 }

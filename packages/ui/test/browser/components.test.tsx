@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { Button } from '../../src/button/Button.js'
 import { buttonDemos } from '../../src/button/index.js'
 import { cellDemos } from '../../src/cell/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
+import { Pressable } from '../../src/pressable/Pressable.js'
+import { pressableDemos } from '../../src/pressable/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
@@ -33,8 +35,45 @@ describe('Button 交互', () => {
   })
 })
 
+describe('Pressable 交互', () => {
+  it('点击触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<Pressable onPress={onPress}>去看看</Pressable>)
+    await screen.getByRole('button', { name: '去看看' }).click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Enter 触发 onPress（原生 button 天生可聚焦、可键盘激活，不需要自定义按键处理）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<Pressable onPress={onPress}>去看看</Pressable>)
+    ;(screen.getByRole('button', { name: '去看看' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Space 触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<Pressable onPress={onPress}>去看看</Pressable>)
+    ;(screen.getByRole('button', { name: '去看看' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('disabled 时点击不触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(
+      <Pressable disabled onPress={onPress}>
+        去看看
+      </Pressable>,
+    )
+    await screen.getByRole('button', { name: '去看看' }).click({ force: true })
+    expect(onPress).not.toHaveBeenCalled()
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
+  ['pressable', pressableDemos],
   ['tag', tagDemos],
   ['title-tag', titleTagDemos],
   ['cell', cellDemos],

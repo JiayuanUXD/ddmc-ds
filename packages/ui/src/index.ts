@@ -1,21 +1,22 @@
-import type { ZodRawShape } from 'zod'
-import type { Contract, Demo } from './contract/index.js'
-import { buttonContract, buttonDemos } from './button/index.js'
-import { cellContract, cellDemos } from './cell/index.js'
-import { homeIndicatorContract, homeIndicatorDemos } from './home-indicator/index.js'
-import { iconContract, iconDemos } from './icon/index.js'
-import { navBarContract, navBarDemos } from './nav-bar/index.js'
-import { sheetContract, sheetDemos } from './sheet/index.js'
-import { squircleContract, squircleDemos } from './squircle/index.js'
-import { statusBarContract, statusBarDemos } from './status-bar/index.js'
-import { tagContract, tagDemos } from './tag/index.js'
-import { titleTagContract, titleTagDemos } from './title-tag/index.js'
-import { toastContract, toastDemos } from './toast/index.js'
+import type { Demo } from './contract/index.js'
+import { buttonDemos } from './button/index.js'
+import { cellDemos } from './cell/index.js'
+import { homeIndicatorDemos } from './home-indicator/index.js'
+import { iconDemos } from './icon/index.js'
+import { navBarDemos } from './nav-bar/index.js'
+import { pressableDemos } from './pressable/index.js'
+import { sheetDemos } from './sheet/index.js'
+import { squircleDemos } from './squircle/index.js'
+import { statusBarDemos } from './status-bar/index.js'
+import { tagDemos } from './tag/index.js'
+import { titleTagDemos } from './title-tag/index.js'
+import { toastDemos } from './toast/index.js'
 
 export * from './contract/index.js'
 export * from './icon/index.js'
 export * from './squircle/index.js'
 export * from './button/index.js'
+export * from './pressable/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
 export * from './cell/index.js'
@@ -26,26 +27,15 @@ export * from './device/index.js'
 export * from './sheet/index.js'
 export * from './toast/index.js'
 
-/** 本包全部组件的契约，供文档站/校验器/清单生成脚本消费 */
-export const contracts: Contract<ZodRawShape>[] = [
-  iconContract,
-  squircleContract,
-  buttonContract,
-  tagContract,
-  titleTagContract,
-  cellContract,
-  navBarContract,
-  statusBarContract,
-  homeIndicatorContract,
-  sheetContract,
-  toastContract,
-]
+/** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/ui/contracts` 是同一份，不重复维护） */
+export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
   Icon: iconDemos,
   Squircle: squircleDemos,
   Button: buttonDemos,
+  Pressable: pressableDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
   Cell: cellDemos,

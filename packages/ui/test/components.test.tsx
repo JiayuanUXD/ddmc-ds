@@ -8,6 +8,8 @@ import { HomeIndicator } from '../src/home-indicator/HomeIndicator.js'
 import { homeIndicatorContract } from '../src/home-indicator/home-indicator.contract.js'
 import { NavBar } from '../src/nav-bar/NavBar.js'
 import { navBarContract } from '../src/nav-bar/nav-bar.contract.js'
+import { Pressable } from '../src/pressable/Pressable.js'
+import { pressableContract } from '../src/pressable/pressable.contract.js'
 import { StatusBar } from '../src/status-bar/StatusBar.js'
 import { statusBarContract } from '../src/status-bar/status-bar.contract.js'
 import { Tag } from '../src/tag/Tag.js'
@@ -37,6 +39,30 @@ describe('Button', () => {
   it('不传 disabled 时不带 disabled 属性', () => {
     const html = renderToStaticMarkup(<Button>去结算</Button>)
     expect(html).not.toMatch(/\sdisabled(=""|\s|>)/)
+  })
+})
+
+describe('Pressable', () => {
+  it('渲染原生 button、观测标记、aria-label', () => {
+    const html = renderToStaticMarkup(
+      <Pressable aria-label="购物车">
+        <span>icon</span>
+      </Pressable>,
+    )
+    expect(html).toContain('<button')
+    expect(html).toContain('type="button"')
+    expect(html).toContain('aria-label="购物车"')
+    expectMarkers(html, pressableContract)
+  })
+
+  it('disabled 时原生 disabled 属性存在', () => {
+    const html = renderToStaticMarkup(<Pressable disabled>文字</Pressable>)
+    expect(html).toMatch(/<button[^>]*\sdisabled(=""|\s|>)/)
+  })
+
+  it('不传 aria-label 时不渲染该属性（纯文字内容场景）', () => {
+    const html = renderToStaticMarkup(<Pressable>去看看</Pressable>)
+    expect(html).not.toContain('aria-label')
   })
 })
 

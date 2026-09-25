@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Toast as AntdToast } from 'antd-mobile'
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../src/device/index.js'
 import { Sheet } from '../../src/sheet/Sheet.js'
@@ -68,6 +68,22 @@ describe('Sheet（半屏面板）', () => {
     )
 
     await screen.getByRole('button', { name: '关闭' }).click()
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('键盘激活关闭按钮（聚焦后按 Enter）触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    ;(screen.getByRole('button', { name: '关闭' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
 
     expect(onClose).toHaveBeenCalledTimes(1)
   })

@@ -8,9 +8,10 @@
 // `SyntaxError`（CSS 不是合法 JS）。这里改成直接从每个组件的 `<name>.contract.ts` 导入，
 // 绕开各组件目录的 `index.ts`，从源头避免碰到 antd-mobile。
 //
-// `packages/ui/src/index.ts`（主入口，给浏览器/Vite 环境用）保留自己那份等价的 `contracts` 数组，
-// 两边都来自同一批 `*.contract.ts`，不是重复维护两套定义。node 环境如果要经过 Vitest 跑主入口
-// （比如 SSR 测试），改用 `@ddmc-ds/ui/vitest-preset`（见 packages/ui/README.md），而不是这个入口。
+// `packages/ui/src/index.ts`（主入口，给浏览器/Vite 环境用）的 `contracts` 直接从这里
+// `export { contracts } from './contracts.js'` 重新导出，不重复维护第二份数组。node 环境如果要经过
+// Vitest 跑主入口（比如 SSR 测试），改用 `@ddmc-ds/ui/vitest-preset`（见 packages/ui/README.md），
+// 而不是这个入口。
 import type { ZodRawShape } from 'zod'
 import type { Contract } from './contract/index.js'
 import { buttonContract } from './button/button.contract.js'
@@ -18,6 +19,7 @@ import { cellContract } from './cell/cell.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
+import { pressableContract } from './pressable/pressable.contract.js'
 import { sheetContract } from './sheet/sheet.contract.js'
 import { squircleContract } from './squircle/squircle.contract.js'
 import { statusBarContract } from './status-bar/status-bar.contract.js'
@@ -33,6 +35,7 @@ export {
   homeIndicatorContract,
   iconContract,
   navBarContract,
+  pressableContract,
   sheetContract,
   squircleContract,
   statusBarContract,
@@ -41,11 +44,12 @@ export {
   toastContract,
 }
 
-/** 本包全部组件的契约（内容与 `src/index.ts` 的 `contracts` 一致），供 node 端工具消费 */
+/** 本包全部组件的契约；`src/index.ts` 的 `contracts` 直接从这里重新导出，不重复维护第二份数组 */
 export const contracts: Contract<ZodRawShape>[] = [
   iconContract,
   squircleContract,
   buttonContract,
+  pressableContract,
   tagContract,
   titleTagContract,
   cellContract,
