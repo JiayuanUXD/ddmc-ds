@@ -1,13 +1,26 @@
 // loadContent(root) 测试（任务 9）：读 <root>/mocks/*.json 进 mocks（键为文件名去扩展名），
 // assetUrl 检查 <root>/assets/<path> 是否存在，存在则返回相对路径 "assets/<path>"，否则 undefined。
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { loadContent } from '@ddmc-ds/page/node'
 
+// D7（final-fix）：每个 mkdtempSync 都要有配对的清理，否则每次跑测试都会在系统临时目录下留一个
+// 不会自己消失的目录，日积月累成百上千个。用一个模块级数组记录本文件创建过的每一个临时目录，
+// afterEach 逐个删除——不依赖某个具体测试自己记得清理，新增用例只要通过 mkTmp() 创建就自动被覆盖。
+const createdRoots: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdRoots.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
+
 function makeContentRoot(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ddmc-content-'))
+  const root = mkTmp('ddmc-content-')
   mkdirSync(join(root, 'mocks'), { recursive: true })
   mkdirSync(join(root, 'assets', 'product'), { recursive: true })
   writeFileSync(join(root, 'mocks', 'product.json'), JSON.stringify({ gallery: { totalCount: 5 } }))
@@ -34,7 +47,7 @@ describe('loadContent', () => {
   })
 
   it('mocks/assets 目录不存在时不抛异常：mocks 为空对象，assetUrl 一律 undefined', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ddmc-content-empty-'))
+    const root = mkTmp('ddmc-content-empty-')
     const content = loadContent(root)
     expect(content.mocks).toEqual({})
     expect(content.assetUrl('x.jpg')).toBeUndefined()

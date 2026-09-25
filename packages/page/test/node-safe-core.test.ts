@@ -3,6 +3,7 @@
 // "没有 Vite 的转换管线时到底会不会崩"这个问题。做法与 packages/blocks/test/node-safe-contracts.test.ts
 // 完全一致。
 import { execFileSync } from 'node:child_process'
+import { rmSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -50,14 +51,17 @@ const issues = validatePage(config, registry, content)
 // 空的临时目录应该返回"空但可用"的 ContentSource，而不是抛异常
 const emptyRoot = mkdtempSync(join(tmpdir(), 'ddmc-page-node-safe-'))
 const loaded = loadContent(emptyRoot)
+// D7（final-fix）：emptyRoot 是子进程里创建的临时目录，进程退出后仍留在磁盘上——脚本把它的路径
+// 一并打印回来，外层测试用完就删，不然每跑一次这个测试就在系统临时目录下留一个空目录。
 console.log(JSON.stringify({
   issueCount: issues.length,
   hasPageConfigSchema: typeof pageConfigSchema === 'object',
   loadContentWorks: typeof loaded.mocks === 'object' && typeof loaded.assetUrl === 'function',
+  emptyRoot,
 }))
 `
 
-function run(): { issueCount: number; hasPageConfigSchema: boolean; loadContentWorks: boolean } {
+function run(): { issueCount: number; hasPageConfigSchema: boolean; loadContentWorks: boolean; emptyRoot: string } {
   const output = execFileSync('pnpm', ['exec', 'tsx', '-e', script], { cwd: packageRoot, encoding: 'utf8' })
   return JSON.parse(output.trim())
 }
@@ -67,9 +71,13 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
     '@ddmc-ds/page/core 可在纯 node 环境加载；validatePage 对合法夹具配置返回空数组；@ddmc-ds/page/node 的 loadContent 同样可用',
     () => {
       const result = run()
-      expect(result.issueCount).toBe(0)
-      expect(result.hasPageConfigSchema).toBe(true)
-      expect(result.loadContentWorks).toBe(true)
+      try {
+        expect(result.issueCount).toBe(0)
+        expect(result.hasPageConfigSchema).toBe(true)
+        expect(result.loadContentWorks).toBe(true)
+      } finally {
+        rmSync(result.emptyRoot, { recursive: true, force: true })
+      }
     },
     20000,
   )
