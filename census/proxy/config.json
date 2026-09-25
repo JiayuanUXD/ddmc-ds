@@ -1,0 +1,4 @@
+{
+  "dddsRoot": "~/App/ddds",
+  "include": ["src/components", "src/blocks"]
+}

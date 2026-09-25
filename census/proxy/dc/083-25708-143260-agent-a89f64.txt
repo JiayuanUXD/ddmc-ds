@@ -1,0 +1,18 @@
+export default function Subtab() {
+  return (
+    <div className="content-stretch flex items-start justify-center px-[9px] relative size-full" data-node-id="25708:143260" data-name="subtab">
+      <div className="content-stretch flex flex-[1_0_0] flex-col h-[45px] items-center justify-between min-w-px pt-[18px] relative" data-node-id="25708:143261" data-name="选中">
+        <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] text-center whitespace-nowrap" data-node-id="25708:143262">
+          <p className="leading-[18px]">相似商品</p>
+        </div>
+        <div className="bg-[#00b740] h-[3px] relative rounded-[1.688px] shrink-0 w-[33px]" data-node-id="25708:143263" data-name="下划线" />
+      </div>
+      <div className="content-stretch flex flex-[1_0_0] flex-col h-[45px] items-center justify-between min-w-px pt-[18px] relative" data-node-id="25708:143264" data-name="选中">
+        <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] text-center whitespace-nowrap" data-node-id="25708:143265">
+          <p className="leading-[18px]">经常一起买</p>
+        </div>
+        <div className="bg-[#00b740] h-[3px] opacity-0 relative rounded-[1.688px] shrink-0 w-[33px]" data-node-id="25708:143266" data-name="下划线" />
+      </div>
+    </div>
+  );
+}

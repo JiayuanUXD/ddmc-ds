@@ -1,4 +1,10 @@
-import type { ScaleGroup } from './types.js'
+import type { ScaleGroup, SourceRole } from './types.js'
+
+export const ROLE_LABELS: Record<SourceRole, string> = {
+  library: '组件库',
+  pages: '页面',
+  proxy: '代理数据',
+}
 
 export const GROUP_LABELS: Record<ScaleGroup, string> = {
   color: '颜色',

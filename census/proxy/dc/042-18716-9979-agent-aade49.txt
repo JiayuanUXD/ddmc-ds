@@ -1,0 +1,207 @@
+const imgBg = "http://localhost:3845/assets/6c78292325b1b7c3746e14a57576e9ab43d264ca.svg";
+const imgUp = "http://localhost:3845/assets/5de16fedf2d41ab78ed1b566d978af8cc5331624.svg";
+const imgVector = "http://localhost:3845/assets/7483c571a4876018208fab6e64a9cf57292d4a83.svg";
+const imgIcon = "http://localhost:3845/assets/c5ce10a97fdd0ddab33505d5c0348b847ce2d74c.svg";
+const img = "http://localhost:3845/assets/060efc2850bde7145d558b112ba6ce65da953e51.svg";
+const imgGroup216 = "http://localhost:3845/assets/9a191a9223450c37d9b4570b6a8b107483300f8c.svg";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || "h-[18px] relative w-[80px]"} data-node-id="18716:9979" data-name="配料干净">
+      <div className="absolute contents left-0 top-px" data-node-id="18716:9980">
+        <div className="absolute h-[15px] left-[9.24px] top-[3px] w-[70.761px]" data-node-id="18716:9981" data-name="bg">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgBg} />
+        </div>
+        <div className="absolute content-stretch flex gap-px items-center left-[19px] top-[4px]" data-node-id="18716:9982">
+          <p className="[word-break:break-word] font-['Roboto:SemiBold'] font-semibold leading-[13px] relative shrink-0 text-[12px] text-center text-white whitespace-nowrap" data-node-id="18716:9983" style={{ fontVariationSettings: '"wdth" 100' }}>
+            配料干净
+          </p>
+          <div className="flex items-center justify-center relative shrink-0 size-[10px]" data-node-id="18716:9984">
+            <div className="-rotate-90 -scale-y-100 flex-none">
+              <div className="relative size-[10px]" data-name="Up 2">
+                <div className="absolute h-[2.5px] left-[1.87px] top-[3.75px] w-[6.25px]" data-node-id="I18716:9984;1052:23594" data-name="Up">
+                  <div className="absolute inset-[-14.39%_-8%_-20%_-8%]">
+                    <img alt="" className="block max-w-none size-full" src={imgUp} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="absolute h-[16.5px] left-0 top-px w-[14px]" data-node-id="18716:9985" data-name="Vector">
+          <div className="absolute inset-[-1.89%_-1.79%_-1.52%_-1.79%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Component1() {
+  return (
+    <div className="bg-white content-stretch flex flex-col gap-[12px] items-center overflow-clip px-[9px] py-[18px] relative rounded-[12px] size-full" data-node-id="25708:143034" data-name="营养成分">
+      <div className="content-stretch flex gap-[12px] items-start justify-center relative shrink-0 w-full" data-node-id="25708:143035" data-name="配料标题">
+        <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Medium'] leading-[18px] min-w-px not-italic relative text-[#1a1a1a] text-[16px]" data-node-id="25708:143036">
+          配料表
+        </p>
+        <Component className="h-[18px] relative shrink-0 w-[80px]" />
+      </div>
+      <div className="bg-[#fafafc] content-stretch flex flex-col items-start pl-[9px] py-[12px] relative rounded-[12px] shrink-0 w-[339px]" data-node-id="25708:143038" data-name="配料内容">
+        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="25708:143039" data-name="配料内容">
+          <p className="[word-break:break-word] col-1 font-['PingFang_SC:Regular'] ml-0 mt-0 not-italic relative row-1 text-[#1a1a1a] text-[14px] text-justify w-[321px]" data-node-id="25708:143040">
+            <span className="leading-[22px]">{`黄油 (>39%)、小麦粉、鸡蛋、白砂糖、芝士粉、`}</span>
+            <span className="leading-[22px] text-[#00992b]">干酵母</span>
+            <span className="leading-[22px]">、聚葡萄糖</span>
+          </p>
+          <div className="col-1 h-[5.755px] ml-[28px] mt-[24px] relative row-1 w-[5.85px]" data-node-id="25708:143041" data-name="说明icon">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
+          </div>
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col gap-[12px] items-center overflow-clip pt-[6px] px-[9px] relative rounded-[12px] shrink-0 w-[357px]" data-node-id="25708:143044" data-name="营养成分">
+        <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="25708:143045" data-name="标题">
+          <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Semibold'] leading-[18px] min-w-px not-italic relative text-[#1a1a1a] text-[16px]" data-node-id="25708:143046">
+            营养成分表
+          </p>
+          <div className="bg-[#f8f8f9] content-stretch flex items-center justify-end p-px relative rounded-[13px] shrink-0" data-node-id="25708:143047" data-name="营养规格">
+            <div className="bg-white content-stretch flex items-center justify-center px-[9px] py-[3px] relative rounded-[14px] shrink-0" data-node-id="25708:143048" data-name="规格1">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[12px] text-center whitespace-nowrap" data-node-id="25708:143049">
+                每100g
+              </p>
+            </div>
+            <div className="content-stretch flex items-center justify-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-node-id="25708:143050" data-name="规格2">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#1a1a1a] text-[12px] text-center whitespace-nowrap" data-node-id="25708:143051">
+                每500g
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="25708:143052" data-name="营养内容">
+          <div className="bg-[#fafafc] col-1 content-stretch flex items-center ml-0 mt-0 overflow-clip py-[6px] relative rounded-[12px] row-1 w-[339px]" data-node-id="25708:143053" data-name="营养泳道">
+            <div className="[word-break:break-word] border-[#f5f5f5] border-r-[0.6px] border-solid content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[6px] items-center justify-center leading-[0] not-italic pb-[9px] pl-[10px] pr-[11px] relative shrink-0 text-[14px] text-center" data-node-id="25708:143054" data-name="item">
+              <div className="flex flex-col h-[36px] justify-center min-w-full relative shrink-0 text-[#1a1a1a] w-[min-content]" data-node-id="25708:143055">
+                <p className="leading-[18px]">项目</p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 text-[#4d4d4d] w-[45px]" data-node-id="25708:143056" data-name="内容">
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143057">
+                  <p className="leading-[18px]">每100g</p>
+                </div>
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143058">
+                  <p className="leading-[18px]">NRV%</p>
+                </div>
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[6px] items-center justify-center leading-[0] not-italic pb-[9px] pl-[9px] pr-[10px] relative shrink-0 text-[14px] text-center" data-node-id="25708:143059" data-name="item">
+              <div className="flex flex-col h-[36px] justify-center min-w-full relative shrink-0 text-[#1a1a1a] w-[min-content]" data-node-id="25708:143060">
+                <p className="leading-[18px]">能量</p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 text-[#4d4d4d] w-[42px]" data-node-id="25708:143061" data-name="内容">
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143062">
+                  <p className="leading-[18px]">2189kj</p>
+                </div>
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143063">
+                  <p className="leading-[18px]">10%</p>
+                </div>
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[6px] items-center justify-center leading-[0] not-italic pb-[9px] pl-[9px] pr-[10px] relative shrink-0 text-[14px]" data-node-id="25708:143064" data-name="item">
+              <div className="flex flex-col h-[36px] justify-center relative shrink-0 text-[#1a1a1a] w-[42px]" data-node-id="25708:143065">
+                <p className="leading-[18px]">蛋白质</p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 text-[#4d4d4d] text-center w-full" data-node-id="25708:143066" data-name="内容">
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143067">
+                  <p className="leading-[18px]">9.4g</p>
+                </div>
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143068">
+                  <p className="leading-[18px]">10%</p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col gap-[6px] items-center justify-center pb-[9px] pl-[9px] pr-[10px] relative shrink-0" data-node-id="25708:143069" data-name="item">
+              <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] w-[28px]" data-node-id="25708:143070">
+                <p className="leading-[18px]">脂肪</p>
+              </div>
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="25708:143071" data-name="内容">
+                <div className="[word-break:break-word] content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[9px] items-start leading-[0] not-italic relative shrink-0 text-[#4d4d4d] text-[14px] text-center w-full" data-node-id="25708:143072">
+                  <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143073">
+                    <p className="leading-[18px]">30g</p>
+                  </div>
+                  <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143074">
+                    <p className="leading-[18px]">10%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[6px] items-center justify-center leading-[0] not-italic pb-[9px] pl-[9px] pr-[10px] relative shrink-0 text-[14px] text-center" data-node-id="25708:143075" data-name="item">
+              <div className="flex flex-col justify-center relative shrink-0 text-[#1a1a1a] whitespace-nowrap" data-node-id="25708:143076">
+                <p className="leading-[18px] mb-0">碳水</p>
+                <p className="leading-[18px]">化合物</p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 text-[#4d4d4d] w-full" data-node-id="25708:143077" data-name="内容">
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143078">
+                  <p className="leading-[18px]">30g</p>
+                </div>
+                <div className="flex flex-col justify-center relative shrink-0 w-full" data-node-id="25708:143079">
+                  <p className="leading-[18px]">10%</p>
+                </div>
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col font-['PingFang_SC:Regular'] gap-[6px] items-center justify-center leading-[0] not-italic pb-[9px] pl-[9px] pr-[10px] relative shrink-0 text-[14px] text-center" data-node-id="25708:143080" data-name="item">
+              <div className="flex flex-col h-[36px] justify-center relative shrink-0 text-[#1a1a1a] w-[14px]" data-node-id="25708:143081">
+                <p className="leading-[16px]">钠</p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 text-[#4d4d4d] w-full" data-node-id="25708:143082" data-name="内容">
+                <div className="flex flex-col justify-center relative shrink-0 whitespace-nowrap" data-node-id="25708:143083">
+                  <p className="leading-[18px]">689mg</p>
+                </div>
+                <div className="flex flex-col justify-center min-w-full relative shrink-0 w-[min-content]" data-node-id="25708:143084">
+                  <p className="leading-[18px]">10%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-gradient-to-l col-1 from-[#fafafc] h-[108px] ml-[299px] mt-0 relative row-1 to-[rgba(250,250,252,0)] w-[40px]" data-node-id="25708:143085" data-name="右侧渐变" />
+        </div>
+      </div>
+      <div className="content-stretch flex gap-[18px] items-center relative shrink-0 w-[339px]" data-node-id="25708:143086" data-name="营养特征">
+        <div className="content-stretch flex gap-[3px] items-center justify-end relative shrink-0" data-node-id="25708:143087" data-name="特点1">
+          <div className="relative shrink-0 size-[10px]" data-node-id="25708:143088" data-name="勾">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+          </div>
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143089">
+            <p className="leading-[16px]">高蛋白</p>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[3px] items-center justify-end relative shrink-0" data-node-id="25708:143090" data-name="特点2">
+          <div className="relative shrink-0 size-[10px]" data-node-id="25708:143091" data-name="勾">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+          </div>
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143092">
+            <p className="leading-[16px]">低脂</p>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[9px] items-center relative shrink-0" data-node-id="25708:143093" data-name="特点3">
+          <div className="content-stretch flex gap-[3px] items-center justify-end relative shrink-0" data-node-id="25708:143094" data-name="特点3">
+            <div className="relative shrink-0 size-[10px]" data-node-id="25708:143095" data-name="勾">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+            </div>
+            <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143096">
+              <p className="leading-[16px]">低碳水</p>
+            </div>
+          </div>
+          <div className="relative shrink-0 size-[16px]" data-node-id="25708:143097" data-name="Info circle">
+            <div className="absolute contents left-[2px] top-[2px]" data-node-id="I25708:143097;1041:23395" data-name="Info circle">
+              <div className="absolute border border-[#00b740] border-solid left-[2px] rounded-[8px] size-[12px] top-[2px]" data-node-id="I25708:143097;1041:23396" />
+              <div className="absolute bottom-[31.25%] left-[43.75%] right-1/2 top-[28.13%]" data-node-id="I25708:143097;1041:23397">
+                <div className="absolute inset-[-7.69%_-50%]">
+                  <img alt="" className="block max-w-none size-full" src={imgGroup216} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

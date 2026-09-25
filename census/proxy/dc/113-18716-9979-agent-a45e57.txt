@@ -1,0 +1,40 @@
+const imgBg = "http://localhost:3845/assets/6c78292325b1b7c3746e14a57576e9ab43d264ca.svg";
+const imgUp = "http://localhost:3845/assets/5de16fedf2d41ab78ed1b566d978af8cc5331624.svg";
+const imgVector = "http://localhost:3845/assets/7483c571a4876018208fab6e64a9cf57292d4a83.svg";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || "h-[18px] relative w-[80px]"} data-node-id="18716:9979" data-name="配料干净">
+      <div className="absolute contents left-0 top-px" data-node-id="18716:9980">
+        <div className="absolute h-[15px] left-[9.24px] top-[3px] w-[70.761px]" data-node-id="18716:9981" data-name="bg">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgBg} />
+        </div>
+        <div className="absolute content-stretch flex gap-px items-center left-[19px] top-[4px]" data-node-id="18716:9982">
+          <p className="[word-break:break-word] font-['Roboto:SemiBold'] font-semibold leading-[13px] relative shrink-0 text-[12px] text-center text-white whitespace-nowrap" data-node-id="18716:9983" style={{ fontVariationSettings: '"wdth" 100' }}>
+            配料干净
+          </p>
+          <div className="flex items-center justify-center relative shrink-0 size-[10px]" data-node-id="18716:9984">
+            <div className="-rotate-90 -scale-y-100 flex-none">
+              <div className="relative size-[10px]" data-name="Up 2">
+                <div className="absolute h-[2.5px] left-[1.87px] top-[3.75px] w-[6.25px]" data-node-id="I18716:9984;1052:23594" data-name="Up">
+                  <div className="absolute inset-[-14.39%_-8%_-20%_-8%]">
+                    <img alt="" className="block max-w-none size-full" src={imgUp} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="absolute h-[16.5px] left-0 top-px w-[14px]" data-node-id="18716:9985" data-name="Vector">
+          <div className="absolute inset-[-1.89%_-1.79%_-1.52%_-1.79%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Component1() {
+  return <Component className="relative size-full" />;
+}

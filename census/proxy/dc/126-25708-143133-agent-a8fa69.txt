@@ -1,0 +1,53 @@
+const imgRight = "http://localhost:3845/assets/2db81303085e5a531d3718c4e67ac1187662274d.svg";
+
+export default function Component() {
+  return (
+    <div className="bg-white content-stretch flex flex-col gap-[12px] items-start overflow-clip pb-[12px] pt-[18px] px-[9px] relative rounded-[12px] size-full" data-node-id="25708:143133" data-name="常见问题">
+      <div className="content-stretch flex gap-[227px] items-center relative shrink-0 w-full" data-node-id="25708:143134" data-name="标题">
+        <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] gap-[4px] items-baseline min-w-px not-italic relative whitespace-nowrap" data-node-id="25708:143135" data-name="左侧标题">
+          <p className="font-['PingFang_SC:Medium'] leading-[18px] relative shrink-0 text-[#1a1a1a] text-[16px]" data-node-id="25708:143136">
+            常见问题
+          </p>
+          <p className="font-['PingFang_SC:Regular'] leading-[14px] relative shrink-0 text-[#4d4d4d] text-[12px]" data-node-id="25708:143137">
+            (6)
+          </p>
+        </div>
+        <div className="flex items-center justify-center relative shrink-0" data-node-id="25708:143138">
+          <div className="-scale-y-100 flex-none">
+            <div className="relative size-[12px]" data-name="Right">
+              <div className="absolute h-[7.5px] left-[4.5px] top-[2.25px] w-[3px]" data-node-id="I25708:143138;1052:23600" data-name="Right">
+                <div className="absolute inset-[-6.67%_-11.05%_-6.67%_-16.67%]">
+                  <img alt="" className="block max-w-none size-full" src={imgRight} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="bg-[#fafafc] content-stretch flex flex-col gap-[3px] items-start px-[9px] py-[12px] relative rounded-[12px] shrink-0 w-full" data-node-id="25708:143139" data-name="常见问题内容">
+        <div className="content-stretch flex gap-[6px] items-center relative shrink-0 w-full" data-node-id="25708:143140" data-name="问题">
+          <div className="bg-[#ffb51c] content-stretch flex flex-col items-center justify-center py-[3px] relative rounded-[4px] shrink-0 size-[16px]" data-node-id="25708:143141" data-name="问题标签">
+            <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap" data-node-id="25708:143142">
+              <p className="leading-[12px]">问</p>
+            </div>
+          </div>
+          <div className="[word-break:break-word] flex flex-[1_0_0] flex-col font-['PingFang_SC:Medium'] h-[22px] justify-center leading-[0] min-w-px not-italic relative text-[#1a1a1a] text-[14px]" data-node-id="25708:143143">
+            <p className="leading-[16px]">如皋圆萝卜可以生吃吗？</p>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[6px] items-start relative shrink-0 w-full" data-node-id="25708:143144" data-name="回答">
+          <div className="content-stretch flex items-center py-[3.5px] relative shrink-0" data-node-id="25708:143145" data-name="回答标签">
+            <div className="bg-[#2eb057] content-stretch flex flex-col items-center justify-center py-[3px] relative rounded-[4px] shrink-0 size-[16px]" data-node-id="25708:143146" data-name="回答标签">
+              <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap" data-node-id="25708:143147">
+                <p className="leading-[12px]">答</p>
+              </div>
+            </div>
+          </div>
+          <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Regular'] leading-[22px] min-w-px not-italic relative text-[#4d4d4d] text-[14px]" data-node-id="25708:143148">
+            如皋圆萝卜以甜著称，有“赛雪梨”的说法，味道沁甜，可以去皮生吃，带皮吃会有点辣哦～
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

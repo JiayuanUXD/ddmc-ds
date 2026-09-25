@@ -1,0 +1,92 @@
+const img = "http://localhost:3845/assets/c7695d457e64ca0876bb0caa491bff05fb214634.png";
+
+export default function Component() {
+  return (
+    <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] size-full" data-node-id="25708:143256" data-name="图文详情">
+      <div className="bg-white content-stretch flex flex-col items-start pt-[18px] px-[18px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-[375px]" data-node-id="25708:143257" data-name="详情list组">
+        <div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start pb-[12px] relative shrink-0 w-[339px]" data-node-id="I25708:143257;10788:29936" data-name="标题">
+          <p className="[word-break:break-word] font-['PingFang_SC:Medium'] leading-[18px] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] w-[34px]" data-node-id="I25708:143257;10788:29937">
+            详情
+          </p>
+        </div>
+        <div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start py-[9px] relative shrink-0" data-node-id="I25708:143257;10788:29957" data-name="list">
+          <div className="content-stretch flex items-baseline relative shrink-0 w-[339px]" data-node-id="I25708:143257;10788:29958">
+            <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[18px] not-italic relative shrink-0 text-[#4d4d4d] text-[14px] w-[90px]" data-node-id="I25708:143257;10788:29959">
+              生产日期
+            </p>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-[251px]" data-node-id="I25708:143257;10788:29960">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[0px] w-[249px]" data-node-id="I25708:143257;10788:29961">
+                <span className="leading-[16px] text-[14px]">2022年12月01日</span>
+                <span className="leading-[16px] text-[#808080] text-[12px]">（时间以实物为准）</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start py-[9px] relative shrink-0" data-node-id="I25708:143257;10788:29962" data-name="list">
+          <div className="content-stretch flex items-baseline relative shrink-0" data-node-id="I25708:143257;10788:29963">
+            <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[18px] not-italic relative shrink-0 text-[#4d4d4d] text-[14px] w-[90px]" data-node-id="I25708:143257;10788:29964">
+              保质期
+            </p>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-[249px]" data-node-id="I25708:143257;10788:29965">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[16px] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] w-[249px]" data-node-id="I25708:143257;10788:29966">
+                5天
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start py-[9px] relative shrink-0" data-node-id="I25708:143257;10788:29967" data-name="list">
+          <div className="content-stretch flex items-baseline relative shrink-0" data-node-id="I25708:143257;10788:29968">
+            <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[18px] not-italic relative shrink-0 text-[#4d4d4d] text-[14px] w-[90px]" data-node-id="I25708:143257;10788:29969">
+              净含量
+            </p>
+            <div className="content-stretch flex gap-[30px] items-start relative shrink-0 w-[249px]" data-node-id="I25708:143257;10788:29970">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[16px] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="I25708:143257;10788:29971">
+                300g
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start py-[9px] relative shrink-0" data-node-id="I25708:143257;10788:29975" data-name="list">
+          <div className="content-stretch flex items-baseline relative shrink-0" data-node-id="I25708:143257;10788:29976">
+            <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[18px] not-italic relative shrink-0 text-[#4d4d4d] text-[14px] w-[90px]" data-node-id="I25708:143257;10788:29977">
+              保存条件
+            </p>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-[249px]" data-node-id="I25708:143257;10788:29978">
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[16px] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] w-[249px]" data-node-id="I25708:143257;10788:29979">
+                冷藏
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col items-start py-[9px] relative shrink-0" data-node-id="I25708:143257;10788:29980" data-name="list">
+          <div className="[word-break:break-word] content-stretch flex font-['PingFang_SC:Regular'] items-baseline not-italic relative shrink-0" data-node-id="I25708:143257;10788:29981">
+            <p className="leading-[18px] relative shrink-0 text-[#4d4d4d] text-[14px] w-[90px]" data-node-id="I25708:143257;10788:29982">
+              产地
+            </p>
+            <div className="content-stretch flex flex-col gap-[9px] items-start relative shrink-0 w-[249px]" data-node-id="I25708:143257;10788:29983">
+              <p className="leading-[0] relative shrink-0 text-[#1a1a1a] text-[0px] w-[249px]" data-node-id="I25708:143257;10788:29984">
+                <span className="leading-[16px] text-[14px]">海口市</span>
+                <span className="leading-[16px] text-[#808080] text-[12px]">（原料产地）</span>
+              </p>
+              <p className="leading-[14px] relative shrink-0 text-[#808080] text-[12px] w-[249px]" data-node-id="I25708:143257;10788:29985">
+                具体产地以实际购买商品批次为准
+              </p>
+              <p className="leading-[0] relative shrink-0 text-[#1a1a1a] text-[0px] w-[249px]" data-node-id="I25708:143257;10788:29986">
+                <span className="leading-[16px] text-[14px]">上海市</span>
+                <span className="leading-[16px] text-[#808080] text-[12px]">（加工产地）</span>
+              </p>
+              <p className="leading-[14px] relative shrink-0 text-[#808080] text-[12px] w-[249px]" data-node-id="I25708:143257;10788:29987">
+                具体产地以实际购买商品批次为准
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="h-[350px] relative shrink-0 w-[375px]" data-node-id="25708:143258" data-name="详情图">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img alt="" className="absolute h-[232%] left-0 max-w-none top-[-92.57%] w-full" src={img} />
+        </div>
+      </div>
+    </div>
+  );
+}

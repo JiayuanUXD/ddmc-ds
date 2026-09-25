@@ -1,0 +1,1023 @@
+{
+  "decisions": [
+    {
+      "group": "spacing",
+      "key": "3",
+      "count": 91,
+      "outcome": "exact",
+      "target": "3",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "6",
+      "count": 73,
+      "outcome": "exact",
+      "target": "6",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "9",
+      "count": 69,
+      "outcome": "exact",
+      "target": "9",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#1A1A1A",
+      "count": 44,
+      "outcome": "exact",
+      "target": "#1A1A1A",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FFFFFF",
+      "count": 27,
+      "outcome": "exact",
+      "target": "#FFFFFF",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "3",
+      "count": 26,
+      "outcome": "exact",
+      "target": "3",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "12",
+      "count": 25,
+      "outcome": "exact",
+      "target": "12",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|11|14|0",
+      "count": 21,
+      "outcome": "exact",
+      "target": "PingFang SC|400|11|14|0",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "12",
+      "count": 19,
+      "outcome": "exact",
+      "target": "12",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#4D4D4D",
+      "count": 18,
+      "outcome": "exact",
+      "target": "#4D4D4D",
+      "distance": 0
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "0.5",
+      "count": 18,
+      "outcome": "exact",
+      "target": "0.5",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#00B740",
+      "count": 17,
+      "outcome": "exact",
+      "target": "#00B740",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|14|16|0",
+      "count": 16,
+      "outcome": "exact",
+      "target": "PingFang SC|400|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "18",
+      "count": 14,
+      "outcome": "exact",
+      "target": "18",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FF3133",
+      "count": 13,
+      "outcome": "exact",
+      "target": "#FF3133",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "2",
+      "count": 13,
+      "outcome": "exact",
+      "target": "2",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "6",
+      "count": 11,
+      "outcome": "exact",
+      "target": "6",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#B3E9C6",
+      "count": 8,
+      "outcome": "exact",
+      "target": "#B3E9C6",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#F2FBF5",
+      "count": 8,
+      "outcome": "exact",
+      "target": "#F2FBF5",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FFC1C2",
+      "count": 8,
+      "outcome": "exact",
+      "target": "#FFC1C2",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FFF5F5",
+      "count": 8,
+      "outcome": "exact",
+      "target": "#FFF5F5",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "10",
+      "count": 8,
+      "outcome": "exact",
+      "target": "10",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|16|18|0",
+      "count": 8,
+      "outcome": "exact",
+      "target": "PingFang SC|500|16|18|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#808080",
+      "count": 7,
+      "outcome": "exact",
+      "target": "#808080",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|12|14|0",
+      "count": 7,
+      "outcome": "exact",
+      "target": "PingFang SC|400|12|14|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#E6E6E6",
+      "count": 6,
+      "outcome": "exact",
+      "target": "#E6E6E6",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#FAFAFC",
+      "count": 6,
+      "outcome": "auto",
+      "target": "#FFFFFF",
+      "distance": 1.44
+    },
+    {
+      "group": "radius",
+      "key": "100",
+      "count": 5,
+      "outcome": "exact",
+      "target": "100",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "4",
+      "count": 5,
+      "outcome": "exact",
+      "target": "4",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|14|18|0",
+      "count": 5,
+      "outcome": "exact",
+      "target": "PingFang SC|400|14|18|0",
+      "distance": 0
+    },
+    {
+      "group": "radius",
+      "key": "4",
+      "count": 4,
+      "outcome": "exact",
+      "target": "4",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|14|16|0",
+      "count": 4,
+      "outcome": "exact",
+      "target": "PingFang SC|500|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#333333",
+      "count": 3,
+      "outcome": "exact",
+      "target": "#333333",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "1.5",
+      "count": 3,
+      "outcome": "exact",
+      "target": "1.5",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "2.5",
+      "count": 3,
+      "outcome": "exact",
+      "target": "2.5",
+      "distance": 0
+    },
+    {
+      "group": "spacing",
+      "key": "5",
+      "count": 3,
+      "outcome": "exact",
+      "target": "5",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|10|12|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "PingFang SC|400|10|12|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|14|22|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "PingFang SC|400|14|22|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|10|12|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "PingFang SC|500|10|12|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|16|18|0",
+      "count": 3,
+      "outcome": "exact",
+      "target": "unknown|400|16|18|0",
+      "distance": 0
+    },
+    {
+      "group": "color",
+      "key": "#B28E60",
+      "count": 2,
+      "outcome": "pending",
+      "target": "#808080",
+      "distance": 19.74
+    },
+    {
+      "group": "radius",
+      "key": "1.69",
+      "count": 2,
+      "outcome": "pending",
+      "target": "3",
+      "distance": 1.31
+    },
+    {
+      "group": "spacing",
+      "key": "15",
+      "count": 2,
+      "outcome": "pending",
+      "target": "12",
+      "distance": 3
+    },
+    {
+      "group": "spacing",
+      "key": "24",
+      "count": 2,
+      "outcome": "pending",
+      "target": "18",
+      "distance": 6
+    },
+    {
+      "group": "spacing",
+      "key": "3.5",
+      "count": 2,
+      "outcome": "auto",
+      "target": "3",
+      "distance": 0.5
+    },
+    {
+      "group": "radius",
+      "key": "8",
+      "count": 2,
+      "outcome": "pending",
+      "target": "6",
+      "distance": 2
+    },
+    {
+      "group": "shadow",
+      "key": "DROP_SHADOW|0,2,0,0|#C14500",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|10|11|0",
+      "count": 2,
+      "outcome": "auto",
+      "target": "PingFang SC|500|10|12|0",
+      "distance": 1
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|0|16|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|14|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "zihunbudingti|400|24|auto|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "color",
+      "key": "#218F47",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#00B740",
+      "distance": 13.18
+    },
+    {
+      "group": "color",
+      "key": "#2EB057",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#00B740",
+      "distance": 4.19
+    },
+    {
+      "group": "color",
+      "key": "#763900",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#4D4D4D",
+      "distance": 23.6
+    },
+    {
+      "group": "color",
+      "key": "#BE7022",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FF3133",
+      "distance": 23.27
+    },
+    {
+      "group": "color",
+      "key": "#E6F8EC",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#F2FBF5",
+      "distance": 4.57
+    },
+    {
+      "group": "color",
+      "key": "#E8F9EE",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#F2FBF5",
+      "distance": 3.99
+    },
+    {
+      "group": "color",
+      "key": "#F5F5F5",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFFFFF",
+      "distance": 2.01
+    },
+    {
+      "group": "color",
+      "key": "#F8F8F9",
+      "count": 1,
+      "outcome": "auto",
+      "target": "#FFFFFF",
+      "distance": 1.49
+    },
+    {
+      "group": "color",
+      "key": "#FEF2E5",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFF5F5",
+      "distance": 6.25
+    },
+    {
+      "group": "color",
+      "key": "#FF3333",
+      "count": 1,
+      "outcome": "auto",
+      "target": "#FF3133",
+      "distance": 0.27
+    },
+    {
+      "group": "color",
+      "key": "#FF3333@0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "color",
+      "key": "#FF4E15",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FF3133",
+      "distance": 9.27
+    },
+    {
+      "group": "color",
+      "key": "#FFB51C",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#E6E6E6",
+      "distance": 29.66
+    },
+    {
+      "group": "color",
+      "key": "#FFC745@0.1",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "color",
+      "key": "#FFDBB4",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFF5F5",
+      "distance": 15.84
+    },
+    {
+      "group": "color",
+      "key": "#FFEAD3",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#FFF5F5",
+      "distance": 10.11
+    },
+    {
+      "group": "color",
+      "key": "#FFF4CB",
+      "count": 1,
+      "outcome": "pending",
+      "target": "#F2FBF5",
+      "distance": 13.32
+    },
+    {
+      "group": "color",
+      "key": "#FFFFFF@0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "opacity",
+      "key": "0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "0.6",
+      "count": 1,
+      "outcome": "pending",
+      "target": "0.5",
+      "distance": 0.1
+    },
+    {
+      "group": "spacing",
+      "key": "0.89",
+      "count": 1,
+      "outcome": "auto",
+      "target": "1.5",
+      "distance": 0.61
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "1",
+      "count": 1,
+      "outcome": "pending",
+      "target": "0.5",
+      "distance": 0.5
+    },
+    {
+      "group": "spacing",
+      "key": "11",
+      "count": 1,
+      "outcome": "auto",
+      "target": "10",
+      "distance": 1
+    },
+    {
+      "group": "radius",
+      "key": "13",
+      "count": 1,
+      "outcome": "auto",
+      "target": "12",
+      "distance": 1
+    },
+    {
+      "group": "spacing",
+      "key": "14",
+      "count": 1,
+      "outcome": "pending",
+      "target": "12",
+      "distance": 2
+    },
+    {
+      "group": "radius",
+      "key": "14",
+      "count": 1,
+      "outcome": "pending",
+      "target": "12",
+      "distance": 2
+    },
+    {
+      "group": "radius",
+      "key": "22",
+      "count": 1,
+      "outcome": "pending",
+      "target": "12",
+      "distance": 10
+    },
+    {
+      "group": "spacing",
+      "key": "227",
+      "count": 1,
+      "outcome": "pending",
+      "target": "18",
+      "distance": 209
+    },
+    {
+      "group": "radius",
+      "key": "3.33",
+      "count": 1,
+      "outcome": "auto",
+      "target": "3",
+      "distance": 0.33
+    },
+    {
+      "group": "spacing",
+      "key": "30",
+      "count": 1,
+      "outcome": "pending",
+      "target": "18",
+      "distance": 12
+    },
+    {
+      "group": "spacing",
+      "key": "69",
+      "count": 1,
+      "outcome": "pending",
+      "target": "18",
+      "distance": 51
+    },
+    {
+      "group": "spacing",
+      "key": "8",
+      "count": 1,
+      "outcome": "auto",
+      "target": "9",
+      "distance": 1
+    },
+    {
+      "group": "radius",
+      "key": "9",
+      "count": 1,
+      "outcome": "pending",
+      "target": "6",
+      "distance": 3
+    },
+    {
+      "group": "typography",
+      "key": "Alimama FangYuanTi VF|700|13|18|0.6",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|10|12|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|13|17.39|-0.13",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|14|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|9|8|0.63",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "shadow",
+      "key": "DROP_SHADOW|0,0,0.5,0|#275FED@0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "shadow",
+      "key": "DROP_SHADOW|0,0,4,0|#000000@0.3",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "FZCuYuan-M03S|400|10|10.5|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#01784C:0.02,#015F42:0.86@105",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#3F72F2:0.18,#265BE1:0.96@164",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FAFAFC:0,#FAFAFC@0:1@270",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|0|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|0|16|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|10|10|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "PingFang SC|400|10|12|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|12|16|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "PingFang SC|400|12|14|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|16|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|400|16|22|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|11|11|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|500|12|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|600|0|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|600|16|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|600|6.5|6.55|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "PingFang SC|600|8|7.9|0.56",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "Roboto|600|12|13|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|16|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|18|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|20|20|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|28|36|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    }
+  ],
+  "coverage": [
+    {
+      "group": "color",
+      "total": 193,
+      "exact": 167,
+      "auto": 8,
+      "pending": 18,
+      "coverage": 0.9067
+    },
+    {
+      "group": "gradient",
+      "total": 10,
+      "exact": 0,
+      "auto": 0,
+      "pending": 10,
+      "coverage": 0
+    },
+    {
+      "group": "typography",
+      "total": 104,
+      "exact": 73,
+      "auto": 2,
+      "pending": 29,
+      "coverage": 0.7212
+    },
+    {
+      "group": "spacing",
+      "total": 320,
+      "exact": 307,
+      "auto": 5,
+      "pending": 8,
+      "coverage": 0.975
+    },
+    {
+      "group": "radius",
+      "total": 74,
+      "exact": 65,
+      "auto": 2,
+      "pending": 7,
+      "coverage": 0.9054
+    },
+    {
+      "group": "size.strokeWeight",
+      "total": 20,
+      "exact": 18,
+      "auto": 0,
+      "pending": 2,
+      "coverage": 0.9
+    },
+    {
+      "group": "shadow",
+      "total": 4,
+      "exact": 0,
+      "auto": 0,
+      "pending": 4,
+      "coverage": 0
+    },
+    {
+      "group": "opacity",
+      "total": 1,
+      "exact": 0,
+      "auto": 0,
+      "pending": 1,
+      "coverage": 0
+    }
+  ],
+  "overall": 0.8912
+}

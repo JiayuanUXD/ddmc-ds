@@ -1,0 +1,31 @@
+const imgLine = "http://localhost:3845/assets/e881554ae3ded215edb8d3cc0e9efd9eb3309960.svg";
+
+export default function Component() {
+  return (
+    <div className="relative size-full" data-node-id="25708:143278" data-name="猜你喜欢标题">
+      <div className="[word-break:break-word] absolute flex flex-col font-['PingFang_SC:Regular'] inset-[0_40.62%_0_40.9%] justify-center leading-[0] not-italic text-[#1a1a1a] text-[16px] text-center" data-node-id="I25708:143278;4321:150671">
+        <p className="leading-[22px]">猜你喜欢</p>
+      </div>
+      <div className="absolute flex inset-[44.92%_60.88%_39.37%_37.54%] items-center justify-center" data-node-id="I25708:143278;4321:150672" style={{ containerType: "size" }}>
+        <div className="-rotate-45 flex-none h-[hypot(50cqw,50cqh)] w-[hypot(50cqw,-50cqh)]">
+          <div className="bg-[#4d4d4d] relative rounded-[0.5px] size-full" data-name="Rectangle" />
+        </div>
+      </div>
+      <div className="absolute flex inset-[44.92%_37.35%_39.37%_61.06%] items-center justify-center" data-node-id="I25708:143278;4321:150673" style={{ containerType: "size" }}>
+        <div className="-rotate-45 flex-none h-[hypot(50cqw,50cqh)] w-[hypot(50cqw,-50cqh)]">
+          <div className="bg-[#4d4d4d] relative rounded-[0.5px] size-full" data-name="Rectangle" />
+        </div>
+      </div>
+      <div className="absolute inset-[52.78%_0_47.22%_65.27%]" data-node-id="I25708:143278;4321:150674" data-name="Line">
+        <div className="absolute inset-[-0.5px_0_0_0]">
+          <img alt="" className="block max-w-none size-full" src={imgLine} />
+        </div>
+      </div>
+      <div className="absolute inset-[52.78%_65.27%_47.22%_0]" data-node-id="I25708:143278;4321:150675" data-name="Line">
+        <div className="absolute inset-[-0.5px_0_0_0]">
+          <img alt="" className="block max-w-none size-full" src={imgLine} />
+        </div>
+      </div>
+    </div>
+  );
+}

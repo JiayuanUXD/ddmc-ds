@@ -1,0 +1,93 @@
+const img = "http://localhost:3845/assets/bfcd7def8ae2fbfb58df0360e140389a2b7c2602.png";
+const img1 = "http://localhost:3845/assets/660171c342190fbc40db68b6f8124d1a3a09a745.svg";
+const img2 = "http://localhost:3845/assets/29e330e72a622c269f308ef1bb19e3a2988a34a1.svg";
+const imgIntersect = "http://localhost:3845/assets/65ec62aef02b00c61a96a9850be4ba71c39ccdd5.svg";
+const imgMaskGroup = "http://localhost:3845/assets/8b840f620014164201020dd7794cf44b319c1745.svg";
+const img3 = "http://localhost:3845/assets/dc24d17a5fdb61f7dfe61f34c2ceed53d5ff16b8.svg";
+const imgVector = "http://localhost:3845/assets/95dedf3d2c4600ac3d593c205620dad4c1817964.svg";
+const imgRight = "http://localhost:3845/assets/9f138d3c61f56d28386202fb9837a6a1944d6c3f.svg";
+const imgFrame1312321727 = "http://localhost:3845/assets/104b1542b38f77515a065e65d76408bcfec7dd6b.svg";
+
+function Frame({ className }: { className?: string }) {
+  return (
+    <div className={className || "content-stretch flex items-start justify-center relative w-[18px]"} data-node-id="18716:9848">
+      <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="18716:9849">
+        <div className="col-1 h-[18px] ml-0 mt-0 relative row-1 w-[15.75px]" data-node-id="18716:9850" data-name="外框">
+          <div className="absolute inset-[-0.89%_-1.53%_-1.34%_-1.53%]">
+            <img alt="" className="block max-w-none size-full" height="18.401" src={img} width="16.231" />
+          </div>
+        </div>
+        <div className="col-1 h-[15.75px] ml-[1.13px] mt-[1.13px] relative row-1 w-[13.5px]" data-node-id="18716:9851" data-name="外描边">
+          <div className="absolute inset-[-1.65%_-2.55%_-2.18%_-2.55%]">
+            <img alt="" className="block max-w-none size-full" src={img1} />
+          </div>
+        </div>
+        <div className="col-1 h-[15.75px] ml-[1.13px] mt-[1.13px] relative row-1 w-[13.5px]" data-node-id="18716:9852" data-name="底色">
+          <div className="absolute inset-[0.53%_0_0_0]">
+            <img alt="" className="block max-w-none size-full" src={img2} />
+          </div>
+        </div>
+        <div className="col-1 h-[13.521px] ml-[1.13px] mt-[1.21px] relative row-1 w-[8.682px]" data-node-id="18716:9853" data-name="Intersect">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIntersect} />
+        </div>
+        <div className="col-1 h-[15.75px] ml-[1.13px] mt-[1.13px] relative row-1 w-[13.5px]" data-node-id="18716:9857" data-name="Mask group">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMaskGroup} />
+        </div>
+        <div className="col-1 h-[15.75px] ml-[1.13px] mt-[1.13px] relative row-1 w-[13.5px]" data-node-id="18716:9867" data-name="描边">
+          <div className="absolute inset-[0.53%_0_0_0]">
+            <img alt="" className="block max-w-none size-full" src={img3} />
+          </div>
+        </div>
+        <div className="col-1 h-[5.969px] ml-[4.96px] mt-[5.84px] relative row-1 w-[6.672px]" data-node-id="18716:9868" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Vega() {
+  return (
+    <div className="border-[0.5px] border-solid border-white content-stretch flex flex-col gap-[10px] items-center justify-center overflow-clip pb-[12px] pt-[14px] px-[9px] relative rounded-[12px] size-full" data-node-id="25708:142952" style={{ backgroundImage: "linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%), linear-gradient(-88.62111164767063deg, rgb(236, 254, 243) 31.842%, rgb(217, 249, 229) 101.68%)" }} data-name="Vega">
+      <div className="content-stretch flex gap-[6px] items-end relative shrink-0 w-full" data-node-id="25708:142953">
+        <Frame className="content-stretch flex items-start justify-center relative shrink-0 w-[18px]" />
+        <p className="[word-break:break-word] bg-clip-text flex-[1_0_0] font-['Alimama_FangYuanTi_VF:Bold-Round'] leading-[18px] min-w-px not-italic relative text-[13px] text-[transparent] tracking-[0.6px]" data-node-id="25708:142955" style={{ backgroundImage: "linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(90deg, rgb(0, 123, 64) 0%, rgb(0, 146, 76) 100%)" }}>
+          叮咚品控 安心溯源
+        </p>
+        <div className="flex items-center justify-center relative shrink-0" data-node-id="25708:142956">
+          <div className="-scale-y-100 flex-none">
+            <div className="relative size-[16px]" data-name="Right 2">
+              <div className="absolute h-[10px] left-[6px] top-[3px] w-[4px]" data-node-id="I25708:142956;1041:24118" data-name="Right">
+                <div className="absolute inset-[-5%_-6.88%_-5%_-12.5%]">
+                  <img alt="" className="block max-w-none size-full" src={imgRight} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col gap-[9px] items-center pl-px pr-[3px] relative shrink-0 w-full" data-node-id="25708:142957">
+        <div className="h-[5px] relative shrink-0 w-[291px]" data-node-id="25708:142958">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1312321727} />
+        </div>
+        <div className="[word-break:break-word] content-stretch flex font-['PingFang_SC:Regular'] items-center justify-between leading-[0] not-italic relative shrink-0 text-[#4d4d4d] text-[12px] w-full whitespace-nowrap" data-node-id="25708:142968">
+          <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142969">
+            <p className="leading-[16px]">产地采收</p>
+          </div>
+          <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142970">
+            <p className="leading-[16px]">供应商发货</p>
+          </div>
+          <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142971">
+            <p className="leading-[16px]">大仓检测</p>
+          </div>
+          <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142972">
+            <p className="leading-[16px]">前置仓收货</p>
+          </div>
+          <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142973">
+            <p className="leading-[16px]">品控合格上架</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

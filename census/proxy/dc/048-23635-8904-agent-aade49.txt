@@ -1,0 +1,596 @@
+const imgButton = "http://localhost:3845/assets/67d8be10330264c4a7933e6fb2f9941e0abbc53b.svg";
+const imgButton1 = "http://localhost:3845/assets/cff30af23493b993a6227f25138f228fd5046e17.svg";
+const imgButtonText = "http://localhost:3845/assets/af2ca821c4ea12783df0088aa20326d03c110b79.svg";
+const imgSquircle = "http://localhost:3845/assets/05ed0ca89b7cc85086eeb7c3eabc6f4f1a42f952.svg";
+const imgButton1 = "http://localhost:3845/assets/cff30af23493b993a6227f25138f228fd5046e17.svg";
+const imgV = "http://localhost:3845/assets/014de181e55668258010c5c70b07c84677218522.svg";
+const imgGroup14 = "http://localhost:3845/assets/8cd7f5e0d6099dcad66e9c8027fc172dbd874766.svg";
+const img8 = "http://localhost:3845/assets/fe381ea9591077ee51d15181e78c7b593174c564.svg";
+const imgGroup15 = "http://localhost:3845/assets/b38b6f40fbc1ffd64655d5221d16727efc984785.svg";
+const imgRectangle2104 = "http://localhost:3845/assets/820d7ef01c993c36521bac1fd54cfcd20ae96fcf.svg";
+const imgVolumeDown = "http://localhost:3845/assets/4111247dd9db61eaa659bae648d0ffe92fb0764c.svg";
+const img = "http://localhost:3845/assets/d09dbc588256ed46365cffb1b6c9cafaca316175.png";
+const imgGroup100 = "http://localhost:3845/assets/90c14893e4cd06c2bf5da65fb68fd510749265c3.svg";
+const img1 = "http://localhost:3845/assets/ca6a0b02b0284348ab438c2b057b368de813a206.svg";
+const img2 = "http://localhost:3845/assets/7785e60303b439185ac262bfc1936acec31b48c2.svg";
+const imgVector = "http://localhost:3845/assets/47463d21b144caf31d21b5d96f944a9323c1af24.svg";
+const imgVector1 = "http://localhost:3845/assets/6b150e644c367662cf43edc973cc327a4ac8b339.svg";
+const imgVector2 = "http://localhost:3845/assets/d52773b7ab99f75fc10d35fd3968a9419e718cb4.svg";
+const imgVector3 = "http://localhost:3845/assets/4b85fbbce7d8eb44f66d2588a9d3301e77261a43.svg";
+const imgVector4 = "http://localhost:3845/assets/65aeab351598e089ab70f5f624d46e8148f0ece4.svg";
+const imgVector5 = "http://localhost:3845/assets/33d831e5136397517f90d6dbbca9181ae0c3b12e.svg";
+const imgVector6 = "http://localhost:3845/assets/10f9fc0eecbdc0f2581afd021e9368332a4d2ec5.svg";
+const imgVector7 = "http://localhost:3845/assets/ff733eb482acf2ef0bb2d6eacbd6cb7385a7e07a.svg";
+const imgVector8 = "http://localhost:3845/assets/8a4446235ae3c2014b9c31ad7f3af80ef454c4cf.svg";
+const imgVector9 = "http://localhost:3845/assets/17b80559c094758bdc8c6ba8190a915cc2dc5817.svg";
+const imgVector10 = "http://localhost:3845/assets/db81314edc918c2c3b3cf9437b2488a11ac24cda.svg";
+const imgVector11 = "http://localhost:3845/assets/354180f5fe2a1ca8a15a1db32a1b44fec045c8b9.svg";
+const img3 = "http://localhost:3845/assets/bb7aaafab03305e9dd5749f05f65838c63cba647.svg";
+type ComponentProps = {
+  className?: string;
+  property2?: "黑夜";
+  propValue?: "购物车" | "按钮";
+};
+
+function Component({ className, property2 = "黑夜", propValue = "购物车" }: ComponentProps) {
+  const isAnd = propValue === "按钮" && property2 === "黑夜";
+  return (
+    <div className={className || `relative ${isAnd ? "content-stretch flex flex-col h-[24px] items-start w-[53px]" : "h-[26px] w-[62px]"}`} id={isAnd ? "node-23635_8897" : "node-23635_8894"}>
+      {propValue === "购物车" && (
+        <div className="absolute inset-[0_0_0_58.06%]" data-node-id="23635:8904" data-name="Button/购物车">
+          <div className="absolute contents left-0 top-0" data-node-id="I23635:8904;4553:39021" data-name="icon_购物车">
+            <div className="absolute left-0 size-[26px] top-0" data-node-id="I23635:8904;4553:39022" data-name="Squircle">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgButton} />
+            </div>
+            <div className="absolute inset-[19.23%] overflow-clip" data-node-id="I23635:8904;4553:39023" data-name="Cart">
+              <div className="-translate-x-1/2 absolute bottom-[8.64%] contents left-[calc(50%-0.45px)] top-[14.25%]" data-node-id="I23635:8904;4553:39023;9424:10783" data-name="按钮">
+                <div className="-translate-x-1/2 absolute bottom-[8.64%] left-[calc(50%-0.45px)] top-[14.25%] w-[13.664px]" data-node-id="I23635:8904;4553:39023;9424:10784" data-name="购物车">
+                  <div className="absolute inset-[-4.05%_-3.66%_0_-3.66%]">
+                    <img alt="" className="block max-w-none size-full" src={imgButton1} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {isAnd && (
+        <div className="bg-gradient-to-r content-stretch flex flex-[1_0_0] from-[#ff3133] gap-[3px] items-center justify-center min-h-px px-[9px] py-[4px] relative rounded-[100px] to-[#ec1212] w-full" data-node-id="23635:8909" data-name="Button/_Button Medium">
+          <div className="content-stretch flex items-center relative shrink-0 w-[35px]" data-node-id="23635:8911" data-name="Text">
+            <div className="h-[11.245px] relative shrink-0 w-[34.694px]" data-node-id="23635:8912" data-name="Button Text">
+              <div className="absolute inset-[-0.61%_-0.16%_-0.54%_-0.16%]">
+                <img alt="" className="block max-w-none size-full" src={imgButtonText} />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+type Component1Props = {
+  className?: string;
+  propValue?: "购物车";
+};
+
+function Component1({ className, propValue = "购物车" }: Component1Props) {
+  return (
+    <div className={className || "h-[26px] relative w-[62px]"} data-node-id="23635:8921">
+      <div className="absolute inset-[0_0_0_58.06%]" data-node-id="23635:8932" data-name="Button/购物车">
+        <div className="absolute contents left-0 top-0" data-node-id="I23635:8932;4553:39021" data-name="icon_购物车">
+          <div className="absolute left-0 size-[26px] top-0" data-node-id="I23635:8932;4553:39022" data-name="Squircle">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgSquircle} />
+          </div>
+          <div className="absolute inset-[19.23%] overflow-clip" data-node-id="I23635:8932;4553:39023" data-name="Cart">
+            <div className="-translate-x-1/2 absolute bottom-[8.64%] contents left-[calc(50%-0.45px)] top-[14.25%]" data-node-id="I23635:8932;4553:39023;9424:10783" data-name="按钮">
+              <div className="-translate-x-1/2 absolute bottom-[8.64%] left-[calc(50%-0.45px)] top-[14.25%] w-[13.664px]" data-node-id="I23635:8932;4553:39023;9424:10784" data-name="购物车">
+                <div className="absolute inset-[-4.05%_-3.66%_0_-3.66%]">
+                  <img alt="" className="block max-w-none size-full" src={imgButton1} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+type Component2Props = {
+  className?: string;
+  propValue?: "小v" | "大v";
+};
+
+function Component2({ className, propValue = "小v" }: Component2Props) {
+  const isv = propValue === "大v";
+  return (
+    <div className={className || `relative ${isv ? "size-[16px]" : "overflow-clip size-[12px]"}`} id={isv ? "node-22708_23741" : "node-22708_23721"}>
+      {propValue === "小v" && (
+        <div className="absolute contents inset-[16.67%_8.33%]" data-node-id="22708:23722" data-name="编组 12">
+          <div className="absolute contents inset-[16.67%_8.33%]" data-node-id="22708:23723" data-name="编组 8">
+            <div className="absolute inset-[16.67%_8.33%]" data-node-id="22708:23724" data-name="v备份">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgV} />
+            </div>
+          </div>
+        </div>
+      )}
+      {isv && (
+        <div className="absolute inset-[18.75%_9.38%_12.5%_13.85%]" data-node-id="22708:23742">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup14} />
+        </div>
+      )}
+    </div>
+  );
+}
+type Component3Props = {
+  className?: string;
+  propValue?: "小标签" | "小标签(大)";
+};
+
+function Component3({ className, propValue = "小标签" }: Component3Props) {
+  const is = propValue === "小标签(大)";
+  return (
+    <div className={className || `relative ${is ? "h-[10px] w-[12px]" : "h-[8px] overflow-clip w-[10px]"}`} id={is ? "node-5646_193644" : "node-5646_193642"}>
+      {propValue === "小标签" && (
+        <div className="absolute contents inset-0" data-node-id="5646:193645" data-name="编组 12">
+          <div className="absolute contents inset-0" data-node-id="5646:193646" data-name="编组 8">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={img8} />
+          </div>
+        </div>
+      )}
+      {is && (
+        <div className="absolute contents inset-0" data-node-id="5646:193663">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
+        </div>
+      )}
+    </div>
+  );
+}
+type Component4Props = {
+  className?: string;
+  propValue?: "三列/多列" | "新版-商详、迷你商卡价格";
+  propValue1?: "原价";
+  propValue2?: "无";
+  propValue3?: "无";
+  propValue4?: "无";
+};
+
+function Component4({ className, propValue = "新版-商详、迷你商卡价格", propValue1 = "原价", propValue2 = "无", propValue3 = "无", propValue4 = "无" }: Component4Props) {
+  const isAndAndAndAnd = propValue === "新版-商详、迷你商卡价格" && propValue1 === "原价" && propValue2 === "无" && propValue3 === "无" && propValue4 === "无";
+  return (
+    <div className={className || `content-stretch flex relative ${isAndAndAndAnd ? "items-end justify-center" : "flex-col items-start w-[60px]"}`} id={isAndAndAndAnd ? "node-23635_8218" : "node-23635_8207"}>
+      {propValue === "三列/多列" && propValue1 === "原价" && propValue2 === "无" && propValue3 === "无" && propValue4 === "无" && (
+        <div className="[word-break:break-word] content-stretch flex items-baseline not-italic relative shrink-0 whitespace-nowrap" data-node-id="23635:8629" data-name="第一行">
+          <div className="flex flex-col font-['DdmcSans:Bold'] justify-center leading-[0] relative shrink-0 text-[#ff3133] text-[10px] text-center" data-node-id="23635:8630">
+            <p className="leading-[12px]">¥</p>
+          </div>
+          <p className="font-['DdmcSans:Bold'] leading-[14px] relative shrink-0 text-[#ff3133] text-[14px]" data-node-id="23635:8631">
+            38.76
+          </p>
+          <div className="flex flex-col font-['PingFang_SC:Regular'] justify-end leading-[0] relative shrink-0 text-[#808080] text-[10px]" data-node-id="23635:8632">
+            <p className="leading-[12px]">/份</p>
+          </div>
+        </div>
+      )}
+      {isAndAndAndAnd && (
+        <>
+          <div className="[word-break:break-word] content-stretch flex font-['DdmcSans:Bold'] items-baseline not-italic relative shrink-0 text-[#ff3133] text-justify whitespace-nowrap" data-node-id="23635:8681" data-name="价格">
+            <p className="leading-[18px] relative shrink-0 text-[16px]" data-node-id="23635:8682">
+              ¥
+            </p>
+            <p className="leading-[36px] relative shrink-0 text-[28px]" data-node-id="23635:8683">
+              38
+            </p>
+            <p className="leading-[18px] relative shrink-0 text-[16px]" data-node-id="23635:8684">
+              .76
+            </p>
+          </div>
+          <div className="content-stretch flex items-baseline pb-[5px] relative shrink-0" data-node-id="23635:8685" data-name="单位">
+            <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-end leading-[0] not-italic relative shrink-0 text-[#808080] text-[14px] whitespace-nowrap" data-node-id="23635:8686">
+              <p className="leading-[16px]">/份</p>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+type Component5Props = {
+  className?: string;
+  propValue?: "红色" | "深红色" | "亮绿色";
+  propValue1?: "小(商卡)";
+};
+
+function Component5({ className, propValue = "红色", propValue1 = "小(商卡)" }: Component5Props) {
+  const isAnd = propValue === "亮绿色" && propValue1 === "小(商卡)";
+  const isAnd1 = propValue === "深红色" && propValue1 === "小(商卡)";
+  return (
+    <div className={className || `content-stretch flex flex-col items-start px-[3px] py-[1.5px] relative rounded-[3px] ${isAnd1 ? "bg-[#ea333e]" : isAnd ? "bg-gradient-to-r from-[#9dff4c] to-[#cbf529]" : "bg-[#fc5455]"}`} id={isAnd1 ? "node-23635_8136" : isAnd ? "node-23635_8126" : "node-23635_8124"}>
+      {propValue1 === "小(商卡)" && ["亮绿色", "深红色"].includes(propValue) && (
+        <p className={`[word-break:break-word] font-["PingFang_SC:Medium"] leading-[11px] not-italic relative shrink-0 text-[10px] whitespace-nowrap ${isAnd1 ? "text-white" : "text-[#1a1a1a]"}`} id={isAnd1 ? "node-23635_8150" : "node-23635_8140"}>
+          {isAnd1 ? "美麒麟" : isAnd ? "新品" : ""}
+        </p>
+      )}
+      {propValue === "红色" && propValue1 === "小(商卡)" && (
+        <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap" data-node-id="23635:8138">
+          <p className="leading-[11px]">疯抢</p>
+        </div>
+      )}
+    </div>
+  );
+}
+type Component6Props = {
+  className?: string;
+  propValue?: "2个标签" | "1个标签";
+};
+
+function Component6({ className, propValue = "2个标签" }: Component6Props) {
+  const is2 = propValue === "2个标签";
+  return (
+    <div className={className || "content-stretch flex items-start relative w-[105px]"} id={is2 ? "node-23635_8973" : "node-23635_8972"}>
+      <div className={`content-stretch flex gap-[2px] items-start relative shrink-0 ${is2 ? "mr-[-64px]" : "mr-[-26px]"}`} id={is2 ? "node-23635_8979" : "node-23635_8975"} data-name="标题前标签">
+        <Component5 className="bg-gradient-to-r content-stretch flex flex-col from-[#9dff4c] items-start px-[3px] py-[1.5px] relative rounded-[3px] shrink-0 to-[#cbf529]" propValue="亮绿色" />
+        {is2 && <Component5 className="bg-[#ea333e] content-stretch flex flex-col items-start px-[3px] py-[1.5px] relative rounded-[3px] shrink-0" propValue="深红色" />}
+      </div>
+      <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Regular'] leading-[14px] min-w-px not-italic relative text-[#1a1a1a] text-[12px] whitespace-pre-wrap" id={is2 ? "node-23635_8982" : "node-23635_8978"}>
+        {propValue === "1个标签" ? "       请改为商品真实标题请改为商品" : "                 请改为商品真实标题"}
+      </p>
+    </div>
+  );
+}
+type Component7Props = {
+  className?: string;
+  propValue?: "缺货公告";
+};
+
+function Component7({ className, propValue = "缺货公告" }: Component7Props) {
+  return (
+    <div className={className || "bg-[rgba(255,255,255,0.5)] content-stretch flex flex-col items-center justify-center relative rounded-[3px] size-[90px]"} data-node-id="22765:49778">
+      <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="22765:49779" data-name="2">
+        <div className="col-1 h-[22px] ml-0 mt-0 relative row-1 w-[72px]" data-node-id="22765:49780">
+          <div className="absolute inset-[-13.64%_-8.33%_-40.91%_-8.33%]">
+            <img alt="" className="block max-w-none size-full" src={imgRectangle2104} />
+          </div>
+        </div>
+        <div className="col-1 ml-[9px] mt-[5px] relative row-1 size-[12px]" data-node-id="22765:49781" data-name="Notice">
+          <div className="absolute h-[10.5px] left-[1.5px] top-[0.75px] w-[9px]" data-node-id="I22765:49781;1052:23394" data-name="Volume down">
+            <div className="absolute inset-[0_-5.56%]">
+              <img alt="" className="block max-w-none size-full" src={imgVolumeDown} />
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] col-1 flex flex-col font-['PingFang_SC:Regular'] justify-center ml-[22px] mt-[6px] not-italic relative row-1 text-[#333] text-[10px] whitespace-nowrap" data-node-id="22765:49782">
+          <p className="leading-[10px]">缺货公告</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+type Component8Props = {
+  className?: string;
+  propValue?: boolean;
+  propValue1?: boolean;
+  propValue2?: boolean;
+  propValue3?: boolean;
+  propValue4?: boolean;
+};
+
+function Component8({ className, propValue = true, propValue1 = true, propValue2 = true, propValue3 = true, propValue4 = true }: Component8Props) {
+  return (
+    <div className={className || "relative rounded-tl-[9px] rounded-tr-[9px] size-[120px]"} data-node-id="23635:8953" data-name="商品图-三">
+      <div className="absolute bg-white inset-0 overflow-clip rounded-tl-[6px] rounded-tr-[6px]" data-node-id="23635:8954" data-name="请在右侧面板选择对应商品替换">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img} />
+      </div>
+      <div className="absolute contents left-0 top-0" data-node-id="23635:8955" data-name="标签">
+        <div className="absolute content-stretch flex flex-col items-start left-0 size-[120px] top-0" data-node-id="23635:8956" data-name="上标签">
+          <div className="content-stretch flex items-start p-[6px] relative shrink-0 w-full" data-node-id="23635:8957">
+            {propValue4 && (
+              <div className="content-stretch flex items-start relative shrink-0" data-node-id="23635:8958" data-name="左标签">
+                <div className="bg-[#ff4e15] relative shrink-0 size-[26px]" data-node-id="23635:8959" data-name="右上角标" />
+              </div>
+            )}
+            <div className="content-stretch flex flex-[1_0_0] gap-[69px] items-start justify-end min-w-px relative" data-node-id="23635:8960" data-name="右标签">
+              {propValue2 && (
+                <div className="content-stretch flex items-center justify-center overflow-clip px-[3px] py-[2px] relative rounded-[3px] shrink-0" data-node-id="23635:8961" style={{ backgroundImage: "linear-gradient(163.78759546229082deg, rgb(63, 114, 242) 17.811%, rgb(38, 91, 225) 96.034%)" }} data-name="标签/商品缩略图">
+                  <p className="[word-break:break-word] font-['FZCuYuan-M03S:Regular'] leading-[10.5px] not-italic relative shrink-0 text-[10px] text-shadow-[0px_0px_0.5px_rgba(39,95,237,0.5)] text-white whitespace-nowrap" data-node-id="I23635:8961;2142:3451">
+                    冷鲜
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        {propValue3 && (
+          <div className="absolute content-stretch flex flex-col items-start justify-end left-0 size-[120px] top-0" data-node-id="23635:8965" data-name="左下卡路里标签">
+            <div className="content-stretch flex items-end relative shrink-0" data-node-id="23635:8966" data-name="卡路里">
+              <div className="h-[23px] overflow-clip relative shrink-0 w-[51px]" data-node-id="23635:8967" data-name="标签/商品缩略图">
+                <div className="absolute h-[23px] left-0 top-[0.33px] w-[51px]" data-node-id="I23635:8967;2260:3724">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup100} />
+                  <p className="[word-break:break-word] absolute font-['DdmcSans:Bold'] inset-[19.57%_45.1%_2.17%_13.73%] leading-[17.386px] not-italic text-[#333] text-[13px] text-right tracking-[-0.13px] whitespace-nowrap" data-node-id="I23635:8967;2260:3734">
+                    192
+                  </p>
+                  <p className="[word-break:break-word] absolute font-['PingFang_SC:Semibold'] inset-[44.66%_16.67%_24.9%_57.84%] leading-[6.545px] not-italic text-[#333] text-[6.5px] whitespace-nowrap" data-node-id="I23635:8967;2260:3735">
+                    千卡
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        {propValue && (
+          <div className="absolute content-stretch flex flex-col items-start justify-end left-0 size-[120px] top-0" data-node-id="23635:8968" data-name="通栏标签">
+            <div className="h-[28px] overflow-clip relative shrink-0 w-full" data-node-id="23635:8969" data-name="标签/商品缩略图">
+              <div className="absolute contents inset-[34.55%_47.92%_0_0]" data-node-id="I23635:8969;2260:3650">
+                <div className="absolute contents left-0 top-[13.55px]" data-node-id="I23635:8969;2260:3651" data-name="1">
+                  <div className="absolute contents left-0 top-[13.55px]" data-node-id="I23635:8969;2260:3652" data-name="编组 3">
+                    <div className="absolute h-[17.55px] left-0 rounded-[3.333px] top-[13.55px] w-[60.937px]" data-node-id="I23635:8969;2260:3653" style={{ backgroundImage: "linear-gradient(105.44703201195284deg, rgb(1, 120, 76) 1.6852%, rgb(1, 95, 66) 85.618%)" }} />
+                    <div className="absolute inset-[34.55%_45.63%_0_31.67%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-25.332px_0px] mask-size-[41.667px_12px]" data-node-id="I23635:8969;2260:3655" style={{ maskImage: `url("${img1}")` }} data-name="路径">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img2} />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-full contents left-0 right-full top-0" data-node-id="I23635:8969;2260:3656" data-name="编组 26" />
+                </div>
+                <div className="absolute contents inset-[41.42%_52.58%_8.44%_4.41%]" data-node-id="I23635:8969;2260:3661" data-name="2">
+                  <div className="absolute inset-[41.42%_88.59%_8.44%_4.41%]" data-node-id="I23635:8969;2260:3662" data-name="Vector">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+                  </div>
+                  <div className="absolute contents inset-[49.94%_52.58%_15.89%_13.76%]" data-node-id="I23635:8969;2260:3663" data-name="Group">
+                    <div className="absolute contents inset-[49.94%_52.58%_15.89%_13.76%]" data-node-id="I23635:8969;2260:3664" data-name="Group">
+                      <div className="absolute contents inset-[49.99%_52.58%_15.89%_39.76%]" data-node-id="I23635:8969;2260:3665" data-name="Group">
+                        <div className="absolute inset-[49.99%_52.64%_45.04%_39.82%]" data-node-id="I23635:8969;2260:3666" data-name="Vector">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
+                        </div>
+                        <div className="absolute inset-[67.63%_52.58%_15.89%_39.76%]" data-node-id="I23635:8969;2260:3667" data-name="Vector">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector2} />
+                        </div>
+                        <div className="absolute inset-[56.77%_53.39%_34.45%_40.57%]" data-node-id="I23635:8969;2260:3668" data-name="Vector">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[49.94%_69.98%_15.91%_13.76%]" data-node-id="I23635:8969;2260:3669" data-name="Group">
+                        <div className="absolute inset-[49.94%_69.98%_15.91%_22.2%]" data-node-id="I23635:8969;2260:3670" data-name="Vector">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector4} />
+                        </div>
+                        <div className="absolute contents inset-[50.06%_78.5%_15.91%_13.76%]" data-node-id="I23635:8969;2260:3671" data-name="Group">
+                          <div className="absolute inset-[79.47%_83.9%_17.37%_13.91%]" data-node-id="I23635:8969;2260:3672" data-name="Vector">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector5} />
+                          </div>
+                          <div className="absolute inset-[51.02%_78.5%_15.92%_16.37%]" data-node-id="I23635:8969;2260:3673" data-name="Vector">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector6} />
+                          </div>
+                          <div className="absolute inset-[50.06%_83.8%_24.93%_13.76%]" data-node-id="I23635:8969;2260:3674" data-name="Vector">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+                          </div>
+                          <div className="absolute inset-[66.5%_78.53%_15.91%_20.01%]" data-node-id="I23635:8969;2260:3675" data-name="Vector">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector8} />
+                          </div>
+                          <div className="absolute inset-[66.5%_82.13%_15.91%_16.4%]" data-node-id="I23635:8969;2260:3676" data-name="Vector">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector9} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute contents inset-[49.94%_61.03%_15.89%_31.15%]" data-node-id="I23635:8969;2260:3677" data-name="Group">
+                      <div className="absolute inset-[73.39%_68.15%_26.5%_31.82%]" data-node-id="I23635:8969;2260:3678" data-name="Vector">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector10} />
+                      </div>
+                      <div className="absolute inset-[49.94%_61.03%_15.89%_31.15%]" data-node-id="I23635:8969;2260:3679" data-name="Vector">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector11} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+      {propValue1 && <Component7 className="absolute bg-[rgba(255,255,255,0.5)] content-stretch flex flex-col items-center justify-center left-0 rounded-[3px] size-[120px] top-0" />}
+    </div>
+  );
+}
+
+export default function Component9() {
+  return (
+    <div className="bg-white content-stretch flex flex-col items-center pb-[12px] relative rounded-[12px] size-full" data-node-id="25708:143259" data-name="关联推荐">
+      <div className="content-stretch flex items-start justify-center px-[9px] relative shrink-0 w-[357px]" data-node-id="25708:143260" data-name="subtab">
+        <div className="content-stretch flex flex-[1_0_0] flex-col h-[45px] items-center justify-between min-w-px pt-[18px] relative" data-node-id="25708:143261" data-name="选中">
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Medium'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] text-center whitespace-nowrap" data-node-id="25708:143262">
+            <p className="leading-[18px]">相似商品</p>
+          </div>
+          <div className="bg-[#00b740] h-[3px] relative rounded-[1.688px] shrink-0 w-[33px]" data-node-id="25708:143263" data-name="下划线" />
+        </div>
+        <div className="content-stretch flex flex-[1_0_0] flex-col h-[45px] items-center justify-between min-w-px pt-[18px] relative" data-node-id="25708:143264" data-name="选中">
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] text-center whitespace-nowrap" data-node-id="25708:143265">
+            <p className="leading-[18px]">经常一起买</p>
+          </div>
+          <div className="bg-[#00b740] h-[3px] opacity-0 relative rounded-[1.688px] shrink-0 w-[33px]" data-node-id="25708:143266" data-name="下划线" />
+        </div>
+      </div>
+      <div className="content-start flex flex-wrap gap-y-0 items-start pb-[6px] pt-[12px] relative shrink-0 w-[357px]" data-node-id="25708:143267" data-name="商卡组">
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start mr-[-2px] relative rounded-[6px] shrink-0" data-node-id="25708:143268" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143268;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143268;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143268;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143268;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143268;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143268;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start mr-[-2px] relative rounded-[6px] shrink-0" data-node-id="25708:143269" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143269;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143269;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143269;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143269;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143269;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143269;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start mr-[-2px] relative rounded-[6px] shrink-0" data-node-id="25708:143270" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143270;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143270;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143270;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143270;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143270;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143270;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start mr-[-2px] relative rounded-[6px] shrink-0" data-node-id="25708:143271" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143271;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143271;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143271;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143271;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143271;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143271;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start mr-[-2px] relative rounded-[6px] shrink-0" data-node-id="25708:143272" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143272;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143272;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143272;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143272;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143272;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143272;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white content-stretch flex flex-col h-[209px] items-start relative rounded-[6px] shrink-0" data-node-id="25708:143273" data-name="商卡">
+          <Component8 className="relative rounded-tl-[9px] rounded-tr-[9px] shrink-0 size-[120px]" propValue={false} propValue1={false} propValue2={false} propValue3={false} propValue4={false} />
+          <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-between min-h-px p-[6px] relative w-[120px]" data-node-id="I25708:143273;4079:55028" data-name="Content">
+            <Component6 className="content-stretch flex items-start relative shrink-0 w-full" propValue="1个标签" />
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143273;4079:56317" data-name="_推荐理由/营销标签(互斥)">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I25708:143273;4079:56317;4079:56195" data-name="_营销标签">
+                <div className="content-stretch flex gap-[3px] items-center overflow-clip relative shrink-0 w-full" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55511" data-name="04 营销标签第一行">
+                  <div className="content-stretch flex gap-[3px] items-start relative shrink-0" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55512" data-name="标签">
+                    <div className="bg-[#f2fbf5] border-[#b3e9c6] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55513" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#00b740] text-[11px] whitespace-nowrap" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55513;1161:21745">
+                        明日送达
+                      </p>
+                    </div>
+                    <div className="bg-[#fff5f5] border-[#ffc1c2] border-[0.5px] border-solid content-stretch flex flex-col items-start justify-center px-[3px] py-px relative rounded-[3px] shrink-0" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55515" data-name="标签/营销">
+                      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#ff3133] text-[11px] whitespace-nowrap" data-node-id="I25708:143273;4079:56317;4079:56195;4079:55515;1161:21747">
+                        特惠
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="I25708:143273;4079:55040" data-name="价格+购物车">
+              <div className="content-stretch flex flex-col h-[25px] items-start justify-center mr-[-14px] relative shrink-0 w-[60px]" data-node-id="I25708:143273;4079:55158" data-name="Atom/价格/三列、泳道、推荐搭配/默认">
+                <Component4 className="content-stretch flex flex-col items-start relative shrink-0 w-[60px]" propValue="三列/多列" />
+              </div>
+              <Component1 className="h-[26px] relative shrink-0 w-[62px]" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="h-[6px] relative shrink-0 w-[30px]" data-node-id="25708:143274" data-name="导航点">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={img3} />
+      </div>
+    </div>
+  );
+}

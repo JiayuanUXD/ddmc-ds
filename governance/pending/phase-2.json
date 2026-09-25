@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "scale.color",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选色板",
+      "summary": "12 个候选色，低频 16 个；候选覆盖率 90.7%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#color",
+      "digest": "e48bd2e98ced",
+      "detail": "#1A1A1A×44; #FFFFFF×34; #4D4D4D×18; #00B740×17; #FF3133×14; #B3E9C6×8; #F2FBF5×8; #FFC1C2×8; #FFF5F5×8; #808080×7; #E6E6E6×6; #333333×3; #B28E60×2(低频); #E6F8EC×2(低频); #218F47×1(低频); #2EB057×1(低频); #763900×1(低频); #BE7022×1(低频); #F5F5F5×1(低频); #FEF2E5×1(低频); #FF3333@0.3×1(低频); #FF4E15×1(低频); #FFB51C×1(低频); #FFC745@0.1×1(低频); #FFDBB4×1(低频); #FFEAD3×1(低频); #FFF4CB×1(低频); #FFFFFF@0.5×1(低频)"
+    },
+    {
+      "id": "scale.gradient",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选渐变",
+      "summary": "0 个候选，低频 10 个；候选覆盖率 0.0%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#gradient",
+      "digest": "a4b39546709b",
+      "detail": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81×1(低频); GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90×1(低频); GRADIENT_LINEAR|#007B40:0,#00924C:1@90×1(低频); GRADIENT_LINEAR|#01784C:0.02,#015F42:0.86@105×1(低频); GRADIENT_LINEAR|#3F72F2:0.18,#265BE1:0.96@164×1(低频); GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90×1(低频); GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271×1(低频); GRADIENT_LINEAR|#FAFAFC:0,#FAFAFC@0:1@270×1(低频); GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90×1(低频); GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90×1(低频)"
+    },
+    {
+      "id": "scale.opacity",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选图层透明度阶梯",
+      "summary": "候选：无；候选覆盖率 0.0%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#opacity",
+      "digest": "b3b133130ad1",
+      "detail": "0×1(低频)"
+    },
+    {
+      "id": "scale.radius",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选圆角阶梯",
+      "summary": "候选：3 / 4 / 6 / 12 / 100；以 3 为基数覆盖 77.0%；候选覆盖率 90.5%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#radius",
+      "digest": "99b25012d6a6",
+      "detail": "3×26; 4×4; 6×11; 12×19; 100×5; 1.69×2(低频); 8×2(低频); 3.33×1(低频); 9×1(低频); 13×1(低频); 14×1(低频); 22×1(低频)"
+    },
+    {
+      "id": "scale.shadow",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选阴影",
+      "summary": "0 个候选，低频 3 个；候选覆盖率 0.0%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#shadow",
+      "digest": "e02592f21f95",
+      "detail": "DROP_SHADOW|0,2,0,0|#C14500×2(低频); DROP_SHADOW|0,0,0.5,0|#275FED@0.5×1(低频); DROP_SHADOW|0,0,4,0|#000000@0.3×1(低频)"
+    },
+    {
+      "id": "scale.size.strokeWeight",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选描边宽度阶梯",
+      "summary": "候选：0.5；候选覆盖率 90.0%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#size-strokeWeight",
+      "digest": "b7ad03edce99",
+      "detail": "0.5×18; 0.6×1(低频); 1×1(低频)"
+    },
+    {
+      "id": "scale.spacing",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选间距阶梯",
+      "summary": "候选：1.5 / 2 / 2.5 / 3 / 4 / 5 / 6 / 9 / 10 / 12 / 18；以 3 为基数覆盖 87.0%；候选覆盖率 97.5%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#spacing",
+      "digest": "54c2258ef215",
+      "detail": "1.5×3; 2×13; 2.5×3; 3×91; 4×5; 5×3; 6×73; 9×69; 10×8; 12×25; 18×14; 3.5×2(低频); 15×2(低频); 24×2(低频); 0.89×1(低频); 8×1(低频); 11×1(低频); 14×1(低频); 30×1(低频); 69×1(低频); 227×1(低频)"
+    },
+    {
+      "id": "scale.textStyles",
+      "phase": 2,
+      "kind": "scale",
+      "title": "候选文字样式",
+      "summary": "10 个组合；字号 0 / 10 / 11 / 12 / 14 / 16；字重 400 / 500 / 600 / 700；行高 11 / 12 / 14 / 16 / 18 / 22；候选覆盖率 72.1%",
+      "ref": "governance/census/2026-09-26-proxy/report.html#typography",
+      "digest": "54c1f4e1fd26",
+      "detail": "PingFang SC 500 16/18×8; unknown 400 16/18×3; PingFang SC 500 14/16×4; PingFang SC 400 14/16×16; PingFang SC 400 14/18×5; PingFang SC 400 14/22×3; PingFang SC 400 12/14×7; PingFang SC 400 11/14×21; PingFang SC 500 10/12×3; PingFang SC 400 10/12×3; PingFang SC 500 10/11×2(低频); unknown 400 0/16×2(低频); unknown 400 12/14×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 700 10/12×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 14/14×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 0/16×1(低频); PingFang SC 400 10/10×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/11×1(低频); PingFang SC 500 12/14×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); unknown 400 14/16×1(低频); unknown 400 14/18×1(低频); unknown 400 20/20×1(低频); unknown 400 28/36×1(低频)"
+    }
+  ]
+}

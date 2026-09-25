@@ -1,0 +1,124 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { loadPending } from '@ddmc-ds/governance'
+import { afterEach, describe, expect, it } from 'vitest'
+import { loadProxySources } from '../src/proxy/load.js'
+import { parseSnapRules } from '../src/rules.js'
+import { runProxyCensus } from '../src/run.js'
+import type { FigmaNode } from '../src/types.js'
+
+const rules = parseSnapRules(JSON.parse(readFileSync(new URL('../snap-rules.json', import.meta.url), 'utf8')))
+
+// 同 run.test.ts 顶部注释：每个 mkdtempSync 都要有配对的清理，避免系统临时目录下留下垃圾
+const createdDirs: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdDirs.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
+
+// 「卡片」1:10 与文字 1:11：在两份设计上下文里各出现一次，模拟同一 Figma 节点被重复抓取
+const FILE_A = `
+export default function Card() {
+  return (
+    <div className="bg-[#ff3133] flex gap-[8px] p-[12px] rounded-[6px]" data-node-id="1:10" data-name="卡片">
+      <p className="font-['PingFang_SC:Medium'] leading-[16px] text-[#1a1a1a] text-[14px]" data-node-id="1:11">标题</p>
+    </div>
+  );
+}
+`
+// 与 FILE_A 里的 1:10 / 1:11 完全重复，另有一个新节点 1:20（不应该把 1:10 的取值重复计入两次）
+const FILE_B = `
+export default function CardAgain() {
+  return (
+    <div className="bg-[#ff3133] flex gap-[8px] p-[12px] rounded-[6px]" data-node-id="1:10" data-name="卡片">
+      <p className="font-['PingFang_SC:Medium'] leading-[16px] text-[#1a1a1a] text-[14px]" data-node-id="1:11">标题</p>
+    </div>
+  );
+}
+
+export function Button() {
+  return <div className="bg-white rounded-[6px]" data-node-id="1:20" data-name="按钮" />;
+}
+`
+
+function setupProxyDir(root: string): void {
+  const dcDir = join(root, 'census', 'proxy', 'dc')
+  mkdirSync(dcDir, { recursive: true })
+  writeFileSync(join(dcDir, '001-a.txt'), FILE_A)
+  writeFileSync(join(dcDir, '002-b.txt'), FILE_B)
+}
+
+function collectIds(nodes: FigmaNode[], out: string[] = []): string[] {
+  for (const node of nodes) {
+    out.push(node.id)
+    if (node.children) collectIds(node.children, out)
+  }
+  return out
+}
+
+describe('loadProxySources', () => {
+  it('按 data-node-id 去重：同一节点跨文件只保留第一次出现，来源标记为 proxy', () => {
+    const root = mkTmp('proxy-load-')
+    setupProxyDir(root)
+    const trees = loadProxySources(root)
+    expect(trees).toHaveLength(1)
+    expect(trees[0].role).toBe('proxy')
+    expect(collectIds(trees[0].roots).sort()).toEqual(['1:10', '1:11', '1:20'])
+  })
+
+  it('census/proxy/dc 目录不存在时返回空数组，不报错', () => {
+    const root = mkTmp('proxy-missing-')
+    expect(loadProxySources(root)).toEqual([])
+  })
+})
+
+describe('runProxyCensus', () => {
+  it('端到端跑通：写出与 census run 相同的 7 个文件；去重后不重复计数；来源标记为代理数据', async () => {
+    const root = mkTmp('proxy-run-')
+    setupProxyDir(root)
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    const outDir = join(root, 'governance', 'census', '2026-09-26-proxy')
+    expect(outcome.outDir).toBe(outDir)
+    for (const f of ['report.html', 'report.md', 'candidates.json', 'simulation.json', 'structures.json', 'values.json', 'sources.json']) {
+      expect(existsSync(join(outDir, f)), `缺少 ${f}`).toBe(true)
+    }
+
+    expect(outcome.result.sources).toHaveLength(1)
+    expect(outcome.result.sources[0]).toMatchObject({ label: '设计上下文', role: 'proxy' })
+    const sourcesJson = JSON.parse(readFileSync(join(outDir, 'sources.json'), 'utf8'))
+    expect(sourcesJson.sources[0]).toMatchObject({ label: '设计上下文', role: 'proxy' })
+
+    // 1:10 的 #ff3133 跨两份文件重复出现，去重后只应计一次
+    const color = outcome.result.values.find((v) => v.group === 'color' && v.key === '#FF3133')
+    expect(color?.count).toBe(1)
+    // 1:10 与 1:20 是两个不同节点，各自的 rounded-[6px] 都应该计入（不能因为去重被误删）
+    const radius = outcome.result.values.find((v) => v.group === 'radius' && v.key === '6')
+    expect(radius?.count).toBe(2)
+
+    expect(outcome.requests).toBe(0)
+    const pending = loadPending(root, 2)
+    expect(pending.items.length).toBe(outcome.pendingCount)
+  })
+
+  it('--phase 不传时默认写入 governance/pending/phase-2.json', async () => {
+    const root = mkTmp('proxy-phase-')
+    setupProxyDir(root)
+    await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+    expect(existsSync(join(root, 'governance', 'pending', 'phase-2.json'))).toBe(true)
+  })
+
+  it('同一天期没有决定引用过旧目录时直接覆盖，不产生 -2 目录', async () => {
+    const root = mkTmp('proxy-twice-')
+    setupProxyDir(root)
+    const outDir = join(root, 'governance', 'census', '2026-09-26-proxy')
+    await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+    const second = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+    expect(second.outDir).toBe(outDir)
+  })
+})

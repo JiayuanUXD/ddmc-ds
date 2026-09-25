@@ -1,5 +1,5 @@
 import { colorKey } from './color.js'
-import { GROUP_LABELS } from './labels.js'
+import { GROUP_LABELS, ROLE_LABELS } from './labels.js'
 import type { AnalysisResult, SourceRef, SourceSummary, TypographyValue, ValueStat } from './types.js'
 
 export function pct(x: number): string {
@@ -78,7 +78,7 @@ export function renderMarkdown(r: AnalysisResult): string {
   push('## 概览', '')
   table(
     ['来源', '文件', '角色', '版本', '扫描的页面'],
-    r.sources.map((s) => [cell(s.label), cell(s.fileName), s.role === 'library' ? '组件库' : '页面', cell(versionsCell(s)), cell(s.pages.join('、'))]),
+    r.sources.map((s) => [cell(s.label), cell(s.fileName), ROLE_LABELS[s.role], cell(versionsCell(s)), cell(s.pages.join('、'))]),
   )
   const frames = r.stats.sources.reduce((sum, s) => sum + s.frames, 0)
   push(

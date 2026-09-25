@@ -1,0 +1,157 @@
+const img = "http://localhost:3845/assets/b46d522cf646e98c92a57a65a71d9516f4bfe751.svg";
+const imgRectangle3064 = "http://localhost:3845/assets/ddb35c77bb60f913baee57a7325993d0e0944c6d.svg";
+const img1 = "http://localhost:3845/assets/d0f23446ec80ed97556448a6c8f2e79c09d81c50.png";
+const img2 = "http://localhost:3845/assets/7626eed016b5da57702697010991e0bc77862b38.png";
+const img3 = "http://localhost:3845/assets/69995e5ce322038bb6dcf3f7dde42d7f6c663cfa.png";
+const img4 = "http://localhost:3845/assets/8ddf212443d6bc5d51190db303fe05354c9574d1.png";
+const img5 = "http://localhost:3845/assets/754e17d51649a4bf937a0c0aa40d57d272545be1.png";
+const img6 = "http://localhost:3845/assets/eb44cb138916ce60f53ed2b20276cb2a430465d7.png";
+const imgRight = "http://localhost:3845/assets/2db81303085e5a531d3718c4e67ac1187662274d.svg";
+const imgStar = "http://localhost:3845/assets/c0c90549f86b78d7f9aa7ae7cec897a5dec98237.svg";
+const img7 = "http://localhost:3845/assets/38d185b82722b3fae2cf036414ce6c8185d6b33d.svg";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || "content-stretch flex gap-[0.889px] items-center relative w-[36px]"} data-node-id="18716:9531" data-name="会员角标">
+      <div className="relative shrink-0 size-[16px]" data-node-id="18716:9532" data-name="会员角标">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+      </div>
+      <div className="h-[16px] relative shrink-0 w-[24.889px]" data-node-id="18716:9533" data-name="会员年限">
+        <div className="absolute bottom-[18.75%] left-[0.45%] right-[23.21%] top-1/4" data-node-id="18716:9534">
+          <div className="absolute inset-[0_0_0_1.46%]">
+            <img alt="" className="block max-w-none size-full" src={imgRectangle3064} />
+          </div>
+        </div>
+        <div className="[word-break:break-word] absolute content-stretch flex items-start leading-[0] left-[3px] not-italic text-[#218f47] top-[4.44px] whitespace-nowrap" data-node-id="18716:9535">
+          <div className="flex flex-col font-['DdmcSans:Bold'] justify-center relative shrink-0 text-[9px] text-center tracking-[0.63px]" data-node-id="18716:9536">
+            <p className="leading-[8px]">3</p>
+          </div>
+          <div className="flex flex-col font-['PingFang_SC:Semibold'] justify-center relative shrink-0 text-[8px] tracking-[0.56px]" data-node-id="18716:9537">
+            <p className="leading-[7.901px]">年</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Component1() {
+  return (
+    <div className="bg-white content-stretch flex flex-col gap-[12px] items-start pb-[12px] pt-[18px] px-[9px] relative rounded-[12px] size-full" data-node-id="25708:143098" data-name="评价区域">
+      <div className="content-stretch flex gap-px items-center relative shrink-0 w-[339px]" data-node-id="25708:143099" data-name="标题">
+        <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] gap-[6px] items-baseline min-w-px not-italic relative whitespace-nowrap" data-node-id="25708:143100" data-name="左侧标题">
+          <p className="font-['PingFang_SC:Medium'] leading-[18px] relative shrink-0 text-[#1a1a1a] text-[16px]" data-node-id="25708:143101">
+            评价
+          </p>
+          <p className="font-['PingFang_SC:Regular'] leading-[14px] relative shrink-0 text-[#4d4d4d] text-[12px]" data-node-id="25708:143102">
+            (20万+)
+          </p>
+        </div>
+        <div className="content-stretch flex gap-[2px] items-center justify-end relative shrink-0" data-node-id="25708:143103" data-name="右侧好评率">
+          <p className="[word-break:break-word] font-['PingFang_SC:Semibold'] leading-[0] not-italic relative shrink-0 text-[#00b740] text-[0px] whitespace-nowrap" data-node-id="25708:143104">
+            <span className="leading-[18px] text-[12px]">近1个月好评</span>
+            <span className="leading-[18px] text-[12px] tracking-[3px]">率</span>
+            <span className="font-['DdmcSans:Medium'] leading-[18px] text-[13px]">99.9%</span>
+          </p>
+          <div className="flex items-center justify-center relative shrink-0" data-node-id="25708:143105">
+            <div className="-scale-y-100 flex-none">
+              <div className="relative size-[12px]" data-name="Right">
+                <div className="absolute h-[7.5px] left-[4.5px] top-[2.25px] w-[3px]" data-node-id="I25708:143105;1052:23600" data-name="Right">
+                  <div className="absolute inset-[-6.67%_-11.05%_-6.67%_-16.67%]">
+                    <img alt="" className="block max-w-none size-full" src={imgRight} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="content-stretch flex gap-[9px] items-start pt-[3px] relative shrink-0" data-node-id="25708:143106" data-name="评价标签">
+        <div className="bg-[#fafafc] content-stretch flex gap-[2px] items-center px-[12px] py-[6px] relative rounded-[100px] shrink-0" data-node-id="25708:143107" data-name="标签">
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] text-center whitespace-nowrap" data-node-id="I25708:143107;3620:19093">
+            <p>
+              <span className="leading-[16px]">{`完好无缺 `}</span>
+              <span className="leading-[16px] text-[#4d4d4d]">200</span>
+            </p>
+          </div>
+        </div>
+        <div className="bg-[#fafafc] content-stretch flex gap-[2px] items-center px-[12px] py-[6px] relative rounded-[100px] shrink-0" data-node-id="25708:143108" data-name="标签">
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] text-center whitespace-nowrap" data-node-id="I25708:143108;3620:19093">
+            <p>
+              <span className="leading-[16px]">{`味道不错 `}</span>
+              <span className="leading-[16px] text-[#4d4d4d]">99</span>
+            </p>
+          </div>
+        </div>
+        <div className="bg-[#fafafc] content-stretch flex gap-[2px] items-center px-[12px] py-[6px] relative rounded-[100px] shrink-0" data-node-id="25708:143109" data-name="标签">
+          <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] text-center whitespace-nowrap" data-node-id="I25708:143109;3620:19093">
+            <p className="leading-[16px]">性价比高 199</p>
+          </div>
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col gap-[12px] items-start pt-[9px] px-[9px] relative rounded-[12px] shrink-0 w-[339px]" data-node-id="25708:143110" data-name="评价文案">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full" src={img1} />
+        <div className="content-stretch flex gap-[9px] items-center relative shrink-0 w-[321px]" data-node-id="25708:143111" data-name="用户区域">
+          <div className="relative shrink-0 size-[32px]" data-node-id="25708:143112" data-name="头像">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" height="32" src={img2} width="32" />
+          </div>
+          <div className="content-stretch flex flex-col gap-[3px] items-start relative shrink-0 w-[280px]" data-node-id="25708:143113">
+            <div className="content-stretch flex gap-[6px] items-center relative shrink-0 w-[280px]" data-node-id="25708:143114" data-name="用户名称">
+              <p className="[word-break:break-word] font-['PingFang_SC:Medium'] leading-[16px] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143115">
+                豆芽儿
+              </p>
+              <Component className="content-stretch flex gap-[0.889px] items-center relative shrink-0 w-[36px]" />
+            </div>
+            <div className="content-stretch flex gap-[6px] h-[15px] items-center relative shrink-0" data-node-id="25708:143117" data-name="星级">
+              <div className="h-[10px] relative shrink-0 w-[69px]" data-node-id="25708:143118" data-name="Star">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStar} />
+              </div>
+              <div className="bg-[#e8f9ee] content-stretch flex gap-[2px] items-center pb-[2.5px] pt-[1.5px] px-[3px] relative rounded-[3px] shrink-0" data-node-id="25708:143119" data-name="标签">
+                <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#00b740] text-[10px] text-center whitespace-nowrap" data-node-id="I25708:143119;3620:17846">
+                  <p className="leading-[12px]">已购25次以上</p>
+                </div>
+              </div>
+              <div className="bg-[#fef2e5] content-stretch flex gap-[2px] items-center pb-[2px] pt-px px-[3px] relative rounded-[3px] shrink-0" data-node-id="25708:143120" data-name="标签">
+                <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#be7022] text-[10px] text-center whitespace-nowrap" data-node-id="I25708:143120;3620:17846">
+                  <p className="leading-[12px]">品鉴官心得</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-node-id="25708:143121" data-name="内容区域">
+          <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[22px] min-w-full not-italic relative shrink-0 text-[#1a1a1a] text-[14px] text-justify w-[min-content]" data-node-id="25708:143122">
+            按照《叮咚买菜》推荐的萝卜烧肉，太好吃了！希望一直有货！萝卜水分很足，没有坏的，口感非常好，炖汤味甜化渣，很好吃，是家乡的味道！
+          </p>
+          <div className="content-stretch flex gap-[6px] items-start relative shrink-0" data-node-id="25708:143123" data-name="评价图">
+            <div className="relative rounded-[6px] shrink-0 size-[76px]" data-node-id="25708:143124" data-name="评价图">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6px] size-full" src={img3} />
+            </div>
+            <div className="relative rounded-[6px] shrink-0 size-[76px]" data-node-id="25708:143125" data-name="评价图">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6px] size-full" src={img4} />
+            </div>
+            <div className="relative rounded-[6px] shrink-0 size-[76px]" data-node-id="25708:143126" data-name="评价图">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6px] size-full" src={img5} />
+            </div>
+            <div className="h-[76px] relative rounded-[6px] shrink-0 w-[75px]" data-node-id="25708:143127" data-name="评价图">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6px] size-full" src={img6} />
+            </div>
+          </div>
+          <div className="content-stretch flex gap-[3px] items-end justify-end relative shrink-0 w-full" data-node-id="25708:143128" data-name="点赞人数">
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['PingFang_SC:Regular'] gap-[10px] items-center justify-end min-w-px not-italic pb-[2px] relative text-[12px]" data-node-id="25708:143129" data-name="时间地点">
+              <p className="flex-[1_0_0] leading-[14px] min-w-px relative text-[#4d4d4d]" data-node-id="25708:143130">
+                2021-08-24 来自南通
+              </p>
+              <div className="flex flex-col justify-end leading-[0] relative shrink-0 text-[#1a1a1a] text-right whitespace-nowrap" data-node-id="25708:143131">
+                <p className="leading-[16px]">122</p>
+              </div>
+            </div>
+            <div className="relative shrink-0 size-[24px]" data-node-id="25708:143132" data-name="点赞图标">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={img7} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

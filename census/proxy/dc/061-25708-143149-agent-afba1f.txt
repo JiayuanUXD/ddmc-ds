@@ -1,0 +1,187 @@
+const img = "http://localhost:3845/assets/4fcdd8ff508f082d866eb9c5f0a245764bd3ca23.png";
+const img1 = "http://localhost:3845/assets/657ca459e6d4a98bfacbbcdfe57ad68485c9f4ec.png";
+const img4 = "http://localhost:3845/assets/e32150a8be189957adaf979b4b82034099c371c3.png";
+const img5 = "http://localhost:3845/assets/2d3d4e1aceef0b546759f1066674ea2253032967.png";
+const imgPlay = "http://localhost:3845/assets/0749302e2f70a466fe55de8607a9e299987853dd.svg";
+const imgThumbsUp = "http://localhost:3845/assets/a2c69fda6736125be544c0c3d1921a6ada71ca43.svg";
+const imgUser = "http://localhost:3845/assets/4fb3fe20e725a7a26b6697628ce5c27accf3fb75.svg";
+const img2 = "http://localhost:3845/assets/d7c06a7050d792f2b9f52ed1190415eac3d5e608.svg";
+const img3 = "http://localhost:3845/assets/5b352d0d11f9f5859931d131b09d0b2b693e6172.svg";
+
+export default function Component() {
+  return (
+    <div className="bg-white content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[9px] py-[18px] relative rounded-[12px] size-full" data-node-id="25708:143149" data-name="推荐做法/灵魂菜谱">
+      <div className="content-stretch flex items-center relative shrink-0 w-[351px]" data-node-id="25708:143150" data-name="标题">
+        <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Medium'] leading-[18px] min-w-px not-italic relative text-[#1a1a1a] text-[16px]" data-node-id="25708:143151">
+          灵魂菜谱
+        </p>
+      </div>
+      <div className="content-stretch flex gap-[9px] items-start relative shrink-0 w-[515px]" data-node-id="25708:143152" data-name="菜谱≥2个">
+        <div className="content-stretch flex flex-col gap-[18px] items-start relative shrink-0" data-node-id="25708:143153" data-name="菜谱1">
+          <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="25708:143154" data-name="主图">
+            <div className="col-1 h-[230px] ml-0 mt-0 relative rounded-[12px] row-1 w-[306px]" data-node-id="25708:143155" data-name="菜谱主图">
+              <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[12px]">
+                <div className="absolute inset-0 overflow-hidden rounded-[12px]">
+                  <img alt="" className="absolute h-[181.53%] left-[-2.11%] max-w-none top-[-52.97%] w-[102.11%]" src={img} />
+                </div>
+                <div className="absolute inset-0 rounded-[12px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(143, 62, 32, 0) 50%, rgba(143, 62, 32, 0.5) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%)" }} />
+              </div>
+            </div>
+            <div className="col-1 ml-[262px] mt-[6px] relative row-1 size-[36px]" data-node-id="25708:143156" data-name="Play">
+              <div className="absolute left-[4.5px] size-[27px] top-[4.5px]" data-node-id="25708:143157" data-name="Play">
+                <div className="absolute inset-[-2.86%]">
+                  <img alt="" className="block max-w-none size-full" src={imgPlay} />
+                </div>
+              </div>
+            </div>
+            <div className="col-1 content-stretch flex gap-[6px] items-center ml-0 mt-[182px] pl-[6px] pr-[4px] py-[6px] relative rounded-[12px] row-1 w-[306px]" data-node-id="25708:143160" style={{ backgroundImage: "linear-gradient(80.56374773006756deg, rgba(0, 0, 0, 0.58) 0.2382%, rgba(0, 0, 0, 0.05) 99.602%)" }} data-name="灵魂食材">
+              <div className="border-[#ffead3] border-[0.6px] border-solid relative rounded-[8px] shrink-0 size-[36px]" data-node-id="25708:143161" data-name="食材图">
+                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={img1} />
+              </div>
+              <div className="content-stretch flex flex-[1_0_0] flex-col gap-[6px] items-start min-w-px relative" data-node-id="25708:143162" data-name="食材描述">
+                <div className="bg-[#ffdbb4] content-stretch flex h-[14px] items-center px-[2px] py-px relative rounded-[3px] shrink-0" data-node-id="25708:143163" data-name="榜单横幅">
+                  <div className="relative shrink-0 size-[11px]" data-node-id="25708:143164" data-name="Thumbs-up (赞)">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgThumbsUp} />
+                  </div>
+                  <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#763900] text-[11px] text-justify whitespace-nowrap" data-node-id="25708:143167">
+                    灵魂食材
+                  </p>
+                </div>
+                <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] min-w-full not-italic relative shrink-0 text-[#fff4cb] text-[12px] text-shadow-[0px_0px_4px_rgba(0,0,0,0.3)] w-[min-content]" data-node-id="25708:143168">
+                  “耐煮不散，入口即化，甜味明显”
+                </p>
+              </div>
+            </div>
+            <p className="[word-break:break-word] col-1 font-['zihunbudingti:Regular'] leading-[normal] ml-[73px] mt-[98px] not-italic relative row-1 text-[24px] text-shadow-[0px_2px_0px_#c14500] text-white whitespace-nowrap" data-node-id="25708:143169">
+              原汁原味 超鲜！
+            </p>
+          </div>
+          <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-full" data-node-id="25708:143170" data-name="菜谱信息">
+            <div className="content-stretch flex flex-col gap-[9px] items-start px-[6px] relative shrink-0 w-full" data-node-id="25708:143171" data-name="主副标题">
+              <p className="[word-break:break-word] font-['PingFang_SC:Medium'] leading-[18px] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] w-full" data-node-id="25708:143172">
+                超鲜！萝卜炖牛腩
+              </p>
+              <div className="content-stretch flex gap-[24px] items-center overflow-clip relative shrink-0 w-full" data-node-id="25708:143173" data-name="副标题">
+                <div className="content-stretch flex gap-[3px] items-center relative shrink-0" data-node-id="25708:143174" data-name="跟做">
+                  <div className="relative shrink-0 size-[18px]" data-node-id="25708:143175" data-name="User">
+                    <div className="absolute h-[12px] left-[3.75px] top-[3px] w-[10.5px]" data-node-id="I25708:143175;1041:23842" data-name="User">
+                      <div className="absolute inset-[-4.17%_-4.76%]">
+                        <img alt="" className="block max-w-none size-full" src={imgUser} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143176">
+                    <p className="leading-[16px]">100人跟做</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[3px] items-center leading-[0] relative shrink-0" data-node-id="25708:143177" data-name="45min">
+                  <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="25708:143178" data-name="时间图标">
+                    <div className="col-1 ml-[2px] mt-[2px] relative row-1 size-[13px]" data-node-id="25708:143179" data-name="图标">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img2} />
+                    </div>
+                    <div className="col-1 ml-0 mt-0 relative row-1 size-[18px]" data-node-id="25708:143182" data-name="Rectangle" />
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143183">
+                    <p className="leading-[16px]">20分钟</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[3px] items-center leading-[0] relative shrink-0" data-node-id="25708:143184" data-name="跟做">
+                  <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="25708:143185" data-name="烹饪难度图标">
+                    <div className="col-1 ml-0 mt-0 relative row-1 size-[18px]" data-node-id="25708:143186" data-name="Rectangle" />
+                    <div className="col-1 ml-[2px] mt-[1.5px] relative row-1 size-[14px]" data-node-id="25708:143187" data-name="图标">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img3} />
+                    </div>
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143194">
+                    <p className="leading-[16px]">简单</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex gap-[6px] items-center px-[6px] relative shrink-0 w-full" data-node-id="25708:143203" data-name="达人">
+              <div className="relative shrink-0 size-[18px]" data-node-id="25708:143204" data-name="头像">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" height="18" src={img4} width="18" />
+              </div>
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#4d4d4d] text-[12px] whitespace-nowrap" data-node-id="25708:143205">
+                肖先生的餐桌
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[18px] items-start relative shrink-0" data-node-id="25708:143206" data-name="菜谱2">
+          <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="25708:143207" data-name="主图">
+            <div className="col-1 h-[230px] ml-0 mt-0 relative rounded-[12px] row-1 w-[306px]" data-node-id="25708:143208" data-name="菜谱主图">
+              <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[12px]">
+                <div className="absolute inset-0 overflow-hidden rounded-[12px]">
+                  <img alt="" className="absolute h-[201.06%] left-[-0.17%] max-w-none top-[-80.04%] w-full" src={img5} />
+                </div>
+                <div className="absolute bg-gradient-to-t from-[rgba(0,0,0,0.4)] inset-0 rounded-[12px] to-[24%] to-[rgba(0,0,0,0)]" />
+              </div>
+            </div>
+            <div className="col-1 ml-[262px] mt-[6px] relative row-1 size-[36px]" data-node-id="25708:143209" data-name="Play">
+              <div className="absolute left-[4.5px] size-[27px] top-[4.5px]" data-node-id="25708:143210" data-name="Play">
+                <div className="absolute inset-[-2.86%]">
+                  <img alt="" className="block max-w-none size-full" src={imgPlay} />
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] col-1 font-['zihunbudingti:Regular'] leading-[normal] ml-[73px] mt-[98px] not-italic relative row-1 text-[24px] text-shadow-[0px_2px_0px_#c14500] text-white whitespace-nowrap" data-node-id="25708:143213">
+              原汁原味 超鲜！
+            </p>
+          </div>
+          <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-full" data-node-id="25708:143214" data-name="菜谱信息">
+            <div className="content-stretch flex flex-col gap-[9px] items-start px-[6px] relative shrink-0 w-full" data-node-id="25708:143215" data-name="主副标题">
+              <p className="[word-break:break-word] font-['PingFang_SC:Medium'] leading-[18px] not-italic relative shrink-0 text-[#1a1a1a] text-[16px] w-full" data-node-id="25708:143216">
+                法式萝卜
+              </p>
+              <div className="content-stretch flex gap-[24px] items-center overflow-clip relative shrink-0 w-full" data-node-id="25708:143217" data-name="副标题">
+                <div className="content-stretch flex gap-[3px] items-center relative shrink-0" data-node-id="25708:143218" data-name="跟做">
+                  <div className="relative shrink-0 size-[18px]" data-node-id="25708:143219" data-name="User">
+                    <div className="absolute h-[12px] left-[3.75px] top-[3px] w-[10.5px]" data-node-id="I25708:143219;1041:23842" data-name="User">
+                      <div className="absolute inset-[-4.17%_-4.76%]">
+                        <img alt="" className="block max-w-none size-full" src={imgUser} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143220">
+                    <p className="leading-[16px]">100人跟做</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[3px] items-center leading-[0] relative shrink-0" data-node-id="25708:143221" data-name="45min">
+                  <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="25708:143222" data-name="时间图标">
+                    <div className="col-1 ml-[2px] mt-[2px] relative row-1 size-[13px]" data-node-id="25708:143223" data-name="图标">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img2} />
+                    </div>
+                    <div className="col-1 ml-0 mt-0 relative row-1 size-[18px]" data-node-id="25708:143226" data-name="Rectangle" />
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143227">
+                    <p className="leading-[16px]">20分钟</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[3px] items-center leading-[0] relative shrink-0" data-node-id="25708:143228" data-name="跟做">
+                  <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="25708:143229" data-name="烹饪难度图标">
+                    <div className="col-1 ml-0 mt-0 relative row-1 size-[18px]" data-node-id="25708:143230" data-name="Rectangle" />
+                    <div className="col-1 ml-[2px] mt-[1.5px] relative row-1 size-[14px]" data-node-id="25708:143231" data-name="图标">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img3} />
+                    </div>
+                  </div>
+                  <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-center not-italic relative shrink-0 text-[#1a1a1a] text-[14px] whitespace-nowrap" data-node-id="25708:143238">
+                    <p className="leading-[16px]">简单</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex gap-[6px] items-center px-[6px] relative shrink-0 w-full" data-node-id="25708:143247" data-name="达人">
+              <div className="relative shrink-0 size-[18px]" data-node-id="25708:143248" data-name="头像">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" height="18" src={img4} width="18" />
+              </div>
+              <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[14px] not-italic relative shrink-0 text-[#4d4d4d] text-[12px] whitespace-nowrap" data-node-id="25708:143249">
+                肖先生的餐桌
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -7,10 +7,11 @@ import type { CensusConfig } from './config.js'
 import { fetchSource, type SourceInfo } from './fetch-sources.js'
 import { downloadStructureImages, existingImages } from './images.js'
 import { censusItems } from './pending-items.js'
+import { DESIGN_CONTEXT_LABEL, DESIGN_CONTEXT_VERSION, loadProxySources } from './proxy/load.js'
 import { renderHtml } from './report-html.js'
 import { renderMarkdown } from './report-md.js'
 import type { SnapRules } from './rules.js'
-import type { AnalysisResult, SourceTree } from './types.js'
+import type { AnalysisCore, AnalysisResult, SourceSummary, SourceTree } from './types.js'
 
 export interface RunOptions {
   /** 仓库根目录：输出写到 <root>/governance/ */
@@ -64,12 +65,13 @@ function loadAllDecisions(root: string): Decision[] {
 
 /**
  * 选择本次普查要写入的目录：
- * - governance/census/<date>/ 不存在，或没有被任何阶段的 governance/decisions/phase-*.json 里的决定引用，直接用它（可以覆盖）；
- * - 否则说明有人已经基于这个目录的报告做了决定，改用第一个还不存在的 <date>-2、<date>-3……，
+ * - governance/census/<date><suffix>/ 不存在，或没有被任何阶段的 governance/decisions/phase-*.json 里的决定引用，直接用它（可以覆盖）；
+ * - 否则说明有人已经基于这个目录的报告做了决定，改用第一个还不存在的 <date><suffix>-2、<date><suffix>-3……，
  *   并把最近一个已存在的同源目录的 img/ 复制过去，让截图继续可用。
+ * suffix 用来区分代理普查（'-proxy'）与 REST 普查（''），互不冲突。
  */
-function pickCensusDir(root: string, date: string): { dir: string; rel: string } {
-  const rel0 = `governance/census/${date}`
+function pickCensusDir(root: string, date: string, suffix = ''): { dir: string; rel: string } {
+  const rel0 = `governance/census/${date}${suffix}`
   const dir0 = join(root, rel0)
   const decisions = loadAllDecisions(root)
   const referenced = (rel: string): boolean => decisions.some((d) => d.ref.startsWith(`${rel}/`))
@@ -77,7 +79,7 @@ function pickCensusDir(root: string, date: string): { dir: string; rel: string }
 
   let prevDir = dir0
   for (let n = 2; ; n++) {
-    const rel = `governance/census/${date}-${n}`
+    const rel = `governance/census/${date}${suffix}-${n}`
     const dir = join(root, rel)
     if (!existsSync(dir)) {
       copyImagesForward(prevDir, dir)
@@ -85,6 +87,64 @@ function pickCensusDir(root: string, date: string): { dir: string; rel: string }
     }
     prevDir = dir
   }
+}
+
+interface FinishCensusOptions {
+  root: string
+  date: string
+  /** 输出目录后缀：REST 普查为空，代理普查为 '-proxy'（接口 B） */
+  dirSuffix?: string
+  phase: number
+  rules: SnapRules
+  structure: { minOccurrences: number; minNodes: number }
+  trees: SourceTree[]
+  sources: SourceSummary[]
+  /** 只有 REST 普查会传：下载候选组件截图需要 Figma 接口，代理普查没有这个能力 */
+  fetchImages?: (core: AnalysisCore, outDir: string) => Promise<Record<string, string>>
+  log: (message: string) => void
+}
+
+/**
+ * 与数据来源无关的部分：分析取值与结构、选目录、写 7 个报告/数据文件、生成待确认项并与既有的
+ * 待确认项/决定合并。census run（REST）与 census proxy（离线代理）共用这一段。
+ */
+async function finishCensus(o: FinishCensusOptions): Promise<Omit<RunOutcome, 'requests'>> {
+  o.log('分析取值与结构…')
+  const core = analyze(o.trees, o.rules, o.structure)
+
+  const { dir: outDir, rel: outDirRel } = pickCensusDir(o.root, o.date, o.dirSuffix)
+  mkdirSync(outDir, { recursive: true })
+  let images = existingImages(outDir)
+  if (o.fetchImages) images = { ...images, ...(await o.fetchImages(core, outDir)) }
+
+  const result: AnalysisResult = { ...core, generatedAt: new Date().toISOString(), sources: o.sources, images }
+
+  const write = (name: string, content: string): void => writeFileSync(join(outDir, name), content)
+  const json = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`
+  write('report.html', renderHtml(result))
+  write('report.md', renderMarkdown(result))
+  write('candidates.json', json(result.candidates))
+  write('simulation.json', json(result.snap))
+  write('structures.json', json(result.structures))
+  write('values.json', json(result.values))
+  write(
+    'sources.json',
+    json({
+      generatedAt: result.generatedAt,
+      sources: result.sources,
+      stats: result.stats,
+      occurrenceCount: result.occurrenceCount,
+      boundCount: result.boundCount,
+      unboundFrames: result.unboundFrames,
+    }),
+  )
+
+  const incoming = censusItems(result, `${outDirRel}/report.html`, o.phase)
+  const merged = mergeItems(loadPending(o.root, o.phase), loadDecisions(o.root, o.phase), incoming, { replaceKinds: ['scale', 'component'] })
+  if (merged.reraised.length > 0) o.log(`以下待确认项内容发生变化，已重新提请确认：${merged.reraised.join('、')}`)
+  savePending(o.root, o.phase, merged.file)
+
+  return { outDir, result, pendingCount: merged.file.items.length }
 }
 
 export async function runCensus(o: RunOptions): Promise<RunOutcome> {
@@ -118,62 +178,85 @@ export async function runCensus(o: RunOptions): Promise<RunOutcome> {
     versionsBySource.push(fetched.versions)
   }
 
-  o.log('分析取值与结构…')
-  const core = analyze(trees, o.rules, o.config.structure)
+  const sources: SourceSummary[] = infos.map((i, idx) => ({
+    label: i.label,
+    fileKey: i.fileKey,
+    fileName: i.fileName,
+    role: i.role,
+    version: i.version,
+    pages: i.pages.filter((p) => p.selected).map((p) => p.name),
+    versions: versionsBySource[idx],
+  }))
 
-  const { dir: outDir, rel: outDirRel } = pickCensusDir(o.root, o.date)
-  mkdirSync(outDir, { recursive: true })
-  let images = existingImages(outDir)
-  if (o.images && !o.offline) {
-    o.log('下载候选组件截图…')
-    const fresh = await downloadStructureImages(client, [...core.structures.candidates, ...core.structures.detached], {
-      outDir,
-      scale: o.config.imageScale,
-      max: o.config.maxImages,
-      log: o.log,
-    })
-    images = { ...images, ...fresh }
-  }
+  const outcome = await finishCensus({
+    root: o.root,
+    date: o.date,
+    phase,
+    rules: o.rules,
+    structure: o.config.structure,
+    trees,
+    sources,
+    fetchImages:
+      o.images && !o.offline
+        ? async (core, outDir) => {
+            o.log('下载候选组件截图…')
+            return downloadStructureImages(client, [...core.structures.candidates, ...core.structures.detached], {
+              outDir,
+              scale: o.config.imageScale,
+              max: o.config.maxImages,
+              log: o.log,
+            })
+          }
+        : undefined,
+    log: o.log,
+  })
 
-  const result: AnalysisResult = {
-    ...core,
-    generatedAt: new Date().toISOString(),
-    sources: infos.map((i, idx) => ({
-      label: i.label,
-      fileKey: i.fileKey,
-      fileName: i.fileName,
-      role: i.role,
-      version: i.version,
-      pages: i.pages.filter((p) => p.selected).map((p) => p.name),
-      versions: versionsBySource[idx],
-    })),
-    images,
-  }
+  return { ...outcome, requests: client.requestCount }
+}
 
-  const write = (name: string, content: string): void => writeFileSync(join(outDir, name), content)
-  const json = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`
-  write('report.html', renderHtml(result))
-  write('report.md', renderMarkdown(result))
-  write('candidates.json', json(result.candidates))
-  write('simulation.json', json(result.snap))
-  write('structures.json', json(result.structures))
-  write('values.json', json(result.values))
-  write(
-    'sources.json',
-    json({
-      generatedAt: result.generatedAt,
-      sources: result.sources,
-      stats: result.stats,
-      occurrenceCount: result.occurrenceCount,
-      boundCount: result.boundCount,
-      unboundFrames: result.unboundFrames,
-    }),
-  )
+export interface ProxyRunOptions {
+  /** 仓库根目录：读 <root>/census/proxy/，写 <root>/governance/ */
+  root: string
+  /** YYYY-MM-DD，决定输出目录 governance/census/<date>-proxy/ */
+  date: string
+  rules: SnapRules
+  structure: { minOccurrences: number; minNodes: number }
+  /** 决定读写哪个阶段的 governance/pending、governance/decisions 文件；代理普查默认阶段 2（本阶段的产物） */
+  phase?: number
+  log: (message: string) => void
+}
 
-  const incoming = censusItems(result, `${outDirRel}/report.html`, phase)
-  const merged = mergeItems(loadPending(o.root, phase), loadDecisions(o.root, phase), incoming, { replaceKinds: ['scale', 'component'] })
-  if (merged.reraised.length > 0) o.log(`以下待确认项内容发生变化，已重新提请确认：${merged.reraised.join('、')}`)
-  savePending(o.root, phase, merged.file)
+/**
+ * 代理普查：数据来自 census/proxy/ 下的离线来源（目前只有设计上下文），不访问网络、不需要令牌。
+ * 除了「取数据」这一步，其余（分析、写报告、合并待确认项）与 runCensus 完全共用 finishCensus。
+ */
+export async function runProxyCensus(o: ProxyRunOptions): Promise<RunOutcome> {
+  const phase = o.phase ?? 2
+  o.log(`读取「${DESIGN_CONTEXT_LABEL}」…`)
+  const trees = loadProxySources(o.root)
+  if (trees.length === 0) o.log('警告：census/proxy/ 下没有找到任何代理来源的数据，本次普查不会产生取值。')
 
-  return { outDir, result, requests: client.requestCount, pendingCount: merged.file.items.length }
+  const sources: SourceSummary[] = trees.map((tree) => ({
+    label: tree.fileName,
+    fileKey: tree.fileKey,
+    fileName: tree.fileName,
+    role: tree.role,
+    version: DESIGN_CONTEXT_VERSION,
+    pages: [tree.pageName],
+    versions: [DESIGN_CONTEXT_VERSION],
+  }))
+
+  const outcome = await finishCensus({
+    root: o.root,
+    date: o.date,
+    dirSuffix: '-proxy',
+    phase,
+    rules: o.rules,
+    structure: o.structure,
+    trees,
+    sources,
+    log: o.log,
+  })
+
+  return { ...outcome, requests: 0 }
 }

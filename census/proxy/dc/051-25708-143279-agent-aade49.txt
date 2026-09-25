@@ -1,0 +1,8 @@
+export default function Component() {
+  return (
+    <div className="content-start flex flex-wrap gap-[9px] items-start px-[9px] relative size-full" data-node-id="25708:143279" data-name="商卡组">
+      <div className="bg-white h-[342px] relative rounded-[12px] shrink-0 w-[174px]" data-node-id="25708:143280" />
+      <div className="bg-white h-[342px] relative rounded-[12px] shrink-0 w-[174px]" data-node-id="25708:143281" />
+    </div>
+  );
+}

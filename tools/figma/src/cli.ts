@@ -7,7 +7,7 @@ import { loadCensusConfig, loadToken } from './config.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
 import { REPO_ROOT, TOOL_ROOT } from './paths.js'
 import { loadSnapRules } from './rules.js'
-import { runCensus } from './run.js'
+import { runCensus, runProxyCensus } from './run.js'
 
 const USAGE = `用法：
   pnpm census pages                                   列出各来源文件的页面，以及是否纳入普查（✓）
@@ -16,22 +16,35 @@ const USAGE = `用法：
     --offline     只用本地缓存，不访问 Figma（调整规则后重新分析时用）
     --refresh     忽略节点与页面缓存，重新抓取并覆盖缓存
     --no-images   不下载候选组件截图
-    --phase       决定读写哪个阶段的 governance/pending、governance/decisions 文件，默认 0`
+    --phase       决定读写哪个阶段的 governance/pending、governance/decisions 文件，默认 0
+  pnpm census proxy [--date YYYY-MM-DD] [--phase N]   代理普查：数据来自 census/proxy/（离线来源，
+                                                      不访问网络、不需要令牌），输出到 governance/census/<日期>-proxy/
+    --phase       同上，默认 2（本阶段——设计变量全量）`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
   refresh: { type: 'boolean', default: false },
   'no-images': { type: 'boolean', default: false },
   date: { type: 'string' },
-  phase: { type: 'string', default: '0' },
+  phase: { type: 'string' },
 } as const
+
+function parseDate(raw: string | undefined): string | null {
+  const date = raw ?? localDate()
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null
+}
+
+function parsePhase(raw: string | undefined, fallback: number): number | null {
+  const phase = raw !== undefined ? Number(raw) : fallback
+  return Number.isInteger(phase) && phase >= 0 ? phase : null
+}
 
 export async function main(argv: string[]): Promise<number> {
   const log = (message: string): void => console.log(message)
   try {
     const { positionals, values } = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS })
     const cmd = positionals[0]
-    if (cmd !== 'pages' && cmd !== 'run') {
+    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy') {
       console.log(USAGE)
       return cmd ? 1 : 0
     }
@@ -53,14 +66,37 @@ export async function main(argv: string[]): Promise<number> {
       return failed ? 1 : 0
     }
 
-    const offline = values.offline === true
-    const date = values.date ?? localDate()
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const date = parseDate(values.date)
+    if (!date) {
       console.error('日期格式应为 YYYY-MM-DD')
       return 1
     }
-    const phase = Number(values.phase)
-    if (!Number.isInteger(phase) || phase < 0) {
+
+    if (cmd === 'proxy') {
+      const phase = parsePhase(values.phase, 2)
+      if (phase === null) {
+        console.error(`阶段编号不对：${values.phase}`)
+        return 1
+      }
+      const outcome = await runProxyCensus({
+        root: REPO_ROOT,
+        date,
+        phase,
+        rules: loadSnapRules(join(TOOL_ROOT, 'snap-rules.json')),
+        structure: config.structure,
+        log,
+      })
+      const r = outcome.result
+      console.log(`\n代理普查完成：${outcome.outDir}`)
+      console.log(`  来源：${r.sources.map((s) => s.label).join('、') || '无'}；取值 ${r.occurrenceCount} 次；候选覆盖率 ${(r.snap.overall * 100).toFixed(1)}%`)
+      console.log(`  候选色 ${r.candidates.colors.clusters.length} 个；文字样式 ${r.candidates.typography.styles.length} 个`)
+      console.log(`  待确认项 ${outcome.pendingCount} 条（governance/pending/phase-${phase}.json）`)
+      return 0
+    }
+
+    const offline = values.offline === true
+    const phase = parsePhase(values.phase, 0)
+    if (phase === null) {
       console.error(`阶段编号不对：${values.phase}`)
       return 1
     }
