@@ -355,6 +355,15 @@ export const vars = {
     "textLg": "var(--title-tag-text-lg)",
     "textSm": "var(--title-tag-text-sm)"
   },
+  "toast": {
+    "bg": "var(--toast-bg)",
+    "blur": "var(--toast-blur)",
+    "maxWidth": "var(--toast-max-width)",
+    "minWidth": "var(--toast-min-width)",
+    "padding": "var(--toast-padding)",
+    "radius": "var(--toast-radius)",
+    "text": "var(--toast-text)"
+  },
   "viewer": {
     "outlineColor": "var(--viewer-outline-color)",
     "screenWidth390": "var(--viewer-screen-width-390)",
@@ -1271,6 +1280,20 @@ export const values = {
       "fontSize": "10px",
       "lineHeight": "11px",
       "fontWeight": 500
+    }
+  },
+  "toast": {
+    "bg": "rgba(0, 0, 0, 0.8)",
+    "blur": "2px",
+    "maxWidth": "240px",
+    "minWidth": "104px",
+    "padding": "18px",
+    "radius": "12px",
+    "text": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "18px",
+      "fontWeight": 400
     }
   },
   "viewer": {
@@ -2200,6 +2223,20 @@ export const values = {
         "fontSize": "10px",
         "lineHeight": "11px",
         "fontWeight": 500
+      }
+    },
+    "toast": {
+      "bg": "rgba(0, 0, 0, 0.8)",
+      "blur": "2px",
+      "maxWidth": "240px",
+      "minWidth": "104px",
+      "padding": "18px",
+      "radius": "12px",
+      "text": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "18px",
+        "fontWeight": 400
       }
     },
     "viewer": {

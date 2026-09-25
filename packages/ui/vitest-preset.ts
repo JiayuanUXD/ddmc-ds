@@ -65,6 +65,9 @@ export const uiVitestPreset = {
 // }
 // ```
 //
+// `isUiPackage`（默认 false）：见下面 `optimizeDeps.include` 里 antd-mobile 两条的注释——只有
+// `packages/ui/vitest.config.ts` 自己调用这个函数时需要传 `true`，其余全部保持默认。
+//
 // 截图像素比例必须是 1:1（CSS px = PNG px），下次要跟 Figma 逐像素比对时这个前提不能破——
 // Vitest 浏览器模式默认会给 Playwright 开一个较小的浏览器视口，测试代码里 `page.viewport(375, 812)`
 // 设置的是"测试内容"的视口，跑在编排页面内嵌的 iframe 里；当外层 Playwright 视口不够放下这个 iframe
@@ -73,16 +76,33 @@ export const uiVitestPreset = {
 // `contextOptions.viewport` 把外层 Playwright 视口显式设大（1280×960，比项目里用到的最大内容视口
 // 375×812 宽裕很多），编排页面就不再需要缩放 iframe，`packages/ui/test/browser/screenshot-scale.test.tsx`
 // 断言的就是这件事。
-export function uiBrowserProject({ setupFiles }: { setupFiles: string[] }) {
+export function uiBrowserProject({ setupFiles, isUiPackage = false }: { setupFiles: string[]; isUiPackage?: boolean }) {
+  // 避免首次运行时 Vite 依赖预打包中途发现新依赖触发 reload（vitest 会提示 "may cause tests
+  // to fail, lead to flaky behaviour"）；这里的包都是浏览器测试必然会用到的。
+  // antd-mobile 必须预打包（而不是等 Vite 运行中发现），否则它内部引用的 react 会被单独
+  // 打成另一份 chunk，和应用自己这份 react 实例不是同一个单例，导致 antd-mobile 组件内部
+  // 调用 useContext/useState 等 hook 报 "Invalid hook call" / "Cannot read properties of
+  // null (reading 'useContext')"（两份 react 各自的 dispatcher 对不上）。
+  //
+  // 但 antd-mobile 这两条不能直接写死成裸的包名——`optimizeDeps.include` 的裸包名形式要求这个
+  // 依赖能从"当前项目"（这个 vitest project 所在的包）的 node_modules 直接解析到；`react`/
+  // `react-dom`/`zod` 对 ui/biz/blocks/page/docs 都成立（各自 package.json 都直接声明了这三个
+  // 依赖），但 `antd-mobile` 只有 `packages/ui` 自己在 package.json 里声明——biz/blocks/page/docs
+  // 按依赖方向约定不直接依赖 antd-mobile（只经 `@ddmc-ds/ui` 间接用到），从它们的包目录解析
+  // "antd-mobile" 会失败，实测触发 Vite 的
+  // `Failed to resolve dependency: antd-mobile, present in client 'optimizeDeps.include'`
+  // （和 zh-CN.js 那条一样）警告——不是报错，测试照常能跑，但这两行警告会在 biz/blocks/page/docs
+  // 每次测试都出现，噪音大且容易掩盖真正的问题。Vite 的 `optimizeDeps.include` 支持"嵌套"写法
+  // `'<包名> > <依赖名>'`：告诉依赖扫描器"按 <包名> 自己的 node_modules 去解析 <依赖名>"，而不是
+  // 从当前项目根解析——`'@ddmc-ds/ui > antd-mobile'` 对 biz/blocks/page/docs 都能正确解析到
+  // `packages/ui/node_modules` 下的 antd-mobile。只有 `packages/ui` 自己跑测试时例外：这时
+  // "当前项目"就是 `@ddmc-ds/ui` 本身，嵌套写法里的 `@ddmc-ds/ui` 不是"自己的一个依赖"（包不会把
+  // 自己列进自己的 dependencies），Vite 解析不到，需要退回裸包名形式——`isUiPackage: true` 就是
+  // 这个例外的开关，只有 `packages/ui/vitest.config.ts` 自己调用时传。
+  const antdMobileEntries = isUiPackage ? ['antd-mobile', 'antd-mobile/es/locales/zh-CN.js'] : ['@ddmc-ds/ui > antd-mobile', '@ddmc-ds/ui > antd-mobile/es/locales/zh-CN.js']
   return {
-    // 避免首次运行时 Vite 依赖预打包中途发现新依赖触发 reload（vitest 会提示 "may cause tests
-    // to fail, lead to flaky behaviour"）；这里的包都是浏览器测试必然会用到的。
-    // antd-mobile 必须预打包（而不是等 Vite 运行中发现），否则它内部引用的 react 会被单独
-    // 打成另一份 chunk，和应用自己这份 react 实例不是同一个单例，导致 antd-mobile 组件内部
-    // 调用 useContext/useState 等 hook 报 "Invalid hook call" / "Cannot read properties of
-    // null (reading 'useContext')"（两份 react 各自的 dispatcher 对不上）。
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-dev-runtime', 'zod', 'antd-mobile', 'antd-mobile/es/locales/zh-CN.js'],
+      include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-dev-runtime', 'zod', ...antdMobileEntries],
     },
     test: {
       name: 'browser',

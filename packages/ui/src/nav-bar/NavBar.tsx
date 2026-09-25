@@ -11,7 +11,7 @@ export type NavBarAppearance = 'standard' | 'immersive'
 export interface NavBarProps {
   /** standard=白底深色图标（默认），immersive=透明背景+反白图标（叠在主图上） */
   appearance?: NavBarAppearance
-  /** 左侧操作：back=返回（默认）、close=关闭、none=无 */
+  /** 左操作：back=返回（默认）、close=关闭、none=无 */
   leftAction?: NavBarLeftAction
   onBack?: () => void
   /** 标题：居中单行，超长省略号截断 */

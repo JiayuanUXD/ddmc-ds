@@ -1,0 +1,35 @@
+/*
+ * Toast（轻提示）：antd-mobile Toast 的包装层样式，视觉对齐 ddds 参考实现
+ * （~/App/ddds/src/components/Toast/Toast.tsx 的「基础」纯文字变体：深色圆角气泡 + 背景模糊 +
+ * 白色文字；图标变体本阶段未迁移，见 rules.md）。
+ *
+ * antd-mobile 的 `Toast.show`/`<Toast>` 都没有暴露气泡本体（.adm-toast-main）的 className 入口——
+ * `ToastProps` 只有 `maskClassName`（合并到 antd-mobile 内部 `Mask` 组件的根节点，即
+ * `.adm-toast-mask`）。`showToast`/`Toast.tsx` 都传了 `maskClassName: 'ddmc-toast'`，
+ * 这个类名会落在 `.adm-toast-mask` 上，而气泡（`.adm-toast-wrap` > `.adm-toast-main`）是它的
+ * 后代节点——下面每条规则都靠「.ddmc-toast 是不是祖先」选中气泡，与 sheet.css 覆盖
+ * `.adm-popup-body` 等 antd 内部节点的方式一致。
+ *
+ * antd-mobile 源码（node_modules/antd-mobile/es/components/toast/toast.js）里气泡节点的
+ * className 是 `classNames('adm-toast-main', icon ? 'adm-toast-main-icon' : 'adm-toast-main-text')`
+ * ——同一个 <div> 上的两个类名，不是父子关系；本设计系统只迁移了「基础」纯文字变体（不含
+ * 成功/失败/警告/加载图标，见 rules.md），因此下面只覆盖 `.adm-toast-main`/`.adm-toast-main-text`
+ * 这个组合，不处理 `.adm-toast-main-icon`。
+ */
+
+.ddmc-toast .adm-toast-main {
+  color: var(--color-text-inverse);
+  background-color: var(--toast-bg);
+  border-radius: var(--toast-radius);
+  /* backdrop-filter 需要 blur() 包一层——var() 本身只能替换到某个属性的（部分）取值，函数名不能
+   * 拆进变量里；被替换的 --toast-blur 仍然是纯 dimension（2px），没有写死数值。 */
+  backdrop-filter: blur(var(--toast-blur));
+  -webkit-backdrop-filter: blur(var(--toast-blur));
+  font: var(--toast-text);
+  max-width: var(--toast-max-width);
+}
+
+.ddmc-toast .adm-toast-main-text {
+  padding: var(--toast-padding);
+  min-width: var(--toast-min-width);
+}

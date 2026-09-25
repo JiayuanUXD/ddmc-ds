@@ -7,6 +7,7 @@ import { Cell } from '../src/cell/Cell.js'
 import { cellContract } from '../src/cell/cell.contract.js'
 import { HomeIndicator } from '../src/home-indicator/HomeIndicator.js'
 import { homeIndicatorContract } from '../src/home-indicator/home-indicator.contract.js'
+import { Icon } from '../src/icon/Icon.js'
 import { NavBar } from '../src/nav-bar/NavBar.js'
 import { navBarContract } from '../src/nav-bar/nav-bar.contract.js'
 import { OptionalPressable, Pressable } from '../src/pressable/Pressable.js'
@@ -25,21 +26,61 @@ function expectMarkers(html: string, contract: { name: string; version: string }
 }
 
 describe('Button', () => {
-  it('渲染默认变体：原生 button、文案、观测标记', () => {
-    const html = renderToStaticMarkup(<Button>去结算</Button>)
+  it('提供 onPress 时渲染原生 button、文案、观测标记', () => {
+    const html = renderToStaticMarkup(<Button onPress={() => {}}>去结算</Button>)
     expect(html).toContain('<button')
     expect(html).toContain('去结算')
     expectMarkers(html, buttonContract)
   })
 
-  it('disabled 时原生 disabled 属性存在', () => {
+  it('disabled 时原生 disabled 属性存在（即使没有 onPress，disabled 也始终渲染原生 button，不降级成不可交互元素）', () => {
     const html = renderToStaticMarkup(<Button disabled>去结算</Button>)
+    expect(html).toContain('<button')
     expect(html).toMatch(/<button[^>]*\sdisabled(=""|\s|>)/)
   })
 
-  it('不传 disabled 时不带 disabled 属性', () => {
-    const html = renderToStaticMarkup(<Button>去结算</Button>)
+  it('提供 onPress 且不 disabled 时不带 disabled 属性', () => {
+    const html = renderToStaticMarkup(<Button onPress={() => {}}>去结算</Button>)
     expect(html).not.toMatch(/\sdisabled(=""|\s|>)/)
+  })
+
+  it('纯图标按钮（无文案子节点）传 aria-label 时渲染该属性，供屏幕阅读器朗读', () => {
+    const html = renderToStaticMarkup(<Button aria-label="分享" onPress={() => {}} iconLeft={<Icon name="Share" />} />)
+    expect(html).toContain('aria-label="分享"')
+  })
+
+  describe('P1-R11(a)：没有 onPress 且非 disabled 时不是一个"看起来能点、其实是空操作"的按钮', () => {
+    it('渲染不可交互的元素：没有 button 标签、没有 role="button"，内容（含观测标记）照常渲染，布局不塌陷', () => {
+      const html = renderToStaticMarkup(<Button>去结算</Button>)
+      expect(html).not.toContain('<button')
+      expect(html).not.toContain('role="button"')
+      expect(html).toContain('去结算')
+      expectMarkers(html, buttonContract)
+    })
+
+    it('视觉类名与样式和提供 onPress 时完全一致（这是截图基准保持不变的原因：外壳标签换了，class/style 没变）', () => {
+      const withPress = renderToStaticMarkup(
+        <Button variant="secondary" size="medium" onPress={() => {}}>
+          取消
+        </Button>,
+      )
+      const withoutPress = renderToStaticMarkup(
+        <Button variant="secondary" size="medium">
+          取消
+        </Button>,
+      )
+      const classOf = (html: string) => /\sclass="([^"]*)"/.exec(html)?.[1]
+      const styleOf = (html: string) => /\sstyle="([^"]*)"/.exec(html)?.[1]
+      expect(classOf(withoutPress)).toBe(classOf(withPress))
+      expect(classOf(withoutPress)).toBeTruthy()
+      expect(styleOf(withoutPress)).toBe(styleOf(withPress))
+    })
+
+    it('纯图标按钮没有 onPress 时，aria-label 不会渲染到不可交互元素上（span 没有控件语义，不需要无障碍名称，与 OptionalPressable 的约定一致）', () => {
+      const html = renderToStaticMarkup(<Button aria-label="分享" iconLeft={<Icon name="Share" />} />)
+      expect(html).not.toContain('<button')
+      expect(html).not.toContain('aria-label')
+    })
   })
 })
 
@@ -207,6 +248,11 @@ describe('NavBar', () => {
     const html = renderToStaticMarkup(<NavBar leftAction="none" rightText="重置" />)
     expect(html).not.toContain('<button')
     expect(html).toContain('重置')
+  })
+
+  it('leftAction 参数的中文名使用 Figma 属性名「左操作」，而不是「左侧操作」（naming.md §4：参数中文名与 Figma 组件属性名一致）', () => {
+    const meta = navBarContract.props.shape.leftAction.meta()
+    expect(meta?.label).toBe('左操作')
   })
 })
 

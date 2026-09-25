@@ -54,7 +54,12 @@ export function Icon({ name, size = 24, className }: IconProps): ReactElement {
     .join(' ')
 
   if (!svg) {
-    if (import.meta.env.DEV) {
+    // 可选链兜底：import.meta.env 只在经过 Vite 转换的模块里才存在（Vitest 的 "unit" project
+    // 底层也是 vite-node，一样有这个对象）。真正脱离 Vite 的纯 node 环境（比如直接用 `tsx` 跑，
+    // 见 test/icon-node-safety.test.ts）里 import.meta.env 是 undefined，裸访问 `.DEV` 会抛
+    // "Cannot read properties of undefined"——一个不存在的图标名不应该在这类环境下把整个渲染
+    // 打断，只是少打一行调试用的 console.warn。
+    if (import.meta.env?.DEV) {
       console.warn(`[Icon] 未找到图标：name="${name}" size=${size}`)
     }
     // 占位元素：保持与正常渲染一致的尺寸，避免布局塌陷。`data-ddmc-icon-missing` 是安全网标记

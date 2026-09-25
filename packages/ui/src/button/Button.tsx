@@ -22,6 +22,8 @@ export interface ButtonProps {
   /** 禁用：置灰且不触发 onPress */
   disabled?: boolean
   onPress?: () => void
+  /** 无障碍名称；纯图标按钮（没有文案子节点）时必须传，供屏幕阅读器朗读 */
+  'aria-label'?: string
   children?: ReactNode
   className?: string
 }
@@ -65,6 +67,7 @@ export function Button({
   iconRight,
   disabled = false,
   onPress,
+  'aria-label': ariaLabel,
   children,
   className,
 }: ButtonProps) {
@@ -84,15 +87,8 @@ export function Button({
     .filter(Boolean)
     .join(' ')
 
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={disabled ? undefined : onPress}
-      {...markers}
-      className={wrapClassName}
-      style={style}
-    >
+  const content = (
+    <>
       {iconLeft != null && withIconSize(iconLeft, spec.iconSize)}
       {children != null && (
         <span className={spec.textClass} style={spec.textStyle}>
@@ -100,6 +96,36 @@ export function Button({
         </span>
       )}
       {iconRight != null && withIconSize(iconRight, spec.iconSize)}
+    </>
+  )
+
+  // P1-R11(a)：onPress 缺席且非 disabled 时，不渲染一个 onClick={undefined} 的按钮——那样鼠标点没
+  // 反应，键盘 Tab 还能聚焦到它、Enter/Space 按下去也没反应，对键盘/屏幕阅读器用户来说是一个
+  // "存在但失灵"的控件，比完全不是控件更让人困惑（见 pressable/rules.md 的 P1-R11 与
+  // OptionalPressable）。改为渲染一个 className/style 完全相同、但没有 button 语义的 <span>：
+  // 同样的视觉（同一个 wrapClassName/style），只是不可聚焦、不进 Tab 顺序。disabled 不受这条规则
+  // 影响——disabled 表达的是"这个操作暂时不可用"而不是"这个操作从不存在"，始终保留原生
+  // disabled button（即使调用方这次没传 onPress）。aria-label 不转发到这个分支：<span> 没有控件
+  // 语义，无障碍名称没有意义（与 OptionalPressable 的约定一致）。
+  if (!disabled && !onPress) {
+    return (
+      <span {...markers} className={wrapClassName} style={style}>
+        {content}
+      </span>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={disabled ? undefined : onPress}
+      aria-label={ariaLabel}
+      {...markers}
+      className={wrapClassName}
+      style={style}
+    >
+      {content}
     </button>
   )
 }

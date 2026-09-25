@@ -27,6 +27,8 @@
 
 **没有 `color` 参数**：图标内部的颜色已经统一替换为 `currentColor`，颜色只能通过 `className` 传入 `@ddmc-ds/tokens` 提供的颜色工具类（`icon-primary`、`icon-secondary`、`icon-tertiary`、`icon-brand`、`icon-inverse` 等）来设置，禁止用 `style={{ color: '#xxx' }}` 写死颜色。
 
+**只有十六进制颜色会被替换为 `currentColor`**：`Icon` 组件加载 SVG 时只把 `fill="#xxx"`/`stroke="#xxx"` 这类十六进制颜色替换成 `currentColor`（`toCurrentColor`，按正则匹配），不处理具名颜色（如 `fill="white"`、`stroke="white"`）。这是有意为之，不是遗漏：`like`/`Dislike`/`like-filled`/`Dislike-filled` 等图标内部用 `white` 画高光/镂空细节（图标自身设计的一部分，不随外部 `className` 变色），如果连具名颜色也换成 `currentColor`，这些高光会被外部颜色覆盖掉，破坏图标本身的视觉设计。新增图标时如果源文件里出现具名颜色，先确认它是不是这类"图标自带的固定细节"，是的话保留原样，不需要改成十六进制再指望它被替换。
+
 ## 尺寸怎么选
 
 | 使用场景 | size |

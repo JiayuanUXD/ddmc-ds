@@ -5,6 +5,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
 import { toastContract } from './toast.contract.js'
+import './toast.css'
 
 export interface ToastProps {
   /** 是否显示 */
@@ -48,6 +49,7 @@ export function Toast({ visible, content, duration, onClose }: ToastProps) {
       duration,
       getContainer: () => container,
       maskStyle: { '--z-index': vars.z.toast } as CSSProperties,
+      maskClassName: 'ddmc-toast',
       afterClose: () => onCloseRef.current?.(),
     })
     return () => handler.close()

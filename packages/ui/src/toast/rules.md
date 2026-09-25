@@ -40,15 +40,24 @@ showToast('提交中，请稍候', { duration: 0 }) // 永不自动关闭，需�
   合适的时机调用 `clearToast()` 主动关闭（比如异步操作完成后）
 - 文案单行展示，超长由 antd-mobile 自动截断/换行处理，不做特殊改造
 
-## 决策：不追加自定义遮罩/图标样式
+## 视觉：气泡样式映射到设计变量
 
-不同于 `Sheet`，`Toast` 没有专门的 `toast.css`：antd-mobile `Toast.show` 的遮罩默认透明且不拦截点击
-（`opacity: 0`，与 ddds 参考实现「不打断当前操作」的视觉一致），气泡本身的默认样式（深色圆角气泡、
-白色文字）已经接近 ddds 的视觉意图，直接使用 antd-mobile 默认样式，只在 `z-index` 上做了映射
-（见下）。ddds 参考实现里的「成功/错误/警告/加载」四种图标类型（`assets/icon-*.svg`）本阶段未迁移
-——antd-mobile 自带的 `icon: 'success' | 'fail' | 'loading'` 用的是 `antd-mobile-icons`，不是本设计
-系统的 `<Icon>`，暴露这个参数需要先解决"允许一个例外用第三方图标"还是"自己接管图标渲染"的问题；
-共享接口里 `showToast` 的签名也只有 `text`/`duration`，不含图标类型，本任务不展开，需要时再评估。
+`Toast` 有专门的 `toast.css`（`.ddmc-toast` 类名作用域，与 `sheet.css` 的写法一致）：`showToast`/
+`<Toast>` 都给 antd-mobile `Toast.show` 传了 `maskClassName: 'ddmc-toast'`，把气泡（`.adm-toast-main`/
+`.adm-toast-main-text`，antd-mobile 没有为它单独暴露 className 入口）的背景色、圆角、内边距、
+最小/最大宽度、背景模糊、文字样式全部从 antd-mobile 默认值改成 ddds 参考实现的取值（深色圆角气泡 +
+`backdrop-filter: blur(2px)` + 白色文字），对应的设计变量登记在
+`packages/tokens/src/component/toast.json`（`toast.bg`/`.radius`/`.padding`/`.min-width`/
+`.max-width`/`.blur`/`.text`；文字颜色复用现有语义值 `color.text.inverse`，没有重复登记）。
+遮罩本身（`.adm-toast-mask`）保持 antd-mobile 默认的透明、不拦截点击（`opacity: 0`），与 ddds
+参考实现「不打断当前操作」的视觉一致，只在 `z-index` 上做了映射（见下）。
+
+ddds 参考实现里的「成功/错误/警告/加载」四种图标类型（`assets/icon-*.svg`）本阶段未迁移——antd-mobile
+自带的 `icon: 'success' | 'fail' | 'loading'` 用的是 `antd-mobile-icons`，不是本设计系统的
+`<Icon>`，暴露这个参数需要先解决"允许一个例外用第三方图标"还是"自己接管图标渲染"的问题；共享接口里
+`showToast` 的签名也只有 `text`/`duration`，不含图标类型，本任务不展开，需要时再评估。`toast.css`
+里因此也只覆盖了「基础」纯文字变体对应的 `.adm-toast-main-text` 组合类，没有处理图标变体的
+`.adm-toast-main-icon`。
 
 ## 层级
 

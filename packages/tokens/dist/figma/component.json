@@ -788,6 +788,80 @@
       }
     }
   },
+  "toast": {
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.8)",
+      "$description": "ddds Toast 气泡背景 rgba(0,0,0,.8)（~/App/ddds/src/components/Toast/Toast.tsx），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·气泡背景",
+          "provisional": true,
+          "figmaPath": "toast/bg"
+        }
+      }
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "ddds Toast 气泡 backdrop-filter: blur(2px)，与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·气泡背景模糊",
+          "provisional": true,
+          "figmaPath": "toast/blur"
+        }
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$description": "ddds Toast 气泡 max-width: 240px，数值阶梯里没有匹配值，登记为组件值；antd-mobile 默认值是 204px（不是 ddds 的视觉）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·最大宽度",
+          "provisional": true,
+          "figmaPath": "toast/max-width"
+        }
+      }
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "104px",
+      "$description": "ddds Toast 气泡 min-width: 104px，数值阶梯里没有匹配值，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·最小宽度",
+          "provisional": true,
+          "figmaPath": "toast/min-width"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.18}",
+      "$description": "ddds Toast「基础」纯文字变体内边距 18px（图标变体的 24px 本阶段未迁移，见 rules.md），与数值阶梯 space.18 精确相等，直接引用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·内边距",
+          "provisional": true,
+          "figmaPath": "toast/padding"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.12}",
+      "$description": "ddds Toast 气泡圆角 12px，与数值阶梯 radius.12 精确相等，直接引用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·圆角",
+          "provisional": true,
+          "figmaPath": "toast/radius"
+        }
+      }
+    }
+  },
   "viewer": {
     "outline-color": {
       "$type": "color",

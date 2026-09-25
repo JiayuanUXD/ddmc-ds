@@ -23,7 +23,7 @@ export const demos: Demo[] = [
   },
   {
     name: 'no-left-action',
-    label: '无左侧操作',
+    label: '无左操作',
     render: () => <NavBar leftAction="none" title="账号设置" />,
   },
 ]

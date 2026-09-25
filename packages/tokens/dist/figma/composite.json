@@ -1174,5 +1174,24 @@
         }
       }
     }
+  },
+  "toast": {
+    "text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "ddds Toast 文案：14px/18px、字重 regular；现有组合文字样式 text.standard.14 是 14px/16px（行高不同），没有精确匹配的语义值，登记为组件值。文字颜色不在这里——直接复用现有语义值 color.text.inverse（白色反白文字），不重复登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "轻提示·文字",
+          "provisional": true,
+          "figmaPath": "toast/text"
+        }
+      }
+    }
   }
 }

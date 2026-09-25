@@ -14,11 +14,20 @@ import { vars } from '@ddmc-ds/tokens'
  * 显式接管，改用 `react-dom/client` 的 `createRoot`。全局只需要设置一次；放在这里是因为
  * `DeviceProvider` 是本包统一设置 antd-mobile（ConfigProvider/语言包）的入口，`Sheet` 的 `Popup`
  * 是普通声明式渲染不受影响，只有 `Toast.show` 这类命令式 API 需要这个垫片。
+ *
+ * 卸载回调必须真正异步（先让出一个宏任务，再 `unmount()`），不能只是把函数标成 `async` 却在里面
+ * 同步调用 `root.unmount()`：antd-mobile 内部（`Mask`/`Toast` 的关闭逻辑）经常在 React 自己的
+ * 渲染/提交阶段中途触发这个卸载回调，此时同步调用 `root.unmount()` 会撞上 React 19 的保护性报错
+ * "Attempted to synchronously unmount a root while React was already rendering"（声明式 `<Toast>`
+ * 重渲染/关闭的测试能稳定复现）。按 antd-mobile 官方 React 19 接入文档给出的写法，用
+ * `await new Promise(r => setTimeout(r, 0))` 把 `unmount()` 推到下一个宏任务，让当前这轮渲染先
+ * 完整结束，避免与 React 的渲染锁冲突。
  */
 unstableSetRender((node, container) => {
   const root = createRoot(container)
   root.render(node)
   return async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0))
     root.unmount()
   }
 })

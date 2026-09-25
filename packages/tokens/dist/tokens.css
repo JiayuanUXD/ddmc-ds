@@ -256,6 +256,13 @@
   --title-tag-gradient-new: linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%);
   --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --toast-bg: rgba(0, 0, 0, 0.8);
+  --toast-blur: 2px;
+  --toast-max-width: 240px;
+  --toast-min-width: 104px;
+  --toast-padding: 18px;
+  --toast-radius: 12px;
+  --toast-text: 400 14px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --viewer-outline-color: #FF2D9E;
   --viewer-screen-width-390: 390px;
   --viewer-toolbar-height: 56px;

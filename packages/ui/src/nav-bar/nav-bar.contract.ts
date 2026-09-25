@@ -17,7 +17,7 @@ export const navBarContract = defineContract({
       description: 'standard=白底深色图标（默认），immersive=透明背景+反白图标（叠在主图上）；沉浸式随滚动渐变过渡到 standard 的行为放到阶段 4',
     }),
     leftAction: z.enum(LEFT_ACTIONS).optional().meta({
-      label: '左侧操作',
+      label: '左操作',
       description: 'Figma variant「左操作」的取值子集：back=返回（默认）、close=关闭、none=无。「用户信息」左操作本阶段未迁移',
     }),
     onBack: z.custom<() => void>().optional().meta({ label: '返回/关闭点击回调' }),

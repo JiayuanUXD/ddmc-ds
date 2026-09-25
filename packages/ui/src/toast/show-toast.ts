@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Toast as AntdToast } from 'antd-mobile'
 import { vars } from '@ddmc-ds/tokens'
 import { getDeviceContainer } from '../device/index.js'
+import './toast.css'
 
 export interface ShowToastOptions {
   /** 自动关闭时延（ms），默认 2000ms（antd-mobile 自带默认值）；传 0 永不自动关闭 */
@@ -27,6 +28,7 @@ export function showToast(text: string, options?: ShowToastOptions): void {
     duration: options?.duration,
     getContainer: () => getDeviceContainer(),
     maskStyle: { '--z-index': vars.z.toast } as CSSProperties,
+    maskClassName: 'ddmc-toast',
   })
 }
 

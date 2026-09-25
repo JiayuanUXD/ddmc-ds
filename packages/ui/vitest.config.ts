@@ -18,7 +18,10 @@ export default defineConfig({
       },
       {
         plugins: [react(), tailwindcss()],
-        ...uiBrowserProject({ setupFiles: ['./src/styles.css'] }),
+        // isUiPackage: true——antd-mobile 是 packages/ui 自己 package.json 里直接声明的依赖，
+        // 用裸包名形式让 Vite 从本包自己的 node_modules 解析；其余包（biz/blocks/page/docs）保持
+        // 默认（嵌套形式 '@ddmc-ds/ui > antd-mobile'），见 vitest-preset.ts 里的详细注释。
+        ...uiBrowserProject({ setupFiles: ['./src/styles.css'], isUiPackage: true }),
       },
     ],
   },

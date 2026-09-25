@@ -28,6 +28,10 @@ export const buttonContract = defineContract({
     iconRight: z.custom<unknown>().optional().meta({ label: '右侧图标', description: '必须传 <Icon> 元素' }),
     disabled: z.boolean().optional().meta({ label: '禁用', description: '禁用态置灰且不触发 onPress' }),
     onPress: z.custom<() => void>().optional().meta({ label: '点击回调' }),
+    'aria-label': z.string().optional().meta({
+      label: '无障碍名称',
+      description: '内容只有图标、没有可读文字时必须传，供屏幕阅读器朗读；有文案子节点时可不传',
+    }),
     children: z.custom<unknown>().optional().meta({ label: '按钮文案' }),
     className: z.string().optional().meta({ label: '类名' }),
   }),

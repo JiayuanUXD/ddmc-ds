@@ -8,7 +8,7 @@ import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../sr
 import { Sheet } from '../../src/sheet/Sheet.js'
 import { sheetContract, sheetDemos } from '../../src/sheet/index.js'
 import { Toast } from '../../src/toast/Toast.js'
-import { clearToast, showToast } from '../../src/toast/index.js'
+import { clearToast, showToast, toastDemos } from '../../src/toast/index.js'
 
 describe('useDeviceContainer', () => {
   it('没有 DeviceProvider 时返回 document.body', async () => {
@@ -190,9 +190,57 @@ describe('showToast', () => {
   })
 })
 
+/** "#RRGGBB" → 浏览器 getComputedStyle 归一化后的 "rgb(r, g, b)"，用于跟 values.color.* 比较颜色计算值 */
+function hexToComputedRgb(hex: string): string {
+  const matched = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex)
+  if (!matched) throw new Error(`不是合法的 6 位十六进制颜色，无法转换：${hex}`)
+  const [r, g, b] = matched.slice(1).map((part) => Number.parseInt(part, 16))
+  return `rgb(${r}, ${g}, ${b})`
+}
+
+describe('Toast 视觉映射到设计变量（B1）', () => {
+  it('气泡（.adm-toast-main）的背景/圆角/内边距/最小最大宽度/模糊/文字样式计算值全部等于 toast.* 组件设计变量', async () => {
+    await render(
+      <DeviceProvider>
+        <div>宿主页面</div>
+      </DeviceProvider>,
+    )
+    // duration: 0——不自动消失，测试自己控制何时 clearToast，避免和计算样式的读取发生时序竞争
+    showToast('已收藏', { duration: 0 })
+    await expect.element(page.getByText('已收藏')).toBeInTheDocument()
+
+    const bubble = document.querySelector('.adm-toast-main')
+    expect(bubble).not.toBeNull()
+    const style = getComputedStyle(bubble as HTMLElement)
+
+    expect(style.backgroundColor).toBe(values.toast.bg)
+    expect(style.borderRadius).toBe(values.toast.radius)
+    expect(style.paddingTop).toBe(values.toast.padding)
+    expect(style.paddingRight).toBe(values.toast.padding)
+    expect(style.paddingBottom).toBe(values.toast.padding)
+    expect(style.paddingLeft).toBe(values.toast.padding)
+    expect(style.minWidth).toBe(values.toast.minWidth)
+    expect(style.maxWidth).toBe(values.toast.maxWidth)
+    expect(style.backdropFilter).toBe(`blur(${values.toast.blur})`)
+    expect(style.fontSize).toBe(values.toast.text.fontSize)
+    expect(style.lineHeight).toBe(values.toast.text.lineHeight)
+    expect(style.fontWeight).toBe(String(values.toast.text.fontWeight))
+    // 文字颜色复用现有语义值 color.text.inverse（白色反白文字），toast.json 没有重复登记，见 rules.md
+    expect(style.color).toBe(hexToComputedRgb(values.color.text.inverse))
+
+    clearToast()
+    await expect.element(page.getByText('已收藏')).not.toBeInTheDocument()
+  })
+})
+
 describe('Toast（声明式组件）', () => {
-  it('父组件无关重渲染不会重复调用 Toast.show；关闭时调用最新一次渲染传入的 onClose', async () => {
+  it('父组件无关重渲染不会重复调用 Toast.show；关闭时调用最新一次渲染传入的 onClose；重渲染/关闭过程不触发 React 19 的"同步 unmount"报错', async () => {
     const showSpy = vi.spyOn(AntdToast, 'show')
+    // antd-mobile 的 Toast 关闭/替换逻辑经常在 React 自己的渲染/提交阶段中途触发
+    // DeviceProvider 里 unstableSetRender 注册的卸载回调；卸载回调如果同步调用 root.unmount()，
+    // 会撞上 React 19 的保护性报错（DeviceProvider.tsx 的 unstableSetRender 注释里有完整说明）。
+    // 这里监听 console.error 而不是让它真的打印到终端，跑完后断言从未出现过这条报错文案。
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     const closedWithTick: number[] = []
 
     function Host() {
@@ -227,7 +275,11 @@ describe('Toast（声明式组件）', () => {
     // replace-vs-close 逻辑），这会带一次 tick=0 的合法 close，跟本次要修的 bug 无关。
     expect(closedWithTick.at(-1)).toBe(2)
 
+    const syncUnmountErrors = errorSpy.mock.calls.filter((args) => String(args[0]).includes('synchronously unmount'))
+    expect(syncUnmountErrors).toEqual([])
+
     showSpy.mockRestore()
+    errorSpy.mockRestore()
   })
 })
 
@@ -237,5 +289,13 @@ describe('组件示例截图基准（375 宽视口）', () => {
     const demo = sheetDemos[0]!
     const screen = await render(<>{demo.render()}</>)
     await expect.element(screen.locator).toMatchScreenshot('sheet-auto')
+  })
+
+  it('toast：基础文字提示（B1 新增基准，对照 ddds 视觉：深色圆角气泡 + 模糊背景 + 白色文字）', async () => {
+    await page.viewport(375, 812)
+    const demo = toastDemos[0]!
+    const screen = await render(<>{demo.render()}</>)
+    await expect.element(page.getByText('已收藏')).toBeInTheDocument()
+    await expect.element(screen.locator).toMatchScreenshot('toast-basic')
   })
 })
