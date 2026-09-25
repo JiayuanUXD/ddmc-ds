@@ -2052,6 +2052,30 @@
         "$description": "ddds 优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里",
         "label": "优惠券卡片·已膨胀印章直径"
       },
+      "docs/component-preview-height": {
+        "$type": "dimension",
+        "$value": "420px",
+        "$description": "组件/楼层页里嵌入示例预览 iframe 的高度：组件示例通常是页面里的一小块（按钮、标签、卡片等），不需要整屏 812px 高，取一个能放下大多数示例（含说明性留白）的中等高度；iframe 宽度直接复用 layout.screen.width（375），不单独登记",
+        "label": "文档站·组件预览高度"
+      },
+      "docs/content-max-width": {
+        "$type": "dimension",
+        "$value": "840px",
+        "$description": "文档站正文列的最大宽度，超出部分居中留白（HeroUI 风格的「生成留白」版式），不对应任何 Figma 节点",
+        "label": "文档站·正文最大宽度"
+      },
+      "docs/sidebar-width": {
+        "$type": "dimension",
+        "$value": "260px",
+        "$description": "文档站左侧分组目录（设计变量/组件/楼层与骨架/页面）固定宽度；HeroUI 风格的文档站布局参数，不对应任何 Figma 节点，登记为组件值。不在通用 space/size 阶梯里（阶梯最大到 72px，远小于侧边栏所需宽度）",
+        "label": "文档站·侧边栏宽度"
+      },
+      "docs/top-nav-height": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "文档站顶部导航条固定高度，与 apps/export 查看器工具条（viewer.toolbar-height）同值但分属不同应用场景，各自登记，不互相引用",
+        "label": "文档站·顶部导航高度"
+      },
       "home-indicator/bar-color-dark": {
         "$type": "color",
         "$value": "{color.white.1000}",

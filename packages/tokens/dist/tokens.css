@@ -62,6 +62,10 @@
   --coupon-card-stamp-color: #F0CB72;
   --coupon-card-stamp-rotation: -18.5;
   --coupon-card-stamp-size: 40px;
+  --docs-component-preview-height: 420px;
+  --docs-content-max-width: 840px;
+  --docs-sidebar-width: 260px;
+  --docs-top-nav-height: 56px;
   --gradient-brand: linear-gradient(90deg, #24D64E, #2DBA59);
   --gradient-member-gold: linear-gradient(90deg, #FFE4A1, #E9BF5D);
   --gradient-member-green: linear-gradient(90deg, #128840, #128840);

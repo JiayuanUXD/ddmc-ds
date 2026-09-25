@@ -93,6 +93,12 @@ export const vars = {
     "stampRotation": "var(--coupon-card-stamp-rotation)",
     "stampSize": "var(--coupon-card-stamp-size)"
   },
+  "docs": {
+    "componentPreviewHeight": "var(--docs-component-preview-height)",
+    "contentMaxWidth": "var(--docs-content-max-width)",
+    "sidebarWidth": "var(--docs-sidebar-width)",
+    "topNavHeight": "var(--docs-top-nav-height)"
+  },
   "gradient": {
     "brand": "var(--gradient-brand)",
     "memberGold": "var(--gradient-member-gold)",
@@ -610,6 +616,12 @@ export const values = {
     "72": "72px",
     "0-5": "0.5px",
     "1-5": "1.5px"
+  },
+  "docs": {
+    "componentPreviewHeight": "420px",
+    "contentMaxWidth": "840px",
+    "sidebarWidth": "260px",
+    "topNavHeight": "56px"
   },
   "font": {
     "family": {
@@ -1871,6 +1883,12 @@ export const values = {
       "stampColor": "#F0CB72",
       "stampRotation": -18.5,
       "stampSize": "40px"
+    },
+    "docs": {
+      "componentPreviewHeight": "420px",
+      "contentMaxWidth": "840px",
+      "sidebarWidth": "260px",
+      "topNavHeight": "56px"
     },
     "homeIndicator": {
       "barColorDark": "#FFFFFF",

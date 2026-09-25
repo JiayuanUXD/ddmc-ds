@@ -13,6 +13,8 @@
     "tokens:build": "pnpm --filter @ddmc-ds/tokens run build",
     "check:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts",
     "manifest": "pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts",
-    "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts"
+    "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts",
+    "docs:dev": "pnpm --filter @ddmc-ds/docs dev",
+    "docs:build": "pnpm --filter @ddmc-ds/docs build"
   }
 }

@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import '@ddmc-ds/tokens/theme.css';
+@import '@ddmc-ds/tokens/tokens.css';
+
+@source '.';
+@source '../../ui/src';
+@source '../../biz/src';
+@source '../../blocks/src';
+
+/*
+ * rules.md 经 marked 渲染成原生标签（h1/p/table/code…），这里补一份最基本的排版样式，
+ * 全部引用设计变量（typography 用组合变量的 font 简写，颜色/间距/圆角引用各自的 CSS 变量），
+ * 不写死任何数值或颜色——与 packages/ui/src/sheet/sheet.css 的做法一致。
+ */
+.markdown-body h1 {
+  font: var(--text-header-24);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-16);
+}
+
+.markdown-body h2 {
+  font: var(--text-header-20);
+  color: var(--color-text-primary);
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-12);
+}
+
+.markdown-body h3 {
+  font: var(--text-header-18);
+  color: var(--color-text-primary);
+  margin-top: var(--space-20);
+  margin-bottom: var(--space-8);
+}
+
+.markdown-body p {
+  font: var(--text-paragraph-14);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-12);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-bottom: var(--space-12);
+  padding-left: var(--space-20);
+}
+
+.markdown-body li {
+  font: var(--text-paragraph-14);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.markdown-body code {
+  font: var(--text-standard-12);
+  background: var(--color-bg-page);
+  border-radius: var(--radius-4);
+  padding: 0 var(--space-4);
+}
+
+.markdown-body pre {
+  background: var(--color-bg-page);
+  border-radius: var(--radius-8);
+  padding: var(--space-12);
+  margin-bottom: var(--space-12);
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: var(--space-12);
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: var(--space-1) solid var(--color-border-default);
+  padding: var(--space-8) var(--space-12);
+  font: var(--text-standard-12);
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+.markdown-body strong {
+  color: var(--color-text-primary);
+}
+
+.markdown-body a {
+  color: var(--color-text-brand);
+}

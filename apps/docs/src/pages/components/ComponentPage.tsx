@@ -1,0 +1,131 @@
+// 路由 `/components/:name`：契约驱动的组件/楼层/骨架详情页——一句话场景、变体、示例（iframe 预览）、
+// 参数表、使用规则（rules.md，用 marked 渲染）、用到的设计变量。ui/biz/block 三层共用同一个页面：
+// 契约字段（除 slots 外）形状一致，不需要分成三套模板。
+import { vars } from '@ddmc-ds/tokens'
+import { Pressable } from '@ddmc-ds/ui'
+import { marked } from 'marked'
+import { useMemo, useState } from 'react'
+import { useParams } from 'react-router'
+import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
+import { allDemos, findContract } from '../../data/registry.js'
+import { rulesMdFor } from '../../data/rules.js'
+import type { PropsTableSchema } from './PropsTable.js'
+import { PropsTable } from './PropsTable.js'
+
+const STATUS_LABELS: Record<string, string> = { draft: '草稿', stable: '稳定', deprecated: '已废弃' }
+
+function renderMarkdown(text: string): string {
+  return marked.parse(text, { async: false })
+}
+
+export function ComponentPage() {
+  const { name } = useParams<{ name: string }>()
+  const contract = name ? findContract(name) : undefined
+  const demos = (name && allDemos[name]) || []
+  const [demoIndex, setDemoIndex] = useState(0)
+
+  const rulesMd = contract ? rulesMdFor(contract.name) : undefined
+  const rulesHtml = useMemo(() => (rulesMd ? renderMarkdown(rulesMd) : undefined), [rulesMd])
+
+  if (!contract) {
+    return <p className="type-standard-14 text-secondary">未找到组件「{name}」。</p>
+  }
+
+  const usedTokens = usedTokensFor(contract.name)
+  const activeDemo = demos[demoIndex] ?? demos[0]
+
+  return (
+    <div className="flex flex-col gap-32">
+      <header>
+        <div className="flex flex-wrap items-center gap-12">
+          <h1 className="type-header-24 text-primary">{contract.label}</h1>
+          <span className="type-standard-11 text-tertiary">{contract.name}</span>
+          <span className="w-fit rounded-4 bg-brand-subtle px-6 py-2 type-standard-11 text-brand">
+            {STATUS_LABELS[contract.status] ?? contract.status}
+          </span>
+        </div>
+        <p className="mt-8 type-standard-14 text-secondary">{contract.summary}</p>
+      </header>
+
+      {contract.variants && contract.variants.length > 0 && (
+        <section>
+          <h2 className="mb-12 type-header-18 text-primary">变体</h2>
+          <ul className="flex flex-wrap gap-8">
+            {contract.variants.map((v) => (
+              <li key={v.name} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                {v.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <h2 className="mb-12 type-header-18 text-primary">示例</h2>
+        {demos.length === 0 ? (
+          <p className="type-standard-14 text-secondary">该组件暂无示例。</p>
+        ) : (
+          <div className="flex flex-col gap-12">
+            <div className="flex flex-wrap gap-8">
+              {demos.map((d, i) => (
+                <Pressable
+                  key={d.name}
+                  onPress={() => setDemoIndex(i)}
+                  aria-pressed={i === demoIndex}
+                  className={
+                    i === demoIndex
+                      ? 'w-fit rounded-4 bg-brand px-9 py-4 type-standard-12 text-inverse'
+                      : 'w-fit rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary'
+                  }
+                >
+                  {d.label}
+                </Pressable>
+              ))}
+            </div>
+            {activeDemo && (
+              <iframe
+                title="组件预览"
+                src={`/preview/component/${contract.name}/${activeDemo.name}`}
+                style={{ width: vars.layout.screen.width, height: vars.docs.componentPreviewHeight }}
+                className="rounded-12 border border-default"
+              />
+            )}
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-12 type-header-18 text-primary">参数</h2>
+        <PropsTable schema={contract.jsonSchema as PropsTableSchema} />
+      </section>
+
+      <section>
+        <h2 className="mb-12 type-header-18 text-primary">使用规则</h2>
+        {rulesHtml ? (
+          <div className="markdown-body" dangerouslySetInnerHTML={{ __html: rulesHtml }} />
+        ) : (
+          <p className="type-standard-14 text-secondary">该组件暂无使用规则文档。</p>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-12 type-header-18 text-primary">用到的设计变量</h2>
+        {!manifestAvailable ? (
+          <p className="type-standard-14 text-secondary">
+            尚未生成设计变量使用清单，请先运行 <code>pnpm manifest</code>。
+          </p>
+        ) : usedTokens && usedTokens.length > 0 ? (
+          <ul className="flex flex-wrap gap-8">
+            {usedTokens.map((t) => (
+              <li key={t.path} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                {t.label}（{t.path}）
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="type-standard-14 text-secondary">未检测到用到的设计变量。</p>
+        )}
+      </section>
+    </div>
+  )
+}
