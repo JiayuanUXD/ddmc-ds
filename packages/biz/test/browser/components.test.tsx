@@ -131,22 +131,18 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
-describe('组件示例截图基准（375 宽视口）', () => {
+// final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个契约的每一个示例，不是只截固定的
+// 第一个——原来单独为 coupon-card「会员券·已膨胀」加的一条用例现在被这个循环自然覆盖，不需要再
+// 单独写。
+describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
   for (const [kebabName, demos] of demoSets) {
-    it(`${kebabName}：第一个示例`, async () => {
-      await page.viewport(375, 812)
-      const demo = demos[0]!
-      const screen = await render(<>{demo.render()}</>)
-      await ensurePriceFontLoaded()
-      await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
-    })
+    for (const demo of demos) {
+      it(`${kebabName}：${demo.name}`, async () => {
+        await page.viewport(375, 812)
+        const screen = await render(<>{demo.render()}</>)
+        await ensurePriceFontLoaded()
+        await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
+      })
+    }
   }
-
-  it('coupon-card：会员券·已膨胀示例（覆盖印章旋转角度与立即膨胀箭头贴图）', async () => {
-    await page.viewport(375, 812)
-    const demo = couponCardDemos.find((d) => d.name === 'member-expanded')!
-    const screen = await render(<>{demo.render()}</>)
-    await ensurePriceFontLoaded()
-    await expect.element(screen.locator).toMatchScreenshot(`coupon-card-${demo.name}`)
-  })
 })

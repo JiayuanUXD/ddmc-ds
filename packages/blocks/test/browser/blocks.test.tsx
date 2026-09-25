@@ -36,33 +36,38 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
-describe('楼层示例截图基准（375 宽视口）', () => {
+// final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个楼层/骨架的每一个示例，不是只截
+// 固定的第一个示例——新增示例、以后新增楼层都会自动被纳入截图基准。
+describe('楼层示例截图基准（375 宽视口，每个契约的每个示例）', () => {
   for (const [kebabName, list] of blockDemoSets) {
-    it(`${kebabName}：第一个示例`, async () => {
-      await page.viewport(375, 812)
-      const demo = list[0]!
-      const screen = await render(<>{demo.render()}</>)
-      await ensurePriceFontLoaded()
-      await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
-    })
+    for (const demo of list) {
+      it(`${kebabName}：${demo.name}`, async () => {
+        await page.viewport(375, 812)
+        const screen = await render(<>{demo.render()}</>)
+        await ensurePriceFontLoaded()
+        await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
+      })
+    }
   }
 })
 
-describe('骨架示例截图基准（375 宽视口）', () => {
-  it('secondary：完整商详预览（首屏楼层 + 底部加购栏）', async () => {
-    await page.viewport(375, 812)
-    const demo = demos.SecondaryTemplate![0]!
-    const screen = await render(<>{demo.render()}</>)
-    await ensurePriceFontLoaded()
-    await expect.element(screen.locator).toMatchScreenshot('template-secondary-default')
-  })
+describe('骨架示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+  for (const demo of demos.SecondaryTemplate!) {
+    it(`secondary：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-secondary-${demo.name}`)
+    })
+  }
 
-  it('sheet：半屏面板骨架', async () => {
-    await page.viewport(375, 812)
-    const demo = demos.SheetTemplate![0]!
-    const screen = await render(<>{demo.render()}</>)
-    await expect.element(screen.locator).toMatchScreenshot('template-sheet-default')
-  })
+  for (const demo of demos.SheetTemplate!) {
+    it(`sheet：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}`)
+    })
+  }
 })
 
 describe('BottomActionBar 交互', () => {

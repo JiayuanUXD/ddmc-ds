@@ -283,19 +283,28 @@ describe('Toast（声明式组件）', () => {
   })
 })
 
-describe('组件示例截图基准（375 宽视口）', () => {
-  it('sheet：打开态（自适应高度）', async () => {
-    await page.viewport(375, 812)
-    const demo = sheetDemos[0]!
-    const screen = await render(<>{demo.render()}</>)
-    await expect.element(screen.locator).toMatchScreenshot('sheet-auto')
-  })
+// final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历 Sheet/Toast 的每一个示例（都是"打开态"——
+// Toast 只在 visible 时才渲染任何东西，Sheet 的示例同样都传 visible，见各自的 demos.tsx），
+// 而不是像以前那样只截固定的第一个/唯一一个示例。
+describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+  for (const demo of sheetDemos) {
+    it(`sheet：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await expect.element(screen.locator).toMatchScreenshot(`sheet-${demo.name}`)
+    })
+  }
 
-  it('toast：基础文字提示（B1 新增基准，对照 ddds 视觉：深色圆角气泡 + 模糊背景 + 白色文字）', async () => {
-    await page.viewport(375, 812)
-    const demo = toastDemos[0]!
-    const screen = await render(<>{demo.render()}</>)
-    await expect.element(page.getByText('已收藏')).toBeInTheDocument()
-    await expect.element(screen.locator).toMatchScreenshot('toast-basic')
-  })
+  for (const demo of toastDemos) {
+    it(`toast：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      // Toast.show() 是 antd-mobile 的命令式调用，挂载到设备容器是在 React 提交之外发生的一步；
+      // 等契约标记出现在 DOM 里再截图，避免偶发截到还没挂载完成的空白帧（Sheet 走 Popup 的常规
+      // React 渲染路径，没有这个时序问题，不需要这一步）。用 expect.poll + 原生 querySelector
+      // 而不是 page.locator（vitest/browser 的 `page` 没有这个方法，只有 getByXxx 系列）。
+      await expect.poll(() => document.querySelector('[data-ddmc-component="Toast"]') !== null).toBe(true)
+      await expect.element(screen.locator).toMatchScreenshot(`toast-${demo.name}`)
+    })
+  }
 })

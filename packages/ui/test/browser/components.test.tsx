@@ -5,9 +5,11 @@ import { Button } from '../../src/button/Button.js'
 import { buttonDemos } from '../../src/button/index.js'
 import { cellDemos } from '../../src/cell/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
+import { iconDemos } from '../../src/icon/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
 import { Pressable } from '../../src/pressable/Pressable.js'
 import { pressableDemos } from '../../src/pressable/index.js'
+import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
@@ -80,15 +82,21 @@ const demoSets: Array<[string, Demo[]]> = [
   ['nav-bar', navBarDemos],
   ['status-bar', statusBarDemos],
   ['home-indicator', homeIndicatorDemos],
+  ['icon', iconDemos],
+  ['squircle', squircleDemos],
 ]
 
-describe('组件示例截图基准（375 宽视口）', () => {
+// final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
+// 契约的每一个示例——新增示例、以后新增契约都会自动被纳入截图基准，不需要再手动往数组里加一行。
+// Icon、Squircle 之前完全没有基准图（不在旧的手写数组里），这里一并补上。
+describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
   for (const [kebabName, demos] of demoSets) {
-    it(`${kebabName}：第一个示例`, async () => {
-      await page.viewport(375, 812)
-      const demo = demos[0]!
-      const screen = await render(<>{demo.render()}</>)
-      await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
-    })
+    for (const demo of demos) {
+      it(`${kebabName}：${demo.name}`, async () => {
+        await page.viewport(375, 812)
+        const screen = await render(<>{demo.render()}</>)
+        await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
+      })
+    }
   }
 })
