@@ -8,12 +8,12 @@
   },
   "dependencies": {
     "@ddmc-ds/governance": "workspace:*",
+    "typescript": "~5.9.3",
     "zod": "^4.6.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "tsx": "^4.23.15",
-    "typescript": "~5.9.3",
     "vite": "^8.3.0",
     "vitest": "^4.1.11"
   }

@@ -1,6 +1,9 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
-import type { FigmaNode, SourceTree } from '../types.js'
+import type { FigmaNode, Occurrence, SourceSummary, SourceTree } from '../types.js'
+import { DDDS_SOURCE_FILE_KEY, DDDS_SOURCE_LABEL, scanDddsSource } from './ddds-source.js'
 import { parseDesignContext } from './design-context.js'
 
 export const DESIGN_CONTEXT_LABEL = '设计上下文'
@@ -60,4 +63,77 @@ const PROXY_LOADERS: ((root: string) => SourceTree | null)[] = [loadDesignContex
 
 export function loadProxySources(root: string): SourceTree[] {
   return PROXY_LOADERS.map((load) => load(root)).filter((tree): tree is SourceTree => tree !== null)
+}
+
+// ─── 旧仓库源码（ddds）：不产出 FigmaNode 树，直接产出取值记录，走 analyze() 的 extraOccurrences 通道 ───
+
+interface DddsConfig {
+  dddsRoot: string
+  include: string[]
+}
+
+/** census/proxy/config.json：{ dddsRoot, include }；格式不对或文件不存在时返回 null（由调用方决定如何提示） */
+function readDddsConfig(root: string): DddsConfig | null {
+  const configPath = join(root, 'census', 'proxy', 'config.json')
+  if (!existsSync(configPath)) return null
+  try {
+    const raw = JSON.parse(readFileSync(configPath, 'utf8')) as Partial<Record<string, unknown>>
+    const include = Array.isArray(raw.include) ? raw.include.filter((x): x is string => typeof x === 'string' && x.length > 0) : []
+    if (typeof raw.dddsRoot !== 'string' || raw.dddsRoot.length === 0 || include.length === 0) return null
+    return { dddsRoot: raw.dddsRoot, include }
+  } catch {
+    return null
+  }
+}
+
+/** `~` 或 `~/…` 展开为用户主目录；配置里的 dddsRoot 用这种写法便于跨机器复用 */
+function expandHome(p: string): string {
+  return p === '~' || p.startsWith('~/') ? join(homedir(), p.slice(1)) : p
+}
+
+/** 旧仓库只读，用当前提交号标出这次扫描对应的版本，便于核对普查数据的时效；拿不到时退回固定说明 */
+function dddsVersion(dddsRoot: string): string {
+  try {
+    // stdio 显式指定：忽略子进程 stderr，避免 ddds 不是 git 仓库时，git 自己的报错信息直接打印到控制台
+    const hash = execFileSync('git', ['-C', dddsRoot, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return hash || '未知版本'
+  } catch {
+    return '未知版本（非 git 仓库或无法读取提交号）'
+  }
+}
+
+export interface DddsSourceResult {
+  occurrences: Occurrence[]
+  source: SourceSummary
+}
+
+/**
+ * 旧仓库源码来源：读 census/proxy/config.json 得到 ddds 根目录与 include 子目录，扫描其中的字面量取值。
+ * 找不到配置或 ddds 目录时打印中文提示并返回 null（调用方据此让 census proxy 继续只用设计上下文），不抛错。
+ */
+export function loadDddsSource(root: string, log: (message: string) => void): DddsSourceResult | null {
+  const config = readDddsConfig(root)
+  if (!config) {
+    log(`提示：未找到旧仓库源码配置 census/proxy/config.json，跳过「${DDDS_SOURCE_LABEL}」这个来源，本次普查只使用设计上下文。`)
+    return null
+  }
+  const dddsRoot = expandHome(config.dddsRoot)
+  if (!existsSync(dddsRoot)) {
+    log(`提示：找不到旧仓库源码目录 ${dddsRoot}，跳过「${DDDS_SOURCE_LABEL}」这个来源，本次普查只使用设计上下文。`)
+    return null
+  }
+  const occurrences = scanDddsSource(dddsRoot, config.include)
+  const version = dddsVersion(dddsRoot)
+  return {
+    occurrences,
+    source: {
+      label: DDDS_SOURCE_LABEL,
+      fileKey: DDDS_SOURCE_FILE_KEY,
+      fileName: DDDS_SOURCE_LABEL,
+      role: 'proxy',
+      version,
+      pages: config.include,
+      versions: [version],
+    },
+  }
 }

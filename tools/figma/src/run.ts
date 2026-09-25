@@ -7,11 +7,12 @@ import type { CensusConfig } from './config.js'
 import { fetchSource, type SourceInfo } from './fetch-sources.js'
 import { downloadStructureImages, existingImages } from './images.js'
 import { censusItems } from './pending-items.js'
-import { DESIGN_CONTEXT_LABEL, DESIGN_CONTEXT_VERSION, loadProxySources } from './proxy/load.js'
+import { DDDS_SOURCE_LABEL } from './proxy/ddds-source.js'
+import { DESIGN_CONTEXT_LABEL, DESIGN_CONTEXT_VERSION, loadDddsSource, loadProxySources } from './proxy/load.js'
 import { renderHtml } from './report-html.js'
 import { renderMarkdown } from './report-md.js'
 import type { SnapRules } from './rules.js'
-import type { AnalysisCore, AnalysisResult, SourceSummary, SourceTree } from './types.js'
+import type { AnalysisCore, AnalysisResult, Occurrence, SourceSummary, SourceTree } from './types.js'
 
 export interface RunOptions {
   /** 仓库根目录：输出写到 <root>/governance/ */
@@ -99,6 +100,8 @@ interface FinishCensusOptions {
   structure: { minOccurrences: number; minNodes: number }
   trees: SourceTree[]
   sources: SourceSummary[]
+  /** 不来自 FigmaNode 树、已经是取值记录的数据（目前只有 ddds-source.ts 扫描旧仓库源码得到的结果） */
+  extraOccurrences?: Occurrence[]
   /** 只有 REST 普查会传：下载候选组件截图需要 Figma 接口，代理普查没有这个能力 */
   fetchImages?: (core: AnalysisCore, outDir: string) => Promise<Record<string, string>>
   log: (message: string) => void
@@ -110,7 +113,7 @@ interface FinishCensusOptions {
  */
 async function finishCensus(o: FinishCensusOptions): Promise<Omit<RunOutcome, 'requests'>> {
   o.log('分析取值与结构…')
-  const core = analyze(o.trees, o.rules, o.structure)
+  const core = analyze(o.trees, o.rules, o.structure, o.extraOccurrences)
 
   const { dir: outDir, rel: outDirRel } = pickCensusDir(o.root, o.date, o.dirSuffix)
   mkdirSync(outDir, { recursive: true })
@@ -227,14 +230,19 @@ export interface ProxyRunOptions {
 }
 
 /**
- * 代理普查：数据来自 census/proxy/ 下的离线来源（目前只有设计上下文），不访问网络、不需要令牌。
+ * 代理普查：数据来自 census/proxy/ 下的离线来源（设计上下文 + 旧仓库源码），不访问网络、不需要令牌。
+ * 旧仓库源码不产出 FigmaNode 树，直接产出取值记录，通过 extraOccurrences 通道并入。
  * 除了「取数据」这一步，其余（分析、写报告、合并待确认项）与 runCensus 完全共用 finishCensus。
  */
 export async function runProxyCensus(o: ProxyRunOptions): Promise<RunOutcome> {
   const phase = o.phase ?? 2
   o.log(`读取「${DESIGN_CONTEXT_LABEL}」…`)
   const trees = loadProxySources(o.root)
-  if (trees.length === 0) o.log('警告：census/proxy/ 下没有找到任何代理来源的数据，本次普查不会产生取值。')
+
+  o.log(`读取「${DDDS_SOURCE_LABEL}」…`)
+  const ddds = loadDddsSource(o.root, o.log)
+
+  if (trees.length === 0 && !ddds) o.log('警告：census/proxy/ 下没有找到任何代理来源的数据，本次普查不会产生取值。')
 
   const sources: SourceSummary[] = trees.map((tree) => ({
     label: tree.fileName,
@@ -245,6 +253,7 @@ export async function runProxyCensus(o: ProxyRunOptions): Promise<RunOutcome> {
     pages: [tree.pageName],
     versions: [DESIGN_CONTEXT_VERSION],
   }))
+  if (ddds) sources.push(ddds.source)
 
   const outcome = await finishCensus({
     root: o.root,
@@ -255,6 +264,7 @@ export async function runProxyCensus(o: ProxyRunOptions): Promise<RunOutcome> {
     structure: o.structure,
     trees,
     sources,
+    extraOccurrences: ddds?.occurrences,
     log: o.log,
   })
 

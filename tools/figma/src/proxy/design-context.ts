@@ -21,8 +21,9 @@ function resolveVarRef(raw: string): { value: string; bound: boolean } {
 /**
  * 严格的「数字 + px」：不识别百分比、hypot()、min-content 等非字面量单位——这些不是可入普查的具体取值。
  * 另外兼容 Tailwind 间距刻度里两个没有方括号的裸关键字：`px`（固定 1px）与 `0`。
+ * 导出给 ddds-source.ts 复用：旧仓库源码里内联样式/CSS 声明的数值取值用同一套解释规则。
  */
-function parsePx(raw: string): number | null {
+export function parsePx(raw: string): number | null {
   const { value } = resolveVarRef(raw)
   const trimmed = value.trim()
   if (trimmed === 'px') return 1
@@ -33,8 +34,11 @@ function parsePx(raw: string): number | null {
 
 const NAMED_COLORS: Record<string, string> = { white: '#FFFFFF', black: '#000000' }
 
-/** #RGB / #RRGGBB / #RRGGBBAA / rgb() / rgba() → 归一化的 Figma 颜色（0–1 浮点） */
-function parseColorToken(raw: string): { color: FigmaColor; bound: boolean } | null {
+/**
+ * #RGB / #RRGGBB / #RRGGBBAA / rgb() / rgba() → 归一化的 Figma 颜色（0–1 浮点）。
+ * 导出给 ddds-source.ts 复用：颜色字面量（Tailwind 任意值、内联样式字符串、CSS 声明）统一走这一套解析。
+ */
+export function parseColorToken(raw: string): { color: FigmaColor; bound: boolean } | null {
   const { value, bound } = resolveVarRef(raw)
   const s = value.trim()
   if (s === 'transparent') return null
@@ -165,8 +169,11 @@ function parseShadowToken(content: string): ParsedShadow | null {
   return { x, y, blur, spread, color: c.color }
 }
 
-/** font-['Family:Weight'] 或 font-["Family:Weight",fallback]：字重关键字必须按此顺序匹配（Semibold 也包含 "bold」子串） */
-function parseFontToken(inner: string): { family: string; weight: number } {
+/**
+ * font-['Family:Weight'] 或 font-["Family:Weight",fallback]：字重关键字必须按此顺序匹配（Semibold 也包含 "bold」子串）。
+ * 导出给 ddds-source.ts 复用：旧仓库源码里同样写法的 Tailwind 字族类。
+ */
+export function parseFontToken(inner: string): { family: string; weight: number } {
   const [family, weightWord] = inner.split(':')
   const w = (weightWord ?? '').toLowerCase()
   const weight = w.includes('semibold') ? 600 : w.includes('bold') ? 700 : w.includes('medium') ? 500 : 400

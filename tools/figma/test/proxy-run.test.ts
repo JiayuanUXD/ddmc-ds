@@ -122,3 +122,65 @@ describe('runProxyCensus', () => {
     expect(second.outDir).toBe(outDir)
   })
 })
+
+// ─── 旧仓库源码（ddds）来源：census/proxy/config.json 指向的目录不存在时的降级行为，以及两个来源都存在时的合并 ───
+
+function setupDddsConfig(root: string, dddsRoot: string): void {
+  const dir = join(root, 'census', 'proxy')
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'config.json'), JSON.stringify({ dddsRoot, include: ['src/components'] }))
+}
+
+/** 与 FILE_A/FILE_B 里 1:10 节点相同的颜色（#FF3133），用来验证两个来源的取值按同一个键合并计数 */
+function setupDddsSourceDir(root: string): string {
+  const dddsRoot = join(root, 'ddds-copy')
+  const compDir = join(dddsRoot, 'src', 'components', '测试按钮')
+  mkdirSync(compDir, { recursive: true })
+  writeFileSync(join(compDir, '测试按钮.tsx'), 'export const x = <div className="bg-[#FF3133] p-[12px]" />\n')
+  return dddsRoot
+}
+
+describe('runProxyCensus — 旧仓库源码来源', () => {
+  it('config.json 指向的 ddds 目录不存在时打印中文提示并跳过，只用设计上下文，不报错', async () => {
+    const root = mkTmp('proxy-ddds-missing-')
+    setupProxyDir(root)
+    setupDddsConfig(root, join(root, '不存在的旧仓库'))
+    const logs: string[] = []
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: (m) => logs.push(m) })
+
+    expect(outcome.result.sources).toHaveLength(1)
+    expect(outcome.result.sources[0]).toMatchObject({ label: '设计上下文', role: 'proxy' })
+    expect(logs.some((m) => m.includes('找不到旧仓库源码目录') && m.includes('旧仓库源码'))).toBe(true)
+  })
+
+  it('没有 census/proxy/config.json 时同样降级为只用设计上下文，不报错', async () => {
+    const root = mkTmp('proxy-ddds-noconfig-')
+    setupProxyDir(root)
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    expect(outcome.result.sources).toHaveLength(1)
+    expect(outcome.result.sources[0].label).toBe('设计上下文')
+  })
+
+  it('ddds 目录存在时，来源列出两个（均标 role: proxy），取值按同一个键与设计上下文合并计数', async () => {
+    const root = mkTmp('proxy-ddds-present-')
+    setupProxyDir(root)
+    const dddsRoot = setupDddsSourceDir(root)
+    setupDddsConfig(root, dddsRoot)
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    expect(outcome.result.sources.map((s) => s.label).sort()).toEqual(['旧仓库源码', '设计上下文'])
+    expect(outcome.result.sources.every((s) => s.role === 'proxy')).toBe(true)
+
+    const sourcesJson = JSON.parse(readFileSync(join(outcome.outDir, 'sources.json'), 'utf8')) as { sources: { label: string; role: string }[] }
+    expect(sourcesJson.sources.map((s) => s.label).sort()).toEqual(['旧仓库源码', '设计上下文'])
+    expect(sourcesJson.sources.every((s) => s.role === 'proxy')).toBe(true)
+
+    // dc 的 1:10 节点与 ddds 的「测试按钮」都用了 #FF3133：dc 去重后计 1 次，ddds 计 1 次，合并后应为 2
+    const color = outcome.result.values.find((v) => v.group === 'color' && v.key === '#FF3133')
+    expect(color?.count).toBe(2)
+  })
+})
