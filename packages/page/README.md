@@ -5,14 +5,20 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 （`PageView`）。三个入口：
 
 - `@ddmc-ds/page`（`src/index.ts`）：主入口，导出 `PageView` 与 `core` 的全部内容。渲染要用到
-  `@ddmc-ds/ui` 的 `DeviceProvider`/`showToast`，间接引入 antd-mobile，浏览器/Vite 环境用这个入口。
-  跟 `core` 一样，不含任何 `node:*` 导入（`test/no-node-imports.test.ts` 钉住这件事）。
+  `@ddmc-ds/ui` 的 `DeviceProvider`/`showToast`，间接引入 antd-mobile，浏览器/Vite 环境用这个入口——
+  具体来说是两个 app 里**真正把页面渲染出来**的部分：`apps/export/src/viewer/Viewer.tsx`（单文件
+  导出产物里的查看器）、`apps/docs/src/preview/PreviewPage.tsx`（文档站的页面预览 iframe），两者都
+  从这里导入 `PageView`。跟 `core` 一样，不含任何 `node:*` 导入（`test/no-node-imports.test.ts`
+  钉住这件事）。
 - `@ddmc-ds/page/core`（`src/core.ts`）：浏览器 + node 都安全的纯逻辑入口，不依赖
   `@ddmc-ds/ui`/`@ddmc-ds/blocks` 主入口、antd-mobile、任何 CSS，也不含任何 `node:*` 导入，导出
   `pageConfigSchema`、`resolveRefs`、`applyState`、`validatePage`，以及
-  `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型。纯 node/tsx 脚本
-  （`pnpm check:pages`/`pnpm manifest`，`packages/page/scripts/`）与会打进浏览器 bundle 的场景
-  （`apps/export`、Task 11 文档站）都用这个入口，不用主入口，原理见 `packages/blocks/README.md`。
+  `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型、`collectContentRefs`（final-fix D2）。
+  给不需要 `PageView`、只需要这些纯逻辑的场景用：纯 node/tsx 脚本（`pnpm check:pages`/`pnpm
+  manifest`，`packages/page/scripts/`）用它；`apps/export` 构建期的 Vite 插件
+  （`apps/export/scripts/page-plugin.ts`，跑在 node 里做导出前校验与内容收集，不是打进浏览器
+  bundle 的运行时代码）也用它。原理（为什么要拆出一个不含 antd-mobile 的入口）见
+  `packages/blocks/README.md`。
 - `@ddmc-ds/page/node`（`src/node.ts`，fix round 1 #1 新增）：只导出 `loadContent(root)`（用到
   `node:fs`/`node:path`），只对 node 安全。以前挂在 `core` 上连带导出，会导致每个浏览器端 bundle
   都夹带 `node:*`（被 Rolldown/Vite 打 "externalized for browser compatibility" 的警告，`vite dev`

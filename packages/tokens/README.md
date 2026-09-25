@@ -11,7 +11,10 @@ src/
   primitive/    原始值：color.json、dimension.json、typography.json
   semantic/     语义值：color.json（含 gradient.*）、typography.json（text.*）、
                 space.json、size.json、radius.json、shadow.json、z.json、opacity.json、blur.json、layout.json
-  component/    组件值（本阶段为空，占位 .gitkeep；组件迁移任务按需在此新增文件）
+  component/    组件值：component/<组件或楼层名>.json，一份文件对应一个只服务于它自己的专属数值
+                （如 button.json、toast.json、coupon-card.json、product-gallery.json；阶段 1 已有
+                19 个文件，含 ui/biz 组件、blocks 楼层，以及文档站/导出查看器各自的专属值 docs.json、
+                viewer.json），新组件/楼层需要专属数值时在这里按同样的命名方式新增文件
 scripts/
   build.ts      构建脚本，导出 build({ srcDir, outDir })，命令行直接执行会用 src/ → dist/
 dist/           构建产物（提交进仓库，见下）
