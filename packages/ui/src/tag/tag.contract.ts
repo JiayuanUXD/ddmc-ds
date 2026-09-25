@@ -33,10 +33,10 @@ export const tagContract = defineContract({
     className: z.string().optional().meta({ label: '类名' }),
   }),
   variants: [
-    { name: 'basic-green', label: '基本·绿色（默认）', props: { variant: 'basic', color: 'green' } },
-    { name: 'solid-red', label: '实心·红色（促销/限时）', props: { variant: 'solid', color: 'red' } },
-    { name: 'outline-blue', label: '空心实线·蓝色（预售/冷冻/进口）', props: { variant: 'outline', color: 'blue' } },
-    { name: 'dashed-neutral', label: '空心虚线·标准', props: { variant: 'dashed', color: 'neutral' } },
-    { name: 'pill', label: '胶囊形', props: { pill: true } },
+    { name: 'basic-green', label: '基本·绿色（默认）', props: { variant: 'basic', color: 'green', children: '自营' } },
+    { name: 'solid-red', label: '实心·红色（促销/限时）', props: { variant: 'solid', color: 'red', children: '秒杀' } },
+    { name: 'outline-blue', label: '空心实线·蓝色（预售/冷冻/进口）', props: { variant: 'outline', color: 'blue', children: '预售' } },
+    { name: 'dashed-neutral', label: '空心虚线·标准', props: { variant: 'dashed', color: 'neutral', children: '标准' } },
+    { name: 'pill', label: '胶囊形', props: { pill: true, children: '胶囊' } },
   ],
 })

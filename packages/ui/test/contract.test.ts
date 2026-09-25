@@ -57,6 +57,63 @@ describe('defineContract', () => {
     expect(() => defineContract(baseDef(props))).toThrow(/size/)
     expect(() => defineContract(baseDef(props))).toThrow(/中文名/)
   })
+
+  describe('变体 props 严格校验（final-fix E2）', () => {
+    const props = z.object({
+      size: z.union([z.literal(12), z.literal(16), z.literal(24), z.literal(32)]).meta({ label: '尺寸' }),
+      label: z.string().optional().meta({ label: '文案' }),
+    })
+
+    it('变体 props 缺少必填字段时抛中文错误，写明组件名与变体名', () => {
+      expect(() =>
+        defineContract({ ...baseDef(props), variants: [{ name: 'no-size', label: '缺尺寸', props: { label: '文案' } }] }),
+      ).toThrow(/Icon/)
+      expect(() =>
+        defineContract({ ...baseDef(props), variants: [{ name: 'no-size', label: '缺尺寸', props: { label: '文案' } }] }),
+      ).toThrow(/no-size/)
+      expect(() =>
+        defineContract({ ...baseDef(props), variants: [{ name: 'no-size', label: '缺尺寸', props: { label: '文案' } }] }),
+      ).toThrow(/变体/)
+    })
+
+    it('变体 props 出现契约里没有的字段（多打的参数名）时，严格模式拒绝，抛中文错误写明组件名与变体名', () => {
+      expect(() =>
+        defineContract({
+          ...baseDef(props),
+          // sizee 是打错的字段名：非严格模式下 zod 默认会静默丢弃，掩盖 AI/作者的拼写错误
+          variants: [{ name: 'typo', label: '打错字段名', props: { size: 12, sizee: 12 } }],
+        }),
+      ).toThrow(/Icon/)
+      expect(() =>
+        defineContract({
+          ...baseDef(props),
+          variants: [{ name: 'typo', label: '打错字段名', props: { size: 12, sizee: 12 } }],
+        }),
+      ).toThrow(/typo/)
+    })
+
+    it('变体 props 字段类型不对（枚举取值不在允许范围内）时抛中文错误', () => {
+      expect(() =>
+        defineContract({ ...baseDef(props), variants: [{ name: 'bad-size', label: '尺寸不对', props: { size: 13 } }] }),
+      ).toThrow(/bad-size/)
+    })
+
+    it('变体 props 合法时不抛错（多个变体都要各自校验，不是校验完第一个就跳过其余）', () => {
+      expect(() =>
+        defineContract({
+          ...baseDef(props),
+          variants: [
+            { name: 'a', label: 'A', props: { size: 12 } },
+            { name: 'b', label: 'B', props: { size: 16, label: '文案' } },
+          ],
+        }),
+      ).not.toThrow()
+    })
+
+    it('没有 variants 字段时不校验（可选字段，阶段 1 允许契约暂不定义变体）', () => {
+      expect(() => defineContract(baseDef(props))).not.toThrow()
+    })
+  })
 })
 
 describe('componentMarkers', () => {

@@ -28,8 +28,8 @@ export const sheetContract = defineContract({
     children: z.custom<unknown>().optional().meta({ label: '内容' }),
   }),
   variants: [
-    { name: 'auto', label: '自适应高度（默认）', props: { visible: true, title: '优惠明细', height: 'auto' } },
-    { name: 'max85', label: '固定 85%（内容可滚动）', props: { visible: true, title: '优惠券', height: 'max85' } },
+    { name: 'auto', label: '自适应高度（默认）', props: { visible: true, title: '优惠明细', height: 'auto', onClose: () => {} } },
+    { name: 'max85', label: '固定 85%（内容可滚动）', props: { visible: true, title: '优惠券', height: 'max85', onClose: () => {} } },
   ],
   events: [{ name: 'close', label: '关闭（点遮罩或点关闭图标）' }],
 })

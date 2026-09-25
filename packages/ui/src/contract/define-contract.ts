@@ -126,6 +126,22 @@ export function defineContract<S extends ZodRawShape>(def: ContractDef<S>): Cont
       throw new Error(`defineContract：组件 "${def.name}" 的参数 "${key}" 缺少中文名，请调用 .meta({ label: '…' }) 标注`)
     }
   }
+  // final-fix E2：每个变体的 props 必须是一份完整、合法的 props——用契约自己的 props schema 在
+  // 严格模式（.strict()）下解析：既拦住缺失的必填字段（漏写了必填参数），也拦住 props schema 里
+  // 不存在的字段（打错字段名，或从旧版本改名后变体没跟着改）；不用 .strict() 的话 zod 默认对多余
+  // 字段是"静默丢弃"（strip），这类拼写错误会一直混进 variants 里没人发现，直到示例/文档站渲染出
+  // 奇怪的结果才被人工发现。在 defineContract 里做（定义时机）而不是在用到 variants 的地方各自校验，
+  // 是因为契约在各个包的 `<name>.contract.ts` 顶层求值，任何一个变体不合法都应该让整个包在
+  // import 阶段就炸掉，而不是留到某次渲染或某个工具脚本读到这个变体才发现。
+  for (const variant of def.variants ?? []) {
+    const parsed = def.props.strict().safeParse(variant.props)
+    if (!parsed.success) {
+      const detail = parsed.error.issues
+        .map((issue) => `${issue.path.length > 0 ? issue.path.join('.') : '(根)'}：${issue.message}`)
+        .join('；')
+      throw new Error(`defineContract：组件 "${def.name}" 的变体 "${variant.name}" 的 props 不合法：${detail}`)
+    }
+  }
   const jsonSchema = z.toJSONSchema(def.props, { unrepresentable: 'any' })
   return { ...def, jsonSchema }
 }
