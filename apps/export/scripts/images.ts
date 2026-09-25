@@ -10,11 +10,16 @@ import sharp from 'sharp'
 import type { Plugin } from 'vite'
 
 export interface ImageCompressOptions {
-  /** 长边上限（像素） */
-  maxEdge: number
-  /** JPEG 质量（0-100） */
-  quality: number
+  /** 长边上限（像素），默认 750（任务简报固定值） */
+  maxEdge?: number
+  /** JPEG 质量（0-100），默认 80（任务简报固定值） */
+  quality?: number
 }
+
+/** 任务简报固定值：默认长边 750px、JPEG 质量 80。export.ts、vite.config.ts 共用同一份默认值，
+ * 不在两处各写一份字面量 */
+export const DEFAULT_MAX_EDGE = 750
+export const DEFAULT_QUALITY = 80
 
 const RASTER_IMAGE_RE = /\.(png|jpe?g)$/i
 
@@ -36,14 +41,16 @@ export async function compressImage(file: string, maxEdge: number, quality: numb
   return `data:image/jpeg;base64,${buffer.toString('base64')}`
 }
 
-export function imageCompressPlugin(opts: ImageCompressOptions): Plugin {
+export function imageCompressPlugin(opts: ImageCompressOptions = {}): Plugin {
+  const maxEdge = opts.maxEdge ?? DEFAULT_MAX_EDGE
+  const quality = opts.quality ?? DEFAULT_QUALITY
   return {
     name: 'ddmc-image-compress',
     enforce: 'pre',
     async load(id) {
       if (id.includes('?')) return null // ?raw、?url 等导入保持原样
       if (!RASTER_IMAGE_RE.test(id)) return null
-      const dataUrl = await compressImage(id, opts.maxEdge, opts.quality)
+      const dataUrl = await compressImage(id, maxEdge, quality)
       return `export default ${JSON.stringify(dataUrl)}`
     },
   }

@@ -23,8 +23,6 @@ const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const OUT_DIR = join(REPO_ROOT, 'dist-html')
 const MAX_BYTES = 2 * 1024 * 1024
-const MAX_EDGE = 750
-const JPEG_QUALITY = 80
 
 export interface HtmlBreakdown {
   totalBytes: number
@@ -80,7 +78,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
         react(),
         tailwindcss(),
         ddmcPagePlugin({ repoRoot, plan }),
-        imageCompressPlugin({ maxEdge: MAX_EDGE, quality: JPEG_QUALITY }),
+        imageCompressPlugin(),
         viteSingleFile(),
       ],
       build: { outDir: tmpDir, emptyOutDir: true },
