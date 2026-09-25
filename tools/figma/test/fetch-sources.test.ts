@@ -1,12 +1,24 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import type { CachedNode } from '../src/client.js'
 import { FigmaClient } from '../src/client.js'
 import type { CensusSource } from '../src/config.js'
 import { describeSourcesTolerant, fetchSource, selectPages, type FigmaReader } from '../src/fetch-sources.js'
 import { n } from './helpers.js'
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdDirs: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdDirs.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 const source = (extra: Partial<CensusSource> = {}): CensusSource => ({
   fileKey: 'F',
@@ -56,7 +68,7 @@ describe('fetchSource：联网', () => {
       },
       getNode: async () => null,
     }
-    const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-'))
+    const cacheDir = mkTmp('fetch-src-')
     const { info, trees, versions } = await fetchSource(reader, source({ excludePages: ['归档'] }), {
       batchSize: 2,
       offline: false,
@@ -118,7 +130,7 @@ function fakeFigma() {
 
 describe('fetchSource：改变批次大小不影响缓存命中', () => {
   it('第二次以不同 batchSize 运行时，已缓存的节点不重新请求', async () => {
-    const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-cache-'))
+    const cacheDir = mkTmp('fetch-src-cache-')
     const { fetchImpl, calls } = fakeFigma()
     const client = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl })
     const src = source()
@@ -132,7 +144,7 @@ describe('fetchSource：改变批次大小不影响缓存命中', () => {
 
 describe('fetchSource：离线', () => {
   it('离线模式读取来源快照与节点缓存，不依赖 meta.json', async () => {
-    const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-offline-'))
+    const cacheDir = mkTmp('fetch-src-offline-')
     const { fetchImpl } = fakeFigma()
     const client = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl })
     const src = source()
@@ -146,7 +158,7 @@ describe('fetchSource：离线', () => {
   })
 
   it('缺少快照时报「离线模式缺少缓存」', async () => {
-    const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-offline-empty-'))
+    const cacheDir = mkTmp('fetch-src-offline-empty-')
     const offlineClient = new FigmaClient({ token: null, cacheDir, offline: true })
     await expect(fetchSource(offlineClient, source(), { batchSize: 8, offline: true, cacheDir, log: () => {} })).rejects.toThrow(
       '离线模式',
@@ -161,7 +173,7 @@ describe('fetchSource：离线', () => {
         Object.fromEntries(ids.map((id) => [id, { fetchedVersion: version, document: n('FRAME', id), components: {}, componentSets: {} }])),
       getNode: async () => null,
     }
-    const cacheDir = mkdtempSync(join(tmpdir(), 'seen-pages-'))
+    const cacheDir = mkTmp('seen-pages-')
     const seenPages = new Map<string, string>()
     const logs: string[] = []
     const src1 = source({ label: '来源一', pages: ['0:1'] })
@@ -174,7 +186,7 @@ describe('fetchSource：离线', () => {
   })
 
   it('快照存在但节点缓存缺失时，报错并点名缺失的节点', async () => {
-    const cacheDir = mkdtempSync(join(tmpdir(), 'fetch-src-offline-partial-'))
+    const cacheDir = mkTmp('fetch-src-offline-partial-')
     const { fetchImpl } = fakeFigma()
     const client = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, fetchImpl })
     await fetchSource(client, source(), { batchSize: 8, offline: false, cacheDir, log: () => {} })

@@ -1,8 +1,20 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { buildTokensProvisionalItem, loadProvisionalPaths, TOKENS_MANIFEST_REL } from '../src/seeds-phase1.js'
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdRoots: string[] = []
+function mkTmp(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+  createdRoots.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 function writeManifest(root: string, tokens: Array<{ path: string; provisional: boolean }>): void {
   const dir = join(root, 'packages', 'tokens', 'dist')
@@ -12,12 +24,12 @@ function writeManifest(root: string, tokens: Array<{ path: string; provisional: 
 
 describe('loadProvisionalPaths', () => {
   it('清单文件不存在时抛出中文错误，报错信息带上相对路径与构建命令提示', () => {
-    const root = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+    const root = mkTmp()
     expect(() => loadProvisionalPaths(root)).toThrow(`找不到设计变量清单：${join(root, TOKENS_MANIFEST_REL)}，请先运行 pnpm tokens:build`)
   })
 
   it('只挑出 provisional 为 true 的条目，按路径字母序排列', () => {
-    const root = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+    const root = mkTmp()
     writeManifest(root, [
       { path: 'color.text.primary', provisional: true },
       { path: 'space.9', provisional: false },
@@ -27,7 +39,7 @@ describe('loadProvisionalPaths', () => {
   })
 
   it('全部条目都不是暂定值时返回空数组', () => {
-    const root = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+    const root = mkTmp()
     writeManifest(root, [{ path: 'color.text.primary', provisional: false }])
     expect(loadProvisionalPaths(root)).toEqual([])
   })
@@ -35,7 +47,7 @@ describe('loadProvisionalPaths', () => {
 
 describe('buildTokensProvisionalItem', () => {
   it('summary 写明暂定变量数量，detail 按字母序列出全部路径（每行一个）', () => {
-    const root = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+    const root = mkTmp()
     writeManifest(root, [
       { path: 'a.two', provisional: true },
       { path: 'a.one', provisional: true },
@@ -51,7 +63,7 @@ describe('buildTokensProvisionalItem', () => {
   })
 
   it('清单缺失时同样抛出中文错误（构造待确认项也需要读到真实数据）', () => {
-    const root = mkdtempSync(join(tmpdir(), 'seeds-phase1-'))
+    const root = mkTmp()
     expect(() => buildTokensProvisionalItem(root)).toThrow('找不到设计变量清单')
   })
 

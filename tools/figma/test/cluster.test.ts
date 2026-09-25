@@ -1,13 +1,25 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { colorKey } from '../src/color.js'
 import { aggregate, buildCandidates, NUMERIC_GROUPS, scaleGroup } from '../src/cluster.js'
 import { loadSnapRules, parseSnapRules } from '../src/rules.js'
 import { occ } from './helpers.js'
 
 const rules = parseSnapRules(JSON.parse(readFileSync(new URL('../snap-rules.json', import.meta.url), 'utf8')))
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdDirs: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdDirs.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 describe('取舍规则', () => {
   it('仓库里的规则文件符合方案 §4.4', () => {
@@ -20,7 +32,7 @@ describe('取舍规则', () => {
     expect(rules.rules.strokeWeight).toEqual({ mode: 'exact' })
   })
   it('格式错误时报出文件路径', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'snap-rules-'))
+    const dir = mkTmp('snap-rules-')
     const file = join(dir, 'bad.json')
     const bad = JSON.parse(JSON.stringify(rules))
     bad.rules.fontSize = { mode: 'abs', max: 1 }

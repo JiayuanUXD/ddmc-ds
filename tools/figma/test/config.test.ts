@@ -1,9 +1,17 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { loadCensusConfig, loadToken, parseCensusConfig } from '../src/config.js'
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录；下面的 `dir()` 工厂
+// 每次调用都会 mkdtemp 一个新目录，全部记下来统一在 afterEach 清理。
+const createdDirs: string[] = []
+afterEach(() => {
+  for (const d of createdDirs.splice(0)) rmSync(d, { recursive: true, force: true })
+})
 
 describe('普查配置', () => {
   it('仓库里的配置覆盖组件库文件与全链路页面', () => {
@@ -33,7 +41,11 @@ describe('普查配置', () => {
 })
 
 describe('loadToken', () => {
-  const dir = () => mkdtempSync(join(tmpdir(), 'token-'))
+  const dir = () => {
+    const d = mkdtempSync(join(tmpdir(), 'token-'))
+    createdDirs.push(d)
+    return d
+  }
   it('优先读环境变量', () => {
     expect(loadToken(dir(), { FIGMA_TOKEN: ' figd_env ' })).toBe('figd_env')
   })

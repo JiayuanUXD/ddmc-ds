@@ -1,8 +1,8 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { loadDecisions, loadPending, saveDecisions, savePending } from '@ddmc-ds/governance'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { FigmaClient } from '../src/client.js'
 import { parseCensusConfig } from '../src/config.js'
 import { downloadStructureImages, imageFileName, nodeIdFromImageFile } from '../src/images.js'
@@ -12,6 +12,18 @@ import type { FigmaNode, StructureGroup } from '../src/types.js'
 import { n, solid } from './helpers.js'
 
 const rules = parseSnapRules(JSON.parse(readFileSync(new URL('../snap-rules.json', import.meta.url), 'utf8')))
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdDirs: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdDirs.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 const text = (id: string) =>
   n('TEXT', id, {
@@ -78,7 +90,7 @@ const config = parseCensusConfig({ sources: [{ fileKey: 'UIKIT', label: '全链�
 
 describe('runCensus', () => {
   it('联网跑一遍：写出报告与数据文件、下载截图、生成待确认项；再离线重跑沿用缓存与截图', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl, paths } = fakeFigma()
     const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: true, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -120,7 +132,7 @@ describe('runCensus', () => {
   })
 
   it('结构配置变化导致某个候选组件不再够格时，旧的候选组件待确认项会被清理', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -141,7 +153,7 @@ describe('runCensus', () => {
   })
 
   it('联网刷新了文件版本（如单独跑过 pnpm census pages）后，离线仍能用旧快照跑通', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -174,7 +186,7 @@ describe('runCensus', () => {
   })
 
   it('已被决策引用的普查目录不会被覆盖：改写到下一个可用的 <date>-N，并把已有截图迁移过去', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: true, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -202,7 +214,7 @@ describe('runCensus', () => {
   })
 
   it('判断普查目录是否被引用时会看所有阶段的决策记录，不只是当前 --phase', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     const first = await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -230,7 +242,7 @@ describe('runCensus', () => {
   })
 
   it('--phase 决定读写哪个阶段的待确认/决策文件，也写入生成项的 phase 字段', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {}, phase: 1 })
@@ -242,7 +254,7 @@ describe('runCensus', () => {
   })
 
   it('已决定项的内容摘要变化后重新提请确认，并打印中文警告列出被重新提请的 id', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'census-root-'))
+    const root = mkTmp('census-root-')
     const cacheDir = join(root, 'cache')
     const { fetchImpl } = fakeFigma()
     await runCensus({ root, cacheDir, config, rules, offline: false, images: false, date: '2026-09-24', token: 'TOKEN', fetchImpl, log: () => {} })
@@ -299,7 +311,7 @@ describe('截图', () => {
   })
 
   it('已有截图文件的节点跳过，不再请求地址或下载', async () => {
-    const outDir = mkdtempSync(join(tmpdir(), 'img-skip-'))
+    const outDir = mkTmp('img-skip-')
     mkdirSync(join(outDir, 'img'), { recursive: true })
     writeFileSync(join(outDir, 'img', imageFileName('A:1')), 'x')
     const calls: string[][] = []
@@ -316,7 +328,7 @@ describe('截图', () => {
   })
 
   it('某一批取地址失败、某次下载失败都不中断整体流程，会记录中文警告并继续后续批次', async () => {
-    const outDir = mkdtempSync(join(tmpdir(), 'img-fail-'))
+    const outDir = mkTmp('img-fail-')
     const logs: string[] = []
     const downloaded: string[] = []
     let urlCallCount = 0

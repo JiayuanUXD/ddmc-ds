@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { main } from '../src/cli.js'
 import { loadLintConfig, loadPrimitives } from '../src/config.js'
 import { lint } from '../src/lint.js'
@@ -10,8 +10,21 @@ import { lint } from '../src/lint.js'
 const configPath = fileURLToPath(new URL('../exemptions.json', import.meta.url))
 const cfg = loadLintConfig(configPath)
 
+// final-fix E4：每个 mkdtempSync 都要有配对的清理，否则每次跑测试都会在系统临时目录下留一个不会
+// 自己消失的目录（同 packages/page/test/content.test.ts 顶部注释的 D7 做法）——用一个模块级数组
+// 记录本文件创建过的每一个临时目录，afterEach 逐个删除。
+const createdRoots: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdRoots.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
+
 function repo(files: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), 'lint-'))
+  const root = mkTmp('lint-')
   for (const [path, content] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), content)
@@ -153,7 +166,7 @@ describe('loadPrimitives：原始值检查失败关闭 vs 失败打开', () => {
 
 describe('检查配置', () => {
   it('配置格式错误时报出中文错误信息，不夹杂英文', () => {
-    const root = mkdtempSync(join(tmpdir(), 'lint-cfg-'))
+    const root = mkTmp('lint-cfg-')
     const badPath = join(root, 'exemptions.json')
     writeFileSync(badPath, JSON.stringify({ files: { include: [] } }))
     let message = ''

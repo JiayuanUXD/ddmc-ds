@@ -1,11 +1,24 @@
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { FigmaClient, RateLimitError, type FigmaClientOptions } from '../src/client.js'
 
 type Reply = Response | ((url: string) => Response)
 const json = (body: unknown, init: ResponseInit = {}) => new Response(JSON.stringify(body), { status: 200, ...init })
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录；`setup()` 是本文件几乎
+// 每个用例都会调用的工厂函数，一并记下来统一清理。
+const createdDirs: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdDirs.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 function setup(replies: Reply[], extra: Partial<FigmaClientOptions> = {}) {
   const calls: { url: string; token: string | null; init?: RequestInit }[] = []
@@ -19,7 +32,7 @@ function setup(replies: Reply[], extra: Partial<FigmaClientOptions> = {}) {
     if (!next) throw new Error(`意外的请求：${url}`)
     return typeof next === 'function' ? next(url) : next
   }) as typeof fetch
-  const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+  const cacheDir = mkTmp('figma-cache-')
   const client = new FigmaClient({
     token: 'TOKEN',
     cacheDir,
@@ -130,7 +143,7 @@ describe('FigmaClient', () => {
   })
 
   it('--refresh 时忽略节点缓存重新抓取', async () => {
-    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const cacheDir = mkTmp('figma-cache-')
     const calls: string[] = []
     const responses = [json(NODES), json(NODES)]
     const fetchImpl = (async (input: string | URL | Request) => {
@@ -154,7 +167,7 @@ describe('FigmaClient', () => {
       if (n === 1) throw new TypeError('fetch failed')
       return json(META)
     }) as typeof fetch
-    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const cacheDir = mkTmp('figma-cache-')
     const sleeps: number[] = []
     const client = new FigmaClient({
       token: 'TOKEN',
@@ -175,7 +188,7 @@ describe('FigmaClient', () => {
     const fetchImpl = (async () => {
       throw new TypeError('boom')
     }) as typeof fetch
-    const cacheDir = mkdtempSync(join(tmpdir(), 'figma-cache-'))
+    const cacheDir = mkTmp('figma-cache-')
     const client = new FigmaClient({ token: 'TOKEN', cacheDir, minIntervalMs: 0, maxRetries: 1, fetchImpl, sleep: async () => {} })
     await expect(client.getFileMeta('F')).rejects.toThrow('网络请求失败')
     await expect(client.getFileMeta('F')).rejects.toThrow('boom')

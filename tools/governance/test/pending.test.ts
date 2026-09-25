@@ -1,13 +1,25 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { localDate } from '../src/local-date.js'
 import {
   checkPhase, loadPending, matchIds, mergeItems, resolveItems, savePending,
   type DecisionFile, type PendingFile, type PendingItem,
 } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdRoots: string[] = []
+function mkTmp(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'gov-'))
+  createdRoots.push(dir)
+  return dir
+}
+afterEach(() => {
+  for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 const item = (id: string, extra: Partial<PendingItem> = {}): PendingItem => ({
   id, phase: 0, kind: 'scale', title: id, summary: `${id} 的摘要`, ref: 'x', ...extra,
@@ -120,19 +132,19 @@ describe('resolveItems', () => {
 
 describe('读写与检查', () => {
   it('文件不存在时视为空；保存后可读回；有待确认项时检查不通过', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-'))
+    const root = mkTmp()
     expect(loadPending(root, 0)).toEqual({ version: 1, items: [] })
     savePending(root, 0, { version: 1, items: [item('scale.color')] })
     expect(checkPhase(loadPending(root, 0))).toMatchObject({ ok: false, open: [{ id: 'scale.color' }] })
   })
   it('格式错误的治理文件报出路径', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-'))
+    const root = mkTmp()
     mkdirSync(join(root, 'governance', 'pending'), { recursive: true })
     writeFileSync(join(root, 'governance', 'pending', 'phase-0.json'), JSON.stringify({ version: 2, items: [] }))
     expect(() => loadPending(root, 0)).toThrow('治理文件格式错误')
   })
   it('格式错误的报错信息使用中文而非英文（zod 中文 locale）', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-'))
+    const root = mkTmp()
     mkdirSync(join(root, 'governance', 'pending'), { recursive: true })
     writeFileSync(join(root, 'governance', 'pending', 'phase-0.json'), JSON.stringify({ version: 2, items: [] }))
     let message = ''

@@ -1,9 +1,23 @@
-import { chmodSync, mkdtempSync } from 'node:fs'
+import { chmodSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { run } from '../src/cli.js'
 import { loadDecisions } from '../src/pending.js'
+
+// final-fix E4：同 packages/page/test/content.test.ts 顶部注释的 D7 做法——每个 mkdtempSync 都要有
+// 配对的清理，否则每次跑测试都会在系统临时目录下留一个不会自己消失的目录。
+const createdRoots: string[] = []
+function mkTmp(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  createdRoots.push(dir)
+  return dir
+}
+afterEach(() => {
+  // resolve 顺序测试会把 pending 文件 chmod 成只读（0o444）：rmSync 删除的是目录里的文件，
+  // 删除文件本身需要的是父目录的写权限，不是文件自己的权限，force: true 之外不需要额外先恢复权限。
+  for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 function capture() {
   const logs: string[] = []
@@ -12,7 +26,7 @@ function capture() {
 
 describe('governance 命令行', () => {
   it('seed → check 不通过 → resolve 全部 → check 通过', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-cli-'))
+    const root = mkTmp('gov-cli-')
     const { logs, out } = capture()
     const today = () => '2026-09-25'
     expect(run(['seed'], root, out, today)).toBe(0)
@@ -29,7 +43,7 @@ describe('governance 命令行', () => {
   })
 
   it('驳回不写说明、缺少 --status、未知命令时以非零状态退出；无参数时打印用法', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-cli-'))
+    const root = mkTmp('gov-cli-')
     const { out } = capture()
     run(['seed'], root, out)
     expect(run(['resolve', 'rules.snap', '--status', 'rejected'], root, out)).toBe(1)
@@ -39,7 +53,7 @@ describe('governance 命令行', () => {
   })
 
   it('resolve 先写决策记录、后写待确认：待确认写入失败也不影响决策已经落盘', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-cli-order-'))
+    const root = mkTmp('gov-cli-order-')
     const { out } = capture()
     const today = () => '2026-09-25'
     run(['seed'], root, out, today)
@@ -55,7 +69,7 @@ describe('governance 命令行', () => {
   })
 
   it('check：阶段固定待确认项还没写入（既不在待确认也不在决策里）时报中文错误', () => {
-    const root = mkdtempSync(join(tmpdir(), 'gov-cli-noseed-'))
+    const root = mkTmp('gov-cli-noseed-')
     const { logs, out } = capture()
     expect(run(['check'], root, out)).toBe(1)
     expect(logs.some((l) => l.includes('尚未写入阶段 0 的固定待确认项'))).toBe(true)
