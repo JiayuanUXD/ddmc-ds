@@ -7,7 +7,7 @@ export const demos: Demo[] = [
     label: '默认（有机汇专区）',
     render: () => (
       <div style={{ width: 357 }}>
-        <MindBelt label="有机汇" />
+        <MindBelt label="有机汇" onPress={() => {}} />
       </div>
     ),
   },

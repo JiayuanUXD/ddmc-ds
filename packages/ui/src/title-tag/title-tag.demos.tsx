@@ -31,4 +31,42 @@ export const demos: Demo[] = [
       </p>
     ),
   },
+  {
+    // 与契约的 7 个业务类型变体一一同名：上面的 all-types 是给文档站看的对比示例（一次展示全部
+    // 7 种），这 7 个是每个变体各自独立的最小示例，供目录测试与截图基准逐变体覆盖。放在数组末尾，
+    // 不改变已有示例的下标（原因见 tag.demos.tsx 同一处注释）。
+    name: 'frenzy',
+    label: '疯抢',
+    render: () => <TitleTag type="frenzy" />,
+  },
+  {
+    name: 'presale',
+    label: '预售',
+    render: () => <TitleTag type="presale" />,
+  },
+  {
+    name: 'new',
+    label: '新品',
+    render: () => <TitleTag type="new" />,
+  },
+  {
+    name: 'trend',
+    label: '趋势',
+    render: () => <TitleTag type="trend" />,
+  },
+  {
+    name: 'mom-select',
+    label: '宝妈严选',
+    render: () => <TitleTag type="momSelect" />,
+  },
+  {
+    name: 'dingdong-pick',
+    label: '叮咚心选',
+    render: () => <TitleTag type="dingdongPick" />,
+  },
+  {
+    name: 'mei-qi-lin',
+    label: '美麒麟',
+    render: () => <TitleTag type="meiQiLin" />,
+  },
 ]

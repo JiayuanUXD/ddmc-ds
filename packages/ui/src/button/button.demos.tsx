@@ -6,37 +6,60 @@ export const demos: Demo[] = [
   {
     name: 'primary-large',
     label: '主要·大（默认）',
-    render: () => <Button>确认</Button>,
+    render: () => <Button onPress={() => {}}>确认</Button>,
   },
   {
     name: 'primary-xlarge-fullwidth',
     label: '主要·超大·撑满（底部固定操作栏）',
     render: () => (
       <div style={{ width: 320 }}>
-        <Button size="xlarge" fullWidth>
+        <Button size="xlarge" fullWidth onPress={() => {}}>
           去结算
         </Button>
       </div>
     ),
   },
   {
+    // 与契约变体 primary-xlarge 同名：撑满宽度不是这个变体本身的取值（见 button.contract.ts 的
+    // primary-xlarge 变体 props 没有 fullWidth），单独给一个不撑满的示例，与上面的
+    // primary-xlarge-fullwidth（额外演示 fullWidth 用法）区分开
+    name: 'primary-xlarge',
+    label: '主要·超大',
+    render: () => <Button size="xlarge" onPress={() => {}}>去结算</Button>,
+  },
+  {
+    name: 'primary-medium',
+    label: '主要·中（列表行内操作）',
+    render: () => <Button size="medium" onPress={() => {}}>购买</Button>,
+  },
+  {
     name: 'secondary-large',
     label: '次要·大（弹窗取消）',
-    render: () => <Button variant="secondary">取消</Button>,
+    render: () => <Button variant="secondary" onPress={() => {}}>取消</Button>,
+  },
+  {
+    name: 'secondary-medium',
+    label: '次要·中（次要行内操作）',
+    render: () => <Button variant="secondary" size="medium" onPress={() => {}}>换一批</Button>,
+  },
+  {
+    name: 'primary-small',
+    label: '主要·小（紧凑布局）',
+    render: () => <Button size="small" onPress={() => {}}>去凑单</Button>,
   },
   {
     name: 'with-icons',
     label: '带左右图标',
     render: () => (
-      <Button size="medium" iconLeft={<Icon name="Cart" />} iconRight={<Icon name="Right 2" />}>
+      <Button size="medium" iconLeft={<Icon name="Cart" />} iconRight={<Icon name="Right 2" />} onPress={() => {}}>
         购物车
       </Button>
     ),
   },
   {
     name: 'icon-only',
-    label: '纯图标按钮（不传文案）',
-    render: () => <Button size="large" iconLeft={<Icon name="Share" />} />,
+    label: '纯图标按钮（不传文案，必须传 aria-label）',
+    render: () => <Button size="large" iconLeft={<Icon name="Share" />} aria-label="分享" onPress={() => {}} />,
   },
   {
     name: 'disabled',

@@ -8,7 +8,7 @@ export const demos: Demo[] = [
     label: '基础文字提示',
     render: () => (
       <DeviceProvider>
-        <Toast visible content="已收藏" />
+        <Toast visible content="已收藏" onClose={() => {}} />
       </DeviceProvider>
     ),
   },

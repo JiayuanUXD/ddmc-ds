@@ -50,4 +50,29 @@ export const demos: Demo[] = [
       </div>
     ),
   },
+  {
+    // 与契约的 4 个「类型 × 颜色」变体一一同名（basic-green/solid-red/outline-blue/dashed-neutral）：
+    // 上面的 basic/variants/sizes/pill 是给文档站看的对比示例，各自一次展示多个取值组合；
+    // 这 4 个是每个变体各自独立的最小示例，供目录测试与截图基准逐变体覆盖。放在数组末尾，
+    // 不改变已有示例的下标（final-fix-E3 会把"只截第一个示例"的截图测试换成遍历全部示例，
+    // 在那之前不打乱既有基准图对应的下标）。
+    name: 'basic-green',
+    label: '基本·绿色（默认）',
+    render: () => <Tag variant="basic" color="green">自营</Tag>,
+  },
+  {
+    name: 'solid-red',
+    label: '实心·红色（促销/限时）',
+    render: () => <Tag variant="solid" color="red">秒杀</Tag>,
+  },
+  {
+    name: 'outline-blue',
+    label: '空心实线·蓝色（预售/冷冻/进口）',
+    render: () => <Tag variant="outline" color="blue">预售</Tag>,
+  },
+  {
+    name: 'dashed-neutral',
+    label: '空心虚线·标准',
+    render: () => <Tag variant="dashed" color="neutral">标准</Tag>,
+  },
 ]

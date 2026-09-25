@@ -17,15 +17,19 @@ export const demos: Demo[] = [
     label: '右侧带文字信息',
     render: () => (
       <div className="w-full">
+        {/* 订单编号仅供查看：不传 onPress、showArrow 显式为 false，不是可交互行 */}
         <Cell title="订单编号" trailingTitle="202601010001" showArrow={false} />
-        <Cell title="支付方式" trailingText="推荐" trailingTitle="微信支付" showArrow />
+        {/* showArrow 暗示"可点进入"，因此传 onPress，让整行是真正的可交互控件 */}
+        <Cell title="支付方式" trailingText="推荐" trailingTitle="微信支付" showArrow onPress={() => {}} />
       </div>
     ),
   },
   {
     name: 'button',
     label: '右侧按钮',
-    render: () => <Cell title="联系不上时允许放门口" description="开启后骑手可代为放置在门口" trailing="button" buttonText="设置" />,
+    render: () => (
+      <Cell title="联系不上时允许放门口" description="开启后骑手可代为放置在门口" trailing="button" buttonText="设置" onButtonPress={() => {}} />
+    ),
   },
   {
     name: 'avatar',
