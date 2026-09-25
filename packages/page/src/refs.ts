@@ -148,3 +148,71 @@ export function resolveRefs(value: unknown, ctx: ResolveContext, resolving: Read
     }
   })
 }
+
+export interface ContentRefs {
+  /** 引用到的模拟数据文件名（不含扩展名），按字典序排列 */
+  mockFiles: string[]
+  /** 引用到的资源相对路径（相对 content/assets），按字典序排列 */
+  assets: string[]
+}
+
+/**
+ * 静态收集 value（通常是整份页面配置）里出现的全部 $mock 文件与 $asset 路径（final-fix D2 需求 2）。
+ * `apps/export/scripts/page-plugin.ts` 此前自己写了一套"扫 config，再多下钻一层直接引用到的 mock
+ * 文件"的收集逻辑，只够用在 $mock 不能引用 $mock 的年代——resolveRefs 已经支持任意深度的跨文件
+ * $mock 链（一个 mock 文件的值里可以再用 $mock 指向另一个文件，$asset 同理），page → mockA →
+ * mockB 这样的链会漏收 mockB 与它内部的资源，导出的产物在浏览器里解析到 mockB 时找不到、报
+ * E_MOCK_MISSING。
+ *
+ * 直接复用 resolveRefs 的遍历方式（`lookupMock` 按完整 key 精确取值、`resolving` 精确到完整
+ * $mock key 的循环守卫），只是命中 `$mock`/`$asset` 时不是"算出最终值"而是"记下文件名/路径"：
+ * 这样导出插件与运行时对"这一页最终会牵扯到哪些文件"给出一致的答案，不会各写一份、渐渐走样。
+ * 沿用 lookupMock 而不是"整份文件一起扫"很重要——一个 mock 文件里可能有好几个字段，页面这次
+ * 只通过某个具体的 key 路径引用了其中一个，`lookupMock` 精确取到那个字段对应的值，只往那个方向
+ * 继续下钻；文件里其它没被任何 $mock key 提到的字段（哪怕它们自己也带 $asset/$mock）不会被
+ * 误收进来，产物才是真正按需的最小集合，不是"只要提到过这个文件就把它全部内容当成引用目标"。
+ * 文件名本身（`mockFiles`）仍然要记：JSON 是整份模块一起导入的，运行时要从这个文件的完整内容里
+ * 按路径取值，没法只导入其中一个字段。
+ *
+ * 不做存在性校验（文件/字段路径是否真的存在、资源是否真的存在）——这是 validate.ts 的职责，且
+ * `planPage` 会先跑 validatePage、有 E_ 级问题直接中止导出，本函数只在校验通过之后才会被调用；
+ * `lookupMock` 查不到时会抛 `RefResolutionError`，这里接住直接停止往下钻（文件名已经记过了），
+ * 不冒泡、不会让单独调用本函数的场景意外抛异常。
+ */
+export function collectContentRefs(value: unknown, mocks: Record<string, unknown>): ContentRefs {
+  const mockFiles = new Set<string>()
+  const assets = new Set<string>()
+
+  function walk(node: unknown, resolving: ReadonlySet<string>): void {
+    const ref = refOf(node)
+    if (ref) {
+      if (ref.kind === '$mock') {
+        mockFiles.add(ref.key.split('.')[0]!)
+        // 循环（或直接自引用）：与 resolveRefs 用同一个判断——这个 key 已经在当前展开链上，不再
+        // 下钻，避免死递归；不算错误，真正的循环引用页面已经会被校验阶段的 E_MOCK_CYCLE 挡下。
+        if (resolving.has(ref.key)) return
+        let raw: unknown
+        try {
+          raw = lookupMock(mocks, ref.key)
+        } catch {
+          return // 文件不存在或路径查不到：文件名已经记过了，其余交给 validate.ts 报错，这里不抛
+        }
+        walk(raw, new Set([...resolving, ref.key]))
+      } else if (ref.kind === '$asset') {
+        assets.add(ref.key)
+      }
+      // $var/$event 不引用文件或资源，无需处理
+      return
+    }
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, resolving)
+      return
+    }
+    if (isPlainObject(node)) {
+      for (const item of Object.values(node)) walk(item, resolving)
+    }
+  }
+
+  walk(value, new Set())
+  return { mockFiles: [...mockFiles].sort(), assets: [...assets].sort() }
+}

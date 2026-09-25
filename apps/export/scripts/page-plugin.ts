@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import type { ContractRegistry, PageConfig } from '@ddmc-ds/page/core'
-import { isPlainObject, pageConfigSchema, refOf, validatePage } from '@ddmc-ds/page/core'
+import { collectContentRefs, pageConfigSchema, validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
 import { loadContent } from '@ddmc-ds/page/node'
 import type { Plugin } from 'vite'
@@ -66,26 +66,12 @@ export interface PagePlan {
   config: PageConfig
   blocks: BlockUsage[]
   templates: TemplateUsage[]
-  /** 引用到的模拟数据文件名（不含扩展名），来自 page.json 里直接出现的 $mock（不递归展开 $mock 本身） */
+  /** 引用到的模拟数据文件名（不含扩展名）：page.json 里直接出现的 $mock，加上这些文件的值内部再
+   * 引用到的 $mock 文件，跨文件任意深度（final-fix D2 需求 2，`collectContentRefs` 计算） */
   mockFiles: string[]
-  /** 引用到的资源相对路径（相对 content/assets），来自 page.json（含浮层）与引用到的模拟数据文件 */
+  /** 引用到的资源相对路径（相对 content/assets）：page.json（含浮层）与引用到的每一层模拟数据文件
+   * 内部出现的 $asset，跨文件任意深度（final-fix D2 需求 2，与 mockFiles 用同一次遍历算出） */
   assetPaths: string[]
-}
-
-/** 递归收集 value 里出现的每一处引用（$mock/$asset/$var/$event），不下钻 $mock/$asset 解析出的值 */
-function walkRefs(value: unknown, visit: (kind: string, key: string) => void): void {
-  const ref = refOf(value)
-  if (ref) {
-    visit(ref.kind, ref.key)
-    return
-  }
-  if (Array.isArray(value)) {
-    for (const item of value) walkRefs(item, visit)
-    return
-  }
-  if (isPlainObject(value)) {
-    for (const item of Object.values(value)) walkRefs(item, visit)
-  }
 }
 
 function surfacesOf(config: PageConfig): { template: PageConfig['template']; slots: PageConfig['slots'] }[] {
@@ -102,34 +88,6 @@ function collectUsage(config: PageConfig): { blockTypes: string[]; templateTypes
     }
   }
   return { blockTypes: [...blockTypes].sort(), templateTypes: [...templateTypes].sort() }
-}
-
-/** page.json 里直接出现的 $mock 文件名（第一段），不含浮层之外的地方需要再展开——$mock 不递归 */
-function collectMockFileNames(config: PageConfig): string[] {
-  const files = new Set<string>()
-  walkRefs(config, (kind, key) => {
-    if (kind === '$mock') files.add(key.split('.')[0]!)
-  })
-  return [...files].sort()
-}
-
-/**
- * $asset 引用：page.json（含浮层）里直接出现的，加上引用到的模拟数据文件内部出现的（更稳妥——
- * 当前几个 mock 文件都不含 $asset，但资源收集不应该假设这一点永远成立，见任务简报）。
- */
-function collectAssetPaths(config: PageConfig, mocks: Record<string, unknown>, mockFileNames: string[]): string[] {
-  const assets = new Set<string>()
-  walkRefs(config, (kind, key) => {
-    if (kind === '$asset') assets.add(key)
-  })
-  for (const file of mockFileNames) {
-    if (file in mocks) {
-      walkRefs(mocks[file], (kind, key) => {
-        if (kind === '$asset') assets.add(key)
-      })
-    }
-  }
-  return [...assets].sort()
 }
 
 /**
@@ -155,8 +113,10 @@ export function planPage(repoRoot: string, pageId: string): PagePlan {
 
   const config = pageConfigSchema.parse(raw)
   const { blockTypes, templateTypes } = collectUsage(config)
-  const mockFiles = collectMockFileNames(config)
-  const assetPaths = collectAssetPaths(config, content.mocks, mockFiles)
+  // final-fix D2 需求 2：跟随跨文件的 $mock 链（page → mockA → mockB → …），$asset 在每一层都收集，
+  // 与运行时 resolveRefs 用同一套遍历（@ddmc-ds/page/core 的 collectContentRefs），导出与运行时
+  // 不会各写一份、彼此走样。
+  const { mockFiles, assets: assetPaths } = collectContentRefs(config, content.mocks)
   const blocksSrcRoot = join(repoRoot, 'packages/blocks/src')
 
   const blocks: BlockUsage[] = blockTypes.map((type) => ({
