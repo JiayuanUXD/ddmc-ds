@@ -1,0 +1,142 @@
+// runActions 的纯单元测试：8 种动作逐一验证。`toast`/`navigate` 会调用 `showToast`（来自
+// `@ddmc-ds/ui` 主入口），在这里 mock 掉——不需要真实 DOM/antd-mobile，跑在 node 环境更快更稳定；
+// `toast` 在真实设备容器里出现文字这件事，由 test/browser/page-view.test.tsx 做端到端验证。
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('@ddmc-ds/ui', () => ({ showToast: vi.fn() }))
+
+import { showToast } from '@ddmc-ds/ui'
+import { runActions } from '../src/actions.js'
+import type { ContentSource } from '../src/refs.js'
+import type { PageConfig } from '../src/schema.js'
+
+const content: ContentSource = { mocks: {}, assetUrl: () => undefined }
+
+const config: PageConfig = {
+  id: 'actions-fixture',
+  title: '测试',
+  dsVersion: '1.0.0',
+  template: { type: 'page' },
+  vars: { count: 0, flag: false },
+  slots: { content: [] },
+  overlays: { detail: { template: { type: 'sheet' }, slots: { content: [] } } },
+  states: {
+    boosted: { label: '加成', vars: { count: 100 }, patch: { x: { a: 1 } }, overlay: 'detail' },
+    plain: { label: '朴素' },
+  },
+}
+
+describe('runActions：set', () => {
+  it('直接赋字面量', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: 5 }], { config, vars: { count: 0 }, content })
+    expect(result.vars.count).toBe(5)
+  })
+
+  it('value 支持 $event 引用（动作参数里唯一合法使用 $event 的地方）', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: { $event: 'delta' } }], {
+      config,
+      vars: { count: 0 },
+      content,
+      event: { delta: 9 },
+    })
+    expect(result.vars.count).toBe(9)
+  })
+
+  it('不影响其它变量', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: 1 }], { config, vars: { count: 0, flag: true }, content })
+    expect(result.vars.flag).toBe(true)
+  })
+})
+
+describe('runActions：increment', () => {
+  it('默认 +1', () => {
+    const result = runActions([{ action: 'increment', var: 'count' }], { config, vars: { count: 1 }, content })
+    expect(result.vars.count).toBe(2)
+  })
+
+  it('按 by 指定步长', () => {
+    const result = runActions([{ action: 'increment', var: 'count', by: 5 }], { config, vars: { count: 1 }, content })
+    expect(result.vars.count).toBe(6)
+  })
+
+  it('变量之前不存在时按 0 起算', () => {
+    const result = runActions([{ action: 'increment', var: 'brandNew' }], { config, vars: {}, content })
+    expect(result.vars.brandNew).toBe(1)
+  })
+})
+
+describe('runActions：toggle', () => {
+  it('取反', () => {
+    expect(runActions([{ action: 'toggle', var: 'flag' }], { config, vars: { flag: false }, content }).vars.flag).toBe(true)
+    expect(runActions([{ action: 'toggle', var: 'flag' }], { config, vars: { flag: true }, content }).vars.flag).toBe(false)
+  })
+})
+
+describe('runActions：openOverlay / closeOverlay', () => {
+  it('openOverlay 记录要打开的浮层名', () => {
+    const result = runActions([{ action: 'openOverlay', overlay: 'detail' }], { config, vars: {}, content })
+    expect(result.overlay).toBe('detail')
+  })
+
+  it('closeOverlay 用 null 表示关闭', () => {
+    const result = runActions([{ action: 'closeOverlay' }], { config, vars: {}, content })
+    expect(result.overlay).toBeNull()
+  })
+
+  it('没有 openOverlay/closeOverlay/setState 时 overlay 字段是 undefined（调用方应保持原样）', () => {
+    const result = runActions([{ action: 'increment', var: 'count' }], { config, vars: { count: 0 }, content })
+    expect(result.overlay).toBeUndefined()
+  })
+})
+
+describe('runActions：toast / navigate', () => {
+  it('toast 调用 showToast(text)', () => {
+    vi.mocked(showToast).mockClear()
+    runActions([{ action: 'toast', text: '已加入购物车' }], { config, vars: {}, content })
+    expect(showToast).toHaveBeenCalledWith('已加入购物车')
+  })
+
+  it('navigate 调用 showToast("将跳转到 <to>")（需求 3）', () => {
+    vi.mocked(showToast).mockClear()
+    runActions([{ action: 'navigate', to: 'home' }], { config, vars: {}, content })
+    expect(showToast).toHaveBeenCalledWith('将跳转到 home')
+  })
+})
+
+describe('runActions：setState', () => {
+  it('vars 重置为初始值+状态 vars，patch 与 overlay 一并给出', () => {
+    const result = runActions([{ action: 'setState', state: 'boosted' }], { config, vars: { count: 999, flag: true }, content })
+    expect(result.vars).toEqual({ count: 100, flag: false })
+    expect(result.patch).toEqual({ x: { a: 1 } })
+    expect(result.overlay).toBe('detail')
+  })
+
+  it('状态没有声明 overlay 时用 null（整体重置，不保留原先打开的浮层）', () => {
+    const result = runActions([{ action: 'setState', state: 'plain' }], { config, vars: { count: 999 }, content })
+    expect(result.overlay).toBeNull()
+  })
+})
+
+describe('runActions：按顺序执行', () => {
+  it('setState 之后的动作在新状态基础上继续生效', () => {
+    const result = runActions(
+      [
+        { action: 'setState', state: 'boosted' },
+        { action: 'increment', var: 'count' },
+      ],
+      { config, vars: { count: 999 }, content },
+    )
+    expect(result.vars.count).toBe(101)
+  })
+
+  it('setState 之前的动作会被状态重置覆盖', () => {
+    const result = runActions(
+      [
+        { action: 'increment', var: 'count', by: 50 },
+        { action: 'setState', state: 'boosted' },
+      ],
+      { config, vars: { count: 0 }, content },
+    )
+    expect(result.vars.count).toBe(100)
+  })
+})
