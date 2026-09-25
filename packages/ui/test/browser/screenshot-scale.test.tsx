@@ -17,7 +17,8 @@ describe('截图像素比例必须是 1:1（CSS px 等于 PNG px）', () => {
   it('固定尺寸元素（size-72，72×72px）截图后 PNG 宽高正好是 72×72，不受编排页面缩放影响', async () => {
     await page.viewport(375, 812)
     const screen = await render(<div data-testid="fixed-size-probe" className="size-72" />)
-    const { base64 } = await screen.getByTestId('fixed-size-probe').screenshot({ base64: true })
+    // save: false：只取 base64、不落盘，避免每次运行在 __screenshots__/ 下留下未跟踪文件
+    const base64 = await screen.getByTestId('fixed-size-probe').screenshot({ save: false })
     const { width, height } = decodePngSize(base64)
     expect(width).toBe(72)
     expect(height).toBe(72)
