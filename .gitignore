@@ -11,3 +11,5 @@ tools/figma/.cache/
 .vitest-attachments/
 dist-manifest/
 dist-html/
+# ui 的 Icon node 安全测试在 test/ 下建临时目录（tsx 的 tsconfig include 限制），异常中断时不进 git
+packages/ui/test/tmp-icon-node-safety-*/

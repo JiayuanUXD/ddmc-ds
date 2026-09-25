@@ -7,8 +7,9 @@
  * `ToastProps` 只有 `maskClassName`（合并到 antd-mobile 内部 `Mask` 组件的根节点，即
  * `.adm-toast-mask`）。`showToast`/`Toast.tsx` 都传了 `maskClassName: 'ddmc-toast'`，
  * 这个类名会落在 `.adm-toast-mask` 上，而气泡（`.adm-toast-wrap` > `.adm-toast-main`）是它的
- * 后代节点——下面每条规则都靠「.ddmc-toast 是不是祖先」选中气泡，与 sheet.css 覆盖
- * `.adm-popup-body` 等 antd 内部节点的方式一致。
+ * 后代节点——下面每条规则都靠「.ddmc-toast 是不是祖先」选中气泡。祖先写成复合选择器
+ * `.adm-toast-mask.ddmc-toast`（三个类名），特异性高于 antd 自己的 `.adm-toast-mask .adm-toast-main`
+ * （两个类名），覆盖结果不依赖两份样式表的加载顺序——与 sheet.css 的 `.adm-popup.ddmc-sheet` 同理。
  *
  * antd-mobile 源码（node_modules/antd-mobile/es/components/toast/toast.js）里气泡节点的
  * className 是 `classNames('adm-toast-main', icon ? 'adm-toast-main-icon' : 'adm-toast-main-text')`
@@ -17,7 +18,7 @@
  * 这个组合，不处理 `.adm-toast-main-icon`。
  */
 
-.ddmc-toast .adm-toast-main {
+.adm-toast-mask.ddmc-toast .adm-toast-main {
   color: var(--color-text-inverse);
   background-color: var(--toast-bg);
   border-radius: var(--toast-radius);
@@ -29,7 +30,7 @@
   max-width: var(--toast-max-width);
 }
 
-.ddmc-toast .adm-toast-main-text {
+.adm-toast-mask.ddmc-toast .adm-toast-main-text {
   padding: var(--toast-padding);
   min-width: var(--toast-min-width);
 }
