@@ -305,10 +305,39 @@ describe('E_ACTION_TARGET：动作指向不存在的浮层、状态或变量', (
     expect(codesOf(issues)).toContain('E_ACTION_TARGET')
   })
 
+  it('set/toggle 也会检查目标变量是否声明', () => {
+    const setIssues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'set', var: 'undeclared', value: 1 }] } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(setIssues)).toContain('E_ACTION_TARGET')
+
+    const toggleIssues = validatePage(
+      basePage({ slots: { content: [{ id: 'c1', type: 'Counter', props: { count: 0 }, on: { add: [{ action: 'toggle', var: 'undeclared' }] } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(toggleIssues)).toContain('E_ACTION_TARGET')
+  })
+})
+
+describe('E_STATE_OVERLAY：状态指向不存在的浮层', () => {
   it('状态自己的 overlay 字段指向不存在的浮层', () => {
     const issues = validatePage(basePage({ states: { s1: { label: '状态1', overlay: 'doesNotExist' } } }), registry, content)
-    const issue = issues.find((i) => i.code === 'E_ACTION_TARGET')
-    expect(issue?.path).toBe('/states/s1/overlay')
+    const issue = issues.find((i) => i.code === 'E_STATE_OVERLAY')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/states/s1/overlay')
+    expect(codesOf(issues)).not.toContain('E_ACTION_TARGET')
+  })
+
+  it('overlay 是合法浮层名时不报错', () => {
+    const issues = validatePage(
+      basePage({ overlays: { detail: { template: { type: 'sheet' }, slots: { content: [] } } }, states: { s1: { label: '状态1', overlay: 'detail' } } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_STATE_OVERLAY')
   })
 })
 

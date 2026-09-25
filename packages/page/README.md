@@ -28,19 +28,50 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   完整快照）。`applyPatch` 按楼层 id 把 patch 浅合并进原始 props。
 - `validate.ts`：中文校验器 `validatePage(config, registry, content): Issue[]`。做法参考只读的
   `~/App/ddds/src/page-engine/validate.ts`（先过 zod 结构校验，再逐个骨架/插槽/楼层/动作/状态检查
-  目标是否存在，最后解析引用校验 props），但标识符、错误编号、数据形状都按共享接口 D 重写。
-- `registry.ts`：`ContractRegistry`（校验器用，只含契约）与 `Registry`（`PageView` 用，含
-  render）两种注册表形状，以及 `toAnyBlock`/`toAnyTemplate`——把具体 props 形状的楼层/骨架收窄成
-  `Block<any>`/`Template<any>` 的小工具，拼装 `Registry` 时逐项调用（见该文件内的详细注释：
-  `Record<string, Block<any>>` 因为 `render` 是逆变检查的函数属性，不能直接塞进去一堆具体形状不同的
-  楼层，必须逐项转换）。
+  目标是否存在，最后解析引用校验 props），但标识符、错误编号、数据形状都按共享接口 D 重写。错误编号
+  见下方"错误编号"一节。
+- `registry.ts`：`ContractRegistry`（校验器用，只含契约）与 `Registry`（`PageView` 用，含 render）
+  两种注册表形状。把 `@ddmc-ds/blocks` 导出的一堆具体 props 形状互不相同的楼层/骨架直接赋值给
+  `Registry` 不需要任何转换——`Block`/`Template` 的 `render` 用方法简写语法声明
+  （`packages/blocks/src/define.ts`），TypeScript 按双变检查，不会像属性箭头函数类型那样按参数逆变
+  拒绝异构集合（fix round 1 #3；`test/registry-assignability.test.ts` 有编译期回归测试）。
 - `actions.ts`：动作执行器 `runActions`。`toast`/`navigate` 调用 `@ddmc-ds/ui` 的 `showToast`，
   所以不属于节点安全核心（`core.ts` 不导出它）。纯粹按顺序折叠：`setState` 在折叠中途执行时立刻用
-  `applyState` 整体替换 vars/patch/overlay，之后的动作接着在新快照上继续生效。
+  `applyState` 整体替换 vars/patch/overlay，之后的动作接着在新快照上继续生效。**从不抛异常**：
+  `set` 的引用解析失败、`setState`/`openOverlay` 指向未声明的状态/浮层，都会被捕获成
+  `ActionRunResult.error`（带下标，供调用方拼出精确路径），序列在出错处停下，出错之前的效果保留
+  （fix round 1 #2）。
 - `PageView.tsx`：渲染器。`DeviceProvider` 包裹，按骨架插槽渲染楼层，管理变量/当前状态/打开的浮层
   （单个"当前打开的浮层"，不是栈）。外部 `config`/`state` 变化时整体重挂载（重置全部运行时状态）；
-  内部 `setState` 动作走组件自己的 `useState`，不重挂载。未知楼层/骨架/状态、props 解析或校验失败都
-  通过 `onIssue` 上报，不会让整棵树崩溃。
+  内部 `setState` 动作走组件自己的 `useState`，不重挂载。未知楼层/骨架/状态、props 解析或校验失败、
+  动作序列执行失败，都通过 `onIssue` 上报精确的 JSON Pointer 路径，不会让整棵树崩溃。
+
+## 错误编号
+
+`validatePage` 返回的 `Issue.code`，以及 `PageView` 的 `onIssue` 复用同一套编号（运行时场景没有
+静态编号可用时，用同样的构词法新增，见下表备注）：
+
+| 编号 | 含义 | 来源 |
+|---|---|---|
+| `E_SCHEMA` | 结构错误 | 校验器 |
+| `E_DUP_ID` | 楼层 id 重复（含所有浮层） | 校验器 |
+| `E_TEMPLATE_UNKNOWN` | 未知骨架 | 校验器、`PageView` |
+| `E_SLOT_UNKNOWN` | 骨架没有这个插槽 | 校验器 |
+| `E_BLOCK_UNKNOWN` | 未知楼层 | 校验器、`PageView` |
+| `E_BLOCK_SLOT` | 楼层不能放进这个插槽 | 校验器、`PageView` |
+| `E_PROPS` | 解析引用后，props 不符合契约（楼层与骨架共用） | 校验器、`PageView` |
+| `E_MOCK_MISSING` | 模拟数据不存在 | 校验器、`PageView`（含动作 `set.value`） |
+| `E_ASSET_MISSING` | 资源不存在 | 校验器、`PageView`（含动作 `set.value`） |
+| `E_VAR_UNKNOWN` | 引用了未声明的页面变量 | 校验器、`PageView`（含动作 `set.value`） |
+| `E_EVENT_UNKNOWN` | 绑定了楼层契约没有声明的事件 | 校验器 |
+| `E_ACTION_TARGET` | 动作指向不存在的浮层或变量（`openOverlay`/`set`/`increment`/`toggle`） | 校验器、`PageView` |
+| `E_STATE_OVERLAY` | 状态自己的 `overlay` 字段指向不存在的浮层 | 校验器 |
+| `E_STATE_PATCH` | 状态的 `patch` 指向不存在的楼层 id | 校验器 |
+| `E_STATE_UNKNOWN` | `setState` 或 `PageView` 的 `state` prop 指向不存在的状态 | `PageView`（运行时新增，无对应静态场景） |
+| `W_EVENT_REF` | `$event` 出现在动作之外（警告） | 校验器 |
+
+`E_ACTION_TARGET` 与 `E_STATE_OVERLAY` 的区分：前者专指*动作*（`{action:'openOverlay',…}` 等）
+指向的目标；状态自己的 `overlay` 字段不是动作，用独立编号（fix round 1 #1）。
 
 ## Schema 生成
 
@@ -51,10 +82,12 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 ## 测试
 
 - node：`test/schema.test.ts`、`test/refs.test.ts`、`test/state.test.ts`、`test/validate.test.ts`、
-  `test/actions.test.ts`（用 `vi.mock('@ddmc-ds/ui', …)` 隔离 `showToast`）、
-  `test/node-safe-core.test.ts`（用 `pnpm exec tsx` 在纯 node 环境验证 `@ddmc-ds/page/core`，做法与
-  `packages/blocks/test/node-safe-contracts.test.ts` 一致）。
+  `test/actions.test.ts`（用 `vi.mock('@ddmc-ds/ui', …)` 隔离 `showToast`，含动作失败不抛异常、按
+  `error` 上报的用例）、`test/node-safe-core.test.ts`（用 `pnpm exec tsx` 在纯 node 环境验证
+  `@ddmc-ds/page/core`，做法与 `packages/blocks/test/node-safe-contracts.test.ts` 一致）、
+  `test/registry-assignability.test.ts`（纯编译期断言：`@ddmc-ds/blocks` 的 `blocks`/`templates`
+  不需要转换即可赋值给 `Registry`）。
 - 浏览器：`test/browser/page-view.test.tsx`，用现场定义的夹具楼层/骨架（`defineBlock`/
   `defineTemplate`，不依赖 `@ddmc-ds/blocks` 的真实楼层）验证点击触发动作、`$var` 响应式更新、
   `openOverlay`/`closeOverlay`、`setState` 应用 patch 并自动打开浮层、`toast`/`navigate` 在设备容器
-  内出现文字。
+  内出现文字，以及动作失败时 `onIssue` 收到精确路径且页面照常可用。

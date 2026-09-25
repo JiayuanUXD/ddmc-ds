@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { buildPageSchema } from '../scripts/gen-schema.js'
 import { actionSchema, pageConfigSchema } from '../src/schema.js'
+import { z } from '../src/zod-zh.js'
 
 const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SCHEMA_FILE = join(PKG_ROOT, 'schema', 'page.schema.json')
@@ -101,6 +102,40 @@ describe('actionSchema：共享接口 D 的 8 种动作', () => {
 
   it('拒绝多余字段（closeOverlay 不接受 overlay，需求裁决：单个"当前打开的浮层"而非栈）', () => {
     expect(actionSchema.safeParse({ action: 'closeOverlay', overlay: 'detail' }).success).toBe(false)
+  })
+})
+
+describe('生成的 JSON Schema：字段带中文说明（fix round 1 #4，供编辑器悬浮提示与 AI 生成页面参考）', () => {
+  const schema = buildPageSchema() as {
+    properties: Record<string, { description?: string }>
+    oneOf?: undefined
+  }
+
+  it('页面顶层字段都有非空中文说明', () => {
+    for (const key of ['id', 'title', 'dsVersion', 'template', 'vars', 'slots', 'overlays', 'states']) {
+      const description = schema.properties[key]?.description
+      expect(description, `properties.${key} 缺少 description`).toBeTruthy()
+      expect(description!.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('楼层条目（block entry）字段都有非空中文说明', () => {
+    // slots 是 { [插槽名]: BlockEntry[] }，BlockEntry 的形状在 additionalProperties.items 里
+    const blockEntrySchema = (
+      schema.properties.slots as unknown as { additionalProperties: { items: { properties: Record<string, { description?: string }> } } }
+    ).additionalProperties.items
+    for (const key of ['id', 'type', 'props', 'on']) {
+      const description = blockEntrySchema.properties[key]?.description
+      expect(description, `BlockEntry.${key} 缺少 description`).toBeTruthy()
+    }
+  })
+
+  it('8 种动作各自都有非空中文说明', () => {
+    const actionJsonSchema = z.toJSONSchema(actionSchema) as { oneOf: { description?: string }[] }
+    expect(actionJsonSchema.oneOf).toHaveLength(8)
+    for (const [i, variant] of actionJsonSchema.oneOf.entries()) {
+      expect(variant.description, `第 ${i} 个动作变体缺少 description`).toBeTruthy()
+    }
   })
 })
 

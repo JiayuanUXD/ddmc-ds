@@ -5,12 +5,17 @@
 // 立刻用 `applyState` 把 vars/patch/overlay 整体替换成目标状态的快照，之后的动作接着在新快照上
 // 继续生效——这样"多个动作、其中夹着一个 setState"无论 setState 在前在后都能得到正确结果，不需要
 // 调用方自己处理这种顺序依赖。
+//
+// `runActions` 本身绝不抛异常（fix round 1 #2）：`set` 的 value 引用解析失败（`$mock`/`$asset`/
+// `$var`）、`setState` 指向未声明的状态、`openOverlay` 指向未声明的浮层，都会被捕获并折算成
+// `ActionRunResult.error`，序列在出错的那个动作处停下——出错动作之前已经生效的部分（`vars`/`patch`/
+// `overlay` 的变化）保留，不回滚，出错动作本身和它之后的动作都不会执行。调用方（`PageView`）据此
+// 通过 `onIssue` 上报，不会让异常从楼层的点击事件处理函数里逃出去炸掉整棵组件树。
 import { showToast } from '@ddmc-ds/ui'
-import { resolveRefs } from './refs.js'
+import { RefResolutionError, resolveRefs } from './refs.js'
 import type { ContentSource } from './refs.js'
-import type { Action } from './schema.js'
+import type { Action, PageConfig } from './schema.js'
 import { applyState } from './state.js'
-import type { PageConfig } from './schema.js'
 
 export interface ActionRunContext {
   config: PageConfig
@@ -20,23 +25,47 @@ export interface ActionRunContext {
   event?: Record<string, unknown>
 }
 
+/** 运行时动作失败复用的错误编号：ref 解析失败三种沿用校验器的编号；未知状态/浮层是运行时特有场景 */
+export type ActionRunErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_VAR_UNKNOWN' | 'E_STATE_UNKNOWN' | 'E_ACTION_TARGET'
+
+export interface ActionRunError {
+  /** 出错动作在这批动作数组里的下标；调用方已知前缀（如 `/slots/footer/0/on/add`），据此拼出精确的
+   * JSON Pointer（如 `/slots/footer/0/on/add/1`） */
+  index: number
+  code: ActionRunErrorCode
+  message: string
+}
+
 export interface ActionRunResult {
   vars: Record<string, unknown>
   /** 只有发生过 setState 时才给出（该状态的 patch，整体替换而非合并） */
   patch?: Record<string, Record<string, unknown>>
   /** undefined＝这批动作没有触碰浮层（调用方应保持原样）；null＝关闭；字符串＝打开/切换到该浮层 */
   overlay?: string | null
+  /** 序列中途失败时给出；未给出＝全部动作都成功执行 */
+  error?: ActionRunError
 }
 
 export function runActions(actions: readonly Action[], ctx: ActionRunContext): ActionRunResult {
   let vars = ctx.vars
   let patch: Record<string, Record<string, unknown>> | undefined
   let overlay: string | null | undefined
+  let error: ActionRunError | undefined
 
-  for (const action of actions) {
+  for (let index = 0; index < actions.length; index++) {
+    const action = actions[index]!
     switch (action.action) {
       case 'set': {
-        const value = resolveRefs(action.value, { content: ctx.content, vars, event: ctx.event })
+        let value: unknown
+        try {
+          value = resolveRefs(action.value, { content: ctx.content, vars, event: ctx.event })
+        } catch (e) {
+          // resolveRefs 按自己的实现只会抛 RefResolutionError；万一冒出别的异常类型，
+          // 说明是别处的 bug，不应该被这里悄悄吞掉伪装成一个引用错误。
+          if (!(e instanceof RefResolutionError)) throw e
+          error = { index, code: e.code, message: e.message }
+          break
+        }
         vars = { ...vars, [action.var]: value }
         break
       }
@@ -49,6 +78,10 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
         vars = { ...vars, [action.var]: !vars[action.var] }
         break
       case 'openOverlay':
+        if (!ctx.config.overlays?.[action.overlay]) {
+          error = { index, code: 'E_ACTION_TARGET', message: `浮层不存在：${action.overlay}` }
+          break
+        }
         overlay = action.overlay
         break
       case 'closeOverlay':
@@ -61,6 +94,10 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
         showToast(`将跳转到 ${action.to}`)
         break
       case 'setState': {
+        if (!ctx.config.states?.[action.state]) {
+          error = { index, code: 'E_STATE_UNKNOWN', message: `未知状态：${action.state}` }
+          break
+        }
         const applied = applyState(ctx.config, action.state)
         vars = applied.vars
         patch = applied.patch
@@ -68,7 +105,8 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
         break
       }
     }
+    if (error) break
   }
 
-  return { vars, patch, overlay }
+  return { vars, patch, overlay, error }
 }

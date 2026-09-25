@@ -4,11 +4,10 @@
 // 不依赖 @ddmc-ds/blocks 的真实楼层（interfaces 说明：真实楼层在 Task 8 提供）。
 import { defineBlock, defineTemplate } from '@ddmc-ds/blocks/contracts'
 import { Pressable } from '@ddmc-ds/ui'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import type { ContentSource } from '../../src/refs.js'
-import { toAnyBlock, toAnyTemplate } from '../../src/registry.js'
 import type { Registry } from '../../src/registry.js'
 import type { PageConfig } from '../../src/schema.js'
 import { z } from '../../src/zod-zh.js'
@@ -71,8 +70,8 @@ const sheetTemplate = defineTemplate({
 })
 
 const registry: Registry = {
-  blocks: { CounterFixture: toAnyBlock(counterBlock), ButtonFixture: toAnyBlock(buttonBlock) },
-  templates: { page: toAnyTemplate(pageTemplate), sheet: toAnyTemplate(sheetTemplate) },
+  blocks: { CounterFixture: counterBlock, ButtonFixture: buttonBlock },
+  templates: { page: pageTemplate, sheet: sheetTemplate },
 }
 
 const content: ContentSource = { mocks: {}, assetUrl: () => undefined }
@@ -95,6 +94,9 @@ const config: PageConfig = {
       { id: 'boost-btn', type: 'ButtonFixture', props: { label: '加成' }, on: { press: [{ action: 'setState', state: 'boosted' }] } },
       { id: 'set-btn', type: 'ButtonFixture', props: { label: '直接赋值' }, on: { press: [{ action: 'set', var: 'count', value: 42 }] } },
       { id: 'nav-btn', type: 'ButtonFixture', props: { label: '去首页' }, on: { press: [{ action: 'navigate', to: 'home' }] } },
+      { id: 'bad-set-btn', type: 'ButtonFixture', props: { label: '坏引用赋值' }, on: { press: [{ action: 'set', var: 'count', value: { $mock: 'missing.a' } }] } },
+      { id: 'bad-state-btn', type: 'ButtonFixture', props: { label: '坏状态' }, on: { press: [{ action: 'setState', state: 'doesNotExist' }] } },
+      { id: 'bad-overlay-btn', type: 'ButtonFixture', props: { label: '坏浮层' }, on: { press: [{ action: 'openOverlay', overlay: 'doesNotExist' }] } },
     ],
   },
   overlays: {
@@ -175,5 +177,47 @@ describe('PageView：set 与 navigate', () => {
     const screen = await render(<PageView config={config} registry={registry} content={content} />)
     await screen.getByText('去首页').click()
     await expect.element(page.getByText('将跳转到 home')).toBeInTheDocument()
+  })
+})
+
+describe('PageView：动作失败通过 onIssue 上报，不会崩溃（fix round 1 #2）', () => {
+  it('set 的 value 引用了不存在的 $mock：onIssue 收到 E_MOCK_MISSING 与精确路径，页面照常可用', async () => {
+    const onIssue = vi.fn()
+    const screen = await render(<PageView config={config} registry={registry} content={content} onIssue={onIssue} />)
+
+    await screen.getByText('坏引用赋值').click()
+
+    expect(onIssue).toHaveBeenCalled()
+    const issue = onIssue.mock.calls.map(([i]) => i).find((i) => i.code === 'E_MOCK_MISSING')
+    expect(issue).toBeDefined()
+    expect(issue.path).toBe('/slots/content/5/on/press/0')
+    expect(issue.level).toBe('error')
+
+    // 页面没有崩溃：其它楼层照常响应
+    await screen.getByText('counter: count 0').click()
+    await expect.element(screen.getByText('counter: count 1')).toBeInTheDocument()
+  })
+
+  it('setState 指向不存在的状态：onIssue 收到 E_STATE_UNKNOWN', async () => {
+    const onIssue = vi.fn()
+    const screen = await render(<PageView config={config} registry={registry} content={content} onIssue={onIssue} />)
+
+    await screen.getByText('坏状态').click()
+
+    const issue = onIssue.mock.calls.map(([i]) => i).find((i) => i.code === 'E_STATE_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue.path).toBe('/slots/content/6/on/press/0')
+  })
+
+  it('openOverlay 指向不存在的浮层：onIssue 收到 E_ACTION_TARGET，浮层不会打开', async () => {
+    const onIssue = vi.fn()
+    const screen = await render(<PageView config={config} registry={registry} content={content} onIssue={onIssue} />)
+
+    await screen.getByText('坏浮层').click()
+
+    const issue = onIssue.mock.calls.map(([i]) => i).find((i) => i.code === 'E_ACTION_TARGET')
+    expect(issue).toBeDefined()
+    expect(issue.path).toBe('/slots/content/7/on/press/0')
+    expect(document.querySelector('[data-testid="sheet-overlay"]')).toBeNull()
   })
 })

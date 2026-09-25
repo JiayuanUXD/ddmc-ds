@@ -1,5 +1,6 @@
 import type { Demo } from '@ddmc-ds/ui'
 import { bottomActionBarBlock, demos as bottomActionBarDemos } from './bottom-action-bar/index.js'
+import type { Block, Template } from './define.js'
 import { productGalleryBlock, demos as productGalleryDemos } from './product-gallery/index.js'
 import { productSummaryBlock, demos as productSummaryDemos } from './product-summary/index.js'
 import { promoBarBlock, demos as promoBarDemos } from './promo-bar/index.js'
@@ -11,8 +12,15 @@ export * from './contracts.js'
 
 export { productGalleryBlock, productSummaryBlock, promoBarBlock, serviceBarBlock, bottomActionBarBlock, secondaryTemplate, sheetTemplate }
 
-/** 楼层类型（与契约名一致）→ 完整楼层实例（含 render） */
-export const blocks = {
+/**
+ * 楼层类型（与契约名一致）→ 完整楼层实例（含 render）。显式标注成 `Record<string, Block<any>>`
+ * （而不是让 TS 从字面量推出"每个键各自的具体 `Block<S>`"那种精确类型）：这正是页面引擎
+ * `@ddmc-ds/page` 的 `Registry.blocks` 需要消费的形状（阶段方案 fix round 1 #3），`Block`/
+ * `Template` 的 `render` 已改成方法简写语法（双变检查），这里的显式标注本身也是一处编译期断言——
+ * 只要本文件能通过 typecheck，就证明"一堆具体楼层塞进 `Record<string, Block<any>>`"这件事总是
+ * 类型安全的，不需要在消费端（`@ddmc-ds/page`）再做任何逐项转换。
+ */
+export const blocks: Record<string, Block<any>> = {
   ProductGallery: productGalleryBlock,
   ProductSummary: productSummaryBlock,
   PromoBar: promoBarBlock,
@@ -20,8 +28,8 @@ export const blocks = {
   BottomActionBar: bottomActionBarBlock,
 }
 
-/** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render） */
-export const templates = {
+/** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
+export const templates: Record<string, Template<any>> = {
   secondary: secondaryTemplate,
   sheet: sheetTemplate,
 }

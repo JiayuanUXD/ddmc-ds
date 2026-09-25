@@ -28,3 +28,9 @@ DDMC 设计系统的楼层与骨架包：5 个楼层（`ProductGallery`、`Produ
 `defineBlockContract`/`defineTemplateContract`（同样定义在 `define.ts`，只做"生成契约"、不含
 `render`）算出 `BlockContract`/`TemplateContract`。定义数据只写一份，`defineContract` 的校验/生成
 在两个入口里各跑一次，属于预期的重复计算，不是重复维护数据。
+
+`Block`/`Template` 的 `render` 用方法简写语法声明（`render(props, ctx): ReactNode`，不是
+`render: (props, ctx) => ReactNode`）：TypeScript 只对属性形式的函数类型按参数逆变检查，方法简写
+按历史惯例走双变检查。这样 `index.ts` 的 `blocks`/`templates`（一堆具体 props 形状互不相同的楼层/
+骨架）才能直接标注成 `Record<string, Block<any>>`/`Record<string, Template<any>>`，供
+`@ddmc-ds/page` 的 `Registry` 直接消费，不需要逐项转换（阶段方案 fix round 1 #3）。

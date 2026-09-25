@@ -210,7 +210,12 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   for (const [stateName, state] of Object.entries(page.states ?? {})) {
     const statePath: PathSegment[] = ['states', stateName]
     if (state.overlay !== undefined && !overlayNames.has(state.overlay)) {
-      err('E_ACTION_TARGET', [...statePath, 'overlay'], `浮层不存在：${state.overlay}`, `已声明的浮层：${[...overlayNames].join('、') || '无'}`)
+      err(
+        'E_STATE_OVERLAY',
+        [...statePath, 'overlay'],
+        `状态「${state.label}」指向不存在的浮层：${state.overlay}`,
+        `已声明的浮层：${[...overlayNames].join('、') || '无'}`,
+      )
     }
     for (const blockId of Object.keys(state.patch ?? {})) {
       if (!allBlockIds.has(blockId)) {

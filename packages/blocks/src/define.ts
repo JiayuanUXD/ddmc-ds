@@ -24,8 +24,24 @@ export interface BlockDef<S extends ZodRawShape> extends Omit<ContractDef<S>, 'l
 
 /** 楼层契约：Contract 加上 slots，不含 render——`@ddmc-ds/blocks/contracts` 消费的形状 */
 export type BlockContract<S extends ZodRawShape> = Contract<S> & { slots: string[] }
-/** 完整楼层：契约 + render，结构上可当 BlockContract 使用（Block 是 BlockContract 的子类型） */
-export type Block<S extends ZodRawShape> = BlockContract<S> & { render: BlockDef<S>['render'] }
+/**
+ * 完整楼层：契约 + render，结构上可当 BlockContract 使用（Block 是 BlockContract 的子类型）。
+ *
+ * `render` 特意用方法简写语法（`render(...): ReactNode`），不是属性箭头函数类型
+ * （`render: (...) => ReactNode`）：TypeScript 在 `strictFunctionTypes` 下只对"属性"形式的函数类型
+ * 做参数逆变检查，方法简写形式按历史惯例走双变检查。页面引擎（Task 7）的 `Registry.blocks` 需要
+ * 把一堆具体 props 形状互不相同的楼层（`Block<{count:...}>`、`Block<{title:...}>` ……）放进同一个
+ * `Record<string, Block<any>>`；用属性箭头函数类型时，`Block<any>` 的 `render` 参数被 zod 的
+ * `ZodObject<any>` 具体化成 `Record<string, unknown>`，逆变检查会拒绝任何具体形状的 `Block<S>`
+ * （阶段方案 fix round 1 #3；`packages/page/src/registry.ts` 原来为此加了 `toAnyBlock`/
+ * `toAnyTemplate` 两个逐项转换的辅助函数，方法简写从根上解决后就不需要了）。方法简写下的双变检查
+ * 理论上不如逆变检查"安全"，但这里的 `any` 只用于注册表这一层集合类型，实际调用 `render` 时
+ * 传入的 props 总是先经过这个楼层自己的 `props` 契约解析（`PageView` 渲染前一定会 `safeParse`），
+ * 不会真的把不匹配的 props 传进去。
+ */
+export type Block<S extends ZodRawShape> = BlockContract<S> & {
+  render(props: import('zod').infer<ZodObject<S>>, ctx: BlockContext): ReactNode
+}
 
 /**
  * 只生成楼层契约（不含 render，也不做观测标记外包），供 defineBlock 与 `contracts.ts` 共用，
@@ -88,9 +104,12 @@ export type TemplateContract<S extends ZodRawShape> = Contract<S> & { slots: str
  * 完整骨架：契约 + render。对外（页面引擎、demos、测试）的 `render` 签名比 `TemplateDef` 少一个
  * `markers`——那是 `defineTemplate` 内部算好、注入给骨架自己 render 用的，外部调用方不需要
  * （也不应该）自己构造它。
+ *
+ * `render` 同样用方法简写语法，理由与 `Block` 一致（见上方注释）：`Registry.templates` 也是
+ * `Record<string, Template<any>>`，需要放进一堆具体 props 形状互不相同的骨架。
  */
 export type Template<S extends ZodRawShape> = TemplateContract<S> & {
-  render: (props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: { closeOverlay?: () => void }) => ReactNode
+  render(props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: { closeOverlay?: () => void }): ReactNode
 }
 
 /** 只生成骨架契约（不含 render），供 defineTemplate 与 `contracts.ts` 共用，理由同 defineBlockContract */

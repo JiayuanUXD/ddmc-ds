@@ -3,28 +3,34 @@
   "type": "object",
   "properties": {
     "$schema": {
+      "description": "JSON Schema 地址，供编辑器自动补全；不参与页面渲染",
       "type": "string"
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "页面唯一标识，kebab-case（如 \"product-detail\"），对应 content/pages/<id>/ 目录名"
     },
     "title": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "页面标题（中文），供文档站/预览展示，不出现在实际页面里"
     },
     "dsVersion": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "页面依赖的设计系统版本号（semver）"
     },
     "template": {
       "type": "object",
       "properties": {
         "type": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "骨架注册表键（如 \"secondary\"、\"sheet\"）"
         },
         "props": {
+          "description": "传给骨架的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用",
           "type": "object",
           "propertyNames": {
             "type": "string"
@@ -37,9 +43,11 @@
       "required": [
         "type"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "页面顶层骨架"
     },
     "vars": {
+      "description": "页面变量的初始值；动作可以读写它们，$var 引用据此解析",
       "type": "object",
       "propertyNames": {
         "type": "string"
@@ -60,13 +68,16 @@
           "properties": {
             "id": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "楼层实例 id，页面内（含所有浮层）必须唯一"
             },
             "type": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "楼层注册表键（如 \"ProductGallery\"）"
             },
             "props": {
+              "description": "传给楼层的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用",
               "type": "object",
               "propertyNames": {
                 "type": "string"
@@ -76,6 +87,7 @@
               }
             },
             "on": {
+              "description": "事件名 → 动作列表；楼层 emit 某个事件时按顺序执行对应的动作",
               "type": "object",
               "propertyNames": {
                 "type": "string"
@@ -93,9 +105,11 @@
                         },
                         "var": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "要赋值的变量名，必须已在 vars 中声明"
                         },
                         "value": {
+                          "description": "新的取值；可以是字面量，也可以是 $var/$mock/$asset/$event 引用",
                           "$ref": "#/$defs/__schema0"
                         }
                       },
@@ -104,7 +118,8 @@
                         "var",
                         "value"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "set：把变量直接赋值为 value"
                     },
                     {
                       "type": "object",
@@ -115,9 +130,11 @@
                         },
                         "var": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "要递增的变量名，必须已在 vars 中声明"
                         },
                         "by": {
+                          "description": "递增步长；不写默认为 1，传负数可以实现递减",
                           "type": "number"
                         }
                       },
@@ -125,7 +142,8 @@
                         "action",
                         "var"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "increment：把变量加上 by（默认 1）"
                     },
                     {
                       "type": "object",
@@ -136,14 +154,16 @@
                         },
                         "var": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "要取反的布尔变量名，必须已在 vars 中声明"
                         }
                       },
                       "required": [
                         "action",
                         "var"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "toggle：把布尔变量取反"
                     },
                     {
                       "type": "object",
@@ -154,14 +174,16 @@
                         },
                         "overlay": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "要打开的浮层名，必须已在 overlays 中声明"
                         }
                       },
                       "required": [
                         "action",
                         "overlay"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "openOverlay：打开一个浮层"
                     },
                     {
                       "type": "object",
@@ -174,7 +196,8 @@
                       "required": [
                         "action"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "closeOverlay：关闭当前打开的浮层"
                     },
                     {
                       "type": "object",
@@ -185,14 +208,16 @@
                         },
                         "text": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "提示文案"
                         }
                       },
                       "required": [
                         "action",
                         "text"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "toast：弹出一条轻提示"
                     },
                     {
                       "type": "object",
@@ -203,14 +228,16 @@
                         },
                         "state": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "要切换到的状态名，必须已在 states 中声明"
                         }
                       },
                       "required": [
                         "action",
                         "state"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "setState：切换到一个命名状态——变量重置为初始值加该状态的 vars、应用 patch、打开该状态声明的浮层"
                     },
                     {
                       "type": "object",
@@ -221,14 +248,16 @@
                         },
                         "to": {
                           "type": "string",
-                          "minLength": 1
+                          "minLength": 1,
+                          "description": "目标页面标识"
                         }
                       },
                       "required": [
                         "action",
                         "to"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "description": "navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示\"将跳转到 <to>\"）"
                     }
                   ]
                 }
@@ -241,9 +270,11 @@
           ],
           "additionalProperties": false
         }
-      }
+      },
+      "description": "骨架各插槽要渲染的楼层列表，键是插槽名（骨架决定有哪些插槽）"
     },
     "overlays": {
+      "description": "页面可以打开的浮层，键是浮层名（openOverlay/setState.overlay 据此引用）",
       "type": "object",
       "propertyNames": {
         "type": "string"
@@ -256,9 +287,11 @@
             "properties": {
               "type": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "description": "骨架注册表键（如 \"secondary\"、\"sheet\"）"
               },
               "props": {
+                "description": "传给骨架的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用",
                 "type": "object",
                 "propertyNames": {
                   "type": "string"
@@ -271,7 +304,8 @@
             "required": [
               "type"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "浮层自己的骨架（通常是 sheet 这类浮层骨架）"
           },
           "slots": {
             "type": "object",
@@ -285,13 +319,16 @@
                 "properties": {
                   "id": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "description": "楼层实例 id，页面内（含所有浮层）必须唯一"
                   },
                   "type": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "description": "楼层注册表键（如 \"ProductGallery\"）"
                   },
                   "props": {
+                    "description": "传给楼层的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用",
                     "type": "object",
                     "propertyNames": {
                       "type": "string"
@@ -301,6 +338,7 @@
                     }
                   },
                   "on": {
+                    "description": "事件名 → 动作列表；楼层 emit 某个事件时按顺序执行对应的动作",
                     "type": "object",
                     "propertyNames": {
                       "type": "string"
@@ -318,9 +356,11 @@
                               },
                               "var": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "要赋值的变量名，必须已在 vars 中声明"
                               },
                               "value": {
+                                "description": "新的取值；可以是字面量，也可以是 $var/$mock/$asset/$event 引用",
                                 "$ref": "#/$defs/__schema0"
                               }
                             },
@@ -329,7 +369,8 @@
                               "var",
                               "value"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "set：把变量直接赋值为 value"
                           },
                           {
                             "type": "object",
@@ -340,9 +381,11 @@
                               },
                               "var": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "要递增的变量名，必须已在 vars 中声明"
                               },
                               "by": {
+                                "description": "递增步长；不写默认为 1，传负数可以实现递减",
                                 "type": "number"
                               }
                             },
@@ -350,7 +393,8 @@
                               "action",
                               "var"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "increment：把变量加上 by（默认 1）"
                           },
                           {
                             "type": "object",
@@ -361,14 +405,16 @@
                               },
                               "var": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "要取反的布尔变量名，必须已在 vars 中声明"
                               }
                             },
                             "required": [
                               "action",
                               "var"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "toggle：把布尔变量取反"
                           },
                           {
                             "type": "object",
@@ -379,14 +425,16 @@
                               },
                               "overlay": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "要打开的浮层名，必须已在 overlays 中声明"
                               }
                             },
                             "required": [
                               "action",
                               "overlay"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "openOverlay：打开一个浮层"
                           },
                           {
                             "type": "object",
@@ -399,7 +447,8 @@
                             "required": [
                               "action"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "closeOverlay：关闭当前打开的浮层"
                           },
                           {
                             "type": "object",
@@ -410,14 +459,16 @@
                               },
                               "text": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "提示文案"
                               }
                             },
                             "required": [
                               "action",
                               "text"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "toast：弹出一条轻提示"
                           },
                           {
                             "type": "object",
@@ -428,14 +479,16 @@
                               },
                               "state": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "要切换到的状态名，必须已在 states 中声明"
                               }
                             },
                             "required": [
                               "action",
                               "state"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "setState：切换到一个命名状态——变量重置为初始值加该状态的 vars、应用 patch、打开该状态声明的浮层"
                           },
                           {
                             "type": "object",
@@ -446,14 +499,16 @@
                               },
                               "to": {
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "description": "目标页面标识"
                               }
                             },
                             "required": [
                               "action",
                               "to"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": false,
+                            "description": "navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示\"将跳转到 <to>\"）"
                           }
                         ]
                       }
@@ -466,7 +521,8 @@
                 ],
                 "additionalProperties": false
               }
-            }
+            },
+            "description": "骨架各插槽要渲染的楼层列表，键是插槽名（骨架决定有哪些插槽）"
           }
         },
         "required": [
@@ -477,6 +533,7 @@
       }
     },
     "states": {
+      "description": "页面可以切换到的命名状态，键是状态名（setState 据此引用）",
       "type": "object",
       "propertyNames": {
         "type": "string"
@@ -486,9 +543,11 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "状态的中文名，供文档站/预览展示"
           },
           "vars": {
+            "description": "切换到这个状态时，在页面初始 vars 基础上覆盖的变量；不是与当前运行时变量合并",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -498,6 +557,7 @@
             }
           },
           "patch": {
+            "description": "按楼层 id 覆盖 props；键是楼层 id，值与该楼层原有的 props 浅合并",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -513,6 +573,7 @@
             }
           },
           "overlay": {
+            "description": "切换到这个状态时自动打开的浮层名；不写则不自动打开任何浮层",
             "type": "string",
             "minLength": 1
           }

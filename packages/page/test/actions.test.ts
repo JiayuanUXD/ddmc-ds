@@ -117,6 +117,63 @@ describe('runActions：setState', () => {
   })
 })
 
+describe('runActions：动作失败不抛异常，用 error 字段上报（fix round 1 #2）', () => {
+  it('set 的 value 引用了不存在的 $mock：不抛异常，error.code 是 E_MOCK_MISSING', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: { $mock: 'missing.a' } }], { config, vars: { count: 0 }, content })
+    expect(result.error).toBeDefined()
+    expect(result.error!.index).toBe(0)
+    expect(result.error!.code).toBe('E_MOCK_MISSING')
+    expect(result.vars.count).toBe(0)
+  })
+
+  it('set 的 value 引用了不存在的 $asset：error.code 是 E_ASSET_MISSING', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: { $asset: 'missing.png' } }], { config, vars: { count: 0 }, content })
+    expect(result.error?.code).toBe('E_ASSET_MISSING')
+  })
+
+  it('set 的 value 引用了未声明的 $var：error.code 是 E_VAR_UNKNOWN', () => {
+    const result = runActions([{ action: 'set', var: 'count', value: { $var: 'undeclared' } }], { config, vars: { count: 0 }, content })
+    expect(result.error?.code).toBe('E_VAR_UNKNOWN')
+  })
+
+  it('setState 指向未声明的状态：不抛异常，error.code 是 E_STATE_UNKNOWN', () => {
+    const result = runActions([{ action: 'setState', state: 'doesNotExist' }], { config, vars: { count: 0 }, content })
+    expect(result.error).toBeDefined()
+    expect(result.error!.index).toBe(0)
+    expect(result.error!.code).toBe('E_STATE_UNKNOWN')
+    // 失败的 setState 不产生任何效果：vars 保持调用前的样子，不是"重置到一半"的中间态
+    expect(result.vars).toEqual({ count: 0 })
+    expect(result.patch).toBeUndefined()
+    expect(result.overlay).toBeUndefined()
+  })
+
+  it('openOverlay 指向未声明的浮层：不抛异常，error.code 是 E_ACTION_TARGET，浮层不会被打开', () => {
+    const result = runActions([{ action: 'openOverlay', overlay: 'doesNotExist' }], { config, vars: {}, content })
+    expect(result.error).toBeDefined()
+    expect(result.error!.index).toBe(0)
+    expect(result.error!.code).toBe('E_ACTION_TARGET')
+    expect(result.overlay).toBeUndefined()
+  })
+
+  it('成功执行时 error 是 undefined', () => {
+    const result = runActions([{ action: 'increment', var: 'count' }], { config, vars: { count: 0 }, content })
+    expect(result.error).toBeUndefined()
+  })
+
+  it('序列中途失败：出错动作之前的效果保留，出错动作及之后的动作都不执行', () => {
+    const result = runActions(
+      [
+        { action: 'increment', var: 'count' }, // 生效：count 0 → 1
+        { action: 'set', var: 'count', value: { $mock: 'missing.a' } }, // 失败，停在这里
+        { action: 'increment', var: 'count' }, // 不应该执行
+      ],
+      { config, vars: { count: 0 }, content },
+    )
+    expect(result.vars.count).toBe(1)
+    expect(result.error?.index).toBe(1)
+  })
+})
+
 describe('runActions：按顺序执行', () => {
   it('setState 之后的动作在新状态基础上继续生效', () => {
     const result = runActions(
