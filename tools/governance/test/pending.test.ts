@@ -148,4 +148,16 @@ describe('读写与检查', () => {
   it('阶段 0 的固定待确认项有取舍规则、豁免清单与命名规范', () => {
     expect(SEEDS[0].map((i) => i.id)).toEqual(['rules.snap', 'rules.lintExemptions', 'conventions.naming'])
   })
+  it('阶段 1 的固定待确认项有 Figma 回写、暂定设计变量与命名规范修订，且都标着 phase 1', () => {
+    expect(SEEDS[1].map((i) => i.id)).toEqual(['rules.figmaWriteback', 'tokens.provisional', 'conventions.namingRevision'])
+    expect(SEEDS[1].every((i) => i.phase === 1)).toBe(true)
+  })
+  it('tokens.provisional 的 summary 写明数量、detail 列出真实的暂定变量路径', () => {
+    const item = SEEDS[1].find((i) => i.id === 'tokens.provisional')
+    expect(item?.kind).toBe('scale')
+    expect(item?.detail?.length).toBeGreaterThan(0)
+    const paths = item?.detail?.split('\n') ?? []
+    expect(paths.length).toBeGreaterThan(0)
+    expect(item?.summary).toContain(String(paths.length))
+  })
 })

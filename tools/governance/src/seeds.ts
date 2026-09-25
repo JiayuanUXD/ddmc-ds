@@ -1,4 +1,5 @@
 import type { PendingItem } from './pending.js'
+import { buildTokensProvisionalItem } from './seeds-phase1.js'
 
 /** 各阶段固定要确认的项（与普查结果无关） */
 export const SEEDS: Record<number, PendingItem[]> = {
@@ -28,6 +29,33 @@ export const SEEDS: Record<number, PendingItem[]> = {
       kind: 'convention',
       title: '命名规范 v1',
       summary: '代码标识用英文、中文作显示名；设计变量路径「类别.用途.变体.状态」；各平台名字转换；色阶、语义用途词与字重名称表。',
+      ref: 'docs/conventions/naming.md',
+    },
+  ],
+  1: [
+    {
+      id: 'rules.figmaWriteback',
+      phase: 1,
+      kind: 'rule',
+      title: 'Figma 回写插件验证',
+      summary:
+        '回写文件 packages/tokens/dist/figma/variables.json 与操作说明 docs/guides/figma-writeback.md 已就绪；' +
+        '候选插件（Tokens Studio 免费版的 DTCG 导入、社区维护的变量导入插件）的实际安装导入，以及总体方案 §4.6 四项条件' +
+        '（免费、按路径创建更新、更新时保留已有变量、支持别名）的验证，只能由设计负责人在 Figma 桌面端操作；' +
+        '如果没有插件同时满足四项条件，退回兜底方案：自写最小 Figma 插件（不需要企业版）。设计负责人验证通过后关闭本项。',
+      ref: 'docs/guides/figma-writeback.md',
+    },
+    buildTokensProvisionalItem(),
+    {
+      id: 'conventions.namingRevision',
+      phase: 1,
+      kind: 'convention',
+      title: '命名规范 dimension 修订',
+      summary:
+        '阶段 1 对命名规范 v1（阶段 0 待确认项 conventions.naming）做了一处修订（阶段方案 §3.2、docs/conventions/naming.md §2.2.1）：' +
+        '原始值层新增 dimension.<n> 像素阶梯，作为间距/尺寸/圆角的共同来源；space.<n>/size.<n>/radius.<n> 改为语义层的阶梯，' +
+        '别名引用 dimension.<n>，组件可以直接使用；颜色、字号、行高、字重、字族的原始值仍然不可直接使用，不受影响。' +
+        '与总体方案 §4.1 的示例不一致，需要设计负责人与 conventions.naming 一并确认。',
       ref: 'docs/conventions/naming.md',
     },
   ],
