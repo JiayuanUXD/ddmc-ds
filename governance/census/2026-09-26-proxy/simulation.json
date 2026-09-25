@@ -394,14 +394,6 @@
     },
     {
       "group": "spacing",
-      "key": "-1",
-      "count": 5,
-      "outcome": "pending",
-      "target": "1",
-      "distance": 2
-    },
-    {
-      "group": "spacing",
       "key": "15",
       "count": 5,
       "outcome": "exact",
@@ -577,14 +569,6 @@
       "distance": 0
     },
     {
-      "group": "spacing",
-      "key": "-9",
-      "count": 2,
-      "outcome": "pending",
-      "target": "1",
-      "distance": 10
-    },
-    {
       "group": "color",
       "key": "#353535",
       "count": 2,
@@ -681,6 +665,54 @@
       "distance": null
     },
     {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF0D01:0,#FFA439:1.11@290",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
       "group": "typography",
       "key": "PingFang SC|400|10|10|0",
       "count": 2,
@@ -714,6 +746,14 @@
     },
     {
       "group": "typography",
+      "key": "unknown|400|12|12|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": "unknown|400|12|14|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
       "key": "unknown|400|20|20|0",
       "count": 2,
       "outcome": "pending",
@@ -738,7 +778,7 @@
     },
     {
       "group": "typography",
-      "key": "unknown|700|11|1|0",
+      "key": "unknown|700|11|11|0",
       "count": 2,
       "outcome": "pending",
       "target": null,
@@ -748,38 +788,6 @@
       "group": "typography",
       "key": "zihunbudingti|400|24|auto|0",
       "count": 2,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "spacing",
-      "key": "-0.5",
-      "count": 1,
-      "outcome": "pending",
-      "target": "1",
-      "distance": 1.5
-    },
-    {
-      "group": "spacing",
-      "key": "-12",
-      "count": 1,
-      "outcome": "pending",
-      "target": "1",
-      "distance": 13
-    },
-    {
-      "group": "typography",
-      "key": "\"Source Han Serif CN\"|700|12|14|0",
-      "count": 1,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "typography",
-      "key": "\"Source Han Serif CN\"|700|6.5|auto|-0.5",
-      "count": 1,
       "outcome": "pending",
       "target": null,
       "distance": null
@@ -1322,7 +1330,7 @@
     },
     {
       "group": "gradient",
-      "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+      "key": "GRADIENT_LINEAR|#000000@0:0.5,#000000@0.3:1@180",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1330,7 +1338,7 @@
     },
     {
       "group": "gradient",
-      "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+      "key": "GRADIENT_LINEAR|#00291B@0:0.69,#00291B@0.4:0.84@178",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1338,7 +1346,7 @@
     },
     {
       "group": "gradient",
-      "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+      "key": "GRADIENT_LINEAR|#00291B@0.6:0.13,#00291B@0:0.34@176",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1347,6 +1355,14 @@
     {
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#01784C:0.02,#015F42:0.86@105",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#0C6C4E:0,#179849:0.55@317",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1370,7 +1386,15 @@
     },
     {
       "group": "gradient",
-      "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+      "key": "GRADIENT_LINEAR|#ECDEC8:0,#BD9C72:0.55,#BD9C72:1@180",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#F5F5F5:0,#FDFDFD:1@180",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1386,6 +1410,14 @@
     },
     {
       "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FAFAFC:0.2,#FAFAFC@0:1@180",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
       "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
       "count": 1,
       "outcome": "pending",
@@ -1394,7 +1426,87 @@
     },
     {
       "group": "gradient",
-      "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+      "key": "GRADIENT_LINEAR|#FF3133:0,#FFA439:1@289",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF3133@0.9:0,#EC1212@0.9:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF6031:0.16,#FF2E2E:0.93@222",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF7A7A:0.06,#FF3133:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FF8080:0,#FF3133:1@90",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFD8D8:0.06,#FFFFFF@0:0.27@180",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFECBE:0.01,#F1CE7C:0.99@93",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFEDED:0.1,#FFF0F0:0.64@359",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFEFC8:0,#FFE19E:1@180",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFF4D9:0.1,#FFFAED:0.64@359",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "gradient",
+      "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1418,11 +1530,11 @@
     },
     {
       "group": "typography",
-      "key": "PingFang SC|400|11|1|0",
+      "key": "PingFang SC|400|11|11|0",
       "count": 1,
       "outcome": "pending",
       "target": "PingFang SC|400|11|14|0",
-      "distance": 13
+      "distance": 3
     },
     {
       "group": "typography",
@@ -1514,11 +1626,27 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|10|1|0",
+      "key": "Source Han Serif CN|700|12|14|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "Source Han Serif CN|700|6.5|auto|-0.5",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|10|10|0",
       "count": 1,
       "outcome": "pending",
       "target": "unknown|400|10|12|0",
-      "distance": 11
+      "distance": 2
     },
     {
       "group": "typography",
@@ -1551,22 +1679,6 @@
       "outcome": "pending",
       "target": null,
       "distance": null
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|12|1|0",
-      "count": 1,
-      "outcome": "pending",
-      "target": "unknown|400|12|14|0",
-      "distance": 13
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|12|12|0",
-      "count": 1,
-      "outcome": "pending",
-      "target": "unknown|400|12|14|0",
-      "distance": 2
     },
     {
       "group": "typography",
@@ -1666,7 +1778,7 @@
     },
     {
       "group": "typography",
-      "key": "unknown|500|12|1|0",
+      "key": "unknown|500|12|12|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1788,10 +1900,10 @@
     },
     {
       "group": "gradient",
-      "total": 10,
+      "total": 35,
       "exact": 0,
       "auto": 0,
-      "pending": 10,
+      "pending": 35,
       "coverage": 0
     },
     {
@@ -1804,11 +1916,11 @@
     },
     {
       "group": "spacing",
-      "total": 982,
+      "total": 973,
       "exact": 957,
       "auto": 7,
-      "pending": 18,
-      "coverage": 0.9817
+      "pending": 9,
+      "coverage": 0.9908
     },
     {
       "group": "radius",
@@ -1843,5 +1955,5 @@
       "coverage": 0
     }
   ],
-  "overall": 0.9112
+  "overall": 0.9029
 }

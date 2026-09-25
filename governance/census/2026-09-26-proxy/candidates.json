@@ -1035,6 +1035,16 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
           "fontSize": 20,
           "lineHeight": 20,
           "letterSpacing": 0
@@ -1066,7 +1076,7 @@
           "fontFamily": "unknown",
           "fontWeight": 700,
           "fontSize": 11,
-          "lineHeight": 1,
+          "lineHeight": 11,
           "letterSpacing": 0
         },
         "count": 2
@@ -1080,26 +1090,6 @@
           "letterSpacing": 0
         },
         "count": 2
-      },
-      {
-        "value": {
-          "fontFamily": "\"Source Han Serif CN\"",
-          "fontWeight": 700,
-          "fontSize": 12,
-          "lineHeight": 14,
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "\"Source Han Serif CN\"",
-          "fontWeight": 700,
-          "fontSize": 6.5,
-          "lineHeight": "auto",
-          "letterSpacing": -0.5
-        },
-        "count": 1
       },
       {
         "value": {
@@ -1196,7 +1186,7 @@
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
           "fontSize": 11,
-          "lineHeight": 1,
+          "lineHeight": 11,
           "letterSpacing": 0
         },
         "count": 1
@@ -1313,10 +1303,30 @@
       },
       {
         "value": {
+          "fontFamily": "Source Han Serif CN",
+          "fontWeight": 700,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "Source Han Serif CN",
+          "fontWeight": 700,
+          "fontSize": 6.5,
+          "lineHeight": "auto",
+          "letterSpacing": -0.5
+        },
+        "count": 1
+      },
+      {
+        "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
           "fontSize": 10,
-          "lineHeight": 1,
+          "lineHeight": 10,
           "letterSpacing": 0
         },
         "count": 1
@@ -1357,26 +1367,6 @@
           "fontWeight": 400,
           "fontSize": 11,
           "lineHeight": "auto",
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 12,
-          "lineHeight": 1,
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 12,
-          "lineHeight": 12,
           "letterSpacing": 0
         },
         "count": 1
@@ -1506,7 +1496,7 @@
           "fontFamily": "unknown",
           "fontWeight": 500,
           "fontSize": 12,
-          "lineHeight": 1,
+          "lineHeight": 12,
           "letterSpacing": 0
         },
         "count": 1
@@ -1749,24 +1739,20 @@
           "count": 20
         },
         {
-          "value": 1,
-          "count": 6
-        },
-        {
           "value": 8,
           "count": 3
         },
         {
           "value": 10,
-          "count": 5
-        },
-        {
-          "value": 11,
           "count": 6
         },
         {
+          "value": 11,
+          "count": 9
+        },
+        {
           "value": 12,
-          "count": 22
+          "count": 24
         },
         {
           "value": 13,
@@ -1845,7 +1831,7 @@
       ],
       "lowFrequency": [
         {
-          "value": "\"Source Han Serif CN\"",
+          "value": "Source Han Serif CN",
           "count": 2
         },
         {
@@ -2000,22 +1986,6 @@
         {
           "value": 227,
           "count": 1
-        },
-        {
-          "value": -1,
-          "count": 5
-        },
-        {
-          "value": -9,
-          "count": 2
-        },
-        {
-          "value": -0.5,
-          "count": 1
-        },
-        {
-          "value": -12,
-          "count": 1
         }
       ],
       "baseUnits": [
@@ -2032,7 +2002,7 @@
           "share": 0.16
         }
       ],
-      "total": 982
+      "total": 973
     },
     {
       "group": "radius",
@@ -2255,7 +2225,7 @@
           ],
           "angle": 81
         },
-        "count": 1
+        "count": 2
       },
       {
         "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
@@ -2279,7 +2249,7 @@
           ],
           "angle": 90
         },
-        "count": 1
+        "count": 2
       },
       {
         "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
@@ -2302,6 +2272,150 @@
             }
           ],
           "angle": 90
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.32,
+              "color": {
+                "hex": "#ECFEF3",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1.02,
+              "color": {
+                "hex": "#D9F9E5",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 271
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF0D01:0,#FFA439:1.11@290",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF0D01",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1.11,
+              "color": {
+                "hex": "#FFA439",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 290
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0.4
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0.4
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#000000@0:0.5,#000000@0.3:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.5,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.3
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#00291B@0:0.69,#00291B@0.4:0.84@178",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.69,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0
+              }
+            },
+            {
+              "position": 0.84,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0.4
+              }
+            }
+          ],
+          "angle": 178
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#00291B@0.6:0.13,#00291B@0:0.34@176",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.13,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0.6
+              }
+            },
+            {
+              "position": 0.34,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 176
         },
         "count": 1
       },
@@ -2326,6 +2440,30 @@
             }
           ],
           "angle": 105
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#0C6C4E:0,#179849:0.55@317",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#0C6C4E",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.55,
+              "color": {
+                "hex": "#179849",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 317
         },
         "count": 1
       },
@@ -2378,26 +2516,57 @@
         "count": 1
       },
       {
-        "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+        "key": "GRADIENT_LINEAR|#ECDEC8:0,#BD9C72:0.55,#BD9C72:1@180",
         "value": {
           "type": "GRADIENT_LINEAR",
           "stops": [
             {
-              "position": 0.32,
+              "position": 0,
               "color": {
-                "hex": "#ECFEF3",
+                "hex": "#ECDEC8",
                 "alpha": 1
               }
             },
             {
-              "position": 1.02,
+              "position": 0.55,
               "color": {
-                "hex": "#D9F9E5",
+                "hex": "#BD9C72",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#BD9C72",
                 "alpha": 1
               }
             }
           ],
-          "angle": 271
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#F5F5F5:0,#FDFDFD:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#F5F5F5",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FDFDFD",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 180
         },
         "count": 1
       },
@@ -2426,6 +2595,30 @@
         "count": 1
       },
       {
+        "key": "GRADIENT_LINEAR|#FAFAFC:0.2,#FAFAFC@0:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.2,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
         "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
         "value": {
           "type": "GRADIENT_LINEAR",
@@ -2450,7 +2643,247 @@
         "count": 1
       },
       {
-        "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+        "key": "GRADIENT_LINEAR|#FF3133:0,#FFA439:1@289",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFA439",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 289
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF3133@0.9:0,#EC1212@0.9:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 0.9
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#EC1212",
+                "alpha": 0.9
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF6031:0.16,#FF2E2E:0.93@222",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.16,
+              "color": {
+                "hex": "#FF6031",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.93,
+              "color": {
+                "hex": "#FF2E2E",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 222
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF7A7A:0.06,#FF3133:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.06,
+              "color": {
+                "hex": "#FF7A7A",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF8080:0,#FF3133:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF8080",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFD8D8:0.06,#FFFFFF@0:0.27@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.06,
+              "color": {
+                "hex": "#FFD8D8",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.27,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFECBE:0.01,#F1CE7C:0.99@93",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.01,
+              "color": {
+                "hex": "#FFECBE",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.99,
+              "color": {
+                "hex": "#F1CE7C",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 93
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFEDED:0.1,#FFF0F0:0.64@359",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.1,
+              "color": {
+                "hex": "#FFEDED",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.64,
+              "color": {
+                "hex": "#FFF0F0",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 359
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFEFC8:0,#FFE19E:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FFEFC8",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFE19E",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFF4D9:0.1,#FFFAED:0.64@359",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.1,
+              "color": {
+                "hex": "#FFF4D9",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.64,
+              "color": {
+                "hex": "#FFFAED",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 359
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90",
         "value": {
           "type": "GRADIENT_LINEAR",
           "stops": [
@@ -2458,14 +2891,14 @@
               "position": 0,
               "color": {
                 "hex": "#FFFFFF",
-                "alpha": 0.4
+                "alpha": 1
               }
             },
             {
               "position": 1,
               "color": {
                 "hex": "#FFFFFF",
-                "alpha": 0.4
+                "alpha": 1
               }
             }
           ],

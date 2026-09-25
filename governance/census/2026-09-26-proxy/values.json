@@ -2846,63 +2846,6 @@
   },
   {
     "group": "spacing",
-    "key": "-1",
-    "value": -1,
-    "count": 5,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "marginBottom": 2,
-      "marginTop": 1,
-      "marginRight": 1,
-      "marginLeft": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/选项卡/选项卡.tsx",
-        "nodeId": "src/components/选项卡/选项卡.tsx:43",
-        "nodeName": "第43行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/配料标识/配料标识.tsx",
-        "nodeId": "src/components/配料标识/配料标识.tsx:24",
-        "nodeName": "第24行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/配料标识/配料标识.tsx",
-        "nodeId": "src/components/配料标识/配料标识.tsx:24",
-        "nodeName": "第24行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/配料标识/配料标识.tsx",
-        "nodeId": "src/components/配料标识/配料标识.tsx:24",
-        "nodeName": "第24行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/配料标识/配料标识.tsx",
-        "nodeId": "src/components/配料标识/配料标识.tsx:24",
-        "nodeName": "第24行"
-      }
-    ]
-  },
-  {
-    "group": "spacing",
     "key": "15",
     "value": 15,
     "count": 5,
@@ -3922,37 +3865,6 @@
     ]
   },
   {
-    "group": "spacing",
-    "key": "-9",
-    "value": -9,
-    "count": 2,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "marginRight": 1,
-      "marginLeft": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/灵魂菜谱/index.tsx",
-        "nodeId": "src/blocks/灵魂菜谱/index.tsx:42",
-        "nodeName": "第42行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/灵魂菜谱/index.tsx",
-        "nodeId": "src/blocks/灵魂菜谱/index.tsx:42",
-        "nodeName": "第42行"
-      }
-    ]
-  },
-  {
     "group": "color",
     "key": "#353535",
     "value": {
@@ -4339,6 +4251,302 @@
     ]
   },
   {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.58
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.05
+          }
+        }
+      ],
+      "angle": 81
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143149",
+        "frameName": "推荐做法/灵魂菜谱",
+        "nodeId": "25708:143160",
+        "nodeName": "灵魂食材"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/灵魂菜谱/index.tsx",
+        "nodeId": "src/blocks/灵魂菜谱/index.tsx:12",
+        "nodeName": "第12行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.6
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.6
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1,
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:142952",
+        "frameName": "Vega",
+        "nodeId": "25708:142955",
+        "nodeName": "25708:142955"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/品控溯源/index.tsx",
+        "nodeId": "src/blocks/品控溯源/index.tsx:19",
+        "nodeName": "第19行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#007B40",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#00924C",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1,
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:142952",
+        "frameName": "Vega",
+        "nodeId": "25708:142955",
+        "nodeName": "25708:142955"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/品控溯源/index.tsx",
+        "nodeId": "src/blocks/品控溯源/index.tsx:19",
+        "nodeName": "第19行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.32,
+          "color": {
+            "hex": "#ECFEF3",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1.02,
+          "color": {
+            "hex": "#D9F9E5",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 271
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:142952",
+        "frameName": "Vega",
+        "nodeId": "25708:142952",
+        "nodeName": "Vega"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/品控溯源/index.tsx",
+        "nodeId": "src/blocks/品控溯源/index.tsx:16",
+        "nodeName": "第16行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FF0D01:0,#FFA439:1.11@290",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FF0D01",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1.11,
+          "color": {
+            "hex": "#FFA439",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 290
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:29",
+        "nodeName": "第29行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:33",
+        "nodeName": "第33行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FFFFFF",
+            "alpha": 0.4
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FFFFFF",
+            "alpha": 0.4
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:142952",
+        "frameName": "Vega",
+        "nodeId": "25708:142952",
+        "nodeName": "Vega"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/品控溯源/index.tsx",
+        "nodeId": "src/blocks/品控溯源/index.tsx:16",
+        "nodeName": "第16行"
+      }
+    ]
+  },
+  {
     "group": "typography",
     "key": "PingFang SC|400|10|10|0",
     "value": {
@@ -4484,6 +4692,42 @@
   },
   {
     "group": "typography",
+    "key": "unknown|400|12|12|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "lineHeight": 12,
+      "letterSpacing": 0
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/今日疯抢/今日疯抢.tsx",
+        "nodeId": "src/components/今日疯抢/今日疯抢.tsx:234",
+        "nodeName": "第234行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品信息列表/商品信息列表.tsx",
+        "nodeId": "src/components/商品信息列表/商品信息列表.tsx:26",
+        "nodeName": "第26行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
     "key": "unknown|400|20|20|0",
     "value": {
       "fontFamily": "unknown",
@@ -4592,12 +4836,12 @@
   },
   {
     "group": "typography",
-    "key": "unknown|700|11|1|0",
+    "key": "unknown|700|11|11|0",
     "value": {
       "fontFamily": "unknown",
       "fontWeight": 700,
       "fontSize": 11,
-      "lineHeight": 1,
+      "lineHeight": 11,
       "letterSpacing": 0
     },
     "count": 2,
@@ -4659,106 +4903,6 @@
         "frameName": "推荐做法/灵魂菜谱",
         "nodeId": "25708:143213",
         "nodeName": "25708:143213"
-      }
-    ]
-  },
-  {
-    "group": "spacing",
-    "key": "-0.5",
-    "value": -0.5,
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "marginRight": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/步进器/步进器.tsx",
-        "nodeId": "src/components/步进器/步进器.tsx:133",
-        "nodeName": "第133行"
-      }
-    ]
-  },
-  {
-    "group": "spacing",
-    "key": "-12",
-    "value": -12,
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "marginTop": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/首屏信息区/index.tsx",
-        "nodeId": "src/blocks/首屏信息区/index.tsx:52",
-        "nodeName": "第52行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "\"Source Han Serif CN\"|700|12|14|0",
-    "value": {
-      "fontFamily": "\"Source Han Serif CN\"",
-      "fontWeight": 700,
-      "fontSize": 12,
-      "lineHeight": 14,
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/叮咚特色/叮咚特色.tsx",
-        "nodeId": "src/components/叮咚特色/叮咚特色.tsx:67",
-        "nodeName": "第67行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "\"Source Han Serif CN\"|700|6.5|auto|-0.5",
-    "value": {
-      "fontFamily": "\"Source Han Serif CN\"",
-      "fontWeight": 700,
-      "fontSize": 6.5,
-      "lineHeight": "auto",
-      "letterSpacing": -0.5
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/定位/定位.tsx",
-        "nodeId": "src/components/定位/定位.tsx:88",
-        "nodeName": "第88行"
       }
     ]
   },
@@ -6403,26 +6547,26 @@
   },
   {
     "group": "gradient",
-    "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+    "key": "GRADIENT_LINEAR|#000000@0:0.5,#000000@0.3:1@180",
     "value": {
       "type": "GRADIENT_LINEAR",
       "stops": [
         {
-          "position": 0,
+          "position": 0.5,
           "color": {
             "hex": "#000000",
-            "alpha": 0.58
+            "alpha": 0
           }
         },
         {
           "position": 1,
           "color": {
             "hex": "#000000",
-            "alpha": 0.05
+            "alpha": 0.3
           }
         }
       ],
-      "angle": 81
+      "angle": 180
     },
     "count": 1,
     "inInstance": 0,
@@ -6433,94 +6577,94 @@
     },
     "samples": [
       {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:143149",
-        "frameName": "推荐做法/灵魂菜谱",
-        "nodeId": "25708:143160",
-        "nodeName": "灵魂食材"
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/灵魂菜谱/index.tsx",
+        "nodeId": "src/blocks/灵魂菜谱/index.tsx:11",
+        "nodeName": "第11行"
       }
     ]
   },
   {
     "group": "gradient",
-    "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+    "key": "GRADIENT_LINEAR|#00291B@0:0.69,#00291B@0.4:0.84@178",
     "value": {
       "type": "GRADIENT_LINEAR",
       "stops": [
         {
-          "position": 0,
+          "position": 0.69,
           "color": {
-            "hex": "#000000",
-            "alpha": 0.6
+            "hex": "#00291B",
+            "alpha": 0
           }
         },
         {
-          "position": 1,
+          "position": 0.84,
           "color": {
-            "hex": "#000000",
-            "alpha": 0.6
+            "hex": "#00291B",
+            "alpha": 0.4
           }
         }
       ],
-      "angle": 90
+      "angle": 178
     },
     "count": 1,
     "inInstance": 0,
     "boundVariable": 0,
     "boundStyle": 0,
     "props": {
-      "text": 1
+      "fill": 1
     },
     "samples": [
       {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:142952",
-        "frameName": "Vega",
-        "nodeId": "25708:142955",
-        "nodeName": "25708:142955"
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/商品主图区/index.tsx",
+        "nodeId": "src/blocks/商品主图区/index.tsx:10",
+        "nodeName": "第10行"
       }
     ]
   },
   {
     "group": "gradient",
-    "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+    "key": "GRADIENT_LINEAR|#00291B@0.6:0.13,#00291B@0:0.34@176",
     "value": {
       "type": "GRADIENT_LINEAR",
       "stops": [
         {
-          "position": 0,
+          "position": 0.13,
           "color": {
-            "hex": "#007B40",
-            "alpha": 1
+            "hex": "#00291B",
+            "alpha": 0.6
           }
         },
         {
-          "position": 1,
+          "position": 0.34,
           "color": {
-            "hex": "#00924C",
-            "alpha": 1
+            "hex": "#00291B",
+            "alpha": 0
           }
         }
       ],
-      "angle": 90
+      "angle": 176
     },
     "count": 1,
     "inInstance": 0,
     "boundVariable": 0,
     "boundStyle": 0,
     "props": {
-      "text": 1
+      "fill": 1
     },
     "samples": [
       {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:142952",
-        "frameName": "Vega",
-        "nodeId": "25708:142955",
-        "nodeName": "25708:142955"
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/商品主图区/index.tsx",
+        "nodeId": "src/blocks/商品主图区/index.tsx:11",
+        "nodeName": "第11行"
       }
     ]
   },
@@ -6562,6 +6706,47 @@
         "frameName": "商品图-三",
         "nodeId": "I23635:8969;2260:3653",
         "nodeName": "I23635:8969;2260:3653"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#0C6C4E:0,#179849:0.55@317",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#0C6C4E",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.55,
+          "color": {
+            "hex": "#179849",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 317
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品卡片/商品卡片.tsx",
+        "nodeId": "src/components/商品卡片/商品卡片.tsx:15",
+        "nodeName": "第15行"
       }
     ]
   },
@@ -6649,26 +6834,33 @@
   },
   {
     "group": "gradient",
-    "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+    "key": "GRADIENT_LINEAR|#ECDEC8:0,#BD9C72:0.55,#BD9C72:1@180",
     "value": {
       "type": "GRADIENT_LINEAR",
       "stops": [
         {
-          "position": 0.32,
+          "position": 0,
           "color": {
-            "hex": "#ECFEF3",
+            "hex": "#ECDEC8",
             "alpha": 1
           }
         },
         {
-          "position": 1.02,
+          "position": 0.55,
           "color": {
-            "hex": "#D9F9E5",
+            "hex": "#BD9C72",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#BD9C72",
             "alpha": 1
           }
         }
       ],
-      "angle": 271
+      "angle": 180
     },
     "count": 1,
     "inInstance": 0,
@@ -6679,12 +6871,53 @@
     },
     "samples": [
       {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:142952",
-        "frameName": "Vega",
-        "nodeId": "25708:142952",
-        "nodeName": "Vega"
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/促销栏/index.tsx",
+        "nodeId": "src/blocks/促销栏/index.tsx:14",
+        "nodeName": "第14行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#F5F5F5:0,#FDFDFD:1@180",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#F5F5F5",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FDFDFD",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 180
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/叮咚特色/叮咚特色.tsx",
+        "nodeId": "src/components/叮咚特色/叮咚特色.tsx:59",
+        "nodeName": "第59行"
       }
     ]
   },
@@ -6731,6 +6964,47 @@
   },
   {
     "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FAFAFC:0.2,#FAFAFC@0:1@180",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.2,
+          "color": {
+            "hex": "#FAFAFC",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FAFAFC",
+            "alpha": 0
+          }
+        }
+      ],
+      "angle": 180
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/评价区/index.tsx",
+        "nodeId": "src/blocks/评价区/index.tsx:14",
+        "nodeName": "第14行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
     "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
     "value": {
       "type": "GRADIENT_LINEAR",
@@ -6772,22 +7046,63 @@
   },
   {
     "group": "gradient",
-    "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+    "key": "GRADIENT_LINEAR|#FF3133:0,#FFA439:1@289",
     "value": {
       "type": "GRADIENT_LINEAR",
       "stops": [
         {
           "position": 0,
           "color": {
-            "hex": "#FFFFFF",
-            "alpha": 0.4
+            "hex": "#FF3133",
+            "alpha": 1
           }
         },
         {
           "position": 1,
           "color": {
-            "hex": "#FFFFFF",
-            "alpha": 0.4
+            "hex": "#FFA439",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 289
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:34",
+        "nodeName": "第34行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FF3133@0.9:0,#EC1212@0.9:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FF3133",
+            "alpha": 0.9
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#EC1212",
+            "alpha": 0.9
           }
         }
       ],
@@ -6802,12 +7117,381 @@
     },
     "samples": [
       {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:142952",
-        "frameName": "Vega",
-        "nodeId": "25708:142952",
-        "nodeName": "Vega"
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/叮咚特色/叮咚特色.tsx",
+        "nodeId": "src/components/叮咚特色/叮咚特色.tsx:31",
+        "nodeName": "第31行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FF6031:0.16,#FF2E2E:0.93@222",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.16,
+          "color": {
+            "hex": "#FF6031",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.93,
+          "color": {
+            "hex": "#FF2E2E",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 222
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品卡片/商品卡片.tsx",
+        "nodeId": "src/components/商品卡片/商品卡片.tsx:16",
+        "nodeName": "第16行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FF7A7A:0.06,#FF3133:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.06,
+          "color": {
+            "hex": "#FF7A7A",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FF3133",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/今日疯抢/今日疯抢.tsx",
+        "nodeId": "src/components/今日疯抢/今日疯抢.tsx:19",
+        "nodeName": "第19行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FF8080:0,#FF3133:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FF8080",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FF3133",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/疯抢价标签/疯抢价标签.tsx",
+        "nodeId": "src/components/疯抢价标签/疯抢价标签.tsx:11",
+        "nodeName": "第11行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFD8D8:0.06,#FFFFFF@0:0.27@180",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.06,
+          "color": {
+            "hex": "#FFD8D8",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.27,
+          "color": {
+            "hex": "#FFFFFF",
+            "alpha": 0
+          }
+        }
+      ],
+      "angle": 180
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/今日疯抢/今日疯抢.tsx",
+        "nodeId": "src/components/今日疯抢/今日疯抢.tsx:193",
+        "nodeName": "第193行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFECBE:0.01,#F1CE7C:0.99@93",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.01,
+          "color": {
+            "hex": "#FFECBE",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.99,
+          "color": {
+            "hex": "#F1CE7C",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 93
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:21",
+        "nodeName": "第21行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFEDED:0.1,#FFF0F0:0.64@359",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.1,
+          "color": {
+            "hex": "#FFEDED",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.64,
+          "color": {
+            "hex": "#FFF0F0",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 359
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:28",
+        "nodeName": "第28行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFEFC8:0,#FFE19E:1@180",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FFEFC8",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FFE19E",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 180
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/促销栏/index.tsx",
+        "nodeId": "src/blocks/促销栏/index.tsx:10",
+        "nodeName": "第10行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFF4D9:0.1,#FFFAED:0.64@359",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0.1,
+          "color": {
+            "hex": "#FFF4D9",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 0.64,
+          "color": {
+            "hex": "#FFFAED",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 359
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:20",
+        "nodeName": "第20行"
+      }
+    ]
+  },
+  {
+    "group": "gradient",
+    "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90",
+    "value": {
+      "type": "GRADIENT_LINEAR",
+      "stops": [
+        {
+          "position": 0,
+          "color": {
+            "hex": "#FFFFFF",
+            "alpha": 1
+          }
+        },
+        {
+          "position": 1,
+          "color": {
+            "hex": "#FFFFFF",
+            "alpha": 1
+          }
+        }
+      ],
+      "angle": 90
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "fill": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/今日疯抢/今日疯抢.tsx",
+        "nodeId": "src/components/今日疯抢/今日疯抢.tsx:193",
+        "nodeName": "第193行"
       }
     ]
   },
@@ -6869,12 +7553,12 @@
   },
   {
     "group": "typography",
-    "key": "PingFang SC|400|11|1|0",
+    "key": "PingFang SC|400|11|11|0",
     "value": {
       "fontFamily": "PingFang SC",
       "fontWeight": 400,
       "fontSize": 11,
-      "lineHeight": 1,
+      "lineHeight": 11,
       "letterSpacing": 0
     },
     "count": 1,
@@ -7205,12 +7889,68 @@
   },
   {
     "group": "typography",
-    "key": "unknown|400|10|1|0",
+    "key": "Source Han Serif CN|700|12|14|0",
+    "value": {
+      "fontFamily": "Source Han Serif CN",
+      "fontWeight": 700,
+      "fontSize": 12,
+      "lineHeight": 14,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/叮咚特色/叮咚特色.tsx",
+        "nodeId": "src/components/叮咚特色/叮咚特色.tsx:67",
+        "nodeName": "第67行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "Source Han Serif CN|700|6.5|auto|-0.5",
+    "value": {
+      "fontFamily": "Source Han Serif CN",
+      "fontWeight": 700,
+      "fontSize": 6.5,
+      "lineHeight": "auto",
+      "letterSpacing": -0.5
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/定位/定位.tsx",
+        "nodeId": "src/components/定位/定位.tsx:88",
+        "nodeName": "第88行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|400|10|10|0",
     "value": {
       "fontFamily": "unknown",
       "fontWeight": 400,
       "fontSize": 10,
-      "lineHeight": 1,
+      "lineHeight": 10,
       "letterSpacing": 0
     },
     "count": 1,
@@ -7340,62 +8080,6 @@
         "frameName": "src/blocks/预估价明细/index.tsx",
         "nodeId": "src/blocks/预估价明细/index.tsx:34",
         "nodeName": "第34行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|12|1|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 12,
-      "lineHeight": 1,
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/今日疯抢/今日疯抢.tsx",
-        "nodeId": "src/components/今日疯抢/今日疯抢.tsx:234",
-        "nodeName": "第234行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|12|12|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 12,
-      "lineHeight": 12,
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/商品信息列表/商品信息列表.tsx",
-        "nodeId": "src/components/商品信息列表/商品信息列表.tsx:26",
-        "nodeName": "第26行"
       }
     ]
   },
@@ -7737,12 +8421,12 @@
   },
   {
     "group": "typography",
-    "key": "unknown|500|12|1|0",
+    "key": "unknown|500|12|12|0",
     "value": {
       "fontFamily": "unknown",
       "fontWeight": 500,
       "fontSize": 12,
-      "lineHeight": 1,
+      "lineHeight": 12,
       "letterSpacing": 0
     },
     "count": 1,
