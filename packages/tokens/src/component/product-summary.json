@@ -1,0 +1,75 @@
+{
+  "product-summary": {
+    "attribute-value-text": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·属性值文字（非首项）",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区基础信息泳道里非首项的属性值文字色，是纯黑 dark.black（#000000），精确对应 color.neutral.1000；与 color.text.primary（neutral.900 #1A1A1A）不是同一个值，ddds 源码特意用纯黑与首项的强调色区分，因此单独登记而不是复用 text-primary"
+    },
+    "lane-fade-width": {
+      "$type": "dimension",
+      "$value": "43px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·属性泳道右侧渐隐宽度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区基础信息泳道右侧渐隐层叠放箭头的宽度 43px，不在通用 dimension 阶梯里"
+    },
+    "spec-pill-height": {
+      "$type": "dimension",
+      "$value": "33px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·关联规格胶囊高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区关联规格横向滚动胶囊的固定高度 33px，不在通用 dimension 阶梯里"
+    },
+    "spec-avatar-size": {
+      "$type": "dimension",
+      "$value": "29px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·规格默认头像直径",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区关联规格默认头像（无图时的圆形占位图标）直径 29px，不在通用 dimension 阶梯里。新实现用 bg-card + rounded-full 画白色圆形底，不再单独还原 ddds 的「规格图-底」描边圆 SVG（视觉等价，减少一个资源文件）"
+    },
+    "attribute-lane-height": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·基础信息泳道高度",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区基础信息泳道固定高度 66px，不在通用 dimension 阶梯里"
+    },
+    "sincerity-card-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·真诚卡文案",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 首屏信息区真诚卡文案：14px/22px、字重 regular；语义层 text.paragraph.14 是同字号的 14/18，行高不同，登记为组件值"
+    }
+  }
+}

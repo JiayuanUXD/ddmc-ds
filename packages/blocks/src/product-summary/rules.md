@@ -1,0 +1,63 @@
+# 首屏信息区（ProductSummary）使用规则
+
+参考：ddds `src/blocks/首屏信息区/index.tsx`（Figma 首屏模块+心智腰封 25708:142904）。内部复用
+`@ddmc-ds/biz` 的 `MindBelt`（心智腰封）与 `Price`（价格），以及 `@ddmc-ds/ui` 的 `Tag`（角标/时令标签）。
+
+## 什么时候用
+
+商品详情页首屏的心智腰封 + 白色信息卡，紧跟在 `ProductGallery` 之后，`content` 插槽第二个楼层。
+
+## Props 与期望的 mock 路径
+
+全部路径以 `product.summary.*` 为前缀（`product.json` 内按楼层分区，`gallery`/`summary` 两段）：
+
+| Prop | 类型 | mock 路径 | 说明 |
+|------|------|------|------|
+| `beltLabel` | `string`（必填） | `product.summary.beltLabel` | 传给 `MindBelt` 的 `label` |
+| `relatedSpecs` | `{ name; image?; selected? }[]`（默认 `[]`） | `product.summary.relatedSpecs` | 横向滚动规格胶囊；无 `image` 时显示默认圆形占位图标 |
+| `price` | `string`（必填） | `product.summary.price` | 传给 `Price` 的 `value` |
+| `unit` | `string`（必填） | `product.summary.unit` | 传给 `Price` 的 `unit` |
+| `extraPrice` | `string`（可选） | `product.summary.extraPrice` | 传给 `Price` 的 `extra` |
+| `badge` | `string`（可选） | `product.summary.badge` | 价格行右侧营销角标，用 `Tag variant="outline" color="red" size="18"` |
+| `seasonalTag` | `string`（可选） | `product.summary.seasonalTag` | 标题前实心标签，用 `Tag variant="solid" color="green" size="18"` |
+| `title` | `string`（必填） | `product.summary.title` | 商品标题 |
+| `sellingPoint` | `string`（可选） | `product.summary.sellingPoint` | 卖点文案 |
+| `harvestDate` | `string`（可选） | `product.summary.harvestDate` | 采摘信息小胶囊 |
+| `expiryDate` | `string`（可选） | `product.summary.expiryDate` | 保质期信息小胶囊 |
+| `attributes` | `{ value; name }[]`（默认 `[]`） | `product.summary.attributes` | 基础信息泳道（产地/推荐理由等） |
+| `sincerityCard` | `string`（可选） | `product.summary.sincerityCard` | 真诚卡文案 |
+| `sincerityCardHighlight` | `string`（可选） | `product.summary.sincerityCardHighlight` | 真诚卡文案中需要绿色强调的子串 |
+
+## 事件
+
+本楼层目前不发出事件。任务书未在事件清单中列出 `ProductSummary`（只列了 `ProductGallery`/
+`PromoBar`/`ServiceBar`/`BottomActionBar` 四个），因此规格胶囊与心智腰封暂不接交互回调；规格胶囊
+仍用 `Pressable`（可聚焦，符合"press 目标必须用 Pressable"的全局规则），只是 `onPress` 未绑定，
+等后续阶段补充 `specPress` 事件契约时再接上。
+
+## 视觉简化
+
+- **规格默认头像**：ddds 用两张叠放的 SVG（白色描边圆「规格图-底」+ 灰色图标「规格图-图标」）。
+  新实现只保留图标 SVG（`assets/spec-avatar-icon.svg`），白色圆形底改用 `bg-card + rounded-full`
+  画出（`product-summary.spec-avatar-size` 组件值控制直径），视觉等价，少一个资源文件。
+- **真诚卡文案行高**：ddds 是 14px/22px；语义层最接近的 `text.paragraph.14` 是 14px/18px。
+  为保持像素级还原，登记了组件值 `product-summary.sincerity-card-text`（14/22 regular）而不是
+  直接复用语义值——细节见该 token 的 `$description`。
+- 其余数值（真诚卡区域"40 高"、基础信息泳道"66 高"、规格胶囊"33 高"、默认头像"29 直径"、
+  右侧渐隐"43 宽"）均已通过组件值或既有设计变量还原，没有丢失。
+
+## 常见误用
+
+- 把 `ProductSummary` 放进 `footer` 插槽 → 只放 `content`
+- 自己再包一层判断"没有真诚卡就不渲染卡片区域" → 组件内部已按 `sincerityCard` 是否存在条件渲染
+
+## 示例
+
+```tsx
+import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
+
+blocks.ProductSummary.render(
+  { beltLabel: '有机汇', price: '38.76', unit: '/份', title: '有机白萝卜 500g/份', relatedSpecs: [], attributes: [] },
+  demoBlockContext('summary-1'),
+)
+```

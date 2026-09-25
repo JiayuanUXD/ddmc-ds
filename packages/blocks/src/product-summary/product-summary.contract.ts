@@ -1,0 +1,69 @@
+// 节点安全的定义数据（不含 render，不含图片导入）。参考 ddds `src/blocks/首屏信息区/index.tsx`。
+import { z } from 'zod'
+import type { BlockDef } from '../define.js'
+
+const relatedSpecSchema = z.object({
+  name: z.string().meta({ label: '规格名称' }),
+  image: z.string().optional().meta({ label: '规格图片', description: '不传则显示默认圆形占位图标' }),
+  selected: z.boolean().optional().meta({ label: '是否选中' }),
+})
+
+const attributeSchema = z.object({
+  value: z.string().meta({ label: '属性值' }),
+  name: z.string().meta({ label: '属性名' }),
+})
+
+export const productSummaryProps = z.object({
+  beltLabel: z.string().meta({ label: '心智腰封标签', description: '传给 biz MindBelt 的 label，如"有机汇"' }),
+  relatedSpecs: z.array(relatedSpecSchema).default([]).meta({ label: '关联规格', description: '横向滚动的规格选择胶囊' }),
+  price: z.string().meta({ label: '价格', description: '传给 biz Price 的 value，如"38.76"' }),
+  unit: z.string().meta({ label: '单位', description: '如"/份"' }),
+  extraPrice: z.string().optional().meta({ label: '附加价', description: '如"约¥33.5/500g"' }),
+  badge: z.string().optional().meta({ label: '价格角标', description: '价格行右侧的营销角标文字，如"清仓"' }),
+  seasonalTag: z.string().optional().meta({ label: '时令标签', description: '标题前的实心标签文字，如"时令"' }),
+  title: z.string().meta({ label: '商品标题' }),
+  sellingPoint: z.string().optional().meta({ label: '卖点文案' }),
+  harvestDate: z.string().optional().meta({ label: '采摘信息' }),
+  expiryDate: z.string().optional().meta({ label: '保质期信息' }),
+  attributes: z.array(attributeSchema).default([]).meta({ label: '属性', description: '基础信息泳道，如产地/推荐理由' }),
+  sincerityCard: z.string().optional().meta({ label: '真诚卡文案' }),
+  sincerityCardHighlight: z.string().optional().meta({ label: '真诚卡强调片段', description: '真诚卡文案中需要绿色强调的子串' }),
+})
+
+export const productSummaryDef = {
+  name: 'ProductSummary',
+  label: '首屏信息区',
+  version: '1.0.0',
+  status: 'stable',
+  summary: '商详首屏的心智腰封 + 白色信息卡：规格、价格、标题、卖点、基础信息与真诚卡',
+  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142904' },
+  props: productSummaryProps,
+  slots: ['content'],
+  events: [],
+  variants: [
+    {
+      name: 'default',
+      label: '默认（完整字段）',
+      props: {
+        beltLabel: '有机汇',
+        relatedSpecs: [{ name: '元气绿洲0蔗糖茯苓薏米水 680g/杯', selected: true }, { name: '元气绿洲0蔗糖红豆薏米水 680g/杯' }],
+        price: '38.76',
+        unit: '/份',
+        extraPrice: '约¥33.5/500g',
+        badge: '清仓',
+        seasonalTag: '时令',
+        title: '有机白萝卜 500g/份',
+        sellingPoint: '个头饱满，水分充足沉甸甸，鲜嫩脆爽带点甜',
+        harvestDate: '采摘：2025.06.22 23时',
+        expiryDate: '保质期至：2025.06.22',
+        attributes: [
+          { value: '云南省剑川县', name: '原料产地' },
+          { value: '水润脆嫩', name: '推荐理由' },
+        ],
+        sincerityCard: '萝卜自然生长，个别果实会有轻微花皮',
+        sincerityCardHighlight: '轻微花皮',
+      },
+    },
+    { name: 'minimal', label: '最简（仅必填字段）', props: { beltLabel: '有机汇', price: '9.9', unit: '/份', title: '商品标题' } },
+  ],
+} satisfies Omit<BlockDef<typeof productSummaryProps.shape>, 'render'>

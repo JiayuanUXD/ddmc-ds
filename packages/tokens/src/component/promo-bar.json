@@ -1,0 +1,125 @@
+{
+  "promo-bar": {
+    "discount-bg": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·满折标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「满折」活动标签底色（accentRed.hover #FF5F5F），精确对应 color.red.400；与语义层 color.status.error（red.500）不同色阶，是 ddds 源码里促销标签专用的取值，单独登记"
+    },
+    "gold-chip-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·金色券底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「金色」优惠券描边标签底色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50"
+    },
+    "gold-chip-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·金色券描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「金色」优惠券描边色（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300"
+    },
+    "gold-chip-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·金色券文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「金色」优惠券文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；与 coupon-card.member-accent 同值但分属不同组件，各自登记，避免跨组件耦合"
+    },
+    "red-chip-bg": {
+      "$type": "color",
+      "$value": "{color.red.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·红色券底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50"
+    },
+    "red-chip-border": {
+      "$type": "color",
+      "$value": "{color.red.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·红色券描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记"
+    },
+    "top-tag-bg": {
+      "$type": "gradient",
+      "$value": ["#ECDEC8", "#BD9C72"],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·TOP 标签底色渐变",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「TOP」榜单标签金色渐变底（rgb(236,222,200) → rgb(189,156,114)），Figma 专属值；本系统渐变统一按构建脚本固定的 90deg 生成，与 ddds 原始 180deg 竖向渐变相比方向不同，视觉差异可忽略（与 coupon-card 系列渐变token同样的既有简化）"
+    },
+    "top-tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·TOP 标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「TOP」标签文字色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50；与 gold-chip-bg 同值但角色不同（一个是文字色一个是底色），分开登记"
+    },
+    "surge-bg": {
+      "$type": "gradient",
+      "$value": ["#FFEFC8", "#FFE19E"],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·膨胀标签底色渐变",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「膨胀」标签左段渐变底（rgb(255,239,200) → rgb(255,225,158)），Figma 专属值；新实现简化为纯色渐变胶囊，不再还原原本的火焰箭头贴图（clip-path 绘制的装饰性图形，见 promo-bar/rules.md 的视觉简化说明）"
+    },
+    "surge-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·膨胀标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「膨胀」艺术字颜色实测约 rgb(170,112,64)，ddds 自己的注释即取最接近的 accentGold.brown2，精确对应 color.rank-gold.800"
+    },
+    "surge-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销栏·膨胀标签描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 促销栏「膨胀」标签整体 0.5px 金色描边（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300"
+    }
+  }
+}

@@ -129,6 +129,34 @@ export const vars = {
     "disabled": "var(--opacity-disabled)",
     "mask": "var(--opacity-mask)"
   },
+  "productGallery": {
+    "fadeHeight": "var(--product-gallery-fade-height)",
+    "pillBg": "var(--product-gallery-pill-bg)",
+    "pillSelectedBg": "var(--product-gallery-pill-selected-bg)",
+    "scrimBottom": "var(--product-gallery-scrim-bottom)",
+    "scrimTop": "var(--product-gallery-scrim-top)"
+  },
+  "productSummary": {
+    "attributeLaneHeight": "var(--product-summary-attribute-lane-height)",
+    "attributeValueText": "var(--product-summary-attribute-value-text)",
+    "laneFadeWidth": "var(--product-summary-lane-fade-width)",
+    "sincerityCardText": "var(--product-summary-sincerity-card-text)",
+    "specAvatarSize": "var(--product-summary-spec-avatar-size)",
+    "specPillHeight": "var(--product-summary-spec-pill-height)"
+  },
+  "promoBar": {
+    "discountBg": "var(--promo-bar-discount-bg)",
+    "goldChipBg": "var(--promo-bar-gold-chip-bg)",
+    "goldChipBorder": "var(--promo-bar-gold-chip-border)",
+    "goldChipText": "var(--promo-bar-gold-chip-text)",
+    "redChipBg": "var(--promo-bar-red-chip-bg)",
+    "redChipBorder": "var(--promo-bar-red-chip-border)",
+    "surgeBg": "var(--promo-bar-surge-bg)",
+    "surgeBorder": "var(--promo-bar-surge-border)",
+    "surgeText": "var(--promo-bar-surge-text)",
+    "topTagBg": "var(--promo-bar-top-tag-bg)",
+    "topTagText": "var(--promo-bar-top-tag-text)"
+  },
   "radius": {
     "0": "var(--radius-0)",
     "1": "var(--radius-1)",
@@ -159,6 +187,11 @@ export const vars = {
     "card": "var(--radius-card)",
     "full": "var(--radius-full)",
     "smoothing": "var(--radius-smoothing)"
+  },
+  "serviceBar": {
+    "deliveryBadgeBg": "var(--service-bar-delivery-badge-bg)",
+    "deliveryBadgeBorder": "var(--service-bar-delivery-badge-border)",
+    "deliveryBadgeText": "var(--service-bar-delivery-badge-text)"
   },
   "shadow": {
     "level1": "var(--shadow-level-1)",
@@ -676,6 +709,45 @@ export const values = {
     "disabled": 0.4,
     "mask": 0.5
   },
+  "productGallery": {
+    "fadeHeight": "50px",
+    "pillBg": "rgba(0,0,0,0.35)",
+    "pillSelectedBg": "rgba(0,0,0,0.4)",
+    "scrimBottom": "rgba(0,41,27,0.4)",
+    "scrimTop": "rgba(0,41,27,0.6)"
+  },
+  "productSummary": {
+    "attributeLaneHeight": "66px",
+    "attributeValueText": "#000000",
+    "laneFadeWidth": "43px",
+    "sincerityCardText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": 400
+    },
+    "specAvatarSize": "29px",
+    "specPillHeight": "33px"
+  },
+  "promoBar": {
+    "discountBg": "#FF5F5F",
+    "goldChipBg": "#FFF9E8",
+    "goldChipBorder": "#E3CA9E",
+    "goldChipText": "#955931",
+    "redChipBg": "#FFF5F5",
+    "redChipBorder": "#FFC1C2",
+    "surgeBg": [
+      "#FFEFC8",
+      "#FFE19E"
+    ],
+    "surgeBorder": "#E3CA9E",
+    "surgeText": "#955931",
+    "topTagBg": [
+      "#ECDEC8",
+      "#BD9C72"
+    ],
+    "topTagText": "#FFF9E8"
+  },
   "radius": {
     "0": "0px",
     "1": "1px",
@@ -706,6 +778,11 @@ export const values = {
     "card": "12px",
     "full": "9999px",
     "smoothing": 0.6
+  },
+  "serviceBar": {
+    "deliveryBadgeBg": "#F2FAFF",
+    "deliveryBadgeBorder": "#B3E1FF",
+    "deliveryBadgeText": "#33AFFF"
   },
   "shadow": {
     "level1": {
@@ -1793,6 +1870,50 @@ export const values = {
         "fontWeight": 600
       },
       "sideWidth": "125px"
+    },
+    "productGallery": {
+      "fadeHeight": "50px",
+      "pillBg": "rgba(0,0,0,0.35)",
+      "pillSelectedBg": "rgba(0,0,0,0.4)",
+      "scrimBottom": "rgba(0,41,27,0.4)",
+      "scrimTop": "rgba(0,41,27,0.6)"
+    },
+    "productSummary": {
+      "attributeLaneHeight": "66px",
+      "attributeValueText": "#000000",
+      "laneFadeWidth": "43px",
+      "sincerityCardText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "specAvatarSize": "29px",
+      "specPillHeight": "33px"
+    },
+    "promoBar": {
+      "discountBg": "#FF5F5F",
+      "goldChipBg": "#FFF9E8",
+      "goldChipBorder": "#E3CA9E",
+      "goldChipText": "#955931",
+      "redChipBg": "#FFF5F5",
+      "redChipBorder": "#FFC1C2",
+      "surgeBg": [
+        "#FFEFC8",
+        "#FFE19E"
+      ],
+      "surgeBorder": "#E3CA9E",
+      "surgeText": "#955931",
+      "topTagBg": [
+        "#ECDEC8",
+        "#BD9C72"
+      ],
+      "topTagText": "#FFF9E8"
+    },
+    "serviceBar": {
+      "deliveryBadgeBg": "#F2FAFF",
+      "deliveryBadgeBorder": "#B3E1FF",
+      "deliveryBadgeText": "#33AFFF"
     },
     "sheet": {
       "headerHeight": "54px",

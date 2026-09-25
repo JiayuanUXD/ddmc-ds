@@ -1,0 +1,54 @@
+// node 安全入口（`@ddmc-ds/blocks/contracts`）：只导出楼层/骨架契约，供纯 node/tsx 脚本消费（清单
+// 生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node
+// 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
+//
+// 不要在这里导入任何楼层/骨架目录下的 `index.tsx`——那些会连带导入 `@ddmc-ds/ui`/`@ddmc-ds/biz`
+// 的主入口（渲染要用到 `Icon`/`Pressable`/`AddToCartBar` 等），主入口间接 `import` antd-mobile；
+// antd-mobile 的 CJS 版本内部逐组件 `require` 自己的 `.css`，纯 node 环境下会直接抛 `SyntaxError`
+// （CSS 不是合法 JS）。这里改成直接从每个楼层/骨架的 `<name>.contract.ts` 导入定义数据，用
+// `defineBlockContract`/`defineTemplateContract`（定义在 `define.ts`，同样节点安全）算出契约，
+// 绕开各目录的 `index.tsx`，从源头避免碰到 antd-mobile。原理与 `packages/ui/src/contracts.ts`、
+// `packages/biz/src/contracts.ts` 完全一致。
+//
+// `packages/blocks/src/index.ts`（主入口，给浏览器/Vite 环境用）的 `contracts` 直接从这里
+// `export { contracts } from './contracts.js'` 重新导出，不再手写第二份数组。
+import type { ZodRawShape } from 'zod'
+import type { Contract } from '@ddmc-ds/ui/contracts'
+import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contract.js'
+import type { BlockContract, TemplateContract } from './define.js'
+import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
+import { productSummaryDef } from './product-summary/product-summary.contract.js'
+import { promoBarDef } from './promo-bar/promo-bar.contract.js'
+import { serviceBarDef } from './service-bar/service-bar.contract.js'
+import { secondaryDef } from './templates/secondary/secondary.contract.js'
+import { sheetDef } from './templates/sheet/sheet.contract.js'
+import { defineBlockContract, defineTemplateContract } from './define.js'
+
+export * from './define.js'
+
+export const productGalleryContract = defineBlockContract(productGalleryDef)
+export const productSummaryContract = defineBlockContract(productSummaryDef)
+export const promoBarContract = defineBlockContract(promoBarDef)
+export const serviceBarContract = defineBlockContract(serviceBarDef)
+export const bottomActionBarContract = defineBlockContract(bottomActionBarDef)
+
+export const secondaryContract = defineTemplateContract(secondaryDef)
+export const sheetContract = defineTemplateContract(sheetDef)
+
+/** 楼层类型（契约名，与楼层注册表键一致）→ 该楼层的契约 */
+export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
+  ProductGallery: productGalleryContract,
+  ProductSummary: productSummaryContract,
+  PromoBar: promoBarContract,
+  ServiceBar: serviceBarContract,
+  BottomActionBar: bottomActionBarContract,
+}
+
+/** 骨架注册表键（secondary、sheet）→ 该骨架的契约 */
+export const templateContracts: Record<string, TemplateContract<ZodRawShape>> = {
+  secondary: secondaryContract,
+  sheet: sheetContract,
+}
+
+/** 本包全部楼层 + 骨架的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
+export const contracts: Contract<ZodRawShape>[] = [...Object.values(blockContracts), ...Object.values(templateContracts)]
