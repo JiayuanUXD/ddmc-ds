@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { localDate } from '../src/local-date.js'
 import {
-  checkPhase, loadPending, matchIds, mergeItems, resolveItems, savePending,
+  checkPhase, decisionSchema, itemSchema, loadPending, matchIds, mergeItems, resolveItems, savePending,
   type DecisionFile, type PendingFile, type PendingItem,
 } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
@@ -100,6 +100,48 @@ describe('mergeItems', () => {
     const pending: PendingFile = { version: 1, items: [item('component.aaa', { kind: 'component' }), item('scale.color')] }
     const merged = mergeItems(pending, emptyDecisions(), [])
     expect(merged.file.items.map((i) => i.id)).toEqual(['component.aaa', 'scale.color'])
+  })
+})
+
+describe('exception 待确认项与决定（阶段 2 任务 3）', () => {
+  it('kind 接受 exception，且可以带 values（登记具体是哪些普查取值的例外）', () => {
+    const parsed = itemSchema.parse({
+      id: 'exception.mask-opacity',
+      phase: 2,
+      kind: 'exception',
+      title: '遮罩透明度例外',
+      summary: '弹窗遮罩沿用 ddds 实际值，不新增变量',
+      ref: 'governance/census/2026-09-26-proxy/values.json',
+      values: [{ group: 'opacity', key: '0.6' }],
+    })
+    expect(parsed.kind).toBe('exception')
+    expect(parsed.values).toEqual([{ group: 'opacity', key: '0.6' }])
+  })
+
+  it('values 可以有多条，且是可选字段——其余 kind 不写 values 也能通过', () => {
+    const withMulti = itemSchema.parse({
+      ...item('exception.strokes', { kind: 'exception' }),
+      values: [{ group: 'color', key: '#123456' }, { group: 'color', key: '#654321@0.5' }],
+    })
+    expect(withMulti.values).toHaveLength(2)
+    expect(() => itemSchema.parse(item('scale.color'))).not.toThrow()
+  })
+
+  it('values 里每条都必须有 group 与 key', () => {
+    expect(() => itemSchema.parse({ ...item('exception.bad', { kind: 'exception' }), values: [{ group: 'color' }] })).toThrow()
+  })
+
+  it('decision 可以带 decidedBy，取值限定为「设计负责人」或「主会话（代为决定）」', () => {
+    const base = { ...item('exception.x', { kind: 'exception' }), status: 'accepted' as const, note: '', decidedAt: '2026-09-26' }
+    expect(decisionSchema.parse({ ...base, decidedBy: '主会话（代为决定）' }).decidedBy).toBe('主会话（代为决定）')
+    expect(decisionSchema.parse({ ...base, decidedBy: '设计负责人' }).decidedBy).toBe('设计负责人')
+    expect(() => decisionSchema.parse({ ...base, decidedBy: '别的什么人' })).toThrow()
+  })
+
+  it('decidedBy 是可选字段，不写也能通过（阶段 1 起的既有决定文件不用改）', () => {
+    const base = { ...item('scale.color'), status: 'accepted' as const, note: '', decidedAt: '2026-09-26' }
+    const parsed = decisionSchema.parse(base)
+    expect(parsed.decidedBy).toBeUndefined()
   })
 })
 

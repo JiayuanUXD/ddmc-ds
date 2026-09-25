@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util'
 import { localDate } from '@ddmc-ds/governance'
 import { FigmaClient, RateLimitError } from './client.js'
 import { loadCensusConfig, loadToken } from './config.js'
+import { findLatestCensusDir, runCoverage } from './coverage.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
 import { REPO_ROOT, TOOL_ROOT } from './paths.js'
 import { loadSnapRules } from './rules.js'
@@ -19,7 +20,10 @@ const USAGE = `用法：
     --phase       决定读写哪个阶段的 governance/pending、governance/decisions 文件，默认 0
   pnpm census proxy [--date YYYY-MM-DD] [--phase N]   代理普查：数据来自 census/proxy/（离线来源，
                                                       不访问网络、不需要令牌），输出到 governance/census/<日期>-proxy/
-    --phase       同上，默认 2（本阶段——设计变量全量）`
+    --phase       同上，默认 2（本阶段——设计变量全量）
+  pnpm tokens:coverage [--census <目录名>]              设计变量覆盖率：比对普查取值与设计变量清单，
+                                                      写 coverage.json、coverage.md 到普查目录里
+    --census      governance/census/ 下的目录名，如 2026-09-26-proxy；不传则取按名字排序最新的一个`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
@@ -27,6 +31,7 @@ const OPTIONS = {
   'no-images': { type: 'boolean', default: false },
   date: { type: 'string' },
   phase: { type: 'string' },
+  census: { type: 'string' },
 } as const
 
 function parseDate(raw: string | undefined): string | null {
@@ -44,10 +49,31 @@ export async function main(argv: string[]): Promise<number> {
   try {
     const { positionals, values } = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS })
     const cmd = positionals[0]
-    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy') {
+    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy' && cmd !== 'coverage') {
       console.log(USAGE)
       return cmd ? 1 : 0
     }
+
+    if (cmd === 'coverage') {
+      const censusRoot = join(REPO_ROOT, 'governance', 'census')
+      const censusName = values.census ?? findLatestCensusDir(censusRoot)
+      const outcome = runCoverage({
+        root: REPO_ROOT,
+        censusDir: join(censusRoot, censusName),
+        censusName,
+        rules: loadSnapRules(join(TOOL_ROOT, 'snap-rules.json')),
+        log,
+      })
+      const r = outcome.report
+      console.log(`\n覆盖率计算完成：${outcome.outDir}`)
+      console.log(`  总体覆盖率 ${(r.total.ratio * 100).toFixed(1)}%（${r.total.covered}/${r.total.occurrences} 次）`)
+      for (const cat of Object.keys(r.byCategory) as (keyof typeof r.byCategory)[]) {
+        const c = r.byCategory[cat]
+        console.log(`  ${cat}：${(c.ratio * 100).toFixed(1)}%（${c.covered}/${c.occurrences} 次）`)
+      }
+      return 0
+    }
+
     const config = loadCensusConfig(join(TOOL_ROOT, 'census.config.json'))
     const cacheDir = join(TOOL_ROOT, '.cache')
 

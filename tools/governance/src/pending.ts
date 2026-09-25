@@ -2,11 +2,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { z } from './zod-zh.js'
 
+/** 例外登记引用的一条普查取值：group、key 与阶段方案 §3、共享接口 C 的 values[].group/key 对应 */
+export const exceptionValueSchema = z.object({ group: z.string().min(1), key: z.string().min(1) })
+
 export const itemSchema = z.object({
   /** 「类型.名称」，如 scale.spacing、component.3f2a9c1b7d4e、rules.snap */
   id: z.string().regex(/^[a-z][A-Za-z]*(\.[A-Za-z0-9-]+)+$/, 'id 需为「类型.名称」格式，如 scale.spacing'),
   phase: z.number().int().min(0),
-  kind: z.enum(['scale', 'component', 'rule', 'convention']),
+  kind: z.enum(['scale', 'component', 'rule', 'convention', 'exception']),
   title: z.string().min(1),
   summary: z.string().min(1),
   /** 相关文件或报告锚点（相对仓库根目录） */
@@ -15,6 +18,8 @@ export const itemSchema = z.object({
   digest: z.string().regex(/^[0-9a-f]{12}$/).optional(),
   /** 完整候选内容（人类可读，不截断），用于生成 digest、也可在需要时展示全文 */
   detail: z.string().optional(),
+  /** 只对 kind: 'exception' 有意义：这条例外具体登记的是哪些普查取值（覆盖率命令按 group+key 精确匹配） */
+  values: z.array(exceptionValueSchema).optional(),
 })
 
 export const decisionSchema = itemSchema
@@ -22,6 +27,8 @@ export const decisionSchema = itemSchema
     status: z.enum(['accepted', 'rejected', 'modified']),
     note: z.string(),
     decidedAt: z.string().min(1),
+    /** 谁做的决定：设计负责人本人，或设计负责人不在场时由主会话依据授权代为决定 */
+    decidedBy: z.enum(['设计负责人', '主会话（代为决定）']).optional(),
   })
   .refine((d) => d.status === 'accepted' || d.note.trim().length > 0, { message: '驳回或修改时必须写明说明（note）' })
 
