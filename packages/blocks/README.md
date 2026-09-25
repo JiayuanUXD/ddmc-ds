@@ -39,15 +39,34 @@ DDMC 设计系统的楼层与骨架包：8 个楼层（`ProductGallery`、`Produ
 ## 规则：楼层里的每个交互元素都要接一个声明过的事件（P1-R11 规则 b，任务 9 fix round 1 #2）
 
 楼层渲染的组件（`Tag`/`Button`/`CouponCard` 等）如果带可选的点击回调，楼层必须把它接到自己契约里
-`events` 声明过的某个 `ctx.emit(...)` 上，让页面配置总有一个真实动作可以绑定——不能留一个"组件支持
-点击，但楼层自己不接线"的半成品交互（页面配置根本没有事件名可以挂，等于这个点击目标从页面作者的
-角度看不存在，却仍然是一个可聚焦、鼠标点得到的控件）。反面例子与修复：`CouponList` 一开始只接了
-`claim`（按钮）没接 `scope` 行的 `onScopePress`，导致 `CouponCard` 把"使用范围"行渲染成一个按下去
-没反应的按钮；修复后补了 `scopePress` 事件，见 `src/coupon-list/rules.md`。
+`events` 声明过的某个事件上，让页面配置总有一个真实动作可以绑定——不能留一个"组件支持点击，但楼层
+自己不接线"的半成品交互（页面配置根本没有事件名可以挂，等于这个点击目标从页面作者的角度看不存在，
+却仍然是一个可聚焦、鼠标点得到的控件）。反面例子与修复：`CouponList` 一开始只接了 `claim`（按钮）
+没接 `scope` 行的 `onScopePress`，导致 `CouponCard` 把"使用范围"行渲染成一个按下去没反应的按钮；
+修复后补了 `scopePress` 事件，见 `src/coupon-list/rules.md`。
 
-例外：**骨架**（`secondary`/`sheet`）没有 `ctx.emit`——`TemplateDef` 的类型本来就不含 `events`
-字段。骨架自己内置的交互元素，如果当前页面配置层面根本没有对应的动作可挂（比如 `secondary` 骨架的
-标题栏返回按钮——阶段 1 没有"返回上一页"这个页面级动作），按 ui 组件的规则 (a) 处理成不可交互（用
-`OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
+**接线用 `ctx.handler(event)`，不是无条件的 `() => ctx.emit(event)`**（final-fix D4，P1-R11 规则 a
+延伸到楼层自己接线的方式）：`BlockContext` 除了 `emit`（触发事件）还有
+`handler: (event: string) => ((payload?: unknown) => void) | undefined`——只有当前页面配置真的给
+这个事件绑定了动作（`on[event]` 非空）才返回一个回调，否则返回 `undefined`。楼层拿到的应该是这个
+"可能不存在"的回调，再交给 `OptionalPressable`/`Button` 这类"回调缺席时渲染不可交互元素"的组件：
+
+```tsx
+const claim = ctx.handler('claim')
+// 需要携带载荷时按 claim && (() => claim(payload)) 包一层；不需要载荷时 claim && (() => claim())
+<CouponCard onButtonPress={claim && (() => claim({ couponId: id }))} ... />
+```
+
+此前的写法（`onButtonPress={() => ctx.emit('claim', { couponId: id })}`）无条件传一个真回调，
+`CouponCard`/`OptionalPressable` 因此总是渲染成一个原生 `<button>`——哪怕页面完全没有绑定 `claim`，
+点击也确实什么都不会发生，正是 P1-R11 要挡的"看起来能点、其实是空操作"的假控件。`demoBlockContext`
+（`define.ts`）对任何事件名都返回一个转发到 `emit` 的回调，示例场景没有"页面绑定了哪些事件"这个
+概念，应该让每个控件都保持可交互；第二个参数可传 `vi.fn()`，交互测试断言"点击后 emit 被调用成
+什么样"时用。
+
+例外：**骨架**（`secondary`/`sheet`）没有 `ctx.emit`/`ctx.handler`——`TemplateDef` 的类型本来就不含
+`events` 字段。骨架自己内置的交互元素，如果当前页面配置层面根本没有对应的动作可挂（比如 `secondary`
+骨架的标题栏返回按钮——阶段 1 没有"返回上一页"这个页面级动作），按 ui 组件的规则 (a) 处理成不可交互
+（用 `OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
