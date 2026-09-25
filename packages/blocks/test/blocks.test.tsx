@@ -3,11 +3,20 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { blocks, contracts, defineTemplate, demos, templates } from '../src/index.js'
 
-const BLOCK_NAMES = ['ProductGallery', 'ProductSummary', 'PromoBar', 'ServiceBar', 'BottomActionBar'] as const
+const BLOCK_NAMES = [
+  'ProductGallery',
+  'ProductSummary',
+  'PromoBar',
+  'ServiceBar',
+  'BottomActionBar',
+  'PriceEstimate',
+  'PromoActivities',
+  'CouponList',
+] as const
 
-describe('契约：全部 5 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 7 个契约', () => {
-    expect(contracts).toHaveLength(7)
+describe('契约：全部 8 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 10 个契约', () => {
+    expect(contracts).toHaveLength(10)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -186,5 +195,75 @@ describe('BottomActionBar', () => {
     expect(html).toContain('加入购物车')
     const outOfStockHtml = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 0, outOfStock: true }, ctx))
     expect(outOfStockHtml).toContain('到货提醒')
+  })
+})
+
+describe('PriceEstimate', () => {
+  it('渲染标题、预估单价与明细行；减免行与划线原值', () => {
+    const ctx = { id: 'estimate-1', emit: () => {} }
+    const html = renderToStaticMarkup(
+      blocks.PriceEstimate.render(
+        {
+          title: '购买 1 份享受以下优惠',
+          estimatedPrice: '16.9',
+          rows: [
+            { label: '商品金额（绿卡价）', value: '￥19.9', originalValue: '3 × ¥19.9' },
+            { label: '促销（满15.0元减3.0元）', value: '-￥3', discount: true },
+          ],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('购买 1 份享受以下优惠')
+    expect(html).toContain('16.9')
+    expect(html).toContain('商品金额（绿卡价）')
+    expect(html).toContain('3 × ¥19.9')
+  })
+
+  it('没有 total 时不渲染合计', () => {
+    const ctx = { id: 'estimate-2', emit: () => {} }
+    const html = renderToStaticMarkup(blocks.PriceEstimate.render({ title: '标题', estimatedPrice: '9.9', rows: [] }, ctx))
+    expect(html).not.toContain('合计')
+  })
+})
+
+describe('PromoActivities', () => {
+  it('渲染活动标签、文案与赠品', () => {
+    const ctx = { id: 'activities-1', emit: () => {} }
+    const html = renderToStaticMarkup(
+      blocks.PromoActivities.render(
+        {
+          activities: [
+            { badge: '满两件', text: '满两件立享8.00折；满3件立享6.50折', gifts: [] },
+            { badge: '绿卡专享', text: '每满12件，赠', gifts: [{ name: '叮咚买菜定制元气森林 330ml/瓶', quantity: 'x1' }] },
+          ],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('满两件')
+    expect(html).toContain('满两件立享8.00折；满3件立享6.50折')
+    expect(html).toContain('叮咚买菜定制元气森林 330ml/瓶')
+    expect(html).toContain('查看全部')
+  })
+})
+
+describe('CouponList', () => {
+  it('渲染标题与优惠券卡片列表', () => {
+    const ctx = { id: 'coupons-1', emit: () => {} }
+    const html = renderToStaticMarkup(
+      blocks.CouponList.render(
+        {
+          title: '可用优惠券（4张）',
+          coupons: [
+            { id: 'c1', amount: '6', threshold: '满 109 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' },
+          ],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('可用优惠券（4张）')
+    expect(html).toContain('优惠券名称')
+    expect(html).toContain('满 109 元使用')
   })
 })

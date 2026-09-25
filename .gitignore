@@ -9,3 +9,4 @@ tools/figma/.cache/
 .DS_Store
 .superpowers/
 .vitest-attachments/
+dist-manifest/

@@ -1,0 +1,107 @@
+// check-pages：校验 content/pages/*/page.json（阶段方案 §6，任务 9 需求 3）。
+// 用真实注册表（@ddmc-ds/blocks/contracts 的 blockContracts/templateContracts）与真实内容
+// （@ddmc-ds/page/core 的 loadContent）跑 validatePage，逐条打印「页面 id  编号  位置  说明（建议）」，
+// 有 E_ 级别问题时退出码 1。
+//
+// 本脚本用纯 tsx/node 跑，不经过 Vite（裁决 1）：只导入 node 安全入口
+// （@ddmc-ds/page/core、@ddmc-ds/blocks/contracts），不导入任何包的主入口。
+//
+// 用法：pnpm check:pages [--root <content 目录>]（默认仓库根目录下的 content/）
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
+import type { ContractRegistry } from '@ddmc-ds/page/core'
+import { loadContent, validatePage } from '@ddmc-ds/page/core'
+import type { Issue } from '@ddmc-ds/page/core'
+
+/** packages/page/scripts/ 向上 3 层是仓库根目录（与 tools/figma/src/paths.ts 的约定一致） */
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+
+export interface Output {
+  log: (s: string) => void
+  error: (s: string) => void
+}
+
+function parseArgs(argv: string[]): { root: string } {
+  let root = join(REPO_ROOT, 'content')
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--root' && argv[i + 1] !== undefined) {
+      root = argv[i + 1]!
+      i++
+    }
+  }
+  return { root }
+}
+
+interface PageFile {
+  id: string
+  file: string
+}
+
+/** content/pages/<id>/page.json：每个直接子目录若含 page.json 就算一个页面，id 取目录名 */
+function findPageFiles(pagesDir: string): PageFile[] {
+  if (!existsSync(pagesDir)) return []
+  const out: PageFile[] = []
+  for (const entry of readdirSync(pagesDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const file = join(pagesDir, entry.name, 'page.json')
+    if (existsSync(file)) out.push({ id: entry.name, file })
+  }
+  return out.sort((a, b) => a.id.localeCompare(b.id))
+}
+
+function formatIssue(pageId: string, issue: Issue): string {
+  const path = issue.path === '' ? '(根)' : issue.path
+  const hint = issue.hint ? `（建议：${issue.hint}）` : ''
+  return `${pageId}  ${issue.code}  ${path}  ${issue.message}${hint}`
+}
+
+export function main(argv: string[], out: Output = console): number {
+  const { root } = parseArgs(argv)
+  const pageFiles = findPageFiles(join(root, 'pages'))
+
+  if (pageFiles.length === 0) {
+    out.log(`没有找到页面（${join(root, 'pages')}）。`)
+    return 0
+  }
+
+  const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
+  const content = loadContent(root)
+
+  let errorCount = 0
+  let warningCount = 0
+  let pagesWithError = 0
+
+  for (const { id, file } of pageFiles) {
+    const config: unknown = JSON.parse(readFileSync(file, 'utf8'))
+    const issues = validatePage(config, registry, content)
+    if (issues.length === 0) continue
+    let pageHasError = false
+    for (const issue of issues) {
+      out.log(formatIssue(id, issue))
+      if (issue.level === 'error') {
+        errorCount++
+        pageHasError = true
+      } else {
+        warningCount++
+      }
+    }
+    if (pageHasError) pagesWithError++
+  }
+
+  if (errorCount > 0) {
+    out.error(`共 ${errorCount} 个错误、${warningCount} 个警告，涉及 ${pageFiles.length} 个页面中的 ${pagesWithError} 个。`)
+    return 1
+  }
+  if (warningCount > 0) {
+    out.log(`检查了 ${pageFiles.length} 个页面，没有错误，共 ${warningCount} 个警告。`)
+    return 0
+  }
+  out.log(`检查了 ${pageFiles.length} 个页面，没有发现问题。`)
+  return 0
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main(process.argv.slice(2)))
+}

@@ -129,6 +129,10 @@ export const vars = {
     "disabled": "var(--opacity-disabled)",
     "mask": "var(--opacity-mask)"
   },
+  "priceEstimate": {
+    "border": "var(--price-estimate-border)",
+    "headerBg": "var(--price-estimate-header-bg)"
+  },
   "productGallery": {
     "fadeHeight": "var(--product-gallery-fade-height)",
     "pillBg": "var(--product-gallery-pill-bg)",
@@ -708,6 +712,10 @@ export const values = {
   "opacity": {
     "disabled": 0.4,
     "mask": 0.5
+  },
+  "priceEstimate": {
+    "border": "#FFD6D6",
+    "headerBg": "#FFF5F5"
   },
   "productGallery": {
     "fadeHeight": "50px",
@@ -1870,6 +1878,10 @@ export const values = {
         "fontWeight": 600
       },
       "sideWidth": "125px"
+    },
+    "priceEstimate": {
+      "border": "#FFD6D6",
+      "headerBg": "#FFF5F5"
     },
     "productGallery": {
       "fadeHeight": "50px",

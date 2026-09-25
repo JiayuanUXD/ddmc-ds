@@ -15,9 +15,12 @@
 import type { ZodRawShape } from 'zod'
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contract.js'
+import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
+import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
+import { promoActivitiesDef } from './promo-activities/promo-activities.contract.js'
 import { promoBarDef } from './promo-bar/promo-bar.contract.js'
 import { serviceBarDef } from './service-bar/service-bar.contract.js'
 import { secondaryDef } from './templates/secondary/secondary.contract.js'
@@ -31,6 +34,9 @@ export const productSummaryContract = defineBlockContract(productSummaryDef)
 export const promoBarContract = defineBlockContract(promoBarDef)
 export const serviceBarContract = defineBlockContract(serviceBarDef)
 export const bottomActionBarContract = defineBlockContract(bottomActionBarDef)
+export const priceEstimateContract = defineBlockContract(priceEstimateDef)
+export const promoActivitiesContract = defineBlockContract(promoActivitiesDef)
+export const couponListContract = defineBlockContract(couponListDef)
 
 export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
@@ -42,6 +48,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   PromoBar: promoBarContract,
   ServiceBar: serviceBarContract,
   BottomActionBar: bottomActionBarContract,
+  PriceEstimate: priceEstimateContract,
+  PromoActivities: promoActivitiesContract,
+  CouponList: couponListContract,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 该骨架的契约 */

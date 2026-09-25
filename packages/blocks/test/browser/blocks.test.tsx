@@ -10,6 +10,9 @@ const blockDemoSets: Array<[string, Demo[]]> = [
   ['promo-bar', demos.PromoBar!],
   ['service-bar', demos.ServiceBar!],
   ['bottom-action-bar', demos.BottomActionBar!],
+  ['price-estimate', demos.PriceEstimate!],
+  ['promo-activities', demos.PromoActivities!],
+  ['coupon-list', demos.CouponList!],
 ]
 
 describe('楼层示例截图基准（375 宽视口）', () => {
@@ -153,5 +156,40 @@ describe('ServiceBar 交互', () => {
     )
     await screen.getByRole('button').click()
     expect(emit).toHaveBeenCalledWith('press')
+  })
+})
+
+describe('PromoActivities 交互', () => {
+  it('点击「查看全部」触发 emit("viewAll")', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.PromoActivities.render(
+          { activities: [{ badge: '满两件', text: '文案', gifts: [] }] },
+          { id: 'activities-1', emit },
+        )}
+      </>,
+    )
+    await screen.getByRole('button', { name: '查看全部' }).click()
+    expect(emit).toHaveBeenCalledWith('viewAll')
+  })
+})
+
+describe('CouponList 交互', () => {
+  it('点击优惠券按钮触发 emit("claim", { couponId })', async () => {
+    const emit = vi.fn()
+    const screen = await render(
+      <>
+        {blocks.CouponList.render(
+          {
+            title: '可用优惠券',
+            coupons: [{ id: 'coupon-9', amount: '9', threshold: '满 99 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' }],
+          },
+          { id: 'coupons-1', emit },
+        )}
+      </>,
+    )
+    await screen.getByRole('button', { name: '去使用' }).click()
+    expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9' })
   })
 })

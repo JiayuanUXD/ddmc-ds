@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "product-detail",
+  "title": "商品详情",
+  "dsVersion": "0.1.0",
+  "template": { "type": "secondary", "props": { "header": "immersive" } },
+  "vars": { "cartCount": 2 },
+  "slots": {
+    "content": [
+      {
+        "id": "gallery",
+        "type": "ProductGallery",
+        "props": {
+          "images": [{ "$asset": "product/radish-main.jpg" }],
+          "totalCount": { "$mock": "product.gallery.totalCount" },
+          "anchors": { "$mock": "product.gallery.anchors" },
+          "careGuide": { "$mock": "product.gallery.careGuide" }
+        }
+      },
+      {
+        "id": "summary",
+        "type": "ProductSummary",
+        "props": { "$mock": "product.summary" }
+      },
+      {
+        "id": "promo",
+        "type": "PromoBar",
+        "props": { "rows": { "$mock": "promo.rows" } },
+        "on": {
+          "press": [{ "action": "openOverlay", "overlay": "coupons" }]
+        }
+      },
+      {
+        "id": "service",
+        "type": "ServiceBar",
+        "props": { "$mock": "service" }
+      }
+    ],
+    "footer": [
+      {
+        "id": "cta",
+        "type": "BottomActionBar",
+        "props": { "cartCount": { "$var": "cartCount" } },
+        "on": {
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "overlays": {
+    "coupons": {
+      "template": { "type": "sheet", "props": { "title": "优惠", "height": "max85" } },
+      "slots": {
+        "content": [
+          { "id": "estimate-single", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.single" } },
+          { "id": "estimate-multi", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.multi" } },
+          {
+            "id": "activities",
+            "type": "PromoActivities",
+            "props": { "activities": { "$mock": "coupon.activities" } }
+          },
+          { "id": "member-coupons", "type": "CouponList", "props": { "$mock": "coupon.memberCoupons" } },
+          { "id": "available-coupons", "type": "CouponList", "props": { "$mock": "coupon.availableCoupons" } }
+        ]
+      }
+    }
+  },
+  "states": {
+    "viewCoupons": { "label": "看优惠", "overlay": "coupons" },
+    "outOfStock": { "label": "缺货", "patch": { "cta": { "outOfStock": true } } }
+  }
+}

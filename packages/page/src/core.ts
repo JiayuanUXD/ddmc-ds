@@ -6,10 +6,11 @@
 // 动作的*执行*（`actions.ts`，会调用 `showToast`）刻意不在这里导出：那需要 `@ddmc-ds/ui` 主入口。
 // `PageView`（会用到 `DeviceProvider`/`actions.ts`）同样不在这里，只在主入口 `src/index.ts` 导出。
 //
-// 任务 9 之后会在这里追加 `loadContent(root)`（纯 node fs 读取 content/ 目录），这个入口就是为它
-// 留的位置。
+// `content-node.ts` 的 `loadContent(root)`（任务 9）：只用 node:fs/node:path，同样节点安全，
+// 供 check-pages/manifest 脚本与 PageView 预览/导出时构造 ContentSource。
 export * from './schema.js'
 export * from './refs.js'
 export * from './state.js'
 export * from './validate.js'
 export * from './registry.js'
+export * from './content-node.js'

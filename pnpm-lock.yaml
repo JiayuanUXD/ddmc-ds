@@ -129,6 +129,9 @@ importers:
 
   packages/page:
     dependencies:
+      '@ddmc-ds/biz':
+        specifier: workspace:*
+        version: link:../biz
       '@ddmc-ds/blocks':
         specifier: workspace:*
         version: link:../blocks

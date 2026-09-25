@@ -82,6 +82,8 @@
   --nav-bar-side-width: 125px;
   --opacity-disabled: 0.4;
   --opacity-mask: 0.5;
+  --price-estimate-border: #FFD6D6;
+  --price-estimate-header-bg: #FFF5F5;
   --product-gallery-fade-height: 50px;
   --product-gallery-pill-bg: rgba(0,0,0,0.35);
   --product-gallery-pill-selected-bg: rgba(0,0,0,0.4);

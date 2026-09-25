@@ -1,0 +1,26 @@
+{
+  "price-estimate": {
+    "header-bg": {
+      "$type": "color",
+      "$value": "{color.red.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "预估价明细·头部底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.red.150}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "预估价明细·卡片描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 预估价明细卡片 0.5px 描边色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；与 coupon-card.regular-border 同值但分属不同组件，各自登记"
+    }
+  }
+}

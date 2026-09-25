@@ -1,8 +1,11 @@
 import type { Demo } from '@ddmc-ds/ui'
 import { bottomActionBarBlock, demos as bottomActionBarDemos } from './bottom-action-bar/index.js'
+import { couponListBlock, demos as couponListDemos } from './coupon-list/index.js'
 import type { Block, Template } from './define.js'
+import { priceEstimateBlock, demos as priceEstimateDemos } from './price-estimate/index.js'
 import { productGalleryBlock, demos as productGalleryDemos } from './product-gallery/index.js'
 import { productSummaryBlock, demos as productSummaryDemos } from './product-summary/index.js'
+import { promoActivitiesBlock, demos as promoActivitiesDemos } from './promo-activities/index.js'
 import { promoBarBlock, demos as promoBarDemos } from './promo-bar/index.js'
 import { serviceBarBlock, demos as serviceBarDemos } from './service-bar/index.js'
 import { secondaryTemplate, demos as secondaryTemplateDemos } from './templates/secondary/index.js'
@@ -10,7 +13,18 @@ import { sheetTemplate, demos as sheetTemplateDemos } from './templates/sheet/in
 
 export * from './contracts.js'
 
-export { productGalleryBlock, productSummaryBlock, promoBarBlock, serviceBarBlock, bottomActionBarBlock, secondaryTemplate, sheetTemplate }
+export {
+  productGalleryBlock,
+  productSummaryBlock,
+  promoBarBlock,
+  serviceBarBlock,
+  bottomActionBarBlock,
+  priceEstimateBlock,
+  promoActivitiesBlock,
+  couponListBlock,
+  secondaryTemplate,
+  sheetTemplate,
+}
 
 /**
  * 楼层类型（与契约名一致）→ 完整楼层实例（含 render）。显式标注成 `Record<string, Block<any>>`
@@ -26,6 +40,9 @@ export const blocks: Record<string, Block<any>> = {
   PromoBar: promoBarBlock,
   ServiceBar: serviceBarBlock,
   BottomActionBar: bottomActionBarBlock,
+  PriceEstimate: priceEstimateBlock,
+  PromoActivities: promoActivitiesBlock,
+  CouponList: couponListBlock,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -41,6 +58,9 @@ export const demos: Record<string, Demo[]> = {
   PromoBar: promoBarDemos,
   ServiceBar: serviceBarDemos,
   BottomActionBar: bottomActionBarDemos,
+  PriceEstimate: priceEstimateDemos,
+  PromoActivities: promoActivitiesDemos,
+  CouponList: couponListDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }

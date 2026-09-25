@@ -10,9 +10,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "gen:schema": "tsx scripts/gen-schema.ts"
+    "gen:schema": "tsx scripts/gen-schema.ts",
+    "check-pages": "tsx scripts/check-pages.ts",
+    "manifest": "tsx scripts/manifest.ts"
   },
   "dependencies": {
+    "@ddmc-ds/biz": "workspace:*",
     "@ddmc-ds/blocks": "workspace:*",
     "@ddmc-ds/tokens": "workspace:*",
     "@ddmc-ds/ui": "workspace:*",
