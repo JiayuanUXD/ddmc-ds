@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest'
+import { page } from 'vitest/browser'
+import { render } from 'vitest-browser-react'
+
+/**
+ * 从 base64 编码的 PNG 里读出 IHDR 块的宽高（大端 uint32，偏移量 16/20，PNG 规范固定布局：
+ * 8 字节签名 + 4 字节块长度 + 4 字节 "IHDR" + 4 字节宽 + 4 字节高 + ...）。
+ */
+function decodePngSize(base64: string): { width: number; height: number } {
+  const binary = atob(base64)
+  const readUint32BE = (offset: number): number =>
+    ((binary.charCodeAt(offset) << 24) | (binary.charCodeAt(offset + 1) << 16) | (binary.charCodeAt(offset + 2) << 8) | binary.charCodeAt(offset + 3)) >>> 0
+  return { width: readUint32BE(16), height: readUint32BE(20) }
+}
+
+describe('截图像素比例必须是 1:1（CSS px 等于 PNG px）', () => {
+  it('固定尺寸元素（size-72，72×72px）截图后 PNG 宽高正好是 72×72，不受编排页面缩放影响', async () => {
+    await page.viewport(375, 812)
+    const screen = await render(<div data-testid="fixed-size-probe" className="size-72" />)
+    const { base64 } = await screen.getByTestId('fixed-size-probe').screenshot({ base64: true })
+    const { width, height } = decodePngSize(base64)
+    expect(width).toBe(72)
+    expect(height).toBe(72)
+  })
+})

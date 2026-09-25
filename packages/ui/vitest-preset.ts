@@ -1,3 +1,5 @@
+import { playwright } from '@vitest/browser-playwright'
+
 // 共享的 Vitest "unit"（node 环境）project 配置片段（`@ddmc-ds/ui/vitest-preset`）。
 //
 // antd-mobile 5.43.0 没有 package.json "exports" 字段："main" 指向 `./cjs/index.js`（内部逐个
@@ -46,4 +48,52 @@ export const uiVitestPreset = {
       },
     },
   },
+}
+
+// 共享的 Vitest "browser"（Playwright Chromium）project 配置（`@ddmc-ds/ui/vitest-preset` 的
+// `uiBrowserProject`）。`packages/ui`、`packages/biz`（后续 `packages/blocks`、`packages/page`）的
+// `vitest.config.ts` 都用它，只有 `plugins`（`react()`/`tailwindcss()`，每个包各自 import 自己的
+// 插件实例，不能共享同一份实例）和 `setupFiles`（ui 用相对路径 `./src/styles.css`，其余包用包名
+// `@ddmc-ds/ui/styles.css`）留在各自的 `vitest.config.ts` 里，其余全部收在这里：
+//
+// ```ts
+// import { uiBrowserProject } from '@ddmc-ds/ui/vitest-preset'
+// // ...
+// {
+//   plugins: [react(), tailwindcss()],
+//   ...uiBrowserProject({ setupFiles: ['@ddmc-ds/ui/styles.css'] }),
+// }
+// ```
+//
+// 截图像素比例必须是 1:1（CSS px = PNG px），下次要跟 Figma 逐像素比对时这个前提不能破——
+// Vitest 浏览器模式默认会给 Playwright 开一个较小的浏览器视口，测试代码里 `page.viewport(375, 812)`
+// 设置的是"测试内容"的视口，跑在编排页面内嵌的 iframe 里；当外层 Playwright 视口不够放下这个 iframe
+// （加上编排页面自身的 UI）时，编排页面会把 iframe 整体缩小以适应窗口——截图这块 iframe 得到的 PNG
+// 就带上了这个缩放（实测约 0.888 倍：72px 的元素截出来只有 64px）。用 `playwright()` 的
+// `contextOptions.viewport` 把外层 Playwright 视口显式设大（1280×960，比项目里用到的最大内容视口
+// 375×812 宽裕很多），编排页面就不再需要缩放 iframe，`packages/ui/test/browser/screenshot-scale.test.tsx`
+// 断言的就是这件事。
+export function uiBrowserProject({ setupFiles }: { setupFiles: string[] }) {
+  return {
+    // 避免首次运行时 Vite 依赖预打包中途发现新依赖触发 reload（vitest 会提示 "may cause tests
+    // to fail, lead to flaky behaviour"）；这里的包都是浏览器测试必然会用到的。
+    // antd-mobile 必须预打包（而不是等 Vite 运行中发现），否则它内部引用的 react 会被单独
+    // 打成另一份 chunk，和应用自己这份 react 实例不是同一个单例，导致 antd-mobile 组件内部
+    // 调用 useContext/useState 等 hook 报 "Invalid hook call" / "Cannot read properties of
+    // null (reading 'useContext')"（两份 react 各自的 dispatcher 对不上）。
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-dev-runtime', 'zod', 'antd-mobile', 'antd-mobile/es/locales/zh-CN.js'],
+    },
+    test: {
+      name: 'browser',
+      include: ['test/browser/**/*.test.tsx'],
+      setupFiles,
+      browser: {
+        enabled: true,
+        headless: true,
+        provider: playwright({ contextOptions: { viewport: { width: 1280, height: 960 } } }),
+        instances: [{ browser: 'chromium' as const }],
+      },
+    },
+  }
 }

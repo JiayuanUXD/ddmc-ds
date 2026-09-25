@@ -16,3 +16,22 @@ DDMC 设计系统的基础组件包。三个入口：
   ```
 
   具体原理见 `vitest-preset.ts` 顶部注释。
+
+  同一个文件还导出 `uiBrowserProject({ setupFiles })`：共享的 Vitest "browser"（Playwright Chromium）
+  project 配置，`packages/ui`、`packages/biz`（后续 `packages/blocks`、`packages/page`）的
+  `vitest.config.ts` 都用它，只有 `plugins`（各包各自 import 自己的 `react()`/`tailwindcss()` 插件
+  实例）和 `setupFiles`（各包引入自己样式表的路径不同）留在各自的 `vitest.config.ts` 里：
+
+  ```ts
+  import { uiBrowserProject } from '@ddmc-ds/ui/vitest-preset'
+  // ...
+  {
+    plugins: [react(), tailwindcss()],
+    ...uiBrowserProject({ setupFiles: ['@ddmc-ds/ui/styles.css'] }),
+  }
+  ```
+
+  这里面把 Playwright 的外层浏览器视口显式设成 1280×960（比项目里用到的最大内容视口 375×812 宽裕
+  很多），保证截图像素比例是 1:1（CSS px = PNG px）——不设的话 Vitest 浏览器模式的编排页面会把测试
+  内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
+  断言的就是这个前提。
