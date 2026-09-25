@@ -25,8 +25,18 @@ export interface ActionRunContext {
   event?: Record<string, unknown>
 }
 
-/** 运行时动作失败复用的错误编号：ref 解析失败三种沿用校验器的编号；未知状态/浮层是运行时特有场景 */
-export type ActionRunErrorCode = 'E_MOCK_MISSING' | 'E_ASSET_MISSING' | 'E_ASSET_PATH' | 'E_VAR_UNKNOWN' | 'E_STATE_UNKNOWN' | 'E_ACTION_TARGET'
+/** 运行时动作失败复用的错误编号：ref 解析失败几种（含 final-fix D2 新增的 E_MOCK_CYCLE）沿用
+ * 校验器/refs.ts 的编号；未知状态/浮层是运行时特有场景；E_STATE_OVERLAY（final-fix D5）复用校验器
+ * 静态检查同一件事时用的编号——状态自己的 overlay 字段指向不存在的浮层。 */
+export type ActionRunErrorCode =
+  | 'E_MOCK_MISSING'
+  | 'E_MOCK_CYCLE'
+  | 'E_ASSET_MISSING'
+  | 'E_ASSET_PATH'
+  | 'E_VAR_UNKNOWN'
+  | 'E_STATE_UNKNOWN'
+  | 'E_STATE_OVERLAY'
+  | 'E_ACTION_TARGET'
 
 export interface ActionRunError {
   /** 出错动作在这批动作数组里的下标；调用方已知前缀（如 `/slots/footer/0/on/add`），据此拼出精确的
@@ -99,6 +109,16 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
           break
         }
         const applied = applyState(ctx.config, action.state)
+        // final-fix D5：状态自己声明的 overlay 字段静态校验器会查（validate.ts 的 E_STATE_OVERLAY），
+        // 但运行时没有强制先跑过校验器——一个没跑过 check-pages 的页面配置、或校验之后又手改了
+        // overlays 的场景，applyState 本身并不知道 action.state 声明的浮层还在不在。openOverlay
+        // 动作已经在下面校验目标浮层是否存在，这里补上同一件事：目标浮层不存在时整个 setState
+        // 视为失败（不生效任何 vars/patch/overlay，与 openOverlay 失败时的处理一致），不静默地
+        // 把 vars/patch 换过去、只留下一个打不开的浮层名。
+        if (applied.overlay !== undefined && !ctx.config.overlays?.[applied.overlay]) {
+          error = { index, code: 'E_STATE_OVERLAY', message: `状态「${action.state}」指向不存在的浮层：${applied.overlay}` }
+          break
+        }
         vars = applied.vars
         patch = applied.patch
         overlay = applied.overlay ?? null

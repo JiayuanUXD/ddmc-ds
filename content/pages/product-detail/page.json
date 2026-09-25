@@ -4,7 +4,7 @@
   "title": "商品详情",
   "dsVersion": "0.1.0",
   "template": { "type": "secondary", "props": { "header": "immersive" } },
-  "vars": { "cartCount": 2 },
+  "vars": { "cartCount": 2, "favorited": false },
   "slots": {
     "content": [
       {
@@ -15,12 +15,19 @@
           "totalCount": { "$mock": "product.gallery.totalCount" },
           "anchors": { "$mock": "product.gallery.anchors" },
           "careGuide": { "$mock": "product.gallery.careGuide" }
+        },
+        "on": {
+          "careGuidePress": [{ "action": "navigate", "to": "养护手册" }]
         }
       },
       {
         "id": "summary",
         "type": "ProductSummary",
-        "props": { "$mock": "product.summary" }
+        "props": { "$mock": "product.summary" },
+        "on": {
+          "beltPress": [{ "action": "navigate", "to": "品质之爱" }],
+          "specPress": [{ "action": "navigate", "to": "商品规格" }]
+        }
       },
       {
         "id": "promo",
@@ -33,19 +40,25 @@
       {
         "id": "service",
         "type": "ServiceBar",
-        "props": { "$mock": "service" }
+        "props": { "$mock": "service" },
+        "on": {
+          "press": [{ "action": "navigate", "to": "服务说明" }]
+        }
       }
     ],
     "footer": [
       {
         "id": "cta",
         "type": "BottomActionBar",
-        "props": { "cartCount": { "$var": "cartCount" } },
+        "props": { "cartCount": { "$var": "cartCount" }, "favorited": { "$var": "favorited" } },
         "on": {
           "add": [
             { "action": "increment", "var": "cartCount" },
             { "action": "toast", "text": "已加入购物车" }
-          ]
+          ],
+          "favorite": [{ "action": "toggle", "var": "favorited" }],
+          "cart": [{ "action": "navigate", "to": "购物车" }],
+          "assistant": [{ "action": "navigate", "to": "AI 助手" }]
         }
       }
     ]
@@ -55,15 +68,34 @@
       "template": { "type": "sheet", "props": { "title": "优惠", "height": "max85" } },
       "slots": {
         "content": [
-          { "id": "estimate-single", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.single" } },
-          { "id": "estimate-multi", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.multi" } },
+          { "id": "estimateSingle", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.single" } },
+          { "id": "estimateMulti", "type": "PriceEstimate", "props": { "$mock": "coupon.estimate.multi" } },
           {
             "id": "activities",
             "type": "PromoActivities",
-            "props": { "activities": { "$mock": "coupon.activities" } }
+            "props": { "activities": { "$mock": "coupon.activities" } },
+            "on": {
+              "viewAll": [{ "action": "navigate", "to": "全部优惠" }]
+            }
           },
-          { "id": "member-coupons", "type": "CouponList", "props": { "$mock": "coupon.memberCoupons" } },
-          { "id": "available-coupons", "type": "CouponList", "props": { "$mock": "coupon.availableCoupons" } }
+          {
+            "id": "memberCoupons",
+            "type": "CouponList",
+            "props": { "$mock": "coupon.memberCoupons" },
+            "on": {
+              "claim": [{ "action": "toast", "text": "领取成功" }],
+              "scopePress": [{ "action": "navigate", "to": "适用商品" }]
+            }
+          },
+          {
+            "id": "availableCoupons",
+            "type": "CouponList",
+            "props": { "$mock": "coupon.availableCoupons" },
+            "on": {
+              "claim": [{ "action": "toast", "text": "领取成功" }],
+              "scopePress": [{ "action": "navigate", "to": "适用商品" }]
+            }
+          }
         ]
       }
     }

@@ -23,6 +23,7 @@ const config: PageConfig = {
   states: {
     boosted: { label: '加成', vars: { count: 100 }, patch: { x: { a: 1 } }, overlay: 'detail' },
     plain: { label: '朴素' },
+    badOverlay: { label: '坏浮层状态', overlay: 'doesNotExist' },
   },
 }
 
@@ -152,6 +153,16 @@ describe('runActions：动作失败不抛异常，用 error 字段上报（fix r
     expect(result.error).toBeDefined()
     expect(result.error!.index).toBe(0)
     expect(result.error!.code).toBe('E_ACTION_TARGET')
+    expect(result.overlay).toBeUndefined()
+  })
+
+  it('setState 指向的状态本身声明了一个不存在的浮层：不抛异常，error.code 是 E_STATE_OVERLAY（final-fix D5），整个 setState 视为失败（不是"vars 生效、浮层没打开"的中间态）', () => {
+    const result = runActions([{ action: 'setState', state: 'badOverlay' }], { config, vars: { count: 0 }, content })
+    expect(result.error).toBeDefined()
+    expect(result.error!.index).toBe(0)
+    expect(result.error!.code).toBe('E_STATE_OVERLAY')
+    expect(result.vars).toEqual({ count: 0 })
+    expect(result.patch).toBeUndefined()
     expect(result.overlay).toBeUndefined()
   })
 
