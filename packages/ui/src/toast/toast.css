@@ -24,8 +24,10 @@
   border-radius: var(--toast-radius);
   /* backdrop-filter 需要 blur() 包一层——var() 本身只能替换到某个属性的（部分）取值，函数名不能
    * 拆进变量里；被替换的 --toast-blur 仍然是纯 dimension（2px），没有写死数值。 */
+  /* 只写标准属性：Lightning CSS（Vite 8 默认 CSS 压缩器）遇到手写的同值「带前缀 + 标准」一对时
+   * 只保留 -webkit- 版本（与目标浏览器无关），Chromium 因此丢失模糊效果；只写标准属性时它会按
+   * 目标浏览器自动补上 -webkit- 前缀并保留标准属性。 */
   backdrop-filter: blur(var(--toast-blur));
-  -webkit-backdrop-filter: blur(var(--toast-blur));
   font: var(--toast-text);
   max-width: var(--toast-max-width);
 }
