@@ -1,27 +1,23 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/优惠券列表区/index.tsx`。
-// 字段与 @ddmc-ds/biz 的 CouponCard 契约保持同名同形（多一个 id，事件载荷用它标识具体是哪一张券）。
+//
+// 优惠券项 schema 直接复用 @ddmc-ds/biz 的 CouponCard 契约字段定义（同一个 zod 实例，
+// final-fix-C C2）：CouponCard 每个字段有什么取值范围、什么中文说明，只在
+// coupon-card.contract.ts 里维护一份；这里以前手工抄了一份"同名同形"的拷贝，字段名和类型没错，
+// 但 label/description 文案各自维护，已经悄悄漂出几处不一致（如 "type""memberBadge" 的说明）。
+// 用对象解构 + 剩余属性把 CouponCard 的字段整体接过来，比逐个 `.pick()` 更彻底：以后 CouponCard
+// 新增字段会自动出现在这里，不需要记得同步维护一份清单。
+// 排除的三个字段：onButtonPress/onScopePress 是 CouponCard 单卡片的事件回调，列表场景改由楼层
+// 自己的 claim/scopePress 事件表达（见 index.tsx 的 render）；className 是单卡片的类名，列表项
+// 不需要单独设置。额外加一个列表专属的 id（事件载荷用它标识具体是哪一张券）。
 import { z } from 'zod'
+import { couponCardContract } from '@ddmc-ds/biz/contracts'
 import type { BlockDef } from '../define.js'
 
-const TYPES = ['member', 'regular'] as const
-const BUTTONS = ['use', 'claim', 'expand', 'none'] as const
+const { onButtonPress, onScopePress, className, ...couponItemFields } = couponCardContract.props.shape
 
 const couponItemSchema = z.object({
   id: z.string().meta({ label: '优惠券 id', description: '事件载荷 { couponId } 使用此值，页面内建议保持唯一' }),
-  type: z.enum(TYPES).optional().meta({ label: '类型', description: '透传给 CouponCard；member=会员券，regular=普通券，默认 regular' }),
-  amount: z.string().meta({ label: '面额', description: '面额数字，不要自己带 ¥' }),
-  threshold: z.string().meta({ label: '使用门槛', description: '如"满 55 元使用"' }),
-  title: z.string().meta({ label: '标题' }),
-  memberBadge: z.boolean().optional().meta({ label: '绿卡角标', description: '仅会员券使用，默认 false' }),
-  remainingHint: z.string().optional().meta({ label: '剩余提示', description: '如"剩 3 天"' }),
-  expiry: z.string().meta({ label: '有效期', description: '如"有效期至 2026-08-31 23:59"' }),
-  note: z.string().optional().meta({ label: '说明', description: '会员券专属说明文字，如"已膨胀"' }),
-  scope: z.string().optional().meta({ label: '使用范围' }),
-  button: z.enum(BUTTONS).optional().meta({
-    label: '按钮',
-    description: 'use=去使用，claim=立即领取，expand=立即膨胀，none=无按钮；默认 use',
-  }),
-  expanded: z.boolean().optional().meta({ label: '已膨胀', description: '仅会员券使用，默认 false' }),
+  ...couponItemFields,
 })
 
 export const couponListProps = z.object({
