@@ -5,7 +5,9 @@
   "version": "0.1.0",
   "exports": {
     ".": "./src/index.ts",
-    "./contracts": "./src/contracts.ts"
+    "./contracts": "./src/contracts.ts",
+    "./blocks/*": "./src/*/index.tsx",
+    "./templates/*": "./src/templates/*/index.tsx"
   },
   "scripts": {
     "test": "vitest run",

@@ -252,6 +252,9 @@
   --title-tag-gradient-new: linear-gradient(90deg, #9DFF4C, #CBF529);
   --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --viewer-outline-color: #FF2D9E;
+  --viewer-screen-width-390: 390px;
+  --viewer-toolbar-height: 56px;
   --z-base: 0;
   --z-overlay: 100;
   --z-sheet: 200;

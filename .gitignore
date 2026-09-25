@@ -10,3 +10,4 @@ tools/figma/.cache/
 .superpowers/
 .vitest-attachments/
 dist-manifest/
+dist-html/

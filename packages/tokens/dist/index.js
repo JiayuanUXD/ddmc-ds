@@ -349,6 +349,11 @@ export const vars = {
     "textLg": "var(--title-tag-text-lg)",
     "textSm": "var(--title-tag-text-sm)"
   },
+  "viewer": {
+    "outlineColor": "var(--viewer-outline-color)",
+    "screenWidth390": "var(--viewer-screen-width-390)",
+    "toolbarHeight": "var(--viewer-toolbar-height)"
+  },
   "z": {
     "base": "var(--z-base)",
     "overlay": "var(--z-overlay)",
@@ -1155,6 +1160,11 @@ export const values = {
       "lineHeight": "11px",
       "fontWeight": 500
     }
+  },
+  "viewer": {
+    "outlineColor": "#FF2D9E",
+    "screenWidth390": "390px",
+    "toolbarHeight": "56px"
   },
   "z": {
     "base": 0,
@@ -1973,6 +1983,11 @@ export const values = {
         "lineHeight": "11px",
         "fontWeight": 500
       }
+    },
+    "viewer": {
+      "outlineColor": "#FF2D9E",
+      "screenWidth390": "390px",
+      "toolbarHeight": "56px"
     }
   }
 }

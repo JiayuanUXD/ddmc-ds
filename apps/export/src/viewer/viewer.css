@@ -1,0 +1,20 @@
+@import '@ddmc-ds/ui/styles.css';
+
+/* @ddmc-ds/ui/styles.css 只声明了 ui/biz/blocks 的 @source；查看器自己的源码目录（本包 src/）
+   保险起见显式补一条，不完全依赖 Tailwind 对项目文件的自动探测 */
+@source '../';
+
+/* 楼层轮廓开关：给查看器根节点加 data-ddmc-outline 后，高亮页面里全部 [data-ddmc-block] 元素。
+   轮廓颜色没有语义色适用（品牌/状态/会员色都带业务含义），登记为组件值 viewer.outline-color；
+   轮廓宽度复用已有的语义尺寸 space-2，不单独登记。 */
+[data-ddmc-outline] [data-ddmc-block] {
+  outline: var(--space-2) solid var(--viewer-outline-color);
+}
+
+/* 屏宽切换：DeviceProvider 与 secondary 骨架都用 vars.layout.screen.width 设置手机框宽度，
+   而 vars.layout.screen.width 本身就是对 --layout-screen-width 的引用（见
+   packages/tokens/dist/index.js）。在包着 PageView 的容器上按开关重新声明这个变量，
+   由 CSS 变量的层叠机制让容器内的手机框跟着变宽，不需要改 @ddmc-ds/ui 或 @ddmc-ds/blocks。 */
+[data-viewer-screen='390'] {
+  --layout-screen-width: var(--viewer-screen-width-390);
+}
