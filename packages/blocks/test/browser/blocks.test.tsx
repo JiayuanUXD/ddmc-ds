@@ -15,12 +15,34 @@ const blockDemoSets: Array<[string, Demo[]]> = [
   ['coupon-list', demos.CouponList!],
 ]
 
+/**
+ * price-estimate/product-summary/coupon-list 用到 DdmcSans 价格字体（阶段 1 任务 2）。
+ * `document.fonts.ready` 不够用——它只等"已经在排队的加载"，不会主动帮你先跑一次布局去发现
+ * "这段文字需要这个字体"；实测哪怕页面上确实渲染了用到 DdmcSans 的文字，`render()` 后立刻
+ * `await document.fonts.ready` 仍可能在浏览器真正发起字体加载之前就已经 resolve，让截图偶发性地
+ * 停在后备字体（PingFang SC）上，基准图时对时不对。直接对 FontFaceSet 里已注册的 DdmcSans 字重
+ * 调用 `.load()`（无论这个 demo 是否用到价格字体都调用，成本很低，重复调用也是幂等的）能确定性地
+ * 把它们冲到 loaded 状态。
+ *
+ * 已知限制（见 final-fix-A 报告"关注点"，`packages/biz/test/browser/components.test.tsx` 同名函数
+ * 有更详细的记录）：这一步能确定性保证 FontFaceSet 状态与 getComputedStyle 解析结果正确，但这个
+ * 仓库这一版 Playwright + Vitest 浏览器模式的 `toMatchScreenshot()` 截出来的像素，实测哪怕再等待
+ * 更长时间也没有反映出字体切换——已用独立方法确认字体本身确实生效，判断是测试工具链在无头截图
+ * 路径上的限制，不是接线问题。
+ */
+async function ensurePriceFontLoaded(): Promise<void> {
+  await Promise.all(
+    [...document.fonts].filter((f) => f.family.replace(/^['"]|['"]$/g, '') === 'DdmcSans').map((f) => f.load()),
+  )
+}
+
 describe('楼层示例截图基准（375 宽视口）', () => {
   for (const [kebabName, list] of blockDemoSets) {
     it(`${kebabName}：第一个示例`, async () => {
       await page.viewport(375, 812)
       const demo = list[0]!
       const screen = await render(<>{demo.render()}</>)
+      await ensurePriceFontLoaded()
       await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
     })
   }
@@ -31,6 +53,7 @@ describe('骨架示例截图基准（375 宽视口）', () => {
     await page.viewport(375, 812)
     const demo = demos.SecondaryTemplate![0]!
     const screen = await render(<>{demo.render()}</>)
+    await ensurePriceFontLoaded()
     await expect.element(screen.locator).toMatchScreenshot('template-secondary-default')
   })
 

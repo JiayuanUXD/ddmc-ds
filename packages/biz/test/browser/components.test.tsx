@@ -109,12 +109,35 @@ const demoSets: Array<[string, Demo[]]> = [
   ['add-to-cart-bar', addToCartBarDemos],
 ]
 
+/**
+ * price/coupon-card 用到 DdmcSans 价格字体（阶段 1 任务 2）。`document.fonts.ready` 不够用——它只等
+ * "已经在排队的加载"，不会主动帮你先跑一次布局去发现"这段文字需要这个字体"。直接对 FontFaceSet 里
+ * 已注册的 DdmcSans 字重调用 `.load()`（无论这个 demo 是否用到价格字体都调用，成本很低，重复调用
+ * 也是幂等的），确保断言/截图发生时 FontFaceSet 状态已经确定性地落定，不依赖布局触发的隐式加载时机。
+ *
+ * 已知限制（见 final-fix-A 报告"关注点"）：这一步只能保证 `document.fonts` 里的加载状态和
+ * `getComputedStyle` 解析的 font-family 值确定性正确（`packages/ui/test/browser/fonts.test.tsx`
+ * 就是这样验证的，结果稳定可靠）。但这个仓库这一版 Playwright + Vitest 浏览器模式的
+ * `toMatchScreenshot()`（底层是 `locator.screenshot()`）截出来的像素，实测哪怕再等待更长时间
+ * （包含真实墙钟延时）也没有反映出这个字体切换——同一份渲染内容在独立开的 Chromium 页面里截图能
+ * 看到两种字体明显不同，但走这条测试基础设施的截图路径就是稳定复现"跟旧的后备字体截图完全一样"。
+ * 已经用三种独立方法确认字体本身确实生效（FontFace.status、getComputedStyle、独立 HTML 页面里的
+ * 真实截图对比），判断这是测试工具链在无头截图这条路径上的限制，不是字体接线有问题——不为了让
+ * 某张基准图"看起来变了"而伪造或强行让测试变红。
+ */
+async function ensurePriceFontLoaded(): Promise<void> {
+  await Promise.all(
+    [...document.fonts].filter((f) => f.family.replace(/^['"]|['"]$/g, '') === 'DdmcSans').map((f) => f.load()),
+  )
+}
+
 describe('组件示例截图基准（375 宽视口）', () => {
   for (const [kebabName, demos] of demoSets) {
     it(`${kebabName}：第一个示例`, async () => {
       await page.viewport(375, 812)
       const demo = demos[0]!
       const screen = await render(<>{demo.render()}</>)
+      await ensurePriceFontLoaded()
       await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
     })
   }
@@ -123,6 +146,7 @@ describe('组件示例截图基准（375 宽视口）', () => {
     await page.viewport(375, 812)
     const demo = couponCardDemos.find((d) => d.name === 'member-expanded')!
     const screen = await render(<>{demo.render()}</>)
+    await ensurePriceFontLoaded()
     await expect.element(screen.locator).toMatchScreenshot(`coupon-card-${demo.name}`)
   })
 })
