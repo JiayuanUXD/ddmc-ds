@@ -1,9 +1,7 @@
 import type { PendingItem } from './pending.js'
 import { buildTokensProvisionalItem } from './seeds-phase1.js'
 
-/** 各阶段固定要确认的项（与普查结果无关） */
-export const SEEDS: Record<number, PendingItem[]> = {
-  0: [
+const PHASE_0: PendingItem[] = [
     {
       id: 'rules.snap',
       phase: 0,
@@ -31,8 +29,15 @@ export const SEEDS: Record<number, PendingItem[]> = {
       summary: '代码标识用英文、中文作显示名；设计变量路径「类别.用途.变体.状态」；各平台名字转换；色阶、语义用途词与字重名称表。',
       ref: 'docs/conventions/naming.md',
     },
-  ],
-  1: [
+  ]
+
+/**
+ * 阶段 1 的固定待确认项：写成函数而不是就地求值的数组字面量——数组里的 `buildTokensProvisionalItem()`
+ * 会读 `packages/tokens/dist/tokens.json`（final-fix E4：以前直接写在 `SEEDS` 对象字面量里，
+ * 意味着单纯 `import { SEEDS }` 就会立刻触发一次磁盘读取，即使调用方只关心阶段 0）。
+ */
+function buildPhase1(): PendingItem[] {
+  return [
     {
       id: 'rules.figmaWriteback',
       phase: 1,
@@ -59,5 +64,16 @@ export const SEEDS: Record<number, PendingItem[]> = {
         '与总体方案 §4.1 的示例不一致，需要设计负责人与 conventions.naming 一并确认。',
       ref: 'docs/conventions/naming.md',
     },
-  ],
+  ]
 }
+
+/**
+ * 各阶段固定要确认的项（与普查结果无关）。阶段 1 用 `Object.defineProperty` 挂一个 getter
+ * （而不是直接把 `buildPhase1()` 的返回值塞进对象字面量）：只有真正访问 `SEEDS[1]`
+ * （`pnpm governance seed/list/check --phase 1`）才会调用 `buildPhase1()` 进而读
+ * `tokens.json`；`import { SEEDS }`、访问 `SEEDS[0]` 都不会触发。类型仍然是
+ * `Record<number, PendingItem[]>`——索引签名对"具体哪些数字键存在"不做静态检查，运行时用
+ * getter 补上 `1` 这个键即可，调用方 `SEEDS[phase] ?? []` 的写法不用改。
+ */
+export const SEEDS: Record<number, PendingItem[]> = { 0: PHASE_0 }
+Object.defineProperty(SEEDS, 1, { enumerable: true, configurable: true, get: buildPhase1 })

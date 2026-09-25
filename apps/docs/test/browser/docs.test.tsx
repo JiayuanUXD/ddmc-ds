@@ -7,14 +7,19 @@ import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 
 describe('设计变量：颜色页', () => {
-  it('展示 color.text.primary 的中文名与「暂定」标记', async () => {
+  it('color.text.primary 这一行同时展示中文名与「暂定」标记（final-fix E4：断言收窄到这一行本身，' +
+    '不是随便哪一行出现「暂定」就算数——页面上其它暂定变量的行不应该让这条用例失真地通过）', async () => {
     const screen = await render(
       <MemoryRouter initialEntries={['/tokens/color']}>
         <App />
       </MemoryRouter>,
     )
-    expect(screen.container.textContent).toContain('文字·主要')
-    expect(screen.container.textContent).toContain('暂定')
+    // ColorPalette.tsx 的 Swatch 把 token.path（如 "color.text.primary"，全局唯一）与
+    // token.label（"文字·主要"）、「暂定」标记渲染在同一个 flex 容器里；用路径文本定位到那一个
+    // 容器节点，再断言中文名和「暂定」都落在这同一行里，而不是笼统地找整个页面的 textContent。
+    const row = screen.getByText('color.text.primary').element().parentElement!
+    expect(row.textContent).toContain('文字·主要')
+    expect(row.textContent).toContain('暂定')
   })
 })
 

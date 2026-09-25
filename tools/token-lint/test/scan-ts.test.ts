@@ -73,6 +73,18 @@ describe('scanTs', () => {
     expect(scan('const getStyle = (): CSSProperties => ({ padding: 8 })')).toEqual(['TL_LENGTH:8'])
   })
 
+  it('声明返回类型为 CSSProperties 的箭头函数，块语句体（{ return {...} }，而不是表达式体）里的写死值同样按样式检查（final-fix E4）', () => {
+    // 用裸数字（而非带单位的字符串）才能真正验证「块语句体箭头函数」这条上下文传播路径：
+    // 带单位的整串长度字符串（如 '12px'）不管在不在样式上下文里都会被 isWholeLength 拦下
+    // （见 checkString 里 `inStyle || isWholeLength(trimmed)`），换成数字字面量后只有
+    // checkStyleNumber 在 inStyle 为 true 时才会报，能真正区分"箭头函数块语句体的 return
+    // 有没有被正确识别为样式上下文"这件事本身。
+    expect(scan('const getStyle = (): CSSProperties => { return { padding: 8 } }')).toEqual(['TL_LENGTH:8'])
+    // 同时保留任务书给出的原始例子（带单位字符串），确认它也确实被拦下——只是不能单独作为
+    // 本条回归的判别依据。
+    expect(scan("const s = (): CSSProperties => { return { width: '12px' } }")).toEqual(['TL_LENGTH:12px'])
+  })
+
   it('声明返回 CSSProperties 的函数：只有被 return 的表达式才算样式上下文，函数体里其余局部变量不算', () => {
     expect(scan('function getStyle(): CSSProperties { const meta = { retries: 1, weight: 3 }; return { padding: 12 } }')).toEqual([
       'TL_LENGTH:12',
