@@ -25,10 +25,11 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import type { ZodRawShape } from 'zod'
 import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
-import { blockContracts, contracts as blocksContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
+import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
-import type { Contract } from '@ddmc-ds/ui/contracts'
+import type { Contract, ContractEvent, ContractFigmaRef, ContractVariant } from '@ddmc-ds/ui/contracts'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const UI_SRC = join(REPO_ROOT, 'packages/ui/src')
@@ -213,14 +214,14 @@ interface ManifestEntry {
   status: string
   summary: string
   propsSchema: unknown
-  variants: unknown[]
-  events: unknown[]
-  figma: unknown
+  variants: ContractVariant[]
+  events: ContractEvent[]
+  figma: ContractFigmaRef | null
   tokens: Array<{ path: string; label: string; cssVar: string }>
 }
 
 function manifestEntryFor(
-  c: Contract<any>,
+  c: Contract<ZodRawShape>,
   dirIndex: Map<string, string>,
   utilityMap: Map<string, TokenEntry>,
   pathMap: Map<string, TokenEntry>,
@@ -331,10 +332,10 @@ export function main(argv: string[], out: Output = console): number {
   const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, utilityMap, pathMap))
   writeFileSync(join(outDir, 'components.json'), `${JSON.stringify(components, null, 2)}\n`)
 
-  const blocksManifest = blocksContracts.map((c) => ({
-    ...manifestEntryFor(c, dirIndex, utilityMap, pathMap),
-    slots: (c as unknown as { slots: string[] }).slots,
-  }))
+  // 用 blockContracts/templateContracts（Record，值带 slots 字段的具体类型）而不是已经合并、
+  // 类型收窄成纯 Contract<ZodRawShape>（不含 slots）的 `blocksContracts` 数组，避免额外的类型断言。
+  const blocksAndTemplates = [...Object.values(blockContracts), ...Object.values(templateContracts)]
+  const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, utilityMap, pathMap), slots: c.slots }))
   writeFileSync(join(outDir, 'blocks.json'), `${JSON.stringify(blocksManifest, null, 2)}\n`)
 
   const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames))
