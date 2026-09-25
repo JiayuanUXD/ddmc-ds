@@ -1,6 +1,6 @@
 // manifest：生成 dist-manifest/{tokens,components,blocks,pages}.json（阶段方案 §6，任务 9 需求 3）。
-// 本脚本用纯 tsx/node 跑，不经过 Vite（裁决 1）：只导入 node 安全入口（@ddmc-ds/page/core、
-// @ddmc-ds/blocks/contracts、@ddmc-ds/ui/contracts、@ddmc-ds/biz/contracts），不导入任何包的主入口。
+// 本脚本用纯 tsx/node 跑，不经过 Vite（裁决 1）：只导入 node 安全入口（@ddmc-ds/blocks/contracts、
+// @ddmc-ds/ui/contracts、@ddmc-ds/biz/contracts），页面配置直接按 JSON 读取，不导入任何包的主入口。
 //
 // 用法：pnpm manifest [--root <content 目录>] [--out <输出目录>]
 //（默认分别是仓库根目录下的 content/ 与 dist-manifest/）

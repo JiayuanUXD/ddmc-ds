@@ -14,8 +14,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `@ddmc-ds/ui`/`@ddmc-ds/blocks` 主入口、antd-mobile、任何 CSS，也不含任何 `node:*` 导入，导出
   `pageConfigSchema`、`resolveRefs`、`applyState`、`validatePage`，以及
   `Registry`/`ContractRegistry`/`ContentSource`/`Issue` 等类型、`collectContentRefs`（final-fix D2）。
-  给不需要 `PageView`、只需要这些纯逻辑的场景用：纯 node/tsx 脚本（`pnpm check:pages`/`pnpm
-  manifest`，`packages/page/scripts/`）用它；`apps/export` 构建期的 Vite 插件
+  给不需要 `PageView`、只需要这些纯逻辑的场景用：纯 node/tsx 脚本 `pnpm check:pages`
+  （`packages/page/scripts/check-pages.ts`）用它（`pnpm manifest` 不用本包入口，直接读页面 JSON）；`apps/export` 构建期的 Vite 插件
   （`apps/export/scripts/page-plugin.ts`，跑在 node 里做导出前校验与内容收集，不是打进浏览器
   bundle 的运行时代码）也用它。原理（为什么要拆出一个不含 antd-mobile 的入口）见
   `packages/blocks/README.md`。
@@ -133,8 +133,9 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 
 ## `scripts/`：`check-pages`、`manifest`
 
-两个纯 tsx/node 脚本（`pnpm check:pages`、`pnpm manifest`），只导入本包的 `core`/`node` 入口与
-`@ddmc-ds/{blocks,ui,biz}/contracts`，不导入任何包的主入口（裁决 1）。`manifest.ts` 的"每页用到的
+两个纯 tsx/node 脚本（`pnpm check:pages`、`pnpm manifest`），不导入任何包的主入口（裁决 1）：
+`check-pages.ts` 导入本包的 `core`/`node` 入口与 `@ddmc-ds/blocks/contracts`；`manifest.ts` 只导入
+`@ddmc-ds/{ui,biz,blocks}/contracts`，页面配置直接按 JSON 读取。`manifest.ts` 的"每页用到的
 组件"扫描（JSX 标签定点展开）抽在 `scripts/component-scan.ts`（`@ddmc-ds/page/component-scan`），
 `apps/export` 的导出期图标子集插件复用同一份，不各写一份（fix round 1 #2）。都支持
 `--root <content 目录>`
