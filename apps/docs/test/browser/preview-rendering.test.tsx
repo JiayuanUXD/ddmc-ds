@@ -1,0 +1,143 @@
+// fix round 1 item 2：几何回归测试，渲染真正的预览路由组件（PreviewComponent/PreviewPage），
+// 加载真实的 docs.css（vitest.config.ts 的浏览器 project setupFiles 现在指向 `./src/docs.css`，
+// 不再是 `@ddmc-ds/ui/styles.css`——否则测试绕开了 docs.css 自己的 @source 配置，测不出这类 bug）。
+// 断言的都是只有 CSS 管线工作正常才会成立的计算几何事实，而不是"元素存在"这种弱断言。
+//
+// fix round 1 item 3：HeroUI 风格的组件预览——ui/biz 示例按内容高度自适应并水平居中，楼层示例保持
+// 375 宽按内容高度自适应，骨架示例保持完整 812 高度。这几个用例渲染完整 `App`（走真实
+// `/components/:name` 路由 + 真实 iframe + postMessage 高度上报），不是直接渲染 PreviewComponent，
+// 因为要验证的正是 ComponentPage 与 iframe 之间的高度通信。
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { App } from '../../src/App.js'
+import { PreviewComponent } from '../../src/preview/PreviewComponent.js'
+import { PreviewPage } from '../../src/preview/PreviewPage.js'
+
+const OLD_FIXED_HEIGHT = 420
+
+async function waitForIframeReady(iframe: HTMLIFrameElement, markerSelector: string): Promise<Document> {
+  return vi.waitFor(
+    () => {
+      const doc = iframe.contentDocument
+      const marker = doc?.querySelector(markerSelector)
+      if (!doc || !marker) throw new Error(`iframe 内容还没加载出 ${markerSelector}`)
+      return doc
+    },
+    { timeout: 5000, interval: 50 },
+  )
+}
+
+describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点条', () => {
+  it('主图区宽高相等（aspect-square），锚点条 position:absolute 且贴住主图底部', async () => {
+    await render(
+      <MemoryRouter initialEntries={['/preview/component/ProductGallery/default']}>
+        <Routes>
+          <Route path="/preview/component/:name/:demo" element={<PreviewComponent />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    const gallery = document.querySelector('[data-ddmc-block="ProductGallery"] .aspect-square') as HTMLElement | null
+    expect(gallery, '应该渲染出 ProductGallery 楼层的正方形主图容器').not.toBeNull()
+    // 主图容器自身必须是 position:relative，锚点条（absolute）才会以它为定位基准，而不是掉到
+    // 更外层（甚至初始包含块）去——这条直接断言不依赖任何巧合的布局对齐。
+    expect(getComputedStyle(gallery!).position).toBe('relative')
+    const galleryRect = gallery!.getBoundingClientRect()
+    expect(galleryRect.width).toBeGreaterThan(0)
+    expect(Math.abs(galleryRect.height - galleryRect.width)).toBeLessThanOrEqual(2)
+
+    const anchorBar = gallery!.querySelector('.right-9.bottom-6') as HTMLElement | null
+    expect(anchorBar, '应该找到锚点条（right-9 bottom-6）').not.toBeNull()
+    expect(getComputedStyle(anchorBar!).position).toBe('absolute')
+    const anchorRect = anchorBar!.getBoundingClientRect()
+    expect(Math.abs(anchorRect.bottom - galleryRect.bottom)).toBeLessThanOrEqual(8)
+  })
+})
+
+describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', () => {
+  it('沉浸式头部 position:absolute 贴顶，HomeIndicator 贴住 812 设备框底部', async () => {
+    await render(
+      <MemoryRouter initialEntries={['/preview/page/product-detail']}>
+        <Routes>
+          <Route path="/preview/page/:id" element={<PreviewPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    const device = document.querySelector('[data-ddmc-device]') as HTMLElement | null
+    expect(device, '应该渲染出 DeviceProvider 的手机框容器').not.toBeNull()
+    // 手机框容器自己必须是 position:relative，否则内部 absolute 定位的沉浸式头部会脱离它，
+    // 落到初始包含块——之后的 top 对齐断言可能因为"设备框恰好也在页面顶部"而巧合通过，
+    // 这条直接断言不依赖任何巧合。
+    expect(getComputedStyle(device!).position).toBe('relative')
+    const deviceRect = device!.getBoundingClientRect()
+    expect(Math.abs(deviceRect.height - 812)).toBeLessThanOrEqual(2)
+
+    const templateRoot = document.querySelector('[data-ddmc-template="secondary"]') as HTMLElement | null
+    expect(templateRoot, '应该渲染出 secondary 骨架的根节点').not.toBeNull()
+    expect(getComputedStyle(templateRoot!).position).toBe('relative')
+
+    const header = templateRoot!.querySelector('.absolute.top-0') as HTMLElement | null
+    expect(header, '应该找到沉浸式头部包裹层（absolute inset-x-0 top-0）').not.toBeNull()
+    expect(getComputedStyle(header!).position).toBe('absolute')
+    const headerRect = header!.getBoundingClientRect()
+    expect(Math.abs(headerRect.top - deviceRect.top)).toBeLessThanOrEqual(2)
+
+    const homeIndicator = document.querySelector('[data-ddmc-component="HomeIndicator"]') as HTMLElement | null
+    expect(homeIndicator, '应该渲染出 HomeIndicator').not.toBeNull()
+    const homeRect = homeIndicator!.getBoundingClientRect()
+    expect(Math.abs(homeRect.bottom - deviceRect.bottom)).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
+  it('ui 层（Button）：预览 iframe 比旧的 420px 固定高度矮，且按钮在 iframe 内水平居中', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/Button']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
+    const doc = await waitForIframeReady(iframe, '[data-ddmc-component="Button"]')
+
+    await vi.waitFor(() => {
+      expect(iframe.getBoundingClientRect().height).toBeLessThan(OLD_FIXED_HEIGHT)
+    })
+
+    const button = doc.querySelector('[data-ddmc-component="Button"]') as HTMLElement
+    const buttonRect = button.getBoundingClientRect()
+    const innerWidth = doc.documentElement.clientWidth
+    const buttonCenterX = buttonRect.left + buttonRect.width / 2
+    expect(Math.abs(buttonCenterX - innerWidth / 2)).toBeLessThanOrEqual(2)
+  })
+
+  it('楼层层（ProductGallery）：预览 iframe 保持 375 宽、按内容高度自适应（不是固定 420）', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/ProductGallery']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
+    await waitForIframeReady(iframe, '[data-ddmc-block="ProductGallery"]')
+
+    await vi.waitFor(() => {
+      const height = iframe.getBoundingClientRect().height
+      // 默认示例的主图是正方形（≈375），比旧的固定 420 矮，且明显不是「被夹到最小高度」。
+      expect(height).toBeLessThan(OLD_FIXED_HEIGHT)
+      expect(height).toBeGreaterThan(200)
+    })
+    expect(iframe.getBoundingClientRect().width).toBeCloseTo(375, 0)
+  })
+
+  it('骨架层（SecondaryTemplate）：预览 iframe 保持完整 812 高度，不按内容裁剪', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/SecondaryTemplate']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
+    await waitForIframeReady(iframe, '[data-ddmc-template="secondary"]')
+    expect(iframe.getBoundingClientRect().height).toBeCloseTo(812, 0)
+  })
+})

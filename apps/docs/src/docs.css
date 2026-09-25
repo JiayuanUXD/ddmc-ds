@@ -1,11 +1,11 @@
-@import 'tailwindcss';
-@import '@ddmc-ds/tokens/theme.css';
-@import '@ddmc-ds/tokens/tokens.css';
+/* fix round 1 item 1：曾经在这里直接写 `@source '../../ui/src'` 等三行，从 apps/docs/src/ 解析
+ * 出去是 apps/{ui,biz,blocks}/src——三个都不存在（真正的包在 packages/ 下）。改成跟
+ * apps/export/src/viewer/viewer.css 一样的写法：只 `@import '@ddmc-ds/ui/styles.css'`，它自己的
+ * `@source` 已经用相对自己文件位置的正确路径（packages/{ui,biz,blocks}/src）声明过，不用在每个
+ * 消费方各自重复一遍、也不用各自算一次相对路径。 */
+@import '@ddmc-ds/ui/styles.css';
 
 @source '.';
-@source '../../ui/src';
-@source '../../biz/src';
-@source '../../blocks/src';
 
 /*
  * rules.md 经 marked 渲染成原生标签（h1/p/table/code…），这里补一份最基本的排版样式，

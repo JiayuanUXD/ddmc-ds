@@ -26,3 +26,14 @@ export function findContract(name: string): Contract<ZodRawShape> | undefined {
 export function contractsByLayer(layer: Layer): Contract<ZodRawShape>[] {
   return allContracts.filter((c) => c.layer === layer).sort((a, b) => a.label.localeCompare(b.label, 'zh-Hans-CN'))
 }
+
+/**
+ * 骨架（模板）契约名集合：骨架和楼层共用同一个 `layer: 'block'`，契约本身分不出"这是骨架还是楼层"，
+ * 只能反过来看它是否出现在 `@ddmc-ds/blocks` 的 `templates` 注册表里（fix round 1 item 3：
+ * 组件预览要按"ui/biz"/"楼层"/"骨架"三种尺寸行为区分，骨架保持完整 812 高度不裁剪）。
+ */
+const TEMPLATE_CONTRACT_NAMES = new Set(Object.values(templates).map((t) => t.name))
+
+export function isTemplateContract(name: string): boolean {
+  return TEMPLATE_CONTRACT_NAMES.has(name)
+}

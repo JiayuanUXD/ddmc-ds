@@ -18,6 +18,22 @@ describe('设计变量：颜色页', () => {
   })
 })
 
+describe('设计变量：圆角页——非尺寸值不当边框圆角画', () => {
+  it('radius.smoothing（超椭圆平滑度，type: number）渲染成数值行，不是圆角示例形状', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/tokens/radius']}>
+        <App />
+      </MemoryRouter>,
+    )
+    // fix round 1 item 4：0.6 没有单位，塞进 style.borderRadius 会被浏览器直接忽略（渲染成直角方块，
+    // 视觉上没有意义）。这里断言不存在任何引用 --radius-smoothing 的内联样式。
+    expect(document.querySelector('[style*="--radius-smoothing"]')).toBeNull()
+    expect(screen.container.textContent).toContain('圆角·平滑度')
+    expect(screen.container.textContent).toContain('0.6')
+    expect(screen.container.textContent).toContain('超椭圆平滑度')
+  })
+})
+
 describe('组件页：Button', () => {
   it('参数表展示中文参数名', async () => {
     const screen = await render(

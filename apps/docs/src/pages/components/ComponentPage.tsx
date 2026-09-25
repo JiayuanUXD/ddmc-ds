@@ -4,11 +4,12 @@
 import { vars } from '@ddmc-ds/tokens'
 import { Pressable } from '@ddmc-ds/ui'
 import { marked } from 'marked'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
-import { allDemos, findContract } from '../../data/registry.js'
+import { allDemos, findContract, isTemplateContract } from '../../data/registry.js'
 import { rulesMdFor } from '../../data/rules.js'
+import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/PreviewComponent.js'
 import type { PropsTableSchema } from './PropsTable.js'
 import { PropsTable } from './PropsTable.js'
 
@@ -23,16 +24,38 @@ export function ComponentPage() {
   const contract = name ? findContract(name) : undefined
   const demos = (name && allDemos[name]) || []
   const [demoIndex, setDemoIndex] = useState(0)
+  const activeDemo = demos[demoIndex] ?? demos[0]
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [contentHeight, setContentHeight] = useState<number | undefined>(undefined)
 
   const rulesMd = contract ? rulesMdFor(contract.name) : undefined
   const rulesHtml = useMemo(() => (rulesMd ? renderMarkdown(rulesMd) : undefined), [rulesMd])
+
+  // fix round 1 item 3：iframe 里的 PreviewComponent 通过 postMessage 上报自己实际渲染内容的高度
+  // （不是 DeviceProvider 固定的 812），这里收下来设成 iframe 的高度，做出"按内容自适应"的效果。
+  // 切换契约/示例时先清空，避免残留上一个示例的高度（新 iframe 还没上报之前，退回最小高度）。
+  useEffect(() => {
+    setContentHeight(undefined)
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return
+      const data = event.data as { type?: string; height?: number } | null
+      if (data?.type === PREVIEW_HEIGHT_MESSAGE && typeof data.height === 'number') setContentHeight(data.height)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [contract?.name, activeDemo?.name])
 
   if (!contract) {
     return <p className="type-standard-14 text-secondary">未找到组件「{name}」。</p>
   }
 
   const usedTokens = usedTokensFor(contract.name)
-  const activeDemo = demos[demoIndex] ?? demos[0]
+  const isTemplate = isTemplateContract(contract.name)
+  const previewHeight = isTemplate
+    ? vars.layout.screen.height
+    : contentHeight !== undefined
+      ? `${contentHeight}px`
+      : vars.docs.componentPreviewMinHeight
 
   return (
     <div className="flex flex-col gap-32">
@@ -84,9 +107,14 @@ export function ComponentPage() {
             </div>
             {activeDemo && (
               <iframe
+                ref={iframeRef}
                 title="组件预览"
                 src={`/preview/component/${contract.name}/${activeDemo.name}`}
-                style={{ width: vars.layout.screen.width, height: vars.docs.componentPreviewHeight }}
+                style={{
+                  width: vars.layout.screen.width,
+                  height: previewHeight,
+                  minHeight: isTemplate ? undefined : vars.docs.componentPreviewMinHeight,
+                }}
                 className="rounded-12 border border-default"
               />
             )}

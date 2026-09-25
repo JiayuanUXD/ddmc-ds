@@ -18,6 +18,23 @@ function RadiusItem({ token }: { token: TokenEntry }) {
   )
 }
 
+// fix round 1 item 4：`radius.smoothing` 是超椭圆平滑度系数（type: number，值 0.6，没有单位），
+// 不是边框圆角像素值——塞进 borderRadius 会被浏览器当无效值直接忽略（渲染成直角方块，看不出任何
+// 意义）。圆角阶梯只把 `type === 'dimension'` 的条目画成形状，其余非尺寸值单独列成数值行。
+function RadiusValueRow({ token }: { token: TokenEntry }) {
+  return (
+    <div className="flex w-full flex-wrap items-center justify-between gap-16 border-b border-subtle py-12">
+      <div>
+        <div className="type-standard-12 text-primary">{token.label}</div>
+        <div className="type-standard-11 text-tertiary">
+          {token.path} · {String(token.value)} · 数值型，超椭圆平滑度系数，不是边框圆角像素值
+        </div>
+      </div>
+      <ProvisionalBadge token={token} />
+    </div>
+  )
+}
+
 function ShadowItem({ token }: { token: TokenEntry }) {
   return (
     <div className="flex flex-col items-center gap-12 p-24">
@@ -42,11 +59,22 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
       </div>
     )
   }
+  const shapeTokens = radiusTokens.filter((t) => t.type === 'dimension')
+  const valueTokens = radiusTokens.filter((t) => t.type !== 'dimension')
   return (
-    <div className="flex flex-wrap gap-16">
-      {radiusTokens.map((t) => (
-        <RadiusItem key={t.path} token={t} />
-      ))}
+    <div className="flex flex-col gap-24">
+      <div className="flex flex-wrap gap-16">
+        {shapeTokens.map((t) => (
+          <RadiusItem key={t.path} token={t} />
+        ))}
+      </div>
+      {valueTokens.length > 0 && (
+        <div className="flex flex-col">
+          {valueTokens.map((t) => (
+            <RadiusValueRow key={t.path} token={t} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

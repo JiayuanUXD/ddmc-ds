@@ -62,7 +62,7 @@
   --coupon-card-stamp-color: #F0CB72;
   --coupon-card-stamp-rotation: -18.5;
   --coupon-card-stamp-size: 40px;
-  --docs-component-preview-height: 420px;
+  --docs-component-preview-min-height: 96px;
   --docs-content-max-width: 840px;
   --docs-sidebar-width: 260px;
   --docs-top-nav-height: 56px;

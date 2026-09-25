@@ -94,7 +94,7 @@ export const vars = {
     "stampSize": "var(--coupon-card-stamp-size)"
   },
   "docs": {
-    "componentPreviewHeight": "var(--docs-component-preview-height)",
+    "componentPreviewMinHeight": "var(--docs-component-preview-min-height)",
     "contentMaxWidth": "var(--docs-content-max-width)",
     "sidebarWidth": "var(--docs-sidebar-width)",
     "topNavHeight": "var(--docs-top-nav-height)"
@@ -618,7 +618,7 @@ export const values = {
     "1-5": "1.5px"
   },
   "docs": {
-    "componentPreviewHeight": "420px",
+    "componentPreviewMinHeight": "96px",
     "contentMaxWidth": "840px",
     "sidebarWidth": "260px",
     "topNavHeight": "56px"
@@ -1885,7 +1885,7 @@ export const values = {
       "stampSize": "40px"
     },
     "docs": {
-      "componentPreviewHeight": "420px",
+      "componentPreviewMinHeight": "96px",
       "contentMaxWidth": "840px",
       "sidebarWidth": "260px",
       "topNavHeight": "56px"
