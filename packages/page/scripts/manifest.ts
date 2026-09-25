@@ -29,9 +29,18 @@
 //      "aaa.bbb.c-d" 去匹配 tokens.json 条目的 `path`（覆盖组件值，它们没有生成 utilities，
 //      只能通过 vars.* 内联样式消费）。
 //   三种途径命中的条目取并集，按 path 排序去重。`space.<n>`/`size.<n>` 是同一个 `dimension.<n>`
-//   的两个别名、themeKey 完全相同（如 `space.9`/`size.9` 都是 spacing/9），无法从类名本身分辨内容
-//   作者当初想引用哪一个别名；按 path 的字母序取第一个命中的条目（"size" < "space"），这两个别名
-//   取值/cssVar 完全相同，只是清单里显示哪一个名字的问题，不影响准确性。
+//   的两个别名、themeKey 完全相同（如 `space.9`/`size.9` 都是 spacing/9），仅凭 themeKey 反查不出
+//   内容作者当初写的是哪个别名——但类名前缀本身携带着这个信息：padding/gap/margin/inset/translate
+//   这类"间距"前缀（`p`/`px`/…/`gap`/…/`m`/…/`inset`/…/`top`/…/`translate-x`/…）应该归到
+//   `space.*`，`w`/`h`/`size`/`min-w`/`min-h`/`max-w`/`max-h` 这类"尺寸"前缀应该归到 `size.*`
+//   （final-fix D2 需求 1；此前按 path 字母序固定取 "size" 那个，`px-24`/`gap-6` 这类 padding/gap
+//   类名会被错误地报成 size.24/size.6，把"用到的设计变量"清单里 space/size 的语义混在一起）。
+//   `buildTokenIndex` 按 `namespace::key` 保留全部候选（通常最多两个：一个 space 别名、一个 size
+//   别名），`resolveThemeKeyClass` 按类名前缀所属的族优先选对应别名；如果偏好的那个族在这个 key 上
+//   其实不存在（比如 `size.icon.24`/`size.touch.min` 只登记了 size 别名，没有对应的 space 别名——
+//   参见 packages/tokens/README.md 的 dimension 表），落回另一个族现有的那个候选，不返回"找不到"。
+//   radius/shadow/blur/font 这几个命名空间不存在"同一个 key 两个别名"的情况，每个 key 通常只有
+//   一个候选，不受这条消歧规则影响。
 //
 // 「每页用到的组件」算法（需求 6）：页面用到的每个骨架/楼层类型，先换算成契约名（骨架的页面配置
 // 用的是注册表键如 "secondary"，契约名是 "SecondaryTemplate"），再用 `component-scan.ts` 共享的
@@ -79,11 +88,14 @@ function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: 
 }
 
 // ── 设计变量清单（复制自 tokens 包，需求 3；themeKey 是共享接口 A 阶段 1 新增字段） ──────
-interface ThemeKey {
+// 三个类型与 buildTokenIndex/resolveThemeKeyClass 都导出：manifest.test.ts 的 space/size 归属
+// 单元测试（final-fix D2 需求 1）直接构造一份最小 TokenManifest 夹具喂给 buildTokenIndex，
+// 不用整个走一遍"生成 dist-manifest/ 再读文件"的 CLI 集成测试流程。
+export interface ThemeKey {
   namespace: string
   key: string
 }
-interface TokenEntry {
+export interface TokenEntry {
   path: string
   cssVar: string
   tier: 'primitive' | 'semantic' | 'component'
@@ -96,7 +108,7 @@ interface TokenEntry {
   utilities?: string[]
   themeKey?: ThemeKey
 }
-interface TokenManifest {
+export interface TokenManifest {
   version: number
   generatedAt: string
   tokens: TokenEntry[]
@@ -187,6 +199,22 @@ const THEME_KEY_PREFIX_TABLE: Array<{ prefix: string; namespace: string }> = [
   ...FONT_PREFIXES.map((prefix) => ({ prefix, namespace: 'font' })),
 ].sort((a, b) => b.prefix.length - a.prefix.length)
 
+/** spacing 命名空间内部再分的两个"族"：`size.<n>`/`space.<n>` 是同一个 dimension.<n> 的两个别名
+ * （final-fix D2 需求 1）。size-preferring 前缀（任务简报枚举的 w/h/size/min-w/min-h/max-w/max-h）
+ * 明确登记在这个集合里；SPACING_PREFIXES 里其余的都是 space-preferring（padding/margin/gap/inset/
+ * 偏移/位移这类），不需要再重复列一遍——新增的 spacing 前缀只要不是尺寸类，默认落进 space 族。 */
+const SIZE_FAMILY_PREFIXES = new Set(['w', 'h', 'size', 'min-w', 'min-h', 'max-w', 'max-h'])
+type SpacingFamily = 'space' | 'size'
+function spacingFamilyOf(prefix: string): SpacingFamily {
+  return SIZE_FAMILY_PREFIXES.has(prefix) ? 'size' : 'space'
+}
+
+/** 从类名解析出的候选：比 tokens.json 里的 `ThemeKey` 多一个 `family`——只有 `namespace === 'spacing'`
+ * 时才有意义，记录这个类名前缀属于 space 族还是 size 族，供 `pickThemeKeyToken` 在两个别名之间选择。 */
+interface ThemeKeyCandidate extends ThemeKey {
+  family?: SpacingFamily
+}
+
 /** 去掉变体前缀（`hover:`/`focus:` 这类任意数量的 `xxx:` 段）、`!` 重要标记与负值的前导 `-`
  * （如 `hover:-mt-6` → `mt-6`），得到可以直接拿去匹配前缀表的候选类名。 */
 function stripVariants(token: string): string {
@@ -195,41 +223,67 @@ function stripVariants(token: string): string {
 
 /** 候选类名按前缀表最长匹配，返回剩余部分作为 themeKey.key；一个都不匹配返回 null（不是数值阶梯
  * 类的类名，比如颜色类，交给上面按 utilities 精确匹配那条路径处理，两边不重叠）。 */
-function themeKeyCandidateOf(token: string): ThemeKey | null {
+function themeKeyCandidateOf(token: string): ThemeKeyCandidate | null {
   const stripped = stripVariants(token)
   for (const { prefix, namespace } of THEME_KEY_PREFIX_TABLE) {
     if (stripped.startsWith(`${prefix}-`)) {
-      return { namespace, key: stripped.slice(prefix.length + 1) }
+      const key = stripped.slice(prefix.length + 1)
+      return namespace === 'spacing' ? { namespace, key, family: spacingFamilyOf(prefix) } : { namespace, key }
     }
   }
   return null
 }
 
 /** 三张反查表打包在一起传递，省得每个用到"某个组件/楼层/页面用到了哪些设计变量"的函数都要单独
- * 收三个 Map 参数（manifestEntryFor、pageManifestEntryFor 都要用）。 */
-interface TokenIndex {
+ * 收三个 Map 参数（manifestEntryFor、pageManifestEntryFor 都要用）。`themeKeyMap` 的值是数组
+ * （final-fix D2 需求 1）：同一个 `namespace::key` 可能有多个候选（`space.<n>`/`size.<n>` 两个
+ * 别名），不能再像以前那样先到先得只留一个，要留到 `pickThemeKeyToken` 按类名前缀的族去挑。 */
+export interface TokenIndex {
   utilityMap: Map<string, TokenEntry>
   pathMap: Map<string, TokenEntry>
-  themeKeyMap: Map<string, TokenEntry>
+  themeKeyMap: Map<string, TokenEntry[]>
 }
 
-function buildTokenIndex(tokenManifest: TokenManifest): TokenIndex {
+export function buildTokenIndex(tokenManifest: TokenManifest): TokenIndex {
   const utilityMap = new Map<string, TokenEntry>()
   const pathMap = new Map<string, TokenEntry>()
-  const themeKeyMap = new Map<string, TokenEntry>()
+  const themeKeyMap = new Map<string, TokenEntry[]>()
   for (const t of tokenManifest.tokens) {
     pathMap.set(t.path, t)
     for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
     if (t.themeKey) {
       const key = `${t.themeKey.namespace}::${t.themeKey.key}`
-      // 先到先得：tokenManifest.tokens 已按 path 字母序排列（构建脚本的输出约定），"size.<n>" 排在
-      // "space.<n>" 前面（"size" < "space"）。两者是同一个 dimension.<n> 的别名、themeKey 完全相同
-      // （cssVar、取值都一样），无法从类名本身分辨内容作者当初想引用哪一个别名——固定选字母序更靠前
-      // 的那个，至少保证同一个类名每次都反查出同一个结果，不会在两次构建之间随机漂移。
-      if (!themeKeyMap.has(key)) themeKeyMap.set(key, t)
+      const candidates = themeKeyMap.get(key)
+      if (candidates) candidates.push(t)
+      else themeKeyMap.set(key, [t])
     }
   }
   return { utilityMap, pathMap, themeKeyMap }
+}
+
+/** 在同一个 `namespace::key` 的候选（0~2 个）里按族选一个。`family` 未指定（radius/shadow/blur/
+ * font，这些命名空间不存在双别名）时直接取唯一的候选。指定了 family 时优先选 path 落在对应族
+ * （`${family}.`前缀）的那个；如果这个 key 根本没有偏好族的别名（如只登记了 `size.icon.24`，没有
+ * `space.icon.24`），落回候选列表里现有的那个，不返回"找不到"（final-fix D2 需求 1 的 fallback）。
+ * `tokenManifest.tokens` 按 path 字母序排列（构建脚本的输出约定，"size" < "space"），candidates[0]
+ * 在两个都不是偏好族时（理论上不会发生，因为 undefined family 走不到这个分支）也有确定的兜底。 */
+function pickThemeKeyToken(candidates: TokenEntry[] | undefined, family: SpacingFamily | undefined): TokenEntry | undefined {
+  if (!candidates || candidates.length === 0) return undefined
+  if (family) {
+    const preferred = candidates.find((t) => t.path.startsWith(`${family}.`))
+    if (preferred) return preferred
+  }
+  return candidates[0]
+}
+
+/** 给一个类名 token（如 `"p-9"`、`"hover:w-24"`）在 index 里反查它归属的设计变量条目：先解析出
+ * namespace/key/family，再按族挑出候选（见 `pickThemeKeyToken`）。不是数值阶梯类前缀（颜色类等）
+ * 或反查不到时返回 undefined。导出给测试直接验证 space/size 归属规则（final-fix D2 需求 1），
+ * 不用在测试里重复"先 themeKeyCandidateOf 再查 Map 再挑"这三步。 */
+export function resolveThemeKeyClass(token: string, index: TokenIndex): TokenEntry | undefined {
+  const candidate = themeKeyCandidateOf(token)
+  if (!candidate) return undefined
+  return pickThemeKeyToken(index.themeKeyMap.get(`${candidate.namespace}::${candidate.key}`), candidate.family)
 }
 
 function tokensUsedIn(dir: string | undefined, index: TokenIndex): TokenEntry[] {
@@ -243,9 +297,7 @@ function tokensUsedIn(dir: string | undefined, index: TokenIndex): TokenEntry[] 
         found.set(hit.path, hit)
         continue
       }
-      const candidate = themeKeyCandidateOf(token)
-      if (!candidate) continue
-      const themeHit = index.themeKeyMap.get(`${candidate.namespace}::${candidate.key}`)
+      const themeHit = resolveThemeKeyClass(token, index)
       if (themeHit) found.set(themeHit.path, themeHit)
     }
   }

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
+import { buildTokenIndex, resolveThemeKeyClass, type TokenEntry, type TokenManifest } from '../scripts/manifest.js'
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -120,8 +121,10 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     const button = components.find((c) => c.name === 'Button')
     expect(button).toBeDefined()
     // 按 path 排序：button.label-md（组件值）、gradient.brand、颜色（color.*）、opacity.disabled、
-    // radius.full（rounded-full）、size.*（h-/gap-/px-/py- 这类间距类名通过 themeKey 反查回来的）、
-    // text.header/standard.*（type-* 工具类精确匹配）。
+    // radius.full（rounded-full）、size.*/space.*（h-* 归 size.*，gap-*/px-*/py-* 归 space.*——
+    // final-fix D2 需求 1 的前缀族区分，SIZE_SPEC 里 h-42/h-30/h-24/h-20 只用了 h 这个尺寸类前缀，
+    // gap-6/px-24/py-12/gap-3/px-12/py-6/px-9/py-5/py-4 都是间距类前缀，去重后是 space.{3,4,5,6,9,
+    // 12,24}）、text.header/standard.*（type-* 工具类精确匹配）。
     expect(button!.tokens.map((t) => t.path)).toEqual([
       'button.label-md',
       'color.brand.default',
@@ -130,16 +133,17 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
       'opacity.disabled',
       'radius.full',
       'size.0-5',
-      'size.12',
       'size.20',
       'size.24',
-      'size.3',
       'size.30',
-      'size.4',
       'size.42',
-      'size.5',
-      'size.6',
-      'size.9',
+      'space.12',
+      'space.24',
+      'space.3',
+      'space.4',
+      'space.5',
+      'space.6',
+      'space.9',
       'text.header.14',
       'text.header.16',
       'text.standard.10',
@@ -185,6 +189,64 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     // 消歧规则），product-detail 好几个楼层都用了 px-page-gutter，稳定会出现在并集里。
     expect(pd!.tokens.map((t) => t.path)).toContain('space.page.gutter')
   }, 30000)
+})
+
+describe('manifest：space/size 归属按类名前缀族区分（final-fix D2 需求 1）', () => {
+  // 最小夹具，不依赖真实 tokens.json：9 有 space/size 两个别名（模拟真实清单里大多数数值阶梯的情况），
+  // 18 只登记了 space 别名、42 只登记了 size 别名（模拟 space.page.gutter/size.icon.24 这类"只有
+  // 一个族"的真实条目），专门用来验证两个方向的 fallback。
+  function spacingToken(path: string, key: string): TokenEntry {
+    return {
+      path,
+      cssVar: `--spacing-${key}`,
+      tier: 'semantic',
+      type: 'dimension',
+      value: `${key}px`,
+      label: key,
+      provisional: false,
+      figmaPath: '',
+      themeKey: { namespace: 'spacing', key },
+    }
+  }
+  const fixtureManifest: TokenManifest = {
+    version: 1,
+    generatedAt: '',
+    tokens: [spacingToken('size.9', '9'), spacingToken('space.9', '9'), spacingToken('space.18', '18'), spacingToken('size.42', '42')],
+  }
+  const index = buildTokenIndex(fixtureManifest)
+
+  it('p-9 归到 space.9（padding 是 space 族前缀；9 两个别名都有，不应该像旧逻辑那样固定选 size）', () => {
+    expect(resolveThemeKeyClass('p-9', index)?.path).toBe('space.9')
+  })
+
+  it('w-9 归到 size.9（w 是 size 族前缀；9 两个别名都有，选 size）', () => {
+    expect(resolveThemeKeyClass('w-9', index)?.path).toBe('size.9')
+  })
+
+  it('gap-18 归到 space.18（gap 是 space 族前缀；18 在夹具里只登记了 space 别名）', () => {
+    expect(resolveThemeKeyClass('gap-18', index)?.path).toBe('space.18')
+  })
+
+  it('h-42 归到 size.42（h 是 size 族前缀；42 在夹具里只登记了 size 别名）', () => {
+    expect(resolveThemeKeyClass('h-42', index)?.path).toBe('size.42')
+  })
+
+  it('p-42：偏好的 space.42 不存在（42 只登记了 size 别名）时落回 size.42，而不是返回"找不到"', () => {
+    expect(resolveThemeKeyClass('p-42', index)?.path).toBe('size.42')
+  })
+
+  it('w-18：偏好的 size.18 不存在（18 只登记了 space 别名）时落回 space.18（fallback 是双向的）', () => {
+    expect(resolveThemeKeyClass('w-18', index)?.path).toBe('space.18')
+  })
+
+  it('不是数值阶梯类前缀（颜色类等）返回 undefined，不会被误判成某个 spacing key', () => {
+    expect(resolveThemeKeyClass('text-primary', index)).toBeUndefined()
+    expect(resolveThemeKeyClass('bg-brand-subtle', index)).toBeUndefined()
+  })
+
+  it('前缀匹配但 key 在夹具里不存在时返回 undefined', () => {
+    expect(resolveThemeKeyClass('p-999', index)).toBeUndefined()
+  })
 })
 
 describe('manifest：缺少 tokens.json（任务 9 fix round 1 #3）', () => {
