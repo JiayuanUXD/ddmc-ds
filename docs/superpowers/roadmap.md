@@ -7,8 +7,8 @@
 | 阶段 | 方案 | 计划 | 执行台账（git 忽略） | 状态 |
 |---|---|---|---|---|
 | 0 普查与规范 | 总体方案 §9 | `plans/2026-09-24-phase0-census.md` | `.superpowers/sdd/2026-09-24-phase0-census/progress.md` | 代码任务 1–12、最终评审与修复完成（198 个测试）；2 处遗留问题并入阶段 1 Task 2；Task 13–14 待令牌 |
-| 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | `.superpowers/sdd/2026-09-25-phase1-pdp-slice/progress.md` | 进行中（阶段 0 等令牌期间先行，使用暂定设计变量） |
-| 2 设计变量全量 | 待写 | 待写 | — | 未开始（依赖阶段 0 普查结果） |
+| 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
+| 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | `.superpowers/sdd/2026-09-26-phase2-tokens/progress.md` | 进行中：令牌未到位，改用离线「代理普查」（Figma 设计上下文 + 旧仓库源码），令牌到位后重算覆盖率 |
 | 3 基础组件 | 待写 | 待写 | — | 未开始 |
 | 4 业务组件与楼层 | 待写 | 待写 | — | 未开始 |
 | 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始 |
@@ -18,10 +18,21 @@
 1. **Figma 令牌**：写入 `~/App/ddmc-ds/.env.local`（一行 `FIGMA_TOKEN=…`，需 Dev/Full 席位）。之前误写进 `.env.example` 的令牌已被清除且曾经过子代理上下文，建议作废重新生成。阻塞：阶段 0 Task 13（真实普查）。
    - 替代方案（令牌暂时无法提供时）：在 Figma 桌面端打开 DDMC 设计文件并停留在该标签页。本机的 Figma 桌面 MCP（127.0.0.1:3845）已确认在运行，但只在活动标签页是设计文件时可用；可用后主会话可以改走「设计上下文」方式做近似普查（需要补一个适配器，精度低于 REST 接口）。
 2. **阶段 0 评审决定**（Task 14）：候选阶梯、候选组件、取舍规则、豁免清单、命名规范。若设计负责人长时间不在，按授权由主会话决定并标注「代为决定」。
-3. **Figma 回写插件验证**（阶段 1 起）：只能在 Figma 桌面端操作。
+3. **Figma 回写插件验证**（阶段 1 起）：只能在 Figma 桌面端操作。回写文件已改为标准嵌套 DTCG：`packages/tokens/dist/figma/{primitive,semantic,component}.json`（复合类型在 `composite.json`），操作步骤见 `docs/guides/figma-writeback.md`，对应待确认项 `rules.figmaWriteback`。
+4. **阶段 1 待确认项**（`governance/pending/phase-1.json`，`pnpm governance check --phase 1`）：回写插件验证、387 个暂定设计变量的复核、命名规范修订。
+5. **阶段 1 决定汇总**：`docs/superpowers/reports/2026-09-25-phase1-acceptance.md` 末尾，逐条可推翻。
 
 ## 执行约定
 
 - 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。
 - 不用 `/usr/local/bin/timeout` 包装命令（x86_64，导致 Rosetta 与原生绑定错误）。
 - 阶段 1 在阶段 0 的真实普查完成前使用旧仓库取值作为「暂定」设计变量，阶段 2 用普查结果统一复核。
+
+## 阶段 1 遗留到后续阶段的事项（最终评审裁定）
+
+| 阶段 | 事项 |
+|---|---|
+| 2 | 字族 CSS 变量命名统一；文字样式补字间距；`values` 导出绕过原始值检查（加白名单规则）；文档站/查看器变量移到独立的 `app` 级别；清单读取代码合并为一个带校验的入口；原始值渐变的角度输出；Figma 回写树的路径前缀冲突检查；字体测试的断言加强；文档站按路由懒加载 |
+| 2/3 | 卡片圆角改用 Squircle（等平滑度普查） |
+| 3 | 半屏面板关闭按钮的触控面积；角标数字格式重复实现（随徽标组件统一）；列表行（Cell）的交互结构问题；`knownComponentNames` 两处推导合并；契约 `status` 如实标注；契约里的 `className`/回调参数的去留；事件载荷 schema、类型化 `emit`、状态带中文名；未知 Tailwind 类名检查（TL_UNKNOWN）；清单扫描改为契约声明源码目录；未被使用的组件（Cell、TitleTag、Squircle）与促销栏手写标签（扩展 Tag） |
+| 4/5 | 页面模型：骨架级事件与动作（标题栏搜索/分享/购物车、一级页 Tab 栏）、楼层显隐、按楼层类型生成的编辑器补全 schema；导出前无头渲染所有状态并检查缺图标/问题；浮层关闭动画；主图锚点切换 |
