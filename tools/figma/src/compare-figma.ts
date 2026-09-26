@@ -19,6 +19,7 @@
 //   - 任何格式里"形状既不是变量叶子也不是分组"的条目不再静默消失，收进中文告警。
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { parseColorToken } from './color.js'
 import { readJsonFile } from './json-file.js'
 
 export type FigmaExportFormat = 'nested-dtcg' | 'tokens-studio' | 'flat-slash' | 'flat-dot'
@@ -247,36 +248,25 @@ interface RgbaColor {
   a: number
 }
 
-const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/
-const RGB_RE = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)$/i
-
 /** 把十六进制（3/6/8 位，大小写不限）或 rgb()/rgba()（大小写不限、逗号两侧空格不限、alpha 可选，
- * 省略时视为 1）颜色字符串解析成统一的 { r, g, b, a } 结构；不是这两种写法之一就返回 null，
- * 交给调用方按原样比较（fix round 1：rgba() 之前完全没有归一化，逐字符串比较，与同一个颜色的
- * hex 写法、甚至逗号间距不同的另一个 rgba() 写法都会被判定成"取值不同"——真实回写文件里至少
- * 18 个颜色的取值就是 rgba()，比如 color.bg.mask）。 */
+ * 省略时视为 1）颜色字符串解析成统一的 { r, g, b, a }（r/g/b 为 0-255 整数）结构；不是合法颜色写法
+ * 就返回 null，交给调用方按原样比较（fix round 1：rgba() 之前完全没有归一化，逐字符串比较，与同一个
+ * 颜色的 hex 写法、甚至逗号间距不同的另一个 rgba() 写法都会被判定成"取值不同"——真实回写文件里至少
+ * 18 个颜色的取值就是 rgba()，比如 color.bg.mask）。
+ *
+ * 阶段 3 任务 4 需求 3：解析本身委托给 ./color.js 的唯一实现 parseColorToken（0–1 浮点的
+ * FigmaColor），这里只做「转成本文件用的 0-255 整数 RgbaColor」这层薄适配——越界保护
+ * （r/g/b 折算回 0-255 会超过 255）等价于旧实现「rgb()/rgba() 里 r/g/b > 255 时判定不是合法颜色」
+ * 的检查，只是检查点换成了 0-1 浮点表示下的等价条件（> 1 或 < 0）。alpha 在 parseColorToken 内部已
+ * 四舍五入到两位小数，比旧实现（原样保留）多一步，但下面的 colorKey 本来就会再按两位小数取整，
+ * 二次取整是幂等的，不影响任何比较结果（tools/figma/test/compare-figma.test.ts 零改动全部通过是
+ * 证据）。 */
 function parseColor(v: string): RgbaColor | null {
-  const s = v.trim()
-  const hexMatch = HEX_RE.exec(s)
-  if (hexMatch) {
-    let hex = hexMatch[1]!
-    if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('')
-    return {
-      r: parseInt(hex.slice(0, 2), 16),
-      g: parseInt(hex.slice(2, 4), 16),
-      b: parseInt(hex.slice(4, 6), 16),
-      a: hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1,
-    }
-  }
-  const rgbMatch = RGB_RE.exec(s)
-  if (rgbMatch) {
-    const r = Number(rgbMatch[1])
-    const g = Number(rgbMatch[2])
-    const b = Number(rgbMatch[3])
-    if (r > 255 || g > 255 || b > 255) return null
-    return { r, g, b, a: rgbMatch[4] !== undefined ? Number(rgbMatch[4]) : 1 }
-  }
-  return null
+  const parsed = parseColorToken(v)
+  if (!parsed) return null
+  const { r, g, b, a } = parsed.color
+  if (r < 0 || r > 1 || g < 0 || g > 1 || b < 0 || b > 1) return null
+  return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255), a }
 }
 
 /** 颜色的比较键：alpha 归一化到 2 位小数（fix round 1 要求），R/G/B 是 0-255 整数——不管原始写法是

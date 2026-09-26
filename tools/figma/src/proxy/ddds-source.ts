@@ -1,12 +1,12 @@
 import { existsSync, readdirSync, readFileSync, type Dirent } from 'node:fs'
 import { extname, join, relative, sep } from 'node:path'
 import ts from 'typescript'
-import { colorKey, colorValue, round2 } from '../color.js'
+import { colorKey, colorValue, parseColorToken, round2 } from '../color.js'
 import { shadowKey } from '../extract/effects.js'
 import { gradientAngle, gradientKey } from '../extract/paint.js'
 import { toTypography, typographyKey } from '../extract/text.js'
 import type { Category, FigmaColor, FigmaPaint, FigmaTypeStyle, GradientValue, Occurrence, ShadowValue, SourceRef } from '../types.js'
-import { anglesToHandles, EMPTY_FONT_CTX, normalizeAngle, parseColorToken, parseFontToken, parsePx, splitTopLevel, type FontCtx } from './design-context.js'
+import { anglesToHandles, EMPTY_FONT_CTX, normalizeAngle, parseFontToken, parsePx, splitTopLevel, type FontCtx } from './design-context.js'
 
 /** 中文提示：省略角度、或写法本身无法识别的渐变，跳过前打一条日志；不传时静默跳过（不影响 Occurrence 结果） */
 export type DddsLog = (message: string) => void

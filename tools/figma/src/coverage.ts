@@ -45,7 +45,7 @@ import { join } from 'node:path'
 import { latestDecisionsById, loadDecisions, type Decision } from '@ddmc-ds/governance'
 import { loadTokenManifest, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { alphaWithin } from './cluster.js'
-import { colorKey, deltaEHex, round2 } from './color.js'
+import { colorKey, colorValue, deltaEHex, parseColorToken, round2 } from './color.js'
 import { shadowKey } from './extract/effects.js'
 import { gradientKey } from './extract/paint.js'
 import { readJsonFile } from './json-file.js'
@@ -87,20 +87,15 @@ function lookupGradientAngle(composite: unknown, path: string): number | undefin
 }
 
 // ── 颜色取值解析：tokens.json 的颜色要么是 #RRGGBB，要么是 rgba(r,g,b,a)/rgb(r,g,b) ──────
-const HEX6 = /^#([0-9A-Fa-f]{6})$/
-const RGBA = /^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*(?:,\s*([\d.]+)\s*)?\)$/
-
+// 阶段 3 任务 4 需求 3：解析委托给 color.js 的唯一实现 parseColorToken（三处颜色解析合并为一处），
+// 这里只做「取不到合法颜色时报中文错误」这层薄适配——tokens.json 里的颜色永远来自 build.ts 自己
+// 生成的 #RRGGBB（toHex 的输出，6 位大写十六进制）或字面量 rgba()/rgb()，parseColorToken 支持的
+// 3/8 位十六进制、var()、具名颜色等写法从不会真的出现在这里，多支持这些写法不改变本函数的实际
+// 输出（tools/figma/test/coverage.test.ts 零改动全部通过是证据）。
 export function parseCssColor(value: string): ColorValue {
-  const trimmed = value.trim()
-  const hex = HEX6.exec(trimmed)
-  if (hex) return { hex: `#${hex[1]!.toUpperCase()}`, alpha: 1 }
-  const rgba = RGBA.exec(trimmed)
-  if (rgba) {
-    const toHex = (c: string): string => Math.max(0, Math.min(255, Math.round(Number(c)))).toString(16).padStart(2, '0').toUpperCase()
-    const hexStr = `#${toHex(rgba[1]!)}${toHex(rgba[2]!)}${toHex(rgba[3]!)}`
-    return { hex: hexStr, alpha: rgba[4] !== undefined ? round2(Number(rgba[4])) : 1 }
-  }
-  throw new Error(`无法识别的颜色取值（应为 #RRGGBB 或 rgb()/rgba()）：${value}`)
+  const parsed = parseColorToken(value)
+  if (!parsed) throw new Error(`无法识别的颜色取值（应为 #RRGGBB 或 rgb()/rgba()）：${value}`)
+  return colorValue(parsed.color)
 }
 
 function parsePx(value: unknown, label: string): number {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { colorKey, colorValue, deltaE2000, deltaEHex, hexToRgb, rgbToLab, round2, toHex } from '../src/color.js'
+import { colorKey, colorValue, deltaE2000, deltaEHex, hexToRgb, parseColorToken, rgbToLab, round2, toHex } from '../src/color.js'
 
 describe('toHex / colorValue / colorKey', () => {
   it('把 0–1 浮点颜色转成大写 #RRGGBB', () => {
@@ -53,5 +53,57 @@ describe('deltaE2000（Sharma 2005 测试数据）', () => {
   it('deltaEHex：相同颜色为 0，黑白约为 100', () => {
     expect(deltaEHex('#00B740', '#00B740')).toBe(0)
     expect(deltaEHex('#000000', '#FFFFFF')).toBeCloseTo(100, 1)
+  })
+})
+
+// 阶段 3 任务 4 需求 3：颜色字符串解析合并为一处——parseColorToken 合并自
+// design-context.ts 的同名函数（Tailwind 任意值/内联样式）、compare-figma.ts 的 parseColor
+// （Figma 核对文件颜色字面量）、coverage.ts 的 parseCssColor（tokens.json 已解析取值）三处重复
+// 实现。这里覆盖三个旧实现各自处理过的边界情况，证明合并后的单一实现仍能覆盖全部旧行为
+// （ruling 6：output-identical 的证据之一，另一半证据是三个旧调用方各自的既有测试套件零改动通过）。
+describe('parseColorToken：唯一的颜色字符串解析实现（阶段 3 任务 4 需求 3）', () => {
+  it('#RRGGBB（design-context.ts/coverage.ts 都支持的基本形式），大小写不敏感', () => {
+    expect(parseColorToken('#00B740')).toEqual({ color: { r: 0, g: 183 / 255, b: 64 / 255, a: 1 }, bound: false })
+    expect(parseColorToken('#00b740')).toEqual({ color: { r: 0, g: 183 / 255, b: 64 / 255, a: 1 }, bound: false })
+  })
+
+  it('#RGB（3 位简写，design-context.ts 支持，coverage.ts/compare-figma.ts 原实现不支持）', () => {
+    expect(parseColorToken('#0f0')).toEqual({ color: { r: 0, g: 1, b: 0, a: 1 }, bound: false })
+  })
+
+  it('#RRGGBBAA（8 位含透明度，design-context.ts 支持）', () => {
+    const parsed = parseColorToken('#00b74080')
+    expect(parsed?.color.r).toBe(0)
+    expect(parsed?.color.g).toBeCloseTo(183 / 255, 5)
+    expect(parsed?.color.b).toBeCloseTo(64 / 255, 5)
+    expect(parsed?.color.a).toBe(round2(0x80 / 255))
+  })
+
+  it('rgb()/rgba()，逗号间距与大小写不敏感（compare-figma.ts 原实现要求大小写不敏感，design-context.ts 原实现不要求——合并后取更宽松的一份，真实调用方输入不受影响）', () => {
+    expect(parseColorToken('rgb(0, 183, 64)')).toEqual({ color: { r: 0, g: 183 / 255, b: 64 / 255, a: 1 }, bound: false })
+    expect(parseColorToken('RGBA(0,183,64,0.5)')).toEqual({ color: { r: 0, g: 183 / 255, b: 64 / 255, a: 0.5 }, bound: false })
+  })
+
+  it('rgba() 透明度四舍五入到两位小数', () => {
+    expect(parseColorToken('rgba(0,0,0,0.333)')?.color.a).toBe(0.33)
+  })
+
+  it('具名颜色 white/black（design-context.ts 支持，其余两个原实现不支持）', () => {
+    expect(parseColorToken('white')).toEqual({ color: { r: 1, g: 1, b: 1, a: 1 }, bound: false })
+    expect(parseColorToken('black')).toEqual({ color: { r: 0, g: 0, b: 0, a: 1 }, bound: false })
+  })
+
+  it("'transparent' 返回 null（design-context.ts 的既定行为：不产生实色填充）", () => {
+    expect(parseColorToken('transparent')).toBeNull()
+  })
+
+  it('var(--token, 兜底值)：能取到兜底值时按兜底值解析并标记 bound=true；没有兜底值时原样返回（不是合法颜色，解析为 null）', () => {
+    expect(parseColorToken('var(--brand-color,#ff3133)')).toEqual({ color: { r: 1, g: 0x31 / 255, b: 0x33 / 255, a: 1 }, bound: true })
+    expect(parseColorToken('var(--brand-color)')).toBeNull()
+  })
+
+  it('无法识别的字符串返回 null（不抛异常——三个旧调用方里只有 coverage.ts 的适配层需要抛，解析本身不抛）', () => {
+    expect(parseColorToken('not-a-color')).toBeNull()
+    expect(parseColorToken('')).toBeNull()
   })
 })

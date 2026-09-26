@@ -1,4 +1,4 @@
-import { round2 } from '../color.js'
+import { parseColorToken, resolveVarRef, round2 } from '../color.js'
 import type { FigmaColor, FigmaNode, FigmaPaint, FigmaTypeStyle } from '../types.js'
 
 interface ParsedShadow {
@@ -10,13 +10,9 @@ interface ParsedShadow {
 }
 
 // ─── 通用小工具 ───
-
-/** var(--token) 或 var(--token, 兜底值)：能取到兜底值时返回兜底值文本并标记「已绑定变量」，否则原样返回 */
-function resolveVarRef(raw: string): { value: string; bound: boolean } {
-  const m = /^var\(\s*--[\w-]+\s*(?:,\s*([\s\S]+))?\)$/.exec(raw.trim())
-  if (!m) return { value: raw, bound: false }
-  return { value: (m[1] ?? '').trim(), bound: true }
-}
+// resolveVarRef/parseColorToken 现在从 ../color.js 唯一定义处导入（阶段 3 任务 4 需求 3：颜色解析
+// 合并为一处，coverage.ts/compare-figma.ts/design-context.ts 三处复用）；本文件与 ddds-source.ts
+// 原来各自的调用点不用改，只是导入来源变了。
 
 /**
  * 严格的「数字 + px」：不识别百分比、hypot()、min-content 等非字面量单位——这些不是可入普查的具体取值。
@@ -30,44 +26,6 @@ export function parsePx(raw: string): number | null {
   if (trimmed === '0') return 0
   const m = /^(-?\d+(?:\.\d+)?)px$/.exec(trimmed)
   return m ? round2(Number(m[1])) : null
-}
-
-const NAMED_COLORS: Record<string, string> = { white: '#FFFFFF', black: '#000000' }
-
-/**
- * #RGB / #RRGGBB / #RRGGBBAA / rgb() / rgba() → 归一化的 Figma 颜色（0–1 浮点）。
- * 导出给 ddds-source.ts 复用：颜色字面量（Tailwind 任意值、内联样式字符串、CSS 声明）统一走这一套解析。
- */
-export function parseColorToken(raw: string): { color: FigmaColor; bound: boolean } | null {
-  const { value, bound } = resolveVarRef(raw)
-  const s = value.trim()
-  if (s === 'transparent') return null
-  let m = /^#([0-9A-Fa-f]{3})$/.exec(s)
-  if (m) {
-    const [r, g, b] = m[1].split('').map((c) => parseInt(c + c, 16) / 255)
-    return { color: { r, g, b, a: 1 }, bound }
-  }
-  m = /^#([0-9A-Fa-f]{6})$/.exec(s)
-  if (m) {
-    const n = parseInt(m[1], 16)
-    return { color: { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255, a: 1 }, bound }
-  }
-  m = /^#([0-9A-Fa-f]{8})$/.exec(s)
-  if (m) {
-    const hex = m[1]
-    const r = parseInt(hex.slice(0, 2), 16) / 255
-    const g = parseInt(hex.slice(2, 4), 16) / 255
-    const b = parseInt(hex.slice(4, 6), 16) / 255
-    const a = parseInt(hex.slice(6, 8), 16) / 255
-    return { color: { r, g, b, a: round2(a) }, bound }
-  }
-  m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(s)
-  if (m) {
-    const [, r, g, b, a] = m
-    return { color: { r: Number(r) / 255, g: Number(g) / 255, b: Number(b) / 255, a: a !== undefined ? round2(Number(a)) : 1 }, bound }
-  }
-  const named = NAMED_COLORS[s]
-  return named ? parseColorToken(named) : null
 }
 
 function paint(color: FigmaColor, bound: boolean): FigmaPaint {
