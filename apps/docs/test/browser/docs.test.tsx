@@ -49,15 +49,20 @@ describe('设计变量：圆角页——非尺寸值不当边框圆角画', () =
 })
 
 describe('组件页：Button', () => {
-  it('参数表展示中文参数名', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components/Button']}>
-        <App />
-      </MemoryRouter>,
-    )
-    await expect.element(screen.getByText('撑满宽度')).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('点击回调')
-  })
+  it(
+    '参数表展示中文参数名（契约 v2：回调 onPress 已经移到 callbacks，不再是 props 的一部分，' +
+      '参数表暂时只展示 props——文档站参数表拆出「回调」一栏是 Task 2 的范围，见任务简报）',
+    async () => {
+      const screen = await render(
+        <MemoryRouter initialEntries={['/components/Button']}>
+          <App />
+        </MemoryRouter>,
+      )
+      await expect.element(screen.getByText('撑满宽度')).toBeInTheDocument()
+      expect(screen.container.textContent).toContain('按钮文案')
+      expect(screen.container.textContent).not.toContain('点击回调')
+    },
+  )
 })
 
 describe('页面预览：状态切换', () => {

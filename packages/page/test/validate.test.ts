@@ -15,6 +15,7 @@ const counterContract = defineBlockContract({
   version: '1.0.0',
   status: 'stable',
   summary: '测试夹具：显示一个数字',
+  source: 'packages/page/test/fixtures/counter',
   props: z.object({
     count: z.number().meta({ label: '计数' }),
     image: z.string().optional().meta({ label: '图片' }),
@@ -31,6 +32,7 @@ const checkedContract = defineBlockContract({
   version: '1.0.0',
   status: 'stable',
   summary: '测试夹具：声明一条页面级 checks',
+  source: 'packages/page/test/fixtures/checked',
   props: z.object({ count: z.number().meta({ label: '计数' }) }),
   slots: ['content'],
   checks: [{ id: 'CHECK_NOT_999', level: 'warning', message: 'count 不应该等于 999', run: checkRunSpy }],
@@ -42,6 +44,7 @@ const pageTemplateContract = defineTemplateContract({
   version: '1.0.0',
   status: 'stable',
   summary: '测试夹具：提供 content/footer 插槽',
+  source: 'packages/page/test/fixtures/page-template',
   props: z.object({ header: z.enum(['immersive', 'standard']).optional().meta({ label: '头部样式' }) }),
   slots: ['content', 'footer'],
 })
@@ -52,6 +55,7 @@ const sheetTemplateContract = defineTemplateContract({
   version: '1.0.0',
   status: 'stable',
   summary: '测试夹具：浮层',
+  source: 'packages/page/test/fixtures/sheet-template',
   props: z.object({}),
   slots: ['content'],
 })

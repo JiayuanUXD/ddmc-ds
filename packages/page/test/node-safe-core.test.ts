@@ -25,6 +25,7 @@ const block = defineBlockContract({
   version: '1.0.0',
   status: 'draft',
   summary: '仅供 node 安全测试使用',
+  source: 'packages/page/test/fixtures/fixture',
   props: z.object({ text: z.string().meta({ label: '文案' }) }),
   slots: ['content'],
 })
@@ -34,6 +35,7 @@ const template = defineTemplateContract({
   version: '1.0.0',
   status: 'draft',
   summary: '仅供 node 安全测试使用',
+  source: 'packages/page/test/fixtures/fixture-template',
   props: z.object({}),
   slots: ['content'],
 })

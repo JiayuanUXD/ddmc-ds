@@ -315,7 +315,11 @@ function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string
     variants: c.variants ?? [],
     events: c.events ?? [],
     figma: c.figma ?? null,
-    states: c.states ?? [],
+    // 契约 v2：states 从字符串数组改成带中文名的对象数组（ContractState[]）。清单条目暂时只取
+    // 每个状态的英文名，保持这份清单的 states 字段形状不变（仍是 string[]）——中文名、回调、事件
+    // 载荷这些新信息进清单是 Task 2 的范围（阶段 3 方案 §3：「清单写入事件载荷、状态中文名、回调」），
+    // 这里先保证现有消费方（manifest.test.ts、文档站）不用跟着改。
+    states: (c.states ?? []).map((s) => s.name),
     tokens: tokens.map((t) => ({ path: t.path, label: t.label, cssVar: t.cssVar })),
   }
 }
