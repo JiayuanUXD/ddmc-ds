@@ -18,6 +18,6 @@ export const toastContract = defineContract({
       description: '默认 2000ms；传 0 永不自动关闭',
     }),
   }),
-  callbacks: [{ name: 'onClose', label: '消失后回调（用于把调用方的 visible 重置为 false）' }],
+  callbacks: [{ name: 'onClose', label: '消失后回调', description: '用于把调用方的 visible 重置为 false' }],
   variants: [{ name: 'basic', label: '基础文字提示', props: { visible: true, content: '已收藏' } }],
 })

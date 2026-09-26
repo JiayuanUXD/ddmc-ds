@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render，不含图片导入）。参考 ddds `src/blocks/首屏信息区/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const relatedSpecSchema = z.object({
   name: z.string().meta({ label: '规格名称' }),
@@ -32,7 +32,7 @@ export const productSummaryProps = z.object({
 
 const specPressPayload = z.object({ spec: z.string().meta({ label: '规格名称' }) })
 
-export const productSummaryDef = {
+export const productSummaryDef = blockDef({
   name: 'ProductSummary',
   label: '首屏信息区',
   version: '1.0.0',
@@ -44,7 +44,7 @@ export const productSummaryDef = {
   slots: ['content'],
   events: [
     { name: 'beltPress', label: '点击腰封' },
-    { name: 'specPress', label: '点击规格（spec 为该规格的 name）', payload: specPressPayload },
+    { name: 'specPress', label: '点击规格', description: 'spec 为该规格的 name', payload: specPressPayload },
   ],
   variants: [
     {
@@ -72,4 +72,4 @@ export const productSummaryDef = {
     },
     { name: 'minimal', label: '最简（仅必填字段）', props: { beltLabel: '有机汇', price: '9.9', unit: '/份', title: '商品标题' } },
   ],
-} satisfies Omit<BlockDef<typeof productSummaryProps.shape>, 'render'>
+})

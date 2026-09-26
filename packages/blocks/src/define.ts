@@ -6,14 +6,49 @@ import { createElement } from 'react'
 import type { ReactNode } from 'react'
 import type { ZodObject, ZodRawShape } from 'zod'
 import { defineContract } from '@ddmc-ds/ui/contracts'
-import type { Contract, ContractDef } from '@ddmc-ds/ui/contracts'
+import type { Contract, ContractDef, ContractEvent } from '@ddmc-ds/ui/contracts'
 
-/** 楼层实例在页面里的运行时上下文，由页面引擎（Task 7）在渲染楼层时注入 */
-export interface BlockContext {
+// ── 楼层事件 → ctx.handler/ctx.emit 的类型推导（阶段 3 任务 2 裁决 2） ─────────────
+//
+// `E` 是楼层契约 `events` 字段的字面量元组类型（如
+// `readonly [{name:'claim';label:string;payload:typeof couponIdPayload}, {name:'scopePress';...}]`），
+// 由 `defineBlock`/`defineBlockContract` 的 `const E` 类型参数从调用方传入的 def 对象推导出来——
+// 不是运行时值，只用于让 `BlockContext<E>` 按"这个楼层到底有哪些事件、每个事件的载荷长什么样"
+// 具体化 `handler`/`emit` 的类型。没有声明 `events` 字段的楼层（如 PriceEstimate）`E` 落到默认值
+// `readonly []`，`EventNames<readonly []>` 是 `never`，`ctx.handler`/`ctx.emit` 因此不接受任何事件名
+// ——没有事件的楼层，调用 handler/emit 本身就应该是编译期错误，不是运行时才发现"这个事件不存在"。
+//
+// `BlockContext` 不指定类型参数时（如 demoBlockContext 的返回类型）落到默认值
+// `readonly ContractEvent[]`（`name: string`，不是具体字面量），`EventNames` 因此是普通
+// `string`——demo 场景没有"页面绑定了哪些事件"这个概念，理应对任何事件名都放行（沿用下面
+// demoBlockContext 原有的注释里的理由）。
+
+/** E 里所有事件的字面量名组成的联合类型；`E[number]` 是"元组退化成的元素联合"，取每个元素的 `name`
+ * 字段字面量类型，天然得到一个字符串字面量联合（如 `'claim' | 'scopePress'`）。 */
+type EventNames<E extends readonly ContractEvent[]> = E[number]['name']
+
+/** 事件 K（必须是 E 里某个事件的字面量名）对应的 payload 类型：用 `Extract` 按字面量 `name` 从元组
+ * 退化出的元素联合里挑出恰好那一个事件对象，取它的 `payload` 字段。这个事件没有 payload（字段本身
+ * 是 `undefined`）时结果是 `undefined`。 */
+type EventPayloadOf<E extends readonly ContractEvent[], K extends string> = Extract<E[number], { name: K }>['payload']
+
+/** ctx.handler(event)/ctx.emit(event, ...) 除事件名外的参数列表（裁决 2："有 payload 的事件，handler
+ * 的参数类型是 z.infer；没有 payload 的事件给 `() => void`"）：payload 存在时是"恰好一个必填参数"
+ * 的单元素元组，不存在时是空元组——用元组类型 spread 进函数参数列表，"没有 payload"因此对应"不能
+ * 传参数"，不是"可以传 undefined"（否则 `careGuidePress()` 与 `claim({couponId:'x'})` 会被同一个
+ * "参数可选"的宽松签名接纳，`careGuidePress('随便传点什么')` 这种明显错误的调用也不会被拒绝）。 */
+type EventArgs<E extends readonly ContractEvent[], K extends string> =
+  EventPayloadOf<E, K> extends ZodObject<ZodRawShape> ? [payload: import('zod').infer<EventPayloadOf<E, K>>] : []
+
+/** 楼层实例在页面里的运行时上下文，由页面引擎（Task 7）在渲染楼层时注入。`E` 是这个楼层契约的
+ * `events` 字面量元组（见上方注释），未指定时默认宽化为 `readonly ContractEvent[]`（demo 场景，
+ * 接受任意事件名）。 */
+export interface BlockContext<E extends readonly ContractEvent[] = readonly ContractEvent[]> {
   /** 楼层实例 id */
   id: string
-  /** 触发一个楼层事件；页面配置里的 on.<event> 据此匹配（共享接口 D） */
-  emit: (event: string, payload?: unknown) => void
+  /** 触发一个楼层事件；页面配置里的 on.<event> 据此匹配（共享接口 D）。事件名必须是契约 events 里
+   * 声明过的名字；该事件有 payload 时必须传、没有 payload 时不能传（裁决 2）。 */
+  emit: <K extends EventNames<E>>(event: K, ...args: EventArgs<E, K>) => void
   /**
    * 只在页面配置给这个事件绑定了动作（`on[event]` 非空）时才返回一个回调，否则返回 `undefined`
    * （final-fix D4，阶段方案 P1-R11："不允许出现看起来能点、其实是空操作的可聚焦控件"）。楼层不再
@@ -22,55 +57,77 @@ export interface BlockContext {
    * （可能是 `undefined`）交给 `OptionalPressable`/`Button` 这类"回调缺席时渲染不可交互元素"的组件；
    * 需要携带载荷时按 `press && (() => press(payload))` 包一层。
    */
-  handler: (event: string) => ((payload?: unknown) => void) | undefined
+  handler: <K extends EventNames<E>>(event: K) => ((...args: EventArgs<E, K>) => void) | undefined
 }
 
-export interface BlockDef<S extends ZodRawShape> extends Omit<ContractDef<S>, 'layer'> {
+export interface BlockDef<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly []>
+  extends Omit<ContractDef<S>, 'layer' | 'events'> {
   /** 允许放入的页面插槽名，如 ['content']、['footer'] */
   slots: string[]
-  render: (props: import('zod').infer<ZodObject<S>>, ctx: BlockContext) => ReactNode
+  events?: E
+  render: (props: import('zod').infer<ZodObject<S>>, ctx: BlockContext<E>) => ReactNode
 }
 
 /** 楼层契约：Contract 加上 slots，不含 render——`@ddmc-ds/blocks/contracts` 消费的形状 */
-export type BlockContract<S extends ZodRawShape> = Contract<S> & { slots: string[] }
+export type BlockContract<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly ContractEvent[]> = Omit<Contract<S>, 'events'> & {
+  events?: E
+  slots: string[]
+}
 /**
  * 完整楼层：契约 + render，结构上可当 BlockContract 使用（Block 是 BlockContract 的子类型）。
  *
  * `render` 特意用方法简写语法（`render(...): ReactNode`），不是属性箭头函数类型
  * （`render: (...) => ReactNode`）：TypeScript 在 `strictFunctionTypes` 下只对"属性"形式的函数类型
  * 做参数逆变检查，方法简写形式按历史惯例走双变检查。页面引擎（Task 7）的 `Registry.blocks` 需要
- * 把一堆具体 props 形状互不相同的楼层（`Block<{count:...}>`、`Block<{title:...}>` ……）放进同一个
- * `Record<string, Block<any>>`；用属性箭头函数类型时，`Block<any>` 的 `render` 参数被 zod 的
- * `ZodObject<any>` 具体化成 `Record<string, unknown>`，逆变检查会拒绝任何具体形状的 `Block<S>`
+ * 把一堆具体 props 形状、具体事件元组互不相同的楼层（`Block<{count:...}, E1>`、
+ * `Block<{title:...}, E2>` ……）放进同一个 `Record<string, Block<any, any>>`；用属性箭头函数类型时，
+ * `Block<any, any>` 的 `render` 参数被具体化后，逆变检查会拒绝任何具体形状的 `Block<S,E>`
  * （阶段方案 fix round 1 #3；`packages/page/src/registry.ts` 原来为此加了 `toAnyBlock`/
  * `toAnyTemplate` 两个逐项转换的辅助函数，方法简写从根上解决后就不需要了）。方法简写下的双变检查
  * 理论上不如逆变检查"安全"，但这里的 `any` 只用于注册表这一层集合类型，实际调用 `render` 时
- * 传入的 props 总是先经过这个楼层自己的 `props` 契约解析（`PageView` 渲染前一定会 `safeParse`），
- * 不会真的把不匹配的 props 传进去。
+ * 传入的 props/ctx 总是先经过这个楼层自己的 `props` 契约解析、页面引擎按 `entry.on` 现场构造
+ * （`PageView` 渲染前一定会 `safeParse`，`emit`/`handler` 的具体实现天然认识运行时事件名字符串），
+ * 不会真的把不匹配的东西传进去。
  */
-export type Block<S extends ZodRawShape> = BlockContract<S> & {
-  render(props: import('zod').infer<ZodObject<S>>, ctx: BlockContext): ReactNode
+export type Block<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly ContractEvent[]> = BlockContract<S, E> & {
+  render(props: import('zod').infer<ZodObject<S>>, ctx: BlockContext<E>): ReactNode
 }
 
 /**
  * 只生成楼层契约（不含 render，也不做观测标记外包），供 defineBlock 与 `contracts.ts` 共用，
  * 避免"生成契约"这段逻辑两处各写一份。`<name>.contract.ts` 导出的定义数据在两个入口里各调用一次，
  * 属于预期的重复计算，不是重复维护数据本身（数据只在 `<name>.contract.ts` 里写一份）。
+ *
+ * `const E`（TS 5 const 类型参数）：调用方传入的 def 字面量对象里，`events` 数组每个元素的 `name`
+ * 字段按字面量类型推导（等价于给这个字面量整体做了 `as const`），不是宽化成 `string`——这是
+ * `BlockContext<E>` 能把 `ctx.handler('claim')` 按事件名精确分发出对应 payload 类型的前提。这只在
+ * def 对象是"新鲜"字面量（或对字面量的直接 spread）时才有效：`<name>.contract.ts` 导出的 `xxxDef`
+ * 必须自己先用同样的手法保住字面量类型（见每个 `<name>.contract.ts` 顶部用到的 `blockDef` identity
+ * helper，定义在本文件末尾），否则字面量在 `xxxDef` 声明的那一刻已经宽化，`defineBlock`/
+ * `defineBlockContract` 这里的 `const E` 无从补救。
+ *
+ * 返回值末尾的 `as BlockContract<S, E>`：`defineContract` 的签名只知道 `S`，不知道 `E`
+ * （避免让 `@ddmc-ds/ui` 的契约基础设施认识楼层专属的事件类型推导），它返回的 `Contract<S>` 因此把
+ * `events` 字段的静态类型宽化回 `readonly ContractEvent[] | undefined`——运行时那个数组明明还是
+ * 原来的 `E`（只是 spread 时类型信息跟不上），这里补一个断言把精确类型还原回来，不是掩盖类型错误。
  */
-export function defineBlockContract<S extends ZodRawShape>(def: Omit<BlockDef<S>, 'render'>): BlockContract<S> {
+export function defineBlockContract<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
+  def: Omit<BlockDef<S, E>, 'render'>,
+): BlockContract<S, E> {
   const { slots, ...contractDef } = def
   const contract = defineContract({ ...contractDef, layer: 'block' })
-  return { ...contract, slots }
+  return { ...contract, slots } as BlockContract<S, E>
 }
 
 /**
  * 定义一个完整楼层：内部调用 defineContract（layer 固定为 'block'），渲染时外包一层带
  * data-ddmc-block / data-ddmc-block-id / data-ddmc-version 观测标记的元素（阶段方案 P1-R8）。
+ * `const E` 的作用与 `defineBlockContract` 相同（见上方注释）。
  */
-export function defineBlock<S extends ZodRawShape>(def: BlockDef<S>): Block<S> {
+export function defineBlock<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(def: BlockDef<S, E>): Block<S, E> {
   const { render, ...rest } = def
   const contract = defineBlockContract(rest)
-  const wrappedRender: Block<S>['render'] = (props, ctx) =>
+  const wrappedRender: Block<S, E>['render'] = (props, ctx) =>
     createElement(
       'div',
       { 'data-ddmc-block': contract.name, 'data-ddmc-block-id': ctx.id, 'data-ddmc-version': contract.version },
@@ -163,5 +220,45 @@ export function demoBlockContext(id = 'demo', emit: BlockContext['emit'] = () =>
   // （1 个实参），不是 `emit('press', undefined)`（2 个实参，长度不同）——两者对 `emit` 内部读
   // `payload` 的值没有区别（都是 undefined），但会让 `expect(emit).toHaveBeenCalledWith('press')`
   // 这类按实参列表逐一比较的断言意外落空，把这层"到底传没传第二个参数"的偶然细节悄悄改变了。
-  return { id, emit, handler: (event) => (...args: [payload?: unknown]) => emit(event, ...args) }
+  //
+  // `emit as (event: string, ...args: [payload?: unknown]) => void`：`BlockContext['emit']`
+  // （默认的宽事件元组）是一个泛型方法——按事件名 `K` 分发出 `EventArgs<E,K>`，`K` 在这个函数体内部
+  // 是尚未具体化的类型参数，`EventArgs<宽元组,K>` 因此是一个无法化简的条件类型，TypeScript 没办法
+  // 验证固定形状的 `[payload?: unknown]` 一定落在它的某一个分支里（这不是运行时问题：demo 场景
+  // 本来就没有"这个事件到底有没有 payload"的静态信息，`handler`/`emit` 的具体实现只是把参数原样转发）。
+  // 这里转成一个具体的、非 `any` 的函数类型来调用，把"调用点"与"泛型签名"之间这道 TypeScript 目前
+  // 无法自动打通的缝合起来，不改变任何运行时行为。
+  const call = emit as (event: string, ...args: [payload?: unknown]) => void
+  return { id, emit, handler: (event) => (...args: [payload?: unknown]) => call(event, ...args) }
+}
+
+// ── `<name>.contract.ts` 声明 def 字面量的 identity helper（阶段 3 任务 2 裁决 2） ──────────
+//
+// 之前每个 `<name>.contract.ts` 直接 `export const xxxDef = {...} satisfies Omit<BlockDef<S>,
+// 'render'>`：`satisfies` 只检查字面量是否符合目标形状，不改变表达式自身的类型——但对象字面量在
+// 没有任何"要求保留字面量"的上下文时，仍然按 TypeScript 默认的宽化规则推导（`events:
+// [{name:'claim',...}]` 里的 `'claim'` 被宽化成 `string`，数组本身宽化成 `ContractEvent[]` 而不是
+// 元组）。`defineBlock`/`defineBlockContract` 的 `const E` 只能保住"调用那一刻"传入的字面量参数的
+// 类型；如果 `xxxDef` 已经在自己的声明处被宽化，等它被 spread 进 `defineBlock({...xxxDef, render})`
+// 时字面量信息已经丢了，`const E` 无从补救。
+//
+// `blockDef`/`templateDef` 是两个"顺便做形状校验"的 identity helper：参数类型与 `satisfies` 原来
+// 检查的目标类型一样（漏填必填字段、字段名打错都会在调用处报错），但 `S`/`E` 都是（`blockDef` 的）
+// `const` 类型参数、返回类型直接复用参数类型——字面量因此原样保留，包括 `events` 数组每个元素的
+// 字面量 `name` 与元组形态。两个骨架契约（`secondary`、`sheet`）没有 `events` 字段，`templateDef`
+// 不需要 `const`，但统一用同一种"用函数调用取代 satisfies"写法，8 个楼层与 2 个骨架的
+// `<name>.contract.ts` 风格一致。
+
+/** `<name>.contract.ts` 声明楼层 def 字面量时用它包一层，取代 `satisfies Omit<BlockDef<S,E>,
+ * 'render'>`（见上方模块注释）。 */
+export function blockDef<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
+  def: Omit<BlockDef<S, E>, 'render'>,
+): Omit<BlockDef<S, E>, 'render'> {
+  return def
+}
+
+/** `<name>.contract.ts` 声明骨架 def 字面量时用它包一层，取代 `satisfies Omit<TemplateDef<S>,
+ * 'render'>`（见上方模块注释）。骨架没有 `events`，不需要 `const`。 */
+export function templateDef<S extends ZodRawShape>(def: Omit<TemplateDef<S>, 'render'>): Omit<TemplateDef<S>, 'render'> {
+  return def
 }

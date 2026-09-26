@@ -36,10 +36,12 @@ export interface ContractVariant {
 export interface ContractEvent {
   /** 事件英文名 */
   name: string
-  /** 事件中文名 */
+  /** 事件中文名（简短的展示名，不要把说明塞进这里——需要解释触发时机、字段含义时用 description） */
   label: string
   /** 事件载荷形状；不传表示这个事件不带载荷 */
   payload?: ZodObject<ZodRawShape>
+  /** 补充说明（触发时机、载荷字段含义等），文档站/清单单独展示；不是每个事件都需要 */
+  description?: string
 }
 
 /** 组件/业务组件对外暴露的回调 prop（契约 v2）：onPress、onChange 等——name 是这个回调在组件
@@ -48,10 +50,12 @@ export interface ContractEvent {
 export interface ContractCallback {
   /** 回调在组件 props 里的属性名，如 "onPress" */
   name: string
-  /** 回调中文名 */
+  /** 回调中文名（简短的展示名，不要把说明塞进这里——需要解释触发时机时用 description） */
   label: string
   /** 回调参数的形状（如 onChange(value) 的 value）；不传表示这个回调没有参数 */
   payload?: ZodObject<ZodRawShape>
+  /** 补充说明（触发时机等），文档站/清单单独展示；不是每个回调都需要 */
+  description?: string
 }
 
 /** 组件的一个可视状态（契约 v2）：default、disabled、loading 等——用于文档站展示中文名与
@@ -116,7 +120,12 @@ export interface ContractDef<S extends ZodRawShape> {
   variants?: ContractVariant[]
   /** 可视状态（default、disabled…），契约 v2：带中文名的对象，取代原来的纯字符串数组 */
   states?: ContractState[]
-  events?: ContractEvent[]
+  /** 楼层对页面发出的事件。类型定为 `readonly`（不是 `ContractEvent[]`）：`@ddmc-ds/blocks` 的
+   * `BlockDef<S,E>`（阶段 3 任务 2 裁决 2）用一个更具体的字面量元组类型 `E extends readonly
+   * ContractEvent[]` 覆盖这个字段，好让 `BlockContext.handler`/`emit` 按事件名精确分发出对应
+   * payload 类型；`E` 的实际取值（如 `readonly [{name:'claim';...}]`）只有在这里也是 `readonly`
+   * 时才装得进来——可变的 `ContractEvent[]` 拒绝任何 `readonly` 数组/元组，包括更具体的字面量元组。 */
+  events?: readonly ContractEvent[]
   /** 底层封装的库组件，如 'antd-mobile/Popup' */
   base?: string
   checks?: PageCheck[]
@@ -151,8 +160,12 @@ function metaLabelOf(schema: ZodType): string | undefined {
  * 不对 ZodArray 调用 `.unwrap()`：zod v4 里 ZodArray 也实现了 `.unwrap()`（等价于 `.element`），
  * 如果不特判会把数组也"解包"成元素类型，丢失"这是一个数组，子字段路径要加 []"这个信息，
  * 所以循环条件里显式排除 ZodObject/ZodArray，只在两者都不是、且确实有 `.unwrap` 时才继续剥。
+ *
+ * 导出给 `@ddmc-ds/page` 的校验器复用（阶段 3 任务 2 裁决 1，`E_EVENT_FIELD`）：`$event` 引用的更深
+ * 一段字段名只在上一段解出的字段本身（剥掉包装后）是 `ZodObject` 时才继续核对，与这里"嵌套中文名
+ * 检查只在字段是对象/数组时才需要往下看"用的是同一条判断，不重复实现一遍。
  */
-function coreOf(schema: ZodType): ZodType {
+export function coreOf(schema: ZodType): ZodType {
   let current: ZodType = schema
   while (!(current instanceof z.ZodObject) && !(current instanceof z.ZodArray)) {
     const unwrap = (current as { unwrap?: () => ZodType }).unwrap

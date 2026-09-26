@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render，不含图片导入）。参考 ddds `src/blocks/商品主图区/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const anchorSchema = z.object({
   label: z.string().meta({ label: '锚点文字' }),
@@ -28,7 +28,7 @@ export const productGalleryProps = z.object({
 
 const anchorPressPayload = z.object({ anchor: z.string().meta({ label: '锚点文字' }) })
 
-export const productGalleryDef = {
+export const productGalleryDef = blockDef({
   name: 'ProductGallery',
   label: '商品主图区',
   version: '1.0.0',
@@ -39,7 +39,7 @@ export const productGalleryDef = {
   props: productGalleryProps,
   slots: ['content'],
   events: [
-    { name: 'anchorPress', label: '点击锚点（anchor 为该锚点的 label）', payload: anchorPressPayload },
+    { name: 'anchorPress', label: '点击锚点', description: 'anchor 为该锚点的 label', payload: anchorPressPayload },
     { name: 'careGuidePress', label: '点击养护手册' },
   ],
   variants: [
@@ -55,4 +55,4 @@ export const productGalleryDef = {
     },
     { name: 'minimal', label: '仅主图', props: { images: ['radish-main.jpg'], anchors: [] } },
   ],
-} satisfies Omit<BlockDef<typeof productGalleryProps.shape>, 'render'>
+})

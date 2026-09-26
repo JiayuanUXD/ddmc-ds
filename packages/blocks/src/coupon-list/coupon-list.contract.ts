@@ -13,7 +13,7 @@
 // 列表专属的 id（事件载荷用它标识具体是哪一张券）。
 import { z } from 'zod'
 import { couponCardContract } from '@ddmc-ds/biz/contracts'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const couponItemSchema = z.object({
   id: z.string().meta({ label: '优惠券 id', description: '事件载荷 { couponId } 使用此值，页面内建议保持唯一' }),
@@ -27,7 +27,7 @@ export const couponListProps = z.object({
 
 const couponIdPayload = z.object({ couponId: z.string().meta({ label: '优惠券 id' }) })
 
-export const couponListDef = {
+export const couponListDef = blockDef({
   name: 'CouponList',
   label: '优惠券列表区',
   version: '1.0.0',
@@ -38,8 +38,8 @@ export const couponListDef = {
   props: couponListProps,
   slots: ['content'],
   events: [
-    { name: 'claim', label: '领取/使用优惠券（couponId 为该券的 id）', payload: couponIdPayload },
-    { name: 'scopePress', label: '查看使用范围（couponId 为该券的 id）', payload: couponIdPayload },
+    { name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id', payload: couponIdPayload },
+    { name: 'scopePress', label: '查看使用范围', description: 'couponId 为该券的 id', payload: couponIdPayload },
   ],
   variants: [
     {
@@ -81,4 +81,4 @@ export const couponListDef = {
       },
     },
   ],
-} satisfies Omit<BlockDef<typeof couponListProps.shape>, 'render'>
+})

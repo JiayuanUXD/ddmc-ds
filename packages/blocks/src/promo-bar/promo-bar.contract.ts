@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/促销栏/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const badgeStyleSchema = z.enum(['discount', 'surge', 'top']).meta({
   label: '标签样式',
@@ -28,7 +28,7 @@ export const promoBarProps = z.object({
   rows: z.array(rowSchema).meta({ label: '促销行', description: '每行：标题 + 标签/文案/券' }),
 })
 
-export const promoBarDef = {
+export const promoBarDef = blockDef({
   name: 'PromoBar',
   label: '促销栏',
   version: '1.0.0',
@@ -59,4 +59,4 @@ export const promoBarDef = {
       },
     },
   ],
-} satisfies Omit<BlockDef<typeof promoBarProps.shape>, 'render'>
+})

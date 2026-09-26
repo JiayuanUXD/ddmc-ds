@@ -24,7 +24,7 @@ export const sheetContract = defineContract({
     }),
     children: z.custom<unknown>().optional().meta({ label: '内容' }),
   }),
-  callbacks: [{ name: 'onClose', label: '关闭回调（点遮罩或点关闭图标，由调用方负责把 visible 置为 false）' }],
+  callbacks: [{ name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标，由调用方负责把 visible 置为 false' }],
   variants: [
     { name: 'auto', label: '自适应高度（默认）', props: { visible: true, title: '优惠明细', height: 'auto' } },
     { name: 'max85', label: '固定 85%（内容可滚动）', props: { visible: true, title: '优惠券', height: 'max85' } },

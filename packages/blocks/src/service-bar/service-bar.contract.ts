@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/服务栏/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const serviceItemSchema = z.object({
   label: z.string().meta({ label: '服务文字' }),
@@ -14,7 +14,7 @@ export const serviceBarProps = z.object({
   services: z.array(serviceItemSchema).default([]).meta({ label: '服务', description: '服务行的一组白底描边小标签' }),
 })
 
-export const serviceBarDef = {
+export const serviceBarDef = blockDef({
   name: 'ServiceBar',
   label: '服务栏',
   version: '1.0.0',
@@ -41,4 +41,4 @@ export const serviceBarDef = {
       },
     },
   ],
-} satisfies Omit<BlockDef<typeof serviceBarProps.shape>, 'render'>
+})

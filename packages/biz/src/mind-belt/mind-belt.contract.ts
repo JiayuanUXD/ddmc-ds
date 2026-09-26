@@ -12,6 +12,6 @@ export const mindBeltContract = defineContract({
   props: z.object({
     label: z.string().meta({ label: '标签文字', description: '右侧心智专区名，如 "有机汇"' }),
   }),
-  callbacks: [{ name: 'onPress', label: '点击回调（点击右侧标签区域触发）' }],
+  callbacks: [{ name: 'onPress', label: '点击回调', description: '点击右侧标签区域触发' }],
   variants: [{ name: 'default', label: '默认', props: { label: '有机汇' } }],
 })

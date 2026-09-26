@@ -138,6 +138,18 @@ describe('defineContract', () => {
       ])
     })
 
+    it('callbacks/events 可以带 description（触发时机、载荷字段含义等补充说明），原样出现在返回的契约上，label 保持简短展示名', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const payload = z.object({ id: z.string().meta({ label: 'id' }) })
+      const contract = defineContract({
+        ...baseDef(props),
+        callbacks: [{ name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标时触发' }],
+        events: [{ name: 'select', label: '选中', description: 'id 为选中项的 id', payload }],
+      })
+      expect(contract.callbacks).toEqual([{ name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标时触发' }])
+      expect(contract.events).toEqual([{ name: 'select', label: '选中', description: 'id 为选中项的 id', payload }])
+    })
+
     it('states 是带中文名的对象数组，原样出现在返回的契约上', () => {
       const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
       const contract = defineContract({

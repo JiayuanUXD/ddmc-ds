@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/page-engine/templates/半屏面板.tsx`。
 import { z } from 'zod'
-import type { TemplateDef } from '../../define.js'
+import { templateDef } from '../../define.js'
 
 export const sheetProps = z.object({
   title: z.string().optional().meta({ label: '标题', description: '透传给 ui Sheet 的 title；不传则头部只保留右上角关闭图标' }),
@@ -10,7 +10,7 @@ export const sheetProps = z.object({
   }),
 })
 
-export const sheetDef = {
+export const sheetDef = templateDef({
   name: 'SheetTemplate',
   label: '半屏面板',
   version: '1.0.0',
@@ -24,4 +24,4 @@ export const sheetDef = {
     { name: 'auto', label: '自适应高度（默认）', props: { title: '优惠明细' } },
     { name: 'max85', label: '固定 85%（内容可滚动）', props: { title: '优惠券', height: 'max85' } },
   ],
-} satisfies Omit<TemplateDef<typeof sheetProps.shape>, 'render'>
+})

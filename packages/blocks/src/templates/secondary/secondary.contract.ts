@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/page-engine/templates/二级页.tsx`。
 import { z } from 'zod'
-import type { TemplateDef } from '../../define.js'
+import { templateDef } from '../../define.js'
 
 export const secondaryProps = z.object({
   header: z.enum(['immersive', 'standard']).default('immersive').meta({
@@ -13,7 +13,7 @@ export const secondaryProps = z.object({
   showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
 })
 
-export const secondaryDef = {
+export const secondaryDef = templateDef({
   name: 'SecondaryTemplate',
   label: '二级页',
   version: '1.0.0',
@@ -27,4 +27,4 @@ export const secondaryDef = {
     { name: 'immersive', label: '沉浸式（商详主图场景，默认）', props: { header: 'immersive', showCart: true, showShare: true } },
     { name: 'standard', label: '标准（白底标题栏）', props: { header: 'standard', title: '商品详情', showCart: true, showShare: true } },
   ],
-} satisfies Omit<TemplateDef<typeof secondaryProps.shape>, 'render'>
+})

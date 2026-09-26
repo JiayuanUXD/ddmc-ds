@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/优惠活动/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const giftSchema = z.object({
   name: z.string().meta({ label: '赠品名称' }),
@@ -18,7 +18,7 @@ export const promoActivitiesProps = z.object({
   activities: z.array(activitySchema).meta({ label: '活动列表' }),
 })
 
-export const promoActivitiesDef = {
+export const promoActivitiesDef = blockDef({
   name: 'PromoActivities',
   label: '优惠活动',
   version: '1.0.0',
@@ -42,4 +42,4 @@ export const promoActivitiesDef = {
       },
     },
   ],
-} satisfies Omit<BlockDef<typeof promoActivitiesProps.shape>, 'render'>
+})

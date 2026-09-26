@@ -1,6 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/预估价明细/index.tsx`。
 import { z } from 'zod'
-import type { BlockDef } from '../define.js'
+import { blockDef } from '../define.js'
 
 const priceRowSchema = z.object({
   label: z.string().meta({ label: '行名', description: '如"商品金额（绿卡价）""促销（满15.0元减3.0元）"' }),
@@ -16,7 +16,7 @@ export const priceEstimateProps = z.object({
   rows: z.array(priceRowSchema).meta({ label: '明细行' }),
 })
 
-export const priceEstimateDef = {
+export const priceEstimateDef = blockDef({
   name: 'PriceEstimate',
   label: '预估价明细',
   version: '1.0.0',
@@ -53,4 +53,4 @@ export const priceEstimateDef = {
       },
     },
   ],
-} satisfies Omit<BlockDef<typeof priceEstimateProps.shape>, 'render'>
+})
