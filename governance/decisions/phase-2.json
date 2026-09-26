@@ -6,10 +6,10 @@
       "phase": 2,
       "kind": "exception",
       "title": "文字样式行高为 auto 的取值登记为例外",
-      "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的 matchTypography 对 lineHeight === \"auto\" 一律判定未命中，属工具的既定规则，不是缺陷）。涉及来源包括 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「商品图标签-单」「配料营养」「弹窗」「定位」「灵魂菜谱」等多个组件/楼层，以及草稿区块「紧凑搜索栏」；共 12 组取值、20 次出现。代为决定登记为例外，不新增「auto」行高的设计变量。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "e72d925a618a",
-      "detail": "12 组取值（group=typography），按出现次数：unknown|400|12|auto|0×5、unknown|400|13|auto|0×3、unknown|500|14|auto|0×2、zihunbudingti|400|24|auto|0×2、unknown|400|10|auto|0×1、unknown|400|11|auto|0×1、unknown|400|14|auto|0×1、unknown|400|20|auto|0×1、unknown|400|9|auto|0×1、unknown|500|13|auto|0×1、Source Han Serif CN|700|6.5|auto|-0.5×1、zihunbudingti|600|24|auto|0×1；共 20 次出现",
+      "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的 matchTypography 对 lineHeight === \"auto\" 一律判定未命中，属工具的既定规则，不是缺陷）。涉及来源包括 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「商品图标签-单」「配料营养」「弹窗」「定位」「灵魂菜谱」「NoticeBar」等多个组件/楼层，以及草稿区块「紧凑搜索栏」；共 13 组取值、20 次出现。fix round 2：ddds-source 普查适配器补上 Tailwind 字重工具类映射与 JSX 祖先字重继承后，商品图标签-单.tsx:29（自身 font-medium 类）与 NoticeBar.tsx:78（className 的 font-medium 与 style 的 fontSize 分属两个属性，合并后同理）读出的字重从误读的 400 变为正确的 500，key 相应从 unknown|400|10|auto|0 / unknown|400|12|auto|0（后者原有 5 次出现，NoticeBar 这 1 次挪走后剩 4 次）变为 unknown|500|10|auto|0 / unknown|500|12|auto|0；行高仍是 auto，不受这次字重修复影响，理由不变，随之更新本条例外的取值清单。代为决定登记为例外，不新增「auto」行高的设计变量。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
+      "digest": "47a703a7bc29",
+      "detail": "13 组取值（group=typography），按出现次数：unknown|400|12|auto|0×4、unknown|400|13|auto|0×3、unknown|500|14|auto|0×2、zihunbudingti|400|24|auto|0×2、unknown|400|11|auto|0×1、unknown|400|14|auto|0×1、unknown|400|20|auto|0×1、unknown|400|9|auto|0×1、unknown|500|13|auto|0×1、Source Han Serif CN|700|6.5|auto|-0.5×1、zihunbudingti|600|24|auto|0×1、unknown|500|10|auto|0×1、unknown|500|12|auto|0×1；共 20 次出现",
       "values": [
         {
           "group": "typography",
@@ -26,10 +26,6 @@
         {
           "group": "typography",
           "key": "zihunbudingti|400|24|auto|0"
-        },
-        {
-          "group": "typography",
-          "key": "unknown|400|10|auto|0"
         },
         {
           "group": "typography",
@@ -58,6 +54,14 @@
         {
           "group": "typography",
           "key": "zihunbudingti|600|24|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|500|10|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|500|12|auto|0"
         }
       ],
       "status": "accepted",
@@ -101,11 +105,11 @@
       "id": "exception.typography-inherited-weight-price-28",
       "phase": 2,
       "kind": "exception",
-      "title": "归并到 text.price.28：普查未识别祖先元素的 font-bold",
-      "summary": "ddds「价格」组件整数部分样式为 28px/36px，字重由祖先 <div> 的 font-bold（700）类控制，普查按元素逐个抓取字重，抓到的是该 <span> 自身未设置字重时的默认值 400，实际渲染字重是 700。28px/36px/700 精确对应既有变量 text.price.28。代为决定归并到 text.price.28，不按普查给出的 400 字重另开新档。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "99d54ebe6ae0",
-      "detail": "1 组取值（group=typography）：unknown|400|28|36|0×2；归并到 text.price.28（fontSize 28px/lineHeight 36px/fontWeight 700 精确一致）",
+      "title": "归并到 text.price.28：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
+      "summary": "ddds「价格」组件整数部分样式为 28px/36px，字重原来由祖先 <div> 的 font-bold（700）类控制，但 ddds-source 普查适配器不认识 Tailwind 字重工具类、也没有 JSX 祖先继承，之前抓到的是该 <span> 自身未设置字重时的默认值 400。fix round 2 已修复该适配器（新增字重工具类映射与祖先字重继承），价格.tsx 第 22 行现在正确读出字重 700，28px/36px/700 精确对应既有变量 text.price.28，不再需要例外覆盖（普查取值变为 unknown|700|28|36|0，状态 exact）。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「价格」frame 的节点 23635:8683——它是另一个独立适配器（tools/figma/src/proxy/design-context.ts）对同一种「祖先 font-['DdmcSans:Bold'] 未向子节点传播字重」写法的同类问题，超出本轮修复范围（本轮只修 ddds-source.ts），留作后续修复；期间仍代为决定归并到 text.price.28。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
+      "digest": "a17215cd82b8",
+      "detail": "1 组取值（group=typography）：unknown|400|28|36|0×1（仅剩设计上下文「价格」frame 节点 23635:8683；ddds 源码侧的同类问题已在 fix round 2 修复，价格.tsx:22 现在读出 unknown|700|28|36|0，精确命中 text.price.28）；归并到 text.price.28",
       "values": [
         {
           "group": "typography",
@@ -121,11 +125,11 @@
       "id": "exception.typography-inherited-weight-price-20",
       "phase": 2,
       "kind": "exception",
-      "title": "归并到 text.price.20：普查未识别祖先元素的 font-bold",
-      "summary": "与 exception.typography-inherited-weight-price-28 同一成因：ddds「商品卡片」价格整数部分 20px/20px，字重由祖先元素的 font-bold（700）控制，普查抓到的是子 <span> 自身默认字重 400。20px/20px/700 精确对应既有变量 text.price.20（font.line-height.20 恰为 20px）。代为决定归并到 text.price.20。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "e933da748f01",
-      "detail": "1 组取值（group=typography）：unknown|400|20|20|0×2；归并到 text.price.20（fontSize 20px/lineHeight 20px/fontWeight 700 精确一致）",
+      "title": "归并到 text.price.20：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
+      "summary": "与 exception.typography-inherited-weight-price-28 同一成因：ddds「商品卡片」价格整数部分 20px/20px，字重原来由祖先元素的内联样式 fontWeight: 700 控制，之前 ddds-source 普查适配器抓到的是子 <span> 自身默认字重 400。fix round 2 已修复该适配器（新增 JSX 祖先字重继承，同时支持 Tailwind 类与内联样式两种写法），商品卡片.tsx 第 75 行现在正确读出字重 700、字族 DdmcSans，20px/20px/700 精确对应既有变量 text.price.20（普查取值变为 DdmcSans|700|20|20|0，状态 exact），不再需要例外覆盖。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564——与 price-28 同理，是 design-context.ts 适配器里同一类问题，超出本轮修复范围，留作后续修复；期间仍代为决定归并到 text.price.20。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
+      "digest": "23e31b95fcc9",
+      "detail": "1 组取值（group=typography）：unknown|400|20|20|0×1（仅剩设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564；ddds 源码侧的同类问题已在 fix round 2 修复，商品卡片.tsx:75 现在读出 DdmcSans|700|20|20|0，精确命中 text.price.20）；归并到 text.price.20",
       "values": [
         {
           "group": "typography",
