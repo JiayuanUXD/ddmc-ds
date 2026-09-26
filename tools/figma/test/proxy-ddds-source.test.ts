@@ -589,20 +589,23 @@ describe('scanDddsSource — Fix round 2：JSX 祖先字重继承', () => {
     const occ = scanDddsSource(root, ['src/components'])
     const typo = occ.filter((o) => o.category === 'typography')
 
-    // 整数部分：28px/36px，字重继承自祖先 font-bold（700），不是自身默认的 400
+    // 整数部分：28px/36px，字重继承自祖先 font-bold（700），不是自身默认的 400；
+    // final-fix-D2：字族同样继承自祖先——祖先 style 对象的 fontFamily 是标识符 DDMC_SANS，
+    // 解析后应为 'DdmcSans'，不再回落到缺省字族 'PingFang SC'（此前的 bug）
     const int = typo.find((t) => (t.value as { fontSize: number }).fontSize === 28)
-    expect(int!.value).toMatchObject({ fontWeight: 700, fontSize: 28, lineHeight: 36 })
-    expect(int!.key).toBe('PingFang SC|700|28|36|0')
+    expect(int!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 28, lineHeight: 36 })
+    expect(int!.key).toBe('DdmcSans|700|28|36|0')
 
-    // ¥ 与小数部分：16px/18px，同一个 font-bold 祖先之下，也应继承 700
+    // ¥ 与小数部分：16px/18px，同一个 font-bold 祖先之下，也应继承 700 与字族 'DdmcSans'
     const yuanAndDec = typo.filter((t) => (t.value as { fontSize: number }).fontSize === 16)
     expect(yuanAndDec).toHaveLength(2)
-    for (const t of yuanAndDec) expect(t.value).toMatchObject({ fontWeight: 700, lineHeight: 18 })
+    for (const t of yuanAndDec) expect(t.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, lineHeight: 18 })
 
-    // 单位/附加：14px/16px，是 font-bold 祖先的兄弟节点，不应该「继承」到字重，仍是默认 400
+    // 单位/附加：14px/16px，是 font-bold 祖先的兄弟节点（不在 DDMC_SANS 的 style 对象之内），
+    // 不应该「继承」到字重或字族，仍是默认 400 / 缺省字族 'PingFang SC'
     const unitAndExtra = typo.filter((t) => (t.value as { fontSize: number }).fontSize === 14)
     expect(unitAndExtra).toHaveLength(2)
-    for (const t of unitAndExtra) expect(t.value).toMatchObject({ fontWeight: 400, lineHeight: 16 })
+    for (const t of unitAndExtra) expect(t.value).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, lineHeight: 16 })
   })
 
   it('祖先 style 对象里的字面量 fontWeight（内联样式，非 Tailwind 类）同样向下传（摘自 商品卡片.tsx 的 价格大 子组件，即 exception.typography-inherited-weight-price-20 的成因）', () => {
@@ -1044,5 +1047,100 @@ describe('scanDddsSource — final-fix-B2：未标注字族兜底为应用默认
     const typo = occ.find((o) => o.category === 'typography')
     expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC' })
     expect(typo!.key).toBe('PingFang SC|400|12|14|0')
+  })
+})
+
+describe('scanDddsSource — final-fix-D2：标识符引用同文件 const 字面量常量（fontFamily）', () => {
+  // final-fix-D2（Track D2 简报 / final-fix-D-report.md「未注册例外、已报告的适配器局限」）：
+  // 此前 directLiteral 遇到标识符（如 `const DDMC_SANS = "DdmcSans, 'PingFang SC', sans-serif"`
+  // 之后 `style={{ fontFamily: DDMC_SANS }}`）一律返回 null，字族因此被跳过、回落到
+  // DDDS_DEFAULT_FONT_FAMILY（'PingFang SC'），而不是 DDMC_SANS 解析后应有的 'DdmcSans'——
+  // 产出的文字样式 key 与真实字族不符，命中不到已存在的 text.price.*/review-area.rate-value-text/
+  // member-badge.number-text 设计变量。下面两个用例摘自 评价区/index.tsx:38、:72——style 对象自己
+  // 就声明了 fontSize/fontWeight，不依赖祖先继承，直接验证 handleStyleObject 对 TYPO_KEYS 的标识符解析。
+  it('style 对象自带 fontSize/fontWeight，fontFamily 用标识符引用同文件 const 字符串（摘自 评价区/index.tsx:38，member-badge.number-text 的成因）', () => {
+    const root = mkTmp('ddds-const-fontfamily-badge-')
+    write(
+      root,
+      'src/blocks/评价区/index.tsx',
+      [
+        "const DDMC_SANS = \"DdmcSans, 'PingFang SC', sans-serif\"",
+        'function 会员年限({ 数字 }: { 数字: string }) {',
+        '  return (',
+        '    <span style={{ fontFamily: DDMC_SANS, fontWeight: 700, fontSize: 9, lineHeight: \'8px\', letterSpacing: 0.63 }}>{数字}</span>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 9, lineHeight: 8, letterSpacing: 0.63 })
+    expect(typo!.key).toBe('DdmcSans|700|9|8|0.63')
+  })
+
+  it('style 对象自带 fontSize/fontWeight，fontFamily 用标识符引用同文件 const 字符串（摘自 评价区/index.tsx:72，review-area.rate-value-text 的成因）', () => {
+    const root = mkTmp('ddds-const-fontfamily-rate-')
+    write(
+      root,
+      'src/blocks/评价区/index.tsx',
+      [
+        "const DDMC_SANS = \"DdmcSans, 'PingFang SC', sans-serif\"",
+        'function x({ 好评率 }: { 好评率: string }) {',
+        '  return (',
+        "    <span style={{ marginLeft: 3, fontFamily: DDMC_SANS, fontSize: 13, lineHeight: '18px', fontWeight: 500 }}>{好评率}</span>",
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 500, fontSize: 13, lineHeight: 18 })
+    expect(typo!.key).toBe('DdmcSans|500|13|18|0')
+  })
+
+  // 摘自 优惠券卡片/优惠券卡片.tsx:53-55：祖先 div 只声明 fontFamily（标识符）+ font-bold（Tailwind
+  // 类），子 span 各自只有 className 的字号/行高、没有自己的 fontFamily——必须靠 ownFontCtx 正确
+  // 解析祖先的标识符 fontFamily 并向下传递，子节点才能拿到 'DdmcSans' 而不是回落到缺省字族。
+  it('祖先 style 对象的 fontFamily 用标识符引用，向下传给没有自己字族的子元素（摘自 优惠券卡片/优惠券卡片.tsx:53-55，text.price.14/36 的成因）', () => {
+    const root = mkTmp('ddds-const-fontfamily-coupon-')
+    write(
+      root,
+      'src/components/优惠券卡片/优惠券卡片.tsx',
+      [
+        "const DDMC_SANS = \"DdmcSans, 'PingFang SC', sans-serif\"",
+        'export function 优惠券卡片({ 面额 }: { 面额: string }) {',
+        '  return (',
+        '    <div className="relative flex min-h-[99px] w-[102px] shrink-0 flex-col items-center justify-center gap-[3px] px-[9px]">',
+        '      <div className="flex items-end justify-center font-bold" style={{ fontFamily: DDMC_SANS }}>',
+        '        <span className="pb-[6px] text-[14px] leading-[16px]">¥</span>',
+        '        <span className="text-[36px] leading-[44px]">{面额}</span>',
+        '      </div>',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    const yuan = typo.find((t) => (t.value as { fontSize: number }).fontSize === 14)
+    expect(yuan!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 14, lineHeight: 16 })
+    const big = typo.find((t) => (t.value as { fontSize: number }).fontSize === 36)
+    expect(big!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 36, lineHeight: 44 })
+  })
+
+  it('引用不到同文件字面量 const 的标识符仍保持现状——跳过该属性、字族回落缺省值（合成用例：标识符从未声明）', () => {
+    const root = mkTmp('ddds-const-fontfamily-unresolved-')
+    write(
+      root,
+      'src/components/测试未声明常量/测试未声明常量.tsx',
+      ['export const a = <span style={{ fontFamily: NEVER_DECLARED, fontSize: 12, lineHeight: \'14px\' }}>x</span>', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    // 标识符解析不到字面量常量：与今天的行为一致，fontFamily 这个属性被跳过，回落到缺省字族
+    expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC', fontSize: 12, lineHeight: 14 })
   })
 })

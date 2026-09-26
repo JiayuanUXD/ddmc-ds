@@ -341,6 +341,45 @@ function directLiteral(expr: ts.Expression): { text: string; isString: boolean }
   return null
 }
 
+/** 同文件 const 字面量表：标识符名 → directLiteral 认得的字面量（见 collectFileConstLiterals） */
+type ConstLiteralMap = Map<string, { text: string; isString: boolean }>
+
+/**
+ * final-fix-D2：整份文件里所有 `const IDENT = <字面量>` 声明——不区分作用域（简报原文判定范围是
+ * 「同文件」，不是「同作用域」），只收录初始化表达式本身就是 directLiteral 认得的字面量（字符串/
+ * 无插值模板/数字/带负号数字）的情形。用于解析「标识符引用局部字面量常量」这种写法，如
+ * `const DDMC_SANS = "DdmcSans, 'PingFang SC', sans-serif"` 之后 `style={{ fontFamily: DDMC_SANS }}`——
+ * 此前 directLiteral 遇到标识符一律返回 null，这类字面量常量的取值因此从未被解析（fontFamily 缺失时
+ * 回落到 DDDS_DEFAULT_FONT_FAMILY，产出与真实字族不符的 typography key）。对象、函数调用、条件表达式、
+ * 属性访问（哪怕是 `as const` 对象的成员访问）等更复杂的初始化式不收录——保持现状，交给
+ * resolveLiteral 的调用方决定是否记录「无法解析」的提示。
+ */
+function collectFileConstLiterals(sf: ts.SourceFile): ConstLiteralMap {
+  const map: ConstLiteralMap = new Map()
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableStatement(node) && (node.declarationList.flags & ts.NodeFlags.Const) !== 0) {
+      for (const decl of node.declarationList.declarations) {
+        if (!ts.isIdentifier(decl.name) || !decl.initializer) continue
+        const lit = directLiteral(decl.initializer)
+        if (lit) map.set(decl.name.text, lit)
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sf)
+  return map
+}
+
+/**
+ * directLiteral 的标识符版本：先按原样试字面量，失败且本身是标识符时查 consts（collectFileConstLiterals
+ * 收集的同文件 const 字面量表）；两者都不行返回 null——调用方据此保持"跳过该属性"的现状不变。
+ */
+function resolveLiteral(expr: ts.Expression, consts: ConstLiteralMap): { text: string; isString: boolean } | null {
+  const direct = directLiteral(expr)
+  if (direct) return direct
+  return ts.isIdentifier(expr) ? consts.get(expr.text) ?? null : null
+}
+
 function numericPx(leaf: Leaf): number | null {
   if (leaf.isString) return parsePx(leaf.text)
   const n = Number(leaf.text)
@@ -490,7 +529,14 @@ function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef, ctx:
  * Fix round 2：ctx 是这个对象所在 JSX 元素从祖先继承来的字重/字族，传给 emitTypography 在自己没有
  * fontWeight/fontFamily 字面量时兜底（详见 emitTypography 与 ownFontCtx 的说明）。
  */
-function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, out: Occurrence[], ctx: FontCtx = EMPTY_FONT_CTX): void {
+function handleStyleObject(
+  obj: ts.ObjectLiteralExpression,
+  sf: ts.SourceFile,
+  out: Occurrence[],
+  ctx: FontCtx = EMPTY_FONT_CTX,
+  consts: ConstLiteralMap = new Map(),
+  log: DddsLog = NOOP_LOG,
+): void {
   const sourceAt = (node: ts.Node): SourceRef => {
     const rel = sf.fileName
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
@@ -504,8 +550,18 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
     if (!key) continue
 
     if (TYPO_KEYS.has(key)) {
-      const lit = directLiteral(prop.initializer)
-      if (!lit) continue
+      // final-fix-D2：先按字面量解析，失败且本身是标识符时查同文件 const 字面量表（resolveLiteral）——
+      // 修复 `style={{ fontFamily: DDMC_SANS }}` 这类引用局部字符串常量的写法被误判为"无字面量、跳过"
+      const lit = resolveLiteral(prop.initializer, consts)
+      if (!lit) {
+        // 看起来是标识符引用、但同文件里找不到对应的字面量 const（如引用了别的模块导入的 token、
+        // 函数参数、或初始化式本身不是字面量）：保持现状——这条属性直接跳过，记一条提示以便排查，
+        // 不影响 Occurrence 结果（同一 bag 的其它字段仍可能 emit 出组合文字样式，用缺省值兜底）
+        if (ts.isIdentifier(prop.initializer)) {
+          log(`提示：${key} 引用的标识符「${prop.initializer.text}」不是本文件可解析的字面量 const，已跳过该属性（${sourceAt(prop).nodeId}）`)
+        }
+        continue
+      }
       if (key === 'fontSize') {
         const v = lit.isString ? parsePx(lit.text) : Number(lit.text)
         if (v !== null && Number.isFinite(v)) {
@@ -754,7 +810,7 @@ function staticClassTokens(expr: ts.Expression): string[] {
  * 自己的这些属性，得到的上下文既是它自己扫描时的缺省值来源，也是继续往下传给子树的上下文——自己没
  * 声明就沿用外层传入的（见 scanTsFile）。
  */
-function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
+function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile, consts: ConstLiteralMap): FontCtx {
   let weight: number | undefined
   let family: string | undefined
   let fontSize: number | undefined
@@ -790,23 +846,27 @@ function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
       for (const prop of attr.initializer.expression.properties) {
         if (!ts.isPropertyAssignment(prop)) continue
         const key = propName(prop.name)
+        // final-fix-D2：这四个字段都改用 resolveLiteral（先字面量、再查同文件 const 字面量表）——
+        // 摸祖先「自己声明的文字上下文」时同样可能撞上标识符引用（如 价格/价格.tsx、优惠券卡片/
+        // 优惠券卡片.tsx 的祖先 div `style={{ fontFamily: DDMC_SANS }}`），不解析的话，字族/字重
+        // 的祖先继承（childCtx）会一直缺这个字段，没有自己声明字族的子节点也就跟着继承不到
         if (key === 'fontWeight') {
-          const lit = directLiteral(prop.initializer)
+          const lit = resolveLiteral(prop.initializer, consts)
           if (lit && !lit.isString) {
             const n = Number(lit.text)
             if (Number.isFinite(n)) weight = n
           }
         } else if (key === 'fontFamily') {
-          const lit = directLiteral(prop.initializer)
+          const lit = resolveLiteral(prop.initializer, consts)
           if (lit?.isString) family = lit.text.split(',')[0]!.trim().replace(/^['"]|['"]$/g, '')
         } else if (key === 'fontSize') {
-          const lit = directLiteral(prop.initializer)
+          const lit = resolveLiteral(prop.initializer, consts)
           if (lit) {
             const v = lit.isString ? parsePx(lit.text) : Number(lit.text)
             if (v !== null && Number.isFinite(v)) fontSize = v
           }
         } else if (key === 'lineHeight') {
-          const lit = directLiteral(prop.initializer)
+          const lit = resolveLiteral(prop.initializer, consts)
           if (lit?.isString) {
             const px = parsePx(lit.text)
             if (px !== null) lineHeightPx = px
@@ -836,6 +896,8 @@ function isModuleSpecifier(node: ts.Node): boolean {
 
 function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog, onSkip: OnDddsSkip = NOOP_SKIP): void {
   const sf = ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  // final-fix-D2：整份文件的同文件 const 字面量表，只算一次，供 handleStyleObject/ownFontCtx 解析标识符引用
+  const consts = collectFileConstLiterals(sf)
   const sourceAt = (node: ts.Node): SourceRef => {
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
     return makeSourceRef(rel, line + 1)
@@ -869,7 +931,7 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog, 
     // 不是样式对象的话（如枚举/查找表）里面的键名不会命中任何分支，天然不会误报
     else if (ts.isAsExpression(node) && ts.isObjectLiteralExpression(node.expression) && node.type.getText(sf) === 'const') childInStyle = true
 
-    if (inStyle && ts.isObjectLiteralExpression(node)) handleStyleObject(node, sf, out, ctx)
+    if (inStyle && ts.isObjectLiteralExpression(node)) handleStyleObject(node, sf, out, ctx, consts, log)
 
     // Fix round 2 → final-fix-B2：JSX 祖先文字上下文继承——在下降到某个 JSX 元素（非自闭合用
     // openingElement，自闭合用它自己）时，先摸一遍它自己 className/style 声明的文字属性（ownFontCtx），
@@ -883,12 +945,12 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog, 
     let childCtx = ctx
     if (ts.isJsxElement(node)) {
       const tagName = node.openingElement.tagName.getText(sf)
-      const own = ownFontCtx(node.openingElement.attributes, sf)
+      const own = ownFontCtx(node.openingElement.attributes, sf, consts)
       const implied = impliedBoldWeight(tagName)
       childCtx = { weight: own.weight ?? implied ?? ctx.weight, family: own.family ?? ctx.family, fontSize: own.fontSize ?? ctx.fontSize, lineHeightPx: own.lineHeightPx ?? ctx.lineHeightPx }
     } else if (ts.isJsxSelfClosingElement(node)) {
       const tagName = node.tagName.getText(sf)
-      const own = ownFontCtx(node.attributes, sf)
+      const own = ownFontCtx(node.attributes, sf, consts)
       const implied = impliedBoldWeight(tagName)
       childCtx = { weight: own.weight ?? implied ?? ctx.weight, family: own.family ?? ctx.family, fontSize: own.fontSize ?? ctx.fontSize, lineHeightPx: own.lineHeightPx ?? ctx.lineHeightPx }
     }
