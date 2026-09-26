@@ -12,7 +12,7 @@ import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
 import { rulesMdFor } from '../../data/rules.js'
 import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/message.js'
 import type { PropsTableSchema } from './PropsTable.js'
-import { PropsTable } from './PropsTable.js'
+import { EventLikeTable, PropsTable } from './PropsTable.js'
 
 const STATUS_LABELS: Record<string, string> = { draft: '草稿', stable: '稳定', deprecated: '已废弃' }
 
@@ -84,6 +84,21 @@ export function ComponentPage() {
         </section>
       )}
 
+      {contract.states && contract.states.length > 0 && (
+        <section>
+          <h2 className="mb-12 type-header-18 text-primary">状态</h2>
+          {/* 状态显示中文名，英文名作为次要信息（阶段 3 任务 2 需求 3）——与下方「用到的设计变量」
+              一节「{t.label}（{t.path}）」是同一种"中文名在前、英文标识符括注在后"的展示约定。 */}
+          <ul className="flex flex-wrap gap-8">
+            {contract.states.map((s) => (
+              <li key={s.name} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                {s.label}（{s.name}）
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section>
         <h2 className="mb-12 type-header-18 text-primary">示例</h2>
         {demos.length === 0 ? (
@@ -127,6 +142,20 @@ export function ComponentPage() {
         <h2 className="mb-12 type-header-18 text-primary">参数</h2>
         <PropsTable schema={contract.jsonSchema as PropsTableSchema} />
       </section>
+
+      {contract.callbacks && contract.callbacks.length > 0 && (
+        <section>
+          <h2 className="mb-12 type-header-18 text-primary">回调</h2>
+          <EventLikeTable items={contract.callbacks} />
+        </section>
+      )}
+
+      {contract.events && contract.events.length > 0 && (
+        <section>
+          <h2 className="mb-12 type-header-18 text-primary">事件</h2>
+          <EventLikeTable items={contract.events} />
+        </section>
+      )}
 
       <section>
         <h2 className="mb-12 type-header-18 text-primary">使用规则</h2>

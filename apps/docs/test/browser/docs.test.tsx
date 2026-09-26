@@ -49,20 +49,48 @@ describe('设计变量：圆角页——非尺寸值不当边框圆角画', () =
 })
 
 describe('组件页：Button', () => {
-  it(
-    '参数表展示中文参数名（契约 v2：回调 onPress 已经移到 callbacks，不再是 props 的一部分，' +
-      '参数表暂时只展示 props——文档站参数表拆出「回调」一栏是 Task 2 的范围，见任务简报）',
-    async () => {
-      const screen = await render(
-        <MemoryRouter initialEntries={['/components/Button']}>
-          <App />
-        </MemoryRouter>,
-      )
-      await expect.element(screen.getByText('撑满宽度')).toBeInTheDocument()
-      expect(screen.container.textContent).toContain('按钮文案')
-      expect(screen.container.textContent).not.toContain('点击回调')
-    },
-  )
+  it('参数表展示中文参数名；回调（onPress）单独在「回调」一栏展示，不再混进参数表（阶段 3 任务 2 需求 3）', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/Button']}>
+        <App />
+      </MemoryRouter>,
+    )
+    // "回调"/"状态"/"事件"这几个标题字面量在页面上并不唯一（sidebar、rules.md 里也会出现"回调"这
+    // 类词），用 getByText 找标题会撞上 strict mode violation；这里改用一个只会出现在「回调」表格里
+    // 的唯一内容（回调英文名 onPress）作为等待锚点，再用 textContent 断言其余内容都在同一份渲染结果里。
+    await expect.element(screen.getByText('撑满宽度')).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('按钮文案')
+    expect(screen.container.textContent).toContain('onPress')
+    expect(screen.container.textContent).toContain('点击回调')
+  })
+
+  it('状态一节按中文名展示，英文名作为次要信息括注在后（阶段 3 任务 2 需求 3）', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/Button']}>
+        <App />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByText('默认（default）')).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('禁用（disabled）')
+  })
+})
+
+describe('组件页：CouponList（楼层，事件带载荷）', () => {
+  it('事件一节展示事件名、中文名、载荷字段与说明（阶段 3 任务 2 需求 3）', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/CouponList']}>
+        <App />
+      </MemoryRouter>,
+    )
+    // 页面 h1 是这个契约自己的中文名，全页唯一，用作"内容已渲染"的等待锚点（exact: true——不加的话
+    // rules.md 里"优惠券列表区（CouponList）使用规则"这个 h1 的可访问名按子串匹配也会命中）。
+    await expect.element(screen.getByRole('heading', { level: 1, name: '优惠券列表区', exact: true })).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('claim')
+    expect(screen.container.textContent).toContain('领取/使用优惠券')
+    expect(screen.container.textContent).toContain('couponId')
+    // CouponList 没有声明 callbacks，「回调」一节应该整块隐藏，不是渲染一张空表格
+    expect(screen.container.textContent).not.toContain('回调')
+  })
 })
 
 describe('页面预览：状态切换', () => {
