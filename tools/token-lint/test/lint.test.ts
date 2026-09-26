@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { main } from '../src/cli.js'
-import { loadAppTier, loadLintConfig, loadPrimitives } from '../src/config.js'
+import { loadAppTier, loadDeprecated, loadLintConfig, loadPrimitives } from '../src/config.js'
 import { lint } from '../src/lint.js'
 
 const configPath = fileURLToPath(new URL('../exemptions.json', import.meta.url))
@@ -41,7 +41,9 @@ function capture() {
 // （阶段 2 任务 4 需求 4），这里不能再像此前那样只写 { cssVar, tier } 两个字段——用这个 helper
 // 补全 path/type/value/label/provisional/figmaPath 等必填字段，调用方只需要关心测试真正在意的
 // cssVar/tier（以及偶尔要覆盖的 path，用来算 TL_APP 的路径顶层分段）。
-function manifestJson(tokens: Array<{ path?: string; cssVar: string; tier: string }>): string {
+function manifestJson(
+  tokens: Array<{ path?: string; cssVar: string; tier: string; utilities?: string[]; deprecated?: { replacedBy: string; since: string } }>,
+): string {
   return JSON.stringify({
     version: 1,
     generatedAt: '',
@@ -56,6 +58,8 @@ function manifestJson(tokens: Array<{ path?: string; cssVar: string; tier: strin
         label: `标签${i}`,
         provisional: false,
         figmaPath: path.replace(/\./g, '/'),
+        ...(t.utilities ? { utilities: t.utilities } : {}),
+        ...(t.deprecated ? { deprecated: t.deprecated } : {}),
       }
     }),
   })
@@ -239,6 +243,170 @@ describe('TL_APP：app 级别设计变量只能在 apps/*/src 使用（阶段 2 
     })
     const result = lint(root, cfg)
     expect(result.violations).toEqual([])
+  })
+})
+
+describe('loadDeprecated：已弃用设计变量的引用信息（阶段 2 任务 4 需求 2）', () => {
+  it('清单缺失（tokens 包不存在）时返回 null', () => {
+    const root = repo({})
+    expect(loadDeprecated(root, 'packages/tokens/dist/tokens.json')).toBeNull()
+  })
+
+  it('按 deprecated 字段筛出 cssVar/utility/vars 属性访问路径三份索引，都指向替代变量信息', () => {
+    const root = repo({
+      'packages/tokens/dist/tokens.json': manifestJson([
+        {
+          path: 'space.old',
+          cssVar: '--space-old',
+          tier: 'semantic',
+          deprecated: { replacedBy: 'space.9', since: '2.0' },
+        },
+        {
+          path: 'radius.dep-old',
+          cssVar: '--radius-dep-old',
+          tier: 'semantic',
+          utilities: ['rounded-dep-old'],
+          deprecated: { replacedBy: 'radius.dep-new', since: '2.0' },
+        },
+        { path: 'color.text.primary', cssVar: '--color-text-primary', tier: 'semantic' },
+      ]),
+    })
+    const dep = loadDeprecated(root, 'packages/tokens/dist/tokens.json')
+    expect(dep?.byCssVar.get('--space-old')).toEqual({ path: 'space.old', replacedBy: 'space.9', since: '2.0' })
+    expect(dep?.byCssVar.get('--radius-dep-old')).toEqual({ path: 'radius.dep-old', replacedBy: 'radius.dep-new', since: '2.0' })
+    expect(dep?.byUtility.get('rounded-dep-old')).toEqual({ path: 'radius.dep-old', replacedBy: 'radius.dep-new', since: '2.0' })
+    expect(dep?.byAccessor.get('space.old')).toEqual({ path: 'space.old', replacedBy: 'space.9', since: '2.0' })
+    expect(dep?.byAccessor.get('radius.dep-old')).toBeUndefined() // pathToAccessor 会把连字符驼峰化
+    expect(dep?.byAccessor.get('radius.depOld')).toEqual({ path: 'radius.dep-old', replacedBy: 'radius.dep-new', since: '2.0' })
+    // 没有 deprecated 字段的普通变量不出现在任何一份索引里
+    expect(dep?.byCssVar.has('--color-text-primary')).toBe(false)
+  })
+})
+
+describe('TL_DEPRECATED：引用已弃用变量或工具类报警告，不影响退出码（阶段 2 任务 4 需求 2）', () => {
+  const depManifest = manifestJson([
+    { path: 'space.old', cssVar: '--space-old', tier: 'semantic', deprecated: { replacedBy: 'space.9', since: '2.0' } },
+    {
+      path: 'radius.dep-old',
+      cssVar: '--radius-dep-old',
+      tier: 'semantic',
+      utilities: ['rounded-dep-old'],
+      deprecated: { replacedBy: 'radius.dep-new', since: '2.0' },
+    },
+  ])
+
+  it('CSS 里 var(--已弃用变量) 报 TL_DEPRECATED', () => {
+    const root = repo({
+      'packages/ui/src/x.css': '.a { margin: var(--space-old); }',
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => `${v.file}:${v.rule}`)).toEqual(['packages/ui/src/x.css:TL_DEPRECATED'])
+  })
+
+  it('className 里的已弃用工具类报 TL_DEPRECATED（变体前缀不影响识别）', () => {
+    const root = repo({
+      'packages/ui/src/x.tsx': "const a = <div className=\"hover:rounded-dep-old flex\" />",
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => `${v.file}:${v.rule}`)).toEqual(['packages/ui/src/x.tsx:TL_DEPRECATED'])
+  })
+
+  it('vars.<已弃用路径> 属性访问报 TL_DEPRECATED，不影响未弃用的兄弟路径', () => {
+    const root = repo({
+      'packages/ui/src/x.tsx': "import { vars } from '@ddmc-ds/tokens'\nconst a = vars.space.old\nconst b = vars.space.nine",
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => `${v.file}:${v.rule}:${v.text}`)).toEqual(['packages/ui/src/x.tsx:TL_DEPRECATED:vars.space.old（已弃用，请改用 space.9）'])
+  })
+
+  it('只有 TL_DEPRECATED 违规时，命令行仍以状态码 0 退出，但照常打印警告', () => {
+    const { logs, out } = capture()
+    const root = repo({
+      'packages/ui/src/x.css': '.a { margin: var(--space-old); }',
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    const code = main([], root, configPath, out)
+    expect(code).toBe(0)
+    expect(logs.some((l) => l.includes('TL_DEPRECATED'))).toBe(true)
+  })
+
+  it('TL_DEPRECATED 与其它错误规则同时命中时，仍以非零状态码退出（错误优先于警告）', () => {
+    const { out } = capture()
+    const root = repo({
+      'packages/ui/src/x.css': ".a { margin: var(--space-old); color: #fff; }",
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    expect(main([], root, configPath, out)).toBe(1)
+  })
+
+  it('没有引用已弃用变量的普通代码不受影响', () => {
+    const root = repo({
+      'packages/ui/src/x.tsx': 'export const ok = 1',
+      'packages/tokens/dist/tokens.json': depManifest,
+    })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+})
+
+describe('TL_VALUES：从 @ddmc-ds/tokens 导入 values 只允许白名单路径（阶段 2 任务 4 需求 3）', () => {
+  it('packages/*/src 下非白名单文件导入 values 报错', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space['9']" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => `${v.file}:${v.rule}`)).toEqual(['packages/ui/src/x.ts:TL_VALUES'])
+  })
+
+  it('别名导入（import { values as v }）同样报错', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "import { values as v } from '@ddmc-ds/tokens'\nexport const a = v.space" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
+  })
+
+  it('只导入 vars 不受影响', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "import { vars } from '@ddmc-ds/tokens'\nexport const a = vars.space" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('白名单：packages/ui/src/token-values.ts 不报错', () => {
+    const root = repo({ 'packages/ui/src/token-values.ts': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('白名单：apps/docs/src/pages/tokens/** 不报错', () => {
+    const root = repo({ 'apps/docs/src/pages/tokens/Foo.tsx': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('白名单：tools/** 不报错（即便不在通用写死数值检查的扫描范围内，也要单独覆盖 values 导入检查）', () => {
+    const root = repo({ 'tools/figma/src/x.ts': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space" })
+    const result = lint(root, cfg)
+    expect(result.violations).toEqual([])
+    expect(result.files).toContain('tools/figma/src/x.ts')
+  })
+
+  it('测试文件不受影响（本来就在通用扫描范围之外）', () => {
+    const root = repo({ 'packages/ui/src/x.test.ts': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('apps/*/scripts/**：默认报错，未登记进白名单的脚本文件也要拦', () => {
+    const root = repo({ 'apps/export/scripts/other.ts': "import { values } from '@ddmc-ds/tokens'\nexport const a = values.space" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
+  })
+
+  it('tools/**、apps/*/scripts/** 的其它规则（如写死颜色）不受这次扩大 TL_VALUES 扫描范围的影响——只多查 TL_VALUES 这一条', () => {
+    const root = repo({ 'tools/figma/src/x.ts': "export const c = '#ffffff'" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('导入 @ddmc-ds/tokens/manifest 或 /tokens.json 不受 TL_VALUES 约束（不是同一个说明符）', () => {
+    const root = repo({
+      'tools/figma/src/y.ts': "import { loadTokenManifest } from '@ddmc-ds/tokens/manifest'\nexport const m = loadTokenManifest",
+    })
+    expect(lint(root, cfg).violations).toEqual([])
   })
 })
 

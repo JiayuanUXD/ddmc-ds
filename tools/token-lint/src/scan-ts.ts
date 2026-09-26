@@ -1,6 +1,24 @@
+import { accessorRefPattern } from '@ddmc-ds/tokens/manifest'
 import ts from 'typescript'
-import { findArbitrary, findBare, findColor, findLength, findVarRefs, isWholeLength, MESSAGES, type RuleId, type Violation } from './checks.js'
-import type { AppTierInfo, LintConfig } from './config.js'
+import {
+  deprecatedText,
+  extractUtilityTokens,
+  findArbitrary,
+  findBare,
+  findColor,
+  findLength,
+  findVarRefs,
+  isWholeLength,
+  MESSAGES,
+  type RuleId,
+  type Violation,
+} from './checks.js'
+import type { AppTierInfo, DeprecatedInfo, LintConfig } from './config.js'
+
+/** '@ddmc-ds/tokens' 具名导出的 values 是原始取值（阶段 2 任务 4 需求 3）：只精确匹配这一个
+ * 包说明符，不含 '@ddmc-ds/tokens/manifest'、'@ddmc-ds/tokens/tokens.json' 这些子路径导入
+ * ——那些是清单/CSS 产物，不受 TL_VALUES 约束。 */
+const TOKENS_PACKAGE_SPECIFIER = '@ddmc-ds/tokens'
 
 const COLOR_PROPS = new Set([
   'color', 'background', 'backgroundColor', 'borderColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor',
@@ -37,7 +55,14 @@ function findAppSegmentRefs(text: string, segments: Set<string>): { index: numbe
   return out
 }
 
-export function scanTs(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null, appTier: AppTierInfo | null = null): Violation[] {
+export function scanTs(
+  file: string,
+  text: string,
+  cfg: LintConfig,
+  primitives: Set<string> | null,
+  appTier: AppTierInfo | null = null,
+  deprecated: DeprecatedInfo | null = null,
+): Violation[] {
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const out: Violation[] = []
   const allowed = new Set(cfg.allowedValues)
@@ -66,6 +91,16 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     }
     if (appTier) {
       for (const ref of findVarRefs(value)) if (appTier.cssVars.has(ref)) report(node, 'TL_APP', ref)
+    }
+    if (deprecated) {
+      for (const ref of findVarRefs(value)) {
+        const m = deprecated.byCssVar.get(ref)
+        if (m) report(node, 'TL_DEPRECATED', deprecatedText(ref, m.replacedBy))
+      }
+      for (const { token, utility } of extractUtilityTokens(value)) {
+        const m = deprecated.byUtility.get(utility)
+        if (m) report(node, 'TL_DEPRECATED', deprecatedText(token, m.replacedBy))
+      }
     }
   }
 
@@ -147,6 +182,34 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
   if (appTier) {
     for (const ref of findAppSegmentRefs(text, appTier.segments)) reportAt(ref.index, 'TL_APP', ref.match)
   }
+
+  // vars.<已弃用路径> 属性访问（阶段 2 任务 4 需求 2）：`vars.foo.bar` 是表达式而不是字符串字面量，
+  // 上面基于字符串节点的 checkString 抓不住，跟 TL_APP 的 findAppSegmentRefs 一样在整份源码文本上
+  // 找——区别是这里按每个已弃用变量各自完整的多段路径精确匹配，不是像 app 级别那样整段顶层分段
+  // 都禁止（弃用只针对具体的叶子路径）。
+  if (deprecated) {
+    for (const [accessor, match] of deprecated.byAccessor) {
+      for (const m of text.matchAll(accessorRefPattern(accessor))) {
+        reportAt(m.index, 'TL_DEPRECATED', deprecatedText(m[0], match.replacedBy))
+      }
+    }
+  }
+
+  // TL_VALUES（阶段 2 任务 4 需求 3）：从 '@ddmc-ds/tokens' 具名导入 values（含改名导入）。
+  // 是否允许由调用方（lint.ts）按文件路径是否落在白名单里决定，这里只负责识别、无条件报告——
+  // 与 TL_PRIMITIVE/TL_APP 的"检测在 scanTs 里，是否生效交给外层"是同一个分工。
+  const visitImports = (node: ts.Node): void => {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && node.moduleSpecifier.text === TOKENS_PACKAGE_SPECIFIER) {
+      const namedBindings = node.importClause?.namedBindings
+      if (namedBindings && ts.isNamedImports(namedBindings)) {
+        for (const spec of namedBindings.elements) {
+          if ((spec.propertyName ?? spec.name).text === 'values') report(spec, 'TL_VALUES', 'values')
+        }
+      }
+    }
+    ts.forEachChild(node, visitImports)
+  }
+  visitImports(sf)
 
   return out
 }

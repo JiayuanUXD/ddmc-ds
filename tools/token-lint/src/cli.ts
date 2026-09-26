@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { WARNING_RULES } from './checks.js'
 import { loadLintConfig } from './config.js'
 import { lint } from './lint.js'
 
@@ -22,9 +23,18 @@ export function main(argv: string[], root: string = REPO_ROOT, configPath: strin
     }
     if (!result.primitiveCheck) out.log(`未找到设计变量清单（${cfg.tokensManifest}），跳过「引用原始值」检查。`)
     for (const v of result.violations) out.log(`${v.file}:${v.line}:${v.column}  ${v.rule}  ${v.message}（${v.text}）`)
-    if (result.violations.length > 0) {
-      out.error(`共 ${result.violations.length} 处问题，涉及 ${new Set(result.violations.map((v) => v.file)).size} 个文件。`)
+    // TL_DEPRECATED 只报警告、不影响退出码（阶段 2 任务 4 需求 2：弃用是渐进迁移过程，阶段 3
+    // 开工前才升级为错误）——上面已经把它跟其它规则一样打印出来，这里只是把它从"是否失败"的
+    // 判断里摘出去，警告本身不会因为摘出去而消失。
+    const errors = result.violations.filter((v) => !WARNING_RULES.has(v.rule))
+    const warnings = result.violations.filter((v) => WARNING_RULES.has(v.rule))
+    if (errors.length > 0) {
+      out.error(`共 ${errors.length} 处问题，涉及 ${new Set(errors.map((v) => v.file)).size} 个文件。`)
       return 1
+    }
+    if (warnings.length > 0) {
+      out.log(`共 ${warnings.length} 处已弃用用法警告（不影响退出码，运行 pnpm tokens:migrate 可自动改写），涉及 ${new Set(warnings.map((v) => v.file)).size} 个文件。`)
+      return 0
     }
     out.log(`检查了 ${result.files.length} 个文件，没有发现写死的数值。`)
     return 0

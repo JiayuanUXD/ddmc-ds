@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { loadTokenManifest, type TokenManifest } from '@ddmc-ds/tokens/manifest'
+import { loadTokenManifest, pathToAccessor, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { RULE_IDS, type RuleId } from './checks.js'
 import { z } from './zod-zh.js'
 
@@ -16,6 +16,13 @@ export const lintConfigSchema = z.object({
   tokensManifest: z.string(),
   /** 按规则 + 路径（相对仓库根目录的 glob）豁免；命中的文件跳过对应规则，其他规则照常检查 */
   ruleExemptions: z.array(z.object({ rule: ruleIdSchema, paths: z.array(z.string()).min(1), reason: z.string().min(1) })),
+  /** TL_VALUES 专用的扫描范围（阶段 2 任务 4 需求 3）：比 files.include/exclude 更宽——
+   * "从 @ddmc-ds/tokens 导入 values" 这条检查要覆盖 tools/**、apps/*\/scripts/** 这些脚本目录
+   * （如 apps/export/scripts/export.ts），但这些目录不该套用 files.include 范围内的其它规则
+   * （TL_COLOR/TL_LENGTH 等）——那些目录里的脚本代码从来没有被要求过"零写死数值"，贸然套用
+   * 会冒出一大堆与本次任务无关的新违规。两套 include/exclude 分别配置，lint() 按各自范围
+   * 独立扫描、独立判断每条规则是否适用（见 lint.ts）。 */
+  valuesCheck: z.object({ include: z.array(z.string()).min(1), exclude: z.array(z.string()) }),
 })
 
 export type LintConfig = z.infer<typeof lintConfigSchema>
@@ -67,4 +74,38 @@ export function loadAppTier(root: string, manifestRelPath: string): AppTierInfo 
     cssVars: new Set(appTokens.map((t) => t.cssVar)),
     segments: new Set(appTokens.map((t) => t.path.split('.')[0]!)),
   }
+}
+
+/** 已弃用设计变量的替代信息（阶段 2 任务 4 需求 2，TL_DEPRECATED 用）：path 是被弃用的那个变量
+ * 自己的路径，replacedBy/since 原样来自清单的 deprecated 字段。 */
+export interface DeprecatedMatch {
+  path: string
+  replacedBy: string
+  since: string
+}
+
+/** 三份按不同引用方式建的索引，分别供 scan-ts.ts/scan-css.ts 的三种检测路径查表：
+ * - byCssVar：`var(--x)`/Tailwind 的 `(--x)` 写法（CSS 与 TS 都有）；
+ * - byUtility：Tailwind 工具类名（className 字符串、CSS 的 @apply）；
+ * - byAccessor：`vars.<path>` 属性访问链（只有 TS 会用到），键是 pathToAccessor() 算出的驼峰路径。 */
+export interface DeprecatedInfo {
+  byCssVar: Map<string, DeprecatedMatch>
+  byUtility: Map<string, DeprecatedMatch>
+  byAccessor: Map<string, DeprecatedMatch>
+}
+
+export function loadDeprecated(root: string, manifestRelPath: string): DeprecatedInfo | null {
+  const manifest = loadManifestOrNull(root, manifestRelPath)
+  if (!manifest) return null
+  const byCssVar = new Map<string, DeprecatedMatch>()
+  const byUtility = new Map<string, DeprecatedMatch>()
+  const byAccessor = new Map<string, DeprecatedMatch>()
+  for (const t of manifest.tokens) {
+    if (!t.deprecated) continue
+    const match: DeprecatedMatch = { path: t.path, replacedBy: t.deprecated.replacedBy, since: t.deprecated.since }
+    byCssVar.set(t.cssVar, match)
+    for (const u of t.utilities ?? []) byUtility.set(u, match)
+    byAccessor.set(pathToAccessor(t.path), match)
+  }
+  return { byCssVar, byUtility, byAccessor }
 }

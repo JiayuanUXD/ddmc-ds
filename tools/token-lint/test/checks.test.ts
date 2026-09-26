@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { findArbitrary, findBare, findColor, findLength, findVarRefs, isWholeLength } from '../src/checks.js'
+import {
+  deprecatedText,
+  extractUtilityTokens,
+  findArbitrary,
+  findBare,
+  findColor,
+  findLength,
+  findVarRefs,
+  isWholeLength,
+  MESSAGES,
+  RULE_IDS,
+  WARNING_RULES,
+} from '../src/checks.js'
 
 describe('findArbitrary', () => {
   it('识别任意值与任意属性（含变体、!important、负号）', () => {
@@ -62,5 +74,41 @@ describe('findColor / findLength', () => {
   })
   it('变量引用：var() 与 Tailwind 的 (--x) 写法', () => {
     expect(findVarRefs('var(--color-green-500) bg-(--color-green-100)')).toEqual(['--color-green-500', '--color-green-100'])
+  })
+})
+
+// ── TL_DEPRECATED / TL_VALUES（阶段 2 任务 4 需求 2、3）─────────────────────────────────────
+describe('新增规则 ID：TL_DEPRECATED（警告）、TL_VALUES（错误）', () => {
+  it('RULE_IDS / MESSAGES 都包含这两条规则，消息是中文', () => {
+    expect(RULE_IDS).toContain('TL_DEPRECATED')
+    expect(RULE_IDS).toContain('TL_VALUES')
+    expect(MESSAGES.TL_DEPRECATED).toMatch(/[一-龥]/)
+    expect(MESSAGES.TL_VALUES).toMatch(/[一-龥]/)
+  })
+
+  it('WARNING_RULES 只包含 TL_DEPRECATED：它不影响退出码，其余规则都是错误', () => {
+    expect(WARNING_RULES.has('TL_DEPRECATED')).toBe(true)
+    expect(WARNING_RULES.has('TL_VALUES')).toBe(false)
+    expect(WARNING_RULES.has('TL_COLOR')).toBe(false)
+  })
+})
+
+describe('extractUtilityTokens：从一段文本里提取"看起来像工具类"的空白分隔 token（去变体/!important/负号）', () => {
+  it('按空白拆分，每个 token 附带去掉变体前缀、!、开头负号之后的 utility 名', () => {
+    expect(extractUtilityTokens('rounded-old p-9')).toEqual([
+      { token: 'rounded-old', utility: 'rounded-old' },
+      { token: 'p-9', utility: 'p-9' },
+    ])
+  })
+  it('变体前缀、!important、开头负号都在 utility 字段里被去掉，但 token 字段保留原样', () => {
+    expect(extractUtilityTokens('hover:rounded-old')).toEqual([{ token: 'hover:rounded-old', utility: 'rounded-old' }])
+    expect(extractUtilityTokens('rounded-old!')).toEqual([{ token: 'rounded-old!', utility: 'rounded-old' }])
+    expect(extractUtilityTokens('-rounded-old')).toEqual([{ token: '-rounded-old', utility: 'rounded-old' }])
+  })
+})
+
+describe('deprecatedText：格式化"已弃用，请改用 X"的提示文案', () => {
+  it('拼出中文提示，包含原文本与替代项', () => {
+    expect(deprecatedText('rounded-old', 'radius.new')).toBe('rounded-old（已弃用，请改用 radius.new）')
   })
 })

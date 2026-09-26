@@ -1,4 +1,4 @@
-export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE' | 'TL_APP'
+export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE' | 'TL_APP' | 'TL_DEPRECATED' | 'TL_VALUES'
 
 export interface Violation {
   file: string
@@ -16,10 +16,17 @@ export const MESSAGES: Record<RuleId, string> = {
   TL_LENGTH: '禁止写死尺寸或数值，请改用设计变量',
   TL_PRIMITIVE: '不能直接引用原始值，请改用语义值或组件值',
   TL_APP: 'app 级别设计变量只能在各 app 自己的 apps/*/src 下使用，不能在组件库代码里引用',
+  TL_DEPRECATED: '引用了已弃用的设计变量或工具类，请改用替代项（不影响退出码，运行 pnpm tokens:migrate 可自动改写）',
+  TL_VALUES: '禁止在此处从 @ddmc-ds/tokens 导入 values（原始取值），只允许在白名单路径使用，请改用 vars 或对应工具类',
 }
 
 /** 检查配置里 ruleExemptions[].rule 的合法取值：与 MESSAGES 的 key 保持一致，不单独维护一份列表 */
 export const RULE_IDS = Object.keys(MESSAGES) as RuleId[]
+
+/** 只报警告、不影响退出码的规则（阶段 2 任务 4 需求 2）：目前只有 TL_DEPRECATED——弃用是个
+ * 渐进迁移过程（阶梯改名不能一次性波及所有引用它的组件），阶段 3 开工前再升级为错误
+ * （见阶段方案 §4.2）。其余规则（含新增的 TL_VALUES）都是硬性错误。 */
+export const WARNING_RULES: ReadonlySet<RuleId> = new Set(['TL_DEPRECATED'])
 
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])/
 const COLOR_FUNC = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i
@@ -84,6 +91,28 @@ export function findArbitrary(text: string): string | null {
     if (/^\[[a-z-]+:.+\]$/.test(utility) || /^[a-z][a-z0-9-]*-\[.+\]$/.test(utility) || /\/\[.+\]$/.test(utility)) return token
   }
   return null
+}
+
+/**
+ * 从一段文本里按空白拆出每个 token，附带去掉变体前缀（`hover:`）、开头/结尾 `!important`、
+ * 开头负号之后的"工具类名"——与 findBare/findArbitrary 用的是同一套归一化，但这里不做任何
+ * 正则判断，只做归一化，交给调用方按自己的名单（如已弃用工具类集合）判断是否命中
+ * （TL_DEPRECATED，阶段 2 任务 4 需求 2）。
+ */
+export function extractUtilityTokens(text: string): { token: string; utility: string }[] {
+  return text
+    .split(/\s+/)
+    .filter((token) => token.length > 0)
+    .map((token) => ({
+      token,
+      utility: (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, ''),
+    }))
+}
+
+/** 已弃用变量/工具类的提示文案："<发现的写法>（已弃用，请改用 <替代项>）"（阶段 2 任务 4 需求 2）；
+ * scan-ts.ts/scan-css.ts 里 CSS 变量、工具类、vars.* 属性访问三种检测路径共用同一个格式。 */
+export function deprecatedText(found: string, replacedBy: string): string {
+  return `${found}（已弃用，请改用 ${replacedBy}）`
 }
 
 const BARE_UTILITY =

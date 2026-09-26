@@ -1,5 +1,5 @@
-import { findArbitrary, findBare, findColor, findLength, findVarRefs, MESSAGES, type RuleId, type Violation } from './checks.js'
-import type { AppTierInfo, LintConfig } from './config.js'
+import { deprecatedText, extractUtilityTokens, findArbitrary, findBare, findColor, findLength, findVarRefs, MESSAGES, type RuleId, type Violation } from './checks.js'
+import type { AppTierInfo, DeprecatedInfo, LintConfig } from './config.js'
 
 function position(text: string, index: number): { line: number; column: number } {
   const before = text.slice(0, index)
@@ -20,7 +20,14 @@ const BARE_NUMBER = /^-?(?:\d+\.?\d*|\.\d+)$/
 
 const camelToKebab = (s: string): string => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 
-export function scanCss(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null, appTier: AppTierInfo | null = null): Violation[] {
+export function scanCss(
+  file: string,
+  text: string,
+  cfg: LintConfig,
+  primitives: Set<string> | null,
+  appTier: AppTierInfo | null = null,
+  deprecated: DeprecatedInfo | null = null,
+): Violation[] {
   const out: Violation[] = []
   const allowed = new Set(cfg.allowedValues)
   const unitlessKebab = new Set(cfg.unitlessProperties.map(camelToKebab))
@@ -40,6 +47,12 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
     if (arbitrary) report(m.index ?? 0, 'TL_ARBITRARY', arbitrary)
     const bare = findBare(m[1])
     if (bare) report(m.index ?? 0, 'TL_BARE', bare)
+    if (deprecated) {
+      for (const { token, utility } of extractUtilityTokens(m[1])) {
+        const dep = deprecated.byUtility.get(utility)
+        if (dep) report(m.index ?? 0, 'TL_DEPRECATED', deprecatedText(token, dep.replacedBy))
+      }
+    }
   }
 
   // 去掉 @media、@apply 等规则的前导部分，只看声明（@font-face 整块已经在上面抹掉，这里
@@ -73,6 +86,12 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
     }
     if (appTier) {
       for (const ref of findVarRefs(value)) if (appTier.cssVars.has(ref)) report(index, 'TL_APP', ref)
+    }
+    if (deprecated) {
+      for (const ref of findVarRefs(value)) {
+        const dep = deprecated.byCssVar.get(ref)
+        if (dep) report(index, 'TL_DEPRECATED', deprecatedText(ref, dep.replacedBy))
+      }
     }
   }
   return out
