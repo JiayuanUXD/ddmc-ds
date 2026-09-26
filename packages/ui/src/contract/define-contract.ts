@@ -29,11 +29,41 @@ export interface ContractVariant {
   props: Record<string, unknown>
 }
 
+/** 楼层对页面发出的事件（契约 v2）：组件一般不用这个字段，用 callbacks——events 是楼层/骨架
+ * 通过 BlockContext.emit 向页面广播的抽象事件名（页面配置 `on.<event>` 据此匹配），不对应任何
+ * 具体的 TS 属性名；有载荷时 payload 是该事件 emit 时携带数据的 zod 形状，页面配置里 `$event`
+ * 引用与楼层 `ctx.handler(event)` 都按它推导类型。 */
 export interface ContractEvent {
   /** 事件英文名 */
   name: string
   /** 事件中文名 */
   label: string
+  /** 事件载荷形状；不传表示这个事件不带载荷 */
+  payload?: ZodObject<ZodRawShape>
+}
+
+/** 组件/业务组件对外暴露的回调 prop（契约 v2）：onPress、onChange 等——name 是这个回调在组件
+ * TypeScript props 里的实际属性名（含 "on" 前缀），不是抽象事件名；回调本身不出现在契约的
+ * `props`（因而也不出现在 props 的 JSON Schema 里），只出现在这里，供文档站单独列「回调」一栏。 */
+export interface ContractCallback {
+  /** 回调在组件 props 里的属性名，如 "onPress" */
+  name: string
+  /** 回调中文名 */
+  label: string
+  /** 回调参数的形状（如 onChange(value) 的 value）；不传表示这个回调没有参数 */
+  payload?: ZodObject<ZodRawShape>
+}
+
+/** 组件的一个可视状态（契约 v2）：default、disabled、loading 等——用于文档站展示中文名与
+ * 驱动示例覆盖检查（目录测试：每个状态需要一个同名示例）。`props` 是这个状态对应的一组 props
+ * 取值，供文档站/AI 提示参考；契约迁移阶段暂不填充具体取值时可以省略。 */
+export interface ContractState {
+  /** 状态英文名，如 "default"、"disabled"、"out-of-stock" */
+  name: string
+  /** 状态中文名 */
+  label: string
+  /** 该状态对应的一组 props 取值（可选） */
+  props?: Record<string, unknown>
 }
 
 /**
@@ -73,11 +103,19 @@ export interface ContractDef<S extends ZodRawShape> {
   status: 'draft' | 'stable' | 'deprecated'
   /** 一句话使用场景（中文） */
   summary: string
+  /** 组件/楼层/骨架所在目录，相对仓库根，如 'packages/ui/src/button'（契约 v2：清单生成、图标子集
+   * 扫描等工具改用这里声明的目录，不再靠正则猜测——见阶段 3 方案 §3、§4） */
+  source: string
   figma?: ContractFigmaRef
-  /** 参数；每个参数需要 .meta({ label: '中文名', description?: '…' }) */
+  /** 参数；只放可序列化的数据参数，不含回调与 className/style（契约 v2：回调移到 callbacks，
+   * className/style 只保留在组件的 TypeScript props 里，不写进契约）。每个参数（含嵌套对象/数组
+   * 元素里的每个字段）都需要 .meta({ label: '中文名', description?: '…' }) */
   props: ZodObject<S>
+  /** 回调 prop（onPress、onChange 等），契约 v2：从 props 移出，不出现在 props 的 JSON Schema 里 */
+  callbacks?: ContractCallback[]
   variants?: ContractVariant[]
-  states?: string[]
+  /** 可视状态（default、disabled…），契约 v2：带中文名的对象，取代原来的纯字符串数组 */
+  states?: ContractState[]
   events?: ContractEvent[]
   /** 底层封装的库组件，如 'antd-mobile/Popup' */
   base?: string
@@ -106,6 +144,57 @@ function metaLabelOf(schema: ZodType): string | undefined {
 }
 
 /**
+ * 剥掉 optional/default/nullable/prefault/nonoptional/catch/success 这类"包一层但不改变数据形状"
+ * 的包装类型，找到真正的核心类型（ZodObject/ZodArray/叶子类型）——嵌套检查只关心字段本身是不是对象
+ * 或数组，`.optional()`/`.default(...)` 这些包装不应该让递归提前停下。
+ *
+ * 不对 ZodArray 调用 `.unwrap()`：zod v4 里 ZodArray 也实现了 `.unwrap()`（等价于 `.element`），
+ * 如果不特判会把数组也"解包"成元素类型，丢失"这是一个数组，子字段路径要加 []"这个信息，
+ * 所以循环条件里显式排除 ZodObject/ZodArray，只在两者都不是、且确实有 `.unwrap` 时才继续剥。
+ */
+function coreOf(schema: ZodType): ZodType {
+  let current: ZodType = schema
+  while (!(current instanceof z.ZodObject) && !(current instanceof z.ZodArray)) {
+    const unwrap = (current as { unwrap?: () => ZodType }).unwrap
+    if (typeof unwrap !== 'function') break
+    current = unwrap.call(current)
+  }
+  return current
+}
+
+/**
+ * 嵌套参数中文名递归检查（契约 v2 需求 1）：`defineContract` 原有的检查只看 `props` 第一层——
+ * 一个字段本身有 `.meta({ label })` 就算过关，即使它是一个对象/数组，内部字段完全没标注中文名也
+ * 不会被发现，直到文档站/AI 提示读到这个字段才会看出"某个嵌套字段没有中文名"。这里对每个字段递归
+ * 剥开 ZodObject 的 `.shape`、ZodArray 的 `.element`，逐层检查子字段是否都标了 `.meta({ label })`，
+ * 缺失时抛出的错误按 "外层字段.内层字段" 拼路径（数组用 "字段名[]" 表示"这里是数组的每一个元素"，
+ * 如 `coupons[].scope`、`activities[].gifts[].name`），一次性指出问题出在哪一层、哪个字段，
+ * 不需要作者自己在一大段嵌套 z.object 里肉眼找。
+ *
+ * 只在字段是对象/数组时才有"内部字段"要检查；叶子类型（字符串、数字、枚举……）没有更深的结构，
+ * `coreOf` 返回的既不是 ZodObject 也不是 ZodArray，函数直接结束，不做任何事。
+ */
+function checkNestedLabels(field: ZodType, componentName: string, path: readonly string[]): void {
+  const core = coreOf(field)
+  if (core instanceof z.ZodObject) {
+    for (const key of Object.keys(core.shape)) {
+      const child = core.shape[key] as ZodType
+      const childPath = [...path, key]
+      if (!metaLabelOf(child)) {
+        throw new Error(
+          `defineContract：组件 "${componentName}" 的嵌套参数 "${childPath.join('.')}" 缺少中文名，请调用 .meta({ label: '…' }) 标注`,
+        )
+      }
+      checkNestedLabels(child, componentName, childPath)
+    }
+  } else if (core instanceof z.ZodArray) {
+    if (path.length === 0) return
+    const arrayPath = [...path.slice(0, -1), `${path[path.length - 1]}[]`]
+    checkNestedLabels(core.element as ZodType, componentName, arrayPath)
+  }
+}
+
+/**
  * 定义组件/楼层/骨架契约：校验 name/version/props 的中文名标注，生成 JSON Schema。
  *
  * `unrepresentable: 'any'`：props 里允许出现 JSON Schema 无法表达的字段
@@ -125,6 +214,7 @@ export function defineContract<S extends ZodRawShape>(def: ContractDef<S>): Cont
     if (!metaLabelOf(field)) {
       throw new Error(`defineContract：组件 "${def.name}" 的参数 "${key}" 缺少中文名，请调用 .meta({ label: '…' }) 标注`)
     }
+    checkNestedLabels(field, def.name, [key])
   }
   // final-fix E2：每个变体的 props 必须是一份完整、合法的 props——用契约自己的 props schema 在
   // 严格模式（.strict()）下解析：既拦住缺失的必填字段（漏写了必填参数），也拦住 props schema 里

@@ -10,6 +10,7 @@ function baseDef(props: z.ZodObject<z.ZodRawShape>) {
     version: '1.0.0',
     status: 'stable' as const,
     summary: '统一图标组件，用于所有需要图标的场景',
+    source: 'packages/ui/src/icon',
     props,
   }
 }
@@ -56,6 +57,128 @@ describe('defineContract', () => {
     expect(() => defineContract(baseDef(props))).toThrow(/Icon/)
     expect(() => defineContract(baseDef(props))).toThrow(/size/)
     expect(() => defineContract(baseDef(props))).toThrow(/中文名/)
+  })
+
+  describe('嵌套参数中文名递归检查（契约 v2 需求 1）', () => {
+    it('对象参数里嵌套字段缺少中文名时抛中文错误，路径写成 "外层字段.内层字段"', () => {
+      const props = z.object({
+        row: z.object({
+          title: z.string(), // 缺 label
+        }).meta({ label: '行' }),
+      })
+      expect(() => defineContract(baseDef(props))).toThrow(/row\.title/)
+      expect(() => defineContract(baseDef(props))).toThrow(/中文名/)
+    })
+
+    it('数组参数的元素对象里缺少中文名时抛中文错误，路径用 "字段名[]" 标记数组元素', () => {
+      const props = z.object({
+        rows: z.array(
+          z.object({
+            title: z.string().meta({ label: '标题' }),
+            badge: z.string(), // 缺 label
+          }),
+        ).meta({ label: '行列表' }),
+      })
+      expect(() => defineContract(baseDef(props))).toThrow(/rows\[\]\.badge/)
+    })
+
+    it('多层嵌套（数组套对象套数组套对象）也能递归检查到最深层，可选/默认值包装不影响识别', () => {
+      const props = z.object({
+        activities: z
+          .array(
+            z.object({
+              badge: z.string().meta({ label: '标签' }),
+              gifts: z
+                .array(
+                  z.object({
+                    name: z.string(), // 缺 label，最深层
+                    quantity: z.string().meta({ label: '数量' }),
+                  }),
+                )
+                .default([])
+                .meta({ label: '赠品' }),
+            }),
+          )
+          .optional()
+          .meta({ label: '活动' }),
+      })
+      expect(() => defineContract(baseDef(props))).toThrow(/activities\[\]\.gifts\[\]\.name/)
+    })
+
+    it('嵌套字段全部标注中文名时不抛错', () => {
+      const props = z.object({
+        row: z.object({ title: z.string().meta({ label: '标题' }) }).meta({ label: '行' }),
+        rows: z.array(z.object({ title: z.string().meta({ label: '标题' }) })).meta({ label: '行列表' }),
+      })
+      expect(() => defineContract(baseDef(props))).not.toThrow()
+    })
+
+    it('嵌套字段本身没有子字段（叶子类型，如字符串数组）时不需要递归、不误报', () => {
+      const props = z.object({
+        tags: z.array(z.string()).meta({ label: '标签列表' }),
+      })
+      expect(() => defineContract(baseDef(props))).not.toThrow()
+    })
+  })
+
+  describe('callbacks / states / source（契约 v2）', () => {
+    it('callbacks 原样出现在返回的契约上（node、label、可选 payload）', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const payload = z.object({ id: z.string().meta({ label: 'id' }) })
+      const contract = defineContract({
+        ...baseDef(props),
+        callbacks: [
+          { name: 'onPress', label: '点击回调' },
+          { name: 'onSelect', label: '选中回调', payload },
+        ],
+      })
+      expect(contract.callbacks).toEqual([
+        { name: 'onPress', label: '点击回调' },
+        { name: 'onSelect', label: '选中回调', payload },
+      ])
+    })
+
+    it('states 是带中文名的对象数组，原样出现在返回的契约上', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract({
+        ...baseDef(props),
+        states: [
+          { name: 'default', label: '默认' },
+          { name: 'disabled', label: '禁用', props: { disabled: true } },
+        ],
+      })
+      expect(contract.states).toEqual([
+        { name: 'default', label: '默认' },
+        { name: 'disabled', label: '禁用', props: { disabled: true } },
+      ])
+    })
+
+    it('source 原样出现在返回的契约上', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract(baseDef(props))
+      expect(contract.source).toBe('packages/ui/src/icon')
+    })
+
+    it('callbacks 不出现在 props 的 JSON Schema 里——回调只在 callbacks，不在 props', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract({
+        ...baseDef(props),
+        callbacks: [{ name: 'onPress', label: '点击回调' }],
+      })
+      const schema = contract.jsonSchema as { properties?: Record<string, unknown> }
+      expect(schema.properties).not.toHaveProperty('onPress')
+    })
+
+    it('变体 props 里出现回调形状的字段（契约 props 没有声明）时，严格校验依旧拒绝——回调与 props 是两个互斥的集合', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      expect(() =>
+        defineContract({
+          ...baseDef(props),
+          callbacks: [{ name: 'onPress', label: '点击回调' }],
+          variants: [{ name: 'a', label: 'A', props: { size: 12, onPress: () => {} } }],
+        }),
+      ).toThrow(/a/)
+    })
   })
 
   describe('变体 props 严格校验（final-fix E2）', () => {
