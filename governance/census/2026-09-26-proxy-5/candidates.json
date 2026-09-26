@@ -1,0 +1,2788 @@
+{
+  "colors": {
+    "clusters": [
+      {
+        "id": "color-01",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFFFFF",
+            "count": 47,
+            "deltaE": 0
+          },
+          {
+            "key": "#FAFAFC",
+            "count": 6,
+            "deltaE": 1.44
+          },
+          {
+            "key": "#F7F7F7",
+            "count": 1,
+            "deltaE": 1.6
+          },
+          {
+            "key": "#F8F8F9",
+            "count": 1,
+            "deltaE": 1.49
+          }
+        ],
+        "count": 55,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-02",
+        "representative": {
+          "hex": "#1A1A1A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#1A1A1A",
+            "count": 48,
+            "deltaE": 0
+          }
+        ],
+        "count": 48,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-03",
+        "representative": {
+          "hex": "#4D4D4D",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#4D4D4D",
+            "count": 30,
+            "deltaE": 0
+          }
+        ],
+        "count": 30,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-04",
+        "representative": {
+          "hex": "#FF3133",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF3133",
+            "count": 27,
+            "deltaE": 0
+          },
+          {
+            "key": "#FF3333",
+            "count": 1,
+            "deltaE": 0.27
+          }
+        ],
+        "count": 28,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-05",
+        "representative": {
+          "hex": "#00B740",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#00B740",
+            "count": 20,
+            "deltaE": 0
+          }
+        ],
+        "count": 20,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-06",
+        "representative": {
+          "hex": "#808080",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#808080",
+            "count": 14,
+            "deltaE": 0
+          }
+        ],
+        "count": 14,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-07",
+        "representative": {
+          "hex": "#B3E9C6",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#B3E9C6",
+            "count": 8,
+            "deltaE": 0
+          }
+        ],
+        "count": 8,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-08",
+        "representative": {
+          "hex": "#F2FBF5",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#F2FBF5",
+            "count": 8,
+            "deltaE": 0
+          }
+        ],
+        "count": 8,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-09",
+        "representative": {
+          "hex": "#FFC1C2",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFC1C2",
+            "count": 8,
+            "deltaE": 0
+          }
+        ],
+        "count": 8,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-10",
+        "representative": {
+          "hex": "#FFF5F5",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFF5F5",
+            "count": 8,
+            "deltaE": 0
+          }
+        ],
+        "count": 8,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-11",
+        "representative": {
+          "hex": "#E6E6E6",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#E6E6E6",
+            "count": 6,
+            "deltaE": 0
+          }
+        ],
+        "count": 6,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-12",
+        "representative": {
+          "hex": "#333333",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#333333",
+            "count": 3,
+            "deltaE": 0
+          },
+          {
+            "key": "#353535",
+            "count": 2,
+            "deltaE": 0.64
+          }
+        ],
+        "count": 5,
+        "boundRatio": 0
+      }
+    ],
+    "lowFrequency": [
+      {
+        "id": "color-lf-01",
+        "representative": {
+          "hex": "#218F47",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#218F47",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-02",
+        "representative": {
+          "hex": "#B28E60",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#B28E60",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-03",
+        "representative": {
+          "hex": "#FF3333",
+          "alpha": 0.3
+        },
+        "members": [
+          {
+            "key": "#FF3333@0.3",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-04",
+        "representative": {
+          "hex": "#FF4D4F",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF4D4F",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-05",
+        "representative": {
+          "hex": "#FFC745",
+          "alpha": 0.1
+        },
+        "members": [
+          {
+            "key": "#FFC745@0.1",
+            "count": 2,
+            "deltaE": 0
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-06",
+        "representative": {
+          "hex": "#E6F8EC",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#E6F8EC",
+            "count": 1,
+            "deltaE": 0
+          },
+          {
+            "key": "#E8F9EE",
+            "count": 1,
+            "deltaE": 0.61
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-07",
+        "representative": {
+          "hex": "#F3F3F3",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#F3F3F3",
+            "count": 1,
+            "deltaE": 0
+          },
+          {
+            "key": "#F5F5F5",
+            "count": 1,
+            "deltaE": 0.41
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-08",
+        "representative": {
+          "hex": "#FFB51C",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFB51C",
+            "count": 1,
+            "deltaE": 0
+          },
+          {
+            "key": "#FFBB33",
+            "count": 1,
+            "deltaE": 1.86
+          }
+        ],
+        "count": 2,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-09",
+        "representative": {
+          "hex": "#000000",
+          "alpha": 0.5
+        },
+        "members": [
+          {
+            "key": "#000000@0.5",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-10",
+        "representative": {
+          "hex": "#000000",
+          "alpha": 0.8
+        },
+        "members": [
+          {
+            "key": "#000000@0.8",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-11",
+        "representative": {
+          "hex": "#00992B",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#00992B",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-12",
+        "representative": {
+          "hex": "#2EB057",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#2EB057",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-13",
+        "representative": {
+          "hex": "#3F292A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#3F292A",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-14",
+        "representative": {
+          "hex": "#52C41A",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#52C41A",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-15",
+        "representative": {
+          "hex": "#763900",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#763900",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-16",
+        "representative": {
+          "hex": "#8C8C8C",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#8C8C8C",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-17",
+        "representative": {
+          "hex": "#999999",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#999999",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-18",
+        "representative": {
+          "hex": "#BE7022",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#BE7022",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-19",
+        "representative": {
+          "hex": "#C0C0C0",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#C0C0C0",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-20",
+        "representative": {
+          "hex": "#D9D9D9",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#D9D9D9",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-21",
+        "representative": {
+          "hex": "#FEF2E5",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FEF2E5",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-22",
+        "representative": {
+          "hex": "#FF4D7E",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF4D7E",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-23",
+        "representative": {
+          "hex": "#FF4E15",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF4E15",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-24",
+        "representative": {
+          "hex": "#FF6B35",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FF6B35",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-25",
+        "representative": {
+          "hex": "#FFDBB4",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFDBB4",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-26",
+        "representative": {
+          "hex": "#FFEAD3",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFEAD3",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-27",
+        "representative": {
+          "hex": "#FFF0F0",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFF0F0",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-28",
+        "representative": {
+          "hex": "#FFF4CB",
+          "alpha": 1
+        },
+        "members": [
+          {
+            "key": "#FFF4CB",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-29",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 0.3
+        },
+        "members": [
+          {
+            "key": "#FFFFFF@0.3",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-30",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 0.5
+        },
+        "members": [
+          {
+            "key": "#FFFFFF@0.5",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      },
+      {
+        "id": "color-lf-31",
+        "representative": {
+          "hex": "#FFFFFF",
+          "alpha": 0.97
+        },
+        "members": [
+          {
+            "key": "#FFFFFF@0.97",
+            "count": 1,
+            "deltaE": 0
+          }
+        ],
+        "count": 1,
+        "boundRatio": 0
+      }
+    ]
+  },
+  "typography": {
+    "styles": [
+      {
+        "id": "text-01",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 6
+      },
+      {
+        "id": "text-02",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 16
+      },
+      {
+        "id": "text-03",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-04",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-05",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 14,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-06",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-07",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 14
+      },
+      {
+        "id": "text-08",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 34
+      },
+      {
+        "id": "text-09",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 31
+      },
+      {
+        "id": "text-10",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
+        "count": 7
+      },
+      {
+        "id": "text-11",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-12",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 6
+      },
+      {
+        "id": "text-13",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-14",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 30
+      },
+      {
+        "id": "text-15",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 14
+      },
+      {
+        "id": "text-16",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-17",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 45
+      },
+      {
+        "id": "text-18",
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 4
+      },
+      {
+        "id": "text-19",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-20",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 7
+      },
+      {
+        "id": "text-21",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 3
+      },
+      {
+        "id": "text-22",
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 8
+      }
+    ],
+    "lowFrequencyStyles": [
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 500,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 20,
+          "lineHeight": 20,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 28,
+          "lineHeight": 36,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 9,
+          "lineHeight": 8,
+          "letterSpacing": 0.63
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 11,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 700,
+          "fontSize": 11,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "zihunbudingti",
+          "fontWeight": 400,
+          "fontSize": 24,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "Alimama FangYuanTi VF",
+          "fontWeight": 700,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0.6
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 500,
+          "fontSize": 11,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 13,
+          "lineHeight": 17.39,
+          "letterSpacing": -0.13
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 20,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 36,
+          "lineHeight": 44,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "FZCuYuan-M03S",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": 10.5,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 10,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 11,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 400,
+          "fontSize": 9,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 15,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 500,
+          "fontSize": 18,
+          "lineHeight": 22,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 13,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 18,
+          "letterSpacing": 3
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 6.5,
+          "lineHeight": 6.55,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 8,
+          "lineHeight": 7.9,
+          "letterSpacing": 0.56
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 8,
+          "lineHeight": 8,
+          "letterSpacing": 0.56
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 700,
+          "fontSize": 13,
+          "lineHeight": 18,
+          "letterSpacing": 0.6
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 900,
+          "fontSize": 11,
+          "lineHeight": 11,
+          "letterSpacing": -0.5
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "PingFang SC",
+          "fontWeight": 900,
+          "fontSize": 12,
+          "lineHeight": 12,
+          "letterSpacing": 0.3
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "Roboto",
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 13,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "Source Han Serif CN",
+          "fontWeight": 700,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "Source Han Serif CN",
+          "fontWeight": 700,
+          "fontSize": 6.5,
+          "lineHeight": "auto",
+          "letterSpacing": -0.5
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "zihunbudingti",
+          "fontWeight": 600,
+          "fontSize": 24,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      }
+    ],
+    "fontSizes": {
+      "steps": [
+        {
+          "value": 9,
+          "count": 6
+        },
+        {
+          "value": 10,
+          "count": 28
+        },
+        {
+          "value": 11,
+          "count": 57
+        },
+        {
+          "value": 12,
+          "count": 68
+        },
+        {
+          "value": 13,
+          "count": 11
+        },
+        {
+          "value": 14,
+          "count": 96
+        },
+        {
+          "value": 16,
+          "count": 32
+        },
+        {
+          "value": 20,
+          "count": 3
+        },
+        {
+          "value": 24,
+          "count": 3
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 6.5,
+          "count": 2
+        },
+        {
+          "value": 8,
+          "count": 2
+        },
+        {
+          "value": 28,
+          "count": 2
+        },
+        {
+          "value": 15,
+          "count": 1
+        },
+        {
+          "value": 18,
+          "count": 1
+        },
+        {
+          "value": 36,
+          "count": 1
+        }
+      ]
+    },
+    "fontWeights": {
+      "steps": [
+        {
+          "value": 400,
+          "count": 203
+        },
+        {
+          "value": 500,
+          "count": 64
+        },
+        {
+          "value": 600,
+          "count": 11
+        },
+        {
+          "value": 700,
+          "count": 33
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 900,
+          "count": 2
+        }
+      ]
+    },
+    "lineHeights": {
+      "steps": [
+        {
+          "value": "auto",
+          "count": 19
+        },
+        {
+          "value": 8,
+          "count": 3
+        },
+        {
+          "value": 10,
+          "count": 7
+        },
+        {
+          "value": 11,
+          "count": 10
+        },
+        {
+          "value": 12,
+          "count": 24
+        },
+        {
+          "value": 14,
+          "count": 90
+        },
+        {
+          "value": 16,
+          "count": 69
+        },
+        {
+          "value": 18,
+          "count": 67
+        },
+        {
+          "value": 22,
+          "count": 12
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 13,
+          "count": 2
+        },
+        {
+          "value": 20,
+          "count": 2
+        },
+        {
+          "value": 36,
+          "count": 2
+        },
+        {
+          "value": 6.55,
+          "count": 1
+        },
+        {
+          "value": 7.9,
+          "count": 1
+        },
+        {
+          "value": 10.5,
+          "count": 1
+        },
+        {
+          "value": 17.39,
+          "count": 1
+        },
+        {
+          "value": 24,
+          "count": 1
+        },
+        {
+          "value": 44,
+          "count": 1
+        }
+      ]
+    },
+    "fontFamilies": {
+      "steps": [
+        {
+          "value": "DdmcSans",
+          "count": 30
+        },
+        {
+          "value": "PingFang SC",
+          "count": 275
+        },
+        {
+          "value": "zihunbudingti",
+          "count": 3
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": "Source Han Serif CN",
+          "count": 2
+        },
+        {
+          "value": "Alimama FangYuanTi VF",
+          "count": 1
+        },
+        {
+          "value": "FZCuYuan-M03S",
+          "count": 1
+        },
+        {
+          "value": "Roboto",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "numeric": [
+    {
+      "group": "spacing",
+      "steps": [
+        {
+          "value": 1,
+          "count": 91
+        },
+        {
+          "value": 1.5,
+          "count": 5
+        },
+        {
+          "value": 2,
+          "count": 37
+        },
+        {
+          "value": 2.5,
+          "count": 7
+        },
+        {
+          "value": 3,
+          "count": 171
+        },
+        {
+          "value": 3.5,
+          "count": 6
+        },
+        {
+          "value": 4,
+          "count": 32
+        },
+        {
+          "value": 5,
+          "count": 9
+        },
+        {
+          "value": 6,
+          "count": 160
+        },
+        {
+          "value": 8,
+          "count": 11
+        },
+        {
+          "value": 9,
+          "count": 249
+        },
+        {
+          "value": 10,
+          "count": 15
+        },
+        {
+          "value": 11,
+          "count": 3
+        },
+        {
+          "value": 12,
+          "count": 81
+        },
+        {
+          "value": 14,
+          "count": 5
+        },
+        {
+          "value": 15,
+          "count": 5
+        },
+        {
+          "value": 16,
+          "count": 4
+        },
+        {
+          "value": 18,
+          "count": 31
+        },
+        {
+          "value": 24,
+          "count": 13
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 3.43,
+          "count": 2
+        },
+        {
+          "value": 32,
+          "count": 2
+        },
+        {
+          "value": 60,
+          "count": 2
+        },
+        {
+          "value": 0.89,
+          "count": 1
+        },
+        {
+          "value": 0.9,
+          "count": 1
+        },
+        {
+          "value": 4.5,
+          "count": 1
+        },
+        {
+          "value": 7,
+          "count": 1
+        },
+        {
+          "value": 19,
+          "count": 1
+        },
+        {
+          "value": 30,
+          "count": 1
+        },
+        {
+          "value": 69,
+          "count": 1
+        },
+        {
+          "value": 78,
+          "count": 1
+        },
+        {
+          "value": 227,
+          "count": 1
+        }
+      ],
+      "baseUnits": [
+        {
+          "base": 2,
+          "share": 0.42
+        },
+        {
+          "base": 3,
+          "share": 0.75
+        },
+        {
+          "base": 4,
+          "share": 0.15
+        }
+      ],
+      "total": 950
+    },
+    {
+      "group": "radius",
+      "steps": [
+        {
+          "value": 1.69,
+          "count": 3
+        },
+        {
+          "value": 2,
+          "count": 8
+        },
+        {
+          "value": 3,
+          "count": 44
+        },
+        {
+          "value": 4,
+          "count": 9
+        },
+        {
+          "value": 6,
+          "count": 17
+        },
+        {
+          "value": 8,
+          "count": 15
+        },
+        {
+          "value": 9,
+          "count": 4
+        },
+        {
+          "value": 12,
+          "count": 48
+        },
+        {
+          "value": 14,
+          "count": 5
+        },
+        {
+          "value": 100,
+          "count": 8
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 2.5,
+          "count": 2
+        },
+        {
+          "value": 7,
+          "count": 2
+        },
+        {
+          "value": 13,
+          "count": 2
+        },
+        {
+          "value": 0.5,
+          "count": 1
+        },
+        {
+          "value": 3.33,
+          "count": 1
+        },
+        {
+          "value": 3.43,
+          "count": 1
+        },
+        {
+          "value": 7.5,
+          "count": 1
+        },
+        {
+          "value": 10,
+          "count": 1
+        },
+        {
+          "value": 10.22,
+          "count": 1
+        },
+        {
+          "value": 16,
+          "count": 1
+        },
+        {
+          "value": 22,
+          "count": 1
+        },
+        {
+          "value": 30,
+          "count": 1
+        },
+        {
+          "value": 31.2,
+          "count": 1
+        },
+        {
+          "value": 40,
+          "count": 1
+        },
+        {
+          "value": 45,
+          "count": 1
+        }
+      ],
+      "baseUnits": [
+        {
+          "base": 2,
+          "share": 0.64
+        },
+        {
+          "base": 3,
+          "share": 0.64
+        },
+        {
+          "base": 4,
+          "share": 0.46
+        }
+      ],
+      "total": 179
+    },
+    {
+      "group": "smoothing",
+      "steps": [],
+      "lowFrequency": [],
+      "baseUnits": [],
+      "total": 0
+    },
+    {
+      "group": "size.width",
+      "steps": [],
+      "lowFrequency": [],
+      "baseUnits": [],
+      "total": 0
+    },
+    {
+      "group": "size.height",
+      "steps": [],
+      "lowFrequency": [],
+      "baseUnits": [],
+      "total": 0
+    },
+    {
+      "group": "size.strokeWeight",
+      "steps": [
+        {
+          "value": 0.5,
+          "count": 33
+        },
+        {
+          "value": 0.6,
+          "count": 4
+        },
+        {
+          "value": 1,
+          "count": 10
+        }
+      ],
+      "lowFrequency": [
+        {
+          "value": 7,
+          "count": 2
+        },
+        {
+          "value": 6,
+          "count": 1
+        }
+      ],
+      "baseUnits": [],
+      "total": 50
+    },
+    {
+      "group": "blur",
+      "steps": [],
+      "lowFrequency": [],
+      "baseUnits": [],
+      "total": 0
+    },
+    {
+      "group": "opacity",
+      "steps": [],
+      "lowFrequency": [
+        {
+          "value": 0.3,
+          "count": 1
+        },
+        {
+          "value": 0.4,
+          "count": 1
+        },
+        {
+          "value": 0,
+          "count": 2
+        }
+      ],
+      "baseUnits": [],
+      "total": 4
+    }
+  ],
+  "gradients": {
+    "items": [],
+    "lowFrequency": [
+      {
+        "key": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.58
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.05
+              }
+            }
+          ],
+          "angle": 81
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.6
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.6
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#007B40:0,#00924C:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#007B40",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#00924C",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.32,
+              "color": {
+                "hex": "#ECFEF3",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1.02,
+              "color": {
+                "hex": "#D9F9E5",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 271
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF0D01:0,#FFA439:1.11@290",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF0D01",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1.11,
+              "color": {
+                "hex": "#FFA439",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 290
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0.4
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0.4
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 2
+      },
+      {
+        "key": "GRADIENT_LINEAR|#000000@0:0.5,#000000@0.3:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.5,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#000000",
+                "alpha": 0.3
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#00291B@0:0.69,#00291B@0.4:0.84@178",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.69,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0
+              }
+            },
+            {
+              "position": 0.84,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0.4
+              }
+            }
+          ],
+          "angle": 178
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#00291B@0.6:0.13,#00291B@0:0.34@176",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.13,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0.6
+              }
+            },
+            {
+              "position": 0.34,
+              "color": {
+                "hex": "#00291B",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 176
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#01784C:0.02,#015F42:0.86@105",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.02,
+              "color": {
+                "hex": "#01784C",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.86,
+              "color": {
+                "hex": "#015F42",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 105
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#0C6C4E:0,#179849:0.55@317",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#0C6C4E",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.55,
+              "color": {
+                "hex": "#179849",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 317
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#3F72F2:0.18,#265BE1:0.96@164",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.18,
+              "color": {
+                "hex": "#3F72F2",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.96,
+              "color": {
+                "hex": "#265BE1",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 164
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#9DFF4C",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#CBF529",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#ECDEC8:0,#BD9C72:0.55,#BD9C72:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#ECDEC8",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.55,
+              "color": {
+                "hex": "#BD9C72",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#BD9C72",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#F5F5F5:0,#FDFDFD:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#F5F5F5",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FDFDFD",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FAFAFC:0,#FAFAFC@0:1@270",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 270
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FAFAFC:0.2,#FAFAFC@0:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.2,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FAFAFC",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#EC1212",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF3133:0,#FFA439:1@289",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFA439",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 289
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF3133@0.9:0,#EC1212@0.9:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 0.9
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#EC1212",
+                "alpha": 0.9
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF6031:0.16,#FF2E2E:0.93@222",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.16,
+              "color": {
+                "hex": "#FF6031",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.93,
+              "color": {
+                "hex": "#FF2E2E",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 222
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF7A7A:0.06,#FF3133:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.06,
+              "color": {
+                "hex": "#FF7A7A",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FF8080:0,#FF3133:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FF8080",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FF3133",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFD8D8:0.06,#FFFFFF@0:0.27@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.06,
+              "color": {
+                "hex": "#FFD8D8",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.27,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 0
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFECBE:0.01,#F1CE7C:0.99@93",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.01,
+              "color": {
+                "hex": "#FFECBE",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.99,
+              "color": {
+                "hex": "#F1CE7C",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 93
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFEDED:0.1,#FFF0F0:0.64@359",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.1,
+              "color": {
+                "hex": "#FFEDED",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.64,
+              "color": {
+                "hex": "#FFF0F0",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 359
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFEFC8:0,#FFE19E:1@180",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FFEFC8",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFE19E",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 180
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFF4D9:0.1,#FFFAED:0.64@359",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0.1,
+              "color": {
+                "hex": "#FFF4D9",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 0.64,
+              "color": {
+                "hex": "#FFFAED",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 359
+        },
+        "count": 1
+      },
+      {
+        "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90",
+        "value": {
+          "type": "GRADIENT_LINEAR",
+          "stops": [
+            {
+              "position": 0,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 1
+              }
+            },
+            {
+              "position": 1,
+              "color": {
+                "hex": "#FFFFFF",
+                "alpha": 1
+              }
+            }
+          ],
+          "angle": 90
+        },
+        "count": 1
+      }
+    ]
+  },
+  "shadows": {
+    "items": [],
+    "lowFrequency": [
+      {
+        "key": "DROP_SHADOW|0,2,0,0|#C14500",
+        "value": {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 2,
+          "blur": 0,
+          "spread": 0,
+          "color": {
+            "hex": "#C14500",
+            "alpha": 1
+          }
+        },
+        "count": 2
+      },
+      {
+        "key": "DROP_SHADOW|0,0,0.5,0|#275FED@0.5",
+        "value": {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 0,
+          "blur": 0.5,
+          "spread": 0,
+          "color": {
+            "hex": "#275FED",
+            "alpha": 0.5
+          }
+        },
+        "count": 1
+      },
+      {
+        "key": "DROP_SHADOW|0,0,4,0|#000000@0.3",
+        "value": {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 0,
+          "blur": 4,
+          "spread": 0,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.3
+          }
+        },
+        "count": 1
+      },
+      {
+        "key": "DROP_SHADOW|0,1,4,0|#000000@0.3",
+        "value": {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 1,
+          "blur": 4,
+          "spread": 0,
+          "color": {
+            "hex": "#000000",
+            "alpha": 0.3
+          }
+        },
+        "count": 1
+      }
+    ]
+  }
+}
