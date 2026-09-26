@@ -175,6 +175,11 @@ describe('TL_UNKNOWN：未知工具类检查', () => {
     expect(scanU(code, ['flex'])).toEqual(['bogus-one'])
   })
 
+  it('复数形式 Classes/ClassNames 结尾的变量与属性键同样检查（如 sizeClasses、itemClassNames）', () => {
+    const code = "const sizeClasses = { large: 'bogus-one', small: 'flex' }\nconst x = { itemClassNames: ['bogus-two'] }"
+    expect(scanU(code, ['flex'])).toEqual(['bogus-one', 'bogus-two'])
+  })
+
   it('对象属性键以 Class/ClassName 结尾：该属性的值按类名表达式检查（如 SizeSpec.textClass）', () => {
     const code = "const SIZE_SPEC = { large: { textClass: 'bogus-one', paddingXKey: '12' } }"
     expect(scanU(code, [])).toEqual(['bogus-one'])

@@ -68,8 +68,8 @@ function findAppSegmentRefs(text: string, segments: Set<string>): { index: numbe
 /** token 名以 `className`（不区分大小写）或 `class` 结尾——变量名、属性键、函数名、
  * JSX 属性名命中这条，就把它的值/返回值当"类名表达式"递归检查。 */
 function looksLikeClassName(name: string): boolean {
-  const lower = name.toLowerCase()
-  return lower.endsWith('classname') || lower.endsWith('class')
+  // 复数形式（sizeClasses、itemClassNames）同样算：新组件常用这种写法存放按尺寸/状态查表的类名
+  return /(classnames?|class|classes)$/.test(name.toLowerCase())
 }
 
 /** 命中一个类名 token 时的回调：node 是该 token 所在的字符串/模板字面量节点，
