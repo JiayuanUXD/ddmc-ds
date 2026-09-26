@@ -13,6 +13,7 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadTokenManifest } from '@ddmc-ds/tokens/manifest'
+import { computeItemDigest } from './digest.js'
 import type { PendingItem } from './pending.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -31,9 +32,17 @@ export function loadProvisionalPaths(root: string = REPO_ROOT): string[] {
   return manifest.tokens.filter((t) => t.provisional && t.tier !== 'app' && !t.deprecated).map((t) => t.path).sort()
 }
 
-/** 构造阶段 1 的 tokens.provisional 待确认项：summary 写数量，detail 按行列出全部路径 */
+/**
+ * 构造阶段 1 的 tokens.provisional 待确认项：summary 写数量，detail 按行列出全部路径。
+ * final-fix-C（I7）：detail 变化时——阶段 2 依据代理普查陆续补数量、改取值，暂定名单会不断变
+ * ——digest 也要跟着变，check 才能靠「新鲜构建的摘要 ≠ 记录在案的摘要」发现漂移、提示重新 seed。
+ * final-fix-C（I7）：summary 此前写「阶段 2 用普查结果逐项复核取值后清除该标记」，与阶段方案 §7
+ * 的决定矛盾（代理普查不能替代设计负责人确认，本阶段明确不清除 provisional）；改成准确描述：
+ * 阶段 2 依据代理普查核对但不清除标记，标记留待设计负责人本人确认。
+ */
 export function buildTokensProvisionalItem(root: string = REPO_ROOT): PendingItem {
   const paths = loadProvisionalPaths(root)
+  const detail = paths.join('\n')
   return {
     id: 'tokens.provisional',
     phase: 1,
@@ -41,9 +50,11 @@ export function buildTokensProvisionalItem(root: string = REPO_ROOT): PendingIte
     title: '暂定设计变量',
     summary:
       `阶段 0 的真实普查因等待设计负责人提供 Figma 令牌尚未执行（任务被阻塞），阶段 1 全部设计变量先取旧仓库 ddds 的值作为暂定值：` +
-      `当前 packages/tokens 共 ${paths.length} 个设计变量标记为 provisional: true。阶段 2 用普查结果逐项复核取值后清除该标记；` +
+      `当前 packages/tokens 共 ${paths.length} 个设计变量标记为 provisional: true。阶段 2 依据代理普查逐项核对取值，但代理普查不能` +
+      `替代设计负责人的确认（阶段方案 §7），该标记留待设计负责人本人确认后再清除，本阶段不清除；` +
       `因为组件只引用设计变量、不直接写值，复核不需要改动组件代码。完整名单见 detail。`,
     ref: TOKENS_MANIFEST_REL,
-    detail: paths.join('\n'),
+    detail,
+    digest: computeItemDigest({ detail }),
   }
 }
