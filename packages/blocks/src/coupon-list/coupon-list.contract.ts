@@ -4,20 +4,20 @@
 // final-fix-C C2）：CouponCard 每个字段有什么取值范围、什么中文说明，只在
 // coupon-card.contract.ts 里维护一份；这里以前手工抄了一份"同名同形"的拷贝，字段名和类型没错，
 // 但 label/description 文案各自维护，已经悄悄漂出几处不一致（如 "type""memberBadge" 的说明）。
-// 用对象解构 + 剩余属性把 CouponCard 的字段整体接过来，比逐个 `.pick()` 更彻底：以后 CouponCard
+// 直接 spread CouponCard 的 props.shape 把字段整体接过来，比逐个 `.pick()` 更彻底：以后 CouponCard
 // 新增字段会自动出现在这里，不需要记得同步维护一份清单。
-// 排除的三个字段：onButtonPress/onScopePress 是 CouponCard 单卡片的事件回调，列表场景改由楼层
-// 自己的 claim/scopePress 事件表达（见 index.tsx 的 render）；className 是单卡片的类名，列表项
-// 不需要单独设置。额外加一个列表专属的 id（事件载荷用它标识具体是哪一张券）。
+// 契约 v2 之后 CouponCard 的两个事件回调（onButtonPress/onScopePress）与 className 已经不在
+// `props` 里了（回调移到 callbacks、className 只留在组件 TypeScript props），`couponCardContract
+// .props.shape` 天然就是"列表项需要的字段"，不再需要像 v1 那样手工排除这三个键。列表场景的
+// 领取/查看范围改由楼层自己的 claim/scopePress 事件表达（见 index.tsx 的 render）。额外加一个
+// 列表专属的 id（事件载荷用它标识具体是哪一张券）。
 import { z } from 'zod'
 import { couponCardContract } from '@ddmc-ds/biz/contracts'
 import type { BlockDef } from '../define.js'
 
-const { onButtonPress, onScopePress, className, ...couponItemFields } = couponCardContract.props.shape
-
 const couponItemSchema = z.object({
   id: z.string().meta({ label: '优惠券 id', description: '事件载荷 { couponId } 使用此值，页面内建议保持唯一' }),
-  ...couponItemFields,
+  ...couponCardContract.props.shape,
 })
 
 export const couponListProps = z.object({
@@ -25,18 +25,21 @@ export const couponListProps = z.object({
   coupons: z.array(couponItemSchema).meta({ label: '优惠券列表' }),
 })
 
+const couponIdPayload = z.object({ couponId: z.string().meta({ label: '优惠券 id' }) })
+
 export const couponListDef = {
   name: 'CouponList',
   label: '优惠券列表区',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '优惠面板中展示一组可领取/可使用的优惠券（会员专享券、可用优惠券等）',
+  source: 'packages/blocks/src/coupon-list',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144209' },
   props: couponListProps,
   slots: ['content'],
   events: [
-    { name: 'claim', label: '领取/使用优惠券' },
-    { name: 'scopePress', label: '查看使用范围' },
+    { name: 'claim', label: '领取/使用优惠券（couponId 为该券的 id）', payload: couponIdPayload },
+    { name: 'scopePress', label: '查看使用范围（couponId 为该券的 id）', payload: couponIdPayload },
   ],
   variants: [
     {

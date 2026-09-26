@@ -15,8 +15,9 @@ export const bottomActionBarDef = {
   name: 'BottomActionBar',
   label: '底部加购栏',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详底部固定操作栏，透传 @ddmc-ds/biz 的 AddToCartBar',
+  source: 'packages/blocks/src/bottom-action-bar',
   props: bottomActionBarProps,
   slots: ['footer'],
   events: [

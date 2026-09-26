@@ -19,6 +19,13 @@ const PORTAL_BASED_TEMPLATE_KEYS = new Set(['sheet'])
 const blockList = Object.values(blockContracts)
 const templateEntries = Object.entries(templateContracts)
 
+// 契约 v2 需求 4（状态示例覆盖改为按 states[].name；回调组件的示例要传回调）在
+// packages/ui/test/catalog.test.ts、packages/biz/test/catalog.test.ts 里落地：这两条检查真正
+// 起作用的地方是 ui/biz 组件（states/callbacks 是它们的概念）。楼层/骨架目前没有任何契约声明
+// states 或 callbacks（楼层用 events + ctx.handler 表达交互，见 define.ts 顶部注释），在这里加同样
+// 两个 describe 只会得到"没有任何 it()"的空测试套件（Vitest 视为失败），所以不在本文件重复。
+// 楼层事件（含载荷）的覆盖见 test/blocks.test.tsx 的"契约：事件载荷"。
+
 describe('楼层/骨架目录：每个契约至少一个示例', () => {
   for (const contract of blockList) {
     it(`${contract.name} 至少有一个示例`, () => {

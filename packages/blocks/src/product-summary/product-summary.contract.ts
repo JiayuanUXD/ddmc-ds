@@ -30,18 +30,21 @@ export const productSummaryProps = z.object({
   sincerityCardHighlight: z.string().optional().meta({ label: '真诚卡强调片段', description: '真诚卡文案中需要绿色强调的子串' }),
 })
 
+const specPressPayload = z.object({ spec: z.string().meta({ label: '规格名称' }) })
+
 export const productSummaryDef = {
   name: 'ProductSummary',
   label: '首屏信息区',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详首屏的心智腰封 + 白色信息卡：规格、价格、标题、卖点、基础信息与真诚卡',
+  source: 'packages/blocks/src/product-summary',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142904' },
   props: productSummaryProps,
   slots: ['content'],
   events: [
     { name: 'beltPress', label: '点击腰封' },
-    { name: 'specPress', label: '点击规格' },
+    { name: 'specPress', label: '点击规格（spec 为该规格的 name）', payload: specPressPayload },
   ],
   variants: [
     {

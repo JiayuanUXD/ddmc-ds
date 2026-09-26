@@ -45,6 +45,61 @@ describe('契约：全部 8 个楼层 + 2 个骨架都能生成 JSON Schema', ()
   })
 })
 
+// 契约 v2 需求 2：楼层事件补 payload（按各楼层 rules.md 里写的载荷）。这里直接用每个事件自己的
+// payload zod schema 校验样例数据，而不是断言 JSON Schema 的具体形状——校验行为才是 payload 字段
+// 真正被消费的方式（页面校验器 Task 2 会用它校验 $event 引用），JSON Schema 只是它的一个投影。
+describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () => {
+  function payloadOf(blockName: (typeof BLOCK_NAMES)[number], eventName: string) {
+    const event = blocks[blockName].events?.find((e) => e.name === eventName)
+    expect(event, `${blockName} 应该声明事件 "${eventName}"`).toBeTruthy()
+    return event!.payload
+  }
+
+  it('CouponList.claim 的 payload 是 { couponId: string }', () => {
+    const payload = payloadOf('CouponList', 'claim')
+    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('CouponList.scopePress 的 payload 是 { couponId: string }', () => {
+    const payload = payloadOf('CouponList', 'scopePress')
+    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('ProductGallery.anchorPress 的 payload 是 { anchor: string }', () => {
+    const payload = payloadOf('ProductGallery', 'anchorPress')
+    expect(payload?.safeParse({ anchor: '图片' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('ProductGallery.careGuidePress 没有 payload（点击养护手册不携带数据）', () => {
+    expect(payloadOf('ProductGallery', 'careGuidePress')).toBeUndefined()
+  })
+
+  it('ProductSummary.specPress 的 payload 是 { spec: string }', () => {
+    const payload = payloadOf('ProductSummary', 'specPress')
+    expect(payload?.safeParse({ spec: '规格A' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('ProductSummary.beltPress 没有 payload（点击腰封不携带数据）', () => {
+    expect(payloadOf('ProductSummary', 'beltPress')).toBeUndefined()
+  })
+
+  it('BottomActionBar 的四个事件都没有 payload（透传 AddToCartBar，均为空载荷）', () => {
+    for (const name of ['add', 'cart', 'favorite', 'assistant']) {
+      expect(payloadOf('BottomActionBar', name), `${name} 不应该有 payload`).toBeUndefined()
+    }
+  })
+
+  it('PromoActivities.viewAll / PromoBar.press / ServiceBar.press 都没有 payload', () => {
+    expect(payloadOf('PromoActivities', 'viewAll')).toBeUndefined()
+    expect(payloadOf('PromoBar', 'press')).toBeUndefined()
+    expect(payloadOf('ServiceBar', 'press')).toBeUndefined()
+  })
+})
+
 describe('楼层：示例数据渲染，带 data-ddmc-block/-block-id/-version 观测标记', () => {
   for (const name of BLOCK_NAMES) {
     it(`${name} 的第一个示例`, () => {
@@ -100,6 +155,7 @@ describe('defineTemplate：ctx.markers（不经过 Sheet/antd-mobile，纯 node 
       version: '1.2.3',
       status: 'draft',
       summary: '仅供测试',
+      source: 'packages/blocks/test/fixtures/foo-template',
       props: z.object({}),
       slots: [],
       render: (_props, _slots, ctx) => {
@@ -118,6 +174,7 @@ describe('defineTemplate：ctx.markers（不经过 Sheet/antd-mobile，纯 node 
       version: '0.1.0',
       status: 'draft',
       summary: '仅供测试',
+      source: 'packages/blocks/test/fixtures/bar-template',
       props: z.object({}),
       slots: [],
       render: (_props, _slots, ctx) => (ctx.markers ? 'has-markers' : 'no-markers'),

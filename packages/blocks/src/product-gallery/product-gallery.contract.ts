@@ -26,17 +26,20 @@ export const productGalleryProps = z.object({
   careGuide: z.string().optional().meta({ label: '养护手册文案' }),
 })
 
+const anchorPressPayload = z.object({ anchor: z.string().meta({ label: '锚点文字' }) })
+
 export const productGalleryDef = {
   name: 'ProductGallery',
   label: '商品主图区',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详首屏顶部的商品主图，右下角带媒体分类锚点与养护手册入口',
+  source: 'packages/blocks/src/product-gallery',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142881' },
   props: productGalleryProps,
   slots: ['content'],
   events: [
-    { name: 'anchorPress', label: '点击锚点' },
+    { name: 'anchorPress', label: '点击锚点（anchor 为该锚点的 label）', payload: anchorPressPayload },
     { name: 'careGuidePress', label: '点击养护手册' },
   ],
   variants: [
