@@ -340,6 +340,25 @@ const SIDE_PROPS: Record<string, { box: 'padding' | 'margin'; side: 'Top' | 'Rig
   marginLeft: { box: 'margin', side: 'Left' },
 }
 
+// ─── final-fix-B2：内联 border shorthand（border / borderTop… / borderColor / borderWidth）───
+
+/** `border`/`borderTop`/… 这四个方向 key，取值形如 `'0.6px solid white'` 或带 token 插值的模板字符串 */
+const BORDER_SHORTHAND_KEYS = new Set(['border', 'borderTop', 'borderBottom', 'borderLeft', 'borderRight'])
+
+/** 从 shorthand 静态文本的开头取宽度——不要求整串都是字面量，模板字符串的 head（插值前的部分）也能用这个取宽度 */
+function parseBorderWidth(text: string): number | null {
+  const m = /^\s*(-?[\d.]+px)\b/.exec(text)
+  return m ? parsePx(m[1]) : null
+}
+
+/** 整串都是字面量时（纯字符串或无插值模板字符串）：`宽度 [style] [颜色]`，颜色只在有多于一个 token 时才尝试解析末尾那个 */
+function parseBorderLiteral(raw: string): { width: number | null; color: FigmaColor | null } {
+  const tokens = splitOutsideParens(raw.trim())
+  const width = tokens.length > 0 ? parseBorderWidth(tokens[0]) : null
+  const color = tokens.length > 1 ? (parseColorToken(tokens[tokens.length - 1])?.color ?? null) : null
+  return { width, color }
+}
+
 const TYPO_KEYS = new Set(['fontSize', 'lineHeight', 'fontWeight', 'letterSpacing', 'fontFamily'])
 
 /**
@@ -366,6 +385,10 @@ const TAILWIND_WEIGHT: Record<string, number> = {
 }
 const WEIGHT_CLASS_RE = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/
 
+/** Tailwind 具名行高工具类 → 字号倍数（Tailwind 默认刻度，https://tailwindcss.com/docs/line-height） */
+const LEADING_NAMED_MULTIPLIER: Record<string, number> = { none: 1, tight: 1.25, snug: 1.375, normal: 1.5, relaxed: 1.625, loose: 2 }
+const LEADING_NAMED_RE = /^leading-(none|tight|snug|normal|relaxed|loose)$/
+
 interface TypoBag {
   fontFamily?: string
   fontWeight?: number
@@ -382,25 +405,50 @@ interface TypoBag {
   anchor?: ts.Node
 }
 
-/** lineHeightPx（显式像素）优先；否则用 lineHeightMultiplier × fontSize 换算；都没有则回落到 toTypography 的 'auto' */
-function resolveLineHeightPx(bag: Pick<TypoBag, 'fontSize' | 'lineHeightPx' | 'lineHeightMultiplier'>): number | undefined {
+/**
+ * final-fix-B2：ddds 全局默认字体（tailwind.config.js 的 fontFamily.sans 首项、globals.css body 的
+ * font-family 首项都是 PingFang SC）。ddds 源码里大量文字没有显式 font-['...'] 类或 fontFamily 声明，
+ * 是因为全局 CSS 已经设好了默认字体，不代表"未知"字体——dc（设计上下文）来源的同款文字样式总是显式
+ * 带 PingFang SC，两边不统一兜底值就会被拆成两条不同的 key（如「B.md」举例的 22 组样式、205/275 次
+ * 取值）。只在 bag 自己没有、也没有从祖先继承到字族时才用这个默认值，且只在 ddds-source.ts 生效——
+ * dc 来源的节点总是显式带字族，不需要也不应该改 extract/text.ts 里 toTypography 通用的 'unknown' 兜底。
+ */
+const DDDS_DEFAULT_FONT_FAMILY = 'PingFang SC'
+
+/** lineHeightPx（显式像素）优先；否则用 lineHeightMultiplier × 有效字号换算；都没有则回落到 toTypography 的 'auto' */
+function resolveLineHeightPx(bag: Pick<TypoBag, 'lineHeightPx' | 'lineHeightMultiplier'>, effectiveFontSize: number | undefined): number | undefined {
   if (bag.lineHeightPx !== undefined) return bag.lineHeightPx
-  if (bag.lineHeightMultiplier !== undefined && bag.fontSize !== undefined) return round2(bag.fontSize * bag.lineHeightMultiplier)
+  if (bag.lineHeightMultiplier !== undefined && effectiveFontSize !== undefined) return round2(effectiveFontSize * bag.lineHeightMultiplier)
   return undefined
 }
 
 /**
  * 三种写法（Tailwind 任意值类 / 内联样式对象 / CSS 声明）共用的组合文字样式落地逻辑。
- * Fix round 2：ctx 是这个元素从 JSX 祖先继承到的字重/字族（CSS 声明没有 JSX 树，调用方不传，
- * 用默认的 EMPTY_FONT_CTX）——只在 bag 自己没有该字段时才用 ctx 兜底，自己声明的永远优先。
+ * Fix round 2 → final-fix-B2：ctx 是这个元素从 JSX 祖先继承到的文字上下文（CSS 声明没有 JSX 树，
+ * 调用方不传，用默认的 EMPTY_FONT_CTX）——只在 bag 自己没有该字段时才用 ctx 兜底，自己声明的永远
+ * 优先。字号与行高现在也走同一套继承规则（此前只有字重/字族继承，子节点没有自己的字号就被
+ * `if (bag.fontSize === undefined) return` 整条跳过，真实的字号/行高组合消失，见 final-fix-B.md B2）。
  */
 function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef, ctx: FontCtx = EMPTY_FONT_CTX): void {
-  if (bag.fontSize === undefined) return
+  // 字号继承只在这段文本"自己声明过至少一个文字相关字段"时才生效——visit() 对文件里的每个字符串字面量
+  // 都无差别调用 scanTailwindClasses（不区分它是不是某个元素的 className，注释见 scanTsFile），如果
+  // 完全空的 bag 也能靠祖先的 ctx.fontSize 兜底成功，会把与文字毫不相干的字符串（如渐变常量、SVG
+  // path、图片 alt 文案）都误记成一条文字样式。要求 bag 至少有一个自己的字段，才允许字号/行高借用 ctx。
+  const hasOwnSignal =
+    bag.fontSize !== undefined ||
+    bag.fontFamily !== undefined ||
+    bag.fontWeight !== undefined ||
+    bag.lineHeightPx !== undefined ||
+    bag.lineHeightMultiplier !== undefined ||
+    bag.letterSpacing !== undefined
+  if (!hasOwnSignal) return
+  const fontSize = bag.fontSize ?? ctx.fontSize
+  if (fontSize === undefined) return
   const style: FigmaTypeStyle = {
-    fontFamily: bag.fontFamily ?? ctx.family,
+    fontFamily: bag.fontFamily ?? ctx.family ?? DDDS_DEFAULT_FONT_FAMILY,
     fontWeight: bag.fontWeight ?? ctx.weight,
-    fontSize: bag.fontSize,
-    lineHeightPx: resolveLineHeightPx(bag),
+    fontSize,
+    lineHeightPx: resolveLineHeightPx(bag, fontSize) ?? ctx.lineHeightPx,
     letterSpacing: bag.letterSpacing,
   }
   const value = toTypography(style)
@@ -463,14 +511,42 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
       continue
     }
 
+    // final-fix-B2：border/borderTop/…这四个方向 key 的取值经常是带 token 插值的模板字符串
+    // （如 `0.5px solid ${dark.black10}`），插值部分不是字面量、collectLiteralLeaves 拿不到任何叶子，
+    // 但宽度始终是模板开头的静态文本，值得单独取——所以在生成 leaves 之前就处理掉，不落到下面的
+    // leaves.length===0 就跳过的通用逻辑里
+    if (BORDER_SHORTHAND_KEYS.has(key)) {
+      const init = prop.initializer
+      if (ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) {
+        const { width, color } = parseBorderLiteral(init.text)
+        if (width !== null && width > 0) pushNumber(out, 'size', 'strokeWeight', width, sourceAt(init))
+        if (color) pushColor(out, 'stroke', color, sourceAt(init))
+      } else if (ts.isTemplateExpression(init)) {
+        const width = parseBorderWidth(init.head.text)
+        if (width !== null && width > 0) pushNumber(out, 'size', 'strokeWeight', width, sourceAt(init.head))
+      }
+      continue
+    }
+
     const leaves = collectLiteralLeaves(prop.initializer)
     if (leaves.length === 0) continue
 
-    if (key === 'color' || key === 'backgroundColor') {
+    if (key === 'color' || key === 'backgroundColor' || key === 'background') {
       for (const leaf of leaves) {
         if (!leaf.isString) continue
         const c = parseColorToken(leaf.text)
         if (c && c.color.a > 0) pushColor(out, key === 'color' ? 'text' : 'fill', c.color, sourceAt(leaf.node))
+      }
+    } else if (key === 'borderColor') {
+      for (const leaf of leaves) {
+        if (!leaf.isString) continue
+        const c = parseColorToken(leaf.text)
+        if (c && c.color.a > 0) pushColor(out, 'stroke', c.color, sourceAt(leaf.node))
+      }
+    } else if (key === 'borderWidth') {
+      for (const leaf of leaves) {
+        const px = numericPx(leaf)
+        if (px !== null && px > 0) pushNumber(out, 'size', 'strokeWeight', px, sourceAt(leaf.node))
       }
     } else if (key === 'padding' || key === 'margin') {
       for (const leaf of leaves) {
@@ -487,6 +563,11 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
       for (const leaf of leaves) {
         const nums = numsFromLeaf(leaf)
         if (nums && nums.length === 1 && nums[0] > 0) pushNumber(out, 'spacing', 'gap', nums[0], sourceAt(leaf.node))
+      }
+    } else if (key === 'columnGap' || key === 'rowGap') {
+      for (const leaf of leaves) {
+        const nums = numsFromLeaf(leaf)
+        if (nums && nums.length === 1 && nums[0] > 0) pushNumber(out, 'spacing', key, nums[0], sourceAt(leaf.node))
       }
     } else if (key === 'borderRadius') {
       for (const leaf of leaves) {
@@ -584,6 +665,10 @@ function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef,
     } else if ((m = /^leading-\[(.+)\]$/.exec(token))) {
       const px = parsePx(m[1])
       if (px !== null && px > 0) bag.lineHeightPx = px
+    } else if ((m = LEADING_NAMED_RE.exec(token))) {
+      // final-fix-B2：具名行高工具类（leading-none…leading-loose）此前不在任何分支的识别范围内，
+      // 静默丢弃；这些是「字号的倍数」，与裸数字 lineHeight 同一套换算规则，交给 resolveLineHeightPx
+      bag.lineHeightMultiplier = LEADING_NAMED_MULTIPLIER[m[1]]
     } else if ((m = /^tracking-\[(.+)\]$/.exec(token))) {
       const px = parsePx(m[1])
       if (px !== null) bag.letterSpacing = px
@@ -626,17 +711,22 @@ function staticClassTokens(expr: ts.Expression): string[] {
 }
 
 /**
- * Fix round 2：摸一个 JSX 元素自己在 className/style 上声明的字重、字族（不含继承）——
- * - className：具名字重工具类（font-bold 等）、或 font-['Family:Weight'] 任意值类（复用 design-context.ts
- *   的 parseFontToken，与该类自身在 scanTailwindClasses 里的处理规则一致）；
- * - style={{ ... }}：fontWeight/fontFamily 的直接字面量（三元表达式等非直接字面量不算「自己声明」，
- *   与 handleStyleObject 对 TYPO_KEYS 的处理一致，只用 directLiteral，不展开条件分支）。
- * 用于「JSX 祖先字重继承」：递归下降到某个 JSX 元素时先摸一遍它自己的这两个属性，得到的字重/字族既是
- * 它自己扫描时的缺省值来源，也是继续往下传给子树的上下文——自己没声明就沿用外层传入的（见 scanTsFile）。
+ * Fix round 2 → final-fix-B2：摸一个 JSX 元素自己在 className/style 上声明的文字上下文字段
+ * （不含继承）——
+ * - className：具名字重工具类（font-bold 等）、font-['Family:Weight'] 任意值类、text-[Npx]（字号）、
+ *   leading-[Npx]（行高像素）；
+ * - style={{ ... }}：fontWeight/fontFamily/fontSize/lineHeight 的直接字面量（三元表达式等非直接字面量
+ *   不算「自己声明」，与 handleStyleObject 对 TYPO_KEYS 的处理一致，只用 directLiteral，不展开条件分支）。
+ * 字号/行高是 final-fix-B2 新增的两个字段，此前只摸字重/字族，子节点没有自己的字号时 emitTypography
+ * 直接判空跳过（见该函数注释）。用于「JSX 祖先文字上下文继承」：递归下降到某个 JSX 元素时先摸一遍它
+ * 自己的这些属性，得到的上下文既是它自己扫描时的缺省值来源，也是继续往下传给子树的上下文——自己没
+ * 声明就沿用外层传入的（见 scanTsFile）。
  */
 function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
   let weight: number | undefined
   let family: string | undefined
+  let fontSize: number | undefined
+  let lineHeightPx: number | undefined
   for (const attr of attrs.properties) {
     if (!ts.isJsxAttribute(attr) || !attr.initializer) continue
     const name = attr.name.getText(sf)
@@ -653,6 +743,16 @@ function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
           family = parsed.family
           weight = parsed.weight
         }
+        const sm = /^text-\[(.+)\]$/.exec(token)
+        if (sm) {
+          const px = parsePx(sm[1])
+          if (px !== null && px > 0) fontSize = px
+        }
+        const lm = /^leading-\[(.+)\]$/.exec(token)
+        if (lm) {
+          const px = parsePx(lm[1])
+          if (px !== null && px > 0) lineHeightPx = px
+        }
       }
     } else if (name === 'style' && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isObjectLiteralExpression(attr.initializer.expression)) {
       for (const prop of attr.initializer.expression.properties) {
@@ -667,11 +767,28 @@ function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
         } else if (key === 'fontFamily') {
           const lit = directLiteral(prop.initializer)
           if (lit?.isString) family = lit.text.split(',')[0]!.trim().replace(/^['"]|['"]$/g, '')
+        } else if (key === 'fontSize') {
+          const lit = directLiteral(prop.initializer)
+          if (lit) {
+            const v = lit.isString ? parsePx(lit.text) : Number(lit.text)
+            if (v !== null && Number.isFinite(v)) fontSize = v
+          }
+        } else if (key === 'lineHeight') {
+          const lit = directLiteral(prop.initializer)
+          if (lit?.isString) {
+            const px = parsePx(lit.text)
+            if (px !== null) lineHeightPx = px
+          }
         }
       }
     }
   }
-  return { weight, family }
+  return { weight, family, fontSize, lineHeightPx }
+}
+
+/** final-fix-B2：<b>/<strong> 标签本身隐含粗体（浏览器默认样式就是 font-weight: bold），没有额外声明时按 700 记账 */
+function impliedBoldWeight(tagName: string): number | undefined {
+  return tagName === 'b' || tagName === 'strong' ? 700 : undefined
 }
 
 function isModuleSpecifier(node: ts.Node): boolean {
@@ -714,22 +831,34 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog):
     let childInStyle = inStyle
     if (ts.isJsxAttribute(node) && node.name.getText(sf) === 'style') childInStyle = true
     else if (ts.isVariableDeclaration(node) && node.type && /\bCSSProperties\b/.test(node.type.getText(sf))) childInStyle = true
+    // final-fix-B2：const X = { ... } as const 没有类型标注（不会匹配上面的 CSSProperties 判断），
+    // 但 as const 后的对象字面量在 ddds 里常被当样式对象通过 style={X.foo} 使用（如 配料营养/index.tsx:43）。
+    // 按"对象字面量 + as const"这个形状识别，不要求键名——handleStyleObject 只认它认识的 CSS 属性名，
+    // 不是样式对象的话（如枚举/查找表）里面的键名不会命中任何分支，天然不会误报
+    else if (ts.isAsExpression(node) && ts.isObjectLiteralExpression(node.expression) && node.type.getText(sf) === 'const') childInStyle = true
 
     if (inStyle && ts.isObjectLiteralExpression(node)) handleStyleObject(node, sf, out, ctx)
 
-    // Fix round 2：JSX 祖先字重继承——在下降到某个 JSX 元素（非自闭合用 openingElement，自闭合用它自己）
-    // 时，先摸一遍它自己 className/style 声明的字重/字族（ownFontCtx），得到「这个元素及其子树应该用的
-    // 字重/字族」：自己声明了就用自己的，否则沿用外层传入的 ctx。必须在这一层（JsxElement 本身）算，
-    // 不能等递归到 JsxOpeningElement 再算——openingElement 与「JSX 子节点」是 JsxElement 的兄弟子节点，
-    // 在 openingElement 那一层才更新 ctx 的话，真正需要继承的子元素（JsxElement 的子节点，不是
-    // openingElement 的子节点）反而拿不到
+    // Fix round 2 → final-fix-B2：JSX 祖先文字上下文继承——在下降到某个 JSX 元素（非自闭合用
+    // openingElement，自闭合用它自己）时，先摸一遍它自己 className/style 声明的文字属性（ownFontCtx），
+    // 得到「这个元素及其子树应该用的上下文」：自己声明了就用自己的，否则沿用外层传入的 ctx。必须在
+    // 这一层（JsxElement 本身）算，不能等递归到 JsxOpeningElement 再算——openingElement 与「JSX 子节点」
+    // 是 JsxElement 的兄弟子节点，在 openingElement 那一层才更新 ctx 的话，真正需要继承的子元素
+    // （JsxElement 的子节点，不是 openingElement 的子节点）反而拿不到。
+    // final-fix-B2（<b>/<strong> 隐含粗体）：这两个标签本身就是"加粗"的语义，没有额外的 font-bold 类
+    // 或 fontWeight 声明时也应该按 700 记账——隐含字重的优先级低于元素自己的声明（own.weight 优先），
+    // 但高于祖先继承（ctx.weight），因为标签隐含的语义比"沿用外层"更具体
     let childCtx = ctx
     if (ts.isJsxElement(node)) {
+      const tagName = node.openingElement.tagName.getText(sf)
       const own = ownFontCtx(node.openingElement.attributes, sf)
-      childCtx = { weight: own.weight ?? ctx.weight, family: own.family ?? ctx.family }
+      const implied = impliedBoldWeight(tagName)
+      childCtx = { weight: own.weight ?? implied ?? ctx.weight, family: own.family ?? ctx.family, fontSize: own.fontSize ?? ctx.fontSize, lineHeightPx: own.lineHeightPx ?? ctx.lineHeightPx }
     } else if (ts.isJsxSelfClosingElement(node)) {
+      const tagName = node.tagName.getText(sf)
       const own = ownFontCtx(node.attributes, sf)
-      childCtx = { weight: own.weight ?? ctx.weight, family: own.family ?? ctx.family }
+      const implied = impliedBoldWeight(tagName)
+      childCtx = { weight: own.weight ?? implied ?? ctx.weight, family: own.family ?? ctx.family, fontSize: own.fontSize ?? ctx.fontSize, lineHeightPx: own.lineHeightPx ?? ctx.lineHeightPx }
     }
 
     ts.forEachChild(node, (child) => visit(child, childInStyle, childCtx))

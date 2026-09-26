@@ -57,8 +57,8 @@ describe('scanDddsSource — Tailwind 任意值类（同 design-context.ts 的�
 
     const typo = occ.find((o) => o.category === 'typography')
     expect(typo).toBeDefined()
-    expect(typo!.value).toMatchObject({ fontFamily: 'unknown', fontWeight: 400, fontSize: 14, lineHeight: 18, letterSpacing: 0 })
-    expect(typo!.key).toBe('unknown|400|14|18|0')
+    expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 14, lineHeight: 18, letterSpacing: 0 })
+    expect(typo!.key).toBe('PingFang SC|400|14|18|0')
   })
 
   it('出处记录为「文件:行」的形式，来源标为旧仓库源码；不绑定变量、不在实例内', () => {
@@ -128,7 +128,7 @@ describe('scanDddsSource — 内联样式对象', () => {
 
     const typo = occ.find((o) => o.category === 'typography')
     // fontWeight 是三元表达式，不是直接字面量，组合样式里按 toTypography 的缺省值 400 处理，不是三元里的 500
-    expect(typo!.value).toMatchObject({ fontFamily: 'unknown', fontWeight: 400, fontSize: 14, lineHeight: 18, letterSpacing: 0.5 })
+    expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 14, lineHeight: 18, letterSpacing: 0.5 })
 
     expect(occ.find((o) => o.category === 'opacity')).toMatchObject({ prop: 'layer', key: '0.6', value: 0.6 })
 
@@ -181,7 +181,7 @@ describe('scanDddsSource — CSS 声明', () => {
     expect(occ.find((o) => o.category === 'radius')).toMatchObject({ key: '4', value: 4 })
 
     const typo = occ.find((o) => o.category === 'typography')
-    expect(typo!.key).toBe('unknown|400|14|18|0')
+    expect(typo!.key).toBe('PingFang SC|400|14|18|0')
     expect(typo!.source.frameName).toBe('src/components/测试样式/测试样式.css')
   })
 
@@ -281,8 +281,8 @@ describe('scanDddsSource — Fix round 1：无单位 lineHeight 是字号倍数�
     const typo = occ.find((o) => o.category === 'typography')
     expect(typo).toBeDefined()
     // lineHeight: 1 是无单位写法（表示「字号的 1 倍」），应换算成 12（= 12 × 1），不是 1px
-    expect(typo!.value).toMatchObject({ fontFamily: 'unknown', fontWeight: 500, fontSize: 12, lineHeight: 12, letterSpacing: 0 })
-    expect(typo!.key).toBe('unknown|500|12|12|0')
+    expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 500, fontSize: 12, lineHeight: 12, letterSpacing: 0 })
+    expect(typo!.key).toBe('PingFang SC|500|12|12|0')
   })
 
   it('带 px 单位的字符串 lineHeight 仍按字面像素值解释，不受字号影响', () => {
@@ -443,7 +443,7 @@ describe('scanDddsSource — Fix round 2：Tailwind 字重工具类（同一元�
     const typo = occ.find((o) => o.category === 'typography')
     expect(typo).toBeDefined()
     expect(typo!.value).toMatchObject({ fontWeight: 600, fontSize: 12, lineHeight: 13 })
-    expect(typo!.key).toBe('unknown|600|12|13|0')
+    expect(typo!.key).toBe('PingFang SC|600|12|13|0')
   })
 
   it('font-medium 映射为 500（摘自 加购栏.tsx:38，此前误读作默认字重 400，误命中 text.standard.9）', () => {
@@ -466,7 +466,7 @@ describe('scanDddsSource — Fix round 2：Tailwind 字重工具类（同一元�
     const occ = scanDddsSource(root, ['src/components'])
     const typo = occ.find((o) => o.category === 'typography')
     expect(typo!.value).toMatchObject({ fontWeight: 500, fontSize: 9, lineHeight: 10 })
-    expect(typo!.key).toBe('unknown|500|9|10|0')
+    expect(typo!.key).toBe('PingFang SC|500|9|10|0')
   })
 
   it('font-normal/font-thin/…/font-black 按 100…900 全量映射（合成用例，覆盖 8 个具名字重）', () => {
@@ -568,7 +568,7 @@ describe('scanDddsSource — Fix round 2：JSX 祖先字重继承', () => {
     // 整数部分：28px/36px，字重继承自祖先 font-bold（700），不是自身默认的 400
     const int = typo.find((t) => (t.value as { fontSize: number }).fontSize === 28)
     expect(int!.value).toMatchObject({ fontWeight: 700, fontSize: 28, lineHeight: 36 })
-    expect(int!.key).toBe('unknown|700|28|36|0')
+    expect(int!.key).toBe('PingFang SC|700|28|36|0')
 
     // ¥ 与小数部分：16px/18px，同一个 font-bold 祖先之下，也应继承 700
     const yuanAndDec = typo.filter((t) => (t.value as { fontSize: number }).fontSize === 16)
@@ -676,5 +676,276 @@ describe('scanDddsSource — 边界情况', () => {
     write(root, 'src/components/测试按钮/测试按钮.tsx', "export const x = <div className=\"bg-[#FF3133]\" />")
     const occ = scanDddsSource(root, ['src/components', 'src/blocks'])
     expect(occ).toHaveLength(1)
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：边框 shorthand（border / borderTop… / borderColor / borderWidth）', () => {
+  // 摘自 金刚位/金刚位.tsx:58：纯字面量字符串，宽度、颜色都能取到
+  it('border 纯字面量：解析出描边宽度与颜色', () => {
+    const root = mkTmp('ddds-border-literal-')
+    write(root, 'src/components/金刚位/金刚位.tsx', ['export function x() {', "  return <div style={{ border: '0.6px solid white' }} />", '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'size' && o.prop === 'strokeWeight')).toMatchObject({ value: 0.6 })
+    expect(occ.find((o) => o.category === 'color' && o.prop === 'stroke')).toMatchObject({ key: '#FFFFFF' })
+  })
+
+  // 摘自 分段筛选器/分段筛选器.tsx:60、底部导航/底部导航.tsx:338 一类写法：模板字符串插值颜色是 token
+  // 引用，宽度仍是静态文本，应该能取到宽度、但不猜颜色
+  it('borderTop 模板字符串插值颜色（token）时：只取宽度，颜色不猜测', () => {
+    const root = mkTmp('ddds-border-template-')
+    write(
+      root,
+      'src/components/分段筛选器/分段筛选器.tsx',
+      ['import { dark } from "@/tokens/colors"', 'export function x() {', '  return <div style={{ borderBottom: `0.5px solid ${dark.black10}` }} />', '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'size' && o.prop === 'strokeWeight')).toMatchObject({ value: 0.5 })
+    expect(occ.filter((o) => o.category === 'color' && o.prop === 'stroke')).toHaveLength(0)
+  })
+
+  // 摘自 商品卡片/商品卡片.tsx:189：无插值的模板字符串（NoSubstitutionTemplateLiteral），整串都是字面量
+  it('border 用无插值模板字符串写整串字面量时：宽度与颜色都能取到', () => {
+    const root = mkTmp('ddds-border-template-literal-')
+    write(
+      root,
+      'src/components/商品卡片/商品卡片.tsx',
+      ['export function x() {', '  return <div style={{ border: `0.5px solid rgba(255,51,51,0.3)` }} />', '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'size' && o.prop === 'strokeWeight')).toMatchObject({ value: 0.5 })
+    expect(occ.find((o) => o.category === 'color' && o.prop === 'stroke')).toMatchObject({ key: '#FF3333@0.3' })
+  })
+
+  // 摘自 Menu/Menu.tsx:22：颜色是 transparent，只有宽度有意义
+  it('borderLeft 颜色是 transparent 时：只记宽度，不记颜色', () => {
+    const root = mkTmp('ddds-border-transparent-')
+    write(root, 'src/components/Menu/Menu.tsx', ['export function x() {', "  return <div style={{ borderLeft: '7px solid transparent' }} />", '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'size' && o.prop === 'strokeWeight')).toMatchObject({ value: 7 })
+    expect(occ.filter((o) => o.category === 'color')).toHaveLength(0)
+  })
+
+  it('border: none 不产生任何取值（沿用既有的排除规则）', () => {
+    const root = mkTmp('ddds-border-none-')
+    write(root, 'src/components/测试无边框/测试无边框.tsx', ["export const x = <div style={{ border: 'none' }} />", ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.filter((o) => o.category === 'size' || o.category === 'color')).toHaveLength(0)
+  })
+
+  it('borderColor / borderWidth 独立声明时也能取到（合成用例，ddds 目前没有真实用例，按方案要求补上通用写法）', () => {
+    const root = mkTmp('ddds-border-color-width-')
+    write(
+      root,
+      'src/components/测试边框属性/测试边框属性.tsx',
+      ['export function x() {', "  return <div style={{ borderColor: '#E6E6E6', borderWidth: 1 }} />", '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'color' && o.prop === 'stroke')).toMatchObject({ key: '#E6E6E6' })
+    expect(occ.find((o) => o.category === 'size' && o.prop === 'strokeWeight')).toMatchObject({ value: 1 })
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：solid background', () => {
+  // 摘自 底部导航/底部导航.tsx:337：background 是纯色字面量，此前 handleStyleObject 的 switch 里
+  // 没有 background 这个 key（只认 color/backgroundColor），整条丢失
+  it('background 纯色字面量记为 fill', () => {
+    const root = mkTmp('ddds-bg-solid-')
+    write(root, 'src/components/底部导航/底部导航.tsx', ['export function x() {', "  return <div style={{ background: '#F7F7F7' }} />", '}', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.find((o) => o.category === 'color' && o.prop === 'fill')).toMatchObject({ key: '#F7F7F7' })
+  })
+
+  it('background 是渐变字符串时不重复记成纯色（渐变已经由 scanGradients 单独处理）', () => {
+    const root = mkTmp('ddds-bg-gradient-')
+    write(
+      root,
+      'src/components/测试背景渐变/测试背景渐变.tsx',
+      ["export const x = <div style={{ background: 'linear-gradient(90deg, #FF8080 0%, #FF3133 100%)' }} />", ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.filter((o) => o.category === 'color' && o.prop === 'fill')).toHaveLength(0)
+    expect(occ.filter((o) => o.category === 'gradient')).toHaveLength(1)
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：columnGap / rowGap', () => {
+  // 摘自 配料营养/index.tsx:121：flexWrap 布局用 columnGap/rowGap 分别控制主轴/交叉轴间距，
+  // 此前只认 gap，这两个属性完全不识别
+  it('columnGap 与 rowGap 各自记一条 spacing 取值', () => {
+    const root = mkTmp('ddds-column-row-gap-')
+    write(
+      root,
+      'src/blocks/配料营养/index.tsx',
+      ['export function x() {', "  return <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 18, rowGap: 6 }} />", '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const spacing = occ.filter((o) => o.category === 'spacing')
+    expect(spacing.find((o) => o.prop === 'columnGap')).toMatchObject({ value: 18 })
+    expect(spacing.find((o) => o.prop === 'rowGap')).toMatchObject({ value: 6 })
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：未标注类型的 as const 样式对象', () => {
+  // 摘自 配料营养/index.tsx:43：const 标题样式 = { ... } as const，没有 CSSProperties 类型标注，
+  // 通过 style={标题样式} 使用；此前 childInStyle 只认「有类型标注」与 JSX style 属性两种情况，
+  // 这类未标注的 as const 对象整条扫描不到（:715-716）
+  it('const X = {...} as const 的字面量属性按样式对象扫描', () => {
+    const root = mkTmp('ddds-as-const-')
+    write(
+      root,
+      'src/blocks/配料营养/index.tsx',
+      [
+        "import { dark } from '@/tokens/colors'",
+        "const 标题样式 = { flex: 1, minWidth: 0, fontSize: 16, lineHeight: '18px', color: dark.black90 } as const",
+        'function 列() {',
+        '  return <div style={标题样式}>头</div>',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo).toBeDefined()
+    expect(typo!.value).toMatchObject({ fontSize: 16, lineHeight: 18 })
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：具名 leading 工具类（行高倍数）', () => {
+  // 摘自 商品图标签-单/商品图标签-单.tsx:29：'text-[10px] font-medium leading-none'，
+  // leading-none 此前不在任何分支的识别范围内（:584），被静默忽略
+  it('leading-none 等具名行高工具类按字号倍数换算', () => {
+    const root = mkTmp('ddds-leading-none-')
+    write(
+      root,
+      'src/components/商品图标签-单/商品图标签-单.tsx',
+      ["export const x = <span className=\"text-[10px] font-medium leading-none\" />", ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    // leading-none = 1 倍字号 = 10px
+    expect(typo!.value).toMatchObject({ fontWeight: 500, fontSize: 10, lineHeight: 10 })
+  })
+
+  it('leading-tight/snug/normal/relaxed/loose 按 Tailwind 默认倍数换算（合成用例，覆盖全部具名档位）', () => {
+    const root = mkTmp('ddds-leading-scale-')
+    const cases: [string, number][] = [
+      ['tight', 12.5],
+      ['snug', 13.75],
+      ['normal', 15],
+      ['relaxed', 16.25],
+      ['loose', 20],
+    ]
+    write(
+      root,
+      'src/components/测试行高具名/测试行高具名.tsx',
+      cases.map(([name], i) => `export const c${i} = <span className="text-[10px] leading-${name}" />`).join('\n') + '\n',
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    for (const [, lh] of cases) expect(typo.some((t) => (t.value as { lineHeight: number }).lineHeight === lh)).toBe(true)
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：<b>/<strong> 隐含粗体', () => {
+  // 摘自 预估价明细/index.tsx:25：<b style={{ fontFamily: DDMC_SANS, fontSize: 20 }}>；<b> 标签本身
+  // 隐含粗体，没有额外的 font-bold 类或 fontWeight 声明，此前一律按缺省值 400 记账
+  it('<b> 标签在没有自己声明字重时，隐含 700', () => {
+    const root = mkTmp('ddds-b-tag-')
+    write(
+      root,
+      'src/blocks/预估价明细/index.tsx',
+      [
+        "const DDMC_SANS = 'DdmcSans, sans-serif'",
+        'function x({ m }: { m: { 预估价: string } }) {',
+        '  return <p>预估单价 <b style={{ fontFamily: DDMC_SANS, fontSize: 20 }}>¥{m.预估价}</b></p>',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontWeight: 700, fontSize: 20 })
+  })
+
+  it('<strong> 标签同样隐含 700；自己声明的字重优先（合成用例）', () => {
+    const root = mkTmp('ddds-strong-tag-')
+    write(root, 'src/components/测试strong/测试strong.tsx', ['export const a = <strong style={{ fontSize: 12 }}>粗体</strong>', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontWeight: 700, fontSize: 12 })
+  })
+
+  it('<b> 自己声明字重时，不被隐含粗体覆盖（合成用例）', () => {
+    const root = mkTmp('ddds-b-own-weight-')
+    write(root, 'src/components/测试b自定义/测试b自定义.tsx', ['export const a = <b className="font-medium" style={{ fontSize: 12 }}>文字</b>', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontWeight: 500, fontSize: 12 })
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：字号（与行高）随祖先继承', () => {
+  // 摘自 配料营养/index.tsx:47-51（列容器自己声明 fontSize:14，两个子 div 各自只有 lineHeight，
+  // 没有自己的字号）：此前 emitTypography 只有 bag.fontSize 才会继续，子节点因为没有字号被整条跳过
+  // （:397），真实的 14/18 组合样式消失
+  it('子节点没有自己的字号时，继承最近声明了字号的 JSX 祖先（配料营养「列」场景）', () => {
+    const root = mkTmp('ddds-fontsize-inherit-liezu-')
+    write(
+      root,
+      'src/blocks/配料营养/index.tsx',
+      [
+        'function 列({ 头 }: { 头: string }) {',
+        '  return (',
+        "    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontSize: 14, textAlign: 'center' }}>",
+        "      <div style={{ height: 36, display: 'flex', alignItems: 'center', lineHeight: '18px', whiteSpace: 'pre-line' }}>{头}</div>",
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    expect(typo.some((t) => (t.value as { fontSize: number; lineHeight: number | string }).fontSize === 14 && (t.value as { lineHeight: number }).lineHeight === 18)).toBe(
+      true,
+    )
+  })
+
+  // 摘自 评价区/index.tsx:124-127（父 div 声明 fontSize:12，两个子 span 各自只有 lineHeight）
+  it('两个子 span 没有自己的字号时，各自继承祖先的字号、保留各自的行高（评价区场景）', () => {
+    const root = mkTmp('ddds-fontsize-inherit-pingjia-')
+    write(
+      root,
+      'src/blocks/评价区/index.tsx',
+      [
+        "function x({ r }: { r: { 日期: string; 点赞数: string } }) {",
+        '  return (',
+        "    <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12 }}>",
+        "      <span style={{ lineHeight: '14px' }}>{r.日期}</span>",
+        "      <span style={{ lineHeight: '16px' }}>{r.点赞数}</span>",
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    expect(typo.some((t) => (t.value as { fontSize: number; lineHeight: number }).fontSize === 12 && (t.value as { lineHeight: number }).lineHeight === 14)).toBe(true)
+    expect(typo.some((t) => (t.value as { fontSize: number; lineHeight: number }).fontSize === 12 && (t.value as { lineHeight: number }).lineHeight === 16)).toBe(true)
+  })
+})
+
+describe('scanDddsSource — final-fix-B2：未标注字族兜底为应用默认字体', () => {
+  // 方案：ddds 全局默认字体是 PingFang SC（tailwind.config.js 的 fontFamily.sans 首项、
+  // globals.css body 的 font-family 首项），没有显式声明字族时不应该记成语义不明的 'unknown'——
+  // 那样会和 dc 来源里显式声明 PingFang SC 的同款文字样式被拆成两条 key
+  it('没有声明字族、也没有祖先字族时，兜底为 PingFang SC 而不是 unknown', () => {
+    const root = mkTmp('ddds-family-default-')
+    write(root, 'src/components/测试字族默认/测试字族默认.tsx', ['export const a = <span className="text-[12px] leading-[14px]" />', ''].join('\n'))
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontFamily: 'PingFang SC' })
+    expect(typo!.key).toBe('PingFang SC|400|12|14|0')
   })
 })
