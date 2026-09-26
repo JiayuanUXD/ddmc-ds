@@ -486,15 +486,38 @@ function extractStyle(attrs: string): string | undefined {
 
 // ─── 构树：只有带字面量 data-node-id 的元素才成为普查节点；其余元素透明，仅供文本/行高冒泡与继续向下遍历 ───
 
+/**
+ * Fix round 2：祖先字重（可选带字族）继承上下文，与 ddds-source.ts 的同名概念一致——那边是 JSX 祖先，
+ * 这里是「带 data-node-id 的祖先节点」，但规则相同：自己声明的优先，否则沿用祖先；weight/family
+ * 未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。导出给 ddds-source.ts
+ * 复用，两个适配器对「祖先」的定义不同（一个按 JSX 嵌套、一个按 data-node-id 节点），但继承规则
+ * 本身是同一个概念，用同一个类型与空值常量能少一处重复。
+ */
+export interface FontCtx {
+  weight?: number
+  family?: string
+}
+export const EMPTY_FONT_CTX: FontCtx = {}
+
 interface Frame {
   tagName: string
   node: FigmaNode | null
   text: string[]
+  /** 这个节点自己（若是真实节点）与其子孙元素应该继承的字重/字族——自己没有声明就沿用外层传入的 */
+  ctx: FontCtx
 }
 
 function nearestReal(stack: Frame[]): Frame | undefined {
   for (let i = stack.length - 1; i >= 0; i--) if (stack[i].node) return stack[i]
   return undefined
+}
+
+/** 把祖先继承来的字重/字族兜底到节点自己的样式上——只在节点自己没有声明时才用，节点自己声明的（已经写在 style 里）优先且不会被覆盖 */
+function applyFontCtx(node: FigmaNode, ctx: FontCtx): void {
+  if (ctx.weight === undefined && ctx.family === undefined) return
+  const style = ensureStyle(node)
+  if (style.fontWeight === undefined && ctx.weight !== undefined) style.fontWeight = ctx.weight
+  if (style.fontFamily === undefined && ctx.family !== undefined) style.fontFamily = ctx.family
 }
 
 /**
@@ -508,7 +531,10 @@ export function parseDesignContext(text: string, fileLabel: string): FigmaNode[]
   const finalizeText = (frame: Frame, node: FigmaNode): void => {
     if (node.children && node.children.length > 0) return // 有真实子节点，不是文字叶子
     const hasText = frame.text.join('').trim().length > 0
-    if (hasText) node.type = 'TEXT'
+    if (hasText) {
+      node.type = 'TEXT'
+      applyFontCtx(node, frame.ctx)
+    }
   }
 
   for (const tok of tokenize(text)) {
@@ -528,23 +554,30 @@ export function parseDesignContext(text: string, fileLabel: string): FigmaNode[]
     const name = extractAttr(tok.attrs, 'data-name')
     const className = extractClassName(tok.attrs)
     const styleRaw = extractStyle(tok.attrs)
+    // Fix round 2：外层传入的祖先字重/字族上下文——栈顶就是当前最近的封闭元素（无论是否真实节点），
+    // 栈为空说明在根层级，没有任何祖先可继承
+    const parentCtx = stack.length > 0 ? stack[stack.length - 1]!.ctx : EMPTY_FONT_CTX
 
     if (id) {
       const node: FigmaNode = { id, name: name ?? id, type: 'FRAME' }
       const layout = detectLayout(className.split(/\s+/))
       if (className) applyOwnClasses(node, className, layout)
       if (styleRaw) applyStyle(node, styleRaw)
+      // 自己声明的字重/字族优先，否则沿用祖先传入的；这个 ctx 既用来兜底节点自己（finalizeText 里，
+      // 如果它最终是文字叶子），也继续传给它自己的子孙元素
+      const ctx: FontCtx = { weight: node.style?.fontWeight ?? parentCtx.weight, family: node.style?.fontFamily ?? parentCtx.family }
       const parent = nearestReal(stack)
       if (parent) (parent.node!.children ??= []).push(node)
       else roots.push(node)
-      const frame: Frame = { tagName: tok.name, node, text: [] }
+      const frame: Frame = { tagName: tok.name, node, text: [], ctx }
       if (tok.kind === 'selfclose') finalizeText(frame, node)
       else stack.push(frame)
     } else {
-      // 透明元素：只吸收行高一类会冒泡的类名，继续维持标签嵌套栈以保证配对正确
+      // 透明元素：只吸收行高一类会冒泡的类名，继续维持标签嵌套栈以保证配对正确；
+      // 透明元素自己不声明字重/字族（真实语料里没有这种写法），原样传递祖先的 ctx
       const target = nearestReal(stack)
       if (target?.node && className) applyBubbleClasses(target.node, className)
-      if (tok.kind === 'open') stack.push({ tagName: tok.name, node: null, text: [] })
+      if (tok.kind === 'open') stack.push({ tagName: tok.name, node: null, text: [], ctx: parentCtx })
     }
   }
 

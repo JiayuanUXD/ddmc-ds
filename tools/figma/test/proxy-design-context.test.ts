@@ -219,3 +219,88 @@ describe('parseDesignContext', () => {
     expect(node.name).toBe('1:2')
   })
 })
+
+describe('parseDesignContext — Fix round 2：祖先字重/字族继承', () => {
+  // 摘自 054-23635-8904-agent-aade49.txt:181-196（价格 frame，即 exception.typography-inherited-weight-price-28
+  // 的成因）：字号/行高写在子节点 <p> 自己身上，字重+字族写在祖先 div 的 font-['DdmcSans:Bold']，子节点自己
+  // 没有字重/字族类——此前只按节点自己的 class 记账，落到 toTypography 的缺省值 400/unknown；
+  // 「单位」是祖先的兄弟节点（不是子节点），自己声明了 font-['PingFang_SC:Regular']，不应该被字重继承影响
+  it('文字叶子没有自己的字重/字族类时，继承最近声明了字重/字族的祖先节点（价格 28/36 场景）', () => {
+    const text = `
+      <div className="[word-break:break-word] content-stretch flex font-['DdmcSans:Bold'] items-baseline not-italic relative shrink-0 text-[#ff3133] text-justify whitespace-nowrap" data-node-id="23635:8681" data-name="价格">
+        <p className="leading-[18px] relative shrink-0 text-[16px]" data-node-id="23635:8682">
+          ¥
+        </p>
+        <p className="leading-[36px] relative shrink-0 text-[28px]" data-node-id="23635:8683">
+          38
+        </p>
+        <p className="leading-[18px] relative shrink-0 text-[16px]" data-node-id="23635:8684">
+          .76
+        </p>
+      </div>
+      <div className="content-stretch flex items-baseline pb-[5px] relative shrink-0" data-node-id="23635:8685" data-name="单位">
+        <div className="[word-break:break-word] flex flex-col font-['PingFang_SC:Regular'] justify-end leading-[0] not-italic relative shrink-0 text-[#808080] text-[14px] whitespace-nowrap" data-node-id="23635:8686">
+          <p className="leading-[16px]">/份</p>
+        </div>
+      </div>
+    `
+    const [price, unit] = parseDesignContext(text, '054.txt')
+    // 整数部分：28px/36px，字重继承自祖先 font-['DdmcSans:Bold']（700），不是自身默认的 400
+    const int = find(price.children ?? [], '23635:8683')
+    expect(int?.type).toBe('TEXT')
+    expect(int?.style).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 28, lineHeightPx: 36 })
+    // ¥ 与小数部分：同一个祖先之下，也应该继承 700/DdmcSans
+    const yuan = find(price.children ?? [], '23635:8682')
+    const dec = find(price.children ?? [], '23635:8684')
+    expect(yuan?.style).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 16, lineHeightPx: 18 })
+    expect(dec?.style).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 16, lineHeightPx: 18 })
+    // 「单位」是价格 frame 的兄弟节点，不在它底下，自己已经声明了 PingFang SC Regular（400），
+    // 不应该被价格 frame 的字重继承影响
+    const suffix = find(unit.children ?? [], '23635:8686')
+    expect(suffix?.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400 })
+  })
+
+  // 摘自 054-23635-8904-agent-aade49.txt:506-516（新版-商卡价格，即 exception.typography-inherited-weight-price-20
+  // 的成因）：与上一个用例同一种写法，验证继承不受「¥」「.76」两个同级子节点干扰
+  it('文字叶子没有自己的字重/字族类时，继承最近声明了字重/字族的祖先节点（商卡价格 20/20 场景）', () => {
+    const text = `
+      <div className="[word-break:break-word] content-stretch flex font-['DdmcSans:Bold'] items-baseline leading-[0] not-italic relative shrink-0 text-[#ff3133]" data-node-id="I23635:9008;6804:26562" data-name="价格">
+        <div className="flex flex-col justify-center relative shrink-0 text-[14px] text-center w-[8px]" data-node-id="I23635:9008;6804:26563">
+          <p className="leading-[16px]">¥</p>
+        </div>
+        <div className="flex flex-col justify-center relative shrink-0 text-[20px] text-justify whitespace-nowrap" data-node-id="I23635:9008;6804:26564">
+          <p className="leading-[20px]">38</p>
+        </div>
+        <div className="flex flex-col justify-center relative shrink-0 text-[16px] text-justify whitespace-nowrap" data-node-id="I23635:9008;6804:26565">
+          <p className="leading-[18px]">.76</p>
+        </div>
+      </div>
+    `
+    const [root] = parseDesignContext(text, '054.txt')
+    const int = find(root.children ?? [], 'I23635:9008;6804:26564')
+    expect(int?.type).toBe('TEXT')
+    expect(int?.style).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 20, lineHeightPx: 20 })
+  })
+
+  // 合成用例：验证「继承不跨兄弟边界」与「自己声明优先于祖先继承」两条规则，真实语料里两者总是同时
+  // 成立（找不到能单独拆开验证的真实摘录），做法与 ddds-source.ts 对应测试（Fix round 2：JSX 祖先字重
+  // 继承）里的合成优先级用例一致
+  it('子节点自己声明的字重优先于祖先继承；继承只沿父子链传递，不影响祖先的兄弟节点', () => {
+    const text = `
+      <div data-node-id="1:1">
+        <div className="font-['DdmcFont:Bold']" data-node-id="1:2">
+          <p className="text-[10px]" data-node-id="1:3">继承祖先</p>
+          <p className="font-['DdmcFont:Medium'] text-[10px]" data-node-id="1:4">自己声明</p>
+        </div>
+        <p className="text-[10px]" data-node-id="1:5">祖先的兄弟，不继承</p>
+      </div>
+    `
+    const [root] = parseDesignContext(text, 'x.txt')
+    const inherited = find(root.children ?? [], '1:3')
+    const own = find(root.children ?? [], '1:4')
+    const uncle = find(root.children ?? [], '1:5')
+    expect(inherited?.style).toMatchObject({ fontFamily: 'DdmcFont', fontWeight: 700 })
+    expect(own?.style).toMatchObject({ fontFamily: 'DdmcFont', fontWeight: 500 }) // 自己的 Medium，不被祖先的 Bold 覆盖
+    expect(uncle?.style?.fontWeight).toBeUndefined() // 不是「价格」的子节点，不应该继承到 700
+  })
+})

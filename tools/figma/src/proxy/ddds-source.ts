@@ -6,7 +6,7 @@ import { shadowKey } from '../extract/effects.js'
 import { gradientAngle, gradientKey } from '../extract/paint.js'
 import { toTypography, typographyKey } from '../extract/text.js'
 import type { Category, FigmaColor, FigmaPaint, FigmaTypeStyle, GradientValue, Occurrence, ShadowValue, SourceRef } from '../types.js'
-import { anglesToHandles, normalizeAngle, parseColorToken, parseFontToken, parsePx, splitTopLevel } from './design-context.js'
+import { anglesToHandles, EMPTY_FONT_CTX, normalizeAngle, parseColorToken, parseFontToken, parsePx, splitTopLevel, type FontCtx } from './design-context.js'
 
 /** 中文提示：省略角度、或写法本身无法识别的渐变，跳过前打一条日志；不传时静默跳过（不影响 Occurrence 结果） */
 export type DddsLog = (message: string) => void
@@ -347,12 +347,10 @@ const TYPO_KEYS = new Set(['fontSize', 'lineHeight', 'fontWeight', 'letterSpacin
  * 类或内联 `style.fontWeight`）写在包一层的祖先元素上，字号/行高写在没有自己字重的子元素（`<span>`）上——
  * 之前逐元素独立扫描，子元素读不到祖先的字重，一律按 toTypography 的缺省值 400 记账。
  * weight/family 未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。
+ * fix round 2（design-context 补丁）：FontCtx/EMPTY_FONT_CTX 改从 design-context.ts 导入——
+ * 那边「祖先」按 data-node-id 节点定义，这里按 JSX 嵌套定义，两者对「祖先」的判定方式不同，
+ * 但继承规则本身（自己声明优先，否则沿用祖先）是同一个概念，共用类型与空值常量，少一处重复定义。
  */
-interface FontCtx {
-  weight?: number
-  family?: string
-}
-const EMPTY_FONT_CTX: FontCtx = {}
 
 /** Tailwind 具名字重工具类 → 数字字重（100…900），CSS `font-weight` 关键字表的标准映射 */
 const TAILWIND_WEIGHT: Record<string, number> = {
