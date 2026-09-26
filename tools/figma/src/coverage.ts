@@ -4,10 +4,14 @@
 // 判定规则（任务简报 + tools/figma/snap-rules.json）：
 // - 颜色：ΔE2000 < snap-rules.color.max 且透明度差 ≤ alphaTolerance 才算「归并」；hex 与透明度都
 //   完全一致算「精确」。半透明颜色只与透明度在容差内的变量比（不跨透明度找最近色）。
-// - 文字：只按「字号 + 行高 + 字重」这个组合比对 text.* 类型（typography）的设计变量——字族只作
-//   参考信息，不参与比对（`unknown`字族与任何变量的字族都不必相同即可命中）；字号、字重要求完全
-//   相等，只有行高允许 ≤ 1px 的差（snap-rules.lineHeight）。行高为 auto 的取值永远不会命中，因为
-//   清单里的行高都是具体像素值；需要收编时登记为例外。
+// - 文字：按「字号 + 行高 + 字重 + 字族 + 字距」比对 text.* 类型（typography）的设计变量。
+//   fix round 2（final-fix-C C1）：字族现在真的参与比对——双方都已知字族时，census 的字族必须
+//   等于设计变量字族栈里的第一个字族（变量的字族允许写成 CSS 后备栈，如
+//   "DdmcSans, 'PingFang SC', sans-serif"，只比较第一个）；census 字族是 `unknown`（Figma 没
+//   解析出字族，或普查来源本身不带字族信息）时当通配符，与任何变量字族都算一致。字距在 ±0.01
+//   容差内算一致（变量没有 letterSpacing 字段时按 0 算）。字号、字重仍要求完全相等，只有行高
+//   允许 ≤ 1px 的差（snap-rules.lineHeight）。行高为 auto 的取值永远不会命中，因为清单里的行高
+//   都是具体像素值；需要收编时登记为例外。
 // - 间距/圆角：与语义层对应阶梯（`space.*`/`radius.*`，按顶层路径段区分，不含组件专有的一次性
 //   dimension 值）比较像素差，≤ 1px 算归并，差 0 算精确。
 // - 阴影/渐变：按规范化字符串精确比对（复用普查用的 shadowKey/gradientKey），不设容差——与
@@ -17,20 +21,28 @@
 // - 透明度：±0.01（任务简报明确要求；snap-rules.json 里 opacity 是 exact 模式，那是阶段 0 用于
 //   候选阶梯自动归并的规则，本命令按任务简报的要求单独放宽，避免两侧四舍五入精度不同时误判）。
 // - 模糊：沿用 snap-rules.json 的 exact 模式，不做像素容差。
-// - 字间距目前不参与任何比对（文字比对只看字号+行高+字重）：清单里的文字变量还没有 letterSpacing
-//   字段，等阶段方案 §4.1 补上字间距后需要重新确认这条规则（fix round 1）。
 // - 描边宽度（size.strokeWeight）自成一类（`stroke`），与 size.* 顶层路径段下的全部 dimension
-//   变量按普通尺寸规则（`rules.rules.size`：差 0 精确、≤ 1px 归并）比对——fix round 1（ruling
-//   P2-R4）：不再排除在覆盖率之外；候选池是整个 size.* 族（含 size.icon.* 这类具名变量），不只是
-//   数值阶梯，因为简报明确要求「与 size.* 的 dimension 变量比对」。size.width/size.height（节点
-//   宽高）仍然不计入覆盖率——阶段方案 §3 的决定只针对宽高：它们是布局结果，不是设计变量取值。
+//   变量比对；fix round 2（final-fix-C C1）：改用 `rules.rules.strokeWeight`（snap-rules.json
+//   里单独一档，exact 模式），不再借用 `rules.rules.size` 的 ≤1px 归并——描边宽度差 0 才算命中。
+//   候选池仍是整个 size.* 族（含 size.icon.* 这类具名变量），不只是数值阶梯（ruling P2-R4）。
+//   size.width/size.height（节点宽高）仍然不计入覆盖率——阶段方案 §3 的决定只针对宽高：它们是
+//   布局结果，不是设计变量取值。
 // - 渐变自成一类（`gradient`，fix round 1 起不再并入颜色）：共享接口 C 的 byCategory 现在有
 //   color/gradient/typography/spacing/radius/stroke/shadow/opacity/blur 九个键。
 // - 原始值（tier: 'primitive'）、`app` 层级、已弃用（`deprecated` 存在）的变量不参与比对
 //   （ruling P2-R2；`app`/`deprecated` 字段由阶段 2 任务 4 加，这里提前做前向兼容）。
+// - 归属（credit，final-fix-C C2/ruling P2-R9）：颜色按 census 记录的属性角色（fill/stroke/text）
+//   优先命中角色匹配的语义变量（`color.text.*` 对应 text、`color.border.*` 对应 stroke、其余
+//   语义颜色变量默认对应 fill），角色信息缺失或没有角色匹配的候选时退回任意语义变量；语义变量
+//   始终优先于组件层变量。组件层变量（tier: 'component'）只有当这条取值的出处（census 的
+//   samples，最多 5 条代表性样本）经 `census/proxy/config.json` 的 componentMap 映射到与该
+//   变量同名的组件时才能被归属——出处不在 componentMap 里（未映射）时组件层变量整批不参与比对，
+//   只能命中语义变量或判未覆盖，避免像 #FF4D4F 出自「商品图标签-单」却被记到 title-tag 组件
+//   变量头上这种跨组件误记（架构方案 §4.1：组件值只能被对应组件使用）。同一比对结果里所有并列
+//   的候选变量都列进 `tokens[]`（`token` 字段保留、等于 `tokens[0]`，向后兼容）。
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { loadDecisions, type Decision } from '@ddmc-ds/governance'
+import { latestDecisionsById, loadDecisions, type Decision } from '@ddmc-ds/governance'
 import { loadTokenManifest, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { alphaWithin } from './cluster.js'
 import { colorKey, deltaEHex, round2 } from './color.js'
@@ -145,58 +157,153 @@ function isUsable(t: TokenEntry): boolean {
 const topSegment = (path: string): string => path.split('.')[0]!
 
 // ── 逐类比对：每个 matcher 返回 status(null 代表既非精确也非归并，交给例外/未覆盖兜底)、
-// 命中的变量路径、与目标的差距 ───────────────────────────────────
+// 命中的变量路径（可能不止一条，见 tokens）、与目标的差距 ─────────────────
 interface Candidate<T> { path: string; value: T }
-interface Verdict { status: 'exact' | 'snapped' | null; token?: string; distance?: number }
+interface Verdict { status: 'exact' | 'snapped' | null; tokens?: string[]; distance?: number }
 const NO_MATCH: Verdict = { status: null }
 
-function matchColor(v: ColorValue, candidates: Candidate<ColorValue>[], rules: SnapRules): Verdict {
-  const targetKey = colorKey(v)
-  const exact = candidates.find((c) => colorKey(c.value) === targetKey)
-  if (exact) return { status: 'exact', token: exact.path, distance: 0 }
-  let best: { path: string; de: number } | null = null
-  for (const c of candidates) {
-    if (!alphaWithin(c.value.alpha, v.alpha, rules.rules.color.alphaTolerance)) continue
-    const de = deltaEHex(c.value.hex, v.hex)
-    if (!best || de < best.de) best = { path: c.path, de }
+// ── 归属（credit，final-fix-C C2/ruling P2-R9）─────────────────────────
+// 语义变量始终优先于组件层变量；颜色额外按角色（fill/stroke/text）细分优先级。
+// tiers 按优先级从高到低排列，调用方在第一个「有命中」的档位停下——同一档位内可能有多个并列候选
+// （tokens[] 全部列出），不同档位不比较谁的差距更小，只看谁先有命中（简报明确的偏好顺序，而不是
+// 「全局找差距最小」）。
+type ColorRole = 'text' | 'fill' | 'stroke'
+
+/** census 记录的属性角色（Occurrence.prop，见 ValueStat.props 的键）→ 颜色角色；未识别的 prop
+ * （如 effect、cornerRadius 混进同一个 ValueStat 的极端情况）不贡献任何角色 */
+const PROP_TO_COLOR_ROLE: Record<string, ColorRole> = { text: 'text', fill: 'fill', stroke: 'stroke', border: 'stroke' }
+
+function colorRolesFromProps(props: Record<string, number>): Set<ColorRole> {
+  const roles = new Set<ColorRole>()
+  for (const p of Object.keys(props)) {
+    const r = PROP_TO_COLOR_ROLE[p]
+    if (r) roles.add(r)
   }
-  if (best && best.de < rules.rules.color.max) return { status: 'snapped', token: best.path, distance: round2(best.de) }
+  return roles
+}
+
+/** 语义颜色变量路径 → 角色：`color.text.*` 对应 text、`color.border.*` 对应 stroke，其余（`color.bg.*`
+ * 及任何其它语义颜色，如 `color.brand.*`、功能色）默认对应 fill——简报原文「text → color.text.*，
+ * fill → color.bg.* 或 color.*，stroke → color.border.*」，fill 是除 text/border 外的兜底桶 */
+function semanticColorRole(path: string): ColorRole {
+  if (path.startsWith('color.text.')) return 'text'
+  if (path.startsWith('color.border.')) return 'stroke'
+  return 'fill'
+}
+
+/**
+ * final-fix-C（C2）：从取值的出处（samples，最多 5 条代表性样本）推出「这条取值可能属于哪些组件」——
+ * ddds 来源的 frameName 是相对文件路径（如 `src/components/商品图标签-单/商品图标签-单.tsx`），取
+ * `src/components/` 或 `src/blocks/` 之后的第一段目录名；设计上下文（dc）来源的 frameName 本身就是
+ * 屏的中文名。两种名字都通过 componentMap（census/proxy/config.json）映射到设计变量的组件 kebab
+ * 名；不在 componentMap 里（未映射）的样本不贡献任何组件——整条取值的组件层候选因此可能是空集，
+ * 这时组件层变量整批不参与比对（简报「unmapped sources → semantic only」）。
+ */
+const DDDS_DIR_RE = /^src\/(?:components|blocks)\/([^/]+)\//
+
+function sourceComponentNames(samples: SourceRef[], componentMap: Record<string, string>): Set<string> {
+  const names = new Set<string>()
+  for (const ref of samples) {
+    const raw = ref.frameName
+    if (!raw) continue
+    const ddds = DDDS_DIR_RE.exec(raw)
+    const key = ddds ? ddds[1]! : raw
+    const kebab = componentMap[key]
+    if (kebab) names.add(kebab)
+  }
+  return names
+}
+
+/** 把候选按「同值/同差距」分组取出并列的那一组：candidates 已经是某个档位内的池子，diffOf 返回
+ * 排序用的差距（越小越好），filterOk 先过滤掉根本不合格的候选（如字号/字重不符、透明度差太远） */
+function bestGroup<T>(candidates: Candidate<T>[], diffOf: (c: Candidate<T>) => number | null): { paths: string[]; diff: number } | null {
+  let best: number | null = null
+  let paths: string[] = []
+  for (const c of candidates) {
+    const d = diffOf(c)
+    if (d === null) continue
+    if (best === null || d < best) {
+      best = d
+      paths = [c.path]
+    } else if (d === best) {
+      paths.push(c.path)
+    }
+  }
+  return best === null ? null : { paths, diff: best }
+}
+
+function matchColorTiered(v: ColorValue, tiers: Candidate<ColorValue>[][], rules: SnapRules): Verdict {
+  const targetKey = colorKey(v)
+  for (const tier of tiers) {
+    const exact = tier.filter((c) => colorKey(c.value) === targetKey).map((c) => c.path)
+    if (exact.length > 0) return { status: 'exact', tokens: exact, distance: 0 }
+  }
+  for (const tier of tiers) {
+    const group = bestGroup(tier, (c) => (alphaWithin(c.value.alpha, v.alpha, rules.rules.color.alphaTolerance) ? deltaEHex(c.value.hex, v.hex) : null))
+    if (group && group.diff < rules.rules.color.max) return { status: 'snapped', tokens: group.paths, distance: round2(group.diff) }
+  }
   return NO_MATCH
 }
 
-/** 字号、字重要求完全相等；字族不参与比对（只作参考信息）；只有行高允许 snap-rules.lineHeight 的差 */
-function matchTypography(v: TypographyValue, candidates: Candidate<TypographyValue>[], rules: SnapRules): Verdict {
+/** 字距容差：简报明确要求 ±0.01（变量没有 letterSpacing 字段时按 0 算，见 tokenTypographyValue） */
+const LETTER_SPACING_TOLERANCE = 0.01
+
+/** 变量字族允许写成 CSS 后备栈（如 "DdmcSans, 'PingFang SC', sans-serif"），只取第一个、去掉可能
+ * 包着的引号，与 census 的单一字族比较 */
+function firstFamily(stack: string): string {
+  return stack.split(',')[0]!.trim().replace(/^['"]|['"]$/g, '')
+}
+
+/** census 字族为 'unknown' 时是通配符（Figma 没解析出字族，或普查来源不带字族信息），与任何变量
+ * 字族都算一致；否则要求与变量字族栈的第一个字族完全相等 */
+function familyCompatible(censusFamily: string, tokenFamilyStack: string): boolean {
+  return censusFamily === 'unknown' || firstFamily(tokenFamilyStack) === censusFamily
+}
+
+/** 字号、字重要求完全相等；字族按 familyCompatible 比较；字距在 ±0.01 容差内；只有行高允许
+ * snap-rules.lineHeight 的差 */
+function typographyCandidatesFilter(v: TypographyValue, candidates: Candidate<TypographyValue>[]): Candidate<TypographyValue>[] {
+  return candidates.filter((c) => {
+    if (c.value.fontSize !== v.fontSize || c.value.fontWeight !== v.fontWeight) return false
+    if (c.value.lineHeight === 'auto') return false
+    if (!familyCompatible(v.fontFamily, c.value.fontFamily)) return false
+    if (Math.abs(c.value.letterSpacing - v.letterSpacing) > LETTER_SPACING_TOLERANCE + EPS) return false
+    return true
+  })
+}
+
+function matchTypographyTiered(v: TypographyValue, tiers: Candidate<TypographyValue>[][], rules: SnapRules): Verdict {
   if (v.lineHeight === 'auto') return NO_MATCH // 清单里的行高都是具体像素值，auto 永远无法比较
-  let best: { path: string; diff: number } | null = null
-  for (const c of candidates) {
-    if (c.value.fontSize !== v.fontSize || c.value.fontWeight !== v.fontWeight) continue
-    if (c.value.lineHeight === 'auto') continue
-    const diff = round2(Math.abs(c.value.lineHeight - v.lineHeight))
-    if (!best || diff < best.diff) best = { path: c.path, diff }
+  const targetLineHeight = v.lineHeight // 提成 const 局部变量：闭包里窄化后的类型才会稳定保留
+  for (const tier of tiers) {
+    const filtered = typographyCandidatesFilter(v, tier)
+    const exact = filtered.filter((c) => c.value.lineHeight === targetLineHeight).map((c) => c.path)
+    if (exact.length > 0) return { status: 'exact', tokens: exact, distance: 0 }
   }
-  if (!best) return NO_MATCH
-  if (best.diff === 0) return { status: 'exact', token: best.path, distance: 0 }
   const rule = rules.rules.lineHeight
-  if (rule.mode === 'abs' && best.diff <= rule.max + EPS) return { status: 'snapped', token: best.path, distance: best.diff }
+  for (const tier of tiers) {
+    const filtered = typographyCandidatesFilter(v, tier)
+    const group = bestGroup(filtered, (c) => round2(Math.abs((c.value.lineHeight as number) - targetLineHeight)))
+    if (group && rule.mode === 'abs' && group.diff <= rule.max + EPS) return { status: 'snapped', tokens: group.paths, distance: group.diff }
+  }
   return NO_MATCH
 }
 
 function matchNumeric(v: number, candidates: Candidate<number>[], rule: NumericRule): Verdict {
-  let best: { path: string; diff: number } | null = null
-  for (const c of candidates) {
-    const diff = round2(Math.abs(c.value - v))
-    if (!best || diff < best.diff) best = { path: c.path, diff }
-  }
-  if (!best) return NO_MATCH
-  if (best.diff === 0) return { status: 'exact', token: best.path, distance: 0 }
-  if (rule.mode === 'abs' && best.diff <= rule.max + EPS) return { status: 'snapped', token: best.path, distance: best.diff }
+  const group = bestGroup(candidates, (c) => round2(Math.abs(c.value - v)))
+  if (!group) return NO_MATCH
+  if (group.diff === 0) return { status: 'exact', tokens: group.paths, distance: 0 }
+  if (rule.mode === 'abs' && group.diff <= rule.max + EPS) return { status: 'snapped', tokens: group.paths, distance: group.diff }
   return NO_MATCH
 }
 
-/** 阴影、渐变：规范化字符串精确比对，没有归并档 */
-function matchExactKey(key: string, candidates: Candidate<string>[]): Verdict {
-  const hit = candidates.find((c) => c.value === key)
-  return hit ? { status: 'exact', token: hit.path, distance: 0 } : NO_MATCH
+/** 阴影、渐变：规范化字符串精确比对，没有归并档；语义变量优先于组件层变量（同 matchColorTiered 的分档） */
+function matchExactKeyTiered(key: string, tiers: Candidate<string>[][]): Verdict {
+  for (const tier of tiers) {
+    const hits = tier.filter((c) => c.value === key).map((c) => c.path)
+    if (hits.length > 0) return { status: 'exact', tokens: hits, distance: 0 }
+  }
+  return NO_MATCH
 }
 
 /** 透明度容差：任务简报明确要求 ±0.01，覆盖 snap-rules.json 里阶段 0 的 exact 模式（见文件顶部说明） */
@@ -213,17 +320,39 @@ export interface CoverageValue {
   key: string
   count: number
   status: CoverageStatus
-  /** 命中或归并到的设计变量路径；例外与未覆盖没有这个字段 */
+  /** 命中或归并到的设计变量路径；等于 tokens[0]；例外与未覆盖没有这个字段（向后兼容既有读者，
+   * 新读者应该看 tokens） */
   token?: string
+  /** final-fix-C（C2）：与 token 并列的全部候选变量路径（同一优先档位内取值/差距都相同的变量，
+   * 比如多个变量恰好取相同的颜色/像素值）；例外与未覆盖没有这个字段 */
+  tokens?: string[]
   /** 颜色 ΔE2000 或尺寸差（px）；精确命中为 0，例外/未覆盖没有这个字段 */
   distance?: number
   samples: CoverageValueSample[]
 }
+
+/** final-fix-C（C3，I5 data）：已覆盖出现次数按「凭什么覆盖」拆分——语义变量、阶段 1 就已经存在的
+ * 组件层变量、阶段 2 新增（含还没落地组件实现的「未来组件」）的组件层变量、已登记例外。四档之和
+ * 等于 total.covered。一条取值有多个并列候选（tokens 长度 > 1）时按 tokens[0]（即 token）归类——
+ * 同一档位内的并列候选理论上都属于同一大类（语义或组件），只在「具体哪个组件」上可能不同，用
+ * 首选项归类不影响语义/组件层这个大类的统计。 */
+export interface CoverageByTier {
+  semantic: number
+  componentPhase1: number
+  componentPhase2: number
+  exception: number
+}
+
 export interface CoverageReport {
   generatedAt: string
   census: string
   total: CoverageStat
   byCategory: Record<CoverageCategory, CoverageStat>
+  byTier: CoverageByTier
+  /** final-fix-C（C3）：排除「阶段 2 新增组件层变量」credit 的出现次数后的覆盖率——组件层变量是
+   * 本阶段才出现的归属层级，这个数字回答「如果不算这批还没经过组件层实现验证的变量，覆盖率还有
+   * 多少」，比总覆盖率更保守、更接近语义变量+已经用了一整个阶段的旧组件变量能覆盖到的比例 */
+  coverageWithoutPhase2Components: number
   values: CoverageValue[]
 }
 
@@ -234,6 +363,33 @@ function toSample(ref: SourceRef): CoverageValueSample {
 
 const zeroStat = (): CoverageStat => ({ occurrences: 0, covered: 0, ratio: 1 })
 
+/**
+ * final-fix-C（C3，I5 data）：「组件层变量在阶段 2 之前是否已经存在」——按显式清单判定，清单取自
+ * 阶段 1 验收记录定稿那次提交（`git show 44e691b:packages/tokens/src/component`，commit
+ * 44e691b 是 docs/superpowers/reports/2026-09-25-phase1-acceptance.md 最后一次改动落地的提交）
+ * 里 packages/tokens/src/component/ 下已有的文件名，去掉 docs/viewer（那两个是文档站/查看器
+ * 自用的 app 层级变量，阶段 2 才移出 component/ 目录，本来就不算「组件」，isUsable 也已经把
+ * tier: 'app' 排除在比对之外）。选这个方法而不是给每个变量加 since/provenance 字段：不用改
+ * 设计变量清单的 schema（共享接口 D 没有为此新增字段的诉求），阶段 1 之后新出现的组件层文件
+ * 一律落入 componentPhase2（含「未来组件」——阶段 2 只新增设计变量、组件实现留给阶段 3，所以
+ * 阶段 2 新增的组件层变量目前全部都还没有对应的真实组件代码）。
+ */
+const PHASE1_COMPONENTS = new Set([
+  'add-to-cart-bar', 'button', 'cell', 'coupon-card', 'home-indicator', 'mind-belt', 'nav-bar',
+  'price-estimate', 'product-gallery', 'product-summary', 'promo-bar', 'service-bar', 'sheet',
+  'status-bar', 'tag', 'title-tag',
+])
+
+type CoverageTierKey = keyof CoverageByTier
+
+function tierBucketFor(status: CoverageStatus, creditedToken: TokenEntry | undefined): CoverageTierKey | null {
+  if (status === 'exception') return 'exception'
+  if ((status !== 'exact' && status !== 'snapped') || !creditedToken) return null
+  if (creditedToken.tier === 'semantic') return 'semantic'
+  if (creditedToken.tier === 'component') return PHASE1_COMPONENTS.has(topSegment(creditedToken.path)) ? 'componentPhase1' : 'componentPhase2'
+  return null
+}
+
 export interface BuildCoverageInput {
   census: string
   values: ValueStat[]
@@ -243,36 +399,62 @@ export interface BuildCoverageInput {
   /** 已接受的例外，键为 `${group}|${key}`（见 acceptedExceptionKeysFrom） */
   exceptionKeys: Set<string>
   rules: SnapRules
+  /** final-fix-C（C2）：ddds 组件/楼层目录名、设计上下文根屏中文名 → 设计变量组件 kebab 名
+   *（census/proxy/config.json 的 componentMap）；不传视为空表——这时组件层变量整批不参与比对，
+   * 只能命中语义变量（与「未映射来源」的处理方式一致），已有调用方（测试）不用为此改动 */
+  componentMap?: Record<string, string>
   generatedAt?: string
 }
 
 export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
-  const { values, manifest, figmaComposite, exceptionKeys, rules } = input
+  const { values, manifest, figmaComposite, exceptionKeys, rules, componentMap = {} } = input
   const usable = manifest.tokens.filter(isUsable)
+  const tokenByPath = new Map(usable.map((t) => [t.path, t]))
 
-  const colorTokens: Candidate<ColorValue>[] = usable.filter((t) => t.type === 'color').map((t) => ({ path: t.path, value: parseCssColor(t.value as string) }))
-  const typographyTokens: Candidate<TypographyValue>[] = usable.filter((t) => t.type === 'typography').map((t) => ({ path: t.path, value: tokenTypographyValue(t) }))
-  const shadowTokens: Candidate<string>[] = usable.filter((t) => t.type === 'shadow').map((t) => ({ path: t.path, value: tokenShadowKey(t) }))
-  const gradientTokens: Candidate<string>[] = usable
+  const isSemantic = (t: TokenEntry): boolean => t.tier === 'semantic'
+  const isComponent = (t: TokenEntry): boolean => t.tier === 'component'
+
+  const colorAll = usable.filter((t) => t.type === 'color').map((t) => ({ path: t.path, value: parseCssColor(t.value as string) }))
+  const colorSemantic: Candidate<ColorValue>[] = colorAll.filter((c) => isSemantic(tokenByPath.get(c.path)!))
+  const colorComponent: Candidate<ColorValue>[] = colorAll.filter((c) => isComponent(tokenByPath.get(c.path)!))
+
+  const typographyAll = usable.filter((t) => t.type === 'typography').map((t) => ({ path: t.path, value: tokenTypographyValue(t) }))
+  const typographySemantic: Candidate<TypographyValue>[] = typographyAll.filter((c) => isSemantic(tokenByPath.get(c.path)!))
+  const typographyComponent: Candidate<TypographyValue>[] = typographyAll.filter((c) => isComponent(tokenByPath.get(c.path)!))
+
+  const shadowAll = usable.filter((t) => t.type === 'shadow').map((t) => ({ path: t.path, value: tokenShadowKey(t) }))
+  const shadowSemantic: Candidate<string>[] = shadowAll.filter((c) => isSemantic(tokenByPath.get(c.path)!))
+  const shadowComponent: Candidate<string>[] = shadowAll.filter((c) => isComponent(tokenByPath.get(c.path)!))
+
+  const gradientAll = usable
     .filter((t) => t.type === 'gradient')
     .map((t) => ({ path: t.path, value: tokenGradientKey(t, lookupGradientAngle(figmaComposite, t.path)) }))
+  const gradientSemantic: Candidate<string>[] = gradientAll.filter((c) => isSemantic(tokenByPath.get(c.path)!))
+  const gradientComponent: Candidate<string>[] = gradientAll.filter((c) => isComponent(tokenByPath.get(c.path)!))
+
   const spacingTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'space').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const radiusTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'radius').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const blurTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'blur').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const opacityTokens: Candidate<number>[] = usable.filter((t) => t.type === 'number' && topSegment(t.path) === 'opacity').map((t) => ({ path: t.path, value: tokenNumberValue(t) }))
   // fix round 1（ruling P2-R4）：描边宽度按 size.* 的全部 dimension 变量比对（既有数值阶梯
-  // size.0-5/size.1/…，也有 size.icon.24 这类具名变量），不再排除在覆盖率之外。
+  // size.0-5/size.1/…，也有 size.icon.24 这类具名变量），不再排除在覆盖率之外。size.* 家族全部
+  // 是语义/原始层，架构上不存在组件层的 size.* 变量（组件层变量的路径首段永远是组件 kebab 名，
+  // 不会是 size），不需要像颜色/文字/阴影/渐变那样分档。
   const strokeTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'size').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
 
   const byCategory: Record<CoverageCategory, CoverageStat> = {
     color: zeroStat(), gradient: zeroStat(), typography: zeroStat(), spacing: zeroStat(), radius: zeroStat(),
     stroke: zeroStat(), shadow: zeroStat(), opacity: zeroStat(), blur: zeroStat(),
   }
+  const byTier: CoverageByTier = { semantic: 0, componentPhase1: 0, componentPhase2: 0, exception: 0 }
   const outputValues: CoverageValue[] = []
 
   for (const stat of values) {
     let category: CoverageCategory
     let verdict: Verdict
+    // 组件层候选按这条取值的出处限定（final-fix-C C2）：出处经 componentMap 映射不到任何组件时，
+    // allowedComponents 是空集，下面几个 .filter(...) 天然得到空数组——组件层变量整批不参与比对。
+    const allowedComponents = sourceComponentNames(stat.samples, componentMap)
     switch (stat.group) {
       // size.width/size.height（节点宽高）、smoothing（圆角平滑度，设计上下文不含这个字段，
       // 真实普查数据目前也不会出现这个分组）：本命令不计入覆盖率，直接跳过这条取值。
@@ -280,22 +462,32 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
       case 'size.height':
       case 'smoothing':
         continue
-      case 'color':
+      case 'color': {
         category = 'color'
-        verdict = matchColor(stat.value as ColorValue, colorTokens, rules)
+        const roles = colorRolesFromProps(stat.props)
+        const roleTier = colorSemantic.filter((c) => roles.has(semanticColorRole(c.path)))
+        const componentTier = colorComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchColorTiered(stat.value as ColorValue, [roleTier, colorSemantic, componentTier], rules)
         break
-      case 'gradient':
+      }
+      case 'gradient': {
         category = 'gradient'
-        verdict = matchExactKey(stat.key, gradientTokens)
+        const componentTier = gradientComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchExactKeyTiered(stat.key, [gradientSemantic, componentTier])
         break
+      }
       case 'size.strokeWeight':
         category = 'stroke'
-        verdict = matchNumeric(stat.value as number, strokeTokens, rules.rules.size)
+        // fix round 2（final-fix-C C1）：strokeWeight 是 snap-rules.json 里单独一档的 exact 模式，
+        // 不再借用 size 的 ≤1px 归并（阶段方案 §3、共享 rules.strokeWeight）。
+        verdict = matchNumeric(stat.value as number, strokeTokens, rules.rules.strokeWeight)
         break
-      case 'typography':
+      case 'typography': {
         category = 'typography'
-        verdict = matchTypography(stat.value as TypographyValue, typographyTokens, rules)
+        const componentTier = typographyComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchTypographyTiered(stat.value as TypographyValue, [typographySemantic, componentTier], rules)
         break
+      }
       case 'spacing':
         category = 'spacing'
         verdict = matchNumeric(stat.value as number, spacingTokens, rules.rules.spacing)
@@ -304,10 +496,12 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         category = 'radius'
         verdict = matchNumeric(stat.value as number, radiusTokens, rules.rules.radius)
         break
-      case 'shadow':
+      case 'shadow': {
         category = 'shadow'
-        verdict = matchExactKey(stat.key, shadowTokens)
+        const componentTier = shadowComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchExactKeyTiered(stat.key, [shadowSemantic, componentTier])
         break
+      }
       case 'opacity':
         category = 'opacity'
         verdict = matchNumeric(stat.value as number, opacityTokens, OPACITY_RULE)
@@ -329,12 +523,15 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
     byCategory[category].occurrences += stat.count
     if (covered) byCategory[category].covered += stat.count
 
+    const tier = tierBucketFor(status, verdict.tokens?.[0] !== undefined ? tokenByPath.get(verdict.tokens[0]) : undefined)
+    if (tier) byTier[tier] += stat.count
+
     outputValues.push({
       group: stat.group,
       key: stat.key,
       count: stat.count,
       status,
-      ...(verdict.token !== undefined ? { token: verdict.token } : {}),
+      ...(verdict.tokens !== undefined && verdict.tokens.length > 0 ? { token: verdict.tokens[0], tokens: verdict.tokens } : {}),
       ...(verdict.distance !== undefined ? { distance: verdict.distance } : {}),
       samples: stat.samples.map(toSample),
     })
@@ -355,14 +552,19 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
     census: input.census,
     total: { occurrences: totalOccurrences, covered: totalCovered, ratio: ratio(totalCovered, totalOccurrences) },
     byCategory,
+    byTier,
+    coverageWithoutPhase2Components: ratio(totalCovered - byTier.componentPhase2, totalOccurrences),
     values: outputValues,
   }
 }
 
 // ── 例外：governance/decisions/phase-*.json 中 kind: 'exception'、status: 'accepted' 的决定 ──
+// final-fix-C（C4，I6）：只看每个 id 最新（文件里最后）一条决定——一条例外被后续决定推翻（比如
+// 设计负责人追认时改判 rejected，或本任务用 resolve 的委托路径推翻自己代为决定的例外）后，旧的
+// accepted 不能继续被当作生效例外，否则覆盖率会把已经推翻的例外仍然算作已覆盖。
 export function acceptedExceptionKeysFrom(decisions: Decision[]): Set<string> {
   const keys = new Set<string>()
-  for (const d of decisions) {
+  for (const d of latestDecisionsById(decisions).values()) {
     if (d.kind !== 'exception' || d.status !== 'accepted') continue
     for (const v of d.values ?? []) keys.add(`${v.group}|${v.key}`)
   }
@@ -386,13 +588,32 @@ export function loadAcceptedExceptionKeys(root: string): Set<string> {
 // 1. 先比较解析出的 YYYY-MM-DD 日期，日期新的赢；
 // 2. 日期相同时，无后缀的（REST 普查）赢——Figma 令牌到位后，同一天可能先有旧的代理普查、
 //    当天又补跑了更可信的 REST 普查，这种情况必须选 REST；
-// 3. 日期相同且都有后缀（如两次代理普查 -proxy、-proxy-2）时，按后缀字典序降序，
-//    与 run.ts 的 pickCensusDir 用 -2/-3… 处理同目录冲突的约定一致（数字越大越新）。
+// 3. 日期相同且都有后缀（如两次代理普查 -proxy、-proxy-2）时，按后缀里数字大小降序（数字越大
+//    越新），不是按字典序——控制者说明（controller notes）指出字典序会让 '-proxy-10' 排在
+//    '-proxy-9' 前面（'1' < '9'），与 run.ts 的 pickCensusDir 用 -2/-3… 处理同目录冲突时
+//    「数字越大越新」的约定不一致。后缀里没有数字（如 '-proxy' 本身，相当于隐含的第 1 份）与
+//    带数字的比较时，按 1 处理。前缀（数字之前的部分）不同时说明不是同一批次的编号序列，退回
+//    字典序（如 '-proxy' 与假设的 '-rest' 这种不同来源的后缀，彼此没有大小关系可言）。
 interface ParsedCensusDirName { name: string; date: string; suffix: string }
 
 function parseCensusDirName(name: string): ParsedCensusDirName | null {
   const m = /^(\d{4}-\d{2}-\d{2})(-.*)?$/.exec(name)
   return m ? { name, date: m[1]!, suffix: m[2] ?? '' } : null
+}
+
+/** 后缀里的「前缀 + 末尾数字」，如 '-proxy-10' → { base: '-proxy', n: 10 }；没有末尾数字的
+ * （如 '-proxy'）视为 n=1（与 run.ts pickCensusDir 里「无编号即第一份，从 -2 开始编号」的约定一致） */
+function parseSuffixOrdinal(suffix: string): { base: string; n: number } {
+  const m = /^(.*)-(\d+)$/.exec(suffix)
+  return m ? { base: m[1]!, n: Number(m[2]) } : { base: suffix, n: 1 }
+}
+
+/** 降序比较两个后缀：同一编号序列（前缀相同）按数字大小，数字大的排前面；前缀不同退回字典序降序 */
+export function compareCensusSuffixDesc(a: string, b: string): number {
+  const pa = parseSuffixOrdinal(a)
+  const pb = parseSuffixOrdinal(b)
+  if (pa.base === pb.base) return pb.n - pa.n
+  return a < b ? 1 : a > b ? -1 : 0
 }
 
 export function findLatestCensusDir(censusRoot: string): string {
@@ -405,7 +626,7 @@ export function findLatestCensusDir(censusRoot: string): string {
   parsed.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1
     if ((a.suffix === '') !== (b.suffix === '')) return a.suffix === '' ? -1 : 1
-    return a.suffix < b.suffix ? 1 : a.suffix > b.suffix ? -1 : 0
+    return compareCensusSuffixDesc(a.suffix, b.suffix)
   })
   return parsed[0]!.name
 }
@@ -427,6 +648,32 @@ export interface RunCoverageOutcome {
 }
 
 interface SourcesJson { sources?: CoverageMdContext['sources'] }
+interface ProxyConfigJson { componentMap?: unknown }
+
+/**
+ * final-fix-C（C2）：census/proxy/config.json 的 componentMap 字段——ddds 组件/楼层目录名、设计
+ * 上下文根屏中文名 → 设计变量组件 kebab 名。文件不存在、没有这个字段、或字段本身不是「字符串到
+ * 字符串」的映射时都返回空表（不报错）：componentMap 是本命令新增的可选字段，旧的 config.json
+ * （只有 dddsRoot/include/exclude，供 census proxy 扫描用）没有它也该继续正常工作，只是组件层
+ * 变量整批不参与比对（与「取值出处未映射」的效果一致）。
+ */
+export function loadComponentMap(root: string): Record<string, string> {
+  const configPath = join(root, 'census', 'proxy', 'config.json')
+  if (!existsSync(configPath)) return {}
+  let raw: ProxyConfigJson
+  try {
+    raw = JSON.parse(readFileSync(configPath, 'utf8')) as ProxyConfigJson
+  } catch {
+    return {}
+  }
+  const map = raw.componentMap
+  if (!map || typeof map !== 'object') return {}
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(map)) {
+    if (typeof v === 'string' && v.length > 0) out[k] = v
+  }
+  return out
+}
 
 export function runCoverage(o: RunCoverageOptions): RunCoverageOutcome {
   const valuesPath = join(o.censusDir, 'values.json')
@@ -436,8 +683,9 @@ export function runCoverage(o: RunCoverageOptions): RunCoverageOutcome {
   const manifest = loadTokenManifest(join(o.root, 'packages/tokens/dist/tokens.json'))
   const figmaComposite = loadFigmaComposite(join(o.root, 'packages/tokens/dist/figma/composite.json'))
   const exceptionKeys = loadAcceptedExceptionKeys(o.root)
+  const componentMap = loadComponentMap(o.root)
 
-  const report = buildCoverageReport({ census: o.censusName, values, manifest, figmaComposite, exceptionKeys, rules: o.rules })
+  const report = buildCoverageReport({ census: o.censusName, values, manifest, figmaComposite, exceptionKeys, rules: o.rules, componentMap })
 
   const sourcesPath = join(o.censusDir, 'sources.json')
   const sources = existsSync(sourcesPath) ? (readJsonFile<SourcesJson>(sourcesPath, '普查来源').sources ?? []) : []

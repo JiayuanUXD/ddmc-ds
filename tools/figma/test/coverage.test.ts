@@ -43,6 +43,14 @@ const manifest: TokenManifest = {
   tokens: [
     token({ path: 'color.text-primary', type: 'color', value: '#1A1A1A', label: '文字·主要' }),
     token({ path: 'color.mask', type: 'color', value: 'rgba(0,0,0,0.5)', label: '颜色·遮罩' }),
+    // fix round 2（C2，I4 案例复刻：#1A1A1A 47 次文字用途却被记到 color.icon.primary 头上）：
+    // 两个同值但角色前缀不同的语义变量——census 角色是 text 时应该优先命中 color.text.*，
+    // 不是恰好排在前面、角色对不上的 color.icon.*（路径必须是真正的 `color.text.`/`color.icon.`
+    // 点分前缀，与上面 color.text-primary 这种简化测试路径刻意区分）
+    token({ path: 'color.text.primary2', type: 'color', value: '#2A2A2A', label: '文字·主要2' }),
+    token({ path: 'color.icon.primary2', type: 'color', value: '#2A2A2A', label: '图标·主要2' }),
+    // fix round 2（C2）：组件专属颜色变量——只有取值来源映射到 title-tag 组件时才能credit它
+    token({ path: 'title-tag.color-frenzy', type: 'color', value: '#FF4D4F', label: '标题前标签·疯抢红', tier: 'component' }),
     // 排除项：原始值（tier primitive）——即便取值精确相同也不能命中
     token({ path: 'raw.color-red', type: 'color', value: '#FF0000', label: '原始·红', tier: 'primitive' }),
     // 排除项：已弃用
@@ -55,6 +63,14 @@ const manifest: TokenManifest = {
       type: 'typography',
       value: { fontFamily: 'PingFang SC, -apple-system, sans-serif', fontSize: '14px', lineHeight: '20px', fontWeight: 400 },
       label: '文字·正文·14',
+    }),
+    // fix round 2（C1）：同样字号/行高/字重、但字族不同的第二个文字变量——用来验证字族现在真的参与
+    // 比对（只看栈里第一个字族），不再是「随便撞上数字组合就算命中」
+    token({
+      path: 'text.price-14',
+      type: 'typography',
+      value: { fontFamily: "DdmcSans, 'PingFang SC', sans-serif", fontSize: '14px', lineHeight: '20px', fontWeight: 400 },
+      label: '文字·价格·14',
     }),
 
     token({ path: 'space.9', type: 'dimension', value: '9px', label: '间距·9' }),
@@ -133,16 +149,45 @@ const cases: Case[] = [
     category: 'color',
   },
 
-  { name: '文字-精确（字族不参与比对）', entry: stat('typography', 'k1', T(14, 20, 400), 10), status: 'exact', token: 'text.body-14', category: 'typography' },
+  // fix round 2（C1）：census 字族为 'unknown' 时按通配符处理，不要求与任何变量的字族相同——
+  // T() 夹具默认就是 'unknown'，所以这些既有用例的判定结果不变，但不再是「字族不参与比对」，
+  // 是「双方都已知才比对，unknown 是通配符」
+  { name: '文字-精确（字族 unknown，按通配符处理）', entry: stat('typography', 'k1', T(14, 20, 400), 10), status: 'exact', token: 'text.body-14', category: 'typography' },
   { name: '文字-归并（行高差 1px）', entry: stat('typography', 'k2', T(14, 21, 400), 4), status: 'snapped', token: 'text.body-14', distance: 1, category: 'typography' },
   { name: '文字-未覆盖（字重不同，不自动归并）', entry: stat('typography', 'k3', T(14, 20, 500), 2), status: 'uncovered', category: 'typography' },
   { name: '文字-例外（行高 auto，清单里都是具体像素值）', entry: stat('typography', 'k4', T(14, 'auto', 400), 1), status: 'exception', category: 'typography' },
   {
-    // fix round 1：字间距不参与比对——只要字号、行高、字重三者一致，字间距不同也算精确命中
-    name: '文字-精确（只字间距不同，仍算精确命中——字间距不参与比对）',
-    entry: stat('typography', 'k5', { ...T(14, 20, 400), letterSpacing: 0.5 }, 1),
+    // fix round 2（C1）：字距在 ±0.01 容差内仍算精确命中（变量没有 letterSpacing 时按 0 算）
+    name: '文字-精确（字距差在 ±0.01 容差内）',
+    entry: stat('typography', 'k5', { ...T(14, 20, 400), letterSpacing: 0.005 }, 1),
     status: 'exact',
     token: 'text.body-14',
+    category: 'typography',
+  },
+  {
+    // fix round 2（C1）：字距差超过 ±0.01 容差——不再像 fix round 1 之前那样「字距不参与比对」，
+    // 超过容差就不命中这个变量（本例没有其它候选，判定未覆盖）
+    name: '文字-未覆盖（字距差超过 ±0.01 容差）',
+    entry: stat('typography', 'k5b', { ...T(14, 20, 400), letterSpacing: 0.5 }, 1),
+    status: 'uncovered',
+    category: 'typography',
+  },
+  {
+    // fix round 2（C1，I3 案例复刻：Source Han Serif CN|700|12|14 撞上 text.price.12(DdmcSans) 却判定精确）：
+    // 字号/行高/字重都与 text.price-14、text.body-14 相同，但 census 字族是已知的第三个字族，
+    // 与两个候选变量栈里的第一个字族（PingFang SC / DdmcSans）都不相同——不应该命中任何一个
+    name: '文字-未覆盖（字族已知但与候选变量的字族都不同，不能瞎撞上数字组合相同的变量）',
+    entry: stat('typography', 'k6', { fontFamily: 'Source Han Serif CN', fontWeight: 400, fontSize: 14, lineHeight: 20, letterSpacing: 0 }, 3),
+    status: 'uncovered',
+    category: 'typography',
+  },
+  {
+    // fix round 2（C1）：只比较变量字族栈里的第一个字族——text.price-14 的字族栈是
+    // "DdmcSans, 'PingFang SC', sans-serif"，只取第一个 "DdmcSans" 比较
+    name: '文字-精确（字族只比较变量字族栈的第一个）',
+    entry: stat('typography', 'k7', { fontFamily: 'DdmcSans', fontWeight: 400, fontSize: 14, lineHeight: 20, letterSpacing: 0 }, 2),
+    status: 'exact',
+    token: 'text.price-14',
     category: 'typography',
   },
 
@@ -199,10 +244,16 @@ const cases: Case[] = [
     category: 'gradient',
   },
 
-  // fix round 1（ruling P2-R4）：描边宽度不再排除在覆盖率之外，作为独立的 stroke 类别，
-  // 与 size.* 的 dimension 变量按普通的尺寸取舍规则（≤ 1px 归并）比对。
+  // fix round 1（ruling P2-R4）：描边宽度不再排除在覆盖率之外，作为独立的 stroke 类别，与 size.*
+  // 的 dimension 变量比对；fix round 2（C1）：比对规则改用 snap-rules.json 的 rules.strokeWeight
+  // （exact 模式），不再借用 rules.size 的 ≤1px 归并——描边宽度差 0 才算命中，不做像素容差。
   { name: '描边宽度-精确', entry: stat('size.strokeWeight', '0.5', 0.5, 19), status: 'exact', token: 'size.0-5', category: 'stroke' },
-  { name: '描边宽度-归并（差 0.1px，比 size.1 更接近 size.0-5）', entry: stat('size.strokeWeight', '0.6', 0.6, 1), status: 'snapped', token: 'size.0-5', distance: 0.1, category: 'stroke' },
+  {
+    name: '描边宽度-未覆盖（差 0.1px：strokeWeight 是 exact 模式，不再借用 size 的 ≤1px 归并）',
+    entry: stat('size.strokeWeight', '0.6', 0.6, 1),
+    status: 'uncovered',
+    category: 'stroke',
+  },
   { name: '描边宽度-未覆盖（差太远）', entry: stat('size.strokeWeight', '50', 50, 1), status: 'uncovered', category: 'stroke' },
 
   { name: '透明度-精确', entry: stat('opacity', '0.5', 0.5, 8), status: 'exact', token: 'opacity.mask', category: 'opacity' },
@@ -311,6 +362,106 @@ describe('颜色取值解析：#RRGGBB 与 rgb()/rgba()', () => {
   })
 })
 
+// fix round 2（C2，I4）：角色优先的归属 + tokens[] 列全部同值候选 + 组件层变量按 componentMap 限定来源
+describe('归属（credit）：角色优先、tokens[] 列全部候选、组件层变量按来源限定', () => {
+  const buildWithProps = (props: Record<string, number>, samples: SourceRef[] = [src()]): ValueStat => ({
+    group: 'color', key: colorKey(C('#2A2A2A', 1)), value: C('#2A2A2A', 1), count: 1,
+    inInstance: 0, boundVariable: 0, boundStyle: 0, props, samples,
+  })
+
+  it('I4 案例复刻：census 角色是 text 时，优先命中 color.text.* 而不是同值但角色对不上的 color.icon.*', () => {
+    const report = buildCoverageReport({
+      census: 'x', values: [buildWithProps({ text: 47 })], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'color.text.primary2', tokens: ['color.text.primary2'] })
+  })
+
+  it('没有角色信息（props 为空）时退回「任意语义变量」，两个同值候选都列进 tokens[]', () => {
+    const report = buildCoverageReport({
+      census: 'x', values: [buildWithProps({})], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+    })
+    expect(report.values[0]?.status).toBe('exact')
+    expect(report.values[0]?.tokens).toEqual(['color.text.primary2', 'color.icon.primary2'])
+    expect(report.values[0]?.token).toBe('color.text.primary2') // token 是 tokens[0]，保留字段向后兼容
+  })
+
+  it('I4 案例复刻：组件层变量只有来源映射到它所属组件时才能被credit——来源未在 componentMap 里映射到 title-tag 时不命中', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: { text: 1, stroke: 1 },
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules, componentMap: {},
+    })
+    expect(report.values[0]?.status).toBe('uncovered')
+  })
+
+  it('来源经 componentMap 映射到 title-tag 时，组件层变量 title-tag.color-frenzy 才能被 credit', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: { text: 1, stroke: 1 },
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { '商品图标签-单': 'title-tag' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
+  })
+
+  it('设计上下文来源（dc 根屏名）经 componentMap 映射后同样生效', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: { fill: 1 },
+      samples: [{ fileKey: 'proxy:dc', pageName: '设计上下文', frameId: '1:1', frameName: '商品图标签-单', nodeId: '1:2', nodeName: '底色' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { '商品图标签-单': 'title-tag' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
+  })
+})
+
+// fix round 2（C3，I5）：按层级（语义/阶段 1 已有组件层/阶段 2 新增组件层/例外）拆分已覆盖出现次数，
+// 以及「排除阶段 2 组件层变量后」的覆盖率
+describe('byTier / coverageWithoutPhase2Components', () => {
+  it('按凭据（token[0]）落在哪一层归类；例外单独一类；总和等于 total.covered', () => {
+    const report = buildReport()
+    expect(report.byTier.semantic + report.byTier.componentPhase1 + report.byTier.componentPhase2 + report.byTier.exception).toBe(
+      report.total.covered,
+    )
+    // 本文件夹具里的组件层变量（title-tag.color-frenzy 等）都不在 fix round 1 那批既有组件里，
+    // 算作 componentPhase2；本用例集没有构造 componentPhase1 的场景，只断言字段存在且不为负
+    expect(report.byTier.semantic).toBeGreaterThan(0)
+    expect(report.byTier.exception).toBeGreaterThan(0)
+    expect(report.byTier.componentPhase1).toBeGreaterThanOrEqual(0)
+    expect(report.byTier.componentPhase2).toBeGreaterThanOrEqual(0)
+  })
+
+  it('coverageWithoutPhase2Components：排除阶段 2 新增组件层变量credit的出现次数后的覆盖率', () => {
+    const report = buildReport()
+    const expectedRatio = ratio(report.total.covered - report.byTier.componentPhase2, report.total.occurrences)
+    expect(report.coverageWithoutPhase2Components).toBeCloseTo(expectedRatio, 6)
+  })
+
+  it('阶段 1 已有组件层变量（如 title-tag.*，真实仓库里阶段 1 就存在）credit 的出现次数落在 componentPhase1，不是 componentPhase2', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 5, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { '商品图标签-单': 'title-tag' },
+    })
+    // title-tag 在真实仓库阶段 1 就已经存在（见 coverage.ts 的 PHASE1_COMPONENTS 列表及其出处说明）
+    expect(report.byTier.componentPhase1).toBe(5)
+    expect(report.byTier.componentPhase2).toBe(0)
+  })
+})
+
 describe('loadTokenManifest / loadFigmaComposite', () => {
   it('找不到清单文件时报中文错误', () => {
     expect(() => loadTokenManifest('/not/exist/tokens.json')).toThrow('找不到设计变量清单')
@@ -339,6 +490,25 @@ describe('acceptedExceptionKeysFrom / loadAcceptedExceptionKeys', () => {
       decision({ id: 'exception.d' }), // 没有 values
     ])
     expect(keys).toEqual(new Set(['opacity|0.6']))
+  })
+
+  // final-fix-C（C4，I6）：只看每个 id 最新（文件里最后）一条决定——一条例外被后续决定推翻
+  // （比如设计负责人追认时改判 rejected）后，旧的 accepted 不能继续被当作生效例外。
+  it('只认每个 id 最新一条决定：后来被推翻（最新是 rejected）时不再计入，即使更早有一条 accepted', () => {
+    const keys = acceptedExceptionKeysFrom([
+      decision({ id: 'exception.x', decidedAt: '2026-09-26', values: [{ group: 'color', key: '#111111' }] }),
+      decision({ id: 'exception.x', status: 'rejected', note: '推翻', decidedAt: '2026-09-27', values: [{ group: 'color', key: '#111111' }] }),
+    ])
+    expect(keys).toEqual(new Set())
+  })
+
+  it('只认每个 id 最新一条决定：先被推翻、后来又被重新接受时重新计入', () => {
+    const keys = acceptedExceptionKeysFrom([
+      decision({ id: 'exception.x', decidedAt: '2026-09-26', values: [{ group: 'color', key: '#111111' }] }),
+      decision({ id: 'exception.x', status: 'rejected', note: '推翻', decidedAt: '2026-09-27', values: [{ group: 'color', key: '#111111' }] }),
+      decision({ id: 'exception.x', status: 'accepted', note: '', decidedAt: '2026-09-28', values: [{ group: 'color', key: '#111111' }] }),
+    ])
+    expect(keys).toEqual(new Set(['color|#111111']))
   })
 
   it('从 governance/decisions/phase-*.json 读取并合并所有阶段', () => {
@@ -383,6 +553,20 @@ describe('findLatestCensusDir', () => {
     expect(findLatestCensusDir(root)).toBe('2026-09-26-proxy-2')
   })
 
+  // 控制者说明（controller notes）：同日期同前缀的多个代理普查目录里，后缀的数字部分要按数值比较，
+  // 不能按字典序——'-proxy-10' 按字典序会排在 '-proxy-9' 前面（'1' < '9'），但 -10 明明更新
+  it('同一天有 10 个以上的代理普查目录：按数字大小比较后缀，不是按字典序（-proxy-10 应该比 -proxy-9 新）', () => {
+    const root = mkTmp()
+    for (const name of ['2026-09-26-proxy-9', '2026-09-26-proxy-10']) mkdirSync(join(root, name))
+    expect(findLatestCensusDir(root)).toBe('2026-09-26-proxy-10')
+  })
+
+  it('数字后缀比较对无编号的第一份目录同样成立（视为隐含的 -1，比 -2 旧）', () => {
+    const root = mkTmp()
+    for (const name of ['2026-09-26-proxy', '2026-09-26-proxy-2', '2026-09-26-proxy-10']) mkdirSync(join(root, name))
+    expect(findLatestCensusDir(root)).toBe('2026-09-26-proxy-10')
+  })
+
   it('日期不同时，晚的日期优先——不会因为「同日期 REST 优先」的规则就无视日期先后', () => {
     const root = mkTmp()
     for (const name of ['2026-09-26', '2026-09-27-proxy']) mkdirSync(join(root, name))
@@ -420,8 +604,56 @@ describe('renderCoverageMarkdown', () => {
     // fix round 1（ruling P2-R4）：渐变、描边宽度各自单列一个类别
     expect(md).toContain('渐变')
     expect(md).toContain('描边宽度')
-    // fix round 1：字间距的处理要在规则说明里写清楚
-    expect(md).toContain('字间距目前不参与比对，等设计变量补上字间距后重新确认')
+    // fix round 2（C1）：字族与字距现在都参与比对，规则说明要写清楚新规则，不能再是旧的「不参与比对」
+    expect(md).toContain('字距在 ±0.01 容差内')
+    expect(md).toContain('unknown')
+    expect(md).not.toContain('字间距目前不参与比对')
+    // fix round 2（C3）：新增「计数口径」小节
+    expect(md).toContain('计数口径')
+  })
+})
+
+describe('runCoverage：componentMap 从 census/proxy/config.json 读取', () => {
+  it('census/proxy/config.json 里的 componentMap 会被读取并用于组件层变量的归属限定', () => {
+    const root = mkTmp()
+    const censusDir = join(root, 'governance', 'census', '2026-09-26-proxy')
+    mkdirSync(censusDir, { recursive: true })
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+    }
+    writeFileSync(join(censusDir, 'values.json'), JSON.stringify([stat226]))
+    writeFileSync(join(censusDir, 'sources.json'), JSON.stringify({ sources: [] }))
+    const tokensDir = join(root, 'packages', 'tokens', 'dist')
+    mkdirSync(join(tokensDir, 'figma'), { recursive: true })
+    writeFileSync(join(tokensDir, 'tokens.json'), JSON.stringify(manifest))
+    writeFileSync(join(tokensDir, 'figma', 'composite.json'), JSON.stringify(figmaComposite))
+    mkdirSync(join(root, 'census', 'proxy'), { recursive: true })
+    writeFileSync(join(root, 'census', 'proxy', 'config.json'), JSON.stringify({ componentMap: { '商品图标签-单': 'title-tag' } }))
+
+    const { report } = runCoverage({ root, censusDir, censusName: '2026-09-26-proxy', rules, log: () => {} })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
+  })
+
+  it('没有 census/proxy/config.json（或没有 componentMap 字段）时不报错，组件层变量整批不参与比对', () => {
+    const root = mkTmp()
+    const censusDir = join(root, 'governance', 'census', '2026-09-26-proxy')
+    mkdirSync(censusDir, { recursive: true })
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+    }
+    writeFileSync(join(censusDir, 'values.json'), JSON.stringify([stat226]))
+    writeFileSync(join(censusDir, 'sources.json'), JSON.stringify({ sources: [] }))
+    const tokensDir = join(root, 'packages', 'tokens', 'dist')
+    mkdirSync(join(tokensDir, 'figma'), { recursive: true })
+    writeFileSync(join(tokensDir, 'tokens.json'), JSON.stringify(manifest))
+    writeFileSync(join(tokensDir, 'figma', 'composite.json'), JSON.stringify(figmaComposite))
+
+    const { report } = runCoverage({ root, censusDir, censusName: '2026-09-26-proxy', rules, log: () => {} })
+    expect(report.values[0]?.status).toBe('uncovered')
   })
 })
 
