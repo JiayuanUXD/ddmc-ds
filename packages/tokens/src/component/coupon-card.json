@@ -282,22 +282,6 @@
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码 pr-[78px]，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里"
-    },
-    "value-text": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.36}",
-        "lineHeight": "{font.line-height.44}",
-        "fontWeight": "{font.weight.regular}"
-      },
-      "$extensions": {
-        "com.ddmc": {
-          "label": "优惠券卡片·面额大字",
-          "provisional": true
-        }
-      },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 优惠券卡片面额区大字 36px/44px，源码第 55 行）；语义层 text.standard.24 是同一档位里最大的，没有覆盖到 36px，登记为组件值"
     }
   }
 }

@@ -220,23 +220,6 @@
           "angle": -0.91
         }
       }
-    },
-    "value-text": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.36}",
-        "lineHeight": "{font.line-height.44}",
-        "fontWeight": "{font.weight.regular}"
-      },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 优惠券卡片面额区大字 36px/44px，源码第 55 行）；语义层 text.standard.24 是同一档位里最大的，没有覆盖到 36px，登记为组件值",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "优惠券卡片·面额大字",
-          "provisional": true,
-          "figmaPath": "coupon-card/value-text"
-        }
-      }
     }
   },
   "dialog": {

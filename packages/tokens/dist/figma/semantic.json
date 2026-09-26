@@ -746,7 +746,7 @@
       "standard": {
         "$type": "string",
         "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "$description": "阶段方案 §4.1 要求补充。依据：ddds 开发调试壳层 DevShell 多处显式使用同一条曲线（src/dev/DevShell.tsx 第 238、304、354 行），即 Material Design 的标准缓动曲线，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）",
+        "$description": "阶段方案 §4.1 要求补充。fix round 2 核实：ddds 已交付组件里没有专门使用这条曲线的例子（此前引用的第 238、304、354 行出自 src/dev/DevShell.tsx，只是开发调试壳层，不是交付组件，不能作为证据）；antd-mobile 自身的过渡也没有统一用这条曲线——大多数交互（透明度、背景色、margin）不显式指定缓动、走浏览器默认的 ease，只有少数组件（Segmented、DropdownItem 的宽度/位移）通过 --transition-time-function 用另一条曲线 cubic-bezier(.645,.045,.355,1)。这里保留 Material Design 的「标准」缓动曲线作为惯用默认值，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·缓动·标准",

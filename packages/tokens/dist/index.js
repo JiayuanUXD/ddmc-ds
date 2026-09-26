@@ -102,8 +102,7 @@ export const vars = {
     "regularBorder": "var(--coupon-card-regular-border)",
     "stampColor": "var(--coupon-card-stamp-color)",
     "stampRotation": "var(--coupon-card-stamp-rotation)",
-    "stampSize": "var(--coupon-card-stamp-size)",
-    "valueText": "var(--coupon-card-value-text)"
+    "stampSize": "var(--coupon-card-stamp-size)"
   },
   "dialog": {
     "buttonText": "var(--dialog-button-text)"
@@ -785,13 +784,7 @@ export const values = {
     "regularBorder": "#FFD6D6",
     "stampColor": "#F0CB72",
     "stampRotation": -18.5,
-    "stampSize": "40px",
-    "valueText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "36px",
-      "lineHeight": "44px",
-      "fontWeight": 400
-    }
+    "stampSize": "40px"
   },
   "dialog": {
     "buttonText": {
@@ -2772,13 +2765,7 @@ export const values = {
       "regularBorder": "#FFD6D6",
       "stampColor": "#F0CB72",
       "stampRotation": -18.5,
-      "stampSize": "40px",
-      "valueText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "36px",
-        "lineHeight": "44px",
-        "fontWeight": 400
-      }
+      "stampSize": "40px"
     },
     "dialog": {
       "buttonText": {

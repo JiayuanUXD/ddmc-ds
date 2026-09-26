@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记"
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应 ddds src/components/定位（首页顶部地址栏），不是另一个同名相关的区块 src/blocks/定位栏"
     },
     "badge-text": {
       "$type": "color",
