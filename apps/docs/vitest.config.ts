@@ -1,8 +1,18 @@
-// 文档站的 Vitest 配置：两个 project。
+// 文档站的 Vitest 配置：四个 project。
 // - "unit"（node）：跑真实 `vite build`（fix round 1 item 2 的「构建产物 CSS」检查），不碰浏览器。
 // - "browser"：复用 `@ddmc-ds/ui/vitest-preset` 的 `uiBrowserProject`，setupFiles 加载文档站自己的
 //   `docs.css`（不是 `@ddmc-ds/ui/styles.css`）——fix round 1 之前这里直接用 ui 的样式表，测试完全
 //   绕开了 docs.css 自己的 `@source` 配置，`docs.css` 的 `@source` 路径写错也测不出来。
+// - "icon-safety-net" / "icon-safety-net-counterproof"（阶段 3 任务 4 fix round 1 item 2）：与
+//   "browser" 同一套预设，但各自的 Vite 流水线里额外接入真实的 `docsIconSubsetPlugin`——前者传入
+//   真实的 `collectDocsIconNames()` 结果（渲染文档站会展示的全部示例/页面，断言零个
+//   `data-ddmc-icon-missing`，见 test/icon-safety-net.test.tsx 顶部注释：这是给文档站补的、
+//   apps/export/test/export.test.ts 的等价物），后者传入"真实子集去掉一个已知会用到的图标"
+//   （证明前者的断言不是环境凑巧一直全绿，见 test/icon-safety-net-counterproof.test.tsx）。两者
+//   传给插件的 iconNames 不同，必须是各自独立的 Vite 开发服务器/project，不能靠同一个 "browser"
+//   project 在不同测试之间切换插件配置——Vite 插件是每个 project 固定一份的，不是按测试文件动态换。
+//   两个新文件都特意放在 `test/` 顶层而不是 `test/browser/` 下："browser" project 的 include 是
+//   `test/browser/**/*.test.tsx`，放在别处才不会被它重复捡到（用不该生效的全量图标子集再跑一遍）。
 // `server.fs.allow` 必须包含仓库根目录——文档站的数据模块用 `import.meta.glob` 读取 apps/docs 之外的
 // content/、packages/*/src/**/rules.md，测试跑的开发服务器默认只放行项目自身目录。
 import { fileURLToPath } from 'node:url'
@@ -10,12 +20,61 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { uiBrowserProject } from '@ddmc-ds/ui/vitest-preset'
+import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
+// 与 vite.config.ts 同一个真实子集（渲染文档站会展示的全部实现/示例/content 用到的图标名）——
+// icon-safety-net 系列的两个 project 都从这份结果派生，不是各自重新扫描一遍。
+const DOCS_ICON_NAMES = collectDocsIconNames(REPO_ROOT)
+
 // 文档站额外用到 marked/react-router（预设的默认列表里没有）：不预先声明会在测试运行中途才发现
 // 这两个依赖需要预打包，触发一次重载（"Vite unexpectedly reloaded a test"），偶发导致收尾卡住。
-const preset = uiBrowserProject({ setupFiles: ['./src/docs.css'] })
+const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router']
+
+/** 每个 project 必须各自调用一次 `uiBrowserProject`，不能像 "browser" project 原来那样共用同一个
+ * 预设对象再展开——`browser.instances`（`[{ browser: 'chromium' }]`）是这份返回值里的一个嵌套对象，
+ * spread（`...preset`/`...preset.test`）只做一层浅拷贝，多个 project 复用同一个预设对象时，这个
+ * 嵌套的 instances 数组其实是同一个引用；Vitest 解析浏览器 project 时会给每个 instance 原地补上
+ * 一个按所属 project 名派生的显示名（"<project 名> (<browser>)"），三个 project 共享同一个
+ * instance 对象时，后两个 project 会读到第一个 project 已经写上去的名字，报重复定义（实测确认，
+ * 不是查文档推断）。每次都新 new 一份 `uiBrowserProject()` 的返回值，从根上避免这个共享引用。 */
+function browserPreset() {
+  return uiBrowserProject({ setupFiles: ['./src/docs.css'] })
+}
+
+/** 原有的 "browser" project——只是从"共用一份 preset 对象"改成"调用一次 browserPreset() 拿自己
+ * 专属的一份"，行为不变（同样的 setupFiles/plugins/优化依赖），见 browserPreset 上面的注释。 */
+function plainBrowserProject() {
+  const preset = browserPreset()
+  return {
+    server: { fs: { allow: [REPO_ROOT] } },
+    plugins: [react(), tailwindcss()],
+    ...preset,
+    optimizeDeps: {
+      ...preset.optimizeDeps,
+      include: [...preset.optimizeDeps.include, ...EXTRA_OPTIMIZE_DEPS],
+    },
+  }
+}
+
+/** "browser" project 的通用底子（server.fs.allow、react/tailwind 插件、优化依赖列表）+ 一个额外的
+ * docsIconSubsetPlugin 实例（真实机制，不是重新实现的模拟版）、独立的 project 名与专属的单文件
+ * include——icon-safety-net/icon-safety-net-counterproof 两个 project 只有 iconNames 不同，共用
+ * 这一份工厂，不重复写四遍几乎一样的 project 配置对象。 */
+function iconSubsetBrowserProject(name: string, testFile: string, iconNames: string[]) {
+  const preset = browserPreset()
+  return {
+    server: { fs: { allow: [REPO_ROOT] } },
+    plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames })],
+    ...preset,
+    test: { ...preset.test, name, include: [testFile] },
+    optimizeDeps: {
+      ...preset.optimizeDeps,
+      include: [...preset.optimizeDeps.include, ...EXTRA_OPTIMIZE_DEPS],
+    },
+  }
+}
 
 export default defineConfig({
   test: {
@@ -28,15 +87,13 @@ export default defineConfig({
           exclude: ['test/browser/**'],
         },
       },
-      {
-        server: { fs: { allow: [REPO_ROOT] } },
-        plugins: [react(), tailwindcss()],
-        ...preset,
-        optimizeDeps: {
-          ...preset.optimizeDeps,
-          include: [...preset.optimizeDeps.include, 'marked', 'react-router'],
-        },
-      },
+      plainBrowserProject(),
+      iconSubsetBrowserProject('icon-safety-net', 'test/icon-safety-net.test.tsx', DOCS_ICON_NAMES),
+      iconSubsetBrowserProject(
+        'icon-safety-net-counterproof',
+        'test/icon-safety-net-counterproof.test.tsx',
+        DOCS_ICON_NAMES.filter((name) => name !== 'Cart'),
+      ),
     ],
   },
 })
