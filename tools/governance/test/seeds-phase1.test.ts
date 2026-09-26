@@ -19,7 +19,10 @@ afterEach(() => {
 // @ddmc-ds/tokens/manifest 的 loadTokenManifest() 现在用 zod 校验完整结构（阶段 2 任务 4 需求 4），
 // 这里补全 cssVar/type/value/label/figmaPath 等必填字段——调用方只需要关心测试真正在意的
 // path/provisional（以及偶尔要覆盖的 tier，用来测 app 级别的排除规则）。
-function writeManifest(root: string, tokens: Array<{ path: string; provisional: boolean; tier?: string }>): void {
+function writeManifest(
+  root: string,
+  tokens: Array<{ path: string; provisional: boolean; tier?: string; deprecated?: { replacedBy: string; since: string } }>,
+): void {
   const dir = join(root, 'packages', 'tokens', 'dist')
   mkdirSync(dir, { recursive: true })
   const fullTokens = tokens.map((t) => ({
@@ -31,6 +34,7 @@ function writeManifest(root: string, tokens: Array<{ path: string; provisional: 
     label: `标签·${t.path}`,
     provisional: t.provisional,
     figmaPath: t.path.replace(/\./g, '/'),
+    ...(t.deprecated ? { deprecated: t.deprecated } : {}),
   }))
   writeFileSync(join(dir, 'tokens.json'), JSON.stringify({ version: 1, generatedAt: '2026-09-25T00:00:00.000Z', tokens: fullTokens }))
 }
@@ -65,6 +69,16 @@ describe('loadProvisionalPaths', () => {
       { path: 'viewer.toolbar-height', provisional: true, tier: 'app' },
     ])
     expect(loadProvisionalPaths(root)).toEqual(['color.text.primary'])
+  })
+
+  it('已弃用的变量即使标了 provisional: true 也不计入名单（fix round 1 问题 4：取值等于替代变量的取值，不需要设计负责人再复核一遍）', () => {
+    const root = mkTmp()
+    writeManifest(root, [
+      { path: 'color.text.primary', provisional: true },
+      { path: 'radius.14', provisional: true },
+      { path: 'radius.old', provisional: true, deprecated: { replacedBy: 'radius.14', since: '2.0' } },
+    ])
+    expect(loadProvisionalPaths(root)).toEqual(['color.text.primary', 'radius.14'])
   })
 })
 

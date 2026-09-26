@@ -22,10 +22,13 @@ export const TOKENS_MANIFEST_REL = 'packages/tokens/dist/tokens.json'
 
 /** 读取当前标记为 provisional: true 的设计变量路径，按字母序排列。
  * app 级别（文档站/导出查看器自用，阶段 2 任务 4 需求 1）不计入这份待确认名单——它们不对应任何
- * Figma 节点，不需要设计负责人逐条复核取值，即便源文件里仍标了 provisional: true。 */
+ * Figma 节点，不需要设计负责人逐条复核取值，即便源文件里仍标了 provisional: true。
+ * 已弃用的变量（fix round 1 问题 4）同样不计入：它的取值就是替代变量的取值（构建期已校验两者
+ * 一致，见 build.ts），替代变量本身该不该复核跟它是不是暂定无关，弃用变量没有必要再让设计负责人
+ * 对同一个取值复核第二遍。 */
 export function loadProvisionalPaths(root: string = REPO_ROOT): string[] {
   const manifest = loadTokenManifest(join(root, TOKENS_MANIFEST_REL))
-  return manifest.tokens.filter((t) => t.provisional && t.tier !== 'app').map((t) => t.path).sort()
+  return manifest.tokens.filter((t) => t.provisional && t.tier !== 'app' && !t.deprecated).map((t) => t.path).sort()
 }
 
 /** 构造阶段 1 的 tokens.provisional 待确认项：summary 写数量，detail 按行列出全部路径 */
