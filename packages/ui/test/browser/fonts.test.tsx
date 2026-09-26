@@ -52,4 +52,56 @@ describe('DdmcSans 价格字体加载', () => {
     const family = getComputedStyle(screen.container.querySelector('span')!).fontFamily
     expect(normalizeFamily(family.split(',')[0]!.trim())).toBe('DdmcSans')
   })
+
+  // 阶段 2 任务 4 需求 7：以上三条断言都只看"声明了什么"（FontFaceSet 状态、computedStyle 里的
+  // font-family 字符串）——`getComputedStyle().fontFamily` 原样回显 CSS 里写的字体栈，并不能证明
+  // 浏览器排版时真的选中了栈里的第一个字体来画字形；如果 DdmcSans 出于某种原因画不出来（不是网络
+  // 加载失败，FontFaceSet 对这种情况完全测不出来），浏览器会静默换用栈里下一个字体渲染，但
+  // computedStyle 仍然原样显示 "DdmcSans, ..."。截图也测不出这种差异（两种字体渲染出的价格数字
+  // 可能肉眼难以区分，且本仓库的截图基准不比较字体渲染细节）。
+  //
+  // 真正能证明"确实用 DdmcSans 画字形"的信号是版式：不同字体对同一段文字算出的宽度通常不同，
+  // 于是这里比较同一段数字在「强制只用 DdmcSans」「强制只用后备栈」「type-price-16 实际引用的
+  // 字体栈」三种情况下的渲染宽度——真实宽度应该等于强制 DdmcSans 的宽度，而不是等于强制后备栈
+  // 的宽度；前提是这两种字体的宽度确实不同，否则宽度比较分辨不出实际用的是哪个字体，这里也一并
+  // 断言，避免这条测试在两种字体恰好等宽时变成"永远通过"的假阳性。
+  it('type-price-16 的真实渲染宽度等于强制 DdmcSans 的宽度、不等于强制后备字体的宽度：证明确实画出了 DdmcSans，而不是静默回退', async () => {
+    await renderPriceText() // 确保 DdmcSans 已经触发过加载（document.fonts.ready 见下面各次渲染）
+    const digits = '0123456789' // 价格数字实际会用到的字符集
+    const FALLBACK_ONLY = "'PingFang SC', sans-serif" // font.family.price 去掉 DdmcSans 后剩下的后备栈（primitive/typography.json）
+    const commonStyle = { whiteSpace: 'nowrap' as const, fontSize: 16, fontWeight: 700 } // 与 text.price.16 的字号/字重一致
+
+    const real = await render(
+      <span className="type-price-16" style={{ whiteSpace: 'nowrap' }}>
+        {digits}
+      </span>,
+    )
+    await document.fonts.ready
+    const realWidth = real.container.querySelector('span')!.getBoundingClientRect().width
+
+    const ddmcOnly = await render(<span style={{ ...commonStyle, fontFamily: 'DdmcSans' }}>{digits}</span>)
+    await document.fonts.ready
+    const ddmcOnlyWidth = ddmcOnly.container.querySelector('span')!.getBoundingClientRect().width
+
+    const fallbackOnly = await render(<span style={{ ...commonStyle, fontFamily: FALLBACK_ONLY }}>{digits}</span>)
+    await document.fonts.ready
+    const fallbackOnlyWidth = fallbackOnly.container.querySelector('span')!.getBoundingClientRect().width
+
+    // 允许极小的亚像素误差（同一浏览器、同一字体/字号/字重理论上应该完全一致，留一点容差防止
+    // 无关的浮点噪声让测试偶发失败），但两种字体之间的差异必须明显大于这个容差。
+    const closeEnough = (a: number, b: number): boolean => Math.abs(a - b) <= 0.1
+
+    expect(
+      closeEnough(fallbackOnlyWidth, ddmcOnlyWidth),
+      `DdmcSans 与后备字体渲染同一段数字的宽度应该不同，测试才有意义（实测 DdmcSans=${ddmcOnlyWidth}px，后备=${fallbackOnlyWidth}px）`,
+    ).toBe(false)
+    expect(
+      closeEnough(realWidth, ddmcOnlyWidth),
+      `type-price-16 的真实渲染宽度应该等于强制 DdmcSans 的宽度（实测真实=${realWidth}px，DdmcSans=${ddmcOnlyWidth}px）`,
+    ).toBe(true)
+    expect(
+      closeEnough(realWidth, fallbackOnlyWidth),
+      `type-price-16 的真实渲染宽度不应该等于强制后备字体的宽度，否则说明静默回退了（实测真实=${realWidth}px，后备=${fallbackOnlyWidth}px）`,
+    ).toBe(false)
+  })
 })
