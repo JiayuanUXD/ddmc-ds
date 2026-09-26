@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { localDate } from '@ddmc-ds/governance'
@@ -62,7 +62,10 @@ export async function main(argv: string[]): Promise<number> {
     }
 
     if (cmd === 'compare-figma') {
-      const filePaths = positionals.slice(1)
+      // 根脚本经 `pnpm --filter … exec` 在 tools/figma 下运行，相对路径要按用户敲命令时所在的目录解析：
+      // pnpm 把那个目录放在 INIT_CWD 环境变量里（直接在本包运行时没有它，退回当前目录）。
+      const invokedFrom = process.env.INIT_CWD ?? process.cwd()
+      const filePaths = positionals.slice(1).map((p) => resolve(invokedFrom, p))
       if (filePaths.length === 0) {
         console.error('缺少参数：核对文件路径（可以传一个或多个）。用法：pnpm tokens:compare-figma <文件1> [文件2 …]')
         return 1
