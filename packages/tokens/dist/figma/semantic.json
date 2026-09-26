@@ -404,6 +404,36 @@
           }
         }
       },
+      "error-border": {
+        "$type": "color",
+        "$value": "{color.red.200}",
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：与 error-subtle 成对补齐；按代理普查补充（#FFC1C2 精确对应 color.red.200，与 error-subtle 底色同一处「关联推荐」营销标签的描边，8 次出现，两者成对使用）；color.red.200 已被 promo-bar 的红色描边等组件值引用",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·错误·描边",
+            "provisional": true,
+            "figmaPath": "color/status/error-border",
+            "modes": {
+              "light": "#FFC1C2"
+            }
+          }
+        }
+      },
+      "error-subtle": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·错误·浅底",
+            "provisional": true,
+            "figmaPath": "color/status/error-subtle",
+            "modes": {
+              "light": "#FFF5F5"
+            }
+          }
+        }
+      },
       "info": {
         "$type": "color",
         "$value": "{color.blue.500}",
@@ -1469,6 +1499,18 @@
         }
       }
     },
+    "0-6": {
+      "$type": "dimension",
+      "$value": "{dimension.0-6}",
+      "$description": "final-fix-D（D3，ruling P2-R6 第①类）：按代理普查补充（0.6px 描边宽度广泛复用于至少 3 个不同组件/楼层，见 dimension.0-6 的说明），别名 dimension.0-6；供 size.strokeWeight 比对时作为候选之一。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·0-6",
+          "provisional": true,
+          "figmaPath": "size/0-6"
+        }
+      }
+    },
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
@@ -1478,6 +1520,20 @@
           "label": "尺寸·1-5",
           "provisional": true,
           "figmaPath": "size/1-5"
+        }
+      }
+    },
+    "avatar": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.44}",
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「关联分类」一级分类图 44×44、borderRadius 50%——圆形头像，src/blocks/关联分类/index.tsx 第 23-24 行；设计上下文「一级分类图」节点同一取值印证），别名 size.44/dimension.44。目前只有这一档证据，其余尺寸待后续普查补充",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·头像·中",
+            "provisional": true,
+            "figmaPath": "size/avatar/md"
+          }
         }
       }
     },
@@ -1527,6 +1583,20 @@
             "label": "尺寸·图标·32",
             "provisional": true,
             "figmaPath": "size/icon/32"
+          }
+        }
+      }
+    },
+    "thumbnail": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.36}",
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「灵魂菜谱」食材图 36×36、borderRadius 8、objectFit cover——方形裁切缩略图，与头像的圆形裁切不同，src/blocks/灵魂菜谱/index.tsx 第 59 行；设计上下文「食材图」节点同一取值印证），别名 size.36/dimension.36。目前只有这一档证据，其余尺寸待后续普查补充",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·缩略图·中",
+            "provisional": true,
+            "figmaPath": "size/thumbnail/md"
           }
         }
       }
@@ -1885,6 +1955,56 @@
         }
       }
     },
+    "inline": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.12",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·大",
+            "provisional": true,
+            "figmaPath": "space/inline/lg"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.9}",
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.9",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·中",
+            "provisional": true,
+            "figmaPath": "space/inline/md"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.6}",
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.6",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·小",
+            "provisional": true,
+            "figmaPath": "space/inline/sm"
+          }
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{dimension.3}",
+        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——横向排列元素（如图标与文字、行内标签之间）之间的间距，别名 space.3。代理普查的 itemSpacing/gap 取值不区分方向记录（Figma auto-layout 的 itemSpacing、Tailwind 的 gap 都可能用于纵向或横向），space.stack.* 与 space.inline.* 因此共用同一批高频取值（3/6/9/12）——这是同一份间距阶梯按「纵向/横向」两种使用场景各起一个语义别名，取值本身不因方向而不同，与 space.stack.xs 同值不代表两者是重复登记",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·极小",
+            "provisional": true,
+            "figmaPath": "space/inline/xs"
+          }
+        }
+      }
+    },
     "page": {
       "gutter": {
         "$type": "dimension",
@@ -1895,6 +2015,56 @@
             "label": "间距·页面边距",
             "provisional": true,
             "figmaPath": "space/page/gutter"
+          }
+        }
+      }
+    },
+    "stack": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.12（出现 16 次）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·大",
+            "provisional": true,
+            "figmaPath": "space/stack/lg"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.9}",
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.9（出现 36 次）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·中",
+            "provisional": true,
+            "figmaPath": "space/stack/md"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.6}",
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.6（出现 61 次，次高频）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·小",
+            "provisional": true,
+            "figmaPath": "space/stack/sm"
+          }
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{dimension.3}",
+        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——垂直堆叠元素（如文字行之间、列表项之间）之间的间距，别名 space.3；按代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布补充（3/6/9/12 是最高频的四档，3 出现 63 次），供组件按「纵向排布」的语义直接引用，取值仍是既有阶梯，不新增数值",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·极小",
+            "provisional": true,
+            "figmaPath": "space/stack/xs"
           }
         }
       }

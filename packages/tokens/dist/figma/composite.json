@@ -320,6 +320,23 @@
           "angle": 180
         }
       }
+    },
+    "tile-label-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（ddds「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，src/components/叮咚特色/叮咚特色.tsx 第 67 行）。字族按 ddds 源码字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·功能磁贴文案",
+          "provisional": true,
+          "figmaPath": "dingdong-features/tile-label-text"
+        }
+      }
     }
   },
   "frenzy-price-tag": {
@@ -971,6 +988,25 @@
       }
     }
   },
+  "product-image-tag-single": {
+    "text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px，第 29 行 `text-[10px] font-medium leading-none`）；这是全组件通用的文字样式，此前只登记了各变体的颜色，没有登记共用的字体样式",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·文字样式",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/text"
+        }
+      }
+    }
+  },
   "product-main-image": {
     "dim-gradient-bottom": {
       "$type": "gradient",
@@ -1440,6 +1476,23 @@
   },
   "text": {
     "header": {
+      "10": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.10}",
+          "lineHeight": "{font.line-height.12}",
+          "fontWeight": "{font.weight.medium}"
+        },
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：按代理普查补充（10px/12px、字重·中等 组合广泛复用于常见问题、加购栏、金刚位等至少 3 个不同组件/楼层，7 次出现），填补 text.header 阶梯里比 14 更小的一档，命名与既有 text.header.14/16/… 一致（字重·中等，用于小号标签/强调文字）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·header·10",
+            "provisional": true,
+            "figmaPath": "text/header/10"
+          }
+        }
+      },
       "14": {
         "$type": "typography",
         "$value": {
@@ -1694,6 +1747,23 @@
             "label": "文字·paragraph·24",
             "provisional": true,
             "figmaPath": "text/paragraph/24"
+          }
+        }
+      },
+      "14-loose": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.22}",
+          "fontWeight": "{font.weight.regular}"
+        },
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：按代理普查补充（14px/22px、字重·常规 组合广泛复用于常见问题、营养成分、评价区域等至少 3 个不同组件/楼层，7 次出现；与既有 text.paragraph.14 同字号但行高差 4px，超出 ≤1px 的自动归并容差，需要单独一档）。命名沿用 text.standard.12-tight 的先例（同字号、不同行高时用描述性后缀区分，不强行塞进数字阶梯）——22px 比该字号的既有行高更宽松，故命名 14-loose",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "文字·paragraph·14·宽松行高",
+            "provisional": true,
+            "figmaPath": "text/paragraph/14-loose"
           }
         }
       }

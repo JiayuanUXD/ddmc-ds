@@ -394,6 +394,18 @@
         }
       }
     },
+    "image-badge-text-dark": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（设计上下文「商品图-三」图片角标复合文字色 #333333，与 image-badge-text-style/image-badge-mini-text 两个已有文字样式变量同属一处图片角标，分别对应角标上 13px 粗体与 6.5px 半粗体两段文字的颜色，此前只登记了字体样式没有登记颜色；色板无精确对应）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片角标深灰文字",
+          "provisional": true,
+          "figmaPath": "product-card/image-badge-text-dark"
+        }
+      }
+    },
     "image-tag-right-gap": {
       "$type": "dimension",
       "$value": "69px",
@@ -566,6 +578,18 @@
         }
       }
     },
+    "border-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$description": "final-fix-D（D3）：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`），与文字色同值，按 text-gray/border-gray 的先例分开登记两个变量而不是复用一个",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底红字描边",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/border-red"
+        }
+      }
+    },
     "text-gray": {
       "$type": "color",
       "$value": "#8C8C8C",
@@ -575,6 +599,18 @@
           "label": "商品图标签-单·白底灰字",
           "provisional": true,
           "figmaPath": "product-image-tag-single/text-gray"
+        }
+      }
+    },
+    "text-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I4 案例复刻）：按代理普查补充，同 bg-pink 的字面量登记方式，第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）——componentMap 已把这条取值的出处（商品图标签-单）正确指向本组件，但此前没有匹配的红色变量，故补上",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底红字",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/text-red"
         }
       }
     }
@@ -887,6 +923,56 @@
           "label": "半屏面板·最大高度比例",
           "provisional": true,
           "figmaPath": "sheet/max-height"
+        }
+      }
+    }
+  },
+  "soul-recipe": {
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFDBB4",
+      "$description": "final-fix-D（D2，final-fix-C 推翻 exception.soul-recipe-illustration-colors 后按 P2-R6 第②类补的未来组件变量）：ddds「灵魂菜谱」推荐做法芯片背景色（食材标签），设计上下文节点 25708:143163；ddds 源码 src/blocks/灵魂菜谱/index.tsx 第 63 行注释「Figma 底 #FFDBB4 / 字 #763900，取最接近 token accentOrange.opacity30 / accentGold.brown1」印证（实现里用近似色 accentOrange.opacity30 顶替，这里按 Figma 精确值登记）。重新核对确认这是卡片本身的 UI 底色（不是插画/封面图的画面颜色），色板无精确对应。「灵魂菜谱」是商详推荐楼层，规划阶段 4 随楼层落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·芯片底色",
+          "provisional": true,
+          "figmaPath": "soul-recipe/chip-bg"
+        }
+      }
+    },
+    "chip-label-text": {
+      "$type": "color",
+      "$value": "#763900",
+      "$description": "final-fix-D（D2）：与 chip-bg 成对使用的芯片文字色，设计上下文节点 25708:143167；ddds 源码第 63 行同一条注释印证（实现里用近似色 accentGold.brown1 顶替）；色板无精确对应；规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·芯片文字色",
+          "provisional": true,
+          "figmaPath": "soul-recipe/chip-label-text"
+        }
+      }
+    },
+    "description-text": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），设计上下文节点 25708:143168；ddds 源码第 69 行注释「Figma 字色 #FFF4CB，取最接近 token accentGoldMember.gold4」印证（实现里用近似色顶替）；色板无精确对应；规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·说明文字色",
+          "provisional": true,
+          "figmaPath": "soul-recipe/description-text"
+        }
+      }
+    },
+    "image-stroke": {
+      "$type": "color",
+      "$value": "#FFEAD3",
+      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」食材图描边色，设计上下文节点 25708:143161；ddds 源码第 58 行注释「Figma 描边 #FFEAD3，取最接近 token accentGold.hover」印证（实现里用近似色 accentGold.hover 顶替）；色板无精确对应；规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·配图描边色",
+          "provisional": true,
+          "figmaPath": "soul-recipe/image-stroke"
         }
       }
     }

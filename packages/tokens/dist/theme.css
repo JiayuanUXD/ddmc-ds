@@ -3,6 +3,7 @@
 
   --spacing-0: 0px;
   --spacing-0-5: 0.5px;
+  --spacing-0-6: 0.6px;
   --spacing-1: 1px;
   --spacing-1-5: 1.5px;
   --spacing-10: 10px;
@@ -27,14 +28,24 @@
   --spacing-72: 72px;
   --spacing-8: 8px;
   --spacing-9: 9px;
+  --spacing-avatar-md: 44px;
   --spacing-icon-12: 12px;
   --spacing-icon-16: 16px;
   --spacing-icon-24: 24px;
   --spacing-icon-32: 32px;
+  --spacing-thumbnail-md: 36px;
   --spacing-touch-min: 44px;
   --spacing-34: 34px;
   --spacing-card-padding: 9px;
+  --spacing-inline-lg: 12px;
+  --spacing-inline-md: 9px;
+  --spacing-inline-sm: 6px;
+  --spacing-inline-xs: 3px;
   --spacing-page-gutter: 9px;
+  --spacing-stack-lg: 12px;
+  --spacing-stack-md: 9px;
+  --spacing-stack-sm: 6px;
+  --spacing-stack-xs: 3px;
 
   --radius-0: 0px;
   --radius-0-5: 0.5px;
@@ -215,6 +226,24 @@
 @utility border-status-error {
   border-color: var(--color-status-error);
 }
+@utility text-status-error-border {
+  color: var(--color-status-error-border);
+}
+@utility bg-status-error-border {
+  background-color: var(--color-status-error-border);
+}
+@utility border-status-error-border {
+  border-color: var(--color-status-error-border);
+}
+@utility text-status-error-subtle {
+  color: var(--color-status-error-subtle);
+}
+@utility bg-status-error-subtle {
+  background-color: var(--color-status-error-subtle);
+}
+@utility border-status-error-subtle {
+  border-color: var(--color-status-error-subtle);
+}
 @utility text-status-info {
   color: var(--color-status-info);
 }
@@ -312,6 +341,9 @@
   color: var(--color-text-tertiary);
 }
 
+@utility type-header-10 {
+  font: var(--text-header-10);
+}
 @utility type-header-14 {
   font: var(--text-header-14);
 }
@@ -344,6 +376,9 @@
 }
 @utility type-paragraph-14 {
   font: var(--text-paragraph-14);
+}
+@utility type-paragraph-14-loose {
+  font: var(--text-paragraph-14-loose);
 }
 @utility type-paragraph-16 {
   font: var(--text-paragraph-16);

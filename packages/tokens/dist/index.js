@@ -59,6 +59,8 @@ export const vars = {
     },
     "status": {
       "error": "var(--color-status-error)",
+      "errorBorder": "var(--color-status-error-border)",
+      "errorSubtle": "var(--color-status-error-subtle)",
       "info": "var(--color-status-info)",
       "infoBorder": "var(--color-status-info-border)",
       "infoSubtle": "var(--color-status-info-subtle)",
@@ -111,7 +113,8 @@ export const vars = {
     "activityButtonGradient": "var(--dingdong-features-activity-button-gradient)",
     "activityButtonShadow": "var(--dingdong-features-activity-button-shadow)",
     "activityButtonText": "var(--dingdong-features-activity-button-text)",
-    "cardGradient": "var(--dingdong-features-card-gradient)"
+    "cardGradient": "var(--dingdong-features-card-gradient)",
+    "tileLabelText": "var(--dingdong-features-tile-label-text)"
   },
   "docs": {
     "componentPreviewMinHeight": "var(--docs-component-preview-min-height)",
@@ -214,6 +217,7 @@ export const vars = {
     "imageBadgeMiniText": "var(--product-card-image-badge-mini-text)",
     "imageBadgeShadow": "var(--product-card-image-badge-shadow)",
     "imageBadgeText": "var(--product-card-image-badge-text)",
+    "imageBadgeTextDark": "var(--product-card-image-badge-text-dark)",
     "imageBadgeTextStyle": "var(--product-card-image-badge-text-style)",
     "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
     "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
@@ -235,7 +239,10 @@ export const vars = {
     "bgOrange": "var(--product-image-tag-single-bg-orange)",
     "bgPink": "var(--product-image-tag-single-bg-pink)",
     "borderGray": "var(--product-image-tag-single-border-gray)",
-    "textGray": "var(--product-image-tag-single-text-gray)"
+    "borderRed": "var(--product-image-tag-single-border-red)",
+    "text": "var(--product-image-tag-single-text)",
+    "textGray": "var(--product-image-tag-single-text-gray)",
+    "textRed": "var(--product-image-tag-single-text-red)"
   },
   "productMainImage": {
     "dimGradientBottom": "var(--product-main-image-dim-gradient-bottom)",
@@ -358,20 +365,31 @@ export const vars = {
     "44": "var(--size-44)",
     "72": "var(--size-72)",
     "0-5": "var(--size-0-5)",
+    "0-6": "var(--size-0-6)",
     "1-5": "var(--size-1-5)",
+    "avatar": {
+      "md": "var(--size-avatar-md)"
+    },
     "icon": {
       "12": "var(--size-icon-12)",
       "16": "var(--size-icon-16)",
       "24": "var(--size-icon-24)",
       "32": "var(--size-icon-32)"
     },
+    "thumbnail": {
+      "md": "var(--size-thumbnail-md)"
+    },
     "touch": {
       "min": "var(--size-touch-min)"
     }
   },
   "soulRecipe": {
+    "chipBg": "var(--soul-recipe-chip-bg)",
+    "chipLabelText": "var(--soul-recipe-chip-label-text)",
     "coverDimGradient": "var(--soul-recipe-cover-dim-gradient)",
     "coverTextShadow": "var(--soul-recipe-cover-text-shadow)",
+    "descriptionText": "var(--soul-recipe-description-text)",
+    "imageStroke": "var(--soul-recipe-image-stroke)",
     "ingredientBarGradient": "var(--soul-recipe-ingredient-bar-gradient)",
     "quoteTextShadow": "var(--soul-recipe-quote-text-shadow)"
   },
@@ -406,8 +424,20 @@ export const vars = {
     "card": {
       "padding": "var(--space-card-padding)"
     },
+    "inline": {
+      "lg": "var(--space-inline-lg)",
+      "md": "var(--space-inline-md)",
+      "sm": "var(--space-inline-sm)",
+      "xs": "var(--space-inline-xs)"
+    },
     "page": {
       "gutter": "var(--space-page-gutter)"
+    },
+    "stack": {
+      "lg": "var(--space-stack-lg)",
+      "md": "var(--space-stack-md)",
+      "sm": "var(--space-stack-sm)",
+      "xs": "var(--space-stack-xs)"
     }
   },
   "statusBar": {
@@ -427,6 +457,7 @@ export const vars = {
   },
   "text": {
     "header": {
+      "10": "var(--text-header-10)",
       "14": "var(--text-header-14)",
       "16": "var(--text-header-16)",
       "18": "var(--text-header-18)",
@@ -443,7 +474,8 @@ export const vars = {
       "16": "var(--text-paragraph-16)",
       "18": "var(--text-paragraph-18)",
       "20": "var(--text-paragraph-20)",
-      "24": "var(--text-paragraph-24)"
+      "24": "var(--text-paragraph-24)",
+      "14Loose": "var(--text-paragraph-14-loose)"
     },
     "price": {
       "10": "var(--text-price-10)",
@@ -676,6 +708,8 @@ export const values = {
     },
     "status": {
       "error": "#FF3133",
+      "errorBorder": "#FFC1C2",
+      "errorSubtle": "#FFF5F5",
       "info": "#009BFF",
       "infoBorder": "#B3E1FF",
       "infoSubtle": "#F2FAFF",
@@ -827,6 +861,7 @@ export const values = {
     "44": "44px",
     "72": "72px",
     "0-5": "0.5px",
+    "0-6": "0.6px",
     "1-5": "1.5px"
   },
   "dingdongFeatures": {
@@ -862,7 +897,13 @@ export const values = {
         "color": "#FDFDFD",
         "position": 1
       }
-    ]
+    ],
+    "tileLabelText": {
+      "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 700
+    }
   },
   "docs": {
     "componentPreviewMinHeight": "96px",
@@ -1198,6 +1239,7 @@ export const values = {
       "color": "rgba(39,95,237,0.5)"
     },
     "imageBadgeText": "#FF4E15",
+    "imageBadgeTextDark": "#333333",
     "imageBadgeTextStyle": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
       "fontSize": "13px",
@@ -1229,7 +1271,15 @@ export const values = {
     "bgOrange": "#FF6B35",
     "bgPink": "#FF4D7E",
     "borderGray": "#D9D9D9",
-    "textGray": "#8C8C8C"
+    "borderRed": "#FF4D4F",
+    "text": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "10px",
+      "fontWeight": 500
+    },
+    "textGray": "#8C8C8C",
+    "textRed": "#FF4D4F"
   },
   "productMainImage": {
     "dimGradientBottom": [
@@ -1478,18 +1528,27 @@ export const values = {
     "44": "44px",
     "72": "72px",
     "0-5": "0.5px",
+    "0-6": "0.6px",
     "1-5": "1.5px",
+    "avatar": {
+      "md": "44px"
+    },
     "icon": {
       "12": "12px",
       "16": "16px",
       "24": "24px",
       "32": "32px"
     },
+    "thumbnail": {
+      "md": "36px"
+    },
     "touch": {
       "min": "44px"
     }
   },
   "soulRecipe": {
+    "chipBg": "#FFDBB4",
+    "chipLabelText": "#763900",
     "coverDimGradient": [
       {
         "color": "rgba(0,0,0,0)",
@@ -1507,6 +1566,8 @@ export const values = {
       "spread": "0px",
       "color": "#C14500"
     },
+    "descriptionText": "#FFF4CB",
+    "imageStroke": "#FFEAD3",
     "ingredientBarGradient": [
       {
         "color": "rgba(0,0,0,0.58)",
@@ -1556,8 +1617,20 @@ export const values = {
     "card": {
       "padding": "9px"
     },
+    "inline": {
+      "lg": "12px",
+      "md": "9px",
+      "sm": "6px",
+      "xs": "3px"
+    },
     "page": {
       "gutter": "9px"
+    },
+    "stack": {
+      "lg": "12px",
+      "md": "9px",
+      "sm": "6px",
+      "xs": "3px"
     }
   },
   "statusBar": {
@@ -1582,6 +1655,12 @@ export const values = {
   },
   "text": {
     "header": {
+      "10": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 500
+      },
       "14": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "14px",
@@ -1672,6 +1751,12 @@ export const values = {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "24px",
         "lineHeight": "34px",
+        "fontWeight": 400
+      },
+      "14Loose": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
         "fontWeight": 400
       }
     },
@@ -2028,6 +2113,7 @@ export const values = {
       "44": "44px",
       "72": "72px",
       "0-5": "0.5px",
+      "0-6": "0.6px",
       "1-5": "1.5px"
     },
     "font": {
@@ -2127,6 +2213,8 @@ export const values = {
       },
       "status": {
         "error": "#FF3133",
+        "errorBorder": "#FFC1C2",
+        "errorSubtle": "#FFF5F5",
         "info": "#009BFF",
         "infoBorder": "#B3E1FF",
         "infoSubtle": "#F2FAFF",
@@ -2343,12 +2431,19 @@ export const values = {
       "44": "44px",
       "72": "72px",
       "0-5": "0.5px",
+      "0-6": "0.6px",
       "1-5": "1.5px",
+      "avatar": {
+        "md": "44px"
+      },
       "icon": {
         "12": "12px",
         "16": "16px",
         "24": "24px",
         "32": "32px"
+      },
+      "thumbnail": {
+        "md": "36px"
       },
       "touch": {
         "min": "44px"
@@ -2385,12 +2480,30 @@ export const values = {
       "card": {
         "padding": "9px"
       },
+      "inline": {
+        "lg": "12px",
+        "md": "9px",
+        "sm": "6px",
+        "xs": "3px"
+      },
       "page": {
         "gutter": "9px"
+      },
+      "stack": {
+        "lg": "12px",
+        "md": "9px",
+        "sm": "6px",
+        "xs": "3px"
       }
     },
     "text": {
       "header": {
+        "10": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "12px",
+          "fontWeight": 500
+        },
         "14": {
           "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "14px",
@@ -2481,6 +2594,12 @@ export const values = {
           "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "24px",
           "lineHeight": "34px",
+          "fontWeight": 400
+        },
+        "14Loose": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "22px",
           "fontWeight": 400
         }
       },
@@ -2787,7 +2906,13 @@ export const values = {
           "color": "#FDFDFD",
           "position": 1
         }
-      ]
+      ],
+      "tileLabelText": {
+        "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 700
+      }
     },
     "faq": {
       "answerTagBg": "#2EB057"
@@ -2957,6 +3082,7 @@ export const values = {
         "color": "rgba(39,95,237,0.5)"
       },
       "imageBadgeText": "#FF4E15",
+      "imageBadgeTextDark": "#333333",
       "imageBadgeTextStyle": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
         "fontSize": "13px",
@@ -2988,7 +3114,15 @@ export const values = {
       "bgOrange": "#FF6B35",
       "bgPink": "#FF4D7E",
       "borderGray": "#D9D9D9",
-      "textGray": "#8C8C8C"
+      "borderRed": "#FF4D4F",
+      "text": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 500
+      },
+      "textGray": "#8C8C8C",
+      "textRed": "#FF4D4F"
     },
     "productMainImage": {
       "dimGradientBottom": [
@@ -3151,6 +3285,8 @@ export const values = {
       "maxHeight": 0.85
     },
     "soulRecipe": {
+      "chipBg": "#FFDBB4",
+      "chipLabelText": "#763900",
       "coverDimGradient": [
         {
           "color": "rgba(0,0,0,0)",
@@ -3168,6 +3304,8 @@ export const values = {
         "spread": "0px",
         "color": "#C14500"
       },
+      "descriptionText": "#FFF4CB",
+      "imageStroke": "#FFEAD3",
       "ingredientBarGradient": [
         {
           "color": "rgba(0,0,0,0.58)",
