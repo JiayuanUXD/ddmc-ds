@@ -1,6 +1,6 @@
 # Figma 普查报告（2026-09-26）
 
-> 生成时间 2026-09-26T05:44:41.894Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
+> 生成时间 2026-09-26T09:50:36.169Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
 
 ## 概览
 

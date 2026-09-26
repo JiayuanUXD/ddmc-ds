@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 0 普查与规范 | 总体方案 §9 | `plans/2026-09-24-phase0-census.md` | `.superpowers/sdd/2026-09-24-phase0-census/progress.md` | 代码任务 1–12、最终评审与修复完成（198 个测试）；2 处遗留问题并入阶段 1 Task 2；Task 13–14 待令牌 |
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
-| 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | `.superpowers/sdd/2026-09-26-phase2-tokens/progress.md` | 进行中：令牌未到位，改用离线「代理普查」（Figma 设计上下文 + 旧仓库源码），令牌到位后重算覆盖率 |
+| 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | `.superpowers/sdd/2026-09-26-phase2-tokens/progress.md` | **完成，待设计负责人复核**（2026-09-26）：8 个任务；令牌未到位，改用离线「代理普查」（Figma 设计上下文 + 旧仓库源码）计算覆盖率，99.7%（验收目标 ≥95%）；设计变量 394→494 个；新增弃用流程、模式结构、`app` 级别分层、文档站设计变量栏目全量；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含代为决定汇总）；令牌到位后需用 `pnpm census run` 重算覆盖率 |
 | 3 基础组件 | 待写 | 待写 | — | 未开始 |
 | 4 业务组件与楼层 | 待写 | 待写 | — | 未开始 |
 | 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始 |
@@ -17,10 +17,12 @@
 
 1. **Figma 令牌**：写入 `~/App/ddmc-ds/.env.local`（一行 `FIGMA_TOKEN=…`，需 Dev/Full 席位）。之前误写进 `.env.example` 的令牌已被清除且曾经过子代理上下文，建议作废重新生成。阻塞：阶段 0 Task 13（真实普查）。
    - 替代方案（令牌暂时无法提供时）：在 Figma 桌面端打开 DDMC 设计文件并停留在该标签页。本机的 Figma 桌面 MCP（127.0.0.1:3845）已确认在运行，但只在活动标签页是设计文件时可用；可用后主会话可以改走「设计上下文」方式做近似普查（需要补一个适配器，精度低于 REST 接口）。
-2. **阶段 0 评审决定**（Task 14）：候选阶梯、候选组件、取舍规则、豁免清单、命名规范。若设计负责人长时间不在，按授权由主会话决定并标注「代为决定」。
+2. **阶段 0 评审决定**（Task 14）：候选阶梯、候选组件、取舍规则、豁免清单、命名规范。其中取舍规则（`rules.snap`）与写死数值检查豁免清单（`rules.lintExemptions`）已在阶段 2 依据代理普查代为决定（`governance/decisions/phase-0.json`）；候选阶梯已在阶段 2 依据代理普查代为决定（`governance/decisions/phase-2.json` 的 `scale.*`）；命名规范 v1（`conventions.naming`）仍待设计负责人；候选组件清单留给阶段 3。真实 REST 普查到位后如结论不一致，按治理流程重新提请确认。
 3. **Figma 回写插件验证**（阶段 1 起）：只能在 Figma 桌面端操作。回写文件已改为标准嵌套 DTCG：`packages/tokens/dist/figma/{primitive,semantic,component}.json`（复合类型在 `composite.json`），操作步骤见 `docs/guides/figma-writeback.md`，对应待确认项 `rules.figmaWriteback`。
-4. **阶段 1 待确认项**（`governance/pending/phase-1.json`，`pnpm governance check --phase 1`）：回写插件验证、387 个暂定设计变量的复核、命名规范修订。
+4. **阶段 1 待确认项**（`governance/pending/phase-1.json`，`pnpm governance check --phase 1`）：回写插件验证、暂定设计变量的复核、命名规范修订。
 5. **阶段 1 决定汇总**：`docs/superpowers/reports/2026-09-25-phase1-acceptance.md` 末尾，逐条可推翻。
+6. **阶段 2 待确认项**（`governance/pending/phase-2.json`，`pnpm governance check --phase 2`）：例外清单确认、弃用流程确认、模式结构确认、`tokens:compare-figma` 的实际核对、`color.yellow.50` 推算色的核对。
+7. **阶段 2 决定汇总**：`docs/superpowers/reports/2026-09-26-phase2-acceptance.md` 中「阶段 2 决定汇总」一节，逐条可推翻。
 
 ## 执行约定
 

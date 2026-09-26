@@ -137,6 +137,8 @@ export function resolveItems(
   status: DecisionStatus,
   note: string,
   decidedAt: string,
+  /** 谁做的决定（阶段 2 任务 8）：不传时决策记录不带这个字段，与阶段 0/1 已有的调用方保持兼容 */
+  decidedBy?: Decision['decidedBy'],
 ): { pending: PendingFile; decisions: DecisionFile; resolved: string[] } {
   const hits = matchIds(pending.items, selectors)
   if (hits.length === 0) throw new Error(`没有匹配的待确认项：${selectors.join('、')}`)
@@ -146,7 +148,7 @@ export function resolveItems(
     pending: { version: 1, items: pending.items.filter((i) => !ids.has(i.id)) },
     decisions: {
       version: 1,
-      decisions: [...decisions.decisions, ...hits.map((i) => decisionSchema.parse({ ...i, status, note, decidedAt }))],
+      decisions: [...decisions.decisions, ...hits.map((i) => decisionSchema.parse({ ...i, status, note, decidedAt, decidedBy }))],
     },
     resolved: [...ids],
   }

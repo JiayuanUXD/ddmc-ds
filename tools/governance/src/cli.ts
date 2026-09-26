@@ -2,7 +2,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { localDate } from './local-date.js'
 import {
-  checkPhase, loadDecisions, loadPending, mergeItems, resolveItems, saveDecisions, savePending, type DecisionStatus,
+  checkPhase, loadDecisions, loadPending, mergeItems, resolveItems, saveDecisions, savePending,
+  type Decision, type DecisionStatus,
 } from './pending.js'
 import { SEEDS } from './seeds.js'
 
@@ -12,14 +13,16 @@ const OPTIONS = {
   phase: { type: 'string', default: '0' },
   status: { type: 'string' },
   note: { type: 'string', default: '' },
+  by: { type: 'string' },
 } as const
 
 const USAGE = `用法：
   pnpm governance list    [--phase 0]      列出待确认项
   pnpm governance check   [--phase 0]      有待确认项时以非零状态退出
   pnpm governance seed    [--phase 0]      写入该阶段固定要确认的项（取舍规则、豁免清单、命名规范）
-  pnpm governance resolve <id 或 前缀*>... --status accepted|rejected|modified [--note 说明] [--phase 0]
-                                            记录决定：从待确认项移到决策记录；驳回或修改必须写说明`
+  pnpm governance resolve <id 或 前缀*>... --status accepted|rejected|modified [--note 说明] [--by 设计负责人|主会话（代为决定）] [--phase 0]
+                                            记录决定：从待确认项移到决策记录；驳回或修改必须写说明；
+                                            --by 标注决定人，设计负责人不在场时由主会话依据授权代为决定要写这个选项`
 
 export interface Output {
   log: (s: string) => void
@@ -88,7 +91,9 @@ export function run(
           out.error('请指定要处理的待确认项 id（可用「前缀*」批量处理）')
           return 1
         }
-        const result = resolveItems(pending, loadDecisions(root, phase), rest, status, values.note ?? '', today())
+        const result = resolveItems(
+          pending, loadDecisions(root, phase), rest, status, values.note ?? '', today(), values.by as Decision['decidedBy'],
+        )
         // 决策记录先落盘：即使随后写待确认失败，已经记下的决定也不会丢
         saveDecisions(root, phase, result.decisions)
         savePending(root, phase, result.pending)

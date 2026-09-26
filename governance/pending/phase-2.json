@@ -2,6 +2,14 @@
   "version": 1,
   "items": [
     {
+      "id": "conventions.modes",
+      "phase": 2,
+      "kind": "convention",
+      "title": "模式结构确认",
+      "summary": "语义颜色文件按 <名>.<模式>.json 命名声明所属模式：light 是默认模式，取值随主流程解析、写入 tokens.css 的 :root（src/semantic/color.light.json 已按此命名）；构建支持追加非 light 模式文件（如 color.dark.json）：取值合并进同路径变量的 modes 字段，并在 tokens.css 追加一段 [data-theme=\"<模式>\"] 覆盖块；模式文件只能覆盖 light 模式已经定义的路径，凭空新增路径会报错；tokens.json 与 dist/figma/semantic.json 的对应条目都带 modes（Figma 语义集合的 $extensions[\"com.ddmc\"].modes），供设计负责人核对每个模式的取值。本阶段没有任何非 light 模式文件（深色模式与大促皮肤的真实取值不在本阶段范围内，见阶段方案 §4.4），机制与测试（含一份带 .dark.json 的夹具）已就位，供后续阶段直接复用，详见 packages/tokens/README.md「模式」一节。",
+      "ref": "packages/tokens/README.md"
+    },
+    {
       "id": "exception.opacity-binary-visibility",
       "phase": 2,
       "kind": "exception",
@@ -190,84 +198,28 @@
       ]
     },
     {
-      "id": "scale.color",
+      "id": "rules.deprecationFlow",
       "phase": 2,
-      "kind": "scale",
-      "title": "候选色板",
-      "summary": "13 个候选色，低频 29 个；候选覆盖率 86.1%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#color",
-      "digest": "baa246027ef1",
-      "detail": "#FFFFFF×52; #1A1A1A×47; #FF3133×23; #00B740×20; #4D4D4D×18; #808080×11; #B3E9C6×8; #F2FBF5×8; #FFC1C2×8; #FFF5F5×8; #E6E6E6×6; #333333×5; #000000×3; #B28E60×2(低频); #FF4D4F×2(低频); #FFC745@0.1×2(低频); #E6F8EC×2(低频); #F3F3F3×2(低频); #FFB51C×2(低频); #000000@0.5×1(低频); #000000@0.8×1(低频); #218F47×1(低频); #2EB057×1(低频); #3F292A×1(低频); #52C41A×1(低频); #763900×1(低频); #8C8C8C×1(低频); #BE7022×1(低频); #C0C0C0×1(低频); #D9D9D9×1(低频); #FEF2E5×1(低频); #FF3333@0.3×1(低频); #FF4D7E×1(低频); #FF4E15×1(低频); #FF6B35×1(低频); #FFDBB4×1(低频); #FFEAD3×1(低频); #FFF0F0×1(低频); #FFF4CB×1(低频); #FFFFFF@0.3×1(低频); #FFFFFF@0.5×1(低频); #FFFFFF@0.97×1(低频)"
+      "kind": "rule",
+      "title": "弃用流程确认",
+      "summary": "阶梯改名/合并不直接改名（会波及所有引用它的组件），改走弃用流程：源文件给要弃用的变量标 $extensions[\"com.ddmc\"].deprecated = { replacedBy, since }，$value 改成指向替代变量的别名，构建期校验别名解析出的值必须与替代变量一致；构建仍正常输出该变量（CSS 变量、Tailwind 主题键/工具类都在），tokens.json 对应条目带 deprecated 字段；pnpm lint:tokens 新增 TL_DEPRECATED 规则，对用到已弃用变量/工具类的地方报警告（不影响退出码，阶段 3 开工前升级为错误）；新增 pnpm tokens:migrate，按 replacedBy 扫描并改写 packages/*/src、apps/*/src 的用法（工具类与 vars.* 属性访问路径，裸 CSS 变量引用需要人工处理）。本阶段没有任何真实变量被弃用（机制与测试已就位，等阶梯真正需要合并时才会用到），详见 packages/tokens/README.md「弃用」一节。",
+      "ref": "packages/tokens/README.md"
     },
     {
-      "id": "scale.gradient",
+      "id": "rules.figmaCompare",
       "phase": 2,
-      "kind": "scale",
-      "title": "候选渐变",
-      "summary": "0 个候选，低频 29 个；候选覆盖率 0.0%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#gradient",
-      "digest": "b21b3c3afd60",
-      "detail": "GRADIENT_LINEAR|#000000@0.58:0,#000000@0.05:1@81×2(低频); GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90×2(低频); GRADIENT_LINEAR|#007B40:0,#00924C:1@90×2(低频); GRADIENT_LINEAR|#ECFEF3:0.32,#D9F9E5:1.02@271×2(低频); GRADIENT_LINEAR|#FF0D01:0,#FFA439:1.11@290×2(低频); GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90×2(低频); GRADIENT_LINEAR|#000000@0:0.5,#000000@0.3:1@180×1(低频); GRADIENT_LINEAR|#00291B@0:0.69,#00291B@0.4:0.84@178×1(低频); GRADIENT_LINEAR|#00291B@0.6:0.13,#00291B@0:0.34@176×1(低频); GRADIENT_LINEAR|#01784C:0.02,#015F42:0.86@105×1(低频); GRADIENT_LINEAR|#0C6C4E:0,#179849:0.55@317×1(低频); GRADIENT_LINEAR|#3F72F2:0.18,#265BE1:0.96@164×1(低频); GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90×1(低频); GRADIENT_LINEAR|#ECDEC8:0,#BD9C72:0.55,#BD9C72:1@180×1(低频); GRADIENT_LINEAR|#F5F5F5:0,#FDFDFD:1@180×1(低频); GRADIENT_LINEAR|#FAFAFC:0,#FAFAFC@0:1@270×1(低频); GRADIENT_LINEAR|#FAFAFC:0.2,#FAFAFC@0:1@180×1(低频); GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90×1(低频); GRADIENT_LINEAR|#FF3133:0,#FFA439:1@289×1(低频); GRADIENT_LINEAR|#FF3133@0.9:0,#EC1212@0.9:1@90×1(低频); GRADIENT_LINEAR|#FF6031:0.16,#FF2E2E:0.93@222×1(低频); GRADIENT_LINEAR|#FF7A7A:0.06,#FF3133:1@90×1(低频); GRADIENT_LINEAR|#FF8080:0,#FF3133:1@90×1(低频); GRADIENT_LINEAR|#FFD8D8:0.06,#FFFFFF@0:0.27@180×1(低频); GRADIENT_LINEAR|#FFECBE:0.01,#F1CE7C:0.99@93×1(低频); GRADIENT_LINEAR|#FFEDED:0.1,#FFF0F0:0.64@359×1(低频); GRADIENT_LINEAR|#FFEFC8:0,#FFE19E:1@180×1(低频); GRADIENT_LINEAR|#FFF4D9:0.1,#FFFAED:0.64@359×1(低频); GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90×1(低频)"
+      "kind": "rule",
+      "title": "Figma 变量核对的实际核对",
+      "summary": "核对工具 pnpm tokens:compare-figma <文件1> [文件2 …] 已就位：自动识别嵌套 DTCG／Tokens Studio 原生格式／扁平映射三种导出形状，可以传一份合并好的文件、也可以把按集合分开导出的多份文件依次传入，自动剥掉集合名外层包裹；数值（px/ms 等单位）与颜色写法（大小写、#RRGGBB(AA)、rgb()/rgba()）先归一化再比对，按缺失/多余/取值不同/别名不同四类输出中文报告；已用工程侧自己的回写文件与模拟的插件导出格式验证过（tools/figma 测试），但还没有用真实 Figma 导出文件跑过一次。需要设计负责人按 docs/guides/figma-writeback.md 第 8 节，从 Figma 导出当前变量、交给工程侧运行核对；核对通过（或确认差异已按第 5 节流程处理）后关闭本项。",
+      "ref": "docs/guides/figma-writeback.md"
     },
     {
-      "id": "scale.opacity",
+      "id": "rules.phase2Exceptions",
       "phase": 2,
-      "kind": "scale",
-      "title": "候选图层透明度阶梯",
-      "summary": "候选：无；候选覆盖率 0.0%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#opacity",
-      "digest": "0096b72f89a2",
-      "detail": "0.3×1(低频); 0.4×1(低频); 0×2(低频)"
-    },
-    {
-      "id": "scale.radius",
-      "phase": 2,
-      "kind": "scale",
-      "title": "候选圆角阶梯",
-      "summary": "候选：1.69 / 2 / 3 / 4 / 6 / 8 / 9 / 12 / 14 / 100；以 2 为基数覆盖 65.0%；候选覆盖率 95.1%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#radius",
-      "digest": "eebc49cc33b2",
-      "detail": "1.69×3; 2×6; 3×44; 4×9; 6×17; 8×15; 9×4; 12×48; 14×7; 100×11; 2.5×2(低频); 7×2(低频); 13×2(低频); 0.5×1(低频); 3.33×1(低频); 3.43×1(低频); 7.5×1(低频); 10×1(低频); 10.22×1(低频); 16×1(低频); 20×1(低频); 22×1(低频); 30×1(低频); 31.2×1(低频); 40×1(低频); 45×1(低频)"
-    },
-    {
-      "id": "scale.shadow",
-      "phase": 2,
-      "kind": "scale",
-      "title": "候选阴影",
-      "summary": "0 个候选，低频 4 个；候选覆盖率 0.0%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#shadow",
-      "digest": "2170b2b34ac4",
-      "detail": "DROP_SHADOW|0,2,0,0|#C14500×2(低频); DROP_SHADOW|0,0,0.5,0|#275FED@0.5×1(低频); DROP_SHADOW|0,0,4,0|#000000@0.3×1(低频); DROP_SHADOW|0,1,4,0|#000000@0.3×1(低频)"
-    },
-    {
-      "id": "scale.size.strokeWeight",
-      "phase": 2,
-      "kind": "scale",
-      "title": "候选描边宽度阶梯",
-      "summary": "候选：0.5 / 1；候选覆盖率 95.7%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#size-strokeWeight",
-      "digest": "1ff9e3adb5f8",
-      "detail": "0.5×19; 1×3; 0.6×1(低频)"
-    },
-    {
-      "id": "scale.spacing",
-      "phase": 2,
-      "kind": "scale",
-      "title": "候选间距阶梯",
-      "summary": "候选：1 / 1.5 / 2 / 2.5 / 3 / 3.5 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 14 / 15 / 16 / 18 / 24；以 3 为基数覆盖 74.0%；候选覆盖率 99.1%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#spacing",
-      "digest": "8ea5790803c7",
-      "detail": "1×91; 1.5×3; 2×35; 2.5×7; 3×167; 3.5×6; 4×30; 5×17; 6×161; 7×3; 8×18; 9×251; 10×16; 11×3; 12×86; 14×7; 15×5; 16×4; 18×30; 24×17; 3.43×2(低频); 32×2(低频); 60×2(低频); 0.89×1(低频); 0.9×1(低频); 4.5×1(低频); 17×1(低频); 19×1(低频); 30×1(低频); 34×1(低频); 69×1(低频); 78×1(低频); 227×1(低频)"
-    },
-    {
-      "id": "scale.textStyles",
-      "phase": 2,
-      "kind": "scale",
-      "title": "候选文字样式",
-      "summary": "28 个组合；字号 0 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 20 / 24；字重 400 / 500 / 600 / 700；行高 auto / 8 / 10 / 11 / 12 / 13 / 14 / 16 / 18 / 22；候选覆盖率 72.7%",
-      "ref": "governance/census/2026-09-26-proxy/report.html#typography",
-      "digest": "cfa3dcdf649c",
-      "detail": "DdmcSans 700 16/18×4; PingFang SC 500 16/18×8; unknown 500 16/18×8; unknown 400 16/22×3; DdmcSans 700 14/14×3; DdmcSans 700 14/16×3; PingFang SC 500 14/16×7; unknown 500 14/16×7; PingFang SC 400 14/16×17; unknown 400 14/16×12; PingFang SC 400 14/18×8; unknown 400 14/18×5; unknown 400 14/22×4; PingFang SC 400 14/22×3; unknown 400 13/auto×3; unknown 500 12/14×4; unknown 400 12/auto×4; PingFang SC 400 12/14×14; unknown 400 12/14×11; unknown 400 12/16×3; PingFang SC 400 11/14×34; unknown 400 11/14×10; DdmcSans 700 10/12×4; PingFang SC 500 10/11×3; PingFang SC 500 10/12×6; PingFang SC 400 10/12×5; unknown 400 10/12×3; PingFang SC 400 0/16×3; DdmcSans 700 20/20×2(低频); PingFang SC 400 10/10×2(低频); PingFang SC 500 11/11×2(低频); PingFang SC 500 12/14×2(低频); unknown 400 12/12×2(低频); unknown 400 16/18×2(低频); unknown 500 14/auto×2(低频); unknown 500 9/10×2(低频); unknown 700 11/11×2(低频); unknown 700 16/18×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 500 11/12×1(低频); DdmcSans 700 12/14×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 28/36×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 11/11×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 13/14×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/14×1(低频); PingFang SC 500 15/16×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); Source Han Serif CN 700 12/14×1(低频); Source Han Serif CN 700 6.5/auto 字距 -0.5×1(低频); unknown 400 10/10×1(低频); unknown 400 11/13×1(低频); unknown 400 11/16×1(低频); unknown 400 11/auto×1(低频); unknown 400 12/18×1(低频); unknown 400 13/16×1(低频); unknown 400 13/18×1(低频); unknown 400 14/auto×1(低频); unknown 400 16/24×1(低频); unknown 400 20/auto×1(低频); unknown 400 9/auto×1(低频); unknown 500 10/12×1(低频); unknown 500 10/auto×1(低频); unknown 500 11/14×1(低频); unknown 500 12/12×1(低频); unknown 500 12/auto×1(低频); unknown 500 13/18×1(低频); unknown 500 13/auto×1(低频); unknown 500 18/22×1(低频); unknown 600 12/13×1(低频); unknown 600 12/18×1(低频); unknown 600 17/22 字距 -0.41×1(低频); unknown 600 8/8 字距 0.56×1(低频); unknown 600 9/10×1(低频); unknown 700 13/18 字距 0.6×1(低频); unknown 700 14/16×1(低频); unknown 700 28/36×1(低频); unknown 700 36/44×1(低频); unknown 700 9/8 字距 0.63×1(低频); unknown 900 11/11 字距 -0.5×1(低频); unknown 900 12/12 字距 0.3×1(低频); zihunbudingti 600 24/auto×1(低频)"
+      "kind": "rule",
+      "title": "例外清单确认",
+      "summary": "本阶段依据代理普查代为决定登记了 7 组例外（跨 26 个取值、共 46 次出现，见 governance/decisions/phase-2.json 中 kind: \"exception\" 的记录，每条都写明取值、理由与出处）：文字样式行高为 auto（13 组取值、20 次）、字号读作 0 是排版技巧导致的读数误差（3 组、5 次）、归并到 radius.full 的有限数值圆角（3 组、13 次）、227px 间距是自动布局派生值（1 次）、透明度 0 的二元可见性开关（1 次、2 次出现）、灵魂菜谱食材插画色（4 组、4 次）、疯抢价标签底色归并到 color.red.50（ΔE2000=2.19，1 次）。设计负责人可逐条推翻，推翻的取值转为设计变量。",
+      "ref": "governance/decisions/phase-2.json"
     },
     {
       "id": "tokens.yellow50Placeholder",

@@ -1,5 +1,6 @@
 import type { PendingItem } from './pending.js'
 import { buildTokensProvisionalItem } from './seeds-phase1.js'
+import { PHASE_2 } from './seeds-phase2.js'
 
 const PHASE_0: PendingItem[] = [
     {
@@ -74,6 +75,8 @@ function buildPhase1(): PendingItem[] {
  * `tokens.json`；`import { SEEDS }`、访问 `SEEDS[0]` 都不会触发。类型仍然是
  * `Record<number, PendingItem[]>`——索引签名对"具体哪些数字键存在"不做静态检查，运行时用
  * getter 补上 `1` 这个键即可，调用方 `SEEDS[phase] ?? []` 的写法不用改。
+ * 阶段 2（`seeds-phase2.ts` 的 `PHASE_2`）不需要这个懒加载：四项都是静态文案，不读任何构建产物，
+ * 可以像阶段 0 一样直接放进对象字面量。
  */
-export const SEEDS: Record<number, PendingItem[]> = { 0: PHASE_0 }
+export const SEEDS: Record<number, PendingItem[]> = { 0: PHASE_0, 2: PHASE_2 }
 Object.defineProperty(SEEDS, 1, { enumerable: true, configurable: true, get: buildPhase1 })

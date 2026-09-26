@@ -75,4 +75,28 @@ describe('governance 命令行', () => {
     expect(logs.some((l) => l.includes('尚未写入阶段 0 的固定待确认项'))).toBe(true)
     expect(logs.some((l) => l.includes('pnpm governance seed --phase 0'))).toBe(true)
   })
+
+  // 阶段 2 任务 8：主会话依据授权代为决定阶段 0/阶段 2 的部分待确认项时，决策记录要能标注
+  // 「主会话（代为决定）」，与设计负责人本人做的决定区分开——之前 resolve 命令没有 --by 选项。
+  it('resolve --by 把决定记录标注为指定的 decidedBy；不传 --by 时不带该字段', () => {
+    const root = mkTmp('gov-cli-by-')
+    const { out } = capture()
+    const today = () => '2026-09-26'
+    run(['seed'], root, out, today)
+    expect(
+      run(['resolve', 'rules.snap', '--status', 'accepted', '--by', '主会话（代为决定）', '--note', '依据代理普查'], root, out, today),
+    ).toBe(0)
+    expect(run(['resolve', 'conventions.naming', '--status', 'accepted'], root, out, today)).toBe(0)
+    const decisions = loadDecisions(root, 0).decisions
+    expect(decisions.find((d) => d.id === 'rules.snap')?.decidedBy).toBe('主会话（代为决定）')
+    expect(decisions.find((d) => d.id === 'conventions.naming')?.decidedBy).toBeUndefined()
+  })
+
+  it('resolve --by 传入不合法的值时以非零状态退出并报中文错误', () => {
+    const root = mkTmp('gov-cli-by-bad-')
+    const { logs, out } = capture()
+    run(['seed'], root, out)
+    expect(run(['resolve', 'rules.snap', '--status', 'accepted', '--by', '别的什么人'], root, out)).toBe(1)
+    expect(logs.some((l) => l.startsWith('错误：'))).toBe(true)
+  })
 })

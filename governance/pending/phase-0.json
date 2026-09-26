@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "conventions.naming",
+      "phase": 0,
+      "kind": "convention",
+      "title": "命名规范 v1",
+      "summary": "代码标识用英文、中文作显示名；设计变量路径「类别.用途.变体.状态」；各平台名字转换；色阶、语义用途词与字重名称表。",
+      "ref": "docs/conventions/naming.md"
+    }
+  ]
+}

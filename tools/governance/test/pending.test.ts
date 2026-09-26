@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { localDate } from '../src/local-date.js'
 import {
   checkPhase, decisionSchema, itemSchema, loadPending, matchIds, mergeItems, resolveItems, savePending,
-  type DecisionFile, type PendingFile, type PendingItem,
+  type Decision, type DecisionFile, type PendingFile, type PendingItem,
 } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
@@ -170,6 +170,22 @@ describe('resolveItems', () => {
   it('matchIds 支持精确 id 与前缀', () => {
     expect(matchIds(pending.items, ['scale.color', 'component.a*']).map((i) => i.id)).toEqual(['component.aaa', 'scale.color'])
   })
+
+  // 阶段 2 任务 8：主会话代为决定阶段 0/阶段 2 的部分待确认项时，需要在决策记录里标注是谁做的决定；
+  // resolveItems 之前只接受 status/note/decidedAt，不接受 decidedBy，决定记录永远没有这个字段。
+  it('可选的第 7 个参数 decidedBy 会写入每条决策记录', () => {
+    const r = resolveItems(pending, emptyDecisions(), ['component.*'], 'accepted', '', '2026-09-26', '主会话（代为决定）')
+    expect(r.decisions.decisions.map((d) => d.decidedBy)).toEqual(['主会话（代为决定）', '主会话（代为决定）'])
+  })
+  it('不传 decidedBy 时决策记录不带该字段（向后兼容既有调用方）', () => {
+    const r = resolveItems(pending, emptyDecisions(), ['scale.color'], 'accepted', '', '2026-09-26')
+    expect(r.decisions.decisions[0].decidedBy).toBeUndefined()
+  })
+  it('decidedBy 传入不合法的值时报错（复用 decisionSchema 的中文校验）', () => {
+    expect(() =>
+      resolveItems(pending, emptyDecisions(), ['scale.color'], 'accepted', '', '2026-09-26', '别的什么人' as Decision['decidedBy']),
+    ).toThrow()
+  })
 })
 
 describe('读写与检查', () => {
@@ -213,5 +229,17 @@ describe('读写与检查', () => {
     const paths = item?.detail?.split('\n') ?? []
     expect(paths.length).toBeGreaterThan(0)
     expect(item?.summary).toContain(String(paths.length))
+  })
+  // 阶段 2 任务 8：候选阶梯本身（scale.*）由 pnpm census proxy 生成，不进 SEEDS——
+  // SEEDS[2] 只放没有普查产物可以自动生成的四项：例外清单、弃用流程、模式结构、Figma 核对工具的实际核对。
+  it('阶段 2 的固定待确认项有例外清单、弃用流程、模式结构与 Figma 核对，且都标着 phase 2', () => {
+    expect(SEEDS[2].map((i) => i.id)).toEqual([
+      'rules.phase2Exceptions', 'rules.deprecationFlow', 'conventions.modes', 'rules.figmaCompare',
+    ])
+    expect(SEEDS[2].every((i) => i.phase === 2)).toBe(true)
+  })
+  it('阶段 2 固定待确认项不包含候选组件清单或候选阶梯（那些由普查生成，不是固定项）', () => {
+    expect(SEEDS[2].some((i) => i.kind === 'component')).toBe(false)
+    expect(SEEDS[2].some((i) => i.id.startsWith('scale.'))).toBe(false)
   })
 })
