@@ -2,6 +2,226 @@
   "version": 1,
   "items": [
     {
+      "id": "exception.opacity-binary-visibility",
+      "phase": 2,
+      "kind": "exception",
+      "title": "透明度 0 是二元可见性开关，非需要标准化的取值",
+      "summary": "ddds「关联推荐」子分类选中下划线用 opacity: on ? 1 : 0 做「选中/未选中」二元切换，0 只是「隐藏」这个状态本身，不是某个需要在 opacity.* 阶梯里标准化、供多处复用的透明度设计取值。设计上下文与 ddds 源码两处独立来源印证的是同一处实现。代为决定登记为例外，不新增 opacity.0 变量。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "db5986e3b75b",
+      "detail": "1 组取值（group=opacity）：0×2，来自「关联推荐」选中态下划线指示器的 opacity: 0（未选中）/1（选中）二元切换",
+      "values": [
+        {
+          "group": "opacity",
+          "key": "0"
+        }
+      ]
+    },
+    {
+      "id": "exception.radius-full-round",
+      "phase": 2,
+      "kind": "exception",
+      "title": "归并到 radius.full：有限数值实现全圆角",
+      "summary": "radius.full（9999px）的既有说明已写明「旧仓库多处用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值」。本次普查到的 100px（Button/_Button Medium 胶囊按钮、评价区域标签）、40px（首屏信息区 33px 高胶囊芯片）、22px（关联一级分类 44px 方形图标做成圆形，22 恰为 44 的一半）三档，都是同一种「用不小于元素一半尺寸的圆角值实现完全圆角/圆形」的实现手法，与 radius.full 表达同一设计意图，只是取值大小因元素尺寸而异。代为决定全部归并到 radius.full，不按具体像素值另开阶梯档位。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "02c3809e0b8a",
+      "detail": "3 组取值（group=radius）：100×11（Button/_Button Medium、关联一级分类、评价区域标签）、40×1（首屏信息区规格芯片）、22×1（关联一级分类头像图标）；共 13 次出现，全部归并到 radius.full",
+      "values": [
+        {
+          "group": "radius",
+          "key": "100"
+        },
+        {
+          "group": "radius",
+          "key": "40"
+        },
+        {
+          "group": "radius",
+          "key": "22"
+        }
+      ]
+    },
+    {
+      "id": "exception.snap-frenzy-price-tag-bg-to-red-50",
+      "phase": 2,
+      "kind": "exception",
+      "title": "归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值",
+      "summary": "ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red.50（#FFF5F5，已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用）的 ΔE2000 为 2.19，略高于自动归并阈值 2（工具因此判定未命中），但视觉上是同一个「极浅红底」，判断为取样精度差异而非刻意选择的不同颜色。代为决定归并到 color.red.50，不新增独立色值。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "d933190c161d",
+      "detail": "1 组取值（group=color）：#FFF0F0×1，来自「疯抢价标签」底色；与 color.red.50（#FFF5F5）ΔE2000=2.19，归并",
+      "values": [
+        {
+          "group": "color",
+          "key": "#FFF0F0"
+        }
+      ]
+    },
+    {
+      "id": "exception.soul-recipe-illustration-colors",
+      "phase": 2,
+      "kind": "exception",
+      "title": "灵魂菜谱食材插画色登记为例外",
+      "summary": "设计上下文「推荐做法/灵魂菜谱」食材图区域的 4 个取值（#763900、#FFDBB4、#FFEAD3、#FFF4CB）都是手绘食材插画/封面配图本身的画面颜色（暖棕、桃粉、杏色等食材色调），不是可复用的界面设计变量，色板里也没有对应色相。代为决定登记为例外，不纳入色板。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "eea3c4d67e1f",
+      "detail": "4 组取值（group=color）：#763900×1、#FFDBB4×1、#FFEAD3×1、#FFF4CB×1，均出自「推荐做法/灵魂菜谱」食材插画区域",
+      "values": [
+        {
+          "group": "color",
+          "key": "#763900"
+        },
+        {
+          "group": "color",
+          "key": "#FFDBB4"
+        },
+        {
+          "group": "color",
+          "key": "#FFEAD3"
+        },
+        {
+          "group": "color",
+          "key": "#FFF4CB"
+        }
+      ]
+    },
+    {
+      "id": "exception.spacing-space-between-artifact",
+      "phase": 2,
+      "kind": "exception",
+      "title": "227px 间距是 Figma 自动布局 space-between 的派生值",
+      "summary": "设计上下文「常见问题」标题行的 227px 间距，出现在一个 flex-[1_0_0]（自动伸展）元素与右侧箭头图标之间，是 Figma「两端对齐」自动布局在这一个具体实例宽度下换算出的派生间距，不是设计师选定的固定间距值，随标题文案长度变化而变化。代为决定登记为例外，不纳入 space.* 阶梯。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "424635992435",
+      "detail": "1 组取值（group=spacing）：227×1，来自设计上下文「常见问题」标题行 gap-[227px]，本质是 space-between 自动布局的派生值",
+      "values": [
+        {
+          "group": "spacing",
+          "key": "227"
+        }
+      ]
+    },
+    {
+      "id": "exception.typography-auto-line-height",
+      "phase": 2,
+      "kind": "exception",
+      "title": "文字样式行高为 auto 的取值登记为例外",
+      "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的 matchTypography 对 lineHeight === \"auto\" 一律判定未命中，属工具的既定规则，不是缺陷）。涉及来源包括 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「商品图标签-单」「配料营养」「弹窗」「定位」「灵魂菜谱」等多个组件/楼层，以及草稿区块「紧凑搜索栏」；共 12 组取值、20 次出现。代为决定登记为例外，不新增「auto」行高的设计变量。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "e72d925a618a",
+      "detail": "12 组取值（group=typography），按出现次数：unknown|400|12|auto|0×5、unknown|400|13|auto|0×3、unknown|500|14|auto|0×2、zihunbudingti|400|24|auto|0×2、unknown|400|10|auto|0×1、unknown|400|11|auto|0×1、unknown|400|14|auto|0×1、unknown|400|20|auto|0×1、unknown|400|9|auto|0×1、unknown|500|13|auto|0×1、Source Han Serif CN|700|6.5|auto|-0.5×1、zihunbudingti|600|24|auto|0×1；共 20 次出现",
+      "values": [
+        {
+          "group": "typography",
+          "key": "unknown|400|12|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|13|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|500|14|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "zihunbudingti|400|24|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|10|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|11|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|14|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|20|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|400|9|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "unknown|500|13|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "Source Han Serif CN|700|6.5|auto|-0.5"
+        },
+        {
+          "group": "typography",
+          "key": "zihunbudingti|600|24|auto|0"
+        }
+      ]
+    },
+    {
+      "id": "exception.typography-inherited-weight-price-20",
+      "phase": 2,
+      "kind": "exception",
+      "title": "归并到 text.price.20：普查未识别祖先元素的 font-bold",
+      "summary": "与 exception.typography-inherited-weight-price-28 同一成因：ddds「商品卡片」价格整数部分 20px/20px，字重由祖先元素的 font-bold（700）控制，普查抓到的是子 <span> 自身默认字重 400。20px/20px/700 精确对应既有变量 text.price.20（font.line-height.20 恰为 20px）。代为决定归并到 text.price.20。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "e933da748f01",
+      "detail": "1 组取值（group=typography）：unknown|400|20|20|0×2；归并到 text.price.20（fontSize 20px/lineHeight 20px/fontWeight 700 精确一致）",
+      "values": [
+        {
+          "group": "typography",
+          "key": "unknown|400|20|20|0"
+        }
+      ]
+    },
+    {
+      "id": "exception.typography-inherited-weight-price-28",
+      "phase": 2,
+      "kind": "exception",
+      "title": "归并到 text.price.28：普查未识别祖先元素的 font-bold",
+      "summary": "ddds「价格」组件整数部分样式为 28px/36px，字重由祖先 <div> 的 font-bold（700）类控制，普查按元素逐个抓取字重，抓到的是该 <span> 自身未设置字重时的默认值 400，实际渲染字重是 700。28px/36px/700 精确对应既有变量 text.price.28。代为决定归并到 text.price.28，不按普查给出的 400 字重另开新档。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "99d54ebe6ae0",
+      "detail": "1 组取值（group=typography）：unknown|400|28|36|0×2；归并到 text.price.28（fontSize 28px/lineHeight 36px/fontWeight 700 精确一致）",
+      "values": [
+        {
+          "group": "typography",
+          "key": "unknown|400|28|36|0"
+        }
+      ]
+    },
+    {
+      "id": "exception.typography-zero-fontsize-artifact",
+      "phase": 2,
+      "kind": "exception",
+      "title": "字号读作 0 是排版技巧导致的普查读数误差",
+      "summary": "这 4 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。代为决定登记为例外，不新增字号 0 的设计变量。",
+      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
+      "digest": "137b503184fd",
+      "detail": "4 组取值（group=typography）：unknown|400|0|16|0×2、PingFang SC|400|0|16|0×1、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
+      "values": [
+        {
+          "group": "typography",
+          "key": "unknown|400|0|16|0"
+        },
+        {
+          "group": "typography",
+          "key": "PingFang SC|400|0|16|0"
+        },
+        {
+          "group": "typography",
+          "key": "PingFang SC|400|0|14|0"
+        },
+        {
+          "group": "typography",
+          "key": "PingFang SC|600|0|18|0"
+        }
+      ]
+    },
+    {
       "id": "scale.color",
       "phase": 2,
       "kind": "scale",
