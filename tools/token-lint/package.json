@@ -7,6 +7,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@ddmc-ds/tokens": "workspace:*",
     "tinyglobby": "^0.2.17",
     "typescript": "~5.9.3",
     "zod": "^4.6.0"

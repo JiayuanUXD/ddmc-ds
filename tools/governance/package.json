@@ -8,6 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@ddmc-ds/tokens": "workspace:*",
     "zod": "^4.6.0"
   },
   "devDependencies": {
