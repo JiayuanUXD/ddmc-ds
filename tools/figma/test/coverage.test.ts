@@ -63,6 +63,10 @@ const manifest: TokenManifest = {
 
     token({ path: 'radius.8', type: 'dimension', value: '8px', label: '圆角·8' }),
 
+    // fix round 1（ruling P2-R4）：描边宽度（size.strokeWeight）按 size.* 的 dimension 变量比对
+    token({ path: 'size.0-5', type: 'dimension', value: '0.5px', label: '尺寸·0.5' }),
+    token({ path: 'size.1', type: 'dimension', value: '1px', label: '尺寸·1' }),
+
     token({
       path: 'shadow.level-1',
       type: 'shadow',
@@ -113,8 +117,8 @@ interface Case {
   status: 'exact' | 'snapped' | 'exception' | 'uncovered'
   token?: string
   distance?: number
-  /** 归入 coverage.md/interface C 的哪个类别（渐变并入颜色，见 coverage.ts 顶部说明） */
-  category: 'color' | 'typography' | 'spacing' | 'radius' | 'shadow' | 'opacity' | 'blur'
+  /** 归入 coverage.md/interface C 的哪个类别（fix round 1 起，渐变、描边宽度都各自成类，不再并入别的类别） */
+  category: 'color' | 'gradient' | 'typography' | 'spacing' | 'radius' | 'stroke' | 'shadow' | 'opacity' | 'blur'
 }
 
 const cases: Case[] = [
@@ -133,6 +137,14 @@ const cases: Case[] = [
   { name: '文字-归并（行高差 1px）', entry: stat('typography', 'k2', T(14, 21, 400), 4), status: 'snapped', token: 'text.body-14', distance: 1, category: 'typography' },
   { name: '文字-未覆盖（字重不同，不自动归并）', entry: stat('typography', 'k3', T(14, 20, 500), 2), status: 'uncovered', category: 'typography' },
   { name: '文字-例外（行高 auto，清单里都是具体像素值）', entry: stat('typography', 'k4', T(14, 'auto', 400), 1), status: 'exception', category: 'typography' },
+  {
+    // fix round 1：字间距不参与比对——只要字号、行高、字重三者一致，字间距不同也算精确命中
+    name: '文字-精确（只字间距不同，仍算精确命中——字间距不参与比对）',
+    entry: stat('typography', 'k5', { ...T(14, 20, 400), letterSpacing: 0.5 }, 1),
+    status: 'exact',
+    token: 'text.body-14',
+    category: 'typography',
+  },
 
   { name: '间距-精确', entry: stat('spacing', '9', 9, 20), status: 'exact', token: 'space.9', category: 'spacing' },
   { name: '间距-归并（差 0.5px）', entry: stat('spacing', '9.5', 9.5, 3), status: 'snapped', token: 'space.9', distance: 0.5, category: 'spacing' },
@@ -164,7 +176,7 @@ const cases: Case[] = [
   },
 
   {
-    name: '渐变-精确（并入颜色类别；角度换算自 dist/figma/composite.json）',
+    name: '渐变-精确（自成一类，不再并入颜色；角度换算自 dist/figma/composite.json）',
     entry: stat(
       'gradient',
       gradientKey(G([{ position: 0, color: C('#24D64E', 1) }, { position: 1, color: C('#2DBA59', 1) }], 290)),
@@ -173,7 +185,7 @@ const cases: Case[] = [
     ),
     status: 'exact',
     token: 'gradient.brand',
-    category: 'color',
+    category: 'gradient',
   },
   {
     name: '渐变-未覆盖',
@@ -184,8 +196,14 @@ const cases: Case[] = [
       2,
     ),
     status: 'uncovered',
-    category: 'color',
+    category: 'gradient',
   },
+
+  // fix round 1（ruling P2-R4）：描边宽度不再排除在覆盖率之外，作为独立的 stroke 类别，
+  // 与 size.* 的 dimension 变量按普通的尺寸取舍规则（≤ 1px 归并）比对。
+  { name: '描边宽度-精确', entry: stat('size.strokeWeight', '0.5', 0.5, 19), status: 'exact', token: 'size.0-5', category: 'stroke' },
+  { name: '描边宽度-归并（差 0.1px，比 size.1 更接近 size.0-5）', entry: stat('size.strokeWeight', '0.6', 0.6, 1), status: 'snapped', token: 'size.0-5', distance: 0.1, category: 'stroke' },
+  { name: '描边宽度-未覆盖（差太远）', entry: stat('size.strokeWeight', '50', 50, 1), status: 'uncovered', category: 'stroke' },
 
   { name: '透明度-精确', entry: stat('opacity', '0.5', 0.5, 8), status: 'exact', token: 'opacity.mask', category: 'opacity' },
   { name: '透明度-归并（±0.01 容差）', entry: stat('opacity', '0.51', 0.51, 2), status: 'snapped', token: 'opacity.mask', distance: 0.01, category: 'opacity' },
@@ -200,9 +218,7 @@ const cases: Case[] = [
   { name: '模糊-未覆盖（模糊按 snap-rules.json 是 exact 模式，不做像素容差）', entry: stat('blur', '10.5', 10.5, 1), status: 'uncovered', category: 'blur' },
 ]
 
-const strokeWeightEntry = stat('size.strokeWeight', '1', 1, 99)
-
-const allValues: ValueStat[] = [...cases.map((c) => c.entry), strokeWeightEntry]
+const allValues: ValueStat[] = cases.map((c) => c.entry)
 
 const exceptionKeys = new Set(
   cases.filter((c) => c.status === 'exception').map((c) => `${c.entry.group}|${c.entry.key}`),
@@ -234,11 +250,22 @@ describe('buildCoverageReport：逐类判定', () => {
     if (c.distance !== undefined) expect(found?.distance).toBeCloseTo(c.distance, 6)
   })
 
-  it('size.strokeWeight 不计入覆盖率（与节点宽高同族，阶段方案 §3 由组件层检查）', () => {
-    expect(byGroupKey.has('size.strokeWeight|1')).toBe(false)
-    const totalFromCases = cases.reduce((sum, c) => sum + c.entry.count, 0)
-    expect(report.total.occurrences).toBe(totalFromCases)
-    expect(report.total.occurrences).not.toBe(totalFromCases + strokeWeightEntry.count)
+  // fix round 1（ruling P2-R4）：size.strokeWeight 改为计入覆盖率（见上面「描边宽度」用例），
+  // 但 size.width/size.height（节点宽高）与 smoothing（圆角平滑度）仍然不计入——size.* 家族里
+  // 只有描边宽度被判定为「真正的设计变量取值」，宽高依然是布局结果。
+  it('size.width/size.height/smoothing 仍然不计入覆盖率', () => {
+    const excludedGroups = ['size.width', 'size.height', 'smoothing'] as const
+    const withExcluded = [
+      ...allValues,
+      stat('size.width', '343', 343, 77),
+      stat('size.height', '200', 200, 66),
+      stat('smoothing', '0.6', 0.6, 55),
+    ]
+    const withExcludedReport = buildCoverageReport({
+      census: 'x', values: withExcluded, manifest, figmaComposite, exceptionKeys, rules,
+    })
+    for (const g of excludedGroups) expect(withExcludedReport.values.some((v) => v.group === g)).toBe(false)
+    expect(withExcludedReport.total.occurrences).toBe(report.total.occurrences)
   })
 
   it('每条取值都带出处（samples），字段与共享接口 C 一致', () => {
@@ -246,8 +273,8 @@ describe('buildCoverageReport：逐类判定', () => {
     expect(one.samples).toEqual([{ source: '设计上下文', ref: '示例屏 / 示例节点（1:1）' }])
   })
 
-  it('按类别与总数计算比率（渐变并入颜色类别，见实现顶部说明）', () => {
-    for (const category of ['color', 'typography', 'spacing', 'radius', 'shadow', 'opacity', 'blur'] as const) {
+  it('按类别与总数计算比率（fix round 1 起渐变、描边宽度各自成类）', () => {
+    for (const category of ['color', 'gradient', 'typography', 'spacing', 'radius', 'stroke', 'shadow', 'opacity', 'blur'] as const) {
       const inCat = cases.filter((c) => c.category === category)
       const occurrences = inCat.reduce((sum, c) => sum + c.entry.count, 0)
       const covered = inCat.filter((c) => c.status !== 'uncovered').reduce((sum, c) => sum + c.entry.count, 0)
@@ -334,11 +361,32 @@ describe('acceptedExceptionKeysFrom / loadAcceptedExceptionKeys', () => {
 })
 
 describe('findLatestCensusDir', () => {
-  it('按目录名降序选出最新一个（YYYY-MM-DD 前缀可保证字典序等于时间序）', () => {
+  it('不同日期：按目录名里解析出的 YYYY-MM-DD 日期取最新，不是整串按字典序比较', () => {
     const root = mkTmp()
     for (const name of ['2026-09-24', '2026-09-26-proxy', '2026-09-25-proxy']) mkdirSync(join(root, name))
     writeFileSync(join(root, '.gitkeep'), '')
     expect(findLatestCensusDir(root)).toBe('2026-09-26-proxy')
+  })
+
+  // fix round 1（Important）：整串字典序会让同一天的 '2026-09-26-proxy' 排在 '2026-09-26' 前面
+  // （'-proxy' 的 '-' 比空字符「大」），Figma 令牌到位后同一天可能先有代理普查、后补跑 REST 普查，
+  // 这种情况下必须优先选更可信的 REST 普查（无后缀）。
+  it('同一天既有 REST 普查（无后缀）又有代理普查：优先选 REST', () => {
+    const root = mkTmp()
+    for (const name of ['2026-09-26-proxy', '2026-09-26']) mkdirSync(join(root, name))
+    expect(findLatestCensusDir(root)).toBe('2026-09-26')
+  })
+
+  it('同一天有多个代理普查目录（比如手动重跑过一次留下的 -2）：日期相同时按目录名比较，取字典序更大的', () => {
+    const root = mkTmp()
+    for (const name of ['2026-09-26-proxy', '2026-09-26-proxy-2']) mkdirSync(join(root, name))
+    expect(findLatestCensusDir(root)).toBe('2026-09-26-proxy-2')
+  })
+
+  it('日期不同时，晚的日期优先——不会因为「同日期 REST 优先」的规则就无视日期先后', () => {
+    const root = mkTmp()
+    for (const name of ['2026-09-26', '2026-09-27-proxy']) mkdirSync(join(root, name))
+    expect(findLatestCensusDir(root)).toBe('2026-09-27-proxy')
   })
 
   it('没有普查目录时报中文错误', () => {
@@ -369,6 +417,11 @@ describe('renderCoverageMarkdown', () => {
     expect(md).toContain('颜色')
     expect(md).toContain('未覆盖')
     expect(md).not.toContain('undefined')
+    // fix round 1（ruling P2-R4）：渐变、描边宽度各自单列一个类别
+    expect(md).toContain('渐变')
+    expect(md).toContain('描边宽度')
+    // fix round 1：字间距的处理要在规则说明里写清楚
+    expect(md).toContain('字间距目前不参与比对，等设计变量补上字间距后重新确认')
   })
 })
 

@@ -1,16 +1,21 @@
 {
-  "generatedAt": "2026-09-25T23:37:49.187Z",
+  "generatedAt": "2026-09-26T00:03:42.928Z",
   "census": "2026-09-26-proxy",
   "total": {
-    "occurrences": 1727,
-    "covered": 1578,
-    "ratio": 0.9137
+    "occurrences": 1750,
+    "covered": 1601,
+    "ratio": 0.9149
   },
   "byCategory": {
     "color": {
-      "occurrences": 287,
-      "covered": 227,
-      "ratio": 0.7909
+      "occurrences": 252,
+      "covered": 218,
+      "ratio": 0.8651
+    },
+    "gradient": {
+      "occurrences": 35,
+      "covered": 9,
+      "ratio": 0.2571
     },
     "typography": {
       "occurrences": 275,
@@ -26,6 +31,11 @@
       "occurrences": 183,
       "covered": 170,
       "ratio": 0.929
+    },
+    "stroke": {
+      "occurrences": 23,
+      "covered": 23,
+      "ratio": 1
     },
     "shadow": {
       "occurrences": 5,
@@ -491,6 +501,36 @@
         {
           "source": "设计上下文",
           "ref": "关联推荐 / 下划线（25708:143263）"
+        }
+      ]
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "0.5",
+      "count": 19,
+      "status": "exact",
+      "token": "size.0-5",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "Vega / Vega（25708:142952）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "关联一级分类 / Button/_Button Medium（I25708:143255;3036:23841）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "关联推荐 / 标签/营销（I25708:143268;4079:56317;4079:56195;4079:55513）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "关联推荐 / 标签/营销（I25708:143268;4079:56317;4079:56195;4079:55515）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "关联推荐 / 标签/营销（I25708:143269;4079:56317;4079:56195;4079:55513）"
         }
       ]
     },
@@ -1765,6 +1805,28 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/关联推荐/index.tsx / 第68行（src/blocks/关联推荐/index.tsx:68）"
+        }
+      ]
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "1",
+      "count": 3,
+      "status": "exact",
+      "token": "size.1",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "营养成分 / I25708:143097;1041:23396（I25708:143097;1041:23396）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品图标签-单/商品图标签-单.tsx / 第14行（src/components/商品图标签-单/商品图标签-单.tsx:14）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品图标签-单/商品图标签-单.tsx / 第15行（src/components/商品图标签-单/商品图标签-单.tsx:15）"
         }
       ]
     },
@@ -3369,6 +3431,20 @@
         {
           "source": "旧仓库源码",
           "ref": "src/components/叮咚特色/叮咚特色.tsx / 第34行（src/components/叮咚特色/叮咚特色.tsx:34）"
+        }
+      ]
+    },
+    {
+      "group": "size.strokeWeight",
+      "key": "0.6",
+      "count": 1,
+      "status": "snapped",
+      "token": "size.0-5",
+      "distance": 0.1,
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "推荐做法/灵魂菜谱 / 食材图（25708:143161）"
         }
       ]
     },

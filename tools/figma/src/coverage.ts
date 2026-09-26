@@ -17,13 +17,15 @@
 // - 透明度：±0.01（任务简报明确要求；snap-rules.json 里 opacity 是 exact 模式，那是阶段 0 用于
 //   候选阶梯自动归并的规则，本命令按任务简报的要求单独放宽，避免两侧四舍五入精度不同时误判）。
 // - 模糊：沿用 snap-rules.json 的 exact 模式，不做像素容差。
-// - 描边宽度（size.strokeWeight）不计入覆盖率：与节点宽高同属 size.* 族，阶段方案 §3 的决定是
-//   size.* 由组件层检查、不进普查覆盖率；当前清单也没有专门的描边宽度阶梯，勉强比对只会落在
-//   语义不符的 radius/dimension 变量上，产生误导性的「命中」。
-// - 渐变在 byCategory 里并入「颜色」类别：共享接口 C 的 byCategory 只有 color/typography/spacing/
-//   radius/shadow/opacity/blur 七个键，没有单独的 gradient 键；渐变本质上是颜色的一种，因此累加进
-//   颜色类别的分子分母（每条渐变取值自己的判定结果仍完整保留在 values[] 里，group 字段仍是
-//   'gradient'，不会丢信息）。
+// - 字间距目前不参与任何比对（文字比对只看字号+行高+字重）：清单里的文字变量还没有 letterSpacing
+//   字段，等阶段方案 §4.1 补上字间距后需要重新确认这条规则（fix round 1）。
+// - 描边宽度（size.strokeWeight）自成一类（`stroke`），与 size.* 顶层路径段下的全部 dimension
+//   变量按普通尺寸规则（`rules.rules.size`：差 0 精确、≤ 1px 归并）比对——fix round 1（ruling
+//   P2-R4）：不再排除在覆盖率之外；候选池是整个 size.* 族（含 size.icon.* 这类具名变量），不只是
+//   数值阶梯，因为简报明确要求「与 size.* 的 dimension 变量比对」。size.width/size.height（节点
+//   宽高）仍然不计入覆盖率——阶段方案 §3 的决定只针对宽高：它们是布局结果，不是设计变量取值。
+// - 渐变自成一类（`gradient`，fix round 1 起不再并入颜色）：共享接口 C 的 byCategory 现在有
+//   color/gradient/typography/spacing/radius/stroke/shadow/opacity/blur 九个键。
 // - 原始值（tier: 'primitive'）、`app` 层级、已弃用（`deprecated` 存在）的变量不参与比对
 //   （ruling P2-R2；`app`/`deprecated` 字段由阶段 2 任务 4 加，这里提前做前向兼容）。
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -218,7 +220,7 @@ function matchExactKey(key: string, candidates: Candidate<string>[]): Verdict {
 const OPACITY_RULE: NumericRule = { mode: 'abs', max: 0.01 }
 
 // ── 共享接口 C ────────────────────────────────────────────────────
-export type CoverageCategory = 'color' | 'typography' | 'spacing' | 'radius' | 'shadow' | 'opacity' | 'blur'
+export type CoverageCategory = 'color' | 'gradient' | 'typography' | 'spacing' | 'radius' | 'stroke' | 'shadow' | 'opacity' | 'blur'
 export type CoverageStatus = 'exact' | 'snapped' | 'exception' | 'uncovered'
 
 export interface CoverageStat { occurrences: number; covered: number; ratio: number }
@@ -275,9 +277,13 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
   const radiusTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'radius').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const blurTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'blur').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const opacityTokens: Candidate<number>[] = usable.filter((t) => t.type === 'number' && topSegment(t.path) === 'opacity').map((t) => ({ path: t.path, value: tokenNumberValue(t) }))
+  // fix round 1（ruling P2-R4）：描边宽度按 size.* 的全部 dimension 变量比对（既有数值阶梯
+  // size.0-5/size.1/…，也有 size.icon.24 这类具名变量），不再排除在覆盖率之外。
+  const strokeTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'size').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
 
   const byCategory: Record<CoverageCategory, CoverageStat> = {
-    color: zeroStat(), typography: zeroStat(), spacing: zeroStat(), radius: zeroStat(), shadow: zeroStat(), opacity: zeroStat(), blur: zeroStat(),
+    color: zeroStat(), gradient: zeroStat(), typography: zeroStat(), spacing: zeroStat(), radius: zeroStat(),
+    stroke: zeroStat(), shadow: zeroStat(), opacity: zeroStat(), blur: zeroStat(),
   }
   const outputValues: CoverageValue[] = []
 
@@ -285,11 +291,10 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
     let category: CoverageCategory
     let verdict: Verdict
     switch (stat.group) {
-      // size.* 族（宽高与描边宽度，阶段方案 §3 由组件层检查）、圆角平滑度（设计上下文不含这个
-      // 字段，真实普查数据目前也不会出现这个分组）：本命令不计入覆盖率，直接跳过这条取值。
+      // size.width/size.height（节点宽高）、smoothing（圆角平滑度，设计上下文不含这个字段，
+      // 真实普查数据目前也不会出现这个分组）：本命令不计入覆盖率，直接跳过这条取值。
       case 'size.width':
       case 'size.height':
-      case 'size.strokeWeight':
       case 'smoothing':
         continue
       case 'color':
@@ -297,9 +302,12 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         verdict = matchColor(stat.value as ColorValue, colorTokens, rules)
         break
       case 'gradient':
-        // byCategory 没有单独的 gradient 键，并入颜色类别（见文件顶部说明）
-        category = 'color'
+        category = 'gradient'
         verdict = matchExactKey(stat.key, gradientTokens)
+        break
+      case 'size.strokeWeight':
+        category = 'stroke'
+        verdict = matchNumeric(stat.value as number, strokeTokens, rules.rules.size)
         break
       case 'typography':
         category = 'typography'
@@ -326,7 +334,7 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         verdict = matchNumeric(stat.value as number, blurTokens, rules.rules.blur)
         break
       default: {
-        // ScaleGroup 只有 12 种取值，上面 4 个 continue 分支 + 8 个判定分支已经穷尽；这里的
+        // ScaleGroup 只有 12 种取值，上面 3 个 continue 分支 + 9 个判定分支已经穷尽；这里的
         // 类型标注让「以后新增一种分组却忘了在这里处理」在编译期就报错，而不是悄悄漏计。
         const exhaustive: never = stat.group
         throw new Error(`未处理的普查分组：${String(exhaustive)}`)
@@ -389,15 +397,34 @@ export function loadAcceptedExceptionKeys(root: string): Set<string> {
   return acceptedExceptionKeysFrom(all)
 }
 
-// ── 默认普查目录：governance/census/ 下按目录名降序取最新一个 ─────────────
+// ── 默认普查目录：governance/census/ 下取「最新」一个 ─────────────────
+// fix round 1（Important）：不能把整个目录名当字符串直接降序比较——'2026-09-26-proxy' 会排在
+// '2026-09-26' 前面（多出的 '-proxy' 让它在字典序上「更大」），但两者其实是同一天。规则改成：
+// 1. 先比较解析出的 YYYY-MM-DD 日期，日期新的赢；
+// 2. 日期相同时，无后缀的（REST 普查）赢——Figma 令牌到位后，同一天可能先有旧的代理普查、
+//    当天又补跑了更可信的 REST 普查，这种情况必须选 REST；
+// 3. 日期相同且都有后缀（如两次代理普查 -proxy、-proxy-2）时，按后缀字典序降序，
+//    与 run.ts 的 pickCensusDir 用 -2/-3… 处理同目录冲突的约定一致（数字越大越新）。
+interface ParsedCensusDirName { name: string; date: string; suffix: string }
+
+function parseCensusDirName(name: string): ParsedCensusDirName | null {
+  const m = /^(\d{4}-\d{2}-\d{2})(-.*)?$/.exec(name)
+  return m ? { name, date: m[1]!, suffix: m[2] ?? '' } : null
+}
+
 export function findLatestCensusDir(censusRoot: string): string {
   if (!existsSync(censusRoot)) throw new Error(`普查根目录不存在：${censusRoot}`)
-  const names = readdirSync(censusRoot, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && /^\d{4}-\d{2}-\d{2}(-.+)?$/.test(e.name))
-    .map((e) => e.name)
-    .sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
-  if (names.length === 0) throw new Error(`${censusRoot} 下没有普查目录（形如 governance/census/2026-09-26-proxy/）`)
-  return names[0]!
+  const parsed = readdirSync(censusRoot, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => parseCensusDirName(e.name))
+    .filter((p): p is ParsedCensusDirName => p !== null)
+  if (parsed.length === 0) throw new Error(`${censusRoot} 下没有普查目录（形如 governance/census/2026-09-26-proxy/）`)
+  parsed.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1
+    if ((a.suffix === '') !== (b.suffix === '')) return a.suffix === '' ? -1 : 1
+    return a.suffix < b.suffix ? 1 : a.suffix > b.suffix ? -1 : 0
+  })
+  return parsed[0]!.name
 }
 
 // ── CLI 用的编排函数：读普查目录 + 设计变量清单，写 coverage.json / coverage.md ──────
