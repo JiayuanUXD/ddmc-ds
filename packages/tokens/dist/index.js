@@ -171,7 +171,9 @@ export const vars = {
   },
   "memberBadge": {
     "numberText": "var(--member-badge-number-text)",
-    "unitText": "var(--member-badge-unit-text)"
+    "numberTextLetterSpacing": "var(--member-badge-number-text-letter-spacing)",
+    "unitText": "var(--member-badge-unit-text)",
+    "unitTextLetterSpacing": "var(--member-badge-unit-text-letter-spacing)"
   },
   "mindBelt": {
     "height": "var(--mind-belt-height)"
@@ -213,6 +215,7 @@ export const vars = {
     "imageBadgeShadow": "var(--product-card-image-badge-shadow)",
     "imageBadgeText": "var(--product-card-image-badge-text)",
     "imageBadgeTextStyle": "var(--product-card-image-badge-text-style)",
+    "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
     "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
     "lightGreenBadgeBg": "var(--product-card-light-green-badge-bg)",
     "orderCountText": "var(--product-card-order-count-text)",
@@ -259,8 +262,10 @@ export const vars = {
     "surgeBg": "var(--promo-bar-surge-bg)",
     "surgeBorder": "var(--promo-bar-surge-border)",
     "surgeLabelText": "var(--promo-bar-surge-label-text)",
+    "surgeLabelTextLetterSpacing": "var(--promo-bar-surge-label-text-letter-spacing)",
     "surgeText": "var(--promo-bar-surge-text)",
     "topLabelText": "var(--promo-bar-top-label-text)",
+    "topLabelTextLetterSpacing": "var(--promo-bar-top-label-text-letter-spacing)",
     "topTagBg": "var(--promo-bar-top-tag-bg)",
     "topTagText": "var(--promo-bar-top-tag-text)"
   },
@@ -269,7 +274,8 @@ export const vars = {
     "cardBgGradient2": "var(--quality-traceability-card-bg-gradient-2)",
     "titleGradientBase": "var(--quality-traceability-title-gradient-base)",
     "titleGradientOverlay": "var(--quality-traceability-title-gradient-overlay)",
-    "titleText": "var(--quality-traceability-title-text)"
+    "titleText": "var(--quality-traceability-title-text)",
+    "titleTextLetterSpacing": "var(--quality-traceability-title-text-letter-spacing)"
   },
   "radius": {
     "0": "var(--radius-0)",
@@ -1318,16 +1324,7 @@ export const values = {
     "topTagText": "#FFF9E8"
   },
   "qualityTraceability": {
-    "cardBgGradient1": [
-      {
-        "color": "rgba(255,255,255,0.4)",
-        "position": 0
-      },
-      {
-        "color": "rgba(255,255,255,0.4)",
-        "position": 1
-      }
-    ],
+    "cardBgGradient1": "rgba(255,255,255,0.4)",
     "cardBgGradient2": [
       {
         "color": "#ECFEF3",
@@ -1348,16 +1345,7 @@ export const values = {
         "position": 1
       }
     ],
-    "titleGradientOverlay": [
-      {
-        "color": "rgba(0,0,0,0.6)",
-        "position": 0
-      },
-      {
-        "color": "rgba(0,0,0,0.6)",
-        "position": 1
-      }
-    ],
+    "titleGradientOverlay": "rgba(0,0,0,0.6)",
     "titleText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "13px",
@@ -1890,16 +1878,7 @@ export const values = {
       "lineHeight": "11px",
       "fontWeight": 700
     },
-    "moduleBgBase": [
-      {
-        "color": "#FFFFFF",
-        "position": 0
-      },
-      {
-        "color": "#FFFFFF",
-        "position": 1
-      }
-    ],
+    "moduleBgBase": "#FFFFFF",
     "moduleBgFade": [
       {
         "color": "#FFD8D8",
@@ -3104,16 +3083,7 @@ export const values = {
       "topTagText": "#FFF9E8"
     },
     "qualityTraceability": {
-      "cardBgGradient1": [
-        {
-          "color": "rgba(255,255,255,0.4)",
-          "position": 0
-        },
-        {
-          "color": "rgba(255,255,255,0.4)",
-          "position": 1
-        }
-      ],
+      "cardBgGradient1": "rgba(255,255,255,0.4)",
       "cardBgGradient2": [
         {
           "color": "#ECFEF3",
@@ -3134,16 +3104,7 @@ export const values = {
           "position": 1
         }
       ],
-      "titleGradientOverlay": [
-        {
-          "color": "rgba(0,0,0,0.6)",
-          "position": 0
-        },
-        {
-          "color": "rgba(0,0,0,0.6)",
-          "position": 1
-        }
-      ],
+      "titleGradientOverlay": "rgba(0,0,0,0.6)",
       "titleText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "13px",
@@ -3315,16 +3276,7 @@ export const values = {
         "lineHeight": "11px",
         "fontWeight": 700
       },
-      "moduleBgBase": [
-        {
-          "color": "#FFFFFF",
-          "position": 0
-        },
-        {
-          "color": "#FFFFFF",
-          "position": 1
-        }
-      ],
+      "moduleBgBase": "#FFFFFF",
       "moduleBgFade": [
         {
           "color": "#FFD8D8",

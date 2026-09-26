@@ -33,6 +33,7 @@
       "brand-subtle": {
         "$type": "color",
         "$value": "{color.brand.subtle}",
+        "$description": "品牌色·浅底背景，用于品牌相关的浅色背景区块；单独生成 bg-brand-subtle 工具类（见 README「工具类冲突与解决」）",
         "$extensions": {
           "com.ddmc": {
             "label": "背景·品牌·浅",
@@ -47,6 +48,7 @@
       "card": {
         "$type": "color",
         "$value": "{color.white.1000}",
+        "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应 DESIGN.md bg-card）",
         "$extensions": {
           "com.ddmc": {
             "label": "背景·卡片",
@@ -76,6 +78,7 @@
       "page": {
         "$type": "color",
         "$value": "{color.neutral.50}",
+        "$description": "页面级背景色，用于页面最底层背景（对应 DESIGN.md bg-page）",
         "$extensions": {
           "com.ddmc": {
             "label": "背景·页面",
@@ -107,6 +110,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.neutral.100}",
+        "$description": "默认描边/分隔线颜色",
         "$extensions": {
           "com.ddmc": {
             "label": "描边·默认",
@@ -121,6 +125,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{color.neutral.50}",
+        "$description": "浅色描边/分隔线颜色，用于比默认描边更弱的分隔场景",
         "$extensions": {
           "com.ddmc": {
             "label": "描边·浅",
@@ -137,6 +142,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.green.500}",
+        "$description": "品牌主色，用于主操作按钮、选中态等核心品牌场景",
         "$extensions": {
           "com.ddmc": {
             "label": "品牌·默认",
@@ -151,6 +157,7 @@
       "pressed": {
         "$type": "color",
         "$value": "{color.green.700}",
+        "$description": "品牌主色·按下态",
         "$extensions": {
           "com.ddmc": {
             "label": "品牌·按下",
@@ -165,6 +172,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{color.green.50}",
+        "$description": "品牌主色·浅底，用于品牌相关的浅色背景",
         "$extensions": {
           "com.ddmc": {
             "label": "品牌·浅",
@@ -181,6 +189,7 @@
       "brand": {
         "$type": "color",
         "$value": "{color.brand.default}",
+        "$description": "品牌色图标，用于强调/选中态的图标",
         "$extensions": {
           "com.ddmc": {
             "label": "图标·品牌",
@@ -195,6 +204,7 @@
       "inverse": {
         "$type": "color",
         "$value": "{color.white.1000}",
+        "$description": "图标层级·反白，与 color.text.inverse 平行，用于深色底上的图标",
         "$extensions": {
           "com.ddmc": {
             "label": "图标·反白",
@@ -209,6 +219,7 @@
       "primary": {
         "$type": "color",
         "$value": "{color.neutral.900}",
+        "$description": "图标层级·主要，与 color.text.primary 平行",
         "$extensions": {
           "com.ddmc": {
             "label": "图标·主要",
@@ -223,6 +234,7 @@
       "secondary": {
         "$type": "color",
         "$value": "{color.neutral.700}",
+        "$description": "图标层级·次要，与 color.text.secondary 平行",
         "$extensions": {
           "com.ddmc": {
             "label": "图标·次要",
@@ -237,6 +249,7 @@
       "tertiary": {
         "$type": "color",
         "$value": "{color.neutral.500}",
+        "$description": "图标层级·辅助，与 color.text.tertiary 平行",
         "$extensions": {
           "com.ddmc": {
             "label": "图标·辅助",
@@ -253,6 +266,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.member-green.500}",
+        "$description": "会员主色，用于会员相关的强调场景",
         "$extensions": {
           "com.ddmc": {
             "label": "会员·默认",
@@ -267,6 +281,7 @@
       "gold": {
         "$type": "color",
         "$value": "{color.member-gold.500}",
+        "$description": "会员金色，用于会员卡片等金色强调场景",
         "$extensions": {
           "com.ddmc": {
             "label": "会员·金",
@@ -281,6 +296,7 @@
       "pressed": {
         "$type": "color",
         "$value": "{color.member-green.700}",
+        "$description": "会员主色·按下态",
         "$extensions": {
           "com.ddmc": {
             "label": "会员·按下",
@@ -295,6 +311,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{color.member-green.50}",
+        "$description": "会员主色·浅底",
         "$extensions": {
           "com.ddmc": {
             "label": "会员·浅",
@@ -309,6 +326,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.member-green.700}",
+        "$description": "会员相关文字颜色",
         "$extensions": {
           "com.ddmc": {
             "label": "会员·文字",
@@ -541,6 +559,7 @@
       "disabled": {
         "$type": "color",
         "$value": "{color.neutral.300}",
+        "$description": "文字层级·禁用态，用于禁用控件上的文字",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·禁用",
@@ -555,6 +574,7 @@
       "inverse": {
         "$type": "color",
         "$value": "{color.white.1000}",
+        "$description": "文字层级·反白，用于深色底（如按钮、标签）上的文字",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·反白",
@@ -584,6 +604,7 @@
       "primary": {
         "$type": "color",
         "$value": "{color.neutral.900}",
+        "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应 DESIGN.md 颜色使用原则的文字层级）",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·主要",
@@ -598,6 +619,7 @@
       "secondary": {
         "$type": "color",
         "$value": "{color.neutral.700}",
+        "$description": "文字层级·次要，用于辅助说明文字（对应 DESIGN.md 颜色使用原则的文字层级）",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·次要",
@@ -612,6 +634,7 @@
       "tertiary": {
         "$type": "color",
         "$value": "{color.neutral.500}",
+        "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应 DESIGN.md 颜色使用原则的文字层级）",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·辅助",
@@ -799,6 +822,7 @@
     "0": {
       "$type": "dimension",
       "$value": "{dimension.0}",
+      "$description": "圆角阶梯，别名 dimension.0；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·0",
@@ -810,6 +834,7 @@
     "1": {
       "$type": "dimension",
       "$value": "{dimension.1}",
+      "$description": "圆角阶梯，别名 dimension.1；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·1",
@@ -821,6 +846,7 @@
     "2": {
       "$type": "dimension",
       "$value": "{dimension.2}",
+      "$description": "圆角阶梯，别名 dimension.2；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·2",
@@ -832,6 +858,7 @@
     "3": {
       "$type": "dimension",
       "$value": "{dimension.3}",
+      "$description": "圆角阶梯，别名 dimension.3；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·3",
@@ -843,6 +870,7 @@
     "4": {
       "$type": "dimension",
       "$value": "{dimension.4}",
+      "$description": "圆角阶梯，别名 dimension.4；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·4",
@@ -854,6 +882,7 @@
     "5": {
       "$type": "dimension",
       "$value": "{dimension.5}",
+      "$description": "圆角阶梯，别名 dimension.5；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·5",
@@ -865,6 +894,7 @@
     "6": {
       "$type": "dimension",
       "$value": "{dimension.6}",
+      "$description": "圆角阶梯，别名 dimension.6；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·6",
@@ -876,6 +906,7 @@
     "8": {
       "$type": "dimension",
       "$value": "{dimension.8}",
+      "$description": "圆角阶梯，别名 dimension.8；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·8",
@@ -887,6 +918,7 @@
     "9": {
       "$type": "dimension",
       "$value": "{dimension.9}",
+      "$description": "圆角阶梯，别名 dimension.9；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·9",
@@ -898,6 +930,7 @@
     "10": {
       "$type": "dimension",
       "$value": "{dimension.10}",
+      "$description": "圆角阶梯，别名 dimension.10；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·10",
@@ -909,6 +942,7 @@
     "12": {
       "$type": "dimension",
       "$value": "{dimension.12}",
+      "$description": "圆角阶梯，别名 dimension.12；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·12",
@@ -920,6 +954,7 @@
     "14": {
       "$type": "dimension",
       "$value": "{dimension.14}",
+      "$description": "圆角阶梯，别名 dimension.14；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·14",
@@ -931,6 +966,7 @@
     "15": {
       "$type": "dimension",
       "$value": "{dimension.15}",
+      "$description": "圆角阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·15",
@@ -942,6 +978,7 @@
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
+      "$description": "圆角阶梯，别名 dimension.16；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·16",
@@ -953,6 +990,7 @@
     "18": {
       "$type": "dimension",
       "$value": "{dimension.18}",
+      "$description": "圆角阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·18",
@@ -964,6 +1002,7 @@
     "20": {
       "$type": "dimension",
       "$value": "{dimension.20}",
+      "$description": "圆角阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·20",
@@ -975,6 +1014,7 @@
     "24": {
       "$type": "dimension",
       "$value": "{dimension.24}",
+      "$description": "圆角阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·24",
@@ -986,6 +1026,7 @@
     "28": {
       "$type": "dimension",
       "$value": "{dimension.28}",
+      "$description": "圆角阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·28",
@@ -997,6 +1038,7 @@
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
+      "$description": "圆角阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·30",
@@ -1008,6 +1050,7 @@
     "32": {
       "$type": "dimension",
       "$value": "{dimension.32}",
+      "$description": "圆角阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·32",
@@ -1019,6 +1062,7 @@
     "36": {
       "$type": "dimension",
       "$value": "{dimension.36}",
+      "$description": "圆角阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·36",
@@ -1030,6 +1074,7 @@
     "42": {
       "$type": "dimension",
       "$value": "{dimension.42}",
+      "$description": "圆角阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·42",
@@ -1041,6 +1086,7 @@
     "44": {
       "$type": "dimension",
       "$value": "{dimension.44}",
+      "$description": "圆角阶梯，别名 dimension.44；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·44",
@@ -1052,6 +1098,7 @@
     "72": {
       "$type": "dimension",
       "$value": "{dimension.72}",
+      "$description": "圆角阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·72",
@@ -1063,6 +1110,7 @@
     "0-5": {
       "$type": "dimension",
       "$value": "{dimension.0-5}",
+      "$description": "圆角阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·0-5",
@@ -1074,6 +1122,7 @@
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
+      "$description": "圆角阶梯，别名 dimension.1-5；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·1-5",
@@ -1123,6 +1172,7 @@
     "0": {
       "$type": "dimension",
       "$value": "{dimension.0}",
+      "$description": "尺寸阶梯，别名 dimension.0；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·0",
@@ -1134,6 +1184,7 @@
     "1": {
       "$type": "dimension",
       "$value": "{dimension.1}",
+      "$description": "尺寸阶梯，别名 dimension.1；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·1",
@@ -1145,6 +1196,7 @@
     "2": {
       "$type": "dimension",
       "$value": "{dimension.2}",
+      "$description": "尺寸阶梯，别名 dimension.2；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·2",
@@ -1156,6 +1208,7 @@
     "3": {
       "$type": "dimension",
       "$value": "{dimension.3}",
+      "$description": "尺寸阶梯，别名 dimension.3；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·3",
@@ -1167,6 +1220,7 @@
     "4": {
       "$type": "dimension",
       "$value": "{dimension.4}",
+      "$description": "尺寸阶梯，别名 dimension.4；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·4",
@@ -1178,6 +1232,7 @@
     "5": {
       "$type": "dimension",
       "$value": "{dimension.5}",
+      "$description": "尺寸阶梯，别名 dimension.5；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·5",
@@ -1189,6 +1244,7 @@
     "6": {
       "$type": "dimension",
       "$value": "{dimension.6}",
+      "$description": "尺寸阶梯，别名 dimension.6；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·6",
@@ -1200,6 +1256,7 @@
     "8": {
       "$type": "dimension",
       "$value": "{dimension.8}",
+      "$description": "尺寸阶梯，别名 dimension.8；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·8",
@@ -1211,6 +1268,7 @@
     "9": {
       "$type": "dimension",
       "$value": "{dimension.9}",
+      "$description": "尺寸阶梯，别名 dimension.9；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·9",
@@ -1222,6 +1280,7 @@
     "10": {
       "$type": "dimension",
       "$value": "{dimension.10}",
+      "$description": "尺寸阶梯，别名 dimension.10；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·10",
@@ -1233,6 +1292,7 @@
     "12": {
       "$type": "dimension",
       "$value": "{dimension.12}",
+      "$description": "尺寸阶梯，别名 dimension.12；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·12",
@@ -1244,6 +1304,7 @@
     "14": {
       "$type": "dimension",
       "$value": "{dimension.14}",
+      "$description": "尺寸阶梯，别名 dimension.14；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·14",
@@ -1255,6 +1316,7 @@
     "15": {
       "$type": "dimension",
       "$value": "{dimension.15}",
+      "$description": "尺寸阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·15",
@@ -1266,6 +1328,7 @@
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
+      "$description": "尺寸阶梯，别名 dimension.16；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·16",
@@ -1277,6 +1340,7 @@
     "18": {
       "$type": "dimension",
       "$value": "{dimension.18}",
+      "$description": "尺寸阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·18",
@@ -1288,6 +1352,7 @@
     "20": {
       "$type": "dimension",
       "$value": "{dimension.20}",
+      "$description": "尺寸阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·20",
@@ -1299,6 +1364,7 @@
     "24": {
       "$type": "dimension",
       "$value": "{dimension.24}",
+      "$description": "尺寸阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·24",
@@ -1310,6 +1376,7 @@
     "28": {
       "$type": "dimension",
       "$value": "{dimension.28}",
+      "$description": "尺寸阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·28",
@@ -1321,6 +1388,7 @@
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
+      "$description": "尺寸阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·30",
@@ -1332,6 +1400,7 @@
     "32": {
       "$type": "dimension",
       "$value": "{dimension.32}",
+      "$description": "尺寸阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·32",
@@ -1343,6 +1412,7 @@
     "36": {
       "$type": "dimension",
       "$value": "{dimension.36}",
+      "$description": "尺寸阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·36",
@@ -1354,6 +1424,7 @@
     "42": {
       "$type": "dimension",
       "$value": "{dimension.42}",
+      "$description": "尺寸阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·42",
@@ -1365,6 +1436,7 @@
     "44": {
       "$type": "dimension",
       "$value": "{dimension.44}",
+      "$description": "尺寸阶梯，别名 dimension.44；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·44",
@@ -1376,6 +1448,7 @@
     "72": {
       "$type": "dimension",
       "$value": "{dimension.72}",
+      "$description": "尺寸阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·72",
@@ -1387,6 +1460,7 @@
     "0-5": {
       "$type": "dimension",
       "$value": "{dimension.0-5}",
+      "$description": "尺寸阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·0-5",
@@ -1398,6 +1472,7 @@
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
+      "$description": "尺寸阶梯，别名 dimension.1-5；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "尺寸·1-5",
@@ -1475,6 +1550,7 @@
     "0": {
       "$type": "dimension",
       "$value": "{dimension.0}",
+      "$description": "间距阶梯，别名 dimension.0；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·0",
@@ -1486,6 +1562,7 @@
     "1": {
       "$type": "dimension",
       "$value": "{dimension.1}",
+      "$description": "间距阶梯，别名 dimension.1；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·1",
@@ -1497,6 +1574,7 @@
     "2": {
       "$type": "dimension",
       "$value": "{dimension.2}",
+      "$description": "间距阶梯，别名 dimension.2；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·2",
@@ -1508,6 +1586,7 @@
     "3": {
       "$type": "dimension",
       "$value": "{dimension.3}",
+      "$description": "间距阶梯，别名 dimension.3；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·3",
@@ -1519,6 +1598,7 @@
     "4": {
       "$type": "dimension",
       "$value": "{dimension.4}",
+      "$description": "间距阶梯，别名 dimension.4；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·4",
@@ -1530,6 +1610,7 @@
     "5": {
       "$type": "dimension",
       "$value": "{dimension.5}",
+      "$description": "间距阶梯，别名 dimension.5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·5",
@@ -1541,6 +1622,7 @@
     "6": {
       "$type": "dimension",
       "$value": "{dimension.6}",
+      "$description": "间距阶梯，别名 dimension.6；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·6",
@@ -1552,6 +1634,7 @@
     "8": {
       "$type": "dimension",
       "$value": "{dimension.8}",
+      "$description": "间距阶梯，别名 dimension.8；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·8",
@@ -1563,6 +1646,7 @@
     "9": {
       "$type": "dimension",
       "$value": "{dimension.9}",
+      "$description": "间距阶梯，别名 dimension.9；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·9",
@@ -1574,6 +1658,7 @@
     "10": {
       "$type": "dimension",
       "$value": "{dimension.10}",
+      "$description": "间距阶梯，别名 dimension.10；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·10",
@@ -1585,6 +1670,7 @@
     "12": {
       "$type": "dimension",
       "$value": "{dimension.12}",
+      "$description": "间距阶梯，别名 dimension.12；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·12",
@@ -1596,6 +1682,7 @@
     "14": {
       "$type": "dimension",
       "$value": "{dimension.14}",
+      "$description": "间距阶梯，别名 dimension.14；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·14",
@@ -1607,6 +1694,7 @@
     "15": {
       "$type": "dimension",
       "$value": "{dimension.15}",
+      "$description": "间距阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·15",
@@ -1618,6 +1706,7 @@
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
+      "$description": "间距阶梯，别名 dimension.16；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·16",
@@ -1629,6 +1718,7 @@
     "18": {
       "$type": "dimension",
       "$value": "{dimension.18}",
+      "$description": "间距阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·18",
@@ -1640,6 +1730,7 @@
     "20": {
       "$type": "dimension",
       "$value": "{dimension.20}",
+      "$description": "间距阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·20",
@@ -1651,6 +1742,7 @@
     "24": {
       "$type": "dimension",
       "$value": "{dimension.24}",
+      "$description": "间距阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·24",
@@ -1662,6 +1754,7 @@
     "28": {
       "$type": "dimension",
       "$value": "{dimension.28}",
+      "$description": "间距阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·28",
@@ -1673,6 +1766,7 @@
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
+      "$description": "间距阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·30",
@@ -1684,6 +1778,7 @@
     "32": {
       "$type": "dimension",
       "$value": "{dimension.32}",
+      "$description": "间距阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·32",
@@ -1707,6 +1802,7 @@
     "36": {
       "$type": "dimension",
       "$value": "{dimension.36}",
+      "$description": "间距阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·36",
@@ -1718,6 +1814,7 @@
     "42": {
       "$type": "dimension",
       "$value": "{dimension.42}",
+      "$description": "间距阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·42",
@@ -1729,6 +1826,7 @@
     "44": {
       "$type": "dimension",
       "$value": "{dimension.44}",
+      "$description": "间距阶梯，别名 dimension.44；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·44",
@@ -1740,6 +1838,7 @@
     "72": {
       "$type": "dimension",
       "$value": "{dimension.72}",
+      "$description": "间距阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·72",
@@ -1751,6 +1850,7 @@
     "0-5": {
       "$type": "dimension",
       "$value": "{dimension.0-5}",
+      "$description": "间距阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·0-5",
@@ -1762,6 +1862,7 @@
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
+      "$description": "间距阶梯，别名 dimension.1-5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·1-5",

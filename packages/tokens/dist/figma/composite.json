@@ -103,10 +103,10 @@
         },
         {
           "color": "#FFA439",
-          "position": 1.1095
+          "position": 1
         }
       ],
-      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用",
+      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·去使用/立即领取按钮背景渐变",
@@ -211,7 +211,7 @@
           "position": 0.635
         }
       ],
-      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置",
+      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·普通券左侧背景渐变",
@@ -984,7 +984,7 @@
           "position": 0.3397
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（同 dim-gradient-top 的第二层 `linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%)`，第 11 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（同 dim-gradient-top 的第二层 `linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%)`，第 11 行）；规划阶段 4 落地。角度 176.21 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·底部压暗渐变",
@@ -1006,7 +1006,7 @@
           "position": 0.8412
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，src/blocks/商品主图区/index.tsx 第 10 行，深绿色 #00291B 半透明，色板无精确对应，源码注释标为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。「商品主图区」是商详楼层，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，src/blocks/商品主图区/index.tsx 第 10 行，深绿色 #00291B 半透明，色板无精确对应，源码注释标为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。「商品主图区」是商详楼层，规划阶段 4 落地。角度 178.04 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·顶部压暗渐变",
@@ -1142,28 +1142,6 @@
     }
   },
   "quality-traceability": {
-    "card-bg-gradient-1": {
-      "$type": "gradient",
-      "$value": [
-        {
-          "color": "rgba(255,255,255,0.4)",
-          "position": 0
-        },
-        {
-          "color": "rgba(255,255,255,0.4)",
-          "position": 1
-        }
-      ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，第 10 行；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·卡片白色叠加层",
-          "provisional": true,
-          "figmaPath": "quality-traceability/card-bg-gradient-1",
-          "angle": 90
-        }
-      }
-    },
     "card-bg-gradient-2": {
       "$type": "gradient",
       "$value": [
@@ -1173,10 +1151,10 @@
         },
         {
           "color": "#D9F9E5",
-          "position": 1.0168
+          "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（同 card-bg-gradient-1 的底层浅绿渐变 `linear-gradient(-88.62deg, rgb(236,254,243) 31.842%, rgb(217,249,229) 101.68%)`，第二个色标超过 100%，属于合法 CSS，已按原样还原）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（同 card-bg-gradient-1 的底层浅绿渐变 `linear-gradient(-88.62deg, rgb(236,254,243) 31.842%, rgb(217,249,229) 101.68%)`，第二个色标超过 100%，属于合法 CSS，已按原样还原）；规划阶段 4 落地。第二个色标的 position（1.0168）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·卡片浅绿底色",
@@ -1204,28 +1182,6 @@
           "label": "品控溯源·标题深绿底色",
           "provisional": true,
           "figmaPath": "quality-traceability/title-gradient-base",
-          "angle": 90
-        }
-      }
-    },
-    "title-gradient-overlay": {
-      "$type": "gradient",
-      "$value": [
-        {
-          "color": "rgba(0,0,0,0.6)",
-          "position": 0
-        },
-        {
-          "color": "rgba(0,0,0,0.6)",
-          "position": 1
-        }
-      ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，src/blocks/品控溯源/index.tsx 第 12 行；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例与 ddds 源码两处独立来源印证。「品控溯源」是商详楼层，规划阶段 4 落地",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·标题黑色叠加层",
-          "provisional": true,
-          "figmaPath": "quality-traceability/title-gradient-overlay",
           "angle": 90
         }
       }
@@ -1492,6 +1448,7 @@
           "lineHeight": "{font.line-height.16}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.14：14px/16px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·14",
@@ -1508,6 +1465,7 @@
           "lineHeight": "{font.line-height.18}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.16：16px/18px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·16",
@@ -1524,6 +1482,7 @@
           "lineHeight": "{font.line-height.22}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.18：18px/22px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·18",
@@ -1540,6 +1499,7 @@
           "lineHeight": "{font.line-height.24}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.20：20px/24px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·20",
@@ -1556,6 +1516,7 @@
           "lineHeight": "{font.line-height.28}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.24：24px/28px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·24",
@@ -1572,6 +1533,7 @@
           "lineHeight": "{font.line-height.34}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.28：28px/34px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·28",
@@ -1588,6 +1550,7 @@
           "lineHeight": "{font.line-height.36}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.header.32：32px/36px、字重·中等；用于标题、强调文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·header·32",
@@ -1606,6 +1569,7 @@
           "lineHeight": "{font.line-height.12}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.10：10px/12px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·10",
@@ -1622,6 +1586,7 @@
           "lineHeight": "{font.line-height.16}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.11：11px/16px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·11",
@@ -1638,6 +1603,7 @@
           "lineHeight": "{font.line-height.16}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.12：12px/16px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·12",
@@ -1654,6 +1620,7 @@
           "lineHeight": "{font.line-height.18}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.14：14px/18px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·14",
@@ -1670,6 +1637,7 @@
           "lineHeight": "{font.line-height.22}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.16：16px/22px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·16",
@@ -1686,6 +1654,7 @@
           "lineHeight": "{font.line-height.26}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.18：18px/26px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·18",
@@ -1702,6 +1671,7 @@
           "lineHeight": "{font.line-height.28}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.20：20px/28px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·20",
@@ -1718,6 +1688,7 @@
           "lineHeight": "{font.line-height.34}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.paragraph.24：24px/34px、字重·常规；用于段落长文本，行高比 standard 分组更宽松，适合多行阅读（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·paragraph·24",
@@ -1736,6 +1707,7 @@
           "lineHeight": "{font.line-height.12}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.10：10px/12px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·10",
@@ -1752,6 +1724,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.12：12px/14px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·12",
@@ -1768,6 +1741,7 @@
           "lineHeight": "{font.line-height.16}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.14：14px/16px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·14",
@@ -1784,6 +1758,7 @@
           "lineHeight": "{font.line-height.18}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.16：16px/18px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·16",
@@ -1800,6 +1775,7 @@
           "lineHeight": "{font.line-height.20}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.20：20px/20px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·20",
@@ -1816,6 +1792,7 @@
           "lineHeight": "{font.line-height.28}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.24：24px/28px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·24",
@@ -1832,6 +1809,7 @@
           "lineHeight": "{font.line-height.36}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.28：28px/36px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·28",
@@ -1848,6 +1826,7 @@
           "lineHeight": "{font.line-height.44}",
           "fontWeight": "{font.weight.bold}"
         },
+        "$description": "语义文字样式 text.price.36：36px/44px、字重·粗体；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·36",
@@ -1864,6 +1843,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.medium}"
         },
+        "$description": "语义文字样式 text.price.12-medium：12px/14px、字重·中等；用于价格数字，字族为 font.family.price（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·12-medium",
@@ -1899,6 +1879,7 @@
           "lineHeight": "{font.line-height.10}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.9：9px/10px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·9",
@@ -1915,6 +1896,7 @@
           "lineHeight": "{font.line-height.12}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.10：10px/12px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·10",
@@ -1931,6 +1913,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.11：11px/14px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·11",
@@ -1947,6 +1930,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.12：12px/14px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·12",
@@ -1963,6 +1947,7 @@
           "lineHeight": "{font.line-height.16}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.14：14px/16px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·14",
@@ -1979,6 +1964,7 @@
           "lineHeight": "{font.line-height.18}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.16：16px/18px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·16",
@@ -1995,6 +1981,7 @@
           "lineHeight": "{font.line-height.24}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.20：20px/24px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·20",
@@ -2011,6 +1998,7 @@
           "lineHeight": "{font.line-height.28}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.standard.24：24px/28px、字重·常规；用于正文、说明等通用文字（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·24",
@@ -2046,6 +2034,7 @@
           "lineHeight": "{font.line-height.10}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.strike.10：10px/10px、字重·常规；用于划线原价等删除线文字，通常配合 <s> 标签使用（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·strike·10",
@@ -2062,6 +2051,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.regular}"
         },
+        "$description": "语义文字样式 text.strike.12：12px/14px、字重·常规；用于划线原价等删除线文字，通常配合 <s> 标签使用（docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md 组合文字样式）。",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·strike·12",
@@ -2205,28 +2195,6 @@
           "label": "今日疯抢·倒计时冒号",
           "provisional": true,
           "figmaPath": "today-frenzy/countdown-separator-text"
-        }
-      }
-    },
-    "module-bg-base": {
-      "$type": "gradient",
-      "$value": [
-        {
-          "color": "{color.white.1000}",
-          "position": 0
-        },
-        {
-          "color": "{color.white.1000}",
-          "position": 1
-        }
-      ],
-      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，ddds 写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里，按原样以渐变类型登记而不是简化成纯色）；规划阶段 4 落地",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "今日疯抢·模块纯白底",
-          "provisional": true,
-          "figmaPath": "today-frenzy/module-bg-base",
-          "angle": 90
         }
       }
     },

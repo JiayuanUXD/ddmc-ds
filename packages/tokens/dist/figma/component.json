@@ -751,6 +751,32 @@
       }
     }
   },
+  "quality-traceability": {
+    "card-bg-gradient-1": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.4)",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，第 10 行；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地。final-fix A4：两个色标同色（rgba(255,255,255,0.4) 首尾一致），本质是纯色而不是渐变，改成 $type: color（理由与 title-gradient-overlay 相同：backgroundImage 逗号语法叠加不要求每一层都是真渐变）；本组件尚无任何代码引用，直接改类型不需要走弃用流程",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·卡片白色叠加层",
+          "provisional": true,
+          "figmaPath": "quality-traceability/card-bg-gradient-1"
+        }
+      }
+    },
+    "title-gradient-overlay": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.6)",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，src/blocks/品控溯源/index.tsx 第 12 行；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例与 ddds 源码两处独立来源印证。「品控溯源」是商详楼层，规划阶段 4 落地。final-fix A4：两个色标同色（rgba(0,0,0,0.6) 首尾一致），本质是纯色而不是渐变，原来按 $type: gradient 登记只是为了在 backgroundImage 里跟 title-gradient-base 用逗号语法叠加——但纯色不需要角度、也不应该占用渐变类型，改成 $type: color；本组件尚无任何代码引用这两个变量，直接改类型不需要走弃用流程",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·标题黑色叠加层",
+          "provisional": true,
+          "figmaPath": "quality-traceability/title-gradient-overlay"
+        }
+      }
+    }
+  },
   "review-area": {
     "green-tag-bg": {
       "$type": "color",
@@ -893,6 +919,7 @@
     "pill-height": {
       "$type": "dimension",
       "$value": "37px",
+      "$description": "ddds 状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·灵动岛高度",
@@ -1105,6 +1132,18 @@
     }
   },
   "today-frenzy": {
+    "module-bg-base": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，ddds 写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·模块纯白底",
+          "provisional": true,
+          "figmaPath": "today-frenzy/module-bg-base"
+        }
+      }
+    },
     "original-price-text": {
       "$type": "color",
       "$value": "#C0C0C0",

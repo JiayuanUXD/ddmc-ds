@@ -174,10 +174,10 @@
   --promo-bar-top-label-text-letter-spacing: 0.3px;
   --promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);
   --promo-bar-top-tag-text: #FFF9E8;
-  --quality-traceability-card-bg-gradient-1: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 100%);
+  --quality-traceability-card-bg-gradient-1: rgba(255,255,255,0.4);
   --quality-traceability-card-bg-gradient-2: linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%);
   --quality-traceability-title-gradient-base: linear-gradient(90deg, #007B40 0%, #00924C 100%);
-  --quality-traceability-title-gradient-overlay: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.6) 100%);
+  --quality-traceability-title-gradient-overlay: rgba(0,0,0,0.6);
   --quality-traceability-title-text: 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --quality-traceability-title-text-letter-spacing: 0.6px;
   --radius-0: 0px;
@@ -352,7 +352,7 @@
   --today-frenzy-countdown-digit-bg: linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%);
   --today-frenzy-countdown-digit-text: 500 11px/12px DdmcSans, 'PingFang SC', sans-serif;
   --today-frenzy-countdown-separator-text: 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  --today-frenzy-module-bg-base: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%);
+  --today-frenzy-module-bg-base: #FFFFFF;
   --today-frenzy-module-bg-fade: linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%);
   --today-frenzy-original-price-text: #C0C0C0;
   --today-frenzy-session-text: 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;

@@ -91,7 +91,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（37 个）
+## 渐变（34 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -121,14 +121,11 @@
 | 商品主图区·顶部压暗渐变 | linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%) | product-main-image/dim-gradient-top | 是 |
 | 促销栏·膨胀标签底色渐变 | linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%) | promo-bar/surge-bg | 是 |
 | 促销栏·TOP 标签底色渐变 | linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%) | promo-bar/top-tag-bg | 是 |
-| 品控溯源·卡片白色叠加层 | linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 100%) | quality-traceability/card-bg-gradient-1 | 是 |
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |
 | 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
-| 品控溯源·标题黑色叠加层 | linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.6) 100%) | quality-traceability/title-gradient-overlay | 是 |
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
 | 灵魂菜谱·封面底部压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%) | soul-recipe/cover-dim-gradient | 是 |
 | 灵魂菜谱·灵魂食材条渐变底 | linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%) | soul-recipe/ingredient-bar-gradient | 是 |
 | 标题前标签·新品渐变 | linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%) | title-tag/gradient/new | 是 |
 | 今日疯抢·倒计时数字框底色 | linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%) | today-frenzy/countdown-digit-bg | 是 |
-| 今日疯抢·模块纯白底 | linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%) | today-frenzy/module-bg-base | 是 |
 | 今日疯抢·模块顶部粉色渐隐 | linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%) | today-frenzy/module-bg-fade | 是 |
