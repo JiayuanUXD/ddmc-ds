@@ -1,5 +1,49 @@
 {
   "soul-recipe": {
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFDBB4",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·芯片底色",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D2，final-fix-C 推翻 exception.soul-recipe-illustration-colors 后按 P2-R6 第②类补的未来组件变量）：ddds「灵魂菜谱」推荐做法芯片背景色（食材标签），设计上下文节点 25708:143163；ddds 源码 src/blocks/灵魂菜谱/index.tsx 第 63 行注释「Figma 底 #FFDBB4 / 字 #763900，取最接近 token accentOrange.opacity30 / accentGold.brown1」印证（实现里用近似色 accentOrange.opacity30 顶替，这里按 Figma 精确值登记）。重新核对确认这是卡片本身的 UI 底色（不是插画/封面图的画面颜色），色板无精确对应。「灵魂菜谱」是商详推荐楼层，规划阶段 4 随楼层落地"
+    },
+    "chip-label-text": {
+      "$type": "color",
+      "$value": "#763900",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·芯片文字色",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D2）：与 chip-bg 成对使用的芯片文字色，设计上下文节点 25708:143167；ddds 源码第 63 行同一条注释印证（实现里用近似色 accentGold.brown1 顶替）；色板无精确对应；规划阶段 4 落地"
+    },
+    "description-text": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·说明文字色",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），设计上下文节点 25708:143168；ddds 源码第 69 行注释「Figma 字色 #FFF4CB，取最接近 token accentGoldMember.gold4」印证（实现里用近似色顶替）；色板无精确对应；规划阶段 4 落地"
+    },
+    "image-stroke": {
+      "$type": "color",
+      "$value": "#FFEAD3",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·配图描边色",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」食材图描边色，设计上下文节点 25708:143161；ddds 源码第 58 行注释「Figma 描边 #FFEAD3，取最接近 token accentGold.hover」印证（实现里用近似色 accentGold.hover 顶替）；色板无精确对应；规划阶段 4 落地"
+    },
     "cover-text-shadow": {
       "$type": "shadow",
       "$value": {
