@@ -1,4 +1,4 @@
-// 文档站图标包子集（阶段 3 任务 4 需求 5，相位方案 §4「文档站图标包」）：Icon 组件页按需加载全部
+// 文档站图标包子集（阶段 3 任务 4 需求 5，阶段方案 §4「文档站图标包」）：Icon 组件页按需加载全部
 // 图标（见 src/preview/PreviewComponent.tsx 与 @ddmc-ds/ui/icon-registry），其它页面（含全部
 // 组件/楼层示例预览）只打包整站实际用到的图标——按 packages/{ui,biz,blocks}/src 全部实现与示例
 // 源码、content/ 下的页面配置与模拟数据，提取出与 ICON_NAMES 的交集，构建时把

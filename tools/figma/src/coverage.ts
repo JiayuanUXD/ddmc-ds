@@ -516,7 +516,7 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         category = 'stroke'
         // fix round 2（final-fix-C C1）：strokeWeight 是 snap-rules.json 里单独一档的 exact 模式，
         // 不再借用 size 的 ≤1px 归并（阶段方案 §3、共享 rules.strokeWeight）。单档调用，行为与
-        // 原 matchNumeric 一致（阶段 3 任务 4 需求 1 明确只widen 间距/圆角/透明度/渐变四类，不含
+        // 原 matchNumeric 一致（阶段 3 任务 4 需求 1 明确只放宽间距/圆角/透明度/渐变四类，不含
         // 描边宽度——size.* 家族架构上没有组件层变量，见上面 strokeTokens 定义处注释）。
         verdict = matchNumericTiered(stat.value as number, [strokeTokens], rules.rules.strokeWeight)
         break
