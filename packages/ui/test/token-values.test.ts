@@ -10,8 +10,10 @@ describe('spaceToPx', () => {
   })
 
   it('与 values.space 的字符串取值保持一致（不写死数字，随 tokens 变化）', () => {
+    // final-fix-D（D1）：新增 stack/inline 两个带用途的嵌套对象（元素间距语义），与既有 card/page
+    // 同样排除在这个纯像素阶梯的遍历之外
     for (const key of Object.keys(values.space) as Array<keyof typeof values.space>) {
-      if (key === 'card' || key === 'page') continue
+      if (key === 'card' || key === 'page' || key === 'stack' || key === 'inline') continue
       expect(spaceToPx(key)).toBe(Number.parseFloat(values.space[key]))
     }
   })

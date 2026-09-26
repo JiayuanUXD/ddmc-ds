@@ -1,7 +1,9 @@
 import { values } from '@ddmc-ds/tokens'
 
-/** values.space 的数字阶梯键；排除 "card"/"page" 两个带用途的嵌套对象（不是纯像素阶梯） */
-export type SpaceStep = Exclude<keyof typeof values.space, 'card' | 'page'>
+/** values.space 的数字阶梯键；排除 "card"/"page"/"stack"/"inline" 四个带用途的嵌套对象
+ * （不是纯像素阶梯——final-fix-D D1 新增 stack/inline 两个元素间距语义分组，与既有 card/page
+ * 同样是嵌套对象，一并排除） */
+export type SpaceStep = Exclude<keyof typeof values.space, 'card' | 'page' | 'stack' | 'inline'>
 
 /** values.radius 里的阶梯名/用途名，"smoothing" 不是圆角取值，排除在外 */
 export type RadiusToken = Exclude<keyof typeof values.radius, 'smoothing'>

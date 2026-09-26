@@ -322,6 +322,98 @@
         },
         "$description": "旧仓库白色信息卡内边距 9px（首屏信息区/促销栏/服务栏一致）"
       }
+    },
+    "stack": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{dimension.3}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·极小",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——垂直堆叠元素（如文字行之间、列表项之间）之间的间距，别名 space.3；按代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布补充（3/6/9/12 是最高频的四档，3 出现 63 次），供组件按「纵向排布」的语义直接引用，取值仍是既有阶梯，不新增数值"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.6}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·小",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.6（出现 61 次，次高频）"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.9}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·中",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.9（出现 36 次）"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·纵向堆叠·大",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.12（出现 16 次）"
+      }
+    },
+    "inline": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{dimension.3}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·极小",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——横向排列元素（如图标与文字、行内标签之间）之间的间距，别名 space.3。代理普查的 itemSpacing/gap 取值不区分方向记录（Figma auto-layout 的 itemSpacing、Tailwind 的 gap 都可能用于纵向或横向），space.stack.* 与 space.inline.* 因此共用同一批高频取值（3/6/9/12）——这是同一份间距阶梯按「纵向/横向」两种使用场景各起一个语义别名，取值本身不因方向而不同，与 space.stack.xs 同值不代表两者是重复登记"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.6}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·小",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.6"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.9}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·中",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.9"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "间距·横向排列·大",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.12"
+      }
     }
   }
 }

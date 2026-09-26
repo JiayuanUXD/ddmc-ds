@@ -275,6 +275,17 @@
       },
       "$description": "尺寸阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 size.icon.md 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
     },
+    "0-6": {
+      "$type": "dimension",
+      "$value": "{dimension.0-6}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "尺寸·0-6",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第①类）：按代理普查补充（0.6px 描边宽度广泛复用于至少 3 个不同组件/楼层，见 dimension.0-6 的说明），别名 dimension.0-6；供 size.strokeWeight 比对时作为候选之一。"
+    },
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
@@ -343,6 +354,32 @@
           }
         },
         "$description": "iOS 人机界面指南最小触控尺寸 44pt，ddds 未显式定义，按行业标准补充"
+      }
+    },
+    "avatar": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.44}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·头像·中",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「关联分类」一级分类图 44×44、borderRadius 50%——圆形头像，src/blocks/关联分类/index.tsx 第 23-24 行；设计上下文「一级分类图」节点同一取值印证），别名 size.44/dimension.44。目前只有这一档证据，其余尺寸待后续普查补充"
+      }
+    },
+    "thumbnail": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.36}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "尺寸·缩略图·中",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「灵魂菜谱」食材图 36×36、borderRadius 8、objectFit cover——方形裁切缩略图，与头像的圆形裁切不同，src/blocks/灵魂菜谱/index.tsx 第 59 行；设计上下文「食材图」节点同一取值印证），别名 size.36/dimension.36。目前只有这一档证据，其余尺寸待后续普查补充"
       }
     }
   }
