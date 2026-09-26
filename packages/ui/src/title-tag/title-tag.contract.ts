@@ -9,8 +9,9 @@ export const titleTagContract = defineContract({
   label: '标题前标签',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商品标题前的彩色业务标签（疯抢/预售等），颜色和文字业务锁定、不可分离',
+  source: 'packages/ui/src/title-tag',
   props: z.object({
     type: z.enum(TYPES).meta({
       label: '类型',
@@ -21,7 +22,6 @@ export const titleTagContract = defineContract({
       label: '尺寸',
       description: 'small=商品卡片（10px），large=商品详情页（12px）；默认 small',
     }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
   variants: [
     { name: 'frenzy', label: '疯抢', props: { type: 'frenzy' } },

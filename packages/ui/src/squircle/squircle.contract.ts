@@ -12,8 +12,9 @@ export const squircleContract = defineContract({
   label: '超椭圆',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '平滑圆角（iOS 连续圆角）容器，按自身渲染尺寸裁切子内容',
+  source: 'packages/ui/src/squircle',
   props: z.object({
     radius: z.enum(RADIUS_TOKENS).meta({
       label: '圆角',
@@ -25,7 +26,6 @@ export const squircleContract = defineContract({
       .max(1)
       .optional()
       .meta({ label: '平滑度', description: '0~1，默认取 values.radius.smoothing' }),
-    className: z.string().optional().meta({ label: '类名' }),
     children: z.custom<ReactNode>().optional().meta({ label: '子节点' }),
   }),
 })

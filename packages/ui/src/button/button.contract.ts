@@ -9,8 +9,9 @@ export const buttonContract = defineContract({
   label: '按钮',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '页面或弹窗中需要用户触发主流程操作时使用的通用按钮',
+  source: 'packages/ui/src/button',
   props: z.object({
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
@@ -27,14 +28,13 @@ export const buttonContract = defineContract({
     iconLeft: z.custom<unknown>().optional().meta({ label: '左侧图标', description: '必须传 <Icon> 元素' }),
     iconRight: z.custom<unknown>().optional().meta({ label: '右侧图标', description: '必须传 <Icon> 元素' }),
     disabled: z.boolean().optional().meta({ label: '禁用', description: '禁用态置灰且不触发 onPress' }),
-    onPress: z.custom<() => void>().optional().meta({ label: '点击回调' }),
     'aria-label': z.string().optional().meta({
       label: '无障碍名称',
       description: '内容只有图标、没有可读文字时必须传，供屏幕阅读器朗读；有文案子节点时可不传',
     }),
     children: z.custom<unknown>().optional().meta({ label: '按钮文案' }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
+  callbacks: [{ name: 'onPress', label: '点击回调' }],
   variants: [
     { name: 'primary-xlarge', label: '主要·超大（底部固定操作栏）', props: { variant: 'primary', size: 'xlarge', fullWidth: true } },
     { name: 'primary-large', label: '主要·大（弹窗/卡片内主操作）', props: { variant: 'primary', size: 'large' } },
@@ -44,6 +44,8 @@ export const buttonContract = defineContract({
     { name: 'primary-small', label: '主要·小（紧凑布局）', props: { variant: 'primary', size: 'small' } },
     { name: 'disabled', label: '禁用态', props: { variant: 'primary', size: 'large', disabled: true } },
   ],
-  states: ['default', 'disabled'],
-  events: [{ name: 'press', label: '点击' }],
+  states: [
+    { name: 'default', label: '默认' },
+    { name: 'disabled', label: '禁用' },
+  ],
 })

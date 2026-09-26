@@ -70,4 +70,12 @@ export const demos: Demo[] = [
       </Button>
     ),
   },
+  {
+    // 与契约的 default 状态同名（见 button.contract.ts 的 states）：目录测试要求每个状态都有一个
+    // 同名示例，disabled 状态复用上面的 "disabled" 变体示例，default 状态没有现成的同名变体/示例，
+    // 单独补一个最小示例。
+    name: 'default',
+    label: '默认状态',
+    render: () => <Button onPress={() => {}}>确认</Button>,
+  },
 ]

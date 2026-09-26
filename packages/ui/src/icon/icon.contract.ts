@@ -7,8 +7,9 @@ export const iconContract = defineContract({
   label: '图标',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '所有需要图标的场景必须使用的统一图标组件，按图标名与尺寸渲染内置 SVG',
+  source: 'packages/ui/src/icon',
   props: z.object({
     name: z.enum(ICON_NAMES as unknown as [string, ...string[]]).meta({
       label: '图标名',
@@ -17,9 +18,5 @@ export const iconContract = defineContract({
     size: z
       .union([z.literal(12), z.literal(16), z.literal(24), z.literal(32)])
       .meta({ label: '尺寸', description: '默认 24' }),
-    className: z.string().optional().meta({
-      label: '类名',
-      description: '设计变量颜色工具类，如 icon-primary；不传则继承父元素 currentColor',
-    }),
   }),
 })

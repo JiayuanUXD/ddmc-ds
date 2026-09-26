@@ -30,4 +30,15 @@ export const demos: Demo[] = [
       </Pressable>
     ),
   },
+  {
+    // 与契约的 default 状态同名（见 pressable.contract.ts 的 states），理由同 button.demos.tsx
+    // 末尾的 "default" 示例。
+    name: 'default',
+    label: '默认状态',
+    render: () => (
+      <Pressable aria-label="购物车" className="flex" onPress={() => {}}>
+        <Icon name="Cart" size={24} />
+      </Pressable>
+    ),
+  },
 ]

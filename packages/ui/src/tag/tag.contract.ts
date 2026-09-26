@@ -10,8 +10,9 @@ export const tagContract = defineContract({
   label: '标签',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '行内文字标签，标注商品/菜谱的属性、状态、来源等信息',
+  source: 'packages/ui/src/tag',
   props: z.object({
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
@@ -30,7 +31,6 @@ export const tagContract = defineContract({
       description: 'Figma variant「圆角」：true=胶囊形；尺寸 24/18/14 胶囊比直角多 2px 水平内边距，28 不额外加宽',
     }),
     children: z.custom<unknown>().meta({ label: '标签文字' }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
   variants: [
     { name: 'basic-green', label: '基本·绿色（默认）', props: { variant: 'basic', color: 'green', children: '自营' } },

@@ -8,8 +8,9 @@ export const sheetContract = defineContract({
   label: '半屏面板',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '从底部滑出的半屏浮层，承载优惠面板等需要在页面内展示的滚动内容',
+  source: 'packages/ui/src/sheet',
   base: 'antd-mobile/Popup',
   props: z.object({
     visible: z.boolean().meta({ label: '是否显示' }),
@@ -21,15 +22,11 @@ export const sheetContract = defineContract({
       label: '高度',
       description: 'auto=按内容自适应，最高不超过设备容器高度的 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动',
     }),
-    onClose: z.custom<() => void>().meta({
-      label: '关闭回调',
-      description: '点遮罩或点关闭图标时触发，由调用方负责把 visible 置为 false',
-    }),
     children: z.custom<unknown>().optional().meta({ label: '内容' }),
   }),
+  callbacks: [{ name: 'onClose', label: '关闭回调（点遮罩或点关闭图标，由调用方负责把 visible 置为 false）' }],
   variants: [
-    { name: 'auto', label: '自适应高度（默认）', props: { visible: true, title: '优惠明细', height: 'auto', onClose: () => {} } },
-    { name: 'max85', label: '固定 85%（内容可滚动）', props: { visible: true, title: '优惠券', height: 'max85', onClose: () => {} } },
+    { name: 'auto', label: '自适应高度（默认）', props: { visible: true, title: '优惠明细', height: 'auto' } },
+    { name: 'max85', label: '固定 85%（内容可滚动）', props: { visible: true, title: '优惠券', height: 'max85' } },
   ],
-  events: [{ name: 'close', label: '关闭（点遮罩或点关闭图标）' }],
 })

@@ -9,8 +9,9 @@ export const navBarContract = defineContract({
   label: '标题栏',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '二级及以下页面顶部导航栏',
+  source: 'packages/ui/src/nav-bar',
   props: z.object({
     appearance: z.enum(APPEARANCES).optional().meta({
       label: '外观',
@@ -20,26 +21,21 @@ export const navBarContract = defineContract({
       label: '左操作',
       description: 'Figma variant「左操作」的取值子集：back=返回（默认）、close=关闭、none=无。「用户信息」左操作本阶段未迁移',
     }),
-    onBack: z.custom<() => void>().optional().meta({ label: '返回/关闭点击回调' }),
     title: z.string().optional().meta({ label: '标题', description: '居中单行，超长省略号截断' }),
     rightText: z.string().optional().meta({ label: '右侧文案', description: '与图标入口（购物车/分享）互斥' }),
-    onRightTextPress: z.custom<() => void>().optional().meta({ label: '右侧文案点击回调' }),
     showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
     cartBadge: z.number().optional().meta({ label: '购物车角标数量', description: '大于 0 时显示；大于 99 显示 99+' }),
-    onCartPress: z.custom<() => void>().optional().meta({ label: '购物车点击回调' }),
     showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
-    onSharePress: z.custom<() => void>().optional().meta({ label: '分享点击回调' }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
+  callbacks: [
+    { name: 'onBack', label: '返回/关闭点击回调' },
+    { name: 'onRightTextPress', label: '右侧文案点击回调' },
+    { name: 'onCartPress', label: '购物车点击回调' },
+    { name: 'onSharePress', label: '分享点击回调' },
+  ],
   variants: [
     { name: 'standard', label: '标准（默认，白底）', props: { title: '商品详情', leftAction: 'back', showCart: true, showShare: true, cartBadge: 3 } },
     { name: 'immersive', label: '沉浸式（叠在主图上）', props: { appearance: 'immersive', leftAction: 'back', showCart: true, showShare: true } },
     { name: 'close-with-right-text', label: '关闭 + 右侧文案', props: { leftAction: 'close', title: '筛选', rightText: '重置' } },
-  ],
-  events: [
-    { name: 'back', label: '返回/关闭' },
-    { name: 'rightTextPress', label: '右侧文案点击' },
-    { name: 'cartPress', label: '购物车点击' },
-    { name: 'sharePress', label: '分享点击' },
   ],
 })

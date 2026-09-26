@@ -8,8 +8,9 @@ export const cellContract = defineContract({
   label: '列表行',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '通用设置/信息列表行（地址列表、订单条目、设置项）',
+  source: 'packages/ui/src/cell',
   props: z.object({
     avatar: z.boolean().optional().meta({ label: '显示头像', description: '对应 ddds showAvatar' }),
     avatarSrc: z.string().optional().meta({ label: '头像图片', description: '不传时显示占位背景' }),
@@ -26,17 +27,14 @@ export const cellContract = defineContract({
     trailingDescription: z.string().optional().meta({ label: '右说明文案', description: '仅 trailing=default 时展示' }),
     showArrow: z.boolean().optional().meta({ label: '显示箭头', description: '仅 trailing=default 时生效，默认 true' }),
     buttonText: z.string().optional().meta({ label: '按钮文案', description: '仅 trailing=button 时使用' }),
-    onButtonPress: z.custom<() => void>().optional().meta({ label: '按钮点击回调' }),
-    onPress: z.custom<() => void>().optional().meta({ label: '整行点击回调' }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
+  callbacks: [
+    { name: 'onButtonPress', label: '按钮点击回调' },
+    { name: 'onPress', label: '整行点击回调' },
+  ],
   variants: [
     { name: 'default', label: '默认（文字+箭头）', props: { title: '家', subtitle: '收货地址', showArrow: true } },
     { name: 'button', label: '按钮', props: { title: '联系不上时允许放门口', trailing: 'button', buttonText: '设置' } },
     { name: 'avatar', label: '带头像', props: { title: '张三', avatar: true } },
-  ],
-  events: [
-    { name: 'press', label: '整行点击' },
-    { name: 'buttonPress', label: '按钮点击' },
   ],
 })
