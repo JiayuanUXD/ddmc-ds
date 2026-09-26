@@ -1,6 +1,6 @@
 import ts from 'typescript'
 import { findArbitrary, findBare, findColor, findLength, findVarRefs, isWholeLength, MESSAGES, type RuleId, type Violation } from './checks.js'
-import type { LintConfig } from './config.js'
+import type { AppTierInfo, LintConfig } from './config.js'
 
 const COLOR_PROPS = new Set([
   'color', 'background', 'backgroundColor', 'borderColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor',
@@ -17,16 +17,37 @@ function propName(name: ts.PropertyName): string | null {
 
 const isCssPropertiesType = (type: ts.TypeNode, sf: ts.SourceFile): boolean => /\bCSSProperties\b/.test(type.getText(sf))
 
-export function scanTs(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null): Violation[] {
+const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * `vars.docs.sidebarWidth` / `vars['docs'].sidebarWidth` 这类属性访问链引用了 app 级别设计变量
+ * （阶段 2 任务 4 需求 1）。与原始值不同，app 级别变量没有被排除在 `@ddmc-ds/tokens` 的 `vars` 树
+ * 之外，只靠扫 `var(--docs-…)` 这种 CSS 变量文本抓不住这种写法——这里直接在整份源码文本上找
+ * `vars.<段名>`/`vars['<段名>']` 这个模式，不需要走 AST（能不能被判定成"确实是从 @ddmc-ds/tokens
+ * 导入的那个 vars"不做类型级别的精确分析，与 packages/page/scripts/manifest.ts 的
+ * extractVarsPaths 同样是字符串层面的匹配，足够覆盖真实写法、又不需要类型检查器）。
+ */
+function findAppSegmentRefs(text: string, segments: Set<string>): { index: number; match: string }[] {
+  if (segments.size === 0) return []
+  const alts = [...segments].map(escapeRegExp).join('|')
+  const re = new RegExp(`\\bvars(?:\\.(?:${alts})\\b|\\[(['"])(?:${alts})\\1\\])`, 'g')
+  const out: { index: number; match: string }[] = []
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text))) out.push({ index: m.index, match: m[0] })
+  return out
+}
+
+export function scanTs(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null, appTier: AppTierInfo | null = null): Violation[] {
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const out: Violation[] = []
   const allowed = new Set(cfg.allowedValues)
   const unitless = new Set(cfg.unitlessProperties)
 
-  const report = (node: ts.Node, rule: RuleId, snippet: string): void => {
-    const { line, character } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
+  const reportAt = (pos: number, rule: RuleId, snippet: string): void => {
+    const { line, character } = sf.getLineAndCharacterOfPosition(pos)
     out.push({ file, line: line + 1, column: character + 1, rule, message: MESSAGES[rule], text: snippet })
   }
+  const report = (node: ts.Node, rule: RuleId, snippet: string): void => reportAt(node.getStart(sf), rule, snippet)
 
   const checkString = (node: ts.Node, value: string, inStyle: boolean, styleKey: string | null): void => {
     const trimmed = value.trim()
@@ -42,6 +63,9 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
     if (length && (inStyle || isWholeLength(trimmed))) report(node, 'TL_LENGTH', length)
     if (primitives) {
       for (const ref of findVarRefs(value)) if (primitives.has(ref)) report(node, 'TL_PRIMITIVE', ref)
+    }
+    if (appTier) {
+      for (const ref of findVarRefs(value)) if (appTier.cssVars.has(ref)) report(node, 'TL_APP', ref)
     }
   }
 
@@ -119,5 +143,10 @@ export function scanTs(file: string, text: string, cfg: LintConfig, primitives: 
   }
 
   visit(sf, false, false)
+
+  if (appTier) {
+    for (const ref of findAppSegmentRefs(text, appTier.segments)) reportAt(ref.index, 'TL_APP', ref.match)
+  }
+
   return out
 }

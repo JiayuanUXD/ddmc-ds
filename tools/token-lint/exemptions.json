@@ -13,6 +13,7 @@
   "unitlessProperties": ["flex", "flexGrow", "flexShrink", "order", "aspectRatio", "gridRow", "gridColumn", "gridRowStart", "gridRowEnd", "gridColumnStart", "gridColumnEnd", "WebkitLineClamp", "lineClamp"],
   "tokensManifest": "packages/tokens/dist/tokens.json",
   "ruleExemptions": [
-    { "rule": "TL_PRIMITIVE", "paths": ["apps/docs/src/pages/tokens/**"], "reason": "文档站的设计变量页需要展示原始值" }
+    { "rule": "TL_PRIMITIVE", "paths": ["apps/docs/src/pages/tokens/**"], "reason": "文档站的设计变量页需要展示原始值" },
+    { "rule": "TL_APP", "paths": ["apps/*/src/**"], "reason": "app 级别设计变量（docs.*/viewer.*）就是给各 app 自己用的" }
   ]
 }

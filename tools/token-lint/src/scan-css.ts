@@ -1,5 +1,5 @@
 import { findArbitrary, findBare, findColor, findLength, findVarRefs, MESSAGES, type RuleId, type Violation } from './checks.js'
-import type { LintConfig } from './config.js'
+import type { AppTierInfo, LintConfig } from './config.js'
 
 function position(text: string, index: number): { line: number; column: number } {
   const before = text.slice(0, index)
@@ -20,7 +20,7 @@ const BARE_NUMBER = /^-?(?:\d+\.?\d*|\.\d+)$/
 
 const camelToKebab = (s: string): string => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 
-export function scanCss(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null): Violation[] {
+export function scanCss(file: string, text: string, cfg: LintConfig, primitives: Set<string> | null, appTier: AppTierInfo | null = null): Violation[] {
   const out: Violation[] = []
   const allowed = new Set(cfg.allowedValues)
   const unitlessKebab = new Set(cfg.unitlessProperties.map(camelToKebab))
@@ -70,6 +70,9 @@ export function scanCss(file: string, text: string, cfg: LintConfig, primitives:
 
     if (primitives) {
       for (const ref of findVarRefs(value)) if (primitives.has(ref)) report(index, 'TL_PRIMITIVE', ref)
+    }
+    if (appTier) {
+      for (const ref of findVarRefs(value)) if (appTier.cssVars.has(ref)) report(index, 'TL_APP', ref)
     }
   }
   return out

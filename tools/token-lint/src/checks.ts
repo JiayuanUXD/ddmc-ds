@@ -1,4 +1,4 @@
-export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE'
+export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE' | 'TL_APP'
 
 export interface Violation {
   file: string
@@ -15,6 +15,7 @@ export const MESSAGES: Record<RuleId, string> = {
   TL_COLOR: '禁止写死颜色，请改用设计变量',
   TL_LENGTH: '禁止写死尺寸或数值，请改用设计变量',
   TL_PRIMITIVE: '不能直接引用原始值，请改用语义值或组件值',
+  TL_APP: 'app 级别设计变量只能在各 app 自己的 apps/*/src 下使用，不能在组件库代码里引用',
 }
 
 /** 检查配置里 ruleExemptions[].rule 的合法取值：与 MESSAGES 的 key 保持一致，不单独维护一份列表 */
