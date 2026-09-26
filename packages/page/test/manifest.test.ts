@@ -38,19 +38,38 @@ function run(args: string[]): RunResult {
   }
 }
 
+interface ManifestEventLike {
+  name: string
+  label: string
+  description: string | null
+  payloadSchema: unknown | null
+}
+
+interface ManifestState {
+  name: string
+  label: string
+  props?: Record<string, unknown>
+}
+
 interface ComponentEntry {
   name: string
   label: string
   layer: string
+  source: string
   tokens: Array<{ path: string }>
-  states: string[]
+  states: ManifestState[]
+  callbacks: ManifestEventLike[]
+  events: ManifestEventLike[]
 }
 
 interface BlockEntry {
   name: string
+  source: string
   slots: string[]
   tokens: Array<{ path: string }>
-  states: string[]
+  states: ManifestState[]
+  callbacks: ManifestEventLike[]
+  events: ManifestEventLike[]
 }
 
 interface PageEntry {
@@ -170,12 +189,72 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     expect(paths).not.toContain('text.standard.14')
   }, 30000)
 
-  it('components.json/blocks.json 条目带 states（契约声明的状态列表）', () => {
+  it('components.json/blocks.json 条目带 states（契约声明的状态列表，带中文名——任务 2 需求 2）', () => {
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
     const button = components.find((c) => c.name === 'Button')
-    expect(button!.states).toEqual(['default', 'disabled'])
+    expect(button!.states).toEqual([
+      { name: 'default', label: '默认' },
+      { name: 'disabled', label: '禁用' },
+    ])
+  }, 30000)
+
+  it('components.json/blocks.json 条目带 source（组件目录，任务 2 需求 2）', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
+    const button = components.find((c) => c.name === 'Button')
+    expect(button!.source).toBe('packages/ui/src/button')
+
+    const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as BlockEntry[]
+    const couponList = blocksManifest.find((b) => b.name === 'CouponList')
+    expect(couponList!.source).toBe('packages/blocks/src/coupon-list')
+  }, 30000)
+
+  it('components.json 条目带 callbacks（name/label/description，没有 payload 时 payloadSchema 为 null，任务 2 需求 2）', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
+    const button = components.find((c) => c.name === 'Button')
+    expect(button!.callbacks).toEqual([{ name: 'onPress', label: '点击回调', description: null, payloadSchema: null }])
+
+    const sheet = components.find((c) => c.name === 'Sheet')
+    expect(sheet!.callbacks).toEqual([
+      { name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标，由调用方负责把 visible 置为 false', payloadSchema: null },
+    ])
+  }, 30000)
+
+  it('blocks.json 条目带 events（name/label/description，有 payload 时 payloadSchema 是该 payload 的 JSON Schema，任务 2 需求 2）', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as BlockEntry[]
+
+    const couponList = blocksManifest.find((b) => b.name === 'CouponList')
+    const claim = couponList!.events.find((e) => e.name === 'claim')
+    expect(claim).toMatchObject({ name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id' })
+    expect(claim!.payloadSchema).not.toBeNull()
+    const claimSchema = claim!.payloadSchema as { properties?: Record<string, unknown>; required?: string[] }
+    expect(claimSchema.properties).toHaveProperty('couponId')
+    expect(claimSchema.required).toContain('couponId')
+
+    const gallery = blocksManifest.find((b) => b.name === 'ProductGallery')
+    const careGuidePress = gallery!.events.find((e) => e.name === 'careGuidePress')
+    expect(careGuidePress).toEqual({ name: 'careGuidePress', label: '点击养护手册', description: null, payloadSchema: null })
+
+    const priceEstimate = blocksManifest.find((b) => b.name === 'PriceEstimate')
+    expect(priceEstimate!.events).toEqual([])
+    expect(priceEstimate!.callbacks).toEqual([])
+  }, 30000)
+
+  it('manifest 输出的对象键顺序是确定的（同一份内容跑两次字节相同，任务 2 需求 5：清单输出保持确定性）', () => {
+    const outDir1 = mkTmp('ddmc-manifest-')
+    const outDir2 = mkTmp('ddmc-manifest-')
+    runManifest(outDir1)
+    runManifest(outDir2)
+    for (const file of ['components.json', 'blocks.json', 'pages.json']) {
+      expect(readFileSync(join(outDir1, file), 'utf8')).toBe(readFileSync(join(outDir2, file), 'utf8'))
+    }
   }, 30000)
 
   it('pages.json 的每个页面带 tokens 并集：product-detail 的并集非空且包含一个间距类设计变量', () => {

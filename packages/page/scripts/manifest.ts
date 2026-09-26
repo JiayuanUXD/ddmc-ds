@@ -49,12 +49,12 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { ZodRawShape } from 'zod'
+import { z, type ZodRawShape } from 'zod'
 import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { loadTokenManifest, type ThemeKey, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
-import type { Contract, ContractEvent, ContractFigmaRef, ContractVariant } from '@ddmc-ds/ui/contracts'
+import type { Contract, ContractCallback, ContractEvent, ContractFigmaRef, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
 import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -287,6 +287,30 @@ function tokensUsedIn(dir: string | undefined, index: TokenIndex): TokenEntry[] 
 }
 
 // ── 组件/楼层清单条目（components.json、blocks.json 共用的形状） ───────────────
+//
+// 回调/事件条目（ManifestEventLike，任务 2 需求 2）：`ContractCallback`/`ContractEvent` 原样搬进
+// 清单会带着 `payload` 这个 zod ZodObject 实例——`JSON.stringify` 对 zod 内部结构完全没有意义的
+// 序列化结果（zod 实例的可枚举属性是内部实现细节，不是"这个 payload 长什么样"），清单的消费方
+// （文档站、AI 提示）需要的是 JSON Schema，不是 zod 运行时对象本身，所以在写清单这一步转换好，
+// 而不是留给每个消费方各自转换一遍。`description` 统一给 `null`（而不是省略这个键）：与
+// `figma: c.figma ?? null` 是同一个约定（manifestEntryFor 原有写法）——消费方总能读到这个键，
+// 不需要区分"没写"和"写了 undefined"。
+interface ManifestEventLike {
+  name: string
+  label: string
+  description: string | null
+  payloadSchema: unknown | null
+}
+
+function eventLikeEntries(list: readonly (ContractCallback | ContractEvent)[] | undefined): ManifestEventLike[] {
+  return (list ?? []).map((item) => ({
+    name: item.name,
+    label: item.label,
+    description: item.description ?? null,
+    payloadSchema: item.payload ? z.toJSONSchema(item.payload, { unrepresentable: 'any' }) : null,
+  }))
+}
+
 interface ManifestEntry {
   name: string
   label: string
@@ -294,11 +318,17 @@ interface ManifestEntry {
   version: string
   status: string
   summary: string
+  /** 组件/楼层/骨架所在目录，相对仓库根（任务 2 需求 2；契约 v2 新增字段，直接搬过来） */
+  source: string
   propsSchema: unknown
   variants: ContractVariant[]
-  events: ContractEvent[]
+  /** 回调（onPress、onChange 等），contract.props 之外单独列出（任务 2 需求 2） */
+  callbacks: ManifestEventLike[]
+  events: ManifestEventLike[]
   figma: ContractFigmaRef | null
-  states: string[]
+  /** 可视状态（带中文名，任务 2 需求 2；契约 v2 之前这里只搬状态的英文名，见本函数下方 Task 1
+   * 遗留注释——中文名、回调、事件载荷进清单正是本任务的范围） */
+  states: ContractState[]
   tokens: Array<{ path: string; label: string; cssVar: string }>
 }
 
@@ -311,15 +341,13 @@ function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string
     version: c.version,
     status: c.status,
     summary: c.summary,
+    source: c.source,
     propsSchema: c.jsonSchema,
     variants: c.variants ?? [],
-    events: c.events ?? [],
+    callbacks: eventLikeEntries(c.callbacks),
+    events: eventLikeEntries(c.events),
     figma: c.figma ?? null,
-    // 契约 v2：states 从字符串数组改成带中文名的对象数组（ContractState[]）。清单条目暂时只取
-    // 每个状态的英文名，保持这份清单的 states 字段形状不变（仍是 string[]）——中文名、回调、事件
-    // 载荷这些新信息进清单是 Task 2 的范围（阶段 3 方案 §3：「清单写入事件载荷、状态中文名、回调」），
-    // 这里先保证现有消费方（manifest.test.ts、文档站）不用跟着改。
-    states: (c.states ?? []).map((s) => s.name),
+    states: c.states ?? [],
     tokens: tokens.map((t) => ({ path: t.path, label: t.label, cssVar: t.cssVar })),
   }
 }
