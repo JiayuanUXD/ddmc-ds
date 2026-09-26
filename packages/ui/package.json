@@ -8,6 +8,8 @@
     ".": "./src/index.ts",
     "./contracts": "./src/contracts.ts",
     "./icon-names": "./src/icon/names.ts",
+    "./icon-registry": "./src/icon/registry.ts",
+    "./icon-registry-all": "./src/icon/all-svgs-lazy.ts",
     "./vitest-preset": "./vitest-preset.ts",
     "./styles.css": "./src/styles.css"
   },

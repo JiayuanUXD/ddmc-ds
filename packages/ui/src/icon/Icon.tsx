@@ -26,11 +26,35 @@ function toCurrentColor(raw: string): string {
 
 /** `${IconName}/${IconSize}` → 已替换颜色的 svg 字符串，模块加载时构建一次 */
 const ICON_SVGS: Map<string, string> = new Map()
-for (const [path, raw] of Object.entries(RAW_SVGS)) {
-  const matched = SVG_KEY_PATTERN.exec(path)
-  if (!matched) continue
-  const [, name, size] = matched
-  ICON_SVGS.set(`${name}/${size}`, toCurrentColor(raw))
+
+/** 把一份 raw-svgs.ts 同样形状的记录（"./svg/<name>/<size>.svg" → 文件内容）解析后合并进
+ * ICON_SVGS；模块加载时的初始填充与下面 registerIconSvgs 的运行时追加都走这一份逻辑，不重复。 */
+function registerRawSvgs(rawSvgs: Record<string, string>): void {
+  for (const [path, raw] of Object.entries(rawSvgs)) {
+    const matched = SVG_KEY_PATTERN.exec(path)
+    if (!matched) continue
+    const [, name, size] = matched
+    ICON_SVGS.set(`${name}/${size}`, toCurrentColor(raw))
+  }
+}
+registerRawSvgs(RAW_SVGS)
+
+/**
+ * 内部/仅文档站使用的图标注册扩展点（阶段 3 任务 4 需求 5）：把额外的原始 SVG（与 raw-svgs.ts 的
+ * RAW_SVGS 同样的形状）合并进 Icon 组件自己的查表，不替换、只新增/覆盖同名条目。
+ *
+ * **不对页面/业务代码开放**：不从 packages/ui 的公开入口（src/index.ts、src/icon/index.ts）
+ * 导出，只能通过 "@ddmc-ds/ui/icon-registry" 这个显式深路径导入（package.json exports 单独
+ * 声明的子路径，与 "./icon-names" 是同一类"内部但需要被少数特定调用方用到"的深路径，不进公开
+ * 桶）。真正的图标数据来源应该始终是 raw-svgs.ts 的全量 glob（库自身构建/开发/测试）或
+ * apps/export 的图标子集插件（导出构建按页算出的窄子集）；这个函数唯一的合法用途是文档站的
+ * Icon 组件预览页——渲染该页面*之前*把全量图标集异步注册进来（见
+ * apps/docs/src/preview/PreviewComponent.tsx），是"渲染前准备好数据"，不是"边渲染边异步加载"：
+ * Icon 组件自己的渲染路径（下面的 Icon() 函数）全程保持同步，不因为这个函数的存在而改变
+ * （src/icon/rules.md 已注明这条边界）。
+ */
+export function registerIconSvgs(rawSvgs: Record<string, string>): void {
+  registerRawSvgs(rawSvgs)
 }
 
 const SIZE_CLASS: Record<IconSize, string> = {

@@ -21,14 +21,22 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
+
+// 阶段 3 任务 4 需求 5（文档站图标包）：其它页面（含全部组件/楼层示例预览）只打包整站实际用到的
+// 图标（见 scripts/icon-subset.ts 顶部注释），Icon 组件预览页在渲染前通过
+// @ddmc-ds/ui/icon-registry 单独按需加载全部图标（见 src/preview/PreviewComponent.tsx），不受
+// 这个子集限制。docsIconSubsetPlugin 只替换 packages/ui/src/icon/raw-svgs.ts 这一个文件，与
+// apps/export 的图标子集插件（服务导出构建）互不影响。
+const docsIconNames = collectDocsIconNames(REPO_ROOT)
 
 export default defineConfig({
   server: {
     fs: { allow: [REPO_ROOT] },
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames })],
   build: {
     rollupOptions: {
       // 相对路径，按 Vite 的项目根目录（本文件所在目录，apps/docs）解析。

@@ -18,11 +18,41 @@
 // 三种情况都用 ResizeObserver 测量"实际渲染内容"（不是 DeviceProvider 固定 812 的外壳）的高度，
 // 通过 postMessage 上报给父页面（ComponentPage.tsx），父页面据此设置 iframe 高度（骨架除外）。
 import { DeviceProvider } from '@ddmc-ds/ui'
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { allContracts, isTemplateContract } from '../data/contracts.js'
 import { allDemos } from '../data/demos.js'
 import { PREVIEW_HEIGHT_MESSAGE } from './message.js'
+
+/**
+ * 阶段 3 任务 4 需求 5（文档站图标包）：Icon 组件预览页按需加载全部图标——文档站构建把
+ * packages/ui/src/icon/raw-svgs.ts 换成只含整站实际用到图标的窄导入（vite.config.ts 的
+ * docsIconSubsetPlugin），Icon 自己的示例（basic/sizes/colors/unknown-fallback）只用到 6 个
+ * 图标，都在这个窄子集里，本来就能正常渲染；这个 effect 是额外的、非阻塞的准备工作：把全量图标
+ * 集异步注册进 Icon 组件内部的查表，供将来任何需要展示 6 个之外图标的场景使用（如交互式选择器），
+ * 不改变当前任何示例的渲染结果。
+ *
+ * 关键点：这是"在背后把数据准备好"，不是"组件内部异步加载"——`Icon` 组件本身的渲染（下面的
+ * `demo.render()`）全程保持同步，不等待这个 effect；`@ddmc-ds/ui/icon-registry`/
+ * `@ddmc-ds/ui/icon-registry-all` 都是动态 import()，只有真的进入 Icon 预览页时才会触发下载，
+ * 是独立于当前页面主 chunk 的懒加载 chunk。 */
+function useLoadFullIconSetForIconPreview(contractName: string | undefined): void {
+  useEffect(() => {
+    if (contractName !== 'Icon') return
+    let cancelled = false
+    void (async () => {
+      const [{ registerIconSvgs }, { loadAllSvgsRaw }] = await Promise.all([
+        import('@ddmc-ds/ui/icon-registry'),
+        import('@ddmc-ds/ui/icon-registry-all'),
+      ])
+      const svgs = await loadAllSvgsRaw()
+      if (!cancelled) registerIconSvgs(svgs)
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [contractName])
+}
 
 function useReportContentHeight(ref: React.RefObject<HTMLElement | null>): void {
   // 空依赖数组：这个组件只会随 iframe 整页导航（src 变化）而整体重新加载，不会在同一次加载里
@@ -49,6 +79,7 @@ export function PreviewComponent() {
   const measureRef = useRef<HTMLDivElement>(null)
 
   useReportContentHeight(measureRef)
+  useLoadFullIconSetForIconPreview(contract?.name)
 
   if (!demo) {
     return (
