@@ -38,7 +38,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   上的 `$mock` key，同一个 key 在链上重复出现（A→B→A、或直接自引用）报 `E_MOCK_CYCLE` 而不是死递归到
   栈溢出；`$asset` 先过 `isSafeAssetPath`（拒绝绝对路径与任意 `..` 段，防止路径穿越读到
   `content/assets` 之外的文件，任务 9 fix round 1 #1）再经 `content.assetUrl`；`$var` 取当前页面变量；
-  `$event` 只在提供了事件载荷（动作执行时）才解析，否则原样保留。解析失败抛 `RefResolutionError`
+  `$event` 只在提供了事件载荷（动作执行时）才解析，否则原样保留；键为空字符串时取整个载荷，其余按 `.`
+  逐级下钻（`lookupEvent`，与校验器 `E_EVENT_FIELD` 检查的路径一致），下钻不到取 undefined。解析失败抛 `RefResolutionError`
   （带 `E_MOCK_MISSING`/`E_MOCK_CYCLE`/`E_ASSET_MISSING`/`E_ASSET_PATH`/`E_VAR_UNKNOWN` 中的一个错误
   编号，校验器与 `PageView` 都复用它）。
 - `content-node.ts`（经 `node.ts` 导出为 `@ddmc-ds/page/node`）：`loadContent(root)`，只用

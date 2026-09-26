@@ -229,6 +229,21 @@ describe('resolveRefs：$event', () => {
     const ref = { $event: 'delta' }
     expect(resolveRefs(ref, { content, vars: {} })).toEqual(ref)
   })
+
+  it('点分路径逐级下钻，与校验器 E_EVENT_FIELD 检查的路径一致', () => {
+    expect(resolveRefs({ $event: 'scope.min' }, { content, vars: {}, event: { scope: { min: 10 } } })).toBe(10)
+    expect(resolveRefs({ $event: 'items.1' }, { content, vars: {}, event: { items: ['a', 'b'] } })).toBe('b')
+  })
+
+  it('空字符串引用整个载荷', () => {
+    const event = { couponId: 'c1', scope: { min: 10 } }
+    expect(resolveRefs({ $event: '' }, { content, vars: {}, event })).toEqual(event)
+  })
+
+  it('下钻途中遇到非对象或字段不存在时取 undefined，不抛错', () => {
+    expect(resolveRefs({ $event: 'a.b' }, { content, vars: {}, event: { a: 1 } })).toBeUndefined()
+    expect(resolveRefs({ $event: 'missing.b' }, { content, vars: {}, event: {} })).toBeUndefined()
+  })
 })
 
 describe('resolveRefs：嵌套结构', () => {

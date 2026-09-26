@@ -88,6 +88,22 @@ export function lookupMock(mocks: Record<string, unknown>, key: string): unknown
   return current
 }
 
+/**
+ * `$event` 的键：空字符串表示整个载荷；其余按 `.` 逐级下钻（数字段自然按数组下标访问），与校验器
+ * `E_EVENT_FIELD` 检查的路径写法一致（阶段 3 Task 2 评审：此前运行时只做一层取值，点分路径与空字符串
+ * 都取到 undefined，与校验器放行的写法不一致）。字段在不在由校验器按楼层契约的事件载荷静态检查；
+ * 运行时下钻不到时取 undefined、不抛错——载荷是楼层在运行时给的数据，不是页面作者写死的内容。
+ */
+export function lookupEvent(event: Record<string, unknown>, key: string): unknown {
+  if (key === '') return event
+  let current: unknown = event
+  for (const segment of key.split('.')) {
+    if (current === null || typeof current !== 'object') return undefined
+    current = (current as Record<string, unknown>)[segment]
+  }
+  return current
+}
+
 type MapResult = { hit: true; value: unknown } | { hit: false }
 
 function mapDeep(value: unknown, resolve: (ref: RefMatch) => MapResult): unknown {
@@ -144,7 +160,7 @@ export function resolveRefs(value: unknown, ctx: ResolveContext, resolving: Read
         return { hit: true, value: ctx.vars[ref.key] }
       case '$event':
         if (!ctx.event) return { hit: false }
-        return { hit: true, value: ctx.event[ref.key] }
+        return { hit: true, value: lookupEvent(ctx.event, ref.key) }
     }
   })
 }
