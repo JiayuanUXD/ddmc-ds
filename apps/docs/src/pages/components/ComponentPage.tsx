@@ -11,6 +11,7 @@ import { allDemos } from '../../data/demos.js'
 import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
 import { rulesMdFor } from '../../data/rules.js'
 import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/message.js'
+import { IconGallery } from './IconGallery.js'
 import type { PropsTableSchema } from './PropsTable.js'
 import { EventLikeTable, PropsTable } from './PropsTable.js'
 
@@ -137,6 +138,20 @@ export function ComponentPage() {
           </div>
         )}
       </section>
+
+      {/* fix round 1 item 1（阶段 3 任务 4 裁决 5 / P3-R7）：全部图标图库，只在 Icon 组件页出现——
+          放在这里（文档站外壳正文区域，比 375 宽的组件预览 iframe 宽得多）而不是上面的「示例」
+          iframe：图库需要搜索框 + 199 个图标 × 4 个尺寸的网格，iframe 固定 375 设备宽度放不下，
+          也不该套用「组件预览居中卡片」那套给单个示例用的样式。只有 contract.name === 'Icon' 时
+          才会挂载 IconGallery，其内部的动态 import('@ddmc-ds/ui/icon-registry(-all)') 才会真正
+          执行——其它组件页的这段 JSX 完全不渲染，不会触发这两个 chunk 的网络请求（IconGallery.tsx
+          顶部注释、本轮修复报告有 pnpm docs:build 产物验证）。 */}
+      {contract.name === 'Icon' && (
+        <section>
+          <h2 className="mb-12 type-header-18 text-primary">全部图标</h2>
+          <IconGallery />
+        </section>
+      )}
 
       <section>
         <h2 className="mb-12 type-header-18 text-primary">参数</h2>
