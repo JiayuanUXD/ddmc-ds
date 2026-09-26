@@ -40,6 +40,16 @@
 `.superpowers/sdd/2026-09-26-phase2-tokens/task-1-report.md`（未提交到 git）里，供设计负责人与后续
 维护者了解取材过程中的这一处异常。
 
+## `governance/census/` 下多份代理普查目录的保留规则
+
+`pnpm census proxy` 不会覆盖已被决策引用的目录，因此重跑几次后 `governance/census/` 下会同时存在
+`2026-09-26-proxy`、`-proxy-3`、`-proxy-5` 等多份代理普查产物。判断哪些该留、哪些该删：检查
+`governance/decisions/*.json`、`governance/pending/*.json`、`governance/evidence/*` 里任何
+`ref`/`note`/`detail` 字段是否提到这个目录名——提到了就保留（它是某条决定/待确认项/例外证据实际
+依据的普查结果，删除会让引用失效）；同时永远保留编号最新的一份（当前普查与覆盖率的现状）。两者
+都不满足的中间目录（比如只是重跑过程中产生、后续决定改引用了更新目录、自身不带任何独有证据的
+那一份）用 `git rm` 删除——历史提交里仍能找到，不占用当前工作区。
+
 ## 限制
 
 - 覆盖面偏商品详情页与业务组件，全链路页面（54 屏）的取值不全；令牌到位后应改用 `pnpm census run`
