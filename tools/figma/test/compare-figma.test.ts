@@ -530,6 +530,34 @@ describe('compareFigmaVariables：直接喂已摊平的映射（不经过文件/
       const result = compareFigmaVariables(codeMap, figmaMap, 'nested-dtcg')
       expect(result.valueDiffs.map((d) => d.path).sort()).toEqual(['a', 'b'])
     })
+
+    // fix round 1 item 3（review Minor #1）：compare-figma.ts 里 parseColor 在 parseColorToken 之上
+    // 多做了一层 0-1 浮点范围校验（r/g/b 任一 < 0 或 > 1 就返回 null，越界的 rgb() 通道不会被当成
+    // 合法颜色），但此前没有测试覆盖这条校验。r/g/b 越界时两侧都解析失败、退回按字符串逐字比较——
+    // 只要字面写法不同就报差异，不依赖"越界数值刚好算出一个不相等的数"这种巧合（也不会被"数值凑巧
+    // 不越界的另一种越界写法"误判成相同）。
+    it('rgb() 通道越界（超过 255）时不会被当成合法颜色参与数值比较，退回字符串比较后仍然报出差异', () => {
+      const codeMap = new Map([['a', { value: 'rgb(300,0,0)' }]])
+      const figmaMap = new Map([['a', { value: '#FF0000' }]])
+      const result = compareFigmaVariables(codeMap, figmaMap, 'nested-dtcg')
+      expect(result.valueDiffs.map((d) => d.path)).toEqual(['a'])
+    })
+
+    // 非空判定（不是摆设）：两个数值不同、但按"不做越界校验、直接 Math.round(通道/255*255)"会
+    // 舍入到同一个整数 300 的越界写法——去掉 parseColor 的越界校验之后实测验证过，这条用例会从
+    // 失败变成通过（两者被误判成"同一个颜色"，valueDiffs 变成 []），证明这条校验确实在起作用，
+    // 不是恰好通过的巧合断言。
+    it('两个数值不同、但四舍五入后落在同一个越界整数（300）的 rgb() 字面量，不会被误判成相同颜色', () => {
+      const codeMap = new Map([['a', { value: 'rgb(300,0,0)' }]])
+      const figmaMap = new Map([['a', { value: 'rgb(300.4,0,0)' }]])
+      const result = compareFigmaVariables(codeMap, figmaMap, 'nested-dtcg')
+      expect(result.valueDiffs.map((d) => d.path)).toEqual(['a'])
+    })
+
+    // 透明度越界（负数或超过 1）：parseColor 的越界校验只检查 r/g/b（见上方两条用例覆盖的那段
+    // 实现），从不检查 a，alpha 原样传递、不拒绝——按本任务简报"if the parser handles alpha range"
+    // 的字面条件，这里不成立，不补一条"越界透明度被拒绝"的断言（那不是当前的真实行为，写这样的
+    // 断言只会得到一条名不副实的假测试）。已在 fix round 1 报告的「关注点」一节记录这个调查结论。
   })
 
   describe('别名解析的健壮性：成环与悬空引用都不抛异常，原样体现成"取值不同"', () => {
