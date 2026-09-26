@@ -45,11 +45,12 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
     expect(group!.tokens.length).toBe(1)
   })
 
-  it('待迁移组件（product-card，14 条变量、阶段号 4）：只要组内任意一条变量能解析出阶段号即可，不要求每条都重复这句话', () => {
+  it('待迁移组件（product-card，15 条变量、阶段号 4）：只要组内任意一条变量能解析出阶段号即可，不要求每条都重复这句话', () => {
     const group = componentTokenGroups().find((g) => g.kebabName === 'product-card')
     expect(group).toBeDefined()
     expect(group!.contractName).toBeUndefined()
     expect(group!.phaseNote).toBe('4')
-    expect(group!.tokens.length).toBe(14)
+    // final-fix-D（D3）：新增 image-badge-text-dark（#333333，图片角标深灰文字），14→15 条
+    expect(group!.tokens.length).toBe(15)
   })
 })

@@ -54,6 +54,44 @@
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）"
+    },
+    "text-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底红字",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I4 案例复刻）：按代理普查补充，同 bg-pink 的字面量登记方式，第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）——componentMap 已把这条取值的出处（商品图标签-单）正确指向本组件，但此前没有匹配的红色变量，故补上"
+    },
+    "border-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底红字描边",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3）：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`），与文字色同值，按 text-gray/border-gray 的先例分开登记两个变量而不是复用一个"
+    },
+    "text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·文字样式",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px，第 29 行 `text-[10px] font-medium leading-none`）；这是全组件通用的文字样式，此前只登记了各变体的颜色，没有登记共用的字体样式"
     }
   }
 }

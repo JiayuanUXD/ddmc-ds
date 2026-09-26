@@ -376,6 +376,28 @@
         },
         "$description": "阶段方案 §4.1 要求补充：警示色描边；黄色阶没有比 300 更浅的既有档位，取现成的最浅档"
       },
+      "error-subtle": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·错误·浅底",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色"
+      },
+      "error-border": {
+        "$type": "color",
+        "$value": "{color.red.200}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·错误·描边",
+            "provisional": true
+          }
+        },
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：与 error-subtle 成对补齐；按代理普查补充（#FFC1C2 精确对应 color.red.200，与 error-subtle 底色同一处「关联推荐」营销标签的描边，8 次出现，两者成对使用）；color.red.200 已被 promo-bar 的红色描边等组件值引用"
+      },
       "info-subtle": {
         "$type": "color",
         "$value": "{color.blue.50}",

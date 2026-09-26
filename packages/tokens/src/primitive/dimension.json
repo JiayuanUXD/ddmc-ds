@@ -286,6 +286,17 @@
       },
       "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0.5px；供 space.0-5/size.0-5/radius.0-5 三个语义别名引用（docs/conventions/naming.md §2.2.1）。"
     },
+    "0-6": {
+      "$type": "dimension",
+      "$value": "0.6px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·0-6",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第①类）：按代理普查补充（0.6px 描边宽度广泛复用于营养成分、灵魂菜谱、金刚位等至少 3 个不同组件/楼层，4 次出现，size.strokeWeight 改用 exact 比对规则后不再自动归并到 size.0-5）；供 size.0-6 引用，暂不加 space.0-6/radius.0-6（间距、圆角侧目前没有对应证据）。"
+    },
     "1-5": {
       "$type": "dimension",
       "$value": "1.5px",

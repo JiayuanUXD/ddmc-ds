@@ -47,6 +47,22 @@
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，第 59 行）；规划阶段 4 落地"
     },
+    "tile-label-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·功能磁贴文案",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（ddds「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，src/components/叮咚特色/叮咚特色.tsx 第 67 行）。字族按 ddds 源码字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）"
+    },
     "activity-button-text": {
       "$type": "typography",
       "$value": {
