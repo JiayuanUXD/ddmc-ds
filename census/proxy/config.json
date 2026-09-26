@@ -31,7 +31,7 @@
     "促销栏": "promo-bar",
     "品控溯源": "quality-traceability",
     "Vega": "quality-traceability",
-    "评价区": "review-area",
+    "评价区": ["review-area", "member-badge"],
     "评价区域": "review-area",
     "会员角标": "member-badge",
     "灵魂菜谱": "soul-recipe",
