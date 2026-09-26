@@ -5,6 +5,8 @@
 // 标记，只能用夹具。
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
+import type { TokenCensusEvidence } from '../../src/data/coverage.js'
+import type { TokenUsage } from '../../src/data/manifest.js'
 import type { TokenEntry } from '../../src/data/tokens.js'
 import { TokenRow } from '../../src/pages/tokens/TokenRow.js'
 
@@ -73,5 +75,73 @@ describe('TokenRow：暂定/已弃用标记与详情', () => {
 
     await screen.getByText('收起详情').click()
     expect(screen.container.textContent).not.toContain('var(--space-9)')
+  })
+})
+
+// 阶段 2 任务 7 修复轮 1（重要项 2）：「使用它的组件与楼层」「普查证据」两节此前直接读
+// data/manifest.ts、data/coverage.ts 的模块级数据（import.meta.glob 在导入时就固定下来的结果），
+// 测试没法在不碰模块级状态的前提下分别渲染出"清单/普查数据缺失""有数据但查不到这条变量"
+// "有数据且查到了"三种分支——只能被动地跟着仓库里当下有没有跑过 `pnpm manifest`/
+// `pnpm census proxy && pnpm tokens:coverage` 摆布，不确定、也不该依赖真实文件系统状态。
+// TokenRow 现在把这两份数据做成可选 props（默认值就是真实数据，不传时行为与改动前完全一致——
+// ColorPalette/TypeScale/…现有全部调用方都不传，见它们的源码，未受影响），这里用构造好的替身
+// 覆盖全部分支。
+describe('TokenRow：「使用它的组件与楼层」「普查证据」两节的三种分支（依赖注入，不碰真实数据）', () => {
+  it('清单缺失（manifestAvailable=false）：提示先运行 pnpm manifest', async () => {
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} manifestAvailable={false} usersOfToken={() => undefined} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('尚未生成组件/楼层清单')
+    expect(screen.container.textContent).toContain('pnpm manifest')
+  })
+
+  it('清单存在但没有任何组件/楼层用到这条变量：提示未检测到使用方', async () => {
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} manifestAvailable={true} usersOfToken={() => undefined} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('未检测到使用这个变量的组件/楼层')
+    expect(screen.container.textContent).not.toContain('尚未生成组件/楼层清单')
+  })
+
+  it('清单存在且查到了使用方：逐个展示中文名与英文名', async () => {
+    const usage: TokenUsage[] = [{ name: 'AddToCartBar', label: '加购栏', layer: 'biz' }]
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} manifestAvailable={true} usersOfToken={() => usage} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('加购栏（AddToCartBar）')
+  })
+
+  it('普查数据缺失（hasCoverageData=false）：提示先运行 pnpm census proxy && pnpm tokens:coverage', async () => {
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} hasCoverageData={false} censusEvidenceFor={() => undefined} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('尚未生成普查覆盖率数据')
+    expect(screen.container.textContent).toContain('pnpm census proxy && pnpm tokens:coverage')
+  })
+
+  it('普查数据存在但这条变量没有被任何取值命中：提示没有取值命中', async () => {
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} hasCoverageData={true} censusEvidenceFor={() => undefined} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('这次普查没有取值命中这个变量')
+    expect(screen.container.textContent).not.toContain('尚未生成普查覆盖率数据')
+  })
+
+  it('普查数据存在且命中：展示命中次数与出处样例', async () => {
+    const evidence: TokenCensusEvidence = {
+      count: 7,
+      entries: [{ group: 'spacing', key: '9', count: 7, status: 'exact', token: PROVISIONAL_TOKEN.path, samples: [{ source: '设计上下文', ref: '夹具节点（fixture:1）' }] }],
+    }
+    const screen = await render(
+      <TokenRow token={PROVISIONAL_TOKEN} preview={<div />} hasCoverageData={true} censusEvidenceFor={() => evidence} />,
+    )
+    await screen.getByText('详情').click()
+    expect(screen.container.textContent).toContain('普查命中 7 次')
+    expect(screen.container.textContent).toContain('设计上下文 · 夹具节点（fixture:1）')
   })
 })

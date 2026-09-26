@@ -11,8 +11,10 @@
 import { Icon, Pressable } from '@ddmc-ds/ui'
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { censusEvidenceFor, latestCoverage } from '../../data/coverage.js'
-import { manifestAvailable, usersOfToken } from '../../data/manifest.js'
+import type { TokenCensusEvidence } from '../../data/coverage.js'
+import { censusEvidenceFor as realCensusEvidenceFor, latestCoverage as realLatestCoverage } from '../../data/coverage.js'
+import type { TokenUsage } from '../../data/manifest.js'
+import { manifestAvailable as realManifestAvailable, usersOfToken as realUsersOfToken } from '../../data/manifest.js'
 import type { TokenEntry } from '../../data/tokens.js'
 import { formatTokenValue } from '../../data/tokens.js'
 
@@ -58,7 +60,13 @@ function ProvisionalBadge({ token }: { token: TokenEntry }) {
   )
 }
 
-function UsageSection({ token }: { token: TokenEntry }) {
+interface UsageSectionProps {
+  token: TokenEntry
+  manifestAvailable: boolean
+  usersOfToken: (path: string) => TokenUsage[] | undefined
+}
+
+function UsageSection({ token, manifestAvailable, usersOfToken }: UsageSectionProps) {
   const usage = usersOfToken(token.path)
   return (
     <div>
@@ -82,12 +90,18 @@ function UsageSection({ token }: { token: TokenEntry }) {
   )
 }
 
-function CensusEvidenceSection({ token }: { token: TokenEntry }) {
+interface CensusEvidenceSectionProps {
+  token: TokenEntry
+  hasCoverageData: boolean
+  censusEvidenceFor: (path: string) => TokenCensusEvidence | undefined
+}
+
+function CensusEvidenceSection({ token, hasCoverageData, censusEvidenceFor }: CensusEvidenceSectionProps) {
   const evidence = censusEvidenceFor(token.path)
   return (
     <div>
       <div className="mb-4 type-standard-11 text-tertiary">普查证据</div>
-      {!latestCoverage ? (
+      {!hasCoverageData ? (
         <p className="type-standard-12 text-secondary">
           尚未生成普查覆盖率数据，请先运行 <code>pnpm census proxy && pnpm tokens:coverage</code>。
         </p>
@@ -121,9 +135,27 @@ export interface TokenRowProps {
    * 取值本身必需的信息，不是可选查看的附加信息）——目前只有 `radius.smoothing`（超椭圆平滑度
    * 系数，type: number，不是边框圆角像素值）用到。 */
   note?: ReactNode
+  /** 依赖注入（阶段 2 任务 7 修复轮 1，重要项 2）：以下四个都是可选项，默认取 data/manifest.ts、
+   * data/coverage.ts 的真实模块级数据——各类别页（ColorPalette/TypeScale/…/ComponentTokens）
+   * 一律不传，走默认值，行为与改动前完全一致。测试传入构造好的替身，覆盖「清单/普查数据缺失」
+   * 「数据存在但查不到这条变量」「数据存在且查到了」几种分支，不需要真的在磁盘上摆一份
+   * dist-manifest/、governance/census/，也不用 mock 整个模块（mock 模块级 import.meta.glob
+   * 结果比较麻烦，且会影响同一个模块里其它无关的导出）。 */
+  manifestAvailable?: boolean
+  usersOfToken?: (path: string) => TokenUsage[] | undefined
+  hasCoverageData?: boolean
+  censusEvidenceFor?: (path: string) => TokenCensusEvidence | undefined
 }
 
-export function TokenRow({ token, preview, note }: TokenRowProps) {
+export function TokenRow({
+  token,
+  preview,
+  note,
+  manifestAvailable = realManifestAvailable,
+  usersOfToken = realUsersOfToken,
+  hasCoverageData = realLatestCoverage !== undefined,
+  censusEvidenceFor = realCensusEvidenceFor,
+}: TokenRowProps) {
   const [expanded, setExpanded] = useState(false)
 
   return (
@@ -164,8 +196,8 @@ export function TokenRow({ token, preview, note }: TokenRowProps) {
           )}
           <div className="type-standard-11 text-tertiary">Figma 路径：{token.figmaPath}</div>
           {token.description && <p className="type-standard-12 text-secondary">{token.description}</p>}
-          <UsageSection token={token} />
-          <CensusEvidenceSection token={token} />
+          <UsageSection token={token} manifestAvailable={manifestAvailable} usersOfToken={usersOfToken} />
+          <CensusEvidenceSection token={token} hasCoverageData={hasCoverageData} censusEvidenceFor={censusEvidenceFor} />
         </div>
       )}
     </div>

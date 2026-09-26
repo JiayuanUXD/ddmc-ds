@@ -38,9 +38,27 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('text.header.16')
   })
 
+  it('文字：展示原始值一节里的字号 font.size.12（字号·12）（修复轮 1 repro：搜索「字号」以前找不到任何东西，见下面搜索用例）', async () => {
+    const screen = await renderCategory('typography')
+    await expect.element(screen.getByRole('heading', { name: '原始值' })).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('font.size.12')
+    expect(screen.container.textContent).toContain('字号·12')
+    expect(screen.container.textContent).toContain('font.family.base')
+    expect(screen.container.textContent).toContain('font.weight.bold')
+  })
+
   it('间距：展示间距阶梯 space.16', async () => {
     const screen = await renderCategory('spacing')
     expect(screen.container.textContent).toContain('space.16')
+  })
+
+  it('间距：展示原始值一节里的像素阶梯 dimension.16（像素·16）（修复轮 1，重要项 1：原来任何类别页/搜索都找不到 dimension.*）', async () => {
+    const screen = await renderCategory('spacing')
+    // getByRole 收窄到标题元素本身——正文里另有一句提示文字也包含「原始值」子串，getByText 会
+    // 命中两个元素触发 strict mode 报错。
+    await expect.element(screen.getByRole('heading', { name: '原始值' })).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('dimension.16')
+    expect(screen.container.textContent).toContain('像素·16')
   })
 
   it('尺寸：展示尺寸阶梯里的图标具名值 size.icon.24', async () => {
@@ -86,6 +104,25 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     const screen = await renderCategory('layout')
     expect(screen.container.textContent).toContain('layout.safe-area.top')
   })
+
+  it(
+    '组件值（修复轮 1 新增）：已迁移组件按契约中文名分组，能跳到组件页；未迁移组件带「待迁移」与解析出的阶段号，' +
+      '150+ 个未迁移变量（如 product-card.*）此前在任何类别页都找不到',
+    async () => {
+      const screen = await renderCategory('component')
+      // 已迁移：add-to-cart-bar 有对应契约 AddToCartBar（加购栏）。
+      expect(screen.container.textContent).toContain('add-to-cart-bar')
+      expect(screen.container.textContent).toContain('加购栏')
+      expect(screen.container.textContent).toContain('add-to-cart-bar.ai-badge-radius')
+      // 38 个分组里已迁移的都会有同样文案的「查看组件页」链接，getByRole 按文案找会撞 strict
+      // mode；改成直接检查 add-to-cart-bar 分组那一条链接确实指向它自己的契约名 AddToCartBar。
+      expect(screen.container.querySelector('a[href="/components/AddToCartBar"]')).not.toBeNull()
+      // 未迁移：tab 没有对应契约，只登记了一条变量，说明里解析出规划阶段 3 落地。
+      expect(screen.container.textContent).toContain('tab.padding-x-two-col')
+      expect(screen.container.textContent).toContain('待迁移')
+      expect(screen.container.textContent).toContain('阶段 3')
+    },
+  )
 
   it('普查与覆盖：展示总覆盖率与至少一个分类', async () => {
     const screen = await renderCategory('coverage')

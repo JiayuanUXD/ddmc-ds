@@ -107,8 +107,13 @@ function censusDirNameFromGlobKey(key: string): string | null {
 /** 挑最新的普查目录：算法与 tools/figma/src/coverage.ts 的 findLatestCensusDir 一致——日期新的
  * 在前；日期相同时无后缀（REST 普查）优先于带后缀（如 -proxy，代理普查）；都带后缀时按后缀
  * 字母序倒序。浏览器端没有 node:fs 的 readdirSync，改用 import.meta.glob 匹配到的文件路径当作
- * 目录清单的等价物。 */
-function pickLatestCensusDirName(keys: string[]): string | null {
+ * 目录清单的等价物。
+ *
+ * 阶段 2 任务 7 修复轮 1（重要项 2）：导出供单元测试直接调用，镜像 tools/figma/test/coverage.test.ts
+ * 里 `findLatestCensusDir` 的那组场景（不同日期/同日期 REST 优先/同日期两个代理目录取字典序更大的）
+ * ——此前只能靠"真的在 governance/census/ 下摆几个目录再跑整个应用"才能间接验证这段排序逻辑，
+ * 现在直接传构造好的 glob key 数组即可，见 apps/docs/test/coverage.test.ts。 */
+export function pickLatestCensusDirName(keys: string[]): string | null {
   const parsed = keys
     .map(censusDirNameFromGlobKey)
     .filter((n): n is string => n !== null)

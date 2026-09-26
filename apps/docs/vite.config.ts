@@ -9,6 +9,14 @@
 // 外壳的入口 chunk 不会因为预览用到 antd-mobile/组件实现而变大；见 src/preview/PreviewComponent.tsx
 // 顶部注释说明为什么预览不再是外壳 SPA 内部用 `React.lazy` 的子路由。`vite build` 默认只处理
 // `index.html`，要产出 `preview.html` 必须显式声明两个入口。
+//
+// 托管注意事项（阶段 2 任务 7 修复轮 1，minor 3.3）：`PreviewComponent`/`PreviewPage` 靠
+// `preview.html?kind=component&name=&demo=` 这类查询字符串挑选要渲染什么（见 src/preview/
+// PreviewComponent.tsx），不是路径参数。生产环境静态托管这份 `dist/` 时，必须原样保留请求的
+// 查询字符串——常见的"清爽 URL"重写（如 `serve -s`/`serve --single` 那种把任意路径都重写到
+// `index.html` 再丢弃或不透传 query 的规则）会导致预览 iframe 打开后拿不到 kind/name/demo，
+// 渲染不出内容。用 `vite preview`（或任何按原样转发 query string 的静态文件服务器）验证/托管，
+// 不要用会丢查询串的"单页应用重写"方案。
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'

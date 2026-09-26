@@ -4,20 +4,8 @@
 // apps/docs/src/pages/tokens/** 豁免的原因（全局规则里其它目录禁止组件直接用原始值）。
 import '@ddmc-ds/tokens/primitives.css'
 import type { TokenEntry } from '../../data/tokens.js'
-import { colorTokens, gradientTokens } from '../../data/tokens.js'
+import { colorTokens, gradientTokens, groupByLabelPrefix } from '../../data/tokens.js'
 import { TokenRow } from './TokenRow.js'
-
-/** 按标签的「组·」前缀分组（如「背景·品牌」→ 组名「背景」），组名天然是中文，不需要另建英文→中文映射表 */
-function groupByLabelPrefix(tokens: TokenEntry[]): [string, TokenEntry[]][] {
-  const groups = new Map<string, TokenEntry[]>()
-  for (const t of tokens) {
-    const key = t.label.split('·')[0]!
-    const list = groups.get(key) ?? []
-    list.push(t)
-    groups.set(key, list)
-  }
-  return [...groups.entries()]
-}
 
 function ColorSwatch({ token }: { token: TokenEntry }) {
   return <div className="h-44 w-44 rounded-12 border border-default" style={{ background: `var(${token.cssVar})` }} />

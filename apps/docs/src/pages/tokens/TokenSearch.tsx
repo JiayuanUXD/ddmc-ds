@@ -1,21 +1,11 @@
-// 全局搜索（阶段 2 任务 7 需求 3）：按路径、中文名、取值过滤「设计变量」栏目十一个类别页覆盖的
-// 全部变量，不局限于当前所在的类别——搜索结果按类别分组展示，点进某一条会跳到它所在的类别页。
+// 全局搜索（阶段 2 任务 7 需求 3）：按路径、中文名、取值过滤「设计变量」栏目覆盖的全部变量（阶段 2
+// 任务 7 修复轮 1起，覆盖除 app 层外的全部变量——十一个类别 + dimension.*/font.* 原始值 + 全部
+// 组件值，见 data/tokens.ts 的 allCategorizedTokens 注释），不局限于当前所在的类别——搜索结果按
+// 类别分组展示，点进某一条会跳到它所在的类别页。类别中文名改从 data/token-categories.ts 的
+// TOKEN_CATEGORY_LABELS 派生（修复轮 1，minor 3.1：单一定义，不再在这里另维护一份）。
 import { Link } from 'react-router'
 import { categoryRouteFor, formatTokenValue, searchTokens } from '../../data/tokens.js'
-
-const CATEGORY_LABELS_FOR_SEARCH: Record<string, string> = {
-  color: '颜色',
-  typography: '文字',
-  spacing: '间距',
-  size: '尺寸',
-  radius: '圆角',
-  shadow: '阴影',
-  opacity: '透明度',
-  z: '层级',
-  blur: '模糊',
-  motion: '动效',
-  layout: '版式',
-}
+import { TOKEN_CATEGORY_LABELS } from '../../data/token-categories.js'
 
 export interface TokenSearchProps {
   query: string
@@ -55,7 +45,7 @@ export function TokenSearchResults({ query }: { query: string }) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-8">
                   <span className="type-standard-12 text-primary">{t.label}</span>
-                  {category && <span className="type-standard-11 text-tertiary">{CATEGORY_LABELS_FOR_SEARCH[category] ?? category}</span>}
+                  {category && <span className="type-standard-11 text-tertiary">{TOKEN_CATEGORY_LABELS[category] ?? category}</span>}
                 </div>
                 <div className="break-all type-standard-11 text-tertiary">{t.path}</div>
                 <div className="type-standard-11 text-secondary">{formatTokenValue(t)}</div>

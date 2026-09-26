@@ -27,6 +27,55 @@ describe('设计变量：全局搜索', () => {
     expect(screen.container.textContent).not.toContain('语义色')
   })
 
+  it(
+    '修复轮 1 repro：搜索「字号」以前完全找不到东西（font.* 不在任何类别页），现在能命中 font.size.12 并链接到文字类别',
+    async () => {
+      const screen = await render(
+        <MemoryRouter initialEntries={['/tokens/color']}>
+          <App />
+        </MemoryRouter>,
+      )
+      const input = screen.getByPlaceholder('按路径、中文名或取值搜索全部设计变量')
+      await expect.element(input).toBeInTheDocument()
+
+      await input.fill('字号')
+
+      await expect.element(screen.getByText('font.size.12')).toBeInTheDocument()
+      expect(screen.container.textContent).toContain('字号·12')
+    },
+  )
+
+  it('修复轮 1 repro：搜索「像素」能命中 dimension.16（原来 dimension.* 不在任何类别页，搜不到）', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/tokens/color']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const input = screen.getByPlaceholder('按路径、中文名或取值搜索全部设计变量')
+    await expect.element(input).toBeInTheDocument()
+
+    await input.fill('像素·16')
+
+    await expect.element(screen.getByText('dimension.16')).toBeInTheDocument()
+  })
+
+  it('修复轮 1：搜索组件值（tier: component）也能命中，标注「组件值」类别并给出「查看类别」链接', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/tokens/color']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const input = screen.getByPlaceholder('按路径、中文名或取值搜索全部设计变量')
+    await expect.element(input).toBeInTheDocument()
+
+    // 「AI 提示条」只出现在 add-to-cart-bar.ai-badge-radius/ai-badge-text 两条组件值的中文名里。
+    await input.fill('AI 提示条')
+
+    await expect.element(screen.getByText('add-to-cart-bar.ai-badge-radius')).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('组件值')
+    expect(screen.container.textContent).toContain('查看类别')
+  })
+
   it('搜索取值文本（十六进制颜色值）也能命中', async () => {
     const screen = await render(
       <MemoryRouter initialEntries={['/tokens/color']}>

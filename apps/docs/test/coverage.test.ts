@@ -1,0 +1,44 @@
+// 阶段 2 任务 7 修复轮 1（重要项 2）：`pickLatestCensusDirName` 是浏览器端挑选最新普查目录的核心
+// 逻辑（没有 node:fs，靠 import.meta.glob 匹配到的文件路径当目录清单），排序规则必须与
+// tools/figma/src/coverage.ts 的 `findLatestCensusDir`（CLI 版本，读真实目录）保持一致——那边已经
+// 有一组针对"不同日期""同日期 REST 优先于代理""同日期两个代理目录取字典序更大的"的单元测试
+// （tools/figma/test/coverage.test.ts 的 `describe('findLatestCensusDir')`），这里对浏览器版本
+// 镜像同样的场景，用 glob key 的形状（"../../../../governance/census/<目录名>/coverage.json"）
+// 而不是裸目录名调用，覆盖真实调用路径（内部还要经过 censusDirNameFromGlobKey 解析一次）。
+import { describe, expect, it } from 'vitest'
+import { pickLatestCensusDirName } from '../src/data/coverage.js'
+
+function globKey(dirName: string): string {
+  return `../../../../governance/census/${dirName}/coverage.json`
+}
+
+describe('pickLatestCensusDirName：浏览器端挑选最新普查目录（镜像 findLatestCensusDir 的排序规则）', () => {
+  it('不同日期：按目录名里解析出的 YYYY-MM-DD 日期取最新，不是整串按字典序比较', () => {
+    const keys = ['2026-09-24', '2026-09-26-proxy', '2026-09-25-proxy'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26-proxy')
+  })
+
+  it('同一天既有 REST 普查（无后缀）又有代理普查：优先选 REST', () => {
+    const keys = ['2026-09-26-proxy', '2026-09-26'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26')
+  })
+
+  it('同一天有多个代理普查目录（比如手动重跑过一次留下的 -2）：日期相同时按目录名比较，取字典序更大的', () => {
+    const keys = ['2026-09-26-proxy', '2026-09-26-proxy-2'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26-proxy-2')
+  })
+
+  it('日期不同时，晚的日期优先——不会因为「同日期 REST 优先」的规则就无视日期先后', () => {
+    const keys = ['2026-09-26', '2026-09-27-proxy'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-27-proxy')
+  })
+
+  it('一份都没有匹配到时返回 null（浏览器端没有"目录不存在"这种 fs 错误，用空集合表达同样的状态）', () => {
+    expect(pickLatestCensusDirName([])).toBeNull()
+  })
+
+  it('key 不匹配 governance/census/*/coverage.json 的形状时忽略，不会抛错', () => {
+    const keys = ['../../../../governance/decisions/phase-2.json', globKey('2026-09-26')]
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26')
+  })
+})

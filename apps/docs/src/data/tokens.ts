@@ -3,9 +3,23 @@
 // 按类别切片给「设计变量」栏目的各子页使用。类别按变量路径的第一段划分——color.*/gradient.*
 // （颜色，含语义分组+原始色板+渐变）、text.*（语义组合文字样式）、space.*（间距阶梯）、size.*
 // （尺寸阶梯）、radius.*（圆角阶梯，含平滑度）、shadow.*、opacity.*、z.*（层级）、blur.*、
-// motion.*（时长/缓动）、layout.*（版式：安全区/屏幅）；component 层与 app 层的同类值（如
-// button.label-md 也是 typography）不计入这些全局类别页，前者随各自组件出现在组件页的
-// 「用到的设计变量」里，后者是文档站/查看器自用值，不对外展示。
+// motion.*（时长/缓动）、layout.*（版式：安全区/屏幅）。
+//
+// 阶段 2 任务 7 修复轮 1（重要项 1，ruling P2-R7）：上面十一个类别只按"已知的顶层分段"筛选，
+// 漏了两类变量，导致它们在任何类别页、搜索里都找不到——
+//   1. `dimension.*`（27 条，像素原始阶梯）与 `font.*`（41 条，字族/行高/字号/字重原始值）：
+//      这两个 tier: primitive 的顶层分段不在上面的列表里，各自作为「原始值」小节分别挂在
+//      间距页（SpacingScale.tsx）与文字页（TypeScale.tsx）——间距/尺寸/圆角三个阶梯都是
+//      dimension.* 的别名，字号/行高/字重的语义组合文字样式则是引用 font.* 拼出来的；见两处
+//      文件顶部注释。
+//   2. `tier: 'component'` 的全部 155 条：不像其它类别按固定的路径顶层分段筛选（那样枚举不完，
+//      新组件随时会出现新的顶层分段），改成直接按 tier 筛选，见下面的 componentTokens；单独一个
+//      「组件值」类别页（/tokens/component，data/component-tokens.ts 按组件分组）展示，这是不少
+//      「待迁移」组件（阶段 3/4 才会有正式组件页）目前唯一能找到自己变量的地方。
+// `categoryRouteFor`/`allCategorizedTokens`（供全局搜索用）都已经把这两类补进去——现在覆盖
+// "全部非 app 层变量"，不再局限于最初的十一个类别；`apps/docs/test/token-orphans.test.ts` 用一个
+// 遍历 tokens.json 的测试固化这条"不漏"的承诺。app 层（docs.*/viewer.*）是文档站/查看器自用值，
+// 不对外展示，不需要能被找到。
 //
 // TokenEntry/TokenManifest 类型改用 @ddmc-ds/tokens/manifest 的唯一定义（阶段 2 任务 4 需求 4），
 // 不再自己维护一份副本；只 `import type`，会被完全擦除（tsconfig 开了 verbatimModuleSyntax），
@@ -97,26 +111,49 @@ export const motionTokens: TokenEntry[] = allTokens.filter((t) => topSegment(t.p
 /** 版式：`layout.*`（安全区、屏幅） */
 export const layoutTokens: TokenEntry[] = allTokens.filter((t) => topSegment(t.path) === 'layout')
 
-/** 「设计变量」栏目全部类别页覆盖的变量总集，供全局搜索（TokenSearch）使用——只在这个集合里搜，
- * 不下沉到 component/app 层（那些没有独立类别页，搜到了也无处可去）。 */
-export const allCategorizedTokens: TokenEntry[] = [
-  ...colorTokens,
-  ...gradientTokens,
-  ...typographyTokens,
-  ...spacingTokens,
-  ...sizeTokens,
-  ...radiusTokens,
-  ...shadowTokens,
-  ...opacityTokens,
-  ...zTokens,
-  ...blurTokens,
-  ...motionTokens,
-  ...layoutTokens,
-]
+/** 原始值·像素阶梯：`dimension.*`（27 条，0~72 等）。间距/尺寸/圆角三个语义阶梯都是这些原始值的
+ * 别名——在间距页（SpacingScale.tsx）渲染成「原始值」一节，尺寸/圆角页各自留一句话链接过去，
+ * 不重复渐染三遍（阶段 2 任务 7 修复轮 1，重要项 1）。 */
+export const dimensionTokens: TokenEntry[] = allTokens.filter((t) => topSegment(t.path) === 'dimension')
+
+/** 原始值·字族/行高/字号/字重：`font.*`（41 条）。语义层的组合文字样式 `text.*` 阶梯就是拼装这些
+ * 原始值得到的——在文字页（TypeScale.tsx）渲染成「原始值」一节（阶段 2 任务 7 修复轮 1，重要项 1）。 */
+export const fontTokens: TokenEntry[] = allTokens.filter((t) => topSegment(t.path) === 'font')
+
+/** 组件值：`tier === 'component'` 的全部变量（155 条），跨全部组件/楼层。不像其它类别按路径顶层
+ * 分段筛选——组件值可能出现在任意顶层分段（如 add-to-cart-bar.*、button.*……38 个不同的组件，
+ * 还会随新组件持续增加），枚举顶层分段既没必要也没法维护，直接按 tier 筛选。供「组件值」类别页
+ * （/tokens/component，data/component-tokens.ts 按组件分组）使用（阶段 2 任务 7 修复轮 1，
+ * 重要项 1）。 */
+export const componentTokens: TokenEntry[] = allTokens.filter((t) => t.tier === 'component')
+
+/** 按标签的「组·」前缀分组（如「背景·品牌」→ 组名「背景」），组名天然是中文，不需要另建英文→中文
+ * 映射表。ColorPalette（语义色/原始色板分组）与 TypeScale 的「原始值」一节（字族/行高/字号/字重
+ * 分组）共用同一份实现（阶段 2 任务 7 修复轮 1：此前 ColorPalette.tsx 本地维护一份，这里挪成数据层
+ * 唯一定义，两处都改成从这里 import，不重复维护第二份同样的分组逻辑）。 */
+export function groupByLabelPrefix(tokens: TokenEntry[]): [string, TokenEntry[]][] {
+  const groups = new Map<string, TokenEntry[]>()
+  for (const t of tokens) {
+    const key = t.label.split('·')[0]!
+    const list = groups.get(key) ?? []
+    list.push(t)
+    groups.set(key, list)
+  }
+  return [...groups.entries()]
+}
+
+/** 全局搜索（需求 3）覆盖的变量总集：阶段 2 任务 7 修复轮 1（重要项 1，ruling P2-R7）之前这里只收
+ * 十一个类别页各自筛出的顶层分段，漏了 dimension.* 与 font.* 原始值与全部组件值（component 层不按
+ * 固定的顶层分段枚举，新组件的变量会一直漏下去）。改成直接按 tier 筛：「除 app 层外的全部变量」与
+ * 「有 categoryRouteFor 的全部变量」现在是同一件事的两种表述——`apps/docs/test/token-orphans.test.ts`
+ * 用一个遍历 tokens.json 的测试固化这条"不漏"的承诺，而不是指望这里的筛选条件和那十几个类别页
+ * 的筛选条件手工保持同步。 */
+export const allCategorizedTokens: TokenEntry[] = allTokens.filter((t) => t.tier !== 'app')
 
 /** 变量路径顶层分段 → 类别路由段：搜索结果需要知道每条命中该链接到哪个 `/tokens/:category`。
- * `text`→typography、`gradient`归到 color 页（颜色页面本身把渐变作为色板的一节展示），其余顶层
- * 分段与路由段同名。 */
+ * `text`→typography、`gradient`归到 color 页（颜色页面本身把渐变作为色板的一节展示）、
+ * `dimension`→spacing、`font`→typography（原始值分别挂在这两页，见上面两个导出的注释），其余
+ * 顶层分段与路由段同名。`component` tier 不在这里按顶层分段枚举——见 categoryRouteFor。 */
 const CATEGORY_ROUTE_BY_TOP_SEGMENT: Record<string, string> = {
   color: 'color',
   gradient: 'color',
@@ -130,13 +167,21 @@ const CATEGORY_ROUTE_BY_TOP_SEGMENT: Record<string, string> = {
   blur: 'blur',
   motion: 'motion',
   layout: 'layout',
+  dimension: 'spacing',
+  font: 'typography',
 }
 
-/** 某条变量在「设计变量」栏目里应该链接到哪个类别路由；不在 allCategorizedTokens 覆盖范围内的
- * 变量（component/app 层）返回 undefined。 */
+/** 某条变量在「设计变量」栏目里应该链接到哪个类别路由；`tier: 'component'` 的变量一律指向组件值
+ * 页（不看它的顶层分段是哪个组件——那是 38 个不断增多的组件名，枚举不完），其余按顶层分段查表；
+ * 查不到（目前只有 app 层，它不参与搜索/分类展示）返回 undefined。 */
 export function categoryRouteFor(token: TokenEntry): string | undefined {
+  if (token.tier === 'component') return 'component'
   return CATEGORY_ROUTE_BY_TOP_SEGMENT[topSegment(token.path)]
 }
+
+// 类别中文名（TOKEN_CATEGORIES/TOKEN_CATEGORY_LABELS）单独放在 data/token-categories.ts，不在
+// 这个文件里——那是给 Sidebar 这类常驻外壳用的轻量模块，不能反过来依赖这里（见该文件顶部注释：
+// 这里会 import 整份 tokens.json，Sidebar 常驻引用会把它提升进首屏入口）。
 
 function formatGradientStopPercent(position: number): string {
   // 与 packages/tokens/scripts/build.ts 的 formatGradientStopPercent 保持一致的舍入方式，

@@ -9,9 +9,12 @@
 // （token-lint 的扫描范围是 apps/*/src，不含 apps/*/test）。
 //
 // HISTORICAL_BASELINE_BYTES：阶段 1（单一 bundle、无代码分割）文档站整份 JS 约 1.67MB，写死在
-// 这里只是为了在测试里直接断言"确实小了一半以上"，不是要求以后必须精确对应这个数字。
-// ENTRY_BUDGET_BYTES：往后的常规回归阈值——实测首屏入口约 454KB（见任务报告），阈值留了到
-// 历史基线一半之间的余量，既能在未来体积明显膨胀时报警，也不会因为几 KB 的正常波动就误报。
+// 这里只是为了在失败提示文字里给出"比历史基线小了多少"的上下文，不是要求以后必须精确对应这个
+// 数字，也不再单独对它断言（阶段 2 任务 7 修复轮 1，minor 3.2：这个值的一半 83.5 万本身就比
+// ENTRY_BUDGET_BYTES 大，单独断言"小于历史基线一半"永远不会比下面这条阈值断言更早失败，是
+// 冗余判断，删掉了，只保留在消息文字里）。
+// ENTRY_BUDGET_BYTES：常规回归阈值——实测首屏入口约 454KB（见任务报告），阈值留了到历史基线
+// 一半之间的余量，既能在未来体积明显膨胀时报警，也不会因为几 KB 的正常波动就误报。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -50,11 +53,14 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口包体积'
 
       const totalBytes = scripts.reduce((sum, p) => sum + statSync(p).size, 0)
 
-      expect(totalBytes, `首屏入口 JS 共 ${totalBytes} 字节，超出阈值 ${ENTRY_BUDGET_BYTES}`).toBeLessThan(ENTRY_BUDGET_BYTES)
+      // 阶段 2 任务 7 修复轮 1（minor 3.2）：这里原来还有第二条 `toBeLessThan(HISTORICAL_BASELINE_BYTES / 2)`
+      // 断言，但 ENTRY_BUDGET_BYTES（70 万）本身已经小于 HISTORICAL_BASELINE_BYTES 的一半（83.5 万）——
+      // 只要下面这一条通过，"远小于历史基线一半"必然成立，第二条断言不会单独失败，是纯粹的冗余判断，
+      // 删掉；"远小于历史基线"这个上下文折进这一条的失败提示文字里，不丢信息。
       expect(
         totalBytes,
-        `首屏入口体积（${totalBytes} 字节）应该远小于阶段 1 的历史基线的一半（示例/预览模块不应该再进首屏）`,
-      ).toBeLessThan(HISTORICAL_BASELINE_BYTES / 2)
+        `首屏入口 JS 共 ${totalBytes} 字节，超出阈值 ${ENTRY_BUDGET_BYTES}（该阈值本身已远小于阶段 1 历史基线 ${HISTORICAL_BASELINE_BYTES} 字节的一半）`,
+      ).toBeLessThan(ENTRY_BUDGET_BYTES)
 
       // 反向检查：首屏入口不应该直接包含 antd-mobile（组件实现的重量级依赖，只应该出现在
       // 懒加载 chunk 或独立的 preview.html 入口里）。用它注入的 CSS 类名前缀（"adm-"，随
