@@ -8,10 +8,12 @@ import { fileURLToPath } from 'node:url'
 import { z } from './zod-zh.js'
 
 // ── 共享接口 D：设计变量清单条目 ────────────────────────────────────
-// 阶段 1 字段不变（path…themeKey）；阶段 2 新增 tier 里的 'app'、deprecated、modes。
-// deprecated/modes 是任务 4 第二部分（弃用机制、模式结构，本次不做）的字段，这里先把形状定好、
-// 声明成可选——本次构建脚本不会产出这两个字段，可选字段缺失时 zod 照常通过校验，后续接手弃用/
-// 模式结构时可以直接复用这份类型与 schema，不需要再扩一次共享接口。
+// 阶段 1 字段不变（path…themeKey）；阶段 2 新增 tier 里的 'app'、deprecated、modes——两者都已经
+// 由构建脚本（scripts/build.ts）实际产出：deprecated 对应弃用机制（阶段 2 任务 4 需求 2），
+// modes 对应模式结构（需求 6，目前只有 light，见 README「模式」一节）。两个字段仍然是可选的：
+// deprecated 只出现在真的标了 $extensions["com.ddmc"].deprecated 的变量上，modes 只出现在源文件名
+// 带模式段（如 color.light.json）或被其它模式文件覆盖过取值的变量上——大多数变量两者都没有，
+// 缺失时 zod 照常通过校验。
 export interface ThemeKey {
   namespace: string
   key: string

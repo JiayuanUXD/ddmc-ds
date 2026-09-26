@@ -10,7 +10,8 @@
 src/
   primitive/    原始值：color.json、dimension.json、typography.json
   semantic/     语义值：color.light.json（含 gradient.*）、typography.json（text.*）、
-                space.json、size.json、radius.json、shadow.json、z.json、opacity.json、blur.json、layout.json
+                space.json、size.json、radius.json、shadow.json、z.json、opacity.json、blur.json、
+                layout.json、motion.json（动效时长/缓动，阶段 2 任务 5 新增）
   component/    组件值：component/<组件或楼层名>.json，一份文件对应一个只服务于它自己的专属数值
                 （如 button.json、toast.json、coupon-card.json、product-gallery.json；阶段 1 已有
                 17 个文件，覆盖 ui/biz 组件与 blocks 楼层），新组件/楼层需要专属数值时在这里按同样
@@ -43,7 +44,7 @@ dist/           构建产物（提交进仓库，见下）
 扫描 `packages/*/src`、`apps/*/src`，把已弃用的 Tailwind 工具类与 `vars.*` 属性访问路径改写成
 替代项，并打印每一处改动；裸的 `var(--x)` CSS 变量引用不在改写范围内，需要人工处理。
 
-本阶段没有任何真实变量被弃用（Task 5 才会用到这个机制处理真实的阶梯改名），机制与测试已就位。
+本阶段（含任务 5「按覆盖率补全设计变量」）没有对任何真实变量做阶梯合并/改名，没有任何真实变量被弃用；机制与测试已就位，供后续阶段真的需要合并/改名某个阶梯档位时使用。
 
 ## 模式（阶段 2 任务 4 需求 6）
 
