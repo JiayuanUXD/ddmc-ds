@@ -1,8 +1,8 @@
 // 中文校验器（需求 5）。做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`：先过一遍 zod 结构
 // 校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后逐个楼层解析引用并校验 props——
 // 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
-import type { PageCheck, PageCheckContext } from '@ddmc-ds/ui/contracts'
-import type { z } from './zod-zh.js'
+import { coreOf, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { z } from './zod-zh.js'
 import { pageConfigSchema, type Action, type BlockEntry, type PageConfig, type SurfaceRef } from './schema.js'
 import { isPlainObject, isSafeAssetPath, lookupMock, refOf, resolveRefs } from './refs.js'
 import type { ContentSource } from './refs.js'
@@ -210,7 +210,61 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   const VAR_TYPE_LABEL: Record<VarType, string> = { number: '数字', boolean: '布尔值', string: '字符串', object: '对象', array: '数组' }
   const inferVarType = (value: unknown): VarType => (Array.isArray(value) ? 'array' : (typeof value as VarType))
 
-  const checkActionTarget = (action: Action, path: PathSegment[]) => {
+  /**
+   * E_EVENT_FIELD（阶段 3 任务 2 裁决 1）：`value` 里每一处 `$event` 引用，字段路径必须能在触发这批
+   * 动作的事件 payload 里对得上。递归方式与 `scanRefs` 一致（沿对象/数组结构下钻），但只关心
+   * `$event` 这一种引用——`$mock`/`$asset`/`$var` 的存在性已经由同一处调用旁边的 `scanRefs` 负责，
+   * 两个函数各管一件事，不重复判断"这是不是一个引用"以外的逻辑。
+   */
+  const checkEventFieldRefs = (value: unknown, path: PathSegment[], event: ContractEvent): void => {
+    const ref = refOf(value)
+    if (ref) {
+      if (ref.kind === '$event') checkEventField(ref.key, event, path)
+      return
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => checkEventFieldRefs(item, [...path, i], event))
+      return
+    }
+    if (isPlainObject(value)) {
+      for (const [key, item] of Object.entries(value)) checkEventFieldRefs(item, [...path, key], event)
+    }
+  }
+
+  /**
+   * 单个 `$event` 引用的字段路径核对（裁决 1 的五条规则）：裸引用（空字符串，指整个载荷）总是合法；
+   * 事件不带载荷时任何具体字段都不合法（hint 固定为"该事件不带载荷"）；有载荷时按 "." 拆段逐层核对——
+   * 第一段必须是载荷 zod 形状的字段名，更深的段只在上一段解出的字段本身（剥掉 optional/nullable/
+   * default 之后）是 `ZodObject` 时才继续核对，落在非对象字段（数组、字符串等叶子类型）上的更深段
+   * 无法被证明是错的，不予报告——每一层不通过时的 hint 列出"那一层"自己的字段（对象整体的字段，或
+   * 嵌套对象自己的字段），不是笼统地列一次最外层 payload 的字段。
+   */
+  const checkEventField = (refKey: string, event: ContractEvent, path: PathSegment[]): void => {
+    if (refKey === '') return
+    if (!event.payload) {
+      err('E_EVENT_FIELD', path, `事件「${event.label}」不带载荷，不能引用字段「${refKey}」`, '该事件不带载荷')
+      return
+    }
+    let shape: z.ZodRawShape = event.payload.shape
+    const segments = refKey.split('.')
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i]!
+      if (!(seg in shape)) {
+        err(
+          'E_EVENT_FIELD',
+          path,
+          `事件「${event.label}」的载荷没有字段「${segments.slice(0, i + 1).join('.')}」`,
+          `可用字段：${Object.keys(shape).sort().join('、') || '无'}`,
+        )
+        return
+      }
+      const core = coreOf(shape[seg] as z.ZodType)
+      if (!(core instanceof z.ZodObject)) return
+      shape = core.shape
+    }
+  }
+
+  const checkActionTarget = (action: Action, path: PathSegment[], event: ContractEvent | undefined) => {
     switch (action.action) {
       case 'set':
         if (!declaredVars.has(action.var)) {
@@ -233,6 +287,9 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         // $mock/$asset/$var 是否存在——不然一个写错的 $mock 会一路蒙混过校验，运行时才报错。
         // 传 inAction=true：这是 $event 唯一合法出现的位置，不应该触发 W_EVENT_REF。
         scanRefs(action.value, [...path, 'value'], true)
+        // event 为 undefined 表示这个事件名本身未知（已报 E_EVENT_UNKNOWN），载荷形状无从得知，
+        // 不重复报错（裁决 1）。
+        if (event) checkEventFieldRefs(action.value, [...path, 'value'], event)
         break
       case 'increment':
         if (!declaredVars.has(action.var)) {
@@ -314,12 +371,12 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
 
         for (const [event, actions] of Object.entries(entry.on ?? {})) {
           const eventPath = [...entryPath, 'on', event]
-          const knownEvent = block.events?.some((e) => e.name === event) ?? false
-          if (!knownEvent) {
+          const eventContract = block.events?.find((e) => e.name === event)
+          if (!eventContract) {
             const available = block.events?.map((e) => e.name).join('、') || '无'
             err('E_EVENT_UNKNOWN', eventPath, `楼层「${block.label}」没有事件：${event}`, `可用事件：${available}`)
           }
-          actions.forEach((action, actionIndex) => checkActionTarget(action, [...eventPath, actionIndex]))
+          actions.forEach((action, actionIndex) => checkActionTarget(action, [...eventPath, actionIndex], eventContract))
         }
       })
     }

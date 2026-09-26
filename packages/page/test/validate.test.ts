@@ -60,8 +60,47 @@ const sheetTemplateContract = defineTemplateContract({
   slots: ['content'],
 })
 
+/** E_EVENT_FIELD 夹具（阶段 3 任务 2 裁决 1）：四个事件覆盖全部场景——`select` 载荷是单个叶子字段
+ * （测第一段有效/无效、深一段落在叶子上不可证伪）；`filter` 载荷带一个嵌套对象字段 `scope` 与一个
+ * 数组字段 `tags`（测深一段落在对象里有效/无效、落在数组上不可证伪）；`adjust` 载荷的嵌套对象字段
+ * 带 `.optional()`（测 coreOf 剥壳后仍按对象核对）；`open` 不带载荷（测"该事件不带载荷"）。 */
+const pickerContract = defineBlockContract({
+  name: 'Picker',
+  label: '选择器',
+  version: '1.0.0',
+  status: 'stable',
+  summary: '测试夹具：多种载荷形状的事件',
+  source: 'packages/page/test/fixtures/picker',
+  props: z.object({ label: z.string().meta({ label: '文案' }) }),
+  slots: ['content'],
+  events: [
+    { name: 'select', label: '选中', payload: z.object({ item: z.string().meta({ label: '项目' }) }) },
+    {
+      name: 'filter',
+      label: '筛选',
+      payload: z.object({
+        scope: z
+          .object({ min: z.number().meta({ label: '最小值' }), max: z.number().meta({ label: '最大值' }) })
+          .meta({ label: '范围' }),
+        tags: z.array(z.string()).meta({ label: '标签' }),
+      }),
+    },
+    {
+      name: 'adjust',
+      label: '调整',
+      payload: z.object({
+        range: z
+          .object({ from: z.number().meta({ label: '起' }), to: z.number().meta({ label: '止' }) })
+          .optional()
+          .meta({ label: '区间' }),
+      }),
+    },
+    { name: 'open', label: '打开' },
+  ],
+})
+
 const registry: ContractRegistry = {
-  blocks: { Counter: counterContract, Checked: checkedContract },
+  blocks: { Counter: counterContract, Checked: checkedContract, Picker: pickerContract },
   templates: { page: pageTemplateContract, sheet: sheetTemplateContract },
 }
 
@@ -356,6 +395,78 @@ describe('E_EVENT_UNKNOWN：绑定了楼层契约没有声明的事件', () => {
     const issue = issues.find((i) => i.code === 'E_EVENT_UNKNOWN')
     expect(issue).toBeDefined()
     expect(issue!.path).toBe('/slots/content/0/on/unknownEvent')
+  })
+})
+
+describe('E_EVENT_FIELD：set 动作 value 里的 $event 引用必须在事件 payload 里声明（阶段 3 任务 2 裁决 1）', () => {
+  function pickerOn(event: string, action: Record<string, unknown>): unknown {
+    return basePage({ slots: { content: [{ id: 'p1', type: 'Picker', props: { label: 'x' }, on: { [event]: [action] } }] } })
+  }
+
+  it('裸 $event（空字符串，整个载荷）总是合法，即使这个事件不带载荷', () => {
+    const issues = validatePage(pickerOn('open', { action: 'set', var: 'count', value: { $event: '' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('事件不带载荷时引用具体字段报错，hint 是"该事件不带载荷"', () => {
+    const issues = validatePage(pickerOn('open', { action: 'set', var: 'count', value: { $event: 'item' } }), registry, content)
+    const issue = issues.find((i) => i.code === 'E_EVENT_FIELD')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('error')
+    expect(issue!.path).toBe('/slots/content/0/on/open/0/value')
+    expect(issue!.hint).toBe('该事件不带载荷')
+  })
+
+  it('第一段字段名不在 payload 里报错，hint 列出可用字段', () => {
+    const issues = validatePage(pickerOn('select', { action: 'set', var: 'count', value: { $event: 'wrongField' } }), registry, content)
+    const issue = issues.find((i) => i.code === 'E_EVENT_FIELD')
+    expect(issue).toBeDefined()
+    expect(issue!.hint).toContain('item')
+  })
+
+  it('第一段字段名有效（叶子类型）时不报错', () => {
+    const issues = validatePage(pickerOn('select', { action: 'set', var: 'count', value: { $event: 'item' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('深一段落在叶子字段（字符串）上：无法证明是错的，不报错', () => {
+    const issues = validatePage(pickerOn('select', { action: 'set', var: 'count', value: { $event: 'item.sub' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('深一段落在嵌套对象字段（scope）里且存在时不报错', () => {
+    const issues = validatePage(pickerOn('filter', { action: 'set', var: 'count', value: { $event: 'scope.min' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('深一段落在嵌套对象字段（scope）里但不存在时报错，hint 列出该对象自己的字段（不是整个 payload 的字段）', () => {
+    const issues = validatePage(pickerOn('filter', { action: 'set', var: 'count', value: { $event: 'scope.nonexistent' } }), registry, content)
+    const issue = issues.find((i) => i.code === 'E_EVENT_FIELD')
+    expect(issue).toBeDefined()
+    expect(issue!.hint).toContain('min')
+    expect(issue!.hint).toContain('max')
+    expect(issue!.hint).not.toContain('tags')
+  })
+
+  it('深一段落在数组字段（tags）上：无法证明是错的，不报错', () => {
+    const issues = validatePage(pickerOn('filter', { action: 'set', var: 'count', value: { $event: 'tags.0' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('嵌套对象字段带 optional 时，剥掉 optional 后仍按对象核对更深一段——有效字段不报错', () => {
+    const issues = validatePage(pickerOn('adjust', { action: 'set', var: 'count', value: { $event: 'range.from' } }), registry, content)
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
+  })
+
+  it('嵌套对象字段带 optional 时，剥掉 optional 后仍按对象核对更深一段——无效字段报错', () => {
+    const issues = validatePage(pickerOn('adjust', { action: 'set', var: 'count', value: { $event: 'range.bogus' } }), registry, content)
+    expect(codesOf(issues)).toContain('E_EVENT_FIELD')
+  })
+
+  it('事件名本身未知时不重复报 E_EVENT_FIELD（已经报了 E_EVENT_UNKNOWN，载荷形状本来就无从得知）', () => {
+    const issues = validatePage(pickerOn('bogus', { action: 'set', var: 'count', value: { $event: 'whatever' } }), registry, content)
+    expect(codesOf(issues)).toContain('E_EVENT_UNKNOWN')
+    expect(codesOf(issues)).not.toContain('E_EVENT_FIELD')
   })
 })
 

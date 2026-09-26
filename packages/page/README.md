@@ -117,6 +117,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_VAR_UNKNOWN` | 引用了未声明的页面变量 | 校验器、`PageView`（含动作 `set.value`） |
 | `E_VAR_TYPE` | 变量的运行时类型和初始值类型不符：`increment` 用在非数字上、`toggle` 用在非布尔值上、`set`/状态 `vars` 赋的字面量类型不对（final-fix D1，只检查字面量，引用要运行时才知道实际类型） | 校验器 |
 | `E_EVENT_UNKNOWN` | 绑定了楼层契约没有声明的事件 | 校验器 |
+| `E_EVENT_FIELD` | `set` 动作 `value` 里的 `$event` 引用，字段路径在触发这批动作的事件 payload 里找不到，或者这个事件本身不带载荷（阶段 3 任务 2 裁决 1） | 校验器 |
 | `E_ACTION_TARGET` | 动作指向不存在的浮层或变量（`openOverlay`/`set`/`increment`/`toggle`） | 校验器、`PageView` |
 | `E_STATE_OVERLAY` | 状态自己的 `overlay` 字段指向不存在的浮层——静态校验、初始 `state` prop、`setState` 动作三处都会检查（final-fix D5 补上后两处，此前运行时会静默不渲染任何东西） | 校验器、`PageView`（含初始 `state` prop 与 `setState` 动作） |
 | `E_STATE_PATCH` | 状态的 `patch` 指向不存在的楼层 id | 校验器 |
