@@ -231,8 +231,6 @@ export async function build(options: BuildOptions): Promise<void> {
     const m = fileMode.get(f)
     if (m && m !== 'light') altFilesByMode.set(m, [...(altFilesByMode.get(m) ?? []), f])
   }
-  const primitiveFiles = primaryFiles.filter((f) => tierFromFilePath(f, srcDir) === 'primitive')
-
   const sd = new StyleDictionary({
     source: primaryFiles,
     usesDtcg: true,
@@ -243,13 +241,21 @@ export async function build(options: BuildOptions): Promise<void> {
 
   const dictionary = await sd.getPlatformTokens('all')
 
-  // ── 校验：每个变量必须有中文名；渐变必须声明角度与合法的色标数组 ──────
+  // ── 校验：每个变量必须有中文名；非 app 层级必须有说明；渐变必须声明角度与合法的色标数组 ──
   const missingLabels: string[] = []
+  const missingDescriptions: string[] = []
   const badGradients: string[] = []
   for (const token of dictionary.allTokens) {
     const ext = getExt(token)
     const dotted = (token.path as string[]).join('.')
     if (!ext.label || ext.label.trim() === '') missingLabels.push(`${dotted}（${token.filePath}）`)
+    // final-fix A2（spec §1.2）：每个非 app 层级设计变量都要有中文说明（$description），供文档站/
+    // 设计负责人核对每个取值从哪来、为什么是这个数。app 层级（docs.*/viewer.* 一类只给某个 app
+    // 自己用、不进 Figma 回写、不计入暂定清单与覆盖率的变量，见 README「app 级别」一节）不受约束——
+    // 它们是各 app 的实现细节，不是"设计变量全量"要普查、要跟 Figma 对齐的东西。
+    const description = token.$description as string | undefined
+    const tier = tierFromFilePath(token.filePath as string, srcDir)
+    if (tier !== 'app' && (!description || description.trim() === '')) missingDescriptions.push(`${dotted}（${token.filePath}）`)
     if (token.$type === 'gradient') {
       if (typeof ext.angle !== 'number' || !Number.isFinite(ext.angle)) {
         badGradients.push(`${dotted}：缺少 $extensions["com.ddmc"].angle（渐变角度，单位 deg）`)
@@ -264,6 +270,9 @@ export async function build(options: BuildOptions): Promise<void> {
   }
   if (missingLabels.length > 0) {
     throw new Error(`以下设计变量缺少中文名（$extensions["com.ddmc"].label）：\n${missingLabels.map((m) => `  - ${m}`).join('\n')}`)
+  }
+  if (missingDescriptions.length > 0) {
+    throw new Error(`以下设计变量缺少说明（$description）：\n${missingDescriptions.map((m) => `  - ${m}`).join('\n')}`)
   }
   if (badGradients.length > 0) {
     throw new Error(`以下渐变设计变量定义不完整：\n${badGradients.map((m) => `  - ${m}`).join('\n')}`)
@@ -332,27 +341,45 @@ export async function build(options: BuildOptions): Promise<void> {
     }
   }
 
-  // ── 其它模式文件（阶段 2 任务 4 需求 6）：每种模式单独跑一次「原始值 + 该模式的文件」的
-  // Style Dictionary 实例解析别名（今天仓库里没有这类文件，这段循环不会执行；测试用带 .dark.json
-  // 的夹具源目录验证）。之所以不把这些文件也塞进上面主流程的实例，见 primaryFiles 那段注释。
+  // ── 其它模式文件（阶段 2 任务 4 需求 6；fix round：final-fix A3，模式必须穿透别名）──────
+  // 每种模式单独跑一次 Style Dictionary 实例解析别名，source 必须是「全部 tier 的 light 源文件
+  // + 该模式的文件」（不是只有 primitiveFiles）：Style Dictionary 按 source 数组顺序合并，后面的
+  // 文件覆盖前面同路径的定义，把模式文件排在最后，就能让它覆盖 light 里的同路径定义，同时仍然
+  // 加载了每一份 semantic/component/app 源文件，别名解析才能看到"引用了被覆盖路径"的其它变量。
+  //
+  // 旧实现只传 primitiveFiles + 该模式自己的文件，modeDict 里就没有半点语义/组件层的别名定义——
+  // sem.icon（引用 {sem.color}）、widget.bg（引用 {sem.icon}）这类间接依赖被覆盖路径的别名永远
+  // 不会出现在 modeDict 里，dark 覆盖块因此漏掉它们，深色模式下停留在浅色取值（reviewer 用一次
+  // 真实的 scratch build 证实）。
+  //
+  // 判定"这个模式下取值有没有变"：不再局限于"只看模式文件自己定义的路径"（fileSet 过滤），而是
+  // 对 modeDict 里的每一个路径都跟 byPath（light 主流程的解析结果）比较解析后的值，不同就记一条
+  // modes[mode]——不管这个路径是不是被模式文件直接提及，只要它的解析结果因为这次覆盖而变了
+  // （直接覆盖或者顺着别名链间接受影响）都算。找不到对应的 light 路径（byPath 没有）说明这个路径
+  // 只存在于模式文件里，是模式文件凭空新增的路径，报错（模式只能覆盖已存在变量，不能新增）。
   for (const [mode, files] of altFilesByMode) {
     const modeSd = new StyleDictionary({
-      source: [...primitiveFiles, ...files],
+      source: [...primaryFiles, ...files],
       usesDtcg: true,
       log: { verbosity: 'silent' },
       platforms: { all: { transforms: [] } },
     })
     await modeSd.hasInitialized
     const modeDict = await modeSd.getPlatformTokens('all')
-    const fileSet = new Set(files)
     for (const token of modeDict.allTokens) {
-      if (!fileSet.has(token.filePath as string)) continue // 只要这批模式文件自己定义的路径，原始值层混进来的不算
       const dotted = (token.path as string[]).join('.')
       const entry = byPath.get(dotted)
       if (!entry) {
         throw new Error(`模式文件 ${token.filePath} 定义了设计变量 ${dotted}，但浅色（light）模式没有同名变量——模式只能覆盖已存在变量的取值，不能凭空新增`)
       }
-      entry.modes = { ...entry.modes, [mode]: token.$value }
+      if (JSON.stringify(token.$value) !== JSON.stringify(entry.value)) {
+        // entry.modes 可能还没有 light 键（只有源文件名本身带模式段时，主流程才会写这一键，
+        // 见上面 `if (mode) entry.modes = { [mode]: entry.value }`——sem.icon/widget.bg 这类靠别名
+        // 链间接受影响、自己的源文件不带模式段的路径，第一次在这里被记录取值变化时 entry.modes
+        // 还是 undefined）：兜底补上 light（取 entry.value，即主流程已经解析出的浅色取值），
+        // 否则 tokens.json/figma 回写里这条 modes 会只有 dark 没有 light，读的人看不出浅色取值。
+        entry.modes = { light: entry.value, ...entry.modes, [mode]: token.$value }
+      }
     }
   }
 
@@ -665,7 +692,19 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
 
   for (const e of entries) {
     const segs = e.path.split('.')
-    if (e.tier !== 'primitive') setDeep(varsTree, segs, `var(${e.cssVar})`)
+    if (e.tier !== 'primitive') {
+      setDeep(varsTree, segs, `var(${e.cssVar})`)
+      // final-fix A5：组件文字样式的字间距原来只能靠手写 "<cssVar>-letter-spacing" 这个 CSS 变量名
+      // 字符串消费（不经过 vars，容易在改名/迁移时悄悄失配）——语义文字样式（路径首段是 "text"）
+      // 虽然多一条 type-* 工具类能拿到字间距，但两者在 vars 树里都还没有一个可以直接访问的属性。
+      // 在同一层级追加一个 "<字段>-letter-spacing" 虚拟段（决定驼峰化的方式与真实路径段完全一致，
+      // 复用 setDeep/segmentToCamel），落到 vars 树里就是 "<字段>LetterSpacing" 兄弟键，值同样是
+      // 一句 var() 引用——不区分 tier，语义/组件文字样式都一并获得这个能力，消费方式与既有的
+      // `font: vars.button.labelMd` 这类写法完全对称：`letterSpacing: vars.button.labelMdLetterSpacing`。
+      if (e.type === 'typography' && typographyLetterSpacing(e.value) !== undefined) {
+        setDeep(varsTree, [...segs.slice(0, -1), `${segs.at(-1)}-letter-spacing`], `var(${e.cssVar}-letter-spacing)`)
+      }
+    }
     setDeep(valuesTree, segs, e.value)
     setDeep(valuesByTier[e.tier], segs, e.value)
   }
@@ -787,7 +826,18 @@ export function buildFigmaWriteback(
     // 字面量则原始值与解析后的值相同（原始值层没有别名，两者本来就一致）。
     const rawValue = raw?.original?.$value ?? e.value
 
-    const token: Record<string, unknown> = { $type: e.type, $value: rawValue }
+    // final-fix A4：DTCG 渐变色标的 position 要求落在 0..1，但仓库里有两个真实渐变（coupon-card.
+    // cta-bg 1.1095、quality-traceability.card-bg-gradient-2 1.0168）的第二个色标超过 1——这在 CSS
+    // 里是合法写法（渐变在到达纯色前就被截断），tokens.css 的渲染必须保留真实值不变（entryCssValue
+    // 读的是 e.value，跟这里读的 rawValue 是两条独立的路径，互不影响）；但原样写进 Figma/DTCG 回写
+    // 文件会产出不合规的导出。只在这一步把超过 1 的 position 截断成 1，其它字段（颜色、没超过 1
+    // 的色标）原样保留——源文件的 $description 里已经为这两个变量补了一条说明这个截断的注记。
+    const figmaValue =
+      e.type === 'gradient' && Array.isArray(rawValue)
+        ? (rawValue as GradientStop[]).map((s) => (s.position > 1 ? { ...s, position: 1 } : s))
+        : rawValue
+
+    const token: Record<string, unknown> = { $type: e.type, $value: figmaValue }
     if (e.description) token.$description = e.description
     const ext: Record<string, unknown> = { label: e.label, provisional: e.provisional, figmaPath: e.figmaPath }
     if (e.type === 'gradient') {

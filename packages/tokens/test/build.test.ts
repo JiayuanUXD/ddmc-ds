@@ -230,6 +230,81 @@ describe('build：校验缺少中文名时构建失败', () => {
   })
 })
 
+describe('build：final-fix A2——非 app 层级设计变量缺少 $description 时构建失败', () => {
+  it('semantic 层级缺少 $description 时报中文错误并指明路径（label 齐全也不放行）', async () => {
+    const srcDir = tmpSrcRepo({
+      'primitive/color.json': {
+        color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色', provisional: true } } } },
+      },
+      'semantic/widget.json': {
+        widget: {
+          bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景', provisional: true } } },
+        },
+      },
+    })
+    const outDir = tmpOutDir()
+    try {
+      await expect(build({ srcDir, outDir })).rejects.toThrow(/缺少说明/)
+      await expect(build({ srcDir, outDir })).rejects.toThrow('widget.bg')
+    } finally {
+      rmSync(srcDir, { recursive: true, force: true })
+      rmSync(outDir, { recursive: true, force: true })
+    }
+  })
+
+  it('primitive/component 层级同样受约束；一次列出全部缺失路径，不是只报第一个', async () => {
+    const srcDir = tmpSrcRepo({
+      'primitive/color.json': {
+        color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色', provisional: true } } } },
+      },
+      'component/widget.json': {
+        widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·组件背景', provisional: true } } } },
+      },
+    })
+    const outDir = tmpOutDir()
+    try {
+      await expect(build({ srcDir, outDir })).rejects.toThrow('color.ok')
+      await expect(build({ srcDir, outDir })).rejects.toThrow('widget.bg')
+    } finally {
+      rmSync(srcDir, { recursive: true, force: true })
+      rmSync(outDir, { recursive: true, force: true })
+    }
+  })
+
+  it('app 层级豁免：docs/viewer 这类应用自用变量没有 $description 不影响构建', async () => {
+    const srcDir = tmpSrcRepo({
+      'primitive/color.json': {
+        color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' }, }, $description: '占位说明' } },
+      },
+      'app/docs.json': {
+        docs: { 'sidebar-width': { $type: 'dimension', $value: '200px', $extensions: { 'com.ddmc': { label: '文档站·侧边栏宽度' } } } },
+      },
+    })
+    const outDir = tmpOutDir()
+    try {
+      await expect(build({ srcDir, outDir })).resolves.toBeUndefined()
+    } finally {
+      rmSync(srcDir, { recursive: true, force: true })
+      rmSync(outDir, { recursive: true, force: true })
+    }
+  })
+
+  it('带 $description 时正常通过（对照组）', async () => {
+    const srcDir = tmpSrcRepo({
+      'primitive/color.json': {
+        color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' } }, $description: '占位说明' } },
+      },
+    })
+    const outDir = tmpOutDir()
+    try {
+      await expect(build({ srcDir, outDir })).resolves.toBeUndefined()
+    } finally {
+      rmSync(srcDir, { recursive: true, force: true })
+      rmSync(outDir, { recursive: true, force: true })
+    }
+  })
+})
+
 /** 用临时源目录跑一次 build()，跑完（不论成功失败）自动清理临时目录；返回 build() 的结果（含拒绝） */
 async function withTmpBuild<T>(files: Record<string, unknown>, fn: (outDir: string) => Promise<T> | T): Promise<T> {
   const srcDir = tmpSrcRepo(files)
@@ -255,7 +330,9 @@ function expectBuildRejects(files: Record<string, unknown>) {
 
 // 一个完全合法、不参与任何冲突的基础色，混进每个 fixture 里，确认冲突检查不会误伤无关变量
 const OK_COLOR = {
-  'primitive/ok-color.json': { color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' } } } } },
+  'primitive/ok-color.json': {
+    color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' } }, $description: '测试夹具：占位色，混进各 fixture 只为满足冲突检查之外的正常校验' } },
+  },
 }
 
 describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）', () => {
@@ -269,6 +346,7 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
             $type: 'typography',
             $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 700, letterSpacing: '0.6px' },
             $extensions: { 'com.ddmc': { label: '文字·紧跟·14' } },
+            $description: '测试夹具：带字间距的语义文字样式',
           },
         },
       },
@@ -281,6 +359,7 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
           $type: 'typography',
           $value: { fontFamily: 'DdmcSans', fontSize: '9px', lineHeight: '8px', fontWeight: 700, letterSpacing: '-0.5px' },
           $extensions: { 'com.ddmc': { label: '组件·文字' } },
+          $description: '测试夹具：带字间距的组件文字样式',
         },
       },
     },
@@ -292,6 +371,7 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
             $type: 'typography',
             $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 400 },
             $extensions: { 'com.ddmc': { label: '文字·普通·14' } },
+            $description: '测试夹具：不带字间距的对照组',
           },
         },
       },
@@ -336,6 +416,29 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
       expect(byPath.get('text.plain.14')).not.toHaveProperty('letterSpacing')
     })
   })
+
+  it('final-fix A5：组件文字样式的字间距通过 vars 可达，跟语义文字样式一样——不再只能靠手写 CSS 变量名', async () => {
+    // type-* Tailwind 工具类只给路径第一段是 "text" 的语义文字样式生成（见 computeUtilities），
+    // 组件值（如这里的 widget.label）拿不到这个工具类，字间距原来只能在组件自己的样式里手写
+    // "<cssVar>-letter-spacing" 这个 CSS 变量名字符串，绕开了 vars——不是真正"可达"，改名/迁移
+    // 时也没有类型检查能帮忙发现。修复后 vars 树在同一层级下多一个 "<字段>LetterSpacing" 兄弟键
+    // （驼峰化规则与其它路径段一致），语义文字样式一并获得这个能力（同时保留原有的 type-* 工具类，
+    // 两种消费方式并存，互不影响）。
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const indexJs = readFileSync(join(outDir, 'index.js'), 'utf8')
+      expect(indexJs).toContain('"14LetterSpacing": "var(--text-tracked-14-letter-spacing)"')
+      expect(indexJs).toContain('"labelLetterSpacing": "var(--widget-label-letter-spacing)"')
+    })
+  })
+
+  it('final-fix A5：不带字间距的文字样式不会凭空长出 vars 的 LetterSpacing 兄弟键', async () => {
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const indexJs = readFileSync(join(outDir, 'index.js'), 'utf8')
+      const plainBlockMatch = indexJs.match(/"plain":\s*\{[^}]*\}/)
+      expect(plainBlockMatch?.[0], 'plain 分组应该存在').toBeTruthy()
+      expect(plainBlockMatch![0]).not.toContain('LetterSpacing')
+    })
+  })
 })
 
 describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类型清单）', () => {
@@ -352,6 +455,7 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
             $type: 'typography',
             $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 500 },
             $extensions: { 'com.ddmc': { label: '文字·标题·14', provisional: true } },
+            $description: '测试夹具：复合类型清单——文字样式',
           },
         },
       },
@@ -362,6 +466,7 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
           $type: 'shadow',
           $value: { offsetX: '0px', offsetY: '2px', blur: '8px', spread: '0px', color: 'rgba(0,0,0,0.12)' },
           $extensions: { 'com.ddmc': { label: '投影·卡片', provisional: false } },
+          $description: '测试夹具：复合类型清单——投影',
         },
       },
     },
@@ -372,6 +477,7 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
             $type: 'gradient',
             $value: [{ color: '#111111', position: 0 }, { color: '#222222', position: 1 }],
             $extensions: { 'com.ddmc': { label: '组件·主渐变', provisional: true, angle: 45 } },
+            $description: '测试夹具：复合类型清单——渐变',
           },
         },
       },
@@ -406,16 +512,19 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
                 $type: 'typography',
                 $value: { fontFamily: 'PingFang SC', fontSize: '9px', lineHeight: '10px', fontWeight: 400 },
                 $extensions: { 'com.ddmc': { label: '文字·示例·9' } },
+                $description: '测试夹具：自然排序',
               },
               '10': {
                 $type: 'typography',
                 $value: { fontFamily: 'PingFang SC', fontSize: '10px', lineHeight: '12px', fontWeight: 400 },
                 $extensions: { 'com.ddmc': { label: '文字·示例·10' } },
+                $description: '测试夹具：自然排序',
               },
               '24': {
                 $type: 'typography',
                 $value: { fontFamily: 'PingFang SC', fontSize: '24px', lineHeight: '28px', fontWeight: 400 },
                 $extensions: { 'com.ddmc': { label: '文字·示例·24' } },
+                $description: '测试夹具：自然排序',
               },
             },
           },
@@ -443,6 +552,7 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
               $type: 'shadow',
               $value: { offsetX: '0px', offsetY: '1px', blur: '2px', spread: '0px', color: '#000000' },
               $extensions: { 'com.ddmc': { label: '投影·唯一' } },
+              $description: '测试夹具：单独一个投影分组',
             },
           },
         },
@@ -465,8 +575,8 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
       ...OK_COLOR,
       'component/clash.json': {
         color: {
-          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } } } },
-          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } } } },
+          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } }, $description: '测试夹具：工具类撞名（取值不同）' } },
+          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } }, $description: '测试夹具：工具类撞名（取值不同）' } },
         },
       },
     }).toThrow(/color\.bg\.brand-clash-x/)
@@ -474,8 +584,8 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
       ...OK_COLOR,
       'component/clash.json': {
         color: {
-          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } } } },
-          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } } } },
+          brand: { 'clash-x': { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '冲突·brand' } }, $description: '测试夹具：工具类撞名（取值不同）' } },
+          bg: { 'brand-clash-x': { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '冲突·bg' } }, $description: '测试夹具：工具类撞名（取值不同）' } },
         },
       },
     }).toThrow(/color\.brand\.clash-x/)
@@ -487,8 +597,8 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
         ...OK_COLOR,
         'component/same.json': {
           color: {
-            brand: { 'same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·brand' } } } },
-            bg: { 'brand-same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·bg' } } } },
+            brand: { 'same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·brand' } }, $description: '测试夹具：工具类撞名（取值相同）' } },
+            bg: { 'brand-same-x': { $type: 'color', $value: '#333333', $extensions: { 'com.ddmc': { label: '同值·bg' } }, $description: '测试夹具：工具类撞名（取值相同）' } },
           },
         },
       },
@@ -508,8 +618,8 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
       ...OK_COLOR,
       'component/widget.json': {
         widget: {
-          'foo-bar': { $type: 'number', $value: 1, $extensions: { 'com.ddmc': { label: '撞名 A' } } },
-          foo: { bar: { $type: 'number', $value: 2, $extensions: { 'com.ddmc': { label: '撞名 B' } } } },
+          'foo-bar': { $type: 'number', $value: 1, $extensions: { 'com.ddmc': { label: '撞名 A' } }, $description: '测试夹具：CSS 变量名撞名' },
+          foo: { bar: { $type: 'number', $value: 2, $extensions: { 'com.ddmc': { label: '撞名 B' } }, $description: '测试夹具：CSS 变量名撞名' } },
         },
       },
     }).toThrow(/widget\.foo-bar[\s\S]*widget\.foo\.bar|widget\.foo\.bar[\s\S]*widget\.foo-bar/)
@@ -518,8 +628,8 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
   it('space.<n> 与 size.<n> 折进同一个 Tailwind 间距主题键、但取值不同时报中文错误并点名两个路径', async () => {
     await expectBuildRejects({
       ...OK_COLOR,
-      'semantic/space-x.json': { space: { 'clash9': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '间距冲突' } } } } },
-      'semantic/size-x.json': { size: { 'clash9': { $type: 'dimension', $value: '10px', $extensions: { 'com.ddmc': { label: '尺寸冲突' } } } } },
+      'semantic/space-x.json': { space: { 'clash9': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '间距冲突' } }, $description: '测试夹具：间距主题键撞名' } } },
+      'semantic/size-x.json': { size: { 'clash9': { $type: 'dimension', $value: '10px', $extensions: { 'com.ddmc': { label: '尺寸冲突' } }, $description: '测试夹具：间距主题键撞名' } } },
     }).toThrow(/space\.clash9[\s\S]*size\.clash9|size\.clash9[\s\S]*space\.clash9/)
   })
 
@@ -532,6 +642,7 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
             $type: 'gradient',
             $value: [{ color: '#ffffff', position: 0 }, { color: '#000000', position: 1 }],
             $extensions: { 'com.ddmc': { label: '坏渐变' } },
+            $description: '测试夹具：缺少角度的坏渐变',
           },
         },
       },
@@ -547,6 +658,7 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
             $type: 'gradient',
             $value: ['#ffffff', '#000000'],
             $extensions: { 'com.ddmc': { label: '坏渐变2', angle: 90 } },
+            $description: '测试夹具：色标形状不合法的坏渐变',
           },
         },
       },
@@ -598,6 +710,7 @@ describe('build：原始值层的渐变也按角度与色标输出（阶段 2 �
                 { color: '#222222', position: 1 },
               ],
               $extensions: { 'com.ddmc': { label: '原始·渐变测试', angle: 45 } },
+              $description: '测试夹具：原始值层的渐变角度换算',
             },
           },
         },
@@ -616,11 +729,12 @@ describe('build：弃用机制（阶段 2 任务 4 需求 2）', () => {
     ...OK_COLOR,
     'semantic/dep-radius.json': {
       radius: {
-        'dep-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } } },
+        'dep-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } }, $description: '测试夹具：弃用机制的替代变量' },
         'dep-old': {
           $type: 'dimension',
           $value: '{radius.dep-new}',
           $extensions: { 'com.ddmc': { label: '旧圆角', deprecated: { replacedBy: 'radius.dep-new', since: '2.0' } } },
+          $description: '测试夹具：已弃用变量',
         },
       },
     },
@@ -655,11 +769,12 @@ describe('build：弃用机制（阶段 2 任务 4 需求 2）', () => {
       ...OK_COLOR,
       'semantic/dep-radius-bad.json': {
         radius: {
-          'bad-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } } },
+          'bad-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } }, $description: '测试夹具：弃用取值不一致——替代变量' },
           'bad-old': {
             $type: 'dimension',
             $value: '10px',
             $extensions: { 'com.ddmc': { label: '旧圆角', deprecated: { replacedBy: 'radius.bad-new', since: '2.0' } } },
+            $description: '测试夹具：弃用取值不一致——已弃用变量',
           },
         },
       },
@@ -675,6 +790,7 @@ describe('build：弃用机制（阶段 2 任务 4 需求 2）', () => {
             $type: 'dimension',
             $value: '9px',
             $extensions: { 'com.ddmc': { label: '孤儿圆角', deprecated: { replacedBy: 'radius.does-not-exist', since: '2.0' } } },
+            $description: '测试夹具：弃用信息指向不存在的替代变量',
           },
         },
       },
@@ -688,7 +804,7 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
       {
         ...OK_COLOR,
         'semantic/widget.light.json': {
-          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } }, $description: '测试夹具：模式结构' } },
         },
       },
       (outDir) => {
@@ -708,10 +824,10 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
       {
         ...OK_COLOR,
         'semantic/widget.light.json': {
-          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } }, $description: '测试夹具：模式结构' } },
         },
         'semantic/widget.dark.json': {
-          widget: { bg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '示例·背景（深色）' } } } },
+          widget: { bg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '示例·背景（深色）' } }, $description: '测试夹具：模式结构（深色覆盖）' } },
         },
       },
       (outDir) => {
@@ -730,14 +846,56 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
     )
   })
 
+  it('final-fix A3（Important）：模式必须穿透别名——只给基础语义色写 .dark.json，依赖它的语义别名与组件别名也要一起出现在覆盖块里', async () => {
+    // 复刻真实 bug：旧实现的模式构建只用「原始值 + 这一批模式文件」单独跑一次 Style Dictionary，
+    // sem.icon（语义别名，引用 {sem.color}）与 widget.bg（组件别名，引用 {sem.icon}）都不在
+    // "这一批模式文件"里，永远拿不到解析结果，dark 覆盖块里只会有 sem.color 自己一条、遗漏另外
+    // 两个跟着变了取值的别名——组件树间接引用了被覆盖的语义色却在深色模式下停留在浅色取值。
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/base.light.json': {
+          sem: { color: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·基础色' } }, $description: '测试夹具：模式穿透——基础语义色' } },
+        },
+        'semantic/base.dark.json': {
+          sem: { color: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '示例·基础色（深色）' } }, $description: '测试夹具：模式穿透——基础语义色（深色覆盖）' } },
+        },
+        // 这两个文件没有自己的 .dark.json，取值完全来自对 sem.color 的别名引用
+        'semantic/alias.json': {
+          sem: { icon: { $type: 'color', $value: '{sem.color}', $extensions: { 'com.ddmc': { label: '示例·图标（别名）' } }, $description: '测试夹具：模式穿透——语义别名' } },
+        },
+        'component/widget.json': {
+          widget: { bg: { $type: 'color', $value: '{sem.icon}', $extensions: { 'com.ddmc': { label: '示例·组件背景（别名的别名）' } }, $description: '测试夹具：模式穿透——组件别名' } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).toContain(':root {\n  --sem-color: #123456;\n  --sem-icon: #123456;\n  --widget-bg: #123456;\n}')
+        expect(css).toContain('[data-theme="dark"] {\n  --sem-color: #000000;\n  --sem-icon: #000000;\n  --widget-bg: #000000;\n}')
+
+        const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+        const byPath = new Map(manifest.tokens.map((t: { path: string }) => [t.path, t]))
+        expect((byPath.get('sem.color') as { modes?: unknown }).modes).toEqual({ light: '#123456', dark: '#000000' })
+        expect((byPath.get('sem.icon') as { modes?: unknown }).modes, '语义别名要跟着基础色一起被记录 dark 取值').toEqual({
+          light: '#123456',
+          dark: '#000000',
+        })
+        expect((byPath.get('widget.bg') as { modes?: unknown }).modes, '组件里别名的别名也要跟着穿透').toEqual({
+          light: '#123456',
+          dark: '#000000',
+        })
+      },
+    )
+  })
+
   it('非 light 模式文件定义了浅色模式里不存在的路径时报中文错误', async () => {
     await expectBuildRejects({
       ...OK_COLOR,
       'semantic/widget2.light.json': {
-        widget2: { bg: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+        widget2: { bg: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '示例·背景' } }, $description: '测试夹具：模式文件凭空新增路径——浅色里已有的路径' } },
       },
       'semantic/widget2.dark.json': {
-        widget2: { fg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '只在深色定义，应该报错' } } } },
+        widget2: { fg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '只在深色定义，应该报错' } }, $description: '测试夹具：模式文件凭空新增路径——只在深色定义' } },
       },
     }).toThrow(/widget2\.fg/)
   })

@@ -194,3 +194,74 @@ describe('Figma 回写：路径前缀冲突时报中文错误（阶段 2 任务 
     expect(walkPath(files.component, ['widget-b', 'child'])).toBeTruthy()
   })
 })
+
+describe('Figma 回写：final-fix A4——渐变色标 position 超过 1 时回写文件里截断为 1（DTCG 要求 0..1）', () => {
+  // 仓库里 coupon-card.cta-bg（1.1095）、quality-traceability.card-bg-gradient-2（1.0168）两个真实
+  // 渐变的第二个色标超过 100%——CSS 里这是合法写法（渐变在到达纯色前就被截断），tokens.css 必须
+  // 照旧渲染真实值；但 DTCG/Figma 变量的 position 字段要求落在 0..1，原样回写会产出不合规的导出
+  // 文件。做法：只在 Figma 回写这一步把超过 1 的 position 截断成 1，CSS 渲染路径（entryCssValue/
+  // cssValue 读的是 e.value，跟 buildFigmaWriteback 读的 rawByPath 是两条互不影响的路径）完全不动。
+  function gradientEntry(path: string): TokenEntry {
+    return {
+      path,
+      cssVar: `--${path.replace(/\./g, '-')}`,
+      tier: 'component',
+      type: 'gradient',
+      value: [{ color: '#FF0000', position: 0 }, { color: '#00FF00', position: 1.1095 }],
+      label: `测试渐变·${path}`,
+      provisional: false,
+      figmaPath: path.replace(/\./g, '/'),
+    }
+  }
+  const emptyRaw = new Map<string, { original?: { $value?: unknown } }>()
+  const emptyAngles = new Map<string, number>()
+
+  it('rawByPath 里 position 超过 1 的色标被截断为 1，其余字段（颜色、没超过 1 的色标）原样保留', () => {
+    const path = 'widget.grad'
+    const overStops = [{ color: '#FF0000', position: 0 }, { color: '#00FF00', position: 1.1095 }]
+    const rawByPath = new Map([[path, { original: { $value: overStops } }]])
+    const angles = new Map([[path, -70.14]])
+    const files = buildFigmaWriteback([gradientEntry(path)], rawByPath, angles)
+    const token = walkPath(files.composite, ['widget', 'grad']) as Record<string, unknown>
+    expect(token.$value).toEqual([
+      { color: '#FF0000', position: 0 },
+      { color: '#00FF00', position: 1 },
+    ])
+  })
+
+  it('position 都不超过 1 时原样保留，不引入多余的截断', () => {
+    const path = 'widget.grad-ok'
+    const okStops = [{ color: '#FF0000', position: 0 }, { color: '#00FF00', position: 0.55 }]
+    const rawByPath = new Map([[path, { original: { $value: okStops } }]])
+    const angles = new Map([[path, 90]])
+    const files = buildFigmaWriteback([gradientEntry(path)], rawByPath, angles)
+    const token = walkPath(files.composite, ['widget', 'grad-ok']) as Record<string, unknown>
+    expect(token.$value).toEqual([
+      { color: '#FF0000', position: 0 },
+      { color: '#00FF00', position: 0.55 },
+    ])
+  })
+
+  it('真实仓库数据：coupon-card.cta-bg、quality-traceability.card-bg-gradient-2 回写文件里的 position 都落在 0..1，tokens.css 仍渲染真实的超过 100% 的百分比', async () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'ddmc-tokens-figma-clamp-'))
+    try {
+      await build({ srcDir: REAL_SRC, outDir })
+      const componentFigma = JSON.parse(readFileSync(join(outDir, 'figma/composite.json'), 'utf8')) as Tree
+      const ctaBg = walkPath(componentFigma, ['coupon-card', 'cta-bg']) as Record<string, unknown>
+      const stops = ctaBg.$value as Array<{ position: number }>
+      expect(stops.every((s) => s.position <= 1)).toBe(true)
+      expect(stops.at(-1)?.position).toBe(1)
+
+      const cardBg2 = walkPath(componentFigma, ['quality-traceability', 'card-bg-gradient-2']) as Record<string, unknown>
+      const stops2 = cardBg2.$value as Array<{ position: number }>
+      expect(stops2.every((s) => s.position <= 1)).toBe(true)
+      expect(stops2.at(-1)?.position).toBe(1)
+
+      // CSS 渲染路径完全不受影响：真实百分比仍然超过 100%
+      const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+      expect(css).toContain('--coupon-card-cta-bg: linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%);')
+    } finally {
+      rmSync(outDir, { recursive: true, force: true })
+    }
+  })
+})
