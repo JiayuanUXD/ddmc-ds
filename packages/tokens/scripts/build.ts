@@ -467,6 +467,12 @@ const COMPOSITE_CHECKLIST_GROUPS: Array<{ type: string; label: string }> = [
   { type: 'gradient', label: '渐变' },
 ]
 
+// fix round 1：清单原来按纯字典序排路径（a.path < b.path ? -1 : …），"text.standard.9" 会被排到
+// "text.standard.24" 后面（按字符比较 '9' > '2'），而不是排在真正数值更小的 "text.standard.10"
+// 前面。Intl.Collator 的 numeric 选项会把路径里连续的数字段当数值比较、其余部分仍按字符串比较，
+// 正是"自然排序"要的效果，不需要自己写数字/非数字分段解析。
+const NATURAL_PATH_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
+
 /** 复合类型的取值摘要：直接复用 entryCssValue（tokens.css 实际写出的那个 CSS 值），
  * 文字样式额外把字间距（可选字段，见 typographyLetterSpacing 的说明）拼在后面——
  * CSS 的 font 简写装不下它，清单里不能漏掉这个信息。 */
@@ -491,7 +497,7 @@ export function buildCompositeChecklist(entries: TokenEntry[], entryCssValue: (e
   )
 
   for (const { type, label } of COMPOSITE_CHECKLIST_GROUPS) {
-    const group = entries.filter((e) => e.type === type).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+    const group = entries.filter((e) => e.type === type).sort((a, b) => NATURAL_PATH_ORDER.compare(a.path, b.path))
     if (group.length === 0) continue
     lines.push('')
     lines.push(`## ${label}（${group.length} 个）`)

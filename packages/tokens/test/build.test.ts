@@ -393,6 +393,46 @@ describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类�
     })
   })
 
+  it('fix round 1：同一组内按路径自然排序（数字感知），不是纯字典序——"9" 不会因为字典序排到 "24" 后面', async () => {
+    // 真实清单里就有这个问题：text.standard.9 之前一直被排到 text.standard.24 后面（'9' > '2'
+    // 按字符比较），而不是排在 text.standard.10 前面。这里用同构的三个路径复现。
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/text-demo.json': {
+          text: {
+            demo: {
+              '9': {
+                $type: 'typography',
+                $value: { fontFamily: 'PingFang SC', fontSize: '9px', lineHeight: '10px', fontWeight: 400 },
+                $extensions: { 'com.ddmc': { label: '文字·示例·9' } },
+              },
+              '10': {
+                $type: 'typography',
+                $value: { fontFamily: 'PingFang SC', fontSize: '10px', lineHeight: '12px', fontWeight: 400 },
+                $extensions: { 'com.ddmc': { label: '文字·示例·10' } },
+              },
+              '24': {
+                $type: 'typography',
+                $value: { fontFamily: 'PingFang SC', fontSize: '24px', lineHeight: '28px', fontWeight: 400 },
+                $extensions: { 'com.ddmc': { label: '文字·示例·24' } },
+              },
+            },
+          },
+        },
+      },
+      (outDir) => {
+        const md = readFileSync(join(outDir, 'figma/composite-checklist.md'), 'utf8')
+        const idx9 = md.indexOf('文字·示例·9 ')
+        const idx10 = md.indexOf('文字·示例·10 ')
+        const idx24 = md.indexOf('文字·示例·24 ')
+        expect([idx9, idx10, idx24].every((i) => i >= 0)).toBe(true)
+        expect(idx9).toBeLessThan(idx10)
+        expect(idx10).toBeLessThan(idx24)
+      },
+    )
+  })
+
   it('某种组合类型一个都没有时跳过该分组标题，不留空表格', async () => {
     await withTmpBuild(
       {

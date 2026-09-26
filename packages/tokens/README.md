@@ -307,6 +307,6 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 阶段 1 final-fix-A 任务 3 把回写文件从一份 `figma/variables.json` 改成四份，按 DTCG 惯例嵌套分组（不再是 `"color/blue/200"` 这种斜杠字符串键）——旧格式里一个 DTCG 解析器没法靠"走嵌套分组"解出别名 `{color.neutral.900}`（它只会去找一个字面量叫这个名字的键），`label` 也是非 `$` 前缀的字段，不符合"token 对象只能有 `$type`/`$value`/`$description`/`$extensions`"的约定；旧文件已删除，不再生成。
 
 - `dist/figma/primitive.json`、`semantic.json`、`component.json`：三个"变量"集合，能建成 Figma 原生变量（Color/Number/String/Boolean）的类型（`color`/`dimension`/`number`/`fontFamily`/`fontWeight`）都在这里，按点分路径的段落嵌套成对象（如 `{ color: { text: { primary: { $type, $value, … } } } }`），`$value` 是别名时保留原样写法（`"{color.neutral.900}"`），供支持 DTCG 的插件按路径走嵌套分组解析；字面量的 `$value` 与解析后的值相同。
-- `dist/figma/composite.json`：`typography`/`shadow`/`gradient` 三种组合类型（约 60 个变量），Figma 变量装不下结构化的值，这里单独归档供参考，不纳入前三个"变量"集合（对应 Figma 里的文本样式/效果样式，导入方式不同，不在这次回写范围内）。渐变的 `$extensions["com.ddmc"]` 额外带一个 `angle` 字段（渐变角度，deg）。
+- `dist/figma/composite.json`：`typography`/`shadow`/`gradient` 三种组合类型，Figma 变量装不下结构化的值，这里单独归档供参考，不纳入前三个"变量"集合（对应 Figma 里的文本样式/效果样式，导入方式不同，不在这次回写范围内）。渐变的 `$extensions["com.ddmc"]` 额外带一个 `angle` 字段（渐变角度，deg）。具体有多少个、每个是什么取值，看 `dist/figma/composite-checklist.md`（按类型分组的中文清单，每次构建自动重新生成，不在这里写一个会过时的数字）。
 - 每个 token 对象的字段严格是 `$type`/`$value`/`$description`（可选）/`$extensions` 的子集；原来挂在 token 上的非 `$` 字段 `label`，连同 `provisional`、`figmaPath`，都收进了 `$extensions["com.ddmc"]`。
 - 操作说明见 `docs/guides/figma-writeback.md`（面向设计负责人，含四个文件的导入顺序、别名怎么跨文件、候选插件的验证清单）。

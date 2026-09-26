@@ -60,6 +60,7 @@
 | 文字·price·24 | 700 24px/28px DdmcSans, 'PingFang SC', sans-serif | text/price/24 | 是 |
 | 文字·price·28 | 700 28px/36px DdmcSans, 'PingFang SC', sans-serif | text/price/28 | 是 |
 | 文字·price·36 | 700 36px/44px DdmcSans, 'PingFang SC', sans-serif | text/price/36 | 是 |
+| 文字·standard·9 | 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/9 | 是 |
 | 文字·standard·10 | 400 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/10 | 是 |
 | 文字·standard·11 | 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/11 | 是 |
 | 文字·standard·12 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/12 | 是 |
@@ -68,7 +69,6 @@
 | 文字·standard·16 | 400 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/16 | 是 |
 | 文字·standard·20 | 400 20px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/20 | 是 |
 | 文字·standard·24 | 400 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/24 | 是 |
-| 文字·standard·9 | 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/9 | 是 |
 | 文字·strike·10 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/strike/10 | 是 |
 | 文字·strike·12 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/strike/12 | 是 |
 | 标题前标签·文字·大 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | title-tag/text-lg | 是 |
