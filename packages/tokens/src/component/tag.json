@@ -21,6 +21,17 @@
         }
       },
       "$description": "ddds 标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值"
+    },
+    "border-green-subtle": {
+      "$type": "color",
+      "$value": "{color.green.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标签·绿色浅底描边",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「关联推荐」商品卡「标签/营销」描边色 #B3E9C6，精确对应 color.green.200；命中 8 次，出现在同一推荐卡片的 5 个重复实例里）。与既有 bg-red-subtle/bg-blue-subtle 同一套「标签浅底」体系，补上绿色描边这一档；配套底色 #F2FBF5 已由 color.green.50 覆盖，不单独登记"
     }
   }
 }

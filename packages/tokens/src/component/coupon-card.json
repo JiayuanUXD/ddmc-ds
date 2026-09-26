@@ -271,6 +271,33 @@
         }
       },
       "$description": "ddds 优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合"
+    },
+    "content-padding-right-with-button": {
+      "$type": "dimension",
+      "$value": "78px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·信息区含按钮时的右内边距",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码 pr-[78px]，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里"
+    },
+    "value-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.36}",
+        "lineHeight": "{font.line-height.44}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·面额大字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds 优惠券卡片面额区大字 36px/44px，源码第 55 行）；语义层 text.standard.24 是同一档位里最大的，没有覆盖到 36px，登记为组件值"
     }
   }
 }

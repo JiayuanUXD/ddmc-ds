@@ -15,6 +15,21 @@
         }
       },
       "$description": "ddds 按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值"
+    },
+    "danger-gradient-bg": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "{color.red.500}", "position": 0 },
+        { "color": "{color.red.700}", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮·危险色渐变底",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「Button/_Button Medium」参考实例的红色渐变底 `linear-gradient(90deg, #FF3133 0%, #EC1212 100%)`，两个色标精确对应 color.red.500/color.red.700，与「疯抢价标签」角标渐变、「今日疯抢」价格渐变色值相同但角度/用途不同，各自登记）；用于按钮的强促销/危险语义变体，现有 color.status.error 只是纯色，没有对应的渐变底"
     }
   }
 }
