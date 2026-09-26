@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
-import { values } from '@ddmc-ds/tokens'
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { RADIUS_TOKEN_NAMES } from '../token-values.js'
 
-const RADIUS_TOKENS = Object.keys(values.radius).filter((key) => key !== 'smoothing') as [string, ...string[]]
+// TL_VALUES（阶段 2 任务 4 需求 3）只允许 packages/ui/src/token-values.ts 导入 values，
+// 这里改从它导出的 RADIUS_TOKEN_NAMES 取阶梯名单，不再自己 `import { values }`。
+const RADIUS_TOKENS = RADIUS_TOKEN_NAMES as [string, ...string[]]
 
 export const squircleContract = defineContract({
   name: 'Squircle',

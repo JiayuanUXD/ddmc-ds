@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { values } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { radiusToPx } from '../token-values.js'
+import { DEFAULT_SMOOTHING, radiusToPx } from '../token-values.js'
 import type { RadiusToken } from '../token-values.js'
 import { squirclePath } from './squircle-path.js'
 import { squircleContract } from './squircle.contract.js'
@@ -51,7 +50,7 @@ export function Squircle({ radius, smoothing, className, children }: SquirclePro
   const pending = size === null
   const style: CSSProperties = {}
   if (!pending) {
-    const smoothingValue = smoothing ?? values.radius.smoothing
+    const smoothingValue = smoothing ?? DEFAULT_SMOOTHING
     const d = squirclePath(size.width, size.height, radiusToPx(radius), smoothingValue)
     style.clipPath = `path("${d}")`
   }

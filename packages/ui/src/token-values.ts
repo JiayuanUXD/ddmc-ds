@@ -15,3 +15,14 @@ export function spaceToPx(step: SpaceStep): number {
 export function radiusToPx(token: RadiusToken): number {
   return Number.parseFloat(values.radius[token])
 }
+
+/** values.radius 的全部阶梯/用途名（不含 smoothing），供 squircleContract 的 zod enum 使用——
+ * token-lint 的 TL_VALUES（阶段 2 任务 4 需求 3）只允许本文件导入 values，squircle.contract.ts
+ * 要拿到这份名单只能从这里导出，不能自己再 `import { values }`。 */
+export const RADIUS_TOKEN_NAMES: RadiusToken[] = (Object.keys(values.radius) as Array<keyof typeof values.radius>).filter(
+  (key): key is RadiusToken => key !== 'smoothing',
+)
+
+/** Squircle 组件未显式传入 smoothing 时的默认值（取 values.radius.smoothing）——同上，
+ * Squircle.tsx 不再直接 import values，从这里取这个派生值。 */
+export const DEFAULT_SMOOTHING: number = values.radius.smoothing
