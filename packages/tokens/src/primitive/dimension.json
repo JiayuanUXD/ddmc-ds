@@ -200,6 +200,17 @@
         }
       }
     },
+    "34": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·34",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「键盘」组件底部安全区内边距 34px，与既有 layout.safe-area.bottom 同值但分属不同层级——该变量是通用像素阶梯，safe-area 是版式语义值，各自登记）"
+    },
     "36": {
       "$type": "dimension",
       "$value": "36px",

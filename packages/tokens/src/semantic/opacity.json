@@ -21,6 +21,17 @@
         }
       },
       "$description": "旧仓库「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)，取 0.5（非阶段方案 §2 建议默认值 0.6，以 ddds 实际值为准）"
+    },
+    "pressed": {
+      "$type": "number",
+      "$value": 0.7,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "透明度·按压",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §4.1 要求补充的按压态透明度。ddds 自身没有统一的按压透明度约定；取值依据 antd-mobile 默认交互态（bundle/style.css 中 .adm-dropdown-item-title 的 :active 伪类把 opacity 设为 0.7），与业界常见按压透明度区间一致"
     }
   }
 }

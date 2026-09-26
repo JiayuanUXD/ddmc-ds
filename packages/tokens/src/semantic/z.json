@@ -22,6 +22,17 @@
       },
       "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
     },
+    "dropdown": {
+      "$type": "number",
+      "$value": 50,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·下拉菜单",
+          "provisional": true
+        }
+      },
+      "$description": "阶段方案 §4.1 要求核对补充的下拉菜单层级（如 <Menu> 标题栏右上角弹出操作菜单）。ddds 组件内联的 z-index 与这套语义层级无对应关系（见 z.base 等既有变量的说明）；取值介于 z.sticky（10）与 z.overlay（100）之间——下拉菜单需要盖住吸顶元素，但不应盖过全屏浮层/半屏面板/轻提示"
+    },
     "overlay": {
       "$type": "number",
       "$value": 100,

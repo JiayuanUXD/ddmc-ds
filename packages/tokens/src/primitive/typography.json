@@ -25,6 +25,28 @@
       }
     },
     "size": {
+      "6-5": {
+        "$type": "dimension",
+        "$value": "6.5px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·6.5",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字 6.5px）"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·8",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标单位文字 8px，src/blocks/评价区/index.tsx 第 40 行）"
+      },
       "9": {
         "$type": "dimension",
         "$value": "9px",
@@ -65,6 +87,17 @@
           }
         }
       },
+      "13": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·13",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题、「首屏信息区」规格标签等多处 13px 文字）"
+      },
       "14": {
         "$type": "dimension",
         "$value": "14px",
@@ -74,6 +107,17 @@
             "provisional": true
           }
         }
+      },
+      "15": {
+        "$type": "dimension",
+        "$value": "15px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·15",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字 15px，src/components/定位/定位.tsx 第 39 行）"
       },
       "16": {
         "$type": "dimension",
@@ -147,6 +191,28 @@
       }
     },
     "line-height": {
+      "6-55": {
+        "$type": "dimension",
+        "$value": "6.55px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·6.55",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字行高 6.55px）"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·8",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标文字行高 8px，src/blocks/评价区/index.tsx 第 39-40 行）"
+      },
       "10": {
         "$type": "dimension",
         "$value": "10px",
@@ -177,6 +243,17 @@
           }
         }
       },
+      "13": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·13",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「配料标识」认证文字行高 13px）"
+      },
       "14": {
         "$type": "dimension",
         "$value": "14px",
@@ -196,6 +273,17 @@
             "provisional": true
           }
         }
+      },
+      "17-39": {
+        "$type": "dimension",
+        "$value": "17.39px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·17.39",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」角标文字行高 17.39px，Figma 缩放后的非整数行高，按普查原值登记）"
       },
       "18": {
         "$type": "dimension",
@@ -328,6 +416,17 @@
             "provisional": true
           }
         }
+      },
+      "heavy": {
+        "$type": "fontWeight",
+        "$value": 900,
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·特粗",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「促销栏」膨胀/TOP 艺术字标签 font-weight: 900）；命名沿用 docs/conventions/naming.md §2.3 字重名称表已定义的 heavy"
       }
     }
   }

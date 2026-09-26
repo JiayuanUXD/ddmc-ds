@@ -200,6 +200,17 @@
         }
       }
     },
+    "34": {
+      "$type": "dimension",
+      "$value": "{dimension.34}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "间距·34",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「键盘」组件底部内边距 34px，src/components/键盘/键盘.tsx 第 138 行）"
+    },
     "36": {
       "$type": "dimension",
       "$value": "{dimension.36}",

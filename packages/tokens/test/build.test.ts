@@ -110,7 +110,8 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(utilitySection, '@utility 区不应出现裸的 px 字面量').not.toMatch(/\dpx/)
 
     const typeBlocks = utilitySection.match(/@utility type-[\w-]+\s*\{[^}]*\}/g) ?? []
-    expect(typeBlocks.length).toBe(34)
+    // 阶段 2 任务 5：新增 text.standard.12-tight、text.price.14-tight 两种组合样式，34 → 36
+    expect(typeBlocks.length).toBe(36)
     for (const block of typeBlocks) {
       expect(block, `${block} 应引用 var(--text-...)，不能展开成 font-family/font-size/line-height/font-weight 字面量`).toMatch(
         /font:\s*var\(--text-[\w-]+\);/,
@@ -254,6 +255,86 @@ function expectBuildRejects(files: Record<string, unknown>) {
 const OK_COLOR = {
   'primitive/ok-color.json': { color: { ok: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '占位色' } } } } },
 }
+
+describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）', () => {
+  const LETTER_SPACING_FIXTURE = {
+    ...OK_COLOR,
+    // text.* 路径：会生成 type-* 工具类，letter-spacing 应该在 @utility 块里通过 CSS 变量引用
+    'semantic/text-tracked.json': {
+      text: {
+        tracked: {
+          14: {
+            $type: 'typography',
+            $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 700, letterSpacing: '0.6px' },
+            $extensions: { 'com.ddmc': { label: '文字·紧跟·14' } },
+          },
+        },
+      },
+    },
+    // 组件值：路径第一段不是 "text"，不会生成 type-* 工具类，但 tokens.css 仍应输出字间距变量
+    // 供组件将来直接以 CSS 变量引用（阶段 2 任务 5 简报：组件 typography 值也可能带字间距）
+    'component/widget.json': {
+      widget: {
+        label: {
+          $type: 'typography',
+          $value: { fontFamily: 'DdmcSans', fontSize: '9px', lineHeight: '8px', fontWeight: 700, letterSpacing: '-0.5px' },
+          $extensions: { 'com.ddmc': { label: '组件·文字' } },
+        },
+      },
+    },
+    // 对照组：不带 letterSpacing 的既有写法必须继续可用，且不应该凭空长出字间距变量
+    'semantic/text-plain.json': {
+      text: {
+        plain: {
+          14: {
+            $type: 'typography',
+            $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 400 },
+            $extensions: { 'com.ddmc': { label: '文字·普通·14' } },
+          },
+        },
+      },
+    },
+  }
+
+  it('tokens.css 为带 letterSpacing 的文字样式额外输出一条 "<cssVar>-letter-spacing" 变量，值原样透传', async () => {
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+      expect(css).toContain('--text-tracked-14-letter-spacing: 0.6px;')
+      expect(css).toContain('--widget-label-letter-spacing: -0.5px;')
+    })
+  })
+
+  it('不带 letterSpacing 的文字样式不会生成对应的 letter-spacing 变量', async () => {
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+      expect(css).not.toContain('--text-plain-14-letter-spacing')
+    })
+  })
+
+  it('theme.css 的 type-* 工具类在存在字间距时引用该 CSS 变量；不存在时不出现 letter-spacing 声明', async () => {
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const css = readFileSync(join(outDir, 'theme.css'), 'utf8')
+      const trackedBlock = css.match(/@utility type-tracked-14\s*\{[^}]*\}/)?.[0]
+      expect(trackedBlock, 'type-tracked-14 工具类应该存在').toBeTruthy()
+      expect(trackedBlock).toContain('font: var(--text-tracked-14);')
+      expect(trackedBlock).toContain('letter-spacing: var(--text-tracked-14-letter-spacing);')
+
+      const plainBlock = css.match(/@utility type-plain-14\s*\{[^}]*\}/)?.[0]
+      expect(plainBlock, 'type-plain-14 工具类应该存在').toBeTruthy()
+      expect(plainBlock).not.toContain('letter-spacing')
+    })
+  })
+
+  it('tokens.json 里字间距原样保留在 $value（供 coverage/manifest 读取）', async () => {
+    await withTmpBuild(LETTER_SPACING_FIXTURE, (outDir) => {
+      const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+      const byPath = new Map(manifest.tokens.map((t: { path: string; value: unknown }) => [t.path, t.value]))
+      expect(byPath.get('text.tracked.14')).toMatchObject({ letterSpacing: '0.6px' })
+      expect(byPath.get('widget.label')).toMatchObject({ letterSpacing: '-0.5px' })
+      expect(byPath.get('text.plain.14')).not.toHaveProperty('letterSpacing')
+    })
+  })
+})
 
 describe('build：设计变量冲突/定义不完整时构建失败（架构风险 #2，阶段 1 任务 4）', () => {
   it('两个不同路径的取值想生成同一个 Tailwind 工具类、但取值不同时报中文错误并点名两个路径', async () => {

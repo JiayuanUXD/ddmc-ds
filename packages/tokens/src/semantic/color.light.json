@@ -313,6 +313,72 @@
           }
         },
         "$description": "DESIGN.md colors.info"
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·成功·浅底",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：成功色浅底，用于提示条/横幅背景；与 color.brand.subtle 同值（都是 color.green.50），成功色沿用品牌绿是既有决定（见 color.status.success 的说明），浅底同理沿用"
+      },
+      "success-border": {
+        "$type": "color",
+        "$value": "{color.green.200}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·成功·描边",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：成功色描边，与浅底成对使用（如成功提示条的边框）"
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{color.yellow.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·警示·浅底",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：警示色浅底；color.yellow.50 是本任务新增的推算值（见 primitive/color.json 说明），待设计负责人核对"
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{color.yellow.300}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·警示·描边",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：警示色描边；黄色阶没有比 300 更浅的既有档位，取现成的最浅档"
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·信息·浅底",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：信息色浅底"
+      },
+      "info-border": {
+        "$type": "color",
+        "$value": "{color.blue.200}",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·信息·描边",
+            "provisional": true
+          }
+        },
+        "$description": "阶段方案 §4.1 要求补充：信息色描边"
       }
     },
     "member": {
