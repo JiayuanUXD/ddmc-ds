@@ -25,6 +25,14 @@ ddds 适配器的祖先字族继承进一步完善，多组此前记成 `unknown
 来源（如 NoticeBar、优惠券列表区）。本条例外的取值清单按新普查结果整体重新核对、重新登记，与上一版
 （家族多为 `unknown`）不再逐条对应，但覆盖的**设计意图**不变：都是「未设置显式行高的文字」。
 
+**final-fix-D2 修正说明**：`ddds-source.ts` 修复「标识符引用同文件 `const` 字面量常量」（如
+`style={{ fontFamily: DDMC_SANS }}`，`DDMC_SANS` 是本文件顶部的字符串常量）后，
+`预估价明细/index.tsx:25` 的 `<b style={{ fontFamily: DDMC_SANS, fontSize: 20 }}>` 不再因为
+标识符无法解析而回落到缺省字族——`DDMC_SANS` 解析为 `"DdmcSans, 'PingFang SC', sans-serif"`，
+取第一个字族，取值键从 `PingFang SC|700|20|auto|0` 变为 `DdmcSans|700|20|auto|0`。这条取值的
+设计意图（行高 auto、不新增变量）没有变化，只是字族读数从错误的兜底值变成真实值，随普查重跑
+（`governance/census/2026-09-26-proxy-5/`）同步更正本条例外登记的取值与 `digest`。
+
 一并核对过简报点名的三处可能的「读数假象」：
 - **评价区 index.tsx:125**：`<div style={{ ..., fontSize: 12 }}>` 是一个横向排列的容器（内含两个
   `<span>` 子节点，各自声明了 `lineHeight: '14px'`/`'16px'`），本身不是文字叶子节点，只是把字号 12
@@ -53,7 +61,7 @@ ddds 适配器的祖先字族继承进一步完善，多组此前记成 `unknown
 | `PingFang SC\|400\|11\|auto\|0` | 1 | src/blocks/预估价明细/index.tsx:34 |
 | `PingFang SC\|400\|14\|auto\|0` | 1 | src/blocks/配料营养/index.tsx:49 |
 | `PingFang SC\|400\|9\|auto\|0` | 1 | src/components/今日疯抢/今日疯抢.tsx:121 |
-| `PingFang SC\|700\|20\|auto\|0` | 1 | src/blocks/预估价明细/index.tsx:25 |
+| `DdmcSans\|700\|20\|auto\|0` | 1 | src/blocks/预估价明细/index.tsx:25 |
 | `Source Han Serif CN\|700\|6.5\|auto\|-0.5` | 1 | src/components/定位/定位.tsx:88 |
 | `zihunbudingti\|600\|24\|auto\|0` | 1 | src/blocks/灵魂菜谱/index.tsx:50 |
 

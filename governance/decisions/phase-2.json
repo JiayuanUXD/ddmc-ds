@@ -8,8 +8,8 @@
       "title": "文字样式行高为 auto 的取值登记为例外",
       "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的文字比对逻辑对 lineHeight === \"auto\" 一律判定未命中，是比对工具的既定规则，不是缺陷）。final-fix-C：Track B 重跑普查（governance/census/2026-09-26-proxy-3/）后，取值清单按新结果整体重新核对——多组此前记成 unknown 字族的取值现在正确读出祖先字族（如 PingFang SC），取值键随之变化；新增了个别之前未覆盖到的来源（NoticeBar、优惠券列表区）。共 11 组取值、19 次出现，涉及 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「配料营养」「定位」「NoticeBar」「灵魂菜谱」等来源与设计上下文「推荐做法/灵魂菜谱」。代为决定登记为例外，不新增「auto」行高的设计变量。",
       "ref": "governance/evidence/phase-2-exceptions.md#typography-auto-line-height",
-      "digest": "f65b2a882c91",
-      "detail": "governance/census/2026-09-26-proxy-3 的真实普查结果（final-fix-C 重新核对，Track B 修复适配器祖先字族继承后，此前记成 unknown 字族的取值多数已正确读出祖先字族）：11 组取值（group=typography），按出现次数：PingFang SC|400|12|auto|0×4（优惠活动:31/:32、评价区:125、预估价明细:27）、PingFang SC|400|13|auto|0×3（预估价明细:21/:24/:30）、PingFang SC|500|12|auto|0×2（NoticeBar:75/:78）、PingFang SC|500|14|auto|0×2（优惠券列表区:27、优惠活动:20）、zihunbudingti|400|24|auto|0×2（设计上下文 25708:143169/25708:143213）、PingFang SC|400|11|auto|0×1（预估价明细:34）、PingFang SC|400|14|auto|0×1（配料营养:49）、PingFang SC|400|9|auto|0×1（今日疯抢:121）、PingFang SC|700|20|auto|0×1（预估价明细:25）、Source Han Serif CN|700|6.5|auto|-0.5×1（定位:88）、zihunbudingti|600|24|auto|0×1（灵魂菜谱:50）；共 19 次出现。评价区:125、配料营养:49 两处是「容器声明字号供子节点继承、容器自身没有声明行高」产生的 auto 读数（容器的子节点各自有真实行高，如 12/14、12/16、14/18，从不属于本例外）；商品图标签-单:29（leading-none）此前也在本例外覆盖范围内，Track B 适配器补上具名行高工具类识别后，现在正确读出 10/10，已不在本例外覆盖的取值里。详见 governance/evidence/phase-2-exceptions.md。",
+      "digest": "5c52851a11d5",
+      "detail": "governance/census/2026-09-26-proxy-3 的真实普查结果（final-fix-C 重新核对，Track B 修复适配器祖先字族继承后，此前记成 unknown 字族的取值多数已正确读出祖先字族）：11 组取值（group=typography），按出现次数：PingFang SC|400|12|auto|0×4（优惠活动:31/:32、评价区:125、预估价明细:27）、PingFang SC|400|13|auto|0×3（预估价明细:21/:24/:30）、PingFang SC|500|12|auto|0×2（NoticeBar:75/:78）、PingFang SC|500|14|auto|0×2（优惠券列表区:27、优惠活动:20）、zihunbudingti|400|24|auto|0×2（设计上下文 25708:143169/25708:143213）、PingFang SC|400|11|auto|0×1（预估价明细:34）、PingFang SC|400|14|auto|0×1（配料营养:49）、PingFang SC|400|9|auto|0×1（今日疯抢:121）、PingFang SC|700|20|auto|0×1（预估价明细:25）、Source Han Serif CN|700|6.5|auto|-0.5×1（定位:88）、zihunbudingti|600|24|auto|0×1（灵魂菜谱:50）；共 19 次出现。评价区:125、配料营养:49 两处是「容器声明字号供子节点继承、容器自身没有声明行高」产生的 auto 读数（容器的子节点各自有真实行高，如 12/14、12/16、14/18，从不属于本例外）；商品图标签-单:29（leading-none）此前也在本例外覆盖范围内，Track B 适配器补上具名行高工具类识别后，现在正确读出 10/10，已不在本例外覆盖的取值里。详见 governance/evidence/phase-2-exceptions.md。final-fix-D2：修复 ddds-source.ts 解析标识符引用同文件 const 字面量常量（DDMC_SANS）后，预估价明细:25 的字族从错误的兜底值 PingFang SC 变为真实值 DdmcSans，取值键改为 DdmcSans|700|20|auto|0（其它 10 组取值不受影响，均未引用 DDMC_SANS），随普查重跑（governance/census/2026-09-26-proxy-5/）同步更正。",
       "values": [
         {
           "group": "typography",
@@ -45,7 +45,7 @@
         },
         {
           "group": "typography",
-          "key": "PingFang SC|700|20|auto|0"
+          "key": "DdmcSans|700|20|auto|0"
         },
         {
           "group": "typography",
