@@ -53,7 +53,7 @@ import { renderCoverageMarkdown, type CoverageMdContext } from './report-coverag
 import type { NumericRule, SnapRules } from './rules.js'
 import { ratio } from './snap.js'
 import type {
-  ColorValue, GradientValue, ShadowValue, SourceRef, TypographyValue, ValueStat,
+  ColorValue, GradientValue, ScaleGroup, ShadowValue, SkippedStat, SourceRef, TypographyValue, ValueStat,
 } from './types.js'
 
 const EPS = 1e-9
@@ -201,15 +201,26 @@ function semanticColorRole(path: string): ColorRole {
  */
 const DDDS_DIR_RE = /^src\/(?:components|blocks)\/([^/]+)\//
 
-function sourceComponentNames(samples: SourceRef[], componentMap: Record<string, string>): Set<string> {
+/**
+ * final-fix-D（D5）：componentMap 的值现在允许是字符串（一对一，原样式）或字符串数组（一对多）——
+ * 同一个 ddds 目录/设计上下文根屏可能被拆分成好几个组件层设计变量文件（如「评价区」既对应
+ * review-area 又对应 member-badge），取值出处映射到其中任意一个都应该参与该组件的比对。
+ */
+export type ComponentMapValue = string | string[]
+
+function componentNamesOf(mapped: ComponentMapValue | undefined): string[] {
+  if (!mapped) return []
+  return Array.isArray(mapped) ? mapped : [mapped]
+}
+
+function sourceComponentNames(samples: SourceRef[], componentMap: Record<string, ComponentMapValue>): Set<string> {
   const names = new Set<string>()
   for (const ref of samples) {
     const raw = ref.frameName
     if (!raw) continue
     const ddds = DDDS_DIR_RE.exec(raw)
     const key = ddds ? ddds[1]! : raw
-    const kebab = componentMap[key]
-    if (kebab) names.add(kebab)
+    for (const kebab of componentNamesOf(componentMap[key])) names.add(kebab)
   }
   return names
 }
@@ -363,6 +374,21 @@ function toSample(ref: SourceRef): CoverageValueSample {
 
 const zeroStat = (): CoverageStat => ({ occurrences: 0, covered: 0, ratio: 1 })
 
+/** final-fix-D（D5）：SkippedStat.group → CoverageCategory，与主循环 switch 的分类方式一一对应；
+ * size.width/size.height/smoothing 不计入覆盖率（与主循环的 continue 分支一致），返回 null */
+function categoryForSkippedGroup(group: ScaleGroup): CoverageCategory | null {
+  switch (group) {
+    case 'size.width':
+    case 'size.height':
+    case 'smoothing':
+      return null
+    case 'size.strokeWeight':
+      return 'stroke'
+    default:
+      return group
+  }
+}
+
 /**
  * final-fix-C（C3，I5 data）：「组件层变量在阶段 2 之前是否已经存在」——按显式清单判定，清单取自
  * 阶段 1 验收记录定稿那次提交（`git show 44e691b:packages/tokens/src/component`，commit
@@ -401,8 +427,12 @@ export interface BuildCoverageInput {
   rules: SnapRules
   /** final-fix-C（C2）：ddds 组件/楼层目录名、设计上下文根屏中文名 → 设计变量组件 kebab 名
    *（census/proxy/config.json 的 componentMap）；不传视为空表——这时组件层变量整批不参与比对，
-   * 只能命中语义变量（与「未映射来源」的处理方式一致），已有调用方（测试）不用为此改动 */
-  componentMap?: Record<string, string>
+   * 只能命中语义变量（与「未映射来源」的处理方式一致），已有调用方（测试）不用为此改动。
+   * final-fix-D（D5）：值现在允许是字符串数组（一对多），见 ComponentMapValue。 */
+  componentMap?: Record<string, ComponentMapValue>
+  /** final-fix-D（D5）：扫描阶段就无法解析、从未进入 values 的取值（目前只有渐变，见
+   * sources.json 的同名字段）；计入对应类别的覆盖率分母，按未覆盖列进 values */
+  skipped?: SkippedStat[]
   generatedAt?: string
 }
 
@@ -537,6 +567,21 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
     })
   }
 
+  // final-fix-D（D5）：扫描阶段就跳过、从未进入 values 的取值——计入对应类别的分母（永远不算
+  // covered，status 固定 uncovered），不贡献任何 tier（tierBucketFor 只处理 exact/snapped/exception）。
+  for (const sk of input.skipped ?? []) {
+    const category = categoryForSkippedGroup(sk.group)
+    if (!category) continue // size.width/size.height/smoothing：与未跳过的取值一样不计入覆盖率
+    byCategory[category].occurrences += sk.count
+    outputValues.push({
+      group: sk.group,
+      key: `已跳过：${sk.reason}`,
+      count: sk.count,
+      status: 'uncovered',
+      samples: sk.samples.map(toSample),
+    })
+  }
+
   for (const category of Object.keys(byCategory) as CoverageCategory[]) {
     const c = byCategory[category]
     c.ratio = ratio(c.covered, c.occurrences)
@@ -647,7 +692,11 @@ export interface RunCoverageOutcome {
   report: CoverageReport
 }
 
-interface SourcesJson { sources?: CoverageMdContext['sources'] }
+interface SourcesJson {
+  sources?: CoverageMdContext['sources']
+  /** final-fix-D（D5，接口 B 最小扩展）：扫描阶段就跳过、从未进入 values.json 的取值 */
+  skipped?: SkippedStat[]
+}
 interface ProxyConfigJson { componentMap?: unknown }
 
 /**
@@ -657,7 +706,11 @@ interface ProxyConfigJson { componentMap?: unknown }
  * （只有 dddsRoot/include/exclude，供 census proxy 扫描用）没有它也该继续正常工作，只是组件层
  * 变量整批不参与比对（与「取值出处未映射」的效果一致）。
  */
-export function loadComponentMap(root: string): Record<string, string> {
+/**
+ * final-fix-D（D5）：值现在允许是字符串（一对一）或字符串数组（一对多，见 ComponentMapValue）；
+ * 两种形状都不是就整条丢弃（旧规则：只接受非空字符串）。
+ */
+export function loadComponentMap(root: string): Record<string, ComponentMapValue> {
   const configPath = join(root, 'census', 'proxy', 'config.json')
   if (!existsSync(configPath)) return {}
   let raw: ProxyConfigJson
@@ -668,9 +721,14 @@ export function loadComponentMap(root: string): Record<string, string> {
   }
   const map = raw.componentMap
   if (!map || typeof map !== 'object') return {}
-  const out: Record<string, string> = {}
+  const out: Record<string, ComponentMapValue> = {}
   for (const [k, v] of Object.entries(map)) {
-    if (typeof v === 'string' && v.length > 0) out[k] = v
+    if (typeof v === 'string' && v.length > 0) {
+      out[k] = v
+    } else if (Array.isArray(v)) {
+      const names = v.filter((x): x is string => typeof x === 'string' && x.length > 0)
+      if (names.length > 0) out[k] = names
+    }
   }
   return out
 }
@@ -685,10 +743,15 @@ export function runCoverage(o: RunCoverageOptions): RunCoverageOutcome {
   const exceptionKeys = loadAcceptedExceptionKeys(o.root)
   const componentMap = loadComponentMap(o.root)
 
-  const report = buildCoverageReport({ census: o.censusName, values, manifest, figmaComposite, exceptionKeys, rules: o.rules, componentMap })
-
   const sourcesPath = join(o.censusDir, 'sources.json')
-  const sources = existsSync(sourcesPath) ? (readJsonFile<SourcesJson>(sourcesPath, '普查来源').sources ?? []) : []
+  const sourcesJson = existsSync(sourcesPath) ? readJsonFile<SourcesJson>(sourcesPath, '普查来源') : {}
+
+  const report = buildCoverageReport({
+    census: o.censusName, values, manifest, figmaComposite, exceptionKeys, rules: o.rules, componentMap,
+    skipped: sourcesJson.skipped,
+  })
+
+  const sources = sourcesJson.sources ?? []
   const dcDir = join(o.root, 'census', 'proxy', 'dc')
   const dcFileCount = existsSync(dcDir) ? readdirSync(dcDir).filter((f) => f.endsWith('.txt')).length : undefined
 

@@ -179,6 +179,23 @@ export interface ValueStat {
   samples: SourceRef[]
 }
 
+/**
+ * final-fix-D（D5，C3 遗留）：普查扫描阶段本身就无法解析、因此从未进入 Occurrence/ValueStat 的取值
+ * （目前只有渐变：省略角度、或写法本身无法识别——ddds-source.ts 的 scanGradients）。这些取值虽然
+ * 拿不到具体取值内容，但「确实存在过一次取值、只是没能识别」本身是要计入覆盖率分母的事实（C3 曾把
+ * 这个局限写进 coverage.md 的「计数口径」小节，但没有真正计入分母；本接口把它结构化下来，供
+ * coverage.ts 的 buildCoverageReport 计入对应类别的 occurrences，并按未覆盖列进 values）。
+ * 与 ValueStat 同样按「分组 + 原因」汇总，count 是这个原因出现的次数，samples 是代表性出处
+ * （同 ValueStat，最多 5 条）。
+ */
+export interface SkippedStat {
+  group: ScaleGroup
+  /** 跳过原因，中文，如「渐变写法无法解析」「渐变省略了角度」 */
+  reason: string
+  count: number
+  samples: SourceRef[]
+}
+
 export interface Distribution<T> {
   steps: { value: T; count: number }[]
   lowFrequency: { value: T; count: number }[]

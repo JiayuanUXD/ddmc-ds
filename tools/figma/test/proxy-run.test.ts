@@ -121,6 +121,32 @@ describe('runProxyCensus', () => {
     const second = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
     expect(second.outDir).toBe(outDir)
   })
+
+  // final-fix-D（D5 验证过程中发现的真实 bug）：`-proxy`（隐含第 1 份）与 `-proxy-3` 都已被决定引用，
+  // 但 `-proxy-2` 从未存在过（比如 -2 那次普查的报告后来被删除，或者编号本来就跳过了）——
+  // pickCensusDir 原逻辑从 n=2 起找「第一个不存在的目录」，会选中 -proxy-2，但 -2 < 3，按
+  // findLatestCensusDir/compareCensusSuffixDesc「数字越大越新」的约定，新写的 -proxy-2 会被
+  // 排到 -proxy-3 后面，覆盖率/文档站都会继续读旧的 -proxy-3，新普查结果被静默忽略。
+  // 正确行为：新目录编号必须比当前磁盘上已存在的最大编号更大（-proxy-4），不是「第一个空位」。
+  it('已有 -proxy 与 -proxy-3（都被决定引用），但 -proxy-2 从未存在过时：新目录编号必须比已有最大编号更大（-proxy-4），不能选中空出来的 -proxy-2', async () => {
+    const root = mkTmp('proxy-gap-')
+    setupProxyDir(root)
+    mkdirSync(join(root, 'governance', 'census', '2026-09-26-proxy'), { recursive: true })
+    mkdirSync(join(root, 'governance', 'census', '2026-09-26-proxy-3'), { recursive: true })
+    mkdirSync(join(root, 'governance', 'decisions'), { recursive: true })
+    const decision = (ref: string) => ({
+      id: `exception.${ref.replace(/[^a-z0-9]/gi, '-')}`, phase: 2, kind: 'exception', title: 't', summary: 's',
+      ref: `${ref}/report.html`, status: 'accepted', note: '', decidedAt: '2026-09-26',
+    })
+    writeFileSync(
+      join(root, 'governance', 'decisions', 'phase-2.json'),
+      JSON.stringify({ version: 1, decisions: [decision('governance/census/2026-09-26-proxy'), decision('governance/census/2026-09-26-proxy-3')] }),
+    )
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    expect(outcome.outDir).toBe(join(root, 'governance', 'census', '2026-09-26-proxy-4'))
+  })
 })
 
 // ─── 旧仓库源码（ddds）来源：census/proxy/config.json 指向的目录不存在时的降级行为，以及两个来源都存在时的合并 ───
@@ -211,5 +237,50 @@ describe('runProxyCensus — 旧仓库源码来源', () => {
     expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#123456')).toBeUndefined()
     expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#654321')).toBeUndefined()
     expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#FF3133')).toBeDefined()
+  })
+
+  // final-fix-D（D5，C3 遗留）：ddds 源码里因模板字符串插值而无法解析的渐变（如
+  // `linear-gradient(90deg, ${A}, ${B})`）此前只打日志、从不落地到任何文件——sources.json 现在
+  // 应该把它们按（分组、原因）聚合记下来，供 coverage.ts 计入覆盖率分母。
+  it('ddds 源码里因插值无法解析的渐变：不进入 values.json，但按原因聚合记进 sources.json 的 skipped 字段', async () => {
+    const root = mkTmp('proxy-ddds-skip-')
+    setupProxyDir(root)
+    const dddsRoot = join(root, 'ddds-copy')
+    const compDir = join(dddsRoot, 'src', 'components', '标题前标签')
+    mkdirSync(compDir, { recursive: true })
+    writeFileSync(
+      join(compDir, '标题前标签.tsx'),
+      "export const NEW = { background: `linear-gradient(90deg, ${NEW_FROM}, ${NEW_TO})` }\n" +
+        "export const HOT = { background: `linear-gradient(90deg, ${HOT_FROM}, ${HOT_TO})` }\n",
+    )
+    setupDddsConfig(root, dddsRoot)
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    expect(outcome.result.values.find((v) => v.group === 'gradient')).toBeUndefined()
+
+    const sourcesJson = JSON.parse(readFileSync(join(outcome.outDir, 'sources.json'), 'utf8')) as {
+      skipped?: { group: string; reason: string; count: number; samples: unknown[] }[]
+    }
+    expect(sourcesJson.skipped).toEqual([
+      {
+        group: 'gradient',
+        reason: '渐变写法无法解析',
+        count: 2,
+        samples: expect.arrayContaining([expect.objectContaining({ nodeId: expect.stringContaining('标题前标签.tsx') })]),
+      },
+    ])
+  })
+
+  it('没有任何跳过项时，sources.json 不带 skipped 字段（空数组与字段缺失同义，不占文件体积）', async () => {
+    const root = mkTmp('proxy-ddds-noskip-')
+    setupProxyDir(root)
+    const dddsRoot = setupDddsSourceDir(root)
+    setupDddsConfig(root, dddsRoot)
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    const sourcesJson = JSON.parse(readFileSync(join(outcome.outDir, 'sources.json'), 'utf8')) as Record<string, unknown>
+    expect(sourcesJson.skipped).toBeUndefined()
   })
 })

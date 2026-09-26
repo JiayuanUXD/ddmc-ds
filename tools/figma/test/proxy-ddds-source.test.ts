@@ -387,6 +387,30 @@ describe('scanDddsSource — Fix round 1：CSS 渐变字面量（linear-gradient
     write(root, 'src/components/测试无回调/测试无回调.tsx', ["export const x = 'linear-gradient(to left, #fff, #000)'", ''].join('\n'))
     expect(() => scanDddsSource(root, ['src/components'])).not.toThrow()
   })
+
+  // final-fix-D（D5，C3 遗留）：跳过时除了打日志，还要能把「跳过了什么」结构化地交给调用方
+  // （onSkip），供 coverage.ts 把这些取值计入覆盖率分母——log 是给人看的一句话，onSkip 是给程序用的
+  it('省略角度而跳过时，onSkip 收到原因「渐变省略了角度」与出处', () => {
+    const root = mkTmp('ddds-gradient-onskip-noangle-')
+    write(root, 'src/components/测试无角度渐变/测试无角度渐变.tsx', ["export const x = <div style={{ background: 'linear-gradient(to left, #fff, #000)' }} />", ''].join('\n'))
+    const skips: { reason: string; nodeId: string }[] = []
+    scanDddsSource(root, ['src/components'], () => {}, [], (reason, source) => skips.push({ reason, nodeId: source.nodeId }))
+    expect(skips).toEqual([{ reason: '渐变省略了角度', nodeId: expect.stringContaining('测试无角度渐变.tsx') }])
+  })
+
+  it('写法无法解析而跳过时，onSkip 收到原因「渐变写法无法解析」', () => {
+    const root = mkTmp('ddds-gradient-onskip-bad-')
+    write(root, 'src/components/测试损坏渐变/测试损坏渐变.tsx', ["export const x = 'linear-gradient(not a real gradient'", ''].join('\n'))
+    const skips: { reason: string }[] = []
+    scanDddsSource(root, ['src/components'], () => {}, [], (reason) => skips.push({ reason }))
+    expect(skips).toEqual([{ reason: '渐变写法无法解析' }])
+  })
+
+  it('不带 onSkip 回调时默认不报错，行为与之前一致', () => {
+    const root = mkTmp('ddds-gradient-noonskip-')
+    write(root, 'src/components/测试无回调二/测试无回调二.tsx', ["export const x = 'linear-gradient(to left, #fff, #000)'", ''].join('\n'))
+    expect(() => scanDddsSource(root, ['src/components'])).not.toThrow()
+  })
 })
 
 describe('scanDddsSource — Fix round 1：TSX 内联样式 fontFamily 去掉引号', () => {

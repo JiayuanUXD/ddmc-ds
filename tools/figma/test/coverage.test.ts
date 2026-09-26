@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import type { Decision } from '@ddmc-ds/governance'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
-  acceptedExceptionKeysFrom, buildCoverageReport, findLatestCensusDir, loadAcceptedExceptionKeys, loadFigmaComposite,
-  loadTokenManifest, runCoverage, type CoverageReport, type TokenEntry, type TokenManifest,
+  acceptedExceptionKeysFrom, buildCoverageReport, findLatestCensusDir, loadAcceptedExceptionKeys, loadComponentMap,
+  loadFigmaComposite, loadTokenManifest, runCoverage, type CoverageReport, type TokenEntry, type TokenManifest,
 } from '../src/coverage.js'
 import { colorKey } from '../src/color.js'
 import { shadowKey } from '../src/extract/effects.js'
@@ -422,6 +422,92 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
     })
     expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
   })
+
+  // final-fix-D（D5）：componentMap 现在允许一个来源映射到多个组件（如 ddds「评价区」同时对应
+  // review-area 与 member-badge），取值命中任意一个映射到的组件的变量即可 credit
+  it('componentMap 一对多：同一个来源映射到两个组件，取值命中其中任意一个组件的变量都能被 credit', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 3, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { 评价区: ['review-area', 'title-tag'] },
+    })
+    // title-tag.color-frenzy 恰好是 #FF4D4F；来源没有映射到 review-area 的变量，但映射到的另一个
+    // 组件 title-tag 有匹配的变量，一对多里任意一个命中就该被 credit
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
+  })
+
+  it('componentMap 一对多：数组元素一个没匹配、另一个才匹配时，只有真正匹配的候选进入 tokens[]（不会把无关组件也列进去）', () => {
+    const stat226: ValueStat = {
+      group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
+      props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { 评价区: ['review-area', 'title-tag'] },
+    })
+    expect(report.values[0]?.tokens).toEqual(['title-tag.color-frenzy'])
+  })
+})
+
+describe('loadComponentMap：componentMap 的值可以是字符串（一对一）或字符串数组（一对多）', () => {
+  it('数组值原样读出，过滤掉非字符串/空字符串元素', () => {
+    const root = mkTmp()
+    mkdirSync(join(root, 'census', 'proxy'), { recursive: true })
+    writeFileSync(
+      join(root, 'census', 'proxy', 'config.json'),
+      JSON.stringify({ componentMap: { 评价区: ['review-area', 'member-badge', '', 42], 标签: 'tag' } }),
+    )
+    expect(loadComponentMap(root)).toEqual({ 评价区: ['review-area', 'member-badge'], 标签: 'tag' })
+  })
+
+  it('数组元素过滤后为空时，这一条整体丢弃（等价于未映射）', () => {
+    const root = mkTmp()
+    mkdirSync(join(root, 'census', 'proxy'), { recursive: true })
+    writeFileSync(join(root, 'census', 'proxy', 'config.json'), JSON.stringify({ componentMap: { 评价区: [] } }))
+    expect(loadComponentMap(root)).toEqual({})
+  })
+})
+
+// final-fix-D（D5，C3 遗留）：扫描阶段就跳过、从未进入 values 的取值（目前只有渐变）也要计入
+// 覆盖率分母，按未覆盖列进 values——之前 C3 只在 coverage.md 里文档说明了这个局限，没有真的实现
+describe('buildCoverageReport：skipped（扫描阶段跳过的取值）计入未覆盖', () => {
+  it('skipped 条目计入对应类别的分母，不计入 covered，状态为 uncovered', () => {
+    const before = buildCoverageReport({ census: 'x', values: [], manifest, figmaComposite, exceptionKeys: new Set(), rules })
+    expect(before.byCategory.gradient).toEqual({ occurrences: 0, covered: 0, ratio: 1 })
+
+    const after = buildCoverageReport({
+      census: 'x', values: [], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      skipped: [{ group: 'gradient', reason: '渐变写法无法解析', count: 6, samples: [src()] }],
+    })
+    expect(after.byCategory.gradient).toEqual({ occurrences: 6, covered: 0, ratio: 0 })
+    expect(after.total).toEqual({ occurrences: 6, covered: 0, ratio: 0 })
+    expect(after.values).toHaveLength(1)
+    expect(after.values[0]).toMatchObject({ group: 'gradient', key: '已跳过：渐变写法无法解析', count: 6, status: 'uncovered' })
+    expect(after.values[0]?.token).toBeUndefined()
+  })
+
+  it('skipped 条目不贡献任何 byTier 档位（uncovered 从不计入 tier）', () => {
+    const report = buildCoverageReport({
+      census: 'x', values: [], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      skipped: [{ group: 'gradient', reason: '渐变省略了角度', count: 2, samples: [src()] }],
+    })
+    expect(report.byTier).toEqual({ semantic: 0, componentPhase1: 0, componentPhase2: 0, exception: 0 })
+  })
+
+  it('skipped 与普通 values 的分母会累加到同一个类别', () => {
+    const report = buildCoverageReport({
+      census: 'x',
+      values: [stat('gradient', gradientKey(G([{ position: 0, color: C('#24D64E', 1) }, { position: 1, color: C('#2DBA59', 1) }], 290)), G([{ position: 0, color: C('#24D64E', 1) }, { position: 1, color: C('#2DBA59', 1) }], 290), 4)],
+      manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      skipped: [{ group: 'gradient', reason: '渐变写法无法解析', count: 6, samples: [src()] }],
+    })
+    expect(report.byCategory.gradient).toEqual({ occurrences: 10, covered: 4, ratio: ratio(4, 10) })
+  })
 })
 
 // fix round 2（C3，I5）：按层级（语义/阶段 1 已有组件层/阶段 2 新增组件层/例外）拆分已覆盖出现次数，
@@ -654,6 +740,27 @@ describe('runCoverage：componentMap 从 census/proxy/config.json 读取', () =>
 
     const { report } = runCoverage({ root, censusDir, censusName: '2026-09-26-proxy', rules, log: () => {} })
     expect(report.values[0]?.status).toBe('uncovered')
+  })
+
+  // final-fix-D（D5）：runCoverage 从 sources.json 的 skipped 字段读出跳过项，原样交给
+  // buildCoverageReport 计入分母/未覆盖清单——不是只有 buildCoverageReport 单测覆盖，端到端也要验证
+  it('sources.json 里的 skipped 字段会被读出并计入覆盖率报告', () => {
+    const root = mkTmp()
+    const censusDir = join(root, 'governance', 'census', '2026-09-26-proxy')
+    mkdirSync(censusDir, { recursive: true })
+    writeFileSync(join(censusDir, 'values.json'), JSON.stringify([]))
+    writeFileSync(
+      join(censusDir, 'sources.json'),
+      JSON.stringify({ sources: [], skipped: [{ group: 'gradient', reason: '渐变写法无法解析', count: 6, samples: [] }] }),
+    )
+    const tokensDir = join(root, 'packages', 'tokens', 'dist')
+    mkdirSync(join(tokensDir, 'figma'), { recursive: true })
+    writeFileSync(join(tokensDir, 'tokens.json'), JSON.stringify(manifest))
+    writeFileSync(join(tokensDir, 'figma', 'composite.json'), JSON.stringify(figmaComposite))
+
+    const { report } = runCoverage({ root, censusDir, censusName: '2026-09-26-proxy', rules, log: () => {} })
+    expect(report.byCategory.gradient).toEqual({ occurrences: 6, covered: 0, ratio: 0 })
+    expect(report.values.some((v) => v.key === '已跳过：渐变写法无法解析')).toBe(true)
   })
 })
 

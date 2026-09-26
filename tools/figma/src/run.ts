@@ -12,7 +12,7 @@ import { DESIGN_CONTEXT_LABEL, DESIGN_CONTEXT_VERSION, loadDddsSource, loadProxy
 import { renderHtml } from './report-html.js'
 import { renderMarkdown } from './report-md.js'
 import type { SnapRules } from './rules.js'
-import type { AnalysisCore, AnalysisResult, Occurrence, SourceSummary, SourceTree } from './types.js'
+import type { AnalysisCore, AnalysisResult, Occurrence, SkippedStat, SourceSummary, SourceTree } from './types.js'
 
 export interface RunOptions {
   /** 仓库根目录：输出写到 <root>/governance/ */
@@ -67,9 +67,17 @@ function loadAllDecisions(root: string): Decision[] {
 /**
  * 选择本次普查要写入的目录：
  * - governance/census/<date><suffix>/ 不存在，或没有被任何阶段的 governance/decisions/phase-*.json 里的决定引用，直接用它（可以覆盖）；
- * - 否则说明有人已经基于这个目录的报告做了决定，改用第一个还不存在的 <date><suffix>-2、<date><suffix>-3……，
- *   并把最近一个已存在的同源目录的 img/ 复制过去，让截图继续可用。
+ * - 否则说明有人已经基于这个目录的报告做了决定，改用比磁盘上已存在的同源编号目录（<date><suffix>-N）都更大的下一个编号，
+ *   并把编号最大的那个已存在同源目录的 img/ 复制过去，让截图继续可用。
  * suffix 用来区分代理普查（'-proxy'）与 REST 普查（''），互不冲突。
+ *
+ * final-fix-D（D5 验证过程中发现的真实 bug）：此前是「从 -2 起找第一个不存在的编号」，如果编号序列
+ * 中间有缺口（比如 -2 从未存在过，但 -3 已经存在——can happen when an earlier -2 run's directory was
+ * removed, or numbering skipped it for any other reason），会选中比已有目录更「旧」（数字更小）的
+ * -2，与 findLatestCensusDir/compareCensusSuffixDesc「数字越大越新」的排序约定冲突：新写的 -2 会被
+ * 排到已有的 -3 后面，coverage/文档站继续读旧的 -3，新普查结果被静默忽略。现在改成先扫一遍磁盘上
+ * 这个 date+suffix 编号序列已经存在的全部目录，取其中的最大编号（隐含的无编号目录算 1），新编号
+ * 必须严格比它更大，不管中间有没有缺口。
  */
 function pickCensusDir(root: string, date: string, suffix = ''): { dir: string; rel: string } {
   const rel0 = `governance/census/${date}${suffix}`
@@ -78,16 +86,24 @@ function pickCensusDir(root: string, date: string, suffix = ''): { dir: string; 
   const referenced = (rel: string): boolean => decisions.some((d) => d.ref.startsWith(`${rel}/`))
   if (!existsSync(dir0) || !referenced(rel0)) return { dir: dir0, rel: rel0 }
 
-  let prevDir = dir0
-  for (let n = 2; ; n++) {
-    const rel = `governance/census/${date}${suffix}-${n}`
-    const dir = join(root, rel)
-    if (!existsSync(dir)) {
-      copyImagesForward(prevDir, dir)
-      return { dir, rel }
+  const censusRoot = join(root, 'governance', 'census')
+  const numberedPrefix = `${date}${suffix}-`
+  let maxN = 1 // 隐含的无编号目录（dir0）本身算第 1 份
+  let latestExistingDir = dir0
+  if (existsSync(censusRoot)) {
+    for (const entry of readdirSync(censusRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory() || !entry.name.startsWith(numberedPrefix)) continue
+      const n = Number(entry.name.slice(numberedPrefix.length))
+      if (Number.isInteger(n) && n > maxN) {
+        maxN = n
+        latestExistingDir = join(censusRoot, entry.name)
+      }
     }
-    prevDir = dir
   }
+  const rel = `governance/census/${date}${suffix}-${maxN + 1}`
+  const dir = join(root, rel)
+  copyImagesForward(latestExistingDir, dir)
+  return { dir, rel }
 }
 
 interface FinishCensusOptions {
@@ -102,6 +118,9 @@ interface FinishCensusOptions {
   sources: SourceSummary[]
   /** 不来自 FigmaNode 树、已经是取值记录的数据（目前只有 ddds-source.ts 扫描旧仓库源码得到的结果） */
   extraOccurrences?: Occurrence[]
+  /** final-fix-D（D5）：扫描阶段就无法解析、从未进入 extraOccurrences 的取值（目前只有渐变），
+   * 原样写进 sources.json，供 coverage.ts 计入覆盖率分母、列进未覆盖清单 */
+  skipped?: SkippedStat[]
   /** 只有 REST 普查会传：下载候选组件截图需要 Figma 接口，代理普查没有这个能力 */
   fetchImages?: (core: AnalysisCore, outDir: string) => Promise<Record<string, string>>
   log: (message: string) => void
@@ -139,6 +158,10 @@ async function finishCensus(o: FinishCensusOptions): Promise<Omit<RunOutcome, 'r
       occurrenceCount: result.occurrenceCount,
       boundCount: result.boundCount,
       unboundFrames: result.unboundFrames,
+      // final-fix-D（D5，接口 B 最小扩展）：只在真的有跳过项时才写这个字段——REST 普查、以及没有
+      // 触发任何跳过的代理普查都不传，读取方（coverage.ts）本来就把它当可选字段处理，空数组和字段
+      // 不存在语义相同，不写更省文件体积。
+      ...(o.skipped && o.skipped.length > 0 ? { skipped: o.skipped } : {}),
     }),
   )
 
@@ -265,6 +288,7 @@ export async function runProxyCensus(o: ProxyRunOptions): Promise<RunOutcome> {
     trees,
     sources,
     extraOccurrences: ddds?.occurrences,
+    skipped: ddds?.skipped,
     log: o.log,
   })
 

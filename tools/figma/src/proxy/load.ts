@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import type { FigmaNode, Occurrence, SourceSummary, SourceTree } from '../types.js'
+import type { FigmaNode, Occurrence, ScaleGroup, SkippedStat, SourceRef, SourceSummary, SourceTree } from '../types.js'
 import { DDDS_SOURCE_FILE_KEY, DDDS_SOURCE_LABEL, scanDddsSource } from './ddds-source.js'
 import { parseDesignContext } from './design-context.js'
 
@@ -108,7 +108,35 @@ function dddsVersion(dddsRoot: string): string {
 
 export interface DddsSourceResult {
   occurrences: Occurrence[]
+  /** final-fix-D（D5）：扫描阶段就无法解析、从未进入 occurrences 的取值（目前只有渐变），按
+   * (分组, 原因) 聚合，供 run.ts 写进 sources.json、coverage.ts 计入覆盖率分母 */
+  skipped: SkippedStat[]
   source: SourceSummary
+}
+
+/**
+ * final-fix-D（D5）：scanDddsSource 的 onSkip 回调逐次触发（每次跳过一条取值），按「(分组, 原因)」
+ * 聚合成 SkippedStat——与 cluster.ts 的 aggregate() 对 Occurrence 的聚合是同一个概念（合并计数、
+ * samples 最多保留 5 条代表性出处），只是这里目前只有 gradient 一种分组、量也小，不值得为此再抽一个
+ * 通用工具函数。
+ */
+function aggregateSkips(events: { reason: string; source: SourceRef }[], sampleLimit = 5): SkippedStat[] {
+  const map = new Map<string, SkippedStat>()
+  for (const e of events) {
+    // scanDddsSource 目前只在渐变写法无法解析/省略角度时调用 onSkip，group 固定为 'gradient'；
+    // 类型仍标注成 ScaleGroup（而不是字面量 'gradient'）是为了与 SkippedStat 的通用定义一致，
+    // 未来如果其它取值类型也需要跳过计数，这里的聚合逻辑不用改。
+    const group: ScaleGroup = 'gradient'
+    const id = `${group}|${e.reason}`
+    let s = map.get(id)
+    if (!s) {
+      s = { group, reason: e.reason, count: 0, samples: [] }
+      map.set(id, s)
+    }
+    s.count++
+    if (s.samples.length < sampleLimit) s.samples.push(e.source)
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.reason.localeCompare(b.reason))
 }
 
 /**
@@ -126,10 +154,12 @@ export function loadDddsSource(root: string, log: (message: string) => void): Dd
     log(`提示：找不到旧仓库源码目录 ${dddsRoot}，跳过「${DDDS_SOURCE_LABEL}」这个来源，本次普查只使用设计上下文。`)
     return null
   }
-  const occurrences = scanDddsSource(dddsRoot, config.include, log, config.exclude)
+  const skipEvents: { reason: string; source: SourceRef }[] = []
+  const occurrences = scanDddsSource(dddsRoot, config.include, log, config.exclude, (reason, source) => skipEvents.push({ reason, source }))
   const version = dddsVersion(dddsRoot)
   return {
     occurrences,
+    skipped: aggregateSkips(skipEvents),
     source: {
       label: DDDS_SOURCE_LABEL,
       fileKey: DDDS_SOURCE_FILE_KEY,

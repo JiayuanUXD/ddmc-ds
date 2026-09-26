@@ -12,6 +12,15 @@ import { anglesToHandles, EMPTY_FONT_CTX, normalizeAngle, parseColorToken, parse
 export type DddsLog = (message: string) => void
 const NOOP_LOG: DddsLog = () => {}
 
+/**
+ * final-fix-D（D5）：与 log 并行的结构化跳过回调——log 是给人看的一句话提示，onSkip 把同一件事
+ * 交给调用方聚合成 SkippedStat（按 reason 分组计数、收集出处），供 coverage.ts 把「扫描阶段就
+ * 无法解析、从未进入 Occurrence 的取值」计入覆盖率分母。两者总是成对触发（都在同一处判定为
+ * 「跳过」时调用），不传 onSkip 时行为与之前完全一致（只打日志，不影响 Occurrence 结果）。
+ */
+export type OnDddsSkip = (reason: string, source: SourceRef) => void
+const NOOP_SKIP: OnDddsSkip = () => {}
+
 /** 代理数据没有真实的 Figma 文件 key；用一个明显不是真实 key 的前缀标出，与 DESIGN_CONTEXT_FILE_KEY 同一约定 */
 export const DDDS_SOURCE_FILE_KEY = 'proxy:ddds'
 export const DDDS_SOURCE_LABEL = '旧仓库源码'
@@ -71,14 +80,20 @@ function makeSourceRef(rel: string, line: number): SourceRef {
  * final-fix-B3（I5）：exclude 是相对 root 的路径列表，与 include 同一套写法——用来把 include 范围内
  * 不是产品 UI 的目录整体排除（ddds `_draft` 楼层、iOS 系统组件 mockup：状态栏/HomeIndicator/键盘）。
  */
-export function scanDddsSource(root: string, include: string[], log: DddsLog = NOOP_LOG, exclude: string[] = []): Occurrence[] {
+export function scanDddsSource(
+  root: string,
+  include: string[],
+  log: DddsLog = NOOP_LOG,
+  exclude: string[] = [],
+  onSkip: OnDddsSkip = NOOP_SKIP,
+): Occurrence[] {
   const out: Occurrence[] = []
   if (!existsSync(root)) return out
   for (const file of collectFiles(root, include, exclude)) {
     const rel = relative(root, file).split(/[\\/]+/).join('/')
     const text = readFileSync(file, 'utf8')
-    if (file.endsWith('.css')) scanCssFile(rel, text, out, log)
-    else scanTsFile(rel, text, out, log)
+    if (file.endsWith('.css')) scanCssFile(rel, text, out, log, onSkip)
+    else scanTsFile(rel, text, out, log, onSkip)
   }
   return out
 }
@@ -256,16 +271,18 @@ function parseDddsGradient(call: string): FigmaPaint | 'no-angle' | null {
  * 叠两层是常见写法）；每个都尝试解析成渐变取值，用 extract/paint.ts 现成的 gradientAngle/gradientKey
  * 归一化，保证与 dc 来源的渐变落到同一个 key。省略角度或无法解析的，按要求打中文提示后跳过，不抛错。
  */
-function scanGradients(text: string, out: Occurrence[], source: SourceRef, log: DddsLog): void {
+function scanGradients(text: string, out: Occurrence[], source: SourceRef, log: DddsLog, onSkip: OnDddsSkip = NOOP_SKIP): void {
   if (!text.includes('linear-gradient(')) return
   for (const call of extractGradientCalls(text)) {
     const parsed = parseDddsGradient(call)
     if (parsed === null) {
       log(`提示：渐变写法无法解析，已跳过（${source.nodeId}）：${call}`)
+      onSkip('渐变写法无法解析', source)
       continue
     }
     if (parsed === 'no-angle') {
       log(`提示：渐变省略了角度，未假设默认值，已跳过（${source.nodeId}）：${call}`)
+      onSkip('渐变省略了角度', source)
       continue
     }
     const value: GradientValue = {
@@ -817,7 +834,7 @@ function isModuleSpecifier(node: ts.Node): boolean {
   )
 }
 
-function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog): void {
+function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog, onSkip: OnDddsSkip = NOOP_SKIP): void {
   const sf = ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const sourceAt = (node: ts.Node): SourceRef => {
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
@@ -831,15 +848,15 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog):
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !isModuleSpecifier(node)) {
       const source = sourceAt(node)
       scanTailwindClasses(node.text, out, source, ctx)
-      scanGradients(node.text, out, source, log)
+      scanGradients(node.text, out, source, log, onSkip)
     } else if (ts.isTemplateExpression(node)) {
       const headSource = sourceAt(node.head)
       scanTailwindClasses(node.head.text, out, headSource, ctx)
-      scanGradients(node.head.text, out, headSource, log)
+      scanGradients(node.head.text, out, headSource, log, onSkip)
       for (const span of node.templateSpans) {
         const spanSource = sourceAt(span.literal)
         scanTailwindClasses(span.literal.text, out, spanSource, ctx)
-        scanGradients(span.literal.text, out, spanSource, log)
+        scanGradients(span.literal.text, out, spanSource, log, onSkip)
       }
     }
 
@@ -895,7 +912,7 @@ function lineAt(text: string, index: number): number {
   return line
 }
 
-function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: number, out: Occurrence[], log: DddsLog): void {
+function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: number, out: Occurrence[], log: DddsLog, onSkip: OnDddsSkip = NOOP_SKIP): void {
   const bag: TypoBag & { anchorIdx?: number } = {}
   const declRe = /([a-zA-Z-]+)\s*:\s*([^;]+);?/g
   let d: RegExpExecArray | null
@@ -955,7 +972,7 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
       }
       case 'background':
       case 'background-image': {
-        scanGradients(rawValue, out, source, log)
+        scanGradients(rawValue, out, source, log, onSkip)
         break
       }
       case 'font-size': {
@@ -1003,13 +1020,13 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
 }
 
 /** 逐个大括号块处理：ddds 组件级 CSS 目前没有嵌套 @media/@supports，简单的非嵌套匹配已够用 */
-function scanCssFile(rel: string, rawText: string, out: Occurrence[], log: DddsLog): void {
+function scanCssFile(rel: string, rawText: string, out: Occurrence[], log: DddsLog, onSkip: OnDddsSkip = NOOP_SKIP): void {
   const text = stripComments(rawText)
   const blockRe = /\{([^{}]*)\}/g
   let m: RegExpExecArray | null
   while ((m = blockRe.exec(text))) {
     const body = m[1]
     const bodyStart = m.index + m[0].indexOf(body)
-    handleCssBlock(rel, text, body, bodyStart, out, log)
+    handleCssBlock(rel, text, body, bodyStart, out, log, onSkip)
   }
 }
