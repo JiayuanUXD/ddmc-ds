@@ -62,10 +62,6 @@ function walkFiles(dir: string): string[] {
   return out.sort()
 }
 
-function escapeRegExp(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-
 interface Rewrite {
   path: string
   replacedBy: string
@@ -187,21 +183,102 @@ function formatAccessorReplacement(oldSegs: VarsPathSegment[], newSegs: string[]
   return parts.join('')
 }
 
-/** 在一段文本（字符串/模板字面量的原始文本，或 CSS @apply 的指令体）里，把已弃用的 Tailwind
- * 工具类按整词边界替换成替代项；一段文本可能同时命中好几条弃用规则，逐条应用。 */
-function rewriteUtilitiesInText(text: string, rewrites: Rewrite[]): { text: string; changes: PendingChange[] } {
-  let out = text
-  const changes: PendingChange[] = []
-  for (const rw of rewrites) {
-    for (const [oldUtil, newUtil] of rw.utilityPairs) {
-      const next = out.replace(new RegExp(`\\b${escapeRegExp(oldUtil)}\\b`, 'g'), newUtil)
-      if (next !== out) {
-        changes.push({ path: rw.path, replacedBy: rw.replacedBy, before: oldUtil, after: newUtil })
-        out = next
-      }
-    }
+// ============================================================
+// final-fix A1（Critical）：整词匹配 Tailwind 工具类，不因共享前缀误伤
+// ------------------------------------------------------------
+// 旧实现用 `\b${oldUtil}\b` 做全局正则替换：`-` 在正则的 \b 判定里算"非单词字符"，"1" 是单词字符，
+// 两者之间恰好构成一个 \b——于是 `\brounded-1\b` 会命中 "rounded-1-5" 的前半段（"1" 后面紧跟的
+// "-5" 与 "1" 之间就有一个词边界），把半步命名（*-0-5、*-1-5，仓库既有命名约定）跟着改错。
+// 改法：按空白把 className/@apply 指令体拆成一个个完整的类名 token，剥掉变体前缀
+// （hover:、md: 等，可多段复合）、首尾 !important、开头的负号（-mt-1），只用剩下的"核心类名"
+// 与已弃用工具类做精确字符串比较（不再是正则子串/边界匹配），命中后把核心替换成新工具类，
+// 变体前缀、!、负号原样拼回去——与 tools/token-lint/src/checks.ts 的 splitVariants/
+// extractUtilityTokens 是同一套归一化算法，但 packages/tokens 不能依赖 tools/**
+// （依赖方向单向：tools/* 可以读任何包，包不能反过来读 tools），两处各自独立维护一份。
+// ============================================================
+
+/** 按方括号、圆括号外的冒号拆出变体前缀（`hover:md:rounded-1` → ['hover','md','rounded-1']）。 */
+function splitVariants(token: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let current = ''
+  for (const ch of token) {
+    if (ch === '[' || ch === '(') depth++
+    else if (ch === ']' || ch === ')') depth--
+    if (ch === ':' && depth === 0) {
+      parts.push(current)
+      current = ''
+    } else current += ch
   }
-  return { text: out, changes }
+  parts.push(current)
+  return parts
+}
+
+interface ClassToken {
+  /** "hover:md:" 这样的复合变体前缀；没有变体时是空字符串 */
+  variantPrefix: string
+  /** Tailwind v3 写法：!放在核心类名前（!rounded-1） */
+  bangBefore: boolean
+  /** Tailwind v4 写法：!放在核心类名后（rounded-1!） */
+  bangAfter: boolean
+  /** 负值工具类的开头 -（-mt-1） */
+  negative: boolean
+  /** 剥掉变体前缀、!、负号之后剩下的核心类名，用来跟已弃用工具类精确比较 */
+  core: string
+}
+
+function parseClassToken(token: string): ClassToken {
+  const variants = splitVariants(token)
+  const last = variants.at(-1) ?? ''
+  const variantPrefix = variants.length > 1 ? variants.slice(0, -1).map((v) => `${v}:`).join('') : ''
+  const bangBefore = last.startsWith('!')
+  let core = bangBefore ? last.slice(1) : last
+  const bangAfter = core.endsWith('!')
+  if (bangAfter) core = core.slice(0, -1)
+  const negative = core.startsWith('-')
+  if (negative) core = core.slice(1)
+  return { variantPrefix, bangBefore, bangAfter, negative, core }
+}
+
+function formatClassToken(t: ClassToken, core: string): string {
+  return `${t.variantPrefix}${t.bangBefore ? '!' : ''}${t.negative ? '-' : ''}${core}${t.bangAfter ? '!' : ''}`
+}
+
+const QUOTE_CHARS = new Set(['"', "'", '`'])
+
+/** 在一段文本（字符串/模板字面量的原始文本，或 CSS @apply 的指令体）里，按空白拆出每一个完整的
+ * Tailwind 类名 token，只在剥掉变体前缀/!/负号后的核心类名与某条弃用规则的旧工具类精确相等时才
+ * 改写——不再是子串/词边界匹配，"rounded-1-5" 的核心类名是 "rounded-1-5" 本身，永远不会等于
+ * "rounded-1"，天然不会被误伤。一段文本可能同时命中好几条弃用规则的好几个 token。
+ *
+ * 调用方传入的 text 对字符串/模板字面量节点是 `node.getText(sf)`——包含首尾定界符（引号或反引号），
+ * 因为替换结果要整段拼回原始源码（含定界符）的位置。按空白分词前先剥掉这一对定界符（不剥的话
+ * 头一个/最后一个类名会被定界符粘在一起，永远匹配不上），分词、改写完再原样拼回去；CSS 的
+ * @apply 指令体没有定界符，首尾字符不会命中判断，整段直接分词。已知局限：带插值的模板字符串
+ * （TemplateHead/Middle/Tail，如 `` `p-3 ${x}` `` 里紧贴反引号/`${`/`}` 的类名）不会被这一层
+ * 剥离覆盖，仍可能因为定界符粘连而漏改——现有测试与真实代码里的 Tailwind 类名都不是这种写法，
+ * 不在本次修复范围内。 */
+function rewriteUtilitiesInText(text: string, rewrites: Rewrite[]): { text: string; changes: PendingChange[] } {
+  const changes: PendingChange[] = []
+  const byOldUtil = new Map<string, { newUtil: string; path: string; replacedBy: string }>()
+  for (const rw of rewrites) {
+    for (const [oldUtil, newUtil] of rw.utilityPairs) byOldUtil.set(oldUtil, { newUtil, path: rw.path, replacedBy: rw.replacedBy })
+  }
+
+  const first = text.length >= 2 ? text[0] : undefined
+  const hasQuotePair = first !== undefined && QUOTE_CHARS.has(first) && text.at(-1) === first
+  const prefix = hasQuotePair ? first! : ''
+  const inner = hasQuotePair ? text.slice(1, -1) : text
+
+  const rewrittenInner = inner.replace(/\S+/g, (token) => {
+    const parsed = parseClassToken(token)
+    const hit = byOldUtil.get(parsed.core)
+    if (!hit) return token
+    const after = formatClassToken(parsed, hit.newUtil)
+    changes.push({ path: hit.path, replacedBy: hit.replacedBy, before: token, after })
+    return after
+  })
+  return { text: prefix + rewrittenInner + prefix, changes }
 }
 
 /**

@@ -335,3 +335,105 @@ describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写�
     expect(result).toEqual({ changes: [], filesChanged: [], warnings: [] })
   })
 })
+
+describe('migrate：final-fix A1（Critical）——只匹配完整的工具类，不因共享前缀误伤', () => {
+  // 复刻 final-fix-A.md 任务 1 描述的真实 bug：radius.1 弃用改名到 radius.2，`\b${oldUtil}\b` 的
+  // 正则里 "-" 算词边界，"rounded-1-5" 里紧跟在 "rounded-1" 后面的字符是 "-"，"1" 与 "-" 之间恰好构成
+  // 一个 \b，于是 `\brounded-1\b` 会命中 "rounded-1-5" 前半段——半步命名（*-0-5、*-1-5）是既有命名
+  // 约定，阶梯合并正是这个工具要处理的场景，"rounded-1-5" 必须原样保留。
+  const RADIUS_1_TO_2 = [
+    entry({ path: 'radius.2', type: 'dimension', value: '2px', label: '圆角·2', utilities: ['rounded-2'] }),
+    entry({
+      path: 'radius.1',
+      type: 'dimension',
+      value: '2px',
+      label: '圆角·1（旧）',
+      utilities: ['rounded-1'],
+      deprecated: { replacedBy: 'radius.2', since: '2.0' },
+    }),
+  ]
+
+  it('前缀共享：rounded-1 被迁移时，rounded-1-5 原样保留（不再被 \\b 误判为同一个词）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="rounded-1-5 rounded-1" />\n')
+    const result = migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    const after = readFileSync(file, 'utf8')
+    expect(after).toBe('export const a = <div className="rounded-1-5 rounded-2" />\n')
+    assertValidTsSyntax(file, after)
+    expect(result.changes).toEqual([{ file, path: 'radius.1', replacedBy: 'radius.2', before: 'rounded-1', after: 'rounded-2' }])
+  })
+
+  it('变体前缀：hover:rounded-1 整体改写成 hover:rounded-2，变体前缀原样保留', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="hover:rounded-1 p-3" />\n')
+    const result = migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    const after = readFileSync(file, 'utf8')
+    expect(after).toBe('export const a = <div className="hover:rounded-2 p-3" />\n')
+    assertValidTsSyntax(file, after)
+    expect(result.changes).toEqual([{ file, path: 'radius.1', replacedBy: 'radius.2', before: 'hover:rounded-1', after: 'hover:rounded-2' }])
+  })
+
+  it('复合变体前缀：md:hover:rounded-1 同样整体改写，多段变体前缀原样保留', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="md:hover:rounded-1" />\n')
+    migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('export const a = <div className="md:hover:rounded-2" />\n')
+  })
+
+  it('important：!rounded-1（v3 前缀写法）与 rounded-1!（v4 后缀写法）都整体改写，! 原样保留在原来的位置', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="!rounded-1 rounded-1!" />\n')
+    migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('export const a = <div className="!rounded-2 rounded-2!" />\n')
+  })
+
+  it('负值：-mt-1（假设的已弃用工具类）改写成 -mt-2，负号原样保留在核心类名之前', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="-mt-1" />\n')
+    const m = manifest([
+      entry({ path: 'space.2', type: 'dimension', value: '2px', label: '间距·2', utilities: ['mt-2'] }),
+      entry({
+        path: 'space.1',
+        type: 'dimension',
+        value: '2px',
+        label: '间距·1（旧）',
+        utilities: ['mt-1'],
+        deprecated: { replacedBy: 'space.2', since: '2.0' },
+      }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('export const a = <div className="-mt-2" />\n')
+  })
+
+  it('负值 + 前缀共享回归：-mt-1 迁移时 -mt-1-5 这种同前缀但不同类名原样保留', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="-mt-1-5 -mt-1" />\n')
+    const m = manifest([
+      entry({ path: 'space.2', type: 'dimension', value: '2px', label: '间距·2', utilities: ['mt-2'] }),
+      entry({
+        path: 'space.1',
+        type: 'dimension',
+        value: '2px',
+        label: '间距·1（旧）',
+        utilities: ['mt-1'],
+        deprecated: { replacedBy: 'space.2', since: '2.0' },
+      }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('export const a = <div className="-mt-1-5 -mt-2" />\n')
+  })
+
+  it('CSS @apply 同样按整词匹配：rounded-1-5 不受 rounded-1 迁移影响', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/y.css', '.a { @apply rounded-1-5 rounded-1; }\n')
+    migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('.a { @apply rounded-1-5 rounded-2; }\n')
+  })
+
+  it('CSS @apply 变体前缀 + important 同样整体改写', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/y.css', '.a { @apply hover:rounded-1 !rounded-1; }\n')
+    migrate(manifest(RADIUS_1_TO_2), [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe('.a { @apply hover:rounded-2 !rounded-2; }\n')
+  })
+})
