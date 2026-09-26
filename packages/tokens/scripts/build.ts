@@ -4,45 +4,20 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
+import type { TokenEntry, TokenManifest, ThemeKey } from '../src/manifest.js'
 
 export interface BuildOptions {
   srcDir: string
   outDir: string
 }
 
-type Tier = 'primitive' | 'semantic' | 'component'
+// TokenEntry/TokenManifest/ThemeKey（共享接口 D）现在只在 src/manifest.ts 定义一次（阶段 2 任务 4
+// 需求 4）：本构建脚本是产出 tokens.json 的地方，但类型形状与 governance/figma/page 脚本/token-lint/
+// apps/docs 共用同一份，不再各自维护副本。ThemeKey 见 manifest.ts 里的说明（数值阶梯类变量对应
+// Tailwind 主题键，见 packages/tokens/README.md 的对照表）。
+export type { TokenEntry, TokenManifest, ThemeKey }
 
-/**
- * 该变量对应的 Tailwind 主题键（阶段 1 任务 5）：命名空间 + 主题内的键名，与 `theme.css` 里
- * `@theme` 块实际生成的 `--<namespace>-<key>` 一一对应。用于给下游消费者（如页面清单）把
- * `p-9`/`gap-18`/`rounded-14` 这类"数值阶梯"类名映射回设计变量——这类变量对应的不是单一固定
- * 类名（不适合塞进 `utilities`），而是一整族共享同一个 Tailwind 主题键的类名前缀
- * （见 `packages/tokens/README.md` 的对照表）。
- */
-interface ThemeKey {
-  namespace: string
-  key: string
-}
-
-interface TokenEntry {
-  path: string
-  cssVar: string
-  tier: Tier
-  type: string
-  value: unknown
-  label: string
-  description?: string
-  provisional: boolean
-  figmaPath: string
-  utilities?: string[]
-  themeKey?: ThemeKey
-}
-
-interface TokenManifest {
-  version: 1
-  generatedAt: string
-  tokens: TokenEntry[]
-}
+type Tier = TokenEntry['tier']
 
 // 与 docs/conventions/naming.md §2.6 一致：段内连字符转驼峰。
 // 例外：像 "0-5" 这样纯数字的小数编码（naming.md §2.3：小数点换成连字符）驼峰化后会变成难以辨认的 "05"，
@@ -58,8 +33,8 @@ function segmentToCamel(seg: string): string {
 function tierFromFilePath(filePath: string, srcDir: string): Tier {
   const rel = relative(srcDir, filePath).split(sep)
   const top = rel[0]
-  if (top === 'primitive' || top === 'semantic' || top === 'component') return top
-  throw new Error(`无法从源文件路径判断层级（应位于 primitive/semantic/component 目录下）：${filePath}`)
+  if (top === 'primitive' || top === 'semantic' || top === 'component' || top === 'app') return top
+  throw new Error(`无法从源文件路径判断层级（应位于 primitive/semantic/component/app 目录下）：${filePath}`)
 }
 
 interface ExtShape {
@@ -139,6 +114,28 @@ function computeThemeKey(path: string[], type: string): ThemeKey | undefined {
 }
 
 /**
+ * 变量路径对应的 CSS 变量名（阶段 2 任务 4 需求 5：字族变量命名统一）。
+ *
+ * 通用规则是路径的点号与段内连字符都换成 "-"（"color.text.primary" → "--color-text-primary"）。
+ * `font.family.*` 是唯一的例外：这两个变量（`font.family.base`/`.price`）没有语义层，
+ * `computeThemeKey` 已经把它们的 Tailwind 主题键定成 `{ namespace: 'font', key: <名> }`——
+ * `theme.css` 的 `@theme` 块因此直接生成 `--font-<名>`（Tailwind v4 的 `--font-*` 是保留的字族
+ * 主题命名空间，插件不可能把它改成 `--font-family-*`，这条不是本仓库能决定的）。此前 `tokens.json`
+ * 里这两个变量的 `cssVar` 字段仍按通用规则算成 `--font-family-<名>`——一个清单里查不到、
+ * 实际也没有任何 CSS 声明这个变量名，只有 `primitives.css`（文档站专用）会声明它，`theme.css`
+ * 和一切依赖 Tailwind `font-<名>` 工具类的地方用的都是 `--font-<名>`。两个名字都存在但指向同一个
+ * 取值，manifest 里的 cssVar 却只报告其中从未真正被消费的那一个，这是阶段 1 遗留的一处名实不符
+ * （phase 2 设计方案 §4.3）。选择让 `cssVar` 对齐"实际生成的变量"而不是反过来改 `theme.css`：
+ * Tailwind 的 `--font-*` 主题命名空间是框架规定的，没有回旋余地；而 `cssVar` 只是清单里的一个
+ * 报告字段，改成如实反映 `theme.css`/`primitives.css` 实际输出的名字，成本最低、也不会有任何
+ * 变量因此失去可用的 CSS 变量。
+ */
+function cssVarFor(path: string[]): string {
+  if (path[0] === 'font' && path[1] === 'family') return `--font-${path[2]}`
+  return `--${path.join('-')}`
+}
+
+/**
  * 渐变色标的百分比格式化：`position`（0..1 小数）× 100 后可能有浮点误差（如 0.55×100 =
  * 55.00000000000001），四舍五入到 6 位小数再转字符串消除误差，同时不产生多余的尾部 0
  * （JS 数字转字符串本身就是"最短可回读"表示）。
@@ -171,7 +168,12 @@ export async function build(options: BuildOptions): Promise<void> {
   const { srcDir, outDir } = options
 
   const sd = new StyleDictionary({
-    source: [join(srcDir, 'primitive/**/*.json'), join(srcDir, 'semantic/**/*.json'), join(srcDir, 'component/**/*.json')],
+    source: [
+      join(srcDir, 'primitive/**/*.json'),
+      join(srcDir, 'semantic/**/*.json'),
+      join(srcDir, 'component/**/*.json'),
+      join(srcDir, 'app/**/*.json'),
+    ],
     usesDtcg: true,
     log: { verbosity: 'silent' },
     platforms: { all: { transforms: [] } },
@@ -219,7 +221,7 @@ export async function build(options: BuildOptions): Promise<void> {
     const type = (token.$type as string) ?? 'string'
     const ext = getExt(token)
     const tier = tierFromFilePath(token.filePath as string, srcDir)
-    const cssVar = `--${path.join('-')}`
+    const cssVar = cssVarFor(path)
     const owner = cssVarOwner.get(cssVar)
     if (owner && owner !== dotted) {
       throw new Error(`设计变量 ${owner} 与 ${dotted} 会生成同一个 CSS 变量 ${cssVar}（点号与连字符转换后撞名），请给其中一个改名`)
@@ -282,8 +284,11 @@ export async function build(options: BuildOptions): Promise<void> {
   const tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
 
   // ── primitives.css：只含原始值，供文档站设计变量页使用 ──────────
+  // 用 entryCssValue（而不是直接调 2 参数的 cssValue）：渐变的 CSS 值需要第 3 个参数（角度），
+  // 原始值层理论上也可以登记渐变（如果直接调 cssValue(e.value, e.type) 会漏传角度，算出
+  // "linear-gradient(undefineddeg, …)" 这种坏值），两处统一走同一个换算函数，行为才不会分叉。
   const primitiveEntries = entries.filter((e) => e.tier === 'primitive')
-  const primitivesCssLines = primitiveEntries.map((e) => `  ${e.cssVar}: ${cssValue(e.value, e.type)};`)
+  const primitivesCssLines = primitiveEntries.map((e) => `  ${e.cssVar}: ${entryCssValue(e)};`)
   const primitivesCss = `:root {\n${primitivesCssLines.join('\n')}\n}\n`
 
   // ── theme.css：Tailwind v4 主题 + @utility（阶段方案 §3.3） ─────
@@ -457,7 +462,7 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
 
   const varsTree: Record<string, unknown> = {}
   const valuesTree: Record<string, unknown> = {}
-  const valuesByTier: Record<Tier, Record<string, unknown>> = { primitive: {}, semantic: {}, component: {} }
+  const valuesByTier: Record<Tier, Record<string, unknown>> = { primitive: {}, semantic: {}, component: {}, app: {} }
 
   for (const e of entries) {
     const segs = e.path.split('.')
@@ -468,6 +473,7 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
   ;(valuesTree as Record<string, unknown>).primitive = valuesByTier.primitive
   ;(valuesTree as Record<string, unknown>).semantic = valuesByTier.semantic
   ;(valuesTree as Record<string, unknown>).component = valuesByTier.component
+  ;(valuesTree as Record<string, unknown>).app = valuesByTier.app
 
   const js = `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\nexport const vars = ${JSON.stringify(varsTree, null, 2)}\n\nexport const values = ${JSON.stringify(valuesTree, null, 2)}\n`
 
@@ -524,19 +530,48 @@ interface FigmaWritebackFiles {
   composite: Record<string, unknown>
 }
 
-/** 按路径段把一个 token 对象插入嵌套树；中间层是普通分组对象，叶子是 token 对象本身 */
+/** 判断一个嵌套树节点是不是"已经是完整的 token 对象"（DTCG 约定：带 $type 字段的就是叶子，
+ * 不能再往下挂子分组）——与 figma-writeback.test.ts 里 isTokenObject 的判定标准一致。 */
+function isTokenLeaf(node: unknown): node is Record<string, unknown> {
+  return !!node && typeof node === 'object' && '$type' in (node as Record<string, unknown>)
+}
+
+/**
+ * 按路径段把一个 token 对象插入嵌套树；中间层是普通分组对象，叶子是 token 对象本身。
+ *
+ * 路径前缀冲突（阶段 2 任务 4 需求 7）：两个设计变量的路径一个是另一个的前缀时（如 `widget` 与
+ * `widget.foo`），嵌套树没法同时满足"widget 是一个完整变量"与"widget 下面还有 foo 这个子变量"——
+ * 之前的实现会静默地把其中一个悄悄踩掉（要么把 token 对象当分组接着塞子键，要么用新 token 对象
+ * 整个覆盖掉已经建好的分组，连同分组下所有已插入的变量一起丢失），且没有任何提示。改成两个方向
+ * 都主动检测并抛中文错误，点名冲突的路径，而不是留一个静默数据损坏的坑。
+ */
 function insertFigmaToken(root: Record<string, unknown>, path: string[], token: Record<string, unknown>): void {
   let cur = root
   for (let i = 0; i < path.length - 1; i++) {
     const seg = path[i]!
     const next = cur[seg]
+    if (isTokenLeaf(next)) {
+      const prefixPath = path.slice(0, i + 1).join('.')
+      throw new Error(
+        `Figma 回写路径冲突：${path.join('.')} 与 ${prefixPath} 一个是另一个的路径前缀——` +
+          `${prefixPath} 已经是一个完整的设计变量，不能再往它下面挂子变量，请给其中一个改名`,
+      )
+    }
     cur[seg] = next && typeof next === 'object' ? next : {}
     cur = cur[seg] as Record<string, unknown>
   }
-  cur[path.at(-1)!] = token
+  const leafKey = path.at(-1)!
+  const existing = cur[leafKey]
+  if (existing !== undefined && !isTokenLeaf(existing)) {
+    throw new Error(
+      `Figma 回写路径冲突：${path.join('.')} 已被其他设计变量当作路径前缀（分组）使用，` +
+        `不能再把它自己也定义成一个完整的设计变量，请给其中一个改名`,
+    )
+  }
+  cur[leafKey] = token
 }
 
-function buildFigmaWriteback(
+export function buildFigmaWriteback(
   entries: TokenEntry[],
   rawByPath: Map<string, { original?: { $value?: unknown } }>,
   gradientAngleByPath: Map<string, number>,
@@ -544,6 +579,10 @@ function buildFigmaWriteback(
   const files: FigmaWritebackFiles = { primitive: {}, semantic: {}, component: {}, composite: {} }
 
   for (const e of entries) {
+    // app 级别（阶段 2 任务 4 需求 1）：文档站/导出查看器自用的变量，不对应任何 Figma 节点，
+    // 不进 Figma 回写——FigmaWritebackFiles 也没有 app 这个集合。
+    if (e.tier === 'app') continue
+
     const raw = rawByPath.get(e.path)
     // 原始未解析的取值：别名字符串（"{color.brand.default}"）原样保留，供 DTCG 解析器自己解别名；
     // 字面量则原始值与解析后的值相同（原始值层没有别名，两者本来就一致）。

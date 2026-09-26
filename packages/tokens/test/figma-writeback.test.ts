@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { build } from '../scripts/build.js'
+import { build, buildFigmaWriteback } from '../scripts/build.js'
+import type { TokenEntry } from '../src/manifest.js'
 
 const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REAL_SRC = join(PKG_ROOT, 'src')
@@ -147,5 +148,49 @@ describe('Figma 回写：primitive/semantic/component/composite 嵌套 DTCG', ()
     expect(ext.label).toBe('文字·主要')
     expect(typeof ext.provisional).toBe('boolean')
     expect(ext.figmaPath).toBe('color/text/primary')
+  })
+
+  it('app 级别的设计变量不进入任何回写文件（阶段 2 任务 4 需求 1）', () => {
+    for (const tree of [primitive, semantic, component, composite]) {
+      expect(walkPath(tree, ['docs', 'sidebar-width'])).toBeUndefined()
+      expect(walkPath(tree, ['viewer', 'toolbar-height'])).toBeUndefined()
+    }
+  })
+})
+
+describe('Figma 回写：路径前缀冲突时报中文错误（阶段 2 任务 4 需求 7）', () => {
+  // 直接单测 buildFigmaWriteback（不经过完整的 build()/Style Dictionary 源码合并）：两个设计变量的
+  // 路径一个是另一个的前缀，这种冲突是「entries 列表本身的路径字符串关系」决定的，构造一个最小的
+  // TokenEntry[] 就能精确复现，不需要费力搭一份会让 Style Dictionary 自己的源文件合并产生歧义的
+  // 源码夹具（同 build.test.ts 里 requireFirstUtility 直接喂假 TokenEntry 的做法）。
+  function entry(path: string): TokenEntry {
+    return {
+      path,
+      cssVar: `--${path.replace(/\./g, '-')}`,
+      tier: 'component',
+      type: 'number',
+      value: 1,
+      label: `标签·${path}`,
+      provisional: false,
+      figmaPath: path.replace(/\./g, '/'),
+    }
+  }
+  const emptyRaw = new Map<string, { original?: { $value?: unknown } }>()
+  const emptyAngles = new Map<string, number>()
+
+  it('先插入短路径（widget）、再插入以它为前缀的长路径（widget.foo）：短路径已经是完整变量，不能再往下挂子变量', () => {
+    expect(() => buildFigmaWriteback([entry('widget'), entry('widget.foo')], emptyRaw, emptyAngles)).toThrow(
+      /widget[\s\S]*widget\.foo|widget\.foo[\s\S]*widget/,
+    )
+  })
+
+  it('先插入长路径（widget.foo，会建出 widget 这个分组）、再插入短路径（widget）：widget 已被当分组使用，不能再定义成完整变量', () => {
+    expect(() => buildFigmaWriteback([entry('widget.foo'), entry('widget')], emptyRaw, emptyAngles)).toThrow(/widget/)
+  })
+
+  it('没有前缀关系的路径不受影响，正常各自写入', () => {
+    const files = buildFigmaWriteback([entry('widget-a'), entry('widget-b.child')], emptyRaw, emptyAngles)
+    expect(walkPath(files.component, ['widget-a'])).toBeTruthy()
+    expect(walkPath(files.component, ['widget-b', 'child'])).toBeTruthy()
   })
 })

@@ -209,56 +209,6 @@
       }
     }
   },
-  "docs": {
-    "component-preview-min-height": {
-      "$type": "dimension",
-      "$value": "96px",
-      "$description": "fix round 1 item 3：组件/楼层页的示例预览 iframe 改为按内容高度自适应（iframe 内容通过 postMessage 上报自身高度，父页面据此设置 iframe 高度），这个值只作为下限——避免图标、单个标签这类天然很矮的示例把 iframe 挤压到贴着边缘、看起来像渲染失败。骨架（模板）示例不用这个值，始终保持完整的 layout.screen.height（812）；iframe 宽度始终是 layout.screen.width（375），不单独登记",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "文档站·组件预览最小高度",
-          "provisional": true,
-          "figmaPath": "docs/component-preview-min-height"
-        }
-      }
-    },
-    "content-max-width": {
-      "$type": "dimension",
-      "$value": "840px",
-      "$description": "文档站正文列的最大宽度，超出部分居中留白（HeroUI 风格的「生成留白」版式），不对应任何 Figma 节点",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "文档站·正文最大宽度",
-          "provisional": true,
-          "figmaPath": "docs/content-max-width"
-        }
-      }
-    },
-    "sidebar-width": {
-      "$type": "dimension",
-      "$value": "260px",
-      "$description": "文档站左侧分组目录（设计变量/组件/楼层与骨架/页面）固定宽度；HeroUI 风格的文档站布局参数，不对应任何 Figma 节点，登记为组件值。不在通用 space/size 阶梯里（阶梯最大到 72px，远小于侧边栏所需宽度）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "文档站·侧边栏宽度",
-          "provisional": true,
-          "figmaPath": "docs/sidebar-width"
-        }
-      }
-    },
-    "top-nav-height": {
-      "$type": "dimension",
-      "$value": "56px",
-      "$description": "文档站顶部导航条固定高度，与 apps/export 查看器工具条（viewer.toolbar-height）同值但分属不同应用场景，各自登记，不互相引用",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "文档站·顶部导航高度",
-          "provisional": true,
-          "figmaPath": "docs/top-nav-height"
-        }
-      }
-    }
-  },
   "home-indicator": {
     "bar-color-dark": {
       "$type": "color",
@@ -858,44 +808,6 @@
           "label": "轻提示·圆角",
           "provisional": true,
           "figmaPath": "toast/radius"
-        }
-      }
-    }
-  },
-  "viewer": {
-    "outline-color": {
-      "$type": "color",
-      "$value": "#FF2D9E",
-      "$description": "楼层轮廓开关高亮 [data-ddmc-block] 元素用的描边色：品牌/状态/会员色都带各自的业务语义，挪用会让人误以为轮廓表示某种业务状态，因此单独登记一个不与任何语义色重复的洋红作为纯调试标记色",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "查看器·楼层轮廓颜色",
-          "provisional": true,
-          "figmaPath": "viewer/outline-color"
-        }
-      }
-    },
-    "screen-width-390": {
-      "$type": "dimension",
-      "$value": "390px",
-      "$description": "单文件导出查看器（apps/export）顶部工具条的屏宽切换选项之一；375 已经是 layout.screen.width，这里补一个 390（DESIGN.md canvas.width 用的另一基准），供查看器覆盖 --layout-screen-width 用。查看器本身不是 Figma 节点，登记为组件值而不是通用版式变量",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "查看器·屏宽390",
-          "provisional": true,
-          "figmaPath": "viewer/screen-width-390"
-        }
-      }
-    },
-    "toolbar-height": {
-      "$type": "dimension",
-      "$value": "56px",
-      "$description": "查看器顶部工具条（状态下拉、屏宽切换、楼层轮廓开关）固定高度，不在通用 space/size 阶梯里（最接近的 44/72 都不合适：44 偏矮放不下控件，72 偏高显得空），登记为组件值",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "查看器·工具条高度",
-          "provisional": true,
-          "figmaPath": "viewer/toolbar-height"
         }
       }
     }

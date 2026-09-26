@@ -89,8 +89,8 @@
   --dimension-72: 72px;
   --dimension-8: 8px;
   --dimension-9: 9px;
-  --font-family-base: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  --font-family-price: DdmcSans, 'PingFang SC', sans-serif;
+  --font-base: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --font-price: DdmcSans, 'PingFang SC', sans-serif;
   --font-line-height-10: 10px;
   --font-line-height-11: 11px;
   --font-line-height-12: 12px;

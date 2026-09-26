@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { z } from 'zod'
 import { build, requireFirstUtility } from '../scripts/build.js'
+import { tokenManifestSchema } from '../src/manifest.js'
 
 const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REAL_SRC = join(PKG_ROOT, 'src')
@@ -52,26 +52,9 @@ function collectTokenPathsFromDir(dir: string): Set<string> {
   return paths
 }
 
-// ── 接口 A：设计变量清单 zod 校验 ──────────────────────────────────
-const themeKeySchema = z.object({ namespace: z.string().min(1), key: z.string().min(1) })
-const tokenEntrySchema = z.object({
-  path: z.string(),
-  cssVar: z.string().regex(/^--[\w-]+$/),
-  tier: z.enum(['primitive', 'semantic', 'component']),
-  type: z.string(),
-  value: z.unknown(),
-  label: z.string().min(1),
-  description: z.string().optional(),
-  provisional: z.boolean(),
-  figmaPath: z.string(),
-  utilities: z.array(z.string()).optional(),
-  themeKey: themeKeySchema.optional(),
-})
-const tokenManifestSchema = z.object({
-  version: z.literal(1),
-  generatedAt: z.string(),
-  tokens: z.array(tokenEntrySchema),
-})
+// ── 接口 A/D：设计变量清单 zod 校验，改用 src/manifest.ts 里唯一的一份定义（阶段 2 任务 4
+// 需求 4）——此前这里单独维护一份本地 schema，tier 枚举没有同步阶段 2 新增的 'app'，一旦真实
+// 清单里出现 app 级别的变量（本次任务把 docs.*/viewer.* 移到 src/app/）就会在这里校验失败。
 
 describe('build（真实源目录 → 临时输出目录）', () => {
   let outDir: string
@@ -139,17 +122,22 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
     const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
-    // tier 与源目录一致：独立扫描 src/{primitive,semantic,component} 下的真实 JSON 源文件得出每个
-    // 路径实际定义在哪个目录，而不是信任 build.ts 自己算出来的 tier（阶段 1 任务 6）
+    // tier 与源目录一致：独立扫描 src/{primitive,semantic,component,app} 下的真实 JSON 源文件得出
+    // 每个路径实际定义在哪个目录，而不是信任 build.ts 自己算出来的 tier（阶段 1 任务 6；阶段 2
+    // 任务 4 需求 1 新增 app 级别，扫描目录同步加上）
     const pathsByTier = {
       primitive: collectTokenPathsFromDir(join(REAL_SRC, 'primitive')),
       semantic: collectTokenPathsFromDir(join(REAL_SRC, 'semantic')),
       component: collectTokenPathsFromDir(join(REAL_SRC, 'component')),
+      app: collectTokenPathsFromDir(join(REAL_SRC, 'app')),
     } as const
 
     for (const t of manifest.tokens) {
       expect(t.label.length, `${t.path} 缺少中文名`).toBeGreaterThan(0)
-      expect(t.cssVar).toBe(`--${t.path.replace(/\./g, '-')}`)
+      // font.family.*：cssVar 是 --font-<名>，不是通用的 --font-family-<名>（阶段 2 任务 4 需求 5，
+      // 见下面专门的「字族变量命名」describe 块），是唯一不遵循通用换算规则的例外。
+      const expectedCssVar = t.path.startsWith('font.family.') ? `--font-${t.path.split('.').at(-1)}` : `--${t.path.replace(/\./g, '-')}`
+      expect(t.cssVar).toBe(expectedCssVar)
       expect(t.figmaPath).toBe(t.path.replace(/\./g, '/'))
       expect(pathsByTier[t.tier].has(t.path), `${t.path} 的 tier 是 ${t.tier}，但 src/${t.tier}/ 下找不到这个路径`).toBe(true)
     }
@@ -378,5 +366,36 @@ describe('requireFirstUtility：z/opacity 工具类循环取不到 utilities 时
       path: 'opacity.ok', cssVar: '--opacity-ok', tier: 'semantic', type: 'number', value: 0.5, label: '正常 opacity', provisional: false, figmaPath: 'opacity/ok', utilities: ['opacity-ok'],
     } as Parameters<typeof requireFirstUtility>[0]
     expect(requireFirstUtility(fakeEntry, 'opacity')).toBe('opacity-ok')
+  })
+})
+
+describe('build：原始值层的渐变也按角度与色标输出（阶段 2 任务 4 需求 7）', () => {
+  // primitives.css 曾经对每个原始值一律调用 2 参数的 cssValue(value, type)，遗漏了渐变必需的第 3 个
+  // 参数（角度）——当前仓库里恰好没有任何 tier: primitive 的渐变变量，这个 bug 一直没有暴露；
+  // 一旦有人登记一个原始值渐变，primitives.css 就会算出 "linear-gradient(undefineddeg, …)" 这种
+  // 坏值。这里用一个合成的原始值渐变直接验证 primitives.css 与 tokens.css 对渐变的处理一致。
+  it('tier: primitive 的渐变变量在 primitives.css 里也换算出正确的角度与百分比色标，不出现 "undefined"', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'primitive/grad.json': {
+          grad: {
+            test: {
+              $type: 'gradient',
+              $value: [
+                { color: '#111111', position: 0 },
+                { color: '#222222', position: 1 },
+              ],
+              $extensions: { 'com.ddmc': { label: '原始·渐变测试', angle: 45 } },
+            },
+          },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'primitives.css'), 'utf8')
+        expect(css).toContain('--grad-test: linear-gradient(45deg, #111111 0%, #222222 100%);')
+        expect(css).not.toContain('undefined')
+      },
+    )
   })
 })

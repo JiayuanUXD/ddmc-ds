@@ -2085,12 +2085,6 @@ export const values = {
       "stampRotation": -18.5,
       "stampSize": "40px"
     },
-    "docs": {
-      "componentPreviewMinHeight": "96px",
-      "contentMaxWidth": "840px",
-      "sidebarWidth": "260px",
-      "topNavHeight": "56px"
-    },
     "homeIndicator": {
       "barColorDark": "#FFFFFF",
       "barColorLight": "#000000",
@@ -2238,6 +2232,14 @@ export const values = {
         "lineHeight": "18px",
         "fontWeight": 400
       }
+    }
+  },
+  "app": {
+    "docs": {
+      "componentPreviewMinHeight": "96px",
+      "contentMaxWidth": "840px",
+      "sidebarWidth": "260px",
+      "topNavHeight": "56px"
     },
     "viewer": {
       "outlineColor": "#FF2D9E",

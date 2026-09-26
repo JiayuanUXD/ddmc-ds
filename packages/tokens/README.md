@@ -1,6 +1,6 @@
 # @ddmc-ds/tokens
 
-设计变量包。源文件是 DTCG 格式的 JSON（`src/{primitive,semantic,component}/`），用 [Style Dictionary](https://styledictionary.com/) 5 构建出 `dist/` 下的 CSS 变量、Tailwind v4 主题、TS 常量、设计变量清单与 Figma 回写文件。
+设计变量包。源文件是 DTCG 格式的 JSON（`src/{primitive,semantic,component,app}/`），用 [Style Dictionary](https://styledictionary.com/) 5 构建出 `dist/` 下的 CSS 变量、Tailwind v4 主题、TS 常量、设计变量清单与 Figma 回写文件。
 
 **本包的全部取值都标了 `provisional: true`**：暂定值来自旧仓库 `~/App/ddds`（`src/tokens/colors.ts`、`DESIGN.md`、商详相关组件与楼层源码），在阶段 0 的 Figma 普查与设计负责人确认完成之前使用。阶段 2 会用普查结果统一复核并清除这个标记；由于组件只引用设计变量，取值调整不需要改组件代码。
 
@@ -13,28 +13,46 @@ src/
                 space.json、size.json、radius.json、shadow.json、z.json、opacity.json、blur.json、layout.json
   component/    组件值：component/<组件或楼层名>.json，一份文件对应一个只服务于它自己的专属数值
                 （如 button.json、toast.json、coupon-card.json、product-gallery.json；阶段 1 已有
-                19 个文件，含 ui/biz 组件、blocks 楼层，以及文档站/导出查看器各自的专属值 docs.json、
-                viewer.json），新组件/楼层需要专属数值时在这里按同样的命名方式新增文件
+                17 个文件，覆盖 ui/biz 组件与 blocks 楼层），新组件/楼层需要专属数值时在这里按同样
+                的命名方式新增文件
+  app/          app 级别（阶段 2 任务 4 需求 1）：只给某个 app 自己用、不对应任何 Figma 节点的值——
+                目前是文档站的 docs.json、导出查看器的 viewer.json（阶段 1 起就有，本阶段从
+                component/ 移到这里单独分层）。新增 app 级别变量时同样按 app 名新增文件。
 scripts/
   build.ts      构建脚本，导出 build({ srcDir, outDir })，命令行直接执行会用 src/ → dist/
 dist/           构建产物（提交进仓库，见下）
 ```
 
+`app` 级别与 `component` 级别一样输出到 `tokens.css`/`theme.css`（组件/app 代码都能直接用），但不
+进入 Figma 回写（`dist/figma/*.json` 没有 `app` 这个集合）、不计入 `governance` 的暂定变量清单
+（即便源文件仍标了 `provisional: true`）、也不计入 `pnpm tokens:coverage` 的覆盖率——它们不是
+"设计变量全量"要普查、要跟 Figma 对齐的东西，只是几个 app 自己的实现细节。`tools/token-lint`
+只允许 `apps/*/src` 下的代码引用 `app` 级别变量（`TL_APP` 规则），组件库代码（`packages/*/src`）
+引用会报错。
+
 ## 使用
 
 ```ts
 import { vars, values } from '@ddmc-ds/tokens'
-import '@ddmc-ds/tokens/tokens.css'   // :root 下的语义值 + 组件值（CSS 变量，取值已解析）
+import '@ddmc-ds/tokens/tokens.css'   // :root 下的语义值 + 组件值 + app 值（CSS 变量，取值已解析）
 import '@ddmc-ds/tokens/theme.css'    // Tailwind v4 @theme 主题 + 工具类
 import '@ddmc-ds/tokens/primitives.css' // 原始值 CSS 变量（只给文档站设计变量页用）
-import tokensManifest from '@ddmc-ds/tokens/tokens.json' // 设计变量清单（共享接口 A）
+import tokensManifest from '@ddmc-ds/tokens/tokens.json' // 设计变量清单（共享接口 A/D）
+import { loadTokenManifest } from '@ddmc-ds/tokens/manifest' // node 端读取入口（共享接口 E）
 
 vars.color.text.primary   // "var(--color-text-primary)"
 values.color.text.primary // "#1A1A1A"
 values.primitive.color.green['500'] // "#00B740"
+
+// loadTokenManifest() 用 zod 校验 tokens.json 的结构，缺失或格式错误时抛中文错误（含修复建议）；
+// 只能在 node 环境用（依赖 node:fs），浏览器端（如 apps/docs）继续用上面的 JSON 静态导入，
+// 类型改用 `import type { TokenEntry, TokenManifest } from '@ddmc-ds/tokens/manifest'`。
+const manifest = loadTokenManifest() // 缺省读本包自己的 dist/tokens.json
 ```
 
-`vars` 只含语义值与组件值（组件代码应该只用这一层）；`values` 含全部层级解析后的取值，并额外有 `primitive`/`semantic`/`component` 三个顶层分组，供工具、文档站、回写等场景使用。
+`vars` 只含语义值、组件值与 app 值（原始值被排除；组件代码应该只用这一层）；`values` 含全部层级解析后的取值，并额外有 `primitive`/`semantic`/`component`/`app` 四个顶层分组，供工具、文档站、回写等场景使用。
+
+`@ddmc-ds/tokens/manifest` 是全仓库唯一的设计变量清单读取入口（阶段 2 任务 4 需求 4）：`TokenEntry`/`TokenManifest`/`ThemeKey` 三个类型只在这里定义一次，`tools/governance`、`tools/figma`、`packages/page/scripts/manifest.ts`、`tools/token-lint`（node 端）与 `apps/docs`（浏览器端，只 `import type`）都从这里导入，不再各自维护一份容易漏同步的副本。
 
 ## 构建
 
@@ -234,6 +252,8 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 ## Tailwind 主题（`dist/theme.css`）
 
 严格按阶段方案 §3.3：`@theme { --*: initial; … }` 清空默认主题，`--spacing-*` 收 `space`/`size` 阶梯与带用途间距的并集，`--radius-*`/`--shadow-*`/`--blur-*` 各自一个命名空间，颜色不进 `--color-*`（避免 `text-text-primary` 这种重复），改用手写的 `@utility`。唯一的例外是 `--font-base`/`--font-price`：`font.family.*` 没有语义层（本来就不存在 `font` 类别的语义值，见 `docs/conventions/naming.md` §2.2），但 §3.3 的 theme.css 骨架明确要求 `--font-<名>`，因此这两个变量直接从原始值进入 `theme.css`（`tokens.css`/`vars` 仍然完全不含它们，`values.primitive.font.family.*` 是唯一能拿到解析值的地方）。
+
+**字族变量命名（阶段 2 任务 4 需求 5）**：`tokens.json` 里 `font.family.base`/`font.family.price` 的 `cssVar` 字段就是 `--font-base`/`--font-price`，与 `theme.css` 实际生成的变量名一致——阶段 1 曾经按通用规则把 `cssVar` 算成 `--font-family-base`/`--font-family-price`（只有 `primitives.css` 这个文档站专用文件会声明这个名字，`theme.css`、以及一切依赖 `font-base`/`font-price` 工具类的地方用的都是 `--font-<名>`），两个名字都存在但清单只报告其中从未被消费的那个，是名实不符的一处遗留问题。选择让 `cssVar` 对齐"实际生成的变量"而不是反过来改 `theme.css`：Tailwind v4 的 `--font-*` 是框架保留的字族主题命名空间，插件没有办法把它改名成 `--font-family-*`；`cssVar` 只是清单里的一个报告字段，改成如实反映 `theme.css`/`primitives.css` 实际输出的名字，成本最低，也不会让任何变量失去可用的 CSS 变量（`primitives.css` 现在也用 `--font-base`/`--font-price` 这两个名字，与 `theme.css` 完全一致，不再是两个不同的变量名）。
 
 ## themeKey：数值阶梯类变量到 Tailwind 类名的映射（阶段 1 任务 5）
 
