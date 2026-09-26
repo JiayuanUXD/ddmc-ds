@@ -434,6 +434,17 @@ export async function build(options: BuildOptions): Promise<void> {
   // ── figma/{primitive,semantic,component,composite}.json：嵌套 DTCG 回写文件 ──
   const figmaFiles = buildFigmaWriteback(entries, rawByPath, gradientAngleByPath)
 
+  // ── figma/composite-checklist.md：复合类型的中文清单（阶段 2 任务 6） ──────
+  // typography/shadow/gradient 在 Figma 里不是"变量"，导入插件不会自动创建对应的文本/效果样式
+  // （见 docs/guides/figma-writeback.md §3），composite.json 只是把结构化取值原样存档供参考，
+  // 不是给人直接读的。这份清单按类型分组，每条给中文名 + 取值摘要（复用 entryCssValue，与
+  // tokens.css 里实际的 CSS 值同一套换算，不是另外发明一种展示格式）+ Figma 路径 + 是否暂定，
+  // 供设计负责人对照着在 Figma 里手工创建/核对。app 级别不进任何 Figma 回写，这里也排除。
+  const compositeChecklist = buildCompositeChecklist(
+    entries.filter((e) => e.tier !== 'app'),
+    entryCssValue,
+  )
+
   writeFile(join(outDir, 'tokens.css'), tokensCss)
   writeFile(join(outDir, 'primitives.css'), primitivesCss)
   writeFile(join(outDir, 'theme.css'), themeCss)
@@ -444,6 +455,55 @@ export async function build(options: BuildOptions): Promise<void> {
   writeFile(join(outDir, 'figma/semantic.json'), JSON.stringify(figmaFiles.semantic, null, 2) + '\n')
   writeFile(join(outDir, 'figma/component.json'), JSON.stringify(figmaFiles.component, null, 2) + '\n')
   writeFile(join(outDir, 'figma/composite.json'), JSON.stringify(figmaFiles.composite, null, 2) + '\n')
+  writeFile(join(outDir, 'figma/composite-checklist.md'), compositeChecklist)
+}
+
+// ============================================================
+// figma/composite-checklist.md
+// ============================================================
+const COMPOSITE_CHECKLIST_GROUPS: Array<{ type: string; label: string }> = [
+  { type: 'typography', label: '文字样式' },
+  { type: 'shadow', label: '投影' },
+  { type: 'gradient', label: '渐变' },
+]
+
+/** 复合类型的取值摘要：直接复用 entryCssValue（tokens.css 实际写出的那个 CSS 值），
+ * 文字样式额外把字间距（可选字段，见 typographyLetterSpacing 的说明）拼在后面——
+ * CSS 的 font 简写装不下它，清单里不能漏掉这个信息。 */
+function compositeValueSummary(e: TokenEntry, entryCssValue: (e: TokenEntry) => string): string {
+  const base = entryCssValue(e)
+  if (e.type !== 'typography') return base
+  const letterSpacing = typographyLetterSpacing(e.value)
+  return letterSpacing === undefined ? base : `${base}，字间距 ${letterSpacing}`
+}
+
+export function buildCompositeChecklist(entries: TokenEntry[], entryCssValue: (e: TokenEntry) => string): string {
+  const lines: string[] = []
+  lines.push('# Figma 复合类型清单')
+  lines.push('')
+  lines.push('由 `pnpm tokens:build` 自动生成，请勿手改。')
+  lines.push('')
+  lines.push(
+    '文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量' +
+      '（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件' +
+      '不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式' +
+      '普查确认，后续可能调整。',
+  )
+
+  for (const { type, label } of COMPOSITE_CHECKLIST_GROUPS) {
+    const group = entries.filter((e) => e.type === type).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+    if (group.length === 0) continue
+    lines.push('')
+    lines.push(`## ${label}（${group.length} 个）`)
+    lines.push('')
+    lines.push('| 中文名 | 取值 | Figma 路径 | 暂定 |')
+    lines.push('|---|---|---|---|')
+    for (const e of group) {
+      lines.push(`| ${e.label} | ${compositeValueSummary(e, entryCssValue)} | ${e.figmaPath} | ${e.provisional ? '是' : '否'} |`)
+    }
+  }
+  lines.push('')
+  return lines.join('\n')
 }
 
 function writeFile(path: string, content: string): void {

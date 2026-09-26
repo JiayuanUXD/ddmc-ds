@@ -1,8 +1,10 @@
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { localDate } from '@ddmc-ds/governance'
 import { FigmaClient, RateLimitError } from './client.js'
+import { compareFigmaFile, formatCompareReport, hasDifferences } from './compare-figma.js'
 import { loadCensusConfig, loadToken } from './config.js'
 import { findLatestCensusDir, runCoverage } from './coverage.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
@@ -23,7 +25,11 @@ const USAGE = `用法：
     --phase       同上，默认 2（本阶段——设计变量全量）
   pnpm tokens:coverage [--census <目录名>]              设计变量覆盖率：比对普查取值与设计变量清单，
                                                       写 coverage.json、coverage.md 到普查目录里
-    --census      governance/census/ 下的目录名，如 2026-09-26-proxy；不传则取按名字排序最新的一个`
+    --census      governance/census/ 下的目录名，如 2026-09-26-proxy；不传则取按名字排序最新的一个
+  pnpm tokens:compare-figma <文件>                    核对设计变量与 Figma 导出的变量：自动识别核对
+                                                      文件的格式（嵌套 DTCG／扁平映射），与
+                                                      dist/figma/{primitive,semantic,component}.json
+                                                      逐条比对，输出缺失/多余/取值不同/别名不同四类差异`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
@@ -49,9 +55,25 @@ export async function main(argv: string[]): Promise<number> {
   try {
     const { positionals, values } = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS })
     const cmd = positionals[0]
-    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy' && cmd !== 'coverage') {
+    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy' && cmd !== 'coverage' && cmd !== 'compare-figma') {
       console.log(USAGE)
       return cmd ? 1 : 0
+    }
+
+    if (cmd === 'compare-figma') {
+      const filePath = positionals[1]
+      if (!filePath) {
+        console.error('缺少参数：核对文件路径。用法：pnpm tokens:compare-figma <文件>')
+        return 1
+      }
+      if (!existsSync(filePath)) {
+        console.error(`核对文件不存在：${filePath}`)
+        return 1
+      }
+      const codeDir = join(REPO_ROOT, 'packages/tokens/dist/figma')
+      const result = compareFigmaFile(codeDir, filePath)
+      console.log(formatCompareReport(result))
+      return hasDifferences(result) ? 1 : 0
     }
 
     if (cmd === 'coverage') {

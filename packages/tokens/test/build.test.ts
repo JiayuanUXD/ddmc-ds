@@ -72,6 +72,7 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     for (const f of [
       'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json',
       'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
+      'figma/composite-checklist.md',
     ]) {
       expect(existsSync(join(outDir, f)), `缺少产物 ${f}`).toBe(true)
     }
@@ -193,6 +194,7 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     for (const f of [
       'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts',
       'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
+      'figma/composite-checklist.md',
     ]) {
       const committed = readFileSync(join(REAL_DIST, f), 'utf8')
       const fresh = readFileSync(join(outDir, f), 'utf8')
@@ -333,6 +335,85 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
       expect(byPath.get('widget.label')).toMatchObject({ letterSpacing: '-0.5px' })
       expect(byPath.get('text.plain.14')).not.toHaveProperty('letterSpacing')
     })
+  })
+})
+
+describe('build：composite-checklist.md（阶段 2 任务 6：Figma 复合类型清单）', () => {
+  // Figma 变量装不下 typography/shadow/gradient 这类结构化取值（见 docs/guides/figma-writeback.md
+  // §3），composite.json 只是原始存档；这份清单是给设计负责人手工建文本/效果样式用的对照表，
+  // 按类型分组、每条给中文名 + 取值摘要（复用 tokens.css 那套 cssValue 换算，跟设计负责人平时看到的
+  // CSS 值是一套东西）+ Figma 路径 + 是否暂定。
+  const CHECKLIST_FIXTURE = {
+    ...OK_COLOR,
+    'semantic/text-heading.json': {
+      text: {
+        heading: {
+          '14': {
+            $type: 'typography',
+            $value: { fontFamily: 'PingFang SC', fontSize: '14px', lineHeight: '18px', fontWeight: 500 },
+            $extensions: { 'com.ddmc': { label: '文字·标题·14', provisional: true } },
+          },
+        },
+      },
+    },
+    'semantic/shadow-card.json': {
+      shadow: {
+        card: {
+          $type: 'shadow',
+          $value: { offsetX: '0px', offsetY: '2px', blur: '8px', spread: '0px', color: 'rgba(0,0,0,0.12)' },
+          $extensions: { 'com.ddmc': { label: '投影·卡片', provisional: false } },
+        },
+      },
+    },
+    'component/widget-gradient.json': {
+      widget: {
+        gradient: {
+          main: {
+            $type: 'gradient',
+            $value: [{ color: '#111111', position: 0 }, { color: '#222222', position: 1 }],
+            $extensions: { 'com.ddmc': { label: '组件·主渐变', provisional: true, angle: 45 } },
+          },
+        },
+      },
+    },
+  }
+
+  it('按类型分组（文字样式/投影/渐变），每条带中文名、取值摘要、Figma 路径、暂定标记', async () => {
+    await withTmpBuild(CHECKLIST_FIXTURE, (outDir) => {
+      const md = readFileSync(join(outDir, 'figma/composite-checklist.md'), 'utf8')
+      expect(md.startsWith('# Figma 复合类型清单')).toBe(true)
+      expect(md).toContain('## 文字样式（1 个）')
+      expect(md).toContain('## 投影（1 个）')
+      expect(md).toContain('## 渐变（1 个）')
+      expect(md).toContain('| 文字·标题·14 | 500 14px/18px PingFang SC | text/heading/14 | 是 |')
+      expect(md).toContain('| 投影·卡片 | 0px 2px 8px 0px rgba(0,0,0,0.12) | shadow/card | 否 |')
+      expect(md).toContain('| 组件·主渐变 | linear-gradient(45deg, #111111 0%, #222222 100%) | widget/gradient/main | 是 |')
+      // 普通颜色变量（非组合类型）不属于这份清单
+      expect(md).not.toContain('占位色')
+    })
+  })
+
+  it('某种组合类型一个都没有时跳过该分组标题，不留空表格', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/shadow-only.json': {
+          shadow: {
+            only: {
+              $type: 'shadow',
+              $value: { offsetX: '0px', offsetY: '1px', blur: '2px', spread: '0px', color: '#000000' },
+              $extensions: { 'com.ddmc': { label: '投影·唯一' } },
+            },
+          },
+        },
+      },
+      (outDir) => {
+        const md = readFileSync(join(outDir, 'figma/composite-checklist.md'), 'utf8')
+        expect(md).not.toContain('## 文字样式')
+        expect(md).not.toContain('## 渐变')
+        expect(md).toContain('## 投影（1 个）')
+      },
+    )
   })
 })
 

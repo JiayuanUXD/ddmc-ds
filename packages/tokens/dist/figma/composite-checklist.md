@@ -1,0 +1,134 @@
+# Figma 复合类型清单
+
+由 `pnpm tokens:build` 自动生成，请勿手改。
+
+文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
+
+## 文字样式（69 个）
+
+| 中文名 | 取值 | Figma 路径 | 暂定 |
+|---|---|---|---|
+| 加购栏·AI 入口提示条文字 | 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/ai-badge-text | 是 |
+| 加购栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/badge-text | 是 |
+| 按钮·文字·中号 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | button/label-md | 是 |
+| 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
+| 优惠券卡片·剩余提示文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/hint-text | 是 |
+| 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
+| 叮咚特色·活动入口按钮文字 | 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dingdong-features/activity-button-text | 是 |
+| 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
+| 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
+| 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
+| 定位·地址文字 | 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/address-text | 是 |
+| 定位·站点文字 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/site-text | 是 |
+| 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
+| 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
+| 标题栏·购物车角标文字 | 600 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |
+| NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
+| 商品卡片·图片缩略角标文字 | 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/image-badge-mini-text | 是 |
+| 商品卡片·图片角标文字 | 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif，字间距 -0.13px | product-card/image-badge-text-style | 是 |
+| 商品卡片·榜单角标单字 | 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/rank-badge-char-text | 是 |
+| 首屏信息区·真诚卡文案 | 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-summary/sincerity-card-text | 是 |
+| 优惠活动·活动文案 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-activities/item-text | 是 |
+| 促销栏·膨胀艺术字 | 900 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 -0.5px | promo-bar/surge-label-text | 是 |
+| 促销栏·TOP 艺术字 | 900 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.3px | promo-bar/top-label-text | 是 |
+| 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
+| 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
+| 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
+| 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif | status-bar/time-text | 是 |
+| 文字·header·14 | 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/14 | 是 |
+| 文字·header·16 | 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/16 | 是 |
+| 文字·header·18 | 500 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/18 | 是 |
+| 文字·header·20 | 500 20px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/20 | 是 |
+| 文字·header·24 | 500 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/24 | 是 |
+| 文字·header·28 | 500 28px/34px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/28 | 是 |
+| 文字·header·32 | 500 32px/36px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/32 | 是 |
+| 文字·paragraph·10 | 400 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/10 | 是 |
+| 文字·paragraph·11 | 400 11px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/11 | 是 |
+| 文字·paragraph·12 | 400 12px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/12 | 是 |
+| 文字·paragraph·14 | 400 14px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/14 | 是 |
+| 文字·paragraph·16 | 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/16 | 是 |
+| 文字·paragraph·18 | 400 18px/26px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/18 | 是 |
+| 文字·paragraph·20 | 400 20px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/20 | 是 |
+| 文字·paragraph·24 | 400 24px/34px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/paragraph/24 | 是 |
+| 文字·price·10 | 700 10px/12px DdmcSans, 'PingFang SC', sans-serif | text/price/10 | 是 |
+| 文字·price·12 | 700 12px/14px DdmcSans, 'PingFang SC', sans-serif | text/price/12 | 是 |
+| 文字·price·12-medium | 500 12px/14px DdmcSans, 'PingFang SC', sans-serif | text/price/12-medium | 是 |
+| 文字·price·14 | 700 14px/16px DdmcSans, 'PingFang SC', sans-serif | text/price/14 | 是 |
+| 文字·price·14-tight | 700 14px/14px DdmcSans, 'PingFang SC', sans-serif | text/price/14-tight | 是 |
+| 文字·price·16 | 700 16px/18px DdmcSans, 'PingFang SC', sans-serif | text/price/16 | 是 |
+| 文字·price·20 | 700 20px/20px DdmcSans, 'PingFang SC', sans-serif | text/price/20 | 是 |
+| 文字·price·24 | 700 24px/28px DdmcSans, 'PingFang SC', sans-serif | text/price/24 | 是 |
+| 文字·price·28 | 700 28px/36px DdmcSans, 'PingFang SC', sans-serif | text/price/28 | 是 |
+| 文字·price·36 | 700 36px/44px DdmcSans, 'PingFang SC', sans-serif | text/price/36 | 是 |
+| 文字·standard·10 | 400 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/10 | 是 |
+| 文字·standard·11 | 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/11 | 是 |
+| 文字·standard·12 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/12 | 是 |
+| 文字·standard·12-tight | 400 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/12-tight | 是 |
+| 文字·standard·14 | 400 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/14 | 是 |
+| 文字·standard·16 | 400 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/16 | 是 |
+| 文字·standard·20 | 400 20px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/20 | 是 |
+| 文字·standard·24 | 400 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/24 | 是 |
+| 文字·standard·9 | 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/standard/9 | 是 |
+| 文字·strike·10 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/strike/10 | 是 |
+| 文字·strike·12 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/strike/12 | 是 |
+| 标题前标签·文字·大 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | title-tag/text-lg | 是 |
+| 标题前标签·文字·小 | 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | title-tag/text-sm | 是 |
+| 轻提示·文字 | 400 14px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | toast/text | 是 |
+| 今日疯抢·倒计时数字 | 500 11px/12px DdmcSans, 'PingFang SC', sans-serif | today-frenzy/countdown-digit-text | 是 |
+| 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
+| 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
+
+## 投影（8 个）
+
+| 中文名 | 取值 | Figma 路径 | 暂定 |
+|---|---|---|---|
+| 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
+| 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
+| 阴影·1级 | 0px 2px 8px 0px rgba(0,0,0,0.08) | shadow/level-1 | 是 |
+| 阴影·2级 | 0px 6px 24px 0px rgba(0,0,0,0.10) | shadow/level-2 | 是 |
+| 阴影·3级 | 0px 10px 40px 0px rgba(0,0,0,0.12) | shadow/level-3 | 是 |
+| 阴影·4级 | 0px 24px 128px 0px rgba(0,0,0,0.14) | shadow/level-4 | 是 |
+| 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
+| 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
+
+## 渐变（37 个）
+
+| 中文名 | 取值 | Figma 路径 | 暂定 |
+|---|---|---|---|
+| 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
+| 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |
+| 优惠券卡片·立即膨胀按钮背景渐变 | linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%) | coupon-card/expand-bg | 是 |
+| 优惠券卡片·会员券左侧背景渐变 | linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%) | coupon-card/member-bg | 是 |
+| 优惠券卡片·会员券按钮背景渐变 | linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%) | coupon-card/member-button-bg | 是 |
+| 优惠券卡片·普通券左侧背景渐变 | linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%) | coupon-card/regular-bg | 是 |
+| 叮咚特色·活动入口按钮底色渐变 | linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%) | dingdong-features/activity-button-gradient | 是 |
+| 叮咚特色·卡片浅灰渐变底 | linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%) | dingdong-features/card-gradient | 是 |
+| 疯抢价标签·抢角标底色渐变 | linear-gradient(90deg, #FF8080 0%, #FF3133 100%) | frenzy-price-tag/badge-gradient | 是 |
+| 渐变·品牌 | linear-gradient(90deg, #24D64E 0%, #2DBA59 100%) | gradient/brand | 是 |
+| 渐变·会员金 | linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%) | gradient/member-gold | 是 |
+| 渐变·会员绿 | linear-gradient(90deg, #128840 0%, #128840 100%) | gradient/member-green | 是 |
+| 渐变·会员绿·深 | linear-gradient(90deg, #075A57 0%, #071919 100%) | gradient/member-green-deep | 是 |
+| 渐变·促销橙 | linear-gradient(90deg, #FF9633 0%, #FF7A00 100%) | gradient/promo-orange | 是 |
+| 渐变·促销红 | linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%) | gradient/promo-red | 是 |
+| 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
+| 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
+| 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
+| 商品卡片·疯抢专享价底色渐变 | linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%) | product-card/frenzy-price-gradient | 是 |
+| 商品卡片·绿卡返现底色渐变 | linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%) | product-card/green-cashback-gradient | 是 |
+| 商品卡片·图片蓝色角标渐变 | linear-gradient(164deg, #3F72F2 18%, #265BE1 96%) | product-card/image-badge-gradient-blue | 是 |
+| 商品卡片·图片绿色角标渐变 | linear-gradient(105deg, #01784C 2%, #015F42 86%) | product-card/image-badge-gradient-green | 是 |
+| 商品主图区·底部压暗渐变 | linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%) | product-main-image/dim-gradient-bottom | 是 |
+| 商品主图区·顶部压暗渐变 | linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%) | product-main-image/dim-gradient-top | 是 |
+| 促销栏·膨胀标签底色渐变 | linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%) | promo-bar/surge-bg | 是 |
+| 促销栏·TOP 标签底色渐变 | linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%) | promo-bar/top-tag-bg | 是 |
+| 品控溯源·卡片白色叠加层 | linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 100%) | quality-traceability/card-bg-gradient-1 | 是 |
+| 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |
+| 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
+| 品控溯源·标题黑色叠加层 | linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.6) 100%) | quality-traceability/title-gradient-overlay | 是 |
+| 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
+| 灵魂菜谱·封面底部压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%) | soul-recipe/cover-dim-gradient | 是 |
+| 灵魂菜谱·灵魂食材条渐变底 | linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%) | soul-recipe/ingredient-bar-gradient | 是 |
+| 标题前标签·新品渐变 | linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%) | title-tag/gradient/new | 是 |
+| 今日疯抢·倒计时数字框底色 | linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%) | today-frenzy/countdown-digit-bg | 是 |
+| 今日疯抢·模块纯白底 | linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%) | today-frenzy/module-bg-base | 是 |
+| 今日疯抢·模块顶部粉色渐隐 | linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%) | today-frenzy/module-bg-fade | 是 |
