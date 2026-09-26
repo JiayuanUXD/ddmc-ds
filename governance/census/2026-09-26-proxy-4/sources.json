@@ -1,0 +1,260 @@
+{
+  "generatedAt": "2026-09-26T14:50:59.775Z",
+  "sources": [
+    {
+      "label": "设计上下文",
+      "fileKey": "proxy:dc",
+      "fileName": "设计上下文",
+      "role": "proxy",
+      "version": "2026-09-23",
+      "pages": [
+        "设计上下文"
+      ],
+      "versions": [
+        "2026-09-23"
+      ]
+    },
+    {
+      "label": "旧仓库源码",
+      "fileKey": "proxy:ddds",
+      "fileName": "旧仓库源码",
+      "role": "proxy",
+      "version": "bc5471a",
+      "pages": [
+        "src/components",
+        "src/blocks"
+      ],
+      "versions": [
+        "bc5471a"
+      ]
+    }
+  ],
+  "stats": {
+    "sources": [
+      {
+        "fileKey": "proxy:dc",
+        "fileName": "设计上下文",
+        "role": "proxy",
+        "pageName": "设计上下文",
+        "frames": 24,
+        "nodes": 517
+      }
+    ],
+    "totalNodes": 517,
+    "containers": 152,
+    "autoLayoutContainers": 125
+  },
+  "occurrenceCount": 1813,
+  "boundCount": 0,
+  "unboundFrames": [
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143259",
+      "frameName": "关联推荐",
+      "total": 186,
+      "unbound": 186
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143034",
+      "frameName": "营养成分",
+      "total": 133,
+      "unbound": 133
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143098",
+      "frameName": "评价区域",
+      "total": 93,
+      "unbound": 93
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8992",
+      "frameName": "23635:8992",
+      "total": 87,
+      "unbound": 87
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143149",
+      "frameName": "推荐做法/灵魂菜谱",
+      "total": 84,
+      "unbound": 84
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143256",
+      "frameName": "图文详情",
+      "total": 63,
+      "unbound": 63
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143133",
+      "frameName": "常见问题",
+      "total": 40,
+      "unbound": 40
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:142952",
+      "frameName": "Vega",
+      "total": 27,
+      "unbound": 27
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:9081",
+      "frameName": "Content",
+      "total": 26,
+      "unbound": 26
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143250",
+      "frameName": "关联一级分类",
+      "total": 25,
+      "unbound": 25
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8953",
+      "frameName": "商品图-三",
+      "total": 24,
+      "unbound": 24
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8218",
+      "frameName": "23635:8218",
+      "total": 15,
+      "unbound": 15
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143279",
+      "frameName": "商卡组",
+      "total": 8,
+      "unbound": 8
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8897",
+      "frameName": "23635:8897",
+      "total": 7,
+      "unbound": 7
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "18716:9531",
+      "frameName": "会员角标",
+      "total": 5,
+      "unbound": 5
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "22765:49778",
+      "frameName": "22765:49778",
+      "total": 4,
+      "unbound": 4
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "18716:9979",
+      "frameName": "配料干净",
+      "total": 3,
+      "unbound": 3
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8136",
+      "frameName": "23635:8136",
+      "total": 2,
+      "unbound": 2
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "23635:8973",
+      "frameName": "23635:8973",
+      "total": 2,
+      "unbound": 2
+    },
+    {
+      "fileKey": "proxy:dc",
+      "pageName": "设计上下文",
+      "frameId": "25708:143278",
+      "frameName": "猜你喜欢标题",
+      "total": 2,
+      "unbound": 2
+    }
+  ],
+  "skipped": [
+    {
+      "group": "gradient",
+      "reason": "渐变写法无法解析",
+      "count": 6,
+      "samples": [
+        {
+          "fileKey": "proxy:ddds",
+          "pageName": "旧仓库源码",
+          "frameId": null,
+          "frameName": "src/blocks/促销栏/index.tsx",
+          "nodeId": "src/blocks/促销栏/index.tsx:46",
+          "nodeName": "第46行"
+        },
+        {
+          "fileKey": "proxy:ddds",
+          "pageName": "旧仓库源码",
+          "frameId": null,
+          "frameName": "src/blocks/商品主图区/index.tsx",
+          "nodeId": "src/blocks/商品主图区/index.tsx:16",
+          "nodeName": "第16行"
+        },
+        {
+          "fileKey": "proxy:ddds",
+          "pageName": "旧仓库源码",
+          "frameId": null,
+          "frameName": "src/blocks/配料营养/index.tsx",
+          "nodeId": "src/blocks/配料营养/index.tsx:85",
+          "nodeName": "第85行"
+        },
+        {
+          "fileKey": "proxy:ddds",
+          "pageName": "旧仓库源码",
+          "frameId": null,
+          "frameName": "src/blocks/金刚位区/index.tsx",
+          "nodeId": "src/blocks/金刚位区/index.tsx:24",
+          "nodeName": "第24行"
+        },
+        {
+          "fileKey": "proxy:ddds",
+          "pageName": "旧仓库源码",
+          "frameId": null,
+          "frameName": "src/blocks/首屏信息区/index.tsx",
+          "nodeId": "src/blocks/首屏信息区/index.tsx:108",
+          "nodeName": "第108行"
+        }
+      ]
+    }
+  ]
+}
