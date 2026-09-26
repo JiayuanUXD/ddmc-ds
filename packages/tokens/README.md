@@ -9,7 +9,7 @@
 ```
 src/
   primitive/    原始值：color.json、dimension.json、typography.json
-  semantic/     语义值：color.json（含 gradient.*）、typography.json（text.*）、
+  semantic/     语义值：color.light.json（含 gradient.*）、typography.json（text.*）、
                 space.json、size.json、radius.json、shadow.json、z.json、opacity.json、blur.json、layout.json
   component/    组件值：component/<组件或楼层名>.json，一份文件对应一个只服务于它自己的专属数值
                 （如 button.json、toast.json、coupon-card.json、product-gallery.json；阶段 1 已有
@@ -29,6 +29,35 @@ dist/           构建产物（提交进仓库，见下）
 "设计变量全量"要普查、要跟 Figma 对齐的东西，只是几个 app 自己的实现细节。`tools/token-lint`
 只允许 `apps/*/src` 下的代码引用 `app` 级别变量（`TL_APP` 规则），组件库代码（`packages/*/src`）
 引用会报错。
+
+## 弃用（阶段 2 任务 4 需求 2）
+
+阶梯改名/合并不直接改名（会波及所有引用它的组件），走弃用流程：在源文件给要弃用的变量加
+`$extensions["com.ddmc"].deprecated = { "replacedBy": "<替代变量路径>", "since": "<版本>" }`，
+并把 `$value` 改成指向替代变量的别名（如 `"{radius.16}"`）——构建期会校验这个别名解析出的值
+必须与替代变量一致，写错了直接报错，不会静默产出一个取值对不上的"已弃用"变量。
+
+构建仍然正常输出这个变量（CSS 变量、Tailwind 主题键/工具类都在），`tokens.json` 对应条目带
+`deprecated` 字段。`pnpm lint:tokens` 的 `TL_DEPRECATED` 规则对用到已弃用变量或工具类的地方
+报警告（不影响退出码——弃用是渐进迁移，阶段 3 开工前才升级为错误）。`pnpm tokens:migrate` 会
+扫描 `packages/*/src`、`apps/*/src`，把已弃用的 Tailwind 工具类与 `vars.*` 属性访问路径改写成
+替代项，并打印每一处改动；裸的 `var(--x)` CSS 变量引用不在改写范围内，需要人工处理。
+
+本阶段没有任何真实变量被弃用（Task 5 才会用到这个机制处理真实的阶梯改名），机制与测试已就位。
+
+## 模式（阶段 2 任务 4 需求 6）
+
+语义颜色文件按 `<名>.<模式>.json` 命名声明所属模式，`light` 是默认模式，取值随主流程解析、写入
+`tokens.css` 的 `:root`（`src/semantic/color.light.json` 就是这样命名的）。构建支持额外的非
+`light` 模式文件（如 `color.dark.json`）：取值合并进同路径变量的 `modes` 字段，并在 `tokens.css`
+里追加一段 `[data-theme="<模式>"] { … }` 覆盖块；模式文件只能覆盖 `light` 模式已经定义的路径，
+凭空新增路径会报错。`tokens.json` 与 `dist/figma/semantic.json` 的对应条目都带 `modes`
+（Figma 语义集合的 `$extensions["com.ddmc"].modes`），供设计负责人核对每个模式的取值。
+
+**本阶段没有任何非 light 模式文件**（深色模式的真实取值不在本阶段范围内，见阶段方案 §4.4）：
+`src/` 下只有 `light`，机制与测试（含一份带 `.dark.json` 的夹具）已就位，供后续阶段直接复用。
+`values`/`vars`（`index.js`）与 `theme.css` 不感知模式——它们仍然只反映 `light` 的取值，模式
+切换是 CSS 层面（`data-theme` 属性）的事，本阶段不涉及运行时切换模式的组件/hook。
 
 ## 使用
 
@@ -51,6 +80,8 @@ const manifest = loadTokenManifest() // 缺省读本包自己的 dist/tokens.jso
 ```
 
 `vars` 只含语义值、组件值与 app 值（原始值被排除；组件代码应该只用这一层）；`values` 含全部层级解析后的取值，并额外有 `primitive`/`semantic`/`component`/`app` 四个顶层分组，供工具、文档站、回写等场景使用。
+
+**`values` 的导入范围受限（阶段 2 任务 4 需求 3）**：`pnpm lint:tokens` 的 `TL_VALUES` 规则只允许 `packages/ui/src/token-values.ts`、`apps/docs/src/pages/tokens/**`、`tools/**`、测试文件，以及 `exemptions.json` 里额外登记的少数脚本（如 `apps/export/scripts/export.ts`，手写不经过 Tailwind 管线的 HTML，没有 CSS 变量可用）导入 `values`；组件/业务代码一律应该用 `vars`（CSS 变量引用）或对应的 Tailwind 工具类，只有确实需要"解析后的字面量"做数值运算（如 `token-values.ts` 的 `spaceToPx`/`radiusToPx`）或展示原始取值（文档站）时才走 `values`，且要收在允许的文件里，不要在别处再 `import { values }`。
 
 `@ddmc-ds/tokens/manifest` 是全仓库唯一的设计变量清单读取入口（阶段 2 任务 4 需求 4）：`TokenEntry`/`TokenManifest`/`ThemeKey` 三个类型只在这里定义一次，`tools/governance`、`tools/figma`、`packages/page/scripts/manifest.ts`、`tools/token-lint`（node 端）与 `apps/docs`（浏览器端，只 `import type`）都从这里导入，不再各自维护一份容易漏同步的副本。
 

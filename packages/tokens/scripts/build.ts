@@ -1,10 +1,10 @@
 // 设计变量构建脚本：读取 src/{primitive,semantic,component}/**/*.json（DTCG 格式），
 // 用 Style Dictionary 5 解析别名，输出 dist/ 下的 CSS 变量、Tailwind v4 主题、TS 常量、清单与多份 Figma 回写文件。
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, sep } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
-import type { TokenEntry, TokenManifest, ThemeKey } from '../src/manifest.js'
+import { segmentToCamel, type TokenEntry, type TokenManifest, type ThemeKey } from '../src/manifest.js'
 
 export interface BuildOptions {
   srcDir: string
@@ -19,16 +19,9 @@ export type { TokenEntry, TokenManifest, ThemeKey }
 
 type Tier = TokenEntry['tier']
 
-// 与 docs/conventions/naming.md §2.6 一致：段内连字符转驼峰。
-// 例外：像 "0-5" 这样纯数字的小数编码（naming.md §2.3：小数点换成连字符）驼峰化后会变成难以辨认的 "05"，
-// 保留连字符更清楚地保留其含义（此时段名本身不是多词标识符，不存在真正的驼峰需求）。
-function segmentToCamel(seg: string): string {
-  if (/^\d+-\d+$/.test(seg)) return seg
-  return seg
-    .split('-')
-    .map((part, i) => (i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
-    .join('')
-}
+// segmentToCamel 现在从 src/manifest.ts 唯一定义处导入（阶段 2 任务 4 需求 2）：token-lint 的
+// TL_DEPRECATED、`pnpm tokens:migrate` 都要用同一份"路径段 → 驼峰"算法反过来识别/改写源码里的
+// `vars.<path>` 引用，三处必须是同一份实现，不再各自维护。
 
 function tierFromFilePath(filePath: string, srcDir: string): Tier {
   const rel = relative(srcDir, filePath).split(sep)
@@ -42,6 +35,32 @@ interface ExtShape {
   provisional?: boolean
   /** 渐变角度（单位 deg），仅 `$type: "gradient"` 的变量需要（阶段 1 任务 1） */
   angle?: number
+  /** 弃用信息（阶段 2 任务 4 需求 2）：源文件里 $extensions["com.ddmc"].deprecated 原样带过来，
+   * 校验（替代变量存在、取值一致）在 build() 里做，这里只负责读出来。 */
+  deprecated?: { replacedBy: string; since: string }
+}
+
+// ── 模式（阶段 2 任务 4 需求 6）──────────────────────────────────────
+// 源文件按 "<名>.<模式>.json" 命名即可声明所属模式（如 semantic/color.light.json）；不带模式段的
+// 文件名（"dimension.json"、"home-indicator.json"）不参与模式机制。判断只看文件名本身，与文件在
+// 哪个 tier 目录下无关——modes 结构目前只用在 semantic 的颜色文件，但机制不局限于某个 tier。
+function modeOfFile(filePath: string): string | null {
+  const base = basename(filePath).replace(/\.json$/, '')
+  const parts = base.split('.')
+  return parts.length >= 2 ? parts.at(-1)! : null
+}
+
+/** 递归收集一个目录下全部 .json 源文件的绝对路径（目录不存在时返回空数组，与 Style Dictionary
+ * 的 glob 对不存在目录不报错的行为一致）；结果排序，构建结果不受文件系统 readdir 顺序影响。 */
+function listJsonFiles(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  const out: string[] = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...listJsonFiles(full))
+    else if (entry.isFile() && entry.name.endsWith('.json')) out.push(full)
+  }
+  return out.sort()
 }
 
 /** 渐变色标：DTCG `$value` 数组的元素形状，`position` 是 0..1 的小数（对应 CSS 百分比 / 100） */
@@ -167,13 +186,24 @@ function cssValue(value: unknown, type: string, angle?: number): string {
 export async function build(options: BuildOptions): Promise<void> {
   const { srcDir, outDir } = options
 
+  // ── 模式（阶段 2 任务 4 需求 6）：按文件名分出「主文件」（不带模式段，或模式段是 light）与
+  // 「其它模式文件」（如 <名>.dark.json）。主文件走原来的单一 Style Dictionary 实例——今天仓库里
+  // 除了刚改名的 color.light.json 之外没有别的模式文件，primaryFiles 因此与改动前 4 条 glob 匹配到
+  // 的文件集合完全一致，tokens.css 等产物逐字节不变。其它模式文件单独处理（见下），不进入这个
+  // 实例——两个文件定义同一个路径时如果混在一起交给 Style Dictionary 合并，同名叶子取值会按加载
+  // 顺序静默覆盖，没法同时保留 light 与其它模式各自的取值。
+  const allFiles = (['primitive', 'semantic', 'component', 'app'] as const).flatMap((t) => listJsonFiles(join(srcDir, t)))
+  const fileMode = new Map(allFiles.map((f) => [f, modeOfFile(f)] as const))
+  const primaryFiles = allFiles.filter((f) => { const m = fileMode.get(f); return m === null || m === 'light' })
+  const altFilesByMode = new Map<string, string[]>()
+  for (const f of allFiles) {
+    const m = fileMode.get(f)
+    if (m && m !== 'light') altFilesByMode.set(m, [...(altFilesByMode.get(m) ?? []), f])
+  }
+  const primitiveFiles = primaryFiles.filter((f) => tierFromFilePath(f, srcDir) === 'primitive')
+
   const sd = new StyleDictionary({
-    source: [
-      join(srcDir, 'primitive/**/*.json'),
-      join(srcDir, 'semantic/**/*.json'),
-      join(srcDir, 'component/**/*.json'),
-      join(srcDir, 'app/**/*.json'),
-    ],
+    source: primaryFiles,
     usesDtcg: true,
     log: { verbosity: 'silent' },
     platforms: { all: { transforms: [] } },
@@ -243,9 +273,57 @@ export async function build(options: BuildOptions): Promise<void> {
     if (utilities) entry.utilities = utilities
     const themeKey = computeThemeKey(path, type)
     if (themeKey) entry.themeKey = themeKey
+    if (ext.deprecated) entry.deprecated = ext.deprecated
+    // 模式（阶段 2 任务 4 需求 6）：源文件名带模式段（今天只有 "light"）就记一个 modes 条目，
+    // 取值等于这次主流程解析出的值；下面处理其它模式文件时会往同一个 entry 追加别的模式键。
+    const mode = fileMode.get(token.filePath as string)
+    if (mode) entry.modes = { [mode]: entry.value }
     return entry
   })
   entries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+
+  const byPath = new Map(entries.map((e) => [e.path, e]))
+
+  // ── 弃用校验（阶段 2 任务 4 需求 2）：替代变量必须存在，且已弃用变量的取值必须与替代变量的
+  // 解析结果一致——源文件的约定是已弃用变量的 $value 写成指向替代变量的别名，这里校验的正是
+  // "有没有真的这样写"，而不是相信 deprecated.replacedBy 这个纯文本字段自己的说法。
+  for (const e of entries) {
+    if (!e.deprecated) continue
+    const replacement = byPath.get(e.deprecated.replacedBy)
+    if (!replacement) {
+      throw new Error(`设计变量 ${e.path} 标记为已弃用（$extensions["com.ddmc"].deprecated），但替代变量 ${e.deprecated.replacedBy} 在清单里不存在`)
+    }
+    if (JSON.stringify(e.value) !== JSON.stringify(replacement.value)) {
+      throw new Error(
+        `已弃用变量 ${e.path} 的取值与替代变量 ${replacement.path} 不一致（${JSON.stringify(e.value)} / ${JSON.stringify(replacement.value)}）：` +
+          `已弃用变量的 $value 应该写成指向替代变量的别名`,
+      )
+    }
+  }
+
+  // ── 其它模式文件（阶段 2 任务 4 需求 6）：每种模式单独跑一次「原始值 + 该模式的文件」的
+  // Style Dictionary 实例解析别名（今天仓库里没有这类文件，这段循环不会执行；测试用带 .dark.json
+  // 的夹具源目录验证）。之所以不把这些文件也塞进上面主流程的实例，见 primaryFiles 那段注释。
+  for (const [mode, files] of altFilesByMode) {
+    const modeSd = new StyleDictionary({
+      source: [...primitiveFiles, ...files],
+      usesDtcg: true,
+      log: { verbosity: 'silent' },
+      platforms: { all: { transforms: [] } },
+    })
+    await modeSd.hasInitialized
+    const modeDict = await modeSd.getPlatformTokens('all')
+    const fileSet = new Set(files)
+    for (const token of modeDict.allTokens) {
+      if (!fileSet.has(token.filePath as string)) continue // 只要这批模式文件自己定义的路径，原始值层混进来的不算
+      const dotted = (token.path as string[]).join('.')
+      const entry = byPath.get(dotted)
+      if (!entry) {
+        throw new Error(`模式文件 ${token.filePath} 定义了设计变量 ${dotted}，但浅色（light）模式没有同名变量——模式只能覆盖已存在变量的取值，不能凭空新增`)
+      }
+      entry.modes = { ...entry.modes, [mode]: token.$value }
+    }
+  }
 
   const entryCssValue = (e: TokenEntry): string => cssValue(e.value, e.type, e.type === 'gradient' ? gradientAngleByPath.get(e.path) : undefined)
 
@@ -281,7 +359,17 @@ export async function build(options: BuildOptions): Promise<void> {
   // ── tokens.css：:root 下语义值 + 组件值（已解析，不出现原始值变量） ──
   const nonPrimitive = entries.filter((e) => e.tier !== 'primitive')
   const tokensCssLines = nonPrimitive.map((e) => `  ${e.cssVar}: ${entryCssValue(e)};`)
-  const tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
+  let tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
+
+  // ── 模式覆盖块（阶段 2 任务 4 需求 6）：真实源码今天没有任何非 light 模式文件，altModes 是空
+  // 集合，这个循环不会追加任何内容，tokensCss 与改动前逐字节一致；带 [data-theme="dark"] 之类
+  // 夹具的测试用来验证机制本身。只输出真的带这个模式取值的条目，不是所有非原始值变量都覆盖。
+  const altModes = new Set<string>()
+  for (const e of nonPrimitive) for (const m of Object.keys(e.modes ?? {})) if (m !== 'light') altModes.add(m)
+  for (const mode of [...altModes].sort()) {
+    const lines = nonPrimitive.filter((e) => e.modes && mode in e.modes).map((e) => `  ${e.cssVar}: ${cssValue(e.modes![mode], e.type)};`)
+    tokensCss += `\n[data-theme="${mode}"] {\n${lines.join('\n')}\n}\n`
+  }
 
   // ── primitives.css：只含原始值，供文档站设计变量页使用 ──────────
   // 用 entryCssValue（而不是直接调 2 参数的 cssValue）：渐变的 CSS 值需要第 3 个参数（角度），
@@ -595,6 +683,9 @@ export function buildFigmaWriteback(
       const angle = gradientAngleByPath.get(e.path)
       if (angle !== undefined) ext.angle = angle
     }
+    // 模式（阶段 2 任务 4 需求 6）：语义集合按 DTCG 惯例把非 $ 元数据收进 $extensions["com.ddmc"]，
+    // modes 跟 label/provisional/figmaPath 一样原样带过去，供设计负责人在 Figma 侧核对每个模式的取值。
+    if (e.modes) ext.modes = e.modes
     token.$extensions = { 'com.ddmc': ext }
 
     const target = COMPOSITE_TYPES.has(e.type) ? files.composite : files[e.tier]

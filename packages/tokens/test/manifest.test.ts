@@ -6,7 +6,16 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { loadTokenManifest, tokenEntrySchema, tokenManifestSchema, type TokenEntry, type TokenManifest } from '../src/manifest.js'
+import {
+  accessorRefPattern,
+  loadTokenManifest,
+  pathToAccessor,
+  segmentToCamel,
+  tokenEntrySchema,
+  tokenManifestSchema,
+  type TokenEntry,
+  type TokenManifest,
+} from '../src/manifest.js'
 
 const createdRoots: string[] = []
 function mkTmp(): string {
@@ -132,5 +141,58 @@ describe('tokenEntrySchema / tokenManifestSchema 可以单独复用做校验', (
     const entry = baseEntry({ path: 'a.b', type: 'color', value: '#fff', label: '标签' })
     expect(tokenEntrySchema.safeParse(entry).success).toBe(true)
     expect(tokenManifestSchema.safeParse({ version: 1, generatedAt: '', tokens: [entry] }).success).toBe(true)
+  })
+})
+
+// ── segmentToCamel / pathToAccessor（阶段 2 任务 4 需求 2）─────────────────────────────────
+// 从 packages/tokens/scripts/build.ts 挪过来、并导出成唯一一份：build.ts 生成 index.js 的
+// vars/values 嵌套对象键要用它，token-lint 的 TL_DEPRECATED、`pnpm tokens:migrate` 反过来要
+// 识别/改写源码里的 `vars.<path>` 引用，三处必须是同一份实现，否则会出现"改写了但 lint 认不出"
+// 或反过来的问题。
+describe('segmentToCamel：路径段转 vars/values 对象键', () => {
+  it('多词段：连字符转驼峰，首段不大写', () => {
+    expect(segmentToCamel('brand-subtle')).toBe('brandSubtle')
+    expect(segmentToCamel('sidebar-width')).toBe('sidebarWidth')
+  })
+  it('单段不变', () => {
+    expect(segmentToCamel('primary')).toBe('primary')
+    expect(segmentToCamel('9')).toBe('9')
+  })
+  it('例外：纯数字小数编码（如 "0-5"）保留连字符，不驼峰化成 "05"', () => {
+    expect(segmentToCamel('0-5')).toBe('0-5')
+    expect(segmentToCamel('1-5')).toBe('1-5')
+  })
+})
+
+describe('pathToAccessor：设计变量路径转 vars.<path> 的属性访问路径', () => {
+  it('逐段应用 segmentToCamel，用点号连接', () => {
+    expect(pathToAccessor('color.bg.brand-subtle')).toBe('color.bg.brandSubtle')
+    expect(pathToAccessor('space.9')).toBe('space.9')
+    expect(pathToAccessor('docs.sidebar-width')).toBe('docs.sidebarWidth')
+  })
+})
+
+describe('accessorRefPattern：匹配源码里对某个设计变量的 vars.* 属性访问', () => {
+  it('点号写法：vars.a.b.c', () => {
+    const re = accessorRefPattern('space.old')
+    const text = 'const m = vars.space.old'
+    const m = re.exec(text)
+    expect(m?.[0]).toBe('vars.space.old')
+  })
+  it('方括号写法（单引号/双引号均可）与点号写法混用', () => {
+    expect(accessorRefPattern('color.bg.brandSubtle').test("vars['color']['bg']['brandSubtle']")).toBe(true)
+    expect(accessorRefPattern('color.bg.brandSubtle').test('vars.color["bg"].brandSubtle')).toBe(true)
+  })
+  it('不误伤前缀相同但更长的属性名（词边界）', () => {
+    expect(accessorRefPattern('space.old').test('vars.space.oldSchool')).toBe(false)
+  })
+  it('不匹配无关的 vars 访问', () => {
+    expect(accessorRefPattern('space.old').test('vars.space.new')).toBe(false)
+  })
+  it('全局匹配：能在同一段文本里找到多处出现', () => {
+    const re = accessorRefPattern('space.old')
+    const text = 'vars.space.old + vars.space.old'
+    const matches = [...text.matchAll(re)]
+    expect(matches).toHaveLength(2)
   })
 })

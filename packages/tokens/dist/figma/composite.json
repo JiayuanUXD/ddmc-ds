@@ -219,7 +219,19 @@
           "label": "渐变·品牌",
           "provisional": true,
           "figmaPath": "gradient/brand",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#24D64E",
+                "position": 0
+              },
+              {
+                "color": "#2DBA59",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -241,7 +253,19 @@
           "label": "渐变·会员金",
           "provisional": true,
           "figmaPath": "gradient/member-gold",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFE4A1",
+                "position": 0
+              },
+              {
+                "color": "#E9BF5D",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -263,7 +287,19 @@
           "label": "渐变·会员绿",
           "provisional": true,
           "figmaPath": "gradient/member-green",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#128840",
+                "position": 0
+              },
+              {
+                "color": "#128840",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -285,7 +321,19 @@
           "label": "渐变·会员绿·深",
           "provisional": true,
           "figmaPath": "gradient/member-green-deep",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#075A57",
+                "position": 0
+              },
+              {
+                "color": "#071919",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -307,7 +355,19 @@
           "label": "渐变·促销橙",
           "provisional": true,
           "figmaPath": "gradient/promo-orange",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#FF9633",
+                "position": 0
+              },
+              {
+                "color": "#FF7A00",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -329,7 +389,19 @@
           "label": "渐变·促销红",
           "provisional": true,
           "figmaPath": "gradient/promo-red",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#FF5758",
+                "position": 0
+              },
+              {
+                "color": "#EF3D3E",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -351,7 +423,19 @@
           "label": "渐变·促销红·强",
           "provisional": true,
           "figmaPath": "gradient/promo-red-strong",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#FF5F5F",
+                "position": 0
+              },
+              {
+                "color": "#FF3333",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -373,7 +457,19 @@
           "label": "渐变·促销黄",
           "provisional": true,
           "figmaPath": "gradient/promo-yellow",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFC745",
+                "position": 0
+              },
+              {
+                "color": "#FFB51C",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }

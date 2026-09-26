@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "tsx scripts/build.ts",
+    "migrate": "tsx scripts/migrate.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },

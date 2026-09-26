@@ -151,6 +151,15 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(green500!.tier).toBe('primitive')
   })
 
+  it('语义颜色条目都带 modes.light（阶段 2 任务 4 需求 6：color.light.json 命名的模式文件）', () => {
+    const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
+    const textPrimary = manifest.tokens.find((t) => t.path === 'color.text.primary')
+    expect(textPrimary?.modes).toEqual({ light: textPrimary?.value })
+    // 没有模式后缀文件的普通阶梯变量不该带 modes 字段
+    const space9 = manifest.tokens.find((t) => t.path === 'space.9')
+    expect(space9?.modes).toBeUndefined()
+  })
+
   it('渐变变量还原 ddds 的真实角度与色标位置，不再统一按 90deg/两段生成（阶段 1 任务 1）', () => {
     const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
     // 语义层：按钮品牌渐变实测就是 90deg（bg-gradient-to-r），首尾各占 0%/100%
@@ -397,5 +406,137 @@ describe('build：原始值层的渐变也按角度与色标输出（阶段 2 �
         expect(css).not.toContain('undefined')
       },
     )
+  })
+})
+
+describe('build：弃用机制（阶段 2 任务 4 需求 2）', () => {
+  const DEPRECATED_RADIUS = {
+    ...OK_COLOR,
+    'semantic/dep-radius.json': {
+      radius: {
+        'dep-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } } },
+        'dep-old': {
+          $type: 'dimension',
+          $value: '{radius.dep-new}',
+          $extensions: { 'com.ddmc': { label: '旧圆角', deprecated: { replacedBy: 'radius.dep-new', since: '2.0' } } },
+        },
+      },
+    },
+  }
+
+  it('已弃用变量仍然输出：CSS 变量、Tailwind 主题键与工具类都在，取值与替代变量一致', async () => {
+    await withTmpBuild(DEPRECATED_RADIUS, (outDir) => {
+      const tokensCss = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+      expect(tokensCss).toContain('--radius-dep-new: 9px;')
+      expect(tokensCss).toContain('--radius-dep-old: 9px;')
+
+      // radius 走 Tailwind v4 的内置 --radius-* 主题命名空间：@theme 里声明了这个变量，
+      // rounded-<key> 工具类由 Tailwind 引擎自动生效，不像颜色/z/opacity 那样需要手写 @utility 块
+      // （真实的 dist/theme.css 里也找不到任何 "@utility rounded-*"，见 README「themeKey」一节）。
+      const themeCss = readFileSync(join(outDir, 'theme.css'), 'utf8')
+      expect(themeCss).toContain('--radius-dep-new: 9px;')
+      expect(themeCss).toContain('--radius-dep-old: 9px;')
+
+      const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+      const byPath = new Map(manifest.tokens.map((t: { path: string }) => [t.path, t]))
+      const oldEntry = byPath.get('radius.dep-old') as { deprecated?: unknown; utilities?: string[]; themeKey?: unknown }
+      expect(oldEntry.deprecated).toEqual({ replacedBy: 'radius.dep-new', since: '2.0' })
+      expect(oldEntry.utilities).toEqual(['rounded-dep-old'])
+      expect(oldEntry.themeKey).toEqual({ namespace: 'radius', key: 'dep-old' })
+      const newEntry = byPath.get('radius.dep-new') as { deprecated?: unknown }
+      expect(newEntry.deprecated).toBeUndefined()
+    })
+  })
+
+  it('已弃用变量的取值与替代变量的解析结果不一致时报中文错误，点名两个路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'semantic/dep-radius-bad.json': {
+        radius: {
+          'bad-new': { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '新圆角' } } },
+          'bad-old': {
+            $type: 'dimension',
+            $value: '10px',
+            $extensions: { 'com.ddmc': { label: '旧圆角', deprecated: { replacedBy: 'radius.bad-new', since: '2.0' } } },
+          },
+        },
+      },
+    }).toThrow(/radius\.bad-old[\s\S]*radius\.bad-new|radius\.bad-new[\s\S]*radius\.bad-old/)
+  })
+
+  it('弃用信息指向的替代变量在清单里不存在时报中文错误', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'semantic/dep-radius-dangling.json': {
+        radius: {
+          orphan: {
+            $type: 'dimension',
+            $value: '9px',
+            $extensions: { 'com.ddmc': { label: '孤儿圆角', deprecated: { replacedBy: 'radius.does-not-exist', since: '2.0' } } },
+          },
+        },
+      },
+    }).toThrow(/radius\.orphan[\s\S]*radius\.does-not-exist/)
+  })
+})
+
+describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
+  it('<名>.<模式>.json：light 模式随主流程解析写入 :root，tokens.json 对应条目带 modes.light，没有额外的 [data-theme] 覆盖块', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/widget.light.json': {
+          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).toContain('--widget-bg: #123456;')
+        expect(css).not.toContain('[data-theme=')
+
+        const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+        const entry = manifest.tokens.find((t: { path: string }) => t.path === 'widget.bg')
+        expect(entry.modes).toEqual({ light: '#123456' })
+      },
+    )
+  })
+
+  it('额外的非 light 模式文件（如 .dark.json）：取值合并进同路径条目的 modes，追加 [data-theme="<模式>"] 覆盖块，不影响 :root 与其它产物', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/widget.light.json': {
+          widget: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+        },
+        'semantic/widget.dark.json': {
+          widget: { bg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '示例·背景（深色）' } } } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).toContain(':root {\n  --widget-bg: #123456;\n}')
+        expect(css).toContain('[data-theme="dark"] {\n  --widget-bg: #000000;\n}')
+
+        const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+        const entry = manifest.tokens.find((t: { path: string }) => t.path === 'widget.bg')
+        expect(entry.modes).toEqual({ light: '#123456', dark: '#000000' })
+
+        const semantic = JSON.parse(readFileSync(join(outDir, 'figma/semantic.json'), 'utf8'))
+        const token = semantic.widget.bg as { $extensions: { 'com.ddmc': { modes?: unknown } } }
+        expect(token.$extensions['com.ddmc'].modes).toEqual({ light: '#123456', dark: '#000000' })
+      },
+    )
+  })
+
+  it('非 light 模式文件定义了浅色模式里不存在的路径时报中文错误', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'semantic/widget2.light.json': {
+        widget2: { bg: { $type: 'color', $value: '#123456', $extensions: { 'com.ddmc': { label: '示例·背景' } } } },
+      },
+      'semantic/widget2.dark.json': {
+        widget2: { fg: { $type: 'color', $value: '#000000', $extensions: { 'com.ddmc': { label: '只在深色定义，应该报错' } } } },
+      },
+    }).toThrow(/widget2\.fg/)
   })
 })

@@ -39,6 +39,58 @@ export interface TokenManifest {
   tokens: TokenEntry[]
 }
 
+// ── vars/values 属性访问路径（阶段 2 任务 4 需求 2：弃用机制）──────────────────────────────
+// segmentToCamel/pathToAccessor 原来只是 packages/tokens/scripts/build.ts 里的本地函数，
+// build.ts 用它把设计变量路径段（如 "brand-subtle"）转成 index.js 里 vars/values 嵌套对象的
+// 属性名（"brandSubtle"）。token-lint 的 TL_DEPRECATED 要反过来识别源码里 `vars.<path>` 这种
+// 引用是不是指向一个已弃用变量，`pnpm tokens:migrate` 要把它改写成替代变量的访问路径——三处
+// 必须用同一份"路径 → 访问器"算法，否则会出现"改写了但 lint 认不出"（或反过来）的不一致，
+// 所以挪到这里（唯一定义处）由三处共用，而不是 token-lint/migrate 各自再实现一份容易跑偏的版本。
+//
+// 与 docs/conventions/naming.md §2.6 一致：段内连字符转驼峰。例外：像 "0-5" 这样纯数字的小数
+// 编码（naming.md §2.3：小数点换成连字符）驼峰化后会变成难以辨认的 "05"，保留连字符更清楚地
+// 保留其含义（此时段名本身不是多词标识符，不存在真正的驼峰需求）。
+export function segmentToCamel(seg: string): string {
+  if (/^\d+-\d+$/.test(seg)) return seg
+  return seg
+    .split('-')
+    .map((part, i) => (i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
+    .join('')
+}
+
+/** 设计变量路径（"color.bg.brand-subtle"）转成 vars/values 对象的属性访问路径
+ * （"color.bg.brandSubtle"）：逐段应用 segmentToCamel，用点号连接。 */
+export function pathToAccessor(path: string): string {
+  return path.split('.').map(segmentToCamel).join('.')
+}
+
+const escapeRegExpChars = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * 给定一个 vars/values 访问路径（pathToAccessor 的输出，如 "color.bg.brandSubtle"），构造一个
+ * 能在源码文本里匹配 `vars.<path>` 引用的全局正则——点号写法（`vars.color.bg.brandSubtle`）与
+ * 方括号写法（`vars['color']['bg']['brandSubtle']`，单双引号皆可）混用都能识别，每段结尾都是
+ * 词边界（`\b`），不会把 `vars.space.oldSchool` 误判成对 `vars.space.old` 的引用。
+ *
+ * token-lint 的 TL_DEPRECATED（发现引用就报警告）与 `pnpm tokens:migrate`（发现引用就改写成
+ * 替代路径）共用这一份识别逻辑；不支持整段用变量表达式当键（如 `vars[key]`）——那种写法本来
+ * 就没法静态改写，只能人工处理，两处调用方对此都没有例外。
+ */
+export function accessorRefPattern(accessor: string, flags = 'g'): RegExp {
+  // 方括号两侧的引号不要求成对（用 \1 反向引用会按"整条正则里第几个捕获组"编号，多段拼接后
+  // 后面每一段的引号组都不是全局第 1 个，写死 \1 会指向前一段的捕获组，混用点号/方括号、
+  // 混用单双引号时就会误判失配）——这里只做启发式扫描，不是严格的 JS 语法校验，两侧引号
+  // 允许不同字符，换来不必为每一段动态计算反向引用编号。
+  const body = accessor
+    .split('.')
+    .map((seg) => {
+      const esc = escapeRegExpChars(seg)
+      return `(?:\\.${esc}\\b|\\[['"]${esc}['"]\\])`
+    })
+    .join('')
+  return new RegExp(`\\bvars${body}`, flags)
+}
+
 // ── zod 校验：字段约束与阶段 1 起在 packages/tokens/test/build.test.ts、
 // tools/token-lint/src/config.ts 里各自维护的校验保持一致，这里合并成唯一一份 ──────────────
 const themeKeySchema = z.object({ namespace: z.string().min(1), key: z.string().min(1) })
