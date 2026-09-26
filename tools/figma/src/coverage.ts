@@ -31,6 +31,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { loadDecisions, type Decision } from '@ddmc-ds/governance'
+import { loadTokenManifest, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { alphaWithin } from './cluster.js'
 import { colorKey, deltaEHex, round2 } from './color.js'
 import { shadowKey } from './extract/effects.js'
@@ -45,32 +46,14 @@ import type {
 
 const EPS = 1e-9
 
-// ── 设计变量清单：按需复制的最小形状（同 tools/governance/src/seeds-phase1.ts、
-// packages/page/scripts/manifest.ts 的既有做法——各处按需复制字段，不建立包依赖）。
-// tier/deprecated 按共享接口 D 声明为阶段 2 任务 4 才会写入的字段，这里用 string/可选字段做
-// 前向兼容：任务 4 落地前，真实数据里 tier 只会是 primitive/semantic/component、deprecated 恒为
-// undefined，判定逻辑已经按「以防万一」写好。
-export interface TokenEntry {
-  path: string
-  cssVar: string
-  tier: string
-  type: string
-  value: unknown
-  label: string
-  provisional: boolean
-  figmaPath: string
-  deprecated?: unknown
-}
-export interface TokenManifest {
-  version: number
-  generatedAt: string
-  tokens: TokenEntry[]
-}
-
-export function loadTokenManifest(path: string): TokenManifest {
-  if (!existsSync(path)) throw new Error(`找不到设计变量清单：${path}，请先运行 pnpm tokens:build`)
-  return JSON.parse(readFileSync(path, 'utf8')) as TokenManifest
-}
+// ── 设计变量清单：改用 @ddmc-ds/tokens/manifest 的唯一定义（阶段 2 任务 4 需求 4） ──────────
+// 此前这里按需复制了一份 TokenEntry/TokenManifest 形状与一个不做校验的 loadTokenManifest，
+// tier/deprecated 用 string/可选字段手动做「前向兼容」；现在改成直接用共享的类型与校验过的
+// loadTokenManifest，tier 已经是真正的 'primitive' | 'semantic' | 'component' | 'app' 枚举，
+// deprecated/modes 也是共享接口 D 里定义好的形状，不用再自己猜。继续原样导出这两个类型与
+// loadTokenManifest，本文件其余代码与 test/coverage.test.ts 都不用跟着改导入路径。
+export type { TokenEntry, TokenManifest }
+export { loadTokenManifest }
 
 /** dist/figma/composite.json：typography/shadow/gradient 的回写文件，渐变角度只在这里 */
 export function loadFigmaComposite(path: string): unknown {

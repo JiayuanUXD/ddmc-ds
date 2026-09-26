@@ -52,6 +52,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { ZodRawShape } from 'zod'
 import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
+import { loadTokenManifest, type ThemeKey, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractEvent, ContractFigmaRef, ContractVariant } from '@ddmc-ds/ui/contracts'
 import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
@@ -87,37 +88,14 @@ function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: 
   return { root, outDir, tokensPath }
 }
 
-// ── 设计变量清单（复制自 tokens 包，需求 3；themeKey 是共享接口 A 阶段 1 新增字段） ──────
-// 三个类型与 buildTokenIndex/resolveThemeKeyClass 都导出：manifest.test.ts 的 space/size 归属
-// 单元测试（final-fix D2 需求 1）直接构造一份最小 TokenManifest 夹具喂给 buildTokenIndex，
-// 不用整个走一遍"生成 dist-manifest/ 再读文件"的 CLI 集成测试流程。
-export interface ThemeKey {
-  namespace: string
-  key: string
-}
-export interface TokenEntry {
-  path: string
-  cssVar: string
-  tier: 'primitive' | 'semantic' | 'component'
-  type: string
-  value: unknown
-  label: string
-  description?: string
-  provisional: boolean
-  figmaPath: string
-  utilities?: string[]
-  themeKey?: ThemeKey
-}
-export interface TokenManifest {
-  version: number
-  generatedAt: string
-  tokens: TokenEntry[]
-}
-
-function loadTokenManifest(path: string): TokenManifest {
-  if (!existsSync(path)) throw new Error(`找不到设计变量清单：${path}，请先运行 pnpm tokens:build`)
-  return JSON.parse(readFileSync(path, 'utf8')) as TokenManifest
-}
+// ── 设计变量清单：改用 @ddmc-ds/tokens/manifest 的唯一定义（阶段 2 任务 4 需求 4） ──────────
+// 此前这里各自复制一份 ThemeKey/TokenEntry/TokenManifest 形状、自己写一个不做格式校验的
+// loadTokenManifest；现在改成直接引用共享类型与经过 zod 校验的 loadTokenManifest（顶部 import），
+// 格式错误时能报出具体哪个字段不对，不再是"能 JSON.parse 就当合法"。继续原样导出这三个类型：
+// manifest.test.ts 的 space/size 归属单元测试（final-fix D2 需求 1）直接构造一份最小
+// TokenManifest 夹具喂给 buildTokenIndex，不用整个走一遍"生成 dist-manifest/ 再读文件"的
+// CLI 集成测试流程，导入路径不用跟着改。
+export type { ThemeKey, TokenEntry, TokenManifest }
 
 // ── 「用到的设计变量」：类名 token 匹配 utilities，vars. 访问路径匹配 path ─────────
 // （listComponentDirs/buildContractDirIndex/readDirSourceText/extractStringLiterals 已抽到

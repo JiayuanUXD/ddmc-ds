@@ -1,23 +1,17 @@
-// 设计变量清单（共享接口 A）：直接导入构建产物 tokens.json，按类别切片给四个设计变量子页使用。
-// 类别按变量路径的第一段划分——color.*、text.*（语义组合文字样式）、space.*（语义间距阶梯）、
-// radius.*、shadow.*；component 层的同类值（如 button.label-md 也是 typography）不计入全局阶梯页，
-// 它们随各自组件出现在组件页的「用到的设计变量」里。
+// 设计变量清单（共享接口 A/D）：直接导入构建产物 tokens.json（浏览器端用 Vite 的 JSON 导入，
+// 不能用 @ddmc-ds/tokens/manifest 的 loadTokenManifest()——那是读本地文件系统的 node 入口），
+// 按类别切片给四个设计变量子页使用。类别按变量路径的第一段划分——color.*、text.*（语义组合文字
+// 样式）、space.*（语义间距阶梯）、radius.*、shadow.*；component 层的同类值（如 button.label-md
+// 也是 typography）不计入全局阶梯页，它们随各自组件出现在组件页的「用到的设计变量」里。
+//
+// TokenEntry/TokenManifest 类型改用 @ddmc-ds/tokens/manifest 的唯一定义（阶段 2 任务 4 需求 4），
+// 不再自己维护一份副本；只 `import type`，会被完全擦除（tsconfig 开了 verbatimModuleSyntax），
+// 不会把该模块的 node:fs 读取逻辑打进文档站的浏览器构建产物。
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
+import type { TokenEntry as SharedTokenEntry } from '@ddmc-ds/tokens/manifest'
 
-export type TokenTier = 'primitive' | 'semantic' | 'component'
-
-export interface TokenEntry {
-  path: string
-  cssVar: string
-  tier: TokenTier
-  type: string
-  value: unknown
-  label: string
-  description?: string
-  provisional: boolean
-  figmaPath: string
-  utilities?: string[]
-}
+export type TokenTier = SharedTokenEntry['tier']
+export type TokenEntry = SharedTokenEntry
 
 export interface TypographyValue {
   fontFamily: string

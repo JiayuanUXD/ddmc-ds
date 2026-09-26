@@ -16,10 +16,23 @@ afterEach(() => {
   for (const dir of createdRoots.splice(0)) rmSync(dir, { recursive: true, force: true })
 })
 
-function writeManifest(root: string, tokens: Array<{ path: string; provisional: boolean }>): void {
+// @ddmc-ds/tokens/manifest 的 loadTokenManifest() 现在用 zod 校验完整结构（阶段 2 任务 4 需求 4），
+// 这里补全 cssVar/type/value/label/figmaPath 等必填字段——调用方只需要关心测试真正在意的
+// path/provisional（以及偶尔要覆盖的 tier，用来测 app 级别的排除规则）。
+function writeManifest(root: string, tokens: Array<{ path: string; provisional: boolean; tier?: string }>): void {
   const dir = join(root, 'packages', 'tokens', 'dist')
   mkdirSync(dir, { recursive: true })
-  writeFileSync(join(dir, 'tokens.json'), JSON.stringify({ version: 1, generatedAt: '2026-09-25T00:00:00.000Z', tokens }))
+  const fullTokens = tokens.map((t) => ({
+    path: t.path,
+    cssVar: `--${t.path.replace(/\./g, '-')}`,
+    tier: t.tier ?? 'semantic',
+    type: 'color',
+    value: '#000000',
+    label: `标签·${t.path}`,
+    provisional: t.provisional,
+    figmaPath: t.path.replace(/\./g, '/'),
+  }))
+  writeFileSync(join(dir, 'tokens.json'), JSON.stringify({ version: 1, generatedAt: '2026-09-25T00:00:00.000Z', tokens: fullTokens }))
 }
 
 describe('loadProvisionalPaths', () => {
@@ -42,6 +55,16 @@ describe('loadProvisionalPaths', () => {
     const root = mkTmp()
     writeManifest(root, [{ path: 'color.text.primary', provisional: false }])
     expect(loadProvisionalPaths(root)).toEqual([])
+  })
+
+  it('app 级别的变量即使标了 provisional: true 也不计入名单（阶段 2 任务 4 需求 1）', () => {
+    const root = mkTmp()
+    writeManifest(root, [
+      { path: 'color.text.primary', provisional: true },
+      { path: 'docs.sidebar-width', provisional: true, tier: 'app' },
+      { path: 'viewer.toolbar-height', provisional: true, tier: 'app' },
+    ])
+    expect(loadProvisionalPaths(root)).toEqual(['color.text.primary'])
   })
 })
 

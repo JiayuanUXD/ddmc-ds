@@ -5,12 +5,14 @@
 // 读取函数：每次 `pnpm governance seed --phase 1`（内部用 tsx 重新执行 cli.ts）都会重新
 // 读一遍 packages/tokens/dist/tokens.json，取当时的真实数据。
 //
-// 找不到清单（比如还没跑过 pnpm tokens:build）时抛中文错误，错误文案与
-// packages/page/scripts/manifest.ts 的 loadTokenManifest 保持一致，避免同一种失败在
-// 仓库里有两种不同的提示。
-import { existsSync, readFileSync } from 'node:fs'
+// 找不到清单（比如还没跑过 pnpm tokens:build）或格式不对时抛中文错误：读取与校验统一交给
+// `@ddmc-ds/tokens/manifest` 的 `loadTokenManifest()`（阶段 2 任务 4 需求 4），不再自己
+// JSON.parse + 声明一份按需复制的 TokenManifest 类型——这里此前的报错文案与
+// packages/page/scripts/manifest.ts 手写的版本凑巧一致，现在改成两边都调同一个函数，
+// 不会再出现"同一种失败、仓库里两种提示"的情况。
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadTokenManifest } from '@ddmc-ds/tokens/manifest'
 import type { PendingItem } from './pending.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -18,26 +20,12 @@ const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 /** packages/tokens 构建产物中设计变量清单的相对路径（相对仓库根目录） */
 export const TOKENS_MANIFEST_REL = 'packages/tokens/dist/tokens.json'
 
-// 只声明本文件用得到的字段；完整形状见 @ddmc-ds/tokens 的构建脚本与
-// packages/page/scripts/manifest.ts 的 TokenEntry（那边同样是按需复制，不建立包依赖）。
-interface TokenManifestEntry {
-  path: string
-  provisional: boolean
-}
-interface TokenManifest {
-  tokens: TokenManifestEntry[]
-}
-
-function loadTokenManifest(root: string): TokenManifest {
-  const file = join(root, TOKENS_MANIFEST_REL)
-  if (!existsSync(file)) throw new Error(`找不到设计变量清单：${file}，请先运行 pnpm tokens:build`)
-  return JSON.parse(readFileSync(file, 'utf8')) as TokenManifest
-}
-
-/** 读取当前标记为 provisional: true 的设计变量路径，按字母序排列 */
+/** 读取当前标记为 provisional: true 的设计变量路径，按字母序排列。
+ * app 级别（文档站/导出查看器自用，阶段 2 任务 4 需求 1）不计入这份待确认名单——它们不对应任何
+ * Figma 节点，不需要设计负责人逐条复核取值，即便源文件里仍标了 provisional: true。 */
 export function loadProvisionalPaths(root: string = REPO_ROOT): string[] {
-  const manifest = loadTokenManifest(root)
-  return manifest.tokens.filter((t) => t.provisional).map((t) => t.path).sort()
+  const manifest = loadTokenManifest(join(root, TOKENS_MANIFEST_REL))
+  return manifest.tokens.filter((t) => t.provisional && t.tier !== 'app').map((t) => t.path).sort()
 }
 
 /** 构造阶段 1 的 tokens.provisional 待确认项：summary 写数量，detail 按行列出全部路径 */
