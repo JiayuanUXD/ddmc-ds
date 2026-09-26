@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | 0 普查与规范 | 总体方案 §9 | `plans/2026-09-24-phase0-census.md` | `.superpowers/sdd/2026-09-24-phase0-census/progress.md` | 代码任务 1–12、最终评审与修复完成（198 个测试）；2 处遗留问题并入阶段 1 Task 2；Task 13–14 待令牌 |
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
-| 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | `.superpowers/sdd/2026-09-26-phase2-tokens/progress.md` | **完成 + 5 条 final-fix 修复跑道，待设计负责人复核**（2026-09-27）：8 个任务；令牌未到位，改用离线「代理普查」（Figma 设计上下文 + 旧仓库源码）计算覆盖率，final-fix 后 **99.67%**（验收目标 ≥95%；按层级拆分：语义变量 1652 次、阶段 1 组件层 24 次、阶段 2 新增组件层 84 次、例外 53 次；不计阶段 2 新增组件层则为 95.05%；计数按代码位置、两个来源可能各计一次、无法解析的取值算未覆盖，完整口径与拆解见验收记录 §1.2）；设计变量 394→519 个；新增弃用流程、模式结构、`app` 级别分层、文档站设计变量栏目全量；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含代为决定汇总、final-fix E 更新的决定汇总 v2、治理 `resolve`/`check` 使用说明）；令牌到位后需用 `pnpm census run` 重算覆盖率 |
-| 3 基础组件 | 待写 | 待写 | — | 未开始 |
+| 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
+| 3 基础组件 | 待写 | 待写 | — | 下一步 |
 | 4 业务组件与楼层 | 待写 | 待写 | — | 未开始 |
 | 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始 |
 
@@ -38,3 +38,13 @@
 | 3（阻塞于阶段 0 REST 普查，重新明确推迟，final-fix E） | 卡片圆角改用 Squircle——阻塞：需要阶段 0 的真实 REST 普查测出 `cornerSmoothing`（圆角平滑度）字段后才能定参数；代理普查的两个离线来源（Figma 设计上下文文本、旧仓库源码）都不带这个字段，只有 Figma REST 接口才提供（见 `census/proxy/README.md`「限制」）。阶段 2 未做，不是遗漏，是明确等待 Figma 令牌到位、跑一次 `pnpm census run` 之后再排期到阶段 3。 |
 | 3 | 半屏面板关闭按钮的触控面积；角标数字格式重复实现（随徽标组件统一）；列表行（Cell）的交互结构问题；`knownComponentNames` 两处推导合并；契约 `status` 如实标注；契约里的 `className`/回调参数的去留；事件载荷 schema、类型化 `emit`、状态带中文名；未知 Tailwind 类名检查（TL_UNKNOWN）；清单扫描改为契约声明源码目录；未被使用的组件（Cell、TitleTag、Squircle）与促销栏手写标签（扩展 Tag） |
 | 4/5 | 页面模型：骨架级事件与动作（标题栏搜索/分享/购物车、一级页 Tab 栏）、楼层显隐、按楼层类型生成的编辑器补全 schema；导出前无头渲染所有状态并检查缺图标/问题；浮层关闭动画；主图锚点切换 |
+
+## 阶段 2 遗留到后续阶段的事项（最终评审与修复轮裁定）
+
+| 阶段 | 事项 |
+|---|---|
+| 3 | 覆盖率：组件值在间距/圆角/透明度/渐变类别也按 `componentMap` 归属，替代例外 `exception.component-scoped-values-outside-category-matching`；补全 `componentMap`，替代例外 `exception.insufficient-attribution-evidence`；预先登记的组件值改用结构化的「计划组件」元数据（现在从说明文字里解析阶段），组件契约定稿时按弃用流程改名 |
+| 3 | 代码重复：三处颜色解析、文档站复制的覆盖率类型与普查目录选择、ddds 适配器未复用 token-lint 的扫描器 |
+| 3 | 文档站 693 KB 的图标共享包（按需加载或子集） |
+| REST 普查到位后 | 重跑普查与覆盖率；清理只在代理普查里出现的例外键（覆盖率对「已接受但普查里已不存在」的例外给出提示）；`#FAFAFC` 归并到卡片白是否抹掉层次需设计负责人确认；平滑度普查后决定卡片圆角是否改用 Squircle |
+| 回写 Figma 时 | `tokens:compare-figma` 支持斜杠写法的别名、`Primitives` 等集合名、DTCG 2025 的对象取值、多模式子树；字族回写给 Figma 时只写字族名（Figma 不能绑定 CSS 字体栈） |
