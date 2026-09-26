@@ -1,0 +1,19 @@
+{
+  "frenzy-price-tag": {
+    "badge-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#FF8080", "position": 0 },
+        { "color": "{color.red.500}", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢价标签·抢角标底色渐变",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，src/components/疯抢价标签/疯抢价标签.tsx 第 10 行，第二个色标精确对应 color.red.500，源码注释标为「Figma 专属值」）。对应 CLAUDE.md 组件索引「疯抢价标签」（今日疯抢场次专属价格标签），规划阶段 3 落地。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，未在此单独登记"
+    }
+  }
+}

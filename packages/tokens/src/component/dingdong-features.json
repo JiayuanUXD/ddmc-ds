@@ -1,0 +1,67 @@
+{
+  "dingdong-features": {
+    "activity-button-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "4px",
+        "spread": "0px",
+        "color": "rgba(0,0,0,0.3)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·活动入口按钮投影",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，src/components/叮咚特色/叮咚特色.tsx 第 32 行）。「叮咚特色」是首页模块，规划阶段 4 落地"
+    },
+    "activity-button-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(255,49,51,0.9)", "position": 0 },
+        { "color": "rgba(236,18,18,0.9)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·活动入口按钮底色渐变",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，第 27 行；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按 ddds 原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地"
+    },
+    "card-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#F5F5F5", "position": 0 },
+        { "color": "#FDFDFD", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·卡片浅灰渐变底",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，第 59 行）；规划阶段 4 落地"
+    },
+    "activity-button-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.11}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·活动入口按钮文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），第 39 行）；规划阶段 4 落地"
+    }
+  }
+}

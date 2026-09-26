@@ -1,0 +1,15 @@
+{
+  "icon-grid": {
+    "card-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.97)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·卡片底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「金刚位」宫格卡片背景 rgba(255,255,255,0.97)，src/components/金刚位/金刚位.tsx 第 174 行）。「金刚位」是总体架构方案 §4.3 首页模块之一，规划阶段 4 落地；此变量先按普查证据登记"
+    }
+  }
+}

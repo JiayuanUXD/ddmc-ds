@@ -1,0 +1,35 @@
+{
+  "ingredient-nutrition": {
+    "right-fade-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#FAFAFC", "position": 0 },
+        { "color": "rgba(250,250,252,0)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·右侧遮罩渐变",
+          "provisional": true,
+          "angle": 270
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」表格右侧渐隐提示，暗示可横向滚动）。对应 ddds「配料营养」楼层（src/blocks/配料营养/index.tsx），是同一个楼层在 Figma 侧与 ddds 实现侧的两个名字；规划阶段 4 落地"
+    },
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·标题文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。ddds「配料营养」楼层的同位置标题（第 43 行「标题样式」）没有显式设置字重，渲染为默认 400——与设计上下文给出的 600 不一致，按更接近设计意图的普查值登记，供阶段 4 核实并统一"
+    }
+  }
+}

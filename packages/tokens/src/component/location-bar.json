@@ -1,0 +1,58 @@
+{
+  "location-bar": {
+    "station-badge-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·站点角标底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记"
+    },
+    "badge-text": {
+      "$type": "color",
+      "$value": "#3F292A",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·免费菜徽章文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」右上角「免费菜」印章文字色 #3F292A，第 88 行，色板无精确对应）；规划阶段 3 落地"
+    },
+    "site-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·站点文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」站点角标文字：13px/14px，第 51 行）；规划阶段 3 落地"
+    },
+    "address-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.line-height.16}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·地址文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字：15px/16px、字重 medium，第 39 行）；规划阶段 3 落地"
+    }
+  }
+}

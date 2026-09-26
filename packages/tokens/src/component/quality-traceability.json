@@ -1,0 +1,81 @@
+{
+  "quality-traceability": {
+    "title-gradient-overlay": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(0,0,0,0.6)", "position": 0 },
+        { "color": "rgba(0,0,0,0.6)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·标题黑色叠加层",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，src/blocks/品控溯源/index.tsx 第 12 行；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例与 ddds 源码两处独立来源印证。「品控溯源」是商详楼层，规划阶段 4 落地"
+    },
+    "title-gradient-base": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#007B40", "position": 0 },
+        { "color": "#00924C", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·标题深绿底色",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（同 title-gradient-overlay 的底层深绿渐变 `linear-gradient(90deg, rgb(0,123,64) 0%, rgb(0,146,76) 100%)`，两个色标色板都无精确对应——与 color.green.700（#00992B）是不同的深绿，不可归并）；规划阶段 4 落地"
+    },
+    "card-bg-gradient-1": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(255,255,255,0.4)", "position": 0 },
+        { "color": "rgba(255,255,255,0.4)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·卡片白色叠加层",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，第 10 行；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地"
+    },
+    "card-bg-gradient-2": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#ECFEF3", "position": 0.31842 },
+        { "color": "#D9F9E5", "position": 1.0168 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·卡片浅绿底色",
+          "provisional": true,
+          "angle": -88.62
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（同 card-bg-gradient-1 的底层浅绿渐变 `linear-gradient(-88.62deg, rgb(236,254,243) 31.842%, rgb(217,249,229) 101.68%)`，第二个色标超过 100%，属于合法 CSS，已按原样还原）；规划阶段 4 落地"
+    },
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "0.6px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品控溯源·标题文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚品控 安心溯源」标题：13px/18px、字重 bold、字间距 0.6px；ddds 源码注释「Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似」，故字族沿用 font.family.base，与 ddds 实现一致，不新增未内置的字族）。设计上下文「Vega」实例（字族 Alimama FangYuanTi VF）与 ddds 源码（第 67 行）两处独立来源印证同一数值；规划阶段 4 落地"
+    }
+  }
+}

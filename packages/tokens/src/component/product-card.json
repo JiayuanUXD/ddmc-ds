@@ -1,0 +1,196 @@
+{
+  "product-card": {
+    "rank-badge-char-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.11}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单角标单字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，src/components/商品卡片/商品卡片.tsx 第 183 行；设计上下文「Content」与 ddds 源码两处独立来源印证）。对应 CLAUDE.md 组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，规划阶段 4 落地"
+    },
+    "order-count-text": {
+      "$type": "color",
+      "$value": "#B28E60",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·下单数/榜单文字金色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码注释「Figma 专属值 — 与色板无精确对应，定义为局部常量」，第 13 行 ORDER_COUNT_GOLD 常量，下单数与榜单横幅文字复用同一取值）；规划阶段 4 落地"
+    },
+    "rank-banner-bg": {
+      "$type": "color",
+      "$value": "{color.yellow.400-a10}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单横幅底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，第 296 行，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」与 ddds 源码两处独立来源印证"
+    },
+    "light-green-badge-bg": {
+      "$type": "color",
+      "$value": "#E6F8EC",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·浅绿角标底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品卡片」参考画布「Content」节点下的浅绿角标底色，色板无精确对应；ddds 源码里没有找到对应实现，可能是该画布展示的一个尚未在 ddds 落地的角标变体，登记后留待阶段 4 核实用途）"
+    },
+    "promo-text-border": {
+      "$type": "color",
+      "$value": "rgba(255,49,51,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·促销信息描边",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品卡片」促销信息文字框 30% 透明度红色描边）。普查原值 rgba(255,51,51,0.3)（#FF3333）与 color.red.500（#FF3133）的 ΔE2000=0.27，色相上是同一个红，只有透明度是全新的（现有 color.status.error/color.price.default 都是不透明的），取整按 color.red.500 的精确 RGB 登记，透明度保留普查给出的 0.3"
+    },
+    "green-cashback-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#0C6C4E", "position": 0 },
+        { "color": "#179849", "position": 0.5473 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·绿卡返现底色渐变",
+          "provisional": true,
+          "angle": -43.36
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，第 15 行，源码注释标为「Figma 专属值 — 与色板无精确对应」，两个色标都按字面量登记）；规划阶段 4 落地"
+    },
+    "frenzy-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#FF6031", "position": 0.1598 },
+        { "color": "#FF2E2E", "position": 0.9252 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·疯抢专享价底色渐变",
+          "provisional": true,
+          "angle": 221.6
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，第 16 行，Figma 专属值，色板无精确对应）；规划阶段 4 落地"
+    },
+    "image-badge-gradient-green": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#01784C", "position": 0.02 },
+        { "color": "#015F42", "position": 0.86 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片绿色角标渐变",
+          "provisional": true,
+          "angle": 105
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应 CLAUDE.md「商品卡片」三列布局；无 ddds 实现可比对，按普查原值登记）"
+    },
+    "image-badge-gradient-blue": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#3F72F2", "position": 0.18 },
+        { "color": "#265BE1", "position": 0.96 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片蓝色角标渐变",
+          "provisional": true,
+          "angle": 164
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，同 image-badge-gradient-green 出处（设计上下文「商品图-三」缩略角标），蓝色变体"
+    },
+    "image-badge-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0.5px",
+        "spread": "0px",
+        "color": "rgba(39,95,237,0.5)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片角标投影",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（设计上下文「商品图-三」图片角标的蓝色细投影，与 image-badge-gradient-blue 同属一个蓝色角标）"
+    },
+    "image-badge-text-style": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.17-39}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "-0.13px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」图片角标文字：13px/17.39px、字重 bold、字间距 -0.13px、字族 DdmcSans；17.39px 是 Figma 缩放后的非整数行高，按普查原值登记）"
+    },
+    "image-badge-mini-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.6-5}",
+        "lineHeight": "{font.line-height.6-55}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片缩略角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标上的极小号文字：6.5px/6.55px、字重 semibold）"
+    },
+    "image-badge-text": {
+      "$type": "color",
+      "$value": "#FF4E15",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右上角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右上角标文字色 #FF4E15，色板无精确对应）"
+    },
+    "image-tag-right-gap": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右侧标签间距",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右标签相关间距 69px，不在通用 dimension 阶梯里）"
+    }
+  }
+}

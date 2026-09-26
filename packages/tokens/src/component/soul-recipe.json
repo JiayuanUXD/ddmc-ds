@@ -1,0 +1,68 @@
+{
+  "soul-recipe": {
+    "cover-text-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "#C14500"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面艺术字投影",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱封面艺术字投影 `0 2px 0 rgb(193,69,0)`，src/blocks/灵魂菜谱/index.tsx 第 13 行，与既有 4 级中性灰阴影都不同色，属于装饰性艺术字描边效果）。「灵魂菜谱」是商详推荐楼层（对应设计上下文「推荐做法/灵魂菜谱」），规划阶段 4 随楼层落地"
+    },
+    "quote-text-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "4px",
+        "spread": "0px",
+        "color": "rgba(0,0,0,0.3)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·引语投影",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱卡「引语」文字投影 `0 0 4px rgba(0,0,0,0.3)`，第 14 行），用于叠在封面图上的白字保持可读性；规划阶段 4 落地"
+    },
+    "ingredient-bar-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(0,0,0,0.58)", "position": 0.0024 },
+        { "color": "rgba(0,0,0,0.05)", "position": 0.996 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·灵魂食材条渐变底",
+          "provisional": true,
+          "angle": 80.56
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变 `linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)`，第 12 行；设计上下文「灵魂食材」节点与 ddds 源码两处独立来源印证）；规划阶段 4 落地"
+    },
+    "cover-dim-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(0,0,0,0)", "position": 0.5 },
+        { "color": "rgba(0,0,0,0.3)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面底部压暗渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」菜谱封面底部压暗渐变 `linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)`，第 11 行，保证叠在封面图上的白字可读）；规划阶段 4 落地"
+    }
+  }
+}

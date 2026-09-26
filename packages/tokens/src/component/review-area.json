@@ -1,0 +1,95 @@
+{
+  "review-area": {
+    "star-empty-opacity": {
+      "$type": "number",
+      "$value": 0.3,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·未点亮星标透明度",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」星级展示里未点亮的星标先转灰阶再叠加 30% 透明度，src/blocks/评价区/index.tsx 第 106 行）。「评价区」是总体架构方案 §4.3 楼层示例之一，规划阶段 4 落地"
+    },
+    "review-card-fade-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#FAFAFC", "position": 0.2 },
+        { "color": "rgba(250,250,252,0)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·评价卡渐隐底色",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」单条评价卡背景自上而下渐隐为透明 `linear-gradient(180deg, rgba(250,250,252,1) 20%, rgba(250,250,252,0) 100%)`，第 14 行）；规划阶段 4 落地"
+    },
+    "rate-value-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·好评率数值",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」「近 1 个月好评率」后面的百分比数值：13px/18px、字重 medium、字族 DdmcSans，第 72 行）；规划阶段 4 落地"
+    },
+    "rate-label-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·好评率标签",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」「近 1 个月好评率」标签文字：12px/18px、字重 semibold，第 71 行）；规划阶段 4 落地"
+    },
+    "orange-tag-bg": {
+      "$type": "color",
+      "$value": "#FEF2E5",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·橙色标签底色（Figma 精确值）",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签的橙色变体没有对应的 <标签> 预设，源码注释明确写「<标签> 无橙色：Figma 底 #FEF2E5 / 字 #BE7022，取最接近 token accentGold.hover2 / accentGold.pressed」（src/blocks/评价区/index.tsx 第 47 行）——即 ddds 当时用近似色顶替，这里按 Figma 精确值登记，供阶段 4 迁移时改用精确值而不是近似值"
+    },
+    "orange-tag-text": {
+      "$type": "color",
+      "$value": "#BE7022",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·橙色标签文字（Figma 精确值）",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，与 orange-tag-bg 同一处 Figma 精确值（ddds 源码同一条注释），文字色 #BE7022"
+    },
+    "green-tag-bg": {
+      "$type": "color",
+      "$value": "#E8F9EE",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·绿色标签底色（Figma 精确值）",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签绿色变体复用了 <标签 类型=\"基本\" 颜色=\"绿色\"> 预设（第 46 行），但该预设底色与设计上下文标注的 Figma 精确值 #E8F9EE 有细微差异（ΔE 超出自动归并容差），按同 orange 变体的处理方式登记 Figma 精确值，供阶段 4 核实"
+    }
+  }
+}

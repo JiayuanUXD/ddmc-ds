@@ -1,0 +1,59 @@
+{
+  "product-image-tag-single": {
+    "bg-pink": {
+      "$type": "color",
+      "$value": "#FF4D7E",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·粉红底",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）。对应 CLAUDE.md 组件索引「商品图标签-单」，规划阶段 3 落地"
+    },
+    "bg-orange": {
+      "$type": "color",
+      "$value": "#FF6B35",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·橙色底",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，橙色底 #FF6B35（第 11 行）"
+    },
+    "bg-green": {
+      "$type": "color",
+      "$value": "#52C41A",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·绿色底",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，绿色底 #52C41A（第 13 行）"
+    },
+    "text-gray": {
+      "$type": "color",
+      "$value": "#8C8C8C",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底灰字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的文字色 #8C8C8C（第 15 行）"
+    },
+    "border-gray": {
+      "$type": "color",
+      "$value": "#D9D9D9",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底灰字描边",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "home-hero-info": {
+    "spec-chip-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.16}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首屏信息区·关联规格胶囊文字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「首屏信息区」关联规格胶囊文字：13px/16px，src/blocks/首屏信息区/index.tsx 第 61 行；选中态字重 medium 已由既有变量覆盖，这里登记的是未选中态的 regular）。「首屏信息区」是商详楼层，规划阶段 4 落地"
+    }
+  }
+}

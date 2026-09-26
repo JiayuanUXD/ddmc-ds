@@ -1,0 +1,38 @@
+{
+  "member-badge": {
+    "number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.9}",
+        "lineHeight": "{font.line-height.8}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "0.63px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员角标·年限数字",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（会员年限角标「3 年」这类文案里的数字部分：9px/8px、字重 bold、字间距 0.63px，字族沿用 DdmcSans）。两处独立来源印证同一样式：设计上下文专门的「会员角标」参考实例，以及 ddds「评价区」内部的会员年限子组件（src/blocks/评价区/index.tsx 第 39 行）。「会员角标」不在总体架构方案 §4.3 的组件示例名单里，但与「价格」「优惠券」同属会员/价格类展示，规划阶段 4 随业务组件一起落地；此变量先按普查证据登记"
+    },
+    "unit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.8}",
+        "lineHeight": "{font.line-height.8}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "0.56px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员角标·年限单位",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（会员年限角标里「年」这个单位字：8px/8px、字重 semibold、字间距 0.56px）。同 number-text，两处独立来源印证（设计上下文「会员角标」实例的行高 7.9px 与本变量差 0.1px，在 1px 归并容差内会自动命中）；规划阶段 4 落地"
+    }
+  }
+}

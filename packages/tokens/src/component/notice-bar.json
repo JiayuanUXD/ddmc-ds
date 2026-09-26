@@ -1,0 +1,20 @@
+{
+  "notice-bar": {
+    "text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·文案",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx 第 61 行）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条），规划阶段 3 落地"
+    }
+  }
+}
