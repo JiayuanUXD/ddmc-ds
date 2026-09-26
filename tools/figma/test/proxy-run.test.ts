@@ -183,4 +183,33 @@ describe('runProxyCensus — 旧仓库源码来源', () => {
     const color = outcome.result.values.find((v) => v.group === 'color' && v.key === '#FF3133')
     expect(color?.count).toBe(2)
   })
+
+  // final-fix-B3（I5）：_draft 楼层与 iOS mockup 组件不是产品 UI，config.json 的 exclude 字段应该
+  // 让它们整体跳出普查——即使它们的目录本身落在 include 范围内
+  it('config.json 的 exclude 排除 _draft 楼层与 iOS mockup 组件，其中的取值不计入普查', async () => {
+    const root = mkTmp('proxy-ddds-exclude-')
+    setupProxyDir(root)
+    const dddsRoot = join(root, 'ddds-copy')
+    mkdirSync(join(dddsRoot, 'src', 'blocks', '_draft', '紧凑搜索栏'), { recursive: true })
+    writeFileSync(join(dddsRoot, 'src', 'blocks', '_draft', '紧凑搜索栏', 'index.tsx'), 'export const x = <div className="bg-[#123456]" />\n')
+    mkdirSync(join(dddsRoot, 'src', 'components', '状态栏'), { recursive: true })
+    writeFileSync(join(dddsRoot, 'src', 'components', '状态栏', '状态栏.tsx'), 'export const y = <div className="bg-[#654321]" />\n')
+    mkdirSync(join(dddsRoot, 'src', 'components', '测试按钮'), { recursive: true })
+    writeFileSync(join(dddsRoot, 'src', 'components', '测试按钮', '测试按钮.tsx'), 'export const z = <div className="bg-[#FF3133]" />\n')
+    mkdirSync(join(root, 'census', 'proxy'), { recursive: true })
+    writeFileSync(
+      join(root, 'census', 'proxy', 'config.json'),
+      JSON.stringify({
+        dddsRoot,
+        include: ['src/components', 'src/blocks'],
+        exclude: ['src/blocks/_draft', 'src/components/状态栏', 'src/components/HomeIndicator', 'src/components/键盘'],
+      }),
+    )
+
+    const outcome = await runProxyCensus({ root, date: '2026-09-26', rules, structure: { minOccurrences: 2, minNodes: 2 }, log: () => {} })
+
+    expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#123456')).toBeUndefined()
+    expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#654321')).toBeUndefined()
+    expect(outcome.result.values.find((v) => v.group === 'color' && v.key === '#FF3133')).toBeDefined()
+  })
 })

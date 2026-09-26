@@ -1,4 +1,5 @@
 {
   "dddsRoot": "~/App/ddds",
-  "include": ["src/components", "src/blocks"]
+  "include": ["src/components", "src/blocks"],
+  "exclude": ["src/blocks/_draft", "src/components/状态栏", "src/components/HomeIndicator", "src/components/键盘"]
 }

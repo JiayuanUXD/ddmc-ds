@@ -56,8 +56,9 @@ function loadDesignContextTree(root: string): SourceTree | null {
 }
 
 /**
- * 代理普查的来源列表。目前只有设计上下文一个来源；旧仓库源码（ddds）由后续任务加入，
- * 届时在这里追加一个读取函数即可，run.ts、cli.ts 都不需要再改。
+ * 代理普查里，产出 FigmaNode 树（SourceTree）的来源列表——目前只有设计上下文一个。旧仓库源码
+ * （ddds）不在这里：它不还原节点树，直接产出取值记录（见下面的 loadDddsSource），走 analyze() 的
+ * extraOccurrences 通道，run.ts 里两个来源分别调用、各自的 SourceSummary 合并进同一份 sources.json。
  */
 const PROXY_LOADERS: ((root: string) => SourceTree | null)[] = [loadDesignContextTree]
 
@@ -70,17 +71,20 @@ export function loadProxySources(root: string): SourceTree[] {
 interface DddsConfig {
   dddsRoot: string
   include: string[]
+  /** final-fix-B3（I5）：不是产品 UI 的目录（_draft 楼层、iOS 系统组件 mockup），整体从普查排除 */
+  exclude: string[]
 }
 
-/** census/proxy/config.json：{ dddsRoot, include }；格式不对或文件不存在时返回 null（由调用方决定如何提示） */
+/** census/proxy/config.json：{ dddsRoot, include, exclude? }；格式不对或文件不存在时返回 null（由调用方决定如何提示） */
 function readDddsConfig(root: string): DddsConfig | null {
   const configPath = join(root, 'census', 'proxy', 'config.json')
   if (!existsSync(configPath)) return null
   try {
     const raw = JSON.parse(readFileSync(configPath, 'utf8')) as Partial<Record<string, unknown>>
     const include = Array.isArray(raw.include) ? raw.include.filter((x): x is string => typeof x === 'string' && x.length > 0) : []
+    const exclude = Array.isArray(raw.exclude) ? raw.exclude.filter((x): x is string => typeof x === 'string' && x.length > 0) : []
     if (typeof raw.dddsRoot !== 'string' || raw.dddsRoot.length === 0 || include.length === 0) return null
-    return { dddsRoot: raw.dddsRoot, include }
+    return { dddsRoot: raw.dddsRoot, include, exclude }
   } catch {
     return null
   }
@@ -122,7 +126,7 @@ export function loadDddsSource(root: string, log: (message: string) => void): Dd
     log(`提示：找不到旧仓库源码目录 ${dddsRoot}，跳过「${DDDS_SOURCE_LABEL}」这个来源，本次普查只使用设计上下文。`)
     return null
   }
-  const occurrences = scanDddsSource(dddsRoot, config.include, log)
+  const occurrences = scanDddsSource(dddsRoot, config.include, log, config.exclude)
   const version = dddsVersion(dddsRoot)
   return {
     occurrences,

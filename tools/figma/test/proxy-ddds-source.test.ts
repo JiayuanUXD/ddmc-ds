@@ -665,6 +665,35 @@ describe('scanDddsSource — Fix round 2：JSX 祖先字重继承', () => {
   })
 })
 
+describe('scanDddsSource — final-fix-B3：exclude 排除目录', () => {
+  // B3（I5）：ddds 的 _draft 楼层与 iOS 系统组件 mockup（状态栏/HomeIndicator/键盘）不是产品 UI，
+  // 不应该进入代理普查。exclude 是相对 dddsRoot 的路径列表，与 include 同一套写法
+  it('exclude 命中的目录整体跳过，不影响 include 下其它目录的扫描', () => {
+    const root = mkTmp('ddds-exclude-')
+    write(root, 'src/blocks/_draft/紧凑搜索栏/index.tsx', "export const x = <div className=\"bg-[#FF3133]\" />")
+    write(root, 'src/blocks/促销栏/index.tsx', "export const y = <div className=\"bg-[#00B740]\" />")
+    const occ = scanDddsSource(root, ['src/blocks'], () => {}, ['src/blocks/_draft'])
+    expect(occ.map((o) => o.key)).toEqual(['#00B740'])
+  })
+
+  it('可以同时排除多个目录（iOS mockup 组件：状态栏/HomeIndicator/键盘）', () => {
+    const root = mkTmp('ddds-exclude-mockup-')
+    write(root, 'src/components/状态栏/状态栏.tsx', "export const a = <div className=\"bg-[#FFFFFF]\" />")
+    write(root, 'src/components/HomeIndicator/HomeIndicator.tsx', "export const b = <div className=\"bg-[#000000]\" />")
+    write(root, 'src/components/键盘/键盘.tsx', "export const c = <div className=\"bg-[#F5F5F5]\" />")
+    write(root, 'src/components/按钮/按钮.tsx', "export const d = <div className=\"bg-[#00B740]\" />")
+    const occ = scanDddsSource(root, ['src/components'], () => {}, ['src/components/状态栏', 'src/components/HomeIndicator', 'src/components/键盘'])
+    expect(occ.map((o) => o.key)).toEqual(['#00B740'])
+  })
+
+  it('不传 exclude 时行为不变（默认空数组，向后兼容）', () => {
+    const root = mkTmp('ddds-exclude-default-')
+    write(root, 'src/components/按钮/按钮.tsx', "export const x = <div className=\"bg-[#FF3133]\" />")
+    const occ = scanDddsSource(root, ['src/components'])
+    expect(occ.map((o) => o.key)).toEqual(['#FF3133'])
+  })
+})
+
 describe('scanDddsSource — 边界情况', () => {
   it('ddds 根目录不存在时返回空数组，不报错', () => {
     const root = mkTmp('ddds-missing-')

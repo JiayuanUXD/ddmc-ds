@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, type Dirent } from 'node:fs'
-import { extname, join, relative } from 'node:path'
+import { extname, join, relative, sep } from 'node:path'
 import ts from 'typescript'
 import { colorKey, colorValue, round2 } from '../color.js'
 import { shadowKey } from '../extract/effects.js'
@@ -23,9 +23,19 @@ const SKIP_DIR_NAMES = /^(__tests__|__mocks__|node_modules|\.git)$/i
 const SKIP_DIR_KEYWORD = /demo|stories/i
 const SKIP_FILE_RE = /\.(test|spec|stories|demo)\.[^./]+$/i
 
-function collectFiles(root: string, include: string[]): string[] {
+/**
+ * final-fix-B3（I5）：某个目录是否落在 exclude 列表里——目录本身，或 exclude 项的子目录都算命中
+ * （用 `+ sep` 保证前缀匹配不会误伤同名前缀的兄弟目录，如排除 `foo` 不应该连带排除 `foo-bar`）。
+ */
+function isExcluded(dir: string, excludeDirs: string[]): boolean {
+  return excludeDirs.some((ex) => dir === ex || dir.startsWith(ex + sep))
+}
+
+function collectFiles(root: string, include: string[], exclude: string[] = []): string[] {
   const out: string[] = []
+  const excludeDirs = exclude.map((e) => join(root, e))
   const visit = (dir: string): void => {
+    if (isExcluded(dir, excludeDirs)) return
     let entries: Dirent[]
     try {
       entries = readdirSync(dir, { withFileTypes: true })
@@ -58,11 +68,13 @@ function makeSourceRef(rel: string, line: number): SourceRef {
  * 扫描 ddds 旧仓库源码，提取「属性 + 字面量」取值。root 不存在时返回空数组（是否提示由调用方决定，
  * 这里只负责扫描）。log 用来报告扫描过程中遇到但跳过的写法（目前只有渐变：省略角度或无法解析时），
  * 不传时静默跳过，不影响返回的 Occurrence 结果。
+ * final-fix-B3（I5）：exclude 是相对 root 的路径列表，与 include 同一套写法——用来把 include 范围内
+ * 不是产品 UI 的目录整体排除（ddds `_draft` 楼层、iOS 系统组件 mockup：状态栏/HomeIndicator/键盘）。
  */
-export function scanDddsSource(root: string, include: string[], log: DddsLog = NOOP_LOG): Occurrence[] {
+export function scanDddsSource(root: string, include: string[], log: DddsLog = NOOP_LOG, exclude: string[] = []): Occurrence[] {
   const out: Occurrence[] = []
   if (!existsSync(root)) return out
-  for (const file of collectFiles(root, include)) {
+  for (const file of collectFiles(root, include, exclude)) {
     const rel = relative(root, file).split(/[\\/]+/).join('/')
     const text = readFileSync(file, 'utf8')
     if (file.endsWith('.css')) scanCssFile(rel, text, out, log)

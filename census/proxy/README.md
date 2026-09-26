@@ -13,9 +13,11 @@
   `AJikPirZmrpaP59L6Gqhnn`（UI-Kits，业务组件与全链路页面）。取材范围以商品详情页下半部楼层与其中
   用到的业务组件、原子组件为主（如按钮、标签、配料标识、品控溯源卡片等），**不是全链路 54 屏的完整
   普查**，全链路页面里没有出现在这些楼层的取值不在本目录覆盖范围内。
-- `config.json`：`{ dddsRoot, include }`，供旧仓库源码（ddds）这个代理来源使用——扫描 `~/App/ddds`
-  的 `src/components`、`src/blocks` 里已经按设计上下文 1:1 还原的组件源码，提取其中的字面量取值。
-  这个来源由后续任务接入 `pnpm census proxy`，本目录先把配置文件的位置定下来。
+- `config.json`：`{ dddsRoot, include, exclude }`，供旧仓库源码（ddds）这个代理来源使用——扫描
+  `~/App/ddds` 的 `src/components`、`src/blocks` 里已经按设计上下文 1:1 还原的组件源码，提取其中的
+  字面量取值，已接入 `pnpm census proxy`（见 `sources.json` 里的「旧仓库源码」来源）。`exclude` 排除
+  `include` 范围内不是产品 UI 的目录：ddds 的 `_draft` 草稿楼层，以及 iOS 系统组件 mockup（状态栏、
+  HomeIndicator、键盘）。
 
 本目录只包含设计数据（节点结构、样式类名、渐变/阴影参数等），不包含任何令牌、密钥或其他凭据。
 
