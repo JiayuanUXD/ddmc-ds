@@ -16,12 +16,16 @@ export const PHASE_2: PendingItem[] = [
     kind: 'rule',
     title: '例外清单确认',
     summary:
-      '本阶段依据代理普查代为决定登记了 7 组例外（跨 26 个取值、共 46 次出现，见 governance/decisions/phase-2.json 中 ' +
-      'kind: "exception" 的记录，每条都写明取值、理由与出处）：文字样式行高为 auto（13 组取值、20 次）、字号读作 0 是排版' +
-      '技巧导致的读数误差（3 组、5 次）、归并到 radius.full 的有限数值圆角（3 组、13 次）、227px 间距是自动布局派生值（1 次）、' +
-      '透明度 0 的二元可见性开关（1 次、2 次出现）、灵魂菜谱食材插画色（4 组、4 次）、疯抢价标签底色归并到 color.red.50' +
-      '（ΔE2000=2.19，1 次）。设计负责人可逐条推翻，推翻的取值转为设计变量。',
-    ref: 'governance/decisions/phase-2.json',
+      'final-fix-C（C7）按 Track B 修复适配器后重跑的普查（governance/census/2026-09-26-proxy-3/）核对过一遍：' +
+      '删除了字号读作 0 的例外（新普查已不再产生这个读数误差）；推翻了灵魂菜谱食材插画色例外（重新核对确认是界面 UI ' +
+      '颜色，改按未来组件变量处理，Track D 补充 soul-recipe.* 变量）；227px 间距例外的理由改成更谨慎的表述（原「自动' +
+      '布局两端对齐派生值」缺乏证据，改为「导出时固化的具体像素值」）；归并到 radius.full 的圆角例外按真实计数更正' +
+      '（100px 一档从 11 次改为 8 次）。现存 5 组例外（跨 17 个取值、共 33 次出现，见 governance/decisions/phase-2.json ' +
+      '中 kind: "exception" 的记录、governance/evidence/phase-2-exceptions.md 的中文证据文档，每条都写明取值、理由' +
+      '与出处）：文字样式行高为 auto（11 组取值、19 次）、归并到 radius.full 的有限数值圆角（3 组、10 次）、227px ' +
+      '间距是导出时固化的具体像素值（1 次）、透明度 0 的二元可见性开关（1 组、2 次出现）、疯抢价标签底色归并到 ' +
+      'color.red.50（ΔE2000=2.19，1 次）。设计负责人可逐条推翻，推翻的取值转为设计变量。',
+    ref: 'governance/evidence/phase-2-exceptions.md',
   },
   {
     id: 'rules.deprecationFlow',

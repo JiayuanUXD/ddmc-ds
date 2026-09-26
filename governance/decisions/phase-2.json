@@ -6,22 +6,26 @@
       "phase": 2,
       "kind": "exception",
       "title": "文字样式行高为 auto 的取值登记为例外",
-      "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的 matchTypography 对 lineHeight === \"auto\" 一律判定未命中，属工具的既定规则，不是缺陷）。涉及来源包括 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「商品图标签-单」「配料营养」「弹窗」「定位」「灵魂菜谱」「NoticeBar」等多个组件/楼层，以及草稿区块「紧凑搜索栏」；共 13 组取值、20 次出现。fix round 2：ddds-source 普查适配器补上 Tailwind 字重工具类映射与 JSX 祖先字重继承后，商品图标签-单.tsx:29（自身 font-medium 类）与 NoticeBar.tsx:78（className 的 font-medium 与 style 的 fontSize 分属两个属性，合并后同理）读出的字重从误读的 400 变为正确的 500，key 相应从 unknown|400|10|auto|0 / unknown|400|12|auto|0（后者原有 5 次出现，NoticeBar 这 1 次挪走后剩 4 次）变为 unknown|500|10|auto|0 / unknown|500|12|auto|0；行高仍是 auto，不受这次字重修复影响，理由不变，随之更新本条例外的取值清单。代为决定登记为例外，不新增「auto」行高的设计变量。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
-      "digest": "47a703a7bc29",
-      "detail": "13 组取值（group=typography），按出现次数：unknown|400|12|auto|0×4、unknown|400|13|auto|0×3、unknown|500|14|auto|0×2、zihunbudingti|400|24|auto|0×2、unknown|400|11|auto|0×1、unknown|400|14|auto|0×1、unknown|400|20|auto|0×1、unknown|400|9|auto|0×1、unknown|500|13|auto|0×1、Source Han Serif CN|700|6.5|auto|-0.5×1、zihunbudingti|600|24|auto|0×1、unknown|500|10|auto|0×1、unknown|500|12|auto|0×1；共 20 次出现",
+      "summary": "这些取值行高均为 auto（未设置显式行高，由字体默认行高决定），而设计变量体系里的文字样式行高字段只登记具体像素值（tools/figma/src/coverage.ts 的文字比对逻辑对 lineHeight === \"auto\" 一律判定未命中，是比对工具的既定规则，不是缺陷）。final-fix-C：Track B 重跑普查（governance/census/2026-09-26-proxy-3/）后，取值清单按新结果整体重新核对——多组此前记成 unknown 字族的取值现在正确读出祖先字族（如 PingFang SC），取值键随之变化；新增了个别之前未覆盖到的来源（NoticeBar、优惠券列表区）。共 11 组取值、19 次出现，涉及 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「配料营养」「定位」「NoticeBar」「灵魂菜谱」等来源与设计上下文「推荐做法/灵魂菜谱」。代为决定登记为例外，不新增「auto」行高的设计变量。",
+      "ref": "governance/evidence/phase-2-exceptions.md#typography-auto-line-height",
+      "digest": "f65b2a882c91",
+      "detail": "governance/census/2026-09-26-proxy-3 的真实普查结果（final-fix-C 重新核对，Track B 修复适配器祖先字族继承后，此前记成 unknown 字族的取值多数已正确读出祖先字族）：11 组取值（group=typography），按出现次数：PingFang SC|400|12|auto|0×4（优惠活动:31/:32、评价区:125、预估价明细:27）、PingFang SC|400|13|auto|0×3（预估价明细:21/:24/:30）、PingFang SC|500|12|auto|0×2（NoticeBar:75/:78）、PingFang SC|500|14|auto|0×2（优惠券列表区:27、优惠活动:20）、zihunbudingti|400|24|auto|0×2（设计上下文 25708:143169/25708:143213）、PingFang SC|400|11|auto|0×1（预估价明细:34）、PingFang SC|400|14|auto|0×1（配料营养:49）、PingFang SC|400|9|auto|0×1（今日疯抢:121）、PingFang SC|700|20|auto|0×1（预估价明细:25）、Source Han Serif CN|700|6.5|auto|-0.5×1（定位:88）、zihunbudingti|600|24|auto|0×1（灵魂菜谱:50）；共 19 次出现。评价区:125、配料营养:49 两处是「容器声明字号供子节点继承、容器自身没有声明行高」产生的 auto 读数（容器的子节点各自有真实行高，如 12/14、12/16、14/18，从不属于本例外）；商品图标签-单:29（leading-none）此前也在本例外覆盖范围内，Track B 适配器补上具名行高工具类识别后，现在正确读出 10/10，已不在本例外覆盖的取值里。详见 governance/evidence/phase-2-exceptions.md。",
       "values": [
         {
           "group": "typography",
-          "key": "unknown|400|12|auto|0"
+          "key": "PingFang SC|400|12|auto|0"
         },
         {
           "group": "typography",
-          "key": "unknown|400|13|auto|0"
+          "key": "PingFang SC|400|13|auto|0"
         },
         {
           "group": "typography",
-          "key": "unknown|500|14|auto|0"
+          "key": "PingFang SC|500|12|auto|0"
+        },
+        {
+          "group": "typography",
+          "key": "PingFang SC|500|14|auto|0"
         },
         {
           "group": "typography",
@@ -29,23 +33,19 @@
         },
         {
           "group": "typography",
-          "key": "unknown|400|11|auto|0"
+          "key": "PingFang SC|400|11|auto|0"
         },
         {
           "group": "typography",
-          "key": "unknown|400|14|auto|0"
+          "key": "PingFang SC|400|14|auto|0"
         },
         {
           "group": "typography",
-          "key": "unknown|400|20|auto|0"
+          "key": "PingFang SC|400|9|auto|0"
         },
         {
           "group": "typography",
-          "key": "unknown|400|9|auto|0"
-        },
-        {
-          "group": "typography",
-          "key": "unknown|500|13|auto|0"
+          "key": "PingFang SC|700|20|auto|0"
         },
         {
           "group": "typography",
@@ -54,42 +54,6 @@
         {
           "group": "typography",
           "key": "zihunbudingti|600|24|auto|0"
-        },
-        {
-          "group": "typography",
-          "key": "unknown|500|10|auto|0"
-        },
-        {
-          "group": "typography",
-          "key": "unknown|500|12|auto|0"
-        }
-      ],
-      "status": "accepted",
-      "note": "",
-      "decidedAt": "2026-09-26",
-      "decidedBy": "主会话（代为决定）"
-    },
-    {
-      "id": "exception.typography-zero-fontsize-artifact",
-      "phase": 2,
-      "kind": "exception",
-      "title": "字号读作 0 是排版技巧导致的普查读数误差",
-      "summary": "这 3 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。fix round 2（design-context.ts 新增祖先字重/字族继承）之后，原来因为字族写在祖先节点、自己读不到而记成 unknown 的 2 次出现（unknown|400|0|16|0）现在正确继承祖先字族 PingFang SC，并入同字号/行高/字重的 PingFang SC|400|0|16|0，不再单独成组，例外覆盖的取值组数从 4 组收窄为 3 组，出现次数不变。代为决定登记为例外，不新增字号 0 的设计变量。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "9eb7a36a932e",
-      "detail": "3 组取值（group=typography）：PingFang SC|400|0|16|0×3（含 fix round 2 之前记成 unknown|400|0|16|0 的 2 次出现，祖先字族继承修复后已正确读出 PingFang SC）、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
-      "values": [
-        {
-          "group": "typography",
-          "key": "PingFang SC|400|0|16|0"
-        },
-        {
-          "group": "typography",
-          "key": "PingFang SC|400|0|14|0"
-        },
-        {
-          "group": "typography",
-          "key": "PingFang SC|600|0|18|0"
         }
       ],
       "status": "accepted",
@@ -103,9 +67,9 @@
       "kind": "exception",
       "title": "归并到 radius.full：有限数值实现全圆角",
       "summary": "radius.full（9999px）的既有说明已写明「旧仓库多处用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值」。本次普查到的 100px（Button/_Button Medium 胶囊按钮、评价区域标签）、40px（首屏信息区 33px 高胶囊芯片）、22px（关联一级分类 44px 方形图标做成圆形，22 恰为 44 的一半）三档，都是同一种「用不小于元素一半尺寸的圆角值实现完全圆角/圆形」的实现手法，与 radius.full 表达同一设计意图，只是取值大小因元素尺寸而异。代为决定全部归并到 radius.full，不按具体像素值另开阶梯档位。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "02c3809e0b8a",
-      "detail": "3 组取值（group=radius）：100×11（Button/_Button Medium、关联一级分类、评价区域标签）、40×1（首屏信息区规格芯片）、22×1（关联一级分类头像图标）；共 13 次出现，全部归并到 radius.full",
+      "ref": "governance/evidence/phase-2-exceptions.md#radius-full-round",
+      "digest": "8d01f7f7f89f",
+      "detail": "3 组取值（group=radius）：100×8（Button/_Button Medium、关联一级分类、评价区域标签）、40×1（首屏信息区规格芯片）、22×1（关联一级分类头像图标）；共 10 次出现，全部归并到 radius.full；final-fix-C：按 governance/census/2026-09-26-proxy-3/values.json 的真实计数更新（Track B 重跑普查后 100px 一档的出现次数从 11 变为 8）。",
       "values": [
         {
           "group": "radius",
@@ -130,10 +94,10 @@
       "phase": 2,
       "kind": "exception",
       "title": "227px 间距是 Figma 自动布局 space-between 的派生值",
-      "summary": "设计上下文「常见问题」标题行的 227px 间距，出现在一个 flex-[1_0_0]（自动伸展）元素与右侧箭头图标之间，是 Figma「两端对齐」自动布局在这一个具体实例宽度下换算出的派生间距，不是设计师选定的固定间距值，随标题文案长度变化而变化。代为决定登记为例外，不纳入 space.* 阶梯。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "424635992435",
-      "detail": "1 组取值（group=spacing）：227×1，来自设计上下文「常见问题」标题行 gap-[227px]，本质是 space-between 自动布局的派生值",
+      "summary": "设计上下文「常见问题」标题行的 227px 间距，出处是 census/proxy/dc/022-25708-143133-agent-a397ac.txt 第 6 行起的 `<div className=\"content-stretch flex gap-[227px] items-center ...\" data-name=\"标题\">`：这是一个固定的 gap-[227px] 类，紧邻没有 justify-between（两端对齐）类。final-fix-C（M10）：原理由断言这是 Figma 两端对齐自动布局换算出的派生值，但导出文件里找不到能验证这个断言的痕迹，改为更谨慎的表述——227px 是设计上下文导出时这一行间距被固化成的一个具体像素值，紧邻的左侧标题区域使用 flex-[1_0_0]（弹性伸展），实际视觉间距由弹性布局决定，这个具体数值很可能是导出工具在这一个实例宽度下计算出、写死进静态类名里的中间结果，不是设计师从间距阶梯里选定、能在其它宽度下复用的固定间距值。代为决定登记为例外，不纳入 space.* 阶梯。",
+      "ref": "governance/evidence/phase-2-exceptions.md#spacing-space-between-artifact",
+      "digest": "da7687b7d56f",
+      "detail": "1 组取值（group=spacing）：227×1，来自设计上下文「常见问题」标题行 gap-[227px]（25708:143134）；紧邻元素 flex-[1_0_0]（左侧标题区域弹性伸展），dump 里没有 justify-between 类，227 是导出时固化的具体像素值，不是可复用的间距阶梯档位。详见 governance/evidence/phase-2-exceptions.md。",
       "values": [
         {
           "group": "spacing",
@@ -151,8 +115,8 @@
       "kind": "exception",
       "title": "透明度 0 是二元可见性开关，非需要标准化的取值",
       "summary": "ddds「关联推荐」子分类选中下划线用 opacity: on ? 1 : 0 做「选中/未选中」二元切换，0 只是「隐藏」这个状态本身，不是某个需要在 opacity.* 阶梯里标准化、供多处复用的透明度设计取值。设计上下文与 ddds 源码两处独立来源印证的是同一处实现。代为决定登记为例外，不新增 opacity.0 变量。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "db5986e3b75b",
+      "ref": "governance/evidence/phase-2-exceptions.md#opacity-binary-visibility",
+      "digest": "50d64767db6d",
       "detail": "1 组取值（group=opacity）：0×2，来自「关联推荐」选中态下划线指示器的 opacity: 0（未选中）/1（选中）二元切换",
       "values": [
         {
@@ -171,8 +135,8 @@
       "kind": "exception",
       "title": "灵魂菜谱食材插画色登记为例外",
       "summary": "设计上下文「推荐做法/灵魂菜谱」食材图区域的 4 个取值（#763900、#FFDBB4、#FFEAD3、#FFF4CB）都是手绘食材插画/封面配图本身的画面颜色（暖棕、桃粉、杏色等食材色调），不是可复用的界面设计变量，色板里也没有对应色相。代为决定登记为例外，不纳入色板。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "eea3c4d67e1f",
+      "ref": "governance/evidence/phase-2-exceptions.md#soul-recipe-illustration-colors",
+      "digest": "4dfc45d617b2",
       "detail": "4 组取值（group=color）：#763900×1、#FFDBB4×1、#FFEAD3×1、#FFF4CB×1，均出自「推荐做法/灵魂菜谱」食材插画区域",
       "values": [
         {
@@ -203,8 +167,8 @@
       "kind": "exception",
       "title": "归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值",
       "summary": "ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red.50（#FFF5F5，已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用）的 ΔE2000 为 2.19，略高于自动归并阈值 2（工具因此判定未命中），但视觉上是同一个「极浅红底」，判断为取样精度差异而非刻意选择的不同颜色。代为决定归并到 color.red.50，不新增独立色值。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "d933190c161d",
+      "ref": "governance/evidence/phase-2-exceptions.md#snap-frenzy-price-tag-bg-to-red-50",
+      "digest": "d26b04fc3573",
       "detail": "1 组取值（group=color）：#FFF0F0×1，来自「疯抢价标签」底色；与 color.red.50（#FFF5F5）ΔE2000=2.19，归并",
       "values": [
         {
@@ -326,6 +290,38 @@
       "detail": "DdmcSans 700 16/18×4; PingFang SC 500 16/18×8; unknown 500 16/18×8; unknown 400 16/22×3; DdmcSans 700 14/14×3; DdmcSans 700 14/16×3; PingFang SC 500 14/16×7; unknown 500 14/16×7; PingFang SC 400 14/16×17; unknown 400 14/16×12; PingFang SC 400 14/18×8; unknown 400 14/18×5; unknown 400 14/22×4; PingFang SC 400 14/22×3; unknown 400 13/auto×3; unknown 500 12/14×4; unknown 400 12/auto×4; PingFang SC 400 12/14×14; unknown 400 12/14×11; unknown 400 12/16×3; PingFang SC 400 11/14×34; unknown 400 11/14×10; DdmcSans 700 10/12×4; PingFang SC 500 10/11×3; PingFang SC 500 10/12×6; PingFang SC 400 10/12×5; unknown 400 10/12×3; PingFang SC 400 0/16×3; DdmcSans 700 20/20×2(低频); PingFang SC 400 10/10×2(低频); PingFang SC 500 11/11×2(低频); PingFang SC 500 12/14×2(低频); unknown 400 12/12×2(低频); unknown 400 16/18×2(低频); unknown 500 14/auto×2(低频); unknown 500 9/10×2(低频); unknown 700 11/11×2(低频); unknown 700 16/18×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 500 11/12×1(低频); DdmcSans 700 12/14×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 28/36×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 11/11×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 13/14×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/14×1(低频); PingFang SC 500 15/16×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); Source Han Serif CN 700 12/14×1(低频); Source Han Serif CN 700 6.5/auto 字距 -0.5×1(低频); unknown 400 10/10×1(低频); unknown 400 11/13×1(低频); unknown 400 11/16×1(低频); unknown 400 11/auto×1(低频); unknown 400 12/18×1(低频); unknown 400 13/16×1(低频); unknown 400 13/18×1(低频); unknown 400 14/auto×1(低频); unknown 400 16/24×1(低频); unknown 400 20/auto×1(低频); unknown 400 9/auto×1(低频); unknown 500 10/12×1(低频); unknown 500 10/auto×1(低频); unknown 500 11/14×1(低频); unknown 500 12/12×1(低频); unknown 500 12/auto×1(低频); unknown 500 13/18×1(低频); unknown 500 13/auto×1(低频); unknown 500 18/22×1(低频); unknown 600 12/13×1(低频); unknown 600 12/18×1(低频); unknown 600 17/22 字距 -0.41×1(低频); unknown 600 8/8 字距 0.56×1(低频); unknown 600 9/10×1(低频); unknown 700 13/18 字距 0.6×1(低频); unknown 700 14/16×1(低频); unknown 700 28/36×1(低频); unknown 700 36/44×1(低频); unknown 700 9/8 字距 0.63×1(低频); unknown 900 11/11 字距 -0.5×1(低频); unknown 900 12/12 字距 0.3×1(低频); zihunbudingti 600 24/auto×1(低频)",
       "status": "accepted",
       "note": "证据：候选文字样式组合 28 个（低频 65 个），候选覆盖率 72.7%（governance/census/2026-09-26-proxy/report.md；字号 0/9/10/11/12/13/14/16/20/24，字重 400/500/600/700，行高 auto/8/10/11/12/13/14/16/18/22）；pnpm tokens:coverage 实测最终文字覆盖率 100%（247 精确命中 + 3 按规则归并 + 25 例外，共 275/275 次，见 coverage.md）。28 个候选组合已落地为对应字号/行高/字重的文字样式变量；低频组合中被 2 个以上组件复用或有明确用途的按阶段 2 分类规则（P2-R6）登记为语义或组件文字样式；行高为 auto、字号读作 0 是排版技巧导致的普查读数误差，已登记为例外（governance/decisions/phase-2.json 的 exception.typography-auto-line-height、exception.typography-zero-fontsize-artifact，共 25 次）。代为决定：接受候选文字样式组合作为文字样式变量的依据。",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.soul-recipe-illustration-colors",
+      "phase": 2,
+      "kind": "exception",
+      "title": "灵魂菜谱食材插画色登记为例外",
+      "summary": "设计上下文「推荐做法/灵魂菜谱」食材图区域的 4 个取值（#763900、#FFDBB4、#FFEAD3、#FFF4CB）都是手绘食材插画/封面配图本身的画面颜色（暖棕、桃粉、杏色等食材色调），不是可复用的界面设计变量，色板里也没有对应色相。代为决定登记为例外，不纳入色板。",
+      "ref": "governance/evidence/phase-2-exceptions.md#soul-recipe-illustration-colors",
+      "digest": "4dfc45d617b2",
+      "detail": "4 组取值（group=color）：#763900×1、#FFDBB4×1、#FFEAD3×1、#FFF4CB×1，均出自「推荐做法/灵魂菜谱」食材插画区域",
+      "values": [
+        {
+          "group": "color",
+          "key": "#763900"
+        },
+        {
+          "group": "color",
+          "key": "#FFDBB4"
+        },
+        {
+          "group": "color",
+          "key": "#FFEAD3"
+        },
+        {
+          "group": "color",
+          "key": "#FFF4CB"
+        }
+      ],
+      "status": "rejected",
+      "note": "final-fix-C（C7）：重新核对后确认这 4 个取值是界面 UI 颜色（卡片背景/文字色/描边色），不是插画本身的画面颜色，原判断有误；改按 P2-R6 第②类归为未来组件变量，Track D 会新增 soul-recipe.* 组件层变量收编（componentMap 已把「灵魂菜谱」映射到 soul-recipe），本例外不再需要，详见 governance/evidence/phase-2-exceptions.md#soul-recipe-illustration-colors",
       "decidedAt": "2026-09-26",
       "decidedBy": "主会话（代为决定）"
     }
