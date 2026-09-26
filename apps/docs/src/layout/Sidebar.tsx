@@ -1,18 +1,30 @@
-// 左侧分组目录：设计变量（5 个类别）＋ 按层分组的组件清单（基础组件/业务组件/楼层与骨架，需求 3）
-// ＋ 页面清单。组件/楼层清单来自 @ddmc-ds/ui、@ddmc-ds/biz、@ddmc-ds/blocks 导出的 contracts。
+// 左侧分组目录：设计变量（十一个类别 + 普查与覆盖）＋ 按层分组的组件清单（基础组件/业务组件/
+// 楼层与骨架，需求 3）＋ 页面清单。组件/楼层清单来自 @ddmc-ds/ui、@ddmc-ds/biz、@ddmc-ds/blocks
+// 导出的 contracts（经 data/contracts.ts 的轻量入口，不拖入组件实现/antd-mobile，见该文件注释）。
 import { vars } from '@ddmc-ds/tokens'
-import type { Layer } from '@ddmc-ds/ui'
+import type { Layer } from '@ddmc-ds/ui/contracts'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
+import { contractsByLayer } from '../data/contracts.js'
 import { pageSummaries } from '../data/content.js'
-import { contractsByLayer } from '../data/registry.js'
 
+// 与 TokensPage.tsx 的 CATEGORY_LABELS 是同一份类别集合（阶段 2 任务 7 需求 1：颜色/文字/间距/
+// 尺寸/圆角/阴影/透明度/层级/模糊/动效/版式十一个类别，外加「普查与覆盖」页），两处分别维护——
+// 一份是路由分发用的 Record（TokensPage），一份是带展示顺序的数组（这里，侧边栏要按固定顺序
+// 展示分组链接）；变更类别时需要同步改两处。
 const TOKEN_CATEGORIES: { category: string; label: string }[] = [
   { category: 'color', label: '颜色' },
   { category: 'typography', label: '文字' },
   { category: 'spacing', label: '间距' },
+  { category: 'size', label: '尺寸' },
   { category: 'radius', label: '圆角' },
   { category: 'shadow', label: '阴影' },
+  { category: 'opacity', label: '透明度' },
+  { category: 'z', label: '层级' },
+  { category: 'blur', label: '模糊' },
+  { category: 'motion', label: '动效' },
+  { category: 'layout', label: '版式' },
+  { category: 'coverage', label: '普查与覆盖' },
 ]
 
 const LAYER_GROUPS: { layer: Layer; label: string }[] = [

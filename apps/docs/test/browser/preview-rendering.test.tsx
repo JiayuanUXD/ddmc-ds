@@ -7,7 +7,16 @@
 // 375 宽按内容高度自适应，骨架示例保持完整 812 高度。这几个用例渲染完整 `App`（走真实
 // `/components/:name` 路由 + 真实 iframe + postMessage 高度上报），不是直接渲染 PreviewComponent，
 // 因为要验证的正是 ComponentPage 与 iframe 之间的高度通信。
-import { MemoryRouter, Route, Routes } from 'react-router'
+//
+// 阶段 2 任务 7：`/components/:name` 现在懒加载 ComponentPage（需求 5），`render()` 之后先渐染
+// Suspense 占位，「组件预览」iframe 要等懒加载 chunk 下载/解析完成才出现——`.element()` 前先
+// `await expect.element(...).toBeInTheDocument()` 等到它确实出现。
+//
+// 阶段 2 任务 7：PreviewComponent/PreviewPage 改从查询参数（`?name=`/`?demo=`/`?id=`）读取，
+// 不再是 `/preview/component/:name/:demo`/`/preview/page/:id` 路径参数——两者独立到 preview.html
+// 构建入口（见 src/preview/PreviewComponent.tsx 顶部注释），直接渲染时也不再需要包一层
+// `<Routes><Route path="..." /></Routes>` 来提供路径参数，`initialEntries` 直接给查询串即可。
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
@@ -16,7 +25,7 @@ import { PreviewPage } from '../../src/preview/PreviewPage.js'
 
 const OLD_FIXED_HEIGHT = 420
 
-async function waitForIframeReady(iframe: HTMLIFrameElement, markerSelector: string): Promise<Document> {
+async function waitForIframeReady(iframe: HTMLIFrameElement, markerSelector: string, timeout = 5000): Promise<Document> {
   return vi.waitFor(
     () => {
       const doc = iframe.contentDocument
@@ -24,17 +33,15 @@ async function waitForIframeReady(iframe: HTMLIFrameElement, markerSelector: str
       if (!doc || !marker) throw new Error(`iframe 内容还没加载出 ${markerSelector}`)
       return doc
     },
-    { timeout: 5000, interval: 50 },
+    { timeout, interval: 50 },
   )
 }
 
 describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点条', () => {
   it('主图区宽高相等（aspect-square），锚点条 position:absolute 且贴住主图底部', async () => {
     await render(
-      <MemoryRouter initialEntries={['/preview/component/ProductGallery/default']}>
-        <Routes>
-          <Route path="/preview/component/:name/:demo" element={<PreviewComponent />} />
-        </Routes>
+      <MemoryRouter initialEntries={['/?kind=component&name=ProductGallery&demo=default']}>
+        <PreviewComponent />
       </MemoryRouter>,
     )
 
@@ -58,10 +65,8 @@ describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点�
 describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', () => {
   it('沉浸式头部 position:absolute 贴顶，HomeIndicator 贴住 812 设备框底部', async () => {
     await render(
-      <MemoryRouter initialEntries={['/preview/page/product-detail']}>
-        <Routes>
-          <Route path="/preview/page/:id" element={<PreviewPage />} />
-        </Routes>
+      <MemoryRouter initialEntries={['/?kind=page&id=product-detail']}>
+        <PreviewPage />
       </MemoryRouter>,
     )
 
@@ -92,52 +97,70 @@ describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', ()
 })
 
 describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
-  it('ui 层（Button）：预览 iframe 比旧的 420px 固定高度矮，且按钮在 iframe 内水平居中', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components/Button']}>
-        <App />
-      </MemoryRouter>,
-    )
-    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
-    const doc = await waitForIframeReady(iframe, '[data-ddmc-component="Button"]')
+  it(
+    'ui 层（Button）：预览 iframe 比旧的 420px 固定高度矮，且按钮在 iframe 内水平居中',
+    async () => {
+      const screen = await render(
+        <MemoryRouter initialEntries={['/components/Button']}>
+          <App />
+        </MemoryRouter>,
+      )
+      const iframeLocator = screen.getByTitle('组件预览')
+      await expect.element(iframeLocator).toBeInTheDocument()
+      const iframe = iframeLocator.element() as HTMLIFrameElement
+      const doc = await waitForIframeReady(iframe, '[data-ddmc-component="Button"]', 10000)
 
-    await vi.waitFor(() => {
-      expect(iframe.getBoundingClientRect().height).toBeLessThan(OLD_FIXED_HEIGHT)
-    })
+      await vi.waitFor(() => {
+        expect(iframe.getBoundingClientRect().height).toBeLessThan(OLD_FIXED_HEIGHT)
+      })
 
-    const button = doc.querySelector('[data-ddmc-component="Button"]') as HTMLElement
-    const buttonRect = button.getBoundingClientRect()
-    const innerWidth = doc.documentElement.clientWidth
-    const buttonCenterX = buttonRect.left + buttonRect.width / 2
-    expect(Math.abs(buttonCenterX - innerWidth / 2)).toBeLessThanOrEqual(2)
-  })
+      const button = doc.querySelector('[data-ddmc-component="Button"]') as HTMLElement
+      const buttonRect = button.getBoundingClientRect()
+      const innerWidth = doc.documentElement.clientWidth
+      const buttonCenterX = buttonRect.left + buttonRect.width / 2
+      expect(Math.abs(buttonCenterX - innerWidth / 2)).toBeLessThanOrEqual(2)
+    },
+    15000,
+  )
 
-  it('楼层层（ProductGallery）：预览 iframe 保持 375 宽、按内容高度自适应（不是固定 420）', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components/ProductGallery']}>
-        <App />
-      </MemoryRouter>,
-    )
-    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
-    await waitForIframeReady(iframe, '[data-ddmc-block="ProductGallery"]')
+  it(
+    '楼层层（ProductGallery）：预览 iframe 保持 375 宽、按内容高度自适应（不是固定 420）',
+    async () => {
+      const screen = await render(
+        <MemoryRouter initialEntries={['/components/ProductGallery']}>
+          <App />
+        </MemoryRouter>,
+      )
+      const iframeLocator = screen.getByTitle('组件预览')
+      await expect.element(iframeLocator).toBeInTheDocument()
+      const iframe = iframeLocator.element() as HTMLIFrameElement
+      await waitForIframeReady(iframe, '[data-ddmc-block="ProductGallery"]', 10000)
 
-    await vi.waitFor(() => {
-      const height = iframe.getBoundingClientRect().height
-      // 默认示例的主图是正方形（≈375），比旧的固定 420 矮，且明显不是「被夹到最小高度」。
-      expect(height).toBeLessThan(OLD_FIXED_HEIGHT)
-      expect(height).toBeGreaterThan(200)
-    })
-    expect(iframe.getBoundingClientRect().width).toBeCloseTo(375, 0)
-  })
+      await vi.waitFor(() => {
+        const height = iframe.getBoundingClientRect().height
+        // 默认示例的主图是正方形（≈375），比旧的固定 420 矮，且明显不是「被夹到最小高度」。
+        expect(height).toBeLessThan(OLD_FIXED_HEIGHT)
+        expect(height).toBeGreaterThan(200)
+      })
+      expect(iframe.getBoundingClientRect().width).toBeCloseTo(375, 0)
+    },
+    15000,
+  )
 
-  it('骨架层（SecondaryTemplate）：预览 iframe 保持完整 812 高度，不按内容裁剪', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components/SecondaryTemplate']}>
-        <App />
-      </MemoryRouter>,
-    )
-    const iframe = screen.getByTitle('组件预览').element() as HTMLIFrameElement
-    await waitForIframeReady(iframe, '[data-ddmc-template="secondary"]')
-    expect(iframe.getBoundingClientRect().height).toBeCloseTo(812, 0)
-  })
+  it(
+    '骨架层（SecondaryTemplate）：预览 iframe 保持完整 812 高度，不按内容裁剪',
+    async () => {
+      const screen = await render(
+        <MemoryRouter initialEntries={['/components/SecondaryTemplate']}>
+          <App />
+        </MemoryRouter>,
+      )
+      const iframeLocator = screen.getByTitle('组件预览')
+      await expect.element(iframeLocator).toBeInTheDocument()
+      const iframe = iframeLocator.element() as HTMLIFrameElement
+      await waitForIframeReady(iframe, '[data-ddmc-template="secondary"]', 10000)
+      expect(iframe.getBoundingClientRect().height).toBeCloseTo(812, 0)
+    },
+    15000,
+  )
 })

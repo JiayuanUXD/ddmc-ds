@@ -6,10 +6,11 @@ import { Pressable } from '@ddmc-ds/ui'
 import { marked } from 'marked'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router'
+import { findContract, isTemplateContract } from '../../data/contracts.js'
+import { allDemos } from '../../data/demos.js'
 import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
-import { allDemos, findContract, isTemplateContract } from '../../data/registry.js'
 import { rulesMdFor } from '../../data/rules.js'
-import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/PreviewComponent.js'
+import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/message.js'
 import type { PropsTableSchema } from './PropsTable.js'
 import { PropsTable } from './PropsTable.js'
 
@@ -109,7 +110,7 @@ export function ComponentPage() {
               <iframe
                 ref={iframeRef}
                 title="组件预览"
-                src={`/preview/component/${contract.name}/${activeDemo.name}`}
+                src={`/preview.html?${new URLSearchParams({ kind: 'component', name: contract.name, demo: activeDemo.name })}`}
                 style={{
                   width: vars.layout.screen.width,
                   height: previewHeight,

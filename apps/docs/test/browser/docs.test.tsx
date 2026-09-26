@@ -1,6 +1,12 @@
 // 文档站关键行为的浏览器测试（Vitest 浏览器模式 + 内存路由）：覆盖任务简报要求的三条断言——
 // 设计变量颜色页的中文名与「暂定」标记、Button 组件页参数表的中文参数名、页面预览状态切换会
 // 改变 iframe 地址。`pnpm docs:build` 成功与否在任务流程里单独用真实构建命令验证，不在这里模拟。
+//
+// 阶段 2 任务 7：`/tokens/:category`、`/components/:name`、`/pages/:id` 都改成 `React.lazy` 懒加载
+// （需求 5），`render()` 之后正文区域先渐染 Suspense 的「加载中…」占位，真正内容要等懒加载 chunk
+// 下载/解析完成才出现——这里统一先 `await expect.element(...).toBeInTheDocument()`
+// 等到懒加载内容确实出现（与 packages/page/test/browser/page-view.test.tsx 等既有测试同样的
+// 惯用法），再做后续断言/操作，不假设内容在 `render()` 返回时已经同步渐染完毕。
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
@@ -14,10 +20,12 @@ describe('设计变量：颜色页', () => {
         <App />
       </MemoryRouter>,
     )
-    // ColorPalette.tsx 的 Swatch 把 token.path（如 "color.text.primary"，全局唯一）与
-    // token.label（"文字·主要"）、「暂定」标记渲染在同一个 flex 容器里；用路径文本定位到那一个
+    // ColorPalette.tsx 经 TokenRow 把 token.path（如 "color.text.primary"，全局唯一）与
+    // token.label（"文字·主要"）、「暂定」标记渲染在同一个容器里；用路径文本定位到那一个
     // 容器节点，再断言中文名和「暂定」都落在这同一行里，而不是笼统地找整个页面的 textContent。
-    const row = screen.getByText('color.text.primary').element().parentElement!
+    const pathLocator = screen.getByText('color.text.primary')
+    await expect.element(pathLocator).toBeInTheDocument()
+    const row = pathLocator.element().parentElement!
     expect(row.textContent).toContain('文字·主要')
     expect(row.textContent).toContain('暂定')
   })
@@ -30,6 +38,7 @@ describe('设计变量：圆角页——非尺寸值不当边框圆角画', () =
         <App />
       </MemoryRouter>,
     )
+    await expect.element(screen.getByText('圆角·平滑度')).toBeInTheDocument()
     // fix round 1 item 4：0.6 没有单位，塞进 style.borderRadius 会被浏览器直接忽略（渲染成直角方块，
     // 视觉上没有意义）。这里断言不存在任何引用 --radius-smoothing 的内联样式。
     expect(document.querySelector('[style*="--radius-smoothing"]')).toBeNull()
@@ -46,7 +55,7 @@ describe('组件页：Button', () => {
         <App />
       </MemoryRouter>,
     )
-    expect(screen.container.textContent).toContain('撑满宽度')
+    await expect.element(screen.getByText('撑满宽度')).toBeInTheDocument()
     expect(screen.container.textContent).toContain('点击回调')
   })
 })
@@ -58,12 +67,13 @@ describe('页面预览：状态切换', () => {
         <App />
       </MemoryRouter>,
     )
-    const iframe = screen.getByTitle('页面预览')
-    const before = (iframe.element() as HTMLIFrameElement).getAttribute('src')
+    const iframeLocator = screen.getByTitle('页面预览')
+    await expect.element(iframeLocator).toBeInTheDocument()
+    const before = (iframeLocator.element() as HTMLIFrameElement).getAttribute('src')
 
     await screen.getByRole('combobox').selectOptions('viewCoupons')
 
-    const after = (iframe.element() as HTMLIFrameElement).getAttribute('src')
+    const after = (iframeLocator.element() as HTMLIFrameElement).getAttribute('src')
     expect(after).not.toBe(before)
     expect(after).toContain('viewCoupons')
   })

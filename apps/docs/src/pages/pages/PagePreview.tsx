@@ -1,5 +1,7 @@
-// 路由 `/pages/:id`：页面预览——手机框（iframe，指向 /preview/page/:id）+ 外部状态切换。切换状态
-// 会改写 iframe 的地址（`?state=`），预览走一次干净的整体重挂载，与单文件导出查看器的做法一致。
+// 路由 `/pages/:id`：页面预览——手机框（iframe，指向独立预览入口 preview.html）+ 外部状态切换。
+// 切换状态会改写 iframe 的地址（`&state=`），预览走一次干净的整体重挂载，与单文件导出查看器的
+// 做法一致。iframe 目标不再是文档站外壳 SPA 内的子路由，见 src/preview/PreviewComponent.tsx
+// 顶部注释说明原因。
 import { vars } from '@ddmc-ds/tokens'
 import { useState } from 'react'
 import { useParams } from 'react-router'
@@ -15,7 +17,9 @@ export function PagePreview() {
   }
 
   const stateEntries = Object.entries(config.states ?? {})
-  const src = `/preview/page/${id}${stateName ? `?state=${encodeURIComponent(stateName)}` : ''}`
+  const searchParams = new URLSearchParams({ kind: 'page', id })
+  if (stateName) searchParams.set('state', stateName)
+  const src = `/preview.html?${searchParams}`
 
   return (
     <div className="flex flex-col gap-24">

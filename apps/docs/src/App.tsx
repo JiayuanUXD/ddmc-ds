@@ -1,15 +1,27 @@
-// 路由表：`/preview/...` 两条 iframe 路由独立于外壳渲染；其余路由都套一层 Shell（顶部导航 + 侧边栏 +
-// 正文）。`App` 本身不包 Router——由 `main.tsx`（真实应用，包 BrowserRouter）或测试（包 MemoryRouter）
-// 决定用哪种路由实现。
+// 文档站外壳的路由表；`App` 本身不包 Router——由 `main.tsx`（真实应用，包 BrowserRouter）或测试
+// （包 MemoryRouter）决定用哪种路由实现。组件/页面预览的 iframe 不再是这里的子路由，改用独立的
+// 构建入口 `preview.html`/`main-preview.tsx`（见 src/preview/PreviewComponent.tsx 顶部注释）。
+//
+// 阶段 2 任务 7 需求 5：按路由懒加载（`React.lazy`）。Shell 本身（含 Sidebar/TopNav）与
+// OverviewPage 保持同步加载——它们只依赖轻量的 data/contracts.ts、data/content.ts（不含
+// antd-mobile/组件实现），本来就小，没有必要懒加载、也不应该懒加载（侧边栏是每个页面都要立刻
+// 显示的外壳，懒加载反而会让首次进入任何页面都多一次网络等待）。真正体积大的是各懒加载模块自己
+// 依赖的东西：TokensPage 拉普查/覆盖率数据与全部设计变量；ComponentPage 拉 marked + 契约规则
+// 文档 + data/demos.ts（组件实现，含示例）——这些都不应该在首次打开文档站首页时就下载。
+import { Suspense, lazy } from 'react'
+import type { ReactNode } from 'react'
 import { Link, Route, Routes } from 'react-router'
+import { allContracts } from './data/contracts.js'
 import { pageSummaries } from './data/content.js'
-import { allContracts } from './data/registry.js'
 import { Shell } from './layout/Shell.js'
-import { ComponentPage } from './pages/components/ComponentPage.js'
-import { PagePreview } from './pages/pages/PagePreview.js'
-import { TokensPage } from './pages/tokens/TokensPage.js'
-import { PreviewComponent } from './preview/PreviewComponent.js'
-import { PreviewPage } from './preview/PreviewPage.js'
+
+const ComponentPage = lazy(() => import('./pages/components/ComponentPage.js').then((m) => ({ default: m.ComponentPage })))
+const PagePreview = lazy(() => import('./pages/pages/PagePreview.js').then((m) => ({ default: m.PagePreview })))
+const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) => ({ default: m.TokensPage })))
+
+function RouteFallback() {
+  return <p className="type-standard-14 text-secondary">加载中…</p>
+}
 
 function OverviewPage() {
   const firstContract = allContracts[0]
@@ -50,11 +62,19 @@ function NotFoundPage() {
   return <p className="type-standard-14 text-secondary">没有找到这个页面。</p>
 }
 
+/** 套一层 Suspense 再套 Shell：懒加载的正文组件在下载/解析完成前，外壳（导航、侧边栏）已经
+ * 显示，只有正文区域显示「加载中…」，不是整页空白。 */
+function ShellRoute({ children }: { children: ReactNode }) {
+  return (
+    <Shell>
+      <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+    </Shell>
+  )
+}
+
 export function App() {
   return (
     <Routes>
-      <Route path="/preview/component/:name/:demo" element={<PreviewComponent />} />
-      <Route path="/preview/page/:id" element={<PreviewPage />} />
       <Route
         path="/"
         element={
@@ -66,25 +86,25 @@ export function App() {
       <Route
         path="/tokens/:category"
         element={
-          <Shell>
+          <ShellRoute>
             <TokensPage />
-          </Shell>
+          </ShellRoute>
         }
       />
       <Route
         path="/components/:name"
         element={
-          <Shell>
+          <ShellRoute>
             <ComponentPage />
-          </Shell>
+          </ShellRoute>
         }
       />
       <Route
         path="/pages/:id"
         element={
-          <Shell>
+          <ShellRoute>
             <PagePreview />
-          </Shell>
+          </ShellRoute>
         }
       />
       <Route

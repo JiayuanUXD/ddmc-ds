@@ -2,8 +2,13 @@
 // （共享接口 D）。不用 `@ddmc-ds/page/node` 的 `loadContent`——那是 node-only（用 node:fs），文档站是
 // 浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事：mocks 按文件名分组、assets 给出可用的
 // URL、pages 按目录名给出页面 id。
-import { pageConfigSchema } from '@ddmc-ds/page'
-import type { ContentSource, PageConfig } from '@ddmc-ds/page'
+//
+// 从 `@ddmc-ds/page/core`（节点安全核心，不含 PageView/actions）导入而不是主入口 `@ddmc-ds/page`
+// （阶段 2 任务 7 修复：Sidebar/TopNav 常驻引用本模块的 `pageSummaries`，若从主入口导入，
+// `PageView.js` 里的 `@ddmc-ds/ui` 主入口（antd-mobile）会被迫拖进首屏——本模块只需要 schema/
+// 类型，`/core` 已经是专门给"会打进浏览器 bundle 但不需要渐染"的场景准备的入口）。
+import { pageConfigSchema } from '@ddmc-ds/page/core'
+import type { ContentSource, PageConfig } from '@ddmc-ds/page/core'
 
 const mockModules = import.meta.glob('../../../../content/mocks/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
 const pageModules = import.meta.glob('../../../../content/pages/*/page.json', { eager: true, import: 'default' }) as Record<

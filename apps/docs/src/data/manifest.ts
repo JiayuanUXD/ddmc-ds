@@ -9,8 +9,12 @@ export interface ManifestTokenRef {
   cssVar: string
 }
 
+/** 只声明本文件实际用到的字段（真实 JSON 里字段更多，如 propsSchema/variants——见
+ * packages/page/scripts/manifest.ts 的 ManifestEntry，这里不需要全部） */
 interface ManifestEntry {
   name: string
+  label: string
+  layer: string
   tokens: ManifestTokenRef[]
 }
 
@@ -32,4 +36,38 @@ const allEntries: ManifestEntry[] = [...Object.values(componentsManifest).flat()
 /** 某个组件/楼层/骨架用到的设计变量；清单缺失或没找到都返回 undefined，调用方按 manifestAvailable 决定提示文案 */
 export function usedTokensFor(contractName: string): ManifestTokenRef[] | undefined {
   return allEntries.find((e) => e.name === contractName)?.tokens
+}
+
+/** 反向索引：某个设计变量被哪些组件/楼层/骨架用到（阶段 2 任务 7 需求 2「使用它的组件与楼层」）。
+ * 直接复用 allEntries 里每条已经带着的 label（组件/楼层自己的中文名），不需要再跨模块查一次
+ * contracts——manifest 条目本身就同时是"设计变量的使用方清单"和"组件的中文名清单"。
+ * 用 Map 懒建索引（首次调用才建），而不是模块顶层立即建：manifestAvailable 为 false 时
+ * allEntries 是空数组，建一次索引成本也几乎为零，这里只是避免在清单缺失、调用方从不查询时
+ * 多做一次无意义的遍历。 */
+export interface TokenUsage {
+  name: string
+  label: string
+  layer: string
+}
+
+let usageIndexCache: Map<string, TokenUsage[]> | null = null
+
+function usageIndex(): Map<string, TokenUsage[]> {
+  if (usageIndexCache) return usageIndexCache
+  const map = new Map<string, TokenUsage[]>()
+  for (const entry of allEntries) {
+    for (const ref of entry.tokens) {
+      const list = map.get(ref.path) ?? []
+      list.push({ name: entry.name, label: entry.label, layer: entry.layer })
+      map.set(ref.path, list)
+    }
+  }
+  usageIndexCache = map
+  return map
+}
+
+/** 使用了某个设计变量的组件/楼层/骨架列表；清单缺失或没有任何使用方都返回 undefined，
+ * 调用方按 manifestAvailable 决定提示文案（与 usedTokensFor 的约定一致） */
+export function usersOfToken(tokenPath: string): TokenUsage[] | undefined {
+  return usageIndex().get(tokenPath)
 }

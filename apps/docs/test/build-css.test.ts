@@ -5,6 +5,12 @@
 // 收集候选类名，构建时 packages 源码都在模块图里，所以即使 `@source` 写错，构建产物也照样完整
 // （阶段 1 Task 11 复核时实测：把 docs.css 还原成错误的 `@source '../../ui/src'` 后本测试仍然通过）。
 // 路径本身的正确性由 packages/ui/test/css-sources.test.ts 直接校验。
+//
+// 阶段 2 任务 7（按路由懒加载，需求 5）之后，`dist/assets/` 下不再只有一个 .css 产物文件——
+// Vite 默认按 chunk 拆分 CSS（`build.cssCodeSplit`，默认开启），ComponentPage/PreviewComponent
+// 等懒加载路由各自的 CSS 落在各自的 chunk 文件里，不再和入口 chunk 的 CSS 合并成一个文件。
+// 这里改成拼接 dist/assets 下全部 .css 文件的内容再检查——验证的还是同一件事（这些工具类/scoped
+// CSS 确实进了构建产物，没有被摇树摇掉），只是不再假设"只有一个 CSS 文件"。
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,16 +19,22 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
+/** 拼接 dist/assets 下全部 .css 产物文件的内容；懒加载拆分后一个 chunk 一份 CSS，工具类可能落在
+ * 任意一份里，检查时不该只挑其中一份（`readdirSync(...).find(...)` 在多个候选下挑到哪一份取决于
+ * 文件系统的目录项顺序，不是"挑到入口那份"）。 */
+function readAllCss(appRoot: string): string {
+  const assetsDir = join(appRoot, 'dist', 'assets')
+  expect(existsSync(assetsDir)).toBe(true)
+  const cssFiles = readdirSync(assetsDir).filter((f) => f.endsWith('.css'))
+  expect(cssFiles.length, 'dist/assets 下应该至少有一个 .css 产物文件').toBeGreaterThan(0)
+  return cssFiles.map((f) => readFileSync(join(assetsDir, f), 'utf8')).join('\n')
+}
+
 describe('构建产物冒烟检查：产物 CSS 含楼层与骨架用到的工具类', () => {
   it('生成的 CSS 包含只在 packages 源码里用到的工具类规则', async () => {
     await build({ root: APP_ROOT, configFile: join(APP_ROOT, 'vite.config.ts'), logLevel: 'silent' })
 
-    const assetsDir = join(APP_ROOT, 'dist', 'assets')
-    expect(existsSync(assetsDir)).toBe(true)
-    const cssFile = readdirSync(assetsDir).find((f) => f.endsWith('.css'))
-    expect(cssFile, 'dist/assets 下应该有一个 .css 产物文件').toBeDefined()
-
-    const css = readFileSync(join(assetsDir, cssFile!), 'utf8')
+    const css = readAllCss(APP_ROOT)
     // ProductGallery 的 `relative`/`right-9`、secondary 骨架的 `z-sticky`
     for (const selector of ['.relative', '.right-9', '.z-sticky']) {
       const hasRule = css.includes(`${selector}{`) || css.includes(`${selector} {`) || css.includes(`${selector},`)
@@ -39,10 +51,7 @@ describe('构建产物冒烟检查：产物 CSS 含楼层与骨架用到的工�
   it('生成的 CSS 包含 sheet.css / toast.css 的覆盖规则，没有被摇树摇掉', async () => {
     await build({ root: APP_ROOT, configFile: join(APP_ROOT, 'vite.config.ts'), logLevel: 'silent' })
 
-    const assetsDir = join(APP_ROOT, 'dist', 'assets')
-    const cssFile = readdirSync(assetsDir).find((f) => f.endsWith('.css'))
-    expect(cssFile, 'dist/assets 下应该有一个 .css 产物文件').toBeDefined()
-    const css = readFileSync(join(assetsDir, cssFile!), 'utf8')
+    const css = readAllCss(APP_ROOT)
 
     expect(css, 'sheet.css 的头部行选择器').toContain('.ddmc-sheet-header')
     expect(css, 'sheet.css 把 antd-mobile 的 Popup 覆盖成 position:absolute').toContain('.adm-popup.ddmc-sheet')

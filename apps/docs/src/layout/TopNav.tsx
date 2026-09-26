@@ -3,8 +3,8 @@
 // 这里只给一个从任意页面都能回到三大分区的快速入口。
 import { vars } from '@ddmc-ds/tokens'
 import { Link } from 'react-router'
+import { allContracts } from '../data/contracts.js'
 import { pageSummaries } from '../data/content.js'
-import { allContracts } from '../data/registry.js'
 
 export function TopNav() {
   const firstContract = allContracts[0]
