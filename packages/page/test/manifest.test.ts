@@ -42,7 +42,7 @@ interface ManifestEventLike {
   name: string
   label: string
   description: string | null
-  payloadSchema: unknown | null
+  payloadSchema: unknown
 }
 
 interface ManifestState {

@@ -299,7 +299,10 @@ interface ManifestEventLike {
   name: string
   label: string
   description: string | null
-  payloadSchema: unknown | null
+  /** payload 的 JSON Schema，没有 payload 时是 null（与 `jsonSchema: unknown` 用同一套宽类型，
+   * 不写成 `unknown | null`——`unknown` 已经涵盖 `null`，多写只是让类型看起来像在区分两种情况，
+   * 实际没有任何类型检查上的区别） */
+  payloadSchema: unknown
 }
 
 function eventLikeEntries(list: readonly (ContractCallback | ContractEvent)[] | undefined): ManifestEventLike[] {
@@ -326,8 +329,8 @@ interface ManifestEntry {
   callbacks: ManifestEventLike[]
   events: ManifestEventLike[]
   figma: ContractFigmaRef | null
-  /** 可视状态（带中文名，任务 2 需求 2；契约 v2 之前这里只搬状态的英文名，见本函数下方 Task 1
-   * 遗留注释——中文名、回调、事件载荷进清单正是本任务的范围） */
+  /** 可视状态（带中文名，任务 2 需求 2；Task 1 的最小改动只搬了状态的英文名——states.map(s=>s.name)，
+   * 见 68f94b4，中文名、回调、事件载荷进清单是本任务的范围） */
   states: ContractState[]
   tokens: Array<{ path: string; label: string; cssVar: string }>
 }

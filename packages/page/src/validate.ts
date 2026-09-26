@@ -216,18 +216,18 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
    * `$event` 这一种引用——`$mock`/`$asset`/`$var` 的存在性已经由同一处调用旁边的 `scanRefs` 负责，
    * 两个函数各管一件事，不重复判断"这是不是一个引用"以外的逻辑。
    */
-  const checkEventFieldRefs = (value: unknown, path: PathSegment[], event: ContractEvent): void => {
+  const checkEventFieldRefs = (value: unknown, path: PathSegment[], eventContract: ContractEvent): void => {
     const ref = refOf(value)
     if (ref) {
-      if (ref.kind === '$event') checkEventField(ref.key, event, path)
+      if (ref.kind === '$event') checkEventField(ref.key, eventContract, path)
       return
     }
     if (Array.isArray(value)) {
-      value.forEach((item, i) => checkEventFieldRefs(item, [...path, i], event))
+      value.forEach((item, i) => checkEventFieldRefs(item, [...path, i], eventContract))
       return
     }
     if (isPlainObject(value)) {
-      for (const [key, item] of Object.entries(value)) checkEventFieldRefs(item, [...path, key], event)
+      for (const [key, item] of Object.entries(value)) checkEventFieldRefs(item, [...path, key], eventContract)
     }
   }
 
@@ -239,13 +239,13 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
    * 无法被证明是错的，不予报告——每一层不通过时的 hint 列出"那一层"自己的字段（对象整体的字段，或
    * 嵌套对象自己的字段），不是笼统地列一次最外层 payload 的字段。
    */
-  const checkEventField = (refKey: string, event: ContractEvent, path: PathSegment[]): void => {
+  const checkEventField = (refKey: string, eventContract: ContractEvent, path: PathSegment[]): void => {
     if (refKey === '') return
-    if (!event.payload) {
-      err('E_EVENT_FIELD', path, `事件「${event.label}」不带载荷，不能引用字段「${refKey}」`, '该事件不带载荷')
+    if (!eventContract.payload) {
+      err('E_EVENT_FIELD', path, `事件「${eventContract.label}」不带载荷，不能引用字段「${refKey}」`, '该事件不带载荷')
       return
     }
-    let shape: z.ZodRawShape = event.payload.shape
+    let shape: z.ZodRawShape = eventContract.payload.shape
     const segments = refKey.split('.')
     for (let i = 0; i < segments.length; i++) {
       const seg = segments[i]!
@@ -253,7 +253,7 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         err(
           'E_EVENT_FIELD',
           path,
-          `事件「${event.label}」的载荷没有字段「${segments.slice(0, i + 1).join('.')}」`,
+          `事件「${eventContract.label}」的载荷没有字段「${segments.slice(0, i + 1).join('.')}」`,
           `可用字段：${Object.keys(shape).sort().join('、') || '无'}`,
         )
         return
@@ -264,7 +264,7 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
     }
   }
 
-  const checkActionTarget = (action: Action, path: PathSegment[], event: ContractEvent | undefined) => {
+  const checkActionTarget = (action: Action, path: PathSegment[], eventContract: ContractEvent | undefined) => {
     switch (action.action) {
       case 'set':
         if (!declaredVars.has(action.var)) {
@@ -289,7 +289,7 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         scanRefs(action.value, [...path, 'value'], true)
         // event 为 undefined 表示这个事件名本身未知（已报 E_EVENT_UNKNOWN），载荷形状无从得知，
         // 不重复报错（裁决 1）。
-        if (event) checkEventFieldRefs(action.value, [...path, 'value'], event)
+        if (eventContract) checkEventFieldRefs(action.value, [...path, 'value'], eventContract)
         break
       case 'increment':
         if (!declaredVars.has(action.var)) {
