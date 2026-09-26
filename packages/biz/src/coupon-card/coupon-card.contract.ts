@@ -9,8 +9,9 @@ export const couponCardContract = defineContract({
   label: '优惠券卡片',
   layer: 'biz',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '优惠面板、优惠券列表等展示一张可领取/可使用的优惠券',
+  source: 'packages/biz/src/coupon-card',
   props: z.object({
     type: z.enum(TYPES).optional().meta({
       label: '类型',
@@ -35,10 +36,11 @@ export const couponCardContract = defineContract({
       label: '已膨胀',
       description: '左上角"已膨胀"印章，仅会员券使用；默认 false',
     }),
-    onButtonPress: z.custom<() => void>().optional().meta({ label: '点击按钮回调' }),
-    onScopePress: z.custom<() => void>().optional().meta({ label: '点击使用范围回调' }),
-    className: z.string().optional().meta({ label: '类名' }),
   }),
+  callbacks: [
+    { name: 'onButtonPress', label: '点击按钮回调' },
+    { name: 'onScopePress', label: '点击使用范围回调' },
+  ],
   variants: [
     {
       name: 'regular-use',
@@ -77,9 +79,5 @@ export const couponCardContract = defineContract({
         button: 'expand',
       },
     },
-  ],
-  events: [
-    { name: 'buttonPress', label: '点击按钮' },
-    { name: 'scopePress', label: '点击使用范围' },
   ],
 })
