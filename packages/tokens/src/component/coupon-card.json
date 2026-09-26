@@ -87,7 +87,7 @@
           "angle": -0.91
         }
       },
-      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置"
+      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
     },
     "cta-bg": {
       "$type": "gradient",
@@ -102,7 +102,7 @@
           "angle": -70.14
         }
       },
-      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用"
+      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）"
     },
     "expand-bg": {
       "$type": "gradient",
