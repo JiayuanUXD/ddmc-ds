@@ -44,10 +44,27 @@ interface ExtShape {
 // 源文件按 "<名>.<模式>.json" 命名即可声明所属模式（如 semantic/color.light.json）；不带模式段的
 // 文件名（"dimension.json"、"home-indicator.json"）不参与模式机制。判断只看文件名本身，与文件在
 // 哪个 tier 目录下无关——modes 结构目前只用在 semantic 的颜色文件，但机制不局限于某个 tier。
+//
+// 已知模式白名单（fix round 1 问题 5b）：文件名一旦带了点号后缀就必须是这个名单里的模式名，
+// 不认识的后缀直接报错，而不是把它当成一个从没登记过的新模式悄悄接受——像 "button.v2.json"
+// 这种命名（版本号、草稿标记等与模式无关的意图）如果被静默当成模式 "v2"，会在没有任何提示的情况下
+// 产出一个没人预期的 [data-theme="v2"] 覆盖块，且这个文件里的路径只要与浅色不同名就会走到"模式
+// 只能覆盖已有路径"的报错，报错信息却在说"路径不存在"而不是"这不是一个模式"，容易让人摸不着头脑。
+const KNOWN_MODES = new Set(['light', 'dark'])
+
 function modeOfFile(filePath: string): string | null {
   const base = basename(filePath).replace(/\.json$/, '')
   const parts = base.split('.')
-  return parts.length >= 2 ? parts.at(-1)! : null
+  if (parts.length < 2) return null
+  const mode = parts.at(-1)!
+  if (!KNOWN_MODES.has(mode)) {
+    throw new Error(
+      `设计变量源文件名 ${filePath} 带了一个点号后缀（"${mode}"），看起来是想声明模式，但这不是已知的模式名` +
+        `（目前只有 ${[...KNOWN_MODES].join('、')}）。如果不是想声明模式，请给文件改一个不带这个后缀的名字；` +
+        `如果确实要新增模式，请先把 "${mode}" 加进 build.ts 的 KNOWN_MODES。`,
+    )
+  }
+  return mode
 }
 
 /** 递归收集一个目录下全部 .json 源文件的绝对路径（目录不存在时返回空数组，与 Style Dictionary

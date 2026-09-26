@@ -5,6 +5,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import ts from 'typescript'
 import { afterEach, describe, expect, it } from 'vitest'
 import { migrate } from '../scripts/migrate.js'
 import type { TokenEntry, TokenManifest } from '../src/manifest.js'
@@ -40,8 +41,21 @@ function manifest(tokens: TokenEntry[]): TokenManifest {
   return { version: 1, generatedAt: '', tokens }
 }
 
+/** fix round 1 问题 1（Critical）：改写结果不能只用字符串比较判断"看起来对"，必须真的能被 TS
+ * 解析器解析——用 ts.transpileModule 的 reportDiagnostics 拿语法诊断（transpileModule 只做
+ * 解析+转译，不做类型检查，正好只关心语法是否合法，不需要搭一整套 Program/CompilerHost）。 */
+function assertValidTsSyntax(fileName: string, text: string): void {
+  const result = ts.transpileModule(text, {
+    compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.Latest, module: ts.ModuleKind.ESNext },
+    fileName,
+    reportDiagnostics: true,
+  })
+  const messages = (result.diagnostics ?? []).map((d) => `${d.start}: ${ts.flattenDiagnosticMessageText(d.messageText, '\n')}`)
+  expect(messages, `${fileName} 改写后不是合法语法：\n${messages.join('\n')}\n\n--- 内容 ---\n${text}`).toEqual([])
+}
+
 describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写成替代变量（阶段 2 任务 4 需求 2）', () => {
-  it('夹具组件：已弃用工具类（rounded-old）与 vars.* 路径（vars.space.old、vars.radius.old）都被改写成替代项，返回值列出每处改动', () => {
+  it('夹具组件：已弃用工具类（rounded-old）与 vars.* 路径都被改写成替代项，数字叶子段用方括号写法（合法语法），返回值列出每处改动', () => {
     const root = mkTmp('ddmc-migrate-')
     const file = writeFixtureFile(
       root,
@@ -73,23 +87,117 @@ describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写�
     const result = migrate(m, [join(root, 'packages', 'x', 'src')])
 
     const after = readFileSync(file, 'utf8')
+    // "9"、"14" 都不是合法的 JS 标识符（数字开头），点号写法 vars.space.9 会先被词法分析器
+    // 当成 ".9"（数字字面量 0.9）吞掉，紧跟在 vars.space 后面构成语法错误——必须改成方括号写法。
     expect(after).toBe(
       [
         "import { vars } from '@ddmc-ds/tokens'",
         '',
         'export const Fixture = () => (',
-        '  <div className="rounded-14 p-3" style={{ margin: vars.space.9, borderRadius: vars.radius.14 }} />',
+        `  <div className="rounded-14 p-3" style={{ margin: vars.space['9'], borderRadius: vars.radius['14'] }} />`,
         ')',
         '',
       ].join('\n'),
     )
+    assertValidTsSyntax(file, after)
 
     expect(result.filesChanged).toEqual([file])
     expect(result.changes).toHaveLength(3)
     expect(result.changes.map((c) => `${c.before} → ${c.after}`).sort()).toEqual(
-      ['rounded-old → rounded-14', 'vars.space.old → vars.space.9', 'vars.radius.old → vars.radius.14'].sort(),
+      ["rounded-old → rounded-14", "vars.space.old → vars.space['9']", "vars.radius.old → vars.radius['14']"].sort(),
     )
     for (const c of result.changes) expect(c.file).toBe(file)
+  })
+
+  it('旧写法本来就是方括号时，保留方括号记法与原来的引号风格（不强行改成点号）；新段合法时沿用旧记法（fix round 1 问题 1）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(
+      root,
+      'packages/x/src/Bracket.tsx',
+      "import { vars } from '@ddmc-ds/tokens'\nexport const w = vars.space[\"old\"]\n",
+    )
+    const m = manifest([
+      entry({ path: 'space.big', type: 'dimension', value: '32px', label: '间距·大' }),
+      entry({ path: 'space.old', type: 'dimension', value: '32px', label: '间距·旧', deprecated: { replacedBy: 'space.big', since: '2.0' } }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    const after = readFileSync(file, 'utf8')
+    // "big" 是合法标识符，但旧写法用的是方括号 + 双引号，按"沿用旧段记法"应该保持方括号 + 双引号，
+    // 不要因为新段"看起来可以用点号"就擅自切换记法（减少不必要的 diff/风格漂移）。
+    expect(after).toBe('import { vars } from \'@ddmc-ds/tokens\'\nexport const w = vars.space["big"]\n')
+    assertValidTsSyntax(file, after)
+  })
+
+  it('新旧路径段数不一致（弃用改变了路径深度）时不尝试对应旧段记法，纯按是否合法标识符逐段决定，方括号统一用单引号', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Depth.tsx', "import { vars } from '@ddmc-ds/tokens'\nexport const w = vars.a.old\n")
+    const m = manifest([
+      entry({ path: 'a.b.9', type: 'dimension', value: '4px', label: 'A·B·9' }),
+      entry({ path: 'a.old', type: 'dimension', value: '4px', label: 'A·旧', deprecated: { replacedBy: 'a.b.9', since: '2.0' } }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    const after = readFileSync(file, 'utf8')
+    expect(after).toBe("import { vars } from '@ddmc-ds/tokens'\nexport const w = vars.a.b['9']\n")
+    assertValidTsSyntax(file, after)
+  })
+
+  it('只改写真正的字符串/模板字面量与 vars.* 属性访问节点，注释里提到的同名文本原样保留（fix round 1 问题 2）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(
+      root,
+      'packages/x/src/Commented.tsx',
+      [
+        "import { vars } from '@ddmc-ds/tokens'",
+        '// 这个组件之前用 rounded-old，也用过 vars.radius.old，现在都已经弃用了',
+        '/* 多行注释里再提一遍 rounded-old 和 vars.radius.old，也不该被改 */',
+        'export const Fixture = () => (',
+        '  <div className="rounded-old" style={{ borderRadius: vars.radius.old }} />',
+        ')',
+        '',
+      ].join('\n'),
+    )
+    const m = manifest([
+      entry({ path: 'radius.14', type: 'dimension', value: '14px', label: '圆角·14', utilities: ['rounded-14'] }),
+      entry({
+        path: 'radius.old',
+        type: 'dimension',
+        value: '14px',
+        label: '圆角·旧',
+        utilities: ['rounded-old'],
+        deprecated: { replacedBy: 'radius.14', since: '2.0' },
+      }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    const after = readFileSync(file, 'utf8')
+    expect(after).toContain('// 这个组件之前用 rounded-old，也用过 vars.radius.old，现在都已经弃用了')
+    expect(after).toContain('/* 多行注释里再提一遍 rounded-old 和 vars.radius.old，也不该被改 */')
+    expect(after).toContain('className="rounded-14"')
+    expect(after).toContain("borderRadius: vars.radius['14']")
+    assertValidTsSyntax(file, after)
+  })
+
+  it('CSS 注释里提到的工具类名不受影响，只改写真正的 @apply 指令体（fix round 1 问题 2）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(
+      root,
+      'packages/x/src/y.css',
+      '/* 这里以前是 @apply rounded-old; 后来改掉了 */\n.a { @apply rounded-old; }\n.sel-rounded-old { color: red; }\n',
+    )
+    const m = manifest([
+      entry({ path: 'radius.14', type: 'dimension', value: '14px', label: '圆角·14', utilities: ['rounded-14'] }),
+      entry({
+        path: 'radius.old',
+        type: 'dimension',
+        value: '14px',
+        label: '圆角·旧',
+        utilities: ['rounded-old'],
+        deprecated: { replacedBy: 'radius.14', since: '2.0' },
+      }),
+    ])
+    migrate(m, [join(root, 'packages', 'x', 'src')])
+    expect(readFileSync(file, 'utf8')).toBe(
+      '/* 这里以前是 @apply rounded-old; 后来改掉了 */\n.a { @apply rounded-14; }\n.sel-rounded-old { color: red; }\n',
+    )
   })
 
   it('CSS 文件里的已弃用工具类（@apply）同样改写；不改写裸的 var(--x) 引用（不在需求范围内，留给 TL_DEPRECATED 提醒人工处理）', () => {
@@ -110,6 +218,75 @@ describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写�
     migrate(m, [join(root, 'packages', 'x', 'src')])
 
     expect(readFileSync(file, 'utf8')).toBe('.a { @apply rounded-14; }\n.b { margin: var(--radius-old); }\n')
+  })
+
+  it('已弃用变量与替代变量的工具类数量不一致时不硬猜配对（保持原样），改写结果给出需要人工处理的中文提示（fix round 1 问题 3）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="text-brand-old bg-brand-old" />\n')
+    const before = readFileSync(file, 'utf8')
+    const m = manifest([
+      entry({ path: 'color.brand.new', type: 'color', value: '#00b740', label: '品牌·新', utilities: ['text-brand-new'] }),
+      entry({
+        path: 'color.brand.old',
+        type: 'color',
+        value: '#00b740',
+        label: '品牌·旧',
+        utilities: ['text-brand-old', 'bg-brand-old'],
+        deprecated: { replacedBy: 'color.brand.new', since: '2.0' },
+      }),
+    ])
+
+    const result = migrate(m, [join(root, 'packages', 'x', 'src')])
+
+    expect(readFileSync(file, 'utf8')).toBe(before) // 没有被误改
+    expect(result.filesChanged).toEqual([])
+    expect(result.warnings).toHaveLength(1)
+    expect(result.warnings[0]).toContain('color.brand.old')
+    expect(result.warnings[0]).toContain('text-brand-old')
+    expect(result.warnings[0]).toContain('bg-brand-old')
+    expect(result.warnings[0]).toContain('color.brand.new')
+  })
+
+  it('替代变量完全没有 utilities（如把颜色弃用合并到一个没有工具类的变量）时同样报无法自动配对，而不是抛异常', () => {
+    const root = mkTmp('ddmc-migrate-')
+    writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="text-brand-old" />\n')
+    const m = manifest([
+      entry({ path: 'color.brand.new', type: 'color', value: '#00b740', label: '品牌·新' }),
+      entry({
+        path: 'color.brand.old',
+        type: 'color',
+        value: '#00b740',
+        label: '品牌·旧',
+        utilities: ['text-brand-old'],
+        deprecated: { replacedBy: 'color.brand.new', since: '2.0' },
+      }),
+    ])
+    const result = migrate(m, [join(root, 'packages', 'x', 'src')])
+    expect(result.warnings).toHaveLength(1)
+    expect(result.warnings[0]).toContain('text-brand-old')
+  })
+
+  it('dryRun: true 时只计算改动、不写回磁盘（fix round 1 问题 5a）', () => {
+    const root = mkTmp('ddmc-migrate-')
+    const file = writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = <div className="rounded-old" />\n')
+    const before = readFileSync(file, 'utf8')
+    const m = manifest([
+      entry({ path: 'radius.14', type: 'dimension', value: '14px', label: '圆角·14', utilities: ['rounded-14'] }),
+      entry({
+        path: 'radius.old',
+        type: 'dimension',
+        value: '14px',
+        label: '圆角·旧',
+        utilities: ['rounded-old'],
+        deprecated: { replacedBy: 'radius.14', since: '2.0' },
+      }),
+    ])
+
+    const result = migrate(m, [join(root, 'packages', 'x', 'src')], { dryRun: true })
+
+    expect(readFileSync(file, 'utf8')).toBe(before) // 磁盘上的文件没有变化
+    expect(result.filesChanged).toEqual([file]) // 但结果仍然报告"本应改写"的文件与改动
+    expect(result.changes).toEqual([{ file, path: 'radius.old', replacedBy: 'radius.14', before: 'rounded-old', after: 'rounded-14' }])
   })
 
   it('没有引用已弃用变量的文件不改动、不出现在 filesChanged 里', () => {
@@ -147,7 +324,7 @@ describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写�
   it('目标目录不存在时安全返回空结果（不抛错）', () => {
     const root = mkTmp('ddmc-migrate-')
     const result = migrate(manifest([]), [join(root, 'packages', 'not-exist', 'src')])
-    expect(result).toEqual({ changes: [], filesChanged: [] })
+    expect(result).toEqual({ changes: [], filesChanged: [], warnings: [] })
   })
 
   it('没有任何已弃用变量时直接返回空结果，不遍历也不出错', () => {
@@ -155,6 +332,6 @@ describe('migrate：把已弃用设计变量的工具类与 vars.* 路径改写�
     writeFixtureFile(root, 'packages/x/src/Fixture.tsx', 'export const a = 1\n')
     const m = manifest([entry({ path: 'space.9', type: 'dimension', value: '9px', label: '间距·9' })])
     const result = migrate(m, [join(root, 'packages', 'x', 'src')])
-    expect(result).toEqual({ changes: [], filesChanged: [] })
+    expect(result).toEqual({ changes: [], filesChanged: [], warnings: [] })
   })
 })

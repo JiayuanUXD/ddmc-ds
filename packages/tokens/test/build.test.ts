@@ -539,4 +539,13 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
       },
     }).toThrow(/widget2\.fg/)
   })
+
+  it('文件名带一个不在已知模式白名单（light/dark）里的点号后缀时报中文错误，不会被静默当成一个新模式（fix round 1 问题 5b）', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/button.v2.json': {
+        button: { height: { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '按钮·高度·v2' } } } },
+      },
+    }).toThrow(/button\.v2\.json[\s\S]*v2/)
+  })
 })
