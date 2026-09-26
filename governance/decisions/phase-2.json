@@ -324,6 +324,166 @@
       "note": "final-fix-C（C7）：重新核对后确认这 4 个取值是界面 UI 颜色（卡片背景/文字色/描边色），不是插画本身的画面颜色，原判断有误；改按 P2-R6 第②类归为未来组件变量，Track D 会新增 soul-recipe.* 组件层变量收编（componentMap 已把「灵魂菜谱」映射到 soul-recipe），本例外不再需要，详见 governance/evidence/phase-2-exceptions.md#soul-recipe-illustration-colors",
       "decidedAt": "2026-09-26",
       "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.approximate-or-missing-font-family",
+      "phase": 2,
+      "kind": "exception",
+      "title": "近似或缺失字族替换，归并到已有组件变量",
+      "summary": "2 组取值都是「Figma 设计规格与已登记变量的字族一致，但普查读到了另一个字族」的近似归并——① quality-traceability.title-text 的说明本身已写明「Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似」，字族严格比对后，仍使用原始 Alimama 字族的这条记录不再命中该变量（final-fix-C I3 的已知副作用，字族比对修复前会误判为命中）；② ingredient-badge.text 的字族取自设计上下文（Figma 规格 Roboto），但 ddds 组件源码本身没有声明任何 font-family 覆盖（src/components/配料标识/配料标识.tsx 第 22 行），实际渲染继承页面默认 PingFang SC——是 ddds 组件实现与 Figma 规格之间的字族缺口（组件没有显式加载 Roboto），不是普查工具的读数错误。两者都归并到已有变量，代为决定登记为例外，供阶段 3/4 组件实现时核实是否需要补上字族声明。",
+      "ref": "governance/evidence/phase-2-exceptions.md#approximate-or-missing-font-family",
+      "digest": "49a6e567bfd2",
+      "detail": "2 组取值：typography Alimama FangYuanTi VF|700|13|18|0.6 ×1（Vega/品控溯源，归并到 quality-traceability.title-text）；typography PingFang SC|600|12|13|0 ×1（配料标识:22，归并到 ingredient-badge.text）。",
+      "values": [
+        {
+          "group": "typography",
+          "key": "Alimama FangYuanTi VF|700|13|18|0.6"
+        },
+        {
+          "group": "typography",
+          "key": "PingFang SC|600|12|13|0"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.component-scoped-values-outside-category-matching",
+      "phase": 2,
+      "kind": "exception",
+      "title": "组件专有取值已有对应变量，但覆盖率工具的类别比对规则不含组件层——登记为例外",
+      "summary": "以下 7 组取值在普查里判未覆盖，但逐条核对后发现设计变量清单里已经有精确对应的组件层变量——未覆盖只是因为覆盖率命令按架构设计（tools/figma/src/coverage.ts 的既有规则）：spacing/radius 类别只与 space.*/radius.* 语义阶梯比较，不含组件专有的一次性 dimension 值；opacity 类别只与 opacity.* 比较，不含组件层 number 类型变量；gradient 类别只与 $type: gradient 的变量比较，不会跨类型匹配到 $type: color 的变量（其中 3 条本身是「两个色标同色」的伪渐变，final-fix A4 已经把对应变量从 gradient 改成 color 类型）。这不是缺变量，是覆盖率工具的既定类别边界，代为决定登记为例外，不重复新增变量。",
+      "ref": "governance/evidence/phase-2-exceptions.md#component-scoped-values-outside-category-matching",
+      "digest": "07ce37a7ce51",
+      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（quality-traceability.card-bg-gradient-1，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90 ×1（today-frenzy.module-bg-base，$type 已改为 color）；spacing 60 ×2（tab.padding-x-two-col=60px）；spacing 69 ×1（product-card.image-tag-right-gap=69px）；spacing 78 ×1（coupon-card.content-padding-right-with-button=78px）；opacity 0.3 ×1（review-area.star-empty-opacity=0.3）。",
+      "values": [
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90"
+        },
+        {
+          "group": "spacing",
+          "key": "60"
+        },
+        {
+          "group": "spacing",
+          "key": "69"
+        },
+        {
+          "group": "spacing",
+          "key": "78"
+        },
+        {
+          "group": "opacity",
+          "key": "0.3"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.fzcuyuan-decorative-one-off-font",
+      "phase": 2,
+      "kind": "exception",
+      "title": "FZCuYuan 手写体，商品卡片图片角标一次性装饰字体",
+      "summary": "「商品图-三」图片角标上叠加一段 10px/10.5px 的 FZCuYuan-M03S（书法手写风格字体）文字，与角标已登记的另外两段文字样式（13px bold 的 image-badge-text-style、6.5px semibold 的 image-badge-mini-text）不同——FZCuYuan 是这一处角标专属的装饰性字体，全仓库唯一一处使用，不是可复用的字族选择（final-fix-C I3 已确认这不再是假阳性命中 text.strike.10 的误判，是真实存在但一次性的装饰字体），代为决定登记为例外。",
+      "ref": "governance/evidence/phase-2-exceptions.md#fzcuyuan-decorative-one-off-font",
+      "digest": "7129602d606f",
+      "detail": "1 组取值（group=typography）：FZCuYuan-M03S|400|10|10.5|0 ×1，来自设计上下文「商品图-三」图片角标（text-shadow 0px 0px 0.5px rgba(39,95,237,0.5)，与 product-card.image-badge-shadow 同一处角标）。",
+      "values": [
+        {
+          "group": "typography",
+          "key": "FZCuYuan-M03S|400|10|10.5|0"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.insufficient-attribution-evidence",
+      "phase": 2,
+      "kind": "exception",
+      "title": "出处证据不足（无中文名根屏或无对应组件文件），暂不新增变量",
+      "summary": "以下 4 组取值的出处只有数字节点 id（设计上下文根屏缺中文 data-name，无法判断真正属于哪个组件/楼层）或所属楼层没有对应的组件文件——与 componentMap 现有 43 条映射的核对方法一致（final-fix-C：只在能核对该 id 下全部取值内容、确认语义后才登记映射），本次没有找到足够证据支持新增映射或语义变量，代为决定登记为例外，留待下次普查（真实 REST 普查，或设计上下文补全中文 data-name 后）重新核对。",
+      "ref": "governance/evidence/phase-2-exceptions.md#insufficient-attribution-evidence",
+      "digest": "4dae6ece5219",
+      "detail": "4 组取值：color #999999 ×1（「关联一级分类」楼层，无对应组件文件）；color #FFFFFF@0.5 ×1（无中文名节点）；gradient GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90 ×1（无中文名节点）；gradient GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90 ×1（无中文名节点）。",
+      "values": [
+        {
+          "group": "color",
+          "key": "#999999"
+        },
+        {
+          "group": "color",
+          "key": "#FFFFFF@0.5"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.menu-triangle-border-css-hack",
+      "phase": 2,
+      "kind": "exception",
+      "title": "Menu 三角箭头的 CSS border 三角形技巧，不是描边设计取值",
+      "summary": "ddds「Menu」组件顶部三角箭头用经典的 CSS border 三角形技巧实现（width:0; height:0; border-left/border-right: 7px solid transparent; border-bottom: 6px solid <菜单底色>），7px 是三角形的几何宽度，不是视觉描边宽度设计——普查按统一规则把所有 border* 属性记成 size.strokeWeight 是工具的既定通用规则（并非针对本例的误判），但这个值本身不代表可复用的描边宽度设计意图，代为决定登记为例外，不纳入 size.* 阶梯。",
+      "ref": "governance/evidence/phase-2-exceptions.md#menu-triangle-border-css-hack",
+      "digest": "d427f182c953",
+      "detail": "1 组取值（group=size.strokeWeight）：7 ×2，来自 ddds src/components/Menu/Menu.tsx 第 22-23 行三角箭头的 borderLeft/borderRight。",
+      "values": [
+        {
+          "group": "size.strokeWeight",
+          "key": "7"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.review-area-rate-label-tracking-glyph",
+      "phase": 2,
+      "kind": "exception",
+      "title": "评价区好评率标签单字符异常字距，Figma 导出的单字符怪异现象",
+      "summary": "「近1个月好评率」标签在 ddds 源码里被拆成两个 span：「近1个月好评」（12px/18px/semibold，与既有 review-area.rate-label-text 完全一致）与单独的「率」字（同字号/行高/字重，但多了 tracking-[3px] 的字距）。同一个词被最后一个字单独设了 3px 字距、其余字符没有，视觉上没有理由让一个词内部字距不一致，判断为 Figma 导出时对单个字符的偶然调整（如误触/选区残留），不是刻意的排版设计——「率」字本身的核心样式（字号/行高/字重）已经由 rate-label-text 覆盖，只差这个孤立的字距差异，代为决定登记为例外，不为此新增变量。",
+      "ref": "governance/evidence/phase-2-exceptions.md#review-area-rate-label-tracking-glyph",
+      "digest": "0e94eb19bbf8",
+      "detail": "1 组取值（group=typography）：PingFang SC|600|12|18|3 ×1，来自设计上下文「评价区域」「近1个月好评率」标签最后一个字「率」（tracking-[3px]），census/proxy/dc/058-18716-9531-agent-afba1f.txt 第 53 行。",
+      "values": [
+        {
+          "group": "typography",
+          "key": "PingFang SC|600|12|18|3"
+        }
+      ],
+      "status": "accepted",
+      "note": "",
+      "decidedAt": "2026-09-26",
+      "decidedBy": "主会话（代为决定）"
     }
   ]
 }

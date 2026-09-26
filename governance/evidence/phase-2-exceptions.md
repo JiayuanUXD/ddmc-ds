@@ -155,3 +155,175 @@ exception.soul-recipe-illustration-colors --status rejected` 记录；这 4 个�
 
 **取值清单（`group=color`）**：`#FFF0F0`×1，来自「疯抢价标签」底色；与 `color.red.50`
 （`#FFF5F5`）ΔE2000=2.19，归并。
+
+---
+
+以下 6 条例外是 final-fix-D（Track D）新增：Track C report 列出的 37 组、76 次出现的未覆盖取值里，
+除了 D1（`space.stack.*`/`space.inline.*`/`size.avatar.*`/`size.thumbnail.*`）、D2（灵魂菜谱 4 个
+颜色）覆盖的部分，以及归属到已有/新增组件变量（`packages/tokens/src/component/*.json` 的
+`product-card.image-badge-text-dark`、`product-image-tag-single.text`/`text-red`/`border-red`、
+`dingdong-features.tile-label-text`）、语义变量（`color.status.error-subtle`/`error-border`、
+`text.paragraph.14-loose`、`text.header.10`、`size.0-6`）的部分，剩余按 ruling P2-R6 逐条分类，
+登记为下面 6 条例外。另有 6 处取值确认是 ddds-source.ts 适配器的局限（不解析 `style={{ fontFamily:
+本地字符串常量 }}` 里的标识符引用，误读成继承的默认字族），按「不得把适配器产物登记为例外」的规则
+不在此登记，改为报告（见本文件末尾「本次未登记为例外、已报告的适配器局限」一节，以及
+`final-fix-D-report.md` 的关注点）。
+
+## <a id="component-scoped-values-outside-category-matching"></a>例外：组件专有取值已有对应变量，覆盖率工具的类别比对规则不含组件层
+
+**决定**：登记为例外，不新增变量（对应变量均已存在）。
+
+**理由**：这 7 组取值逐条核对后，设计变量清单里都已经有精确对应的组件层变量，未覆盖只是因为
+`tools/figma/src/coverage.ts` 的既定类别比对规则本身不检查组件层的这几种取值：
+- **间距（spacing）**：只与 `space.*` 语义阶梯比较像素差，不与组件专有的一次性 `dimension` 值比较
+  （代码注释原文：「不含组件专有的一次性 dimension 值」）。
+- **透明度（opacity）**：只与 `opacity.*` 顶层路径段下的 `number` 类型变量比较，不含组件层
+  `number` 类型变量。
+- **渐变（gradient）**：只与 `$type: gradient` 的变量按规范化字符串精确比对，不会跨类型匹配到
+  `$type: color` 的变量；其中 3 条对应的变量因为「两个色标同色，本质是纯色」已经在 final-fix A4
+  被改成 `$type: color`（品控溯源的两处叠加层、今日疯抢的纯白底），改类型后自然不再参与渐变类别比对。
+
+这是覆盖率工具的既定类别边界（每一条边界本身都有明确理由，不是缺陷），不是缺少变量，因此不重复
+新增变量，登记为例外，如实说明每条取值对应哪个既有变量。
+
+**取值清单**：
+
+| 分组 | 取值 | 次数 | 已有对应变量 |
+|---|---|---|---|
+| `gradient` | `GRADIENT_LINEAR\|#000000@0.6:0,#000000@0.6:1@90` | 2 | `quality-traceability.title-gradient-overlay`（`$type: color`，`rgba(0,0,0,0.6)`） |
+| `gradient` | `GRADIENT_LINEAR\|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90` | 2 | `quality-traceability.card-bg-gradient-1`（`$type: color`，`rgba(255,255,255,0.4)`） |
+| `gradient` | `GRADIENT_LINEAR\|#FFFFFF:0,#FFFFFF:1@90` | 1 | `today-frenzy.module-bg-base`（`$type: color`，别名 `color.white.1000`） |
+| `spacing` | `60` | 2 | `tab.padding-x-two-col` = 60px |
+| `spacing` | `69` | 1 | `product-card.image-tag-right-gap` = 69px |
+| `spacing` | `78` | 1 | `coupon-card.content-padding-right-with-button` = 78px |
+| `opacity` | `0.3` | 1 | `review-area.star-empty-opacity` = 0.3 |
+
+共 7 组取值、10 次出现。
+
+## <a id="insufficient-attribution-evidence"></a>例外：出处证据不足，暂不新增变量
+
+**决定**：登记为例外，暂不新增语义/组件变量。
+
+**理由**：这 4 组取值的出处只有数字节点 id（设计上下文根屏缺中文 `data-name`，无法判断真正属于哪个
+组件/楼层）或所属楼层没有对应的组件文件——与 `componentMap` 现有 43 条映射的构建方法一致
+（final-fix-C：只在能核对该 id 下全部取值内容、确认语义内容后才登记映射，其余数字 id 证据不够充分
+时不登记，让它落回未覆盖）：本次同样没有找到足够证据支持新增映射或语义变量，代为决定登记为例外，
+留待下次普查（真实 REST 普查，或设计上下文补全中文 `data-name` 后）重新核对，不是永久判定这些取值
+不需要变量。
+
+**取值清单（按出现次数）**：
+
+| 分组 | 取值 | 次数 | 备注 |
+|---|---|---|---|
+| `color` | `#999999` | 1 | 「关联一级分类」楼层，无对应组件文件 |
+| `color` | `#FFFFFF@0.5` | 1 | 无中文名节点 |
+| `gradient` | `GRADIENT_LINEAR\|#9DFF4C:0,#CBF529:1@90` | 1 | 无中文名节点 |
+| `gradient` | `GRADIENT_LINEAR\|#FF3133:0,#EC1212:1@90` | 1 | 无中文名节点 |
+
+共 4 组取值、4 次出现。
+
+**登记后追加说明**：本条例外最初还登记了 `typography PingFang SC\|500\|10\|11\|0`×3（出处同样是
+无中文名的设计上下文节点 id，与上表其余四条证据同样不足）；D3 另外新增的语义变量 `text.header.10`
+（10px/12px、字重·中等，见「按类别补全」一节）落地后，重新核对覆盖率发现这条取值的字号/字重/字族
+与 `text.header.10` 完全一致，行高差 1px 落在自动归并容差内——它已经被 `text.header.10`「按规则
+归并」命中，不再需要靠这条例外兜底，登记后随即从本例外的取值清单里移除（决定摘要/digest 已同步
+更新，避免历史记录与当前覆盖率结果不一致）。
+
+## <a id="menu-triangle-border-css-hack"></a>例外：Menu 三角箭头的 CSS border 三角形技巧，不是描边设计取值
+
+**决定**：登记为例外，不纳入 `size.*` 阶梯。
+
+**理由**：ddds「Menu」组件顶部三角箭头用经典的 CSS border 三角形技巧实现（
+`src/components/Menu/Menu.tsx` 第 19-26 行：`width:0; height:0; border-left: 7px solid
+transparent; border-right: 7px solid transparent; border-bottom: 6px solid <菜单底色>`），7px 是
+三角形的几何宽度（决定箭头多宽），不是视觉描边宽度设计。普查按统一规则把所有 `border*` 属性记成
+`size.strokeWeight` 是工具对「描边宽度」这一类别的既定通用规则（对绝大多数真实描边都是对的，不是
+针对本例的误判），但这个具体值本身不代表可复用的描边宽度设计意图，代为决定登记为例外。
+
+**取值清单（`group=size.strokeWeight`）**：`7`×2，来自 `src/components/Menu/Menu.tsx` 第 22-23
+行三角箭头的 `borderLeft`/`borderRight`（同一箭头的另一条边 `borderBottom`=6px 已精确命中既有
+`size.6`，不在未覆盖清单里，不需要登记）。
+
+## <a id="fzcuyuan-decorative-one-off-font"></a>例外：FZCuYuan 手写体，商品卡片图片角标一次性装饰字体
+
+**决定**：登记为例外，不新增字族变量。
+
+**理由**：「商品图-三」图片角标上叠加一段 10px/10.5px 的 `FZCuYuan-M03S`（书法手写风格字体）文字，
+与该角标已登记的另外两段文字样式不同（`product-card.image-badge-text-style` 13px bold、
+`product-card.image-badge-mini-text` 6.5px semibold）——`FZCuYuan-M03S` 全仓库唯一一处使用，是
+这一处角标专属的装饰性字体，不是可复用的字族选择。final-fix-C（I3）已确认这条记录不再是假阳性
+命中 `text.strike.10` 的误判（旧版字族比对逻辑允许跨字族撞上数字组合相同的变量），是真实存在但
+一次性的装饰字体，不需要为它新增字族变量。
+
+**取值清单（`group=typography`）**：`FZCuYuan-M03S|400|10|10.5|0`×1，来自设计上下文「商品图-三」
+图片角标（`text-shadow: 0px 0px 0.5px rgba(39,95,237,0.5)`，与 `product-card.image-badge-shadow`
+同一处角标），`census/proxy/dc/048-23635-8904-agent-aade49.txt` 第 294 行（同一节点在
+`census/proxy/dc/054-*`、`086-*` 两份重复导出里各出现一次，已按 `data-node-id` 去重只计一次）。
+
+## <a id="review-area-rate-label-tracking-glyph"></a>例外：评价区好评率标签单字符异常字距，Figma 导出的单字符怪异现象
+
+**决定**：登记为例外，不新增变量。
+
+**理由**：「近1个月好评率」标签在设计上下文里被拆成两个 `<span>`：「近1个月好评」（12px/18px/
+semibold，与既有 `review-area.rate-label-text` 完全一致）与单独的「率」字（同字号/行高/字重，但
+多了 `tracking-[3px]` 的字距）。同一个词的最后一个字单独设了 3px 字距、其余字符没有，视觉上没有
+理由让一个词内部字距不一致，判断为 Figma 导出时对单个字符的偶然调整（如选区残留），不是刻意的排版
+设计——「率」字的核心样式（字号/行高/字重）已经由 `rate-label-text` 覆盖，只差这个孤立的字距差异，
+不为此新增变量。
+
+**取值清单（`group=typography`）**：`PingFang SC|600|12|18|3`×1，来自设计上下文「评价区域」
+「近1个月好评率」标签最后一个字「率」，`census/proxy/dc/058-18716-9531-agent-afba1f.txt` 第 53 行。
+
+## <a id="approximate-or-missing-font-family"></a>例外：近似或缺失字族替换，归并到已有组件变量
+
+**决定**：两条都归并到已有变量，不新增变量。
+
+**理由**：2 组取值都是「Figma 设计规格与已登记变量的字族一致，但普查读到了另一个字族」的近似归并，
+但成因不同：
+1. `quality-traceability.title-text` 的说明本身已写明「Figma 字体为 Alimama FangYuanTi
+   Bold-Round（项目未内置），以粗体近似」——这是既有的、有意的字族替换决定；字族严格比对（C1）
+   修复后，仍使用原始 Alimama 字族的这条记录不再命中该变量，是 C1 明确预告的已知副作用（简报原文
+   「建议 Track D 评估是否要为『有意近似替换字族』的变量登记例外」），归并到 `quality-traceability.
+   title-text`。
+2. `ingredient-badge.text` 的字族取自设计上下文（Figma 规格为 `Roboto`），但 ddds 组件源码
+   （`src/components/配料标识/配料标识.tsx` 第 22 行）本身没有声明任何 `font-family` 覆盖，实际
+   渲染继承页面默认 `PingFang SC`——是 ddds 组件实现与 Figma 规格之间的字族缺口（组件没有显式加载
+   Roboto 字体），不是普查工具的读数错误（设计上下文侧确实独立记到了 `Roboto|600|12|13|0`，已经
+   精确命中 `ingredient-badge.text`；ddds 侧记到的是 `PingFang SC|600|12|13|0`，两条是同一个真实
+   设计意图在两个来源上的不同体现）。归并到 `ingredient-badge.text`，供阶段 3/4 组件实现时核实
+   是否需要给这段文字补上 `font-family: Roboto` 声明。
+
+**取值清单（`group=typography`）**：
+
+| 取值 | 次数 | 出处 | 归并到 |
+|---|---|---|---|
+| `Alimama FangYuanTi VF\|700\|13\|18\|0.6` | 1 | 设计上下文「Vega」 | `quality-traceability.title-text` |
+| `PingFang SC\|600\|12\|13\|0` | 1 | ddds `src/components/配料标识/配料标识.tsx:22` | `ingredient-badge.text` |
+
+## 本次未登记为例外、已报告的适配器局限
+
+final-fix-D（Track D）核对 Track C report 的 37 组未覆盖取值时，发现以下 6 组、7 次出现的取值
+uncovered 的真正原因是 `tools/figma/src/proxy/ddds-source.ts` 的一个共同局限：`scanTsFile`/
+`handleStyleObject` 解析 `style={{ fontFamily: 某个标识符 }}` 时，如果这个标识符是引用文件顶层
+`const X = "字面量字符串"` 声明（而不是直接写字面量字符串），当前不会解析这个引用，会退回祖先
+文字上下文继承的默认字族（多为 `PingFang SC`），而不是标识符实际指向的字符串（如
+`DDMC_SANS = "DdmcSans, 'PingFang SC', sans-serif"`）。
+
+已逐条核对确认：这 6 组取值对应的设计变量**全部已经存在**（`text.price.16`/`text.price.28`/
+`text.price.14`/`text.price.36`/`review-area.rate-value-text`/`member-badge.number-text`），
+只要 `DDMC_SANS` 被正确解析成 `DdmcSans, 'PingFang SC', sans-serif`（首字族 `DdmcSans`），就会
+精确命中——这是纯粹的适配器读数问题，不是缺变量、不是设计决策，按「不得把适配器产物登记为例外」
+的规则不登记为例外，也不新增变量（新增会是重复登记）：
+
+| 取值 | 次数 | 出处 | 正确解析后应命中 |
+|---|---|---|---|
+| `PingFang SC\|700\|16\|18\|0` | 2 | `src/components/价格/价格.tsx:21,23` | `text.price.16` |
+| `PingFang SC\|700\|28\|36\|0` | 1 | `src/components/价格/价格.tsx:22` | `text.price.28` |
+| `PingFang SC\|700\|14\|16\|0` | 1 | `src/components/优惠券卡片/优惠券卡片.tsx:54` | `text.price.14` |
+| `PingFang SC\|700\|36\|44\|0` | 1 | `src/components/优惠券卡片/优惠券卡片.tsx:55` | `text.price.36` |
+| `PingFang SC\|500\|13\|18\|0` | 1 | `src/blocks/评价区/index.tsx:72` | `review-area.rate-value-text` |
+| `PingFang SC\|700\|9\|8\|0.63` | 1 | `src/blocks/评价区/index.tsx:38` | `member-badge.number-text` |
+
+修好 `ddds-source.ts` 对本地字符串常量标识符的解析（Track B 的适配器改动范围）后，这 6 组取值
+应该会从「未覆盖」变为「精确命中」，覆盖率会相应提高，不需要任何新变量或例外。已通过
+`final-fix-D-report.md` 的关注点一节与一条 `spawn_task` 报告此局限，供后续会话跟进。
