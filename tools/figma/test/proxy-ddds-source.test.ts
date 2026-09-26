@@ -415,6 +415,256 @@ describe('scanDddsSource — Fix round 1：TSX 内联样式 fontFamily 去掉引
   })
 })
 
+describe('scanDddsSource — Fix round 2：Tailwind 字重工具类（同一元素）', () => {
+  it('font-semibold 映射为 600（摘自 配料标识.tsx:22，此前误读作默认字重 400）', () => {
+    const root = mkTmp('ddds-weight-semibold-')
+    write(
+      root,
+      'src/components/配料标识/配料标识.tsx',
+      [
+        "export function 配料标识({ 文案 = '配料干净', onClick, className }: 配料标识Props) {",
+        '  return (',
+        '    <div',
+        '      role="button"',
+        '      onClick={onClick}',
+        "      className={cn('relative inline-flex h-[18px] shrink-0 cursor-pointer items-start pl-[19px] pr-[2px] pt-[4px]', className)}",
+        '    >',
+        '      <span className="relative flex items-center gap-px text-light-white">',
+        '        <span className="whitespace-nowrap text-center text-[12px] font-semibold leading-[13px]">{文案}</span>',
+        '      </span>',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo).toBeDefined()
+    expect(typo!.value).toMatchObject({ fontWeight: 600, fontSize: 12, lineHeight: 13 })
+    expect(typo!.key).toBe('unknown|600|12|13|0')
+  })
+
+  it('font-medium 映射为 500（摘自 加购栏.tsx:38，此前误读作默认字重 400，误命中 text.standard.9）', () => {
+    const root = mkTmp('ddds-weight-medium-')
+    write(
+      root,
+      'src/components/加购栏/加购栏.tsx',
+      [
+        'export function 加购栏() {',
+        '  return (',
+        '    <span className="absolute left-[9px] top-[-8px] whitespace-nowrap rounded-[7px] rounded-bl-[2px] bg-accent-red-primary px-[3px] py-[2px] text-[9px] font-medium leading-[10px] text-light-white">',
+        '      AI助手',
+        '    </span>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo!.value).toMatchObject({ fontWeight: 500, fontSize: 9, lineHeight: 10 })
+    expect(typo!.key).toBe('unknown|500|9|10|0')
+  })
+
+  it('font-normal/font-thin/…/font-black 按 100…900 全量映射（合成用例，覆盖 8 个具名字重）', () => {
+    const root = mkTmp('ddds-weight-scale-')
+    const cases: [string, number][] = [
+      ['thin', 100],
+      ['extralight', 200],
+      ['light', 300],
+      ['normal', 400],
+      ['medium', 500],
+      ['semibold', 600],
+      ['bold', 700],
+      ['extrabold', 800],
+      ['black', 900],
+    ]
+    write(
+      root,
+      'src/components/测试字重/测试字重.tsx',
+      cases.map(([name], i) => `export const c${i} = <span className="text-[10px] leading-[12px] font-${name}" />`).join('\n') + '\n',
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    expect(typo).toHaveLength(cases.length)
+    for (const [, weight] of cases) expect(typo.some((t) => (t.value as { fontWeight: number }).fontWeight === weight)).toBe(true)
+  })
+
+  it('同一元素上 className 的字重类 + style 的 fontSize 也要合并（摘自 NoticeBar.tsx:73-87 的 CTA 按钮）', () => {
+    const root = mkTmp('ddds-weight-cross-attr-')
+    write(
+      root,
+      'src/components/NoticeBar/NoticeBar.tsx',
+      [
+        'export function NoticeBar() {',
+        '  return (',
+        '    <button',
+        '      className="flex-shrink-0 rounded-full px-3 text-white font-medium"',
+        '      style={{',
+        "        backgroundColor: '#00B740',",
+        '        fontSize: 12,',
+        '        height: 28,',
+        "        border: 'none',",
+        "        cursor: 'pointer',",
+        "        whiteSpace: 'nowrap',",
+        '      }}',
+        '    >',
+        '      按钮文案',
+        '    </button>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.find((o) => o.category === 'typography')
+    expect(typo).toBeDefined()
+    // className 的 font-medium 与 style 的 fontSize 分属两个不同的属性/扫描入口，字重要作为「本元素声明」
+    // 合并进同一个组合样式，而不是被各自独立扫描成「有字号没字重」（按 400 兜底）与「有字重没字号」（不产出）
+    expect(typo!.value).toMatchObject({ fontWeight: 500, fontSize: 12 })
+  })
+})
+
+describe('scanDddsSource — Fix round 2：JSX 祖先字重继承', () => {
+  it('祖先 className 的 font-bold（Tailwind 类）向下传给没有自己字重的子元素（摘自 价格/价格.tsx，即 exception.typography-inherited-weight-price-28 的成因）', () => {
+    const root = mkTmp('ddds-inherit-price-')
+    write(
+      root,
+      'src/components/价格/价格.tsx',
+      [
+        "const DDMC_SANS = \"DdmcSans, 'PingFang SC', sans-serif\"",
+        '',
+        'export function splitPrice(v: string): [string, string] {',
+        "  const i = v.indexOf('.')",
+        "  return i < 0 ? [v, ''] : [v.slice(0, i), v.slice(i)]",
+        '}',
+        '',
+        'export function 价格({ 价格: value, 单位, 附加, className }: 价格Props) {',
+        '  const [int, dec] = splitPrice(value)',
+        '  return (',
+        '    <div className={cn(\'inline-flex items-end gap-[6px] whitespace-nowrap\', className)}>',
+        '      <div className="flex items-end">',
+        '        <div className="flex items-baseline font-bold text-accent-red-primary" style={{ fontFamily: DDMC_SANS }}>',
+        '          <span className="text-[16px] leading-[18px]">¥</span>',
+        '          <span className="text-[28px] leading-[36px]">{int}</span>',
+        '          {dec && <span className="text-[16px] leading-[18px]">{dec}</span>}',
+        '        </div>',
+        '        {单位 && <span className="pb-[5px] text-[14px] leading-[16px] text-dark-black50">{单位}</span>}',
+        '      </div>',
+        '      {附加 && <span className="pb-[5px] text-[14px] leading-[16px] text-dark-black50">{附加}</span>}',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+
+    // 整数部分：28px/36px，字重继承自祖先 font-bold（700），不是自身默认的 400
+    const int = typo.find((t) => (t.value as { fontSize: number }).fontSize === 28)
+    expect(int!.value).toMatchObject({ fontWeight: 700, fontSize: 28, lineHeight: 36 })
+    expect(int!.key).toBe('unknown|700|28|36|0')
+
+    // ¥ 与小数部分：16px/18px，同一个 font-bold 祖先之下，也应继承 700
+    const yuanAndDec = typo.filter((t) => (t.value as { fontSize: number }).fontSize === 16)
+    expect(yuanAndDec).toHaveLength(2)
+    for (const t of yuanAndDec) expect(t.value).toMatchObject({ fontWeight: 700, lineHeight: 18 })
+
+    // 单位/附加：14px/16px，是 font-bold 祖先的兄弟节点，不应该「继承」到字重，仍是默认 400
+    const unitAndExtra = typo.filter((t) => (t.value as { fontSize: number }).fontSize === 14)
+    expect(unitAndExtra).toHaveLength(2)
+    for (const t of unitAndExtra) expect(t.value).toMatchObject({ fontWeight: 400, lineHeight: 16 })
+  })
+
+  it('祖先 style 对象里的字面量 fontWeight（内联样式，非 Tailwind 类）同样向下传（摘自 商品卡片.tsx 的 价格大 子组件，即 exception.typography-inherited-weight-price-20 的成因）', () => {
+    const root = mkTmp('ddds-inherit-productcard-')
+    write(
+      root,
+      'src/components/商品卡片/商品卡片.tsx',
+      [
+        'function 价格大({ value, unit }: { value: string; unit: string }) {',
+        "  const [整数, 小数] = value.split('.')",
+        '  return (',
+        "    <div style={{ display: 'flex', alignItems: 'center', gap: 1 }}>",
+        '      <div style={{',
+        "        display: 'flex',",
+        "        alignItems: 'baseline',",
+        '        color: accentRed.primary,',
+        "        fontFamily: 'DdmcSans, sans-serif',",
+        '        fontWeight: 700,',
+        '      }}>',
+        "        <span style={{ fontSize: 14, lineHeight: '16px', width: 8, textAlign: 'center' }}>¥</span>",
+        "        <span style={{ fontSize: 20, lineHeight: '20px' }}>{整数}</span>",
+        '        {小数 !== undefined && (',
+        "          <span style={{ fontSize: 16, lineHeight: '18px' }}>.{小数}</span>",
+        '        )}',
+        '      </div>',
+        '      <span style={{',
+        '        fontSize: 11,',
+        "        lineHeight: '14px',",
+        '        color: dark.black50,',
+        "        fontFamily: 'PingFang SC, sans-serif',",
+        '        paddingTop: 4,',
+        "        whiteSpace: 'nowrap',",
+        '      }}>',
+        '        {unit}',
+        '      </span>',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+
+    // 整数部分：20px/20px，字重继承自祖先 style.fontWeight（700）；字族同样继承祖先的字面量 'DdmcSans, sans-serif'
+    const int = typo.find((t) => (t.value as { fontSize: number }).fontSize === 20)
+    expect(int!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 20, lineHeight: 20 })
+
+    // ¥ 与小数部分同一祖先之下，字重与字族也应继承
+    const yuan = typo.find((t) => (t.value as { fontSize: number }).fontSize === 14)
+    expect(yuan!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 14, lineHeight: 16 })
+    const dec = typo.find((t) => (t.value as { fontSize: number }).fontSize === 16)
+    expect(dec!.value).toMatchObject({ fontFamily: 'DdmcSans', fontWeight: 700, fontSize: 16, lineHeight: 18 })
+
+    // 单位：11px，是祖先 fontWeight 节点的兄弟节点，不继承字重也不继承字族，只用自己的字面量 fontFamily
+    const unit = typo.find((t) => (t.value as { fontSize: number }).fontSize === 11)
+    expect(unit!.value).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 11, lineHeight: 14 })
+  })
+
+  it('子元素自己声明的字重优先于祖先继承（合成用例：祖先 font-bold，子元素自己是 font-medium）', () => {
+    const root = mkTmp('ddds-inherit-override-')
+    write(
+      root,
+      'src/components/测试覆盖/测试覆盖.tsx',
+      [
+        'export function 测试覆盖() {',
+        '  return (',
+        '    <div className="font-bold">',
+        '      <span className="text-[12px] font-medium leading-[14px]">自己的字重</span>',
+        '      <span className="text-[10px] leading-[12px]">继承祖先字重</span>',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    const own = typo.find((t) => (t.value as { fontSize: number }).fontSize === 12)
+    expect(own!.value).toMatchObject({ fontWeight: 500 }) // 自己的 font-medium，不被祖先的 font-bold 覆盖
+    const inherited = typo.find((t) => (t.value as { fontSize: number }).fontSize === 10)
+    expect(inherited!.value).toMatchObject({ fontWeight: 700 }) // 没有自己的字重，继承祖先的 font-bold
+  })
+})
+
 describe('scanDddsSource — 边界情况', () => {
   it('ddds 根目录不存在时返回空数组，不报错', () => {
     const root = mkTmp('ddds-missing-')

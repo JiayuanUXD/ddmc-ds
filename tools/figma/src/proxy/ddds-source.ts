@@ -342,6 +342,32 @@ const SIDE_PROPS: Record<string, { box: 'padding' | 'margin'; side: 'Top' | 'Rig
 
 const TYPO_KEYS = new Set(['fontSize', 'lineHeight', 'fontWeight', 'letterSpacing', 'fontFamily'])
 
+/**
+ * Fix round 2：JSX 祖先字重（可选带字族）继承上下文。ddds 里价格类组件常把字重（Tailwind `font-bold`
+ * 类或内联 `style.fontWeight`）写在包一层的祖先元素上，字号/行高写在没有自己字重的子元素（`<span>`）上——
+ * 之前逐元素独立扫描，子元素读不到祖先的字重，一律按 toTypography 的缺省值 400 记账。
+ * weight/family 未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。
+ */
+interface FontCtx {
+  weight?: number
+  family?: string
+}
+const EMPTY_FONT_CTX: FontCtx = {}
+
+/** Tailwind 具名字重工具类 → 数字字重（100…900），CSS `font-weight` 关键字表的标准映射 */
+const TAILWIND_WEIGHT: Record<string, number> = {
+  thin: 100,
+  extralight: 200,
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800,
+  black: 900,
+}
+const WEIGHT_CLASS_RE = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/
+
 interface TypoBag {
   fontFamily?: string
   fontWeight?: number
@@ -365,12 +391,16 @@ function resolveLineHeightPx(bag: Pick<TypoBag, 'fontSize' | 'lineHeightPx' | 'l
   return undefined
 }
 
-/** 三种写法（Tailwind 任意值类 / 内联样式对象 / CSS 声明）共用的组合文字样式落地逻辑 */
-function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef): void {
+/**
+ * 三种写法（Tailwind 任意值类 / 内联样式对象 / CSS 声明）共用的组合文字样式落地逻辑。
+ * Fix round 2：ctx 是这个元素从 JSX 祖先继承到的字重/字族（CSS 声明没有 JSX 树，调用方不传，
+ * 用默认的 EMPTY_FONT_CTX）——只在 bag 自己没有该字段时才用 ctx 兜底，自己声明的永远优先。
+ */
+function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef, ctx: FontCtx = EMPTY_FONT_CTX): void {
   if (bag.fontSize === undefined) return
   const style: FigmaTypeStyle = {
-    fontFamily: bag.fontFamily,
-    fontWeight: bag.fontWeight,
+    fontFamily: bag.fontFamily ?? ctx.family,
+    fontWeight: bag.fontWeight ?? ctx.weight,
     fontSize: bag.fontSize,
     lineHeightPx: resolveLineHeightPx(bag),
     letterSpacing: bag.letterSpacing,
@@ -380,8 +410,12 @@ function emitTypography(out: Occurrence[], bag: TypoBag, source: SourceRef): voi
   out.push({ category: 'typography', prop: 'text', key: typographyKey(value), value, bound: null, inInstance: false, source })
 }
 
-/** style={{ ... }} 或 CSSProperties 类型变量里的一个对象字面量：逐属性提取字面量取值，同一对象内的文字属性合并成一条组合样式 */
-function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, out: Occurrence[]): void {
+/**
+ * style={{ ... }} 或 CSSProperties 类型变量里的一个对象字面量：逐属性提取字面量取值，同一对象内的文字属性合并成一条组合样式。
+ * Fix round 2：ctx 是这个对象所在 JSX 元素从祖先继承来的字重/字族，传给 emitTypography 在自己没有
+ * fontWeight/fontFamily 字面量时兜底（详见 emitTypography 与 ownFontCtx 的说明）。
+ */
+function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, out: Occurrence[], ctx: FontCtx = EMPTY_FONT_CTX): void {
   const sourceAt = (node: ts.Node): SourceRef => {
     const rel = sf.fileName
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf))
@@ -475,11 +509,15 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
     }
   }
 
-  emitTypography(out, bag, sourceAt(bag.anchor ?? obj))
+  emitTypography(out, bag, sourceAt(bag.anchor ?? obj), ctx)
 }
 
-/** 一段 className 文本（一个字符串字面量/模板字面量片段）：Tailwind 任意值类映射同 design-context.ts；文字相关类名合并成一条组合样式 */
-function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef): void {
+/**
+ * 一段 className 文本（一个字符串字面量/模板字面量片段）：Tailwind 任意值类映射同 design-context.ts；文字相关类名合并成一条组合样式。
+ * Fix round 2：ctx 同 handleStyleObject，用于兜底这段 className 自己没有写字重/字族工具类的情况
+ * （典型场景：字重写在祖先元素的 className/style 上，这个元素的 className 只有 text-[…]/leading-[…]）。
+ */
+function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef, ctx: FontCtx = EMPTY_FONT_CTX): void {
   const bag: TypoBag = {}
   const radii = new Set<number>()
 
@@ -555,6 +593,10 @@ function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef)
       const { family, weight } = parseFontToken(m[1])
       bag.fontFamily = family
       bag.fontWeight = weight
+    } else if ((m = WEIGHT_CLASS_RE.exec(token))) {
+      // Fix round 2：具名字重工具类（font-thin…font-black），此前完全没有分支处理，一律漏读、
+      // 落到 toTypography 的缺省值 400（配料标识.tsx:22 的 font-semibold、加购栏.tsx:38 的 font-medium 皆属此类）
+      bag.fontWeight = TAILWIND_WEIGHT[m[1]]
     } else if ((m = /^opacity-\[(.+)\]$/.exec(token))) {
       const v = Number(m[1])
       if (Number.isFinite(v) && v < 1) pushNumber(out, 'opacity', 'layer', v, source)
@@ -567,8 +609,71 @@ function scanTailwindClasses(text: string, out: Occurrence[], source: SourceRef)
     // ddds 源码里的 w-/h-/size- 多是布局容器尺寸而非受控组件尺寸，同理不计入，阴影类在 ddds 里也没有真实用例
   }
 
-  emitTypography(out, bag, source)
+  emitTypography(out, bag, source, ctx)
   for (const r of radii) pushNumber(out, 'radius', 'cornerRadius', r, source)
+}
+
+/**
+ * className 表达式里「静态可数」的 class 文本：普通字符串、无插值模板字面量，或模板表达式里的静态片段
+ * （head + 各 span 的字面量部分，插值本身跳过）。不展开 cn(...)/clsx(...) 等函数调用的参数——
+ * JSX 祖先字重继承（ownFontCtx）只认直接写在 className 上的字面量，与 scanTailwindClasses 对每个独立
+ * 字符串字面量各自扫描是同一层级的保守做法（ddds 里已确认的字重工具类用法都是直接字面量，未见 cn() 包裹）。
+ */
+function staticClassTokens(expr: ts.Expression): string[] {
+  let text: string
+  if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) text = expr.text
+  else if (ts.isTemplateExpression(expr)) text = [expr.head.text, ...expr.templateSpans.map((s) => s.literal.text)].join(' ')
+  else return []
+  return text.split(/\s+/).filter(Boolean)
+}
+
+/**
+ * Fix round 2：摸一个 JSX 元素自己在 className/style 上声明的字重、字族（不含继承）——
+ * - className：具名字重工具类（font-bold 等）、或 font-['Family:Weight'] 任意值类（复用 design-context.ts
+ *   的 parseFontToken，与该类自身在 scanTailwindClasses 里的处理规则一致）；
+ * - style={{ ... }}：fontWeight/fontFamily 的直接字面量（三元表达式等非直接字面量不算「自己声明」，
+ *   与 handleStyleObject 对 TYPO_KEYS 的处理一致，只用 directLiteral，不展开条件分支）。
+ * 用于「JSX 祖先字重继承」：递归下降到某个 JSX 元素时先摸一遍它自己的这两个属性，得到的字重/字族既是
+ * 它自己扫描时的缺省值来源，也是继续往下传给子树的上下文——自己没声明就沿用外层传入的（见 scanTsFile）。
+ */
+function ownFontCtx(attrs: ts.JsxAttributes, sf: ts.SourceFile): FontCtx {
+  let weight: number | undefined
+  let family: string | undefined
+  for (const attr of attrs.properties) {
+    if (!ts.isJsxAttribute(attr) || !attr.initializer) continue
+    const name = attr.name.getText(sf)
+    if (name === 'className') {
+      const init = attr.initializer
+      const expr = ts.isJsxExpression(init) ? init.expression : init
+      if (!expr) continue
+      for (const token of staticClassTokens(expr)) {
+        const wm = WEIGHT_CLASS_RE.exec(token)
+        if (wm) weight = TAILWIND_WEIGHT[wm[1]]
+        const fm = /^font-\[['"]([^'"]+)['"]/.exec(token)
+        if (fm) {
+          const parsed = parseFontToken(fm[1])
+          family = parsed.family
+          weight = parsed.weight
+        }
+      }
+    } else if (name === 'style' && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isObjectLiteralExpression(attr.initializer.expression)) {
+      for (const prop of attr.initializer.expression.properties) {
+        if (!ts.isPropertyAssignment(prop)) continue
+        const key = propName(prop.name)
+        if (key === 'fontWeight') {
+          const lit = directLiteral(prop.initializer)
+          if (lit && !lit.isString) {
+            const n = Number(lit.text)
+            if (Number.isFinite(n)) weight = n
+          }
+        } else if (key === 'fontFamily') {
+          const lit = directLiteral(prop.initializer)
+          if (lit?.isString) family = lit.text.split(',')[0]!.trim().replace(/^['"]|['"]$/g, '')
+        }
+      }
+    }
+  }
+  return { weight, family }
 }
 
 function isModuleSpecifier(node: ts.Node): boolean {
@@ -589,20 +694,21 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog):
     return makeSourceRef(rel, line + 1)
   }
 
-  const visit = (node: ts.Node, inStyle: boolean): void => {
+  const visit = (node: ts.Node, inStyle: boolean, ctx: FontCtx): void => {
     // 逐字符串扫描，不区分它出现在哪个属性/常量里——className、变体映射表、渐变常量声明都是普通字符串字面量，
-    // Tailwind 任意值类扫描与渐变扫描各自只认自己认识的形状，互不影响
+    // Tailwind 任意值类扫描与渐变扫描各自只认自己认识的形状，互不影响。ctx 是当前节点所在 JSX 元素
+    // （从最近的祖先 JsxElement/JsxSelfClosingElement 算起）继承到的字重/字族，见下面的 childCtx 计算
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !isModuleSpecifier(node)) {
       const source = sourceAt(node)
-      scanTailwindClasses(node.text, out, source)
+      scanTailwindClasses(node.text, out, source, ctx)
       scanGradients(node.text, out, source, log)
     } else if (ts.isTemplateExpression(node)) {
       const headSource = sourceAt(node.head)
-      scanTailwindClasses(node.head.text, out, headSource)
+      scanTailwindClasses(node.head.text, out, headSource, ctx)
       scanGradients(node.head.text, out, headSource, log)
       for (const span of node.templateSpans) {
         const spanSource = sourceAt(span.literal)
-        scanTailwindClasses(span.literal.text, out, spanSource)
+        scanTailwindClasses(span.literal.text, out, spanSource, ctx)
         scanGradients(span.literal.text, out, spanSource, log)
       }
     }
@@ -611,12 +717,27 @@ function scanTsFile(rel: string, text: string, out: Occurrence[], log: DddsLog):
     if (ts.isJsxAttribute(node) && node.name.getText(sf) === 'style') childInStyle = true
     else if (ts.isVariableDeclaration(node) && node.type && /\bCSSProperties\b/.test(node.type.getText(sf))) childInStyle = true
 
-    if (inStyle && ts.isObjectLiteralExpression(node)) handleStyleObject(node, sf, out)
+    if (inStyle && ts.isObjectLiteralExpression(node)) handleStyleObject(node, sf, out, ctx)
 
-    ts.forEachChild(node, (child) => visit(child, childInStyle))
+    // Fix round 2：JSX 祖先字重继承——在下降到某个 JSX 元素（非自闭合用 openingElement，自闭合用它自己）
+    // 时，先摸一遍它自己 className/style 声明的字重/字族（ownFontCtx），得到「这个元素及其子树应该用的
+    // 字重/字族」：自己声明了就用自己的，否则沿用外层传入的 ctx。必须在这一层（JsxElement 本身）算，
+    // 不能等递归到 JsxOpeningElement 再算——openingElement 与「JSX 子节点」是 JsxElement 的兄弟子节点，
+    // 在 openingElement 那一层才更新 ctx 的话，真正需要继承的子元素（JsxElement 的子节点，不是
+    // openingElement 的子节点）反而拿不到
+    let childCtx = ctx
+    if (ts.isJsxElement(node)) {
+      const own = ownFontCtx(node.openingElement.attributes, sf)
+      childCtx = { weight: own.weight ?? ctx.weight, family: own.family ?? ctx.family }
+    } else if (ts.isJsxSelfClosingElement(node)) {
+      const own = ownFontCtx(node.attributes, sf)
+      childCtx = { weight: own.weight ?? ctx.weight, family: own.family ?? ctx.family }
+    }
+
+    ts.forEachChild(node, (child) => visit(child, childInStyle, childCtx))
   }
 
-  visit(sf, false)
+  visit(sf, false, EMPTY_FONT_CTX)
 }
 
 // ─── .css：正则扫描声明块 ───
