@@ -30,11 +30,21 @@ export interface CoverageValue {
   key: string
   count: number
   status: CoverageStatus
-  /** 命中或归并到的设计变量路径；例外与未覆盖没有这个字段 */
+  /** 命中或归并到的设计变量路径；等于 tokens[0]；例外与未覆盖没有这个字段 */
   token?: string
+  /** final-fix-C（C2）：与 token 并列的全部候选变量路径；例外与未覆盖没有这个字段 */
+  tokens?: string[]
   /** 颜色 ΔE2000 或尺寸差（px）；精确命中为 0，例外/未覆盖没有这个字段 */
   distance?: number
   samples: CoverageValueSample[]
+}
+
+/** final-fix-C（C3）：已覆盖出现次数按归属层级拆分，见 tools/figma/src/coverage.ts 的同名类型说明 */
+export interface CoverageByTier {
+  semantic: number
+  componentPhase1: number
+  componentPhase2: number
+  exception: number
 }
 
 export interface CoverageReport {
@@ -42,6 +52,8 @@ export interface CoverageReport {
   census: string
   total: CoverageStat
   byCategory: Record<CoverageCategory, CoverageStat>
+  byTier: CoverageByTier
+  coverageWithoutPhase2Components: number
   values: CoverageValue[]
 }
 
@@ -104,10 +116,28 @@ function censusDirNameFromGlobKey(key: string): string | null {
   return m ? m[1]! : null
 }
 
+/** 后缀里的「前缀 + 末尾数字」，如 '-proxy-10' → { base: '-proxy', n: 10 }；没有末尾数字的
+ * （如 '-proxy'）视为 n=1——与 tools/figma/src/coverage.ts 的 parseSuffixOrdinal/
+ * compareCensusSuffixDesc 是同一套算法的镜像实现（两侧各自维护，见文件顶部说明），控制者说明
+ * （controller notes）要求两处都做数字感知的排序，不能按字典序（否则 '-proxy-10' 会排在
+ * '-proxy-9' 前面）。 */
+function parseSuffixOrdinal(suffix: string): { base: string; n: number } {
+  const m = /^(.*)-(\d+)$/.exec(suffix)
+  return m ? { base: m[1]!, n: Number(m[2]) } : { base: suffix, n: 1 }
+}
+
+/** 降序比较两个后缀：同一编号序列（前缀相同）按数字大小，数字大的排前面；前缀不同退回字典序降序 */
+export function compareCensusSuffixDesc(a: string, b: string): number {
+  const pa = parseSuffixOrdinal(a)
+  const pb = parseSuffixOrdinal(b)
+  if (pa.base === pb.base) return pb.n - pa.n
+  return a < b ? 1 : a > b ? -1 : 0
+}
+
 /** 挑最新的普查目录：算法与 tools/figma/src/coverage.ts 的 findLatestCensusDir 一致——日期新的
- * 在前；日期相同时无后缀（REST 普查）优先于带后缀（如 -proxy，代理普查）；都带后缀时按后缀
- * 字母序倒序。浏览器端没有 node:fs 的 readdirSync，改用 import.meta.glob 匹配到的文件路径当作
- * 目录清单的等价物。
+ * 在前；日期相同时无后缀（REST 普查）优先于带后缀（如 -proxy，代理普查）；都带后缀时按后缀里的
+ * 数字大小倒序（compareCensusSuffixDesc）。浏览器端没有 node:fs 的 readdirSync，改用
+ * import.meta.glob 匹配到的文件路径当作目录清单的等价物。
  *
  * 阶段 2 任务 7 修复轮 1（重要项 2）：导出供单元测试直接调用，镜像 tools/figma/test/coverage.test.ts
  * 里 `findLatestCensusDir` 的那组场景（不同日期/同日期 REST 优先/同日期两个代理目录取字典序更大的）
@@ -123,7 +153,7 @@ export function pickLatestCensusDirName(keys: string[]): string | null {
   parsed.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1
     if ((a.suffix === '') !== (b.suffix === '')) return a.suffix === '' ? -1 : 1
-    return a.suffix < b.suffix ? 1 : a.suffix > b.suffix ? -1 : 0
+    return compareCensusSuffixDesc(a.suffix, b.suffix)
   })
   return parsed[0]!.name
 }
@@ -204,7 +234,20 @@ export const allDecisions: Decision[] = Object.values(decisionModules)
   .flatMap((f) => f.decisions)
   .sort((a, b) => a.id.localeCompare(b.id))
 
-/** 已登记且被接受的例外（kind: 'exception' 且 status: 'accepted'）：「普查与覆盖」页展示这些，
- * 呼应覆盖率里的 exception 状态取值——一条例外可以覆盖多条取值记录，展示时按登记条目为单位，
- * 不按取值记录展开（否则一条例外说明会重复出现很多遍）。 */
-export const acceptedExceptions: Decision[] = allDecisions.filter((d) => d.kind === 'exception' && d.status === 'accepted')
+/**
+ * final-fix-C（C4，I6）：只看每个 id 最新（决策文件里最后）一条决定——同一个 id 可能有多条决定
+ * （比如「主会话（代为决定）」先登记的例外，后来被设计负责人推翻或修改），只有最新那条决定的
+ * status 仍是 accepted 才算生效例外；旧的 accepted 被更晚的决定推翻后不再展示。与
+ * tools/governance/src/pending.ts 的 latestDecisionsById 是同一个概念在这个包里的镜像实现
+ * （apps/docs 不能依赖 tools/*，见文件顶部说明）。
+ */
+export function latestAcceptedExceptions(decisions: Decision[]): Decision[] {
+  const latest = new Map<string, Decision>()
+  for (const d of decisions) latest.set(d.id, d)
+  return [...latest.values()].filter((d) => d.kind === 'exception' && d.status === 'accepted')
+}
+
+/** 已登记且仍然生效的例外：「普查与覆盖」页展示这些，呼应覆盖率里的 exception 状态取值——一条
+ * 例外可以覆盖多条取值记录，展示时按登记条目为单位，不按取值记录展开（否则一条例外说明会重复
+ * 出现很多遍）。 */
+export const acceptedExceptions: Decision[] = latestAcceptedExceptions(allDecisions)

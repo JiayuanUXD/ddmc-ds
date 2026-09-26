@@ -23,6 +23,8 @@ const FIXTURE_REPORT: CoverageReport = {
     opacity: { occurrences: 5, covered: 0, ratio: 0 },
     blur: { occurrences: 5, covered: 5, ratio: 1 },
   },
+  byTier: { semantic: 120, componentPhase1: 20, componentPhase2: 8, exception: 2 },
+  coverageWithoutPhase2Components: 0.71,
   values: [
     {
       group: 'spacing',

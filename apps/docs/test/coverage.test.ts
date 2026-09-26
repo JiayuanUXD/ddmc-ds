@@ -6,7 +6,7 @@
 // 镜像同样的场景，用 glob key 的形状（"../../../../governance/census/<目录名>/coverage.json"）
 // 而不是裸目录名调用，覆盖真实调用路径（内部还要经过 censusDirNameFromGlobKey 解析一次）。
 import { describe, expect, it } from 'vitest'
-import { pickLatestCensusDirName } from '../src/data/coverage.js'
+import { latestAcceptedExceptions, pickLatestCensusDirName, type Decision } from '../src/data/coverage.js'
 
 function globKey(dirName: string): string {
   return `../../../../governance/census/${dirName}/coverage.json`
@@ -40,5 +40,51 @@ describe('pickLatestCensusDirName：浏览器端挑选最新普查目录（镜�
   it('key 不匹配 governance/census/*/coverage.json 的形状时忽略，不会抛错', () => {
     const keys = ['../../../../governance/decisions/phase-2.json', globKey('2026-09-26')]
     expect(pickLatestCensusDirName(keys)).toBe('2026-09-26')
+  })
+
+  // 控制者说明（controller notes）：数字后缀要按数值比较，不是字典序——与
+  // tools/figma/test/coverage.test.ts 的 findLatestCensusDir 镜像同一组场景。
+  it('同一天有 10 个以上的代理普查目录：按数字大小比较后缀（-proxy-10 应该比 -proxy-9 新）', () => {
+    const keys = ['2026-09-26-proxy-9', '2026-09-26-proxy-10'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26-proxy-10')
+  })
+
+  it('数字后缀比较对无编号的第一份目录同样成立（视为隐含的 -1）', () => {
+    const keys = ['2026-09-26-proxy', '2026-09-26-proxy-2', '2026-09-26-proxy-10'].map(globKey)
+    expect(pickLatestCensusDirName(keys)).toBe('2026-09-26-proxy-10')
+  })
+})
+
+// final-fix-C（C4，I6）：一条例外后来被推翻（比如追认时改判 rejected），latestAcceptedExceptions
+// 只看每个 id 最新一条决定，不能继续把已经被推翻的旧「accepted」算作生效例外。
+describe('latestAcceptedExceptions：只认每个 id 最新一条决定', () => {
+  const base = (over: Partial<Decision>): Decision => ({
+    id: 'exception.x', phase: 2, kind: 'exception', title: 't', summary: 's', ref: 'r',
+    status: 'accepted', note: '', decidedAt: '2026-09-26', ...over,
+  })
+
+  it('只有一条 accepted 决定时正常算作生效例外', () => {
+    expect(latestAcceptedExceptions([base({})]).map((d) => d.id)).toEqual(['exception.x'])
+  })
+
+  it('后来被推翻（最新一条是 rejected）时不再算生效例外，即使更早有一条 accepted', () => {
+    const decisions: Decision[] = [
+      base({ decidedAt: '2026-09-26', note: '' }),
+      base({ status: 'rejected', note: '推翻', decidedAt: '2026-09-27' }),
+    ]
+    expect(latestAcceptedExceptions(decisions)).toEqual([])
+  })
+
+  it('先被推翻、后来又被重新接受（最新一条是 accepted）时重新算作生效例外', () => {
+    const decisions: Decision[] = [
+      base({ decidedAt: '2026-09-26' }),
+      base({ status: 'rejected', note: '推翻', decidedAt: '2026-09-27' }),
+      base({ status: 'accepted', note: '', decidedAt: '2026-09-28' }),
+    ]
+    expect(latestAcceptedExceptions(decisions).map((d) => d.id)).toEqual(['exception.x'])
+  })
+
+  it('非 exception 的 kind 不参与（即使 status 是 accepted）', () => {
+    expect(latestAcceptedExceptions([base({ kind: 'scale' })])).toEqual([])
   })
 })
