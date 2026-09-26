@@ -16,6 +16,9 @@ importers:
       '@ddmc-ds/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
+      '@ddmc-ds/figma-tools':
+        specifier: workspace:*
+        version: link:../../tools/figma
       '@ddmc-ds/page':
         specifier: workspace:*
         version: link:../../packages/page

@@ -5,57 +5,18 @@
 // 得到空对象而不是报错——文档站在没运行过 `pnpm census proxy && pnpm tokens:coverage` 时也能
 // 正常构建/展示，只是提示先运行它，与 data/manifest.ts 对 dist-manifest/ 的容错方式一致。
 //
-// 这里不从 `@ddmc-ds/governance`/`tools/figma` 导入任何类型或函数——那两个是 node 侧的 tools/*
-// 包，依赖方向只能反过来（tools/* 可以读 apps/*，apps/* 不能读 tools/*，见全局约束）。共享接口 C
-// 的形状、`findLatestCensusDir` 的排序算法都在这里按说明各自重新声明/实现一份，两侧各自维护但
-// 描述的是同一份约定，不是耦合。
+// 阶段 3 任务 4 需求 4：共享接口 C 的类型形状、普查目录选择算法改从 `@ddmc-ds/figma-tools/browser`
+// 复用——那是 tools/figma 显式暴露的浏览器安全子路径（package.json 的 "./browser"，模块图不含
+// node:*/fs/path，见 tools/figma/test/browser.test.ts 的静态扫描断言），不再在这里各自重新声明/
+// 实现一份。依赖方向：apps 不受限，可以依赖任何层（tools/structure/src/dependency.ts 的检查只扫
+// packages/{tokens,ui,biz,blocks,page}，不涉及 apps，见该文件顶部注释），这里从 tools/* 导入是
+// 合法的方向，不是耦合。
+import { pickLatestCensusDirName as pickLatestName } from '@ddmc-ds/figma-tools/browser'
+import type {
+  CoverageByTier, CoverageCategory, CoverageReport, CoverageStat, CoverageStatus, CoverageValue, CoverageValueSample,
+} from '@ddmc-ds/figma-tools/browser'
 
-// ── 共享接口 C：覆盖率报告 ────────────────────────────────────
-export type CoverageCategory = 'color' | 'gradient' | 'typography' | 'spacing' | 'radius' | 'stroke' | 'shadow' | 'opacity' | 'blur'
-export type CoverageStatus = 'exact' | 'snapped' | 'exception' | 'uncovered'
-
-export interface CoverageStat {
-  occurrences: number
-  covered: number
-  ratio: number
-}
-
-export interface CoverageValueSample {
-  source: string
-  ref: string
-}
-
-export interface CoverageValue {
-  group: string
-  key: string
-  count: number
-  status: CoverageStatus
-  /** 命中或归并到的设计变量路径；等于 tokens[0]；例外与未覆盖没有这个字段 */
-  token?: string
-  /** final-fix-C（C2）：与 token 并列的全部候选变量路径；例外与未覆盖没有这个字段 */
-  tokens?: string[]
-  /** 颜色 ΔE2000 或尺寸差（px）；精确命中为 0，例外/未覆盖没有这个字段 */
-  distance?: number
-  samples: CoverageValueSample[]
-}
-
-/** final-fix-C（C3）：已覆盖出现次数按归属层级拆分，见 tools/figma/src/coverage.ts 的同名类型说明 */
-export interface CoverageByTier {
-  semantic: number
-  componentPhase1: number
-  componentPhase2: number
-  exception: number
-}
-
-export interface CoverageReport {
-  generatedAt: string
-  census: string
-  total: CoverageStat
-  byCategory: Record<CoverageCategory, CoverageStat>
-  byTier: CoverageByTier
-  coverageWithoutPhase2Components: number
-  values: CoverageValue[]
-}
+export type { CoverageByTier, CoverageCategory, CoverageReport, CoverageStat, CoverageStatus, CoverageValue, CoverageValueSample }
 
 /** 覆盖率分类的中文名，顺序即展示顺序（与阶段方案 §3「按类别（颜色、文字、间距、圆角、阴影、
  * 透明度、模糊）」一致，补上共享接口 C 里另外两个类别渐变、描边宽度） */
@@ -98,64 +59,24 @@ const coverageModules = import.meta.glob('../../../../governance/census/*/covera
   import: 'default',
 }) as Record<string, CoverageReport>
 
-interface ParsedCensusDirName {
-  name: string
-  date: string
-  suffix: string
-}
-
-function parseCensusDirName(name: string): ParsedCensusDirName | null {
-  const m = /^(\d{4}-\d{2}-\d{2})(-.*)?$/.exec(name)
-  return m ? { name, date: m[1]!, suffix: m[2] ?? '' } : null
-}
-
 /** glob 匹配到的 key 形如 "../../../../governance/census/2026-09-26-proxy/coverage.json"；
- * 取 "census/" 之后、"/coverage.json" 之前的那一段作为目录名。 */
+ * 取 "census/" 之后、"/coverage.json" 之前的那一段作为目录名——这一步是浏览器侧特有的（glob key
+ * 的形状只有这里才有），提取出目录名之后交给 `@ddmc-ds/figma-tools/browser` 的
+ * `pickLatestCensusDirName` 挑最新的一个，排序算法不再在这里维护第二份。 */
 function censusDirNameFromGlobKey(key: string): string | null {
   const m = /governance\/census\/([^/]+)\/coverage\.json$/.exec(key)
   return m ? m[1]! : null
 }
 
-/** 后缀里的「前缀 + 末尾数字」，如 '-proxy-10' → { base: '-proxy', n: 10 }；没有末尾数字的
- * （如 '-proxy'）视为 n=1——与 tools/figma/src/coverage.ts 的 parseSuffixOrdinal/
- * compareCensusSuffixDesc 是同一套算法的镜像实现（两侧各自维护，见文件顶部说明），控制者说明
- * （controller notes）要求两处都做数字感知的排序，不能按字典序（否则 '-proxy-10' 会排在
- * '-proxy-9' 前面）。 */
-function parseSuffixOrdinal(suffix: string): { base: string; n: number } {
-  const m = /^(.*)-(\d+)$/.exec(suffix)
-  return m ? { base: m[1]!, n: Number(m[2]) } : { base: suffix, n: 1 }
-}
-
-/** 降序比较两个后缀：同一编号序列（前缀相同）按数字大小，数字大的排前面；前缀不同退回字典序降序 */
-export function compareCensusSuffixDesc(a: string, b: string): number {
-  const pa = parseSuffixOrdinal(a)
-  const pb = parseSuffixOrdinal(b)
-  if (pa.base === pb.base) return pb.n - pa.n
-  return a < b ? 1 : a > b ? -1 : 0
-}
-
-/** 挑最新的普查目录：算法与 tools/figma/src/coverage.ts 的 findLatestCensusDir 一致——日期新的
- * 在前；日期相同时无后缀（REST 普查）优先于带后缀（如 -proxy，代理普查）；都带后缀时按后缀里的
- * 数字大小倒序（compareCensusSuffixDesc）。浏览器端没有 node:fs 的 readdirSync，改用
- * import.meta.glob 匹配到的文件路径当作目录清单的等价物。
+/** 挑最新的普查目录：先把 glob key 转成目录名，再委托给共享的纯函数排序（日期新的在前；日期相同
+ * 时无后缀的 REST 普查优先于带后缀的代理普查；都带后缀时按后缀里的数字大小倒序，不是字典序）。
+ * 浏览器端没有 node:fs 的 readdirSync，用 import.meta.glob 匹配到的文件路径当作目录清单的等价物。
  *
- * 阶段 2 任务 7 修复轮 1（重要项 2）：导出供单元测试直接调用，镜像 tools/figma/test/coverage.test.ts
- * 里 `findLatestCensusDir` 的那组场景（不同日期/同日期 REST 优先/同日期两个代理目录取字典序更大的）
- * ——此前只能靠"真的在 governance/census/ 下摆几个目录再跑整个应用"才能间接验证这段排序逻辑，
- * 现在直接传构造好的 glob key 数组即可，见 apps/docs/test/coverage.test.ts。 */
+ * 阶段 2 任务 7 修复轮 1（重要项 2）：导出供单元测试直接调用，见 apps/docs/test/coverage.test.ts；
+ * 阶段 3 任务 4 需求 4：函数签名（接收 glob key 数组）保持不变，内部改成委托，调用方/测试都不用改。 */
 export function pickLatestCensusDirName(keys: string[]): string | null {
-  const parsed = keys
-    .map(censusDirNameFromGlobKey)
-    .filter((n): n is string => n !== null)
-    .map(parseCensusDirName)
-    .filter((p): p is ParsedCensusDirName => p !== null)
-  if (parsed.length === 0) return null
-  parsed.sort((a, b) => {
-    if (a.date !== b.date) return a.date < b.date ? 1 : -1
-    if ((a.suffix === '') !== (b.suffix === '')) return a.suffix === '' ? -1 : 1
-    return compareCensusSuffixDesc(a.suffix, b.suffix)
-  })
-  return parsed[0]!.name
+  const names = keys.map(censusDirNameFromGlobKey).filter((n): n is string => n !== null)
+  return pickLatestName(names)
 }
 
 const coverageKeys = Object.keys(coverageModules)

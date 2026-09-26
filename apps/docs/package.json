@@ -12,6 +12,7 @@
   "dependencies": {
     "@ddmc-ds/biz": "workspace:*",
     "@ddmc-ds/blocks": "workspace:*",
+    "@ddmc-ds/figma-tools": "workspace:*",
     "@ddmc-ds/page": "workspace:*",
     "@ddmc-ds/tokens": "workspace:*",
     "@ddmc-ds/ui": "workspace:*",

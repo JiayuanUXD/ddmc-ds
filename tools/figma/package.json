@@ -2,6 +2,9 @@
   "name": "@ddmc-ds/figma-tools",
   "private": true,
   "type": "module",
+  "exports": {
+    "./browser": "./src/browser.ts"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"

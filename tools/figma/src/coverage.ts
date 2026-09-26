@@ -341,52 +341,13 @@ function matchExactKeyTiered(key: string, tiers: Candidate<string>[][]): Verdict
 /** 透明度容差：任务简报明确要求 ±0.01，覆盖 snap-rules.json 里阶段 0 的 exact 模式（见文件顶部说明） */
 const OPACITY_RULE: NumericRule = { mode: 'abs', max: 0.01 }
 
-// ── 共享接口 C ────────────────────────────────────────────────────
-export type CoverageCategory = 'color' | 'gradient' | 'typography' | 'spacing' | 'radius' | 'stroke' | 'shadow' | 'opacity' | 'blur'
-export type CoverageStatus = 'exact' | 'snapped' | 'exception' | 'uncovered'
-
-export interface CoverageStat { occurrences: number; covered: number; ratio: number }
-export interface CoverageValueSample { source: string; ref: string }
-export interface CoverageValue {
-  group: string
-  key: string
-  count: number
-  status: CoverageStatus
-  /** 命中或归并到的设计变量路径；等于 tokens[0]；例外与未覆盖没有这个字段（向后兼容既有读者，
-   * 新读者应该看 tokens） */
-  token?: string
-  /** final-fix-C（C2）：与 token 并列的全部候选变量路径（同一优先档位内取值/差距都相同的变量，
-   * 比如多个变量恰好取相同的颜色/像素值）；例外与未覆盖没有这个字段 */
-  tokens?: string[]
-  /** 颜色 ΔE2000 或尺寸差（px）；精确命中为 0，例外/未覆盖没有这个字段 */
-  distance?: number
-  samples: CoverageValueSample[]
-}
-
-/** final-fix-C（C3，I5 data）：已覆盖出现次数按「凭什么覆盖」拆分——语义变量、阶段 1 就已经存在的
- * 组件层变量、阶段 2 新增（含还没落地组件实现的「未来组件」）的组件层变量、已登记例外。四档之和
- * 等于 total.covered。一条取值有多个并列候选（tokens 长度 > 1）时按 tokens[0]（即 token）归类——
- * 同一档位内的并列候选理论上都属于同一大类（语义或组件），只在「具体哪个组件」上可能不同，用
- * 首选项归类不影响语义/组件层这个大类的统计。 */
-export interface CoverageByTier {
-  semantic: number
-  componentPhase1: number
-  componentPhase2: number
-  exception: number
-}
-
-export interface CoverageReport {
-  generatedAt: string
-  census: string
-  total: CoverageStat
-  byCategory: Record<CoverageCategory, CoverageStat>
-  byTier: CoverageByTier
-  /** final-fix-C（C3）：排除「阶段 2 新增组件层变量」credit 的出现次数后的覆盖率——组件层变量是
-   * 本阶段才出现的归属层级，这个数字回答「如果不算这批还没经过组件层实现验证的变量，覆盖率还有
-   * 多少」，比总覆盖率更保守、更接近语义变量+已经用了一整个阶段的旧组件变量能覆盖到的比例 */
-  coverageWithoutPhase2Components: number
-  values: CoverageValue[]
-}
+// ── 共享接口 C：类型定义唯一处改到 browser.ts（阶段 3 任务 4 需求 4——那份文件浏览器安全，
+// apps/docs 也从那里 import 同一份类型，不再各自维护一份副本），这里 re-export 保持既有导入路径
+// （tools/figma 内部与外部消费方一直从 './coverage.js' import 这些类型，不需要为此改动） ──────
+export type {
+  CoverageByTier, CoverageCategory, CoverageReport, CoverageStat, CoverageStatus, CoverageValue, CoverageValueSample,
+} from './browser.js'
+import type { CoverageByTier, CoverageCategory, CoverageReport, CoverageStat, CoverageStatus, CoverageValue, CoverageValueSample } from './browser.js'
 
 function toSample(ref: SourceRef): CoverageValueSample {
   const frameLabel = ref.frameName ?? ref.pageName
@@ -683,52 +644,19 @@ export function loadAcceptedExceptionKeys(root: string): Set<string> {
 }
 
 // ── 默认普查目录：governance/census/ 下取「最新」一个 ─────────────────
-// fix round 1（Important）：不能把整个目录名当字符串直接降序比较——'2026-09-26-proxy' 会排在
-// '2026-09-26' 前面（多出的 '-proxy' 让它在字典序上「更大」），但两者其实是同一天。规则改成：
-// 1. 先比较解析出的 YYYY-MM-DD 日期，日期新的赢；
-// 2. 日期相同时，无后缀的（REST 普查）赢——Figma 令牌到位后，同一天可能先有旧的代理普查、
-//    当天又补跑了更可信的 REST 普查，这种情况必须选 REST；
-// 3. 日期相同且都有后缀（如两次代理普查 -proxy、-proxy-2）时，按后缀里数字大小降序（数字越大
-//    越新），不是按字典序——控制者说明（controller notes）指出字典序会让 '-proxy-10' 排在
-//    '-proxy-9' 前面（'1' < '9'），与 run.ts 的 pickCensusDir 用 -2/-3… 处理同目录冲突时
-//    「数字越大越新」的约定不一致。后缀里没有数字（如 '-proxy' 本身，相当于隐含的第 1 份）与
-//    带数字的比较时，按 1 处理。前缀（数字之前的部分）不同时说明不是同一批次的编号序列，退回
-//    字典序（如 '-proxy' 与假设的 '-rest' 这种不同来源的后缀，彼此没有大小关系可言）。
-interface ParsedCensusDirName { name: string; date: string; suffix: string }
-
-function parseCensusDirName(name: string): ParsedCensusDirName | null {
-  const m = /^(\d{4}-\d{2}-\d{2})(-.*)?$/.exec(name)
-  return m ? { name, date: m[1]!, suffix: m[2] ?? '' } : null
-}
-
-/** 后缀里的「前缀 + 末尾数字」，如 '-proxy-10' → { base: '-proxy', n: 10 }；没有末尾数字的
- * （如 '-proxy'）视为 n=1（与 run.ts pickCensusDir 里「无编号即第一份，从 -2 开始编号」的约定一致） */
-function parseSuffixOrdinal(suffix: string): { base: string; n: number } {
-  const m = /^(.*)-(\d+)$/.exec(suffix)
-  return m ? { base: m[1]!, n: Number(m[2]) } : { base: suffix, n: 1 }
-}
-
-/** 降序比较两个后缀：同一编号序列（前缀相同）按数字大小，数字大的排前面；前缀不同退回字典序降序 */
-export function compareCensusSuffixDesc(a: string, b: string): number {
-  const pa = parseSuffixOrdinal(a)
-  const pb = parseSuffixOrdinal(b)
-  if (pa.base === pb.base) return pb.n - pa.n
-  return a < b ? 1 : a > b ? -1 : 0
-}
+// 阶段 3 任务 4 需求 4：排序/挑选算法唯一定义搬到 browser.ts 的 pickLatestCensusDirName（纯函数，
+// 浏览器安全，apps/docs 也从那里复用同一份实现，不再各自维护一份副本）；这里只负责 fs 相关的部分
+// （读真实目录列表、目录不存在/找不到普查目录时的中文报错），排完序挑最新的逻辑委托给它。
+export type { ParsedCensusDirName } from './browser.js'
+export { compareCensusSuffixDesc, parseCensusDirName, pickLatestCensusDirName } from './browser.js'
+import { pickLatestCensusDirName } from './browser.js'
 
 export function findLatestCensusDir(censusRoot: string): string {
   if (!existsSync(censusRoot)) throw new Error(`普查根目录不存在：${censusRoot}`)
-  const parsed = readdirSync(censusRoot, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
-    .map((e) => parseCensusDirName(e.name))
-    .filter((p): p is ParsedCensusDirName => p !== null)
-  if (parsed.length === 0) throw new Error(`${censusRoot} 下没有普查目录（形如 governance/census/2026-09-26-proxy/）`)
-  parsed.sort((a, b) => {
-    if (a.date !== b.date) return a.date < b.date ? 1 : -1
-    if ((a.suffix === '') !== (b.suffix === '')) return a.suffix === '' ? -1 : 1
-    return compareCensusSuffixDesc(a.suffix, b.suffix)
-  })
-  return parsed[0]!.name
+  const names = readdirSync(censusRoot, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+  const picked = pickLatestCensusDirName(names)
+  if (!picked) throw new Error(`${censusRoot} 下没有普查目录（形如 governance/census/2026-09-26-proxy/）`)
+  return picked
 }
 
 // ── CLI 用的编排函数：读普查目录 + 设计变量清单，写 coverage.json / coverage.md ──────
