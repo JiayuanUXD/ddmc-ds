@@ -25,17 +25,6 @@
       }
     },
     "size": {
-      "6-5": {
-        "$type": "dimension",
-        "$value": "6.5px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "字号·6.5",
-            "provisional": true
-          }
-        },
-        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字 6.5px）"
-      },
       "8": {
         "$type": "dimension",
         "$value": "8px",
@@ -55,7 +44,8 @@
             "label": "字号·9",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 9px。"
       },
       "10": {
         "$type": "dimension",
@@ -65,7 +55,8 @@
             "label": "字号·10",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 10px。"
       },
       "11": {
         "$type": "dimension",
@@ -75,7 +66,8 @@
             "label": "字号·11",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 11px。"
       },
       "12": {
         "$type": "dimension",
@@ -85,7 +77,8 @@
             "label": "字号·12",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 12px。"
       },
       "13": {
         "$type": "dimension",
@@ -106,7 +99,8 @@
             "label": "字号·14",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 14px。"
       },
       "15": {
         "$type": "dimension",
@@ -127,7 +121,8 @@
             "label": "字号·16",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 16px。"
       },
       "18": {
         "$type": "dimension",
@@ -137,7 +132,8 @@
             "label": "字号·18",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 18px。"
       },
       "20": {
         "$type": "dimension",
@@ -147,7 +143,8 @@
             "label": "字号·20",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 20px。"
       },
       "24": {
         "$type": "dimension",
@@ -157,7 +154,8 @@
             "label": "字号·24",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 24px。"
       },
       "28": {
         "$type": "dimension",
@@ -167,7 +165,8 @@
             "label": "字号·28",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 28px。"
       },
       "32": {
         "$type": "dimension",
@@ -177,7 +176,8 @@
             "label": "字号·32",
             "provisional": true
           }
-        }
+        },
+        "$description": "字号阶梯，取值 32px。"
       },
       "36": {
         "$type": "dimension",
@@ -187,21 +187,22 @@
             "label": "字号·36",
             "provisional": true
           }
-        }
-      }
-    },
-    "line-height": {
-      "6-55": {
+        },
+        "$description": "字号阶梯，取值 36px。"
+      },
+      "6-5": {
         "$type": "dimension",
-        "$value": "6.55px",
+        "$value": "6.5px",
         "$extensions": {
           "com.ddmc": {
-            "label": "行高·6.55",
+            "label": "字号·6.5",
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字行高 6.55px）"
-      },
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字 6.5px）。6.5 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
+      }
+    },
+    "line-height": {
       "8": {
         "$type": "dimension",
         "$value": "8px",
@@ -221,7 +222,8 @@
             "label": "行高·10",
             "provisional": true
           }
-        }
+        },
+        "$description": "行高阶梯，取值 10px。"
       },
       "11": {
         "$type": "dimension",
@@ -231,7 +233,8 @@
             "label": "行高·11",
             "provisional": true
           }
-        }
+        },
+        "$description": "行高阶梯，取值 11px。"
       },
       "12": {
         "$type": "dimension",
@@ -241,7 +244,8 @@
             "label": "行高·12",
             "provisional": true
           }
-        }
+        },
+        "$description": "行高阶梯，取值 12px。"
       },
       "13": {
         "$type": "dimension",
@@ -262,7 +266,8 @@
             "label": "行高·14",
             "provisional": true
           }
-        }
+        },
+        "$description": "行高阶梯，取值 14px。"
       },
       "16": {
         "$type": "dimension",
@@ -272,7 +277,118 @@
             "label": "行高·16",
             "provisional": true
           }
-        }
+        },
+        "$description": "行高阶梯，取值 16px。"
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·18",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 18px。"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·20",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 20px。"
+      },
+      "22": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·22",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 22px。"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·24",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 24px。"
+      },
+      "26": {
+        "$type": "dimension",
+        "$value": "26px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·26",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 26px。"
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·28",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 28px。"
+      },
+      "34": {
+        "$type": "dimension",
+        "$value": "34px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·34",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 34px。"
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·36",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 36px。"
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·44",
+            "provisional": true
+          }
+        },
+        "$description": "行高阶梯，取值 44px。"
+      },
+      "6-55": {
+        "$type": "dimension",
+        "$value": "6.55px",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·6.55",
+            "provisional": true
+          }
+        },
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字行高 6.55px）。6.55 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
       },
       "17-39": {
         "$type": "dimension",
@@ -283,97 +399,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」角标文字行高 17.39px，Figma 缩放后的非整数行高，按普查原值登记）"
-      },
-      "18": {
-        "$type": "dimension",
-        "$value": "18px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·18",
-            "provisional": true
-          }
-        }
-      },
-      "20": {
-        "$type": "dimension",
-        "$value": "20px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·20",
-            "provisional": true
-          }
-        }
-      },
-      "22": {
-        "$type": "dimension",
-        "$value": "22px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·22",
-            "provisional": true
-          }
-        }
-      },
-      "24": {
-        "$type": "dimension",
-        "$value": "24px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·24",
-            "provisional": true
-          }
-        }
-      },
-      "26": {
-        "$type": "dimension",
-        "$value": "26px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·26",
-            "provisional": true
-          }
-        }
-      },
-      "28": {
-        "$type": "dimension",
-        "$value": "28px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·28",
-            "provisional": true
-          }
-        }
-      },
-      "34": {
-        "$type": "dimension",
-        "$value": "34px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·34",
-            "provisional": true
-          }
-        }
-      },
-      "36": {
-        "$type": "dimension",
-        "$value": "36px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·36",
-            "provisional": true
-          }
-        }
-      },
-      "44": {
-        "$type": "dimension",
-        "$value": "44px",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "行高·44",
-            "provisional": true
-          }
-        }
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」角标文字行高 17.39px，Figma 缩放后的非整数行高，按普查原值登记）。17.39 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
       }
     },
     "weight": {
@@ -385,7 +411,8 @@
             "label": "字重·常规",
             "provisional": true
           }
-        }
+        },
+        "$description": "字重·常规，CSS font-weight 400（docs/conventions/naming.md §2.3 字重名称表）。"
       },
       "medium": {
         "$type": "fontWeight",
@@ -395,7 +422,8 @@
             "label": "字重·中等",
             "provisional": true
           }
-        }
+        },
+        "$description": "字重·中等，CSS font-weight 500（docs/conventions/naming.md §2.3 字重名称表）。"
       },
       "semibold": {
         "$type": "fontWeight",
@@ -405,7 +433,8 @@
             "label": "字重·半粗",
             "provisional": true
           }
-        }
+        },
+        "$description": "字重·半粗，CSS font-weight 600（docs/conventions/naming.md §2.3 字重名称表）。"
       },
       "bold": {
         "$type": "fontWeight",
@@ -415,7 +444,8 @@
             "label": "字重·粗体",
             "provisional": true
           }
-        }
+        },
+        "$description": "字重·粗体，CSS font-weight 700（docs/conventions/naming.md §2.3 字重名称表）。"
       },
       "heavy": {
         "$type": "fontWeight",

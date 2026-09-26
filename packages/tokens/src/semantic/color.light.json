@@ -9,7 +9,8 @@
             "label": "文字·主要",
             "provisional": true
           }
-        }
+        },
+        "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应 DESIGN.md 颜色使用原则的文字层级）"
       },
       "secondary": {
         "$type": "color",
@@ -19,7 +20,8 @@
             "label": "文字·次要",
             "provisional": true
           }
-        }
+        },
+        "$description": "文字层级·次要，用于辅助说明文字（对应 DESIGN.md 颜色使用原则的文字层级）"
       },
       "tertiary": {
         "$type": "color",
@@ -29,7 +31,8 @@
             "label": "文字·辅助",
             "provisional": true
           }
-        }
+        },
+        "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应 DESIGN.md 颜色使用原则的文字层级）"
       },
       "disabled": {
         "$type": "color",
@@ -39,7 +42,8 @@
             "label": "文字·禁用",
             "provisional": true
           }
-        }
+        },
+        "$description": "文字层级·禁用态，用于禁用控件上的文字"
       },
       "inverse": {
         "$type": "color",
@@ -49,7 +53,8 @@
             "label": "文字·反白",
             "provisional": true
           }
-        }
+        },
+        "$description": "文字层级·反白，用于深色底（如按钮、标签）上的文字"
       },
       "brand": {
         "$type": "color",
@@ -83,7 +88,8 @@
             "label": "背景·页面",
             "provisional": true
           }
-        }
+        },
+        "$description": "页面级背景色，用于页面最底层背景（对应 DESIGN.md bg-page）"
       },
       "card": {
         "$type": "color",
@@ -93,7 +99,8 @@
             "label": "背景·卡片",
             "provisional": true
           }
-        }
+        },
+        "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应 DESIGN.md bg-card）"
       },
       "brand": {
         "$type": "color",
@@ -114,7 +121,8 @@
             "label": "背景·品牌·浅",
             "provisional": true
           }
-        }
+        },
+        "$description": "品牌色·浅底背景，用于品牌相关的浅色背景区块；单独生成 bg-brand-subtle 工具类（见 README「工具类冲突与解决」）"
       },
       "mask": {
         "$type": "color",
@@ -137,7 +145,8 @@
             "label": "描边·默认",
             "provisional": true
           }
-        }
+        },
+        "$description": "默认描边/分隔线颜色"
       },
       "subtle": {
         "$type": "color",
@@ -147,7 +156,8 @@
             "label": "描边·浅",
             "provisional": true
           }
-        }
+        },
+        "$description": "浅色描边/分隔线颜色，用于比默认描边更弱的分隔场景"
       },
       "brand": {
         "$type": "color",
@@ -170,7 +180,8 @@
             "label": "图标·主要",
             "provisional": true
           }
-        }
+        },
+        "$description": "图标层级·主要，与 color.text.primary 平行"
       },
       "secondary": {
         "$type": "color",
@@ -180,7 +191,8 @@
             "label": "图标·次要",
             "provisional": true
           }
-        }
+        },
+        "$description": "图标层级·次要，与 color.text.secondary 平行"
       },
       "tertiary": {
         "$type": "color",
@@ -190,7 +202,8 @@
             "label": "图标·辅助",
             "provisional": true
           }
-        }
+        },
+        "$description": "图标层级·辅助，与 color.text.tertiary 平行"
       },
       "inverse": {
         "$type": "color",
@@ -200,7 +213,8 @@
             "label": "图标·反白",
             "provisional": true
           }
-        }
+        },
+        "$description": "图标层级·反白，与 color.text.inverse 平行，用于深色底上的图标"
       },
       "brand": {
         "$type": "color",
@@ -210,7 +224,8 @@
             "label": "图标·品牌",
             "provisional": true
           }
-        }
+        },
+        "$description": "品牌色图标，用于强调/选中态的图标"
       }
     },
     "brand": {
@@ -222,7 +237,8 @@
             "label": "品牌·默认",
             "provisional": true
           }
-        }
+        },
+        "$description": "品牌主色，用于主操作按钮、选中态等核心品牌场景"
       },
       "pressed": {
         "$type": "color",
@@ -232,7 +248,8 @@
             "label": "品牌·按下",
             "provisional": true
           }
-        }
+        },
+        "$description": "品牌主色·按下态"
       },
       "subtle": {
         "$type": "color",
@@ -242,7 +259,8 @@
             "label": "品牌·浅",
             "provisional": true
           }
-        }
+        },
+        "$description": "品牌主色·浅底，用于品牌相关的浅色背景"
       }
     },
     "price": {
@@ -390,7 +408,8 @@
             "label": "会员·默认",
             "provisional": true
           }
-        }
+        },
+        "$description": "会员主色，用于会员相关的强调场景"
       },
       "pressed": {
         "$type": "color",
@@ -400,7 +419,8 @@
             "label": "会员·按下",
             "provisional": true
           }
-        }
+        },
+        "$description": "会员主色·按下态"
       },
       "subtle": {
         "$type": "color",
@@ -410,7 +430,8 @@
             "label": "会员·浅",
             "provisional": true
           }
-        }
+        },
+        "$description": "会员主色·浅底"
       },
       "gold": {
         "$type": "color",
@@ -420,7 +441,8 @@
             "label": "会员·金",
             "provisional": true
           }
-        }
+        },
+        "$description": "会员金色，用于会员卡片等金色强调场景"
       },
       "text": {
         "$type": "color",
@@ -430,7 +452,8 @@
             "label": "会员·文字",
             "provisional": true
           }
-        }
+        },
+        "$description": "会员相关文字颜色"
       }
     },
     "overlay": {
@@ -451,8 +474,14 @@
     "brand": {
       "$type": "gradient",
       "$value": [
-        { "color": "#24D64E", "position": 0 },
-        { "color": "#2DBA59", "position": 1 }
+        {
+          "color": "#24D64E",
+          "position": 0
+        },
+        {
+          "color": "#2DBA59",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -466,8 +495,14 @@
     "promo-red": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF5758", "position": 0 },
-        { "color": "#EF3D3E", "position": 1 }
+        {
+          "color": "#FF5758",
+          "position": 0
+        },
+        {
+          "color": "#EF3D3E",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -481,8 +516,14 @@
     "promo-red-strong": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF5F5F", "position": 0 },
-        { "color": "#FF3333", "position": 1 }
+        {
+          "color": "#FF5F5F",
+          "position": 0
+        },
+        {
+          "color": "#FF3333",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -496,8 +537,14 @@
     "promo-orange": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF9633", "position": 0 },
-        { "color": "#FF7A00", "position": 1 }
+        {
+          "color": "#FF9633",
+          "position": 0
+        },
+        {
+          "color": "#FF7A00",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -511,8 +558,14 @@
     "promo-yellow": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFC745", "position": 0 },
-        { "color": "#FFB51C", "position": 1 }
+        {
+          "color": "#FFC745",
+          "position": 0
+        },
+        {
+          "color": "#FFB51C",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -526,8 +579,14 @@
     "member-green-deep": {
       "$type": "gradient",
       "$value": [
-        { "color": "#075A57", "position": 0 },
-        { "color": "#071919", "position": 1 }
+        {
+          "color": "#075A57",
+          "position": 0
+        },
+        {
+          "color": "#071919",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -541,8 +600,14 @@
     "member-green": {
       "$type": "gradient",
       "$value": [
-        { "color": "#128840", "position": 0 },
-        { "color": "#128840", "position": 1 }
+        {
+          "color": "#128840",
+          "position": 0
+        },
+        {
+          "color": "#128840",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -556,8 +621,14 @@
     "member-gold": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFE4A1", "position": 0 },
-        { "color": "#E9BF5D", "position": 1 }
+        {
+          "color": "#FFE4A1",
+          "position": 0
+        },
+        {
+          "color": "#E9BF5D",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {

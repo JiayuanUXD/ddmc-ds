@@ -30,7 +30,8 @@
           "label": "状态栏·灵动岛高度",
           "provisional": true
         }
-      }
+      },
+      "$description": "ddds 状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里"
     },
     "pill-bg": {
       "$type": "color",
