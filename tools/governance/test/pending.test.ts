@@ -2,9 +2,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { computeItemDigest } from '../src/digest.js'
 import { localDate } from '../src/local-date.js'
 import {
-  checkPhase, decisionSchema, itemSchema, loadPending, matchIds, mergeItems, resolveItems, savePending,
+  checkPhase, decisionSchema, detectSeedDrift, itemSchema, latestDecisionsById, loadPending, matchIds, mergeItems,
+  pruneDecidedDuplicates, resolveItems, savePending,
   type Decision, type DecisionFile, type PendingFile, type PendingItem,
 } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
@@ -186,6 +188,146 @@ describe('resolveItems', () => {
       resolveItems(pending, emptyDecisions(), ['scale.color'], 'accepted', '', '2026-09-26', '别的什么人' as Decision['decidedBy']),
     ).toThrow()
   })
+
+  // final-fix-C（I6）：resolve 此前只能命中还在待确认列表里的项——一旦某项已经被「代为决定」
+  // 移出待确认列表，设计负责人想推翻/追认它时，resolve 找不到匹配项而报错，与验收文档里写的
+  // 用法矛盾。现在 resolve 也接受「最新一条决定是代为决定」的 id，即使它已经不在 pending 里。
+  describe('resolve 代为决定的追认/推翻（不要求该 id 还在待确认列表里）', () => {
+    const delegatedDecisions = (): DecisionFile => ({
+      version: 1,
+      decisions: [
+        { ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '主会话（代为决定）' },
+      ],
+    })
+    const onlyPending: PendingFile = { version: 1, items: [item('scale.color')] }
+
+    it('rules.snap 已经不在 pending 里，但最新决定是代为决定：resolve 能找到并追认', () => {
+      const r = resolveItems(onlyPending, delegatedDecisions(), ['rules.snap'], 'accepted', '', '2026-09-26')
+      expect(r.resolved).toEqual(['rules.snap'])
+      // 追认后决策记录里应该有两条 rules.snap：旧的代为决定 + 新的追认，历史不删除
+      const rulesSnapDecisions = r.decisions.decisions.filter((d) => d.id === 'rules.snap')
+      expect(rulesSnapDecisions).toHaveLength(2)
+      expect(rulesSnapDecisions[1]).toMatchObject({ status: 'accepted', decidedBy: '设计负责人' })
+    })
+
+    it('追认/推翻代为决定时不传 --by，默认落地为「设计负责人」', () => {
+      const r = resolveItems(onlyPending, delegatedDecisions(), ['rules.snap'], 'modified', '改一下阈值', '2026-09-26')
+      expect(r.decisions.decisions.at(-1)).toMatchObject({ decidedBy: '设计负责人', status: 'modified', note: '改一下阈值' })
+    })
+
+    it('传了 --by 时用传入的值，不强制覆盖成「设计负责人」', () => {
+      const r = resolveItems(onlyPending, delegatedDecisions(), ['rules.snap'], 'accepted', '', '2026-09-26', '主会话（代为决定）')
+      expect(r.decisions.decisions.at(-1)?.decidedBy).toBe('主会话（代为决定）')
+    })
+
+    it('推翻代为决定后，pending 文件不受影响（该 id 本来就不在 pending 里，不会被误删或误加）', () => {
+      const r = resolveItems(onlyPending, delegatedDecisions(), ['rules.snap'], 'rejected', '推翻', '2026-09-26')
+      expect(r.pending.items.map((i) => i.id)).toEqual(['scale.color'])
+    })
+
+    it('最新决定是设计负责人本人做的（不是代为决定）时，即使不在 pending 里，resolve 也找不到——这条能力只针对「代为决定」', () => {
+      const decisions: DecisionFile = {
+        version: 1,
+        decisions: [{ ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '设计负责人' }],
+      }
+      expect(() => resolveItems(onlyPending, decisions, ['rules.snap'], 'accepted', '', '2026-09-26')).toThrow('没有匹配')
+    })
+
+    it('前缀选择器同时命中 pending 里的项与代为决定的项', () => {
+      const pending: PendingFile = { version: 1, items: [item('rules.lintExemptions', { kind: 'rule' })] }
+      const r = resolveItems(pending, delegatedDecisions(), ['rules.*'], 'accepted', '', '2026-09-26')
+      expect(r.resolved.sort()).toEqual(['rules.lintExemptions', 'rules.snap'])
+      expect(r.pending.items).toEqual([])
+    })
+  })
+})
+
+describe('latestDecisionsById', () => {
+  it('每个 id 只取文件里最后一条决定', () => {
+    const decisions: Decision[] = [
+      { ...item('scale.spacing'), status: 'accepted', note: '', decidedAt: '2026-09-24' },
+      { ...item('scale.spacing'), status: 'modified', note: '改了', decidedAt: '2026-09-25' },
+      { ...item('scale.color'), status: 'accepted', note: '', decidedAt: '2026-09-24' },
+    ]
+    const latest = latestDecisionsById(decisions)
+    expect(latest.get('scale.spacing')).toMatchObject({ status: 'modified', decidedAt: '2026-09-25' })
+    expect(latest.get('scale.color')).toMatchObject({ status: 'accepted' })
+    expect(latest.size).toBe(2)
+  })
+})
+
+describe('pruneDecidedDuplicates（final-fix-C I6：清理内容未变但仍滞留在待确认列表里的重复项）', () => {
+  it('待确认项的 digest 与最新决定完全一致时，从待确认列表移除', () => {
+    const pending: PendingFile = { version: 1, items: [item('exception.a', { kind: 'exception', digest: 'aaaaaaaaaaaa' })] }
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [{ ...item('exception.a', { kind: 'exception', digest: 'aaaaaaaaaaaa' }), status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    }
+    const { file, pruned } = pruneDecidedDuplicates(pending, decisions)
+    expect(file.items).toEqual([])
+    expect(pruned).toEqual(['exception.a'])
+  })
+
+  it('digest 不一致（内容已经变化）时保留——这是真正需要重新确认的项，不能被当成重复项清掉', () => {
+    const pending: PendingFile = { version: 1, items: [item('scale.color', { digest: 'bbbbbbbbbbbb' })] }
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [{ ...item('scale.color', { digest: 'aaaaaaaaaaaa' }), status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    }
+    const { file, pruned } = pruneDecidedDuplicates(pending, decisions)
+    expect(file.items.map((i) => i.id)).toEqual(['scale.color'])
+    expect(pruned).toEqual([])
+  })
+
+  it('待确认项或决定任一没有 digest 时不当作重复项清掉（没有摘要无法确认内容真的没变）', () => {
+    const pending: PendingFile = { version: 1, items: [item('rules.figmaWriteback', { kind: 'rule' })] }
+    const decisions: DecisionFile = { version: 1, decisions: [] }
+    const { file, pruned } = pruneDecidedDuplicates(pending, decisions)
+    expect(file.items.map((i) => i.id)).toEqual(['rules.figmaWriteback'])
+    expect(pruned).toEqual([])
+  })
+
+  it('没有对应决定的待确认项原样保留', () => {
+    const pending: PendingFile = { version: 1, items: [item('scale.color', { digest: 'aaaaaaaaaaaa' })] }
+    const { file, pruned } = pruneDecidedDuplicates(pending, emptyDecisions())
+    expect(file.items.map((i) => i.id)).toEqual(['scale.color'])
+    expect(pruned).toEqual([])
+  })
+})
+
+describe('detectSeedDrift（final-fix-C I7：check 重建动态 seed 并标出摘要漂移）', () => {
+  it('新鲜 seed 的摘要与待确认列表里存的不一致时报告漂移', () => {
+    const fresh: PendingItem = { ...item('tokens.provisional', { kind: 'scale' }), detail: '新内容', digest: computeItemDigest({ detail: '新内容' }) }
+    const pending: PendingFile = { version: 1, items: [{ ...item('tokens.provisional', { kind: 'scale' }), detail: '旧内容', digest: computeItemDigest({ detail: '旧内容' }) }] }
+    const drift = detectSeedDrift([fresh], pending, emptyDecisions())
+    expect(drift).toEqual([{ id: 'tokens.provisional', storedDigest: computeItemDigest({ detail: '旧内容' }), freshDigest: fresh.digest }])
+  })
+
+  it('摘要一致时不报告漂移', () => {
+    const fresh: PendingItem = { ...item('tokens.provisional', { kind: 'scale' }), detail: 'x', digest: computeItemDigest({ detail: 'x' }) }
+    const pending: PendingFile = { version: 1, items: [{ ...fresh }] }
+    expect(detectSeedDrift([fresh], pending, emptyDecisions())).toEqual([])
+  })
+
+  it('待确认列表里没有、但已经被决定的项，也会与新鲜 seed 的摘要比对', () => {
+    const fresh: PendingItem = { ...item('tokens.provisional', { kind: 'scale' }), detail: '新内容', digest: computeItemDigest({ detail: '新内容' }) }
+    const decisions: DecisionFile = {
+      version: 1,
+      decisions: [{ ...item('tokens.provisional', { kind: 'scale' }), detail: '旧内容', digest: computeItemDigest({ detail: '旧内容' }), status: 'accepted', note: '', decidedAt: '2026-09-24' }],
+    }
+    const drift = detectSeedDrift([fresh], emptyPending(), decisions)
+    expect(drift.map((d) => d.id)).toEqual(['tokens.provisional'])
+  })
+
+  it('没有摘要的固定文案 seed（如 rules.figmaWriteback）不参与漂移检测', () => {
+    const fresh: PendingItem = item('rules.figmaWriteback', { kind: 'rule' })
+    expect(detectSeedDrift([fresh], emptyPending(), emptyDecisions())).toEqual([])
+  })
+
+  it('seed 对应的 id 既不在待确认也没被决定过（尚未 seed）时不算漂移——那是 check 另一条「缺固定项」的检查', () => {
+    const fresh: PendingItem = { ...item('tokens.provisional', { kind: 'scale' }), detail: 'x', digest: computeItemDigest({ detail: 'x' }) }
+    expect(detectSeedDrift([fresh], emptyPending(), emptyDecisions())).toEqual([])
+  })
 })
 
 describe('读写与检查', () => {
@@ -193,7 +335,47 @@ describe('读写与检查', () => {
     const root = mkTmp()
     expect(loadPending(root, 0)).toEqual({ version: 1, items: [] })
     savePending(root, 0, { version: 1, items: [item('scale.color')] })
-    expect(checkPhase(loadPending(root, 0))).toMatchObject({ ok: false, open: [{ id: 'scale.color' }] })
+    expect(checkPhase(loadPending(root, 0), emptyDecisions())).toMatchObject({ ok: false, open: [{ id: 'scale.color' }] })
+  })
+
+  // final-fix-C（I6）：checkPhase 此前只看 pending.items，「代为决定、待设计负责人追认」的项
+  // 一旦被移出 pending（比如经过 resolveItems 的代为决定路径处理过），check 就完全看不到它们了，
+  // 但这些项一样是「设计负责人还有工作要做」——需要单独列出，且计入不通过。
+  describe('checkPhase：区分真正待确认与代为决定待追认', () => {
+    it('没有待确认项也没有代为决定待追认时通过', () => {
+      expect(checkPhase(emptyPending(), emptyDecisions())).toEqual({ ok: true, open: [], delegatedAwaitingRatification: [] })
+    })
+    it('只有代为决定待追认（不在 pending 里）时不通过，且与 open 分开列出', () => {
+      const decisions: DecisionFile = {
+        version: 1,
+        decisions: [{ ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '主会话（代为决定）' }],
+      }
+      const result = checkPhase(emptyPending(), decisions)
+      expect(result.ok).toBe(false)
+      expect(result.open).toEqual([])
+      expect(result.delegatedAwaitingRatification.map((d) => d.id)).toEqual(['rules.snap'])
+    })
+    it('同一个 id 后来又被设计负责人本人追认过（最新决定 decidedBy 是设计负责人）后，不再算待追认', () => {
+      const decisions: DecisionFile = {
+        version: 1,
+        decisions: [
+          { ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '主会话（代为决定）' },
+          { ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-26', decidedBy: '设计负责人' },
+        ],
+      }
+      expect(checkPhase(emptyPending(), decisions)).toEqual({ ok: true, open: [], delegatedAwaitingRatification: [] })
+    })
+    it('open 与代为决定待追认同时存在时都报告', () => {
+      const pending: PendingFile = { version: 1, items: [item('scale.color')] }
+      const decisions: DecisionFile = {
+        version: 1,
+        decisions: [{ ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '主会话（代为决定）' }],
+      }
+      const result = checkPhase(pending, decisions)
+      expect(result.ok).toBe(false)
+      expect(result.open.map((i) => i.id)).toEqual(['scale.color'])
+      expect(result.delegatedAwaitingRatification.map((d) => d.id)).toEqual(['rules.snap'])
+    })
   })
   it('格式错误的治理文件报出路径', () => {
     const root = mkTmp()
