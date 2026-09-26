@@ -195,21 +195,45 @@ export function scanTs(
     }
   }
 
-  // TL_VALUES（阶段 2 任务 4 需求 3）：从 '@ddmc-ds/tokens' 具名导入 values（含改名导入）。
-  // 是否允许由调用方（lint.ts）按文件路径是否落在白名单里决定，这里只负责识别、无条件报告——
-  // 与 TL_PRIMITIVE/TL_APP 的"检测在 scanTs 里，是否生效交给外层"是同一个分工。
+  // TL_VALUES（阶段 2 任务 4 需求 3）：从 '@ddmc-ds/tokens' 把 values（原始取值）带进当前文件的
+  // 三种写法都要抓住——是否允许由调用方（lint.ts）按文件路径是否落在白名单里决定，这里只负责
+  // 识别、无条件报告，与 TL_PRIMITIVE/TL_APP 的"检测在 scanTs 里，是否生效交给外层"是同一个分工。
+  // final-fix A6：原来只认具名导入（含改名）这一种形式，命名空间导入（import * as t，随后在别处
+  // 用 t.values）与 re-export（export { values } from ...，含改名）都会绕过检查——命名空间导入
+  // 绑定的名字要等真正被 `<名字>.values` 访问时才知道是不是在用原始取值，因此分两步：先在这一遍
+  // import/export 声明的扫描里认出具名导入、re-export，顺带记下命名空间导入绑定的本地名字；
+  // 命名空间用法命中与否要看全文件任意位置的属性访问，用第二遍单独的 AST 扫描（namespaceNames
+  // 非空才扫，没有命名空间导入的文件不需要这一遍）。
+  const namespaceNames = new Set<string>()
+  const isTokensPackageSpecifier = (spec: ts.Expression | undefined): spec is ts.StringLiteral =>
+    !!spec && ts.isStringLiteral(spec) && spec.text === TOKENS_PACKAGE_SPECIFIER
+  const reportIfValues = (spec: ts.ImportSpecifier | ts.ExportSpecifier): void => {
+    if ((spec.propertyName ?? spec.name).text === 'values') report(spec, 'TL_VALUES', 'values')
+  }
   const visitImports = (node: ts.Node): void => {
-    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && node.moduleSpecifier.text === TOKENS_PACKAGE_SPECIFIER) {
+    if (ts.isImportDeclaration(node) && isTokensPackageSpecifier(node.moduleSpecifier)) {
       const namedBindings = node.importClause?.namedBindings
       if (namedBindings && ts.isNamedImports(namedBindings)) {
-        for (const spec of namedBindings.elements) {
-          if ((spec.propertyName ?? spec.name).text === 'values') report(spec, 'TL_VALUES', 'values')
-        }
+        for (const spec of namedBindings.elements) reportIfValues(spec)
+      } else if (namedBindings && ts.isNamespaceImport(namedBindings)) {
+        namespaceNames.add(namedBindings.name.text)
       }
+    } else if (ts.isExportDeclaration(node) && isTokensPackageSpecifier(node.moduleSpecifier) && node.exportClause && ts.isNamedExports(node.exportClause)) {
+      for (const spec of node.exportClause.elements) reportIfValues(spec)
     }
     ts.forEachChild(node, visitImports)
   }
   visitImports(sf)
+
+  if (namespaceNames.size > 0) {
+    const visitNamespaceUsage = (node: ts.Node): void => {
+      if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && namespaceNames.has(node.expression.text) && node.name.text === 'values') {
+        report(node, 'TL_VALUES', `${node.expression.text}.values`)
+      }
+      ts.forEachChild(node, visitNamespaceUsage)
+    }
+    visitNamespaceUsage(sf)
+  }
 
   return out
 }

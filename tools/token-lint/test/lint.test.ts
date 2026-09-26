@@ -364,6 +364,45 @@ describe('TL_VALUES：从 @ddmc-ds/tokens 导入 values 只允许白名单路径
     expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
   })
 
+  // final-fix A6：scan-ts.ts 原来只识别 `import { values } from '@ddmc-ds/tokens'`（含改名）这一种
+  // 形式，命名空间导入（import * as t，再用 t.values）与 re-export（export { values } from ...）
+  // 两种同样能把原始取值带进组件代码的写法都没有被检测到，能绕过这条检查。
+  it('命名空间导入（import * as t from ...，再用 t.values）报错', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "import * as t from '@ddmc-ds/tokens'\nexport const a = t.values.space['9']" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
+  })
+
+  it('命名空间导入只用 t.vars（不含 .values）不受影响', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "import * as t from '@ddmc-ds/tokens'\nexport const a = t.vars.space" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('re-export（export { values } from "@ddmc-ds/tokens"）报错', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "export { values } from '@ddmc-ds/tokens'" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
+  })
+
+  it('改名 re-export（export { values as v } from "@ddmc-ds/tokens"）同样报错', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "export { values as v } from '@ddmc-ds/tokens'" })
+    const result = lint(root, cfg)
+    expect(result.violations.map((v) => v.rule)).toEqual(['TL_VALUES'])
+  })
+
+  it('re-export 只导出 vars 不受影响', () => {
+    const root = repo({ 'packages/ui/src/x.ts': "export { vars } from '@ddmc-ds/tokens'" })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
+  it('白名单路径下命名空间导入/re-export 同样放行（与具名导入的白名单待遇一致）', () => {
+    const root = repo({
+      'packages/ui/src/token-values.ts': "import * as t from '@ddmc-ds/tokens'\nexport const a = t.values.space",
+      'tools/figma/src/y.ts': "export { values } from '@ddmc-ds/tokens'",
+    })
+    expect(lint(root, cfg).violations).toEqual([])
+  })
+
   it('只导入 vars 不受影响', () => {
     const root = repo({ 'packages/ui/src/x.ts': "import { vars } from '@ddmc-ds/tokens'\nexport const a = vars.space" })
     expect(lint(root, cfg).violations).toEqual([])
