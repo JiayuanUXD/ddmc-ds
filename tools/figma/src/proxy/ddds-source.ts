@@ -499,13 +499,16 @@ function handleStyleObject(obj: ts.ObjectLiteralExpression, sf: ts.SourceFile, o
         if (lit.isString) {
           // 字符串形式：'18px' 这样带单位的是绝对像素；没有 px 单位（如 '1.5'）目前真实代码没有这种写法，
           // parsePx 对它返回 null，按原样丢弃，不当作倍数处理（字符串里裸数字是否也是倍数，CSS 规范上是，
-          // 但缺少真实用例，保持与此前一致的保守做法）
+          // 但缺少真实用例，保持与此前一致的保守做法）。final-fix-B2 验证过程中发现：0（或 '0px'）不是
+          // 真的「行高为 0」，是「零宽度容器叠放绝对定位元素」的 CSS 技巧（摘自 配料营养/index.tsx:110
+          // 的说明 icon 锚点 span），与 design-context.ts 里 leading-[0] 占位值同理，加 >0 保护
           const px = parsePx(lit.text)
-          if (px !== null) bag.lineHeightPx = px
+          if (px !== null && px > 0) bag.lineHeightPx = px
         } else {
-          // Fix round 1：裸数字（JS number）是「字号的倍数」，不是像素——CSS/React 对 lineHeight 的通用约定
+          // Fix round 1：裸数字（JS number）是「字号的倍数」，不是像素——CSS/React 对 lineHeight 的通用约定；
+          // 0 同样是布局技巧而非真的 0 倍行高，理由同上
           const v = Number(lit.text)
-          if (Number.isFinite(v)) bag.lineHeightMultiplier = v
+          if (Number.isFinite(v) && v > 0) bag.lineHeightMultiplier = v
         }
       } else if (key === 'fontWeight') {
         const v = Number(lit.text)
@@ -964,12 +967,13 @@ function handleCssBlock(rel: string, fullText: string, body: string, bodyStart: 
         break
       }
       case 'line-height': {
+        // 0 同样是布局技巧而非真的 0 倍/0px 行高，理由见 handleStyleObject 对应分支的注释
         const px = parsePx(rawValue)
-        if (px !== null) bag.lineHeightPx = px
+        if (px !== null && px > 0) bag.lineHeightPx = px
         // Fix round 1：没有单位的裸数字（如 `line-height: 1.4;`）是字号的倍数，不是像素
-        else {
+        else if (px === null) {
           const multiplier = Number(rawValue)
-          if (Number.isFinite(multiplier)) bag.lineHeightMultiplier = multiplier
+          if (Number.isFinite(multiplier) && multiplier > 0) bag.lineHeightMultiplier = multiplier
         }
         break
       }

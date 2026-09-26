@@ -965,6 +965,50 @@ describe('scanDddsSource — final-fix-B2：字号（与行高）随祖先继承
   })
 })
 
+describe('scanDddsSource — final-fix-B2 验证过程中发现：lineHeight: 0 是布局技巧，不是真的 0 倍行高', () => {
+  // 摘自 配料营养/index.tsx:102-110（配料表说明 icon 的零宽锚点）：<p style={{ fontSize: 14, ... }}>
+  // 内部嵌套的 <span style={{ ..., lineHeight: 0 }}>，是「零宽度容器叠放绝对定位 icon」的常见 CSS 技巧，
+  // 不是想要「行高为字号的 0 倍」。final-fix-B2 加了字号祖先继承后，这个本来因为没有自己的字号被跳过的
+  // span，现在会继承 <p> 的 fontSize:14，让这条本不该存在的取值浮出水面（按规则算出 lineHeight:0，
+  // 与设计上下文里 leading-[0] 占位值同理，不该被当成真的取值）——用真实结构复现，加 >0 保护
+  it('内联样式对象里裸数字 lineHeight: 0（非字符串）不产生行高，继承到的字号也不应该借着它凑出一条假取值', () => {
+    const root = mkTmp('ddds-lh-zero-')
+    write(
+      root,
+      'src/blocks/配料营养/index.tsx',
+      [
+        'export function x() {',
+        '  return (',
+        "    <p style={{ fontSize: 14, lineHeight: '22px' }}>",
+        '      配料',
+        '      <span style={{ position: \'relative\' }}>',
+        "        <span data-hint-icon style={{ position: 'absolute', left: 0, top: 0, width: 6, height: 6, lineHeight: 0 }} />",
+        '      </span>',
+        '    </p>',
+        '  )',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/blocks'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    // 只有 <p> 自己的组合样式（14/22），零宽锚点 span 不应该产生 lineHeight:0 的那一条
+    expect(typo.some((t) => (t.value as { lineHeight: number | string }).lineHeight === 0)).toBe(false)
+  })
+
+  it('style 字符串形式 lineHeight: "0px" 同样不产生行高（合成用例，覆盖字符串分支）', () => {
+    const root = mkTmp('ddds-lh-zero-str-')
+    write(
+      root,
+      'src/components/测试零行高/测试零行高.tsx',
+      ['export function x() {', "  return <p style={{ fontSize: 14 }}><span style={{ lineHeight: '0px' }} /></p>", '}', ''].join('\n'),
+    )
+    const occ = scanDddsSource(root, ['src/components'])
+    const typo = occ.filter((o) => o.category === 'typography')
+    expect(typo.some((t) => (t.value as { lineHeight: number | string }).lineHeight === 0)).toBe(false)
+  })
+})
+
 describe('scanDddsSource — final-fix-B2：未标注字族兜底为应用默认字体', () => {
   // 方案：ddds 全局默认字体是 PingFang SC（tailwind.config.js 的 fontFamily.sans 首项、
   // globals.css body 的 font-family 首项），没有显式声明字族时不应该记成语义不明的 'unknown'——
