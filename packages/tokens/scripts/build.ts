@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
-import { segmentToCamel, type TokenEntry, type TokenManifest, type ThemeKey } from '../src/manifest.js'
+import { segmentToCamel, type PlannedComponent, type TokenEntry, type TokenManifest, type ThemeKey } from '../src/manifest.js'
 
 export interface BuildOptions {
   srcDir: string
@@ -38,6 +38,10 @@ interface ExtShape {
   /** 弃用信息（阶段 2 任务 4 需求 2）：源文件里 $extensions["com.ddmc"].deprecated 原样带过来，
    * 校验（替代变量存在、取值一致）在 build() 里做，这里只负责读出来。 */
   deprecated?: { replacedBy: string; since: string }
+  /** 预先登记的组件值规划元数据（阶段 3 任务 4 需求 2）：源文件里
+   * $extensions["com.ddmc"].plannedComponent 原样带过来，形状校验在 build() 里做（未知形状不在
+   * 这里报错，交给下面统一收集成中文错误列表，跟 missingLabels 等既有校验保持同一种呈现方式）。 */
+  plannedComponent?: unknown
 }
 
 // ── 模式（阶段 2 任务 4 需求 6）──────────────────────────────────────
@@ -89,6 +93,17 @@ interface GradientStop {
 function getExt(token: { [key: string]: unknown }): ExtShape {
   const extensions = token['$extensions'] as Record<string, unknown> | undefined
   return (extensions?.['com.ddmc'] as ExtShape | undefined) ?? {}
+}
+
+/** plannedComponent 的形状校验（阶段 3 任务 4 需求 2）：必须是 { name, phase } 对象，name 是非空
+ * 字符串，phase 是整数——与 src/manifest.ts 的 tokenEntrySchema 里 plannedComponent 的 zod 校验
+ * 是同一条约束，这里在构建期先做一遍是为了能报出「源文件里第几个变量写错了」这种指名道姓的中文
+ * 错误（zod 校验发生在 loadTokenManifest 读 tokens.json 的时候，那时已经丢失了「哪个源文件」的
+ * 上下文）。 */
+function isValidPlannedComponent(v: unknown): v is PlannedComponent {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false
+  const { name, phase } = v as Record<string, unknown>
+  return typeof name === 'string' && name.trim() !== '' && typeof phase === 'number' && Number.isInteger(phase)
 }
 
 // ── 颜色 utility 生成规则（阶段方案 §3.3） ──────────────────────────
@@ -241,10 +256,12 @@ export async function build(options: BuildOptions): Promise<void> {
 
   const dictionary = await sd.getPlatformTokens('all')
 
-  // ── 校验：每个变量必须有中文名；非 app 层级必须有说明；渐变必须声明角度与合法的色标数组 ──
+  // ── 校验：每个变量必须有中文名；非 app 层级必须有说明；渐变必须声明角度与合法的色标数组；
+  // plannedComponent（若存在）形状必须合法 ──────────────────────────────────
   const missingLabels: string[] = []
   const missingDescriptions: string[] = []
   const badGradients: string[] = []
+  const badPlannedComponents: string[] = []
   for (const token of dictionary.allTokens) {
     const ext = getExt(token)
     const dotted = (token.path as string[]).join('.')
@@ -267,6 +284,14 @@ export async function build(options: BuildOptions): Promise<void> {
         badGradients.push(`${dotted}：$value 必须是 [{ color, position }, …] 形式的非空渐变色标数组`)
       }
     }
+    // 阶段 3 任务 4 需求 2：预先登记的组件值（尚未落地组件实现）用 plannedComponent 记录
+    // { name（英文 PascalCase 组件名）, phase（规划落地阶段号，整数）}，取代自由文本里的
+    // 「规划阶段 N 落地」——字段存在时形状必须合法，不存在（绝大多数变量）不受约束。
+    if (ext.plannedComponent !== undefined && !isValidPlannedComponent(ext.plannedComponent)) {
+      badPlannedComponents.push(
+        `${dotted}：$extensions["com.ddmc"].plannedComponent 必须是 { name: 非空字符串, phase: 整数 } 形式，实际是 ${JSON.stringify(ext.plannedComponent)}`,
+      )
+    }
   }
   if (missingLabels.length > 0) {
     throw new Error(`以下设计变量缺少中文名（$extensions["com.ddmc"].label）：\n${missingLabels.map((m) => `  - ${m}`).join('\n')}`)
@@ -276,6 +301,9 @@ export async function build(options: BuildOptions): Promise<void> {
   }
   if (badGradients.length > 0) {
     throw new Error(`以下渐变设计变量定义不完整：\n${badGradients.map((m) => `  - ${m}`).join('\n')}`)
+  }
+  if (badPlannedComponents.length > 0) {
+    throw new Error(`以下设计变量的 plannedComponent 定义不合法：\n${badPlannedComponents.map((m) => `  - ${m}`).join('\n')}`)
   }
 
   // ── 组装 TokenEntry；顺带检查 CSS 变量名撞名（架构风险 #2）────────
@@ -314,6 +342,9 @@ export async function build(options: BuildOptions): Promise<void> {
     const themeKey = computeThemeKey(path, type)
     if (themeKey) entry.themeKey = themeKey
     if (ext.deprecated) entry.deprecated = ext.deprecated
+    // 阶段 3 任务 4 需求 2：形状已在上面的校验循环里确认过（否则已经抛错跳不到这里），此处只是
+    // 原样带到清单条目上——isValidPlannedComponent 同时充当类型收窄，不需要再另外断言/强转。
+    if (ext.plannedComponent !== undefined && isValidPlannedComponent(ext.plannedComponent)) entry.plannedComponent = ext.plannedComponent
     // 模式（阶段 2 任务 4 需求 6）：源文件名带模式段（今天只有 "light"）就记一个 modes 条目，
     // 取值等于这次主流程解析出的值；下面处理其它模式文件时会往同一个 entry 追加别的模式键。
     const mode = fileMode.get(token.filePath as string)

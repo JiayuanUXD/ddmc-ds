@@ -25,10 +25,13 @@
 // 不再自己维护一份副本；只 `import type`，会被完全擦除（tsconfig 开了 verbatimModuleSyntax），
 // 不会把该模块的 node:fs 读取逻辑打进文档站的浏览器构建产物。
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
-import type { TokenEntry as SharedTokenEntry } from '@ddmc-ds/tokens/manifest'
+import type { PlannedComponent as SharedPlannedComponent, TokenEntry as SharedTokenEntry } from '@ddmc-ds/tokens/manifest'
 
 export type TokenTier = SharedTokenEntry['tier']
 export type TokenEntry = SharedTokenEntry
+/** 阶段 3 任务 4 需求 2：预先登记的组件值规划元数据（共享接口 D 的新增可选字段），文档站
+ * data/component-tokens.ts 用它渲染「组件值」页的「待迁移」徽标。 */
+export type PlannedComponent = SharedPlannedComponent
 
 export interface TypographyValue {
   fontFamily: string

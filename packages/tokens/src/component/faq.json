@@ -6,7 +6,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·回答角标底色",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "Faq",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「常见问题」楼层「答」字角标底色 #2EB057，与「问」字角标黄色 #FFB51C 成对，色板任何绿色阶都没有精确对应）。「常见问题」是商详楼层，规划阶段 4 落地"

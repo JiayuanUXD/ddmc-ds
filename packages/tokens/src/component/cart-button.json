@@ -6,7 +6,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·夜间模式叠层",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "CartButton",
+            "phase": 3
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「购物车」按钮组件带 property2=\"黑夜\" 变体，其中一处叠层为半透明白 rgba(255,255,255,0.5)，用于在深色场景下调整图标可见度）。对应 CLAUDE.md 组件索引「购物车按钮」（商品卡片右下角首次加购入口），规划阶段 3 落地；夜间/黑夜变体的完整交互与视觉规则留待阶段 3 随组件一起确认，这里先按普查证据登记这一个取值"

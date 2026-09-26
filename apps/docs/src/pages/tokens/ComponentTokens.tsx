@@ -46,10 +46,10 @@ function MigratedBadge() {
   return <span className="w-fit shrink-0 rounded-4 bg-status-success px-6 py-1 type-standard-11 text-inverse">已迁移</span>
 }
 
-function PendingBadge({ phaseNote }: { phaseNote: string | undefined }) {
+function PendingBadge({ plannedComponent }: { plannedComponent: ComponentTokenGroup['plannedComponent'] }) {
   return (
     <span className="w-fit shrink-0 rounded-4 bg-status-info px-6 py-1 type-standard-11 text-inverse">
-      待迁移{phaseNote ? `（阶段 ${phaseNote}）` : ''}
+      待迁移{plannedComponent ? `（阶段 ${plannedComponent.phase}）` : ''}
     </span>
   )
 }
@@ -61,8 +61,9 @@ function ComponentGroup({ group }: { group: ComponentTokenGroup }) {
         <h2 className="type-header-18 text-primary">
           {group.kebabName}
           {group.chineseLabel && <span className="text-secondary">（{group.chineseLabel}）</span>}
+          {group.plannedComponent && <span className="text-secondary">（规划为 {group.plannedComponent.name}）</span>}
         </h2>
-        {group.contractName ? <MigratedBadge /> : <PendingBadge phaseNote={group.phaseNote} />}
+        {group.contractName ? <MigratedBadge /> : <PendingBadge plannedComponent={group.plannedComponent} />}
         {group.contractName && (
           <Link className="type-standard-12 text-brand" to={`/components/${group.contractName}`}>
             查看组件页

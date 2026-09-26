@@ -667,6 +667,87 @@ describe('build：设计变量冲突/定义不完整时构建失败（架构风�
   })
 })
 
+describe('build：plannedComponent（阶段 3 任务 4 需求 2——预先登记的组件值加结构化元数据）', () => {
+  it('$extensions["com.ddmc"].plannedComponent 形状合法时，tokens.json 对应条目原样带出', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'component/tab.json': {
+          tab: {
+            'padding-x': {
+              $type: 'dimension',
+              $value: '9px',
+              $extensions: { 'com.ddmc': { label: '选项卡·内边距', plannedComponent: { name: 'Tabs', phase: 3 } } },
+              $description: '测试夹具：plannedComponent 合法形状',
+            },
+          },
+        },
+      },
+      (outDir) => {
+        const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+        const entry = manifest.tokens.find((t: { path: string }) => t.path === 'tab.padding-x')
+        expect(entry.plannedComponent).toEqual({ name: 'Tabs', phase: 3 })
+      },
+    )
+  })
+
+  it('没有声明 plannedComponent 的变量，条目上不出现这个字段', async () => {
+    await withTmpBuild(OK_COLOR, (outDir) => {
+      const manifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
+      const entry = manifest.tokens.find((t: { path: string }) => t.path === 'color.ok')
+      expect(entry.plannedComponent).toBeUndefined()
+    })
+  })
+
+  it('name 缺失或为空字符串时报中文错误并点名路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/badplan.json': {
+        badplan: {
+          x: {
+            $type: 'dimension',
+            $value: '9px',
+            $extensions: { 'com.ddmc': { label: '坏计划·空名', plannedComponent: { name: '', phase: 3 } } },
+            $description: '测试夹具：plannedComponent name 为空',
+          },
+        },
+      },
+    }).toThrow(/badplan\.x[\s\S]*plannedComponent/)
+  })
+
+  it('phase 不是整数时报中文错误并点名路径', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/badplan2.json': {
+        badplan2: {
+          x: {
+            $type: 'dimension',
+            $value: '9px',
+            $extensions: { 'com.ddmc': { label: '坏计划·非整数阶段', plannedComponent: { name: 'Badplan2', phase: 3.5 } } },
+            $description: '测试夹具：plannedComponent phase 非整数',
+          },
+        },
+      },
+    }).toThrow(/badplan2\.x[\s\S]*plannedComponent/)
+  })
+
+  it('phase 不是数字时报中文错误', async () => {
+    await expectBuildRejects({
+      ...OK_COLOR,
+      'component/badplan3.json': {
+        badplan3: {
+          x: {
+            $type: 'dimension',
+            $value: '9px',
+            $extensions: { 'com.ddmc': { label: '坏计划·阶段非数字', plannedComponent: { name: 'Badplan3', phase: '3' } } },
+            $description: '测试夹具：plannedComponent phase 不是数字',
+          },
+        },
+      },
+    }).toThrow(/badplan3\.x[\s\S]*plannedComponent/)
+  })
+})
+
 describe('requireFirstUtility：z/opacity 工具类循环取不到 utilities 时报清晰的中文错误（阶段 1 任务 6）', () => {
   // z/opacity 目前按 computeUtilities 的规则总会有 utilities，构造一个缺失 utilities 的 TokenEntry
   // 属于"万一出现"的兜底场景，不代表真实数据会走到这里——见 build.ts 里 requireFirstUtility 的注释。

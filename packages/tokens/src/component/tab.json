@@ -6,7 +6,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "选项卡·二列布局左右内边距",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "Tabs",
+            "phase": 3
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「选项卡」组件二列布局左右内边距各 60px，src/components/选项卡/选项卡.tsx 第 122-123 行；三列及以上布局不设内边距）。「选项卡」对应总体架构方案 §4.3 基础组件 ui 名单里的候选组件，规划阶段 3 落地为该组件的正式组件值；此变量先按普查证据登记，供阶段 3 迁移时使用，不是凭空发明"

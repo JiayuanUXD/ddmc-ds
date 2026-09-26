@@ -19,6 +19,15 @@ export interface ThemeKey {
   key: string
 }
 
+/** 阶段 3 任务 4 需求 2：预先登记的组件值（对应组件还没有落地实现）的规划元数据——
+ * `name` 是未来契约会用的英文 PascalCase 组件名（如 "CartButton"、"Tabs"），`phase` 是规划落地的
+ * 阶段号（整数）。取代此前散落在 `$description` 里的「规划阶段 N 落地」自由文本，供文档站与
+ * 清单直接按结构化字段读取，不用正则解析说明文字。 */
+export interface PlannedComponent {
+  name: string
+  phase: number
+}
+
 export interface TokenEntry {
   path: string
   cssVar: string
@@ -33,6 +42,7 @@ export interface TokenEntry {
   themeKey?: ThemeKey
   deprecated?: { replacedBy: string; since: string }
   modes?: Record<string, unknown>
+  plannedComponent?: PlannedComponent
 }
 
 export interface TokenManifest {
@@ -96,6 +106,7 @@ export function accessorRefPattern(accessor: string, flags = 'g'): RegExp {
 // ── zod 校验：字段约束与阶段 1 起在 packages/tokens/test/build.test.ts、
 // tools/token-lint/src/config.ts 里各自维护的校验保持一致，这里合并成唯一一份 ──────────────
 const themeKeySchema = z.object({ namespace: z.string().min(1), key: z.string().min(1) })
+const plannedComponentSchema = z.object({ name: z.string().min(1), phase: z.int() })
 
 export const tokenEntrySchema = z.object({
   path: z.string(),
@@ -111,6 +122,7 @@ export const tokenEntrySchema = z.object({
   themeKey: themeKeySchema.optional(),
   deprecated: z.object({ replacedBy: z.string().min(1), since: z.string().min(1) }).optional(),
   modes: z.record(z.string(), z.unknown()).optional(),
+  plannedComponent: plannedComponentSchema.optional(),
 })
 
 export const tokenManifestSchema = z.object({

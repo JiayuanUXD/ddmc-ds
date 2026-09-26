@@ -11,7 +11,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·按钮文字",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "Dialog",
+            "phase": 3
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「弹窗」底部按钮文字：16px/24px，src/components/弹窗/弹窗.tsx 第 47 行；粗体/强调态的字重由 fontWeight 参数在组件里动态传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。对应 CLAUDE.md 组件索引「弹窗」（全屏遮罩对话框），规划阶段 3 落地"

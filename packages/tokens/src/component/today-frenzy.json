@@ -3,14 +3,24 @@
     "countdown-digit-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF7A7A", "position": 0.06 },
-        { "color": "{color.red.500}", "position": 1 }
+        {
+          "color": "#FF7A7A",
+          "position": 0.06
+        },
+        {
+          "color": "{color.red.500}",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时数字框底色",
           "provisional": true,
-          "angle": 90
+          "angle": 90,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，src/components/今日疯抢/今日疯抢.tsx 第 18 行，第二个色标精确对应 color.red.500）。「今日疯抢」对应 CLAUDE.md 组件索引「首页今日疯抢完整模块」，规划阶段 4 落地"
@@ -26,7 +36,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时数字",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（倒计时数字框内的白色数字：11px/12px、字重 medium、字族 DdmcSans，第 29 行）；规划阶段 4 落地"
@@ -42,7 +56,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·场次文字",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（标题行「场次」文字：12px、行高等于字号、字重 medium，第 207 行；文字色 #FF3133 已由 color.price.default 一类既有变量覆盖，不重复登记）；规划阶段 4 落地"
@@ -58,7 +76,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时冒号",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（倒计时数字框之间的「:」分隔符：11px、行高等于字号、字重 bold，第 212、215 行，出现两次）；规划阶段 4 落地"
@@ -66,14 +88,24 @@
     "module-bg-fade": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFD8D8", "position": 0.06 },
-        { "color": "rgba(255,255,255,0)", "position": 0.27 }
+        {
+          "color": "#FFD8D8",
+          "position": 0.06
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.27
+        }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块顶部粉色渐隐",
           "provisional": true,
-          "angle": 180
+          "angle": 180,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」整个模块背景由两层渐变叠加：这是叠在最上面的顶部粉色渐隐层 `linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%)`，第 193 行；与 module-bg-base 成对使用）；规划阶段 4 落地"
@@ -84,7 +116,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块纯白底",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，ddds 写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程"
@@ -95,7 +131,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·划线原价文字",
-          "provisional": true
+          "provisional": true,
+          "plannedComponent": {
+            "name": "TodayFrenzy",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」划线原价文字色 #C0C0C0，第 160 行，色板无精确对应）；规划阶段 4 落地"

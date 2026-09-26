@@ -144,6 +144,32 @@ describe('tokenEntrySchema / tokenManifestSchema 可以单独复用做校验', (
   })
 })
 
+// 阶段 3 任务 4 需求 2：预先登记的组件值（尚未落地组件实现）加结构化元数据 plannedComponent，
+// 清单透出这个字段——共享接口 D 的新增可选字段，与 deprecated/modes 同等地位。
+describe('tokenEntrySchema：plannedComponent（阶段 3 任务 4 需求 2）', () => {
+  it('缺失时正常通过（大多数变量不是预先登记的组件值）', () => {
+    const entry = baseEntry({ path: 'a.b', type: 'color', value: '#fff', label: '标签' })
+    expect(tokenEntrySchema.safeParse(entry).success).toBe(true)
+  })
+
+  it('存在且形状合法（name 非空字符串、phase 整数）时通过', () => {
+    const entry = baseEntry({ path: 'tab.padding-x', type: 'dimension', value: '9px', label: '标签', plannedComponent: { name: 'Tabs', phase: 3 } })
+    const parsed = tokenEntrySchema.safeParse(entry)
+    expect(parsed.success).toBe(true)
+    if (parsed.success) expect(parsed.data.plannedComponent).toEqual({ name: 'Tabs', phase: 3 })
+  })
+
+  it('name 为空字符串时不通过', () => {
+    const entry = baseEntry({ path: 'tab.padding-x', type: 'dimension', value: '9px', label: '标签', plannedComponent: { name: '', phase: 3 } })
+    expect(tokenEntrySchema.safeParse(entry).success).toBe(false)
+  })
+
+  it('phase 不是整数时不通过', () => {
+    const entry = baseEntry({ path: 'tab.padding-x', type: 'dimension', value: '9px', label: '标签', plannedComponent: { name: 'Tabs', phase: 3.5 } })
+    expect(tokenEntrySchema.safeParse(entry).success).toBe(false)
+  })
+})
+
 // ── segmentToCamel / pathToAccessor（阶段 2 任务 4 需求 2）─────────────────────────────────
 // 从 packages/tokens/scripts/build.ts 挪过来、并导出成唯一一份：build.ts 生成 index.js 的
 // vars/values 嵌套对象键要用它，token-lint 的 TL_DEPRECATED、`pnpm tokens:migrate` 反过来要

@@ -3,14 +3,24 @@
     "dim-gradient-top": {
       "$type": "gradient",
       "$value": [
-        { "color": "rgba(0,41,27,0)", "position": 0.6941 },
-        { "color": "rgba(0,41,27,0.4)", "position": 0.8412 }
+        {
+          "color": "rgba(0,41,27,0)",
+          "position": 0.6941
+        },
+        {
+          "color": "rgba(0,41,27,0.4)",
+          "position": 0.8412
+        }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·顶部压暗渐变",
           "provisional": true,
-          "angle": 178.04
+          "angle": 178.04,
+          "plannedComponent": {
+            "name": "ProductMainImage",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，src/blocks/商品主图区/index.tsx 第 10 行，深绿色 #00291B 半透明，色板无精确对应，源码注释标为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。「商品主图区」是商详楼层，规划阶段 4 落地。角度 178.04 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
@@ -18,14 +28,24 @@
     "dim-gradient-bottom": {
       "$type": "gradient",
       "$value": [
-        { "color": "rgba(0,41,27,0.6)", "position": 0.1312 },
-        { "color": "rgba(0,41,27,0)", "position": 0.3397 }
+        {
+          "color": "rgba(0,41,27,0.6)",
+          "position": 0.1312
+        },
+        {
+          "color": "rgba(0,41,27,0)",
+          "position": 0.3397
+        }
       ],
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·底部压暗渐变",
           "provisional": true,
-          "angle": 176.21
+          "angle": 176.21,
+          "plannedComponent": {
+            "name": "ProductMainImage",
+            "phase": 4
+          }
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（同 dim-gradient-top 的第二层 `linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%)`，第 11 行）；规划阶段 4 落地。角度 176.21 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
