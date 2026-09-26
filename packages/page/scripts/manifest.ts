@@ -55,12 +55,9 @@ import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { loadTokenManifest, type ThemeKey, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractCallback, ContractEvent, ContractFigmaRef, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
-import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
+import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
-const UI_SRC = join(REPO_ROOT, 'packages/ui/src')
-const BIZ_SRC = join(REPO_ROOT, 'packages/biz/src')
-const BLOCKS_SRC = join(REPO_ROOT, 'packages/blocks/src')
 
 export interface Output {
   log: (s: string) => void
@@ -98,7 +95,7 @@ function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: 
 export type { ThemeKey, TokenEntry, TokenManifest }
 
 // ── 「用到的设计变量」：类名 token 匹配 utilities，vars. 访问路径匹配 path ─────────
-// （listComponentDirs/buildContractDirIndex/readDirSourceText/extractStringLiterals 已抽到
+// （buildComponentDirIndex/readDirSourceText/extractStringLiterals 已抽到
 // component-scan.ts 共享，见文件顶部 import）
 
 /** segmentToCamel（packages/tokens/scripts/build.ts）的逆操作：大写字母前插入连字符再转小写；
@@ -443,11 +440,10 @@ export function main(argv: string[], out: Output = console): number {
 
     const tokenIndex = buildTokenIndex(tokenManifest)
 
-    const dirIndex = new Map<string, string>([
-      ...buildContractDirIndex(UI_SRC),
-      ...buildContractDirIndex(BIZ_SRC),
-      ...buildContractDirIndex(BLOCKS_SRC),
-    ])
+    const dirIndex = buildComponentDirIndex(
+      [...uiContracts, ...bizContracts, ...Object.values(blockContracts), ...Object.values(templateContracts)],
+      REPO_ROOT,
+    )
     const knownComponentNames = new Set<string>([...uiContracts, ...bizContracts].map((c) => c.name))
 
     const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, tokenIndex))

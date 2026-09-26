@@ -23,6 +23,12 @@ export const lintConfigSchema = z.object({
    * 会冒出一大堆与本次任务无关的新违规。两套 include/exclude 分别配置，lint() 按各自范围
    * 独立扫描、独立判断每条规则是否适用（见 lint.ts）。 */
   valuesCheck: z.object({ include: z.array(z.string()).min(1), exclude: z.array(z.string()) }),
+  /** TL_UNKNOWN 的"已知但不是 Tailwind 生成的类"名单（阶段 3 任务 3 裁决 2 第二条）：项目自己
+   * CSS 里定义的类选择器已经按 packages/*\/src、apps/*\/src 的 .css 文件自动收集（见
+   * known-classes.ts），不需要在这里重复登记；这里只登记"确实在源码里以字符串字面量形式用到、
+   * 但没有对应 CSS 选择器"的第三方前缀（如 antd-mobile 内部命名），每条都要写明中文理由——
+   * 不做其它任何形式的豁免（全局约束）。 */
+  knownClassPrefixes: z.array(z.object({ prefix: z.string().min(1), reason: z.string().min(1) })),
 })
 
 export type LintConfig = z.infer<typeof lintConfigSchema>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  boundedTokens,
   deprecatedText,
   extractUtilityTokens,
   findArbitrary,
@@ -110,5 +111,42 @@ describe('extractUtilityTokens：从一段文本里提取"看起来像工具类"
 describe('deprecatedText：格式化"已弃用，请改用 X"的提示文案', () => {
   it('拼出中文提示，包含原文本与替代项', () => {
     expect(deprecatedText('rounded-old', 'radius.new')).toBe('rounded-old（已弃用，请改用 radius.new）')
+  })
+})
+
+// ── TL_UNKNOWN（阶段 3 任务 3）─────────────────────────────────────────────────────
+describe('新增规则 ID：TL_UNKNOWN', () => {
+  it('RULE_IDS / MESSAGES 包含这条规则，消息是中文，且不是警告规则（影响退出码）', () => {
+    expect(RULE_IDS).toContain('TL_UNKNOWN')
+    expect(MESSAGES.TL_UNKNOWN).toMatch(/[一-龥]/)
+    expect(WARNING_RULES.has('TL_UNKNOWN')).toBe(false)
+  })
+})
+
+describe('boundedTokens：模板字面量里"完全被空白或字符串边界包住"的 token（阶段 3 任务 3 裁决 3）', () => {
+  it('两端都是字符串真实边界（普通字符串/无插值模板字面量）：按空白拆分，全部保留', () => {
+    expect(boundedTokens('flex rounded-7', true, true)).toEqual(['flex', 'rounded-7'])
+  })
+
+  it('左边界是插值（紧贴 ${} 之后），没有分隔空白：第一个 token 是残片，丢弃', () => {
+    expect(boundedTokens('-suffix rest', false, true)).toEqual(['rest'])
+  })
+
+  it('右边界是插值（紧贴 ${} 之前），没有分隔空白：最后一个 token 是残片，丢弃', () => {
+    expect(boundedTokens('text- ', false, false)).toEqual([])
+    expect(boundedTokens('text-prefix', true, false)).toEqual([])
+  })
+
+  it('token 与插值之间隔着真实空白：即使该侧是插值边界，也不算残片，照常保留', () => {
+    expect(boundedTokens(' flex ', false, false)).toEqual(['flex'])
+  })
+
+  it('单个 token 两侧都紧贴插值（如 `${a}text${b}`）：整个丢弃', () => {
+    expect(boundedTokens('text', false, false)).toEqual([])
+  })
+
+  it('空字符串两端都当作没有可用 token', () => {
+    expect(boundedTokens('', false, false)).toEqual([])
+    expect(boundedTokens('', true, true)).toEqual([])
   })
 })

@@ -47,14 +47,21 @@
   background: var(--color-overlay-mask) !important;
 }
 
-.ddmc-sheet .adm-popup-body {
+/* `.ddmc-sheet-body` 是 Sheet.tsx 自己通过 `bodyClassName` 加在这个节点上的类（与 `.adm-popup-body`
+ * 是同一个元素）：并列写在选择器里，让这两条规则不完全依赖 antd-mobile 内部的 `adm-popup-body`
+ * 命名——那是它的实现细节，版本升级时可能改变；`.ddmc-sheet-body` 是我们自己声明、能长期保证存在
+ * 的类名（阶段 3 任务 3，token-lint 的 TL_UNKNOWN 检查也据此判定它是"已知"的项目自有类，见
+ * tools/token-lint/src/known-classes.ts 的裁决 2 第一条：项目 CSS 里定义的类选择器都算已知）。 */
+.ddmc-sheet .adm-popup-body,
+.ddmc-sheet .ddmc-sheet-body {
   position: absolute;
   max-height: calc(var(--sheet-max-height) * 100%);
 }
 
 /* height="max85"：固定为设备容器高度的 85%（内容区域内部滚动）；height="auto"（默认，无此属性）时
  * 只设了上面的 max-height，面板按内容自适应、但不超过 85%。 */
-.ddmc-sheet[data-ddmc-sheet-height='max85'] .adm-popup-body {
+.ddmc-sheet[data-ddmc-sheet-height='max85'] .adm-popup-body,
+.ddmc-sheet[data-ddmc-sheet-height='max85'] .ddmc-sheet-body {
   height: calc(var(--sheet-max-height) * 100%);
 }
 

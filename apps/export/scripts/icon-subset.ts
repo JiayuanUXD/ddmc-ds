@@ -23,8 +23,11 @@
 // 不是这段静态扫描本身的数学保证。
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { contracts as bizContracts } from '@ddmc-ds/biz/contracts'
+import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
+import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from '@ddmc-ds/page/component-scan'
 import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
-import { buildContractDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from '@ddmc-ds/page/component-scan'
+import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Plugin } from 'vite'
 import type { PagePlan } from './page-plugin.js'
 
@@ -64,16 +67,16 @@ function collectFromJsonValue(value: unknown, knownIcons: ReadonlySet<string>, f
 /** 算出 plan 对应页面用到的图标名子集（排序去重） */
 export function collectPageIconNames(repoRoot: string, plan: PagePlan): string[] {
   const knownIcons = new Set<string>(ICON_NAMES)
-  const uiBizDirIndex = new Map([
-    ...buildContractDirIndex(join(repoRoot, 'packages/ui/src')),
-    ...buildContractDirIndex(join(repoRoot, 'packages/biz/src')),
-  ])
+  const uiBizDirIndex = buildComponentDirIndex([...uiContracts, ...bizContracts], repoRoot)
   // componentsUsedBy 的起点是楼层/骨架契约名（BottomActionBar、SecondaryTemplate…），第一跳需要
   // 先能查到*它们自己*的源码目录才能展开——dirIndex 因此要包含 blocks 目录，与
   // packages/page/scripts/manifest.ts 的 dirIndex 构造一致；但"发现的 JSX 标签算不算数"这个过滤
   // 条件（knownComponentNames）只应该是 ui/biz 契约名，不含楼层/骨架本身，避免把"某楼层渲染了
   // 另一个楼层"这种不存在的情况也纳入展开。
-  const dirIndex = new Map([...uiBizDirIndex, ...buildContractDirIndex(join(repoRoot, 'packages/blocks/src'))])
+  const dirIndex = buildComponentDirIndex(
+    [...uiContracts, ...bizContracts, ...Object.values(blockContracts), ...Object.values(templateContracts)],
+    repoRoot,
+  )
   const knownComponentNames = new Set(uiBizDirIndex.keys())
   const found = new Set<string>()
 

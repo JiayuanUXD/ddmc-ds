@@ -32,10 +32,12 @@ const FIXTURE_PAGE_ID = 'fixture-secondary-only'
  * 不需要另外传参——这里给它一个临时目录，只在里面放这一份 page.json：
  *   - `loadContent`（`packages/page/src/content-node.ts`）对不存在的 mocks/assets 目录直接返回
  *     "空但可用"，不会报错；
- *   - `collectPageIconNames`（`apps/export/scripts/icon-subset.ts`）对不存在的
- *     `packages/{ui,biz,blocks}/src` 目录也会安全跳过（`buildContractDirIndex`/
- *     `listComponentDirs` 在 `packages/page/scripts/component-scan.ts` 里对 readdirSync 做了
- *     try/catch）——算出的图标子集会是空集，但这份夹具页面不需要图标渲染正确，只需要验证
+ *   - `collectPageIconNames`（`apps/export/scripts/icon-subset.ts`）不受这个临时目录没有
+ *     `packages/{ui,biz,blocks}/src` 影响：组件目录索引现在直接从契约的 `source` 字段推导
+ *     （`buildComponentDirIndex`，阶段 3 任务 3），不看 repoRoot 下这几个目录是否存在；读取某个
+ *     目录源码文本时如果目录确实不存在（`readDirSourceText`/`readImplementationSourceText`，
+ *     `packages/page/scripts/component-scan.ts`）都对 readdirSync 做了 try/catch，按"没有源码
+ *     可读"处理——算出的图标子集会是空集，但这份夹具页面不需要图标渲染正确，只需要验证
  *     "不该出现的楼层没有被打进产物"，不受影响。
  *   - 楼层/骨架本身仍然从真实安装的 `@ddmc-ds/blocks` 包（workspace 依赖）解析，不受 repoRoot
  *     是假目录影响。

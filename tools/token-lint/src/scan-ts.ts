@@ -1,6 +1,7 @@
 import { accessorRefPattern } from '@ddmc-ds/tokens/manifest'
 import ts from 'typescript'
 import {
+  boundedTokens,
   deprecatedText,
   extractUtilityTokens,
   findArbitrary,
@@ -14,6 +15,7 @@ import {
   type Violation,
 } from './checks.js'
 import type { AppTierInfo, DeprecatedInfo, LintConfig } from './config.js'
+import type { KnownClasses } from './known-classes.js'
 
 /** '@ddmc-ds/tokens' 具名导出的 values 是原始取值（阶段 2 任务 4 需求 3）：只精确匹配这一个
  * 包说明符，不含 '@ddmc-ds/tokens/manifest'、'@ddmc-ds/tokens/tokens.json' 这些子路径导入
@@ -55,6 +57,166 @@ function findAppSegmentRefs(text: string, segments: Set<string>): { index: numbe
   return out
 }
 
+// ── TL_UNKNOWN：找出"拼 className 的字符串在哪"（阶段 3 任务 3）──────────────────────
+// 覆盖需求列出的三类容器（className 字面量、clsx/数组拼接里的字符串字面量），加上实际代码库里
+// 真实出现的其它几种同一件事的写法：三元/逻辑与/空值合并的分支、对象字面量当查表用（属性值
+// 递归当类名表达式）、变量名/属性键/函数名本身以 Class、ClassName 结尾（如 wrapClassName、
+// SizeSpec.textClass、react-router NavLink 的 `className` 函数 prop）。不做跨语句的数据流
+// 追踪——碰到不认识的形状（标识符、属性访问、其它函数调用）就停止，找不到字符串就是找不到，
+// 不会因为"猜错"而误报不相关的字符串（比如 icon 的 name、aria-label、普通文案）。
+
+/** token 名以 `className`（不区分大小写）或 `class` 结尾——变量名、属性键、函数名、
+ * JSX 属性名命中这条，就把它的值/返回值当"类名表达式"递归检查。 */
+function looksLikeClassName(name: string): boolean {
+  const lower = name.toLowerCase()
+  return lower.endsWith('classname') || lower.endsWith('class')
+}
+
+/** 命中一个类名 token 时的回调：node 是该 token 所在的字符串/模板字面量节点，
+ * indexInNodeText 是 token 在 node.text 里的字符下标（配合 node 换算成源码绝对位置）。 */
+type ClassTokenSink = (token: string, node: ts.Node, indexInNodeText: number) => void
+
+/** node.text 是字符串/模板字面量节点的解码后文本；按 leftIsEdge/rightIsEdge 找出"完全被空白或
+ * 字符串边界包住"的 token（裁决 3，见 checks.ts 的 boundedTokens），逐个回调 sink，
+ * 并把每个 token 在 text 里的下标一并算出来（用游标顺序查找，避免同一文本里重复子串定位到
+ * 前一个 token 的位置）。 */
+function emitBoundedTokens(node: ts.Node, text: string, leftIsEdge: boolean, rightIsEdge: boolean, sink: ClassTokenSink): void {
+  let cursor = 0
+  for (const token of boundedTokens(text, leftIsEdge, rightIsEdge)) {
+    const idx = text.indexOf(token, cursor)
+    sink(token, node, idx)
+    cursor = idx + token.length
+  }
+}
+
+/**
+ * 沿着"拼 className"已知的表达式形状递归找字符串/模板片段：
+ * - 字符串/无插值模板字面量：两端都是真实字符串边界；
+ * - 模板表达式：head 左边界是真实边界、右边界紧贴插值；中间的 span 两边都紧贴插值；
+ *   最后一个 span 右边界是真实边界（TemplateTail 收在闭合反引号）；
+ * - 三元表达式：两个分支都递归；
+ * - `&&`/`||`/`??`：只递归右侧（左侧是条件，不是拼进 className 的内容）；
+ * - 数组字面量：每个元素递归（对应"数组拼接"，如 `[a, b].filter(Boolean).join(' ')`）；
+ * - 对象字面量：当查表用，每个属性的值递归（如 `SIZE_CLASS`/`VARIANT_CLASS` 这类
+ *   `Record<Key, string>`）；
+ * - `.join(...)`/`.filter(...)` 链：解开链条，递归被调用的对象，找到底层的数组字面量；
+ * - `clsx(...)`/`classNames(...)`/`cn(...)`：每个参数递归（对应"clsx"）；
+ * - 括号/`as`/`satisfies`/`!` 非空断言：直接透传里面的表达式。
+ * 其它形状（标识符、属性/下标访问、其它函数调用）不认识，停在这里——不做跨语句的数据流追踪。
+ */
+function walkClassExpr(expr: ts.Expression, sink: ClassTokenSink): void {
+  if (ts.isParenthesizedExpression(expr) || ts.isAsExpression(expr) || ts.isSatisfiesExpression(expr) || ts.isNonNullExpression(expr)) {
+    walkClassExpr(expr.expression, sink)
+    return
+  }
+  if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) {
+    emitBoundedTokens(expr, expr.text, true, true, sink)
+    return
+  }
+  if (ts.isTemplateExpression(expr)) {
+    emitBoundedTokens(expr.head, expr.head.text, true, false, sink)
+    expr.templateSpans.forEach((span, i) => {
+      const isLast = i === expr.templateSpans.length - 1
+      emitBoundedTokens(span.literal, span.literal.text, false, isLast, sink)
+    })
+    return
+  }
+  if (ts.isConditionalExpression(expr)) {
+    walkClassExpr(expr.whenTrue, sink)
+    walkClassExpr(expr.whenFalse, sink)
+    return
+  }
+  if (ts.isBinaryExpression(expr)) {
+    const op = expr.operatorToken.kind
+    if (op === ts.SyntaxKind.AmpersandAmpersandToken || op === ts.SyntaxKind.BarBarToken || op === ts.SyntaxKind.QuestionQuestionToken) {
+      walkClassExpr(expr.right, sink)
+    }
+    return
+  }
+  if (ts.isArrayLiteralExpression(expr)) {
+    for (const el of expr.elements) {
+      if (!ts.isSpreadElement(el)) walkClassExpr(el, sink)
+    }
+    return
+  }
+  if (ts.isObjectLiteralExpression(expr)) {
+    for (const prop of expr.properties) {
+      if (ts.isPropertyAssignment(prop)) walkClassExpr(prop.initializer, sink)
+    }
+    return
+  }
+  if (ts.isCallExpression(expr)) {
+    const callee = expr.expression
+    if (ts.isPropertyAccessExpression(callee) && (callee.name.text === 'join' || callee.name.text === 'filter')) {
+      walkClassExpr(callee.expression, sink)
+      return
+    }
+    if (ts.isIdentifier(callee) && (callee.text === 'clsx' || callee.text === 'classNames' || callee.text === 'cn')) {
+      for (const arg of expr.arguments) {
+        if (!ts.isSpreadElement(arg)) walkClassExpr(arg, sink)
+      }
+    }
+  }
+}
+
+/** 函数体（block 语句体或表达式体）里，作为"返回值"的表达式按类名表达式递归检查——用于
+ * `function linkClassName({ isActive }) { return isActive ? 'a' : 'b' }` 这类写法
+ * （react-router `NavLink` 的 `className` prop 可以是函数）。只找函数体直属的 return 语句，
+ * 不深入嵌套的函数/箭头函数——嵌套函数体内如果也有类名相关的写法，会在外层遍历时按它自己的
+ * 名字/上下文单独判断，不靠这里穿透。 */
+function walkClassReturningBody(body: ts.Block | ts.Expression, sink: ClassTokenSink): void {
+  if (!ts.isBlock(body)) {
+    walkClassExpr(body, sink)
+    return
+  }
+  const visitStmt = (node: ts.Node): void => {
+    if (ts.isReturnStatement(node)) {
+      if (node.expression) walkClassExpr(node.expression, sink)
+      return
+    }
+    if (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) return
+    ts.forEachChild(node, visitStmt)
+  }
+  ts.forEachChild(body, visitStmt)
+}
+
+/** 一个"类名根"（JSX 属性/变量声明/属性赋值，名字命中 looksLikeClassName）对应的值：
+ * 函数（箭头函数/函数表达式）按返回值处理，否则直接当类名表达式递归。 */
+function walkClassNamedValue(value: ts.Expression | undefined, sink: ClassTokenSink): void {
+  if (!value) return
+  if (ts.isArrowFunction(value) || ts.isFunctionExpression(value)) walkClassReturningBody(value.body, sink)
+  else walkClassExpr(value, sink)
+}
+
+/**
+ * 在整份源码里找"类名根"并逐个展开（阶段 3 任务 3 需求 1）：
+ * - JSX 属性名命中（`className`、`bodyClassName` 这类以 ClassName 结尾的透传 prop）；
+ * - 变量声明名命中（`wrapClassName`、`SIZE_CLASS` 这类）；
+ * - 对象属性键命中（`SizeSpec.textClass` 这类，不要求外层变量名也命中）；
+ * - 函数声明名命中且有函数体（`function linkClassName(...) { ... }`）。
+ * 每找到一个根就展开一次，然后照常 `forEachChild` 继续找嵌套的根——不因为已经处理过外层就跳过
+ * 内部，也不因为在别的根内部就跳过自己（重复展开导致的重复报告交给调用方按位置去重，见 scanTs）。
+ */
+function collectClassNameRoots(sf: ts.SourceFile, sink: ClassTokenSink): void {
+  const visit = (node: ts.Node): void => {
+    if (ts.isJsxAttribute(node) && looksLikeClassName(node.name.getText(sf))) {
+      const init = node.initializer
+      if (init) {
+        if (ts.isStringLiteral(init)) walkClassExpr(init, sink)
+        else if (ts.isJsxExpression(init) && init.expression) walkClassExpr(init.expression, sink)
+      }
+    } else if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && looksLikeClassName(node.name.text)) {
+      walkClassNamedValue(node.initializer, sink)
+    } else if (ts.isPropertyAssignment(node) && looksLikeClassName(propName(node.name) ?? '')) {
+      walkClassNamedValue(node.initializer, sink)
+    } else if (ts.isFunctionDeclaration(node) && node.name && looksLikeClassName(node.name.text) && node.body) {
+      walkClassReturningBody(node.body, sink)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sf)
+}
+
 export function scanTs(
   file: string,
   text: string,
@@ -62,6 +224,7 @@ export function scanTs(
   primitives: Set<string> | null,
   appTier: AppTierInfo | null = null,
   deprecated: DeprecatedInfo | null = null,
+  knownClasses: KnownClasses | null = null,
 ): Violation[] {
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const out: Violation[] = []
@@ -233,6 +396,23 @@ export function scanTs(
       ts.forEachChild(node, visitNamespaceUsage)
     }
     visitNamespaceUsage(sf)
+  }
+
+  // TL_UNKNOWN（阶段 3 任务 3）：knownClasses 为 null 时（未加载 Tailwind 设计系统，或调用方
+  // 明确不需要这条检查）完全跳过，与 TL_PRIMITIVE/TL_APP/TL_DEPRECATED 对"清单不存在"的处理
+  // 方式一致。一个字符串字面量的同一个字符位置可能会被 collectClassNameRoots 展开两次（比如
+  // 一个类名根的初始化表达式本身又是对象字面量，其中某个属性键自己也命中 looksLikeClassName），
+  // 用 reportedPositions 按绝对源码位置去重，不管走了几条路径找到同一个 token，只报一次。
+  if (knownClasses) {
+    const reportedPositions = new Set<number>()
+    const sink: ClassTokenSink = (token, node, indexInNodeText) => {
+      if (knownClasses.isKnown(token)) return
+      const pos = node.getStart(sf) + 1 + indexInNodeText
+      if (reportedPositions.has(pos)) return
+      reportedPositions.add(pos)
+      reportAt(pos, 'TL_UNKNOWN', token)
+    }
+    collectClassNameRoots(sf, sink)
   }
 
   return out

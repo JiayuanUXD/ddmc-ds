@@ -30,5 +30,6 @@
       "paths": ["packages/ui/src/token-values.ts", "apps/docs/src/pages/tokens/**", "tools/**", "apps/export/scripts/export.ts"],
       "reason": "token-values.ts 是 ui 包唯一允许读取原始取值的出口（供其它组件间接消费）；文档站设计变量页要展示原始取值；tools/** 是构建期脚本，本就不受组件层的变量约束；apps/export/scripts/export.ts 手写目录页 HTML，不经过 Tailwind/Vite 管线，没有 CSS 变量可用，只能用解析后的字面量避免硬编码"
     }
-  ]
+  ],
+  "knownClassPrefixes": []
 }

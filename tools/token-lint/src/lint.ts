@@ -3,6 +3,7 @@ import { isAbsolute, join, relative } from 'node:path'
 import { globSync } from 'tinyglobby'
 import type { RuleId, Violation } from './checks.js'
 import { loadAppTier, loadDeprecated, loadPrimitives, type LintConfig } from './config.js'
+import { loadKnownClasses } from './known-classes.js'
 import { scanCss } from './scan-css.js'
 import { scanTs } from './scan-ts.js'
 
@@ -15,6 +16,9 @@ export interface LintResult {
   appTierCheck: boolean
   /** 是否找到了设计变量清单（决定 TL_DEPRECATED 是否生效，阶段 2 任务 4 需求 2） */
   deprecatedCheck: boolean
+  /** 是否加载到了 Tailwind 设计系统（决定 TL_UNKNOWN 是否生效，阶段 3 任务 3）：
+   * `packages/ui/src/styles.css`（主题入口）不存在时为 false，与其它检查一样优雅跳过。 */
+  unknownClassCheck: boolean
   /** 显式指定但不在 files.include/exclude、valuesCheck.include/exclude 任一范围内、因而没有检查的路径 */
   skipped: string[]
 }
@@ -30,7 +34,7 @@ export interface LintResult {
  * 两个范围通常大部分重叠（valuesCheck.include 是 files.include 的超集再加两个目录），
  * 对绝大多数文件这一步等价于"照常跑所有规则"。
  */
-export function lint(root: string, cfg: LintConfig, paths: string[] = []): LintResult {
+export async function lint(root: string, cfg: LintConfig, paths: string[] = []): Promise<LintResult> {
   const mainAll = globSync(cfg.files.include, { cwd: root, ignore: cfg.files.exclude })
   const valuesAll = globSync(cfg.valuesCheck.include, { cwd: root, ignore: cfg.valuesCheck.exclude })
   const mainScope = new Set(mainAll)
@@ -50,6 +54,9 @@ export function lint(root: string, cfg: LintConfig, paths: string[] = []): LintR
   const primitives = loadPrimitives(root, cfg.tokensManifest)
   const appTier = loadAppTier(root, cfg.tokensManifest)
   const deprecated = loadDeprecated(root, cfg.tokensManifest)
+  // TL_UNKNOWN（阶段 3 任务 3 裁决 1 最后一条）：Tailwind 设计系统与项目 CSS 类的扫描只在这里
+  // 加载一次，下面逐文件调用 scanTs 时复用同一份 knownClasses，不重复加载。
+  const knownClasses = await loadKnownClasses(root, cfg)
   // 每条豁免配置命中的文件集合：提前算好，避免每条 violation 都重新 glob。TL_APP 靠这套既有的
   // 「规则 + 路径」豁免机制实现"只允许 apps/*/src 使用"——exemptions.json 给 TL_APP 登记一条
   // `apps/*/src/**` 的豁免，规则本身对所有范围内文件生效，豁免路径之外就是禁止；TL_VALUES 的
@@ -68,11 +75,19 @@ export function lint(root: string, cfg: LintConfig, paths: string[] = []): LintR
     if (file.endsWith('.css')) {
       found = inMain ? scanCss(file, text, cfg, primitives, appTier, deprecated) : []
     } else if (/\.tsx?$/.test(file)) {
-      found = scanTs(file, text, cfg, primitives, appTier, deprecated).filter((v) => (v.rule === 'TL_VALUES' ? inValues : inMain))
+      found = scanTs(file, text, cfg, primitives, appTier, deprecated, knownClasses).filter((v) => (v.rule === 'TL_VALUES' ? inValues : inMain))
     } else {
       found = []
     }
     violations.push(...found.filter((v) => !isExempt(v.rule, v.file)))
   }
-  return { files, violations, primitiveCheck: primitives !== null, appTierCheck: appTier !== null, deprecatedCheck: deprecated !== null, skipped }
+  return {
+    files,
+    violations,
+    primitiveCheck: primitives !== null,
+    appTierCheck: appTier !== null,
+    deprecatedCheck: deprecated !== null,
+    unknownClassCheck: knownClasses !== null,
+    skipped,
+  }
 }

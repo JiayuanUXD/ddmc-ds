@@ -8,55 +8,45 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// 契约名固定是 PascalCase，用这一点跟同名的业务数据字段（如 giftSchema 里的 `name: z.string()`、
-// 示例数据里的 `name: '中文文案'`）区分开：后两者要么值不是字符串字面量，要么不是 PascalCase。
-const CONTRACT_NAME_RE = /\bname:\s*['"]([A-Z][A-Za-z0-9]*)['"]/
-
-/**
- * root 下所有含 `*.contract.ts` 的目录（组件/楼层/骨架各自的源码目录），深度限制 4 层
- * （跳过 node_modules、assets 子目录，避免徒劳递归进依赖或素材目录）。
- */
-export function listComponentDirs(root: string): string[] {
-  const dirs: string[] = []
-  const walk = (dir: string, depth: number): void => {
-    if (depth > 4) return
-    let entries
-    try {
-      entries = readdirSync(dir, { withFileTypes: true })
-    } catch {
-      return
-    }
-    if (entries.some((e) => e.isFile() && e.name.endsWith('.contract.ts'))) dirs.push(dir)
-    for (const e of entries) {
-      if (e.isDirectory() && e.name !== 'node_modules' && e.name !== 'assets') walk(join(dir, e.name), depth + 1)
-    }
-  }
-  walk(root, 0)
-  return dirs
+/** `buildComponentDirIndex` 需要的最小契约形状：只要求 name/source 两个字段，不引入完整的
+ * `Contract` 类型增加耦合——ui/biz 的组件契约、blocks 的楼层/骨架契约（`BlockContract`/
+ * `TemplateContract`）都满足这个形状，调用方直接把契约数组传进来即可。 */
+export interface ComponentSourceLike {
+  name: string
+  source: string
 }
 
 /**
- * 契约名 → 该契约的源码目录。目录名不一定能从契约名机械推出（如骨架 SecondaryTemplate 的目录是
- * templates/secondary/，不是 secondary-template/），所以不猜目录名，而是读每个 `*.contract.ts`
- * 的内容找它定义的契约名。
+ * 从契约数组直接推出「契约名 → 源码目录（绝对路径）」的索引（契约 v2 新增的 `source` 字段，
+ * 阶段 3 任务 3）：契约本身已经声明了自己的目录，不需要再靠正则扫文件系统猜——此前的
+ * `buildContractDirIndex`/`listComponentDirs`（已删除）会遍历各包 src 目录下每个含契约定义文件
+ * 的目录、读文件内容用正则找 `name: 'Xxx'`，是在做契约已经知道答案的重复工作；
+ * `manifest.ts`（`packages/page/scripts`）与 `icon-subset.ts`（`apps/export/scripts`，经
+ * `@ddmc-ds/page/component-scan` 导入，不违反 `tokens ← ui ← biz ← blocks ← page ← apps`
+ * 的依赖方向——page 在 apps 的上游）共用这一处推导，原来两处各自的目录索引与
+ * `component-scan.ts` 自己的文件系统扫描三处重复实现合并成这一个。
  */
-export function buildContractDirIndex(root: string): Map<string, string> {
+export function buildComponentDirIndex(contracts: readonly ComponentSourceLike[], repoRoot: string): Map<string, string> {
   const index = new Map<string, string>()
-  for (const dir of listComponentDirs(root)) {
-    for (const file of readdirSync(dir)) {
-      if (!file.endsWith('.contract.ts')) continue
-      const text = readFileSync(join(dir, file), 'utf8')
-      const m = CONTRACT_NAME_RE.exec(text)
-      if (m) index.set(m[1]!, dir)
-    }
-  }
+  for (const c of contracts) index.set(c.name, join(repoRoot, c.source))
   return index
 }
 
-/** 目录下全部 .ts/.tsx 源码文件拼接成一份文本（含契约、实现、示例——目录级而不是只看实现文件） */
+/** 目录下全部 .ts/.tsx 源码文件拼接成一份文本（含契约、实现、示例——目录级而不是只看实现文件）。
+ * 目录不存在时返回空字符串而不是抛异常，与 readImplementationSourceText 的处理方式一致——
+ * dirIndex 现在直接从契约的 `source` 字段推导（阶段 3 任务 3），不再要求目录在磁盘上真的存在
+ * 才会被收进索引；部分测试用临时目录搭一个不含全部组件目录的最小夹具时，缺失的目录应该按
+ * "没有可展开的 JSX 标签"处理，而不是让 fs 异常冒出来（调用方 jsxTagsIn 本身已经不再靠
+ * `dirIndex.get(name)` 是否为 undefined 来判断目录存不存在，因为现在它总有值）。 */
 export function readDirSourceText(dir: string): string {
   let text = ''
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return text
+  }
+  for (const entry of entries) {
     if (!entry.isFile() || !/\.(ts|tsx)$/.test(entry.name)) continue
     text += readFileSync(join(dir, entry.name), 'utf8')
     text += '\n'

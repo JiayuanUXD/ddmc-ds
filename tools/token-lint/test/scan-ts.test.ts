@@ -1,11 +1,23 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { LintConfig } from '../src/config.js'
+import type { KnownClasses } from '../src/known-classes.js'
 import { scanTs } from '../src/scan-ts.js'
 
 const cfg: LintConfig = JSON.parse(readFileSync(new URL('../exemptions.json', import.meta.url), 'utf8'))
 const scan = (code: string, primitives: Set<string> | null = null) =>
   scanTs('x.tsx', code, cfg, primitives).map((v) => `${v.rule}:${v.text}`)
+
+/** TL_UNKNOWN 专用：假的 KnownClasses，不走真实 Tailwind 编译，只按给定的已知类名列表判断——
+ * 这批测试要验证的是 scanTs 找类名表达式的 AST 逻辑（哪些字符串该查、模板字面量的插值边界怎么切），
+ * 不是 Tailwind 本身认不认识某个类（那部分由 known-classes.test.ts 用真实仓库单独验证）。 */
+function fakeKnown(known: string[]): KnownClasses {
+  return { isKnown: (token) => known.includes(token) }
+}
+const scanU = (code: string, known: string[]) =>
+  scanTs('x.tsx', code, cfg, null, null, null, fakeKnown(known))
+    .filter((v) => v.rule === 'TL_UNKNOWN')
+    .map((v) => v.text)
 
 describe('scanTs', () => {
   it('className 里的 Tailwind 任意值', () => {
@@ -100,5 +112,101 @@ describe('scanTs', () => {
   it('报告行号与列号', () => {
     const [v] = scanTs('x.tsx', "const a = 1\nconst c = '#FFF'", cfg, null)
     expect([v.line, v.column]).toEqual([2, 11])
+  })
+})
+
+// ── TL_UNKNOWN（阶段 3 任务 3）─────────────────────────────────────────────────────
+describe('TL_UNKNOWN：未知工具类检查', () => {
+  it('className 字面量里的未知类报错；已知类放行', () => {
+    expect(scanU('const a = <div className="rounded-7 flex" />', ['flex'])).toEqual(['rounded-7'])
+    expect(scanU('const a = <div className="flex rounded-card" />', ['flex', 'rounded-card'])).toEqual([])
+  })
+
+  it('已知的项目自有 CSS 类（非 Tailwind 形态）同样放行——按原样匹配已知类名列表，不要求形似工具类', () => {
+    expect(scanU('const a = <div className="ddmc-sheet flex" />', ['ddmc-sheet', 'flex'])).toEqual([])
+  })
+
+  it('沒有传 knownClasses（null）时完全不报 TL_UNKNOWN——调用方决定要不要开启这项检查', () => {
+    const out = scanTs('x.tsx', 'const a = <div className="totally-bogus-xyz" />', cfg, null, null, null, null)
+    expect(out.filter((v) => v.rule === 'TL_UNKNOWN')).toEqual([])
+  })
+
+  it('变体前缀、!important、透明度修饰符：整段原样交给 isKnown 判断，不自己剥离', () => {
+    // 已知列表里放的是"完整候选"，命中即放行——证明 hover:/!/ 开头结尾、/ 修饰符都没被剥掉再比较
+    expect(scanU('const a = <div className="hover:rounded-card" />', ['hover:rounded-card'])).toEqual([])
+    expect(scanU('const a = <div className="rounded-card!" />', ['rounded-card!'])).toEqual([])
+    expect(scanU('const a = <div className="!rounded-card" />', ['!rounded-card'])).toEqual([])
+    expect(scanU('const a = <div className="bg-brand/50" />', ['bg-brand/50'])).toEqual([])
+    // 已知列表只有不带变体的基础形式时，带变体的完整候选找不到匹配，原样（未剥离）报出来
+    expect(scanU('const a = <div className="hover:rounded-card" />', ['rounded-card'])).toEqual(['hover:rounded-card'])
+  })
+
+  it('模板字面量里紧贴插值的残片 token 跳过；被空白/字符串边界完整包住的 token 照常检查', () => {
+    // text-${size}：唯一的 token "text-" 紧贴插值，整体跳过，不误报
+    expect(scanU('const a = <div className={`text-${size}`} />', [])).toEqual([])
+    // 头部以空白结尾：最后一个可见 token 与插值之间隔着空白，是完整 token，照常检查
+    expect(scanU('const a = <div className={`flex unknown-one ${x}`} />', ['flex'])).toEqual(['unknown-one'])
+    // 中间的 TemplateMiddle 两侧都紧贴插值，整体跳过；只有 tail 部分（结尾是真实字符串边界）里
+    // 被空白包住的 token 会被检查
+    expect(scanU('const a = <div className={`${a}mid${b} tail-bad`} />', [])).toEqual(['tail-bad'])
+  })
+
+  it('三元表达式两个分支都检查', () => {
+    expect(scanU('const a = <div className={cond ? "flex" : "bogus-one"} />', ['flex'])).toEqual(['bogus-one'])
+  })
+
+  it('逻辑与/空值合并：只检查右侧（真正会拼进 className 的那部分）', () => {
+    expect(scanU('const a = <div className={cond && "bogus-one"} />', [])).toEqual(['bogus-one'])
+    expect(scanU('const a = <div className={maybeCond ?? "bogus-two"} />', [])).toEqual(['bogus-two'])
+  })
+
+  it('数组 + filter(Boolean) + join(\' \")：数组字面量的每个字符串元素都检查', () => {
+    const code = "const a = <div className={['flex', isWide && 'bogus-one', className].filter(Boolean).join(' ')} />"
+    expect(scanU(code, ['flex'])).toEqual(['bogus-one'])
+  })
+
+  it('clsx/classNames/cn 调用：每个字符串参数都检查', () => {
+    expect(scanU('const a = <div className={clsx("flex", cond && "bogus-one")} />', ['flex'])).toEqual(['bogus-one'])
+    expect(scanU('const a = <div className={classNames("adm-toast-main", "bogus-two")} />', ['adm-toast-main'])).toEqual(['bogus-two'])
+  })
+
+  it('变量名以 ClassName/Class 结尾：该变量的初始化表达式按类名表达式检查，即便使用处只是引用这个变量', () => {
+    const code = "const wrapClassName = ['flex', 'bogus-one'].filter(Boolean).join(' ')\nconst a = <span className={wrapClassName} />"
+    expect(scanU(code, ['flex'])).toEqual(['bogus-one'])
+  })
+
+  it('对象属性键以 Class/ClassName 结尾：该属性的值按类名表达式检查（如 SizeSpec.textClass）', () => {
+    const code = "const SIZE_SPEC = { large: { textClass: 'bogus-one', paddingXKey: '12' } }"
+    expect(scanU(code, [])).toEqual(['bogus-one'])
+  })
+
+  it('函数声明名以 ClassName 结尾且返回类名（react-router NavLink 的 className 可以是函数）：return 语句的表达式按类名表达式检查', () => {
+    const code = "function linkClassName({ isActive }) { return isActive ? 'flex' : 'bogus-one' }"
+    expect(scanU(code, ['flex'])).toEqual(['bogus-one'])
+  })
+
+  it('普通文案、非 className 相关的字符串字面量不受影响，即使内容不像已知类名', () => {
+    expect(scanU("const label = '宽 375px 的屏'", [])).toEqual([])
+    expect(scanU('const a = <Icon name="Right 2" />', [])).toEqual([])
+    expect(scanU('const a = <div aria-label="购物车" />', [])).toEqual([])
+  })
+
+  it('className 只是单纯引用一个标识符（如 className={className}）：没有字面量可查，不报错也不崩溃', () => {
+    expect(scanU('const a = <div className={className} />', [])).toEqual([])
+  })
+
+  it('避免重复报告：变量名匹配的初始化对象内部，属性键本身也匹配时不会被计两次', () => {
+    // wrapClassName 这个变量名触发一次"按类名表达式检查"（对象字面量会递归进每个属性的值）；
+    // activeClass 这个属性键自己也命中同一条规则——两条路径最终指向同一个字符串字面量、
+    // 同一个源码位置，应当只报一次，不是两次。
+    const code = "const wrapClassName = { activeClass: 'bogus-one', inactiveClass: 'flex' }"
+    expect(scanU(code, ['flex'])).toEqual(['bogus-one'])
+  })
+
+  it('报告位置：模板字面量里的 token 定位到它在源码中的真实偏移（跳过残片后第一个真实 token 的列号）', () => {
+    const code = 'const a = <div className={`flex bogus-one ${x}`} />'
+    const [v] = scanTs('x.tsx', code, cfg, null, null, null, fakeKnown(['flex'])).filter((v) => v.rule === 'TL_UNKNOWN')
+    expect(v.text).toBe('bogus-one')
+    expect(code.slice(v.column - 1, v.column - 1 + v.text.length)).toBe('bogus-one')
   })
 })

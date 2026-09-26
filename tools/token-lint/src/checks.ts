@@ -1,4 +1,4 @@
-export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE' | 'TL_APP' | 'TL_DEPRECATED' | 'TL_VALUES'
+export type RuleId = 'TL_ARBITRARY' | 'TL_BARE' | 'TL_COLOR' | 'TL_LENGTH' | 'TL_PRIMITIVE' | 'TL_APP' | 'TL_DEPRECATED' | 'TL_VALUES' | 'TL_UNKNOWN'
 
 export interface Violation {
   file: string
@@ -18,6 +18,7 @@ export const MESSAGES: Record<RuleId, string> = {
   TL_APP: 'app 级别设计变量只能在各 app 自己的 apps/*/src 下使用，不能在组件库代码里引用',
   TL_DEPRECATED: '引用了已弃用的设计变量或工具类，请改用替代项（不影响退出码，运行 pnpm tokens:migrate 可自动改写）',
   TL_VALUES: '禁止在此处从 @ddmc-ds/tokens 导入 values（原始取值），只允许在白名单路径使用，请改用 vars 或对应工具类',
+  TL_UNKNOWN: '未知的工具类，Tailwind 不会为它生成样式，请检查类名是否写错',
 }
 
 /** 检查配置里 ruleExemptions[].rule 的合法取值：与 MESSAGES 的 key 保持一致，不单独维护一份列表 */
@@ -79,13 +80,19 @@ function splitVariants(token: string): string[] {
   return parts
 }
 
+/** 按空白拆出非空 token——findArbitrary/findBare/extractUtilityTokens/TL_UNKNOWN（阶段 3 任务 3）
+ * 共用这一处最基础的拆分，不各自重新写一遍 `text.split(/\s+/)`。 */
+export function splitClassTokens(text: string): string[] {
+  return text.split(/\s+/).filter((token) => token.length > 0)
+}
+
 /**
  * Tailwind 任意值（p-[13px]、bg-[#F7F7F7]）、任意属性（[mask-type:alpha]），
  * 或 v4 的任意值修饰符（bg-brand/[0.37]）；变体里的方括号不算。
  * !important 不论写在开头（!p-[13px]，v3）还是结尾（p-[13px]!，v4）都先去掉再判断。
  */
 export function findArbitrary(text: string): string | null {
-  for (const token of text.split(/\s+/)) {
+  for (const token of splitClassTokens(text)) {
     if (!token.includes('[')) continue
     const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
     if (/^\[[a-z-]+:.+\]$/.test(utility) || /^[a-z][a-z0-9-]*-\[.+\]$/.test(utility) || /\/\[.+\]$/.test(utility)) return token
@@ -100,13 +107,27 @@ export function findArbitrary(text: string): string | null {
  * （TL_DEPRECATED，阶段 2 任务 4 需求 2）。
  */
 export function extractUtilityTokens(text: string): { token: string; utility: string }[] {
-  return text
-    .split(/\s+/)
-    .filter((token) => token.length > 0)
-    .map((token) => ({
-      token,
-      utility: (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, ''),
-    }))
+  return splitClassTokens(text).map((token) => ({
+    token,
+    utility: (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, ''),
+  }))
+}
+
+/**
+ * 模板字面量按 `${}` 切成若干段纯文本后，每一段是不是字符串真实边界（引号/反引号）还是插值边界
+ * （`${`/`}`）——两侧分别传 `leftIsEdge`/`rightIsEdge`。返回这段文本里"完全被空白或字符串边界
+ * 包住"的 token（阶段 3 任务 3 裁决 3）：紧贴插值一侧、又没有空白隔开的 token 是被截断的残片
+ * （如 `` `text-${size}` `` 的 `text-`），会被丢弃；两侧都紧贴插值的单个 token（如
+ * `` `${a}mid${b}` `` 里的 `mid`）整个丢弃。调用方（scan-ts.ts 的 TL_UNKNOWN）用它代替直接
+ * `splitClassTokens`，避免把插值拼出来的动态类名误判成写死的字面量。
+ */
+export function boundedTokens(text: string, leftIsEdge: boolean, rightIsEdge: boolean): string[] {
+  if (text === '') return []
+  const tokens = splitClassTokens(text)
+  if (tokens.length === 0) return []
+  if (!leftIsEdge && !/^\s/.test(text)) tokens.shift()
+  if (!rightIsEdge && !/\s$/.test(text)) tokens.pop()
+  return tokens
 }
 
 /** 已弃用变量/工具类的提示文案："<发现的写法>（已弃用，请改用 <替代项>）"（阶段 2 任务 4 需求 2）；
@@ -126,7 +147,7 @@ const BARE_EXEMPT = new Set(['border-0', 'outline-0', 'ring-0'])
  * 主题生成的命名工具类（z-overlay、opacity-disabled）值不是纯数字，天然不受影响。
  */
 export function findBare(text: string): string | null {
-  for (const token of text.split(/\s+/)) {
+  for (const token of splitClassTokens(text)) {
     const utility = (splitVariants(token).at(-1) ?? '').replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
     if (BARE_UTILITY.test(utility) && !BARE_EXEMPT.has(utility)) return token
   }
