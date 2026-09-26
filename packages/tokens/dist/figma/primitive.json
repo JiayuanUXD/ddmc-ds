@@ -741,6 +741,18 @@
       }
     },
     "yellow": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF9E5",
+        "$description": "阶段 2 任务 5：主会话代为决定的补充值（阶段方案 §4.1 要求的警示色浅底，ddds 未定义）。黄色阶原本从 300 起步，没有浅底档；按其余色相（绿/蓝/红/橙）50 档「近白、带一丝色相」的配色方式推算，不是从某个 Figma 节点直接取样，供设计负责人核对替换",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·50",
+            "provisional": true,
+            "figmaPath": "color/yellow/50"
+          }
+        }
+      },
       "300": {
         "$type": "color",
         "$value": "#FFD86E",
@@ -786,6 +798,18 @@
             "label": "黄·700",
             "provisional": true,
             "figmaPath": "color/yellow/700"
+          }
+        }
+      },
+      "400-a10": {
+        "$type": "color",
+        "$value": "rgba(255,199,69,0.1)",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅底色 rgba(255,199,69,0.1)，即 color.yellow.400 的 10% 透明度）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "黄·400-a10",
+            "provisional": true,
+            "figmaPath": "color/yellow/400-a10"
           }
         }
       }
@@ -1012,6 +1036,18 @@
         }
       }
     },
+    "34": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「键盘」组件底部安全区内边距 34px，与既有 layout.safe-area.bottom 同值但分属不同层级——该变量是通用像素阶梯，safe-area 是版式语义值，各自登记）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "像素·34",
+          "provisional": true,
+          "figmaPath": "dimension/34"
+        }
+      }
+    },
     "36": {
       "$type": "dimension",
       "$value": "36px",
@@ -1107,6 +1143,18 @@
       }
     },
     "line-height": {
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标文字行高 8px，src/blocks/评价区/index.tsx 第 39-40 行）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·8",
+            "provisional": true,
+            "figmaPath": "font/line-height/8"
+          }
+        }
+      },
       "10": {
         "$type": "dimension",
         "$value": "10px",
@@ -1137,6 +1185,18 @@
             "label": "行高·12",
             "provisional": true,
             "figmaPath": "font/line-height/12"
+          }
+        }
+      },
+      "13": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「配料标识」认证文字行高 13px）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·13",
+            "provisional": true,
+            "figmaPath": "font/line-height/13"
           }
         }
       },
@@ -1260,9 +1320,45 @@
             "figmaPath": "font/line-height/44"
           }
         }
+      },
+      "17-39": {
+        "$type": "dimension",
+        "$value": "17.39px",
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」角标文字行高 17.39px，Figma 缩放后的非整数行高，按普查原值登记）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·17.39",
+            "provisional": true,
+            "figmaPath": "font/line-height/17-39"
+          }
+        }
+      },
+      "6-55": {
+        "$type": "dimension",
+        "$value": "6.55px",
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字行高 6.55px）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "行高·6.55",
+            "provisional": true,
+            "figmaPath": "font/line-height/6-55"
+          }
+        }
       }
     },
     "size": {
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标单位文字 8px，src/blocks/评价区/index.tsx 第 40 行）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·8",
+            "provisional": true,
+            "figmaPath": "font/size/8"
+          }
+        }
+      },
       "9": {
         "$type": "dimension",
         "$value": "9px",
@@ -1307,6 +1403,18 @@
           }
         }
       },
+      "13": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题、「首屏信息区」规格标签等多处 13px 文字）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·13",
+            "provisional": true,
+            "figmaPath": "font/size/13"
+          }
+        }
+      },
       "14": {
         "$type": "dimension",
         "$value": "14px",
@@ -1315,6 +1423,18 @@
             "label": "字号·14",
             "provisional": true,
             "figmaPath": "font/size/14"
+          }
+        }
+      },
+      "15": {
+        "$type": "dimension",
+        "$value": "15px",
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字 15px，src/components/定位/定位.tsx 第 39 行）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·15",
+            "provisional": true,
+            "figmaPath": "font/size/15"
           }
         }
       },
@@ -1394,6 +1514,18 @@
             "figmaPath": "font/size/36"
           }
         }
+      },
+      "6-5": {
+        "$type": "dimension",
+        "$value": "6.5px",
+        "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」缩略角标文字 6.5px）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字号·6.5",
+            "provisional": true,
+            "figmaPath": "font/size/6-5"
+          }
+        }
       }
     },
     "weight": {
@@ -1405,6 +1537,18 @@
             "label": "字重·粗体",
             "provisional": true,
             "figmaPath": "font/weight/bold"
+          }
+        }
+      },
+      "heavy": {
+        "$type": "fontWeight",
+        "$value": 900,
+        "$description": "阶段 2 任务 5：按代理普查补充（ddds「促销栏」膨胀/TOP 艺术字标签 font-weight: 900）；命名沿用 docs/conventions/naming.md §2.3 字重名称表已定义的 heavy",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "字重·特粗",
+            "provisional": true,
+            "figmaPath": "font/weight/heavy"
           }
         }
       },

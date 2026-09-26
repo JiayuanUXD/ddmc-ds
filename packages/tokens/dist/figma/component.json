@@ -13,6 +13,20 @@
       }
     }
   },
+  "cart-button": {
+    "night-overlay": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.5)",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「购物车」按钮组件带 property2=\"黑夜\" 变体，其中一处叠层为半透明白 rgba(255,255,255,0.5)，用于在深色场景下调整图标可见度）。对应 CLAUDE.md 组件索引「购物车按钮」（商品卡片右下角首次加购入口），规划阶段 3 落地；夜间/黑夜变体的完整交互与视觉规则留待阶段 3 随组件一起确认，这里先按普查证据登记这一个取值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车按钮·夜间模式叠层",
+          "provisional": true,
+          "figmaPath": "cart-button/night-overlay"
+        }
+      }
+    }
+  },
   "cell": {
     "avatar-placeholder-bg": {
       "$type": "color",
@@ -49,6 +63,18 @@
           "label": "优惠券卡片·标题信息区最小高度",
           "provisional": true,
           "figmaPath": "coupon-card/content-min-height"
+        }
+      }
+    },
+    "content-padding-right-with-button": {
+      "$type": "dimension",
+      "$value": "78px",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码 pr-[78px]，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·信息区含按钮时的右内边距",
+          "provisional": true,
+          "figmaPath": "coupon-card/content-padding-right-with-button"
         }
       }
     },
@@ -209,6 +235,20 @@
       }
     }
   },
+  "faq": {
+    "answer-tag-bg": {
+      "$type": "color",
+      "$value": "#2EB057",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「常见问题」楼层「答」字角标底色 #2EB057，与「问」字角标黄色 #FFB51C 成对，色板任何绿色阶都没有精确对应）。「常见问题」是商详楼层，规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "常见问题·回答角标底色",
+          "provisional": true,
+          "figmaPath": "faq/answer-tag-bg"
+        }
+      }
+    }
+  },
   "home-indicator": {
     "bar-color-dark": {
       "$type": "color",
@@ -243,6 +283,46 @@
           "label": "横条·宽度",
           "provisional": true,
           "figmaPath": "home-indicator/bar-width"
+        }
+      }
+    }
+  },
+  "icon-grid": {
+    "card-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.97)",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「金刚位」宫格卡片背景 rgba(255,255,255,0.97)，src/components/金刚位/金刚位.tsx 第 174 行）。「金刚位」是总体架构方案 §4.3 首页模块之一，规划阶段 4 落地；此变量先按普查证据登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·卡片底色",
+          "provisional": true,
+          "figmaPath": "icon-grid/card-bg"
+        }
+      }
+    }
+  },
+  "location-bar": {
+    "badge-text": {
+      "$type": "color",
+      "$value": "#3F292A",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」右上角「免费菜」印章文字色 #3F292A，第 88 行，色板无精确对应）；规划阶段 3 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·免费菜徽章文字",
+          "provisional": true,
+          "figmaPath": "location-bar/badge-text"
+        }
+      }
+    },
+    "station-badge-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·站点角标底色",
+          "provisional": true,
+          "figmaPath": "location-bar/station-badge-bg"
         }
       }
     }
@@ -297,6 +377,80 @@
           "label": "预估价明细·头部底色",
           "provisional": true,
           "figmaPath": "price-estimate/header-bg"
+        }
+      }
+    }
+  },
+  "product-card": {
+    "image-badge-text": {
+      "$type": "color",
+      "$value": "#FF4E15",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右上角标文字色 #FF4E15，色板无精确对应）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右上角标文字",
+          "provisional": true,
+          "figmaPath": "product-card/image-badge-text"
+        }
+      }
+    },
+    "image-tag-right-gap": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右标签相关间距 69px，不在通用 dimension 阶梯里）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右侧标签间距",
+          "provisional": true,
+          "figmaPath": "product-card/image-tag-right-gap"
+        }
+      }
+    },
+    "light-green-badge-bg": {
+      "$type": "color",
+      "$value": "#E6F8EC",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品卡片」参考画布「Content」节点下的浅绿角标底色，色板无精确对应；ddds 源码里没有找到对应实现，可能是该画布展示的一个尚未在 ddds 落地的角标变体，登记后留待阶段 4 核实用途）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·浅绿角标底色",
+          "provisional": true,
+          "figmaPath": "product-card/light-green-badge-bg"
+        }
+      }
+    },
+    "order-count-text": {
+      "$type": "color",
+      "$value": "#B28E60",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码注释「Figma 专属值 — 与色板无精确对应，定义为局部常量」，第 13 行 ORDER_COUNT_GOLD 常量，下单数与榜单横幅文字复用同一取值）；规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·下单数/榜单文字金色",
+          "provisional": true,
+          "figmaPath": "product-card/order-count-text"
+        }
+      }
+    },
+    "promo-text-border": {
+      "$type": "color",
+      "$value": "rgba(255,49,51,0.3)",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品卡片」促销信息文字框 30% 透明度红色描边）。普查原值 rgba(255,51,51,0.3)（#FF3333）与 color.red.500（#FF3133）的 ΔE2000=0.27，色相上是同一个红，只有透明度是全新的（现有 color.status.error/color.price.default 都是不透明的），取整按 color.red.500 的精确 RGB 登记，透明度保留普查给出的 0.3",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·促销信息描边",
+          "provisional": true,
+          "figmaPath": "product-card/promo-text-border"
+        }
+      }
+    },
+    "rank-banner-bg": {
+      "$type": "color",
+      "$value": "{color.yellow.400-a10}",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，第 296 行，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」与 ddds 源码两处独立来源印证",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单横幅底色",
+          "provisional": true,
+          "figmaPath": "product-card/rank-banner-bg"
         }
       }
     }
@@ -359,6 +513,68 @@
           "label": "商品主图区·顶部压暗色",
           "provisional": true,
           "figmaPath": "product-gallery/scrim-top"
+        }
+      }
+    }
+  },
+  "product-image-tag-single": {
+    "bg-green": {
+      "$type": "color",
+      "$value": "#52C41A",
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，绿色底 #52C41A（第 13 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·绿色底",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/bg-green"
+        }
+      }
+    },
+    "bg-orange": {
+      "$type": "color",
+      "$value": "#FF6B35",
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，橙色底 #FF6B35（第 11 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·橙色底",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/bg-orange"
+        }
+      }
+    },
+    "bg-pink": {
+      "$type": "color",
+      "$value": "#FF4D7E",
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）。对应 CLAUDE.md 组件索引「商品图标签-单」，规划阶段 3 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·粉红底",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/bg-pink"
+        }
+      }
+    },
+    "border-gray": {
+      "$type": "color",
+      "$value": "#D9D9D9",
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底灰字描边",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/border-gray"
+        }
+      }
+    },
+    "text-gray": {
+      "$type": "color",
+      "$value": "#8C8C8C",
+      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的文字色 #8C8C8C（第 15 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签-单·白底灰字",
+          "provisional": true,
+          "figmaPath": "product-image-tag-single/text-gray"
         }
       }
     }
@@ -535,6 +751,56 @@
       }
     }
   },
+  "review-area": {
+    "green-tag-bg": {
+      "$type": "color",
+      "$value": "#E8F9EE",
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签绿色变体复用了 <标签 类型=\"基本\" 颜色=\"绿色\"> 预设（第 46 行），但该预设底色与设计上下文标注的 Figma 精确值 #E8F9EE 有细微差异（ΔE 超出自动归并容差），按同 orange 变体的处理方式登记 Figma 精确值，供阶段 4 核实",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·绿色标签底色（Figma 精确值）",
+          "provisional": true,
+          "figmaPath": "review-area/green-tag-bg"
+        }
+      }
+    },
+    "orange-tag-bg": {
+      "$type": "color",
+      "$value": "#FEF2E5",
+      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签的橙色变体没有对应的 <标签> 预设，源码注释明确写「<标签> 无橙色：Figma 底 #FEF2E5 / 字 #BE7022，取最接近 token accentGold.hover2 / accentGold.pressed」（src/blocks/评价区/index.tsx 第 47 行）——即 ddds 当时用近似色顶替，这里按 Figma 精确值登记，供阶段 4 迁移时改用精确值而不是近似值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·橙色标签底色（Figma 精确值）",
+          "provisional": true,
+          "figmaPath": "review-area/orange-tag-bg"
+        }
+      }
+    },
+    "orange-tag-text": {
+      "$type": "color",
+      "$value": "#BE7022",
+      "$description": "阶段 2 任务 5：按代理普查补充，与 orange-tag-bg 同一处 Figma 精确值（ddds 源码同一条注释），文字色 #BE7022",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·橙色标签文字（Figma 精确值）",
+          "provisional": true,
+          "figmaPath": "review-area/orange-tag-text"
+        }
+      }
+    },
+    "star-empty-opacity": {
+      "$type": "number",
+      "$value": 0.3,
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」星级展示里未点亮的星标先转灰阶再叠加 30% 透明度，src/blocks/评价区/index.tsx 第 106 行）。「评价区」是总体架构方案 §4.3 楼层示例之一，规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "评价区·未点亮星标透明度",
+          "provisional": true,
+          "figmaPath": "review-area/star-empty-opacity"
+        }
+      }
+    }
+  },
   "service-bar": {
     "delivery-badge-bg": {
       "$type": "color",
@@ -648,6 +914,20 @@
       }
     }
   },
+  "tab": {
+    "padding-x-two-col": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「选项卡」组件二列布局左右内边距各 60px，src/components/选项卡/选项卡.tsx 第 122-123 行；三列及以上布局不设内边距）。「选项卡」对应总体架构方案 §4.3 基础组件 ui 名单里的候选组件，规划阶段 3 落地为该组件的正式组件值；此变量先按普查证据登记，供阶段 3 迁移时使用，不是凭空发明",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "选项卡·二列布局左右内边距",
+          "provisional": true,
+          "figmaPath": "tab/padding-x-two-col"
+        }
+      }
+    }
+  },
   "tag": {
     "bg-blue-subtle": {
       "$type": "color",
@@ -670,6 +950,18 @@
           "label": "标签·红色浅底",
           "provisional": true,
           "figmaPath": "tag/bg-red-subtle"
+        }
+      }
+    },
+    "border-green-subtle": {
+      "$type": "color",
+      "$value": "{color.green.200}",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「关联推荐」商品卡「标签/营销」描边色 #B3E9C6，精确对应 color.green.200；命中 8 次，出现在同一推荐卡片的 5 个重复实例里）。与既有 bg-red-subtle/bg-blue-subtle 同一套「标签浅底」体系，补上绿色描边这一档；配套底色 #F2FBF5 已由 color.green.50 覆盖，不单独登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标签·绿色浅底描边",
+          "provisional": true,
+          "figmaPath": "tag/border-green-subtle"
         }
       }
     }
@@ -808,6 +1100,20 @@
           "label": "轻提示·圆角",
           "provisional": true,
           "figmaPath": "toast/radius"
+        }
+      }
+    }
+  },
+  "today-frenzy": {
+    "original-price-text": {
+      "$type": "color",
+      "$value": "#C0C0C0",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」划线原价文字色 #C0C0C0，第 160 行，色板无精确对应）；规划阶段 4 落地",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·划线原价文字",
+          "provisional": true,
+          "figmaPath": "today-frenzy/original-price-text"
         }
       }
     }

@@ -32,6 +32,7 @@
   --spacing-icon-24: 24px;
   --spacing-icon-32: 32px;
   --spacing-touch-min: 44px;
+  --spacing-34: 34px;
   --spacing-card-padding: 9px;
   --spacing-page-gutter: 9px;
 
@@ -223,6 +224,24 @@
 @utility border-status-info {
   border-color: var(--color-status-info);
 }
+@utility text-status-info-border {
+  color: var(--color-status-info-border);
+}
+@utility bg-status-info-border {
+  background-color: var(--color-status-info-border);
+}
+@utility border-status-info-border {
+  border-color: var(--color-status-info-border);
+}
+@utility text-status-info-subtle {
+  color: var(--color-status-info-subtle);
+}
+@utility bg-status-info-subtle {
+  background-color: var(--color-status-info-subtle);
+}
+@utility border-status-info-subtle {
+  border-color: var(--color-status-info-subtle);
+}
 @utility text-status-success {
   color: var(--color-status-success);
 }
@@ -232,6 +251,24 @@
 @utility border-status-success {
   border-color: var(--color-status-success);
 }
+@utility text-status-success-border {
+  color: var(--color-status-success-border);
+}
+@utility bg-status-success-border {
+  background-color: var(--color-status-success-border);
+}
+@utility border-status-success-border {
+  border-color: var(--color-status-success-border);
+}
+@utility text-status-success-subtle {
+  color: var(--color-status-success-subtle);
+}
+@utility bg-status-success-subtle {
+  background-color: var(--color-status-success-subtle);
+}
+@utility border-status-success-subtle {
+  border-color: var(--color-status-success-subtle);
+}
 @utility text-status-warning {
   color: var(--color-status-warning);
 }
@@ -240,6 +277,24 @@
 }
 @utility border-status-warning {
   border-color: var(--color-status-warning);
+}
+@utility text-status-warning-border {
+  color: var(--color-status-warning-border);
+}
+@utility bg-status-warning-border {
+  background-color: var(--color-status-warning-border);
+}
+@utility border-status-warning-border {
+  border-color: var(--color-status-warning-border);
+}
+@utility text-status-warning-subtle {
+  color: var(--color-status-warning-subtle);
+}
+@utility bg-status-warning-subtle {
+  background-color: var(--color-status-warning-subtle);
+}
+@utility border-status-warning-subtle {
+  border-color: var(--color-status-warning-subtle);
 }
 @utility text-disabled {
   color: var(--color-text-disabled);
@@ -314,6 +369,9 @@
 @utility type-price-14 {
   font: var(--text-price-14);
 }
+@utility type-price-14-tight {
+  font: var(--text-price-14-tight);
+}
 @utility type-price-16 {
   font: var(--text-price-16);
 }
@@ -337,6 +395,9 @@
 }
 @utility type-standard-12 {
   font: var(--text-standard-12);
+}
+@utility type-standard-12-tight {
+  font: var(--text-standard-12-tight);
 }
 @utility type-standard-14 {
   font: var(--text-standard-14);
@@ -363,6 +424,9 @@
 @utility z-base {
   z-index: var(--z-base);
 }
+@utility z-dropdown {
+  z-index: var(--z-dropdown);
+}
 @utility z-overlay {
   z-index: var(--z-overlay);
 }
@@ -381,4 +445,7 @@
 }
 @utility opacity-mask {
   opacity: var(--opacity-mask);
+}
+@utility opacity-pressed {
+  opacity: var(--opacity-pressed);
 }

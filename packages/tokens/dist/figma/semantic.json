@@ -401,6 +401,36 @@
           }
         }
       },
+      "info-border": {
+        "$type": "color",
+        "$value": "{color.blue.200}",
+        "$description": "阶段方案 §4.1 要求补充：信息色描边",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·信息·描边",
+            "provisional": true,
+            "figmaPath": "color/status/info-border",
+            "modes": {
+              "light": "#B3E1FF"
+            }
+          }
+        }
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$description": "阶段方案 §4.1 要求补充：信息色浅底",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·信息·浅底",
+            "provisional": true,
+            "figmaPath": "color/status/info-subtle",
+            "modes": {
+              "light": "#F2FAFF"
+            }
+          }
+        }
+      },
       "success": {
         "$type": "color",
         "$value": "{color.green.500}",
@@ -416,6 +446,36 @@
           }
         }
       },
+      "success-border": {
+        "$type": "color",
+        "$value": "{color.green.200}",
+        "$description": "阶段方案 §4.1 要求补充：成功色描边，与浅底成对使用（如成功提示条的边框）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·成功·描边",
+            "provisional": true,
+            "figmaPath": "color/status/success-border",
+            "modes": {
+              "light": "#B3E9C6"
+            }
+          }
+        }
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$description": "阶段方案 §4.1 要求补充：成功色浅底，用于提示条/横幅背景；与 color.brand.subtle 同值（都是 color.green.50），成功色沿用品牌绿是既有决定（见 color.status.success 的说明），浅底同理沿用",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·成功·浅底",
+            "provisional": true,
+            "figmaPath": "color/status/success-subtle",
+            "modes": {
+              "light": "#F2FBF5"
+            }
+          }
+        }
+      },
       "warning": {
         "$type": "color",
         "$value": "{color.yellow.500}",
@@ -427,6 +487,36 @@
             "figmaPath": "color/status/warning",
             "modes": {
               "light": "#FFB51C"
+            }
+          }
+        }
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{color.yellow.300}",
+        "$description": "阶段方案 §4.1 要求补充：警示色描边；黄色阶没有比 300 更浅的既有档位，取现成的最浅档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·警示·描边",
+            "provisional": true,
+            "figmaPath": "color/status/warning-border",
+            "modes": {
+              "light": "#FFD86E"
+            }
+          }
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{color.yellow.50}",
+        "$description": "阶段方案 §4.1 要求补充：警示色浅底；color.yellow.50 是本任务新增的推算值（见 primitive/color.json 说明），待设计负责人核对",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "状态·警示·浅底",
+            "provisional": true,
+            "figmaPath": "color/status/warning-subtle",
+            "modes": {
+              "light": "#FFF9E5"
             }
           }
         }
@@ -589,6 +679,84 @@
       }
     }
   },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds「按钮」组件按下反馈 `transition-opacity duration-100`（src/components/按钮/按钮.tsx 第 71 行），用于按下态、图标切换等即时反馈",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·时长·快",
+            "provisional": true,
+            "figmaPath": "motion/duration/fast"
+          }
+        }
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 200,
+        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds 多处过渡取此值——「开关」背景色与滑块位移均为 200ms（src/components/开关/开关.tsx 第 54、69 行）、「金刚位」翻页 200ms（第 144 行）、「二级页」标题栏底色渐变 200ms（page-engine/templates/二级页.tsx 第 46、79 行）；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·时长·正常",
+            "provisional": true,
+            "figmaPath": "motion/duration/normal"
+          }
+        }
+      },
+      "slow": {
+        "$type": "number",
+        "$value": 250,
+        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds「半屏面板」遮罩淡入淡出与面板滑入均为 .25s（page-engine/templates/半屏面板.tsx 第 38、45 行）、「一级页」吸顶标题栏淡入 .25s（page-engine/templates/一级页.tsx 第 91 行）；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·时长·慢",
+            "provisional": true,
+            "figmaPath": "motion/duration/slow"
+          }
+        }
+      }
+    },
+    "easing": {
+      "accelerate": {
+        "$type": "string",
+        "$value": "cubic-bezier(0.4, 0, 1, 1)",
+        "$description": "阶段方案 §4.1 要求补充。ddds 里没有专门用于「退出」方向的独立缓动取值（半屏面板关闭复用了同一条 ease-out）；取 Material Design 标准加速曲线（与 easing.decelerate 对称，先慢后快），供元素退出屏幕时使用，减少未来实现退出动效时又要新造一条曲线",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·缓动·加速",
+            "provisional": true,
+            "figmaPath": "motion/easing/accelerate"
+          }
+        }
+      },
+      "decelerate": {
+        "$type": "string",
+        "$value": "cubic-bezier(0, 0, 0.2, 1)",
+        "$description": "阶段方案 §4.1 要求补充。依据：ddds「半屏面板」滑入使用 `ease-out`（page-engine/templates/半屏面板.tsx 第 45 行）——先快后慢、在终点趋于静止，正是「减速」缓动的语义；取 Material Design 标准减速曲线的通行数值，用于面板/弹窗等元素进入屏幕",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·缓动·减速",
+            "provisional": true,
+            "figmaPath": "motion/easing/decelerate"
+          }
+        }
+      },
+      "standard": {
+        "$type": "string",
+        "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "$description": "阶段方案 §4.1 要求补充。依据：ddds 开发调试壳层 DevShell 多处显式使用同一条曲线（src/dev/DevShell.tsx 第 238、304、354 行），即 Material Design 的标准缓动曲线，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "动效·缓动·标准",
+            "provisional": true,
+            "figmaPath": "motion/easing/standard"
+          }
+        }
+      }
+    }
+  },
   "opacity": {
     "disabled": {
       "$type": "number",
@@ -611,6 +779,18 @@
           "label": "透明度·遮罩",
           "provisional": true,
           "figmaPath": "opacity/mask"
+        }
+      }
+    },
+    "pressed": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "阶段方案 §4.1 要求补充的按压态透明度。ddds 自身没有统一的按压透明度约定；取值依据 antd-mobile 默认交互态（bundle/style.css 中 .adm-dropdown-item-title 的 :active 伪类把 opacity 设为 0.7），与业界常见按压透明度区间一致",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "透明度·按压",
+          "provisional": true,
+          "figmaPath": "opacity/pressed"
         }
       }
     }
@@ -1512,6 +1692,18 @@
         }
       }
     },
+    "34": {
+      "$type": "dimension",
+      "$value": "{dimension.34}",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「键盘」组件底部内边距 34px，src/components/键盘/键盘.tsx 第 138 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "间距·34",
+          "provisional": true,
+          "figmaPath": "space/34"
+        }
+      }
+    },
     "36": {
       "$type": "dimension",
       "$value": "{dimension.36}",
@@ -1617,6 +1809,18 @@
           "label": "层级·基础",
           "provisional": true,
           "figmaPath": "z/base"
+        }
+      }
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 50,
+      "$description": "阶段方案 §4.1 要求核对补充的下拉菜单层级（如 <Menu> 标题栏右上角弹出操作菜单）。ddds 组件内联的 z-index 与这套语义层级无对应关系（见 z.base 等既有变量的说明）；取值介于 z.sticky（10）与 z.overlay（100）之间——下拉菜单需要盖住吸顶元素，但不应盖过全屏浮层/半屏面板/轻提示",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·下拉菜单",
+          "provisional": true,
+          "figmaPath": "z/dropdown"
         }
       }
     },
