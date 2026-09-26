@@ -181,6 +181,20 @@ function formatGradientStopPercent(position: number): string {
   return `${pct}%`
 }
 
+/**
+ * 文字样式的字间距（阶段 2 任务 5）：`$value.letterSpacing` 是可选字段，格式与 fontSize/lineHeight
+ * 一样是 "<数字>px" 字符串（可以带负号，如 "-0.5px"）。CSS 的 `font` 简写不含 letter-spacing，
+ * 所以不能塞进 cssValue() 的 typography 分支——那条分支只负责 `font: <字重> <字号>/<行高> <字族>;`
+ * 这一行；字间距要单独一条 CSS 变量（`<cssVar>-letter-spacing`），供 tokens.css 输出、
+ * theme.css 的 `@utility type-*` 引用（见 buildThemeCss 里的用法）。没有这个字段的文字样式
+ * （阶段 1 遗留的 34 种组合）不受影响，也不会凭空长出这条变量。
+ */
+function typographyLetterSpacing(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object') return undefined
+  const ls = (value as { letterSpacing?: unknown }).letterSpacing
+  return typeof ls === 'string' ? ls : undefined
+}
+
 function cssValue(value: unknown, type: string, angle?: number): string {
   if (type === 'shadow' && value && typeof value === 'object') {
     const s = value as { offsetX: string; offsetY: string; blur: string; spread: string; color: string }
@@ -374,8 +388,17 @@ export async function build(options: BuildOptions): Promise<void> {
   const rawByPath = new Map(dictionary.allTokens.map((t) => [(t.path as string[]).join('.'), t]))
 
   // ── tokens.css：:root 下语义值 + 组件值（已解析，不出现原始值变量） ──
+  // 字间距（阶段 2 任务 5）：typography 类型且 $value 带 letterSpacing 时，额外补一行
+  // "<cssVar>-letter-spacing"，紧跟在主变量之后；其余类型、不带字间距的文字样式都只有一行，行为不变。
   const nonPrimitive = entries.filter((e) => e.tier !== 'primitive')
-  const tokensCssLines = nonPrimitive.map((e) => `  ${e.cssVar}: ${entryCssValue(e)};`)
+  const tokensCssLines = nonPrimitive.flatMap((e) => {
+    const lines = [`  ${e.cssVar}: ${entryCssValue(e)};`]
+    if (e.type === 'typography') {
+      const letterSpacing = typographyLetterSpacing(e.value)
+      if (letterSpacing !== undefined) lines.push(`  ${e.cssVar}-letter-spacing: ${letterSpacing};`)
+    }
+    return lines
+  })
   let tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
 
   // ── 模式覆盖块（阶段 2 任务 4 需求 6）：真实源码今天没有任何非 light 模式文件，altModes 是空
@@ -504,16 +527,21 @@ function buildThemeCss(nonPrimitive: TokenEntry[], fontFamilyEntries: TokenEntry
   // ── 组合文字样式 @utility type-<样式> ────────────────────────
   // 引用 tokens.css 里已经生成好的组合变量（CSS font 简写：<字重> <字号>/<行高> <字族>），
   // 不把子字段展开成字面量——展开会绕过 tokens.css 的 CSS 变量，违反阶段方案 §3.3「主题里的值都引用
-  // tokens.css 变量」的约束。若某个组合样式将来带 letter-spacing，需要 tokens.css 里也有对应变量
-  // （如 --text-<样式>-letter-spacing）才能在这里引用；目前没有任何样式带 letter-spacing，不虚构。
+  // tokens.css 变量」的约束。字间距（阶段 2 任务 5）：CSS 的 font 简写装不下 letter-spacing，
+  // 带这个字段的样式改为多输出一行 `letter-spacing: var(--text-<样式>-letter-spacing);`——
+  // 对应的变量已经由 tokens.css 那边按 typographyLetterSpacing() 输出，这里只是引用，不重复计算。
+  // 不带这个字段的样式（阶段 1 遗留的 34 种组合）只有 font 一行，逐字节不变。
   // 组件值也可以是 typography 类型（如 button.label-md），但它们的第一段是组件名而不是 "text"，
-  // computeUtilities 不会为它们生成 type-* 工具类（按设计只在 vars.<组件>.<字段> 里以 CSS 变量引用使用）；
-  // 这里按 utilities 是否存在跳过，不假设每个 typography 条目都有工具类。
+  // computeUtilities 不会为它们生成 type-* 工具类（按设计只在 vars.<组件>.<字段> 里以 CSS 变量引用使用，
+  // 字间距同理，组件自己的样式直接引用 `<cssVar>-letter-spacing`）；这里按 utilities 是否存在跳过，
+  // 不假设每个 typography 条目都有工具类。
   for (const e of nonPrimitive) {
     if (e.type !== 'typography' || !e.utilities) continue
     const u = e.utilities[0]!
     lines.push(`@utility ${u} {`)
     lines.push(`  font: var(${e.cssVar});`)
+    const letterSpacing = typographyLetterSpacing(e.value)
+    if (letterSpacing !== undefined) lines.push(`  letter-spacing: var(${e.cssVar}-letter-spacing);`)
     lines.push('}')
   }
   lines.push('')
