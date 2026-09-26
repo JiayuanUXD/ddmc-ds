@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-09-26T12:48:34.524Z",
+  "generatedAt": "2026-09-26T13:53:13.765Z",
   "census": "2026-09-26-proxy-3",
   "total": {
     "occurrences": 1813,
-    "covered": 1787,
-    "ratio": 0.9857
+    "covered": 1737,
+    "ratio": 0.9581
   },
   "byCategory": {
     "color": {
       "occurrences": 277,
-      "covered": 276,
-      "ratio": 0.9964
+      "covered": 250,
+      "ratio": 0.9025
     },
     "gradient": {
       "occurrences": 35,
-      "covered": 30,
-      "ratio": 0.8571
+      "covered": 28,
+      "ratio": 0.8
     },
     "typography": {
       "occurrences": 313,
-      "covered": 298,
-      "ratio": 0.9521
+      "covered": 282,
+      "ratio": 0.901
     },
     "spacing": {
       "occurrences": 950,
@@ -34,8 +34,8 @@
     },
     "stroke": {
       "occurrences": 50,
-      "covered": 50,
-      "ratio": 1
+      "covered": 44,
+      "ratio": 0.88
     },
     "shadow": {
       "occurrences": 5,
@@ -53,6 +53,13 @@
       "ratio": 1
     }
   },
+  "byTier": {
+    "semantic": 1610,
+    "componentPhase1": 24,
+    "componentPhase2": 70,
+    "exception": 33
+  },
+  "coverageWithoutPhase2Components": 0.9195,
   "values": [
     {
       "group": "spacing",
@@ -60,6 +67,11 @@
       "count": 249,
       "status": "exact",
       "token": "space.9",
+      "tokens": [
+        "space.9",
+        "space.card.padding",
+        "space.page.gutter"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -90,6 +102,9 @@
       "count": 171,
       "status": "exact",
       "token": "space.3",
+      "tokens": [
+        "space.3"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -120,6 +135,9 @@
       "count": 160,
       "status": "exact",
       "token": "space.6",
+      "tokens": [
+        "space.6"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -150,6 +168,9 @@
       "count": 91,
       "status": "exact",
       "token": "space.1",
+      "tokens": [
+        "space.1"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -180,6 +201,9 @@
       "count": 81,
       "status": "exact",
       "token": "space.12",
+      "tokens": [
+        "space.12"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -209,7 +233,10 @@
       "key": "#1A1A1A",
       "count": 48,
       "status": "exact",
-      "token": "color.icon.primary",
+      "token": "color.text.primary",
+      "tokens": [
+        "color.text.primary"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -240,6 +267,10 @@
       "count": 48,
       "status": "exact",
       "token": "radius.12",
+      "tokens": [
+        "radius.12",
+        "radius.card"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -270,6 +301,11 @@
       "count": 47,
       "status": "exact",
       "token": "color.bg.card",
+      "tokens": [
+        "color.bg.card",
+        "color.icon.inverse",
+        "color.text.inverse"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -300,6 +336,9 @@
       "count": 45,
       "status": "exact",
       "token": "text.standard.11",
+      "tokens": [
+        "text.standard.11"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -330,6 +369,9 @@
       "count": 44,
       "status": "exact",
       "token": "radius.3",
+      "tokens": [
+        "radius.3"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -360,6 +402,9 @@
       "count": 37,
       "status": "exact",
       "token": "space.2",
+      "tokens": [
+        "space.2"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -390,6 +435,9 @@
       "count": 34,
       "status": "exact",
       "token": "text.standard.14",
+      "tokens": [
+        "text.standard.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -420,6 +468,9 @@
       "count": 33,
       "status": "exact",
       "token": "size.0-5",
+      "tokens": [
+        "size.0-5"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -450,6 +501,9 @@
       "count": 32,
       "status": "exact",
       "token": "space.4",
+      "tokens": [
+        "space.4"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -480,6 +534,9 @@
       "count": 31,
       "status": "exact",
       "token": "space.18",
+      "tokens": [
+        "space.18"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -510,6 +567,9 @@
       "count": 31,
       "status": "exact",
       "token": "text.paragraph.14",
+      "tokens": [
+        "text.paragraph.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -539,7 +599,10 @@
       "key": "#4D4D4D",
       "count": 30,
       "status": "exact",
-      "token": "color.icon.secondary",
+      "token": "color.text.secondary",
+      "tokens": [
+        "color.text.secondary"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -570,6 +633,10 @@
       "count": 30,
       "status": "exact",
       "token": "text.standard.12",
+      "tokens": [
+        "text.standard.12",
+        "text.strike.12"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -600,6 +667,11 @@
       "count": 27,
       "status": "exact",
       "token": "color.price.default",
+      "tokens": [
+        "color.price.default",
+        "color.status.error",
+        "color.text.price"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -630,6 +702,14 @@
       "count": 20,
       "status": "exact",
       "token": "color.bg.brand",
+      "tokens": [
+        "color.bg.brand",
+        "color.border.brand",
+        "color.brand.default",
+        "color.icon.brand",
+        "color.status.success",
+        "color.text.brand"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -660,6 +740,9 @@
       "count": 17,
       "status": "exact",
       "token": "radius.6",
+      "tokens": [
+        "radius.6"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -690,6 +773,9 @@
       "count": 16,
       "status": "exact",
       "token": "text.header.16",
+      "tokens": [
+        "text.header.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -720,6 +806,9 @@
       "count": 15,
       "status": "exact",
       "token": "radius.8",
+      "tokens": [
+        "radius.8"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -750,6 +839,9 @@
       "count": 15,
       "status": "exact",
       "token": "space.10",
+      "tokens": [
+        "space.10"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -779,7 +871,10 @@
       "key": "#808080",
       "count": 14,
       "status": "exact",
-      "token": "color.icon.tertiary",
+      "token": "color.text.tertiary",
+      "tokens": [
+        "color.text.tertiary"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -810,6 +905,9 @@
       "count": 14,
       "status": "exact",
       "token": "text.paragraph.12",
+      "tokens": [
+        "text.paragraph.12"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -840,6 +938,9 @@
       "count": 14,
       "status": "exact",
       "token": "text.header.14",
+      "tokens": [
+        "text.header.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -870,6 +971,9 @@
       "count": 13,
       "status": "exact",
       "token": "space.24",
+      "tokens": [
+        "space.24"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -900,6 +1004,9 @@
       "count": 11,
       "status": "exact",
       "token": "space.8",
+      "tokens": [
+        "space.8"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -930,6 +1037,9 @@
       "count": 10,
       "status": "exact",
       "token": "size.1",
+      "tokens": [
+        "size.1"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -960,6 +1070,9 @@
       "count": 9,
       "status": "exact",
       "token": "radius.4",
+      "tokens": [
+        "radius.4"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -990,6 +1103,9 @@
       "count": 9,
       "status": "exact",
       "token": "space.5",
+      "tokens": [
+        "space.5"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1020,6 +1136,9 @@
       "count": 8,
       "status": "exact",
       "token": "color.status.success-border",
+      "tokens": [
+        "color.status.success-border"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1050,6 +1169,11 @@
       "count": 8,
       "status": "exact",
       "token": "color.bg.brand-subtle",
+      "tokens": [
+        "color.bg.brand-subtle",
+        "color.brand.subtle",
+        "color.status.success-subtle"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1078,9 +1202,7 @@
       "group": "color",
       "key": "#FFC1C2",
       "count": 8,
-      "status": "exact",
-      "token": "promo-bar.red-chip-border",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1108,9 +1230,7 @@
       "group": "color",
       "key": "#FFF5F5",
       "count": 8,
-      "status": "exact",
-      "token": "price-estimate.header-bg",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1168,6 +1288,9 @@
       "count": 8,
       "status": "exact",
       "token": "radius.2",
+      "tokens": [
+        "radius.2"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1198,6 +1321,10 @@
       "count": 8,
       "status": "exact",
       "token": "text.paragraph.10",
+      "tokens": [
+        "text.paragraph.10",
+        "text.standard.10"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1228,6 +1355,10 @@
       "count": 7,
       "status": "snapped",
       "token": "space.2",
+      "tokens": [
+        "space.2",
+        "space.3"
+      ],
       "distance": 0.5,
       "samples": [
         {
@@ -1256,9 +1387,7 @@
       "group": "typography",
       "key": "PingFang SC|400|14|22|0",
       "count": 7,
-      "status": "exact",
-      "token": "product-summary.sincerity-card-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1286,9 +1415,7 @@
       "group": "typography",
       "key": "PingFang SC|500|10|12|0",
       "count": 7,
-      "status": "exact",
-      "token": "add-to-cart-bar.badge-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1318,6 +1445,9 @@
       "count": 6,
       "status": "exact",
       "token": "color.border.default",
+      "tokens": [
+        "color.border.default"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1348,6 +1478,10 @@
       "count": 6,
       "status": "snapped",
       "token": "color.bg.card",
+      "tokens": [
+        "color.bg.card",
+        "color.icon.inverse"
+      ],
       "distance": 1.44,
       "samples": [
         {
@@ -1378,6 +1512,10 @@
       "count": 6,
       "status": "snapped",
       "token": "space.3",
+      "tokens": [
+        "space.3",
+        "space.4"
+      ],
       "distance": 0.5,
       "samples": [
         {
@@ -1407,7 +1545,10 @@
       "key": "PingFang SC|500|12|14|0",
       "count": 6,
       "status": "exact",
-      "token": "button.label-md",
+      "token": "coupon-card.button-text",
+      "tokens": [
+        "coupon-card.button-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1438,6 +1579,9 @@
       "count": 5,
       "status": "exact",
       "token": "radius.14",
+      "tokens": [
+        "radius.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1468,6 +1612,9 @@
       "count": 5,
       "status": "exact",
       "token": "space.1-5",
+      "tokens": [
+        "space.1-5"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1498,6 +1645,9 @@
       "count": 5,
       "status": "exact",
       "token": "space.14",
+      "tokens": [
+        "space.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1528,6 +1678,9 @@
       "count": 5,
       "status": "exact",
       "token": "space.15",
+      "tokens": [
+        "space.15"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1558,6 +1711,9 @@
       "count": 4,
       "status": "exact",
       "token": "radius.9",
+      "tokens": [
+        "radius.9"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1582,9 +1738,7 @@
       "group": "size.strokeWeight",
       "key": "0.6",
       "count": 4,
-      "status": "snapped",
-      "token": "size.0-5",
-      "distance": 0.1,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1610,6 +1764,9 @@
       "count": 4,
       "status": "exact",
       "token": "space.16",
+      "tokens": [
+        "space.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1636,6 +1793,9 @@
       "count": 4,
       "status": "exact",
       "token": "text.price.10",
+      "tokens": [
+        "text.price.10"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1662,6 +1822,9 @@
       "count": 4,
       "status": "exact",
       "token": "text.price.16",
+      "tokens": [
+        "text.price.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1686,7 +1849,7 @@
       "group": "typography",
       "key": "PingFang SC|400|12|auto|0",
       "count": 4,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -1712,6 +1875,9 @@
       "count": 4,
       "status": "exact",
       "token": "text.standard.16",
+      "tokens": [
+        "text.standard.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1738,6 +1904,9 @@
       "count": 4,
       "status": "exact",
       "token": "text.paragraph.16",
+      "tokens": [
+        "text.paragraph.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1762,9 +1931,7 @@
       "group": "color",
       "key": "#333333",
       "count": 3,
-      "status": "snapped",
-      "token": "cell.avatar-placeholder-bg",
-      "distance": 0.64,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1786,6 +1953,9 @@
       "count": 3,
       "status": "snapped",
       "token": "radius.1-5",
+      "tokens": [
+        "radius.1-5"
+      ],
       "distance": 0.19,
       "samples": [
         {
@@ -1808,6 +1978,10 @@
       "count": 3,
       "status": "snapped",
       "token": "space.10",
+      "tokens": [
+        "space.10",
+        "space.12"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -1830,6 +2004,9 @@
       "count": 3,
       "status": "exact",
       "token": "text.price.14-tight",
+      "tokens": [
+        "text.price.14-tight"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1852,6 +2029,9 @@
       "count": 3,
       "status": "exact",
       "token": "text.price.14",
+      "tokens": [
+        "text.price.14"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1874,6 +2054,9 @@
       "count": 3,
       "status": "exact",
       "token": "text.strike.10",
+      "tokens": [
+        "text.strike.10"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1894,7 +2077,7 @@
       "group": "typography",
       "key": "PingFang SC|400|13|auto|0",
       "count": 3,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -1914,9 +2097,7 @@
       "group": "typography",
       "key": "PingFang SC|500|10|11|0",
       "count": 3,
-      "status": "exact",
-      "token": "title-tag.text-sm",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -1938,6 +2119,9 @@
       "count": 3,
       "status": "exact",
       "token": "coupon-card.hint-text",
+      "tokens": [
+        "coupon-card.hint-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1960,6 +2144,10 @@
       "count": 2,
       "status": "exact",
       "token": "color.member.default",
+      "tokens": [
+        "color.member.default",
+        "color.price.member"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1978,6 +2166,9 @@
       "count": 2,
       "status": "exact",
       "token": "cell.avatar-placeholder-bg",
+      "tokens": [
+        "cell.avatar-placeholder-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -1996,6 +2187,9 @@
       "count": 2,
       "status": "exact",
       "token": "product-card.order-count-text",
+      "tokens": [
+        "product-card.order-count-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2014,6 +2208,9 @@
       "count": 2,
       "status": "snapped",
       "token": "product-card.promo-text-border",
+      "tokens": [
+        "product-card.promo-text-border"
+      ],
       "distance": 0.27,
       "samples": [
         {
@@ -2030,9 +2227,7 @@
       "group": "color",
       "key": "#FF4D4F",
       "count": 2,
-      "status": "snapped",
-      "token": "title-tag.color.frenzy",
-      "distance": 1.17,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2050,6 +2245,9 @@
       "count": 2,
       "status": "exact",
       "token": "product-card.rank-banner-bg",
+      "tokens": [
+        "product-card.rank-banner-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2068,6 +2266,9 @@
       "count": 2,
       "status": "exact",
       "token": "soul-recipe.ingredient-bar-gradient",
+      "tokens": [
+        "soul-recipe.ingredient-bar-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2102,6 +2303,9 @@
       "count": 2,
       "status": "exact",
       "token": "quality-traceability.title-gradient-base",
+      "tokens": [
+        "quality-traceability.title-gradient-base"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2120,6 +2324,9 @@
       "count": 2,
       "status": "exact",
       "token": "quality-traceability.card-bg-gradient-2",
+      "tokens": [
+        "quality-traceability.card-bg-gradient-2"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2138,6 +2345,9 @@
       "count": 2,
       "status": "exact",
       "token": "coupon-card.cta-bg",
+      "tokens": [
+        "coupon-card.cta-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2188,6 +2398,11 @@
       "count": 2,
       "status": "snapped",
       "token": "radius.12",
+      "tokens": [
+        "radius.12",
+        "radius.14",
+        "radius.card"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -2206,6 +2421,10 @@
       "count": 2,
       "status": "snapped",
       "token": "radius.2",
+      "tokens": [
+        "radius.2",
+        "radius.3"
+      ],
       "distance": 0.5,
       "samples": [
         {
@@ -2224,6 +2443,10 @@
       "count": 2,
       "status": "snapped",
       "token": "radius.6",
+      "tokens": [
+        "radius.6",
+        "radius.8"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -2242,6 +2465,9 @@
       "count": 2,
       "status": "exact",
       "token": "soul-recipe.cover-text-shadow",
+      "tokens": [
+        "soul-recipe.cover-text-shadow"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2258,9 +2484,7 @@
       "group": "size.strokeWeight",
       "key": "7",
       "count": 2,
-      "status": "snapped",
-      "token": "size.6",
-      "distance": 1,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2278,6 +2502,9 @@
       "count": 2,
       "status": "snapped",
       "token": "space.3",
+      "tokens": [
+        "space.3"
+      ],
       "distance": 0.43,
       "samples": [
         {
@@ -2296,6 +2523,9 @@
       "count": 2,
       "status": "exact",
       "token": "space.32",
+      "tokens": [
+        "space.32"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2330,6 +2560,9 @@
       "count": 2,
       "status": "exact",
       "token": "text.price.20",
+      "tokens": [
+        "text.price.20"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2348,6 +2581,9 @@
       "count": 2,
       "status": "exact",
       "token": "text.standard.12-tight",
+      "tokens": [
+        "text.standard.12-tight"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2366,6 +2602,9 @@
       "count": 2,
       "status": "exact",
       "token": "product-card.rank-badge-char-text",
+      "tokens": [
+        "product-card.rank-badge-char-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2382,7 +2621,7 @@
       "group": "typography",
       "key": "PingFang SC|500|12|auto|0",
       "count": 2,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2398,7 +2637,7 @@
       "group": "typography",
       "key": "PingFang SC|500|14|auto|0",
       "count": 2,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2416,6 +2655,9 @@
       "count": 2,
       "status": "exact",
       "token": "add-to-cart-bar.ai-badge-text",
+      "tokens": [
+        "add-to-cart-bar.ai-badge-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2434,6 +2676,9 @@
       "count": 2,
       "status": "exact",
       "token": "review-area.rate-label-text",
+      "tokens": [
+        "review-area.rate-label-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2452,6 +2697,9 @@
       "count": 2,
       "status": "exact",
       "token": "today-frenzy.countdown-separator-text",
+      "tokens": [
+        "today-frenzy.countdown-separator-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2468,9 +2716,7 @@
       "group": "typography",
       "key": "PingFang SC|700|16|18|0",
       "count": 2,
-      "status": "exact",
-      "token": "text.price.16",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2504,6 +2750,10 @@
       "count": 1,
       "status": "exact",
       "token": "color.bg.mask",
+      "tokens": [
+        "color.bg.mask",
+        "color.overlay.mask"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2518,6 +2768,9 @@
       "count": 1,
       "status": "exact",
       "token": "toast.bg",
+      "tokens": [
+        "toast.bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2532,6 +2785,9 @@
       "count": 1,
       "status": "exact",
       "token": "color.brand.pressed",
+      "tokens": [
+        "color.brand.pressed"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2546,6 +2802,9 @@
       "count": 1,
       "status": "exact",
       "token": "faq.answer-tag-bg",
+      "tokens": [
+        "faq.answer-tag-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2560,6 +2819,9 @@
       "count": 1,
       "status": "exact",
       "token": "location-bar.badge-text",
+      "tokens": [
+        "location-bar.badge-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2574,6 +2836,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-image-tag-single.bg-green",
+      "tokens": [
+        "product-image-tag-single.bg-green"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2586,7 +2851,7 @@
       "group": "color",
       "key": "#763900",
       "count": 1,
-      "status": "exception",
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -2600,6 +2865,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-image-tag-single.text-gray",
+      "tokens": [
+        "product-image-tag-single.text-gray"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2626,6 +2894,9 @@
       "count": 1,
       "status": "exact",
       "token": "review-area.orange-tag-text",
+      "tokens": [
+        "review-area.orange-tag-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2640,6 +2911,9 @@
       "count": 1,
       "status": "exact",
       "token": "today-frenzy.original-price-text",
+      "tokens": [
+        "today-frenzy.original-price-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2654,6 +2928,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-image-tag-single.border-gray",
+      "tokens": [
+        "product-image-tag-single.border-gray"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2668,6 +2945,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.light-green-badge-bg",
+      "tokens": [
+        "product-card.light-green-badge-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2682,6 +2962,9 @@
       "count": 1,
       "status": "exact",
       "token": "review-area.green-tag-bg",
+      "tokens": [
+        "review-area.green-tag-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2696,6 +2979,9 @@
       "count": 1,
       "status": "snapped",
       "token": "color.bg.page",
+      "tokens": [
+        "color.bg.page"
+      ],
       "distance": 0.41,
       "samples": [
         {
@@ -2709,7 +2995,10 @@
       "key": "#F5F5F5",
       "count": 1,
       "status": "exact",
-      "token": "color.bg.page",
+      "token": "color.border.subtle",
+      "tokens": [
+        "color.border.subtle"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2724,6 +3013,9 @@
       "count": 1,
       "status": "snapped",
       "token": "color.bg.page",
+      "tokens": [
+        "color.bg.page"
+      ],
       "distance": 0.41,
       "samples": [
         {
@@ -2738,6 +3030,9 @@
       "count": 1,
       "status": "snapped",
       "token": "color.bg.page",
+      "tokens": [
+        "color.bg.page"
+      ],
       "distance": 0.83,
       "samples": [
         {
@@ -2752,6 +3047,9 @@
       "count": 1,
       "status": "exact",
       "token": "review-area.orange-tag-bg",
+      "tokens": [
+        "review-area.orange-tag-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2766,6 +3064,10 @@
       "count": 1,
       "status": "snapped",
       "token": "color.price.default",
+      "tokens": [
+        "color.price.default",
+        "color.status.error"
+      ],
       "distance": 0.27,
       "samples": [
         {
@@ -2780,6 +3082,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-image-tag-single.bg-pink",
+      "tokens": [
+        "product-image-tag-single.bg-pink"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2794,6 +3099,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-text",
+      "tokens": [
+        "product-card.image-badge-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2808,6 +3116,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-image-tag-single.bg-orange",
+      "tokens": [
+        "product-image-tag-single.bg-orange"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2822,6 +3133,9 @@
       "count": 1,
       "status": "exact",
       "token": "color.status.warning",
+      "tokens": [
+        "color.status.warning"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2836,6 +3150,9 @@
       "count": 1,
       "status": "snapped",
       "token": "color.status.warning",
+      "tokens": [
+        "color.status.warning"
+      ],
       "distance": 1.86,
       "samples": [
         {
@@ -2848,7 +3165,7 @@
       "group": "color",
       "key": "#FFDBB4",
       "count": 1,
-      "status": "exception",
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -2860,7 +3177,7 @@
       "group": "color",
       "key": "#FFEAD3",
       "count": 1,
-      "status": "exception",
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -2884,7 +3201,7 @@
       "group": "color",
       "key": "#FFF4CB",
       "count": 1,
-      "status": "exception",
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -2898,6 +3215,9 @@
       "count": 1,
       "status": "exact",
       "token": "location-bar.station-badge-bg",
+      "tokens": [
+        "location-bar.station-badge-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2910,9 +3230,7 @@
       "group": "color",
       "key": "#FFFFFF@0.5",
       "count": 1,
-      "status": "exact",
-      "token": "cart-button.night-overlay",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -2926,6 +3244,9 @@
       "count": 1,
       "status": "exact",
       "token": "icon-grid.card-bg",
+      "tokens": [
+        "icon-grid.card-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2940,6 +3261,9 @@
       "count": 1,
       "status": "exact",
       "token": "soul-recipe.cover-dim-gradient",
+      "tokens": [
+        "soul-recipe.cover-dim-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2954,6 +3278,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-main-image.dim-gradient-top",
+      "tokens": [
+        "product-main-image.dim-gradient-top"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2968,6 +3295,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-main-image.dim-gradient-bottom",
+      "tokens": [
+        "product-main-image.dim-gradient-bottom"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2982,6 +3312,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-gradient-green",
+      "tokens": [
+        "product-card.image-badge-gradient-green"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -2996,6 +3329,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.green-cashback-gradient",
+      "tokens": [
+        "product-card.green-cashback-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3010,6 +3346,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-gradient-blue",
+      "tokens": [
+        "product-card.image-badge-gradient-blue"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3022,9 +3361,7 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90",
       "count": 1,
-      "status": "exact",
-      "token": "title-tag.gradient.new",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -3038,6 +3375,9 @@
       "count": 1,
       "status": "exact",
       "token": "promo-bar.top-tag-bg",
+      "tokens": [
+        "promo-bar.top-tag-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3052,6 +3392,9 @@
       "count": 1,
       "status": "exact",
       "token": "dingdong-features.card-gradient",
+      "tokens": [
+        "dingdong-features.card-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3066,6 +3409,9 @@
       "count": 1,
       "status": "exact",
       "token": "ingredient-nutrition.right-fade-gradient",
+      "tokens": [
+        "ingredient-nutrition.right-fade-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3080,6 +3426,9 @@
       "count": 1,
       "status": "exact",
       "token": "review-area.review-card-fade-gradient",
+      "tokens": [
+        "review-area.review-card-fade-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3092,9 +3441,7 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
       "count": 1,
-      "status": "exact",
-      "token": "button.danger-gradient-bg",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -3108,6 +3455,9 @@
       "count": 1,
       "status": "exact",
       "token": "coupon-card.expand-bg",
+      "tokens": [
+        "coupon-card.expand-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3122,6 +3472,9 @@
       "count": 1,
       "status": "exact",
       "token": "dingdong-features.activity-button-gradient",
+      "tokens": [
+        "dingdong-features.activity-button-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3136,6 +3489,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.frenzy-price-gradient",
+      "tokens": [
+        "product-card.frenzy-price-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3150,6 +3506,9 @@
       "count": 1,
       "status": "exact",
       "token": "today-frenzy.countdown-digit-bg",
+      "tokens": [
+        "today-frenzy.countdown-digit-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3164,6 +3523,9 @@
       "count": 1,
       "status": "exact",
       "token": "frenzy-price-tag.badge-gradient",
+      "tokens": [
+        "frenzy-price-tag.badge-gradient"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3178,6 +3540,9 @@
       "count": 1,
       "status": "exact",
       "token": "today-frenzy.module-bg-fade",
+      "tokens": [
+        "today-frenzy.module-bg-fade"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3192,6 +3557,9 @@
       "count": 1,
       "status": "exact",
       "token": "coupon-card.member-button-bg",
+      "tokens": [
+        "coupon-card.member-button-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3206,6 +3574,9 @@
       "count": 1,
       "status": "exact",
       "token": "coupon-card.regular-bg",
+      "tokens": [
+        "coupon-card.regular-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3220,6 +3591,9 @@
       "count": 1,
       "status": "exact",
       "token": "promo-bar.surge-bg",
+      "tokens": [
+        "promo-bar.surge-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3234,6 +3608,9 @@
       "count": 1,
       "status": "exact",
       "token": "coupon-card.member-bg",
+      "tokens": [
+        "coupon-card.member-bg"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3272,6 +3649,9 @@
       "count": 1,
       "status": "exact",
       "token": "opacity.disabled",
+      "tokens": [
+        "opacity.disabled"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3286,6 +3666,9 @@
       "count": 1,
       "status": "exact",
       "token": "radius.0-5",
+      "tokens": [
+        "radius.0-5"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3300,6 +3683,9 @@
       "count": 1,
       "status": "exact",
       "token": "radius.10",
+      "tokens": [
+        "radius.10"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3314,6 +3700,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.10",
+      "tokens": [
+        "radius.10"
+      ],
       "distance": 0.22,
       "samples": [
         {
@@ -3328,6 +3717,9 @@
       "count": 1,
       "status": "exact",
       "token": "radius.16",
+      "tokens": [
+        "radius.16"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3354,6 +3746,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.3",
+      "tokens": [
+        "radius.3"
+      ],
       "distance": 0.33,
       "samples": [
         {
@@ -3368,6 +3763,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.3",
+      "tokens": [
+        "radius.3"
+      ],
       "distance": 0.43,
       "samples": [
         {
@@ -3382,6 +3780,9 @@
       "count": 1,
       "status": "exact",
       "token": "radius.30",
+      "tokens": [
+        "radius.30"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3396,6 +3797,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.32",
+      "tokens": [
+        "radius.32"
+      ],
       "distance": 0.8,
       "samples": [
         {
@@ -3422,6 +3826,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.44",
+      "tokens": [
+        "radius.44"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -3436,6 +3843,9 @@
       "count": 1,
       "status": "snapped",
       "token": "radius.8",
+      "tokens": [
+        "radius.8"
+      ],
       "distance": 0.5,
       "samples": [
         {
@@ -3450,6 +3860,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-shadow",
+      "tokens": [
+        "product-card.image-badge-shadow"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3464,6 +3877,9 @@
       "count": 1,
       "status": "exact",
       "token": "soul-recipe.quote-text-shadow",
+      "tokens": [
+        "soul-recipe.quote-text-shadow"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3478,6 +3894,9 @@
       "count": 1,
       "status": "exact",
       "token": "dingdong-features.activity-button-shadow",
+      "tokens": [
+        "dingdong-features.activity-button-shadow"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3492,6 +3911,9 @@
       "count": 1,
       "status": "exact",
       "token": "size.6",
+      "tokens": [
+        "size.6"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3506,6 +3928,9 @@
       "count": 1,
       "status": "snapped",
       "token": "space.1",
+      "tokens": [
+        "space.1"
+      ],
       "distance": 0.11,
       "samples": [
         {
@@ -3520,6 +3945,9 @@
       "count": 1,
       "status": "snapped",
       "token": "space.1",
+      "tokens": [
+        "space.1"
+      ],
       "distance": 0.1,
       "samples": [
         {
@@ -3534,6 +3962,10 @@
       "count": 1,
       "status": "snapped",
       "token": "space.18",
+      "tokens": [
+        "space.18",
+        "space.20"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -3560,6 +3992,9 @@
       "count": 1,
       "status": "exact",
       "token": "space.30",
+      "tokens": [
+        "space.30"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3574,6 +4009,10 @@
       "count": 1,
       "status": "snapped",
       "token": "space.4",
+      "tokens": [
+        "space.4",
+        "space.5"
+      ],
       "distance": 0.5,
       "samples": [
         {
@@ -3600,6 +4039,10 @@
       "count": 1,
       "status": "snapped",
       "token": "space.6",
+      "tokens": [
+        "space.6",
+        "space.8"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -3624,9 +4067,7 @@
       "group": "typography",
       "key": "Alimama FangYuanTi VF|700|13|18|0.6",
       "count": 1,
-      "status": "exact",
-      "token": "quality-traceability.title-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -3640,6 +4081,9 @@
       "count": 1,
       "status": "exact",
       "token": "today-frenzy.countdown-digit-text",
+      "tokens": [
+        "today-frenzy.countdown-digit-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3654,6 +4098,9 @@
       "count": 1,
       "status": "exact",
       "token": "review-area.rate-value-text",
+      "tokens": [
+        "review-area.rate-value-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3668,6 +4115,9 @@
       "count": 1,
       "status": "exact",
       "token": "text.price.12",
+      "tokens": [
+        "text.price.12"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3682,6 +4132,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-text-style",
+      "tokens": [
+        "product-card.image-badge-text-style"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3696,6 +4149,9 @@
       "count": 1,
       "status": "exact",
       "token": "text.price.28",
+      "tokens": [
+        "text.price.28"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3710,6 +4166,9 @@
       "count": 1,
       "status": "exact",
       "token": "member-badge.number-text",
+      "tokens": [
+        "member-badge.number-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3722,9 +4181,7 @@
       "group": "typography",
       "key": "FZCuYuan-M03S|400|10|10.5|0",
       "count": 1,
-      "status": "snapped",
-      "token": "text.strike.10",
-      "distance": 0.5,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -3738,6 +4195,11 @@
       "count": 1,
       "status": "snapped",
       "token": "text.paragraph.10",
+      "tokens": [
+        "text.paragraph.10",
+        "text.standard.10",
+        "text.strike.10"
+      ],
       "distance": 1,
       "samples": [
         {
@@ -3752,6 +4214,9 @@
       "count": 1,
       "status": "exact",
       "token": "dingdong-features.activity-button-text",
+      "tokens": [
+        "dingdong-features.activity-button-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3766,6 +4231,9 @@
       "count": 1,
       "status": "exact",
       "token": "text.paragraph.11",
+      "tokens": [
+        "text.paragraph.11"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3778,7 +4246,7 @@
       "group": "typography",
       "key": "PingFang SC|400|11|auto|0",
       "count": 1,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3792,6 +4260,9 @@
       "count": 1,
       "status": "exact",
       "token": "notice-bar.text",
+      "tokens": [
+        "notice-bar.text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3806,6 +4277,9 @@
       "count": 1,
       "status": "exact",
       "token": "location-bar.site-text",
+      "tokens": [
+        "location-bar.site-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3820,6 +4294,9 @@
       "count": 1,
       "status": "exact",
       "token": "home-hero-info.spec-chip-text",
+      "tokens": [
+        "home-hero-info.spec-chip-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3834,6 +4311,9 @@
       "count": 1,
       "status": "exact",
       "token": "promo-activities.item-text",
+      "tokens": [
+        "promo-activities.item-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3846,7 +4326,7 @@
       "group": "typography",
       "key": "PingFang SC|400|14|auto|0",
       "count": 1,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3860,6 +4340,9 @@
       "count": 1,
       "status": "exact",
       "token": "dialog.button-text",
+      "tokens": [
+        "dialog.button-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3872,7 +4355,7 @@
       "group": "typography",
       "key": "PingFang SC|400|9|auto|0",
       "count": 1,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3884,9 +4367,7 @@
       "group": "typography",
       "key": "PingFang SC|500|10|10|0",
       "count": 1,
-      "status": "snapped",
-      "token": "title-tag.text-sm",
-      "distance": 1,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3900,6 +4381,9 @@
       "count": 1,
       "status": "exact",
       "token": "today-frenzy.session-text",
+      "tokens": [
+        "today-frenzy.session-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3912,9 +4396,7 @@
       "group": "typography",
       "key": "PingFang SC|500|13|18|0",
       "count": 1,
-      "status": "exact",
-      "token": "review-area.rate-value-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3928,6 +4410,9 @@
       "count": 1,
       "status": "exact",
       "token": "location-bar.address-text",
+      "tokens": [
+        "location-bar.address-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3942,6 +4427,9 @@
       "count": 1,
       "status": "exact",
       "token": "text.header.18",
+      "tokens": [
+        "text.header.18"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3954,9 +4442,7 @@
       "group": "typography",
       "key": "PingFang SC|600|12|13|0",
       "count": 1,
-      "status": "exact",
-      "token": "ingredient-badge.text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3968,9 +4454,7 @@
       "group": "typography",
       "key": "PingFang SC|600|12|18|3",
       "count": 1,
-      "status": "exact",
-      "token": "review-area.rate-label-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "设计上下文",
@@ -3984,6 +4468,9 @@
       "count": 1,
       "status": "exact",
       "token": "ingredient-nutrition.title-text",
+      "tokens": [
+        "ingredient-nutrition.title-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -3998,6 +4485,9 @@
       "count": 1,
       "status": "exact",
       "token": "product-card.image-badge-mini-text",
+      "tokens": [
+        "product-card.image-badge-mini-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4012,6 +4502,9 @@
       "count": 1,
       "status": "snapped",
       "token": "member-badge.unit-text",
+      "tokens": [
+        "member-badge.unit-text"
+      ],
       "distance": 0.1,
       "samples": [
         {
@@ -4024,9 +4517,7 @@
       "group": "typography",
       "key": "PingFang SC|600|8|8|0.56",
       "count": 1,
-      "status": "exact",
-      "token": "member-badge.unit-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4040,6 +4531,9 @@
       "count": 1,
       "status": "exact",
       "token": "nav-bar.badge-text",
+      "tokens": [
+        "nav-bar.badge-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4054,6 +4548,9 @@
       "count": 1,
       "status": "exact",
       "token": "quality-traceability.title-text",
+      "tokens": [
+        "quality-traceability.title-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4066,9 +4563,7 @@
       "group": "typography",
       "key": "PingFang SC|700|14|16|0",
       "count": 1,
-      "status": "exact",
-      "token": "text.price.14",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4080,7 +4575,7 @@
       "group": "typography",
       "key": "PingFang SC|700|20|auto|0",
       "count": 1,
-      "status": "uncovered",
+      "status": "exception",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4092,9 +4587,7 @@
       "group": "typography",
       "key": "PingFang SC|700|28|36|0",
       "count": 1,
-      "status": "exact",
-      "token": "text.price.28",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4106,9 +4599,7 @@
       "group": "typography",
       "key": "PingFang SC|700|36|44|0",
       "count": 1,
-      "status": "exact",
-      "token": "text.price.36",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4120,9 +4611,7 @@
       "group": "typography",
       "key": "PingFang SC|700|9|8|0.63",
       "count": 1,
-      "status": "exact",
-      "token": "member-badge.number-text",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4136,6 +4625,9 @@
       "count": 1,
       "status": "exact",
       "token": "promo-bar.surge-label-text",
+      "tokens": [
+        "promo-bar.surge-label-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4150,6 +4642,9 @@
       "count": 1,
       "status": "exact",
       "token": "promo-bar.top-label-text",
+      "tokens": [
+        "promo-bar.top-label-text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4164,6 +4659,9 @@
       "count": 1,
       "status": "exact",
       "token": "ingredient-badge.text",
+      "tokens": [
+        "ingredient-badge.text"
+      ],
       "distance": 0,
       "samples": [
         {
@@ -4176,9 +4674,7 @@
       "group": "typography",
       "key": "Source Han Serif CN|700|12|14|0",
       "count": 1,
-      "status": "exact",
-      "token": "text.price.12",
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
