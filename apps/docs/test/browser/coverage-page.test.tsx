@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import type { CoverageReport, Decision } from '../../src/data/coverage.js'
+import { latestAcceptedExceptions } from '../../src/data/coverage.js'
 import { CoveragePage } from '../../src/pages/tokens/CoveragePage.js'
 
 const FIXTURE_REPORT: CoverageReport = {
@@ -111,5 +112,71 @@ describe('普查与覆盖页：读取夹具 coverage.json', () => {
     const screen = await render(<CoveragePage report={undefined} exceptions={[]} />)
     await expect.element(screen.getByText(/还没有普查覆盖率数据/)).toBeInTheDocument()
     expect(screen.container.textContent).toContain('pnpm census proxy && pnpm tokens:coverage')
+  })
+
+  // final-fix-D（D4，I4/I5）：总覆盖率旁边要能看到按层级（归属）拆分的数字，以及排除阶段 2 新增
+  // 组件层变量credit后的覆盖率——此前页面只有总覆盖率与分类覆盖率，byTier/coverageWithoutPhase2Components
+  // 两个字段已经在共享接口 C 里、也已经进了夹具，但页面从来没有渲染过它们。
+  it('总覆盖率旁边展示按层级拆分（byTier）与排除阶段 2 组件层变量后的覆盖率', async () => {
+    const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={[]} />)
+    const text = screen.container.textContent ?? ''
+    expect(text).toContain('语义变量')
+    expect(text).toContain('120')
+    expect(text).toContain('阶段 1')
+    expect(text).toContain('20')
+    expect(text).toContain('阶段 2')
+    expect(text).toContain('8')
+    expect(text).toContain('已登记例外')
+    expect(text).toContain('2')
+    // coverageWithoutPhase2Components = 0.71 → 71.0%
+    expect(text).toContain('71.0%')
+  })
+
+  // final-fix-D（D4，I4/I5）：页面必须写明这是代理普查（不是全链路 REST 普查），范围偏商详与业务
+  // 组件，令牌到位后要重跑——此前页面对着 99.7%（历史上某次构建的真实数字）完全没有这个说明，
+  // 容易让人误以为这就是全链路的真实覆盖率。
+  it('展示代理普查的范围局限说明（来源范围、商详偏向、待重跑 REST 普查）', async () => {
+    const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={[]} />)
+    const text = screen.container.textContent ?? ''
+    expect(text).toContain('代理普查')
+    expect(text).toContain('商品详情')
+    expect(text).toContain('REST')
+  })
+
+  // final-fix-D（D4，I4/I5）：coverage.md 的「计数口径」小节（final-fix-C C3 新增）此前只在生成的
+  // markdown 报告里，文档站页面完全没有对应展示——设计负责人如果只看网页，看不到这些计数颗粒度/
+  // 重复计数/跳过取值的说明。
+  it('展示计数口径说明（计数颗粒度、重复计数、跳过取值不计分母的局限）', async () => {
+    const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={[]} />)
+    const text = screen.container.textContent ?? ''
+    expect(text).toContain('计数口径')
+  })
+
+  // final-fix-D（D4）：端到端复核 latestAcceptedExceptions（final-fix-C C4）与本组件的接线——
+  // 一条例外先被接受、后来又被推翻，只看最新决定后应该从「已登记例外」清单里消失；同一批决定里
+  // 另一条仍然生效的例外应该照常展示。TokensPage.tsx 真实接线就是
+  // `latestAcceptedExceptions(allDecisions)`，这里用同一个函数处理构造好的决定数组，验证组件渐染
+  // 结果，不是只模拟「调用方已经过滤好」这个前提。
+  it('例外先接受后推翻：latestAcceptedExceptions 过滤后传入，页面不再展示这条例外；仍生效的另一条照常展示', async () => {
+    const decisions: Decision[] = [
+      {
+        id: 'exception.overturned-demo', phase: 2, kind: 'exception', title: '已被推翻的例外标题',
+        summary: '这条例外后来被推翻，不应该出现在页面上。', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#000000' }], status: 'accepted', note: '', decidedAt: '2026-09-26',
+      },
+      {
+        id: 'exception.overturned-demo', phase: 2, kind: 'exception', title: '已被推翻的例外标题',
+        summary: '这条例外后来被推翻，不应该出现在页面上。', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#000000' }], status: 'rejected', note: '推翻', decidedAt: '2026-09-27',
+      },
+      {
+        id: 'exception.still-active-demo', phase: 2, kind: 'exception', title: '仍然生效的例外标题',
+        summary: '这条例外仍然生效，应该出现在页面上。', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#111111' }], status: 'accepted', note: '', decidedAt: '2026-09-26',
+      },
+    ]
+    const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={latestAcceptedExceptions(decisions)} />)
+    expect(screen.container.textContent).not.toContain('已被推翻的例外标题')
+    await expect.element(screen.getByText('仍然生效的例外标题')).toBeInTheDocument()
   })
 })

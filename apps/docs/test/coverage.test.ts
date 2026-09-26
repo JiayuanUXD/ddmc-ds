@@ -6,7 +6,9 @@
 // 镜像同样的场景，用 glob key 的形状（"../../../../governance/census/<目录名>/coverage.json"）
 // 而不是裸目录名调用，覆盖真实调用路径（内部还要经过 censusDirNameFromGlobKey 解析一次）。
 import { describe, expect, it } from 'vitest'
-import { latestAcceptedExceptions, pickLatestCensusDirName, type Decision } from '../src/data/coverage.js'
+import {
+  buildEvidenceIndex, latestAcceptedExceptions, pickLatestCensusDirName, type CoverageValue, type Decision,
+} from '../src/data/coverage.js'
 
 function globKey(dirName: string): string {
   return `../../../../governance/census/${dirName}/coverage.json`
@@ -86,5 +88,41 @@ describe('latestAcceptedExceptions：只认每个 id 最新一条决定', () => 
 
   it('非 exception 的 kind 不参与（即使 status 是 accepted）', () => {
     expect(latestAcceptedExceptions([base({ kind: 'scale' })])).toEqual([])
+  })
+})
+
+// final-fix-D（D4，I4）：token 行的普查证据此前只归给 tokens[0]（即 token 字段），tokens[] 里排在
+// 后面的并列候选（比如 color.icon.inverse、color.text.inverse 与排第一的 color.bg.card 同值）拿不到
+// 任何证据展示；覆盖率共享接口 C（final-fix-C C2）已经把「同一优先档位内全部并列候选」放进
+// tokens[]，文档站也要把它们都记进普查证据索引，不能只认第一个。
+describe('buildEvidenceIndex：token 行的普查证据credit全部并列候选（tokens[]），不只是 tokens[0]', () => {
+  const value = (over: Partial<CoverageValue>): CoverageValue => ({
+    group: 'color', key: '#FFFFFF', count: 1, status: 'exact', samples: [], ...over,
+  })
+
+  it('tokens[] 有多个并列候选时，每一个都被记入证据索引（不只是排第一的 token 字段）', () => {
+    const index = buildEvidenceIndex([
+      value({ count: 47, token: 'color.bg.card', tokens: ['color.bg.card', 'color.icon.inverse', 'color.text.inverse'] }),
+    ])
+    expect(index.get('color.bg.card')?.count).toBe(47)
+    expect(index.get('color.icon.inverse')?.count).toBe(47)
+    expect(index.get('color.text.inverse')?.count).toBe(47)
+  })
+
+  it('同一个变量被多条取值记录命中时，次数累加、记录条目都保留', () => {
+    const v1 = value({ key: '#FFFFFF', count: 47, token: 'color.bg.card', tokens: ['color.bg.card', 'color.icon.inverse'] })
+    const v2 = value({ key: '#FAFAFC', count: 6, token: 'color.bg.card', tokens: ['color.bg.card', 'color.icon.inverse'] })
+    const index = buildEvidenceIndex([v1, v2])
+    expect(index.get('color.icon.inverse')).toEqual({ count: 53, entries: [v1, v2] })
+  })
+
+  it('没有 token/tokens 的记录（例外、未覆盖）不参与索引', () => {
+    const index = buildEvidenceIndex([value({ status: 'uncovered', token: undefined, tokens: undefined })])
+    expect(index.size).toBe(0)
+  })
+
+  it('只有 token 没有 tokens 字段时（向后兼容旧数据）仍按 token 归一条', () => {
+    const index = buildEvidenceIndex([value({ token: 'color.bg.card', tokens: undefined, count: 5 })])
+    expect(index.get('color.bg.card')?.count).toBe(5)
   })
 })

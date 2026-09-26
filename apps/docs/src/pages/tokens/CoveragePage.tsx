@@ -29,6 +29,84 @@ function TotalStat({ report }: { report: CoverageReport }) {
   )
 }
 
+/** final-fix-D（D4，I4/I5）：紧跟在总覆盖率后面展示按层级（归属）拆分的数字，以及排除阶段 2 新增
+ * 组件层变量credit后更保守的覆盖率——此前 byTier/coverageWithoutPhase2Components 两个字段已经在
+ * 共享接口 C 里、也进了覆盖率报告，但文档站从来没有渐染过，只能靠 coverage.md 里的文字报告才看到。 */
+function TierBreakdown({ report }: { report: CoverageReport }) {
+  const { byTier } = report
+  const rows: { label: string; count: number }[] = [
+    { label: '语义变量', count: byTier.semantic },
+    { label: '阶段 1 已有组件层变量', count: byTier.componentPhase1 },
+    { label: '阶段 2 新增组件层变量', count: byTier.componentPhase2 },
+    { label: '已登记例外', count: byTier.exception },
+  ]
+  return (
+    <section className="flex flex-col gap-8">
+      <h2 className="type-header-18 text-primary">按层级（归属）</h2>
+      <ul className="flex flex-wrap gap-16">
+        {rows.map((r) => (
+          <li key={r.label} className="flex flex-col gap-2">
+            <span className="type-standard-11 text-tertiary">{r.label}</span>
+            <span className="type-standard-14 text-primary">{r.count} 次</span>
+          </li>
+        ))}
+      </ul>
+      <p className="type-standard-12 text-secondary">
+        排除阶段 2 新增组件层变量后的覆盖率：<span className="text-primary">{ratioText(report.coverageWithoutPhase2Components)}</span>
+        ——这批变量还没有对应的真实组件实现，这个数字比总覆盖率更保守，回答「如果暂不计入这批变量的归属，覆盖率还有多少」。
+      </p>
+    </section>
+  )
+}
+
+/** final-fix-D（D4，I4/I5）：代理普查的范围局限说明——数据来源、取材偏向、待重跑 REST 普查，与
+ * tools/figma/src/report-coverage.ts 的 scopeParagraph() 是同一份说明在文档站的镜像展示，避免只看
+ * 网页的人看不到 coverage.md 开头那段范围局限文字，把 99.7%/99.3% 这类数字误当成全链路的真实
+ * 覆盖率。这里不区分代理/REST 普查来源（文档站目前只会有代理普查数据），固定展示代理普查的措辞。 */
+function ScopeCaveat() {
+  return (
+    <section className="flex flex-col gap-8 rounded-8 bg-page p-12">
+      <h2 className="type-header-18 text-primary">数据范围说明</h2>
+      <p className="type-standard-12 text-secondary">
+        本报告基于<strong className="text-primary">代理普查</strong>：阶段 0 的 Figma REST 普查依赖的个人访问令牌至今未到位，
+        数据来源为 Figma 设计上下文导出与旧仓库 <code>~/App/ddds</code> 的组件/楼层源码。
+      </p>
+      <p className="type-standard-12 text-secondary">
+        <strong className="text-primary">范围局限</strong>：取材以<strong className="text-primary">商品详情</strong>页下半部楼层与其中用到的业务组件、原子组件为主，
+        不是全链路 54 屏的完整普查，全链路页面里没有出现在这些楼层的取值不在本报告覆盖范围内。
+      </p>
+      <p className="type-standard-12 text-secondary">
+        设计负责人的 Figma 令牌到位后，应改用 <strong className="text-primary">REST</strong> 普查重新计算（命令本身不变），
+        届时覆盖率可能下降，差额进入下一批待确认项。
+      </p>
+    </section>
+  )
+}
+
+/** final-fix-D（D4，I4/I5）：计数口径——与 report-coverage.ts renderCoverageMarkdown() 的「计数口径」
+ * 小节同一份说明，文档站的镜像展示。 */
+function CountingCaveat() {
+  return (
+    <section className="flex flex-col gap-8">
+      <h2 className="type-header-18 text-primary">计数口径</h2>
+      <ul className="flex flex-col gap-6">
+        <li className="type-standard-12 text-secondary">
+          <strong className="text-primary">计数颗粒度</strong>：出现次数按「代码位置」计——设计上下文遇到复用的组件/楼层结构时同一处只记一次，
+          旧仓库 ddds 源码按静态扫描到的「行」计，同一行只算一次，不区分运行时会渲染多少次。
+        </li>
+        <li className="type-standard-12 text-secondary">
+          <strong className="text-primary">重复计数</strong>：设计上下文与 ddds 源码是两个独立来源，同一个真实设计决策如果两边都能扫到，会被各计一次，
+          等设计负责人的 Figma 令牌到位、改用单一的 REST 普查后才会消失。
+        </li>
+        <li className="type-standard-12 text-secondary">
+          <strong className="text-primary">跳过与无法解析的取值</strong>：省略角度或写法本身无法识别的渐变会被计入分母、按未覆盖处理，
+          但「设计里全部渐变有多少被覆盖」与「能解析的渐变里有多少被覆盖」仍有差异，见下方清单里的「已跳过」条目。
+        </li>
+      </ul>
+    </section>
+  )
+}
+
 function CategoryTable({ report }: { report: CoverageReport }) {
   const categories = Object.keys(CATEGORY_LABELS) as CoverageCategory[]
   return (
@@ -126,10 +204,13 @@ export function CoveragePage({ report, exceptions }: CoveragePageProps) {
 
   return (
     <div className="flex flex-col gap-32">
+      <ScopeCaveat />
       <TotalStat report={report} />
+      <TierBreakdown report={report} />
       <CategoryTable report={report} />
       <UncoveredValues report={report} />
       <AcceptedExceptions exceptions={exceptions} />
+      <CountingCaveat />
     </div>
   )
 }

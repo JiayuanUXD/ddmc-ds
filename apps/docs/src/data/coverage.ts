@@ -175,20 +175,36 @@ export interface TokenCensusEvidence {
   entries: CoverageValue[]
 }
 
+/**
+ * final-fix-D（D4，I4）：从覆盖率报告的 values[] 构建「设计变量路径 → 普查证据」索引——纯函数，
+ * 不读模块级的 latestCoverage，方便直接用构造好的夹具测试（同 pickLatestCensusDirName/
+ * latestAcceptedExceptions 的写法：纯函数做逻辑，模块级 const 用真实数据包一层给生产代码用）。
+ *
+ * final-fix-D 修复点：此前只把 v.token（等于 tokens[0]）记进索引，共享接口 C（final-fix-C C2，
+ * ruling P2-R9）里 tokens[] 列出的其它并列候选（同一优先档位内取值/差距都相同的变量，如
+ * `color.icon.inverse`/`color.text.inverse` 与排第一的 `color.bg.card` 同值）拿不到任何普查证据
+ * 展示——这些变量在 tokens[] 里地位相同，理应都被记一次证据。`v.tokens` 缺失时（向后兼容旧数据，
+ * 或本来就没有 tokens 字段的例外/未覆盖记录）退回只看 `v.token`。
+ */
+export function buildEvidenceIndex(values: CoverageValue[]): Map<string, TokenCensusEvidence> {
+  const map = new Map<string, TokenCensusEvidence>()
+  for (const v of values) {
+    const candidates = v.tokens ?? (v.token ? [v.token] : [])
+    for (const path of candidates) {
+      const cur = map.get(path) ?? { count: 0, entries: [] }
+      cur.count += v.count
+      cur.entries.push(v)
+      map.set(path, cur)
+    }
+  }
+  return map
+}
+
 let evidenceIndexCache: Map<string, TokenCensusEvidence> | null = null
 
 function evidenceIndex(): Map<string, TokenCensusEvidence> {
-  if (evidenceIndexCache) return evidenceIndexCache
-  const map = new Map<string, TokenCensusEvidence>()
-  for (const v of latestCoverage?.values ?? []) {
-    if (!v.token) continue
-    const cur = map.get(v.token) ?? { count: 0, entries: [] }
-    cur.count += v.count
-    cur.entries.push(v)
-    map.set(v.token, cur)
-  }
-  evidenceIndexCache = map
-  return map
+  if (!evidenceIndexCache) evidenceIndexCache = buildEvidenceIndex(latestCoverage?.values ?? [])
+  return evidenceIndexCache
 }
 
 /** 某个设计变量的普查证据；没有普查数据或这个变量从未被任何取值命中都返回 undefined。 */
