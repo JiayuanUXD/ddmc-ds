@@ -188,7 +188,7 @@ $ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 1
 - 商品主图区的图片锚点（视频/图片/营养）在商详页未绑定动作，渲染为不可点的样式元素（阶段 4 随图片切换一起做）。
 - `sheet` 骨架节点上的 `data-ddmc-version` 是 ui `Sheet` 组件的版本（两个标记共用一个节点）。
 - 7 个语义渐变（`gradient.promo-*`、`gradient.member-*`）在 ddds 里从未被任何组件使用，没有可复原的角度，保留默认 90° 两色，待普查确认。
-- 截图基准不能反映价格字体（Vitest 浏览器模式截图的已知限制）；单文件导出中字体已实际生效。
+- 截图基准无法区分价格字体是否由 `@font-face` 加载：本机 `~/Library/Fonts/` 装有同名的系统级 DdmcSans，截图里总会用到它（阶段 2 Task 4 查明，此前误记为 Vitest 截图的限制）。`@font-face` 是否生效改由 `packages/ui/test/browser/fonts.test.tsx` 的探针字体断言验证；单文件导出中字体已内嵌并生效。
 
 <!-- 逐字引用结束 -->
 
