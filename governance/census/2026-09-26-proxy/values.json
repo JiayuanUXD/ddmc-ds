@@ -1288,126 +1288,6 @@
     ]
   },
   {
-    "group": "typography",
-    "key": "unknown|400|12|14|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 12,
-      "lineHeight": 14,
-      "letterSpacing": 0
-    },
-    "count": 17,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 17
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:143256",
-        "frameName": "图文详情",
-        "nodeId": "I25708:143257;10788:29985",
-        "nodeName": "I25708:143257;10788:29985"
-      },
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "25708:143256",
-        "frameName": "图文详情",
-        "nodeId": "I25708:143257;10788:29987",
-        "nodeName": "I25708:143257;10788:29987"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/_draft/紧凑搜索栏/index.tsx",
-        "nodeId": "src/blocks/_draft/紧凑搜索栏/index.tsx:27",
-        "nodeName": "第27行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/常见问题/index.tsx",
-        "nodeId": "src/blocks/常见问题/index.tsx:30",
-        "nodeName": "第30行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/服务栏/index.tsx",
-        "nodeId": "src/blocks/服务栏/index.tsx:17",
-        "nodeName": "第17行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|14|16|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 14,
-      "lineHeight": 16,
-      "letterSpacing": 0
-    },
-    "count": 17,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 17
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8996",
-        "frameName": "Content",
-        "nodeId": "I23635:9008;6804:26563",
-        "nodeName": "I23635:9008;6804:26563"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/服务栏/index.tsx",
-        "nodeId": "src/blocks/服务栏/index.tsx:51",
-        "nodeName": "第51行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/配料营养/index.tsx",
-        "nodeId": "src/blocks/配料营养/index.tsx:124",
-        "nodeName": "第124行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/Menu/Menu.tsx",
-        "nodeId": "src/components/Menu/Menu.tsx:49",
-        "nodeName": "第49行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/价格/价格.tsx",
-        "nodeId": "src/components/价格/价格.tsx:25",
-        "nodeName": "第25行"
-      }
-    ]
-  },
-  {
     "group": "spacing",
     "key": "10",
     "value": 10,
@@ -1516,6 +1396,126 @@
         "frameName": "src/blocks/首屏信息区/index.tsx",
         "nodeId": "src/blocks/首屏信息区/index.tsx:115",
         "nodeName": "第115行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|400|12|14|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "lineHeight": 14,
+      "letterSpacing": 0
+    },
+    "count": 13,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 13
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143256",
+        "frameName": "图文详情",
+        "nodeId": "I25708:143257;10788:29985",
+        "nodeName": "I25708:143257;10788:29985"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "25708:143256",
+        "frameName": "图文详情",
+        "nodeId": "I25708:143257;10788:29987",
+        "nodeName": "I25708:143257;10788:29987"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/_draft/紧凑搜索栏/index.tsx",
+        "nodeId": "src/blocks/_draft/紧凑搜索栏/index.tsx:27",
+        "nodeName": "第27行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/常见问题/index.tsx",
+        "nodeId": "src/blocks/常见问题/index.tsx:30",
+        "nodeName": "第30行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/服务栏/index.tsx",
+        "nodeId": "src/blocks/服务栏/index.tsx:17",
+        "nodeName": "第17行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|400|14|16|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0
+    },
+    "count": 13,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 13
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8996",
+        "frameName": "Content",
+        "nodeId": "I23635:9008;6804:26563",
+        "nodeName": "I23635:9008;6804:26563"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/服务栏/index.tsx",
+        "nodeId": "src/blocks/服务栏/index.tsx:51",
+        "nodeName": "第51行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/配料营养/index.tsx",
+        "nodeId": "src/blocks/配料营养/index.tsx:124",
+        "nodeName": "第124行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/Menu/Menu.tsx",
+        "nodeId": "src/components/Menu/Menu.tsx:49",
+        "nodeName": "第49行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/价格/价格.tsx",
+        "nodeId": "src/components/价格/价格.tsx:25",
+        "nodeName": "第25行"
       }
     ]
   },
@@ -1747,66 +1747,6 @@
         "frameName": "src/components/今日疯抢/今日疯抢.tsx",
         "nodeId": "src/components/今日疯抢/今日疯抢.tsx:83",
         "nodeName": "第83行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|16|18|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 16,
-      "lineHeight": 18,
-      "letterSpacing": 0
-    },
-    "count": 10,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 10
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8681",
-        "frameName": "价格",
-        "nodeId": "23635:8682",
-        "nodeName": "23635:8682"
-      },
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8681",
-        "frameName": "价格",
-        "nodeId": "23635:8684",
-        "nodeName": "23635:8684"
-      },
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8996",
-        "frameName": "Content",
-        "nodeId": "I23635:9008;6804:26565",
-        "nodeName": "I23635:9008;6804:26565"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/关联推荐/index.tsx",
-        "nodeId": "src/blocks/关联推荐/index.tsx:67",
-        "nodeName": "第67行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/价格/价格.tsx",
-        "nodeId": "src/components/价格/价格.tsx:21",
-        "nodeName": "第21行"
       }
     ]
   },
@@ -2153,6 +2093,66 @@
     ]
   },
   {
+    "group": "typography",
+    "key": "unknown|500|16|18|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 16,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    },
+    "count": 8,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 8
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/常见问题/index.tsx",
+        "nodeId": "src/blocks/常见问题/index.tsx:29",
+        "nodeName": "第29行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/灵魂菜谱/index.tsx",
+        "nodeId": "src/blocks/灵魂菜谱/index.tsx:40",
+        "nodeName": "第40行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/灵魂菜谱/index.tsx",
+        "nodeId": "src/blocks/灵魂菜谱/index.tsx:79",
+        "nodeName": "第79行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/评价区/index.tsx",
+        "nodeId": "src/blocks/评价区/index.tsx:67",
+        "nodeName": "第67行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品信息列表/商品信息列表.tsx",
+        "nodeId": "src/components/商品信息列表/商品信息列表.tsx:13",
+        "nodeName": "第13行"
+      }
+    ]
+  },
+  {
     "group": "spacing",
     "key": "14",
     "value": 14,
@@ -2435,6 +2435,66 @@
         "frameName": "src/components/加减号/加减号.tsx",
         "nodeId": "src/components/加减号/加减号.tsx:61",
         "nodeName": "第61行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|500|14|16|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0
+    },
+    "count": 7,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 7
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/关联分类/index.tsx",
+        "nodeId": "src/blocks/关联分类/index.tsx:26",
+        "nodeName": "第26行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/常见问题/index.tsx",
+        "nodeId": "src/blocks/常见问题/index.tsx:37",
+        "nodeName": "第37行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/评价区/index.tsx",
+        "nodeId": "src/blocks/评价区/index.tsx:99",
+        "nodeName": "第99行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/首屏信息区/index.tsx",
+        "nodeId": "src/blocks/首屏信息区/index.tsx:102",
+        "nodeName": "第102行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:75",
+        "nodeName": "第75行"
       }
     ]
   },
@@ -2785,66 +2845,6 @@
     ]
   },
   {
-    "group": "typography",
-    "key": "unknown|500|16|18|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 500,
-      "fontSize": 16,
-      "lineHeight": 18,
-      "letterSpacing": 0
-    },
-    "count": 6,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 6
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/常见问题/index.tsx",
-        "nodeId": "src/blocks/常见问题/index.tsx:29",
-        "nodeName": "第29行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/灵魂菜谱/index.tsx",
-        "nodeId": "src/blocks/灵魂菜谱/index.tsx:40",
-        "nodeName": "第40行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/灵魂菜谱/index.tsx",
-        "nodeId": "src/blocks/灵魂菜谱/index.tsx:79",
-        "nodeName": "第79行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/评价区/index.tsx",
-        "nodeId": "src/blocks/评价区/index.tsx:67",
-        "nodeName": "第67行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/弹窗/弹窗.tsx",
-        "nodeId": "src/components/弹窗/弹窗.tsx:183",
-        "nodeName": "第183行"
-      }
-    ]
-  },
-  {
     "group": "spacing",
     "key": "15",
     "value": 15,
@@ -2963,12 +2963,12 @@
   },
   {
     "group": "typography",
-    "key": "unknown|400|12|auto|0",
+    "key": "unknown|400|16|18|0",
     "value": {
       "fontFamily": "unknown",
       "fontWeight": 400,
-      "fontSize": 12,
-      "lineHeight": "auto",
+      "fontSize": 16,
+      "lineHeight": 18,
       "letterSpacing": 0
     },
     "count": 5,
@@ -2980,104 +2980,44 @@
     },
     "samples": [
       {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/优惠活动/index.tsx",
-        "nodeId": "src/blocks/优惠活动/index.tsx:31",
-        "nodeName": "第31行"
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8681",
+        "frameName": "价格",
+        "nodeId": "23635:8682",
+        "nodeName": "23635:8682"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8681",
+        "frameName": "价格",
+        "nodeId": "23635:8684",
+        "nodeName": "23635:8684"
+      },
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8996",
+        "frameName": "Content",
+        "nodeId": "I23635:9008;6804:26565",
+        "nodeName": "I23635:9008;6804:26565"
       },
       {
         "fileKey": "proxy:ddds",
         "pageName": "旧仓库源码",
         "frameId": null,
-        "frameName": "src/blocks/优惠活动/index.tsx",
-        "nodeId": "src/blocks/优惠活动/index.tsx:32",
-        "nodeName": "第32行"
+        "frameName": "src/blocks/关联推荐/index.tsx",
+        "nodeId": "src/blocks/关联推荐/index.tsx:67",
+        "nodeName": "第67行"
       },
       {
         "fileKey": "proxy:ddds",
         "pageName": "旧仓库源码",
         "frameId": null,
-        "frameName": "src/blocks/评价区/index.tsx",
-        "nodeId": "src/blocks/评价区/index.tsx:125",
-        "nodeName": "第125行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/预估价明细/index.tsx",
-        "nodeId": "src/blocks/预估价明细/index.tsx:27",
-        "nodeName": "第27行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/NoticeBar/NoticeBar.tsx",
-        "nodeId": "src/components/NoticeBar/NoticeBar.tsx:78",
-        "nodeName": "第78行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|500|14|16|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 500,
-      "fontSize": 14,
-      "lineHeight": 16,
-      "letterSpacing": 0
-    },
-    "count": 5,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 5
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/关联分类/index.tsx",
-        "nodeId": "src/blocks/关联分类/index.tsx:26",
-        "nodeName": "第26行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/常见问题/index.tsx",
-        "nodeId": "src/blocks/常见问题/index.tsx:37",
-        "nodeName": "第37行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/评价区/index.tsx",
-        "nodeId": "src/blocks/评价区/index.tsx:99",
-        "nodeName": "第99行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/blocks/首屏信息区/index.tsx",
-        "nodeId": "src/blocks/首屏信息区/index.tsx:102",
-        "nodeName": "第102行"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/选项卡/选项卡.tsx",
-        "nodeId": "src/components/选项卡/选项卡.tsx:49",
-        "nodeName": "第49行"
+        "frameName": "src/components/标题栏/标题栏.tsx",
+        "nodeId": "src/components/标题栏/标题栏.tsx:176",
+        "nodeName": "第176行"
       }
     ]
   },
@@ -3229,6 +3169,58 @@
   },
   {
     "group": "typography",
+    "key": "unknown|400|12|auto|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "lineHeight": "auto",
+      "letterSpacing": 0
+    },
+    "count": 4,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 4
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/优惠活动/index.tsx",
+        "nodeId": "src/blocks/优惠活动/index.tsx:31",
+        "nodeName": "第31行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/优惠活动/index.tsx",
+        "nodeId": "src/blocks/优惠活动/index.tsx:32",
+        "nodeName": "第32行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/评价区/index.tsx",
+        "nodeId": "src/blocks/评价区/index.tsx:125",
+        "nodeName": "第125行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/blocks/预估价明细/index.tsx",
+        "nodeId": "src/blocks/预估价明细/index.tsx:27",
+        "nodeName": "第27行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
     "key": "unknown|400|14|22|0",
     "value": {
       "fontFamily": "unknown",
@@ -3276,6 +3268,58 @@
         "frameName": "src/blocks/首屏信息区/index.tsx",
         "nodeId": "src/blocks/首屏信息区/index.tsx:117",
         "nodeName": "第117行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|500|12|14|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 12,
+      "lineHeight": 14,
+      "letterSpacing": 0
+    },
+    "count": 4,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 4
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:97",
+        "nodeName": "第97行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:102",
+        "nodeName": "第102行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:107",
+        "nodeName": "第107行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/按钮/按钮.tsx",
+        "nodeId": "src/components/按钮/按钮.tsx:26",
+        "nodeName": "第26行"
       }
     ]
   },
@@ -4211,6 +4255,42 @@
     ]
   },
   {
+    "group": "typography",
+    "key": "DdmcSans|700|14|16|0",
+    "value": {
+      "fontFamily": "DdmcSans",
+      "fontWeight": 700,
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品卡片/商品卡片.tsx",
+        "nodeId": "src/components/商品卡片/商品卡片.tsx:74",
+        "nodeName": "第74行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/疯抢价标签/疯抢价标签.tsx",
+        "nodeId": "src/components/疯抢价标签/疯抢价标签.tsx:48",
+        "nodeName": "第48行"
+      }
+    ]
+  },
+  {
     "group": "shadow",
     "key": "DROP_SHADOW|0,2,0,0|#C14500",
     "value": {
@@ -4728,78 +4808,6 @@
   },
   {
     "group": "typography",
-    "key": "unknown|400|20|20|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 20,
-      "lineHeight": 20,
-      "letterSpacing": 0
-    },
-    "count": 2,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 2
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8996",
-        "frameName": "Content",
-        "nodeId": "I23635:9008;6804:26564",
-        "nodeName": "I23635:9008;6804:26564"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/商品卡片/商品卡片.tsx",
-        "nodeId": "src/components/商品卡片/商品卡片.tsx:75",
-        "nodeName": "第75行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|28|36|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 28,
-      "lineHeight": 36,
-      "letterSpacing": 0
-    },
-    "count": 2,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 2
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:dc",
-        "pageName": "设计上下文",
-        "frameId": "23635:8681",
-        "frameName": "价格",
-        "nodeId": "23635:8683",
-        "nodeName": "23635:8683"
-      },
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/价格/价格.tsx",
-        "nodeId": "src/components/价格/价格.tsx:22",
-        "nodeName": "第22行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
     "key": "unknown|500|14|auto|0",
     "value": {
       "fontFamily": "unknown",
@@ -4836,6 +4844,42 @@
   },
   {
     "group": "typography",
+    "key": "unknown|500|9|10|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 9,
+      "lineHeight": 10,
+      "letterSpacing": 0
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/加购栏/加购栏.tsx",
+        "nodeId": "src/components/加购栏/加购栏.tsx:38",
+        "nodeName": "第38行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/金刚位/金刚位.tsx",
+        "nodeId": "src/components/金刚位/金刚位.tsx:66",
+        "nodeName": "第66行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
     "key": "unknown|700|11|11|0",
     "value": {
       "fontFamily": "unknown",
@@ -4867,6 +4911,42 @@
         "frameName": "src/components/今日疯抢/今日疯抢.tsx",
         "nodeId": "src/components/今日疯抢/今日疯抢.tsx:215",
         "nodeName": "第215行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|700|16|18|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 700,
+      "fontSize": 16,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    },
+    "count": 2,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 2
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/价格/价格.tsx",
+        "nodeId": "src/components/价格/价格.tsx:21",
+        "nodeName": "第21行"
+      },
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/价格/价格.tsx",
+        "nodeId": "src/components/价格/价格.tsx:23",
+        "nodeName": "第23行"
       }
     ]
   },
@@ -6367,12 +6447,12 @@
   },
   {
     "group": "typography",
-    "key": "DdmcSans|700|14|16|0",
+    "key": "DdmcSans|700|16|18|0",
     "value": {
       "fontFamily": "DdmcSans",
       "fontWeight": 700,
-      "fontSize": 14,
-      "lineHeight": 16,
+      "fontSize": 16,
+      "lineHeight": 18,
       "letterSpacing": 0
     },
     "count": 1,
@@ -6387,9 +6467,37 @@
         "fileKey": "proxy:ddds",
         "pageName": "旧仓库源码",
         "frameId": null,
-        "frameName": "src/components/疯抢价标签/疯抢价标签.tsx",
-        "nodeId": "src/components/疯抢价标签/疯抢价标签.tsx:48",
-        "nodeName": "第48行"
+        "frameName": "src/components/商品卡片/商品卡片.tsx",
+        "nodeId": "src/components/商品卡片/商品卡片.tsx:77",
+        "nodeName": "第77行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "DdmcSans|700|20|20|0",
+    "value": {
+      "fontFamily": "DdmcSans",
+      "fontWeight": 700,
+      "fontSize": 20,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品卡片/商品卡片.tsx",
+        "nodeId": "src/components/商品卡片/商品卡片.tsx:75",
+        "nodeName": "第75行"
       }
     ]
   },
@@ -7973,34 +8081,6 @@
   },
   {
     "group": "typography",
-    "key": "unknown|400|10|auto|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 10,
-      "lineHeight": "auto",
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/商品图标签-单/商品图标签-单.tsx",
-        "nodeId": "src/components/商品图标签-单/商品图标签-单.tsx:29",
-        "nodeName": "第29行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
     "key": "unknown|400|11|13|0",
     "value": {
       "fontFamily": "unknown",
@@ -8080,34 +8160,6 @@
         "frameName": "src/blocks/预估价明细/index.tsx",
         "nodeId": "src/blocks/预估价明细/index.tsx:34",
         "nodeName": "第34行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|12|13|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 12,
-      "lineHeight": 13,
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/配料标识/配料标识.tsx",
-        "nodeId": "src/components/配料标识/配料标识.tsx:22",
-        "nodeName": "第22行"
       }
     ]
   },
@@ -8253,6 +8305,34 @@
   },
   {
     "group": "typography",
+    "key": "unknown|400|20|20|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 400,
+      "fontSize": 20,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8996",
+        "frameName": "Content",
+        "nodeId": "I23635:9008;6804:26564",
+        "nodeName": "I23635:9008;6804:26564"
+      }
+    ]
+  },
+  {
+    "group": "typography",
     "key": "unknown|400|20|auto|0",
     "value": {
       "fontFamily": "unknown",
@@ -8281,12 +8361,12 @@
   },
   {
     "group": "typography",
-    "key": "unknown|400|36|44|0",
+    "key": "unknown|400|28|36|0",
     "value": {
       "fontFamily": "unknown",
       "fontWeight": 400,
-      "fontSize": 36,
-      "lineHeight": 44,
+      "fontSize": 28,
+      "lineHeight": 36,
       "letterSpacing": 0
     },
     "count": 1,
@@ -8298,40 +8378,12 @@
     },
     "samples": [
       {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
-        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:55",
-        "nodeName": "第55行"
-      }
-    ]
-  },
-  {
-    "group": "typography",
-    "key": "unknown|400|9|10|0",
-    "value": {
-      "fontFamily": "unknown",
-      "fontWeight": 400,
-      "fontSize": 9,
-      "lineHeight": 10,
-      "letterSpacing": 0
-    },
-    "count": 1,
-    "inInstance": 0,
-    "boundVariable": 0,
-    "boundStyle": 0,
-    "props": {
-      "text": 1
-    },
-    "samples": [
-      {
-        "fileKey": "proxy:ddds",
-        "pageName": "旧仓库源码",
-        "frameId": null,
-        "frameName": "src/components/加购栏/加购栏.tsx",
-        "nodeId": "src/components/加购栏/加购栏.tsx:38",
-        "nodeName": "第38行"
+        "fileKey": "proxy:dc",
+        "pageName": "设计上下文",
+        "frameId": "23635:8681",
+        "frameName": "价格",
+        "nodeId": "23635:8683",
+        "nodeName": "23635:8683"
       }
     ]
   },
@@ -8393,6 +8445,34 @@
   },
   {
     "group": "typography",
+    "key": "unknown|500|10|auto|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 10,
+      "lineHeight": "auto",
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/商品图标签-单/商品图标签-单.tsx",
+        "nodeId": "src/components/商品图标签-单/商品图标签-单.tsx:29",
+        "nodeName": "第29行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
     "key": "unknown|500|11|14|0",
     "value": {
       "fontFamily": "unknown",
@@ -8444,6 +8524,34 @@
         "frameName": "src/components/今日疯抢/今日疯抢.tsx",
         "nodeId": "src/components/今日疯抢/今日疯抢.tsx:207",
         "nodeName": "第207行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|500|12|auto|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 500,
+      "fontSize": 12,
+      "lineHeight": "auto",
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/NoticeBar/NoticeBar.tsx",
+        "nodeId": "src/components/NoticeBar/NoticeBar.tsx:78",
+        "nodeName": "第78行"
       }
     ]
   },
@@ -8533,12 +8641,12 @@
   },
   {
     "group": "typography",
-    "key": "unknown|500|9|10|0",
+    "key": "unknown|600|12|13|0",
     "value": {
       "fontFamily": "unknown",
-      "fontWeight": 500,
-      "fontSize": 9,
-      "lineHeight": 10,
+      "fontWeight": 600,
+      "fontSize": 12,
+      "lineHeight": 13,
       "letterSpacing": 0
     },
     "count": 1,
@@ -8553,9 +8661,9 @@
         "fileKey": "proxy:ddds",
         "pageName": "旧仓库源码",
         "frameId": null,
-        "frameName": "src/components/金刚位/金刚位.tsx",
-        "nodeId": "src/components/金刚位/金刚位.tsx:66",
-        "nodeName": "第66行"
+        "frameName": "src/components/配料标识/配料标识.tsx",
+        "nodeId": "src/components/配料标识/配料标识.tsx:22",
+        "nodeName": "第22行"
       }
     ]
   },
@@ -8696,6 +8804,90 @@
         "frameName": "src/blocks/品控溯源/index.tsx",
         "nodeId": "src/blocks/品控溯源/index.tsx:67",
         "nodeName": "第67行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|700|14|16|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 700,
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:54",
+        "nodeName": "第54行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|700|28|36|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 700,
+      "fontSize": 28,
+      "lineHeight": 36,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/价格/价格.tsx",
+        "nodeId": "src/components/价格/价格.tsx:22",
+        "nodeName": "第22行"
+      }
+    ]
+  },
+  {
+    "group": "typography",
+    "key": "unknown|700|36|44|0",
+    "value": {
+      "fontFamily": "unknown",
+      "fontWeight": 700,
+      "fontSize": 36,
+      "lineHeight": 44,
+      "letterSpacing": 0
+    },
+    "count": 1,
+    "inInstance": 0,
+    "boundVariable": 0,
+    "boundStyle": 0,
+    "props": {
+      "text": 1
+    },
+    "samples": [
+      {
+        "fileKey": "proxy:ddds",
+        "pageName": "旧仓库源码",
+        "frameId": null,
+        "frameName": "src/components/优惠券卡片/优惠券卡片.tsx",
+        "nodeId": "src/components/优惠券卡片/优惠券卡片.tsx:55",
+        "nodeName": "第55行"
       }
     ]
   },

@@ -177,22 +177,6 @@
       "distance": 0
     },
     {
-      "group": "typography",
-      "key": "unknown|400|12|14|0",
-      "count": 17,
-      "outcome": "exact",
-      "target": "unknown|400|12|14|0",
-      "distance": 0
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|14|16|0",
-      "count": 17,
-      "outcome": "exact",
-      "target": "unknown|400|14|16|0",
-      "distance": 0
-    },
-    {
       "group": "spacing",
       "key": "10",
       "count": 16,
@@ -206,6 +190,22 @@
       "count": 15,
       "outcome": "exact",
       "target": "8",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|14|0",
+      "count": 13,
+      "outcome": "exact",
+      "target": "unknown|400|12|14|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|16|0",
+      "count": 13,
+      "outcome": "exact",
+      "target": "unknown|400|14|16|0",
       "distance": 0
     },
     {
@@ -238,14 +238,6 @@
       "count": 10,
       "outcome": "exact",
       "target": "unknown|400|11|14|0",
-      "distance": 0
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|16|18|0",
-      "count": 10,
-      "outcome": "exact",
-      "target": "unknown|400|16|18|0",
       "distance": 0
     },
     {
@@ -297,6 +289,14 @@
       "distance": 0
     },
     {
+      "group": "typography",
+      "key": "unknown|500|16|18|0",
+      "count": 8,
+      "outcome": "exact",
+      "target": "unknown|500|16|18|0",
+      "distance": 0
+    },
+    {
       "group": "spacing",
       "key": "14",
       "count": 7,
@@ -334,6 +334,14 @@
       "count": 7,
       "outcome": "exact",
       "target": "PingFang SC|500|14|16|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|14|16|0",
+      "count": 7,
+      "outcome": "exact",
+      "target": "unknown|500|14|16|0",
       "distance": 0
     },
     {
@@ -385,14 +393,6 @@
       "distance": 0
     },
     {
-      "group": "typography",
-      "key": "unknown|500|16|18|0",
-      "count": 6,
-      "outcome": "exact",
-      "target": "unknown|500|16|18|0",
-      "distance": 0
-    },
-    {
       "group": "spacing",
       "key": "15",
       "count": 5,
@@ -410,18 +410,10 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|12|auto|0",
+      "key": "unknown|400|16|18|0",
       "count": 5,
       "outcome": "exact",
-      "target": "unknown|400|12|auto|0",
-      "distance": 0
-    },
-    {
-      "group": "typography",
-      "key": "unknown|500|14|16|0",
-      "count": 5,
-      "outcome": "exact",
-      "target": "unknown|500|14|16|0",
+      "target": "unknown|400|16|18|0",
       "distance": 0
     },
     {
@@ -450,10 +442,26 @@
     },
     {
       "group": "typography",
+      "key": "unknown|400|12|auto|0",
+      "count": 4,
+      "outcome": "exact",
+      "target": "unknown|400|12|auto|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
       "key": "unknown|400|14|22|0",
       "count": 4,
       "outcome": "exact",
       "target": "unknown|400|14|22|0",
+      "distance": 0
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|12|14|0",
+      "count": 4,
+      "outcome": "exact",
+      "target": "unknown|500|12|14|0",
       "distance": 0
     },
     {
@@ -657,6 +665,14 @@
       "distance": 1
     },
     {
+      "group": "typography",
+      "key": "DdmcSans|700|14|16|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": "DdmcSans|700|14|14|0",
+      "distance": 2
+    },
+    {
       "group": "shadow",
       "key": "DROP_SHADOW|0,2,0,0|#C14500",
       "count": 2,
@@ -754,22 +770,6 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|20|20|0",
-      "count": 2,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|28|36|0",
-      "count": 2,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "typography",
       "key": "unknown|500|14|auto|0",
       "count": 2,
       "outcome": "pending",
@@ -778,7 +778,23 @@
     },
     {
       "group": "typography",
+      "key": "unknown|500|9|10|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
       "key": "unknown|700|11|11|0",
+      "count": 2,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|16|18|0",
       "count": 2,
       "outcome": "pending",
       "target": null,
@@ -1282,11 +1298,19 @@
     },
     {
       "group": "typography",
-      "key": "DdmcSans|700|14|16|0",
+      "key": "DdmcSans|700|16|18|0",
       "count": 1,
       "outcome": "pending",
-      "target": "DdmcSans|700|14|14|0",
-      "distance": 2
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|20|20|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
     },
     {
       "group": "typography",
@@ -1650,14 +1674,6 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|10|auto|0",
-      "count": 1,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "typography",
       "key": "unknown|400|11|13|0",
       "count": 1,
       "outcome": "auto",
@@ -1679,14 +1695,6 @@
       "outcome": "pending",
       "target": null,
       "distance": null
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|12|13|0",
-      "count": 1,
-      "outcome": "auto",
-      "target": "unknown|400|12|14|0",
-      "distance": 1
     },
     {
       "group": "typography",
@@ -1730,6 +1738,14 @@
     },
     {
       "group": "typography",
+      "key": "unknown|400|20|20|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
       "key": "unknown|400|20|auto|0",
       "count": 1,
       "outcome": "pending",
@@ -1738,15 +1754,7 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|36|44|0",
-      "count": 1,
-      "outcome": "pending",
-      "target": null,
-      "distance": null
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|9|10|0",
+      "key": "unknown|400|28|36|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1770,6 +1778,14 @@
     },
     {
       "group": "typography",
+      "key": "unknown|500|10|auto|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
       "key": "unknown|500|11|14|0",
       "count": 1,
       "outcome": "pending",
@@ -1779,6 +1795,14 @@
     {
       "group": "typography",
       "key": "unknown|500|12|12|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": "unknown|500|12|14|0",
+      "distance": 2
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|12|auto|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1810,7 +1834,7 @@
     },
     {
       "group": "typography",
-      "key": "unknown|500|9|10|0",
+      "key": "unknown|600|12|13|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1851,6 +1875,30 @@
     {
       "group": "typography",
       "key": "unknown|700|13|18|0.6",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|14|16|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|28|36|0",
+      "count": 1,
+      "outcome": "pending",
+      "target": null,
+      "distance": null
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|36|44|0",
       "count": 1,
       "outcome": "pending",
       "target": null,
@@ -1909,10 +1957,10 @@
     {
       "group": "typography",
       "total": 275,
-      "exact": 201,
-      "auto": 2,
-      "pending": 72,
-      "coverage": 0.7382
+      "exact": 195,
+      "auto": 1,
+      "pending": 79,
+      "coverage": 0.7127
     },
     {
       "group": "spacing",
@@ -1955,5 +2003,5 @@
       "coverage": 0
     }
   ],
-  "overall": 0.9029
+  "overall": 0.8989
 }

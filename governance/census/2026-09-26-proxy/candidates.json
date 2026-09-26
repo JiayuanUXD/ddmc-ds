@@ -734,7 +734,7 @@
           "lineHeight": 18,
           "letterSpacing": 0
         },
-        "count": 6
+        "count": 8
       },
       {
         "id": "text-03",
@@ -745,7 +745,7 @@
           "lineHeight": 18,
           "letterSpacing": 0
         },
-        "count": 10
+        "count": 5
       },
       {
         "id": "text-04",
@@ -789,7 +789,7 @@
           "lineHeight": 16,
           "letterSpacing": 0
         },
-        "count": 5
+        "count": 7
       },
       {
         "id": "text-08",
@@ -811,7 +811,7 @@
           "lineHeight": 16,
           "letterSpacing": 0
         },
-        "count": 17
+        "count": 13
       },
       {
         "id": "text-10",
@@ -872,12 +872,12 @@
         "id": "text-15",
         "value": {
           "fontFamily": "unknown",
-          "fontWeight": 400,
+          "fontWeight": 500,
           "fontSize": 12,
-          "lineHeight": "auto",
+          "lineHeight": 14,
           "letterSpacing": 0
         },
-        "count": 5
+        "count": 4
       },
       {
         "id": "text-16",
@@ -885,13 +885,24 @@
           "fontFamily": "unknown",
           "fontWeight": 400,
           "fontSize": 12,
-          "lineHeight": 14,
+          "lineHeight": "auto",
           "letterSpacing": 0
         },
-        "count": 17
+        "count": 4
       },
       {
         "id": "text-17",
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 12,
+          "lineHeight": 14,
+          "letterSpacing": 0
+        },
+        "count": 13
+      },
+      {
+        "id": "text-18",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -902,7 +913,7 @@
         "count": 12
       },
       {
-        "id": "text-18",
+        "id": "text-19",
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
@@ -913,7 +924,7 @@
         "count": 3
       },
       {
-        "id": "text-19",
+        "id": "text-20",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -924,7 +935,7 @@
         "count": 34
       },
       {
-        "id": "text-20",
+        "id": "text-21",
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
@@ -935,7 +946,7 @@
         "count": 10
       },
       {
-        "id": "text-21",
+        "id": "text-22",
         "value": {
           "fontFamily": "DdmcSans",
           "fontWeight": 700,
@@ -946,7 +957,7 @@
         "count": 4
       },
       {
-        "id": "text-22",
+        "id": "text-23",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
@@ -957,7 +968,7 @@
         "count": 3
       },
       {
-        "id": "text-23",
+        "id": "text-24",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 500,
@@ -968,7 +979,7 @@
         "count": 6
       },
       {
-        "id": "text-24",
+        "id": "text-25",
         "value": {
           "fontFamily": "PingFang SC",
           "fontWeight": 400,
@@ -979,7 +990,7 @@
         "count": 5
       },
       {
-        "id": "text-25",
+        "id": "text-26",
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
@@ -991,6 +1002,16 @@
       }
     ],
     "lowFrequencyStyles": [
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
       {
         "value": {
           "fontFamily": "PingFang SC",
@@ -1044,26 +1065,6 @@
       {
         "value": {
           "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 20,
-          "lineHeight": 20,
-          "letterSpacing": 0
-        },
-        "count": 2
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 28,
-          "lineHeight": 36,
-          "letterSpacing": 0
-        },
-        "count": 2
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
           "fontWeight": 500,
           "fontSize": 14,
           "lineHeight": "auto",
@@ -1074,9 +1075,29 @@
       {
         "value": {
           "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 9,
+          "lineHeight": 10,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
           "fontWeight": 700,
           "fontSize": 11,
           "lineHeight": 11,
+          "letterSpacing": 0
+        },
+        "count": 2
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 16,
+          "lineHeight": 18,
           "letterSpacing": 0
         },
         "count": 2
@@ -1135,8 +1156,18 @@
         "value": {
           "fontFamily": "DdmcSans",
           "fontWeight": 700,
-          "fontSize": 14,
-          "lineHeight": 16,
+          "fontSize": 16,
+          "lineHeight": 18,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "DdmcSans",
+          "fontWeight": 700,
+          "fontSize": 20,
+          "lineHeight": 20,
           "letterSpacing": 0
         },
         "count": 1
@@ -1335,16 +1366,6 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 10,
-          "lineHeight": "auto",
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
           "fontSize": 11,
           "lineHeight": 13,
           "letterSpacing": 0
@@ -1367,16 +1388,6 @@
           "fontWeight": 400,
           "fontSize": 11,
           "lineHeight": "auto",
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 12,
-          "lineHeight": 13,
           "letterSpacing": 0
         },
         "count": 1
@@ -1436,6 +1447,16 @@
           "fontFamily": "unknown",
           "fontWeight": 400,
           "fontSize": 20,
+          "lineHeight": 20,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 400,
+          "fontSize": 20,
           "lineHeight": "auto",
           "letterSpacing": 0
         },
@@ -1445,18 +1466,8 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 400,
-          "fontSize": 36,
-          "lineHeight": 44,
-          "letterSpacing": 0
-        },
-        "count": 1
-      },
-      {
-        "value": {
-          "fontFamily": "unknown",
-          "fontWeight": 400,
-          "fontSize": 9,
-          "lineHeight": 10,
+          "fontSize": 28,
+          "lineHeight": 36,
           "letterSpacing": 0
         },
         "count": 1
@@ -1485,6 +1496,16 @@
         "value": {
           "fontFamily": "unknown",
           "fontWeight": 500,
+          "fontSize": 10,
+          "lineHeight": "auto",
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
           "fontSize": 11,
           "lineHeight": 14,
           "letterSpacing": 0
@@ -1497,6 +1518,16 @@
           "fontWeight": 500,
           "fontSize": 12,
           "lineHeight": 12,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 500,
+          "fontSize": 12,
+          "lineHeight": "auto",
           "letterSpacing": 0
         },
         "count": 1
@@ -1534,9 +1565,9 @@
       {
         "value": {
           "fontFamily": "unknown",
-          "fontWeight": 500,
-          "fontSize": 9,
-          "lineHeight": 10,
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 13,
           "letterSpacing": 0
         },
         "count": 1
@@ -1588,6 +1619,36 @@
           "fontSize": 13,
           "lineHeight": 18,
           "letterSpacing": 0.6
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 14,
+          "lineHeight": 16,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 28,
+          "lineHeight": 36,
+          "letterSpacing": 0
+        },
+        "count": 1
+      },
+      {
+        "value": {
+          "fontFamily": "unknown",
+          "fontWeight": 700,
+          "fontSize": 36,
+          "lineHeight": 44,
+          "letterSpacing": 0
         },
         "count": 1
       },
@@ -1710,19 +1771,19 @@
       "steps": [
         {
           "value": 400,
-          "count": 194
+          "count": 174
         },
         {
           "value": 500,
-          "count": 51
+          "count": 62
         },
         {
           "value": 600,
-          "count": 10
+          "count": 11
         },
         {
           "value": 700,
-          "count": 18
+          "count": 26
         }
       ],
       "lowFrequency": [
@@ -1814,7 +1875,7 @@
       "steps": [
         {
           "value": "DdmcSans",
-          "count": 12
+          "count": 15
         },
         {
           "value": "PingFang SC",
@@ -1822,7 +1883,7 @@
         },
         {
           "value": "unknown",
-          "count": 134
+          "count": 131
         },
         {
           "value": "zihunbudingti",

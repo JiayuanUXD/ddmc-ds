@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-26T04:21:19.212Z",
+  "generatedAt": "2026-09-26T05:15:34.408Z",
   "census": "2026-09-26-proxy",
   "total": {
     "occurrences": 1750,
@@ -715,66 +715,6 @@
       ]
     },
     {
-      "group": "typography",
-      "key": "unknown|400|12|14|0",
-      "count": 17,
-      "status": "exact",
-      "token": "text.standard.12",
-      "distance": 0,
-      "samples": [
-        {
-          "source": "设计上下文",
-          "ref": "图文详情 / I25708:143257;10788:29985（I25708:143257;10788:29985）"
-        },
-        {
-          "source": "设计上下文",
-          "ref": "图文详情 / I25708:143257;10788:29987（I25708:143257;10788:29987）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/_draft/紧凑搜索栏/index.tsx / 第27行（src/blocks/_draft/紧凑搜索栏/index.tsx:27）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/常见问题/index.tsx / 第30行（src/blocks/常见问题/index.tsx:30）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/服务栏/index.tsx / 第17行（src/blocks/服务栏/index.tsx:17）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|14|16|0",
-      "count": 17,
-      "status": "exact",
-      "token": "text.standard.14",
-      "distance": 0,
-      "samples": [
-        {
-          "source": "设计上下文",
-          "ref": "Content / I23635:9008;6804:26563（I23635:9008;6804:26563）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/服务栏/index.tsx / 第51行（src/blocks/服务栏/index.tsx:51）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/配料营养/index.tsx / 第124行（src/blocks/配料营养/index.tsx:124）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/Menu/Menu.tsx / 第49行（src/components/Menu/Menu.tsx:49）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/价格/价格.tsx / 第25行（src/components/价格/价格.tsx:25）"
-        }
-      ]
-    },
-    {
       "group": "spacing",
       "key": "10",
       "count": 16,
@@ -831,6 +771,66 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/首屏信息区/index.tsx / 第115行（src/blocks/首屏信息区/index.tsx:115）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|12|14|0",
+      "count": 13,
+      "status": "exact",
+      "token": "text.standard.12",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "图文详情 / I25708:143257;10788:29985（I25708:143257;10788:29985）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "图文详情 / I25708:143257;10788:29987（I25708:143257;10788:29987）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/_draft/紧凑搜索栏/index.tsx / 第27行（src/blocks/_draft/紧凑搜索栏/index.tsx:27）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/常见问题/index.tsx / 第30行（src/blocks/常见问题/index.tsx:30）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/服务栏/index.tsx / 第17行（src/blocks/服务栏/index.tsx:17）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|400|14|16|0",
+      "count": 13,
+      "status": "exact",
+      "token": "text.standard.14",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "Content / I23635:9008;6804:26563（I23635:9008;6804:26563）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/服务栏/index.tsx / 第51行（src/blocks/服务栏/index.tsx:51）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/配料营养/index.tsx / 第124行（src/blocks/配料营养/index.tsx:124）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/Menu/Menu.tsx / 第49行（src/components/Menu/Menu.tsx:49）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/价格/价格.tsx / 第25行（src/components/价格/价格.tsx:25）"
         }
       ]
     },
@@ -949,36 +949,6 @@
         {
           "source": "旧仓库源码",
           "ref": "src/components/今日疯抢/今日疯抢.tsx / 第83行（src/components/今日疯抢/今日疯抢.tsx:83）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|16|18|0",
-      "count": 10,
-      "status": "exact",
-      "token": "text.standard.16",
-      "distance": 0,
-      "samples": [
-        {
-          "source": "设计上下文",
-          "ref": "价格 / 23635:8682（23635:8682）"
-        },
-        {
-          "source": "设计上下文",
-          "ref": "价格 / 23635:8684（23635:8684）"
-        },
-        {
-          "source": "设计上下文",
-          "ref": "Content / I23635:9008;6804:26565（I23635:9008;6804:26565）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/关联推荐/index.tsx / 第67行（src/blocks/关联推荐/index.tsx:67）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/价格/价格.tsx / 第21行（src/components/价格/价格.tsx:21）"
         }
       ]
     },
@@ -1163,6 +1133,36 @@
       ]
     },
     {
+      "group": "typography",
+      "key": "unknown|500|16|18|0",
+      "count": 8,
+      "status": "exact",
+      "token": "text.header.16",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/常见问题/index.tsx / 第29行（src/blocks/常见问题/index.tsx:29）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/灵魂菜谱/index.tsx / 第40行（src/blocks/灵魂菜谱/index.tsx:40）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/灵魂菜谱/index.tsx / 第79行（src/blocks/灵魂菜谱/index.tsx:79）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/评价区/index.tsx / 第67行（src/blocks/评价区/index.tsx:67）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品信息列表/商品信息列表.tsx / 第13行（src/components/商品信息列表/商品信息列表.tsx:13）"
+        }
+      ]
+    },
+    {
       "group": "radius",
       "key": "14",
       "count": 7,
@@ -1309,6 +1309,36 @@
         {
           "source": "旧仓库源码",
           "ref": "src/components/加减号/加减号.tsx / 第61行（src/components/加减号/加减号.tsx:61）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|14|16|0",
+      "count": 7,
+      "status": "exact",
+      "token": "text.header.14",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/关联分类/index.tsx / 第26行（src/blocks/关联分类/index.tsx:26）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/常见问题/index.tsx / 第37行（src/blocks/常见问题/index.tsx:37）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/评价区/index.tsx / 第99行（src/blocks/评价区/index.tsx:99）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/首屏信息区/index.tsx / 第102行（src/blocks/首屏信息区/index.tsx:102）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第75行（src/components/优惠券卡片/优惠券卡片.tsx:75）"
         }
       ]
     },
@@ -1493,36 +1523,6 @@
       ]
     },
     {
-      "group": "typography",
-      "key": "unknown|500|16|18|0",
-      "count": 6,
-      "status": "exact",
-      "token": "text.header.16",
-      "distance": 0,
-      "samples": [
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/常见问题/index.tsx / 第29行（src/blocks/常见问题/index.tsx:29）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/灵魂菜谱/index.tsx / 第40行（src/blocks/灵魂菜谱/index.tsx:40）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/灵魂菜谱/index.tsx / 第79行（src/blocks/灵魂菜谱/index.tsx:79）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/评价区/index.tsx / 第67行（src/blocks/评价区/index.tsx:67）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/弹窗/弹窗.tsx / 第183行（src/components/弹窗/弹窗.tsx:183）"
-        }
-      ]
-    },
-    {
       "group": "spacing",
       "key": "15",
       "count": 5,
@@ -1584,59 +1584,31 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|12|auto|0",
-      "count": 5,
-      "status": "exception",
-      "samples": [
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/优惠活动/index.tsx / 第31行（src/blocks/优惠活动/index.tsx:31）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/优惠活动/index.tsx / 第32行（src/blocks/优惠活动/index.tsx:32）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/评价区/index.tsx / 第125行（src/blocks/评价区/index.tsx:125）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/预估价明细/index.tsx / 第27行（src/blocks/预估价明细/index.tsx:27）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/NoticeBar/NoticeBar.tsx / 第78行（src/components/NoticeBar/NoticeBar.tsx:78）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|500|14|16|0",
+      "key": "unknown|400|16|18|0",
       "count": 5,
       "status": "exact",
-      "token": "text.header.14",
+      "token": "text.standard.16",
       "distance": 0,
       "samples": [
         {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/关联分类/index.tsx / 第26行（src/blocks/关联分类/index.tsx:26）"
+          "source": "设计上下文",
+          "ref": "价格 / 23635:8682（23635:8682）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "价格 / 23635:8684（23635:8684）"
+        },
+        {
+          "source": "设计上下文",
+          "ref": "Content / I23635:9008;6804:26565（I23635:9008;6804:26565）"
         },
         {
           "source": "旧仓库源码",
-          "ref": "src/blocks/常见问题/index.tsx / 第37行（src/blocks/常见问题/index.tsx:37）"
+          "ref": "src/blocks/关联推荐/index.tsx / 第67行（src/blocks/关联推荐/index.tsx:67）"
         },
         {
           "source": "旧仓库源码",
-          "ref": "src/blocks/评价区/index.tsx / 第99行（src/blocks/评价区/index.tsx:99）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/blocks/首屏信息区/index.tsx / 第102行（src/blocks/首屏信息区/index.tsx:102）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/选项卡/选项卡.tsx / 第49行（src/components/选项卡/选项卡.tsx:49）"
+          "ref": "src/components/标题栏/标题栏.tsx / 第176行（src/components/标题栏/标题栏.tsx:176）"
         }
       ]
     },
@@ -1720,6 +1692,30 @@
     },
     {
       "group": "typography",
+      "key": "unknown|400|12|auto|0",
+      "count": 4,
+      "status": "exception",
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/优惠活动/index.tsx / 第31行（src/blocks/优惠活动/index.tsx:31）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/优惠活动/index.tsx / 第32行（src/blocks/优惠活动/index.tsx:32）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/评价区/index.tsx / 第125行（src/blocks/评价区/index.tsx:125）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/blocks/预估价明细/index.tsx / 第27行（src/blocks/预估价明细/index.tsx:27）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
       "key": "unknown|400|14|22|0",
       "count": 4,
       "status": "exact",
@@ -1741,6 +1737,32 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/首屏信息区/index.tsx / 第117行（src/blocks/首屏信息区/index.tsx:117）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|12|14|0",
+      "count": 4,
+      "status": "exact",
+      "token": "button.label-md",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第97行（src/components/优惠券卡片/优惠券卡片.tsx:97）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第102行（src/components/优惠券卡片/优惠券卡片.tsx:102）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第107行（src/components/优惠券卡片/优惠券卡片.tsx:107）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/按钮/按钮.tsx / 第26行（src/components/按钮/按钮.tsx:26）"
         }
       ]
     },
@@ -2372,6 +2394,24 @@
     },
     {
       "group": "typography",
+      "key": "DdmcSans|700|14|16|0",
+      "count": 2,
+      "status": "exact",
+      "token": "text.price.14",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品卡片/商品卡片.tsx / 第74行（src/components/商品卡片/商品卡片.tsx:74）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/疯抢价标签/疯抢价标签.tsx / 第48行（src/components/疯抢价标签/疯抢价标签.tsx:48）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
       "key": "PingFang SC|400|10|10|0",
       "count": 2,
       "status": "exact",
@@ -2460,38 +2500,6 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|20|20|0",
-      "count": 2,
-      "status": "exception",
-      "samples": [
-        {
-          "source": "设计上下文",
-          "ref": "Content / I23635:9008;6804:26564（I23635:9008;6804:26564）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/商品卡片/商品卡片.tsx / 第75行（src/components/商品卡片/商品卡片.tsx:75）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|28|36|0",
-      "count": 2,
-      "status": "exception",
-      "samples": [
-        {
-          "source": "设计上下文",
-          "ref": "价格 / 23635:8683（23635:8683）"
-        },
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/价格/价格.tsx / 第22行（src/components/价格/价格.tsx:22）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
       "key": "unknown|500|14|auto|0",
       "count": 2,
       "status": "exception",
@@ -2503,6 +2511,24 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/优惠活动/index.tsx / 第20行（src/blocks/优惠活动/index.tsx:20）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|9|10|0",
+      "count": 2,
+      "status": "exact",
+      "token": "add-to-cart-bar.ai-badge-text",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/加购栏/加购栏.tsx / 第38行（src/components/加购栏/加购栏.tsx:38）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/金刚位/金刚位.tsx / 第66行（src/components/金刚位/金刚位.tsx:66）"
         }
       ]
     },
@@ -2521,6 +2547,24 @@
         {
           "source": "旧仓库源码",
           "ref": "src/components/今日疯抢/今日疯抢.tsx / 第215行（src/components/今日疯抢/今日疯抢.tsx:215）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|16|18|0",
+      "count": 2,
+      "status": "exact",
+      "token": "text.price.16",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/价格/价格.tsx / 第21行（src/components/价格/价格.tsx:21）"
+        },
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/价格/价格.tsx / 第23行（src/components/价格/价格.tsx:23）"
         }
       ]
     },
@@ -3738,15 +3782,29 @@
     },
     {
       "group": "typography",
-      "key": "DdmcSans|700|14|16|0",
+      "key": "DdmcSans|700|16|18|0",
       "count": 1,
       "status": "exact",
-      "token": "text.price.14",
+      "token": "text.price.16",
       "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
-          "ref": "src/components/疯抢价标签/疯抢价标签.tsx / 第48行（src/components/疯抢价标签/疯抢价标签.tsx:48）"
+          "ref": "src/components/商品卡片/商品卡片.tsx / 第77行（src/components/商品卡片/商品卡片.tsx:77）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "DdmcSans|700|20|20|0",
+      "count": 1,
+      "status": "exact",
+      "token": "text.price.20",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品卡片/商品卡片.tsx / 第75行（src/components/商品卡片/商品卡片.tsx:75）"
         }
       ]
     },
@@ -4010,18 +4068,6 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|10|auto|0",
-      "count": 1,
-      "status": "exception",
-      "samples": [
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/商品图标签-单/商品图标签-单.tsx / 第29行（src/components/商品图标签-单/商品图标签-单.tsx:29）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
       "key": "unknown|400|11|13|0",
       "count": 1,
       "status": "snapped",
@@ -4057,20 +4103,6 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/预估价明细/index.tsx / 第34行（src/blocks/预估价明细/index.tsx:34）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|12|13|0",
-      "count": 1,
-      "status": "snapped",
-      "token": "text.standard.12",
-      "distance": 1,
-      "samples": [
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/配料标识/配料标识.tsx / 第22行（src/components/配料标识/配料标识.tsx:22）"
         }
       ]
     },
@@ -4144,6 +4176,18 @@
     },
     {
       "group": "typography",
+      "key": "unknown|400|20|20|0",
+      "count": 1,
+      "status": "exception",
+      "samples": [
+        {
+          "source": "设计上下文",
+          "ref": "Content / I23635:9008;6804:26564（I23635:9008;6804:26564）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
       "key": "unknown|400|20|auto|0",
       "count": 1,
       "status": "exception",
@@ -4156,29 +4200,13 @@
     },
     {
       "group": "typography",
-      "key": "unknown|400|36|44|0",
+      "key": "unknown|400|28|36|0",
       "count": 1,
-      "status": "exact",
-      "token": "coupon-card.value-text",
-      "distance": 0,
+      "status": "exception",
       "samples": [
         {
-          "source": "旧仓库源码",
-          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第55行（src/components/优惠券卡片/优惠券卡片.tsx:55）"
-        }
-      ]
-    },
-    {
-      "group": "typography",
-      "key": "unknown|400|9|10|0",
-      "count": 1,
-      "status": "exact",
-      "token": "text.standard.9",
-      "distance": 0,
-      "samples": [
-        {
-          "source": "旧仓库源码",
-          "ref": "src/components/加购栏/加购栏.tsx / 第38行（src/components/加购栏/加购栏.tsx:38）"
+          "source": "设计上下文",
+          "ref": "价格 / 23635:8683（23635:8683）"
         }
       ]
     },
@@ -4210,6 +4238,18 @@
     },
     {
       "group": "typography",
+      "key": "unknown|500|10|auto|0",
+      "count": 1,
+      "status": "exception",
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/商品图标签-单/商品图标签-单.tsx / 第29行（src/components/商品图标签-单/商品图标签-单.tsx:29）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
       "key": "unknown|500|11|14|0",
       "count": 1,
       "status": "exact",
@@ -4233,6 +4273,18 @@
         {
           "source": "旧仓库源码",
           "ref": "src/components/今日疯抢/今日疯抢.tsx / 第207行（src/components/今日疯抢/今日疯抢.tsx:207）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|500|12|auto|0",
+      "count": 1,
+      "status": "exception",
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/NoticeBar/NoticeBar.tsx / 第78行（src/components/NoticeBar/NoticeBar.tsx:78）"
         }
       ]
     },
@@ -4278,15 +4330,15 @@
     },
     {
       "group": "typography",
-      "key": "unknown|500|9|10|0",
+      "key": "unknown|600|12|13|0",
       "count": 1,
       "status": "exact",
-      "token": "add-to-cart-bar.ai-badge-text",
+      "token": "ingredient-badge.text",
       "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
-          "ref": "src/components/金刚位/金刚位.tsx / 第66行（src/components/金刚位/金刚位.tsx:66）"
+          "ref": "src/components/配料标识/配料标识.tsx / 第22行（src/components/配料标识/配料标识.tsx:22）"
         }
       ]
     },
@@ -4357,6 +4409,48 @@
         {
           "source": "旧仓库源码",
           "ref": "src/blocks/品控溯源/index.tsx / 第67行（src/blocks/品控溯源/index.tsx:67）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|14|16|0",
+      "count": 1,
+      "status": "exact",
+      "token": "text.price.14",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第54行（src/components/优惠券卡片/优惠券卡片.tsx:54）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|28|36|0",
+      "count": 1,
+      "status": "exact",
+      "token": "text.price.28",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/价格/价格.tsx / 第22行（src/components/价格/价格.tsx:22）"
+        }
+      ]
+    },
+    {
+      "group": "typography",
+      "key": "unknown|700|36|44|0",
+      "count": 1,
+      "status": "exact",
+      "token": "text.price.36",
+      "distance": 0,
+      "samples": [
+        {
+          "source": "旧仓库源码",
+          "ref": "src/components/优惠券卡片/优惠券卡片.tsx / 第55行（src/components/优惠券卡片/优惠券卡片.tsx:55）"
         }
       ]
     },

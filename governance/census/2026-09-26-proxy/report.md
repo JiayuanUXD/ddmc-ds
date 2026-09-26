@@ -1,6 +1,6 @@
-# Figma 普查报告（2026-09-25）
+# Figma 普查报告（2026-09-26）
 
-> 生成时间 2026-09-25T23:04:20.345Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
+> 生成时间 2026-09-26T05:02:09.153Z｜可视化版本 report.html｜数据文件 values.json、candidates.json、simulation.json、structures.json、sources.json
 
 ## 概览
 
@@ -12,7 +12,7 @@
 - 扫描节点 507 个，屏 29 个
 - 取值共 1750 次，已绑定 Figma 变量或样式的 0 次（0.0%）
 - 有 2 个以上子节点的容器 145 个，其中使用自动布局的 124 个（85.5%）
-- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：90.3%
+- 候选覆盖率（取值与候选完全一致或可自动归并的比例）：89.9%
 
 ## 各分组候选覆盖率
 
@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|
 | 颜色 | 252 | 207 | 10 | 35 | 86.1% |
 | 渐变 | 35 | 0 | 0 | 35 | 0.0% |
-| 文字样式 | 275 | 201 | 2 | 72 | 73.8% |
+| 文字样式 | 275 | 195 | 1 | 79 | 71.3% |
 | 间距 | 973 | 957 | 7 | 9 | 99.1% |
 | 圆角 | 183 | 164 | 10 | 9 | 95.1% |
 | 描边宽度 | 23 | 22 | 0 | 1 | 95.7% |
@@ -45,40 +45,41 @@
 | color-12 | `#333333` | 5 | 2 | 0.0% |
 | color-13 | `#000000` | 3 | 1 | 0.0% |
 
-## 文字样式（候选组合 25 个，低频 64 个）
+## 文字样式（候选组合 26 个，低频 69 个）
 
 - 字号：0（5） · 9（6） · 10（27） · 11（56） · 12（50） · 13（11） · 14（73） · 16（31） · 20（3） · 24（3）
-- 字重：400（194） · 500（51） · 600（10） · 700（18）
+- 字重：400（174） · 500（62） · 600（11） · 700（26）
 - 行高：auto（20） · 8（3） · 10（6） · 11（9） · 12（24） · 13（3） · 14（84） · 16（57） · 18（46） · 22（13）
-- 字族：DdmcSans（12） · PingFang SC（121） · unknown（134） · zihunbudingti（3）
+- 字族：DdmcSans（15） · PingFang SC（121） · unknown（131） · zihunbudingti（3）
 
 | ID | 字族 | 字重 | 字号 | 行高 | 字间距 | 出现次数 |
 |---|---|---|---|---|---|---|
 | text-01 | PingFang SC | 500 | 16 | 18 | 0 | 8 |
-| text-02 | unknown | 500 | 16 | 18 | 0 | 6 |
-| text-03 | unknown | 400 | 16 | 18 | 0 | 10 |
+| text-02 | unknown | 500 | 16 | 18 | 0 | 8 |
+| text-03 | unknown | 400 | 16 | 18 | 0 | 5 |
 | text-04 | unknown | 400 | 16 | 22 | 0 | 3 |
 | text-05 | DdmcSans | 700 | 14 | 14 | 0 | 3 |
 | text-06 | PingFang SC | 500 | 14 | 16 | 0 | 7 |
-| text-07 | unknown | 500 | 14 | 16 | 0 | 5 |
+| text-07 | unknown | 500 | 14 | 16 | 0 | 7 |
 | text-08 | PingFang SC | 400 | 14 | 16 | 0 | 17 |
-| text-09 | unknown | 400 | 14 | 16 | 0 | 17 |
+| text-09 | unknown | 400 | 14 | 16 | 0 | 13 |
 | text-10 | PingFang SC | 400 | 14 | 18 | 0 | 7 |
 | text-11 | unknown | 400 | 14 | 18 | 0 | 6 |
 | text-12 | unknown | 400 | 14 | 22 | 0 | 4 |
 | text-13 | PingFang SC | 400 | 14 | 22 | 0 | 3 |
 | text-14 | unknown | 400 | 13 | auto | 0 | 3 |
-| text-15 | unknown | 400 | 12 | auto | 0 | 5 |
-| text-16 | unknown | 400 | 12 | 14 | 0 | 17 |
-| text-17 | PingFang SC | 400 | 12 | 14 | 0 | 12 |
-| text-18 | unknown | 400 | 12 | 16 | 0 | 3 |
-| text-19 | PingFang SC | 400 | 11 | 14 | 0 | 34 |
-| text-20 | unknown | 400 | 11 | 14 | 0 | 10 |
-| text-21 | DdmcSans | 700 | 10 | 12 | 0 | 4 |
-| text-22 | PingFang SC | 500 | 10 | 11 | 0 | 3 |
-| text-23 | PingFang SC | 500 | 10 | 12 | 0 | 6 |
-| text-24 | PingFang SC | 400 | 10 | 12 | 0 | 5 |
-| text-25 | unknown | 400 | 10 | 12 | 0 | 3 |
+| text-15 | unknown | 500 | 12 | 14 | 0 | 4 |
+| text-16 | unknown | 400 | 12 | auto | 0 | 4 |
+| text-17 | unknown | 400 | 12 | 14 | 0 | 13 |
+| text-18 | PingFang SC | 400 | 12 | 14 | 0 | 12 |
+| text-19 | unknown | 400 | 12 | 16 | 0 | 3 |
+| text-20 | PingFang SC | 400 | 11 | 14 | 0 | 34 |
+| text-21 | unknown | 400 | 11 | 14 | 0 | 10 |
+| text-22 | DdmcSans | 700 | 10 | 12 | 0 | 4 |
+| text-23 | PingFang SC | 500 | 10 | 11 | 0 | 3 |
+| text-24 | PingFang SC | 500 | 10 | 12 | 0 | 6 |
+| text-25 | PingFang SC | 400 | 10 | 12 | 0 | 5 |
+| text-26 | unknown | 400 | 10 | 12 | 0 | 3 |
 
 ## 数值阶梯
 
@@ -112,7 +113,7 @@
 
 无
 
-## 待确认的取值（共 147 个，按出现次数列前 50）
+## 待确认的取值（共 153 个，按出现次数列前 50）
 
 | 分组 | 取值 | 出现次数 | 最近的候选 | 差距 | 示例位置 |
 |---|---|---|---|---|---|
@@ -122,6 +123,7 @@
 | 图层透明度 | `0` | 2 | — | — | [关联推荐 / 下划线](https://www.figma.com/design/proxy:dc/?node-id=25708-143266) |
 | 间距 | `32` | 2 | `24` | 8 | [src/components/弹窗/弹窗.tsx / 第153行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%BC%B9%E7%AA%97%2F%E5%BC%B9%E7%AA%97.tsx-153) |
 | 间距 | `60` | 2 | `24` | 36 | [src/components/选项卡/选项卡.tsx / 第122行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E9%80%89%E9%A1%B9%E5%8D%A1%2F%E9%80%89%E9%A1%B9%E5%8D%A1.tsx-122) |
+| 文字样式 | `DdmcSans\|700\|14\|16\|0` | 2 | `DdmcSans\|700\|14\|14\|0` | 2 | [src/components/商品卡片/商品卡片.tsx / 第74行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%95%86%E5%93%81%E5%8D%A1%E7%89%87%2F%E5%95%86%E5%93%81%E5%8D%A1%E7%89%87.tsx-74) |
 | 阴影 | `DROP_SHADOW\|0,2,0,0\|#C14500` | 2 | — | — | [推荐做法/灵魂菜谱 / 25708:143169](https://www.figma.com/design/proxy:dc/?node-id=25708-143169) |
 | 渐变 | `GRADIENT_LINEAR\|#000000@0.58:0,#000000@0.05:1@81` | 2 | — | — | [推荐做法/灵魂菜谱 / 灵魂食材](https://www.figma.com/design/proxy:dc/?node-id=25708-143160) |
 | 渐变 | `GRADIENT_LINEAR\|#000000@0.6:0,#000000@0.6:1@90` | 2 | — | — | [Vega / 25708:142955](https://www.figma.com/design/proxy:dc/?node-id=25708-142955) |
@@ -134,10 +136,10 @@
 | 文字样式 | `PingFang SC\|500\|12\|14\|0` | 2 | — | — | [关联一级分类 / I25708:143255;3036:23845](https://www.figma.com/design/proxy:dc/?node-id=I25708-143255%3B3036-23845) |
 | 文字样式 | `unknown\|400\|0\|16\|0` | 2 | — | — | [图文详情 / I25708:143257;10788:29984](https://www.figma.com/design/proxy:dc/?node-id=I25708-143257%3B10788-29984) |
 | 文字样式 | `unknown\|400\|12\|12\|0` | 2 | `unknown\|400\|12\|14\|0` | 2 | [src/components/今日疯抢/今日疯抢.tsx / 第234行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2.tsx-234) |
-| 文字样式 | `unknown\|400\|20\|20\|0` | 2 | — | — | [Content / I23635:9008;6804:26564](https://www.figma.com/design/proxy:dc/?node-id=I23635-9008%3B6804-26564) |
-| 文字样式 | `unknown\|400\|28\|36\|0` | 2 | — | — | [价格 / 23635:8683](https://www.figma.com/design/proxy:dc/?node-id=23635-8683) |
 | 文字样式 | `unknown\|500\|14\|auto\|0` | 2 | — | — | [src/blocks/优惠券列表区/index.tsx / 第27行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fblocks%2F%E4%BC%98%E6%83%A0%E5%88%B8%E5%88%97%E8%A1%A8%E5%8C%BA%2Findex.tsx-27) |
+| 文字样式 | `unknown\|500\|9\|10\|0` | 2 | — | — | [src/components/加购栏/加购栏.tsx / 第38行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%8A%A0%E8%B4%AD%E6%A0%8F%2F%E5%8A%A0%E8%B4%AD%E6%A0%8F.tsx-38) |
 | 文字样式 | `unknown\|700\|11\|11\|0` | 2 | — | — | [src/components/今日疯抢/今日疯抢.tsx / 第213行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2%2F%E4%BB%8A%E6%97%A5%E7%96%AF%E6%8A%A2.tsx-213) |
+| 文字样式 | `unknown\|700\|16\|18\|0` | 2 | — | — | [src/components/价格/价格.tsx / 第21行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E4%BB%B7%E6%A0%BC%2F%E4%BB%B7%E6%A0%BC.tsx-21) |
 | 文字样式 | `zihunbudingti\|400\|24\|auto\|0` | 2 | — | — | [推荐做法/灵魂菜谱 / 25708:143169](https://www.figma.com/design/proxy:dc/?node-id=25708-143169) |
 | 颜色 | `#000000@0.5` | 1 | — | — | [src/components/弹窗/弹窗.tsx / 第137行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%BC%B9%E7%AA%97%2F%E5%BC%B9%E7%AA%97.tsx-137) |
 | 颜色 | `#000000@0.8` | 1 | — | — | [src/components/Toast/Toast.tsx / 第59行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2FToast%2FToast.tsx-59) |
@@ -165,7 +167,6 @@
 | 颜色 | `#FFEAD3` | 1 | `#FFF5F5` | 10.11 | [推荐做法/灵魂菜谱 / 食材图](https://www.figma.com/design/proxy:dc/?node-id=25708-143161) |
 | 颜色 | `#FFF0F0` | 1 | `#FFF5F5` | 2.19 | [src/components/疯抢价标签/疯抢价标签.tsx / 第21行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E7%96%AF%E6%8A%A2%E4%BB%B7%E6%A0%87%E7%AD%BE%2F%E7%96%AF%E6%8A%A2%E4%BB%B7%E6%A0%87%E7%AD%BE.tsx-21) |
 | 颜色 | `#FFF4CB` | 1 | `#F2FBF5` | 13.32 | [推荐做法/灵魂菜谱 / 25708:143168](https://www.figma.com/design/proxy:dc/?node-id=25708-143168) |
-| 颜色 | `#FFFFFF@0.3` | 1 | — | — | [src/components/定位/定位.tsx / 第45行](https://www.figma.com/design/proxy:ddds/?node-id=src%2Fcomponents%2F%E5%AE%9A%E4%BD%8D%2F%E5%AE%9A%E4%BD%8D.tsx-45) |
 
 ## 候选组件（0 组，列前 40）
 
