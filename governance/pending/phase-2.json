@@ -166,51 +166,15 @@
       ]
     },
     {
-      "id": "exception.typography-inherited-weight-price-20",
-      "phase": 2,
-      "kind": "exception",
-      "title": "归并到 text.price.20：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
-      "summary": "与 exception.typography-inherited-weight-price-28 同一成因：ddds「商品卡片」价格整数部分 20px/20px，字重原来由祖先元素的内联样式 fontWeight: 700 控制，之前 ddds-source 普查适配器抓到的是子 <span> 自身默认字重 400。fix round 2 已修复该适配器（新增 JSX 祖先字重继承，同时支持 Tailwind 类与内联样式两种写法），商品卡片.tsx 第 75 行现在正确读出字重 700、字族 DdmcSans，20px/20px/700 精确对应既有变量 text.price.20（普查取值变为 DdmcSans|700|20|20|0，状态 exact），不再需要例外覆盖。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564——与 price-28 同理，是 design-context.ts 适配器里同一类问题，超出本轮修复范围，留作后续修复；期间仍代为决定归并到 text.price.20。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
-      "digest": "23e31b95fcc9",
-      "detail": "1 组取值（group=typography）：unknown|400|20|20|0×1（仅剩设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564；ddds 源码侧的同类问题已在 fix round 2 修复，商品卡片.tsx:75 现在读出 DdmcSans|700|20|20|0，精确命中 text.price.20）；归并到 text.price.20",
-      "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|20|20|0"
-        }
-      ]
-    },
-    {
-      "id": "exception.typography-inherited-weight-price-28",
-      "phase": 2,
-      "kind": "exception",
-      "title": "归并到 text.price.28：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
-      "summary": "ddds「价格」组件整数部分样式为 28px/36px，字重原来由祖先 <div> 的 font-bold（700）类控制，但 ddds-source 普查适配器不认识 Tailwind 字重工具类、也没有 JSX 祖先继承，之前抓到的是该 <span> 自身未设置字重时的默认值 400。fix round 2 已修复该适配器（新增字重工具类映射与祖先字重继承），价格.tsx 第 22 行现在正确读出字重 700，28px/36px/700 精确对应既有变量 text.price.28，不再需要例外覆盖（普查取值变为 unknown|700|28|36|0，状态 exact）。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「价格」frame 的节点 23635:8683——它是另一个独立适配器（tools/figma/src/proxy/design-context.ts）对同一种「祖先 font-['DdmcSans:Bold'] 未向子节点传播字重」写法的同类问题，超出本轮修复范围（本轮只修 ddds-source.ts），留作后续修复；期间仍代为决定归并到 text.price.28。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
-      "digest": "a17215cd82b8",
-      "detail": "1 组取值（group=typography）：unknown|400|28|36|0×1（仅剩设计上下文「价格」frame 节点 23635:8683；ddds 源码侧的同类问题已在 fix round 2 修复，价格.tsx:22 现在读出 unknown|700|28|36|0，精确命中 text.price.28）；归并到 text.price.28",
-      "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|28|36|0"
-        }
-      ]
-    },
-    {
       "id": "exception.typography-zero-fontsize-artifact",
       "phase": 2,
       "kind": "exception",
       "title": "字号读作 0 是排版技巧导致的普查读数误差",
-      "summary": "这 4 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。代为决定登记为例外，不新增字号 0 的设计变量。",
+      "summary": "这 3 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。fix round 2（design-context.ts 新增祖先字重/字族继承）之后，原来因为字族写在祖先节点、自己读不到而记成 unknown 的 2 次出现（unknown|400|0|16|0）现在正确继承祖先字族 PingFang SC，并入同字号/行高/字重的 PingFang SC|400|0|16|0，不再单独成组，例外覆盖的取值组数从 4 组收窄为 3 组，出现次数不变。代为决定登记为例外，不新增字号 0 的设计变量。",
       "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "137b503184fd",
-      "detail": "4 组取值（group=typography）：unknown|400|0|16|0×2、PingFang SC|400|0|16|0×1、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
+      "digest": "9eb7a36a932e",
+      "detail": "3 组取值（group=typography）：PingFang SC|400|0|16|0×3（含 fix round 2 之前记成 unknown|400|0|16|0 的 2 次出现，祖先字族继承修复后已正确读出 PingFang SC）、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
       "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|0|16|0"
-        },
         {
           "group": "typography",
           "key": "PingFang SC|400|0|16|0"
@@ -300,10 +264,10 @@
       "phase": 2,
       "kind": "scale",
       "title": "候选文字样式",
-      "summary": "26 个组合；字号 0 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 20 / 24；字重 400 / 500 / 600 / 700；行高 auto / 8 / 10 / 11 / 12 / 13 / 14 / 16 / 18 / 22；候选覆盖率 71.3%",
+      "summary": "28 个组合；字号 0 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 20 / 24；字重 400 / 500 / 600 / 700；行高 auto / 8 / 10 / 11 / 12 / 13 / 14 / 16 / 18 / 22；候选覆盖率 72.7%",
       "ref": "governance/census/2026-09-26-proxy/report.html#typography",
-      "digest": "40b2066842fb",
-      "detail": "PingFang SC 500 16/18×8; unknown 500 16/18×8; unknown 400 16/18×5; unknown 400 16/22×3; DdmcSans 700 14/14×3; PingFang SC 500 14/16×7; unknown 500 14/16×7; PingFang SC 400 14/16×17; unknown 400 14/16×13; PingFang SC 400 14/18×7; unknown 400 14/18×6; unknown 400 14/22×4; PingFang SC 400 14/22×3; unknown 400 13/auto×3; unknown 500 12/14×4; unknown 400 12/auto×4; unknown 400 12/14×13; PingFang SC 400 12/14×12; unknown 400 12/16×3; PingFang SC 400 11/14×34; unknown 400 11/14×10; DdmcSans 700 10/12×4; PingFang SC 500 10/11×3; PingFang SC 500 10/12×6; PingFang SC 400 10/12×5; unknown 400 10/12×3; DdmcSans 700 14/16×2(低频); PingFang SC 400 10/10×2(低频); PingFang SC 500 11/11×2(低频); PingFang SC 500 12/14×2(低频); unknown 400 0/16×2(低频); unknown 400 12/12×2(低频); unknown 500 14/auto×2(低频); unknown 500 9/10×2(低频); unknown 700 11/11×2(低频); unknown 700 16/18×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 500 11/12×1(低频); DdmcSans 700 12/14×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 16/18×1(低频); DdmcSans 700 20/20×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 0/16×1(低频); PingFang SC 400 11/11×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 13/14×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/14×1(低频); PingFang SC 500 15/16×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); Source Han Serif CN 700 12/14×1(低频); Source Han Serif CN 700 6.5/auto 字距 -0.5×1(低频); unknown 400 10/10×1(低频); unknown 400 11/13×1(低频); unknown 400 11/16×1(低频); unknown 400 11/auto×1(低频); unknown 400 12/18×1(低频); unknown 400 13/16×1(低频); unknown 400 13/18×1(低频); unknown 400 14/auto×1(低频); unknown 400 16/24×1(低频); unknown 400 20/20×1(低频); unknown 400 20/auto×1(低频); unknown 400 28/36×1(低频); unknown 400 9/auto×1(低频); unknown 500 10/12×1(低频); unknown 500 10/auto×1(低频); unknown 500 11/14×1(低频); unknown 500 12/12×1(低频); unknown 500 12/auto×1(低频); unknown 500 13/18×1(低频); unknown 500 13/auto×1(低频); unknown 500 18/22×1(低频); unknown 600 12/13×1(低频); unknown 600 12/18×1(低频); unknown 600 17/22 字距 -0.41×1(低频); unknown 600 8/8 字距 0.56×1(低频); unknown 600 9/10×1(低频); unknown 700 13/18 字距 0.6×1(低频); unknown 700 14/16×1(低频); unknown 700 28/36×1(低频); unknown 700 36/44×1(低频); unknown 700 9/8 字距 0.63×1(低频); unknown 900 11/11 字距 -0.5×1(低频); unknown 900 12/12 字距 0.3×1(低频); zihunbudingti 600 24/auto×1(低频)"
+      "digest": "cfa3dcdf649c",
+      "detail": "DdmcSans 700 16/18×4; PingFang SC 500 16/18×8; unknown 500 16/18×8; unknown 400 16/22×3; DdmcSans 700 14/14×3; DdmcSans 700 14/16×3; PingFang SC 500 14/16×7; unknown 500 14/16×7; PingFang SC 400 14/16×17; unknown 400 14/16×12; PingFang SC 400 14/18×8; unknown 400 14/18×5; unknown 400 14/22×4; PingFang SC 400 14/22×3; unknown 400 13/auto×3; unknown 500 12/14×4; unknown 400 12/auto×4; PingFang SC 400 12/14×14; unknown 400 12/14×11; unknown 400 12/16×3; PingFang SC 400 11/14×34; unknown 400 11/14×10; DdmcSans 700 10/12×4; PingFang SC 500 10/11×3; PingFang SC 500 10/12×6; PingFang SC 400 10/12×5; unknown 400 10/12×3; PingFang SC 400 0/16×3; DdmcSans 700 20/20×2(低频); PingFang SC 400 10/10×2(低频); PingFang SC 500 11/11×2(低频); PingFang SC 500 12/14×2(低频); unknown 400 12/12×2(低频); unknown 400 16/18×2(低频); unknown 500 14/auto×2(低频); unknown 500 9/10×2(低频); unknown 700 11/11×2(低频); unknown 700 16/18×2(低频); zihunbudingti 400 24/auto×2(低频); Alimama FangYuanTi VF 700 13/18 字距 0.6×1(低频); DdmcSans 500 11/12×1(低频); DdmcSans 700 12/14×1(低频); DdmcSans 700 13/17.39 字距 -0.13×1(低频); DdmcSans 700 28/36×1(低频); DdmcSans 700 9/8 字距 0.63×1(低频); FZCuYuan-M03S 400 10/10.5×1(低频); PingFang SC 400 0/14×1(低频); PingFang SC 400 11/11×1(低频); PingFang SC 400 12/16×1(低频); PingFang SC 400 13/14×1(低频); PingFang SC 400 16/18×1(低频); PingFang SC 400 16/22×1(低频); PingFang SC 500 11/14×1(低频); PingFang SC 500 15/16×1(低频); PingFang SC 600 0/18×1(低频); PingFang SC 600 16/18×1(低频); PingFang SC 600 6.5/6.55×1(低频); PingFang SC 600 8/7.9 字距 0.56×1(低频); Roboto 600 12/13×1(低频); Source Han Serif CN 700 12/14×1(低频); Source Han Serif CN 700 6.5/auto 字距 -0.5×1(低频); unknown 400 10/10×1(低频); unknown 400 11/13×1(低频); unknown 400 11/16×1(低频); unknown 400 11/auto×1(低频); unknown 400 12/18×1(低频); unknown 400 13/16×1(低频); unknown 400 13/18×1(低频); unknown 400 14/auto×1(低频); unknown 400 16/24×1(低频); unknown 400 20/auto×1(低频); unknown 400 9/auto×1(低频); unknown 500 10/12×1(低频); unknown 500 10/auto×1(低频); unknown 500 11/14×1(低频); unknown 500 12/12×1(低频); unknown 500 12/auto×1(低频); unknown 500 13/18×1(低频); unknown 500 13/auto×1(低频); unknown 500 18/22×1(低频); unknown 600 12/13×1(低频); unknown 600 12/18×1(低频); unknown 600 17/22 字距 -0.41×1(低频); unknown 600 8/8 字距 0.56×1(低频); unknown 600 9/10×1(低频); unknown 700 13/18 字距 0.6×1(低频); unknown 700 14/16×1(低频); unknown 700 28/36×1(低频); unknown 700 36/44×1(低频); unknown 700 9/8 字距 0.63×1(低频); unknown 900 11/11 字距 -0.5×1(低频); unknown 900 12/12 字距 0.3×1(低频); zihunbudingti 600 24/auto×1(低频)"
     },
     {
       "id": "tokens.yellow50Placeholder",

@@ -74,15 +74,11 @@
       "phase": 2,
       "kind": "exception",
       "title": "字号读作 0 是排版技巧导致的普查读数误差",
-      "summary": "这 4 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。代为决定登记为例外，不新增字号 0 的设计变量。",
+      "summary": "这 3 组取值字号都是 0，是设计上下文里「父元素 text-[0px] 消除行内间隙、真实字号由子元素 <span> 决定」这一常见排版技巧导致的普查读数误差（普查按元素逐个抓取字号/行高，抓到的是外层容器的 0，不是实际渲染字号），不是真实的 0 号字设计意图。来源：设计上下文「图文详情」「Content」「评价区域」。fix round 2（design-context.ts 新增祖先字重/字族继承）之后，原来因为字族写在祖先节点、自己读不到而记成 unknown 的 2 次出现（unknown|400|0|16|0）现在正确继承祖先字族 PingFang SC，并入同字号/行高/字重的 PingFang SC|400|0|16|0，不再单独成组，例外覆盖的取值组数从 4 组收窄为 3 组，出现次数不变。代为决定登记为例外，不新增字号 0 的设计变量。",
       "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-report.md",
-      "digest": "137b503184fd",
-      "detail": "4 组取值（group=typography）：unknown|400|0|16|0×2、PingFang SC|400|0|16|0×1、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
+      "digest": "9eb7a36a932e",
+      "detail": "3 组取值（group=typography）：PingFang SC|400|0|16|0×3（含 fix round 2 之前记成 unknown|400|0|16|0 的 2 次出现，祖先字族继承修复后已正确读出 PingFang SC）、PingFang SC|400|0|14|0×1、PingFang SC|600|0|18|0×1；共 5 次出现，均出自设计上下文父元素 text-[0px] 的排版写法",
       "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|0|16|0"
-        },
         {
           "group": "typography",
           "key": "PingFang SC|400|0|16|0"
@@ -94,46 +90,6 @@
         {
           "group": "typography",
           "key": "PingFang SC|600|0|18|0"
-        }
-      ],
-      "status": "accepted",
-      "note": "",
-      "decidedAt": "2026-09-26",
-      "decidedBy": "主会话（代为决定）"
-    },
-    {
-      "id": "exception.typography-inherited-weight-price-28",
-      "phase": 2,
-      "kind": "exception",
-      "title": "归并到 text.price.28：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
-      "summary": "ddds「价格」组件整数部分样式为 28px/36px，字重原来由祖先 <div> 的 font-bold（700）类控制，但 ddds-source 普查适配器不认识 Tailwind 字重工具类、也没有 JSX 祖先继承，之前抓到的是该 <span> 自身未设置字重时的默认值 400。fix round 2 已修复该适配器（新增字重工具类映射与祖先字重继承），价格.tsx 第 22 行现在正确读出字重 700，28px/36px/700 精确对应既有变量 text.price.28，不再需要例外覆盖（普查取值变为 unknown|700|28|36|0，状态 exact）。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「价格」frame 的节点 23635:8683——它是另一个独立适配器（tools/figma/src/proxy/design-context.ts）对同一种「祖先 font-['DdmcSans:Bold'] 未向子节点传播字重」写法的同类问题，超出本轮修复范围（本轮只修 ddds-source.ts），留作后续修复；期间仍代为决定归并到 text.price.28。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
-      "digest": "a17215cd82b8",
-      "detail": "1 组取值（group=typography）：unknown|400|28|36|0×1（仅剩设计上下文「价格」frame 节点 23635:8683；ddds 源码侧的同类问题已在 fix round 2 修复，价格.tsx:22 现在读出 unknown|700|28|36|0，精确命中 text.price.28）；归并到 text.price.28",
-      "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|28|36|0"
-        }
-      ],
-      "status": "accepted",
-      "note": "",
-      "decidedAt": "2026-09-26",
-      "decidedBy": "主会话（代为决定）"
-    },
-    {
-      "id": "exception.typography-inherited-weight-price-20",
-      "phase": 2,
-      "kind": "exception",
-      "title": "归并到 text.price.20：设计上下文侧仍未识别祖先字重（ddds 源码侧已在本轮修复）",
-      "summary": "与 exception.typography-inherited-weight-price-28 同一成因：ddds「商品卡片」价格整数部分 20px/20px，字重原来由祖先元素的内联样式 fontWeight: 700 控制，之前 ddds-source 普查适配器抓到的是子 <span> 自身默认字重 400。fix round 2 已修复该适配器（新增 JSX 祖先字重继承，同时支持 Tailwind 类与内联样式两种写法），商品卡片.tsx 第 75 行现在正确读出字重 700、字族 DdmcSans，20px/20px/700 精确对应既有变量 text.price.20（普查取值变为 DdmcSans|700|20|20|0，状态 exact），不再需要例外覆盖。这条例外收窄为只覆盖剩下的 1 次出现：设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564——与 price-28 同理，是 design-context.ts 适配器里同一类问题，超出本轮修复范围，留作后续修复；期间仍代为决定归并到 text.price.20。",
-      "ref": ".superpowers/sdd/2026-09-26-phase2-tokens/task-5-fix1-report.md",
-      "digest": "23e31b95fcc9",
-      "detail": "1 组取值（group=typography）：unknown|400|20|20|0×1（仅剩设计上下文「新版-商卡价格」节点 I23635:9008;6804:26564；ddds 源码侧的同类问题已在 fix round 2 修复，商品卡片.tsx:75 现在读出 DdmcSans|700|20|20|0，精确命中 text.price.20）；归并到 text.price.20",
-      "values": [
-        {
-          "group": "typography",
-          "key": "unknown|400|20|20|0"
         }
       ],
       "status": "accepted",
