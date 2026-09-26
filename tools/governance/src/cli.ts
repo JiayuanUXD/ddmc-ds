@@ -8,6 +8,8 @@ import {
 } from './pending.js'
 import { SEEDS } from './seeds.js'
 
+const DECISION_STATUS_ZH: Record<'accepted' | 'rejected' | 'modified', string> = { accepted: '已接受', rejected: '已推翻', modified: '已修改' }
+
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const STATUSES: DecisionStatus[] = ['accepted', 'rejected', 'modified']
 const OPTIONS = {
@@ -89,7 +91,10 @@ export function run(
         }
         if (delegatedAwaitingRatification.length > 0) {
           out.log(`阶段 ${phase} 有 ${delegatedAwaitingRatification.length} 条代为决定、待设计负责人追认：`)
-          for (const d of delegatedAwaitingRatification) out.log(`  - ${d.id}  ${d.title}：${d.summary}（见 ${d.ref}）`)
+          for (const d of delegatedAwaitingRatification) {
+            const note = d.note.trim().length > 0 ? `；说明：${d.note}` : ''
+            out.log(`  - ${d.id}（当前状态：${DECISION_STATUS_ZH[d.status]}${note}）  ${d.title}：${d.summary}（见 ${d.ref}）`)
+          }
         }
         for (const drifted of drift) {
           out.log(

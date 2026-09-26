@@ -30,7 +30,7 @@
       "phase": 2,
       "kind": "rule",
       "title": "例外清单确认",
-      "summary": "final-fix-C（C7）按 Track B 修复适配器后重跑的普查（governance/census/2026-09-26-proxy-3/）核对过一遍：删除了字号读作 0 的例外（新普查已不再产生这个读数误差）；推翻了灵魂菜谱食材插画色例外（重新核对确认是界面 UI 颜色，改按未来组件变量处理，Track D 补充 soul-recipe.* 变量）；227px 间距例外的理由改成更谨慎的表述（原「自动布局两端对齐派生值」缺乏证据，改为「导出时固化的具体像素值」）；归并到 radius.full 的圆角例外按真实计数更正（100px 一档从 11 次改为 8 次）。现存 5 组例外（跨 17 个取值、共 33 次出现，见 governance/decisions/phase-2.json 中 kind: \"exception\" 的记录、governance/evidence/phase-2-exceptions.md 的中文证据文档，每条都写明取值、理由与出处）：文字样式行高为 auto（11 组取值、19 次）、归并到 radius.full 的有限数值圆角（3 组、10 次）、227px 间距是导出时固化的具体像素值（1 次）、透明度 0 的二元可见性开关（1 组、2 次出现）、疯抢价标签底色归并到 color.red.50（ΔE2000=2.19，1 次）。设计负责人可逐条推翻，推翻的取值转为设计变量。",
+      "summary": "阶段 2 代为决定登记的覆盖率例外需要设计负责人逐条确认：当前有效的例外以 governance/decisions/phase-2.json 中 kind: \"exception\" 且最新决定为 accepted 的记录为准（pnpm governance check --phase 2 的「代为决定、待设计负责人追认」一节会列出它们及当前状态），每条的取值、理由与出处写在 governance/evidence/phase-2-exceptions.md。这里不写具体组数与次数，避免随清单更新而过时；最新的例外占比见最新普查目录 coverage.md 的「按层级」一节。设计负责人可以用 pnpm governance resolve <id> --status rejected --note … 推翻任意一条，推翻的取值转为设计变量。",
       "ref": "governance/evidence/phase-2-exceptions.md"
     },
     {
