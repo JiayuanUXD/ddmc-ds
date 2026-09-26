@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { colorKey, colorValue } from '../src/color.js'
+import { toTypography } from '../src/extract/text.js'
 import { parseDesignContext } from '../src/proxy/design-context.js'
 import type { FigmaNode } from '../src/types.js'
 
@@ -302,5 +303,146 @@ describe('parseDesignContext — Fix round 2：祖先字重/字族继承', () =>
     expect(inherited?.style).toMatchObject({ fontFamily: 'DdmcFont', fontWeight: 700 })
     expect(own?.style).toMatchObject({ fontFamily: 'DdmcFont', fontWeight: 500 }) // 自己的 Medium，不被祖先的 Bold 覆盖
     expect(uncle?.style?.fontWeight).toBeUndefined() // 不是「价格」的子节点，不应该继承到 700
+  })
+})
+
+describe('parseDesignContext — final-fix-B1：完整文字上下文继承（字号/行高/字距/颜色）', () => {
+  // 摘自 019-18716-9848-agent-a397ac.txt:73-89（品控溯源节点履历，即 final-fix-B.md 举例的 25708:142969–73）：
+  // 父节点 25708:142968 自己声明了字族/字号/颜色，5 个子节点各自只有 flex 布局类、没有任何文字类，
+  // 文字（"产地采收"等）通过没有 id 的内层 <p> 提供行高。此前 FontCtx 只继承字重/字族，子节点拿不到
+  // 字号，toTypography 因为 fontSize undefined 直接返回 null，这些文字节点在普查里整体消失
+  // （extract/text.ts:13）；同时 25708:142968 自己的 text-[#4d4d4d] 被当成 fill 记到容器上（:327-333）。
+  it('字号、颜色随字重/字族一起从声明了文字样式的祖先继承到子节点', () => {
+    const text = `
+      <div className="[word-break:break-word] content-stretch flex font-['PingFang_SC:Regular'] items-center justify-between leading-[0] not-italic relative shrink-0 text-[#4d4d4d] text-[12px] w-full whitespace-nowrap" data-node-id="25708:142968">
+        <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142969">
+          <p className="leading-[16px]">产地采收</p>
+        </div>
+        <div className="flex flex-col justify-center relative shrink-0" data-node-id="25708:142970">
+          <p className="leading-[16px]">供应商发货</p>
+        </div>
+      </div>
+    `
+    const [root] = parseDesignContext(text, '019.txt')
+    // 容器自己：仍是 FRAME（有真实子节点），不应该因为 text-[#4d4d4d] 产生自己的 fill
+    expect(root.type).toBe('FRAME')
+    expect(root.fills ?? []).toHaveLength(0)
+
+    const first = find(root.children ?? [], '25708:142969')
+    const second = find(root.children ?? [], '25708:142970')
+    expect(first?.type).toBe('TEXT')
+    expect(first?.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 12, lineHeightPx: 16 })
+    expect(fillKey(first)).toBe('#4D4D4D')
+    expect(second?.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 12, lineHeightPx: 16 })
+    expect(fillKey(second)).toBe('#4D4D4D')
+    // toTypography 不再因为缺字号返回 null
+    expect(toTypography(first!.style!)).not.toBeNull()
+  })
+
+  it('文字上下文同样穿过没有 data-node-id 的透明祖先（合成用例，隔离验证透明层不阻断继承）', () => {
+    const text = `
+      <div className="text-[#333333] text-[14px] font-['PingFang_SC:Regular']" data-node-id="1:10">
+        <div className="flex">
+          <p data-node-id="1:11">继承透明祖先</p>
+        </div>
+      </div>
+    `
+    const [root] = parseDesignContext(text, 'x.txt')
+    const leaf = find(root.children ?? [], '1:11')
+    expect(leaf?.type).toBe('TEXT')
+    expect(leaf?.style).toMatchObject({ fontFamily: 'PingFang SC', fontSize: 14 })
+    expect(fillKey(leaf)).toBe('#333333')
+  })
+})
+
+describe('parseDesignContext — final-fix-B1：混合样式文字（styleOverrideTable）', () => {
+  // 摘自 045-25708-143256-agent-aade49.txt:18-21（图文详情「生产日期」行）：容器 <p> 用 text-[0px] 占位
+  // （真正的字号/行高分别在两个没有 id 的 <span> 上），此前 span 被当成透明元素、只吸收 leading，
+  // text-[0px] 又被无条件记成假的 0 号字（:575-581）。修复：0px 不记，多个 span 分别落到第一个 run
+  // 合并进基础样式、其余进 styleOverrideTable（提取器已经会读 styleOverrideTable）。
+  it('容器 text-[0px] 不产生假字号；两个 span run 分别成为基础样式与 styleOverrideTable 一条覆盖', () => {
+    const text = `
+      <p className="[word-break:break-word] font-['PingFang_SC:Regular'] leading-[0] not-italic relative shrink-0 text-[#1a1a1a] text-[0px] w-[249px]" data-node-id="I25708:143257;10788:29961">
+        <span className="leading-[16px] text-[14px]">2022年12月01日</span>
+        <span className="leading-[16px] text-[#808080] text-[12px]">（时间以实物为准）</span>
+      </p>
+    `
+    const [node] = parseDesignContext(text, '045.txt')
+    expect(node.type).toBe('TEXT')
+    // 基础样式：容器的字族/颜色 + 第一个 span 的字号/行高（不是假的 0）
+    expect(node.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 14, lineHeightPx: 16 })
+    expect(fillKey(node)).toBe('#1A1A1A')
+    expect(toTypography(node.style!)?.fontSize).toBe(14)
+
+    // 第二个 span 作为 styleOverrideTable 的一条覆盖：自己的字号/颜色，与基础样式合并后是不同的文字样式
+    const overrides = Object.values(node.styleOverrideTable ?? {})
+    expect(overrides).toHaveLength(1)
+    const merged = toTypography({ ...node.style, ...overrides[0] })
+    expect(merged).toMatchObject({ fontSize: 12, lineHeight: 16 })
+    expect(merged).not.toEqual(toTypography(node.style!))
+    const overrideColor = overrides[0]!.fills?.[0]?.color
+    expect(overrideColor && colorKey(colorValue(overrideColor, 1))).toBe('#808080')
+  })
+
+  // 摘自 095-18716-9531-agent-a292fd.txt:50-54（好评率，3 个 span，第 3 个还换了字族）
+  it('三个 span run：第一个并入基础样式，其余两个各自成为 styleOverrideTable 条目', () => {
+    const text = `
+      <p className="[word-break:break-word] font-['PingFang_SC:Semibold'] leading-[0] not-italic relative shrink-0 text-[#00b740] text-[0px] whitespace-nowrap" data-node-id="25708:143104">
+        <span className="leading-[18px] text-[12px]">近1个月好评</span>
+        <span className="leading-[18px] text-[12px] tracking-[3px]">率</span>
+        <span className="font-['DdmcSans:Medium'] leading-[18px] text-[13px]">99.9%</span>
+      </p>
+    `
+    const [node] = parseDesignContext(text, '095.txt')
+    expect(node.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 600, fontSize: 12, lineHeightPx: 18 })
+    const overrides = Object.values(node.styleOverrideTable ?? {})
+    expect(overrides).toHaveLength(2)
+    expect(overrides.some((o) => o.letterSpacing === 3)).toBe(true)
+    expect(overrides.some((o) => o.fontFamily === 'DdmcSans' && o.fontWeight === 500 && o.fontSize === 13)).toBe(true)
+  })
+})
+
+describe('parseDesignContext — final-fix-B1：按边描边', () => {
+  // 摘自 045-25708-143256-agent-aade49.txt:7（图文详情「标题」行）：border-b（不带方括号，Tailwind 默认 1px）
+  // 此前完全不识别（:267-280），描边宽度、颜色都丢失
+  it('裸 border-b 记为 1px 描边，颜色取自同节点的 border-[hex]', () => {
+    const text = `<div className="border-[#e6e6e6] border-b border-dashed content-stretch flex flex-col items-start pb-[12px] relative shrink-0 w-[339px]" data-node-id="I25708:143257;10788:29936" data-name="标题"></div>`
+    const [node] = parseDesignContext(text, '045.txt')
+    expect(node.strokeWeight).toBe(1)
+    expect(fillKey({ ...node, fills: node.strokes } as FigmaNode)).toBe('#E6E6E6')
+  })
+
+  // 摘自 054-23635-8904-agent-aade49.txt:478（促销信息）：三个方向各带 [0.5px]，颜色是 rgba 字面量
+  it('border-b-[0.5px]/border-r-[0.5px]/border-t-[0.5px] 记为 0.5px 描边，颜色取自 border-[rgba(...)]', () => {
+    const text = `<div className="border-[rgba(255,51,51,0.3)] border-b-[0.5px] border-r-[0.5px] border-solid border-t-[0.5px] content-stretch flex items-center justify-center px-[3px] py-px relative rounded-br-[3px] rounded-tr-[3px] shrink-0" data-node-id="I23635:9004;4079:55516;1161:21760" data-name="促销信息"></div>`
+    const [node] = parseDesignContext(text, '054.txt')
+    expect(node.strokeWeight).toBe(0.5)
+    const strokeColor = node.strokes?.[0]?.color
+    expect(strokeColor && colorKey(colorValue(strokeColor, node.strokes![0].opacity ?? 1))).toBe('#FF3333@0.3')
+  })
+})
+
+describe('parseDesignContext — final-fix-B1：条件 id', () => {
+  // 摘自 048-23635-8904-agent-aade49.txt:234（标题前标签右侧文字）：用 id={is2 ? "node-A" : "node-B"}
+  // 代替 data-node-id，此前一律当透明元素（:553），className 是字面量、本该能提取的文字样式全部丢失
+  it('id={cond ? "node-A" : "node-B"} 取第一个字面量分支的节点 id，className 正常解析', () => {
+    const text = `
+      <p className="[word-break:break-word] flex-[1_0_0] font-['PingFang_SC:Regular'] leading-[14px] min-w-px not-italic relative text-[#1a1a1a] text-[12px] whitespace-pre-wrap" id={is2 ? "node-23635_8982" : "node-23635_8978"}>
+        请改为商品真实标题
+      </p>
+    `
+    const [node] = parseDesignContext(text, '048.txt')
+    expect(node.id).toBe('23635:8982')
+    expect(node.type).toBe('TEXT')
+    expect(node.style).toMatchObject({ fontFamily: 'PingFang SC', fontWeight: 400, fontSize: 12, lineHeightPx: 14 })
+    expect(fillKey(node)).toBe('#1A1A1A')
+  })
+
+  // id 表达式里的字面量不是「node-数字_数字」形状时（与真实语料里 data-node-id 的格式不符），
+  // 不强行拼出一个 id——宁可保持透明，也不要记错数据
+  it('id 表达式的字面量不是 node-数字_数字 形状时，无法判定，保持透明', () => {
+    const text = `<div className="relative" id={cond ? "foo" : "bar"}></div>`
+    const [node] = parseDesignContext(text, 'x.txt')
+    expect(node).toBeUndefined()
   })
 })

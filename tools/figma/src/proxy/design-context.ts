@@ -217,16 +217,41 @@ function ensureStyle(node: FigmaNode): FigmaTypeStyle {
 
 const CORNER_SIDES: Record<string, number[]> = { t: [0, 1], b: [2, 3], l: [0, 3], r: [1, 2], tl: [0], tr: [1], br: [2], bl: [3] }
 
-/** 只吸收「没有 data-node-id 的内层元素」里与行高相关的类名——其余属性一律不冒泡，避免把变体切换包装层的样式错记到祖先节点上 */
-function applyBubbleToken(node: FigmaNode, token: string): void {
-  const m = /^leading-\[(.+)\]$/.exec(token)
-  if (!m) return
-  const px = parsePx(m[1])
-  if (px !== null && px > 0) ensureStyle(node).lineHeightPx = px
-}
-
-function applyBubbleClasses(node: FigmaNode, className: string): void {
-  for (const token of className.split(/\s+/).filter(Boolean)) applyBubbleToken(node, token)
+/**
+ * final-fix-B1（混合样式文字）：解析「没有 data-node-id 的内层元素」（典型是 <span>/<p> 文字运行段）
+ * 自己的 class 列表，只挑与文字直接相关的几个属性——行高、字号、字距、字族/字重、颜色——组成一个
+ * 局部样式片段（run）。只认这几类是因为这类内层元素在真实语料里就是拿来切分文字样式的（Figma 混排
+ * 文本导出成多个 <span>），其余属性（flex 布局、间距等）一律不识别，避免把变体切换包装层的样式错记
+ * 到祖先节点上——与此前 applyBubbleToken 只认 leading 的保守原则一致，只是把"文字相关"的范围从单一
+ * 行高扩到了完整的文字样式子集。
+ */
+function parseRunClasses(className: string): FigmaTypeStyle {
+  const style: FigmaTypeStyle = {}
+  for (const token of className.split(/\s+/).filter(Boolean)) {
+    let m: RegExpExecArray | null
+    if ((m = /^text-\[(.+)\]$/.exec(token))) {
+      const px = parsePx(m[1])
+      if (px !== null && px > 0) style.fontSize = px
+      else if (px === null) {
+        const c = parseColorToken(m[1])
+        if (c) style.fills = [paint(c.color, c.bound)]
+      }
+    } else if ((m = /^text-(white|black)$/.exec(token))) {
+      const c = parseColorToken(m[1])
+      if (c) style.fills = [paint(c.color, false)]
+    } else if ((m = /^leading-\[(.+)\]$/.exec(token))) {
+      const px = parsePx(m[1])
+      if (px !== null && px > 0) style.lineHeightPx = px
+    } else if ((m = /^tracking-\[(.+)\]$/.exec(token))) {
+      const px = parsePx(m[1])
+      if (px !== null) style.letterSpacing = px
+    } else if ((m = /^font-\[['"]([^'"]+)['"]/.exec(token))) {
+      const { family, weight } = parseFontToken(m[1])
+      style.fontFamily = family
+      style.fontWeight = weight
+    }
+  }
+  return style
 }
 
 /** 把一个真实节点自身的 class 列表映射到普查字段；layout 由 detectLayout 提前一遍扫出，供内边距/间距分组用 */
@@ -279,6 +304,20 @@ function applyOwnClasses(node: FigmaNode, className: string, layout: LayoutFlags
     } else if ((m = /^border-(\d+)$/.exec(token))) {
       node.strokeWeight = Number(m[1])
 
+      // 按边描边（final-fix-B1）：border-b/border-t-[…] 等此前完全不识别；类型里没有按边描边宽度这个
+      // 字段，统一落到 strokeWeight 上（与不分边的 border-[…] 一致），颜色仍走同节点的 border-[hex] 分支
+    } else if ((m = /^border-[tblr]-\[(.+)\]$/.exec(token))) {
+      const px = parsePx(m[1])
+      if (px !== null) node.strokeWeight = px
+      else {
+        const c = parseColorToken(m[1])
+        if (c) (node.strokes ??= []).push(paint(c.color, c.bound))
+      }
+    } else if ((m = /^border-[tblr]-(\d+)$/.exec(token))) {
+      node.strokeWeight = Number(m[1])
+    } else if (/^border-[tblr]$/.test(token)) {
+      node.strokeWeight = 1
+
       // 圆角
     } else if ((m = /^rounded-\[(.+)\]$/.exec(token))) {
       const px = parsePx(m[1])
@@ -323,17 +362,22 @@ function applyOwnClasses(node: FigmaNode, className: string, layout: LayoutFlags
         else node.counterAxisSpacing = px
       }
 
-      // 文字：字号 / 颜色（同一个 text-[…] 语法身兼二职，用内容形态区分）
+      // 文字：字号 / 颜色（同一个 text-[…] 语法身兼二职，用内容形态区分）。final-fix-B1：
+      // 1) 字号加 px>0 保护——text-[0px] 是「多段混排文字」的占位值（配合子级 span 分别定字号），
+      //    不是真的 0 号字，与 leading-[0] 的占位保护同理；
+      // 2) 颜色不再直接推进 node.fills（那样会把祖先容器上的文字色误记成它的背景填充，:327-333），
+      //    改存到 style.fills——只有这个节点最终确实是文字叶子时才会被提升为 node.fills（见 finalizeTextStyle），
+      //    容器本身（有真实子节点）永远不会因为这行 text-[…] 产生自己的 fill
     } else if ((m = /^text-\[(.+)\]$/.exec(token))) {
       const px = parsePx(m[1])
-      if (px !== null) ensureStyle(node).fontSize = px
-      else {
+      if (px !== null && px > 0) ensureStyle(node).fontSize = px
+      else if (px === null) {
         const c = parseColorToken(m[1])
-        if (c) (node.fills ??= []).push(paint(c.color, c.bound))
+        if (c) ensureStyle(node).fills = [paint(c.color, c.bound)]
       }
     } else if ((m = /^text-(white|black)$/.exec(token))) {
       const c = parseColorToken(m[1])
-      if (c) (node.fills ??= []).push(paint(c.color, false))
+      if (c) ensureStyle(node).fills = [paint(c.color, false)]
     } else if ((m = /^leading-\[(.+)\]$/.exec(token))) {
       const px = parsePx(m[1])
       if (px !== null && px > 0) ensureStyle(node).lineHeightPx = px
@@ -487,15 +531,23 @@ function extractStyle(attrs: string): string | undefined {
 // ─── 构树：只有带字面量 data-node-id 的元素才成为普查节点；其余元素透明，仅供文本/行高冒泡与继续向下遍历 ───
 
 /**
- * Fix round 2：祖先字重（可选带字族）继承上下文，与 ddds-source.ts 的同名概念一致——那边是 JSX 祖先，
- * 这里是「带 data-node-id 的祖先节点」，但规则相同：自己声明的优先，否则沿用祖先；weight/family
- * 未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。导出给 ddds-source.ts
- * 复用，两个适配器对「祖先」的定义不同（一个按 JSX 嵌套、一个按 data-node-id 节点），但继承规则
- * 本身是同一个概念，用同一个类型与空值常量能少一处重复。
+ * Fix round 2 → final-fix-B1：祖先文字上下文继承，与 ddds-source.ts 的同名概念一致——那边是 JSX 祖先，
+ * 这里是「带 data-node-id 的祖先节点或透明包装层」，但规则相同：自己声明的优先，否则沿用祖先；某个
+ * 字段未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。final-fix-B1 把 Fix round 2
+ * 时只有 weight/family 的上下文，扩到完整的文字上下文（字号、行高、字距、颜色），修复子节点因为没有
+ * 自己的字号/颜色类而在 toTypography 里判空消失、以及容器自己的文字色被错记成 fill 这两个问题
+ * （final-fix-B.md B1）。颜色用 FigmaTypeStyle.fills 表示（与「节点自己声明」的 style.fills 同构），
+ * 只有确定这个节点最终是文字叶子时才会被提升为节点级的 node.fills（见 finalizeTextStyle），容器节点
+ * （有真实子节点）永远不会因为继承或自己声明的文字色产生一条 fill。导出给 ddds-source.ts 复用，两个
+ * 适配器对「祖先」的定义不同，但继承规则本身是同一个概念，用同一个类型能少一处重复。
  */
 export interface FontCtx {
   weight?: number
   family?: string
+  fontSize?: number
+  lineHeightPx?: number
+  letterSpacing?: number
+  fills?: FigmaPaint[]
 }
 export const EMPTY_FONT_CTX: FontCtx = {}
 
@@ -503,8 +555,15 @@ interface Frame {
   tagName: string
   node: FigmaNode | null
   text: string[]
-  /** 这个节点自己（若是真实节点）与其子孙元素应该继承的字重/字族——自己没有声明就沿用外层传入的 */
+  /** 这个节点自己（若是真实节点）与其子孙元素应该继承的文字上下文——自己没有声明就沿用外层传入的 */
   ctx: FontCtx
+  /**
+   * final-fix-B1（混合样式文字）：没有 data-node-id 的直接内层元素（<span> 一类文字运行段）自己声明的
+   * 文字样式片段，按遇到的顺序收集。只有这个 Frame 最终确定是文字叶子时才会用到（finalizeTextStyle）：
+   * 第一个 run 并入基础样式（对应 Figma 真实数据里"base style = 首段文字样式"的语义），其余的进
+   * styleOverrideTable（提取器 extract/text.ts、extract/paint.ts 已经会读这张表）。
+   */
+  runs: FigmaTypeStyle[]
 }
 
 function nearestReal(stack: Frame[]): Frame | undefined {
@@ -512,12 +571,55 @@ function nearestReal(stack: Frame[]): Frame | undefined {
   return undefined
 }
 
-/** 把祖先继承来的字重/字族兜底到节点自己的样式上——只在节点自己没有声明时才用，节点自己声明的（已经写在 style 里）优先且不会被覆盖 */
-function applyFontCtx(node: FigmaNode, ctx: FontCtx): void {
-  if (ctx.weight === undefined && ctx.family === undefined) return
+/** run 的字段逐个覆盖到 style 上——run 比节点自己声明的、以及祖先继承来的都更具体（离文字最近），只在 run 有声明时才覆盖 */
+function overlayRun(style: FigmaTypeStyle, run: FigmaTypeStyle): void {
+  if (run.fontSize !== undefined) style.fontSize = run.fontSize
+  if (run.lineHeightPx !== undefined) style.lineHeightPx = run.lineHeightPx
+  if (run.letterSpacing !== undefined) style.letterSpacing = run.letterSpacing
+  if (run.fontFamily !== undefined) style.fontFamily = run.fontFamily
+  if (run.fontWeight !== undefined) style.fontWeight = run.fontWeight
+}
+
+/**
+ * 文字叶子最终定型：先用祖先上下文兜底节点自己没声明的字段，再叠加第一个 run（如果有）作为基础样式
+ * 的一部分，其余 run 各自进 styleOverrideTable。颜色（node.fills）优先级：第一个 run 自己的颜色 >
+ * 节点自己声明或继承来的颜色；只在 node.fills 还是空的时候才赋值——backgroundImage 渐变
+ * （applyStyle 已经写好的 node.fills）不会被这里覆盖掉。
+ */
+function finalizeTextStyle(node: FigmaNode, ctx: FontCtx, runs: FigmaTypeStyle[]): void {
   const style = ensureStyle(node)
   if (style.fontWeight === undefined && ctx.weight !== undefined) style.fontWeight = ctx.weight
   if (style.fontFamily === undefined && ctx.family !== undefined) style.fontFamily = ctx.family
+  if (style.fontSize === undefined && ctx.fontSize !== undefined) style.fontSize = ctx.fontSize
+  if (style.lineHeightPx === undefined && ctx.lineHeightPx !== undefined) style.lineHeightPx = ctx.lineHeightPx
+  if (style.letterSpacing === undefined && ctx.letterSpacing !== undefined) style.letterSpacing = ctx.letterSpacing
+  const ownOrInheritedFills = style.fills ?? ctx.fills
+
+  const [first, ...rest] = runs
+  if (first) overlayRun(style, first)
+  const resolvedFills = first?.fills ?? ownOrInheritedFills
+  if ((!node.fills || node.fills.length === 0) && resolvedFills) node.fills = resolvedFills
+
+  if (rest.length > 0) {
+    const table: Record<string, FigmaTypeStyle> = {}
+    rest.forEach((r, i) => (table[String(i)] = r))
+    node.styleOverrideTable = table
+  }
+}
+
+/**
+ * final-fix-B1（条件 id）：元素用 `id={cond ? "node-A_B" : "node-C_D"}` 代替 data-node-id 时
+ * （常见于变体切换组件，两个分支对应设计里两个不同状态各自的真实节点），此前一律当透明元素处理，
+ * 元素自己的样式类全部丢失。这里只在「形状可以确认」时才提取：从 `id={...}` 里找出所有带引号的
+ * 字符串候选，要求全部形如 `node-<数字>_<数字>`（与真实语料 data-node-id 的转换关系一致）——全部
+ * 满足才算"无歧义"，取第一个分支；不满足（有非字面量分支、或字面量不是这个形状）时不猜测，保持透明。
+ */
+function extractConditionalNodeId(attrs: string): string | undefined {
+  const m = /\bid=\{([^}]*)\}/.exec(attrs)
+  if (!m) return undefined
+  const literals = [...m[1].matchAll(/"([^"]*)"/g)].map((x) => x[1])
+  if (literals.length === 0 || !literals.every((l) => /^node-\d+_\d+$/.test(l))) return undefined
+  return literals[0]!.replace(/^node-(\d+)_(\d+)$/, '$1:$2')
 }
 
 /**
@@ -533,7 +635,7 @@ export function parseDesignContext(text: string, fileLabel: string): FigmaNode[]
     const hasText = frame.text.join('').trim().length > 0
     if (hasText) {
       node.type = 'TEXT'
-      applyFontCtx(node, frame.ctx)
+      finalizeTextStyle(node, frame.ctx, frame.runs)
     }
   }
 
@@ -549,12 +651,13 @@ export function parseDesignContext(text: string, fileLabel: string): FigmaNode[]
       continue
     }
 
-    // open / selfclose：共用同一套属性解析
-    const id = extractAttr(tok.attrs, 'data-node-id')
+    // open / selfclose：共用同一套属性解析。final-fix-B1：没有字面量 data-node-id 时，再尝试从
+    // id={cond ? "node-…" : …} 这种条件表达式里取一个无歧义的节点 id（见 extractConditionalNodeId）
+    const id = extractAttr(tok.attrs, 'data-node-id') ?? extractConditionalNodeId(tok.attrs)
     const name = extractAttr(tok.attrs, 'data-name')
     const className = extractClassName(tok.attrs)
     const styleRaw = extractStyle(tok.attrs)
-    // Fix round 2：外层传入的祖先字重/字族上下文——栈顶就是当前最近的封闭元素（无论是否真实节点），
+    // Fix round 2：外层传入的祖先文字上下文——栈顶就是当前最近的封闭元素（无论是否真实节点），
     // 栈为空说明在根层级，没有任何祖先可继承
     const parentCtx = stack.length > 0 ? stack[stack.length - 1]!.ctx : EMPTY_FONT_CTX
 
@@ -563,21 +666,31 @@ export function parseDesignContext(text: string, fileLabel: string): FigmaNode[]
       const layout = detectLayout(className.split(/\s+/))
       if (className) applyOwnClasses(node, className, layout)
       if (styleRaw) applyStyle(node, styleRaw)
-      // 自己声明的字重/字族优先，否则沿用祖先传入的；这个 ctx 既用来兜底节点自己（finalizeText 里，
+      // 自己声明的优先，否则沿用祖先传入的；这个 ctx 既用来兜底节点自己（finalizeText 里，
       // 如果它最终是文字叶子），也继续传给它自己的子孙元素
-      const ctx: FontCtx = { weight: node.style?.fontWeight ?? parentCtx.weight, family: node.style?.fontFamily ?? parentCtx.family }
+      const ctx: FontCtx = {
+        weight: node.style?.fontWeight ?? parentCtx.weight,
+        family: node.style?.fontFamily ?? parentCtx.family,
+        fontSize: node.style?.fontSize ?? parentCtx.fontSize,
+        lineHeightPx: node.style?.lineHeightPx ?? parentCtx.lineHeightPx,
+        letterSpacing: node.style?.letterSpacing ?? parentCtx.letterSpacing,
+        fills: node.style?.fills ?? parentCtx.fills,
+      }
       const parent = nearestReal(stack)
       if (parent) (parent.node!.children ??= []).push(node)
       else roots.push(node)
-      const frame: Frame = { tagName: tok.name, node, text: [], ctx }
+      const frame: Frame = { tagName: tok.name, node, text: [], ctx, runs: [] }
       if (tok.kind === 'selfclose') finalizeText(frame, node)
       else stack.push(frame)
     } else {
-      // 透明元素：只吸收行高一类会冒泡的类名，继续维持标签嵌套栈以保证配对正确；
-      // 透明元素自己不声明字重/字族（真实语料里没有这种写法），原样传递祖先的 ctx
+      // 透明元素：只吸收文字相关的 run 样式（parseRunClasses），继续维持标签嵌套栈以保证配对正确；
+      // 透明元素自己不声明文字上下文（真实语料里没有这种写法），原样传递祖先的 ctx
       const target = nearestReal(stack)
-      if (target?.node && className) applyBubbleClasses(target.node, className)
-      if (tok.kind === 'open') stack.push({ tagName: tok.name, node: null, text: [], ctx: parentCtx })
+      if (target?.node && className) {
+        const run = parseRunClasses(className)
+        if (Object.keys(run).length > 0) target.runs.push(run)
+      }
+      if (tok.kind === 'open') stack.push({ tagName: tok.name, node: null, text: [], ctx: parentCtx, runs: [] })
     }
   }
 
