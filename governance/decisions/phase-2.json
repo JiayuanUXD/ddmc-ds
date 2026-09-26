@@ -484,6 +484,50 @@
       "note": "",
       "decidedAt": "2026-09-26",
       "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.component-scoped-values-outside-category-matching",
+      "phase": 2,
+      "kind": "exception",
+      "title": "组件专有取值已有对应变量，但覆盖率工具的类别比对规则不含组件层——登记为例外",
+      "summary": "以下 7 组取值在普查里判未覆盖，但逐条核对后发现设计变量清单里已经有精确对应的组件层变量——未覆盖只是因为覆盖率命令按架构设计（tools/figma/src/coverage.ts 的既有规则）：spacing/radius 类别只与 space.*/radius.* 语义阶梯比较，不含组件专有的一次性 dimension 值；opacity 类别只与 opacity.* 比较，不含组件层 number 类型变量；gradient 类别只与 $type: gradient 的变量比较，不会跨类型匹配到 $type: color 的变量（其中 3 条本身是「两个色标同色」的伪渐变，final-fix A4 已经把对应变量从 gradient 改成 color 类型）。这不是缺变量，是覆盖率工具的既定类别边界，代为决定登记为例外，不重复新增变量。",
+      "ref": "governance/evidence/phase-2-exceptions.md#component-scoped-values-outside-category-matching",
+      "digest": "07ce37a7ce51",
+      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（quality-traceability.card-bg-gradient-1，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90 ×1（today-frenzy.module-bg-base，$type 已改为 color）；spacing 60 ×2（tab.padding-x-two-col=60px）；spacing 69 ×1（product-card.image-tag-right-gap=69px）；spacing 78 ×1（coupon-card.content-padding-right-with-button=78px）；opacity 0.3 ×1（review-area.star-empty-opacity=0.3）。",
+      "values": [
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90"
+        },
+        {
+          "group": "spacing",
+          "key": "60"
+        },
+        {
+          "group": "spacing",
+          "key": "69"
+        },
+        {
+          "group": "spacing",
+          "key": "78"
+        },
+        {
+          "group": "opacity",
+          "key": "0.3"
+        }
+      ],
+      "status": "rejected",
+      "note": "阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/number 组件值，按 componentMap 归属，与颜色/文字/阴影/渐变已有的分档一致）；渐变类别新增全部色标同色的伪渐变退回按颜色比对。本例外登记的 7 条取值（gradient #000000@0.6×2、gradient #FFFFFF@0.4×2、gradient #FFFFFF:0,1×1、spacing 60×2、spacing 69×1、spacing 78×1、opacity 0.3×1，合计 10 次出现）重算后全部变为精确命中对应组件层变量：quality-traceability.title-gradient-overlay/card-bg-gradient-1、color.bg.card（今日疯抢纯白底，命中语义色优先于组件层）、tab.padding-x-two-col、product-card.image-tag-right-gap、coupon-card.content-padding-right-with-button、review-area.star-empty-opacity。重跑 pnpm tokens:coverage（governance/census/2026-09-26-proxy-5，总体覆盖率仍 99.7%=1813/1819，例外覆盖出现次数 53→41）确认没有任何取值再依赖本例外，撤销。",
+      "decidedAt": "2026-09-27",
+      "decidedBy": "主会话（代为决定）"
     }
   ]
 }

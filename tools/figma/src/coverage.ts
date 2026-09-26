@@ -238,6 +238,17 @@ function bestGroup<T>(candidates: Candidate<T>[], diffOf: (c: Candidate<T>) => n
   return best === null ? null : { paths, diff: best }
 }
 
+/**
+ * 阶段 3 任务 4 需求 1：一条渐变取值的全部色标（含透明度）是否完全同色——这种"伪渐变"视觉与语义上
+ * 就是纯色，只是 ddds/设计上下文源码里为了跟另一层渐变用 CSS 逗号语法叠加在同一个 background 上，
+ * 才字面上写成了两个（或更多）色标位置不同、颜色相同的渐变。是就返回这个纯色（供退回按颜色比对），
+ * 不是（真正的多色渐变）返回 null。 */
+function soleColorOfGradient(v: GradientValue): ColorValue | null {
+  const first = v.stops[0]?.color
+  if (!first) return null
+  return v.stops.every((s) => s.color.hex === first.hex && s.color.alpha === first.alpha) ? first : null
+}
+
 function matchColorTiered(v: ColorValue, tiers: Candidate<ColorValue>[][], rules: SnapRules): Verdict {
   const targetKey = colorKey(v)
   for (const tier of tiers) {
@@ -295,11 +306,26 @@ function matchTypographyTiered(v: TypographyValue, tiers: Candidate<TypographyVa
   return NO_MATCH
 }
 
-function matchNumeric(v: number, candidates: Candidate<number>[], rule: NumericRule): Verdict {
-  const group = bestGroup(candidates, (c) => round2(Math.abs(c.value - v)))
-  if (!group) return NO_MATCH
-  if (group.diff === 0) return { status: 'exact', tokens: group.paths, distance: 0 }
-  if (rule.mode === 'abs' && group.diff <= rule.max + EPS) return { status: 'snapped', tokens: group.paths, distance: group.diff }
+/**
+ * 数值类比对（间距/圆角/描边宽度/透明度/模糊）：分档版本，语义阶梯优先于组件层（同
+ * matchColorTiered/matchTypographyTiered/matchExactKeyTiered 的既定分档结构——每个档位都完整走一遍
+ * exact 再走一遍 snapped，先有命中的档位赢，不同档位不比较谁的差距更小）。
+ *
+ * 阶段 3 任务 4 需求 1：间距/圆角/透明度新增组件层候选档位（一次性 dimension/number 组件值，按
+ * componentMap 归属限定），替代例外 exception.component-scoped-values-outside-category-matching；
+ * 描边宽度/模糊仍然只传语义阶梯这一个档位（tiers 长度为 1），行为与原 matchNumeric 完全一致
+ * （单档时，"每个档位都走一遍 exact 再走一遍 snapped" 退化成原来的"先看 diff 是否为 0，否则按
+ * 容差归并"，见本文件 tools/figma/test/coverage.test.ts 全量测试零改动通过的验证）。
+ */
+function matchNumericTiered(v: number, tiers: Candidate<number>[][], rule: NumericRule): Verdict {
+  for (const tier of tiers) {
+    const exact = tier.filter((c) => round2(Math.abs(c.value - v)) === 0).map((c) => c.path)
+    if (exact.length > 0) return { status: 'exact', tokens: exact, distance: 0 }
+  }
+  for (const tier of tiers) {
+    const group = bestGroup(tier, (c) => round2(Math.abs(c.value - v)))
+    if (group && rule.mode === 'abs' && group.diff <= rule.max + EPS) return { status: 'snapped', tokens: group.paths, distance: group.diff }
+  }
   return NO_MATCH
 }
 
@@ -461,6 +487,16 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
   const radiusTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'radius').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const blurTokens: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && topSegment(t.path) === 'blur').map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
   const opacityTokens: Candidate<number>[] = usable.filter((t) => t.type === 'number' && topSegment(t.path) === 'opacity').map((t) => ({ path: t.path, value: tokenNumberValue(t) }))
+  // 阶段 3 任务 4 需求 1：间距/圆角/透明度的组件层候选——组件专有的一次性 dimension/number 取值
+  // （路径首段是组件 kebab 名，不是 space/radius/opacity），按这条取值的出处限定（componentMap），
+  // 替代例外 exception.component-scoped-values-outside-category-matching。不区分"这个 dimension
+  // 变量原本是间距还是圆角"（DTCG 的 $type: dimension 本身不区分，与组件层颜色/文字/阴影/渐变按
+  // $type 分类是同一件事——只有语义层才靠固定的顶层路径段 space.*/radius.*/blur.* 区分含义），
+  // 间距/圆角两个类别共用同一份组件层候选池，靠"这条取值来自 componentMap 归属到的哪个组件"
+  // 加上精确数值比对本身来避免误判，不会因为共用候选池而混淆（真实场景里一个组件不会同时有
+  // 数值相同的间距值和圆角值需要区分）。
+  const dimensionComponent: Candidate<number>[] = usable.filter((t) => t.type === 'dimension' && isComponent(t)).map((t) => ({ path: t.path, value: parsePx(t.value, t.path) }))
+  const numberComponent: Candidate<number>[] = usable.filter((t) => t.type === 'number' && isComponent(t)).map((t) => ({ path: t.path, value: tokenNumberValue(t) }))
   // fix round 1（ruling P2-R4）：描边宽度按 size.* 的全部 dimension 变量比对（既有数值阶梯
   // size.0-5/size.1/…，也有 size.icon.24 这类具名变量），不再排除在覆盖率之外。size.* 家族全部
   // 是语义/原始层，架构上不存在组件层的 size.* 变量（组件层变量的路径首段永远是组件 kebab 名，
@@ -499,13 +535,29 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         category = 'gradient'
         const componentTier = gradientComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
         verdict = matchExactKeyTiered(stat.key, [gradientSemantic, componentTier])
+        // 阶段 3 任务 4 需求 1：gradient-key 精确比对失败时，如果这条渐变取值全部色标同色（本质
+        // 是纯色，只是 ddds/设计上下文里为了跟另一层渐变用逗号语法叠加而写成了渐变），退回按该
+        // 纯色的颜色比对——复用颜色比对已有的角色优先 + componentMap 归属逻辑，不新写一套。替代
+        // 例外 exception.component-scoped-values-outside-category-matching 里的 3 条渐变值
+        // （对应的组件层变量已经在 final-fix A4 改成 $type: color，不再是 $type: gradient）。
+        if (verdict.status === null) {
+          const solid = soleColorOfGradient(stat.value as GradientValue)
+          if (solid) {
+            const roles = colorRolesFromProps(stat.props)
+            const roleTier = colorSemantic.filter((c) => roles.has(semanticColorRole(c.path)))
+            const colorComponentTier = colorComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+            verdict = matchColorTiered(solid, [roleTier, colorSemantic, colorComponentTier], rules)
+          }
+        }
         break
       }
       case 'size.strokeWeight':
         category = 'stroke'
         // fix round 2（final-fix-C C1）：strokeWeight 是 snap-rules.json 里单独一档的 exact 模式，
-        // 不再借用 size 的 ≤1px 归并（阶段方案 §3、共享 rules.strokeWeight）。
-        verdict = matchNumeric(stat.value as number, strokeTokens, rules.rules.strokeWeight)
+        // 不再借用 size 的 ≤1px 归并（阶段方案 §3、共享 rules.strokeWeight）。单档调用，行为与
+        // 原 matchNumeric 一致（阶段 3 任务 4 需求 1 明确只widen 间距/圆角/透明度/渐变四类，不含
+        // 描边宽度——size.* 家族架构上没有组件层变量，见上面 strokeTokens 定义处注释）。
+        verdict = matchNumericTiered(stat.value as number, [strokeTokens], rules.rules.strokeWeight)
         break
       case 'typography': {
         category = 'typography'
@@ -513,27 +565,35 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         verdict = matchTypographyTiered(stat.value as TypographyValue, [typographySemantic, componentTier], rules)
         break
       }
-      case 'spacing':
+      case 'spacing': {
         category = 'spacing'
-        verdict = matchNumeric(stat.value as number, spacingTokens, rules.rules.spacing)
+        const componentTier = dimensionComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchNumericTiered(stat.value as number, [spacingTokens, componentTier], rules.rules.spacing)
         break
-      case 'radius':
+      }
+      case 'radius': {
         category = 'radius'
-        verdict = matchNumeric(stat.value as number, radiusTokens, rules.rules.radius)
+        const componentTier = dimensionComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchNumericTiered(stat.value as number, [radiusTokens, componentTier], rules.rules.radius)
         break
+      }
       case 'shadow': {
         category = 'shadow'
         const componentTier = shadowComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
         verdict = matchExactKeyTiered(stat.key, [shadowSemantic, componentTier])
         break
       }
-      case 'opacity':
+      case 'opacity': {
         category = 'opacity'
-        verdict = matchNumeric(stat.value as number, opacityTokens, OPACITY_RULE)
+        const componentTier = numberComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
+        verdict = matchNumericTiered(stat.value as number, [opacityTokens, componentTier], OPACITY_RULE)
         break
+      }
       case 'blur':
         category = 'blur'
-        verdict = matchNumeric(stat.value as number, blurTokens, rules.rules.blur)
+        // 阶段 3 任务 4 需求 1 不含模糊类别（任务简报明确列的是"间距、圆角、透明度、渐变"），
+        // 单档调用，行为与原 matchNumeric 一致。
+        verdict = matchNumericTiered(stat.value as number, [blurTokens], rules.rules.blur)
         break
       default: {
         // ScaleGroup 只有 12 种取值，上面 3 个 continue 分支 + 9 个判定分支已经穷尽；这里的

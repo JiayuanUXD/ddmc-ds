@@ -51,6 +51,8 @@ const manifest: TokenManifest = {
     token({ path: 'color.icon.primary2', type: 'color', value: '#2A2A2A', label: '图标·主要2' }),
     // fix round 2（C2）：组件专属颜色变量——只有取值来源映射到 title-tag 组件时才能credit它
     token({ path: 'title-tag.color-frenzy', type: 'color', value: '#FF4D4F', label: '标题前标签·疯抢红', tier: 'component' }),
+    // 阶段 3 任务 4 需求 1：组件层的"伪渐变"（两个色标同色，本质是纯色）退回按颜色比对时应该命中的目标
+    token({ path: 'title-tag.overlay', type: 'color', value: 'rgba(0,0,0,0.6)', label: '标题前标签·遮罩层', tier: 'component' }),
     // 排除项：原始值（tier primitive）——即便取值精确相同也不能命中
     token({ path: 'raw.color-red', type: 'color', value: '#FF0000', label: '原始·红', tier: 'primitive' }),
     // 排除项：已弃用
@@ -74,10 +76,15 @@ const manifest: TokenManifest = {
     }),
 
     token({ path: 'space.9', type: 'dimension', value: '9px', label: '间距·9' }),
-    // 排除项：组件专有的一次性 dimension 值，路径前缀不是 space，不该被当成间距候选
+    // 排除项：组件专有的一次性 dimension 值，路径前缀不是 space，不该被当成间距候选（除非来源经
+    // componentMap 归属到这个组件——阶段 3 任务 4 需求 1，见下面「组件层归属」describe 块）
     token({ path: 'card.min-height', type: 'dimension', value: '15px', label: '卡片·最小高度', tier: 'component' }),
+    // 阶段 3 任务 4 需求 1：选项卡的一次性间距值（真实仓库里的 tab.padding-x-two-col=60px 同款场景）
+    token({ path: 'tab.padding-x', type: 'dimension', value: '60px', label: '选项卡·内边距', tier: 'component' }),
 
     token({ path: 'radius.8', type: 'dimension', value: '8px', label: '圆角·8' }),
+    // 阶段 3 任务 4 需求 1：组件专有的一次性圆角值，复用 title-tag 作为归属目标
+    token({ path: 'title-tag.corner', type: 'dimension', value: '22px', label: '标题前标签·圆角', tier: 'component' }),
 
     // fix round 1（ruling P2-R4）：描边宽度（size.strokeWeight）按 size.* 的 dimension 变量比对
     token({ path: 'size.0-5', type: 'dimension', value: '0.5px', label: '尺寸·0.5' }),
@@ -93,6 +100,8 @@ const manifest: TokenManifest = {
     token({ path: 'opacity.mask', type: 'number', value: 0.5, label: '透明度·遮罩' }),
     // 排除项：z 层级同为 number 类型，取值恰好等于下面「未覆盖」用例，不该被当成透明度候选
     token({ path: 'z.sticky', type: 'number', value: 0.9, label: '层级·吸顶' }),
+    // 阶段 3 任务 4 需求 1：组件层的一次性透明度值（真实仓库里 review-area.star-empty-opacity=0.3 同款场景）
+    token({ path: 'review-area.mask-opacity', type: 'number', value: 0.3, label: '评价区·遮罩透明度', tier: 'component' }),
 
     token({ path: 'blur.glass', type: 'dimension', value: '10px', label: '模糊·毛玻璃' }),
 
@@ -451,6 +460,125 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
       componentMap: { 评价区: ['review-area', 'title-tag'] },
     })
     expect(report.values[0]?.tokens).toEqual(['title-tag.color-frenzy'])
+  })
+})
+
+// 阶段 3 任务 4 需求 1：组件值在间距、圆角、透明度类别也按 componentMap 归属，替代例外
+// exception.component-scoped-values-outside-category-matching——此前这三个类别只跟固定的语义
+// 阶梯（space.*/radius.*/opacity.* 顶层路径段）比对，不含组件专有的一次性取值，即便设计变量清单
+// 里已经登记了精确对应的组件层变量也不会被找到。做法与颜色/文字/阴影/渐变已有的分档一致：语义阶梯
+// 始终优先（tier 完整走一遍 exact 再走一遍 snapped），组件层候选按来源经 componentMap 归属限定。
+describe('组件层归属（credit）：间距/圆角/透明度也按 componentMap 归属（阶段 3 任务 4 需求 1）', () => {
+  it('间距：语义阶梯没有匹配，但来源归属到的组件有精确匹配的一次性 dimension 值时命中', () => {
+    const s: ValueStat = {
+      group: 'spacing', key: '60', value: 60, count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:122', nodeName: '第122行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { 选项卡: 'tab' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'tab.padding-x' })
+  })
+
+  it('间距：来源没有归属到任何组件时，组件层变量整批不参与比对，维持未覆盖（不会泛化到"任意组件"）', () => {
+    const s: ValueStat = { group: 'spacing', key: '60', value: 60, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {}, samples: [src()] }
+    const report = buildCoverageReport({ census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules })
+    expect(report.values[0]?.status).toBe('uncovered')
+  })
+
+  it('圆角：同样按 componentMap 归属到组件层的一次性 dimension 值', () => {
+    const s: ValueStat = {
+      group: 'radius', key: '22', value: 22, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
+      samples: [{ fileKey: 'proxy:dc', pageName: '设计上下文', frameId: '1:1', frameName: '商品图标签-单', nodeId: '1:2', nodeName: '圆角' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { '商品图标签-单': 'title-tag' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.corner' })
+  })
+
+  it('透明度：组件层 number 类型变量也按 componentMap 归属', () => {
+    const s: ValueStat = {
+      group: 'opacity', key: '0.3', value: 0.3, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:106', nodeName: '第106行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { 评价区: 'review-area' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'review-area.mask-opacity' })
+  })
+
+  it('语义阶梯始终优先于组件层：语义变量能精确命中时，即使 componentMap 也提供了组件层候选，仍然命中语义变量', () => {
+    const s: ValueStat = {
+      group: 'spacing', key: '9', value: 9, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
+      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:1', nodeName: '第1行' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { 选项卡: 'tab' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'space.9' })
+  })
+})
+
+// 阶段 3 任务 4 需求 1：渐变类别原来只跟 $type: gradient 的变量按规范化字符串精确比对，不会跨类型
+// 匹配到 $type: color 的变量——但两个色标同色的渐变，视觉与语义上就是纯色，设计变量清单里也确实
+// 存在这种「原来登记成渐变、后来发现两色标同色改登记成 color」的真实变量（quality-traceability.
+// title-gradient-overlay 等，final-fix A4）。gradient-key 精确比对失败、且全部色标同色时，退回按
+// 该纯色的颜色比对（复用颜色比对已有的角色优先 + componentMap 归属逻辑）。
+describe('渐变：两个色标同色的"伪渐变"退回按颜色比对（阶段 3 任务 4 需求 1）', () => {
+  it('gradient-key 精确比对失败，但全部色标同色时退回颜色比对，命中语义颜色变量', () => {
+    const s: ValueStat = {
+      group: 'gradient',
+      key: gradientKey(G([{ position: 0, color: C('#000000', 0.5) }, { position: 1, color: C('#000000', 0.5) }], 90)),
+      value: G([{ position: 0, color: C('#000000', 0.5) }, { position: 1, color: C('#000000', 0.5) }], 90),
+      count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {}, samples: [src()],
+    }
+    const report = buildCoverageReport({ census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'color.mask' })
+  })
+
+  it('两个色标不同色时不是"伪渐变"，不退回颜色比对，维持未覆盖', () => {
+    const s: ValueStat = {
+      group: 'gradient',
+      key: gradientKey(G([{ position: 0, color: C('#000000', 0.5) }, { position: 1, color: C('#111111', 0.5) }], 90)),
+      value: G([{ position: 0, color: C('#000000', 0.5) }, { position: 1, color: C('#111111', 0.5) }], 90),
+      count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {}, samples: [src()],
+    }
+    const report = buildCoverageReport({ census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules })
+    expect(report.values[0]?.status).toBe('uncovered')
+  })
+
+  it('已经能按 gradient-key 精确命中的正常渐变不受影响（退回逻辑只在精确比对失败时才触发）', () => {
+    // gradient.brand 在 figmaComposite 里的角度是 -70，token 侧比对前会归一化到 0–359（290）；
+    // 这里直接构造归一化后的普查取值，与 tokenGradientKey() 的归一化结果对齐（同 fix round 2 起
+    // buildCoverageReport 对渐变角度的既有处理方式，不是这个测试新引入的行为）。
+    const s: ValueStat = {
+      group: 'gradient',
+      key: gradientKey(G([{ position: 0, color: C('#24D64E', 1) }, { position: 1, color: C('#2DBA59', 1) }], 290)),
+      value: G([{ position: 0, color: C('#24D64E', 1) }, { position: 1, color: C('#2DBA59', 1) }], 290),
+      count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {}, samples: [src()],
+    }
+    const report = buildCoverageReport({ census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'gradient.brand' })
+  })
+
+  it('伪渐变退回颜色比对时，也遵守组件层按 componentMap 归属（不因为退回就放宽归属限制）', () => {
+    const s: ValueStat = {
+      group: 'gradient',
+      key: gradientKey(G([{ position: 0, color: C('#000000', 0.6) }, { position: 1, color: C('#000000', 0.6) }], 90)),
+      value: G([{ position: 0, color: C('#000000', 0.6) }, { position: 1, color: C('#000000', 0.6) }], 90),
+      count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0, props: { text: 1, fill: 1 },
+      samples: [{ fileKey: 'proxy:dc', pageName: '设计上下文', frameId: '1:1', frameName: 'Vega', nodeId: '1:2', nodeName: '标题' }],
+    }
+    const report = buildCoverageReport({
+      census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
+      componentMap: { Vega: 'title-tag' },
+    })
+    expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.overlay' })
   })
 })
 

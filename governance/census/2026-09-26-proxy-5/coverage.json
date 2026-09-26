@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-26T17:09:21.999Z",
+  "generatedAt": "2026-09-26T22:09:11.911Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -54,12 +54,12 @@
     }
   },
   "byTier": {
-    "semantic": 1652,
-    "componentPhase1": 24,
-    "componentPhase2": 84,
-    "exception": 53
+    "semantic": 1648,
+    "componentPhase1": 32,
+    "componentPhase2": 92,
+    "exception": 41
   },
-  "coverageWithoutPhase2Components": 0.9505,
+  "coverageWithoutPhase2Components": 0.9461,
   "values": [
     {
       "group": "spacing",
@@ -2177,12 +2177,12 @@
       "group": "typography",
       "key": "PingFang SC|500|10|11|0",
       "count": 3,
-      "status": "snapped",
-      "token": "text.header.10",
+      "status": "exact",
+      "token": "title-tag.text-sm",
       "tokens": [
-        "text.header.10"
+        "title-tag.text-sm"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2376,7 +2376,12 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
       "count": 2,
-      "status": "exception",
+      "status": "exact",
+      "token": "quality-traceability.title-gradient-overlay",
+      "tokens": [
+        "quality-traceability.title-gradient-overlay"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2455,7 +2460,12 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90",
       "count": 2,
-      "status": "exception",
+      "status": "exact",
+      "token": "quality-traceability.card-bg-gradient-1",
+      "tokens": [
+        "quality-traceability.card-bg-gradient-1"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2532,13 +2542,12 @@
       "group": "radius",
       "key": "7",
       "count": 2,
-      "status": "snapped",
-      "token": "radius.6",
+      "status": "exact",
+      "token": "add-to-cart-bar.ai-badge-radius",
       "tokens": [
-        "radius.6",
-        "radius.8"
+        "add-to-cart-bar.ai-badge-radius"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2635,7 +2644,12 @@
       "group": "spacing",
       "key": "60",
       "count": 2,
-      "status": "exception",
+      "status": "exact",
+      "token": "tab.padding-x-two-col",
+      "tokens": [
+        "tab.padding-x-two-col"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3521,7 +3535,12 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "title-tag.gradient.new",
+      "tokens": [
+        "title-tag.gradient.new"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -3601,7 +3620,12 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "button.danger-gradient-bg",
+      "tokens": [
+        "button.danger-gradient-bg"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -3783,7 +3807,13 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FFFFFF:0,#FFFFFF:1@90",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "color.bg.card",
+      "tokens": [
+        "color.bg.card",
+        "color.icon.inverse"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3795,7 +3825,12 @@
       "group": "opacity",
       "key": "0.3",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "review-area.star-empty-opacity",
+      "tokens": [
+        "review-area.star-empty-opacity"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4185,7 +4220,12 @@
       "group": "spacing",
       "key": "69",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "product-card.image-tag-right-gap",
+      "tokens": [
+        "product-card.image-tag-right-gap"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -4217,7 +4257,12 @@
       "group": "spacing",
       "key": "78",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "coupon-card.content-padding-right-with-button",
+      "tokens": [
+        "coupon-card.content-padding-right-with-button"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
