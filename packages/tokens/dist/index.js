@@ -482,6 +482,12 @@ export const vars = {
     "countBoxHeightLarge": "var(--stepper-count-box-height-large)",
     "countBoxWidthLarge": "var(--stepper-count-box-width-large)"
   },
+  "switch": {
+    "thumbShadow": "var(--switch-thumb-shadow)",
+    "trackOff": "var(--switch-track-off)",
+    "widthLarge": "var(--switch-width-large)",
+    "widthMedium": "var(--switch-width-medium)"
+  },
   "tab": {
     "paddingXTwoCol": "var(--tab-padding-x-two-col)"
   },
@@ -1724,6 +1730,12 @@ export const values = {
     "cellHeightSmall": "23px",
     "countBoxHeightLarge": "26px",
     "countBoxWidthLarge": "46px"
+  },
+  "switch": {
+    "thumbShadow": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
+    "trackOff": "#E8E8EA",
+    "widthLarge": "56px",
+    "widthMedium": "48px"
   },
   "tab": {
     "paddingXTwoCol": "60px"
@@ -3460,6 +3472,12 @@ export const values = {
       "cellHeightSmall": "23px",
       "countBoxHeightLarge": "26px",
       "countBoxWidthLarge": "46px"
+    },
+    "switch": {
+      "thumbShadow": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
+      "trackOff": "#E8E8EA",
+      "widthLarge": "56px",
+      "widthMedium": "48px"
     },
     "tab": {
       "paddingXTwoCol": "60px"

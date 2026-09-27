@@ -343,6 +343,10 @@
   --stepper-cell-height-small: 23px;
   --stepper-count-box-height-large: 26px;
   --stepper-count-box-width-large: 46px;
+  --switch-thumb-shadow: 0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08);
+  --switch-track-off: #E8E8EA;
+  --switch-width-large: 56px;
+  --switch-width-medium: 48px;
   --tab-padding-x-two-col: 60px;
   --tag-bg-blue-subtle: #F2FAFF;
   --tag-bg-red-subtle: #FFF5F5;

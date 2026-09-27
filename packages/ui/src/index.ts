@@ -13,6 +13,7 @@ import { sheetDemos } from './sheet/index.js'
 import { squircleDemos } from './squircle/index.js'
 import { statusBarDemos } from './status-bar/index.js'
 import { stepperDemos } from './stepper/index.js'
+import { switchDemos } from './switch/index.js'
 import { tagDemos } from './tag/index.js'
 import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
@@ -27,6 +28,7 @@ export * from './pressable/index.js'
 export * from './quantity-control/index.js'
 export * from './stepper/index.js'
 export * from './select-button/index.js'
+export * from './switch/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
 export * from './cell/index.js'
@@ -51,6 +53,7 @@ export const demos: Record<string, Demo[]> = {
   QuantityControl: quantityControlDemos,
   Stepper: stepperDemos,
   SelectButton: selectButtonDemos,
+  Switch: switchDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
   Cell: cellDemos,

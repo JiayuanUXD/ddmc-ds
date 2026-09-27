@@ -1,0 +1,48 @@
+{
+  "switch": {
+    "width-large": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开关·大尺寸宽度",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/开关/开关.tsx:25（sizeMap「大」的 width: 56），不在通用 dimension 阶梯里（阶梯到 44 之后直接跳到 72）"
+    },
+    "width-medium": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开关·中尺寸宽度",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/开关/开关.tsx:26（sizeMap「中」的 width: 48），不在通用 dimension 阶梯里；「小」尺寸的宽度 32 已在阶梯里，直接复用 size['32']，不重复登记"
+    },
+    "track-off": {
+      "$type": "color",
+      "$value": "#E8E8EA",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开关·关闭态轨道背景色",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/开关/开关.tsx:19（TRACK_OFF = '#E8E8EA'），ddds 自己注明「Figma iOS系统灰，不在通用色板中」，与最接近的 color.neutral.100（#E6E6E6）不完全一致，登记为组件值"
+    },
+    "thumb-shadow": {
+      "$type": "string",
+      "$value": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开关·滑块阴影",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/开关/开关.tsx:30（THUMB_SHADOW，ddds 注释「2dp+24dp」两层阴影），与现有 shadow.level-1~4（均为单层）都不同，登记为原始 CSS box-shadow 字符串（与 motion.easing.* 用 string 类型保存原始 CSS 值是同一种做法）"
+    }
+  }
+}

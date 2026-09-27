@@ -20,6 +20,8 @@ import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { Stepper } from '../../src/stepper/Stepper.js'
 import { stepperDemos } from '../../src/stepper/index.js'
+import { Switch } from '../../src/switch/Switch.js'
+import { switchDemos } from '../../src/switch/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
@@ -319,6 +321,50 @@ describe('SelectButton 交互', () => {
   })
 })
 
+describe('Switch 交互', () => {
+  it('点击切换选中态并调用 onChange(!checked)', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
+    await screen.getByRole('switch', { name: '消息通知' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+  })
+
+  it('聚焦后按 Enter 切换（原生 button 天生可聚焦、可键盘激活）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
+    ;(screen.getByRole('switch', { name: '消息通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+  })
+
+  it('聚焦后按 Space 切换', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
+    ;(screen.getByRole('switch', { name: '消息通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+  })
+
+  it('disabled 时强制点击不触发 onChange（原生 disabled 按钮本身不派发 click）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Switch disabled aria-label="消息通知" onChange={onChange} />)
+    await screen.getByRole('switch', { name: '消息通知' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('aria-checked 反映点击后的当前状态', async () => {
+    const screen = await render(<Switch defaultChecked aria-label="消息通知" />)
+    await expect.element(screen.getByRole('switch', { name: '消息通知' })).toHaveAttribute('aria-checked', 'true')
+    await screen.getByRole('switch', { name: '消息通知' }).click()
+    await expect.element(screen.getByRole('switch', { name: '消息通知' })).toHaveAttribute('aria-checked', 'false')
+  })
+
+  it('无障碍名称取自必填的 aria-label', async () => {
+    const screen = await render(<Switch aria-label="免打扰模式" />)
+    await expect.element(screen.getByRole('switch', { name: '免打扰模式' })).toBeInTheDocument()
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -335,6 +381,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['quantity-control', quantityControlDemos],
   ['stepper', stepperDemos],
   ['select-button', selectButtonDemos],
+  ['switch', switchDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
