@@ -237,6 +237,13 @@ describe('Stepper 交互', () => {
     await screen.getByRole('button', { name: '增加' }).click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
   })
+
+  it('step 越过边界时钳制到 max 才调用 onChange，不是原始越界值（fix round 1 #3）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper defaultValue={8} step={5} max={10} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(10)
+  })
 })
 
 const demoSets: Array<[string, Demo[]]> = [
