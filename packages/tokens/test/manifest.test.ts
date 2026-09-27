@@ -8,11 +8,14 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   accessorRefPattern,
+  isTokenOfKind,
+  loadLiteTokenManifest,
   loadTokenManifest,
   pathToAccessor,
   segmentToCamel,
   tokenEntrySchema,
   tokenManifestSchema,
+  type LiteTokenManifest,
   type TokenEntry,
   type TokenManifest,
 } from '../src/manifest.js'
@@ -220,5 +223,99 @@ describe('accessorRefPattern：匹配源码里对某个设计变量的 vars.* �
     const text = 'vars.space.old + vars.space.old'
     const matches = [...text.matchAll(re)]
     expect(matches).toHaveLength(2)
+  })
+})
+
+// Task 8 fix round 1 #2（ruling P3-R16）：existence/$type 校验从 ui 运行时（token-ref.ts）搬到这里。
+function writeLiteManifest(dir: string, byType: Record<string, string[]>): string {
+  const file = join(dir, 'tokens-lite.json')
+  const manifest: LiteTokenManifest = { version: 1, generatedAt: '2026-09-27T00:00:00.000Z', byType }
+  writeFileSync(file, JSON.stringify(manifest, null, 2))
+  return file
+}
+
+describe('loadLiteTokenManifest：文件缺失', () => {
+  it('抛中文错误，报告路径并建议运行 pnpm tokens:build', () => {
+    const dir = mkTmp()
+    const file = join(dir, 'tokens-lite.json')
+    expect(() => loadLiteTokenManifest(file)).toThrow(`找不到精简设计变量清单：${file}，请先运行 pnpm tokens:build`)
+  })
+})
+
+describe('loadLiteTokenManifest：文件不是合法 JSON', () => {
+  it('抛中文错误，指出文件路径', () => {
+    const dir = mkTmp()
+    const file = join(dir, 'tokens-lite.json')
+    writeFileSync(file, '{ 不是 json')
+    expect(() => loadLiteTokenManifest(file)).toThrow(/精简设计变量清单不是合法的 JSON/)
+    expect(() => loadLiteTokenManifest(file)).toThrow(file)
+  })
+})
+
+describe('loadLiteTokenManifest：JSON 合法但结构不满足 LiteTokenManifest', () => {
+  it('byType 的值不是字符串数组时抛中文格式错误', () => {
+    const dir = mkTmp()
+    const file = join(dir, 'tokens-lite.json')
+    writeFileSync(file, JSON.stringify({ version: 1, generatedAt: '', byType: { color: 'color.brand.default' } }))
+    expect(() => loadLiteTokenManifest(file)).toThrow(/精简设计变量清单格式错误/)
+  })
+
+  it('缺少 byType 字段时抛中文格式错误', () => {
+    const dir = mkTmp()
+    const file = join(dir, 'tokens-lite.json')
+    writeFileSync(file, JSON.stringify({ version: 1, generatedAt: '' }))
+    expect(() => loadLiteTokenManifest(file)).toThrow(/精简设计变量清单格式错误/)
+  })
+})
+
+describe('loadLiteTokenManifest：正常读取', () => {
+  it('返回完整的 LiteTokenManifest，字段与写入时一致', () => {
+    const dir = mkTmp()
+    const file = writeLiteManifest(dir, { color: ['color.brand.default'], gradient: ['promo-bar.surge-bg'] })
+    const manifest = loadLiteTokenManifest(file)
+    expect(manifest.version).toBe(1)
+    expect(manifest.byType.color).toEqual(['color.brand.default'])
+    expect(manifest.byType.gradient).toEqual(['promo-bar.surge-bg'])
+  })
+
+  it('不传路径时默认读取本包真实的 packages/tokens/dist/tokens-lite.json', () => {
+    const manifest = loadLiteTokenManifest()
+    expect(manifest.version).toBe(1)
+    expect(Object.keys(manifest.byType).length).toBeGreaterThan(0)
+  })
+})
+
+describe('isTokenOfKind：存在性 + $type 校验（fix round 1 #2）', () => {
+  const manifest: LiteTokenManifest = {
+    version: 1,
+    generatedAt: '2026-09-27T00:00:00.000Z',
+    byType: { color: ['color.brand.default', 'promo-bar.discount-bg'], gradient: ['promo-bar.surge-bg'] },
+  }
+
+  it('已登记、$type 匹配时通过', () => {
+    expect(isTokenOfKind(manifest, 'color.brand.default', 'color')).toBe(true)
+    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'gradient')).toBe(true)
+  })
+
+  it('已登记，但 $type 不匹配时不通过（如把渐变路径当颜色用）', () => {
+    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'color')).toBe(false)
+    expect(isTokenOfKind(manifest, 'color.brand.default', 'gradient')).toBe(false)
+  })
+
+  it('路径不存在时不通过，不论 kind 是什么', () => {
+    expect(isTokenOfKind(manifest, 'not.a.real.path', 'color')).toBe(false)
+    expect(isTokenOfKind(manifest, 'not.a.real.path', 'gradient')).toBe(false)
+  })
+
+  it('kind 本身不在 byType 里时不通过（不抛错）', () => {
+    expect(isTokenOfKind(manifest, 'color.brand.default', 'dimension')).toBe(false)
+  })
+
+  it('用本包真实构建产物验证：已知真实存在的颜色/渐变路径与已知的类型不对/不存在场景', () => {
+    const real = loadLiteTokenManifest()
+    expect(isTokenOfKind(real, 'color.brand.default', 'color')).toBe(true)
+    expect(isTokenOfKind(real, 'promo-bar.surge-bg', 'gradient')).toBe(true)
+    expect(isTokenOfKind(real, 'promo-bar.surge-bg', 'color')).toBe(false)
+    expect(isTokenOfKind(real, 'not.a.real.path', 'color')).toBe(false)
   })
 })

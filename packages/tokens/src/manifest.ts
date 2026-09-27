@@ -136,3 +136,58 @@ export function loadTokenManifest(path: string = DEFAULT_MANIFEST_PATH): TokenMa
   }
   return parsed.data
 }
+
+// ── 精简清单读取 + node 端存在性/$type 校验（Task 8 fix round 1 #2，ruling P3-R16） ──────────
+//
+// 起因：`packages/ui/src/contract/token-ref.ts` 曾经直接 import `tokens-lite.json` 静态数据，
+// 校验 Tag 等组件的自定义色调/渐变取值是否真的已登记、`$type` 是否匹配——但这个模块是浏览器可执行的
+// 组件运行时的一部分（经 `contracts.ts`/`index.ts` 被打进 dist-html、文档站首屏），审校发现清单里的
+// 设计变量路径字符串与校验提示文案原样出现在导出产物里：检查一个路径是否存在，是写页面/组件代码时
+// 的「授权时校验」，运行时只需要「路径 → CSS 变量」这一步纯字符串计算。
+//
+// 现在 `token-ref.ts` 的 `tokenPathSchema` 只做语法校验（是不是一个点号分隔的小写短横线路径），
+// 不再 import 任何清单；存在性/`$type` 校验搬到这里（`isTokenOfKind`，与 `loadTokenManifest` 一样是
+// node 专属函数，读本地文件系统）——供 `check:pages`（`packages/page`）与各包的 node 端测试直接调用
+// （不能反过来让 ui 的测试改去依赖 `packages/page`：那会让"更底层"的 ui 包在测试里依赖"更上层"的
+// page 包，`packages/ui/test/token-ref.test.ts`、`packages/ui/test/tag.test.tsx` 都是直接从这里
+// import，不经过 page）。
+
+/** 本包自己构建产物的默认路径（packages/tokens/dist/tokens-lite.json）。 */
+const DEFAULT_LITE_MANIFEST_PATH = fileURLToPath(new URL('../dist/tokens-lite.json', import.meta.url))
+
+export const liteTokenManifestSchema = z.object({
+  version: z.literal(1),
+  generatedAt: z.string(),
+  byType: z.record(z.string(), z.array(z.string())),
+})
+
+/**
+ * 读取并校验精简设计变量清单（`LiteTokenManifest`，见上方类型注释）。失败情形与 `loadTokenManifest`
+ * 一致：文件缺失、不是合法 JSON、结构不满足 `LiteTokenManifest`，都抛中文错误。
+ */
+export function loadLiteTokenManifest(path: string = DEFAULT_LITE_MANIFEST_PATH): LiteTokenManifest {
+  if (!existsSync(path)) {
+    throw new Error(`找不到精简设计变量清单：${path}，请先运行 pnpm tokens:build`)
+  }
+  const text = readFileSync(path, 'utf8')
+  let json: unknown
+  try {
+    json = JSON.parse(text)
+  } catch (e) {
+    throw new Error(`精简设计变量清单不是合法的 JSON：${path}\n${(e as Error).message}`)
+  }
+  const parsed = liteTokenManifestSchema.safeParse(json)
+  if (!parsed.success) {
+    throw new Error(`精简设计变量清单格式错误：${path}\n${z.prettifyError(parsed.error)}`)
+  }
+  return parsed.data
+}
+
+/**
+ * 校验一个设计变量路径是否已登记、且 `$type` 与 `kind`（如 `"color"`、`"gradient"`）一致。
+ * 存在性/`$type` 校验的唯一实现，供 `check:pages` 与各包测试复用，不在多处各自实现一遍
+ * `byType[kind]?.includes(path)`。
+ */
+export function isTokenOfKind(manifest: LiteTokenManifest, path: string, kind: string): boolean {
+  return manifest.byType[kind]?.includes(path) ?? false
+}

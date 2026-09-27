@@ -16,15 +16,32 @@
 // ENTRY_BUDGET_BYTES：常规回归阈值——实测首屏入口约 454KB（见任务报告）时定的 70 万，阈值留了到
 // 历史基线一半之间的余量，既能在未来体积明显膨胀时报警，也不会因为几 KB 的正常波动就误报。
 //
-// 阶段 3 任务 8 上调至 76 万：任务新增 3 个组件（ProductImageTag/FrenzyPriceTag/PriceTextTag）+
+// 阶段 3 任务 8 曾经上调至 76 万：任务新增 3 个组件（ProductImageTag/FrenzyPriceTag/PriceTextTag）+
 // Tag 的自定义色调/渐变扩展，这些契约（含中文名/说明/变体）经 `@ddmc-ds/ui` 的契约清单被文档站
-// 首屏间接引用，带来约 1.9 万字节的合法体积增长（实测 718655 字节）——这不是本任务引入的架构性
-// 问题：任务本身已经把"契约要校验设计变量路径"这个新能力的清单开销从原本会打进首屏的完整
-// tokens.json（300KB+）一路优化到按 $type 分组、只存路径字符串的精简清单（约 13KB，见
-// packages/tokens/src/manifest.ts 的 LiteTokenManifest 说明），只是"新增 3 个真实组件的文档内容"
-// 这部分体积没有再进一步压缩的空间（压缩会牺牲组件说明的完整性）。76 万仍然远低于历史基线的一半
-// （83.5 万），留了约 4.1 万字节给近期同类型的正常增长，不是无限放宽——如果以后某次改动让首屏
-// 体积大幅跳增，这条断言仍然会报警。
+// 首屏间接引用，带来约 1.9 万字节的合法体积增长（实测 718655 字节）；当时把"契约要校验设计变量
+// 路径"这个新能力的清单开销从原本会打进首屏的完整 tokens.json（300KB+）优化到按 $type 分组、只存
+// 路径字符串的精简清单（约 13KB），但精简清单本身仍然经 `packages/ui/src/contract/token-ref.ts`
+// 被打进了这份首屏产物——只是"小"，不是"没有"。
+//
+// Task 8 fix round 1 #2（ruling P3-R16）发现这正是问题所在：检查一个设计变量路径是否存在、`$type`
+// 是否匹配，是写组件代码时的「授权时校验」，不该在浏览器运行时做，因此不该有任何形式的清单（哪怕
+// 只有路径字符串）出现在运行时产物里。修复后 `token-ref.ts` 的 `tokenPathSchema` 只做语法校验、
+// `resolveTokenVar` 只做纯字符串计算，两者都不再 import 任何清单；存在性/`$type` 校验移到 node 端
+// （`@ddmc-ds/tokens/manifest` 的 `isTokenOfKind`，供 `check:pages` 与各包测试调用，不出现在任何
+// 浏览器可执行产物里）。
+//
+// 移除清单依赖后实测首屏入口从 718655 字节降到 706039 字节，减少 12616 字节——与被移除的精简清单
+// `tokens-lite.json`（约 13KB 原始文件体积）量级吻合，证明减少的确实是清单本身，不是别的东西被
+// 意外摇掉。706039 没有完全回到 70 万以内（还差约 6039 字节）：这部分不是清单残留（本文件同目录的
+// 一次性检查已经在实际构建产物里 grep 过 `byType`/`generatedAt`/`figmaPath` 等清单专属字段与
+// `add-to-cart-bar.ai-badge-radius` 这个清单条目字符串，确认为 0），而是任务 8 新增 3 个组件
+// （ProductImageTag/FrenzyPriceTag/PriceTextTag）+ Tag 的自定义色调/渐变契约字段本身的中文名/说明/
+// 变体内容——这部分体积从任务 8 起就一直存在，与本轮修的"清单不该打进运行时"是两件独立的事，不必
+// 也不应该为了凑一个整数阈值去删减真实组件的文档内容。
+//
+// ENTRY_BUDGET_BYTES 因此没有精确恢复到 70 万，而是定在 71 万：留了约 4000 字节给近期正常波动
+// （字体加载 hash、依赖版本号等无关紧要的字节级抖动），但远低于任务 8 定的 76 万——那 6 万字节的
+// 差额里，约 12616 字节是本轮修复删掉的清单本身，其余部分本来就不需要那么大的余量。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -33,7 +50,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 760_000
+const ENTRY_BUDGET_BYTES = 710_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的
@@ -85,6 +102,22 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口包体积'
       const allJsFiles = readdirSync(join(distDir, 'assets')).filter((f) => f.endsWith('.js'))
       const hasAntdMobileSomewhere = allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('adm-'))
       expect(hasAntdMobileSomewhere, '产物里应该在别处（懒加载 chunk 或 preview.html 入口）找到 antd-mobile').toBe(true)
+
+      // Task 8 fix round 1 #2（ruling P3-R16）的回归防护：首屏入口不应该包含设计变量清单——不管是
+      // 完整清单（`tokens.json`）还是精简清单（`tokens-lite.json`）的结构专属字段（`byType`/
+      // `generatedAt`/`figmaPath`，三者都不会作为普通业务代码里的标识符出现），也不应该出现一个与
+      // 首屏任何真实功能都无关的清单条目路径字符串（`add-to-cart-bar.ai-badge-radius`——`Tag`/
+      // `PromoBar` 等首屏会用到的组件都不引用这个变量，它只应该出现在读取过清单的场景，例如懒加载的
+      // TokensPage）。只测这一处否定，不测"清单在懒加载 chunk 里确实存在"的正向对照：TokensPage 是
+      // 文档站自己已有的既定功能，不是本次修复引入的行为，正向证据见 apps/docs/src/data/tokens.ts
+      // 顶部注释与 apps/docs 已有的其它测试。
+      expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（byType），说明清单没有被打进首屏').not.toContain('byType')
+      expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（generatedAt）').not.toContain('generatedAt')
+      expect(entryContent, '首屏入口不应该包含只有完整清单才有的字段（figmaPath）').not.toContain('figmaPath')
+      expect(
+        entryContent,
+        '首屏入口不应该包含与首屏功能无关的清单条目路径字符串（add-to-cart-bar.ai-badge-radius），这曾经是清单被整份打进首屏的证据',
+      ).not.toContain('add-to-cart-bar.ai-badge-radius')
     },
     30000,
   )
