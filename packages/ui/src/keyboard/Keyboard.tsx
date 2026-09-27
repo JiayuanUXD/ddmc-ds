@@ -113,13 +113,13 @@ export function Keyboard({ mode = 'upper', className }: KeyboardProps) {
         </div>
 
         <div className="flex gap-5 px-5 pt-14">
-          {isSymbol ? <FnKey label="#+=" /> : <FnKey icon={<Icon name="TriangleUp" size={16} />} />}
+          {isSymbol ? <FnKey label="#+=" /> : <FnKey icon={<Icon name={isUpper ? 'Shift filled' : 'Shift'} size={16} />} />}
           <div className="mx-9 flex flex-1 gap-5">
             {row3.map((k) => (
               <LetterKey key={k} label={k} lowercase={lowercase} />
             ))}
           </div>
-          <FnKey icon={<Icon name="Close" size={16} />} />
+          <FnKey icon={<Icon name="Backspace" size={16} />} />
         </div>
 
         <div className="flex gap-6 px-5 pt-14">

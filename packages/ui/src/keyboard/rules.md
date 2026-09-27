@@ -54,8 +54,8 @@ ddds 用四个手写的内联 SVG 子组件画 Shift、删除、表情、听写�
 | ddds 图形 | 处理方式 | 理由 |
 |---|---|---|
 | 听写（麦克风） | 复用既有 `Microphone` 图标 | 形状（圆角矩形+弧线+竖线）与 ddds `DictationIcon` 一致，无需新增 |
-| Shift（上箭头/房子形状） | 复用既有 `TriangleUp` 图标（segmented-filter 任务已新增，P3-R10/P3-R12 先例） | 图标库没有专门的 Shift/CapsLock 图形；`TriangleUp` 是最接近的现成三角形指示。**已知简化**：ddds 用"实心=大写激活/描边=小写未激活"区分状态，`TriangleUp` 只有实心一种画法，图标库里没有对应的描边三角形——本组件在大写/小写两种模式下都用同一个实心三角形，不再用视觉区分激活态，模式变化主要靠字母大小写本身传达，这个简化在 rules.md 里如实记录，不是遗漏 |
-| 删除（气泡+叉号） | 复用既有 `Close` 图标（简单叉号） | 图标库没有 iOS 风格的"气泡+叉号"退格符号；`Close` 是通用、可识别的"删除/清空"图形，作为装饰性 mockup 元素的合理替代 |
+| Shift（上箭头/房子形状） | fix round 1（P3-R22 裁决）：**新增** `Shift`（描边，小写/未激活）与 `Shift filled`（实心，大写/激活）两个图标（`src/icon/svg/Shift/`、`src/icon/svg/Shift filled/`，各 4 个尺寸），替换早期版本复用的 `TriangleUp` | 直接从 ddds `ShiftIcon`（键盘.tsx 第 26-38 行，`viewBox 19×16`，`d="M9.5 0.5L18.5 9.5H13.5V15.5H5.5V9.5H0.5L9.5 0.5Z"`）derive：选 24 作为 ddds 几何原样落地的基准尺寸——19×16 的框居中放进 24×24（水平留 2.5px、垂直留 4px 等宽边），描边宽度直接取 ddds 的 1.4px；12/16/32 三档在这个 24 基准上整体等比缩放（比例 0.5/0.667/1.333，坐标与描边宽度一起缩放，见 task-13a-report.md「Fix round 1」的逐尺寸 SVG）。小写模式渲染 `Shift`（纯描边 `stroke-linejoin:round`，对应 ddds `active=false` 时 `fill:'none',stroke:'#000'`），大写模式渲染 `Shift filled`（纯 `fill`、无描边，对应 ddds `active=true` 时 `fill:'#000',stroke:'none'`）——两种状态的形状与视觉区分都还原了，不再是早期版本"两种模式共用同一个实心三角形"的简化 |
+| 删除（气泡+叉号） | fix round 1（与 Shift 同批修复，同一套推导方法）：**新增** `Backspace` 图标（`src/icon/svg/Backspace/`，4 个尺寸），替换早期版本复用的 `Close` | 直接从 ddds `DeleteIcon`（键盘.tsx 第 40-47 行，`viewBox 24×17`：气泡 `d="M8.5 1H23V16H8.5L1 8.5L8.5 1Z"` 描边 1.3px + 内部叉号 `d="M12 5.5L18.5 11.5M18.5 5.5L12 11.5"` 描边 1.5px）derive：ddds 原始宽度已经是 24（与图标尺寸阶梯天然吻合），选 24 作为基准，把 17 高的框在 24×24 里居中（垂直各留 3.5px），两条路径的描边宽度都直接取 ddds 原值（1.3/1.5）；12/16/32 三档整体等比缩放（0.5/0.667/1.333） |
 | 表情（笑脸） | **新增** `Emoji` 图标（`src/icon/svg/Emoji/`，4 个尺寸） | 图标库里没有任何笑脸/表情类图形；这是唯一真正需要新画的图形。路径数据从 ddds `EmojiIcon`（键盘.tsx 第 49-58 行，`viewBox 27×27`：圆 `cx=13.5,cy=13.5,r=12`+两个眼睛圆点+一段微笑弧线）按目标尺寸/27 的比例等比缩放到 12/16/24/32 四档（缩放系数 0.4444/0.5926/0.8889/1.1852，与图标库里 `Microphone`/`circle-Close` 等既有图标"每个尺寸单独等比缩放坐标"的做法一致，不是简单换外框尺寸）；描边宽度沿用库内惯例（12/16 省略走默认值 1，24 用 1.5，32 用 1.75，与 `Microphone` 一致） |
 
 四个图形统一通过外层 `aria-hidden` 容器的 `color: vars.keyboard.keyText`（纯黑 `#000000`，见下方
@@ -105,8 +105,6 @@ import { Keyboard } from '@ddmc-ds/ui'
 
 - 在 `Keyboard` 下方额外添加 `<HomeIndicator>`（内部已内置，重复叠加）
 - 用于真实输入交互（此组件是静态 mockup，不响应实际键入事件，也没有可聚焦元素）
-- 期待 Shift 图标能像 ddds 一样区分"实心/描边"两种视觉——本组件的简化处理见上方
-  「决策：功能键图标」
 
 ## 可替代组件
 
