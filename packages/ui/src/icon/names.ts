@@ -1,6 +1,6 @@
 // 由 `pnpm --filter @ddmc-ds/ui gen:icons`（packages/ui/scripts/gen-icon-names.ts）扫描 src/icon/svg/ 生成，请勿手改。
 
-/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 199 个 */
+/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 200 个 */
 export type IconName =
   | "Alarm clock"
   | "Bag 1"
@@ -112,6 +112,7 @@ export type IconName =
   | "Message topic"
   | "Microphone"
   | "Minus"
+  | "Minuses"
   | "More"
   | "More circle"
   | "More square"
@@ -313,6 +314,7 @@ export const ICON_NAMES: readonly IconName[] = [
   "Message topic",
   "Microphone",
   "Minus",
+  "Minuses",
   "More",
   "More circle",
   "More square",

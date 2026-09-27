@@ -1,6 +1,6 @@
 // 全量图标的懒加载版本（阶段 3 任务 4 需求 5）：与 raw-svgs.ts 同样的目录 glob，但不 eager——
 // Vite 把每个匹配到的 SVG 各自拆成一个按需 import() 的模块，本文件本身在被 import 时也不会立刻
-// 把 199×4 个 SVG 的内容都下载下来，只有真正调用 loadAllSvgsRaw() 才会触发。
+// 把 200×4 个 SVG 的内容都下载下来，只有真正调用 loadAllSvgsRaw() 才会触发。
 //
 // 故意用一个跟 raw-svgs.ts 不同的文件名（不叫 raw-svgs.ts）：apps/export 的图标子集插件
 // （apps/export/scripts/icon-subset.ts）按文件路径匹配 "/icon/raw-svgs.ts" 来整体替换成窄导入，

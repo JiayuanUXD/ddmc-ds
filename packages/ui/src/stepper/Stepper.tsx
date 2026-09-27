@@ -59,7 +59,7 @@ function LargeStepper({
   return (
     <div {...markers} className={['inline-flex items-center gap-3', className].filter(Boolean).join(' ')}>
       <Pressable disabled={minusDisabled} onPress={onDecrement} aria-label="减少" className="inline-flex h-20 w-20 shrink-0 items-center justify-center">
-        <Icon name="Minus" size={12} className={iconColorClass(minusDisabled)} />
+        <Icon name="Minuses" size={12} className={iconColorClass(minusDisabled)} />
       </Pressable>
       <div
         className="inline-flex shrink-0 items-center justify-center rounded-6"
@@ -111,7 +111,7 @@ function SmallStepper({
         className="inline-flex w-24 shrink-0 items-center justify-center rounded-l-12"
         style={{ ...cellBase, ...overlap }}
       >
-        <Icon name="Minus" size={12} className={iconColorClass(minusDisabled)} />
+        <Icon name="Minuses" size={12} className={iconColorClass(minusDisabled)} />
       </Pressable>
       <div className="inline-flex shrink-0 items-center justify-center px-10 py-2" style={{ ...cellBase, ...overlap }}>
         <span aria-live="polite" aria-atomic="true" className="type-header-14 text-primary whitespace-nowrap select-none">
