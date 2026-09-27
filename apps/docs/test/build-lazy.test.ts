@@ -68,6 +68,14 @@
 // 增长（本文件下方的 byType/generatedAt/figmaPath 等回归断言已在本轮重新跑过，全部通过，不是清单
 // 泄漏）。72.8 万在最终实测值 724647 上留了约 3350 字节余量，延续之前"留约 3500-4200 字节应对
 // 正常波动"的做法，不是精确到字节的整数凑数。
+//
+// 阶段 3 任务 12 上调至 73.6 万：新增 Tabs/SegmentedFilter 两个组件的契约（Tabs 4 个变体、
+// SegmentedFilter 3 个变体，含嵌套 items/value 对象每个字段的中文名/说明）经 `@ddmc-ds/ui` 的
+// 契约清单被文档站首屏间接引用，实测首屏入口从 724647 字节增长到 732418 字节（+7771 字节），与
+// 任务 8/9/10/11 新增组件时的量级一致，是同一类"新增真实组件的文档内容"合法体积增长（本文件下方
+// 的 byType/generatedAt/figmaPath 等回归断言已在本轮重新跑过，全部通过，不是清单泄漏）。73.6 万
+// 在最终实测值 732418 上留了约 3580 字节余量，延续之前"留约 3350-4200 字节应对正常波动"的做法，
+// 不是精确到字节的整数凑数。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -76,7 +84,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 728_000
+const ENTRY_BUDGET_BYTES = 736_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

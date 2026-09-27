@@ -117,12 +117,25 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
       // 38 个分组里已迁移的都会有同样文案的「查看组件页」链接，getByRole 按文案找会撞 strict
       // mode；改成直接检查 add-to-cart-bar 分组那一条链接确实指向它自己的契约名 AddToCartBar。
       expect(screen.container.querySelector('a[href="/components/AddToCartBar"]')).not.toBeNull()
-      // 未迁移：tab 没有对应契约，只登记了一条变量，说明里解析出规划阶段 3 落地。
-      expect(screen.container.textContent).toContain('tab.padding-x-two-col')
+      // 未迁移（仍有 plannedComponent）：product-card 没有对应契约，说明里解析出规划阶段 4 落地。
+      expect(screen.container.textContent).toContain('product-card')
       expect(screen.container.textContent).toContain('待迁移')
-      expect(screen.container.textContent).toContain('阶段 3')
+      expect(screen.container.textContent).toContain('阶段 4')
     },
   )
+
+  it('组件值：阶段 3 任务 12 的 tab→tabs 迁移——tabs 已迁移（Tabs/选项卡），tab 是没有 plannedComponent 的孤儿弃用组（仍显示「待迁移」，但不带阶段号）', async () => {
+    const screen = await renderCategory('component')
+    expect(screen.container.textContent).toContain('选项卡')
+    expect(screen.container.querySelector('a[href="/components/Tabs"]')).not.toBeNull()
+    expect(screen.container.textContent).toContain('tabs.vertical-rail-width')
+    // 弃用别名仍然存在（迁移流程不直接改名，只打标记+指向替代变量），但不再带 plannedComponent，
+    // 因此不会出现"（规划为 Tab）"这类文案——组名本身（kebabToPascal("tab") = "Tab"）也确实没有
+    // 对应的真实契约。
+    expect(screen.container.textContent).toContain('tab.padding-x-two-col')
+    expect(screen.container.textContent).toContain('替代变量：tabs.padding-x-two-col')
+    expect(screen.container.textContent).not.toContain('规划为 Tab）')
+  })
 
   it('普查与覆盖：展示总覆盖率与至少一个分类', async () => {
     const screen = await renderCategory('coverage')

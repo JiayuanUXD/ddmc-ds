@@ -39,12 +39,21 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
     expect(group!.tokens.map((t) => t.path)).toEqual([...group!.tokens.map((t) => t.path)].sort())
   })
 
-  it('待迁移组件（tab，没有对应契约）：plannedComponent 读到 { name: "Tabs", phase: 3 }，没有中文名', () => {
+  it('已迁移组件（tabs，对应契约 Tabs）：带上契约中文名，不带规划元数据（阶段 3 任务 12：tab 改名 tabs）', () => {
+    const group = componentTokenGroups().find((g) => g.kebabName === 'tabs')
+    expect(group).toBeDefined()
+    expect(group!.contractName).toBe('Tabs')
+    expect(group!.chineseLabel).toBe('选项卡')
+    expect(group!.plannedComponent).toBeUndefined()
+    expect(group!.tokens.length).toBe(4)
+  })
+
+  it('已弃用的旧组名（tab）：改名后是一个孤儿组——kebabToPascal("tab") = "Tab"，没有这个契约，也没有 plannedComponent（已在迁移时移除），三项全部 undefined（阶段 3 任务 12）', () => {
     const group = componentTokenGroups().find((g) => g.kebabName === 'tab')
     expect(group).toBeDefined()
     expect(group!.contractName).toBeUndefined()
     expect(group!.chineseLabel).toBeUndefined()
-    expect(group!.plannedComponent).toEqual({ name: 'Tabs', phase: 3 })
+    expect(group!.plannedComponent).toBeUndefined()
     expect(group!.tokens.length).toBe(1)
   })
 
