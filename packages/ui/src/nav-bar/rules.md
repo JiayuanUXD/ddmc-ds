@@ -46,6 +46,14 @@
 - **不再用自定义像素定位还原图标**：ddds 参考实现里每个图标是手工定位在 24×24 容器内的局部 SVG 切片；新实现统一改用 `<Icon>`（`Left 2`=返回、`Close`=关闭、`Share`=分享、`Cart`=购物车），图标自身已经是居中、自适应尺寸的 24×24 元素，不需要再手工定位。
 - **左侧/分享/购物车三个图标入口用 `<Pressable>` 包裹**（而不是手写 `<span onClick>`），并各自带 `aria-label`（"返回"/"关闭"/"分享"/"购物车"）：图标本身没有可读文字，`Pressable` 是原生 `<button>`，键盘 Tab 能聚焦、Enter/Space 能触发，`aria-label` 供屏幕阅读器朗读。右侧文案（`rightText`）本身是文字，`Pressable` 不需要再传 `aria-label`。
 
+## 决策：购物车角标改用 `Badge`（阶段 3 任务 5），视觉有残留偏差
+
+ddds 标题栏（`TitleBar`）的购物车角标是自己手绘的 `CartBadge`（14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边），既不是调用 ddds 徽标组件，视觉上也不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-text`（9px/10px/字重 semibold）。
+
+`Badge` 组件落地后，按裁决 1 的规则：ddds 宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={cartBadge} />`（`bordered` 保留 ddds 始终描边这一点）。
+
+**这会让 `NavBar` 的角标基准图产生可见变化**（直径 14px→12px，字重 semibold→medium，字号 9px→10px、行高 10px→12px），已在 task-5-report.md 的基准图变化清单里列出；`nav-bar.badge-text` 随之标记为已弃用（见 `packages/tokens/src/component/nav-bar.json`），组件代码不再引用它。
+
 ## 关键 Props 与约定
 
 - `title`：居中、单行，超长省略号截断；左右操作区固定宽度（组件值 `nav-bar.side-width`，125px）

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Badge, Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar.contract.js'
 import aiIcon from './assets/ai.svg'
@@ -23,23 +23,6 @@ const barStyle: CSSProperties = {
   borderTopWidth: vars.size['0-5'],
   borderTopStyle: 'solid',
   borderTopColor: vars.color.border.subtle,
-}
-
-/** 购物车数量徽标：复用 ddds 徽标"数字·小"的视觉（红底白字胶囊，单数字为正方形）。 */
-function CartBadge({ count }: { count: number }) {
-  const label = count > 99 ? '99+' : String(count)
-  const isWide = count > 9
-  return (
-    <span
-      className={['absolute -right-6 -top-6 flex h-12 min-w-12 items-center justify-center rounded-full bg-status-error', isWide && 'px-4']
-        .filter(Boolean)
-        .join(' ')}
-    >
-      <span className="text-inverse" style={{ font: vars.addToCartBar.badgeText }}>
-        {label}
-      </span>
-    </span>
-  )
 }
 
 // AI 提示条的非对称圆角：右上/左上/右下三个角用组件值 ai-badge-radius（7px），左下角沿用已有的
@@ -76,7 +59,7 @@ export function AddToCartBar({
       <div className="flex shrink-0 items-center gap-18">
         <OptionalPressable aria-label="购物车" onPress={onCart} className="relative flex">
           <Icon name="Cart" size={24} className="icon-primary" />
-          {cartCount > 0 && <CartBadge count={cartCount} />}
+          {cartCount > 0 && <Badge type="count" size="small" count={cartCount} className="absolute -right-6 -top-6" />}
         </OptionalPressable>
         <OptionalPressable aria-label="收藏" onPress={onFavorite} className="flex">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />

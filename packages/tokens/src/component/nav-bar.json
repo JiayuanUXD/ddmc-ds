@@ -15,17 +15,18 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.9}",
-        "lineHeight": "{font.line-height.10}",
-        "fontWeight": "{font.weight.semibold}"
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.medium}"
       },
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·购物车角标文字",
-          "provisional": true
+          "provisional": true,
+          "deprecated": { "replacedBy": "badge.label-text-small", "since": "2026-09-27" }
         }
       },
-      "$description": "ddds 标题栏购物车角标数字：9px/10px、字重 semibold，现有组合文字样式没有这个字号"
+      "$description": "已废弃（阶段 3 任务 5）：NavBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值是 ddds 标题栏自绘角标的 9px/10px/字重 semibold（现有组合文字样式没有这个字号，当时登记为组件值）；ddds 标题栏这个自绘角标既不匹配 Badge/徽标的「大」变体（16px/11px/500）也不匹配「小」变体（12px/10px/500），Badge 落地时按裁决 1 取最接近的「小」变体近似（残留的尺寸/字重偏差见 task-5-report.md 对比表），故这里改写为与 badge.label-text-small 一致的取值，只作为已废弃别名保留"
     }
   }
 }

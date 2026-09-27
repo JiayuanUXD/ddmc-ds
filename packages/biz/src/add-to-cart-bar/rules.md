@@ -33,9 +33,9 @@ ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺�
 
 `Icon` 目前只有一个 "Star" 图标（没有描边/填充两种状态的星形变体），ddds 原始的 `加购栏` 也没有 `favorited` 这个 prop。本组件把 `favorited=true` 表现为图标颜色从 `icon-primary` 切换为 `text-price`（价格红），未收藏为默认的深色描边星形。如果后续设计确认需要一个真正的"实心星"图标，应该给 `Icon` 补充对应的图标资源，而不是在本组件里内联一个自定义 SVG。
 
-## 决策：购物车数量徽标不描边
+## 决策：购物车数量徽标用 `Badge`，不描边（阶段 3 任务 5）
 
-ddds 加购栏调用徽标组件时没有传"描边"（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，默认无描边），本组件的 `CartBadge` 因此也不加白色描边——这与 `packages/ui/src/nav-bar` 的购物车徽标（额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
+ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，没有传"描边"），本组件的购物车角标现在改为 `<Badge type="count" size="small" count={cartCount} />`（不传 `bordered`，默认 `false`）——与 ddds 完全一致地复用同一个组件，不再是本组件自己内联实现的 `CartBadge`。这与 `packages/ui/src/nav-bar` 的购物车角标（`bordered` 传 `true`，额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
 
 ## 视觉规范
 

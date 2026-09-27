@@ -11,10 +11,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "加购栏·购物车角标文字",
-          "provisional": true
+          "provisional": true,
+          "deprecated": { "replacedBy": "badge.label-text-small", "since": "2026-09-27" }
         }
       },
-      "$description": "ddds 加购栏购物车角标数字（对应 ddds 徽标 类型=数字 尺寸=小）：10px/12px、字重 medium；语义层 text.standard.10 是同尺寸的 regular，没有 medium 变体，登记为组件值"
+      "$description": "已废弃（阶段 3 任务 5）：AddToCartBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值对应 ddds 徽标 类型=数字 尺寸=小（10px/12px/medium），与 Badge 组件的 badge.label-text-small 取值完全一致，Badge 落地后由它统一提供，这里只作为已废弃别名保留"
     },
     "ai-badge-text": {
       "$type": "typography",

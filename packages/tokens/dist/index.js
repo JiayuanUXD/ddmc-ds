@@ -1205,9 +1205,9 @@ export const values = {
   "navBar": {
     "badgeText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "9px",
-      "lineHeight": "10px",
-      "fontWeight": 600
+      "fontSize": "10px",
+      "lineHeight": "12px",
+      "fontWeight": 500
     },
     "sideWidth": "125px"
   },
@@ -3080,9 +3080,9 @@ export const values = {
     "navBar": {
       "badgeText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "9px",
-        "lineHeight": "10px",
-        "fontWeight": 600
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 500
       },
       "sideWidth": "125px"
     },

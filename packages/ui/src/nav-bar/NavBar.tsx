@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
+import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
@@ -31,21 +32,6 @@ export interface NavBarProps {
 const sideStyle: CSSProperties = { width: vars.navBar.sideWidth }
 
 const markers = componentMarkers(navBarContract)
-
-function CartBadge({ count }: { count: number }) {
-  const label = count > 99 ? '99+' : String(count)
-  const isWide = count > 9
-  return (
-    <span
-      className={['absolute -top-4 -right-4 flex h-14 min-w-14 items-center justify-center rounded-full bg-status-error', isWide && 'px-3'].filter(Boolean).join(' ')}
-      style={{ borderWidth: vars.size['1'], borderStyle: 'solid', borderColor: vars.color.text.inverse }}
-    >
-      <span className="text-inverse" style={{ font: vars.navBar.badgeText }}>
-        {label}
-      </span>
-    </span>
-  )
-}
 
 /**
  * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上
@@ -101,7 +87,9 @@ export function NavBar({
             {showCart && (
               <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex">
                 <Icon name="Cart" size={24} className={iconClassName} />
-                {cartBadge != null && cartBadge > 0 && <CartBadge count={cartBadge} />}
+                {cartBadge != null && cartBadge > 0 && (
+                  <Badge type="count" size="small" count={cartBadge} bordered className="absolute -top-4 -right-4" />
+                )}
               </OptionalPressable>
             )}
           </>
