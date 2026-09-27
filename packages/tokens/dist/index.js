@@ -300,6 +300,11 @@ export const vars = {
     "titleText": "var(--quality-traceability-title-text)",
     "titleTextLetterSpacing": "var(--quality-traceability-title-text-letter-spacing)"
   },
+  "quantityControl": {
+    "buttonSize": "var(--quantity-control-button-size)",
+    "disabledFill": "var(--quantity-control-disabled-fill)",
+    "width": "var(--quantity-control-width)"
+  },
   "radius": {
     "0": "var(--radius-0)",
     "1": "var(--radius-1)",
@@ -1445,6 +1450,11 @@ export const values = {
       "fontWeight": 700,
       "letterSpacing": "0.6px"
     }
+  },
+  "quantityControl": {
+    "buttonSize": "22px",
+    "disabledFill": "#CCCCCC",
+    "width": "69px"
   },
   "radius": {
     "0": "0px",
@@ -3314,6 +3324,11 @@ export const values = {
         "fontWeight": 700,
         "letterSpacing": "0.6px"
       }
+    },
+    "quantityControl": {
+      "buttonSize": "22px",
+      "disabledFill": "#CCCCCC",
+      "width": "69px"
     },
     "reviewArea": {
       "greenTagBg": "#E8F9EE",

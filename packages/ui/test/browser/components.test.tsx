@@ -12,6 +12,8 @@ import { iconDemos } from '../../src/icon/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
 import { Pressable } from '../../src/pressable/Pressable.js'
 import { pressableDemos } from '../../src/pressable/index.js'
+import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
+import { quantityControlDemos } from '../../src/quantity-control/index.js'
 import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { tagDemos } from '../../src/tag/index.js'
@@ -124,6 +126,65 @@ describe('CartButton 交互', () => {
   })
 })
 
+describe('QuantityControl 交互', () => {
+  it('点击加号：非受控时展示值 +1，并以变化后的值调用 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    await expect.element(screen.getByText('4')).toBeInTheDocument()
+  })
+
+  it('点击减号：非受控时展示值 -1，并以变化后的值调用 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    await screen.getByRole('button', { name: '减少' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(2)
+    await expect.element(screen.getByText('2')).toBeInTheDocument()
+  })
+
+  it('聚焦后按 Enter/Space 触发加号（原生 button 天生可聚焦、可键盘激活）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledTimes(2)
+    expect(onChange).toHaveBeenLastCalledWith(5)
+  })
+
+  it('到达 min 时减号原生 disabled，强制点击不触发 onChange，且不越界', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl value={1} min={1} onChange={onChange} />)
+    await screen.getByRole('button', { name: '减少' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('到达 max 时加号原生 disabled，强制点击不触发 onChange，且不越界', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl value={999} max={999} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('受控模式：点击后 onChange 被调用，但调用方不更新 value 时展示值保持不变（真正受控，不维护内部状态）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl value={3} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    await expect.element(screen.getByText('3')).toBeInTheDocument()
+  })
+
+  it('step 越过边界时钳制到 max 才调用 onChange，不是原始越界值', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl defaultValue={8} step={5} max={10} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(10)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -137,6 +198,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['squircle', squircleDemos],
   ['badge', badgeDemos],
   ['cart-button', cartButtonDemos],
+  ['quantity-control', quantityControlDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

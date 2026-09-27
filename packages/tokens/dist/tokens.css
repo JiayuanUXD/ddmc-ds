@@ -201,6 +201,9 @@
   --quality-traceability-title-gradient-overlay: rgba(0,0,0,0.6);
   --quality-traceability-title-text: 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --quality-traceability-title-text-letter-spacing: 0.6px;
+  --quantity-control-button-size: 22px;
+  --quantity-control-disabled-fill: #CCCCCC;
+  --quantity-control-width: 69px;
   --radius-0: 0px;
   --radius-0-5: 0.5px;
   --radius-1: 1px;
