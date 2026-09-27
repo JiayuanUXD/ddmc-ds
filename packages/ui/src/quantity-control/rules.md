@@ -57,7 +57,7 @@ ddds 的减号是「白底 + 1px 绿描边 + 绿色横杠」，横杠本身是�
 
 ## 决策：加号图标用 `Pluses`（裸十字），不是 `Plus`
 
-ddds 加号是「实心绿色圆 + 白色裸十字」，没有外框。图标库里 `Plus`/`circle-Plus` 都自带外框（方框/圆环），叠在已经是实心圆的加号背景上会多出一圈不存在的描边；`Pluses`（图标目录名如此，来自 Figma 图层原名，含义是「裸露的加号线条」）是纯十字路径，没有外框，与 ddds 的 `M5 1V9M1 5H9` 路径构造方式一致。尺寸上 ddds 十字画布是 10×10，最近的可用尺寸是 12（比 16 更近），因此 `size={12}`，比 ddds 略大一圈，可接受。
+ddds 加号是「实心绿色圆 + 白色裸十字」，没有外框。图标库里 `Plus`/`circle-Plus` 都自带外框（方框/圆环），叠在已经是实心圆的加号背景上会多出一圈不存在的描边；`Pluses`（图标目录名如此，命名由来未核实，推测是 Figma 图层原名直接映射）是纯十字路径，没有外框，与 ddds 的 `M5 1V9M1 5H9` 路径构造方式一致。尺寸上 ddds 十字画布是 10×10，最近的可用尺寸是 12（比 16 更近），因此 `size={12}`，比 ddds 略大一圈，可接受。
 
 到达 `max` 时加号背景从 `bg-brand`（绿）变成灰色实心填充（`quantity-control.disabled-fill`，同 `cart-button.disabled-fill` 的取值 `#CCCCCC`，两个组件各自登记，见 tokens），**图标始终是白色**（`icon-inverse`），与 ddds「Plus icon — always WHITE regardless of disabled state」完全一致，不随 disabled 变化。
 

@@ -10,7 +10,6 @@ import { quantityControlContract } from '../src/quantity-control/quantity-contro
 function buttonAttrs(html: string, label: string): string {
   const re = /<button([^>]*aria-label="([^"]*)"[^>]*)>/g
   let m: RegExpExecArray | null
-  // eslint-disable-next-line no-cond-assign
   while ((m = re.exec(html))) {
     if (m[2] === label) return m[1]!
   }
