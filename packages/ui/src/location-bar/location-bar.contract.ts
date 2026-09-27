@@ -1,0 +1,43 @@
+import { z } from 'zod'
+import { defineContract } from '../contract/index.js'
+
+export const locationBarContract = defineContract({
+  name: 'LocationBar',
+  label: '定位',
+  layer: 'ui',
+  version: '1.0.0',
+  status: 'draft',
+  summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应 ddds src/components/定位，不是楼层「定位栏」）',
+  source: 'packages/ui/src/location-bar',
+  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '22716:7743' },
+  props: z.object({
+    address: z.string().optional().meta({
+      label: '收货地址',
+      description: '默认"张建创业工坊"（ddds 组件自身的示例默认值）；单行展示，超出宽度用省略号截断',
+    }),
+    site: z.string().optional().meta({
+      label: '站点名称',
+      description: '默认"唐镇站"（ddds 组件自身的示例默认值），展示在地址右侧的半透明胶囊里',
+    }),
+  }),
+  callbacks: [
+    {
+      name: 'onAddressClick',
+      label: '点击地址回调',
+      description: '点击/键盘激活地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标）时触发；缺席时整块区域不可交互（OptionalPressable）',
+    },
+    {
+      name: 'onMessageClick',
+      label: '点击消息图标回调',
+      description: '点击/键盘激活右侧消息图标时触发；缺席时图标不可交互（OptionalPressable）',
+    },
+  ],
+  variants: [
+    { name: 'default', label: '默认（ddds 示例地址/站点）', props: {} },
+    {
+      name: 'long-address',
+      label: '超长地址（截断）',
+      props: { address: '上海市浦东新区世纪大道1000号张江高科技园区创业工坊大厦A座' },
+    },
+  ],
+})

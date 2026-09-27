@@ -7,6 +7,7 @@ import { dialogDemos } from './dialog/index.js'
 import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
+import { locationBarDemos } from './location-bar/index.js'
 import { menuDemos } from './menu/index.js'
 import { navBarDemos } from './nav-bar/index.js'
 import { notificationDemos } from './notification/index.js'
@@ -21,6 +22,7 @@ import { squircleDemos } from './squircle/index.js'
 import { statusBarDemos } from './status-bar/index.js'
 import { stepperDemos } from './stepper/index.js'
 import { switchDemos } from './switch/index.js'
+import { tabBarDemos } from './tab-bar/index.js'
 import { tagDemos } from './tag/index.js'
 import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
@@ -52,6 +54,8 @@ export * from './home-indicator/index.js'
 export * from './device/index.js'
 export * from './sheet/index.js'
 export * from './toast/index.js'
+export * from './tab-bar/index.js'
+export * from './location-bar/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/ui/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -83,4 +87,6 @@ export const demos: Record<string, Demo[]> = {
   Toast: toastDemos,
   Dialog: dialogDemos,
   Menu: menuDemos,
+  TabBar: tabBarDemos,
+  LocationBar: locationBarDemos,
 }

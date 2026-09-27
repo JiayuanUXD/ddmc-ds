@@ -10,6 +10,8 @@ import { cellDemos } from '../../src/cell/index.js'
 import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
+import { LocationBar } from '../../src/location-bar/LocationBar.js'
+import { locationBarDemos } from '../../src/location-bar/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
 import { Notification } from '../../src/notification/Notification.js'
 import { notificationDemos } from '../../src/notification/index.js'
@@ -29,6 +31,8 @@ import { Stepper } from '../../src/stepper/Stepper.js'
 import { stepperDemos } from '../../src/stepper/index.js'
 import { Switch } from '../../src/switch/Switch.js'
 import { switchDemos } from '../../src/switch/index.js'
+import { TabBar } from '../../src/tab-bar/TabBar.js'
+import { tabBarDemos } from '../../src/tab-bar/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
@@ -523,6 +527,154 @@ describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPr
   })
 })
 
+describe('TabBar 交互', () => {
+  const ITEMS = [
+    { key: 'home', label: '首页', icon: 'Home' as const },
+    { key: 'category', label: '分类', icon: 'Category' as const },
+    { key: 'cart', label: '购物车', icon: 'Cart' as const },
+    { key: 'mine', label: '我的', icon: 'User' as const },
+  ]
+
+  it('点击 tab 触发 onChange({ key })（对象载荷，不是位置参数）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={onChange} />)
+    await screen.getByRole('tab', { name: '购物车' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'cart' })
+  })
+
+  it('roving tabindex：只有选中的 tab 可以 Tab 到，其余是 -1', async () => {
+    const screen = await render(<TabBar items={ITEMS} defaultValue="category" onChange={() => {}} />)
+    expect(screen.getByRole('tab', { name: '分类' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('tab', { name: '首页' }).element().getAttribute('tabindex')).toBe('-1')
+    expect(screen.getByRole('tab', { name: '购物车' }).element().getAttribute('tabindex')).toBe('-1')
+  })
+
+  it('方向键移动焦点、越界回绕，但不触发 onChange（手动激活：焦点移动与选中是两件事）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '首页' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: '分类' }).element()).toHaveFocus()
+    expect(onChange).not.toHaveBeenCalled()
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(screen.getByRole('tab', { name: '首页' }).element()).toHaveFocus()
+    // 从第一项继续向前，越界回绕到最后一项
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(screen.getByRole('tab', { name: '我的' }).element()).toHaveFocus()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('Home/End 跳到首/尾项，不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="category" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '分类' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{End}')
+    expect(screen.getByRole('tab', { name: '我的' }).element()).toHaveFocus()
+    await userEvent.keyboard('{Home}')
+    expect(screen.getByRole('tab', { name: '首页' }).element()).toHaveFocus()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('方向键移动焦点后，聚焦项按 Enter 才真正激活（触发 onChange）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '首页' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}') // 焦点移到"购物车"，尚未激活
+    expect(onChange).not.toHaveBeenCalled()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'cart' })
+  })
+
+  it('方向键移动焦点后按 Space 也能激活', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '首页' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'category' })
+  })
+
+  it('激活后 roving tabindex 跟随新选中项（非受控：defaultValue 之后由组件自己维护选中状态）', async () => {
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={() => {}} />)
+    ;(screen.getByRole('tab', { name: '首页' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}{Enter}')
+    expect(screen.getByRole('tab', { name: '分类' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('tab', { name: '首页' }).element().getAttribute('tabindex')).toBe('-1')
+  })
+
+  it('badge：通过 Badge 组件渲染（携带 Badge 契约观测标记），数字可见', async () => {
+    const items = ITEMS.map((item) => (item.key === 'cart' ? { ...item, badge: { count: 5 } } : item))
+    const screen = await render(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
+    const badge = screen.container.querySelector('[data-ddmc-component="Badge"]') as HTMLElement
+    expect(badge).toBeTruthy()
+    expect(badge.textContent).toBe('5')
+  })
+})
+
+describe('LocationBar 交互', () => {
+  it('点击地址区域触发 onAddressClick', async () => {
+    const onAddressClick = vi.fn()
+    const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
+    await screen.getByRole('button', { name: '查看收货地址' }).click()
+    expect(onAddressClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦地址区域后按 Enter 触发 onAddressClick（原生 button 天生可聚焦、可键盘激活）', async () => {
+    const onAddressClick = vi.fn()
+    const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
+    ;(screen.getByRole('button', { name: '查看收货地址' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onAddressClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('没有 onAddressClick 时地址区域不是按钮，也不能被聚焦', async () => {
+    const screen = await render(<LocationBar />)
+    await expect.element(screen.getByRole('button', { name: '查看收货地址' })).not.toBeInTheDocument()
+    const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    const holder = icon.parentElement as HTMLElement
+    holder.focus()
+    expect(document.activeElement).not.toBe(holder)
+  })
+
+  it('点击消息图标触发 onMessageClick', async () => {
+    const onMessageClick = vi.fn()
+    const screen = await render(<LocationBar onMessageClick={onMessageClick} />)
+    await screen.getByRole('button', { name: '消息' }).click()
+    expect(onMessageClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('没有 onMessageClick 时消息图标不是按钮', async () => {
+    const screen = await render(<LocationBar />)
+    await expect.element(screen.getByRole('button', { name: '消息' })).not.toBeInTheDocument()
+  })
+
+  it('福利中心装饰图形不可交互：aria-hidden，显式 focus() 后不会成为 activeElement', async () => {
+    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const decoration = screen.container.querySelector('[aria-hidden]') as HTMLElement
+    expect(decoration).toBeTruthy()
+    decoration.focus()
+    expect(document.activeElement).not.toBe(decoration)
+  })
+
+  it('触控热区：地址区域与消息图标的真实可交互元素都至少 44×44', async () => {
+    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const addressRect = screen.getByRole('button', { name: '查看收货地址' }).element().getBoundingClientRect()
+    expect(addressRect.height).toBeGreaterThanOrEqual(44)
+    const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
+    expect(messageRect.width).toBeGreaterThanOrEqual(44)
+    expect(messageRect.height).toBeGreaterThanOrEqual(44)
+  })
+
+  it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
+    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const addressRect = screen.getByRole('button', { name: '查看收货地址' }).element().getBoundingClientRect()
+    const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
+    const overlap =
+      addressRect.right > messageRect.left && messageRect.right > addressRect.left && addressRect.bottom > messageRect.top && messageRect.bottom > addressRect.top
+    expect(overlap).toBe(false)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -545,6 +697,8 @@ const demoSets: Array<[string, Demo[]]> = [
   ['stepper', stepperDemos],
   ['select-button', selectButtonDemos],
   ['switch', switchDemos],
+  ['tab-bar', tabBarDemos],
+  ['location-bar', locationBarDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

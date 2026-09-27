@@ -22,6 +22,7 @@ import { dialogContract } from './dialog/dialog.contract.js'
 import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
+import { locationBarContract } from './location-bar/location-bar.contract.js'
 import { menuContract } from './menu/menu.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
 import { notificationContract } from './notification/notification.contract.js'
@@ -36,6 +37,7 @@ import { squircleContract } from './squircle/squircle.contract.js'
 import { statusBarContract } from './status-bar/status-bar.contract.js'
 import { stepperContract } from './stepper/stepper.contract.js'
 import { switchContract } from './switch/switch.contract.js'
+import { tabBarContract } from './tab-bar/tab-bar.contract.js'
 import { tagContract } from './tag/tag.contract.js'
 import { titleTagContract } from './title-tag/title-tag.contract.js'
 import { toastContract } from './toast/toast.contract.js'
@@ -51,6 +53,7 @@ export {
   frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
+  locationBarContract,
   menuContract,
   navBarContract,
   notificationContract,
@@ -65,6 +68,7 @@ export {
   statusBarContract,
   stepperContract,
   switchContract,
+  tabBarContract,
   tagContract,
   titleTagContract,
   toastContract,
@@ -97,4 +101,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   stepperContract,
   selectButtonContract,
   switchContract,
+  tabBarContract,
+  locationBarContract,
 ]
