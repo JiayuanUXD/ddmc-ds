@@ -6,9 +6,9 @@
 
 ## 什么时候不用
 
-- 叠加在图标/头像上的角标 → 用 `徽标`（尚未迁移）
+- 叠加在图标/头像上的角标 → 用 `Badge`
 - 商品标题前的彩色业务标签（疯抢/预售等）→ 用 `TitleTag`
-- 商品图片角落标签 → 用 `商品图标签-单`（尚未迁移）
+- 商品图片角落标签 → 用 `ProductImageTag`
 
 ## 变体选择
 
@@ -41,6 +41,60 @@
 
 **`pill`：** 为 `true` 时为胶囊形。尺寸 `24`/`18`/`14` 胶囊比直角多 2px 水平内边距；尺寸 `28` 胶囊与直角同为 12px 内边距（Figma 实测），不额外加宽。
 
+## 自定义色调与渐变（`tone`/`gradient`）
+
+`variant`/`color` 是 Figma 组件自带的 4×4 预设矩阵，覆盖不了页面里所有"一次性"的颜色需求——比如
+促销栏的"满折"标签是品牌红的一个特定色阶（`color.red.400`，不是预设 `red` 用的
+`color.status.error`），"膨胀"/"TOP" 标签是渐变底 + 描边 + 自定义文字色的组合，四个预设变体
+（`basic`/`solid`/`outline`/`dashed`）里都不存在"渐变 + 描边"这种组合。
+
+**API：**
+
+```ts
+tone?: { bg?: string; border?: string; text: string }  // 每个值是颜色类设计变量路径
+gradient?: string                                       // 渐变类设计变量路径
+```
+
+- 三个字段的取值必须是**已登记的设计变量路径**（如 `"color.brand.default"`、`"promo-bar.discount-bg"`），
+  不接受任意字符串或字面量颜色值——契约会校验路径存在、且 `$type` 与字段要求一致（`bg`/`border`/`text`
+  必须是颜色类路径，`gradient` 必须是渐变类路径），类型不对或路径不存在都会被拒绝（如把渐变路径传给
+  `tone.bg`），这样才能在 page.json 里用字符串描述颜色，同时不引入写死的 hex 值。
+- 传入 `tone` 或 `gradient` 后，`variant`/`color` **完全不生效**——颜色路径直接决定背景/描边/文字，
+  不再套用 `variantStyle` 的 basic/solid/outline/dashed 语义。
+- `gradient` 与 `tone.bg` 同时存在时 `gradient` 优先（背景改为渐变）；只需要纯色背景时用
+  `tone.bg`，不需要同时传 `gradient`。
+- `tone.border` 存在时渲染 0.5px 实线描边，颜色取该字段的值——没有"传 border 但用虚线"的选项
+  （自定义色调目前只支持实线，见下方决策）。
+- `size`/`pill` 继续正常生效（尺寸阶梯与颜色是两个独立的轴）。
+
+**什么时候用预设（`variant`/`color`），什么时候用自定义色调（`tone`/`gradient`）：**
+
+| 场景 | 用哪个 |
+|------|------|
+| 颜色语义落在"积极/紧迫/信息/中性"四选一 | 预设 `color`（`green`/`red`/`blue`/`neutral`），跟随设计系统的语义色演进 |
+| 页面/楼层有一个 Figma 精确指定、预设四色都对不上的具体色阶 | 自定义 `tone`（如 `promo-bar.discount-bg` 是 `color.red.400`，不是预设 `red` 的 `color.status.error`） |
+| 需要渐变背景 | 自定义 `gradient`（预设变体都是纯色，没有渐变选项） |
+| 需要"渐变/纯色 + 描边 + 独立文字色"这种预设四个变体都拼不出的组合 | 自定义 `tone`（+`gradient`） |
+
+**示例（促销栏真实用法）：**
+
+```tsx
+// 促销栏"满折"标签：品牌红的特定色阶 + 反色文字，不是预设 red
+<Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }} size="18">满折</Tag>
+
+// 促销栏"膨胀"标签：金色渐变底 + 描边 + 专属文字色，四个预设变体都覆盖不了
+<Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18">
+  膨胀 最高至8元
+</Tag>
+```
+
+## 决策：自定义色调的描边固定为实线
+
+预设的 `outline`/`dashed` 两个变体分别对应实线/虚线描边；自定义 `tone.border` 只支持实线，没有
+对应 `dashed` 的选项。目前所有需要自定义描边的真实场景（促销栏的膨胀标签、金色/红色优惠券）用的
+都是实线 hairline（与 `outline`/`dashed` 同一个 `size['0-5']` 描边宽度），还没有出现"自定义色调 +
+虚线"的真实需求；等出现时再扩展，不提前加一个没有消费方的开关。
+
 ## 示例
 
 ```tsx
@@ -54,13 +108,15 @@ import { Tag } from '@ddmc-ds/ui'
 ## 常见误用
 
 - 把 `Tag` 用在标题前替代 `TitleTag`（视觉样式完全不同，且 `TitleTag` 的颜色与文案是业务锁定的）
-- 把标签叠加在商品图片上（应用 `商品图标签-单`，尚未迁移）
-- 颜色写死 hex 而不用 `color` 参数
+- 把标签叠加在商品图片上（应用 `ProductImageTag`）
+- 颜色写死 hex 而不用 `color`/`tone` 参数
+- 用 `tone`/`gradient` 传入任意字符串或字面量颜色（必须是已登记的设计变量路径，契约会拒绝）
+- 预设 `color` 能覆盖的语义场景也用 `tone`（增加不必要的自定义色调维护成本，见上方选择表）
 
 ## 可替代组件
 
 | 场景 | 替代组件 |
 |------|---------|
 | 商品标题前业务标签 | `TitleTag` |
-| 商品图片上角标 | `商品图标签-单`（尚未迁移） |
-| 数字/红点角标 | `徽标`（尚未迁移） |
+| 商品图片上角标 | `ProductImageTag` |
+| 数字/红点角标 | `Badge` |

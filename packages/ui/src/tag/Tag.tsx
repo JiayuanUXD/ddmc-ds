@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { componentMarkers } from '../contract/index.js'
+import { componentMarkers, resolveTokenVar } from '../contract/index.js'
 import { spaceToPx, type RadiusToken, type SpaceStep } from '../token-values.js'
 import { tagContract } from './tag.contract.js'
 
@@ -8,15 +8,29 @@ export type TagVariant = 'basic' | 'solid' | 'outline' | 'dashed'
 export type TagColor = 'green' | 'red' | 'blue' | 'neutral'
 export type TagSize = '28' | '24' | '18' | '14'
 
+/** 自定义色调（裁决 2）：背景/描边/文字分别取一个颜色类设计变量路径（如 "color.brand.default"、
+ * "promo-bar.discount-bg"）。传入后完全覆盖 `color` 预设——见 rules.md「决策：自定义色调何时用」。
+ * `bg` 可省略：背景改由 `gradient` 提供时，不需要再给一个纯色 `bg`（两者同时存在时 `gradient` 优先）。 */
+export interface TagTone {
+  bg?: string
+  border?: string
+  text: string
+}
+
 export interface TagProps {
-  /** 类型：basic=浅底色，solid=主色填充，outline=透明+实线描边，dashed=透明+虚线描边。默认 basic */
+  /** 类型：basic=浅底色，solid=主色填充，outline=透明+实线描边，dashed=透明+虚线描边。默认 basic。
+   * 传入 `tone`/`gradient` 时不生效（颜色完全由 tone/gradient 决定，见 rules.md） */
   variant?: TagVariant
-  /** 颜色：green/red/blue/neutral。默认 green */
+  /** 颜色：green/red/blue/neutral。默认 green。传入 `tone`/`gradient` 时不生效 */
   color?: TagColor
   /** 尺寸：对应行高 28/24/18/14px。默认 24 */
   size?: TagSize
   /** 圆角：true=胶囊形。默认 false */
   pill?: boolean
+  /** 自定义色调：Figma 未覆盖的一次性颜色组合（如促销栏的标签/券）。传入后覆盖 `variant`/`color` 预设 */
+  tone?: TagTone
+  /** 自定义渐变背景：渐变类设计变量路径。传入后背景改为该渐变，忽略 `tone.bg`/`color` 预设的纯色背景 */
+  gradient?: string
   children: ReactNode
   className?: string
 }
@@ -56,16 +70,39 @@ function variantStyle(variant: TagVariant, primary: string, subtleBg: string): C
   }
 }
 
+/** 自定义色调/渐变（裁决 2）：`gradient` 优先于 `tone.bg` 提供背景；`tone.border` 存在时渲染实线
+ * 描边，边框宽度复用 outline/dashed 变体同一个 hairline（`vars.size['0-5']`）。不套用 `variantStyle`
+ * 的 basic/solid/outline/dashed 语义——自定义色调就是要绕开预设，直接拼出预设覆盖不了的组合
+ * （如渐变底 + 描边 + 自定义文字色，这个组合在四个预设变体里都不存在）。 */
+function customToneStyle(tone: TagTone | undefined, gradient: string | undefined): CSSProperties {
+  const style: CSSProperties = {}
+  if (gradient) style.backgroundImage = resolveTokenVar(gradient)
+  else if (tone?.bg) style.background = resolveTokenVar(tone.bg)
+  if (tone?.text) style.color = resolveTokenVar(tone.text)
+  if (tone?.border) {
+    style.borderStyle = 'solid'
+    style.borderColor = resolveTokenVar(tone.border)
+    style.borderWidth = vars.size['0-5']
+  }
+  return style
+}
+
 const markers = componentMarkers(tagContract)
 
 /** 行内文字标签：标注商品/菜谱的属性、状态、来源等信息（见 rules.md 的类型/颜色/尺寸选择规则）。 */
-export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, children, className }: TagProps) {
-  const { primary, subtleBg } = COLOR_TOKENS[color]
+export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, tone, gradient, children, className }: TagProps) {
   const spec = SIZE_SPEC[size]
   const paddingX = spaceToPx(spec.paddingXKey) + (pill ? spaceToPx(spec.pillExtraXKey) : 0)
 
+  // tone/gradient 缺席时走原有逻辑，产出与裁决 2 之前完全相同的 style 对象——保证既有 Tag 基准图
+  // （tag-*.png）不受这次扩展影响。
+  const colorStyle =
+    tone || gradient
+      ? customToneStyle(tone, gradient)
+      : variantStyle(variant, COLOR_TOKENS[color].primary, COLOR_TOKENS[color].subtleBg)
+
   const style: CSSProperties = {
-    ...variantStyle(variant, primary, subtleBg),
+    ...colorStyle,
     borderRadius: pill ? vars.radius.full : vars.radius[spec.radiusKey],
     paddingLeft: paddingX,
     paddingRight: paddingX,

@@ -75,4 +75,22 @@ export const demos: Demo[] = [
     label: '空心虚线·标准',
     render: () => <Tag variant="dashed" color="neutral">标准</Tag>,
   },
+  {
+    // 裁决 2：自定义色调/渐变。与契约的 custom-tone/custom-gradient 变体同名，取自促销栏真实会用到
+    // 的两个组件值（满折标签、膨胀标签），既演示 API，也顺带验证这两个 promo-bar token 路径合法。
+    name: 'custom-tone',
+    label: '自定义色调（促销栏满折标签示例）',
+    render: () => (
+      <Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }}>满折</Tag>
+    ),
+  },
+  {
+    name: 'custom-gradient',
+    label: '自定义渐变（促销栏膨胀标签示例）',
+    render: () => (
+      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+        膨胀
+      </Tag>
+    ),
+  },
 ]

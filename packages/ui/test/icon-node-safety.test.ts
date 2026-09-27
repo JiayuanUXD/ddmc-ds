@@ -53,7 +53,15 @@ describe('Icon 在没有 Vite 转换管线的纯 node 环境（如直接用 tsx 
         mkdirSync(join(tmpRoot, 'icon'))
         mkdirSync(join(tmpRoot, 'contract'))
         writeFileSync(join(tmpRoot, 'icon/Icon.tsx'), patchedIconSource, 'utf8')
-        for (const f of ['icon/icon.contract.ts', 'icon/names.ts', 'contract/index.ts', 'contract/define-contract.ts', 'contract/markers.ts', 'contract/demo.ts']) {
+        for (const f of [
+          'icon/icon.contract.ts',
+          'icon/names.ts',
+          'contract/index.ts',
+          'contract/define-contract.ts',
+          'contract/markers.ts',
+          'contract/demo.ts',
+          'contract/token-ref.ts',
+        ]) {
           cpSync(join(SRC, f), join(tmpRoot, f))
         }
 
