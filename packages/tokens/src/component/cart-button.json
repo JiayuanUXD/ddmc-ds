@@ -1,16 +1,5 @@
 {
   "cart-button": {
-    "night-overlay": {
-      "$type": "color",
-      "$value": "rgba(255,255,255,0.5)",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "购物车按钮·夜间模式叠层",
-          "provisional": true
-        }
-      },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「购物车」按钮组件带 property2=\"黑夜\" 变体，其中一处叠层为半透明白 rgba(255,255,255,0.5)，用于在深色场景下调整图标可见度）。阶段 3 任务 5：CartButton 落地，`night` prop 为 true 时，在图标层下方叠加一层与按钮同形状（Squircle radius=\"full\"）的这个颜色——本次落地时 Figma 设计上下文（节点 22765:49778）在当前环境不可达，具体图层组合按这个取值本身的描述（\"调整图标可见度\"）取最保守的加性叠层实现，未来核实 Figma 后如与此不符可调整，不影响这个取值本身"
-    },
     "size-large": {
       "$type": "dimension",
       "$value": "26px",

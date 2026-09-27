@@ -28,11 +28,6 @@ export const cartButtonContract = defineContract({
       label: '购物车数量角标',
       description: '该商品在购物车中的数量；0 或不传都不显示，大于 99 显示 "99+"；加购后由调用方 +1',
     }),
-    night: z.boolean().optional().meta({
-      label: '黑夜模式',
-      description:
-        'Figma「购物车」按钮 property2="黑夜" 变体：深色场景下叠加一层半透明白色（对应组件值 cart-button.night-overlay）以提升图标可见度；默认 false',
-    }),
     'aria-label': z.string().optional().meta({
       label: '无障碍名称',
       description:
@@ -55,7 +50,6 @@ export const cartButtonContract = defineContract({
     { name: 'badge-overflow', label: '默认·角标超过 99', props: { size: 'large', state: 'default', badge: 150 } },
     { name: 'out-of-stock', label: '缺货加购（订阅到货提醒）', props: { size: 'large', state: 'out-of-stock' } },
     { name: 'disabled', label: '不可选中', props: { size: 'large', state: 'disabled' } },
-    { name: 'night', label: '黑夜模式（深色场景）', props: { size: 'large', state: 'default', night: true } },
   ],
   states: [
     { name: 'default', label: '默认' },

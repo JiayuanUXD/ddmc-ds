@@ -26,7 +26,6 @@ export const vars = {
   },
   "cartButton": {
     "disabledFill": "var(--cart-button-disabled-fill)",
-    "nightOverlay": "var(--cart-button-night-overlay)",
     "oosStroke": "var(--cart-button-oos-stroke)",
     "sizeLarge": "var(--cart-button-size-large)",
     "sizeMedium": "var(--cart-button-size-medium)",
@@ -630,7 +629,6 @@ export const values = {
   },
   "cartButton": {
     "disabledFill": "#CCCCCC",
-    "nightOverlay": "rgba(255,255,255,0.5)",
     "oosStroke": "#DCDCDC",
     "sizeLarge": "26px",
     "sizeMedium": "22px",
@@ -2847,7 +2845,6 @@ export const values = {
     },
     "cartButton": {
       "disabledFill": "#CCCCCC",
-      "nightOverlay": "rgba(255,255,255,0.5)",
       "oosStroke": "#DCDCDC",
       "sizeLarge": "26px",
       "sizeMedium": "22px",

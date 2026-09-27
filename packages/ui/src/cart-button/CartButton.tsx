@@ -17,8 +17,6 @@ export interface CartButtonProps {
   state?: CartButtonState
   /** 购物车数量角标；0 或不传都不显示，大于 99 显示 "99+" */
   badge?: number
-  /** 黑夜模式：深色场景下叠加半透明白色层，提升图标可见度。默认 false */
-  night?: boolean
   onPress?: () => void
   /** 无障碍名称；默认按 state 给出中文名，可覆盖 */
   'aria-label'?: string
@@ -54,8 +52,8 @@ const ICON_COLOR_CLASS: Record<CartButtonState, string> = {
 const markers = componentMarkers(cartButtonContract)
 
 /** 纯色叠层：铺满父容器（需要父级是 Squircle 或已被 Squircle 裁切的容器），用于 Squircle 自身不支持
- * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状。也用来画 `night` 的
- * 半透明白色叠层（`vars.cartButton.nightOverlay`），两种叠层视觉结构相同，只是颜色不同。 */
+ * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状——`disabled` 的灰色填充、
+ * `out-of-stock` 的描边色都靠它画出来。 */
 function ColorFill({ color }: { color: string }) {
   return <span aria-hidden className="absolute inset-0" style={{ backgroundColor: color }} />
 }
@@ -63,15 +61,13 @@ function ColorFill({ color }: { color: string }) {
 /** 背景形状层：默认/不可选中是单层 Squircle 实心填充；缺货加购是"外层描边色 + 内层白色"两层同心
  * Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟 ddds 的 0.5px 描边——
  * Squircle 组件本身不暴露 border/stroke，用两层同色块叠出一个视觉上的圆环。 */
-function CartButtonBackground({ state, night }: { state: CartButtonState; night: boolean }) {
+function CartButtonBackground({ state }: { state: CartButtonState }) {
   if (state === 'out-of-stock') {
     return (
       <Squircle radius="full" className="absolute inset-0">
         <ColorFill color={vars.cartButton.oosStroke} />
         <div className="absolute" style={{ inset: vars.size['0-5'] }}>
-          <Squircle radius="full" className="h-full w-full bg-card">
-            {night && <ColorFill color={vars.cartButton.nightOverlay} />}
-          </Squircle>
+          <Squircle radius="full" className="h-full w-full bg-card" />
         </div>
       </Squircle>
     )
@@ -80,7 +76,6 @@ function CartButtonBackground({ state, night }: { state: CartButtonState; night:
   return (
     <Squircle radius="full" className={['absolute inset-0', state === 'default' ? 'bg-brand' : undefined].filter(Boolean).join(' ')}>
       {state === 'disabled' && <ColorFill color={vars.cartButton.disabledFill} />}
-      {night && <ColorFill color={vars.cartButton.nightOverlay} />}
     </Squircle>
   )
 }
@@ -94,7 +89,6 @@ export function CartButton({
   size = 'large',
   state = 'default',
   badge,
-  night = false,
   onPress,
   'aria-label': ariaLabelProp,
   className,
@@ -113,7 +107,7 @@ export function CartButton({
       className={['relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')}
       style={sizeStyle}
     >
-      <CartButtonBackground state={state} night={night} />
+      <CartButtonBackground state={state} />
       <Icon name="Cart" size={spec.iconSize} className={['relative', ICON_COLOR_CLASS[state]].join(' ')} />
       {badge != null && badge > 0 && <Badge type="count" size="small" count={badge} className="absolute -top-3 -right-3" />}
     </Pressable>

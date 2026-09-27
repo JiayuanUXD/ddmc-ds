@@ -37,13 +37,4 @@ export const demos: Demo[] = [
     label: '不可选中',
     render: () => <CartButton state="disabled" onPress={() => {}} />,
   },
-  {
-    name: 'night',
-    label: '黑夜模式（深色场景，叠加半透明白提升图标可见度）',
-    render: () => (
-      <div className="inline-flex bg-brand-pressed p-9">
-        <CartButton night onPress={() => {}} />
-      </div>
-    ),
-  },
 ]

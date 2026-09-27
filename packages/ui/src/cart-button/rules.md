@@ -30,7 +30,6 @@
 ## 关键 Props
 
 - `badge`：该商品在购物车中的数量；`0` 或不传都不显示，大于 99 显示 `"99+"`；加购后即时 +1 由调用方负责，组件不内置购物车状态
-- `night`：黑夜模式，深色场景下叠加半透明白色层（组件值 `cart-button.night-overlay`）提升图标可见度；默认 `false`，见下方"与 ddds 的差异"
 - `aria-label`：图标按钮没有可读文字，默认按 `state` 给出中文名（`default`/`disabled` = "加入购物车"，`out-of-stock` = "到货提醒"），可覆盖
 
 ## 交互行为
@@ -48,13 +47,16 @@ ddds 的 Figma variant「尺寸」直接用 `26px`/`22px`/`18px` 作为取值。
 
 ddds 原始实现按钮直径与图标尺寸的搭配是 26↔16、22↔14、18↔11（`sizeMap.iconPx`）。`Icon` 组件的尺寸是固定的 12/16/24/32 四档枚举，14px、11px 都不在其中。`large`（26px）档直接用 `Icon size={16}`，与 ddds 精确一致；`medium`（22px）、`small`（18px）两档统一近似为 `Icon size={12}`（现有枚举里离 14/11 最近的一档），不引入内联 SVG 或 CSS 缩放去凑一个非枚举尺寸。这是一个已知的残留视觉偏差（图标相对按钮的占比与 ddds 略有不同），比破坏"图标必须用 `<Icon>`"这条全局规则更可接受。
 
+这个近似在两档上不是同一个方向："都用 12px 顶替"让 `medium` 的图标偏小、`small` 的图标偏大，幅度也不同：
+
+| 尺寸档 | 按钮直径 | ddds 图标 px | 现用图标 px | 图标/按钮比例（ddds → 现用） | 视觉效果 |
+|-------|---------|-------------|------------|---------------------------|---------|
+| medium | 22px | 14 | 12 | 0.636 → 0.545 | 图标显得小约 14% |
+| small | 18px | 11 | 12 | 0.611 → 0.667 | 图标显得大约 9% |
+
 ## 决策：缺货加购的描边用两层同心 Squircle 模拟
 
 ddds 用一张带 0.5px 描边的内缩 SVG 路径（`SQUIRCLE_*_INSET`）画出"白底 + 灰描边"的效果。新仓库的 `Squircle` 组件只接受 `radius`/`smoothing`/`className`/`children`，不暴露 `border`/`stroke`。`CartButton` 改用"外层描边色实心 Squircle + 内缩 0.5px 的内层白色实心 Squircle"两层同心图形叠出同样的圆环视觉，两层都用 `radius="full"`（退化为正圆，见 `squircle/rules.md`），不需要改动 `Squircle` 本身的 API。
-
-## 决策：黑夜模式的图层组合是保守推断，非 Figma 核实结果
-
-`cart-button.night-overlay`（`rgba(255,255,255,0.5)`）是阶段 2 普查时按 Figma 设计上下文（节点 `22765:49778`，`property2="黑夜"` 变体）登记的组件值，但 ddds 的 `购物车按钮.tsx` 源码本身没有实现这个变体——落地 `CartButton` 时 Figma 设计上下文在当前环境不可达（`Server Figma unavailable`），因此按这个取值自身的说明（"用于在深色场景下调整图标可见度"）取最保守的加性实现：`night` 为 `true` 时，在图标下方（`Squircle` 裁切范围内）叠加一层与按钮同形状的半透明白色，不改变各 `state` 本身的填充色。这是一处未经 Figma 核实的推断，见 task-5-report.md 的"关注点"。
 
 ## 无障碍名称
 
@@ -81,9 +83,6 @@ import { CartButton } from '@ddmc-ds/ui'
 
 // 不可购买
 <CartButton state="disabled" />
-
-// 深色场景（如叠在商品视频封面上）
-<CartButton night onPress={handleAdd} />
 
 // 小尺寸商品卡片（紧凑列表）
 <CartButton size="small" badge={cartCount} onPress={handleAdd} />
