@@ -67,10 +67,9 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
         className="relative inline-flex h-18 w-18 shrink-0 items-center justify-center rounded-full"
         style={{ backgroundColor: colors.selectedFill }}
       >
-        {/* 「Check 2」自带一圈圆形描边（图标库没有裸对勾资产，见 rules.md「决策」），改成
-            icon-inverse（白色）后这圈描边与实心填充融合成一圈不明显的内嵌白环，比换成其它候选图标
-            （方形描边/更大尺寸）更接近 ddds 干净的实心圆+白色对勾观感 */}
-        <Icon name="Check 2" size={12} className="icon-inverse" />
+        {/* 「Checks」是裸对勾图标（P3-R12 新增，从「Check 2」拆出、去掉自带的圆形描边），路径与
+            ddds 选择按钮.tsx 第 46 行的裸路径 1:1（见 rules.md「决策」），不会在描边上叠加多余的环 */}
+        <Icon name="Checks" size={12} className="icon-inverse" />
       </span>
     )
   }
