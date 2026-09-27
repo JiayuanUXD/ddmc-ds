@@ -4,12 +4,14 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（73 个）
+## 文字样式（75 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 加购栏·AI 入口提示条文字 | 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/ai-badge-text | 是 |
 | 加购栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/badge-text | 是 |
+| 徽标·文字样式-大 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-large | 是 |
+| 徽标·文字样式-小 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-small | 是 |
 | 按钮·文字·中号 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | button/label-md | 是 |
 | 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
 | 优惠券卡片·剩余提示文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/hint-text | 是 |

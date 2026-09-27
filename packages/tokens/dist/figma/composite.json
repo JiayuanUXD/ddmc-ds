@@ -35,6 +35,42 @@
       }
     }
   },
+  "badge": {
+    "label-text-large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58（数字类型·大：`fontSize = isLarge ? 11 : 10`、`lineH = isLarge ? '14px' : '12px'`，字重 500=medium）；文字类型（左下直角）·大尺寸用的是同一套字号/字重（第 96-98 行），两种类型共用这一个组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字样式-大",
+          "provisional": true,
+          "figmaPath": "badge/label-text-large"
+        }
+      }
+    },
+    "label-text-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已废弃的 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字样式-小",
+          "provisional": true,
+          "figmaPath": "badge/label-text-small"
+        }
+      }
+    }
+  },
   "button": {
     "danger-gradient-bg": {
       "$type": "gradient",

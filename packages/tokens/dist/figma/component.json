@@ -13,6 +13,104 @@
       }
     }
   },
+  "badge": {
+    "count-padding-x-large": {
+      "$type": "dimension",
+      "$value": "5.5px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:59（`const px = isLarge ? 5.5 : 3.5`），数字类型多位数（胶囊形）时的左右内边距，单个数字（正方形）时不加这个内边距",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·数字左右内边距-大",
+          "provisional": true,
+          "figmaPath": "badge/count-padding-x-large"
+        }
+      }
+    },
+    "count-padding-x-small": {
+      "$type": "dimension",
+      "$value": "3.5px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:59，数字类型·小尺寸多位数时的左右内边距",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·数字左右内边距-小",
+          "provisional": true,
+          "figmaPath": "badge/count-padding-x-small"
+        }
+      }
+    },
+    "dot-size-large": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:46（`const size = isLarge ? 8 : 6`），红点类型·大尺寸的直径，不在通用 dimension 阶梯里的组件专属值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·红点尺寸-大",
+          "provisional": true,
+          "figmaPath": "badge/dot-size-large"
+        }
+      }
+    },
+    "dot-size-small": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:46，红点类型·小尺寸的直径",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·红点尺寸-小",
+          "provisional": true,
+          "figmaPath": "badge/dot-size-small"
+        }
+      }
+    },
+    "text-padding-left-large": {
+      "$type": "dimension",
+      "$value": "3.5px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:81（`plPx = isLarge ? 3.5 : 2.5`），文字类型（左下直角）·大尺寸的左内边距",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字左内边距-大",
+          "provisional": true,
+          "figmaPath": "badge/text-padding-left-large"
+        }
+      }
+    },
+    "text-padding-left-small": {
+      "$type": "dimension",
+      "$value": "2.5px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:81，文字类型·小尺寸的左内边距",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字左内边距-小",
+          "provisional": true,
+          "figmaPath": "badge/text-padding-left-small"
+        }
+      }
+    },
+    "text-padding-right-large": {
+      "$type": "dimension",
+      "$value": "5.5px",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:82（`prPx = isLarge ? 5.5 : 4`），文字类型·大尺寸的右内边距；左右不对称（左下直角的视觉重心偏右）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字右内边距-大",
+          "provisional": true,
+          "figmaPath": "badge/text-padding-right-large"
+        }
+      }
+    },
+    "text-padding-right-small": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:82，文字类型·小尺寸的右内边距，取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字右内边距-小",
+          "provisional": true,
+          "figmaPath": "badge/text-padding-right-small"
+        }
+      }
+    }
+  },
   "cart-button": {
     "night-overlay": {
       "$type": "color",

@@ -14,6 +14,7 @@
 // 而不是这个入口。
 import type { ZodRawShape } from 'zod'
 import type { Contract } from './contract/index.js'
+import { badgeContract } from './badge/badge.contract.js'
 import { buttonContract } from './button/button.contract.js'
 import { cellContract } from './cell/cell.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
@@ -30,6 +31,7 @@ import { toastContract } from './toast/toast.contract.js'
 export * from './contract/index.js'
 export * from './token-values.js'
 export {
+  badgeContract,
   buttonContract,
   cellContract,
   homeIndicatorContract,
@@ -48,6 +50,7 @@ export {
 export const contracts: Contract<ZodRawShape>[] = [
   iconContract,
   squircleContract,
+  badgeContract,
   buttonContract,
   pressableContract,
   tagContract,

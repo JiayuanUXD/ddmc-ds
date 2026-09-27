@@ -1,0 +1,124 @@
+{
+  "badge": {
+    "dot-size-large": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·红点尺寸-大",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:46（`const size = isLarge ? 8 : 6`），红点类型·大尺寸的直径，不在通用 dimension 阶梯里的组件专属值"
+    },
+    "dot-size-small": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·红点尺寸-小",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:46，红点类型·小尺寸的直径"
+    },
+    "label-text-large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字样式-大",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58（数字类型·大：`fontSize = isLarge ? 11 : 10`、`lineH = isLarge ? '14px' : '12px'`，字重 500=medium）；文字类型（左下直角）·大尺寸用的是同一套字号/字重（第 96-98 行），两种类型共用这一个组件值"
+    },
+    "label-text-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字样式-小",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已废弃的 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供"
+    },
+    "count-padding-x-large": {
+      "$type": "dimension",
+      "$value": "5.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·数字左右内边距-大",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:59（`const px = isLarge ? 5.5 : 3.5`），数字类型多位数（胶囊形）时的左右内边距，单个数字（正方形）时不加这个内边距"
+    },
+    "count-padding-x-small": {
+      "$type": "dimension",
+      "$value": "3.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·数字左右内边距-小",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:59，数字类型·小尺寸多位数时的左右内边距"
+    },
+    "text-padding-left-large": {
+      "$type": "dimension",
+      "$value": "3.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字左内边距-大",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:81（`plPx = isLarge ? 3.5 : 2.5`），文字类型（左下直角）·大尺寸的左内边距"
+    },
+    "text-padding-right-large": {
+      "$type": "dimension",
+      "$value": "5.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字右内边距-大",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:82（`prPx = isLarge ? 5.5 : 4`），文字类型·大尺寸的右内边距；左右不对称（左下直角的视觉重心偏右）"
+    },
+    "text-padding-left-small": {
+      "$type": "dimension",
+      "$value": "2.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字左内边距-小",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:81，文字类型·小尺寸的左内边距"
+    },
+    "text-padding-right-small": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "徽标·文字右内边距-小",
+          "provisional": true
+        }
+      },
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:82，文字类型·小尺寸的右内边距，取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护"
+    }
+  }
+}

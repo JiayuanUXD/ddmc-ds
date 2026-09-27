@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { badgeDemos } from '../../src/badge/index.js'
 import { Button } from '../../src/button/Button.js'
 import { buttonDemos } from '../../src/button/index.js'
 import { cellDemos } from '../../src/cell/index.js'
@@ -84,6 +85,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['home-indicator', homeIndicatorDemos],
   ['icon', iconDemos],
   ['squircle', squircleDemos],
+  ['badge', badgeDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

@@ -1,4 +1,5 @@
 import type { Demo } from './contract/index.js'
+import { badgeDemos } from './badge/index.js'
 import { buttonDemos } from './button/index.js'
 import { cellDemos } from './cell/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
@@ -15,6 +16,7 @@ import { toastDemos } from './toast/index.js'
 export * from './contract/index.js'
 export * from './icon/index.js'
 export * from './squircle/index.js'
+export * from './badge/index.js'
 export * from './button/index.js'
 export * from './pressable/index.js'
 export * from './tag/index.js'
@@ -34,6 +36,7 @@ export { contracts } from './contracts.js'
 export const demos: Record<string, Demo[]> = {
   Icon: iconDemos,
   Squircle: squircleDemos,
+  Badge: badgeDemos,
   Button: buttonDemos,
   Pressable: pressableDemos,
   Tag: tagDemos,

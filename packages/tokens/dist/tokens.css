@@ -2,6 +2,16 @@
   --add-to-cart-bar-ai-badge-radius: 7px;
   --add-to-cart-bar-ai-badge-text: 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --add-to-cart-bar-badge-text: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --badge-count-padding-x-large: 5.5px;
+  --badge-count-padding-x-small: 3.5px;
+  --badge-dot-size-large: 8px;
+  --badge-dot-size-small: 6px;
+  --badge-label-text-large: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --badge-label-text-small: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --badge-text-padding-left-large: 3.5px;
+  --badge-text-padding-left-small: 2.5px;
+  --badge-text-padding-right-large: 5.5px;
+  --badge-text-padding-right-small: 4px;
   --blur-glass: 9.7px;
   --button-danger-gradient-bg: linear-gradient(90deg, #FF3133 0%, #EC1212 100%);
   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;

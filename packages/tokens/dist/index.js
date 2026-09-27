@@ -5,6 +5,18 @@ export const vars = {
     "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)",
     "badgeText": "var(--add-to-cart-bar-badge-text)"
   },
+  "badge": {
+    "countPaddingXLarge": "var(--badge-count-padding-x-large)",
+    "countPaddingXSmall": "var(--badge-count-padding-x-small)",
+    "dotSizeLarge": "var(--badge-dot-size-large)",
+    "dotSizeSmall": "var(--badge-dot-size-small)",
+    "labelTextLarge": "var(--badge-label-text-large)",
+    "labelTextSmall": "var(--badge-label-text-small)",
+    "textPaddingLeftLarge": "var(--badge-text-padding-left-large)",
+    "textPaddingLeftSmall": "var(--badge-text-padding-left-small)",
+    "textPaddingRightLarge": "var(--badge-text-padding-right-large)",
+    "textPaddingRightSmall": "var(--badge-text-padding-right-small)"
+  },
   "blur": {
     "glass": "var(--blur-glass)"
   },
@@ -567,6 +579,28 @@ export const values = {
       "lineHeight": "12px",
       "fontWeight": 500
     }
+  },
+  "badge": {
+    "countPaddingXLarge": "5.5px",
+    "countPaddingXSmall": "3.5px",
+    "dotSizeLarge": "8px",
+    "dotSizeSmall": "6px",
+    "labelTextLarge": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "labelTextSmall": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "12px",
+      "fontWeight": 500
+    },
+    "textPaddingLeftLarge": "3.5px",
+    "textPaddingLeftSmall": "2.5px",
+    "textPaddingRightLarge": "5.5px",
+    "textPaddingRightSmall": "4px"
   },
   "blur": {
     "glass": "9.7px"
@@ -2760,6 +2794,28 @@ export const values = {
         "lineHeight": "12px",
         "fontWeight": 500
       }
+    },
+    "badge": {
+      "countPaddingXLarge": "5.5px",
+      "countPaddingXSmall": "3.5px",
+      "dotSizeLarge": "8px",
+      "dotSizeSmall": "6px",
+      "labelTextLarge": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "labelTextSmall": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 500
+      },
+      "textPaddingLeftLarge": "3.5px",
+      "textPaddingLeftSmall": "2.5px",
+      "textPaddingRightLarge": "5.5px",
+      "textPaddingRightSmall": "4px"
     },
     "button": {
       "dangerGradientBg": [
