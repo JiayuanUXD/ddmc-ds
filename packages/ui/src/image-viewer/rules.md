@@ -130,12 +130,16 @@ ddds 也没有真实的全屏看图组件可参考"关闭按钮应该在哪"，�
 回到调用方这次指定的索引。本组件在 `visible` 变为 `true` 时用 `ref.swipeTo(defaultIndex, true)`
 （无动画）显式跳转一次，确保"打开"这个动作总是从 `defaultIndex` 开始。
 
-## 已知限制：图片的 `alt` 文字取自图片 URL 本身
+## 决策：图片的 `alt` 用中文序号
 
-`Slide`（`slide.js`）渲染 `<img src={image} alt={image} />`，`alt` 固定就是这个 URL 字符串，
-antd-mobile 没有暴露单独设置 `alt` 的 props（`imageRender` 可以完全自定义渲染，但那意味着放弃
-antd 自带的双指缩放/拖动，见「决策：封装而不是自研」）。`images: string[]` 也没有携带每张图的
-说明文字。这是 antd-mobile 自身的限制，不在本任务范围内解决，记为已知限制。
+antd-mobile 默认的 `Slide`（`slide.js`）渲染 `<img src={image} alt={image} />`，`alt` 就是图片 URL，
+读屏会念出一长串地址。本组件用 `imageRender` 渲染等价的 `<img>`：原样转发 antd 给的 `ref`（antd 用
+它计算缩放边界；双指缩放/拖动绑定在外层控制元素 `controlRef` 上，对任何渲染内容同样生效，见
+`slide.js`），保留 `draggable={false}`，只把 `alt` 换成「图片 N/M」。Task 13b 最初把这记为"antd 的
+限制、改了就会失去缩放"，复审核对 antd 源码后确认这个说法不成立，已更正。
+
+仍然存在的较小限制：`images: string[]` 不携带每张图的说明文字，所以 `alt` 只能是序号而不是图片内容
+描述；需要逐张说明时再把数据形状扩展为 `{ src, alt }[]`（YAGNI，目前没有页面需要）。
 
 ## 示例
 

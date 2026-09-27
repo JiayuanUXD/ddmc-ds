@@ -36,3 +36,13 @@ DDMC 设计系统的基础组件包。三个入口：
   很多），保证截图像素比例是 1:1（CSS px = PNG px）——不设的话 Vitest 浏览器模式的编排页面会把测试
   内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
   断言的就是这个前提。
+
+## 浏览器测试约定：antd-mobile 封装组件的测试放独立文件
+
+antd-mobile 的 ESM 入口（`es/index.js` 第 1 行 `import './global'`）会向整个页面注入全局样式
+（`es/global/global.css` 给 `body` 设置 `color`/`font-size`/`font-family`）。Vitest 浏览器模式里同一个
+测试文件共享一个页面，一旦某个用例渲染过 antd-mobile 组件，同文件里其它纯自研组件的截图基准就可能
+随机测不准。因此封装 antd-mobile 的组件（`Sheet`、`Toast`、`Swiper`、`ImageViewer`、`InfiniteScroll`
+等）的浏览器测试必须放在自己的测试文件里（参照 `test/browser/swiper.test.tsx`、
+`test/browser/infinite-scroll.test.tsx`、`test/browser/overlays.test.tsx`），不要加进
+`test/browser/components.test.tsx` 这个自研组件共享的文件（阶段 3 任务 13b 实测复现并据此拆分）。

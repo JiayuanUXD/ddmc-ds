@@ -448,6 +448,18 @@ describe('Menu（菜单）', () => {
 })
 
 describe('ImageViewer（图片查看器）', () => {
+  it('图片的 alt 是中文序号（"图片 N/M"），不是图片 URL（Task 13b 复审：用 imageRender 替换默认 <img>，保留 ref 转发，缩放/拖动不受影响）', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL, PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+    const device = document.querySelector('[data-ddmc-device]')!
+    const alts = Array.from(device.querySelectorAll('.adm-image-viewer-content img')).map((img) => img.getAttribute('alt'))
+    expect(alts).toEqual(['图片 1/2', '图片 2/2'])
+  })
+
   // 1x1 透明 GIF：测试只关心打开/关闭/切换等交互行为，不关心图片是否真的加载成功，用数据 URI
   // 避免真实网络请求（浏览器测试环境里请求一个假 URL 会产生真实的网络失败噪音）。
   const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7'

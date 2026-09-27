@@ -148,6 +148,12 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
           mask: 'ddmc-image-viewer',
           body: ['ddmc-image-viewer-body', images.length <= 1 ? 'ddmc-image-viewer-body-single' : undefined].filter(Boolean).join(' '),
         }}
+        // antd 默认的 Slide 渲染 `<img alt={image}>`，alt 就是 URL（读屏会念出一长串地址）。imageRender
+        // 替换成等价的 <img>：原样转发 ref（antd 用它算缩放边界，双指缩放/拖动绑定在外层控制元素上，
+        // 不受影响，见 slide.js），保留 draggable={false}，只把 alt 换成中文序号。
+        imageRender={(image, { ref, index }) => (
+          <img ref={ref} src={image} draggable={false} alt={`图片 ${index + 1}/${images.length}`} />
+        )}
         renderFooter={() => (
           <div ref={footerRef} className="flex justify-center pb-12">
             <Pressable aria-label="关闭" onPress={onClose} className="min-h-touch-min flex items-center gap-4 px-16 text-inverse">

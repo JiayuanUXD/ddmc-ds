@@ -61,6 +61,22 @@ describe('InfiniteScroll（无限滚动，task-13-rulings.md 13b 裁决 4）', (
     await expect.poll(() => loadMore.mock.calls.length).toBeGreaterThan(0)
   })
 
+  it('loadMore 失败（reject）时展示失败文案与重试按钮，点击重试后重新调用 loadMore（Task 13b 复审：已交付的失败分支必须有测试）', async () => {
+    const loadMore = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(new Error('network'))
+      .mockImplementation(() => new Promise<void>(() => {}))
+    const screen = await render(<ScrollHost hasMore loadMore={loadMore} />)
+    const container = screen.getByTestId('scroll-container').element()
+
+    container.scrollTop = container.scrollHeight
+    await expect.poll(() => loadMore.mock.calls.length).toBe(1)
+    await expect.element(page.getByText('加载失败')).toBeInTheDocument()
+
+    await screen.getByRole('button', { name: '重新加载' }).click()
+    await expect.poll(() => loadMore.mock.calls.length).toBe(2)
+  })
+
   it('hasMore 为 false 时，滚动到容器底部也不会触发 loadMore', async () => {
     const loadMore = vi.fn(() => new Promise<void>(() => {}))
     const screen = await render(<ScrollHost hasMore={false} loadMore={loadMore} />)
