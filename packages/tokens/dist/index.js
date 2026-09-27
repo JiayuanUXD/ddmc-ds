@@ -216,7 +216,17 @@ export const vars = {
     "sideWidth": "var(--nav-bar-side-width)"
   },
   "noticeBar": {
+    "actionText": "var(--notice-bar-action-text)",
+    "bgDark": "var(--notice-bar-bg-dark)",
+    "closeIconInverse": "var(--notice-bar-close-icon-inverse)",
+    "minHeight": "var(--notice-bar-min-height)",
     "text": "var(--notice-bar-text)"
+  },
+  "notification": {
+    "bgDefault": "var(--notification-bg-default)",
+    "blur": "var(--notification-blur)",
+    "tagBg": "var(--notification-tag-bg)",
+    "tagBgImportant": "var(--notification-tag-bg-important)"
   },
   "opacity": {
     "disabled": "var(--opacity-disabled)",
@@ -1256,12 +1266,27 @@ export const values = {
     "sideWidth": "125px"
   },
   "noticeBar": {
+    "actionText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "bgDark": "#3C3C3C",
+    "closeIconInverse": "rgba(255,255,255,0.6)",
+    "minHeight": "40px",
     "text": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
       "lineHeight": "18px",
       "fontWeight": 400
     }
+  },
+  "notification": {
+    "bgDefault": "rgba(255,255,255,0.8)",
+    "blur": "4px",
+    "tagBg": "#808080",
+    "tagBgImportant": "#FFE9EA"
   },
   "opacity": {
     "disabled": 0.4,
@@ -3184,12 +3209,27 @@ export const values = {
       "sideWidth": "125px"
     },
     "noticeBar": {
+      "actionText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "bgDark": "#3C3C3C",
+      "closeIconInverse": "rgba(255,255,255,0.6)",
+      "minHeight": "40px",
       "text": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
         "lineHeight": "18px",
         "fontWeight": 400
       }
+    },
+    "notification": {
+      "bgDefault": "rgba(255,255,255,0.8)",
+      "blur": "4px",
+      "tagBg": "#808080",
+      "tagBgImportant": "#FFE9EA"
     },
     "priceEstimate": {
       "border": "#FFD6D6",

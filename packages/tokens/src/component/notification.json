@@ -1,0 +1,48 @@
+{
+  "notification": {
+    "bg-default": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.8)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·默认态背景",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的背景 rgba(255,255,255,.8)（src/components/Notification/Notification.tsx 第 25 行 `'rgba(255,255,255,0.8)'`，叠加 backdrop-blur-sm 用于叠在图片/渐变背景上）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02，没有精确对应的 80%，登记为组件值"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·默认态背景模糊",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的 `backdrop-blur-sm`（src/components/Notification/Notification.tsx 第 32 行），ddds 用的是 Tailwind v3 默认模糊阶梯（`sm`=4px），与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值，与 toast.blur 的登记方式一致"
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·标签默认底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度≠重要 时的标签底色 dark.black50=#808080（src/components/Notification/Notification.tsx 第 43 行 `dark.black50`，对应 color.neutral.500）。语义层 bg.* 组没有 neutral-500 深灰底的别名（现有 text.tertiary/icon.tertiary 用的是同一个原始值，但语义是文字/图标，不是背景），登记为组件值，引用同一个原始色阶而不是重复写 hex"
+    },
+    "tag-bg-important": {
+      "$type": "color",
+      "$value": "#FFE9EA",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·标签重要态底色",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度=重要 时的标签底色 TAG_IMPORTANT_BG=#FFE9EA（src/components/Notification/Notification.tsx 第 7 行，ddds 自己注释「Figma 专属值 — 重要+标签 的 pill 底色，不在全局 token 中」）。ddmc-ds 不允许组件内局部常量例外（global-constraints.md「不加豁免、不用局部常量」），登记为组件值；色板/语义值都没有精确对应的浅粉（最接近 color.red.150=#FFD6D6 差异明显）"
+    }
+  }
+}

@@ -515,6 +515,94 @@
       }
     }
   },
+  "notice-bar": {
+    "bg-dark": {
+      "$type": "color",
+      "$value": "#3C3C3C",
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」DARK_BG = '#3C3C3C'（src/components/NoticeBar/NoticeBar.tsx 第 6 行，类型=一般/倒计时 的底色；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·一般类型深色底",
+          "provisional": true,
+          "figmaPath": "notice-bar/bg-dark"
+        }
+      }
+    },
+    "close-icon-inverse": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.6)",
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（src/components/NoticeBar/NoticeBar.tsx 第 96 行，isDark 为真时的取值，isDark 为假时取 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·深色底关闭图标",
+          "provisional": true,
+          "figmaPath": "notice-bar/close-icon-inverse"
+        }
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」整条最小高度 40px（src/components/NoticeBar/NoticeBar.tsx 第 36 行 `minHeight: 40`），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·最小高度",
+          "provisional": true,
+          "figmaPath": "notice-bar/min-height"
+        }
+      }
+    }
+  },
+  "notification": {
+    "bg-default": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.8)",
+      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的背景 rgba(255,255,255,.8)（src/components/Notification/Notification.tsx 第 25 行 `'rgba(255,255,255,0.8)'`，叠加 backdrop-blur-sm 用于叠在图片/渐变背景上）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02，没有精确对应的 80%，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·默认态背景",
+          "provisional": true,
+          "figmaPath": "notification/bg-default"
+        }
+      }
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的 `backdrop-blur-sm`（src/components/Notification/Notification.tsx 第 32 行），ddds 用的是 Tailwind v3 默认模糊阶梯（`sm`=4px），与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值，与 toast.blur 的登记方式一致",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·默认态背景模糊",
+          "provisional": true,
+          "figmaPath": "notification/blur"
+        }
+      }
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度≠重要 时的标签底色 dark.black50=#808080（src/components/Notification/Notification.tsx 第 43 行 `dark.black50`，对应 color.neutral.500）。语义层 bg.* 组没有 neutral-500 深灰底的别名（现有 text.tertiary/icon.tertiary 用的是同一个原始值，但语义是文字/图标，不是背景），登记为组件值，引用同一个原始色阶而不是重复写 hex",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·标签默认底色",
+          "provisional": true,
+          "figmaPath": "notification/tag-bg"
+        }
+      }
+    },
+    "tag-bg-important": {
+      "$type": "color",
+      "$value": "#FFE9EA",
+      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度=重要 时的标签底色 TAG_IMPORTANT_BG=#FFE9EA（src/components/Notification/Notification.tsx 第 7 行，ddds 自己注释「Figma 专属值 — 重要+标签 的 pill 底色，不在全局 token 中」）。ddmc-ds 不允许组件内局部常量例外（global-constraints.md「不加豁免、不用局部常量」），登记为组件值；色板/语义值都没有精确对应的浅粉（最接近 color.red.150=#FFD6D6 差异明显）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "Notification·标签重要态底色",
+          "provisional": true,
+          "figmaPath": "notification/tag-bg-important"
+        }
+      }
+    }
+  },
   "price-estimate": {
     "border": {
       "$type": "color",
