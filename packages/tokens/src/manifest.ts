@@ -7,6 +7,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { z } from './zod-zh.js'
 
+// segmentToCamel/pathToAccessor/accessorRefPattern/cssVarFromPathSegments 现在定义在
+// path-utils.ts（阶段 3 任务 8：那几个是不依赖 node:fs 的纯函数，需要能被浏览器打包的代码
+// 直接当值导入，见该文件顶部注释）。这里重新导出，`tools/token-lint`/`tools/figma`/
+// `packages/page/scripts` 等既有的 node 端调用方不用改 import 路径；新的浏览器端调用方
+// （如 packages/ui/src/contract/token-ref.ts）应该直接从 '@ddmc-ds/tokens/path-utils' 导入，
+// 不要从这个文件导入值（只导入类型是安全的，import type 编译期擦除，不会带上本文件的
+// node:fs 依赖）。
+export * from './path-utils.js'
+
 // ── 共享接口 D：设计变量清单条目 ────────────────────────────────────
 // 阶段 1 字段不变（path…themeKey）；阶段 2 新增 tier 里的 'app'、deprecated、modes——两者都已经
 // 由构建脚本（scripts/build.ts）实际产出：deprecated 对应弃用机制（阶段 2 任务 4 需求 2），
@@ -51,56 +60,21 @@ export interface TokenManifest {
   tokens: TokenEntry[]
 }
 
-// ── vars/values 属性访问路径（阶段 2 任务 4 需求 2：弃用机制）──────────────────────────────
-// segmentToCamel/pathToAccessor 原来只是 packages/tokens/scripts/build.ts 里的本地函数，
-// build.ts 用它把设计变量路径段（如 "brand-subtle"）转成 index.js 里 vars/values 嵌套对象的
-// 属性名（"brandSubtle"）。token-lint 的 TL_DEPRECATED 要反过来识别源码里 `vars.<path>` 这种
-// 引用是不是指向一个已弃用变量，`pnpm tokens:migrate` 要把它改写成替代变量的访问路径——三处
-// 必须用同一份"路径 → 访问器"算法，否则会出现"改写了但 lint 认不出"（或反过来）的不一致，
-// 所以挪到这里（唯一定义处）由三处共用，而不是 token-lint/migrate 各自再实现一份容易跑偏的版本。
-//
-// 与 docs/conventions/naming.md §2.6 一致：段内连字符转驼峰。例外：像 "0-5" 这样纯数字的小数
-// 编码（naming.md §2.3：小数点换成连字符）驼峰化后会变成难以辨认的 "05"，保留连字符更清楚地
-// 保留其含义（此时段名本身不是多词标识符，不存在真正的驼峰需求）。
-export function segmentToCamel(seg: string): string {
-  if (/^\d+-\d+$/.test(seg)) return seg
-  return seg
-    .split('-')
-    .map((part, i) => (i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
-    .join('')
-}
-
-/** 设计变量路径（"color.bg.brand-subtle"）转成 vars/values 对象的属性访问路径
- * （"color.bg.brandSubtle"）：逐段应用 segmentToCamel，用点号连接。 */
-export function pathToAccessor(path: string): string {
-  return path.split('.').map(segmentToCamel).join('.')
-}
-
-const escapeRegExpChars = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
-/**
- * 给定一个 vars/values 访问路径（pathToAccessor 的输出，如 "color.bg.brandSubtle"），构造一个
- * 能在源码文本里匹配 `vars.<path>` 引用的全局正则——点号写法（`vars.color.bg.brandSubtle`）与
- * 方括号写法（`vars['color']['bg']['brandSubtle']`，单双引号皆可）混用都能识别，每段结尾都是
- * 词边界（`\b`），不会把 `vars.space.oldSchool` 误判成对 `vars.space.old` 的引用。
- *
- * token-lint 的 TL_DEPRECATED（发现引用就报警告）与 `pnpm tokens:migrate`（发现引用就改写成
- * 替代路径）共用这一份识别逻辑；不支持整段用变量表达式当键（如 `vars[key]`）——那种写法本来
- * 就没法静态改写，只能人工处理，两处调用方对此都没有例外。
- */
-export function accessorRefPattern(accessor: string, flags = 'g'): RegExp {
-  // 方括号两侧的引号不要求成对（用 \1 反向引用会按"整条正则里第几个捕获组"编号，多段拼接后
-  // 后面每一段的引号组都不是全局第 1 个，写死 \1 会指向前一段的捕获组，混用点号/方括号、
-  // 混用单双引号时就会误判失配）——这里只做启发式扫描，不是严格的 JS 语法校验，两侧引号
-  // 允许不同字符，换来不必为每一段动态计算反向引用编号。
-  const body = accessor
-    .split('.')
-    .map((seg) => {
-      const esc = escapeRegExpChars(seg)
-      return `(?:\\.${esc}\\b|\\[['"]${esc}['"]\\])`
-    })
-    .join('')
-  return new RegExp(`\\bvars${body}`, flags)
+/** 精简清单（阶段 3 任务 8）：按 `$type` 分组的路径列表——供浏览器运行时校验"这个设计变量路径
+ * 存在、且 $type 对不对"（如 `Tag` 的自定义色调/渐变，`packages/ui/src/contract/token-ref.ts`）。
+ * 不带 `cssVar`：CSS 变量名可以从路径按 `cssVarFromPathSegments` 纯函数算出，不需要另外存一份
+ * （每条都存会重复"每个类型固定几个字段名"的开销，550+ 条累积起来是有意义的体积）。完整的
+ * `TokenManifest`（`tokens.json`）带着每条变量的中文名/说明/Figma 路径等，全量约 300KB+；按类型分组
+ * 只存路径字符串后，全量约 13KB——这类校验没必要把整份清单打进浏览器包，apps/docs 的
+ * `data/tokens.ts` 早就为同样的理由把完整清单限制在懒加载路由里（见该文件顶部注释），这里是同一个
+ * "清单太大，运行时校验只需要极小一部分信息"问题在另一个消费方（组件契约，而不是文档站页面）
+ * 身上的重演。由 `scripts/build.ts` 与 `tokens.json` 用同一份 `entries` 数据生成，不会与完整清单
+ * 不同步。 */
+export interface LiteTokenManifest {
+  version: 1
+  generatedAt: string
+  /** $type → 该类型下全部设计变量的路径列表（如 `byType.color`、`byType.gradient`） */
+  byType: Record<string, string[]>
 }
 
 // ── zod 校验：字段约束与阶段 1 起在 packages/tokens/test/build.test.ts、

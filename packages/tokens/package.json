@@ -12,10 +12,12 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./manifest": "./src/manifest.ts",
+    "./path-utils": "./src/path-utils.ts",
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./primitives.css": "./dist/primitives.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens-lite.json": "./dist/tokens-lite.json"
   },
   "dependencies": {
     "style-dictionary": "^5.5.5",

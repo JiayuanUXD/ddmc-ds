@@ -142,7 +142,9 @@ export const vars = {
     "answerTagBg": "var(--faq-answer-tag-bg)"
   },
   "frenzyPriceTag": {
-    "badgeGradient": "var(--frenzy-price-tag-badge-gradient)"
+    "badgeGradient": "var(--frenzy-price-tag-badge-gradient)",
+    "badgeText": "var(--frenzy-price-tag-badge-text)",
+    "badgeWidth": "var(--frenzy-price-tag-badge-width)"
   },
   "gradient": {
     "brand": "var(--gradient-brand)",
@@ -225,6 +227,9 @@ export const vars = {
     "border": "var(--price-estimate-border)",
     "headerBg": "var(--price-estimate-header-bg)"
   },
+  "priceTextTag": {
+    "labelText": "var(--price-text-tag-label-text)"
+  },
   "productCard": {
     "frenzyPriceGradient": "var(--product-card-frenzy-price-gradient)",
     "greenCashbackGradient": "var(--product-card-green-cashback-gradient)",
@@ -260,6 +265,17 @@ export const vars = {
     "textGray": "var(--product-image-tag-single-text-gray)",
     "textRed": "var(--product-image-tag-single-text-red)"
   },
+  "productImageTag": {
+    "bgGreen": "var(--product-image-tag-bg-green)",
+    "bgOrange": "var(--product-image-tag-bg-orange)",
+    "bgPink": "var(--product-image-tag-bg-pink)",
+    "bgYellow": "var(--product-image-tag-bg-yellow)",
+    "borderGray": "var(--product-image-tag-border-gray)",
+    "borderRed": "var(--product-image-tag-border-red)",
+    "text": "var(--product-image-tag-text)",
+    "textGray": "var(--product-image-tag-text-gray)",
+    "textRed": "var(--product-image-tag-text-red)"
+  },
   "productMainImage": {
     "dimGradientBottom": "var(--product-main-image-dim-gradient-bottom)",
     "dimGradientTop": "var(--product-main-image-dim-gradient-top)"
@@ -285,10 +301,8 @@ export const vars = {
     "surgeBg": "var(--promo-bar-surge-bg)",
     "surgeBorder": "var(--promo-bar-surge-border)",
     "surgeLabelText": "var(--promo-bar-surge-label-text)",
-    "surgeLabelTextLetterSpacing": "var(--promo-bar-surge-label-text-letter-spacing)",
     "surgeText": "var(--promo-bar-surge-text)",
     "topLabelText": "var(--promo-bar-top-label-text)",
-    "topLabelTextLetterSpacing": "var(--promo-bar-top-label-text-letter-spacing)",
     "topTagBg": "var(--promo-bar-top-tag-bg)",
     "topTagText": "var(--promo-bar-top-tag-text)"
   },
@@ -1042,7 +1056,14 @@ export const values = {
         "color": "#FF3133",
         "position": 1
       }
-    ]
+    ],
+    "badgeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "badgeWidth": "31px"
   },
   "gradient": {
     "brand": [
@@ -1251,6 +1272,14 @@ export const values = {
     "border": "#FFD6D6",
     "headerBg": "#FFF5F5"
   },
+  "priceTextTag": {
+    "labelText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    }
+  },
   "productCard": {
     "frenzyPriceGradient": [
       {
@@ -1348,6 +1377,22 @@ export const values = {
     "textGray": "#8C8C8C",
     "textRed": "#FF4D4F"
   },
+  "productImageTag": {
+    "bgGreen": "#52C41A",
+    "bgOrange": "#FF6B35",
+    "bgPink": "#FF4D7E",
+    "bgYellow": "#FFBB33",
+    "borderGray": "#D9D9D9",
+    "borderRed": "#FF4D4F",
+    "text": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "10px",
+      "fontWeight": 500
+    },
+    "textGray": "#8C8C8C",
+    "textRed": "#FF4D4F"
+  },
   "productMainImage": {
     "dimGradientBottom": [
       {
@@ -1412,17 +1457,15 @@ export const values = {
     "surgeLabelText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "11px",
-      "lineHeight": "11px",
-      "fontWeight": 900,
-      "letterSpacing": "-0.5px"
+      "lineHeight": "14px",
+      "fontWeight": 400
     },
     "surgeText": "#955931",
     "topLabelText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
-      "lineHeight": "12px",
-      "fontWeight": 900,
-      "letterSpacing": "0.3px"
+      "lineHeight": "14px",
+      "fontWeight": 400
     },
     "topTagBg": [
       {
@@ -3045,7 +3088,14 @@ export const values = {
           "color": "#FF3133",
           "position": 1
         }
-      ]
+      ],
+      "badgeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "badgeWidth": "31px"
     },
     "homeHeroInfo": {
       "specChipText": {
@@ -3145,6 +3195,14 @@ export const values = {
       "border": "#FFD6D6",
       "headerBg": "#FFF5F5"
     },
+    "priceTextTag": {
+      "labelText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      }
+    },
     "productCard": {
       "frenzyPriceGradient": [
         {
@@ -3242,6 +3300,22 @@ export const values = {
       "textGray": "#8C8C8C",
       "textRed": "#FF4D4F"
     },
+    "productImageTag": {
+      "bgGreen": "#52C41A",
+      "bgOrange": "#FF6B35",
+      "bgPink": "#FF4D7E",
+      "bgYellow": "#FFBB33",
+      "borderGray": "#D9D9D9",
+      "borderRed": "#FF4D4F",
+      "text": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 500
+      },
+      "textGray": "#8C8C8C",
+      "textRed": "#FF4D4F"
+    },
     "productMainImage": {
       "dimGradientBottom": [
         {
@@ -3306,17 +3380,15 @@ export const values = {
       "surgeLabelText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "11px",
-        "lineHeight": "11px",
-        "fontWeight": 900,
-        "letterSpacing": "-0.5px"
+        "lineHeight": "14px",
+        "fontWeight": 400
       },
       "surgeText": "#955931",
       "topLabelText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
-        "lineHeight": "12px",
-        "fontWeight": 900,
-        "letterSpacing": "0.3px"
+        "lineHeight": "14px",
+        "fontWeight": 400
       },
       "topTagBg": [
         {

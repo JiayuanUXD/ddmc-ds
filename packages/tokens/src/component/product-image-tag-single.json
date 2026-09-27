@@ -2,108 +2,87 @@
   "product-image-tag-single": {
     "bg-pink": {
       "$type": "color",
-      "$value": "#FF4D7E",
+      "$value": "{product-image-tag.bg-pink}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·粉红底",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.bg-pink", "since": "2026-09-27" }
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充。ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）。对应 CLAUDE.md 组件索引「商品图标签-单」，规划阶段 3 落地"
+      "$description": "已废弃（阶段 3 任务 8）：ProductImageTag 组件落地，组名从 product-image-tag-single 改为 product-image-tag（与组件目录 kebab 名一致，见 task-8-rulings.md 裁决 1），按弃用流程走（不直接改名）：这里只保留别名，取值改为指向 product-image-tag.bg-pink，两者数值相同。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」，5 个变体色全部按 Figma 字面量登记；粉红底 #FF4D7E（src/components/商品图标签-单/商品图标签-单.tsx 第 10 行）"
     },
     "bg-orange": {
       "$type": "color",
-      "$value": "#FF6B35",
+      "$value": "{product-image-tag.bg-orange}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·橙色底",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.bg-orange", "since": "2026-09-27" }
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，橙色底 #FF6B35（第 11 行）"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-orange。原说明：橙色底 #FF6B35（第 11 行）"
     },
     "bg-green": {
       "$type": "color",
-      "$value": "#52C41A",
+      "$value": "{product-image-tag.bg-green}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·绿色底",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.bg-green", "since": "2026-09-27" }
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，绿色底 #52C41A（第 13 行）"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-green。原说明：绿色底 #52C41A（第 13 行）"
     },
     "text-gray": {
       "$type": "color",
-      "$value": "#8C8C8C",
+      "$value": "{product-image-tag.text-gray}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底灰字",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.text-gray", "since": "2026-09-27" }
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的文字色 #8C8C8C（第 15 行）"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-gray。原说明：白底灰字变体的文字色 #8C8C8C（第 15 行）"
     },
     "border-gray": {
       "$type": "color",
-      "$value": "#D9D9D9",
+      "$value": "{product-image-tag.border-gray}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底灰字描边",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.border-gray", "since": "2026-09-27" }
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-gray。原说明：白底灰字变体的描边色 #D9D9D9（第 15 行）"
     },
     "text-red": {
       "$type": "color",
-      "$value": "#FF4D4F",
+      "$value": "{product-image-tag.text-red}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底红字",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.text-red", "since": "2026-09-27" }
         }
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I4 案例复刻）：按代理普查补充，同 bg-pink 的字面量登记方式，第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）——componentMap 已把这条取值的出处（商品图标签-单）正确指向本组件，但此前没有匹配的红色变量，故补上"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-red。原说明：第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）"
     },
     "border-red": {
       "$type": "color",
-      "$value": "#FF4D4F",
+      "$value": "{product-image-tag.border-red}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底红字描边",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.border-red", "since": "2026-09-27" }
         }
       },
-      "$description": "final-fix-D（D3）：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`），与文字色同值，按 text-gray/border-gray 的先例分开登记两个变量而不是复用一个"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-red。原说明：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`）"
     },
     "text": {
       "$type": "typography",
@@ -117,13 +96,10 @@
         "com.ddmc": {
           "label": "商品图标签-单·文字样式",
           "provisional": true,
-          "plannedComponent": {
-            "name": "ProductImageTag",
-            "phase": 3
-          }
+          "deprecated": { "replacedBy": "product-image-tag.text", "since": "2026-09-27" }
         }
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px，第 29 行 `text-[10px] font-medium leading-none`）；这是全组件通用的文字样式，此前只登记了各变体的颜色，没有登记共用的字体样式"
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text；typography 是复合类型，逐字段按 product-image-tag.text 相同的别名重写（而不是整体单个别名），构建期校验解析结果与替代变量一致。原说明：ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none（第 29 行）"
     }
   }
 }

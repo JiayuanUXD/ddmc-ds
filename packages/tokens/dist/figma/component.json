@@ -395,6 +395,20 @@
       }
     }
   },
+  "frenzy-price-tag": {
+    "badge-width": {
+      "$type": "dimension",
+      "$value": "31px",
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标固定宽度 31px（疯抢价标签.tsx 第 32 行 `width: 31`），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢价标签·抢角标宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-price-tag/badge-width"
+        }
+      }
+    }
+  },
   "home-indicator": {
     "bar-color-dark": {
       "$type": "color",
@@ -678,8 +692,8 @@
   "product-image-tag-single": {
     "bg-green": {
       "$type": "color",
-      "$value": "#52C41A",
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，绿色底 #52C41A（第 13 行）",
+      "$value": "{product-image-tag.bg-green}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-green。原说明：绿色底 #52C41A（第 13 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·绿色底",
@@ -690,8 +704,8 @@
     },
     "bg-orange": {
       "$type": "color",
-      "$value": "#FF6B35",
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，橙色底 #FF6B35（第 11 行）",
+      "$value": "{product-image-tag.bg-orange}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-orange。原说明：橙色底 #FF6B35（第 11 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·橙色底",
@@ -702,8 +716,8 @@
     },
     "bg-pink": {
       "$type": "color",
-      "$value": "#FF4D7E",
-      "$description": "阶段 2 任务 5：按代理普查补充。ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）。对应 CLAUDE.md 组件索引「商品图标签-单」，规划阶段 3 落地",
+      "$value": "{product-image-tag.bg-pink}",
+      "$description": "已废弃（阶段 3 任务 8）：ProductImageTag 组件落地，组名从 product-image-tag-single 改为 product-image-tag（与组件目录 kebab 名一致，见 task-8-rulings.md 裁决 1），按弃用流程走（不直接改名）：这里只保留别名，取值改为指向 product-image-tag.bg-pink，两者数值相同。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」，5 个变体色全部按 Figma 字面量登记；粉红底 #FF4D7E（src/components/商品图标签-单/商品图标签-单.tsx 第 10 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·粉红底",
@@ -714,8 +728,8 @@
     },
     "border-gray": {
       "$type": "color",
-      "$value": "#D9D9D9",
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）",
+      "$value": "{product-image-tag.border-gray}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-gray。原说明：白底灰字变体的描边色 #D9D9D9（第 15 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底灰字描边",
@@ -726,8 +740,8 @@
     },
     "border-red": {
       "$type": "color",
-      "$value": "#FF4D4F",
-      "$description": "final-fix-D（D3）：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`），与文字色同值，按 text-gray/border-gray 的先例分开登记两个变量而不是复用一个",
+      "$value": "{product-image-tag.border-red}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-red。原说明：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底红字描边",
@@ -738,8 +752,8 @@
     },
     "text-gray": {
       "$type": "color",
-      "$value": "#8C8C8C",
-      "$description": "阶段 2 任务 5：按代理普查补充，同 bg-pink 的字面量登记方式，白底灰字变体的文字色 #8C8C8C（第 15 行）",
+      "$value": "{product-image-tag.text-gray}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-gray。原说明：白底灰字变体的文字色 #8C8C8C（第 15 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底灰字",
@@ -750,13 +764,111 @@
     },
     "text-red": {
       "$type": "color",
-      "$value": "#FF4D4F",
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I4 案例复刻）：按代理普查补充，同 bg-pink 的字面量登记方式，第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）——componentMap 已把这条取值的出处（商品图标签-单）正确指向本组件，但此前没有匹配的红色变量，故补上",
+      "$value": "{product-image-tag.text-red}",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-red。原说明：第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·白底红字",
           "provisional": true,
           "figmaPath": "product-image-tag-single/text-red"
+        }
+      }
+    }
+  },
+  "product-image-tag": {
+    "bg-green": {
+      "$type": "color",
+      "$value": "#52C41A",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（阶段 2 任务 5）：同 bg-pink 的字面量登记方式，绿色底 #52C41A（第 13 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·绿色底",
+          "provisional": true,
+          "figmaPath": "product-image-tag/bg-green"
+        }
+      }
+    },
+    "bg-orange": {
+      "$type": "color",
+      "$value": "#FF6B35",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（阶段 2 任务 5）：同 bg-pink 的字面量登记方式，橙色底 #FF6B35（第 11 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·橙色底",
+          "provisional": true,
+          "figmaPath": "product-image-tag/bg-orange"
+        }
+      }
+    },
+    "bg-pink": {
+      "$type": "color",
+      "$value": "#FF4D7E",
+      "$description": "阶段 3 任务 8：组名从 product-image-tag-single 迁到 product-image-tag（与组件目录 packages/ui/src/product-image-tag/ 的 kebab 名一致，见 task-8-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·粉红底",
+          "provisional": true,
+          "figmaPath": "product-image-tag/bg-pink"
+        }
+      }
+    },
+    "bg-yellow": {
+      "$type": "color",
+      "$value": "#FFBB33",
+      "$description": "阶段 3 任务 8：落地 ProductImageTag 时补充——ddds「商品图标签-单」共 6 个「类型」变体（粉红底/橙色底/黄色底/绿色底/白底红字/白底灰字，src/components/商品图标签-单/types.ts），但阶段 2 任务 5 预登记的 product-image-tag-single 组只有 5 个变体色，漏收了「黄色底」（商品图标签-单.tsx 第 12 行 `bg-[#FFBB33] text-white`），这里补齐，同样按字面量登记（色板任何色阶都没有精确对应，与其它 5 个变体色一致处理）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·黄色底",
+          "provisional": true,
+          "figmaPath": "product-image-tag/bg-yellow"
+        }
+      }
+    },
+    "border-gray": {
+      "$type": "color",
+      "$value": "#D9D9D9",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（阶段 2 任务 5）：同 bg-pink 的字面量登记方式，白底灰字变体的描边色 #D9D9D9（第 15 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·白底灰字描边",
+          "provisional": true,
+          "figmaPath": "product-image-tag/border-gray"
+        }
+      }
+    },
+    "border-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3）：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`），与文字色同值，按 text-gray/border-gray 的先例分开登记两个变量而不是复用一个",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·白底红字描边",
+          "provisional": true,
+          "figmaPath": "product-image-tag/border-red"
+        }
+      }
+    },
+    "text-gray": {
+      "$type": "color",
+      "$value": "#8C8C8C",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（阶段 2 任务 5）：同 bg-pink 的字面量登记方式，白底灰字变体的文字色 #8C8C8C（第 15 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·白底灰字",
+          "provisional": true,
+          "figmaPath": "product-image-tag/text-gray"
+        }
+      }
+    },
+    "text-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类，final-fix-C I4 案例复刻）：按代理普查补充，同 bg-pink 的字面量登记方式，第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）——componentMap 已把这条取值的出处（商品图标签-单）正确指向本组件，但此前没有匹配的红色变量，故补上",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·白底红字",
+          "provisional": true,
+          "figmaPath": "product-image-tag/text-red"
         }
       }
     }

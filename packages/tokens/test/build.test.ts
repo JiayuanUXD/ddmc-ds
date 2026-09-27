@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { build, requireFirstUtility } from '../scripts/build.js'
-import { tokenManifestSchema } from '../src/manifest.js'
+import { cssVarFromPathSegments, tokenManifestSchema } from '../src/manifest.js'
 
 const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REAL_SRC = join(PKG_ROOT, 'src')
@@ -70,11 +70,30 @@ describe('build（真实源目录 → 临时输出目录）', () => {
 
   it('构建成功，产物齐全', () => {
     for (const f of [
-      'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json',
+      'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json', 'tokens-lite.json',
       'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
       'figma/composite-checklist.md',
     ]) {
       expect(existsSync(join(outDir, f)), `缺少产物 ${f}`).toBe(true)
+    }
+  })
+
+  it('tokens-lite.json：按 $type 分组的路径列表，与 tokens.json 条目一一对应（数量、分组都不漏不多）', () => {
+    const full = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; type: string }> }
+    const lite = JSON.parse(readFileSync(join(outDir, 'tokens-lite.json'), 'utf8')) as { version: number; generatedAt: string; byType: Record<string, string[]> }
+
+    const expectedByType: Record<string, string[]> = {}
+    for (const e of full.tokens) (expectedByType[e.type] ??= []).push(e.path)
+    expect(lite.byType).toEqual(expectedByType)
+
+    const liteTotal = Object.values(lite.byType).reduce((sum, arr) => sum + arr.length, 0)
+    expect(liteTotal).toBe(full.tokens.length)
+  })
+
+  it('cssVarFromPathSegments 算出的 CSS 变量名与 tokens.json 里对应条目的 cssVar 字段一致（tokens-lite.json 省略了 cssVar，消费方靠这个函数从路径自己算，两者不能对不上）', () => {
+    const full = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; cssVar: string }> }
+    for (const e of full.tokens) {
+      expect(cssVarFromPathSegments(e.path.split('.')), e.path).toBe(e.cssVar)
     }
   })
 
@@ -227,11 +246,15 @@ describe('build（真实源目录 → 临时输出目录）', () => {
       const fresh = readFileSync(join(outDir, f), 'utf8')
       expect(fresh, `${f} 与已提交产物不一致，请重新运行 pnpm tokens:build`).toBe(committed)
     }
-    const committedManifest = JSON.parse(readFileSync(join(REAL_DIST, 'tokens.json'), 'utf8'))
-    const freshManifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8'))
-    delete committedManifest.generatedAt
-    delete freshManifest.generatedAt
-    expect(freshManifest).toEqual(committedManifest)
+    // tokens.json/tokens-lite.json 都带 generatedAt 时间戳，逐字节比较必然失败，解析后去掉这个
+    // 字段再比较结构化内容（与其它产物的处理方式不同，原因见上面的循环只覆盖不带时间戳的产物）。
+    for (const f of ['tokens.json', 'tokens-lite.json']) {
+      const committedManifest = JSON.parse(readFileSync(join(REAL_DIST, f), 'utf8'))
+      const freshManifest = JSON.parse(readFileSync(join(outDir, f), 'utf8'))
+      delete committedManifest.generatedAt
+      delete freshManifest.generatedAt
+      expect(freshManifest, `${f} 与已提交产物不一致，请重新运行 pnpm tokens:build`).toEqual(committedManifest)
+    }
   })
 })
 

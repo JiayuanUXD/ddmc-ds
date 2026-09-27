@@ -99,6 +99,8 @@
   --docs-top-nav-height: 56px;
   --faq-answer-tag-bg: #2EB057;
   --frenzy-price-tag-badge-gradient: linear-gradient(90deg, #FF8080 0%, #FF3133 100%);
+  --frenzy-price-tag-badge-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --frenzy-price-tag-badge-width: 31px;
   --gradient-brand: linear-gradient(90deg, #24D64E 0%, #2DBA59 100%);
   --gradient-member-gold: linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%);
   --gradient-member-green: linear-gradient(90deg, #128840 0%, #128840 100%);
@@ -142,6 +144,7 @@
   --opacity-pressed: 0.7;
   --price-estimate-border: #FFD6D6;
   --price-estimate-header-bg: #FFF5F5;
+  --price-text-tag-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-card-frenzy-price-gradient: linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%);
   --product-card-green-cashback-gradient: linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%);
   --product-card-image-badge-gradient-blue: linear-gradient(164deg, #3F72F2 18%, #265BE1 96%);
@@ -171,6 +174,15 @@
   --product-image-tag-single-text: 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-image-tag-single-text-gray: #8C8C8C;
   --product-image-tag-single-text-red: #FF4D4F;
+  --product-image-tag-bg-green: #52C41A;
+  --product-image-tag-bg-orange: #FF6B35;
+  --product-image-tag-bg-pink: #FF4D7E;
+  --product-image-tag-bg-yellow: #FFBB33;
+  --product-image-tag-border-gray: #D9D9D9;
+  --product-image-tag-border-red: #FF4D4F;
+  --product-image-tag-text: 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --product-image-tag-text-gray: #8C8C8C;
+  --product-image-tag-text-red: #FF4D4F;
   --product-main-image-dim-gradient-bottom: linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%);
   --product-main-image-dim-gradient-top: linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%);
   --product-summary-attribute-lane-height: 66px;
@@ -188,11 +200,9 @@
   --promo-bar-red-chip-border: #FFC1C2;
   --promo-bar-surge-bg: linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%);
   --promo-bar-surge-border: #E3CA9E;
-  --promo-bar-surge-label-text: 900 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  --promo-bar-surge-label-text-letter-spacing: -0.5px;
+  --promo-bar-surge-label-text: 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --promo-bar-surge-text: #955931;
-  --promo-bar-top-label-text: 900 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  --promo-bar-top-label-text-letter-spacing: 0.3px;
+  --promo-bar-top-label-text: 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);
   --promo-bar-top-tag-text: #FFF9E8;
   --quality-traceability-card-bg-gradient-1: rgba(255,255,255,0.4);

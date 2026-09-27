@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（75 个）
+## 文字样式（78 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
 | 叮咚特色·活动入口按钮文字 | 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dingdong-features/activity-button-text | 是 |
 | 叮咚特色·功能磁贴文案 | 700 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif | dingdong-features/tile-label-text | 是 |
+| 疯抢价标签·抢角标文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-price-tag/badge-text | 是 |
 | 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
 | 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
@@ -27,14 +28,16 @@
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
 | 标题栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
+| 价格文字标签·文字风格文案 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price-text-tag/label-text | 是 |
 | 商品卡片·图片缩略角标文字 | 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/image-badge-mini-text | 是 |
 | 商品卡片·图片角标文字 | 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif，字间距 -0.13px | product-card/image-badge-text-style | 是 |
 | 商品卡片·榜单角标单字 | 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/rank-badge-char-text | 是 |
 | 商品图标签-单·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag-single/text | 是 |
+| 商品图标签·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag/text | 是 |
 | 首屏信息区·真诚卡文案 | 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-summary/sincerity-card-text | 是 |
 | 优惠活动·活动文案 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-activities/item-text | 是 |
-| 促销栏·膨胀艺术字 | 900 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 -0.5px | promo-bar/surge-label-text | 是 |
-| 促销栏·TOP 艺术字 | 900 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.3px | promo-bar/top-label-text | 是 |
+| 促销栏·膨胀艺术字 | 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/surge-label-text | 是 |
+| 促销栏·TOP 艺术字 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/top-label-text | 是 |
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |

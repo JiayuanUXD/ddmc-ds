@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
-import { segmentToCamel, type PlannedComponent, type TokenEntry, type TokenManifest, type ThemeKey } from '../src/manifest.js'
+import type { LiteTokenManifest, PlannedComponent, TokenEntry, TokenManifest, ThemeKey } from '../src/manifest.js'
+import { cssVarFromPathSegments, segmentToCamel } from '../src/path-utils.js'
 
 export interface BuildOptions {
   srcDir: string
@@ -15,7 +16,7 @@ export interface BuildOptions {
 // 需求 4）：本构建脚本是产出 tokens.json 的地方，但类型形状与 governance/figma/page 脚本/token-lint/
 // apps/docs 共用同一份，不再各自维护副本。ThemeKey 见 manifest.ts 里的说明（数值阶梯类变量对应
 // Tailwind 主题键，见 packages/tokens/README.md 的对照表）。
-export type { TokenEntry, TokenManifest, ThemeKey }
+export type { TokenEntry, TokenManifest, LiteTokenManifest, ThemeKey }
 
 type Tier = TokenEntry['tier']
 
@@ -164,27 +165,10 @@ function computeThemeKey(path: string[], type: string): ThemeKey | undefined {
   return undefined
 }
 
-/**
- * 变量路径对应的 CSS 变量名（阶段 2 任务 4 需求 5：字族变量命名统一）。
- *
- * 通用规则是路径的点号与段内连字符都换成 "-"（"color.text.primary" → "--color-text-primary"）。
- * `font.family.*` 是唯一的例外：这两个变量（`font.family.base`/`.price`）没有语义层，
- * `computeThemeKey` 已经把它们的 Tailwind 主题键定成 `{ namespace: 'font', key: <名> }`——
- * `theme.css` 的 `@theme` 块因此直接生成 `--font-<名>`（Tailwind v4 的 `--font-*` 是保留的字族
- * 主题命名空间，插件不可能把它改成 `--font-family-*`，这条不是本仓库能决定的）。此前 `tokens.json`
- * 里这两个变量的 `cssVar` 字段仍按通用规则算成 `--font-family-<名>`——一个清单里查不到、
- * 实际也没有任何 CSS 声明这个变量名，只有 `primitives.css`（文档站专用）会声明它，`theme.css`
- * 和一切依赖 Tailwind `font-<名>` 工具类的地方用的都是 `--font-<名>`。两个名字都存在但指向同一个
- * 取值，manifest 里的 cssVar 却只报告其中从未真正被消费的那一个，这是阶段 1 遗留的一处名实不符
- * （phase 2 设计方案 §4.3）。选择让 `cssVar` 对齐"实际生成的变量"而不是反过来改 `theme.css`：
- * Tailwind 的 `--font-*` 主题命名空间是框架规定的，没有回旋余地；而 `cssVar` 只是清单里的一个
- * 报告字段，改成如实反映 `theme.css`/`primitives.css` 实际输出的名字，成本最低、也不会有任何
- * 变量因此失去可用的 CSS 变量。
- */
-function cssVarFor(path: string[]): string {
-  if (path[0] === 'font' && path[1] === 'family') return `--font-${path[2]}`
-  return `--${path.join('-')}`
-}
+// 变量路径对应的 CSS 变量名（阶段 2 任务 4 需求 5：字族变量命名统一）：`cssVarFromPathSegments`，
+// 从 src/manifest.ts 唯一定义处导入（阶段 3 任务 8：token-ref.ts 也要用同一份算法从已校验的设计
+// 变量路径直接算出 CSS 变量名，不再各自实现一份）。规则本身（含 `font.family.*` 的例外）见该函数
+// 的文档注释。
 
 /**
  * 渐变色标的百分比格式化：`position`（0..1 小数）× 100 后可能有浮点误差（如 0.55×100 =
@@ -331,7 +315,7 @@ export async function build(options: BuildOptions): Promise<void> {
     const type = (token.$type as string) ?? 'string'
     const ext = getExt(token)
     const tier = tierFromFilePath(token.filePath as string, srcDir)
-    const cssVar = cssVarFor(path)
+    const cssVar = cssVarFromPathSegments(path)
     const owner = cssVarOwner.get(cssVar)
     if (owner && owner !== dotted) {
       throw new Error(`设计变量 ${owner} 与 ${dotted} 会生成同一个 CSS 变量 ${cssVar}（点号与连字符转换后撞名），请给其中一个改名`)
@@ -501,6 +485,13 @@ export async function build(options: BuildOptions): Promise<void> {
   // ── tokens.json：共享接口 A ──────────────────────────────────
   const manifest: TokenManifest = { version: 1, generatedAt: new Date().toISOString(), tokens: entries }
 
+  // ── tokens-lite.json：精简清单（阶段 3 任务 8，见 src/manifest.ts 的 LiteTokenManifest 说明）——
+  // 与 tokens.json 用同一份 entries、同一个 generatedAt，只按 $type 分组存路径字符串（不存
+  // cssVar——消费方用 cssVarFromPathSegments 从路径自己算），且不带缩进（体积优先，不是给人读的）。
+  const liteByType: Record<string, string[]> = {}
+  for (const e of entries) (liteByType[e.type] ??= []).push(e.path)
+  const liteManifest: LiteTokenManifest = { version: 1, generatedAt: manifest.generatedAt, byType: liteByType }
+
   // ── figma/{primitive,semantic,component,composite}.json：嵌套 DTCG 回写文件 ──
   const figmaFiles = buildFigmaWriteback(entries, rawByPath, gradientAngleByPath)
 
@@ -521,6 +512,7 @@ export async function build(options: BuildOptions): Promise<void> {
   writeFile(join(outDir, 'index.js'), indexJs)
   writeFile(join(outDir, 'index.d.ts'), indexDts)
   writeFile(join(outDir, 'tokens.json'), JSON.stringify(manifest, null, 2) + '\n')
+  writeFile(join(outDir, 'tokens-lite.json'), JSON.stringify(liteManifest))
   writeFile(join(outDir, 'figma/primitive.json'), JSON.stringify(figmaFiles.primitive, null, 2) + '\n')
   writeFile(join(outDir, 'figma/semantic.json'), JSON.stringify(figmaFiles.semantic, null, 2) + '\n')
   writeFile(join(outDir, 'figma/component.json'), JSON.stringify(figmaFiles.component, null, 2) + '\n')

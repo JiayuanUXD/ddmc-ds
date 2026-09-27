@@ -388,13 +388,30 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，src/components/疯抢价标签/疯抢价标签.tsx 第 10 行，第二个色标精确对应 color.red.500，源码注释标为「Figma 专属值」）。对应 CLAUDE.md 组件索引「疯抢价标签」（今日疯抢场次专属价格标签），规划阶段 3 落地。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，未在此单独登记",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，src/components/疯抢价标签/疯抢价标签.tsx 第 10 行，第二个色标精确对应 color.red.500，源码注释标为「Figma 专属值」）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标底色渐变",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-gradient",
           "angle": 90
+        }
+      }
+    },
+    "badge-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（疯抢价标签.tsx 第 47-52 行）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢价标签·抢角标文字",
+          "provisional": true,
+          "figmaPath": "frenzy-price-tag/badge-text"
         }
       }
     }
@@ -864,6 +881,25 @@
       }
     }
   },
+  "price-text-tag": {
+    "label-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——ddds「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（价格文字标签.tsx 第 79-84/95-100 行）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格文字标签·文字风格文案",
+          "provisional": true,
+          "figmaPath": "price-text-tag/label-text"
+        }
+      }
+    }
+  },
   "product-card": {
     "frenzy-price-gradient": {
       "$type": "gradient",
@@ -1033,12 +1069,31 @@
         "lineHeight": "{font.line-height.10}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px，第 29 行 `text-[10px] font-medium leading-none`）；这是全组件通用的文字样式，此前只登记了各变体的颜色，没有登记共用的字体样式",
+      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text；typography 是复合类型，逐字段按 product-image-tag.text 相同的别名重写（而不是整体单个别名），构建期校验解析结果与替代变量一致。原说明：ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none（第 29 行）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签-单·文字样式",
           "provisional": true,
           "figmaPath": "product-image-tag-single/text"
+        }
+      }
+    }
+  },
+  "product-image-tag": {
+    "text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类）：ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px（第 29 行 `text-[10px] font-medium leading-none`）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图标签·文字样式",
+          "provisional": true,
+          "figmaPath": "product-image-tag/text"
         }
       }
     }
@@ -1155,11 +1210,10 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.11}",
-        "lineHeight": "{font.line-height.11}",
-        "fontWeight": "{font.weight.heavy}",
-        "letterSpacing": "-0.5px"
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「膨胀」标签文案：11px/11px、字重 900、字间距 -0.5px、斜体，源码注释「Figma 为描边文字切图，以粗斜体近似」）。斜体（font-style: italic）与竖向压缩（transform: scaleY(0.9)）是这一个标签的展示细节，不属于文字样式的组成字段，未纳入本变量，沿用组件里的写法",
+      "$description": "已废弃（阶段 3 任务 8）：这个变量登记的是 ddds「膨胀」标签原始的粗斜体艺术字规格，但 promo-bar/rules.md 早在阶段 2 就记录了视觉简化决策——新实现统一用常规字重、非斜体的语义阶梯文字（surge 用 type-standard-11），从未真正引用过这个变量（`git grep` 确认 promo-bar 源码里没有 `surgeLabelText` 引用）。任务 8 promo-bar 手写标签样式改用 Tag 时顺带清理这个「阶段 1 遗留」的未用变量，指向实际在用的 text.standard.11，取值改为与之一致。原说明（阶段 2 任务 5）：ddds「膨胀」标签文案：11px/11px、字重 900、字间距 -0.5px、斜体，源码注释「Figma 为描边文字切图，以粗斜体近似」",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·膨胀艺术字",
@@ -1173,11 +1227,10 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.12}",
-        "lineHeight": "{font.line-height.12}",
-        "fontWeight": "{font.weight.heavy}",
-        "letterSpacing": "0.3px"
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「TOP」标签文案：12px/12px、字重 900、字间距 0.3px、斜体，源码注释「以粗斜体近似」）。斜体同 surge-label-text，不纳入本变量",
+      "$description": "已废弃（阶段 3 任务 8）：同 surge-label-text 的情况——从未被引用过（top 用 type-standard-12），任务 8 顺带清理，指向实际在用的 text.standard.12。原说明（阶段 2 任务 5）：ddds「TOP」标签文案：12px/12px、字重 900、字间距 0.3px、斜体，源码注释「以粗斜体近似」",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·TOP 艺术字",
