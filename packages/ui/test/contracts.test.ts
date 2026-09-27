@@ -15,6 +15,7 @@ describe('contracts（不依赖 antd-mobile/CSS 的 node 安全入口，@ddmc-ds
         'HomeIndicator',
         'Icon',
         'ImageViewer',
+        'InfiniteScroll',
         'Input',
         'Keyboard',
         'LocationBar',
