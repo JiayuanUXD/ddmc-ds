@@ -60,7 +60,7 @@
 **fix round 1 之前的做法（已废弃，原文保留供参考）：** ddds 的福利中心图标是 3 层叠加的复杂插画
 （外层渐变圆 `welfare-outer1.svg` + 白色遮罩 `welfare-outer2.svg`（裁切内部插画的可见范围）+ 内部
 多色蔬果/丝带插画 `welfare-inner.svg`，共用了 6+ 种渐变/纯色）。本设计系统当时没有"组件自带一批多层
-插画资源"的先例，简化成了两层：最外层渐变圆用 `location-bar.welfare-gradient`（`$type:"gradient"`）
+插画资源"的先例，简化成了两层：最外层渐变圆用 `location-bar.welfare-gradient`（`$type:"gradient"`，已于 fix round 1 后删除）
 CSS 还原，内部插画替换成 `<Icon name="Gift" size={12} className="icon-brand">`。
 
 **fix round 1 更正：** P3-R19 裁决把资产搬运扩展到了 `packages/ui/src/<component>/assets/`（`MindBelt`/
@@ -69,9 +69,10 @@ CSS 还原，内部插画替换成 `<Icon name="Gift" size={12} className="icon-
 `welfare-inner.svg` 三个文件按 ddds 原样搬运到 `location-bar/assets/`（byte-for-byte），照抄
 `底部导航.tsx:51-55` 的 `LayerImg` 写法按 outer1→outer2→inner 的顺序绝对定位叠放，层的位置换算自
 `定位.tsx:71,77,81` 的像素值（24×24 容器，见 `location-bar/assets/layers.ts` 的换算注释），不再用
-`<Icon name="Gift">` 替代内部插画，也不再用 CSS 渐变还原外层——`location-bar.welfare-gradient` 这个
-组件值不再被组件消费（外层渐变现在是资产自身的一部分），但仍然是对 ddds 该渐变值的一条准确记录，本轮
-未删除。
+`<Icon name="Gift">` 替代内部插画，也不再用 CSS 渐变还原外层。外层渐变现在是资产自身的一部分，
+`location-bar.welfare-gradient` 这个组件值随之失去消费者；它是本任务新增、从未发布过的组件值，因此由主会话
+在 fix round 1 之后直接删除（commit 711f6c8，同 Task 10 删除 `menu.top` 的先例），ddds 的渐变取值仍保存在
+资产文件 `welfare-outer1.svg` 里。
 
 "免费菜"印章文字保留（ddds 明确写了这行字，且阶段 2 census 已经为它登记了专属颜色
 `location-bar.badge-text`），字号/字重继续用组件值 `location-bar.welfare-stamp-text`（6.5px、
