@@ -39,6 +39,7 @@ import { sheetContract } from './sheet/sheet.contract.js'
 import { squircleContract } from './squircle/squircle.contract.js'
 import { statusBarContract } from './status-bar/status-bar.contract.js'
 import { stepperContract } from './stepper/stepper.contract.js'
+import { swiperContract } from './swiper/swiper.contract.js'
 import { switchContract } from './switch/switch.contract.js'
 import { tabBarContract } from './tab-bar/tab-bar.contract.js'
 import { tabsContract } from './tabs/tabs.contract.js'
@@ -75,6 +76,7 @@ export {
   squircleContract,
   statusBarContract,
   stepperContract,
+  swiperContract,
   switchContract,
   tabBarContract,
   tabsContract,
@@ -118,4 +120,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   inputContract,
   textAreaContract,
   keyboardContract,
+  swiperContract,
 ]

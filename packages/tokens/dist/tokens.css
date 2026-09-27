@@ -391,6 +391,11 @@
   --stepper-cell-height-small: 23px;
   --stepper-count-box-height-large: 26px;
   --stepper-count-box-width-large: 46px;
+  --swiper-indicator-active-dot-color: #FFFFFF;
+  --swiper-indicator-dot-color: rgba(255,255,255,0.35);
+  --swiper-indicator-dot-radius: 9999px;
+  --swiper-indicator-dot-size: 6px;
+  --swiper-indicator-dot-spacing: 6px;
   --switch-thumb-shadow: 0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08);
   --switch-track-off: #E8E8EA;
   --switch-width-large: 56px;

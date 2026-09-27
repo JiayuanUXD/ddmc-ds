@@ -24,6 +24,7 @@ import { sheetDemos } from './sheet/index.js'
 import { squircleDemos } from './squircle/index.js'
 import { statusBarDemos } from './status-bar/index.js'
 import { stepperDemos } from './stepper/index.js'
+import { swiperDemos } from './swiper/index.js'
 import { switchDemos } from './switch/index.js'
 import { tabBarDemos } from './tab-bar/index.js'
 import { tabsDemos } from './tabs/index.js'
@@ -66,6 +67,7 @@ export * from './tab-bar/index.js'
 export * from './location-bar/index.js'
 export * from './tabs/index.js'
 export * from './segmented-filter/index.js'
+export * from './swiper/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/ui/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -104,4 +106,5 @@ export const demos: Record<string, Demo[]> = {
   Input: inputDemos,
   TextArea: textAreaDemos,
   Keyboard: keyboardDemos,
+  Swiper: swiperDemos,
 }

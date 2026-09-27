@@ -540,6 +540,13 @@ export const vars = {
     "countBoxHeightLarge": "var(--stepper-count-box-height-large)",
     "countBoxWidthLarge": "var(--stepper-count-box-width-large)"
   },
+  "swiper": {
+    "indicatorActiveDotColor": "var(--swiper-indicator-active-dot-color)",
+    "indicatorDotColor": "var(--swiper-indicator-dot-color)",
+    "indicatorDotRadius": "var(--swiper-indicator-dot-radius)",
+    "indicatorDotSize": "var(--swiper-indicator-dot-size)",
+    "indicatorDotSpacing": "var(--swiper-indicator-dot-spacing)"
+  },
   "switch": {
     "thumbShadow": "var(--switch-thumb-shadow)",
     "trackOff": "var(--switch-track-off)",
@@ -1914,6 +1921,13 @@ export const values = {
     "cellHeightSmall": "23px",
     "countBoxHeightLarge": "26px",
     "countBoxWidthLarge": "46px"
+  },
+  "swiper": {
+    "indicatorActiveDotColor": "#FFFFFF",
+    "indicatorDotColor": "rgba(255,255,255,0.35)",
+    "indicatorDotRadius": "9999px",
+    "indicatorDotSize": "6px",
+    "indicatorDotSpacing": "6px"
   },
   "switch": {
     "thumbShadow": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
@@ -3783,6 +3797,13 @@ export const values = {
       "cellHeightSmall": "23px",
       "countBoxHeightLarge": "26px",
       "countBoxWidthLarge": "46px"
+    },
+    "swiper": {
+      "indicatorActiveDotColor": "#FFFFFF",
+      "indicatorDotColor": "rgba(255,255,255,0.35)",
+      "indicatorDotRadius": "9999px",
+      "indicatorDotSize": "6px",
+      "indicatorDotSpacing": "6px"
     },
     "switch": {
       "thumbShadow": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",

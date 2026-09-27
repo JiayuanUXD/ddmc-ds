@@ -31,6 +31,7 @@ describe('contracts（不依赖 antd-mobile/CSS 的 node 安全入口，@ddmc-ds
         'Squircle',
         'StatusBar',
         'Stepper',
+        'Swiper',
         'Switch',
         'Tag',
         'TabBar',

@@ -1,0 +1,32 @@
+/*
+ * Swiper（轮播）：antd-mobile Swiper 的包装层样式。
+ *
+ * 指示点消费的 CSS 变量必须直接写在 `.adm-page-indicator` 这个选择器上，写在祖先 `.ddmc-swiper`
+ * 上不生效——踩过一次坑，记录清楚：`.adm-page-indicator` 自己的样式表
+ * （node_modules/antd-mobile/es/components/page-indicator/page-indicator.css）在**自己**这个
+ * 节点上重新声明了同名的 `--dot-color`/`--active-dot-color`/`--dot-size`/`--active-dot-size`/
+ * `--dot-border-radius`/`--active-dot-border-radius`/`--dot-spacing`（各自给了 antd 自己的默认值，
+ * 如 `--dot-color: var(--adm-color-light)`）。CSS 自定义属性沿 DOM 树继承，但"继承值"只在后代
+ * *没有再次声明同名属性*时才会用到——`.adm-page-indicator` 自己声明了这些变量，等于在这个节点上
+ * 重新开了一个新的局部作用域，会完全遮蔽从祖先 `.ddmc-swiper` 继承下来的同名变量，不管祖先设的是
+ * 什么。只把规则写在祖先节点上（曾经的写法）不会报错，但视觉上完全不生效，只能通过实际截图才能
+ * 发现——本组件第一版基准截图就是这样露出来的（指示点是 antd 默认的蓝色/灰色，不是设计变量）。
+ *
+ * `--adm-color-primary`/`--adm-color-light` 等变量本身确实"有默认值"：antd-mobile 的 ESM 入口
+ * （es/index.js 第一行 `import './global'`）会无条件加载 es/global/global.css，在 `:root` 上定义
+ * 了一整套 `--adm-color-*`/`--adm-font-*` 默认值——这份默认样式表不需要额外配置就会随
+ * `import ... from 'antd-mobile'` 自动加载，不是"没有导入全局主题就会失效"。
+ *
+ * `--active-dot-size` 显式设成与 `--dot-size` 相同的变量（而不是留空走 antd 默认的"选中态更宽的
+ * 胶囊"）：ddds 唯一的真实圆点分页证据（关联推荐，见 rules.md「决策」引用的行号）里，选中态与
+ * 未选中态是同样大小的圆点，只有颜色不同，没有"选中态变宽"这个视觉。
+ */
+.ddmc-swiper .adm-page-indicator {
+  --dot-color: var(--swiper-indicator-dot-color);
+  --active-dot-color: var(--swiper-indicator-active-dot-color);
+  --dot-size: var(--swiper-indicator-dot-size);
+  --active-dot-size: var(--swiper-indicator-dot-size);
+  --dot-border-radius: var(--swiper-indicator-dot-radius);
+  --active-dot-border-radius: var(--swiper-indicator-dot-radius);
+  --dot-spacing: var(--swiper-indicator-dot-spacing);
+}
