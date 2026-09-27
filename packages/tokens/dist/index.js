@@ -201,6 +201,15 @@ export const vars = {
     "unitText": "var(--member-badge-unit-text)",
     "unitTextLetterSpacing": "var(--member-badge-unit-text-letter-spacing)"
   },
+  "menu": {
+    "arrowHeight": "var(--menu-arrow-height)",
+    "arrowRight": "var(--menu-arrow-right)",
+    "arrowWidth": "var(--menu-arrow-width)",
+    "bg": "var(--menu-bg)",
+    "divider": "var(--menu-divider)",
+    "maxWidth": "var(--menu-max-width)",
+    "top": "var(--menu-top)"
+  },
   "mindBelt": {
     "height": "var(--mind-belt-height)"
   },
@@ -1261,6 +1270,15 @@ export const values = {
       "fontWeight": 600,
       "letterSpacing": "0.56px"
     }
+  },
+  "menu": {
+    "arrowHeight": "6px",
+    "arrowRight": "18px",
+    "arrowWidth": "14px",
+    "bg": "rgba(0, 0, 0, 0.8)",
+    "divider": "rgba(255, 255, 255, 0.2)",
+    "maxWidth": "315px",
+    "top": "86px"
   },
   "mindBelt": {
     "height": "52px"
@@ -3233,6 +3251,15 @@ export const values = {
         "fontWeight": 600,
         "letterSpacing": "0.56px"
       }
+    },
+    "menu": {
+      "arrowHeight": "6px",
+      "arrowRight": "18px",
+      "arrowWidth": "14px",
+      "bg": "rgba(0, 0, 0, 0.8)",
+      "divider": "rgba(255, 255, 255, 0.2)",
+      "maxWidth": "315px",
+      "top": "86px"
     },
     "mindBelt": {
       "height": "52px"

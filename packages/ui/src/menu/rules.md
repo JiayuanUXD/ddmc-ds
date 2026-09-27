@@ -1,0 +1,126 @@
+# 菜单（Menu）使用规则
+
+> ddds 参考：`~/App/ddds/src/components/Menu/`（Figma node `10479:16891`）。自研组件——Menu 从未
+> 出现在总体架构方案 §5.3 的 antd-mobile 封装候选名单里，也没有被任何任务简报指定 `base`，从一开始
+> 就按自研组件设计（不是"评估后放弃 antd"，是"从来没打算用 antd"）。
+
+## 什么时候用
+
+标题栏右上角"更多"按钮触发的弹出操作菜单，深色半透明背景，顶部有三角箭头指向触发器。
+
+## 什么时候不用
+
+- 需要全屏遮罩的操作确认 → 用 `Dialog`（Menu 无全屏遮罩）
+- 非标题栏右上角的弹出位置 → 不用此组件（三角箭头样式与默认定位专为右上角弹出设计）
+
+## Props
+
+| 参数 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `visible` | `boolean` | 必填 | 是否显示 |
+| `items` | `MenuItemData[]` | 必填 | 菜单项列表 |
+| `arrowRight` | `number` | 组件值 `menu.arrow-right`（18px） | 箭头距菜单右边的像素偏移，用于对齐页面上实际的触发按钮位置 |
+| `onSelect` | `(payload: { key }) => void` | — | 点击/键盘激活某个菜单项时触发 |
+| `onClose` | `() => void` | 必填 | 按 Escape 或点击菜单外部时触发 |
+
+`MenuItemData`：`{ key: string; label: string; icon?: IconName }`。
+
+## 决策：Menu 与 Dialog/Sheet 的关键差异
+
+| | Menu | Dialog | Sheet |
+|---|---|---|---|
+| 遮罩 | 无 | 有（`rgba(0,0,0,0.5)`） | 有（antd `Mask`） |
+| 锁定页面滚动 | 不锁定 | 锁定 | antd 默认锁定 |
+| 关闭方式 | Escape / 点击外部 | Escape / 点遮罩（视结构） / action | Escape 未要求 / 点遮罩 / 关闭图标 |
+
+Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠遮罩元素的 `onClick` 判断——本组件在
+`visible` 为真时监听 `document` 的 `mousedown`，用 `contains()` 判断点击目标是否落在菜单容器
+（含三角箭头）之外。
+
+## 决策：语义与键盘（WAI-ARIA menu 模式）
+
+`role="menu"` 包一组 `role="menuitem"`，roving tabindex——只有当前"激活项"在 Tab 顺序里
+（`tabIndex=0`），其余是 `tabIndex=-1`，与 `SelectButton` 的 `radiogroup` 模式同一套约定（见
+`select-button/SelectButton.tsx` 的 `nextEnabledIndex`；Menu 对应的纯函数是 `wrapIndex`）。
+
+- 打开时聚焦第一项；`onSelect` 缺席（整个菜单不可交互，mockup 场景）时没有任何一项可聚焦，退回
+  聚焦菜单主体本身（`tabIndex={-1}`），与 Dialog"没有 action 时聚焦容器"同一套防御性兜底。
+- `ArrowDown`/`ArrowUp` 移动焦点并越界回绕（最后一项按 `ArrowDown` 回到第一项，反之同理）。
+- `Home`/`End` 跳到第一项/最后一项。
+- `Enter`/`Space` 由原生 `<button>` 自带的键盘行为触发 `onClick`，不需要手动分支处理（与
+  `SelectButton` 用同样的理由：ARIA `role` 只影响无障碍语义，不影响原生元素本身的键盘行为）。
+- `Escape` 与点击菜单外部都关闭菜单，并把焦点还给打开前聚焦的元素（实践中就是触发这个菜单的
+  "更多"按钮）。
+
+**决策：选中不自动关闭菜单。** `onSelect` 触发后菜单不会自己调用 `onClose`——与 `Dialog` 的
+`onAction` 同一套约定（数据驱动、由调用方的回调里决定要不要连带关闭），也匹配 antd-mobile
+`Dialog` 自身 `closeOnAction` 默认 `false` 的先例。如果调用方希望选中后立即关闭，在自己的
+`onSelect` 回调里把 `visible` 置为 `false` 即可。
+
+## 决策：三角技法——clip-path 三角形，不用 CSS 边框技巧
+
+ddds Menu.tsx 第 20-24 行用经典的 CSS 边框技巧画三角（`borderLeft`/`borderRight` 各
+`7px solid transparent`、`borderBottom` `6px solid` 背景色），这是一种把边框宽度当三角形边长
+使用的写死数值技巧，不是设计变量能直接表达的属性。task-10-rulings.md 裁决 5 明确不允许这种写法。
+
+本组件改用 `clip-path: polygon(50% 0%, 0% 100%, 100% 100%)` 裁出一个真正的三角形，宽高各自登记
+为组件值：`menu.arrow-width`(14px，对应 ddds 两侧透明边框之和 7+7)、`menu.arrow-height`(6px，
+对应 ddds 的 `borderBottom` 高度)。两种技法在这个宽高比下视觉等效，但 `clip-path` 的尺寸是两个
+真正的、可以被设计变量表达的 `width`/`height`，不是"用边框宽度伪装三角形边长"。
+
+（另一种常见替代技法是"旋转 45° 的正方形，让一个角伸出来当箭头"——但那种技法天然是等宽等高的
+45° 三角，无法还原 ddds 这种更扁的三角形（14 宽 × 6 高），所以本组件选择 `clip-path` 而不是
+旋转正方形，见 task-10-rulings.md 裁决 5 给出的两个可选技法。）
+
+## 决策：菜单宽度——自适应+上限，不复制 ddds 写死的 130px 快照
+
+ddds Menu.tsx 第 12/32 行两处写死 `width: 130`，但同一个组件的 `rules.md`（第 17 行）明确写着
+"菜单宽度自适应，最大 315px"——130 是当时示例内容（分享/添加到小组件/规则三项）测出的一个具体
+宽度快照，不是设计约束本身。本组件按 `rules.md` 记录的设计意图实现：不设固定 `width`，只设
+`max-width`（组件值 `menu.max-width`，315px），菜单实际宽度随 `items` 的内容自适应。
+
+## 决策：顶部偏移——需要推算的一个数值
+
+菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。ddds Menu 组件本身不做绝对定位（Menu/
+rules.md 第 18-19 行"通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现"），没有给出具体像素值。
+本组件取 `layout.safe-area.top`（44px，状态栏高度）+ 标题栏高度（按 `NavBar` 的内部布局公式
+2×`space.9` + `size.24` = 42px 推算，`NavBar` 未注册显式高度组件值）= 86px，登记为组件值
+`menu.top`。这是本任务里唯一一个没有 ddds 直接数值可引用、需要推算的取值，见 task-10-report.md
+的 concerns——如果实际标题栏高度不同，应重新评估这个值。
+
+## 示例
+
+```tsx
+import { DeviceProvider, Menu } from '@ddmc-ds/ui'
+
+function MoreMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <DeviceProvider>
+      {/* 页面其余内容，含触发"更多"的按钮 */}
+      <Menu
+        visible={open}
+        items={[
+          { key: 'share', label: '分享', icon: 'Share2' },
+          { key: 'widget', label: '添加到小组件', icon: 'widget' },
+          { key: 'rule', label: '规则', icon: 'Info circle' },
+        ]}
+        onSelect={({ key }) => { handleAction(key); onClose() }}
+        onClose={onClose}
+      />
+    </DeviceProvider>
+  )
+}
+```
+
+## 常见误用
+
+- 把 Menu 用在非标题栏右上角位置（三角箭头默认偏移与顶部偏移都是按这个位置设计的）
+- 用 `Dialog` 替代 Menu 展示操作列表（Dialog 有遮罩，体验差异大）
+- 在 `DeviceProvider` 之外单独渲染 `Menu`（浮层会退回挂到 `document.body`，预览裁切场景下位置
+  不对，同 Sheet/Dialog）
+
+## 可替代组件
+
+| 场景 | 替代组件 |
+|------|---------|
+| 需要全屏遮罩的操作确认 | `Dialog` |

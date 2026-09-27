@@ -134,6 +134,13 @@
   --member-badge-number-text-letter-spacing: 0.63px;
   --member-badge-unit-text: 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --member-badge-unit-text-letter-spacing: 0.56px;
+  --menu-arrow-height: 6px;
+  --menu-arrow-right: 18px;
+  --menu-arrow-width: 14px;
+  --menu-bg: rgba(0, 0, 0, 0.8);
+  --menu-divider: rgba(255, 255, 255, 0.2);
+  --menu-max-width: 315px;
+  --menu-top: 86px;
   --mind-belt-height: 52px;
   --motion-duration-fast: 100ms;
   --motion-duration-normal: 200ms;

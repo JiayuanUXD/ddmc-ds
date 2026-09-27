@@ -54,8 +54,12 @@
 // 中文名+说明）经 `@ddmc-ds/ui` 的契约清单被文档站首屏间接引用，实测首屏入口从 712454 字节增长到
 // 716919 字节（+4465 字节），与任务 8/9 新增组件时的量级一致，是同一类"新增真实组件的文档内容"
 // 合法体积增长（本文件下方的 byType/generatedAt/figmaPath 等回归断言已在本轮重新跑过，全部通过，
-// 不是清单泄漏）。72.1 万在实测值 716919 上留了约 4000 字节余量，延续之前几轮的做法，同样不是
-// 精确到字节的整数凑数。本任务同一批次还会新增 Menu 组件，落地后会再有一次小幅上调，届时另加注释。
+// 不是清单泄漏）。
+//
+// 同一批次（阶段 3 任务 10）随后新增 Menu 组件的契约（1 个变体），实测首屏入口从 716919 字节
+// 继续增长到 718788 字节（+1869 字节），同一类合法体积增长，因此再次上调到 72.3 万：在最终实测值
+// 718788 上留了约 4200 字节余量，延续之前几轮"留约 3500-4000 字节应对正常波动"的做法，同样不是
+// 精确到字节的整数凑数。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -64,7 +68,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 721_000
+const ENTRY_BUDGET_BYTES = 723_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

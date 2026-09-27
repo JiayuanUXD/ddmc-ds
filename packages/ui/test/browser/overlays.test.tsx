@@ -7,6 +7,8 @@ import { render } from 'vitest-browser-react'
 import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../src/device/index.js'
 import { Dialog } from '../../src/dialog/Dialog.js'
 import { dialogContract, dialogDemos } from '../../src/dialog/index.js'
+import { Menu } from '../../src/menu/Menu.js'
+import { menuContract, menuDemos } from '../../src/menu/index.js'
 import { Sheet } from '../../src/sheet/Sheet.js'
 import { sheetContract, sheetDemos } from '../../src/sheet/index.js'
 import { Toast } from '../../src/toast/Toast.js'
@@ -299,6 +301,139 @@ describe('Dialog（弹窗）', () => {
   })
 })
 
+describe('Menu（菜单）', () => {
+  const ITEMS = [
+    { key: 'share', label: '分享', icon: 'Share2' as const },
+    { key: 'widget', label: '添加到小组件', icon: 'widget' as const },
+    { key: 'rule', label: '规则', icon: 'Info circle' as const },
+  ]
+
+  it('打开时面板是设备容器的后代（带观测标记），role=menu 包含三个 role=menuitem，首项获得焦点', async () => {
+    await render(
+      <DeviceProvider>
+        <Menu visible items={ITEMS} onSelect={() => {}} onClose={() => {}} />
+      </DeviceProvider>,
+    )
+
+    const device = document.querySelector('[data-ddmc-device]')
+    expect(device).not.toBeNull()
+
+    const menu = device!.querySelector(`[data-ddmc-component="${menuContract.name}"]`)
+    expect(menu).not.toBeNull()
+    expect(menu!.getAttribute('data-ddmc-version')).toBe(menuContract.version)
+    expect(menu!.getAttribute('role')).toBe('menu')
+    expect(menu!.querySelectorAll('[role="menuitem"]').length).toBe(3)
+
+    await expect.poll(() => activeElementText()).toBe('分享')
+  })
+
+  it('ArrowDown/ArrowUp 在菜单项之间移动焦点，越界回绕', async () => {
+    await render(
+      <DeviceProvider>
+        <Menu visible items={ITEMS} onSelect={() => {}} onClose={() => {}} />
+      </DeviceProvider>,
+    )
+
+    await expect.poll(() => activeElementText()).toBe('分享')
+    await userEvent.keyboard('{ArrowDown}')
+    await expect.poll(() => activeElementText()).toBe('添加到小组件')
+    await userEvent.keyboard('{ArrowDown}')
+    await expect.poll(() => activeElementText()).toBe('规则')
+    await userEvent.keyboard('{ArrowDown}')
+    await expect.poll(() => activeElementText()).toBe('分享')
+    await userEvent.keyboard('{ArrowUp}')
+    await expect.poll(() => activeElementText()).toBe('规则')
+  })
+
+  it('Home/End 跳到第一项/最后一项', async () => {
+    await render(
+      <DeviceProvider>
+        <Menu visible items={ITEMS} onSelect={() => {}} onClose={() => {}} />
+      </DeviceProvider>,
+    )
+
+    await expect.poll(() => activeElementText()).toBe('分享')
+    await userEvent.keyboard('{End}')
+    await expect.poll(() => activeElementText()).toBe('规则')
+    await userEvent.keyboard('{Home}')
+    await expect.poll(() => activeElementText()).toBe('分享')
+  })
+
+  it('Enter/Space 选中当前聚焦项，触发 onSelect（不自动关闭，由调用方决定）', async () => {
+    const onSelect = vi.fn()
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Menu visible items={ITEMS} onSelect={onSelect} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    await expect.poll(() => activeElementText()).toBe('分享')
+    await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Enter}')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith({ key: 'widget' })
+
+    await userEvent.keyboard(' ')
+    expect(onSelect).toHaveBeenCalledTimes(2)
+    expect(onSelect).toHaveBeenNthCalledWith(2, { key: 'widget' })
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('Escape 关闭菜单并把焦点还给触发元素', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>更多</button>
+          <Menu visible={open} items={ITEMS} onSelect={() => {}} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    const trigger = screen.getByRole('button', { name: '更多' })
+
+    await trigger.click()
+    await expect.poll(() => activeElementText()).toBe('分享')
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => document.activeElement).toBe(trigger.element())
+  })
+
+  it('点外部关闭菜单并把焦点还给触发元素', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>更多</button>
+          <span>外部区域</span>
+          <Menu visible={open} items={ITEMS} onSelect={() => {}} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    const trigger = screen.getByRole('button', { name: '更多' })
+
+    await trigger.click()
+    await expect.poll(() => activeElementText()).toBe('分享')
+
+    await screen.getByText('外部区域').click()
+    await expect.poll(() => document.activeElement).toBe(trigger.element())
+  })
+
+  it('P1-R11：没有 onSelect 时菜单项渲染为不可交互元素，文案与图标仍显示', async () => {
+    await render(
+      <DeviceProvider>
+        <Menu visible items={ITEMS} onClose={() => {}} />
+      </DeviceProvider>,
+    )
+
+    const menu = document.querySelector(`[data-ddmc-component="${menuContract.name}"]`)!
+    expect(menu.querySelectorAll('button').length).toBe(0)
+    await expect.element(page.getByText('分享')).toBeInTheDocument()
+  })
+})
+
 describe('DeviceProvider 多实例挂载', () => {
   it('卸载最近挂载的容器后恢复为仍在挂载中的上一个容器；全部卸载后回退到 document.body', async () => {
     const a = await render(
@@ -465,8 +600,8 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
     })
   }
 
-  // Dialog 是自研组件（task-10-report.md 的 antd-vs-自研决策），内部用 createPortal 把内容传送到
-  // 设备容器，走的是常规 React 渲染路径（不是 antd-mobile 的命令式 API），跟 Sheet 同样不需要
+  // Dialog/Menu 都是自研组件（task-10-report.md 的 antd-vs-自研决策），内部用 createPortal 把内容
+  // 传送到设备容器，走的是常规 React 渲染路径（不是 antd-mobile 的命令式 API），跟 Sheet 同样不需要
   // Toast 那条 expect.poll 等待步骤。示例（demos.tsx）本身已经把 visible 固定传 true，渲染出来就是
   // 打开态；焦点移入等副作用发生在同一个 effect 时序里，不影响截图的视觉稳定性。
   for (const demo of dialogDemos) {
@@ -474,6 +609,14 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
       await page.viewport(375, 812)
       const screen = await render(<>{demo.render()}</>)
       await expect.element(screen.locator).toMatchScreenshot(`dialog-${demo.name}`)
+    })
+  }
+
+  for (const demo of menuDemos) {
+    it(`menu：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}`)
     })
   }
 })

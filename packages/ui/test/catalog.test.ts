@@ -4,17 +4,17 @@
 //   (b) 每个变体都有一个同名（Demo.name === variant.name）的示例；
 //   (c) 每个示例渲染出携带这个契约观测标记（data-ddmc-component + data-ddmc-version）的元素。
 // (c) 用 renderToStaticMarkup（SSR，不需要真实 DOM）——Sheet/Toast 内部是 antd-mobile 的
-// Popup/Toast，Dialog 是自研组件但同样用 createPortal 把内容传送到设备容器（task-10-report.md），
-// 三者都依赖 DeviceProvider 的容器，没有 DeviceProvider 时回退到 `document.body`，SSR 环境没有
-// `document`，这三个契约的渲染检查放在 test/browser/catalog.test.tsx（真实浏览器）。
-// (a)(b) 是纯数据检查，不需要渲染，这三个契约同样在这里覆盖，不需要挪到浏览器测试。
+// Popup/Toast，Dialog/Menu 是自研组件但同样用 createPortal 把内容传送到设备容器（task-10-report.md），
+// 四者都依赖 DeviceProvider 的容器，没有 DeviceProvider 时回退到 `document.body`，SSR 环境没有
+// `document`，这四个契约的渲染检查放在 test/browser/catalog.test.tsx（真实浏览器）。
+// (a)(b) 是纯数据检查，不需要渲染，这四个契约同样在这里覆盖，不需要挪到浏览器测试。
 import { isValidElement } from 'react'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { contracts, demos } from '../src/index.js'
 
-const PORTAL_BASED = new Set(['Sheet', 'Toast', 'Dialog'])
+const PORTAL_BASED = new Set(['Sheet', 'Toast', 'Dialog', 'Menu'])
 
 /**
  * 递归收集一棵 React 元素树里、任意层级上取值为函数的 prop 名集合（契约 v2 需求 4：回调组件的

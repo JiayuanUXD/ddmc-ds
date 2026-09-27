@@ -7,6 +7,7 @@ import { dialogDemos } from './dialog/index.js'
 import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
+import { menuDemos } from './menu/index.js'
 import { navBarDemos } from './nav-bar/index.js'
 import { notificationDemos } from './notification/index.js'
 import { noticeBarDemos } from './notice-bar/index.js'
@@ -32,6 +33,7 @@ export * from './button/index.js'
 export * from './cart-button/index.js'
 export * from './pressable/index.js'
 export * from './dialog/index.js'
+export * from './menu/index.js'
 export * from './quantity-control/index.js'
 export * from './stepper/index.js'
 export * from './select-button/index.js'
@@ -80,4 +82,5 @@ export const demos: Record<string, Demo[]> = {
   Sheet: sheetDemos,
   Toast: toastDemos,
   Dialog: dialogDemos,
+  Menu: menuDemos,
 }

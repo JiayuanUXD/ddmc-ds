@@ -22,6 +22,7 @@ import { dialogContract } from './dialog/dialog.contract.js'
 import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
+import { menuContract } from './menu/menu.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
 import { notificationContract } from './notification/notification.contract.js'
 import { noticeBarContract } from './notice-bar/notice-bar.contract.js'
@@ -50,6 +51,7 @@ export {
   frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
+  menuContract,
   navBarContract,
   notificationContract,
   noticeBarContract,
@@ -77,6 +79,7 @@ export const contracts: Contract<ZodRawShape>[] = [
   cartButtonContract,
   pressableContract,
   dialogContract,
+  menuContract,
   tagContract,
   titleTagContract,
   productImageTagContract,

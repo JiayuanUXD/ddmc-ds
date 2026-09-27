@@ -33,6 +33,11 @@ export const DEFAULT_SMOOTHING: number = values.radius.smoothing
  * 扩展量的组件使用（如 NoticeBar/Notification 的关闭图标、NoticeBar 的 CTA 按钮）。 */
 export const TOUCH_TARGET_MIN_PX: number = Number.parseFloat(values.size.touch.min)
 
+/** menu.arrow-right（18px，阶段 3 任务 10 登记）解析成数字，供 `Menu` 的 `arrowRight` prop
+ * 未传入时作为默认值——`arrowRight` 参与 `paddingRight` 数值运算（渲染时才拼进 style 对象），
+ * 不能直接用 `vars.menu.arrowRight` 拿到的 `var(--menu-arrow-right)` 引用字符串。 */
+export const MENU_ARROW_RIGHT_PX: number = Number.parseFloat(values.menu.arrowRight)
+
 /** 把一个 `visibleSizePx` 大小的可见内容，用等量 padding + 等量负 margin 扩展到至少
  * `size.touch.min`（44px）的触控热区，单侧扩展量：`(44 - visibleSizePx) / 2`，已经 ≥ 44 时返回 0
  * （不缩小既有视觉尺寸）。用法：`padding: expansion, margin: -expansion`——padding 让元素的
