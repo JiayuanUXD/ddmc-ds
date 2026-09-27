@@ -45,19 +45,21 @@ import { FrenzyPriceTag } from '@ddmc-ds/ui'
 
 ## ddds 对比
 
+**Fix round 1 #3：以下 file:line 引用已按重新逐行核对的 ddds 源码更正（原引用普遍偏差 1-7 行，取值本身没有错）。**
+
 | 属性 | ddds 取值（`疯抢价标签.tsx`） | 新实现取值 | 匹配 |
 |------|------|------|------|
-| 整体高度 | `16`（第 18 行） | `size.16` | ✅ |
-| 整体底色 | `#FFF0F0`（第 20 行） | `color.status.errorSubtle`（= `color.red.50` = `#FFF5F5`，ΔE2000=2.19，已作为例外归并，见 `frenzy-price-tag.json` 说明） | ⚠ 极近似 |
-| 整体圆角 | `8`（第 21 行） | `radius.8` | ✅ |
-| 价格区左/右内边距 | `4`/`2`（第 27-28 行） | `space.4`/`space.2` | ✅ |
-| ¥ 符号字体 | DdmcSans Bold 10px/12px（第 34-39 行） | `text.price.10` | ✅ |
-| 价格数字字体 | DdmcSans Bold 14px/16px（第 41-46 行） | `text.price.14` | ✅ |
-| 价格文字颜色 | `#FF3133`（第 38/45 行） | `color.price.default` | ✅ |
-| 角标宽度 | `31`（第 56 行） | `frenzy-price-tag.badge-width`（新增组件值） | ✅ |
-| 角标底色渐变 | `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`（第 14 行） | `frenzy-price-tag.badge-gradient`（阶段 2 已登记） | ✅ |
-| 角标 chevron 尖角内缩 | `5px`（第 60 行 `polygon(5px 0, ...)`） | `space.5` | ✅ |
-| 角标文字 | PingFang SC medium 11px/14px 白色（第 67-73 行） | `frenzy-price-tag.badge-text`（新增组件值）+ `color.text.inverse` | ✅ |
+| 整体高度 | `16`（第 20 行） | `size.16` | ✅ |
+| 整体底色 | `#FFF0F0`（第 21 行） | `color.status.errorSubtle`（= `color.red.50` = `#FFF5F5`，ΔE2000=2.19，已作为例外归并，见 `frenzy-price-tag.json` 说明） | ⚠ 极近似 |
+| 整体圆角 | `8`（第 22 行） | `radius.8` | ✅ |
+| 价格区左/右内边距 | `4`/`2`（第 31-32 行） | `space.4`/`space.2` | ✅ |
+| ¥ 符号字体 | DdmcSans Bold 10px/12px（第 37-40 行） | `text.price.10` | ✅ |
+| 价格数字字体 | DdmcSans Bold 14px/16px（第 46-49 行） | `text.price.14` | ✅ |
+| 价格文字颜色 | `#FF3133`（第 41/50 行） | `color.price.default` | ✅ |
+| 角标宽度 | `31`（第 58 行） | `frenzy-price-tag.badge-width`（新增组件值） | ✅ |
+| 角标底色渐变 | `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`（第 11 行定义、第 61 行使用） | `frenzy-price-tag.badge-gradient`（阶段 2 已登记） | ✅ |
+| 角标 chevron 尖角内缩 | `5px`（第 63 行 `polygon(5px 0, ...)`） | `space.5` | ✅ |
+| 角标文字 | PingFang SC medium 11px/14px 白色（第 70-74 行） | `frenzy-price-tag.badge-text`（新增组件值）+ `color.text.inverse` | ✅ |
 
 ## 可替代组件
 

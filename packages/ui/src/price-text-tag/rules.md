@@ -55,21 +55,23 @@ ddds 的粉底色是 `#FFEFEF`（Figma 专属值，源码注释"与色板无精�
 
 ## ddds 对比
 
+**Fix round 1 #3：以下 file:line 引用已按重新逐行核对的 ddds 源码更正（原引用普遍偏差 1-8 行，取值本身没有错）。**
+
 | 属性 | ddds 取值（`价格文字标签.tsx`） | 新实现取值 | 匹配 |
 |------|------|------|------|
-| pinkPrice 药丸高度 | `16`（第 29 行） | `size.16` | ✅ |
-| pinkPrice 药丸左右内边距 | `3`（第 30-31 行） | `space.3` | ✅ |
-| pinkPrice 药丸底色 | `#FFEFEF`（第 33 行） | `color.status.errorSubtle`（ΔE2000=2.61，见上） | ⚠ 极近似 |
-| pinkPrice 药丸圆角 | `10`（第 34 行） | `radius.10` | ✅ |
-| pinkPrice 价格文字 | DdmcSans Bold 12px/14px 红色（第 39-45 行） | `text.price.12` + `color.price.default` | ✅ |
-| 药丸与原价间距 | `gap: 3`（第 24 行） | `space.3` | ✅ |
-| 原价文字 | PingFang 400 11px/14px `#808080` 删除线（第 55-63 行） | `text.standard.11` + `color.text.tertiary` + `textDecoration: line-through` | ✅ |
-| pinkText/redText 高度 | `16`（第 71 行） | `size.16` | ✅ |
-| pinkText/redText 左右内边距 | `4`（第 72-73 行） | `space.4` | ✅ |
-| pinkText/redText 圆角 | `8`（第 76 行） | `radius.8` | ✅ |
-| pinkText/redText 文字 | PingFang medium 11px/14px（第 84-90 行） | `price-text-tag.label-text`（新增组件值） | ✅ |
-| redText 底色/文字色 | `#FF3133` / 白（第 75/89 行） | `color.status.error` / `color.text.inverse` | ✅ |
-| pinkText 文字色 | `#FF3133`（第 89 行，`isRed` 为 false 时） | `color.price.default` | ✅ |
+| pinkPrice 药丸高度 | `16`（第 33 行） | `size.16` | ✅ |
+| pinkPrice 药丸左右内边距 | `3`（第 34-35 行） | `space.3` | ✅ |
+| pinkPrice 药丸底色 | `#FFEFEF`（第 14 行定义、第 36 行使用） | `color.status.errorSubtle`（ΔE2000=2.61，见上） | ⚠ 极近似 |
+| pinkPrice 药丸圆角 | `10`（第 37 行） | `radius.10` | ✅ |
+| pinkPrice 价格文字 | DdmcSans Bold 12px/14px 红色（第 42-46 行） | `text.price.12` + `color.price.default` | ✅ |
+| 药丸与原价间距 | `gap: 3`（第 25 行） | `space.3` | ✅ |
+| 原价文字 | PingFang 400 11px/14px `#808080` 删除线（第 55-60 行） | `text.standard.11` + `color.text.tertiary` + `textDecoration: line-through` | ✅ |
+| pinkText/redText 高度 | `16`（第 79 行） | `size.16` | ✅ |
+| pinkText/redText 左右内边距 | `4`（第 80-81 行） | `space.4` | ✅ |
+| pinkText/redText 圆角 | `8`（第 83 行） | `radius.8` | ✅ |
+| pinkText/redText 文字 | PingFang medium 11px/14px（第 88-91 行） | `price-text-tag.label-text`（新增组件值） | ✅ |
+| redText 底色/文字色 | `#FF3133` / 白（第 82/92 行） | `color.status.error` / `color.text.inverse` | ✅ |
+| pinkText 文字色 | `#FF3133`（第 92 行，`isRed` 为 false 时） | `color.price.default` | ✅ |
 
 ## 可替代组件
 
