@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
@@ -54,13 +54,10 @@ const ICON_COLOR_CLASS: Record<CartButtonState, string> = {
 const markers = componentMarkers(cartButtonContract)
 
 /** 纯色叠层：铺满父容器（需要父级是 Squircle 或已被 Squircle 裁切的容器），用于 Squircle 自身不支持
- * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状。 */
+ * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状。也用来画 `night` 的
+ * 半透明白色叠层（`vars.cartButton.nightOverlay`），两种叠层视觉结构相同，只是颜色不同。 */
 function ColorFill({ color }: { color: string }) {
   return <span aria-hidden className="absolute inset-0" style={{ backgroundColor: color }} />
-}
-
-function NightOverlay() {
-  return <span aria-hidden className="absolute inset-0" style={{ backgroundColor: vars.cartButton.nightOverlay }} />
 }
 
 /** 背景形状层：默认/不可选中是单层 Squircle 实心填充；缺货加购是"外层描边色 + 内层白色"两层同心
@@ -73,7 +70,7 @@ function CartButtonBackground({ state, night }: { state: CartButtonState; night:
         <ColorFill color={vars.cartButton.oosStroke} />
         <div className="absolute" style={{ inset: vars.size['0-5'] }}>
           <Squircle radius="full" className="h-full w-full bg-card">
-            {night && <NightOverlay />}
+            {night && <ColorFill color={vars.cartButton.nightOverlay} />}
           </Squircle>
         </div>
       </Squircle>
@@ -83,7 +80,7 @@ function CartButtonBackground({ state, night }: { state: CartButtonState; night:
   return (
     <Squircle radius="full" className={['absolute inset-0', state === 'default' ? 'bg-brand' : undefined].filter(Boolean).join(' ')}>
       {state === 'disabled' && <ColorFill color={vars.cartButton.disabledFill} />}
-      {night && <NightOverlay />}
+      {night && <ColorFill color={vars.cartButton.nightOverlay} />}
     </Squircle>
   )
 }
@@ -101,7 +98,7 @@ export function CartButton({
   onPress,
   'aria-label': ariaLabelProp,
   className,
-}: CartButtonProps): ReactNode {
+}: CartButtonProps) {
   const spec = SIZE_SPEC[size]
   const disabled = state === 'disabled'
   const ariaLabel = ariaLabelProp ?? DEFAULT_ARIA_LABEL[state]
