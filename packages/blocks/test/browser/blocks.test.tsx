@@ -168,38 +168,42 @@ describe('ProductSummary 交互', () => {
 })
 
 // fix round 1 #1（ruling P3-R15）：`mx-page-gutter mt-page-gutter` 写在 OptionalPressable 上时，
-// 有 press 绑定的分支渲染成 <button>——原生 button 是 inline-block 语义，宽度会 shrink-wrap 到内容
-// 本身的最宽一行，不是撑满容器减去左右页面边距。这里直接测量真实渲染宽度，量出的是浏览器的实际
-// 布局结果，不是猜测。`defineBlock`（P1-R8）会在楼层的真实输出外面再包一层无样式的
-// `data-ddmc-block` 标记 div（`screen.container.firstElementChild` 量到的是这层标记 div，永远等于
-// 它父容器的宽度，不是卡片本身——量的是这层标记 div 的第一个子元素，即 OptionalPressable 渲染出的
-// 那个 <button>/<span>）。修好之后无论渲染成 <button> 还是 <span>，这个元素的宽度都应该是
-// "视口宽度 − 2×页面边距"，与相邻的整宽卡片对齐。
+// 有 press 绑定的分支渲染成原生 <button>，宽度 shrink-wrap 到内容最宽的一行，不是撑满"容器 − 2×页面
+// 边距"。修复是页面边距挪到外层纯布局 <div>、OptionalPressable 自己 `w-full`（与 Cell.tsx 同一做法）。
+// 这里量的是真正的卡片——有 press 绑定时 OptionalPressable 渲染出的那个 <button>，而不是外层布局 div
+// （外层 div 是块级元素，永远等于容器减边距，量它测不出 w-full 被删掉的回归，Task 8 复审指出）。
+// 期望宽度 = 楼层标记宽度 − 2×页面边距；页面边距从设计变量 `--space-page-gutter` 的计算值读取，
+// 不在测试里手抄数值。内容故意很短（shrink-wrap 时会比整宽窄得多），回归会被明确捕获。
 describe('PromoBar/ServiceBar 卡片宽度铺满容器（fix round 1 #1）', () => {
-  const PAGE_GUTTER = 9 // packages/tokens/dist/tokens.css 的 --space-page-gutter
-  const VIEWPORT_WIDTH = 375
-  const EXPECTED_WIDTH = VIEWPORT_WIDTH - 2 * PAGE_GUTTER
-
-  function cardWidthOf(blockName: string): number {
-    const marker = document.querySelector(`[data-ddmc-block="${blockName}"]`)
-    if (!marker) throw new Error(`没有找到 [data-ddmc-block="${blockName}"] 标记`)
-    const card = marker.firstElementChild as HTMLElement | null
-    if (!card) throw new Error(`[data-ddmc-block="${blockName}"] 标记下没有子元素`)
-    return card.getBoundingClientRect().width
+  function pageGutterPx(): number {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-page-gutter').trim()
+    const px = Number.parseFloat(raw)
+    if (!Number.isFinite(px) || px <= 0) throw new Error(`读不到设计变量 --space-page-gutter（得到 "${raw}"）`)
+    return px
   }
 
-  it('PromoBar 默认示例：卡片宽度 = 视口宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
-    await page.viewport(VIEWPORT_WIDTH, 812)
-    await render(<>{demos.PromoBar![0]!.render()}</>)
-    const width = cardWidthOf('PromoBar')
-    expect(Math.abs(width - EXPECTED_WIDTH), `实测宽度 ${width}px，期望 ${EXPECTED_WIDTH}px`).toBeLessThanOrEqual(0.1)
+  function pressableCardWidth(blockName: string): { width: number; expected: number } {
+    const marker = document.querySelector<HTMLElement>(`[data-ddmc-block="${blockName}"]`)
+    if (!marker) throw new Error(`没有找到 [data-ddmc-block="${blockName}"] 标记`)
+    const card = marker.querySelector('button')
+    if (!card) throw new Error(`${blockName} 绑定了 press，但没有渲染出可点击的卡片 <button>`)
+    return { width: card.getBoundingClientRect().width, expected: marker.getBoundingClientRect().width - 2 * pageGutterPx() }
+  }
+
+  it('PromoBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(375, 812)
+    await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, demoBlockContext('promo-w', vi.fn()))}</>)
+    const { width, expected } = pressableCardWidth('PromoBar')
+    expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
   })
 
-  it('ServiceBar 默认示例：卡片宽度 = 视口宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
-    await page.viewport(VIEWPORT_WIDTH, 812)
-    await render(<>{demos.ServiceBar![0]!.render()}</>)
-    const width = cardWidthOf('ServiceBar')
-    expect(Math.abs(width - EXPECTED_WIDTH), `实测宽度 ${width}px，期望 ${EXPECTED_WIDTH}px`).toBeLessThanOrEqual(0.1)
+  it('ServiceBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(375, 812)
+    await render(
+      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, demoBlockContext('service-w', vi.fn()))}</>,
+    )
+    const { width, expected } = pressableCardWidth('ServiceBar')
+    expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
   })
 })
 
