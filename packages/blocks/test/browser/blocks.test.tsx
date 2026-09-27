@@ -167,6 +167,42 @@ describe('ProductSummary 交互', () => {
   })
 })
 
+// fix round 1 #1（ruling P3-R15）：`mx-page-gutter mt-page-gutter` 写在 OptionalPressable 上时，
+// 有 press 绑定的分支渲染成 <button>——原生 button 是 inline-block 语义，宽度会 shrink-wrap 到内容
+// 本身的最宽一行，不是撑满容器减去左右页面边距。这里直接测量真实渲染宽度，量出的是浏览器的实际
+// 布局结果，不是猜测。`defineBlock`（P1-R8）会在楼层的真实输出外面再包一层无样式的
+// `data-ddmc-block` 标记 div（`screen.container.firstElementChild` 量到的是这层标记 div，永远等于
+// 它父容器的宽度，不是卡片本身——量的是这层标记 div 的第一个子元素，即 OptionalPressable 渲染出的
+// 那个 <button>/<span>）。修好之后无论渲染成 <button> 还是 <span>，这个元素的宽度都应该是
+// "视口宽度 − 2×页面边距"，与相邻的整宽卡片对齐。
+describe('PromoBar/ServiceBar 卡片宽度铺满容器（fix round 1 #1）', () => {
+  const PAGE_GUTTER = 9 // packages/tokens/dist/tokens.css 的 --space-page-gutter
+  const VIEWPORT_WIDTH = 375
+  const EXPECTED_WIDTH = VIEWPORT_WIDTH - 2 * PAGE_GUTTER
+
+  function cardWidthOf(blockName: string): number {
+    const marker = document.querySelector(`[data-ddmc-block="${blockName}"]`)
+    if (!marker) throw new Error(`没有找到 [data-ddmc-block="${blockName}"] 标记`)
+    const card = marker.firstElementChild as HTMLElement | null
+    if (!card) throw new Error(`[data-ddmc-block="${blockName}"] 标记下没有子元素`)
+    return card.getBoundingClientRect().width
+  }
+
+  it('PromoBar 默认示例：卡片宽度 = 视口宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(VIEWPORT_WIDTH, 812)
+    await render(<>{demos.PromoBar![0]!.render()}</>)
+    const width = cardWidthOf('PromoBar')
+    expect(Math.abs(width - EXPECTED_WIDTH), `实测宽度 ${width}px，期望 ${EXPECTED_WIDTH}px`).toBeLessThanOrEqual(0.1)
+  })
+
+  it('ServiceBar 默认示例：卡片宽度 = 视口宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(VIEWPORT_WIDTH, 812)
+    await render(<>{demos.ServiceBar![0]!.render()}</>)
+    const width = cardWidthOf('ServiceBar')
+    expect(Math.abs(width - EXPECTED_WIDTH), `实测宽度 ${width}px，期望 ${EXPECTED_WIDTH}px`).toBeLessThanOrEqual(0.1)
+  })
+})
+
 describe('PromoBar 交互', () => {
   it('点击整卡触发 emit("press")', async () => {
     const emit = vi.fn()
