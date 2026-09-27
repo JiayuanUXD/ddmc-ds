@@ -1,0 +1,103 @@
+# 步进器（Stepper）使用规则
+
+> Figma node: `10:56427`
+
+## 什么时候用
+
+独立于购物车的通用数量输入（订单填写、菜谱份数、预约人数等）。
+
+## 什么时候不用
+
+- 购物车内已加购商品数量调整 → 用 `QuantityControl`
+
+## 变体选择
+
+**`size`（类型）：**
+
+| 场景 | size |
+|------|------|
+| 空间充裕的数量选择（订单、份量） | `large`（减号 gap 数字框 gap 加号，自由浮动，默认） |
+| 紧凑列表行内、卡片内嵌 | `small`（三格合一分段边框） |
+
+**四态**（ddds「默认 / 无法减少 / 无法增加 / 无法修改」，裁决 4 的映射）：
+
+| ddds 状态 | 本组件 | 行为 |
+|-----------|--------|------|
+| 默认 | `default`（不是 prop，是 value 处于 (min,max) 之间时的自然结果） | 加减均可用 |
+| 无法减少 | `min-reached`（value ≤ min 时自动进入） | 减号禁用 |
+| 无法增加 | `max-reached`（value ≥ max 时自动进入） | 加号禁用 |
+| 无法修改 | `disabled` prop | 加减都禁用（只读展示），与是否到达 min/max 无关，两者可以同时成立 |
+
+四态在大/小两型上都各有一个示例（`default`/`min-reached`/`max-reached`/`disabled` 是 `size="large"`，`small-default`/`small-min-reached`/`small-max-reached`/`small-disabled` 是 `size="small"`，见 `stepper.demos.tsx`）。
+
+## 关键 Props
+
+- **`value`/`defaultValue`/`onChange`**：受控/非受控数量（裁决 3），语义与 `QuantityControl` 一致。
+- **`min`**：默认 `1`。ddds 本身没有内置最小值——步进器的四态由调用方通过 `状态` 这个字符串 prop 直接摆出来（`状态={count<=1?'无法减少':...}`），组件自己不做钳制。这里补上真正的钳制语义，`min` 默认取跟 `QuantityControl` 一致的 `1`（大多数「数量」场景不允许到 0）。
+- **`max`**：默认 `99`。同上，ddds 没有内置上限（示例用外部 `stock` 变量驱动），`99` 是一个通用兜底默认值，业务场景（库存、人数上限等）应该显式传入覆盖，不要依赖这个默认值。
+- **`step`**：默认 `1`。
+- **`disabled`**：对应 ddds「无法修改」，加减都禁用，用于只读展示（示例：`<Stepper disabled value={order.qty} />`）。
+
+## 交互行为
+
+- 点击、聚焦后 Enter/Space 都能触发加减（原生 `Pressable`，见下方「决策：键盘模型」）。
+- 到达边界或整体 `disabled` 时，对应按钮原生 `disabled`，浏览器测试验证强制点击也不会触发 `onChange`。
+- 无长按连加（ddds 没有这个交互，裁决 5 YAGNI，不主动添加）。
+
+## 决策：键盘模型——按钮是唯一的可聚焦目标，数字只读
+
+裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。ddds 的 `步进器.tsx` 无论大/小类型，数量都渲染成纯 `<span>{count}</span>`，从未支持输入。选第二种模式，做法与 `QuantityControl` 完全一致：数字不可交互，加减号是 `Pressable`，无障碍名称固定「减少」「增加」，数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
+
+## 决策：ddds 没有内置 value/min/max，这是本次新增的语义
+
+ddds 的 `步进器` 组件只接受 `count`（纯展示数字）和一个 `状态` 枚举（`默认`/`无法修改`/`无法减少`/`无法增加`），四态之间怎么切换完全由调用方决定（示例：`状态={count<=1?'无法减少':count>=stock?'无法增加':'默认'}`）。裁决 3 要求补齐受控/非受控 `value`+`onChange`、`min`/`max`/`step` 钳制——这是在 ddds 的视觉基础上新增的行为语义，不是 ddds 原有能力的 1:1 复刻。内部判断逻辑（`disabled || value<=min` 对减号，`disabled || value>=max` 对加号）刻意模仿 ddds 自己的 `isMinusDisabled`/`isPlusDisabled`（`状态==='无法修改'||状态==='无法减少'` 这一形状），只是把"状态是哪个字符串"换成了"从 value/min/max/disabled 直接算出来"。
+
+## 决策：图标近似——大/小两档用同一套 12px 图标
+
+ddds 大/小两档的图标 **画布**尺寸不同（大 20×20、小 12×12），但实际路径画出来的可见图形几乎一样大（都约 8px 宽的横杠/十字，大档只是画布留白更多）。`Icon` 组件的枚举是 12/16/24/32，`小` 档的 12×12 与 `Icon` 的 12 完美对应；`大` 档为了让两种尺寸下的图标观感与 ddds「两档图形大小接近」保持一致，同样选 12（而不是凑一个视觉上更大但 ddds 并不存在的 16），按钮本身的可点击范围仍然是 ddds 的 20×20（`w-20 h-20`，正好在通用尺寸阶梯里，不需要新登记组件值）。
+
+## 决策：减号统一用 `Minus`（图标自带方框），加号用 `Pluses`（裸十字）
+
+ddds 的减号/加号图标都是裸线条（一根横杠、一个十字），没有外框——大档按钮本身透明无边框，小档的边框属于外层分段格，不属于图标。图标库里没有裸横杠图标，只有 `Minus`（自带一个圆角方框 + 横杠）；裸十字有现成的 `Pluses`（图标目录名如 Figma 图层原名，是不带外框的十字，与 `QuantityControl` 使用同一个图标同一个理由，见 `quantity-control/rules.md`）。
+
+选择 `Minus` 而不是找别的图标模拟，是因为它是图标库里唯一在语义上明确对应「减号」的裸露横杠近亲——多出来的方框在 `small` 类型（本身就是矩形分段格）里视觉上并不违和（方框和分段格都是直角矩形），在 `large` 类型（本身透明无边框）里确实会让减号看起来比加号"更重"（多一圈方框），这是一个已知的残留视觉不对称，比引入内联 SVG 破坏「图标必须用 `<Icon>`」这条全局规则更可接受。截图见 `stepper-default`/`stepper-small-default` 基准图。
+
+## 决策：小类型中间数字格不设固定宽度
+
+ddds 的三格分段实现里，中间数字格的 `width:24` 和左右两格一样，但同时叠加了 `padding:'2px 10px'`——在默认的 content-box 盒模型下，`width` 只约束内容区宽度，`padding` 会把渲染出来的总宽度撑大到远超 24px（否则 2 位数常在 24px 里放不下）。这是 ddds 依赖浏览器默认盒模型细节撑出来的效果，不是一个可以直接照抄的数值。新仓库（Tailwind preflight 全局 `box-sizing:border-box`）下如果照搬 `width:24` + `padding:'2px 10px'`，内容区反而会被压缩到 4px，数字会被截断。这里选择不给中间格设固定宽度，只保留 `px-10 py-2` 内边距，宽度随展示的数字位数自然撑开——复刻的是「两位数也能放得下、内边距 10px」这个视觉结果，不是 ddds 恰好依赖 content-box 撑开的实现细节。
+
+## 无障碍名称
+
+| 按钮 | aria-label |
+|------|-----------|
+| 减号 | 固定「减少」 |
+| 加号 | 固定「增加」 |
+
+## 示例
+
+```tsx
+import { Stepper } from '@ddmc-ds/ui'
+
+// 订单份量（大，非受控）
+<Stepper defaultValue={1} max={20} onChange={setQty} />
+
+// 紧凑列表内嵌（小，受控，按库存钳制上限）
+<Stepper size="small" value={qty} max={product.stock} onChange={setQty} />
+
+// 只读展示
+<Stepper size="small" value={order.qty} disabled />
+```
+
+## 常见误用
+
+- 在购物车内使用步进器 → 购物车只用 `QuantityControl`（步进器没有购物车联动语义）
+- 大型步进器嵌进紧凑列表行 → 用 `small` 类型或换 `QuantityControl`
+- 不同页面混用大/小类型导致风格不统一
+- 依赖组件内置的 `max` 默认值（`99`）而不按业务库存/上限显式传入
+
+## 可替代组件
+
+| 场景 | 替代组件 |
+|------|---------|
+| 购物车内数量调整 | `QuantityControl` |
+| 首次加购 | `CartButton` |

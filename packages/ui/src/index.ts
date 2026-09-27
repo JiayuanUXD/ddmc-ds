@@ -11,6 +11,7 @@ import { quantityControlDemos } from './quantity-control/index.js'
 import { sheetDemos } from './sheet/index.js'
 import { squircleDemos } from './squircle/index.js'
 import { statusBarDemos } from './status-bar/index.js'
+import { stepperDemos } from './stepper/index.js'
 import { tagDemos } from './tag/index.js'
 import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
@@ -23,6 +24,7 @@ export * from './button/index.js'
 export * from './cart-button/index.js'
 export * from './pressable/index.js'
 export * from './quantity-control/index.js'
+export * from './stepper/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
 export * from './cell/index.js'
@@ -45,6 +47,7 @@ export const demos: Record<string, Demo[]> = {
   CartButton: cartButtonDemos,
   Pressable: pressableDemos,
   QuantityControl: quantityControlDemos,
+  Stepper: stepperDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
   Cell: cellDemos,

@@ -16,6 +16,8 @@ import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
 import { quantityControlDemos } from '../../src/quantity-control/index.js'
 import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
+import { Stepper } from '../../src/stepper/Stepper.js'
+import { stepperDemos } from '../../src/stepper/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
@@ -185,6 +187,58 @@ describe('QuantityControl 交互', () => {
   })
 })
 
+describe('Stepper 交互', () => {
+  it('点击加号（大，默认 size）：展示值 +1，onChange 收到变化后的值', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper defaultValue={3} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    await expect.element(screen.getByText('4')).toBeInTheDocument()
+  })
+
+  it('点击减号（小）：展示值 -1', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper size="small" defaultValue={3} onChange={onChange} />)
+    await screen.getByRole('button', { name: '减少' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(2)
+    await expect.element(screen.getByText('2')).toBeInTheDocument()
+  })
+
+  it('聚焦后按 Enter/Space 触发按钮', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper defaultValue={3} onChange={onChange} />)
+    ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    ;(screen.getByRole('button', { name: '减少' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledTimes(2)
+    expect(onChange).toHaveBeenLastCalledWith(3)
+  })
+
+  it('无法减少态（到达 min）：减号原生 disabled，强制点击不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper value={1} min={1} onChange={onChange} />)
+    await screen.getByRole('button', { name: '减少' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('无法增加态（到达 max）：加号原生 disabled，强制点击不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper value={10} max={10} onChange={onChange} />)
+    await screen.getByRole('button', { name: '增加' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('禁用态：加减两个按钮都原生 disabled，强制点击都不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper value={5} disabled onChange={onChange} />)
+    await screen.getByRole('button', { name: '减少' }).click({ force: true })
+    await screen.getByRole('button', { name: '增加' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -199,6 +253,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['badge', badgeDemos],
   ['cart-button', cartButtonDemos],
   ['quantity-control', quantityControlDemos],
+  ['stepper', stepperDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

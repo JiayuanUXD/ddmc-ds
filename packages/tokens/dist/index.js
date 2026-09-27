@@ -468,6 +468,13 @@ export const vars = {
     "pillWidth": "var(--status-bar-pill-width)",
     "timeText": "var(--status-bar-time-text)"
   },
+  "stepper": {
+    "boxBg": "var(--stepper-box-bg)",
+    "cellBorder": "var(--stepper-cell-border)",
+    "cellHeightSmall": "var(--stepper-cell-height-small)",
+    "countBoxHeightLarge": "var(--stepper-count-box-height-large)",
+    "countBoxWidthLarge": "var(--stepper-count-box-width-large)"
+  },
   "tab": {
     "paddingXTwoCol": "var(--tab-padding-x-two-col)"
   },
@@ -1696,6 +1703,13 @@ export const values = {
       "lineHeight": "22px",
       "fontWeight": 600
     }
+  },
+  "stepper": {
+    "boxBg": "#F7F7F7",
+    "cellBorder": "#EBEBEB",
+    "cellHeightSmall": "23px",
+    "countBoxHeightLarge": "26px",
+    "countBoxWidthLarge": "46px"
   },
   "tab": {
     "paddingXTwoCol": "60px"
@@ -3418,6 +3432,13 @@ export const values = {
         "lineHeight": "22px",
         "fontWeight": 600
       }
+    },
+    "stepper": {
+      "boxBg": "#F7F7F7",
+      "cellBorder": "#EBEBEB",
+      "cellHeightSmall": "23px",
+      "countBoxHeightLarge": "26px",
+      "countBoxWidthLarge": "46px"
     },
     "tab": {
       "paddingXTwoCol": "60px"

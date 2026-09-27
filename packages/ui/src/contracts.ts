@@ -26,6 +26,7 @@ import { quantityControlContract } from './quantity-control/quantity-control.con
 import { sheetContract } from './sheet/sheet.contract.js'
 import { squircleContract } from './squircle/squircle.contract.js'
 import { statusBarContract } from './status-bar/status-bar.contract.js'
+import { stepperContract } from './stepper/stepper.contract.js'
 import { tagContract } from './tag/tag.contract.js'
 import { titleTagContract } from './title-tag/title-tag.contract.js'
 import { toastContract } from './toast/toast.contract.js'
@@ -45,6 +46,7 @@ export {
   sheetContract,
   squircleContract,
   statusBarContract,
+  stepperContract,
   tagContract,
   titleTagContract,
   toastContract,
@@ -67,4 +69,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   sheetContract,
   toastContract,
   quantityControlContract,
+  stepperContract,
 ]

@@ -1,0 +1,73 @@
+import { z } from 'zod'
+import { defineContract } from '../contract/index.js'
+
+const SIZES = ['large', 'small'] as const
+
+const onChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
+
+export const stepperContract = defineContract({
+  name: 'Stepper',
+  label: '步进器',
+  layer: 'ui',
+  version: '1.0.0',
+  status: 'draft',
+  summary: '独立于购物车的通用数量输入，大/小两种类型',
+  source: 'packages/ui/src/stepper',
+  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10:56427' },
+  props: z.object({
+    size: z.enum(SIZES).optional().meta({
+      label: '类型',
+      description: 'Figma variant「类型」：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）',
+    }),
+    value: z.number().optional().meta({
+      label: '数量（受控）',
+      description: '受控用法：传入后组件不再维护内部状态，展示与增减都以这个值为准，钳制到 [min, max] 区间；需配合 onChange 使用',
+    }),
+    defaultValue: z.number().optional().meta({
+      label: '默认数量（非受控）',
+      description: '非受控用法：仅用于首次渲染的初始值，默认取 min（通常是 1）；传入 value 后这个字段被忽略',
+    }),
+    min: z.number().optional().meta({
+      label: '最小值',
+      description: '默认 1；到达这个值时减号禁用（ddds「无法减少」状态）',
+    }),
+    max: z.number().optional().meta({
+      label: '最大值',
+      description:
+        '默认 99；到达这个值时加号禁用（ddds「无法增加」状态）。ddds 本身没有内置上限（由外部状态驱动，见 rules.md），这里给一个通用默认值，调用方应按业务库存/上限覆盖',
+    }),
+    step: z.number().optional().meta({
+      label: '步长',
+      description: '每次点击加/减号变化的数量，默认 1',
+    }),
+    disabled: z.boolean().optional().meta({
+      label: '禁用',
+      description: 'ddds「无法修改」状态：加减都禁用，用于只读展示，与到达 min/max 的单侧禁用相互独立（两者可以同时成立）',
+    }),
+  }),
+  callbacks: [
+    {
+      name: 'onChange',
+      label: '数量变化回调',
+      description:
+        '点击加/减号使数量发生真实变化时触发（到达边界、禁用时不触发）；实际以 onChange(value) 的形式调用（位置参数，不是对象），payload 只是描述这个参数的形状',
+      payload: onChangePayload,
+    },
+  ],
+  variants: [
+    { name: 'default', label: '大·默认', props: { size: 'large', value: 5 } },
+    { name: 'min-reached', label: '大·无法减少', props: { size: 'large', value: 1, min: 1 } },
+    { name: 'max-reached', label: '大·无法增加', props: { size: 'large', value: 10, max: 10 } },
+    { name: 'disabled', label: '大·禁用', props: { size: 'large', value: 3, disabled: true } },
+    { name: 'small-default', label: '小·默认', props: { size: 'small', value: 5 } },
+    { name: 'small-min-reached', label: '小·无法减少', props: { size: 'small', value: 1, min: 1 } },
+    { name: 'small-max-reached', label: '小·无法增加', props: { size: 'small', value: 10, max: 10 } },
+    { name: 'small-disabled', label: '小·禁用', props: { size: 'small', value: 3, disabled: true } },
+  ],
+  states: [
+    { name: 'default', label: '默认' },
+    { name: 'min-reached', label: '无法减少' },
+    { name: 'max-reached', label: '无法增加' },
+    { name: 'disabled', label: '禁用' },
+  ],
+})

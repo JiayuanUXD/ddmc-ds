@@ -1211,6 +1211,68 @@
       }
     }
   },
+  "stepper": {
+    "box-bg": {
+      "$type": "color",
+      "$value": "#F7F7F7",
+      "$description": "旧仓库 src/components/步进器/步进器.tsx:21（`const BOX_BG = '#F7F7F7' // 大型计数框背景（接近 dark.black4 #F5F5F5）`），ddds 自己注明这是 Figma 导出值，与现有 color.bg.page/dark.black4（#F5F5F5）接近但不完全一致；新仓库不允许用局部常量/就近取整代替，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·数字框背景色-大",
+          "provisional": true,
+          "figmaPath": "stepper/box-bg"
+        }
+      }
+    },
+    "cell-border": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$description": "旧仓库 src/components/步进器/步进器.tsx:22（`const CELL_BORDER = '#EBEBEB' // 小型边框色（接近 dark.black10 #E6E6E6）`），ddds 自己注明这是 Figma 导出值，与现有 color.border.default（dark.black10，#E6E6E6）接近但不完全一致，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·分段格描边色-小",
+          "provisional": true,
+          "figmaPath": "stepper/cell-border"
+        }
+      }
+    },
+    "cell-height-small": {
+      "$type": "dimension",
+      "$value": "23px",
+      "$description": "旧仓库 src/components/步进器/步进器.tsx:129-138（类型=小 时 cellStyle 的 height:23），不在通用 dimension 阶梯里；宽度沿用通用阶梯的 24（w-24），中间数字格不设固定宽度（由左右 10px 内边距撑开，跟随展示的位数，见 rules.md「决策」，不复刻 ddds 恰好靠 content-box 撑开这个实现细节）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·分段格高度-小",
+          "provisional": true,
+          "figmaPath": "stepper/cell-height-small"
+        }
+      }
+    },
+    "count-box-height-large": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "旧仓库 src/components/步进器/步进器.tsx:94-99（类型=大 时数字框 `style` 的 height:26），不在通用 dimension 阶梯里",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·数字框高度-大",
+          "provisional": true,
+          "figmaPath": "stepper/count-box-height-large"
+        }
+      }
+    },
+    "count-box-width-large": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "旧仓库 src/components/步进器/步进器.tsx:94-99（类型=大 时数字框 `style` 的 width:46），不在通用 dimension 阶梯里",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·数字框宽度-大",
+          "provisional": true,
+          "figmaPath": "stepper/count-box-width-large"
+        }
+      }
+    }
+  },
   "tab": {
     "padding-x-two-col": {
       "$type": "dimension",
