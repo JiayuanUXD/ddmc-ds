@@ -3,10 +3,13 @@ import { badgeDemos } from './badge/index.js'
 import { buttonDemos } from './button/index.js'
 import { cartButtonDemos } from './cart-button/index.js'
 import { cellDemos } from './cell/index.js'
+import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
 import { navBarDemos } from './nav-bar/index.js'
 import { pressableDemos } from './pressable/index.js'
+import { priceTextTagDemos } from './price-text-tag/index.js'
+import { productImageTagDemos } from './product-image-tag/index.js'
 import { quantityControlDemos } from './quantity-control/index.js'
 import { selectButtonDemos } from './select-button/index.js'
 import { sheetDemos } from './sheet/index.js'
@@ -31,6 +34,9 @@ export * from './select-button/index.js'
 export * from './switch/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
+export * from './product-image-tag/index.js'
+export * from './frenzy-price-tag/index.js'
+export * from './price-text-tag/index.js'
 export * from './cell/index.js'
 export * from './nav-bar/index.js'
 export * from './status-bar/index.js'
@@ -56,6 +62,9 @@ export const demos: Record<string, Demo[]> = {
   Switch: switchDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
+  ProductImageTag: productImageTagDemos,
+  FrenzyPriceTag: frenzyPriceTagDemos,
+  PriceTextTag: priceTextTagDemos,
   Cell: cellDemos,
   NavBar: navBarDemos,
   StatusBar: statusBarDemos,

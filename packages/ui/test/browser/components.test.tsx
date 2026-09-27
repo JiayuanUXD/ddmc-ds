@@ -7,11 +7,14 @@ import { buttonDemos } from '../../src/button/index.js'
 import { CartButton } from '../../src/cart-button/CartButton.js'
 import { cartButtonDemos } from '../../src/cart-button/index.js'
 import { cellDemos } from '../../src/cell/index.js'
+import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
 import { Pressable } from '../../src/pressable/Pressable.js'
 import { pressableDemos } from '../../src/pressable/index.js'
+import { priceTextTagDemos } from '../../src/price-text-tag/index.js'
+import { productImageTagDemos } from '../../src/product-image-tag/index.js'
 import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
 import { quantityControlDemos } from '../../src/quantity-control/index.js'
 import { SelectButton } from '../../src/select-button/SelectButton.js'
@@ -385,6 +388,9 @@ const demoSets: Array<[string, Demo[]]> = [
   ['pressable', pressableDemos],
   ['tag', tagDemos],
   ['title-tag', titleTagDemos],
+  ['product-image-tag', productImageTagDemos],
+  ['frenzy-price-tag', frenzyPriceTagDemos],
+  ['price-text-tag', priceTextTagDemos],
   ['cell', cellDemos],
   ['nav-bar', navBarDemos],
   ['status-bar', statusBarDemos],
