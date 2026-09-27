@@ -23,6 +23,7 @@ import { iconContract } from './icon/icon.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
 import { pressableContract } from './pressable/pressable.contract.js'
 import { quantityControlContract } from './quantity-control/quantity-control.contract.js'
+import { selectButtonContract } from './select-button/select-button.contract.js'
 import { sheetContract } from './sheet/sheet.contract.js'
 import { squircleContract } from './squircle/squircle.contract.js'
 import { statusBarContract } from './status-bar/status-bar.contract.js'
@@ -43,6 +44,7 @@ export {
   navBarContract,
   pressableContract,
   quantityControlContract,
+  selectButtonContract,
   sheetContract,
   squircleContract,
   statusBarContract,
@@ -70,4 +72,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   toastContract,
   quantityControlContract,
   stepperContract,
+  selectButtonContract,
 ]

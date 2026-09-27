@@ -8,6 +8,7 @@ import { iconDemos } from './icon/index.js'
 import { navBarDemos } from './nav-bar/index.js'
 import { pressableDemos } from './pressable/index.js'
 import { quantityControlDemos } from './quantity-control/index.js'
+import { selectButtonDemos } from './select-button/index.js'
 import { sheetDemos } from './sheet/index.js'
 import { squircleDemos } from './squircle/index.js'
 import { statusBarDemos } from './status-bar/index.js'
@@ -25,6 +26,7 @@ export * from './cart-button/index.js'
 export * from './pressable/index.js'
 export * from './quantity-control/index.js'
 export * from './stepper/index.js'
+export * from './select-button/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
 export * from './cell/index.js'
@@ -48,6 +50,7 @@ export const demos: Record<string, Demo[]> = {
   Pressable: pressableDemos,
   QuantityControl: quantityControlDemos,
   Stepper: stepperDemos,
+  SelectButton: selectButtonDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
   Cell: cellDemos,

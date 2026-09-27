@@ -345,6 +345,13 @@ export const vars = {
     "reviewCardFadeGradient": "var(--review-area-review-card-fade-gradient)",
     "starEmptyOpacity": "var(--review-area-star-empty-opacity)"
   },
+  "selectButton": {
+    "disabledFill": "var(--select-button-disabled-fill)",
+    "disabledStroke": "var(--select-button-disabled-stroke)",
+    "goldFill": "var(--select-button-gold-fill)",
+    "goldUnselectedFill": "var(--select-button-gold-unselected-fill)",
+    "unselectedStroke": "var(--select-button-unselected-stroke)"
+  },
   "serviceBar": {
     "deliveryBadgeBg": "var(--service-bar-delivery-badge-bg)",
     "deliveryBadgeBorder": "var(--service-bar-delivery-badge-border)",
@@ -1521,6 +1528,13 @@ export const values = {
       }
     ],
     "starEmptyOpacity": 0.3
+  },
+  "selectButton": {
+    "disabledFill": "#F4F4F5",
+    "disabledStroke": "#EAEAEB",
+    "goldFill": "#EFD573",
+    "goldUnselectedFill": "#FFF1BF",
+    "unselectedStroke": "#CCCCCC"
   },
   "serviceBar": {
     "deliveryBadgeBg": "#F2FAFF",
@@ -3371,6 +3385,13 @@ export const values = {
         }
       ],
       "starEmptyOpacity": 0.3
+    },
+    "selectButton": {
+      "disabledFill": "#F4F4F5",
+      "disabledStroke": "#EAEAEB",
+      "goldFill": "#EFD573",
+      "goldUnselectedFill": "#FFF1BF",
+      "unselectedStroke": "#CCCCCC"
     },
     "serviceBar": {
       "deliveryBadgeBg": "#F2FAFF",

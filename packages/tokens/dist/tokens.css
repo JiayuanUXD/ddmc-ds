@@ -240,6 +240,11 @@
   --review-area-rate-value-text: 500 13px/18px DdmcSans, 'PingFang SC', sans-serif;
   --review-area-review-card-fade-gradient: linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%);
   --review-area-star-empty-opacity: 0.3;
+  --select-button-disabled-fill: #F4F4F5;
+  --select-button-disabled-stroke: #EAEAEB;
+  --select-button-gold-fill: #EFD573;
+  --select-button-gold-unselected-fill: #FFF1BF;
+  --select-button-unselected-stroke: #CCCCCC;
   --service-bar-delivery-badge-bg: #F2FAFF;
   --service-bar-delivery-badge-border: #B3E1FF;
   --service-bar-delivery-badge-text: #33AFFF;

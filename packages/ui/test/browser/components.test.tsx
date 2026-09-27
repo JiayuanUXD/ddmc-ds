@@ -14,6 +14,8 @@ import { Pressable } from '../../src/pressable/Pressable.js'
 import { pressableDemos } from '../../src/pressable/index.js'
 import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
 import { quantityControlDemos } from '../../src/quantity-control/index.js'
+import { SelectButton } from '../../src/select-button/SelectButton.js'
+import { selectButtonDemos } from '../../src/select-button/index.js'
 import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { Stepper } from '../../src/stepper/Stepper.js'
@@ -246,6 +248,77 @@ describe('Stepper 交互', () => {
   })
 })
 
+describe('SelectButton 交互', () => {
+  const OPTIONS = [
+    { value: 'a', label: '上海' },
+    { value: 'b', label: '北京' },
+    { value: 'c', label: '广州' },
+  ]
+  const OPTIONS_WITH_DISABLED = [
+    { value: 'a', label: '上海' },
+    { value: 'b', label: '北京', disabled: true },
+    { value: 'c', label: '广州' },
+  ]
+
+  it('点击选项触发 onChange({ value })（对象载荷，不是位置参数）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS} aria-label="选择城市" onChange={onChange} />)
+    await screen.getByRole('radio', { name: '北京' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 'b' })
+  })
+
+  it('roving tabindex：未选中时第一个启用项 tabindex=0；选中后改为选中项，原来的项变回 -1', async () => {
+    const screen = await render(<SelectButton options={OPTIONS} aria-label="选择城市" onChange={() => {}} />)
+    expect(screen.getByRole('radio', { name: '上海' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('radio', { name: '北京' }).element().getAttribute('tabindex')).toBe('-1')
+    await screen.getByRole('radio', { name: '广州' }).click()
+    expect(screen.getByRole('radio', { name: '广州' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('radio', { name: '上海' }).element().getAttribute('tabindex')).toBe('-1')
+  })
+
+  it('方向键移动焦点与选中，越界回绕，跳过禁用项', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS_WITH_DISABLED} defaultValue="a" aria-label="选择城市" onChange={onChange} />)
+    ;(screen.getByRole('radio', { name: '上海' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowDown}') // 跳过禁用的"北京"，落在"广州"
+    expect(onChange).toHaveBeenLastCalledWith({ value: 'c' })
+    expect(screen.getByRole('radio', { name: '广州' }).element()).toHaveFocus()
+    await userEvent.keyboard('{ArrowDown}') // 越界回绕（再次跳过"北京"）到"上海"
+    expect(onChange).toHaveBeenLastCalledWith({ value: 'a' })
+    await userEvent.keyboard('{ArrowUp}') // 从"上海"往前回绕（跳过"北京"）到"广州"
+    expect(onChange).toHaveBeenLastCalledWith({ value: 'c' })
+  })
+
+  it('聚焦后按 Space 选中当前聚焦项（未选中任何项时 Tab 落在第一个启用项上，Space 才真正选中）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS} aria-label="选择城市" onChange={onChange} />)
+    ;(screen.getByRole('radio', { name: '上海' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 'a' })
+  })
+
+  it('重复点击已选中的项不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS} defaultValue="b" aria-label="选择城市" onChange={onChange} />)
+    await screen.getByRole('radio', { name: '北京' }).click()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('单个选项 disabled 时强制点击不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS_WITH_DISABLED} aria-label="选择城市" onChange={onChange} />)
+    await screen.getByRole('radio', { name: '北京' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('整组 disabled 时强制点击任意选项都不触发 onChange（原生 disabled）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SelectButton options={OPTIONS} disabled aria-label="选择城市" onChange={onChange} />)
+    await screen.getByRole('radio', { name: '上海' }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -261,6 +334,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['cart-button', cartButtonDemos],
   ['quantity-control', quantityControlDemos],
   ['stepper', stepperDemos],
+  ['select-button', selectButtonDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
