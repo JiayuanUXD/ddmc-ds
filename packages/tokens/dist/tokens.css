@@ -381,6 +381,10 @@
   --switch-width-medium: 48px;
   --tab-bar-ai-circle-size: 38px;
   --tab-padding-x-two-col: 60px;
+  --tabs-padding-x-two-col: 60px;
+  --tabs-vertical-inactive-bg: #F3F3F3;
+  --tabs-vertical-rail-width: 124px;
+  --tabs-vertical-row-height: 48px;
   --tag-bg-blue-subtle: #F2FAFF;
   --tag-bg-red-subtle: #FFF5F5;
   --tag-border-green-subtle: #B3E9C6;

@@ -534,6 +534,12 @@ export const vars = {
   "tab": {
     "paddingXTwoCol": "var(--tab-padding-x-two-col)"
   },
+  "tabs": {
+    "paddingXTwoCol": "var(--tabs-padding-x-two-col)",
+    "verticalInactiveBg": "var(--tabs-vertical-inactive-bg)",
+    "verticalRailWidth": "var(--tabs-vertical-rail-width)",
+    "verticalRowHeight": "var(--tabs-vertical-row-height)"
+  },
   "tag": {
     "bgBlueSubtle": "var(--tag-bg-blue-subtle)",
     "bgRedSubtle": "var(--tag-bg-red-subtle)",
@@ -1861,6 +1867,12 @@ export const values = {
   },
   "tab": {
     "paddingXTwoCol": "60px"
+  },
+  "tabs": {
+    "paddingXTwoCol": "60px",
+    "verticalInactiveBg": "#F3F3F3",
+    "verticalRailWidth": "124px",
+    "verticalRowHeight": "48px"
   },
   "tag": {
     "bgBlueSubtle": "#F2FAFF",
@@ -3683,6 +3695,12 @@ export const values = {
     },
     "tab": {
       "paddingXTwoCol": "60px"
+    },
+    "tabs": {
+      "paddingXTwoCol": "60px",
+      "verticalInactiveBg": "#F3F3F3",
+      "verticalRailWidth": "124px",
+      "verticalRowHeight": "48px"
     },
     "tag": {
       "bgBlueSubtle": "#F2FAFF",
