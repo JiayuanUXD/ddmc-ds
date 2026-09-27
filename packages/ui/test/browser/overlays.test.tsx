@@ -264,6 +264,16 @@ describe('Dialog（弹窗）', () => {
     await expect.poll(() => document.activeElement).toBe(panel)
   })
 
+  it('打开时焦点移入：输入类结构（有自定义内容）聚焦内容里第一个可聚焦元素（输入框），不是最后一个 action 按钮——WAI-ARIA APG 对数据录入对话框的建议是聚焦首个字段', async () => {
+    const inputDemo = dialogDemos.find((demo) => demo.name === 'input')
+    expect(inputDemo).toBeDefined()
+    await render(<>{inputDemo!.render()}</>)
+
+    const input = document.querySelector<HTMLInputElement>('#ddmc-dialog-demo-input')
+    expect(input).not.toBeNull()
+    await expect.poll(() => document.activeElement).toBe(input)
+  })
+
   it('焦点陷阱：Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环', async () => {
     const onClose = vi.fn()
     await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)

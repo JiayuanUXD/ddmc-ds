@@ -60,9 +60,8 @@ task-10-brief.md 原定 `base: 'antd-mobile/Dialog'`。实际验证 antd-mobile 
 （内部是 `CenterPopup` + `Mask`）后发现它完全没有满足 a11y/焦点要求的扩展点：
 
 - `dialog.d.ts` 的 `NativeProps` 只开放 4 个 CSS 变量（`--background-color`/`--border-radius`/
-  `--max-width`/`--min-width`/`--z-index`），没有 `aria-modal`、没有任何 `data-*`/`aria-*`
-  透传入口；`Dialog` 组件自己的实现（`dialog.js`）手动列出转发给 `CenterPopup` 的属性白名单，
-  没有 `...rest` 展开，连每个组件都要有的 `data-ddmc-component` 观测标记都挂不上去。
+  `--max-width`/`--min-width`/`--z-index`），没有 `aria-modal`、没有 `aria-labelledby`/
+  `aria-describedby` 的透传入口。
 - `CenterPopup`/`Mask` 全文（`center-popup.js`/`mask.js`）没有任何 `keydown` 监听、没有任何
   `focus()` 调用——Escape 关闭、打开时焦点移入、Tab 焦点陷阱、关闭后焦点归还，antd 一个都没做。
 - `DialogActionButton`（`dialog-action-button.js` 第 18 行）硬编码
@@ -74,6 +73,49 @@ task-10-brief.md 原定 `base: 'antd-mobile/Dialog'`。实际验证 antd-mobile 
 架构方案 §5.3 描述的"需要大面积覆盖内部结构"退出条件。因此改为自研，对外接口保持声明式
 `visible`+`onClose`+挂载到设备容器，与 Sheet/Toast 一致；`base` 字段留空。详细证据见
 task-10-report.md。
+
+**fix round 1（P3-R18）更正：`data-ddmc-component` 观测标记不是自研的理由之一。** 原稿这里还有一条
+证据——"`Dialog` 自己的 props 是一份固定的 allowlist（没有 `...rest` 展开），连每个组件都要有的
+`data-ddmc-component` 观测标记都没有转发路径"。复审指出这条不成立：`withNativeProps`
+（`utils/native-props.js` 第 14-19 行）本身会把调用方传入的任意 `data-*`/`aria-*` 属性转发到根
+节点，`CenterPopup` 自己就是用 `withNativeProps(mergedProps, ...)`（`center-popup.js` 第 58 行）
+包出来的——直接用 `CenterPopup`（而不是经过 `Dialog` 这一层）传 `data-ddmc-component`，是能转发到
+DOM 上的。转发不到的真正原因是 `dialog.js`（第 48-69 行）自己在
+`React.createElement(CenterPopup, {...})` 时手工列了一份固定属性表、没有 `...props` 展开，把这个
+属性挡在了 `withNativeProps` 之前——这是 `Dialog` 这一层包装选择的结果，不是 antd 底层架构做不到；
+就算真的挡住了，这个仓库也已经有处理"标记挂不上真实弹出节点"这种情况的先例
+（`Toast.tsx` 第 27-30 行的占位 `<span>` 标记），不足以单独构成自研的理由。这条证据已经从上面的列表
+里删掉，自研的决策本身不受影响——真正撑住这个决策的是 a11y/焦点/tone 那三条缺口（上面保留的三条），
+它们在 `CenterPopup`/`Mask` 这一层同样成立，见下一段。详细证据见 task-10-report.md 的更正说明。
+
+**复审同时指出：上面的论证只针对 antd 高层的 `Dialog` 组件本身，没有单独评估更薄的一层——直接用
+antd 导出的 `CenterPopup` + `Mask` 两个原语自己拼装、自己补 a11y。** 这条路径也评估过，结论仍然是
+不接入：
+
+- a11y/焦点缺口在这一层依然成立：上面第二条证据本来就是直接读 `center-popup.js`/`mask.js`
+  （不是 `dialog.js`）得出的——`keydown`/`focus()` 两个关键字在这两个文件里都是零匹配。换成直接用
+  `CenterPopup`/`Mask` 并不会多出任何现成的 a11y/焦点能力，仍然要从零开始补齐，工作量没有减少。
+- `CenterPopup` 会引入一个 ddds 没有的入场/退场动效：`center-popup.js` 第 1、25-33 行用
+  `@react-spring/web` 的 `useSpring` 给 `scale`（0.8→1）/`opacity`（0→1）做弹簧过渡
+  （`{mass:1.2, tension:200, friction:25, clamp:true}`）。ddds `弹窗.tsx` 全文没有
+  `transition`/`animation`/`useSpring` 等任何入场/退场动画的痕迹——弹窗打开即是最终状态，没有渐显/
+  缩放过程；本组件的自研实现（`Dialog.tsx`）同样没有任何 CSS 过渡，与 ddds 严格一致。走
+  `CenterPopup` 反而要么接受一个 ddds 没有的动效，要么再想办法关掉 antd 内置的这个
+  `useSpring`，两种都算不上"更薄"的路径。
+- 滚动锁定：本组件与 ddds 逐行一致，都是 `document.body.style.overflow = 'hidden'`（本组件
+  `Dialog.tsx` 第 149-157 行的 effect，ddds `弹窗.tsx` 第 76-81 行——两段代码结构、变量名都对得上）；
+  `CenterPopup` 内部走的是 antd 自己的 `useLockScroll`
+  （`center-popup.js` 第 52 行），是一个监听 `touchmove`、专门处理 iOS 12 滚动穿透的实现
+  （`utils/use-lock-scroll.js` 注释原话"we have to compatible with iOS 12"），比 ddds 这种简单的
+  body overflow 锁定复杂得多——走 `CenterPopup` 又会引入一段 ddds 没有对应实现、行为更复杂的滚动
+  锁定逻辑，还是需要额外决定要不要保留。
+
+综合以上，§5.3 的退出条件（"需要大面积覆盖内部结构"）在"直接用 antd `Dialog`"和"退一步用
+`CenterPopup`+`Mask` 自己拼"这两条路径上都成立：两条路径都要从零补齐 a11y/焦点，且都会引入 ddds
+没有的动效、或更复杂的滚动锁定，除非再花功夫去关掉或覆盖。本组件的自研实现在动效和滚动锁定这两点
+上都和 ddds 1:1 一致（没有过渡动画；`document.body.style.overflow` 锁定），代价是没有 antd
+`useLockScroll` 那种 iOS 触摸滚动穿透兼容——这在原型阶段可以接受（ddds 本身也没有这个能力），阶段 5
+生产化时应该重新评估要不要单独补上。
 
 ## 决策：遮罩点击行为
 
@@ -88,9 +130,19 @@ task-10-report.md。
 
 ## 决策：焦点管理
 
-打开时：记录当前聚焦的元素（关闭后恢复），并把焦点移入弹窗——`actions` 不为空时聚焦**最后一个**
-action 按钮（布局上通常是主操作/确认操作的位置），否则聚焦弹窗容器本身（`role="dialog"` 元素，
-`tabIndex={-1}`）。
+打开时：记录当前聚焦的元素（关闭后恢复），并把焦点移入弹窗：
+
+- **有自定义内容（`children`，即输入类结构）且内容里有可聚焦元素**：聚焦其中**第一个**（`Dialog`
+  内部叫"内容插槽"，即标题+正文+`children` 所在的容器，不含 action 按钮）——WAI-ARIA APG 对"数据
+  录入对话框"的建议是聚焦首个字段，对输入类结构来说就是输入框本身。
+- **其余情况**（反馈类/确认类结构；或输入类结构里 `children` 只是纯展示内容、没有可聚焦元素）：
+  `actions` 不为空时聚焦**最后一个** action 按钮（布局上通常是主操作/确认操作的位置），否则聚焦
+  弹窗容器本身（`role="dialog"` 元素，`tabIndex={-1}`）。
+
+**fix round 1（P3-R18）修正**：之前不管有没有自定义内容，一律走第二条规则，导致"修改备注"这个输入类
+示例打开时聚焦到"保存"按钮而不是输入框——违反了 WAI-ARIA APG 的建议，也是 fix round 1 review 指出的
+问题。已按 TDD 补一条打开输入类示例、断言 `document.activeElement` 是输入框本身的浏览器测试
+（`test/browser/overlays.test.tsx`），修复前先确认它是红的。
 
 打开期间：Tab/Shift+Tab 只在弹窗内的可聚焦元素之间循环（焦点陷阱），越过首尾时回绕，不会跑到弹窗
 外的页面内容上。

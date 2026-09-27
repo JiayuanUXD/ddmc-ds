@@ -3,12 +3,14 @@
 // antd-vs-自研：antd-mobile 的 Dialog（内部是 CenterPopup + Mask）完全没有暴露 aria-modal、
 // aria-labelledby/aria-describedby、焦点移入/陷阱/归还、Escape 关闭的任何 props 或扩展点
 // （node_modules/antd-mobile/es/components/dialog/dialog.js 只手动转发了 role/aria-label 两个
-// 属性给 CenterPopup；center-popup.js/mask.js 全文没有任何 keydown 监听、没有任何 focus() 调用），
-// 而且 Dialog 自己的 props 是一份固定的 allowlist（没有 `...rest` 展开），连 `data-ddmc-component`
-// 这个每个组件都要有的观测标记都没有转发路径。要满足 task-10-rulings.md 裁决 3 的 a11y/焦点要求，
-// 唯一办法是绕开 antd 的封装边界、直接用 querySelector 操作它内部未公开的 DOM 结构（.adm-dialog 等
-// 实现细节，版本升级可能改变）——这正是总体架构方案 §5.3 退出条件描述的"需要大面积覆盖内部结构"，
-// 因此改为自研，对外接口保持声明式 visible+onClose（与 Sheet/Toast 一致）。详细证据见
+// 属性给 CenterPopup；center-popup.js/mask.js 全文没有任何 keydown 监听、没有任何 focus() 调用）。
+// 要满足 task-10-rulings.md 裁决 3 的 a11y/焦点要求，唯一办法是绕开 antd 的封装边界、直接用
+// querySelector 操作它内部未公开的 DOM 结构（.adm-dialog 等实现细节，版本升级可能改变）——这正是
+// 总体架构方案 §5.3 退出条件描述的"需要大面积覆盖内部结构"，因此改为自研，对外接口保持声明式
+// visible+onClose（与 Sheet/Toast 一致）。退一步走更薄的 CenterPopup+Mask 原语自己拼装也一样：
+// 同样的 a11y/焦点缺口在这一层依然成立，还会额外引入 CenterPopup 自带的 useSpring 入场/退场动效
+// （ddds 弹窗没有任何动效，本组件也没有）。详细证据、以及为什么 data-ddmc-component 观测标记不算
+// 这里的理由之一（fix round 1，P3-R18 更正），见 rules.md「决策：自研而不是封装 antd-mobile」与
 // task-10-report.md。
 //
 // antd 的 Action 模型也不支持三种 tone：dialog-action-button.js 第 18 行硬编码
@@ -126,18 +128,25 @@ function ActionButton({ action, onAction, fill }: { action: DialogAction; onActi
  * （输入类结构）时点击遮罩不触发，保护用户已输入但未提交的内容——ddds 弹窗/rules.md 的输入类示例
  * 恰好是唯一没有传 `onMaskClick` 的例子。详细取舍见 rules.md「决策：遮罩点击行为」。
  *
- * 焦点管理（task-10-rulings.md 裁决 3）：打开时聚焦最后一个 action 按钮（布局上的主操作位置），
- * 没有 action 时聚焦弹窗容器本身（`tabIndex={-1}`）；Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环
- * （焦点陷阱）；Escape 关闭；关闭后焦点回到打开前聚焦的元素。全部靠原生 DOM API 实现（antd 完全没有
- * 提供这些能力，见文件顶部的自研决策说明），不依赖任何第三方 focus-trap 库。
+ * 焦点管理（task-10-rulings.md 裁决 3）：打开时，有自定义内容（`children`，即输入类结构）且内容里
+ * 有可聚焦元素时聚焦其中第一个（即输入框本身，WAI-ARIA APG 对数据录入对话框的建议）；否则按原规则
+ * ——有 action 时聚焦最后一个（布局上的主操作位置），没有 action 时聚焦弹窗容器本身
+ * （`tabIndex={-1}`）。Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环（焦点陷阱）；Escape 关闭；关闭后
+ * 焦点回到打开前聚焦的元素。全部靠原生 DOM API 实现（antd 完全没有提供这些能力，见文件顶部的自研
+ * 决策说明），不依赖任何第三方 focus-trap 库。fix round 1（P3-R18）修正了输入类结构的初始聚焦目标，
+ * 之前误聚焦到最后一个 action 按钮（"保存"），见 rules.md「决策：焦点管理」。
  */
 export function Dialog({ visible, title, description, actions = [], stackActions = false, scrollable = false, onClose, onAction, children, className }: DialogProps) {
   const container = useDeviceContainer()
   const cardRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
   const reactId = useId()
   const titleId = `${reactId}-dialog-title`
   const descriptionId = `${reactId}-dialog-description`
+  // 提到最前面、先于下面几个 useEffect 计算：是否有自定义内容（输入类结构）决定了打开时聚焦
+  // 内容插槽还是最后一个 action 按钮，需要放进焦点管理 effect 的依赖数组，见该 effect 的注释。
+  const hasCustomContent = children != null
 
   // 锁定页面滚动，与 ddds 弹窗.tsx 第 76-81 行行为一致。
   useEffect(() => {
@@ -149,7 +158,13 @@ export function Dialog({ visible, title, description, actions = [], stackActions
     }
   }, [visible])
 
-  // 打开：记录当前聚焦元素；把焦点移入弹窗（有 action 时聚焦最后一个，否则聚焦弹窗容器本身）。
+  // 打开：记录当前聚焦元素；把焦点移入弹窗。
+  //   - 有自定义内容（`children`，即输入类结构，`hasCustomContent`）：按 WAI-ARIA APG 对"数据录入
+  //     对话框"的建议，聚焦内容插槽（`contentRef`——标题+正文+`children` 所在的容器，不含 action
+  //     按钮）里第一个可聚焦元素，即输入框本身，不是"保存"这类 action 按钮；内容插槽里没有任何可
+  //     聚焦元素时（`children` 只是纯展示内容，没有可交互控件），退回下面这条通用规则。
+  //   - 其余情况（反馈类/确认类结构，或输入类结构里没有可聚焦内容）：有 action 时聚焦最后一个
+  //     （布局上的主操作位置），否则聚焦弹窗容器本身。
   // 关闭（visible 变为 false，或组件卸载）：把焦点还给打开前记录的元素。
   //
   // 依赖数组里必须带 container：`useDeviceContainer()` 挂载瞬间会先返回 context 默认值
@@ -158,15 +173,17 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   // container 变化重新提交、把内容挪到真正的设备容器——如果这个 effect 只依赖 `visible`，会在
   // 第一次提交后立刻执行并聚焦到"即将被挪走"的旧节点，等挪到新容器后焦点已经跟丢（表现为
   // document.activeElement 变成 document.body）。带上 container 能保证 container 稳定下来后
-  // 这个 effect 会再跑一次，此时 cardRef.current 指向的是最终稳定的节点。
+  // 这个 effect 会再跑一次，此时 cardRef.current 指向的是最终稳定的节点。带上 hasCustomContent
+  // 是常规的 exhaustive-deps 要求（effect 内部读了它）；正常用法里一个 Dialog 实例打开期间不会
+  // 从"有 children"切到"没有 children"，不会引入额外的重新聚焦。
   useEffect(() => {
     if (!visible) return
     previouslyFocusedRef.current = document.activeElement as HTMLElement | null
 
     const card = cardRef.current
     if (card) {
-      const focusables = focusableElements(card)
-      const target = focusables.at(-1) ?? card
+      const contentFocusables = hasCustomContent && contentRef.current ? focusableElements(contentRef.current) : []
+      const target = contentFocusables[0] ?? focusableElements(card).at(-1) ?? card
       target.focus()
     }
 
@@ -180,7 +197,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
       if (!previous) return
       window.setTimeout(() => previous.focus(), 0)
     }
-  }, [visible, container])
+  }, [visible, container, hasCustomContent])
 
   // Escape 关闭；Tab/Shift+Tab 焦点陷阱：只在弹窗内的可聚焦元素间循环，越过首尾时回绕，不跑到
   // 弹窗外的页面内容上（背景内容对键盘用户而言应该是不可达的，即使没有额外加 inert/aria-hidden）。
@@ -214,7 +231,6 @@ export function Dialog({ visible, title, description, actions = [], stackActions
 
   if (!visible) return null
 
-  const hasCustomContent = children != null
   // !!title（而不是 title != null）：与 ddds 弹窗.tsx 第 93 行 hasTitle = !!title 一致，空字符串
   // 也当作"没有标题"处理（避免渲染一个空的、却仍然占用 aria-labelledby 的标题行）。
   const hasTitle = !!title
@@ -268,7 +284,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
         style={{ width: vars.dialog.width }}
         onClick={stopPropagation}
       >
-        <div className={['flex w-full flex-col items-center pt-32 px-24', hasCustomContent ? 'gap-16' : 'gap-8'].join(' ')}>
+        <div ref={contentRef} className={['flex w-full flex-col items-center pt-32 px-24', hasCustomContent ? 'gap-16' : 'gap-8'].join(' ')}>
           <div className="flex w-full flex-col items-center gap-8">
             {hasTitle && (
               <p id={titleId} className="type-header-16 text-primary m-0 w-full text-center">
