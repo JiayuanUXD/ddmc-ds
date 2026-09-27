@@ -1,62 +1,53 @@
-import type { CSSProperties } from 'react'
-import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { promoBarDef } from './promo-bar.contract.js'
 
 type RowBadgeData = { label: string; style: 'discount' | 'surge' | 'top' }
 type Coupon = { label: string; style: 'gold' | 'red' }
 
-const chipHeight: CSSProperties = { height: vars.size['18'] }
-const hairline = (color: string): CSSProperties => ({ borderWidth: vars.size['0-5'], borderStyle: 'solid', borderColor: color })
-
-/**
- * 行首标签：discount=满折（红底白字实心）、surge=膨胀（金色渐变，文案自带"膨胀"前缀）、
- * top=榜单（金色渐变）。ddds 的膨胀/TOP 标签另有斜体艺术字与火焰箭头贴图，属于纯装饰性图形，
- * 新实现简化为纯色渐变胶囊 + 常规字重文字（见 rules.md 的视觉简化说明）。
- */
+// 任务 8（裁决 3）：手写标签样式改用 Tag 的自定义色调/渐变（裁决 2）。五个标签/券统一用 Tag
+// size="18"——这是 Tag 尺寸阶梯里唯一一档总高度等于 18px 的（lineHeight 14 + paddingY 2×2），
+// 与这里原本手写的 chipHeight（size.18）算出同一个数字。圆角/水平内边距/字号跟原手写值不完全
+// 相等（Tag size="18" 固定用 radius.3/space.6/type-standard-11，原手写用 rounded-2/px-4，
+// 4 个标签原本是 type-standard-12），差异与由来见 rules.md「决策：采用 Tag 后与原实现的像素差异」
+// ——Tag 的 size 阶梯是它自己 Figma 组件的尺寸变体，不为促销栏这一个楼层单独加档，shrink-0
+// 显式带上（Tag 默认不加，促销栏原来的手写标签都带，保持"内容多时不被压缩"的布局行为不变）。
 function RowBadge({ badge }: { badge: RowBadgeData }) {
   if (badge.style === 'top') {
     return (
-      <span
-        className="type-standard-12 flex w-32 shrink-0 items-center justify-center rounded-2 whitespace-nowrap"
-        style={{ ...chipHeight, backgroundImage: vars.promoBar.topTagBg, color: vars.promoBar.topTagText }}
-      >
+      <Tag gradient="promo-bar.top-tag-bg" tone={{ text: 'promo-bar.top-tag-text' }} size="18" className="w-32 shrink-0 justify-center">
         {badge.label}
-      </span>
+      </Tag>
     )
   }
   if (badge.style === 'surge') {
     return (
-      <span
-        className="type-standard-11 flex shrink-0 items-center rounded-2 px-4 whitespace-nowrap"
-        style={{ ...chipHeight, backgroundImage: vars.promoBar.surgeBg, color: vars.promoBar.surgeText, ...hairline(vars.promoBar.surgeBorder) }}
-      >
+      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18" className="shrink-0">
         {badge.label}
-      </span>
+      </Tag>
     )
   }
   return (
-    <span className="type-standard-12 flex shrink-0 items-center rounded-2 px-4 whitespace-nowrap text-inverse" style={{ ...chipHeight, background: vars.promoBar.discountBg }}>
+    <Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }} size="18" className="shrink-0">
       {badge.label}
-    </span>
+    </Tag>
   )
 }
 
 function CouponChip({ coupon }: { coupon: Coupon }) {
   const isGold = coupon.style === 'gold'
   return (
-    <span
-      className="type-standard-12 flex shrink-0 items-center rounded-2 px-4 whitespace-nowrap"
-      style={{
-        ...chipHeight,
-        background: isGold ? vars.promoBar.goldChipBg : vars.promoBar.redChipBg,
-        color: isGold ? vars.promoBar.goldChipText : vars.color.price.default,
-        ...hairline(isGold ? vars.promoBar.goldChipBorder : vars.promoBar.redChipBorder),
-      }}
+    <Tag
+      tone={
+        isGold
+          ? { bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }
+          : { bg: 'promo-bar.red-chip-bg', border: 'promo-bar.red-chip-border', text: 'color.price.default' }
+      }
+      size="18"
+      className="shrink-0"
     >
       {coupon.label}
-    </span>
+    </Tag>
   )
 }
 
