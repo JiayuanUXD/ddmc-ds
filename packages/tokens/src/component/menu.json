@@ -65,17 +65,6 @@
         }
       },
       "$description": "阶段 3 任务 10：Menu/rules.md 第 17 行「菜单宽度自适应，最大 315px」——设计意图是自适应内容宽度、不超过 315px。ddds Menu.tsx 第 12/32 行两处写死 width:130，是当时示例内容（分享/添加到小组件/规则三项）测出的一个具体宽度快照，不是设计约束本身；本组件按 rules.md 记录的设计意图实现为「自适应宽度 + 上限」，不复制这个快照值，取舍见 Menu/rules.md"
-    },
-    "top": {
-      "$type": "dimension",
-      "$value": "86px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "菜单·顶部偏移",
-          "provisional": true
-        }
-      },
-      "$description": "阶段 3 任务 10：菜单出现在标题栏正下方（task-10-rulings.md 裁决 5：Positioned top-right under the nav bar per ddds）。ddds Menu 组件本身不做绝对定位（Menu/rules.md 第 18-19 行「通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现」），没有给出具体像素值，需要推算：layout.safe-area.top（44px，状态栏高度）+ 标题栏高度（NavBar 内边距 2×space.9(9px) + 图标 size.24(24px) = 42px，按 packages/ui/src/nav-bar/NavBar.tsx 的内部布局公式推算，该组件未注册显式的高度组件值）= 86px。这是本任务里唯一一个没有 ddds 直接数值可引用、需要推算的取值，供组件在没有具体页面上下文时的默认定位；如实际标题栏高度不同，后续应重新评估"
     }
   }
 }

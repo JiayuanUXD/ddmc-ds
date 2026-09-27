@@ -140,7 +140,6 @@
   --menu-bg: rgba(0, 0, 0, 0.8);
   --menu-divider: rgba(255, 255, 255, 0.2);
   --menu-max-width: 315px;
-  --menu-top: 86px;
   --mind-belt-height: 52px;
   --motion-duration-fast: 100ms;
   --motion-duration-normal: 200ms;
@@ -149,6 +148,7 @@
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --nav-bar-badge-text: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --nav-bar-height: 42px;
   --nav-bar-side-width: 125px;
   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-bg-dark: #3C3C3C;

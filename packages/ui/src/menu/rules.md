@@ -79,14 +79,31 @@ ddds Menu.tsx 第 12/32 行两处写死 `width: 130`，但同一个组件的 `ru
 宽度快照，不是设计约束本身。本组件按 `rules.md` 记录的设计意图实现：不设固定 `width`，只设
 `max-width`（组件值 `menu.max-width`，315px），菜单实际宽度随 `items` 的内容自适应。
 
-## 决策：顶部偏移——需要推算的一个数值
+## 决策：顶部偏移——由 layout.safe-area.top + nav-bar.height 算出，不单独登记组件值（fix round 1，P3-R18）
 
 菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。ddds Menu 组件本身不做绝对定位（Menu/
-rules.md 第 18-19 行"通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现"），没有给出具体像素值。
-本组件取 `layout.safe-area.top`（44px，状态栏高度）+ 标题栏高度（按 `NavBar` 的内部布局公式
-2×`space.9` + `size.24` = 42px 推算，`NavBar` 未注册显式高度组件值）= 86px，登记为组件值
-`menu.top`。这是本任务里唯一一个没有 ddds 直接数值可引用、需要推算的取值，见 task-10-report.md
-的 concerns——如果实际标题栏高度不同，应重新评估这个值。
+rules.md 第 18-19 行"通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现"），没有给出这个偏移量本身
+的具体像素值，但两个加数各自都有 ddds 直接数值，不需要推算：`layout.safe-area.top`（44px，状态栏
+高度）+ 标题栏高度——ddds `标题栏.tsx` 第 4 行的注释直接写着"高度 42px（px-9 + 24px 内容）"，这是
+源码自己声明的值。
+
+fix round 1 之前，标题栏高度这部分没有对应的组件值，本组件按 `NavBar` 的内部布局公式
+（2×`space.9` + `size.24` = 42px）反推出同一个 42px，再把两个加数相加的结果（86px）另外登记成一个
+新的组件值 `menu.top`，rules.md 当时把这个 86px 描述成"本任务里唯一一个需要推算的取值"——这个描述
+不准确：42px 本身就是 ddds 源码直接声明的值，不是反推出来的，只是当时没有把它登记成组件值，才需要
+在 Menu 这边绕一圈用内部布局公式重新算一次。
+
+fix round 1（P3-R18）把标题栏高度登记为 `nav-bar.height`（`packages/tokens/src/component/nav-bar.json`，
+引用 `标题栏.tsx` 第 4 行），`menu.top` 随之直接删除（不保留废弃别名——它是本任务内部新增的值，
+除了本组件没有其它消费方）。本组件现在用 `calc(var(--layout-safe-area-top) + var(--nav-bar-height))`
+（`Menu.tsx` 里的 `MENU_TOP`）直接算出顶部偏移，86px 这个具体像素值不再出现在任何 JSON 或组件源码
+里；`calc()` 求值结果不变，菜单的实际渲染位置和截图基准都不受影响。
+
+`NavBar` 自己的布局（`packages/ui/src/nav-bar/NavBar.tsx`）不因此改变——`nav-bar.height` 目前只
+供 Menu 消费，不是 NavBar 自己引用的尺寸（`NavBar.tsx` 里留了一行指向这个新 token 的注释，供以后
+NavBar 自己需要引用高度时复用，不是本次改动的一部分）。如果未来出现标题栏高度不是 42px 的场景（比如
+另一种 NavBar 变体），这个偏移量需要重新评估，但那属于"标题栏本身有几种高度"这个更大的问题，不再是
+"这个值是不是估算出来的"这个问题。
 
 ## 示例
 

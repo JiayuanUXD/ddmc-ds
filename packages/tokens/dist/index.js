@@ -207,8 +207,7 @@ export const vars = {
     "arrowWidth": "var(--menu-arrow-width)",
     "bg": "var(--menu-bg)",
     "divider": "var(--menu-divider)",
-    "maxWidth": "var(--menu-max-width)",
-    "top": "var(--menu-top)"
+    "maxWidth": "var(--menu-max-width)"
   },
   "mindBelt": {
     "height": "var(--mind-belt-height)"
@@ -227,6 +226,7 @@ export const vars = {
   },
   "navBar": {
     "badgeText": "var(--nav-bar-badge-text)",
+    "height": "var(--nav-bar-height)",
     "sideWidth": "var(--nav-bar-side-width)"
   },
   "noticeBar": {
@@ -1277,8 +1277,7 @@ export const values = {
     "arrowWidth": "14px",
     "bg": "rgba(0, 0, 0, 0.8)",
     "divider": "rgba(255, 255, 255, 0.2)",
-    "maxWidth": "315px",
-    "top": "86px"
+    "maxWidth": "315px"
   },
   "mindBelt": {
     "height": "52px"
@@ -1302,6 +1301,7 @@ export const values = {
       "lineHeight": "12px",
       "fontWeight": 500
     },
+    "height": "42px",
     "sideWidth": "125px"
   },
   "noticeBar": {
@@ -3258,8 +3258,7 @@ export const values = {
       "arrowWidth": "14px",
       "bg": "rgba(0, 0, 0, 0.8)",
       "divider": "rgba(255, 255, 255, 0.2)",
-      "maxWidth": "315px",
-      "top": "86px"
+      "maxWidth": "315px"
     },
     "mindBelt": {
       "height": "52px"
@@ -3271,6 +3270,7 @@ export const values = {
         "lineHeight": "12px",
         "fontWeight": 500
       },
+      "height": "42px",
       "sideWidth": "125px"
     },
     "noticeBar": {

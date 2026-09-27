@@ -597,18 +597,6 @@
           "figmaPath": "menu/max-width"
         }
       }
-    },
-    "top": {
-      "$type": "dimension",
-      "$value": "86px",
-      "$description": "阶段 3 任务 10：菜单出现在标题栏正下方（task-10-rulings.md 裁决 5：Positioned top-right under the nav bar per ddds）。ddds Menu 组件本身不做绝对定位（Menu/rules.md 第 18-19 行「通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现」），没有给出具体像素值，需要推算：layout.safe-area.top（44px，状态栏高度）+ 标题栏高度（NavBar 内边距 2×space.9(9px) + 图标 size.24(24px) = 42px，按 packages/ui/src/nav-bar/NavBar.tsx 的内部布局公式推算，该组件未注册显式的高度组件值）= 86px。这是本任务里唯一一个没有 ddds 直接数值可引用、需要推算的取值，供组件在没有具体页面上下文时的默认定位；如实际标题栏高度不同，后续应重新评估",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "菜单·顶部偏移",
-          "provisional": true,
-          "figmaPath": "menu/top"
-        }
-      }
     }
   },
   "mind-belt": {
@@ -626,6 +614,18 @@
     }
   },
   "nav-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "42px",
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds 标题栏.tsx 第 4 行的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题栏·高度",
+          "provisional": true,
+          "figmaPath": "nav-bar/height"
+        }
+      }
+    },
     "side-width": {
       "$type": "dimension",
       "$value": "125px",

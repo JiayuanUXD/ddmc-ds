@@ -38,6 +38,14 @@ export interface MenuProps {
 
 const markers = componentMarkers(menuContract)
 
+// 顶部偏移（fix round 1，P3-R18）：菜单出现在标题栏正下方 = 安全区高度 + 标题栏高度，两个加数都是
+// 已登记的设计变量（layout.safe-area.top、nav-bar.height），用 CSS calc() 相加取代之前单独登记的
+// menu.top(86px)——旧的 menu.top 是本组件自己把两个来源加好之后再登记一遍的一个新值，fix round 1
+// 之前 rules.md 把它标成「本任务里唯一一个需要推算的取值」，但 nav-bar.height 落地后这里已经不需要
+// 推算，也不需要重复登记一个"和两个已知变量加起来的值恰好相等"的组件值，直接引用两个 vars.* 计算，
+// 见 Menu/rules.md「决策：顶部偏移」。
+const MENU_TOP = `calc(${vars.layout.safeArea.top} + ${vars.navBar.height})`
+
 /** 从 from 按 direction（+1/-1）移动一步，越界回绕；length 为 0 时返回 -1（没有可移动的目标） */
 export function wrapIndex(length: number, from: number, direction: 1 | -1): number {
   if (length === 0) return -1
@@ -195,7 +203,7 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
   }
 
   return createPortal(
-    <div ref={wrapperRef} className={['absolute right-0 z-dropdown flex flex-col items-end', className].filter(Boolean).join(' ')} style={{ top: vars.menu.top }}>
+    <div ref={wrapperRef} className={['absolute right-0 z-dropdown flex flex-col items-end', className].filter(Boolean).join(' ')} style={{ top: MENU_TOP }}>
       {/* 顶部三角箭头，右对齐指向触发按钮（ddds Menu.tsx 第 13-27 行） */}
       <div className="flex w-full justify-end" style={{ paddingRight: arrowRight }}>
         <div aria-hidden style={{ width: vars.menu.arrowWidth, height: vars.menu.arrowHeight, backgroundColor: vars.menu.bg, clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }} />
