@@ -11,6 +11,10 @@ import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
+import { Notification } from '../../src/notification/Notification.js'
+import { notificationDemos } from '../../src/notification/index.js'
+import { NoticeBar } from '../../src/notice-bar/NoticeBar.js'
+import { noticeBarDemos } from '../../src/notice-bar/index.js'
 import { Pressable } from '../../src/pressable/Pressable.js'
 import { pressableDemos } from '../../src/pressable/index.js'
 import { priceTextTagDemos } from '../../src/price-text-tag/index.js'
@@ -383,6 +387,133 @@ describe('Switch 交互', () => {
   })
 })
 
+describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalPressable 有/无回调）', () => {
+  it('关闭：点击触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<NoticeBar text="文案" onClose={onClose} />)
+    await screen.getByRole('button', { name: '关闭通知' }).click()
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('关闭：聚焦后按 Enter 触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<NoticeBar text="文案" onClose={onClose} />)
+    ;(screen.getByRole('button', { name: '关闭通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('关闭：聚焦后按 Space 触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<NoticeBar text="文案" onClose={onClose} />)
+    ;(screen.getByRole('button', { name: '关闭通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('关闭：没有 onClose 时不是按钮，也不能被聚焦（closable 默认 true，图标仍画出，但不可交互）', async () => {
+    const screen = await render(<NoticeBar text="文案" />)
+    await expect.element(screen.getByRole('button', { name: '关闭通知' })).not.toBeInTheDocument()
+    const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    expect(icon).toBeTruthy()
+    const holder = icon.parentElement as HTMLElement
+    holder.focus()
+    expect(document.activeElement).not.toBe(holder)
+  })
+
+  it('关闭：触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<NoticeBar text="文案" onClose={onClose} />)
+    const rect = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+
+  it('CTA：点击触发 onAction', async () => {
+    const onAction = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+    await screen.getByRole('button', { name: '去续费' }).click()
+    expect(onAction).toHaveBeenCalledTimes(1)
+  })
+
+  it('CTA：聚焦后按 Enter/Space 触发 onAction', async () => {
+    const onAction = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+    ;(screen.getByRole('button', { name: '去续费' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onAction).toHaveBeenCalledTimes(1)
+    ;(screen.getByRole('button', { name: '去续费' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onAction).toHaveBeenCalledTimes(2)
+  })
+
+  it('CTA：没有 onAction 时不是按钮，也不能被聚焦（mockup 场景，文案仍画出）', async () => {
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" />)
+    await expect.element(screen.getByRole('button', { name: '去续费' })).not.toBeInTheDocument()
+    await expect.element(screen.getByText('去续费')).toBeInTheDocument()
+    const holder = screen.getByText('去续费').element().parentElement as HTMLElement
+    holder.focus()
+    expect(document.activeElement).not.toBe(holder)
+  })
+
+  it('CTA：触控热区高度至少 44（视觉胶囊仍是 28px 高，靠外层透明包裹扩展纵向热区；宽度已由内边距天然 ≥44，不需要额外扩展）', async () => {
+    const onAction = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+    const rect = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+  })
+})
+
+describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPressable 有/无回调）', () => {
+  it('点击触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<Notification text="文案" closable onClose={onClose} />)
+    await screen.getByRole('button', { name: '关闭通知' }).click()
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Enter 触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<Notification text="文案" closable onClose={onClose} />)
+    ;(screen.getByRole('button', { name: '关闭通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Space 触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<Notification text="文案" closable onClose={onClose} />)
+    ;(screen.getByRole('button', { name: '关闭通知' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('closable=true 但没有 onClose 时不是按钮，也不能被聚焦', async () => {
+    const screen = await render(<Notification text="文案" closable />)
+    await expect.element(screen.getByRole('button', { name: '关闭通知' })).not.toBeInTheDocument()
+    const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    expect(icon).toBeTruthy()
+    const holder = icon.parentElement as HTMLElement
+    holder.focus()
+    expect(document.activeElement).not.toBe(holder)
+  })
+
+  it('默认 closable=false 时完全不渲染关闭图标', async () => {
+    const screen = await render(<Notification text="文案" onClose={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '关闭通知' })).not.toBeInTheDocument()
+    expect(screen.container.querySelector('[data-ddmc-component="Icon"]')).toBeNull()
+  })
+
+  it('触控热区至少 44×44', async () => {
+    const onClose = vi.fn()
+    const screen = await render(<Notification text="文案" closable onClose={onClose} />)
+    const rect = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -393,6 +524,8 @@ const demoSets: Array<[string, Demo[]]> = [
   ['price-text-tag', priceTextTagDemos],
   ['cell', cellDemos],
   ['nav-bar', navBarDemos],
+  ['notice-bar', noticeBarDemos],
+  ['notification', notificationDemos],
   ['status-bar', statusBarDemos],
   ['home-indicator', homeIndicatorDemos],
   ['icon', iconDemos],

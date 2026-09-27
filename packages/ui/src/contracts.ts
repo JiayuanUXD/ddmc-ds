@@ -22,6 +22,8 @@ import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.cont
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
+import { notificationContract } from './notification/notification.contract.js'
+import { noticeBarContract } from './notice-bar/notice-bar.contract.js'
 import { pressableContract } from './pressable/pressable.contract.js'
 import { priceTextTagContract } from './price-text-tag/price-text-tag.contract.js'
 import { productImageTagContract } from './product-image-tag/product-image-tag.contract.js'
@@ -47,6 +49,8 @@ export {
   homeIndicatorContract,
   iconContract,
   navBarContract,
+  notificationContract,
+  noticeBarContract,
   pressableContract,
   priceTextTagContract,
   productImageTagContract,
@@ -77,6 +81,8 @@ export const contracts: Contract<ZodRawShape>[] = [
   priceTextTagContract,
   cellContract,
   navBarContract,
+  noticeBarContract,
+  notificationContract,
   statusBarContract,
   homeIndicatorContract,
   sheetContract,

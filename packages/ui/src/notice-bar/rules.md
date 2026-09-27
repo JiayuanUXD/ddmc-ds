@@ -1,0 +1,157 @@
+# 通知条（NoticeBar）使用规则
+
+> ddds 参考：`~/App/ddds/src/components/NoticeBar/`（Figma node `8284:16421`）
+
+## 用这个组件的条件
+
+页面顶部或内容区的通知条，传递系统消息、活动提醒、会员续费等信息。
+
+## 不用这个组件的条件
+
+- 需要用户确认的操作 → 用 `弹窗`（尚未迁移）
+- 轻量自动消失的反馈 → 用 `Toast`
+- 页面内单行提示条（不占满宽度、更轻量的场景） → 用 `Notification`
+
+## 决策：只落地一般/重要/绿卡三种类型
+
+ddds 的 `NoticeBar类型` 有五种：一般/重要/绿卡/红包/倒计时。`task-9-brief.md` 明确本任务只落地
+**一般（`general`）/ 重要（`important`）/ 绿卡（`green-card`）** 三种：
+
+- 「红包」与「绿卡」共用同一套视觉（浅灰底 + 品牌 logo 图 + CTA），落地绿卡即覆盖了这套视觉的
+  组件能力；红包需要专属的红包图片资源，本阶段不引入。
+- 「倒计时」需要一个实时刷新的倒计时数字，与 task-9-rulings.md 裁决 1「静态展示...没有 ddds 没
+  实现的跑马灯/自动滚动」（YAGNI）同一类判断——本组件目前不做任何自我刷新的状态，倒计时文案
+  需要调用方自己拼接计时逻辑，超出这次静态展示的范围。
+
+如果以后需要红包/倒计时，`type` 联合类型可以直接扩展，不影响现有三种类型的实现。
+
+## 变体选择
+
+| 场景 | type |
+|------|------|
+| 系统通知、订单提醒等普通消息 | `general`（深色底，白字，默认） |
+| 需要用户注意的重要提示 | `important`（浅黄底，警示色字） |
+| 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） |
+
+## 关键 Props
+
+- `text`：单行展示，超出宽度用省略号截断，不换行、不自动滚动（裁决 1）
+- `iconName`：适用于 `general`/`important`；与 `imageSrc` 同传时 `imageSrc` 优先（与 ddds
+  `{iconSrc && <img/>}` 在前、`{iconName && !iconSrc && <Icon/>}` 在后的判断顺序一致）
+- `imageSrc`：适用于 `general` 的自定义图、`green-card` 的会员卡 logo；`green-card` 态显示为
+  30px 圆形，其余 18px（ddds 源码按「绿卡/红包」二选一放大到 30，本任务只剩 `green-card` 一种
+  触发条件）
+- `actionText` + `onAction`：CTA 按钮，见下方「决策：CTA 按钮与关闭图标的可选交互」
+- `closable`（默认 `true`）+ `onClose`：关闭图标，同上
+
+## 决策：CTA 按钮与关闭图标的可选交互（task-9-rulings.md 裁决 2）
+
+ddds 源码里 CTA 按钮（`按钮文案`/`onButtonClick`）和关闭图标（`可关闭`/`onClose`）都是普通
+`<button onClick={...}>`——如果直接照抄，缺回调时会变成一个点了没反应的假按钮（P1-R11）。
+本组件改为两条独立的判断：
+
+1. **数据 prop 决定画不画**：`actionText` 有值就画出 CTA 胶囊；`closable`（默认 `true`，与 ddds
+   `可关闭` 默认值一致）为真就画出关闭图标。两者与是否传了对应回调完全无关。
+2. **回调 prop 决定能不能交互**：`onAction`/`onClose` 决定这块区域是不是 `OptionalPressable`——
+   有回调时是一个可聚焦、Enter/Space 可激活、无障碍名称正确的按钮；没有回调时是视觉相同、但不
+   进 Tab 顺序、鼠标点了没反应的 `<span>`（mockup 场景：设计稿式的静态预览）。
+
+**无障碍名称**：关闭图标本身只是一个 `Close` 图标，没有可读文字，固定传 `aria-label="关闭通知"`
+（ruling 给的例子）。CTA 按钮不需要额外 `aria-label`——按钮的可见文字就是 `actionText`，无障碍
+名称自动取自内部文字（与 `Pressable`/`Button` 处理"内容本身就是文字"时的做法一致）。
+
+**没有做成整条可点**：ddds 的 `NoticeBar` 本身是一个 `<div>`，只有 CTA 按钮和关闭图标各自是
+`<button>`，没有把整条外层包一层可点击——本组件跟随 ddds，容器本身不是 `Pressable`，也不可聚焦
+（`role="status"` 的容器不应该同时是一个可聚焦控件）。
+
+## 决策：触控热区扩展但不改变视觉（task-9-rulings.md 裁决 2）
+
+ddds 的关闭图标视觉上就是裸 16px 图标（无内边距），CTA 按钮固定 `height: 28`（对应设计变量
+`notice-bar.min-height` 40 减去内边距后的可视高度）——两者都小于 `size.touch.min`（44px）。
+用 `packages/ui/src/token-values.ts` 新增的 `touchTargetExpansion(visibleSizePx)` 算出单侧
+需要扩展的像素数，两种情况分别处理：
+
+- **关闭图标**（背景透明）：直接在 `OptionalPressable` 上加 `padding: expansion` +
+  `margin: -expansion`——padding 撑大可点击盒到 44×44，负 margin 把参与布局的尺寸（margin box）
+  抵消回 16×16，视觉上不占用额外空间，也不会撑开旁边的 CTA/文案（细节见
+  `token-values.ts` 里 `touchTargetExpansion` 的函数注释）。
+- **CTA 按钮**（有实色背景的胶囊）：不能直接在胶囊本身加 padding——那样会让绿色背景本身跟着
+  变大，是真实的视觉变化。改成「外层透明热区包一层内层可见胶囊」：外层 `OptionalPressable`
+  只在纵向加 `padding`/`margin`（28 → 44，需要横向扩展的情况在下面「已知的小权衡」里说明），
+  内层普通 `<span>` 才是原来 28px 高、绿底白字的胶囊。横向不需要额外扩展——12px 两侧内边距
+  （对应 ddds `px-3` 在 Tailwind v3 默认阶梯下实际是 12px，不是字面的 3）加上"去续费"/"去下单"
+  这类 2-4 字文案，胶囊本身宽度已经稳超 44px。
+
+## 已知的小权衡：关闭图标与 CTA 按钮的热区可能有极小重叠
+
+`green-card` 态同时有 CTA（`actionText`）与关闭图标时（ddds 的「绿卡续费」示例正是这个组合），
+两者之间只有 `space.8`（8px）的可见间距，而关闭图标向左扩展的热区是 14px——意味着关闭图标的
+不可见点击区域会向左侵入 CTA 胶囊右边缘约 6px。这个宽度的重叠里，点击会命中后渲染（DOM 序更靠
+后）的关闭图标，而不是视觉上看到的 CTA 胶囊。这是一个刻意接受的、范围很小（6px）的权衡：
+
+- 完全消除重叠需要给两个热区做不对称扩展（关闭图标只往右/上/下扩、不往左扩），但这样跟"两侧
+  对称扩展"比起来复杂得多，且没有一个通用规则可以推广到其它组件；
+- 6px 的重叠只发生在 CTA 与关闭图标同时存在时的窄条上，且"点错时触发关闭"比"点错时误触发
+  CTA 的下单/续费动作"更安全，不是一个高风险的误触方向。
+
+如果以后有更严格的像素级热区隔离要求，需要重新设计这两个控件的热区形状（比如关闭图标改成只
+向右上下扩展），本任务判断没有必要。
+
+## 决策：语义角色统一用 `role="status"`
+
+ddds 没有为「重要」类型标注任何"打断用户操作"的行为——它和「一般」一样是常驻展示在页面顶部的
+静态通知条，不是弹出式的、需要立即处理的警报。`role="alert"`（assertive live region）语义上
+是"打断屏幕阅读器当前朗读、立即宣读"，与"常驻通知条"的展示方式不匹配。三种类型统一使用
+`role="status"`（polite live region），容器本身不可聚焦（没有 `tabIndex`）。
+
+## 决策：颜色取值——尽量复用语义值，缺口才登记组件值
+
+| 属性 | ddds 取值 | 解析 |
+|------|-----------|------|
+| `general` 底色 | `#3C3C3C` | 无匹配语义值，登记 `notice-bar.bg-dark` |
+| `general`/`important`/`green-card` 文字色 | `#FFFFFF`/`#FFB51C`/`#1A1A1A` | 精确等于 `color.text.inverse`/`color.status.warning`/`color.text.primary`，直接复用 |
+| `important` 底色 | `#FFFBE6` | 极近似 `color.status.warning-subtle`（`#FFF9E5`，ΔE2000=1.13），语义完全贴合（重要=警示），直接复用，不重复登记 |
+| `general` 关闭图标 | `rgba(255,255,255,.6)` | 无匹配语义值（透明度阶梯只有 93/65/35/10/2），登记 `notice-bar.close-icon-inverse` |
+| `important`/`green-card` 关闭图标 | `#B3B3B3` | 精确等于 `color.text.disabled`，直接复用 |
+| CTA 按钮底色/文字色 | `#00B740`/`#FFFFFF` | 精确等于 `color.brand.default`/`color.text.inverse`，直接复用 |
+
+详细的 ddds 对照表（含 file:line）见 `task-9-report.md`。
+
+## 示例
+
+```tsx
+// 一般通知（默认）
+<NoticeBar text="12:06前您可在「我的订单」中追加商品" onClose={handleClose} />
+
+// 重要通知带图标，不可关闭
+<NoticeBar type="important" text="请在截止时间前完成支付" iconName="Notice" closable={false} />
+
+// 绿卡续费
+<NoticeBar
+  type="green-card"
+  text="剩28天到期，续费平均省1728元/年"
+  imageSrc="/icons/greencard-logo.png"
+  actionText="去续费"
+  onAction={handleRenew}
+  onClose={handleClose}
+/>
+
+// mockup：没有回调时 CTA 与关闭图标都不可交互，但仍然画出
+<NoticeBar type="green-card" text="设计稿预览" actionText="去续费" closable />
+```
+
+## 常见误用
+
+- 传很长的 `text` 期待自动换行：组件只做单行省略号截断，不会换行
+- 用 `NoticeBar` 展示需要用户立即确认的重要操作（应用 `弹窗`）
+- 把 `NoticeBar` 放在页面中部当作单行提示条使用（更轻量的场景用 `Notification`）
+- 传了 `onAction`/`onClose` 却忘记传对应的 `actionText`/`closable`：不会画出任何东西，回调也就
+  没有意义——两个 prop 要配对使用
+
+## 可替代组件
+
+| 场景 | 替代组件 |
+|------|---------|
+| 需要用户确认的提示 | `弹窗`（尚未迁移） |
+| 轻量自动消失反馈 | `Toast` |
+| 页面内单行提示条 | `Notification` |

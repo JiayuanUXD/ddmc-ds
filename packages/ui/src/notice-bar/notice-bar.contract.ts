@@ -1,0 +1,46 @@
+import { z } from 'zod'
+import { defineContract } from '../contract/index.js'
+import { ICON_NAMES } from '../icon/names.js'
+
+const TYPES = ['general', 'important', 'green-card'] as const
+
+export const noticeBarContract = defineContract({
+  name: 'NoticeBar',
+  label: '通知条',
+  layer: 'ui',
+  version: '1.0.0',
+  status: 'draft',
+  summary: '页面顶部通知条，传递系统消息、活动提醒、会员续费等信息',
+  source: 'packages/ui/src/notice-bar',
+  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '8284:16421' },
+  props: z.object({
+    type: z.enum(TYPES).optional().meta({
+      label: '类型',
+      description:
+        'ddds NoticeBar「类型」变体的子集（task-9-brief.md 只落地一般/重要/绿卡三种）：general=深色底白字（原「一般」，默认），important=浅黄底警示色字（原「重要」），green-card=浅灰底深字（原「绿卡」）。「红包」「倒计时」两种未落地（需要倒计时实时刷新与专属图片资源，超出本任务静态展示范围，见 rules.md）',
+    }),
+    text: z.string().meta({ label: '文案', description: '单行展示，超出宽度用省略号截断，不换行、不自动滚动' }),
+    iconName: z
+      .enum(ICON_NAMES as unknown as [string, ...string[]])
+      .optional()
+      .meta({ label: '左侧图标名', description: '适用于 type=general/important；与 imageSrc 同时传入时 imageSrc 优先' }),
+    imageSrc: z.string().optional().meta({ label: '左侧图片地址', description: '适用于 type=general 的自定义图，以及 green-card 的会员卡 logo；绿卡态显示为 30px 圆形，其余 18px' }),
+    actionText: z.string().optional().meta({ label: 'CTA 按钮文案', description: '传入时才画出按钮（如"去续费"）；不传则不显示，与是否有 onAction 无关' }),
+    closable: z.boolean().optional().meta({ label: '可关闭', description: '是否画出关闭图标，默认 true；与是否有 onClose 无关——onClose 缺席时图标仍画出但不可交互' }),
+  }),
+  callbacks: [
+    { name: 'onAction', label: 'CTA 按钮点击回调', description: '点击/键盘激活 CTA 按钮时触发；缺席时按钮区域不可交互（OptionalPressable），仅当 actionText 有值时才有意义' },
+    { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称固定为「关闭通知」' },
+  ],
+  variants: [
+    { name: 'general', label: '一般（默认，深色底）', props: { text: '12:06前您可在「我的订单」中追加商品' } },
+    { name: 'general-icon', label: '一般 + 图标', props: { text: '您有新的系统消息', iconName: 'Notice' } },
+    { name: 'important', label: '重要 + 图标（不可关闭）', props: { type: 'important', text: '请在截止时间前完成支付', iconName: 'Notice', closable: false } },
+    { name: 'green-card', label: '绿卡续费（CTA + 可关闭）', props: { type: 'green-card', text: '剩28天到期，续费平均省1728元/年', actionText: '去续费' } },
+    {
+      name: 'no-callbacks',
+      label: '无回调（mockup：CTA 与关闭均不可交互）',
+      props: { type: 'green-card', text: '示例：没有 onAction/onClose 时不可交互', actionText: '去续费', closable: true },
+    },
+  ],
+})

@@ -42,6 +42,13 @@
 // ENTRY_BUDGET_BYTES 因此没有精确恢复到 70 万，而是定在 71 万：留了约 4000 字节给近期正常波动
 // （字体加载 hash、依赖版本号等无关紧要的字节级抖动），但远低于任务 8 定的 76 万——那 6 万字节的
 // 差额里，约 12616 字节是本轮修复删掉的清单本身，其余部分本来就不需要那么大的余量。
+//
+// 阶段 3 任务 9 上调至 71.6 万：新增 NoticeBar/Notification 两个组件的契约（中文名/说明/变体，
+// 共 11 个变体）经 `@ddmc-ds/ui` 的契约清单被文档站首屏间接引用，实测首屏入口从 706039 字节
+// 增长到 712454 字节（+6415 字节），与任务 8 新增 3 个组件时的量级一致，是"新增真实组件的文档
+// 内容"这一类合法体积增长，不是清单泄漏（本文件下方的 byType/generatedAt/figmaPath 等回归断言
+// 已在本轮重新跑过，全部通过）。71.6 万在实测值上留了约 3500 字节余量，同样不是精确到字节的
+// 整数凑数。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -50,7 +57,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 710_000
+const ENTRY_BUDGET_BYTES = 716_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

@@ -7,6 +7,8 @@ import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
 import { navBarDemos } from './nav-bar/index.js'
+import { notificationDemos } from './notification/index.js'
+import { noticeBarDemos } from './notice-bar/index.js'
 import { pressableDemos } from './pressable/index.js'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 import { productImageTagDemos } from './product-image-tag/index.js'
@@ -39,6 +41,8 @@ export * from './frenzy-price-tag/index.js'
 export * from './price-text-tag/index.js'
 export * from './cell/index.js'
 export * from './nav-bar/index.js'
+export * from './notice-bar/index.js'
+export * from './notification/index.js'
 export * from './status-bar/index.js'
 export * from './home-indicator/index.js'
 export * from './device/index.js'
@@ -67,6 +71,8 @@ export const demos: Record<string, Demo[]> = {
   PriceTextTag: priceTextTagDemos,
   Cell: cellDemos,
   NavBar: navBarDemos,
+  NoticeBar: noticeBarDemos,
+  Notification: notificationDemos,
   StatusBar: statusBarDemos,
   HomeIndicator: homeIndicatorDemos,
   Sheet: sheetDemos,

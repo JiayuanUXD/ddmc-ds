@@ -1,6 +1,6 @@
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
-import { radiusToPx, spaceToPx } from '../src/token-values.js'
+import { radiusToPx, spaceToPx, TOUCH_TARGET_MIN_PX, touchTargetExpansion } from '../src/token-values.js'
 
 describe('spaceToPx', () => {
   it('把 values.space 的像素阶梯解析成不带单位的数字', () => {
@@ -31,5 +31,25 @@ describe('radiusToPx', () => {
       if (key === 'smoothing') continue
       expect(radiusToPx(key)).toBe(Number.parseFloat(values.radius[key]))
     }
+  })
+})
+
+describe('touchTargetExpansion（阶段 3 任务 9：NoticeBar/Notification 关闭图标、NoticeBar CTA 按钮的触控热区）', () => {
+  it('TOUCH_TARGET_MIN_PX 与 values.size.touch.min 一致（44）', () => {
+    expect(TOUCH_TARGET_MIN_PX).toBe(Number.parseFloat(values.size.touch.min))
+    expect(TOUCH_TARGET_MIN_PX).toBe(44)
+  })
+
+  it('16px 图标：单侧扩展量 (44-16)/2=14', () => {
+    expect(touchTargetExpansion(16)).toBe(14)
+  })
+
+  it('28px 按钮：单侧扩展量 (44-28)/2=8', () => {
+    expect(touchTargetExpansion(28)).toBe(8)
+  })
+
+  it('已经 ≥ 44 时返回 0，不缩小视觉尺寸', () => {
+    expect(touchTargetExpansion(44)).toBe(0)
+    expect(touchTargetExpansion(48)).toBe(0)
   })
 })

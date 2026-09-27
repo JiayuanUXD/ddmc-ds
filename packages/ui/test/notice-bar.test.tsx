@@ -1,0 +1,116 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { NoticeBar } from '../src/notice-bar/NoticeBar.js'
+import { noticeBarContract } from '../src/notice-bar/notice-bar.contract.js'
+
+describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA 的可选交互）', () => {
+  it('默认 type="general"：深色底、反白文字、role="status"', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="12:06前您可在「我的订单」中追加商品" />)
+    expect(html).toContain('role="status"')
+    expect(html).toContain('background-color:var(--notice-bar-bg-dark)')
+    expect(html).toContain('color:var(--color-text-inverse)')
+  })
+
+  it('type="important"：浅黄底、警示色文字（复用语义值，不是组件专属色）', () => {
+    const html = renderToStaticMarkup(<NoticeBar type="important" text="请在截止时间前完成支付" />)
+    expect(html).toContain('background-color:var(--color-status-warning-subtle)')
+    expect(html).toContain('color:var(--color-status-warning)')
+  })
+
+  it('type="green-card"：浅灰底、深色文字（复用语义值）', () => {
+    const html = renderToStaticMarkup(<NoticeBar type="green-card" text="剩28天到期，续费平均省1728元/年" />)
+    expect(html).toContain('background-color:var(--color-bg-page)')
+    expect(html).toContain('color:var(--color-text-primary)')
+  })
+
+  it('不认识 role="alert"：ddds 未表明紧迫性（Notification rules.md 明确「不打断用户操作」，NoticeBar 同理常驻展示），三种类型都用 role="status"', () => {
+    for (const type of ['general', 'important', 'green-card'] as const) {
+      const html = renderToStaticMarkup(<NoticeBar type={type} text="文案" />)
+      expect(html).not.toContain('role="alert"')
+      expect(html).toContain('role="status"')
+    }
+  })
+
+  it('容器不可聚焦：没有 tabIndex/tabindex 属性', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="文案" onClose={() => {}} actionText="去看看" onAction={() => {}} />)
+    // 只应该出现在内部按钮上（原生 button 自带可聚焦性，不需要显式 tabindex）；容器本身不应带 tabindex
+    const containerTag = html.slice(0, html.indexOf('>') + 1)
+    expect(containerTag).not.toContain('tabindex')
+  })
+
+  it('文案单行截断：包含省略号相关的结构类名', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="很长很长很长很长很长很长很长很长的文案" />)
+    expect(html).toContain('text-ellipsis')
+    expect(html).toContain('whitespace-nowrap')
+  })
+
+  it('imageSrc 优先于 iconName（与 ddds 一致：iconSrc && ... ，iconName && !iconSrc && ...）；closable=false 排除关闭图标自己也是 Icon 的干扰', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="文案" iconName="Notice" imageSrc="https://example.com/logo.png" closable={false} />)
+    expect(html).toContain('<img')
+    expect(html).not.toContain('data-ddmc-component="Icon"')
+  })
+
+  it('只传 iconName 时渲染 Icon，不渲染 img；closable=false 时刚好只有这一个 Icon', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="文案" iconName="Notice" closable={false} />)
+    expect(html).not.toContain('<img')
+    expect(html.split('data-ddmc-component="Icon"').length - 1).toBe(1)
+  })
+
+  it('imageSrc 在 type="green-card" 时用 size.30，其余类型用 size.18（设计变量，不是写死像素）', () => {
+    const greenCard = renderToStaticMarkup(<NoticeBar type="green-card" text="文案" imageSrc="https://example.com/logo.png" />)
+    expect(greenCard).toContain('width:var(--size-30)')
+    const general = renderToStaticMarkup(<NoticeBar type="general" text="文案" imageSrc="https://example.com/logo.png" />)
+    expect(general).toContain('width:var(--size-18)')
+  })
+
+  describe('关闭：closable 数据 prop 决定图标是否画出，onClose 回调决定是否可交互（OptionalPressable）', () => {
+    it('closable 默认 true：不传时也画出关闭图标（此时没有 onClose，非交互，但图标仍在）', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" />)
+      expect(html).toContain('data-ddmc-component="Icon"')
+      expect(html).not.toContain('<button')
+    })
+
+    it('closable=false：不画出关闭图标', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" closable={false} onClose={() => {}} />)
+      expect(html).not.toContain('关闭通知')
+    })
+
+    it('closable=true 且没有 onClose：非交互（没有 <button>，是 <span>），但图标仍画出', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" closable />)
+      // Icon 本身渲染成 span，这里断言"没有任何 button 标签"，同时确认图标契约标记出现过
+      expect(html).not.toContain('<button')
+      expect(html).toContain('data-ddmc-component="Icon"')
+    })
+
+    it('closable=true 且传了 onClose：交互，渲染出带无障碍名称「关闭通知」的按钮', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" onClose={() => {}} />)
+      expect(html).toContain('<button')
+      expect(html).toContain('aria-label="关闭通知"')
+    })
+  })
+
+  describe('CTA：actionText 数据 prop 决定按钮是否画出，onAction 回调决定是否可交互（OptionalPressable）', () => {
+    it('不传 actionText：不渲染 CTA', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" onAction={() => {}} />)
+      expect(html).not.toContain('去续费')
+    })
+
+    it('传了 actionText 但没有 onAction：非交互（没有 button），文案仍画出（mockup 场景）', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" actionText="去续费" />)
+      expect(html).toContain('去续费')
+      expect(html).not.toContain('<button')
+    })
+
+    it('传了 actionText 且传了 onAction：交互，渲染出按钮，无障碍名称取自按钮自身文字（不需要额外 aria-label）', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" actionText="去续费" onAction={() => {}} />)
+      expect(html).toContain('<button')
+      expect(html).toContain('去续费')
+    })
+  })
+
+  it('携带契约观测标记', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="文案" />)
+    expect(html).toContain(`data-ddmc-component="${noticeBarContract.name}"`)
+    expect(html).toContain(`data-ddmc-version="${noticeBarContract.version}"`)
+  })
+})
