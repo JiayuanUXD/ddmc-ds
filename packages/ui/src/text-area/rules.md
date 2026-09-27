@@ -35,11 +35,17 @@ Figma「备注」屏输入框节点 `25720:189511`（354×80，占位文字容�
 - 容器高度 80px 不在通用尺寸阶梯（0-72px）范围内，登记为组件值 `text-area.min-height`
   （`packages/tokens/src/component/text-area.json`）
 
-**背景色/圆角没有 Figma 依据**：`get_metadata`（fig.xml 的导出方式）只给位置/尺寸，不含填充/描边/圆角
-（工具能力边界，见 `Input` rules.md 同一段说明）；census/material 目录下没有这个屏幕更丰富的
-`get_design_context` 记录，本任务也验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。
-沿用 `Input`（`type="text"`）同款处理：`bg-page`+`rounded-6`，均为既有语义值，不是这个组件独立的
-Figma 取值。
+**背景色/圆角有 ddds 依据（不是 Figma；来自 `Dialog` 输入类结构切换前的实现）**：`get_metadata`
+（fig.xml 的导出方式）确实只给位置/尺寸，不含填充/描边/圆角（工具能力边界，见 `Input` rules.md
+同一段说明）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录，本任务也
+验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。但 ddds
+`~/App/ddds/src/components/弹窗/弹窗.tsx:212-214` 的输入类结构包裹层写了
+`backgroundColor: dark.black4`（第 212 行）+ `borderRadius: 6`（第 213 行）：`dark.black4`
+（`~/App/ddds/src/tokens/colors.ts:24`）是 `#F5F5F5`，精确等于本仓库 `color.bg.page`（血缘见
+`packages/tokens/src/primitive/color.json:4-13`，`$description` 写明"旧仓库 dark.black4
+(#F5F5F5)"）；`borderRadius: 6` 精确等于 `rounded-6`。沿用 `Input`（`type="text"`）同款处理：
+`bg-page`+`rounded-6`，是 ddds 这处输入类结构本身的取值，不是没有依据的临时样式（下内边距的对称
+假设见上方，是另一件独立的事，不受这次修正影响）。
 
 ## 决策：清除按钮位置（右上角）
 
