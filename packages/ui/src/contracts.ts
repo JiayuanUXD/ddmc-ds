@@ -22,6 +22,7 @@ import { dialogContract } from './dialog/dialog.contract.js'
 import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
+import { inputContract } from './input/input.contract.js'
 import { locationBarContract } from './location-bar/location-bar.contract.js'
 import { menuContract } from './menu/menu.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
@@ -41,6 +42,7 @@ import { switchContract } from './switch/switch.contract.js'
 import { tabBarContract } from './tab-bar/tab-bar.contract.js'
 import { tabsContract } from './tabs/tabs.contract.js'
 import { tagContract } from './tag/tag.contract.js'
+import { textAreaContract } from './text-area/text-area.contract.js'
 import { titleTagContract } from './title-tag/title-tag.contract.js'
 import { toastContract } from './toast/toast.contract.js'
 
@@ -55,6 +57,7 @@ export {
   frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
+  inputContract,
   locationBarContract,
   menuContract,
   navBarContract,
@@ -74,6 +77,7 @@ export {
   tabBarContract,
   tabsContract,
   tagContract,
+  textAreaContract,
   titleTagContract,
   toastContract,
 }
@@ -109,4 +113,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   locationBarContract,
   tabsContract,
   segmentedFilterContract,
+  inputContract,
+  textAreaContract,
 ]

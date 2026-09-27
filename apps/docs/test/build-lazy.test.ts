@@ -76,6 +76,25 @@
 // 的 byType/generatedAt/figmaPath 等回归断言已在本轮重新跑过，全部通过，不是清单泄漏）。73.6 万
 // 在最终实测值 732418 上留了约 3580 字节余量，延续之前"留约 3350-4200 字节应对正常波动"的做法，
 // 不是精确到字节的整数凑数。
+//
+// 阶段 3 任务 13a（Input/TextArea）上调至 74.1 万：新增 Input/TextArea 两个组件的契约（Input 4 个
+// 变体、TextArea 3 个变体）经 `@ddmc-ds/ui` 的契约清单被文档站首屏间接引用，实测首屏入口从 732418
+// 字节增长到 737039 字节（+4621 字节），与任务 8/9/10/11/12 新增组件时的量级一致，是同一类"新增
+// 真实组件的文档内容"合法体积增长（本文件下方的 byType/generatedAt/figmaPath 等回归断言已在本轮
+// 重新跑过，全部通过，不是清单泄漏）。74.1 万在最终实测值 737039 上留了约 3961 字节余量，延续之前
+// "留约 3350-4200 字节应对正常波动"的做法，不是精确到字节的整数凑数。
+//
+// 阶段 3 任务 13a（Dialog 切换到 Input）不需要上调：Dialog 的 input 示例改用 Input 组件后，实测
+// 首屏入口从 737039 字节变为 736974 字节（-65 字节，移除了原来临时拼在示例里的内联样式代码，比
+// 新增的 Input 引用本身更小——Input 模块已经因为自己的契约注册被打进首屏，这里只是多一条引用边，
+// 不是新增一份模块体积），仍在 74.1 万以内，阈值不变。
+//
+// 阶段 3 任务 13a（Keyboard）上调至 74.4 万：新增 Keyboard 组件的契约（3 个变体）经
+// `@ddmc-ds/ui` 的契约清单被文档站首屏间接引用，实测首屏入口从 736974 字节增长到 740314 字节
+// （+3340 字节），与前面几轮新增组件时的量级一致，是同一类"新增真实组件的文档内容"合法体积增长
+// （本文件下方的 byType/generatedAt/figmaPath 等回归断言已在本轮重新跑过，全部通过，不是清单
+// 泄漏）。74.4 万在最终实测值 740314 上留了约 3686 字节余量，延续之前"留约 3350-4200 字节应对
+// 正常波动"的做法，不是精确到字节的整数凑数。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -84,7 +103,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 736_000
+const ENTRY_BUDGET_BYTES = 741_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

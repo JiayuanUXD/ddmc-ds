@@ -7,6 +7,7 @@ import { dialogDemos } from './dialog/index.js'
 import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
+import { inputDemos } from './input/index.js'
 import { locationBarDemos } from './location-bar/index.js'
 import { menuDemos } from './menu/index.js'
 import { navBarDemos } from './nav-bar/index.js'
@@ -26,6 +27,7 @@ import { switchDemos } from './switch/index.js'
 import { tabBarDemos } from './tab-bar/index.js'
 import { tabsDemos } from './tabs/index.js'
 import { tagDemos } from './tag/index.js'
+import { textAreaDemos } from './text-area/index.js'
 import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
 
@@ -53,6 +55,8 @@ export * from './notice-bar/index.js'
 export * from './notification/index.js'
 export * from './status-bar/index.js'
 export * from './home-indicator/index.js'
+export * from './input/index.js'
+export * from './text-area/index.js'
 export * from './device/index.js'
 export * from './sheet/index.js'
 export * from './toast/index.js'
@@ -95,4 +99,6 @@ export const demos: Record<string, Demo[]> = {
   LocationBar: locationBarDemos,
   Tabs: tabsDemos,
   SegmentedFilter: segmentedFilterDemos,
+  Input: inputDemos,
+  TextArea: textAreaDemos,
 }

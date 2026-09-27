@@ -545,6 +545,9 @@ export const vars = {
     "bgRedSubtle": "var(--tag-bg-red-subtle)",
     "borderGreenSubtle": "var(--tag-border-green-subtle)"
   },
+  "textArea": {
+    "minHeight": "var(--text-area-min-height)"
+  },
   "text": {
     "header": {
       "10": "var(--text-header-10)",
@@ -1878,6 +1881,9 @@ export const values = {
     "bgBlueSubtle": "#F2FAFF",
     "bgRedSubtle": "#FFF5F5",
     "borderGreenSubtle": "#B3E9C6"
+  },
+  "textArea": {
+    "minHeight": "80px"
   },
   "text": {
     "header": {
@@ -3706,6 +3712,9 @@ export const values = {
       "bgBlueSubtle": "#F2FAFF",
       "bgRedSubtle": "#FFF5F5",
       "borderGreenSubtle": "#B3E9C6"
+    },
+    "textArea": {
+      "minHeight": "80px"
     },
     "titleTag": {
       "color": {

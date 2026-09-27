@@ -388,6 +388,7 @@
   --tag-bg-blue-subtle: #F2FAFF;
   --tag-bg-red-subtle: #FFF5F5;
   --tag-border-green-subtle: #B3E9C6;
+  --text-area-min-height: 80px;
   --text-header-10: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-14: 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-16: 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;

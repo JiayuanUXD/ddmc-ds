@@ -10,6 +10,8 @@ import { cellDemos } from '../../src/cell/index.js'
 import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
+import { Input } from '../../src/input/Input.js'
+import { inputDemos } from '../../src/input/index.js'
 import { LocationBar } from '../../src/location-bar/LocationBar.js'
 import { locationBarDemos } from '../../src/location-bar/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
@@ -38,6 +40,8 @@ import { tabBarDemos } from '../../src/tab-bar/index.js'
 import { Tabs } from '../../src/tabs/Tabs.js'
 import { tabsDemos } from '../../src/tabs/index.js'
 import { tagDemos } from '../../src/tag/index.js'
+import { TextArea } from '../../src/text-area/TextArea.js'
+import { textAreaDemos } from '../../src/text-area/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
 
@@ -895,6 +899,112 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
   })
 })
 
+describe('Input 交互（task-13-rulings.md 13a 裁决 1/3）', () => {
+  it('输入触发 onChange，携带新值（非受控）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Input aria-label="搜索" onChange={onChange} />)
+    await screen.getByRole('textbox', { name: '搜索' }).fill('有机')
+    expect(onChange).toHaveBeenLastCalledWith('有机')
+    await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('有机')
+  })
+
+  it('受控模式：输入触发 onChange，但调用方不更新 value 时展示值保持不变', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Input value="苹果" aria-label="搜索" onChange={onChange} />)
+    await screen.getByRole('textbox', { name: '搜索' }).fill('香蕉')
+    expect(onChange).toHaveBeenLastCalledWith('香蕉')
+    await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('苹果')
+  })
+
+  it('清除按钮：点击清空值、调用 onChange(\'\')、焦点回到输入框', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Input defaultValue="有机鸡蛋" aria-label="搜索" onChange={onChange} />)
+    const clearButton = screen.getByRole('button', { name: '清除' })
+    await clearButton.click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('')
+    await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('')
+    await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveFocus()
+  })
+
+  it('空值时不渲染清除按钮', async () => {
+    const screen = await render(<Input aria-label="搜索" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '清除' })).not.toBeInTheDocument()
+  })
+
+  it('disabled 时不渲染清除按钮，输入框原生 disabled', async () => {
+    const screen = await render(<Input disabled defaultValue="有机鸡蛋" aria-label="搜索" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '清除' })).not.toBeInTheDocument()
+    await expect.element(screen.getByRole('textbox', { name: '搜索' })).toBeDisabled()
+  })
+
+  it('无障碍名称取自 aria-label', async () => {
+    const screen = await render(<Input aria-label="门牌号" onChange={() => {}} />)
+    await expect.element(screen.getByRole('textbox', { name: '门牌号' })).toBeInTheDocument()
+  })
+
+  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
+    const screen = await render(<Input defaultValue="有机鸡蛋" aria-label="搜索" onChange={() => {}} />)
+    const rect = screen.getByRole('button', { name: '清除' }).element().getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+})
+
+describe('TextArea 交互（task-13-rulings.md 13a 裁决 1/3/4）', () => {
+  it('输入触发 onChange，携带新值（非受控）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TextArea aria-label="备注" onChange={onChange} />)
+    await screen.getByRole('textbox', { name: '备注' }).fill('联系不上我时放家门口')
+    expect(onChange).toHaveBeenLastCalledWith('联系不上我时放家门口')
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveValue('联系不上我时放家门口')
+  })
+
+  it('清除按钮：点击清空值、调用 onChange(\'\')、焦点回到输入框', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TextArea defaultValue="联系不上我时放家门口" aria-label="备注" onChange={onChange} />)
+    const clearButton = screen.getByRole('button', { name: '清除' })
+    await clearButton.click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('')
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveValue('')
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+  })
+
+  it('空值时不渲染清除按钮', async () => {
+    const screen = await render(<TextArea aria-label="备注" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '清除' })).not.toBeInTheDocument()
+  })
+
+  it('disabled 时不渲染清除按钮，输入框原生 disabled', async () => {
+    const screen = await render(<TextArea disabled defaultValue="联系不上我时放家门口" aria-label="备注" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '清除' })).not.toBeInTheDocument()
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toBeDisabled()
+  })
+
+  it('无障碍名称取自 aria-label', async () => {
+    const screen = await render(<TextArea aria-label="配送备注" onChange={() => {}} />)
+    await expect.element(screen.getByRole('textbox', { name: '配送备注' })).toBeInTheDocument()
+  })
+
+  it('字数统计随输入变化，且通过 aria-describedby 关联到 textarea', async () => {
+    const screen = await render(<TextArea showCount maxLength={50} aria-label="备注" onChange={() => {}} />)
+    const textarea = screen.getByRole('textbox', { name: '备注' })
+    await expect.element(screen.getByText('0/50')).toBeInTheDocument()
+    const describedBy = textarea.element().getAttribute('aria-describedby')
+    expect(describedBy).toBeTruthy()
+    expect(document.getElementById(describedBy!)?.textContent).toBe('0/50')
+
+    await textarea.fill('你好')
+    await expect.element(screen.getByText('2/50')).toBeInTheDocument()
+  })
+
+  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
+    const screen = await render(<TextArea defaultValue="联系不上我时放家门口" aria-label="备注" onChange={() => {}} />)
+    const rect = screen.getByRole('button', { name: '清除' }).element().getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -921,6 +1031,8 @@ const demoSets: Array<[string, Demo[]]> = [
   ['location-bar', locationBarDemos],
   ['tabs', tabsDemos],
   ['segmented-filter', segmentedFilterDemos],
+  ['input', inputDemos],
+  ['text-area', textAreaDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
