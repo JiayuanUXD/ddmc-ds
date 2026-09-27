@@ -479,8 +479,16 @@ export async function build(options: BuildOptions): Promise<void> {
   const fontFamilyEntries = primitiveEntries.filter((e) => e.path.startsWith('font.family.'))
   const themeCss = buildThemeCss(nonPrimitive, fontFamilyEntries)
 
-  // ── index.js / index.d.ts：vars（语义+组件，CSS 变量引用）、values（全部层级） ──
-  const { js: indexJs, dts: indexDts } = buildIndex(entries)
+  // ── 按 $type 分组的设计变量路径列表：tokens-lite.json（node 端 isTokenOfKind 用）与 index.d.ts
+  // 的设计变量路径字面量联合类型（P3-R17，见下方 buildIndex）共用同一份分组结果，不重复计算、
+  // 不会出现"两处分组结果不一致"的风险。
+  const pathsByType: Record<string, string[]> = {}
+  for (const e of entries) (pathsByType[e.type] ??= []).push(e.path)
+
+  // ── index.js / index.d.ts：vars（语义+组件，CSS 变量引用）、values（全部层级）、按 $type 分组的
+  // 设计变量路径字面量联合类型（P3-R17：TagTone.bg/border/text、TagProps.gradient 等 TSX 调用方靠它
+  // 在编译期校验取值，见 packages/ui/src/tag/Tag.tsx） ──
+  const { js: indexJs, dts: indexDts } = buildIndex(entries, pathsByType)
 
   // ── tokens.json：共享接口 A ──────────────────────────────────
   const manifest: TokenManifest = { version: 1, generatedAt: new Date().toISOString(), tokens: entries }
@@ -488,9 +496,7 @@ export async function build(options: BuildOptions): Promise<void> {
   // ── tokens-lite.json：精简清单（阶段 3 任务 8，见 src/manifest.ts 的 LiteTokenManifest 说明）——
   // 与 tokens.json 用同一份 entries、同一个 generatedAt，只按 $type 分组存路径字符串（不存
   // cssVar——消费方用 cssVarFromPathSegments 从路径自己算），且不带缩进（体积优先，不是给人读的）。
-  const liteByType: Record<string, string[]> = {}
-  for (const e of entries) (liteByType[e.type] ??= []).push(e.path)
-  const liteManifest: LiteTokenManifest = { version: 1, generatedAt: manifest.generatedAt, byType: liteByType }
+  const liteManifest: LiteTokenManifest = { version: 1, generatedAt: manifest.generatedAt, byType: pathsByType }
 
   // ── figma/{primitive,semantic,component,composite}.json：嵌套 DTCG 回写文件 ──
   const figmaFiles = buildFigmaWriteback(entries, rawByPath, gradientAngleByPath)
@@ -710,7 +716,7 @@ export function requireFirstUtility(e: TokenEntry, purpose: string): string {
 // ============================================================
 // index.js / index.d.ts
 // ============================================================
-function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
+function buildIndex(entries: TokenEntry[], pathsByType: Record<string, string[]>): { js: string; dts: string } {
   function setDeep(root: Record<string, unknown>, segs: string[], value: unknown): void {
     let cur = root
     for (let i = 0; i < segs.length - 1; i++) {
@@ -779,7 +785,35 @@ function buildIndex(entries: TokenEntry[]): { js: string; dts: string } {
     return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k)
   }
 
-  const dts = `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\nexport declare const vars: ${varsDtsType(varsTree)}\nexport declare const values: ${objType(valuesTree)}\n`
+  // ── 设计变量路径字面量联合类型（P3-R17）：按 $type 分组生成字符串字面量联合，供 TSX 调用方
+  // （如 Tag 的 tone.bg/border/text、gradient）在编译期校验取值是「已登记、且 $type 匹配」的设计
+  // 变量路径——错误类型或不存在的路径直接编译不过，不必等到运行时或 node 端 isTokenOfKind 才发现。
+  // `.d.ts` 里的类型声明编译期擦除，不出现在任何 JS 产物或导出体积里。已弃用（deprecated）变量的
+  // 路径原样留在联合里——迁移期内仍是合法取值，TL_DEPRECATED 只报警告，不是编译错误（见
+  // src/manifest.ts「弃用机制」一节）。
+  //
+  // 这里只是"给 TSX 源码字面量做编译期校验"这一层；page.json/契约 variants 这类不经过 TypeScript
+  // 类型检查的数据（zod 解析出的是运行时值，不是字面量类型）仍然靠 node 端 isTokenOfKind 兜底
+  // （fix round 1 #2，ruling P3-R16）——两层校验覆盖的是不同的输入来源，不是重复实现同一件事，
+  // 见 packages/ui/src/tag/rules.md。
+  //
+  // color/gradient 两个键必须始终存在（哪怕真实清单里一时没有登记任何该类型的变量）：`ColorTokenPath`/
+  // `GradientTokenPath` 是"at least"必须提供的两个具名类型，缺字段会让整份 .d.ts 因为
+  // `TokenPathOf<'color'>` 引用不存在的属性而编译失败——那样出问题的就不只是这两个类型，而是
+  // `@ddmc-ds/tokens` 对全部消费方的类型面。没有该类型变量时退化成 `never`（合法但用不了的类型，
+  // 赋值给它的任何字符串都会报错），不是让 .d.ts 本身失效。
+  const REQUIRED_TOKEN_PATH_TYPE_KEYS = ['color', 'gradient']
+  const typeKeys = [...new Set([...REQUIRED_TOKEN_PATH_TYPE_KEYS, ...Object.keys(pathsByType)])].sort()
+  const tokenPathsByTypeFields = typeKeys
+    .map((t) => `${quoteKey(t)}: ${pathsByType[t]?.length ? pathsByType[t]!.map((p) => JSON.stringify(p)).join(' | ') : 'never'}`)
+    .join('; ')
+  const tokenPathTypes =
+    `export interface TokenPathsByType { ${tokenPathsByTypeFields} }\n` +
+    `export type TokenPathOf<T extends keyof TokenPathsByType> = TokenPathsByType[T]\n` +
+    `export type ColorTokenPath = TokenPathOf<'color'>\n` +
+    `export type GradientTokenPath = TokenPathOf<'gradient'>\n`
+
+  const dts = `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\nexport declare const vars: ${varsDtsType(varsTree)}\nexport declare const values: ${objType(valuesTree)}\n${tokenPathTypes}`
 
   return { js, dts }
 }

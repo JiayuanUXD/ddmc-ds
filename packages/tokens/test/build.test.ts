@@ -90,6 +90,29 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(liteTotal).toBe(full.tokens.length)
   })
 
+  it('index.d.ts：ColorTokenPath/GradientTokenPath 包含 Tag 自定义色调/渐变真实用到的路径（P3-R17，验证真的覆盖了促销栏这类 TSX 调用方，见 packages/ui/src/tag/Tag.tsx）', () => {
+    const dts = readFileSync(join(outDir, 'index.d.ts'), 'utf8')
+    const interfaceMatch = dts.match(/export interface TokenPathsByType \{([^}]*)\}/)
+    expect(interfaceMatch, 'index.d.ts 应该有 TokenPathsByType 接口').toBeTruthy()
+    const fields = new Map(
+      interfaceMatch![1]!
+        .trim()
+        .split('; ')
+        .map((field) => {
+          const idx = field.indexOf(': ')
+          return [field.slice(0, idx), field.slice(idx + 2)] as const
+        }),
+    )
+    const colorPaths = fields.get('color')!.split(' | ')
+    const gradientPaths = fields.get('gradient')!.split(' | ')
+    expect(colorPaths).toEqual(expect.arrayContaining(['"promo-bar.discount-bg"', '"promo-bar.surge-text"', '"color.text.inverse"']))
+    expect(gradientPaths).toEqual(expect.arrayContaining(['"promo-bar.surge-bg"', '"promo-bar.top-tag-bg"']))
+    // 颜色/渐变互斥：同一个路径不会同时出现在两个联合里（$type 只能是其中一个）
+    expect(colorPaths.some((p) => gradientPaths.includes(p))).toBe(false)
+    expect(dts).toContain(`export type ColorTokenPath = TokenPathOf<'color'>`)
+    expect(dts).toContain(`export type GradientTokenPath = TokenPathOf<'gradient'>`)
+  })
+
   it('cssVarFromPathSegments 算出的 CSS 变量名与 tokens.json 里对应条目的 cssVar 字段一致（tokens-lite.json 省略了 cssVar，消费方靠这个函数从路径自己算，两者不能对不上）', () => {
     const full = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; cssVar: string }> }
     for (const e of full.tokens) {
@@ -1087,5 +1110,90 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
         button: { height: { $type: 'dimension', $value: '9px', $extensions: { 'com.ddmc': { label: '按钮·高度·v2' } } } },
       },
     }).toThrow(/button\.v2\.json[\s\S]*v2/)
+  })
+})
+
+describe('build：设计变量路径字面量联合类型（P3-R17：TokenPathsByType/TokenPathOf/ColorTokenPath/GradientTokenPath）', () => {
+  // 与 tokens-lite.json 的 byType 用同一份 pathsByType 分组结果（build.ts 里只算一次），这里单独验证
+  // index.d.ts 里生成的字面量联合类型本身——TSX 调用方（如 Tag 的 tone.bg/border/text、gradient）靠它
+  // 在编译期拒绝路径不存在/`$type` 不匹配的取值，见 packages/ui/src/tag/Tag.tsx 与
+  // packages/ui/test/tag-token-path-types.test.ts 的类型级测试。
+  function tokenPathsByTypeFields(dts: string): Map<string, string> {
+    const interfaceMatch = dts.match(/export interface TokenPathsByType \{([^}]*)\}/)
+    if (!interfaceMatch) throw new Error('index.d.ts 里找不到 export interface TokenPathsByType')
+    return new Map(
+      interfaceMatch[1]!
+        .trim()
+        .split('; ')
+        .map((field) => {
+          const idx = field.indexOf(': ')
+          return [field.slice(0, idx), field.slice(idx + 2)] as const
+        }),
+    )
+  }
+
+  const TOKEN_PATH_TYPE_FIXTURE = {
+    'primitive/color.json': {
+      color: {
+        a: { $type: 'color', $value: '#111111', $extensions: { 'com.ddmc': { label: '颜色 A' } }, $description: '测试夹具：路径联合类型——颜色 A' },
+        b: { $type: 'color', $value: '#222222', $extensions: { 'com.ddmc': { label: '颜色 B' } }, $description: '测试夹具：路径联合类型——颜色 B' },
+      },
+    },
+    'semantic/dep.json': {
+      dep: {
+        old: {
+          $type: 'color',
+          $value: '{color.a}',
+          $extensions: { 'com.ddmc': { label: '旧颜色', deprecated: { replacedBy: 'color.a', since: '1.0' } } },
+          $description: '测试夹具：路径联合类型——已弃用颜色仍应留在联合里（迁移期内仍是合法取值）',
+        },
+      },
+    },
+    'component/grad.json': {
+      grad: {
+        main: {
+          $type: 'gradient',
+          $value: [{ color: '#111111', position: 0 }, { color: '#222222', position: 1 }],
+          $extensions: { 'com.ddmc': { label: '渐变', angle: 90 } },
+          $description: '测试夹具：路径联合类型——渐变',
+        },
+      },
+    },
+    'component/dim.json': {
+      dim: {
+        x: { $type: 'dimension', $value: '4px', $extensions: { 'com.ddmc': { label: '尺寸' } }, $description: '测试夹具：路径联合类型——尺寸类不应混进颜色/渐变联合' },
+      },
+    },
+  }
+
+  it('按 $type 分组生成字面量联合：颜色联合含已弃用路径、不含渐变/尺寸路径；渐变/尺寸联合各自只含本类型路径', async () => {
+    await withTmpBuild(TOKEN_PATH_TYPE_FIXTURE, (outDir) => {
+      const dts = readFileSync(join(outDir, 'index.d.ts'), 'utf8')
+      expect(dts).toContain(`export type TokenPathOf<T extends keyof TokenPathsByType> = TokenPathsByType[T]`)
+      expect(dts).toContain(`export type ColorTokenPath = TokenPathOf<'color'>`)
+      expect(dts).toContain(`export type GradientTokenPath = TokenPathOf<'gradient'>`)
+
+      const fields = tokenPathsByTypeFields(dts)
+      expect(fields.get('color')?.split(' | ')).toEqual(expect.arrayContaining(['"color.a"', '"color.b"', '"dep.old"']))
+      expect(fields.get('gradient')).toBe('"grad.main"')
+      expect(fields.get('dimension')).toBe('"dim.x"')
+    })
+  })
+
+  it('$type 完全没有登记颜色/渐变类设计变量时，ColorTokenPath/GradientTokenPath 仍然是合法类型（never），不会因为 TokenPathsByType 缺字段而编译失败', async () => {
+    await withTmpBuild(
+      {
+        'primitive/only-dimension.json': {
+          dim: { y: { $type: 'dimension', $value: '8px', $extensions: { 'com.ddmc': { label: '尺寸 Y' } }, $description: '测试夹具：不含任何颜色/渐变变量' } },
+        },
+      },
+      (outDir) => {
+        const dts = readFileSync(join(outDir, 'index.d.ts'), 'utf8')
+        const fields = tokenPathsByTypeFields(dts)
+        expect(fields.get('color')).toBe('never')
+        expect(fields.get('gradient')).toBe('never')
+        expect(fields.get('dimension')).toBe('"dim.y"')
+      },
+    )
   })
 })
