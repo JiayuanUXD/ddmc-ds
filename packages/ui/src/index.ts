@@ -16,6 +16,7 @@ import { pressableDemos } from './pressable/index.js'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 import { productImageTagDemos } from './product-image-tag/index.js'
 import { quantityControlDemos } from './quantity-control/index.js'
+import { segmentedFilterDemos } from './segmented-filter/index.js'
 import { selectButtonDemos } from './select-button/index.js'
 import { sheetDemos } from './sheet/index.js'
 import { squircleDemos } from './squircle/index.js'
@@ -23,6 +24,7 @@ import { statusBarDemos } from './status-bar/index.js'
 import { stepperDemos } from './stepper/index.js'
 import { switchDemos } from './switch/index.js'
 import { tabBarDemos } from './tab-bar/index.js'
+import { tabsDemos } from './tabs/index.js'
 import { tagDemos } from './tag/index.js'
 import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
@@ -56,6 +58,8 @@ export * from './sheet/index.js'
 export * from './toast/index.js'
 export * from './tab-bar/index.js'
 export * from './location-bar/index.js'
+export * from './tabs/index.js'
+export * from './segmented-filter/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/ui/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -89,4 +93,6 @@ export const demos: Record<string, Demo[]> = {
   Menu: menuDemos,
   TabBar: tabBarDemos,
   LocationBar: locationBarDemos,
+  Tabs: tabsDemos,
+  SegmentedFilter: segmentedFilterDemos,
 }

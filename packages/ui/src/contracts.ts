@@ -31,6 +31,7 @@ import { pressableContract } from './pressable/pressable.contract.js'
 import { priceTextTagContract } from './price-text-tag/price-text-tag.contract.js'
 import { productImageTagContract } from './product-image-tag/product-image-tag.contract.js'
 import { quantityControlContract } from './quantity-control/quantity-control.contract.js'
+import { segmentedFilterContract } from './segmented-filter/segmented-filter.contract.js'
 import { selectButtonContract } from './select-button/select-button.contract.js'
 import { sheetContract } from './sheet/sheet.contract.js'
 import { squircleContract } from './squircle/squircle.contract.js'
@@ -38,6 +39,7 @@ import { statusBarContract } from './status-bar/status-bar.contract.js'
 import { stepperContract } from './stepper/stepper.contract.js'
 import { switchContract } from './switch/switch.contract.js'
 import { tabBarContract } from './tab-bar/tab-bar.contract.js'
+import { tabsContract } from './tabs/tabs.contract.js'
 import { tagContract } from './tag/tag.contract.js'
 import { titleTagContract } from './title-tag/title-tag.contract.js'
 import { toastContract } from './toast/toast.contract.js'
@@ -62,6 +64,7 @@ export {
   priceTextTagContract,
   productImageTagContract,
   quantityControlContract,
+  segmentedFilterContract,
   selectButtonContract,
   sheetContract,
   squircleContract,
@@ -69,6 +72,7 @@ export {
   stepperContract,
   switchContract,
   tabBarContract,
+  tabsContract,
   tagContract,
   titleTagContract,
   toastContract,
@@ -103,4 +107,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   switchContract,
   tabBarContract,
   locationBarContract,
+  tabsContract,
+  segmentedFilterContract,
 ]

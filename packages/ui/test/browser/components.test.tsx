@@ -23,6 +23,8 @@ import { priceTextTagDemos } from '../../src/price-text-tag/index.js'
 import { productImageTagDemos } from '../../src/product-image-tag/index.js'
 import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
 import { quantityControlDemos } from '../../src/quantity-control/index.js'
+import { SegmentedFilter } from '../../src/segmented-filter/SegmentedFilter.js'
+import { segmentedFilterDemos } from '../../src/segmented-filter/index.js'
 import { SelectButton } from '../../src/select-button/SelectButton.js'
 import { selectButtonDemos } from '../../src/select-button/index.js'
 import { squircleDemos } from '../../src/squircle/index.js'
@@ -33,6 +35,8 @@ import { Switch } from '../../src/switch/Switch.js'
 import { switchDemos } from '../../src/switch/index.js'
 import { TabBar } from '../../src/tab-bar/TabBar.js'
 import { tabBarDemos } from '../../src/tab-bar/index.js'
+import { Tabs } from '../../src/tabs/Tabs.js'
+import { tabsDemos } from '../../src/tabs/index.js'
 import { tagDemos } from '../../src/tag/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
@@ -710,6 +714,187 @@ describe('LocationBar 交互', () => {
   })
 })
 
+describe('Tabs 交互（自动激活：task-12-rulings.md 裁决 2，与 TabBar 的手动激活相反）', () => {
+  const ITEMS = [
+    { key: 'detail', label: '详情' },
+    { key: 'params', label: '参数' },
+    { key: 'reviews', label: '评价' },
+  ]
+
+  it('点击 tab 触发 onChange({ key })（对象载荷，不是位置参数）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={onChange} />)
+    await screen.getByRole('tab', { name: '参数' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'params' })
+  })
+
+  it('roving tabindex：只有选中的 tab 可以 Tab 到，其余是 -1', async () => {
+    const screen = await render(<Tabs items={ITEMS} defaultValue="params" aria-label="商品详情标签" onChange={() => {}} />)
+    expect(screen.getByRole('tab', { name: '参数' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('tab', { name: '详情' }).element().getAttribute('tabindex')).toBe('-1')
+    expect(screen.getByRole('tab', { name: '评价' }).element().getAttribute('tabindex')).toBe('-1')
+  })
+
+  it('自动激活：方向键移动焦点的同时切换选中并触发 onChange（与 TabBar 的手动激活相反）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '详情' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: '参数' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'params' })
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(screen.getByRole('tab', { name: '详情' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'detail' })
+  })
+
+  it('越界回绕：焦点在最后一项按 ArrowRight 回绕到第一项，在第一项按 ArrowLeft 回绕到最后一项，都触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Tabs items={ITEMS} defaultValue="reviews" aria-label="商品详情标签" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '评价' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: '详情' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'detail' })
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(screen.getByRole('tab', { name: '评价' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'reviews' })
+  })
+
+  it('Home/End 跳到首/尾项，同样是自动激活的一部分：触发 onChange（与 TabBar 的 Home/End 不触发不同）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Tabs items={ITEMS} defaultValue="params" aria-label="商品详情标签" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '参数' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{End}')
+    expect(screen.getByRole('tab', { name: '评价' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'reviews' })
+    await userEvent.keyboard('{Home}')
+    expect(screen.getByRole('tab', { name: '详情' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'detail' })
+  })
+
+  it('激活后 roving tabindex 跟随新选中项', async () => {
+    const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={() => {}} />)
+    ;(screen.getByRole('tab', { name: '详情' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: '参数' }).element().getAttribute('tabindex')).toBe('0')
+    expect(screen.getByRole('tab', { name: '详情' }).element().getAttribute('tabindex')).toBe('-1')
+  })
+
+  it('竖向：aria-orientation="vertical"，ArrowDown/ArrowUp 移动焦点并选中', async () => {
+    const onChange = vi.fn()
+    const VERTICAL_ITEMS = [
+      { key: 'fruit', label: '新鲜水果' },
+      { key: 'veg', label: '时令蔬菜' },
+      { key: 'meat', label: '肉禽蛋品' },
+    ]
+    const screen = await render(<Tabs orientation="vertical" items={VERTICAL_ITEMS} defaultValue="fruit" aria-label="商品分类" onChange={onChange} />)
+    expect(screen.getByRole('tablist').element().getAttribute('aria-orientation')).toBe('vertical')
+    ;(screen.getByRole('tab', { name: '新鲜水果' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(screen.getByRole('tab', { name: '时令蔬菜' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'veg' })
+    await userEvent.keyboard('{ArrowUp}')
+    expect(screen.getByRole('tab', { name: '新鲜水果' }).element()).toHaveFocus()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'fruit' })
+  })
+
+  it('横向 tab 的真实可交互元素纵向触控热区至少 44px（内容 42px，扩展后达标）', async () => {
+    const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={() => {}} />)
+    const rect = screen.getByRole('tab', { name: '详情' }).element().getBoundingClientRect()
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+
+  it('相邻横向 tab 的触控热区没有重叠（贴边等分列，扩展只发生在纵向）', async () => {
+    const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={() => {}} />)
+    const first = screen.getByRole('tab', { name: '详情' }).element().getBoundingClientRect()
+    const second = screen.getByRole('tab', { name: '参数' }).element().getBoundingClientRect()
+    const overlap = first.right > second.left && second.right > first.left && first.bottom > second.top && second.bottom > first.top
+    expect(overlap).toBe(false)
+  })
+})
+
+describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3，每项是真正的 button）', () => {
+  const ITEMS = [
+    { key: 'default', label: '综合' },
+    { key: 'price', label: '价格', sortable: true },
+    { key: 'sales', label: '销量', sortable: true },
+  ]
+
+  it('点击不同项：切到它并把排序状态复位为 default', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
+    await screen.getByRole('button', { name: '价格' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+  })
+
+  it('aria-pressed 反映选中状态', async () => {
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '综合' })).toHaveAttribute('aria-pressed', 'true')
+    await expect.element(screen.getByRole('button', { name: '价格' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('聚焦后按 Enter 触发（原生 button 天生可键盘激活）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
+    ;(screen.getByRole('button', { name: '价格' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+  })
+
+  it('聚焦后按 Space 也能触发', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
+    ;(screen.getByRole('button', { name: '价格' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+  })
+
+  it('排序循环与 ddds 一致（分段筛选器.tsx 第 48-49 行）：default→ascending→descending→default，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'default' }} onChange={onChange} />)
+
+    await screen.getByRole('button', { name: '价格' }).click()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'price', order: 'ascending' })
+    await expect.element(screen.getByRole('button', { name: '价格，升序' })).toBeInTheDocument()
+
+    await screen.getByRole('button', { name: '价格，升序' }).click()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'price', order: 'descending' })
+    await expect.element(screen.getByRole('button', { name: '价格，降序' })).toBeInTheDocument()
+
+    await screen.getByRole('button', { name: '价格，降序' }).click()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'price', order: 'default' })
+    await expect.element(screen.getByRole('button', { name: '价格' })).toBeInTheDocument()
+    expect(onChange).toHaveBeenCalledTimes(3)
+  })
+
+  it('点击当前选中且不可排序的项：不触发 onChange（原地不动）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
+    await screen.getByRole('button', { name: '综合' }).click()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('切到另一项会打断可排序项的循环：升序状态下点击别的项，排序状态复位为 default', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'ascending' }} onChange={onChange} />)
+    await screen.getByRole('button', { name: '销量' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'sales', order: 'default' })
+  })
+
+  it('真实可交互元素纵向触控热区至少 44px（内容 42px，扩展后达标）', async () => {
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
+    const rect = screen.getByRole('button', { name: '综合' }).element().getBoundingClientRect()
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+
+  it('相邻分段的触控热区没有重叠（等宽分段贴边排列，扩展只发生在纵向）', async () => {
+    const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
+    const first = screen.getByRole('button', { name: '综合' }).element().getBoundingClientRect()
+    const second = screen.getByRole('button', { name: '价格' }).element().getBoundingClientRect()
+    const overlap = first.right > second.left && second.right > first.left && first.bottom > second.top && second.bottom > first.top
+    expect(overlap).toBe(false)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -734,6 +919,8 @@ const demoSets: Array<[string, Demo[]]> = [
   ['switch', switchDemos],
   ['tab-bar', tabBarDemos],
   ['location-bar', locationBarDemos],
+  ['tabs', tabsDemos],
+  ['segmented-filter', segmentedFilterDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
