@@ -190,6 +190,32 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(byPath.get('radius.smoothing')?.themeKey).toBeUndefined()
   })
 
+  it('fix round 1（P3-R11）：motion.duration.* 是 duration 类型，tokens.css 带 ms 单位，dist/figma 仍是纯毫秒数', () => {
+    // 根因回归：改之前 $type 是 "number"、$value 是裸数字 200，tokens.css 输出 "--motion-duration-normal: 200;"
+    // ——不带单位的 200 不是合法的 CSS <time>，拼进 Switch.tsx 的 transition 简写会让整条声明失效，
+    // 过渡永远不生效（Switch.tsx 那一半的修复见 packages/ui 的浏览器测试）。这里锁定 tokens.css 的
+    // 输出必须带 ms 单位。
+    const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+    expect(css).toContain('--motion-duration-fast: 100ms;')
+    expect(css).toContain('--motion-duration-normal: 200ms;')
+    expect(css).toContain('--motion-duration-slow: 250ms;')
+
+    const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
+    const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
+    expect(byPath.get('motion.duration.fast')?.type).toBe('duration')
+    expect(byPath.get('motion.duration.normal')?.type).toBe('duration')
+    expect(byPath.get('motion.duration.slow')?.type).toBe('duration')
+
+    // Figma 变量没有 duration 类型：dist/figma 的三个时长条目必须保持 fix 前的纯数字（毫秒数）、
+    // $type 降级写成 "number"，数值本身不能变——这是「Figma 回写数值不变」的直接证据。
+    const figmaSemantic = JSON.parse(readFileSync(join(outDir, 'figma/semantic.json'), 'utf8')) as {
+      motion: { duration: Record<'fast' | 'normal' | 'slow', { $type: string; $value: unknown }> }
+    }
+    expect(figmaSemantic.motion.duration.fast).toMatchObject({ $type: 'number', $value: 100 })
+    expect(figmaSemantic.motion.duration.normal).toMatchObject({ $type: 'number', $value: 200 })
+    expect(figmaSemantic.motion.duration.slow).toMatchObject({ $type: 'number', $value: 250 })
+  })
+
   it('产物新鲜度：临时构建结果与仓库中提交的 dist/ 逐文件一致（忽略 generatedAt）', () => {
     expect(existsSync(REAL_DIST), '仓库中缺少已提交的 packages/tokens/dist/，请先运行 pnpm tokens:build').toBe(true)
     for (const f of [
@@ -438,6 +464,55 @@ describe('build：文字样式字间距（letterSpacing，阶段 2 任务 5）',
       const plainBlockMatch = indexJs.match(/"plain":\s*\{[^}]*\}/)
       expect(plainBlockMatch?.[0], 'plain 分组应该存在').toBeTruthy()
       expect(plainBlockMatch![0]).not.toContain('LetterSpacing')
+    })
+  })
+})
+
+describe('build：$type "duration"（fix round 1，P3-R11）', () => {
+  // number 类型输出的 CSS 变量是不带单位的裸数字（如 "200"），拼进 CSS <time> 需要的位置（如
+  // transition 简写）不是合法值，浏览器会整条声明一起丢弃。duration 类型必须让 CSS 变量的值本身
+  // 就带单位——与 dimension 类型「$value 直接写 "4px"，cssVar 原样透传」是同一种约定；这里额外验证
+  // DTCG 规范里 { value, unit } 的结构化对象形式也要支持，两种 $value 写法都要能产出合法的 <time>。
+  const DURATION_FIXTURE = {
+    ...OK_COLOR,
+    'semantic/duration-test.json': {
+      duration: {
+        'string-form': {
+          $type: 'duration',
+          $value: '200ms',
+          $extensions: { 'com.ddmc': { label: '测试·时长·字符串形式' } },
+          $description: '测试夹具：$value 直接是带单位的字符串（与 dimension 类型 "4px" 同一种约定）',
+        },
+        'object-form': {
+          $type: 'duration',
+          $value: { value: 200, unit: 'ms' },
+          $extensions: { 'com.ddmc': { label: '测试·时长·DTCG 对象形式' } },
+          // 注意：这段说明文字不能写字面量花括号（如 "{ value, unit }"）——usesDtcg 的别名解析会
+          // 扫描包括 $description 在内的字符串字段找花括号模式，误当成别名引用去解析，构建直接报错
+          // "not defined"（Task 5 报告已经点过这个坑，这里是它在测试夹具里的一次真实复现）。
+          $description: '测试夹具：$value 是 DTCG 规范的结构化对象形式，带 value 与 unit 两个字段',
+        },
+      },
+    },
+  }
+
+  it('tokens.css 里两种 $value 写法都输出带单位的合法 <time>，不是裸数字、也不是 "[object Object]"', async () => {
+    await withTmpBuild(DURATION_FIXTURE, (outDir) => {
+      const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+      expect(css).toContain('--duration-string-form: 200ms;')
+      expect(css).toContain('--duration-object-form: 200ms;')
+      // 回归防呆：不能退化回 number 类型的裸数字输出
+      expect(css).not.toContain('--duration-string-form: 200;')
+      expect(css).not.toContain('--duration-object-form: 200;')
+    })
+  })
+
+  it('tokens.json 的 value 原样保留 $value（供 dist/figma 回写读取原始形式）', async () => {
+    await withTmpBuild(DURATION_FIXTURE, (outDir) => {
+      const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
+      const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
+      expect(byPath.get('duration.string-form')?.value).toBe('200ms')
+      expect(byPath.get('duration.object-form')?.value).toEqual({ value: 200, unit: 'ms' })
     })
   })
 })

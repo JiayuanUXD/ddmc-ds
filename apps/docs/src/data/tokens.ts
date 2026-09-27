@@ -197,7 +197,6 @@ function formatGradientStopPercent(position: number): string {
  * 按取值过滤使用（两处必须用同一份格式化逻辑，否则搜索框里能搜到的文本和页面上看到的文本不一致，
  * 用户会觉得「明明写着这个值，怎么搜不到」）。 */
 export function formatTokenValue(token: TokenEntry): string {
-  if (token.path.startsWith('motion.duration.')) return `${token.value}ms`
   switch (token.type) {
     case 'typography': {
       const v = token.value as TypographyValue
@@ -218,6 +217,10 @@ export function formatTokenValue(token: TokenEntry): string {
     case 'string':
     case 'fontFamily':
     case 'fontWeight':
+    // fix round 1（P3-R11）：duration 类型的 $value 现在直接是带单位的字符串（如 "200ms"，
+    // 与 dimension 类型 "4px" 同一种约定），不再需要像以前 number 类型那样手动拼接 "ms" 后缀——
+    // 那样拼会在这里变成 "200msms"（$value 本身已经带了单位）。
+    case 'duration':
       return String(token.value)
     default:
       return JSON.stringify(token.value)

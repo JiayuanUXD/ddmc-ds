@@ -1215,9 +1215,9 @@ export const values = {
   },
   "motion": {
     "duration": {
-      "fast": 100,
-      "normal": 200,
-      "slow": 250
+      "fast": "100ms",
+      "normal": "200ms",
+      "slow": "250ms"
     },
     "easing": {
       "accelerate": "cubic-bezier(0.4, 0, 1, 1)",
@@ -2421,9 +2421,9 @@ export const values = {
     },
     "motion": {
       "duration": {
-        "fast": 100,
-        "normal": 200,
-        "slow": 250
+        "fast": "100ms",
+        "normal": "200ms",
+        "slow": "250ms"
       },
       "easing": {
         "accelerate": "cubic-bezier(0.4, 0, 1, 1)",

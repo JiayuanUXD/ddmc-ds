@@ -363,6 +363,21 @@ describe('Switch 交互', () => {
     const screen = await render(<Switch aria-label="免打扰模式" />)
     await expect.element(screen.getByRole('switch', { name: '免打扰模式' })).toBeInTheDocument()
   })
+
+  // 回归 fix round 1（P3-R11）：修复前 motion.duration.normal 是不带单位的裸数字，Switch.tsx 拼出
+  // "var(--motion-duration-normal)ms" 不是合法的 CSS <time>，浏览器整条 transition 声明作废，
+  // 计算出的 transitionDuration 永远是 0s——过渡从未真正生效，只是截图看不出来（截图截的是过渡
+  // 结束后的静止态）。这里直接断言计算样式，锁定过渡是真的在跑。
+  it('滑块过渡使用真实的设计变量：transitionDuration 非零、transitionProperty 含 transform', async () => {
+    const screen = await render(<Switch aria-label="消息通知" />)
+    const spans = screen.getByRole('switch', { name: '消息通知' }).element().querySelectorAll('span')
+    // 第二个 span 是滑块（第一个是轨道，见 Switch.tsx「轨道」「滑块」注释）；两者其实共享同一份
+    // transition 字符串，这里按 brief 的要求专门断言滑块。
+    const thumb = spans[1] as HTMLElement
+    const style = getComputedStyle(thumb)
+    expect(style.transitionDuration).not.toBe('0s')
+    expect(style.transitionProperty).toContain('transform')
+  })
 })
 
 const demoSets: Array<[string, Demo[]]> = [

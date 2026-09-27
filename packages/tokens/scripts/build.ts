@@ -225,6 +225,18 @@ function cssValue(value: unknown, type: string, angle?: number): string {
     const t = value as { fontFamily: string; fontSize: string; lineHeight: string; fontWeight: number | string }
     return `${t.fontWeight} ${t.fontSize}/${t.lineHeight} ${t.fontFamily}`
   }
+  // fix round 1（P3-R11）：duration 类型必须让 CSS 变量的值本身带单位（"200ms"），不能是裸数字
+  // "200"——CSS 的 <time> 语法不接受不带单位的数字，拼进 transition 简写会让整条声明失效（曾经
+  // Switch.tsx 的过渡永远不生效就是这个根因）。两种 $value 写法都支持：字符串形式（"200ms"，与
+  // dimension 类型 "4px" 同一种"单位写进字符串里"的约定，本仓库 motion.json 实际用这种）、
+  // DTCG 规范的结构化对象形式（{ value: 200, unit: "ms" }，供以后其它作者按 DTCG 原文写法登记）。
+  if (type === 'duration') {
+    if (typeof value === 'string') return value
+    if (value && typeof value === 'object') {
+      const d = value as { value: number; unit: string }
+      return `${d.value}${d.unit}`
+    }
+  }
   if (typeof value === 'number') return String(value)
   return String(value)
 }
@@ -840,6 +852,24 @@ function insertFigmaToken(root: Record<string, unknown>, path: string[], token: 
   cur[leafKey] = token
 }
 
+/**
+ * duration 类型的取值（字符串 "200ms" 或 DTCG 对象 { value, unit }）换算成纯毫秒数——
+ * Figma 变量没有 duration 类型（P3-R11），回写文件只能把它降级成 Figma 认识的 Number，
+ * 且必须是构建 fix round 1 之前的同一个数字（dist/figma 对这三个变量的数值不能变）。
+ * 只支持 "ms" 单位：仓库里登记的时长目前全部以毫秒为单位（如 motion.duration.normal 的 $value
+ * 是 "200ms"），出现别的单位或无法识别的形式时直接报错，而不是静默吞掉换算错误。
+ */
+function msFromDuration(value: unknown, path: string): number {
+  if (typeof value === 'string') {
+    const m = /^(-?\d+(?:\.\d+)?)ms$/.exec(value.trim())
+    if (m) return Number(m[1])
+  } else if (value && typeof value === 'object') {
+    const d = value as { value?: unknown; unit?: unknown }
+    if (typeof d.value === 'number' && d.unit === 'ms') return d.value
+  }
+  throw new Error(`设计变量 ${path} 是 duration 类型，但取值 ${JSON.stringify(value)} 无法换算成毫秒数（Figma 回写只支持 "<数字>ms" 字符串或 { value, unit: "ms" } 对象形式）`)
+}
+
 export function buildFigmaWriteback(
   entries: TokenEntry[],
   rawByPath: Map<string, { original?: { $value?: unknown } }>,
@@ -863,12 +893,20 @@ export function buildFigmaWriteback(
     // 读的是 e.value，跟这里读的 rawValue 是两条独立的路径，互不影响）；但原样写进 Figma/DTCG 回写
     // 文件会产出不合规的导出。只在这一步把超过 1 的 position 截断成 1，其它字段（颜色、没超过 1
     // 的色标）原样保留——源文件的 $description 里已经为这两个变量补了一条说明这个截断的注记。
+    //
+    // fix round 1（P3-R11）：duration 同样需要在这一步特殊处理——Figma 变量没有 duration 类型，
+    // $value 降级成纯毫秒数（msFromDuration），$type 也跟着降级成 Figma 认识的 "number"（见下面
+    // figmaType），两者都只影响这一份回写文件，不影响 tokens.css/tokens.json 里 duration 类型
+    // 本身（那两处仍然是真正的 "duration" + 带单位字符串，供 CSS 消费）。
     const figmaValue =
       e.type === 'gradient' && Array.isArray(rawValue)
         ? (rawValue as GradientStop[]).map((s) => (s.position > 1 ? { ...s, position: 1 } : s))
-        : rawValue
+        : e.type === 'duration'
+          ? msFromDuration(rawValue, e.path)
+          : rawValue
+    const figmaType = e.type === 'duration' ? 'number' : e.type
 
-    const token: Record<string, unknown> = { $type: e.type, $value: figmaValue }
+    const token: Record<string, unknown> = { $type: figmaType, $value: figmaValue }
     if (e.description) token.$description = e.description
     const ext: Record<string, unknown> = { label: e.label, provisional: e.provisional, figmaPath: e.figmaPath }
     if (e.type === 'gradient') {

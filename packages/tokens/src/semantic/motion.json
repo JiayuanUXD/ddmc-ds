@@ -2,37 +2,37 @@
   "motion": {
     "duration": {
       "fast": {
-        "$type": "number",
-        "$value": 100,
+        "$type": "duration",
+        "$value": "100ms",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·快",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds「按钮」组件按下反馈 `transition-opacity duration-100`（src/components/按钮/按钮.tsx 第 71 行），用于按下态、图标切换等即时反馈"
+        "$description": "阶段方案 §4.1 要求补充。依据：ddds「按钮」组件按下反馈 `transition-opacity duration-100`（src/components/按钮/按钮.tsx 第 71 行），用于按下态、图标切换等即时反馈。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 100，输出的 CSS 变量因此不是合法的 <time>，拼进 transition 简写会让整条声明失效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       },
       "normal": {
-        "$type": "number",
-        "$value": 200,
+        "$type": "duration",
+        "$value": "200ms",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·正常",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds 多处过渡取此值——「开关」背景色与滑块位移均为 200ms（src/components/开关/开关.tsx 第 54、69 行）、「金刚位」翻页 200ms（第 144 行）、「二级页」标题栏底色渐变 200ms（page-engine/templates/二级页.tsx 第 46、79 行）；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡"
+        "$description": "阶段方案 §4.1 要求补充。依据：ddds 多处过渡取此值——「开关」背景色与滑块位移均为 200ms（src/components/开关/开关.tsx 第 54、69 行）、「金刚位」翻页 200ms（第 144 行）、「二级页」标题栏底色渐变 200ms（page-engine/templates/二级页.tsx 第 46、79 行）；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 200，Switch 组件消费时拼出 `var(--motion-duration-normal)ms`，不是合法的 CSS <time>，过渡因此永远不生效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       },
       "slow": {
-        "$type": "number",
-        "$value": 250,
+        "$type": "duration",
+        "$value": "250ms",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·慢",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。单位毫秒。依据：ddds「半屏面板」遮罩淡入淡出与面板滑入均为 .25s（page-engine/templates/半屏面板.tsx 第 38、45 行）、「一级页」吸顶标题栏淡入 .25s（page-engine/templates/一级页.tsx 第 91 行）；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效"
+        "$description": "阶段方案 §4.1 要求补充。依据：ddds「半屏面板」遮罩淡入淡出与面板滑入均为 .25s（page-engine/templates/半屏面板.tsx 第 38、45 行）、「一级页」吸顶标题栏淡入 .25s（page-engine/templates/一级页.tsx 第 91 行）；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 250，输出的 CSS 变量因此不是合法的 <time>；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       }
     },
     "easing": {

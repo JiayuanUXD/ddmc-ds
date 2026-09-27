@@ -57,7 +57,12 @@ export function Switch({ size = 'large', checked, defaultChecked = false, disabl
     onChange?.(next)
   }
 
-  const transition = `background-color ${vars.motion.duration.normal}ms ${vars.motion.easing.standard}, transform ${vars.motion.duration.normal}ms ${vars.motion.easing.standard}`
+  // fix round 1（P3-R11）：不能再手动拼 "ms" 后缀——vars.motion.duration.normal 是
+  // "var(--motion-duration-normal)"，以前拼成 "var(--motion-duration-normal)ms" 不是合法的
+  // CSS <time>（--motion-duration-normal 那时是不带单位的裸数字 200），过渡因此永远不生效。
+  // 现在 --motion-duration-normal 本身就是 "200ms"（duration 类型，见 motion.json），直接引用
+  // 变量即可，不需要、也不能再补单位后缀。
+  const transition = `background-color ${vars.motion.duration.normal} ${vars.motion.easing.standard}, transform ${vars.motion.duration.normal} ${vars.motion.easing.standard}`
 
   return (
     <button

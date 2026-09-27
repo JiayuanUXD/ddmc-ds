@@ -4,7 +4,7 @@
 // 这样才能让人感受到"选了不同的时长/缓动，动画看起来有什么不同"。
 import { Pressable } from '@ddmc-ds/ui'
 import { useState } from 'react'
-import { motionTokens, sizeTokens } from '../../data/tokens.js'
+import { formatTokenValue, motionTokens, sizeTokens } from '../../data/tokens.js'
 import { TokenRow } from './TokenRow.js'
 
 const durationTokens = motionTokens.filter((t) => t.path.startsWith('motion.duration.'))
@@ -33,7 +33,10 @@ function MotionDemo() {
           >
             {durationTokens.map((t) => (
               <option key={t.path} value={t.path}>
-                {t.label}（{String(t.value)}ms）
+                {/* fix round 1（P3-R11）：t.value 现在已经是带单位的字符串（如 "200ms"），
+                    不能再手动拼 "ms" 后缀，否则会显示成 "200msms"——formatTokenValue 是
+                    唯一的格式化入口，这里复用它而不是自己再写一遍 String(t.value) */}
+                {t.label}（{formatTokenValue(t)}）
               </option>
             ))}
           </select>
@@ -63,7 +66,10 @@ function MotionDemo() {
             width: boxSize ? `var(${boxSize.cssVar})` : undefined,
             height: boxSize ? `var(${boxSize.cssVar})` : undefined,
             transitionProperty: 'width, height',
-            transitionDuration: duration ? `calc(var(${duration.cssVar}) * 1ms)` : undefined,
+            // fix round 1（P3-R11）：以前 --motion-duration-* 是不带单位的裸数字，这里用
+            // calc(var(...) * 1ms) 把它换算成合法的 <time>；现在 CSS 变量本身就带 ms 单位
+            // （duration 类型），直接引用即可，calc 换算已经不需要、也会算出双重单位的非法值。
+            transitionDuration: duration ? `var(${duration.cssVar})` : undefined,
             transitionTimingFunction: easing ? `var(${easing.cssVar})` : undefined,
           }}
         />
