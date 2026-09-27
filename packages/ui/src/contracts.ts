@@ -22,6 +22,7 @@ import { dialogContract } from './dialog/dialog.contract.js'
 import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
+import { imageViewerContract } from './image-viewer/image-viewer.contract.js'
 import { inputContract } from './input/input.contract.js'
 import { keyboardContract } from './keyboard/keyboard.contract.js'
 import { locationBarContract } from './location-bar/location-bar.contract.js'
@@ -59,6 +60,7 @@ export {
   frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
+  imageViewerContract,
   inputContract,
   keyboardContract,
   locationBarContract,
@@ -121,4 +123,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   textAreaContract,
   keyboardContract,
   swiperContract,
+  imageViewerContract,
 ]

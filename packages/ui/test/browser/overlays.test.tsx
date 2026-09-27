@@ -7,6 +7,9 @@ import { render } from 'vitest-browser-react'
 import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../src/device/index.js'
 import { Dialog } from '../../src/dialog/Dialog.js'
 import { dialogContract, dialogDemos } from '../../src/dialog/index.js'
+import { ImageViewer } from '../../src/image-viewer/ImageViewer.js'
+import type { ImageViewerRef } from '../../src/image-viewer/ImageViewer.js'
+import { imageViewerContract, imageViewerDemos } from '../../src/image-viewer/index.js'
 import { Menu } from '../../src/menu/Menu.js'
 import { menuContract, menuDemos } from '../../src/menu/index.js'
 import { Sheet } from '../../src/sheet/Sheet.js'
@@ -444,6 +447,146 @@ describe('Menu（菜单）', () => {
   })
 })
 
+describe('ImageViewer（图片查看器）', () => {
+  // 1x1 透明 GIF：测试只关心打开/关闭/切换等交互行为，不关心图片是否真的加载成功，用数据 URI
+  // 避免真实网络请求（浏览器测试环境里请求一个假 URL 会产生真实的网络失败噪音）。
+  const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7'
+
+  it('打开时观测标记与 antd 弹层内容都是设备容器的后代', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    const device = document.querySelector('[data-ddmc-device]')
+    expect(device).not.toBeNull()
+
+    const marker = device!.querySelector(`[data-ddmc-component="${imageViewerContract.name}"]`)
+    expect(marker).not.toBeNull()
+    expect(marker!.getAttribute('data-ddmc-version')).toBe(imageViewerContract.version)
+
+    expect(device!.querySelector('.adm-image-viewer-content')).not.toBeNull()
+  })
+
+  it('点击关闭按钮触发 onClose', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    await screen.getByRole('button', { name: '关闭' }).click()
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('点击遮罩触发 onClose', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    const mask = document.querySelector('.adm-mask')
+    expect(mask).not.toBeNull()
+    ;(mask as HTMLElement).click()
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('Escape 触发 onClose', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('打开时焦点移入关闭按钮，关闭后焦点回到打开前聚焦的元素', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>查看大图</button>
+          <ImageViewer visible={open} images={[PIXEL]} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    const trigger = screen.getByRole('button', { name: '查看大图' })
+
+    await trigger.click()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => document.activeElement).toBe(trigger.element())
+  })
+
+  it('切换图片：ref.swipeTo 触发 onIndexChange，antd 内置的 N/M 计数器文案跟着变化', async () => {
+    const onIndexChange = vi.fn()
+    const viewerRef: { current: ImageViewerRef | null } = { current: null }
+    await render(
+      <DeviceProvider>
+        <ImageViewer ref={viewerRef} visible images={[PIXEL, PIXEL, PIXEL]} onClose={() => {}} onIndexChange={onIndexChange} />
+      </DeviceProvider>,
+    )
+
+    await expect.element(page.getByText('1 / 3')).toBeInTheDocument()
+
+    viewerRef.current!.swipeTo(1)
+    expect(onIndexChange).toHaveBeenCalledWith(1)
+    await expect.element(page.getByText('2 / 3')).toBeInTheDocument()
+  })
+
+  it('单图时不显示 antd 内置的 N/M 计数器', async () => {
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={() => {}} />
+      </DeviceProvider>,
+    )
+
+    const indicator = document.querySelector('.adm-image-viewer-indicator')
+    expect(indicator).not.toBeNull()
+    expect(getComputedStyle(indicator as Element).display).toBe('none')
+  })
+
+  it('每次打开都跳到 defaultIndex（重新打开不会停留在上一次关闭前滑到的位置）', async () => {
+    // antd-mobile 的 MultiImageViewer 组件本身在 visible=false 期间不会卸载（与 Sheet/Popup 同样的
+    // 常驻挂载模式），它内部的当前索引状态只在挂载时读取一次 defaultIndex——这条用例验证 ImageViewer
+    // 自己补的"每次 visible 变 true 都显式跳回 defaultIndex" 效果（见 ImageViewer.tsx 对应注释）。
+    const viewerRef: { current: ImageViewerRef | null } = { current: null }
+    function Host() {
+      const [open, setOpen] = useState(true)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>重新打开</button>
+          <ImageViewer ref={viewerRef} visible={open} images={[PIXEL, PIXEL, PIXEL]} defaultIndex={0} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    await expect.element(page.getByText('1 / 3')).toBeInTheDocument()
+
+    // 先滑到第 2 张，再关闭、重新打开
+    viewerRef.current!.swipeTo(1)
+    await expect.element(page.getByText('2 / 3')).toBeInTheDocument()
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await screen.getByRole('button', { name: '重新打开' }).click()
+
+    await expect.element(page.getByText('1 / 3')).toBeInTheDocument()
+  })
+})
+
 describe('DeviceProvider 多实例挂载', () => {
   it('卸载最近挂载的容器后恢复为仍在挂载中的上一个容器；全部卸载后回退到 document.body', async () => {
     const a = await render(
@@ -627,6 +770,16 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
       await page.viewport(375, 812)
       const screen = await render(<>{demo.render()}</>)
       await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}`)
+    })
+  }
+
+  // ImageViewer 同 Dialog/Menu：常规 React 渲染路径（antd-mobile 的 getContainer 在有 DOM 的浏览器
+  // 环境下走 createPortal），示例已经把 visible 固定传 true，不需要 Toast 那条 expect.poll 等待步骤。
+  for (const demo of imageViewerDemos) {
+    it(`image-viewer：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}`)
     })
   }
 })

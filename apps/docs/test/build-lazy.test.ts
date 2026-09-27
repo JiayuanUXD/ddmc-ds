@@ -95,6 +95,14 @@
 // 首屏入口从 740379 字节变为 740314 字节（-65 字节，移除了原来临时拼在示例里的内联样式代码，比
 // 新增的 Input 引用本身更小——Input 模块已经因为自己的契约注册被打进首屏，这里只是多一条引用边，
 // 不是新增一份模块体积），仍在 74.4 万以内，阈值不变。
+//
+// 阶段 3 任务 13b（Swiper、ImageViewer）上调至 74.8 万：新增 Swiper（2 个变体）、ImageViewer
+// （2 个变体）两个 antd 封装组件的契约经 `@ddmc-ds/ui` 的契约清单被文档站首屏间接引用，实测首屏
+// 入口从 740314 字节增长到 744193 字节（+3879 字节），与前面几轮新增组件时的量级一致，是同一类
+// "新增真实组件的文档内容"合法体积增长——两个组件的实现本身（antd-mobile、CSS）只出现在按需加载
+// 的 ComponentPage/预览 chunk，不在首屏（本文件下方的反向检查断言首屏不直接包含 antd-mobile，
+// 本轮重新跑过，通过）。74.8 万在实测值 744193 上留了约 3807 字节余量，延续之前"留约 3350-4200
+// 字节应对正常波动"的做法，不是精确到字节的整数凑数。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -103,7 +111,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 744_000
+const ENTRY_BUDGET_BYTES = 748_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

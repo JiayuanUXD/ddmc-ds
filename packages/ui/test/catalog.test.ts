@@ -14,7 +14,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { contracts, demos } from '../src/index.js'
 
-const PORTAL_BASED = new Set(['Sheet', 'Toast', 'Dialog', 'Menu'])
+const PORTAL_BASED = new Set(['Sheet', 'Toast', 'Dialog', 'Menu', 'ImageViewer'])
 
 /**
  * 递归收集一棵 React 元素树里、任意层级上取值为函数的 prop 名集合（契约 v2 需求 4：回调组件的

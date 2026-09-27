@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { contracts, demos } from '../../src/index.js'
 
-const PORTAL_BASED = ['Sheet', 'Toast', 'Dialog', 'Menu'] as const
+const PORTAL_BASED = ['Sheet', 'Toast', 'Dialog', 'Menu', 'ImageViewer'] as const
 
-describe('组件目录（浏览器）：Sheet/Toast/Dialog/Menu 的每个示例渲染出携带契约观测标记的元素', () => {
+describe('组件目录（浏览器）：Sheet/Toast/Dialog/Menu/ImageViewer 的每个示例渲染出携带契约观测标记的元素', () => {
   for (const name of PORTAL_BASED) {
     const contract = contracts.find((c) => c.name === name)!
     for (const demo of demos[name] ?? []) {

@@ -465,6 +465,9 @@
 @utility z-dropdown {
   z-index: var(--z-dropdown);
 }
+@utility z-image-viewer {
+  z-index: var(--z-image-viewer);
+}
 @utility z-overlay {
   z-index: var(--z-overlay);
 }

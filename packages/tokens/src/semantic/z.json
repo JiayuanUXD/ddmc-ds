@@ -66,6 +66,17 @@
       },
       "$description": "阶段 3 任务 10 补充的弹窗层级：取值介于 z.sheet（200）与 z.toast（300）之间——弹窗（如从半屏面板内触发的二次确认）需要能盖住半屏面板，但仍低于轻提示（sheet/rules.md「层级」一节已确立 Toast 始终位于最上层的策略，弹窗延续同一策略，不单独盖过 Toast）。ddds 弹窗.tsx 第 135 行的内联 zIndex:1000 与这套语义层级无对应关系，同 z.base 等既有变量的说明"
     },
+    "image-viewer": {
+      "$type": "number",
+      "$value": 260,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·图片查看器",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 13b 补充的全屏看图层级：取值介于 z.dialog（250）与 z.toast（300）之间——ImageViewer 是覆盖整个设备容器的全屏浮层，语义上应该盖过弹窗/半屏面板等局部浮层，但仍延续 Toast 始终位于最上层的既有策略（sheet/rules.md「层级」一节），不盖过 Toast。ddds 没有对应的全屏看图组件，这里没有可比对的内联 z-index，同 z.base 等既有变量的说明"
+    },
     "toast": {
       "$type": "number",
       "$value": 300,

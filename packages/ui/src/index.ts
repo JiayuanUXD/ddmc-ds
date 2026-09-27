@@ -7,6 +7,7 @@ import { dialogDemos } from './dialog/index.js'
 import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
+import { imageViewerDemos } from './image-viewer/index.js'
 import { inputDemos } from './input/index.js'
 import { keyboardDemos } from './keyboard/index.js'
 import { locationBarDemos } from './location-bar/index.js'
@@ -68,6 +69,7 @@ export * from './location-bar/index.js'
 export * from './tabs/index.js'
 export * from './segmented-filter/index.js'
 export * from './swiper/index.js'
+export * from './image-viewer/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/ui/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -107,4 +109,5 @@ export const demos: Record<string, Demo[]> = {
   TextArea: textAreaDemos,
   Keyboard: keyboardDemos,
   Swiper: swiperDemos,
+  ImageViewer: imageViewerDemos,
 }

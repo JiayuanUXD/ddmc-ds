@@ -1,0 +1,59 @@
+/*
+ * ImageViewer：antd-mobile ImageViewer.Multi 的包装层样式。
+ *
+ * antd-mobile 的 image-viewer.js（ImageViewer/MultiImageViewer 两个组件的源码）在
+ * `React.createElement(Mask, {...})` 时手工列了一份固定属性表（visible/afterClose/className/
+ * onMaskClick/disableBodyScroll/opacity/destroyOnClose），没有 `...props` 展开——与 Dialog 自研
+ * 决策证据 2（dialog.js 同样手工列属性表）同一个模式，区别是 ImageViewer 这里唯一能生效的透传入口
+ * 是 `classNames.mask`/`classNames.body`（分别落在 `.adm-mask`/`.adm-image-viewer-content` 这两个
+ * 真实节点上，与 antd 自己的类名并列，不是新包一层），因此下面两条规则都是"落在 antd 已有节点上的
+ * 复合选择器"，不是"改内部结构"。
+ */
+
+/* .adm-mask 默认 position:fixed（相对浏览器视口），覆盖为 absolute + inset:0，相对 DeviceProvider
+ * 的设备容器定位/裁切——getContainer 已经把内容挂载到设备容器，但 CSS 层的 position 需要单独纠正，
+ * 与 sheet.css 的 .adm-popup.ddmc-sheet 同理。--z-index 同样是 .adm-mask 自己在这个节点上重新声明
+ * 的变量（默认落到 --adm-mask-z-index 的兜底值 1000），必须用同一个节点上的复合选择器覆盖，写在
+ * 祖先节点上不生效（swiper.css 记录过同一个坑，这里是同一个技术点、不同组件）。 */
+.adm-mask.ddmc-image-viewer {
+  position: absolute;
+  inset: 0;
+  --z-index: var(--z-image-viewer);
+}
+
+/* .adm-image-viewer-content 默认 width:100vw / height:100vh（相对浏览器视口，不是相对它的父节点
+ * .adm-mask-content）——.adm-mask 虽然已经被上面那条规则改成了相对设备容器 absolute+inset:0
+ * 定位，容器内部这一层用视口单位撑出的 100vw/100vh 仍然会按浏览器窗口大小渲染，超出 375×812 的
+ * 设备容器边界（.adm-mask 自己没有 overflow:hidden，超出的内容不会被裁掉，只是布局上跑到设备容器
+ * 之外）——footer 里的关闭按钮因此可能被撑到设备容器可视区域以外，点不到（浏览器测试用 Playwright
+ * 的可操作性检查会等它进入视口，等不到就超时，正是这样测出来的）。覆盖成 100%，相对的是
+ * .adm-mask-content（一个没有显式宽高的普通块级元素，会撑满 .adm-mask 已经限定好的 375×812）。
+ * 用复合选择器（.adm-image-viewer-content.ddmc-image-viewer-body，两个类名）而不是单独
+ * .ddmc-image-viewer-body：两条规则的选中对象是同一个节点（classNames.body 与 antd 自己的
+ * "adm-image-viewer-content" 类名并列合并在一起，不是新包一层），单类名选择器和 antd 自己的单类名
+ * 选择器特异性相同，覆盖结果会依赖两份样式表谁先被打包/加载；复合选择器的特异性更高，不依赖顺序，
+ * 与 sheet.css 的 `.adm-popup.ddmc-sheet` 同理。
+ *
+ * 光改这一条还不够：`.adm-image-viewer-content` 的父节点 `.adm-mask-content`（Mask.js 内部渲染，
+ * 没有任何 className 透传入口，只能靠这里的祖先选择器够到）自己没有设置任何高度
+ * （node_modules/antd-mobile/es/components/mask/mask.css 里 `.adm-mask-content` 只有
+ * `z-index: 1`），也不是绝对定位——一个 `height:auto` 的静态定位元素不会自动撑满父节点剩余空间，
+ * 会按内容高度收缩。`.adm-image-viewer-content` 的 `height:100%` 因此仍然拿不到可解析的百分比
+ * 参照对象（同 swiper.css 记录的"包装层不撑满、导致内容塌缩"是同一类问题，这次是 antd 自己内部
+ * 缺了一层，不是我们插入的包装层缺了）。单独给 `.adm-mask-content` 补一条 `height:100%`
+ * ——这条不需要复合选择器：antd 自己的样式表从未给 `.adm-mask-content` 设置过 height，
+ * 不存在"同一节点上谁的规则更靠后生效"的特异性竞争。 */
+.ddmc-image-viewer .adm-mask-content {
+  height: 100%;
+}
+
+.adm-image-viewer-content.ddmc-image-viewer-body {
+  width: 100%;
+  height: 100%;
+}
+
+/* 只有 1 张图片（单图场景）时隐藏 antd 内置的 "N / M" 计数器：只有一张、没有"切换到第几张"这个
+ * 概念，显示"1 / 1"没有信息量。ddds 没有对应证据，这是纯粹的可用性判断，不涉及任何写死数值。 */
+.ddmc-image-viewer-body-single .adm-image-viewer-indicator {
+  display: none;
+}
