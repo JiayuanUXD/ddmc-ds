@@ -5,7 +5,7 @@ describe('contracts（不依赖 antd-mobile/CSS 的 node 安全入口，@ddmc-ds
   it('包含全部组件的契约，包括 Sheet 与 Toast', () => {
     const names = contracts.map((c) => c.name).sort()
     expect(names).toEqual(
-      ['Badge', 'Button', 'Cell', 'HomeIndicator', 'Icon', 'NavBar', 'Pressable', 'Sheet', 'Squircle', 'StatusBar', 'Tag', 'TitleTag', 'Toast'].sort(),
+      ['Badge', 'Button', 'CartButton', 'Cell', 'HomeIndicator', 'Icon', 'NavBar', 'Pressable', 'Sheet', 'Squircle', 'StatusBar', 'Tag', 'TitleTag', 'Toast'].sort(),
     )
   })
 

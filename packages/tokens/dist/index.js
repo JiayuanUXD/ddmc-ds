@@ -25,7 +25,12 @@ export const vars = {
     "labelMd": "var(--button-label-md)"
   },
   "cartButton": {
-    "nightOverlay": "var(--cart-button-night-overlay)"
+    "disabledFill": "var(--cart-button-disabled-fill)",
+    "nightOverlay": "var(--cart-button-night-overlay)",
+    "oosStroke": "var(--cart-button-oos-stroke)",
+    "sizeLarge": "var(--cart-button-size-large)",
+    "sizeMedium": "var(--cart-button-size-medium)",
+    "sizeSmall": "var(--cart-button-size-small)"
   },
   "cell": {
     "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
@@ -624,7 +629,12 @@ export const values = {
     }
   },
   "cartButton": {
-    "nightOverlay": "rgba(255,255,255,0.5)"
+    "disabledFill": "#CCCCCC",
+    "nightOverlay": "rgba(255,255,255,0.5)",
+    "oosStroke": "#DCDCDC",
+    "sizeLarge": "26px",
+    "sizeMedium": "22px",
+    "sizeSmall": "18px"
   },
   "cell": {
     "avatarPlaceholderBg": "#353535"
@@ -2836,7 +2846,12 @@ export const values = {
       }
     },
     "cartButton": {
-      "nightOverlay": "rgba(255,255,255,0.5)"
+      "disabledFill": "#CCCCCC",
+      "nightOverlay": "rgba(255,255,255,0.5)",
+      "oosStroke": "#DCDCDC",
+      "sizeLarge": "26px",
+      "sizeMedium": "22px",
+      "sizeSmall": "18px"
     },
     "cell": {
       "avatarPlaceholderBg": "#353535"

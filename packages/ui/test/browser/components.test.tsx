@@ -4,6 +4,8 @@ import { render } from 'vitest-browser-react'
 import { badgeDemos } from '../../src/badge/index.js'
 import { Button } from '../../src/button/Button.js'
 import { buttonDemos } from '../../src/button/index.js'
+import { CartButton } from '../../src/cart-button/CartButton.js'
+import { cartButtonDemos } from '../../src/cart-button/index.js'
 import { cellDemos } from '../../src/cell/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
@@ -74,6 +76,54 @@ describe('Pressable 交互', () => {
   })
 })
 
+describe('CartButton 交互', () => {
+  it('点击触发 onPress（默认态：加入购物车）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton onPress={onPress} />)
+    await screen.getByRole('button', { name: '加入购物车' }).click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Enter 触发 onPress（原生 button 天生可聚焦、可键盘激活）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton onPress={onPress} />)
+    ;(screen.getByRole('button', { name: '加入购物车' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('聚焦后按 Space 触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton onPress={onPress} />)
+    ;(screen.getByRole('button', { name: '加入购物车' }).element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('state="disabled" 时点击不触发 onPress（原生 disabled 按钮本身就不派发 click）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton state="disabled" onPress={onPress} />)
+    // force：绕过 Playwright 的可操作性检查，直接派发点击——验证浏览器对原生 disabled 按钮
+    // 本身就不派发 click 事件（而不仅仅是测试工具跳过了点击）
+    await screen.getByRole('button', { name: '加入购物车' }).click({ force: true })
+    expect(onPress).not.toHaveBeenCalled()
+  })
+
+  it('state="out-of-stock" 时仍然可点击（订阅到货提醒，不是禁用），无障碍名称变为"到货提醒"', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton state="out-of-stock" onPress={onPress} />)
+    await screen.getByRole('button', { name: '到货提醒' }).click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('aria-label 可覆盖默认的无障碍名称', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<CartButton aria-label="加购到我的收藏夹" onPress={onPress} />)
+    await screen.getByRole('button', { name: '加购到我的收藏夹' }).click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -86,6 +136,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['icon', iconDemos],
   ['squircle', squircleDemos],
   ['badge', badgeDemos],
+  ['cart-button', cartButtonDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

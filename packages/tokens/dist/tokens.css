@@ -15,7 +15,12 @@
   --blur-glass: 9.7px;
   --button-danger-gradient-bg: linear-gradient(90deg, #FF3133 0%, #EC1212 100%);
   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --cart-button-disabled-fill: #CCCCCC;
   --cart-button-night-overlay: rgba(255,255,255,0.5);
+  --cart-button-oos-stroke: #DCDCDC;
+  --cart-button-size-large: 26px;
+  --cart-button-size-medium: 22px;
+  --cart-button-size-small: 18px;
   --cell-avatar-placeholder-bg: #353535;
   --color-bg-brand: #00B740;
   --color-bg-brand-subtle: #F2FBF5;

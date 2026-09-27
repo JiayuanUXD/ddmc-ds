@@ -1,6 +1,7 @@
 import type { Demo } from './contract/index.js'
 import { badgeDemos } from './badge/index.js'
 import { buttonDemos } from './button/index.js'
+import { cartButtonDemos } from './cart-button/index.js'
 import { cellDemos } from './cell/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
@@ -18,6 +19,7 @@ export * from './icon/index.js'
 export * from './squircle/index.js'
 export * from './badge/index.js'
 export * from './button/index.js'
+export * from './cart-button/index.js'
 export * from './pressable/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
@@ -38,6 +40,7 @@ export const demos: Record<string, Demo[]> = {
   Squircle: squircleDemos,
   Badge: badgeDemos,
   Button: buttonDemos,
+  CartButton: cartButtonDemos,
   Pressable: pressableDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
