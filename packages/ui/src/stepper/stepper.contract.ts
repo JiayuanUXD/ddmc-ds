@@ -34,7 +34,7 @@ export const stepperContract = defineContract({
     max: z.number().optional().meta({
       label: '最大值',
       description:
-        '默认 99；到达这个值时加号禁用（ddds「无法增加」状态）。ddds 本身没有内置上限（由外部状态驱动，见 rules.md），这里给一个通用默认值，调用方应按业务库存/上限覆盖',
+        '默认无上限（ddds 本身没有内置上限，由外部状态驱动，见 rules.md，没有可参照的默认值依据）；传入后到达这个值时加号禁用（ddds「无法增加」状态），调用方应按业务库存/上限显式传入',
     }),
     step: z.number().optional().meta({
       label: '步长',

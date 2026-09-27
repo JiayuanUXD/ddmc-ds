@@ -17,7 +17,7 @@ export interface StepperProps {
   defaultValue?: number
   /** 最小值，默认 1；到达时减号禁用（ddds「无法减少」状态） */
   min?: number
-  /** 最大值，默认 99；到达时加号禁用（ddds「无法增加」状态） */
+  /** 最大值，默认无上限（ddds 没有内置上限依据）；传入后到达时加号禁用（ddds「无法增加」状态） */
   max?: number
   /** 步长，默认 1 */
   step?: number
@@ -136,7 +136,7 @@ function SmallStepper({
  * 禁用，见 rules.md）。ddds 本身没有内置 value/min/max（由外部状态驱动，见 步进器 rules.md），
  * 这里补齐受控/非受控与钳制语义（裁决 3）。
  */
-export function Stepper({ size = 'large', value, defaultValue, min = 1, max = 99, step = 1, disabled = false, onChange, className }: StepperProps) {
+export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, className }: StepperProps) {
   const [internal, setInternal] = useState(() => clampStepperValue(defaultValue ?? min, min, max))
   const isControlled = value !== undefined
   const current = clampStepperValue(isControlled ? value : internal, min, max)

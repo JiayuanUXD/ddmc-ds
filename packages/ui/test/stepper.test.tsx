@@ -53,6 +53,12 @@ describe('Stepper（SSR 渲染：controlled/uncontrolled、四态、大小两型
     expect(html).toContain('>1<')
   })
 
+  it('不传 max 时没有上限：很大的 value 不会被钳制，加号也不会被禁用（fix round 1 #2）', () => {
+    const html = renderToStaticMarkup(<Stepper value={1000000} onChange={() => {}} />)
+    expect(html).toContain('>1000000<')
+    expect(buttonAttrs(html, '增加')).not.toMatch(disabledRe)
+  })
+
   describe('四态：默认 / 无法减少 / 无法增加 / 禁用', () => {
     it('默认态：加减都不禁用', () => {
       const html = renderToStaticMarkup(<Stepper value={5} onChange={() => {}} />)
