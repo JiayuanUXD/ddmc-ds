@@ -194,7 +194,6 @@ export const vars = {
     "badgeText": "var(--location-bar-badge-text)",
     "siteText": "var(--location-bar-site-text)",
     "stationBadgeBg": "var(--location-bar-station-badge-bg)",
-    "welfareGradient": "var(--location-bar-welfare-gradient)",
     "welfareStampText": "var(--location-bar-welfare-stamp-text)",
     "welfareStampTextLetterSpacing": "var(--location-bar-welfare-stamp-text-letter-spacing)"
   },
@@ -1260,16 +1259,6 @@ export const values = {
       "fontWeight": 400
     },
     "stationBadgeBg": "rgba(255,255,255,0.3)",
-    "welfareGradient": [
-      {
-        "color": "#FFF5F5",
-        "position": 0
-      },
-      {
-        "color": "#FFD6D6",
-        "position": 1
-      }
-    ],
     "welfareStampText": {
       "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
       "fontSize": "6.5px",
@@ -3261,16 +3250,6 @@ export const values = {
         "fontWeight": 400
       },
       "stationBadgeBg": "rgba(255,255,255,0.3)",
-      "welfareGradient": [
-        {
-          "color": "#FFF5F5",
-          "position": 0
-        },
-        {
-          "color": "#FFD6D6",
-          "position": 1
-        }
-      ],
       "welfareStampText": {
         "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
         "fontSize": "6.5px",
