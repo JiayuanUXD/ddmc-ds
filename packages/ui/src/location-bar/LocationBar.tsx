@@ -4,6 +4,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { touchTargetExpansion } from '../token-values.js'
+import { WELFARE_LAYERS, WELFARE_STAMP_TOP_PERCENT } from './assets/layers.js'
 import { locationBarContract } from './location-bar.contract.js'
 
 export interface LocationBarProps {
@@ -61,7 +62,10 @@ export function LocationBar({ address = '张建创业工坊', site = '唐镇站'
       className={['relative flex w-full items-center justify-between px-9', className].filter(Boolean).join(' ')}
       style={{ height: vars.size['24'] }}
     >
-      <OptionalPressable aria-label="查看收货地址" onPress={onAddressClick} className="flex min-w-0 flex-1 items-center gap-3" style={addressHitStyle}>
+      <OptionalPressable onPress={onAddressClick} className="flex min-w-0 flex-1 items-center gap-3" style={addressHitStyle}>
+        {/* fix round 1（P3-R19）：无障碍名称改为完全来自可见内容（WCAG 2.5.3 label-in-name）——
+            视觉隐藏的前缀给出上下文，紧跟着的地址/站点文案原样朗读，不再有覆盖内容的静态 aria-label。 */}
+        <span className="sr-only">收货地址：</span>
         <Icon name="Location" size={16} className="icon-inverse shrink-0" />
         <span className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap" style={{ font: vars.locationBar.addressText, color: vars.color.text.inverse }}>
           {address}
@@ -76,13 +80,26 @@ export function LocationBar({ address = '张建创业工坊', site = '唐镇站'
       </OptionalPressable>
 
       <div className="flex shrink-0 items-center gap-12">
-        <div
-          aria-hidden
-          className="relative flex shrink-0 flex-col items-center justify-center rounded-full"
-          style={{ width: vars.size['24'], height: vars.size['24'], backgroundImage: vars.locationBar.welfareGradient }}
-        >
-          <Icon name="Gift" size={12} className="icon-brand" />
-          <span className="whitespace-nowrap" style={{ font: vars.locationBar.welfareStampText, color: vars.locationBar.badgeText }}>
+        {/* fix round 1（P3-R19）：福利中心图形改为 ddds 原始三层资产（outer1 渐变底 → outer2 白色
+            遮罩 → inner 蔬果插画），不再是"渐变圆 + Icon(Gift)"的简化占位——见 rules.md「决策：
+            福利中心图形」。 */}
+        <div aria-hidden className="relative shrink-0" style={{ width: vars.size['24'], height: vars.size['24'] }}>
+          {WELFARE_LAYERS.map((layer, index) => (
+            <div key={index} style={{ position: 'absolute', inset: layer.inset }}>
+              <img src={layer.src} alt="" aria-hidden style={{ display: 'block', width: '100%', height: '100%' }} />
+            </div>
+          ))}
+          <span
+            className="absolute whitespace-nowrap"
+            style={{
+              left: '50%',
+              transform: 'translateX(-50%)',
+              top: WELFARE_STAMP_TOP_PERCENT,
+              font: vars.locationBar.welfareStampText,
+              letterSpacing: vars.locationBar.welfareStampTextLetterSpacing,
+              color: vars.locationBar.badgeText,
+            }}
+          >
             免费菜
           </span>
         </div>

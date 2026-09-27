@@ -635,24 +635,36 @@ describe('TabBar 交互', () => {
 })
 
 describe('LocationBar 交互', () => {
+  // fix round 1（P3-R19）：地址按钮不再有覆盖用的静态 aria-label="查看收货地址"，无障碍名称改
+  // 从可见内容（视觉隐藏的"收货地址："前缀 + 地址文案 + 站点文案）算出——按正则匹配地址文案，
+  // 断言"名称包含地址"，不依赖具体拼接出的完整字符串（浏览器合并空白的方式不是这里要测的东西）。
+  const ADDRESS_NAME = /张建创业工坊/
+
   it('点击地址区域触发 onAddressClick', async () => {
     const onAddressClick = vi.fn()
     const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
-    await screen.getByRole('button', { name: '查看收货地址' }).click()
+    await screen.getByRole('button', { name: ADDRESS_NAME }).click()
     expect(onAddressClick).toHaveBeenCalledTimes(1)
   })
 
   it('聚焦地址区域后按 Enter 触发 onAddressClick（原生 button 天生可聚焦、可键盘激活）', async () => {
     const onAddressClick = vi.fn()
     const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
-    ;(screen.getByRole('button', { name: '查看收货地址' }).element() as HTMLElement).focus()
+    ;(screen.getByRole('button', { name: ADDRESS_NAME }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
     expect(onAddressClick).toHaveBeenCalledTimes(1)
   })
 
+  it('无障碍名称包含可见地址文案（WCAG 2.5.3 label-in-name）', async () => {
+    const screen = await render(<LocationBar onAddressClick={() => {}} />)
+    const name = screen.getByRole('button', { name: ADDRESS_NAME }).element().getAttribute('aria-label')
+    // 不应该再有单独的 aria-label 覆盖；这里再次确认属性本身缺席，名称完全来自内容
+    expect(name).toBeNull()
+  })
+
   it('没有 onAddressClick 时地址区域不是按钮，也不能被聚焦', async () => {
     const screen = await render(<LocationBar />)
-    await expect.element(screen.getByRole('button', { name: '查看收货地址' })).not.toBeInTheDocument()
+    await expect.element(screen.getByRole('button', { name: ADDRESS_NAME })).not.toBeInTheDocument()
     const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
     const holder = icon.parentElement as HTMLElement
     holder.focus()
@@ -681,7 +693,7 @@ describe('LocationBar 交互', () => {
 
   it('触控热区：地址区域与消息图标的真实可交互元素都至少 44×44', async () => {
     const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
-    const addressRect = screen.getByRole('button', { name: '查看收货地址' }).element().getBoundingClientRect()
+    const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
     expect(addressRect.height).toBeGreaterThanOrEqual(44)
     const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
     expect(messageRect.width).toBeGreaterThanOrEqual(44)
@@ -690,7 +702,7 @@ describe('LocationBar 交互', () => {
 
   it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
     const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
-    const addressRect = screen.getByRole('button', { name: '查看收货地址' }).element().getBoundingClientRect()
+    const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
     const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
     const overlap =
       addressRect.right > messageRect.left && messageRect.right > addressRect.left && addressRect.bottom > messageRect.top && messageRect.bottom > addressRect.top

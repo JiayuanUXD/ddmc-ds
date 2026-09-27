@@ -26,7 +26,7 @@
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
 | 定位·地址文字 | 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/address-text | 是 |
 | 定位·站点文字 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/site-text | 是 |
-| 定位·福利中心印章文字排版 | 700 6.5px/6.5px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/welfare-stamp-text | 是 |
+| 定位·福利中心印章文字排版 | 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif，字间距 -0.5px | location-bar/welfare-stamp-text | 是 |
 | 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
 | 标题栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |

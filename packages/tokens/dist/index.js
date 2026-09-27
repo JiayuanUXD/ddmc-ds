@@ -195,7 +195,8 @@ export const vars = {
     "siteText": "var(--location-bar-site-text)",
     "stationBadgeBg": "var(--location-bar-station-badge-bg)",
     "welfareGradient": "var(--location-bar-welfare-gradient)",
-    "welfareStampText": "var(--location-bar-welfare-stamp-text)"
+    "welfareStampText": "var(--location-bar-welfare-stamp-text)",
+    "welfareStampTextLetterSpacing": "var(--location-bar-welfare-stamp-text-letter-spacing)"
   },
   "memberBadge": {
     "numberText": "var(--member-badge-number-text)",
@@ -1270,10 +1271,11 @@ export const values = {
       }
     ],
     "welfareStampText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
       "fontSize": "6.5px",
       "lineHeight": "6.5px",
-      "fontWeight": 700
+      "fontWeight": 700,
+      "letterSpacing": "-0.5px"
     }
   },
   "memberBadge": {
@@ -3270,10 +3272,11 @@ export const values = {
         }
       ],
       "welfareStampText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
         "fontSize": "6.5px",
         "lineHeight": "6.5px",
-        "fontWeight": 700
+        "fontWeight": 700,
+        "letterSpacing": "-0.5px"
       }
     },
     "memberBadge": {
