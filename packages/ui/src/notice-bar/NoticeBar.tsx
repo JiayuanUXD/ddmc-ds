@@ -4,7 +4,8 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { touchTargetExpansion } from '../token-values.js'
+import { spaceToPx, touchTargetExpansion } from '../token-values.js'
+import type { SpaceStep } from '../token-values.js'
 import { noticeBarContract } from './notice-bar.contract.js'
 
 export type NoticeBarType = 'general' | 'important' | 'green-card'
@@ -43,19 +44,36 @@ const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   'green-card': { bg: vars.color.bg.page, text: vars.color.text.primary, closeIcon: vars.color.text.disabled },
 }
 
+/** 行内元素间距；关闭按钮的左侧热区只扩到这个间距为止（见 closeStyle） */
+const ROW_GAP: SpaceStep = '8'
+
 const rowStyle: CSSProperties = {
   borderRadius: vars.radius['8'],
   minHeight: vars.noticeBar.minHeight,
   paddingLeft: vars.space['12'],
   paddingRight: vars.space['12'],
-  gap: vars.space['8'],
+  gap: vars.space[ROW_GAP],
 }
 
 const markers = componentMarkers(noticeBarContract)
 
 const CLOSE_ICON_SIZE = 16
 const closeSlop = touchTargetExpansion(CLOSE_ICON_SIZE)
-const closeStyle: CSSProperties = { padding: closeSlop, margin: -closeSlop }
+// 关闭图标左边紧挨着 CTA（绿卡类型两者同时出现）：对称地四周各扩 closeSlop 会让关闭热区越过行间距、
+// 盖住 CTA 胶囊右侧约 6px（Task 9 复审）。左侧只扩到行间距为止，少扩的部分补到右侧（右侧是通知条
+// 外缘，没有其它控件），总宽度仍是 size.touch.min；每一侧 padding 与 margin 相互抵消，图标位置与布局不变。
+const closeSlopLeft = Math.min(closeSlop, spaceToPx(ROW_GAP))
+const closeSlopRight = 2 * closeSlop - closeSlopLeft
+const closeStyle: CSSProperties = {
+  paddingTop: closeSlop,
+  paddingBottom: closeSlop,
+  marginTop: -closeSlop,
+  marginBottom: -closeSlop,
+  paddingLeft: closeSlopLeft,
+  marginLeft: -closeSlopLeft,
+  paddingRight: closeSlopRight,
+  marginRight: -closeSlopRight,
+}
 
 const ACTION_HEIGHT_PX = 28
 const actionSlop = touchTargetExpansion(ACTION_HEIGHT_PX)

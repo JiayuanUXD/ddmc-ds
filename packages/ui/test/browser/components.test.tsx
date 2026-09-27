@@ -463,6 +463,15 @@ describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalP
     expect(rect.height).toBeGreaterThanOrEqual(44)
     expect(rect.width).toBeGreaterThanOrEqual(44)
   })
+
+  it('CTA 与关闭同时出现：两个触控热区不重叠，关闭热区仍 ≥44×44（Task 9 复审：左侧热区只扩到行间距，其余补到右侧）', async () => {
+    const screen = await render(<NoticeBar type="green-card" text="文案" actionText="去续费" onAction={vi.fn()} onClose={vi.fn()} />)
+    const cta = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
+    const close = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
+    expect(close.left, `关闭热区左缘 ${close.left} 越过了 CTA 右缘 ${cta.right}`).toBeGreaterThanOrEqual(cta.right - 0.01)
+    expect(close.width).toBeGreaterThanOrEqual(44)
+    expect(close.height).toBeGreaterThanOrEqual(44)
+  })
 })
 
 describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPressable 有/无回调）', () => {
