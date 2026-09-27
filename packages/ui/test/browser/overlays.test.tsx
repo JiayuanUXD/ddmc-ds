@@ -5,10 +5,20 @@ import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../src/device/index.js'
+import { Dialog } from '../../src/dialog/Dialog.js'
+import { dialogContract, dialogDemos } from '../../src/dialog/index.js'
 import { Sheet } from '../../src/sheet/Sheet.js'
 import { sheetContract, sheetDemos } from '../../src/sheet/index.js'
 import { Toast } from '../../src/toast/Toast.js'
 import { clearToast, showToast, toastDemos } from '../../src/toast/index.js'
+
+/** 当前聚焦元素的文案，去掉全部空白——`<Icon>` 用 dangerouslySetInnerHTML 内联渲染原始 SVG，
+ * 源文件里的缩进换行本身是 SVG 内的文本节点，会被父元素的 `textContent` 一并读出来（穿插在图标和
+ * 文案之间），直接用原始 `textContent` 断言在带图标的按钮/菜单项上会带一堆看不见的空白，这里统一
+ * 去空白后再比较。 */
+function activeElementText(): string | undefined {
+  return document.activeElement?.textContent?.replace(/\s+/g, '')
+}
 
 describe('useDeviceContainer', () => {
   it('没有 DeviceProvider 时返回 document.body', async () => {
@@ -139,6 +149,153 @@ describe('Sheet（半屏面板）', () => {
     const actualHeight = (body as HTMLElement).getBoundingClientRect().height
     expect(actualHeight).toBeGreaterThan(expectedHeight - 2)
     expect(actualHeight).toBeLessThan(expectedHeight + 2)
+  })
+})
+
+describe('Dialog（弹窗）', () => {
+  const CONFIRM_ACTIONS = [
+    { key: 'cancel', text: '取消', tone: 'secondary' as const },
+    { key: 'confirm', text: '确认删除', tone: 'danger' as const },
+  ]
+
+  function ConfirmHost({ onAction, onClose }: { onAction?: (payload: { key: string }) => void; onClose: () => void }) {
+    return (
+      <DeviceProvider>
+        <Dialog visible title="确认删除" description="删除后无法恢复" actions={CONFIRM_ACTIONS} onAction={onAction} onClose={onClose} />
+      </DeviceProvider>
+    )
+  }
+
+  it('打开时面板元素是设备容器的后代（带观测标记），标题与正文都渲染出来', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onClose={onClose} />)
+
+    const device = document.querySelector('[data-ddmc-device]')
+    expect(device).not.toBeNull()
+
+    const panel = device!.querySelector(`[data-ddmc-component="${dialogContract.name}"]`)
+    expect(panel).not.toBeNull()
+    expect(panel!.getAttribute('data-ddmc-version')).toBe(dialogContract.version)
+    expect(panel!.getAttribute('role')).toBe('dialog')
+    expect(panel!.getAttribute('aria-modal')).toBe('true')
+
+    await expect.element(page.getByText('确认删除').first()).toBeInTheDocument()
+    await expect.element(page.getByText('删除后无法恢复')).toBeInTheDocument()
+  })
+
+  it('点击 action 按钮触发 onAction，携带对应的 key；不会自己调用 onClose（由调用方决定）', async () => {
+    const onAction = vi.fn()
+    const onClose = vi.fn()
+    const screen = await render(<ConfirmHost onAction={onAction} onClose={onClose} />)
+
+    await screen.getByRole('button', { name: '确认删除' }).click()
+
+    expect(onAction).toHaveBeenCalledTimes(1)
+    expect(onAction).toHaveBeenCalledWith({ key: 'confirm' })
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('P1-R11：没有 onAction 时 action 渲染为不可交互元素，文案仍显示', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onClose={onClose} />)
+
+    const device = document.querySelector('[data-ddmc-device]')!
+    expect(device.querySelectorAll('button').length).toBe(0)
+    await expect.element(page.getByText('确认删除').first()).toBeInTheDocument()
+  })
+
+  it('遮罩行为：没有自定义内容（确认类）时点击遮罩触发 onClose', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+
+    const mask = document.querySelector('[data-ddmc-dialog-mask]')
+    expect(mask).not.toBeNull()
+    ;(mask as HTMLElement).click()
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('遮罩行为：带自定义内容（输入类）时点击遮罩不触发 onClose（保护用户已输入的内容）', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Dialog visible title="修改备注" actions={[{ key: 'save', text: '保存' }]} onClose={onClose}>
+          <input aria-label="门牌号" />
+        </Dialog>
+      </DeviceProvider>,
+    )
+
+    const mask = document.querySelector('[data-ddmc-dialog-mask]')
+    expect(mask).not.toBeNull()
+    ;(mask as HTMLElement).click()
+
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('Escape 触发 onClose', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('打开时焦点移入：有 actions 时聚焦最后一个 action 按钮（视觉上的主操作位置）', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+
+    await expect.poll(() => activeElementText()).toBe('确认删除')
+  })
+
+  it('打开时焦点移入：没有 actions 时聚焦弹窗容器本身（tabIndex=-1）', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Dialog visible description="纯提示，没有操作按钮" onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    const panel = document.querySelector('[role="dialog"]')
+    expect(panel).not.toBeNull()
+    expect(panel!.getAttribute('tabindex')).toBe('-1')
+    await expect.poll(() => document.activeElement).toBe(panel)
+  })
+
+  it('焦点陷阱：Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环', async () => {
+    const onClose = vi.fn()
+    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+
+    await expect.poll(() => activeElementText()).toBe('确认删除')
+
+    await userEvent.tab()
+    await expect.poll(() => activeElementText()).toBe('取消')
+
+    await userEvent.tab()
+    await expect.poll(() => activeElementText()).toBe('确认删除')
+
+    await userEvent.tab({ shift: true })
+    await expect.poll(() => activeElementText()).toBe('取消')
+  })
+
+  it('关闭后焦点恢复到打开前聚焦的元素', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>触发</button>
+          <Dialog visible={open} title="确认删除" actions={[{ key: 'confirm', text: '确认删除' }]} onAction={() => setOpen(false)} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    const trigger = screen.getByRole('button', { name: '触发' })
+
+    await trigger.click()
+    await expect.poll(() => activeElementText()).toBe('确认删除')
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => document.activeElement).toBe(trigger.element())
   })
 })
 
@@ -305,6 +462,18 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
       // 而不是 page.locator（vitest/browser 的 `page` 没有这个方法，只有 getByXxx 系列）。
       await expect.poll(() => document.querySelector('[data-ddmc-component="Toast"]') !== null).toBe(true)
       await expect.element(screen.locator).toMatchScreenshot(`toast-${demo.name}`)
+    })
+  }
+
+  // Dialog 是自研组件（task-10-report.md 的 antd-vs-自研决策），内部用 createPortal 把内容传送到
+  // 设备容器，走的是常规 React 渲染路径（不是 antd-mobile 的命令式 API），跟 Sheet 同样不需要
+  // Toast 那条 expect.poll 等待步骤。示例（demos.tsx）本身已经把 visible 固定传 true，渲染出来就是
+  // 打开态；焦点移入等副作用发生在同一个 effect 时序里，不影响截图的视觉稳定性。
+  for (const demo of dialogDemos) {
+    it(`dialog：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<>{demo.render()}</>)
+      await expect.element(screen.locator).toMatchScreenshot(`dialog-${demo.name}`)
     })
   }
 })

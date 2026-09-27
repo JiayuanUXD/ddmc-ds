@@ -267,12 +267,46 @@
         "lineHeight": "{font.line-height.24}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「弹窗」底部按钮文字：16px/24px，src/components/弹窗/弹窗.tsx 第 47 行；粗体/强调态的字重由 fontWeight 参数在组件里动态传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。对应 CLAUDE.md 组件索引「弹窗」（全屏遮罩对话框），规划阶段 3 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「弹窗」底部按钮文字：16px/24px，src/components/弹窗/弹窗.tsx 第 47 行；粗体/强调态的字重由 fontWeight 参数在组件里动态传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。阶段 3 任务 10 落地：secondary tone 用这个基准值（fontWeight·常规，对应 ddds 弹窗.tsx 第 20 行 secondary 的 fontWeight:400）；primary/danger 两种 tone 改用同宽同高、字重不同的 dialog.button-text-strong（见该字段说明）",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·按钮文字",
           "provisional": true,
           "figmaPath": "dialog/button-text"
+        }
+      }
+    },
+    "button-text-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.24}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "primary/danger 两种按钮 tone 的字重：ddds 弹窗.tsx 第 19/21 行 accentGreen.primary/accentRed.primary 两个 tone 的 fontWeight 均为 600（对应 font.weight.semibold），字号行高与 dialog.button-text 完全相同，只有字重不同。登记为独立的完整 typography 组合值，而不是「基准值 + 覆盖字重」，是因为设计变量的 font 简写在构建期已经把字重/字号/行高/字族合并成一个不可拆分的字符串，vars 只暴露组合后的单个 CSS 变量（如 --dialog-button-text），组件运行时没有办法只覆盖其中的字重子属性",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·按钮文字（强调）",
+          "provisional": true,
+          "figmaPath": "dialog/button-text-strong"
+        }
+      }
+    },
+    "description-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "阶段 3 任务 10：反馈类（无标题）弹窗的正文样式：16px/22px、字重·中等（ddds 弹窗/types.ts 第 26 行「正文内容 — 有标题时 Regular 400/22px，无标题时 Medium 500/22px」；弹窗.tsx 第 196 行 fontWeight: hasTitle ? 400 : 500 与第 197/198 行 fontSize:16/lineHeight:'22px' 共同印证）。有标题时的正文改用字重·常规，精确匹配既有语义组合文字样式 text.paragraph.16（16px/22px/regular），直接复用不重复登记；本字段只覆盖「无标题」这一态，因为 16/22/medium 的组合在语义文字样式里没有匹配项",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·正文（无标题强调态）",
+          "provisional": true,
+          "figmaPath": "dialog/description-strong"
         }
       }
     }

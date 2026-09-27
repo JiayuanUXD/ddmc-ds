@@ -381,6 +381,44 @@
       }
     }
   },
+  "dialog": {
+    "action-row-height": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "阶段 3 任务 10：两个 action 水平并排时整行的高度，即中间竖分割线本身的高度（ddds 弹窗.tsx 第 111 行 height:56）；ddds 源码里这个高度是靠竖分割线的显式高度撑开整行（两侧按钮用 alignSelf:'stretch'，第 107/115 行，跟着拉伸到同样高度），不是按钮 padding 算出来的，因此单独登记，不能从 button-text 的字号行高+padding 推导出来。不在通用尺寸阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·双按钮行高度",
+          "provisional": true,
+          "figmaPath": "dialog/action-row-height"
+        }
+      }
+    },
+    "description-max-height": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 192 行 scrollable=true 时正文区 maxHeight:240（超出内部滚动，对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·正文可滚动最大高度",
+          "provisional": true,
+          "figmaPath": "dialog/description-max-height"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 147 行卡片固定宽度 320px（src/components/弹窗/弹窗.tsx），三种结构（反馈/确认/输入）共用同一个卡片宽度；不在通用尺寸阶梯（0-72px）范围内，登记为组件值。卡片内文字区/输入框区在 ddds 源码里另外写死 width:272（第 171/211 行），本组件按「320 卡片宽度 - 24×2 内容左右内边距 = 272」用布局（100% 宽度）表达，不重复登记这个可推导的数值，见 rules.md",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·卡片宽度",
+          "provisional": true,
+          "figmaPath": "dialog/width"
+        }
+      }
+    }
+  },
   "faq": {
     "answer-tag-bg": {
       "$type": "color",

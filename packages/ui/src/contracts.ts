@@ -18,6 +18,7 @@ import { badgeContract } from './badge/badge.contract.js'
 import { buttonContract } from './button/button.contract.js'
 import { cartButtonContract } from './cart-button/cart-button.contract.js'
 import { cellContract } from './cell/cell.contract.js'
+import { dialogContract } from './dialog/dialog.contract.js'
 import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
@@ -45,6 +46,7 @@ export {
   buttonContract,
   cartButtonContract,
   cellContract,
+  dialogContract,
   frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
@@ -74,6 +76,7 @@ export const contracts: Contract<ZodRawShape>[] = [
   buttonContract,
   cartButtonContract,
   pressableContract,
+  dialogContract,
   tagContract,
   titleTagContract,
   productImageTagContract,

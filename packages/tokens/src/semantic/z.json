@@ -55,6 +55,17 @@
       },
       "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
     },
+    "dialog": {
+      "$type": "number",
+      "$value": 250,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·弹窗",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 3 任务 10 补充的弹窗层级：取值介于 z.sheet（200）与 z.toast（300）之间——弹窗（如从半屏面板内触发的二次确认）需要能盖住半屏面板，但仍低于轻提示（sheet/rules.md「层级」一节已确立 Toast 始终位于最上层的策略，弹窗延续同一策略，不单独盖过 Toast）。ddds 弹窗.tsx 第 135 行的内联 zIndex:1000 与这套语义层级无对应关系，同 z.base 等既有变量的说明"
+    },
     "toast": {
       "$type": "number",
       "$value": 300,

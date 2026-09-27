@@ -459,6 +459,9 @@
 @utility z-base {
   z-index: var(--z-base);
 }
+@utility z-dialog {
+  z-index: var(--z-dialog);
+}
 @utility z-dropdown {
   z-index: var(--z-dropdown);
 }

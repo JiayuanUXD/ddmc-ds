@@ -123,7 +123,12 @@ export const vars = {
     "stampSize": "var(--coupon-card-stamp-size)"
   },
   "dialog": {
-    "buttonText": "var(--dialog-button-text)"
+    "actionRowHeight": "var(--dialog-action-row-height)",
+    "buttonText": "var(--dialog-button-text)",
+    "buttonTextStrong": "var(--dialog-button-text-strong)",
+    "descriptionMaxHeight": "var(--dialog-description-max-height)",
+    "descriptionStrong": "var(--dialog-description-strong)",
+    "width": "var(--dialog-width)"
   },
   "dingdongFeatures": {
     "activityButtonGradient": "var(--dingdong-features-activity-button-gradient)",
@@ -609,6 +614,7 @@ export const vars = {
   },
   "z": {
     "base": "var(--z-base)",
+    "dialog": "var(--z-dialog)",
     "dropdown": "var(--z-dropdown)",
     "overlay": "var(--z-overlay)",
     "sheet": "var(--z-sheet)",
@@ -918,12 +924,27 @@ export const values = {
     "stampSize": "40px"
   },
   "dialog": {
+    "actionRowHeight": "56px",
     "buttonText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "16px",
       "lineHeight": "24px",
       "fontWeight": 400
-    }
+    },
+    "buttonTextStrong": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 600
+    },
+    "descriptionMaxHeight": "240px",
+    "descriptionStrong": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 500
+    },
+    "width": "320px"
   },
   "dimension": {
     "0": "0px",
@@ -2149,6 +2170,7 @@ export const values = {
   },
   "z": {
     "base": 0,
+    "dialog": 250,
     "dropdown": 50,
     "overlay": 100,
     "sheet": 200,
@@ -2898,6 +2920,7 @@ export const values = {
     },
     "z": {
       "base": 0,
+      "dialog": 250,
       "dropdown": 50,
       "overlay": 100,
       "sheet": 200,
@@ -3052,12 +3075,27 @@ export const values = {
       "stampSize": "40px"
     },
     "dialog": {
+      "actionRowHeight": "56px",
       "buttonText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "16px",
         "lineHeight": "24px",
         "fontWeight": 400
-      }
+      },
+      "buttonTextStrong": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "descriptionMaxHeight": "240px",
+      "descriptionStrong": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "22px",
+        "fontWeight": 500
+      },
+      "width": "320px"
     },
     "dingdongFeatures": {
       "activityButtonGradient": [

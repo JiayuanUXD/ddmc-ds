@@ -87,7 +87,12 @@
   --coupon-card-stamp-color: #F0CB72;
   --coupon-card-stamp-rotation: -18.5;
   --coupon-card-stamp-size: 40px;
+  --dialog-action-row-height: 56px;
   --dialog-button-text: 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --dialog-button-text-strong: 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --dialog-description-max-height: 240px;
+  --dialog-description-strong: 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --dialog-width: 320px;
   --dingdong-features-activity-button-gradient: linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%);
   --dingdong-features-activity-button-shadow: 0px 1px 4px 0px rgba(0,0,0,0.3);
   --dingdong-features-activity-button-text: 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -433,6 +438,7 @@
   --viewer-screen-width-390: 390px;
   --viewer-toolbar-height: 56px;
   --z-base: 0;
+  --z-dialog: 250;
   --z-dropdown: 50;
   --z-overlay: 100;
   --z-sheet: 200;
