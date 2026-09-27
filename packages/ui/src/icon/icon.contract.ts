@@ -13,7 +13,7 @@ export const iconContract = defineContract({
   props: z.object({
     name: z.enum(ICON_NAMES as unknown as [string, ...string[]]).meta({
       label: '图标名',
-      description: '对应 src/icon/svg/ 下的目录名，共 203 个',
+      description: '对应 src/icon/svg/ 下的目录名，共 204 个',
     }),
     size: z
       .union([z.literal(12), z.literal(16), z.literal(24), z.literal(32)])

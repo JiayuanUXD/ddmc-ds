@@ -179,6 +179,24 @@ export const vars = {
     "rightFadeGradient": "var(--ingredient-nutrition-right-fade-gradient)",
     "titleText": "var(--ingredient-nutrition-title-text)"
   },
+  "keyboard": {
+    "backdropBlur": "var(--keyboard-backdrop-blur)",
+    "bg": "var(--keyboard-bg)",
+    "emojiRowPaddingTop": "var(--keyboard-emoji-row-padding-top)",
+    "fnKeyWideWidth": "var(--keyboard-fn-key-wide-width)",
+    "fnLabelLong": "var(--keyboard-fn-label-long)",
+    "fnLabelLongLetterSpacing": "var(--keyboard-fn-label-long-letter-spacing)",
+    "fnLabelShort": "var(--keyboard-fn-label-short)",
+    "fnLabelShortLetterSpacing": "var(--keyboard-fn-label-short-letter-spacing)",
+    "keyRadius": "var(--keyboard-key-radius)",
+    "keySecondaryBg": "var(--keyboard-key-secondary-bg)",
+    "keyShadow": "var(--keyboard-key-shadow)",
+    "keyText": "var(--keyboard-key-text)",
+    "letterLower": "var(--keyboard-letter-lower)",
+    "letterLowerLetterSpacing": "var(--keyboard-letter-lower-letter-spacing)",
+    "letterUpper": "var(--keyboard-letter-upper)",
+    "letterUpperLetterSpacing": "var(--keyboard-letter-upper-letter-spacing)"
+  },
   "layout": {
     "safeArea": {
       "bottom": "var(--layout-safe-area-bottom)",
@@ -1241,6 +1259,44 @@ export const values = {
       "fontSize": "16px",
       "lineHeight": "18px",
       "fontWeight": 600
+    }
+  },
+  "keyboard": {
+    "backdropBlur": "54px",
+    "bg": "rgba(209,213,219,0.9)",
+    "emojiRowPaddingTop": "17px",
+    "fnKeyWideWidth": "85.5px",
+    "fnLabelLong": {
+      "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.32px"
+    },
+    "fnLabelShort": {
+      "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+      "fontSize": "13px",
+      "lineHeight": "13px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.078px"
+    },
+    "keyRadius": "4.6px",
+    "keySecondaryBg": "#ADB3BC",
+    "keyShadow": "0px 1px 0px rgba(0,0,0,0.3)",
+    "keyText": "#000000",
+    "letterLower": {
+      "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+      "fontSize": "26px",
+      "lineHeight": "26px",
+      "fontWeight": 400,
+      "letterSpacing": "0.364px"
+    },
+    "letterUpper": {
+      "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+      "fontSize": "22px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "letterSpacing": "0.35px"
     }
   },
   "layout": {
@@ -3251,6 +3307,44 @@ export const values = {
         "fontSize": "16px",
         "lineHeight": "18px",
         "fontWeight": 600
+      }
+    },
+    "keyboard": {
+      "backdropBlur": "54px",
+      "bg": "rgba(209,213,219,0.9)",
+      "emojiRowPaddingTop": "17px",
+      "fnKeyWideWidth": "85.5px",
+      "fnLabelLong": {
+        "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "16px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.32px"
+      },
+      "fnLabelShort": {
+        "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+        "fontSize": "13px",
+        "lineHeight": "13px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.078px"
+      },
+      "keyRadius": "4.6px",
+      "keySecondaryBg": "#ADB3BC",
+      "keyShadow": "0px 1px 0px rgba(0,0,0,0.3)",
+      "keyText": "#000000",
+      "letterLower": {
+        "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+        "fontSize": "26px",
+        "lineHeight": "26px",
+        "fontWeight": 400,
+        "letterSpacing": "0.364px"
+      },
+      "letterUpper": {
+        "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+        "fontSize": "22px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0.35px"
       }
     },
     "locationBar": {

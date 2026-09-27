@@ -12,6 +12,8 @@ import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
 import { iconDemos } from '../../src/icon/index.js'
 import { Input } from '../../src/input/Input.js'
 import { inputDemos } from '../../src/input/index.js'
+import { Keyboard } from '../../src/keyboard/Keyboard.js'
+import { keyboardDemos } from '../../src/keyboard/index.js'
 import { LocationBar } from '../../src/location-bar/LocationBar.js'
 import { locationBarDemos } from '../../src/location-bar/index.js'
 import { navBarDemos } from '../../src/nav-bar/index.js'
@@ -1005,6 +1007,53 @@ describe('TextArea 交互（task-13-rulings.md 13a 裁决 1/3/4）', () => {
   })
 })
 
+describe('Keyboard（仅用于原型示意：task-13-rulings.md 13a 裁决 6）', () => {
+  it('暴露成单个 role="img" 元素，无障碍名称"键盘（示意）"', async () => {
+    const screen = await render(<Keyboard />)
+    await expect.element(screen.getByRole('img', { name: '键盘（示意）' })).toBeInTheDocument()
+  })
+
+  it('不可聚焦：容器本身与内部都没有可以被 Tab 到的元素', async () => {
+    const screen = await render(
+      <>
+        <button>前一个可聚焦元素</button>
+        <Keyboard />
+        <button>后一个可聚焦元素</button>
+      </>,
+    )
+    ;(screen.getByRole('button', { name: '前一个可聚焦元素' }).element() as HTMLElement).focus()
+    await userEvent.tab()
+    // Tab 应该直接跳到"后一个"，中间没有任何键盘内部元素能被聚焦到
+    await expect.element(screen.getByRole('button', { name: '后一个可聚焦元素' })).toHaveFocus()
+  })
+
+  it('内部不包含任何 <button>', async () => {
+    const screen = await render(<Keyboard />)
+    expect(screen.container.querySelectorAll('button').length).toBe(0)
+  })
+
+  it('role="img" 的容器内部标了 aria-hidden（图片语义之外，内部对无障碍树不可见）', async () => {
+    const screen = await render(<Keyboard />)
+    const img = screen.getByRole('img', { name: '键盘（示意）' }).element()
+    expect(img.querySelector('[aria-hidden="true"]')).not.toBeNull()
+  })
+
+  it('mode="upper"（默认）渲染大写字母键', async () => {
+    const screen = await render(<Keyboard mode="upper" />)
+    await expect.element(screen.getByText('Q', { exact: true })).toBeInTheDocument()
+  })
+
+  it('mode="lower" 渲染小写字母键', async () => {
+    const screen = await render(<Keyboard mode="lower" />)
+    await expect.element(screen.getByText('q', { exact: true })).toBeInTheDocument()
+  })
+
+  it('mode="symbol" 渲染数字/符号键', async () => {
+    const screen = await render(<Keyboard mode="symbol" />)
+    await expect.element(screen.getByText('1', { exact: true })).toBeInTheDocument()
+  })
+})
+
 const demoSets: Array<[string, Demo[]]> = [
   ['button', buttonDemos],
   ['pressable', pressableDemos],
@@ -1033,6 +1082,7 @@ const demoSets: Array<[string, Demo[]]> = [
   ['segmented-filter', segmentedFilterDemos],
   ['input', inputDemos],
   ['text-area', textAreaDemos],
+  ['keyboard', keyboardDemos],
 ]
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个

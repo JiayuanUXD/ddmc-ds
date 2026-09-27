@@ -499,6 +499,104 @@
       }
     }
   },
+  "keyboard": {
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 135-136 行 backdropFilter/WebkitBackdropFilter: 'blur(54px)'；不在通用尺寸阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·背景模糊半径",
+          "provisional": true,
+          "figmaPath": "keyboard/backdrop-blur"
+        }
+      }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(209,213,219,0.9)",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 7 行 KB_BG = 'rgba(209,213,219,0.9)'（配合第 135-136 行 backdropFilter 模糊）。色板/语义值都没有这个半透明浅灰的精确对应，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·背景",
+          "provisional": true,
+          "figmaPath": "keyboard/bg"
+        }
+      }
+    },
+    "emoji-row-padding-top": {
+      "$type": "dimension",
+      "$value": "17px",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 188 行 padding: '17px 24px 0'（Emoji/Dictation 行）；不在通用尺寸阶梯范围内，登记为组件值；左右内边距 24px 复用既有 space.24",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·表情/听写行上内边距",
+          "provisional": true,
+          "figmaPath": "keyboard/emoji-row-padding-top"
+        }
+      }
+    },
+    "fn-key-wide-width": {
+      "$type": "dimension",
+      "$value": "85.5px",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 182/184 行 FnKey 的 width 参数（85.5，123/ABC 与 return 两个键）；不在通用尺寸阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·宽功能键宽度",
+          "provisional": true,
+          "figmaPath": "keyboard/fn-key-wide-width"
+        }
+      }
+    },
+    "key-radius": {
+      "$type": "dimension",
+      "$value": "4.6px",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 11 行 KEY_RADIUS = 4.6；不在通用圆角阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·按键圆角",
+          "provisional": true,
+          "figmaPath": "keyboard/key-radius"
+        }
+      }
+    },
+    "key-secondary-bg": {
+      "$type": "color",
+      "$value": "#ADB3BC",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 9 行 KEY_GRAY = '#ADB3BC'（Shift/删除/123/ABC/space/return 等功能键背景）；字母键背景 KEY_WHITE=#FFFFFF 精确等于 color.bg.card，直接复用不重复登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·功能键背景",
+          "provisional": true,
+          "figmaPath": "keyboard/key-secondary-bg"
+        }
+      }
+    },
+    "key-shadow": {
+      "$type": "string",
+      "$value": "0px 1px 0px rgba(0,0,0,0.3)",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 10 行 KEY_SHADOW = '0px 1px 0px rgba(0,0,0,0.3)'。登记为原始 CSS box-shadow 字符串（与 switch.thumb-shadow 同一种做法，见该字段说明），不用结构化 shadow 类型是为了避免引入一次未经验证的 shadow 类型消费路径",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·按键阴影",
+          "provisional": true,
+          "figmaPath": "keyboard/key-shadow"
+        }
+      }
+    },
+    "key-text": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 84/107 行按键文字 color: '#000'——纯黑，还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·按键文字",
+          "provisional": true,
+          "figmaPath": "keyboard/key-text"
+        }
+      }
+    }
+  },
   "location-bar": {
     "badge-text": {
       "$type": "color",

@@ -8,6 +8,7 @@ import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
 import { inputDemos } from './input/index.js'
+import { keyboardDemos } from './keyboard/index.js'
 import { locationBarDemos } from './location-bar/index.js'
 import { menuDemos } from './menu/index.js'
 import { navBarDemos } from './nav-bar/index.js'
@@ -57,6 +58,7 @@ export * from './status-bar/index.js'
 export * from './home-indicator/index.js'
 export * from './input/index.js'
 export * from './text-area/index.js'
+export * from './keyboard/index.js'
 export * from './device/index.js'
 export * from './sheet/index.js'
 export * from './toast/index.js'
@@ -101,4 +103,5 @@ export const demos: Record<string, Demo[]> = {
   SegmentedFilter: segmentedFilterDemos,
   Input: inputDemos,
   TextArea: textAreaDemos,
+  Keyboard: keyboardDemos,
 }

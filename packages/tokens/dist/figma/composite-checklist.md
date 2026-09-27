@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（82 个）
+## 文字样式（86 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -24,6 +24,10 @@
 | 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
 | 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
+| 键盘·功能键文字（长文案） | 400 16px/16px -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif，字间距 -0.32px | keyboard/fn-label-long | 是 |
+| 键盘·功能键文字（短文案） | 400 13px/13px -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif，字间距 -0.078px | keyboard/fn-label-short | 是 |
+| 键盘·小写字母键文字 | 400 26px/26px -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif，字间距 0.364px | keyboard/letter-lower | 是 |
+| 键盘·大写字母键文字 | 400 22px/22px -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif，字间距 0.35px | keyboard/letter-upper | 是 |
 | 定位·地址文字 | 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/address-text | 是 |
 | 定位·站点文字 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/site-text | 是 |
 | 定位·福利中心印章文字排版 | 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif，字间距 -0.5px | location-bar/welfare-stamp-text | 是 |

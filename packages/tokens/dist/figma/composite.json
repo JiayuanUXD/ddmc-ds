@@ -803,6 +803,80 @@
       }
     }
   },
+  "keyboard": {
+    "fn-label-long": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "16px",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "-0.32px"
+      },
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length>3 分支（如「space」「return」）：fontSize 16、letterSpacing -0.32。lineHeight 取值理由同 fn-label-short",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·功能键文字（长文案）",
+          "provisional": true,
+          "figmaPath": "keyboard/fn-label-long"
+        }
+      }
+    },
+    "fn-label-short": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif",
+        "fontSize": "13px",
+        "lineHeight": "13px",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "-0.078px"
+      },
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length<=3 分支（如「123」「ABC」）：fontSize 13、letterSpacing -0.078。ddds 源码没有显式 lineHeight（依赖浏览器默认行高），按本仓库「行高=字号」的紧凑排版先例（location-bar.welfare-stamp-text 同类情形，fix round 1 更正说明）取 13px，不引入新的估算值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·功能键文字（短文案）",
+          "provisional": true,
+          "figmaPath": "keyboard/fn-label-short"
+        }
+      }
+    },
+    "letter-lower": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+        "fontSize": "26px",
+        "lineHeight": "26px",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "0.364px"
+      },
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为真分支：fontSize 26、letterSpacing 0.364、lineHeight 1（等于字号）。与 letter-upper 同一个字族，只是字号/字间距不同（ddds 用同一个 LetterKey 组件按 lowercase 布尔切两套数值），因此登记为两个独立的完整 typography 值，不是「基准值+覆盖」（原因同 dialog.button-text/button-text-strong）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·小写字母键文字",
+          "provisional": true,
+          "figmaPath": "keyboard/letter-lower"
+        }
+      }
+    },
+    "letter-upper": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif",
+        "fontSize": "22px",
+        "lineHeight": "22px",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "0.35px"
+      },
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为假分支：fontSize 22、letterSpacing 0.35、lineHeight 1（等于字号，第 86 行 lineHeight:1）、字族为系统字体（不别名到 font.family.base——这是还原 iOS 系统键盘本身的字体，不是本设计系统的中文 UI 字体，装饰性/场景专属字面量字族早有先例，见 dingdong-features.tile-label-text）。字色不在本 typography 值内，见 key-text（与 notice-bar.text 的既有做法一致，颜色与排版分属不同 类型）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·大写字母键文字",
+          "provisional": true,
+          "figmaPath": "keyboard/letter-upper"
+        }
+      }
+    }
+  },
   "location-bar": {
     "address-text": {
       "$type": "typography",

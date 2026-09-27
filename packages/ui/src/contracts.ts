@@ -23,6 +23,7 @@ import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.cont
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
 import { inputContract } from './input/input.contract.js'
+import { keyboardContract } from './keyboard/keyboard.contract.js'
 import { locationBarContract } from './location-bar/location-bar.contract.js'
 import { menuContract } from './menu/menu.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
@@ -58,6 +59,7 @@ export {
   homeIndicatorContract,
   iconContract,
   inputContract,
+  keyboardContract,
   locationBarContract,
   menuContract,
   navBarContract,
@@ -115,4 +117,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   segmentedFilterContract,
   inputContract,
   textAreaContract,
+  keyboardContract,
 ]
