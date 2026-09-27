@@ -812,7 +812,7 @@
         "lineHeight": "{font.line-height.16}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字：15px/16px、字重 medium，第 39 行）；规划阶段 3 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字：15px/16px、字重 medium，第 39 行）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·地址文字",
@@ -829,12 +829,51 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」站点角标文字：13px/14px，第 51 行）；规划阶段 3 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」站点角标文字：13px/14px，第 51 行）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点文字",
           "provisional": true,
           "figmaPath": "location-bar/site-text"
+        }
+      }
+    },
+    "welfare-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.red.50}",
+          "position": 0
+        },
+        {
+          "color": "{color.red.150}",
+          "position": 1
+        }
+      ],
+      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——ddds「定位」右侧福利中心图标最外层渐变圆形背底（src/components/定位/assets/welfare-outer1.svg：`linear-gradient` 从上到下 `#FFF5F5` → `#FFD6D6`，两个色标分别与 color.red.50/color.red.150 精确对应，ΔE2000=0，见 task-11-report.md）。ddds 原图是 3 层叠加的复杂渐变图形（外层渐变圆 + 白色遮罩 + 内部多色蔬果插画 + 底部丝带+文字），本组件简化为「渐变圆 + Icon(Gift) + 印章文字」两层，见 rules.md「决策：福利中心图形简化」；只保留最外层渐变的两个色标忠实还原，中间白色遮罩层（仅用于裁切内部插画的可见范围，简化后没有对应结构）与内部插画不再单独登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·福利中心底色渐变",
+          "provisional": true,
+          "figmaPath": "location-bar/welfare-gradient",
+          "angle": 180
+        }
+      }
+    },
+    "welfare-stamp-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "6.5px",
+        "lineHeight": "6.5px",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——ddds「定位」福利中心图标下方「免费菜」印章文字：fontSize 6.5px、字重 700=bold（src/components/定位/定位.tsx 第 88-91 行）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。ddds 源码没有显式 lineHeight（依赖浏览器默认行高），这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。两处未复刻的 ddds 细节，见 rules.md「决策：福利中心图形简化」：① letterSpacing -0.5px（本仓库的 typography 组合样式没有字间距字段）；② ddds 这行字用的是衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`（做印章质感），本仓库未注册衬线字族，这里仍用 font.family.base（无衬线）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "定位·福利中心印章文字排版",
+          "provisional": true,
+          "figmaPath": "location-bar/welfare-stamp-text"
         }
       }
     }

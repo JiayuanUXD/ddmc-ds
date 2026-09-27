@@ -193,7 +193,9 @@ export const vars = {
     "addressText": "var(--location-bar-address-text)",
     "badgeText": "var(--location-bar-badge-text)",
     "siteText": "var(--location-bar-site-text)",
-    "stationBadgeBg": "var(--location-bar-station-badge-bg)"
+    "stationBadgeBg": "var(--location-bar-station-badge-bg)",
+    "welfareGradient": "var(--location-bar-welfare-gradient)",
+    "welfareStampText": "var(--location-bar-welfare-stamp-text)"
   },
   "memberBadge": {
     "numberText": "var(--member-badge-number-text)",
@@ -1253,7 +1255,23 @@ export const values = {
       "lineHeight": "14px",
       "fontWeight": 400
     },
-    "stationBadgeBg": "rgba(255,255,255,0.3)"
+    "stationBadgeBg": "rgba(255,255,255,0.3)",
+    "welfareGradient": [
+      {
+        "color": "#FFF5F5",
+        "position": 0
+      },
+      {
+        "color": "#FFD6D6",
+        "position": 1
+      }
+    ],
+    "welfareStampText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "6.5px",
+      "lineHeight": "6.5px",
+      "fontWeight": 700
+    }
   },
   "memberBadge": {
     "numberText": {
@@ -3234,7 +3252,23 @@ export const values = {
         "lineHeight": "14px",
         "fontWeight": 400
       },
-      "stationBadgeBg": "rgba(255,255,255,0.3)"
+      "stationBadgeBg": "rgba(255,255,255,0.3)",
+      "welfareGradient": [
+        {
+          "color": "#FFF5F5",
+          "position": 0
+        },
+        {
+          "color": "#FFD6D6",
+          "position": 1
+        }
+      ],
+      "welfareStampText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "6.5px",
+        "lineHeight": "6.5px",
+        "fontWeight": 700
+      }
     },
     "memberBadge": {
       "numberText": {

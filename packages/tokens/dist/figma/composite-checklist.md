@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（81 个）
+## 文字样式（82 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -26,6 +26,7 @@
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
 | 定位·地址文字 | 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/address-text | 是 |
 | 定位·站点文字 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/site-text | 是 |
+| 定位·福利中心印章文字排版 | 700 6.5px/6.5px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | location-bar/welfare-stamp-text | 是 |
 | 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
 | 标题栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |
@@ -103,7 +104,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（34 个）
+## 渐变（35 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -125,6 +126,7 @@
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
+| 定位·福利中心底色渐变 | linear-gradient(180deg, #FFF5F5 0%, #FFD6D6 100%) | location-bar/welfare-gradient | 是 |
 | 商品卡片·疯抢专享价底色渐变 | linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%) | product-card/frenzy-price-gradient | 是 |
 | 商品卡片·绿卡返现底色渐变 | linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%) | product-card/green-cashback-gradient | 是 |
 | 商品卡片·图片蓝色角标渐变 | linear-gradient(164deg, #3F72F2 18%, #265BE1 96%) | product-card/image-badge-gradient-blue | 是 |

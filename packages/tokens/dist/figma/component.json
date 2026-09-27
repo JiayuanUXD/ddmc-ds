@@ -503,7 +503,7 @@
     "badge-text": {
       "$type": "color",
       "$value": "#3F292A",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」右上角「免费菜」印章文字色 #3F292A，第 88 行，色板无精确对应）；规划阶段 3 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」右上角「免费菜」印章文字色 #3F292A，第 88 行，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·免费菜徽章文字",
@@ -515,7 +515,7 @@
     "station-badge-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.3)",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应 ddds src/components/定位（首页顶部地址栏），不是另一个同名相关的区块 src/blocks/定位栏",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应 ddds src/components/定位（首页顶部地址栏），不是另一个同名相关的区块 src/blocks/定位栏。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点角标底色",
