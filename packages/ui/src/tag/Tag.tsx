@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { vars } from '@ddmc-ds/tokens'
+import { vars, type ColorTokenPath, type GradientTokenPath } from '@ddmc-ds/tokens'
 import { componentMarkers, resolveTokenVar } from '../contract/index.js'
 import { spaceToPx, type RadiusToken, type SpaceStep } from '../token-values.js'
 import { tagContract } from './tag.contract.js'
@@ -10,11 +10,16 @@ export type TagSize = '28' | '24' | '18' | '14'
 
 /** 自定义色调（裁决 2）：背景/描边/文字分别取一个颜色类设计变量路径（如 "color.brand.default"、
  * "promo-bar.discount-bg"）。传入后完全覆盖 `color` 预设——见 rules.md「决策：自定义色调何时用」。
- * `bg` 可省略：背景改由 `gradient` 提供时，不需要再给一个纯色 `bg`（两者同时存在时 `gradient` 优先）。 */
+ * `bg` 可省略：背景改由 `gradient` 提供时，不需要再给一个纯色 `bg`（两者同时存在时 `gradient` 优先）。
+ *
+ * fix round 2（P3-R17）：三个字段的类型是 `ColorTokenPath`（`@ddmc-ds/tokens` 按 `$type: "color"`
+ * 生成的字符串字面量联合），不是裸 `string`——TSX 源码里写一个不存在、或 `$type` 不是 color 的路径
+ * 直接编译不过（`pnpm typecheck`），零运行时开销。非 TSX 字面量场景（page.json、契约 variants）
+ * 仍由 `tagContract` 的语法校验 + node 端 `isTokenOfKind` 兜底，两层分工见 rules.md。 */
 export interface TagTone {
-  bg?: string
-  border?: string
-  text: string
+  bg?: ColorTokenPath
+  border?: ColorTokenPath
+  text: ColorTokenPath
 }
 
 export interface TagProps {
@@ -29,8 +34,10 @@ export interface TagProps {
   pill?: boolean
   /** 自定义色调：Figma 未覆盖的一次性颜色组合（如促销栏的标签/券）。传入后覆盖 `variant`/`color` 预设 */
   tone?: TagTone
-  /** 自定义渐变背景：渐变类设计变量路径。传入后背景改为该渐变，忽略 `tone.bg`/`color` 预设的纯色背景 */
-  gradient?: string
+  /** 自定义渐变背景：渐变类设计变量路径。传入后背景改为该渐变，忽略 `tone.bg`/`color` 预设的纯色背景。
+   * fix round 2（P3-R17）：类型是 `GradientTokenPath`（按 `$type: "gradient"` 生成的字面量联合），
+   * 不是裸 `string`，见 `TagTone` 顶部注释。 */
+  gradient?: GradientTokenPath
   children: ReactNode
   className?: string
 }
@@ -74,7 +81,7 @@ function variantStyle(variant: TagVariant, primary: string, subtleBg: string): C
  * 描边，边框宽度复用 outline/dashed 变体同一个 hairline（`vars.size['0-5']`）。不套用 `variantStyle`
  * 的 basic/solid/outline/dashed 语义——自定义色调就是要绕开预设，直接拼出预设覆盖不了的组合
  * （如渐变底 + 描边 + 自定义文字色，这个组合在四个预设变体里都不存在）。 */
-function customToneStyle(tone: TagTone | undefined, gradient: string | undefined): CSSProperties {
+function customToneStyle(tone: TagTone | undefined, gradient: GradientTokenPath | undefined): CSSProperties {
   const style: CSSProperties = {}
   if (gradient) style.backgroundImage = resolveTokenVar(gradient)
   else if (tone?.bg) style.background = resolveTokenVar(tone.bg)

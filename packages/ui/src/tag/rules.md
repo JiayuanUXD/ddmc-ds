@@ -51,14 +51,26 @@
 **API：**
 
 ```ts
-tone?: { bg?: string; border?: string; text: string }  // 每个值是颜色类设计变量路径
-gradient?: string                                       // 渐变类设计变量路径
+tone?: { bg?: ColorTokenPath; border?: ColorTokenPath; text: ColorTokenPath }
+gradient?: GradientTokenPath
 ```
 
 - 三个字段的取值必须是**已登记的设计变量路径**（如 `"color.brand.default"`、`"promo-bar.discount-bg"`），
-  不接受任意字符串或字面量颜色值——契约会校验路径存在、且 `$type` 与字段要求一致（`bg`/`border`/`text`
-  必须是颜色类路径，`gradient` 必须是渐变类路径），类型不对或路径不存在都会被拒绝（如把渐变路径传给
-  `tone.bg`），这样才能在 page.json 里用字符串描述颜色，同时不引入写死的 hex 值。
+  不接受任意字符串或字面量颜色值。校验分两层，覆盖不同的输入来源（fix round 2，ruling P3-R17：typed
+  token paths）：
+  - **TSX 源码里的字面量**（组件/楼层/demos 源码里直接写的 `tone`/`gradient`，如下面促销栏示例）：
+    `TagTone.bg`/`border`/`text` 的类型是 `ColorTokenPath`，顶层 `gradient` 的类型是
+    `GradientTokenPath`——两者是 `@ddmc-ds/tokens` 按 `$type` 生成的字符串字面量联合
+    （`packages/tokens/dist/index.d.ts`，随 `pnpm tokens:build` 更新），路径不存在或 `$type` 不匹配
+    （如把渐变路径传给 `tone.bg`）在编译期（`pnpm typecheck`）直接报错，零运行时开销，覆盖全部真实
+    TSX 调用方——见 `packages/ui/test/tag-token-path-types.test.ts` 的类型级测试。
+  - **不是 TSX 字面量的场景**（page.json 里的字符串值、契约 `variants`/demos 这类被 zod 解析成运行时
+    值、不经过 TypeScript 类型检查的数据）：`tagContract` 的 zod schema（`tokenPathSchema`）只做
+    **语法**校验（点号分隔的小写短横线路径，fix round 1 #2，ruling P3-R16），不查清单；存在性/
+    `$type` 校验由 node 端 `isTokenOfKind`（`@ddmc-ds/tokens/manifest`）兜底，
+    `packages/ui/test/tag.test.tsx` 对 `tagContract.variants` 逐条调用验证——两层校验覆盖的是不同的
+    输入来源，不是重复实现同一件事。
+  这样才能在 page.json 里用字符串描述颜色，同时不引入写死的 hex 值。
 - 传入 `tone` 或 `gradient` 后，`variant`/`color` **完全不生效**——颜色路径直接决定背景/描边/文字，
   不再套用 `variantStyle` 的 basic/solid/outline/dashed 语义。
 - `gradient` 与 `tone.bg` 同时存在时 `gradient` 优先（背景改为渐变）；只需要纯色背景时用
@@ -110,7 +122,9 @@ import { Tag } from '@ddmc-ds/ui'
 - 把 `Tag` 用在标题前替代 `TitleTag`（视觉样式完全不同，且 `TitleTag` 的颜色与文案是业务锁定的）
 - 把标签叠加在商品图片上（应用 `ProductImageTag`）
 - 颜色写死 hex 而不用 `color`/`tone` 参数
-- 用 `tone`/`gradient` 传入任意字符串或字面量颜色（必须是已登记的设计变量路径，契约会拒绝）
+- 用 `tone`/`gradient` 传入任意字符串或字面量颜色——TSX 里必须是已登记、`$type` 匹配的设计变量路径
+  字面量，`ColorTokenPath`/`GradientTokenPath` 会在编译期拒绝；非 TSX 场景由契约的语法校验 + node 端
+  `isTokenOfKind` 兜底（见上方「自定义色调与渐变」一节）
 - 预设 `color` 能覆盖的语义场景也用 `tone`（增加不必要的自定义色调维护成本，见上方选择表）
 
 ## 可替代组件
