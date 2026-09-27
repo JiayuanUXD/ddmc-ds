@@ -166,19 +166,24 @@ ddds 弹窗.tsx 里"文字区"和"输入框"两处都写死 `width: 272`（第 1
 320（`dialog.width`）− 左右内边距 24×2（`space.24`），是一个可以从其它已登记数值推导出来的宽度，
 不是独立的设计决策。本组件用布局表达（内容区 `width: 100%`），不重复登记这个可推导值。
 
-## Task 13 交接：输入类结构改用 Input 组件
+## 决策：输入类结构使用 Input 组件
 
-ui 的 `Input` 组件在 Task 13 才落地。目前输入类结构的示例（`dialog.demos.tsx` 的 `input` 示例）
-用原生 `<input>` 组成，只用设计变量样式（`bg-page`/`rounded-6`/`type-paragraph-16`/
-`text-secondary`，均为已存在的语义/组件值，没有为此新增任何 token），标签用可见文案（`sr-only`）。
-`Dialog` 本身不关心 `children` 里具体是什么，只按"有没有 children"决定内容区间距（8/16）与遮罩
-是否可点击关闭；Task 13 落地 `Input` 后，`dialog.demos.tsx` 的 `input` 示例应该把这个原生 `<input>`
-换成 `<Input>`，`Dialog.tsx` 本身预期不需要改动。
+`dialog.demos.tsx` 的 `input` 示例用 ui 的 `Input` 组件（`type="text"` 默认样式）+ 一个视觉隐藏
+（`sr-only`）但保留可见文案的外部 `<label htmlFor>` 关联（`Input` 本身不渲染 label，见其
+rules.md）。`Dialog` 本身不关心 `children` 里具体是什么，只按"有没有 children"决定内容区间距
+（8/16）与遮罩是否可点击关闭——`Input` 落地前后 `Dialog.tsx` 本身都不需要改动，只有
+`dialog.demos.tsx` 的示例内容变化。
+
+**Input 的视觉与临时原生 `<input>` 的差异**：临时实现用 `bg-page`/`rounded-6`/`p-12`（12px 内边距）；
+`Input` 组件按其自身规则（见 `input/rules.md`）用 `bg-page`/`rounded-6`/`p-9`（9px 内边距，来自
+Figma「备注」屏几何测量）+ 文字色改用 `text-primary`（原来是 `text-secondary`）+ 新增清除按钮
+（有值时出现）。内边距从 12 变成 9、文字颜色变化、清除按钮的出现，是这次 Dialog `input` 示例基准图
+变化的全部原因，见 task-13a-report.md 的截图对照。
 
 ## 示例
 
 ```tsx
-import { Dialog, DeviceProvider } from '@ddmc-ds/ui'
+import { Dialog, DeviceProvider, Input } from '@ddmc-ds/ui'
 
 // 反馈类
 <DeviceProvider>
@@ -204,7 +209,7 @@ import { Dialog, DeviceProvider } from '@ddmc-ds/ui'
   onClose={() => setOpen(false)}
 />
 
-// 输入类（Task 13 前，原生 input）
+// 输入类
 <Dialog
   visible={open}
   title="修改备注"
@@ -215,7 +220,7 @@ import { Dialog, DeviceProvider } from '@ddmc-ds/ui'
   onAction={({ key }) => { if (key === 'save') handleSave(note); setOpen(false) }}
   onClose={() => setOpen(false)}
 >
-  <input value={note} onChange={e => setNote(e.target.value)} placeholder="请输入门牌号" aria-label="门牌号" />
+  <Input className="w-full" value={note} onChange={setNote} placeholder="请输入门牌号" aria-label="门牌号" />
 </Dialog>
 ```
 

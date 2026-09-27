@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Demo } from '../contract/index.js'
 import { DeviceProvider } from '../device/index.js'
+import { Input } from '../input/Input.js'
 import { Dialog } from './Dialog.js'
 
 function InputDemo() {
@@ -17,21 +18,14 @@ function InputDemo() {
         onAction={() => {}}
         onClose={() => {}}
       >
-        {/* Task 13：ui 的 Input 组件落地后切换为 <Input>；目前用原生 input 组成，只用设计变量样式
-         * （bg-page/rounded-6/type-paragraph-16 均来自现有 token），标签用 sr-only 可见文案，
-         * 见 rules.md「Task 13 交接」。 */}
-        <div className="w-full rounded-6 bg-page p-12">
-          <label className="sr-only" htmlFor="ddmc-dialog-demo-input">
-            门牌号
-          </label>
-          <input
-            id="ddmc-dialog-demo-input"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="请输入门牌号"
-            className="type-paragraph-16 text-secondary w-full border-none bg-transparent outline-none"
-          />
-        </div>
+        {/* Task 13a：改用 ui 的 Input 组件（见 rules.md「决策：输入类结构使用 Input 组件」）。外部可见但视觉隐藏
+         * （sr-only）的 <label htmlFor> 关联；Input 自己的盒子样式（bg-page/rounded-6/内边距）
+         * 替代了原来临时拼在外层 div 上的同名样式，只需要传 className="w-full" 撑满内容区宽度
+         * （Dialog rules.md「决策：卡片内文字区/输入框宽度不重复登记」的同一个 100% 宽度约定）。 */}
+        <label className="sr-only" htmlFor="ddmc-dialog-demo-input">
+          门牌号
+        </label>
+        <Input id="ddmc-dialog-demo-input" className="w-full" value={value} onChange={setValue} placeholder="请输入门牌号" />
       </Dialog>
     </DeviceProvider>
   )

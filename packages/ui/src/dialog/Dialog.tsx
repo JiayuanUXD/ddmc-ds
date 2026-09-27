@@ -58,11 +58,7 @@ export interface DialogProps {
   onClose: () => void
   /** 点击/键盘激活某个 action 时触发，携带该 action 的 key；是否连带关闭弹窗由调用方决定 */
   onAction?: (payload: { key: string }) => void
-  /**
-   * 自定义内容（输入类结构的插槽）。ui 的 `Input` 组件在 Task 13 才落地，这之前输入类结构的
-   * 示例用原生 `<input>` 组成（只用设计变量样式，标签用可见文案或 aria-label），见
-   * dialog.demos.tsx 里的 "Task 13" 注记与 rules.md。
-   */
+  /** 自定义内容（输入类结构的插槽），如 ui 的 `Input`/`TextArea`；见 dialog.demos.tsx 的 `input` 示例与 rules.md。 */
   children?: ReactNode
   className?: string
 }

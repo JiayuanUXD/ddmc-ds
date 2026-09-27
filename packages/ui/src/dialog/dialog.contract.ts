@@ -42,7 +42,7 @@ export const dialogContract = defineContract({
     }),
     children: z.custom<unknown>().optional().meta({
       label: '自定义内容',
-      description: '输入类结构的插槽（如收集单行文字的输入框）；Task 13 前用原生 <input> 组成，之后切换为 Input 组件',
+      description: '输入类结构的插槽，如 Input/TextArea 组成的表单字段',
     }),
   }),
   callbacks: [
