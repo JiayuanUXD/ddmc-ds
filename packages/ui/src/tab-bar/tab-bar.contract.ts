@@ -3,6 +3,7 @@ import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
 
 const BADGE_TYPES = ['count', 'dot', 'text'] as const
+const ICON_ASSET_KEYS = ['home', 'category', 'eat', 'rank', 'cart', 'mine'] as const
 
 // 与 Badge 组件的数据形状一致（task-11-rulings.md 裁决 2：「follows the Badge component's data
 // shape」）——不重新实现角标视觉，渲染时直接把这里的字段转发给 <Badge>（见 TabBar.tsx）。不包含
@@ -21,22 +22,42 @@ const tabBarBadgeSchema = z.object({
 
 const tabBarItemSchema = z.object({
   key: z.string().meta({ label: '标识', description: '传给 onChange 回调，用于识别选中了哪个 tab；也是 value/defaultValue 比对的依据' }),
-  label: z.string().meta({ label: '文案' }),
+  label: z.string().meta({
+    label: '文案',
+    description: '标准 tab 显示在图标下方；`variant:"ai"` 时不显示，改用作该 tab 的 aria-label（fix round 1，P3-R19），因此仍然必填',
+  }),
   icon: z
     .enum(ICON_NAMES as unknown as [string, ...string[]])
+    .optional()
     .meta({
       label: '图标',
       description:
-        '未选中态图标。ddds 底部导航用多层渐变图形区分选中/未选中态（如首页图标选中时叠加渐变色底），本设计系统的 Icon 是单色线性图标库，没有等价的"选中态专属图案"，选中态改由颜色（icon-brand）区分，见 rules.md「决策：选中态视觉」',
+        '未选中态图标（通用配色路径：标准 tab 除了「精确复刻」的可选项 iconAsset 之外，走这条路径。`variant:"ai"` 的广告位 tab 不适用，可以不传）。ddds 底部导航用多层渐变图形区分选中/未选中态（如首页图标选中时叠加渐变色底），本设计系统的 Icon 是单色线性图标库，没有等价的"选中态专属图案"，选中态改由颜色（icon-brand）区分，见 rules.md「决策：选中态视觉」',
     }),
   selectedIcon: z
     .enum(ICON_NAMES as unknown as [string, ...string[]])
     .optional()
-    .meta({ label: '选中态图标', description: '不传则选中态复用 icon，仅通过颜色变化区分选中/未选中；只有在确实需要换一个不同图案时才传' }),
+    .meta({ label: '选中态图标', description: '不传则选中态复用 icon，仅通过颜色变化区分选中/未选中；只有在确实需要换一个不同图案时才传（iconAsset 存在时不生效）' }),
+  iconAsset: z
+    .enum(ICON_ASSET_KEYS)
+    .optional()
+    .meta({
+      label: '精确复刻资产',
+      description:
+        'fix round 1（P3-R19）：传入后忽略 icon/selectedIcon，改用搬运自 ddds 的原始分层图形按选中/未选中状态精确渲染（30×30，与 ddds 完全一致），仅覆盖 ddds 底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻 ddds 图形」',
+    }),
   badge: tabBarBadgeSchema.optional().meta({
     label: '角标',
-    description: '传入后叠加在图标右上角，由 <Badge size="small"> 渲染；不传则不显示角标',
+    description: '传入后叠加在图标右上角，由 <Badge size="small"> 渲染；不传则不显示角标（variant:"ai" 不使用角标）',
   }),
+  variant: z
+    .enum(['ai'])
+    .optional()
+    .meta({
+      label: '变体',
+      description:
+        'fix round 1（P3-R19）：不传即标准 tab（图标+文案）。传 "ai" 对应 ddds 的"AI 广告位"（displayType:"全图片"）——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
+    }),
 })
 
 export const tabBarContract = defineContract({
@@ -107,6 +128,35 @@ export const tabBarContract = defineContract({
         ],
         defaultValue: 'home',
         showHomeIndicator: false,
+      },
+    },
+    {
+      name: 'ddds-six-tab',
+      label: 'ddds 6-tab 全标签（iconAsset 精确复刻，fix round 1）',
+      props: {
+        items: [
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'rank', label: '榜单', iconAsset: 'rank' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+        ],
+        defaultValue: 'eat',
+      },
+    },
+    {
+      name: 'ddds-with-ai-slot',
+      label: 'ddds 5-tab 含 AI 广告位（fix round 1）',
+      props: {
+        items: [
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'ai', label: 'AI', variant: 'ai' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: 3 } },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+        ],
+        defaultValue: 'cart',
       },
     },
   ],

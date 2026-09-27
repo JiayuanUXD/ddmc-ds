@@ -528,6 +528,9 @@ export const vars = {
     "widthLarge": "var(--switch-width-large)",
     "widthMedium": "var(--switch-width-medium)"
   },
+  "tabBar": {
+    "aiCircleSize": "var(--tab-bar-ai-circle-size)"
+  },
   "tab": {
     "paddingXTwoCol": "var(--tab-padding-x-two-col)"
   },
@@ -1861,6 +1864,9 @@ export const values = {
     "trackOff": "#E8E8EA",
     "widthLarge": "56px",
     "widthMedium": "48px"
+  },
+  "tabBar": {
+    "aiCircleSize": "38px"
   },
   "tab": {
     "paddingXTwoCol": "60px"
@@ -3689,6 +3695,9 @@ export const values = {
       "trackOff": "#E8E8EA",
       "widthLarge": "56px",
       "widthMedium": "48px"
+    },
+    "tabBar": {
+      "aiCircleSize": "38px"
     },
     "tab": {
       "paddingXTwoCol": "60px"

@@ -1709,6 +1709,20 @@
       }
     }
   },
+  "tab-bar": {
+    "ai-circle-size": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$description": "阶段 3 任务 11 fix round 1（P3-R19/P3-R20）：落地 `variant:'ai'` 时补充——ddds「底部导航」AI 广告位（displayType='全图片'）的渐变圆容器 38×38（src/components/底部导航/底部导航.tsx 第 179 行 TabIconAI 的 width:38,height:38）。primitive/dimension.json 在 36 和 42 之间没有 38 这一档，登记为组件专属尺寸；圆内文字层（ai-text.svg）相对这个容器的位置/尺寸是资产自身的内部比例，按控制方裁决 P3-R20 换算成百分比直接写在 packages/ui/src/tab-bar/assets/layers.ts 里，不登记 token",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "底部导航·AI 广告位圆形直径",
+          "provisional": true,
+          "figmaPath": "tab-bar/ai-circle-size"
+        }
+      }
+    }
+  },
   "tab": {
     "padding-x-two-col": {
       "$type": "dimension",

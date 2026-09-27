@@ -33,4 +33,39 @@ export const demos: Demo[] = [
     label: '选中「我的」（对比其余四项的未选中态颜色）',
     render: () => <TabBar items={DEFAULT_ITEMS} defaultValue="mine" onChange={() => {}} />,
   },
+  {
+    name: 'ddds-six-tab',
+    label: 'ddds 6-tab 全标签（iconAsset 精确复刻，fix round 1）',
+    render: () => (
+      <TabBar
+        items={[
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'rank', label: '榜单', iconAsset: 'rank' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+        ]}
+        defaultValue="eat"
+        onChange={() => {}}
+      />
+    ),
+  },
+  {
+    name: 'ddds-with-ai-slot',
+    label: 'ddds 5-tab 含 AI 广告位（fix round 1）',
+    render: () => (
+      <TabBar
+        items={[
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'ai', label: 'AI', variant: 'ai' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: 3 } },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+        ]}
+        defaultValue="cart"
+        onChange={() => {}}
+      />
+    ),
+  },
 ]

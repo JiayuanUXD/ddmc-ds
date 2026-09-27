@@ -1,0 +1,117 @@
+// 控制方裁决 P3-R20（task-11-fix1-brief.md）：这个模块里的 `inset` 是"资产自身相对其容器的内部
+// 比例"，不是设计变量——ddds 每个 tab 的选中/未选中图层都是画师按 Figma 图层原始位置直接量出来的
+// 像素/百分比，换了任何一张替代图都要跟着重新量，登记成 token 不会带来"以后复用同一个值"的收益，
+// 反而会让 packages/tokens 里塞满一次性、不跨组件复用的坐标数字。因此这里直接用百分比字面量表达
+// （本仓库 `pnpm lint:tokens` 对百分比字面量放行——见 tools/token-lint/exemptions.json 的
+// `allowPercentages: true`、global-constraints.md「百分比放行」），不走 provisional 组件值流程。
+//
+// 每一层的写法照抄 ddds `底部导航.tsx:51-55` 的 LayerImg helper：一个 `position:absolute` 的包装
+// div（`inset` 定位）套一个 `alt=""` `aria-hidden` 铺满 100%×100% 的 `<img>`。百分比来源分两种：
+// - ddds 源码本来就是百分比 inset 的（首页/分类/吃什么/购物车/我的），原样照抄，file:line 见各条注释；
+// - ddds 源码是绝对像素定位的（榜单、AI 文字），按控制方裁决换算成"像素 ÷ 容器边长 × 100"，
+//   四舍五入到 4 位小数，注释里写清楚换算前的像素来源。
+import aiCircleSrc from './ai-circle.svg'
+import aiTextSrc from './ai-text.svg'
+import cartDefaultSrc from './cart-default.svg'
+import cartSelBodySrc from './cart-sel-body.svg'
+import cartSelSubSrc from './cart-sel-sub.svg'
+import cateDefaultSrc from './cate-default.svg'
+import cateSelBgSrc from './cate-sel-bg.svg'
+import cateSelIconSrc from './cate-sel-icon.svg'
+import eatDefaultSrc from './eat-default.svg'
+import eatSel1Src from './eat-sel-1.svg'
+import eatSel2Src from './eat-sel-2.svg'
+import eatSelUnionSrc from './eat-sel-union.svg'
+import homeDefaultSrc from './home-default.svg'
+import homeSelBgSrc from './home-sel-bg.svg'
+import homeSelIconSrc from './home-sel-icon.svg'
+import mineDefaultSrc from './mine-default.svg'
+import mineSelGroupSrc from './mine-sel-group.svg'
+import mineSelInterSrc from './mine-sel-inter.svg'
+import mineSelUnionSrc from './mine-sel-union.svg'
+import rankDefaultSrc from './rank-default.svg'
+import rankSelectedSrc from './rank-selected.svg'
+
+/** `iconAsset` 支持的 6 个标准 tab，对应 ddds `底部导航/assets/` 里能精确复刻的那一套（榜单也在内——
+ * 它虽然是"整张拼死的图"而不是分层，但同样有独立的 default/selected 两张资产）。 */
+export type TabBarIconAssetKey = 'home' | 'category' | 'eat' | 'rank' | 'cart' | 'mine'
+
+export interface TabBarAssetLayer {
+  src: string
+  /** CSS `inset` 简写（1~4 段百分比），与 ddds LayerImg 的 `inset` 参数同一种写法 */
+  inset: string
+}
+
+export interface TabBarIconAssetSpec {
+  /** 对应 ddds 每个图标外层容器是否 `overflow:hidden`——除"吃什么"以外都是 true（Part B 已核实：
+   * 「吃什么」的 Union 轮廓比 30×30 容器略大，ddds 故意不裁切） */
+  overflowHidden: boolean
+  default: TabBarAssetLayer[]
+  selected: TabBarAssetLayer[]
+}
+
+export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSpec> = {
+  home: {
+    overflowHidden: true,
+    default: [{ src: homeDefaultSrc, inset: '15.74% 15.83% 14.17% 15.83%' }], // 底部导航.tsx:74
+    selected: [
+      { src: homeSelBgSrc, inset: '23.33% 19.17% 15.5% 28.33%' }, // 底部导航.tsx:69
+      { src: homeSelIconSrc, inset: '15.74% 15.83% 14.17% 15.83%' }, // 底部导航.tsx:71
+    ],
+  },
+  category: {
+    overflowHidden: true,
+    default: [{ src: cateDefaultSrc, inset: '16.07% 13.85% 12.36% 14.47%' }], // 底部导航.tsx:92
+    selected: [
+      { src: cateSelBgSrc, inset: '30% 16.67% 15% 28.33%' }, // 底部导航.tsx:87
+      { src: cateSelIconSrc, inset: '16.07% 13.85% 12.36% 14.47%' }, // 底部导航.tsx:89
+    ],
+  },
+  eat: {
+    overflowHidden: false, // 底部导航.tsx:101——ddds 这里故意不设 overflow:hidden
+    default: [{ src: eatDefaultSrc, inset: '12.92% 9.58%' }], // 底部导航.tsx:113
+    selected: [
+      { src: eatSel1Src, inset: '53.33% 13.33% 16.67% 26.67%' }, // 底部导航.tsx:105
+      { src: eatSel2Src, inset: '23.33% 16.67% 51.67% 33.33%' }, // 底部导航.tsx:107
+      { src: eatSelUnionSrc, inset: '13.33% 10%' }, // 底部导航.tsx:109
+    ],
+  },
+  rank: {
+    overflowHidden: true,
+    // 底部导航.tsx:124-131：像素绝对定位 top:5.09,left:2.95,width:24.1,height:21.8，容器 30×30。
+    // 换算：top 5.09/30=16.9667%；left (30-2.95-24.1)/30 恰好也是 2.95/30=9.8333%（24.1 在 30 里
+    // 左右对称）；bottom (30-5.09-21.8)/30=3.11/30=10.3667%。default/selected 是同一份绝对定位，
+    // 只换图，因此两个状态的 inset 相同。
+    default: [{ src: rankDefaultSrc, inset: '16.9667% 9.8333% 10.3667% 9.8333%' }],
+    selected: [{ src: rankSelectedSrc, inset: '16.9667% 9.8333% 10.3667% 9.8333%' }],
+  },
+  cart: {
+    overflowHidden: true,
+    default: [{ src: cartDefaultSrc, inset: '16.67% 11.36% 15.33% 10%' }], // 底部导航.tsx:149
+    selected: [
+      { src: cartSelSubSrc, inset: '36.67% 13.33% 26.67% 29.16%' }, // 底部导航.tsx:144
+      { src: cartSelBodySrc, inset: '16.67% 11.37% 15.33% 10%' }, // 底部导航.tsx:146
+    ],
+  },
+  mine: {
+    overflowHidden: true,
+    default: [{ src: mineDefaultSrc, inset: '15% 21.67% 15.54% 21.67%' }], // 底部导航.tsx:169
+    selected: [
+      { src: mineSelInterSrc, inset: '58.53% 23.37% 16.67% 31.67%' }, // 底部导航.tsx:162
+      { src: mineSelGroupSrc, inset: '16.67% 31.12% 46.12% 31.67%' }, // 底部导航.tsx:164
+      { src: mineSelUnionSrc, inset: '15% 21.67% 15.54% 21.67%' }, // 底部导航.tsx:166
+    ],
+  },
+}
+
+/** AI 广告位（`variant:'ai'`）：38×38 渐变圆铺满容器（ddds 直接 `width:'100%',height:'100%'`，不是
+ * LayerImg 的 inset 写法，见 底部导航.tsx:181），"Ai✦" 文字层叠在上面。 */
+export const AI_CIRCLE_SRC: string = aiCircleSrc
+
+export const AI_TEXT_LAYER: TabBarAssetLayer = {
+  src: aiTextSrc,
+  // 底部导航.tsx:183-194：像素绝对定位 top:8.99,left:8.24,width:20.994,height:17.012，容器 38×38。
+  // 换算：top 8.99/38=23.6579%；left 8.24/38=21.6842%；right (38-8.24-20.994)/38=8.766/38=23.0684%；
+  // bottom (38-8.99-17.012)/38=11.998/38=31.5737%。
+  inset: '23.6579% 23.0684% 31.5737% 21.6842%',
+}

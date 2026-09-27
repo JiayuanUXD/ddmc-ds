@@ -564,6 +564,18 @@ describe('TabBar 交互', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
+  // fix round 1（P3-R19 裁决 4）：wrapIndex 的纯函数单测（tab-bar.test.tsx）只验证边界数学，
+  // 这里补一个真实 DOM 层面的右边界回绕——从最后一项按 ArrowRight，焦点应该回绕到第一项，
+  // 与上面已有的左边界回绕（从第一项按 ArrowLeft 回绕到最后一项）对称、缺一不可。
+  it('DOM 层右边界回绕：焦点在最后一项时按 ArrowRight，回绕到第一项，不触发 onChange', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<TabBar items={ITEMS} defaultValue="home" onChange={onChange} />)
+    ;(screen.getByRole('tab', { name: '我的' }).element() as HTMLElement).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: '首页' }).element()).toHaveFocus()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
   it('Home/End 跳到首/尾项，不触发 onChange', async () => {
     const onChange = vi.fn()
     const screen = await render(<TabBar items={ITEMS} defaultValue="category" onChange={onChange} />)
@@ -608,6 +620,17 @@ describe('TabBar 交互', () => {
     const badge = screen.container.querySelector('[data-ddmc-component="Badge"]') as HTMLElement
     expect(badge).toBeTruthy()
     expect(badge.textContent).toBe('5')
+  })
+
+  // fix round 1（P3-R19）：variant:'ai' 的广告位 tab 没有可见文案，用 aria-label 定位；它像其它
+  // 普通 tab 一样参与 onChange/roving tabindex，不需要单独的回调（底部导航.tsx:344-353 同一个
+  // onTabChange）。
+  it('variant "ai"：点击触发 onChange({ key })，与其它 tab 走同一套回调', async () => {
+    const onChange = vi.fn()
+    const items = [...ITEMS.slice(0, 2), { key: 'ai', label: 'AI', variant: 'ai' as const }, ...ITEMS.slice(2)]
+    const screen = await render(<TabBar items={items} defaultValue="home" onChange={onChange} />)
+    await screen.getByRole('tab', { name: 'AI' }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'ai' })
   })
 })
 
