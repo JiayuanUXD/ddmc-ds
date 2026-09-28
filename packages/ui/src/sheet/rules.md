@@ -64,6 +64,23 @@
 与 `NoticeBar` 关闭图标用的 `hit-area-min-e` 是同一对"钉死一侧、另一侧扩展"机制的镜像版本，见
 `notice-bar/rules.md`「决策：关闭图标只往右扩，不与 CTA 重叠」。
 
+## 决策：Escape 关闭 + 焦点移入/陷阱/归还（Track C，fix-wave.md）
+
+`Popup` 和 `弹窗`/图片查看器封装的 `Mask` 一样完全没有提供这些能力（antd-mobile 的 `Mask`/`Slide`
+全文没有任何 `keydown` 监听、没有任何 `focus()` 调用）；此前 `Sheet` 完全没有这一整块，final-review.md
+把它点名为一处 a11y 缺口。现在消费共享的 `useOverlayFocus`/`useEscape`（`packages/ui/src/behavior/`，
+与弹窗/Menu/图片查看器同一份实现）：
+
+- **Escape**：按下时触发 `onClose`；如果同时开着更上层的浮层（浮层栈），只有最上层响应。
+- **焦点移入**：优先聚焦 `children` 内容区里第一个可聚焦元素（如面板里有一个输入框），没有则聚焦
+  关闭按钮——与`弹窗`对"输入类结构优先聚焦内容"的处理同一个思路。
+- **Tab/Shift+Tab 焦点陷阱**：只在标题栏 + 内容区这个整体范围内循环，不会跑到面板外的背景页面上。
+- **关闭后归还焦点**：还给打开前聚焦的元素（通常是触发这个面板的按钮）。
+
+实现细节：`Sheet.tsx` 内部用一个 `<div className="contents">`（CSS `display: contents`）包住标题栏 +
+内容区，只是给焦点陷阱一个可以一次查询到两个区域的边界，`display: contents` 让它在渲染树/布局计算里
+"消失"，不影响 `.ddmc-sheet-body` 原有的 flex 布局，不改变任何像素。
+
 ## 决策：样式覆盖只在 `.ddmc-sheet` 作用域
 
 `sheet.css` 把 antd-mobile 消费的 CSS 变量（`--adm-color-background` 等）映射到设计变量，并覆盖
@@ -115,6 +132,9 @@ function CouponPanel({ open, onClose }: { open: boolean; onClose: () => void }) 
 视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。交互与键盘测试齐全（`test/browser/overlays.test.tsx`
-的「Sheet（半屏面板）」describe 块，含本次任务新增的触控热区测试）。**升级为 stable 需要**：补一份
+的「Sheet（半屏面板）」describe 块，含触控热区测试与 Track C 新增的 Escape/焦点移入/陷阱/归还测试）。
+Track C 之后 `packages/blocks` 的 3 张 `template-sheet-*` 截图基准变化：首次获得真实焦点移入后，
+浏览器在关闭图标上画出原生蓝色 `:focus-visible` 描边，是新增无障碍行为的预期结果（见
+`fix-wave-report.md`「Track C」的基线说明），不是需要修的回归。**升级为 stable 需要**：补一份
 `Sheet` vs ddds `src/page-engine/templates/半屏面板.tsx`/`src/components/弹窗/` 的属性级对照表
 （标题行高度、圆角、遮罩颜色、`max85` 高度比例等），格式同 `component-standard.md` 规则 5。

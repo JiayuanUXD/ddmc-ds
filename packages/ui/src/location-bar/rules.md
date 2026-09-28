@@ -15,17 +15,26 @@
 
 ## 变体选择
 
-无布局变体，结构固定。只有 `address`/`site` 两个数据 prop，默认值取自 ddds 组件自身的示例值
-（"张建创业工坊"/"唐镇站"）。
+无布局变体，结构固定。只有 `address`/`site` 两个数据 prop，都是必填（Track C：见下方「决策：
+address/site 改为必填」）。
 
 ## 关键 Props
 
-- `address`/`site`：可选，不传时使用 ddds 的示例默认值；地址超长时省略号截断（`min-w-0` +
+- `address`/`site`：必填；地址超长时省略号截断（`min-w-0` +
   `overflow-hidden text-ellipsis whitespace-nowrap`，两层 flex 子元素都要 `min-w-0` 才能让截断
   真正生效）
 - `onAddressPress`：点击地址区域（地址文字 + 站点胶囊 + 下拉箭头，是**同一个**点击目标，与 ddds
   一致）时触发
 - `onMessagePress`：点击右侧消息图标时触发
+
+## 决策：address/site 改为必填（Track C，fix-wave.md）
+
+原来 `address`/`site` 都是可选 prop，默认值取 ddds 组件自身的示例数据（"张建创业工坊"/"唐镇站"）。
+final-review.md 把这个默认值点名为"掩盖缺失数据的 mock 默认值"：调用方如果忘记传，页面上会真的渲染
+出一个看起来是真实门店/地址的文案，而不是暴露出"这里漏传了数据"这个问题——不像"标签角标"那种真的
+可以没有数据、合理表现为空的场景（对照 `Badge.text`），收货地址/站点对这个组件而言是核心内容，不存在
+"合理地什么都不显示"的空状态。改为必填后，遗漏在编译期就会报错，而不是等到线上渲染出一个错的地址。
+所有既有 demo 已经显式传入原来的默认值，画面不受影响。
 
 ## 决策：两个可选交互点都用 OptionalPressable，福利中心图形不是（task-11-rulings.md 裁决 3）
 

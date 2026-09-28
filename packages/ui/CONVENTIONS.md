@@ -324,3 +324,40 @@ token 的 `provisional` 标记是独立维度，单独治理，不影响组件�
 Track A 改完 API 后，任何已经是 `stable` 的组件都不会因为后续改动再次经历破坏性 API 变更——
 Track A 自己已经按这份约定重新核对过全部当时标记为 `stable` 的组件（见 `fix-wave-report.md` 的
 "Track A" 一节的对照表）。
+
+## 10. 共享交互行为 hooks（Track C 产出，`packages/ui/src/behavior/`）
+
+阶段 3 修复轮 Track C（`final-review.md` minor「重复的行为代码」、`fix-wave.md` Track C）收口了三份
+各自独立实现、语义却相同的交互逻辑。新组件遇到下面这几类行为时，先看这三个 hook 能不能直接用，
+不要重新手写一份：
+
+- **`useRovingFocus`**（`behavior/roving-focus.ts`）：一组条目之间用方向键移动 DOM 焦点、越界回绕，
+  可选跳过禁用项、可选 Home/End。`orientation` 三选一：`horizontal`（ArrowLeft/Right，默认）、
+  `vertical`（ArrowUp/Down）、`both`（两组方向键都生效，不区分横竖，给没有方向概念的组件用，如
+  `SelectButton`）。**这个 hook 只负责"移动到哪、把 DOM 焦点放过去"，不替调用方决定要不要连带提交
+  （调用 `onChange`）**——移动是否等于选中，是"自动激活"（Tabs、SelectButton）与"手动激活"
+  （TabBar、Menu）的分界线，这条边界必须留给每个组件自己的 `handleKeyDown` 决定，共享 hook 强行
+  统一会破坏其中一类组件的既有行为（这正是 `fix-wave.md`「Before You Begin」点名要当心的例子）。
+  消费方：`Tabs`、`TabBar`、`Menu`、`SelectButton`。
+- **`useOverlayFocus`**（`behavior/overlay-focus.ts`）：浮层打开时把焦点移入（`getInitialFocus`
+  返回目标元素；必要时用 `retryFrames` 重试，应对 antd 组件异步渲染内容的场景，如 antd Mask 的
+  淡入 spring）、Tab/Shift+Tab 只在 `containerRef` 内的可聚焦元素间循环（焦点陷阱）、关闭或卸载时
+  把焦点还给打开前聚焦的元素。不处理 Escape（见下）。消费方：`Dialog`、`Menu`、`ImageViewer`、
+  `Sheet`。
+- **`useEscape`**（`behavior/escape-stack.ts`）：`useEscape(visible, onEscape)`——`visible` 为真时
+  把自己压进一个模块级的浮层栈，Escape 按下只触发**栈顶**（最后一个仍然可见）的浮层的回调，
+  `visible` 变假或组件卸载时出栈。解决"多个浮层各自监听 `document` 的 `keydown`，一次 Escape 全部
+  触发"的问题——两层浮层同时打开时应该只关最上面那层。消费方：`Dialog`、`Menu`、`ImageViewer`、
+  `Sheet`。
+
+三者都是纯 React hook（不含 antd-mobile、不含 CSS），从 `@ddmc-ds/ui` 主入口直接导出；`wrapIndex`/
+`nextEnabledIndex`（`useRovingFocus` 背后的纯函数）继续可以从各消费组件自己的模块深路径导入（如
+`tabs/Tabs.js`），供单测直接验证边界数学，但公开桶（`src/index.ts`）只从 `behavior/index.ts`
+导出一次，避免同名导出在 `export *` 里互相冲突。
+
+## 11. 共享层图渲染 primitive（Track C 产出，`packages/ui/src/layered-image.tsx`）
+
+一组绝对定位、按 `inset` 叠放的纯装饰 `<img>`（照抄 ddds `底部导航.tsx:51-55` 的 LayerImg 写法）
+不止一个组件需要：`TabBar` 的 `iconAsset` 精确复刻资产、`LocationBar` 的福利中心装饰图形都是这个
+模式。新组件如果也需要"按 Figma 图层原样叠放若干张静态图片"，用 `LayeredImage`（多层）或 `LayerImg`
+（单层），不要重新写一遍同样的 `position:absolute` + `inset` + `alt=""` + `aria-hidden` 样板。

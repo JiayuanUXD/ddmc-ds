@@ -86,6 +86,13 @@ ddds 底部导航每个 tab 图标的选中/未选中态是两套完全不同的
 继续走上面的颜色区分路径——这是本组件**文档化的通用兜底路径**：调用方用到 ddds 6 个标准 tab 之外的
 图标（这个设计系统迟早会有的新增页面/新场景）时，`icon`/`selectedIcon` 仍然是唯一可用的方式。
 
+**Track C（fix-wave.md）**：渲染这些层的 `LayerImg` 写法原来在本组件文件里单独实现了一份，`LocationBar`
+的福利中心图形又实现了结构相同的另一份。两处收口到共享的 `packages/ui/src/layered-image.tsx`
+（`LayerImg`/`LayeredImage`），本组件与 `LocationBar` 都改为消费它，不再各自维护拷贝。`iconAsset`
+枚举的键名集合也单一来源到 `tab-bar/assets/icon-asset-keys.ts`（不含任何 `.svg` 导入），
+`tab-bar.contract.ts` 的 zod enum 从那里取，不再和 `assets/layers.ts` 的 `TabBarIconAssetKey`
+各自手写一份相同的 6 个键名。
+
 ## 决策：图标尺寸 24px（通用路径），或 30px（iconAsset 精确复刻路径）
 
 ddds 底部导航图标是 30×30px（`底部导航.tsx` 第 65 行等）。`<Icon>` 组件固定只有 12/16/24/32 四档

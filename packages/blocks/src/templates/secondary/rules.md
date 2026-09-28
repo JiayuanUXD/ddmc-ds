@@ -32,6 +32,22 @@
 | 商详主图等大图铺满首屏，标题栏叠在图片上、透明背景反白图标 | `immersive`（默认） |
 | 常规二级页面，标题栏正常占位、白底深色图标 | `standard` |
 
+## 决策：`content` 插槽响应设备容器的滚动锁定信号（Track C，ddmc-ds fix-wave.md）
+
+`content` 插槽（`.overflow-x-hidden.overflow-y-auto`）是这个骨架自己的独立滚动上下文。`@ddmc-ds/ui`
+的 `Dialog` 打开时只锁 `document.body`——真实浏览器视口锁住了，但这个插槽自己的滚动条是另一回事，
+不受 `body.style.overflow` 影响，背后内容理论上仍能被拖动。骨架内部拆出一个 `ScrollableContent`
+函数组件，用 `useDeviceScrollLocked()`（`@ddmc-ds/ui` 的 `device/DeviceProvider.tsx`）读取"当前是否
+有浮层请求了滚动锁定"，读到 `true` 时把 `overflow-y` 从 `auto` 切成 `hidden`。
+
+**为什么单独拆一个组件，不直接在 `render` 里调用这个 hook**：`render(props, slots, ctx)` 是按
+`TemplateDef` 约定被当**普通函数**调用的（文档站/导出/demo 都直接
+`secondaryTemplate.render(props, slots, ctx)`，不是当 JSX 组件 `<SecondaryTemplate/>` 渲染），
+调用点不一定处于某个组件的渲染期间——直接在 `render` 函数体里调用 Hook 会报 "Invalid hook call"
+（React 的 Hook 只能在真正被 React 当组件调用、出现在 JSX 树里被 reconcile 的函数里使用）。
+`<ScrollableContent>` 作为 JSX 元素出现在 `render` 返回的树里，`slots.content` 通过 `children`
+传入，这样调用就落在了 React reconcile 这棵树、真正把它当组件调用的时机，满足 Hook 规则。
+
 ## 决策：不做 ddds 的"沉浸式随滚动渐变过渡到标准态"
 
 ddds 的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超过阈值后渐变为白底。`@ddmc-ds/ui` 的

@@ -51,13 +51,15 @@ antd-mobile 的 `image-viewer.js`（`ImageViewer`/`MultiImageViewer` 两个组�
 `Toast.tsx` 的占位 `<span>` 技术：渲染一个不显示任何内容、只携带观测标记的 `<span>`，代表这个组件
 在树中的逻辑位置，不代表弹出内容本身的 DOM 节点。
 
-## 决策：焦点管理与 Escape 关闭自己实现（antd 完全没有提供）
+## 决策：焦点管理与 Escape 关闭消费共享 hooks（Track C，此前自己实现）
 
 `Mask`/`Slide`/`Slides` 全文（`node_modules/antd-mobile/es/components/{mask,image-viewer}/*.js`）
 没有任何 `keydown` 监听、没有任何 `focus()` 调用——同 Dialog 自研决策的证据同一个模式（见
-`task-10-report.md`）。本组件用原生 DOM API 自己实现，写法与 `Dialog` 一致：打开时记录当前聚焦
-元素并把焦点移入关闭按钮（容器内唯一的可交互控件，不需要 Dialog 那种多元素焦点陷阱），关闭时
-（`visible` 变 `false`，或组件卸载）把焦点还给打开前记录的元素；Escape 触发 `onClose`。
+`task-10-report.md`）。Track C 之前本组件自己用原生 DOM API 实现了一遍；现在改用共享的
+`useOverlayFocus`/`useEscape`（`packages/ui/src/behavior/`，与 Dialog/Menu/Sheet 同一份实现），
+行为不变：打开时记录当前聚焦元素并把焦点移入关闭按钮，Tab/Shift+Tab 焦点陷阱（容器内只有关闭按钮
+一个可聚焦元素，陷阱的效果是 Tab/Shift+Tab 都保持焦点原地，不会带出浮层），关闭时把焦点还给打开前
+记录的元素；Escape 触发 `onClose`（浮层栈，同时开着更上层浮层时只有最上层响应）。
 
 **打开时聚焦关闭按钮用 `requestAnimationFrame` 重试，不是读一次就结束**：antd-mobile 的 `Mask`
 （`mask.js`）只在内部 `active` 状态为真时才渲染 `children`（`ShouldRender`，`image-viewer.js` 传了
@@ -70,7 +72,7 @@ antd-mobile 的 `image-viewer.js`（`ImageViewer`/`MultiImageViewer` 两个组�
 不需要区分是哪一种——这个坑是 TDD 过程中被一条"点击触发状态切换按钮打开、断言焦点移入"的浏览器
 测试测出来的，之前只在 effect 里读一次 `footerRef.current` 会測试超时。
 
-## 决策：纠正 antd-mobile 硬编码在 `Mask` 根节点上的 `aria-hidden="true"`
+## 决策：`patchAntdMaskAccessibility`——本文件唯一直接编辑 antd DOM 的地方（Track C 扩展）
 
 `Mask`（`mask.js`）不管有没有传 `getContainer`/`onMaskClick`，都在自己的根节点上硬编码
 `"aria-hidden": true`，`MaskProps` 没有任何 prop 能关掉它。这个属性会让**整个弹层子树**（包括
@@ -81,8 +83,12 @@ antd-mobile 的 `image-viewer.js`（`ImageViewer`/`MultiImageViewer` 两个组�
 `aria-hidden` 祖先下的按钮直接查不到，`.click()` 超时）——不修的话，前面做的焦点移入/焦点归还
 在真实用户面前也没有意义：聚焦到的元素对辅助技术形同不存在。
 
-修复：焦点管理的 effect 里，通过 `footerRef.current?.closest('.adm-mask')` 精确定位到这一个节点
-（不是查询/依赖更深的未公开内部结构），移除这一个被错误设置的属性，不改动其它任何 DOM。
+Track C 追加了两项、同一个函数一起做：补 `role="dialog"`、补 `aria-modal="true"`——antd 同样没有
+任何 prop 入口能设置这两个属性，只能在焦点确实移入（`useOverlayFocus` 的 `onFocused` 回调）时
+顺带修正。`ImageViewer.tsx` 的 `patchAntdMaskAccessibility(mask)` 是**本文件里唯一**直接编辑 antd
+渲染出的 DOM 的地方，只做这三件事、只碰 `.adm-mask` 这一个节点（通过
+`footerRef.current?.closest('.adm-mask')` 精确定位，不查询/依赖更深的未公开内部结构），不改动
+其它任何 DOM/属性。
 
 ## 决策：`.adm-image-viewer-content`/`.adm-mask-content` 的高度覆盖（两处叠加的坑）
 

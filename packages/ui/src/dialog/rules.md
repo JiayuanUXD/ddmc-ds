@@ -152,6 +152,25 @@ antd 导出的 `CenterPopup` + `Mask` 两个原语自己拼装、自己补 a11y�
 全部基于原生 DOM API（`document.activeElement`/`.focus()`/`keydown` 监听）实现，不引入第三方
 focus-trap 库——antd 没有提供任何可复用的部分（见上方自研决策）。
 
+**Track C（fix-wave.md）**：上述焦点移入/陷阱/归还与 Escape 关闭，改为消费共享的
+`useOverlayFocus`/`useEscape`（`packages/ui/src/behavior/`，与 Menu/ImageViewer/Sheet 同一份
+实现），行为与上面描述完全一致；本组件原来自己维护的 `focusableElements`/`FOCUSABLE_SELECTOR`
+删除，改用 hook 内部同名的共享版本。Escape 现在是浮层栈式的：如果这个弹窗内部又弹出了别的浮层
+（如一个 `Menu`），同时按 Escape 只关最上面那一层。
+
+## 决策：打开时额外锁定设备容器的滚动信号（Track C）
+
+`document.body.style.overflow = 'hidden'`（见上）只挡得住**真实浏览器视口**的滚动。预览/测试/导出
+运行在 `DeviceProvider` 的「手机框」里时，页面模板自己的内容区（如
+`packages/blocks/src/templates/secondary` 的 `.overflow-y-auto`）是一个独立的滚动上下文，`body`
+的 `overflow:hidden` 锁不到它——用户理论上仍能拖动弹窗背后的页面内容。新增
+`useDeviceScrollLock(visible)`（`device/DeviceProvider.tsx`）：打开时向所属 `DeviceProvider` 请求
+一个"滚动应该锁定"的信号，页面模板自己的可滚动容器用 `useDeviceScrollLocked()` 读取这个信号、
+决定要不要把自己的 `overflow-y` 切成 `hidden`。计数式实现（不是单个布尔量）：同时开着多个浮层时，
+只要还有至少一个在请求锁定就保持锁定，不会因为其中一个先关闭就提前解锁。`ui` 不能反向依赖
+`blocks`（依赖方向 `tokens ← ui ← biz ← blocks`），所以这是一个"谁请求、谁读取"的 Context，不是
+`ui` 直接去操作 `blocks` 的某个具体节点。
+
 ## 决策：字重通过两个完整的 typography 组件值表达，不是"基准值+覆盖"
 
 `primary`/`danger` 两个 tone 的按钮字重（600，对应 ddds 弹窗.tsx 第 19/21 行）和 `secondary` 的

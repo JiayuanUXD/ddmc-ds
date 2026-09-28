@@ -35,8 +35,12 @@
 | 关闭方式 | Escape / 点击外部 | Escape / 点遮罩（视结构） / action | Escape 未要求 / 点遮罩 / 关闭图标 |
 
 Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠遮罩元素的 `onClick` 判断——本组件在
-`visible` 为真时监听 `document` 的 `mousedown`，用 `contains()` 判断点击目标是否落在菜单容器
+`visible` 为真时监听 `document` 的 `pointerdown`（Track C：原来是 `mousedown`，改用
+`pointerdown` 统一覆盖鼠标/触屏/笔，不只是鼠标），用 `contains()` 判断点击目标是否落在菜单容器
 （含三角箭头）之外。
+
+**锁定页面滚动**这一行目前仍然是"不锁定"——final-review.md/fix-wave.md Track C 的滚动锁定条目只
+点名了 Dialog，Menu 没有被要求跟进，本轮未处理。
 
 ## 决策：语义与键盘（WAI-ARIA menu 模式）
 
@@ -51,7 +55,16 @@ Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠�
 - `Enter`/`Space` 由原生 `<button>` 自带的键盘行为触发 `onClick`，不需要手动分支处理（与
   `SelectButton` 用同样的理由：ARIA `role` 只影响无障碍语义，不影响原生元素本身的键盘行为）。
 - `Escape` 与点击菜单外部都关闭菜单，并把焦点还给打开前聚焦的元素（实践中就是触发这个菜单的
-  "更多"按钮）。
+  "更多"按钮）。Escape 走浮层栈（Track C）：如果这个菜单是从另一个浮层里弹出来的（如
+  `Dialog` 内部一个按钮打开的 `Menu`），同时按 Escape 只关最上面这一层，不会两层一起关掉。
+
+**Track C**：焦点移入/归还与 Escape 改为消费共享的 `useOverlayFocus`/`useEscape`
+（`packages/ui/src/behavior/`，与 Dialog/ImageViewer/Sheet 同一份实现）；roving tabindex 的方向键
+移动（`wrapIndex`）改为消费共享的 `useRovingFocus`（与 Tabs/TabBar/SelectButton 同一份实现）。
+`useOverlayFocus` 顺带给了 Menu 一个它以前没有的 Tab/Shift+Tab 焦点陷阱：由于任意时刻只有"当前激活
+项"是真正的 `tabIndex=0`（其余菜单项虽然也是原生 `<button>`，但 `tabIndex=-1`），陷阱在这里的实际
+效果是 Tab/Shift+Tab 都会把焦点保持在当前激活项上，不会带出菜单——不影响方向键在各项之间移动的
+既有行为，两者是分别独立生效的两套键盘处理。
 
 **决策：选中不自动关闭菜单。** `onSelect` 触发后菜单不会自己调用 `onClose`——与 `Dialog` 的
 `onSelect` 同一套约定（数据驱动、由调用方的回调里决定要不要连带关闭），也匹配 antd-mobile
