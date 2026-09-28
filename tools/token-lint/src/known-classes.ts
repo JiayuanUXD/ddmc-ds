@@ -17,6 +17,15 @@
 //
 // 加载一次，整个检查运行期间复用（裁决 1 最后一条）：`loadKnownClasses` 是唯一入口，
 // `lint.ts` 在整个 `lint()` 调用开始时只 await 一次，把结果传给每个文件的 `scanTs`。
+//
+// 版本钉死（阶段 3 修复轮 Track D，final-review.md minor："TL_UNKNOWN relies on the unstable
+// __unstable__loadDesignSystem with a caret range"）：`package.json` 里 `@tailwindcss/node` 从
+// `^4.3.3` 改成不带插入符的精确版本 `4.3.3`。`__unstable__loadDesignSystem` 是 Tailwind 自己在名字
+// 里标注的不稳定/实验性 API，没有 semver 承诺——一次普通的 patch/minor 升级就可能悄悄改变它的签名、
+// 返回值形状，甚至直接改名/移除，而 `^4.3.3` 允许 `pnpm install` 在任何时候静默换到这样一个新版本，
+// 届时 TL_UNKNOWN 要么在 CI 里毫无预警地开始报错，要么更糟——`candidatesToCss` 的行为变了却没有
+// 报错，`pnpm lint:tokens` 悄悄漏检。钉死精确版本后，升级这个依赖必须是一次刻意的、单独走查过
+// `__unstable__loadDesignSystem` 行为有没有变的操作，不会随其它依赖升级顺带发生。
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { __unstable__loadDesignSystem } from '@tailwindcss/node'
