@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { selectButtonContract } from './select-button.contract.js'
 import { SelectButtonMark } from './SelectButtonOption.js'
@@ -36,18 +37,11 @@ export interface SelectButtonProps {
 
 const markers = componentMarkers(selectButtonContract)
 
-/**
- * 从 `from` 按 `direction`（+1/-1）找下一个未禁用的选项下标，越界回绕、跳过禁用项；全部禁用时
- * 原地不动。导出供单测直接验证边界数学（方向键实际是否移动焦点/触发选中由浏览器交互测试覆盖）。
- */
-export function nextEnabledIndex(disabledFlags: boolean[], from: number, direction: 1 | -1): number {
-  const n = disabledFlags.length
-  for (let step = 1; step <= n; step++) {
-    const idx = (((from + direction * step) % n) + n) % n
-    if (!disabledFlags[idx]) return idx
-  }
-  return from
-}
+/** Track C（fix-wave.md）：与 tabs/Tabs.js、tab-bar/TabBar.js、menu/Menu.js 共用同一份实现
+ * （`behavior/roving-focus.ts`）。重新导出只是为了保留既有的深路径导入
+ * `import { nextEnabledIndex } from '../src/select-button/SelectButton.js'`（单测用），不从
+ * index.ts 的公开桶重新导出——见 select-button/index.ts 顶部注释。 */
+export { nextEnabledIndex } from '../behavior/roving-focus.js'
 
 /**
  * 互斥单选的可访问选项组（地址、配送时段、规格），`role="radiogroup"` 包裹若干 `role="radio"`
@@ -59,12 +53,20 @@ export function SelectButton({ options, value, defaultValue, type = 'default', d
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
-  const refs = useRef<Array<HTMLButtonElement | null>>([])
 
   const disabledFlags = options.map((opt) => disabled || !!opt.disabled)
   const checkedIndex = options.findIndex((opt) => opt.value === current)
   const firstEnabledIndex = disabledFlags.findIndex((d) => !d)
   const tabbableIndex = checkedIndex >= 0 ? checkedIndex : firstEnabledIndex
+  // Track C：索引计算（含跳过禁用项）/DOM 焦点移动交给共享 hook（与 Tabs/TabBar/Menu 同一份实现，
+  // `orientation:'both'` 让 ArrowRight/ArrowDown 都前进、ArrowLeft/ArrowUp 都后退——本组件没有横竖
+  // 概念，两组方向键历来等价）。`homeEnd:false`：原实现从不支持 Home/End，迁移只搬行为，不顺带新增。
+  const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({
+    length: options.length,
+    orientation: 'both',
+    disabledFlags,
+    homeEnd: false,
+  })
 
   function commit(index: number): void {
     const opt = options[index]
@@ -77,12 +79,8 @@ export function SelectButton({ options, value, defaultValue, type = 'default', d
   // click），会走下面同一个 onClick={() => commit(index)}，不需要在这里再手动分支处理一遍
   // （与 pressable/rules.md「原生按钮行为，组件不需要额外接线」同样的理由）。
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number): void {
-    let target = -1
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = nextEnabledIndex(disabledFlags, index, 1)
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = nextEnabledIndex(disabledFlags, index, -1)
-    if (target === -1) return
-    e.preventDefault()
-    refs.current[target]?.focus()
+    const target = rovingKeyDown(e, index)
+    if (target === undefined) return
     commit(target)
   }
 
@@ -94,9 +92,7 @@ export function SelectButton({ options, value, defaultValue, type = 'default', d
         return (
           <button
             key={opt.value}
-            ref={(el) => {
-              refs.current[index] = el
-            }}
+            ref={itemRef(index)}
             type="button"
             role="radio"
             aria-checked={opt.value === current}

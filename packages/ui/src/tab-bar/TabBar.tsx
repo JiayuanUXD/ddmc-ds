@@ -1,8 +1,9 @@
 import type { KeyboardEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import type { BadgeData } from '../badge/Badge.js'
 import { Badge } from '../badge/Badge.js'
+import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { HomeIndicator } from '../home-indicator/HomeIndicator.js'
 import { Icon } from '../icon/Icon.js'
@@ -52,14 +53,11 @@ export interface TabBarProps {
 
 const markers = componentMarkers(tabBarContract)
 
-/** 从 from 按 direction（+1/-1）移动一步，越界回绕；length 为 0 时返回 -1（没有可移动的目标）。
- * 纯函数，导出供单测直接验证边界数学（方向键实际是否移动焦点由浏览器交互测试覆盖），与
- * menu/Menu.tsx 的 wrapIndex 同一个算法——TabBar 没有 disabled 概念（不像 select-button 的
- * nextEnabledIndex 需要跳过禁用项），不需要额外参数。 */
-export function wrapIndex(length: number, from: number, direction: 1 | -1): number {
-  if (length === 0) return -1
-  return ((from + direction) % length + length) % length
-}
+/** Track C（fix-wave.md）：与 tabs/Tabs.js、menu/Menu.js、select-button/SelectButton.js 共用同一份
+ * 实现（`behavior/roving-focus.ts`）。重新导出只是为了保留既有的深路径导入
+ * `import { wrapIndex } from '../src/tab-bar/TabBar.js'`（单测用），不从 index.ts 的公开桶重新导出
+ * ——见 tabs/index.ts 顶部注释同一个理由。 */
+export { wrapIndex } from '../behavior/roving-focus.js'
 
 /** 照抄 ddds `底部导航.tsx:51-55` 的 LayerImg helper：绝对定位的包装 div（`inset` 百分比，见
  * `assets/layers.ts` 顶部注释）套一个铺满 100%×100% 的 `<img>`，`alt=""`+`aria-hidden` 保持纯装饰。 */
@@ -127,8 +125,11 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
   const selectedIndex = items.findIndex((item) => item.key === current)
-  const refs = useRef<Array<HTMLButtonElement | null>>([])
   const [activeIndex, setActiveIndex] = useState(selectedIndex >= 0 ? selectedIndex : 0)
+  // Track C：索引计算/DOM 焦点移动交给共享 hook（与 Tabs/Menu/SelectButton 同一份实现）；hook 返回
+  // 目标下标后这里只更新 activeIndex，不连带提交——TabBar 是手动激活（方向键只移动焦点，不切换选中
+  // 值），这个"不提交"的决定权正是共享 hook 特意留给调用方的地方，见 roving-focus.ts 顶部注释。
+  const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({ length: items.length })
 
   useEffect(() => {
     if (selectedIndex >= 0) setActiveIndex(selectedIndex)
@@ -144,15 +145,9 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number): void {
-    let target = -1
-    if (e.key === 'ArrowRight') target = wrapIndex(items.length, index, 1)
-    else if (e.key === 'ArrowLeft') target = wrapIndex(items.length, index, -1)
-    else if (e.key === 'Home') target = items.length > 0 ? 0 : -1
-    else if (e.key === 'End') target = items.length > 0 ? items.length - 1 : -1
-    if (target === -1) return
-    e.preventDefault()
+    const target = rovingKeyDown(e, index)
+    if (target === undefined) return
     setActiveIndex(target)
-    refs.current[target]?.focus()
   }
 
   return (
@@ -169,9 +164,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
           return (
             <button
               key={item.key}
-              ref={(el) => {
-                refs.current[index] = el
-              }}
+              ref={itemRef(index)}
               type="button"
               role="tab"
               aria-selected={selected}

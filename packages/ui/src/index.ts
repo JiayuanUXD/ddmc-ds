@@ -36,6 +36,7 @@ import { titleTagDemos } from './title-tag/index.js'
 import { toastDemos } from './toast/index.js'
 
 export * from './contract/index.js'
+export * from './behavior/index.js'
 export * from './icon/index.js'
 export * from './squircle/index.js'
 export * from './badge/index.js'

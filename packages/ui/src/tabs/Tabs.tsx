@@ -2,8 +2,9 @@
 // 明确圈定的范围——横向 2–4 等分列、竖向分类左栏；ddds 的「五列」「滚动」超出本任务范围，见 rules.md
 // 「决策：横向列数——不设 columns prop，2–4 项按 items.length 派生」。
 import type { KeyboardEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
+import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { tabsContract } from './tabs.contract.js'
 
@@ -32,14 +33,12 @@ export interface TabsProps {
 
 const markers = componentMarkers(tabsContract)
 
-/** 与 tab-bar/TabBar.js、menu/Menu.js 同一个算法（各自独立维护一份，不跨组件共享——见
- * tab-bar/TabBar.tsx 顶部注释）：从 from 按 direction（+1/-1）移动一步，越界回绕；length 为 0 时
- * 返回 -1。导出供单测直接验证边界数学，不从 index.ts 重新导出（会与 Menu 的同名导出在
- * src/index.ts 的 `export *` 桶里撞出 TS2308）。 */
-export function wrapIndex(length: number, from: number, direction: 1 | -1): number {
-  if (length === 0) return -1
-  return ((from + direction) % length + length) % length
-}
+/** Track C（fix-wave.md）：与 tab-bar/TabBar.js、menu/Menu.js、select-button/SelectButton.js 共用
+ * 同一份实现（`behavior/roving-focus.ts`），不再各自维护一份拷贝。这里重新导出只是为了保留既有的
+ * 深路径导入 `import { wrapIndex } from '../src/tabs/Tabs.js'`（单测用），不从 index.ts 的公开桶
+ * 重新导出——公开桶统一走 `export * from './behavior/index.js'`（见 src/index.ts），避免同名导出
+ * 在多个组件目录各自出现一遍、在 `export *` 桶里撞出 TS2308。 */
+export { wrapIndex } from '../behavior/roving-focus.js'
 
 // 横向 tab 内容高度 42px（paddingTop 12 + 文字行高 16 + paddingBottom 14，ddds 选项卡.tsx 第 32/42/
 // 50-51 行）不足 44px 触控最小值；用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）在不改变
@@ -61,7 +60,8 @@ export function wrapIndex(length: number, from: number, direction: 1 | -1): numb
  *   `aria-orientation="vertical"` 标记方向（横向是 WAI-ARIA 默认值，不显式设置）；
  * - Home/End 跳到首/尾项，同样是自动激活的一部分，移动的同时触发 `onChange`（与 TabBar 的
  *   Home/End 只移动焦点、不触发 onChange 不同）；
- * - 越界回绕（`wrapIndex`，与 TabBar/Menu 同一算法）。
+ * - 越界回绕（`useRovingFocus`，与 TabBar/Menu/SelectButton 共用同一份 `behavior/roving-focus.ts`
+ *   实现，Track C）。
  *
  * 只渲染标签条本身，不渲染内容面板（裁决 2「Tabs renders only the strip」），因此不出现
  * `aria-controls`（ddds 竖向模式在 `选项卡.tsx` 里连带渲染了右侧 content 区，这部分不搬——面板内容
@@ -71,10 +71,16 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
-  const refs = useRef<Array<HTMLButtonElement | null>>([])
   const selectedIndex = items.findIndex((item) => item.key === current)
   const tabbableIndex = selectedIndex >= 0 ? selectedIndex : 0
   const isVertical = orientation === 'vertical'
+  // Track C：方向键/Home/End 的索引计算与 DOM 焦点移动交给共享 hook（与 TabBar/Menu/SelectButton
+  // 同一份实现）；hook 只管"移动到哪、把焦点放过去"，返回目标下标后由这里决定要不要连带提交——
+  // Tabs 是自动激活（见下面 handleKeyDown），这个决定权正是共享 hook 不替调用方做主的原因。
+  const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({
+    length: items.length,
+    orientation: isVertical ? 'vertical' : 'horizontal',
+  })
 
   function commit(index: number): void {
     const item = items[index]
@@ -84,16 +90,8 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number): void {
-    const forwardKey = isVertical ? 'ArrowDown' : 'ArrowRight'
-    const backwardKey = isVertical ? 'ArrowUp' : 'ArrowLeft'
-    let target = -1
-    if (e.key === forwardKey) target = wrapIndex(items.length, index, 1)
-    else if (e.key === backwardKey) target = wrapIndex(items.length, index, -1)
-    else if (e.key === 'Home') target = items.length > 0 ? 0 : -1
-    else if (e.key === 'End') target = items.length > 0 ? items.length - 1 : -1
-    if (target === -1) return
-    e.preventDefault()
-    refs.current[target]?.focus()
+    const target = rovingKeyDown(e, index)
+    if (target === undefined) return
     commit(target)
   }
 
@@ -112,9 +110,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
           return (
             <button
               key={item.key}
-              ref={(el) => {
-                refs.current[index] = el
-              }}
+              ref={itemRef(index)}
               type="button"
               role="tab"
               aria-selected={selected}
@@ -154,9 +150,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
         return (
           <button
             key={item.key}
-            ref={(el) => {
-              refs.current[index] = el
-            }}
+            ref={itemRef(index)}
             type="button"
             role="tab"
             aria-selected={selected}

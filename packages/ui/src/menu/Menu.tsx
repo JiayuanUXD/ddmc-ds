@@ -6,6 +6,9 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { vars } from '@ddmc-ds/tokens'
+import { useEscape } from '../behavior/escape-stack.js'
+import { useOverlayFocus } from '../behavior/overlay-focus.js'
+import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
 import { Icon } from '../icon/Icon.js'
@@ -48,11 +51,11 @@ const markers = componentMarkers(menuContract)
 // 见 Menu/rules.md「决策：顶部偏移」。
 const MENU_TOP = `calc(${vars.layout.safeArea.top} + ${vars.navBar.height})`
 
-/** 从 from 按 direction（+1/-1）移动一步，越界回绕；length 为 0 时返回 -1（没有可移动的目标） */
-export function wrapIndex(length: number, from: number, direction: 1 | -1): number {
-  if (length === 0) return -1
-  return ((from + direction) % length + length) % length
-}
+/** Track C（fix-wave.md）：与 tabs/Tabs.js、tab-bar/TabBar.js、select-button/SelectButton.js 共用
+ * 同一份实现（`behavior/roving-focus.ts`）。这个重新导出只是公开桶（index.ts）之外的深路径兼容——
+ * `menu/index.ts` 不再重新导出它（避免与 `src/index.ts` 的 `export * from './behavior/index.js'`
+ * 撞出 TS2308），单测改从这里（`menu/Menu.js`）或直接从 `behavior/roving-focus.js` 导入都可以。 */
+export { wrapIndex } from '../behavior/roving-focus.js'
 
 function MenuItemRow({
   item,
@@ -130,78 +133,55 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
   const container = useDeviceContainer()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
-  const itemRefs = useRef<Array<HTMLElement | null>>([])
-  const previouslyFocusedRef = useRef<HTMLElement | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const interactive = onSelect != null
+  // Track C：roving tabindex 的索引计算/DOM 焦点移动、浮层打开时移入+Tab 陷阱+关闭归还焦点、
+  // Escape 栈式关闭，三者分别交给 useRovingFocus/useOverlayFocus/useEscape（与 Dialog/ImageViewer/
+  // Sheet 共用同一份实现）。
+  const { itemRef, getItem, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLElement>({ length: items.length, orientation: 'vertical' })
 
-  // 打开：记录当前聚焦元素；聚焦第一项（不可交互时聚焦菜单容器本身）。
-  // 关闭（visible 变为 false，或组件卸载）：把焦点还给打开前记录的元素。
-  //
-  // 依赖数组里必须带 container，原因与 Dialog.tsx 同一处注释一致：`useDeviceContainer()` 挂载
-  // 瞬间先回退到 `document.body`，`DeviceProvider` 的 `useLayoutEffect` 跑完才切到真实设备容器，
-  // 期间 `createPortal` 的目标会变、菜单主体节点也会跟着换掉；不带 container 的话这个 effect
-  // 只在第一次提交后跑一次，聚焦到的是即将被丢弃的旧节点。
+  // 每次打开都从第一项开始（与旧实现一致）；焦点移入哪个节点由下面的 useOverlayFocus 决定。
+  useEffect(() => {
+    if (visible) setActiveIndex(0)
+  }, [visible])
+
+  // 打开时移入（可交互聚焦第一项，否则聚焦菜单容器本身，tabIndex={-1}，与 Dialog"没有 action 时
+  // 聚焦容器"同一套防御性兜底）、Tab/Shift+Tab 只在菜单主体（bodyRef）内循环、关闭时把焦点还给打开
+  // 前聚焦的元素。依赖数组里必须带 container，原因见 Dialog.tsx 同一处注释：`useDeviceContainer()`
+  // 挂载瞬间先回退到 `document.body`，`DeviceProvider` 的 `useLayoutEffect` 跑完才切到真实设备容器，
+  // 期间 `createPortal` 的目标会变、菜单主体节点也会跟着换掉；不带 container 的话只在第一次提交后
+  // 聚焦一次，聚焦到的是即将被丢弃的旧节点。
+  useOverlayFocus({
+    visible,
+    containerRef: bodyRef,
+    getInitialFocus: () => (interactive ? getItem(0) : null) ?? bodyRef.current,
+    deps: [interactive, container],
+  })
+
+  // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）。
+  useEscape(visible, onClose)
+
+  // 点击菜单外部（含三角箭头以外、菜单主体以外的任意区域）关闭——Menu 没有全屏遮罩（ddds
+  // Menu/rules.md：「遮罩/关闭逻辑由调用方实现」，本组件改为自己监听），只能靠 document 级指针事件
+  // 判断点击目标是否落在菜单容器内。用 pointerdown 而不是 mousedown（Track C）：触屏/笔/鼠标统一
+  // 走同一个事件，比只覆盖鼠标的 mousedown 更完整。
   useEffect(() => {
     if (!visible) return
-    previouslyFocusedRef.current = document.activeElement as HTMLElement | null
-    setActiveIndex(0)
-    const target = (interactive ? itemRefs.current[0] : null) ?? bodyRef.current
-    target?.focus()
 
-    return () => {
-      // 宏任务延后，原因同 Dialog.tsx 同一处注释：点击菜单外部（不可聚焦的目标）关闭菜单时，
-      // 浏览器对这次点击自己的默认动作会把焦点挪到 document.body，可能晚于这段同步 cleanup、
-      // 把刚恢复好的焦点又冲掉；推到下一个宏任务确保这里的 focus() 最后生效。
-      const previous = previouslyFocusedRef.current
-      if (!previous) return
-      window.setTimeout(() => previous.focus(), 0)
-    }
-  }, [visible, interactive, container])
-
-  // Escape 关闭；点击菜单外部（含三角箭头以外、菜单主体以外的任意区域）关闭——Menu 没有全屏遮罩
-  // （ddds Menu/rules.md：「遮罩/关闭逻辑由调用方实现」，本组件改为自己监听），只能靠 document 级
-  // 指针事件判断点击目标是否落在菜单容器内。
-  useEffect(() => {
-    if (!visible) return
-
-    function handleKeyDown(e: KeyboardEvent): void {
-      if (e.key === 'Escape') onClose()
-    }
-    function handlePointerDown(e: MouseEvent): void {
+    function handlePointerDown(e: PointerEvent): void {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) onClose()
     }
 
-    document.addEventListener('keydown', handleKeyDown)
-    document.addEventListener('mousedown', handlePointerDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.removeEventListener('mousedown', handlePointerDown)
-    }
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => document.removeEventListener('pointerdown', handlePointerDown)
   }, [visible, onClose])
 
   if (!visible) return null
 
-  function moveFocus(target: number): void {
-    if (target === -1) return
-    setActiveIndex(target)
-    itemRefs.current[target]?.focus()
-  }
-
   function handleItemKeyDown(e: ReactKeyboardEvent<HTMLElement>, index: number): void {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      moveFocus(wrapIndex(items.length, index, 1))
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      moveFocus(wrapIndex(items.length, index, -1))
-    } else if (e.key === 'Home') {
-      e.preventDefault()
-      moveFocus(items.length > 0 ? 0 : -1)
-    } else if (e.key === 'End') {
-      e.preventDefault()
-      moveFocus(items.length > 0 ? items.length - 1 : -1)
-    }
+    const target = rovingKeyDown(e, index)
+    if (target === undefined) return
+    setActiveIndex(target)
   }
 
   return createPortal(
@@ -230,9 +210,7 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
             interactive={interactive}
             onSelect={onSelect ?? (() => {})}
             onKeyDown={handleItemKeyDown}
-            itemRef={(el) => {
-              itemRefs.current[index] = el
-            }}
+            itemRef={itemRef(index)}
           />
         ))}
       </div>
