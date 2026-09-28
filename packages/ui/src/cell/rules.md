@@ -19,15 +19,23 @@
 | 仅展示信息，可点击跳转 | `default`（右侧文字+箭头，默认） |
 | 行内触发操作 | `button` |
 
-## 决策：整行可点击时用 `Pressable`，但 `trailing="button"` 时例外
+## 决策：Cell 交互结构（task-14-rulings.md 裁决 1，重做自 P1-R11 的旧折中）
 
-`onPress` 存在且 `trailing !== 'button'` 时，整行外层用 `<Pressable>`（原生 `<button>`，键盘 Tab 能
-聚焦、Enter/Space 能触发 `onPress`）。`trailing="button"` 时整行内部已经有一个真正的 `<Button>`
-（原生 `<button>`），原生 `<button>` 不能再嵌套一层 `<button>`——嵌套的可交互元素是无效 HTML，浏览器
-处理不可预期，这种组合下整行外层保留普通 `<div onClick={onPress}>`（鼠标仍可点整行，但键盘只能
-到达内部的 `Button`，到不了整行）。这是有意的限制：与其产出无效 HTML，不如让"整行 + 行内按钮"
-这个较少见的组合在键盘场景下功能上退化，而不是两者都不可用。`onPress` 不存在时也保持普通 `div`——
-没有点击行为的行不应该被做成可聚焦的按钮。
+**旧实现的问题**：`trailing="button"` 时整行外层是 `<div onClick={onPress}>`、内部又嵌套一个真正
+的 `<Button>`（原生 `<button>`）——这是"鼠标能点整行，键盘只能到达内部按钮"的折中，本质上是一行
+里有两个不一致的交互界面。
+
+**新结构：任何时候这一行只有一个元素是可交互的**——
+
+- `onPress` 存在就让整行变成 `<Pressable>`（原生 `<button>`，键盘 Tab 能聚焦、Enter/Space 能
+  触发）——`trailing="button"` 也不例外：这种组合下尾部按钮永远只是一个视觉标签（复用 `Button` 在
+  没有 `onPress` 时自动降级为不可聚焦 `<span>` 的既有逻辑，见 `button/rules.md` 的 P1-R11(a)），
+  绝不会是一个真正的嵌套 `<button>`，因此整行可以放心地变成 `Pressable`，不会出现无效的嵌套 HTML。
+  - `onPress` 不存在、只有 `onButtonPress` 时：尾部按钮才是真正可交互的 `<Button>`，整行保持
+    普通 `<div>`（不接 `onClick`，键盘 Tab 也到不了整行）。
+  - 两者都不存在时：尾部按钮同样降级为不可聚焦的视觉标签，整行也是普通 `<div>`——没有任何一处
+    可交互（P1-R11：不允许"看起来能点、其实什么都不会发生"的可聚焦控件）。
+- 不在按钮 `<button>` 内部包一层没有意义的 `<div>`；行内需要的容器都直接是有语义的元素。
 
 ## 决策：本阶段不提供「开关」「单选按钮」两种右侧类型，也不迁移「活动条」
 

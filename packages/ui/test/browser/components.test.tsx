@@ -6,6 +6,7 @@ import { Button } from '../../src/button/Button.js'
 import { buttonDemos } from '../../src/button/index.js'
 import { CartButton } from '../../src/cart-button/CartButton.js'
 import { cartButtonDemos } from '../../src/cart-button/index.js'
+import { Cell } from '../../src/cell/Cell.js'
 import { cellDemos } from '../../src/cell/index.js'
 import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
@@ -398,6 +399,73 @@ describe('Switch 交互', () => {
     const style = getComputedStyle(thumb)
     expect(style.transitionDuration).not.toBe('0s')
     expect(style.transitionProperty).toContain('transform')
+  })
+})
+
+describe('Cell 交互（task-14-rulings.md 裁决 1：trailing="button" 时整行与尾部按钮不能同时可交互）', () => {
+  it('组合一：整行有 onPress 时，整行是唯一可交互元素；尾部按钮降级为不可聚焦视觉标签，onButtonPress 不会被调用', async () => {
+    const onPress = vi.fn()
+    const onButtonPress = vi.fn()
+    const screen = await render(
+      <Cell title="联系不上时允许放门口" trailing="button" buttonText="设置" onPress={onPress} onButtonPress={onButtonPress} />,
+    )
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('BUTTON')
+    // 尾部"设置"不是一个嵌套的 <button>（原生 <button> 不能嵌套 <button>，无效 HTML）
+    expect(row.querySelectorAll('button').length).toBe(0)
+    expect(row.querySelectorAll('[tabindex]').length).toBe(0)
+
+    row.click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(onButtonPress).not.toHaveBeenCalled()
+
+    row.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(2)
+    await userEvent.keyboard(' ')
+    expect(onPress).toHaveBeenCalledTimes(3)
+    expect(onButtonPress).not.toHaveBeenCalled()
+  })
+
+  it('组合一：整行触控热区至少 44×44', async () => {
+    const screen = await render(
+      <Cell title="联系不上时允许放门口" description="开启后骑手可代为放置在门口" trailing="button" buttonText="设置" onPress={() => {}} />,
+    )
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    const rect = row.getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+
+  it('组合二：只有尾部按钮有 onButtonPress 时，只有按钮可交互，整行是普通 div（不可聚焦，没有嵌套 <button>）', async () => {
+    const onButtonPress = vi.fn()
+    const screen = await render(<Cell title="联系不上时允许放门口" trailing="button" buttonText="设置" onButtonPress={onButtonPress} />)
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('DIV')
+
+    const button = screen.getByRole('button', { name: '设置' })
+    await button.click()
+    expect(onButtonPress).toHaveBeenCalledTimes(1)
+
+    ;(button.element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onButtonPress).toHaveBeenCalledTimes(2)
+    await userEvent.keyboard(' ')
+    expect(onButtonPress).toHaveBeenCalledTimes(3)
+
+    // 整行本身不可聚焦
+    row.focus()
+    expect(document.activeElement).not.toBe(row)
+  })
+
+  it('组合三：整行与尾部按钮都没有回调时，两者都不可交互（渲染里没有任何 <button>，文案仍显示）', async () => {
+    const screen = await render(<Cell title="联系不上时允许放门口" trailing="button" buttonText="设置" />)
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('DIV')
+    expect(row.querySelectorAll('button').length).toBe(0)
+    await expect.element(screen.getByText('设置')).toBeInTheDocument()
+    row.focus()
+    expect(document.activeElement).not.toBe(row)
   })
 })
 
