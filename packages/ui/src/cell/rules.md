@@ -30,9 +30,9 @@
 **新结构：任何时候这一行只有一个元素是可交互的**——
 
 - **`trailing` 是 `switch`/`select-button` 时**：开关/单选点自己就是整行唯一的交互元素（裁决 2），
-  整行永远保持普通 `<div>`，`onPress` 对这两种类型完全不生效（即使传了也不会让整行变成
-  `Pressable`）。开关/单选点这类"持有值"的控件一旦被行内点击抢走焦点/交互权，会直接丧失可操作性，
-  比"某个不会生效的 onPress"更糟，因此不做退让。
+  整行永远保持 `<label>`（Track B/PARK-4，见下一条决策），`onPress` 对这两种类型完全不生效（即使
+  传了也不会让整行变成 `Pressable`）。开关/单选点这类"持有值"的控件一旦被行内点击抢走焦点/交互权，
+  会直接丧失可操作性，比"某个不会生效的 onPress"更糟，因此不做退让。
 - **`trailing` 是 `default`/`button` 时**：`onPress` 存在就让整行变成 `<Pressable>`（原生
   `<button>`，键盘 Tab 能聚焦、Enter/Space 能触发）——`trailing="button"` 也不例外：这种组合下尾部
   按钮永远只是一个视觉标签（复用 `Button` 在没有 `onPress` 时自动降级为不可聚焦 `<span>` 的既有逻辑，
@@ -68,6 +68,30 @@
   差异较大，且阶段 1 的促销栏/服务栏/优惠活动楼层（Task 8+）经核实并不直接复用它，仍然不在本次
   迁移范围内（与开关/单选按钮两种右侧类型无关，是完全不同的 ddds 导出）；后续如果有页面需要，
   再单独评估。
+
+## 决策：`switch`/`select-button` 整行包一层 `<label>`（Track B：final-review.md PARK-4）
+
+**问题**：`trailing="switch"`/`"select-button"` 时，可点击/可聚焦范围只有控件本身（`Switch`
+48×24 或 `SelectButtonOption` 24×24，均小于 `size.touch.min`），而整行的可见点击提示（标题文字、
+描述文案）比控件大得多——用户很自然地会想点标题文字来切换开关，这在旧结构里完全没有反应。
+
+**修复**：把整行的根元素从 `<div>` 改成 `<label>`（`Cell.tsx` 的 `isValueRow` 分支）。HTML 原生
+语义：`<label>` 内如果有一个"labelable"元素（`<button>`/`<input>`/… 都算，`Switch`/
+`SelectButtonOption` 内部渲染的都是原生 `<button>`），点击 `<label>` 范围内任意位置（包括标题、
+描述这些纯文本节点，不止是控件本身）会由浏览器自动把点击转发给这个控件——不需要任何 JS 事件转发/
+`ref` 转发代码。这正好同时满足 PARK-4 的三个要求：
+
+- **整行成为点击目标**：`<label>` 自身的可点击范围就是整行（`rowClassName` 决定的可见盒子）；
+- **控件仍是唯一可聚焦元素**：`<label>` 本身没有 `tabIndex`，不参与 Tab 顺序，键盘用户仍然直接
+  Tab 到 `Switch`/`SelectButtonOption`；
+- **无障碍名称来自行文本**：继续沿用已有的 `aria-label={title}`（见上一条决策）——显式
+  `aria-label` 在无障碍名称计算顺序里优先于"从包裹的 `<label>` 内容算名称"这条原生规则，因此名称
+  精确等于 `title`，不会因为整行同时包含副标题/说明文案而被拼接进更长的字符串；`<label>`
+  贡献的只是"点击转发"这一层行为，与无障碍名称的来源是两件独立的事。
+
+**验证**：`packages/ui/test/browser/components.test.tsx`「Cell trailing="switch"/"select-button"」
+新增用例——点击标题文字（不直接点控件）也能触发 `onSwitchChange`/`onRadioPress`；已有的
+`row.tagName` 断言从 `'DIV'` 改成 `'LABEL'`。
 
 ## 关键 Props 与约定
 

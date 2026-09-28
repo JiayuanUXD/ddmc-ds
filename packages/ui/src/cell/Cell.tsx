@@ -163,12 +163,31 @@ export function Cell({
   // renderTrailing 已经保证这种组合下尾部按钮绝不会是一个真正的嵌套 <button>，不会违反"一行只有
   // 一个可交互元素"（裁决 1）。
   const rowIsPressable = onPress != null && trailing !== 'switch' && trailing !== 'select-button'
+  // PARK-4（final-review.md）：trailing 是 switch/select-button 时，整行改成 <label> 包裹——
+  // <Switch>/<SelectButtonOption> 内部渲染的 <button> 都是 HTML "labelable" 元素，浏览器原生支持
+  // "点击 <label> 内任意位置（不止是控件本身）会把点击转发给它包裹的那一个可聚焦控件"，不需要任何
+  // JS 事件处理。整行因此成为点击目标，同时唯一可聚焦元素仍然是控件自己（<label> 本身不可聚焦，
+  // 不会出现"一行两个可交互目标"），与裁决 2「the row is the click target, the control stays the
+  // only focusable element」逐字对应。无障碍名称沿用 Cell 已有的 aria-label={title} 传递方式
+  // （见 renderTrailing 的 switch/select-button 分支）——<label> 原生的"用内容文本算名称"机制会把
+  // 副标题/说明文案等整行文本都拼进来，比 title 更宽泛；这里选择保留精确等于 title 的显式
+  // aria-label（可点击范围扩大是 <label> 带来的，与无障碍名称的计算方式各自独立，不需要绑在一起
+  // 变化）。
+  const isValueRow = trailing === 'switch' || trailing === 'select-button'
 
   if (rowIsPressable) {
     return (
       <Pressable {...markers} onPress={onPress} className={`${rowClassName} w-full text-left`} style={dividerStyle}>
         {content}
       </Pressable>
+    )
+  }
+
+  if (isValueRow) {
+    return (
+      <label {...markers} className={rowClassName} style={dividerStyle}>
+        {content}
+      </label>
     )
   }
 
