@@ -1,0 +1,53 @@
+# 商品卡片（ProductCard）调用规则
+
+> Figma node: 单列 `4079:54295` / 双列 `4079:54736` / 三列 `4079:55465`
+
+## 用这个组件的条件
+需要展示可购买商品（有图片、价格、加购操作）时使用，覆盖搜索列表、双列瀑布流、三列紧凑位、横滑泳道与新人专区。
+
+## 不用这个组件的条件
+- 购物车列表、订单列表行 → 改用 `Cell`
+- 纯展示无加购操作 → 改用普通图文布局
+- 菜谱内容卡片 → 不是商品，不用此组件
+
+## 变体与布局
+- `single-col`：单列横向卡片（搜索结果页、分类列表）
+- `double-col`：双列瀑布流卡片（推荐流）
+- `three-col`：三列紧凑卡片（CMS 运营位、横滑楼层）
+- `swimlane`：横向滚动泳道商卡
+- `new-user`：新人专区卡片
+
+## 状态与交互
+- **缺货售罄态**（`outOfStock`）：主图覆盖半透明遮罩（`vars.productCard.outOfStockMask`，解决 P3-R9 遗留），居中展示状态 pill（如“缺货公告”、“补货中”），加购按钮自动切换为禁用/缺货状态。
+- **点击区划分**：卡片整体点击触发 `onPress({ title, price })`；点击加购按钮仅触发 `onCartPress({ title, price })` 并阻止冒泡。
+
+## ddds 对照表
+
+基准：`~/App/ddds/src/components/商品卡片/商品卡片.tsx`
+
+| 属性 / 元素 | ddds 取值（文件:行） | 新设计变量 / 实现 | 解析值 | 是否一致 |
+|---|---|---|---|---|
+| 单列主图尺寸 | `width: 90, height: 90` (商品卡片.tsx:399) | `vars.productCard.singleColImageSize` | 90px × 90px | 一致 |
+| 单列卡片内边距 | `padding: 9` (商品卡片.tsx:395) | `vars.space['9']` | 9px | 一致 |
+| 双列卡片圆角 | `borderRadius: 12` (商品卡片.tsx:449) | `vars.radius['12']` | 12px | 一致 |
+| 双列卡片内边距 | `padding: '6px 9px 9px'` (商品卡片.tsx:463) | `vars.space['6']` / `vars.space['9']` | 6px 9px 9px | 一致 |
+| 下单数金色文字 | `ORDER_COUNT_GOLD = '#B28E60'` (商品卡片.tsx:14) | `vars.productCard.orderCountText` | #B28E60 | 一致 |
+| 榜单横幅底色 | `rgba(255,199,69,0.1)` (商品卡片.tsx:296) | `vars.productCard.rankBannerBg` | rgba(255,199,69,0.1) | 一致 |
+| 绿卡返现渐变 | `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)` (商品卡片.tsx:15) | `vars.productCard.greenCashbackGradient` | 绿卡返现左块渐变 | 一致 |
+| 疯抢专享价渐变 | `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)` (商品卡片.tsx:16) | `vars.productCard.frenzyPriceGradient` | 疯抢底色渐变 | 一致 |
+| 缺货遮罩底色 | `50% 白色蒙层` (rules.md:43) | `vars.productCard.outOfStockMask` | rgba(255,255,255,0.5) | 一致 |
+| 加购按钮尺寸与状态 | `购物车按钮 尺寸="26px" 按钮状态="默认"` (商品卡片.tsx:429) | `<CartButton size="large" />` | 26px 购物车按钮 | 一致 |
+
+## 示例
+
+```tsx
+<ProductCard
+  layout="double-col"
+  image="https://..."
+  title="特选有机草莓 500g"
+  price="29.90"
+  unit="/盒"
+  onPress={({ title, price }) => console.log('查看商品', title)}
+  onCartPress={({ title, price }) => console.log('加购', title)}
+/>
+```

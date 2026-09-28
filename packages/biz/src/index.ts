@@ -7,6 +7,7 @@ import { memberBadgeDemos } from './member-badge/index.js'
 import { mindBeltDemos } from './mind-belt/index.js'
 import { moduleTitleDemos } from './module-title/index.js'
 import { priceDemos } from './price/index.js'
+import { productCardDemos } from './product-card/index.js'
 
 export * from './price/index.js'
 export * from './mind-belt/index.js'
@@ -16,6 +17,7 @@ export * from './ingredient-badge/index.js'
 export * from './member-badge/index.js'
 export * from './divider-title/index.js'
 export * from './module-title/index.js'
+export * from './product-card/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/biz/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -30,4 +32,5 @@ export const demos: Record<string, Demo[]> = {
   MemberBadge: memberBadgeDemos,
   DividerTitle: dividerTitleDemos,
   ModuleTitle: moduleTitleDemos,
+  ProductCard: productCardDemos,
 }

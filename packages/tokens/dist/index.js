@@ -318,7 +318,15 @@ export const vars = {
     "labelText": "var(--price-text-tag-label-text)"
   },
   "productCard": {
+    "discountTagCharWidth": "var(--product-card-discount-tag-char-width)",
+    "discountTagLeftPaddingX": "var(--product-card-discount-tag-left-padding-x)",
     "frenzyPriceGradient": "var(--product-card-frenzy-price-gradient)",
+    "frenzyTagImageHeight": "var(--product-card-frenzy-tag-image-height)",
+    "frenzyTagImageWidth": "var(--product-card-frenzy-tag-image-width)",
+    "frenzyTagPaddingX": "var(--product-card-frenzy-tag-padding-x)",
+    "frenzyTagRadius": "var(--product-card-frenzy-tag-radius)",
+    "greenCardLeafHeight": "var(--product-card-green-card-leaf-height)",
+    "greenCardLeafWidth": "var(--product-card-green-card-leaf-width)",
     "greenCashbackGradient": "var(--product-card-green-cashback-gradient)",
     "imageBadgeGradientBlue": "var(--product-card-image-badge-gradient-blue)",
     "imageBadgeGradientGreen": "var(--product-card-image-badge-gradient-green)",
@@ -330,11 +338,18 @@ export const vars = {
     "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
     "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
     "lightGreenBadgeBg": "var(--product-card-light-green-badge-bg)",
+    "newUserContentHeight": "var(--product-card-new-user-content-height)",
+    "newUserImageSize": "var(--product-card-new-user-image-size)",
     "orderCountText": "var(--product-card-order-count-text)",
     "outOfStockMask": "var(--product-card-out-of-stock-mask)",
     "promoTextBorder": "var(--product-card-promo-text-border)",
     "rankBadgeCharText": "var(--product-card-rank-badge-char-text)",
-    "rankBannerBg": "var(--product-card-rank-banner-bg)"
+    "rankBannerBg": "var(--product-card-rank-banner-bg)",
+    "rankTopWidth": "var(--product-card-rank-top-width)",
+    "singleColImageSize": "var(--product-card-single-col-image-size)",
+    "swimlaneImageSize": "var(--product-card-swimlane-image-size)",
+    "threeColMinHeight": "var(--product-card-three-col-min-height)",
+    "threeColWidth": "var(--product-card-three-col-width)"
   },
   "productGallery": {
     "fadeHeight": "var(--product-gallery-fade-height)",
@@ -1523,6 +1538,8 @@ export const values = {
     }
   },
   "productCard": {
+    "discountTagCharWidth": "11px",
+    "discountTagLeftPaddingX": "2.5px",
     "frenzyPriceGradient": [
       {
         "color": "#FF6031",
@@ -1533,6 +1550,12 @@ export const values = {
         "position": 0.9252
       }
     ],
+    "frenzyTagImageHeight": "11.094px",
+    "frenzyTagImageWidth": "52.572px",
+    "frenzyTagPaddingX": "3.429px",
+    "frenzyTagRadius": "3.429px",
+    "greenCardLeafHeight": "8.229px",
+    "greenCardLeafWidth": "11.314px",
     "greenCashbackGradient": [
       {
         "color": "#0C6C4E",
@@ -1587,6 +1610,8 @@ export const values = {
     },
     "imageTagRightGap": "69px",
     "lightGreenBadgeBg": "#E6F8EC",
+    "newUserContentHeight": "70px",
+    "newUserImageSize": "100px",
     "orderCountText": "#B28E60",
     "outOfStockMask": "rgba(255,255,255,0.5)",
     "promoTextBorder": "rgba(255,49,51,0.3)",
@@ -1596,7 +1621,12 @@ export const values = {
       "lineHeight": "11px",
       "fontWeight": 500
     },
-    "rankBannerBg": "rgba(255,199,69,0.1)"
+    "rankBannerBg": "rgba(255,199,69,0.1)",
+    "rankTopWidth": "19.2px",
+    "singleColImageSize": "90px",
+    "swimlaneImageSize": "112px",
+    "threeColMinHeight": "209px",
+    "threeColWidth": "120px"
   },
   "productGallery": {
     "fadeHeight": "50px",
@@ -3603,6 +3633,8 @@ export const values = {
       }
     },
     "productCard": {
+      "discountTagCharWidth": "11px",
+      "discountTagLeftPaddingX": "2.5px",
       "frenzyPriceGradient": [
         {
           "color": "#FF6031",
@@ -3613,6 +3645,12 @@ export const values = {
           "position": 0.9252
         }
       ],
+      "frenzyTagImageHeight": "11.094px",
+      "frenzyTagImageWidth": "52.572px",
+      "frenzyTagPaddingX": "3.429px",
+      "frenzyTagRadius": "3.429px",
+      "greenCardLeafHeight": "8.229px",
+      "greenCardLeafWidth": "11.314px",
       "greenCashbackGradient": [
         {
           "color": "#0C6C4E",
@@ -3667,6 +3705,8 @@ export const values = {
       },
       "imageTagRightGap": "69px",
       "lightGreenBadgeBg": "#E6F8EC",
+      "newUserContentHeight": "70px",
+      "newUserImageSize": "100px",
       "orderCountText": "#B28E60",
       "outOfStockMask": "rgba(255,255,255,0.5)",
       "promoTextBorder": "rgba(255,49,51,0.3)",
@@ -3676,7 +3716,12 @@ export const values = {
         "lineHeight": "11px",
         "fontWeight": 500
       },
-      "rankBannerBg": "rgba(255,199,69,0.1)"
+      "rankBannerBg": "rgba(255,199,69,0.1)",
+      "rankTopWidth": "19.2px",
+      "singleColImageSize": "90px",
+      "swimlaneImageSize": "112px",
+      "threeColMinHeight": "209px",
+      "threeColWidth": "120px"
     },
     "productGallery": {
       "fadeHeight": "50px",

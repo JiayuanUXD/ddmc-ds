@@ -1070,7 +1070,7 @@
           "position": 0.9252
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，第 16 行，Figma 专属值，色板无精确对应）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，第 16 行，Figma 专属值，色板无精确对应）；阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价底色渐变",
@@ -1092,7 +1092,7 @@
           "position": 0.5473
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，第 15 行，源码注释标为「Figma 专属值 — 与色板无精确对应」，两个色标都按字面量登记）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，第 15 行，源码注释标为「Figma 专属值 — 与色板无精确对应」，两个色标都按字面量登记）；阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡返现底色渐变",
@@ -1207,7 +1207,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，src/components/商品卡片/商品卡片.tsx 第 183 行；设计上下文「Content」与 ddds 源码两处独立来源印证）。对应 CLAUDE.md 组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，src/components/商品卡片/商品卡片.tsx 第 183 行；设计上下文「Content」与 ddds 源码两处独立来源印证）。对应 CLAUDE.md 组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单角标单字",
