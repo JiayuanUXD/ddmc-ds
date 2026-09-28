@@ -245,6 +245,24 @@ export function defineContract<S extends ZodRawShape>(def: ContractDef<S>): Cont
       throw new Error(`defineContract：组件 "${def.name}" 的变体 "${variant.name}" 的 props 不合法：${detail}`)
     }
   }
-  const jsonSchema = z.toJSONSchema(def.props, { unrepresentable: 'any' })
-  return { ...def, jsonSchema }
+  // jsonSchema 懒计算（Track F，final-review.md I3）：`z.toJSONSchema` 要遍历整份 props schema
+  // 生成一份新的 JSON Schema 对象图，此前在这里立即执行——36 个组件的 <Name>.tsx 只为了
+  // `componentMarkers(contract)`（只读 name/version）就 import 了整份契约，白白付出这份计算与它
+  // 引用到的中文 label/description 字符串常量。改成 `get` 访问器：只有真正读 `.jsonSchema`（文档站
+  // 的 PropsTable、`pnpm manifest` 的清单生成）时才计算，且只计算一次后缓存——`z.toJSONSchema` 本身
+  // 不做记忆化，每次调用都会返回一份新对象，重复访问不缓存的话每次都要重新遍历一遍 props schema。
+  // 没有调用方会给 contract.jsonSchema 赋值（全仓库搜索确认过），因此只提供 get，不提供 set——
+  // 与"这是一份从 props 派生出来的只读视图，不是可以另外塞值的普通字段"这件事保持一致。
+  let cachedJsonSchema: unknown
+  let jsonSchemaComputed = false
+  return {
+    ...def,
+    get jsonSchema(): unknown {
+      if (!jsonSchemaComputed) {
+        cachedJsonSchema = z.toJSONSchema(def.props, { unrepresentable: 'any' })
+        jsonSchemaComputed = true
+      }
+      return cachedJsonSchema
+    },
+  }
 }

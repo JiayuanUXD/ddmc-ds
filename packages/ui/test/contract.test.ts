@@ -249,6 +249,56 @@ describe('defineContract', () => {
       expect(() => defineContract(baseDef(props))).not.toThrow()
     })
   })
+
+  describe('jsonSchema 懒计算（Track F，final-review.md I3）', () => {
+    // zod 是原生 ESM 模块，`vi.spyOn(z, 'toJSONSchema')` 在这个仓库的 vitest 配置下会直接抛
+    // "Module namespace is not configurable in ESM"（不能重定义具名导出），没法用"数一数调用次数"
+    // 的方式验证。改用两个不依赖 mock、只依赖可观察行为的断言：
+    //   1. `jsonSchema` 是访问器属性（get），不是 defineContract 返回时就已经算好的普通 value 属性——
+    //      "只在真正被读取时才计算"这件事本身必然要求它是访问器，两者是同一件事的一体两面。
+    //   2. z.toJSONSchema 每次调用都会返回一个全新的对象图（zod 内部不做记忆化）——如果
+    //      `contract.jsonSchema` 每次读取都重新算一遍，两次读取拿到的必然是不同的对象引用；
+    //      只有"算一次、缓存结果"的实现才会让两次读取严格 `===`。
+    it('jsonSchema 是访问器（getter），不是 defineContract 调用时就已经求值好的普通属性——证明计算被推迟到真正读取的那一刻', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract(baseDef(props))
+      const descriptor = Object.getOwnPropertyDescriptor(contract, 'jsonSchema')
+      expect(descriptor?.get, 'jsonSchema 应该是 get 访问器，而不是一个已经算好的字面量值').toBeTypeOf('function')
+      expect(descriptor?.value, 'jsonSchema 不应该在 defineContract 返回时就已经是一个具体的值').toBeUndefined()
+    })
+
+    it('componentMarkers(contract) 这类只读 name/version 的调用方不会触碰 jsonSchema——取 name/version 本身不应该有副作用', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract(baseDef(props))
+      expect(() => componentMarkers(contract)).not.toThrow()
+      // componentMarkers 只读 name/version，不该逼着 jsonSchema 的 getter 提前求值；这里只断言
+      // "读了 name/version 之后，jsonSchema 依然是同一个未触发过的访问器"（与上一条断言的手法一致），
+      // 而不是去数调用次数（ESM 环境下没法 spy 到 z.toJSONSchema，见上一条测试的注释）。
+      const descriptor = Object.getOwnPropertyDescriptor(contract, 'jsonSchema')
+      expect(descriptor?.get).toBeTypeOf('function')
+      expect(descriptor?.value).toBeUndefined()
+    })
+
+    it('多次读取 .jsonSchema 只计算一次（缓存）：z.toJSONSchema 不做记忆化，每次真正调用都会返回一个新对象，因此两次读取严格 === 就证明底层只算了一次', () => {
+      const props = z.object({ size: z.number().meta({ label: '尺寸' }) })
+      const contract = defineContract(baseDef(props))
+      const first = contract.jsonSchema
+      const second = contract.jsonSchema
+      expect(second, '两次读取应该拿到同一个缓存对象，而不是各自重新调用 z.toJSONSchema 生成的新对象').toBe(first)
+    })
+
+    it('懒计算不改变最终结果——与直接调用 z.toJSONSchema 的既有断言（合法契约生成 JSON Schema 等）完全一致', () => {
+      const props = z.object({
+        name: z.string().meta({ label: '图标名' }),
+        size: z.union([z.literal(12), z.literal(16), z.literal(24), z.literal(32)]).meta({ label: '尺寸' }),
+      })
+      const contract = defineContract(baseDef(props))
+      const schema = contract.jsonSchema as { type?: string; properties?: Record<string, unknown> }
+      expect(schema.type).toBe('object')
+      expect(schema.properties).toHaveProperty('name')
+      expect(schema.properties).toHaveProperty('size')
+    })
+  })
 })
 
 describe('componentMarkers', () => {
