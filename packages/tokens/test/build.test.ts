@@ -1,7 +1,7 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { build, requireFirstUtility } from '../scripts/build.js'
 import { cssVarFromPathSegments, tokenManifestSchema } from '../src/manifest.js'
@@ -106,6 +106,49 @@ describe('build（真实源目录 → 临时输出目录）', () => {
 
     const liteTotal = Object.values(lite.byType).reduce((sum, arr) => sum + arr.length, 0)
     expect(liteTotal).toBe(full.tokens.length)
+  })
+
+  // Track F（final-review.md I3）：packages/ui/src/token-values.ts 只需要 values.space/
+  // values.radius/values.menu.arrowRight 这几个数值，却要 import 整份 values（~70KB，含全部
+  // 600+ 组件值分组，如 location-bar.welfareStampText），运行时 bundle 因此白白背上一份从未用到
+  // 的数据。构建脚本改为额外产出一份小的数值模块（numeric.js/numeric.d.ts），只含
+  // token-values.ts 真正需要的几个分组，token-values.ts 改从这里导入。
+  describe('numeric 数值小模块（Track F，取代 token-values.ts 对整份 values 的依赖）', () => {
+    it('产出 numeric.js 与 numeric.d.ts', () => {
+      expect(existsSync(join(outDir, 'numeric.js')), '缺少产物 numeric.js').toBe(true)
+      expect(existsSync(join(outDir, 'numeric.d.ts')), '缺少产物 numeric.d.ts').toBe(true)
+    })
+
+    it('只含 token-values.ts 需要的顶层分组（space/radius/menu），不含其它任何组件值分组', async () => {
+      const mod = (await import(pathToFileURL(join(outDir, 'numeric.js')).href)) as { numeric: Record<string, unknown> }
+      expect(Object.keys(mod.numeric).sort()).toEqual(['menu', 'radius', 'space'])
+    })
+
+    it('space/radius 子树与完整 values 里的对应子树逐字段一致，menu.arrowRight 也一致——不是另外维护一份、可能漂移的副本', async () => {
+      const full = (await import(pathToFileURL(join(outDir, 'index.js')).href)) as {
+        values: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+      }
+      const numericMod = (await import(pathToFileURL(join(outDir, 'numeric.js')).href)) as {
+        numeric: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+      }
+      expect(numericMod.numeric.space).toEqual(full.values.space)
+      expect(numericMod.numeric.radius).toEqual(full.values.radius)
+      expect(numericMod.numeric.menu).toEqual({ arrowRight: full.values.menu.arrowRight })
+    })
+
+    it('numeric.js 体积远小于含全部分组的 index.js（证明真的是"小模块"，不是整份 values 换个文件名）', () => {
+      const numericBytes = statSync(join(outDir, 'numeric.js')).size
+      const indexBytes = statSync(join(outDir, 'index.js')).size
+      expect(numericBytes).toBeLessThan(indexBytes * 0.1)
+      expect(numericBytes).toBeLessThan(3000)
+    })
+
+    it('不包含无关组件值分组的痕迹（如 welfareStampText，location-bar 的字段，只是众多例子之一）', () => {
+      const text = readFileSync(join(outDir, 'numeric.js'), 'utf8')
+      expect(text).not.toContain('welfareStampText')
+      expect(text).not.toContain('locationBar')
+      expect(text).not.toContain('tabBar')
+    })
   })
 
   it('index.d.ts：ColorTokenPath/GradientTokenPath 包含 Tag 自定义色调/渐变真实用到的路径（P3-R17，验证真的覆盖了促销栏这类 TSX 调用方，见 packages/ui/src/tag/Tag.tsx）', () => {

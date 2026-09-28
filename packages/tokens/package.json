@@ -11,6 +11,7 @@
   },
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./numeric": { "types": "./dist/numeric.d.ts", "default": "./dist/numeric.js" },
     "./manifest": "./src/manifest.ts",
     "./path-utils": "./src/path-utils.ts",
     "./tokens.css": "./dist/tokens.css",

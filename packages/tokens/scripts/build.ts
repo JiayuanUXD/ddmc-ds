@@ -490,6 +490,9 @@ export async function build(options: BuildOptions): Promise<void> {
   // 在编译期校验取值，见 packages/ui/src/tag/Tag.tsx） ──
   const { js: indexJs, dts: indexDts } = buildIndex(entries, pathsByType)
 
+  // ── numeric.js / numeric.d.ts：数值小模块（Track F，见 buildNumericModule 顶部注释）──
+  const { js: numericJs, dts: numericDts } = buildNumericModule(entries)
+
   // ── tokens.json：共享接口 A ──────────────────────────────────
   const manifest: TokenManifest = { version: 1, generatedAt: new Date().toISOString(), tokens: entries }
 
@@ -517,6 +520,8 @@ export async function build(options: BuildOptions): Promise<void> {
   writeFile(join(outDir, 'theme.css'), themeCss)
   writeFile(join(outDir, 'index.js'), indexJs)
   writeFile(join(outDir, 'index.d.ts'), indexDts)
+  writeFile(join(outDir, 'numeric.js'), numericJs)
+  writeFile(join(outDir, 'numeric.d.ts'), numericDts)
   writeFile(join(outDir, 'tokens.json'), JSON.stringify(manifest, null, 2) + '\n')
   writeFile(join(outDir, 'tokens-lite.json'), JSON.stringify(liteManifest))
   writeFile(join(outDir, 'figma/primitive.json'), JSON.stringify(figmaFiles.primitive, null, 2) + '\n')
@@ -714,19 +719,67 @@ export function requireFirstUtility(e: TokenEntry, purpose: string): string {
 }
 
 // ============================================================
-// index.js / index.d.ts
+// index.js / index.d.ts / numeric.js / numeric.d.ts
 // ============================================================
-function buildIndex(entries: TokenEntry[], pathsByType: Record<string, string[]>): { js: string; dts: string } {
-  function setDeep(root: Record<string, unknown>, segs: string[], value: unknown): void {
-    let cur = root
-    for (let i = 0; i < segs.length - 1; i++) {
-      const key = segmentToCamel(segs[i]!)
-      cur[key] ??= {}
-      cur = cur[key] as Record<string, unknown>
-    }
-    cur[segmentToCamel(segs.at(-1)!)] = value
-  }
+// 四个函数从 buildIndex 内部提出到模块作用域（Track F）：buildNumericModule（数值小模块，见下）
+// 与 buildIndex 都要用同一套"按路径设值"“推导 TS 字面量类型”的逻辑，两处各自维护一份完全相同的
+// 实现会在将来某一处改了算法却忘了同步改另一处时悄悄分叉——两者从来不依赖 buildIndex 的任何闭包
+// 变量，提出来是纯粹的搬家，不改变任何行为。
 
+/** 按路径段把一个值设进嵌套对象树，中间层按 segmentToCamel 驼峰化（promo-bar → promoBar） */
+function setDeep(root: Record<string, unknown>, segs: string[], value: unknown): void {
+  let cur = root
+  for (let i = 0; i < segs.length - 1; i++) {
+    const key = segmentToCamel(segs[i]!)
+    cur[key] ??= {}
+    cur = cur[key] as Record<string, unknown>
+  }
+  cur[segmentToCamel(segs.at(-1)!)] = value
+}
+
+function typeOf(v: unknown): string {
+  if (typeof v === 'string') return JSON.stringify(v)
+  if (typeof v === 'number') return 'number'
+  if (typeof v === 'boolean') return 'boolean'
+  // 递归推导每个元素的类型，而不是不管三七二十一都当 string——渐变的 $value 是
+  // [{ color, position }, …]（阶段 1 任务 1），元素是对象，不是字符串。
+  if (Array.isArray(v)) return `[${v.map((el) => typeOf(el)).join(', ')}]`
+  if (v && typeof v === 'object') return objType(v as Record<string, unknown>)
+  return 'unknown'
+}
+function objType(o: Record<string, unknown>): string {
+  const fields = Object.entries(o)
+    .map(([k, v]) => `${JSON.stringify(k)}: ${typeOf(v)}`)
+    .join('; ')
+  return `{ ${fields} }`
+}
+function quoteKey(k: string): string {
+  return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k)
+}
+
+// ── numeric.js / numeric.d.ts：数值小模块（Track F，final-review.md I3）──────────────
+// packages/ui/src/token-values.ts 只需要这几个数值分组（space 阶梯、radius 阶梯、menu.arrow-right
+// 这一个具体数值），却要 `import { values } from '@ddmc-ds/tokens'` 整份 values（~70KB，含全部
+// 600+ 组件值分组，如 location-bar.welfareStampText）——运行时 bundle 因此白白背上一份从未读取过
+// 的数据。新增一个 token-values.ts 需要的数值分组/字段时，在下面两个白名单常量里加一行，
+// build.test.ts 的等值断言会保证这份小模块跟 values 对应子树永远同步、不会分叉。
+const NUMERIC_MODULE_GROUPS: readonly string[] = ['space', 'radius']
+const NUMERIC_MODULE_LEAF_PATHS: readonly string[] = ['menu.arrow-right']
+
+function buildNumericModule(entries: TokenEntry[]): { js: string; dts: string } {
+  const groupPrefixes = NUMERIC_MODULE_GROUPS.map((g) => `${g}.`)
+  const picked = entries.filter((e) => groupPrefixes.some((p) => e.path.startsWith(p)) || NUMERIC_MODULE_LEAF_PATHS.includes(e.path))
+  const tree: Record<string, unknown> = {}
+  for (const e of picked) setDeep(tree, e.path.split('.'), e.value)
+  const js =
+    `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\n` +
+    `// Track F（final-review.md I3）：只含 token-values.ts 需要的数值分组（${NUMERIC_MODULE_GROUPS.join('/')} 等），不是整份 values。\n` +
+    `export const numeric = ${JSON.stringify(tree, null, 2)}\n`
+  const dts = `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\nexport declare const numeric: ${objType(tree)}\n`
+  return { js, dts }
+}
+
+function buildIndex(entries: TokenEntry[], pathsByType: Record<string, string[]>): { js: string; dts: string } {
   const varsTree: Record<string, unknown> = {}
   const valuesTree: Record<string, unknown> = {}
   const valuesByTier: Record<Tier, Record<string, unknown>> = { primitive: {}, semantic: {}, component: {}, app: {} }
@@ -756,22 +809,7 @@ function buildIndex(entries: TokenEntry[], pathsByType: Record<string, string[]>
 
   const js = `// 由 packages/tokens/scripts/build.ts 生成，请勿手改。\nexport const vars = ${JSON.stringify(varsTree, null, 2)}\n\nexport const values = ${JSON.stringify(valuesTree, null, 2)}\n`
 
-  function typeOf(v: unknown): string {
-    if (typeof v === 'string') return JSON.stringify(v)
-    if (typeof v === 'number') return 'number'
-    if (typeof v === 'boolean') return 'boolean'
-    // 递归推导每个元素的类型，而不是不管三七二十一都当 string——渐变的 $value 是
-    // [{ color, position }, …]（阶段 1 任务 1），元素是对象，不是字符串。
-    if (Array.isArray(v)) return `[${v.map((el) => typeOf(el)).join(', ')}]`
-    if (v && typeof v === 'object') return objType(v as Record<string, unknown>)
-    return 'unknown'
-  }
-  function objType(o: Record<string, unknown>): string {
-    const fields = Object.entries(o)
-      .map(([k, v]) => `${JSON.stringify(k)}: ${typeOf(v)}`)
-      .join('; ')
-    return `{ ${fields} }`
-  }
+  // typeOf/objType/quoteKey 已提到模块作用域（Track F，见上，与 buildNumericModule 共用）。
   function varsDtsType(o: Record<string, unknown>): string {
     const fields = Object.entries(o)
       .map(([k, v]) => `${quoteKey(k)}: ${typeof v === 'object' && v !== null && !isLeafRecord(v) ? varsDtsType(v as Record<string, unknown>) : 'string'}`)
@@ -780,9 +818,6 @@ function buildIndex(entries: TokenEntry[], pathsByType: Record<string, string[]>
   }
   function isLeafRecord(v: unknown): boolean {
     return typeof v === 'string'
-  }
-  function quoteKey(k: string): string {
-    return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k)
   }
 
   // ── 设计变量路径字面量联合类型（P3-R17）：按 $type 分组生成字符串字面量联合，供 TSX 调用方
