@@ -10,7 +10,7 @@ export const notificationContract = defineContract({
   label: '页内提示',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '页面顶部或模块内的单行提示条，不可换行、不打断用户操作',
   source: 'packages/ui/src/notification',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '4131:63108' },

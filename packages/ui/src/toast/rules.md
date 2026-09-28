@@ -77,3 +77,13 @@ ddds 参考实现里的「成功/错误/警告/加载」四种图标类型（`as
 | 底部滑出的半屏操作面板 | `Sheet` |
 | 页面内持久提示条 | `Notification`（尚未迁移） |
 | 页面顶部系统通知 | `NoticeBar`（尚未迁移） |
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
+「absence of evidence means draft」保持 draft。`onClose` 回调在自动消失后触发，不是用户按压触发的可交互控件，因此「交互与键盘测试」不适用于
+点击/键盘维度；`test/browser/overlays.test.tsx`
+的「Toast」相关 describe 块已经覆盖了展示/自动关闭时长/声明式用法这些真正需要验证的行为。
+**升级为 stable 需要**：补一份 `Toast` vs ddds `弹窗`/mind-belt 等轻提示场景（若存在同类组件）的
+属性级对照表；若 ddds 没有直接对应的轻提示组件，需要设计负责人确认对照依据。

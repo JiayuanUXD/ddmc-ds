@@ -121,3 +121,13 @@ import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 |------|------|
 | 点击回调本身是可选 prop（`onPress?`），没传时应该视觉不变但不可交互 | 是 |
 | 点击回调是必填的（比如 `Sheet` 的 `onClose`），调用方总会提供 | 不需要，直接用 `Pressable` |
+
+## 组件状态：draft
+
+`Pressable`/`OptionalPressable` 没有对应的 ddds 组件——它是阶段 1 新引入的抽象（替代项目里过去
+常见的 `<span role="button" onClick={...}>` 写法），样式完全空白、由调用方决定，因此"视觉与 ddds
+对照过"这一项天然没有可比较的对象。即便如此，task-14-rulings.md 裁决 5 是按契约统一套用
+「absence of evidence means draft」，不为"视觉无 ddds 源"这种情况单独开例外，因此仍然保持 draft——
+交互与键盘测试（`test/browser/components.test.tsx` 的「Pressable 交互」）、示例覆盖两项都已满足。
+**升级为 stable 需要**：设计负责人明确"没有 ddds 视觉源的基础工具组件"是否可以豁免属性级对照表
+这一项要求；若可以豁免，本组件在满足这个豁免条件后即可标 stable。

@@ -8,7 +8,7 @@ export const quantityControlContract = defineContract({
   label: '加减号',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '购物车内已加购商品的数量调整控件，固定 69×22px',
   source: 'packages/ui/src/quantity-control',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '14475:13875' },

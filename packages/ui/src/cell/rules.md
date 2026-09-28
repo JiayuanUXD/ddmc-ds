@@ -131,3 +131,15 @@ import { Cell } from '@ddmc-ds/ui'
 |------|---------|
 | 可购买商品展示 | `商品卡片`（尚未迁移） |
 | 页面主操作 | `Button` |
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1（`GroupedRow` 的 `default`/`button`/`avatar` 三种既有
+形态），阶段 1 没有产出逐项对照表这类记录（`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`
+只记录验收命令输出与代为决定清单，不含属性级 ddds 对照），按 task-14-rulings.md 裁决 5「absence of
+evidence means draft」保持 draft。本次任务新增的部分已有对照证据：交互结构重做（P1-R11/裁决 1）与
+新增的 `switch`/`select-button` 两种右侧类型均引用了 ddds 具体行号（见上面两节「决策」），并补齐了
+浏览器交互/键盘测试（`test/browser/components.test.tsx` 的「Cell 交互」「Cell trailing=…」两个
+describe 块）。**升级为 stable 需要**：为 `default`/`button`/`avatar` 三种既有形态（含头像占位色、
+分割线、间距、字号字重等属性）补一份完整的 ddds vs 新实现属性级对照表，格式同
+`component-standard.md` 规则 5（属性 → ddds 取值/行号 → 新变量 → 解析值 → 是否吻合）。

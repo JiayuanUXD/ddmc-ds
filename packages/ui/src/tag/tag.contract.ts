@@ -25,7 +25,7 @@ export const tagContract = defineContract({
   label: '标签',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '行内文字标签，标注商品/菜谱的属性、状态、来源等信息',
   source: 'packages/ui/src/tag',
   props: z.object({

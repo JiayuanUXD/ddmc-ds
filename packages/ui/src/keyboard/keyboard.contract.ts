@@ -12,7 +12,7 @@ export const keyboardContract = defineContract({
   label: '键盘',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '仅用于原型示意的 iOS 系统键盘弹出态 mockup，不是可输入的键盘（不响应点击/键入，没有可聚焦元素）',
   source: 'packages/ui/src/keyboard',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '248:72583' },

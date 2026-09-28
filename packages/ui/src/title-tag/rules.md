@@ -56,3 +56,12 @@ import { TitleTag } from '@ddmc-ds/ui'
 | 场景 | 替代组件 |
 |------|---------|
 | 自定义文字颜色的行内标签 | `Tag` |
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`）。注意与同为标签族的 `Tag` 的区别：
+`Tag` 在 Task 8 做了扩展（自定义色调/渐变）并产出了对照表（`task-8-report.md`「Tag（扩展部分）」），
+因此已标 stable；`TitleTag` 没有被 Task 8 或任何后续任务改动过，仍然只有阶段 1 的实现，按
+task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft。**升级为 stable 需要**：
+补一份 `TitleTag` 各业务类型（疯抢/预售/叮咚甄选等）vs ddds `标题前标签.tsx` 的属性级对照表。

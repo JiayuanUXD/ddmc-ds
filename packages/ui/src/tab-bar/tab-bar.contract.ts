@@ -65,7 +65,7 @@ export const tabBarContract = defineContract({
   label: '底部导航',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '应用主框架底部 Tab Bar，全部一级页面共用',
   source: 'packages/ui/src/tab-bar',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '3908:19561' },

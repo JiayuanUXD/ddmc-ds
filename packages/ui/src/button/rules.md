@@ -99,3 +99,15 @@ import { Button, Icon } from '@ddmc-ds/ui'
 | 商品卡片右下角加购 | `购物车按钮`（尚未迁移） |
 | 购物车内数量调整 | `加减号`（尚未迁移） |
 | 独立场景数量输入 | `步进器`（尚未迁移） |
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
+「absence of evidence means draft」保持 draft。交互测试也有缺口：
+`test/browser/components.test.tsx` 的「Button 交互」只测了点击（含 disabled 不触发），没有单独的
+Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与 `Pressable` 结构相同但各自独立
+实现），「Pressable 交互」证明了同结构在本测试环境下 Enter/Space 确实生效，但这是旁证，不是
+`Button` 自己的直接测试。**升级为 stable 需要**：(1) 补一份 `Button` vs ddds `按钮.tsx` 的属性级
+对照表（四档尺寸的高度/内边距/字号、primary/secondary 两种类型的颜色与描边）；(2) 给
+`Button` 补一条独立的 Enter/Space 键盘测试。

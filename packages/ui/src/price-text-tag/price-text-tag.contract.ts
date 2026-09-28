@@ -8,7 +8,7 @@ export const priceTextTagContract = defineContract({
   label: '价格文字标签',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '"今日疯抢"场景中非标准疯抢价的特殊价格标签（尝鲜价、补贴价等）',
   source: 'packages/ui/src/price-text-tag',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10145:67460' },

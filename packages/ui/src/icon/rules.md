@@ -59,6 +59,14 @@ import { Icon } from '@ddmc-ds/ui'
 
 `name` 不在 `IconName` 联合类型内时 TypeScript 会直接报错；如果运行时传入了类型系统之外的值（如从接口数据拼出的字符串），组件会渲染一个同尺寸的占位元素（不塌陷布局），并在开发模式下 `console.warn`。
 
+## 易看错的图标名：`Сalculator 1`、`Сalculator 2`
+
+这两个图标名的首字母是**西里尔字母 `С`（U+0421）**，不是拉丁字母 `C`（U+0043），肉眼几乎分不出来。这是 Figma 组件库（`An7YbG0EWIpL2ha3r1Wd0B`「Icons」页，组件集 `1083:21828`、`1083:21827`）里图层名本身的笔误，代码为了与 Figma 保持 1:1 原样保留。
+
+- 不要手敲这两个名字：键盘打出来的是拉丁 `C`，与 `IconName` 对不上，TypeScript 会报 TS2820，而它提示的 “Did you mean” 看起来和你敲的一模一样（绕过类型检查时只会渲染占位元素）。用编辑器对 `IconName` 的自动补全，或从 `names.ts` 复制。
+- 在文档站图标库里搜 `calc` 搜不到它们，要搜 `alculator`。
+- 设计负责人在 Figma 里改成拉丁 `C` 之后，代码再跟着改：重命名 `svg/` 下这两个目录，跑 `pnpm --filter @ddmc-ds/ui gen:icons`，并删掉本节。只改代码、不改 Figma 会破坏 1:1。
+
 ## 常见误用
 
 - 内联 SVG（`<svg><path/></svg>`）：维护困难，无法批量换色，禁止使用
@@ -84,3 +92,14 @@ import { Icon } from '@ddmc-ds/ui'
   同步，没有 loading 态、不会有加载完成后图标"闪现"的效果。
 - 这两个函数只应该在 `apps/docs` 里、且只在渲染 Icon 组件预览之前调用；新增别的调用方（尤其是
   任何页面/业务组件代码）需要先在设计负责人处确认，不是默认允许的用法。
+
+## 组件状态：draft
+
+视觉尚未整体与 ddds 逐项核对：207 个图标里，绝大多数是阶段 1 从 ddds 批量导入的 SVG（没有逐个
+核对几何路径），只有个别族在后续任务里被单独重新推导并引用了具体的 ddds 路径/行号——如
+`Minuses`（task-6，`加减号.tsx`）、`Checks`（task-7，`选择按钮.tsx` 第 46 行）、
+`TriangleUp`/`TriangleDown`（task-12）、`Shift`/`Shift filled`/`Backspace`（task-13a，
+`键盘.tsx`）。按 task-14-rulings.md 裁决 5「absence of evidence means draft」，这种"少数族逐个
+核对、多数图标批量导入未核对"的现状不足以让整个 `Icon` 契约标 stable。**升级为 stable 需要**：
+对批量导入的图标做一次抽样或全量的 ddds 几何核对（至少覆盖高频使用的图标），并在报告里给出
+覆盖范围。

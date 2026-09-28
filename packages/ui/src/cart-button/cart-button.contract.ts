@@ -9,7 +9,7 @@ export const cartButtonContract = defineContract({
   label: '购物车按钮',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '商品卡片右下角的加购入口，首次加购场景专用',
   source: 'packages/ui/src/cart-button',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '4553:38967' },

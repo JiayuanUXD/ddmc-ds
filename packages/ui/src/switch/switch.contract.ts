@@ -8,7 +8,7 @@ export const switchContract = defineContract({
   label: '开关',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '开关类设置项，支持大/中/小三种尺寸',
   source: 'packages/ui/src/switch',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '3815:17862' },

@@ -13,7 +13,7 @@ export const tabsContract = defineContract({
   label: '选项卡',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '页面内容区域的 Tab 切换（商详的详情/参数/评价，分类页的分类切换）；自动激活：方向键/Home/End 移动焦点的同时切换选中并触发 onChange',
   source: 'packages/ui/src/tabs',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '8284:16424' },

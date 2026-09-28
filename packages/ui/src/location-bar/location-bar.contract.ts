@@ -6,7 +6,7 @@ export const locationBarContract = defineContract({
   label: '定位',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应 ddds src/components/定位，不是楼层「定位栏」）',
   source: 'packages/ui/src/location-bar',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '22716:7743' },

@@ -17,7 +17,7 @@ export const dialogContract = defineContract({
   label: '弹窗',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '需要用户确认/输入的全屏遮罩对话框，反馈/确认/输入三种结构',
   source: 'packages/ui/src/dialog',
   props: z.object({

@@ -8,7 +8,7 @@ export const productImageTagContract = defineContract({
   label: '商品图标签-单',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '叠加在商品图片上的单个颜色底标签（角标、浮层文字）',
   source: 'packages/ui/src/product-image-tag',
   props: z.object({

@@ -62,3 +62,11 @@ import { Squircle } from '@ddmc-ds/ui'
 
 - 普通直角或极小圆角：Tailwind `rounded-*` 工具类
 - antd-mobile 组件自带的圆角容器（如 `Popup`）：不要重复包裹
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
+「absence of evidence means draft」保持 draft。`Squircle` 本身不含用户可交互元素，「交互与键盘
+测试」这一项不适用。**升级为 stable 需要**：补一份各 `radius` 阶梯的 squircle 平滑度参数 vs
+Figma/ddds 源值的对照表。

@@ -12,7 +12,7 @@ export const inputContract = defineContract({
   label: '输入框',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '单行文本输入：受控/非受控、占位、清除按钮、禁用；text=矩形样式（默认），search=ddds 搜索栏白色圆角样式',
   source: 'packages/ui/src/input',
   props: z.object({

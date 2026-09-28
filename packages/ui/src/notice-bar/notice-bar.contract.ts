@@ -9,7 +9,7 @@ export const noticeBarContract = defineContract({
   label: '通知条',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '页面顶部通知条，传递系统消息、活动提醒、会员续费等信息',
   source: 'packages/ui/src/notice-bar',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '8284:16421' },

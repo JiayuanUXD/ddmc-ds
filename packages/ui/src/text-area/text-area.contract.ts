@@ -9,7 +9,7 @@ export const textAreaContract = defineContract({
   label: '多行输入',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '多行文本输入：受控/非受控、占位、清除按钮、字数统计（showCount+maxLength）、禁用',
   source: 'packages/ui/src/text-area',
   // 没有设 figma 字段：component-standard.md 规则 2 只在"ddds 源码点名节点"时设置这个字段；

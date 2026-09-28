@@ -106,3 +106,12 @@ function CouponPanel({ open, onClose }: { open: boolean; onClose: () => void }) 
 |------|---------|
 | 打断式确认/输入对话框 | `弹窗`（尚未迁移） |
 | 轻量非打断反馈 | `Toast` |
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
+「absence of evidence means draft」保持 draft。交互与键盘测试齐全（`test/browser/overlays.test.tsx`
+的「Sheet（半屏面板）」describe 块，含本次任务新增的触控热区测试）。**升级为 stable 需要**：补一份
+`Sheet` vs ddds `src/page-engine/templates/半屏面板.tsx`/`src/components/弹窗/` 的属性级对照表
+（标题行高度、圆角、遮罩颜色、`max85` 高度比例等），格式同 `component-standard.md` 规则 5。

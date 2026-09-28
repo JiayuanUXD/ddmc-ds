@@ -6,7 +6,7 @@ export const infiniteScrollContract = defineContract({
   label: '无限滚动',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '列表滚动到底部附近时自动加载更多数据，放在列表末尾（不是列表的容器）',
   source: 'packages/ui/src/infinite-scroll',
   base: 'antd-mobile/InfiniteScroll',

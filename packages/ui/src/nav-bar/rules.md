@@ -95,3 +95,15 @@ import { NavBar } from '@ddmc-ds/ui'
 |------|---------|
 | 首页顶部地址栏 | `定位`（尚未迁移） |
 | 弹窗标题 | `弹窗` 的 `title` prop（尚未迁移） |
+
+## 组件状态：draft
+
+两条都不满足：(1) 视觉尚未与 ddds 逐项核对——本组件源自阶段 1，阶段 1 没有产出属性级对照表
+（见 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`）；(2) 交互与键盘测试缺失——
+`test/components.test.tsx` 的「NavBar」只用 `renderToStaticMarkup`（SSR）验证了"有/没有回调时是否
+渲染出 `<button>`"这类静态结构（P1-R11 sweep），从未在真实浏览器里派发点击或键盘事件断言
+`onBack`/`onRightTextPress`/`onCartPress`/`onSharePress` 四个回调真的被调用。按
+task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft；这是本次审计发现的一处
+真实缺口，已记入报告 Concerns，不在本任务范围内补（Task 14 的 brief/rulings 都没有点名 `NavBar`）。
+**升级为 stable 需要**：(1) 补 ddds `标题栏` 属性级对照表；(2) 在
+`test/browser/components.test.tsx` 里给 `NavBar` 补一组真实的点击/键盘浏览器交互测试。

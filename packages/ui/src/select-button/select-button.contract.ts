@@ -35,7 +35,7 @@ export const selectButtonContract = defineContract({
   label: '选择按钮',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '互斥单选场景的可访问选项组（地址、配送时段、规格），组内方向键导航',
   source: 'packages/ui/src/select-button',
   props: z.object({

@@ -9,7 +9,7 @@ export const badgeContract = defineContract({
   label: '徽标',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '叠加在 icon、头像、商品图片角落的提示角标，绝对定位于父元素上',
   source: 'packages/ui/src/badge',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '3787:17741' },

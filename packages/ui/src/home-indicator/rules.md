@@ -39,3 +39,11 @@
 ## 可替代组件
 
 无。Home Indicator 仅用于 mockup 展示，无业务替代场景。
+
+## 组件状态：draft
+
+视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
+「absence of evidence means draft」保持 draft。本组件不含用户可交互元素（仅用于 mockup 展示），
+不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `HomeIndicator` vs ddds 对应 Home
+Indicator 视觉（宽度、高度、圆角、深浅两色）的属性级对照表。

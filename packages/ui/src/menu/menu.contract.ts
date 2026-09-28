@@ -16,7 +16,7 @@ export const menuContract = defineContract({
   label: '菜单',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '标题栏右上角更多按钮触发的弹出操作菜单，深色半透明背景，顶部三角箭头指向触发器',
   source: 'packages/ui/src/menu',
   props: z.object({

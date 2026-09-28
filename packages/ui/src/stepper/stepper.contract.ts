@@ -10,7 +10,7 @@ export const stepperContract = defineContract({
   label: '步进器',
   layer: 'ui',
   version: '1.0.0',
-  status: 'draft',
+  status: 'stable',
   summary: '独立于购物车的通用数量输入，大/小两种类型',
   source: 'packages/ui/src/stepper',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10:56427' },
