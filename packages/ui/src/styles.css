@@ -25,3 +25,79 @@
 @source '../../ui/src';
 @source '../../biz/src';
 @source '../../blocks/src';
+
+/* 触控热区（CONVENTIONS.md §8）：给一个可见尺寸小于 size.touch.min（44px）的可交互元素叠一个
+ * 居中/靠边的透明 ::before，用 `max(100%, var(--size-touch-min))` 把命中盒撑到至少 44px——
+ * `100%` 由浏览器按宿主元素实际渲染尺寸解析，不需要任何 JS 常量复述"这个图标是 16px"这类会跟渲染
+ * 尺寸脱节的字面量；已经 ≥44px 的宿主上 `max()` 天然取 100%，等于不生效，可以无条件套用，不需要
+ * 按尺寸分支判断要不要加这个类。
+ *
+ * `::before` 用绝对定位叠加在宿主的 padding box 之外（不占布局尺寸，不改变任何可见像素——宿主自身
+ * 的 border box 与周围间距都不变），因此这四个工具类都不设 `position`：宿主必须已经是
+ * `position: relative` 或 `position: absolute`（多数交互元素已经因为其它原因是 relative；本身就是
+ * absolute 定位的场景——如 Sheet 关闭按钮、TextArea 清除按钮——不需要、也不能再叠加 relative，
+ * 否则会用级联顺序不确定的方式覆盖掉原有的 absolute 定位）。命中盒是否达标因此不能再用
+ * `getBoundingClientRect()`量宿主自身（那只反映宿主的 border box，不含探出去的伪元素）——测试改用
+ * `document.elementFromPoint` 在期望的命中盒边缘探测，见 `packages/ui/test/touch-target.ts`。
+ *
+ * 四个变体覆盖 component-standard 里出现的两类场景：
+ * - `hit-area-min`：四周对称扩展，用于孤立、四周有富余空间的目标（如 Notification 关闭图标、
+ *   CartButton、Switch）。
+ * - `hit-area-min-y`：只在纵向扩展，横向保持 100%（宿主自身宽度）不变——用于横向贴边排列、
+ *   横向扩展会导致相邻目标重叠的场景（Tabs 的等分列、SegmentedFilter 的等宽分段）。
+ * - `hit-area-min-e`/`hit-area-min-s`：纵向对称扩展，横向只往一个方向扩展（"e"=末尾方向/右，
+ *   "s"=起始方向/左；不用 CSS 逻辑属性命名是因为本仓库其它地方也一律用物理方向，见
+ *   global-constraints.md「命名：代码标识英文」的既有风格），另一侧钉死在宿主自身边缘、
+ *   零扩展——用于宿主贴着一个不能覆盖的边界（相邻可交互目标，或会裁切内容的祖先）的场景：
+ *   `hit-area-min-e`（只往右扩）给左边贴着别的目标/裁切边界的宿主用（如 NoticeBar 关闭图标，
+ *   左边紧挨 CTA 胶囊；SmallStepper/QuantityControl 的加号，左边紧贴不可交互的数字格）；
+ *   `hit-area-min-s`（只往左扩）给右边贴着别的目标/裁切边界的宿主用（如 Sheet 关闭按钮，右边
+ *   12px 就是会裁切的 `.ddmc-sheet-body` 边缘；SmallStepper/QuantityControl 的减号，右边紧贴
+ *   数字格）。 */
+@utility hit-area-min {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--size-touch-min));
+    height: max(100%, var(--size-touch-min));
+    transform: translate(-50%, -50%);
+  }
+}
+
+@utility hit-area-min-y {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: max(100%, var(--size-touch-min));
+    transform: translateY(-50%);
+  }
+}
+
+@utility hit-area-min-e {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: max(100%, var(--size-touch-min));
+    height: max(100%, var(--size-touch-min));
+    transform: translateY(-50%);
+  }
+}
+
+@utility hit-area-min-s {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: max(100%, var(--size-touch-min));
+    height: max(100%, var(--size-touch-min));
+    transform: translateY(-50%);
+  }
+}

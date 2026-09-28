@@ -131,6 +131,18 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 （不像 Stepper/QuantityControl 那样"减少/增加"背后还有个"减少什么"的问题），是否也要开放成 prop
 留给后续按需处理，不在 `final-review.md` 点名的范围内。
 
+**Track B 收口（fix-wave.md Track B controller 补充范围）**：上一段点名的 5 处硬编码里，4 处已在
+本轮改成可覆盖 prop，均遵循"默认值＝原来的硬编码字符串，不传时行为完全不变"：`NoticeBar`
+新增 `closeAriaLabel?: string`（默认"关闭通知"）；`Notification` 同名同默认值；`ImageViewer`
+新增 `closeLabel?: string`（默认"关闭"，同时驱动关闭按钮的可见文字与无障碍名称，两者保持同步，见
+`image-viewer/rules.md`）；`Keyboard` 新增 `ariaLabel?: string`（默认"键盘（示意）"，与
+`TabBar`/`Menu` 同一种"整组件一个 aria-label"模式）。第 5 处不是"消息图标"，是 controller 明确
+点名的 `LocationBar` 视觉隐藏前缀"收货地址："——新增 `addressPrefixLabel?: string`（默认
+"收货地址："），这是一段拼进无障碍名称最前面的 `sr-only` 文本节点，不是 `aria-label` 属性本身
+（`LocationBar` 的地址区域从 fix round 1 起就不用覆盖式 `aria-label`，见 `location-bar/rules.md`
+「决策：地址区域无障碍名称」）。`LocationBar` 消息图标固定"消息"仍未处理——不在本轮 controller
+补充的 5 处清单内，留给后续按需处理。
+
 ## 6. 布尔开关 vs 视觉状态枚举：禁用态统一用独立的 `disabled: boolean`
 
 一个组件如果同时有"是否禁用"和其它正交的视觉/行为变体，"是否禁用"用独立的 `disabled?: boolean`
@@ -194,10 +206,109 @@ prop，不要把 `"disabled"` 塞进一个视觉状态的枚举当成员——�
 改形状不必连带假设页面变量也要重新建模，只要新 prop 形状里"要绑定变量的那个字段"能对应到一个现有
 变量即可。
 
-## 8. 触控热区（占位，Track B 补齐）
+## 8. 触控热区
 
-_留空——由 Track B 按 `fix-wave.md` 的方案填写：token 驱动的 CSS 命中区机制、≥ `size.touch.min`
-的判定标准、相邻目标不重叠、裁切祖先下的处理方式。_
+阶段 3 修复轮 Track B 产出（`final-review.md` I5/PARK-4、`fix-wave.md` Track B）。一个可交互元素
+如果视觉尺寸小于 `size.touch.min`（44px），必须在不改变任何可见像素的前提下把可点击/可触摸范围
+扩大到至少 44×44——这是一条独立于视觉设计的无障碍/可用性约束（WCAG 2.5.5、iOS HIG），本文件规定
+**怎么扩**，不重新讨论要不要扩。
+
+### 8.1 机制：`packages/ui/src/styles.css` 的 `hit-area-*` Tailwind `@utility`
+
+不用 JS 计算"这个图标是 16px，还差 14px 才到 44px"这类数值（那正是 Track A 之前 9 个组件里
+`ACTION_HEIGHT_PX`/`CLOSE_ICON_SIZE` 这类字面量的问题所在——它们复述了渲染尺寸，一旦视觉改了这个
+字面量却忘了同步改，扩展量就会悄悄错掉，且 `pnpm lint:tokens` 抓不到"数字复述了别处已经声明过的
+尺寸"这类问题）。改用纯 CSS：给宿主元素叠一个绝对定位的透明 `::before`，尺寸取
+`max(100%, var(--size-touch-min))`——`100%` 由浏览器按宿主实际渲染尺寸解析，不需要 JS 知道任何
+具体数字；已经 ≥44px 的维度上 `max()` 天然取 100%，等于不生效，因此这些工具类可以无条件叠加，不需
+要先判断"这个尺寸够不够、要不要加类"。
+
+四个工具类（`packages/ui/src/styles.css`）：
+
+| 类名 | 效果 | 用在 |
+|------|------|------|
+| `hit-area-min` | 四周对称扩展 | 孤立、四周有富余空间的目标（`Notification`/`Input`/`TextArea` 的清除或关闭图标、`CartButton`、`Switch`、`SelectButtonOption`） |
+| `hit-area-min-y` | 只纵向扩展，横向保持宿主自身宽度不变 | 横向贴边排列、横向扩展会与相邻目标重叠的场景（`Tabs` 的等分列、`SegmentedFilter` 的等宽分段、`NoticeBar` 的 CTA、`LocationBar` 的地址区域） |
+| `hit-area-min-e` | 纵向对称扩展；横向只往右（末尾方向）扩，左缘钉死在宿主自身左缘、零扩展 | 宿主左边贴着另一个不能覆盖的边界（相邻可交互目标，或会裁切内容的祖先）——`NoticeBar` 关闭图标（左边是 CTA）、`Stepper`/`QuantityControl` 的加号（左边是不可交互的数字格） |
+| `hit-area-min-s` | 纵向对称扩展；横向只往左（起始方向）扩，右缘钉死 | 宿主右边贴着不能覆盖的边界——`Sheet` 关闭按钮（右边是会裁切的 `.ddmc-sheet-body` 边缘）、`Stepper`/`QuantityControl` 的减号（右边是数字格） |
+
+命名用物理方向的助记（"e"=末尾/右，"s"=起始/左），不用 CSS 逻辑属性名词——本仓库其它地方
+（`paddingLeft`/`marginRight` 等）也一律用物理方向，保持一致（`global-constraints.md`
+"命名：代码标识英文"的既有风格延伸）。
+
+**这四个工具类都不设 `position`**，只在 `&::before` 选择器下写伪元素自己的样式。宿主必须已经是
+`position: relative` 或 `position: absolute`（多数交互元素已经因为其它原因是 `relative`；本身就是
+`absolute` 定位的场景——`Sheet` 关闭按钮、`TextArea` 清除按钮的右上角定位——不能再叠加
+`relative`，会用哪个声明最终生效取决于级联顺序的方式覆盖掉必需的 `absolute`）。缺 `position` 的
+宿主，迁移时顺手在 JSX 里加一个 `relative`（一个普通 Tailwind 类，不是本机制新增的概念）。
+
+### 8.2 判定标准：不能再用 `getBoundingClientRect()`
+
+`::before` 是绝对定位、脱离文档流的生成内容，不会撑大宿主自身的 border box——`getBoundingClientRect()`
+量出来的仍然是宿主的可见尺寸，量不出探出去的伪元素热区。测试改用
+`document.elementFromPoint(x, y)`：在"期望的命中盒"（对称/靠边扩展后算出的矩形）四角向内收 1px
+取样 + 正中心，都必须命中目标元素本身或其后代；共享工具在 `packages/ui/test/touch-target.ts`
+（`touchMinPx`/`symmetricHitBox`/`verticalOnlyHitBox`/`pinnedHitBox`/`expectHitBoxHits`/
+`expectPointMisses`/`boxesOverlap`）。`touchMinPx()` 读取实际生效的 `--size-touch-min`
+CSS 自定义属性，不在测试里重复写死 44。
+
+### 8.3 相邻目标不重叠
+
+"不重叠"约束的对象是**相邻的可交互目标**，不是任意视觉元素——热区探入一个没有 `onPress`/回调的
+纯展示元素（如 `Stepper`/`QuantityControl` 中间的数字格）不构成问题。两种处理方式：
+
+- **有真实设计间距时**（如 `NoticeBar` CTA 与文案之间的 `space.8`、`Stepper`（`large`）减/加号与
+  数字框之间的 `gap-3`）：如果对称扩展的量明显小于间距，或探入的是非交互元素且有安全余量，直接用
+  `hit-area-min`/`hit-area-min-y`，不需要额外处理。
+- **贴边/零间距时**（"分段控件"视觉——`Tabs`、`SegmentedFilter` 的等分列，`Stepper`（`small`）/
+  `QuantityControl` 的三段式布局）：只在没有相邻目标的方向扩展。等分列贴边排列的场景用
+  `hit-area-min-y`（完全不横向扩展，因为任意一侧都可能贴着另一个 tab/分段）；"两个独立按钮中间夹一
+  个非交互展示格"的场景用 `hit-area-min-e`/`hit-area-min-s`，让两个按钮各自只往外（远离对方）扩，
+  永远不会在中间相遇——不依赖任何具体的像素间距数字，即使间距 token 以后调整也不会重新产生重叠，
+  这一点比"读间距数值做算术"的写法更稳固。
+
+对已知会长期贴近的两个可交互目标（`NoticeBar` 的 CTA 与关闭图标，两者之间只有 `space.8` 且关闭
+图标扩展量本身就超过这个间距），同样用"钉死贴近的一侧、只往空旷的一侧扩"这条规则
+（`hit-area-min-e`），不需要用 JS 读间距 token 做"扩到间距为止、剩下补到另一侧"这种不对称数学——
+纯 CSS 的钉死规则完整覆盖了这个案例，全部 4 个"贴边/贴近"场景（`NoticeBar`、`Sheet`、
+`Stepper`(small)、`QuantityControl`）复用同一对 `hit-area-min-e`/`hit-area-min-s`。
+
+### 8.4 裁切祖先（`overflow: hidden`）的处理
+
+扩展出去的热区如果落在一个 `overflow: hidden` 祖先的裁切范围之外，会被整块裁掉——不是"视觉上不
+可见但仍可点击"，是真的从命中测试里消失。已知的裁切祖先场景：`Sheet` 的 `.ddmc-sheet-body`
+（`sheet.css`）在关闭按钮右侧只留 12px 就是裁切边界。处理方式是 8.3 的"钉死贴近裁切边界的一侧"
+规则的另一种应用——把会被裁切的方向钉死为零扩展（`hit-area-min-s`：钉死右缘），全部扩展量转移到
+没有裁切风险的一侧（左侧，标题栏内空间充裕）。这与"相邻目标不重叠"用的是同一套工具类、同一条
+规则："钉死约束方向、扩展自由方向"不区分约束的来源是另一个可交互目标还是一个裁切边界。
+
+尚未出现、但如果未来遇到"两侧都被裁切/都贴着别的目标，扩不出 44px"的情况（`hit-area-min-e`/
+`hit-area-min-s`各自的扩展空间都不够）：这是一个真实的设计冲突（可用空间本来就不够放一个 44px
+热区），需要具体案例具体判断（缩小相邻元素、调整布局、或接受一个小于 44px 但已尽量扩大的热区并在
+`rules.md` 里写明理由），不是这套机制能单方面解决的。
+
+### 8.5 什么时候不需要 `hit-area-*`：宿主自身就可以安全地变大
+
+不是所有"小于 44px"的情况都要用透明伪元素叠加。如果宿主本身**没有实色背景/边框**、且它自身的盒子
+可以在不影响周围布局的前提下直接变大（例如 `ImageViewer` 的关闭按钮——"图标+文字"的自然内容尺寸，
+没有固定的父级高度约束它，`min-h-touch-min`——Tailwind 由 `--spacing-touch-min` 生成的常规
+`min-height` 工具类——已经让按钮自身真实达到 44px），直接用真实的 `min-height`/`min-width`
+更简单，不需要 `hit-area-*` 这类"视觉不变、只扩不可见热区"的技巧；这类场景的判断标准是"变大这件
+事本身不会引入任何可见差异"，与是否使用伪元素无关。反过来，凡是宿主有实色背景/边框（`NoticeBar`
+CTA 胶囊）、或宿主嵌在一个固定尺寸的父级布局里（图标类目标）——变大宿主自身的盒子就会是真实的视觉
+变化，必须用 `hit-area-*`。
+
+### 8.6 Cell 的值控件行：`<label>` 包裹而不是扩大命中盒（PARK-4）
+
+`Cell` 的 `trailing="switch"`/`"select-button"` 行是另一类问题：控件本身（`Switch`/
+`SelectButtonOption`）已经用 `hit-area-min` 达到 44×44，但整行远比控件大，用户会本能地想点标题
+文字来切换开关。这不是"控件自身热区不够大"，不能用 `hit-area-*` 解决（那只扩大控件周围的不可见
+范围，扩不到几十像素外的标题文字）。改用 HTML 原生的 `<label>` 语义：整行根元素是 `<label>`，
+`Switch`/`SelectButtonOption` 内部的 `<button>` 是它包裹的唯一"labelable"元素——点击 `<label>`
+范围内任意位置，浏览器原生把点击转发给这个控件，不需要 JS 转发。整行成为点击目标，控件仍是唯一
+可聚焦元素，无障碍名称继续用显式 `aria-label={title}`（优先于"从 `<label>` 内容算名称"这条原生
+规则，不会被行内其它文案稀释）。详见 `cell/rules.md`「决策：`switch`/`select-button` 整行包一层
+`<label>`」。
 
 ## 9. `stable` 的定义（P3-R25，供参照）
 
