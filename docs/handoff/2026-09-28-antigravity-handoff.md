@@ -3,7 +3,7 @@
 > 日期：2026-09-28 ｜ 交接点：阶段 3「基础组件」收尾之后，从阶段 4 开始由 Antigravity 接手
 > 仓库：`~/App/ddmc-ds`（分支 `main`，直接在 main 上提交，设计负责人已同意）
 > 旧仓库：`~/App/ddds`（冻结，只读，只当素材）
-> 状态：写于阶段 3 修复波最后一条跑道（Track F，包体积）与统一复审进行期间；阶段 3 收尾后主会话会再更新一次第 2、7.4、10 节等状态信息，以 git 历史中的最新版本为准。
+> 状态：**最终版**（阶段 3 已于 2026-09-28 关闭：最终评审、修复波与统一复审均已完成）。机器可读的交接状态见 `docs/handoff/STATUS.md`。
 > 本文件是接手后第一份要读的文档。它把分散在方案、计划、验收记录和已删除的执行台账里的约定汇总到一处；与具体文件冲突时，以文中给出的原始文件为准。
 
 ---
@@ -66,7 +66,7 @@
 | 0 普查与规范 | 代码任务完成；Task 13–14 待 Figma 令牌 | 普查工具链、治理工具、写死数值检查、命名规范（`conventions.naming` 待设计负责人确认） |
 | 1 商详纵向切片 | 完成（2026-09-26） | 页面配置/校验器/渲染器、商详页 `content/pages/product-detail`、单文件导出、最小文档站 |
 | 2 设计变量全量 | 完成（2026-09-27） | 全量设计变量（均为暂定 `provisional`），代理普查覆盖率 99.7%，Figma 回写文件 |
-| 3 基础组件 | 完成（2026-09-28，含最终评审与修复波） | 契约 v2；ui 层 35 个组件（21 stable / 14 draft，以契约 `status` 字段为准）；跨组件 API 约定 `CONVENTIONS.md`；触控热区机制；共享行为 hooks；token 路径的 node 端校验 |
+| 3 基础组件 | 完成（2026-09-28，含最终评审、修复波 Track A–F、统一复审） | 契约 v2；ui 层 35 个组件（21 stable / 14 draft，以契约 `status` 字段为准）；跨组件 API 约定 `CONVENTIONS.md`；触控热区机制；共享行为 hooks；token 路径的 node 端校验；关闭时共 4004 个测试全绿，截图基准 206 张，商详导出 661 KB |
 | 4 业务组件与楼层 | **未开始，由 Antigravity 接手** | 见 §7 |
 | 5 页面与 AI 生成 | 未开始 | 见 §8 |
 
@@ -156,7 +156,7 @@ pnpm docs:build
 
 ## 5. 必须遵守的规则（绑定）
 
-> 来源：总体方案、各阶段「全局约束」「组件任务标准」、`packages/ui/CONVENTIONS.md`，以及阶段 1–3 的裁决（P1-R*、P3-R*）。执行台账（`.superpowers/sdd/`）已在阶段收尾时按流程删除，这里是它们的约束汇总。
+> 来源：总体方案、各阶段「全局约束」「组件任务标准」、`packages/ui/CONVENTIONS.md`，以及阶段 1–3 的裁决（P1-R*、P3-R*）。执行台账（`.superpowers/sdd/`）已在阶段收尾时按流程删除，这里是它们的约束汇总；阶段 3 台账里的全部报告与逐项 ddds 对照表原样归档在 `docs/superpowers/reports/2026-09-28-phase3-evidence/`。
 
 ### 5.1 取值与设计变量
 1. **零写死数值。** `packages/*/src`、`apps/*/src` 里不得出现：颜色字面量、带单位的长度、样式对象里的非 0 数字、Tailwind 任意值（`w-[13px]`）或裸值工具类。百分比、0、`auto` 等关键字除外。`pnpm lint:tokens` 是强制关卡，**不加豁免，不用局部常量绕过**。
@@ -188,7 +188,8 @@ pnpm docs:build
 - **契约节点安全**：`@ddmc-ds/ui/contracts` 等契约入口必须能在纯 node 环境加载，不能间接引入 antd 或 CSS。
 
 ### 5.3 组件的四样东西与契约 v2
-- 每个组件在 `packages/<ui|biz>/src/<kebab>/` 下有这几个文件：`<Name>.tsx`、`<kebab>.contract.ts`、`<kebab>.demos.tsx`、`rules.md`、`index.ts`（antd 封装组件另有 `<kebab>.css`），并在包的 `contracts.ts`（节点安全入口）和 `index.ts` 里登记。结构测试会检查文件集合。
+- 每个组件在 `packages/<ui|biz>/src/<kebab>/` 下有这几个文件：`<Name>.tsx`、`<kebab>.contract.ts`、`<kebab>.meta.ts`、`<kebab>.demos.tsx`、`rules.md`、`index.ts`（antd 封装组件另有 `<kebab>.css`），并在包的 `contracts.ts`（节点安全入口）和 `index.ts` 里登记。结构测试会检查文件集合。
+  - `<kebab>.meta.ts` 只放 `name` 和 `version`。组件实现从这里取观测标记所需的信息，**不得 import 完整契约**，结构测试会拦截。
 - **契约 v2**（`packages/ui/src/contract/define-contract.ts`）：
   - `source`（组件目录）
   - `status`（`draft`/`stable`）
@@ -331,7 +332,13 @@ grep -l plannedComponent packages/tokens/src/component/*.json
 
 ### 7.4 阶段 3 遗留给阶段 4 的事项
 - **ProductCard 的缺货公告遮罩取值** `#FFFFFF@0.5`。它现在是 `exception.insufficient-attribution-evidence` 的一条残留，实现 ProductCard 时按它自身的遮罩/禁用态需求登记设计变量（P3-R9）。
-- 其余遗留项见 `docs/superpowers/roadmap.md` 的「阶段 3 遗留到后续阶段的事项」表，以及阶段 3 验收记录。阶段 3 修复波处理后仍保留的事项也会写进这张表。
+- 修复波之后仍然保留的事项（验收记录 §11.5，均已记录，风险低）：
+  - 文档站 `PreviewComponent` 仍一次性全量加载示例：非急切 glob 会触发 `@vitest/mocker` 的限制，见文件头注释。
+  - `componentMap` 的修正范围比未合并分支 `claude/wonderful-dijkstra-30f80d` 窄，合并时需手工协调。
+  - LocationBar「消息」图标的无障碍名称仍然写死。
+  - NoticeBar 关闭热区略超出组件右内边距。
+  - `docs:build` 里 TokensPage 与全量图标懒加载分包超过 500 KB 的警告是之前就有的。
+- 完整的遗留表见 `docs/superpowers/roadmap.md` 的「阶段 3 遗留到后续阶段的事项」。
 
 ---
 
@@ -391,7 +398,7 @@ grep -l plannedComponent packages/tokens/src/component/*.json
 - **`$event` 引用**：空字符串表示整个载荷，其余按 `.` 逐级下钻。校验器（`E_EVENT_FIELD`）与运行时一致。
 - **截图基准变化要放大检查**：比如一次「66 张基准变化」其实只是截图容器高度变了，组件像素完全一致。这种要和真实回归区分开。
 - **子代理和工具链的环境差异**：有评审在 x86 shell 里跑，原生二进制报错，这不代表仓库有问题。
-- **`pnpm export` 的体积**：product-detail 约 0.7 MB，预算 2 MB。运行时不要引入契约全文或变量清单，组件标记只需要 `name`/`version`（阶段 3 修复波 Track F）。
+- **`pnpm export` 的体积**：product-detail 为 661 KB，预算 2 MB。运行时不要引入契约全文或变量清单：组件标记从 `<kebab>.meta.ts` 取 `name`/`version`（结构测试会拦截组件实现里对完整契约的引用），数值取值走 `@ddmc-ds/tokens/numeric`（阶段 3 修复波 Track F）。
 
 ---
 
@@ -413,3 +420,5 @@ grep -l plannedComponent packages/tokens/src/component/*.json
 | `tools/figma/snap-rules.json` | 普查取舍规则（阈值） |
 | `census/proxy/config.json` | 代理普查的 `componentMap`/`exclude` |
 | `governance/` | 待确认项、决定、证据、普查结果 |
+| `docs/superpowers/reports/2026-09-28-phase3-evidence/` | 阶段 3 执行证据归档（任务报告与逐项 ddds 对照表、裁决、最终评审、修复波报告） |
+| `docs/handoff/STATUS.md` | 交接状态（机器可读：`STATUS: IN_PROGRESS\|READY\|BLOCKED`） |
