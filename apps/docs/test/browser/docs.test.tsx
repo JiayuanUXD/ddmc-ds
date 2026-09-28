@@ -82,9 +82,13 @@ describe('组件页：CouponList（楼层，事件带载荷）', () => {
         <App />
       </MemoryRouter>,
     )
-    // 页面 h1 是这个契约自己的中文名，全页唯一，用作"内容已渲染"的等待锚点（exact: true——不加的话
-    // rules.md 里"优惠券列表区（CouponList）使用规则"这个 h1 的可访问名按子串匹配也会命中）。
-    await expect.element(screen.getByRole('heading', { level: 1, name: '优惠券列表区', exact: true })).toBeInTheDocument()
+    // Track F：页面 h1（契约中文名）来自生成式导航索引，路由懒加载 ComponentPage chunk 一到就会
+    // 立即显示，不能再当作"这个组件自己的完整契约/事件/示例都已经加载完成"的等待锚点——完整契约现在
+    // 改由 ComponentPage 自己按 source 懒加载（data/component-loaders.ts），会比 h1 晚一拍出现。
+    // 改用事件表格里「claim」事件自己的中文名单元格（events[].label，只会在 detail.contract?.events
+    // 懒加载到位后渲染进表格，且这句话足够具体，不会像"事件"/"couponId"/"claim"这些通用词那样在
+    // rules.md 正文或参数表里重复出现，不会撞 strict mode violation）作为等待锚点。
+    await expect.element(screen.getByRole('cell', { name: '领取/使用优惠券', exact: true })).toBeInTheDocument()
     expect(screen.container.textContent).toContain('claim')
     expect(screen.container.textContent).toContain('领取/使用优惠券')
     expect(screen.container.textContent).toContain('couponId')

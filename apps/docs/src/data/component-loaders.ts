@@ -1,0 +1,73 @@
+// 按 contract.source 懒加载每个组件/楼层/骨架的完整契约、示例、rules.md（Track F，
+// final-review.md I2/PARK-1「ComponentPage and the preview lazy-load each component's contract,
+// demos and rules.md through non-eager globs keyed by source」）。
+//
+// data/contracts.ts 的生成式导航索引只给 Shell 常驻部分提供 name/label/layer/status/summary/source
+// 五个轻量字段；ComponentPage（组件页正文）与 PreviewComponent（示例预览 iframe）需要的重量级部分——
+// 完整契约（zod props schema、variants/states/callbacks/events、懒计算的 jsonSchema）、示例数组
+// （含每个示例的 render 函数）、rules.md 原始文本——只有当用户真的打开某一个组件的页面/预览时才需要
+// 这一个组件自己的那一份，不需要 39+10 个契约/示例/文档一次性全部打包（此前 data/demos.ts 从三个包
+// 的主入口 eager import 全部实现+antd-mobile，data/rules.ts 用 `eager:true` 打包全部 41 份
+// rules.md，是 ComponentPage/preview chunk 体积的主要来源）。
+//
+// 三个 `import.meta.glob` 都不带 `eager: true`：每个匹配到的文件各自是一个独立的按需 import()
+// 模块/chunk，只有真正调用某个 source 对应的 loader 函数时才会触发下载——打开 Button 的组件页/预览
+// 不会连带下载 Sheet 的 antd-mobile 封装实现或其它 38 个组件的契约/示例/文档。
+//
+// glob 相对路径与 data/rules.ts 此前使用的完全一致（本文件与它同在 apps/docs/src/data/ 下）：
+// 四层 `../` 从 apps/docs/src/data/ 回到仓库根。
+import type { Contract } from '@ddmc-ds/ui/contracts'
+import type { Demo } from '@ddmc-ds/ui/contracts'
+import type { ZodRawShape } from 'zod'
+
+const contractLoaders = import.meta.glob('../../../../packages/*/src/**/*.contract.ts') as Record<string, () => Promise<Record<string, Contract<ZodRawShape>>>>
+const demoLoaders = import.meta.glob('../../../../packages/*/src/**/*.demos.tsx') as Record<string, () => Promise<{ demos: Demo[] }>>
+const rulesLoaders = import.meta.glob('../../../../packages/*/src/**/rules.md', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
+
+/** `source`（如 'packages/ui/src/button'）与目录下 `<kebab>.contract.ts`/`<kebab>.demos.tsx` 之间
+ * 的文件名关系是固定的（`checkFileSet`/`findContractDirs` 强制这一点，见 tools/structure），可以
+ * 直接拼出 glob 产出的 key 字符串，不需要遍历/猜测——与 data/rules.ts 此前"读契约源码文本找 name"
+ * 的正则方案不同：这里从一开始就知道 source，不需要反向从契约名找目录。骨架（templates/secondary、
+ * templates/sheet）的 `index.tsx` 不叫 `<kebab>.tsx`，但 `<kebab>.demos.tsx`/`<kebab>.contract.ts`
+ * 命名规则与普通组件一致（见 tools/structure/src/file-set.ts 的 block 文件集），对两者一视同仁，
+ * 不需要特判。 */
+function kebabFileKey(source: string, filenameSuffix: string): string {
+  const dirName = source.split('/').at(-1)!
+  return `../../../../${source}/${dirName}${filenameSuffix}`
+}
+
+/** rules.md 直接在组件目录下（不带 `<kebab>` 前缀），与 kebabFileKey 拼的是同一个 source，
+ * 后缀规则不同，单独一个函数，不是 kebabFileKey 的特殊参数。 */
+function rulesFileKey(source: string): string {
+  return `../../../../${source}/rules.md`
+}
+
+/** 懒加载某个组件/楼层/骨架的完整契约（含 variants/states/callbacks/events、懒计算的
+ * jsonSchema）。找不到对应 loader（source 拼写错误或目录结构不符约定）返回 undefined，调用方按
+ * 「暂无数据」处理，不抛错——不应该因为文档站自己的数据问题打断组件页面渲染。 */
+export async function loadContractDetail(source: string, contractName: string): Promise<Contract<ZodRawShape> | undefined> {
+  const loader = contractLoaders[kebabFileKey(source, '.contract.ts')]
+  if (!loader) return undefined
+  const mod = await loader()
+  // 契约模块用 `export const xxxContract = defineContract({...})` 的具名导出，具体变量名各不相同
+  // （buttonContract/cellContract/...），按契约自己的 `name` 字段在模块的全部具名导出里找，而不是
+  // 猜测变量名的拼写规则（camelCase(kebab) + "Contract" 这条规则本身没问题，但直接按值找更不容易
+  // 因为改名/重构而悄悄失配）。
+  return Object.values(mod).find((v): v is Contract<ZodRawShape> => !!v && typeof v === 'object' && 'name' in v && v.name === contractName)
+}
+
+/** 懒加载某个组件/楼层/骨架的示例数组（`Demo[]`，含每个示例的 `render`）。找不到时返回空数组，
+ * 与"这个组件目前没有示例"的既有展示逻辑保持一致（ComponentPage 原本对空数组的处理）。 */
+export async function loadDemos(source: string): Promise<Demo[]> {
+  const loader = demoLoaders[kebabFileKey(source, '.demos.tsx')]
+  if (!loader) return []
+  const mod = await loader()
+  return mod.demos
+}
+
+/** 懒加载某个组件/楼层/骨架的 rules.md 原始 Markdown 文本。找不到返回 undefined（该组件暂无使用
+ * 规则文档）。 */
+export async function loadRulesMd(source: string): Promise<string | undefined> {
+  const loader = rulesLoaders[rulesFileKey(source)]
+  return loader ? loader() : undefined
+}

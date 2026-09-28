@@ -21,6 +21,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { uiBrowserProject } from '@ddmc-ds/ui/vitest-preset'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
+import { navIndexPlugin } from './scripts/nav-index-plugin.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
@@ -49,7 +50,7 @@ function plainBrowserProject() {
   const preset = browserPreset()
   return {
     server: { fs: { allow: [REPO_ROOT] } },
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), navIndexPlugin()],
     ...preset,
     optimizeDeps: {
       ...preset.optimizeDeps,
@@ -66,7 +67,7 @@ function iconSubsetBrowserProject(name: string, testFile: string, iconNames: str
   const preset = browserPreset()
   return {
     server: { fs: { allow: [REPO_ROOT] } },
-    plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames })],
+    plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames }), navIndexPlugin()],
     ...preset,
     test: { ...preset.test, name, include: [testFile] },
     optimizeDeps: {
@@ -80,6 +81,11 @@ export default defineConfig({
   test: {
     projects: [
       {
+        // Track F：component-tokens.test.ts 会 import data/contracts.ts，后者依赖
+        // navIndexPlugin() 的虚拟模块 `virtual:ddmc-nav-index`——即使这是 "node" environment，
+        // Vitest 底层仍然用 Vite/vite-node 做模块解析，没有注册这个插件的话这个说明符会
+        // 解析不到，报 "Failed to resolve import"。
+        plugins: [navIndexPlugin()],
         test: {
           name: 'unit',
           environment: 'node',

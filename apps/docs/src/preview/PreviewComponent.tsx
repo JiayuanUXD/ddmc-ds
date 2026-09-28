@@ -10,13 +10,23 @@
 // 独立入口没有 Shell 那一整套路由，用查询参数比 react-router 的路径参数更简单，不需要为它单独
 // 声明一份路由表。
 //
-// fix round 1 item 3（HeroUI 风格预览）：三种尺寸行为——
-// - 骨架（模板）：保持完整 812 高度，不做任何自适应/居中，骨架代表整屏布局，裁剪会误导。
-// - 楼层：保持 375 宽，按内容自然高度显示（不居中——楼层本来就该撑满设备宽度）。
-// - ui/biz 组件：在 375 宽的设备画布里居中（水平+垂直，通过内容自身不撑满高度自然实现）+ 内边距，
-//   看起来像一张小卡片而不是贴在角落。
-// 三种情况都用 ResizeObserver 测量"实际渲染内容"（不是 DeviceProvider 固定 812 的外壳）的高度，
-// 通过 postMessage 上报给父页面（ComponentPage.tsx），父页面据此设置 iframe 高度（骨架除外）。
+// Track F（final-review.md I2/PARK-1，「Before You Begin」预判的风险）：曾经尝试把这里的示例查找
+// 也改成按 `contract.source` 懒加载（`import.meta.glob` 非 eager，同 ComponentPage.tsx 的
+// data/component-loaders.ts 那一套），跑测试后发现正是上一段注释点名的同一类问题的另一个变体——
+// 不止 `React.lazy`，`import.meta.glob` 产生的按需 `import()` 一样会触发
+// `@vitest/mocker` 的 "Cannot read properties of undefined (reading 'wrapDynamicImport')"：
+// `preview-rendering.test.tsx` 里无论是直接渲染 `<PreviewComponent/>`（ProductGallery 主图断言
+// 拿到 null）还是经真实 iframe 导航到 preview.html（Button/ProductGallery/SecondaryTemplate 三个
+// HeroUI 尺寸断言全部等不到 iframe 内容），示例数据都卡在"永远处于 loading 状态"——控制台能看到
+// 具体是 `product-gallery.demos.tsx`/`secondary.demos.tsx` 这些按需 chunk 的动态 import 失败。
+// `ComponentPage.tsx`（文档站外壳内的路由，不经过 preview.html 这个独立构建入口/不涉及整页导航）
+// 用同一套 loadContractDetail/loadDemos/loadRulesMd 懒加载完全正常，问题只出在 preview.html 这一侧。
+// 因此保留这里最初的 eager 查找方式（从 data/demos.ts 的 allDemos 取），不做按 source 的懒加载——
+// preview.html 是一个独立构建入口，这里 eager import 的示例实现不会污染 index.html 的首屏/
+// ComponentPage chunk（两者是完全独立的产物，见本文件与 vite.config.ts 的说明），懒加载在这里能拿到
+// 的体积收益也有限：同一个 preview.html 入口还服务 PreviewPage（整页预览），后者本来就需要
+// `@ddmc-ds/blocks` 的完整楼层/骨架实现才能渲染任意页面配置，`allDemos` 里 ui/biz/blocks 的实现
+// 与 PreviewPage 已经需要的部分大量重叠。
 import { DeviceProvider } from '@ddmc-ds/ui'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router'
