@@ -7,6 +7,7 @@
 // （人读的部分不变），只是不再被当成机器可解析的数据源。
 // 纯数据逻辑，不需要渐染，单独用 node 单元测试覆盖比全走浏览器路由断言更快、更精确地定位问题。
 import { describe, expect, it } from 'vitest'
+import { allContracts } from '../src/data/contracts.js'
 import { componentTokenGroups } from '../src/data/component-tokens.js'
 import { componentTokens } from '../src/data/tokens.js'
 
@@ -63,5 +64,31 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
     expect(group!.contractName).toBeUndefined()
     expect(group!.plannedComponent).toEqual({ name: 'ProductCard', phase: 4 })
     expect(group!.tokens.length).toBeGreaterThan(0)
+  })
+})
+
+// Task 14 裁决 4：token 组不变式的回归测试——防止「组件落地后忘记移除 plannedComponent」
+// （本任务核对 7 个预登记组时，location-bar/notice-bar/product-image-tag/tabs 都已经在各自任务里
+// 正确移除；这里把这条规则写成测试，此后再出现同样的疏漏会直接测不过，不用每次人工核对）。
+describe('token 组不变式（Task 14 裁决 4）：plannedComponent 与真实契约不冲突，已落地组件的组名与目录 kebab 名一致', () => {
+  it('每一组带 plannedComponent 的组件值，plannedComponent.name 都不对应任何已落地的契约（否则说明组件落地时忘记移除 plannedComponent）', () => {
+    const contractNames = new Set(allContracts.map((c) => c.name))
+    const offenders = componentTokenGroups()
+      .filter((g) => g.plannedComponent != null)
+      .filter((g) => contractNames.has(g.plannedComponent!.name))
+    expect(offenders.map((g) => `${g.kebabName} → ${g.plannedComponent!.name}`)).toEqual([])
+  })
+
+  it('每个 ui/biz 契约，只要它有对应的组件值分组，分组的 kebab 名必须与契约 source 目录的 kebab 名一致（否则说明组名没有随组件落地一起改名）', () => {
+    const groups = componentTokenGroups()
+    const mismatches: string[] = []
+    for (const contract of allContracts) {
+      if (contract.layer !== 'ui' && contract.layer !== 'biz') continue
+      const group = groups.find((g) => g.contractName === contract.name)
+      if (!group) continue // 这个组件目前没有登记组件值，与本条不变式无关
+      const kebabFromSource = contract.source.split('/').pop()
+      if (group.kebabName !== kebabFromSource) mismatches.push(`${contract.name}：组件值分组名 "${group.kebabName}" ≠ 目录名 "${kebabFromSource}"`)
+    }
+    expect(mismatches).toEqual([])
   })
 })
