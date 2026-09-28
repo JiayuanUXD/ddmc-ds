@@ -586,8 +586,8 @@
     },
     "key-text": {
       "$type": "color",
-      "$value": "#000000",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 84/107 行按键文字 color: '#000'——纯黑，还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色",
+      "$value": "{color.neutral.1000}",
+      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 84/107 行按键文字 color: '#000'——纯黑，还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色。阶段 3 修复轮 Track D：这个纯黑字面量精确对应原始值 color.neutral.1000（dark.black #000000），改为别名，取值不变——product-summary.json/status-bar.json/home-indicator.json 已有同款「纯黑但不等于 text-primary，直接别名 color.neutral.1000」的先例",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·按键文字",

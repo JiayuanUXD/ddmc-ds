@@ -55,13 +55,8 @@
     },
     "label-text-small": {
       "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.10}",
-        "lineHeight": "{font.line-height.12}",
-        "fontWeight": "{font.weight.medium}"
-      },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已废弃的 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供",
+      "$value": "{text.header.10}",
+      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已废弃的 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·10 逐字段完全相同，原先各自独立登记成两份字面量，改为整份别名指向该语义值，消灭重复定义——以后语义层调整这一档文字样式时，这里自动跟着变，不需要记得同步改两处（$description 里不能写字面量花括号语法，构建脚本的引用解析会把它当成真的别名去解析替换，见本次修复的教训）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字样式-小",

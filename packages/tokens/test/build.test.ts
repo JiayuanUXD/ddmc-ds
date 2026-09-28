@@ -56,6 +56,24 @@ function collectTokenPathsFromDir(dir: string): Set<string> {
 // 需求 4）——此前这里单独维护一份本地 schema，tier 枚举没有同步阶段 2 新增的 'app'，一旦真实
 // 清单里出现 app 级别的变量（本次任务把 docs.*/viewer.* 移到 src/app/）就会在这里校验失败。
 
+// 阶段 3 修复轮 Track D：源文件层面直接断言——上面构建产物层面的等值断言即使字面量重复也会通过
+// （两份独立字面量凑巧相同时同样"相等"），这里额外钉住"确实改成了别名写法"这件事本身，源文件里不应该
+// 再各自维护一份独立字面量。typography 是复合类型，本仓库的既有惯例是整份 $value 用一个字符串别名
+// （而不是逐字段分别别名——那是弃用流程"新旧两个不同路径需要分别核对"时才用的写法，见
+// product-image-tag-single.json 的 text 字段；这里是"消灭重复定义"，两者语义完全相同，直接整份
+// 别名最简单、构建期 Style Dictionary 原生支持解析出同一个对象）。
+describe('组件值字面量去重：badge.label-text-small / keyboard.key-text 改为别名（Track D，源文件层面）', () => {
+  it('badge.json 的 label-text-small.$value 是字符串别名 "{text.header.10}"，不是独立的字面量对象', () => {
+    const raw = JSON.parse(readFileSync(join(REAL_SRC, 'component/badge.json'), 'utf8')) as { badge: Record<string, { $value: unknown }> }
+    expect(raw.badge['label-text-small']?.$value).toBe('{text.header.10}')
+  })
+
+  it('keyboard.json 的 key-text.$value 是字符串别名 "{color.neutral.1000}"，不是独立的 "#000000" 字面量', () => {
+    const raw = JSON.parse(readFileSync(join(REAL_SRC, 'component/keyboard.json'), 'utf8')) as { keyboard: Record<string, { $value: unknown }> }
+    expect(raw.keyboard['key-text']?.$value).toBe('{color.neutral.1000}')
+  })
+})
+
 describe('build（真实源目录 → 临时输出目录）', () => {
   let outDir: string
 
@@ -111,6 +129,23 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(colorPaths.some((p) => gradientPaths.includes(p))).toBe(false)
     expect(dts).toContain(`export type ColorTokenPath = TokenPathOf<'color'>`)
     expect(dts).toContain(`export type GradientTokenPath = TokenPathOf<'gradient'>`)
+  })
+
+  // 阶段 3 修复轮 Track D（final-review.md minor："badge.label-text-small is a literal equal to
+  // text.header.10. keyboard.key-text is a literal #000000"）：两处组件值原来是独立字面量，恰好与
+  // 别处已登记的设计变量取值相同——改成别名后两者不会再悄悄各自漂移（改其中一个，另一个自动跟着变），
+  // 且解析出的最终取值必须与"被别名的那个"完全一致（构建产物层面验证，不只是源文件字符串对不对）。
+  it('badge.label-text-small 解析后的最终取值与 text.header.10 完全一致（Track D：改字面量为别名）', () => {
+    const full = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; value: unknown }> }
+    const byPath = new Map(full.tokens.map((t) => [t.path, t.value]))
+    expect(byPath.get('badge.label-text-small')).toEqual(byPath.get('text.header.10'))
+  })
+
+  it('keyboard.key-text 解析后的最终取值与 color.neutral.1000（纯黑 #000000）完全一致（Track D：改字面量为别名）', () => {
+    const full = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; value: unknown }> }
+    const byPath = new Map(full.tokens.map((t) => [t.path, t.value]))
+    expect(byPath.get('keyboard.key-text')).toBe('#000000')
+    expect(byPath.get('keyboard.key-text')).toEqual(byPath.get('color.neutral.1000'))
   })
 
   it('cssVarFromPathSegments 算出的 CSS 变量名与 tokens.json 里对应条目的 cssVar 字段一致（tokens-lite.json 省略了 cssVar，消费方靠这个函数从路径自己算，两者不能对不上）', () => {
