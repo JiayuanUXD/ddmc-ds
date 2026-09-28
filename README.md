@@ -28,7 +28,8 @@ pnpm census pages           # 列出 Figma 来源文件的页面
 pnpm census run             # 执行普查，输出到 governance/census/<日期>/
 pnpm census proxy           # 离线代理普查：数据来自 census/proxy/（Figma 设计上下文 + 旧仓库 ddds 源码），不需要
                              #   Figma 令牌，输出到 governance/census/<日期>-proxy/（令牌到位前的过渡方案，见方案 §2）
-pnpm governance check       # 查看当前阶段还有哪些待确认项（默认阶段 0，加 --phase 1/2/3 查看其它阶段）
+pnpm governance check       # 查看当前阶段还有哪些待确认项（默认阶段 0，加 --phase 1/2/3 查看其它阶段；有待确认项时以非 0 退出，
+                             #   末尾的 `undefined` 与 ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL 两行是 pnpm --filter exec 自己的输出，不是报错）
 pnpm lint:tokens            # 检查写死的颜色、长度、Tailwind 任意值（覆盖 packages/*/src、apps/*/src）
 pnpm tokens:build           # 用 Style Dictionary 从设计变量源文件生成 CSS 变量、Tailwind 主题、清单与 Figma 回写文件
 pnpm tokens:coverage        # 设计变量覆盖率：比对普查取值与设计变量清单，按类别给出覆盖率，写 coverage.json/
