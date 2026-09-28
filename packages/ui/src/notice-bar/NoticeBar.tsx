@@ -21,7 +21,9 @@ export interface NoticeBarProps {
   imageSrc?: string
   /** CTA 按钮文案：传入才画出按钮 */
   actionText?: string
-  onAction?: () => void
+  /** CONVENTIONS.md §2：CTA 是这条通知条上唯一的"操作"点击目标（原名 onAction），属于次要点击目标，
+   * 按 on<Target>Press 命名 */
+  onActionPress?: () => void
   /** 是否画出关闭图标，默认 true；与是否可交互无关 */
   closable?: boolean
   onClose?: () => void
@@ -94,7 +96,7 @@ const actionPillStyle: CSSProperties = {
  * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——ddds 只让关闭图标和 CTA 按钮本身可点，
  * 不是整条通知条可点。
  */
-export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionText, onAction, closable = true, onClose, className }: NoticeBarProps) {
+export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionText, onActionPress, closable = true, onClose, className }: NoticeBarProps) {
   const style = TYPE_STYLE[type]
   const imageSize = type === 'green-card' ? vars.size['30'] : vars.size['18']
 
@@ -116,7 +118,7 @@ export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionTe
       </span>
 
       {actionText != null && (
-        <OptionalPressable onPress={onAction} className="inline-flex shrink-0 items-center justify-center" style={actionHitAreaStyle}>
+        <OptionalPressable onPress={onActionPress} className="inline-flex shrink-0 items-center justify-center" style={actionHitAreaStyle}>
           <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full" style={actionPillStyle}>
             {actionText}
           </span>

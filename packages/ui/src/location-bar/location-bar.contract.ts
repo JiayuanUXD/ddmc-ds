@@ -22,14 +22,14 @@ export const locationBarContract = defineContract({
   }),
   callbacks: [
     {
-      name: 'onAddressClick',
+      name: 'onAddressPress',
       label: '点击地址回调',
-      description: '点击/键盘激活地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标）时触发；缺席时整块区域不可交互（OptionalPressable）',
+      description: '点击/键盘激活地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标）时触发；缺席时整块区域不可交互（OptionalPressable）（原名 onAddressClick）',
     },
     {
-      name: 'onMessageClick',
+      name: 'onMessagePress',
       label: '点击消息图标回调',
-      description: '点击/键盘激活右侧消息图标时触发；缺席时图标不可交互（OptionalPressable）',
+      description: '点击/键盘激活右侧消息图标时触发；缺席时图标不可交互（OptionalPressable）（原名 onMessageClick）',
     },
   ],
   variants: [

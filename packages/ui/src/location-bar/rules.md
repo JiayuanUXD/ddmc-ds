@@ -23,19 +23,19 @@
 - `address`/`site`：可选，不传时使用 ddds 的示例默认值；地址超长时省略号截断（`min-w-0` +
   `overflow-hidden text-ellipsis whitespace-nowrap`，两层 flex 子元素都要 `min-w-0` 才能让截断
   真正生效）
-- `onAddressClick`：点击地址区域（地址文字 + 站点胶囊 + 下拉箭头，是**同一个**点击目标，与 ddds
+- `onAddressPress`：点击地址区域（地址文字 + 站点胶囊 + 下拉箭头，是**同一个**点击目标，与 ddds
   一致）时触发
-- `onMessageClick`：点击右侧消息图标时触发
+- `onMessagePress`：点击右侧消息图标时触发
 
 ## 决策：两个可选交互点都用 OptionalPressable，福利中心图形不是（task-11-rulings.md 裁决 3）
 
-- **地址区域**：`onAddressClick` 缺席时渲染视觉相同但不可交互的 `<span>`（mockup 场景），不是渲染
+- **地址区域**：`onAddressPress` 缺席时渲染视觉相同但不可交互的 `<span>`（mockup 场景），不是渲染
   一个按下去没反应的假按钮（P1-R11）。
 - **站点胶囊**：只是地址按钮内部的一个装饰性文字块（半透明底色 + 文字），ddds 里它和地址文字、下拉
-  箭头共享同一个 `<button onClick={onAddressClick}>`（`定位.tsx` 第 30-61 行），**不是**独立的可点击
+  箭头共享同一个 `<button onClick={onAddressPress}>`（`定位.tsx` 第 30-61 行），**不是**独立的可点击
   目标——task-11-rulings.md 裁决 3"a station/site badge if ddds makes it tappable"这句话的"if"在
   ddds 里不成立，因此没有给它单独的 `onSiteClick` 之类的 API。
-- **消息图标**：`onMessageClick` 缺席时同理不可交互。
+- **消息图标**：`onMessagePress` 缺席时同理不可交互。
 - **福利中心装饰图形**（右侧带渐变底的圆形图标）：ddds 源码里这个元素是纯 `<div>`（`定位.tsx`
   第 66-94 行），从未有过 `onClick`，本组件的契约里也没有为它设计任何回调——它不是"回调恰好没传"的
   可选交互点，是**从设计上就没有交互语义**的纯装饰。因此不用 `OptionalPressable`（那是给"这个点击
@@ -145,8 +145,8 @@ ddds 整条组件高度固定 24px（`定位.tsx` 第 27 行），远低于 44px
 <LocationBar
   address="上海市浦东新区世纪大道XX号"
   site="陆家嘴站"
-  onAddressClick={() => navigate('/address')}
-  onMessageClick={() => navigate('/message')}
+  onAddressPress={() => navigate('/address')}
+  onMessagePress={() => navigate('/message')}
 />
 ```
 

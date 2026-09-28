@@ -25,11 +25,15 @@ export const noticeBarContract = defineContract({
       .optional()
       .meta({ label: '左侧图标名', description: '适用于 type=general/important；与 imageSrc 同时传入时 imageSrc 优先' }),
     imageSrc: z.string().optional().meta({ label: '左侧图片地址', description: '适用于 type=general 的自定义图，以及 green-card 的会员卡 logo；绿卡态显示为 30px 圆形，其余 18px' }),
-    actionText: z.string().optional().meta({ label: 'CTA 按钮文案', description: '传入时才画出按钮（如"去续费"）；不传则不显示，与是否有 onAction 无关' }),
+    actionText: z.string().optional().meta({ label: 'CTA 按钮文案', description: '传入时才画出按钮（如"去续费"）；不传则不显示，与是否有 onActionPress 无关' }),
     closable: z.boolean().optional().meta({ label: '可关闭', description: '是否画出关闭图标，默认 true；与是否有 onClose 无关——onClose 缺席时图标仍画出但不可交互' }),
   }),
   callbacks: [
-    { name: 'onAction', label: 'CTA 按钮点击回调', description: '点击/键盘激活 CTA 按钮时触发；缺席时按钮区域不可交互（OptionalPressable），仅当 actionText 有值时才有意义' },
+    {
+      name: 'onActionPress',
+      label: 'CTA 按钮点击回调',
+      description: '点击/键盘激活 CTA 按钮时触发；缺席时按钮区域不可交互（OptionalPressable），仅当 actionText 有值时才有意义（原名 onAction）',
+    },
     { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称固定为「关闭通知」' },
   ],
   variants: [
@@ -40,7 +44,7 @@ export const noticeBarContract = defineContract({
     {
       name: 'no-callbacks',
       label: '无回调（mockup：CTA 与关闭均不可交互）',
-      props: { type: 'green-card', text: '示例：没有 onAction/onClose 时不可交互', actionText: '去续费', closable: true },
+      props: { type: 'green-card', text: '示例：没有 onActionPress/onClose 时不可交互', actionText: '去续费', closable: true },
     },
   ],
 })

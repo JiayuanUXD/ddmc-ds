@@ -32,7 +32,7 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
   })
 
   it('容器不可聚焦：没有 tabIndex/tabindex 属性', () => {
-    const html = renderToStaticMarkup(<NoticeBar text="文案" onClose={() => {}} actionText="去看看" onAction={() => {}} />)
+    const html = renderToStaticMarkup(<NoticeBar text="文案" onClose={() => {}} actionText="去看看" onActionPress={() => {}} />)
     // 只应该出现在内部按钮上（原生 button 自带可聚焦性，不需要显式 tabindex）；容器本身不应带 tabindex
     const containerTag = html.slice(0, html.indexOf('>') + 1)
     expect(containerTag).not.toContain('tabindex')
@@ -89,20 +89,20 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
     })
   })
 
-  describe('CTA：actionText 数据 prop 决定按钮是否画出，onAction 回调决定是否可交互（OptionalPressable）', () => {
+  describe('CTA：actionText 数据 prop 决定按钮是否画出，onActionPress 回调决定是否可交互（OptionalPressable）', () => {
     it('不传 actionText：不渲染 CTA', () => {
-      const html = renderToStaticMarkup(<NoticeBar text="文案" onAction={() => {}} />)
+      const html = renderToStaticMarkup(<NoticeBar text="文案" onActionPress={() => {}} />)
       expect(html).not.toContain('去续费')
     })
 
-    it('传了 actionText 但没有 onAction：非交互（没有 button），文案仍画出（mockup 场景）', () => {
+    it('传了 actionText 但没有 onActionPress：非交互（没有 button），文案仍画出（mockup 场景）', () => {
       const html = renderToStaticMarkup(<NoticeBar text="文案" actionText="去续费" />)
       expect(html).toContain('去续费')
       expect(html).not.toContain('<button')
     })
 
-    it('传了 actionText 且传了 onAction：交互，渲染出按钮，无障碍名称取自按钮自身文字（不需要额外 aria-label）', () => {
-      const html = renderToStaticMarkup(<NoticeBar text="文案" actionText="去续费" onAction={() => {}} />)
+    it('传了 actionText 且传了 onActionPress：交互，渲染出按钮，无障碍名称取自按钮自身文字（不需要额外 aria-label）', () => {
+      const html = renderToStaticMarkup(<NoticeBar text="文案" actionText="去续费" onActionPress={() => {}} />)
       expect(html).toContain('<button')
       expect(html).toContain('去续费')
     })

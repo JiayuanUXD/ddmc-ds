@@ -20,11 +20,11 @@ export const demos: Demo[] = [
   {
     name: 'green-card',
     label: '绿卡续费（CTA + 可关闭）',
-    render: () => <NoticeBar type="green-card" text="剩28天到期，续费平均省1728元/年" actionText="去续费" onAction={() => {}} onClose={() => {}} />,
+    render: () => <NoticeBar type="green-card" text="剩28天到期，续费平均省1728元/年" actionText="去续费" onActionPress={() => {}} onClose={() => {}} />,
   },
   {
     name: 'no-callbacks',
     label: '无回调（mockup：CTA 与关闭均不可交互）',
-    render: () => <NoticeBar type="green-card" text="示例：没有 onAction/onClose 时不可交互" actionText="去续费" closable />,
+    render: () => <NoticeBar type="green-card" text="示例：没有 onActionPress/onClose 时不可交互" actionText="去续费" closable />,
   },
 ]

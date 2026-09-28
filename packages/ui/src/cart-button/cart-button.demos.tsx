@@ -20,12 +20,12 @@ export const demos: Demo[] = [
   {
     name: 'with-badge',
     label: '默认·带购物车数量角标',
-    render: () => <CartButton badge={3} onPress={() => {}} />,
+    render: () => <CartButton badge={{ count: 3 }} onPress={() => {}} />,
   },
   {
     name: 'badge-overflow',
     label: '默认·角标超过 99',
-    render: () => <CartButton badge={150} onPress={() => {}} />,
+    render: () => <CartButton badge={{ count: 150 }} onPress={() => {}} />,
   },
   {
     name: 'out-of-stock',
@@ -35,6 +35,6 @@ export const demos: Demo[] = [
   {
     name: 'disabled',
     label: '不可选中',
-    render: () => <CartButton state="disabled" onPress={() => {}} />,
+    render: () => <CartButton disabled onPress={() => {}} />,
   },
 ]

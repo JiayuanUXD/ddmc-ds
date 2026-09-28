@@ -29,7 +29,7 @@ export const demos: Demo[] = [
     label: '可交互（地址与消息均有回调）',
     render: () => (
       <div className={`p-9 ${HERO_BG_CLASS}`}>
-        <LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />
+        <LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />
       </div>
     ),
   },

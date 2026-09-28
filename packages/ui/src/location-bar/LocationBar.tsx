@@ -10,8 +10,10 @@ import { locationBarContract } from './location-bar.contract.js'
 export interface LocationBarProps {
   address?: string
   site?: string
-  onAddressClick?: () => void
-  onMessageClick?: () => void
+  /** CONVENTIONS.md §2：单一点击目标统一按 on<Target>Press 命名，原名 onAddressClick */
+  onAddressPress?: () => void
+  /** CONVENTIONS.md §2：单一点击目标统一按 on<Target>Press 命名，原名 onMessageClick */
+  onMessagePress?: () => void
   className?: string
 }
 
@@ -50,19 +52,19 @@ const messageHitStyle: CSSProperties = {
  * 反白（`text-inverse`/`icon-inverse`）。对应 ddds `src/components/定位`，不是楼层「定位栏」
  * （`src/blocks/定位栏`，那是页面楼层，包一层业务逻辑）——task-11-rulings.md 裁决 3。
  *
- * 两个可选交互点都用 `OptionalPressable`（task-11-rulings.md 裁决 3）：`onAddressClick` 缺席时
+ * 两个可选交互点都用 `OptionalPressable`（task-11-rulings.md 裁决 3）：`onAddressPress` 缺席时
  * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标，与 ddds 一致）视觉不变但不可交互；
- * `onMessageClick` 缺席时消息图标同理。右侧的福利中心装饰图形 ddds 本身没有点击回调（`aria-hidden`，
+ * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形 ddds 本身没有点击回调（`aria-hidden`，
  * 见 rules.md「决策：福利中心图形简化」），不是可选交互点，不用 `OptionalPressable`。
  */
-export function LocationBar({ address = '张建创业工坊', site = '唐镇站', onAddressClick, onMessageClick, className }: LocationBarProps) {
+export function LocationBar({ address = '张建创业工坊', site = '唐镇站', onAddressPress, onMessagePress, className }: LocationBarProps) {
   return (
     <div
       {...markers}
       className={['relative flex w-full items-center justify-between px-9', className].filter(Boolean).join(' ')}
       style={{ height: vars.size['24'] }}
     >
-      <OptionalPressable onPress={onAddressClick} className="flex min-w-0 flex-1 items-center gap-3" style={addressHitStyle}>
+      <OptionalPressable onPress={onAddressPress} className="flex min-w-0 flex-1 items-center gap-3" style={addressHitStyle}>
         {/* fix round 1（P3-R19）：无障碍名称改为完全来自可见内容（WCAG 2.5.3 label-in-name）——
             视觉隐藏的前缀给出上下文，紧跟着的地址/站点文案原样朗读，不再有覆盖内容的静态 aria-label。 */}
         <span className="sr-only">收货地址：</span>
@@ -103,7 +105,7 @@ export function LocationBar({ address = '张建创业工坊', site = '唐镇站'
             免费菜
           </span>
         </div>
-        <OptionalPressable aria-label="消息" onPress={onMessageClick} className="relative flex shrink-0 items-center justify-center" style={messageHitStyle}>
+        <OptionalPressable aria-label="消息" onPress={onMessagePress} className="relative flex shrink-0 items-center justify-center" style={messageHitStyle}>
           <Icon name="Bell" size={24} className="icon-inverse" />
         </OptionalPressable>
       </div>

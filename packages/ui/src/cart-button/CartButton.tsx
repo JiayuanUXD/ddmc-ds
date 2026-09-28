@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
+import type { BadgeData } from '../badge/Badge.js'
 import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
@@ -8,15 +9,20 @@ import { Squircle } from '../squircle/Squircle.js'
 import { cartButtonContract } from './cart-button.contract.js'
 
 export type CartButtonSize = 'large' | 'medium' | 'small'
-export type CartButtonState = 'default' | 'out-of-stock' | 'disabled'
+/** CONVENTIONS.md §6：禁用态改用独立的 disabled 布尔值，不再是这个枚举的第三个成员——见下方
+ * `disabled` prop；`state` 只表达与"是否禁用"正交的视觉变体（默认可购买 / 缺货订阅提醒）。 */
+export type CartButtonState = 'default' | 'out-of-stock'
 
 export interface CartButtonProps {
   /** 尺寸：large=26px（大尺寸商品卡片，默认）、medium=22px（中尺寸商品卡片）、small=18px（小尺寸/紧凑列表） */
   size?: CartButtonSize
-  /** 按钮状态：default=默认可购买（默认）、out-of-stock=缺货加购（点击订阅到货提醒）、disabled=不可选中 */
+  /** 按钮状态：default=默认可购买（默认）、out-of-stock=缺货加购（点击订阅到货提醒） */
   state?: CartButtonState
-  /** 购物车数量角标；0 或不传都不显示，大于 99 显示 "99+" */
-  badge?: number
+  /** 禁用：不可选中，不触发 onPress，原生 disabled（CONVENTIONS.md §6：原来是 state 的第三个成员
+   * "disabled"，现在改成独立布尔值，与 state 正交——视觉上仍然是灰色填充，与 state 无关）。默认 false */
+  disabled?: boolean
+  /** 购物车数量角标；不传不显示（CONVENTIONS.md §7：Badge 数据形状，与 NavBar/AddToCartBar/TabBar 统一） */
+  badge?: BadgeData
   onPress?: () => void
   /** 无障碍名称；默认按 state 给出中文名，可覆盖 */
   'aria-label'?: string
@@ -40,13 +46,13 @@ const SIZE_SPEC: Record<CartButtonSize, SizeSpec> = {
 const DEFAULT_ARIA_LABEL: Record<CartButtonState, string> = {
   default: '加入购物车',
   'out-of-stock': '到货提醒',
-  disabled: '加入购物车',
 }
 
+// disabled 时图标固定 icon-inverse（灰色填充背景上的白色图标，与旧枚举 state="disabled" 的视觉
+// 完全一致），与 state 无关；非 disabled 时按 state 取色。
 const ICON_COLOR_CLASS: Record<CartButtonState, string> = {
   default: 'icon-inverse',
   'out-of-stock': 'icon-secondary',
-  disabled: 'icon-inverse',
 }
 
 const markers = componentMarkers(cartButtonContract)
@@ -58,10 +64,19 @@ function ColorFill({ color }: { color: string }) {
   return <span aria-hidden className="absolute inset-0" style={{ backgroundColor: color }} />
 }
 
-/** 背景形状层：默认/不可选中是单层 Squircle 实心填充；缺货加购是"外层描边色 + 内层白色"两层同心
- * Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟 ddds 的 0.5px 描边——
- * Squircle 组件本身不暴露 border/stroke，用两层同色块叠出一个视觉上的圆环。 */
-function CartButtonBackground({ state }: { state: CartButtonState }) {
+/** 背景形状层：`disabled` 时单层灰色填充，与 `state` 无关（CONVENTIONS.md §6，与旧枚举成员
+ * `state="disabled"` 视觉一致）；否则默认态是单层 Squircle 实心填充，缺货加购是"外层描边色 + 内层
+ * 白色"两层同心 Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟 ddds 的 0.5px
+ * 描边——Squircle 组件本身不暴露 border/stroke，用两层同色块叠出一个视觉上的圆环。 */
+function CartButtonBackground({ state, disabled }: { state: CartButtonState; disabled: boolean }) {
+  if (disabled) {
+    return (
+      <Squircle radius="full" className="absolute inset-0">
+        <ColorFill color={vars.cartButton.disabledFill} />
+      </Squircle>
+    )
+  }
+
   if (state === 'out-of-stock') {
     return (
       <Squircle radius="full" className="absolute inset-0">
@@ -73,11 +88,7 @@ function CartButtonBackground({ state }: { state: CartButtonState }) {
     )
   }
 
-  return (
-    <Squircle radius="full" className={['absolute inset-0', state === 'default' ? 'bg-brand' : undefined].filter(Boolean).join(' ')}>
-      {state === 'disabled' && <ColorFill color={vars.cartButton.disabledFill} />}
-    </Squircle>
-  )
+  return <Squircle radius="full" className="absolute inset-0 bg-brand" />
 }
 
 /**
@@ -88,14 +99,15 @@ function CartButtonBackground({ state }: { state: CartButtonState }) {
 export function CartButton({
   size = 'large',
   state = 'default',
+  disabled = false,
   badge,
   onPress,
   'aria-label': ariaLabelProp,
   className,
 }: CartButtonProps) {
   const spec = SIZE_SPEC[size]
-  const disabled = state === 'disabled'
   const ariaLabel = ariaLabelProp ?? DEFAULT_ARIA_LABEL[state]
+  const iconColorClass = disabled ? 'icon-inverse' : ICON_COLOR_CLASS[state]
   const sizeStyle: CSSProperties = { width: spec.sizeVar, height: spec.sizeVar }
 
   return (
@@ -107,9 +119,9 @@ export function CartButton({
       className={['relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')}
       style={sizeStyle}
     >
-      <CartButtonBackground state={state} />
-      <Icon name="Cart" size={spec.iconSize} className={['relative', ICON_COLOR_CLASS[state]].join(' ')} />
-      {badge != null && badge > 0 && <Badge type="count" size="small" count={badge} className="absolute -top-3 -right-3" />}
+      <CartButtonBackground state={state} disabled={disabled} />
+      <Icon name="Cart" size={spec.iconSize} className={['relative', iconColorClass].join(' ')} />
+      {badge != null && <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -top-3 -right-3" />}
     </Pressable>
   )
 }

@@ -31,16 +31,16 @@ describe('LocationBar（SSR 渲染：地址/站点默认值、可选交互、非
     expect(html).toContain('whitespace-nowrap')
   })
 
-  describe('地址区域：onAddressClick 缺席时非交互（OptionalPressable）', () => {
-    it('没有 onAddressClick：没有 <button>（地址仍展示，只是不可交互）', () => {
+  describe('地址区域：onAddressPress 缺席时非交互（OptionalPressable）', () => {
+    it('没有 onAddressPress：没有 <button>（地址仍展示，只是不可交互）', () => {
       const html = renderToStaticMarkup(<LocationBar />)
       // 消息图标那部分也可能出现 button，这里单独取地址文案之前最近的可交互标签判断
       const beforeAddress = html.slice(0, html.indexOf('张建创业工坊'))
       expect(beforeAddress).not.toContain('<button')
     })
 
-    it('传了 onAddressClick：交互，渲染出按钮；无障碍名称来自可见内容（含地址），不再有覆盖它的静态 aria-label（fix round 1，P3-R19：WCAG 2.5.3 label-in-name）', () => {
-      const html = renderToStaticMarkup(<LocationBar onAddressClick={() => {}} />)
+    it('传了 onAddressPress：交互，渲染出按钮；无障碍名称来自可见内容（含地址），不再有覆盖它的静态 aria-label（fix round 1，P3-R19：WCAG 2.5.3 label-in-name）', () => {
+      const html = renderToStaticMarkup(<LocationBar onAddressPress={() => {}} />)
       const beforeAddress = html.slice(0, html.indexOf('张建创业工坊'))
       expect(beforeAddress).toContain('<button')
       // 按钮开标签本身不再带 aria-label——名称必须来自可见内容，不能被一个固定字符串覆盖
@@ -53,14 +53,14 @@ describe('LocationBar（SSR 渲染：地址/站点默认值、可选交互、非
     })
   })
 
-  describe('消息图标：onMessageClick 缺席时非交互（OptionalPressable）', () => {
-    it('没有 onMessageClick：没有带「消息」无障碍名称的 button', () => {
+  describe('消息图标：onMessagePress 缺席时非交互（OptionalPressable）', () => {
+    it('没有 onMessagePress：没有带「消息」无障碍名称的 button', () => {
       const html = renderToStaticMarkup(<LocationBar />)
       expect(html).not.toContain('aria-label="消息"')
     })
 
-    it('传了 onMessageClick：交互，渲染出带无障碍名称「消息」的按钮', () => {
-      const html = renderToStaticMarkup(<LocationBar onMessageClick={() => {}} />)
+    it('传了 onMessagePress：交互，渲染出带无障碍名称「消息」的按钮', () => {
+      const html = renderToStaticMarkup(<LocationBar onMessagePress={() => {}} />)
       expect(html).toContain('aria-label="消息"')
     })
   })
@@ -71,7 +71,7 @@ describe('LocationBar（SSR 渲染：地址/站点默认值、可选交互、非
   })
 
   it('福利中心装饰图形：aria-hidden，不是交互元素（没有对应的 onXxx 回调）', () => {
-    const html = renderToStaticMarkup(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const html = renderToStaticMarkup(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
     expect(html).toContain('aria-hidden')
     expect(html).toContain('免费菜')
     // 两个真正交互的按钮之外，不应该再有第三个 <button>

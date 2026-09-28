@@ -19,18 +19,24 @@
 | 中尺寸商品卡片（分类列表） | `medium` | 22px |
 | 小尺寸商品卡片（紧凑列表、横向滚动） | `small` | 18px |
 
-**`state`（按钮状态）：**
+**`state`（按钮状态，与 `disabled` 正交，CONVENTIONS.md §6）：**
 
-| 商品状态 | state |
+| 商品状态 | state / disabled |
 |---------|-------|
-| 正常可购买 | `default`（绿色实心，默认） |
-| 缺货但可预购/到货提醒 | `out-of-stock`（白底灰描边） |
-| 不可购买且无操作（下架、超出配送范围） | `disabled`（灰色，禁用） |
+| 正常可购买 | `state="default"`（绿色实心，默认） |
+| 缺货但可预购/到货提醒 | `state="out-of-stock"`（白底灰描边） |
+| 不可购买且无操作（下架、超出配送范围） | `disabled`（灰色，禁用，与 `state` 无关） |
+
+不可选中原来是 `state` 枚举的第三个成员，本轮改成独立的 `disabled` 布尔值（跟 `Switch`/`Stepper`/
+`Input` 等组件的既有约定统一）：视觉/无障碍名称/是否触发 `onPress` 与旧版 `state="disabled"` 完全
+一致，只是不再占用 `state` 的取值空间。
 
 ## 关键 Props
 
-- `badge`：该商品在购物车中的数量；`0` 或不传都不显示，大于 99 显示 `"99+"`；加购后即时 +1 由调用方负责，组件不内置购物车状态
-- `aria-label`：图标按钮没有可读文字，默认按 `state` 给出中文名（`default`/`disabled` = "加入购物车"，`out-of-stock` = "到货提醒"），可覆盖
+- `badge`：Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`，CONVENTIONS.md §7，与
+  `NavBar`/`AddToCartBar`/`TabBar` 统一）；不传不显示；加购后即时更新由调用方负责，组件不内置购物车状态
+- `disabled`：不可选中，灰色填充，不触发 `onPress`，原生 `disabled`；默认 `false`
+- `aria-label`：图标按钮没有可读文字，默认按 `state` 给出中文名（`default` = "加入购物车"，`out-of-stock` = "到货提醒"，与是否 `disabled` 无关），可覆盖
 
 ## 交互行为
 
@@ -64,9 +70,8 @@ ddds 用一张带 0.5px 描边的内缩 SVG 路径（`SQUIRCLE_*_INSET`）画出
 
 | state | 默认 aria-label |
 |-------|-----------------|
-| `default` | "加入购物车" |
+| `default` | "加入购物车"（`disabled` 时同样是这个文案） |
 | `out-of-stock` | "到货提醒"（与 `AddToCartBar` 的 `outOfStock` 态按钮文案一致，见 `add-to-cart-bar/rules.md`） |
-| `disabled` | "加入购物车" |
 
 需要不同上下文文案时（如收藏夹场景），通过 `aria-label` 覆盖。
 
@@ -76,16 +81,16 @@ ddds 用一张带 0.5px 描边的内缩 SVG 路径（`SQUIRCLE_*_INSET`）画出
 import { CartButton } from '@ddmc-ds/ui'
 
 // 正常商品（size 默认 large=26px）
-<CartButton badge={cartCount} onPress={handleAdd} />
+<CartButton badge={{ count: cartCount }} onPress={handleAdd} />
 
 // 缺货
 <CartButton state="out-of-stock" onPress={handleNotify} />
 
 // 不可购买
-<CartButton state="disabled" />
+<CartButton disabled />
 
 // 小尺寸商品卡片（紧凑列表）
-<CartButton size="small" badge={cartCount} onPress={handleAdd} />
+<CartButton size="small" badge={{ count: cartCount }} onPress={handleAdd} />
 ```
 
 ## 常见误用
