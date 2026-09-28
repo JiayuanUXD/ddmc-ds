@@ -912,6 +912,18 @@
         }
       }
     },
+    "out-of-stock-mask": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.5)",
+      "$description": "阶段 4 任务 1（解决 P3-R9 遗留与 exception.insufficient-attribution-evidence 残留）：按 ddds「商品卡片」缺货/售罄状态下的半透明遮罩背景 rgba(255,255,255,0.5) 登记",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·缺货遮罩",
+          "provisional": true,
+          "figmaPath": "product-card/out-of-stock-mask"
+        }
+      }
+    },
     "promo-text-border": {
       "$type": "color",
       "$value": "rgba(255,49,51,0.3)",

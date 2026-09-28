@@ -288,6 +288,7 @@ export const vars = {
     "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
     "lightGreenBadgeBg": "var(--product-card-light-green-badge-bg)",
     "orderCountText": "var(--product-card-order-count-text)",
+    "outOfStockMask": "var(--product-card-out-of-stock-mask)",
     "promoTextBorder": "var(--product-card-promo-text-border)",
     "rankBadgeCharText": "var(--product-card-rank-badge-char-text)",
     "rankBannerBg": "var(--product-card-rank-banner-bg)"
@@ -1496,6 +1497,7 @@ export const values = {
     "imageTagRightGap": "69px",
     "lightGreenBadgeBg": "#E6F8EC",
     "orderCountText": "#B28E60",
+    "outOfStockMask": "rgba(255,255,255,0.5)",
     "promoTextBorder": "rgba(255,49,51,0.3)",
     "rankBadgeCharText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -3527,6 +3529,7 @@ export const values = {
       "imageTagRightGap": "69px",
       "lightGreenBadgeBg": "#E6F8EC",
       "orderCountText": "#B28E60",
+      "outOfStockMask": "rgba(255,255,255,0.5)",
       "promoTextBorder": "rgba(255,49,51,0.3)",
       "rankBadgeCharText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",

@@ -196,6 +196,7 @@
   --product-card-image-tag-right-gap: 69px;
   --product-card-light-green-badge-bg: #E6F8EC;
   --product-card-order-count-text: #B28E60;
+  --product-card-out-of-stock-mask: rgba(255,255,255,0.5);
   --product-card-promo-text-border: rgba(255,49,51,0.3);
   --product-card-rank-badge-char-text: 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-card-rank-banner-bg: rgba(255,199,69,0.1);
