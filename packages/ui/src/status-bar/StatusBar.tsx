@@ -56,7 +56,7 @@ export function StatusBar({ time = '9:41', theme = 'light', className }: StatusB
   return (
     <div {...markers} className={['relative flex items-stretch', className].filter(Boolean).join(' ')} style={{ height: vars.statusBar.height }}>
       <div className="flex flex-1 items-center justify-center">
-        <span style={{ font: vars.statusBar.timeText, color }}>{time}</span>
+        <span style={{ font: vars.statusBar.timeText, letterSpacing: vars.statusBar.timeTextLetterSpacing, color }}>{time}</span>
       </div>
 
       <div className="flex shrink-0 items-start" style={{ paddingTop: vars.space['10'] }}>

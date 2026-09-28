@@ -262,6 +262,11 @@ describe('StatusBar', () => {
     expect(html).toContain('9:41')
     expectMarkers(html, statusBarContract)
   })
+
+  it('时间文字：读取字间距变量（letterSpacing -0.41px，P3-PARK-3）', () => {
+    const html = renderToStaticMarkup(<StatusBar />)
+    expect(html).toContain('letter-spacing:var(--status-bar-time-text-letter-spacing)')
+  })
 })
 
 describe('HomeIndicator', () => {
