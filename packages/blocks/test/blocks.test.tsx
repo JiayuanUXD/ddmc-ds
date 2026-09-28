@@ -20,11 +20,14 @@ const BLOCK_NAMES = [
   'PriceEstimate',
   'PromoActivities',
   'CouponList',
+  'ReviewArea',
+  'Faq',
+  'QualityTraceability',
 ] as const
 
-describe('契约：全部 8 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 10 个契约', () => {
-    expect(contracts).toHaveLength(10)
+describe('契约：全部 11 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 13 个契约', () => {
+    expect(contracts).toHaveLength(13)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -97,6 +100,28 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     expect(payloadOf('PromoActivities', 'viewAll')).toBeUndefined()
     expect(payloadOf('PromoBar', 'press')).toBeUndefined()
     expect(payloadOf('ServiceBar', 'press')).toBeUndefined()
+  })
+
+  it('ReviewArea.tagPress 的 payload 是 { tag: string }', () => {
+    const payload = payloadOf('ReviewArea', 'tagPress')
+    expect(payload?.safeParse({ tag: '新鲜' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('ReviewArea.reviewPress 与 like 的 payload 是 { nickname: string }', () => {
+    const reviewPressPayload = payloadOf('ReviewArea', 'reviewPress')
+    expect(reviewPressPayload?.safeParse({ nickname: '买家' }).success).toBe(true)
+    expect(reviewPressPayload?.safeParse({}).success).toBe(false)
+
+    const likePayload = payloadOf('ReviewArea', 'like')
+    expect(likePayload?.safeParse({ nickname: '买家' }).success).toBe(true)
+    expect(likePayload?.safeParse({}).success).toBe(false)
+  })
+
+  it('ReviewArea.headerPress / Faq.press / QualityTraceability.press 都没有 payload', () => {
+    expect(payloadOf('ReviewArea', 'headerPress')).toBeUndefined()
+    expect(payloadOf('Faq', 'press')).toBeUndefined()
+    expect(payloadOf('QualityTraceability', 'press')).toBeUndefined()
   })
 })
 
@@ -343,6 +368,80 @@ describe('CouponList', () => {
   })
 })
 
+describe('ReviewArea', () => {
+  it('渲染好评率、分类标签与精选评价', () => {
+    const ctx = demoBlockContext('review-1')
+    const html = renderToStaticMarkup(
+      blocks.ReviewArea.render(
+        {
+          totalCount: '999+',
+          positiveRate: '99.8%',
+          tags: [{ label: '新鲜脆嫩', count: 128 }],
+          review: {
+            avatar: '/avatar.jpg',
+            nickname: '优质买家',
+            memberYears: '3年',
+            stars: 5,
+            tags: [{ label: '回购多次', style: 'green' }],
+            content: '白萝卜非常新鲜，炖汤清甜',
+            images: ['/r1.jpg'],
+            date: '2026-09-20',
+            location: '上海',
+            likes: 12,
+          },
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('评价')
+    expect(html).toContain('(999+)')
+    expect(html).toContain('99.8%')
+    expect(html).toContain('新鲜脆嫩')
+    expect(html).toContain('优质买家')
+    expect(html).toContain('白萝卜非常新鲜，炖汤清甜')
+  })
+})
+
+describe('Faq', () => {
+  it('渲染常见问题与问答卡片', () => {
+    const ctx = demoBlockContext('faq-1')
+    const html = renderToStaticMarkup(
+      blocks.Faq.render(
+        {
+          totalCount: 6,
+          faq: {
+            question: '白萝卜如何储存保鲜？',
+            answer: '建议带泥存放于阴凉通风处',
+          },
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('常见问题')
+    expect(html).toContain('(6)')
+    expect(html).toContain('白萝卜如何储存保鲜？')
+    expect(html).toContain('建议带泥存放于阴凉通风处')
+  })
+})
+
+describe('QualityTraceability', () => {
+  it('渲染标题与溯源步骤', () => {
+    const ctx = demoBlockContext('trace-1')
+    const html = renderToStaticMarkup(
+      blocks.QualityTraceability.render(
+        {
+          title: '叮咚品控 安心溯源',
+          steps: ['基地直采', '冷链直达', '入库质检', '严格分级', '安全配送'],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('叮咚品控 安心溯源')
+    expect(html).toContain('基地直采')
+    expect(html).toContain('安全配送')
+  })
+})
+
 // final-fix D4（阶段方案 P1-R11）：楼层改用 ctx.handler('<event>') 而不是无条件的
 // () => ctx.emit(...)。页面完全没有绑定任何事件时（noHandlerCtx 对任何事件名都返回 undefined，
 // 模拟 PageView 在 entry.on 缺失/为空时的真实行为），依赖这些事件的控件应该渲染成不可交互的元素，
@@ -428,5 +527,58 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
     expect(html).not.toContain('<button')
     expect(html).toContain('优惠券名称')
     expect(html).toContain('限指定商品可用')
+  })
+
+  it('ReviewArea：headerPress/tagPress/reviewPress/like 都未绑定', () => {
+    const html = renderToStaticMarkup(
+      blocks.ReviewArea.render(
+        {
+          totalCount: '999+',
+          positiveRate: '99.8%',
+          tags: [{ label: '新鲜', count: 10 }],
+          review: {
+            avatar: '/a.jpg',
+            nickname: '用户',
+            stars: 5,
+            tags: [],
+            content: '好评',
+            images: [],
+            date: '2026-09-28',
+            likes: 1,
+          },
+        },
+        noHandlerCtx('review-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('评价')
+  })
+
+  it('Faq：press 未绑定', () => {
+    const html = renderToStaticMarkup(
+      blocks.Faq.render(
+        {
+          totalCount: 1,
+          faq: { question: '问', answer: '答' },
+        },
+        noHandlerCtx('faq-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('常见问题')
+  })
+
+  it('QualityTraceability：press 未绑定', () => {
+    const html = renderToStaticMarkup(
+      blocks.QualityTraceability.render(
+        {
+          title: '品控溯源',
+          steps: ['第一步'],
+        },
+        noHandlerCtx('trace-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('品控溯源')
   })
 })

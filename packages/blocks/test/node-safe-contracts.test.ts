@@ -21,10 +21,10 @@ function importContractNames(specifier: string): string[] {
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 8 个楼层与 2 个骨架',
+    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 11 个楼层与 2 个骨架',
     () => {
       const names = importContractNames('@ddmc-ds/blocks/contracts')
-      expect(names).toHaveLength(10)
+      expect(names).toHaveLength(13)
       expect(names).toEqual(
         expect.arrayContaining([
           'ProductGallery',
@@ -35,6 +35,9 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
           'PriceEstimate',
           'PromoActivities',
           'CouponList',
+          'ReviewArea',
+          'Faq',
+          'QualityTraceability',
           'SecondaryTemplate',
           'SheetTemplate',
         ]),

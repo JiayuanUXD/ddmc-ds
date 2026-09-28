@@ -6,14 +6,40 @@
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·回答角标底色",
-          "provisional": true,
-          "plannedComponent": {
-            "name": "Faq",
-            "phase": 4
-          }
+          "provisional": true
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「常见问题」楼层「答」字角标底色 #2EB057，与「问」字角标黄色 #FFB51C 成对，色板任何绿色阶都没有精确对应）。「常见问题」是商详楼层，规划阶段 4 落地"
+    },
+    "question-tag-bg": {
+      "$type": "color",
+      "$value": "#FFB51C",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "常见问题·提问角标底色"
+        }
+      },
+      "$description": "常见问题「问」字角标黄色底色 #FFB51C，来自 ddds src/blocks/常见问题/index.tsx 第 37 行"
+    },
+    "card-bg": {
+      "$type": "color",
+      "$value": "#FAFAFC",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "常见问题·问答卡片底色"
+        }
+      },
+      "$description": "常见问题问答卡片底色 #FAFAFC，来自 ddds src/blocks/常见问题/index.tsx 第 8 行"
+    },
+    "answer-tag-padding-y": {
+      "$type": "dimension",
+      "$value": "3.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "常见问题·答标签垂直内边距"
+        }
+      },
+      "$description": "常见问题问答卡片中「答」标签微调对齐内边距 3.5px，来自 ddds src/blocks/常见问题/index.tsx 第 40 行"
     }
   }
 }

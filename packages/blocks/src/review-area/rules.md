@@ -1,0 +1,58 @@
+# 评价区（ReviewArea）使用规则
+
+参考：ddds `src/blocks/评价区/index.tsx`（Figma 25708:143098）。
+
+## 什么时候用
+
+商品详情页的商品评价展示楼层，位于商详首屏信息、促销栏之后，展示好评率、评价分类快捷标签与单条精选评价卡片。
+
+## Props 与期望的 mock 路径
+
+| Prop | 类型 | mock 路径 | 说明 |
+|------|------|------|------|
+| `totalCount` | `string`（必填） | `review.totalCount` | 评价总数，如 "999+" 或 "128" |
+| `positiveRate` | `string`（必填） | `review.positiveRate` | 近1个月好评率百分比，如 "99.8%" |
+| `tags` | `ReviewTag[]`（默认 `[]`） | `review.tags` | 评价分类胶囊标签列表 |
+| `review` | `ReviewItem`（必填） | `review.item` | 单条精选评价数据 |
+
+`ReviewTag` 形状：
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `label` | `string` | 标签文案，如 "新鲜脆嫩" |
+| `count` | `string \| number` | 评价数量，如 128 |
+
+`ReviewItem` 形状：
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `avatar` | `string` | 用户头像 URL |
+| `nickname` | `string` | 用户昵称 |
+| `memberYears` | `string`（可选） | 会员年限，如 "3年"（渲染 MemberBadge） |
+| `stars` | `number` | 星级（0-5） |
+| `tags` | `{ label: string, style: 'green' \| 'orange' }[]` | 评价内小标签 |
+| `content` | `string` | 评价正文，最多展示3行 |
+| `images` | `string[]` | 晒图图片列表（最多展示前4张） |
+| `date` | `string` | 评价日期，如 "2026-09-20" |
+| `location` | `string`（可选） | 属地或地点，如 "上海" |
+| `likes` | `number` | 点赞数 |
+
+## 事件
+
+| 事件 | 载荷 | 说明 |
+|------|------|------|
+| `headerPress` | 无 | 点击评价标题行查看全部评价 |
+| `tagPress` | `{ tag: string }` | 点击分类标签筛选评价 |
+| `reviewPress` | `{ nickname: string }` | 点击精选评价卡片查看详情 |
+| `like` | `{ nickname: string }` | 点击点赞图标为评价点赞 |
+
+## 与 ddds 实现对比表
+
+| ddds 源码位置（src/blocks/评价区/index.tsx） | ddds 原实现 | ddmc-ds 新实现 | 差异与决策理由 |
+|-------------------------------------------|------------|----------------|--------------|
+| 第 14 行 `评价卡底` | 手写 `linear-gradient(180deg, rgba(250,250,252,1) 20%, rgba(250,250,252,0) 100%)` | `vars.reviewArea.reviewCardFadeGradient` | Tokenized 为组件级渐变变量 |
+| 第 30-43 行 `会员年限` | 本地手绘会员年限子组件 | `@ddmc-ds/biz` 的 `<MemberBadge>` | 统一业务组件复用，杜绝重复实现 |
+| 第 45-49 行 `评价小标签` | 绿色标签调手写 `<标签>`，橙色手写硬编码颜色 | 绿色调 `<Tag variant="basic" color="green" size="14">`，橙色调 `vars.reviewArea.orangeTagBg/Text` + `vars.text.standard['10']` | 消除硬编码数值与色值 |
+| 第 65-75 行 标题行 | 硬编码点击事件与行内文字样式 | `OptionalPressable` + `vars.text.header['16']` + `vars.reviewArea.rate*` | 规范化事件与设计变量 |
+| 第 78-89 行 评价标签 | `<标签 类型="基本" 颜色="标准" 尺寸="28" 圆角>` | `<Tag variant="basic" color="neutral" size="28" pill>` | 对齐 `@ddmc-ds/ui` 标签英文枚举 |
+| 第 103-107 行 星级展示 | 间距 4.5、未点亮 0.3 透明度 | `vars.reviewArea.starGap`、`vars.reviewArea.starEmptyOpacity` | 间距与透明度全部变量化 |
+| 第 115-116 行 正文 | 行高 22px 3行截断 | `vars.text.paragraph['14Loose']`（14px/22px） | 语义化段落排版变量 |
+| 第 129-133 行 点赞按钮 | `ctx.emit('点赞', ...)` 阻止冒泡 | `OptionalPressable` + `ctx.handler('like')` 阻止冒泡 | 符合 P1-R11 交互规范 |

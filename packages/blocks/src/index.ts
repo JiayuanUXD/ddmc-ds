@@ -20,6 +20,12 @@ import { secondaryTemplate } from './templates/secondary/index.js'
 import { demos as secondaryTemplateDemos } from './templates/secondary/secondary.demos.js'
 import { sheetTemplate } from './templates/sheet/index.js'
 import { demos as sheetTemplateDemos } from './templates/sheet/sheet.demos.js'
+import { reviewAreaBlock } from './review-area/index.js'
+import { demos as reviewAreaDemos } from './review-area/review-area.demos.js'
+import { faqBlock } from './faq/index.js'
+import { demos as faqDemos } from './faq/faq.demos.js'
+import { qualityTraceabilityBlock } from './quality-traceability/index.js'
+import { demos as qualityTraceabilityDemos } from './quality-traceability/quality-traceability.demos.js'
 
 export * from './contracts.js'
 
@@ -32,6 +38,9 @@ export {
   priceEstimateBlock,
   promoActivitiesBlock,
   couponListBlock,
+  reviewAreaBlock,
+  faqBlock,
+  qualityTraceabilityBlock,
   secondaryTemplate,
   sheetTemplate,
 }
@@ -53,6 +62,9 @@ export const blocks: Record<string, Block<any>> = {
   PriceEstimate: priceEstimateBlock,
   PromoActivities: promoActivitiesBlock,
   CouponList: couponListBlock,
+  ReviewArea: reviewAreaBlock,
+  Faq: faqBlock,
+  QualityTraceability: qualityTraceabilityBlock,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -71,6 +83,9 @@ export const demos: Record<string, Demo[]> = {
   PriceEstimate: priceEstimateDemos,
   PromoActivities: promoActivitiesDemos,
   CouponList: couponListDemos,
+  ReviewArea: reviewAreaDemos,
+  Faq: faqDemos,
+  QualityTraceability: qualityTraceabilityDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }

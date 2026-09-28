@@ -168,7 +168,10 @@ export const vars = {
     "topNavHeight": "var(--docs-top-nav-height)"
   },
   "faq": {
-    "answerTagBg": "var(--faq-answer-tag-bg)"
+    "answerTagBg": "var(--faq-answer-tag-bg)",
+    "answerTagPaddingY": "var(--faq-answer-tag-padding-y)",
+    "cardBg": "var(--faq-card-bg)",
+    "questionTagBg": "var(--faq-question-tag-bg)"
   },
   "frenzyPriceTag": {
     "badgeGradient": "var(--frenzy-price-tag-badge-gradient)",
@@ -445,6 +448,24 @@ export const vars = {
   "qualityTraceability": {
     "cardBgGradient1": "var(--quality-traceability-card-bg-gradient-1)",
     "cardBgGradient2": "var(--quality-traceability-card-bg-gradient-2)",
+    "cardBorderColor": "var(--quality-traceability-card-border-color)",
+    "shieldBodyHeight": "var(--quality-traceability-shield-body-height)",
+    "shieldBodyLeft": "var(--quality-traceability-shield-body-left)",
+    "shieldBodyTop": "var(--quality-traceability-shield-body-top)",
+    "shieldBodyWidth": "var(--quality-traceability-shield-body-width)",
+    "shieldCheckHeight": "var(--quality-traceability-shield-check-height)",
+    "shieldCheckLeft": "var(--quality-traceability-shield-check-left)",
+    "shieldCheckTop": "var(--quality-traceability-shield-check-top)",
+    "shieldCheckWidth": "var(--quality-traceability-shield-check-width)",
+    "shieldHeight": "var(--quality-traceability-shield-height)",
+    "shieldHighlightHeight": "var(--quality-traceability-shield-highlight-height)",
+    "shieldHighlightTop": "var(--quality-traceability-shield-highlight-top)",
+    "shieldHighlightWidth": "var(--quality-traceability-shield-highlight-width)",
+    "shieldWidth": "var(--quality-traceability-shield-width)",
+    "timelineDotColor": "var(--quality-traceability-timeline-dot-color)",
+    "timelineDotSize": "var(--quality-traceability-timeline-dot-size)",
+    "timelineLineHeight": "var(--quality-traceability-timeline-line-height)",
+    "timelineLineOpacity": "var(--quality-traceability-timeline-line-opacity)",
     "titleGradientBase": "var(--quality-traceability-title-gradient-base)",
     "titleGradientOverlay": "var(--quality-traceability-title-gradient-overlay)",
     "titleText": "var(--quality-traceability-title-text)",
@@ -493,7 +514,8 @@ export const vars = {
     "rateLabelText": "var(--review-area-rate-label-text)",
     "rateValueText": "var(--review-area-rate-value-text)",
     "reviewCardFadeGradient": "var(--review-area-review-card-fade-gradient)",
-    "starEmptyOpacity": "var(--review-area-star-empty-opacity)"
+    "starEmptyOpacity": "var(--review-area-star-empty-opacity)",
+    "starGap": "var(--review-area-star-gap)"
   },
   "searchBar": {
     "aiGlyphHeight": "var(--search-bar-ai-glyph-height)",
@@ -1221,7 +1243,10 @@ export const values = {
     "topNavHeight": "56px"
   },
   "faq": {
-    "answerTagBg": "#2EB057"
+    "answerTagBg": "#2EB057",
+    "answerTagPaddingY": "3.5px",
+    "cardBg": "#FAFAFC",
+    "questionTagBg": "#FFB51C"
   },
   "font": {
     "family": {
@@ -1860,6 +1885,24 @@ export const values = {
         "position": 1.0168
       }
     ],
+    "cardBorderColor": "#FFFFFF",
+    "shieldBodyHeight": "15.75px",
+    "shieldBodyLeft": "1.13px",
+    "shieldBodyTop": "1.13px",
+    "shieldBodyWidth": "13.5px",
+    "shieldCheckHeight": "5.969px",
+    "shieldCheckLeft": "4.96px",
+    "shieldCheckTop": "5.84px",
+    "shieldCheckWidth": "6.672px",
+    "shieldHeight": "18px",
+    "shieldHighlightHeight": "13.521px",
+    "shieldHighlightTop": "1.21px",
+    "shieldHighlightWidth": "8.682px",
+    "shieldWidth": "15.75px",
+    "timelineDotColor": "#21CC46",
+    "timelineDotSize": "5px",
+    "timelineLineHeight": "0.5px",
+    "timelineLineOpacity": 0.6,
     "titleGradientBase": [
       {
         "color": "#007B40",
@@ -1941,7 +1984,8 @@ export const values = {
         "position": 1
       }
     ],
-    "starEmptyOpacity": 0.3
+    "starEmptyOpacity": 0.3,
+    "starGap": "4.5px"
   },
   "searchBar": {
     "aiGlyphHeight": "13.431px",
@@ -3535,7 +3579,10 @@ export const values = {
       }
     },
     "faq": {
-      "answerTagBg": "#2EB057"
+      "answerTagBg": "#2EB057",
+      "answerTagPaddingY": "3.5px",
+      "cardBg": "#FAFAFC",
+      "questionTagBg": "#FFB51C"
     },
     "frenzyPriceTag": {
       "badgeGradient": [
@@ -4014,6 +4061,24 @@ export const values = {
           "position": 1.0168
         }
       ],
+      "cardBorderColor": "#FFFFFF",
+      "shieldBodyHeight": "15.75px",
+      "shieldBodyLeft": "1.13px",
+      "shieldBodyTop": "1.13px",
+      "shieldBodyWidth": "13.5px",
+      "shieldCheckHeight": "5.969px",
+      "shieldCheckLeft": "4.96px",
+      "shieldCheckTop": "5.84px",
+      "shieldCheckWidth": "6.672px",
+      "shieldHeight": "18px",
+      "shieldHighlightHeight": "13.521px",
+      "shieldHighlightTop": "1.21px",
+      "shieldHighlightWidth": "8.682px",
+      "shieldWidth": "15.75px",
+      "timelineDotColor": "#21CC46",
+      "timelineDotSize": "5px",
+      "timelineLineHeight": "0.5px",
+      "timelineLineOpacity": 0.6,
       "titleGradientBase": [
         {
           "color": "#007B40",
@@ -4064,7 +4129,8 @@ export const values = {
           "position": 1
         }
       ],
-      "starEmptyOpacity": 0.3
+      "starEmptyOpacity": 0.3,
+      "starGap": "4.5px"
     },
     "searchBar": {
       "aiGlyphHeight": "13.431px",
