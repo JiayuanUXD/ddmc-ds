@@ -424,4 +424,21 @@ describe('读写与检查', () => {
     expect(SEEDS[2].some((i) => i.kind === 'component')).toBe(false)
     expect(SEEDS[2].some((i) => i.id.startsWith('scale.'))).toBe(false)
   })
+  // Task 15：阶段 3 没有候选阶梯（普查只对 scale.* 生成，阶段 3 没有新的原始值阶梯变化），六项都是
+  // 静态文案：候选组件识别的替代做法、契约 v2 迁移确认、antd 封装组件名单与退出条件、组件 status
+  // 标注规则、衍生图标族、以及三处可能想推翻的视觉归一化裁决。
+  it('阶段 3 的固定待确认项有候选组件、契约 v2、antd 封装、组件状态规则、衍生图标族与视觉归一化六项，且都标着 phase 3', () => {
+    expect(SEEDS[3].map((i) => i.id)).toEqual([
+      'component.candidates',
+      'rules.contractV2Migration',
+      'rules.antdWrappers',
+      'rules.componentStatus',
+      'component.derivedIconFamilies',
+      'component.visualNormalizations',
+    ])
+    expect(SEEDS[3].every((i) => i.phase === 3)).toBe(true)
+  })
+  it('阶段 3 固定待确认项不包含候选阶梯（阶段 3 没有普查产物需要重新提请确认）', () => {
+    expect(SEEDS[3].some((i) => i.id.startsWith('scale.'))).toBe(false)
+  })
 })
