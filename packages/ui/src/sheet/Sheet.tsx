@@ -5,7 +5,7 @@ import { useEscape } from '../behavior/escape-stack.js'
 import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
-import { useDeviceContainer } from '../device/index.js'
+import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { sheetContract } from './sheet.contract.js'
 import './sheet.css'
@@ -28,6 +28,8 @@ export interface SheetProps extends SheetDataAttributes {
   title?: string
   /** auto=按内容自适应，最高不超过设备容器高度的 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动 */
   height?: SheetHeight
+  /** 关闭按钮的无障碍名称（CONVENTIONS.md 第 5 节：可覆盖、带默认值），默认「关闭」 */
+  closeLabel?: string
   /** 点遮罩或点关闭图标时触发，由调用方负责把 visible 置为 false */
   onClose: () => void
   children?: ReactNode
@@ -55,10 +57,11 @@ const markers = componentMarkers(sheetContract)
  * 两个区域），`display: contents` 让它在渲染树里"消失"，不参与 `.ddmc-sheet-body` 的 flex 布局
  * 计算（`ddmc-sheet-header`/`ddmc-sheet-content` 视觉上仍然是它的直接 flex 子项），不改变任何像素。
  */
-export function Sheet({ visible, title, height = 'auto', onClose, children, ...dataAttrs }: SheetProps) {
+export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', onClose, children, ...dataAttrs }: SheetProps) {
   const container = useDeviceContainer()
   const panelRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLSpanElement>(null)
   // markers 与 data-ddmc-sheet-height 通过展开一个本地变量传入：Popup 的 TS 类型（PopupBaseProps &
   // NativeProps<'--z-index'>）没有声明 data-* 索引签名，直接写成具名 JSX 属性会被 tsc 拒绝；
   // antd-mobile 的 withNativeProps 在运行时按前缀转发 data-*/aria-* 键到根节点，不检查 TS 类型，
@@ -84,6 +87,10 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
     visible,
     containerRef: panelRef,
     getInitialFocus: () => {
+      // 有标题时先聚焦标题（tabIndex=-1、无焦点环）：WAI-ARIA APG 允许把初始焦点放在浮层顶部的静态
+      // 元素上；直接聚焦关闭按钮会在原型截图/导出页面的打开态里留下一圈 :focus-visible 焦点环
+      // （修复轮 Track C 之后的主会话修正）。Tab 从标题继续走到关闭按钮与内容里的可聚焦元素。
+      if (titleRef.current) return titleRef.current
       const contentFocusables = contentRef.current ? focusableElements(contentRef.current) : []
       // 关闭按钮是 Pressable（普通函数组件，不转发 ref），改按它自己稳定的类名查询，不是给它加 ref
       // ——.ddmc-sheet-close 是本组件自己声明的类（sheet.css），不是查询 antd 的内部结构。
@@ -94,6 +101,8 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
   })
 
   useEscape(visible, onClose)
+  // 与 Dialog 一致：有遮罩的浮层打开时请求锁定设备框里模板自己的滚动容器（不只是 document.body）
+  useDeviceScrollLock(visible)
 
   return (
     <Popup
@@ -108,8 +117,12 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
     >
       <div ref={panelRef} className="contents">
         <div className="ddmc-sheet-header">
-          {title != null && <span className="type-header-16 text-primary">{title}</span>}
-          <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close hit-area-min-s">
+          {title != null && (
+            <span ref={titleRef} tabIndex={-1} className="type-header-16 text-primary outline-none">
+              {title}
+            </span>
+          )}
+          <Pressable aria-label={closeLabel} onPress={onClose} className="ddmc-sheet-close hit-area-min-s">
             <Icon name="Close" size={16} className="icon-tertiary" />
           </Pressable>
         </div>

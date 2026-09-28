@@ -153,7 +153,7 @@ describe('Sheet（半屏面板）', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('Track C：打开时焦点移入——children 没有可聚焦元素时聚焦关闭按钮', async () => {
+  it('打开时焦点移入：有标题时聚焦标题（tabIndex=-1、无焦点环——原型截图/导出页面的打开态不出现焦点环，也不在真机上自动弹出键盘）', async () => {
     const onClose = vi.fn()
     const screen = await render(
       <DeviceProvider>
@@ -163,14 +163,16 @@ describe('Sheet（半屏面板）', () => {
       </DeviceProvider>,
     )
 
-    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+    const title = screen.getByText('优惠明细')
+    await expect.element(title).toHaveFocus()
+    expect(getComputedStyle(title.element()).outlineStyle).toBe('none')
   })
 
-  it('Track C：打开时焦点移入——children 里有可聚焦元素时优先聚焦第一个（而不是关闭按钮）', async () => {
+  it('打开时焦点移入：没有标题时，children 里有可聚焦元素则聚焦第一个', async () => {
     const onClose = vi.fn()
     const screen = await render(
       <DeviceProvider>
-        <Sheet visible title="填写备注" onClose={onClose}>
+        <Sheet visible onClose={onClose}>
           <input aria-label="备注" />
         </Sheet>
       </DeviceProvider>,
@@ -179,7 +181,20 @@ describe('Sheet（半屏面板）', () => {
     await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
   })
 
-  it('Track C：关闭后焦点恢复到打开前聚焦的元素', async () => {
+  it('打开时焦点移入：没有标题、children 也没有可聚焦元素时聚焦关闭按钮', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+  })
+
+  it('关闭后焦点恢复到打开前聚焦的元素', async () => {
     function Host() {
       const [open, setOpen] = useState(false)
       return (
@@ -195,13 +210,13 @@ describe('Sheet（半屏面板）', () => {
     const trigger = screen.getByRole('button', { name: '触发' })
 
     await trigger.click()
-    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+    await expect.element(screen.getByText('优惠明细')).toHaveFocus()
 
     await userEvent.keyboard('{Escape}')
     await expect.poll(() => document.activeElement).toBe(trigger.element())
   })
 
-  it('Track C：焦点陷阱——Tab 在关闭按钮与内容可聚焦元素之间循环，不跑到面板外', async () => {
+  it('焦点陷阱：从标题出发 Tab 在关闭按钮与内容可聚焦元素之间循环，不跑到面板外', async () => {
     const onClose = vi.fn()
     const screen = await render(
       <DeviceProvider>
@@ -211,16 +226,32 @@ describe('Sheet（半屏面板）', () => {
       </DeviceProvider>,
     )
 
-    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+    await expect.element(screen.getByText('填写备注')).toHaveFocus()
 
     await userEvent.tab()
     await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
 
     await userEvent.tab()
     await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+
+    await userEvent.tab()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
 
     await userEvent.tab({ shift: true })
-    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+  })
+
+  it('closeLabel 覆盖关闭按钮的无障碍名称（CONVENTIONS.md 第 5 节）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠券" closeLabel="关闭优惠券面板" onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await expect.element(screen.getByRole('button', { name: '关闭优惠券面板' })).toBeInTheDocument()
   })
 
   it('关闭按钮触控热区至少 44×44（Track B：hit-area-min-s——纵向对称、横向只往左扩，右缘钉死在 .ddmc-sheet-body 裁切边界内侧，不改变截图）', async () => {

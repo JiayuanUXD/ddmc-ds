@@ -72,8 +72,13 @@
 与弹窗/Menu/图片查看器同一份实现）：
 
 - **Escape**：按下时触发 `onClose`；如果同时开着更上层的浮层（浮层栈），只有最上层响应。
-- **焦点移入**：优先聚焦 `children` 内容区里第一个可聚焦元素（如面板里有一个输入框），没有则聚焦
-  关闭按钮——与`弹窗`对"输入类结构优先聚焦内容"的处理同一个思路。
+- **焦点移入**：有标题时聚焦标题（`tabIndex=-1`、无焦点环）；没有标题时聚焦 `children` 内容区里第一个
+  可聚焦元素，再没有则聚焦关闭按钮。聚焦标题是 WAI-ARIA APG 允许的"浮层顶部静态元素"做法：直接聚焦
+  关闭按钮或第一个按钮会在原型截图/导出页面的打开态里留下一圈 `:focus-visible` 焦点环，聚焦输入框则会在
+  真机上一打开就弹出键盘（修复轮 Track C 之后主会话的修正）。
+- **滚动锁定**：打开时调用 `useDeviceScrollLock(visible)`，与 `Dialog` 一致地锁住设备框里模板自己的
+  滚动容器。
+- **关闭按钮名称**：`closeLabel` 可覆盖，默认「关闭」（CONVENTIONS.md 第 5 节）。
 - **Tab/Shift+Tab 焦点陷阱**：只在标题栏 + 内容区这个整体范围内循环，不会跑到面板外的背景页面上。
 - **关闭后归还焦点**：还给打开前聚焦的元素（通常是触发这个面板的按钮）。
 
@@ -133,8 +138,7 @@ function CouponPanel({ open, onClose }: { open: boolean; onClose: () => void }) 
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。交互与键盘测试齐全（`test/browser/overlays.test.tsx`
 的「Sheet（半屏面板）」describe 块，含触控热区测试与 Track C 新增的 Escape/焦点移入/陷阱/归还测试）。
-Track C 之后 `packages/blocks` 的 3 张 `template-sheet-*` 截图基准变化：首次获得真实焦点移入后，
-浏览器在关闭图标上画出原生蓝色 `:focus-visible` 描边，是新增无障碍行为的预期结果（见
-`fix-wave-report.md`「Track C」的基线说明），不是需要修的回归。**升级为 stable 需要**：补一份
+Track C 曾让 `packages/blocks` 的 3 张 `template-sheet-*` 截图基准多出关闭图标上的 `:focus-visible`
+描边；改为聚焦标题后这 3 张基准已与 Track C 之前逐字节一致。**升级为 stable 需要**：补一份
 `Sheet` vs ddds `src/page-engine/templates/半屏面板.tsx`/`src/components/弹窗/` 的属性级对照表
 （标题行高度、圆角、遮罩颜色、`max85` 高度比例等），格式同 `component-standard.md` 规则 5。

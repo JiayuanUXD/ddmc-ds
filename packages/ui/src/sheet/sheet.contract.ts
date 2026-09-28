@@ -22,6 +22,10 @@ export const sheetContract = defineContract({
       label: '高度',
       description: 'auto=按内容自适应，最高不超过设备容器高度的 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动',
     }),
+    closeLabel: z.string().optional().meta({
+      label: '关闭按钮无障碍名称',
+      description: '读屏念出的关闭按钮名称，默认「关闭」；有更具体的语境时覆盖（如「关闭优惠券面板」）',
+    }),
     children: z.custom<unknown>().optional().meta({ label: '内容' }),
   }),
   callbacks: [{ name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标，由调用方负责把 visible 置为 false' }],
