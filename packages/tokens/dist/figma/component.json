@@ -1033,6 +1033,92 @@
       }
     }
   },
+  "ingredient-nutrition": {
+    "card-bg": {
+      "$type": "color",
+      "$value": "#FAFAFC",
+      "$description": "阶段 4 任务 8：ddds「配料营养」配料卡与营养表底色 #FAFAFC（src/blocks/配料营养/index.tsx 第 11 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·卡片底色",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/card-bg"
+        }
+      }
+    },
+    "first-col-border-width": {
+      "$type": "dimension",
+      "$value": "0.6px",
+      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右侧分隔边框宽度 0.6px（src/blocks/配料营养/index.tsx 第 49 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·首列右边框宽度",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/first-col-border-width"
+        }
+      }
+    },
+    "switcher-active-radius": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器选中项圆角 14px（src/blocks/配料营养/index.tsx 第 72 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·切换器激活圆角",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/switcher-active-radius"
+        }
+      }
+    },
+    "switcher-bg": {
+      "$type": "color",
+      "$value": "#F8F8F9",
+      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器底色 #F8F8F9（src/blocks/配料营养/index.tsx 第 13 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·规格切换器底色",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/switcher-bg"
+        }
+      }
+    },
+    "switcher-radius": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器外框圆角 13px（src/blocks/配料营养/index.tsx 第 67 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·切换器外圆角",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/switcher-radius"
+        }
+      }
+    },
+    "table-fade-width": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "阶段 4 任务 8：ddds「配料营养」表格右侧 40px 渐隐遮罩宽度（src/blocks/配料营养/index.tsx 第 85 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·表格渐隐遮罩宽度",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/table-fade-width"
+        }
+      }
+    },
+    "table-first-col-padding-right": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右内边距 11px（src/blocks/配料营养/index.tsx 第 48 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "营养成分·首列右内边距",
+          "provisional": false,
+          "figmaPath": "ingredient-nutrition/table-first-col-padding-right"
+        }
+      }
+    }
+  },
   "keyboard": {
     "backdrop-blur": {
       "$type": "dimension",
@@ -3014,6 +3100,18 @@
     }
   },
   "soul-recipe": {
+    "card-width": {
+      "$type": "dimension",
+      "$value": "306px",
+      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡宽度 306px（src/blocks/灵魂菜谱/index.tsx 第 45 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·菜谱卡宽度",
+          "provisional": false,
+          "figmaPath": "soul-recipe/card-width"
+        }
+      }
+    },
     "chip-bg": {
       "$type": "color",
       "$value": "#FFDBB4",
@@ -3038,6 +3136,30 @@
         }
       }
     },
+    "cover-height": {
+      "$type": "dimension",
+      "$value": "230px",
+      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡封面高度 230px（src/blocks/灵魂菜谱/index.tsx 第 46 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面高度",
+          "provisional": false,
+          "figmaPath": "soul-recipe/cover-height"
+        }
+      }
+    },
+    "cover-text-top": {
+      "$type": "dimension",
+      "$value": "98px",
+      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」封面艺术字顶偏移 98px（src/blocks/灵魂菜谱/index.tsx 第 50 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面文字顶偏移",
+          "provisional": false,
+          "figmaPath": "soul-recipe/cover-text-top"
+        }
+      }
+    },
     "description-text": {
       "$type": "color",
       "$value": "#FFF4CB",
@@ -3050,6 +3172,18 @@
         }
       }
     },
+    "image-border-width": {
+      "$type": "dimension",
+      "$value": "0.6px",
+      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」食材图描边宽度 0.6px（src/blocks/灵魂菜谱/index.tsx 第 59 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·配图描边宽度",
+          "provisional": false,
+          "figmaPath": "soul-recipe/image-border-width"
+        }
+      }
+    },
     "image-stroke": {
       "$type": "color",
       "$value": "#FFEAD3",
@@ -3059,6 +3193,18 @@
           "label": "灵魂菜谱·配图描边色",
           "provisional": true,
           "figmaPath": "soul-recipe/image-stroke"
+        }
+      }
+    },
+    "play-icon-size": {
+      "$type": "dimension",
+      "$value": "28.5px",
+      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」视频播放按钮尺寸 28.5px（src/blocks/灵魂菜谱/index.tsx 第 54 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·播放按钮尺寸",
+          "provisional": false,
+          "figmaPath": "soul-recipe/play-icon-size"
         }
       }
     }

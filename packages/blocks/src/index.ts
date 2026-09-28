@@ -26,6 +26,12 @@ import { faqBlock } from './faq/index.js'
 import { demos as faqDemos } from './faq/faq.demos.js'
 import { qualityTraceabilityBlock } from './quality-traceability/index.js'
 import { demos as qualityTraceabilityDemos } from './quality-traceability/quality-traceability.demos.js'
+import { soulRecipeBlock } from './soul-recipe/index.js'
+import { demos as soulRecipeDemos } from './soul-recipe/soul-recipe.demos.js'
+import { ingredientNutritionBlock } from './ingredient-nutrition/index.js'
+import { demos as ingredientNutritionDemos } from './ingredient-nutrition/ingredient-nutrition.demos.js'
+import { richTextDetailBlock } from './rich-text-detail/index.js'
+import { demos as richTextDetailDemos } from './rich-text-detail/rich-text-detail.demos.js'
 
 export * from './contracts.js'
 
@@ -41,6 +47,9 @@ export {
   reviewAreaBlock,
   faqBlock,
   qualityTraceabilityBlock,
+  soulRecipeBlock,
+  ingredientNutritionBlock,
+  richTextDetailBlock,
   secondaryTemplate,
   sheetTemplate,
 }
@@ -65,6 +74,9 @@ export const blocks: Record<string, Block<any>> = {
   ReviewArea: reviewAreaBlock,
   Faq: faqBlock,
   QualityTraceability: qualityTraceabilityBlock,
+  SoulRecipe: soulRecipeBlock,
+  IngredientNutrition: ingredientNutritionBlock,
+  RichTextDetail: richTextDetailBlock,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -86,6 +98,9 @@ export const demos: Record<string, Demo[]> = {
   ReviewArea: reviewAreaDemos,
   Faq: faqDemos,
   QualityTraceability: qualityTraceabilityDemos,
+  SoulRecipe: soulRecipeDemos,
+  IngredientNutrition: ingredientNutritionDemos,
+  RichTextDetail: richTextDetailDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }

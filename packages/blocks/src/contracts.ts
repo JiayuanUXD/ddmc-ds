@@ -18,6 +18,7 @@ import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contra
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
 import { faqDef } from './faq/faq.contract.js'
+import { ingredientNutritionDef } from './ingredient-nutrition/ingredient-nutrition.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
@@ -25,7 +26,9 @@ import { promoActivitiesDef } from './promo-activities/promo-activities.contract
 import { promoBarDef } from './promo-bar/promo-bar.contract.js'
 import { qualityTraceabilityDef } from './quality-traceability/quality-traceability.contract.js'
 import { reviewAreaDef } from './review-area/review-area.contract.js'
+import { richTextDetailDef } from './rich-text-detail/rich-text-detail.contract.js'
 import { serviceBarDef } from './service-bar/service-bar.contract.js'
+import { soulRecipeDef } from './soul-recipe/soul-recipe.contract.js'
 import { secondaryDef } from './templates/secondary/secondary.contract.js'
 import { sheetDef } from './templates/sheet/sheet.contract.js'
 import { defineBlockContract, defineTemplateContract } from './define.js'
@@ -43,6 +46,9 @@ export const couponListContract = defineBlockContract(couponListDef)
 export const reviewAreaContract = defineBlockContract(reviewAreaDef)
 export const faqContract = defineBlockContract(faqDef)
 export const qualityTraceabilityContract = defineBlockContract(qualityTraceabilityDef)
+export const soulRecipeContract = defineBlockContract(soulRecipeDef)
+export const ingredientNutritionContract = defineBlockContract(ingredientNutritionDef)
+export const richTextDetailContract = defineBlockContract(richTextDetailDef)
 
 export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
@@ -60,6 +66,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ReviewArea: reviewAreaContract,
   Faq: faqContract,
   QualityTraceability: qualityTraceabilityContract,
+  SoulRecipe: soulRecipeContract,
+  IngredientNutrition: ingredientNutritionContract,
+  RichTextDetail: richTextDetailContract,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 该骨架的契约 */

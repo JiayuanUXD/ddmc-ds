@@ -23,11 +23,14 @@ const BLOCK_NAMES = [
   'ReviewArea',
   'Faq',
   'QualityTraceability',
+  'SoulRecipe',
+  'IngredientNutrition',
+  'RichTextDetail',
 ] as const
 
-describe('契约：全部 11 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 13 个契约', () => {
-    expect(contracts).toHaveLength(13)
+describe('契约：全部 14 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 16 个契约', () => {
+    expect(contracts).toHaveLength(16)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -122,6 +125,33 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     expect(payloadOf('ReviewArea', 'headerPress')).toBeUndefined()
     expect(payloadOf('Faq', 'press')).toBeUndefined()
     expect(payloadOf('QualityTraceability', 'press')).toBeUndefined()
+  })
+
+  it('SoulRecipe.recipePress 的 payload 是 { title: string, index: number }', () => {
+    const payload = payloadOf('SoulRecipe', 'recipePress')
+    expect(payload?.safeParse({ title: '汤', index: 0 }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('IngredientNutrition.specChange / ingredientPress 的 payload', () => {
+    const specChangePayload = payloadOf('IngredientNutrition', 'specChange')
+    expect(specChangePayload?.safeParse({ spec: '每100g' }).success).toBe(true)
+    expect(specChangePayload?.safeParse({}).success).toBe(false)
+
+    const ingredientPressPayload = payloadOf('IngredientNutrition', 'ingredientPress')
+    expect(ingredientPressPayload?.safeParse({ ingredient: '干酵母' }).success).toBe(true)
+    expect(ingredientPressPayload?.safeParse({}).success).toBe(false)
+  })
+
+  it('IngredientNutrition.cleanBadgePress / infoPress 都没有 payload', () => {
+    expect(payloadOf('IngredientNutrition', 'cleanBadgePress')).toBeUndefined()
+    expect(payloadOf('IngredientNutrition', 'infoPress')).toBeUndefined()
+  })
+
+  it('RichTextDetail.imagePress 的 payload 是 { index: number, url: string }', () => {
+    const payload = payloadOf('RichTextDetail', 'imagePress')
+    expect(payload?.safeParse({ index: 0, url: 'https://img.png' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
   })
 })
 
@@ -442,6 +472,95 @@ describe('QualityTraceability', () => {
   })
 })
 
+describe('SoulRecipe', () => {
+  it('渲染灵魂菜谱卡片与烹饪信息', () => {
+    const ctx = demoBlockContext('soul-recipe-1')
+    const html = renderToStaticMarkup(
+      blocks.SoulRecipe.render(
+        {
+          title: '灵魂菜谱',
+          recipes: [
+            {
+              cover: 'https://img.com/soup.jpg',
+              coverText: '清甜润燥',
+              hasVideo: true,
+              ingredientImage: 'https://img.com/radish.jpg',
+              ingredientTag: '灵魂食材',
+              quote: '秋冬喝一碗，暖胃又润燥',
+              title: '白萝卜排骨养生汤',
+              cookCount: 2380,
+              duration: 45,
+              difficulty: '简单',
+              authorAvatar: 'https://img.com/avatar.jpg',
+              authorName: '小叮',
+            },
+          ],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('灵魂菜谱')
+    expect(html).toContain('白萝卜排骨养生汤')
+    expect(html).toContain('清甜润燥')
+    expect(html).toContain('2380')
+    expect(html).toContain('小叮')
+  })
+})
+
+describe('IngredientNutrition', () => {
+  it('渲染配料表与营养成分表', () => {
+    const ctx = demoBlockContext('ingredient-1')
+    const html = renderToStaticMarkup(
+      blocks.IngredientNutrition.render(
+        {
+          cleanBadge: '配料干净',
+          ingredients: [{ text: '小麦粉、' }, { text: '干酵母', highlight: true }],
+          tableHeader: '项目',
+          nutrients: ['能量', '蛋白质'],
+          specs: [
+            {
+              name: '每100g',
+              rows: [{ name: '每100g', values: ['988kJ', '8.5g'] }],
+            },
+          ],
+          features: ['低脂', '0反式脂肪酸'],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('配料表')
+    expect(html).toContain('配料干净')
+    expect(html).toContain('干酵母')
+    expect(html).toContain('营养成分表')
+    expect(html).toContain('低脂')
+  })
+})
+
+describe('RichTextDetail', () => {
+  it('渲染商品参数与详情长图', () => {
+    const ctx = demoBlockContext('detail-1')
+    const html = renderToStaticMarkup(
+      blocks.RichTextDetail.render(
+        {
+          title: '详情',
+          rows: [
+            {
+              name: '规格',
+              values: [{ text: '1kg / 份' }],
+            },
+          ],
+          detailImages: ['https://img.com/detail.jpg'],
+        },
+        ctx,
+      ),
+    )
+    expect(html).toContain('详情')
+    expect(html).toContain('规格')
+    expect(html).toContain('1kg / 份')
+    expect(html).toContain('src="https://img.com/detail.jpg"')
+  })
+})
+
 // final-fix D4（阶段方案 P1-R11）：楼层改用 ctx.handler('<event>') 而不是无条件的
 // () => ctx.emit(...)。页面完全没有绑定任何事件时（noHandlerCtx 对任何事件名都返回 undefined，
 // 模拟 PageView 在 entry.on 缺失/为空时的真实行为），依赖这些事件的控件应该渲染成不可交互的元素，
@@ -580,5 +699,62 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
     )
     expect(html).not.toContain('<button')
     expect(html).toContain('品控溯源')
+  })
+
+  it('SoulRecipe：recipePress 未绑定时不渲染 <button>', () => {
+    const html = renderToStaticMarkup(
+      blocks.SoulRecipe.render(
+        {
+          title: '灵魂菜谱',
+          recipes: [
+            {
+              cover: '/cover.jpg',
+              title: '白萝卜养生汤',
+              cookCount: 100,
+              duration: 30,
+              difficulty: '简单',
+              authorName: '厨师',
+            },
+          ],
+        },
+        noHandlerCtx('soul-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('白萝卜养生汤')
+  })
+
+  it('IngredientNutrition：事件未绑定时不渲染 <button>', () => {
+    const html = renderToStaticMarkup(
+      blocks.IngredientNutrition.render(
+        {
+          cleanBadge: '配料干净',
+          ingredients: [{ text: '小麦粉', highlight: true }],
+          tableHeader: '项目',
+          nutrients: ['能量'],
+          specs: [{ name: '每100g', rows: [{ name: '每100g', values: ['100kJ'] }] }],
+          features: ['低脂'],
+        },
+        noHandlerCtx('nutri-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('配料表')
+    expect(html).toContain('低脂')
+  })
+
+  it('RichTextDetail：imagePress 未绑定时不渲染 <button>', () => {
+    const html = renderToStaticMarkup(
+      blocks.RichTextDetail.render(
+        {
+          title: '详情',
+          rows: [{ name: '保质期', values: [{ text: '7天' }] }],
+          detailImages: ['/img.jpg'],
+        },
+        noHandlerCtx('rich-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('详情')
   })
 })

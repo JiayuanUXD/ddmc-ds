@@ -31,5 +31,108 @@
     ],
     "sincerityCard": "萝卜自然生长，个别果实会有轻微花皮",
     "sincerityCardHighlight": "轻微花皮"
+  },
+  "review": {
+    "totalCount": "999+",
+    "positiveRate": "99.8%",
+    "tags": [
+      { "label": "新鲜爽口", "count": 256 },
+      { "label": "分量足", "count": 189 },
+      { "label": "包装完好", "count": 142 }
+    ],
+    "review": {
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64",
+      "nickname": "优质买家小叮",
+      "stars": 5,
+      "tags": [
+        { "label": "品质保证", "style": "green" },
+        { "label": "回头客", "style": "orange" }
+      ],
+      "content": "白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别清甜，家里老人小孩都爱吃！",
+      "images": [
+        "https://images.unsplash.com/photo-1547592180-85f173990554?w=200"
+      ],
+      "date": "2026-09-25",
+      "spec": "有机白萝卜 500g/份",
+      "likes": 28
+    }
+  },
+  "faq": {
+    "totalCount": 6,
+    "faq": {
+      "question": "白萝卜如何储存保鲜？",
+      "answer": "建议带泥存放于阴凉通风处，或去除叶子后用保鲜膜包裹严实，放入冰箱冷藏保存，保质期约为7-10天。"
+    }
+  },
+  "traceability": {
+    "title": "叮咚品控 安心溯源",
+    "steps": ["基地直采", "冷链直达", "入库质检", "严格分级", "安全配送"]
+  },
+  "soulRecipe": {
+    "title": "灵魂菜谱",
+    "recipes": [
+      {
+        "cover": "https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+        "coverText": "清甜润燥",
+        "hasVideo": true,
+        "ingredientImage": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=100",
+        "ingredientTag": "灵魂食材",
+        "quote": "秋冬喝一碗，暖胃又润燥",
+        "title": "白萝卜排骨养生汤",
+        "cookCount": 2380,
+        "duration": 45,
+        "difficulty": "简单",
+        "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64",
+        "authorName": "美食品鉴官小叮"
+      }
+    ]
+  },
+  "nutrition": {
+    "cleanBadge": "配料干净",
+    "ingredients": [
+      { "text": "有机白萝卜（100%）。" }
+    ],
+    "tableHeader": "项目",
+    "nutrients": ["能量", "蛋白质", "脂肪", "碳水化合物", "钠"],
+    "specs": [
+      {
+        "name": "每100g",
+        "rows": [
+          { "name": "每100g", "values": ["88kJ", "0.9g", "0.1g", "4.0g", "61mg"] },
+          { "name": "NRV%", "values": ["1%", "2%", "0%", "1%", "3%"] }
+        ]
+      }
+    ],
+    "features": ["低脂", "0脂肪", "富含维生素C"]
+  },
+  "detail": {
+    "title": "详情",
+    "rows": [
+      {
+        "name": "规格",
+        "values": [{ "text": "500g / 份" }]
+      },
+      {
+        "name": "产地",
+        "values": [
+          {
+            "text": "云南省剑川县",
+            "description": "具体产地以实际购买商品包装批次为准"
+          }
+        ]
+      },
+      {
+        "name": "储藏方法",
+        "values": [{ "text": "冷藏 0-4℃ 保存" }]
+      },
+      {
+        "name": "保质期",
+        "values": [{ "text": "7天", "remark": "时间以实物为准" }]
+      }
+    ],
+    "detailImages": [
+      "https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=750",
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=750"
+    ]
   }
 }

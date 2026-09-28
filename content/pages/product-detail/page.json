@@ -44,6 +44,57 @@
         "on": {
           "press": [{ "action": "navigate", "to": "服务说明" }]
         }
+      },
+      {
+        "id": "reviewArea",
+        "type": "ReviewArea",
+        "props": { "$mock": "product.review" },
+        "on": {
+          "headerPress": [{ "action": "navigate", "to": "全部评价" }],
+          "tagPress": [{ "action": "navigate", "to": "评价标签" }],
+          "reviewPress": [{ "action": "navigate", "to": "评价详情" }]
+        }
+      },
+      {
+        "id": "faq",
+        "type": "Faq",
+        "props": { "$mock": "product.faq" },
+        "on": {
+          "press": [{ "action": "navigate", "to": "常见问题" }]
+        }
+      },
+      {
+        "id": "qualityTraceability",
+        "type": "QualityTraceability",
+        "props": { "$mock": "product.traceability" },
+        "on": {
+          "press": [{ "action": "navigate", "to": "品控溯源" }]
+        }
+      },
+      {
+        "id": "soulRecipe",
+        "type": "SoulRecipe",
+        "props": { "$mock": "product.soulRecipe" },
+        "on": {
+          "recipePress": [{ "action": "navigate", "to": "菜谱详情" }]
+        }
+      },
+      {
+        "id": "ingredientNutrition",
+        "type": "IngredientNutrition",
+        "props": { "$mock": "product.nutrition" },
+        "on": {
+          "cleanBadgePress": [{ "action": "navigate", "to": "配料说明" }],
+          "infoPress": [{ "action": "navigate", "to": "营养特征说明" }]
+        }
+      },
+      {
+        "id": "richTextDetail",
+        "type": "RichTextDetail",
+        "props": { "$mock": "product.detail" },
+        "on": {
+          "imagePress": [{ "action": "navigate", "to": "查看大图" }]
+        }
       }
     ],
     "footer": [

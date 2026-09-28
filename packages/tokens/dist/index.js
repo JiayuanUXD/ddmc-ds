@@ -223,7 +223,14 @@ export const vars = {
     "text": "var(--ingredient-badge-text)"
   },
   "ingredientNutrition": {
+    "cardBg": "var(--ingredient-nutrition-card-bg)",
+    "firstColBorderWidth": "var(--ingredient-nutrition-first-col-border-width)",
     "rightFadeGradient": "var(--ingredient-nutrition-right-fade-gradient)",
+    "switcherActiveRadius": "var(--ingredient-nutrition-switcher-active-radius)",
+    "switcherBg": "var(--ingredient-nutrition-switcher-bg)",
+    "switcherRadius": "var(--ingredient-nutrition-switcher-radius)",
+    "tableFadeWidth": "var(--ingredient-nutrition-table-fade-width)",
+    "tableFirstColPaddingRight": "var(--ingredient-nutrition-table-first-col-padding-right)",
     "titleText": "var(--ingredient-nutrition-title-text)"
   },
   "keyboard": {
@@ -596,13 +603,18 @@ export const vars = {
     }
   },
   "soulRecipe": {
+    "cardWidth": "var(--soul-recipe-card-width)",
     "chipBg": "var(--soul-recipe-chip-bg)",
     "chipLabelText": "var(--soul-recipe-chip-label-text)",
     "coverDimGradient": "var(--soul-recipe-cover-dim-gradient)",
+    "coverHeight": "var(--soul-recipe-cover-height)",
     "coverTextShadow": "var(--soul-recipe-cover-text-shadow)",
+    "coverTextTop": "var(--soul-recipe-cover-text-top)",
     "descriptionText": "var(--soul-recipe-description-text)",
+    "imageBorderWidth": "var(--soul-recipe-image-border-width)",
     "imageStroke": "var(--soul-recipe-image-stroke)",
     "ingredientBarGradient": "var(--soul-recipe-ingredient-bar-gradient)",
+    "playIconSize": "var(--soul-recipe-play-icon-size)",
     "quoteTextShadow": "var(--soul-recipe-quote-text-shadow)"
   },
   "space": {
@@ -1445,6 +1457,8 @@ export const values = {
     }
   },
   "ingredientNutrition": {
+    "cardBg": "#FAFAFC",
+    "firstColBorderWidth": "0.6px",
     "rightFadeGradient": [
       {
         "color": "#FAFAFC",
@@ -1455,6 +1469,11 @@ export const values = {
         "position": 1
       }
     ],
+    "switcherActiveRadius": "14px",
+    "switcherBg": "#F8F8F9",
+    "switcherRadius": "13px",
+    "tableFadeWidth": "40px",
+    "tableFirstColPaddingRight": "11px",
     "titleText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "16px",
@@ -2090,6 +2109,7 @@ export const values = {
     }
   },
   "soulRecipe": {
+    "cardWidth": "306px",
     "chipBg": "#FFDBB4",
     "chipLabelText": "#763900",
     "coverDimGradient": [
@@ -2102,6 +2122,7 @@ export const values = {
         "position": 1
       }
     ],
+    "coverHeight": "230px",
     "coverTextShadow": {
       "offsetX": "0px",
       "offsetY": "2px",
@@ -2109,7 +2130,9 @@ export const values = {
       "spread": "0px",
       "color": "#C14500"
     },
+    "coverTextTop": "98px",
     "descriptionText": "#FFF4CB",
+    "imageBorderWidth": "0.6px",
     "imageStroke": "#FFEAD3",
     "ingredientBarGradient": [
       {
@@ -2121,6 +2144,7 @@ export const values = {
         "position": 0.996
       }
     ],
+    "playIconSize": "28.5px",
     "quoteTextShadow": {
       "offsetX": "0px",
       "offsetY": "0px",
@@ -3648,6 +3672,8 @@ export const values = {
       }
     },
     "ingredientNutrition": {
+      "cardBg": "#FAFAFC",
+      "firstColBorderWidth": "0.6px",
       "rightFadeGradient": [
         {
           "color": "#FAFAFC",
@@ -3658,6 +3684,11 @@ export const values = {
           "position": 1
         }
       ],
+      "switcherActiveRadius": "14px",
+      "switcherBg": "#F8F8F9",
+      "switcherRadius": "13px",
+      "tableFadeWidth": "40px",
+      "tableFirstColPaddingRight": "11px",
       "titleText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "16px",
@@ -4161,6 +4192,7 @@ export const values = {
       "maxHeight": 0.85
     },
     "soulRecipe": {
+      "cardWidth": "306px",
       "chipBg": "#FFDBB4",
       "chipLabelText": "#763900",
       "coverDimGradient": [
@@ -4173,6 +4205,7 @@ export const values = {
           "position": 1
         }
       ],
+      "coverHeight": "230px",
       "coverTextShadow": {
         "offsetX": "0px",
         "offsetY": "2px",
@@ -4180,7 +4213,9 @@ export const values = {
         "spread": "0px",
         "color": "#C14500"
       },
+      "coverTextTop": "98px",
       "descriptionText": "#FFF4CB",
+      "imageBorderWidth": "0.6px",
       "imageStroke": "#FFEAD3",
       "ingredientBarGradient": [
         {
@@ -4192,6 +4227,7 @@ export const values = {
           "position": 0.996
         }
       ],
+      "playIconSize": "28.5px",
       "quoteTextShadow": {
         "offsetX": "0px",
         "offsetY": "0px",
