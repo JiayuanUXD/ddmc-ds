@@ -10,6 +10,10 @@ export interface SelectButtonOptionProps {
   /** 类型：default=默认绿色（默认），green-card=绿卡会员金色 */
   type?: SelectButtonTheme
   onClick?: () => void
+  /** 无障碍名称：这个裸圆点自己不带任何文字，脱离外部容器时没有名称——不传时是一个没有名称的
+   * `radio`（可访问性缺陷）。第一个真实消费方 `Cell` 的「单选按钮」附件类型固定传整行的标题
+   * （task-14-rulings.md 裁决 2「accessible name taken from the row title」），见 cell/rules.md。 */
+  'aria-label'?: string
   className?: string
 }
 
@@ -91,19 +95,21 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
 
 /**
  * 独立的选择按钮原子：24×24px 命中区域包裹 18px 圆点标记，`role="radio"` + `aria-checked` 语义与
- * 旧仓库 1:1（选择按钮.tsx 第 72-74 行本身就无条件带这两个属性）。当前没有页面直接用到（`Cell`
- * 的「单选按钮」附件类型仍在等待迁移，见 cell/rules.md「决策」），保留导出供以后复用——它不参与
- * `SelectButton`（选项组）内部的每行渲染：组内每一行的可聚焦元素是整行的 `<button role="radio">`
- * （见 SelectButton.tsx），不能在其中再嵌套这个组件自己的 `<button>`（无效 HTML），因此组内部只
- * 复用上面的 `SelectButtonMark`，不复用这个组件本身。见 rules.md「组 API 决策」。
+ * 旧仓库 1:1（选择按钮.tsx 第 72-74 行本身就无条件带这两个属性）。第一个真实消费方是 `Cell` 的
+ * 「单选按钮」右侧类型（task-14-rulings.md 裁决 2；`cell/rules.md`「Cell 交互结构」），它把整行
+ * 标题透传为这里的 `aria-label`——它不参与 `SelectButton`（选项组）内部的每行渲染：组内每一行的
+ * 可聚焦元素是整行的 `<button role="radio">`（见 SelectButton.tsx），不能在其中再嵌套这个组件
+ * 自己的 `<button>`（无效 HTML），因此组内部只复用上面的 `SelectButtonMark`，不复用这个组件本身。
+ * 见 rules.md「组 API 决策」。
  */
-export function SelectButtonOption({ state = 'unselected', type = 'default', onClick, className }: SelectButtonOptionProps) {
+export function SelectButtonOption({ state = 'unselected', type = 'default', onClick, 'aria-label': ariaLabel, className }: SelectButtonOptionProps) {
   const isDisabled = state === 'disabled'
   return (
     <button
       type="button"
       role="radio"
       aria-checked={state === 'selected'}
+      aria-label={ariaLabel}
       disabled={isDisabled}
       onClick={isDisabled ? undefined : onClick}
       className={['relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0', className].filter(Boolean).join(' ')}

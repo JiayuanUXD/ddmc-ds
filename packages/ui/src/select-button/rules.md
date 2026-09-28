@@ -36,11 +36,15 @@
 3. **落地：结构上采用 (a)，命名上做了调整。** `select-button/` 目录下有两个组件：
    - `SelectButtonOption`——1:1 复刻 ddds 视觉的独立原子（`state`/`type`/`onClick`，
      `role="radio"`），供以后需要"裸圆点"的场景复用（比如 `Cell` 的「单选按钮」附件类型迁移时，
-     见 `cell/rules.md`「决策：本阶段不提供…」）。**当前没有任何页面直接用到它**——它是为了不
+     见 `cell/rules.md`「决策：本阶段不提供…」）。当时**没有任何页面直接用到它**——它是为了不
      丢失 ddds 已经验证过的"裸原子可以独立存在"这个事实而保留的可复用件，不是本任务的主要交付物。
-     `Cell` 的「单选按钮」右侧类型（`cell/rules.md:32-34`，该处明确写着这个类型因为 `选择按钮`
-     当时未迁移而暂缓）是 `SelectButtonOption` 预期的第一个消费方——它落地时不需要新造视觉，直接
-     复用这里的 `state`/`type`/`onClick`。
+     `Cell` 的「单选按钮」右侧类型（当时因为 `选择按钮` 未迁移而暂缓）是 `SelectButtonOption`
+     预期的第一个消费方——它落地时不需要新造视觉，直接复用这里的 `state`/`type`/`onClick`。
+     **Task 14 更新**：`Cell` 已经落地这个右侧类型（`cell/rules.md`「决策：Cell 的开关/单选按钮
+     类型」），是 `SelectButtonOption` 真正的第一个消费方；为满足"无障碍名称取整行标题"的要求
+     （task-14-rulings.md 裁决 2），补充了一个可选的 `'aria-label'?: string` prop（原来没有——这个
+     裸圆点脱离外部容器本身没有文字，之前没有真实消费方所以一直缺这个字段，现在补上，向后兼容，
+     不影响不传它的既有用法）。
    - `SelectButton`——本任务真正要交付、被注册进契约/清单/文档站的组件：`options` 数据驱动的
      `role="radiogroup"` 容器，管理受控/非受控选中值、roving tabindex、方向键导航。
    
@@ -195,4 +199,4 @@ const [addressId, setAddressId] = useState<string>()
 | 开/关二态设置 | `Switch` |
 | 数量输入 | `Stepper`/`QuantityControl` |
 | 多选场景 | 原生 checkbox（设计系统未封装） |
-| 只需要一个不带文字、可复用的裸圆点（如未来 `Cell` 的「单选按钮」附件类型） | `SelectButtonOption` |
+| 只需要一个不带文字、可复用的裸圆点（如 `Cell` 的「单选按钮」附件类型） | `SelectButtonOption` |

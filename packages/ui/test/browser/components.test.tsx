@@ -469,6 +469,58 @@ describe('Cell 交互（task-14-rulings.md 裁决 1：trailing="button" 时整�
   })
 })
 
+describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2：开关/单选按钮是整行唯一的交互元素）', () => {
+  it('trailing="switch"：开关是唯一可交互元素，无障碍名称取自 title，点击触发 onSwitchChange', async () => {
+    const onSwitchChange = vi.fn()
+    const screen = await render(<Cell title="接收订单提醒" trailing="switch" switchChecked={false} onSwitchChange={onSwitchChange} />)
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('DIV')
+
+    const toggle = screen.getByRole('switch', { name: '接收订单提醒' })
+    await toggle.click()
+    expect(onSwitchChange).toHaveBeenCalledExactlyOnceWith(true)
+
+    ;(toggle.element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onSwitchChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('trailing="switch"：即使整行传了 onPress，整行仍然不是 Pressable（开关始终是唯一交互元素，不出现两个可交互目标）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<Cell title="接收订单提醒" trailing="switch" onPress={onPress} />)
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('DIV')
+    row.click()
+    expect(onPress).not.toHaveBeenCalled()
+  })
+
+  it('trailing="select-button"：单选点是唯一可交互元素，无障碍名称取自 title，点击/键盘都触发 onRadioPress', async () => {
+    const onRadioPress = vi.fn()
+    const screen = await render(
+      <Cell title="家" subtitle="上海市浦东新区XX路XX号" trailing="select-button" radioState="unselected" onRadioPress={onRadioPress} />,
+    )
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    expect(row.tagName).toBe('DIV')
+
+    const radio = screen.getByRole('radio', { name: '家' })
+    await radio.click()
+    expect(onRadioPress).toHaveBeenCalledTimes(1)
+
+    ;(radio.element() as HTMLElement).focus()
+    await userEvent.keyboard(' ')
+    expect(onRadioPress).toHaveBeenCalledTimes(2)
+  })
+
+  it('trailing="select-button" radioState="disabled" 时原生 disabled，不触发 onRadioPress', async () => {
+    const onRadioPress = vi.fn()
+    const screen = await render(<Cell title="已下架规格" trailing="select-button" radioState="disabled" onRadioPress={onRadioPress} />)
+    const radio = screen.getByRole('radio', { name: '已下架规格' })
+    await expect.element(radio).toBeDisabled()
+    await radio.click({ force: true })
+    expect(onRadioPress).not.toHaveBeenCalled()
+  })
+})
+
 describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalPressable 有/无回调）', () => {
   it('关闭：点击触发 onClose', async () => {
     const onClose = vi.fn()

@@ -36,4 +36,21 @@ export const demos: Demo[] = [
     label: '带头像与信息图标',
     render: () => <Cell avatar title="张三" infoIcon subtitle="本人" showArrow />,
   },
+  {
+    name: 'switch',
+    label: '右侧开关（设置项）',
+    render: () => (
+      <Cell title="联系不上时允许放门口" description="开启后骑手可代为放置在门口" trailing="switch" switchChecked onSwitchChange={() => {}} />
+    ),
+  },
+  {
+    name: 'select-button',
+    label: '右侧单选按钮（地址列表）',
+    render: () => (
+      <div className="w-full">
+        <Cell title="家" subtitle="上海市浦东新区XX路XX号" trailing="select-button" radioState="selected" onRadioPress={() => {}} />
+        <Cell title="公司" subtitle="上海市徐汇区XX路XX号" trailing="select-button" radioState="unselected" onRadioPress={() => {}} />
+      </div>
+    ),
+  },
 ]

@@ -4,9 +4,12 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Button } from '../button/Button.js'
 import { Pressable } from '../pressable/Pressable.js'
+import { SelectButtonOption } from '../select-button/SelectButtonOption.js'
+import type { SelectButtonOptionState, SelectButtonTheme } from '../select-button/SelectButtonOption.js'
+import { Switch } from '../switch/Switch.js'
 import { cellContract } from './cell.contract.js'
 
-export type CellTrailing = 'default' | 'button'
+export type CellTrailing = 'default' | 'button' | 'switch' | 'select-button'
 
 export interface CellProps {
   /** 显示头像（左侧） */
@@ -21,7 +24,7 @@ export interface CellProps {
   subtitle?: string
   /** 说明文案，独立一行展示 */
   description?: string
-  /** 右侧类型：default=文字+箭头，button=按钮。默认 default */
+  /** 右侧类型：default=文字+箭头，button=按钮，switch=开关，select-button=单选按钮。默认 default */
   trailing?: CellTrailing
   /** 右副信息（仅 trailing=default） */
   trailingText?: string
@@ -34,6 +37,14 @@ export interface CellProps {
   /** 按钮文案（仅 trailing=button） */
   buttonText?: string
   onButtonPress?: () => void
+  /** 开关选中态（仅 trailing=switch，受控），默认 false */
+  switchChecked?: boolean
+  onSwitchChange?: (checked: boolean) => void
+  /** 单选按钮状态（仅 trailing=select-button），默认 unselected */
+  radioState?: SelectButtonOptionState
+  /** 单选按钮类型（仅 trailing=select-button），默认 default */
+  radioTheme?: SelectButtonTheme
+  onRadioPress?: () => void
   onPress?: () => void
   className?: string
 }
@@ -45,10 +56,14 @@ const markers = componentMarkers(cellContract)
 /**
  * 通用列表行：地址列表、订单条目、设置项等场景的一行（见 rules.md）。
  *
- * 交互结构（task-14-rulings.md 裁决 1，重做自 P1-R11 的"整行 div + 嵌套 Button"折中）：`onPress`
- * 存在时整行变成 `Pressable`——`trailing="button"` 也不例外，见下面 `renderTrailing` 对 `button`
- * 分支的说明，这种组合下尾部按钮永远不会是一个真正的嵌套 `<button>`，因此整行可以放心地变成
- * `Pressable`，不会出现无效的嵌套 HTML。
+ * 交互结构（task-14-rulings.md 裁决 1，重做自 P1-R11 的"整行 div + 嵌套 Button"折中）：任何时候
+ * 这一行里只有一个元素是可交互的——
+ * - `trailing="switch"`/`"select-button"` 时，开关/单选点自己就是整行唯一的交互元素（裁决 2），
+ *   整行永远保持普通 `div`，不受 `onPress` 影响（即使调用方同时传了 `onPress` 也不会让整行变成
+ *   `Pressable`：让值控件失去可操作性比"多一个不会生效的 onPress"更糟）。
+ * - 其余情况下（`trailing` 是 `default`/`button`）`onPress` 存在就让整行变成 `Pressable`；
+ *   `trailing="button"` 也不例外——见下面 `renderTrailing` 对 `button` 分支的说明，这种组合下
+ *   尾部按钮永远不会是一个真正的嵌套 `<button>`，因此整行可以放心地变成 `Pressable`。
  */
 export function Cell({
   avatar = false,
@@ -64,6 +79,11 @@ export function Cell({
   showArrow = true,
   buttonText,
   onButtonPress,
+  switchChecked = false,
+  onSwitchChange,
+  radioState = 'unselected',
+  radioTheme = 'default',
+  onRadioPress,
   onPress,
   className,
 }: CellProps) {
@@ -84,6 +104,18 @@ export function Cell({
           {buttonText}
         </Button>
       )
+    }
+    if (trailing === 'switch') {
+      // ddds Cell.tsx:67-73「开关」分支固定用「中」尺寸：<开关 尺寸="中" active={开关Active}
+      // onChange={on开关Change} />。无障碍名称取整行标题（裁决 2「an accessible name taken from
+      // the row title」）——这一行本身没有独立的通用 icon/文字字段可以复用，开关是唯一的交互元素。
+      return <Switch size="medium" checked={switchChecked} onChange={onSwitchChange} aria-label={title} />
+    }
+    if (trailing === 'select-button') {
+      // ddds Cell.tsx:74-80「单选按钮」分支：<选择按钮 状态={单选状态} 类型={单选类型} />，默认值
+      // 分别是 Cell.tsx:53「未选中」、Cell.tsx:54「默认」。无障碍名称同样取整行标题——SelectButtonOption
+      // 自己不带任何文字，脱离外部容器时没有名称（select-button/SelectButtonOption.tsx）。
+      return <SelectButtonOption state={radioState} type={radioTheme} onClick={onRadioPress} aria-label={title} />
     }
     return (
       <div className="flex shrink-0 items-center gap-3">
@@ -126,10 +158,13 @@ export function Cell({
     </>
   )
 
-  // 整行是否做成 Pressable：onPress 存在就是——包含 trailing==="button"，因为上面 renderTrailing
-  // 已经保证这种组合下尾部按钮绝不会是一个真正的嵌套 <button>，不会违反"一行只有一个可交互元素"
-  // （裁决 1）。
-  if (onPress != null) {
+  // 整行是否做成 Pressable：trailing 是 switch/select-button 时永远不是（那个控件自己就是整行唯一
+  // 的交互元素，裁决 2）；其余情况下 onPress 存在就是——包含 trailing==="button"，因为上面
+  // renderTrailing 已经保证这种组合下尾部按钮绝不会是一个真正的嵌套 <button>，不会违反"一行只有
+  // 一个可交互元素"（裁决 1）。
+  const rowIsPressable = onPress != null && trailing !== 'switch' && trailing !== 'select-button'
+
+  if (rowIsPressable) {
     return (
       <Pressable {...markers} onPress={onPress} className={`${rowClassName} w-full text-left`} style={dividerStyle}>
         {content}
