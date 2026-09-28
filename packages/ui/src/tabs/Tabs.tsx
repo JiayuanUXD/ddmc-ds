@@ -25,7 +25,7 @@ export interface TabsProps {
   value?: string
   /** 非受控默认选中值，仅用于首次渲染 */
   defaultValue?: string
-  onChange: (payload: { key: string }) => void
+  onChange?: (payload: { key: string }) => void
   /** 整组 tablist 的无障碍名称，供屏幕阅读器朗读这是一个什么标签组；必须传 */
   'aria-label': string
   className?: string
@@ -83,7 +83,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
     const item = items[index]
     if (!item) return
     if (!isControlled) setInternal(item.key)
-    onChange({ key: item.key })
+    onChange?.({ key: item.key })
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number): void {

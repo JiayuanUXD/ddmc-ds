@@ -34,7 +34,8 @@ task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，ddds 的"五
 ## 关键 Props
 
 - `items: { key, label }[]`：ddds 没有 badge，本组件也不支持——与 `TabBar`（有 `badge`）不同
-- `value`/`defaultValue` + `onChange({ key })`：受控/非受控选中值，与 `SelectButton`/`TabBar` 同一套约定
+- `value`/`defaultValue` + `onChange?({ key })`：受控/非受控选中值，与 `SelectButton`/`TabBar` 同一套约定；
+  `onChange` 可选（CONVENTIONS.md §3）——不传时仍可通过 `defaultValue` 切换（非受控），只是调用方收不到通知
 - `orientation`：默认 `horizontal`
 - `'aria-label'`：**必填**，整组 tablist 的无障碍名称（如"商品详情标签"）；与 `TabBar` 不同——`TabBar`
   永远代表"主导航"可以内置固定文案，`Tabs` 出现在不同页面语境下没有统一名称，只能由调用方传入

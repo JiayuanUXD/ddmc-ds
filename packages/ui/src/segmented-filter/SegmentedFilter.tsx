@@ -32,7 +32,7 @@ export interface SegmentedFilterProps {
   value?: SegmentedFilterValue
   /** 非受控默认选中值+排序方向，仅用于首次渲染 */
   defaultValue?: SegmentedFilterValue
-  onChange: (payload: SegmentedFilterValue) => void
+  onChange?: (payload: SegmentedFilterValue) => void
   className?: string
 }
 
@@ -111,7 +111,7 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
     }
     const next: SegmentedFilterValue = { key: item.key, order: nextOrder }
     if (!isControlled) setInternal(next)
-    onChange(next)
+    onChange?.(next)
   }
 
   return (

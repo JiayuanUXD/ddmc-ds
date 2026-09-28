@@ -4,7 +4,7 @@ import { Input } from './Input.js'
 
 function ControlledDemo() {
   const [value, setValue] = useState('有机鸡蛋')
-  return <Input value={value} onChange={setValue} aria-label="搜索" />
+  return <Input value={value} onChange={({ value }) => setValue(value)} aria-label="搜索" />
 }
 
 export const demos: Demo[] = [

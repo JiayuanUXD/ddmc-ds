@@ -34,12 +34,12 @@
    （`role="radiogroup"`、组内导航、跳过禁用项）天然是"整组"层面的行为，不可能只靠 N 个互相独立的
    裸圆点拼出来。
 3. **落地：结构上采用 (a)，命名上做了调整。** `select-button/` 目录下有两个组件：
-   - `SelectButtonOption`——1:1 复刻 ddds 视觉的独立原子（`state`/`type`/`onClick`，
+   - `SelectButtonOption`——1:1 复刻 ddds 视觉的独立原子（`state`/`type`/`onPress`，
      `role="radio"`），供以后需要"裸圆点"的场景复用（比如 `Cell` 的「单选按钮」附件类型迁移时，
      见 `cell/rules.md`「决策：本阶段不提供…」）。当时**没有任何页面直接用到它**——它是为了不
      丢失 ddds 已经验证过的"裸原子可以独立存在"这个事实而保留的可复用件，不是本任务的主要交付物。
      `Cell` 的「单选按钮」右侧类型（当时因为 `选择按钮` 未迁移而暂缓）是 `SelectButtonOption`
-     预期的第一个消费方——它落地时不需要新造视觉，直接复用这里的 `state`/`type`/`onClick`。
+     预期的第一个消费方——它落地时不需要新造视觉，直接复用这里的 `state`/`type`/`onPress`。
      **Task 14 更新**：`Cell` 已经落地这个右侧类型（`cell/rules.md`「决策：Cell 的开关/单选按钮
      类型」），是 `SelectButtonOption` 真正的第一个消费方；为满足"无障碍名称取整行标题"的要求
      （task-14-rulings.md 裁决 2），补充了一个可选的 `'aria-label'?: string` prop（原来没有——这个
@@ -102,7 +102,8 @@
 - `value`/`defaultValue`/`onChange`：受控/非受控选中值，遵循 `component-standard.md` §6——受控
   `value`+`onChange`，非受控 `defaultValue`；重复选中已选中项、点击某个选项自己的 `disabled`、
   整组 `disabled` 时都不触发 `onChange`。**`onChange` 的载荷是 `{ value }` 对象，不是位置参数**
-  （与 `Stepper`/`QuantityControl` 的 `onChange(value)` 不同，是裁决 1 明确要求的形状）
+  （裁决 1 明确要求的形状，也是 CONVENTIONS.md §1 的库级约定：`Stepper`/`QuantityControl` 现在同样
+  是对象参数）
 - `aria-label`：**必填**，整组的无障碍名称（如"选择收货地址"），供屏幕阅读器朗读这是一个什么
   单选组——无名称的 `radiogroup` 是可访问性缺陷
 - **键盘语义**（WAI-ARIA radio group 模式）：

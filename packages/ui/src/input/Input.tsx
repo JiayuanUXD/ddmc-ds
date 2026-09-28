@@ -21,7 +21,7 @@ export interface InputProps {
   disabled?: boolean
   /** 转发为原生 maxlength 属性 */
   maxLength?: number
-  onChange: (value: string) => void
+  onChange?: (payload: { value: string }) => void
   /** 无障碍名称；没有外部 <label htmlFor> 关联时必须传（见 rules.md） */
   'aria-label'?: string
   /** 供外部 <label htmlFor> 关联到这个输入框 */
@@ -66,12 +66,12 @@ export function Input({ type = 'text', value, defaultValue, placeholder, disable
   function handleChange(e: ChangeEvent<HTMLInputElement>): void {
     const next = e.target.value
     if (!isControlled) setInternal(next)
-    onChange(next)
+    onChange?.({ value: next })
   }
 
   function handleClear(): void {
     if (!isControlled) setInternal('')
-    onChange('')
+    onChange?.({ value: '' })
     inputRef.current?.focus()
   }
 

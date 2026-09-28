@@ -19,8 +19,9 @@
 ## 关键 Props
 
 - `items: { key, label, sortable? }[]`
-- `value`/`defaultValue: { key, order }` + `onChange({ key, order })`：受控/非受控，与其它
-  value-holding 组件同一套约定，只是这里的值是一个对象（标识 + 排序方向），不是裸字符串
+- `value`/`defaultValue: { key, order }` + `onChange?({ key, order })`：受控/非受控，与其它
+  value-holding 组件同一套约定，只是这里的值是一个对象（标识 + 排序方向），不是裸字符串；`onChange`
+  可选（CONVENTIONS.md §3）——不传时仍可通过 `defaultValue` 切换（非受控），只是调用方收不到通知
 - `order: 'default' | 'ascending' | 'descending'`：`default` 也是一个真实可选中的状态（对应 ddds
   的"默认"——选中但未排序，仅高亮），不是"没有值"的占位
 

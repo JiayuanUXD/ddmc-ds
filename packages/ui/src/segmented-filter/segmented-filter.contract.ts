@@ -13,7 +13,8 @@ const segmentedFilterItemSchema = z.object({
   }),
 })
 
-const segmentedFilterValueSchema = z.object({
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数；也是 value/defaultValue 的形状 */
+export const segmentedFilterValueSchema = z.object({
   key: z.string().meta({ label: '选中项标识' }),
   order: z.enum(ORDERS).meta({
     label: '排序方向',
@@ -45,7 +46,7 @@ export const segmentedFilterContract = defineContract({
       name: 'onChange',
       label: '切换回调',
       description:
-        '点击某一项触发：不是当前选中项时，切到它并把排序状态复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→default 之间循环（分段筛选器.tsx 第 42-51 行）；是当前选中项但不 sortable 时不触发',
+        '点击某一项触发：不是当前选中项时，切到它并把排序状态复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→default 之间循环（分段筛选器.tsx 第 42-51 行）；是当前选中项但不 sortable 时不触发。可选，不传时仍可通过 defaultValue 切换（非受控）',
       payload: segmentedFilterValueSchema,
     },
   ],

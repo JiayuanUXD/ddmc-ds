@@ -8,6 +8,9 @@ const tabsItemSchema = z.object({
   label: z.string().meta({ label: '文案' }),
 })
 
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const tabsOnChangePayload = z.object({ key: z.string().meta({ label: '选中的 tab 标识' }) })
+
 export const tabsContract = defineContract({
   name: 'Tabs',
   label: '选项卡',
@@ -41,7 +44,8 @@ export const tabsContract = defineContract({
       name: 'onChange',
       label: '切换回调',
       description:
-        '自动激活（automatic activation）：点击某个 tab，或聚焦后按方向键/Home/End 移动到某个 tab 时立即触发，携带该 tab 的 key——与 TabBar 的手动激活不同，这里方向键移动焦点的同时就完成了选中',
+        '自动激活（automatic activation）：点击某个 tab，或聚焦后按方向键/Home/End 移动到某个 tab 时立即触发，以 onChange({ key }) 的形式调用；可选——不传时仍可通过 defaultValue 切换（非受控），只是调用方收不到通知。与 TabBar 的手动激活不同，这里方向键移动焦点的同时就完成了选中',
+      payload: tabsOnChangePayload,
     },
   ],
   variants: [

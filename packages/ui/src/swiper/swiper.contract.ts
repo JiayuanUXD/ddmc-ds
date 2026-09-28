@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 
+/** CONVENTIONS.md §1：onIndexChange 的载荷，对象参数，不是位置参数 */
+export const swiperOnIndexChangePayload = z.object({ index: z.number().meta({ label: '当前索引' }) })
+
 export const swiperContract = defineContract({
   name: 'Swiper',
   label: '轮播',
@@ -37,7 +40,12 @@ export const swiperContract = defineContract({
     }),
   }),
   callbacks: [
-    { name: 'onIndexChange', label: '切换回调', description: '当前幻灯片索引变化时触发（拖动切换、自动播放、或调用 ref 的 swipeTo/swipeNext/swipePrev）' },
+    {
+      name: 'onIndexChange',
+      label: '切换回调',
+      description: '当前幻灯片索引变化时触发（拖动切换、自动播放、或调用 ref 的 swipeTo/swipeNext/swipePrev）；以 onIndexChange({ index }) 的形式调用（对象参数）',
+      payload: swiperOnIndexChangePayload,
+    },
   ],
   variants: [
     { name: 'default', label: '默认（3 张，指示点）', props: { 'aria-label': '首页头图轮播' } },

@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 
+/** CONVENTIONS.md §1：onIndexChange 的载荷，对象参数，不是位置参数 */
+export const imageViewerOnIndexChangePayload = z.object({ index: z.number().meta({ label: '当前索引' }) })
+
 export const imageViewerContract = defineContract({
   name: 'ImageViewer',
   label: '图片查看器',
@@ -22,7 +25,12 @@ export const imageViewerContract = defineContract({
     }),
   }),
   callbacks: [
-    { name: 'onIndexChange', label: '切换回调', description: '当前图片索引变化时触发（拖动切换，或调用 ref 的 swipeTo）' },
+    {
+      name: 'onIndexChange',
+      label: '切换回调',
+      description: '当前图片索引变化时触发（拖动切换，或调用 ref 的 swipeTo）；以 onIndexChange({ index }) 的形式调用（对象参数）',
+      payload: imageViewerOnIndexChangePayload,
+    },
     { name: 'onClose', label: '关闭回调', description: '点击关闭按钮、点击遮罩、点击图片本体或按 Escape 时触发；由调用方负责把 visible 置为 false' },
   ],
   variants: [

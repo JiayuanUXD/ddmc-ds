@@ -178,10 +178,10 @@ describe('Dialog（弹窗）', () => {
     { key: 'confirm', text: '确认删除', tone: 'danger' as const },
   ]
 
-  function ConfirmHost({ onAction, onClose }: { onAction?: (payload: { key: string }) => void; onClose: () => void }) {
+  function ConfirmHost({ onSelect, onClose }: { onSelect?: (payload: { key: string }) => void; onClose: () => void }) {
     return (
       <DeviceProvider>
-        <Dialog visible title="确认删除" description="删除后无法恢复" actions={CONFIRM_ACTIONS} onAction={onAction} onClose={onClose} />
+        <Dialog visible title="确认删除" description="删除后无法恢复" actions={CONFIRM_ACTIONS} onSelect={onSelect} onClose={onClose} />
       </DeviceProvider>
     )
   }
@@ -203,19 +203,19 @@ describe('Dialog（弹窗）', () => {
     await expect.element(page.getByText('删除后无法恢复')).toBeInTheDocument()
   })
 
-  it('点击 action 按钮触发 onAction，携带对应的 key；不会自己调用 onClose（由调用方决定）', async () => {
-    const onAction = vi.fn()
+  it('点击 action 按钮触发 onSelect，携带对应的 key；不会自己调用 onClose（由调用方决定）', async () => {
+    const onSelect = vi.fn()
     const onClose = vi.fn()
-    const screen = await render(<ConfirmHost onAction={onAction} onClose={onClose} />)
+    const screen = await render(<ConfirmHost onSelect={onSelect} onClose={onClose} />)
 
     await screen.getByRole('button', { name: '确认删除' }).click()
 
-    expect(onAction).toHaveBeenCalledTimes(1)
-    expect(onAction).toHaveBeenCalledWith({ key: 'confirm' })
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith({ key: 'confirm' })
     expect(onClose).not.toHaveBeenCalled()
   })
 
-  it('P1-R11：没有 onAction 时 action 渲染为不可交互元素，文案仍显示', async () => {
+  it('P1-R11：没有 onSelect 时 action 渲染为不可交互元素，文案仍显示', async () => {
     const onClose = vi.fn()
     await render(<ConfirmHost onClose={onClose} />)
 
@@ -226,7 +226,7 @@ describe('Dialog（弹窗）', () => {
 
   it('遮罩行为：没有自定义内容（确认类）时点击遮罩触发 onClose', async () => {
     const onClose = vi.fn()
-    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+    await render(<ConfirmHost onSelect={() => {}} onClose={onClose} />)
 
     const mask = document.querySelector('[data-ddmc-dialog-mask]')
     expect(mask).not.toBeNull()
@@ -254,7 +254,7 @@ describe('Dialog（弹窗）', () => {
 
   it('Escape 触发 onClose', async () => {
     const onClose = vi.fn()
-    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+    await render(<ConfirmHost onSelect={() => {}} onClose={onClose} />)
 
     await userEvent.keyboard('{Escape}')
 
@@ -263,7 +263,7 @@ describe('Dialog（弹窗）', () => {
 
   it('打开时焦点移入：有 actions 时聚焦最后一个 action 按钮（视觉上的主操作位置）', async () => {
     const onClose = vi.fn()
-    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+    await render(<ConfirmHost onSelect={() => {}} onClose={onClose} />)
 
     await expect.poll(() => activeElementText()).toBe('确认删除')
   })
@@ -294,7 +294,7 @@ describe('Dialog（弹窗）', () => {
 
   it('焦点陷阱：Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环', async () => {
     const onClose = vi.fn()
-    await render(<ConfirmHost onAction={() => {}} onClose={onClose} />)
+    await render(<ConfirmHost onSelect={() => {}} onClose={onClose} />)
 
     await expect.poll(() => activeElementText()).toBe('确认删除')
 
@@ -314,7 +314,7 @@ describe('Dialog（弹窗）', () => {
       return (
         <DeviceProvider>
           <button onClick={() => setOpen(true)}>触发</button>
-          <Dialog visible={open} title="确认删除" actions={[{ key: 'confirm', text: '确认删除' }]} onAction={() => setOpen(false)} onClose={() => setOpen(false)} />
+          <Dialog visible={open} title="确认删除" actions={[{ key: 'confirm', text: '确认删除' }]} onSelect={() => setOpen(false)} onClose={() => setOpen(false)} />
         </DeviceProvider>
       )
     }
@@ -570,7 +570,7 @@ describe('ImageViewer（图片查看器）', () => {
     await expect.element(page.getByText('1 / 3')).toBeInTheDocument()
 
     viewerRef.current!.swipeTo(1)
-    expect(onIndexChange).toHaveBeenCalledWith(1)
+    expect(onIndexChange).toHaveBeenCalledWith({ index: 1 })
     await expect.element(page.getByText('2 / 3')).toBeInTheDocument()
   })
 

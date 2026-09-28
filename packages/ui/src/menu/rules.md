@@ -22,6 +22,7 @@
 | `arrowRight` | `number` | 组件值 `menu.arrow-right`（18px） | 箭头距菜单右边的像素偏移，用于对齐页面上实际的触发按钮位置 |
 | `onSelect` | `(payload: { key }) => void` | — | 点击/键盘激活某个菜单项时触发 |
 | `onClose` | `() => void` | 必填 | 按 Escape 或点击菜单外部时触发 |
+| `ariaLabel` | `string` | `"更多操作"` | 菜单容器（`role="menu"`）的无障碍名称，可覆盖（CONVENTIONS.md §5） |
 
 `MenuItemData`：`{ key: string; label: string; icon?: IconName }`。
 
@@ -53,7 +54,7 @@ Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠�
   "更多"按钮）。
 
 **决策：选中不自动关闭菜单。** `onSelect` 触发后菜单不会自己调用 `onClose`——与 `Dialog` 的
-`onAction` 同一套约定（数据驱动、由调用方的回调里决定要不要连带关闭），也匹配 antd-mobile
+`onSelect` 同一套约定（数据驱动、由调用方的回调里决定要不要连带关闭），也匹配 antd-mobile
 `Dialog` 自身 `closeOnAction` 默认 `false` 的先例。如果调用方希望选中后立即关闭，在自己的
 `onSelect` 回调里把 `visible` 置为 `false` 即可。
 

@@ -72,7 +72,7 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     )
 
     swiperRef.current!.swipeTo(1)
-    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]).toBe(1)
+    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]?.index).toBe(1)
 
     const dots = screen.container.querySelectorAll('.adm-page-indicator-dot')
     expect(dots.length).toBe(3)
@@ -101,13 +101,13 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     }
 
     swiperRef.current!.swipeNext()
-    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]).toBe(1)
+    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]?.index).toBe(1)
     await waitForSettle()
     swiperRef.current!.swipeNext()
-    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]).toBe(2)
+    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]?.index).toBe(2)
     await waitForSettle()
     swiperRef.current!.swipePrev()
-    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]).toBe(1)
+    await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]?.index).toBe(1)
   })
 
   it('autoplay 开启时悬停轮播区域会暂停自动播放，移出后恢复（antd-mobile 本身不提供这项能力，由本组件补充，见 rules.md）', async () => {

@@ -33,6 +33,8 @@ export interface MenuProps {
   onSelect?: (payload: { key: string }) => void
   /** 按 Escape 或点击菜单外部时触发；调用方负责把 visible 置为 false */
   onClose: () => void
+  /** 菜单容器（role="menu"）的无障碍名称；默认"更多操作"（CONVENTIONS.md §5），可覆盖 */
+  ariaLabel?: string
   className?: string
 }
 
@@ -124,7 +126,7 @@ function MenuItemRow({
  * 三角形，宽高分别是组件值 `menu.arrow-width`(14px)/`menu.arrow-height`(6px)，与 ddds 边框技巧
  * （7px+7px 透明边框拼出 14px 底边、6px 高的三角）视觉等效，见 rules.md「三角技法」。
  */
-export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelect, onClose, className }: MenuProps) {
+export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelect, onClose, ariaLabel = '更多操作', className }: MenuProps) {
   const container = useDeviceContainer()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -214,7 +216,7 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
         {...markers}
         ref={bodyRef}
         role="menu"
-        aria-label="更多操作"
+        aria-label={ariaLabel}
         tabIndex={-1}
         className="flex flex-col overflow-hidden rounded-12"
         style={{ backgroundColor: vars.menu.bg, maxWidth: vars.menu.maxWidth }}

@@ -23,7 +23,7 @@
 | `loop` | `boolean` | `false` | 是否循环 |
 | `autoplay` | `boolean` | `false` | 是否自动播放；开启时鼠标悬停/键盘焦点进入会暂停 |
 | `autoplayInterval` | `number` | antd-mobile 默认 3000 | 自动播放间隔（毫秒） |
-| `onIndexChange` | `(index: number) => void` | — | 索引变化时触发 |
+| `onIndexChange` | `(payload: { index }) => void` | — | 索引变化时触发（对象参数，CONVENTIONS.md §1；封装的 antd-mobile Swiper 自身以位置参数回调，本组件在边界转换成对象） |
 | `className` | `string` | — | 落在 antd-mobile `.adm-swiper` 根节点（与内置的 `ddmc-swiper` 合并），不是外层 `role="region"` 包装层 |
 | `style` | `CSSProperties` | — | 同上落在 `.adm-swiper` 根节点；可用来覆盖 antd-mobile 的 `--height`/`--width`/`--border-radius`/`--track-padding` |
 
@@ -128,7 +128,7 @@ import { Swiper } from '@ddmc-ds/ui'
 
 function HomeBanner({ images, onChange }: { images: string[]; onChange?: (i: number) => void }) {
   return (
-    <Swiper aria-label="首页头图轮播" onIndexChange={onChange}>
+    <Swiper aria-label="首页头图轮播" onIndexChange={({ index }) => onChange?.(index)}>
       {images.map((src) => (
         <img key={src} src={src} alt="" className="block h-full w-full object-cover" />
       ))}

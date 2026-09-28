@@ -11,7 +11,8 @@ const optionSchema = z.object({
   disabled: z.boolean().optional().meta({ label: '禁用（不可选）' }),
 })
 
-const onChangePayload = z.object({ value: z.string().meta({ label: '选中的值' }) })
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const selectButtonOnChangePayload = z.object({ value: z.string().meta({ label: '选中的值' }) })
 
 const BASE_OPTIONS = [
   { value: 'a', label: '选项一' },
@@ -66,8 +67,8 @@ export const selectButtonContract = defineContract({
       name: 'onChange',
       label: '选中项变化回调',
       description:
-        '点击、方向键移动或聚焦后按 Space 使选中项发生真实变化时触发（选中已选中的项、点击某个选项自己的 disabled、整组 disabled 时都不触发）；以 onChange({ value }) 的形式调用（对象参数，不是位置参数，与 Stepper/QuantityControl 的 onChange(value) 不同）',
-      payload: onChangePayload,
+        '点击、方向键移动或聚焦后按 Space 使选中项发生真实变化时触发（选中已选中的项、点击某个选项自己的 disabled、整组 disabled 时都不触发）；以 onChange({ value }) 的形式调用（对象参数，不是位置参数）',
+      payload: selectButtonOnChangePayload,
     },
   ],
   variants: [

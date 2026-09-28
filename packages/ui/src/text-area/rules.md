@@ -16,7 +16,7 @@
 
 ## 关键 Props
 
-- `value` / `defaultValue` / `onChange`：受控/非受控，`onChange(value)` 位置参数，与 `Input` 同一套约定
+- `value` / `defaultValue` / `onChange?`：受控/非受控，`onChange({ value })` 对象参数，可选，与 `Input` 同一套约定（CONVENTIONS.md §1/§3）
 - `placeholder`：占位文字，`text-tertiary`
 - `disabled`：禁用态，原生 `disabled`，不显示清除按钮，整体 `opacity-disabled`
 - `maxLength`：转发为原生 `maxlength`
@@ -87,10 +87,10 @@ Trash can 节点搬运视觉。
 import { TextArea } from '@ddmc-ds/ui'
 
 // 基础用法
-<TextArea placeholder="可以告诉我们您的特殊需求" aria-label="备注" value={note} onChange={setNote} />
+<TextArea placeholder="可以告诉我们您的特殊需求" aria-label="备注" value={note} onChange={({ value }) => setNote(value)} />
 
 // 带字数统计
-<TextArea showCount maxLength={50} aria-label="备注" value={note} onChange={setNote} />
+<TextArea showCount maxLength={50} aria-label="备注" value={note} onChange={({ value }) => setNote(value)} />
 ```
 
 ## 常见误用

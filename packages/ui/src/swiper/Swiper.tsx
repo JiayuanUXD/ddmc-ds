@@ -24,8 +24,8 @@ export interface SwiperProps {
   autoplay?: boolean
   /** 自动播放间隔（毫秒） */
   autoplayInterval?: number
-  /** 索引变化时触发 */
-  onIndexChange?: (index: number) => void
+  /** 索引变化时触发，以 onIndexChange({ index }) 的形式调用（对象参数，CONVENTIONS.md §1） */
+  onIndexChange?: (payload: { index: number }) => void
   className?: string
   style?: CSSProperties
 }
@@ -94,7 +94,7 @@ export const Swiper = forwardRef<SwiperRef, SwiperProps>(function Swiper(
         autoplay={autoplay && !paused}
         autoplayInterval={autoplayInterval}
         indicator={total > 1 ? undefined : false}
-        onIndexChange={onIndexChange}
+        onIndexChange={(index) => onIndexChange?.({ index })}
       >
         {items.map((child, index) => (
           <AntdSwiper.Item key={index}>

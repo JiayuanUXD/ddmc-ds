@@ -4,7 +4,7 @@ import { TextArea } from './TextArea.js'
 
 function ControlledDemo() {
   const [value, setValue] = useState('联系不上我时放家门口，到了不要敲门')
-  return <TextArea showCount maxLength={50} value={value} onChange={setValue} aria-label="备注" />
+  return <TextArea showCount maxLength={50} value={value} onChange={({ value }) => setValue(value)} aria-label="备注" />
 }
 
 export const demos: Demo[] = [

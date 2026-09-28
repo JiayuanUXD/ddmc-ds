@@ -26,7 +26,8 @@
 - `checked`/`defaultChecked`/`onChange`：受控/非受控选中态，遵循 `component-standard.md` §6——
   受控 `checked`+`onChange`，非受控 `defaultChecked`（默认 `false`）；命名对齐原生
   `<input type="checkbox">` 的 `checked`/`defaultChecked`，不用 `value`/`defaultValue`（那是
-  `SelectButton`/`Stepper` 这类"取值"控件的命名，`Switch` 是二态开关，`checked` 更直观）
+  `SelectButton`/`Stepper` 这类"取值"控件的命名，`Switch` 是二态开关，`checked` 更直观）。
+  `onChange?(payload: { checked })`：对象参数，不是位置参数（CONVENTIONS.md §1），可选
 - `disabled`：原生 `disabled` 属性——不触发 `onChange`，且**无法被 Tab 聚焦**，与 `Button` 处理
   `disabled` 的方式完全一致（`button/Button.tsx`："disabled 不受这条规则影响……始终保留原生
   disabled button"）：不降级成不可交互的 `<span>`，禁用态本身仍然是一个 `<button disabled>`
@@ -72,10 +73,10 @@ squircle 连续圆角平滑的需求，与 `select-button/rules.md`"决策：圆
 import { Switch } from '@ddmc-ds/ui'
 
 // 列表行内
-<Switch size="small" aria-label="消息推送" checked={enabled} onChange={setEnabled} />
+<Switch size="small" aria-label="消息推送" checked={enabled} onChange={({ checked }) => setEnabled(checked)} />
 
 // 设置页
-<Switch size="large" aria-label="新订单通知" checked={notifyEnabled} onChange={setNotifyEnabled} />
+<Switch size="large" aria-label="新订单通知" checked={notifyEnabled} onChange={({ checked }) => setNotifyEnabled(checked)} />
 ```
 
 ## 常见误用

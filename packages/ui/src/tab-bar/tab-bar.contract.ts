@@ -1,25 +1,18 @@
 import { z } from 'zod'
+import { badgeDataSchema } from '../badge/badge.contract.js'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
 
-const BADGE_TYPES = ['count', 'dot', 'text'] as const
 const ICON_ASSET_KEYS = ['home', 'category', 'eat', 'rank', 'cart', 'mine'] as const
 
-// 与 Badge 组件的数据形状一致（task-11-rulings.md 裁决 2：「follows the Badge component's data
-// shape」）——不重新实现角标视觉，渲染时直接把这里的字段转发给 <Badge>（见 TabBar.tsx）。不包含
-// Badge 自己的 bordered/aria-label/className：那些是纯视觉/无障碍覆盖项，TabBar 统一决定（size
-// 固定 small，className 固定用来做绝对定位），不需要逐个 tab 单独指定。
-const tabBarBadgeSchema = z.object({
-  type: z.enum(BADGE_TYPES).optional().meta({
-    label: '类型',
-    description: '与 Badge 组件的「类型」变体一致：count=数字（默认，对应 ddds 底部导航原本的 badge?: number）、dot=红点、text=文字',
-  }),
-  count: z.number().optional().meta({ label: '数量', description: 'type="count" 时显示的数值' }),
-  max: z.number().optional().meta({ label: '最大值', description: 'type="count" 时，数值超过这个上限显示「<max>+」；默认 99（与 Badge 一致）' }),
-  showZero: z.boolean().optional().meta({ label: '数量为 0 时仍显示', description: 'type="count" 且 count 为 0 时，默认不显示；传 true 时仍显示"0"' }),
-  text: z.string().optional().meta({ label: '文字内容', description: 'type="text" 时显示的文字' }),
-})
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const tabBarOnChangePayload = z.object({ key: z.string().meta({ label: '选中的 tab 标识' }) })
 
+// 徽标（CONVENTIONS.md §7）：与 CartButton/NavBar/AddToCartBar 共用同一个 badgeDataSchema（原来
+// 本文件自己声明的 tabBarBadgeSchema，字段完全相同，改为直接复用），不重新实现角标视觉，渲染时直接
+// 把这里的字段转发给 <Badge>（见 TabBar.tsx）。不包含 Badge 自己的 bordered/aria-label/className：
+// 那些是纯视觉/无障碍覆盖项，TabBar 统一决定（size 固定 small，className 固定用来做绝对定位），
+// 不需要逐个 tab 单独指定。
 const tabBarItemSchema = z.object({
   key: z.string().meta({ label: '标识', description: '传给 onChange 回调，用于识别选中了哪个 tab；也是 value/defaultValue 比对的依据' }),
   label: z.string().meta({
@@ -46,7 +39,7 @@ const tabBarItemSchema = z.object({
       description:
         'fix round 1（P3-R19）：传入后忽略 icon/selectedIcon，改用搬运自 ddds 的原始分层图形按选中/未选中状态精确渲染（30×30，与 ddds 完全一致），仅覆盖 ddds 底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻 ddds 图形」',
     }),
-  badge: tabBarBadgeSchema.optional().meta({
+  badge: badgeDataSchema.optional().meta({
     label: '角标',
     description: '传入后叠加在图标右上角，由 <Badge size="small"> 渲染；不传则不显示角标（variant:"ai" 不使用角标）',
   }),
@@ -78,13 +71,18 @@ export const tabBarContract = defineContract({
       description:
         '默认 true（与 ddds 一致）。真机上 Home Indicator 由系统渲染，本组件内置的是 mockup 展示用的 <HomeIndicator>；页面外层已经用别的方式提供了这条横条时（比如整页只统一放一次），传 false 避免重复叠加',
     }),
+    ariaLabel: z.string().optional().meta({
+      label: '无障碍名称',
+      description: '整组 tablist 的无障碍名称，默认"主导航"；多实例/自定义场景可覆盖',
+    }),
   }),
   callbacks: [
     {
       name: 'onChange',
       label: '切换回调',
       description:
-        '点击/键盘 Enter/Space 激活某个 tab 时触发，携带该 tab 的 key。手动激活（manual activation）：方向键/Home/End 只移动焦点，不会触发这个回调——Tab 是应用级导航，焦点移动不应该连带触发页面跳转',
+        '点击/键盘 Enter/Space 激活某个 tab 时触发，以 onChange({ key }) 的形式调用；可选——不传时仍可通过 defaultValue 切换（非受控），只是调用方收不到通知。手动激活（manual activation）：方向键/Home/End 只移动焦点，不会触发这个回调——Tab 是应用级导航，焦点移动不应该连带触发页面跳转',
+      payload: tabBarOnChangePayload,
     },
   ],
   variants: [

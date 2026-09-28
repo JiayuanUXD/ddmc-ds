@@ -18,8 +18,9 @@ export interface ImageViewerProps {
   images: string[]
   /** 初始索引；每次打开（visible 由 false 变 true）都会跳转到这个索引，默认 0 */
   defaultIndex?: number
-  /** 索引变化时触发（拖动切换，或调用 ref 的 swipeTo） */
-  onIndexChange?: (index: number) => void
+  /** 索引变化时触发（拖动切换，或调用 ref 的 swipeTo），以 onIndexChange({ index }) 的形式调用
+   * （对象参数，CONVENTIONS.md §1） */
+  onIndexChange?: (payload: { index: number }) => void
   /** 点击关闭按钮、点击遮罩、点击图片本体或按 Escape 时触发；由调用方负责把 visible 置为 false */
   onClose: () => void
 }
@@ -63,7 +64,7 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
   useImperativeHandle(ref, () => ({
     swipeTo: (index) => {
       antdRef.current?.swipeTo(index)
-      onIndexChange?.(index)
+      onIndexChange?.({ index })
     },
   }))
 
@@ -140,7 +141,7 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
         visible={visible}
         images={images}
         defaultIndex={defaultIndex}
-        onIndexChange={onIndexChange}
+        onIndexChange={(index) => onIndexChange?.({ index })}
         onClose={onClose}
         getContainer={() => container}
         mask={{ onClick: onClose }}

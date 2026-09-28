@@ -21,7 +21,7 @@
 | `visible` | `boolean` | 必填 | 是否显示 |
 | `images` | `string[]` | 必填，至少 1 张 | 图片地址列表；单图场景传长度为 1 的数组 |
 | `defaultIndex` | `number` | `0` | 初始索引；每次打开（`visible` 由 `false` 变 `true`）都会跳转到这个索引 |
-| `onIndexChange` | `(index: number) => void` | — | 索引变化时触发（拖动切换，或调用 ref 的 `swipeTo`） |
+| `onIndexChange` | `(payload: { index }) => void` | — | 索引变化时触发（拖动切换，或调用 ref 的 `swipeTo`）；对象参数（CONVENTIONS.md §1；封装的 antd-mobile ImageViewer 自身以位置参数回调，本组件在边界转换成对象） |
 | `onClose` | `() => void` | 必填 | 点击关闭按钮、点击遮罩、点击图片本体或按 Escape 时触发；由调用方负责把 `visible` 置为 `false` |
 
 `ref`（`ImageViewerRef`）：`{ swipeTo(index) }`，供编程式切换（如测试、或外部按钮控制）。
@@ -157,7 +157,7 @@ function ProductGallery({ images }: { images: string[] }) {
   return (
     <DeviceProvider>
       <img src={images[0]} alt="商品主图" onClick={() => setOpen(true)} />
-      <ImageViewer visible={open} images={images} defaultIndex={index} onIndexChange={setIndex} onClose={() => setOpen(false)} />
+      <ImageViewer visible={open} images={images} defaultIndex={index} onIndexChange={({ index }) => setIndex(index)} onClose={() => setOpen(false)} />
     </DeviceProvider>
   )
 }

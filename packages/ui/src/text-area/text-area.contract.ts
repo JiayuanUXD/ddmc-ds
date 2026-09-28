@@ -4,6 +4,9 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const textAreaOnChangePayload = z.object({ value: z.string().meta({ label: '变化后的新值' }) })
+
 export const textAreaContract = defineContract({
   name: 'TextArea',
   label: '多行输入',
@@ -44,7 +47,8 @@ export const textAreaContract = defineContract({
     {
       name: 'onChange',
       label: '值变化回调',
-      description: '输入内容变化、或点击清除按钮时触发；以 onChange(value) 的形式调用（位置参数，变化后的新值；清除时为空字符串）',
+      description: '输入内容变化、或点击清除按钮时触发；对象参数 onChange({ value })，清除时为空字符串',
+      payload: textAreaOnChangePayload,
     },
   ],
   variants: [

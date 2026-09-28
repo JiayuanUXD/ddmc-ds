@@ -4,13 +4,17 @@ import { defineContract } from '../contract/index.js'
 const ACTION_TONES = ['primary', 'secondary', 'danger'] as const
 
 const dialogActionSchema = z.object({
-  key: z.string().meta({ label: '标识', description: '传给 onAction 回调，用于识别点击了哪个操作' }),
+  key: z.string().meta({ label: '标识', description: '传给 onSelect 回调，用于识别点击了哪个操作' }),
   text: z.string().meta({ label: '文案' }),
   tone: z.enum(ACTION_TONES).optional().meta({
     label: '色调',
     description: 'primary=绿色主操作（默认）、secondary=黑色次要操作（取消/关闭）、danger=红色破坏性操作（删除/清空）',
   }),
 })
+
+/** CONVENTIONS.md §2：actions 是一组条目，点击其中一个属于"从一组条目里选中"，统一叫 onSelect
+ * （与 Menu.onSelect 同一种命名+载荷形状），不再用语义与 NoticeBar 单一 CTA 冲突的 onAction。 */
+export const dialogOnSelectPayload = z.object({ key: z.string().meta({ label: '选中的操作标识' }) })
 
 export const dialogContract = defineContract({
   name: 'Dialog',
@@ -52,9 +56,10 @@ export const dialogContract = defineContract({
       description: '按 Escape，或没有自定义内容（children）时点击遮罩触发；调用方负责把 visible 置为 false',
     },
     {
-      name: 'onAction',
+      name: 'onSelect',
       label: '操作按钮回调',
-      description: '点击/键盘激活某个 action 时触发，携带该 action 的 key；是否连带关闭弹窗由调用方在回调里决定',
+      description: '点击/键盘激活某个 action 时触发，以 onSelect({ key }) 的形式调用；是否连带关闭弹窗由调用方在回调里决定（原名 onAction）',
+      payload: dialogOnSelectPayload,
     },
   ],
   variants: [

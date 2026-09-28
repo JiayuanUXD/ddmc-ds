@@ -19,7 +19,7 @@ export interface TextAreaProps {
   maxLength?: number
   /** 需要同时传 maxLength 才会渲染"n/max"字数统计；只传 showCount 不传 maxLength 不渲染 */
   showCount?: boolean
-  onChange: (value: string) => void
+  onChange?: (payload: { value: string }) => void
   /** 无障碍名称；没有外部 <label htmlFor> 关联时必须传（见 rules.md） */
   'aria-label'?: string
   /** 供外部 <label htmlFor> 关联到这个输入框 */
@@ -62,12 +62,12 @@ export function TextArea({
   function handleChange(e: ChangeEvent<HTMLTextAreaElement>): void {
     const next = e.target.value
     if (!isControlled) setInternal(next)
-    onChange(next)
+    onChange?.({ value: next })
   }
 
   function handleClear(): void {
     if (!isControlled) setInternal('')
-    onChange('')
+    onChange?.({ value: '' })
     textareaRef.current?.focus()
   }
 

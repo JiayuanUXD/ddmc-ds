@@ -26,10 +26,12 @@
 
 ## 关键 Props
 
-- `value`/`defaultValue` + `onChange({ key })`：受控/非受控选中值，与 `SelectButton` 同一套约定
+- `value`/`defaultValue` + `onChange?({ key })`：受控/非受控选中值，与 `SelectButton` 同一套约定；
+  可选（CONVENTIONS.md §3）——不传时仍可通过 `defaultValue` 切换（非受控），只是调用方收不到通知
 - `onChange`：点击/键盘 Enter/Space 激活某个 tab 时触发；**方向键移动焦点不会触发它**（见下方
   「决策：手动激活」）
 - `showHomeIndicator`：默认 `true`，与 ddds 一致
+- `ariaLabel`：`role="tablist"` 的无障碍名称，默认 `"主导航"`，可覆盖（CONVENTIONS.md §5）
 - `items[].icon`：标准 tab 必填（`variant:"ai"` 的广告位 tab 不需要，类型上放宽为可选）
 - `items[].iconAsset`：可选，见「决策：iconAsset——精确复刻 ddds 图形」
 - `items[].variant`：可选，`'ai'` 对应 ddds 广告位，见「决策：AI 广告位」

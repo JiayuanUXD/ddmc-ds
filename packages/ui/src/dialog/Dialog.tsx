@@ -29,7 +29,7 @@ import { dialogContract } from './dialog.contract.js'
 export type DialogActionTone = 'primary' | 'secondary' | 'danger'
 
 export interface DialogAction {
-  /** 标识，原样回传给 onAction */
+  /** 标识，原样回传给 onSelect */
   key: string
   /** 按钮文案 */
   text: string
@@ -56,8 +56,9 @@ export interface DialogProps {
   scrollable?: boolean
   /** 按 Escape，或没有自定义内容（children）时点击遮罩触发；调用方负责把 visible 置为 false */
   onClose: () => void
-  /** 点击/键盘激活某个 action 时触发，携带该 action 的 key；是否连带关闭弹窗由调用方决定 */
-  onAction?: (payload: { key: string }) => void
+  /** 点击/键盘激活某个 action 时触发，携带该 action 的 key；是否连带关闭弹窗由调用方决定
+   * （CONVENTIONS.md §2：原名 onAction，actions 是一组条目，统一按"从一组条目里选中"命名为 onSelect） */
+  onSelect?: (payload: { key: string }) => void
   /** 自定义内容（输入类结构的插槽），如 ui 的 `Input`/`TextArea`；见 dialog.demos.tsx 的 `input` 示例与 rules.md。 */
   children?: ReactNode
   className?: string
@@ -92,7 +93,7 @@ function stopPropagation(e: ReactMouseEvent): void {
   e.stopPropagation()
 }
 
-function ActionButton({ action, onAction, fill }: { action: DialogAction; onAction: ((payload: { key: string }) => void) | undefined; fill: boolean }) {
+function ActionButton({ action, onSelect, fill }: { action: DialogAction; onSelect: ((payload: { key: string }) => void) | undefined; fill: boolean }) {
   const tone = action.tone ?? 'primary'
   const style = TONE_STYLE[tone]
   const buttonStyle: CSSProperties = {
@@ -107,7 +108,7 @@ function ActionButton({ action, onAction, fill }: { action: DialogAction; onActi
   }
   return (
     <OptionalPressable
-      onPress={onAction ? () => onAction({ key: action.key }) : undefined}
+      onPress={onSelect ? () => onSelect({ key: action.key }) : undefined}
       className={['flex items-center justify-center border-t border-subtle bg-transparent text-center', style.textClassName, fill ? 'w-full' : 'min-w-0 flex-1'].join(' ')}
       style={buttonStyle}
     >
@@ -132,7 +133,7 @@ function ActionButton({ action, onAction, fill }: { action: DialogAction; onActi
  * 决策说明），不依赖任何第三方 focus-trap 库。fix round 1（P3-R18）修正了输入类结构的初始聚焦目标，
  * 之前误聚焦到最后一个 action 按钮（"保存"），见 rules.md「决策：焦点管理」。
  */
-export function Dialog({ visible, title, description, actions = [], stackActions = false, scrollable = false, onClose, onAction, children, className }: DialogProps) {
+export function Dialog({ visible, title, description, actions = [], stackActions = false, scrollable = false, onClose, onSelect, children, className }: DialogProps) {
   const container = useDeviceContainer()
   const cardRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -242,21 +243,21 @@ export function Dialog({ visible, title, description, actions = [], stackActions
       const [left, right] = actions as [DialogAction, DialogAction]
       return (
         <div className="flex w-full overflow-hidden">
-          <ActionButton action={left} onAction={onAction} fill={false} />
+          <ActionButton action={left} onSelect={onSelect} fill={false} />
           {/* 竖分割线：高度即 dialog.action-row-height，两侧按钮靠 flex 默认 align-items:stretch
            * 拉伸到同样高度（ddds 弹窗.tsx 第 107/115 行 alignSelf:'stretch'），不是按钮 padding
            * 撑出来的，见 dialog.json 里 action-row-height 的说明。 */}
           <div aria-hidden className="flex items-center justify-center border-t border-subtle" style={{ width: vars.size['1'], borderTopWidth: vars.size['0-5'] }}>
             <div style={{ width: vars.size['1'], height: vars.dialog.actionRowHeight, backgroundColor: vars.color.border.subtle }} />
           </div>
-          <ActionButton action={right} onAction={onAction} fill={false} />
+          <ActionButton action={right} onSelect={onSelect} fill={false} />
         </div>
       )
     }
     return (
       <div className="flex w-full flex-col">
         {actions.map((action) => (
-          <ActionButton key={action.key} action={action} onAction={onAction} fill />
+          <ActionButton key={action.key} action={action} onSelect={onSelect} fill />
         ))}
       </div>
     )

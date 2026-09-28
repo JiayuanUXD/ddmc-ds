@@ -27,7 +27,7 @@
 
 ## 关键 Props
 
-- `value` / `defaultValue` / `onChange`：受控/非受控，`onChange(value)` 位置参数（变化后的新值；点击清除按钮时为空字符串）
+- `value` / `defaultValue` / `onChange?`：受控/非受控，`onChange({ value })` 对象参数（变化后的新值；点击清除按钮时为空字符串），可选（CONVENTIONS.md §1/§3）
 - `placeholder`：占位文字，颜色固定为 `text-tertiary`（与输入值 `text-primary` 区分）
 - `disabled`：禁用态，原生 `disabled` 属性，不显示清除按钮，整体降低不透明度（`opacity-disabled`）
 - `maxLength`：转发为原生 `maxlength`，浏览器原生截断
@@ -36,7 +36,7 @@
 ## 决策：清除按钮
 
 - **出现条件**：未禁用且当前值非空（`current.length > 0`）时出现，不需要单独的 prop 控制——task-13-rulings.md 13a 裁决 3「appears... typically when the value is non-empty」。
-- **是什么**：真正的 `Pressable`（不是假图标），`aria-label="清除"`；点击时清空值（受控模式下只调用 `onChange('')`，不受控模式下同时更新内部状态）、把焦点还给输入框（`inputRef.current.focus()`）。
+- **是什么**：真正的 `Pressable`（不是假图标），`aria-label="清除"`；点击时清空值（受控模式下只调用 `onChange({ value: '' })`，不受控模式下同时更新内部状态）、把焦点还给输入框（`inputRef.current.focus()`）。
 - **图标**：`<Icon name="circle-Close" size={16}>`，颜色 `icon-tertiary`（与输入框整体的弱化基调一致，不用强调色）。
 - **触控热区**：视觉 16px，靠 `touchTargetExpansion(16)`（`padding` + 等量负 `margin`）扩到 `size.touch.min`（44px），与 NoticeBar 关闭按钮同一手法，不影响布局。
 - **原生 `<input>` 始终是 `type="text"`**：不随本组件的 `type` prop 切到 HTML `type="search"`。原因：WebKit 对 `<input type="search">` 会自带一个原生的圆圈叉号清除按钮，与本组件自己实现的清除按钮会重复出现两个视觉不同的"叉号"，保持 HTML `type="text"` 从根源上避免这个冲突。
@@ -71,15 +71,15 @@
 import { Input } from '@ddmc-ds/ui'
 
 // aria-label（没有可见 label 时）
-<Input placeholder="请输入门牌号" aria-label="门牌号" value={note} onChange={setNote} />
+<Input placeholder="请输入门牌号" aria-label="门牌号" value={note} onChange={({ value }) => setNote(value)} />
 
 // 外部可见 label（htmlFor 关联）
 <label htmlFor="delivery-note">配送备注</label>
-<Input id="delivery-note" value={note} onChange={setNote} />
+<Input id="delivery-note" value={note} onChange={({ value }) => setNote(value)} />
 
 // search 类型：深色/图片背景上的搜索入口
 <div className="bg-brand p-9">
-  <Input type="search" placeholder="搜索商品" aria-label="搜索" value={q} onChange={setQ} />
+  <Input type="search" placeholder="搜索商品" aria-label="搜索" value={q} onChange={({ value }) => setQ(value)} />
 </div>
 
 // 非受控 + maxLength

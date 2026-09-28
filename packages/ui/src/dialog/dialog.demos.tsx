@@ -15,7 +15,7 @@ function InputDemo() {
           { key: 'cancel', text: '取消', tone: 'secondary' },
           { key: 'save', text: '保存' },
         ]}
-        onAction={() => {}}
+        onSelect={() => {}}
         onClose={() => {}}
       >
         {/* Task 13a：改用 ui 的 Input 组件（见 rules.md「决策：输入类结构使用 Input 组件」）。外部可见但视觉隐藏
@@ -25,7 +25,7 @@ function InputDemo() {
         <label className="sr-only" htmlFor="ddmc-dialog-demo-input">
           门牌号
         </label>
-        <Input id="ddmc-dialog-demo-input" className="w-full" value={value} onChange={setValue} placeholder="请输入门牌号" />
+        <Input id="ddmc-dialog-demo-input" className="w-full" value={value} onChange={({ value }) => setValue(value)} placeholder="请输入门牌号" />
       </Dialog>
     </DeviceProvider>
   )
@@ -41,7 +41,7 @@ export const demos: Demo[] = [
           visible
           description="订单已提交，预计30分钟内送达"
           actions={[{ key: 'ok', text: '知道了' }]}
-          onAction={() => {}}
+          onSelect={() => {}}
           onClose={() => {}}
         />
       </DeviceProvider>
@@ -60,7 +60,7 @@ export const demos: Demo[] = [
             { key: 'cancel', text: '取消', tone: 'secondary' },
             { key: 'confirm', text: '确认删除', tone: 'danger' },
           ]}
-          onAction={() => {}}
+          onSelect={() => {}}
           onClose={() => {}}
         />
       </DeviceProvider>
@@ -85,7 +85,7 @@ export const demos: Demo[] = [
             { key: 'always', text: '不再提示，直接跳过' },
             { key: 'once', text: '仅本次跳过，下次继续提示' },
           ]}
-          onAction={() => {}}
+          onSelect={() => {}}
           onClose={() => {}}
         />
       </DeviceProvider>
@@ -104,7 +104,7 @@ export const demos: Demo[] = [
             { key: 'report', text: '举报' },
             { key: 'cancel', text: '取消', tone: 'secondary' },
           ]}
-          onAction={() => {}}
+          onSelect={() => {}}
           onClose={() => {}}
         />
       </DeviceProvider>
@@ -121,7 +121,7 @@ export const demos: Demo[] = [
           description="本服务条款内容较长，超出弹窗最大高度后在正文区域内部滚动查看，不会撑高整个弹窗卡片。本服务条款内容较长，超出弹窗最大高度后在正文区域内部滚动查看，不会撑高整个弹窗卡片。本服务条款内容较长，超出弹窗最大高度后在正文区域内部滚动查看。"
           scrollable
           actions={[{ key: 'agree', text: '同意' }]}
-          onAction={() => {}}
+          onSelect={() => {}}
           onClose={() => {}}
         />
       </DeviceProvider>

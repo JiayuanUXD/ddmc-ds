@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import type { BadgeType } from '../badge/Badge.js'
+import type { BadgeData } from '../badge/Badge.js'
 import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { HomeIndicator } from '../home-indicator/HomeIndicator.js'
@@ -13,15 +13,10 @@ import { tabBarContract } from './tab-bar.contract.js'
 
 export type { TabBarIconAssetKey } from './assets/layers.js'
 
-/** 与 Badge 的数据形状一致（不含 Badge 自己的 bordered/aria-label/className，那些由 TabBar 统一
- * 决定，见 tab-bar.contract.ts 顶部注释）。 */
-export interface TabBarBadgeData {
-  type?: BadgeType
-  count?: number
-  max?: number
-  showZero?: boolean
-  text?: string
-}
+/** 徽标数据形状（CONVENTIONS.md §7）：与 CartButton/NavBar/AddToCartBar 共用同一个形状，直接复用
+ * `Badge.tsx` 的 `BadgeData`，不重新声明。保留这个类型别名是为了不破坏已有的
+ * `import type { TabBarBadgeData }` 写法；新代码建议直接用 `BadgeData`。 */
+export type TabBarBadgeData = BadgeData
 
 export interface TabBarItemData {
   key: string
@@ -47,9 +42,11 @@ export interface TabBarProps {
   value?: string
   /** 非受控默认选中值，仅用于首次渲染 */
   defaultValue?: string
-  onChange: (payload: { key: string }) => void
+  onChange?: (payload: { key: string }) => void
   /** 默认 true，见 rules.md「决策：Home Indicator」 */
   showHomeIndicator?: boolean
+  /** 整组 tablist 的无障碍名称；默认"主导航"（CONVENTIONS.md §5），可覆盖 */
+  ariaLabel?: string
   className?: string
 }
 
@@ -125,7 +122,7 @@ function TabBarAIIcon() {
  * 的 radiogroup 模式一致；但方向键移动焦点时只更新 `activeIndex`、不触碰选中值，这正是"手动激活"
  * 与 SelectButton 的自动激活模式的关键区别。
  */
-export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator = true, className }: TabBarProps) {
+export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator = true, ariaLabel = '主导航', className }: TabBarProps) {
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
@@ -143,7 +140,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
     const item = items[index]
     if (!item) return
     if (!isControlled) setInternal(item.key)
-    onChange({ key: item.key })
+    onChange?.({ key: item.key })
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number): void {
@@ -164,7 +161,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
       className={['flex w-full shrink-0 flex-col bg-page', className].filter(Boolean).join(' ')}
       style={{ borderTopWidth: vars.size['0-5'], borderTopStyle: 'solid', borderTopColor: vars.color.border.default }}
     >
-      <div role="tablist" aria-label="主导航" className="flex w-full" style={{ height: vars.size['44'] }}>
+      <div role="tablist" aria-label={ariaLabel} className="flex w-full" style={{ height: vars.size['44'] }}>
         {items.map((item, index) => {
           const selected = item.key === current
           const isAI = item.variant === 'ai'

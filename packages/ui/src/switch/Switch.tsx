@@ -14,7 +14,7 @@ export interface SwitchProps {
   defaultChecked?: boolean
   /** 禁用：原生 disabled 属性，不触发 onChange，且无法被 Tab 聚焦（与 Button 处理 disabled 的方式一致） */
   disabled?: boolean
-  onChange?: (checked: boolean) => void
+  onChange?: (payload: { checked: boolean }) => void
   /** 无障碍名称；必填——没有可见文案的开关本身没有名称，无名称的开关是可访问性缺陷 */
   'aria-label': string
   className?: string
@@ -54,7 +54,7 @@ export function Switch({ size = 'large', checked, defaultChecked = false, disabl
   function toggle(): void {
     const next = !current
     if (!isControlled) setInternal(next)
-    onChange?.(next)
+    onChange?.({ checked: next })
   }
 
   // fix round 1（P3-R11）：不能再手动拼 "ms" 后缀——vars.motion.duration.normal 是

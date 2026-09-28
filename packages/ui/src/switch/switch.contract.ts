@@ -3,6 +3,9 @@ import { defineContract } from '../contract/index.js'
 
 const SIZES = ['large', 'medium', 'small'] as const
 
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const switchOnChangePayload = z.object({ checked: z.boolean().meta({ label: '切换后的新状态' }) })
+
 export const switchContract = defineContract({
   name: 'Switch',
   label: '开关',
@@ -38,7 +41,8 @@ export const switchContract = defineContract({
     {
       name: 'onChange',
       label: '切换回调',
-      description: '点击、聚焦后按 Space/Enter 切换时触发；以 onChange(checked) 的形式调用（位置参数，切换后的新状态），disabled 时不触发',
+      description: '点击、聚焦后按 Space/Enter 切换时触发；对象参数 onChange({ checked })，disabled 时不触发',
+      payload: switchOnChangePayload,
     },
   ],
   variants: [

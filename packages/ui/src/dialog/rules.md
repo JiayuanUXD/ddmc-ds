@@ -49,7 +49,7 @@
 | `stackActions` | `boolean` | `false` | 强制 2 个按钮垂直堆叠 |
 | `scrollable` | `boolean` | `false` | 正文可滚动（超出 `dialog.description-max-height` 内部滚动） |
 | `onClose` | `() => void` | 必填 | 见下「决策：遮罩点击行为」 |
-| `onAction` | `(payload: { key }) => void` | — | 点击/键盘激活某个 action 时触发 |
+| `onSelect` | `(payload: { key }) => void` | — | 点击/键盘激活某个 action 时触发 |
 | `children` | `ReactNode` | — | 输入类结构的自定义内容插槽 |
 
 `DialogAction`：`{ key: string; text: string; tone?: 'primary' \| 'secondary' \| 'danger' }`。
@@ -191,7 +191,7 @@ import { Dialog, DeviceProvider, Input } from '@ddmc-ds/ui'
     visible={open}
     description="订单已提交，预计30分钟内送达"
     actions={[{ key: 'ok', text: '知道了' }]}
-    onAction={() => setOpen(false)}
+    onSelect={() => setOpen(false)}
     onClose={() => setOpen(false)}
   />
 </DeviceProvider>
@@ -205,7 +205,7 @@ import { Dialog, DeviceProvider, Input } from '@ddmc-ds/ui'
     { key: 'cancel', text: '取消', tone: 'secondary' },
     { key: 'confirm', text: '确认删除', tone: 'danger' },
   ]}
-  onAction={({ key }) => { if (key === 'confirm') handleDelete(); setOpen(false) }}
+  onSelect={({ key }) => { if (key === 'confirm') handleDelete(); setOpen(false) }}
   onClose={() => setOpen(false)}
 />
 
@@ -217,10 +217,10 @@ import { Dialog, DeviceProvider, Input } from '@ddmc-ds/ui'
     { key: 'cancel', text: '取消', tone: 'secondary' },
     { key: 'save', text: '保存' },
   ]}
-  onAction={({ key }) => { if (key === 'save') handleSave(note); setOpen(false) }}
+  onSelect={({ key }) => { if (key === 'save') handleSave(note); setOpen(false) }}
   onClose={() => setOpen(false)}
 >
-  <Input className="w-full" value={note} onChange={setNote} placeholder="请输入门牌号" aria-label="门牌号" />
+  <Input className="w-full" value={note} onChange={({ value }) => setNote(value)} placeholder="请输入门牌号" aria-label="门牌号" />
 </Dialog>
 ```
 
