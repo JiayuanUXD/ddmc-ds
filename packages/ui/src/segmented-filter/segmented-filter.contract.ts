@@ -50,6 +50,10 @@ export const segmentedFilterContract = defineContract({
       payload: segmentedFilterValueSchema,
     },
   ],
+  // Track E（PARK-2，final-review.md）：3 个既有 variants 没有覆盖"可排序项被选中、但还没点第二次
+  // 进入升/降序"这个状态——SegmentedFilter.tsx 第 126-130 行 `bothGreen` 分支（选中且 sortable 且
+  // order 仍是 default 时，上下箭头都渲染成品牌绿，不是灰色）此前完全没有示例/截图覆盖到。
+  states: [{ name: 'selected-sortable-default', label: '选中且可排序·未排序（双箭头高亮）' }],
   variants: [
     {
       name: 'default',
