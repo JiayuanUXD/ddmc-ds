@@ -71,12 +71,16 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
 // （本任务核对 7 个预登记组时，location-bar/notice-bar/product-image-tag/tabs 都已经在各自任务里
 // 正确移除；这里把这条规则写成测试，此后再出现同样的疏漏会直接测不过，不用每次人工核对）。
 describe('token 组不变式（Task 14 裁决 4）：plannedComponent 与真实契约不冲突，已落地组件的组名与目录 kebab 名一致', () => {
-  it('每一组带 plannedComponent 的组件值，plannedComponent.name 都不对应任何已落地的契约（否则说明组件落地时忘记移除 plannedComponent）', () => {
+  it('没有任何一条组件值在组件落地后还带着 plannedComponent（按原始条目检查：plannedComponent.name 对应已落地契约，或所在分组名就是已落地组件的目录名，都算遗漏）', () => {
+    // 直接检查原始条目，不经过 componentTokenGroups()：它在契约已存在时会把 plannedComponent 隐藏掉
+    // （文档站展示用的净化逻辑），用它检查恰好测不出「落地后忘记移除」这个要防的遗漏（Task 14 复审实测）。
     const contractNames = new Set(allContracts.map((c) => c.name))
-    const offenders = componentTokenGroups()
-      .filter((g) => g.plannedComponent != null)
-      .filter((g) => contractNames.has(g.plannedComponent!.name))
-    expect(offenders.map((g) => `${g.kebabName} → ${g.plannedComponent!.name}`)).toEqual([])
+    const landedKebabs = new Set(allContracts.map((c) => c.source.split('/').pop()))
+    const offenders = componentTokens
+      .filter((t) => t.plannedComponent != null)
+      .filter((t) => contractNames.has(t.plannedComponent!.name) || landedKebabs.has(t.path.split('.')[0]))
+      .map((t) => `${t.path} → ${t.plannedComponent!.name}`)
+    expect(offenders).toEqual([])
   })
 
   it('每个 ui/biz 契约，只要它有对应的组件值分组，分组的 kebab 名必须与契约 source 目录的 kebab 名一致（否则说明组名没有随组件落地一起改名）', () => {

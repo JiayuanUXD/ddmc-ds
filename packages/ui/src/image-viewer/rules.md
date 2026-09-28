@@ -141,6 +141,10 @@ antd-mobile 默认的 `Slide`（`slide.js`）渲染 `<img src={image} alt={image
 仍然存在的较小限制：`images: string[]` 不携带每张图的说明文字，所以 `alt` 只能是序号而不是图片内容
 描述；需要逐张说明时再把数据形状扩展为 `{ src, alt }[]`（YAGNI，目前没有页面需要）。
 
+## 组件状态：draft
+
+图片查看器没有可比对的 ddds 或 Figma 证据（task-13b-report.md 的对照表逐项为「不存在」），视觉沿用 antd-mobile 默认并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft（与 Pressable 同样不开例外）。交互、键盘（Escape、焦点进出）与示例覆盖均已满足；变成 stable 需要：取得商详「看大图」相关的 Figma 设计上下文并逐项核对。
+
 ## 示例
 
 ```tsx

@@ -6,7 +6,7 @@ export const swiperContract = defineContract({
   label: '轮播',
   layer: 'ui',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '横向轮播容器，用于首页头图 Banner、商详主图等多图/多卡片场景',
   source: 'packages/ui/src/swiper',
   base: 'antd-mobile/Swiper',

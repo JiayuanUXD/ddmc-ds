@@ -84,6 +84,10 @@ antd-mobile 的 `InfiniteScroll`（`infinite-scroll.js`）内部用 `getScrollPa
 这些需要挂载到设备容器的浮层组件不同：`InfiniteScroll` 不是浮层，是普通的内联内容，跟着它所在的
 滚动容器走就是正确行为）。
 
+## 组件状态：draft
+
+无限滚动没有可比对的 ddds 证据（task-13b-report.md 明确记录），加载中/没有更多了/加载失败的文案与样式沿用 antd-mobile 并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft。交互与示例覆盖已满足；变成 stable 需要：在 Figma 列表页的设计上下文里核对底部加载状态的文案与样式。
+
 ## 示例
 
 ```tsx

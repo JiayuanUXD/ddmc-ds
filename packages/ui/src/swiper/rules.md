@@ -117,6 +117,10 @@ antd-mobile 的 `Swiper`（`node_modules/antd-mobile/es/components/swiper/swiper
 色板 primitive 层（`values.color.green['500']` 等），不是写死的十六进制字面量，也不引入任何二进制
 资源或外部下载。
 
+## 组件状态：draft
+
+轮播的指示器取值没有 ddds 的直接依据——ddds 没有真正的图片轮播实现，指示器的颜色与尺寸取自最接近的同类证据（关联推荐的分页点、商品主图区的浅色叠层色阶），属于有理由的推断而不是直接测量（见 task-13b-report.md 第 6 节与 rules.md「决策」）。task-14-rulings.md 裁决 5 明确把这种「视觉仍含未核实推断」的情况留在 draft。交互、键盘与示例覆盖均已满足；变成 stable 需要：在 Figma 首页 Banner / 商详主图的设计上下文里核对指示器的颜色、尺寸、间距（令牌到位后普查，或 Figma 桌面端取设计上下文）。
+
 ## 示例
 
 ```tsx
