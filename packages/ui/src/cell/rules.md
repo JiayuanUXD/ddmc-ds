@@ -46,7 +46,7 @@
 
 ## 决策：Cell 的开关/单选按钮类型（task-14-rulings.md 裁决 2）
 
-阶段 1 曾经因为 `开关`/`选择按钮` 两个组件还没迁移而搁置这两种右侧类型（decision 记录已随本次改写
+阶段 1 曾经因为 `开关`/`选择按钮` 两个组件还没迁移而搁置这两种右侧类型（原决策记录已随本次改写
 移除）；两个组件均已在 Task 7 落地，这里补齐：
 
 - **`trailing="switch"`**：内部用 `<Switch size="medium" checked={switchChecked}
