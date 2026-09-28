@@ -44,16 +44,20 @@
 
 与 `NoticeBar` 同一套规则：`closable` 这个数据 prop 决定关闭图标画不画（默认 `false`），
 `onClose` 这个回调 prop 决定它能不能交互——有回调时是 `OptionalPressable` 渲染出的真实按钮
-（`aria-label="关闭通知"`，可聚焦、Enter/Space 可激活）；没有回调时是视觉相同、不可交互、不进
+（`aria-label={closeAriaLabel}`，可聚焦、Enter/Space 可激活）；没有回调时是视觉相同、不可交互、不进
 Tab 顺序的 `<span>`（mockup 场景）。ddds 本身没有 CTA/箭头这类第二个交互点，`Notification`
 只有关闭这一个可选交互区域。
 
-## 决策：触控热区扩展但不改变视觉
+**无障碍名称**：`closeAriaLabel?: string`，默认「关闭通知」，可覆盖（CONVENTIONS.md §5，Track B
+收口——这处硬编码字符串曾在 Track A 记录为"未处理"）。
+
+## 决策：触控热区扩展但不改变视觉（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
 关闭图标视觉上是裸 16px 图标（ddds 关闭按钮 `padding: 0`），小于 `size.touch.min`（44px）。
-用 `touchTargetExpansion(16)` 算出单侧扩展量（14px），通过 `padding: 14px` + `margin: -14px`
-把可点击盒扩大到 44×44，同时用负 margin 把布局参与尺寸抵消回 16×16——不会撑开旁边的文案，也
-不会让容器看起来变宽。与 `NoticeBar` 关闭图标用的是同一个 `token-values.ts` 里的工具函数。
+四周都有富余空间（左边是文案，右边是行内边距），用对称的 `hit-area-min` 工具类（居中的透明
+`::before`，`max(100%, var(--size-touch-min))`）把命中盒扩到 44×44——不需要 JS 知道"这个图标
+是 16px"，也不会撑开旁边的文案或让容器看起来变宽。与 `NoticeBar` 关闭图标用的是同一个工具类
+（`packages/ui/src/styles.css`）。
 
 ## 决策：语义角色统一用 `role="status"`
 

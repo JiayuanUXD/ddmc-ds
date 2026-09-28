@@ -56,46 +56,46 @@ ddds 源码里 CTA 按钮（`按钮文案`/`onButtonClick`）和关闭图标（`
    有回调时是一个可聚焦、Enter/Space 可激活、无障碍名称正确的按钮；没有回调时是视觉相同、但不
    进 Tab 顺序、鼠标点了没反应的 `<span>`（mockup 场景：设计稿式的静态预览）。
 
-**无障碍名称**：关闭图标本身只是一个 `Close` 图标，没有可读文字，固定传 `aria-label="关闭通知"`
-（ruling 给的例子）。CTA 按钮不需要额外 `aria-label`——按钮的可见文字就是 `actionText`，无障碍
-名称自动取自内部文字（与 `Pressable`/`Button` 处理"内容本身就是文字"时的做法一致）。
+**无障碍名称**：关闭图标本身只是一个 `Close` 图标，没有可读文字，传 `aria-label={closeAriaLabel}`
+（`closeAriaLabel?: string`，默认「关闭通知」，可覆盖——Track B 收口：这处硬编码字符串曾在 Track A
+记录为"未处理"，本轮按 CONVENTIONS.md §5 改成可覆盖 prop）。CTA 按钮不需要额外 `aria-label`——按钮
+的可见文字就是 `actionText`，无障碍名称自动取自内部文字（与 `Pressable`/`Button` 处理"内容本身就是
+文字"时的做法一致）。
 
 **没有做成整条可点**：ddds 的 `NoticeBar` 本身是一个 `<div>`，只有 CTA 按钮和关闭图标各自是
 `<button>`，没有把整条外层包一层可点击——本组件跟随 ddds，容器本身不是 `Pressable`，也不可聚焦
 （`role="status"` 的容器不应该同时是一个可聚焦控件）。
 
-## 决策：触控热区扩展但不改变视觉（task-9-rulings.md 裁决 2）
+## 决策：触控热区扩展但不改变视觉（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
 ddds 的关闭图标视觉上就是裸 16px 图标（无内边距），CTA 按钮固定 `height: 28`（对应设计变量
 `notice-bar.min-height` 40 减去内边距后的可视高度）——两者都小于 `size.touch.min`（44px）。
-用 `packages/ui/src/token-values.ts` 新增的 `touchTargetExpansion(visibleSizePx)` 算出单侧
-需要扩展的像素数，两种情况分别处理：
+两者都用 `packages/ui/src/styles.css` 的 `hit-area-*` 工具类（一个居中/靠边的透明 `::before`，
+`max(100%, var(--size-touch-min))`），不需要 JS 算出"这个图标是 16px"这类字面量：
 
-- **关闭图标**（背景透明）：直接在 `OptionalPressable` 上加 `padding: expansion` +
-  `margin: -expansion`——padding 撑大可点击盒到 44×44，负 margin 把参与布局的尺寸（margin box）
-  抵消回 16×16，视觉上不占用额外空间，也不会撑开旁边的 CTA/文案（细节见
-  `token-values.ts` 里 `touchTargetExpansion` 的函数注释）。
-- **CTA 按钮**（有实色背景的胶囊）：不能直接在胶囊本身加 padding——那样会让绿色背景本身跟着
-  变大，是真实的视觉变化。改成「外层透明热区包一层内层可见胶囊」：外层 `OptionalPressable`
-  只在纵向加 `padding`/`margin`（28 → 44，需要横向扩展的情况在下面「已知的小权衡」里说明），
-  内层普通 `<span>` 才是原来 28px 高、绿底白字的胶囊。横向不需要额外扩展——12px 两侧内边距
-  （对应 ddds `px-3` 在 Tailwind v3 默认阶梯下实际是 12px，不是字面的 3）加上"去续费"/"去下单"
-  这类 2-4 字文案，胶囊本身宽度已经稳超 44px。
+- **CTA 按钮**：`hit-area-min-y`——只纵向扩到 44px，横向保持 100%（宿主自身宽度）不变。宿主是
+  外层透明 `OptionalPressable`，内层普通 `<span>` 才是原来 28px 高、绿底白字的胶囊，撑大的是
+  外层的命中盒，不是胶囊本身的可见尺寸。横向不需要额外扩展——12px 两侧内边距（对应 ddds
+  `px-3` 在 Tailwind v3 默认阶梯下实际是 12px，不是字面的 3）加上"去续费"/"去下单"这类 2-4 字
+  文案，胶囊本身宽度已经稳超 44px。
+- **关闭图标**：`hit-area-min-e`——纵向对称扩展，横向只往右（末尾方向）扩，左边钉死在图标自身
+  左缘、零扩展，见下方「决策：关闭图标只往右扩，不与 CTA 重叠」。
 
-## 已知的小权衡：关闭图标与 CTA 按钮的热区可能有极小重叠
+## 决策：关闭图标只往右扩，不与 CTA 重叠
 
 `green-card` 态同时有 CTA（`actionText`）与关闭图标时（ddds 的「绿卡续费」示例正是这个组合），
-两者之间只有 `space.8`（8px）的可见间距，而关闭图标向左扩展的热区是 14px——意味着关闭图标的
-不可见点击区域会向左侵入 CTA 胶囊右边缘约 6px。这个宽度的重叠里，点击会命中后渲染（DOM 序更靠
-后）的关闭图标，而不是视觉上看到的 CTA 胶囊。这是一个刻意接受的、范围很小（6px）的权衡：
-
-- 完全消除重叠需要给两个热区做不对称扩展（关闭图标只往右/上/下扩、不往左扩），但这样跟"两侧
-  对称扩展"比起来复杂得多，且没有一个通用规则可以推广到其它组件；
-- 6px 的重叠只发生在 CTA 与关闭图标同时存在时的窄条上，且"点错时触发关闭"比"点错时误触发
-  CTA 的下单/续费动作"更安全，不是一个高风险的误触方向。
-
-如果以后有更严格的像素级热区隔离要求，需要重新设计这两个控件的热区形状（比如关闭图标改成只
-向右上下扩展），本任务判断没有必要。
+两者之间只有 `space.8`（8px）的可见间距。如果关闭图标四周对称扩展（`hit-area-min`），向左扩展
+的热区会侵入 CTA 胶囊右边缘——这正是 fix-wave.md Track B「Before You Begin」点名的
+neighbour-constrained 案例。**用 `hit-area-min-e` 而不是对称扩展**：热区左缘钉死在图标自身左缘
+（零扩展），44px 全部落在右侧——CTA 那一侧永远零侵入，不需要知道 CTA 与关闭图标之间的间距是
+多少（不像旧的 JS 算法需要 `Math.min(closeSlop, spaceToPx('8'))` 这种把"行间距"读进 JS 里的写法），
+纯靠"钉死一侧、另一侧用 `max()` 长到底"这个声明式规则就完整表达了"不越过左边界"。右侧没有其它
+控件（关闭图标是这一行最后一个元素），44px 的热区会略微探出通知条自身的 12px 右内边距（约
+16px）——这块探出去的范围是透明的、没有任何其它可交互元素，不构成重叠；旧的不对称 JS 算法
+（`closeSlopRight = 2×closeSlop − closeSlopLeft`）也有类似的"右侧探出 8px"的特征，本质是同一个
+几何约束下的必然结果（16px 图标 + 8px 间距，装不下一个完全不探出任何一侧的 44px 热区），本轮
+换成更简单、更能推广到其它组件的规则（不止 NoticeBar，Sheet 的关闭按钮、SmallStepper/
+QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s` 工具类，见各自 rules.md）。
 
 ## 决策：语义角色统一用 `role="status"`
 

@@ -29,26 +29,7 @@ export const RADIUS_TOKEN_NAMES: RadiusToken[] = (Object.keys(values.radius) as 
  * Squircle.tsx 不再直接 import values，从这里取这个派生值。 */
 export const DEFAULT_SMOOTHING: number = values.radius.smoothing
 
-/** size.touch.min（44px，阶段 2 预登记、本任务是第一个消费方）解析成数字，供需要计算触控热区
- * 扩展量的组件使用（如 NoticeBar/Notification 的关闭图标、NoticeBar 的 CTA 按钮）。 */
-export const TOUCH_TARGET_MIN_PX: number = Number.parseFloat(values.size.touch.min)
-
 /** menu.arrow-right（18px，阶段 3 任务 10 登记）解析成数字，供 `Menu` 的 `arrowRight` prop
  * 未传入时作为默认值——`arrowRight` 参与 `paddingRight` 数值运算（渲染时才拼进 style 对象），
  * 不能直接用 `vars.menu.arrowRight` 拿到的 `var(--menu-arrow-right)` 引用字符串。 */
 export const MENU_ARROW_RIGHT_PX: number = Number.parseFloat(values.menu.arrowRight)
-
-/** 把一个 `visibleSizePx` 大小的可见内容，用等量 padding + 等量负 margin 扩展到至少
- * `size.touch.min`（44px）的触控热区，单侧扩展量：`(44 - visibleSizePx) / 2`，已经 ≥ 44 时返回 0
- * （不缩小既有视觉尺寸）。用法：`padding: expansion, margin: -expansion`——padding 让元素的
- * 可点击盒（含 padding）达到 44px；负 margin 把布局参与尺寸（margin box）抵消回原始可见尺寸，
- * 视觉上不会撑开周围间距/相邻元素位置（task-9-rulings.md 裁决 2：「reached through padding or an
- * expanded hit area, with no visual change」）。
- *
- * 只适用于本身背景透明的可见内容（如裸图标）：负 margin 会让元素的真实绘制区域轻微覆盖到相邻
- * 元素的布局位置，透明背景下这只会扩大不可见的可点击范围，不会有像素级视觉差异；如果可见内容
- * 本身有实色背景（如 NoticeBar 的 CTA 按钮胶囊），padding 会撑大这块背景本身的可见尺寸，需要改用
- * 「外层透明热区包裹内层可见内容」的写法，见 NoticeBar.tsx 的 actionText 渲染。 */
-export function touchTargetExpansion(visibleSizePx: number): number {
-  return Math.max(0, (TOUCH_TARGET_MIN_PX - visibleSizePx) / 2)
-}

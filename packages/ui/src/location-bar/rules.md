@@ -51,9 +51,15 @@
 **修复：** 去掉这个 `aria-label`，让无障碍名称改由可见内容自动算出（浏览器的 name-from-content
 规则：把按钮内所有文本节点拼起来）——也就是地址文字 + 站点文案。为了不丢失"这是地址"这层上下文
 （原来的 `aria-label` 至少说明了这是"收货地址"，不只是一段文字），在按钮内容最前面加一个视觉隐藏的
-`<span className="sr-only">收货地址：</span>`（Tailwind 内置的 `sr-only` 工具类，`dialog.demos.tsx`
-已有先例）——视觉上不可见，但仍然是可访问树里的文本节点，参与 name-from-content 计算，最终无障碍
-名称是"收货地址：张建创业工坊唐镇站"这样的拼接，既保留了上下文，又完整包含可见文案。
+`<span className="sr-only">{addressPrefixLabel}</span>`（Tailwind 内置的 `sr-only` 工具类，
+`dialog.demos.tsx` 已有先例）——视觉上不可见，但仍然是可访问树里的文本节点，参与 name-from-content
+计算，最终无障碍名称是"收货地址：张建创业工坊唐镇站"这样的拼接，既保留了上下文，又完整包含可见
+文案。
+
+**`addressPrefixLabel` prop（Track B 收口）：** 这个视觉隐藏前缀曾经是写死的字符串常量，
+final-review.md 把它与 NoticeBar/Notification 关闭图标、ImageViewer 关闭按钮、Keyboard 归为
+同一类"硬编码无障碍名称"问题。按 CONVENTIONS.md §5 改成 `addressPrefixLabel?: string` prop，默认
+「收货地址：」，可覆盖；不传时行为与 fix round 1 完全一致。
 
 ## 决策：福利中心图形——ddds 原始三层资产（fix round 1，P3-R19 更正）
 
@@ -131,13 +137,15 @@ ddds `icon-map-pin.svg`/`icon-message.svg` 都是单色纯白填充（`fill="var
   12 和 16 之间但更接近 16——取 `size={16}`，比 ddds 大 1px（16 vs 15，偏大方向，约 +6.7%），不是往小
   取整。
 
-## 决策：地址区域触控热区——扩展量只加在纵向
+## 决策：地址区域触控热区——扩展量只加在纵向（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
 ddds 整条组件高度固定 24px（`定位.tsx` 第 27 行），远低于 44px 触控标准。地址区域的可点击宽度已经
-足够大（`flex-1` 占满剩余空间），只在纵向用 `touchTargetExpansion(24)` 扩展（padding + 负 margin，
-视觉不变），不需要横向扩展；消息图标是独立的 24×24 小图标，四边对称扩展到 44×44。两者相距足够远
-（中间隔着福利中心装饰图形与 `space.12` 间距），扩展后不会互相重叠，也不会侵入福利中心的可见范围
-（消息图标向左的扩展量 10px 小于两者间距 12px）。
+足够大（`flex-1` 占满剩余空间），只用 `hit-area-min-y` 工具类纵向扩展（透明 `::before`，
+`max(100%, var(--size-touch-min))`，视觉不变），不需要横向扩展；消息图标是独立的 24×24 小图标，
+用 `hit-area-min` 四边对称扩展到 44×44。两者相距足够远（中间隔着福利中心装饰图形与 `space.12`
+间距），扩展后不会互相重叠，也不会侵入福利中心的可见范围（消息图标向左的扩展量 10px 小于两者
+间距 12px）。与旧的 `touchTargetExpansion` 不同，这两个工具类都不需要 JS 知道地址区域/消息图标
+各自的可见高度是多少。
 
 ## 示例
 

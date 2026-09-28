@@ -57,6 +57,14 @@ Figma「备注」屏输入框节点 `25720:189511`（354×80，占位文字容�
 遮挡长文本，`textarea` 在清除按钮出现时额外获得 `paddingRight: size.24`，让文字换行时不会跑到
 图标下面。
 
+## 决策：触控热区扩展但不改变视觉（Track B：CONVENTIONS.md §8，与 Input 同一套机制）
+
+清除按钮视觉上是裸 16px 图标，低于 `size.touch.min`（44px）。清除按钮本身已经是
+`position: absolute`（角落定位用），因此只叠加 `hit-area-min` 工具类（不额外加 `relative`——
+宿主已经是定位元素，`hit-area-min` 的 `::before` 直接以它为容纳块），四周对称扩到 44×44；容器本身
+没有 `overflow: hidden`，热区可以自由探出内容区一点也不会被裁切。与 `Input` 的清除按钮共用同一个
+工具类，见 `input/rules.md`「触控热区」。
+
 ## 决策：备注屏的 Trash can 不是这个清除按钮的证据
 
 Figma「备注」屏（`25720:189519` 附近）有一个 `Trash can` 图标，紧挨着"送达时间：明天21:15-21:45"

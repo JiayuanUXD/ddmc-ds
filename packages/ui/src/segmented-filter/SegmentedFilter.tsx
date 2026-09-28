@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
-import { spaceToPx, touchTargetExpansion } from '../token-values.js'
+import { spaceToPx } from '../token-values.js'
 import { segmentedFilterContract } from './segmented-filter.contract.js'
 
 export type SortOrder = 'default' | 'ascending' | 'descending'
@@ -49,10 +49,8 @@ export function nextSortOrder(order: SortOrder): SortOrder {
 const ORDER_LABEL: Record<'ascending' | 'descending', string> = { ascending: '升序', descending: '降序' }
 
 // 内容高度 42px（paddingTop 12 + 文字/箭头行高 16 + paddingBottom 14，ddds 分段筛选器.tsx 第 90-91
-// 行）不足 44px，纵向扩展触控热区；横向不扩展（同 tabs/Tabs.tsx 的理由：等宽分段贴边排列，扩横向
-// 会跟相邻分段的热区重叠）。
-const CONTENT_HEIGHT_PX = spaceToPx('12') + spaceToPx('16') + spaceToPx('14')
-const verticalExpand = touchTargetExpansion(CONTENT_HEIGHT_PX)
+// 行）不足 44px，用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）纵向扩展触控热区；横向
+// 不扩展（同 tabs/Tabs.tsx 的理由：等宽分段贴边排列，扩横向会跟相邻分段的热区重叠）。
 
 /** 方向箭头（ddds 分段筛选器.tsx 第 10-32 行 SortArrows）：两个可独立换色的三角形图标堆叠。
  * 图标库没有"可独立换色的上下箭头对"这个图形（唯一的候选 Sorter 图标在 12/16px 是描边空心三角、
@@ -137,13 +135,7 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
             type="button"
             aria-pressed={selected}
             onClick={() => commit(item)}
-            className="relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent"
-            style={{
-              paddingTop: spaceToPx('12') + verticalExpand,
-              paddingBottom: spaceToPx('14') + verticalExpand,
-              marginTop: -verticalExpand,
-              marginBottom: -verticalExpand,
-            }}
+            className="hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent pt-12 pb-14"
           >
             <span className={selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'}>
               {showOrderSuffix ? (

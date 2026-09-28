@@ -1,10 +1,9 @@
-import type { ChangeEvent, CSSProperties } from 'react'
+import type { ChangeEvent } from 'react'
 import { useId, useRef, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { touchTargetExpansion } from '../token-values.js'
 import { textAreaContract } from './text-area.contract.js'
 
 export interface TextAreaProps {
@@ -30,8 +29,6 @@ export interface TextAreaProps {
 const markers = componentMarkers(textAreaContract)
 
 const CLEAR_ICON_SIZE = 16
-const clearSlop = touchTargetExpansion(CLEAR_ICON_SIZE)
-const clearHitStyle: CSSProperties = { padding: clearSlop, margin: -clearSlop }
 
 /**
  * 多行文本输入：受控 `value`+`onChange`、非受控 `defaultValue`。视觉参考 Figma「备注」屏输入框
@@ -101,7 +98,7 @@ export function TextArea({
         </span>
       )}
       {showClear && (
-        <Pressable aria-label="清除" onPress={handleClear} className="icon-tertiary absolute right-0 top-0 inline-flex shrink-0 items-center justify-center" style={clearHitStyle}>
+        <Pressable aria-label="清除" onPress={handleClear} className="hit-area-min icon-tertiary absolute right-0 top-0 inline-flex shrink-0 items-center justify-center">
           <Icon name="circle-Close" size={CLEAR_ICON_SIZE} />
         </Pressable>
       )}

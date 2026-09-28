@@ -122,6 +122,19 @@ ddds 也没有真实的全屏看图组件可参考"关闭按钮应该在哪"，�
 最小触控 44px）放在底部 `renderFooter` 里，这是 antd 公开 API 唯一给出的插入点，不是刻意的视觉
 选择。
 
+**触控热区（Track B：CONVENTIONS.md §8）**：这个按钮不需要 `hit-area-*` 工具类——它不是一个视觉
+上刻意做小的裸图标，而是"图标 + 文字"的自然内容尺寸；`min-h-touch-min`（Tailwind 由
+`--spacing-touch-min` 生成的常规 `min-height` 工具类，不是热区伪元素）已经让按钮自身的高度真实达到
+44px，横向由 `px-16` 内边距 + 图标 + 间距 + 文案天然远超 44px。这与"裸小图标+负 margin/伪元素热区"
+的场景不同：这里按钮本身没有实色背景需要担心撑大，`min-height` 直接增大按钮自身的可见（但透明）
+盒子是安全的，不会引入任何可见变化，因此本轮迁移没有改动这一处的尺寸实现，只把可见文字与
+`aria-label` 都换成新增的 `closeLabel` prop（默认「关闭」）。
+
+**`closeLabel` prop（Track B 收口）**：关闭按钮的文案曾经是写死的字符串常量（可见文字与
+`aria-label` 各自硬编码同一个"关闭"）。按 CONVENTIONS.md §5 改成 `closeLabel?: string` prop，
+同时驱动这两处，保持两者永远一致（避免"可见文字与无障碍名称不同步"这种反模式）；默认「关闭」，
+不传时行为与之前完全一致。
+
 ## 决策：每次打开都跳到 `defaultIndex`
 
 `MultiImageViewer` 内部的当前索引只在挂载时读取一次 `props.defaultIndex`

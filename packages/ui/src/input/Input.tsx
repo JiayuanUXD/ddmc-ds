@@ -1,10 +1,9 @@
-import type { ChangeEvent, CSSProperties } from 'react'
+import type { ChangeEvent } from 'react'
 import { useRef, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { touchTargetExpansion } from '../token-values.js'
 import { inputContract } from './input.contract.js'
 
 export type InputType = 'text' | 'search'
@@ -46,8 +45,6 @@ const TYPE_CLASS: Record<InputType, string> = {
 }
 
 const CLEAR_ICON_SIZE = 16
-const clearSlop = touchTargetExpansion(CLEAR_ICON_SIZE)
-const clearHitStyle: CSSProperties = { padding: clearSlop, margin: -clearSlop }
 
 /**
  * 单行文本输入：受控 `value`+`onChange`、非受控 `defaultValue`；`type="search"` 时视觉参考 ddds
@@ -98,7 +95,7 @@ export function Input({ type = 'text', value, defaultValue, placeholder, disable
         className="type-standard-14 text-primary placeholder:text-tertiary min-w-0 flex-1 border-none bg-transparent p-0 outline-none disabled:cursor-not-allowed"
       />
       {showClear && (
-        <Pressable aria-label="清除" onPress={handleClear} className="icon-tertiary inline-flex shrink-0 items-center justify-center" style={clearHitStyle}>
+        <Pressable aria-label="清除" onPress={handleClear} className="hit-area-min icon-tertiary relative inline-flex shrink-0 items-center justify-center">
           <Icon name="circle-Close" size={CLEAR_ICON_SIZE} />
         </Pressable>
       )}

@@ -38,7 +38,7 @@
 - **出现条件**：未禁用且当前值非空（`current.length > 0`）时出现，不需要单独的 prop 控制——task-13-rulings.md 13a 裁决 3「appears... typically when the value is non-empty」。
 - **是什么**：真正的 `Pressable`（不是假图标），`aria-label="清除"`；点击时清空值（受控模式下只调用 `onChange({ value: '' })`，不受控模式下同时更新内部状态）、把焦点还给输入框（`inputRef.current.focus()`）。
 - **图标**：`<Icon name="circle-Close" size={16}>`，颜色 `icon-tertiary`（与输入框整体的弱化基调一致，不用强调色）。
-- **触控热区**：视觉 16px，靠 `touchTargetExpansion(16)`（`padding` + 等量负 `margin`）扩到 `size.touch.min`（44px），与 NoticeBar 关闭按钮同一手法，不影响布局。
+- **触控热区**（Track B：CONVENTIONS.md §8）：视觉 16px，靠 `hit-area-min` 工具类（`packages/ui/src/styles.css` 的透明 `::before`，`max(100%, var(--size-touch-min))`）扩到 `size.touch.min`（44px），不影响布局、不需要 JS 知道图标是 16px。
 - **原生 `<input>` 始终是 `type="text"`**：不随本组件的 `type` prop 切到 HTML `type="search"`。原因：WebKit 对 `<input type="search">` 会自带一个原生的圆圈叉号清除按钮，与本组件自己实现的清除按钮会重复出现两个视觉不同的"叉号"，保持 HTML `type="text"` 从根源上避免这个冲突。
 
 ## 决策：type="text" 与 type="search" 的取值来源

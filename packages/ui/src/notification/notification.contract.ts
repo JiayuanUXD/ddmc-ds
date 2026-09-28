@@ -30,9 +30,13 @@ export const notificationContract = defineContract({
       .meta({ label: '左侧图标名', description: '仅 leading=icon 时生效，默认 "Notice"' }),
     tagText: z.string().optional().meta({ label: '标签文字', description: '仅 leading=tag 时生效，默认「温馨提示」' }),
     closable: z.boolean().optional().meta({ label: '可关闭', description: '是否画出关闭图标，默认 false；与是否有 onClose 无关——onClose 缺席时图标仍画出但不可交互' }),
+    closeAriaLabel: z
+      .string()
+      .optional()
+      .meta({ label: '关闭图标无障碍名称', description: '关闭图标本身只是一个裸 Close 图标，没有可读文字；默认「关闭通知」，可覆盖（CONVENTIONS.md §5，Track B 收口）' }),
   }),
   callbacks: [
-    { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称固定为「关闭通知」' },
+    { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称取 closeAriaLabel（默认「关闭通知」）' },
   ],
   variants: [
     { name: 'default', label: '默认（最简，仅文案）', props: { text: '您的订单正在配送中' } },

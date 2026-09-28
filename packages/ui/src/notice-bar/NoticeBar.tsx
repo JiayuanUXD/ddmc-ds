@@ -4,8 +4,6 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { spaceToPx, touchTargetExpansion } from '../token-values.js'
-import type { SpaceStep } from '../token-values.js'
 import { noticeBarContract } from './notice-bar.contract.js'
 
 export type NoticeBarType = 'general' | 'important' | 'green-card'
@@ -27,8 +25,12 @@ export interface NoticeBarProps {
   /** 是否画出关闭图标，默认 true；与是否可交互无关 */
   closable?: boolean
   onClose?: () => void
+  /** 关闭图标的无障碍名称；默认"关闭通知"（CONVENTIONS.md §5：可覆盖 + 有上下文默认值，不写死） */
+  closeAriaLabel?: string
   className?: string
 }
+
+const DEFAULT_CLOSE_ARIA_LABEL = '关闭通知'
 
 interface TypeStyle {
   bg: string
@@ -46,40 +48,16 @@ const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   'green-card': { bg: vars.color.bg.page, text: vars.color.text.primary, closeIcon: vars.color.text.disabled },
 }
 
-/** 行内元素间距；关闭按钮的左侧热区只扩到这个间距为止（见 closeStyle） */
-const ROW_GAP: SpaceStep = '8'
-
 const rowStyle: CSSProperties = {
   borderRadius: vars.radius['8'],
   minHeight: vars.noticeBar.minHeight,
   paddingLeft: vars.space['12'],
   paddingRight: vars.space['12'],
-  gap: vars.space[ROW_GAP],
+  gap: vars.space['8'],
 }
 
 const markers = componentMarkers(noticeBarContract)
 
-const CLOSE_ICON_SIZE = 16
-const closeSlop = touchTargetExpansion(CLOSE_ICON_SIZE)
-// 关闭图标左边紧挨着 CTA（绿卡类型两者同时出现）：对称地四周各扩 closeSlop 会让关闭热区越过行间距、
-// 盖住 CTA 胶囊右侧约 6px（Task 9 复审）。左侧只扩到行间距为止，少扩的部分补到右侧（右侧是通知条
-// 外缘，没有其它控件），总宽度仍是 size.touch.min；每一侧 padding 与 margin 相互抵消，图标位置与布局不变。
-const closeSlopLeft = Math.min(closeSlop, spaceToPx(ROW_GAP))
-const closeSlopRight = 2 * closeSlop - closeSlopLeft
-const closeStyle: CSSProperties = {
-  paddingTop: closeSlop,
-  paddingBottom: closeSlop,
-  marginTop: -closeSlop,
-  marginBottom: -closeSlop,
-  paddingLeft: closeSlopLeft,
-  marginLeft: -closeSlopLeft,
-  paddingRight: closeSlopRight,
-  marginRight: -closeSlopRight,
-}
-
-const ACTION_HEIGHT_PX = 28
-const actionSlop = touchTargetExpansion(ACTION_HEIGHT_PX)
-const actionHitAreaStyle: CSSProperties = { paddingTop: actionSlop, paddingBottom: actionSlop, marginTop: -actionSlop, marginBottom: -actionSlop }
 const actionPillStyle: CSSProperties = {
   backgroundColor: vars.color.brand.default,
   color: vars.color.text.inverse,
@@ -96,7 +74,18 @@ const actionPillStyle: CSSProperties = {
  * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——ddds 只让关闭图标和 CTA 按钮本身可点，
  * 不是整条通知条可点。
  */
-export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionText, onActionPress, closable = true, onClose, className }: NoticeBarProps) {
+export function NoticeBar({
+  type = 'general',
+  text,
+  iconName,
+  imageSrc,
+  actionText,
+  onActionPress,
+  closable = true,
+  onClose,
+  closeAriaLabel = DEFAULT_CLOSE_ARIA_LABEL,
+  className,
+}: NoticeBarProps) {
   const style = TYPE_STYLE[type]
   const imageSize = type === 'green-card' ? vars.size['30'] : vars.size['18']
 
@@ -118,7 +107,7 @@ export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionTe
       </span>
 
       {actionText != null && (
-        <OptionalPressable onPress={onActionPress} className="inline-flex shrink-0 items-center justify-center" style={actionHitAreaStyle}>
+        <OptionalPressable onPress={onActionPress} className="hit-area-min-y relative inline-flex shrink-0 items-center justify-center">
           <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full" style={actionPillStyle}>
             {actionText}
           </span>
@@ -126,7 +115,12 @@ export function NoticeBar({ type = 'general', text, iconName, imageSrc, actionTe
       )}
 
       {closable && (
-        <OptionalPressable aria-label="关闭通知" onPress={onClose} className="inline-flex shrink-0 items-center justify-center" style={{ ...closeStyle, color: style.closeIcon }}>
+        <OptionalPressable
+          aria-label={closeAriaLabel}
+          onPress={onClose}
+          className="hit-area-min-e relative inline-flex shrink-0 items-center justify-center"
+          style={{ color: style.closeIcon }}
+        >
           <Icon name="Close" size={16} />
         </OptionalPressable>
       )}

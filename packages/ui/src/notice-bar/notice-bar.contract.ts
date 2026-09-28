@@ -27,6 +27,10 @@ export const noticeBarContract = defineContract({
     imageSrc: z.string().optional().meta({ label: '左侧图片地址', description: '适用于 type=general 的自定义图，以及 green-card 的会员卡 logo；绿卡态显示为 30px 圆形，其余 18px' }),
     actionText: z.string().optional().meta({ label: 'CTA 按钮文案', description: '传入时才画出按钮（如"去续费"）；不传则不显示，与是否有 onActionPress 无关' }),
     closable: z.boolean().optional().meta({ label: '可关闭', description: '是否画出关闭图标，默认 true；与是否有 onClose 无关——onClose 缺席时图标仍画出但不可交互' }),
+    closeAriaLabel: z
+      .string()
+      .optional()
+      .meta({ label: '关闭图标无障碍名称', description: '关闭图标本身只是一个裸 Close 图标，没有可读文字；默认「关闭通知」，可覆盖（CONVENTIONS.md §5，Track B 收口）' }),
   }),
   callbacks: [
     {
@@ -34,7 +38,7 @@ export const noticeBarContract = defineContract({
       label: 'CTA 按钮点击回调',
       description: '点击/键盘激活 CTA 按钮时触发；缺席时按钮区域不可交互（OptionalPressable），仅当 actionText 有值时才有意义（原名 onAction）',
     },
-    { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称固定为「关闭通知」' },
+    { name: 'onClose', label: '关闭回调', description: '点击/键盘激活关闭图标时触发；缺席时关闭图标不可交互（OptionalPressable），无障碍名称取 closeAriaLabel（默认「关闭通知」）' },
   ],
   variants: [
     { name: 'general', label: '一般（默认，深色底）', props: { text: '12:06前您可在「我的订单」中追加商品' } },

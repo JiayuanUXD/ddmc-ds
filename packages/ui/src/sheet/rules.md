@@ -48,18 +48,21 @@
 能触发 `onClose`，不是手写 `role="button"` 的 span/div。标题栏结构（54px 高、标题居中、关闭图标
 `top:18/right:12`）按 ddds 半屏面板视觉还原。
 
-## 决策：关闭按钮触控热区扩到 44px（task-14-rulings.md 裁决 3）
+## 决策：关闭按钮触控热区扩到 44px（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
 关闭图标视觉是 16px（`Icon name="Close" size={16}`），触控面积因此只有 16×16，低于 `size.touch.min`
-（44px）。参照 `NoticeBar` 关闭图标同一套技术（`token-values.ts` 的 `touchTargetExpansion`/
-`spaceToPx`，见 `NoticeBar.tsx`）：给 `Pressable` 加内边距把可点击盒撑到 44px，四周各配一个等量的
-负外边距把参与布局的盒子抵消回原始的 16px——视觉（图标位置、大小）完全不变，基准截图字节不变。
+（44px）。用 `packages/ui/src/styles.css` 的 `hit-area-min-s` 工具类——一个纵向对称、横向只往左
+（起始方向）扩展的透明 `::before`，`max(100%, var(--size-touch-min))`——视觉（图标位置、大小）
+完全不变，基准截图字节不变。
 
 关闭图标是 `position: absolute; top: var(--space-18); right: var(--space-12)`（`.ddmc-sheet-close`，
-`sheet.css`），四周对称扩 14px（`touchTargetExpansion(16)`）的话，右侧会超出 12px 的右边距 2px，
-超出的部分落在 `.ddmc-sheet-body` 的 `overflow-hidden` 裁切范围外，等于没扩到——因此右侧只扩到
-12px 右边距为止，缺的 2px 补到左侧（左侧空间充裕，不影响居中的标题）；上下两侧不受这个限制（标题栏
-高 54px，图标已经在其中垂直居中，14px 的扩展量两侧都还有余量），保持对称。
+`sheet.css`）：右边只有 12px 就是 `.ddmc-sheet-body` 的 `overflow-hidden` 裁切边界，四周对称扩展
+会让右侧探出去的部分被裁掉、等于没扩到（这正是 fix-wave.md Track B 点名的裁切祖先场景）。
+`hit-area-min-s` 把热区右缘钉死在图标自身右缘（零扩展），44px 全部落在左侧——右边永远不会探出
+`.ddmc-sheet-body` 的裁切边界，不需要在 JS 里算"12px 的右边距够不够扩 14px"这种数值判断。上下
+两侧对称扩展不受这个限制（标题栏高 54px，图标已经在其中垂直居中，两侧都还有余量）。这个工具类
+与 `NoticeBar` 关闭图标用的 `hit-area-min-e` 是同一对"钉死一侧、另一侧扩展"机制的镜像版本，见
+`notice-bar/rules.md`「决策：关闭图标只往右扩，不与 CTA 重叠」。
 
 ## 决策：样式覆盖只在 `.ddmc-sheet` 作用域
 

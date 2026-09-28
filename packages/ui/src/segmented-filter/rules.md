@@ -117,7 +117,10 @@ ddds 的 `SortArrows` 外框完全一致，行高节奏不受影响。
 ## 决策：触控热区——只纵向扩展，不横向扩展（同 Tabs，task-12-rulings.md 裁决 4）
 
 内容高度 42px（`paddingTop 12 + 文字/箭头行高 16 + paddingBottom 14`，分段筛选器.tsx 第 90-91 行）
-不足 44px，纵向扩展 1px；横向不扩展——等宽分段贴边排列，扩横向会跟相邻分段的热区重叠。
+不足 44px。用 `packages/ui/src/styles.css` 的 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md
+§8）纵向对称扩展到 44px；横向保持宿主自身宽度不变——等宽分段贴边排列，扩横向会跟相邻分段的热区
+重叠。与旧的 JS 版本（`touchTargetExpansion`）不同，这个工具类不需要在 JS 里知道"内容高度是
+42px"，`max(100%, var(--size-touch-min))` 由浏览器按按钮实际渲染高度解析。
 
 ## 示例
 

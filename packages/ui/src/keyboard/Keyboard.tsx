@@ -10,8 +10,13 @@ export type KeyboardMode = 'upper' | 'lower' | 'symbol'
 export interface KeyboardProps {
   /** 模式：upper=字母大写（默认）、lower=字母小写、symbol=数字/符号 */
   mode?: KeyboardMode
+  /** 整个键盘的无障碍名称（role="img"）；默认"键盘（示意）"，可覆盖（CONVENTIONS.md §5：
+   * Track B 收口） */
+  ariaLabel?: string
   className?: string
 }
+
+const DEFAULT_ARIA_LABEL = '键盘（示意）'
 
 const markers = componentMarkers(keyboardContract)
 
@@ -78,7 +83,7 @@ function FnKey({ label, icon, wide = false, grow = false }: { label?: string; ic
  * `home-indicator/rules.md`"常见误用"一节已经预留了这条迁移说明），调用方不需要、也不应该在
  * `Keyboard` 外面再叠加一个 `<HomeIndicator>`。
  */
-export function Keyboard({ mode = 'upper', className }: KeyboardProps) {
+export function Keyboard({ mode = 'upper', ariaLabel = DEFAULT_ARIA_LABEL, className }: KeyboardProps) {
   const isUpper = mode === 'upper'
   const isLower = mode === 'lower'
   const isSymbol = mode === 'symbol'
@@ -91,7 +96,7 @@ export function Keyboard({ mode = 'upper', className }: KeyboardProps) {
     <div
       {...markers}
       role="img"
-      aria-label="键盘（示意）"
+      aria-label={ariaLabel}
       className={['relative w-full', className].filter(Boolean).join(' ')}
       style={{
         backgroundColor: vars.keyboard.bg,

@@ -4,7 +4,6 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { touchTargetExpansion } from '../token-values.js'
 import { notificationContract } from './notification.contract.js'
 
 export type NotificationImportance = 'default' | 'general' | 'important'
@@ -24,8 +23,12 @@ export interface NotificationProps {
   /** 是否画出关闭图标，默认 false；与是否可交互无关 */
   closable?: boolean
   onClose?: () => void
+  /** 关闭图标的无障碍名称；默认"关闭通知"（CONVENTIONS.md §5：可覆盖 + 有上下文默认值，不写死） */
+  closeAriaLabel?: string
   className?: string
 }
+
+const DEFAULT_CLOSE_ARIA_LABEL = '关闭通知'
 
 // ddds 源码：src/components/Notification/Notification.tsx 第 19-28 行。importance="default" 且
 // leading="tag" 时背景改为纯白、不带模糊，是 ddds 自己的特例分支（第 25 行 `左侧 === '标签' ?
@@ -36,10 +39,6 @@ const BG: Record<NotificationImportance, string> = {
   general: vars.color.bg.page,
   default: vars.notification.bgDefault,
 }
-
-const CLOSE_ICON_SIZE = 16
-const closeSlop = touchTargetExpansion(CLOSE_ICON_SIZE)
-const closeStyle: CSSProperties = { padding: closeSlop, margin: -closeSlop }
 
 const rowStyle: CSSProperties = {
   gap: vars.space['12'],
@@ -74,6 +73,7 @@ export function Notification({
   tagText = '温馨提示',
   closable = false,
   onClose,
+  closeAriaLabel = DEFAULT_CLOSE_ARIA_LABEL,
   className,
 }: NotificationProps) {
   const isDefaultTag = importance === 'default' && leading === 'tag'
@@ -101,7 +101,11 @@ export function Notification({
       </div>
 
       {closable && (
-        <OptionalPressable aria-label="关闭通知" onPress={onClose} className="icon-tertiary inline-flex shrink-0 items-center justify-center" style={closeStyle}>
+        <OptionalPressable
+          aria-label={closeAriaLabel}
+          onPress={onClose}
+          className="hit-area-min icon-tertiary relative inline-flex shrink-0 items-center justify-center"
+        >
           <Icon name="Close" size={16} />
         </OptionalPressable>
       )}

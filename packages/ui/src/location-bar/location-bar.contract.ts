@@ -19,6 +19,10 @@ export const locationBarContract = defineContract({
       label: '站点名称',
       description: '默认"唐镇站"（ddds 组件自身的示例默认值），展示在地址右侧的半透明胶囊里',
     }),
+    addressPrefixLabel: z.string().optional().meta({
+      label: '地址无障碍前缀',
+      description: '视觉隐藏、只朗读给屏幕阅读器的前缀（WCAG 2.5.3 label-in-name），紧跟着朗读可见的地址/站点文案；默认「收货地址：」，可覆盖（CONVENTIONS.md §5，Track B 收口）',
+    }),
   }),
   callbacks: [
     {

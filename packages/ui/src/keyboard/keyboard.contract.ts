@@ -21,6 +21,10 @@ export const keyboardContract = defineContract({
       label: '模式',
       description: 'upper=字母大写（默认）、lower=字母小写、symbol=数字/符号',
     }),
+    ariaLabel: z.string().optional().meta({
+      label: '无障碍名称',
+      description: '整个键盘（role="img"）对无障碍树暴露的名称；默认「键盘（示意）」，可覆盖（CONVENTIONS.md §5，Track B 收口）',
+    }),
   }),
   variants: [
     { name: 'upper', label: '字母大写（默认）', props: { mode: 'upper' } },

@@ -23,6 +23,10 @@ export const imageViewerContract = defineContract({
       label: '初始索引',
       description: '每次打开（visible 由 false 变 true）都会跳转到这个索引，默认 0',
     }),
+    closeLabel: z.string().optional().meta({
+      label: '关闭按钮文案',
+      description: '同时驱动关闭按钮的可见文字与无障碍名称（两者保持一致）；默认「关闭」，可覆盖（CONVENTIONS.md §5，Track B 收口）',
+    }),
   }),
   callbacks: [
     {

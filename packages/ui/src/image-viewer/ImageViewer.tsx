@@ -23,7 +23,12 @@ export interface ImageViewerProps {
   onIndexChange?: (payload: { index: number }) => void
   /** 点击关闭按钮、点击遮罩、点击图片本体或按 Escape 时触发；由调用方负责把 visible 置为 false */
   onClose: () => void
+  /** 关闭按钮的文案（同时驱动可见文字与无障碍名称，两者保持一致）；默认"关闭"，可覆盖
+   * （CONVENTIONS.md §5：Track B 收口） */
+  closeLabel?: string
 }
+
+const DEFAULT_CLOSE_LABEL = '关闭'
 
 export interface ImageViewerRef {
   /** 跳转到指定索引 */
@@ -53,7 +58,7 @@ function firstFocusable(container: HTMLElement | null): HTMLElement | null {
  * 同一个模式），因此在本组件里自己实现，做法与 `Dialog` 一致（原生 DOM API，不依赖第三方库）。
  */
 export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function ImageViewer(
-  { visible, images, defaultIndex = 0, onIndexChange, onClose },
+  { visible, images, defaultIndex = 0, onIndexChange, onClose, closeLabel = DEFAULT_CLOSE_LABEL },
   ref,
 ) {
   const container = useDeviceContainer()
@@ -157,9 +162,9 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
         )}
         renderFooter={() => (
           <div ref={footerRef} className="flex justify-center pb-12">
-            <Pressable aria-label="关闭" onPress={onClose} className="min-h-touch-min flex items-center gap-4 px-16 text-inverse">
+            <Pressable aria-label={closeLabel} onPress={onClose} className="min-h-touch-min flex items-center gap-4 px-16 text-inverse">
               <Icon name="Close" size={16} className="icon-inverse" />
-              <span className="type-standard-14">关闭</span>
+              <span className="type-standard-14">{closeLabel}</span>
             </Pressable>
           </div>
         )}

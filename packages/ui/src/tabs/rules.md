@@ -62,18 +62,22 @@ task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，ddds 的"五
 ## 决策：横向选中态下划线——absolute 定位而不是 ddds 的负 margin 重叠
 
 ddds `选项卡.tsx` 第 37-61 行用 `marginBottom: -1` 把 1px 绿色下划线叠在容器 0.5px 分隔线上。本组件
-的每个 tab 按钮还需要纵向触控热区扩展（见下一条决策），扩展用的是同一种"padding + 负 margin"手法，
-两个负 margin 叠在一起容易算错，因此改用 `position: absolute` + `bottom: <热区扩展量>`：下划线的
-`bottom` 偏移量直接取热区扩展的像素数，在按钮自身坐标系里精确落在"视觉内容 42px 高度"结束的那条线
-上，与容器的 0.5px 分隔线重合，效果与 ddds 等价，不受热区扩展影响（换算过程见 `Tabs.tsx` 对应注释）。
+改用 `position: absolute` + `bottom: 0`：Track B 之前，触控热区扩展是靠"padding + 负 margin"撑大
+按钮自身的 padding box，下划线的 `bottom` 需要额外补偿这层扩展量；Track B 改用纯 CSS 的
+`hit-area-min-y` 工具类（见下一条决策）后，热区扩展完全靠一个不参与布局的 `::before` 伪元素叠加，
+按钮自身的 padding box 就是原始的 42px 内容高度，下划线的 `bottom:0` 天然落在这条线上，不需要再算
+任何补偿量。
 
-## 决策：触控热区——只纵向扩展，不横向扩展（task-12-rulings.md 裁决 4）
+## 决策：触控热区——只纵向扩展，不横向扩展（task-12-rulings.md 裁决 4；Track B 改为纯 CSS 机制）
 
 横向 tab 内容高度 42px（`paddingTop 12 + 文字行高 16 + paddingBottom 14`，ddds 选项卡.tsx 第
-32/42/50-51 行）不足 44px 触控最小值。用 `touchTargetExpansion` 纵向扩展 1px（`(44-42)/2`），**不**
-横向扩展：横向 tab 彼此贴边等分列宽，扩横向会跟相邻 tab 的热区重叠——"贴边"本身就是等分列的预期效果，
-不是"没扩到"的缺口。竖向分类行高 48px（选项卡.tsx 第 177 行）已经 ≥44px，`touchTargetExpansion`
-在这里自然返回 0，不需要额外处理。
+32/42/50-51 行）不足 44px 触控最小值。用 `packages/ui/src/styles.css` 的 `hit-area-min-y` 工具类
+（CONVENTIONS.md §8）——一个纵向对称扩展、横向保持 100%（按钮自身宽度）不变的透明 `::before`，
+`max(100%, var(--size-touch-min))`——**不**横向扩展：横向 tab 彼此贴边等分列宽，扩横向会跟相邻
+tab 的热区重叠——"贴边"本身就是等分列的预期效果，不是"没扩到"的缺口。竖向分类行高 48px（选项卡.tsx
+第 177 行）已经 ≥44px，同一个工具类在这里是 `max()` 天然的 no-op；两种朝向统一套用 `hit-area-min-y`
+（不像旧的 `touchTargetExpansion(HORIZONTAL_CONTENT_HEIGHT_PX)`，需要在 JS 里手动拼出"42px 内容
+高度"这个字面量，也需要按朝向分支判断要不要调用）。
 
 ## 决策：二列布局左右留白复用预登记组件值，三/四列不设内边距
 

@@ -5,7 +5,6 @@ import type { KeyboardEvent } from 'react'
 import { useRef, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { spaceToPx, touchTargetExpansion } from '../token-values.js'
 import { tabsContract } from './tabs.contract.js'
 
 export type TabsOrientation = 'horizontal' | 'vertical'
@@ -43,14 +42,12 @@ export function wrapIndex(length: number, from: number, direction: 1 | -1): numb
 }
 
 // 横向 tab 内容高度 42px（paddingTop 12 + 文字行高 16 + paddingBottom 14，ddds 选项卡.tsx 第 32/42/
-// 50-51 行）不足 44px 触控最小值；用 touchTargetExpansion 在不改变视觉的前提下纵向扩展点击热区
-// （只扩纵向：横向 tab 彼此贴边等分列宽，扩横向会跟相邻 tab 的热区重叠——task-12-rulings.md 裁决 4
-// 明确"adjacent targets must not overlap"，贴边本身就是等分列的预期效果，不是"没扩到"的缺口）。
-const HORIZONTAL_CONTENT_HEIGHT_PX = spaceToPx('12') + spaceToPx('16') + spaceToPx('14')
-const horizontalExpand = touchTargetExpansion(HORIZONTAL_CONTENT_HEIGHT_PX)
-
-// 竖向分类行高 48px（ddds 选项卡.tsx 第 177 行）已经 ≥44px，touchTargetExpansion 在这里返回 0，
-// 不需要额外扩展（不是遗漏，是这个函数在已达标时天然的 no-op）。
+// 50-51 行）不足 44px 触控最小值；用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）在不改变
+// 视觉的前提下纵向扩展点击热区（只扩纵向：横向 tab 彼此贴边等分列宽，扩横向会跟相邻 tab 的热区
+// 重叠——task-12-rulings.md 裁决 4 明确"adjacent targets must not overlap"，贴边本身就是等分列的
+// 预期效果，不是"没扩到"的缺口）。竖向分类行高 48px（ddds 选项卡.tsx 第 177 行）已经 ≥44px，同一个
+// 工具类在这里是天然的 no-op（`max(100%, 44px)` 取 100%）——两种朝向统一套用同一个类，不需要按行高
+// 分支判断要不要加。
 
 /**
  * 页面内容区域的 Tab 切换（商详的详情/参数/评价，分类页的分类切换）。`role="tablist"` 包一组
@@ -124,7 +121,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
               tabIndex={index === tabbableIndex ? 0 : -1}
               onClick={() => commit(index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="flex w-full items-center justify-center bg-transparent"
+              className="hit-area-min-y relative flex w-full items-center justify-center bg-transparent"
               style={{ height: vars.tabs.verticalRowHeight, backgroundColor: selected ? vars.color.bg.card : vars.tabs.verticalInactiveBg }}
             >
               <span className={selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'}>
@@ -166,26 +163,16 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
             tabIndex={index === tabbableIndex ? 0 : -1}
             onClick={() => commit(index)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className="relative flex min-w-0 flex-1 flex-col items-center bg-transparent"
-            style={{
-              paddingTop: spaceToPx('12') + horizontalExpand,
-              paddingBottom: horizontalExpand,
-              marginTop: -horizontalExpand,
-              marginBottom: -horizontalExpand,
-            }}
+            className="hit-area-min-y relative flex min-w-0 flex-1 flex-col items-center bg-transparent pt-12"
           >
-            <span
-              className={selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'}
-              style={{ paddingBottom: spaceToPx('14') }}
-            >
+            <span className={['pb-14', selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'].join(' ')}>
               {item.label}
             </span>
             {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（ddds 选项卡.tsx 第 59-60 行
-             * `marginBottom: -1` 的等效写法）：absolute + bottom:horizontalExpand，在按钮自身的
-             * padding-box 坐标系里精确落在"内容 42px 高度"结束的那条线上，不受触控热区扩展影响
-             * （expand 让按钮的 padding-box 变高、又用等量负 margin 抵消回流布局尺寸，下划线的
-             * bottom 偏移量取 horizontalExpand 正好补偿这一层，见 rules.md「决策：选中态下划线」）。 */}
-            {selected && <span aria-hidden className="absolute left-0 w-full bg-brand" style={{ height: vars.size['1'], bottom: horizontalExpand }} />}
+             * `marginBottom: -1` 的等效写法）：absolute + bottom:0，按钮自身的 padding box 就是原始
+             * 42px 内容高度（触控热区扩展改用 `hit-area-min-y` 的 `::before` 伪元素叠加，不再撑大按钮
+             * 自身的 padding box，下划线不需要再额外补偿任何扩展量，见 rules.md「决策：选中态下划线」）。 */}
+            {selected && <span aria-hidden className="absolute left-0 bottom-0 w-full bg-brand" style={{ height: vars.size['1'] }} />}
           </button>
         )
       })}
