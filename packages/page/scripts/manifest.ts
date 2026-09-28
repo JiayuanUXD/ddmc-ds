@@ -332,8 +332,43 @@ interface ManifestEntry {
   tokens: Array<{ path: string; label: string; cssVar: string }>
 }
 
-function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string>, index: TokenIndex): ManifestEntry {
+// ── tokenKind 字段自动带 enum（阶段 3 修复轮 Track D，final-review.md I4："The manifest has a
+// regex with no enum"）───────────────────────────────────────────────
+//
+// `tokenPathSchema(kind)`（packages/ui/src/contract/token-ref.ts）现在把 kind 标注成
+// `.meta({ tokenKind: kind })`，`z.toJSONSchema` 把它透传进 `Contract.jsonSchema`（成为该字段 JSON
+// Schema 节点上的一个 `tokenKind` 键，见 token-ref.ts 顶部注释的实测）。这里递归遍历这份已经生成好
+// 的纯 JSON 结构（不是 zod schema——契约在 `defineContract` 时已经转换好了），找到每一处带
+// `tokenKind` 的节点，按它的值（`'color'`/`'gradient'`）在 `pathsByType` 里查出该类型全部已登记的
+// 设计变量路径，写成 `enum` 数组——供文档站/AI 提示做真正的下拉/自动完成，而不是只在字段说明里用
+// 一句话描述"这里需要一个颜色类路径"却给不出候选列表。
+//
+// 只在对象/数组这两种容器类型里递归（`properties`/`items`），叶子节点（`tokenKind` 出现的位置）
+// 不必是对象——直接在遇到 `tokenKind` 时原地写 `enum`，再继续按该节点自身是否还有 `properties`/
+// `items` 决定要不要往下钻（tokenKind 字段本身是叶子字符串，不会再有 `properties`/`items`，这里
+// 用 `continue` 的效果等同于"写完就是这条分支的终点"，写法上不特判、统一走同一段遍历逻辑）。
+function injectTokenKindEnums(schemaNode: unknown, pathsByType: Record<string, string[]>): void {
+  if (!schemaNode || typeof schemaNode !== 'object') return
+  const node = schemaNode as Record<string, unknown>
+  const tokenKind = node.tokenKind
+  if (typeof tokenKind === 'string') {
+    node.enum = [...(pathsByType[tokenKind] ?? [])].sort()
+  }
+  const properties = node.properties
+  if (properties && typeof properties === 'object') {
+    for (const child of Object.values(properties as Record<string, unknown>)) injectTokenKindEnums(child, pathsByType)
+  }
+  if (node.items) injectTokenKindEnums(node.items, pathsByType)
+}
+
+function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string>, index: TokenIndex, pathsByType: Record<string, string[]>): ManifestEntry {
   const tokens = tokensUsedIn(dirIndex.get(c.name), index)
+  // 结构化克隆一份，不原地修改 `c.jsonSchema`——同一个 Contract 对象在契约定义那一刻只生成一次
+  // `jsonSchema`（`defineContract` 内部），如果直接在原对象上写 `enum`，同一个进程里任何其它读过
+  // 这份契约 `jsonSchema` 的代码（如 `packages/ui/test` 的契约断言）都会意外看到被本脚本"污染"过的
+  // 结构——manifest.ts 是纯粹的"读契约、写 JSON 文件"消费方，不应该有连带的全局副作用。
+  const propsSchema = structuredClone(c.jsonSchema)
+  injectTokenKindEnums(propsSchema, pathsByType)
   return {
     name: c.name,
     label: c.label,
@@ -342,7 +377,7 @@ function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string
     status: c.status,
     summary: c.summary,
     source: c.source,
-    propsSchema: c.jsonSchema,
+    propsSchema,
     variants: c.variants ?? [],
     callbacks: eventLikeEntries(c.callbacks),
     events: eventLikeEntries(c.events),
@@ -439,6 +474,12 @@ export function main(argv: string[], out: Output = console): number {
     writeFileSync(join(outDir, 'tokens.json'), `${JSON.stringify(tokenManifest, null, 2)}\n`)
 
     const tokenIndex = buildTokenIndex(tokenManifest)
+    // tokenKind 字段的 enum 来源（Track D）：按 $type 分组的全部设计变量路径，与 tokens-lite.json
+    // 的 byType 是同一个分组结果（都是"遍历 tokenManifest.tokens 按 .type 分桶"），这里没有直接复用
+    // tokens-lite.json 文件本身——manifest.ts 已经在手上有刚读进来的完整 tokenManifest，没必要为了
+    // 复用一个现成分组结果再多读一份精简清单文件、多引入一个"两份清单要保持同步"的隐性假设。
+    const pathsByType: Record<string, string[]> = {}
+    for (const t of tokenManifest.tokens) (pathsByType[t.type] ??= []).push(t.path)
 
     const dirIndex = buildComponentDirIndex(
       [...uiContracts, ...bizContracts, ...Object.values(blockContracts), ...Object.values(templateContracts)],
@@ -446,13 +487,13 @@ export function main(argv: string[], out: Output = console): number {
     )
     const knownComponentNames = new Set<string>([...uiContracts, ...bizContracts].map((c) => c.name))
 
-    const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, tokenIndex))
+    const components = [...uiContracts, ...bizContracts].map((c) => manifestEntryFor(c, dirIndex, tokenIndex, pathsByType))
     writeFileSync(join(outDir, 'components.json'), `${JSON.stringify(components, null, 2)}\n`)
 
     // 用 blockContracts/templateContracts（Record，值带 slots 字段的具体类型）而不是已经合并、
     // 类型收窄成纯 Contract<ZodRawShape>（不含 slots）的 `blocksContracts` 数组，避免额外的类型断言。
     const blocksAndTemplates = [...Object.values(blockContracts), ...Object.values(templateContracts)]
-    const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, tokenIndex), slots: c.slots }))
+    const blocksManifest = blocksAndTemplates.map((c) => ({ ...manifestEntryFor(c, dirIndex, tokenIndex, pathsByType), slots: c.slots }))
     writeFileSync(join(outDir, 'blocks.json'), `${JSON.stringify(blocksManifest, null, 2)}\n`)
 
     const pages = findPageConfigs(join(root, 'pages')).map((config) => pageManifestEntryFor(config, dirIndex, knownComponentNames, tokenIndex))

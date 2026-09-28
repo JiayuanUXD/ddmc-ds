@@ -60,6 +60,7 @@ interface ComponentEntry {
   states: ManifestState[]
   callbacks: ManifestEventLike[]
   events: ManifestEventLike[]
+  propsSchema: unknown
 }
 
 interface BlockEntry {
@@ -129,6 +130,83 @@ describe('manifest：生成 dist-manifest/{tokens,components,blocks,pages}.json'
     const tokens = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: unknown[] }
     expect(Array.isArray(tokens.tokens)).toBe(true)
     expect(tokens.tokens.length).toBeGreaterThan(0)
+  }, 30000)
+})
+
+// 阶段 3 修复轮 Track D（final-review.md I4："The manifest has a regex with no enum"）：
+// components.json 里每个标了 tokenKind 的字段（Tag 的 tone.{bg,border,text}/gradient），propsSchema
+// 现在应该带上一份该 kind 全部合法路径的 enum——供文档站/AI 提示做真正的枚举校验/自动完成，而不是
+// 只在提示文案里说"应该是一个颜色类路径"却给不出候选列表。
+describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-review.md I4）', () => {
+  it('Tag 的 tone.bg/tone.border/tone.text/gradient 都带 tokenKind 与对应类型的全部合法路径', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
+    const tokensManifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; type: string }> }
+    const colorPaths = tokensManifest.tokens.filter((t) => t.type === 'color').map((t) => t.path).sort()
+    const gradientPaths = tokensManifest.tokens.filter((t) => t.type === 'gradient').map((t) => t.path).sort()
+    expect(colorPaths.length).toBeGreaterThan(0)
+    expect(gradientPaths.length).toBeGreaterThan(0)
+
+    const tag = components.find((c) => c.name === 'Tag')
+    expect(tag).toBeDefined()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const schema = tag!.propsSchema as any
+    const toneProps = schema.properties.tone.properties
+
+    for (const field of [toneProps.bg, toneProps.border, toneProps.text]) {
+      expect(field.tokenKind).toBe('color')
+      expect([...field.enum].sort()).toEqual(colorPaths)
+    }
+    expect(schema.properties.gradient.tokenKind).toBe('gradient')
+    expect([...schema.properties.gradient.enum].sort()).toEqual(gradientPaths)
+
+    // 不同 kind 不该混进彼此的 enum
+    expect(schema.properties.gradient.enum).not.toEqual(expect.arrayContaining(['color.brand.default']))
+    expect(toneProps.text.enum).not.toEqual(expect.arrayContaining(gradientPaths))
+  }, 30000)
+
+  it('没有 tokenKind 的字段不受影响：Button 的 propsSchema 里没有任何字段带 enum/tokenKind', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
+    const button = components.find((c) => c.name === 'Button')
+    expect(button).toBeDefined()
+    expect(JSON.stringify(button!.propsSchema)).not.toContain('tokenKind')
+  }, 30000)
+})
+
+// 阶段 3 修复轮 Track D（final-review.md minor："11 process notes leak into components.json
+// descriptions"）：contract 的 label/description/summary 等面向人的文案不应该带内部过程记录
+// （"fix round…"/"P<N>-R…"/"Task <N>"/"阶段 <N> 任务…"）——这类说明属于 rules.md 的沿革记录，不应该
+// 出现在清单里（AI 提示/文档站读到的是"现在长什么样"，不需要也不应该知道"哪一轮改的"）。递归扫描
+// 整个 JSON 结构的每个字符串字段，不假设只有哪几个具体字段名会中招——新字段以后加了同样受保护。
+const PROCESS_NOTE_PATTERN = /fix round|P\d+-R\d+|Task\s?\d+|阶段\s?\d+\s?任务/
+
+function collectProcessNoteHits(value: unknown, path: string, hits: string[]): void {
+  if (typeof value === 'string') {
+    if (PROCESS_NOTE_PATTERN.test(value)) hits.push(`${path}: ${value}`)
+    return
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => collectProcessNoteHits(item, `${path}[${i}]`, hits))
+    return
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, v] of Object.entries(value)) collectProcessNoteHits(v, `${path}.${key}`, hits)
+  }
+}
+
+describe('manifest：components.json/blocks.json 不含内部过程记录（final-review.md minor，Track D）', () => {
+  it('两份清单里的每个字符串字段都不含 "fix round"/"P<N>-R<N>"/"Task <N>"/"阶段 <N> 任务" 这类说明；这类沿革记录应该写在各组件的 rules.md', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as unknown[]
+    const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as unknown[]
+    const hits: string[] = []
+    components.forEach((c, i) => collectProcessNoteHits(c, `components[${i}]`, hits))
+    blocksManifest.forEach((b, i) => collectProcessNoteHits(b, `blocks[${i}]`, hits))
+    expect(hits).toEqual([])
   }, 30000)
 })
 

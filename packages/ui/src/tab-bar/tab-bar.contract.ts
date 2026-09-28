@@ -20,7 +20,7 @@ const tabBarItemSchema = z.object({
   key: z.string().meta({ label: '标识', description: '传给 onChange 回调，用于识别选中了哪个 tab；也是 value/defaultValue 比对的依据' }),
   label: z.string().meta({
     label: '文案',
-    description: '标准 tab 显示在图标下方；`variant:"ai"` 时不显示，改用作该 tab 的 aria-label（fix round 1，P3-R19），因此仍然必填',
+    description: '标准 tab 显示在图标下方；`variant:"ai"` 时不显示，改用作该 tab 的 aria-label，因此仍然必填',
   }),
   icon: z
     .enum(ICON_NAMES as unknown as [string, ...string[]])
@@ -40,7 +40,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '精确复刻资产',
       description:
-        'fix round 1（P3-R19）：传入后忽略 icon/selectedIcon，改用搬运自 ddds 的原始分层图形按选中/未选中状态精确渲染（30×30，与 ddds 完全一致），仅覆盖 ddds 底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻 ddds 图形」',
+        '传入后忽略 icon/selectedIcon，改用搬运自 ddds 的原始分层图形按选中/未选中状态精确渲染（30×30，与 ddds 完全一致），仅覆盖 ddds 底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻 ddds 图形」',
     }),
   badge: badgeDataSchema.optional().meta({
     label: '角标',
@@ -52,7 +52,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '变体',
       description:
-        'fix round 1（P3-R19）：不传即标准 tab（图标+文案）。传 "ai" 对应 ddds 的"AI 广告位"（displayType:"全图片"）——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
+        '不传即标准 tab（图标+文案）。传 "ai" 对应 ddds 的"AI 广告位"（displayType:"全图片"）——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
     }),
 })
 
@@ -133,7 +133,7 @@ export const tabBarContract = defineContract({
     },
     {
       name: 'ddds-six-tab',
-      label: 'ddds 6-tab 全标签（iconAsset 精确复刻，fix round 1）',
+      label: 'ddds 6-tab 全标签（iconAsset 精确复刻）',
       props: {
         items: [
           { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
@@ -148,7 +148,7 @@ export const tabBarContract = defineContract({
     },
     {
       name: 'ddds-with-ai-slot',
-      label: 'ddds 5-tab 含 AI 广告位（fix round 1）',
+      label: 'ddds 5-tab 含 AI 广告位',
       props: {
         items: [
           { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },

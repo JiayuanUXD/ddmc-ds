@@ -26,7 +26,7 @@ export const cellContract = defineContract({
     trailing: z.enum(TRAILING).optional().meta({
       label: '右侧类型',
       description:
-        'default=文字+箭头（原「默认」），button=按钮（原「按钮」），switch=开关，select-button=单选按钮；默认 default。开关/单选按钮依赖的 Switch/SelectButtonOption 已在 Task 7 落地，Task 14 补齐这两种右侧类型（ddds GroupedRow 的「活动条」左侧类型仍不在范围内，见 rules.md）',
+        'default=文字+箭头（原「默认」），button=按钮（原「按钮」），switch=开关，select-button=单选按钮；默认 default（ddds GroupedRow 的「活动条」左侧类型仍不在范围内，见 rules.md）',
     }),
     trailingText: z.string().optional().meta({ label: '右副信息', description: '仅 trailing=default 时展示，对应 ddds 右副信息' }),
     trailingTitle: z.string().optional().meta({ label: '右标题', description: '仅 trailing=default 时展示' }),
