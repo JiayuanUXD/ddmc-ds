@@ -3,6 +3,8 @@
 // 在 Task 8 提供"），不依赖 @ddmc-ds/blocks 的真实楼层。
 import { defineBlockContract, defineTemplateContract } from '@ddmc-ds/blocks/contracts'
 import type { PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { tokenPathSchema } from '@ddmc-ds/ui/contracts'
+import type { LiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { describe, expect, it, vi } from 'vitest'
 import type { ContentSource } from '../src/refs.js'
 import type { ContractRegistry } from '../src/registry.js'
@@ -99,8 +101,45 @@ const pickerContract = defineBlockContract({
   ],
 })
 
+/** E_TOKEN_PATH 夹具（阶段 3 修复轮 Track D，final-review.md I4）：仿 Tag 的 tone/gradient 形状——
+ * 一个顶层必填 tokenKind 字段（accent）、一个嵌套对象（tone.{bg,text}，bg 可选、text 必填）、一个
+ * 数组（swatches[].color），覆盖 walkTokenKindFields 需要处理的三种结构。 */
+const toneSchema = z.object({
+  bg: tokenPathSchema('color').optional().meta({ label: '背景色' }),
+  text: tokenPathSchema('color').meta({ label: '文字色' }),
+})
+const swatchSchema = z.object({ color: tokenPathSchema('color').meta({ label: '色板取值' }) })
+const tokenFieldsContract = defineBlockContract({
+  name: 'TokenFields',
+  label: '设计变量字段夹具',
+  version: '1.0.0',
+  status: 'draft',
+  summary: '测试夹具：覆盖 tokenKind 字段的三种结构（顶层/嵌套对象/数组）',
+  source: 'packages/page/test/fixtures/token-fields',
+  props: z.object({
+    accent: tokenPathSchema('color').meta({ label: '强调色' }),
+    gradient: tokenPathSchema('gradient').optional().meta({ label: '渐变' }),
+    tone: toneSchema.optional().meta({ label: '色调' }),
+    swatches: z.array(swatchSchema).optional().meta({ label: '色板' }),
+  }),
+  slots: ['content'],
+})
+
+/** 测试用的精简设计变量清单：只登记 E_TOKEN_PATH 用例需要的几条路径，不依赖真实构建产物
+ * （与本文件其它夹具一致的"不依赖真实注册表"哲学）。`color.brand.default`/`color.text.inverse`
+ * 是合法颜色路径；`gradient.brand` 是合法渐变路径；故意不登记 `promo-bar.surge-bg`，用来模拟
+ * "语法合法但清单里不存在"的情形。 */
+const tokenManifest: LiteTokenManifest = {
+  version: 1,
+  generatedAt: '2026-01-01T00:00:00.000Z',
+  byType: {
+    color: ['color.brand.default', 'color.text.inverse'],
+    gradient: ['gradient.brand'],
+  },
+}
+
 const registry: ContractRegistry = {
-  blocks: { Counter: counterContract, Checked: checkedContract, Picker: pickerContract },
+  blocks: { Counter: counterContract, Checked: checkedContract, Picker: pickerContract, TokenFields: tokenFieldsContract },
   templates: { page: pageTemplateContract, sheet: sheetTemplateContract },
 }
 
@@ -790,5 +829,195 @@ describe('契约级页面检查（PageCheck）的最小 runner（final-fix D1 �
     expect(checkRunSpy).not.toHaveBeenCalled()
     expect(codesOf(issues)).toContain('E_PROPS')
     expect(codesOf(issues)).not.toContain('CHECK_NOT_999')
+  })
+})
+
+// 阶段 3 修复轮 Track D（final-review.md I4）：validatePage 新增第 4 个可选参数 tokenManifest——
+// 不传时（下面第一组用例）完全不做 token 路径校验，向后兼容既有调用方（尤其是
+// packages/page/test/node-safe-core.test.ts 的 3 参调用，按要求不能碰这个文件）；传入后，契约里
+// 每个标了 tokenKind 的字段（通过 walkTokenKindFields 递归找出）都要用 isTokenOfKind 核对一遍。
+describe('tokenManifest 参数未传时：完全跳过 token 路径校验（向后兼容）', () => {
+  it('即使 accent 是一个语法合法但压根不存在的路径，不传 tokenManifest 也不报 E_TOKEN_PATH', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'not.a.real.path' } }] } }),
+      registry,
+      content,
+    )
+    expect(codesOf(issues)).not.toContain('E_TOKEN_PATH')
+  })
+})
+
+describe('E_TOKEN_PATH：tokenKind 字段的取值不是清单里已登记、且 $type 匹配的设计变量路径（Track D，final-review.md I4）', () => {
+  it('合法且已登记的路径：不报错', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [
+            {
+              id: 't1',
+              type: 'TokenFields',
+              props: { accent: 'color.brand.default', gradient: 'gradient.brand', tone: { bg: 'color.brand.default', text: 'color.text.inverse' } },
+            },
+          ],
+        },
+      }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    expect(codesOf(issues)).not.toContain('E_TOKEN_PATH')
+  })
+
+  it('语法合法但清单里不存在的路径（"bogus token path"）：顶层字段报 E_TOKEN_PATH，指向精确的 JSON Pointer', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'not.a.real.path' } }] } }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.level).toBe('error')
+    expect(issue!.path).toBe('/slots/content/0/props/accent')
+    expect(issue!.message).toContain('not.a.real.path')
+  })
+
+  it('语法合法、路径也存在，但 $type 不匹配（"wrong-type path"，渐变路径传给颜色字段）：报 E_TOKEN_PATH', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'gradient.brand' } }] } }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/accent')
+  })
+
+  it('颜色路径传给 gradient 字段（反过来也要报）', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'color.brand.default', gradient: 'color.brand.default' } }] } }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/gradient')
+  })
+
+  it('嵌套对象字段（仿 Tag 的 tone.{bg,text}）：报错路径带上嵌套字段名', () => {
+    const issues = validatePage(
+      basePage({
+        slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'color.brand.default', tone: { text: 'not.a.real.path' } } }] },
+      }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/tone/text')
+  })
+
+  it('数组字段（swatches[].color）：报错路径带上数组下标', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [
+            {
+              id: 't1',
+              type: 'TokenFields',
+              props: { accent: 'color.brand.default', swatches: [{ color: 'color.brand.default' }, { color: 'not.a.real.path' }] },
+            },
+          ],
+        },
+      }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/swatches/1/color')
+  })
+
+  it('可选的 tokenKind 字段没有传时不报错（不是"必须显式给个合法值"）', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'color.brand.default' } }] } }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    expect(codesOf(issues)).not.toContain('E_TOKEN_PATH')
+  })
+
+  it('一个楼层里有多处非法 token 路径时，每一处都各自报一条 E_TOKEN_PATH（不去重、不只报第一条）', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 't1', type: 'TokenFields', props: { accent: 'not.a.real.path', gradient: 'not.a.real.gradient', tone: { text: 'also.bogus' } } }],
+        },
+      }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    expect(issues.filter((i) => i.code === 'E_TOKEN_PATH')).toHaveLength(3)
+  })
+
+  it('props 本身没通过契约校验（如 accent 传了非字符串）时不额外跑 token 路径校验——避免在形状都不对的 props 上做没有意义的判断', () => {
+    const issues = validatePage(
+      basePage({ slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 42 } as never }] } }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    expect(codesOf(issues)).toContain('E_PROPS')
+    expect(codesOf(issues)).not.toContain('E_TOKEN_PATH')
+  })
+
+  it('骨架（模板）自己的 props 里有 tokenKind 字段时同样校验（校验器对模板与楼层用同一套 checkProps）', () => {
+    // pageTemplateContract 没有 tokenKind 字段；这里另外注册一个带同样 props 形状的骨架夹具
+    // （复用 tokenFieldsContract 的 props zod 对象本身，两个契约共用同一份 props 定义没有问题），
+    // 验证模板路径同样被 E_TOKEN_PATH 覆盖，不只是楼层。
+    const tokenTemplateContract = defineTemplateContract({
+      name: 'TokenFieldsTemplate',
+      label: '设计变量字段夹具骨架',
+      version: '1.0.0',
+      status: 'draft',
+      summary: '测试夹具：骨架自己的 props 也有 tokenKind 字段',
+      source: 'packages/page/test/fixtures/token-fields-template',
+      props: tokenFieldsContract.props,
+      slots: ['content'],
+    })
+    const templateRegistry: ContractRegistry = {
+      blocks: registry.blocks,
+      templates: { ...registry.templates, tokenTemplate: tokenTemplateContract },
+    }
+    const issues = validatePage(
+      basePage({ template: { type: 'tokenTemplate', props: { accent: 'not.a.real.path' } } }),
+      templateRegistry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/template/props/accent')
+  })
+
+  it('状态 patch 覆盖出的 props 里出现非法 token 路径时也会被复核（与 E_PROPS/checks 走同一条状态校验路径）', () => {
+    const issues = validatePage(
+      basePage({
+        slots: { content: [{ id: 't1', type: 'TokenFields', props: { accent: 'color.brand.default' } }] },
+        states: { bogus: { label: '坏状态', patch: { t1: { accent: 'not.a.real.path' } } } },
+      }),
+      registry,
+      content,
+      tokenManifest,
+    )
+    const issue = issues.find((i) => i.code === 'E_TOKEN_PATH')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/states/bogus/patch/t1/accent')
   })
 })

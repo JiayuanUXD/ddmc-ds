@@ -50,18 +50,32 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 - `state.ts`：`applyState(config, stateName?)` 计算某个状态的 `{ vars, patch, overlay? }`——vars 是
   「初始值 + 状态自己的 vars」，patch/overlay 整体替换（不与当前运行时状态合并，一个状态描述的是一份
   完整快照）。`applyPatch` 按楼层 id 把 patch 浅合并进原始 props。
-- `validate.ts`：中文校验器 `validatePage(config, registry, content): Issue[]`。做法参考只读的
-  `~/App/ddds/src/page-engine/validate.ts`（先过 zod 结构校验，再逐个骨架/插槽/楼层/动作/状态检查
-  目标是否存在，最后解析引用校验 props），但标识符、错误编号、数据形状都按共享接口 D 重写。错误编号
-  见下方"错误编号"一节。也导出 `pointer(parts)`（JSON Pointer 转义，`PageView.tsx` 复用，
-  final-fix D5）与 `PathSegment` 类型。props 校验（`checkProps`）额外做三件事（final-fix D1）：
-  解析后的 props 里有契约没声明的键给 `W_PROP_UNKNOWN`；props 通过契约校验后，逐条跑契约声明的
-  `checks`（`false` 变成一条以 check 自己 `id` 为 code 的 Issue，`ctx` 是 `page`/`entry`/解析后的
-  `props`/JSON Pointer）；状态的 `patch` 用 `state.ts` 的 `applyPatch` 与楼层原有 props 浅合并、
-  按"初始 vars ⊕ 该状态的 vars"解析引用后重新跑一遍同一套 props 检查（路径
-  `/states/<name>/patch/<id>/…`，不重复跑 checks——"最小 runner"，不把每个状态都当成一次完整渲染）。
-  `E_VAR_TYPE`：`increment`/`toggle`/`set` 字面量/状态 `vars` 与变量声明时的初始值类型（按
-  `typeof`，数组单独归为 `array`）不符时报错，只检查字面量，引用（`$var` 等）留到运行时。
+- `validate.ts`：中文校验器 `validatePage(config, registry, content, tokenManifest?): Issue[]`。
+  做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`（先过 zod 结构校验，再逐个骨架/插槽/楼层/
+  动作/状态检查目标是否存在，最后解析引用校验 props），但标识符、错误编号、数据形状都按共享接口 D
+  重写。错误编号见下方"错误编号"一节。也导出 `pointer(parts)`（JSON Pointer 转义，`PageView.tsx`
+  复用，final-fix D5）与 `PathSegment` 类型。props 校验（`checkProps`）额外做几件事：
+  解析后的 props 里有契约没声明的键给 `W_PROP_UNKNOWN`（final-fix D1）；props 通过契约校验后，用
+  `@ddmc-ds/ui/contracts` 的 `walkTokenKindFields` 递归找出每一处标了 `tokenKind` 的字段
+  （Tag 的 `tone.{bg,border,text}`/`gradient` 等），逐条用 `isTokenOfKind` 核对是否已登记、`$type`
+  是否匹配，不匹配报 `E_TOKEN_PATH`（阶段 3 修复轮 Track D，final-review.md I4，见下方专门一段）；
+  props 通过契约校验后，逐条跑契约声明的 `checks`（`false` 变成一条以 check 自己 `id` 为 code 的
+  Issue，`ctx` 是 `page`/`entry`/解析后的 `props`/JSON Pointer）；状态的 `patch` 用 `state.ts` 的
+  `applyPatch` 与楼层原有 props 浅合并、按"初始 vars ⊕ 该状态的 vars"解析引用后重新跑一遍同一套
+  props 检查（路径 `/states/<name>/patch/<id>/…`，`E_PROPS`/`W_PROP_UNKNOWN`/`E_TOKEN_PATH` 都会
+  重新跑，但不重复跑 checks——"最小 runner"，不把每个状态都当成一次完整渲染）。`E_VAR_TYPE`：
+  `increment`/`toggle`/`set` 字面量/状态 `vars` 与变量声明时的初始值类型（按 `typeof`，数组单独归为
+  `array`）不符时报错，只检查字面量，引用（`$var` 等）留到运行时。
+
+  **`tokenManifest` 参数（Track D）**：`LiteTokenManifest`（`@ddmc-ds/tokens/path-utils`），可选，
+  缺省时完全跳过 `E_TOKEN_PATH` 检查。之所以是"调用方传入已加载好的数据"而不是"`validate.ts` 自己
+  读文件"，原因与 `content: ContentSource` 完全一致：这个函数（连同 `core.ts`、主入口 `src/index.ts`）
+  必须对浏览器 bundle 安全（`apps/export`/文档站都从这两个入口引用 `validatePage`），而权威加载函数
+  `loadLiteTokenManifest` 依赖 `node:fs`。真正调用 `loadLiteTokenManifest()` 的只有
+  `scripts/check-pages.ts`、`apps/export/scripts/page-plugin.ts` 这类明确只在 node 里跑的脚本，
+  读完之后把结果原样传进来。`isTokenOfKind` 本身（判断逻辑）阶段 3 修复轮 Track D 起定义在
+  `@ddmc-ds/tokens/path-utils`（不依赖 `node:fs` 的纯函数），`@ddmc-ds/tokens/manifest` 继续
+  `export *` 重新导出，既有 `from '@ddmc-ds/tokens/manifest'` 的导入方不用改。
 - `registry.ts`：`ContractRegistry`（校验器用，只含契约）与 `Registry`（`PageView` 用，含 render）
   两种注册表形状。把 `@ddmc-ds/blocks` 导出的一堆具体 props 形状互不相同的楼层/骨架直接赋值给
   `Registry` 不需要任何转换——`Block`/`Template` 的 `render` 用方法简写语法声明
@@ -110,6 +124,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_BLOCK_UNKNOWN` | 未知楼层 | 校验器、`PageView` |
 | `E_BLOCK_SLOT` | 楼层不能放进这个插槽 | 校验器、`PageView` |
 | `E_PROPS` | 解析引用后，props 不符合契约（楼层与骨架共用） | 校验器、`PageView` |
+| `E_TOKEN_PATH` | props 里标了 `tokenKind` 的字段（如 Tag 的 `tone.bg`/`gradient`），取值不是一个已登记、且 `$type` 匹配的设计变量路径（阶段 3 修复轮 Track D，final-review.md I4） | 校验器（仅当调用方传入 `tokenManifest` 时） |
 | `W_PROP_UNKNOWN` | props 里有契约没有声明的键，会被静默忽略（警告，final-fix D1） | 校验器 |
 | `E_MOCK_MISSING` | 模拟数据不存在（含 `$mock` 数据内部嵌套的引用，final-fix D2） | 校验器、`PageView`（含动作 `set.value`） |
 | `E_MOCK_CYCLE` | `$mock` 展开链出现循环（A→B→A 或自引用，final-fix D2） | 校验器、`PageView`（含动作 `set.value`） |

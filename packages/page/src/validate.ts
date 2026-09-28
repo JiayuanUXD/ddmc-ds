@@ -1,7 +1,9 @@
 // 中文校验器（需求 5）。做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`：先过一遍 zod 结构
 // 校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后逐个楼层解析引用并校验 props——
 // 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
-import { coreOf, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { coreOf, TOKEN_KIND_LABEL, walkTokenKindFields, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { isTokenOfKind } from '@ddmc-ds/tokens/path-utils'
+import type { LiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { z } from './zod-zh.js'
 import { pageConfigSchema, type Action, type BlockEntry, type PageConfig, type SurfaceRef } from './schema.js'
 import { isPlainObject, isSafeAssetPath, lookupMock, refOf, resolveRefs } from './refs.js'
@@ -43,7 +45,23 @@ function surfacesOf(page: PageConfig): Surface[] {
   return surfaces
 }
 
-export function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource): Issue[] {
+/**
+ * `tokenManifest`（阶段 3 修复轮 Track D，final-review.md I4）：可选的第 4 个参数，已经读取好的
+ * 精简设计变量清单（`@ddmc-ds/tokens/path-utils` 的 `LiteTokenManifest`），供逐条核对契约里标了
+ * `tokenKind` 的字段（Tag 的 `tone.{bg,border,text}`/`gradient` 等）实际取值是否已登记、`$type`
+ * 是否匹配——不传时完全跳过这项检查（`E_PROPS`/`W_PROP_UNKNOWN`/`checks` 等既有检查不受影响）。
+ *
+ * 不传一个"加载器"函数、只接受已经加载好的**数据**：与 `content: ContentSource` 是同一个模式
+ * （`content` 本身也是运行时才知道怎么产出的数据——真实调用方用 node 专属的 `loadContent`，这里
+ * 只管消费结果）。这个函数（连同它所在的 `core.ts`、主入口 `index.ts`）必须对浏览器 bundle 安全
+ * （`apps/export`/文档站都从这两个入口引用 `validatePage`），而 `LiteTokenManifest` 的权威读取
+ * 函数 `loadLiteTokenManifest` 依赖 `node:fs`——真正调用 `loadLiteTokenManifest()` 的地方只有
+ * `packages/page/scripts/check-pages.ts`、`apps/export/scripts/page-plugin.ts` 这类明确只在
+ * node 里跑的脚本，它们读完之后把结果原样传进来，`validate.ts` 自己永远不触碰文件系统。
+ * `packages/page/test/node-safe-core.test.ts` 的三参调用（按要求原样保留，未曾改动）因此不受影响：
+ * 省略第 4 个参数等价于"这次调用不需要 token 路径校验"。
+ */
+export function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource, tokenManifest?: LiteTokenManifest): Issue[] {
   const issues: Issue[] = []
   const err = (code: string, path: readonly PathSegment[], message: string, hint?: string) => {
     issues.push(hint ? { code, level: 'error', path: pointer(path), message, hint } : { code, level: 'error', path: pointer(path), message })
@@ -193,6 +211,25 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         err('E_PROPS', [...basePath, ...(issue.path as PathSegment[])], issue.message)
       }
       return
+    }
+    // E_TOKEN_PATH（阶段 3 修复轮 Track D，final-review.md I4）：props 通过契约校验后，逐条核对
+    // 每个标了 tokenKind 的字段（`walkTokenKindFields` 递归找出，见 token-ref.ts）实际取值是否已在
+    // 精简清单里登记、且 `$type` 与声明的 kind 一致。放在 E_PROPS 判定成功之后、`runChecks` 判断
+    // 之前——与 W_PROP_UNKNOWN 一样，是"props 形状已经确认合法"之后的又一层核对，状态 patch 复核
+    // 合并后的 props 时（`runChecks=false`）同样要跑（一个状态把 tokenKind 字段 patch 成非法路径，
+    // 应该在这里被抓到，不应该因为跳过了自定义 checks 就连带跳过）。不传 `tokenManifest`（第 4 个
+    // 参数缺省）时整段跳过，向后兼容既有三参调用方。
+    if (tokenManifest) {
+      for (const field of walkTokenKindFields(contract.props, result.data)) {
+        if (!isTokenOfKind(tokenManifest, field.value, field.kind)) {
+          err(
+            'E_TOKEN_PATH',
+            [...basePath, ...field.path],
+            `「${contract.label}」的参数「${field.path.join('.')}」不是一个已登记的${TOKEN_KIND_LABEL[field.kind]}类设计变量路径：${field.value}`,
+            '请检查设计变量路径拼写是否正确（如 "color.brand.default"），或先运行 pnpm tokens:build 确认该路径已登记且 $type 匹配',
+          )
+        }
+      }
     }
     if (!runChecks) return
     for (const check of contract.checks ?? []) {

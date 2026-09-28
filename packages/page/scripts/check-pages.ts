@@ -15,6 +15,7 @@ import type { ContractRegistry } from '@ddmc-ds/page/core'
 import { isPlainObject, validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
 import { loadContent } from '@ddmc-ds/page/node'
+import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 
 /** packages/page/scripts/ 向上 3 层是仓库根目录（与 tools/figma/src/paths.ts 的约定一致） */
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -82,6 +83,12 @@ export function main(argv: string[], out: Output = console): number {
 
     const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
     const content = loadContent(root)
+    // E_TOKEN_PATH（阶段 3 修复轮 Track D，final-review.md I4）：check-pages 是纯 node 脚本，可以
+    // 安全读取精简设计变量清单——与 `pnpm manifest` 读 `tokens.json` 的理由一样，这里读的是
+    // `@ddmc-ds/tokens/manifest` 的 node 专属 `loadLiteTokenManifest`，不会牵连到任何浏览器 bundle
+    // （`validate.ts` 本身仍然保持无 `node:fs`，见该文件 `validatePage` 的参数注释）。清单缺失
+    // （忘记先 `pnpm tokens:build`）时的报错走下面统一的 catch，与 `pnpm manifest` 的失败模式一致。
+    const tokenManifest = loadLiteTokenManifest()
 
     let errorCount = 0
     let warningCount = 0
@@ -107,7 +114,7 @@ export function main(argv: string[], out: Output = console): number {
         pagesWithError++
         continue
       }
-      const issues = validatePage(config, registry, content)
+      const issues = validatePage(config, registry, content, tokenManifest)
       if (issues.length === 0) continue
       let pageHasError = false
       for (const issue of issues) {

@@ -14,7 +14,8 @@
 //   调用——下面 `isTokenOfKind` 那组测试就是"现在由校验器/测试而不是 ui 运行时契约做这件事"的证据。
 import { isTokenOfKind, loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { describe, expect, it } from 'vitest'
-import { resolveTokenVar, tokenPathSchema } from '../src/contract/token-ref.js'
+import { z } from 'zod'
+import { resolveTokenVar, tokenPathSchema, walkTokenKindFields } from '../src/contract/token-ref.js'
 
 describe('tokenPathSchema（ui 运行时，只做语法校验，不查清单）', () => {
   describe('color', () => {
@@ -108,5 +109,80 @@ describe('isTokenOfKind（node 端权威校验，@ddmc-ds/tokens/manifest，fix 
 
   it('拒绝不存在的渐变路径', () => {
     expect(isTokenOfKind(manifest, 'promo-bar.not-a-real-token', 'gradient')).toBe(false)
+  })
+})
+
+// 阶段 3 修复轮 Track D（final-review.md I4）：tokenPathSchema 现在把 kind 记成
+// `.meta({ tokenKind: kind })`，`walkTokenKindFields` 靠这个标注递归找出 props 对象里每一处
+// token-path 字段的实际取值，供 `@ddmc-ds/page` 的校验器逐条跑 `isTokenOfKind`。
+describe('tokenPathSchema 标注 .meta({ tokenKind })（Track D，供 manifest 生成 enum、校验器识别字段）', () => {
+  it('color()/gradient() 各自标上对应的 tokenKind，且不影响已有的 label/description 覆盖', () => {
+    expect(tokenPathSchema('color').meta()).toMatchObject({ tokenKind: 'color' })
+    expect(tokenPathSchema('gradient').meta()).toMatchObject({ tokenKind: 'gradient' })
+    const withLabel = tokenPathSchema('color').optional().meta({ label: '背景色' })
+    // .optional() 包一层之后，.meta({label}) 挂在新的 wrapper 上；两次 meta() 分别在不同对象上，
+    // 但 z.toJSONSchema 会把两者合并进同一个字段节点（见 token-ref.ts 顶部注释与下面的 JSON Schema 断言）。
+    expect(withLabel.meta()).toEqual({ label: '背景色' })
+    const schema = z.object({ bg: withLabel })
+    expect(z.toJSONSchema(schema, { unrepresentable: 'any' }).properties).toMatchObject({
+      bg: { label: '背景色', tokenKind: 'color', type: 'string' },
+    })
+  })
+})
+
+describe('walkTokenKindFields（Track D：递归找出 props 对象里每一处 tokenKind 字段的取值）', () => {
+  it('顶层字段：必填的 color 字段', () => {
+    const schema = z.object({ tone: tokenPathSchema('color').meta({ label: '色调' }) })
+    expect(walkTokenKindFields(schema, { tone: 'color.brand.default' })).toEqual([{ path: ['tone'], kind: 'color', value: 'color.brand.default' }])
+  })
+
+  it('可选字段未传时不产生任何结果（不是"取到 undefined 报错"）', () => {
+    const schema = z.object({ tone: tokenPathSchema('color').optional().meta({ label: '色调' }) })
+    expect(walkTokenKindFields(schema, {})).toEqual([])
+    expect(walkTokenKindFields(schema, { tone: undefined })).toEqual([])
+  })
+
+  it('嵌套对象（仿 Tag 的 tone.{bg,border,text}）：递归下钻，各自带上正确的 path', () => {
+    const toneSchema = z.object({
+      bg: tokenPathSchema('color').optional().meta({ label: '背景色' }),
+      border: tokenPathSchema('color').optional().meta({ label: '描边色' }),
+      text: tokenPathSchema('color').meta({ label: '文字色' }),
+    })
+    const schema = z.object({
+      tone: toneSchema.optional().meta({ label: '色调' }),
+      gradient: tokenPathSchema('gradient').optional().meta({ label: '渐变' }),
+    })
+    const value = { tone: { bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }, gradient: 'promo-bar.surge-bg' }
+    const result = walkTokenKindFields(schema, value)
+    expect(result).toEqual(
+      expect.arrayContaining([
+        { path: ['tone', 'bg'], kind: 'color', value: 'promo-bar.discount-bg' },
+        { path: ['tone', 'text'], kind: 'color', value: 'color.text.inverse' },
+        { path: ['gradient'], kind: 'gradient', value: 'promo-bar.surge-bg' },
+      ]),
+    )
+    // border 未传，且 tone 整体不是数组/tokenKind 字段本身——只应该有这 3 条结果，不多不少
+    expect(result).toHaveLength(3)
+  })
+
+  it('数组字段：每个元素各自递归（仿 PromoBar 的 rows[] 若含 tokenKind 字段）', () => {
+    const rowSchema = z.object({ accent: tokenPathSchema('color').optional().meta({ label: '强调色' }) })
+    const schema = z.object({ rows: z.array(rowSchema).meta({ label: '行' }) })
+    const value = { rows: [{ accent: 'color.brand.default' }, {}, { accent: 'color.price.default' }] }
+    expect(walkTokenKindFields(schema, value)).toEqual([
+      { path: ['rows', 0, 'accent'], kind: 'color', value: 'color.brand.default' },
+      { path: ['rows', 2, 'accent'], kind: 'color', value: 'color.price.default' },
+    ])
+  })
+
+  it('没有任何 tokenKind 字段的 schema：返回空数组，不报错', () => {
+    const schema = z.object({ count: z.number().meta({ label: '数量' }) })
+    expect(walkTokenKindFields(schema, { count: 3 })).toEqual([])
+  })
+
+  it('值的结构与 schema 对不上（如整体传了非对象）时不抛异常，只是找不到任何字段', () => {
+    const schema = z.object({ tone: tokenPathSchema('color').meta({ label: '色调' }) })
+    expect(walkTokenKindFields(schema, null)).toEqual([])
+    expect(walkTokenKindFields(schema, 'not-an-object')).toEqual([])
   })
 })

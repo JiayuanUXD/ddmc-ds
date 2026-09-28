@@ -13,6 +13,7 @@ import type { ContractRegistry, PageConfig } from '@ddmc-ds/page/core'
 import { collectContentRefs, pageConfigSchema, validatePage } from '@ddmc-ds/page/core'
 import type { Issue } from '@ddmc-ds/page/core'
 import { loadContent } from '@ddmc-ds/page/node'
+import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import type { Plugin } from 'vite'
 
 /** 页面校验未通过（存在 E_ 级别问题）时抛出；message 已经是格式化好的中文多行文本 */
@@ -103,8 +104,13 @@ export function planPage(repoRoot: string, pageId: string): PagePlan {
   const contentRoot = join(repoRoot, 'content')
   const content = loadContent(contentRoot)
   const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
+  // E_TOKEN_PATH（阶段 3 修复轮 Track D，final-review.md I4）：这里同 `pnpm check:pages` 一样是纯
+  // node 端构建脚本（Vite 插件的 resolveId/load 钩子跑在 node 里，不是浏览器运行时），可以安全读取
+  // 精简设计变量清单；清单本身与解析结果都不会进入下面 `ddmcPagePlugin` 组装的虚拟模块
+  // （`config`/`registry`/`mocks`/`assets`），只用于这一步的校验，不会被打进导出产物。
+  const tokenManifest = loadLiteTokenManifest()
 
-  const issues = validatePage(raw, registry, content)
+  const issues = validatePage(raw, registry, content, tokenManifest)
   const errors = issues.filter((issue) => issue.level === 'error')
   if (errors.length > 0) {
     const lines = errors.map((issue) => formatIssue(pageId, issue))

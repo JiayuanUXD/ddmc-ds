@@ -78,3 +78,37 @@ export function cssVarFromPathSegments(path: string[]): string {
   if (path[0] === 'font' && path[1] === 'family') return `--font-${path[2]}`
   return `--${path.join('-')}`
 }
+
+// ── 精简清单 + 存在性/$type 校验（阶段 3 修复轮 Track D，final-review.md I4）───────────────
+//
+// `LiteTokenManifest`/`isTokenOfKind` 原来定义在 `manifest.ts`（`loadLiteTokenManifest` 旁边）。
+// I4 发现 `packages/page/src/validate.ts` 需要在**不牵连 `node:fs`** 的前提下调用 `isTokenOfKind`
+// 才能校验 tokenKind 字段——`validate.ts` 经 `core.ts` 被 `apps/export`/文档站等浏览器 bundle
+// 引用（`test/no-node-imports.test.ts` 只静态遍历本包内部的相对导入，不会拦到跨包引入的
+// `node:fs`，但 Vite/Rolldown 真打包时一样会把整份 `manifest.ts`——包括它 `import { readFileSync }
+// from 'node:fs'`——一起拉进图，哪怕只用到 `isTokenOfKind` 这一个不碰文件系统的函数）。
+// `isTokenOfKind` 本来就是纯函数（只做 `byType[kind]?.includes(path)`），跟这个文件其它工具函数
+// 一样不依赖 `node:fs`，因此把它与它的入参类型 `LiteTokenManifest` 一起挪到这里；`manifest.ts`
+// 继续 `export * from './path-utils.js'`（本文件顶部注释提到的既有机制）重新导出，`packages/page`/
+// `packages/ui/test`/`packages/tokens/test` 等既有的 `from '@ddmc-ds/tokens/manifest'` 导入方
+// 不用改一行；只有需要在浏览器可执行代码里当值导入的新调用方（`packages/page/src/validate.ts`）
+// 才改成直接从 `@ddmc-ds/tokens/path-utils` 导入——与 `token-ref.ts` 当初需要
+// `cssVarFromPathSegments` 时的理由完全一致。
+
+/** 精简清单（阶段 3 任务 8）：按 `$type` 分组的设计变量路径列表。完整定义/字段说明见
+ * `manifest.ts` 的 `LiteTokenManifest`——这里只放类型与消费它的纯函数，读取/校验清单文件仍然是
+ * `manifest.ts` 的 `loadLiteTokenManifest`（需要 `node:fs`）的职责。 */
+export interface LiteTokenManifest {
+  version: 1
+  generatedAt: string
+  byType: Record<string, string[]>
+}
+
+/**
+ * 校验一个设计变量路径是否已登记、且 `$type` 与 `kind`（如 `"color"`、`"gradient"`）一致。
+ * 存在性/`$type` 校验的唯一实现，供 `check:pages`、`apps/export` 的导出期校验与各包测试复用，
+ * 不在多处各自实现一遍 `byType[kind]?.includes(path)`。
+ */
+export function isTokenOfKind(manifest: LiteTokenManifest, path: string, kind: string): boolean {
+  return manifest.byType[kind]?.includes(path) ?? false
+}
