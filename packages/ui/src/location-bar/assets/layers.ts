@@ -5,15 +5,16 @@
 // ddds 这三层原本是像素绝对定位（定位.tsx:71,77,81），按控制方裁决换算成"像素 ÷ 24 × 100"，
 // 四舍五入到 4 位小数，注释里写清楚换算前的像素来源；渲染写法照抄 ddds `底部导航.tsx:51-55` 的
 // LayerImg helper（`position:absolute` 包装 div + `alt=""` `aria-hidden` 铺满 100%×100% 的 `<img>`）。
+import type { LayeredImageLayer } from '../../layered-image.js'
 import welfareInnerSrc from './welfare-inner.svg'
 import welfareOuter1Src from './welfare-outer1.svg'
 import welfareOuter2Src from './welfare-outer2.svg'
 
-export interface LocationBarAssetLayer {
-  src: string
-  /** CSS `inset` 简写（1~4 段百分比） */
-  inset: string
-}
+// Track C（fix-wave.md、final-review.md minor「层图助手在 TabBar 与 LocationBar 里各写一份」）：
+// 渲染这份数据的 helper 单一来源到 `src/layered-image.tsx`（`LocationBar.tsx` 改用它的
+// `<LayeredImage>`，不再自己内联一遍 map），这里的形状也直接复用同一个类型，不再单独声明一份结构
+// 相同的 `LocationBarAssetLayer`。
+export type LocationBarAssetLayer = LayeredImageLayer
 
 /** 顺序即绘制顺序（后一项叠在前一项上面）：outer1（渐变底）→ outer2（白色遮罩）→ inner（蔬果插画）。
  * "免费菜"印章文字叠在最上面，不是图片资产，定位逻辑见 LocationBar.tsx。 */

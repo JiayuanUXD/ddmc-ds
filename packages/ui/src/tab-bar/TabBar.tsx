@@ -8,6 +8,7 @@ import { componentMarkers } from '../contract/index.js'
 import { HomeIndicator } from '../home-indicator/HomeIndicator.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
+import { LayeredImage, LayerImg } from '../layered-image.js'
 import { AI_CIRCLE_SRC, AI_TEXT_LAYER, TAB_ICON_ASSET_LAYERS } from './assets/layers.js'
 import type { TabBarIconAssetKey } from './assets/layers.js'
 import { tabBarContract } from './tab-bar.contract.js'
@@ -59,19 +60,11 @@ const markers = componentMarkers(tabBarContract)
  * ——见 tabs/index.ts 顶部注释同一个理由。 */
 export { wrapIndex } from '../behavior/roving-focus.js'
 
-/** 照抄 ddds `底部导航.tsx:51-55` 的 LayerImg helper：绝对定位的包装 div（`inset` 百分比，见
- * `assets/layers.ts` 顶部注释）套一个铺满 100%×100% 的 `<img>`，`alt=""`+`aria-hidden` 保持纯装饰。 */
-function TabBarLayerImg({ src, inset }: { src: string; inset: string }) {
-  return (
-    <div style={{ position: 'absolute', inset }}>
-      <img src={src} alt="" aria-hidden style={{ display: 'block', width: '100%', height: '100%' }} />
-    </div>
-  )
-}
-
 /** `iconAsset` 精确复刻路径：30×30 容器（`size['30']`），按选中/未选中状态渲染 ddds 原始分层资产
  * （见 rules.md「决策：iconAsset——精确复刻 ddds 图形」）。「吃什么」以外的容器都 `overflow:hidden`
- * （ddds 故意让「吃什么」的 Union 轮廓略微溢出，见 assets/layers.ts 的 `overflowHidden`）。 */
+ * （ddds 故意让「吃什么」的 Union 轮廓略微溢出，见 assets/layers.ts 的 `overflowHidden`）。分层渲染
+ * 用共享的 `LayeredImage`（Track C：与 LocationBar 的福利中心图形共用同一份实现，不再各自维护一份
+ * LayerImg 拷贝，见 `src/layered-image.tsx`）。 */
 function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey; selected: boolean }) {
   const spec = TAB_ICON_ASSET_LAYERS[assetKey]
   const layers = selected ? spec.selected : spec.default
@@ -85,9 +78,7 @@ function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey;
         flexShrink: 0,
       }}
     >
-      {layers.map((layer, index) => (
-        <TabBarLayerImg key={index} src={layer.src} inset={layer.inset} />
-      ))}
+      <LayeredImage layers={layers} />
     </div>
   )
 }
@@ -98,7 +89,7 @@ function TabBarAIIcon() {
   return (
     <div style={{ position: 'relative', width: vars.tabBar.aiCircleSize, height: vars.tabBar.aiCircleSize, flexShrink: 0 }}>
       <img src={AI_CIRCLE_SRC} alt="" aria-hidden style={{ display: 'block', width: '100%', height: '100%' }} />
-      <TabBarLayerImg src={AI_TEXT_LAYER.src} inset={AI_TEXT_LAYER.inset} />
+      <LayerImg src={AI_TEXT_LAYER.src} inset={AI_TEXT_LAYER.inset} />
     </div>
   )
 }

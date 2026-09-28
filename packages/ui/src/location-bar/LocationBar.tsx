@@ -1,13 +1,18 @@
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
+import { LayeredImage } from '../layered-image.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { WELFARE_LAYERS, WELFARE_STAMP_TOP_PERCENT } from './assets/layers.js'
 import { locationBarContract } from './location-bar.contract.js'
 
 export interface LocationBarProps {
-  address?: string
-  site?: string
+  /** 收货地址文案。必填——Track C（fix-wave.md）之前有一个 ddds 示例默认值，调用方忘记传时会
+   * 静默展示一个看起来真实的地址，掩盖"这里少传了数据"这个问题（见 rules.md「决策：移除
+   * address/site 的默认值」） */
+  address: string
+  /** 站点名称文案，展示在地址右侧的半透明胶囊里。必填，理由同 address */
+  site: string
   /** CONVENTIONS.md §2：单一点击目标统一按 on<Target>Press 命名，原名 onAddressClick */
   onAddressPress?: () => void
   /** CONVENTIONS.md §2：单一点击目标统一按 on<Target>Press 命名，原名 onMessageClick */
@@ -47,8 +52,8 @@ const markers = componentMarkers(locationBarContract)
  * 见 rules.md「决策：福利中心图形简化」），不是可选交互点，不用 `OptionalPressable`。
  */
 export function LocationBar({
-  address = '张建创业工坊',
-  site = '唐镇站',
+  address,
+  site,
   onAddressPress,
   onMessagePress,
   addressPrefixLabel = DEFAULT_ADDRESS_PREFIX_LABEL,
@@ -82,11 +87,7 @@ export function LocationBar({
             遮罩 → inner 蔬果插画），不再是"渐变圆 + Icon(Gift)"的简化占位——见 rules.md「决策：
             福利中心图形」。 */}
         <div aria-hidden className="relative shrink-0" style={{ width: vars.size['24'], height: vars.size['24'] }}>
-          {WELFARE_LAYERS.map((layer, index) => (
-            <div key={index} style={{ position: 'absolute', inset: layer.inset }}>
-              <img src={layer.src} alt="" aria-hidden style={{ display: 'block', width: '100%', height: '100%' }} />
-            </div>
-          ))}
+          <LayeredImage layers={WELFARE_LAYERS} />
           <span
             className="absolute whitespace-nowrap"
             style={{

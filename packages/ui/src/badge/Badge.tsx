@@ -77,7 +77,7 @@ export function Badge({
   count,
   max = 99,
   showZero = false,
-  text = '标签',
+  text,
   bordered = false,
   'aria-label': ariaLabelProp,
   className,
@@ -98,6 +98,10 @@ export function Badge({
   }
 
   if (type === 'text') {
+    // Track C（fix-wave.md）：不再用默认文案"标签"掩盖调用方忘记传 text 的情况——与 count 类型
+    // 未传 count 时不渲染（第 127 行）对称，text 类型未传 text 时同样不渲染，而不是显示一个和业务
+    // 无关的占位字符串。
+    if (text == null) return null
     const style: CSSProperties = {
       font: LABEL_TEXT[size],
       paddingLeft: TEXT_PADDING_LEFT[size],

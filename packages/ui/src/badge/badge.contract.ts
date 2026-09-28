@@ -49,7 +49,7 @@ export const badgeContract = defineContract({
     }),
     text: z.string().optional().meta({
       label: '文字内容',
-      description: 'type="text" 时显示的文字，如"上新啦"；默认"标签"',
+      description: 'type="text" 时显示的文字，如"上新啦"；不传则不渲染（Track C：不再用默认文案掩盖缺失数据，与 count 类型不传 count 时的行为对称）',
     }),
     bordered: z.boolean().optional().meta({
       label: '描边',

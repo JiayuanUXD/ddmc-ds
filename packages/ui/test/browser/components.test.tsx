@@ -950,31 +950,35 @@ describe('LocationBar 交互', () => {
   // 从可见内容（视觉隐藏的"收货地址："前缀 + 地址文案 + 站点文案）算出——按正则匹配地址文案，
   // 断言"名称包含地址"，不依赖具体拼接出的完整字符串（浏览器合并空白的方式不是这里要测的东西）。
   const ADDRESS_NAME = /张建创业工坊/
+  // Track C（fix-wave.md）：address/site 改为必填 prop 后，测试不能再靠不传参数借用组件默认值——
+  // 这两个常量就是原来那对默认值，显式传给下面每一个 <LocationBar>，画面/断言与改之前完全一致。
+  const ADDRESS = '张建创业工坊'
+  const SITE = '唐镇站'
 
   it('点击地址区域触发 onAddressPress', async () => {
     const onAddressPress = vi.fn()
-    const screen = await render(<LocationBar onAddressPress={onAddressPress} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={onAddressPress} />)
     await screen.getByRole('button', { name: ADDRESS_NAME }).click()
     expect(onAddressPress).toHaveBeenCalledTimes(1)
   })
 
   it('聚焦地址区域后按 Enter 触发 onAddressPress（原生 button 天生可聚焦、可键盘激活）', async () => {
     const onAddressPress = vi.fn()
-    const screen = await render(<LocationBar onAddressPress={onAddressPress} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={onAddressPress} />)
     ;(screen.getByRole('button', { name: ADDRESS_NAME }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
     expect(onAddressPress).toHaveBeenCalledTimes(1)
   })
 
   it('无障碍名称包含可见地址文案（WCAG 2.5.3 label-in-name）', async () => {
-    const screen = await render(<LocationBar onAddressPress={() => {}} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} />)
     const name = screen.getByRole('button', { name: ADDRESS_NAME }).element().getAttribute('aria-label')
     // 不应该再有单独的 aria-label 覆盖；这里再次确认属性本身缺席，名称完全来自内容
     expect(name).toBeNull()
   })
 
   it('没有 onAddressPress 时地址区域不是按钮，也不能被聚焦', async () => {
-    const screen = await render(<LocationBar />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} />)
     await expect.element(screen.getByRole('button', { name: ADDRESS_NAME })).not.toBeInTheDocument()
     const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
     const holder = icon.parentElement as HTMLElement
@@ -984,18 +988,18 @@ describe('LocationBar 交互', () => {
 
   it('点击消息图标触发 onMessagePress', async () => {
     const onMessagePress = vi.fn()
-    const screen = await render(<LocationBar onMessagePress={onMessagePress} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onMessagePress={onMessagePress} />)
     await screen.getByRole('button', { name: '消息' }).click()
     expect(onMessagePress).toHaveBeenCalledTimes(1)
   })
 
   it('没有 onMessagePress 时消息图标不是按钮', async () => {
-    const screen = await render(<LocationBar />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} />)
     await expect.element(screen.getByRole('button', { name: '消息' })).not.toBeInTheDocument()
   })
 
   it('福利中心装饰图形不可交互：aria-hidden，显式 focus() 后不会成为 activeElement', async () => {
-    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />)
     const decoration = screen.container.querySelector('[aria-hidden]') as HTMLElement
     expect(decoration).toBeTruthy()
     decoration.focus()
@@ -1005,7 +1009,7 @@ describe('LocationBar 交互', () => {
   it('触控热区：地址区域（hit-area-min-y）与消息图标（hit-area-min）的真实可交互元素都至少 44×44', async () => {
     const screen = await render(
       <div style={PROBE_WRAPPER_STYLE}>
-        <LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />
+        <LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />
       </div>,
     )
     const min = touchMinPx()
@@ -1016,7 +1020,7 @@ describe('LocationBar 交互', () => {
   })
 
   it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
-    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
+    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />)
     const min = touchMinPx()
     const addressBox = verticalOnlyHitBox(screen.getByRole('button', { name: ADDRESS_NAME }).element(), min)
     const messageBox = symmetricHitBox(screen.getByRole('button', { name: '消息' }).element(), min)

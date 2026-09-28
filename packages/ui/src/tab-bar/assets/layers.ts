@@ -10,6 +10,8 @@
 // - ddds 源码本来就是百分比 inset 的（首页/分类/吃什么/购物车/我的），原样照抄，file:line 见各条注释；
 // - ddds 源码是绝对像素定位的（榜单、AI 文字），按控制方裁决换算成"像素 ÷ 容器边长 × 100"，
 //   四舍五入到 4 位小数，注释里写清楚换算前的像素来源。
+import type { LayeredImageLayer } from '../../layered-image.js'
+import type { TabBarIconAssetKey } from './icon-asset-keys.js'
 import aiCircleSrc from './ai-circle.svg'
 import aiTextSrc from './ai-text.svg'
 import cartDefaultSrc from './cart-default.svg'
@@ -32,15 +34,14 @@ import mineSelUnionSrc from './mine-sel-union.svg'
 import rankDefaultSrc from './rank-default.svg'
 import rankSelectedSrc from './rank-selected.svg'
 
-/** `iconAsset` 支持的 6 个标准 tab，对应 ddds `底部导航/assets/` 里能精确复刻的那一套（榜单也在内——
- * 它虽然是"整张拼死的图"而不是分层，但同样有独立的 default/selected 两张资产）。 */
-export type TabBarIconAssetKey = 'home' | 'category' | 'eat' | 'rank' | 'cart' | 'mine'
+// Track C（fix-wave.md）：TabBarIconAssetKey 单一来源到 icon-asset-keys.ts（不含 .svg 导入，
+// tab-bar.contract.ts 的 zod enum 也从那边取，不再各自维护一份同样的 6 个键名）；这里重新导出，
+// TabBar.tsx 继续 `import type { TabBarIconAssetKey } from './assets/layers.js'` 不用改路径。
+export type { TabBarIconAssetKey } from './icon-asset-keys.js'
 
-export interface TabBarAssetLayer {
-  src: string
-  /** CSS `inset` 简写（1~4 段百分比），与 ddds LayerImg 的 `inset` 参数同一种写法 */
-  inset: string
-}
+/** 与 `LayeredImageLayer`（`src/layered-image.tsx`）结构相同，取本地别名只是让本文件的类型签名读起来
+ * 是"tab bar 自己的层"，不强制调用方知道这个类型来自共享模块。 */
+export type TabBarAssetLayer = LayeredImageLayer
 
 export interface TabBarIconAssetSpec {
   /** 对应 ddds 每个图标外层容器是否 `overflow:hidden`——除"吃什么"以外都是 true（Part B 已核实：

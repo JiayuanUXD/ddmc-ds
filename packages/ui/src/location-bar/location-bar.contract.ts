@@ -11,13 +11,13 @@ export const locationBarContract = defineContract({
   source: 'packages/ui/src/location-bar',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '22716:7743' },
   props: z.object({
-    address: z.string().optional().meta({
+    address: z.string().meta({
       label: '收货地址',
-      description: '默认"张建创业工坊"（ddds 组件自身的示例默认值）；单行展示，超出宽度用省略号截断',
+      description: '必填；单行展示，超出宽度用省略号截断。Track C：移除了 ddds 示例默认值——不传会静默展示一个看起来真实的地址，掩盖调用方忘记传数据的问题',
     }),
-    site: z.string().optional().meta({
+    site: z.string().meta({
       label: '站点名称',
-      description: '默认"唐镇站"（ddds 组件自身的示例默认值），展示在地址右侧的半透明胶囊里',
+      description: '必填，展示在地址右侧的半透明胶囊里。Track C：移除了 ddds 示例默认值，理由同 address',
     }),
     addressPrefixLabel: z.string().optional().meta({
       label: '地址无障碍前缀',
@@ -37,11 +37,11 @@ export const locationBarContract = defineContract({
     },
   ],
   variants: [
-    { name: 'default', label: '默认（ddds 示例地址/站点）', props: {} },
+    { name: 'default', label: '默认（ddds 示例地址/站点）', props: { address: '张建创业工坊', site: '唐镇站' } },
     {
       name: 'long-address',
       label: '超长地址（截断）',
-      props: { address: '上海市浦东新区世纪大道1000号张江高科技园区创业工坊大厦A座' },
+      props: { address: '上海市浦东新区世纪大道1000号张江高科技园区创业工坊大厦A座', site: '唐镇站' },
     },
   ],
 })

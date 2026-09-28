@@ -2,8 +2,11 @@ import { z } from 'zod'
 import { badgeDataSchema } from '../badge/badge.contract.js'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
-
-const ICON_ASSET_KEYS = ['home', 'category', 'eat', 'rank', 'cart', 'mine'] as const
+// Track C（fix-wave.md、final-review.md minor）：单一来源到 assets/icon-asset-keys.ts，不再在这里
+// 手写一份跟 assets/layers.ts 的 TabBarIconAssetKey 重复的字面量数组——那份文件专门不含任何 .svg
+// 导入，可以安全地被这个契约文件（node-safe 的 @ddmc-ds/ui/contracts 入口会加载它）导入，见该文件
+// 顶部注释。
+import { ICON_ASSET_KEYS } from './assets/icon-asset-keys.js'
 
 /** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
 export const tabBarOnChangePayload = z.object({ key: z.string().meta({ label: '选中的 tab 标识' }) })

@@ -61,9 +61,9 @@ describe('Badge', () => {
       expect(html).toContain('上新啦')
     })
 
-    it('未传 text 时使用默认文案"标签"（与 ddds 徽标默认值一致）', () => {
+    it('Track C：未传 text 时不渲染（不再有掩盖缺失数据的默认文案"标签"，与 count 类型未传 count 时的行为对称）', () => {
       const html = renderToStaticMarkup(<Badge type="text" />)
-      expect(html).toContain('标签')
+      expect(html).toBe('')
     })
   })
 
