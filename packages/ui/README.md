@@ -37,12 +37,23 @@ DDMC 设计系统的基础组件包。三个入口：
   内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
   断言的就是这个前提。
 
-## 浏览器测试约定：antd-mobile 封装组件的测试放独立文件
+## 浏览器测试约定：antd-mobile 封装组件的既有独立测试文件（不再强制新组件遵守）
 
 antd-mobile 的 ESM 入口（`es/index.js` 第 1 行 `import './global'`）会向整个页面注入全局样式
 （`es/global/global.css` 给 `body` 设置 `color`/`font-size`/`font-family`）。Vitest 浏览器模式里同一个
 测试文件共享一个页面，一旦某个用例渲染过 antd-mobile 组件，同文件里其它纯自研组件的截图基准就可能
-随机测不准。因此封装 antd-mobile 的组件（`Sheet`、`Toast`、`Swiper`、`ImageViewer`、`InfiniteScroll`
-等）的浏览器测试必须放在自己的测试文件里（参照 `test/browser/swiper.test.tsx`、
-`test/browser/infinite-scroll.test.tsx`、`test/browser/overlays.test.tsx`），不要加进
-`test/browser/components.test.tsx` 这个自研组件共享的文件（阶段 3 任务 13b 实测复现并据此拆分）。
+随机测不准（阶段 3 任务 13b 实测复现）——`Sheet`、`Toast`、`Swiper`、`ImageViewer`、`InfiniteScroll`
+的浏览器测试因此各自放进了独立的测试文件（`test/browser/swiper.test.tsx`、
+`test/browser/infinite-scroll.test.tsx`、`test/browser/overlays.test.tsx`），没有加进
+`test/browser/components.test.tsx` 这个自研组件共享的文件。
+
+**阶段 3 修复轮 Track E 已经收口了这个根因**：`src/styles.css` 现在用 `:root body { font: ...;
+color: ... }`（特指性高于 antd 裸 `body` 规则）显式声明 DS 自己的正文排版，取自 `text.standard.14`/
+`color.text.primary` token——不管当前页面有没有加载过 antd 的全局样式，最终渲染出的正文排版都收敛
+成同一份 token 取值，"混进一个 antd 组件就会让同文件里其它截图跟着抖"这个问题不再成立。**这条约定
+（原 `component-standard.md` 规则 11）已经退休**：新的 antd-mobile 封装组件不再强制要求开独立测试
+文件，可以按可读性/关注点分离自行决定放哪。上面列出的 3 个既有独立文件（`overlays.test.tsx` 一个
+文件里覆盖 `Sheet`/`Toast`/`Dialog`/`Menu`/`ImageViewer` 5 个契约）保留原状（迁移回
+`components.test.tsx` 不在 Track E 范围内），`components.test.tsx` 的截图循环现在从
+`packages/ui/src/contracts.ts` 派生，仍然靠一份手工登记的"这几个契约的截图在别的文件里"清单
+（`test/screenshot-registry.ts`）排除这 3 个文件已经覆盖的契约，避免同一个契约截两次。

@@ -1,53 +1,27 @@
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { badgeDemos } from '../../src/badge/index.js'
 import { Button } from '../../src/button/Button.js'
-import { buttonDemos } from '../../src/button/index.js'
 import { CartButton } from '../../src/cart-button/CartButton.js'
-import { cartButtonDemos } from '../../src/cart-button/index.js'
 import { Cell } from '../../src/cell/Cell.js'
-import { cellDemos } from '../../src/cell/index.js'
-import { frenzyPriceTagDemos } from '../../src/frenzy-price-tag/index.js'
-import { homeIndicatorDemos } from '../../src/home-indicator/index.js'
-import { iconDemos } from '../../src/icon/index.js'
-import { Input } from '../../src/input/Input.js'
-import { inputDemos } from '../../src/input/index.js'
-import { Keyboard } from '../../src/keyboard/Keyboard.js'
-import { keyboardDemos } from '../../src/keyboard/index.js'
-import { LocationBar } from '../../src/location-bar/LocationBar.js'
-import { locationBarDemos } from '../../src/location-bar/index.js'
-import { navBarDemos } from '../../src/nav-bar/index.js'
-import { Notification } from '../../src/notification/Notification.js'
-import { notificationDemos } from '../../src/notification/index.js'
-import { NoticeBar } from '../../src/notice-bar/NoticeBar.js'
-import { noticeBarDemos } from '../../src/notice-bar/index.js'
-import { Pressable } from '../../src/pressable/Pressable.js'
-import { pressableDemos } from '../../src/pressable/index.js'
-import { priceTextTagDemos } from '../../src/price-text-tag/index.js'
-import { productImageTagDemos } from '../../src/product-image-tag/index.js'
-import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
-import { quantityControlDemos } from '../../src/quantity-control/index.js'
-import { SegmentedFilter } from '../../src/segmented-filter/SegmentedFilter.js'
-import { segmentedFilterDemos } from '../../src/segmented-filter/index.js'
-import { SelectButton } from '../../src/select-button/SelectButton.js'
-import { selectButtonDemos } from '../../src/select-button/index.js'
-import { SelectButtonOption } from '../../src/select-button/SelectButtonOption.js'
-import { squircleDemos } from '../../src/squircle/index.js'
-import { statusBarDemos } from '../../src/status-bar/index.js'
-import { Stepper } from '../../src/stepper/Stepper.js'
-import { stepperDemos } from '../../src/stepper/index.js'
-import { Switch } from '../../src/switch/Switch.js'
-import { switchDemos } from '../../src/switch/index.js'
-import { TabBar } from '../../src/tab-bar/TabBar.js'
-import { tabBarDemos } from '../../src/tab-bar/index.js'
-import { Tabs } from '../../src/tabs/Tabs.js'
-import { tabsDemos } from '../../src/tabs/index.js'
-import { tagDemos } from '../../src/tag/index.js'
-import { TextArea } from '../../src/text-area/TextArea.js'
-import { textAreaDemos } from '../../src/text-area/index.js'
-import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
+import { contracts, demos } from '../../src/index.js'
+import { Input } from '../../src/input/Input.js'
+import { Keyboard } from '../../src/keyboard/Keyboard.js'
+import { LocationBar } from '../../src/location-bar/LocationBar.js'
+import { Notification } from '../../src/notification/Notification.js'
+import { NoticeBar } from '../../src/notice-bar/NoticeBar.js'
+import { Pressable } from '../../src/pressable/Pressable.js'
+import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
+import { SegmentedFilter } from '../../src/segmented-filter/SegmentedFilter.js'
+import { SelectButton } from '../../src/select-button/SelectButton.js'
+import { SelectButtonOption } from '../../src/select-button/SelectButtonOption.js'
+import { Stepper } from '../../src/stepper/Stepper.js'
+import { Switch } from '../../src/switch/Switch.js'
+import { TabBar } from '../../src/tab-bar/TabBar.js'
+import { Tabs } from '../../src/tabs/Tabs.js'
+import { TextArea } from '../../src/text-area/TextArea.js'
+import { ANTD_WRAPPER_SCREENSHOT_FILES } from '../screenshot-registry.js'
 import { boxesOverlap, expectHitBoxHits, pinnedHitBox, PROBE_WRAPPER_STYLE, symmetricHitBox, touchMinPx, verticalOnlyHitBox } from '../touch-target.js'
 
 describe('Button 交互', () => {
@@ -1370,46 +1344,58 @@ describe('Keyboard（仅用于原型示意：task-13-rulings.md 13a 裁决 6）'
   })
 })
 
-const demoSets: Array<[string, Demo[]]> = [
-  ['button', buttonDemos],
-  ['pressable', pressableDemos],
-  ['tag', tagDemos],
-  ['title-tag', titleTagDemos],
-  ['product-image-tag', productImageTagDemos],
-  ['frenzy-price-tag', frenzyPriceTagDemos],
-  ['price-text-tag', priceTextTagDemos],
-  ['cell', cellDemos],
-  ['nav-bar', navBarDemos],
-  ['notice-bar', noticeBarDemos],
-  ['notification', notificationDemos],
-  ['status-bar', statusBarDemos],
-  ['home-indicator', homeIndicatorDemos],
-  ['icon', iconDemos],
-  ['squircle', squircleDemos],
-  ['badge', badgeDemos],
-  ['cart-button', cartButtonDemos],
-  ['quantity-control', quantityControlDemos],
-  ['stepper', stepperDemos],
-  ['select-button', selectButtonDemos],
-  ['switch', switchDemos],
-  ['tab-bar', tabBarDemos],
-  ['location-bar', locationBarDemos],
-  ['tabs', tabsDemos],
-  ['segmented-filter', segmentedFilterDemos],
-  ['input', inputDemos],
-  ['text-area', textAreaDemos],
-  ['keyboard', keyboardDemos],
-]
+// Track E（final-review.md I8：「截图列表手工维护」「1209 行注释声称新契约自动被纳入，实际不是」）：
+// 以前这里是一份手写的 [kebabName, demos] 数组——28 个条目、28 行 `import { xDemos } from
+// '../../src/x/index.js'`，新增一个契约必须记得同时改两处，忘了改不会有任何测试变红（旧注释「以后
+// 新增契约都会自动被纳入截图基准」是假的，components.test.tsx 原 1209 行）。改成直接从 `contracts`
+// 派生：`contracts`（`../../src/index.js`，与 `packages/ui/src/contracts.ts` 是同一份数组）是
+// node-safe 清单生成脚本、`pnpm manifest`、页面校验器都依赖其完整性的注册表，新组件不登记进去，
+// `pnpm manifest`/`check:pages` 等一大票既有测试早就会先坏掉——这里复用同一个事实来源，因此这次
+// 「新增契约自动被纳入截图基准」的说法是真的。
+//
+// `ANTD_WRAPPER_SCREENSHOT_FILES`（`../screenshot-registry.js`）是唯一还需要手工列出的例外：这
+// 7 个契约的组件用到 antd-mobile（通过 `DeviceProvider`/`Sheet`/`Toast` 等），各自在
+// `overlays.test.tsx`/`swiper.test.tsx`/`infinite-scroll.test.tsx` 起了自己的截图循环——单一来源，
+// `screenshot-completeness.test.ts` 从同一个文件 import，不再各自维护一份列表，见该文件顶部注释。
+const demoSets: Array<[string, Demo[]]> = contracts
+  .filter((contract) => !(contract.name in ANTD_WRAPPER_SCREENSHOT_FILES))
+  .map((contract) => [contract.source.split('/').at(-1)!, demos[contract.name] ?? []])
 
-// final-fix E3（架构方案 §5.5「每个示例自动截图」）：以前只截每个契约的第一个示例，现在遍历每个
-// 契约的每一个示例——新增示例、以后新增契约都会自动被纳入截图基准，不需要再手动往数组里加一行。
-// Icon、Squircle 之前完全没有基准图（不在旧的手写数组里），这里一并补上。
 describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
-  for (const [kebabName, demos] of demoSets) {
-    for (const demo of demos) {
+  for (const [kebabName, demoList] of demoSets) {
+    for (const demo of demoList) {
       it(`${kebabName}：${demo.name}`, async () => {
         await page.viewport(375, 812)
-        const screen = await render(<>{demo.render()}</>)
+        // Track E（final-review.md I7，「Button flake」）：screenshot 的目标（`screen.locator`指向
+        // vitest-browser-react 自动创建的外层 container，一个普通 block `<div>`）如果直接包一个
+        // 内联级的 demo 根节点（比如 `Button`/`Tag`/`Badge` 这类根元素是裸 `<button>`/`<span>`、
+        // 没有自己的 `display:block` 的组件），container 给这个内联级子节点排版时会按 CSS2.1 §10.8
+        // 起一个"支柱"（strut：一个用容器自己继承来的 font/line-height 撑出来的、内容为空的占位
+        // 行内盒）——支柱的高度只取决于 container 继承到的 line-height，跟 demo 根节点自己的盒子
+        // 无关；container 是否曾经 import 过 antd-mobile（body 的 font-size 13px vs 浏览器默认
+        // 16px）会改变这个继承值，进而让 container 的 auto 高度跟着抖几像素，即使 demo 根节点自己
+        // 的渲染结果一像素不差（fix-wave.md 点名的"Button flake"正是这个支柱的高度在变，不是
+        // Button 组件本身在变）。
+        //
+        // 修复：包一层显式 `lineHeight: 0` 的 `<div>`——支柱的高度定义直接取自这个新容器"自己"的
+        // line-height（不是从 body 继承来的那个可变值），钉死成 0 后，支柱对行盒高度的贡献恒为
+        // 0（半行距公式 `(line-height − 字体自然行高) / 2` 在 `line-height:0` 时变成一个很大的
+        // 负值，行盒最终高度由 demo 根节点自己的盒子决定，支柱不再贡献任何高度），因此不管 body 的
+        // line-height/font-size 环境如何，这层支柱都不再是一个变量——与上面 `styles.css` 的
+        // `:root body` 规则互为补充：body 规则负责"两边环境最终收敛成同一份排版值"，这层
+        // `lineHeight: 0` 负责"即使还没收敛，body 的 line-height 也不会经由支柱泄漏进截图尺寸"。
+        //
+        // 特意不用 `display:flex`（flex 容器同样能消灭支柱，因为 flex 会把全部子节点"块级化"、
+        // 不再产生行内格式化上下文）：flex 容器同时会把 `align-items` 的默认值 `stretch` 套用到
+        // 每个子节点——`Button`/`Tag`/`Badge` 这类根节点没有自己的 `width`（原本作为 inline-block
+        // 靠"收缩到内容"取宽度）会被拉伸到跟容器一样宽（375px 的整条通栏），实测
+        // `button-primary-medium` 会从一个左对齐的窄"购买"胶囊变成撑满整行的绿色横条——这不是
+        // strut 的问题，是 flex 布局本身对"没有显式宽度的子节点"的处理方式，跟`Input`/`StatusBar`/
+        // `Notification` 这类没有显式 `w-full`、纯靠 block 布局"自动填满"取得全宽的组件形成正面
+        // 冲突（`align-items:flex-start` 能保住前者但会反过来把后者缩窄）。保留 `<div>` 的默认
+        // `display:block` 不变，只加一个不参与布局宽度计算的 `lineHeight`，两类组件的宽度行为都
+        // 不受影响。
+        const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })
     }

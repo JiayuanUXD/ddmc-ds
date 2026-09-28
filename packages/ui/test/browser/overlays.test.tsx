@@ -1015,7 +1015,9 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of sheetDemos) {
     it(`sheet：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
+      // describe block 顶部注释。
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`sheet-${demo.name}`)
     })
   }
@@ -1023,7 +1025,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of toastDemos) {
     it(`toast：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       // Toast.show() 是 antd-mobile 的命令式调用，挂载到设备容器是在 React 提交之外发生的一步；
       // 等契约标记出现在 DOM 里再截图，避免偶发截到还没挂载完成的空白帧（Sheet 走 Popup 的常规
       // React 渲染路径，没有这个时序问题，不需要这一步）。用 expect.poll + 原生 querySelector
@@ -1037,10 +1039,31 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   // 传送到设备容器，走的是常规 React 渲染路径（不是 antd-mobile 的命令式 API），跟 Sheet 同样不需要
   // Toast 那条 expect.poll 等待步骤。示例（demos.tsx）本身已经把 visible 固定传 true，渲染出来就是
   // 打开态；焦点移入等副作用发生在同一个 effect 时序里，不影响截图的视觉稳定性。
+  //
+  // Track E controller 追加范围：`dialog：multi-actions` 是 Track C 发现的一个预置 flaky 截图
+  // （fix-wave-report.md Track C 第 9 节：偶发 1000 像素差异，出现在"取消"按钮描边附近，还原到
+  // Track C 之前的 Dialog.tsx 依然复现，判定与 Track C 无关，但也没有根治）。诊断（本轮）：Dialog
+  // 打开时用 `useOverlayFocus` 对 `actions` 里最后一个按钮（`multi-actions` 示例是"取消"，见
+  // dialog.demos.tsx）调用程序化 `.focus()`；`Pressable`/`OptionalPressable`
+  // （packages/ui/src/pressable/Pressable.tsx）是裸 `<button>`，没有任何自定义 `:focus`/
+  // `:focus-visible` 样式，完全依赖 Chromium 的 UA 默认描边——而 `:focus-visible` 对"程序化
+  // focus() 该不该显示描边"的判定依据当前输入模态（上一次是键盘还是指针交互），在 Vitest 浏览器
+  // 模式共享同一个页面上下文运行一整个文件的多个 `it()` 时，这个模态状态会跨用例遗留、不由单个
+  // 测试自己决定——同一个道理在 Track C 报告里也复现过一次（Sheet 关闭按钮的描边在 ui/blocks
+  // 两个环境里不一致）。已提交的基线是"不带描边"（多次重跑稳定通过的状态），修复：截图前用一次
+  // 真实的、Playwright 派发的鼠标点击（`userEvent.click`，不是未受信任的 `dispatchEvent`）点在
+  // 遮罩上——点遮罩不会移动焦点（遮罩没有 tabindex，不是可聚焦元素，浏览器不会把焦点从已聚焦的
+  // 按钮上挪开），但会把当前输入模态显式钉死成"指针"，`:focus-visible` 会据此把已聚焦按钮上的
+  // 描边（如果因为遗留的键盘模态而出现）retroactively 去掉——不依赖这次运行之前发生过什么，因此
+  // 是确定性的。对 `hasCustomContent`（`children`）的示例同样安全：点遮罩在这种结构下是显式
+  // no-op（`handleMaskClick` 的 `if (hasCustomContent) return`），且文本输入框的描边不受输入
+  // 模态影响（WHATWG/浏览器对可编辑控件的 `:focus-visible` 判定不看模态，一律显示），不会被误清除。
   for (const demo of dialogDemos) {
     it(`dialog：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+      const mask = document.querySelector('[data-ddmc-dialog-mask]')
+      if (mask) await userEvent.click(mask, { position: { x: 4, y: 4 } })
       await expect.element(screen.locator).toMatchScreenshot(`dialog-${demo.name}`)
     })
   }
@@ -1048,7 +1071,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of menuDemos) {
     it(`menu：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}`)
     })
   }
@@ -1058,7 +1081,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of imageViewerDemos) {
     it(`image-viewer：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}`)
     })
   }

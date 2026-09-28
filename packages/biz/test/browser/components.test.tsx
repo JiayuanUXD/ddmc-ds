@@ -2,11 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { AddToCartBar } from '../../src/add-to-cart-bar/AddToCartBar.js'
-import { addToCartBarDemos } from '../../src/add-to-cart-bar/index.js'
+import { contracts, demos } from '../../src/index.js'
 import { CouponCard } from '../../src/coupon-card/CouponCard.js'
-import { couponCardDemos } from '../../src/coupon-card/index.js'
-import { mindBeltDemos } from '../../src/mind-belt/index.js'
-import { priceDemos } from '../../src/price/index.js'
 import type { Demo } from '@ddmc-ds/ui'
 
 describe('AddToCartBar 交互', () => {
@@ -102,12 +99,10 @@ describe('CouponCard', () => {
   })
 })
 
-const demoSets: Array<[string, Demo[]]> = [
-  ['price', priceDemos],
-  ['mind-belt', mindBeltDemos],
-  ['coupon-card', couponCardDemos],
-  ['add-to-cart-bar', addToCartBarDemos],
-]
+// Track E（final-review.md I8）：以前是一份手写的 4 项数组，新增契约容易忘记同步；`contracts`
+// （`../../src/contracts.ts`，`pnpm manifest`/`check:pages` 依赖其完整性）已经是权威登记表，这里
+// 直接派生。
+const demoSets: Array<[string, Demo[]]> = contracts.map((c) => [c.source.split('/').at(-1)!, demos[c.name] ?? []])
 
 /**
  * price/coupon-card 用到 DdmcSans 价格字体（阶段 1 任务 2）。`document.fonts.ready` 不够用——它只等
@@ -133,13 +128,17 @@ async function ensurePriceFontLoaded(): Promise<void> {
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个契约的每一个示例，不是只截固定的
 // 第一个——原来单独为 coupon-card「会员券·已膨胀」加的一条用例现在被这个循环自然覆盖，不需要再
-// 单独写。
+// 单独写。Track E（final-review.md I8）：`demoSets` 现在从 `contracts` 派生，新契约自动被纳入。
 describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
-  for (const [kebabName, demos] of demoSets) {
-    for (const demo of demos) {
+  for (const [kebabName, demoList] of demoSets) {
+    for (const demo of demoList) {
       it(`${kebabName}：${demo.name}`, async () => {
         await page.viewport(375, 812)
-        const screen = await render(<>{demo.render()}</>)
+        // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
+        // describe block 顶部注释——`lineHeight: 0` 消灭 container 与内联级 demo 根节点之间的
+        // "支柱"，让截图尺寸不再受 body 是否加载过 antd-mobile 全局排版影响；不用 flex（会拉伸
+        // 没有显式宽度的子节点）。
+        const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
         await ensurePriceFontLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })

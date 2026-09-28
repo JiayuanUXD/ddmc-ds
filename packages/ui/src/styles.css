@@ -26,6 +26,32 @@
 @source '../../biz/src';
 @source '../../blocks/src';
 
+/* 正文排版收敛（Track E，final-review.md I7，CONVENTIONS.md §12）：antd-mobile 的 ESM 入口
+ * （`es/index.js` 第一行 `import './global'`）会给当前页面无条件注入 `es/global/global.css`，
+ * 其中 `body { color: var(--adm-color-text); font-size: var(--adm-font-size-main); font-family:
+ * var(--adm-font-family) }` 解析成 `#333333`/`13px`/系统字体栈。这份样式只在“这个页面/这个 Vitest
+ * 浏览器测试文件曾经 import 过 antd-mobile”时才会出现——`packages/ui/test/browser/components.test.tsx`
+ * 这个纯自研组件共享文件从不 import antd-mobile，因此运行在浏览器默认排版（16px、正常行高、UA
+ * 默认字体栈）下；`overlays.test.tsx`/`swiper.test.tsx`/`infinite-scroll.test.tsx`（antd 封装组件
+ * 专属文件）与 biz/blocks/docs/export（任何页面只要渲染过一个用到 DeviceProvider 的组件就会连带
+ * 触发）则运行在 antd 的 13px/#333333 下——同一批组件因为“这次渲染是否路过 antd”而在测试里量出不同
+ * 的正文排版，是截图基准在 ui 自身文件与 biz/blocks/docs/export 之间出现差异的根因之一。
+ *
+ * 用 `:root body`（特指性 (0,1,1)）显式声明 DS 自己的正文排版，高于 antd 裸 `body`（(0,0,1)）——
+ * 不依赖两条规则谁的源码顺序在后面，不管这个环境有没有加载过 antd 的全局样式，最终渲染出的正文
+ * 排版都收敛成同一份 DS token 取值，从根上让“是否 import 过 antd-mobile”不再是一个会影响像素的
+ * 变量。取 `text.standard.14`（语义文字样式，`$description`："正文、说明等通用文字"——仓库里语义
+ * 最贴近网页 body 默认文字的一档）与 `color.text.primary`：`font` 简写属性一次性设置
+ * font-family/font-size/line-height/font-weight（`--text-standard-14` 编译产物本身就是完整的
+ * `font` 简写值，见 `packages/tokens/dist/tokens.css`），`color` 单独设置（`font` 简写不包含
+ * color）。没有任何组件自己声明 `type-*`/`text-*` 工具类时才会真正吃到这条规则（继承链的最外层
+ * 兜底值），本仓库目前没有发现依赖“继承自 body、自己不设排版”的组件——详见 fix-wave-report.md
+ * Track E 的基线变化章节。 */
+:root body {
+  font: var(--text-standard-14);
+  color: var(--color-text-primary);
+}
+
 /* 触控热区（CONVENTIONS.md §8）：给一个可见尺寸小于 size.touch.min（44px）的可交互元素叠一个
  * 居中/靠边的透明 ::before，用 `max(100%, var(--size-touch-min))` 把命中盒撑到至少 44px——
  * `100%` 由浏览器按宿主元素实际渲染尺寸解析，不需要任何 JS 常量复述"这个图标是 16px"这类会跟渲染

@@ -2,18 +2,16 @@ import type { Demo } from '@ddmc-ds/ui'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { blocks, demoBlockContext, demos, templates } from '../../src/index.js'
+import { blocks, contracts, demoBlockContext, demos, templateContracts, templates } from '../../src/index.js'
 
-const blockDemoSets: Array<[string, Demo[]]> = [
-  ['product-gallery', demos.ProductGallery!],
-  ['product-summary', demos.ProductSummary!],
-  ['promo-bar', demos.PromoBar!],
-  ['service-bar', demos.ServiceBar!],
-  ['bottom-action-bar', demos.BottomActionBar!],
-  ['price-estimate', demos.PriceEstimate!],
-  ['promo-activities', demos.PromoActivities!],
-  ['coupon-list', demos.CouponList!],
-]
+// Track E（final-review.md I8）：以前是一份手写的 8 项 [kebabName, demos] 数组，新增楼层容易忘记
+// 同步。`contracts`（`../../src/contracts.ts`，`pnpm manifest`/`check:pages` 依赖其完整性）里
+// 混了楼层与骨架（两者共用 `layer:'block'`），骨架另外用 `template-secondary-`/`template-sheet-`
+// 前缀截图（见下面「骨架示例截图基准」），这里用 `templateContracts` 反查排除，剩下的就是楼层。
+const TEMPLATE_CONTRACT_NAMES = new Set(Object.values(templateContracts).map((t) => t.name))
+const blockDemoSets: Array<[string, Demo[]]> = contracts
+  .filter((c) => !TEMPLATE_CONTRACT_NAMES.has(c.name))
+  .map((c) => [c.source.split('/').at(-1)!, demos[c.name] ?? []])
 
 /**
  * price-estimate/product-summary/coupon-list 用到 DdmcSans 价格字体（阶段 1 任务 2）。
@@ -36,14 +34,18 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
-// final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个楼层/骨架的每一个示例，不是只截
-// 固定的第一个示例——新增示例、以后新增楼层都会自动被纳入截图基准。
+// Track E（final-review.md I8）：`blockDemoSets` 现在从 `contracts`+`demos` 派生（见上），新增
+// 楼层、新增示例都会自动被纳入这个循环，不需要再手动往数组里加一行——这次这句话是真的。
 describe('楼层示例截图基准（375 宽视口，每个契约的每个示例）', () => {
   for (const [kebabName, list] of blockDemoSets) {
     for (const demo of list) {
       it(`${kebabName}：${demo.name}`, async () => {
         await page.viewport(375, 812)
-        const screen = await render(<>{demo.render()}</>)
+        // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
+        // describe block 顶部注释——`lineHeight: 0` 让 container 与内联级 demo 根节点之间的
+        // "支柱"（CSS2.1 §10.8）恒为 0 高度，不再随 body 是否加载过 antd-mobile 的全局排版而抖动；
+        // 特意不用 flex（会把没有显式宽度的子节点拉伸到跟容器一样宽）。
+        const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
         await ensurePriceFontLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })
@@ -55,7 +57,7 @@ describe('骨架示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of demos.SecondaryTemplate!) {
     it(`secondary：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await ensurePriceFontLoaded()
       await expect.element(screen.locator).toMatchScreenshot(`template-secondary-${demo.name}`)
     })
@@ -64,7 +66,7 @@ describe('骨架示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of demos.SheetTemplate!) {
     it(`sheet：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}`)
     })
   }

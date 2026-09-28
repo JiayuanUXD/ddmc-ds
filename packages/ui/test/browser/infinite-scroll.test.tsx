@@ -119,7 +119,9 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   for (const demo of infiniteScrollDemos) {
     it(`infinite-scroll：${demo.name}`, async () => {
       await page.viewport(375, 812)
-      const screen = await render(<>{demo.render()}</>)
+      // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
+      // describe block 顶部注释。
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`infinite-scroll-${demo.name}`)
     })
   }
