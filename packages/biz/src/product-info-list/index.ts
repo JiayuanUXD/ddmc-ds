@@ -1,0 +1,5 @@
+export { ProductInfoList } from './ProductInfoList.js'
+export type { ProductInfoListProps, ProductInfoRow, ProductInfoValue } from './ProductInfoList.js'
+export { productInfoListContract } from './product-info-list.contract.js'
+export { productInfoListMeta } from './product-info-list.meta.js'
+export { demos } from './product-info-list.demos.js'

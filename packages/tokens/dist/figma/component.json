@@ -419,6 +419,140 @@
       }
     }
   },
+  "dingdong-features": {
+    "activity-button-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "活动入口按钮高度 18px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 33 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·活动入口按钮高度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/activity-button-height"
+        }
+      }
+    },
+    "activity-button-radius": {
+      "$type": "dimension",
+      "$value": "10.22px",
+      "$description": "活动入口按钮圆角 10.22px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 32 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·活动入口按钮圆角",
+          "provisional": false,
+          "figmaPath": "dingdong-features/activity-button-radius"
+        }
+      }
+    },
+    "logo-height": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "叮咚特色标题 Logo 高度 26px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·Logo高度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/logo-height"
+        }
+      }
+    },
+    "logo-width": {
+      "$type": "dimension",
+      "$value": "175px",
+      "$description": "叮咚特色标题 Logo 宽度 175px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·Logo宽度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/logo-width"
+        }
+      }
+    },
+    "tile-height": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "功能磁贴高度 85px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片高度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-height"
+        }
+      }
+    },
+    "tile-image-radius": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "功能磁贴图片圆角 4px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片图片圆角",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-image-radius"
+        }
+      }
+    },
+    "tile-image-size": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "功能磁贴图片尺寸 50px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片图片尺寸",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-image-size"
+        }
+      }
+    },
+    "tile-label-width": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "功能磁贴文案容器宽度 60px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 69 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片文案宽度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-label-width"
+        }
+      }
+    },
+    "tile-radius": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$description": "功能磁贴圆角 9px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 60 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片圆角",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-radius"
+        }
+      }
+    },
+    "tile-text-color": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "功能磁贴文案颜色 #1A1A1A，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 67 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片文案颜色",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-text-color"
+        }
+      }
+    },
+    "tile-width": {
+      "$type": "dimension",
+      "$value": "74px",
+      "$description": "功能磁贴宽度 74px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "叮咚特色·瓷片宽度",
+          "provisional": false,
+          "figmaPath": "dingdong-features/tile-width"
+        }
+      }
+    }
+  },
   "divider-title": {
     "diamond-radius": {
       "$type": "dimension",
@@ -2007,6 +2141,80 @@
       }
     }
   },
+  "product-info-list": {
+    "header-padding-bottom": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$description": "商品信息列表标题行下内边距 11px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 12 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标题行下内边距",
+          "provisional": false,
+          "figmaPath": "product-info-list/header-padding-bottom"
+        }
+      }
+    },
+    "label-line-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "商品信息列表标签行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标签行高",
+          "provisional": false,
+          "figmaPath": "product-info-list/label-line-height"
+        }
+      }
+    },
+    "label-width": {
+      "$type": "dimension",
+      "$value": "90px",
+      "$description": "商品信息列表左列参数名称宽度 90px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·左列名称宽度",
+          "provisional": false,
+          "figmaPath": "product-info-list/label-width"
+        }
+      }
+    },
+    "row-padding-bottom-with-border": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "商品信息列表带边框行底内边距 8px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·带边框行底内边距",
+          "provisional": false,
+          "figmaPath": "product-info-list/row-padding-bottom-with-border"
+        }
+      }
+    },
+    "row-padding-y": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$description": "商品信息列表行垂直内边距 9px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·行垂直内边距",
+          "provisional": false,
+          "figmaPath": "product-info-list/row-padding-y"
+        }
+      }
+    },
+    "title-line-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "商品信息列表标题行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 13 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标题行高",
+          "provisional": false,
+          "figmaPath": "product-info-list/title-line-height"
+        }
+      }
+    }
+  },
   "product-summary": {
     "attribute-lane-height": {
       "$type": "dimension",
@@ -3084,6 +3292,150 @@
     }
   },
   "today-frenzy": {
+    "brand-text-color": {
+      "$type": "color",
+      "$value": "#808080",
+      "$description": "品牌文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 122 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·品牌文字颜色",
+          "provisional": false,
+          "figmaPath": "today-frenzy/brand-text-color"
+        }
+      }
+    },
+    "countdown-digit-height": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$description": "倒计时数字框高度 15px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 22 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·倒计时框高度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/countdown-digit-height"
+        }
+      }
+    },
+    "countdown-digit-radius": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "倒计时数字框圆角 3px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 20 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·倒计时框圆角",
+          "provisional": false,
+          "figmaPath": "today-frenzy/countdown-digit-radius"
+        }
+      }
+    },
+    "countdown-digit-width": {
+      "$type": "dimension",
+      "$value": "17px",
+      "$description": "倒计时数字框宽度 17px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 21 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·倒计时框宽度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/countdown-digit-width"
+        }
+      }
+    },
+    "flip-btn-height": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "去翻牌按钮高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 66 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·翻牌按钮高度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/flip-btn-height"
+        }
+      }
+    },
+    "flip-btn-width": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "去翻牌按钮宽度 51px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 65 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·翻牌按钮宽度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/flip-btn-width"
+        }
+      }
+    },
+    "flip-card-image-height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "翻牌卡图片高度 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·翻牌卡图片高度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/flip-card-image-height"
+        }
+      }
+    },
+    "flip-card-image-width": {
+      "$type": "dimension",
+      "$value": "68px",
+      "$description": "翻牌卡图片宽度 68px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·翻牌卡图片宽度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/flip-card-image-width"
+        }
+      }
+    },
+    "flip-card-width": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "翻牌卡宽度 80px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 53 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·翻牌卡宽度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/flip-card-width"
+        }
+      }
+    },
+    "item-brand-height": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "品牌行高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 112 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·品牌行高度",
+          "provisional": false,
+          "figmaPath": "today-frenzy/item-brand-height"
+        }
+      }
+    },
+    "item-image-size": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "无品牌普通商品图尺寸 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·普通商品图尺寸",
+          "provisional": false,
+          "figmaPath": "today-frenzy/item-image-size"
+        }
+      }
+    },
+    "item-image-size-with-brand": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "带品牌商品图尺寸 52px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·带品牌商品图尺寸",
+          "provisional": false,
+          "figmaPath": "today-frenzy/item-image-size-with-brand"
+        }
+      }
+    },
     "module-bg-base": {
       "$type": "color",
       "$value": "{color.white.1000}",
@@ -3105,6 +3457,30 @@
           "label": "今日疯抢·划线原价文字",
           "provisional": true,
           "figmaPath": "today-frenzy/original-price-text"
+        }
+      }
+    },
+    "separator-color": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "倒计时冒号颜色 #1A1A1A，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 213 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·倒计时冒号颜色",
+          "provisional": false,
+          "figmaPath": "today-frenzy/separator-color"
+        }
+      }
+    },
+    "subtitle-text-color": {
+      "$type": "color",
+      "$value": "#808080",
+      "$description": "副标题文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 234 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "今日疯抢·副标题文字颜色",
+          "provisional": false,
+          "figmaPath": "today-frenzy/subtitle-text-color"
         }
       }
     }

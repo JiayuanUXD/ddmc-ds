@@ -10,6 +10,9 @@ import { priceDemos } from './price/index.js'
 import { productCardDemos } from './product-card/index.js'
 import { demos as searchBarDemos } from './search-bar/index.js'
 import { demos as iconGridDemos } from './icon-grid/index.js'
+import { demos as todayFrenzyDemos } from './today-frenzy/index.js'
+import { demos as dingdongFeaturesDemos } from './dingdong-features/index.js'
+import { demos as productInfoListDemos } from './product-info-list/index.js'
 
 export * from './price/index.js'
 export * from './mind-belt/index.js'
@@ -22,6 +25,9 @@ export * from './module-title/index.js'
 export * from './product-card/index.js'
 export * from './search-bar/index.js'
 export * from './icon-grid/index.js'
+export * from './today-frenzy/index.js'
+export * from './dingdong-features/index.js'
+export * from './product-info-list/index.js'
 
 /** 本包全部组件的契约（与 node 安全入口 `@ddmc-ds/biz/contracts` 是同一份，不重复维护） */
 export { contracts } from './contracts.js'
@@ -39,4 +45,7 @@ export const demos: Record<string, Demo[]> = {
   ProductCard: productCardDemos,
   SearchBar: searchBarDemos,
   IconGrid: iconGridDemos,
+  TodayFrenzy: todayFrenzyDemos,
+  DingdongFeatures: dingdongFeaturesDemos,
+  ProductInfoList: productInfoListDemos,
 }

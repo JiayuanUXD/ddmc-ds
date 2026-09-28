@@ -36,6 +36,9 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
           'ProductCard',
           'SearchBar',
           'IconGrid',
+          'TodayFrenzy',
+          'DingdongFeatures',
+          'ProductInfoList',
         ]),
       )
     },

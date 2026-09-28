@@ -23,10 +23,14 @@ import { priceContract } from './price/price.contract.js'
 import { productCardContract } from './product-card/product-card.contract.js'
 import { searchBarContract } from './search-bar/search-bar.contract.js'
 import { iconGridContract } from './icon-grid/icon-grid.contract.js'
+import { todayFrenzyContract } from './today-frenzy/today-frenzy.contract.js'
+import { dingdongFeaturesContract } from './dingdong-features/dingdong-features.contract.js'
+import { productInfoListContract } from './product-info-list/product-info-list.contract.js'
 
 export {
   addToCartBarContract,
   couponCardContract,
+  dingdongFeaturesContract,
   dividerTitleContract,
   iconGridContract,
   ingredientBadgeContract,
@@ -35,7 +39,9 @@ export {
   moduleTitleContract,
   priceContract,
   productCardContract,
+  productInfoListContract,
   searchBarContract,
+  todayFrenzyContract,
 }
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
@@ -51,4 +57,7 @@ export const contracts: Contract<ZodRawShape>[] = [
   productCardContract,
   searchBarContract,
   iconGridContract,
+  todayFrenzyContract,
+  dingdongFeaturesContract,
+  productInfoListContract,
 ]

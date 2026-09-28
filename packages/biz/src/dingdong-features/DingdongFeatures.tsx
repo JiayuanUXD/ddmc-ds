@@ -1,0 +1,174 @@
+import type { CSSProperties, ReactElement } from 'react'
+import { componentMarkers } from '@ddmc-ds/ui/contracts'
+import { vars } from '@ddmc-ds/tokens'
+import { dingdongFeaturesMeta } from './dingdong-features.meta.js'
+import logoText from './assets/logo-text.svg'
+
+export interface FeatureTile {
+  /** 瓷片标题（衬线宋体） */
+  label: string
+  /** 商品图片 URL */
+  image: string
+}
+
+export interface DingdongFeaturesProps {
+  /** 活动入口文字，默认 "天天赢免单" */
+  activityText?: string
+  /** 瓷片列表 */
+  tiles: FeatureTile[]
+  /** 点击活动入口回调 */
+  onActivityPress?: (payload: Record<string, never>) => void
+  /** 点击单个瓷片回调 */
+  onTilePress?: (payload: { label: string }) => void
+  className?: string
+  style?: CSSProperties
+}
+
+export function DingdongFeatures({
+  activityText = '天天赢免单',
+  tiles = [],
+  onActivityPress,
+  onTilePress,
+  className,
+  style,
+}: DingdongFeaturesProps): ReactElement {
+  const markers = componentMarkers(dingdongFeaturesMeta)
+
+  return (
+    <div
+      {...markers}
+      className={className}
+      style={{
+        width: '100%',
+        position: 'relative',
+        boxSizing: 'border-box',
+        ...style,
+      }}
+    >
+      {/* 标题行 */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          paddingLeft: vars.space['9'],
+          paddingRight: vars.space['9'],
+          height: vars.size['24'],
+          gap: vars.space['6'],
+        }}
+      >
+        {/* logo */}
+        <img
+          src={logoText}
+          alt="叮咚买菜 品质之爱"
+          style={{
+            width: vars.dingdongFeatures.logoWidth,
+            height: vars.dingdongFeatures.logoHeight,
+            flexShrink: 0,
+          }}
+        />
+
+        {/* 活动入口 */}
+        <button
+          type="button"
+          aria-label={activityText}
+          onClick={() => onActivityPress?.({})}
+          style={{
+            background: vars.dingdongFeatures.activityButtonGradient,
+            borderRadius: vars.dingdongFeatures.activityButtonRadius,
+            border: 'none',
+            cursor: 'pointer',
+            height: vars.dingdongFeatures.activityButtonHeight,
+            paddingLeft: vars.space['8'],
+            paddingRight: vars.space['8'],
+            boxShadow: vars.dingdongFeatures.activityButtonShadow,
+            display: 'flex',
+            alignItems: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              font: vars.dingdongFeatures.activityButtonText,
+              color: vars.color.text.inverse,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {activityText}
+          </span>
+        </button>
+      </div>
+
+      {/* 瓷片区 */}
+      <div
+        style={{
+          display: 'flex',
+          gap: vars.space['6'],
+          alignItems: 'center',
+          paddingLeft: vars.space['9'],
+          paddingRight: vars.space['9'],
+          paddingTop: vars.space['9'],
+          overflowX: 'auto',
+          scrollbarWidth: 'none',
+        }}
+      >
+        {tiles.map((tile) => (
+          <button
+            type="button"
+            key={tile.label}
+            aria-label={tile.label}
+            onClick={() => onTilePress?.({ label: tile.label })}
+            style={{
+              flexShrink: 0,
+              width: vars.dingdongFeatures.tileWidth,
+              height: vars.dingdongFeatures.tileHeight,
+              background: vars.dingdongFeatures.cardGradient,
+              borderRadius: vars.dingdongFeatures.tileRadius,
+              border: 'none',
+              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: vars.space['3'],
+              paddingTop: vars.space['3'],
+              paddingBottom: vars.space['3'],
+              isolation: 'isolate',
+            }}
+          >
+            <span
+              style={{
+                font: vars.dingdongFeatures.tileLabelText,
+                color: vars.dingdongFeatures.tileTextColor,
+                textAlign: 'center',
+                width: vars.dingdongFeatures.tileLabelWidth,
+                display: 'block',
+              }}
+            >
+              {tile.label}
+            </span>
+            <div
+              style={{
+                width: vars.dingdongFeatures.tileImageSize,
+                height: vars.dingdongFeatures.tileImageSize,
+                borderRadius: vars.dingdongFeatures.tileImageRadius,
+                overflow: 'hidden',
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={tile.image}
+                alt={tile.label}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  mixBlendMode: 'darken',
+                }}
+              />
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}

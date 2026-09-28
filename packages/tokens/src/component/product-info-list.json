@@ -1,0 +1,64 @@
+{
+  "product-info-list": {
+    "label-width": {
+      "$type": "dimension",
+      "$value": "90px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·左列名称宽度"
+        }
+      },
+      "$description": "商品信息列表左列参数名称宽度 90px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"
+    },
+    "header-padding-bottom": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标题行下内边距"
+        }
+      },
+      "$description": "商品信息列表标题行下内边距 11px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 12 行"
+    },
+    "row-padding-y": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·行垂直内边距"
+        }
+      },
+      "$description": "商品信息列表行垂直内边距 9px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
+    },
+    "row-padding-bottom-with-border": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·带边框行底内边距"
+        }
+      },
+      "$description": "商品信息列表带边框行底内边距 8px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
+    },
+    "title-line-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标题行高"
+        }
+      },
+      "$description": "商品信息列表标题行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 13 行"
+    },
+    "label-line-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品信息列表·标签行高"
+        }
+      },
+      "$description": "商品信息列表标签行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"
+    }
+  }
+}

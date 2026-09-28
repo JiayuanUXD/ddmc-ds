@@ -132,10 +132,21 @@ export const vars = {
   },
   "dingdongFeatures": {
     "activityButtonGradient": "var(--dingdong-features-activity-button-gradient)",
+    "activityButtonHeight": "var(--dingdong-features-activity-button-height)",
+    "activityButtonRadius": "var(--dingdong-features-activity-button-radius)",
     "activityButtonShadow": "var(--dingdong-features-activity-button-shadow)",
     "activityButtonText": "var(--dingdong-features-activity-button-text)",
     "cardGradient": "var(--dingdong-features-card-gradient)",
-    "tileLabelText": "var(--dingdong-features-tile-label-text)"
+    "logoHeight": "var(--dingdong-features-logo-height)",
+    "logoWidth": "var(--dingdong-features-logo-width)",
+    "tileHeight": "var(--dingdong-features-tile-height)",
+    "tileImageRadius": "var(--dingdong-features-tile-image-radius)",
+    "tileImageSize": "var(--dingdong-features-tile-image-size)",
+    "tileLabelText": "var(--dingdong-features-tile-label-text)",
+    "tileLabelWidth": "var(--dingdong-features-tile-label-width)",
+    "tileRadius": "var(--dingdong-features-tile-radius)",
+    "tileTextColor": "var(--dingdong-features-tile-text-color)",
+    "tileWidth": "var(--dingdong-features-tile-width)"
   },
   "dividerTitle": {
     "diamondRadius": "var(--divider-title-diamond-radius)",
@@ -392,6 +403,14 @@ export const vars = {
     "text": "var(--product-image-tag-text)",
     "textGray": "var(--product-image-tag-text-gray)",
     "textRed": "var(--product-image-tag-text-red)"
+  },
+  "productInfoList": {
+    "headerPaddingBottom": "var(--product-info-list-header-padding-bottom)",
+    "labelLineHeight": "var(--product-info-list-label-line-height)",
+    "labelWidth": "var(--product-info-list-label-width)",
+    "rowPaddingBottomWithBorder": "var(--product-info-list-row-padding-bottom-with-border)",
+    "rowPaddingY": "var(--product-info-list-row-padding-y)",
+    "titleLineHeight": "var(--product-info-list-title-line-height)"
   },
   "productMainImage": {
     "dimGradientBottom": "var(--product-main-image-dim-gradient-bottom)",
@@ -733,13 +752,27 @@ export const vars = {
     "text": "var(--toast-text)"
   },
   "todayFrenzy": {
+    "brandTextColor": "var(--today-frenzy-brand-text-color)",
     "countdownDigitBg": "var(--today-frenzy-countdown-digit-bg)",
+    "countdownDigitHeight": "var(--today-frenzy-countdown-digit-height)",
+    "countdownDigitRadius": "var(--today-frenzy-countdown-digit-radius)",
     "countdownDigitText": "var(--today-frenzy-countdown-digit-text)",
+    "countdownDigitWidth": "var(--today-frenzy-countdown-digit-width)",
     "countdownSeparatorText": "var(--today-frenzy-countdown-separator-text)",
+    "flipBtnHeight": "var(--today-frenzy-flip-btn-height)",
+    "flipBtnWidth": "var(--today-frenzy-flip-btn-width)",
+    "flipCardImageHeight": "var(--today-frenzy-flip-card-image-height)",
+    "flipCardImageWidth": "var(--today-frenzy-flip-card-image-width)",
+    "flipCardWidth": "var(--today-frenzy-flip-card-width)",
+    "itemBrandHeight": "var(--today-frenzy-item-brand-height)",
+    "itemImageSize": "var(--today-frenzy-item-image-size)",
+    "itemImageSizeWithBrand": "var(--today-frenzy-item-image-size-with-brand)",
     "moduleBgBase": "var(--today-frenzy-module-bg-base)",
     "moduleBgFade": "var(--today-frenzy-module-bg-fade)",
     "originalPriceText": "var(--today-frenzy-original-price-text)",
-    "sessionText": "var(--today-frenzy-session-text)"
+    "separatorColor": "var(--today-frenzy-separator-color)",
+    "sessionText": "var(--today-frenzy-session-text)",
+    "subtitleTextColor": "var(--today-frenzy-subtitle-text-color)"
   },
   "viewer": {
     "outlineColor": "var(--viewer-outline-color)",
@@ -1122,6 +1155,8 @@ export const values = {
         "position": 1
       }
     ],
+    "activityButtonHeight": "18px",
+    "activityButtonRadius": "10.22px",
     "activityButtonShadow": {
       "offsetX": "0px",
       "offsetY": "1px",
@@ -1145,12 +1180,21 @@ export const values = {
         "position": 1
       }
     ],
+    "logoHeight": "26px",
+    "logoWidth": "175px",
+    "tileHeight": "85px",
+    "tileImageRadius": "4px",
+    "tileImageSize": "50px",
     "tileLabelText": {
       "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
       "fontSize": "12px",
       "lineHeight": "14px",
       "fontWeight": 700
-    }
+    },
+    "tileLabelWidth": "60px",
+    "tileRadius": "9px",
+    "tileTextColor": "#1A1A1A",
+    "tileWidth": "74px"
   },
   "dividerTitle": {
     "diamondRadius": "0.5px",
@@ -1705,6 +1749,14 @@ export const values = {
     },
     "textGray": "#8C8C8C",
     "textRed": "#FF4D4F"
+  },
+  "productInfoList": {
+    "headerPaddingBottom": "11px",
+    "labelLineHeight": "18px",
+    "labelWidth": "90px",
+    "rowPaddingBottomWithBorder": "8px",
+    "rowPaddingY": "9px",
+    "titleLineHeight": "18px"
   },
   "productMainImage": {
     "dimGradientBottom": [
@@ -2421,6 +2473,7 @@ export const values = {
     }
   },
   "todayFrenzy": {
+    "brandTextColor": "#808080",
     "countdownDigitBg": [
       {
         "color": "#FF7A7A",
@@ -2431,18 +2484,29 @@ export const values = {
         "position": 1
       }
     ],
+    "countdownDigitHeight": "15px",
+    "countdownDigitRadius": "3px",
     "countdownDigitText": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
       "fontSize": "11px",
       "lineHeight": "12px",
       "fontWeight": 500
     },
+    "countdownDigitWidth": "17px",
     "countdownSeparatorText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "11px",
       "lineHeight": "11px",
       "fontWeight": 700
     },
+    "flipBtnHeight": "16px",
+    "flipBtnWidth": "51px",
+    "flipCardImageHeight": "64px",
+    "flipCardImageWidth": "68px",
+    "flipCardWidth": "80px",
+    "itemBrandHeight": "16px",
+    "itemImageSize": "64px",
+    "itemImageSizeWithBrand": "52px",
     "moduleBgBase": "#FFFFFF",
     "moduleBgFade": [
       {
@@ -2455,12 +2519,14 @@ export const values = {
       }
     ],
     "originalPriceText": "#C0C0C0",
+    "separatorColor": "#1A1A1A",
     "sessionText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
       "lineHeight": "12px",
       "fontWeight": 500
-    }
+    },
+    "subtitleTextColor": "#808080"
   },
   "viewer": {
     "outlineColor": "#FF2D9E",
@@ -3409,6 +3475,8 @@ export const values = {
           "position": 1
         }
       ],
+      "activityButtonHeight": "18px",
+      "activityButtonRadius": "10.22px",
       "activityButtonShadow": {
         "offsetX": "0px",
         "offsetY": "1px",
@@ -3432,12 +3500,21 @@ export const values = {
           "position": 1
         }
       ],
+      "logoHeight": "26px",
+      "logoWidth": "175px",
+      "tileHeight": "85px",
+      "tileImageRadius": "4px",
+      "tileImageSize": "50px",
       "tileLabelText": {
         "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
         "fontSize": "12px",
         "lineHeight": "14px",
         "fontWeight": 700
-      }
+      },
+      "tileLabelWidth": "60px",
+      "tileRadius": "9px",
+      "tileTextColor": "#1A1A1A",
+      "tileWidth": "74px"
     },
     "dividerTitle": {
       "diamondRadius": "0.5px",
@@ -3827,6 +3904,14 @@ export const values = {
       "textGray": "#8C8C8C",
       "textRed": "#FF4D4F"
     },
+    "productInfoList": {
+      "headerPaddingBottom": "11px",
+      "labelLineHeight": "18px",
+      "labelWidth": "90px",
+      "rowPaddingBottomWithBorder": "8px",
+      "rowPaddingY": "9px",
+      "titleLineHeight": "18px"
+    },
     "productMainImage": {
       "dimGradientBottom": [
         {
@@ -4150,6 +4235,7 @@ export const values = {
       }
     },
     "todayFrenzy": {
+      "brandTextColor": "#808080",
       "countdownDigitBg": [
         {
           "color": "#FF7A7A",
@@ -4160,18 +4246,29 @@ export const values = {
           "position": 1
         }
       ],
+      "countdownDigitHeight": "15px",
+      "countdownDigitRadius": "3px",
       "countdownDigitText": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
         "fontSize": "11px",
         "lineHeight": "12px",
         "fontWeight": 500
       },
+      "countdownDigitWidth": "17px",
       "countdownSeparatorText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "11px",
         "lineHeight": "11px",
         "fontWeight": 700
       },
+      "flipBtnHeight": "16px",
+      "flipBtnWidth": "51px",
+      "flipCardImageHeight": "64px",
+      "flipCardImageWidth": "68px",
+      "flipCardWidth": "80px",
+      "itemBrandHeight": "16px",
+      "itemImageSize": "64px",
+      "itemImageSizeWithBrand": "52px",
       "moduleBgBase": "#FFFFFF",
       "moduleBgFade": [
         {
@@ -4184,12 +4281,14 @@ export const values = {
         }
       ],
       "originalPriceText": "#C0C0C0",
+      "separatorColor": "#1A1A1A",
       "sessionText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
         "lineHeight": "12px",
         "fontWeight": 500
-      }
+      },
+      "subtitleTextColor": "#808080"
     }
   },
   "app": {
