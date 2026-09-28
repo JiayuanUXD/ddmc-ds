@@ -1,13 +1,15 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
+import type { BadgeData } from '@ddmc-ds/ui'
 import { Badge, Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar.contract.js'
 import aiIcon from './assets/ai.svg'
 
 export interface AddToCartBarProps {
-  /** 购物车已有件数，大于 0 时购物车图标显示数量徽标 */
-  cartCount: number
+  /** 购物车图标上的角标（CONVENTIONS.md §7：Badge 数据形状，与 CartButton/NavBar/TabBar 统一）；
+   * 不传不显示。原名 cartCount（number，必填） */
+  badge?: BadgeData
   /** 缺货：加购按钮置灰（Button 的 disabled 态）且不触发 onAdd，文案变为"到货提醒"。默认 false */
   outOfStock?: boolean
   /** 收藏态：控制收藏图标的选中样式。默认 false */
@@ -45,7 +47,7 @@ const markers = componentMarkers(addToCartBarContract)
  * （`assets/ai.svg`），不是 `Icon` 集合里的通用图标。
  */
 export function AddToCartBar({
-  cartCount,
+  badge,
   outOfStock = false,
   favorited = false,
   onAdd,
@@ -59,7 +61,9 @@ export function AddToCartBar({
       <div className="flex shrink-0 items-center gap-18">
         <OptionalPressable aria-label="购物车" onPress={onCart} className="relative flex">
           <Icon name="Cart" size={24} className="icon-primary" />
-          {cartCount > 0 && <Badge type="count" size="small" count={cartCount} className="absolute -right-6 -top-6" />}
+          {badge != null && (
+            <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -right-6 -top-6" />
+          )}
         </OptionalPressable>
         <OptionalPressable aria-label="收藏" onPress={onFavorite} className="flex">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />

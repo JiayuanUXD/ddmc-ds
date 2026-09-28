@@ -76,24 +76,24 @@ function pdpContent(): ReactNode {
   )
 }
 
-const footer = bottomActionBarBlock.render({ cartCount: 2 }, demoBlockContext('demo-bottom-bar'))
+const footer = bottomActionBarBlock.render({ badge: { count: 2 } }, demoBlockContext('demo-bottom-bar'))
 
 export const demos: Demo[] = [
   {
     name: 'default',
     label: '默认（沉浸式商详预览）',
-    render: () => secondaryTemplate.render({ header: 'immersive', showCart: true, cartBadge: 2, showShare: true }, { content: pdpContent(), footer }, {}),
+    render: () => secondaryTemplate.render({ header: 'immersive', showCart: true, badge: { count: 2 }, showShare: true }, { content: pdpContent(), footer }, {}),
   },
   {
     // 与契约的 immersive 变体同名：内容与上面的 default 一致（default 本身就是沉浸式的完整示例），
     // 这里单独挂一个同名示例满足"每个变体都有一个同名示例"
     name: 'immersive',
     label: '沉浸式（商详主图场景，默认）',
-    render: () => secondaryTemplate.render({ header: 'immersive', showCart: true, cartBadge: 2, showShare: true }, { content: pdpContent(), footer }, {}),
+    render: () => secondaryTemplate.render({ header: 'immersive', showCart: true, badge: { count: 2 }, showShare: true }, { content: pdpContent(), footer }, {}),
   },
   {
     name: 'standard',
     label: '标准（白底标题栏）',
-    render: () => secondaryTemplate.render({ header: 'standard', title: '商品详情', showCart: true, cartBadge: 2, showShare: true }, { content: pdpContent(), footer }, {}),
+    render: () => secondaryTemplate.render({ header: 'standard', title: '商品详情', showCart: true, badge: { count: 2 }, showShare: true }, { content: pdpContent(), footer }, {}),
   },
 ]

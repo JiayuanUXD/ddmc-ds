@@ -220,8 +220,8 @@ describe('NavBar', () => {
     expect(() => renderToStaticMarkup(<NavBar title="x" appearance="standard" />)).not.toThrow()
   })
 
-  it('showCart 且 cartBadge > 0 时显示角标数字', () => {
-    const html = renderToStaticMarkup(<NavBar title="商详" showCart cartBadge={5} />)
+  it('showCart 且 badge.count > 0 时显示角标数字', () => {
+    const html = renderToStaticMarkup(<NavBar title="商详" showCart badge={{ count: 5 }} />)
     expect(html).toContain('5')
   })
 
@@ -239,7 +239,7 @@ describe('NavBar', () => {
   })
 
   it('P1-R11：showShare/showCart 为真但没有对应回调时，不渲染可聚焦按钮', () => {
-    const html = renderToStaticMarkup(<NavBar title="商详" leftAction="none" showCart cartBadge={5} showShare />)
+    const html = renderToStaticMarkup(<NavBar title="商详" leftAction="none" showCart badge={{ count: 5 }} showShare />)
     expect(html).not.toContain('<button')
     expect(html).toContain('5') // 角标文字仍然渲染
   })

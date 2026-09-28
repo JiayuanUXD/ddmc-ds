@@ -3,10 +3,14 @@
 // 自定义参数在新版 AddToCartBar 里已不存在（文案固定为"加入购物车"/"到货提醒"，见 biz 的决策说明），
 // 因此不再保留。
 import { z } from 'zod'
+import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const bottomActionBarProps = z.object({
-  cartCount: z.number().meta({ label: '购物车数量', description: '透传给 AddToCartBar；大于 0 时购物车图标显示数量徽标' }),
+  badge: badgeDataSchema.optional().meta({
+    label: '购物车角标',
+    description: '透传给 AddToCartBar；不传不显示（原名 cartCount，number）',
+  }),
   outOfStock: z.boolean().optional().meta({ label: '缺货', description: '透传给 AddToCartBar；加购按钮置灰、文案变为"到货提醒"，默认 false' }),
   favorited: z.boolean().optional().meta({ label: '已收藏', description: '透传给 AddToCartBar 的收藏图标选中态，默认 false' }),
 })
@@ -27,7 +31,7 @@ export const bottomActionBarDef = blockDef({
     { name: 'assistant', label: '点击 AI 助手' },
   ],
   variants: [
-    { name: 'default', label: '默认（正常可售）', props: { cartCount: 2 } },
-    { name: 'out-of-stock', label: '缺货', props: { cartCount: 0, outOfStock: true } },
+    { name: 'default', label: '默认（正常可售）', props: { badge: { count: 2 } } },
+    { name: 'out-of-stock', label: '缺货', props: { outOfStock: true } },
   ],
 })

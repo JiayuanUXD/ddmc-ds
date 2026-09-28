@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { badgeDataSchema } from '../badge/badge.contract.js'
 import { defineContract } from '../contract/index.js'
 
 const LEFT_ACTIONS = ['back', 'close', 'none'] as const
@@ -24,7 +25,10 @@ export const navBarContract = defineContract({
     title: z.string().optional().meta({ label: '标题', description: '居中单行，超长省略号截断' }),
     rightText: z.string().optional().meta({ label: '右侧文案', description: '与图标入口（购物车/分享）互斥' }),
     showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
-    cartBadge: z.number().optional().meta({ label: '购物车角标数量', description: '大于 0 时显示；大于 99 显示 99+' }),
+    badge: badgeDataSchema.optional().meta({
+      label: '购物车角标',
+      description: '原名 cartBadge（number）',
+    }),
     showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
   }),
   callbacks: [
@@ -34,7 +38,7 @@ export const navBarContract = defineContract({
     { name: 'onSharePress', label: '分享点击回调' },
   ],
   variants: [
-    { name: 'standard', label: '标准（默认，白底）', props: { title: '商品详情', leftAction: 'back', showCart: true, showShare: true, cartBadge: 3 } },
+    { name: 'standard', label: '标准（默认，白底）', props: { title: '商品详情', leftAction: 'back', showCart: true, showShare: true, badge: { count: 3 } } },
     { name: 'immersive', label: '沉浸式（叠在主图上）', props: { appearance: 'immersive', leftAction: 'back', showCart: true, showShare: true } },
     { name: 'close-with-right-text', label: '关闭 + 右侧文案', props: { leftAction: 'close', title: '筛选', rightText: '重置' } },
   ],

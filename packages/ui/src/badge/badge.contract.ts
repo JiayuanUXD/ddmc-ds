@@ -4,6 +4,19 @@ import { defineContract } from '../contract/index.js'
 const TYPES = ['count', 'dot', 'text'] as const
 const SIZES = ['large', 'small'] as const
 
+/** 徽标数据形状（CONVENTIONS.md §7）：`CartButton`/`NavBar`/`AddToCartBar`（biz）/`TabBar`
+ * （`items[].badge`）等组件的 `badge` prop 统一复用这一个 zod 形状，不各自重新声明一遍——
+ * `Badge` props 的子集，不含 `size`/`bordered`/`aria-label`/`className`。TS 类型见
+ * `Badge.tsx` 导出的 `BadgeData`（结构上与 `z.infer<typeof badgeDataSchema>` 一致，手动保持同步，
+ * 两者都很小、改动概率低，不为此单独引入一个"从 zod 反推 TS 接口"的机制）。 */
+export const badgeDataSchema = z.object({
+  type: z.enum(TYPES).optional().meta({ label: '类型', description: 'count=数字（默认）、dot=红点、text=文字，同 Badge' }),
+  count: z.number().optional().meta({ label: '数量', description: 'type="count" 时显示的数值' }),
+  max: z.number().optional().meta({ label: '最大值', description: '超过此值显示「<max>+」；默认 99' }),
+  showZero: z.boolean().optional().meta({ label: '数量为 0 时仍显示', description: '默认不显示；传 true 仍显示"0"' }),
+  text: z.string().optional().meta({ label: '文字内容', description: 'type="text" 时显示的文字' }),
+})
+
 export const badgeContract = defineContract({
   name: 'Badge',
   label: '徽标',

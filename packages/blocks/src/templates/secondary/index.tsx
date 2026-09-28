@@ -19,7 +19,7 @@ export const secondaryTemplate = defineTemplate({
         appearance={immersive ? 'immersive' : 'standard'}
         title={props.title}
         showCart={props.showCart}
-        cartBadge={props.cartBadge}
+        badge={props.badge}
         showShare={props.showShare}
       />
     )

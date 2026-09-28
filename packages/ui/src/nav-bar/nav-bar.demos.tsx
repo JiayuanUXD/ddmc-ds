@@ -6,7 +6,7 @@ export const demos: Demo[] = [
     name: 'standard',
     label: '标准（商详页：返回 + 购物车角标 + 分享）',
     render: () => (
-      <NavBar title="商品详情" showCart cartBadge={3} showShare onBack={() => {}} onCartPress={() => {}} onSharePress={() => {}} />
+      <NavBar title="商品详情" showCart badge={{ count: 3 }} showShare onBack={() => {}} onCartPress={() => {}} onSharePress={() => {}} />
     ),
   },
   {
@@ -14,7 +14,7 @@ export const demos: Demo[] = [
     label: '沉浸式（叠在深色主图上）',
     render: () => (
       <div className="bg-brand-pressed p-9">
-        <NavBar appearance="immersive" showCart cartBadge={12} showShare onBack={() => {}} onCartPress={() => {}} onSharePress={() => {}} />
+        <NavBar appearance="immersive" showCart badge={{ count: 12 }} showShare onBack={() => {}} onCartPress={() => {}} onSharePress={() => {}} />
       </div>
     ),
   },

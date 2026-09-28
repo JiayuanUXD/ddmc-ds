@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { defineContract } from '@ddmc-ds/ui/contracts'
+import { badgeDataSchema, defineContract } from '@ddmc-ds/ui/contracts'
 
 export const addToCartBarContract = defineContract({
   name: 'AddToCartBar',
@@ -10,9 +10,9 @@ export const addToCartBarContract = defineContract({
   summary: '商品详情页底部固定操作栏：购物车/收藏/AI 助手入口 + 加入购物车主按钮',
   source: 'packages/biz/src/add-to-cart-bar',
   props: z.object({
-    cartCount: z.number().meta({
-      label: '购物车数量',
-      description: '购物车图标上的数量徽标；大于 0 时显示，等于 0 不显示，大于 99 显示 "99+"',
+    badge: badgeDataSchema.optional().meta({
+      label: '购物车角标',
+      description: '不传不显示（原名 cartCount，number，必填）',
     }),
     outOfStock: z.boolean().optional().meta({
       label: '缺货',
@@ -27,10 +27,10 @@ export const addToCartBarContract = defineContract({
     { name: 'onAssistant', label: '点击 AI 助手回调' },
   ],
   variants: [
-    { name: 'default', label: '默认（正常可售）', props: { cartCount: 2 } },
-    { name: 'empty-cart', label: '购物车为空', props: { cartCount: 0 } },
-    { name: 'out-of-stock', label: '缺货', props: { cartCount: 0, outOfStock: true } },
-    { name: 'favorited', label: '已收藏', props: { cartCount: 2, favorited: true } },
+    { name: 'default', label: '默认（正常可售）', props: { badge: { count: 2 } } },
+    { name: 'empty-cart', label: '购物车为空', props: {} },
+    { name: 'out-of-stock', label: '缺货', props: { outOfStock: true } },
+    { name: 'favorited', label: '已收藏', props: { badge: { count: 2 }, favorited: true } },
   ],
   states: [
     { name: 'default', label: '默认（正常可售）' },

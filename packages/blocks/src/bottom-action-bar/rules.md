@@ -11,12 +11,14 @@
 
 | Prop | 类型 | mock 路径 | 说明 |
 |------|------|------|------|
-| `cartCount` | `number`（必填） | `product.cartCount` 或页面变量 `$var:cartCount` | 透传给 `AddToCartBar` |
+| `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | 页面变量 `{ "count": { "$var": "cartCount" } }` | 透传给 `AddToCartBar`；不传不显示（CONVENTIONS.md §7；原名 `cartCount`，number，必填） |
 | `outOfStock` | `boolean`（可选，默认 `false`） | `product.summary.outOfStock` | 透传给 `AddToCartBar` |
 | `favorited` | `boolean`（可选，默认 `false`） | 通常来自页面变量而不是静态 mock（收藏态会变化） | 透传给 `AddToCartBar` |
 
-`cartCount`/`favorited` 是会随用户操作变化的运行时状态，页面配置更可能通过 `$var` 引用页面变量
-而不是 `$mock` 引用静态 mock 文件；具体取决于 Task 9 的 page.json 设计。
+`badge.count`/`favorited` 是会随用户操作变化的运行时状态，页面配置更可能通过 `$var` 引用页面变量
+而不是 `$mock` 引用静态 mock 文件；页面变量本身仍是一个数字（如 `cartCount`），`$var` 引用可以出现
+在 `badge.count` 这样的嵌套路径里，不需要把变量本身也建成对象（见 `product-detail/page.json`、
+`packages/ui/CONVENTIONS.md` §7.1）。
 
 ## 事件
 
@@ -46,5 +48,5 @@ ddds 的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）
 ```tsx
 import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
 
-blocks.BottomActionBar.render({ cartCount: 2 }, demoBlockContext('bar-1'))
+blocks.BottomActionBar.render({ badge: { count: 2 } }, demoBlockContext('bar-1'))
 ```

@@ -12,14 +12,14 @@ import type { Demo } from '@ddmc-ds/ui'
 describe('AddToCartBar 交互', () => {
   it('点击「加入购物车」触发 onAdd', async () => {
     const onAdd = vi.fn()
-    const screen = await render(<AddToCartBar cartCount={0} onAdd={onAdd} />)
+    const screen = await render(<AddToCartBar onAdd={onAdd} />)
     await screen.getByRole('button', { name: '加入购物车' }).click()
     expect(onAdd).toHaveBeenCalledTimes(1)
   })
 
   it('缺货时点击不触发 onAdd', async () => {
     const onAdd = vi.fn()
-    const screen = await render(<AddToCartBar cartCount={0} outOfStock onAdd={onAdd} />)
+    const screen = await render(<AddToCartBar outOfStock onAdd={onAdd} />)
     // force：绕过 Playwright 的可操作性检查，直接派发点击——验证浏览器对原生 disabled 按钮
     // 本身就不派发 click 事件（而不仅仅是测试工具跳过了点击）
     await screen.getByRole('button', { name: '到货提醒' }).click({ force: true })
@@ -28,7 +28,7 @@ describe('AddToCartBar 交互', () => {
 
   it('点击购物车图标触发 onCart', async () => {
     const onCart = vi.fn()
-    const screen = await render(<AddToCartBar cartCount={2} onCart={onCart} />)
+    const screen = await render(<AddToCartBar badge={{ count: 2 }} onCart={onCart} />)
     // exact：默认的子串匹配会连"加入购物车"主按钮也算作命中，需要精确匹配这个图标入口自己的无障碍名
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
     expect(onCart).toHaveBeenCalledTimes(1)
@@ -36,7 +36,7 @@ describe('AddToCartBar 交互', () => {
 
   it('Tab 到购物车图标、按 Enter 触发 onCart（原生 button 天生可通过 Tab 聚焦、Enter 激活，不是手写 role="button" 的 span）', async () => {
     const onCart = vi.fn()
-    await render(<AddToCartBar cartCount={0} onCart={onCart} />)
+    await render(<AddToCartBar onCart={onCart} />)
     // 购物车是渲染顺序里第一个可聚焦元素，从空白焦点状态 Tab 一次即可到达
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
@@ -47,7 +47,7 @@ describe('AddToCartBar 交互', () => {
     const onFavorite = vi.fn()
     // onCart 也要传：P1-R11 之后，没有回调的图标不再进 Tab 顺序（fix round 1 #2），
     // 这里特意保留购物车可交互，才能验证"收藏是第二个可聚焦元素"这个 Tab 顺序
-    await render(<AddToCartBar cartCount={0} onCart={() => {}} onFavorite={onFavorite} />)
+    await render(<AddToCartBar onCart={() => {}} onFavorite={onFavorite} />)
     // 购物车、收藏依次是第一、第二个可聚焦元素
     await userEvent.tab()
     await userEvent.tab()

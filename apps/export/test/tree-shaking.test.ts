@@ -49,7 +49,7 @@ function fixturePageConfig() {
     dsVersion: '0.1.0',
     template: { type: 'secondary', props: { header: 'standard', title: '夹具页' } },
     slots: {
-      footer: [{ id: 'cta', type: 'BottomActionBar', props: { cartCount: 0 } }],
+      footer: [{ id: 'cta', type: 'BottomActionBar', props: {} }],
     },
   }
 }

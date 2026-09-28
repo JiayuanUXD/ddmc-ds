@@ -1,5 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/page-engine/templates/二级页.tsx`。
 import { z } from 'zod'
+import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { templateDef } from '../../define.js'
 
 export const secondaryProps = z.object({
@@ -9,7 +10,10 @@ export const secondaryProps = z.object({
   }),
   title: z.string().optional().meta({ label: '标题', description: '透传给内部 NavBar 的 title' }),
   showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
-  cartBadge: z.number().optional().meta({ label: '购物车角标数量' }),
+  badge: badgeDataSchema.optional().meta({
+    label: '购物车角标',
+    description: '透传给内部 NavBar（原名 cartBadge，number）',
+  }),
   showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
 })
 

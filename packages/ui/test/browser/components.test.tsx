@@ -130,9 +130,9 @@ describe('CartButton 交互', () => {
     expect(onPress).toHaveBeenCalledTimes(1)
   })
 
-  it('state="disabled" 时点击不触发 onPress（原生 disabled 按钮本身就不派发 click）', async () => {
+  it('disabled 时点击不触发 onPress（原生 disabled 按钮本身就不派发 click）', async () => {
     const onPress = vi.fn()
-    const screen = await render(<CartButton state="disabled" onPress={onPress} />)
+    const screen = await render(<CartButton disabled onPress={onPress} />)
     // force：绕过 Playwright 的可操作性检查，直接派发点击——验证浏览器对原生 disabled 按钮
     // 本身就不派发 click 事件（而不仅仅是测试工具跳过了点击）
     await screen.getByRole('button', { name: '加入购物车' }).click({ force: true })
@@ -155,19 +155,19 @@ describe('CartButton 交互', () => {
 })
 
 describe('QuantityControl 交互', () => {
-  it('点击加号：非受控时展示值 +1，并以变化后的值调用 onChange', async () => {
+  it('点击加号：非受控时展示值 +1，并以 { value } 对象调用 onChange', async () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     await expect.element(screen.getByText('4')).toBeInTheDocument()
   })
 
-  it('点击减号：非受控时展示值 -1，并以变化后的值调用 onChange', async () => {
+  it('点击减号：非受控时展示值 -1，并以 { value } 对象调用 onChange', async () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
     await screen.getByRole('button', { name: '减少' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(2)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 2 })
     await expect.element(screen.getByText('2')).toBeInTheDocument()
   })
 
@@ -176,32 +176,53 @@ describe('QuantityControl 交互', () => {
     const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
     ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
     expect(onChange).toHaveBeenCalledTimes(2)
-    expect(onChange).toHaveBeenLastCalledWith(5)
+    expect(onChange).toHaveBeenLastCalledWith({ value: 5 })
   })
 
-  it('到达 min 时减号原生 disabled，强制点击不触发 onChange，且不越界', async () => {
+  it('到达 min 时减号 aria-disabled（不是原生 disabled），点击不触发 onChange 且不越界', async () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl value={1} min={1} onChange={onChange} />)
-    await screen.getByRole('button', { name: '减少' }).click({ force: true })
+    const minus = screen.getByRole('button', { name: '减少' })
+    await expect.element(minus).toHaveAttribute('aria-disabled', 'true')
+    // Playwright 把 aria-disabled="true" 当成不可操作元素，默认拒绝 click（等待它变成"enabled"，
+    // 等到超时）——这是 Playwright 自己的可操作性策略，不是浏览器的行为（真实鼠标点击一个只有
+    // aria-disabled、没有原生 disabled 的按钮完全不会被拦截）。这里的目的正是验证"就算真的点了也
+    // 不会有效果"（组件自己 commit() 里的钳制逻辑），因此用 force 绕开 Playwright 的这道门。
+    await minus.click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('到达 max 时加号原生 disabled，强制点击不触发 onChange，且不越界', async () => {
+  it('到达 max 时加号 aria-disabled（不是原生 disabled），点击不触发 onChange 且不越界', async () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl value={999} max={999} onChange={onChange} />)
-    await screen.getByRole('button', { name: '增加' }).click({ force: true })
+    const plus = screen.getByRole('button', { name: '增加' })
+    await expect.element(plus).toHaveAttribute('aria-disabled', 'true')
+    await plus.click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('CONVENTIONS.md §4：焦点停在减号上时数量到达 min，焦点仍留在减号上（不像原生 disabled 那样被甩到 body）', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<QuantityControl defaultValue={2} min={1} onChange={onChange} />)
+    const minus = screen.getByRole('button', { name: '减少' }).element() as HTMLElement
+    minus.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 1 })
+    expect(document.activeElement).toBe(minus)
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(document.activeElement).toBe(minus)
   })
 
   it('受控模式：点击后 onChange 被调用，但调用方不更新 value 时展示值保持不变（真正受控，不维护内部状态）', async () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl value={3} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     await expect.element(screen.getByText('3')).toBeInTheDocument()
   })
 
@@ -209,16 +230,22 @@ describe('QuantityControl 交互', () => {
     const onChange = vi.fn()
     const screen = await render(<QuantityControl defaultValue={8} step={5} max={10} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(10)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 10 })
+  })
+
+  it('itemLabel 传入后无障碍名称带上下文', async () => {
+    const screen = await render(<QuantityControl defaultValue={3} itemLabel="有机鸡蛋" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '减少有机鸡蛋数量' })).toBeInTheDocument()
+    await expect.element(screen.getByRole('button', { name: '增加有机鸡蛋数量' })).toBeInTheDocument()
   })
 })
 
 describe('Stepper 交互', () => {
-  it('点击加号（大，默认 size）：展示值 +1，onChange 收到变化后的值', async () => {
+  it('点击加号（大，默认 size）：展示值 +1，onChange 收到 { value } 对象', async () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper defaultValue={3} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     await expect.element(screen.getByText('4')).toBeInTheDocument()
   })
 
@@ -226,7 +253,7 @@ describe('Stepper 交互', () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper size="small" defaultValue={3} onChange={onChange} />)
     await screen.getByRole('button', { name: '减少' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(2)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 2 })
     await expect.element(screen.getByText('2')).toBeInTheDocument()
   })
 
@@ -235,25 +262,41 @@ describe('Stepper 交互', () => {
     const screen = await render(<Stepper defaultValue={3} onChange={onChange} />)
     ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(4)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     ;(screen.getByRole('button', { name: '减少' }).element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
     expect(onChange).toHaveBeenCalledTimes(2)
-    expect(onChange).toHaveBeenLastCalledWith(3)
+    expect(onChange).toHaveBeenLastCalledWith({ value: 3 })
   })
 
-  it('无法减少态（到达 min）：减号原生 disabled，强制点击不触发 onChange', async () => {
+  it('无法减少态（到达 min）：减号 aria-disabled（不是原生 disabled），点击不触发 onChange', async () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper value={1} min={1} onChange={onChange} />)
-    await screen.getByRole('button', { name: '减少' }).click({ force: true })
+    const minus = screen.getByRole('button', { name: '减少' })
+    await expect.element(minus).toHaveAttribute('aria-disabled', 'true')
+    // force：Playwright 把 aria-disabled="true" 当不可操作元素，默认拒绝 click；这里就是要验证
+    // "就算真的点了也不会有效果"（commit() 内部的钳制逻辑），见 QuantityControl 同名测试的注释。
+    await minus.click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('无法增加态（到达 max）：加号原生 disabled，强制点击不触发 onChange', async () => {
+  it('无法增加态（到达 max）：加号 aria-disabled（不是原生 disabled），点击不触发 onChange', async () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper value={10} max={10} onChange={onChange} />)
-    await screen.getByRole('button', { name: '增加' }).click({ force: true })
+    const plus = screen.getByRole('button', { name: '增加' })
+    await expect.element(plus).toHaveAttribute('aria-disabled', 'true')
+    await plus.click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('CONVENTIONS.md §4：焦点停在加号上时数量到达 max，焦点仍留在加号上', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper defaultValue={9} max={10} onChange={onChange} />)
+    const plus = screen.getByRole('button', { name: '增加' }).element() as HTMLElement
+    plus.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 10 })
+    expect(document.activeElement).toBe(plus)
   })
 
   it('禁用态：加减两个按钮都原生 disabled，强制点击都不触发 onChange', async () => {
@@ -268,7 +311,13 @@ describe('Stepper 交互', () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper defaultValue={8} step={5} max={10} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(10)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 10 })
+  })
+
+  it('itemLabel 传入后无障碍名称带上下文', async () => {
+    const screen = await render(<Stepper defaultValue={3} itemLabel="有机鸡蛋" onChange={() => {}} />)
+    await expect.element(screen.getByRole('button', { name: '减少有机鸡蛋数量' })).toBeInTheDocument()
+    await expect.element(screen.getByRole('button', { name: '增加有机鸡蛋数量' })).toBeInTheDocument()
   })
 })
 
@@ -344,11 +393,11 @@ describe('SelectButton 交互', () => {
 })
 
 describe('Switch 交互', () => {
-  it('点击切换选中态并调用 onChange(!checked)', async () => {
+  it('点击切换选中态并调用 onChange({ checked: true })', async () => {
     const onChange = vi.fn()
     const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
     await screen.getByRole('switch', { name: '消息通知' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ checked: true })
   })
 
   it('聚焦后按 Enter 切换（原生 button 天生可聚焦、可键盘激活）', async () => {
@@ -356,7 +405,7 @@ describe('Switch 交互', () => {
     const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
     ;(screen.getByRole('switch', { name: '消息通知' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ checked: true })
   })
 
   it('聚焦后按 Space 切换', async () => {
@@ -364,7 +413,7 @@ describe('Switch 交互', () => {
     const screen = await render(<Switch aria-label="消息通知" onChange={onChange} />)
     ;(screen.getByRole('switch', { name: '消息通知' }).element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ checked: true })
   })
 
   it('disabled 时强制点击不触发 onChange（原生 disabled 按钮本身不派发 click）', async () => {
@@ -478,7 +527,7 @@ describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2�
 
     const toggle = screen.getByRole('switch', { name: '接收订单提醒' })
     await toggle.click()
-    expect(onSwitchChange).toHaveBeenCalledExactlyOnceWith(true)
+    expect(onSwitchChange).toHaveBeenCalledExactlyOnceWith({ checked: true })
 
     ;(toggle.element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
@@ -563,25 +612,25 @@ describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalP
     expect(rect.height).toBeGreaterThanOrEqual(44)
   })
 
-  it('CTA：点击触发 onAction', async () => {
-    const onAction = vi.fn()
-    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+  it('CTA：点击触发 onActionPress', async () => {
+    const onActionPress = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onActionPress={onActionPress} />)
     await screen.getByRole('button', { name: '去续费' }).click()
-    expect(onAction).toHaveBeenCalledTimes(1)
+    expect(onActionPress).toHaveBeenCalledTimes(1)
   })
 
-  it('CTA：聚焦后按 Enter/Space 触发 onAction', async () => {
-    const onAction = vi.fn()
-    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+  it('CTA：聚焦后按 Enter/Space 触发 onActionPress', async () => {
+    const onActionPress = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onActionPress={onActionPress} />)
     ;(screen.getByRole('button', { name: '去续费' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onAction).toHaveBeenCalledTimes(1)
+    expect(onActionPress).toHaveBeenCalledTimes(1)
     ;(screen.getByRole('button', { name: '去续费' }).element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
-    expect(onAction).toHaveBeenCalledTimes(2)
+    expect(onActionPress).toHaveBeenCalledTimes(2)
   })
 
-  it('CTA：没有 onAction 时不是按钮，也不能被聚焦（mockup 场景，文案仍画出）', async () => {
+  it('CTA：没有 onActionPress 时不是按钮，也不能被聚焦（mockup 场景，文案仍画出）', async () => {
     const screen = await render(<NoticeBar text="文案" actionText="去续费" />)
     await expect.element(screen.getByRole('button', { name: '去续费' })).not.toBeInTheDocument()
     await expect.element(screen.getByText('去续费')).toBeInTheDocument()
@@ -591,15 +640,15 @@ describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalP
   })
 
   it('CTA：触控热区高度至少 44（视觉胶囊仍是 28px 高，靠外层透明包裹扩展纵向热区；宽度已由内边距天然 ≥44，不需要额外扩展）', async () => {
-    const onAction = vi.fn()
-    const screen = await render(<NoticeBar text="文案" actionText="去续费" onAction={onAction} />)
+    const onActionPress = vi.fn()
+    const screen = await render(<NoticeBar text="文案" actionText="去续费" onActionPress={onActionPress} />)
     const rect = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
     expect(rect.height).toBeGreaterThanOrEqual(44)
     expect(rect.width).toBeGreaterThanOrEqual(44)
   })
 
   it('CTA 与关闭同时出现：两个触控热区不重叠，关闭热区仍 ≥44×44（Task 9 复审：左侧热区只扩到行间距，其余补到右侧）', async () => {
-    const screen = await render(<NoticeBar type="green-card" text="文案" actionText="去续费" onAction={vi.fn()} onClose={vi.fn()} />)
+    const screen = await render(<NoticeBar type="green-card" text="文案" actionText="去续费" onActionPress={vi.fn()} onClose={vi.fn()} />)
     const cta = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
     const close = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
     expect(close.left, `关闭热区左缘 ${close.left} 越过了 CTA 右缘 ${cta.right}`).toBeGreaterThanOrEqual(cta.right - 0.01)
@@ -770,29 +819,29 @@ describe('LocationBar 交互', () => {
   // 断言"名称包含地址"，不依赖具体拼接出的完整字符串（浏览器合并空白的方式不是这里要测的东西）。
   const ADDRESS_NAME = /张建创业工坊/
 
-  it('点击地址区域触发 onAddressClick', async () => {
-    const onAddressClick = vi.fn()
-    const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
+  it('点击地址区域触发 onAddressPress', async () => {
+    const onAddressPress = vi.fn()
+    const screen = await render(<LocationBar onAddressPress={onAddressPress} />)
     await screen.getByRole('button', { name: ADDRESS_NAME }).click()
-    expect(onAddressClick).toHaveBeenCalledTimes(1)
+    expect(onAddressPress).toHaveBeenCalledTimes(1)
   })
 
-  it('聚焦地址区域后按 Enter 触发 onAddressClick（原生 button 天生可聚焦、可键盘激活）', async () => {
-    const onAddressClick = vi.fn()
-    const screen = await render(<LocationBar onAddressClick={onAddressClick} />)
+  it('聚焦地址区域后按 Enter 触发 onAddressPress（原生 button 天生可聚焦、可键盘激活）', async () => {
+    const onAddressPress = vi.fn()
+    const screen = await render(<LocationBar onAddressPress={onAddressPress} />)
     ;(screen.getByRole('button', { name: ADDRESS_NAME }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onAddressClick).toHaveBeenCalledTimes(1)
+    expect(onAddressPress).toHaveBeenCalledTimes(1)
   })
 
   it('无障碍名称包含可见地址文案（WCAG 2.5.3 label-in-name）', async () => {
-    const screen = await render(<LocationBar onAddressClick={() => {}} />)
+    const screen = await render(<LocationBar onAddressPress={() => {}} />)
     const name = screen.getByRole('button', { name: ADDRESS_NAME }).element().getAttribute('aria-label')
     // 不应该再有单独的 aria-label 覆盖；这里再次确认属性本身缺席，名称完全来自内容
     expect(name).toBeNull()
   })
 
-  it('没有 onAddressClick 时地址区域不是按钮，也不能被聚焦', async () => {
+  it('没有 onAddressPress 时地址区域不是按钮，也不能被聚焦', async () => {
     const screen = await render(<LocationBar />)
     await expect.element(screen.getByRole('button', { name: ADDRESS_NAME })).not.toBeInTheDocument()
     const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
@@ -801,20 +850,20 @@ describe('LocationBar 交互', () => {
     expect(document.activeElement).not.toBe(holder)
   })
 
-  it('点击消息图标触发 onMessageClick', async () => {
-    const onMessageClick = vi.fn()
-    const screen = await render(<LocationBar onMessageClick={onMessageClick} />)
+  it('点击消息图标触发 onMessagePress', async () => {
+    const onMessagePress = vi.fn()
+    const screen = await render(<LocationBar onMessagePress={onMessagePress} />)
     await screen.getByRole('button', { name: '消息' }).click()
-    expect(onMessageClick).toHaveBeenCalledTimes(1)
+    expect(onMessagePress).toHaveBeenCalledTimes(1)
   })
 
-  it('没有 onMessageClick 时消息图标不是按钮', async () => {
+  it('没有 onMessagePress 时消息图标不是按钮', async () => {
     const screen = await render(<LocationBar />)
     await expect.element(screen.getByRole('button', { name: '消息' })).not.toBeInTheDocument()
   })
 
   it('福利中心装饰图形不可交互：aria-hidden，显式 focus() 后不会成为 activeElement', async () => {
-    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
     const decoration = screen.container.querySelector('[aria-hidden]') as HTMLElement
     expect(decoration).toBeTruthy()
     decoration.focus()
@@ -822,7 +871,7 @@ describe('LocationBar 交互', () => {
   })
 
   it('触控热区：地址区域与消息图标的真实可交互元素都至少 44×44', async () => {
-    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
     const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
     expect(addressRect.height).toBeGreaterThanOrEqual(44)
     const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
@@ -831,7 +880,7 @@ describe('LocationBar 交互', () => {
   })
 
   it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
-    const screen = await render(<LocationBar onAddressClick={() => {}} onMessageClick={() => {}} />)
+    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
     const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
     const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
     const overlap =
@@ -1026,7 +1075,7 @@ describe('Input 交互（task-13-rulings.md 13a 裁决 1/3）', () => {
     const onChange = vi.fn()
     const screen = await render(<Input aria-label="搜索" onChange={onChange} />)
     await screen.getByRole('textbox', { name: '搜索' }).fill('有机')
-    expect(onChange).toHaveBeenLastCalledWith('有机')
+    expect(onChange).toHaveBeenLastCalledWith({ value: '有机' })
     await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('有机')
   })
 
@@ -1034,16 +1083,16 @@ describe('Input 交互（task-13-rulings.md 13a 裁决 1/3）', () => {
     const onChange = vi.fn()
     const screen = await render(<Input value="苹果" aria-label="搜索" onChange={onChange} />)
     await screen.getByRole('textbox', { name: '搜索' }).fill('香蕉')
-    expect(onChange).toHaveBeenLastCalledWith('香蕉')
+    expect(onChange).toHaveBeenLastCalledWith({ value: '香蕉' })
     await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('苹果')
   })
 
-  it('清除按钮：点击清空值、调用 onChange(\'\')、焦点回到输入框', async () => {
+  it('清除按钮：点击清空值、调用 onChange({ value: \'\' })、焦点回到输入框', async () => {
     const onChange = vi.fn()
     const screen = await render(<Input defaultValue="有机鸡蛋" aria-label="搜索" onChange={onChange} />)
     const clearButton = screen.getByRole('button', { name: '清除' })
     await clearButton.click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith('')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: '' })
     await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveValue('')
     await expect.element(screen.getByRole('textbox', { name: '搜索' })).toHaveFocus()
   })
@@ -1077,16 +1126,16 @@ describe('TextArea 交互（task-13-rulings.md 13a 裁决 1/3/4）', () => {
     const onChange = vi.fn()
     const screen = await render(<TextArea aria-label="备注" onChange={onChange} />)
     await screen.getByRole('textbox', { name: '备注' }).fill('联系不上我时放家门口')
-    expect(onChange).toHaveBeenLastCalledWith('联系不上我时放家门口')
+    expect(onChange).toHaveBeenLastCalledWith({ value: '联系不上我时放家门口' })
     await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveValue('联系不上我时放家门口')
   })
 
-  it('清除按钮：点击清空值、调用 onChange(\'\')、焦点回到输入框', async () => {
+  it('清除按钮：点击清空值、调用 onChange({ value: \'\' })、焦点回到输入框', async () => {
     const onChange = vi.fn()
     const screen = await render(<TextArea defaultValue="联系不上我时放家门口" aria-label="备注" onChange={onChange} />)
     const clearButton = screen.getByRole('button', { name: '清除' })
     await clearButton.click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith('')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: '' })
     await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveValue('')
     await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
   })

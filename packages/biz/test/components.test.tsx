@@ -148,44 +148,44 @@ describe('CouponCard', () => {
 
 describe('AddToCartBar', () => {
   it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
+    const html = renderToStaticMarkup(<AddToCartBar onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
     expect(html).toContain('加入购物车')
     for (const label of ['购物车', '收藏', 'AI助手']) expect(html).toContain(`aria-label="${label}"`)
     expectMarkers(html, addToCartBarContract)
   })
 
-  it('cartCount 大于 0 时显示购物车数量徽标，等于 0 时不显示', () => {
-    expect(renderToStaticMarkup(<AddToCartBar cartCount={3} />)).toContain('>3<')
-    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} />)).not.toContain('>0<')
+  it('badge 传入时显示购物车数量徽标，不传时不显示', () => {
+    expect(renderToStaticMarkup(<AddToCartBar badge={{ count: 3 }} />)).toContain('>3<')
+    expect(renderToStaticMarkup(<AddToCartBar />)).not.toContain('>0<')
   })
 
   it('outOfStock 时按钮置灰（disabled）且文案变化', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} outOfStock />)
+    const html = renderToStaticMarkup(<AddToCartBar outOfStock />)
     expect(html).toMatch(/<button[^>]*\sdisabled(=""|\s|>)/)
     expect(html).toContain('到货提醒')
   })
 
   it('favorited 时收藏图标切换为价格红色', () => {
-    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} favorited />)).toContain('text-price')
-    expect(renderToStaticMarkup(<AddToCartBar cartCount={0} />)).not.toContain('text-price')
+    expect(renderToStaticMarkup(<AddToCartBar favorited />)).toContain('text-price')
+    expect(renderToStaticMarkup(<AddToCartBar />)).not.toContain('text-price')
   })
 
   it('AI 提示条使用非对称圆角组件值（右上/左上/右下 7px，左下沿用已有的 2px 阶梯值）', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    const html = renderToStaticMarkup(<AddToCartBar />)
     expect(html).toContain('var(--add-to-cart-bar-ai-badge-radius)')
     expect(html).toContain('var(--radius-2)')
   })
 
   it('购物车/收藏/AI 助手三个图标入口 + 加入购物车主按钮，回调都提供时都是原生 button（Pressable/Button），不是手写 role="button" 的 span', () => {
     const html = renderToStaticMarkup(
-      <AddToCartBar cartCount={0} onAdd={() => {}} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />,
+      <AddToCartBar onAdd={() => {}} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />,
     )
     expect(html).not.toContain('role="button"')
     expect(html.match(/<button/g)?.length).toBeGreaterThanOrEqual(4) // 3 个图标 + 加入购物车主按钮
   })
 
   it('P1-R11：所有回调（含 onAdd）都缺席时没有任何可聚焦按钮——加入购物车主按钮是普通的 Button，同样遵守"没有 onPress 就不是假按钮"（Track B 修复后，这条规则不再只对三个图标入口生效）', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} />)
+    const html = renderToStaticMarkup(<AddToCartBar />)
     expect(html).not.toContain('<button')
     // 视觉不变：图标与主按钮文案仍然渲染，只是外壳从 button 换成了不可交互的 span
     expect(html).toContain('icon-primary')
@@ -193,7 +193,7 @@ describe('AddToCartBar', () => {
   })
 
   it('P1-R11：单独提供某一个图标回调时，只有它对应的图标变成按钮（onAdd 单独提供，加入购物车主按钮固定是按钮，隔离本用例只关注图标粒度）', () => {
-    const html = renderToStaticMarkup(<AddToCartBar cartCount={0} onAdd={() => {}} onCart={() => {}} />)
+    const html = renderToStaticMarkup(<AddToCartBar onAdd={() => {}} onCart={() => {}} />)
     expect(html.match(/<button/g)?.length).toBe(2) // 购物车图标 + 加入购物车主按钮
     expect(html).toContain('aria-label="购物车"')
     expect(html).not.toContain('aria-label="收藏"')

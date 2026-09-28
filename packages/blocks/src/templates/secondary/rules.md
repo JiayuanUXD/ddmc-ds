@@ -22,7 +22,7 @@
 | `header` | `'immersive' \| 'standard'` | `'immersive'` | 见下 |
 | `title` | `string`（可选） | — | 透传给内部 `NavBar` 的标题 |
 | `showCart` | `boolean`（可选） | — | 透传给内部 `NavBar` |
-| `cartBadge` | `number`（可选） | — | 透传给内部 `NavBar` |
+| `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | — | 透传给内部 `NavBar`（CONVENTIONS.md §7；原名 `cartBadge`，number） |
 | `showShare` | `boolean`（可选） | — | 透传给内部 `NavBar` |
 
 **`header`（头部样式，互斥）：**
@@ -70,7 +70,7 @@ ddds 的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超
 import { templates } from '@ddmc-ds/blocks'
 
 templates.secondary.render(
-  { header: 'immersive', showCart: true, cartBadge: 2, showShare: true },
+  { header: 'immersive', showCart: true, badge: { count: 2 }, showShare: true },
   { content: <>...楼层...</>, footer: <>...BottomActionBar...</> },
   {},
 )

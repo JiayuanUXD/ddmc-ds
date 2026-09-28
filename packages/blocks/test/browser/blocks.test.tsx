@@ -73,14 +73,14 @@ describe('骨架示例截图基准（375 宽视口，每个契约的每个示例
 describe('BottomActionBar 交互', () => {
   it('点击「加入购物车」触发 emit("add")', async () => {
     const emit = vi.fn()
-    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 0 }, demoBlockContext('bar-1', emit))}</>)
+    const screen = await render(<>{blocks.BottomActionBar.render({}, demoBlockContext('bar-1', emit))}</>)
     await screen.getByRole('button', { name: '加入购物车' }).click()
     expect(emit).toHaveBeenCalledWith('add')
   })
 
   it('点击购物车图标触发 emit("cart")', async () => {
     const emit = vi.fn()
-    const screen = await render(<>{blocks.BottomActionBar.render({ cartCount: 2 }, demoBlockContext('bar-1', emit))}</>)
+    const screen = await render(<>{blocks.BottomActionBar.render({ badge: { count: 2 } }, demoBlockContext('bar-1', emit))}</>)
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
     expect(emit).toHaveBeenCalledWith('cart')
   })

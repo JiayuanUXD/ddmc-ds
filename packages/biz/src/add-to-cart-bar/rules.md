@@ -20,7 +20,7 @@
 
 ## 关键 Props
 
-- `cartCount`：必传，购物车已有件数；`0` 时不显示徽标，大于 99 显示 "99+"
+- `badge`：可选，Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`，CONVENTIONS.md §7，与 `CartButton`/`NavBar`/`TabBar` 统一）；不传不显示徽标（原名 `cartCount`，number，必传）
 - `outOfStock`：加购按钮变为 `Button` 的 `disabled` 态（置灰、不触发 `onAdd`），文案变为"到货提醒"
 - `favorited`：收藏图标的选中态（见下方"决策"）
 - 主按钮内部使用 `<Button size="xlarge" fullWidth>`，不要再包一层按钮
@@ -35,7 +35,7 @@ ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺�
 
 ## 决策：购物车数量徽标用 `Badge`，不描边（阶段 3 任务 5）
 
-ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，没有传"描边"），本组件的购物车角标现在改为 `<Badge type="count" size="small" count={cartCount} />`（不传 `bordered`，默认 `false`）——与 ddds 完全一致地复用同一个组件，不再是本组件自己内联实现的 `CartBadge`。这与 `packages/ui/src/nav-bar` 的购物车角标（`bordered` 传 `true`，额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
+ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，没有传"描边"），本组件的购物车角标现在改为 `<Badge type={badge.type ?? 'count'} size="small" count={badge.count} ... />`（不传 `bordered`，默认 `false`）——与 ddds 完全一致地复用同一个组件，不再是本组件自己内联实现的 `CartBadge`。这与 `packages/ui/src/nav-bar` 的购物车角标（`bordered` 传 `true`，额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
 
 ## 视觉规范
 
@@ -65,8 +65,8 @@ ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" �
 ```tsx
 import { AddToCartBar } from '@ddmc-ds/biz'
 
-<AddToCartBar cartCount={2} onAdd={addToCart} onCart={openCart} onFavorite={toggleFavorite} onAssistant={openAssistant} />
+<AddToCartBar badge={{ count: 2 }} onAdd={addToCart} onCart={openCart} onFavorite={toggleFavorite} onAssistant={openAssistant} />
 
 // 缺货
-<AddToCartBar cartCount={0} outOfStock onAdd={addToCart} />
+<AddToCartBar outOfStock onAdd={addToCart} />
 ```

@@ -9,21 +9,21 @@ export const demos: Demo[] = [
   {
     name: 'default',
     label: '默认（正常可售）',
-    render: () => <AddToCartBar cartCount={2} {...handlers} />,
+    render: () => <AddToCartBar badge={{ count: 2 }} {...handlers} />,
   },
   {
     name: 'empty-cart',
     label: '购物车为空',
-    render: () => <AddToCartBar cartCount={0} {...handlers} />,
+    render: () => <AddToCartBar {...handlers} />,
   },
   {
     name: 'out-of-stock',
     label: '缺货',
-    render: () => <AddToCartBar cartCount={0} outOfStock {...handlers} />,
+    render: () => <AddToCartBar outOfStock {...handlers} />,
   },
   {
     name: 'favorited',
     label: '已收藏',
-    render: () => <AddToCartBar cartCount={2} favorited {...handlers} />,
+    render: () => <AddToCartBar badge={{ count: 2 }} favorited {...handlers} />,
   },
 ]

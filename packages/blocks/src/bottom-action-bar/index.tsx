@@ -14,7 +14,7 @@ export const bottomActionBarBlock = defineBlock({
     const assistant = ctx.handler('assistant')
     return (
       <AddToCartBar
-        cartCount={props.cartCount}
+        badge={props.badge}
         outOfStock={props.outOfStock}
         favorited={props.favorited}
         onAdd={add && (() => add())}

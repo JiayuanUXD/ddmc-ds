@@ -6,6 +6,19 @@ import { badgeContract } from './badge.contract.js'
 export type BadgeType = 'count' | 'dot' | 'text'
 export type BadgeSize = 'large' | 'small'
 
+/** 徽标数据形状（CONVENTIONS.md §7）：任何组件要在图标/入口上叠加一个数量/红点/文字角标，对外的
+ * prop 统一叫 `badge`，形状就是这里——`Badge` 组件 props 的子集，不含 `size`/`bordered`/
+ * `aria-label`/`className`（那些是渲染角标的组件自己决定的展示细节，不该由"要不要显示角标"的调用方
+ * 逐个指定）。契约层的同名 zod 形状见 `badge.contract.ts` 导出的 `badgeDataSchema`，两者手动保持
+ * 一致（`z.infer<typeof badgeDataSchema>` 结构上等于这个接口）。 */
+export interface BadgeData {
+  type?: BadgeType
+  count?: number
+  max?: number
+  showZero?: boolean
+  text?: string
+}
+
 export interface BadgeProps {
   /** 类型：count=数字（默认）、dot=红点、text=文字（对应 ddds「左下直角」，左下角为直角） */
   type?: BadgeType

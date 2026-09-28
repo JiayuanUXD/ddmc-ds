@@ -264,11 +264,11 @@ describe('ServiceBar', () => {
 })
 
 describe('BottomActionBar', () => {
-  it('透传 AddToCartBar：cartCount 与 outOfStock', () => {
+  it('透传 AddToCartBar：badge 与 outOfStock', () => {
     const ctx = demoBlockContext('bar-1')
-    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 2 }, ctx))
+    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ badge: { count: 2 } }, ctx))
     expect(html).toContain('加入购物车')
-    const outOfStockHtml = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 0, outOfStock: true }, ctx))
+    const outOfStockHtml = renderToStaticMarkup(blocks.BottomActionBar.render({ outOfStock: true }, ctx))
     expect(outOfStockHtml).toContain('到货提醒')
   })
 })
@@ -402,7 +402,7 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
   })
 
   it('BottomActionBar：add/cart/favorite/assistant 都未绑定（AddToCartBar 已是 OptionalPressable/Button）', () => {
-    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ cartCount: 2 }, noHandlerCtx('bar-1')))
+    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ badge: { count: 2 } }, noHandlerCtx('bar-1')))
     expect(html).not.toContain('<button')
     expect(html).toContain('加入购物车')
   })

@@ -103,6 +103,21 @@
 // 的 ComponentPage/预览 chunk，不在首屏（本文件下方的反向检查断言首屏不直接包含 antd-mobile，
 // 本轮重新跑过，通过）。74.8 万在实测值 744193 上留了约 3807 字节余量，延续之前"留约 3350-4200
 // 字节应对正常波动"的做法，不是精确到字节的整数凑数。
+//
+// 阶段 3 修复轮 Track A（跨组件 API 约定）上调至 75.2 万：本轮不新增组件，但改写了约 20 个 ui/biz/
+// blocks 契约的回调/参数（onChange/onSelect/onIndexChange 等补上对象 payload 声明；Tabs/TabBar/
+// SegmentedFilter/Input/TextArea 的 onChange 改为可选；CartButton 的 state 三态拆成 state 两态 +
+// 独立 disabled；CartButton/NavBar/AddToCartBar/TabBar 的角标统一成 badge 对象；TabBar/Menu 新增
+// ariaLabel、Stepper/QuantityControl 新增 itemLabel，均带中文名/说明），这些是 CONVENTIONS.md 明确
+// 要求、经文档站契约清单间接引用的真实文档内容变化，不是清单或架构层面的膨胀。落地前先把本轮新增的
+// 说明文字尽量收紧（去掉重复的"原名 X，CONVENTIONS.md §N：完整道理"这类在 rules.md/CONVENTIONS.md
+// 里已经有的解释，contract 里只留一句话结论），把首屏入口从最初的 750297 字节压到 748574 字节
+// （省下 1723 字节），仍比 74.8 万的阈值多 574 字节，因此在此基础上上调到 75.2 万——延续之前
+// "留约 3350-4200 字节应对正常波动"的做法（748574 上留约 3426 字节），不是精确到字节的整数凑数。
+// 本文件下方的 byType/generatedAt/figmaPath 等回归断言、反向检查（首屏不含 antd-mobile）均已在
+// 本轮重新跑过，全部通过，不是清单泄漏；真正消除"契约被完整打进首屏"这个根因是阶段 3 修复轮 Track F
+// （I2/I3：生成式导航索引、按 source 懒加载契约/示例/rules.md、componentMarkers 改用 *.meta.ts）
+// 的职责，不在本轮范围内。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -111,7 +126,7 @@ import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HISTORICAL_BASELINE_BYTES = 1_670_000
-const ENTRY_BUDGET_BYTES = 748_000
+const ENTRY_BUDGET_BYTES = 752_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

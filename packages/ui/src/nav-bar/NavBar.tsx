@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
+import type { BadgeData } from '../badge/Badge.js'
 import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
@@ -21,8 +22,8 @@ export interface NavBarProps {
   rightText?: string
   onRightTextPress?: () => void
   showCart?: boolean
-  /** 购物车角标数量，大于 0 时显示；大于 99 显示 99+ */
-  cartBadge?: number
+  /** 购物车角标（CONVENTIONS.md §7：Badge 数据形状，与 CartButton/AddToCartBar/TabBar 统一），原名 cartBadge */
+  badge?: BadgeData
   onCartPress?: () => void
   showShare?: boolean
   onSharePress?: () => void
@@ -51,7 +52,7 @@ export function NavBar({
   rightText,
   onRightTextPress,
   showCart = false,
-  cartBadge,
+  badge,
   onCartPress,
   showShare = false,
   onSharePress,
@@ -93,8 +94,8 @@ export function NavBar({
             {showCart && (
               <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex">
                 <Icon name="Cart" size={24} className={iconClassName} />
-                {cartBadge != null && cartBadge > 0 && (
-                  <Badge type="count" size="small" count={cartBadge} bordered className="absolute -top-4 -right-4" />
+                {badge != null && (
+                  <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="absolute -top-4 -right-4" />
                 )}
               </OptionalPressable>
             )}

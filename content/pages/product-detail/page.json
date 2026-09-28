@@ -50,7 +50,7 @@
       {
         "id": "cta",
         "type": "BottomActionBar",
-        "props": { "cartCount": { "$var": "cartCount" }, "favorited": { "$var": "favorited" } },
+        "props": { "badge": { "count": { "$var": "cartCount" } }, "favorited": { "$var": "favorited" } },
         "on": {
           "add": [
             { "action": "increment", "var": "cartCount" },
