@@ -32,6 +32,7 @@ import { SegmentedFilter } from '../../src/segmented-filter/SegmentedFilter.js'
 import { segmentedFilterDemos } from '../../src/segmented-filter/index.js'
 import { SelectButton } from '../../src/select-button/SelectButton.js'
 import { selectButtonDemos } from '../../src/select-button/index.js'
+import { SelectButtonOption } from '../../src/select-button/SelectButtonOption.js'
 import { squircleDemos } from '../../src/squircle/index.js'
 import { statusBarDemos } from '../../src/status-bar/index.js'
 import { Stepper } from '../../src/stepper/Stepper.js'
@@ -47,6 +48,7 @@ import { TextArea } from '../../src/text-area/TextArea.js'
 import { textAreaDemos } from '../../src/text-area/index.js'
 import { titleTagDemos } from '../../src/title-tag/index.js'
 import type { Demo } from '../../src/contract/index.js'
+import { boxesOverlap, expectHitBoxHits, pinnedHitBox, PROBE_WRAPPER_STYLE, symmetricHitBox, touchMinPx, verticalOnlyHitBox } from '../touch-target.js'
 
 describe('Button 交互', () => {
   it('点击触发 onPress', async () => {
@@ -152,6 +154,16 @@ describe('CartButton 交互', () => {
     await screen.getByRole('button', { name: '加购到我的收藏夹' }).click()
     expect(onPress).toHaveBeenCalledTimes(1)
   })
+
+  it.each(['large', 'medium', 'small'] as const)('触控热区至少 44×44（size=%s，hit-area-min：四周对称扩展，final-review.md I5 点名）', async (size) => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <CartButton size={size} onPress={() => {}} />
+      </div>,
+    )
+    const el = screen.getByRole('button', { name: '加入购物车' }).element()
+    expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
+  })
 })
 
 describe('QuantityControl 交互', () => {
@@ -238,6 +250,22 @@ describe('QuantityControl 交互', () => {
     await expect.element(screen.getByRole('button', { name: '减少有机鸡蛋数量' })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '增加有机鸡蛋数量' })).toBeInTheDocument()
   })
+
+  it('触控热区：减号/加号各自至少 44×44 且不重叠（final-review.md I5 点名；减号 hit-area-min-s 只往左扩，加号 hit-area-min-e 只往右扩，中间贴边的数字区两侧都钉死为零扩展）', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <QuantityControl defaultValue={3} onChange={() => {}} />
+      </div>,
+    )
+    const min = touchMinPx()
+    const minusEl = screen.getByRole('button', { name: '减少' }).element()
+    const plusEl = screen.getByRole('button', { name: '增加' }).element()
+    const minusBox = pinnedHitBox(minusEl, min, 'start')
+    const plusBox = pinnedHitBox(plusEl, min, 'end')
+    expectHitBoxHits(minusEl, minusBox)
+    expectHitBoxHits(plusEl, plusBox)
+    expect(boxesOverlap(minusBox, plusBox), `减号热区 ${JSON.stringify(minusBox)} 与加号热区 ${JSON.stringify(plusBox)} 不应重叠`).toBe(false)
+  })
 })
 
 describe('Stepper 交互', () => {
@@ -319,6 +347,38 @@ describe('Stepper 交互', () => {
     await expect.element(screen.getByRole('button', { name: '减少有机鸡蛋数量' })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '增加有机鸡蛋数量' })).toBeInTheDocument()
   })
+
+  it('触控热区（size="large"）：减号/加号有真实 gap-3 间距，hit-area-min 四周对称扩展即可，各自 ≥44×44 且不重叠（final-review.md I5 点名）', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <Stepper size="large" defaultValue={3} onChange={() => {}} />
+      </div>,
+    )
+    const min = touchMinPx()
+    const minusEl = screen.getByRole('button', { name: '减少' }).element()
+    const plusEl = screen.getByRole('button', { name: '增加' }).element()
+    const minusBox = symmetricHitBox(minusEl, min)
+    const plusBox = symmetricHitBox(plusEl, min)
+    expectHitBoxHits(minusEl, minusBox)
+    expectHitBoxHits(plusEl, plusBox)
+    expect(boxesOverlap(minusBox, plusBox), `减号热区 ${JSON.stringify(minusBox)} 与加号热区 ${JSON.stringify(plusBox)} 不应重叠`).toBe(false)
+  })
+
+  it('触控热区（size="small"）：三格分段贴边、零间距，减号 hit-area-min-s 只往左扩、加号 hit-area-min-e 只往右扩，各自 ≥44×44 且不重叠', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <Stepper size="small" defaultValue={3} onChange={() => {}} />
+      </div>,
+    )
+    const min = touchMinPx()
+    const minusEl = screen.getByRole('button', { name: '减少' }).element()
+    const plusEl = screen.getByRole('button', { name: '增加' }).element()
+    const minusBox = pinnedHitBox(minusEl, min, 'start')
+    const plusBox = pinnedHitBox(plusEl, min, 'end')
+    expectHitBoxHits(minusEl, minusBox)
+    expectHitBoxHits(plusEl, plusBox)
+    expect(boxesOverlap(minusBox, plusBox), `减号热区 ${JSON.stringify(minusBox)} 与加号热区 ${JSON.stringify(plusBox)} 不应重叠`).toBe(false)
+  })
 })
 
 describe('SelectButton 交互', () => {
@@ -392,6 +452,25 @@ describe('SelectButton 交互', () => {
   })
 })
 
+describe('SelectButtonOption 交互（独立复用原子；组内每行见上面「SelectButton 交互」）', () => {
+  it('点击触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<SelectButtonOption aria-label="家" onPress={onPress} />)
+    await screen.getByRole('radio', { name: '家' }).click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('触控热区至少 44×44（hit-area-min：四周对称扩展，final-review.md I5 点名）', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <SelectButtonOption aria-label="家" onPress={() => {}} />
+      </div>,
+    )
+    const el = screen.getByRole('radio', { name: '家' }).element()
+    expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
+  })
+})
+
 describe('Switch 交互', () => {
   it('点击切换选中态并调用 onChange({ checked: true })', async () => {
     const onChange = vi.fn()
@@ -449,6 +528,19 @@ describe('Switch 交互', () => {
     expect(style.transitionDuration).not.toBe('0s')
     expect(style.transitionProperty).toContain('transform')
   })
+
+  it.each(['large', 'medium', 'small'] as const)(
+    '触控热区至少 44×44（size=%s，hit-area-min：四周对称扩展；large/medium 宽度本就 ≥44，只有高度需要扩展，max() 自动只在不足的维度生效）',
+    async (size) => {
+      const screen = await render(
+        <div style={PROBE_WRAPPER_STYLE}>
+          <Switch size={size} aria-label="消息通知" onChange={() => {}} />
+        </div>,
+      )
+      const el = screen.getByRole('switch', { name: '消息通知' }).element()
+      expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
+    },
+  )
 })
 
 describe('Cell 交互（task-14-rulings.md 裁决 1：trailing="button" 时整行与尾部按钮不能同时可交互）', () => {
@@ -523,7 +615,8 @@ describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2�
     const onSwitchChange = vi.fn()
     const screen = await render(<Cell title="接收订单提醒" trailing="switch" switchChecked={false} onSwitchChange={onSwitchChange} />)
     const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
-    expect(row.tagName).toBe('DIV')
+    // PARK-4（Track B）：整行改成 <label> 包裹，见下面「整行是 <label>」系列用例
+    expect(row.tagName).toBe('LABEL')
 
     const toggle = screen.getByRole('switch', { name: '接收订单提醒' })
     await toggle.click()
@@ -538,7 +631,7 @@ describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2�
     const onPress = vi.fn()
     const screen = await render(<Cell title="接收订单提醒" trailing="switch" onPress={onPress} />)
     const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
-    expect(row.tagName).toBe('DIV')
+    expect(row.tagName).toBe('LABEL')
     row.click()
     expect(onPress).not.toHaveBeenCalled()
   })
@@ -549,7 +642,7 @@ describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2�
       <Cell title="家" subtitle="上海市浦东新区XX路XX号" trailing="select-button" radioState="unselected" onRadioPress={onRadioPress} />,
     )
     const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
-    expect(row.tagName).toBe('DIV')
+    expect(row.tagName).toBe('LABEL')
 
     const radio = screen.getByRole('radio', { name: '家' })
     await radio.click()
@@ -558,6 +651,24 @@ describe('Cell trailing="switch"/"select-button"（task-14-rulings.md 裁决 2�
     ;(radio.element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
     expect(onRadioPress).toHaveBeenCalledTimes(2)
+  })
+
+  it('PARK-4：整行是 <label>，点击行内标题文字（不是控件本身）也能触发 onSwitchChange——原生 label 转发点击给唯一的可聚焦控件', async () => {
+    const onSwitchChange = vi.fn()
+    const screen = await render(<Cell title="接收订单提醒" trailing="switch" switchChecked={false} onSwitchChange={onSwitchChange} />)
+    await screen.getByText('接收订单提醒').click()
+    expect(onSwitchChange).toHaveBeenCalledExactlyOnceWith({ checked: true })
+  })
+
+  it('PARK-4：整行是 <label>，点击行内标题文字也能触发 onRadioPress；label 本身不可聚焦（控件仍是唯一可聚焦元素）', async () => {
+    const onRadioPress = vi.fn()
+    const screen = await render(<Cell title="家" trailing="select-button" radioState="unselected" onRadioPress={onRadioPress} />)
+    const row = screen.container.querySelector('[data-ddmc-component="Cell"]') as HTMLElement
+    await screen.getByText('家').click()
+    expect(onRadioPress).toHaveBeenCalledTimes(1)
+
+    row.focus()
+    expect(document.activeElement).not.toBe(row)
   })
 
   it('trailing="select-button" radioState="disabled" 时原生 disabled，不触发 onRadioPress', async () => {
@@ -604,12 +715,18 @@ describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalP
     expect(document.activeElement).not.toBe(holder)
   })
 
-  it('关闭：触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
+  it('关闭：触控热区至少 44×44（视觉图标仍是 16px，靠 hit-area-min-e 伪元素扩展热区：纵向对称、横向只往右扩）', async () => {
     const onClose = vi.fn()
-    const screen = await render(<NoticeBar text="文案" onClose={onClose} />)
-    const rect = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
-    expect(rect.width).toBeGreaterThanOrEqual(44)
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+    // 上方留白：避免组件紧贴测试视口顶部时，纵向扩展的热区探出视口上边界导致 elementFromPoint 探测
+    // 到 null（浏览器对视口外坐标的正常行为，与热区机制本身无关，见 touch-target.ts 的注释）。
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <NoticeBar text="文案" onClose={onClose} />
+      </div>,
+    )
+    const closeEl = screen.getByRole('button', { name: '关闭通知' }).element()
+    const box = pinnedHitBox(closeEl, touchMinPx(), 'end')
+    expectHitBoxHits(closeEl, box)
   })
 
   it('CTA：点击触发 onActionPress', async () => {
@@ -639,21 +756,32 @@ describe('NoticeBar 交互（关闭/CTA：task-9-rulings.md 裁决 2，OptionalP
     expect(document.activeElement).not.toBe(holder)
   })
 
-  it('CTA：触控热区高度至少 44（视觉胶囊仍是 28px 高，靠外层透明包裹扩展纵向热区；宽度已由内边距天然 ≥44，不需要额外扩展）', async () => {
+  it('CTA：触控热区高度至少 44（视觉胶囊仍是 28px 高，靠 hit-area-min-y 伪元素纵向扩展；宽度已由内边距天然 ≥44，不需要额外扩展）', async () => {
     const onActionPress = vi.fn()
-    const screen = await render(<NoticeBar text="文案" actionText="去续费" onActionPress={onActionPress} />)
-    const rect = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
-    expect(rect.height).toBeGreaterThanOrEqual(44)
-    expect(rect.width).toBeGreaterThanOrEqual(44)
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <NoticeBar text="文案" actionText="去续费" onActionPress={onActionPress} />
+      </div>,
+    )
+    const ctaEl = screen.getByRole('button', { name: '去续费' }).element()
+    const box = verticalOnlyHitBox(ctaEl, touchMinPx())
+    expectHitBoxHits(ctaEl, box)
   })
 
-  it('CTA 与关闭同时出现：两个触控热区不重叠，关闭热区仍 ≥44×44（Task 9 复审：左侧热区只扩到行间距，其余补到右侧）', async () => {
-    const screen = await render(<NoticeBar type="green-card" text="文案" actionText="去续费" onActionPress={vi.fn()} onClose={vi.fn()} />)
-    const cta = screen.getByRole('button', { name: '去续费' }).element().getBoundingClientRect()
-    const close = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
-    expect(close.left, `关闭热区左缘 ${close.left} 越过了 CTA 右缘 ${cta.right}`).toBeGreaterThanOrEqual(cta.right - 0.01)
-    expect(close.width).toBeGreaterThanOrEqual(44)
-    expect(close.height).toBeGreaterThanOrEqual(44)
+  it('CTA 与关闭同时出现：两个触控热区不重叠（hit-area-min-e 让关闭热区只往右扩，左缘钉死在图标自身左缘，不侵入 CTA），各自仍 ≥44×44', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <NoticeBar type="green-card" text="文案" actionText="去续费" onActionPress={vi.fn()} onClose={vi.fn()} />
+      </div>,
+    )
+    const ctaEl = screen.getByRole('button', { name: '去续费' }).element()
+    const closeEl = screen.getByRole('button', { name: '关闭通知' }).element()
+    const min = touchMinPx()
+    const ctaBox = verticalOnlyHitBox(ctaEl, min)
+    const closeBox = pinnedHitBox(closeEl, min, 'end')
+    expect(boxesOverlap(ctaBox, closeBox), `CTA 热区 ${JSON.stringify(ctaBox)} 与关闭热区 ${JSON.stringify(closeBox)} 不应重叠`).toBe(false)
+    expectHitBoxHits(ctaEl, ctaBox)
+    expectHitBoxHits(closeEl, closeBox)
   })
 })
 
@@ -697,12 +825,16 @@ describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPr
     expect(screen.container.querySelector('[data-ddmc-component="Icon"]')).toBeNull()
   })
 
-  it('触控热区至少 44×44', async () => {
+  it('触控热区至少 44×44（hit-area-min：四周对称扩展）', async () => {
     const onClose = vi.fn()
-    const screen = await render(<Notification text="文案" closable onClose={onClose} />)
-    const rect = screen.getByRole('button', { name: '关闭通知' }).element().getBoundingClientRect()
-    expect(rect.width).toBeGreaterThanOrEqual(44)
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <Notification text="文案" closable onClose={onClose} />
+      </div>,
+    )
+    const closeEl = screen.getByRole('button', { name: '关闭通知' }).element()
+    const box = symmetricHitBox(closeEl, touchMinPx())
+    expectHitBoxHits(closeEl, box)
   })
 })
 
@@ -870,22 +1002,25 @@ describe('LocationBar 交互', () => {
     expect(document.activeElement).not.toBe(decoration)
   })
 
-  it('触控热区：地址区域与消息图标的真实可交互元素都至少 44×44', async () => {
-    const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
-    const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
-    expect(addressRect.height).toBeGreaterThanOrEqual(44)
-    const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
-    expect(messageRect.width).toBeGreaterThanOrEqual(44)
-    expect(messageRect.height).toBeGreaterThanOrEqual(44)
+  it('触控热区：地址区域（hit-area-min-y）与消息图标（hit-area-min）的真实可交互元素都至少 44×44', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />
+      </div>,
+    )
+    const min = touchMinPx()
+    const addressEl = screen.getByRole('button', { name: ADDRESS_NAME }).element()
+    expectHitBoxHits(addressEl, verticalOnlyHitBox(addressEl, min))
+    const messageEl = screen.getByRole('button', { name: '消息' }).element()
+    expectHitBoxHits(messageEl, symmetricHitBox(messageEl, min))
   })
 
   it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
     const screen = await render(<LocationBar onAddressPress={() => {}} onMessagePress={() => {}} />)
-    const addressRect = screen.getByRole('button', { name: ADDRESS_NAME }).element().getBoundingClientRect()
-    const messageRect = screen.getByRole('button', { name: '消息' }).element().getBoundingClientRect()
-    const overlap =
-      addressRect.right > messageRect.left && messageRect.right > addressRect.left && addressRect.bottom > messageRect.top && messageRect.bottom > addressRect.top
-    expect(overlap).toBe(false)
+    const min = touchMinPx()
+    const addressBox = verticalOnlyHitBox(screen.getByRole('button', { name: ADDRESS_NAME }).element(), min)
+    const messageBox = symmetricHitBox(screen.getByRole('button', { name: '消息' }).element(), min)
+    expect(boxesOverlap(addressBox, messageBox), `地址热区 ${JSON.stringify(addressBox)} 与消息热区 ${JSON.stringify(messageBox)} 不应重叠`).toBe(false)
   })
 })
 
@@ -972,17 +1107,18 @@ describe('Tabs 交互（自动激活：task-12-rulings.md 裁决 2，与 TabBar 
     expect(onChange).toHaveBeenLastCalledWith({ key: 'fruit' })
   })
 
-  it('横向 tab 的真实可交互元素纵向触控热区至少 44px（内容 42px，扩展后达标）', async () => {
+  it('横向 tab 的真实可交互元素纵向触控热区至少 44px（内容 42px，hit-area-min-y 扩展后达标）', async () => {
     const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={() => {}} />)
-    const rect = screen.getByRole('tab', { name: '详情' }).element().getBoundingClientRect()
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+    const tabEl = screen.getByRole('tab', { name: '详情' }).element()
+    expectHitBoxHits(tabEl, verticalOnlyHitBox(tabEl, touchMinPx()))
   })
 
-  it('相邻横向 tab 的触控热区没有重叠（贴边等分列，扩展只发生在纵向）', async () => {
+  it('相邻横向 tab 的触控热区没有重叠（贴边等分列，hit-area-min-y 只在纵向扩展）', async () => {
     const screen = await render(<Tabs items={ITEMS} defaultValue="detail" aria-label="商品详情标签" onChange={() => {}} />)
-    const first = screen.getByRole('tab', { name: '详情' }).element().getBoundingClientRect()
-    const second = screen.getByRole('tab', { name: '参数' }).element().getBoundingClientRect()
-    const overlap = first.right > second.left && second.right > first.left && first.bottom > second.top && second.bottom > first.top
+    const min = touchMinPx()
+    const first = verticalOnlyHitBox(screen.getByRole('tab', { name: '详情' }).element(), min)
+    const second = verticalOnlyHitBox(screen.getByRole('tab', { name: '参数' }).element(), min)
+    const overlap = boxesOverlap(first, second)
     expect(overlap).toBe(false)
   })
 })
@@ -1055,17 +1191,18 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'sales', order: 'default' })
   })
 
-  it('真实可交互元素纵向触控热区至少 44px（内容 42px，扩展后达标）', async () => {
+  it('真实可交互元素纵向触控热区至少 44px（内容 42px，hit-area-min-y 扩展后达标）', async () => {
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
-    const rect = screen.getByRole('button', { name: '综合' }).element().getBoundingClientRect()
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+    const el = screen.getByRole('button', { name: '综合' }).element()
+    expectHitBoxHits(el, verticalOnlyHitBox(el, touchMinPx()))
   })
 
-  it('相邻分段的触控热区没有重叠（等宽分段贴边排列，扩展只发生在纵向）', async () => {
+  it('相邻分段的触控热区没有重叠（等宽分段贴边排列，hit-area-min-y 只在纵向扩展）', async () => {
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
-    const first = screen.getByRole('button', { name: '综合' }).element().getBoundingClientRect()
-    const second = screen.getByRole('button', { name: '价格' }).element().getBoundingClientRect()
-    const overlap = first.right > second.left && second.right > first.left && first.bottom > second.top && second.bottom > first.top
+    const min = touchMinPx()
+    const first = verticalOnlyHitBox(screen.getByRole('button', { name: '综合' }).element(), min)
+    const second = verticalOnlyHitBox(screen.getByRole('button', { name: '价格' }).element(), min)
+    const overlap = boxesOverlap(first, second)
     expect(overlap).toBe(false)
   })
 })
@@ -1113,11 +1250,14 @@ describe('Input 交互（task-13-rulings.md 13a 裁决 1/3）', () => {
     await expect.element(screen.getByRole('textbox', { name: '门牌号' })).toBeInTheDocument()
   })
 
-  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
-    const screen = await render(<Input defaultValue="有机鸡蛋" aria-label="搜索" onChange={() => {}} />)
-    const rect = screen.getByRole('button', { name: '清除' }).element().getBoundingClientRect()
-    expect(rect.width).toBeGreaterThanOrEqual(44)
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 hit-area-min 伪元素四周对称扩展）', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <Input defaultValue="有机鸡蛋" aria-label="搜索" onChange={() => {}} />
+      </div>,
+    )
+    const el = screen.getByRole('button', { name: '清除' }).element()
+    expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
   })
 })
 
@@ -1168,11 +1308,14 @@ describe('TextArea 交互（task-13-rulings.md 13a 裁决 1/3/4）', () => {
     await expect.element(screen.getByText('2/50')).toBeInTheDocument()
   })
 
-  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 padding+负 margin 扩展热区）', async () => {
-    const screen = await render(<TextArea defaultValue="联系不上我时放家门口" aria-label="备注" onChange={() => {}} />)
-    const rect = screen.getByRole('button', { name: '清除' }).element().getBoundingClientRect()
-    expect(rect.width).toBeGreaterThanOrEqual(44)
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+  it('清除按钮触控热区至少 44×44（视觉图标仍是 16px，靠 hit-area-min 伪元素四周对称扩展；按钮自身已是 absolute 定位，不额外叠加 relative）', async () => {
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <TextArea defaultValue="联系不上我时放家门口" aria-label="备注" onChange={() => {}} />
+      </div>,
+    )
+    const el = screen.getByRole('button', { name: '清除' }).element()
+    expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
   })
 })
 

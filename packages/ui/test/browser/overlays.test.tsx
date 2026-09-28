@@ -16,6 +16,7 @@ import { Sheet } from '../../src/sheet/Sheet.js'
 import { sheetContract, sheetDemos } from '../../src/sheet/index.js'
 import { Toast } from '../../src/toast/Toast.js'
 import { clearToast, showToast, toastDemos } from '../../src/toast/index.js'
+import { expectHitBoxHits, pinnedHitBox, touchMinPx } from '../touch-target.js'
 
 /** 当前聚焦元素的文案，去掉全部空白——`<Icon>` 用 dangerouslySetInnerHTML 内联渲染原始 SVG，
  * 源文件里的缩进换行本身是 SVG 内的文本节点，会被父元素的 `textContent` 一并读出来（穿插在图标和
@@ -137,7 +138,7 @@ describe('Sheet（半屏面板）', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('关闭按钮触控热区至少 44×44（task-14-rulings.md 裁决 3：视觉图标仍是 16px，靠 padding+负 margin 扩展热区，不改变截图）', async () => {
+  it('关闭按钮触控热区至少 44×44（Track B：hit-area-min-s——纵向对称、横向只往左扩，右缘钉死在 .ddmc-sheet-body 裁切边界内侧，不改变截图）', async () => {
     const onClose = vi.fn()
     const screen = await render(
       <DeviceProvider>
@@ -147,9 +148,9 @@ describe('Sheet（半屏面板）', () => {
       </DeviceProvider>,
     )
 
-    const rect = screen.getByRole('button', { name: '关闭' }).element().getBoundingClientRect()
-    expect(rect.width).toBeGreaterThanOrEqual(44)
-    expect(rect.height).toBeGreaterThanOrEqual(44)
+    const closeEl = screen.getByRole('button', { name: '关闭' }).element()
+    const box = pinnedHitBox(closeEl, touchMinPx(), 'start')
+    expectHitBoxHits(closeEl, box)
   })
 
   it('height="max85" 时面板高度约为设备容器高度的 85%', async () => {
@@ -508,6 +509,35 @@ describe('ImageViewer（图片查看器）', () => {
     await screen.getByRole('button', { name: '关闭' }).click()
 
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('closeLabel 可覆盖：同时驱动可见文字与无障碍名称，两者保持一致（Track B 收口）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} closeLabel="退出预览" />
+      </DeviceProvider>,
+    )
+    await expect.element(screen.getByRole('button', { name: '退出预览' })).toBeInTheDocument()
+    await expect.element(screen.getByText('退出预览')).toBeInTheDocument()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).not.toBeInTheDocument()
+  })
+
+  it('关闭按钮触控热区至少 44×44（不需要 hit-area-* 工具类：按钮没有实色背景，min-h-touch-min 直接让自身高度真实达标，横向由内容天然超过 44px，见 image-viewer/rules.md）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+    const closeEl = screen.getByRole('button', { name: '关闭' }).element()
+    // 这里不用 hit-area-* 的扩展公式（symmetricHitBox 等）——按钮自身的 border box 已经真实达到
+    // 44×44，直接量 getBoundingClientRect 就是符合预期的做法，用 elementFromPoint 在这个真实盒子
+    // 的边缘取样，验证方式与其它 hit-area-* 场景一致（同一份 expectHitBoxHits 工具）。
+    const rect = closeEl.getBoundingClientRect()
+    expect(rect.width, '横向由 px-16 内边距+图标+间距+文案天然超过 44px').toBeGreaterThanOrEqual(touchMinPx())
+    expect(rect.height, 'min-h-touch-min 直接让按钮自身高度达到 44px').toBeGreaterThanOrEqual(touchMinPx())
+    expectHitBoxHits(closeEl, { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom })
   })
 
   it('点击遮罩触发 onClose', async () => {
