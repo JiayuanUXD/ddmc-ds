@@ -499,6 +499,80 @@
       }
     }
   },
+  "ingredient-badge": {
+    "bg-height": {
+      "$type": "dimension",
+      "$value": "{dimension.15}",
+      "$description": "阶段 4 任务 2：ddds「配料标识」绿底背景高度 15px（src/components/配料标识/配料标识.tsx 第 20 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·底图高度",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/bg-height"
+        }
+      }
+    },
+    "bg-offset-left": {
+      "$type": "dimension",
+      "$value": "9.24px",
+      "$description": "阶段 4 任务 2：ddds「配料标识」绿底起始偏移 9.24px（src/components/配料标识/配料标识.tsx 第 20 行，与左侧盾牌精确搭接）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·底图左偏移",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/bg-offset-left"
+        }
+      }
+    },
+    "content-padding-left": {
+      "$type": "dimension",
+      "$value": "19px",
+      "$description": "阶段 4 任务 2：ddds「配料标识」文字左内边距 19px（src/components/配料标识/配料标识.tsx 第 17 行，避开左侧盾牌）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·文案左内边距",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/content-padding-left"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$description": "阶段 4 任务 2：ddds「配料标识」容器高度 18px（src/components/配料标识/配料标识.tsx 第 17 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·容器高度",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/height"
+        }
+      }
+    },
+    "shield-height": {
+      "$type": "dimension",
+      "$value": "17.06px",
+      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌高度 17.06px（src/components/配料标识/配料标识.tsx 第 26 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·盾牌高度",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/shield-height"
+        }
+      }
+    },
+    "shield-width": {
+      "$type": "dimension",
+      "$value": "14.5px",
+      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌宽度 14.5px（src/components/配料标识/配料标识.tsx 第 26 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·盾牌宽度",
+          "provisional": true,
+          "figmaPath": "ingredient-badge/shield-width"
+        }
+      }
+    }
+  },
   "keyboard": {
     "backdrop-blur": {
       "$type": "dimension",
@@ -619,6 +693,20 @@
           "label": "定位·站点角标底色",
           "provisional": true,
           "figmaPath": "location-bar/station-badge-bg"
+        }
+      }
+    }
+  },
+  "member-badge": {
+    "icon-gap": {
+      "$type": "dimension",
+      "$value": "0.9px",
+      "$description": "阶段 4 任务 2：ddds「评价区」会员年限角标图标与文字胶囊间距 0.9px（src/blocks/评价区/index.tsx 第 33 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员角标·图标与胶囊间距",
+          "provisional": true,
+          "figmaPath": "member-badge/icon-gap"
         }
       }
     }

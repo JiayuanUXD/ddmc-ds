@@ -173,6 +173,12 @@ export const vars = {
     "cardBg": "var(--icon-grid-card-bg)"
   },
   "ingredientBadge": {
+    "bgHeight": "var(--ingredient-badge-bg-height)",
+    "bgOffsetLeft": "var(--ingredient-badge-bg-offset-left)",
+    "contentPaddingLeft": "var(--ingredient-badge-content-padding-left)",
+    "height": "var(--ingredient-badge-height)",
+    "shieldHeight": "var(--ingredient-badge-shield-height)",
+    "shieldWidth": "var(--ingredient-badge-shield-width)",
     "text": "var(--ingredient-badge-text)"
   },
   "ingredientNutrition": {
@@ -216,6 +222,7 @@ export const vars = {
     "welfareStampTextLetterSpacing": "var(--location-bar-welfare-stamp-text-letter-spacing)"
   },
   "memberBadge": {
+    "iconGap": "var(--member-badge-icon-gap)",
     "numberText": "var(--member-badge-number-text)",
     "numberTextLetterSpacing": "var(--member-badge-number-text-letter-spacing)",
     "unitText": "var(--member-badge-unit-text)",
@@ -1246,6 +1253,12 @@ export const values = {
     "cardBg": "rgba(255,255,255,0.97)"
   },
   "ingredientBadge": {
+    "bgHeight": "15px",
+    "bgOffsetLeft": "9.24px",
+    "contentPaddingLeft": "19px",
+    "height": "18px",
+    "shieldHeight": "17.06px",
+    "shieldWidth": "14.5px",
     "text": {
       "fontFamily": "Roboto, sans-serif",
       "fontSize": "12px",
@@ -1343,6 +1356,7 @@ export const values = {
     }
   },
   "memberBadge": {
+    "iconGap": "0.9px",
     "numberText": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
       "fontSize": "9px",
@@ -3305,6 +3319,12 @@ export const values = {
       "cardBg": "rgba(255,255,255,0.97)"
     },
     "ingredientBadge": {
+      "bgHeight": "15px",
+      "bgOffsetLeft": "9.24px",
+      "contentPaddingLeft": "19px",
+      "height": "18px",
+      "shieldHeight": "17.06px",
+      "shieldWidth": "14.5px",
       "text": {
         "fontFamily": "Roboto, sans-serif",
         "fontSize": "12px",
@@ -3392,6 +3412,7 @@ export const values = {
       }
     },
     "memberBadge": {
+      "iconGap": "0.9px",
       "numberText": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
         "fontSize": "9px",

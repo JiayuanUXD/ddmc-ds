@@ -11,14 +11,76 @@
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·认证文字",
-          "provisional": true,
-          "plannedComponent": {
-            "name": "IngredientBadge",
-            "phase": 4
-          }
+          "provisional": true
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应 CLAUDE.md 组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·容器高度",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」容器高度 18px（src/components/配料标识/配料标识.tsx 第 17 行）"
+    },
+    "bg-height": {
+      "$type": "dimension",
+      "$value": "{dimension.15}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·底图高度",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」绿底背景高度 15px（src/components/配料标识/配料标识.tsx 第 20 行）"
+    },
+    "bg-offset-left": {
+      "$type": "dimension",
+      "$value": "9.24px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·底图左偏移",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」绿底起始偏移 9.24px（src/components/配料标识/配料标识.tsx 第 20 行，与左侧盾牌精确搭接）"
+    },
+    "shield-width": {
+      "$type": "dimension",
+      "$value": "14.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·盾牌宽度",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌宽度 14.5px（src/components/配料标识/配料标识.tsx 第 26 行）"
+    },
+    "shield-height": {
+      "$type": "dimension",
+      "$value": "17.06px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·盾牌高度",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌高度 17.06px（src/components/配料标识/配料标识.tsx 第 26 行）"
+    },
+    "content-padding-left": {
+      "$type": "dimension",
+      "$value": "19px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "配料标识·文案左内边距",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 4 任务 2：ddds「配料标识」文字左内边距 19px（src/components/配料标识/配料标识.tsx 第 17 行，避开左侧盾牌）"
     }
   }
 }

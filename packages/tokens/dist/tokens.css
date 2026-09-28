@@ -119,6 +119,12 @@
   --home-indicator-bar-color-light: #000000;
   --home-indicator-bar-width: 134px;
   --icon-grid-card-bg: rgba(255,255,255,0.97);
+  --ingredient-badge-bg-height: 15px;
+  --ingredient-badge-bg-offset-left: 9.24px;
+  --ingredient-badge-content-padding-left: 19px;
+  --ingredient-badge-height: 18px;
+  --ingredient-badge-shield-height: 17.06px;
+  --ingredient-badge-shield-width: 14.5px;
   --ingredient-badge-text: 600 12px/13px Roboto, sans-serif;
   --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%);
   --ingredient-nutrition-title-text: 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -148,6 +154,7 @@
   --location-bar-station-badge-bg: rgba(255,255,255,0.3);
   --location-bar-welfare-stamp-text: 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif;
   --location-bar-welfare-stamp-text-letter-spacing: -0.5px;
+  --member-badge-icon-gap: 0.9px;
   --member-badge-number-text: 700 9px/8px DdmcSans, 'PingFang SC', sans-serif;
   --member-badge-number-text-letter-spacing: 0.63px;
   --member-badge-unit-text: 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
