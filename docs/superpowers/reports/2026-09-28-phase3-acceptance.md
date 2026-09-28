@@ -3,7 +3,8 @@
 > 日期：2026-09-28。依据：阶段方案 `docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md` §1「目标与验收」、§8「验收记录」；总体架构方案 `docs/superpowers/specs/2026-09-24-ds-architecture-design.md` §9「阶段路线与验收」阶段 3 一行。
 > 范围：Task 1–14（契约 v2 迁移、工具改进、20 个新组件、现有组件改造与状态核对）全部完成后，Task 15 在仓库根目录（`~/App/ddmc-ds`，分支 `main`）依次运行下面每条验收命令，原样贴出真实输出摘录（下文每条命令前都标注「摘录」），不做编造或美化；随后处理阶段 3 遗留的治理事项（候选阶梯重新代为决定、阶段 1 暂定变量摘要刷新、候选组件证据、新增待确认项）与文档更新。
 >
-> **状态：验收中，不是完成**——本记录只覆盖 Task 1–15 的产出核对；阶段方案 §7「风险」提到的最终评审与修复波尚未进行（不同于阶段 1/2，那两个阶段在验收记录之前已经跑完最终评审 + final-fix 修复轮）。README、路线图据此标注「验收中」。
+> **状态：已完成（2026-09-28）**。Task 1–15 之后，又跑了阶段末整体评审（opus）、修复波（Track A–F）和统一复审，结论为「可以关闭」，见 **§11**。§1–§10 是 Task 15 时的原始记录，数字以 §11 的最终结果为准。
+> 阶段 3 之后，阶段 4/5 交给 Antigravity 接手，见 `docs/handoff/2026-09-28-antigravity-handoff.md` 与 `docs/handoff/STATUS.md`。
 
 ## 0. 范围局限（先说明）
 
@@ -379,7 +380,7 @@ $ pnpm governance seed --phase 1
 - **P3-PARK-2**——分段筛选器「选中 + 可排序 + 默认顺序」状态没有截图基准（只有 SSR 结构测试覆盖）。本任务未新增该状态的示例，仍待阶段末修复波补上。
 - **P3-PARK-4**（task-14-report.md 记录，编号沿用其发现顺序）——Cell 的 `switch`/`select-button` 尾部类型的可点击热区低于 44px（继承自 Task 7 Switch/SelectButtonOption 的既有设计：Switch 24/32px 高、SelectButtonOption 24px），是扩大控件热区还是维持现状需要设计负责人做取舍，留待修复波处理。
 
-（P3-PARK-3 已解决，见 §7 末尾与 §8。）
+（P3-PARK-3 已解决，见 §7 末尾与 §8。P3-PARK-1、P3-PARK-2、P3-PARK-4 已在修复波中解决，见 §11。）
 
 ## 10. 待设计负责人处理的事项汇总
 
@@ -388,3 +389,65 @@ $ pnpm governance seed --phase 1
 - **衍生图标族是否回写 Figma**（`component.derivedIconFamilies`）、**三处视觉归一化是否推翻**（`component.visualNormalizations`）、**antd 封装名单与退出条件是否认可**（`rules.antdWrappers`）、**组件 status 标注规则是否认可**（`rules.componentStatus`，尤其是"Pressable 这类没有视觉来源的抽象组件是否也要受此规则约束"）、**契约 v2 结构是否认可**（`rules.contractV2Migration`）——阶段 3 新增的 6 条待确认项，见 §5.3、§6。
 - **`pnpm governance check` 结尾的 pnpm 自身提示**（§1.8「关于结尾的 undefined」）——是否要改根 `package.json` 的 `governance` 脚本调用方式来消除这行无害但容易让人误以为出错的输出，留待设计负责人/主控会话决定（不在裁决 4 字面指出的 cli.ts 范围内，本任务未擅自改动）。
 - **P3-PARK-1/2/4**（§9）与并行会话尚未合并的工作（§8）——阶段末修复波处理范围。
+
+## 11. 阶段收尾：最终评审、修复波与统一复审
+
+### 11.1 最终评审（opus）
+结论是「修完即可关闭」，没有 Critical，有 8 个 Important：
+
+- I1：回调载荷模型不统一，有位置参数，与声明的 payload 不符。
+- I2：文档站入口包体积的根因是导航引入了全部契约，P3-PARK-1 当初的诊断有误。
+- I3：运行时包里带着编写期数据（完整契约、整份 `values`）。
+- I4：token 路径的 node 端校验只写了文档，没有接入。
+- I5：没有触控热区政策，热区算法复制了约 9 份。
+- I6：值控件违反 P1-R11。
+- I7：antd 全局 CSS 让各包的测试环境不一致。
+- I8：截图清单靠手工维护。
+
+精简版与各项的具体位置见证据归档 `2026-09-28-phase3-evidence/final-review.md`。
+
+### 11.2 修复波（Track A–F，依次执行）
+
+| 跑道 | 内容 | 提交 |
+|---|---|---|
+| A | 跨组件 API 约定 `packages/ui/CONVENTIONS.md`；回调改为对象载荷，`onChange` 一律可选；值控件遵守 P1-R11；命名与禁用态建模统一；徽标数据统一为 `badge`；回调签名的类型级测试 | `1827ba1` `2ba8084` `8add6ce` `6470afb` `6a69a36` |
+| B | 纯 CSS 触控热区工具类 `hit-area-min/-y/-e/-s`，替换 9 份 JS 实现，补齐 CartButton/Stepper/QuantityControl/Switch/SelectButtonOption；Cell 值控件行包 `<label>`（PARK-4）；5 处无障碍名称改为可覆盖；`elementFromPoint` 探针测试 | `a0da762` `4517ad9` `dd0de5a` `31581fc` `6ceac8e` |
+| C | 共享行为 hooks：`useRovingFocus`、`useOverlayFocus`、浮层栈 `useEscape`；Dialog/Menu/ImageViewer/Sheet 迁移；Dialog 锁住设备框里的滚动容器；移除 mock 默认值；共享分层图形 primitive | `78c437c` `54a1174` `05ae8de` `6812493` |
+| 主会话 | Sheet 初始焦点改为标题（P3-R26），补设备滚动锁定和 `closeLabel` | `72fe356` |
+| D | `tokenKind` 与校验器 `E_TOKEN_PATH`；清单给出 `enum`；`componentMap` 修正与守卫；徽标/键盘两处字面量改为别名；清理契约文案里的过程记录；TL_UNKNOWN 依赖钉死版本 | `1804b9b` `11ede06` `49647f7` `24e2efd` `4bd46ab` |
+| E | `:root body` 统一测试环境，截图容器 `lineHeight: 0`；截图循环由契约推导并加完整性守卫；图标四尺寸测试；PARK-2 状态；`dialog-multi-actions` 定序 | `f1a5b1a` `310f398` `7830b1c` |
+| F | `*.meta.ts` 拆分（组件不再引入完整契约）；`jsonSchema` 懒计算；`@ddmc-ds/tokens/numeric` 数值小模块；antd 封装名单改为从契约 `base` 推导；三个根节点补显式 `w-full`；文档站生成式导航索引，ComponentPage 按 source 懒加载；图标库从 680 个分包合成 1 个 | `381fd96` `2cc6f2a` `2b9804f` `0e6a5ff` `2f9a702` `ce9a3a1` |
+
+### 11.3 收尾阶段新增的决定（补充到 §7 决定汇总）
+- **P3-R24**｜不修改根目录的 governance 脚本：`check` 末尾那行孤立的 `undefined` 来自 pnpm 本身，只在 README 里说明｜原因在我们的代码之外｜噪音仍在，只影响观感。
+- **P3-R25**｜`stable` 的定义：API 符合 CONVENTIONS、视觉经 ddds 对照且有证据、示例覆盖全部变体与状态、有点击和键盘测试；设计变量的 `provisional` 与组件状态无关｜最终评审指出 stable 同时承载了两种含义｜API 调整都在阶段 3 关闭前完成，所以不存在对 stable 组件的破坏性修改。
+- **P3-R26**｜Sheet 打开时，有标题就聚焦标题（`tabIndex=-1`，无焦点环），否则聚焦内容里第一个可聚焦元素，再否则聚焦关闭按钮｜WAI-ARIA APG 允许把焦点放在浮层顶部的静态元素上；这样原型截图和导出页面的打开态不会出现焦点环，真机上也不会一打开就弹键盘｜键盘用户要多按一次 Tab 才到关闭按钮。
+
+### 11.4 统一复审与最终结果
+统一复审逐项核实了 I1–I8、PARK-2、范围内的次要项以及 P3-R25/R26。它做了几次「临时改动、验证、撤销」的实测，例如挪走一张基准图，确认完整性守卫会报错。结论：**阶段 3 可以关闭**，修复波没有引入新的 Critical 或 Important 问题。
+
+| 命令 | 最终结果 |
+|---|---|
+| `pnpm -r run typecheck` | 11/11 通过 |
+| `pnpm -r run test` | 全部通过，共 4004 个：tokens 133、governance 74、token-lint 124、ui 1633、figma 379、biz 103、blocks 167、structure 788、page 251、export 48、docs 304 |
+| `pnpm lint:tokens` | 332 个文件，没有写死数值 |
+| `pnpm check:pages` | 1 个页面，没有问题 |
+| `pnpm manifest` | 设计变量 608、组件 39、楼层/骨架 10、页面 1 |
+| `pnpm export product-detail` | 661 KB / 2048 KB（修复波之前 725 KB） |
+| `pnpm docs:build` | 通过；文档站入口 663 KB（修复波之前 752 KB），ComponentPage 分包从 540 KB 降到 61–86 KB |
+
+- 组件状态：ui 层 35 个契约，**21 stable / 14 draft**（以契约 `status` 字段为准）。
+- 截图基准：206 张，其中 ui 175、biz 12、blocks 19。
+- Track E 改动了 65 张 ui 基准图，经抽查和统一复审核实，只是截图容器的行盒支柱效应，组件像素没有变化；biz 和 blocks 的基准图没有变化。
+
+### 11.5 带入交接的遗留（均已记录，风险低）
+- 文档站 `PreviewComponent` 仍是一次性全量加载示例：非急切 glob 会触发 `@vitest/mocker` 的 `wrapDynamicImport` 限制，已写在文件头注释里。
+- `componentMap` 的修正范围比未合并的并行分支 `claude/wonderful-dijkstra-30f80d` 窄，合并那个分支时需要手工协调，以它的超集逻辑为准。
+- NoticeBar 关闭图标的热区略超出组件右内边距。这是 `rules.md` 里记录过的取舍，目前没有裁切祖先。
+- LocationBar「消息」图标的无障碍名称仍然写死，与 ImageViewer、Keyboard 的例外同属一类，见 CONVENTIONS 第 5 节。
+- `docs:build` 里 TokensPage 和全量图标懒加载分包超过 500 KB 的警告是之前就有的。
+- 部分组件值的 `$description` 仍以「阶段 N 任务 X」作为出处引用。它们进 `tokens.json`，不进组件清单，属于出处说明而不是过程噪音。
+
+### 11.6 证据归档
+执行台账目录是 git 忽略的，收尾时已删除。其中的全部报告、裁决、评审、修复波报告和逐项 ddds 对照表归档在 `docs/superpowers/reports/2026-09-28-phase3-evidence/`。
+
