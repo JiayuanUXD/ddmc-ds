@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import { useRef } from 'react'
 import { Popup } from 'antd-mobile'
+import { useEscape } from '../behavior/escape-stack.js'
+import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer } from '../device/index.js'
@@ -40,9 +43,22 @@ const markers = componentMarkers(sheetContract)
  *
  * 不使用 `Popup` 自带的 `showCloseButton`（内部用 antd-mobile-icons 渲染，不是本设计系统的 `<Icon>`），
  * 标题栏与关闭图标改为在 `children` 里自行渲染。
+ *
+ * 焦点管理与 Escape 关闭（Track C，fix-wave.md）：antd-mobile 的 `Popup` 和 `Dialog`/`ImageViewer`
+ * 封装的 `Mask` 一样完全没有提供（见 `Dialog.tsx` 文件顶部的自研决策说明同一份证据），此前 Sheet
+ * 完全没有这两块——打开时聚焦 `children` 里第一个可聚焦元素（没有则聚焦关闭按钮，与 `Dialog` 对
+ * 输入类结构的处理同一个思路）、Tab/Shift+Tab 只在面板（标题栏+内容）内循环、Escape 关闭（浮层栈，
+ * 同时开着的更上层浮层优先响应）、关闭后把焦点还给打开前聚焦的元素，全部消费共享的
+ * `useOverlayFocus`/`useEscape`（与 Dialog/Menu/ImageViewer 同一份实现）。
+ *
+ * `panelRef` 包的 `<div className="contents">` 只是焦点陷阱需要的查询边界（一次性覆盖标题栏 + 内容
+ * 两个区域），`display: contents` 让它在渲染树里"消失"，不参与 `.ddmc-sheet-body` 的 flex 布局
+ * 计算（`ddmc-sheet-header`/`ddmc-sheet-content` 视觉上仍然是它的直接 flex 子项），不改变任何像素。
  */
 export function Sheet({ visible, title, height = 'auto', onClose, children, ...dataAttrs }: SheetProps) {
   const container = useDeviceContainer()
+  const panelRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   // markers 与 data-ddmc-sheet-height 通过展开一个本地变量传入：Popup 的 TS 类型（PopupBaseProps &
   // NativeProps<'--z-index'>）没有声明 data-* 索引签名，直接写成具名 JSX 属性会被 tsc 拒绝；
   // antd-mobile 的 withNativeProps 在运行时按前缀转发 data-*/aria-* 键到根节点，不检查 TS 类型，
@@ -51,6 +67,33 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
   // markers/data-ddmc-sheet-height 排在后面——两者都可能出现同名键（如 data-ddmc-version）时，
   // Sheet 自己的组件观测标记必须保留，不能被调用方传入的同名键覆盖。
   const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height }
+
+  // deps 里必须带 container，原因与 Dialog/Menu/ImageViewer 同一处注释一致：`useDeviceContainer()`
+  // 挂载瞬间先回退到 document.body，`DeviceProvider` 的 useLayoutEffect 跑完才切到真实设备容器；
+  // Popup 的 `getContainer={() => container}` 在这之后会把整棵内容重新传送到新容器，panelRef/
+  // contentRef 指向的节点也跟着换掉——不带 container 的话这个 effect 只在第一次提交后跑一次，
+  // 聚焦到的是即将被丢弃的旧节点。
+  //
+  // retryFrames：antd-mobile 的 Popup 内部 `active` 状态从 `false` 切到 `true` 要经过它自己的
+  // useLayoutEffect（`useState(props.visible)` 初值只覆盖"从一开始就是 visible"的场景，从
+  // false→true 重新打开时 `active` 落后一帧），`ddmc-sheet-header`/`ddmc-sheet-content` 要等这一帧
+  // 过后才真正出现在 DOM 里——与 ImageViewer 等 antd Mask 异步渲染同一类问题（那边是 spring 动画
+  // 回调，这里是一次同步的 setState 级联），量级小得多，几帧内必定完成，不需要 ImageViewer 那么大的
+  // 重试次数。
+  useOverlayFocus({
+    visible,
+    containerRef: panelRef,
+    getInitialFocus: () => {
+      const contentFocusables = contentRef.current ? focusableElements(contentRef.current) : []
+      // 关闭按钮是 Pressable（普通函数组件，不转发 ref），改按它自己稳定的类名查询，不是给它加 ref
+      // ——.ddmc-sheet-close 是本组件自己声明的类（sheet.css），不是查询 antd 的内部结构。
+      return contentFocusables[0] ?? panelRef.current?.querySelector<HTMLElement>('.ddmc-sheet-close') ?? null
+    },
+    retryFrames: 10,
+    deps: [container],
+  })
+
+  useEscape(visible, onClose)
 
   return (
     <Popup
@@ -63,13 +106,17 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
       onMaskClick={onClose}
       showCloseButton={false}
     >
-      <div className="ddmc-sheet-header">
-        {title != null && <span className="type-header-16 text-primary">{title}</span>}
-        <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close hit-area-min-s">
-          <Icon name="Close" size={16} className="icon-tertiary" />
-        </Pressable>
+      <div ref={panelRef} className="contents">
+        <div className="ddmc-sheet-header">
+          {title != null && <span className="type-header-16 text-primary">{title}</span>}
+          <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close hit-area-min-s">
+            <Icon name="Close" size={16} className="icon-tertiary" />
+          </Pressable>
+        </div>
+        <div ref={contentRef} className="ddmc-sheet-content">
+          {children}
+        </div>
       </div>
-      <div className="ddmc-sheet-content">{children}</div>
     </Popup>
   )
 }

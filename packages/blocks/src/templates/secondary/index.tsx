@@ -1,7 +1,32 @@
+import type { ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { HomeIndicator, NavBar, StatusBar } from '@ddmc-ds/ui'
+import { HomeIndicator, NavBar, StatusBar, useDeviceScrollLocked } from '@ddmc-ds/ui'
 import { defineTemplate } from '../../define.js'
 import { secondaryDef } from './secondary.contract.js'
+
+/**
+ * Track C（ddmc-ds 仓库 fix-wave.md）：Dialog 打开时锁 `document.body` 挡不住这个模板自己的可滚动
+ * 内容区——它是一个独立的滚动上下文，body 的 `overflow:hidden` 不会连带锁住它（见
+ * `packages/ui/src/dialog/Dialog.tsx`、`packages/ui/src/device/DeviceProvider.tsx`）。
+ * `useDeviceScrollLocked()` 读取"当前是否至少有一个浮层请求了锁定"，读到 true 时把这里的
+ * `overflow-y` 从 `auto` 切成 `hidden`。
+ *
+ * 单独拆成一个函数组件，不直接在 `secondaryTemplate.render`（一个按 `TemplateDef` 约定被当普通
+ * 函数调用、而不是当 JSX 组件渲染的函数——文档站/导出/`content/pages` 的示例都直接
+ * `secondaryTemplate.render(props, slots, ctx)` 调用，调用点不一定处于某个组件的渲染期间）里调用
+ * Hook：Hook 只能在 React 真正把一个函数当组件调用（出现在 JSX 树里被 reconcile）时使用，
+ * `render` 本身不满足这个前提，直接在里面调用 `useDeviceScrollLocked()` 会报
+ * "Invalid hook call"。包一层真正的组件（`<ScrollableContent>`，以 JSX 元素形式出现在
+ * `render` 返回的树里）就满足这个前提——React 在 reconcile 这棵树时会正常把它当组件调用。
+ */
+function ScrollableContent({ children }: { children?: ReactNode }) {
+  const scrollLocked = useDeviceScrollLocked()
+  return (
+    <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
+      {children}
+    </div>
+  )
+}
 
 export const secondaryTemplate = defineTemplate({
   ...secondaryDef,
@@ -35,9 +60,7 @@ export const secondaryTemplate = defineTemplate({
             {navBar}
           </div>
         )}
-        <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
-          {slots.content}
-        </div>
+        <ScrollableContent>{slots.content}</ScrollableContent>
         {immersive && (
           <div className="absolute inset-x-0 top-0 z-sticky">
             <StatusBar theme="light" />

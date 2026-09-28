@@ -21,8 +21,10 @@ import type { CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from 're
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { vars } from '@ddmc-ds/tokens'
+import { useEscape } from '../behavior/escape-stack.js'
+import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js'
 import { componentMarkers } from '../contract/index.js'
-import { useDeviceContainer } from '../device/index.js'
+import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { dialogContract } from './dialog.contract.js'
 
@@ -82,13 +84,6 @@ const TONE_STYLE: Record<DialogActionTone, ToneStyle> = {
 
 const markers = componentMarkers(dialogContract)
 
-const FOCUSABLE_SELECTOR = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-
-/** 容器内当前可聚焦的元素，按 DOM 顺序（本组件内没有显式 tabIndex 打乱顺序，与 Tab 顺序一致） */
-function focusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
-}
-
 function stopPropagation(e: ReactMouseEvent): void {
   e.stopPropagation()
 }
@@ -128,24 +123,30 @@ function ActionButton({ action, onSelect, fill }: { action: DialogAction; onSele
  * 焦点管理（task-10-rulings.md 裁决 3）：打开时，有自定义内容（`children`，即输入类结构）且内容里
  * 有可聚焦元素时聚焦其中第一个（即输入框本身，WAI-ARIA APG 对数据录入对话框的建议）；否则按原规则
  * ——有 action 时聚焦最后一个（布局上的主操作位置），没有 action 时聚焦弹窗容器本身
- * （`tabIndex={-1}`）。Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环（焦点陷阱）；Escape 关闭；关闭后
- * 焦点回到打开前聚焦的元素。全部靠原生 DOM API 实现（antd 完全没有提供这些能力，见文件顶部的自研
- * 决策说明），不依赖任何第三方 focus-trap 库。fix round 1（P3-R18）修正了输入类结构的初始聚焦目标，
- * 之前误聚焦到最后一个 action 按钮（"保存"），见 rules.md「决策：焦点管理」。
+ * （`tabIndex={-1}`）。Tab/Shift+Tab 只在弹窗内的可聚焦元素间循环（焦点陷阱）；Escape 关闭（浮层栈，
+ * 同时开着的更上层浮层优先响应）；关闭后焦点回到打开前聚焦的元素。焦点移入/陷阱/归还交给
+ * `useOverlayFocus`，Escape 交给 `useEscape`（Track C，与 Menu/ImageViewer/Sheet 共用同一份实现，
+ * 见 `behavior/overlay-focus.ts`/`behavior/escape-stack.ts`），antd 完全没有提供这些能力（见文件
+ * 顶部的自研决策说明），两个 hook 内部都不依赖任何第三方 focus-trap 库。fix round 1（P3-R18）
+ * 修正了输入类结构的初始聚焦目标，之前误聚焦到最后一个 action 按钮（"保存"），见 rules.md
+ * 「决策：焦点管理」。
  */
 export function Dialog({ visible, title, description, actions = [], stackActions = false, scrollable = false, onClose, onSelect, children, className }: DialogProps) {
   const container = useDeviceContainer()
   const cardRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const previouslyFocusedRef = useRef<HTMLElement | null>(null)
   const reactId = useId()
   const titleId = `${reactId}-dialog-title`
   const descriptionId = `${reactId}-dialog-description`
-  // 提到最前面、先于下面几个 useEffect 计算：是否有自定义内容（输入类结构）决定了打开时聚焦
-  // 内容插槽还是最后一个 action 按钮，需要放进焦点管理 effect 的依赖数组，见该 effect 的注释。
+  // 是否有自定义内容（输入类结构）决定了打开时聚焦内容插槽还是最后一个 action 按钮，见下面
+  // useOverlayFocus 的 getInitialFocus。
   const hasCustomContent = children != null
 
-  // 锁定页面滚动，与 ddds 弹窗.tsx 第 76-81 行行为一致。
+  // 锁定页面滚动：真实页面（没有 DeviceProvider 包裹）里锁 document.body，与 ddds 弹窗.tsx 第
+  // 76-81 行行为一致；额外请求设备容器的滚动锁定信号（Track C）——预览/测试的"手机框"内，
+  // `document.body` 之外还有页面模板自己的 `.overflow-y-auto` 内容区是一个独立滚动上下文，body 锁
+  // 不到它，`useDeviceScrollLock` 让消费这个信号的模板自己决定怎么把 overflow 切成 hidden（见
+  // device/DeviceProvider.tsx、templates/secondary/index.tsx）。两者同时生效，互不冲突。
   useEffect(() => {
     if (!visible) return
     const prev = document.body.style.overflow
@@ -154,6 +155,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
       document.body.style.overflow = prev
     }
   }, [visible])
+  useDeviceScrollLock(visible)
 
   // 打开：记录当前聚焦元素；把焦点移入弹窗。
   //   - 有自定义内容（`children`，即输入类结构，`hasCustomContent`）：按 WAI-ARIA APG 对"数据录入
@@ -162,69 +164,29 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   //     聚焦元素时（`children` 只是纯展示内容，没有可交互控件），退回下面这条通用规则。
   //   - 其余情况（反馈类/确认类结构，或输入类结构里没有可聚焦内容）：有 action 时聚焦最后一个
   //     （布局上的主操作位置），否则聚焦弹窗容器本身。
-  // 关闭（visible 变为 false，或组件卸载）：把焦点还给打开前记录的元素。
+  // Tab/Shift+Tab 焦点陷阱只在 cardRef 内的可聚焦元素间循环；关闭（visible 变为 false，或组件卸载）
+  // 时把焦点还给打开前记录的元素。三者都由 useOverlayFocus 提供（Track C）。
   //
-  // 依赖数组里必须带 container：`useDeviceContainer()` 挂载瞬间会先返回 context 默认值
+  // deps 里必须带 container：`useDeviceContainer()` 挂载瞬间会先返回 context 默认值
   // `document.body`（`DeviceProvider` 的真实容器要等它自己的 `useLayoutEffect` 跑完才 setState），
   // 也就是说 Dialog 第一次提交时 `createPortal` 的目标还是 `document.body`，紧接着才会因为
-  // container 变化重新提交、把内容挪到真正的设备容器——如果这个 effect 只依赖 `visible`，会在
-  // 第一次提交后立刻执行并聚焦到"即将被挪走"的旧节点，等挪到新容器后焦点已经跟丢（表现为
-  // document.activeElement 变成 document.body）。带上 container 能保证 container 稳定下来后
-  // 这个 effect 会再跑一次，此时 cardRef.current 指向的是最终稳定的节点。带上 hasCustomContent
-  // 是常规的 exhaustive-deps 要求（effect 内部读了它）；正常用法里一个 Dialog 实例打开期间不会
-  // 从"有 children"切到"没有 children"，不会引入额外的重新聚焦。
-  useEffect(() => {
-    if (!visible) return
-    previouslyFocusedRef.current = document.activeElement as HTMLElement | null
-
-    const card = cardRef.current
-    if (card) {
-      const contentFocusables = hasCustomContent && contentRef.current ? focusableElements(contentRef.current) : []
-      const target = contentFocusables[0] ?? focusableElements(card).at(-1) ?? card
-      target.focus()
-    }
-
-    return () => {
-      // 用 setTimeout 而不是同步调用 focus()：关闭动作常常来自点击一个本身不可聚焦的元素（遮罩
-      // div、菜单外部的任意区域）——浏览器对这次点击自己的默认动作是把焦点挪到 document.body
-      // （因为点击目标不可聚焦），这个默认动作在同一个事件循环 tick 里、可能晚于 React 同步执行
-      // 的这段 cleanup，会把这里刚设置好的焦点又原地冲掉。宏任务把恢复焦点这一步推到浏览器完成
-      // 当前点击的默认动作之后，确保这里的 focus() 是最后一个生效的。
-      const previous = previouslyFocusedRef.current
-      if (!previous) return
-      window.setTimeout(() => previous.focus(), 0)
-    }
-  }, [visible, container, hasCustomContent])
-
-  // Escape 关闭；Tab/Shift+Tab 焦点陷阱：只在弹窗内的可聚焦元素间循环，越过首尾时回绕，不跑到
-  // 弹窗外的页面内容上（背景内容对键盘用户而言应该是不可达的，即使没有额外加 inert/aria-hidden）。
-  useEffect(() => {
-    if (!visible) return
-
-    function handleKeyDown(e: KeyboardEvent): void {
-      if (e.key === 'Escape') {
-        onClose()
-        return
-      }
-      if (e.key !== 'Tab') return
+  // container 变化重新提交、把内容挪到真正的设备容器——如果不带 container，会在第一次提交后立刻
+  // 聚焦到"即将被挪走"的旧节点，等挪到新容器后焦点已经跟丢。带上 container 能保证它稳定下来后
+  // 重新聚焦一次，此时 cardRef.current 指向的是最终稳定的节点。
+  useOverlayFocus({
+    visible,
+    containerRef: cardRef,
+    getInitialFocus: () => {
       const card = cardRef.current
-      if (!card) return
-      const focusables = focusableElements(card)
-      if (focusables.length === 0) return
-      const first = focusables[0]!
-      const last = focusables.at(-1)!
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
+      if (!card) return null
+      const contentFocusables = hasCustomContent && contentRef.current ? focusableElements(contentRef.current) : []
+      return contentFocusables[0] ?? focusableElements(card).at(-1) ?? card
+    },
+    deps: [container, hasCustomContent],
+  })
 
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [visible, onClose])
+  // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）。
+  useEscape(visible, onClose)
 
   if (!visible) return null
 

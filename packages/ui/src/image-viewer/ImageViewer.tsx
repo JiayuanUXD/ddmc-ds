@@ -4,6 +4,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { ImageViewer as AntdImageViewer } from 'antd-mobile'
 import type { MultiImageViewerRef as AntdMultiImageViewerRef } from 'antd-mobile'
+import { useEscape } from '../behavior/escape-stack.js'
+import { useOverlayFocus } from '../behavior/overlay-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
 import { Icon } from '../icon/Icon.js'
@@ -37,10 +39,29 @@ export interface ImageViewerRef {
 
 const markers = componentMarkers(imageViewerContract)
 
-/** 容器内第一个可聚焦元素（本组件的关闭按钮就是容器内唯一一个，不需要 Dialog 那种通用的
- * 多元素扫描/焦点陷阱——ImageViewer 打开时只有关闭按钮这一个可交互控件） */
+/** 容器内第一个可聚焦元素（本组件的关闭按钮就是容器内唯一一个） */
 function firstFocusable(container: HTMLElement | null): HTMLElement | null {
   return container?.querySelector<HTMLElement>('button') ?? null
+}
+
+/**
+ * Track C（fix-wave.md）：本文件里*唯一*直接编辑 antd-mobile 渲染出的 DOM 的地方，只做三件事、
+ * 只碰 `.adm-mask` 这一个节点：
+ *   1. 摘掉 antd 硬编码的 `aria-hidden="true"`（`node_modules/antd-mobile/es/components/mask/
+ *      mask.js`，`MaskProps` 没有任何 prop 能关掉它）——它会让整个弹层子树（含 `renderFooter`
+ *      渲染的关闭按钮）对无障碍树不可见，是"aria-hidden 元素不能包含可聚焦后代"这条 WAI-ARIA 规则
+ *      的真实违反；
+ *   2. 补上 `role="dialog"`，让屏幕阅读器把这层浮层识别成一个对话框，不是普通内容；
+ *   3. 补上 `aria-modal="true"`，配合上面的 role 一起表达"背景内容在这层打开期间不可达"。
+ * `ImageViewer.js`（`node_modules/antd-mobile`）手工列出了传给内部 `Mask` 的固定属性表、没有
+ * `...props` 展开，这三项都没有对外暴露的 prop 入口（见文件顶部注释），只能在焦点移入时顺带修正
+ * 这一个节点，不查询比 `.adm-mask` 更深的未公开内部结构，不改它的其它任何属性/样式。
+ */
+function patchAntdMaskAccessibility(mask: Element | null): void {
+  if (!mask) return
+  mask.removeAttribute('aria-hidden')
+  mask.setAttribute('role', 'dialog')
+  mask.setAttribute('aria-modal', 'true')
 }
 
 /**
@@ -53,9 +74,12 @@ function firstFocusable(container: HTMLElement | null): HTMLElement | null {
  * 固定属性表、没有 `...props` 展开，因此我们没有入口把 `data-ddmc-component` 等观测标记挂到真实
  * 弹出的 DOM 上——与 Toast 的处境相同，改用同样的占位 `<span>` 技术（见 `Toast.tsx`）。
  *
- * 焦点管理（打开时移入关闭按钮、关闭后归还）与 Escape 关闭，antd-mobile 完全没有提供（`Mask`/
- * `Slide`/`Slides` 全文没有任何 `keydown` 监听、没有任何 `focus()` 调用——同 Dialog 自研决策的证据
- * 同一个模式），因此在本组件里自己实现，做法与 `Dialog` 一致（原生 DOM API，不依赖第三方库）。
+ * 焦点管理（打开时移入关闭按钮、Tab/Shift+Tab 焦点陷阱、关闭后归还）与 Escape 关闭，antd-mobile
+ * 完全没有提供（`Mask`/`Slide`/`Slides` 全文没有任何 `keydown` 监听、没有任何 `focus()` 调用——同
+ * Dialog 自研决策的证据同一个模式），Track C 起改为消费共享的 `useOverlayFocus`/`useEscape`
+ * （与 Dialog/Menu/Sheet 同一份实现，见 `behavior/overlay-focus.ts`/`behavior/escape-stack.ts`）。
+ * `role="dialog"`/`aria-modal` 与摘掉 antd 硬编码的 `aria-hidden` 一样，只能通过
+ * `patchAntdMaskAccessibility` 直接编辑 antd 渲染出的 `.adm-mask` 节点（见该函数顶部注释）。
  */
 export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function ImageViewer(
   { visible, images, defaultIndex = 0, onIndexChange, onClose, closeLabel = DEFAULT_CLOSE_LABEL },
@@ -64,7 +88,6 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
   const container = useDeviceContainer()
   const antdRef = useRef<AntdMultiImageViewerRef>(null)
   const footerRef = useRef<HTMLDivElement>(null)
-  const previouslyFocusedRef = useRef<HTMLElement | null>(null)
 
   useImperativeHandle(ref, () => ({
     swipeTo: (index) => {
@@ -83,60 +106,31 @@ export const ImageViewer = forwardRef<ImageViewerRef, ImageViewerProps>(function
     antdRef.current?.swipeTo(defaultIndex, true)
   }, [visible, defaultIndex])
 
-  // 打开时：记录当前聚焦元素，聚焦关闭按钮（容器内唯一的可交互控件）；同时纠正 antd-mobile 的
-  // Mask 组件硬编码在自己根节点上的 aria-hidden="true"（node_modules/antd-mobile/es/components/
-  // mask/mask.js，MaskProps 没有任何 prop 能关掉它）——这个 aria-hidden 会让整个弹层子树（包括
-  // renderFooter 渲染的关闭按钮、甚至 antd 自己那个"背景蒙层"可点击区域）对无障碍树不可见，是
-  // "aria-hidden 元素不能是可聚焦元素、也不能包含可聚焦元素"这条 WAI-ARIA 规则的真实违反（真机测试
-  // 会表现为屏幕阅读器用户能用 Tab 键聚焦到一个对讲屏幕不可见的按钮）；不摘掉这个可聚焦控件的
-  // aria-hidden 祖先，前面做的焦点移入/归还也没有意义——聚焦到的元素对辅助技术形同不存在。
-  // 通过 footerRef 用 .closest('.adm-mask') 精确定位到这一个节点（不是查询/依赖更深的未公开内部
-  // 结构），只移除这一个被错误设置的属性，不改动其它任何 DOM。
+  // 打开时：记录当前聚焦元素，聚焦关闭按钮（容器内唯一的可交互控件，也是焦点陷阱的边界——
+  // footerRef 之外没有别的可聚焦元素，Tab/Shift+Tab 都会被 useOverlayFocus 带回这一个按钮）；
+  // 找到之后顺带修正 antd 的 Mask 节点（见 patchAntdMaskAccessibility 顶部注释）。
   //
-  // 用 requestAnimationFrame 重试而不是只在 effect 里读一次 footerRef.current：antd-mobile 的
-  // Mask（node_modules/antd-mobile/es/utils/should-render.js）只在内部 `active` 状态为真时才渲染
-  // children（`ImageViewer.js` 传了 `destroyOnClose: true`），而 `active` 由 Mask 自己的淡入
+  // retryFrames=30（用 requestAnimationFrame 重试）而不是只读一次 footerRef.current：antd-mobile
+  // 的 Mask（node_modules/antd-mobile/es/utils/should-render.js）只在内部 `active` 状态为真时才
+  // 渲染 children（`ImageViewer.js` 传了 `destroyOnClose: true`），而 `active` 由 Mask 自己的淡入
   // spring 的 `onStart` 回调异步置真（`mask.js`）——`visible` 从 false 变 true 这一次 React
   // 提交时，Mask 内部的 `active` 还没跟上（要等 spring 真正开始动画的那一帧），`footerRef.current`
   // 这时候还是 null（footer 还没渲染出来）。直接从 visible=true 挂载（本组件大多数示例/测试的场景）
   // 不受影响——这种情况下 `active` 初始值就是 `useState(props.visible)`，与 `visible` 同步，
   // 没有这一拍异步延迟；只有"从 false 切到 true"的重新打开场景会踩到，用几帧内重试来覆盖两种情况，
   // 不依赖具体是哪一种。
-  useEffect(() => {
-    if (!visible) return
-    previouslyFocusedRef.current = document.activeElement as HTMLElement | null
+  useOverlayFocus({
+    visible,
+    containerRef: footerRef,
+    getInitialFocus: () => firstFocusable(footerRef.current),
+    onFocused: () => patchAntdMaskAccessibility(footerRef.current?.closest('.adm-mask') ?? null),
+    retryFrames: 30,
+    deps: [container],
+  })
 
-    let cancelled = false
-    function tryFocus(attemptsLeft: number): void {
-      if (cancelled) return
-      const closeButton = firstFocusable(footerRef.current)
-      if (closeButton) {
-        footerRef.current?.closest('.adm-mask')?.removeAttribute('aria-hidden')
-        closeButton.focus()
-        return
-      }
-      if (attemptsLeft <= 0) return
-      requestAnimationFrame(() => tryFocus(attemptsLeft - 1))
-    }
-    tryFocus(30)
-
-    return () => {
-      cancelled = true
-      const previous = previouslyFocusedRef.current
-      if (!previous) return
-      window.setTimeout(() => previous.focus(), 0)
-    }
-  }, [visible, container])
-
-  // Escape 关闭：antd-mobile 完全没有提供，原生 keydown 监听补齐。
-  useEffect(() => {
-    if (!visible) return
-    function handleKeyDown(e: KeyboardEvent): void {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [visible, onClose])
+  // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）；antd-mobile 完全没有
+  // 提供 Escape 处理。
+  useEscape(visible, onClose)
 
   return (
     <>

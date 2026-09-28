@@ -4,7 +4,7 @@ import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { DeviceProvider, getDeviceContainer, useDeviceContainer } from '../../src/device/index.js'
+import { DeviceProvider, getDeviceContainer, useDeviceContainer, useDeviceScrollLocked } from '../../src/device/index.js'
 import { Dialog } from '../../src/dialog/Dialog.js'
 import { dialogContract, dialogDemos } from '../../src/dialog/index.js'
 import { ImageViewer } from '../../src/image-viewer/ImageViewer.js'
@@ -138,6 +138,91 @@ describe('Sheet（半屏面板）', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
+  it('Track C：Escape 触发 onClose', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('Track C：打开时焦点移入——children 没有可聚焦元素时聚焦关闭按钮', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+  })
+
+  it('Track C：打开时焦点移入——children 里有可聚焦元素时优先聚焦第一个（而不是关闭按钮）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="填写备注" onClose={onClose}>
+          <input aria-label="备注" />
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+  })
+
+  it('Track C：关闭后焦点恢复到打开前聚焦的元素', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>触发</button>
+          <Sheet visible={open} title="优惠明细" onClose={() => setOpen(false)}>
+            <div>面板内容</div>
+          </Sheet>
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    const trigger = screen.getByRole('button', { name: '触发' })
+
+    await trigger.click()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => document.activeElement).toBe(trigger.element())
+  })
+
+  it('Track C：焦点陷阱——Tab 在关闭按钮与内容可聚焦元素之间循环，不跑到面板外', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="填写备注" onClose={onClose}>
+          <input aria-label="备注" />
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+
+    await userEvent.tab()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+
+    await userEvent.tab()
+    await expect.element(screen.getByRole('textbox', { name: '备注' })).toHaveFocus()
+
+    await userEvent.tab({ shift: true })
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+  })
+
   it('关闭按钮触控热区至少 44×44（Track B：hit-area-min-s——纵向对称、横向只往左扩，右缘钉死在 .ddmc-sheet-body 裁切边界内侧，不改变截图）', async () => {
     const onClose = vi.fn()
     const screen = await render(
@@ -202,6 +287,34 @@ describe('Dialog（弹窗）', () => {
 
     await expect.element(page.getByText('确认删除').first()).toBeInTheDocument()
     await expect.element(page.getByText('删除后无法恢复')).toBeInTheDocument()
+  })
+
+  it('Track C：打开时锁定 document.body 滚动，同时置位设备容器的滚动锁定信号；关闭后都还原', async () => {
+    function ScrollLockProbe() {
+      const locked = useDeviceScrollLocked()
+      return <span>{locked ? '容器已锁定' : '容器未锁定'}</span>
+    }
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <ScrollLockProbe />
+          <button onClick={() => setOpen(true)}>打开</button>
+          <Dialog visible={open} title="确认删除" actions={CONFIRM_ACTIONS} onSelect={() => {}} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+    const screen = await render(<Host />)
+    await expect.element(page.getByText('容器未锁定')).toBeInTheDocument()
+    expect(document.body.style.overflow).not.toBe('hidden')
+
+    await screen.getByRole('button', { name: '打开' }).click()
+    await expect.element(page.getByText('容器已锁定')).toBeInTheDocument()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(page.getByText('容器未锁定')).toBeInTheDocument()
+    expect(document.body.style.overflow).not.toBe('hidden')
   })
 
   it('点击 action 按钮触发 onSelect，携带对应的 key；不会自己调用 onClose（由调用方决定）', async () => {
@@ -463,6 +576,53 @@ describe('Menu（菜单）', () => {
   })
 })
 
+// Track C（fix-wave.md）：Dialog/Menu/ImageViewer/Sheet 各自独立的 document 级 Escape 监听器改成
+// 共享的浮层栈（useEscape，见 behavior/escape-stack.ts）——两层浮层同时打开时，Escape 应该只关闭
+// 最上面那一层，不是把两个监听器都触发。用 Dialog 内部弹出 Menu 这个真实场景组合验证（不是两个孤立
+// harness），确保迁移后的 Dialog/Menu 实例真的共用同一个模块级栈，不是各自以为自己是"唯一"浮层。
+describe('浮层栈（Escape 只关最上层，两个真实浮层组件组合验证）', () => {
+  function StackedHost() {
+    const [dialogOpen, setDialogOpen] = useState(true)
+    const [menuOpen, setMenuOpen] = useState(false)
+    return (
+      <DeviceProvider>
+        <Dialog
+          visible={dialogOpen}
+          title="确认删除"
+          actions={[{ key: 'menu', text: '更多' }]}
+          onSelect={() => setMenuOpen(true)}
+          onClose={() => setDialogOpen(false)}
+        />
+        <Menu visible={menuOpen} items={[{ key: 'share', label: '分享' }]} onSelect={() => {}} onClose={() => setMenuOpen(false)} />
+      </DeviceProvider>
+    )
+  }
+
+  it('Dialog 打开后从中弹出 Menu：按一次 Escape 只关 Menu，Dialog 仍然打开', async () => {
+    const screen = await render(<StackedHost />)
+    await screen.getByRole('button', { name: '更多' }).click()
+    await expect.element(page.getByText('分享')).toBeInTheDocument()
+    await expect.element(page.getByText('确认删除').first()).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+
+    await expect.element(page.getByText('分享')).not.toBeInTheDocument()
+    await expect.element(page.getByText('确认删除').first()).toBeInTheDocument()
+  })
+
+  it('关掉 Menu 之后再按一次 Escape，轮到 Dialog 关闭', async () => {
+    const screen = await render(<StackedHost />)
+    await screen.getByRole('button', { name: '更多' }).click()
+    await expect.element(page.getByText('分享')).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(page.getByText('分享')).not.toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(page.getByText('确认删除').first()).not.toBeInTheDocument()
+  })
+})
+
 describe('ImageViewer（图片查看器）', () => {
   it('图片的 alt 是中文序号（"图片 N/M"），不是图片 URL（Task 13b 复审：用 imageRender 替换默认 <img>，保留 ref 转发，缩放/拖动不受影响）', async () => {
     const onClose = vi.fn()
@@ -496,6 +656,38 @@ describe('ImageViewer（图片查看器）', () => {
     expect(marker!.getAttribute('data-ddmc-version')).toBe(imageViewerContract.version)
 
     expect(device!.querySelector('.adm-image-viewer-content')).not.toBeNull()
+  })
+
+  it('Track C：antd 的 .adm-mask 节点补上 role="dialog"/aria-modal="true"（antd 没有暴露 props 修改，只能在焦点移入时顺带修正，与既有摘掉 aria-hidden 同一处 DOM patch）', async () => {
+    const onClose = vi.fn()
+    await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+
+    await expect
+      .poll(() => document.querySelector('.adm-mask')?.getAttribute('role'))
+      .toBe('dialog')
+    const mask = document.querySelector('.adm-mask')!
+    expect(mask.getAttribute('aria-modal')).toBe('true')
+    expect(mask.getAttribute('aria-hidden')).toBeNull()
+  })
+
+  it('Track C：焦点陷阱——容器内只有关闭按钮一个可聚焦元素，Tab/Shift+Tab 都不会把焦点带出浮层', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <ImageViewer visible images={[PIXEL]} onClose={onClose} />
+      </DeviceProvider>,
+    )
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+
+    await userEvent.tab()
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
+
+    await userEvent.tab({ shift: true })
+    await expect.element(screen.getByRole('button', { name: '关闭' })).toHaveFocus()
   })
 
   it('点击关闭按钮触发 onClose', async () => {
