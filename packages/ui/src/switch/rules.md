@@ -67,6 +67,16 @@ ddds 的轨道（`borderRadius: 100`）与滑块（`borderRadius: '50%'`）都�
 squircle 连续圆角平滑的需求，与 `select-button/rules.md`"决策：圆点视觉用 CSS 圆形 div"同样的
 理由——直接用 Tailwind `rounded-full`，不引入 `Squircle` 的测量/裁切开销。
 
+## 决策：触控热区（Track B：CONVENTIONS.md §8）
+
+三档尺寸里只有 `large`（56×32）宽度达标，`medium`（48×24）宽度达标但高度不够，`small`
+（32×16）两个维度都不够，均小于 `size.touch.min`（44px）——final-review.md I5 点名，本轮补齐。
+`<button role="switch">` 上叠加 `hit-area-min` 工具类（居中透明 `::before`，
+`max(100%, var(--size-touch-min))`），两个维度分别取"实际渲染尺寸"与"44px"里更大的那个，因此
+`large`/`medium` 已经达标的宽度不会被强行放大，只有不足的维度才扩展。`disabled` 时按钮本身是
+`pointer-events-none`，热区伪元素随之一起失效，与禁用语义一致（不会出现"看起来禁用了，其实周围
+还有一圈能点"的情况）。
+
 ## 示例
 
 ```tsx

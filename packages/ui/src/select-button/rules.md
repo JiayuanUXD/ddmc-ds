@@ -155,6 +155,18 @@ ddds 把 `M2 7.5L5 11L9 3`（描边 1.5、圆头圆角）画在一个 10×14 的
 出处，将来真的用到时应按 Figma 复核。
 选中态现在是一个干净的实心圆 + 白色对勾，没有任何多余描边/光环。
 
+## 决策：`SelectButtonOption` 的触控热区（Track B：CONVENTIONS.md §8）
+
+`SelectButtonOption`（独立复用原子）固定 24×24px 命中区域，仍小于 `size.touch.min`（44px）——
+final-review.md I5 点名，本轮补齐。`<button role="radio">` 上叠加 `hit-area-min` 工具类（居中
+透明 `::before`，`max(100%, var(--size-touch-min))`），四周对称扩展到 44×44。这个组件唯一的真实
+消费方 `Cell`（"单选按钮"右侧类型）把它放在整行末尾、右侧只有行内边距（无其它交互元素），扩展量
+（每侧 10px）小于行内边距，不会侵入相邻内容；`Cell` 整行还额外包了一层 `<label>`（PARK-4，见
+`cell/rules.md`），两者是正交的两套机制——`hit-area-min` 保证这个控件自身的命中盒≥44×44，
+`<label>` 让点击行内其它文字也能命中它，二者不冲突。`SelectButton`（选项组）内部复用的是
+`SelectButtonMark`（纯视觉标记），不是这个原子按钮，不在本次改动范围内——组内每一行本身就是
+一整行宽的 `<button>`（详见上方「组 API 决策」），远宽于 44px，没有触控热区问题。
+
 ## 示例
 
 ```tsx

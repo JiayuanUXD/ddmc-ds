@@ -116,7 +116,7 @@ export function CartButton({
       disabled={disabled}
       onPress={onPress}
       aria-label={ariaLabel}
-      className={['relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')}
+      className={['hit-area-min relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')}
       style={sizeStyle}
     >
       <CartButtonBackground state={state} disabled={disabled} />

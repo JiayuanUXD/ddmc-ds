@@ -75,7 +75,14 @@ ddds 用一张带 0.5px 描边的内缩 SVG 路径（`SQUIRCLE_*_INSET`）画出
 
 需要不同上下文文案时（如收藏夹场景），通过 `aria-label` 覆盖。
 
-## 示例
+## 决策：触控热区（Track B：CONVENTIONS.md §8）
+
+三档尺寸（26/22/18px）都小于 `size.touch.min`（44px）——final-review.md I5 点名"CartButton 是
+商品卡片上的主操作按钮，却没有触控热区"，本轮补齐。`Pressable` 上叠加 `hit-area-min` 工具类（居中
+透明 `::before`，`max(100%, var(--size-touch-min))`），四周对称扩展到 44×44，不需要按 `size` 分支
+写不同的扩展量——每一档各自的扩展量（large 每侧 9px、medium 11px、small 13px）都由 `max()` 按按钮
+实际渲染尺寸自动算出。购物车数量角标（`badge`）是 `Pressable` 内部的子节点，热区扩展不影响角标的
+视觉位置。
 
 ```tsx
 import { CartButton } from '@ddmc-ds/ui'

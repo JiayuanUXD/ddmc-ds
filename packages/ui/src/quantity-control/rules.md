@@ -71,6 +71,20 @@ ddds 加号是「实心绿色圆 + 白色裸十字」，没有外框。图标库
 
 `itemLabel` 是唯一的覆盖入口（CONVENTIONS.md §5：让默认值带上下文，不是另开一个全量覆盖的 `aria-label` prop——两个按钮各自需要不同的文案，单个 `aria-label` 覆盖不了两处）。数量展示区 `aria-live="polite"` + `aria-atomic="true"`，点击后屏幕阅读器会读出变化后的完整数值。
 
+## 决策：触控热区（Track B：CONVENTIONS.md §8）
+
+减/加号固定 `quantity-control.button-size`（22px），小于 `size.touch.min`（44px）——
+final-review.md I5 点名，本轮补齐。整个控件固定总宽 69px，减/加号与中间数字展示区之间**没有**
+间距（`inline-flex items-center`，无 `gap`）——与 `Stepper` 的 `small` 类型同一种"贴边分段"结构，
+不能用四周对称扩展（`hit-area-min`）：那样会让减/加号各自的热区都往数字区方向扩，理论上仍有安全
+余量（数字区固定 69-22-22=25px 宽，两侧各扩 11px 合计 22px < 25px），但这个安全余量完全依赖三个
+固定尺寸恰好没有变化——三个尺寸目前都是 `provisional: true`（登记于
+`packages/tokens/src/component/quantity-control.json`，等待正式 Figma 复核），一旦其中任何一个
+调整就可能变成真的重叠。改用与 `Stepper`（`small`）完全相同的一对工具类：减号（左）用
+`hit-area-min-s`（钉死右缘只往左扩），加号（右）用 `hit-area-min-e`（钉死左缘只往右扩）——两者
+永远不会在数字区上方相遇，不依赖任何当前的具体像素数字，token 数值以后怎么调整都不会破坏"不重叠"
+这条不变量。
+
 ## 示例
 
 ```tsx

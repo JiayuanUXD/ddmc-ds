@@ -113,7 +113,7 @@ export function SelectButtonOption({ state = 'unselected', type = 'default', onP
       aria-label={ariaLabel}
       disabled={isDisabled}
       onClick={isDisabled ? undefined : onPress}
-      className={['relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0', className].filter(Boolean).join(' ')}
+      className={['hit-area-min relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0', className].filter(Boolean).join(' ')}
     >
       <SelectButtonMark state={state} type={type} />
     </button>

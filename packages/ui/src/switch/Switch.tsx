@@ -74,7 +74,7 @@ export function Switch({ size = 'large', checked, defaultChecked = false, disabl
       disabled={disabled}
       onClick={disabled ? undefined : toggle}
       className={[
-        'relative inline-flex shrink-0 items-center bg-transparent p-0',
+        'hit-area-min relative inline-flex shrink-0 items-center bg-transparent p-0',
         disabled && 'pointer-events-none cursor-not-allowed opacity-disabled',
         className,
       ]

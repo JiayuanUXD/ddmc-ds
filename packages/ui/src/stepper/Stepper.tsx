@@ -84,7 +84,7 @@ function LargeStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMin)}
         onPress={onDecrement}
         aria-label={decreaseLabel}
-        className="inline-flex h-20 w-20 shrink-0 items-center justify-center"
+        className="hit-area-min relative inline-flex h-20 w-20 shrink-0 items-center justify-center"
       >
         <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
       </Pressable>
@@ -101,7 +101,7 @@ function LargeStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMax)}
         onPress={onIncrement}
         aria-label={increaseLabel}
-        className="inline-flex h-20 w-20 shrink-0 items-center justify-center"
+        className="hit-area-min relative inline-flex h-20 w-20 shrink-0 items-center justify-center"
       >
         <Icon name="Pluses" size={12} className={iconColorClass(disabled || atMax)} />
       </Pressable>
@@ -148,7 +148,7 @@ function SmallStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMin)}
         onPress={onDecrement}
         aria-label={decreaseLabel}
-        className="inline-flex w-24 shrink-0 items-center justify-center rounded-l-12"
+        className="hit-area-min-s relative inline-flex w-24 shrink-0 items-center justify-center rounded-l-12"
         style={{ ...cellBase, ...overlap }}
       >
         <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
@@ -163,7 +163,7 @@ function SmallStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMax)}
         onPress={onIncrement}
         aria-label={increaseLabel}
-        className="inline-flex w-24 shrink-0 items-center justify-center rounded-r-12"
+        className="hit-area-min-e relative inline-flex w-24 shrink-0 items-center justify-center rounded-r-12"
         style={cellBase}
       >
         <Icon name="Pluses" size={12} className={iconColorClass(disabled || atMax)} />
