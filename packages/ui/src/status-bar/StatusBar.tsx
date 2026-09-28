@@ -54,7 +54,7 @@ export function StatusBar({ time = '9:41', theme = 'light', className }: StatusB
   const color = theme === 'dark' ? vars.color.text.primary : vars.color.text.inverse
 
   return (
-    <div {...markers} className={['relative flex items-stretch', className].filter(Boolean).join(' ')} style={{ height: vars.statusBar.height }}>
+    <div {...markers} className={['relative flex w-full items-stretch', className].filter(Boolean).join(' ')} style={{ height: vars.statusBar.height }}>
       <div className="flex flex-1 items-center justify-center">
         <span style={{ font: vars.statusBar.timeText, letterSpacing: vars.statusBar.timeTextLetterSpacing, color }}>{time}</span>
       </div>

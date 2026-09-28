@@ -267,6 +267,13 @@ describe('StatusBar', () => {
     const html = renderToStaticMarkup(<StatusBar />)
     expect(html).toContain('letter-spacing:var(--status-bar-time-text-letter-spacing)')
   })
+
+  // Track F 控制器追加范围：见 input.test.tsx 同名测试的注释——补 w-full 是让隐式行为显式化，
+  // 不改变任何已提交的截图基准。
+  it('根节点显式声明 w-full（不再只靠隐式 block 布局撑满宽度）', () => {
+    const html = renderToStaticMarkup(<StatusBar />)
+    expect(html).toMatch(/class="[^"]*\bw-full\b[^"]*"/)
+  })
 })
 
 describe('HomeIndicator', () => {

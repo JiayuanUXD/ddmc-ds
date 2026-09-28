@@ -77,7 +77,7 @@ export function Input({ type = 'text', value, defaultValue, placeholder, disable
   return (
     <div
       {...markers}
-      className={['flex items-center gap-6', TYPE_CLASS[type], disabled ? 'opacity-disabled' : '', className]
+      className={['flex w-full items-center gap-6', TYPE_CLASS[type], disabled ? 'opacity-disabled' : '', className]
         .filter(Boolean)
         .join(' ')}
       style={type === 'search' ? { height: vars.size['32'] } : undefined}

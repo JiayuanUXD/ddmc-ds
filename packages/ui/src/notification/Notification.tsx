@@ -87,7 +87,7 @@ export function Notification({
     <div
       {...markers}
       role="status"
-      className={['flex items-center', className].filter(Boolean).join(' ')}
+      className={['flex w-full items-center', className].filter(Boolean).join(' ')}
       style={{ ...rowStyle, backgroundColor: bg, backdropFilter: useBlur ? `blur(${vars.notification.blur})` : undefined }}
     >
       <div className="flex min-w-0 flex-1 items-center" style={{ gap: vars.space['6'] }}>

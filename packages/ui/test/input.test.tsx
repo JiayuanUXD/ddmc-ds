@@ -76,4 +76,13 @@ describe('Input（SSR 渲染：受控/非受控、maxLength、禁用、契约标
     expect(html).toContain(`data-ddmc-component="${inputContract.name}"`)
     expect(html).toContain(`data-ddmc-version="${inputContract.version}"`)
   })
+
+  // Track F 控制器追加范围：根节点此前靠 block 布局下 width:auto 隐式撑满容器，没有显式 w-full——
+  // fix-wave-report.md Track E 记录过这是一处潜藏的脆弱性（一旦被包进 flex 祖先就会意外收缩）。
+  // 显式补上 w-full 不应该改变任何已提交的截图基准（block 格式化上下文里 width:auto 与 w-full 的
+  // 渲染结果逐像素相同），这里只断言 class 存在，像素层面的回归由浏览器截图套件覆盖。
+  it('根节点显式声明 w-full（不再只靠隐式 block 布局撑满宽度）', () => {
+    const html = renderToStaticMarkup(<Input aria-label="搜索" onChange={() => {}} />)
+    expect(html).toMatch(/class="[^"]*\bw-full\b[^"]*"/)
+  })
 })
