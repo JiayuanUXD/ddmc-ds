@@ -14,12 +14,23 @@ import type { ZodRawShape } from 'zod'
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar/add-to-cart-bar.contract.js'
 import { couponCardContract } from './coupon-card/coupon-card.contract.js'
+import { dividerTitleContract } from './divider-title/divider-title.contract.js'
 import { ingredientBadgeContract } from './ingredient-badge/ingredient-badge.contract.js'
 import { memberBadgeContract } from './member-badge/member-badge.contract.js'
 import { mindBeltContract } from './mind-belt/mind-belt.contract.js'
+import { moduleTitleContract } from './module-title/module-title.contract.js'
 import { priceContract } from './price/price.contract.js'
 
-export { addToCartBarContract, couponCardContract, ingredientBadgeContract, memberBadgeContract, mindBeltContract, priceContract }
+export {
+  addToCartBarContract,
+  couponCardContract,
+  dividerTitleContract,
+  ingredientBadgeContract,
+  memberBadgeContract,
+  mindBeltContract,
+  moduleTitleContract,
+  priceContract,
+}
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
@@ -29,4 +40,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   addToCartBarContract,
   ingredientBadgeContract,
   memberBadgeContract,
+  dividerTitleContract,
+  moduleTitleContract,
 ]

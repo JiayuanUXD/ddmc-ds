@@ -419,6 +419,128 @@
       }
     }
   },
+  "divider-title": {
+    "diamond-radius": {
+      "$type": "dimension",
+      "$value": "{radius.0-5}",
+      "$description": "ddds 分隔标题菱形圆角 0.5px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·菱形圆角",
+          "provisional": true,
+          "figmaPath": "divider-title/diamond-radius"
+        }
+      }
+    },
+    "diamond-size": {
+      "$type": "dimension",
+      "$value": "{size.4}",
+      "$description": "ddds 分隔标题两侧菱形尺寸 4×4px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·菱形尺寸",
+          "provisional": true,
+          "figmaPath": "divider-title/diamond-size"
+        }
+      }
+    },
+    "diamond-text-gap-left": {
+      "$type": "dimension",
+      "$value": "7.17px",
+      "$description": "ddds 分隔标题左侧菱形到文字间距 7.17px（src/components/分隔标题/分隔标题.tsx 第 17 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·左侧菱形到文字间距",
+          "provisional": true,
+          "figmaPath": "divider-title/diamond-text-gap-left"
+        }
+      }
+    },
+    "diamond-text-gap-right": {
+      "$type": "dimension",
+      "$value": "6.83px",
+      "$description": "ddds 分隔标题右侧文字到菱形间距 6.83px（src/components/分隔标题/分隔标题.tsx 第 20 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·右侧文字到菱形间距",
+          "provisional": true,
+          "figmaPath": "divider-title/diamond-text-gap-right"
+        }
+      }
+    },
+    "diamond-top": {
+      "$type": "dimension",
+      "$value": "17px",
+      "$description": "ddds 分隔标题菱形顶部偏移 17px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·菱形顶部偏移",
+          "provisional": true,
+          "figmaPath": "divider-title/diamond-top"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.36}",
+      "$description": "ddds 分隔标题容器高度 36px（src/components/分隔标题/分隔标题.tsx 第 14 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·容器高度",
+          "provisional": true,
+          "figmaPath": "divider-title/height"
+        }
+      }
+    },
+    "line-diamond-gap-left": {
+      "$type": "dimension",
+      "$value": "10.83px",
+      "$description": "ddds 分隔标题左侧细线到菱形间距 10.83px（src/components/分隔标题/分隔标题.tsx 第 16 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·左侧线到菱形间距",
+          "provisional": true,
+          "figmaPath": "divider-title/line-diamond-gap-left"
+        }
+      }
+    },
+    "line-diamond-gap-right": {
+      "$type": "dimension",
+      "$value": "10.17px",
+      "$description": "ddds 分隔标题右侧菱形到细线间距 10.17px（src/components/分隔标题/分隔标题.tsx 第 21 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·右侧菱形到线间距",
+          "provisional": true,
+          "figmaPath": "divider-title/line-diamond-gap-right"
+        }
+      }
+    },
+    "line-thickness": {
+      "$type": "dimension",
+      "$value": "0.5px",
+      "$description": "ddds 分隔标题细线厚度 0.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·细线厚度",
+          "provisional": true,
+          "figmaPath": "divider-title/line-thickness"
+        }
+      }
+    },
+    "line-top": {
+      "$type": "dimension",
+      "$value": "18.5px",
+      "$description": "ddds 分隔标题细线顶部偏移 18.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·细线顶部偏移",
+          "provisional": true,
+          "figmaPath": "divider-title/line-top"
+        }
+      }
+    }
+  },
   "faq": {
     "answer-tag-bg": {
       "$type": "color",
@@ -795,6 +917,260 @@
           "label": "心智腰封·高度",
           "provisional": true,
           "figmaPath": "mind-belt/height"
+        }
+      }
+    }
+  },
+  "module-title": {
+    "frenzy-char-feng-height": {
+      "$type": "dimension",
+      "$value": "13.931px",
+      "$description": "ddds 模块标题今日疯抢字形「疯」高 13.931px（src/components/模块标题/模块标题.tsx 第 55 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形疯高",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-feng-height"
+        }
+      }
+    },
+    "frenzy-char-feng-left": {
+      "$type": "dimension",
+      "$value": "30.56px",
+      "$description": "ddds 模块标题今日疯抢字形「疯」左偏移 30.56px（src/components/模块标题/模块标题.tsx 第 52 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形疯左偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-feng-left"
+        }
+      }
+    },
+    "frenzy-char-feng-top": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "ddds 模块标题今日疯抢字形「疯」上偏移 4px（src/components/模块标题/模块标题.tsx 第 53 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形疯上偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-feng-top"
+        }
+      }
+    },
+    "frenzy-char-feng-width": {
+      "$type": "dimension",
+      "$value": "13.901px",
+      "$description": "ddds 模块标题今日疯抢字形「疯」宽 13.901px（src/components/模块标题/模块标题.tsx 第 54 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形疯宽",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-feng-width"
+        }
+      }
+    },
+    "frenzy-char-jin-height": {
+      "$type": "dimension",
+      "$value": "13.931px",
+      "$description": "ddds 模块标题今日疯抢字形「今」高 13.931px（src/components/模块标题/模块标题.tsx 第 31 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形今高",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-jin-height"
+        }
+      }
+    },
+    "frenzy-char-jin-top": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "ddds 模块标题今日疯抢字形「今」上偏移 4px（src/components/模块标题/模块标题.tsx 第 29 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形今上偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-jin-top"
+        }
+      }
+    },
+    "frenzy-char-jin-width": {
+      "$type": "dimension",
+      "$value": "13.885px",
+      "$description": "ddds 模块标题今日疯抢字形「今」宽 13.885px（src/components/模块标题/模块标题.tsx 第 30 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形今宽",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-jin-width"
+        }
+      }
+    },
+    "frenzy-char-qiang-height": {
+      "$type": "dimension",
+      "$value": "13.931px",
+      "$description": "ddds 模块标题今日疯抢字形「抢」高 13.931px（src/components/模块标题/模块标题.tsx 第 67 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形抢高",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-qiang-height"
+        }
+      }
+    },
+    "frenzy-char-qiang-left": {
+      "$type": "dimension",
+      "$value": "45.87px",
+      "$description": "ddds 模块标题今日疯抢字形「抢」左偏移 45.87px（src/components/模块标题/模块标题.tsx 第 64 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形抢左偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-qiang-left"
+        }
+      }
+    },
+    "frenzy-char-qiang-top": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "ddds 模块标题今日疯抢字形「抢」上偏移 4px（src/components/模块标题/模块标题.tsx 第 65 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形抢上偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-qiang-top"
+        }
+      }
+    },
+    "frenzy-char-qiang-width": {
+      "$type": "dimension",
+      "$value": "13.962px",
+      "$description": "ddds 模块标题今日疯抢字形「抢」宽 13.962px（src/components/模块标题/模块标题.tsx 第 66 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形抢宽",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-qiang-width"
+        }
+      }
+    },
+    "frenzy-char-ri-height": {
+      "$type": "dimension",
+      "$value": "13.625px",
+      "$description": "ddds 模块标题今日疯抢字形「日」高 13.625px（src/components/模块标题/模块标题.tsx 第 43 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形日高",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-ri-height"
+        }
+      }
+    },
+    "frenzy-char-ri-left": {
+      "$type": "dimension",
+      "$value": "16.55px",
+      "$description": "ddds 模块标题今日疯抢字形「日」左偏移 16.55px（src/components/模块标题/模块标题.tsx 第 40 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形日左偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-ri-left"
+        }
+      }
+    },
+    "frenzy-char-ri-top": {
+      "$type": "dimension",
+      "$value": "4.31px",
+      "$description": "ddds 模块标题今日疯抢字形「日」上偏移 4.31px（src/components/模块标题/模块标题.tsx 第 41 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形日上偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-ri-top"
+        }
+      }
+    },
+    "frenzy-char-ri-width": {
+      "$type": "dimension",
+      "$value": "11.344px",
+      "$description": "ddds 模块标题今日疯抢字形「日」宽 11.344px（src/components/模块标题/模块标题.tsx 第 42 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·字形日宽",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-char-ri-width"
+        }
+      }
+    },
+    "frenzy-flame-height": {
+      "$type": "dimension",
+      "$value": "9.032px",
+      "$description": "ddds 模块标题今日疯抢火焰装饰高 9.032px（src/components/模块标题/模块标题.tsx 第 79 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·火焰高",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-flame-height"
+        }
+      }
+    },
+    "frenzy-flame-left": {
+      "$type": "dimension",
+      "$value": "35.93px",
+      "$description": "ddds 模块标题今日疯抢火焰装饰左偏移 35.93px（src/components/模块标题/模块标题.tsx 第 76 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·火焰左偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-flame-left"
+        }
+      }
+    },
+    "frenzy-flame-top": {
+      "$type": "dimension",
+      "$value": "8.53px",
+      "$description": "ddds 模块标题今日疯抢火焰装饰上偏移 8.53px（src/components/模块标题/模块标题.tsx 第 77 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·火焰上偏移",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-flame-top"
+        }
+      }
+    },
+    "frenzy-flame-width": {
+      "$type": "dimension",
+      "$value": "6.787px",
+      "$description": "ddds 模块标题今日疯抢火焰装饰宽 6.787px（src/components/模块标题/模块标题.tsx 第 78 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·火焰宽",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-flame-width"
+        }
+      }
+    },
+    "frenzy-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "ddds 模块标题今日疯抢容器高 22px（src/components/模块标题/模块标题.tsx 第 21 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·今日疯抢容器高度",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-height"
+        }
+      }
+    },
+    "frenzy-width": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "ddds 模块标题今日疯抢容器宽 60px（src/components/模块标题/模块标题.tsx 第 21 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "模块标题·今日疯抢容器宽度",
+          "provisional": true,
+          "figmaPath": "module-title/frenzy-width"
         }
       }
     }

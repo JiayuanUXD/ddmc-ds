@@ -1,0 +1,67 @@
+import { describe, expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
+import { DividerTitle } from '../../src/divider-title/DividerTitle.js'
+import { ModuleTitle } from '../../src/module-title/ModuleTitle.js'
+
+describe('DividerTitle 渲染与交互', () => {
+  it('默认渲染「猜你喜欢」文本', async () => {
+    const screen = await render(<DividerTitle />)
+    expect(screen.container.textContent).toContain('猜你喜欢')
+  })
+
+  it('支持自定义标题文本', async () => {
+    const screen = await render(<DividerTitle text="为你推荐" />)
+    expect(screen.container.textContent).toContain('为你推荐')
+  })
+
+  it('渲染两侧菱形点与分隔细线', async () => {
+    const screen = await render(<DividerTitle text="精品推荐" />)
+    const diamonds = screen.container.querySelectorAll('[data-part="菱形"]')
+    const lines = screen.container.querySelectorAll('[data-part="线"]')
+    expect(diamonds.length).toBe(2)
+    expect(lines.length).toBe(2)
+  })
+
+  it('传入 onPress 时作为按钮可点击并触发回调（符合规范对象形式入参）', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<DividerTitle text="热卖榜单" onPress={onPress} />)
+    await screen.getByRole('button').click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(onPress).toHaveBeenCalledWith({ text: '热卖榜单' })
+  })
+
+  it('传入 onPress 时支持键盘 Tab 聚焦与 Enter 触发', async () => {
+    const onPress = vi.fn()
+    await render(<DividerTitle text="热卖榜单" onPress={onPress} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('未传 onPress 时不渲染为 button，不进入焦点顺序（P1-R11）', async () => {
+    const screen = await render(<DividerTitle text="猜你喜欢" />)
+    expect(screen.container.querySelector('button')).toBeNull()
+  })
+})
+
+describe('ModuleTitle 渲染与交互', () => {
+  it('今日疯抢变体渲染 4 个字形与 1 个火焰装饰', async () => {
+    const screen = await render(<ModuleTitle variant="today-frenzy" />)
+    const images = screen.container.querySelectorAll('img')
+    expect(images.length).toBe(5)
+  })
+
+  it('传入 onPress 时作为按钮可点击并触发回调', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<ModuleTitle variant="today-frenzy" onPress={onPress} />)
+    await screen.getByRole('button').click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(onPress).toHaveBeenCalledWith({ variant: 'today-frenzy' })
+  })
+
+  it('未传 onPress 时不渲染为 button', async () => {
+    const screen = await render(<ModuleTitle variant="today-frenzy" />)
+    expect(screen.container.querySelector('button')).toBeNull()
+  })
+})

@@ -20,10 +20,21 @@ function importContractNames(specifier: string): string[] {
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/biz/contracts 可在纯 node 环境加载，导出四个组件的契约',
+    '@ddmc-ds/biz/contracts 可在纯 node 环境加载，导出业务组件的契约',
     () => {
       const names = importContractNames('@ddmc-ds/biz/contracts')
-      expect(names).toEqual(expect.arrayContaining(['Price', 'MindBelt', 'CouponCard', 'AddToCartBar']))
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'Price',
+          'MindBelt',
+          'CouponCard',
+          'AddToCartBar',
+          'IngredientBadge',
+          'MemberBadge',
+          'DividerTitle',
+          'ModuleTitle',
+        ]),
+      )
     },
     20000,
   )

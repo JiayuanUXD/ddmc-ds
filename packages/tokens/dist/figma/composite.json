@@ -404,6 +404,25 @@
       }
     }
   },
+  "divider-title": {
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "ddds 分隔标题居中文字排版 16px/22px regular（src/components/分隔标题/分隔标题.tsx 第 17 行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·标题文字",
+          "provisional": true,
+          "figmaPath": "divider-title/title-text"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-gradient": {
       "$type": "gradient",

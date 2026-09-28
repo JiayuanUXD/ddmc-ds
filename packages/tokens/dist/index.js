@@ -137,6 +137,19 @@ export const vars = {
     "cardGradient": "var(--dingdong-features-card-gradient)",
     "tileLabelText": "var(--dingdong-features-tile-label-text)"
   },
+  "dividerTitle": {
+    "diamondRadius": "var(--divider-title-diamond-radius)",
+    "diamondSize": "var(--divider-title-diamond-size)",
+    "diamondTextGapLeft": "var(--divider-title-diamond-text-gap-left)",
+    "diamondTextGapRight": "var(--divider-title-diamond-text-gap-right)",
+    "diamondTop": "var(--divider-title-diamond-top)",
+    "height": "var(--divider-title-height)",
+    "lineDiamondGapLeft": "var(--divider-title-line-diamond-gap-left)",
+    "lineDiamondGapRight": "var(--divider-title-line-diamond-gap-right)",
+    "lineThickness": "var(--divider-title-line-thickness)",
+    "lineTop": "var(--divider-title-line-top)",
+    "titleText": "var(--divider-title-title-text)"
+  },
   "docs": {
     "componentPreviewMinHeight": "var(--docs-component-preview-min-height)",
     "contentMaxWidth": "var(--docs-content-max-width)",
@@ -238,6 +251,29 @@ export const vars = {
   },
   "mindBelt": {
     "height": "var(--mind-belt-height)"
+  },
+  "moduleTitle": {
+    "frenzyCharFengHeight": "var(--module-title-frenzy-char-feng-height)",
+    "frenzyCharFengLeft": "var(--module-title-frenzy-char-feng-left)",
+    "frenzyCharFengTop": "var(--module-title-frenzy-char-feng-top)",
+    "frenzyCharFengWidth": "var(--module-title-frenzy-char-feng-width)",
+    "frenzyCharJinHeight": "var(--module-title-frenzy-char-jin-height)",
+    "frenzyCharJinTop": "var(--module-title-frenzy-char-jin-top)",
+    "frenzyCharJinWidth": "var(--module-title-frenzy-char-jin-width)",
+    "frenzyCharQiangHeight": "var(--module-title-frenzy-char-qiang-height)",
+    "frenzyCharQiangLeft": "var(--module-title-frenzy-char-qiang-left)",
+    "frenzyCharQiangTop": "var(--module-title-frenzy-char-qiang-top)",
+    "frenzyCharQiangWidth": "var(--module-title-frenzy-char-qiang-width)",
+    "frenzyCharRiHeight": "var(--module-title-frenzy-char-ri-height)",
+    "frenzyCharRiLeft": "var(--module-title-frenzy-char-ri-left)",
+    "frenzyCharRiTop": "var(--module-title-frenzy-char-ri-top)",
+    "frenzyCharRiWidth": "var(--module-title-frenzy-char-ri-width)",
+    "frenzyFlameHeight": "var(--module-title-frenzy-flame-height)",
+    "frenzyFlameLeft": "var(--module-title-frenzy-flame-left)",
+    "frenzyFlameTop": "var(--module-title-frenzy-flame-top)",
+    "frenzyFlameWidth": "var(--module-title-frenzy-flame-width)",
+    "frenzyHeight": "var(--module-title-frenzy-height)",
+    "frenzyWidth": "var(--module-title-frenzy-width)"
   },
   "motion": {
     "duration": {
@@ -1075,6 +1111,24 @@ export const values = {
       "fontWeight": 700
     }
   },
+  "dividerTitle": {
+    "diamondRadius": "0.5px",
+    "diamondSize": "4px",
+    "diamondTextGapLeft": "7.17px",
+    "diamondTextGapRight": "6.83px",
+    "diamondTop": "17px",
+    "height": "36px",
+    "lineDiamondGapLeft": "10.83px",
+    "lineDiamondGapRight": "10.17px",
+    "lineThickness": "0.5px",
+    "lineTop": "18.5px",
+    "titleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 400
+    }
+  },
   "docs": {
     "componentPreviewMinHeight": "96px",
     "contentMaxWidth": "840px",
@@ -1382,6 +1436,29 @@ export const values = {
   },
   "mindBelt": {
     "height": "52px"
+  },
+  "moduleTitle": {
+    "frenzyCharFengHeight": "13.931px",
+    "frenzyCharFengLeft": "30.56px",
+    "frenzyCharFengTop": "4px",
+    "frenzyCharFengWidth": "13.901px",
+    "frenzyCharJinHeight": "13.931px",
+    "frenzyCharJinTop": "4px",
+    "frenzyCharJinWidth": "13.885px",
+    "frenzyCharQiangHeight": "13.931px",
+    "frenzyCharQiangLeft": "45.87px",
+    "frenzyCharQiangTop": "4px",
+    "frenzyCharQiangWidth": "13.962px",
+    "frenzyCharRiHeight": "13.625px",
+    "frenzyCharRiLeft": "16.55px",
+    "frenzyCharRiTop": "4.31px",
+    "frenzyCharRiWidth": "11.344px",
+    "frenzyFlameHeight": "9.032px",
+    "frenzyFlameLeft": "35.93px",
+    "frenzyFlameTop": "8.53px",
+    "frenzyFlameWidth": "6.787px",
+    "frenzyHeight": "22px",
+    "frenzyWidth": "60px"
   },
   "motion": {
     "duration": {
@@ -3280,6 +3357,24 @@ export const values = {
         "fontWeight": 700
       }
     },
+    "dividerTitle": {
+      "diamondRadius": "0.5px",
+      "diamondSize": "4px",
+      "diamondTextGapLeft": "7.17px",
+      "diamondTextGapRight": "6.83px",
+      "diamondTop": "17px",
+      "height": "36px",
+      "lineDiamondGapLeft": "10.83px",
+      "lineDiamondGapRight": "10.17px",
+      "lineThickness": "0.5px",
+      "lineTop": "18.5px",
+      "titleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      }
+    },
     "faq": {
       "answerTagBg": "#2EB057"
     },
@@ -3438,6 +3533,29 @@ export const values = {
     },
     "mindBelt": {
       "height": "52px"
+    },
+    "moduleTitle": {
+      "frenzyCharFengHeight": "13.931px",
+      "frenzyCharFengLeft": "30.56px",
+      "frenzyCharFengTop": "4px",
+      "frenzyCharFengWidth": "13.901px",
+      "frenzyCharJinHeight": "13.931px",
+      "frenzyCharJinTop": "4px",
+      "frenzyCharJinWidth": "13.885px",
+      "frenzyCharQiangHeight": "13.931px",
+      "frenzyCharQiangLeft": "45.87px",
+      "frenzyCharQiangTop": "4px",
+      "frenzyCharQiangWidth": "13.962px",
+      "frenzyCharRiHeight": "13.625px",
+      "frenzyCharRiLeft": "16.55px",
+      "frenzyCharRiTop": "4.31px",
+      "frenzyCharRiWidth": "11.344px",
+      "frenzyFlameHeight": "9.032px",
+      "frenzyFlameLeft": "35.93px",
+      "frenzyFlameTop": "8.53px",
+      "frenzyFlameWidth": "6.787px",
+      "frenzyHeight": "22px",
+      "frenzyWidth": "60px"
     },
     "navBar": {
       "badgeText": {
