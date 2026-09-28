@@ -164,6 +164,51 @@ describe('governance check：动态 seed 摘要漂移', () => {
   })
 })
 
+// Task 15（task-15-rulings.md 裁决 4）：验收记录里 `pnpm governance check --phase 1` 等命令的输出末尾
+// 会多一行孤立的 `undefined`（再跟着 pnpm 的 `[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL]`/`[ELIFECYCLE]`）。
+// 排查结论：这一行不是 `run()`/cli.ts 打印的——`run()` 全程只通过 `out.log`/`out.error` 输出，两者
+// 每次都传一个完整拼好的字符串，代码里没有任何一处会把 `undefined` 单独打印出来（在这个内存态的测试
+// 文件里跑一遍 `check` 就能看到：logs 数组里从来不会出现这一行）。用真实仓库单独复现过：
+//   1. `node --import tsx src/cli.ts check --phase 0`（不经过 pnpm）——没有这行；
+//   2. `pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 0`——出现这行；
+//   3. 把 cli.ts 换成一个和治理逻辑完全无关的 `console.log('hello'); process.exit(1)`，一样用
+//      `pnpm --filter <pkg> exec node probe.mjs` 跑一遍——同样出现一模一样的 `undefined` +
+//      `[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL]`，把 `process.exit(1)` 换成 `process.exitCode = 1`
+//      结果不变。
+// 三次复现说明：任何脚本只要在 `pnpm --filter <pkg> exec ...` 之下以非零码退出，pnpm 11.7 自己的
+// recursive-exec 汇总打印就会加上这一行——与 tools/governance/src/cli.ts 的内容无关，`check` 命令
+// "有待确认项时非零退出" 是文档化的既定行为（USAGE 说明），不能也不应该为了掩盖这行改成恒定退出 0。
+// 这里没有可以在 cli.ts 里"修"的缺陷；把这个结论和复现步骤记在验收记录里，留给设计负责人/主控会话
+// 确认是否要换一种不经过 `pnpm --filter ... exec` 的方式调用（那是 package.json 脚本层面的改动，
+// 不是这个文件的缺陷修复）。这条测试锁定 `run()` 自身的真实行为，作为回归防线：如果以后 cli.ts 真的
+// 不小心引入一处会打印裸 `undefined` 的路径（比如某个模板字符串插值漏了值），这条测试会先失败。
+describe('governance check：run() 自身的输出不包含孤立的 undefined（Task 15 裁决 4 的复现结论）', () => {
+  it('check --phase 1 即使有待确认项、以非零状态退出，out.log/out.error 里也不会出现字面量 undefined', () => {
+    const root = mkTmp('gov-cli-undefined-')
+    const { logs, out } = capture()
+    const today = () => '2026-09-28'
+    run(['seed', '--phase', '1'], root, out, today)
+    logs.length = 0
+
+    const code = run(['check', '--phase', '1'], root, out, today)
+
+    expect(code).toBe(1)
+    expect(logs.length).toBeGreaterThan(0)
+    for (const line of logs) expect(line).not.toMatch(/(^|\s)undefined(\s|$)/)
+  })
+
+  it('check --phase 0/2/3 同样不会输出孤立的 undefined（覆盖三种真实会用到的阶段）', () => {
+    for (const phase of ['0', '2', '3']) {
+      const root = mkTmp(`gov-cli-undefined-p${phase}-`)
+      const { logs, out } = capture()
+      run(['seed', '--phase', phase], root, out)
+      logs.length = 0
+      run(['check', '--phase', phase], root, out)
+      for (const line of logs) expect(line).not.toMatch(/(^|\s)undefined(\s|$)/)
+    }
+  })
+})
+
 // final-fix-C（I6）：prune 命令——清理内容与最新决定完全一致、但仍滞留在待确认列表里的重复项。
 describe('governance prune', () => {
   it('清理摘要与最新决定一致的重复待确认项，打印清理了哪些 id', () => {
