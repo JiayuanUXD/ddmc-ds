@@ -9,7 +9,7 @@
 | 0 普查与规范 | 总体方案 §9 | `plans/2026-09-24-phase0-census.md` | `.superpowers/sdd/2026-09-24-phase0-census/progress.md` | 代码任务 1–12、最终评审与修复完成（198 个测试）；2 处遗留问题并入阶段 1 Task 2；Task 13–14 待令牌 |
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
 | 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
-| 3 基础组件 | 待写 | 待写 | — | 下一步 |
+| 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | `.superpowers/sdd/2026-09-27-phase3-ui-components/progress.md`（git 忽略） | **验收中，非完成**（2026-09-28）：15 个任务（14 个实现/改造 + Task 15 治理与验收）；ui 层新增 20 个组件、契约迁移到 v2、工具改进（TL_UNKNOWN、清单按 source 扫描、覆盖率归属改进）；ui 层 35 个契约中 21 个 stable / 14 个 draft（直接核对契约 `status` 字段，见验收记录 §3）；截图基准 205 张（ui 174、biz 12、blocks 19）；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总、组件状态表、并行会话核对）；**与阶段 1/2 不同，本阶段验收记录之前没有跑最终评审 + final-fix 修复波**，见下方「阶段 3 遗留到后续阶段的事项」与验收记录「待阶段末修复波处理」 |
 | 4 业务组件与楼层 | 待写 | 待写 | — | 未开始 |
 | 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始 |
 
@@ -23,6 +23,8 @@
 5. **阶段 1 决定汇总**：`docs/superpowers/reports/2026-09-25-phase1-acceptance.md` 末尾，逐条可推翻。
 6. **阶段 2 待确认项**（`governance/pending/phase-2.json`，`pnpm governance check --phase 2`）：例外清单确认、弃用流程确认、模式结构确认、`tokens:compare-figma` 的实际核对、`color.yellow.50` 推算色的核对，以及 5 条被 final-fix Track B–D2 重跑代理普查后自动重新提请确认的候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`，例行副作用，非新问题）。另有 20 条「主会话（代为决定）」的决定待追认或推翻（`pnpm governance resolve <id> --status accepted|rejected|modified [--by 设计负责人]`，用法与 `check` 输出的三种分类见验收记录 §6.1）。
 7. **阶段 2 决定汇总**：`docs/superpowers/reports/2026-09-26-phase2-acceptance.md` 中「阶段 2 决定汇总」一节（已按 final-fix E 替换为 `phase2-decisions-zh-v2.md` 的内容），逐条可推翻。
+8. **阶段 3 待确认项**（`governance/pending/phase-3.json`，`pnpm governance check --phase 3`）：候选组件识别（代理普查未产生候选，本阶段按 53 屏使用频次排序代替）、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族（是否回写 Figma）、三处视觉归一化裁决（P3-R8 标题栏角标、P3-R13 促销栏标签尺寸、P3-R14 ΔE 合并）是否推翻。另有阶段 2 的 5 条候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`）已在阶段 3 用最新普查数据重新代为决定，仍待追认。
+9. **阶段 3 决定汇总**：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 「决定汇总」一节（逐字引用 P3-R1…P3-R23 与已停放事项），逐条可推翻。
 
 ## 执行约定
 
@@ -48,3 +50,14 @@
 | 3 | 文档站 693 KB 的图标共享包（按需加载或子集） |
 | REST 普查到位后 | 重跑普查与覆盖率；清理只在代理普查里出现的例外键（覆盖率对「已接受但普查里已不存在」的例外给出提示）；`#FAFAFC` 归并到卡片白是否抹掉层次需设计负责人确认；平滑度普查后决定卡片圆角是否改用 Squircle |
 | 回写 Figma 时 | `tokens:compare-figma` 支持斜杠写法的别名、`Primitives` 等集合名、DTCG 2025 的对象取值、多模式子树；字族回写给 Figma 时只写字族名（Figma 不能绑定 CSS 字体栈） |
+
+## 阶段 3 遗留到后续阶段的事项（验收记录 `reports/2026-09-28-phase3-acceptance.md` 裁定）
+
+| 阶段 | 事项 |
+|---|---|
+| 5 | 弹窗（Dialog）补 iOS 感知的滚动锁定——自研弹窗目前用 `body overflow` 锁滚动（与 ddds 一致），没有对 iOS Safari 橡皮筋效果的专门处理（P3-R18 落地时记录的已知限制，原型阶段可接受） |
+| 3 末 / 待 Figma 令牌 | 轮播（Swiper）、图片查看器（ImageViewer）、无限滚动（InfiniteScroll）三个组件转为 `stable` 需要的 Figma/ddds 证据：Swiper 的指示器颜色/尺寸目前是从最相近的同类证据（关联推荐分页点、商品主图区浅色叠层）推断而来，需要首页 Banner／商详主图的真实设计上下文核对；ImageViewer 需要商详「看大图」相关设计上下文；InfiniteScroll 需要列表页底部加载状态的设计上下文（三者均见验收记录 §3.2，`rules.md`「组件状态：draft」小节写明具体缺口） |
+| 待办（无固定阶段，建议阶段 3 末修复波或阶段 4 前） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft`（task-14-report.md 找过 `reports/2026-09-25-phase1-acceptance.md` 等阶段 1 文档，均只有命令输出记录和决策日志，没有按属性的对照表）——补齐这批对照表是让它们转 `stable` 的前提，工作量与阶段 3 每个新组件产出的对照表（`task-5-report.md`…`task-13b-report.md`）同一量级 |
+| 4（ProductCard） | `#FFFFFF@0.5` 缺货公告遮罩取值——阶段 2 代理普查曾把这个取值（节点 `22765:49778`）误归到 CartButton 的「黑夜」变体下，P3-R9 已确认该节点其实是商品卡「缺货公告」遮罩、与 CartButton 无关，随即删除了 CartButton 的黑夜变体与 `cart-button.night-overlay` 组件值；这个取值本身仍作为 `exception.insufficient-attribution-evidence` 的一条残留追踪，真正登记为设计变量要等阶段 4 实现 ProductCard 时按其自身的遮罩/禁用态需求处理 |
+| 5 | antd-mobile 封装组件延后到阶段 5（YAGNI，阶段方案 §2 的决定，`rules.antdWrappers` 待确认项也记录了这份名单）：日期选择、级联选择、选择器、下拉刷新、索引栏——等阶段 5 页面（提单选择时间、地址选择等）确实需要时再加 |
+| 阶段末修复波 | P3-PARK-1（文档站入口包体积预算随每个组件增长，`ComponentPage`/`TokensPage` 两个路由分包已超 500 KB，建议按组件拆分示例）；P3-PARK-2（分段筛选器「选中+可排序+默认顺序」状态缺截图基准，只有 SSR 结构测试）；P3-PARK-4（Cell 的 `switch`/`select-button` 尾部类型热区继承自 Switch/SelectButtonOption 既有设计，低于 44px，是否扩大热区待设计负责人取舍）。P3-PARK-3（status-bar.json 的错误结论）已由并行会话解决（`8332b32`、`be6e091`），不在此列 |

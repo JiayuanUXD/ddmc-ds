@@ -5,10 +5,18 @@
 - 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
-- 当前阶段：**阶段 2「设计变量全量」已完成 + 5 条 final-fix 修复跑道，待设计负责人复核**（方案：`docs/superpowers/specs/2026-09-26-phase2-tokens-design.md`；验收记录：`docs/superpowers/reports/2026-09-26-phase2-acceptance.md`）。
-  设计变量从「商详够用」扩到全量（519 个，覆盖总体方案 §4.3 的十个类别）。因设计负责人的 Figma 令牌至今未到位，本阶段改用离线「代理普查」（Figma 设计上下文 + 旧仓库 `ddds` 源码，见 `pnpm census proxy`）计算覆盖率，达到 **99.67%**（验收目标 ≥95%；命令行按 1 位小数显示为「99.7%」）。**这个数字是怎么算出来的**：按出现次数计（1813/1819 次），不是按不同取值计；按层级拆分已覆盖的 1813 次——语义变量 1652 次、阶段 1 已有组件层变量 24 次、**阶段 2 新增组件层变量 84 次**、已登记例外 53 次；排除阶段 2 新增组件层变量（还没有真实组件实现）后的覆盖率是 **95.05%**，同样达标。计数颗粒度按「代码位置」（设计上下文按去重后的节点、ddds 源码按扫描到的行），两个独立来源各自能扫到的同一个真实设计决策会各计一次（代理普查固有的重复，REST 普查后消失）；写法本身无法解析而跳过的取值（如省略角度的渐变）计入分母、按未覆盖处理，不会被静默排除在统计外；候选组件清单/页面配置等不产出取值的产物、节点宽高、圆角平滑度都不计入这个数字。完整拆解与判定规则见验收记录 §1.2 或 `pnpm tokens:coverage` 生成的 `coverage.md`。令牌到位后需改用 REST 普查（`pnpm census run`）重算，命令不变，届时覆盖率可能下降，差额进入下一批待确认项。
-  阶段 0「普查与规范」的 Task 13–14（真实普查）仍阻塞在设计负责人提供 Figma 令牌上（计划：`docs/superpowers/plans/2026-09-24-phase0-census.md`）；其中与设计变量有关的评审项（取舍规则 `snap-rules.json`、写死数值检查豁免清单）已依据代理普查代为决定（`governance/decisions/phase-0.json`，标注「主会话（代为决定）」），候选组件清单留给阶段 3；命名规范 v1 仍待设计负责人确认。
-  `pnpm governance check --phase 2` 会列出等待设计负责人处理的待确认项（例外清单确认、弃用流程确认、模式结构确认、`tokens:compare-figma` 的实际核对、`color.yellow.50` 推算色的核对，以及几条重跑代理普查后自动重新提请确认的候选阶梯）与另外 20 条「主会话（代为决定）」的决定（等追认或推翻，用 `pnpm governance resolve`）；`pnpm governance check --phase 0` 还有命名规范 v1 待确认、另有 2 条代为决定待追认；`--phase 1` 的三项（Figma 回写插件验证、暂定设计变量、命名规范修订）仍待设计负责人——本阶段虽用代理普查复核了取值，但按方案 §7 的决定不清除 `provisional` 标记，真正的确认仍等设计负责人。三个阶段的详细清单见验收记录 §1.8、§6。
+- 当前阶段：**阶段 3「基础组件」验收中，非完成**（方案：`docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md`；验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`）。
+  ui 层新增 20 个组件、契约从 v1 一次性迁移到 v2（事件带载荷、状态带中文名、回调与 props 分离、新增 `source`/如实标注的 `status` 字段）、工具改进（未知 Tailwind 类名检查 `TL_UNKNOWN`、清单改按契约 `source` 扫描、覆盖率归属改进）。ui 层 35 个契约里 **21 个 `stable`、14 个 `draft`**（直接核对每个契约的 `status` 字段得出，不是照抄某份报告的数字；组件清单见下方「阶段 3 组件清单与状态」，判定标准与逐条原因见验收记录 §3）；biz/blocks 层 14 个契约在本阶段一律保持 `draft`（业务组件与楼层验收留到阶段 4）。截图基准共 205 张（`packages/ui` 174、`packages/biz` 12、`packages/blocks` 19）。**与阶段 1/2 不同，本阶段验收记录之前没有跑最终评审 + final-fix 修复波**——`docs/superpowers/roadmap.md`「阶段 3 遗留到后续阶段的事项」与验收记录「待阶段末修复波处理」列出了已知的后续工作（P3-PARK-1/2/4、Swiper/ImageViewer/InfiniteScroll 转 stable 所需的证据、11 个阶段 1 组件缺 ddds 对照表等）。
+  阶段 0「普查与规范」的 Task 13–14（真实普查）仍阻塞在设计负责人提供 Figma 令牌上；候选组件识别本阶段也因此没有数据（代理普查的结构指纹没有产生候选，`governance/evidence/phase-3-candidates.md`），改用全链路 53 屏使用频次排序代替，真正的候选组件识别留到 REST 普查到位后。
+  `pnpm governance check --phase 3` 会列出本阶段新增的 6 条待确认项（候选组件识别、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族是否回写 Figma、三处视觉归一化裁决是否推翻）；`--phase 2` 还有 5 条真正待确认 + 20 条代为决定待追认（其中 5 条候选阶梯本阶段已用最新普查数据重新代为决定）；`--phase 0`/`--phase 1` 的历史待确认项未变。四个阶段的详细清单见 `docs/superpowers/reports/2026-09-28-phase3-acceptance.md` §6、§10。
+
+## 阶段 3 组件清单与状态
+
+ui 层 35 个组件，状态直接对应契约 `status` 字段（判定标准：视觉已与 ddds 逐项对照 + 示例覆盖每个变体/状态 + 可交互组件有点击/键盘测试，三者都满足才是 `stable`；完整依据见验收记录 §3）。
+
+**stable（21）**：徽标 Badge、购物车按钮 CartButton、弹窗 Dialog、疯抢价标签 FrenzyPriceTag、输入框 Input、键盘 Keyboard、定位 LocationBar、菜单 Menu、通知条 NoticeBar、页内提示 Notification、价格文字标签 PriceTextTag、商品图标签 ProductImageTag、加减号 QuantityControl、分段筛选器 SegmentedFilter、选择按钮 SelectButton、步进器 Stepper、开关 Switch、底部导航 TabBar、选项卡 Tabs、标签 Tag、多行输入 TextArea。
+
+**draft（14，`rules.md`「## 组件状态：draft」小节写明原因）**：按钮 Button、列表行 Cell、横条 HomeIndicator、图标 Icon、图片查看器 ImageViewer、无限滚动 InfiniteScroll、标题栏 NavBar、可按压容器 Pressable、半屏面板 Sheet、超椭圆 Squircle、状态栏 StatusBar、轮播 Swiper、标题前标签 TitleTag、轻提示 Toast。其中 Swiper/ImageViewer/InfiniteScroll 是本阶段新增但视觉证据不足/含未核实推断，其余 11 个是阶段 1 遗留（缺与 ddds 逐项对照的证据表，不是本阶段引入的回归）。
 
 ## 常用命令
 
@@ -20,7 +28,7 @@ pnpm census pages           # 列出 Figma 来源文件的页面
 pnpm census run             # 执行普查，输出到 governance/census/<日期>/
 pnpm census proxy           # 离线代理普查：数据来自 census/proxy/（Figma 设计上下文 + 旧仓库 ddds 源码），不需要
                              #   Figma 令牌，输出到 governance/census/<日期>-proxy/（令牌到位前的过渡方案，见方案 §2）
-pnpm governance check       # 查看当前阶段还有哪些待确认项（默认阶段 0，加 --phase 1/2 查看其它阶段）
+pnpm governance check       # 查看当前阶段还有哪些待确认项（默认阶段 0，加 --phase 1/2/3 查看其它阶段）
 pnpm lint:tokens            # 检查写死的颜色、长度、Tailwind 任意值（覆盖 packages/*/src、apps/*/src）
 pnpm tokens:build           # 用 Style Dictionary 从设计变量源文件生成 CSS 变量、Tailwind 主题、清单与 Figma 回写文件
 pnpm tokens:coverage        # 设计变量覆盖率：比对普查取值与设计变量清单，按类别给出覆盖率，写 coverage.json/
