@@ -49,7 +49,7 @@
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
-| 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif | status-bar/time-text | 是 |
+| 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif，字间距 -0.41px | status-bar/time-text | 是 |
 | 文字·header·10 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/10 | 是 |
 | 文字·header·14 | 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/14 | 是 |
 | 文字·header·16 | 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/16 | 是 |

@@ -386,6 +386,7 @@
   --status-bar-pill-height: 37px;
   --status-bar-pill-width: 125px;
   --status-bar-time-text: 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif;
+  --status-bar-time-text-letter-spacing: -0.41px;
   --stepper-box-bg: #F7F7F7;
   --stepper-cell-border: #EBEBEB;
   --stepper-cell-height-small: 23px;

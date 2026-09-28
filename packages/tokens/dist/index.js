@@ -531,7 +531,8 @@ export const vars = {
     "pillBg": "var(--status-bar-pill-bg)",
     "pillHeight": "var(--status-bar-pill-height)",
     "pillWidth": "var(--status-bar-pill-width)",
-    "timeText": "var(--status-bar-time-text)"
+    "timeText": "var(--status-bar-time-text)",
+    "timeTextLetterSpacing": "var(--status-bar-time-text-letter-spacing)"
   },
   "stepper": {
     "boxBg": "var(--stepper-box-bg)",
@@ -1913,7 +1914,8 @@ export const values = {
       "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
       "fontSize": "17px",
       "lineHeight": "22px",
-      "fontWeight": 600
+      "fontWeight": 600,
+      "letterSpacing": "-0.41px"
     }
   },
   "stepper": {
@@ -3791,7 +3793,8 @@ export const values = {
         "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
         "fontSize": "17px",
         "lineHeight": "22px",
-        "fontWeight": 600
+        "fontWeight": 600,
+        "letterSpacing": "-0.41px"
       }
     },
     "stepper": {
