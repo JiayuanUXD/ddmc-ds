@@ -716,6 +716,45 @@ export function loadComponentMap(root: string): Record<string, ComponentMapValue
   return out
 }
 
+// ── componentMap 目标组守卫（阶段 3 修复轮 Track D，final-review.md minor："On main, componentMap
+// still maps 选项卡→tab and 商品图标签-单→product-image-tag-single (deprecated alias groups)"）
+// ──────────────────────────────────────────────────
+//
+// 一个组件层设计变量组按弃用流程整组改名后（如 tab→tabs、product-image-tag-single→
+// product-image-tag），旧组名下只剩下 `deprecated` 别名条目——`isUsable` 把它们排除在比对之外
+// （ruling P2-R2），componentMap 如果还指向旧组名，`sourceComponentNames` 归属到的这个组永远没有
+// 候选变量可用，等于这条映射从改名那天起悄悄失效（覆盖率不会报错，只是这批取值默默落回"未映射"）。
+//
+// 判定"目标组是否还活着"只要求"至少还有一条未弃用的组件层变量"，不要求组内 100% 未弃用——多数组
+// （如 nav-bar/add-to-cart-bar）只有一两个字段因为别的原因单独弃用（如角标文字样式改由 Badge 组件
+// 统一提供），组本身仍在正常使用，不应该被判定为"目标失效"。只有 tab/product-image-tag-single 这种
+// 整组只剩别名壳的情形，以及压根拼错/组已删除的情形，才算目标非法。
+//
+// 这不处理"组内个别字段被弃用后改归属到另一个组，componentMap 需要同时列出那个组"的情形（如某个
+// 字段从 nav-bar 改归属到 badge 之后，标题栏的映射除了 nav-bar 还应该加上 badge）——那是一个更细的
+// "moved-tokens"判定，不在 fix-wave.md Track D 明确列出的范围内，留给后续按需处理（见调用方 test
+// 里记录的对等分支重叠说明）。
+
+/** 一个组件层设计变量组名是否"还活着"：清单里存在至少一条属于该组、且未整组弃用的 `tier: 'component'`
+ * 变量。 */
+function isLiveComponentGroup(name: string, tokens: readonly TokenEntry[]): boolean {
+  return tokens.some((t) => t.tier === 'component' && topSegment(t.path) === name && !t.deprecated)
+}
+
+/**
+ * componentMap 里指向不存在、或已整组弃用的组件层设计变量组的条目——guard 测试用，返回
+ * `"键 → 目标组"` 的列表，空数组表示全部合法。一个键的值是数组（一对多）时逐个目标分别判定。
+ */
+export function invalidComponentMapTargets(componentMap: Record<string, ComponentMapValue>, tokens: readonly TokenEntry[]): string[] {
+  const invalid: string[] = []
+  for (const [key, mapped] of Object.entries(componentMap)) {
+    for (const target of componentNamesOf(mapped)) {
+      if (!isLiveComponentGroup(target, tokens)) invalid.push(`${key} → ${target}`)
+    }
+  }
+  return invalid
+}
+
 export function runCoverage(o: RunCoverageOptions): RunCoverageOutcome {
   const valuesPath = join(o.censusDir, 'values.json')
   if (!existsSync(valuesPath)) throw new Error(`普查目录缺少 values.json：${valuesPath}`)

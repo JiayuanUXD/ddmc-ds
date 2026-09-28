@@ -4,12 +4,13 @@ import { join } from 'node:path'
 import type { Decision } from '@ddmc-ds/governance'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
-  acceptedExceptionKeysFrom, buildCoverageReport, findLatestCensusDir, loadAcceptedExceptionKeys, loadComponentMap,
-  loadFigmaComposite, loadTokenManifest, runCoverage, type CoverageReport, type TokenEntry, type TokenManifest,
+  acceptedExceptionKeysFrom, buildCoverageReport, findLatestCensusDir, invalidComponentMapTargets, loadAcceptedExceptionKeys,
+  loadComponentMap, loadFigmaComposite, loadTokenManifest, runCoverage, type CoverageReport, type TokenEntry, type TokenManifest,
 } from '../src/coverage.js'
 import { colorKey } from '../src/color.js'
 import { shadowKey } from '../src/extract/effects.js'
 import { gradientKey } from '../src/extract/paint.js'
+import { REPO_ROOT } from '../src/paths.js'
 import { renderCoverageMarkdown } from '../src/report-coverage.js'
 import { parseSnapRules } from '../src/rules.js'
 import { ratio } from '../src/snap.js'
@@ -598,6 +599,77 @@ describe('loadComponentMap：componentMap 的值可以是字符串（一对一�
     mkdirSync(join(root, 'census', 'proxy'), { recursive: true })
     writeFileSync(join(root, 'census', 'proxy', 'config.json'), JSON.stringify({ componentMap: { 评价区: [] } }))
     expect(loadComponentMap(root)).toEqual({})
+  })
+})
+
+// 阶段 3 修复轮 Track D（final-review.md minor："On main, componentMap still maps 选项卡→tab and
+// 商品图标签-单→product-image-tag-single (deprecated alias groups)"）：这两个组件层设计变量组按
+// 弃用流程改名后（tab→tabs、product-image-tag-single→product-image-tag），旧组名只剩下已弃用的
+// 别名条目——isUsable 把它们整批排除在比对之外（ruling P2-R2），componentMap 如果还指向旧组名，
+// 这些出处的取值永远归属不到任何组件层变量，等于这条映射从改名那天起就是死的。guard：
+// componentMap 的每个目标都必须是一个"存在、且至少还有一条未弃用条目"的组件层设计变量组——不要求
+// 组内 100% 未弃用（如 nav-bar/add-to-cart-bar 各自只有一个字段废弃指向 badge，组本身仍在正常使用），
+// 只排除"整组都已弃用"（tab/product-image-tag-single 这种纯别名壳）与"根本不存在"两种情形。
+//
+// 已知一个未合并的对等分支（claude/wonderful-dijkstra-30f80d，commit 2c0d27a）做了更完整的版本
+// （`checkComponentMap`，额外处理"组内个别字段被弃用后改归属到另一个组，componentMap 需要同时列出
+// 那个组"的 moved-tokens 情形，并顺带把 标题栏/加购栏/底部加购栏 也改成了 ["nav-bar","badge"]/
+// ["add-to-cart-bar","badge"]）——这里按 fix-wave.md Track D 的字面范围只做"选项卡→tabs、
+// 商品图标签-单→product-image-tag" + "存在且非整组弃用"这条较窄的 guard，不吸收对等分支尚未合并的
+// 那部分改动，避免与它正在做的工作冲突；两边的差异在 fix-wave-report.md「Track D」一节里说明。
+describe('componentMap 的每个目标都必须是一个存在、且没有整组弃用的组件层设计变量组', () => {
+  const fixtureManifest: TokenManifest = {
+    version: 1,
+    generatedAt: '2026-01-01T00:00:00.000Z',
+    tokens: [
+      token({ path: 'live-group.bg', type: 'color', value: '#FFFFFF', label: '存活组·背景', tier: 'component' }),
+      token({
+        path: 'mixed-group.old-field',
+        type: 'color',
+        value: '#000000',
+        label: '混合组·旧字段',
+        tier: 'component',
+        deprecated: { replacedBy: 'badge.x', since: '2026-01-01' },
+      }),
+      token({ path: 'mixed-group.live-field', type: 'color', value: '#111111', label: '混合组·仍在用字段', tier: 'component' }),
+      token({
+        path: 'fully-deprecated-group.only-field',
+        type: 'color',
+        value: '#222222',
+        label: '整组已弃用·唯一字段',
+        tier: 'component',
+        deprecated: { replacedBy: 'live-group.bg', since: '2026-01-01' },
+      }),
+    ],
+  }
+
+  it('目标组存在、至少一条未弃用：通过', () => {
+    expect(invalidComponentMapTargets({ 存活: 'live-group' }, fixtureManifest.tokens)).toEqual([])
+  })
+
+  it('目标组存在、只有部分字段弃用（组本身仍在用）：通过', () => {
+    expect(invalidComponentMapTargets({ 混合: 'mixed-group' }, fixtureManifest.tokens)).toEqual([])
+  })
+
+  it('目标组的全部字段都已弃用（纯别名壳）：不通过', () => {
+    expect(invalidComponentMapTargets({ 幽灵: 'fully-deprecated-group' }, fixtureManifest.tokens)).toEqual(['幽灵 → fully-deprecated-group'])
+  })
+
+  it('目标组根本不存在：不通过', () => {
+    expect(invalidComponentMapTargets({ 拼写错误: 'no-such-group' }, fixtureManifest.tokens)).toEqual(['拼写错误 → no-such-group'])
+  })
+
+  it('值是数组（一对多）时逐个检查，一个不合法就报那一个', () => {
+    expect(invalidComponentMapTargets({ 评价区: ['live-group', 'fully-deprecated-group'] }, fixtureManifest.tokens)).toEqual([
+      '评价区 → fully-deprecated-group',
+    ])
+  })
+
+  it('真实仓库数据：census/proxy/config.json 的 componentMap 不含指向不存在/整组已弃用组名的目标', () => {
+    const componentMap = loadComponentMap(REPO_ROOT)
+    expect(Object.keys(componentMap).length).toBeGreaterThan(0)
+    const manifest = loadTokenManifest(join(REPO_ROOT, 'packages/tokens/dist/tokens.json'))
+    expect(invalidComponentMapTargets(componentMap, manifest.tokens)).toEqual([])
   })
 })
 

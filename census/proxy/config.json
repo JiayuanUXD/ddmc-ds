@@ -3,7 +3,7 @@
   "include": ["src/components", "src/blocks"],
   "exclude": ["src/blocks/_draft", "src/components/状态栏", "src/components/HomeIndicator", "src/components/键盘"],
   "componentMap": {
-    "商品图标签-单": "product-image-tag-single",
+    "商品图标签-单": "product-image-tag",
     "优惠券卡片": "coupon-card",
     "优惠券列表区": "coupon-card",
     "弹窗": "dialog",
@@ -37,7 +37,7 @@
     "会员角标": "member-badge",
     "灵魂菜谱": "soul-recipe",
     "推荐做法/灵魂菜谱": "soul-recipe",
-    "选项卡": "tab",
+    "选项卡": "tabs",
     "标签": "tag",
     "标题前标签": "title-tag",
     "今日疯抢": "today-frenzy",
