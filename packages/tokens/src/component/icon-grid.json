@@ -5,15 +5,150 @@
       "$value": "rgba(255,255,255,0.97)",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·卡片底色",
-          "provisional": true,
-          "plannedComponent": {
-            "name": "IconGrid",
-            "phase": 4
-          }
+          "label": "金刚位·卡片背景色"
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「金刚位」宫格卡片背景 rgba(255,255,255,0.97)，src/components/金刚位/金刚位.tsx 第 174 行）。「金刚位」是总体架构方案 §4.3 首页模块之一，规划阶段 4 落地；此变量先按普查证据登记"
+      "$description": "ddds「金刚位」宫格卡片背景，src/components/金刚位/金刚位.tsx 第 175 行"
+    },
+    "standard-icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·标准图标尺寸"
+        }
+      },
+      "$description": "金刚位标准图标尺寸（第 1-2 行），来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "small-icon-size": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·小图标尺寸"
+        }
+      },
+      "$description": "金刚位小图标尺寸（第 3 行），来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-bg": {
+      "$type": "color",
+      "$value": "#FF3133",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标底色"
+        }
+      },
+      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-font-size": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标字号"
+        }
+      },
+      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-line-height": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标行高"
+        }
+      },
+      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-padding-y": {
+      "$type": "dimension",
+      "$value": "2.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标垂直内边距"
+        }
+      },
+      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-padding-x": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标水平内边距"
+        }
+      },
+      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-radius-round": {
+      "$type": "dimension",
+      "$value": "7.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标大圆角"
+        }
+      },
+      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "badge-radius-sharp": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标小圆角"
+        }
+      },
+      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "indicator-track-width": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页轨道宽度"
+        }
+      },
+      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "indicator-pill-width": {
+      "$type": "dimension",
+      "$value": "12.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页滑块宽度"
+        }
+      },
+      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "indicator-height": {
+      "$type": "dimension",
+      "$value": "5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页指示器高度"
+        }
+      },
+      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "label-color-standard": {
+      "$type": "color",
+      "$value": "#4D4D4D",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·标准标签文字颜色"
+        }
+      },
+      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "label-color-small": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·小图标标签文字颜色"
+        }
+      },
+      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
     }
   }
 }

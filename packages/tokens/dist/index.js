@@ -183,7 +183,21 @@ export const vars = {
     "barWidth": "var(--home-indicator-bar-width)"
   },
   "iconGrid": {
-    "cardBg": "var(--icon-grid-card-bg)"
+    "badgeBg": "var(--icon-grid-badge-bg)",
+    "badgeFontSize": "var(--icon-grid-badge-font-size)",
+    "badgeLineHeight": "var(--icon-grid-badge-line-height)",
+    "badgePaddingX": "var(--icon-grid-badge-padding-x)",
+    "badgePaddingY": "var(--icon-grid-badge-padding-y)",
+    "badgeRadiusRound": "var(--icon-grid-badge-radius-round)",
+    "badgeRadiusSharp": "var(--icon-grid-badge-radius-sharp)",
+    "cardBg": "var(--icon-grid-card-bg)",
+    "indicatorHeight": "var(--icon-grid-indicator-height)",
+    "indicatorPillWidth": "var(--icon-grid-indicator-pill-width)",
+    "indicatorTrackWidth": "var(--icon-grid-indicator-track-width)",
+    "labelColorSmall": "var(--icon-grid-label-color-small)",
+    "labelColorStandard": "var(--icon-grid-label-color-standard)",
+    "smallIconSize": "var(--icon-grid-small-icon-size)",
+    "standardIconSize": "var(--icon-grid-standard-icon-size)"
   },
   "ingredientBadge": {
     "bgHeight": "var(--ingredient-badge-bg-height)",
@@ -461,6 +475,18 @@ export const vars = {
     "rateValueText": "var(--review-area-rate-value-text)",
     "reviewCardFadeGradient": "var(--review-area-review-card-fade-gradient)",
     "starEmptyOpacity": "var(--review-area-star-empty-opacity)"
+  },
+  "searchBar": {
+    "aiGlyphHeight": "var(--search-bar-ai-glyph-height)",
+    "aiGlyphLeft": "var(--search-bar-ai-glyph-left)",
+    "aiGlyphTop": "var(--search-bar-ai-glyph-top)",
+    "aiGlyphWidth": "var(--search-bar-ai-glyph-width)",
+    "btnBg": "var(--search-bar-btn-bg)",
+    "btnHeight": "var(--search-bar-btn-height)",
+    "btnRadius": "var(--search-bar-btn-radius)",
+    "btnWidth": "var(--search-bar-btn-width)",
+    "dividerHeight": "var(--search-bar-divider-height)",
+    "inputHeight": "var(--search-bar-input-height)"
   },
   "selectButton": {
     "disabledFill": "var(--select-button-disabled-fill)",
@@ -1319,7 +1345,21 @@ export const values = {
     "barWidth": "134px"
   },
   "iconGrid": {
-    "cardBg": "rgba(255,255,255,0.97)"
+    "badgeBg": "#FF3133",
+    "badgeFontSize": "9px",
+    "badgeLineHeight": "10px",
+    "badgePaddingX": "3px",
+    "badgePaddingY": "2.5px",
+    "badgeRadiusRound": "7.5px",
+    "badgeRadiusSharp": "2px",
+    "cardBg": "rgba(255,255,255,0.97)",
+    "indicatorHeight": "5px",
+    "indicatorPillWidth": "12.5px",
+    "indicatorTrackWidth": "22px",
+    "labelColorSmall": "#333333",
+    "labelColorStandard": "#4D4D4D",
+    "smallIconSize": "38px",
+    "standardIconSize": "48px"
   },
   "ingredientBadge": {
     "bgHeight": "15px",
@@ -1850,6 +1890,18 @@ export const values = {
       }
     ],
     "starEmptyOpacity": 0.3
+  },
+  "searchBar": {
+    "aiGlyphHeight": "13.431px",
+    "aiGlyphLeft": "7.51px",
+    "aiGlyphTop": "8.1px",
+    "aiGlyphWidth": "16.576px",
+    "btnBg": "#2F2D30",
+    "btnHeight": "28px",
+    "btnRadius": "31.2px",
+    "btnWidth": "52px",
+    "dividerHeight": "18px",
+    "inputHeight": "32px"
   },
   "selectButton": {
     "disabledFill": "#F4F4F5",
@@ -3441,7 +3493,21 @@ export const values = {
       "barWidth": "134px"
     },
     "iconGrid": {
-      "cardBg": "rgba(255,255,255,0.97)"
+      "badgeBg": "#FF3133",
+      "badgeFontSize": "9px",
+      "badgeLineHeight": "10px",
+      "badgePaddingX": "3px",
+      "badgePaddingY": "2.5px",
+      "badgeRadiusRound": "7.5px",
+      "badgeRadiusSharp": "2px",
+      "cardBg": "rgba(255,255,255,0.97)",
+      "indicatorHeight": "5px",
+      "indicatorPillWidth": "12.5px",
+      "indicatorTrackWidth": "22px",
+      "labelColorSmall": "#333333",
+      "labelColorStandard": "#4D4D4D",
+      "smallIconSize": "38px",
+      "standardIconSize": "48px"
     },
     "ingredientBadge": {
       "bgHeight": "15px",
@@ -3914,6 +3980,18 @@ export const values = {
         }
       ],
       "starEmptyOpacity": 0.3
+    },
+    "searchBar": {
+      "aiGlyphHeight": "13.431px",
+      "aiGlyphLeft": "7.51px",
+      "aiGlyphTop": "8.1px",
+      "aiGlyphWidth": "16.576px",
+      "btnBg": "#2F2D30",
+      "btnHeight": "28px",
+      "btnRadius": "31.2px",
+      "btnWidth": "52px",
+      "dividerHeight": "18px",
+      "inputHeight": "32px"
     },
     "selectButton": {
       "disabledFill": "#F4F4F5",

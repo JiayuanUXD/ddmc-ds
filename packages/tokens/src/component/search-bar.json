@@ -1,0 +1,104 @@
+{
+  "search-bar": {
+    "btn-bg": {
+      "$type": "color",
+      "$value": "#2F2D30",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮底色"
+        }
+      },
+      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx SEARCH_BTN_BG"
+    },
+    "btn-width": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮宽度"
+        }
+      },
+      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "btn-height": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮高度"
+        }
+      },
+      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "btn-radius": {
+      "$type": "dimension",
+      "$value": "31.2px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮圆角"
+        }
+      },
+      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "ai-glyph-width": {
+      "$type": "dimension",
+      "$value": "16.576px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形宽度"
+        }
+      },
+      "$description": "搜索栏 AI 字形宽度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "ai-glyph-height": {
+      "$type": "dimension",
+      "$value": "13.431px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形高度"
+        }
+      },
+      "$description": "搜索栏 AI 字形高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "ai-glyph-left": {
+      "$type": "dimension",
+      "$value": "7.51px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形左边距"
+        }
+      },
+      "$description": "搜索栏 AI 字形左边距，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "ai-glyph-top": {
+      "$type": "dimension",
+      "$value": "8.1px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形上边距"
+        }
+      },
+      "$description": "搜索栏 AI 字形上边距，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "input-height": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·容器高度"
+        }
+      },
+      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    },
+    "divider-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·分隔线高度"
+        }
+      },
+      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+    }
+  }
+}

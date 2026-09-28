@@ -21,17 +21,21 @@ import { mindBeltContract } from './mind-belt/mind-belt.contract.js'
 import { moduleTitleContract } from './module-title/module-title.contract.js'
 import { priceContract } from './price/price.contract.js'
 import { productCardContract } from './product-card/product-card.contract.js'
+import { searchBarContract } from './search-bar/search-bar.contract.js'
+import { iconGridContract } from './icon-grid/icon-grid.contract.js'
 
 export {
   addToCartBarContract,
   couponCardContract,
   dividerTitleContract,
+  iconGridContract,
   ingredientBadgeContract,
   memberBadgeContract,
   mindBeltContract,
   moduleTitleContract,
   priceContract,
   productCardContract,
+  searchBarContract,
 }
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
@@ -45,4 +49,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   dividerTitleContract,
   moduleTitleContract,
   productCardContract,
+  searchBarContract,
+  iconGridContract,
 ]

@@ -1,0 +1,5 @@
+export { SearchBar } from './SearchBar.js'
+export type { SearchBarProps } from './SearchBar.js'
+export { searchBarContract } from './search-bar.contract.js'
+export { searchBarMeta } from './search-bar.meta.js'
+export { demos } from './search-bar.demos.js'

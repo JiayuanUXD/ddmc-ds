@@ -608,15 +608,183 @@
     }
   },
   "icon-grid": {
+    "badge-bg": {
+      "$type": "color",
+      "$value": "#FF3133",
+      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标底色",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-bg"
+        }
+      }
+    },
+    "badge-font-size": {
+      "$type": "dimension",
+      "$value": "9px",
+      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标字号",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-font-size"
+        }
+      }
+    },
+    "badge-line-height": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标行高",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-line-height"
+        }
+      }
+    },
+    "badge-padding-x": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标水平内边距",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-padding-x"
+        }
+      }
+    },
+    "badge-padding-y": {
+      "$type": "dimension",
+      "$value": "2.5px",
+      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标垂直内边距",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-padding-y"
+        }
+      }
+    },
+    "badge-radius-round": {
+      "$type": "dimension",
+      "$value": "7.5px",
+      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标大圆角",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-radius-round"
+        }
+      }
+    },
+    "badge-radius-sharp": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·角标小圆角",
+          "provisional": false,
+          "figmaPath": "icon-grid/badge-radius-sharp"
+        }
+      }
+    },
     "card-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.97)",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「金刚位」宫格卡片背景 rgba(255,255,255,0.97)，src/components/金刚位/金刚位.tsx 第 174 行）。「金刚位」是总体架构方案 §4.3 首页模块之一，规划阶段 4 落地；此变量先按普查证据登记",
+      "$description": "ddds「金刚位」宫格卡片背景，src/components/金刚位/金刚位.tsx 第 175 行",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·卡片底色",
-          "provisional": true,
+          "label": "金刚位·卡片背景色",
+          "provisional": false,
           "figmaPath": "icon-grid/card-bg"
+        }
+      }
+    },
+    "indicator-height": {
+      "$type": "dimension",
+      "$value": "5px",
+      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页指示器高度",
+          "provisional": false,
+          "figmaPath": "icon-grid/indicator-height"
+        }
+      }
+    },
+    "indicator-pill-width": {
+      "$type": "dimension",
+      "$value": "12.5px",
+      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页滑块宽度",
+          "provisional": false,
+          "figmaPath": "icon-grid/indicator-pill-width"
+        }
+      }
+    },
+    "indicator-track-width": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·分页轨道宽度",
+          "provisional": false,
+          "figmaPath": "icon-grid/indicator-track-width"
+        }
+      }
+    },
+    "label-color-small": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·小图标标签文字颜色",
+          "provisional": false,
+          "figmaPath": "icon-grid/label-color-small"
+        }
+      }
+    },
+    "label-color-standard": {
+      "$type": "color",
+      "$value": "#4D4D4D",
+      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·标准标签文字颜色",
+          "provisional": false,
+          "figmaPath": "icon-grid/label-color-standard"
+        }
+      }
+    },
+    "small-icon-size": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$description": "金刚位小图标尺寸（第 3 行），来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·小图标尺寸",
+          "provisional": false,
+          "figmaPath": "icon-grid/small-icon-size"
+        }
+      }
+    },
+    "standard-icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "金刚位标准图标尺寸（第 1-2 行），来自 ddds src/components/金刚位/金刚位.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·标准图标尺寸",
+          "provisional": false,
+          "figmaPath": "icon-grid/standard-icon-size"
         }
       }
     }
@@ -2121,6 +2289,128 @@
           "label": "评价区·未点亮星标透明度",
           "provisional": true,
           "figmaPath": "review-area/star-empty-opacity"
+        }
+      }
+    }
+  },
+  "search-bar": {
+    "ai-glyph-height": {
+      "$type": "dimension",
+      "$value": "13.431px",
+      "$description": "搜索栏 AI 字形高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形高度",
+          "provisional": false,
+          "figmaPath": "search-bar/ai-glyph-height"
+        }
+      }
+    },
+    "ai-glyph-left": {
+      "$type": "dimension",
+      "$value": "7.51px",
+      "$description": "搜索栏 AI 字形左边距，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形左边距",
+          "provisional": false,
+          "figmaPath": "search-bar/ai-glyph-left"
+        }
+      }
+    },
+    "ai-glyph-top": {
+      "$type": "dimension",
+      "$value": "8.1px",
+      "$description": "搜索栏 AI 字形上边距，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形上边距",
+          "provisional": false,
+          "figmaPath": "search-bar/ai-glyph-top"
+        }
+      }
+    },
+    "ai-glyph-width": {
+      "$type": "dimension",
+      "$value": "16.576px",
+      "$description": "搜索栏 AI 字形宽度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·AI字形宽度",
+          "provisional": false,
+          "figmaPath": "search-bar/ai-glyph-width"
+        }
+      }
+    },
+    "btn-bg": {
+      "$type": "color",
+      "$value": "#2F2D30",
+      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx SEARCH_BTN_BG",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮底色",
+          "provisional": false,
+          "figmaPath": "search-bar/btn-bg"
+        }
+      }
+    },
+    "btn-height": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮高度",
+          "provisional": false,
+          "figmaPath": "search-bar/btn-height"
+        }
+      }
+    },
+    "btn-radius": {
+      "$type": "dimension",
+      "$value": "31.2px",
+      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮圆角",
+          "provisional": false,
+          "figmaPath": "search-bar/btn-radius"
+        }
+      }
+    },
+    "btn-width": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·搜索按钮宽度",
+          "provisional": false,
+          "figmaPath": "search-bar/btn-width"
+        }
+      }
+    },
+    "divider-height": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·分隔线高度",
+          "provisional": false,
+          "figmaPath": "search-bar/divider-height"
+        }
+      }
+    },
+    "input-height": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·容器高度",
+          "provisional": false,
+          "figmaPath": "search-bar/input-height"
         }
       }
     }

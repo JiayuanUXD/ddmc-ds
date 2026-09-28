@@ -1,0 +1,5 @@
+export { IconGrid } from './IconGrid.js'
+export type { IconGridProps, IconGridItem } from './IconGrid.js'
+export { iconGridContract } from './icon-grid.contract.js'
+export { iconGridMeta } from './icon-grid.meta.js'
+export { demos } from './icon-grid.demos.js'
