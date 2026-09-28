@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 
-const onChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const quantityControlOnChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
 
 export const quantityControlContract = defineContract({
   name: 'QuantityControl',
@@ -33,14 +34,17 @@ export const quantityControlContract = defineContract({
       label: '步长',
       description: '每次点击加/减号变化的数量，默认 1（ddds 没有长按连加，每次点击仅 ±1，见 rules.md）',
     }),
+    itemLabel: z.string().optional().meta({
+      label: '条目上下文',
+      description: '可选，让减/加号的无障碍名称带上下文，如"有机鸡蛋"→"减少有机鸡蛋数量"；不传时是"减少"/"增加"',
+    }),
   }),
   callbacks: [
     {
       name: 'onChange',
       label: '数量变化回调',
-      description:
-        '点击加/减号使数量发生真实变化时触发（到达边界、禁用时不触发）；实际以 onChange(value) 的形式调用（位置参数，不是对象），payload 只是描述这个参数的形状',
-      payload: onChangePayload,
+      description: '点击加/减号使数量发生真实变化时触发（到达边界时不触发）；对象参数 onChange({ value })',
+      payload: quantityControlOnChangePayload,
     },
   ],
   variants: [

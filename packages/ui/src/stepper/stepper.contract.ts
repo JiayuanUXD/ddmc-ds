@@ -3,7 +3,8 @@ import { defineContract } from '../contract/index.js'
 
 const SIZES = ['large', 'small'] as const
 
-const onChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
+/** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
+export const stepperOnChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
 
 export const stepperContract = defineContract({
   name: 'Stepper',
@@ -44,14 +45,17 @@ export const stepperContract = defineContract({
       label: '禁用',
       description: 'ddds「无法修改」状态：加减都禁用，用于只读展示，与到达 min/max 的单侧禁用相互独立（两者可以同时成立）',
     }),
+    itemLabel: z.string().optional().meta({
+      label: '条目上下文',
+      description: '可选，让减/加号的无障碍名称带上下文，如"有机鸡蛋"→"减少有机鸡蛋数量"；不传时是"减少"/"增加"',
+    }),
   }),
   callbacks: [
     {
       name: 'onChange',
       label: '数量变化回调',
-      description:
-        '点击加/减号使数量发生真实变化时触发（到达边界、禁用时不触发）；实际以 onChange(value) 的形式调用（位置参数，不是对象），payload 只是描述这个参数的形状',
-      payload: onChangePayload,
+      description: '点击加/减号使数量发生真实变化时触发（到达边界、禁用时不触发）；对象参数 onChange({ value })',
+      payload: stepperOnChangePayload,
     },
   ],
   variants: [

@@ -39,7 +39,7 @@ export interface CellProps {
   onButtonPress?: () => void
   /** 开关选中态（仅 trailing=switch，受控），默认 false */
   switchChecked?: boolean
-  onSwitchChange?: (checked: boolean) => void
+  onSwitchChange?: (payload: { checked: boolean }) => void
   /** 单选按钮状态（仅 trailing=select-button），默认 unselected */
   radioState?: SelectButtonOptionState
   /** 单选按钮类型（仅 trailing=select-button），默认 default */
@@ -115,7 +115,7 @@ export function Cell({
       // ddds Cell.tsx:74-80「单选按钮」分支：<选择按钮 状态={单选状态} 类型={单选类型} />，默认值
       // 分别是 Cell.tsx:53「未选中」、Cell.tsx:54「默认」。无障碍名称同样取整行标题——SelectButtonOption
       // 自己不带任何文字，脱离外部容器时没有名称（select-button/SelectButtonOption.tsx）。
-      return <SelectButtonOption state={radioState} type={radioTheme} onClick={onRadioPress} aria-label={title} />
+      return <SelectButtonOption state={radioState} type={radioTheme} onPress={onRadioPress} aria-label={title} />
     }
     return (
       <div className="flex shrink-0 items-center gap-3">

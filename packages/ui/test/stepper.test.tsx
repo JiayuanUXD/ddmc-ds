@@ -14,6 +14,7 @@ function buttonAttrs(html: string, label: string): string {
 }
 
 const disabledRe = /\sdisabled(=""|\s|>)/
+const ariaDisabledRe = /aria-disabled="true"/
 
 describe('clampStepperValue（纯函数，边界钳制——onChange 是否真的被调用由浏览器交互测试覆盖）', () => {
   it('低于 min 时钳制到 min', () => {
@@ -66,15 +67,19 @@ describe('Stepper（SSR 渲染：controlled/uncontrolled、四态、大小两型
       expect(buttonAttrs(html, '增加')).not.toMatch(disabledRe)
     })
 
-    it('无法减少（到达 min）：减号禁用，加号仍可用', () => {
+    it('无法减少（到达 min）：减号 aria-disabled（不是原生 disabled，CONVENTIONS.md §4），加号都不是', () => {
       const html = renderToStaticMarkup(<Stepper value={1} min={1} onChange={() => {}} />)
-      expect(buttonAttrs(html, '减少')).toMatch(disabledRe)
+      expect(buttonAttrs(html, '减少')).toMatch(ariaDisabledRe)
+      expect(buttonAttrs(html, '减少')).not.toMatch(disabledRe)
+      expect(buttonAttrs(html, '增加')).not.toMatch(ariaDisabledRe)
       expect(buttonAttrs(html, '增加')).not.toMatch(disabledRe)
     })
 
-    it('无法增加（到达 max）：加号禁用，减号仍可用', () => {
+    it('无法增加（到达 max）：加号 aria-disabled（不是原生 disabled），减号都不是', () => {
       const html = renderToStaticMarkup(<Stepper value={10} max={10} onChange={() => {}} />)
-      expect(buttonAttrs(html, '增加')).toMatch(disabledRe)
+      expect(buttonAttrs(html, '增加')).toMatch(ariaDisabledRe)
+      expect(buttonAttrs(html, '增加')).not.toMatch(disabledRe)
+      expect(buttonAttrs(html, '减少')).not.toMatch(ariaDisabledRe)
       expect(buttonAttrs(html, '减少')).not.toMatch(disabledRe)
     })
 
@@ -103,5 +108,14 @@ describe('Stepper（SSR 渲染：controlled/uncontrolled、四态、大小两型
   it('数量展示区带 aria-live="polite"', () => {
     const html = renderToStaticMarkup(<Stepper defaultValue={3} />)
     expect(html).toContain('aria-live="polite"')
+  })
+
+  it('itemLabel 传入后减/加号无障碍名称带上下文（CONVENTIONS.md §5），不传时是默认的"减少"/"增加"', () => {
+    const withLabel = renderToStaticMarkup(<Stepper value={3} itemLabel="有机鸡蛋" onChange={() => {}} />)
+    expect(withLabel).toContain('aria-label="减少有机鸡蛋数量"')
+    expect(withLabel).toContain('aria-label="增加有机鸡蛋数量"')
+    const withoutLabel = renderToStaticMarkup(<Stepper value={3} onChange={() => {}} />)
+    expect(withoutLabel).toContain('aria-label="减少"')
+    expect(withoutLabel).toContain('aria-label="增加"')
   })
 })

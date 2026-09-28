@@ -25,15 +25,16 @@
 
 ## 关键 Props
 
-- **`value`/`defaultValue`/`onChange`**：受控/非受控数量（裁决 3）。传 `value` 即为受控，组件不再维护内部状态；只传 `defaultValue`（或都不传）则由组件自己管理状态，初始值取 `defaultValue`，缺省时取 `min`。
+- **`value`/`defaultValue`/`onChange?({ value })`**：受控/非受控数量（裁决 3），对象参数、可选（CONVENTIONS.md §1/§3）。传 `value` 即为受控，组件不再维护内部状态；只传 `defaultValue`（或都不传）则由组件自己管理状态，初始值取 `defaultValue`，缺省时取 `min`。
 - **`min`**：默认 `1`（ddds「购物车最少 1 件」）。
 - **`max`**：默认 `999`（ddds「数量最多 +999」）。
 - **`step`**：默认 `1`（ddds 没有长按连加，每次点击仅 ±1，见下方「决策」）。
-- `onChange` 只在数量发生真实变化时触发：到达边界、组件被禁用（原生 `disabled` 拦截点击）时都不会触发，也永远不会带着越界的值触发（裁决 3）。
+- **`itemLabel`**：可选的条目上下文（CONVENTIONS.md §5），让减/加号无障碍名称带上下文，如 `itemLabel="有机鸡蛋"` → "减少有机鸡蛋数量"/"增加有机鸡蛋数量"；不传时是"减少"/"增加"。
+- `onChange` 只在数量发生真实变化时触发：到达边界时都不会触发（钳制后与当前值相同直接返回），也永远不会带着越界的值触发（裁决 3）——本组件没有整体 `disabled` 概念（购物车里的加减号总是可操作的，只读展示不是它的场景，需要只读展示用 `Stepper` 的 `disabled`）。
 
 ## 交互行为
 
-- **点击/键盘**：加减号都是 `Pressable`（原生 `<button>`），点击、聚焦后 Enter/Space 都能触发，边界上原生 `disabled`（见下方「决策：键盘模型」）。
+- **点击/键盘**：加减号都是 `Pressable`（原生 `<button>`），点击、聚焦后 Enter/Space 都能触发；到达边界时改用 `aria-disabled` 而不是原生 `disabled`（CONVENTIONS.md §4：原生 `disabled` 会在数量恰好到达边界时把聚焦其上的焦点甩到 `document.body`），按钮仍可聚焦，`commit()` 内部的钳制逻辑保证不会产生越界效果或多余的 `onChange` 调用（见下方「决策：键盘模型」）。
 - **无长按连加**：ddds 明确「长按不能连加，每次点击仅 ±1」，这里不做任何长按重复触发（裁决 5，YAGNI）。
 - **加购动画**：无（这是购物车列表内的调整控件，不含加入购物车的动效）。
 - **宽度固定不撑开**：69×22 固定尺寸，数量到三位数（如 999）时数字紧贴两侧按钮但不会撑开容器宽度，与 ddds「位数多也不撑开」一致（见 `max-reached` 示例截图）。
@@ -46,7 +47,7 @@
 
 ## 决策：键盘模型——按钮是唯一的可聚焦目标，数字只读
 
-裁决 1 给了两种 WAI-ARIA 模式二选一：数字做成可编辑的 `role="spinbutton"`（配合上下方向键），或者数字只是展示文本、+/- 按钮本身是键盘焦点目标。ddds 的 `加减号.tsx` 把数量渲染成一个纯 `<span>{count}</span>`，不是 `<input>`，从未支持过输入/编辑；因此这里选第二种模式：数字是不可交互的纯文本（不聚焦、没有 `role`），加减号是两个 `Pressable`（原生 `<button>`），Enter/Space 原生可用，无障碍名称固定为「减少」「增加」；数量变化时通过 `aria-live="polite"`（+`aria-atomic="true"`）让屏幕阅读器读出新值，不需要额外的 `aria-valuenow` 之类的 spinbutton 属性。已在浏览器测试里覆盖点击、Enter/Space、两侧边界禁用不触发回调。
+裁决 1 给了两种 WAI-ARIA 模式二选一：数字做成可编辑的 `role="spinbutton"`（配合上下方向键），或者数字只是展示文本、+/- 按钮本身是键盘焦点目标。ddds 的 `加减号.tsx` 把数量渲染成一个纯 `<span>{count}</span>`，不是 `<input>`，从未支持过输入/编辑；因此这里选第二种模式：数字是不可交互的纯文本（不聚焦、没有 `role`），加减号是两个 `Pressable`（原生 `<button>`），Enter/Space 原生可用，无障碍名称默认「减少」「增加」（传 `itemLabel` 后带上下文，CONVENTIONS.md §5）；数量变化时通过 `aria-live="polite"`（+`aria-atomic="true"`）让屏幕阅读器读出新值，不需要额外的 `aria-valuenow` 之类的 spinbutton 属性。已在浏览器测试里覆盖点击、Enter/Space、两侧边界 `aria-disabled` 不触发回调、边界上焦点不丢失。
 
 ## 决策：减号用 `circle-Minus` 图标自带的圆环代替单独描边
 
@@ -63,12 +64,12 @@ ddds 加号是「实心绿色圆 + 白色裸十字」，没有外框。图标库
 
 ## 无障碍名称
 
-| 按钮 | aria-label |
-|------|-----------|
-| 减号 | 固定「减少」 |
-| 加号 | 固定「增加」 |
+| 按钮 | aria-label（默认，`itemLabel` 未传） | aria-label（`itemLabel="有机鸡蛋"`） |
+|------|-----------|-----------|
+| 减号 | 「减少」 | 「减少有机鸡蛋数量」 |
+| 加号 | 「增加」 | 「增加有机鸡蛋数量」 |
 
-两个都不支持覆盖（ddds 没有多语义场景，与 `CartButton`/`Badge` 不同，这里的语义单一，不开放自定义）。数量展示区 `aria-live="polite"` + `aria-atomic="true"`，点击后屏幕阅读器会读出变化后的完整数值。
+`itemLabel` 是唯一的覆盖入口（CONVENTIONS.md §5：让默认值带上下文，不是另开一个全量覆盖的 `aria-label` prop——两个按钮各自需要不同的文案，单个 `aria-label` 覆盖不了两处）。数量展示区 `aria-live="polite"` + `aria-atomic="true"`，点击后屏幕阅读器会读出变化后的完整数值。
 
 ## 示例
 
@@ -76,10 +77,10 @@ ddds 加号是「实心绿色圆 + 白色裸十字」，没有外框。图标库
 import { QuantityControl } from '@ddmc-ds/ui'
 
 // 非受控（组件自己管理状态）
-<QuantityControl defaultValue={qty} onChange={(v) => syncToCart(v)} />
+<QuantityControl defaultValue={qty} itemLabel={product.name} onChange={({ value }) => syncToCart(value)} />
 
 // 受控（外部状态，如按库存动态调整 max）
-<QuantityControl value={qty} max={product.stock} onChange={setQty} />
+<QuantityControl value={qty} max={product.stock} onChange={({ value }) => setQty(value)} />
 ```
 
 ## 常见误用

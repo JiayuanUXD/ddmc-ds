@@ -9,7 +9,8 @@ export interface SelectButtonOptionProps {
   state?: SelectButtonOptionState
   /** 类型：default=默认绿色（默认），green-card=绿卡会员金色 */
   type?: SelectButtonTheme
-  onClick?: () => void
+  /** 点击/键盘激活时触发（CONVENTIONS.md §2：单一点击目标统一叫 onPress，原名 onClick） */
+  onPress?: () => void
   /** 无障碍名称：这个裸圆点自己不带任何文字，脱离外部容器时没有名称——不传时是一个没有名称的
    * `radio`（可访问性缺陷）。第一个真实消费方 `Cell` 的「单选按钮」附件类型固定传整行的标题
    * （task-14-rulings.md 裁决 2「accessible name taken from the row title」），见 cell/rules.md。 */
@@ -102,7 +103,7 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
  * 自己的 `<button>`（无效 HTML），因此组内部只复用上面的 `SelectButtonMark`，不复用这个组件本身。
  * 见 rules.md「组 API 决策」。
  */
-export function SelectButtonOption({ state = 'unselected', type = 'default', onClick, 'aria-label': ariaLabel, className }: SelectButtonOptionProps) {
+export function SelectButtonOption({ state = 'unselected', type = 'default', onPress, 'aria-label': ariaLabel, className }: SelectButtonOptionProps) {
   const isDisabled = state === 'disabled'
   return (
     <button
@@ -111,7 +112,7 @@ export function SelectButtonOption({ state = 'unselected', type = 'default', onC
       aria-checked={state === 'selected'}
       aria-label={ariaLabel}
       disabled={isDisabled}
-      onClick={isDisabled ? undefined : onClick}
+      onClick={isDisabled ? undefined : onPress}
       className={['relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0', className].filter(Boolean).join(' ')}
     >
       <SelectButtonMark state={state} type={type} />

@@ -24,7 +24,10 @@ export interface StepperProps {
   /** 禁用：加减都禁用（ddds「无法修改」状态，只读展示），与到达 min/max 的单侧禁用相互独立 */
   disabled?: boolean
   /** 数量发生真实变化时触发（到达边界、禁用时不触发） */
-  onChange?: (value: number) => void
+  onChange?: (payload: { value: number }) => void
+  /** 条目上下文（CONVENTIONS.md §5）：让减/加号的无障碍名称带上下文，如 itemLabel="有机鸡蛋" 时
+   * 默认名称变成"减少有机鸡蛋数量"/"增加有机鸡蛋数量"；不传时默认名称是"减少"/"增加" */
+  itemLabel?: string
   className?: string
 }
 
@@ -40,26 +43,50 @@ function iconColorClass(disabled: boolean): string {
   return disabled ? 'icon-tertiary' : 'icon-primary'
 }
 
+/** 到达 min/max 边界时的减/加号改用 `aria-disabled` 而不是原生 `disabled`（fix round，CONVENTIONS.md
+ * §4）：原生 `disabled` 会让聚焦在这个按钮上的键盘用户在数量恰好到达边界的那一刻被浏览器强制把焦点
+ * 甩到 `document.body`（原生 `<button disabled>` 的标准行为），边界之后又想往回调的话还得重新 Tab
+ * 一遍——体验上比"按钮还在原地、只是这次点击不生效"更差。整个控件的 `disabled`（ddds「无法修改」，
+ * 只读展示）不属于这个问题：那种场景下两个按钮本来就该整体从 Tab 顺序里消失，因此仍然使用原生
+ * `disabled`。`commit()` 内部已经会在钳制后与当前值相同时直接返回、不触发 `onChange`（见
+ * `Stepper()`），所以边界态即使仍然可点击/可键盘激活，也不会产生任何可观察的副作用——`aria-disabled`
+ * 只负责让辅助技术知道"当前不会有效果"，不需要额外拦截 onPress。 */
+function boundaryAriaDisabled(disabled: boolean, atLimit: boolean): true | undefined {
+  return !disabled && atLimit ? true : undefined
+}
+
 /** 大：自由浮动，[减号 20×20] gap-3 [数字框 46×26 r-6] gap-3 [加号 20×20]，按钮本身透明无边框。 */
 function LargeStepper({
   current,
-  minusDisabled,
-  plusDisabled,
+  disabled,
+  atMin,
+  atMax,
+  decreaseLabel,
+  increaseLabel,
   onDecrement,
   onIncrement,
   className,
 }: {
   current: number
-  minusDisabled: boolean
-  plusDisabled: boolean
+  disabled: boolean
+  atMin: boolean
+  atMax: boolean
+  decreaseLabel: string
+  increaseLabel: string
   onDecrement: () => void
   onIncrement: () => void
   className?: string
 }) {
   return (
     <div {...markers} className={['inline-flex items-center gap-3', className].filter(Boolean).join(' ')}>
-      <Pressable disabled={minusDisabled} onPress={onDecrement} aria-label="减少" className="inline-flex h-20 w-20 shrink-0 items-center justify-center">
-        <Icon name="Minuses" size={12} className={iconColorClass(minusDisabled)} />
+      <Pressable
+        disabled={disabled}
+        aria-disabled={boundaryAriaDisabled(disabled, atMin)}
+        onPress={onDecrement}
+        aria-label={decreaseLabel}
+        className="inline-flex h-20 w-20 shrink-0 items-center justify-center"
+      >
+        <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
       </Pressable>
       <div
         className="inline-flex shrink-0 items-center justify-center rounded-6"
@@ -69,8 +96,14 @@ function LargeStepper({
           {current}
         </span>
       </div>
-      <Pressable disabled={plusDisabled} onPress={onIncrement} aria-label="增加" className="inline-flex h-20 w-20 shrink-0 items-center justify-center">
-        <Icon name="Pluses" size={12} className={iconColorClass(plusDisabled)} />
+      <Pressable
+        disabled={disabled}
+        aria-disabled={boundaryAriaDisabled(disabled, atMax)}
+        onPress={onIncrement}
+        aria-label={increaseLabel}
+        className="inline-flex h-20 w-20 shrink-0 items-center justify-center"
+      >
+        <Icon name="Pluses" size={12} className={iconColorClass(disabled || atMax)} />
       </Pressable>
     </div>
   )
@@ -80,15 +113,21 @@ function LargeStepper({
  * `marginRight: -0.5` 技巧）；左右两格各自只圆一侧的角，中间格不圆角。 */
 function SmallStepper({
   current,
-  minusDisabled,
-  plusDisabled,
+  disabled,
+  atMin,
+  atMax,
+  decreaseLabel,
+  increaseLabel,
   onDecrement,
   onIncrement,
   className,
 }: {
   current: number
-  minusDisabled: boolean
-  plusDisabled: boolean
+  disabled: boolean
+  atMin: boolean
+  atMax: boolean
+  decreaseLabel: string
+  increaseLabel: string
   onDecrement: () => void
   onIncrement: () => void
   className?: string
@@ -105,13 +144,14 @@ function SmallStepper({
   return (
     <div {...markers} className={['inline-flex items-center', className].filter(Boolean).join(' ')}>
       <Pressable
-        disabled={minusDisabled}
+        disabled={disabled}
+        aria-disabled={boundaryAriaDisabled(disabled, atMin)}
         onPress={onDecrement}
-        aria-label="减少"
+        aria-label={decreaseLabel}
         className="inline-flex w-24 shrink-0 items-center justify-center rounded-l-12"
         style={{ ...cellBase, ...overlap }}
       >
-        <Icon name="Minuses" size={12} className={iconColorClass(minusDisabled)} />
+        <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
       </Pressable>
       <div className="inline-flex shrink-0 items-center justify-center px-10 py-2" style={{ ...cellBase, ...overlap }}>
         <span aria-live="polite" aria-atomic="true" className="type-header-14 text-primary whitespace-nowrap select-none">
@@ -119,13 +159,14 @@ function SmallStepper({
         </span>
       </div>
       <Pressable
-        disabled={plusDisabled}
+        disabled={disabled}
+        aria-disabled={boundaryAriaDisabled(disabled, atMax)}
         onPress={onIncrement}
-        aria-label="增加"
+        aria-label={increaseLabel}
         className="inline-flex w-24 shrink-0 items-center justify-center rounded-r-12"
         style={cellBase}
       >
-        <Icon name="Pluses" size={12} className={iconColorClass(plusDisabled)} />
+        <Icon name="Pluses" size={12} className={iconColorClass(disabled || atMax)} />
       </Pressable>
     </div>
   )
@@ -136,24 +177,27 @@ function SmallStepper({
  * 禁用，见 rules.md）。ddds 本身没有内置 value/min/max（由外部状态驱动，见 步进器 rules.md），
  * 这里补齐受控/非受控与钳制语义（裁决 3）。
  */
-export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, className }: StepperProps) {
+export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, itemLabel, className }: StepperProps) {
   const [internal, setInternal] = useState(() => clampStepperValue(defaultValue ?? min, min, max))
   const isControlled = value !== undefined
   const current = clampStepperValue(isControlled ? value : internal, min, max)
-  const minusDisabled = disabled || current <= min
-  const plusDisabled = disabled || current >= max
+  const atMin = current <= min
+  const atMax = current >= max
 
   function commit(next: number): void {
     const clamped = clampStepperValue(next, min, max)
     if (clamped === current) return
     if (!isControlled) setInternal(clamped)
-    onChange?.(clamped)
+    onChange?.({ value: clamped })
   }
 
   const shared = {
     current,
-    minusDisabled,
-    plusDisabled,
+    disabled,
+    atMin,
+    atMax,
+    decreaseLabel: itemLabel ? `减少${itemLabel}数量` : '减少',
+    increaseLabel: itemLabel ? `增加${itemLabel}数量` : '增加',
     onDecrement: () => commit(current - step),
     onIncrement: () => commit(current + step),
     className,

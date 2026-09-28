@@ -32,7 +32,8 @@
 
 ## 关键 Props
 
-- **`value`/`defaultValue`/`onChange`**：受控/非受控数量（裁决 3），语义与 `QuantityControl` 一致。
+- **`value`/`defaultValue`/`onChange?({ value })`**：受控/非受控数量（裁决 3），语义与 `QuantityControl` 一致；对象参数、可选（CONVENTIONS.md §1/§3）。
+- **`itemLabel`**：可选的条目上下文（CONVENTIONS.md §5），让减/加号无障碍名称带上下文，如 `itemLabel="有机鸡蛋"` → "减少有机鸡蛋数量"/"增加有机鸡蛋数量"；不传时是"减少"/"增加"。
 - **`min`**：默认 `1`。ddds 本身没有内置最小值——步进器的四态由调用方通过 `状态` 这个字符串 prop 直接摆出来（`状态={count<=1?'无法减少':...}`），组件自己不做钳制。这里补上真正的钳制语义，`min` 默认取跟 `QuantityControl` 一致的 `1`（大多数「数量」场景不允许到 0）。
 - **`max`**：默认无上限。ddds 没有内置上限（示例用外部 `stock` 变量驱动），fix round 1 之前给过一个 `99` 的兜底默认值，但那是凭空发明、没有 ddds 依据的数字（业务场景的库存、人数上限千差万别，`99` 既不保守也不宽松，纯属巧合）；改成不设上限，行为上更接近 ddds「没有内置上限」这件事本身。业务场景需要上限（库存、人数上限等）时必须显式传入 `max`，组件不再替调用方兜底。
 - **`step`**：默认 `1`。
@@ -41,12 +42,13 @@
 ## 交互行为
 
 - 点击、聚焦后 Enter/Space 都能触发加减（原生 `Pressable`，见下方「决策：键盘模型」）。
-- 到达边界或整体 `disabled` 时，对应按钮原生 `disabled`，浏览器测试验证强制点击也不会触发 `onChange`。
+- 整体 `disabled` 时，两个按钮原生 `disabled`（从 Tab 顺序里整体消失，只读展示不需要再保留焦点），浏览器测试验证强制点击也不会触发 `onChange`。
+- 只到达 min/max 边界（整体没有 `disabled`）时，改用 `aria-disabled` 而不是原生 `disabled`（CONVENTIONS.md §4）：按钮仍然可聚焦、仍然是 Tab 顺序里的正常一员，点击/Enter/Space 仍会走到 `commit()`，只是钳制后与当前值相同直接返回、不触发 `onChange`——纯粹是视觉+`aria-disabled`表达"这次不生效"，不会像原生 `disabled` 那样在数量恰好到达边界的那一刻把聚焦在这个按钮上的焦点甩到 `document.body`。
 - 无长按连加（ddds 没有这个交互，裁决 5 YAGNI，不主动添加）。
 
 ## 决策：键盘模型——按钮是唯一的可聚焦目标，数字只读
 
-裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。ddds 的 `步进器.tsx` 无论大/小类型，数量都渲染成纯 `<span>{count}</span>`，从未支持输入。选第二种模式，做法与 `QuantityControl` 完全一致：数字不可交互，加减号是 `Pressable`，无障碍名称固定「减少」「增加」，数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
+裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。ddds 的 `步进器.tsx` 无论大/小类型，数量都渲染成纯 `<span>{count}</span>`，从未支持输入。选第二种模式，做法与 `QuantityControl` 完全一致：数字不可交互，加减号是 `Pressable`，无障碍名称默认「减少」「增加」（传 `itemLabel` 后变成"减少{itemLabel}数量"/"增加{itemLabel}数量"，CONVENTIONS.md §5），数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
 
 ## 决策：ddds 没有内置 value/min/max，这是本次新增的语义
 
@@ -70,10 +72,10 @@ ddds 的三格分段实现里，中间数字格的 `width:24` 和左右两格一
 
 ## 无障碍名称
 
-| 按钮 | aria-label |
-|------|-----------|
-| 减号 | 固定「减少」 |
-| 加号 | 固定「增加」 |
+| 按钮 | aria-label（默认，`itemLabel` 未传） | aria-label（`itemLabel="有机鸡蛋"`） |
+|------|-----------|-----------|
+| 减号 | 「减少」 | 「减少有机鸡蛋数量」 |
+| 加号 | 「增加」 | 「增加有机鸡蛋数量」 |
 
 ## 示例
 
@@ -81,10 +83,10 @@ ddds 的三格分段实现里，中间数字格的 `width:24` 和左右两格一
 import { Stepper } from '@ddmc-ds/ui'
 
 // 订单份量（大，非受控）
-<Stepper defaultValue={1} max={20} onChange={setQty} />
+<Stepper defaultValue={1} max={20} onChange={({ value }) => setQty(value)} />
 
-// 紧凑列表内嵌（小，受控，按库存钳制上限）
-<Stepper size="small" value={qty} max={product.stock} onChange={setQty} />
+// 紧凑列表内嵌（小，受控，按库存钳制上限，带条目上下文）
+<Stepper size="small" value={qty} max={product.stock} itemLabel={product.name} onChange={({ value }) => setQty(value)} />
 
 // 只读展示
 <Stepper size="small" value={order.qty} disabled />

@@ -64,22 +64,30 @@ describe('QuantityControl（SSR 渲染：controlled/uncontrolled 的展示值、
     expect(html).toContain('>1<')
   })
 
-  it('到达 min 时减号禁用，加号仍可用', () => {
+  it('到达 min 时减号 aria-disabled，加号不是——原生 disabled 会在焦点停在减号上时把焦点甩到 body（CONVENTIONS.md §4），改用 aria-disabled 保持可聚焦', () => {
     const html = renderToStaticMarkup(<QuantityControl value={1} min={1} onChange={() => {}} />)
-    expect(buttonAttrs(html, '减少')).toMatch(/\sdisabled(=""|\s|>)/)
-    expect(buttonAttrs(html, '增加')).not.toMatch(/\sdisabled(=""|\s|>)/)
+    expect(buttonAttrs(html, '减少')).toMatch(/aria-disabled="true"/)
+    expect(buttonAttrs(html, '减少')).not.toMatch(/\sdisabled(=""|\s|>)/)
+    expect(buttonAttrs(html, '增加')).not.toMatch(/aria-disabled="true"/)
   })
 
-  it('到达 max 时加号禁用，减号仍可用', () => {
+  it('到达 max 时加号 aria-disabled，减号不是', () => {
     const html = renderToStaticMarkup(<QuantityControl value={999} max={999} onChange={() => {}} />)
-    expect(buttonAttrs(html, '增加')).toMatch(/\sdisabled(=""|\s|>)/)
-    expect(buttonAttrs(html, '减少')).not.toMatch(/\sdisabled(=""|\s|>)/)
+    expect(buttonAttrs(html, '增加')).toMatch(/aria-disabled="true"/)
+    expect(buttonAttrs(html, '增加')).not.toMatch(/\sdisabled(=""|\s|>)/)
+    expect(buttonAttrs(html, '减少')).not.toMatch(/aria-disabled="true"/)
   })
 
-  it('默认 min=1、max=999（ddds「最小值 1」「数量最多 +999」）：中间值时两侧都不禁用', () => {
+  it('默认 min=1、max=999（ddds「最小值 1」「数量最多 +999」）：中间值时两侧都没有 aria-disabled', () => {
     const html = renderToStaticMarkup(<QuantityControl value={500} onChange={() => {}} />)
-    expect(buttonAttrs(html, '减少')).not.toMatch(/\sdisabled(=""|\s|>)/)
-    expect(buttonAttrs(html, '增加')).not.toMatch(/\sdisabled(=""|\s|>)/)
+    expect(buttonAttrs(html, '减少')).not.toMatch(/aria-disabled="true"/)
+    expect(buttonAttrs(html, '增加')).not.toMatch(/aria-disabled="true"/)
+  })
+
+  it('itemLabel 传入后减/加号无障碍名称带上下文', () => {
+    const html = renderToStaticMarkup(<QuantityControl value={3} itemLabel="有机鸡蛋" onChange={() => {}} />)
+    expect(html).toContain('aria-label="减少有机鸡蛋数量"')
+    expect(html).toContain('aria-label="增加有机鸡蛋数量"')
   })
 
   it('数量展示区带 aria-live="polite"，供屏幕阅读器在点击后播报变化后的值', () => {

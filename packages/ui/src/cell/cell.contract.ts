@@ -5,6 +5,9 @@ const TRAILING = ['default', 'button', 'switch', 'select-button'] as const
 const RADIO_STATES = ['unselected', 'selected', 'disabled'] as const
 const RADIO_THEMES = ['default', 'green-card'] as const
 
+/** CONVENTIONS.md §1：onSwitchChange 的载荷，对象参数，不是位置参数 */
+export const cellOnSwitchChangePayload = z.object({ checked: z.boolean().meta({ label: '切换后的新状态' }) })
+
 export const cellContract = defineContract({
   name: 'Cell',
   label: '列表行',
@@ -45,7 +48,12 @@ export const cellContract = defineContract({
   }),
   callbacks: [
     { name: 'onButtonPress', label: '按钮点击回调', description: '仅 trailing=button 时可能触发；整行同时有 onPress 时按钮降级为视觉标签，这个回调不会被调用（见 rules.md「Cell 交互结构」）' },
-    { name: 'onSwitchChange', label: '开关切换回调', description: '仅 trailing=switch 时触发，payload 是切换后的新状态（位置参数），对应 ddds 的 on开关Change' },
+    {
+      name: 'onSwitchChange',
+      label: '开关切换回调',
+      description: '仅 trailing=switch 时触发，对象参数 onSwitchChange({ checked })，对应 ddds 的 on开关Change',
+      payload: cellOnSwitchChangePayload,
+    },
     { name: 'onRadioPress', label: '单选按钮点击回调', description: '仅 trailing=select-button 时触发，radioState=disabled 时不触发，对应 ddds 的 on单选Click' },
     { name: 'onPress', label: '整行点击回调', description: 'trailing 是 switch/select-button 时不生效（那个控件自己是整行唯一的交互元素），其余情况下整行是唯一的交互元素时触发' },
   ],

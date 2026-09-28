@@ -55,7 +55,7 @@
   标题（裁决 2「an accessible name taken from the row title」）——开关本身不带文字，脱离行标题就
   没有名称。
 - **`trailing="select-button"`**：内部用 `<SelectButtonOption state={radioState} type={radioTheme}
-  onClick={onRadioPress} aria-label={title} />`，复用 `select-button/SelectButtonOption.tsx` 这个
+  onPress={onRadioPress} aria-label={title} />`，复用 `select-button/SelectButtonOption.tsx` 这个
   "预留给 Cell 的原子"（其 rules.md「组 API 决策」早就点名 Cell 是它的第一个真实消费方）。ddds
   `Cell.tsx:74-80` 的「单选按钮」分支：`<选择按钮 状态={单选状态} 类型={单选类型} />`，默认值分别是
   `Cell.tsx:53` 的「未选中」（`radioState` 默认 `unselected`）与 `Cell.tsx:54` 的「默认」
@@ -76,7 +76,7 @@
 - 分割线：行间 0.5px 描边，颜色与主标题左边界对齐（不通栏）；分组首尾不画线由外层容器控制
 - 分组圆角：由外层容器统一处理，`Cell` 自身直角
 - 右侧「按钮」型：用 `buttonText` + `onButtonPress`，内部固定用 `Button` 的 `medium`/`primary`
-- 右侧「开关」型：用 `switchChecked`（受控，默认 `false`）+ `onSwitchChange`，内部固定用 `Switch` 的 `medium` 尺寸
+- 右侧「开关」型：用 `switchChecked`（受控，默认 `false`）+ `onSwitchChange?({ checked })`（对象参数，CONVENTIONS.md §1），内部固定用 `Switch` 的 `medium` 尺寸
 - 右侧「单选按钮」型：用 `radioState`（默认 `unselected`）+ `radioTheme`（默认 `default`）+ `onRadioPress`；`radioState="disabled"` 时原生 `disabled`，不触发 `onRadioPress`
 - 行高/内边距：内容驱动（左右 9px、上下 12px），不强制固定行高
 
@@ -106,7 +106,7 @@ import { Cell } from '@ddmc-ds/ui'
   title="联系不上时允许放门口"
   trailing="switch"
   switchChecked={enabled}
-  onSwitchChange={setEnabled}
+  onSwitchChange={({ checked }) => setEnabled(checked)}
 />
 
 // 右侧单选按钮（地址列表，选中态由页面/业务层各自传入，见 select-button/rules.md「组 API 决策」）

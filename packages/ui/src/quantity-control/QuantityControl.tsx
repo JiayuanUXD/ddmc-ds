@@ -19,7 +19,10 @@ export interface QuantityControlProps {
   /** 步长，默认 1（ddds 没有长按连加，每次仅 ±1） */
   step?: number
   /** 数量发生真实变化时触发（到达边界、禁用时不触发） */
-  onChange?: (value: number) => void
+  onChange?: (payload: { value: number }) => void
+  /** 条目上下文（CONVENTIONS.md §5）：让减/加号的无障碍名称带上下文，如 itemLabel="有机鸡蛋" 时
+   * 默认名称变成"减少有机鸡蛋数量"/"增加有机鸡蛋数量"；不传时默认名称是"减少"/"增加" */
+  itemLabel?: string
   className?: string
 }
 
@@ -42,18 +45,20 @@ export function clampQuantity(value: number, min: number, max: number): number {
  * `circle-Minus` 图标自带的圆环代替描边，见 rules.md「决策」），到达 min 时禁用（不是变删除，
  * ddds 本身没有实现删除态，见 rules.md）；加号到达 max 时变灰禁用，图标始终是白色，与 ddds 一致。
  */
-export function QuantityControl({ value, defaultValue, min = 1, max = 999, step = 1, onChange, className }: QuantityControlProps) {
+export function QuantityControl({ value, defaultValue, min = 1, max = 999, step = 1, onChange, itemLabel, className }: QuantityControlProps) {
   const [internal, setInternal] = useState(() => clampQuantity(defaultValue ?? min, min, max))
   const isControlled = value !== undefined
   const current = clampQuantity(isControlled ? value : internal, min, max)
   const atMin = current <= min
   const atMax = current >= max
+  const decreaseLabel = itemLabel ? `减少${itemLabel}数量` : '减少'
+  const increaseLabel = itemLabel ? `增加${itemLabel}数量` : '增加'
 
   function commit(next: number): void {
     const clamped = clampQuantity(next, min, max)
     if (clamped === current) return
     if (!isControlled) setInternal(clamped)
-    onChange?.(clamped)
+    onChange?.({ value: clamped })
   }
 
   const buttonSizeStyle: CSSProperties = { width: vars.quantityControl.buttonSize, height: vars.quantityControl.buttonSize }
@@ -65,9 +70,9 @@ export function QuantityControl({ value, defaultValue, min = 1, max = 999, step 
       style={{ width: vars.quantityControl.width, height: vars.quantityControl.buttonSize }}
     >
       <Pressable
-        disabled={atMin}
+        aria-disabled={atMin || undefined}
         onPress={() => commit(current - step)}
-        aria-label="减少"
+        aria-label={decreaseLabel}
         className="relative inline-flex shrink-0 items-center justify-center"
         style={buttonSizeStyle}
       >
@@ -78,9 +83,9 @@ export function QuantityControl({ value, defaultValue, min = 1, max = 999, step 
         {current}
       </span>
       <Pressable
-        disabled={atMax}
+        aria-disabled={atMax || undefined}
         onPress={() => commit(current + step)}
-        aria-label="增加"
+        aria-label={increaseLabel}
         className="relative inline-flex shrink-0 items-center justify-center"
         style={buttonSizeStyle}
       >
