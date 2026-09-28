@@ -5,8 +5,15 @@
 - 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
-- 当前阶段：**阶段 3「基础组件」验收中，非完成**（方案：`docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md`；验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`）。
-  ui 层新增 20 个组件、契约从 v1 一次性迁移到 v2（事件带载荷、状态带中文名、回调与 props 分离、新增 `source`/如实标注的 `status` 字段）、工具改进（未知 Tailwind 类名检查 `TL_UNKNOWN`、清单改按契约 `source` 扫描、覆盖率归属改进）。ui 层 35 个契约里 **21 个 `stable`、14 个 `draft`**（直接核对每个契约的 `status` 字段得出，不是照抄某份报告的数字；组件清单见下方「阶段 3 组件清单与状态」，判定标准与逐条原因见验收记录 §3）；biz/blocks 层 14 个契约在本阶段一律保持 `draft`（业务组件与楼层验收留到阶段 4）。截图基准共 205 张（`packages/ui` 174、`packages/biz` 12、`packages/blocks` 19）。**与阶段 1/2 不同，本阶段验收记录之前没有跑最终评审 + final-fix 修复波**——`docs/superpowers/roadmap.md`「阶段 3 遗留到后续阶段的事项」与验收记录「待阶段末修复波处理」列出了已知的后续工作（P3-PARK-1/2/4、Swiper/ImageViewer/InfiniteScroll 转 stable 所需的证据、11 个阶段 1 组件缺 ddds 对照表等）。
+- 当前状态：**阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌），阶段 4/5 交由 Antigravity 接手**。接手请先读交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`，交接状态见 `docs/handoff/STATUS.md`。
+  阶段 3「基础组件」已于 2026-09-28 完成（方案 `docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md`；验收记录 `docs/superpowers/reports/2026-09-28-phase3-acceptance.md`，收尾部分见其 §11）：
+  - ui 层新增 20 个组件，契约迁移到 v2；
+  - 跨组件 API 约定 `packages/ui/CONVENTIONS.md`；
+  - 纯 CSS 触控热区工具类；
+  - 共享行为 hooks；
+  - token 路径的 node 端校验（`E_TOKEN_PATH`）。
+
+  ui 层 35 个契约中 **21 个 `stable`、14 个 `draft`**（以契约 `status` 字段为准，定义见 CONVENTIONS 第 9 节）；biz/blocks 层的契约仍为 `draft`，留给阶段 4。截图基准 206 张（ui 175、biz 12、blocks 19），测试 4004 个，商详导出 661 KB。
   阶段 0「普查与规范」的 Task 13–14（真实普查）仍阻塞在设计负责人提供 Figma 令牌上；候选组件识别本阶段也因此没有数据（代理普查的结构指纹没有产生候选，`governance/evidence/phase-3-candidates.md`），改用全链路 53 屏使用频次排序代替，真正的候选组件识别留到 REST 普查到位后。
   `pnpm governance check --phase 3` 会列出本阶段新增的 6 条待确认项（候选组件识别、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族是否回写 Figma、三处视觉归一化裁决是否推翻）；`--phase 2` 还有 5 条真正待确认 + 20 条代为决定待追认（其中 5 条候选阶梯本阶段已用最新普查数据重新代为决定）；`--phase 0`/`--phase 1` 的历史待确认项未变。四个阶段的详细清单见 `docs/superpowers/reports/2026-09-28-phase3-acceptance.md` §6、§10。
 

@@ -9,9 +9,9 @@
 | 0 普查与规范 | 总体方案 §9 | `plans/2026-09-24-phase0-census.md` | `.superpowers/sdd/2026-09-24-phase0-census/progress.md` | 代码任务 1–12、最终评审与修复完成（198 个测试）；2 处遗留问题并入阶段 1 Task 2；Task 13–14 待令牌 |
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
 | 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
-| 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | `.superpowers/sdd/2026-09-27-phase3-ui-components/progress.md`（git 忽略） | **验收中，非完成**（2026-09-28）：15 个任务（14 个实现/改造 + Task 15 治理与验收）；ui 层新增 20 个组件、契约迁移到 v2、工具改进（TL_UNKNOWN、清单按 source 扫描、覆盖率归属改进）；ui 层 35 个契约中 21 个 stable / 14 个 draft（直接核对契约 `status` 字段，见验收记录 §3）；截图基准 205 张（ui 174、biz 12、blocks 19）；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总、组件状态表、并行会话核对）；**与阶段 1/2 不同，本阶段验收记录之前没有跑最终评审 + final-fix 修复波**，见下方「阶段 3 遗留到后续阶段的事项」与验收记录「待阶段末修复波处理」 |
-| 4 业务组件与楼层 | 待写 | 待写 | — | 未开始 |
-| 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始 |
+| 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | （已完成，台账已清理；证据归档 `reports/2026-09-28-phase3-evidence/`） | **完成**（2026-09-28）：15 个任务 + 最终评审（opus）+ 修复波（Track A–F）+ 统一复审；ui 层 35 个契约（21 stable / 14 draft）；跨组件 API 约定 `packages/ui/CONVENTIONS.md`；4004 个测试；截图基准 206 张；商详导出 661 KB；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总 P3-R1…P3-R26，收尾见 §11） |
+| 4 业务组件与楼层 | 待写 | 待写 | — | 未开始；**交由 Antigravity 接手**（交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`，状态文件 `docs/handoff/STATUS.md`） |
+| 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始；交由 Antigravity 接手 |
 
 ## 等待设计负责人的事项
 
@@ -28,7 +28,8 @@
 
 ## 执行约定
 
-- 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。
+- **阶段 4 起由 Antigravity 执行**（设计负责人 2026-09-28 决定）：交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`（绑定规则、命令、下一步、阻塞项），状态文件 `docs/handoff/STATUS.md`（`STATUS: IN_PROGRESS|READY|BLOCKED`）。
+- 阶段 0–3 由 Claude Code 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。
 - 不用 `/usr/local/bin/timeout` 包装命令（x86_64，导致 Rosetta 与原生绑定错误）。
 - 阶段 1 在阶段 0 的真实普查完成前使用旧仓库取值作为「暂定」设计变量，阶段 2 用普查结果统一复核。
 
@@ -60,4 +61,5 @@
 | 待办（无固定阶段，建议阶段 3 末修复波或阶段 4 前） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft`（task-14-report.md 找过 `reports/2026-09-25-phase1-acceptance.md` 等阶段 1 文档，均只有命令输出记录和决策日志，没有按属性的对照表）——补齐这批对照表是让它们转 `stable` 的前提，工作量与阶段 3 每个新组件产出的对照表（`task-5-report.md`…`task-13b-report.md`）同一量级 |
 | 4（ProductCard） | `#FFFFFF@0.5` 缺货公告遮罩取值——阶段 2 代理普查曾把这个取值（节点 `22765:49778`）误归到 CartButton 的「黑夜」变体下，P3-R9 已确认该节点其实是商品卡「缺货公告」遮罩、与 CartButton 无关，随即删除了 CartButton 的黑夜变体与 `cart-button.night-overlay` 组件值；这个取值本身仍作为 `exception.insufficient-attribution-evidence` 的一条残留追踪，真正登记为设计变量要等阶段 4 实现 ProductCard 时按其自身的遮罩/禁用态需求处理 |
 | 5 | antd-mobile 封装组件延后到阶段 5（YAGNI，阶段方案 §2 的决定，`rules.antdWrappers` 待确认项也记录了这份名单）：日期选择、级联选择、选择器、下拉刷新、索引栏——等阶段 5 页面（提单选择时间、地址选择等）确实需要时再加 |
-| 阶段末修复波 | P3-PARK-1（文档站入口包体积预算随每个组件增长，`ComponentPage`/`TokensPage` 两个路由分包已超 500 KB，建议按组件拆分示例）；P3-PARK-2（分段筛选器「选中+可排序+默认顺序」状态缺截图基准，只有 SSR 结构测试）；P3-PARK-4（Cell 的 `switch`/`select-button` 尾部类型热区继承自 Switch/SelectButtonOption 既有设计，低于 44px，是否扩大热区待设计负责人取舍）。P3-PARK-3（status-bar.json 的错误结论）已由并行会话解决（`8332b32`、`be6e091`），不在此列 |
+| （已解决） | P3-PARK-1、P3-PARK-2、P3-PARK-4 已在阶段 3 修复波中解决（验收记录 §11）；P3-PARK-3 由并行会话解决（`8332b32`、`be6e091`） |
+| 4 | 文档站 `PreviewComponent` 仍一次性全量加载示例（非急切 glob 触发 `@vitest/mocker` 的 `wrapDynamicImport` 限制，见文件头注释），需要时再尝试；`componentMap` 与未合并分支 `claude/wonderful-dijkstra-30f80d` 的修正需手工协调（以其超集逻辑为准）；LocationBar「消息」图标无障碍名称写死；NoticeBar 关闭热区略超右内边距（若将来外层加 `overflow-hidden` 需复查）；`docs:build` 里 TokensPage 与全量图标懒加载分包超过 500 KB 的既有警告 |
