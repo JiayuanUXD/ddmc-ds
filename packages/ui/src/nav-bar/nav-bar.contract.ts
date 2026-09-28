@@ -1,15 +1,15 @@
 import { z } from 'zod'
 import { badgeDataSchema } from '../badge/badge.contract.js'
 import { defineContract } from '../contract/index.js'
+import { navBarMeta } from './nav-bar.meta.js'
 
 const LEFT_ACTIONS = ['back', 'close', 'none'] as const
 const APPEARANCES = ['standard', 'immersive'] as const
 
 export const navBarContract = defineContract({
-  name: 'NavBar',
+  ...navBarMeta,
   label: '标题栏',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '二级及以下页面顶部导航栏',
   source: 'packages/ui/src/nav-bar',

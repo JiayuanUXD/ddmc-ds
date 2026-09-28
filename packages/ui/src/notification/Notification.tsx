@@ -4,7 +4,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { notificationContract } from './notification.contract.js'
+import { notificationMeta } from './notification.meta.js'
 
 export type NotificationImportance = 'default' | 'general' | 'important'
 export type NotificationLeading = 'default' | 'icon' | 'tag'
@@ -58,7 +58,7 @@ const tagStyle: CSSProperties = {
   paddingBottom: vars.size['1'],
 }
 
-const markers = componentMarkers(notificationContract)
+const markers = componentMarkers(notificationMeta)
 
 /**
  * 页面顶部或模块内的单行提示条：固定展示、不打断用户操作（见 rules.md）。左侧修饰（图标/标签）

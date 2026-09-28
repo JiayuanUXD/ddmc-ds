@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { switchContract } from './switch.contract.js'
+import { switchMeta } from './switch.meta.js'
 
 export type SwitchSize = 'large' | 'medium' | 'small'
 
@@ -37,7 +37,7 @@ const SIZE_SPEC: Record<SwitchSize, SwitchSizeSpec> = {
   small: { width: vars.size['32'], height: vars.size['16'], thumbSize: vars.size['14'], thumbOffset: vars.size['1'], translateX: vars.size['16'] },
 }
 
-const markers = componentMarkers(switchContract)
+const markers = componentMarkers(switchMeta)
 
 /**
  * 开关类设置项：三种尺寸，`role="switch"` + `aria-checked`，Space/Enter 切换（原生 `<button>`

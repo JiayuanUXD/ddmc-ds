@@ -1,6 +1,6 @@
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { statusBarContract } from './status-bar.contract.js'
+import { statusBarMeta } from './status-bar.meta.js'
 
 export type StatusBarTheme = 'light' | 'dark'
 
@@ -45,7 +45,7 @@ function BatteryIcon({ color }: { color: string }) {
   )
 }
 
-const markers = componentMarkers(statusBarContract)
+const markers = componentMarkers(statusBarMeta)
 
 /**
  * iOS 状态栏 mockup：仅用于设计稿还原/预览截图，真实 App 内由系统渲染，不要在业务页面里使用。

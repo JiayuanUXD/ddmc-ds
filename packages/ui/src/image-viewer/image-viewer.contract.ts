@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { imageViewerMeta } from './image-viewer.meta.js'
 
 /** CONVENTIONS.md §1：onIndexChange 的载荷，对象参数，不是位置参数 */
 export const imageViewerOnIndexChangePayload = z.object({ index: z.number().meta({ label: '当前索引' }) })
 
 export const imageViewerContract = defineContract({
-  name: 'ImageViewer',
+  ...imageViewerMeta,
   label: '图片查看器',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '全屏查看一张或多张图片，支持缩放、左右切换、点击/Escape/关闭按钮退出',
   source: 'packages/ui/src/image-viewer',

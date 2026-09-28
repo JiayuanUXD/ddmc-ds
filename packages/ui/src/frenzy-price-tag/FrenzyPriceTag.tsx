@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { spaceToPx } from '../token-values.js'
-import { frenzyPriceTagContract } from './frenzy-price-tag.contract.js'
+import { frenzyPriceTagMeta } from './frenzy-price-tag.meta.js'
 
 export interface FrenzyPriceTagProps {
   /** 疯抢价格，如 "5.8" / "19.88" / "190.88"（只负责展示，不做数字格式化） */
@@ -14,7 +14,7 @@ export interface FrenzyPriceTagProps {
 // 不新增组件值——见 rules.md「ddds 对比」。
 const CHEVRON_INSET = spaceToPx('5')
 
-const markers = componentMarkers(frenzyPriceTagContract)
+const markers = componentMarkers(frenzyPriceTagMeta)
 
 /**
  * "今日疯抢"场次专属价格标签：左侧 ¥ 价格，右侧渐变红底"抢"角标。角标是 CSS `clip-path` 画出的

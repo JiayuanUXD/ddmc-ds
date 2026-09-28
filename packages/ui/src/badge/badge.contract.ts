@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { badgeMeta } from './badge.meta.js'
 
 const TYPES = ['count', 'dot', 'text'] as const
 const SIZES = ['large', 'small'] as const
@@ -18,10 +19,9 @@ export const badgeDataSchema = z.object({
 })
 
 export const badgeContract = defineContract({
-  name: 'Badge',
+  ...badgeMeta,
   label: '徽标',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '叠加在 icon、头像、商品图片角落的提示角标，绝对定位于父元素上',
   source: 'packages/ui/src/badge',

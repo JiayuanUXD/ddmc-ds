@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { productImageTagMeta } from './product-image-tag.meta.js'
 
 const TONES = ['pink', 'orange', 'yellow', 'green', 'red', 'gray'] as const
 
 export const productImageTagContract = defineContract({
-  name: 'ProductImageTag',
+  ...productImageTagMeta,
   label: '商品图标签-单',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '叠加在商品图片上的单个颜色底标签（角标、浮层文字）',
   source: 'packages/ui/src/product-image-tag',

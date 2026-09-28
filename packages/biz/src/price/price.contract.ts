@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '@ddmc-ds/ui/contracts'
+import { priceMeta } from './price.meta.js'
 
 export const priceContract = defineContract({
-  name: 'Price',
+  ...priceMeta,
   label: '价格',
   layer: 'biz',
-  version: '1.0.0',
   status: 'draft',
   summary: '商详首屏等处的 ¥整数.小数/单位 售价',
   source: 'packages/biz/src/price',

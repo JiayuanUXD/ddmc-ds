@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { couponCardContract } from './coupon-card.contract.js'
+import { couponCardMeta } from './coupon-card.meta.js'
 import expandArrow from './assets/expand-arrow.svg'
 import greenCardBadge from './assets/green-card-badge.svg'
 
@@ -112,7 +112,7 @@ function ButtonContent({ button, theme }: { button: CouponCardButton; theme: The
   }
 }
 
-const markers = componentMarkers(couponCardContract)
+const markers = componentMarkers(couponCardMeta)
 
 /**
  * 优惠券卡片：左侧面额区 + 右侧信息区 + 右侧按钮，颜色/渐变按 `type` 整体切换主题（见 rules.md）。

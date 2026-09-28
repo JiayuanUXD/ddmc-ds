@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { homeIndicatorMeta } from './home-indicator.meta.js'
 
 const MODES = ['light', 'dark'] as const
 
 export const homeIndicatorContract = defineContract({
-  name: 'HomeIndicator',
+  ...homeIndicatorMeta,
   label: '横条',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '页面底部 iOS 横条（Home Indicator），仅用于 mockup 还原真实手机页面效果',
   source: 'packages/ui/src/home-indicator',

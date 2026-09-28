@@ -3,7 +3,7 @@
 import { InfiniteScroll as AntdInfiniteScroll, useConfig } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { infiniteScrollContract } from './infinite-scroll.contract.js'
+import { infiniteScrollMeta } from './infinite-scroll.meta.js'
 
 export interface InfiniteScrollProps {
   /** 是否还有更多；false 时停止触发 loadMore，展示"没有更多了" */
@@ -12,7 +12,7 @@ export interface InfiniteScrollProps {
   loadMore: () => Promise<void>
 }
 
-const markers = componentMarkers(infiniteScrollContract)
+const markers = componentMarkers(infiniteScrollMeta)
 
 function StatusText({ hasMore, failed, retry }: { hasMore: boolean; failed: boolean; retry: () => void }) {
   // 加载失败不在本任务的裁决范围内（裁决 4 只要求"加载中…"/"没有更多了"两句），但 antd-mobile 的

@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
+import { noticeBarMeta } from './notice-bar.meta.js'
 
 const TYPES = ['general', 'important', 'green-card'] as const
 
 export const noticeBarContract = defineContract({
-  name: 'NoticeBar',
+  ...noticeBarMeta,
   label: '通知条',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '页面顶部通知条，传递系统消息、活动提醒、会员续费等信息',
   source: 'packages/ui/src/notice-bar',

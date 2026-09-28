@@ -10,7 +10,7 @@ import {
   checkPackageJsonDirection,
   extractDdmcImports,
 } from '../src/dependency.js'
-import { checkFileSet, findContractDirs, pascalCase } from '../src/file-set.js'
+import { checkFileSet, checkNoContractImportInComponent, findContractDirs, pascalCase } from '../src/file-set.js'
 import { checkUniqueNames } from '../src/unique-names.js'
 
 const createdDirs: string[] = []
@@ -64,23 +64,30 @@ describe('checkFileSet', () => {
     return dir
   }
 
-  it('component 类型：五个文件齐全时没有违规', () => {
-    const dir = makeDir('button', ['Button.tsx', 'button.contract.ts', 'button.demos.tsx', 'rules.md', 'index.ts'])
+  it('component 类型：六个文件齐全时没有违规（Track F：新增 <kebab>.meta.ts）', () => {
+    const dir = makeDir('button', ['Button.tsx', 'button.contract.ts', 'button.meta.ts', 'button.demos.tsx', 'rules.md', 'index.ts'])
     expect(checkFileSet(dir, 'component')).toEqual([])
   })
 
   it('component 类型：缺 rules.md 时报出这一个文件（RED：故意漏掉 rules.md）', () => {
-    const dir = makeDir('button', ['Button.tsx', 'button.contract.ts', 'button.demos.tsx', 'index.ts'])
+    const dir = makeDir('button', ['Button.tsx', 'button.contract.ts', 'button.meta.ts', 'button.demos.tsx', 'index.ts'])
     const violations = checkFileSet(dir, 'component')
     expect(violations).toHaveLength(1)
     expect(violations[0]!.message).toContain('rules.md')
+  })
+
+  it('component 类型：缺 <kebab>.meta.ts 时报出这一个文件（Track F，RED：故意漏掉 button.meta.ts）', () => {
+    const dir = makeDir('button', ['Button.tsx', 'button.contract.ts', 'button.demos.tsx', 'rules.md', 'index.ts'])
+    const violations = checkFileSet(dir, 'component')
+    expect(violations).toHaveLength(1)
+    expect(violations[0]!.message).toContain('button.meta.ts')
   })
 
   it('component 类型：一次缺多个文件时逐条报出', () => {
     const dir = makeDir('button', ['button.contract.ts'])
     const violations = checkFileSet(dir, 'component')
     expect(violations.map((v) => v.message).sort()).toEqual(
-      ['缺少文件 Button.tsx', '缺少文件 button.demos.tsx', '缺少文件 index.ts', '缺少文件 rules.md'].sort(),
+      ['缺少文件 Button.tsx', '缺少文件 button.demos.tsx', '缺少文件 button.meta.ts', '缺少文件 index.ts', '缺少文件 rules.md'].sort(),
     )
   })
 
@@ -97,9 +104,44 @@ describe('checkFileSet', () => {
   })
 
   it('允许额外文件（assets/、*.css 等）：不要求"只能有这些文件"', () => {
-    const dir = makeDir('sheet', ['Sheet.tsx', 'sheet.contract.ts', 'sheet.demos.tsx', 'rules.md', 'index.ts', 'sheet.css'])
+    const dir = makeDir('sheet', ['Sheet.tsx', 'sheet.contract.ts', 'sheet.meta.ts', 'sheet.demos.tsx', 'rules.md', 'index.ts', 'sheet.css'])
     mkdirSync(join(dir, 'assets'))
     expect(checkFileSet(dir, 'component')).toEqual([])
+  })
+})
+
+describe('checkNoContractImportInComponent', () => {
+  function makeComponentDir(kebab: string, pascal: string, tsxSource: string): string {
+    const root = mkTmp('structure-meta-import-')
+    const dir = join(root, kebab)
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, `${pascal}.tsx`), tsxSource)
+    return dir
+  }
+
+  it('component 类型：<Name>.tsx 只 import *.meta.js——没有违规', () => {
+    const dir = makeComponentDir('button', 'Button', "import { buttonMeta } from './button.meta.js'\nconst m = buttonMeta\n")
+    expect(checkNoContractImportInComponent(dir, 'component')).toEqual([])
+  })
+
+  it('component 类型：<Name>.tsx import 了同目录的 *.contract.js——报违规（Track F，RED：完整契约不该被组件实现 import）', () => {
+    const dir = makeComponentDir('button', 'Button', "import { buttonContract } from './button.contract.js'\nconst m = buttonContract\n")
+    const violations = checkNoContractImportInComponent(dir, 'component')
+    expect(violations).toHaveLength(1)
+    expect(violations[0]!.message).toContain('button.contract.ts')
+    expect(violations[0]!.message).toContain('button.meta.ts')
+  })
+
+  it('block 类型：不受这条约束（骨架/楼层的 index.tsx 需要完整契约）', () => {
+    const dir = makeComponentDir('promo-bar', 'PromoBar', "import { promoBarDef } from './promo-bar.contract.js'\n")
+    expect(checkNoContractImportInComponent(dir, 'block')).toEqual([])
+  })
+
+  it('<Name>.tsx 不存在时不报错（避免与 checkFileSet 的“缺文件”检查重复报同一个问题）', () => {
+    const root = mkTmp('structure-meta-import-missing-')
+    const dir = join(root, 'button')
+    mkdirSync(dir, { recursive: true })
+    expect(checkNoContractImportInComponent(dir, 'component')).toEqual([])
   })
 })
 

@@ -4,7 +4,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { noticeBarContract } from './notice-bar.contract.js'
+import { noticeBarMeta } from './notice-bar.meta.js'
 
 export type NoticeBarType = 'general' | 'important' | 'green-card'
 
@@ -56,7 +56,7 @@ const rowStyle: CSSProperties = {
   gap: vars.space['8'],
 }
 
-const markers = componentMarkers(noticeBarContract)
+const markers = componentMarkers(noticeBarMeta)
 
 const actionPillStyle: CSSProperties = {
   backgroundColor: vars.color.brand.default,

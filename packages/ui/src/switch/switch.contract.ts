@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { switchMeta } from './switch.meta.js'
 
 const SIZES = ['large', 'medium', 'small'] as const
 
@@ -7,10 +8,9 @@ const SIZES = ['large', 'medium', 'small'] as const
 export const switchOnChangePayload = z.object({ checked: z.boolean().meta({ label: '切换后的新状态' }) })
 
 export const switchContract = defineContract({
-  name: 'Switch',
+  ...switchMeta,
   label: '开关',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '开关类设置项，支持大/中/小三种尺寸',
   source: 'packages/ui/src/switch',

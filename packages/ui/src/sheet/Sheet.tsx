@@ -7,7 +7,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { sheetContract } from './sheet.contract.js'
+import { sheetMeta } from './sheet.meta.js'
 import './sheet.css'
 
 export type SheetHeight = 'auto' | 'max85'
@@ -35,7 +35,7 @@ export interface SheetProps extends SheetDataAttributes {
   children?: ReactNode
 }
 
-const markers = componentMarkers(sheetContract)
+const markers = componentMarkers(sheetMeta)
 
 /**
  * 半屏面板：封装 antd-mobile `Popup`（`position="bottom"`）。浮层挂载到 `DeviceProvider` 的

@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { titleTagMeta } from './title-tag.meta.js'
 
 const TYPES = ['frenzy', 'presale', 'new', 'trend', 'momSelect', 'dingdongPick', 'meiQiLin'] as const
 const SIZES = ['small', 'large'] as const
 
 export const titleTagContract = defineContract({
-  name: 'TitleTag',
+  ...titleTagMeta,
   label: '标题前标签',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '商品标题前的彩色业务标签（疯抢/预售等），颜色和文字业务锁定、不可分离',
   source: 'packages/ui/src/title-tag',

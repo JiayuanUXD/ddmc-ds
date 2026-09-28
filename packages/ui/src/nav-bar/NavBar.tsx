@@ -5,7 +5,7 @@ import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { navBarContract } from './nav-bar.contract.js'
+import { navBarMeta } from './nav-bar.meta.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
 export type NavBarAppearance = 'standard' | 'immersive'
@@ -32,7 +32,7 @@ export interface NavBarProps {
 
 const sideStyle: CSSProperties = { width: vars.navBar.sideWidth }
 
-const markers = componentMarkers(navBarContract)
+const markers = componentMarkers(navBarMeta)
 
 /**
  * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { selectButtonMeta } from './select-button.meta.js'
 
 const THEMES = ['default', 'green-card'] as const
 
@@ -32,10 +33,9 @@ const SLOT_OPTIONS = [
 ]
 
 export const selectButtonContract = defineContract({
-  name: 'SelectButton',
+  ...selectButtonMeta,
   label: '选择按钮',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '互斥单选场景的可访问选项组（地址、配送时段、规格），组内方向键导航',
   source: 'packages/ui/src/select-button',

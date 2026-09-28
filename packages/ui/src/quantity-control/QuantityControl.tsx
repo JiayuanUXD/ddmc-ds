@@ -5,7 +5,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { Squircle } from '../squircle/Squircle.js'
-import { quantityControlContract } from './quantity-control.contract.js'
+import { quantityControlMeta } from './quantity-control.meta.js'
 
 export interface QuantityControlProps {
   /** 数量（受控）：传入后组件不再维护内部状态，展示与增减都以它为准，钳制到 [min, max] */
@@ -26,7 +26,7 @@ export interface QuantityControlProps {
   className?: string
 }
 
-const markers = componentMarkers(quantityControlContract)
+const markers = componentMarkers(quantityControlMeta)
 
 /** 纯色叠层：铺满父容器，用于给 Squircle 裁切后的形状画一个组件值颜色（Squircle 本身不支持
  * `style`），复用 cart-button 的同名技巧（见 cart-button/CartButton.tsx 的 ColorFill 注释）。 */

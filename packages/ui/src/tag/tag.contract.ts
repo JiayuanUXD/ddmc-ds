@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract, tokenPathSchema } from '../contract/index.js'
+import { tagMeta } from './tag.meta.js'
 
 const VARIANTS = ['basic', 'solid', 'outline', 'dashed'] as const
 const COLORS = ['green', 'red', 'blue', 'neutral'] as const
@@ -21,10 +22,9 @@ const toneSchema = z.object({
 })
 
 export const tagContract = defineContract({
-  name: 'Tag',
+  ...tagMeta,
   label: '标签',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '行内文字标签，标注商品/菜谱的属性、状态、来源等信息',
   source: 'packages/ui/src/tag',

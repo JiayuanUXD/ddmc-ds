@@ -4,7 +4,7 @@ import { Icon } from '../icon/Icon.js'
 import { LayeredImage } from '../layered-image.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { WELFARE_LAYERS, WELFARE_STAMP_TOP_PERCENT } from './assets/layers.js'
-import { locationBarContract } from './location-bar.contract.js'
+import { locationBarMeta } from './location-bar.meta.js'
 
 export interface LocationBarProps {
   /** 收货地址文案。必填——Track C（fix-wave.md）之前有一个 ddds 示例默认值，调用方忘记传时会
@@ -25,7 +25,7 @@ export interface LocationBarProps {
 
 const DEFAULT_ADDRESS_PREFIX_LABEL = '收货地址：'
 
-const markers = componentMarkers(locationBarContract)
+const markers = componentMarkers(locationBarMeta)
 
 // 地址按钮自己没有显式 height（只靠 items-center 在整条 24px 高的根节点里居中），它的自然渲染高度
 // 由内部最高的子元素决定——地图图钉 Icon size=16（16px）、地址文字行高 16px（location-bar.address-text

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
+import { menuMeta } from './menu.meta.js'
 
 const menuItemSchema = z.object({
   key: z.string().meta({ label: '标识', description: '传给 onSelect 回调，用于识别选中了哪一项' }),
@@ -15,10 +16,9 @@ const menuItemSchema = z.object({
 export const menuOnSelectPayload = z.object({ key: z.string().meta({ label: '选中的菜单项标识' }) })
 
 export const menuContract = defineContract({
-  name: 'Menu',
+  ...menuMeta,
   label: '菜单',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '标题栏右上角更多按钮触发的弹出操作菜单，深色半透明背景，顶部三角箭头指向触发器',
   source: 'packages/ui/src/menu',

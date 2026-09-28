@@ -6,7 +6,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { spaceToPx } from '../token-values.js'
-import { segmentedFilterContract } from './segmented-filter.contract.js'
+import { segmentedFilterMeta } from './segmented-filter.meta.js'
 
 export type SortOrder = 'default' | 'ascending' | 'descending'
 
@@ -36,7 +36,7 @@ export interface SegmentedFilterProps {
   className?: string
 }
 
-const markers = componentMarkers(segmentedFilterContract)
+const markers = componentMarkers(segmentedFilterMeta)
 
 /** ddds 分段筛选器.tsx 第 48-49 行的排序循环：
  * `sortOrder === '默认' ? '升序' : sortOrder === '升序' ? '降序' : '默认'`。导出供单测直接验证。 */

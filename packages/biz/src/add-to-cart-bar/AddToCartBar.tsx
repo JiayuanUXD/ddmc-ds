@@ -3,7 +3,7 @@ import { vars } from '@ddmc-ds/tokens'
 import type { BadgeData } from '@ddmc-ds/ui'
 import { Badge, Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { addToCartBarContract } from './add-to-cart-bar.contract.js'
+import { addToCartBarMeta } from './add-to-cart-bar.meta.js'
 import aiIcon from './assets/ai.svg'
 
 export interface AddToCartBarProps {
@@ -37,7 +37,7 @@ const aiBadgeStyle: CSSProperties = {
   borderBottomLeftRadius: vars.radius['2'],
 }
 
-const markers = componentMarkers(addToCartBarContract)
+const markers = componentMarkers(addToCartBarMeta)
 
 /**
  * 商详底部固定操作栏：左侧购物车/收藏/AI 助手三个图标入口，右侧加入购物车主按钮（见 rules.md）。

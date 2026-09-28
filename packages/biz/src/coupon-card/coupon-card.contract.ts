@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '@ddmc-ds/ui/contracts'
+import { couponCardMeta } from './coupon-card.meta.js'
 
 const TYPES = ['member', 'regular'] as const
 const BUTTONS = ['use', 'claim', 'expand', 'none'] as const
 
 export const couponCardContract = defineContract({
-  name: 'CouponCard',
+  ...couponCardMeta,
   label: '优惠券卡片',
   layer: 'biz',
-  version: '1.0.0',
   status: 'draft',
   summary: '优惠面板、优惠券列表等展示一张可领取/可使用的优惠券',
   source: 'packages/biz/src/coupon-card',

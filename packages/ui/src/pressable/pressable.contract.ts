@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { pressableMeta } from './pressable.meta.js'
 
 export const pressableContract = defineContract({
-  name: 'Pressable',
+  ...pressableMeta,
   label: '可按压容器',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '把任意内容包装成原生可聚焦、可键盘操作的按钮，替代手写 span/div + role="button"',
   source: 'packages/ui/src/pressable',

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { badgeContract } from './badge.contract.js'
+import { badgeMeta } from './badge.meta.js'
 
 export type BadgeType = 'count' | 'dot' | 'text'
 export type BadgeSize = 'large' | 'small'
@@ -40,7 +40,7 @@ export interface BadgeProps {
   className?: string
 }
 
-const markers = componentMarkers(badgeContract)
+const markers = componentMarkers(badgeMeta)
 
 const BORDER_STYLE: CSSProperties = {
   borderWidth: vars.size['1'],

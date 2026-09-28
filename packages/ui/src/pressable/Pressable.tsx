@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { componentMarkers } from '../contract/index.js'
-import { pressableContract } from './pressable.contract.js'
+import { pressableMeta } from './pressable.meta.js'
 
 export interface PressableProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'children' | 'className' | 'style'> {
@@ -14,7 +14,7 @@ export interface PressableProps
   children?: ReactNode
 }
 
-const markers = componentMarkers(pressableContract)
+const markers = componentMarkers(pressableMeta)
 
 /**
  * 最小的可点击/可聚焦容器：内部就是原生 `<button type="button">`，样式完全空白，由调用方通过

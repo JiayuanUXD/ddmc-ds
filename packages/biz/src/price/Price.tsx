@@ -1,5 +1,5 @@
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { priceContract } from './price.contract.js'
+import { priceMeta } from './price.meta.js'
 
 export interface PriceProps {
   /** 价格数值字符串，如 "38.76"；组件内部按小数点拆分整数与小数 */
@@ -21,7 +21,7 @@ export function splitPrice(value: string): [string, string] {
   return i < 0 ? [value, ''] : [value.slice(0, i), value.slice(i)]
 }
 
-const markers = componentMarkers(priceContract)
+const markers = componentMarkers(priceMeta)
 
 /** 售价：¥ + 整数 + 小数 + 单位 + 灰色附加信息，整数与小数分开排版（见 rules.md）。 */
 export function Price({ value, unit, extra, className }: PriceProps) {

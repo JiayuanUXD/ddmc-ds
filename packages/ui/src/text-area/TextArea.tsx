@@ -4,7 +4,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { textAreaContract } from './text-area.contract.js'
+import { textAreaMeta } from './text-area.meta.js'
 
 export interface TextAreaProps {
   /** 受控值：传入后组件不再维护内部状态，需配合 onChange 使用 */
@@ -26,7 +26,7 @@ export interface TextAreaProps {
   className?: string
 }
 
-const markers = componentMarkers(textAreaContract)
+const markers = componentMarkers(textAreaMeta)
 
 const CLEAR_ICON_SIZE = 16
 

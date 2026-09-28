@@ -4,6 +4,7 @@
 // "样式参考"，不是现成组件搬运——详细取舍见 rules.md。
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { inputMeta } from './input.meta.js'
 
 const TYPES = ['text', 'search'] as const
 
@@ -11,10 +12,9 @@ const TYPES = ['text', 'search'] as const
 export const inputOnChangePayload = z.object({ value: z.string().meta({ label: '变化后的新值' }) })
 
 export const inputContract = defineContract({
-  name: 'Input',
+  ...inputMeta,
   label: '输入框',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '单行文本输入：受控/非受控、占位、清除按钮、禁用；text=矩形样式（默认），search=ddds 搜索栏白色圆角样式',
   source: 'packages/ui/src/input',

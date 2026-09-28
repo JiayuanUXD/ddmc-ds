@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { badgeDataSchema } from '../badge/badge.contract.js'
 import { defineContract } from '../contract/index.js'
+import { cartButtonMeta } from './cart-button.meta.js'
 
 const SIZES = ['large', 'medium', 'small'] as const
 // CONVENTIONS.md §6：不可选中不再是这个枚举的第三个成员，改成独立的 disabled 布尔值（见下方
@@ -8,10 +9,9 @@ const SIZES = ['large', 'medium', 'small'] as const
 const STATES = ['default', 'out-of-stock'] as const
 
 export const cartButtonContract = defineContract({
-  name: 'CartButton',
+  ...cartButtonMeta,
   label: '购物车按钮',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '商品卡片右下角的加购入口，首次加购场景专用',
   source: 'packages/ui/src/cart-button',

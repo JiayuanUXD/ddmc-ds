@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { quantityControlMeta } from './quantity-control.meta.js'
 
 /** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
 export const quantityControlOnChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
 
 export const quantityControlContract = defineContract({
-  name: 'QuantityControl',
+  ...quantityControlMeta,
   label: '加减号',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '购物车内已加购商品的数量调整控件，固定 69×22px',
   source: 'packages/ui/src/quantity-control',

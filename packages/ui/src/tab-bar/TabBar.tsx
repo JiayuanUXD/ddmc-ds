@@ -11,7 +11,7 @@ import type { IconName } from '../icon/names.js'
 import { LayeredImage, LayerImg } from '../layered-image.js'
 import { AI_CIRCLE_SRC, AI_TEXT_LAYER, TAB_ICON_ASSET_LAYERS } from './assets/layers.js'
 import type { TabBarIconAssetKey } from './assets/layers.js'
-import { tabBarContract } from './tab-bar.contract.js'
+import { tabBarMeta } from './tab-bar.meta.js'
 
 export type { TabBarIconAssetKey } from './assets/layers.js'
 
@@ -52,7 +52,7 @@ export interface TabBarProps {
   className?: string
 }
 
-const markers = componentMarkers(tabBarContract)
+const markers = componentMarkers(tabBarMeta)
 
 /** Track C（fix-wave.md）：与 tabs/Tabs.js、menu/Menu.js、select-button/SelectButton.js 共用同一份
  * 实现（`behavior/roving-focus.ts`）。重新导出只是为了保留既有的深路径导入

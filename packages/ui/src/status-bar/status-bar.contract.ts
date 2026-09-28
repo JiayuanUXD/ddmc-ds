@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { statusBarMeta } from './status-bar.meta.js'
 
 const THEMES = ['light', 'dark'] as const
 
 export const statusBarContract = defineContract({
-  name: 'StatusBar',
+  ...statusBarMeta,
   label: '状态栏',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '页面顶部 iOS 状态栏（时间 + 电量/信号图标），仅用于 mockup 还原真实手机页面效果',
   source: 'packages/ui/src/status-bar',

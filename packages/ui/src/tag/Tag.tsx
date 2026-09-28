@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { vars, type ColorTokenPath, type GradientTokenPath } from '@ddmc-ds/tokens'
 import { componentMarkers, resolveTokenVar } from '../contract/index.js'
 import { spaceToPx, type RadiusToken, type SpaceStep } from '../token-values.js'
-import { tagContract } from './tag.contract.js'
+import { tagMeta } from './tag.meta.js'
 
 export type TagVariant = 'basic' | 'solid' | 'outline' | 'dashed'
 export type TagColor = 'green' | 'red' | 'blue' | 'neutral'
@@ -94,7 +94,7 @@ function customToneStyle(tone: TagTone | undefined, gradient: GradientTokenPath 
   return style
 }
 
-const markers = componentMarkers(tagContract)
+const markers = componentMarkers(tagMeta)
 
 /** 行内文字标签：标注商品/菜谱的属性、状态、来源等信息（见 rules.md 的类型/颜色/尺寸选择规则）。 */
 export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, tone, gradient, children, className }: TagProps) {

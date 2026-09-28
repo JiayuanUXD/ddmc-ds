@@ -1,15 +1,15 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
+import { notificationMeta } from './notification.meta.js'
 
 const IMPORTANCES = ['default', 'general', 'important'] as const
 const LEADINGS = ['default', 'icon', 'tag'] as const
 
 export const notificationContract = defineContract({
-  name: 'Notification',
+  ...notificationMeta,
   label: '页内提示',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '页面顶部或模块内的单行提示条，不可换行、不打断用户操作',
   source: 'packages/ui/src/notification',

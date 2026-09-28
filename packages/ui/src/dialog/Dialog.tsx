@@ -26,7 +26,7 @@ import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
-import { dialogContract } from './dialog.contract.js'
+import { dialogMeta } from './dialog.meta.js'
 
 export type DialogActionTone = 'primary' | 'secondary' | 'danger'
 
@@ -82,7 +82,7 @@ const TONE_STYLE: Record<DialogActionTone, ToneStyle> = {
   danger: { textClassName: 'text-status-error', font: vars.dialog.buttonTextStrong },
 }
 
-const markers = componentMarkers(dialogContract)
+const markers = componentMarkers(dialogMeta)
 
 function stopPropagation(e: ReactMouseEvent): void {
   e.stopPropagation()

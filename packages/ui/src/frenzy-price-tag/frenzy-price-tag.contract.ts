@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { frenzyPriceTagMeta } from './frenzy-price-tag.meta.js'
 
 export const frenzyPriceTagContract = defineContract({
-  name: 'FrenzyPriceTag',
+  ...frenzyPriceTagMeta,
   label: '疯抢价标签',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '"今日疯抢"场次专属价格标签：渐变红底价格 + "抢"角标',
   source: 'packages/ui/src/frenzy-price-tag',

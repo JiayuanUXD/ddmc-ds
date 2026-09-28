@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { locationBarMeta } from './location-bar.meta.js'
 
 export const locationBarContract = defineContract({
-  name: 'LocationBar',
+  ...locationBarMeta,
   label: '定位',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应 ddds src/components/定位，不是楼层「定位栏」）',
   source: 'packages/ui/src/location-bar',

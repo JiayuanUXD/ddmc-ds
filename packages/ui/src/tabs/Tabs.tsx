@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
-import { tabsContract } from './tabs.contract.js'
+import { tabsMeta } from './tabs.meta.js'
 
 export type TabsOrientation = 'horizontal' | 'vertical'
 
@@ -31,7 +31,7 @@ export interface TabsProps {
   className?: string
 }
 
-const markers = componentMarkers(tabsContract)
+const markers = componentMarkers(tabsMeta)
 
 /** Track C（fix-wave.md）：与 tab-bar/TabBar.js、menu/Menu.js、select-button/SelectButton.js 共用
  * 同一份实现（`behavior/roving-focus.ts`），不再各自维护一份拷贝。这里重新导出只是为了保留既有的

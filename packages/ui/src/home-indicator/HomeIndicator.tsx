@@ -1,6 +1,6 @@
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
-import { homeIndicatorContract } from './home-indicator.contract.js'
+import { homeIndicatorMeta } from './home-indicator.meta.js'
 
 export type HomeIndicatorMode = 'light' | 'dark'
 
@@ -10,7 +10,7 @@ export interface HomeIndicatorProps {
   className?: string
 }
 
-const markers = componentMarkers(homeIndicatorContract)
+const markers = componentMarkers(homeIndicatorMeta)
 
 /**
  * iOS 底部横条 mockup：所有全屏页面底部都应包含，仅用于设计稿还原/文档站示例，

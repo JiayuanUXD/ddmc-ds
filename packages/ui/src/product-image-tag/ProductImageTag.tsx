@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { spaceToPx } from '../token-values.js'
-import { productImageTagContract } from './product-image-tag.contract.js'
+import { productImageTagMeta } from './product-image-tag.meta.js'
 
 export type ProductImageTagTone = 'pink' | 'orange' | 'yellow' | 'green' | 'red' | 'gray'
 
@@ -31,7 +31,7 @@ const TONE_SPEC: Record<ProductImageTagTone, ToneSpec> = {
   gray: { background: vars.color.bg.card, color: vars.productImageTag.textGray, borderColor: vars.productImageTag.borderGray },
 }
 
-const markers = componentMarkers(productImageTagContract)
+const markers = componentMarkers(productImageTagMeta)
 
 /**
  * 叠加在商品图片上的单个颜色底标签（角标、浮层文字）；见 rules.md 的色调选择规则。组件本身不定位，

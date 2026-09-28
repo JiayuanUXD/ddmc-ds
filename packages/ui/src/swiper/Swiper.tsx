@@ -8,7 +8,7 @@ import { Children, forwardRef, useImperativeHandle, useRef, useState } from 'rea
 import { Swiper as AntdSwiper } from 'antd-mobile'
 import type { SwiperRef as AntdSwiperRef } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
-import { swiperContract } from './swiper.contract.js'
+import { swiperMeta } from './swiper.meta.js'
 import './swiper.css'
 
 export interface SwiperProps {
@@ -39,7 +39,7 @@ export interface SwiperRef {
   swipePrev: () => void
 }
 
-const markers = componentMarkers(swiperContract)
+const markers = componentMarkers(swiperMeta)
 
 /**
  * 横向轮播容器：封装 antd-mobile `Swiper`。轮播语义（WAI-ARIA carousel pattern）与自动播放悬停/

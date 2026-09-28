@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '@ddmc-ds/ui/contracts'
+import { mindBeltMeta } from './mind-belt.meta.js'
 
 export const mindBeltContract = defineContract({
-  name: 'MindBelt',
+  ...mindBeltMeta,
   label: '心智腰封',
   layer: 'biz',
-  version: '1.0.0',
   status: 'draft',
   summary: '商品详情首屏卡片顶部的"品质之爱"心智条，右侧带专区入口',
   source: 'packages/biz/src/mind-belt',

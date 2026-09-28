@@ -7,7 +7,7 @@ import { Pressable } from '../pressable/Pressable.js'
 import { SelectButtonOption } from '../select-button/SelectButtonOption.js'
 import type { SelectButtonOptionState, SelectButtonTheme } from '../select-button/SelectButtonOption.js'
 import { Switch } from '../switch/Switch.js'
-import { cellContract } from './cell.contract.js'
+import { cellMeta } from './cell.meta.js'
 
 export type CellTrailing = 'default' | 'button' | 'switch' | 'select-button'
 
@@ -51,7 +51,7 @@ export interface CellProps {
 
 const dividerStyle: CSSProperties = { borderBottomWidth: vars.size['0-5'] }
 
-const markers = componentMarkers(cellContract)
+const markers = componentMarkers(cellMeta)
 
 /**
  * 通用列表行：地址列表、订单条目、设置项等场景的一行（见 rules.md）。

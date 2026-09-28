@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { badgeDataSchema, defineContract } from '@ddmc-ds/ui/contracts'
+import { addToCartBarMeta } from './add-to-cart-bar.meta.js'
 
 export const addToCartBarContract = defineContract({
-  name: 'AddToCartBar',
+  ...addToCartBarMeta,
   label: '加购栏',
   layer: 'biz',
-  version: '1.0.0',
   status: 'draft',
   summary: '商品详情页底部固定操作栏：购物车/收藏/AI 助手入口 + 加入购物车主按钮',
   source: 'packages/biz/src/add-to-cart-bar',

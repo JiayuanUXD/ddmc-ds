@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { swiperMeta } from './swiper.meta.js'
 
 /** CONVENTIONS.md §1：onIndexChange 的载荷，对象参数，不是位置参数 */
 export const swiperOnIndexChangePayload = z.object({ index: z.number().meta({ label: '当前索引' }) })
 
 export const swiperContract = defineContract({
-  name: 'Swiper',
+  ...swiperMeta,
   label: '轮播',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '横向轮播容器，用于首页头图 Banner、商详主图等多图/多卡片场景',
   source: 'packages/ui/src/swiper',

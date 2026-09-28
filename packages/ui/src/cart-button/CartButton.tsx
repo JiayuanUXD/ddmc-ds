@@ -6,7 +6,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { Squircle } from '../squircle/Squircle.js'
-import { cartButtonContract } from './cart-button.contract.js'
+import { cartButtonMeta } from './cart-button.meta.js'
 
 export type CartButtonSize = 'large' | 'medium' | 'small'
 /** CONVENTIONS.md §6：禁用态改用独立的 disabled 布尔值，不再是这个枚举的第三个成员——见下方
@@ -55,7 +55,7 @@ const ICON_COLOR_CLASS: Record<CartButtonState, string> = {
   'out-of-stock': 'icon-secondary',
 }
 
-const markers = componentMarkers(cartButtonContract)
+const markers = componentMarkers(cartButtonMeta)
 
 /** 纯色叠层：铺满父容器（需要父级是 Squircle 或已被 Squircle 裁切的容器），用于 Squircle 自身不支持
  * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状——`disabled` 的灰色填充、

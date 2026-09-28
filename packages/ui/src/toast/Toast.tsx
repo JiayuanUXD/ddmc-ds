@@ -4,7 +4,7 @@ import { Toast as AntdToast } from 'antd-mobile'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
-import { toastContract } from './toast.contract.js'
+import { toastMeta } from './toast.meta.js'
 import './toast.css'
 
 export interface ToastProps {
@@ -18,7 +18,7 @@ export interface ToastProps {
   onClose?: () => void
 }
 
-const markers = componentMarkers(toastContract)
+const markers = componentMarkers(toastMeta)
 
 /**
  * 声明式 Toast：只供示例/文档使用，内部转发到 `showToast` 同一套 antd-mobile `Toast.show`/`close`

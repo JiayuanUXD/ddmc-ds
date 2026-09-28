@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { segmentedFilterMeta } from './segmented-filter.meta.js'
 
 const ORDERS = ['default', 'ascending', 'descending'] as const
 
@@ -23,10 +24,9 @@ export const segmentedFilterValueSchema = z.object({
 })
 
 export const segmentedFilterContract = defineContract({
-  name: 'SegmentedFilter',
+  ...segmentedFilterMeta,
   label: '分段筛选器',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '列表页顶部的多维度筛选/排序条，等宽分段；可排序项在默认/升序/降序间循环切换，显示方向箭头',
   source: 'packages/ui/src/segmented-filter',

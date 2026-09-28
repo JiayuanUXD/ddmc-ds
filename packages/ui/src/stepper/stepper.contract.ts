@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { stepperMeta } from './stepper.meta.js'
 
 const SIZES = ['large', 'small'] as const
 
@@ -7,10 +8,9 @@ const SIZES = ['large', 'small'] as const
 export const stepperOnChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
 
 export const stepperContract = defineContract({
-  name: 'Stepper',
+  ...stepperMeta,
   label: '步进器',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '独立于购物车的通用数量输入，大/小两种类型',
   source: 'packages/ui/src/stepper',

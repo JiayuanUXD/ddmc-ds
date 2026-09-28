@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { componentMarkers } from '../contract/index.js'
-import { iconContract } from './icon.contract.js'
+import { iconMeta } from './icon.meta.js'
 import type { IconName } from './names.js'
 import { RAW_SVGS } from './raw-svgs.js'
 
@@ -64,7 +64,7 @@ const SIZE_CLASS: Record<IconSize, string> = {
   32: 'w-icon-32 h-icon-32',
 }
 
-const markers = componentMarkers(iconContract)
+const markers = componentMarkers(iconMeta)
 
 /**
  * 所有需要图标的场景必须使用这个组件，禁止内联 SVG 或引入第三方图标库（见 rules.md）。

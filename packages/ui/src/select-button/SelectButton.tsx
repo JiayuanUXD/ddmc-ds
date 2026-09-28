@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react'
 import { useState } from 'react'
 import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
-import { selectButtonContract } from './select-button.contract.js'
+import { selectButtonMeta } from './select-button.meta.js'
 import { SelectButtonMark } from './SelectButtonOption.js'
 import type { SelectButtonTheme } from './SelectButtonOption.js'
 
@@ -35,7 +35,7 @@ export interface SelectButtonProps {
   className?: string
 }
 
-const markers = componentMarkers(selectButtonContract)
+const markers = componentMarkers(selectButtonMeta)
 
 /** Track C（fix-wave.md）：与 tabs/Tabs.js、tab-bar/TabBar.js、menu/Menu.js 共用同一份实现
  * （`behavior/roving-focus.ts`）。重新导出只是为了保留既有的深路径导入

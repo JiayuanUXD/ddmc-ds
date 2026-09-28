@@ -7,6 +7,7 @@ import { ICON_NAMES } from '../icon/names.js'
 // 导入，可以安全地被这个契约文件（node-safe 的 @ddmc-ds/ui/contracts 入口会加载它）导入，见该文件
 // 顶部注释。
 import { ICON_ASSET_KEYS } from './assets/icon-asset-keys.js'
+import { tabBarMeta } from './tab-bar.meta.js'
 
 /** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
 export const tabBarOnChangePayload = z.object({ key: z.string().meta({ label: '选中的 tab 标识' }) })
@@ -57,10 +58,9 @@ const tabBarItemSchema = z.object({
 })
 
 export const tabBarContract = defineContract({
-  name: 'TabBar',
+  ...tabBarMeta,
   label: '底部导航',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '应用主框架底部 Tab Bar，全部一级页面共用',
   source: 'packages/ui/src/tab-bar',

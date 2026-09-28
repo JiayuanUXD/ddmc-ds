@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { priceTextTagMeta } from './price-text-tag.meta.js'
 
 const VARIANTS = ['pinkPrice', 'pinkText', 'redText'] as const
 
 export const priceTextTagContract = defineContract({
-  name: 'PriceTextTag',
+  ...priceTextTagMeta,
   label: '价格文字标签',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '"今日疯抢"场景中非标准疯抢价的特殊价格标签（尝鲜价、补贴价等）',
   source: 'packages/ui/src/price-text-tag',

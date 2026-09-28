@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { sheetMeta } from './sheet.meta.js'
 
 const HEIGHTS = ['auto', 'max85'] as const
 
 export const sheetContract = defineContract({
-  name: 'Sheet',
+  ...sheetMeta,
   label: '半屏面板',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '从底部滑出的半屏浮层，承载优惠面板等需要在页面内展示的滚动内容',
   source: 'packages/ui/src/sheet',

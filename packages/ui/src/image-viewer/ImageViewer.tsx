@@ -10,7 +10,7 @@ import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { imageViewerContract } from './image-viewer.contract.js'
+import { imageViewerMeta } from './image-viewer.meta.js'
 import './image-viewer.css'
 
 export interface ImageViewerProps {
@@ -37,7 +37,7 @@ export interface ImageViewerRef {
   swipeTo: (index: number) => void
 }
 
-const markers = componentMarkers(imageViewerContract)
+const markers = componentMarkers(imageViewerMeta)
 
 /** 容器内第一个可聚焦元素（本组件的关闭按钮就是容器内唯一一个） */
 function firstFocusable(container: HTMLElement | null): HTMLElement | null {

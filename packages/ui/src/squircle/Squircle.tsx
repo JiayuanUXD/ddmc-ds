@@ -4,7 +4,7 @@ import { componentMarkers } from '../contract/index.js'
 import { DEFAULT_SMOOTHING, radiusToPx } from '../token-values.js'
 import type { RadiusToken } from '../token-values.js'
 import { squirclePath } from './squircle-path.js'
-import { squircleContract } from './squircle.contract.js'
+import { squircleMeta } from './squircle.meta.js'
 
 export type { RadiusToken }
 
@@ -20,7 +20,7 @@ export interface SquircleProps {
 // SSR 时 useLayoutEffect 不会真的执行，但会打印警告；服务端渲染时退化为 useEffect（同样不执行），避免噪音
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-const markers = componentMarkers(squircleContract)
+const markers = componentMarkers(squircleMeta)
 
 /**
  * 平滑圆角容器：用 CSS `clip-path: path(...)` 按自身渲染尺寸裁切子内容（决策见 rules.md）。

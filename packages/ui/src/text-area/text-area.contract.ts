@@ -3,15 +3,15 @@
 // 沿用 Input（type="text"）同款处理，详细取舍见 rules.md。
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { textAreaMeta } from './text-area.meta.js'
 
 /** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
 export const textAreaOnChangePayload = z.object({ value: z.string().meta({ label: '变化后的新值' }) })
 
 export const textAreaContract = defineContract({
-  name: 'TextArea',
+  ...textAreaMeta,
   label: '多行输入',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '多行文本输入：受控/非受控、占位、清除按钮、字数统计（showCount+maxLength）、禁用',
   source: 'packages/ui/src/text-area',

@@ -2,16 +2,16 @@ import type { ReactNode } from 'react'
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { RADIUS_TOKEN_NAMES } from '../token-values.js'
+import { squircleMeta } from './squircle.meta.js'
 
 // TL_VALUES（阶段 2 任务 4 需求 3）只允许 packages/ui/src/token-values.ts 导入 values，
 // 这里改从它导出的 RADIUS_TOKEN_NAMES 取阶梯名单，不再自己 `import { values }`。
 const RADIUS_TOKENS = RADIUS_TOKEN_NAMES as [string, ...string[]]
 
 export const squircleContract = defineContract({
-  name: 'Squircle',
+  ...squircleMeta,
   label: '超椭圆',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '平滑圆角（iOS 连续圆角）容器，按自身渲染尺寸裁切子内容',
   source: 'packages/ui/src/squircle',

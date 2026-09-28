@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { spaceToPx } from '../token-values.js'
-import { priceTextTagContract } from './price-text-tag.contract.js'
+import { priceTextTagMeta } from './price-text-tag.meta.js'
 
 export type PriceTextTagVariant = 'pinkPrice' | 'pinkText' | 'redText'
 
@@ -18,7 +18,7 @@ export interface PriceTextTagProps {
   className?: string
 }
 
-const markers = componentMarkers(priceTextTagContract)
+const markers = componentMarkers(priceTextTagMeta)
 
 // pinkPrice/pinkText 共用的粉底色是 Figma 专属值 #FFEFEF，与 color.status.errorSubtle
 // （= color.red.50 = #FFF5F5，ΔE2000=2.61）足够接近，复用语义值而不单独登记组件值——与

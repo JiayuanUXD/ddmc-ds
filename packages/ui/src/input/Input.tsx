@@ -4,7 +4,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { inputContract } from './input.contract.js'
+import { inputMeta } from './input.meta.js'
 
 export type InputType = 'text' | 'search'
 
@@ -28,7 +28,7 @@ export interface InputProps {
   className?: string
 }
 
-const markers = componentMarkers(inputContract)
+const markers = componentMarkers(inputMeta)
 
 // type="search" 的圆角胶囊样式取自 ddds 搜索栏.tsx 第 25 行白色输入区（rounded-[16px]/bg-light-white，
 // light.white 精确等于 color.bg.card），高度取该组件计算出的整行高度 32px（第 25/34 行：内边距

@@ -4,14 +4,14 @@
 // 见 rules.md「决策：功能键图标」）。
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { keyboardMeta } from './keyboard.meta.js'
 
 const MODES = ['upper', 'lower', 'symbol'] as const
 
 export const keyboardContract = defineContract({
-  name: 'Keyboard',
+  ...keyboardMeta,
   label: '键盘',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '仅用于原型示意的 iOS 系统键盘弹出态 mockup，不是可输入的键盘（不响应点击/键入，没有可聚焦元素）',
   source: 'packages/ui/src/keyboard',

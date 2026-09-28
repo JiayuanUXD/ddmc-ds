@@ -3,7 +3,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { HomeIndicator } from '../home-indicator/HomeIndicator.js'
 import { Icon } from '../icon/Icon.js'
-import { keyboardContract } from './keyboard.contract.js'
+import { keyboardMeta } from './keyboard.meta.js'
 
 export type KeyboardMode = 'upper' | 'lower' | 'symbol'
 
@@ -18,7 +18,7 @@ export interface KeyboardProps {
 
 const DEFAULT_ARIA_LABEL = '键盘（示意）'
 
-const markers = componentMarkers(keyboardContract)
+const markers = componentMarkers(keyboardMeta)
 
 // 按键数据：ddds 键盘.tsx 第 15-23 行，逐字符原样保留。
 const UPPER_ROW_1 = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P']

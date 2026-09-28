@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { toastMeta } from './toast.meta.js'
 
 export const toastContract = defineContract({
-  name: 'Toast',
+  ...toastMeta,
   label: '轻提示',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '轻量非打断的操作反馈，居中浮于设备容器，自动消失',
   source: 'packages/ui/src/toast',

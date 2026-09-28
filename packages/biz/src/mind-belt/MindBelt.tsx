@@ -1,7 +1,7 @@
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { mindBeltContract } from './mind-belt.contract.js'
+import { mindBeltMeta } from './mind-belt.meta.js'
 import bg from './assets/bg.svg'
 import logo from './assets/logo.svg'
 
@@ -12,7 +12,7 @@ export interface MindBeltProps {
   className?: string
 }
 
-const markers = componentMarkers(mindBeltContract)
+const markers = componentMarkers(mindBeltMeta)
 
 /**
  * 商详首屏信息卡顶部的"品质之爱"心智腰封：紧贴卡片顶边，左侧品牌 logo，右侧心智专区入口（见 rules.md）。

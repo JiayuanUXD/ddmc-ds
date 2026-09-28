@@ -1,12 +1,12 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from './names.js'
+import { iconMeta } from './icon.meta.js'
 
 export const iconContract = defineContract({
-  name: 'Icon',
+  ...iconMeta,
   label: '图标',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '所有需要图标的场景必须使用的统一图标组件，按图标名与尺寸渲染内置 SVG',
   source: 'packages/ui/src/icon',

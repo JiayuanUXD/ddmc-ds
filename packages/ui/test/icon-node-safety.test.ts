@@ -47,14 +47,16 @@ describe('Icon 在没有 Vite 转换管线的纯 node 环境（如直接用 tsx 
       // 的临时产物，可以安全手动删除。
       const tmpRoot = mkdtempSync(join(packageRoot, 'test', 'tmp-icon-node-safety-'))
       try {
-        // 镜像 Icon.tsx 真实的相对导入结构（'../contract/index.js'、'./icon.contract.js'、
+        // 镜像 Icon.tsx 真实的相对导入结构（'../contract/index.js'、'./icon.meta.js'、
         // './names.js'），完全不用改写任何 import 路径；除了上面替换的那一行，其余都是原样复制的
-        // 当前提交源码。
+        // 当前提交源码。Track F：Icon.tsx 改成只从 icon.meta.ts 拿 componentMarkers 需要的
+        // name/version，不再 import 整份 icon.contract.ts（那份含 zod props/variants 等，只有
+        // 文档站/清单工具需要），因此这里不再需要复制 icon.contract.ts。
         mkdirSync(join(tmpRoot, 'icon'))
         mkdirSync(join(tmpRoot, 'contract'))
         writeFileSync(join(tmpRoot, 'icon/Icon.tsx'), patchedIconSource, 'utf8')
         for (const f of [
-          'icon/icon.contract.ts',
+          'icon/icon.meta.ts',
           'icon/names.ts',
           'contract/index.ts',
           'contract/define-contract.ts',

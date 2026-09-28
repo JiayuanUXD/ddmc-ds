@@ -14,7 +14,7 @@ import { useDeviceContainer } from '../device/index.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { MENU_ARROW_RIGHT_PX } from '../token-values.js'
-import { menuContract } from './menu.contract.js'
+import { menuMeta } from './menu.meta.js'
 
 export interface MenuItemData {
   /** 标识，原样回传给 onSelect */
@@ -41,7 +41,7 @@ export interface MenuProps {
   className?: string
 }
 
-const markers = componentMarkers(menuContract)
+const markers = componentMarkers(menuMeta)
 
 // 顶部偏移（fix round 1，P3-R18）：菜单出现在标题栏正下方 = 安全区高度 + 标题栏高度，两个加数都是
 // 已登记的设计变量（layout.safe-area.top、nav-bar.height），用 CSS calc() 相加取代之前单独登记的

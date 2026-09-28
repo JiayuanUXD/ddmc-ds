@@ -4,7 +4,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
-import { stepperContract } from './stepper.contract.js'
+import { stepperMeta } from './stepper.meta.js'
 
 export type StepperSize = 'large' | 'small'
 
@@ -31,7 +31,7 @@ export interface StepperProps {
   className?: string
 }
 
-const markers = componentMarkers(stepperContract)
+const markers = componentMarkers(stepperMeta)
 
 /** 把值钳制到 [min, max] 区间；导出供单测直接验证边界数学。与 quantity-control 的 clampQuantity
  * 逻辑相同但分别导出——两个组件目录相互独立，不为这一行数学建一个新的跨组件共享模块（见 rules.md）。 */

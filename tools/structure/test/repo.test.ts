@@ -24,7 +24,7 @@ import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import { globSync } from 'tinyglobby'
 import { describe, expect, it } from 'vitest'
 import { checkAntdMobileOnlyInUi, checkImportDirection, checkPackageJsonDirection } from '../src/dependency.js'
-import { checkFileSet, findContractDirs } from '../src/file-set.js'
+import { checkFileSet, checkNoContractImportInComponent, findContractDirs } from '../src/file-set.js'
 import { checkUniqueNames } from '../src/unique-names.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -39,7 +39,7 @@ describe('(a) 契约目录文件集齐全（架构方案 §5.2）', () => {
   })
 
   for (const dir of componentDirs) {
-    it(`组件目录 ${relative(REPO_ROOT, dir)} 五个文件齐全`, () => {
+    it(`组件目录 ${relative(REPO_ROOT, dir)} 六个文件齐全（Track F：新增 <kebab>.meta.ts）`, () => {
       expect(checkFileSet(dir, 'component')).toEqual([])
     })
   }
@@ -47,6 +47,16 @@ describe('(a) 契约目录文件集齐全（架构方案 §5.2）', () => {
   for (const dir of blockDirs) {
     it(`楼层/骨架目录 ${relative(REPO_ROOT, dir)} 四个文件齐全`, () => {
       expect(checkFileSet(dir, 'block')).toEqual([])
+    })
+  }
+
+  // Track F（final-review.md I3）：componentMarkers 需要的 name/version 应该从 <kebab>.meta.ts
+  // 拿，<Name>.tsx 不应该为此 import 同目录的完整契约（zod props/variants/states/callbacks 的
+  // 中文名与说明、jsonSchema）——那部分只有文档站/清单工具需要，不该被渲染路径的运行时 bundle
+  // 连带打包。block（楼层/骨架）的 index.tsx 不受这条约束，见 checkNoContractImportInComponent。
+  for (const dir of componentDirs) {
+    it(`组件目录 ${relative(REPO_ROOT, dir)} 的组件实现不 import 完整契约`, () => {
+      expect(checkNoContractImportInComponent(dir, 'component')).toEqual([])
     })
   }
 })

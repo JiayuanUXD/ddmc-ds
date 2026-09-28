@@ -3,7 +3,7 @@ import { cloneElement, isValidElement } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import type { IconProps } from '../icon/Icon.js'
-import { buttonContract } from './button.contract.js'
+import { buttonMeta } from './button.meta.js'
 
 export type ButtonVariant = 'primary' | 'secondary'
 export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small'
@@ -48,7 +48,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   secondary: 'border bg-transparent text-brand border-brand',
 }
 
-const markers = componentMarkers(buttonContract)
+const markers = componentMarkers(buttonMeta)
 
 function withIconSize(icon: ReactNode, size: 12 | 16): ReactNode {
   if (!isValidElement<IconProps>(icon)) return icon

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { dialogMeta } from './dialog.meta.js'
 
 const ACTION_TONES = ['primary', 'secondary', 'danger'] as const
 
@@ -17,10 +18,9 @@ const dialogActionSchema = z.object({
 export const dialogOnSelectPayload = z.object({ key: z.string().meta({ label: '选中的操作标识' }) })
 
 export const dialogContract = defineContract({
-  name: 'Dialog',
+  ...dialogMeta,
   label: '弹窗',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '需要用户确认/输入的全屏遮罩对话框，反馈/确认/输入三种结构',
   source: 'packages/ui/src/dialog',

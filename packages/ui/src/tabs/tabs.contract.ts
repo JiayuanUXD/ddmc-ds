@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { tabsMeta } from './tabs.meta.js'
 
 const ORIENTATIONS = ['horizontal', 'vertical'] as const
 
@@ -12,10 +13,9 @@ const tabsItemSchema = z.object({
 export const tabsOnChangePayload = z.object({ key: z.string().meta({ label: '选中的 tab 标识' }) })
 
 export const tabsContract = defineContract({
-  name: 'Tabs',
+  ...tabsMeta,
   label: '选项卡',
   layer: 'ui',
-  version: '1.0.0',
   status: 'stable',
   summary: '页面内容区域的 Tab 切换（商详的详情/参数/评价，分类页的分类切换）；自动激活：方向键/Home/End 移动焦点的同时切换选中并触发 onChange',
   source: 'packages/ui/src/tabs',

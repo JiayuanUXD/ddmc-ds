@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { spaceToPx } from '../token-values.js'
-import { titleTagContract } from './title-tag.contract.js'
+import { titleTagMeta } from './title-tag.meta.js'
 
 export type TitleTagType = 'frenzy' | 'presale' | 'new' | 'trend' | 'momSelect' | 'dingdongPick' | 'meiQiLin'
 export type TitleTagSize = 'small' | 'large'
@@ -40,7 +40,7 @@ const SIZE_SPEC: Record<TitleTagSize, { paddingX: number; paddingY: number; font
   large: { paddingX: spaceToPx('4'), paddingY: spaceToPx('2'), font: vars.titleTag.textLg },
 }
 
-const markers = componentMarkers(titleTagContract)
+const markers = componentMarkers(titleTagMeta)
 
 /** 商品标题前的彩色业务标签：颜色与文字由 `type` 锁定，不支持自定义文案（见 rules.md）。 */
 export function TitleTag({ type, size = 'small', className }: TitleTagProps) {

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { cellMeta } from './cell.meta.js'
 
 const TRAILING = ['default', 'button', 'switch', 'select-button'] as const
 const RADIO_STATES = ['unselected', 'selected', 'disabled'] as const
@@ -9,10 +10,9 @@ const RADIO_THEMES = ['default', 'green-card'] as const
 export const cellOnSwitchChangePayload = z.object({ checked: z.boolean().meta({ label: '切换后的新状态' }) })
 
 export const cellContract = defineContract({
-  name: 'Cell',
+  ...cellMeta,
   label: '列表行',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '通用设置/信息列表行（地址列表、订单条目、设置项）',
   source: 'packages/ui/src/cell',

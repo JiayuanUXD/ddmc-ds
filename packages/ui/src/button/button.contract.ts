@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
+import { buttonMeta } from './button.meta.js'
 
 const VARIANTS = ['primary', 'secondary'] as const
 const SIZES = ['xlarge', 'large', 'medium', 'small'] as const
 
 export const buttonContract = defineContract({
-  name: 'Button',
+  ...buttonMeta,
   label: '按钮',
   layer: 'ui',
-  version: '1.0.0',
   status: 'draft',
   summary: '页面或弹窗中需要用户触发主流程操作时使用的通用按钮',
   source: 'packages/ui/src/button',
