@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Popup } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer } from '../device/index.js'
 import { Pressable } from '../pressable/Pressable.js'
+import { spaceToPx, touchTargetExpansion } from '../token-values.js'
 import { sheetContract } from './sheet.contract.js'
 import './sheet.css'
 
@@ -31,6 +32,30 @@ export interface SheetProps extends SheetDataAttributes {
 }
 
 const markers = componentMarkers(sheetContract)
+
+// task-14-rulings.md 裁决 3：关闭按钮触控热区扩到 size.touch.min（44px），视觉不变——与 NoticeBar
+// 的关闭图标同一套技术（token-values.ts 的 touchTargetExpansion/spaceToPx，见 NoticeBar.tsx）：
+// padding 撑大可点击盒，等量负 margin 把参与布局的盒子抵消回原始尺寸，图标本身仍是 16px、位置不变。
+// 关闭图标是 `position:absolute; top:var(--space-18); right:var(--space-12)`（sheet.css
+// `.ddmc-sheet-close`）：四周对称各扩 14px 的话，右侧会超出 12px 的右边距 2px，超出的部分落在
+// `.ddmc-sheet-body` 的 `overflow-hidden` 裁切范围外——与 NoticeBar 处理"热区超出可用空间"同一个
+// 思路（task-9-report.md §3），右侧只扩到 12px 右边距为止，缺的 2px 补到左侧（左侧空间充裕，
+// 标题居中不会被这点扩展挤到）；上下两侧空间都够（标题栏高 54px，图标已经在其中垂直居中），
+// 不需要收缩，保持对称。
+const CLOSE_ICON_SIZE = 16
+const closeSlop = touchTargetExpansion(CLOSE_ICON_SIZE)
+const closeSlopRight = Math.min(closeSlop, spaceToPx('12'))
+const closeSlopLeft = 2 * closeSlop - closeSlopRight
+const closeHitAreaStyle: CSSProperties = {
+  paddingTop: closeSlop,
+  paddingBottom: closeSlop,
+  marginTop: -closeSlop,
+  marginBottom: -closeSlop,
+  paddingLeft: closeSlopLeft,
+  marginLeft: -closeSlopLeft,
+  paddingRight: closeSlopRight,
+  marginRight: -closeSlopRight,
+}
 
 /**
  * 半屏面板：封装 antd-mobile `Popup`（`position="bottom"`）。浮层挂载到 `DeviceProvider` 的
@@ -65,7 +90,7 @@ export function Sheet({ visible, title, height = 'auto', onClose, children, ...d
     >
       <div className="ddmc-sheet-header">
         {title != null && <span className="type-header-16 text-primary">{title}</span>}
-        <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close">
+        <Pressable aria-label="关闭" onPress={onClose} className="ddmc-sheet-close" style={closeHitAreaStyle}>
           <Icon name="Close" size={16} className="icon-tertiary" />
         </Pressable>
       </div>

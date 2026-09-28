@@ -137,6 +137,21 @@ describe('Sheet（半屏面板）', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
+  it('关闭按钮触控热区至少 44×44（task-14-rulings.md 裁决 3：视觉图标仍是 16px，靠 padding+负 margin 扩展热区，不改变截图）', async () => {
+    const onClose = vi.fn()
+    const screen = await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={onClose}>
+          <div>面板内容</div>
+        </Sheet>
+      </DeviceProvider>,
+    )
+
+    const rect = screen.getByRole('button', { name: '关闭' }).element().getBoundingClientRect()
+    expect(rect.width).toBeGreaterThanOrEqual(44)
+    expect(rect.height).toBeGreaterThanOrEqual(44)
+  })
+
   it('height="max85" 时面板高度约为设备容器高度的 85%', async () => {
     const onClose = vi.fn()
     await render(
