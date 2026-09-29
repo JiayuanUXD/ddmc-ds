@@ -1,5 +1,5 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/今日疯抢区/index.tsx`。
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const frenzyProductSchema = z.object({
@@ -49,9 +49,9 @@ export const homeTodayFrenzyDef = blockDef({
         subtitle: '金秋甜柚 低至¥2.8/个',
         flipCount: 3,
         products: [
-          { image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200', price: '7.8', originalPrice: '16.9' },
-          { image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=200', price: '12.8', originalPrice: '22.0' },
-          { image: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=200', price: '15.8', originalPrice: '28.0' },
+          { image: placeholderImage('菠菜卷', 200, 200), price: '7.8', originalPrice: '16.9' },
+          { image: placeholderImage('沙拉', 200, 200), price: '12.8', originalPrice: '22.0' },
+          { image: placeholderImage('三明治', 200, 200), price: '15.8', originalPrice: '28.0' },
         ],
       },
     },

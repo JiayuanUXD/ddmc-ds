@@ -126,6 +126,19 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
+async function ensureImagesLoaded(): Promise<void> {
+  const imgs = Array.from(document.querySelectorAll('img'))
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete) return Promise.resolve()
+      return new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true })
+        img.addEventListener('error', () => resolve(), { once: true })
+      })
+    }),
+  )
+}
+
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个契约的每一个示例，不是只截固定的
 // 第一个——原来单独为 coupon-card「会员券·已膨胀」加的一条用例现在被这个循环自然覆盖，不需要再
 // 单独写。Track E（final-review.md I8）：`demoSets` 现在从 `contracts` 派生，新契约自动被纳入。
@@ -140,6 +153,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
         // 没有显式宽度的子节点）。
         const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
         await ensurePriceFontLoaded()
+        await ensureImagesLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })
     }

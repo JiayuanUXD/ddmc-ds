@@ -1,5 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/灵魂菜谱/index.tsx`。
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const recipeSchema = z.object({
@@ -48,17 +49,17 @@ export const soulRecipeDef = blockDef({
         title: '灵魂菜谱',
         recipes: [
           {
-            cover: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=600',
+            cover: placeholderImage('菜谱封面', 600, 400),
             coverText: '清甜润燥',
             hasVideo: true,
-            ingredientImage: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=100',
+            ingredientImage: placeholderImage('灵魂食材', 100, 100),
             ingredientTag: '灵魂食材',
             quote: '秋冬喝一碗，暖胃又润燥',
             title: '白萝卜排骨养生汤',
             cookCount: 2380,
             duration: 45,
             difficulty: '简单',
-            authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64',
+            authorAvatar: placeholderImage('作者', 64, 64),
             authorName: '美食品鉴官小叮',
           },
         ],

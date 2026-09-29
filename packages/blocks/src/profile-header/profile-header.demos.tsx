@@ -1,4 +1,5 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileHeaderBlock } from './index.js'
 
@@ -11,7 +12,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '叮咚优质会员',
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
+          avatar: placeholderImage('会员头像', '#10B981', 120, 120),
           phone: '138****8888',
           memberType: 'green-card',
           memberTitle: '绿卡会员 · 尊享8大特权',
@@ -30,7 +31,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '叮咚新朋友',
-          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200',
+          avatar: placeholderImage('新用户', '#3B82F6', 120, 120),
           phone: '139****1234',
           memberType: 'regular',
           memberTitle: '开通绿卡会员 · 年省1280元',
@@ -49,7 +50,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '黑金尊享客户',
-          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200',
+          avatar: placeholderImage('黑金头像', '#D97706', 120, 120),
           phone: '136****9999',
           memberType: 'black-gold',
           memberTitle: '黑金会员 · 专属管家履约',

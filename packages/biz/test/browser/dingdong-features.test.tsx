@@ -1,12 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { DingdongFeatures } from '../../src/dingdong-features/DingdongFeatures.js'
 
 const mockTiles = [
-  { label: '有机蔬菜', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120' },
-  { label: '黑猪鲜肉', image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=120' },
-  { label: '深海鱼虾', image: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=120' },
+  { label: '有机蔬菜', image: placeholderImage('有机蔬菜', '#10B981', 120, 120) },
+  { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', '#EF4444', 120, 120) },
+  { label: '深海鱼虾', image: placeholderImage('深海鱼虾', '#3B82F6', 120, 120) },
 ]
 
 describe('DingdongFeatures 渲染与交互', () => {

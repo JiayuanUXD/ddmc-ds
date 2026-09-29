@@ -1,17 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { TodayFrenzy } from '../../src/today-frenzy/TodayFrenzy.js'
 
 const mockProducts = [
   {
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200',
+    image: placeholderImage('菠菜卷', '#10B981', 200, 200),
     price: '5.8',
     originalPrice: '26.9',
     tagType: 'frenzy' as const,
   },
   {
-    image: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?w=200',
+    image: placeholderImage('沙拉', '#F59E0B', 200, 200),
     price: '16.55',
     tagType: 'promo-text' as const,
     tagText: '尝鲜价¥16.55',

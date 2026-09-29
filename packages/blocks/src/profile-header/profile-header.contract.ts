@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const profileHeaderProps = z.object({
@@ -50,7 +51,7 @@ export const profileHeaderDef = blockDef({
       label: '绿卡会员',
       props: {
         nickname: '叮咚优质会员',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
+        avatar: placeholderImage('会员头像', 120, 120),
         phone: '138****8888',
         memberType: 'green-card',
         memberTitle: '绿卡会员 · 尊享8大特权',
@@ -63,7 +64,7 @@ export const profileHeaderDef = blockDef({
       label: '普通用户开卡引导',
       props: {
         nickname: '叮咚新朋友',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200',
+        avatar: placeholderImage('新用户', 120, 120),
         phone: '139****1234',
         memberType: 'regular',
         memberTitle: '开通绿卡会员 · 年省1280元',
@@ -76,7 +77,7 @@ export const profileHeaderDef = blockDef({
       label: '黑金会员',
       props: {
         nickname: '黑金尊享客户',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200',
+        avatar: placeholderImage('黑金头像', 120, 120),
         phone: '136****9999',
         memberType: 'black-gold',
         memberTitle: '黑金会员 · 专属管家履约',

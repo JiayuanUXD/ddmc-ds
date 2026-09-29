@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { defineContract } from '@ddmc-ds/ui/contracts'
+import { defineContract, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { dingdongFeaturesMeta } from './dingdong-features.meta.js'
 
 const tileSchema = z.object({
@@ -29,10 +29,10 @@ export const dingdongFeaturesContract = defineContract({
       props: {
         activityText: '天天赢免单',
         tiles: [
-          { label: '有机蔬菜', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120' },
-          { label: '黑猪鲜肉', image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=120' },
-          { label: '深海鱼虾', image: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=120' },
-          { label: '时令鲜果', image: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=120' },
+          { label: '有机蔬菜', image: placeholderImage('有机蔬菜', 120, 120) },
+          { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', 120, 120) },
+          { label: '深海鱼虾', image: placeholderImage('深海鱼虾', 120, 120) },
+          { label: '时令鲜果', image: placeholderImage('时令鲜果', 120, 120) },
         ],
       },
     },

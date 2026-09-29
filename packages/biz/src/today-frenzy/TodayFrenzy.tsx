@@ -4,7 +4,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { FrenzyPriceTag, PriceTextTag } from '@ddmc-ds/ui'
 import { ModuleTitle } from '../module-title/ModuleTitle.js'
 import { todayFrenzyMeta } from './today-frenzy.meta.js'
-import flipCardImg from './assets/image 118.svg'
+import flipCardImg from './assets/flip-card.svg'
 import btnFlipImg from './assets/btn-flip.png'
 
 export interface FrenzyProduct {

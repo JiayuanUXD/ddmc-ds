@@ -1,4 +1,5 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { homeBannerBlock } from './index.js'
 
@@ -9,7 +10,7 @@ export const demos: Demo[] = [
     render: () =>
       homeBannerBlock.render(
         {
-          image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800',
+          image: placeholderImage('生鲜特惠狂欢节', '#10B981', 800, 240),
           alt: '生鲜特惠狂欢节',
         },
         demoBlockContext('home-banner-demo'),

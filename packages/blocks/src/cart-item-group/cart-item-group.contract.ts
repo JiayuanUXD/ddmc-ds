@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const cartItemSchema = z.object({
@@ -79,7 +80,7 @@ export const cartItemGroupDef = blockDef({
             id: 'c1',
             title: '崇明生态草莓 500g 精装盒',
             spec: '500g/盒',
-            image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300',
+            image: placeholderImage('生态草莓', 300, 300),
             price: '29.90',
             originPrice: '38.00',
             quantity: 2,
@@ -90,7 +91,7 @@ export const cartItemGroupDef = blockDef({
             id: 'c2',
             title: '日日鲜冷藏鲜牛奶 950ml',
             spec: '950ml/瓶',
-            image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300',
+            image: placeholderImage('鲜牛奶', 300, 300),
             price: '12.80',
             quantity: 1,
             checked: true,
@@ -108,7 +109,7 @@ export const cartItemGroupDef = blockDef({
             id: 'c1',
             title: '崇明生态草莓 500g 精装盒',
             spec: '500g/盒',
-            image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300',
+            image: placeholderImage('生态草莓', 300, 300),
             price: '29.90',
             quantity: 1,
             checked: false,
@@ -118,7 +119,7 @@ export const cartItemGroupDef = blockDef({
           {
             id: 'e1',
             title: '鲜活小龙虾 1kg 尝鲜装',
-            image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300',
+            image: placeholderImage('小龙虾', 300, 300),
             price: '49.90',
             reason: '已售罄',
           },

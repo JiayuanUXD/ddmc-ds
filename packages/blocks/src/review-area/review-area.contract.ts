@@ -1,5 +1,5 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/评价区/index.tsx`。
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const reviewTagSchema = z.object({
@@ -73,7 +73,7 @@ export const reviewAreaDef = blockDef({
           { label: '包装好', count: 42 },
         ],
         review: {
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64',
+          avatar: placeholderImage('评价头像', 64, 64),
           nickname: '叮咚优质买家',
           memberYears: '3年',
           stars: 5,
@@ -83,8 +83,8 @@ export const reviewAreaDef = blockDef({
           ],
           content: '白萝卜非常新鲜，水分充足，炖汤特别清甜，家里老人小孩都很喜欢吃，包装完好无破损，送货速度非常快，下次还会继续回购！',
           images: [
-            'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200',
-            'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200',
+            placeholderImage('评价晒图1', 200, 200),
+            placeholderImage('评价晒图2', 200, 200),
           ],
           date: '2026-09-20',
           location: '上海',

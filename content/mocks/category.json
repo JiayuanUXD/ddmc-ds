@@ -40,7 +40,7 @@
         "title": "上海崇明本地茼蒿 200g",
         "price": "6.90",
         "unit": "/份",
-        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+        "image": { "$asset": "goods/信息流商品图/1.png" },
         "benefitPoint": "新鲜采摘｜无农残认证｜产地直发",
         "orderCount": "2.1万人已下单"
       },
@@ -50,7 +50,7 @@
         "price": "29.90",
         "originPrice": "35.00",
         "unit": "/盒",
-        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "image": { "$asset": "goods/信息流商品图/4.png" },
         "benefitPoint": "野生捕捞｜鲜活直达｜高蛋白低脂",
         "orderCount": "2.1万人已下单"
       },
@@ -59,7 +59,7 @@
         "title": "良芯匠人鲜嫩白馒头 4个装",
         "price": "8.80",
         "unit": "/袋",
-        "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=300",
+        "image": { "$asset": "goods/自有品牌/良芯匠人/01.png" },
         "benefitPoint": "无添加｜松软可口｜现做现发",
         "star": true
       },
@@ -69,7 +69,7 @@
         "price": "12.80",
         "originPrice": "14.00",
         "unit": "/袋",
-        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "image": { "$asset": "goods/自有品牌/良芯匠人/02.png" },
         "benefitPoint": "天然菠菜汁｜无添加色素"
       },
       {
@@ -77,7 +77,7 @@
         "title": "叮咚好食光轻食沙拉 350g",
         "price": "19.90",
         "unit": "/份",
-        "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300",
+        "image": { "$asset": "goods/自有品牌/叮咚好食光/01.png" },
         "benefitPoint": "低卡健康｜营养均衡｜即食方便",
         "orderCount": "5600人已下单"
       },
@@ -86,7 +86,7 @@
         "title": "叮咚好食光麻酱凉皮 250g",
         "price": "14.90",
         "unit": "/份",
-        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+        "image": { "$asset": "goods/自有品牌/叮咚好食光/02.png" },
         "benefitPoint": "手工制作｜酱香浓郁｜开袋即食"
       },
       {
@@ -94,7 +94,7 @@
         "title": "蔡长青手工蛋饺 约500g",
         "price": "38.80",
         "unit": "/袋",
-        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "image": { "$asset": "goods/自有品牌/蔡长青/01.png" },
         "benefitPoint": "现包现发｜猪肉馅心｜弹嫩蛋皮",
         "orderCount": "8900人已下单"
       }

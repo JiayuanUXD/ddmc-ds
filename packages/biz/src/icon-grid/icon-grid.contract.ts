@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { defineContract } from '@ddmc-ds/ui/contracts'
+import { defineContract, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { iconGridMeta } from './icon-grid.meta.js'
 
 const iconGridItemSchema = z.object({
@@ -33,11 +33,11 @@ export const iconGridContract = defineContract({
       props: {
         columns: 5,
         items: [
-          { id: '1', label: '新鲜蔬菜', icon: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120', badge: '热卖' },
-          { id: '2', label: '时令水果', icon: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=120' },
-          { id: '3', label: '肉禽蛋品', icon: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=120' },
-          { id: '4', label: '海鲜水产', icon: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=120' },
-          { id: '5', label: '乳品烘焙', icon: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=120' },
+          { id: '1', label: '新鲜蔬菜', icon: placeholderImage('新鲜蔬菜', 120, 120), badge: '热卖' },
+          { id: '2', label: '时令水果', icon: placeholderImage('时令水果', 120, 120) },
+          { id: '3', label: '肉禽蛋品', icon: placeholderImage('肉禽蛋品', 120, 120) },
+          { id: '4', label: '海鲜水产', icon: placeholderImage('海鲜水产', 120, 120) },
+          { id: '5', label: '乳品烘焙', icon: placeholderImage('乳品烘焙', 120, 120) },
         ],
       },
     },
@@ -49,11 +49,11 @@ export const iconGridContract = defineContract({
         activePage: 0,
         totalPages: 2,
         items: [
-          { id: '1', label: '新鲜蔬菜', icon: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120' },
-          { id: '2', label: '时令水果', icon: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=120' },
-          { id: '3', label: '肉禽蛋品', icon: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=120' },
-          { id: '4', label: '海鲜水产', icon: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=120' },
-          { id: '5', label: '乳品烘焙', icon: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=120' },
+          { id: '1', label: '新鲜蔬菜', icon: placeholderImage('新鲜蔬菜', 120, 120) },
+          { id: '2', label: '时令水果', icon: placeholderImage('时令水果', 120, 120) },
+          { id: '3', label: '肉禽蛋品', icon: placeholderImage('肉禽蛋品', 120, 120) },
+          { id: '4', label: '海鲜水产', icon: placeholderImage('海鲜水产', 120, 120) },
+          { id: '5', label: '乳品烘焙', icon: placeholderImage('乳品烘焙', 120, 120) },
         ],
       },
     },

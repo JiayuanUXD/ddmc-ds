@@ -1,4 +1,5 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { TodayFrenzy } from './TodayFrenzy.js'
 
 export const demos: Demo[] = [
@@ -15,19 +16,19 @@ export const demos: Demo[] = [
           subtitle="金秋甜柚 低至¥2.8/个"
           products={[
             {
-              image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200',
+              image: placeholderImage('菠菜卷', '#10B981', 200, 200),
               price: '5.8',
               originalPrice: '26.9',
               tagType: 'frenzy',
             },
             {
-              image: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?w=200',
+              image: placeholderImage('沙拉', '#F59E0B', 200, 200),
               price: '16.55',
               tagType: 'promo-text',
               tagText: '尝鲜价¥16.55',
             },
             {
-              image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200',
+              image: placeholderImage('三明治', '#EF4444', 200, 200),
               price: '99.9',
               tagType: 'subsidy-text',
               tagText: '补贴价¥99.9',

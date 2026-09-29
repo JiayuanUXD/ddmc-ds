@@ -1,7 +1,7 @@
 {
   "header": {
     "nickname": "叮咚优质会员",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
+    "avatar": { "$asset": "profile/profile/avatar.png" },
     "phone": "138****8888",
     "memberType": "green-card",
     "memberTitle": "绿卡会员 · 尊享8大特权",

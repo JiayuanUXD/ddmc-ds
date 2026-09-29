@@ -49,7 +49,7 @@ export async function compressImage(file: string, maxEdge: number, quality: numb
   const metadata = await resized.clone().metadata()
 
   if (await hasRealTransparency(resized, metadata.hasAlpha === true)) {
-    const buffer = await resized.clone().png().toBuffer()
+    const buffer = await resized.clone().png({ palette: true, quality, compressionLevel: 9 }).toBuffer()
     return `data:image/png;base64,${buffer.toString('base64')}`
   }
 

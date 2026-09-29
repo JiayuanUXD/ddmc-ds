@@ -1,5 +1,5 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/Banner/index.tsx`。
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const homeBannerProps = z.object({
@@ -25,7 +25,7 @@ export const homeBannerDef = blockDef({
       name: 'default',
       label: '默认横幅',
       props: {
-        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800',
+        image: placeholderImage('生鲜特惠狂欢节', 800, 240),
         alt: '生鲜特惠狂欢节',
       },
     },

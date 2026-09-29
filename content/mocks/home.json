@@ -2,32 +2,32 @@
   "features": {
     "activityText": "天天赢免单",
     "tiles": [
-      { "label": "寻味中国", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100" },
-      { "label": "有机汇", "image": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=100" },
-      { "label": "澳洲直达", "image": "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=100" },
-      { "label": "配料干净", "image": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=100" },
-      { "label": "减脂", "image": "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=100" }
+      { "label": "寻味中国", "image": { "$asset": "home/tab-img-1.png" } },
+      { "label": "有机汇", "image": { "$asset": "home/tab-img-2.png" } },
+      { "label": "澳洲直达", "image": { "$asset": "home/tab-img-3.png" } },
+      { "label": "配料干净", "image": { "$asset": "home/tab-img-4.png" } },
+      { "label": "减脂", "image": { "$asset": "home/tab-img-5.png" } }
     ]
   },
   "iconGrid": {
     "items": [
-      { "id": "1", "label": "菜豆制品", "icon": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100" },
-      { "id": "2", "label": "肉禽蛋", "icon": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=100" },
-      { "id": "3", "label": "水产海鲜", "icon": "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=100" },
-      { "id": "4", "label": "水果鲜花", "icon": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=100", "badge": "新" },
-      { "id": "5", "label": "速食冻品", "icon": "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=100" },
-      { "id": "6", "label": "粮油调味", "icon": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=100" },
-      { "id": "7", "label": "熟食卤味", "icon": "https://images.unsplash.com/photo-1544025162-d76694265947?w=100" },
-      { "id": "8", "label": "个护清洁", "icon": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=100" },
-      { "id": "9", "label": "快手菜", "icon": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100" },
-      { "id": "10", "label": "饮品烘焙", "icon": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=100" }
+      { "id": "1", "label": "菜豆制品", "icon": { "$asset": "category/normal/蔬菜豆制品.png" } },
+      { "id": "2", "label": "肉禽蛋", "icon": { "$asset": "category/normal/肉禽蛋.png" } },
+      { "id": "3", "label": "水产海鲜", "icon": { "$asset": "category/normal/水产海鲜.png" } },
+      { "id": "4", "label": "水果鲜花", "icon": { "$asset": "category/normal/水果鲜花.png" }, "badge": "新" },
+      { "id": "5", "label": "速食冻品", "icon": { "$asset": "category/normal/速食冻品.png" } },
+      { "id": "6", "label": "粮油调味", "icon": { "$asset": "category/normal/粮油调味.png" } },
+      { "id": "7", "label": "熟食卤味", "icon": { "$asset": "category/normal/熟食卤味.png" } },
+      { "id": "8", "label": "个护清洁", "icon": { "$asset": "category/normal/个护清洁.png" } },
+      { "id": "9", "label": "快手菜", "icon": { "$asset": "category/normal/快手菜.png" } },
+      { "id": "10", "label": "饮品烘焙", "icon": { "$asset": "category/normal/乳品烘焙.png" } }
     ],
     "columns": 5,
     "activePage": 0,
     "totalPages": 1
   },
   "banner": {
-    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800",
+    "image": { "$asset": "home/mask-group.png" },
     "alt": "生鲜特惠狂欢节"
   },
   "todayFrenzy": {
@@ -38,11 +38,11 @@
     "subtitle": "金秋甜柚 低至¥2.8/个",
     "flipCount": 3,
     "products": [
-      { "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200", "price": "7.8", "originalPrice": "16.9" },
-      { "image": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=200", "price": "12.8", "originalPrice": "22.0" },
-      { "image": "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=200", "price": "15.8", "originalPrice": "28.0" },
-      { "image": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=200", "price": "9.9", "originalPrice": "18.8" },
-      { "image": "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=200", "price": "6.5", "originalPrice": "14.9" }
+      { "image": { "$asset": "goods/自有品牌/良芯匠人/02.png" }, "price": "7.8", "originalPrice": "16.9" },
+      { "image": { "$asset": "goods/自有品牌/叮咚好食光/01.png" }, "price": "12.8", "originalPrice": "22.0" },
+      { "image": { "$asset": "goods/自有品牌/叮咚好食光/03.png" }, "price": "15.8", "originalPrice": "28.0" },
+      { "image": { "$asset": "goods/宝妈严选/04.png" }, "price": "9.9", "originalPrice": "18.8" },
+      { "image": { "$asset": "goods/自有品牌/蔡长青/01.png" }, "price": "6.5", "originalPrice": "14.9" }
     ]
   },
   "waterfall": {
@@ -53,7 +53,7 @@
         "price": "5.90",
         "unit": "/把",
         "benefitPoint": "叮咚基地｜当日采摘｜现摘现送",
-        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+        "image": { "$asset": "goods/信息流商品图/1.png" },
         "mktTags": [{ "type": "绿色底", "text": "今日达" }]
       },
       {
@@ -62,7 +62,7 @@
         "price": "29.90",
         "unit": "/盒",
         "benefitPoint": "乳山产地｜全批次检测",
-        "image": "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=300",
+        "image": { "$asset": "goods/信息流商品图/4.png" },
         "mktTags": [{ "type": "近N天低价", "text": "近14天低价" }]
       },
       {
@@ -71,7 +71,7 @@
         "price": "12.80",
         "unit": "/袋",
         "benefitPoint": "反复揉搓｜传统工艺",
-        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300",
+        "image": { "$asset": "goods/自有品牌/良芯匠人/01.png" },
         "mktTags": [{ "type": "省", "text": "省2.0元" }]
       },
       {
@@ -80,7 +80,7 @@
         "price": "9.90",
         "unit": "/份",
         "benefitPoint": "现做即食｜麻酱足料",
-        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "image": { "$asset": "goods/自有品牌/叮咚好食光/02.png" },
         "mktTags": [{ "type": "粉红底", "text": "限时抢" }]
       },
       {
@@ -89,7 +89,7 @@
         "price": "19.90",
         "unit": "/盒",
         "benefitPoint": "天然牛乳｜无添加",
-        "image": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=300",
+        "image": { "$asset": "goods/宝妈严选/01.png" },
         "mktTags": [{ "type": "绿色底", "text": "明日送达" }]
       },
       {
@@ -98,7 +98,7 @@
         "price": "38.80",
         "unit": "/盒",
         "benefitPoint": "智利进口｜粒粒饱满",
-        "image": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=300",
+        "image": { "$asset": "goods/紫/车厘子01.png" },
         "mktTags": [{ "type": "折", "text": "8折" }]
       }
     ]

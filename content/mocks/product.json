@@ -41,7 +41,7 @@
       { "label": "包装完好", "count": 142 }
     ],
     "review": {
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64",
+      "avatar": { "$asset": "product/评价头像.png" },
       "nickname": "优质买家小叮",
       "stars": 5,
       "tags": [
@@ -50,7 +50,7 @@
       ],
       "content": "白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别清甜，家里老人小孩都爱吃！",
       "images": [
-        "https://images.unsplash.com/photo-1547592180-85f173990554?w=200"
+        { "$asset": "product/评价图1.jpg" }
       ],
       "date": "2026-09-25",
       "spec": "有机白萝卜 500g/份",
@@ -72,17 +72,17 @@
     "title": "灵魂菜谱",
     "recipes": [
       {
-        "cover": "https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+        "cover": { "$asset": "product/菜谱封面-萝卜炖牛腩.jpg" },
         "coverText": "清甜润燥",
         "hasVideo": true,
-        "ingredientImage": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=100",
+        "ingredientImage": { "$asset": "product/灵魂食材-白萝卜.jpg" },
         "ingredientTag": "灵魂食材",
         "quote": "秋冬喝一碗，暖胃又润燥",
         "title": "白萝卜排骨养生汤",
         "cookCount": 2380,
         "duration": 45,
         "difficulty": "简单",
-        "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64",
+        "authorAvatar": { "$asset": "product/菜谱作者头像.png" },
         "authorName": "美食品鉴官小叮"
       }
     ]
@@ -131,8 +131,7 @@
       }
     ],
     "detailImages": [
-      "https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=750",
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=750"
+      { "$asset": "product/图文详情-长图.jpg" }
     ]
   }
 }

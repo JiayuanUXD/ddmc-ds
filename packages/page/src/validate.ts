@@ -95,6 +95,13 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   // `resolving`（final-fix D2）：当前展开链上的 $mock key，与 refs.ts 的 resolveRefs 用同一套
   // 循环检测——校验器与运行时对"什么算循环"必须给出一致的判断。
   const scanRefs = (value: unknown, path: PathSegment[], inAction = false, resolving: ReadonlySet<string> = new Set()): boolean => {
+    if (typeof value === 'string') {
+      if (value.startsWith('http://') || value.startsWith('https://')) {
+        err('E_REMOTE_ASSET', path, `禁止引用远程资产：${value}`, '页面与区块必须 100% 离线自闭环，请使用 content/assets 下的本地资产或 $asset 引用')
+        return false
+      }
+      return true
+    }
     const ref = refOf(value)
     if (ref) {
       if (ref.kind === '$mock') {

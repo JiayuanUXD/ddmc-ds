@@ -1,4 +1,5 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { richTextDetailBlock } from './index.js'
 
@@ -34,8 +35,8 @@ export const demos: Demo[] = [
             },
           ],
           detailImages: [
-            'https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=750',
-            'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=750',
+            placeholderImage('图文详情长图1', '#10B981', 750, 600),
+            placeholderImage('图文详情长图2', '#059669', 750, 600),
           ],
         },
         demoBlockContext('rich-text-detail-demo'),

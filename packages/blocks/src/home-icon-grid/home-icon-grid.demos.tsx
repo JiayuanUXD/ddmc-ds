@@ -1,4 +1,5 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { homeIconGridBlock } from './index.js'
 
@@ -10,11 +11,11 @@ export const demos: Demo[] = [
       homeIconGridBlock.render(
         {
           items: [
-            { id: '1', label: '菜豆制品', icon: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100' },
-            { id: '2', label: '肉禽蛋', icon: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=100' },
-            { id: '3', label: '水产海鲜', icon: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=100' },
-            { id: '4', label: '水果鲜花', icon: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=100', badge: '新' },
-            { id: '5', label: '速食冻品', icon: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=100' },
+            { id: '1', label: '菜豆制品', icon: placeholderImage('菜豆制品', '#10B981', 100, 100) },
+            { id: '2', label: '肉禽蛋', icon: placeholderImage('肉禽蛋', '#EF4444', 100, 100) },
+            { id: '3', label: '水产海鲜', icon: placeholderImage('水产海鲜', '#3B82F6', 100, 100) },
+            { id: '4', label: '水果鲜花', icon: placeholderImage('水果鲜花', '#F59E0B', 100, 100), badge: '新' },
+            { id: '5', label: '速食冻品', icon: placeholderImage('速食冻品', '#8B5CF6', 100, 100) },
           ],
           columns: 5,
           activePage: 0,

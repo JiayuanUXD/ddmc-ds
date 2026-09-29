@@ -18,6 +18,19 @@ async function countMissingIcons(page: Page): Promise<number> {
   return page.locator('[data-ddmc-icon-missing]').count()
 }
 
+async function assertAllImagesLoaded(page: Page, fileUrl: string): Promise<void> {
+  await page.route(/^https?:\/\//, (route) => route.abort('failed'))
+  await page.goto(fileUrl, { waitUntil: 'load' })
+  const images = page.locator('img')
+  const count = await images.count()
+  expect(count).toBeGreaterThan(0)
+  for (let i = 0; i < count; i++) {
+    const img = images.nth(i)
+    const naturalWidth = await img.evaluate((el: HTMLImageElement) => el.naturalWidth)
+    expect(naturalWidth).toBeGreaterThan(0)
+  }
+}
+
 describe('导出 product-detail（单文件 HTML）', () => {
   let outDir: string
   let fileUrl: string
@@ -184,6 +197,15 @@ describe('导出 product-detail（单文件 HTML）', () => {
       await page.close()
     }
   })
+
+  it('断网状态下（拦截全部外部请求）打开页面，所有 <img> 元素 naturalWidth > 0', async () => {
+    const page = await browser.newPage()
+    try {
+      await assertAllImagesLoaded(page, fileUrl)
+    } finally {
+      await page.close()
+    }
+  })
 })
 
 describe('导出 home（单文件 HTML）', () => {
@@ -242,6 +264,15 @@ describe('导出 home（单文件 HTML）', () => {
       await page.close()
     }
   })
+
+  it('断网状态下（拦截全部外部请求）打开页面，所有 <img> 元素 naturalWidth > 0', async () => {
+    const page = await browser.newPage()
+    try {
+      await assertAllImagesLoaded(page, fileUrl)
+    } finally {
+      await page.close()
+    }
+  })
 })
 
 describe.each([
@@ -296,6 +327,15 @@ describe.each([
         els.map((e) => e.getAttribute('data-ddmc-icon-missing')),
       )
       expect(missing).toEqual([])
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('断网状态下（拦截全部外部请求）打开页面，所有 <img> 元素 naturalWidth > 0', async () => {
+    const page = await browser.newPage()
+    try {
+      await assertAllImagesLoaded(page, fileUrl)
     } finally {
       await page.close()
     }

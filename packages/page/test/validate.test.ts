@@ -151,6 +151,7 @@ const content: ContentSource = {
     // final-fix D2 夹具：mock 数据内部嵌套引用
     nestedAsset: { count: 1, image: { $asset: 'ok.png' } },
     nestedAssetMissing: { count: 1, image: { $asset: 'missing.png' } },
+    remoteMock: { count: 1, image: 'https://example.com/pic.jpg' },
     cycleA: { $mock: 'cycleB' },
     cycleB: { $mock: 'cycleA' },
   },
@@ -1160,3 +1161,38 @@ describe('楼层条件显隐校验（entry.visible）', () => {
     expect(issue!.path).toBe('/slots/content/0/visible')
   })
 })
+
+describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
+  it('props 里的 http/https 字符串报 E_REMOTE_ASSET', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1, image: 'https://example.com/pic.png' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_REMOTE_ASSET')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/image')
+    expect(issue!.message).toContain('禁止引用远程资产')
+  })
+
+  it('mock 里的 http/https 字符串报 E_REMOTE_ASSET', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { $mock: 'remoteMock' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_REMOTE_ASSET')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/image')
+    expect(issue!.message).toContain('禁止引用远程资产')
+  })
+})
+

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { defineContract } from '@ddmc-ds/ui/contracts'
+import { defineContract, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { productCardMeta } from './product-card.meta.js'
 
 export const productCardContract = defineContract({
@@ -40,7 +40,7 @@ export const productCardContract = defineContract({
       label: '双列推荐',
       props: {
         layout: 'double-col',
-        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+        image: placeholderImage('特选有机草莓', 400, 400),
         title: '特选有机草莓 500g',
         price: '29.90',
         unit: '/盒',
@@ -53,7 +53,7 @@ export const productCardContract = defineContract({
       label: '单列搜索卡片',
       props: {
         layout: 'single-col',
-        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+        image: placeholderImage('金枕榴莲', 400, 400),
         title: '精选泰国金枕榴莲 1个装',
         price: '129.00',
         unit: '/个',
@@ -67,7 +67,7 @@ export const productCardContract = defineContract({
       label: '缺货售罄态',
       props: {
         layout: 'double-col',
-        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+        image: placeholderImage('特选有机草莓', 400, 400),
         title: '特选有机草莓 500g',
         price: '29.90',
         unit: '/盒',

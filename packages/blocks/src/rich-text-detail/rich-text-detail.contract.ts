@@ -1,5 +1,5 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/图文详情/index.tsx`。
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const productInfoValueSchema = z.object({
@@ -73,8 +73,8 @@ export const richTextDetailDef = blockDef({
           },
         ],
         detailImages: [
-          'https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=750',
-          'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=750',
+          placeholderImage('图文详情大图1', 750, 600),
+          placeholderImage('图文详情大图2', 750, 600),
         ],
       },
     },

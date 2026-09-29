@@ -57,6 +57,17 @@ export function analyzeHtml(html: string): HtmlBreakdown {
   return { totalBytes, jsBytes, cssBytes, imageBytes, imageCount: dataUris.length, otherBytes }
 }
 
+/** 拦截任何外部 HTTP/HTTPS 资源链接（C3 离线守卫） */
+export function assertNoRemoteAssets(html: string, pageId: string): void {
+  const matches = [...html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)["']|url\(["']?(https?:\/\/[^"')]+)["']?\)/gi)]
+  const badUrls = matches
+    .map((m) => m[1] ?? m[2])
+    .filter((url): url is string => Boolean(url && !url.startsWith('http://www.w3.org/') && !url.startsWith('https://react.dev/') && !url.startsWith('https://json-schema.org/')))
+  if (badUrls.length > 0) {
+    throw new Error(`页面「${pageId}」导出产物包含远程资源链接（${badUrls.join('、')}），不满足 100% 离线自闭环要求`)
+  }
+}
+
 export interface PageBuildResult {
   id: string
   title: string
@@ -116,6 +127,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
       build: { outDir: tmpDir, emptyOutDir: true },
     })
     const html = readFileSync(join(tmpDir, 'index.html'), 'utf8')
+    assertNoRemoteAssets(html, pageId)
     mkdirSync(outDir, { recursive: true })
     const file = join(outDir, `${pageId}.html`)
     writeFileSync(file, html)

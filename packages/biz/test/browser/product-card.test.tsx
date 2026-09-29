@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { ProductCard } from '../../src/product-card/ProductCard.js'
 
 describe('ProductCard 渲染与布局变体', () => {
   const mockProduct = {
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+    image: placeholderImage('特选有机草莓', '#10B981', 400, 400),
     title: '特选有机草莓 500g',
     price: '29.90',
     unit: '/盒',

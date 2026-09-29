@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const subCategoryItemSchema = z.object({
@@ -92,7 +93,7 @@ export const categoryViewDef = blockDef({
             title: '上海崇明本地茼蒿 200g',
             price: '6.90',
             unit: '/份',
-            image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300',
+            image: placeholderImage('茼蒿', 300, 300),
             benefitPoint: '新鲜采摘｜无农残认证',
             orderCount: '2.1万人已下单',
           },
@@ -101,7 +102,7 @@ export const categoryViewDef = blockDef({
             title: '大连鲜活生蚝 6颗/盒',
             price: '29.90',
             unit: '/盒',
-            image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300',
+            image: placeholderImage('生蚝', 300, 300),
             benefitPoint: '鲜活直达｜高蛋白低脂',
             originPrice: '35.00',
             star: true,

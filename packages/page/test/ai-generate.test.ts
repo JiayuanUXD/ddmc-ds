@@ -181,7 +181,7 @@ describe('AI 页面生成：轻量自愈循环 (Self-Healing Loop)', () => {
       {
         "id": "promoBanner",
         "type": "HomeBanner",
-        "props": { "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800", "alt": "丰收" }
+        "props": { "image": { "$asset": "home/mask-group.png" }, "alt": "丰收" }
       }
     ]
   }
