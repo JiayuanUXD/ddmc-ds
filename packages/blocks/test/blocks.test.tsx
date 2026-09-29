@@ -32,11 +32,13 @@ const BLOCK_NAMES = [
   'HomeTodayFrenzy',
   'HomeFeatures',
   'ProductWaterfall',
+  'CategoryHeader',
+  'CategoryView',
 ] as const
 
-describe('契约：全部 20 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 23 个契约', () => {
-    expect(contracts).toHaveLength(23)
+describe('契约：全部 22 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 25 个契约', () => {
+    expect(contracts).toHaveLength(25)
   })
 
   it('每个契约都带 jsonSchema', () => {

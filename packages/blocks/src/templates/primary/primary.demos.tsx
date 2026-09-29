@@ -1,15 +1,15 @@
-import type { ComponentDemo } from '@ddmc-ds/ui'
+import type { Demo } from '@ddmc-ds/ui'
 import { primaryTemplate } from './index.js'
 import { demoBlockContext } from '../../define.js'
 
-export const demos: ComponentDemo[] = [
+export const demos: Demo[] = [
   {
     name: 'home',
     label: '首页高亮态',
     render: () => {
       const ctx = demoBlockContext('primary-demo-home')
       return primaryTemplate.render(
-        { activeTab: 'home', header: 'none' },
+        { activeTab: 'home', header: 'none', statusBarTheme: 'dark', showTabBar: true },
         {
           content: (
             <div className="p-4 text-center text-sm text-text-sub">
@@ -27,7 +27,7 @@ export const demos: ComponentDemo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-category')
       return primaryTemplate.render(
-        { activeTab: 'category', header: 'standard' },
+        { activeTab: 'category', header: 'standard', statusBarTheme: 'dark', showTabBar: true },
         {
           content: (
             <div className="p-4 text-center text-sm text-text-sub">
@@ -45,7 +45,7 @@ export const demos: ComponentDemo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-cart')
       return primaryTemplate.render(
-        { activeTab: 'cart', header: 'standard', cartBadge: 5 },
+        { activeTab: 'cart', header: 'standard', statusBarTheme: 'dark', showTabBar: true, cartBadge: 5 },
         {
           content: (
             <div className="p-4 text-center text-sm text-text-sub">
@@ -63,7 +63,7 @@ export const demos: ComponentDemo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-mine')
       return primaryTemplate.render(
-        { activeTab: 'mine', header: 'standard' },
+        { activeTab: 'mine', header: 'standard', statusBarTheme: 'dark', showTabBar: true },
         {
           content: (
             <div className="p-4 text-center text-sm text-text-sub">

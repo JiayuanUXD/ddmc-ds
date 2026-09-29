@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "category",
+  "title": "分类",
+  "dsVersion": "0.1.0",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": "category",
+      "header": "none",
+      "cartBadge": 3
+    }
+  },
+  "vars": {
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "CategoryHeader",
+        "props": {
+          "$mock": "category.header"
+        },
+        "on": {
+          "searchPress": [{ "action": "navigate", "to": "搜索页" }],
+          "allPress": [{ "action": "toast", "text": "展开全部分类" }],
+          "categorySelect": [{ "action": "toast", "text": "已切换一级分类" }]
+        }
+      },
+      {
+        "id": "view",
+        "type": "CategoryView",
+        "props": {
+          "$mock": "category.view"
+        },
+        "on": {
+          "subCategoryChange": [{ "action": "toast", "text": "已切换二级分类" }],
+          "subTagChange": [{ "action": "toast", "text": "已切换三级标签" }],
+          "sortChange": [{ "action": "toast", "text": "排序已更新" }],
+          "productPress": [{ "action": "navigate", "to": "商品详情" }],
+          "cartAdd": [{ "action": "toast", "text": "已加入购物车" }]
+        }
+      }
+    ]
+  }
+}

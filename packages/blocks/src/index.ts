@@ -46,6 +46,10 @@ import { homeFeaturesBlock } from './home-features/index.js'
 import { demos as homeFeaturesDemos } from './home-features/home-features.demos.js'
 import { productWaterfallBlock } from './product-waterfall/index.js'
 import { demos as productWaterfallDemos } from './product-waterfall/product-waterfall.demos.js'
+import { categoryHeaderBlock } from './category-header/index.js'
+import { demos as categoryHeaderDemos } from './category-header/category-header.demos.js'
+import { categoryViewBlock } from './category-view/index.js'
+import { demos as categoryViewDemos } from './category-view/category-view.demos.js'
 
 export * from './contracts.js'
 
@@ -70,6 +74,8 @@ export {
   homeTodayFrenzyBlock,
   homeFeaturesBlock,
   productWaterfallBlock,
+  categoryHeaderBlock,
+  categoryViewBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -104,6 +110,8 @@ export const blocks: Record<string, Block<any>> = {
   HomeTodayFrenzy: homeTodayFrenzyBlock,
   HomeFeatures: homeFeaturesBlock,
   ProductWaterfall: productWaterfallBlock,
+  CategoryHeader: categoryHeaderBlock,
+  CategoryView: categoryViewBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -135,6 +143,8 @@ export const demos: Record<string, Demo[]> = {
   HomeTodayFrenzy: homeTodayFrenzyDemos,
   HomeFeatures: homeFeaturesDemos,
   ProductWaterfall: productWaterfallDemos,
+  CategoryHeader: categoryHeaderDemos,
+  CategoryView: categoryViewDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,

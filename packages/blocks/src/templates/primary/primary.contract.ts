@@ -6,15 +6,15 @@ export const tabChangeEventPayload = z.object({
 })
 
 export const primaryProps = z.object({
-  header: z.enum(['standard', 'immersive', 'none']).default('standard').meta({
+  header: z.enum(['standard', 'immersive', 'none']).optional().default('standard').meta({
     label: '头部样式',
     description: 'standard=顶部正常占位状态栏；immersive=状态栏绝对定位悬浮；none=无模板状态栏（由内容区头部楼层自行承接）',
   }),
-  statusBarTheme: z.enum(['light', 'dark']).default('dark').meta({
+  statusBarTheme: z.enum(['light', 'dark']).optional().default('dark').meta({
     label: '状态栏主题',
     description: 'light=白字反白（深色背景）；dark=黑字（浅色背景）',
   }),
-  activeTab: z.enum(['home', 'category', 'eat', 'rank', 'cart', 'mine']).default('home').meta({
+  activeTab: z.enum(['home', 'category', 'eat', 'rank', 'cart', 'mine']).optional().default('home').meta({
     label: '当前活跃 Tab',
     description: '对应底部 TabBar 选中的 tab key',
   }),
@@ -22,7 +22,7 @@ export const primaryProps = z.object({
     label: '购物车角标',
     description: '购物车 Tab 上显示的商品数量',
   }),
-  showTabBar: z.boolean().default(true).meta({
+  showTabBar: z.boolean().optional().default(true).meta({
     label: '显示底部导航栏',
     description: '是否显示常驻底部 TabBar',
   }),
@@ -48,3 +48,5 @@ export const primaryDef = templateDef({
     { name: 'mine', label: '我的态', props: { activeTab: 'mine', header: 'standard' } },
   ],
 })
+
+export default primaryDef

@@ -1,0 +1,103 @@
+{
+  "header": {
+    "searchPlaceholder": "请输入商品名称",
+    "selectedId": "seafood",
+    "categories": [
+      { "id": "veg", "label": "蔬菜豆制品" },
+      { "id": "meat", "label": "肉禽蛋" },
+      { "id": "seafood", "label": "水产海鲜" },
+      { "id": "fruit", "label": "水果鲜花" },
+      { "id": "dairy", "label": "乳品烘焙" },
+      { "id": "cooked", "label": "熟食卤味" },
+      { "id": "fast", "label": "快手菜" },
+      { "id": "frozen", "label": "速食冻品" },
+      { "id": "grain", "label": "粮油调味" },
+      { "id": "drinks", "label": "酒水饮料" },
+      { "id": "hotpot", "label": "火锅到家" },
+      { "id": "clean", "label": "个护清洁" }
+    ]
+  },
+  "view": {
+    "activeSubCategoryId": "fresh",
+    "subCategories": [
+      { "id": "rec", "name": "推荐" },
+      { "id": "fresh", "name": "新品" },
+      { "id": "live", "name": "活鲜" },
+      { "id": "crab", "name": "虾蟹" },
+      { "id": "shell", "name": "贝类" },
+      { "id": "fish", "name": "鱼类" },
+      { "id": "dry", "name": "海产干货" },
+      { "id": "cured", "name": "腌制熏制" },
+      { "id": "premium", "name": "高端海鲜" },
+      { "id": "sashimi", "name": "刺身" }
+    ],
+    "subTags": ["全部", "崇明好菜", "绿叶蔬菜", "土豆/培根", "番茄/瓜类"],
+    "activeSubTag": "全部",
+    "sort": "default",
+    "products": [
+      {
+        "id": "c1",
+        "title": "上海崇明本地茼蒿 200g",
+        "price": "6.90",
+        "unit": "/份",
+        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+        "benefitPoint": "新鲜采摘｜无农残认证｜产地直发",
+        "orderCount": "2.1万人已下单"
+      },
+      {
+        "id": "c2",
+        "title": "大连鲜活生蚝 6颗/盒",
+        "price": "29.90",
+        "originPrice": "35.00",
+        "unit": "/盒",
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "benefitPoint": "野生捕捞｜鲜活直达｜高蛋白低脂",
+        "orderCount": "2.1万人已下单"
+      },
+      {
+        "id": "c3",
+        "title": "良芯匠人鲜嫩白馒头 4个装",
+        "price": "8.80",
+        "unit": "/袋",
+        "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=300",
+        "benefitPoint": "无添加｜松软可口｜现做现发",
+        "star": true
+      },
+      {
+        "id": "c4",
+        "title": "良芯匠人菠菜花卷 4个装",
+        "price": "12.80",
+        "originPrice": "14.00",
+        "unit": "/袋",
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "benefitPoint": "天然菠菜汁｜无添加色素"
+      },
+      {
+        "id": "c5",
+        "title": "叮咚好食光轻食沙拉 350g",
+        "price": "19.90",
+        "unit": "/份",
+        "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300",
+        "benefitPoint": "低卡健康｜营养均衡｜即食方便",
+        "orderCount": "5600人已下单"
+      },
+      {
+        "id": "c6",
+        "title": "叮咚好食光麻酱凉皮 250g",
+        "price": "14.90",
+        "unit": "/份",
+        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+        "benefitPoint": "手工制作｜酱香浓郁｜开袋即食"
+      },
+      {
+        "id": "c7",
+        "title": "蔡长青手工蛋饺 约500g",
+        "price": "38.80",
+        "unit": "/袋",
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300",
+        "benefitPoint": "现包现发｜猪肉馅心｜弹嫩蛋皮",
+        "orderCount": "8900人已下单"
+      }
+    ]
+  }
+}

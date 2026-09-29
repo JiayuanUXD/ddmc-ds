@@ -15,6 +15,8 @@
 import type { ZodRawShape } from 'zod'
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contract.js'
+import { categoryHeaderDef } from './category-header/category-header.contract.js'
+import { categoryViewDef } from './category-view/category-view.contract.js'
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
 import { faqDef } from './faq/faq.contract.js'
@@ -62,6 +64,8 @@ export const homeIconGridContract = defineBlockContract(homeIconGridDef)
 export const homeTodayFrenzyContract = defineBlockContract(homeTodayFrenzyDef)
 export const homeFeaturesContract = defineBlockContract(homeFeaturesDef)
 export const productWaterfallContract = defineBlockContract(productWaterfallDef)
+export const categoryHeaderContract = defineBlockContract(categoryHeaderDef)
+export const categoryViewContract = defineBlockContract(categoryViewDef)
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -89,6 +93,8 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   HomeTodayFrenzy: homeTodayFrenzyContract,
   HomeFeatures: homeFeaturesContract,
   ProductWaterfall: productWaterfallContract,
+  CategoryHeader: categoryHeaderContract,
+  CategoryView: categoryViewContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */
