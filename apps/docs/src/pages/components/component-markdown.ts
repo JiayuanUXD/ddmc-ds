@@ -21,7 +21,7 @@ export interface ComponentMarkdownInput {
   status: string
   summary: string
   layer: Layer
-  /** 骨架：layer 仍是 block，但在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type */
+  /** 骨架：layer 仍是 block，但写在页面配置的 template 字段里（页面顶层，或浮层的 overlays.<名>.template），不是插槽里的楼层 type */
   isTemplate?: boolean
   /** 楼层、骨架在 content/pages 里的真实用法（构建期索引），页面「用法」一节用的是同一份；没有页面在用就没有 */
   usage?: BlockUsage
@@ -62,14 +62,27 @@ function cell(text: string): string {
   return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 }
 
-/** 「用法」一节的正文：ui、biz 是引入代码；楼层、骨架有真实用例就给页面配置里的那一段和出处，没有就按层给写法提示。 */
+/** 真实用例写在页面配置的哪里：照用例实际所在的位置说。页面顶层的 template 是页面自己的骨架，浮层的 overlays.<名>.template 是浮层自己的骨架（如 sheet），写错地方整页就变成了浮层 */
+function placeOf(where: BlockUsage['where']): string {
+  switch (where.kind) {
+    case 'page-template':
+      return '页面配置顶层的 `template` 字段'
+    case 'overlay-template':
+      return `页面配置的 \`overlays.${where.overlay}.template\` 字段（浮层自己的骨架）`
+    case 'block':
+      return '页面配置的插槽（`slots`）'
+  }
+}
+
+/** 「用法」一节的正文：ui、biz 是引入代码；楼层、骨架有真实用例就给页面配置里的那一段、它写在哪里和出处，没有就按层给写法提示。 */
 function usageLines(input: ComponentMarkdownInput): string[] {
   const line = importLine(input.name, input.layer)
   if (line) return ['```tsx', line, '```', '']
-  const where = input.isTemplate ? '页面配置顶层的 `template` 字段' : '页面配置的插槽（`slots`）'
-  if (input.usage) return [`在${where}里这样写：`, '', '```json', input.usage.snippet, '```', '', `出处：\`${input.usage.file}\``, '']
-  // 骨架的注册名（primary、secondary……）在构建期才有，这里拿不到，不编造
-  if (input.isTemplate) return ['骨架不是楼层：写在页面配置顶层的 `template` 字段里，形如 `"template": { "type": "<骨架的注册名>", "props": { … } }`，参数见下表。', '']
+  if (input.usage) return [`在${placeOf(input.usage.where)}里这样写：`, '', '```json', input.usage.snippet, '```', '', `出处：\`${input.usage.file}\``, '']
+  // 骨架的注册名（primary、secondary……）在构建期才有，这里拿不到，不编造；没有用例就不知道它在哪一处，两处都说
+  if (input.isTemplate) {
+    return ['骨架不是楼层：写在页面配置的 `template` 字段里（页面顶层的 `template`，或浮层的 `overlays.<名>.template`），形如 `"template": { "type": "<骨架的注册名>", "props": { … } }`，参数见下表。', '']
+  }
   return [`在页面配置里写 \`"type": "${input.name}"\`，参数见下表。`, '']
 }
 

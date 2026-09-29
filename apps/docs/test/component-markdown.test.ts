@@ -1,4 +1,7 @@
 // 「复制为 Markdown」（方案 §5.2）：把组件说明拼成 Markdown，方便贴给 AI；以及与参数表共用的参数格式化。
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { loadBlockUsage, loadContractDetail, loadRulesMd } from '../src/data/component-loaders.js'
 import { allContracts, isTemplateContract } from '../src/data/contracts.js'
@@ -6,6 +9,8 @@ import { buildComponentMarkdown, demoteHeadings, importLine, markdownInputFrom }
 import type { ComponentMarkdownInput } from '../src/pages/components/component-markdown.js'
 import { PROPS_TEXT_STRING_LIMIT, describeProps, describeType, isRequired } from '../src/pages/components/props-format.js'
 import { renderRulesMarkdown } from '../src/pages/components/rules-markdown.js'
+
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
 describe('buildComponentMarkdown', () => {
   it('包含名称、状态、场景、引入代码、参数表、回调表与降级后的使用规则', () => {
@@ -160,30 +165,64 @@ describe('buildComponentMarkdown：联合类型、必填、回调与事件', () 
 })
 
 // 楼层与骨架的用法（评审 I3）：有真实用例就给真实的页面配置片段和出处（与页面「用法」一节同一份数据）；没有就按层给写法提示。
-// 骨架（layer 仍是 block）在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type
+// 骨架（layer 仍是 block）写在页面配置的 template 字段里，不是插槽里的楼层 type。这个字段有两处：页面顶层（页面自己的骨架），
+// 和浮层里的 overlays.<名>.template（浮层自己的骨架，如 sheet）；说明按用例实际所在的位置写（评审 N1），没有用例时两处都说
 describe('buildComponentMarkdown：楼层与骨架的用法', () => {
   const blockSnippet = JSON.stringify({ id: 'reviewArea', type: 'ReviewArea', props: { $mock: 'product.review' } }, null, 2)
   const templateSnippet = JSON.stringify({ type: 'secondary', props: { title: '确认订单' } }, null, 2)
+  const sheetSnippet = JSON.stringify({ type: 'sheet', props: { title: '优惠', height: 'max85' } }, null, 2)
 
   it('楼层有真实用例：给出页面配置里的那一段和出处', () => {
-    const md = buildComponentMarkdown({ ...base, name: 'ReviewArea', layer: 'block', usage: { file: 'content/pages/product-detail/page.json', snippet: blockSnippet } })
+    const md = buildComponentMarkdown({
+      ...base,
+      name: 'ReviewArea',
+      layer: 'block',
+      usage: { file: 'content/pages/product-detail/page.json', snippet: blockSnippet, where: { kind: 'block' } },
+    })
     expect(md).toContain('## 用法\n\n在页面配置的插槽（`slots`）里这样写')
     expect(md).toContain('```json\n' + blockSnippet + '\n```')
     expect(md).toContain('出处：`content/pages/product-detail/page.json`')
     expect(md).not.toContain('template')
   })
 
-  it('骨架有真实用例：说明它写在页面配置顶层的 template 字段里，并给出那一段和出处', () => {
-    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true, usage: { file: 'content/pages/checkout/page.json', snippet: templateSnippet } })
+  it('骨架有真实用例（页面自己的骨架）：说明它写在页面配置顶层的 template 字段里，并给出那一段和出处', () => {
+    const md = buildComponentMarkdown({
+      ...base,
+      name: 'SecondaryTemplate',
+      layer: 'block',
+      isTemplate: true,
+      usage: { file: 'content/pages/checkout/page.json', snippet: templateSnippet, where: { kind: 'page-template' } },
+    })
     expect(md).toContain('## 用法\n\n在页面配置顶层的 `template` 字段里这样写')
     expect(md).toContain('```json\n' + templateSnippet + '\n```')
     expect(md).toContain('出处：`content/pages/checkout/page.json`')
     expect(md).not.toContain('"type": "SecondaryTemplate"')
+    expect(md).not.toContain('overlays')
   })
 
-  it('骨架没有页面在用：说明 template 字段的写法，不把骨架当楼层写成 "type": "<骨架名>"，也不编造注册名', () => {
+  it('骨架的真实用例在浮层里（SheetTemplate）：说明它写在页面配置的 overlays.<名>.template 里，不说成页面顶层的 template', () => {
+    const md = buildComponentMarkdown({
+      ...base,
+      name: 'SheetTemplate',
+      layer: 'block',
+      isTemplate: true,
+      usage: { file: 'content/pages/product-detail/page.json', snippet: sheetSnippet, where: { kind: 'overlay-template', overlay: 'coupons' } },
+    })
+    expect(md).toContain('## 用法\n\n在页面配置的 `overlays.coupons.template` 字段（浮层自己的骨架）里这样写：')
+    expect(md).toContain('```json\n' + sheetSnippet + '\n```')
+    expect(md).toContain('出处：`content/pages/product-detail/page.json`')
+    expect(md).not.toContain('在页面配置顶层的 `template` 字段里这样写')
+    expect(md).not.toContain('"type": "SheetTemplate"')
+  })
+
+  it('骨架没有页面在用：说明 template 字段有两处写法（页面顶层的 template、浮层的 overlays.<名>.template），不说成只有顶层一处', () => {
     const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true })
-    expect(md).toContain('`template` 字段')
+    expect(md).toContain('写在页面配置的 `template` 字段里（页面顶层的 `template`，或浮层的 `overlays.<名>.template`）')
+    expect(md).not.toContain('写在页面配置顶层的')
+  })
+
+  it('骨架没有页面在用：不把骨架当楼层写成 "type": "<骨架名>"，也不编造注册名', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true })
     expect(md).toContain('<骨架的注册名>')
     expect(md).not.toContain('"type": "SecondaryTemplate"')
     expect(md).not.toContain('"secondary"')
@@ -195,7 +234,7 @@ describe('buildComponentMarkdown：楼层与骨架的用法', () => {
   })
 
   it('ui、biz 给引入代码，不受 usage 影响', () => {
-    const md = buildComponentMarkdown({ ...base, name: 'Button', layer: 'ui', usage: { file: 'x', snippet: '{}' } })
+    const md = buildComponentMarkdown({ ...base, name: 'Button', layer: 'ui', usage: { file: 'x', snippet: '{}', where: { kind: 'block' } } })
     expect(md).toContain("import { Button } from '@ddmc-ds/ui'")
     expect(md).not.toContain('出处')
   })
@@ -287,7 +326,11 @@ describe('buildComponentMarkdown：快照', () => {
       summary: '二级及以下页面骨架',
       layer: 'block',
       isTemplate: true,
-      usage: { file: 'content/pages/checkout/page.json', snippet: JSON.stringify({ type: 'secondary', props: { header: 'standard', title: '确认订单' } }, null, 2) },
+      usage: {
+        file: 'content/pages/checkout/page.json',
+        snippet: JSON.stringify({ type: 'secondary', props: { header: 'standard', title: '确认订单' } }, null, 2),
+        where: { kind: 'page-template' },
+      },
       props: { properties: { title: { type: 'string', label: '标题' } } },
       callbacks: [],
       events: [],
@@ -377,16 +420,30 @@ describe('真实契约：每个组件、楼层、骨架都拼得出 Markdown', (
     60_000,
   )
 
-  it('骨架都拿得到真实用例，写在 template 字段里；楼层的写在插槽里', async () => {
+  // 评审 N1：SheetTemplate 只在商详页的浮层里用到，说明曾对它也说「页面配置顶层的 template」，照着写会让整页变成浮层。
+  // 这里不复述实现，而是拿页面配置当裁判：说明点名的位置（没写 overlays.<名>.template 就是页面顶层的 template）
+  // 在出处 page.json 里取出来，必须就是复制出去的那一段
+  it('骨架都拿得到真实用例，说明点名的位置上就是复制出去的那一段（页面自己的骨架写顶层 template，SheetTemplate 写 overlays.coupons.template）；楼层的写在插槽里', async () => {
     const templates = allContracts.filter((nav) => isTemplateContract(nav.name))
     expect(templates.length, '前提：有骨架').toBeGreaterThan(0)
+    const copies = new Map<string, string>()
     for (const nav of templates) {
       const [contract, usage] = await Promise.all([loadContractDetail(nav.source, nav.name), loadBlockUsage(nav.name)])
       expect(usage, `${nav.name} 有页面在用`).toBeDefined()
       const md = buildComponentMarkdown(markdownInputFrom(nav, { contract, rulesMd: undefined, usage }, { isTemplate: true }))
-      expect(md, nav.name).toContain('在页面配置顶层的 `template` 字段里这样写')
       expect(md, nav.name).toContain(`出处：\`${usage!.file}\``)
+      const claimedPlace = /## 用法\n\n(.*?)里这样写：/.exec(md)?.[1]
+      expect(claimedPlace, `${nav.name} 的用法一节没有说写在哪里`).toBeDefined()
+      const overlay = /`overlays\.([^`.]+)\.template`/.exec(claimedPlace!)?.[1]
+      const page = JSON.parse(readFileSync(join(REPO_ROOT, usage!.file), 'utf8')) as { template?: unknown; overlays?: Record<string, { template?: unknown }> }
+      const atClaimedPlace = overlay === undefined ? page.template : page.overlays?.[overlay]?.template
+      expect(JSON.stringify(atClaimedPlace, null, 2), `${nav.name}：说明点名的「${claimedPlace}」在 ${usage!.file} 里放的不是复制出去的片段`).toBe(usage!.snippet)
+      copies.set(nav.name, md)
     }
+    expect(copies.get('PrimaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
+    expect(copies.get('SecondaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
+    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.coupons.template` 字段（浮层自己的骨架）里这样写：')
+    expect(copies.get('SheetTemplate')).not.toContain('在页面配置顶层的 `template` 字段里这样写')
     const reviewArea = allContracts.find((nav) => nav.name === 'ReviewArea')!
     const usage = await loadBlockUsage('ReviewArea')
     const md = buildComponentMarkdown(markdownInputFrom(reviewArea, { contract: undefined, rulesMd: undefined, usage }, { isTemplate: false }))

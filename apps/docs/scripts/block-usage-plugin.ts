@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import type { Plugin } from 'vite'
 import { loadNodeContracts } from './contracts-node.js'
 import { createDepTracker } from './virtual-module-deps.js'
@@ -12,12 +13,9 @@ const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 export const BLOCK_USAGE_VIRTUAL_ID = 'virtual:ddmc-block-usage'
 const RESOLVED_ID = '\0' + BLOCK_USAGE_VIRTUAL_ID
 
-export interface BlockUsage {
-  /** 出处，相对仓库根，如 content/pages/product-detail/page.json */
-  file: string
-  /** 那一段配置，JSON.stringify(条目, null, 2) */
-  snippet: string
-}
+// 产出的类型 BlockUsage 只在 src/virtual-modules.d.ts 里声明一份（浏览器端 import 的就是它），这里只引用、不再另写一份：
+// 产出的形状对不上它，这个文件就编译不过。
+type UsageWhere = BlockUsage['where']
 
 interface EntryLike {
   type?: string
@@ -36,9 +34,9 @@ export async function collectBlockUsage(repoRoot: string, onRead?: (file: string
   const { templateKeyByName } = await loadNodeContracts()
   const templateNameByKey = new Map([...templateKeyByName].map(([name, key]) => [key, name]))
   const result: Record<string, BlockUsage> = {}
-  const record = (name: string | undefined, file: string, value: unknown) => {
+  const record = (name: string | undefined, file: string, value: unknown, where: UsageWhere) => {
     if (!name || result[name]) return
-    result[name] = { file, snippet: JSON.stringify(value, null, 2) }
+    result[name] = { file, snippet: JSON.stringify(value, null, 2), where }
   }
   const pagesDir = join(repoRoot, 'content/pages')
   const ids = readdirSync(pagesDir)
@@ -48,12 +46,17 @@ export async function collectBlockUsage(repoRoot: string, onRead?: (file: string
     const file = `content/pages/${id}/page.json`
     onRead?.(join(repoRoot, file))
     const page = JSON.parse(readFileSync(join(repoRoot, file), 'utf8')) as PageLike
-    const visit = (surface: SurfaceLike) => {
-      if (surface.template?.type) record(templateNameByKey.get(surface.template.type), file, surface.template)
-      for (const entries of Object.values(surface.slots ?? {})) for (const entry of entries) record(entry.type, file, entry)
+    // 页面自己（overlay 不传）和它的每个浮层各是一个「面」，各有自己的 template 与 slots：骨架记下它在哪个面上，
+    // 页面顶层的 template 与浮层的 overlays.<名>.template 不是一回事
+    const visit = (surface: SurfaceLike, overlay?: string) => {
+      if (surface.template?.type) {
+        const where: UsageWhere = overlay === undefined ? { kind: 'page-template' } : { kind: 'overlay-template', overlay }
+        record(templateNameByKey.get(surface.template.type), file, surface.template, where)
+      }
+      for (const entries of Object.values(surface.slots ?? {})) for (const entry of entries) record(entry.type, file, entry, { kind: 'block' })
     }
     visit(page)
-    for (const overlay of Object.values(page.overlays ?? {})) visit(overlay)
+    for (const [overlay, surface] of Object.entries(page.overlays ?? {})) visit(surface, overlay)
   }
   return result
 }

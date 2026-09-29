@@ -78,4 +78,34 @@ describe('楼层用法', () => {
     expect((JSON.parse(usage.SecondaryTemplate!.snippet) as EntryLike).type).toBe('secondary')
     expect(usage.ProductGallery!.file).toBe('content/pages/product-detail/page.json')
   })
+
+  // 复制为 Markdown 与用法一节要说「这一段写在页面配置的哪里」（评审 N1）：页面顶层的 template 与浮层自己的
+  // overlays.<名>.template 不是一回事，把浮层骨架写进顶层 template，整页就成了浮层
+  it('每条用法记下它写在哪，记的位置上就是那一段：骨架是页面顶层 template 或浮层的 overlays.<名>.template，楼层是插槽里的一项', async () => {
+    const usage = await collectBlockUsage(REPO_ROOT)
+    for (const [name, { file, snippet, where }] of Object.entries(usage)) {
+      expect(where, `${name} 没有记出现位置`).toBeDefined()
+      const page = JSON.parse(readFileSync(join(REPO_ROOT, file), 'utf8')) as PageLike
+      const surfaces: SurfaceLike[] = [page, ...Object.values(page.overlays ?? {})]
+      const atRecordedPlace: (EntryLike | undefined)[] =
+        where.kind === 'page-template'
+          ? [page.template]
+          : where.kind === 'overlay-template'
+            ? [page.overlays?.[where.overlay]?.template]
+            : surfaces.flatMap((s) => Object.values(s.slots ?? {}).flat())
+      expect(
+        atRecordedPlace.some((entry) => JSON.stringify(entry, null, 2) === snippet),
+        `${name} 记的位置 ${JSON.stringify(where)} 上没有它的片段（${file}）`,
+      ).toBe(true)
+    }
+  })
+
+  it('SheetTemplate 只在商详页的优惠浮层里用到：记的是 overlays.coupons.template，不是页面顶层；页面自己的骨架与楼层各记各的', async () => {
+    const usage = await collectBlockUsage(REPO_ROOT)
+    expect(usage.SheetTemplate!.file).toBe('content/pages/product-detail/page.json')
+    expect(usage.SheetTemplate!.where).toEqual({ kind: 'overlay-template', overlay: 'coupons' })
+    expect(usage.PrimaryTemplate!.where).toEqual({ kind: 'page-template' })
+    expect(usage.SecondaryTemplate!.where).toEqual({ kind: 'page-template' })
+    expect(usage.ProductGallery!.where).toEqual({ kind: 'block' })
+  })
 })

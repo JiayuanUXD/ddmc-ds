@@ -29,9 +29,17 @@ declare module 'virtual:ddmc-thumbnails' {
 }
 
 declare module 'virtual:ddmc-block-usage' {
+  /** 楼层、骨架在 content/pages 下各页面 page.json 里的第一处真实用法。这是这个类型唯一的声明：插件（scripts/block-usage-plugin.ts）直接引用它，产出不合就编译不过 */
   export interface BlockUsage {
+    /** 出处，相对仓库根，如 content/pages/product-detail/page.json */
     file: string
+    /** 那一段配置，JSON.stringify(条目, null, 2) */
     snippet: string
+    /**
+     * 那一段写在页面配置的哪里。骨架的 template 字段有两处：页面顶层的 `template`（页面自己的骨架），和浮层里的
+     * `overlays.<名>.template`（浮层自己的骨架，如 sheet）——写错地方，整页就变成了浮层。楼层是插槽里的一项。
+     */
+    where: { kind: 'page-template' } | { kind: 'overlay-template'; overlay: string } | { kind: 'block' }
   }
   export const blockUsage: Record<string, BlockUsage>
 }

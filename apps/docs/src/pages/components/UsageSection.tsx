@@ -1,5 +1,6 @@
 // 「用法」（方案 §5.2）：ui/biz 给引入代码；楼层与骨架给 content/pages 里的真实配置片段并注明出处，
-// 没有页面在用的给通用模板（骨架写在页面配置顶层的 template 字段里，楼层是插槽里的一项）。下方都放第一个示例的预览（title 固定「组件预览」）。
+// 没有页面在用的给通用模板（骨架写在页面配置的 template 字段里：页面顶层的 template，或浮层的 overlays.<名>.template；楼层是插槽里的一项）。
+// 下方都放第一个示例的预览（title 固定「组件预览」）。
 import type { Demo } from '@ddmc-ds/ui/contracts'
 import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import type { NavIndexEntry } from '../../data/contracts.js'
@@ -15,7 +16,7 @@ function BlockUsageSnippet({ name, isTemplate, usage }: { name: string; isTempla
       <>
         <CodeBlock code={JSON.stringify(generic, null, 2)} language="json" collapsible={false} />
         <p className="docs-text-nav docs-fg-muted">
-          目前没有页面用到它，{isTemplate ? '骨架写在页面配置顶层的 template 字段里，' : ''}参数见下方「API 参考」。
+          目前没有页面用到它，{isTemplate ? '骨架写在页面配置的 template 字段里（页面顶层的 template，或浮层的 overlays.<名>.template），' : ''}参数见下方「API 参考」。
         </p>
       </>
     )

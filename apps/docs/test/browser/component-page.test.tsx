@@ -401,6 +401,21 @@ describe('桌面宽度下的版面', () => {
     expect(text).not.toContain('"type": "PrimaryTemplate"')
   })
 
+  // 评审 N1：SheetTemplate 只在商详页的浮层里用到，复制出去的说明要写 overlays.coupons.template，不能说成页面顶层的 template
+  it('复制浮层骨架（SheetTemplate）：说明写在 overlays.coupons.template 里，不说页面顶层的 template', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await renderWithoutDemos('/components/SheetTemplate')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    await screen.getByRole('button', { name: '复制为 Markdown' }).click()
+    await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
+    const text = writeText.mock.calls[0]![0]
+    expect(text).toContain('在页面配置的 `overlays.coupons.template` 字段（浮层自己的骨架）里这样写：')
+    expect(text).not.toContain('在页面配置顶层的 `template` 字段里这样写')
+    expect(text).toContain('出处：`content/pages/product-detail/page.json`')
+    expect(text).toContain('"type": "sheet"')
+    expect(text).not.toContain('"type": "SheetTemplate"')
+  })
+
   it('复制楼层（ReviewArea）：用法是页面配置里的真实片段和出处，参数表不是「没有参数」', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/ReviewArea')
@@ -778,19 +793,22 @@ describe('用法：楼层没有页面在用时给通用模板', () => {
     expect(screen.container.textContent).not.toContain('出处：')
   })
 
-  // 评审 I3：骨架在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type
-  it('骨架：模板是 template 字段的写法（注册名用占位，不编造），不写成楼层的 "type": "<骨架名>"', async () => {
+  // 评审 I3：骨架写在页面配置的 template 字段里，不是插槽里的楼层 type；评审 N1：这个字段有两处（页面顶层、浮层的
+  // overlays.<名>.template），没有页面在用、不知道是哪一处时两处都说，不能说成只有顶层
+  it('骨架：模板是 template 字段的写法（注册名用占位，不编造），不写成楼层的 "type": "<骨架名>"；两处可写的位置都说', async () => {
     const template: NavIndexEntry = { ...block, name: 'NoSuchTemplate', label: '虚构骨架' }
     const screen = await render(<UsageSection nav={template} firstDemo={undefined} isTemplate usage={undefined} />)
     await expect.element(screen.getByText(/目前没有页面用到它/)).toBeInTheDocument()
     const code = screen.container.querySelector('pre')?.textContent ?? ''
     expect(JSON.parse(code)).toEqual({ template: { type: '<骨架的注册名>', props: {} } })
     expect(code).not.toContain('NoSuchTemplate')
-    expect(screen.container.textContent).toContain('template')
+    const hint = screen.container.querySelector('p')?.textContent ?? ''
+    expect(hint).toContain('骨架写在页面配置的 template 字段里（页面顶层的 template，或浮层的 overlays.<名>.template）')
+    expect(hint).not.toContain('写在页面配置顶层的')
   })
 
   it('有真实用例：给出那一段配置和出处，不再走通用模板', async () => {
-    const usage = { file: 'content/pages/checkout/page.json', snippet: '{\n  "type": "secondary"\n}' }
+    const usage = { file: 'content/pages/checkout/page.json', snippet: '{\n  "type": "secondary"\n}', where: { kind: 'page-template' } as const }
     const screen = await render(<UsageSection nav={block} firstDemo={undefined} isTemplate usage={usage} />)
     expect(screen.container.querySelector('pre')?.textContent).toBe(usage.snippet)
     await expect.element(screen.getByText(/^出处：/)).toBeInTheDocument()
