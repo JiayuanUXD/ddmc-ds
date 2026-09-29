@@ -58,11 +58,12 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
     expect(group!.tokens.length).toBe(1)
   })
 
-  it('待迁移组件（product-card，阶段号 4）：只要组内任意一条变量带 plannedComponent 即可，不要求每条都重复', () => {
+  it('已迁移组件（product-card，对应契约 ProductCard，阶段 4 落地）：带上契约中文名，不带规划元数据', () => {
     const group = componentTokenGroups().find((g) => g.kebabName === 'product-card')
     expect(group).toBeDefined()
-    expect(group!.contractName).toBeUndefined()
-    expect(group!.plannedComponent).toEqual({ name: 'ProductCard', phase: 4 })
+    expect(group!.contractName).toBe('ProductCard')
+    expect(group!.chineseLabel).toBe('商品卡片')
+    expect(group!.plannedComponent).toBeUndefined()
     expect(group!.tokens.length).toBeGreaterThan(0)
   })
 })

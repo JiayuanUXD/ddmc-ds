@@ -38,6 +38,183 @@
           "additionalProperties": {
             "$ref": "#/$defs/__schema0"
           }
+        },
+        "on": {
+          "description": "事件名 → 动作列表；骨架 emit 某个事件时按顺序执行对应的动作",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "set"
+                    },
+                    "var": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "要赋值的变量名，必须已在 vars 中声明"
+                    },
+                    "value": {
+                      "description": "新的取值；可以是字面量，也可以是 $var/$mock/$asset/$event 引用",
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "var",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "description": "set：把变量直接赋值为 value"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "increment"
+                    },
+                    "var": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "要递增的变量名，必须已在 vars 中声明"
+                    },
+                    "by": {
+                      "description": "递增步长；不写默认为 1，传负数可以实现递减",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "var"
+                  ],
+                  "additionalProperties": false,
+                  "description": "increment：把变量加上 by（默认 1）"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "toggle"
+                    },
+                    "var": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "要取反的布尔变量名，必须已在 vars 中声明"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "var"
+                  ],
+                  "additionalProperties": false,
+                  "description": "toggle：把布尔变量取反"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "openOverlay"
+                    },
+                    "overlay": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "要打开的浮层名，必须已在 overlays 中声明"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "overlay"
+                  ],
+                  "additionalProperties": false,
+                  "description": "openOverlay：打开一个浮层"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "closeOverlay"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ],
+                  "additionalProperties": false,
+                  "description": "closeOverlay：关闭当前打开的浮层"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "toast"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "提示文案"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "description": "toast：弹出一条轻提示"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "setState"
+                    },
+                    "state": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "要切换到的状态名，必须已在 states 中声明"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "state"
+                  ],
+                  "additionalProperties": false,
+                  "description": "setState：切换到一个命名状态——变量重置为初始值加该状态的 vars、应用 patch、打开该状态声明的浮层"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "const": "navigate"
+                    },
+                    "to": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "目标页面标识"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "to"
+                  ],
+                  "additionalProperties": false,
+                  "description": "navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示\"将跳转到 <to>\"）"
+                }
+              ]
+            }
+          }
         }
       },
       "required": [
@@ -86,6 +263,27 @@
               "additionalProperties": {
                 "$ref": "#/$defs/__schema0"
               }
+            },
+            "visible": {
+              "description": "楼层显隐；可以是布尔字面量，或者 $var 引用",
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "$var": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "$var"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
             },
             "on": {
               "description": "事件名 → 动作列表；楼层 emit 某个事件时按顺序执行对应的动作",
@@ -300,6 +498,183 @@
                 "additionalProperties": {
                   "$ref": "#/$defs/__schema0"
                 }
+              },
+              "on": {
+                "description": "事件名 → 动作列表；骨架 emit 某个事件时按顺序执行对应的动作",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "set"
+                          },
+                          "var": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "要赋值的变量名，必须已在 vars 中声明"
+                          },
+                          "value": {
+                            "description": "新的取值；可以是字面量，也可以是 $var/$mock/$asset/$event 引用",
+                            "$ref": "#/$defs/__schema0"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "var",
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "description": "set：把变量直接赋值为 value"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "increment"
+                          },
+                          "var": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "要递增的变量名，必须已在 vars 中声明"
+                          },
+                          "by": {
+                            "description": "递增步长；不写默认为 1，传负数可以实现递减",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "var"
+                        ],
+                        "additionalProperties": false,
+                        "description": "increment：把变量加上 by（默认 1）"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "toggle"
+                          },
+                          "var": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "要取反的布尔变量名，必须已在 vars 中声明"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "var"
+                        ],
+                        "additionalProperties": false,
+                        "description": "toggle：把布尔变量取反"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "openOverlay"
+                          },
+                          "overlay": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "要打开的浮层名，必须已在 overlays 中声明"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "overlay"
+                        ],
+                        "additionalProperties": false,
+                        "description": "openOverlay：打开一个浮层"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "closeOverlay"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "additionalProperties": false,
+                        "description": "closeOverlay：关闭当前打开的浮层"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "toast"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "提示文案"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "text"
+                        ],
+                        "additionalProperties": false,
+                        "description": "toast：弹出一条轻提示"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "setState"
+                          },
+                          "state": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "要切换到的状态名，必须已在 states 中声明"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "state"
+                        ],
+                        "additionalProperties": false,
+                        "description": "setState：切换到一个命名状态——变量重置为初始值加该状态的 vars、应用 patch、打开该状态声明的浮层"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "navigate"
+                          },
+                          "to": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "目标页面标识"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "to"
+                        ],
+                        "additionalProperties": false,
+                        "description": "navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示\"将跳转到 <to>\"）"
+                      }
+                    ]
+                  }
+                }
               }
             },
             "required": [
@@ -338,6 +713,27 @@
                     "additionalProperties": {
                       "$ref": "#/$defs/__schema0"
                     }
+                  },
+                  "visible": {
+                    "description": "楼层显隐；可以是布尔字面量，或者 $var 引用",
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "$var": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "$var"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
                   },
                   "on": {
                     "description": "事件名 → 动作列表；楼层 emit 某个事件时按顺序执行对应的动作",

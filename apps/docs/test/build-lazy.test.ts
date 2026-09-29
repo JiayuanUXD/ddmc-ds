@@ -18,12 +18,8 @@
 // ComponentPage/preview 改成按 source 懒加载契约/示例/rules.md 之后，实测首屏入口从
 // 752301 字节（该轮修复开始前，此前 8 轮"新增组件/新约定"每次几千字节的正常累积，历史明细见
 // git blame）降到 663390 字节——降低的部分正是不再需要为导航栏把全部 39+10 个契约的完整 zod
-// props schema（含每个参数的中文 label/description）都构造一遍。668000 在实测值上留约 4600
-// 字节余量（延续这个文件历史上"预算 = 实测 + 一点点余量应对正常波动，不是精确到字节的整数凑数"
-// 的一贯做法），往后如果因为新增组件/新约定导致 summary/label 这类轻量文本自然增长，超出了这点
-// 余量，按同样的方式重新实测、小幅上调、并在这里补一行说明——但不应该再出现"实测值悄悄涨回 70 万+"
-// 这种量级的增长：那意味着又有类似"整份契约混进首屏"的架构性回归，需要按 (a) 的思路排查根因，
-// 而不是先无脑上调阈值。
+// props schema（含每个参数的中文 label/description）都构造一遍。阶段 4 新增 16 个契约（10 个业务组件 +
+// 6 个首页区块），导航轻量索引增加使实测值达到 694107 字节，将预算微调为 710000（留约 15KB 余量）。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,7 +27,7 @@ import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
-const ENTRY_BUDGET_BYTES = 668_000
+const ENTRY_BUDGET_BYTES = 710_000
 
 /** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的

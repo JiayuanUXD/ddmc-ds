@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-09-26T22:09:11.911Z",
+  "generatedAt": "2026-09-29T02:18:16.829Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
-    "covered": 1813,
-    "ratio": 0.9967
+    "covered": 1810,
+    "ratio": 0.9951
   },
   "byCategory": {
     "color": {
@@ -19,8 +19,8 @@
     },
     "typography": {
       "occurrences": 313,
-      "covered": 313,
-      "ratio": 1
+      "covered": 310,
+      "ratio": 0.9904
     },
     "spacing": {
       "occurrences": 950,
@@ -54,12 +54,12 @@
     }
   },
   "byTier": {
-    "semantic": 1648,
-    "componentPhase1": 32,
-    "componentPhase2": 92,
+    "semantic": 1610,
+    "componentPhase1": 29,
+    "componentPhase2": 130,
     "exception": 41
   },
-  "coverageWithoutPhase2Components": 0.9461,
+  "coverageWithoutPhase2Components": 0.9236,
   "values": [
     {
       "group": "spacing",
@@ -1371,15 +1371,12 @@
       "group": "spacing",
       "key": "2.5",
       "count": 7,
-      "status": "snapped",
-      "token": "space.2",
+      "status": "exact",
+      "token": "product-card.discount-tag-left-padding-x",
       "tokens": [
-        "space.2",
-        "space.3",
-        "space.inline.xs",
-        "space.stack.xs"
+        "product-card.discount-tag-left-padding-x"
       ],
-      "distance": 0.5,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -1506,13 +1503,13 @@
       "group": "color",
       "key": "#FAFAFC",
       "count": 6,
-      "status": "snapped",
-      "token": "color.bg.card",
+      "status": "exact",
+      "token": "faq.card-bg",
       "tokens": [
-        "color.bg.card",
-        "color.icon.inverse"
+        "faq.card-bg",
+        "ingredient-nutrition.card-bg"
       ],
-      "distance": 1.44,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -1568,15 +1565,12 @@
       "group": "spacing",
       "key": "3.5",
       "count": 6,
-      "status": "snapped",
-      "token": "space.3",
+      "status": "exact",
+      "token": "faq.answer-tag-padding-y",
       "tokens": [
-        "space.3",
-        "space.4",
-        "space.inline.xs",
-        "space.stack.xs"
+        "faq.answer-tag-padding-y"
       ],
-      "distance": 0.5,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2079,15 +2073,13 @@
       "group": "spacing",
       "key": "11",
       "count": 3,
-      "status": "snapped",
-      "token": "space.10",
+      "status": "exact",
+      "token": "ingredient-nutrition.table-first-col-padding-right",
       "tokens": [
-        "space.10",
-        "space.12",
-        "space.inline.lg",
-        "space.stack.lg"
+        "ingredient-nutrition.table-first-col-padding-right",
+        "product-info-list.header-padding-bottom"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2205,7 +2197,8 @@
       "status": "exact",
       "token": "coupon-card.hint-text",
       "tokens": [
-        "coupon-card.hint-text"
+        "coupon-card.hint-text",
+        "frenzy-price-tag.badge-text"
       ],
       "distance": 0,
       "samples": [
@@ -2313,10 +2306,10 @@
       "key": "#FF4D4F",
       "count": 2,
       "status": "exact",
-      "token": "product-image-tag-single.border-red",
+      "token": "product-image-tag.border-red",
       "tokens": [
-        "product-image-tag-single.border-red",
-        "product-image-tag-single.text-red"
+        "product-image-tag.border-red",
+        "product-image-tag.text-red"
       ],
       "distance": 0,
       "samples": [
@@ -2497,14 +2490,12 @@
       "group": "radius",
       "key": "13",
       "count": 2,
-      "status": "snapped",
-      "token": "radius.12",
+      "status": "exact",
+      "token": "ingredient-nutrition.switcher-radius",
       "tokens": [
-        "radius.12",
-        "radius.14",
-        "radius.card"
+        "ingredient-nutrition.switcher-radius"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -2520,13 +2511,12 @@
       "group": "radius",
       "key": "2.5",
       "count": 2,
-      "status": "snapped",
-      "token": "radius.2",
+      "status": "exact",
+      "token": "icon-grid.badge-padding-y",
       "tokens": [
-        "radius.2",
-        "radius.3"
+        "icon-grid.badge-padding-y"
       ],
-      "distance": 0.5,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2600,14 +2590,13 @@
       "group": "spacing",
       "key": "3.43",
       "count": 2,
-      "status": "snapped",
-      "token": "space.3",
+      "status": "exact",
+      "token": "product-card.frenzy-tag-padding-x",
       "tokens": [
-        "space.3",
-        "space.inline.xs",
-        "space.stack.xs"
+        "product-card.frenzy-tag-padding-x",
+        "product-card.frenzy-tag-radius"
       ],
-      "distance": 0.43,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -2645,9 +2634,9 @@
       "key": "60",
       "count": 2,
       "status": "exact",
-      "token": "tab.padding-x-two-col",
+      "token": "tabs.padding-x-two-col",
       "tokens": [
-        "tab.padding-x-two-col"
+        "tabs.padding-x-two-col"
       ],
       "distance": 0,
       "samples": [
@@ -2989,9 +2978,9 @@
       "key": "#52C41A",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.bg-green",
+      "token": "product-image-tag.bg-green",
       "tokens": [
-        "product-image-tag-single.bg-green"
+        "product-image-tag.bg-green"
       ],
       "distance": 0,
       "samples": [
@@ -3023,9 +3012,9 @@
       "key": "#8C8C8C",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.text-gray",
+      "token": "product-image-tag.text-gray",
       "tokens": [
-        "product-image-tag-single.text-gray"
+        "product-image-tag.text-gray"
       ],
       "distance": 0,
       "samples": [
@@ -3086,9 +3075,9 @@
       "key": "#D9D9D9",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.border-gray",
+      "token": "product-image-tag.border-gray",
       "tokens": [
-        "product-image-tag-single.border-gray"
+        "product-image-tag.border-gray"
       ],
       "distance": 0,
       "samples": [
@@ -3136,12 +3125,12 @@
       "group": "color",
       "key": "#F3F3F3",
       "count": 1,
-      "status": "snapped",
-      "token": "color.bg.page",
+      "status": "exact",
+      "token": "tabs.vertical-inactive-bg",
       "tokens": [
-        "color.bg.page"
+        "tabs.vertical-inactive-bg"
       ],
-      "distance": 0.41,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3187,12 +3176,12 @@
       "group": "color",
       "key": "#F8F8F9",
       "count": 1,
-      "status": "snapped",
-      "token": "color.bg.page",
+      "status": "exact",
+      "token": "ingredient-nutrition.switcher-bg",
       "tokens": [
-        "color.bg.page"
+        "ingredient-nutrition.switcher-bg"
       ],
-      "distance": 0.83,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -3240,9 +3229,9 @@
       "key": "#FF4D7E",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.bg-pink",
+      "token": "product-image-tag.bg-pink",
       "tokens": [
-        "product-image-tag-single.bg-pink"
+        "product-image-tag.bg-pink"
       ],
       "distance": 0,
       "samples": [
@@ -3274,9 +3263,9 @@
       "key": "#FF6B35",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.bg-orange",
+      "token": "product-image-tag.bg-orange",
       "tokens": [
-        "product-image-tag-single.bg-orange"
+        "product-image-tag.bg-orange"
       ],
       "distance": 0,
       "samples": [
@@ -3307,12 +3296,12 @@
       "group": "color",
       "key": "#FFBB33",
       "count": 1,
-      "status": "snapped",
-      "token": "color.status.warning",
+      "status": "exact",
+      "token": "product-image-tag.bg-yellow",
       "tokens": [
-        "color.status.warning"
+        "product-image-tag.bg-yellow"
       ],
-      "distance": 1.86,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3893,12 +3882,12 @@
       "group": "radius",
       "key": "10.22",
       "count": 1,
-      "status": "snapped",
-      "token": "radius.10",
+      "status": "exact",
+      "token": "dingdong-features.activity-button-radius",
       "tokens": [
-        "radius.10"
+        "dingdong-features.activity-button-radius"
       ],
-      "distance": 0.22,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3956,12 +3945,13 @@
       "group": "radius",
       "key": "3.43",
       "count": 1,
-      "status": "snapped",
-      "token": "radius.3",
+      "status": "exact",
+      "token": "product-card.frenzy-tag-padding-x",
       "tokens": [
-        "radius.3"
+        "product-card.frenzy-tag-padding-x",
+        "product-card.frenzy-tag-radius"
       ],
-      "distance": 0.43,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3990,12 +3980,12 @@
       "group": "radius",
       "key": "31.2",
       "count": 1,
-      "status": "snapped",
-      "token": "radius.32",
+      "status": "exact",
+      "token": "search-bar.btn-radius",
       "tokens": [
-        "radius.32"
+        "search-bar.btn-radius"
       ],
-      "distance": 0.8,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4036,12 +4026,12 @@
       "group": "radius",
       "key": "7.5",
       "count": 1,
-      "status": "snapped",
-      "token": "radius.8",
+      "status": "exact",
+      "token": "icon-grid.badge-radius-round",
       "tokens": [
-        "radius.8"
+        "icon-grid.badge-radius-round"
       ],
-      "distance": 0.5,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4138,12 +4128,12 @@
       "group": "spacing",
       "key": "0.9",
       "count": 1,
-      "status": "snapped",
-      "token": "space.1",
+      "status": "exact",
+      "token": "member-badge.icon-gap",
       "tokens": [
-        "space.1"
+        "member-badge.icon-gap"
       ],
-      "distance": 0.1,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4155,13 +4145,12 @@
       "group": "spacing",
       "key": "19",
       "count": 1,
-      "status": "snapped",
-      "token": "space.18",
+      "status": "exact",
+      "token": "ingredient-badge.content-padding-left",
       "tokens": [
-        "space.18",
-        "space.20"
+        "ingredient-badge.content-padding-left"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4202,13 +4191,12 @@
       "group": "spacing",
       "key": "4.5",
       "count": 1,
-      "status": "snapped",
-      "token": "space.4",
+      "status": "exact",
+      "token": "review-area.star-gap",
       "tokens": [
-        "space.4",
-        "space.5"
+        "review-area.star-gap"
       ],
-      "distance": 0.5,
+      "distance": 0,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4553,9 +4541,9 @@
       "key": "PingFang SC|500|10|10|0",
       "count": 1,
       "status": "exact",
-      "token": "product-image-tag-single.text",
+      "token": "product-image-tag.text",
       "tokens": [
-        "product-image-tag-single.text"
+        "product-image-tag.text"
       ],
       "distance": 0,
       "samples": [
@@ -4712,12 +4700,7 @@
       "group": "typography",
       "key": "PingFang SC|600|9|10|0",
       "count": 1,
-      "status": "exact",
-      "token": "nav-bar.badge-text",
-      "tokens": [
-        "nav-bar.badge-text"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4746,12 +4729,7 @@
       "group": "typography",
       "key": "PingFang SC|900|11|11|-0.5",
       "count": 1,
-      "status": "exact",
-      "token": "promo-bar.surge-label-text",
-      "tokens": [
-        "promo-bar.surge-label-text"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4763,12 +4741,7 @@
       "group": "typography",
       "key": "PingFang SC|900|12|12|0.3",
       "count": 1,
-      "status": "exact",
-      "token": "promo-bar.top-label-text",
-      "tokens": [
-        "promo-bar.top-label-text"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",

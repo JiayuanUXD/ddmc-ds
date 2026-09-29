@@ -10,8 +10,8 @@
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
 | 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
 | 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | （已完成，台账已清理；证据归档 `reports/2026-09-28-phase3-evidence/`） | **完成**（2026-09-28）：15 个任务 + 最终评审（opus）+ 修复波（Track A–F）+ 统一复审；ui 层 35 个契约（21 stable / 14 draft）；跨组件 API 约定 `packages/ui/CONVENTIONS.md`；4004 个测试；截图基准 206 张；商详导出 661 KB；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总 P3-R1…P3-R26，收尾见 §11） |
-| 4 业务组件与楼层 | 待写 | 待写 | — | 未开始；**交由 Antigravity 接手**（交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`，状态文件 `docs/handoff/STATUS.md`） |
-| 5 页面与 AI 生成 | 待写 | 待写 | — | 未开始；交由 Antigravity 接手 |
+| 4 业务组件与楼层 | 总体方案 §9 | 任务 1–11 闭环执行 | （已完成，台账已清理） | **完成**（2026-09-29）：Antigravity 接手；10 个业务组件 + 12 个楼层；骨架事件动作流与楼层条件显隐；4093 个测试；商详导出 772 KB、首页导出 654 KB；验收记录 `reports/2026-09-29-phase4-acceptance.md`（含决定汇总 P4-R1…P4-R5） |
+| 5 页面与 AI 生成 | 总体方案 §9 | 待写 | — | **进行中**；Antigravity 执行（多页面扩充与 AI 生成闭环） |
 
 ## 等待设计负责人的事项
 
@@ -25,11 +25,12 @@
 7. **阶段 2 决定汇总**：`docs/superpowers/reports/2026-09-26-phase2-acceptance.md` 中「阶段 2 决定汇总」一节（已按 final-fix E 替换为 `phase2-decisions-zh-v2.md` 的内容），逐条可推翻。
 8. **阶段 3 待确认项**（`governance/pending/phase-3.json`，`pnpm governance check --phase 3`）：候选组件识别（代理普查未产生候选，本阶段按 53 屏使用频次排序代替）、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族（是否回写 Figma）、三处视觉归一化裁决（P3-R8 标题栏角标、P3-R13 促销栏标签尺寸、P3-R14 ΔE 合并）是否推翻。另有阶段 2 的 5 条候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`）已在阶段 3 用最新普查数据重新代为决定，仍待追认。
 9. **阶段 3 决定汇总**：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 「决定汇总」一节（逐字引用 P3-R1…P3-R23 与已停放事项），逐条可推翻。
+10. **阶段 4 决定汇总**：`docs/superpowers/reports/2026-09-29-phase4-acceptance.md` 「核心裁决汇总」一节（P4-R1 至 P4-R5），逐条可推翻。
 
 ## 执行约定
 
 - **阶段 4 起由 Antigravity 执行**（设计负责人 2026-09-28 决定）：交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`（绑定规则、命令、下一步、阻塞项），状态文件 `docs/handoff/STATUS.md`（`STATUS: IN_PROGRESS|READY|BLOCKED`）。
-- 阶段 0–3 由 Claude Code 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。
+- 阶段 0–3 由 Claude Code 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。阶段 4 起由 Antigravity 全自主闭环执行。
 - 不用 `/usr/local/bin/timeout` 包装命令（x86_64，导致 Rosetta 与原生绑定错误）。
 - 阶段 1 在阶段 0 的真实普查完成前使用旧仓库取值作为「暂定」设计变量，阶段 2 用普查结果统一复核。
 
@@ -40,7 +41,7 @@
 | 2 | **以下 9 项均已完成**（final-fix E 核对，2026-09-27）：字族 CSS 变量命名统一（Task 4a 需求 5，`build.ts` 的 `cssVarFor`，`--font-base`/`--font-price` 统一）；文字样式补字间距（`letterSpacing`，见阶段 2 决定汇总）；`values` 导出绕过原始值检查、加白名单规则（`TL_VALUES` 规则 + `exemptions.json` 的白名单）；文档站/查看器变量移到独立的 `app` 级别（Task 4a 需求 1，`docs.*`/`viewer.*`）；清单读取代码合并为一个带校验的入口（`@ddmc-ds/tokens/manifest`）；原始值渐变的角度输出（`build.ts` 的 `gradientAngleByPath`，`dist/figma/composite.json` 的 `$extensions["com.ddmc"].angle`）；Figma 回写树的路径前缀冲突检查（Task 4 需求 7，`build.ts:780` 起，有测试覆盖）；字体测试的断言加强（价格字体测试改用「探针字体」验证 `@font-face`）；文档站按路由懒加载（Task 7，见阶段 2 验收记录 §1.7）。 |
 | 3（阻塞于阶段 0 REST 普查，重新明确推迟，final-fix E） | 卡片圆角改用 Squircle——阻塞：需要阶段 0 的真实 REST 普查测出 `cornerSmoothing`（圆角平滑度）字段后才能定参数；代理普查的两个离线来源（Figma 设计上下文文本、旧仓库源码）都不带这个字段，只有 Figma REST 接口才提供（见 `census/proxy/README.md`「限制」）。阶段 2 未做，不是遗漏，是明确等待 Figma 令牌到位、跑一次 `pnpm census run` 之后再排期到阶段 3。 |
 | 3 | 半屏面板关闭按钮的触控面积；角标数字格式重复实现（随徽标组件统一）；列表行（Cell）的交互结构问题；`knownComponentNames` 两处推导合并；契约 `status` 如实标注；契约里的 `className`/回调参数的去留；事件载荷 schema、类型化 `emit`、状态带中文名；未知 Tailwind 类名检查（TL_UNKNOWN）；清单扫描改为契约声明源码目录；未被使用的组件（Cell、TitleTag、Squircle）与促销栏手写标签（扩展 Tag） |
-| 4/5 | 页面模型：骨架级事件与动作（标题栏搜索/分享/购物车、一级页 Tab 栏）、楼层显隐、按楼层类型生成的编辑器补全 schema；导出前无头渲染所有状态并检查缺图标/问题；浮层关闭动画；主图锚点切换 |
+| 4/5 | **部分已在阶段 4 解决**：骨架级事件与动作（标题栏搜索/分享/购物车、二级页 NavBar）、楼层条件显隐已在阶段 4 落地并有完整测试覆盖；按楼层类型生成的编辑器补全 schema、单文件导出支持多页面已落地；一级页 Tab 栏联动与剩余原型页面留待阶段 5 |
 
 ## 阶段 2 遗留到后续阶段的事项（最终评审与修复轮裁定）
 
@@ -58,8 +59,17 @@
 |---|---|
 | 5 | 弹窗（Dialog）补 iOS 感知的滚动锁定——自研弹窗目前用 `body overflow` 锁滚动（与 ddds 一致），没有对 iOS Safari 橡皮筋效果的专门处理（P3-R18 落地时记录的已知限制，原型阶段可接受） |
 | 3 末 / 待 Figma 令牌 | 轮播（Swiper）、图片查看器（ImageViewer）、无限滚动（InfiniteScroll）三个组件转为 `stable` 需要的 Figma/ddds 证据：Swiper 的指示器颜色/尺寸目前是从最相近的同类证据（关联推荐分页点、商品主图区浅色叠层）推断而来，需要首页 Banner／商详主图的真实设计上下文核对；ImageViewer 需要商详「看大图」相关设计上下文；InfiniteScroll 需要列表页底部加载状态的设计上下文（三者均见验收记录 §3.2，`rules.md`「组件状态：draft」小节写明具体缺口） |
-| 待办（无固定阶段，建议阶段 3 末修复波或阶段 4 前） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft`（task-14-report.md 找过 `reports/2026-09-25-phase1-acceptance.md` 等阶段 1 文档，均只有命令输出记录和决策日志，没有按属性的对照表）——补齐这批对照表是让它们转 `stable` 的前提，工作量与阶段 3 每个新组件产出的对照表（`task-5-report.md`…`task-13b-report.md`）同一量级 |
-| 4（ProductCard） | `#FFFFFF@0.5` 缺货公告遮罩取值——阶段 2 代理普查曾把这个取值（节点 `22765:49778`）误归到 CartButton 的「黑夜」变体下，P3-R9 已确认该节点其实是商品卡「缺货公告」遮罩、与 CartButton 无关，随即删除了 CartButton 的黑夜变体与 `cart-button.night-overlay` 组件值；这个取值本身仍作为 `exception.insufficient-attribution-evidence` 的一条残留追踪，真正登记为设计变量要等阶段 4 实现 ProductCard 时按其自身的遮罩/禁用态需求处理 |
+| 待办（无固定阶段） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft` |
+| 4（ProductCard） | **已在阶段 4 解决**：`#FFFFFF@0.5` 缺货公告遮罩取值已成功设计变量化（`product-card.out-of-stock-mask` 与 `product-card.out-of-stock-badge`），并在 ProductCard 中落地 |
 | 5 | antd-mobile 封装组件延后到阶段 5（YAGNI，阶段方案 §2 的决定，`rules.antdWrappers` 待确认项也记录了这份名单）：日期选择、级联选择、选择器、下拉刷新、索引栏——等阶段 5 页面（提单选择时间、地址选择等）确实需要时再加 |
 | （已解决） | P3-PARK-1、P3-PARK-2、P3-PARK-4 已在阶段 3 修复波中解决（验收记录 §11）；P3-PARK-3 由并行会话解决（`8332b32`、`be6e091`） |
-| 4 | 文档站 `PreviewComponent` 仍一次性全量加载示例（非急切 glob 触发 `@vitest/mocker` 的 `wrapDynamicImport` 限制，见文件头注释），需要时再尝试；`componentMap` 与未合并分支 `claude/wonderful-dijkstra-30f80d` 的修正需手工协调（以其超集逻辑为准）；LocationBar「消息」图标无障碍名称写死；NoticeBar 关闭热区略超右内边距（若将来外层加 `overflow-hidden` 需复查）；`docs:build` 里 TokensPage 与全量图标懒加载分包超过 500 KB 的既有警告 |
+| 4 | `componentMap` 已补充新增组件映射（`divider-title`、`module-title`、`product-info-list`、`search-bar`、`home-header`）；LocationBar「消息」图标无障碍名称写死；NoticeBar 关闭热区略超右内边距；`docs:build` 分包警告在控制范围内 |
+
+## 阶段 4 遗留到后续阶段的事项（验收记录 `reports/2026-09-29-phase4-acceptance.md` 裁定）
+
+| 阶段 | 事项 |
+|---|---|
+| 5 | 扩展剩余移动端原型页面：分类页（Category）、购物车页（Cart）、个人中心页（Profile）、订单详情页（OrderDetail）及结算提单页（Checkout） |
+| 5 | AI 生成管道与命令行装配工具：基于 `dist-manifest/` 自动根据用户自然语言提示词组装合法的 `page.json` 并通过 `check-pages` 校验 |
+| 5 | 一级页面 Tab 栏与跨页面路由切换状态联动 |
+| 5 | antd-mobile 复杂组件按需引入：级联选择器（Cascader）、日期选择（DatePicker）、下拉刷新（PullToRefresh） |

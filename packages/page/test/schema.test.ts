@@ -148,7 +148,7 @@ describe('生成的 JSON Schema：字段带中文说明（fix round 1 #4，供�
     const blockEntrySchema = (
       schema.properties.slots as unknown as { additionalProperties: { items: { properties: Record<string, { description?: string }> } } }
     ).additionalProperties.items
-    for (const key of ['id', 'type', 'props', 'on']) {
+    for (const key of ['id', 'type', 'props', 'visible', 'on']) {
       const description = blockEntrySchema.properties[key]?.description
       expect(description, `BlockEntry.${key} 缺少 description`).toBeTruthy()
     }

@@ -106,21 +106,17 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
   })
 
   it(
-    '组件值（修复轮 1 新增）：已迁移组件按契约中文名分组，能跳到组件页；未迁移组件带「待迁移」与解析出的阶段号，' +
-      '150+ 个未迁移变量（如 product-card.*）此前在任何类别页都找不到',
+    '组件值（修复轮 1 新增）：已迁移组件按契约中文名分组，能跳到组件页（如 AddToCartBar、ProductCard）',
     async () => {
       const screen = await renderCategory('component')
-      // 已迁移：add-to-cart-bar 有对应契约 AddToCartBar（加购栏）。
+      // 已迁移：add-to-cart-bar 与 product-card 均有对应契约（加购栏、商品卡片）。
       expect(screen.container.textContent).toContain('add-to-cart-bar')
       expect(screen.container.textContent).toContain('加购栏')
       expect(screen.container.textContent).toContain('add-to-cart-bar.ai-badge-radius')
-      // 38 个分组里已迁移的都会有同样文案的「查看组件页」链接，getByRole 按文案找会撞 strict
-      // mode；改成直接检查 add-to-cart-bar 分组那一条链接确实指向它自己的契约名 AddToCartBar。
       expect(screen.container.querySelector('a[href="/components/AddToCartBar"]')).not.toBeNull()
-      // 未迁移（仍有 plannedComponent）：product-card 没有对应契约，说明里解析出规划阶段 4 落地。
       expect(screen.container.textContent).toContain('product-card')
-      expect(screen.container.textContent).toContain('待迁移')
-      expect(screen.container.textContent).toContain('阶段 4')
+      expect(screen.container.textContent).toContain('商品卡片')
+      expect(screen.container.querySelector('a[href="/components/ProductCard"]')).not.toBeNull()
     },
   )
 
