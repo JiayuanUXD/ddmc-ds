@@ -1,0 +1,220 @@
+/* 组件详情页（方案 §5.2），尺寸照 HeroUI 组件页实测（方案 §14）：
+ * 链接小标签到「用法」标题 32、二级标题到内容 24；「复制为 Markdown」高 36、左右内边距 16、全圆角；
+ * 示例预览区内边距 40、上圆角 12、1px 边框；参数表 14/24、表头次级背景、单元格内边距 10、行首尾圆角 12；
+ * 代码复制按钮 24 × 24、圆角 6；「展开代码」高 32、左右内边距 12、全圆角。 */
+.docs-component-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.docs-component-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-12);
+}
+
+.docs-status-chip {
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-full);
+  background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-status-chip[data-status='stable'] {
+  background-color: var(--docs-color-accent-subtle);
+  color: var(--docs-color-accent);
+}
+
+.docs-pill-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-36);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-full);
+  background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg);
+}
+
+.docs-pill-button[aria-disabled='true'] {
+  color: var(--docs-color-fg-subtle);
+  cursor: not-allowed;
+}
+
+.docs-section {
+  margin-top: var(--space-32);
+}
+
+.docs-section > h2 {
+  margin-bottom: var(--space-24);
+}
+
+.docs-section h3 {
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-12);
+}
+
+.docs-usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.docs-example-preview {
+  display: flex;
+  justify-content: center;
+  padding: var(--docs-example-preview-padding);
+  border: var(--size-1) solid var(--docs-color-border);
+  border-bottom: 0;
+  border-top-left-radius: var(--radius-12);
+  border-top-right-radius: var(--radius-12);
+  background-color: var(--docs-color-stage);
+}
+
+.docs-example-preview-standalone {
+  border-bottom: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-12);
+}
+
+.docs-preview-frame {
+  display: block;
+  border: 0;
+  background-color: transparent;
+}
+
+.docs-code-block {
+  position: relative;
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-code-block[data-attached] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.docs-code {
+  margin: 0;
+  padding: var(--space-16);
+  overflow-x: auto;
+  color: var(--docs-color-fg);
+}
+
+.docs-code-block[data-expanded='false'] .docs-code {
+  max-height: var(--docs-code-collapsed-height);
+  overflow: hidden;
+}
+
+.docs-code-copy {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-24);
+  height: var(--size-24);
+  border-radius: var(--radius-6);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-code-toggle {
+  position: absolute;
+  bottom: var(--space-12);
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--size-32);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-full);
+  /* 用页面底色而不是 surface：深色下代码面板（surface-muted 叠在底色上）与 surface 是同一个灰，按钮会隐进面板里 */
+  background-color: var(--docs-color-bg);
+  color: var(--docs-color-fg);
+}
+
+.docs-code-block[data-expanded='true'] .docs-code-toggle {
+  position: static;
+  display: block;
+  margin: 0 auto var(--space-12);
+  transform: none;
+}
+
+.docs-table-wrap {
+  overflow-x: auto;
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.docs-table th {
+  padding: var(--space-10);
+  text-align: left;
+  font: var(--docs-text-table-head);
+  color: var(--docs-color-fg);
+  background-color: var(--docs-color-surface-muted);
+}
+
+/* 表头是几个字的列名，不折行（「默认值」一列很窄，折行会变成一字一行） */
+.docs-table th {
+  white-space: nowrap;
+}
+
+.docs-table th:first-child {
+  border-top-left-radius: var(--radius-12);
+  border-bottom-left-radius: var(--radius-12);
+}
+
+.docs-table th:last-child {
+  border-top-right-radius: var(--radius-12);
+  border-bottom-right-radius: var(--radius-12);
+}
+
+.docs-table td {
+  padding: var(--space-10);
+  vertical-align: top;
+  font: var(--docs-text-table);
+  color: var(--docs-color-fg-muted);
+  border-bottom: var(--size-1) solid var(--docs-color-border);
+}
+
+.docs-inline-code {
+  font: var(--docs-text-code);
+  color: var(--docs-color-fg);
+}
+
+/* API 参考里的标识符（参数名、回调名、变体的英文名）不从中间断开：aria-label 不该断成两行。只用在这几处——设计变量的
+ * 路径可能很长，不折行会把表格撑出横向滚动条；变体、状态的中文名同理，不折行会把右边的参数列挤成一条窄缝 */
+.docs-inline-code-nowrap {
+  white-space: nowrap;
+}
+
+/* 变体、状态的参数是一整段没有空格的 JSON：允许在任意位置折行，不把整张表撑出横向滚动条 */
+.docs-inline-code-wrap {
+  overflow-wrap: anywhere;
+}
+
+.docs-required {
+  margin-left: var(--space-4);
+  color: var(--docs-color-accent);
+}
+
+.docs-token-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.docs-swatch {
+  display: inline-block;
+  width: var(--size-16);
+  height: var(--size-16);
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-4);
+}

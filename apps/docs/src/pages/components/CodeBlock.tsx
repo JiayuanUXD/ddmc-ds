@@ -1,0 +1,54 @@
+// 代码块（方案 §5.2）：照 HeroUI——右上角复制，长代码默认折叠到 docs.code-collapsed-height，底部「展开代码」。
+// 代码没超出折叠高度时不显示折叠按钮，避免「点了没反应」（P1-R11）。不做语法高亮（代为决定，见验收记录）。
+import { Icon } from '@ddmc-ds/ui'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+
+export interface CodeBlockProps {
+  code: string
+  language: 'tsx' | 'json'
+  /** 默认 true：超出折叠高度时折叠 */
+  collapsible?: boolean
+  /** 接在示例预览区下方时去掉上圆角 */
+  attached?: boolean
+}
+
+export function CodeBlock({ code, language, collapsible = true, attached = false }: CodeBlockProps) {
+  const id = useId()
+  const preRef = useRef<HTMLPreElement>(null)
+  const [expanded, setExpanded] = useState(!collapsible)
+  const [overflowing, setOverflowing] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'done' | 'failed'>('idle')
+
+  useLayoutEffect(() => {
+    const pre = preRef.current
+    if (collapsible && pre && !expanded) setOverflowing(pre.scrollHeight > pre.clientHeight)
+  }, [code, collapsible, expanded])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopyState('done')
+    } catch {
+      setCopyState('failed')
+    }
+  }
+
+  const showToggle = collapsible && (overflowing || expanded)
+  return (
+    <div className="docs-code-block" data-attached={attached || undefined} data-expanded={expanded}>
+      <button type="button" className="docs-code-copy" aria-label={copyState === 'done' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制代码'} onClick={() => void copy()}>
+        <span aria-hidden="true">
+          <Icon name="Copy" size={16} />
+        </span>
+      </button>
+      <pre ref={preRef} id={id} className="docs-code docs-text-code">
+        <code data-language={language}>{code}</code>
+      </pre>
+      {showToggle && (
+        <button type="button" className="docs-code-toggle docs-text-button-sm" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded((v) => !v)}>
+          {expanded ? '收起代码' : '展开代码'}
+        </button>
+      )}
+    </div>
+  )
+}

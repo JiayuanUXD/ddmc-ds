@@ -1,72 +1,53 @@
-// 参数表：直接读契约的 JSON Schema（zod `.meta({ label, description })` 生成，见
-// packages/ui/src/contract/define-contract.ts）——每个属性的 label/description/type/enum 都是
-// JSON Schema 属性节点上的同级字段，不需要另外解析 zod 定义。
-import type { ContractCallback, ContractEvent } from '@ddmc-ds/ui/contracts'
+// API 参考里的几张表（方案 §5.2），表格样式照 HeroUI。回调、事件保留「英文名 / 中文名 / 载荷字段 / 说明」四列；
+// 状态、变体用「中文名（英文名）」一列，与之前的展示约定一致。
+import type { ContractCallback, ContractEvent, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
+import { defaultText, describeProps, describeType } from './props-format.js'
+import type { PropsTableSchema } from './props-format.js'
 
-const ENUM_PREVIEW_LIMIT = 8
-
-export interface JsonSchemaProperty {
-  label?: string
-  description?: string
-  type?: string
-  enum?: unknown[]
-}
-
-export interface PropsTableSchema {
-  properties?: Record<string, JsonSchemaProperty>
-  required?: string[]
-}
-
-function describeType(prop: JsonSchemaProperty): string {
-  if (prop.enum && prop.enum.length > 0) {
-    const shown = prop.enum.slice(0, ENUM_PREVIEW_LIMIT).map(String)
-    const rest = prop.enum.length - shown.length
-    return rest > 0 ? `${shown.join(' / ')} 等共 ${prop.enum.length} 个取值` : shown.join(' / ')
-  }
-  return prop.type ?? '—'
-}
+export type { PropsTableSchema } from './props-format.js'
 
 export function PropsTable({ schema }: { schema: PropsTableSchema }) {
-  const properties = schema.properties ?? {}
+  const entries = Object.entries(schema.properties ?? {})
   const required = new Set(schema.required ?? [])
-  const entries = Object.entries(properties)
-
-  if (entries.length === 0) {
-    return <p className="type-standard-14 docs-fg-muted">该组件没有参数。</p>
-  }
-
+  if (entries.length === 0) return <p className="docs-text-body docs-fg-muted">该组件没有参数。</p>
   return (
-    <table className="w-full border-collapse">
-      <thead>
-        <tr className="border-b docs-border text-left">
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">参数名</th>
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">中文名</th>
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">类型</th>
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">必填</th>
-          <th className="py-8 type-standard-12 docs-fg-subtle">说明</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map(([key, prop]) => (
-          <tr key={key} className="border-b docs-border align-top">
-            <td className="py-8 pr-16 type-standard-12 docs-fg">{key}</td>
-            <td className="py-8 pr-16 type-standard-12 docs-fg">{prop.label ?? '—'}</td>
-            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{describeType(prop)}</td>
-            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{required.has(key) ? '是' : '否'}</td>
-            <td className="py-8 type-standard-12 docs-fg-muted">{prop.description ?? ''}</td>
+    <div className="docs-table-wrap">
+      <table className="docs-table">
+        <thead>
+          <tr>
+            <th>参数</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {entries.map(([key, prop]) => (
+            <tr key={key}>
+              <td>
+                <code className="docs-inline-code docs-inline-code-nowrap">{key}</code>
+                {required.has(key) && (
+                  <span className="docs-required" aria-label="必填">
+                    *
+                  </span>
+                )}
+              </td>
+              <td>
+                <code className="docs-inline-code">{describeType(prop)}</code>
+              </td>
+              <td>{defaultText(prop)}</td>
+              <td>
+                <div className="docs-fg">{prop.label ?? '—'}</div>
+                {prop.description && <div>{prop.description}</div>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
-// 回调/事件表（阶段 3 任务 2 需求 3）：ContractCallback、ContractEvent 结构相同（name/label/
-// description/payload），两栏「回调」「事件」共用这一个组件，只是数据源不同（contract.callbacks/
-// contract.events）。是否渲染这张表（还是整块隐藏）由调用方（ComponentPage）决定——与「变体」一节
-// 现有的隐藏方式一致（`contract.variants && contract.variants.length > 0 && (...)`），这里不用再判断
-// 一遍 items 是否为空、也不需要一条"没有回调"的占位文案（任务简报："隐藏空的表格块，而不是渲染一个
-// 空表格"——参数表 0 个参数时展示"该组件没有参数"是既有行为，不在这条规则调整范围内）。
 function payloadFieldsOf(item: ContractCallback | ContractEvent): string {
   if (!item.payload) return '—'
   const fields = Object.keys(item.payload.shape)
@@ -75,25 +56,88 @@ function payloadFieldsOf(item: ContractCallback | ContractEvent): string {
 
 export function EventLikeTable({ items }: { items: readonly (ContractCallback | ContractEvent)[] }) {
   return (
-    <table className="w-full border-collapse">
-      <thead>
-        <tr className="border-b docs-border text-left">
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">英文名</th>
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">中文名</th>
-          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">载荷字段</th>
-          <th className="py-8 type-standard-12 docs-fg-subtle">说明</th>
-        </tr>
-      </thead>
-      <tbody>
-        {items.map((item) => (
-          <tr key={item.name} className="border-b docs-border align-top">
-            <td className="py-8 pr-16 type-standard-12 docs-fg">{item.name}</td>
-            <td className="py-8 pr-16 type-standard-12 docs-fg">{item.label}</td>
-            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{payloadFieldsOf(item)}</td>
-            <td className="py-8 type-standard-12 docs-fg-muted">{item.description ?? ''}</td>
+    <div className="docs-table-wrap">
+      <table className="docs-table">
+        <thead>
+          <tr>
+            <th>英文名</th>
+            <th>中文名</th>
+            <th>载荷字段</th>
+            <th>说明</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr key={item.name}>
+              <td>
+                <code className="docs-inline-code docs-inline-code-nowrap">{item.name}</code>
+              </td>
+              <td>{item.label}</td>
+              <td>{payloadFieldsOf(item)}</td>
+              <td>{item.description ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** 变体、状态的参数：一整段没有空格的 JSON，过长的字符串已缩短（describeProps），允许在任意位置折行 */
+function propsText(props: unknown) {
+  return props ? <code className="docs-inline-code docs-inline-code-wrap">{describeProps(props)}</code> : '—'
+}
+
+/** 变体：中文名、英文名分两列（与状态表的「中文名（英文名）」写法区分，避免同名文字重复出现） */
+export function VariantsTable({ variants }: { variants: readonly ContractVariant[] }) {
+  return (
+    <div className="docs-table-wrap">
+      <table className="docs-table">
+        <thead>
+          <tr>
+            <th>变体</th>
+            <th>英文名</th>
+            <th>参数</th>
+          </tr>
+        </thead>
+        <tbody>
+          {variants.map((variant) => (
+            <tr key={variant.name}>
+              <td>{variant.label}</td>
+              <td>
+                <code className="docs-inline-code docs-inline-code-nowrap">{variant.name}</code>
+              </td>
+              <td>{propsText(variant.props)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** 状态：沿用「中文名（英文名）」的展示约定（阶段 3 任务 2 需求 3，docs.test.tsx 按这个文字断言） */
+export function StatesTable({ states }: { states: readonly ContractState[] }) {
+  return (
+    <div className="docs-table-wrap">
+      <table className="docs-table">
+        <thead>
+          <tr>
+            <th>状态</th>
+            <th>参数</th>
+          </tr>
+        </thead>
+        <tbody>
+          {states.map((state) => (
+            <tr key={state.name}>
+              <td>
+                {state.label}（{state.name}）
+              </td>
+              <td>{propsText(state.props)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }

@@ -1,0 +1,105 @@
+/* 正文排版（方案 §5.2 使用规则、§7.2 指南）：rules.md 渲染结果与 MDX 指南共用。
+ * 标题用 docs.text.* 层级；rules.md 的标题已降级（一级 → 三级），指南保留自己的一级、二级标题。 */
+.docs-prose {
+  font: var(--docs-text-body);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-prose h1 {
+  margin-bottom: var(--space-16);
+  font: var(--docs-text-h1);
+  color: var(--docs-color-fg);
+}
+
+.docs-prose h2 {
+  margin: var(--space-32) 0 var(--space-24);
+  font: var(--docs-text-h2);
+  color: var(--docs-color-fg);
+}
+
+.docs-prose h3 {
+  margin: var(--space-24) 0 var(--space-12);
+  font: var(--docs-text-h3);
+  color: var(--docs-color-fg);
+}
+
+.docs-prose h4 {
+  margin: var(--space-16) 0 var(--space-8);
+  font: var(--docs-text-label);
+  color: var(--docs-color-fg);
+}
+
+/* rules.md 里的三级标题（###）降级后是五级：同样是标题样式，颜色退一档，不能落回正文的样子 */
+.docs-prose h5,
+.docs-prose h6 {
+  margin: var(--space-16) 0 var(--space-8);
+  font: var(--docs-text-label);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-prose p,
+.docs-prose ul,
+.docs-prose ol,
+.docs-prose table,
+.docs-prose pre {
+  margin-bottom: var(--space-16);
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  padding-left: var(--space-20);
+}
+
+.docs-prose ul {
+  list-style: disc;
+}
+
+.docs-prose ol {
+  list-style: decimal;
+}
+
+.docs-prose code {
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-4);
+  font: var(--docs-text-code);
+  color: var(--docs-color-fg);
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-prose pre {
+  padding: var(--space-16);
+  overflow-x: auto;
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.docs-prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-prose th,
+.docs-prose td {
+  padding: var(--space-10);
+  text-align: left;
+  font: var(--docs-text-table);
+  border-bottom: var(--size-1) solid var(--docs-color-border);
+}
+
+.docs-prose th {
+  font: var(--docs-text-table-head);
+  color: var(--docs-color-fg);
+}
+
+.docs-prose strong {
+  color: var(--docs-color-fg);
+}
+
+.docs-prose a {
+  color: var(--docs-color-accent);
+}

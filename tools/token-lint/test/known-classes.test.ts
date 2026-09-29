@@ -65,8 +65,8 @@ describe('loadKnownClasses：真实仓库（裁决 1：以 @ddmc-ds/ui/styles.cs
     expect(known!.isKnown('ddmc-toast')).toBe(true)
   })
 
-  it('文档站 markdown 排版类（apps/docs/src/docs.css）也判定为已知——CSS 选择器扫描覆盖 apps/*/src', () => {
-    expect(known!.isKnown('markdown-body')).toBe(true)
+  it('文档站正文排版类（apps/docs/src/styles/prose.css 的 .docs-prose）也判定为已知——CSS 选择器扫描覆盖 apps/*/src', () => {
+    expect(known!.isKnown('docs-prose')).toBe(true)
   })
 })
 
