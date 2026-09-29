@@ -5,6 +5,7 @@
 // 只在间距页渐染一次（见 SpacingScale.tsx 顶部注释），这里只留一句话链接过去，不重复渐染。
 import { Link } from 'react-router'
 import { pxValue, radiusTokens, shadowTokens } from '../../data/tokens.js'
+import { ShadowSwatch } from './ShadowSwatch.js'
 import { TokenRow } from './TokenRow.js'
 
 // fix round 1 item 4：`radius.smoothing` 是超椭圆平滑度系数（type: number，值 0.6，没有单位），
@@ -22,7 +23,7 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
     return (
       <div className="flex flex-col">
         {shadowTokens.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 rounded-12 docs-bg-surface" style={{ boxShadow: `var(${t.cssVar})` }} />} />
+          <TokenRow key={t.path} token={t} preview={<ShadowSwatch cssVar={t.cssVar} />} />
         ))}
       </div>
     )
@@ -42,7 +43,7 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
       </p>
       <div className="flex flex-col">
         {shapeTokens.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 border docs-border docs-bg-surface" style={{ borderRadius: `var(${t.cssVar})` }} />} />
+          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 border docs-border docs-bg-stage" style={{ borderRadius: `var(${t.cssVar})` }} />} />
         ))}
         {valueTokens.map((t) => (
           <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44" />} note={SMOOTHING_NOTE} />

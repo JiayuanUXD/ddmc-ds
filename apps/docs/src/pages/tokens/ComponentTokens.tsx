@@ -9,6 +9,7 @@ import { Link } from 'react-router'
 import type { ComponentTokenGroup } from '../../data/component-tokens.js'
 import { componentTokenGroups } from '../../data/component-tokens.js'
 import type { TokenEntry, TypographyValue } from '../../data/tokens.js'
+import { ShadowSwatch } from './ShadowSwatch.js'
 import { TokenRow } from './TokenRow.js'
 
 /** 按 token.type 切换的通用预览：这个页面横跨全部 38 个组件、6 种取值类型，不像其它类别页那样
@@ -20,7 +21,7 @@ function ComponentTokenPreview({ token }: { token: TokenEntry }) {
     case 'gradient':
       return <div className="h-44 w-44 rounded-12 border docs-border" style={{ background: `var(${token.cssVar})` }} />
     case 'shadow':
-      return <div className="h-44 w-44 rounded-12 docs-bg-surface" style={{ boxShadow: `var(${token.cssVar})` }} />
+      return <ShadowSwatch cssVar={token.cssVar} />
     case 'typography': {
       const v = token.value as TypographyValue
       return (

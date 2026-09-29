@@ -9,6 +9,12 @@
   background-color: var(--docs-color-bg);
 }
 
+/* 深色时告诉浏览器整页是深色方案：滚动条、输入框的清除按钮、下拉选择的弹层这些浏览器自带的控件
+ * 也跟着变深，不会在深色页面里冒出一块浅色的。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 .docs-bg { background-color: var(--docs-color-bg); }
 .docs-bg-surface { background-color: var(--docs-color-surface); }
 .docs-bg-muted { background-color: var(--docs-color-surface-muted); }
