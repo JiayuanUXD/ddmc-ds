@@ -50,6 +50,14 @@ const rowStyle: CSSProperties = {
   minHeight: vars.size['30'],
 }
 
+// 默认态背景模糊（何时启用见组件内 useBlur）。内联 style 不经过 Vite 的 CSS 管线，不会像 toast.css
+// 那样由 Lightning CSS 按构建目标自动补 -webkit- 前缀；Safari/iOS 18 之前只认 -webkit-backdrop-filter，
+// 而 Vite 默认构建目标包含 Safari/iOS 16.4，所以标准属性与前缀属性同值双写（与 Keyboard 一致）。
+const blurStyle: CSSProperties = {
+  backdropFilter: `blur(${vars.notification.blur})`,
+  WebkitBackdropFilter: `blur(${vars.notification.blur})`,
+}
+
 const tagStyle: CSSProperties = {
   borderRadius: vars.radius['3'],
   paddingLeft: vars.space['3'],
@@ -88,7 +96,7 @@ export function Notification({
       {...markers}
       role="status"
       className={['flex w-full items-center', className].filter(Boolean).join(' ')}
-      style={{ ...rowStyle, backgroundColor: bg, backdropFilter: useBlur ? `blur(${vars.notification.blur})` : undefined }}
+      style={{ ...rowStyle, backgroundColor: bg, ...(useBlur ? blurStyle : undefined) }}
     >
       <div className="flex min-w-0 flex-1 items-center" style={{ gap: vars.space['6'] }}>
         {leading === 'icon' && <Icon name={iconName} size={16} className="icon-primary shrink-0" />}

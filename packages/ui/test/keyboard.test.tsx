@@ -42,6 +42,15 @@ describe('Keyboard（SSR 渲染：仅用于原型示意、image-like、不可聚
     expect(html).toContain('>ABC<')
   })
 
+  // 内联 style 不经过 Vite 的 CSS 管线，没有任何环节按构建目标补 -webkit- 前缀；Safari/iOS 18 之前
+  // 只认 -webkit-backdrop-filter，所以 WebkitBackdropFilter 那一行不是冗余，不能删。
+  it('背景模糊同时写标准属性与 -webkit- 前缀属性（Safari/iOS 18 之前只认前缀版）', () => {
+    const html = renderToStaticMarkup(<Keyboard />)
+    // 标准属性前面必须是 `;` 或 `"`（style 属性开头）：`-webkit-backdrop-filter:…` 本身就包含 `backdrop-filter:…` 这个子串
+    expect(html).toMatch(/[;"]backdrop-filter:blur\(var\(--keyboard-backdrop-blur\)\)/)
+    expect(html).toContain('-webkit-backdrop-filter:blur(var(--keyboard-backdrop-blur))')
+  })
+
   it('三种模式都有对应的契约状态', () => {
     const names = (keyboardContract.states ?? []).map((s) => s.name)
     expect(names).toEqual(expect.arrayContaining(['upper', 'lower', 'symbol']))

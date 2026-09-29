@@ -11,6 +11,15 @@ describe('Notification（SSR 渲染：重要度→样式映射、语义、关闭
     expect(html).toContain(`blur(var(--notification-blur))`)
   })
 
+  // 内联 style 不经过 Vite 的 CSS 管线，没有任何环节按构建目标补 -webkit- 前缀；Safari/iOS 18 之前
+  // 只认 -webkit-backdrop-filter，而 Vite 默认构建目标包含 Safari/iOS 16.4，所以组件必须自己同值双写。
+  it.each(['default', 'icon'] as const)('importance="default"、leading="%s"：模糊同时写标准属性与 -webkit- 前缀属性（Safari/iOS 18 之前只认前缀版）', (leading) => {
+    const html = renderToStaticMarkup(<Notification leading={leading} text="您的订单正在配送中" />)
+    // 标准属性前面必须是 `;` 或 `"`（style 属性开头）：`-webkit-backdrop-filter:…` 本身就包含 `backdrop-filter:…` 这个子串
+    expect(html).toMatch(/[;"]backdrop-filter:blur\(var\(--notification-blur\)\)/)
+    expect(html).toContain('-webkit-backdrop-filter:blur(var(--notification-blur))')
+  })
+
   it('importance="default" 且 leading="tag" 时背景改为纯白、不带模糊（ddds 特例）', () => {
     const html = renderToStaticMarkup(<Notification leading="tag" text="支持7天无理由退换货" />)
     expect(html).toContain('background-color:var(--color-bg-card)')
