@@ -68,6 +68,15 @@ describe('楼层示例截图基准（375 宽视口，每个契约的每个示例
 })
 
 describe('骨架示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+  for (const demo of demos.PrimaryTemplate!) {
+    it(`primary：${demo.name}`, async () => {
+      await page.viewport(375, 812)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-primary-${demo.name}`)
+    })
+  }
+
   for (const demo of demos.SecondaryTemplate!) {
     it(`secondary：${demo.name}`, async () => {
       await page.viewport(375, 812)
@@ -103,6 +112,17 @@ describe('BottomActionBar 交互', () => {
 })
 
 describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上（不是空壳）', () => {
+  it('primary：标记就是骨架自己的根节点，高度非零', async () => {
+    await page.viewport(375, 812)
+    const demo = demos.PrimaryTemplate![0]!
+    const screen = await render(<>{demo.render()}</>)
+    const marked = document.querySelector('[data-ddmc-template="primary"]')
+    expect(marked).not.toBeNull()
+    expect(marked).toBe(screen.container.firstElementChild)
+    expect(marked!.getAttribute('data-ddmc-version')).toBe(templates.primary.version)
+    expect((marked as HTMLElement).getBoundingClientRect().height).toBeGreaterThan(0)
+  })
+
   it('secondary：标记就是骨架自己的根节点，高度非零', async () => {
     await page.viewport(375, 812)
     const demo = demos.SecondaryTemplate![0]!

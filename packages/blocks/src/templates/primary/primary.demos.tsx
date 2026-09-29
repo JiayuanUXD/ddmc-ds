@@ -1,0 +1,78 @@
+import type { ComponentDemo } from '@ddmc-ds/ui'
+import { primaryTemplate } from './index.js'
+import { demoBlockContext } from '../../define.js'
+
+export const demos: ComponentDemo[] = [
+  {
+    name: 'home',
+    label: '首页高亮态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-home')
+      return primaryTemplate.render(
+        { activeTab: 'home', header: 'none' },
+        {
+          content: (
+            <div className="p-4 text-center text-sm text-text-sub">
+              首页内容区示例（顶部无白底占位状态栏，由首页首屏楼层承接）
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+  {
+    name: 'category',
+    label: '分类高亮态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-category')
+      return primaryTemplate.render(
+        { activeTab: 'category', header: 'standard' },
+        {
+          content: (
+            <div className="p-4 text-center text-sm text-text-sub">
+              分类页内容区示例（标准白底状态栏）
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+  {
+    name: 'cart',
+    label: '购物车高亮态带角标',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-cart')
+      return primaryTemplate.render(
+        { activeTab: 'cart', header: 'standard', cartBadge: 5 },
+        {
+          content: (
+            <div className="p-4 text-center text-sm text-text-sub">
+              购物车内容区示例（购物车角标 5）
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+  {
+    name: 'mine',
+    label: '我的高亮态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-mine')
+      return primaryTemplate.render(
+        { activeTab: 'mine', header: 'standard' },
+        {
+          content: (
+            <div className="p-4 text-center text-sm text-text-sub">
+              个人中心内容区示例
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+]

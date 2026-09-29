@@ -34,9 +34,9 @@ const BLOCK_NAMES = [
   'ProductWaterfall',
 ] as const
 
-describe('契约：全部 20 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 22 个契约', () => {
-    expect(contracts).toHaveLength(22)
+describe('契约：全部 20 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 23 个契约', () => {
+    expect(contracts).toHaveLength(23)
   })
 
   it('每个契约都带 jsonSchema', () => {

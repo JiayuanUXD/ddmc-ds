@@ -16,6 +16,8 @@ import { promoBarBlock } from './promo-bar/index.js'
 import { demos as promoBarDemos } from './promo-bar/promo-bar.demos.js'
 import { serviceBarBlock } from './service-bar/index.js'
 import { demos as serviceBarDemos } from './service-bar/service-bar.demos.js'
+import { primaryTemplate } from './templates/primary/index.js'
+import { demos as primaryTemplateDemos } from './templates/primary/primary.demos.js'
 import { secondaryTemplate } from './templates/secondary/index.js'
 import { demos as secondaryTemplateDemos } from './templates/secondary/secondary.demos.js'
 import { sheetTemplate } from './templates/sheet/index.js'
@@ -68,6 +70,7 @@ export {
   homeTodayFrenzyBlock,
   homeFeaturesBlock,
   productWaterfallBlock,
+  primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
 }
@@ -103,8 +106,9 @@ export const blocks: Record<string, Block<any>> = {
   ProductWaterfall: productWaterfallBlock,
 }
 
-/** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
+/** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
 export const templates: Record<string, Template<any>> = {
+  primary: primaryTemplate,
   secondary: secondaryTemplate,
   sheet: sheetTemplate,
 }
@@ -131,6 +135,7 @@ export const demos: Record<string, Demo[]> = {
   HomeTodayFrenzy: homeTodayFrenzyDemos,
   HomeFeatures: homeFeaturesDemos,
   ProductWaterfall: productWaterfallDemos,
+  PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }

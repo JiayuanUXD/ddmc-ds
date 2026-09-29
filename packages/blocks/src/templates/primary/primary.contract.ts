@@ -1,0 +1,50 @@
+import { z } from 'zod'
+import { templateDef } from '../../define.js'
+
+export const tabChangeEventPayload = z.object({
+  key: z.string().meta({ label: '选中的 Tab 标识' }),
+})
+
+export const primaryProps = z.object({
+  header: z.enum(['standard', 'immersive', 'none']).default('standard').meta({
+    label: '头部样式',
+    description: 'standard=顶部正常占位状态栏；immersive=状态栏绝对定位悬浮；none=无模板状态栏（由内容区头部楼层自行承接）',
+  }),
+  statusBarTheme: z.enum(['light', 'dark']).default('dark').meta({
+    label: '状态栏主题',
+    description: 'light=白字反白（深色背景）；dark=黑字（浅色背景）',
+  }),
+  activeTab: z.enum(['home', 'category', 'eat', 'rank', 'cart', 'mine']).default('home').meta({
+    label: '当前活跃 Tab',
+    description: '对应底部 TabBar 选中的 tab key',
+  }),
+  cartBadge: z.union([z.number(), z.string()]).optional().meta({
+    label: '购物车角标',
+    description: '购物车 Tab 上显示的商品数量',
+  }),
+  showTabBar: z.boolean().default(true).meta({
+    label: '显示底部导航栏',
+    description: '是否显示常驻底部 TabBar',
+  }),
+})
+
+export const primaryDef = templateDef({
+  name: 'PrimaryTemplate',
+  label: '一级页',
+  version: '1.0.0',
+  status: 'draft',
+  summary: 'App 一级常驻页面骨架：状态栏 + 可滚动内容区 + 底部常驻 TabBar 导航 + HomeIndicator',
+  source: 'packages/blocks/src/templates/primary',
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '12321:43156' },
+  props: primaryProps,
+  slots: ['content', 'footer'],
+  events: [
+    { name: 'tabChange', label: '切换 Tab', payload: tabChangeEventPayload },
+  ] as const,
+  variants: [
+    { name: 'home', label: '首页态', props: { activeTab: 'home', header: 'none' } },
+    { name: 'category', label: '分类态', props: { activeTab: 'category', header: 'standard' } },
+    { name: 'cart', label: '购物车态', props: { activeTab: 'cart', header: 'standard', cartBadge: 3 } },
+    { name: 'mine', label: '我的态', props: { activeTab: 'mine', header: 'standard' } },
+  ],
+})

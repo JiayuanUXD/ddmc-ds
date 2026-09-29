@@ -35,6 +35,7 @@ import { reviewAreaDef } from './review-area/review-area.contract.js'
 import { richTextDetailDef } from './rich-text-detail/rich-text-detail.contract.js'
 import { serviceBarDef } from './service-bar/service-bar.contract.js'
 import { soulRecipeDef } from './soul-recipe/soul-recipe.contract.js'
+import { primaryDef } from './templates/primary/primary.contract.js'
 import { secondaryDef } from './templates/secondary/secondary.contract.js'
 import { sheetDef } from './templates/sheet/sheet.contract.js'
 import { defineBlockContract, defineTemplateContract } from './define.js'
@@ -62,6 +63,7 @@ export const homeTodayFrenzyContract = defineBlockContract(homeTodayFrenzyDef)
 export const homeFeaturesContract = defineBlockContract(homeFeaturesDef)
 export const productWaterfallContract = defineBlockContract(productWaterfallDef)
 
+export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
 
@@ -89,8 +91,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ProductWaterfall: productWaterfallContract,
 }
 
-/** 骨架注册表键（secondary、sheet）→ 该骨架的契约 */
+/** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */
 export const templateContracts: Record<string, TemplateContract<ZodRawShape>> = {
+  primary: primaryContract,
   secondary: secondaryContract,
   sheet: sheetContract,
 }
