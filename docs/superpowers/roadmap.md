@@ -11,7 +11,7 @@
 | 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
 | 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | （已完成，台账已清理；证据归档 `reports/2026-09-28-phase3-evidence/`） | **完成**（2026-09-28）：15 个任务 + 最终评审（opus）+ 修复波（Track A–F）+ 统一复审；ui 层 35 个契约（21 stable / 14 draft）；跨组件 API 约定 `packages/ui/CONVENTIONS.md`；4004 个测试；截图基准 206 张；商详导出 661 KB；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总 P3-R1…P3-R26，收尾见 §11） |
 | 4 业务组件与楼层 | 总体方案 §9 | 任务 1–11 闭环执行 | （已完成，台账已清理） | **完成**（2026-09-29）：Antigravity 接手；10 个业务组件 + 12 个楼层；骨架事件动作流与楼层条件显隐；4093 个测试；商详导出 772 KB、首页导出 654 KB；验收记录 `reports/2026-09-29-phase4-acceptance.md`（含决定汇总 P4-R1…P4-R5） |
-| 5 页面与 AI 生成 | 总体方案 §9 | 待写 | — | **进行中**；Antigravity 执行（多页面扩充与 AI 生成闭环） |
+| 5 页面与 AI 生成 | `specs/2026-09-29-phase5-pages-ai-design.md` | `plans/2026-09-29-phase5-pages-ai.md` | （已完成，台账已清理） | **完成**（2026-09-29）：Antigravity 全自主闭环；一级页骨架 PrimaryTemplate；5 个核心页面（分类、购物车、我的、提单、订单详情）与 11 个业务楼层；基于 dist-manifest 的 AI 页面配置生成链路与自愈 CLI（`pnpm page:generate`）；全量 7 页面单文件 HTML 导出（全部 ≤ 772 KB）；4376 个测试全绿；验收记录 `reports/2026-09-29-phase5-acceptance.md`（含决定汇总 P5-R1…P5-R4） |
 
 ## 等待设计负责人的事项
 
@@ -26,6 +26,7 @@
 8. **阶段 3 待确认项**（`governance/pending/phase-3.json`，`pnpm governance check --phase 3`）：候选组件识别（代理普查未产生候选，本阶段按 53 屏使用频次排序代替）、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族（是否回写 Figma）、三处视觉归一化裁决（P3-R8 标题栏角标、P3-R13 促销栏标签尺寸、P3-R14 ΔE 合并）是否推翻。另有阶段 2 的 5 条候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`）已在阶段 3 用最新普查数据重新代为决定，仍待追认。
 9. **阶段 3 决定汇总**：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 「决定汇总」一节（逐字引用 P3-R1…P3-R23 与已停放事项），逐条可推翻。
 10. **阶段 4 决定汇总**：`docs/superpowers/reports/2026-09-29-phase4-acceptance.md` 「核心裁决汇总」一节（P4-R1 至 P4-R5），逐条可推翻。
+11. **阶段 5 决定汇总**：`docs/superpowers/reports/2026-09-29-phase5-acceptance.md` 「核心裁决与设计决策汇总」一节（P5-R1 至 P5-R4），逐条可推翻。
 
 ## 执行约定
 

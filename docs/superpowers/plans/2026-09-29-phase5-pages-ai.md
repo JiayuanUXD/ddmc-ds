@@ -18,7 +18,7 @@
 
 ## 任务拆解（Tasks）
 
-- [ ] **Task 1: 一级页骨架模板 `PrimaryTemplate`**
+- [x] **Task 1: 一级页骨架模板 `PrimaryTemplate`**
   - 在 `packages/blocks/src/templates/primary/` 下实现 `PrimaryTemplate`：
     - `primary.contract.ts`：定义 `activeTab`、`cartBadge` 等 props，声明 `tabChange` 契约事件
     - `index.tsx`：状态栏 + 可滚动容器（联动 `useDeviceScrollLocked`）+ 底部 TabBar（配置 6 个 iconAsset）+ 底部横条
@@ -27,7 +27,7 @@
   - 导出并注册到 `packages/blocks/src/contracts.ts` 与 `packages/blocks/src/index.ts`
   - 编写模板测试并确保 `tools/structure` 通过
 
-- [ ] **Task 2: 分类页（Category）楼层与端到端页面配置**
+- [x] **Task 2: 分类页（Category）楼层与端到端页面配置**
   - 实现 3 个分类业务楼层：
     - `packages/blocks/src/category-nav/`：一级分类横向滑动胶囊与二级分类竖向导航条
     - `packages/blocks/src/category-sub-filter/`：三级细分类目与价格/销量排序
@@ -36,7 +36,7 @@
   - 创建 `content/mocks/category.json` 与 `content/pages/category/page.json`
   - 验证 `pnpm check:pages`
 
-- [ ] **Task 3: 购物车页（Cart）楼层与端到端页面配置**
+- [x] **Task 3: 购物车页（Cart）楼层与端到端页面配置**
   - 实现 3 个购物车业务楼层：
     - `packages/blocks/src/cart-header/`：免运费门槛进度条与配送站点提示
     - `packages/blocks/src/cart-item-group/`：商品选择列表（勾选框、主图、步进器联动、失效商品）
@@ -45,7 +45,7 @@
   - 创建 `content/mocks/cart.json` 与 `content/pages/cart/page.json`
   - 验证 `pnpm check:pages`
 
-- [ ] **Task 4: 「我的」个人中心页（Profile）楼层与页面配置**
+- [x] **Task 4: 「我的」个人中心页（Profile）楼层与页面配置**
   - 实现 3 个个人中心业务楼层：
     - `packages/blocks/src/profile-header/`：用户头像昵称、设置、绿卡/黑金会员特权卡
     - `packages/blocks/src/profile-order-belt/`：订单状态快捷金刚区（待支付、待发货、待评价、退款售后）
@@ -54,7 +54,7 @@
   - 创建 `content/mocks/profile.json` 与 `content/pages/profile/page.json`
   - 验证 `pnpm check:pages`
 
-- [ ] **Task 5: 履约提单与订单页面（Checkout & OrderDetail）**
+- [x] **Task 5: 履约提单与订单页面（Checkout & OrderDetail）**
   - 实现核心楼层：
     - `packages/blocks/src/checkout-address-delivery/`：地址选择与送达时效
     - `packages/blocks/src/checkout-pay-bar/`：提单支付吸底栏
@@ -62,7 +62,7 @@
   - 创建 `content/mocks/checkout.json`、`content/pages/checkout/page.json`、`content/mocks/order-detail.json`、`content/pages/order-detail/page.json`
   - 验证 `pnpm check:pages`
 
-- [ ] **Task 6: AI 页面配置生成链路与命令行工具**
+- [x] **Task 6: AI 页面配置生成链路与命令行工具**
   - 实现 `packages/page/src/ai/` 模块：
     - `context.ts`：自动读取 `dist-manifest/` 提取 blocks 清单、props 与动作 schema
     - `prompt.ts`：格式化系统 Prompt，定义结构化生成指南与常见组合规范
@@ -70,12 +70,12 @@
   - 编写 CLI 脚本：`packages/page/scripts/generate-page.ts`，支持 `pnpm page:generate <prompt> [--output <id>]`
   - 编写回归与端到端测试：`packages/page/test/ai-generate.test.ts`，验证不同 prompt 均能输出 100% 通过 `validatePage` 的页面配置
 
-- [ ] **Task 7: 单文件 HTML 导出全覆盖与体积预算守卫**
+- [x] **Task 7: 单文件 HTML 导出全覆盖与体积预算守卫**
   - 运行 `pnpm export` 对全部 6 个页面进行导出
   - 校验各页面单文件体积（上限 2048 KB）
   - 补充 `apps/export/test/` 针对新页面的测试
 
-- [ ] **Task 8: 阶段 5 终审、全量 7 门禁回归与验收归档**
+- [x] **Task 8: 阶段 5 终审、全量 7 门禁回归与验收归档**
   - 运行全量验证：
     - `pnpm -r run typecheck`
     - `pnpm -r run test`
