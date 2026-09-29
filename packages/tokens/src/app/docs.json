@@ -70,7 +70,7 @@
       "$type": "dimension",
       "$value": "545px",
       "$extensions": { "com.ddmc": { "label": "文档站·搜索弹窗最大高度", "provisional": true } },
-      "$description": "搜索弹窗高度上限，HeroUI 文档站实测（方案 §14）：输入 but 出现结果时弹窗高 545"
+      "$description": "搜索弹窗高度上限，HeroUI 文档站实测（方案 §14）：在搜索框输入英文字母 but 出现结果时，弹窗高 545"
     },
     "segmented-item-height": {
       "$type": "dimension",
@@ -118,7 +118,7 @@
       "$type": "dimension",
       "$value": "100dvh",
       "$extensions": { "com.ddmc": { "label": "文档站·视口高度", "provisional": true } },
-      "$description": "视口高度。吸顶侧边栏与本页目录的最大高度等于视口高度减去顶部栏总高；apps 源码里不能写带单位的长度，所以登记成变量"
+      "$description": "视口高度。吸顶侧边栏与本页目录的最大高度等于视口高度减去顶部栏总高；apps 源码里不能写带单位的长度，所以登记成变量。方案 §3.4、§4 与本计划 Global Constraints：apps 源码不能写带单位长度"
     },
     "component-preview-min-height": {
       "$type": "dimension",
@@ -209,7 +209,7 @@
         "$type": "typography",
         "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.10}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·小标记", "provisional": true } },
-        "$description": "目录里的「草稿」等小标记 10/20 字重 600，HeroUI 文档站实测（方案 §14）New 标记"
+        "$description": "目录里的「草稿」等小标记 10/20 字重 600，对应 HeroUI 文档站目录里「New」标记的实测（方案 §14）"
       },
       "brand": {
         "$type": "typography",
@@ -229,37 +229,37 @@
         "$type": "color",
         "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·卡片背景", "provisional": true } },
-        "$description": "卡片、弹窗、抽屉背景"
+        "$description": "卡片、弹窗、抽屉背景。取叮咚 color.bg.card（DS-1），用途见方案 §4"
       },
       "surface-muted": {
         "$type": "color",
         "$value": "{color.bg.page}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·次级背景", "provisional": true } },
-        "$description": "次级背景：表头、代码块、目录选中项、搜索框、链接小标签"
+        "$description": "次级背景：表头、代码块、目录选中项、搜索框、链接小标签。取叮咚 color.bg.page（DS-1），用途见方案 §4"
       },
       "border": {
         "$type": "color",
         "$value": "{color.border.default}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·边框", "provisional": true } },
-        "$description": "边框与分隔线"
+        "$description": "边框与分隔线。取叮咚 color.border.default（DS-1），用途见方案 §4"
       },
       "fg": {
         "$type": "color",
         "$value": "{color.text.primary}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·正文", "provisional": true } },
-        "$description": "正文与标题"
+        "$description": "正文与标题。取叮咚 color.text.primary（DS-1），用途见方案 §4"
       },
       "fg-muted": {
         "$type": "color",
         "$value": "{color.text.secondary}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·次级文字", "provisional": true } },
-        "$description": "导语、次级文字、未选中的目录项"
+        "$description": "导语、次级文字、未选中的目录项。取叮咚 color.text.secondary（DS-1），用途见方案 §4"
       },
       "fg-subtle": {
         "$type": "color",
         "$value": "{color.text.tertiary}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·弱化文字", "provisional": true } },
-        "$description": "说明性小字、英文名、小标记"
+        "$description": "说明性小字、英文名、小标记。取叮咚 color.text.tertiary（DS-1），用途见方案 §4"
       },
       "accent": {
         "$type": "color",
@@ -271,19 +271,19 @@
         "$type": "color",
         "$value": "{color.brand.subtle}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·强调浅底", "provisional": true } },
-        "$description": "强调浅底：稳定状态标记的底色"
+        "$description": "强调浅底：稳定状态标记的底色。取叮咚 color.brand.subtle（DS-1），用途见方案 §4"
       },
       "on-accent": {
         "$type": "color",
         "$value": "{color.text.inverse}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·强调色上的文字", "provisional": true } },
-        "$description": "强调色背景上的文字"
+        "$description": "强调色背景上的文字。取叮咚 color.text.inverse（DS-1），用途见方案 §4"
       },
       "overlay": {
         "$type": "color",
         "$value": "{color.overlay.mask}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·遮罩", "provisional": true } },
-        "$description": "搜索弹窗与抽屉的遮罩"
+        "$description": "搜索弹窗与抽屉的遮罩。取叮咚 color.overlay.mask（DS-1），用途见方案 §4"
       },
       "stage": {
         "$type": "color",
