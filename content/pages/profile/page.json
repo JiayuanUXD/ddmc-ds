@@ -98,5 +98,15 @@
   "vars": {
     "activeTab": "mine",
     "cartCount": 3
+  },
+  "states": {
+    "regular": {
+      "label": "非会员态",
+      "patch": {
+        "profileHeader": {
+          "$mock": "profile.headerRegular"
+        }
+      }
+    }
   }
 }

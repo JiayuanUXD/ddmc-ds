@@ -102,5 +102,15 @@
         }
       }
     ]
+  },
+  "states": {
+    "empty-filter": {
+      "label": "筛选结果为空",
+      "patch": {
+        "view": {
+          "$mock": "category.viewEmpty"
+        }
+      }
+    }
   }
 }

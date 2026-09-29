@@ -12,7 +12,12 @@
       "showShare": false
     },
     "on": {
-      "back": [{ "action": "toast", "text": "返回上一页" }]
+      "back": [
+        {
+          "action": "toast",
+          "text": "返回上一页"
+        }
+      ]
     }
   },
   "slots": {
@@ -24,8 +29,18 @@
           "$mock": "order-detail.timeline"
         },
         "on": {
-          "contactRider": [{ "action": "toast", "text": "正在呼叫配送员" }],
-          "statusDetailPress": [{ "action": "toast", "text": "查看履约轨迹" }]
+          "contactRider": [
+            {
+              "action": "toast",
+              "text": "正在呼叫配送员"
+            }
+          ],
+          "statusDetailPress": [
+            {
+              "action": "toast",
+              "text": "查看履约轨迹"
+            }
+          ]
         }
       },
       {
@@ -35,7 +50,12 @@
           "$mock": "order-detail.items"
         },
         "on": {
-          "itemPress": [{ "action": "toast", "text": "查看商品详情" }]
+          "itemPress": [
+            {
+              "action": "toast",
+              "text": "查看商品详情"
+            }
+          ]
         }
       },
       {
@@ -52,9 +72,24 @@
           "$mock": "order-detail.faq"
         },
         "on": {
-          "press": [{ "action": "toast", "text": "查看常见问题" }]
+          "press": [
+            {
+              "action": "toast",
+              "text": "查看常见问题"
+            }
+          ]
         }
       }
     ]
+  },
+  "states": {
+    "completed": {
+      "label": "已送达完成态",
+      "patch": {
+        "orderTimeline": {
+          "$mock": "order-detail.timelineCompleted"
+        }
+      }
+    }
   }
 }

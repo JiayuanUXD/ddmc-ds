@@ -287,5 +287,51 @@
         "salesCount": 8900
       }
     ]
+  },
+  "viewEmpty": {
+    "subCategories": [
+      {
+        "id": "rec",
+        "name": "推荐"
+      },
+      {
+        "id": "fresh",
+        "name": "新品"
+      },
+      {
+        "id": "live",
+        "name": "活鲜"
+      },
+      {
+        "id": "crab",
+        "name": "虾蟹"
+      },
+      {
+        "id": "shell",
+        "name": "贝类"
+      },
+      {
+        "id": "fish",
+        "name": "鱼类"
+      },
+      {
+        "id": "dry",
+        "name": "海产干货"
+      },
+      {
+        "id": "cured",
+        "name": "腌制熏制"
+      },
+      {
+        "id": "premium",
+        "name": "高端海鲜"
+      },
+      {
+        "id": "sashimi",
+        "name": "刺身"
+      }
+    ],
+    "subTags": [],
+    "products": []
   }
 }

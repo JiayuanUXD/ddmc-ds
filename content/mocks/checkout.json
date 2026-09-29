@@ -14,7 +14,9 @@
         "id": "ck1",
         "title": "崇明生态草莓 500g 精装盒",
         "spec": "500g/盒",
-        "image": { "$asset": "cart/product-yuanqi.png" },
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
         "price": "29.90",
         "originPrice": "38.00",
         "quantity": 2,
@@ -24,7 +26,9 @@
         "id": "ck2",
         "title": "日日鲜冷藏鲜牛奶 950ml",
         "spec": "950ml/瓶",
-        "image": { "$asset": "cart/product-haoxian.png" },
+        "image": {
+          "$asset": "cart/product-haoxian.png"
+        },
         "price": "12.80",
         "quantity": 1,
         "checked": true
@@ -36,9 +40,20 @@
     "estimatedPrice": "89.50",
     "total": "实付以结算页为准",
     "rows": [
-      { "label": "商品总价", "value": "¥110.80" },
-      { "label": "配送费", "value": "¥0.00", "originalValue": "¥5.00" },
-      { "label": "店铺优惠", "value": "-¥21.30", "discount": true }
+      {
+        "label": "商品总价",
+        "value": "¥110.80"
+      },
+      {
+        "label": "配送费",
+        "value": "¥0.00",
+        "originalValue": "¥5.00"
+      },
+      {
+        "label": "店铺优惠",
+        "value": "-¥21.30",
+        "discount": true
+      }
     ]
   },
   "payBar": {
@@ -46,5 +61,9 @@
     "totalDiscount": "已省¥26.30",
     "payButtonText": "立即支付",
     "disabled": false
+  },
+  "addressEmpty": {
+    "deliveryTime": "今天 18:30-19:00 送达",
+    "deliveryType": "叮咚专送"
   }
 }

@@ -112,5 +112,21 @@
         }
       }
     ]
+  },
+  "states": {
+    "empty": {
+      "label": "购物车空态",
+      "vars": {
+        "cartCount": 0
+      },
+      "patch": {
+        "cartItemGroup": {
+          "$mock": "cart.itemGroupEmpty"
+        },
+        "cartSettleBar": {
+          "$mock": "cart.settleBarEmpty"
+        }
+      }
+    }
   }
 }
