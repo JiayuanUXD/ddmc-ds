@@ -1,5 +1,9 @@
 // 文档站的 Vitest 配置：四个 project。
 // - "unit"（node）：跑真实 `vite build`（fix round 1 item 2 的「构建产物 CSS」检查），不碰浏览器。
+//   与 ui/biz/blocks/page 的 "unit" project 一样展开 `uiVitestPreset`：test/blur-scale.test.ts 在
+//   node 里 SSR 渲染 BlurScale，经 TokenRow 间接 import 了 `@ddmc-ds/ui` 主入口（含 antd-mobile），
+//   不展开时 Node 直接 require antd-mobile 的 CJS 入口、把它引用的 .css 当 JS 解析，报 SyntaxError
+//   （原因见 packages/ui/vitest-preset.ts 顶部注释）。
 // - "browser"：复用 `@ddmc-ds/ui/vitest-preset` 的 `uiBrowserProject`，setupFiles 加载文档站自己的
 //   `docs.css`（不是 `@ddmc-ds/ui/styles.css`）——fix round 1 之前这里直接用 ui 的样式表，测试完全
 //   绕开了 docs.css 自己的 `@source` 配置，`docs.css` 的 `@source` 路径写错也测不出来。
@@ -19,7 +23,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
-import { uiBrowserProject } from '@ddmc-ds/ui/vitest-preset'
+import { uiBrowserProject, uiVitestPreset } from '@ddmc-ds/ui/vitest-preset'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
 import { navIndexPlugin } from './scripts/nav-index-plugin.js'
 
@@ -81,6 +85,7 @@ export default defineConfig({
   test: {
     projects: [
       {
+        ...uiVitestPreset,
         // Track F：component-tokens.test.ts 会 import data/contracts.ts，后者依赖
         // navIndexPlugin() 的虚拟模块 `virtual:ddmc-nav-index`——即使这是 "node" environment，
         // Vitest 底层仍然用 Vite/vite-node 做模块解析，没有注册这个插件的话这个说明符会
@@ -91,6 +96,7 @@ export default defineConfig({
           environment: 'node',
           include: ['test/**/*.test.ts'],
           exclude: ['test/browser/**'],
+          ...uiVitestPreset.test,
         },
       },
       plainBrowserProject(),
