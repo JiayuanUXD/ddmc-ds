@@ -9,9 +9,9 @@
 //    `rounded-card`）。变体前缀（`hover:` 等）、`!important`（前后皆可）、`/` 透明度修饰符都是
 //    整段候选原样交给这个函数处理，不用自己剥离——Tailwind 自己知道怎么解析变体。
 // 2. 项目自己 CSS 里定义的类选择器也算"已知"（裁决 2 第一条）：`packages/*/src/**/*.css`、
-//    `apps/*/src/**/*.css` 里出现的每一个类选择器（如 `.ddmc-sheet`、`.markdown-body`）——覆盖
+//    `apps/*/src/**/*.css` 里出现的每一个类选择器（如 `.ddmc-sheet`、`.docs-prose`）——覆盖
 //    antd-mobile 封装组件包装层作用域的类（`sheet.css`/`toast.css`）与文档站排版类
-//    （`docs.css`）。第三方前缀（如 antd-mobile 内部自己用的 `adm-`）如果真的在源码里以字符串
+//    （`apps/docs/src/styles/*.css`）。第三方前缀（如 antd-mobile 内部自己用的 `adm-`）如果真的在源码里以字符串
 //    字面量形式出现、又没有对应的项目 CSS 选择器，才登记进配置的 `knownClassPrefixes`
 //    （每条都要写中文理由，见 exemptions.json）——裁决 2 第二条；不做其它任何形式的豁免。
 //

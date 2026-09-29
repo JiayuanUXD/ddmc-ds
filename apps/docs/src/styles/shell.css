@@ -162,6 +162,12 @@
   padding-left: var(--space-24);
 }
 
+/* 第三级：只有组件页「使用规则」里 rules.md 的三级标题（裁决 P27）。36 是控制者的决定：方案 §14 只实测了两级（12、24），
+ * 三级在第二级的基础上再缩进 12。 */
+.docs-toc-link[data-level='4'] {
+  padding-left: var(--space-36);
+}
+
 .docs-toc-link[aria-current='location'] {
   color: var(--docs-color-fg);
   box-shadow: inset var(--size-2) 0 0 var(--docs-color-accent);

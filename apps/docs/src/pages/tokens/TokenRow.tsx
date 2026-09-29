@@ -10,43 +10,29 @@
 // path 是这个容器的直接子元素，天然满足这个约束（不受详情是否展开影响）。
 import { Icon, Pressable } from '@ddmc-ds/ui'
 import type { ReactNode } from 'react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { TokenCensusEvidence } from '../../data/coverage.js'
 import { censusEvidenceFor as realCensusEvidenceFor, latestCoverage as realLatestCoverage } from '../../data/coverage.js'
 import type { TokenUsage } from '../../data/manifest.js'
 import { manifestAvailable as realManifestAvailable, usersOfToken as realUsersOfToken } from '../../data/manifest.js'
 import type { TokenEntry } from '../../data/tokens.js'
 import { formatTokenValue } from '../../data/tokens.js'
+import { useCopy } from '../../hooks/useCopy.js'
 
 function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1500)
-    return () => clearTimeout(timer)
-  }, [copied])
-
-  const handleCopy = (): void => {
-    const clipboard = navigator.clipboard as { writeText?: (text: string) => Promise<void> } | undefined
-    if (!clipboard?.writeText) return
-    // 复制失败（浏览器拒绝授权、无浏览器环境等）只是锦上添花的辅助功能失效，不应该抛出未捕获
-    // 异常打断页面其它交互——静默吞掉，不设 catch 之外的兜底 UI。
-    clipboard.writeText(text).then(
-      () => setCopied(true),
-      () => {},
-    )
-  }
+  // 复制的统一实现（hooks/useCopy.ts，评审修复轮 I5）：复制失败（浏览器拒绝授权、无浏览器环境等）只是锦上添花的辅助功能失效，
+  // useCopy 已经接住，不会抛出未捕获异常打断页面其它交互；这里沿用原来的取舍——不为失败另设提示，只在成功时显示「已复制」。
+  const { state, copy } = useCopy()
 
   return (
     <Pressable
-      onPress={handleCopy}
+      onPress={() => void copy(text)}
       aria-label={`复制 ${text}`}
       className="inline-flex w-fit items-center gap-4 rounded-4 border docs-border docs-bg-surface px-6 py-2 type-standard-11 docs-fg-muted"
     >
       <code className="break-all">{text}</code>
       <Icon name="Copy" size={12} className="docs-fg-subtle" />
-      {copied && <span className="docs-fg-accent">已复制</span>}
+      {state === 'done' && <span className="docs-fg-accent">已复制</span>}
     </Pressable>
   )
 }

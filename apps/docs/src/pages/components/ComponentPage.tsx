@@ -1,12 +1,13 @@
 // 路由 `/components/:name`：组件详情页，各节顺序照 HeroUI 组件页（方案 §5.2）：
 // 头部 → 用法 → 示例 → （Icon 专有：全部图标）→ 使用规则 → API 参考 → 设计变量。
-// 重量级数据（完整契约、示例、示例代码、rules.md）按 source 懒加载（Track F 的做法），切换组件时先清空，
-// 一起 setState，避免新旧数据撕裂；头部只用导航索引，立刻可用。
+// 重量级数据（完整契约、示例、示例代码、rules.md、楼层与骨架的真实用法）按 source 懒加载（Track F 的做法），一起到齐一起显示；
+// 头部只用导航索引，立刻可用。
 import type { Contract, Demo } from '@ddmc-ds/ui/contracts'
+import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import type { ZodRawShape } from 'zod'
-import { loadContractDetail, loadDemoSources, loadDemos, loadRulesMd } from '../../data/component-loaders.js'
+import { loadBlockUsage, loadContractDetail, loadDemoSources, loadDemos, loadRulesMd } from '../../data/component-loaders.js'
 import { findContract, isTemplateContract } from '../../data/contracts.js'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { ApiSection } from './ApiSection.js'
@@ -22,34 +23,62 @@ export interface ComponentDetail {
   demos: Demo[]
   demoSources: Record<string, string>
   rulesMd: string | undefined
+  /** 楼层、骨架在 content/pages 里的真实用法（页面的「用法」与「复制为 Markdown」共用）；ui、biz 或没有页面在用时没有 */
+  usage: BlockUsage | undefined
 }
 
-function useComponentDetail(nav: NavIndexEntry | undefined): ComponentDetail | undefined {
-  const [detail, setDetail] = useState<ComponentDetail | undefined>(undefined)
+export type ComponentDetailLoader = (nav: NavIndexEntry) => Promise<ComponentDetail>
+
+async function loadComponentDetail(nav: NavIndexEntry): Promise<ComponentDetail> {
+  const [contract, demos, demoSources, rulesMd, usage] = await Promise.all([
+    loadContractDetail(nav.source, nav.name),
+    loadDemos(nav.source),
+    loadDemoSources(nav.source),
+    loadRulesMd(nav.source),
+    // 楼层与骨架才有页面在用；用法索引按需加载，ui、biz 页不下载它
+    nav.layer === 'block' ? loadBlockUsage(nav.name) : undefined,
+  ])
+  return { contract, demos, demoSources, rulesMd, usage }
+}
+
+/** 加载结果连同它是给哪个组件加载的一起存：换组件时，第一次渲染里新 nav 配着上一个组件的结果，名字对不上就当作还没加载。
+ * 不能靠 effect 里「先清空」——effect 在那一次渲染提交之后才跑，那一帧里旧内容还挂在新组件的头部下面：外壳的锚点滚动
+ * （useHashScroll）会在旧内容里找到同名锚点、滚过去，随后内容被清空、新内容到齐后没人再滚一次（评审 I4：后退回带 # 的地址）。
+ * 也不用给路由元素加 key 整页重挂：外壳、本页目录、锚点滚动的监听都留在原处，只有数据按名字对号。 */
+interface LoadState {
+  name: string
+  detail?: ComponentDetail
+  failed?: boolean
+}
+
+function useComponentDetail(nav: NavIndexEntry | undefined, load: ComponentDetailLoader): { detail: ComponentDetail | undefined; failed: boolean } {
+  const [state, setState] = useState<LoadState>()
   useEffect(() => {
-    setDetail(undefined)
     if (!nav) return
     let cancelled = false
-    void (async () => {
-      const [contract, demos, demoSources, rulesMd] = await Promise.all([
-        loadContractDetail(nav.source, nav.name),
-        loadDemos(nav.source),
-        loadDemoSources(nav.source),
-        loadRulesMd(nav.source),
-      ])
-      if (!cancelled) setDetail({ contract, demos, demoSources, rulesMd })
-    })()
+    load(nav).then(
+      (detail) => {
+        if (!cancelled) setState({ name: nav.name, detail })
+      },
+      (error: unknown) => {
+        // 加载失败（网络错误、部署新旧版本不一致导致按需文件不存在）：留下线索，页面上说「加载失败」，不停在「加载中…」
+        console.error(`[docs] 组件「${nav.name}」的详情加载失败`, error)
+        if (!cancelled) setState({ name: nav.name, failed: true })
+      },
+    )
     return () => {
       cancelled = true
     }
-  }, [nav?.name, nav?.source])
-  return detail
+  }, [nav?.name, nav?.source, load])
+  const current = state?.name === nav?.name ? state : undefined
+  return { detail: current?.detail, failed: current?.failed === true }
 }
 
-export function ComponentPage() {
+/** `load` 只给测试换掉加载函数用（模拟加载失败）；路由里渲染的 <ComponentPage /> 不传，走真实的按需加载 */
+export function ComponentPage({ load = loadComponentDetail }: { load?: ComponentDetailLoader } = {}) {
   const { name } = useParams<{ name: string }>()
   const nav = name ? findContract(name) : undefined
-  const detail = useComponentDetail(nav)
+  const { detail, failed } = useComponentDetail(nav, load)
   const rulesHtml = useMemo(() => (detail?.rulesMd ? renderRulesMarkdown(detail.rulesMd) : undefined), [detail?.rulesMd])
 
   if (!nav) return <p className="docs-text-body docs-fg-muted">未找到组件「{name}」。</p>
@@ -57,17 +86,23 @@ export function ComponentPage() {
   const isTemplate = isTemplateContract(nav.name)
   return (
     <article>
-      {/* 换到另一个组件时 ComponentPage 不会重新挂载：按组件名重置头部，两个复制按钮的「已复制」不能带到下一个组件 */}
+      {/* 头部里两个复制按钮的「已复制」要在换组件时立刻清掉（不等它自己回到初始状态）：按组件名重置 */}
       <ComponentHeader key={nav.name} nav={nav} detail={detail} />
       {!detail ? (
-        <p className="docs-section docs-text-body docs-fg-muted">加载中…</p>
+        failed ? (
+          <p className="docs-section docs-text-body docs-fg-muted" role="alert">
+            加载失败，请刷新页面重试。
+          </p>
+        ) : (
+          <p className="docs-section docs-text-body docs-fg-muted">加载中…</p>
+        )
       ) : (
         <>
           <section className="docs-section">
             <h2 id="usage" className="docs-text-h2 docs-fg">
               用法
             </h2>
-            <UsageSection nav={nav} firstDemo={detail.demos[0]} isTemplate={isTemplate} />
+            <UsageSection nav={nav} firstDemo={detail.demos[0]} isTemplate={isTemplate} usage={detail.usage} />
           </section>
           <section className="docs-section">
             <h2 id="examples" className="docs-text-h2 docs-fg">

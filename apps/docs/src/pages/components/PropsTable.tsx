@@ -1,14 +1,13 @@
 // API 参考里的几张表（方案 §5.2），表格样式照 HeroUI。回调、事件保留「英文名 / 中文名 / 载荷字段 / 说明」四列；
 // 状态、变体用「中文名（英文名）」一列，与之前的展示约定一致。
 import type { ContractCallback, ContractEvent, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
-import { defaultText, describeProps, describeType } from './props-format.js'
+import { defaultText, describeProps, describeType, isRequired } from './props-format.js'
 import type { PropsTableSchema } from './props-format.js'
 
 export type { PropsTableSchema } from './props-format.js'
 
 export function PropsTable({ schema }: { schema: PropsTableSchema }) {
   const entries = Object.entries(schema.properties ?? {})
-  const required = new Set(schema.required ?? [])
   if (entries.length === 0) return <p className="docs-text-body docs-fg-muted">该组件没有参数。</p>
   return (
     <div className="docs-table-wrap">
@@ -26,10 +25,14 @@ export function PropsTable({ schema }: { schema: PropsTableSchema }) {
             <tr key={key}>
               <td>
                 <code className="docs-inline-code docs-inline-code-nowrap">{key}</code>
-                {required.has(key) && (
-                  <span className="docs-required" aria-label="必填">
-                    *
-                  </span>
+                {isRequired(schema, key) && (
+                  <>
+                    <span className="docs-required" aria-hidden="true">
+                      *
+                    </span>
+                    {/* 读屏读得到的「必填」：视觉上隐藏的文字，比 span 上的 aria-label 可靠（评审 M5） */}
+                    <span className="sr-only">必填</span>
+                  </>
                 )}
               </td>
               <td>

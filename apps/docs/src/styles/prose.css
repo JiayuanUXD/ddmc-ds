@@ -1,5 +1,6 @@
 /* 正文排版（方案 §5.2 使用规则、§7.2 指南）：rules.md 渲染结果与 MDX 指南共用。
- * 标题用 docs.text.* 层级；rules.md 的标题已降级（一级 → 三级），指南保留自己的一级、二级标题。 */
+ * 标题用 docs.text.* 层级；rules.md 的标题已降级（开头的一级文档标题去掉，二级 → 三级、三级 → 四级，更深的依次下降一级，
+ * 最多到六级，见 pages/components/rules-markdown.ts），指南保留自己的一级、二级标题。 */
 .docs-prose {
   font: var(--docs-text-body);
   color: var(--docs-color-fg-muted);
@@ -29,7 +30,7 @@
   color: var(--docs-color-fg);
 }
 
-/* rules.md 里的三级标题（###）降级后是五级：同样是标题样式，颜色退一档，不能落回正文的样子 */
+/* rules.md 里的四、五级标题（####、#####）降级后是五、六级：同样是标题样式，颜色比四级退一档，不能落回正文的样子 */
 .docs-prose h5,
 .docs-prose h6 {
   margin: var(--space-16) 0 var(--space-8);

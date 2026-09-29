@@ -18,6 +18,8 @@
 // 四层 `../` 从 apps/docs/src/data/ 回到仓库根。
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import type { Demo } from '@ddmc-ds/ui/contracts'
+import type { BlockUsage } from 'virtual:ddmc-block-usage'
+import { toJSONSchema } from 'zod'
 import type { ZodRawShape } from 'zod'
 
 const contractLoaders = import.meta.glob('../../../../packages/*/src/**/*.contract.ts') as Record<string, () => Promise<Record<string, Contract<ZodRawShape>>>>
@@ -49,6 +51,27 @@ function rulesFileKey(source: string): string {
   return `../../../../${source}/rules.md`
 }
 
+/** 楼层、骨架的 `<kebab>.contract.ts` 导出的是定义（`xxxDef`，没有 jsonSchema）；完整契约（`defineBlockContract` /
+ * `defineTemplateContract`）是 packages/blocks/src/contracts.ts 里再包一层才有的，按 source 只加载一份定义时拿不到。没有补的话，
+ * 34 个楼层与骨架页的参数表永远是「该组件没有参数」，「复制为 Markdown」也写成「没有参数。」。这里按 `defineContract` 里同一行
+ * （`z.toJSONSchema(def.props, { unrepresentable: 'any' })`）懒计算并缓存 jsonSchema；ui、biz 的契约已经有，原样返回。 */
+function withJsonSchema(contract: Omit<Contract<ZodRawShape>, 'jsonSchema'> & { jsonSchema?: unknown }): Contract<ZodRawShape> {
+  // 只看有没有这个属性，不读它的值：ui、biz 契约的 jsonSchema 是懒计算的访问器，读了就当场算一遍
+  if ('jsonSchema' in contract) return contract as Contract<ZodRawShape>
+  let cached: unknown
+  let computed = false
+  return {
+    ...contract,
+    get jsonSchema(): unknown {
+      if (!computed) {
+        cached = toJSONSchema(contract.props, { unrepresentable: 'any' })
+        computed = true
+      }
+      return cached
+    },
+  }
+}
+
 /** 懒加载某个组件/楼层/骨架的完整契约（含 variants/states/callbacks/events、懒计算的
  * jsonSchema）。找不到对应 loader（source 拼写错误或目录结构不符约定）返回 undefined，调用方按
  * 「暂无数据」处理，不抛错——不应该因为文档站自己的数据问题打断组件页面渲染。 */
@@ -60,7 +83,8 @@ export async function loadContractDetail(source: string, contractName: string): 
   // （buttonContract/cellContract/...），按契约自己的 `name` 字段在模块的全部具名导出里找，而不是
   // 猜测变量名的拼写规则（camelCase(kebab) + "Contract" 这条规则本身没问题，但直接按值找更不容易
   // 因为改名/重构而悄悄失配）。
-  return Object.values(mod).find((v): v is Contract<ZodRawShape> => !!v && typeof v === 'object' && 'name' in v && v.name === contractName)
+  const found = Object.values(mod).find((v): v is Contract<ZodRawShape> => !!v && typeof v === 'object' && 'name' in v && v.name === contractName)
+  return found && withJsonSchema(found)
 }
 
 /** 懒加载某个组件/楼层/骨架的示例数组（`Demo[]`，含每个示例的 `render`）。找不到时返回空数组，
@@ -83,4 +107,11 @@ export async function loadRulesMd(source: string): Promise<string | undefined> {
 export async function loadDemoSources(source: string): Promise<Record<string, string>> {
   const loader = demoSourceLoaders[kebabFileKey(source, '.demos.tsx')]
   return loader ? loader() : {}
+}
+
+/** 楼层与骨架在 content/pages 里的第一处真实用法（构建期索引 virtual:ddmc-block-usage）：页面的「用法」一节和「复制为
+ * Markdown」用同一份。没有页面在用返回 undefined。索引只有楼层、骨架页要用，所以动态引入，别的页面不下载。 */
+export async function loadBlockUsage(name: string): Promise<BlockUsage | undefined> {
+  const { blockUsage } = await import('virtual:ddmc-block-usage')
+  return blockUsage[name]
 }

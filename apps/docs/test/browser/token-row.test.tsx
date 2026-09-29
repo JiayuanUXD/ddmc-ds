@@ -3,7 +3,7 @@
 // 因为真实数据里目前没有任何一条 deprecated 的变量（阶段 2 弃用流程还没有实际用到——
 // 设计方案 §4.2「不改名，走弃用流程」目前没有变量被合并），没法从真实数据反向找一条来测已弃用
 // 标记，只能用夹具。
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import type { TokenCensusEvidence } from '../../src/data/coverage.js'
 import type { TokenUsage } from '../../src/data/manifest.js'
@@ -143,5 +143,47 @@ describe('TokenRow：「使用它的组件与楼层」「普查证据」两节�
     await screen.getByText('详情').click()
     expect(screen.container.textContent).toContain('普查命中 7 次')
     expect(screen.container.textContent).toContain('设计上下文 · 夹具节点（fixture:1）')
+  })
+})
+
+// 复制按钮（详情里的 CSS 变量、工具类）：复制成功时按钮上出现「已复制」，过一会儿自己消失；复制被拒绝时不出错、也没有任何提示
+// （沿用原来的取舍：复制只是辅助功能，不为它另设失败提示）。评审修复轮（I5）把这里的复制逻辑并进了 hooks/useCopy.ts，
+// 这几条是并之前先钉住的现有行为，并之后照样要过。
+describe('TokenRow：复制按钮', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  const openDetails = async () => {
+    const screen = await render(<TokenRow token={PROVISIONAL_TOKEN} preview={<div />} />)
+    await screen.getByText('详情').click()
+    return screen
+  }
+
+  it('点复制按钮把 var(--space-9) 写进剪贴板，按钮上出现「已复制」，过一会儿消失', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await openDetails()
+    await screen.getByRole('button', { name: '复制 var(--space-9)' }).click()
+    expect(writeText).toHaveBeenCalledWith('var(--space-9)')
+    await expect.element(screen.getByText('已复制')).toBeInTheDocument()
+    await expect.element(screen.getByText('已复制'), { timeout: 5000 }).not.toBeInTheDocument()
+  })
+
+  it('工具类的复制按钮同理', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await openDetails()
+    await screen.getByRole('button', { name: '复制 p-9' }).click()
+    expect(writeText).toHaveBeenCalledWith('p-9')
+    await expect.element(screen.getByText('已复制')).toBeInTheDocument()
+  })
+
+  it('剪贴板写入被拒绝：不出错，也没有「已复制」或「复制失败」的提示', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+    const screen = await openDetails()
+    await screen.getByRole('button', { name: '复制 var(--space-9)' }).click()
+    await expect.poll(() => writeText.mock.calls.length).toBe(1)
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    expect(screen.container.textContent).not.toContain('已复制')
+    expect(screen.container.textContent).not.toContain('复制失败')
   })
 })

@@ -67,6 +67,10 @@
 .docs-example-preview {
   display: flex;
   justify-content: center;
+  /* 正文比预览槽（375 宽）还窄时（窄屏），居中对齐会把溢出的部分左右各分一半，左边永远够不着。safe 对齐：装不下时改成靠起点，
+   * 配合 overflow-x 让预览区自己横向滚动。不认识 safe 的浏览器丢掉这一行，退回上面的居中 */
+  justify-content: safe center;
+  overflow-x: auto;
   padding: var(--docs-example-preview-padding);
   border: var(--size-1) solid var(--docs-color-border);
   border-bottom: 0;
@@ -101,13 +105,24 @@
 .docs-code {
   margin: 0;
   padding: var(--space-16);
+  /* 右边让出复制按钮的位置（离右边 12 + 按钮宽 24 + 与文字的间隔 12），第一行的字不会从按钮下面穿过去 */
+  padding-right: calc(var(--space-12) + var(--size-24) + var(--space-12));
   overflow-x: auto;
   color: var(--docs-color-fg);
 }
 
+/* 折叠只截断竖直方向：横向仍是上面的 auto，超长的行照样能滚到行尾。短代码没有「展开代码」按钮，横向滚动是够到行尾的唯一办法 */
 .docs-code-block[data-expanded='false'] .docs-code {
   max-height: var(--docs-code-collapsed-height);
-  overflow: hidden;
+  overflow-y: hidden;
+}
+
+/* 折叠且被截断时，底部几行渐隐到面板底色：「展开代码」按钮不压在看得清的字上。用遮罩让文字自己渐隐，而不是在上面盖一层渐变：
+ * 面板底色 --docs-color-surface-muted 在深色下是半透明的（叠在页面底色上），盖一层同色渐变会和面板自己的底色叠出一条更亮的带子；
+ * 遮罩只管文字的透明度（currentcolor 不透明），渐隐到什么底色都是对的 */
+.docs-code-block[data-expanded='false'][data-overflowing] .docs-code {
+  -webkit-mask-image: linear-gradient(to bottom, currentcolor calc(100% - var(--size-72)), transparent);
+  mask-image: linear-gradient(to bottom, currentcolor calc(100% - var(--size-72)), transparent);
 }
 
 .docs-code-copy {
@@ -156,14 +171,11 @@
 .docs-table th {
   padding: var(--space-10);
   text-align: left;
+  /* 表头是几个字的列名，不折行（「默认值」一列很窄，折行会变成一字一行） */
+  white-space: nowrap;
   font: var(--docs-text-table-head);
   color: var(--docs-color-fg);
   background-color: var(--docs-color-surface-muted);
-}
-
-/* 表头是几个字的列名，不折行（「默认值」一列很窄，折行会变成一字一行） */
-.docs-table th {
-  white-space: nowrap;
 }
 
 .docs-table th:first-child {

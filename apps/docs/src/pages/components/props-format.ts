@@ -5,8 +5,14 @@ const ENUM_PREVIEW_LIMIT = 8
 export interface JsonSchemaProperty {
   label?: string
   description?: string
-  type?: string
+  /** JSON Schema 的 type 可以是数组（联合类型，如 z.union([z.number(), z.string()]) 是 ["number", "string"]） */
+  type?: string | string[]
   enum?: unknown[]
+  /** 固定值（z.literal） */
+  const?: unknown
+  /** 联合类型的另一种写法：每个成员各是一份 schema（如 Icon 的 size 是 12 | 16 | 24 | 32 四个固定值） */
+  anyOf?: JsonSchemaProperty[]
+  oneOf?: JsonSchemaProperty[]
   default?: unknown
 }
 
@@ -21,11 +27,26 @@ export function describeType(prop: JsonSchemaProperty): string {
     const rest = prop.enum.length - shown.length
     return rest > 0 ? `${shown.join(' / ')} 等共 ${prop.enum.length} 个取值` : shown.join(' / ')
   }
-  return prop.type ?? '—'
+  if (Array.isArray(prop.type)) return prop.type.join(' | ')
+  if (prop.type) return prop.type
+  const members = prop.anyOf ?? prop.oneOf
+  if (members && members.length > 0) {
+    // 固定值直接写值；描述不出来的成员（React 节点这类）不占位；重复的合并
+    const parts = new Set(members.map((member) => (member.const !== undefined ? String(member.const) : describeType(member))))
+    parts.delete('—')
+    return parts.size > 0 ? [...parts].join(' | ') : '—'
+  }
+  return '—'
 }
 
 export function defaultText(prop: JsonSchemaProperty): string {
   return prop.default === undefined ? '—' : JSON.stringify(prop.default)
+}
+
+/** 参数是否必填：在 JSON Schema 的 required 里、并且没有默认值。zod 的输出 schema 会把带 .default() 的字段也列进 required
+ * （输出里一定有它），但调用方可以不传，不算必填（真实契约里 163 个 required 项有 72 个带默认值）。 */
+export function isRequired(schema: PropsTableSchema, key: string): boolean {
+  return (schema.required ?? []).includes(key) && schema.properties?.[key]?.default === undefined
 }
 
 /** 变体、状态的「参数」列里，字符串最多显示这么多个字符 */

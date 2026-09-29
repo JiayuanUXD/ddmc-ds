@@ -1,7 +1,10 @@
 // 「复制为 Markdown」（方案 §5.2）：把组件说明拼成 Markdown，方便贴给 AI；以及与参数表共用的参数格式化。
 import { describe, expect, it } from 'vitest'
-import { buildComponentMarkdown, demoteHeadings, importLine } from '../src/pages/components/component-markdown.js'
-import { PROPS_TEXT_STRING_LIMIT, describeProps } from '../src/pages/components/props-format.js'
+import { loadBlockUsage, loadContractDetail, loadRulesMd } from '../src/data/component-loaders.js'
+import { allContracts, isTemplateContract } from '../src/data/contracts.js'
+import { buildComponentMarkdown, demoteHeadings, importLine, markdownInputFrom } from '../src/pages/components/component-markdown.js'
+import type { ComponentMarkdownInput } from '../src/pages/components/component-markdown.js'
+import { PROPS_TEXT_STRING_LIMIT, describeProps, describeType, isRequired } from '../src/pages/components/props-format.js'
 import { renderRulesMarkdown } from '../src/pages/components/rules-markdown.js'
 
 describe('buildComponentMarkdown', () => {
@@ -65,6 +68,332 @@ describe('importLine / demoteHeadings', () => {
   })
 })
 
+// 以下是补的用例。
+const base: Omit<ComponentMarkdownInput, 'layer'> = { name: 'X', label: '甲', status: 'stable', summary: '', props: {}, callbacks: [], events: [] }
+
+// 联合类型（评审 I2）：JSON Schema 里 type 可以是数组（number | string），也可以没有 type 而是 anyOf/oneOf
+describe('describeType', () => {
+  it('type 是数组（联合类型）：用竖线连起来', () => {
+    expect(describeType({ type: ['number', 'string'] })).toBe('number | string')
+    expect(describeType({ type: 'string' })).toBe('string')
+  })
+
+  it('没有 type、有 anyOf / oneOf：连起各成员的类型；成员是固定值就写出值，重复的合并', () => {
+    expect(describeType({ anyOf: [{ type: 'number', const: 12 }, { type: 'number', const: 16 }, { type: 'number', const: 24 }] })).toBe('12 | 16 | 24')
+    expect(describeType({ anyOf: [{ type: 'string' }, { type: 'number' }, { type: 'string' }] })).toBe('string | number')
+    expect(describeType({ oneOf: [{ type: 'boolean' }, { type: ['number', 'string'] }] })).toBe('boolean | number | string')
+  })
+
+  it('枚举照旧：最多列 8 个取值，超出写「等共 N 个取值」；什么都没有写「—」', () => {
+    expect(describeType({ enum: ['a', 'b'] })).toBe('a / b')
+    expect(describeType({ enum: 'abcdefghij'.split('') })).toBe('a / b / c / d / e / f / g / h 等共 10 个取值')
+    expect(describeType({ label: '子节点' })).toBe('—')
+  })
+})
+
+describe('isRequired', () => {
+  it('在 required 里、并且没有默认值才算必填', () => {
+    const schema = { properties: { a: { type: 'string' }, b: { type: 'string', default: 'x' }, c: { type: 'string' } }, required: ['a', 'b'] }
+    expect(isRequired(schema, 'a')).toBe(true)
+    expect(isRequired(schema, 'b')).toBe(false)
+    expect(isRequired(schema, 'c')).toBe(false)
+    expect(isRequired({}, 'a')).toBe(false)
+  })
+
+  it('默认值是 false、0、空字符串这类「假值」也是默认值', () => {
+    const schema = { properties: { flag: { type: 'boolean', default: false }, count: { type: 'number', default: 0 } }, required: ['flag', 'count'] }
+    expect(isRequired(schema, 'flag')).toBe(false)
+    expect(isRequired(schema, 'count')).toBe(false)
+  })
+})
+
+describe('buildComponentMarkdown：联合类型、必填、回调与事件', () => {
+  it('联合类型的参数照常拼出一行四列（类型里的竖线被转义）', () => {
+    const md = buildComponentMarkdown({
+      ...base,
+      layer: 'block',
+      props: { properties: { cartBadge: { type: ['number', 'string'], label: '购物车角标' }, size: { anyOf: [{ const: 12 }, { const: 16 }], label: '尺寸' } } },
+    })
+    expect(md).toContain('| cartBadge | number \\| string | — | 购物车角标 |')
+    expect(md).toContain('| size | 12 \\| 16 | — | 尺寸 |')
+  })
+
+  it('必填的参数在说明里标明「（必填）」，选填的不带', () => {
+    const md = buildComponentMarkdown({
+      ...base,
+      layer: 'ui',
+      props: { properties: { items: { type: 'array', label: 'Tab 列表' }, value: { type: 'string', label: '当前值', description: '受控' } }, required: ['items'] },
+    })
+    expect(md).toContain('| items | array | — | Tab 列表（必填） |')
+    expect(md).toContain('| value | string | — | 当前值：受控 |')
+  })
+
+  // zod 的输出 schema 把带 .default() 的字段也列进 required（输出里一定有它），但调用方可以不传：有默认值就不算必填。
+  // 真实契约里 163 个 required 项有 72 个带默认值（PrimaryTemplate 的 header、ProductCard 的 layout……）
+  it('有默认值的参数不标「（必填）」：JSON Schema 的 required 里有它，但调用方可以不传', () => {
+    const md = buildComponentMarkdown({
+      ...base,
+      layer: 'ui',
+      props: {
+        properties: { header: { type: 'string', label: '头部样式', default: 'standard' }, items: { type: 'array', label: 'Tab 列表' } },
+        required: ['header', 'items'],
+      },
+    })
+    expect(md).toContain('| header | string | "standard" | 头部样式 |')
+    expect(md).toContain('| items | array | — | Tab 列表（必填） |')
+  })
+
+  it('没有回调、没有事件时，不出现「## 回调」「## 事件」；有的时候各自一张四列表', () => {
+    const none = buildComponentMarkdown({ ...base, layer: 'ui' })
+    expect(none).not.toContain('## 回调')
+    expect(none).not.toContain('## 事件')
+    const both = buildComponentMarkdown({
+      ...base,
+      layer: 'ui',
+      callbacks: [{ name: 'onPress', label: '点击', payloadFields: [] }],
+      events: [{ name: 'claim', label: '领取', description: 'couponId 为券 id', payloadFields: ['couponId'] }],
+    })
+    expect(both).toContain('## 回调\n\n| 名称 | 中文名 | 载荷字段 | 说明 |')
+    expect(both).toContain('## 事件\n\n| 名称 | 中文名 | 载荷字段 | 说明 |')
+    expect(both).toContain('| claim | 领取 | couponId | couponId 为券 id |')
+  })
+})
+
+// 楼层与骨架的用法（评审 I3）：有真实用例就给真实的页面配置片段和出处（与页面「用法」一节同一份数据）；没有就按层给写法提示。
+// 骨架（layer 仍是 block）在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type
+describe('buildComponentMarkdown：楼层与骨架的用法', () => {
+  const blockSnippet = JSON.stringify({ id: 'reviewArea', type: 'ReviewArea', props: { $mock: 'product.review' } }, null, 2)
+  const templateSnippet = JSON.stringify({ type: 'secondary', props: { title: '确认订单' } }, null, 2)
+
+  it('楼层有真实用例：给出页面配置里的那一段和出处', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'ReviewArea', layer: 'block', usage: { file: 'content/pages/product-detail/page.json', snippet: blockSnippet } })
+    expect(md).toContain('## 用法\n\n在页面配置的插槽（`slots`）里这样写')
+    expect(md).toContain('```json\n' + blockSnippet + '\n```')
+    expect(md).toContain('出处：`content/pages/product-detail/page.json`')
+    expect(md).not.toContain('template')
+  })
+
+  it('骨架有真实用例：说明它写在页面配置顶层的 template 字段里，并给出那一段和出处', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true, usage: { file: 'content/pages/checkout/page.json', snippet: templateSnippet } })
+    expect(md).toContain('## 用法\n\n在页面配置顶层的 `template` 字段里这样写')
+    expect(md).toContain('```json\n' + templateSnippet + '\n```')
+    expect(md).toContain('出处：`content/pages/checkout/page.json`')
+    expect(md).not.toContain('"type": "SecondaryTemplate"')
+  })
+
+  it('骨架没有页面在用：说明 template 字段的写法，不把骨架当楼层写成 "type": "<骨架名>"，也不编造注册名', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true })
+    expect(md).toContain('`template` 字段')
+    expect(md).toContain('<骨架的注册名>')
+    expect(md).not.toContain('"type": "SecondaryTemplate"')
+    expect(md).not.toContain('"secondary"')
+  })
+
+  it('楼层没有页面在用：仍是「"type": "<楼层名>"」的写法提示', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'ReviewArea', layer: 'block' })
+    expect(md).toContain('在页面配置里写 `"type": "ReviewArea"`')
+  })
+
+  it('ui、biz 给引入代码，不受 usage 影响', () => {
+    const md = buildComponentMarkdown({ ...base, name: 'Button', layer: 'ui', usage: { file: 'x', snippet: '{}' } })
+    expect(md).toContain("import { Button } from '@ddmc-ds/ui'")
+    expect(md).not.toContain('出处')
+  })
+})
+
+// 快照（方案 §10）：固定输入，把各节的顺序、空行都钉住
+describe('buildComponentMarkdown：快照', () => {
+  it('组件（ui）：名称、状态、场景、引入代码、参数、回调、事件、降级后的使用规则', () => {
+    const md = buildComponentMarkdown({
+      name: 'Button',
+      label: '按钮',
+      status: 'stable',
+      summary: '页面主流程操作的通用按钮',
+      layer: 'ui',
+      props: {
+        properties: {
+          children: { label: '按钮文案', description: '按钮上的文字' },
+          size: { enum: ['large', 'medium', 'small'], label: '尺寸', default: 'large', description: '对应 Large / Medium / Small' },
+          fullWidth: { type: 'boolean', label: '撑满宽度', description: '宽度撑满父容器', default: false },
+          cartBadge: { type: ['number', 'string'], label: '购物车角标' },
+          note: { type: 'string', label: '备注', description: '第一行\n第二行含 | 竖线' },
+        },
+        // size 有默认值：在 required 里也不标必填（快照里它那一行没有「（必填）」）
+        required: ['children', 'cartBadge', 'size'],
+      },
+      callbacks: [{ name: 'onPress', label: '点击回调', description: '点击按钮时触发', payloadFields: [] }],
+      events: [{ name: 'claim', label: '领取', description: 'couponId 为该券的 id', payloadFields: ['couponId', 'source'] }],
+      rulesMd: '# 按钮使用规则\n\n## 何时使用\n\n主操作。\n\n```bash\n# 不是标题\n```\n\n### 细分\n\n- 要点',
+    })
+    expect(md).toMatchInlineSnapshot(`
+      "# 按钮（Button）
+
+      状态：稳定
+
+      页面主流程操作的通用按钮
+
+      ## 用法
+
+      \`\`\`tsx
+      import { Button } from '@ddmc-ds/ui'
+      \`\`\`
+
+      ## 参数
+
+      | 参数 | 类型 | 默认值 | 说明 |
+      |---|---|---|---|
+      | children | — | — | 按钮文案（必填）：按钮上的文字 |
+      | size | large / medium / small | "large" | 尺寸：对应 Large / Medium / Small |
+      | fullWidth | boolean | false | 撑满宽度：宽度撑满父容器 |
+      | cartBadge | number \\| string | — | 购物车角标（必填） |
+      | note | string | — | 备注：第一行 第二行含 \\| 竖线 |
+
+      ## 回调
+
+      | 名称 | 中文名 | 载荷字段 | 说明 |
+      |---|---|---|---|
+      | onPress | 点击回调 | — | 点击按钮时触发 |
+
+      ## 事件
+
+      | 名称 | 中文名 | 载荷字段 | 说明 |
+      |---|---|---|---|
+      | claim | 领取 | couponId、source | couponId 为该券的 id |
+
+      ## 使用规则
+
+      ### 按钮使用规则
+
+      #### 何时使用
+
+      主操作。
+
+      \`\`\`bash
+      # 不是标题
+      \`\`\`
+
+      ##### 细分
+
+      - 要点
+      "
+    `)
+  })
+
+  it('骨架（有真实用例）：用法是页面配置里 template 字段的真实片段与出处', () => {
+    const md = buildComponentMarkdown({
+      name: 'SecondaryTemplate',
+      label: '二级页',
+      status: 'draft',
+      summary: '二级及以下页面骨架',
+      layer: 'block',
+      isTemplate: true,
+      usage: { file: 'content/pages/checkout/page.json', snippet: JSON.stringify({ type: 'secondary', props: { header: 'standard', title: '确认订单' } }, null, 2) },
+      props: { properties: { title: { type: 'string', label: '标题' } } },
+      callbacks: [],
+      events: [],
+    })
+    expect(md).toMatchInlineSnapshot(`
+      "# 二级页（SecondaryTemplate）
+
+      状态：草稿
+
+      二级及以下页面骨架
+
+      ## 用法
+
+      在页面配置顶层的 \`template\` 字段里这样写：
+
+      \`\`\`json
+      {
+        "type": "secondary",
+        "props": {
+          "header": "standard",
+          "title": "确认订单"
+        }
+      }
+      \`\`\`
+
+      出处：\`content/pages/checkout/page.json\`
+
+      ## 参数
+
+      | 参数 | 类型 | 默认值 | 说明 |
+      |---|---|---|---|
+      | title | string | — | 标题 |
+      "
+    `)
+  })
+})
+
+// 复制为 Markdown 是给 AI 看的：任何一个真实契约都不能拼不出来（评审 I2：PrimaryTemplate 的联合类型参数曾让它整个抛错）
+describe('真实契约：每个组件、楼层、骨架都拼得出 Markdown', () => {
+  const cellsOf = (row: string) => row.split(/(?<!\\)\|/).length - 2
+
+  // 页面（与「复制为 Markdown」）拿到的契约是 loadContractDetail 按 source 加载的那一份。楼层、骨架的 <kebab>.contract.ts 导出的是
+  // 定义（xxxDef，没有 jsonSchema），完整契约是 packages/blocks/src/contracts.ts 里再包一层才有的——没补上 jsonSchema，34 个楼层与骨架
+  // 页的参数表就永远是「该组件没有参数」，复制出去的 Markdown 也是「没有参数。」
+  it(
+    '每个契约都有 jsonSchema，参数个数与契约的 props 一致（楼层、骨架也一样）',
+    async () => {
+      const wrong: string[] = []
+      for (const nav of allContracts) {
+        const contract = await loadContractDetail(nav.source, nav.name)
+        const declared = Object.keys(contract?.props.shape ?? {})
+        const described = Object.keys((contract?.jsonSchema as { properties?: object } | undefined)?.properties ?? {})
+        if (!contract || described.join() !== declared.join()) wrong.push(`${nav.name}：契约声明 ${declared.length} 个参数，jsonSchema 里有 ${described.length} 个`)
+      }
+      expect(wrong).toEqual([])
+    },
+    60_000,
+  )
+
+  it(
+    '逐个拼：不抛错，参数、回调、事件表的每一行都是四列',
+    async () => {
+      expect(allContracts.length, '前提：拿到全部契约').toBeGreaterThan(80)
+      const failures: string[] = []
+      for (const nav of allContracts) {
+        try {
+          const [contract, rulesMd, usage] = await Promise.all([
+            loadContractDetail(nav.source, nav.name),
+            loadRulesMd(nav.source),
+            nav.layer === 'block' ? loadBlockUsage(nav.name) : undefined,
+          ])
+          if (!contract) throw new Error('没有加载到契约')
+          const options = { isTemplate: isTemplateContract(nav.name) }
+          const full = buildComponentMarkdown(markdownInputFrom(nav, { contract, rulesMd, usage }, options))
+          if (!full.startsWith(`# ${nav.label}（${nav.name}）`)) throw new Error('标题不对')
+          // 使用规则、真实用例里可能自带表格与代码：查生成的三种表，不带这两样
+          const bare = buildComponentMarkdown(markdownInputFrom(nav, { contract, rulesMd: undefined, usage: undefined }, options))
+          for (const row of bare.split('\n').filter((line) => line.startsWith('|'))) {
+            if (cellsOf(row) !== 4) throw new Error(`表格行不是四列：${row}`)
+          }
+        } catch (error) {
+          failures.push(`${nav.name}：${error instanceof Error ? error.message : String(error)}`)
+        }
+      }
+      expect(failures).toEqual([])
+    },
+    60_000,
+  )
+
+  it('骨架都拿得到真实用例，写在 template 字段里；楼层的写在插槽里', async () => {
+    const templates = allContracts.filter((nav) => isTemplateContract(nav.name))
+    expect(templates.length, '前提：有骨架').toBeGreaterThan(0)
+    for (const nav of templates) {
+      const [contract, usage] = await Promise.all([loadContractDetail(nav.source, nav.name), loadBlockUsage(nav.name)])
+      expect(usage, `${nav.name} 有页面在用`).toBeDefined()
+      const md = buildComponentMarkdown(markdownInputFrom(nav, { contract, rulesMd: undefined, usage }, { isTemplate: true }))
+      expect(md, nav.name).toContain('在页面配置顶层的 `template` 字段里这样写')
+      expect(md, nav.name).toContain(`出处：\`${usage!.file}\``)
+    }
+    const reviewArea = allContracts.find((nav) => nav.name === 'ReviewArea')!
+    const usage = await loadBlockUsage('ReviewArea')
+    const md = buildComponentMarkdown(markdownInputFrom(reviewArea, { contract: undefined, rulesMd: undefined, usage }, { isTemplate: false }))
+    expect(md).toContain('在页面配置的插槽（`slots`）里这样写')
+  })
+})
+
 // 变体、状态表里的「参数」列：示例数据里有整段正文、data:image/svg+xml 图片地址，单条能有几 KB，原样展示会把表格撑爆。
 describe('describeProps', () => {
   it('短的字符串、数字、布尔、键名原样保留，结构完整', () => {
@@ -92,16 +421,65 @@ describe('describeProps', () => {
   })
 })
 
-// 使用规则（rules.md）放在「使用规则」二级标题之下：一级降为三级，其余依次下降两级，最多到六级
+// 复制出去的 Markdown 里，使用规则整体下降两级（评审 M8）：一到六级都一样处理，最多到六级；围栏代码块里 # 开头的行是代码，不动
+describe('demoteHeadings', () => {
+  it('# ～ ###### 一律下降两级，最多到六级，层级关系不颠倒', () => {
+    expect(demoteHeadings('# a\n## b\n### c\n#### d\n##### e\n###### f')).toBe('### a\n#### b\n##### c\n###### d\n###### e\n###### f')
+  })
+
+  it('围栏代码块（``` 与 ~~~ 都算）里 # 开头的行不动，围栏后面的标题照常下降', () => {
+    expect(demoteHeadings('# a\n```bash\n# 注释\n## 也是注释\n```\n## b')).toBe('### a\n```bash\n# 注释\n## 也是注释\n```\n#### b')
+    expect(demoteHeadings('~~~\n# x\n~~~\n# y')).toBe('~~~\n# x\n~~~\n### y')
+  })
+
+  it('围栏要用同样的符号、不少于开头的个数才算闭合：四个反引号围栏里的三个反引号行不算闭合', () => {
+    expect(demoteHeadings('````\n```\n# x\n```\n````\n# y')).toBe('````\n```\n# x\n```\n````\n### y')
+  })
+
+  it('井号后面没有空格的不是标题；七个井号也不是', () => {
+    expect(demoteHeadings('#标签\n#!/usr/bin/env node\n####### 七个')).toBe('#标签\n#!/usr/bin/env node\n####### 七个')
+  })
+})
+
+// 使用规则（rules.md）放在「使用规则」二级标题之下（P27）：开头的一级标题是文档标题、与「使用规则」重复，去掉；
+// 二级降为三级、三级降为四级，更深的依次下降一级，最多到六级；每个标题带一个稳定的 id（rules-1、rules-2……）进本页目录
 describe('renderRulesMarkdown', () => {
-  it('一级标题降为三级，其余依次下降两级，最多到六级', () => {
-    const html = renderRulesMarkdown('# a\n## b\n### c\n#### d\n##### e\n###### f')
-    expect([...html.matchAll(/<h(\d)>/g)].map((m) => m[1])).toEqual(['3', '4', '5', '6', '6', '6'])
+  const tags = (html: string) => [...html.matchAll(/<h(\d)[ >]/g)].map((m) => m[1])
+  const ids = (html: string) => [...html.matchAll(/<h\d id="([^"]+)"/g)].map((m) => m[1])
+
+  it('开头的一级标题去掉；二级降为三级，三级降为四级，更深的依次下降一级，最多到六级', () => {
+    const html = renderRulesMarkdown('# 文档标题\n\n## b\n### c\n#### d\n##### e\n###### f')
+    expect(tags(html)).toEqual(['3', '4', '5', '6', '6'])
+    expect(html).not.toContain('文档标题')
+  })
+
+  it('开头有空行时，第一个非空的一级标题照样去掉', () => {
+    const html = renderRulesMarkdown('\n\n# 文档标题\n\n## b')
+    expect(tags(html)).toEqual(['3'])
+    expect(html).not.toContain('文档标题')
+  })
+
+  it('不在开头的一级标题当二级处理（变成三级），「使用规则」里不会冒出二级标题', () => {
+    const html = renderRulesMarkdown('## a\n\n# b\n\n## c')
+    expect(tags(html)).toEqual(['3', '3', '3'])
+    expect(html).toContain('>b</h3>')
+  })
+
+  it('每个标题一个稳定的 id：从 rules-1 起按出现顺序编号；每次调用都从 1 开始，连续渲染两次结果完全一样', () => {
+    const md = '# 文档标题\n\n## 甲\n\n正文\n\n## 乙\n\n### 丙\n'
+    const first = renderRulesMarkdown(md)
+    expect(ids(first)).toEqual(['rules-1', 'rules-2', 'rules-3'])
+    expect(renderRulesMarkdown(md)).toBe(first)
+    expect(ids(renderRulesMarkdown('## 另一份文档'))).toEqual(['rules-1'])
   })
 
   it('标题里的行内代码、加粗照常渲染；正文不受影响', () => {
     const html = renderRulesMarkdown('## `size`（**尺寸**）\n\n正文')
-    expect(html).toContain('<h4><code>size</code>（<strong>尺寸</strong>）</h4>')
+    expect(html).toContain('<h3 id="rules-1"><code>size</code>（<strong>尺寸</strong>）</h3>')
     expect(html).toContain('<p>正文</p>')
+  })
+
+  it('只有文档标题的文件渲染成空', () => {
+    expect(renderRulesMarkdown('# 只有标题').trim()).toBe('')
   })
 })

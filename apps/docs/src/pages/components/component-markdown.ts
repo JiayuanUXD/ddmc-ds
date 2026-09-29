@@ -1,8 +1,9 @@
 // 「复制为 Markdown」（方案 §5.2，对应 HeroUI 的 Copy Markdown）：把组件说明拼成 Markdown，方便贴给 AI。纯函数。
 import type { Contract, ContractCallback, ContractEvent } from '@ddmc-ds/ui/contracts'
+import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import type { ZodRawShape } from 'zod'
 import { statusLabel } from '../../data/status.js'
-import { defaultText, describeType } from './props-format.js'
+import { defaultText, describeType, isRequired } from './props-format.js'
 import type { PropsTableSchema } from './props-format.js'
 
 type Layer = 'ui' | 'biz' | 'block'
@@ -20,6 +21,10 @@ export interface ComponentMarkdownInput {
   status: string
   summary: string
   layer: Layer
+  /** 骨架：layer 仍是 block，但在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type */
+  isTemplate?: boolean
+  /** 楼层、骨架在 content/pages 里的真实用法（构建期索引），页面「用法」一节用的是同一份；没有页面在用就没有 */
+  usage?: BlockUsage
   props: PropsTableSchema
   callbacks: EventLike[]
   events: EventLike[]
@@ -32,20 +37,44 @@ export function importLine(name: string, layer: Layer): string | undefined {
   return undefined
 }
 
-/** Markdown 标题整体下降两级：使用规则被放在「## 使用规则」之下 */
+/** Markdown 标题整体下降两级（最多到六级）：使用规则被放在「## 使用规则」之下。围栏代码块（``` 或 ~~~）里 # 开头的行是代码，不动。 */
 export function demoteHeadings(markdown: string): string {
-  return markdown.replace(/^(#{1,4}) /gm, (_, hashes: string) => `${hashes}## `)
+  let fence: string | undefined
+  return markdown
+    .split('\n')
+    .map((line) => {
+      const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+      if (fence !== undefined) {
+        // 闭合围栏：同一种符号、个数不少于开头的，后面只能有空白
+        if (marker && marker[0] === fence[0] && marker.length >= fence.length && /^ {0,3}(?:`+|~+)\s*$/.test(line)) fence = undefined
+        return line
+      }
+      if (marker) {
+        fence = marker
+        return line
+      }
+      return line.replace(/^#{1,6}(?=[ \t]|$)/, (hashes) => '#'.repeat(Math.min(hashes.length + 2, 6)))
+    })
+    .join('\n')
 }
 
 function cell(text: string): string {
   return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 }
 
-export function buildComponentMarkdown(input: ComponentMarkdownInput): string {
-  const lines: string[] = [`# ${input.label}（${input.name}）`, '', `状态：${statusLabel(input.status)}`, '', input.summary, '', '## 用法', '']
+/** 「用法」一节的正文：ui、biz 是引入代码；楼层、骨架有真实用例就给页面配置里的那一段和出处，没有就按层给写法提示。 */
+function usageLines(input: ComponentMarkdownInput): string[] {
   const line = importLine(input.name, input.layer)
-  if (line) lines.push('```tsx', line, '```', '')
-  else lines.push(`在页面配置里写 \`"type": "${input.name}"\`，参数见下表。`, '')
+  if (line) return ['```tsx', line, '```', '']
+  const where = input.isTemplate ? '页面配置顶层的 `template` 字段' : '页面配置的插槽（`slots`）'
+  if (input.usage) return [`在${where}里这样写：`, '', '```json', input.usage.snippet, '```', '', `出处：\`${input.usage.file}\``, '']
+  // 骨架的注册名（primary、secondary……）在构建期才有，这里拿不到，不编造
+  if (input.isTemplate) return ['骨架不是楼层：写在页面配置顶层的 `template` 字段里，形如 `"template": { "type": "<骨架的注册名>", "props": { … } }`，参数见下表。', '']
+  return [`在页面配置里写 \`"type": "${input.name}"\`，参数见下表。`, '']
+}
+
+export function buildComponentMarkdown(input: ComponentMarkdownInput): string {
+  const lines: string[] = [`# ${input.label}（${input.name}）`, '', `状态：${statusLabel(input.status)}`, '', input.summary, '', '## 用法', '', ...usageLines(input)]
 
   const props = Object.entries(input.props.properties ?? {})
   lines.push('## 参数', '')
@@ -53,7 +82,8 @@ export function buildComponentMarkdown(input: ComponentMarkdownInput): string {
   else {
     lines.push('| 参数 | 类型 | 默认值 | 说明 |', '|---|---|---|---|')
     for (const [key, prop] of props) {
-      const note = [prop.label, prop.description].filter(Boolean).join('：')
+      const label = `${prop.label ?? ''}${isRequired(input.props, key) ? '（必填）' : ''}`
+      const note = [label, prop.description].filter(Boolean).join('：')
       lines.push(`| ${cell(key)} | ${cell(describeType(prop))} | ${cell(defaultText(prop))} | ${cell(note)} |`)
     }
     lines.push('')
@@ -80,7 +110,8 @@ function eventLike(item: ContractCallback | ContractEvent): EventLike {
 
 export function markdownInputFrom(
   nav: { name: string; label: string; status: string; summary: string; layer: Layer },
-  detail: { contract: Contract<ZodRawShape> | undefined; rulesMd: string | undefined },
+  detail: { contract: Contract<ZodRawShape> | undefined; rulesMd: string | undefined; usage?: BlockUsage },
+  options: { isTemplate?: boolean } = {},
 ): ComponentMarkdownInput {
   return {
     name: nav.name,
@@ -88,6 +119,8 @@ export function markdownInputFrom(
     status: nav.status,
     summary: nav.summary,
     layer: nav.layer,
+    isTemplate: options.isTemplate,
+    usage: detail.usage,
     props: (detail.contract?.jsonSchema ?? {}) as PropsTableSchema,
     callbacks: (detail.contract?.callbacks ?? []).map(eventLike),
     events: (detail.contract?.events ?? []).map(eventLike),

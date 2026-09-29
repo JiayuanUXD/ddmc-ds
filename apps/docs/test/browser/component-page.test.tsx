@@ -2,17 +2,27 @@
 // 深色外壳里预览仍是浅色、不存在的组件。
 // 第一个 describe 是简报的用例；后面几个是补的：没有截到代码的示例只画预览（裁决 P24）、在真实浏览器里逐页看出来的
 // 版面问题（表格、复制状态、标题样式）、简报用例没有逐条钉住的承诺（代码块复制与折叠、预览挂载后保持、Icon 图库位置、
-// 楼层的通用模板）。
+// 楼层的通用模板），以及评审修复轮（裁决 P27、P28）：折叠代码的横向滚动与渐隐、窄屏预览、复制的统一实现与播报、
+// 切换组件不撕裂、加载失败、规则标题进本页目录、楼层与骨架的复制内容。
 import type { Demo } from '@ddmc-ds/ui/contracts'
-import { MemoryRouter } from 'react-router'
+import type { ReactNode } from 'react'
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router'
+import type { NavigateFunction } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
+import { loadBlockUsage, loadContractDetail, loadRulesMd } from '../../src/data/component-loaders.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
 import type { NavIndexEntry } from '../../src/data/contracts.js'
+import { COPY_FEEDBACK_MS, useCopy } from '../../src/hooks/useCopy.js'
+import { Shell } from '../../src/layout/Shell.js'
+import { collectTocItems } from '../../src/layout/Toc.js'
 import { CodeBlock } from '../../src/pages/components/CodeBlock.js'
-import { ExampleCard } from '../../src/pages/components/ExampleCard.js'
+import { ComponentPage } from '../../src/pages/components/ComponentPage.js'
+import type { ComponentDetail, ComponentDetailLoader } from '../../src/pages/components/ComponentPage.js'
+import { CopyMarkdownButton } from '../../src/pages/components/CopyMarkdownButton.js'
+import { ExampleCard, ExamplePreview } from '../../src/pages/components/ExampleCard.js'
 import { PROPS_TEXT_STRING_LIMIT } from '../../src/pages/components/props-format.js'
 import { renderRulesMarkdown } from '../../src/pages/components/rules-markdown.js'
 import { UsageSection } from '../../src/pages/components/UsageSection.js'
@@ -26,6 +36,53 @@ function renderAt(path: string) {
     </MemoryRouter>,
   )
 }
+
+function LocationProbe() {
+  const location = useLocation()
+  return <output data-testid="location">{location.pathname + location.hash}</output>
+}
+
+/** 拿到路由的 navigate：后退要「在页面之外」触发 */
+let navigateHandle: NavigateFunction | undefined
+function NavigateProbe() {
+  navigateHandle = useNavigate()
+  return null
+}
+
+/** 不加载示例的详情：只看契约（参数表、变体）、使用规则、楼层用法的用例用它。示例要加载组件的真实实现、截取示例代码——每个页面第一次
+ * 打开都要向开发服务器请求一大批模块，整个套件并行跑的时候，这些请求会把服务器拖慢，连累别的文件里等预览 iframe 加载的用例超时
+ * （实测：全部用例都走真实的示例加载时，preview-rendering 里第一条等 Button 预览的用例在全量套件里两次都超过 10 秒）。 */
+const loadWithoutDemos: ComponentDetailLoader = async (nav) => {
+  const [contract, rulesMd, usage] = await Promise.all([
+    loadContractDetail(nav.source, nav.name),
+    loadRulesMd(nav.source),
+    nav.layer === 'block' ? loadBlockUsage(nav.name) : undefined,
+  ])
+  return { contract, demos: [], demoSources: {}, rulesMd, usage }
+}
+
+/** 外壳 + 组件页（不加载示例），带路由位置与后退的探针 */
+function renderWithoutDemos(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route
+          path="/components/:name"
+          element={
+            <Shell>
+              <ComponentPage load={loadWithoutDemos} />
+            </Shell>
+          }
+        />
+      </Routes>
+      <LocationProbe />
+      <NavigateProbe />
+    </MemoryRouter>,
+  )
+}
+
+/** 等两帧：让异步的界面更新（本页目录、IntersectionObserver）有机会发生 */
+const twoFrames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -172,7 +229,7 @@ describe('桌面宽度下的版面', () => {
   })
 
   it('表头不折行：Button 参数表的表头单元格都只占一行（「默认值」一列很窄，折行会变成一字一行）', async () => {
-    const screen = await renderAt('/components/Button')
+    const screen = await renderWithoutDemos('/components/Button')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const heads = [...document.querySelectorAll<HTMLElement>('#api-props + .docs-table-wrap th')]
     expect(heads.map((th) => th.textContent)).toEqual(['参数', '类型', '默认值', '说明'])
@@ -184,7 +241,7 @@ describe('桌面宽度下的版面', () => {
   })
 
   it('参数名不从中间断开：Button 参数表里的 aria-label 只占一行', async () => {
-    const screen = await renderAt('/components/Button')
+    const screen = await renderWithoutDemos('/components/Button')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const code = [...document.querySelectorAll<HTMLElement>('#api-props + .docs-table-wrap tbody td:first-child code')].find((c) => c.textContent === 'aria-label')
     expect(code, '前提：参数表里有 aria-label').toBeDefined()
@@ -193,7 +250,7 @@ describe('桌面宽度下的版面', () => {
   })
 
   it('变体表里示例数据的长字符串被缩短，API 参考里没有撑出横向滚动条的表格（楼层 ReviewArea 的示例数据带整段图片地址）', async () => {
-    const screen = await renderAt('/components/ReviewArea')
+    const screen = await renderWithoutDemos('/components/ReviewArea')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const cells = [...document.querySelectorAll<HTMLElement>('#api-variants + .docs-table-wrap tbody td:last-child code')]
     expect(cells.length, '前提：变体表里有参数列').toBeGreaterThan(0)
@@ -217,7 +274,7 @@ describe('桌面宽度下的版面', () => {
   // ComponentPage 不会因为 :name 变化而重新挂载：头部两个复制按钮的状态要跟着组件走，不能把「已复制」带到下一个组件
   it('复制状态不带到别的组件：在 Button 页点过「复制为 Markdown」与「源码」，从左侧目录进到图标页，两个按钮回到初始文字', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
-    const screen = await renderAt('/components/Button')
+    const screen = await renderWithoutDemos('/components/Button')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await screen.getByRole('button', { name: '源码' }).click()
@@ -232,6 +289,156 @@ describe('桌面宽度下的版面', () => {
     await expect.element(screen.getByRole('heading', { level: 1, name: target.label, exact: true })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '复制为 Markdown' })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '源码' })).toBeInTheDocument()
+  })
+
+  // 评审 I4：换组件时，第一次渲染不能把新组件的头部配上旧组件的内容。否则后退回 /components/A#tokens 时，锚点会在旧内容里
+  // 找到、滚过去，随后内容被清空成「加载中…」，A 的内容到齐后没有人再滚一次
+  it('在 Button 点「设计变量」→ 从左侧目录去图标页 → 后退：回到 Button 的 #tokens，停在顶部栏下沿，页面是 Button 的', async () => {
+    const screen = await renderWithoutDemos('/components/Button')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const tokensAtHeaderOffset = () => {
+      const heading = document.getElementById('tokens')
+      const header = document.querySelector('.docs-header')
+      return !!heading && !!header && Math.abs(heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom) <= 1
+    }
+
+    const chip = [...document.querySelectorAll<HTMLAnchorElement>('.docs-link-chips a')].find((a) => a.textContent?.trim() === '设计变量')
+    expect(chip, '前提：头部有「设计变量」小标签').toBeDefined()
+    await userEvent.click(chip!)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Button#tokens')
+    await expect.poll(tokensAtHeaderOffset, LAZY_WAIT).toBe(true)
+
+    const target = findContract('Icon')!
+    await screen
+      .getByRole('navigation', { name: '组件目录' })
+      .getByRole('link', { name: new RegExp(`^${target.label}(?:\\s*草稿)?$`) })
+      .click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Icon')
+    await expect.element(screen.getByRole('heading', { level: 1, name: target.label, exact: true })).toBeInTheDocument()
+
+    navigateHandle!(-1)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Button#tokens')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '按钮', exact: true })).toBeInTheDocument()
+    await expect.poll(tokensAtHeaderOffset, LAZY_WAIT).toBe(true)
+  })
+
+  // 评审 P27：rules.md 自己的二、三级标题进本页目录，嵌在「使用规则」下面
+  it('本页目录：Button 使用规则里的「什么时候用」是三级条目，嵌在「使用规则」与「API 参考」之间；文档标题不进目录', async () => {
+    const screen = await renderWithoutDemos('/components/Button')
+    await expect.element(screen.getByRole('navigation', { name: '本页目录' })).toBeInTheDocument()
+    const entries = () => [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="本页目录"] a')].map((a) => ({ text: a.textContent ?? '', level: a.dataset.level }))
+    await expect.poll(() => entries().some((entry) => entry.text === 'API 参考'), LAZY_WAIT).toBe(true)
+    const list = entries()
+    const rules = list.findIndex((entry) => entry.text === '使用规则' && entry.level === '2')
+    const api = list.findIndex((entry) => entry.text === 'API 参考' && entry.level === '2')
+    expect(rules, '前提：目录里有「使用规则」').toBeGreaterThanOrEqual(0)
+    const between = list.slice(rules + 1, api)
+    expect(between.length, '使用规则下面有自己的小节').toBeGreaterThan(1)
+    expect(between.every((entry) => entry.level === '3')).toBe(true)
+    expect(between.map((entry) => entry.text)).toContain('什么时候用')
+    expect(list.map((entry) => entry.text), '规则文件开头的一级标题是文档标题，与「使用规则」重复，去掉了').not.toContain('按钮（Button）使用规则')
+  })
+
+  it('本页目录：规则里的三级标题（Notification 的 importance）是四级条目，缩进比二级小节更深', async () => {
+    const screen = await renderWithoutDemos('/components/Notification')
+    await expect.element(screen.getByRole('navigation', { name: '本页目录' })).toBeInTheDocument()
+    const link = () => [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="本页目录"] a')].find((a) => a.textContent?.startsWith('importance'))
+    await expect.poll(link, LAZY_WAIT).not.toBeUndefined()
+    expect(link()!.dataset.level).toBe('4')
+    const level3 = document.querySelector<HTMLAnchorElement>('nav[aria-label="本页目录"] a[data-level="3"]')!
+    expect(parseFloat(getComputedStyle(link()!).paddingLeft), '四级条目缩进更深').toBeGreaterThan(parseFloat(getComputedStyle(level3).paddingLeft))
+  })
+
+  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 的联合类型写成 number | string', async () => {
+    const reviewArea = await renderWithoutDemos('/components/ReviewArea')
+    await expect.element(reviewArea.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const names = () => [...document.querySelectorAll<HTMLElement>('#api-props + .docs-table-wrap tbody td:first-child code')].map((c) => c.textContent)
+    expect(names()).toContain('totalCount')
+    expect(articleText()).not.toContain('该组件没有参数')
+    await reviewArea.unmount()
+
+    const primary = await renderWithoutDemos('/components/PrimaryTemplate')
+    await expect.element(primary.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const row = [...document.querySelectorAll<HTMLTableRowElement>('#api-props + .docs-table-wrap tbody tr')].find((tr) => tr.firstElementChild?.textContent?.startsWith('cartBadge'))
+    expect(row, '前提：参数表里有 cartBadge').toBeDefined()
+    expect(row!.children[1]!.textContent, '联合类型不能连成 numberstring').toBe('number | string')
+  })
+
+  // 评审 M5：必填用屏幕阅读器读得到的文字表达，不只是一个 * 号加 aria-label
+  it('必填的参数：名字旁边有视觉上隐藏、读屏读得到的「必填」文字（TabBar 的 items）', async () => {
+    const screen = await renderWithoutDemos('/components/TabBar')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const row = [...document.querySelectorAll<HTMLTableRowElement>('#api-props + .docs-table-wrap tbody tr')].find((tr) => tr.firstElementChild?.querySelector('code')?.textContent === 'items')
+    expect(row, '前提：参数表里有 items').toBeDefined()
+    const hidden = row!.firstElementChild!.querySelector<HTMLElement>('.sr-only')
+    expect(hidden?.textContent).toBe('必填')
+    expect(hidden!.getBoundingClientRect().width, '视觉上隐藏').toBeLessThanOrEqual(1)
+    expect(row!.firstElementChild!.querySelector('[aria-label="必填"]'), '不再靠 span 上的 aria-label').toBeNull()
+  })
+
+  it('有默认值的参数不标必填：PrimaryTemplate 的 header 有默认值 "standard"，虽然在 JSON Schema 的 required 里，调用方可以不传', async () => {
+    const screen = await renderWithoutDemos('/components/PrimaryTemplate')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const row = [...document.querySelectorAll<HTMLTableRowElement>('#api-props + .docs-table-wrap tbody tr')].find((tr) => tr.firstElementChild?.querySelector('code')?.textContent === 'header')
+    expect(row, '前提：参数表里有 header').toBeDefined()
+    expect(row!.children[2]!.textContent, '前提：它有默认值').toBe('"standard"')
+    expect(row!.firstElementChild!.querySelector('.sr-only'), '有默认值，不标必填').toBeNull()
+    expect(row!.firstElementChild!.textContent).not.toContain('*')
+  })
+
+  // 评审 I3、I2：复制出去的 Markdown 里，楼层与骨架的用法是页面配置里的真实片段；联合类型的参数也能复制
+  it('复制骨架（PrimaryTemplate，参数里有联合类型）：写进剪贴板的有参数表和 template 字段的真实写法，按钮提示已复制', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await renderWithoutDemos('/components/PrimaryTemplate')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    await screen.getByRole('button', { name: '复制为 Markdown' }).click()
+    await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
+    const text = writeText.mock.calls[0]![0]
+    expect(text).toContain('| cartBadge | number \\| string | — | 购物车角标：购物车 Tab 上显示的商品数量 |')
+    expect(text).toContain('在页面配置顶层的 `template` 字段里这样写：')
+    expect(text).toMatch(/出处：`content\/pages\/[a-z-]+\/page\.json`/)
+    expect(text).toContain('"type": "primary"')
+    expect(text).not.toContain('"type": "PrimaryTemplate"')
+  })
+
+  it('复制楼层（ReviewArea）：用法是页面配置里的真实片段和出处，参数表不是「没有参数」', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await renderWithoutDemos('/components/ReviewArea')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    await screen.getByRole('button', { name: '复制为 Markdown' }).click()
+    const text = writeText.mock.calls[0]![0]
+    expect(text).toContain('在页面配置的插槽（`slots`）里这样写：')
+    expect(text).toContain('"type": "ReviewArea"')
+    expect(text).toMatch(/出处：`content\/pages\/[a-z-]+\/page\.json`/)
+    expect(text).toContain('| totalCount |')
+    expect(text).not.toContain('没有参数。')
+  })
+})
+
+// 评审 I2：拼 Markdown 出错是程序错误，要照常抛出来，不能被当成「复制失败」
+describe('复制为 Markdown：程序错误照常抛出', () => {
+  it('详情数据有问题、拼 Markdown 时抛错：错误冒出来，按钮不显示「复制失败」，也没有去动剪贴板', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {}) // 抛出来的错误会被测试环境再打印一遍，这里是故意的，不刷屏
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const errors: unknown[] = []
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error)
+      event.preventDefault()
+    }
+    window.addEventListener('error', onError)
+    try {
+      const nav = findContract('Button')!
+      const broken = { contract: { callbacks: [{ name: 5, label: '坏数据' }], jsonSchema: {} }, demos: [], demoSources: {}, rulesMd: undefined, usage: undefined } as unknown as ComponentDetail
+      const screen = await render(<CopyMarkdownButton nav={nav} detail={broken} />)
+      await screen.getByRole('button', { name: '复制为 Markdown' }).click()
+      await expect.poll(() => errors.length).toBe(1)
+      expect(String(errors[0])).toMatch(/replace is not a function/)
+      expect(writeText).not.toHaveBeenCalled()
+      await expect.element(screen.getByRole('button', { name: '复制为 Markdown' })).toBeInTheDocument()
+      expect(screen.container.textContent).not.toContain('复制失败')
+    } finally {
+      window.removeEventListener('error', onError)
+    }
   })
 })
 
@@ -250,7 +457,7 @@ describe('示例预览与全部图标', () => {
 
   it('Icon 页：「全部图标」图库仍在，位置在「示例」之后、「使用规则」之前', async () => {
     withoutPreviewFrames() // Icon 的预览 iframe 每个都要再加载一遍全量图标集，这里只看图库与标题顺序
-    const screen = await renderAt('/components/Icon')
+    const screen = await renderWithoutDemos('/components/Icon')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     expect([...document.querySelectorAll('[data-docs-article] h2')].map((h) => h.textContent)).toEqual(['用法', '示例', '全部图标', '使用规则', 'API 参考', '设计变量'])
     // 图库要等全量图标集注册完才出现搜索框
@@ -302,11 +509,238 @@ describe('代码块', () => {
   })
 })
 
-// 使用规则里的三级标题（###，如 Notification 的「importance」「leading」）降级后是 h5：不能退化成和正文一样的字重
+// 评审 I1、M11：折叠只截断竖直方向；被截断的代码底部渐隐；复制按钮不压在第一行的字上
+describe('代码块：折叠的横向滚动、底部渐隐、复制按钮', () => {
+  const longLine = `const items = [${Array.from({ length: 40 }, (_, i) => `'第 ${i + 1} 项的很长很长的内容'`).join(', ')}]`
+  const longCode = Array.from({ length: 30 }, (_, i) => `const line${i + 1} = ${i + 1}`).join('\n')
+  const narrow = (children: ReactNode) => <div style={{ width: 300 }}>{children}</div>
+
+  it('短代码里的超长行：折叠状态下横向照样能滚（没有「展开代码」按钮，行尾只能靠滚动够到）', async () => {
+    const screen = await render(narrow(<CodeBlock code={longLine} language="tsx" />))
+    const pre = screen.container.querySelector('pre')!
+    expect(screen.container.querySelector('.docs-code-toggle'), '前提：这段代码没超出折叠高度，没有展开按钮').toBeNull()
+    expect(getComputedStyle(pre).overflowX).toBe('auto')
+    expect(pre.scrollWidth, '超长的行在里面滚，没被切掉').toBeGreaterThan(pre.clientWidth)
+  })
+
+  it('长代码折叠时只在竖直方向截断，横向仍是 auto；点「展开代码」后竖直方向也放开', async () => {
+    const screen = await render(narrow(<CodeBlock code={`${longLine}\n${longCode}`} language="tsx" />))
+    const pre = screen.container.querySelector('pre')!
+    expect(getComputedStyle(pre).overflowY).toBe('hidden')
+    expect(getComputedStyle(pre).overflowX).toBe('auto')
+    await screen.getByRole('button', { name: '展开代码' }).click()
+    await expect.element(screen.getByRole('button', { name: '收起代码' })).toBeInTheDocument()
+    expect(getComputedStyle(pre).overflowY).not.toBe('hidden')
+    expect(getComputedStyle(pre).overflowX).toBe('auto')
+  })
+
+  // 渐隐用遮罩（mask-image）让文字自己渐隐：面板底色在深色下是半透明的，盖一层同色渐变会叠出更亮的一条带子
+  it('折叠且被截断时，被截断的底部几行渐隐（遮罩渐变）；展开后没有', async () => {
+    const screen = await render(<CodeBlock code={longCode} language="tsx" />)
+    const pre = screen.container.querySelector('pre')!
+    const mask = () => getComputedStyle(pre).maskImage
+    expect(mask(), '折叠且被截断：有渐隐').toMatch(/linear-gradient/)
+    await screen.getByRole('button', { name: '展开代码' }).click()
+    await expect.poll(mask).toBe('none')
+    await screen.getByRole('button', { name: '收起代码' }).click()
+    await expect.poll(mask).toMatch(/linear-gradient/)
+  })
+
+  it('短代码没有被截断，不渐隐', async () => {
+    const screen = await render(<CodeBlock code="const a = 1" language="tsx" />)
+    expect(getComputedStyle(screen.container.querySelector('pre')!).maskImage).toBe('none')
+  })
+
+  it('复制按钮不压在代码上：代码区右边让出按钮的位置，第一行的字不会从按钮下面穿过去', async () => {
+    const screen = await render(narrow(<CodeBlock code={longLine} language="tsx" />))
+    const pre = screen.container.querySelector('pre')!
+    const style = getComputedStyle(pre)
+    const contentRight = pre.getBoundingClientRect().right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight)
+    expect(contentRight).toBeLessThanOrEqual(screen.container.querySelector('.docs-code-copy')!.getBoundingClientRect().left)
+  })
+})
+
+// 评审 M1：正文比 375 宽的预览槽窄时（窄屏），预览区横向滚动，槽的左边够得着（居中对齐时溢出会左右各分一半，左边永远看不到）
+describe('示例卡片：窄屏', () => {
+  beforeEach(withoutPreviewFrames)
+
+  it('预览槽比预览区宽时：预览区横向滚动，槽的左边没有伸到预览区外面', async () => {
+    const demo: Demo = { name: 'default', label: '默认', render: () => null }
+    const screen = await render(
+      <div style={{ width: 300 }}>
+        <ExampleCard contractName="Button" demo={demo} code="<Button />" isTemplate={false} />
+      </div>,
+    )
+    const stage = screen.container.querySelector<HTMLElement>('.docs-example-preview')!
+    const slot = stage.firstElementChild as HTMLElement
+    expect(getComputedStyle(stage).overflowX).toBe('auto')
+    expect(stage.scrollWidth, '前提：槽比预览区宽').toBeGreaterThan(stage.clientWidth)
+    expect(slot.getBoundingClientRect().left, '槽的左边没被裁掉').toBeGreaterThanOrEqual(stage.getBoundingClientRect().left)
+    expect(slot.getBoundingClientRect().width, '槽保持 375 宽，不被压窄').toBeGreaterThan(stage.clientWidth)
+  })
+})
+
+// 评审 M3：方案说预览「进入视口附近」才挂载。在真实页面里 IntersectionObserver 的 rootMargin 生效；测试页本身在一个 iframe 里，
+// 目标被 iframe 的边界裁掉，margin 起不了作用，所以这里用一个记录参数的替身，验证传的是百分比（不写死像素）、并且观察者报「相交」就挂载
+describe('示例预览：进入视口附近就挂载（rootMargin）', () => {
+  it('创建观察者时用百分比的 rootMargin；观察者报告相交后才挂载 iframe，挂载后不再观察', async () => {
+    const created: { options?: IntersectionObserverInit; callback: IntersectionObserverCallback; disconnected: boolean }[] = []
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        record: (typeof created)[number]
+        constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+          this.record = { options, callback, disconnected: false }
+          created.push(this.record)
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {
+          this.record.disconnected = true
+        }
+        takeRecords() {
+          return []
+        }
+      },
+    )
+    const screen = await render(<ExamplePreview contractName="Button" demoName="default" isTemplate={false} title="预览" />)
+    expect(screen.container.querySelector('iframe'), '还没进视口：不挂载').toBeNull()
+    expect(created).toHaveLength(1)
+    expect(created[0]!.options?.rootMargin, '百分比，不写 px').toMatch(/^\d+% \d+%$/)
+    expect(created[0]!.options!.rootMargin!.startsWith('0%'), '纵向有余量').toBe(false)
+    created[0]!.callback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver)
+    await expect.element(screen.getByTitle('预览')).toBeInTheDocument()
+    expect(created[0]!.disconnected, '挂载后不再观察').toBe(true)
+  })
+})
+
+// 评审 I5：复制的统一实现——成功、失败都自己回到初始状态，并用 role=status 的隐藏文字播报
+function CopyProbe({ text }: { text: string }) {
+  const { state, copy } = useCopy()
+  return (
+    <button type="button" onClick={() => void copy(text)}>
+      状态：{state}
+    </button>
+  )
+}
+
+describe('useCopy', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('复制成功是 done，过了 COPY_FEEDBACK_MS 回到 idle；再点一次重新计时', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await render(<CopyProbe text="abc" />)
+    const button = screen.getByRole('button')
+    await expect.element(button).toHaveTextContent('状态：idle')
+
+    await button.click()
+    await expect.element(button).toHaveTextContent('状态：done')
+    expect(writeText).toHaveBeenCalledWith('abc')
+
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS * 0.6)
+    await button.click() // 重新计时
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS * 0.6)
+    await twoFrames()
+    await expect.element(button).toHaveTextContent('状态：done')
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS * 0.4)
+    await expect.element(button).toHaveTextContent('状态：idle')
+  })
+
+  it('剪贴板写入失败是 failed（不抛出未处理的异常），同样自己回到 idle', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+    const screen = await render(<CopyProbe text="abc" />)
+    const button = screen.getByRole('button')
+    await button.click()
+    await expect.element(button).toHaveTextContent('状态：failed')
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS)
+    await expect.element(button).toHaveTextContent('状态：idle')
+  })
+})
+
+describe('复制结果的播报', () => {
+  it('代码块：点复制后，role=status（polite）的隐藏文字变成「已复制」，过一会儿清空，按钮文字也回到「复制代码」', async () => {
+    vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await render(<CodeBlock code="x" language="tsx" />)
+    const status = screen.getByRole('status')
+    await expect.element(status).toBeEmptyDOMElement()
+    await expect.element(status).toHaveAttribute('aria-live', 'polite')
+    await screen.getByRole('button', { name: '复制代码' }).click()
+    await expect.element(status).toHaveTextContent('已复制')
+    await expect.element(screen.getByRole('button', { name: '已复制' })).toBeInTheDocument()
+    await expect.element(status, { timeout: COPY_FEEDBACK_MS + 3000 }).toBeEmptyDOMElement()
+    await expect.element(screen.getByRole('button', { name: '复制代码' })).toBeInTheDocument()
+  })
+
+  it('复制失败也播报「复制失败」', async () => {
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+    const screen = await render(<CodeBlock code="x" language="tsx" />)
+    await screen.getByRole('button', { name: '复制代码' }).click()
+    await expect.element(screen.getByRole('status')).toHaveTextContent('复制失败')
+  })
+
+  it('头部的「复制为 Markdown」与「源码」各自播报（每个控件自己一个 status）', async () => {
+    withoutPreviewFrames()
+    vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    const screen = await renderWithoutDemos('/components/Button')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    const messages = () => [...document.querySelectorAll('[data-docs-article] header [role="status"]')].map((el) => el.textContent)
+    expect(messages()).toEqual(['', ''])
+    await screen.getByRole('button', { name: '复制为 Markdown' }).click()
+    await expect.poll(messages).toEqual(['已复制', ''])
+    await screen.getByRole('button', { name: '源码' }).click()
+    await expect.poll(messages).toEqual(['已复制', '已复制源码路径'])
+  })
+})
+
+// 评审 M2：加载数据（契约、示例、示例代码、rules.md、楼层用法）失败时，页面要说加载失败，不能一直停在「加载中…」
+describe('组件页：加载失败', () => {
+  it('load 被拒绝：正文显示「加载失败」，头部照常，「复制为 Markdown」保持不可用', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/Button']}>
+        <Routes>
+          <Route path="/components/:name" element={<ComponentPage load={() => Promise.reject(new Error('chunk load failed'))} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByText(/加载失败/)).toBeInTheDocument()
+    expect(screen.container.textContent).not.toContain('加载中…')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '按钮', exact: true })).toBeInTheDocument()
+    await expect.element(screen.getByRole('button', { name: '复制为 Markdown' })).toHaveAttribute('aria-disabled', 'true')
+  })
+
+  it('换到另一个组件后重新加载：失败的提示不带过去', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    let fail = true
+    const load = vi.fn(async (nav: NavIndexEntry) => {
+      if (fail) throw new Error('chunk load failed')
+      return { contract: undefined, demos: [], demoSources: {}, rulesMd: undefined, usage: undefined, name: nav.name } as ComponentDetail
+    })
+    const screen = await render(
+      <MemoryRouter initialEntries={['/components/Button']}>
+        <Routes>
+          <Route path="/components/:name" element={<ComponentPage load={load} />} />
+        </Routes>
+        <NavigateProbe />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByText(/加载失败/)).toBeInTheDocument()
+    fail = false
+    navigateHandle!('/components/Icon')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '图标', exact: true })).toBeInTheDocument()
+    await expect.poll(() => screen.container.textContent).not.toContain('加载失败')
+  })
+})
+
+// 使用规则里更深的标题（####、#####）降级后是 h5、h6：不能退化成和正文一样的字重
 describe('使用规则的排版', () => {
   it('降级后的三到六级标题都有标题样式，字重高于正文', async () => {
     const screen = await render(
-      <div className="docs-prose" dangerouslySetInnerHTML={{ __html: renderRulesMarkdown('# 一\n## 二\n### 三\n#### 四\n\n正文') }} />,
+      <div className="docs-prose" dangerouslySetInnerHTML={{ __html: renderRulesMarkdown('# 文档标题\n## 二\n### 三\n#### 四\n##### 五\n\n正文') }} />,
     )
     const headings = [...screen.container.querySelectorAll('h3, h4, h5, h6')]
     expect(headings.map((h) => h.tagName)).toEqual(['H3', 'H4', 'H5', 'H6'])
@@ -315,13 +749,52 @@ describe('使用规则的排版', () => {
   })
 })
 
+// 本页目录只收二、三级标题；规则文件里的四级标题（h4 且 id 以 rules- 开头）是唯一例外（方案 §3.3 的目录约定不变）
+describe('本页目录：收集哪些标题', () => {
+  it('二、三级标题都收；四级标题只收使用规则里的（id 以 rules- 开头），别处的四级标题不收', () => {
+    const root = document.createElement('div')
+    root.innerHTML = '<h2>甲</h2><h4>别处的四级</h4><h4 id="rules-1">规则里的四级</h4><h3>乙</h3><h5 id="rules-2">五级不收</h5>'
+    document.body.append(root)
+    try {
+      expect(collectTocItems(root).map((item) => [item.text, item.level])).toEqual([
+        ['甲', 2],
+        ['规则里的四级', 4],
+        ['乙', 3],
+      ])
+    } finally {
+      root.remove()
+    }
+  })
+})
+
 describe('用法：楼层没有页面在用时给通用模板', () => {
-  it('显示 { id, type, props } 模板与「目前没有页面用到它」的提示，不折叠', async () => {
-    const nav: NavIndexEntry = { name: 'NoSuchBlock', label: '虚构楼层', layer: 'block', status: 'draft', summary: '', source: 'packages/blocks/src/no-such-block' }
-    const screen = await render(<UsageSection nav={nav} firstDemo={undefined} isTemplate={false} />)
+  const block: NavIndexEntry = { name: 'NoSuchBlock', label: '虚构楼层', layer: 'block', status: 'draft', summary: '', source: 'packages/blocks/src/no-such-block' }
+
+  it('楼层：显示 { id, type, props } 模板与「目前没有页面用到它」的提示，不折叠', async () => {
+    const screen = await render(<UsageSection nav={block} firstDemo={undefined} isTemplate={false} usage={undefined} />)
     await expect.element(screen.getByText(/目前没有页面用到它/)).toBeInTheDocument()
     expect(screen.container.querySelector('pre')?.textContent).toBe(JSON.stringify({ id: '<楼层 id>', type: 'NoSuchBlock', props: {} }, null, 2))
     expect(screen.container.querySelector('.docs-code-toggle')).toBeNull()
     expect(screen.container.textContent).not.toContain('出处：')
+  })
+
+  // 评审 I3：骨架在页面配置顶层的 template 字段里引用，不是插槽里的楼层 type
+  it('骨架：模板是 template 字段的写法（注册名用占位，不编造），不写成楼层的 "type": "<骨架名>"', async () => {
+    const template: NavIndexEntry = { ...block, name: 'NoSuchTemplate', label: '虚构骨架' }
+    const screen = await render(<UsageSection nav={template} firstDemo={undefined} isTemplate usage={undefined} />)
+    await expect.element(screen.getByText(/目前没有页面用到它/)).toBeInTheDocument()
+    const code = screen.container.querySelector('pre')?.textContent ?? ''
+    expect(JSON.parse(code)).toEqual({ template: { type: '<骨架的注册名>', props: {} } })
+    expect(code).not.toContain('NoSuchTemplate')
+    expect(screen.container.textContent).toContain('template')
+  })
+
+  it('有真实用例：给出那一段配置和出处，不再走通用模板', async () => {
+    const usage = { file: 'content/pages/checkout/page.json', snippet: '{\n  "type": "secondary"\n}' }
+    const screen = await render(<UsageSection nav={block} firstDemo={undefined} isTemplate usage={usage} />)
+    expect(screen.container.querySelector('pre')?.textContent).toBe(usage.snippet)
+    await expect.element(screen.getByText(/^出处：/)).toBeInTheDocument()
+    expect(screen.container.textContent).toContain(usage.file)
+    expect(screen.container.textContent).not.toContain('目前没有页面用到它')
   })
 })

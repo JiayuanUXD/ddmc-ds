@@ -1,36 +1,22 @@
 // 「用法」（方案 §5.2）：ui/biz 给引入代码；楼层与骨架给 content/pages 里的真实配置片段并注明出处，
-// 没有页面在用的给通用模板。下方都放第一个示例的预览（title 固定「组件预览」）。
+// 没有页面在用的给通用模板（骨架写在页面配置顶层的 template 字段里，楼层是插槽里的一项）。下方都放第一个示例的预览（title 固定「组件预览」）。
 import type { Demo } from '@ddmc-ds/ui/contracts'
-import { useEffect, useState } from 'react'
+import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { CodeBlock } from './CodeBlock.js'
 import { importLine } from './component-markdown.js'
 import { ExamplePreview } from './ExampleCard.js'
 
-interface BlockUsageEntry {
-  file: string
-  snippet: string
-}
-
-function BlockUsageSnippet({ name }: { name: string }) {
-  const [usage, setUsage] = useState<BlockUsageEntry | null | undefined>(undefined)
-
-  useEffect(() => {
-    let cancelled = false
-    void import('virtual:ddmc-block-usage').then((m) => {
-      if (!cancelled) setUsage(m.blockUsage[name] ?? null)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [name])
-
-  if (usage === undefined) return <p className="docs-text-body docs-fg-muted">加载中…</p>
-  if (usage === null) {
+function BlockUsageSnippet({ name, isTemplate, usage }: { name: string; isTemplate: boolean; usage: BlockUsage | undefined }) {
+  if (!usage) {
+    // 骨架的注册名（primary、secondary……）在构建期才有，这里拿不到，用占位，不编造
+    const generic = isTemplate ? { template: { type: '<骨架的注册名>', props: {} } } : { id: '<楼层 id>', type: name, props: {} }
     return (
       <>
-        <CodeBlock code={JSON.stringify({ id: '<楼层 id>', type: name, props: {} }, null, 2)} language="json" collapsible={false} />
-        <p className="docs-text-nav docs-fg-muted">目前没有页面用到它，参数见下方「API 参考」。</p>
+        <CodeBlock code={JSON.stringify(generic, null, 2)} language="json" collapsible={false} />
+        <p className="docs-text-nav docs-fg-muted">
+          目前没有页面用到它，{isTemplate ? '骨架写在页面配置顶层的 template 字段里，' : ''}参数见下方「API 参考」。
+        </p>
       </>
     )
   }
@@ -44,11 +30,22 @@ function BlockUsageSnippet({ name }: { name: string }) {
   )
 }
 
-export function UsageSection({ nav, firstDemo, isTemplate }: { nav: NavIndexEntry; firstDemo: Demo | undefined; isTemplate: boolean }) {
+export function UsageSection({
+  nav,
+  firstDemo,
+  isTemplate,
+  usage,
+}: {
+  nav: NavIndexEntry
+  firstDemo: Demo | undefined
+  isTemplate: boolean
+  /** 楼层、骨架在 content/pages 里的真实用法；没有页面在用、或不是楼层与骨架时没有 */
+  usage: BlockUsage | undefined
+}) {
   const line = importLine(nav.name, nav.layer)
   return (
     <div className="docs-usage">
-      {line ? <CodeBlock code={line} language="tsx" collapsible={false} /> : <BlockUsageSnippet name={nav.name} />}
+      {line ? <CodeBlock code={line} language="tsx" collapsible={false} /> : <BlockUsageSnippet name={nav.name} isTemplate={isTemplate} usage={usage} />}
       {firstDemo && (
         <div className="docs-example-preview docs-example-preview-standalone">
           <ExamplePreview contractName={nav.name} demoName={firstDemo.name} isTemplate={isTemplate} title="组件预览" />

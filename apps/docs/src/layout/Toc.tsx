@@ -1,4 +1,6 @@
-// 本页目录（方案 §3.3）：从正文容器 [data-docs-article] 的二、三级标题生成；正文按需加载，用
+// 本页目录（方案 §3.3）：从正文容器 [data-docs-article] 的二、三级标题生成——再加一个例外：组件页「使用规则」里 rules.md 的
+// 三级标题降级后是四级（h4，id 以 rules- 开头，见 pages/components/rules-markdown.ts），也进目录，作为最深的一级（裁决 P27）。
+// 别处的四级标题不收，二、三级的约定不变。正文按需加载，用
 // MutationObserver 等内容到齐后重建（标题的 id、文字、级别都没变就不更新状态）。滚动时高亮当前所在的节：
 // 最后一个顶边已经滚过顶部栏的标题；页面能滚动、并且已经滚到底部时高亮最后一项（页面不能滚动就不算「到底」，
 // 高亮第一项）。没有 id 的标题按出现顺序补 toc-<序号>；序号已经被文档里别的元素占着（比如后到的标题插在已经补过
@@ -8,7 +10,7 @@ import { useEffect, useState } from 'react'
 export interface TocItem {
   id: string
   text: string
-  level: 2 | 3
+  level: 2 | 3 | 4
 }
 
 const EPSILON = 1
@@ -17,14 +19,15 @@ export function collectTocItems(root: ParentNode): TocItem[] {
   // 文档里已经有的 id（root 不在文档里时，root 自己的 id 也要算上）
   const taken = new Set([...root.querySelectorAll('[id]')].map((element) => element.id))
   const isTaken = (id: string) => taken.has(id) || document.getElementById(id) !== null
-  return [...root.querySelectorAll<HTMLHeadingElement>('h2, h3')].map((heading, index) => {
+  return [...root.querySelectorAll<HTMLHeadingElement>('h2, h3, h4[id^="rules-"]')].map((heading, index) => {
     if (!heading.id) {
       let serial = index
       while (isTaken(`toc-${serial}`)) serial++
       heading.id = `toc-${serial}`
       taken.add(heading.id)
     }
-    return { id: heading.id, text: heading.textContent?.trim() ?? '', level: heading.tagName === 'H2' ? 2 : 3 }
+    const level = heading.tagName === 'H2' ? 2 : heading.tagName === 'H3' ? 3 : 4
+    return { id: heading.id, text: heading.textContent?.trim() ?? '', level }
   })
 }
 

@@ -1,7 +1,10 @@
 // 代码块（方案 §5.2）：照 HeroUI——右上角复制，长代码默认折叠到 docs.code-collapsed-height，底部「展开代码」。
-// 代码没超出折叠高度时不显示折叠按钮，避免「点了没反应」（P1-R11）。不做语法高亮（代为决定，见验收记录）。
+// 代码没超出折叠高度时不显示折叠按钮，避免「点了没反应」（P1-R11）。折叠只截断竖直方向：超长的行照样能横向滚到行尾
+// （短代码没有展开按钮，只有这一条路）；被截断时底部渐隐，「展开代码」不压在看得清的字上。不做语法高亮（代为决定，见验收记录）。
 import { Icon } from '@ddmc-ds/ui'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCopy } from '../../hooks/useCopy.js'
+import { CopyStatus } from './CopyStatus.js'
 
 export interface CodeBlockProps {
   code: string
@@ -17,30 +20,22 @@ export function CodeBlock({ code, language, collapsible = true, attached = false
   const preRef = useRef<HTMLPreElement>(null)
   const [expanded, setExpanded] = useState(!collapsible)
   const [overflowing, setOverflowing] = useState(false)
-  const [copyState, setCopyState] = useState<'idle' | 'done' | 'failed'>('idle')
+  const { state: copyState, copy } = useCopy()
 
   useLayoutEffect(() => {
     const pre = preRef.current
     if (collapsible && pre && !expanded) setOverflowing(pre.scrollHeight > pre.clientHeight)
   }, [code, collapsible, expanded])
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code)
-      setCopyState('done')
-    } catch {
-      setCopyState('failed')
-    }
-  }
-
   const showToggle = collapsible && (overflowing || expanded)
   return (
-    <div className="docs-code-block" data-attached={attached || undefined} data-expanded={expanded}>
-      <button type="button" className="docs-code-copy" aria-label={copyState === 'done' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制代码'} onClick={() => void copy()}>
+    <div className="docs-code-block" data-attached={attached || undefined} data-expanded={expanded} data-overflowing={(collapsible && overflowing) || undefined}>
+      <button type="button" className="docs-code-copy" aria-label={copyState === 'done' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制代码'} onClick={() => void copy(code)}>
         <span aria-hidden="true">
           <Icon name="Copy" size={16} />
         </span>
       </button>
+      <CopyStatus state={copyState} />
       <pre ref={preRef} id={id} className="docs-code docs-text-code">
         <code data-language={language}>{code}</code>
       </pre>

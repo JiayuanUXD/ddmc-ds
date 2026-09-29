@@ -38,9 +38,14 @@ export function ExamplePreview({ contractName, demoName, isTemplate, title }: Ex
   const frameHeight = isTemplate ? vars.layout.screen.height : height !== undefined ? `${height}px` : vars.docs.componentPreviewMinHeight
 
   return (
+    // flexShrink: 0：预览区窄于 375 时槽保持 375 宽（预览区横向滚动），iframe 还没挂载、槽还是空的时候也不被压窄
     <div
       ref={slotRef}
-      style={{ width: vars.layout.screen.width, minHeight: isTemplate ? vars.layout.screen.height : vars.docs.componentPreviewMinHeight }}
+      style={{
+        width: vars.layout.screen.width,
+        flexShrink: 0,
+        minHeight: isTemplate ? vars.layout.screen.height : vars.docs.componentPreviewMinHeight,
+      }}
     >
       {inView && (
         <iframe
