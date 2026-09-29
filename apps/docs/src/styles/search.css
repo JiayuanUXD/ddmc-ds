@@ -28,10 +28,19 @@
   color: var(--docs-color-fg-muted);
 }
 
+/* 弹窗本身的底色就是 surface，里面的按键框再用 surface 就看不出框了，改用 surface-muted（浅色、深色下都与
+ * surface 不同）。顶部搜索框自己的底色是 surface-muted，那里的按键框保持 surface。 */
+.docs-search-dialog .docs-kbd {
+  background-color: var(--docs-color-surface-muted);
+}
+
 .docs-search-dialog {
   width: var(--docs-search-dialog-width);
   max-width: calc(100% - var(--space-32));
-  max-height: var(--docs-search-dialog-max-height);
+  /* 离视口顶部 200、最高 545：视口矮（比如 1366×768 的笔记本，浏览器界面还占掉一部分）放不下时，跟着视口
+   * 收短，底下留出 16 的边距，结果列表在弹窗里滚动，不会有一截掉出屏幕。模态 <dialog> 是固定定位，
+   * 百分比就是相对视口。 */
+  max-height: min(var(--docs-search-dialog-max-height), calc(100% - var(--docs-search-dialog-offset-top) - var(--space-16)));
   margin: var(--docs-search-dialog-offset-top) auto 0;
   padding: 0;
   border: 0;
@@ -40,14 +49,22 @@
   color: var(--docs-color-fg);
 }
 
+/* 打开后改成纵向弹性布局，让里面的面板跟着上面的限高收缩。不能写进上面的规则：没有 open 属性的
+ * dialog 必须保持浏览器默认的 display: none。 */
+.docs-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .docs-search-dialog::backdrop {
   background-color: var(--docs-color-overlay);
 }
 
 .docs-search-panel {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  max-height: var(--docs-search-dialog-max-height);
+  min-height: 0;
 }
 
 .docs-search-input-row {
@@ -75,6 +92,11 @@
   padding: var(--space-4);
 }
 
+/* 没有结果时列表是空的（提示放在列表外面的 role="status" 里），不要再留一圈内边距 */
+.docs-search-results:empty {
+  padding: 0;
+}
+
 .docs-search-group-title {
   padding: var(--space-8) var(--space-10);
   color: var(--docs-color-fg-subtle);
@@ -93,9 +115,19 @@
   background-color: var(--docs-color-surface-muted);
 }
 
+/* 命中的字：保持正文颜色，用浅底色、中等字重和强调色下划线标出。不再把字本身染成强调色——#00B740 落在
+ * 白底上对比度只有约 2.7:1，达不到 4.5:1。浅底色（accent-subtle）在浅色、深色主题下都很淡，只靠它和字重
+ * 看不出哪几个字命中（实测），所以再加一条下划线；下划线不影响文字的对比度。--docs-text-label 与结果行的
+ * --docs-text-nav 都是 14/20，只有字重不同，字形位置不跳。 */
 .docs-search-mark {
-  background: transparent;
-  color: var(--docs-color-accent);
+  border-radius: var(--radius-4);
+  background-color: var(--docs-color-accent-subtle);
+  color: inherit;
+  font: var(--docs-text-label);
+  text-decoration: underline;
+  text-decoration-color: var(--docs-color-accent);
+  text-decoration-thickness: var(--size-2);
+  text-underline-offset: var(--size-2);
 }
 
 .docs-search-empty {

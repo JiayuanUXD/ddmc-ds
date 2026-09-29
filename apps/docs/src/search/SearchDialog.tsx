@@ -56,6 +56,10 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
   }
 
   const onKeyDown = (event: ReactKeyboardEvent) => {
+    // 输入法组字期间的按键（拼音输入法里回车是把字母原样上屏，方向键是翻候选词）属于输入法，不能当成
+    // 「选中并跳转」「移动选中项」。Chrome / Firefox 组字期间 isComposing 为 true；Safari 是在
+    // compositionend 之后才发确认用的回车，此时 isComposing 已经是 false，只能靠 keyCode 229 认出来。
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       moveActive(Math.min(activeIndex + 1, flat.length - 1))
@@ -91,7 +95,8 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
           <input
             className="docs-search-input docs-text-search-input"
             role="combobox"
-            aria-expanded="true"
+            aria-label="搜索文档"
+            aria-expanded={flat.length > 0}
             aria-controls="docs-search-results"
             aria-autocomplete="list"
             aria-activedescendant={flat[activeIndex] ? `docs-search-option-${activeIndex}` : undefined}
@@ -108,9 +113,6 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
           <kbd className="docs-kbd docs-text-nav">Esc</kbd>
         </div>
         <div ref={resultsRef} id="docs-search-results" role="listbox" aria-label="搜索结果" className="docs-search-results">
-          {sections.length === 0 && (
-            <p className="docs-search-empty docs-text-nav docs-fg-muted">{trimmed ? `没有找到「${trimmed}」相关的内容` : '输入关键词开始搜索'}</p>
-          )}
           {sections.map((section) => {
             const start = offset
             offset += section.docs.length
@@ -147,6 +149,13 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
               </div>
             )
           })}
+        </div>
+        {/* 没有结果的提示放在列表外面（listbox 里只能是分组和选项）；role="status" 的容器一直在，
+            里面的提示出现、变化时读屏才会播报 */}
+        <div role="status">
+          {sections.length === 0 && (
+            <p className="docs-search-empty docs-text-nav docs-fg-muted">{trimmed ? `没有找到「${trimmed}」相关的内容` : '输入关键词开始搜索'}</p>
+          )}
         </div>
       </div>
     </dialog>

@@ -9,9 +9,11 @@ export function useSearchLauncher(): { open: () => void; element: ReactNode } {
   const returnFocus = useRef<HTMLElement | null>(null)
 
   const open = useCallback(() => {
+    // 弹窗已经开着（又按了一次 ⌘K）：此时焦点在弹窗自己的输入框里，不能把它记成「关闭后要回去的地方」
+    if (isOpen) return
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setOpen(true)
-  }, [])
+  }, [isOpen])
   const close = useCallback(() => {
     setOpen(false)
     returnFocus.current?.focus()
