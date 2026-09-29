@@ -7,8 +7,10 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  border-bottom: var(--size-1) solid var(--docs-color-border);
   background-color: var(--docs-color-bg);
+  /* 底边的分隔线画在头部的高度以内（内嵌阴影），不像 border-bottom 那样把头部撑高 1px：吸顶的左侧目录、本页目录
+   * 与锚点的 scroll-margin-top 都按登记的 --docs-top-nav-height 计算，头部整体高度必须等于它 */
+  box-shadow: inset 0 calc(var(--size-1) * -1) 0 var(--docs-color-border);
 }
 
 .docs-header-inner {
@@ -64,7 +66,7 @@
   color: var(--docs-color-fg-muted);
 }
 
-.docs-tab[aria-current='page'] {
+.docs-tab[aria-current='true'] {
   border-bottom-color: var(--docs-color-accent);
   color: var(--docs-color-fg);
 }
@@ -78,11 +80,6 @@
 }
 
 /* 左侧目录：HeroUI 实测宽 220、内边距上 16 左 12；分组标题左内边距 8、上间距 16；条目高 36、内边距 8、圆角 12、条目间距 2 */
-.docs-sidebar,
-.docs-drawer {
-  padding: var(--space-16) 0 var(--space-16) var(--space-12);
-}
-
 .docs-sidebar {
   position: sticky;
   top: var(--docs-top-nav-height);
@@ -90,6 +87,7 @@
   width: var(--docs-sidebar-width);
   max-height: calc(var(--docs-viewport-height) - var(--docs-top-nav-height));
   overflow-y: auto;
+  padding: var(--space-16) 0 var(--space-16) var(--space-12);
 }
 
 .docs-sidebar-group-title {
@@ -169,25 +167,46 @@
   box-shadow: inset var(--size-2) 0 0 var(--docs-color-accent);
 }
 
-.docs-drawer-mask {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
+/* 窄屏抽屉：原生 <dialog>（showModal，在顶层，不用 z-index），靠左、上下拉满，遮罩是 ::backdrop。UA 给模态
+ * dialog 的边框、内边距、居中的 margin 与最大宽高都要改掉。 */
+.docs-drawer {
+  inset: 0 auto 0 0;
+  width: var(--docs-sidebar-width);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  background-color: var(--docs-color-surface);
+  color: var(--docs-color-fg);
+}
+
+.docs-drawer::backdrop {
   background-color: var(--docs-color-overlay);
 }
 
-.docs-drawer {
-  position: fixed;
+/* 里面这层铺满抽屉的整个高度：抽屉自己的盒子里没有空白处，点在 <dialog> 元素本身上的只可能是遮罩 */
+.docs-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* 关闭按钮一直在最上面（目录很长时滚动也不会滚走）；底色与抽屉一致，盖住从它下面滚过的目录项 */
+.docs-drawer-header {
+  position: sticky;
   top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: var(--z-overlay);
-  width: var(--docs-sidebar-width);
-  overflow-y: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-8) var(--space-8) 0;
   background-color: var(--docs-color-surface);
-  /* 面板本身只是打开时接收焦点的容器（tabIndex=-1，不是可操作控件）：键盘打开时浏览器会给整块面板画一圈焦点框，
-   * 深色下是一圈白线，去掉；里面的目录链接仍有各自的焦点框。 */
-  outline: none;
+}
+
+.docs-drawer-panel {
+  flex: 1;
+  padding: 0 0 var(--space-16) var(--space-12);
 }
 
 /* 首页与总览页共用：标题下的导语（HeroUI 实测标题与导语间距 16）、链接小标签 */

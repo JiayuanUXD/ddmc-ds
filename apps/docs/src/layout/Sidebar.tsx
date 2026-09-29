@@ -41,7 +41,8 @@ function Item({ to, end, onNavigate, children }: { to: string; end?: boolean; on
 export function Sidebar({ onNavigate }: SidebarProps) {
   const { pathname } = useLocation()
   const section = sectionOf(pathname)
-  if (!section) return null
+  // 首页、未找到页不属于任何栏目；单页栏目（覆盖率）没有目录——不能只靠外壳拦着，挂到 /coverage 上也不出空导航
+  if (!section || section.sidebar === false) return null
 
   return (
     <nav aria-label={`${section.label}目录`}>

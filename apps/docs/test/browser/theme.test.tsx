@@ -1,5 +1,5 @@
 // 深浅色切换控件（方案 §3.1、§4）：radiogroup 三选一，切换即时生效并记住选择；存储不可用时照常切换。
-// 选择保存在 src/theme/theme-store.ts 的模块级内存单例里：换页时顶栏重新挂载，本地存储不可用也不丢。
+// 选择保存在 src/theme/theme-store.ts 的模块级内存单例里：切换控件重新挂载、同时挂着多个，本地存储不可用也不丢。
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
@@ -111,7 +111,7 @@ describe('深浅色切换', () => {
   })
 })
 
-describe('深浅色选择在本地存储不可用时也不丢（换页时顶栏会重新挂载）', () => {
+describe('深浅色选择在本地存储不可用时也不丢（切换控件重新挂载、换页都不丢）', () => {
   it('读、写都抛异常：选「深色」后卸载，再挂一个全新的切换控件，仍是深色', async () => {
     stubSystemScheme(false)
     breakLocalStorage()
@@ -125,7 +125,7 @@ describe('深浅色选择在本地存储不可用时也不丢（换页时顶栏�
     await expect.element(second.getByRole('radio', { name: '深色' })).toHaveAttribute('aria-checked', 'true')
   })
 
-  it('读、写都抛异常：在首页选「深色」，点顶栏「设计变量」换页（首页与其它页是两种外壳元素，顶栏会重挂），仍是深色', async () => {
+  it('读、写都抛异常：在首页选「深色」，点顶栏「设计变量」换页，仍是深色（外壳换页时不重新挂载，选择留在同一个切换控件里）', async () => {
     stubSystemScheme(false)
     breakLocalStorage()
     const screen = await render(

@@ -13,8 +13,8 @@ const OPTIONS: { mode: ThemeMode; label: string }[] = [
   { mode: 'system', label: '跟随系统' },
 ]
 
-/** 当前选择存在 theme-store 的内存单例里，用到它的组件都订阅同一份：换页时顶栏重新挂载、同时挂着
- * 多个切换控件，选择都不会丢，也不会各说各话（本地存储不可用时同样成立）。 */
+/** 当前选择存在 theme-store 的内存单例里，用到它的组件都订阅同一份：控件重新挂载、同时挂着多个切换
+ * 控件，选择都不会丢，也不会各说各话（本地存储不可用时同样成立）。 */
 export function useThemeMode(): [ThemeMode, (mode: ThemeMode) => void] {
   const mode = useSyncExternalStore(subscribeThemeMode, getThemeMode)
 

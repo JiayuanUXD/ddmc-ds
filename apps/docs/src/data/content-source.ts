@@ -6,9 +6,9 @@
 // 直接写进模块体。阶段 4–5 把 153 个本地离线资产搬进 `content/assets/**` 之后，这些模块全都落进
 // 了文档站外壳的首屏入口（`apps/docs/test/build-lazy.test.ts` 实测 +104 KB，触发首屏预算守卫失败）。
 //
-// 这些数据只有页面预览（`preview.html` 这个**独立构建入口**，见 PreviewPage.tsx）需要，文档站
-// 外壳的侧边栏/首页只需要 `content.ts` 里的 `pageSummaries`（几 KB 的页面配置）。所以拆到本模块，
-// 让 asset URL 表只出现在预览入口的产物里，不进入外壳首屏。
+// 这些数据只有页面预览（`preview.html` 这个**独立构建入口**，见 PreviewPage.tsx）需要。文档站外壳
+// 的侧边栏/首页只需要页面 id 与标题，来自构建期索引 `data/pages.ts`（外壳不再引用 `content.ts`，
+// 页面配置也只有页面预览用）。所以拆到本模块，让 asset URL 表只出现在预览入口的产物里，不进入外壳首屏。
 import type { ContentSource } from '@ddmc-ds/page/core'
 
 const mockModules = import.meta.glob('../../../../content/mocks/*.json', { eager: true, import: 'default' }) as Record<string, unknown>

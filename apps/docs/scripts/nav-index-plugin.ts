@@ -1,6 +1,6 @@
 // 生成式导航索引（Track F，final-review.md I2，fix-wave.md「The shell uses a generated navigation
 // index (name, label, layer, status, summary) instead of importing contracts」）：Sidebar/TopNav/
-// OverviewPage 是常驻外壳，每个路由都会渲染，此前经 `data/contracts.ts` 直接 import
+// HomePage 是常驻外壳，每个路由都会渲染，此前经 `data/contracts.ts` 直接 import
 // `@ddmc-ds/{ui,biz,blocks}/contracts`——即使这些是"node 安全"入口（不含 antd-mobile），它们仍然
 // 要对全部 39+10 个契约各跑一次 `defineContract()`：构造完整的 zod props schema（含每个参数的中文
 // label/description 字符串）、校验、拼变体——这一整套机制与它产出的 Chinese 文本本身都要被打进
@@ -47,7 +47,7 @@ const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 export const NAV_INDEX_VIRTUAL_ID = 'virtual:ddmc-nav-index'
 const RESOLVED_NAV_INDEX_ID = '\0' + NAV_INDEX_VIRTUAL_ID
 
-/** 导航索引条目：Sidebar/TopNav/OverviewPage/ComponentPage 头部展示需要的最小字段集合。 */
+/** 导航索引条目：Sidebar/TopNav/HomePage/ComponentPage 头部展示需要的最小字段集合。 */
 export interface NavIndexEntry {
   name: string
   label: string

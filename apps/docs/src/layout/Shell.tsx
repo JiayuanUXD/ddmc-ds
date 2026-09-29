@@ -21,6 +21,7 @@ export function Shell({ children }: ShellProps) {
   const wide = useMinWidth('--docs-breakpoint-sidebar')
   const showToc = useMinWidth('--docs-breakpoint-toc')
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const openDrawer = useCallback(() => setDrawerOpen(true), [])
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const search = useSearchLauncher()
   // 首页、未找到页不属于任何栏目；单页栏目（覆盖率，sidebar: false）也没有左侧目录
@@ -32,9 +33,14 @@ export function Shell({ children }: ShellProps) {
     setDrawerOpen(false)
   }, [pathname])
 
+  // 视口变宽后左侧目录直接显示，抽屉的状态也要收起——否则再缩窄时它会自己重新打开（还抢走焦点）
+  useEffect(() => {
+    if (wide) setDrawerOpen(false)
+  }, [wide])
+
   return (
     <div className="docs-app">
-      <TopNav onOpenSearch={search.open} onOpenMenu={!wide && hasSidebar ? () => setDrawerOpen(true) : undefined} />
+      <TopNav onOpenSearch={search.open} onOpenMenu={!wide && hasSidebar ? openDrawer : undefined} menuOpen={drawerOpen} />
       <div className="docs-layout">
         {wide && hasSidebar && (
           <aside className="docs-sidebar">

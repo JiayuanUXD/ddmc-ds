@@ -117,7 +117,7 @@ describe('页面预览：状态切换', () => {
 })
 
 describe('覆盖率看板：/coverage 路由（阶段 4–5 修复波 Track 5.5，评审 I5）', () => {
-  it('侧边栏「覆盖率」入口可点开 /coverage，页面渲染总体覆盖率与按类别表', async () => {
+  it('「覆盖率」栏目可点开 /coverage，页面渲染总体覆盖率与按类别表', async () => {
     const screen = await render(
       <MemoryRouter initialEntries={['/coverage']}>
         <App />
@@ -128,11 +128,11 @@ describe('覆盖率看板：/coverage 路由（阶段 4–5 修复波 Track 5.5�
     const shell = document.body.textContent ?? ''
     expect(shell).toContain('覆盖率')
     expect(shell).toContain('按「凭什么覆盖」拆分')
-    // 侧边栏有可点的入口（不是死链）
+    // 顶部栏的栏目标签行里有指向 /coverage 的链接（不是死链）
     expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/coverage')).toBe(true)
   })
 
-  it('顶栏也有「覆盖率」快速入口', async () => {
+  it('顶栏的栏目标签行里也有「覆盖率」', async () => {
     await render(
       <MemoryRouter initialEntries={['/']}>
         <App />

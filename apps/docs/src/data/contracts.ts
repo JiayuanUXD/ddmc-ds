@@ -1,5 +1,5 @@
 // 轻量导航索引（Track F，final-review.md I2，取代此前直接 import `@ddmc-ds/{ui,biz,blocks}/contracts`
-// 的做法）：外壳常驻的部分（Sidebar 分组目录、TopNav 快速入口、首页 OverviewPage 的首个链接）每个
+// 的做法）：外壳常驻的部分（Sidebar 分组目录、栏目标签「组件」的落点 layout/sections.ts）每个
 // 路由都会渲染，不能懒加载；它们只需要 name/label/layer/status/summary/source 这几个字段，不需要
 // 完整契约（zod props schema、variants/states/callbacks/events、jsonSchema）。
 //

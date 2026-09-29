@@ -1,6 +1,8 @@
 // 本页目录（方案 §3.3）：从正文容器 [data-docs-article] 的二、三级标题生成；正文按需加载，用
-// MutationObserver 等内容到齐后重建。滚动时高亮当前所在的节：最后一个顶边已经滚过顶部栏的标题；
-// 滚到页面底部时高亮最后一项。没有 id 的标题按出现顺序补 toc-<序号>。
+// MutationObserver 等内容到齐后重建（标题的 id、文字、级别都没变就不更新状态）。滚动时高亮当前所在的节：
+// 最后一个顶边已经滚过顶部栏的标题；页面能滚动、并且已经滚到底部时高亮最后一项（页面不能滚动就不算「到底」，
+// 高亮第一项）。没有 id 的标题按出现顺序补 toc-<序号>；序号已经被文档里别的元素占着（比如后到的标题插在已经补过
+// id 的标题前面，位置序号撞上了它的 id）就往后找一个空的，不会补出重复的 id。
 import { useEffect, useState } from 'react'
 
 export interface TocItem {
@@ -12,14 +14,27 @@ export interface TocItem {
 const EPSILON = 1
 
 export function collectTocItems(root: ParentNode): TocItem[] {
+  // 文档里已经有的 id（root 不在文档里时，root 自己的 id 也要算上）
+  const taken = new Set([...root.querySelectorAll('[id]')].map((element) => element.id))
+  const isTaken = (id: string) => taken.has(id) || document.getElementById(id) !== null
   return [...root.querySelectorAll<HTMLHeadingElement>('h2, h3')].map((heading, index) => {
-    if (!heading.id) heading.id = `toc-${index}`
+    if (!heading.id) {
+      let serial = index
+      while (isTaken(`toc-${serial}`)) serial++
+      heading.id = `toc-${serial}`
+      taken.add(heading.id)
+    }
     return { id: heading.id, text: heading.textContent?.trim() ?? '', level: heading.tagName === 'H2' ? 2 : 3 }
   })
 }
 
+function sameItems(a: readonly TocItem[], b: readonly TocItem[]): boolean {
+  return a.length === b.length && a.every((item, i) => item.id === b[i]!.id && item.text === b[i]!.text && item.level === b[i]!.level)
+}
+
 export function activeTocId(items: readonly TocItem[], offset: number): string | undefined {
-  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - EPSILON
+  const scrollable = document.documentElement.scrollHeight > window.innerHeight + EPSILON
+  const atBottom = scrollable && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - EPSILON
   if (atBottom && items.length > 0) return items.at(-1)!.id
   let active = items[0]?.id
   for (const item of items) {
@@ -43,7 +58,11 @@ export function Toc() {
     let frame = 0
     const refresh = () => {
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => setItems(collectTocItems(article)))
+      frame = requestAnimationFrame(() => {
+        // collectTocItems 会给没有 id 的标题补 id，放在更新函数外面执行（更新函数必须是纯的）
+        const next = collectTocItems(article)
+        setItems((previous) => (sameItems(previous, next) ? previous : next))
+      })
     }
     refresh()
     const observer = new MutationObserver(refresh)

@@ -2,7 +2,10 @@
 // 需要的页面 id 与配置。不用 `@ddmc-ds/page/node` 的 `loadContent`——那是 node-only（用 node:fs），
 // 文档站是浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事。
 //
-// 本模块被文档站外壳（Sidebar/TopNav/App，全部同步加载）引用，必须保持轻量：
+// 本模块只给页面预览用：按需加载的页面预览路由（pages/pages/PagePreview.tsx）与独立构建入口 preview.html
+// （preview/PreviewPage.tsx）。文档站外壳（Sidebar/TopNav/App）不再引用它——外壳的页面清单来自构建期索引
+// data/pages.ts（virtual:ddmc-nav-index 的 pageNav），test/shell-imports.test.ts 守着这一点。下面两条轻量约束
+// 原本是为外壳首屏写的（外壳曾经同步引用本模块），现在只是不让页面预览的按需 chunk 变重：
 // - 只用 `@ddmc-ds/page/core` 的**类型**，不 import 任何运行时代码。阶段 2 任务 7 修过一版"从主入口
 //   导入会把 antd-mobile 拖进首屏"；阶段 4–5 修复波 Track 7（I6）又发现 `pageConfigSchema` 会把 zod
 //   的完整校验机制（core/classic/json-schema 处理器，首屏实测约 16 万字节 renderedLength）拖进来——

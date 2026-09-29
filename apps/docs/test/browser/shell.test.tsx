@@ -1,14 +1,37 @@
 // 外壳（方案 §3）：两行顶部栏、分栏目的左侧目录、本页目录、窄屏抽屉、锚点深链接。
-import { MemoryRouter, useLocation } from 'react-router'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { useLayoutEffect } from 'react'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router'
+import type { NavigateFunction } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
+import { Sidebar } from '../../src/layout/Sidebar.js'
+import { collectTocItems, Toc } from '../../src/layout/Toc.js'
 
 function LocationProbe() {
   const location = useLocation()
   return <output data-testid="location">{location.pathname + location.hash}</output>
+}
+
+/** 拿到路由的 navigate：有些跳转要「在页面之外」触发——前进/后退、再跳一次同一个地址 */
+let navigateHandle: NavigateFunction | undefined
+function NavigateProbe() {
+  navigateHandle = useNavigate()
+  return null
+}
+
+/** 每次换页的提交里，在 layout 阶段记下当时的滚动位置。它渲染在 <App /> 后面：同一次提交里 layout effect 按
+ * 「子先于父、同级按顺序」执行，所以这里读到的是外壳自己的 layout effect 跑完之后的滚动位置——外壳的回到顶部
+ * 要是写成了 passive effect（绘制之后才执行），这里读到的还是旧页面的位置。 */
+const layoutScrollLog: { pathname: string; y: number }[] = []
+function LayoutScrollProbe() {
+  const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    layoutScrollLog.push({ pathname, y: window.scrollY })
+  }, [pathname])
+  return null
 }
 
 function renderAt(path: string) {
@@ -16,6 +39,8 @@ function renderAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <App />
       <LocationProbe />
+      <NavigateProbe />
+      <LayoutScrollProbe />
     </MemoryRouter>,
   )
 }
@@ -24,10 +49,23 @@ function renderAt(path: string) {
 // 整个文档站套件并行跑时更明显。只放宽等待上限，断言不变。
 const LAZY_WAIT = { timeout: 10_000 }
 
+/** 等两帧：本页目录用 requestAnimationFrame 合并 DOM 变化，断言「没有出现」之前要让它有机会出现 */
+const twoFrames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+
+/** 那一行的顶边在吸顶的顶部栏下沿或更靠下、并且在视口内：被顶部栏盖住的不算「滚到了」 */
+function rowVisibleBelowHeader(id: string): boolean {
+  const row = document.getElementById(id)
+  const header = document.querySelector('.docs-header')
+  if (!row || !header) return false
+  const top = row.getBoundingClientRect().top
+  return top >= header.getBoundingClientRect().bottom - 1 && top < window.innerHeight
+}
+
 // 浏览器模式的默认视口只有 414 宽（窄屏：没有左侧目录与本页目录）。每条用例开始前都设成桌面宽度，
 // 单独跑某一条（-t）也一样；要测窄屏的用例自己再改，afterEach 只是把改过的视口还原。
 beforeEach(async () => {
   await page.viewport(1280, 960)
+  layoutScrollLog.length = 0
 })
 
 afterEach(async () => {
@@ -39,7 +77,8 @@ describe('顶部栏', () => {
     const screen = await renderAt('/components/Button')
     await expect.element(screen.getByRole('link', { name: /叮咚设计系统/ })).toHaveTextContent(/v\d+\.\d+\.\d+/)
     const tabs = screen.getByRole('navigation', { name: '栏目' })
-    await expect.element(tabs.getByRole('link', { name: '组件' })).toHaveAttribute('aria-current', 'page')
+    // 栏目标签指向各栏目的入口页，不是「当前页面」本身：用 aria-current="true"（当前栏目），不用 "page"（评审 M9，裁决 P23）
+    await expect.element(tabs.getByRole('link', { name: '组件' })).toHaveAttribute('aria-current', 'true')
     await expect.element(tabs.getByRole('link', { name: '设计变量' })).not.toHaveAttribute('aria-current')
   })
 
@@ -47,6 +86,17 @@ describe('顶部栏', () => {
     const screen = await renderAt('/tokens/color')
     const trigger = screen.getByRole('button', { name: /搜索/ })
     await expect.poll(() => trigger.element().querySelector('svg'), LAZY_WAIT).not.toBeNull()
+  })
+
+  // 评审 M7：底边的分隔线不能再给顶部栏多加 1px 高度——吸顶的左侧目录、本页目录与锚点的 scroll-margin-top 都按登记的
+  // --docs-top-nav-height 算，顶部栏比它高，三处都会被盖住一像素。
+  it('顶部栏的高度就是登记的 --docs-top-nav-height，左侧目录紧接在它下面', async () => {
+    await renderAt('/components/Button')
+    const header = document.querySelector('.docs-header')!
+    const registered = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--docs-top-nav-height'))
+    expect(registered, '前提：变量有取值').toBeGreaterThan(0)
+    expect(header.getBoundingClientRect().height).toBe(registered)
+    expect(document.querySelector('.docs-sidebar')!.getBoundingClientRect().top).toBe(header.getBoundingClientRect().bottom)
   })
 })
 
@@ -86,7 +136,7 @@ describe('单页栏目：覆盖率', () => {
   it('/coverage：覆盖率标签为当前项，没有左侧目录', async () => {
     const screen = await renderAt('/coverage')
     const tabs = screen.getByRole('navigation', { name: '栏目' })
-    await expect.element(tabs.getByRole('link', { name: '覆盖率' })).toHaveAttribute('aria-current', 'page')
+    await expect.element(tabs.getByRole('link', { name: '覆盖率' })).toHaveAttribute('aria-current', 'true')
     await expect.element(tabs.getByRole('link', { name: '组件' })).not.toHaveAttribute('aria-current')
     expect(document.querySelector('.docs-sidebar')).toBeNull()
   })
@@ -94,9 +144,19 @@ describe('单页栏目：覆盖率', () => {
   it('窄屏下 /coverage 也没有「打开目录」按钮', async () => {
     await page.viewport(900, 800)
     const screen = await renderAt('/coverage')
-    await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '覆盖率' })).toHaveAttribute('aria-current', 'page')
+    await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '覆盖率' })).toHaveAttribute('aria-current', 'true')
     expect(document.querySelector('.docs-sidebar')).toBeNull()
     expect(document.querySelector('button[aria-label="打开目录"]')).toBeNull()
+  })
+
+  // 评审 M13：不能只靠 Shell 拦着——Sidebar 自己也不给单页栏目画目录（否则挂到 /coverage 会出一个空的「覆盖率目录」导航）
+  it('Sidebar 自己也不给单页栏目（sidebar: false）画目录', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/coverage']}>
+        <Sidebar />
+      </MemoryRouter>,
+    )
+    expect(screen.container.querySelector('nav')).toBeNull()
   })
 })
 
@@ -133,19 +193,101 @@ describe('本页目录', () => {
     await userEvent.click(second)
     await expect.poll(() => second.getAttribute('aria-current')).toBe('location')
   })
+
+  // 评审 M4：没有 id 的标题按「当前位置」补 toc-<序号>。后到的内容如果在已经补过 id 的标题前面插入无 id 的标题，
+  // 位置序号会撞上已有的 id——重复的 id 会让锚点指错标题，也会让本页目录出现重复的 React key。
+  it('collectTocItems：后到的无 id 标题插在已补过 id 的标题前面，不会补出重复的 id', () => {
+    const root = document.createElement('div')
+    root.innerHTML = '<h2>甲</h2><h3>乙</h3>'
+    document.body.append(root)
+    try {
+      expect(collectTocItems(root).map((item) => item.id), '第一次：按出现顺序补 toc-<序号>').toEqual(['toc-0', 'toc-1'])
+      root.insertAdjacentHTML('afterbegin', '<h2>新</h2>')
+      const items = collectTocItems(root)
+      expect(items.map((item) => item.text)).toEqual(['新', '甲', '乙'])
+      const ids = items.map((item) => item.id)
+      expect(new Set(ids).size, `id 不能重复：${ids.join('、')}`).toBe(ids.length)
+      for (const id of ids) expect(document.querySelectorAll(`[id="${id}"]`).length, `页面里只能有一个 id="${id}"`).toBe(1)
+    } finally {
+      root.remove()
+    }
+  })
+
+  // 评审 M5：页面不能滚动时「已经在底部」恒成立，最后一项会被高亮；应该高亮第一项。
+  it('页面比视口矮、不能滚动：高亮第一项，不是最后一项', async () => {
+    // 顶上的占位相当于真实页面里吸顶的顶部栏与正文的内边距：标题都在顶部栏下沿（本页目录用它判断「已经滚过」）之下
+    const screen = await render(
+      <>
+        <div style={{ height: 160 }} aria-hidden="true" />
+        <main data-docs-article>
+          <h2>第一节</h2>
+          <p>很短的内容</p>
+          <h2>第二节</h2>
+          <p>也很短</p>
+        </main>
+        <Toc />
+      </>,
+    )
+    const toc = screen.getByRole('navigation', { name: '本页目录' })
+    await expect.element(toc).toBeInTheDocument()
+    expect(document.documentElement.scrollHeight, '前提：页面确实不能滚动').toBeLessThanOrEqual(window.innerHeight)
+    await expect.poll(() => toc.element().querySelector('a[aria-current="location"]')?.textContent).toBe('第一节')
+  })
+
+  // 评审 M13：正文里别的东西在变（标题没变）时，本页目录不该每次都换一个新数组——那会让滚动监听每次都重新订阅、
+  // 每个标题的位置每次都重新量一遍。
+  it('正文变了但标题没变：本页目录不重新订阅滚动', async () => {
+    const screen = await render(
+      <>
+        <main data-docs-article>
+          <h2>第一节</h2>
+          <p data-testid="counter">0</p>
+          <h2>第二节</h2>
+        </main>
+        <Toc />
+      </>,
+    )
+    await expect.element(screen.getByRole('navigation', { name: '本页目录' })).toBeInTheDocument()
+    await twoFrames()
+    const spy = vi.spyOn(window, 'addEventListener')
+    try {
+      const counter = document.querySelector('[data-testid="counter"]')!
+      for (let i = 1; i <= 3; i++) {
+        counter.textContent = String(i)
+        await twoFrames()
+      }
+      const scrollSubscriptions = spy.mock.calls.filter(([type]) => type === 'scroll').length
+      expect(scrollSubscriptions, '标题没变，不该重新订阅滚动').toBe(0)
+    } finally {
+      spy.mockRestore()
+    }
+  })
 })
 
 describe('锚点深链接', () => {
   it('打开 /tokens/color#token-color.text.primary：内容到齐后滚到那一行', async () => {
     await renderAt('/tokens/color#token-color.text.primary')
-    await expect
-      .poll(() => {
-        const row = document.getElementById('token-color.text.primary')
-        if (!row) return false
-        const top = row.getBoundingClientRect().top
-        return top >= 0 && top < window.innerHeight
-      }, LAZY_WAIT)
-      .toBe(true)
+    // 不能只要求「在视口里」：被吸顶的顶部栏盖住的那一行也在视口里。要求顶边不高于顶部栏下沿（评审 M6）
+    await expect.poll(() => rowVisibleBelowHeader('token-color.text.primary'), LAZY_WAIT).toBe(true)
+  })
+
+  // 评审 M2：再次跳到同一个地址（路径、锚点都没变），比如在 ⌘K 里又选了同一个变量——要重新滚过去。
+  it('滚走以后再跳一次同一个地址：重新滚到那一行', async () => {
+    await renderAt('/tokens/color#token-color.text.primary')
+    await expect.poll(() => rowVisibleBelowHeader('token-color.text.primary'), LAZY_WAIT).toBe(true)
+    window.scrollTo(0, 0)
+    await expect.poll(() => rowVisibleBelowHeader('token-color.text.primary')).toBe(false)
+    navigateHandle!('/tokens/color#token-color.text.primary')
+    await expect.poll(() => rowVisibleBelowHeader('token-color.text.primary'), LAZY_WAIT).toBe(true)
+  })
+
+  // 评审 M4：锚点指向的元素早就在页面里，只是 id 是后来才补上的（属性变化，不是节点增删）——补上以后也要滚过去。
+  it('id 是后来才补上的：补上以后也滚到那个元素', async () => {
+    await renderAt('/tokens/color#late-id-target')
+    await expect.poll(() => document.getElementById('token-color.member.text'), LAZY_WAIT).not.toBeNull()
+    expect(rowVisibleBelowHeader('token-color.member.text'), '前提：这一行一开始不在视口里').toBe(false)
+    document.getElementById('token-color.member.text')!.id = 'late-id-target'
+    await expect.poll(() => rowVisibleBelowHeader('late-id-target'), LAZY_WAIT).toBe(true)
   })
 })
 
@@ -181,14 +323,39 @@ describe('换页回到顶部', () => {
     await expect.element(screen.getByRole('option').first()).toBeInTheDocument()
     await userEvent.keyboard('{Enter}')
     await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/color#token-color.text.primary')
-    await expect
-      .poll(() => {
-        const row = document.getElementById('token-color.text.primary')
-        if (!row) return false
-        const top = row.getBoundingClientRect().top
-        return top >= 0 && top < window.innerHeight
-      }, LAZY_WAIT)
-      .toBe(true)
+    await expect.poll(() => rowVisibleBelowHeader('token-color.text.primary'), LAZY_WAIT).toBe(true)
+  })
+
+  // 评审 M3(b)：回到顶部要在浏览器绘制新页面之前完成，不能有一帧停在旧页面的滚动位置上（router 用 startTransition 提交，
+  // passive effect 可能在绘制之后才执行）。
+  it('回到顶部在提交的 layout 阶段完成，不是绘制之后', async () => {
+    const screen = await renderAt('/tokens/color')
+    await expect.poll(() => document.getElementById('token-color.text.primary'), LAZY_WAIT).not.toBeNull()
+    window.scrollTo(0, 1500)
+    await expect.poll(() => window.scrollY, LAZY_WAIT).toBeGreaterThan(1000)
+    layoutScrollLog.length = 0
+    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '组件值', exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/component')
+    const entry = layoutScrollLog.find((e) => e.pathname === '/tokens/component')
+    expect(entry, 'LayoutScrollProbe 应该记到这次换页').toBeDefined()
+    expect(entry!.y, '外壳的 layout effect 跑完时就该已经在顶部').toBe(0)
+  })
+
+  // 评审 M3(a)：前进/后退（POP）时滚动位置交给浏览器还原，外壳不强制回到顶部。MemoryRouter 里没有浏览器的滚动还原，
+  // 能测到的是「外壳没有去动它」：在后退之前滚到 1200，后退之后仍是 1200。
+  it('后退（POP）时不强制回到顶部', async () => {
+    const screen = await renderAt('/tokens/color')
+    await expect.poll(() => document.getElementById('token-color.text.primary'), LAZY_WAIT).not.toBeNull()
+    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '组件值', exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/component')
+    await expect.poll(() => document.documentElement.scrollHeight, LAZY_WAIT).toBeGreaterThan(window.innerHeight + 1500)
+    window.scrollTo(0, 1200)
+    await expect.poll(() => window.scrollY).toBe(1200)
+    navigateHandle!(-1)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/color')
+    await expect.poll(() => document.getElementById('token-color.text.primary'), LAZY_WAIT).not.toBeNull()
+    await twoFrames()
+    expect(window.scrollY, '后退不由外壳改滚动位置').toBe(1200)
   })
 })
 
@@ -215,7 +382,136 @@ describe('窄屏', () => {
     await page.viewport(1100, 800)
     await renderAt('/components/Button')
     await expect.poll(() => document.querySelector('[data-docs-article] h2'), LAZY_WAIT).not.toBeNull()
+    // 本页目录靠 requestAnimationFrame 合并 DOM 变化：等两帧，它真有的话这时候已经渲染出来了（评审 M6）
+    await twoFrames()
     expect(document.querySelector('nav[aria-label="本页目录"]')).toBeNull()
     expect(document.querySelector('.docs-sidebar')).not.toBeNull()
+  })
+
+  // 评审 M1：抽屉开着时把视口拉宽（旋转平板、拖动窗口），抽屉收起、左侧目录直接显示；再缩窄时抽屉不能自己重新打开。
+  it('打开抽屉后把视口拉宽再缩回来：抽屉不会自己重新打开', async () => {
+    await page.viewport(900, 800)
+    const screen = await renderAt('/components/Button')
+    await screen.getByRole('button', { name: '打开目录' }).click()
+    await expect.element(screen.getByRole('dialog', { name: '目录' })).toBeInTheDocument()
+
+    await page.viewport(1100, 800)
+    await expect.poll(() => document.querySelector('.docs-sidebar')).not.toBeNull()
+    await page.viewport(900, 800)
+    await expect.poll(() => document.querySelector('.docs-sidebar')).toBeNull()
+    await expect.poll(() => document.querySelector('button[aria-label="打开目录"]')).not.toBeNull()
+    await twoFrames()
+    expect(document.querySelector('[aria-label="目录"]'), '缩回窄屏后抽屉不该自己打开').toBeNull()
+  })
+})
+
+// 评审 I1（裁决 P23）：抽屉是窄屏下唯一的站内导航，要真的是模态——原生 <dialog> + showModal()，与搜索弹窗同一套做法：
+// 背景整体惰性（Tab 出不去、读屏只看得到抽屉）、Esc 交给最上层的对话框、关闭后焦点回到打开它的按钮。
+describe('窄屏抽屉是原生模态对话框', () => {
+  async function openDrawerByKeyboard(path = '/components/Button') {
+    await page.viewport(900, 800)
+    const screen = await renderAt(path)
+    const opener = screen.getByRole('button', { name: '打开目录' })
+    await expect.element(opener).toBeInTheDocument()
+    opener.element().focus()
+    await userEvent.keyboard('{Enter}')
+    const drawer = screen.getByRole('dialog', { name: '目录' })
+    await expect.element(drawer).toBeInTheDocument()
+    return { screen, opener, drawer }
+  }
+
+  it('打开按钮标明它会弹出对话框，并随抽屉开合更新 aria-expanded', async () => {
+    const { screen, opener } = await openDrawerByKeyboard()
+    await expect.element(opener).toHaveAttribute('aria-haspopup', 'dialog')
+    await expect.element(opener).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.keyboard('{Escape}')
+    await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+    await expect.element(opener).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('键盘打开：焦点先落在目录里的当前项；Esc 关闭后焦点回到「打开目录」按钮', async () => {
+    const { drawer, opener } = await openDrawerByKeyboard('/components/Button')
+    const dialog = drawer.element() as HTMLDialogElement
+    expect(dialog.tagName, '抽屉是原生 <dialog>').toBe('DIALOG')
+    expect(dialog.open).toBe(true)
+    const current = dialog.querySelector('a[aria-current="page"]')
+    expect(current, '前提：目录里有当前项').not.toBeNull()
+    await expect.poll(() => document.activeElement === current).toBe(true)
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(drawer).not.toBeInTheDocument()
+    await expect.poll(() => document.activeElement === opener.element()).toBe(true)
+  })
+
+  it('目录里没有当前项（未找到的组件）：焦点落在第一个目录链接', async () => {
+    const { drawer } = await openDrawerByKeyboard('/components/NoSuchThing')
+    const dialog = drawer.element()
+    expect(dialog.querySelector('a[aria-current="page"]'), '前提：没有当前项').toBeNull()
+    await expect.poll(() => document.activeElement === dialog.querySelector('a')).toBe(true)
+  })
+
+  it('面板里有可见的「关闭目录」按钮：点它关闭，焦点回到「打开目录」按钮', async () => {
+    const { drawer, opener } = await openDrawerByKeyboard()
+    await drawer.getByRole('button', { name: '关闭目录' }).click()
+    await expect.element(drawer).not.toBeInTheDocument()
+    await expect.poll(() => document.activeElement === opener.element()).toBe(true)
+  })
+
+  it('点目录项跳转后抽屉关闭，焦点也回到「打开目录」按钮', async () => {
+    const { screen, opener, drawer } = await openDrawerByKeyboard('/components/Button')
+    const target = allContracts.find((c) => c.status === 'stable' && c.layer === 'ui' && c.name !== 'Button')!
+    await drawer.getByRole('link', { name: target.label, exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(`/components/${target.name}`)
+    await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+    await expect.poll(() => document.activeElement === opener.element()).toBe(true)
+  })
+
+  it('点遮罩关闭；点抽屉里面（包括目录下面的空白处）不关', async () => {
+    // 设计变量栏目的目录只有十几项，比窗口矮：目录下面有一片空白，点在那里也不该关（浏览器把点在 <dialog> 元素本身上的点击
+    // 当成点遮罩，所以抽屉里面那一层必须铺满整个抽屉）
+    const { screen, drawer } = await openDrawerByKeyboard('/tokens/color')
+    await drawer.getByText('设计变量', { exact: true }).click()
+    expect(document.querySelector('[aria-label="目录"]'), '点抽屉里的分组标题不该关').not.toBeNull()
+    await userEvent.click(drawer, { position: { x: 100, y: 780 } })
+    expect(document.querySelector('[aria-label="目录"]'), '点抽屉里目录下面的空白处不该关').not.toBeNull()
+    // 遮罩铺满整个视口；抽屉靠左，点在它右边缘外面 8 像素
+    const width = drawer.element().getBoundingClientRect().width
+    await userEvent.click(drawer, { position: { x: width + 8, y: 8 } })
+    await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+  })
+
+  it('Tab 出不去：背景整体惰性，焦点只在抽屉里循环', async () => {
+    const { drawer } = await openDrawerByKeyboard()
+    const dialog = drawer.element()
+
+    // 背景里的元素拿不到焦点（原生模态：抽屉之外的文档整体 inert）
+    const brand = document.querySelector<HTMLElement>('.docs-brand')!
+    brand.focus()
+    expect(document.activeElement === brand, '模态开着，背景里的链接不该能拿到焦点').toBe(false)
+
+    // 从抽屉里最后一个可聚焦元素往后 Tab：焦点只在抽屉里，或者暂时离开页面（浏览器界面），不会落到背景里的元素上
+    const focusables = [...dialog.querySelectorAll<HTMLElement>('a[href], button')]
+    expect(focusables.length, '前提：抽屉里有可聚焦的元素').toBeGreaterThan(2)
+    focusables.at(-1)!.focus()
+    for (let i = 1; i <= 8; i++) {
+      await userEvent.tab()
+      const active = document.activeElement
+      expect(active === document.body || dialog.contains(active), `第 ${i} 次 Tab 后焦点跑到了抽屉外：${active?.outerHTML.slice(0, 80)}`).toBe(true)
+    }
+  })
+
+  it('⌘K 搜索开在抽屉上面时，Esc 一次只关搜索，抽屉还在', async () => {
+    const { screen, drawer } = await openDrawerByKeyboard()
+    await userEvent.keyboard('{Control>}k{/Control}')
+    const search = screen.getByRole('dialog', { name: '搜索文档' })
+    await expect.element(search).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(search).not.toBeInTheDocument()
+    await expect.element(drawer).toBeInTheDocument()
+    expect((drawer.element() as HTMLDialogElement).open, '搜索关掉之后抽屉仍是打开的').toBe(true)
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(drawer).not.toBeInTheDocument()
   })
 })
