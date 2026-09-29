@@ -34,6 +34,19 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
+async function ensureImagesLoaded(): Promise<void> {
+  const imgs = Array.from(document.querySelectorAll('img'))
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete) return Promise.resolve()
+      return new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true })
+        img.addEventListener('error', () => resolve(), { once: true })
+      })
+    }),
+  )
+}
+
 // Track E（final-review.md I8）：`blockDemoSets` 现在从 `contracts`+`demos` 派生（见上），新增
 // 楼层、新增示例都会自动被纳入这个循环，不需要再手动往数组里加一行——这次这句话是真的。
 describe('楼层示例截图基准（375 宽视口，每个契约的每个示例）', () => {
@@ -47,6 +60,7 @@ describe('楼层示例截图基准（375 宽视口，每个契约的每个示例
         // 特意不用 flex（会把没有显式宽度的子节点拉伸到跟容器一样宽）。
         const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
         await ensurePriceFontLoaded()
+        await ensureImagesLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })
     }

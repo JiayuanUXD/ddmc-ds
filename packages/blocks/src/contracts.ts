@@ -18,10 +18,16 @@ import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contra
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
 import { faqDef } from './faq/faq.contract.js'
+import { homeBannerDef } from './home-banner/home-banner.contract.js'
+import { homeFeaturesDef } from './home-features/home-features.contract.js'
+import { homeHeaderDef } from './home-header/home-header.contract.js'
+import { homeIconGridDef } from './home-icon-grid/home-icon-grid.contract.js'
+import { homeTodayFrenzyDef } from './home-today-frenzy/home-today-frenzy.contract.js'
 import { ingredientNutritionDef } from './ingredient-nutrition/ingredient-nutrition.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
+import { productWaterfallDef } from './product-waterfall/product-waterfall.contract.js'
 import { promoActivitiesDef } from './promo-activities/promo-activities.contract.js'
 import { promoBarDef } from './promo-bar/promo-bar.contract.js'
 import { qualityTraceabilityDef } from './quality-traceability/quality-traceability.contract.js'
@@ -49,6 +55,12 @@ export const qualityTraceabilityContract = defineBlockContract(qualityTraceabili
 export const soulRecipeContract = defineBlockContract(soulRecipeDef)
 export const ingredientNutritionContract = defineBlockContract(ingredientNutritionDef)
 export const richTextDetailContract = defineBlockContract(richTextDetailDef)
+export const homeHeaderContract = defineBlockContract(homeHeaderDef)
+export const homeBannerContract = defineBlockContract(homeBannerDef)
+export const homeIconGridContract = defineBlockContract(homeIconGridDef)
+export const homeTodayFrenzyContract = defineBlockContract(homeTodayFrenzyDef)
+export const homeFeaturesContract = defineBlockContract(homeFeaturesDef)
+export const productWaterfallContract = defineBlockContract(productWaterfallDef)
 
 export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
@@ -69,6 +81,12 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   SoulRecipe: soulRecipeContract,
   IngredientNutrition: ingredientNutritionContract,
   RichTextDetail: richTextDetailContract,
+  HomeHeader: homeHeaderContract,
+  HomeBanner: homeBannerContract,
+  HomeIconGrid: homeIconGridContract,
+  HomeTodayFrenzy: homeTodayFrenzyContract,
+  HomeFeatures: homeFeaturesContract,
+  ProductWaterfall: productWaterfallContract,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 该骨架的契约 */

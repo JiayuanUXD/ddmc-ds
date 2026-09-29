@@ -149,6 +149,26 @@
         }
       },
       "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
+    },
+    "block-bg-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFFFFF",
+          "position": 0
+        },
+        {
+          "color": "#FAFAFC",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "金刚位·楼层背景渐变",
+          "angle": 180
+        }
+      },
+      "$description": "ddds「金刚位区」楼层背景渐变，src/blocks/金刚位区/index.tsx 第 24 行"
     }
   }
 }

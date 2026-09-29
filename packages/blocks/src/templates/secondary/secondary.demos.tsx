@@ -96,4 +96,9 @@ export const demos: Demo[] = [
     label: '标准（白底标题栏）',
     render: () => secondaryTemplate.render({ header: 'standard', title: '商品详情', showCart: true, badge: { count: 2 }, showShare: true }, { content: pdpContent(), footer }, {}),
   },
+  {
+    name: 'none',
+    label: '无标题栏（首页/一级页）',
+    render: () => secondaryTemplate.render({ header: 'none' }, { content: pdpContent(), footer }, {}),
+  },
 ]

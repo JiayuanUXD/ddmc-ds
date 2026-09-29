@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "home",
+  "title": "首页",
+  "dsVersion": "0.1.0",
+  "template": { "type": "secondary", "props": { "header": "none" } },
+  "vars": { "cartCount": 3 },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "HomeHeader",
+        "props": {
+          "address": "张建创业工坊",
+          "site": "唐镇站",
+          "hotword": "有机鸡蛋",
+          "showAi": true
+        },
+        "on": {
+          "addressPress": [{ "action": "navigate", "to": "地址选择" }],
+          "messagePress": [{ "action": "navigate", "to": "消息中心" }],
+          "search": [{ "action": "navigate", "to": "搜索结果" }],
+          "scan": [{ "action": "navigate", "to": "扫码" }],
+          "aiPress": [{ "action": "navigate", "to": "AI助手" }]
+        }
+      },
+      {
+        "id": "features",
+        "type": "HomeFeatures",
+        "props": { "$mock": "home.features" },
+        "on": {
+          "activityPress": [{ "action": "navigate", "to": "天天赢免单" }],
+          "tilePress": [{ "action": "navigate", "to": "特色专区" }]
+        }
+      },
+      {
+        "id": "iconGrid",
+        "type": "HomeIconGrid",
+        "props": { "$mock": "home.iconGrid" },
+        "on": {
+          "itemPress": [{ "action": "navigate", "to": "分类列表" }]
+        }
+      },
+      {
+        "id": "banner",
+        "type": "HomeBanner",
+        "props": { "$mock": "home.banner" },
+        "on": {
+          "bannerPress": [{ "action": "navigate", "to": "营销活动" }]
+        }
+      },
+      {
+        "id": "todayFrenzy",
+        "type": "HomeTodayFrenzy",
+        "props": { "$mock": "home.todayFrenzy" },
+        "on": {
+          "moreClick": [{ "action": "navigate", "to": "今日疯抢" }],
+          "flipClick": [{ "action": "navigate", "to": "去翻牌" }],
+          "productPress": [{ "action": "navigate", "to": "商品详情" }]
+        }
+      },
+      {
+        "id": "waterfall",
+        "type": "ProductWaterfall",
+        "props": { "$mock": "home.waterfall" },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "商品详情" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  }
+}

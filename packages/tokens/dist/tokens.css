@@ -139,6 +139,7 @@
   --gradient-promo-red: linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%);
   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%);
   --gradient-promo-yellow: linear-gradient(90deg, #FFC745 0%, #FFB51C 100%);
+  --home-header-bg-gradient: linear-gradient(180deg, #00B740 0%, #00924C 100%);
   --home-hero-info-spec-chip-text: 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --home-indicator-bar-color-dark: #FFFFFF;
   --home-indicator-bar-color-light: #000000;
@@ -150,6 +151,7 @@
   --icon-grid-badge-padding-y: 2.5px;
   --icon-grid-badge-radius-round: 7.5px;
   --icon-grid-badge-radius-sharp: 2px;
+  --icon-grid-block-bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
   --icon-grid-card-bg: rgba(255,255,255,0.97);
   --icon-grid-indicator-height: 5px;
   --icon-grid-indicator-pill-width: 12.5px;

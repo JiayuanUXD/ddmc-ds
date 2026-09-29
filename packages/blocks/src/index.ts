@@ -32,6 +32,18 @@ import { ingredientNutritionBlock } from './ingredient-nutrition/index.js'
 import { demos as ingredientNutritionDemos } from './ingredient-nutrition/ingredient-nutrition.demos.js'
 import { richTextDetailBlock } from './rich-text-detail/index.js'
 import { demos as richTextDetailDemos } from './rich-text-detail/rich-text-detail.demos.js'
+import { homeHeaderBlock } from './home-header/index.js'
+import { demos as homeHeaderDemos } from './home-header/home-header.demos.js'
+import { homeBannerBlock } from './home-banner/index.js'
+import { demos as homeBannerDemos } from './home-banner/home-banner.demos.js'
+import { homeIconGridBlock } from './home-icon-grid/index.js'
+import { demos as homeIconGridDemos } from './home-icon-grid/home-icon-grid.demos.js'
+import { homeTodayFrenzyBlock } from './home-today-frenzy/index.js'
+import { demos as homeTodayFrenzyDemos } from './home-today-frenzy/home-today-frenzy.demos.js'
+import { homeFeaturesBlock } from './home-features/index.js'
+import { demos as homeFeaturesDemos } from './home-features/home-features.demos.js'
+import { productWaterfallBlock } from './product-waterfall/index.js'
+import { demos as productWaterfallDemos } from './product-waterfall/product-waterfall.demos.js'
 
 export * from './contracts.js'
 
@@ -50,6 +62,12 @@ export {
   soulRecipeBlock,
   ingredientNutritionBlock,
   richTextDetailBlock,
+  homeHeaderBlock,
+  homeBannerBlock,
+  homeIconGridBlock,
+  homeTodayFrenzyBlock,
+  homeFeaturesBlock,
+  productWaterfallBlock,
   secondaryTemplate,
   sheetTemplate,
 }
@@ -77,6 +95,12 @@ export const blocks: Record<string, Block<any>> = {
   SoulRecipe: soulRecipeBlock,
   IngredientNutrition: ingredientNutritionBlock,
   RichTextDetail: richTextDetailBlock,
+  HomeHeader: homeHeaderBlock,
+  HomeBanner: homeBannerBlock,
+  HomeIconGrid: homeIconGridBlock,
+  HomeTodayFrenzy: homeTodayFrenzyBlock,
+  HomeFeatures: homeFeaturesBlock,
+  ProductWaterfall: productWaterfallBlock,
 }
 
 /** 骨架注册表键（secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -101,6 +125,12 @@ export const demos: Record<string, Demo[]> = {
   SoulRecipe: soulRecipeDemos,
   IngredientNutrition: ingredientNutritionDemos,
   RichTextDetail: richTextDetailDemos,
+  HomeHeader: homeHeaderDemos,
+  HomeBanner: homeBannerDemos,
+  HomeIconGrid: homeIconGridDemos,
+  HomeTodayFrenzy: homeTodayFrenzyDemos,
+  HomeFeatures: homeFeaturesDemos,
+  ProductWaterfall: productWaterfallDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }

@@ -1,0 +1,24 @@
+{
+  "home-header": {
+    "bg-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00B740",
+          "position": 0
+        },
+        {
+          "color": "#00924C",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页顶部·背景渐变",
+          "angle": 180
+        }
+      },
+      "$description": "首页顶部导航栏背景绿色渐变，来自 ddds 首页顶部设计"
+    }
+  }
+}

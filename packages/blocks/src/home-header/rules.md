@@ -1,0 +1,19 @@
+# HomeHeader 首页顶部定位与搜索
+
+## 视觉与实现对照
+
+| 属性 / 区域 | ddds 原始位置 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |
+|---|---|---|---|---|
+| 顶部绿色渐变背景 | `src/dev/pages/首页.tsx:23` (hero-bg) | `vars.homeHeader.bgGradient` | `linear-gradient(180deg, #00B740 0%, #00924C 100%)` | 一致 |
+| 状态栏沉浸安全间距 | `src/dev/pages/首页.tsx:421` | `vars.statusBar.height` | `59px` 状态栏安全高度 | 一致 |
+| 定位地址栏 | `src/blocks/定位栏/index.tsx:9` | `<LocationBar />` (`@ddmc-ds/ui`) | 整合地址/站点选择、福利中心与消息入口 | 一致 |
+| 搜索框与扫码、AI入口 | `src/blocks/搜索栏区/index.tsx:11` | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 | 一致 |
+| 上下及子项内边距 | `src/dev/pages/首页.tsx:425` | `vars.space['9']` | `9px` 统一间距 | 一致 |
+
+## 事件交互
+
+- `addressPress`: 点击地址区域，触发地址选择
+- `messagePress`: 点击右侧消息图标
+- `search`: 触发热词/输入内容搜索，载荷 `{ keyword: string }`
+- `scan`: 点击扫码图标
+- `aiPress`: 点击左侧 AI 快捷入口

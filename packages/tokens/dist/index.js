@@ -188,6 +188,9 @@ export const vars = {
     "promoRedStrong": "var(--gradient-promo-red-strong)",
     "promoYellow": "var(--gradient-promo-yellow)"
   },
+  "homeHeader": {
+    "bgGradient": "var(--home-header-bg-gradient)"
+  },
   "homeHeroInfo": {
     "specChipText": "var(--home-hero-info-spec-chip-text)"
   },
@@ -204,6 +207,7 @@ export const vars = {
     "badgePaddingY": "var(--icon-grid-badge-padding-y)",
     "badgeRadiusRound": "var(--icon-grid-badge-radius-round)",
     "badgeRadiusSharp": "var(--icon-grid-badge-radius-sharp)",
+    "blockBgGradient": "var(--icon-grid-block-bg-gradient)",
     "cardBg": "var(--icon-grid-card-bg)",
     "indicatorHeight": "var(--icon-grid-indicator-height)",
     "indicatorPillWidth": "var(--icon-grid-indicator-pill-width)",
@@ -1412,6 +1416,18 @@ export const values = {
       }
     ]
   },
+  "homeHeader": {
+    "bgGradient": [
+      {
+        "color": "#00B740",
+        "position": 0
+      },
+      {
+        "color": "#00924C",
+        "position": 1
+      }
+    ]
+  },
   "homeHeroInfo": {
     "specChipText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -1433,6 +1449,16 @@ export const values = {
     "badgePaddingY": "2.5px",
     "badgeRadiusRound": "7.5px",
     "badgeRadiusSharp": "2px",
+    "blockBgGradient": [
+      {
+        "color": "#FFFFFF",
+        "position": 0
+      },
+      {
+        "color": "#FAFAFC",
+        "position": 1
+      }
+    ],
     "cardBg": "rgba(255,255,255,0.97)",
     "indicatorHeight": "5px",
     "indicatorPillWidth": "12.5px",
@@ -3627,6 +3653,18 @@ export const values = {
       },
       "badgeWidth": "31px"
     },
+    "homeHeader": {
+      "bgGradient": [
+        {
+          "color": "#00B740",
+          "position": 0
+        },
+        {
+          "color": "#00924C",
+          "position": 1
+        }
+      ]
+    },
     "homeHeroInfo": {
       "specChipText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -3648,6 +3686,16 @@ export const values = {
       "badgePaddingY": "2.5px",
       "badgeRadiusRound": "7.5px",
       "badgeRadiusSharp": "2px",
+      "blockBgGradient": [
+        {
+          "color": "#FFFFFF",
+          "position": 0
+        },
+        {
+          "color": "#FAFAFC",
+          "position": 1
+        }
+      ],
       "cardBg": "rgba(255,255,255,0.97)",
       "indicatorHeight": "5px",
       "indicatorPillWidth": "12.5px",

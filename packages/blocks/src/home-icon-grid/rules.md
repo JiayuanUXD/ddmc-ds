@@ -1,0 +1,14 @@
+# HomeIconGrid 首页金刚位楼层
+
+## 视觉与实现对照
+
+| 属性 / 区域 | ddds 原始位置 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |
+|---|---|---|---|---|
+| 楼层顶部渐变背景 | `src/blocks/金刚位区/index.tsx:24` | `vars.iconGrid.blockBgGradient` | `linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%)` | 一致 |
+| 顶部圆角 | `src/blocks/金刚位区/index.tsx:24` | `vars.radius['12']` | 顶左/顶右 12px 圆角 | 一致 |
+| 顶部外边距 | `src/blocks/金刚位区/index.tsx:24` | `vars.space['9']` | `9px` 上方外边距 | 一致 |
+| 金刚位核心组件 | `src/blocks/金刚位区/index.tsx:25` | `<IconGrid />` (`@ddmc-ds/biz`) | 5 列宫格、角标、大/小图标、分页指示器 | 一致 |
+
+## 事件交互
+
+- `itemPress`: 点击某个金刚位入口触发，携带 `{ id: string, label: string }`

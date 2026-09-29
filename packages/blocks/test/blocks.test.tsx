@@ -26,11 +26,17 @@ const BLOCK_NAMES = [
   'SoulRecipe',
   'IngredientNutrition',
   'RichTextDetail',
+  'HomeHeader',
+  'HomeBanner',
+  'HomeIconGrid',
+  'HomeTodayFrenzy',
+  'HomeFeatures',
+  'ProductWaterfall',
 ] as const
 
-describe('契约：全部 14 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 16 个契约', () => {
-    expect(contracts).toHaveLength(16)
+describe('契约：全部 20 个楼层 + 2 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 22 个契约', () => {
+    expect(contracts).toHaveLength(22)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -152,6 +158,47 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     const payload = payloadOf('RichTextDetail', 'imagePress')
     expect(payload?.safeParse({ index: 0, url: 'https://img.png' }).success).toBe(true)
     expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('HomeHeader 事件 payload 测试', () => {
+    expect(payloadOf('HomeHeader', 'addressPress')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeHeader', 'messagePress')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeHeader', 'search')?.safeParse({ keyword: '鸡蛋' }).success).toBe(true)
+    expect(payloadOf('HomeHeader', 'search')?.safeParse({}).success).toBe(false)
+    expect(payloadOf('HomeHeader', 'scan')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeHeader', 'aiPress')?.safeParse({}).success).toBe(true)
+  })
+
+  it('HomeBanner.bannerPress 的 payload 是 { index: number }', () => {
+    const payload = payloadOf('HomeBanner', 'bannerPress')
+    expect(payload?.safeParse({ index: 0 }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(true)
+  })
+
+  it('HomeIconGrid.itemPress 的 payload 是 { id: string, label: string }', () => {
+    const payload = payloadOf('HomeIconGrid', 'itemPress')
+    expect(payload?.safeParse({ id: '1', label: '生鲜' }).success).toBe(true)
+    expect(payload?.safeParse({}).success).toBe(false)
+  })
+
+  it('HomeTodayFrenzy 事件 payload 测试', () => {
+    expect(payloadOf('HomeTodayFrenzy', 'moreClick')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeTodayFrenzy', 'flipClick')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({ price: '9.9' }).success).toBe(true)
+    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({}).success).toBe(false)
+  })
+
+  it('HomeFeatures 事件 payload 测试', () => {
+    expect(payloadOf('HomeFeatures', 'activityPress')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({ label: '有机汇' }).success).toBe(true)
+    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({}).success).toBe(false)
+  })
+
+  it('ProductWaterfall 事件 payload 测试', () => {
+    expect(payloadOf('ProductWaterfall', 'cardPress')?.safeParse({ id: 'p1' }).success).toBe(true)
+    expect(payloadOf('ProductWaterfall', 'cardPress')?.safeParse({}).success).toBe(false)
+    expect(payloadOf('ProductWaterfall', 'add')?.safeParse({ id: 'p1' }).success).toBe(true)
+    expect(payloadOf('ProductWaterfall', 'add')?.safeParse({}).success).toBe(false)
   })
 })
 
@@ -756,5 +803,19 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
     )
     expect(html).not.toContain('<button')
     expect(html).toContain('详情')
+  })
+
+  it('HomeBanner：bannerPress 未绑定时不渲染 <button>', () => {
+    const html = renderToStaticMarkup(
+      blocks.HomeBanner.render(
+        {
+          image: '/banner.jpg',
+          alt: '横幅广告',
+        },
+        noHandlerCtx('banner-1'),
+      ),
+    )
+    expect(html).not.toContain('<button')
+    expect(html).toContain('alt="横幅广告"')
   })
 })

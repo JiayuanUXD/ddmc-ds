@@ -32,6 +32,8 @@ export const secondaryTemplate = defineTemplate({
   ...secondaryDef,
   render: (props, slots, ctx) => {
     const immersive = props.header === 'immersive'
+    const standard = props.header === 'standard'
+    const none = props.header === 'none'
     // 不传 onBack：阶段 1 的骨架契约（共享接口 C）没有给模板传 navigate/host 回调，页面配置也没有
     // "返回上一页"这个动作可挂（TemplateDef 本来就没有 events/ctx.emit，只有浮层骨架有
     // ctx.closeOverlay）。曾经用 window.history.back() 冒充一个真正接了线的返回按钮——单文件导出/
@@ -39,7 +41,7 @@ export const secondaryTemplate = defineTemplate({
     // 假交互（P1-R11）。不传 onBack 后 NavBar 自己会把返回图标渲染成不可交互的 span（视觉不变），
     // 等后续阶段真的有"返回"这个页面级动作时再接上（见
     // packages/ui/src/pressable/rules.md 的规则 b）。
-    const navBar = (
+    const navBar = !none ? (
       <NavBar
         appearance={immersive ? 'immersive' : 'standard'}
         title={props.title}
@@ -47,14 +49,14 @@ export const secondaryTemplate = defineTemplate({
         badge={props.badge}
         showShare={props.showShare}
       />
-    )
+    ) : null
     return (
       <div
         {...ctx.markers}
         className="relative flex flex-col overflow-hidden bg-page"
         style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
       >
-        {!immersive && (
+        {standard && (
           <div className="shrink-0 bg-card">
             <StatusBar theme="dark" />
             {navBar}
@@ -65,6 +67,11 @@ export const secondaryTemplate = defineTemplate({
           <div className="absolute inset-x-0 top-0 z-sticky">
             <StatusBar theme="light" />
             {navBar}
+          </div>
+        )}
+        {none && (
+          <div className="absolute inset-x-0 top-0 z-sticky pointer-events-none">
+            <StatusBar theme="light" />
           </div>
         )}
         {slots.footer && <div className="shrink-0 bg-card">{slots.footer}</div>}
