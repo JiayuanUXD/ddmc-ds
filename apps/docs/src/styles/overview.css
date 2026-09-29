@@ -49,3 +49,22 @@
   align-items: baseline;
   gap: var(--space-8);
 }
+
+/* 页面缩略图：整页实时预览按卡片宽度缩放，左上角对齐，不可交互 */
+.docs-page-thumb {
+  position: relative;
+  overflow: hidden;
+  border-width: var(--size-1);
+  border-style: solid;
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-stage);
+}
+
+.docs-page-thumb-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+}

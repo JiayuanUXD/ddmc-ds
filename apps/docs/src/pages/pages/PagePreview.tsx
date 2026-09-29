@@ -13,7 +13,7 @@ export function PagePreview() {
   const [stateName, setStateName] = useState('')
 
   if (!config || !id) {
-    return <p className="type-standard-14 docs-fg-muted">未找到页面「{id}」。</p>
+    return <p className="docs-text-body docs-fg-muted">未找到页面「{id}」。</p>
   }
 
   const stateEntries = Object.entries(config.states ?? {})
@@ -24,8 +24,8 @@ export function PagePreview() {
   return (
     <div className="flex flex-col gap-24">
       <header>
-        <h1 className="type-header-24 docs-fg">{config.title}</h1>
-        <p className="mt-8 type-standard-14 docs-fg-muted">
+        <h1 className="docs-text-h1 docs-fg">{config.title}</h1>
+        <p className="docs-page-lead docs-text-nav docs-fg-muted">
           页面 id：{config.id} · 设计系统版本 {config.dsVersion}
         </p>
       </header>
