@@ -41,13 +41,13 @@
 **Interfaces:**
 - Produces: `vars.component.productCard.outOfStockMask` (rgba(255,255,255,0.5))
 
-- [ ] **Step 1: 在 `product-card.json` 中解决 P3-R9 遗留的缺货遮罩**
+- [x] **Step 1: 在 `product-card.json` 中解决 P3-R9 遗留的缺货遮罩**
   将 `#FFFFFF@0.5` 正式登记为 `out-of-stock-mask`，标明来自 ddds `商品卡片` 的缺货公告遮罩。
-- [ ] **Step 2: 执行 `pnpm tokens:build` 并验证**
+- [x] **Step 2: 执行 `pnpm tokens:build` 并验证**
   生成 CSS 变量与 TypeScript 访问器，确保 `dist/` 树结构无误。
-- [ ] **Step 3: 运行 tokens 测试与 lint**
+- [x] **Step 3: 运行 tokens 测试与 lint**
   `pnpm --filter @ddmc-ds/tokens test && pnpm lint:tokens`
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
   `git add packages/tokens/src/component/product-card.json packages/tokens/dist/`
   `git commit -m "feat(tokens): 登记商品卡片缺货遮罩设计变量（解决 P3-R9 遗留）"`
 
@@ -71,16 +71,16 @@
 - Modify: `packages/biz/src/index.ts`, `packages/biz/src/contracts.ts`
 - Test: `packages/biz/test/browser/badges.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   在 `packages/biz/test/browser/badges.test.tsx` 中编写 `IngredientBadge`（有机/绿色/清洁标签）与 `MemberBadge`（绿卡/黑卡会员标识）的渲染与参数测试。
-- [ ] **Step 2: 对照 ddds 编写契约与实现**
+- [x] **Step 2: 对照 ddds 编写契约与实现**
   - 对照 `~/App/ddds/src/components/配料标识/` 编写 `IngredientBadge`；
   - 编写 `MemberBadge`；
   - 移除对应 tokens 中的 `plannedComponent` 并运行 `pnpm tokens:build`。
-- [ ] **Step 3: 编写示例与 rules.md（含文件与行号对照表）**
-- [ ] **Step 4: 注册并运行测试**
+- [x] **Step 3: 编写示例与 rules.md（含文件与行号对照表）**
+- [x] **Step 4: 注册并运行测试**
   在 `packages/biz/src/index.ts` 与 `contracts.ts` 注册，运行测试与 lint 验证全绿。
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   提交代码至 `main`。
 
 ---
@@ -101,14 +101,14 @@
 - Modify: `packages/biz/src/index.ts`, `packages/biz/src/contracts.ts`
 - Test: `packages/biz/test/browser/titles.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   测试 `DividerTitle`（居中修饰线、两翼装饰）与 `ModuleTitle`（主标题、副标题、操作跳转回调 onPress）。
-- [ ] **Step 2: 对照 ddds 编写实现与契约**
+- [x] **Step 2: 对照 ddds 编写实现与契约**
   - 对照 `~/App/ddds/src/components/分隔标题/` 还原 `DividerTitle`；
   - 对照 `~/App/ddds/src/components/模块标题/` 还原 `ModuleTitle`，使用 `ui` 的 `Icon`、`Pressable`。
-- [ ] **Step 3: 补齐 demos、rules.md 与导出**
-- [ ] **Step 4: 验证并通过全部测试**
-- [ ] **Step 5: Commit**
+- [x] **Step 3: 补齐 demos、rules.md 与导出**
+- [x] **Step 4: 验证并通过全部测试**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -124,15 +124,15 @@
 - Modify: `packages/biz/src/index.ts`, `packages/biz/src/contracts.ts`
 - Test: `packages/biz/test/browser/product-card.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   测试 `ProductCard` 的单列横滑布局、双列瀑布流布局、多状态（正常、降价、缺货售罄遮罩、加购按钮回调 `onAddToCart`、卡片点击 `onPress`）。
-- [ ] **Step 2: 对照 ddds 编写实现**
+- [x] **Step 2: 对照 ddds 编写实现**
   - 对照 `~/App/ddds/src/components/商品卡片/`，组合 `ui` 的 `Price`、`CartButton`、`Tag`、`Badge`、`Pressable`；
   - 运用 `outOfStockMask` 实现缺货状态遮罩；
   - 移除 `product-card.json` 中的 `plannedComponent` 并运行 `pnpm tokens:build`。
-- [ ] **Step 3: 编写完备 demos 与逐项对照表**
-- [ ] **Step 4: 运行交互测试与截图验证**
-- [ ] **Step 5: Commit**
+- [x] **Step 3: 编写完备 demos 与逐项对照表**
+- [x] **Step 4: 运行交互测试与截图验证**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -153,15 +153,15 @@
 - Modify: `packages/biz/src/index.ts`, `packages/biz/src/contracts.ts`
 - Test: `packages/biz/test/browser/home-nav.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   测试 `SearchBar` 的输入/占位提示滚动、扫码点击、搜索触发；测试 `IconGrid` 5 列/10 宫格网格布局、图标与文字、角标定位、点击事件。
-- [ ] **Step 2: 对照 ddds 编写实现**
+- [x] **Step 2: 对照 ddds 编写实现**
   - 对照 `~/App/ddds/src/components/搜索栏/` 编写 `SearchBar`；
   - 对照 `~/App/ddds/src/components/金刚位/` 编写 `IconGrid`；
   - 移除 `icon-grid.json` 的 `plannedComponent` 并执行 `pnpm tokens:build`。
-- [ ] **Step 3: 完善 demos 与 rules.md**
-- [ ] **Step 4: 运行测试并验证**
-- [ ] **Step 5: Commit**
+- [x] **Step 3: 完善 demos 与 rules.md**
+- [x] **Step 4: 运行测试并验证**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -187,14 +187,14 @@
 - Modify: `packages/biz/src/index.ts`, `packages/biz/src/contracts.ts`
 - Test: `packages/biz/test/browser/features.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   测试 `TodayFrenzy` 时段切换与横滑卡片，`DingdongFeatures` 频道矩阵展示，`ProductInfoList` 规格参数排版。
-- [ ] **Step 2: 对照 ddds 逐项实现**
+- [x] **Step 2: 对照 ddds 逐项实现**
   - 对照 `今日疯抢`、`叮咚特色`、`商品信息列表`；
   - 移除对应 tokens 的 `plannedComponent` 并编译 tokens。
-- [ ] **Step 3: 编写 demos 与 rules.md**
-- [ ] **Step 4: 运行测试并验证**
-- [ ] **Step 5: Commit**
+- [x] **Step 3: 编写 demos 与 rules.md**
+- [x] **Step 4: 运行测试并验证**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -220,14 +220,14 @@
 - Modify: `packages/blocks/src/index.ts`, `packages/blocks/src/contracts.ts`
 - Test: `packages/blocks/test/browser/pdp-blocks-1.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
+- [x] **Step 1: 编写失败测试**
   通过 `defineBlockContract` 校验契约事件与渲染。
-- [ ] **Step 2: 对照 ddds 实现楼层**
+- [x] **Step 2: 对照 ddds 实现楼层**
   - 对照 `~/App/ddds/src/blocks/评价区/`、`常见问题/`、`品控溯源/`；
   - 清理对应 tokens 的 `plannedComponent`。
-- [ ] **Step 3: 补齐示例与 rules.md**
-- [ ] **Step 4: 验证并通过测试**
-- [ ] **Step 5: Commit**
+- [x] **Step 3: 补齐示例与 rules.md**
+- [x] **Step 4: 验证并通过测试**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -254,14 +254,14 @@
 - Modify: `packages/blocks/src/index.ts`, `packages/blocks/src/contracts.ts`
 - Test: `packages/blocks/test/browser/pdp-blocks-2.test.tsx`
 
-- [ ] **Step 1: 编写失败测试**
-- [ ] **Step 2: 对照 ddds 实现楼层**
+- [x] **Step 1: 编写失败测试**
+- [x] **Step 2: 对照 ddds 实现楼层**
   - 对照 `灵魂菜谱/`、`配料营养/`、`图文详情/`；
   - 移除对应 tokens 的 `plannedComponent`。
-- [ ] **Step 3: 扩充 `content/pages/product-detail/page.json` 配置**
+- [x] **Step 3: 扩充 `content/pages/product-detail/page.json` 配置**
   加入新增楼层，执行 `pnpm check:pages` 验证无误。
-- [ ] **Step 4: 运行测试并验证**
-- [ ] **Step 5: Commit**
+- [x] **Step 4: 运行测试并验证**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -287,13 +287,13 @@
 - Modify: `packages/blocks/src/index.ts`, `packages/blocks/src/contracts.ts`
 - Test: `packages/blocks/test/browser/home-blocks.test.tsx`
 
-- [ ] **Step 1: 编写首页楼层契约与失败测试**
-- [ ] **Step 2: 实现首页各楼层组件**
+- [x] **Step 1: 编写首页楼层契约与失败测试**
+- [x] **Step 2: 实现首页各楼层组件**
   组合 `LocationBar`、`SearchBar`、`Swiper`、`IconGrid`、`TodayFrenzy`、`DingdongFeatures`、`ProductCard`。
-- [ ] **Step 3: 创建 `content/pages/home/page.json` 首页配置**
+- [x] **Step 3: 创建 `content/pages/home/page.json` 首页配置**
   通过 `pnpm check:pages` 校验。
-- [ ] **Step 4: 运行测试并验证**
-- [ ] **Step 5: Commit**
+- [x] **Step 4: 运行测试并验证**
+- [x] **Step 5: Commit**
 
 ---
 
@@ -305,11 +305,11 @@
 - Test: `packages/page/test/browser/`
 - Test: `apps/export/test/`
 
-- [ ] **Step 1: 支持楼层条件显隐与动作分发**
-- [ ] **Step 2: 验证 `pnpm export home`**
+- [x] **Step 1: 支持楼层条件显隐与动作分发**
+- [x] **Step 2: 验证 `pnpm export home`**
   单文件 HTML 导出体积在 2 MB 预算内。
-- [ ] **Step 3: 运行 `pnpm export product-detail` 与全站构建**
-- [ ] **Step 4: Commit**
+- [x] **Step 3: 运行 `pnpm export product-detail` 与全站构建**
+- [x] **Step 4: Commit**
 
 ---
 
@@ -321,7 +321,7 @@
 - Modify: `README.md`
 - Modify: `census/proxy/config.json` (`componentMap` 完整性更新)
 
-- [ ] **Step 1: 运行全量 7 项验证**
+- [x] **Step 1: 运行全量 7 项验证**
   - `pnpm -r run typecheck`
   - `pnpm -r run test`
   - `pnpm lint:tokens`
@@ -329,8 +329,8 @@
   - `pnpm manifest`
   - `pnpm export product-detail && pnpm export home`
   - `pnpm docs:build`
-- [ ] **Step 2: 撰写阶段 4 验收报告**
+- [x] **Step 2: 撰写阶段 4 验收报告**
   记录全部组件/楼层清单与状态、命令摘录、决定汇总（P4-R1...）。
-- [ ] **Step 3: 更新路线图与 README**
+- [x] **Step 3: 更新路线图与 README**
   将阶段 4 标记为完成，开启阶段 5。
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
