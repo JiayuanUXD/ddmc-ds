@@ -55,17 +55,13 @@ describe('Icon 在没有 Vite 转换管线的纯 node 环境（如直接用 tsx 
         mkdirSync(join(tmpRoot, 'icon'))
         mkdirSync(join(tmpRoot, 'contract'))
         writeFileSync(join(tmpRoot, 'icon/Icon.tsx'), patchedIconSource, 'utf8')
-        for (const f of [
-          'icon/icon.meta.ts',
-          'icon/names.ts',
-          'contract/index.ts',
-          'contract/define-contract.ts',
-          'contract/markers.ts',
-          'contract/demo.ts',
-          'contract/token-ref.ts',
-        ]) {
+        for (const f of ['icon/icon.meta.ts', 'icon/names.ts']) {
           cpSync(join(SRC, f), join(tmpRoot, f))
         }
+        // 阶段 4–5 修复波 Track 6：contract/ 整个目录复制，而不是维护一份文件名清单——原来逐个列文件
+        // 时，`contract/index.ts` 新增一条 `export * from './icon-name.js'`（图标名契约 schema）就会让
+        // 子进程在"找不到 ./icon-name.js"上直接崩，报的还是一个与本次被测问题无关的错。
+        cpSync(join(SRC, 'contract'), join(tmpRoot, 'contract'), { recursive: true })
 
         const script = `
 import { renderToStaticMarkup } from 'react-dom/server'

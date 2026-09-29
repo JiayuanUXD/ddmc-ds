@@ -1,7 +1,8 @@
 // 中文校验器（需求 5）。做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`：先过一遍 zod 结构
 // 校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后逐个楼层解析引用并校验 props——
 // 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
-import { coreOf, TOKEN_KIND_LABEL, walkTokenKindFields, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { coreOf, TOKEN_KIND_LABEL, walkIconNameFields, walkTokenKindFields, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
+import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
 import { isTokenOfKind } from '@ddmc-ds/tokens/path-utils'
 import type { LiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { z } from './zod-zh.js'
@@ -20,6 +21,9 @@ export interface Issue {
 }
 
 export type PathSegment = string | number
+
+/** 已登记图标名的集合（E_ICON_NAME 用）：`ICON_NAMES` 是纯数据数组，在这里转成 Set 只做一次。 */
+const ICON_NAME_SET = new Set<string>(ICON_NAMES)
 
 /** JSON Pointer（RFC 6901）：根路径是空字符串，每一段按 `~`→`~0`、`/`→`~1` 转义（裁决 3：Paths）。
  * 导出给 PageView.tsx 复用（final-fix D5 第 2 条）：运行时报出的路径此前是直接拼字符串模板
@@ -236,6 +240,20 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
             '请检查设计变量路径拼写是否正确（如 "color.brand.default"），或先运行 pnpm tokens:build 确认该路径已登记且 $type 匹配',
           )
         }
+      }
+    }
+    // E_ICON_NAME（阶段 4–5 修复波 Track 6，评审 I6 第 3 条）：契约里标了 `iconName` 的字段
+    // （`iconNameSchema()`，见 ui 的 contract/icon-name.ts）实际取值必须是 `packages/ui` 里真实存在的
+    // 图标名。此前这类字段写的是裸 `z.string()`、实现里再 `as IconName`，一个不存在的图标名会一路通过
+    // 校验（渲染时静默空白），AI 生成的页面因此漏过校验。与 E_TOKEN_PATH 一样放在 E_PROPS 成功之后。
+    for (const field of walkIconNameFields(contract.props, result.data)) {
+      if (!ICON_NAME_SET.has(field.value)) {
+        err(
+          'E_ICON_NAME',
+          [...basePath, ...field.path],
+          `「${contract.label}」的参数「${field.path.join('.')}」不是已登记的图标名：${field.value}`,
+          `图标名必须与 packages/ui/src/icon/svg/<图标名>/ 目录一一对应（共 ${ICON_NAMES.length} 个，清单见 @ddmc-ds/ui/icon-names），运行 pnpm --filter @ddmc-ds/ui gen:icons 可重新生成`,
+        )
       }
     }
     if (!runChecks) return
