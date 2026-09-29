@@ -18,18 +18,32 @@
 // ComponentPage/preview 改成按 source 懒加载契约/示例/rules.md 之后，实测首屏入口从
 // 752301 字节（该轮修复开始前，此前 8 轮"新增组件/新约定"每次几千字节的正常累积，历史明细见
 // git blame）降到 663390 字节——降低的部分正是不再需要为导航栏把全部 39+10 个契约的完整 zod
-// props schema（含每个参数的中文 label/description）都构造一遍。阶段 4 新增 16 个契约（10 个业务组件 +
-// 6 个首页区块），导航轻量索引增加使实测值达到 694107 字节，将预算微调为 710000（留约 15KB 余量）。
+// props schema（含每个参数的中文 label/description）都构造一遍。
+//
+// 阶段 4–5 修复波 Track 7（I6）：51b8613 把预算从 668000 悄悄上调到 710000、并删掉了下面那段
+// "不应该再出现实测值悄悄涨回 70 万+"的告警。按告警的思路排查到了两个真实的架构性回归，都修掉
+// 之后实测 593507 字节，于是把预算**下调**为 600000（实测 + 约 6.5 KB 余量，延续本文件"预算 =
+// 实测 + 一点余量"的一贯做法）：
+//   (1) `apps/docs/src/data/content.ts` 的 `content/assets/**` eager `?url` glob（阶段 4–5 为
+//       离线化搬入 153 个本地资产后）+104 KB，全部落进外壳首屏。asset URL 表只有
+//       `preview.html` 这个独立入口需要，已拆到 `apps/docs/src/data/content-source.ts`；下面的
+//       结构化检查同时盯住这一点（首屏入口不应该出现 `content/assets` 的 glob key）。
+//   (2) 同一模块 import `@ddmc-ds/page/core` 的 `pageConfigSchema`（zod 完整校验机制）+101 KB ——
+//       外壳只需要页面 id/标题。改成只 import 类型 + 手写的浅层检查，完整校验留给懒加载的页面预览。
+// 往后如果因为新增组件/新约定导致 summary/label 这类轻量文本自然增长，超出了这点余量，按同样的
+// 方式重新实测、小幅上调、并在这里补一行说明——但不应该再出现"实测值悄悄涨回 70 万+"这种量级的
+// 增长：那意味着又有类似"整份契约混进首屏"的架构性回归，需要按 (a) 的思路排查根因，而不是先
+// 无脑上调阈值。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
+import { buildDocs } from './helpers/docs-build.js'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
-const ENTRY_BUDGET_BYTES = 710_000
+const ENTRY_BUDGET_BYTES = 600_000
 
-/** 解析 dist/index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
+/** 解析产物 index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的
  * 提示，浏览器会和 entry script 一起并行下载，同样计入首屏体积。返回它们在磁盘上的绝对路径。 */
 function entryScriptPaths(distDir: string): string[] {
@@ -42,61 +56,72 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
   it(
     '首屏不包含 defineContract（契约构造机制），JS 总体积低于阈值',
     async () => {
-      await build({ root: APP_ROOT, configFile: join(APP_ROOT, 'vite.config.ts'), logLevel: 'silent' })
+      const docsBuild = await buildDocs(APP_ROOT)
+      try {
+        const distDir = docsBuild.outDir
+        expect(existsSync(join(distDir, 'index.html'))).toBe(true)
+        // 独立预览入口也应该被构建出来（vite.config.ts 的 rollupOptions.input 必须同时声明两个
+        // 入口，否则 `vite build` 默认只处理 index.html，preview.html 会悄悄地在生产构建里缺失，
+        // 一直要到实际使用组件/页面预览时才会被发现——这里顺带兜底这一点）。
+        expect(existsSync(join(distDir, 'preview.html')), '独立预览入口 preview.html 也应该被构建').toBe(true)
 
-      const distDir = join(APP_ROOT, 'dist')
-      expect(existsSync(join(distDir, 'index.html'))).toBe(true)
-      // 独立预览入口也应该被构建出来（vite.config.ts 的 rollupOptions.input 必须同时声明两个
-      // 入口，否则 `vite build` 默认只处理 index.html，preview.html 会悄悄地在生产构建里缺失，
-      // 一直要到实际使用组件/页面预览时才会被发现——这里顺带兜底这一点）。
-      expect(existsSync(join(distDir, 'preview.html')), '独立预览入口 preview.html 也应该被构建').toBe(true)
+        const scripts = entryScriptPaths(distDir)
+        expect(scripts.length, 'index.html 应该至少有一个入口 script').toBeGreaterThan(0)
+        for (const p of scripts) expect(existsSync(p), `${p} 应该存在`).toBe(true)
 
-      const scripts = entryScriptPaths(distDir)
-      expect(scripts.length, 'index.html 应该至少有一个入口 script').toBeGreaterThan(0)
-      for (const p of scripts) expect(existsSync(p), `${p} 应该存在`).toBe(true)
+        const entryContent = scripts.map((p) => readFileSync(p, 'utf8')).join('\n')
 
-      const entryContent = scripts.map((p) => readFileSync(p, 'utf8')).join('\n')
+        // (a) 结构化检查——见本文件顶部注释。"defineContract" 只会作为 define-contract.ts 自己的
+        // 中文报错字符串（如 `defineContract：组件 "${def.name}" 不是 PascalCase…`）出现，这些是
+        // 字符串字面量，压缩不会改写内容；只要这个函数没有被首屏的模块图触达，它的源码（含这些字符串）
+        // 就不会被打进产物。
+        expect(entryContent, '首屏不应该包含 defineContract——契约的完整 zod props schema 构造机制不应该混进导航栏依赖的代码路径').not.toContain(
+          'defineContract',
+        )
 
-      // (a) 结构化检查——见本文件顶部注释。"defineContract" 只会作为 define-contract.ts 自己的
-      // 中文报错字符串（如 `defineContract：组件 "${def.name}" 不是 PascalCase…`）出现，这些是
-      // 字符串字面量，压缩不会改写内容；只要这个函数没有被首屏的模块图触达，它的源码（含这些字符串）
-      // 就不会被打进产物。
-      expect(entryContent, '首屏不应该包含 defineContract——契约的完整 zod props schema 构造机制不应该混进导航栏依赖的代码路径').not.toContain(
-        'defineContract',
-      )
+        // (b) 字节预算——见本文件顶部注释的由来说明。
+        const totalBytes = scripts.reduce((sum, p) => sum + statSync(p).size, 0)
+        expect(totalBytes, `首屏入口 JS 共 ${totalBytes} 字节，超出阈值 ${ENTRY_BUDGET_BYTES}`).toBeLessThan(ENTRY_BUDGET_BYTES)
 
-      // (b) 字节预算——见本文件顶部注释的由来说明。
-      const totalBytes = scripts.reduce((sum, p) => sum + statSync(p).size, 0)
-      expect(totalBytes, `首屏入口 JS 共 ${totalBytes} 字节，超出阈值 ${ENTRY_BUDGET_BYTES}`).toBeLessThan(ENTRY_BUDGET_BYTES)
+        // 反向检查：首屏入口不应该直接包含 antd-mobile（组件实现的重量级依赖，只应该出现在
+        // 懒加载 chunk 或独立的 preview.html 入口里）。用它注入的 CSS 类名前缀（"adm-"，随
+        // antd-mobile 组件一起渲染、以字符串字面量形式存在于产物里，不会被压缩/改名）判断，
+        // 比按 chunk 文件名匹配更稳：chunk 名字是 Rollup 按模块内容起的，以后重构可能改变，
+        // 这里判断的是"入口里到底有没有 antd-mobile 的东西"这件事本身。
+        expect(entryContent, '首屏入口不应该包含 antd-mobile 的 CSS 类名前缀（adm-），说明组件实现没有被打进首屏').not.toContain('adm-')
 
-      // 反向检查：首屏入口不应该直接包含 antd-mobile（组件实现的重量级依赖，只应该出现在
-      // 懒加载 chunk 或独立的 preview.html 入口里）。用它注入的 CSS 类名前缀（"adm-"，随
-      // antd-mobile 组件一起渲染、以字符串字面量形式存在于产物里，不会被压缩/改名）判断，
-      // 比按 chunk 文件名匹配更稳：chunk 名字是 Rollup 按模块内容起的，以后重构可能改变，
-      // 这里判断的是"入口里到底有没有 antd-mobile 的东西"这件事本身。
-      expect(entryContent, '首屏入口不应该包含 antd-mobile 的 CSS 类名前缀（adm-），说明组件实现没有被打进首屏').not.toContain('adm-')
+        // 正向检查：这个前缀确实存在于产物的某个地方（懒加载 chunk 或 preview.html 入口），
+        // 证明上面的"不包含"不是因为整个应用都不用 antd-mobile 了，而是真的被分离出去。
+        const allJsFiles = readdirSync(join(distDir, 'assets')).filter((f) => f.endsWith('.js'))
+        const hasAntdMobileSomewhere = allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('adm-'))
+        expect(hasAntdMobileSomewhere, '产物里应该在别处（懒加载 chunk 或 preview.html 入口）找到 antd-mobile').toBe(true)
 
-      // 正向检查：这个前缀确实存在于产物的某个地方（懒加载 chunk 或 preview.html 入口），
-      // 证明上面的"不包含"不是因为整个应用都不用 antd-mobile 了，而是真的被分离出去。
-      const allJsFiles = readdirSync(join(distDir, 'assets')).filter((f) => f.endsWith('.js'))
-      const hasAntdMobileSomewhere = allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('adm-'))
-      expect(hasAntdMobileSomewhere, '产物里应该在别处（懒加载 chunk 或 preview.html 入口）找到 antd-mobile').toBe(true)
+        // Task 8 fix round 1 #2（ruling P3-R16）的回归防护：首屏入口不应该包含设计变量清单——不管是
+        // 完整清单（`tokens.json`）还是精简清单（`tokens-lite.json`）的结构专属字段（`byType`/
+        // `generatedAt`/`figmaPath`，三者都不会作为普通业务代码里的标识符出现），也不应该出现一个与
+        // 首屏任何真实功能都无关的清单条目路径字符串（`add-to-cart-bar.ai-badge-radius`——`Tag`/
+        // `PromoBar` 等首屏会用到的组件都不引用这个变量，它只应该出现在读取过清单的场景，例如懒加载的
+        // TokensPage）。只测这一处否定，不测"清单在懒加载 chunk 里确实存在"的正向对照：TokensPage 是
+        // 文档站自己已有的既定功能，不是本次修复引入的行为，正向证据见 apps/docs/src/data/tokens.ts
+        // 顶部注释与 apps/docs 已有的其它测试。
+        expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（byType），说明清单没有被打进首屏').not.toContain('byType')
+        expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（generatedAt）').not.toContain('generatedAt')
+        expect(entryContent, '首屏入口不应该包含只有完整清单才有的字段（figmaPath）').not.toContain('figmaPath')
 
-      // Task 8 fix round 1 #2（ruling P3-R16）的回归防护：首屏入口不应该包含设计变量清单——不管是
-      // 完整清单（`tokens.json`）还是精简清单（`tokens-lite.json`）的结构专属字段（`byType`/
-      // `generatedAt`/`figmaPath`，三者都不会作为普通业务代码里的标识符出现），也不应该出现一个与
-      // 首屏任何真实功能都无关的清单条目路径字符串（`add-to-cart-bar.ai-badge-radius`——`Tag`/
-      // `PromoBar` 等首屏会用到的组件都不引用这个变量，它只应该出现在读取过清单的场景，例如懒加载的
-      // TokensPage）。只测这一处否定，不测"清单在懒加载 chunk 里确实存在"的正向对照：TokensPage 是
-      // 文档站自己已有的既定功能，不是本次修复引入的行为，正向证据见 apps/docs/src/data/tokens.ts
-      // 顶部注释与 apps/docs 已有的其它测试。
-      expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（byType），说明清单没有被打进首屏').not.toContain('byType')
-      expect(entryContent, '首屏入口不应该包含设计变量清单的结构字段（generatedAt）').not.toContain('generatedAt')
-      expect(entryContent, '首屏入口不应该包含只有完整清单才有的字段（figmaPath）').not.toContain('figmaPath')
-      expect(
-        entryContent,
-        '首屏入口不应该包含与首屏功能无关的清单条目路径字符串（add-to-cart-bar.ai-badge-radius），这曾经是清单被整份打进首屏的证据',
-      ).not.toContain('add-to-cart-bar.ai-badge-radius')
+        // 阶段 4–5 修复波 Track 7（I6）：`content/assets/**` 的 eager `?url` glob key（形如
+        // "../../../../content/assets/…"）只应该出现在 preview.html 这个独立入口的产物里。它曾经
+        // 因为和 pageSummaries 挤在同一个模块而整体落进外壳首屏（搬入 153 个本地资产后实测 +104 KB）。
+        expect(
+          entryContent,
+          '首屏入口不应该包含 content/assets 的 glob key——asset URL 表只有 preview.html 入口需要，见 data/content-source.ts',
+        ).not.toContain('content/assets')
+        expect(
+          entryContent,
+          '首屏入口不应该包含与首屏功能无关的清单条目路径字符串（add-to-cart-bar.ai-badge-radius），这曾经是清单被整份打进首屏的证据',
+        ).not.toContain('add-to-cart-bar.ai-badge-radius')
+      } finally {
+        docsBuild.dispose()
+      }
     },
     30000,
   )

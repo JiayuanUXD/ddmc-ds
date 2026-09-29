@@ -25,7 +25,8 @@ import type { Issue } from '@ddmc-ds/page/core'
 import { DeviceProvider } from '@ddmc-ds/ui'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
-import { contentSource, pageSummaries } from '../src/data/content.js'
+import { contentSource } from '../src/data/content-source.js'
+import { pageSummaries } from '../src/data/content.js'
 import { allDemos, pageRegistry } from '../src/data/demos.js'
 
 /** [data-ddmc-icon-missing] 可能出现在挂载容器之外（Sheet/Toast 等经 getDeviceContainer() 挂到
