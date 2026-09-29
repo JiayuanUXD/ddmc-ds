@@ -78,6 +78,21 @@ export function collectPageIconNames(repoRoot: string, plan: PagePlan): string[]
     repoRoot,
   )
   const knownComponentNames = new Set(uiBizDirIndex.keys())
+  const extendedDirIndex = new Map(dirIndex)
+  const extendedKnown = new Set(knownComponentNames)
+  const subComponents: Record<string, string> = {
+    SelectButtonOption: 'SelectButton',
+    SelectButtonMark: 'SelectButton',
+    OptionalPressable: 'Pressable',
+  }
+  for (const [sub, parent] of Object.entries(subComponents)) {
+    const parentDir = dirIndex.get(parent)
+    if (parentDir) {
+      extendedDirIndex.set(sub, parentDir)
+      extendedKnown.add(sub)
+    }
+  }
+
   const found = new Set<string>()
 
   const scanDir = (dir: string): void => {
@@ -92,9 +107,9 @@ export function collectPageIconNames(repoRoot: string, plan: PagePlan): string[]
 
   // (b) 它们渲染到的 ui/biz 组件闭包，跳过 Icon 自己（见上方注释）
   const startNames = [...plan.blocks.map((b) => b.type), ...plan.templates.map((t) => t.contractName)]
-  for (const name of componentsUsedBy(startNames, dirIndex, knownComponentNames)) {
+  for (const name of componentsUsedBy(startNames, extendedDirIndex, extendedKnown)) {
     if (name === ICON_COMPONENT_NAME) continue
-    const dir = dirIndex.get(name)
+    const dir = extendedDirIndex.get(name)
     if (dir) scanDir(dir)
   }
 

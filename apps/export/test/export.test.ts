@@ -243,3 +243,62 @@ describe('导出 home（单文件 HTML）', () => {
     }
   })
 })
+
+describe.each([
+  { id: 'category', block: 'CategoryView' },
+  { id: 'cart', block: 'CartItemGroup' },
+  { id: 'profile', block: 'ProfileHeader' },
+  { id: 'checkout', block: 'CheckoutAddressDelivery' },
+  { id: 'order-detail', block: 'OrderTimeline' },
+])('导出 $id（单文件 HTML）', ({ id, block }) => {
+  let outDir: string
+  let fileUrl: string
+  let fileSize: number
+  let result: PageBuildResult
+  let browser: Browser
+
+  beforeAll(async () => {
+    outDir = mkdtempSync(join(tmpdir(), `ddmc-export-${id}-test-`))
+    result = await buildPage(REPO_ROOT, APP_ROOT, id, outDir)
+    fileSize = statSync(result.file).size
+    fileUrl = pathToFileURL(result.file).href
+    browser = await chromium.launch({ headless: true })
+  })
+
+  afterAll(async () => {
+    await browser?.close()
+    rmSync(outDir, { recursive: true, force: true })
+  })
+
+  it('产物是单个文件且小于 2 MB 预算', () => {
+    expect(fileSize).toBeGreaterThan(0)
+    expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it(`能找到核心楼层 [data-ddmc-block="${block}"]`, async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      const el = page.locator(`[data-ddmc-block="${block}"]`)
+      await el.waitFor({ state: 'visible' })
+      expect(await el.isVisible()).toBe(true)
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('全页没有缺失图标标记（零个 data-ddmc-icon-missing）', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator(`[data-ddmc-block="${block}"]`).waitFor({ state: 'visible' })
+      const missing = await page.locator('[data-ddmc-icon-missing]').evaluateAll((els) =>
+        els.map((e) => e.getAttribute('data-ddmc-icon-missing')),
+      )
+      expect(missing).toEqual([])
+    } finally {
+      await page.close()
+    }
+  })
+})
+
