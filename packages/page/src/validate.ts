@@ -377,6 +377,17 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
       err('E_TEMPLATE_UNKNOWN', [...templatePath, 'type'], `未知骨架：${surface.template.type}`, `已注册骨架：${registeredTemplates}`)
     } else {
       checkProps(template, surface.template.props ?? {}, [...templatePath, 'props'], surface.template)
+      if (surface.template.on) {
+        for (const [event, actions] of Object.entries(surface.template.on)) {
+          const eventPath = [...templatePath, 'on', event]
+          const eventContract = template.events?.find((e) => e.name === event)
+          if (!eventContract) {
+            const available = template.events?.map((e) => e.name).join('、') || '无'
+            err('E_EVENT_UNKNOWN', eventPath, `骨架「${template.label}」没有事件：${event}`, `可用事件：${available}`)
+          }
+          actions.forEach((action, actionIndex) => checkActionTarget(action, [...eventPath, actionIndex], eventContract))
+        }
+      }
     }
 
     for (const [slotName, entries] of Object.entries(surface.slots)) {
@@ -392,6 +403,25 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
           err('E_DUP_ID', [...entryPath, 'id'], `楼层 id 重复：${entry.id}`, '页面内（含所有浮层）每个楼层 id 必须唯一')
         } else {
           allBlockIds.add(entry.id)
+        }
+
+        if (entry.visible !== undefined) {
+          const visiblePath = [...entryPath, 'visible']
+          scanRefs(entry.visible, visiblePath)
+          if (isPlainObject(entry.visible) && '$var' in entry.visible && typeof entry.visible.$var === 'string') {
+            const varName = entry.visible.$var
+            if (declaredVars.has(varName)) {
+              const actual = inferVarType(pageVars[varName])
+              if (actual !== 'boolean') {
+                err(
+                  'E_VAR_TYPE',
+                  visiblePath,
+                  `变量「${varName}」的初始值是${VAR_TYPE_LABEL[actual]}，不是布尔值，不能作为 visible 条件`,
+                  '请检查页面 vars 中该变量的初始值类型',
+                )
+              }
+            }
+          }
         }
 
         const block = registry.blocks[entry.type]

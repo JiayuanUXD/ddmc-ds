@@ -149,6 +149,18 @@ function PageInstance({ config, registry, content, initialState, onIssue }: Page
   }
 
   const renderBlockEntry = (entry: BlockEntry, slotName: string, entryPath: readonly PathSegment[]): ReactNode => {
+    if (entry.visible !== undefined) {
+      let isVisible = true
+      try {
+        const resolved = resolveRefs(entry.visible, { content, vars })
+        isVisible = Boolean(resolved)
+      } catch (e) {
+        collectIssue(issueFromRefError(e, pointer([...entryPath, 'visible'])))
+        return null
+      }
+      if (!isVisible) return null
+    }
+
     const block = registry.blocks[entry.type]
     if (!block) {
       collectIssue({ code: 'E_BLOCK_UNKNOWN', level: 'error', path: pointer([...entryPath, 'type']), message: `未知楼层：${entry.type}` })
@@ -218,12 +230,21 @@ function PageInstance({ config, registry, content, initialState, onIssue }: Page
       }
       return null
     }
+    const emit = (event: string, payload?: unknown) => {
+      const actions = surfaceTemplate.on?.[event]
+      if (actions && actions.length > 0) runEntryActions(actions, payload, pointer([...path, 'template', 'on', event]))
+    }
+    const handler = (event: string): ((payload?: unknown) => void) | undefined => {
+      const actions = surfaceTemplate.on?.[event]
+      if (!actions || actions.length === 0) return undefined
+      return (...args: [payload?: unknown]) => emit(event, ...args)
+    }
     const slotNodes: Record<string, ReactNode> = {}
     for (const slotName of template.slots) {
       const entries = surfaceSlots[slotName] ?? []
       slotNodes[slotName] = entries.length > 0 ? entries.map((entry, index) => renderBlockEntry(entry, slotName, [...path, 'slots', slotName, index])) : null
     }
-    return template.render(parsedTemplateProps.data, slotNodes, opts)
+    return template.render(parsedTemplateProps.data, slotNodes, { ...opts, emit, handler })
   }
 
   const overlay = openOverlayName ? config.overlays?.[openOverlayName] : undefined

@@ -22,11 +22,6 @@ export type Ref = { $mock: string } | { $asset: string } | { $var: string } | { 
 
 const propsRecord = z.record(z.string(), jsonValue)
 
-const surfaceRefSchema = z.strictObject({
-  type: z.string().min(1).meta({ description: '骨架注册表键（如 "secondary"、"sheet"）' }),
-  props: propsRecord.optional().meta({ description: '传给骨架的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用' }),
-})
-
 export const ACTION_NAMES = ['set', 'increment', 'toggle', 'openOverlay', 'closeOverlay', 'toast', 'setState', 'navigate'] as const
 
 export const actionSchema = z.discriminatedUnion('action', [
@@ -77,6 +72,15 @@ export const actionSchema = z.discriminatedUnion('action', [
     .meta({ description: 'navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示"将跳转到 <to>"）' }),
 ])
 
+const surfaceRefSchema = z.strictObject({
+  type: z.string().min(1).meta({ description: '骨架注册表键（如 "secondary"、"sheet"）' }),
+  props: propsRecord.optional().meta({ description: '传给骨架的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用' }),
+  on: z
+    .record(z.string(), z.array(actionSchema))
+    .optional()
+    .meta({ description: '事件名 → 动作列表；骨架 emit 某个事件时按顺序执行对应的动作' }),
+})
+
 /** 楼层实例 id：camelCase（需求 1；`docs/conventions/naming.md` §6："页面变量、状态名、楼层实例 id
  * | camelCase"），如 "estimateSingle"（final-fix D6：此前允许 kebab-case，与命名规范不一致） */
 const CAMEL_CASE_ID = /^[a-z][a-zA-Z0-9]*$/
@@ -89,6 +93,10 @@ export const blockEntrySchema = z.strictObject({
     .meta({ description: '楼层实例 id，页面内（含所有浮层）必须唯一，camelCase（如 "estimateSingle"）' }),
   type: z.string().min(1).meta({ description: '楼层注册表键（如 "ProductGallery"）' }),
   props: propsRecord.optional().meta({ description: '传给楼层的参数；值可以是字面量，也可以是 $mock/$asset/$var 引用' }),
+  visible: z
+    .union([z.boolean(), z.strictObject({ $var: z.string().min(1) })])
+    .optional()
+    .meta({ description: '楼层显隐；可以是布尔字面量，或者 $var 引用' }),
   on: z
     .record(z.string(), z.array(actionSchema))
     .optional()

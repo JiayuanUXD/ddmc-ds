@@ -34,13 +34,9 @@ export const secondaryTemplate = defineTemplate({
     const immersive = props.header === 'immersive'
     const standard = props.header === 'standard'
     const none = props.header === 'none'
-    // 不传 onBack：阶段 1 的骨架契约（共享接口 C）没有给模板传 navigate/host 回调，页面配置也没有
-    // "返回上一页"这个动作可挂（TemplateDef 本来就没有 events/ctx.emit，只有浮层骨架有
-    // ctx.closeOverlay）。曾经用 window.history.back() 冒充一个真正接了线的返回按钮——单文件导出/
-    // 预览环境里通常没有可退回的浏览历史，点了也不会有可见效果，是一个看起来能点、其实是空操作的
-    // 假交互（P1-R11）。不传 onBack 后 NavBar 自己会把返回图标渲染成不可交互的 span（视觉不变），
-    // 等后续阶段真的有"返回"这个页面级动作时再接上（见
-    // packages/ui/src/pressable/rules.md 的规则 b）。
+    const onBack = ctx.handler?.('back')
+    const onCartPress = ctx.handler?.('cart')
+    const onSharePress = ctx.handler?.('share')
     const navBar = !none ? (
       <NavBar
         appearance={immersive ? 'immersive' : 'standard'}
@@ -48,6 +44,9 @@ export const secondaryTemplate = defineTemplate({
         showCart={props.showCart}
         badge={props.badge}
         showShare={props.showShare}
+        onBack={onBack ? () => onBack() : undefined}
+        onCartPress={onCartPress ? () => onCartPress() : undefined}
+        onSharePress={onSharePress ? () => onSharePress() : undefined}
       />
     ) : null
     return (

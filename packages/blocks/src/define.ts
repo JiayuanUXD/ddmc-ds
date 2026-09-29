@@ -149,23 +149,37 @@ export interface TemplateMarkers {
   'data-ddmc-version': string
 }
 
-export interface TemplateDef<S extends ZodRawShape> extends Omit<ContractDef<S>, 'layer' | 'events'> {
+export interface TemplateDef<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly []>
+  extends Omit<ContractDef<S>, 'layer' | 'events'> {
   /** 骨架提供的插槽名，如 secondary: ['content', 'footer']；sheet: ['content'] */
   slots: string[]
+  events?: E
   /**
    * `ctx.markers` 由 `defineTemplate` 注入，骨架作者必须把它 spread 到自己渲染出的、真正包含
    * 可见内容的那个根节点上（有的骨架直接返回一个 div，spread 在那个 div 上；有的骨架包一层会
    * portal 的 ui 组件，需要那个组件本身支持转发 data-* 属性，spread 给它）。
+   * `emit` 与 `handler` 由页面渲染器注入，用于骨架级事件分发（如标题栏返回、购物车、分享）。
    */
   render: (
     props: import('zod').infer<ZodObject<S>>,
     slots: Record<string, ReactNode>,
-    ctx: { closeOverlay?: () => void; markers: TemplateMarkers },
+    ctx: {
+      closeOverlay?: () => void
+      markers: TemplateMarkers
+      emit?: (event: string, payload?: unknown) => void
+      handler?: (event: string) => ((payload?: unknown) => void) | undefined
+    },
   ) => ReactNode
 }
 
 /** 骨架契约：Contract 加上 slots，不含 render */
-export type TemplateContract<S extends ZodRawShape> = Contract<S> & { slots: string[] }
+export type TemplateContract<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly ContractEvent[]> = Omit<
+  Contract<S>,
+  'events'
+> & {
+  slots: string[]
+  events?: E
+}
 /**
  * 完整骨架：契约 + render。对外（页面引擎、demos、测试）的 `render` 签名比 `TemplateDef` 少一个
  * `markers`——那是 `defineTemplate` 内部算好、注入给骨架自己 render 用的，外部调用方不需要
@@ -174,15 +188,25 @@ export type TemplateContract<S extends ZodRawShape> = Contract<S> & { slots: str
  * `render` 同样用方法简写语法，理由与 `Block` 一致（见上方注释）：`Registry.templates` 也是
  * `Record<string, Template<any>>`，需要放进一堆具体 props 形状互不相同的骨架。
  */
-export type Template<S extends ZodRawShape> = TemplateContract<S> & {
-  render(props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: { closeOverlay?: () => void }): ReactNode
+export type Template<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly ContractEvent[]> = TemplateContract<S, E> & {
+  render(
+    props: import('zod').infer<ZodObject<S>>,
+    slots: Record<string, ReactNode>,
+    ctx: {
+      closeOverlay?: () => void
+      emit?: (event: string, payload?: unknown) => void
+      handler?: (event: string) => ((payload?: unknown) => void) | undefined
+    },
+  ): ReactNode
 }
 
 /** 只生成骨架契约（不含 render），供 defineTemplate 与 `contracts.ts` 共用，理由同 defineBlockContract */
-export function defineTemplateContract<S extends ZodRawShape>(def: Omit<TemplateDef<S>, 'render'>): TemplateContract<S> {
-  const { slots, ...contractDef } = def
+export function defineTemplateContract<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
+  def: Omit<TemplateDef<S, E>, 'render'>,
+): TemplateContract<S, E> {
+  const { slots, events, ...contractDef } = def
   const contract = defineContract({ ...contractDef, layer: 'block' })
-  return { ...contract, slots }
+  return { ...contract, slots, events }
 }
 
 /**
@@ -197,15 +221,17 @@ function templateKeyOf(contractName: string): string {
 }
 
 /**
- * 定义一个完整骨架：内部调用 defineContract（layer 固定为 'block'，且不含 events）。
+ * 定义一个完整骨架：内部调用 defineContract（layer 固定为 'block'）。
  * 不外包任何元素——把 `data-ddmc-template`/`data-ddmc-version` 通过 `ctx.markers` 交给骨架自己的
  * `render`，由骨架 spread 到真正渲染可见内容的根节点（见 `TemplateMarkers` 的注释）。
  */
-export function defineTemplate<S extends ZodRawShape>(def: TemplateDef<S>): Template<S> {
+export function defineTemplate<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
+  def: TemplateDef<S, E>,
+): Template<S, E> {
   const { render, ...rest } = def
   const contract = defineTemplateContract(rest)
   const markers: TemplateMarkers = { 'data-ddmc-template': templateKeyOf(contract.name), 'data-ddmc-version': contract.version }
-  const wrappedRender: Template<S>['render'] = (props, slots, ctx) => render(props, slots, { ...ctx, markers })
+  const wrappedRender: Template<S, E>['render'] = (props, slots, ctx) => render(props, slots, { ...ctx, markers })
   return { ...contract, render: wrappedRender }
 }
 
@@ -245,12 +271,7 @@ export function demoBlockContext(id = 'demo', emit: BlockContext['emit'] = () =>
 // `blockDef`/`templateDef` 是两个"顺便做形状校验"的 identity helper：参数类型与 `satisfies` 原来
 // 检查的目标类型一样（漏填必填字段、字段名打错都会在调用处报错），但 `S`/`E` 都是（`blockDef` 的）
 // `const` 类型参数、返回类型直接复用参数类型——字面量因此原样保留，包括 `events` 数组每个元素的
-// 字面量 `name` 与元组形态。两个骨架契约（`secondary`、`sheet`）没有 `events` 字段，`templateDef`
-// 不需要 `const`，但统一用同一种"用函数调用取代 satisfies"写法，8 个楼层与 2 个骨架的
-// `<name>.contract.ts` 风格一致。
-
-/** `<name>.contract.ts` 声明楼层 def 字面量时用它包一层，取代 `satisfies Omit<BlockDef<S,E>,
- * 'render'>`（见上方模块注释）。 */
+// 字面量 `name` 与元组形态。
 export function blockDef<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
   def: Omit<BlockDef<S, E>, 'render'>,
 ): Omit<BlockDef<S, E>, 'render'> {
@@ -258,7 +279,9 @@ export function blockDef<S extends ZodRawShape, const E extends readonly Contrac
 }
 
 /** `<name>.contract.ts` 声明骨架 def 字面量时用它包一层，取代 `satisfies Omit<TemplateDef<S>,
- * 'render'>`（见上方模块注释）。骨架没有 `events`，不需要 `const`。 */
-export function templateDef<S extends ZodRawShape>(def: Omit<TemplateDef<S>, 'render'>): Omit<TemplateDef<S>, 'render'> {
+ * 'render'>`（见上方模块注释）。骨架事件元组保留字面量形态。 */
+export function templateDef<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
+  def: Omit<TemplateDef<S, E>, 'render'>,
+): Omit<TemplateDef<S, E>, 'render'> {
   return def
 }

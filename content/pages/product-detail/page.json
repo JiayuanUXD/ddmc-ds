@@ -3,7 +3,20 @@
   "id": "product-detail",
   "title": "商品详情",
   "dsVersion": "0.1.0",
-  "template": { "type": "secondary", "props": { "header": "immersive" } },
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "immersive",
+      "showCart": true,
+      "showShare": true,
+      "badge": { "type": "count", "count": { "$var": "cartCount" } }
+    },
+    "on": {
+      "back": [{ "action": "navigate", "to": "上一页" }],
+      "share": [{ "action": "toast", "text": "分享功能开发中" }],
+      "cart": [{ "action": "navigate", "to": "购物车" }]
+    }
+  },
   "vars": { "cartCount": 2, "favorited": false },
   "slots": {
     "content": [

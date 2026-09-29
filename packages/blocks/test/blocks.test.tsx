@@ -55,6 +55,11 @@ describe('契约：全部 20 个楼层 + 2 个骨架都能生成 JSON Schema', (
     expect(templates.secondary?.name).toBe('SecondaryTemplate')
     expect(templates.sheet?.name).toBe('SheetTemplate')
   })
+
+  it('SecondaryTemplate 声明 back、cart、share 骨架事件', () => {
+    const eventNames = templates.secondary.events?.map((e) => e.name)
+    expect(eventNames).toEqual(['back', 'cart', 'share'])
+  })
 })
 
 // 契约 v2 需求 2：楼层事件补 payload（按各楼层 rules.md 里写的载荷）。这里直接用每个事件自己的

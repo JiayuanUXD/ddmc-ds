@@ -37,6 +37,8 @@ describe('collectPageIconNames（product-detail）', () => {
     expect(icons).toContain('Right 2') // product-gallery/product-summary/promo-bar/service-bar 都直接用到
     expect(icons).toContain('Calendar') // product-summary
     expect(icons).toContain('Time Circle') // product-summary
+    expect(icons).toContain('Search') // ingredient-nutrition
+    expect(icons).toContain('User') // soul-recipe
   })
 
   it('包含通过组件闭包（ui/biz）间接用到的图标', () => {
@@ -52,9 +54,8 @@ describe('collectPageIconNames（product-detail）', () => {
   })
 
   it('不包含只在 Icon 组件自己 demos 里出现、页面实际不会渲染到的图标', () => {
-    expect(icons).not.toContain('Search')
+    expect(icons).not.toContain('Bell')
     expect(icons).not.toContain('Heart')
-    expect(icons).not.toContain('User')
     expect(icons).not.toContain('Location')
   })
 

@@ -1021,3 +1021,142 @@ describe('E_TOKEN_PATH：tokenKind 字段的取值不是清单里已登记、且
     expect(issue!.path).toBe('/states/bogus/patch/t1/accent')
   })
 })
+
+describe('骨架级事件与动作校验（template.on）', () => {
+  const eventTemplateContract = defineTemplateContract({
+    name: 'EventTemplate',
+    label: '带事件骨架',
+    version: '1.0.0',
+    status: 'draft',
+    summary: '测试夹具：带 back/cart 事件',
+    source: 'packages/page/test/fixtures/event-template',
+    props: z.object({}),
+    slots: ['content'],
+    events: [
+      { name: 'back', label: '点击返回' },
+      { name: 'cart', label: '点击购物车' },
+    ] as const,
+  })
+
+  const templateRegistry: ContractRegistry = {
+    blocks: registry.blocks,
+    templates: { ...registry.templates, eventTemplate: eventTemplateContract },
+  }
+
+  it('合法骨架事件绑定动作通过校验', () => {
+    const issues = validatePage(
+      basePage({
+        template: {
+          type: 'eventTemplate',
+          on: {
+            back: [{ action: 'toast', text: '返回上一页' }],
+            cart: [{ action: 'toast', text: '前往购物车' }],
+          },
+        },
+      }),
+      templateRegistry,
+      content,
+    )
+    expect(issues.filter((i) => i.level === 'error')).toHaveLength(0)
+  })
+
+  it('未知骨架事件报 E_EVENT_UNKNOWN，指出骨架名与可用事件', () => {
+    const issues = validatePage(
+      basePage({
+        template: {
+          type: 'eventTemplate',
+          on: {
+            unknownEvent: [{ action: 'toast', text: '未知事件' }],
+          },
+        },
+      }),
+      templateRegistry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_EVENT_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/template/on/unknownEvent')
+    expect(issue!.message).toContain('带事件骨架')
+    expect(issue!.hint).toContain('back、cart')
+  })
+})
+
+describe('楼层条件显隐校验（entry.visible）', () => {
+  it('字面量布尔值 visible: false / true 通过校验', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [
+            { id: 'c1', type: 'Counter', props: { count: 1 }, visible: false },
+            { id: 'c2', type: 'Counter', props: { count: 2 }, visible: true },
+          ],
+        },
+      }),
+      registry,
+      content,
+    )
+    expect(issues.filter((i) => i.level === 'error')).toHaveLength(0)
+  })
+
+  it('合法布尔变量引用 visible: { $var: "showCounter" } 通过校验', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { showCounter: true },
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1 }, visible: { $var: 'showCounter' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    expect(issues.filter((i) => i.level === 'error')).toHaveLength(0)
+  })
+
+  it('未声明变量引用 visible: { $var: "nonExistent" } 报 E_VAR_UNKNOWN', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1 }, visible: { $var: 'nonExistent' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_VAR_UNKNOWN')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/visible')
+  })
+
+  it('非布尔变量引用 visible: { $var: "count" } 报 E_VAR_TYPE', () => {
+    const issues = validatePage(
+      basePage({
+        vars: { count: 10 },
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1 }, visible: { $var: 'count' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_VAR_TYPE')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/visible')
+    expect(issue!.message).toContain('数字')
+    expect(issue!.message).toContain('不是布尔值')
+  })
+
+  it('非法 visible 格式（如字符串）报 E_SCHEMA', () => {
+    const issues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1 }, visible: 'invalid' as unknown as boolean }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_SCHEMA')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/visible')
+  })
+})

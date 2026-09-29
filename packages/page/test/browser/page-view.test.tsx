@@ -396,3 +396,115 @@ describe('PageView：渲染期间发现的问题在 effect 里上报，按 code+
     expect(screen.getByTestId('issue-codes').element().textContent).toBe('E_BLOCK_UNKNOWN')
   })
 })
+
+describe('PageView：骨架级事件与楼层条件显隐', () => {
+  const navTemplate = defineTemplate({
+    name: 'NavTemplate',
+    label: '导航骨架夹具',
+    version: '1.0.0',
+    status: 'draft',
+    summary: '测试夹具：带返回事件的骨架',
+    source: 'packages/page/test/fixtures/nav-template',
+    props: z.object({}),
+    slots: ['content'],
+    events: [{ name: 'back', label: '点击返回' }] as const,
+    render: (_props, slots, ctx) => {
+      const onBack = ctx.handler?.('back')
+      return (
+        <div {...ctx.markers}>
+          <OptionalPressable onPress={onBack ? () => onBack() : undefined}>骨架返回</OptionalPressable>
+          {slots.content}
+        </div>
+      )
+    },
+  })
+
+  const extendedRegistry: Registry = {
+    ...registry,
+    templates: { ...registry.templates, navTemplate },
+  }
+
+  it('点击骨架内绑定的事件触发 template.on 对应的动作流', async () => {
+    const navConfig: PageConfig = {
+      id: 'nav-fixture-page',
+      title: '测试骨架事件',
+      dsVersion: '1.0.0',
+      template: {
+        type: 'navTemplate',
+        on: {
+          back: [{ action: 'set', var: 'count', value: 99 }],
+        },
+      },
+      vars: { count: 0 },
+      slots: {
+        content: [
+          { id: 'counter', type: 'CounterFixture', props: { count: { $var: 'count' } } },
+        ],
+      },
+    }
+
+    const screen = await render(<PageView config={navConfig} registry={extendedRegistry} content={content} />)
+    await expect.element(screen.getByText('counter: count 0')).toBeInTheDocument()
+
+    // 点击骨架上的返回按钮，触发 set count 为 99
+    await screen.getByText('骨架返回').click()
+    await expect.element(screen.getByText('counter: count 99')).toBeInTheDocument()
+  })
+
+  it('楼层配置 visible: false 时不渲染该楼层', async () => {
+    const hiddenConfig: PageConfig = {
+      id: 'hidden-fixture-page',
+      title: '测试静态显隐',
+      dsVersion: '1.0.0',
+      template: { type: 'page' },
+      slots: {
+        content: [
+          { id: 'visibleBlock', type: 'ButtonFixture', props: { label: '可见楼层' } },
+          { id: 'hiddenBlock', type: 'ButtonFixture', props: { label: '隐藏楼层' }, visible: false },
+        ],
+      },
+    }
+
+    const screen = await render(<PageView config={hiddenConfig} registry={registry} content={content} />)
+    await expect.element(screen.getByText('可见楼层')).toBeInTheDocument()
+    expect(screen.getByText('隐藏楼层').elements()).toHaveLength(0)
+  })
+
+  it('楼层配置 visible: { $var: "showBlock" } 时根据变量动态显隐', async () => {
+    const dynamicConfig: PageConfig = {
+      id: 'dynamic-fixture-page',
+      title: '测试动态显隐',
+      dsVersion: '1.0.0',
+      template: { type: 'page' },
+      vars: { showBlock: false },
+      slots: {
+        content: [
+          {
+            id: 'toggleBtn',
+            type: 'ButtonFixture',
+            props: { label: '切换显隐' },
+            on: { press: [{ action: 'toggle', var: 'showBlock' }] },
+          },
+          {
+            id: 'condBlock',
+            type: 'ButtonFixture',
+            props: { label: '条件展示内容' },
+            visible: { $var: 'showBlock' },
+          },
+        ],
+      },
+    }
+
+    const screen = await render(<PageView config={dynamicConfig} registry={registry} content={content} />)
+    // 初始状态 showBlock 为 false，内容不出现
+    expect(screen.getByText('条件展示内容').elements()).toHaveLength(0)
+
+    // 点击切换显隐，toggle showBlock 为 true
+    await screen.getByText('切换显隐').click()
+    await expect.element(screen.getByText('条件展示内容')).toBeInTheDocument()
+
+    // 再次点击切换显隐，toggle showBlock 为 false
+    await screen.getByText('切换显隐').click()
+    expect(screen.getByText('条件展示内容').elements()).toHaveLength(0)
+  })
+})

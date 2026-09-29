@@ -185,3 +185,61 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 })
+
+describe('导出 home（单文件 HTML）', () => {
+  let outDir: string
+  let fileUrl: string
+  let fileSize: number
+  let result: PageBuildResult
+  let browser: Browser
+
+  beforeAll(async () => {
+    outDir = mkdtempSync(join(tmpdir(), 'ddmc-export-home-test-'))
+    result = await buildPage(REPO_ROOT, APP_ROOT, 'home', outDir)
+    fileSize = statSync(result.file).size
+    fileUrl = pathToFileURL(result.file).href
+    browser = await chromium.launch({ headless: true })
+  })
+
+  afterAll(async () => {
+    await browser?.close()
+    rmSync(outDir, { recursive: true, force: true })
+  })
+
+  it('产物是单个文件且小于 2 MB 预算', () => {
+    expect(fileSize).toBeGreaterThan(0)
+    expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it('打印了本页图标子集的数量，且远小于全量 199 个', () => {
+    expect(result.iconCount).toBeGreaterThan(0)
+    expect(result.iconCount).toBeLessThan(60)
+  })
+
+  it('能找到首页各核心楼层 [data-ddmc-block="HomeHeader"] 与 [data-ddmc-block="HomeTodayFrenzy"]', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      const header = page.locator('[data-ddmc-block="HomeHeader"]')
+      await header.waitFor({ state: 'visible' })
+      expect(await header.isVisible()).toBe(true)
+
+      const frenzy = page.locator('[data-ddmc-block="HomeTodayFrenzy"]')
+      await frenzy.waitFor({ state: 'visible' })
+      expect(await frenzy.isVisible()).toBe(true)
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('全页没有缺失图标标记（零个 data-ddmc-icon-missing）', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator('[data-ddmc-block="HomeHeader"]').waitFor({ state: 'visible' })
+      expect(await countMissingIcons(page)).toBe(0)
+    } finally {
+      await page.close()
+    }
+  })
+})

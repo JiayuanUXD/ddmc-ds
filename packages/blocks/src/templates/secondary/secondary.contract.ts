@@ -27,6 +27,11 @@ export const secondaryDef = templateDef({
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142893' },
   props: secondaryProps,
   slots: ['content', 'footer'],
+  events: [
+    { name: 'back', label: '点击返回' },
+    { name: 'cart', label: '点击购物车' },
+    { name: 'share', label: '点击分享' },
+  ] as const,
   variants: [
     { name: 'immersive', label: '沉浸式（商详主图场景，默认）', props: { header: 'immersive', showCart: true, showShare: true } },
     { name: 'standard', label: '标准（白底标题栏）', props: { header: 'standard', title: '商品详情', showCart: true, showShare: true } },
