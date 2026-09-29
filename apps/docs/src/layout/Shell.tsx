@@ -11,7 +11,7 @@ export interface ShellProps {
 
 export function Shell({ children }: ShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-page">
+    <div className="flex min-h-screen flex-col docs-bg-muted">
       <TopNav />
       <div className="flex flex-1 items-stretch">
         <Sidebar />

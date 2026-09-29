@@ -32,28 +32,28 @@ export function PropsTable({ schema }: { schema: PropsTableSchema }) {
   const entries = Object.entries(properties)
 
   if (entries.length === 0) {
-    return <p className="type-standard-14 text-secondary">该组件没有参数。</p>
+    return <p className="type-standard-14 docs-fg-muted">该组件没有参数。</p>
   }
 
   return (
     <table className="w-full border-collapse">
       <thead>
-        <tr className="border-b border-default text-left">
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">参数名</th>
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">中文名</th>
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">类型</th>
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">必填</th>
-          <th className="py-8 type-standard-12 text-tertiary">说明</th>
+        <tr className="border-b docs-border text-left">
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">参数名</th>
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">中文名</th>
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">类型</th>
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">必填</th>
+          <th className="py-8 type-standard-12 docs-fg-subtle">说明</th>
         </tr>
       </thead>
       <tbody>
         {entries.map(([key, prop]) => (
-          <tr key={key} className="border-b border-subtle align-top">
-            <td className="py-8 pr-16 type-standard-12 text-primary">{key}</td>
-            <td className="py-8 pr-16 type-standard-12 text-primary">{prop.label ?? '—'}</td>
-            <td className="py-8 pr-16 type-standard-12 text-secondary">{describeType(prop)}</td>
-            <td className="py-8 pr-16 type-standard-12 text-secondary">{required.has(key) ? '是' : '否'}</td>
-            <td className="py-8 type-standard-12 text-secondary">{prop.description ?? ''}</td>
+          <tr key={key} className="border-b docs-border align-top">
+            <td className="py-8 pr-16 type-standard-12 docs-fg">{key}</td>
+            <td className="py-8 pr-16 type-standard-12 docs-fg">{prop.label ?? '—'}</td>
+            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{describeType(prop)}</td>
+            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{required.has(key) ? '是' : '否'}</td>
+            <td className="py-8 type-standard-12 docs-fg-muted">{prop.description ?? ''}</td>
           </tr>
         ))}
       </tbody>
@@ -77,20 +77,20 @@ export function EventLikeTable({ items }: { items: readonly (ContractCallback | 
   return (
     <table className="w-full border-collapse">
       <thead>
-        <tr className="border-b border-default text-left">
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">英文名</th>
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">中文名</th>
-          <th className="py-8 pr-16 type-standard-12 text-tertiary">载荷字段</th>
-          <th className="py-8 type-standard-12 text-tertiary">说明</th>
+        <tr className="border-b docs-border text-left">
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">英文名</th>
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">中文名</th>
+          <th className="py-8 pr-16 type-standard-12 docs-fg-subtle">载荷字段</th>
+          <th className="py-8 type-standard-12 docs-fg-subtle">说明</th>
         </tr>
       </thead>
       <tbody>
         {items.map((item) => (
-          <tr key={item.name} className="border-b border-subtle align-top">
-            <td className="py-8 pr-16 type-standard-12 text-primary">{item.name}</td>
-            <td className="py-8 pr-16 type-standard-12 text-primary">{item.label}</td>
-            <td className="py-8 pr-16 type-standard-12 text-secondary">{payloadFieldsOf(item)}</td>
-            <td className="py-8 type-standard-12 text-secondary">{item.description ?? ''}</td>
+          <tr key={item.name} className="border-b docs-border align-top">
+            <td className="py-8 pr-16 type-standard-12 docs-fg">{item.name}</td>
+            <td className="py-8 pr-16 type-standard-12 docs-fg">{item.label}</td>
+            <td className="py-8 pr-16 type-standard-12 docs-fg-muted">{payloadFieldsOf(item)}</td>
+            <td className="py-8 type-standard-12 docs-fg-muted">{item.description ?? ''}</td>
           </tr>
         ))}
       </tbody>

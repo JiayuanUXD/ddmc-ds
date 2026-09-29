@@ -31,7 +31,7 @@ export function TokensPage() {
   return (
     <div className="flex flex-col gap-24">
       <div className="flex flex-wrap items-center justify-between gap-16">
-        <h1 className="type-header-24 text-primary">设计变量 · {label ?? '未知类别'}</h1>
+        <h1 className="type-header-24 docs-fg">设计变量 · {label ?? '未知类别'}</h1>
         {!isCoverage && <TokenSearch query={query} onQueryChange={setQuery} />}
       </div>
 
@@ -52,7 +52,7 @@ export function TokensPage() {
           {category === 'layout' && <LayoutScale />}
           {category === 'component' && <ComponentTokens />}
           {category === 'coverage' && <CoveragePage report={latestCoverage} exceptions={acceptedExceptions} />}
-          {!label && <p className="type-standard-14 text-secondary">未找到「{category}」这个设计变量类别。</p>}
+          {!label && <p className="type-standard-14 docs-fg-muted">未找到「{category}」这个设计变量类别。</p>}
         </>
       )}
     </div>

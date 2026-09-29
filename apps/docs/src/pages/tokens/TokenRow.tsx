@@ -42,11 +42,11 @@ function CopyButton({ text }: { text: string }) {
     <Pressable
       onPress={handleCopy}
       aria-label={`复制 ${text}`}
-      className="inline-flex w-fit items-center gap-4 rounded-4 border border-default bg-card px-6 py-2 type-standard-11 text-secondary"
+      className="inline-flex w-fit items-center gap-4 rounded-4 border docs-border docs-bg-surface px-6 py-2 type-standard-11 docs-fg-muted"
     >
       <code className="break-all">{text}</code>
-      <Icon name="Copy" size={12} className="icon-tertiary" />
-      {copied && <span className="text-brand">已复制</span>}
+      <Icon name="Copy" size={12} className="docs-fg-subtle" />
+      {copied && <span className="docs-fg-accent">已复制</span>}
     </Pressable>
   )
 }
@@ -54,8 +54,8 @@ function CopyButton({ text }: { text: string }) {
 function ProvisionalBadge({ token }: { token: TokenEntry }) {
   return (
     <>
-      {token.provisional && <span className="w-fit rounded-4 bg-status-warning px-6 py-1 type-standard-11 text-inverse">暂定</span>}
-      {token.deprecated && <span className="w-fit rounded-4 bg-status-error px-6 py-1 type-standard-11 text-inverse">已弃用</span>}
+      {token.provisional && <span className="w-fit rounded-4 bg-status-warning px-6 py-1 type-standard-11 docs-fg-on-accent">暂定</span>}
+      {token.deprecated && <span className="w-fit rounded-4 bg-status-error px-6 py-1 type-standard-11 docs-fg-on-accent">已弃用</span>}
     </>
   )
 }
@@ -70,21 +70,21 @@ function UsageSection({ token, manifestAvailable, usersOfToken }: UsageSectionPr
   const usage = usersOfToken(token.path)
   return (
     <div>
-      <div className="mb-4 type-standard-11 text-tertiary">使用它的组件与楼层</div>
+      <div className="mb-4 type-standard-11 docs-fg-subtle">使用它的组件与楼层</div>
       {!manifestAvailable ? (
-        <p className="type-standard-12 text-secondary">
+        <p className="type-standard-12 docs-fg-muted">
           尚未生成组件/楼层清单，请先运行 <code>pnpm manifest</code>。
         </p>
       ) : usage && usage.length > 0 ? (
         <ul className="flex flex-wrap gap-8">
           {usage.map((u) => (
-            <li key={u.name} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+            <li key={u.name} className="rounded-4 border docs-border px-9 py-4 type-standard-12 docs-fg-muted">
               {u.label}（{u.name}）
             </li>
           ))}
         </ul>
       ) : (
-        <p className="type-standard-12 text-secondary">未检测到使用这个变量的组件/楼层。</p>
+        <p className="type-standard-12 docs-fg-muted">未检测到使用这个变量的组件/楼层。</p>
       )}
     </div>
   )
@@ -100,27 +100,27 @@ function CensusEvidenceSection({ token, hasCoverageData, censusEvidenceFor }: Ce
   const evidence = censusEvidenceFor(token.path)
   return (
     <div>
-      <div className="mb-4 type-standard-11 text-tertiary">普查证据</div>
+      <div className="mb-4 type-standard-11 docs-fg-subtle">普查证据</div>
       {!hasCoverageData ? (
-        <p className="type-standard-12 text-secondary">
+        <p className="type-standard-12 docs-fg-muted">
           尚未生成普查覆盖率数据，请先运行 <code>pnpm census proxy && pnpm tokens:coverage</code>。
         </p>
       ) : evidence ? (
         <div className="flex flex-col gap-4">
-          <p className="type-standard-12 text-secondary">普查命中 {evidence.count} 次</p>
+          <p className="type-standard-12 docs-fg-muted">普查命中 {evidence.count} 次</p>
           <ul className="flex flex-col gap-2">
             {evidence.entries
               .flatMap((e) => e.samples)
               .slice(0, 3)
               .map((s, i) => (
-                <li key={i} className="type-standard-11 text-tertiary">
+                <li key={i} className="type-standard-11 docs-fg-subtle">
                   {s.source} · {s.ref}
                 </li>
               ))}
           </ul>
         </div>
       ) : (
-        <p className="type-standard-12 text-secondary">这次普查没有取值命中这个变量。</p>
+        <p className="type-standard-12 docs-fg-muted">这次普查没有取值命中这个变量。</p>
       )}
     </div>
   )
@@ -159,43 +159,43 @@ export function TokenRow({
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div id={`token-${token.path}`} className="flex flex-col gap-12 border-b border-subtle py-16">
+    <div id={`token-${token.path}`} className="flex flex-col gap-12 border-b docs-border py-16">
       <div className="flex flex-wrap items-start gap-16">
         <div className="flex shrink-0 items-center justify-center">{preview}</div>
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="flex flex-wrap items-center gap-8">
-            <span className="type-standard-12 text-primary">{token.label}</span>
+            <span className="type-standard-12 docs-fg">{token.label}</span>
             <ProvisionalBadge token={token} />
           </div>
-          <div className="break-all type-standard-11 text-tertiary">{token.path}</div>
-          <div className="type-standard-12 text-secondary">{formatTokenValue(token)}</div>
-          {note && <div className="type-standard-11 text-tertiary">{note}</div>}
+          <div className="break-all type-standard-11 docs-fg-subtle">{token.path}</div>
+          <div className="type-standard-12 docs-fg-muted">{formatTokenValue(token)}</div>
+          {note && <div className="type-standard-11 docs-fg-subtle">{note}</div>}
           {token.deprecated && (
-            <div className="type-standard-11 text-tertiary">
+            <div className="type-standard-11 docs-fg-subtle">
               已弃用，替代变量：{token.deprecated.replacedBy}（自 {token.deprecated.since}）
             </div>
           )}
         </div>
-        <Pressable onPress={() => setExpanded((v) => !v)} aria-expanded={expanded} className="shrink-0 type-standard-12 text-brand">
+        <Pressable onPress={() => setExpanded((v) => !v)} aria-expanded={expanded} className="shrink-0 type-standard-12 docs-fg-accent">
           {expanded ? '收起详情' : '详情'}
         </Pressable>
       </div>
       {expanded && (
-        <div className="flex flex-col gap-12 rounded-8 bg-page p-12">
+        <div className="flex flex-col gap-12 rounded-8 docs-bg-muted p-12">
           <div className="flex flex-wrap items-center gap-8">
-            <span className="type-standard-11 text-tertiary">CSS 变量</span>
+            <span className="type-standard-11 docs-fg-subtle">CSS 变量</span>
             <CopyButton text={`var(${token.cssVar})`} />
           </div>
           {token.utilities && token.utilities.length > 0 && (
             <div className="flex flex-wrap items-center gap-8">
-              <span className="type-standard-11 text-tertiary">工具类</span>
+              <span className="type-standard-11 docs-fg-subtle">工具类</span>
               {token.utilities.map((u) => (
                 <CopyButton key={u} text={u} />
               ))}
             </div>
           )}
-          <div className="type-standard-11 text-tertiary">Figma 路径：{token.figmaPath}</div>
-          {token.description && <p className="type-standard-12 text-secondary">{token.description}</p>}
+          <div className="type-standard-11 docs-fg-subtle">Figma 路径：{token.figmaPath}</div>
+          {token.description && <p className="type-standard-12 docs-fg-muted">{token.description}</p>}
           <UsageSection token={token} manifestAvailable={manifestAvailable} usersOfToken={usersOfToken} />
           <CensusEvidenceSection token={token} hasCoverageData={hasCoverageData} censusEvidenceFor={censusEvidenceFor} />
         </div>

@@ -20,7 +20,7 @@ const PagePreview = lazy(() => import('./pages/pages/PagePreview.js').then((m) =
 const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) => ({ default: m.TokensPage })))
 
 function RouteFallback() {
-  return <p className="type-standard-14 text-secondary">加载中…</p>
+  return <p className="type-standard-14 docs-fg-muted">加载中…</p>
 }
 
 function OverviewPage() {
@@ -29,26 +29,26 @@ function OverviewPage() {
 
   return (
     <div className="flex flex-col gap-16">
-      <h1 className="type-header-24 text-primary">叮咚设计系统</h1>
-      <p className="type-standard-14 text-secondary">
+      <h1 className="type-header-24 docs-fg">叮咚设计系统</h1>
+      <p className="type-standard-14 docs-fg-muted">
         叮咚买菜移动端设计系统文档站：设计变量、契约驱动的组件与楼层（带示例预览）、页面预览。
       </p>
       <ul className="flex flex-col gap-8">
         <li>
-          <Link className="type-standard-14 text-brand" to="/tokens/color">
+          <Link className="type-standard-14 docs-fg-accent" to="/tokens/color">
             浏览设计变量
           </Link>
         </li>
         {firstContract && (
           <li>
-            <Link className="type-standard-14 text-brand" to={`/components/${firstContract.name}`}>
+            <Link className="type-standard-14 docs-fg-accent" to={`/components/${firstContract.name}`}>
               浏览组件
             </Link>
           </li>
         )}
         {firstPage && (
           <li>
-            <Link className="type-standard-14 text-brand" to={`/pages/${firstPage.id}`}>
+            <Link className="type-standard-14 docs-fg-accent" to={`/pages/${firstPage.id}`}>
               预览页面
             </Link>
           </li>
@@ -59,7 +59,7 @@ function OverviewPage() {
 }
 
 function NotFoundPage() {
-  return <p className="type-standard-14 text-secondary">没有找到这个页面。</p>
+  return <p className="type-standard-14 docs-fg-muted">没有找到这个页面。</p>
 }
 
 /** 套一层 Suspense 再套 Shell：懒加载的正文组件在下载/解析完成前，外壳（导航、侧边栏）已经

@@ -19,7 +19,7 @@ export function ZIndexScale() {
             token={t}
             preview={
               <div className="flex h-72 w-16 items-end">
-                <div className="w-16 rounded-4 bg-brand" style={{ height: rankSize ? `var(${rankSize.cssVar})` : undefined }} />
+                <div className="w-16 rounded-4 docs-bg-accent" style={{ height: rankSize ? `var(${rankSize.cssVar})` : undefined }} />
               </div>
             }
           />

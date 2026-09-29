@@ -8,7 +8,7 @@ import { colorTokens, gradientTokens, groupByLabelPrefix } from '../../data/toke
 import { TokenRow } from './TokenRow.js'
 
 function ColorSwatch({ token }: { token: TokenEntry }) {
-  return <div className="h-44 w-44 rounded-12 border border-default" style={{ background: `var(${token.cssVar})` }} />
+  return <div className="h-44 w-44 rounded-12 border docs-border" style={{ background: `var(${token.cssVar})` }} />
 }
 
 function ColorGroups({ tokens }: { tokens: TokenEntry[] }) {
@@ -16,7 +16,7 @@ function ColorGroups({ tokens }: { tokens: TokenEntry[] }) {
     <div className="flex flex-col gap-16">
       {groupByLabelPrefix(tokens).map(([group, list]) => (
         <div key={group}>
-          <div className="mb-4 type-standard-12 text-tertiary">{group}</div>
+          <div className="mb-4 type-standard-12 docs-fg-subtle">{group}</div>
           <div className="flex flex-col">
             {list.map((t) => (
               <TokenRow key={t.path} token={t} preview={<ColorSwatch token={t} />} />
@@ -35,11 +35,11 @@ export function ColorPalette() {
   return (
     <div className="flex flex-col gap-32">
       <section>
-        <h2 className="mb-16 type-header-18 text-primary">语义色</h2>
+        <h2 className="mb-16 type-header-18 docs-fg">语义色</h2>
         <ColorGroups tokens={semantic} />
       </section>
       <section>
-        <h2 className="mb-16 type-header-18 text-primary">渐变</h2>
+        <h2 className="mb-16 type-header-18 docs-fg">渐变</h2>
         <div className="flex flex-col">
           {gradientTokens.map((t) => (
             <TokenRow key={t.path} token={t} preview={<ColorSwatch token={t} />} />
@@ -47,8 +47,8 @@ export function ColorPalette() {
         </div>
       </section>
       <section>
-        <h2 className="mb-16 type-header-18 text-primary">原始色板</h2>
-        <p className="mb-16 type-standard-12 text-tertiary">语义色在实现里引用这些原始值；业务代码不应直接使用原始色板。</p>
+        <h2 className="mb-16 type-header-18 docs-fg">原始色板</h2>
+        <p className="mb-16 type-standard-12 docs-fg-subtle">语义色在实现里引用这些原始值；业务代码不应直接使用原始色板。</p>
         <ColorGroups tokens={primitive} />
       </section>
     </div>

@@ -89,7 +89,7 @@ export function ComponentPage() {
   }, [nav?.name, activeDemo?.name])
 
   if (!nav) {
-    return <p className="type-standard-14 text-secondary">未找到组件「{name}」。</p>
+    return <p className="type-standard-14 docs-fg-muted">未找到组件「{name}」。</p>
   }
 
   const usedTokens = usedTokensFor(nav.name)
@@ -104,23 +104,23 @@ export function ComponentPage() {
     <div className="flex flex-col gap-32">
       <header>
         <div className="flex flex-wrap items-center gap-12">
-          <h1 className="type-header-24 text-primary">{nav.label}</h1>
-          <span className="type-standard-11 text-tertiary">{nav.name}</span>
-          <span className="w-fit rounded-4 bg-brand-subtle px-6 py-2 type-standard-11 text-brand">{STATUS_LABELS[nav.status] ?? nav.status}</span>
+          <h1 className="type-header-24 docs-fg">{nav.label}</h1>
+          <span className="type-standard-11 docs-fg-subtle">{nav.name}</span>
+          <span className="w-fit rounded-4 docs-bg-accent-subtle px-6 py-2 type-standard-11 docs-fg-accent">{STATUS_LABELS[nav.status] ?? nav.status}</span>
         </div>
-        <p className="mt-8 type-standard-14 text-secondary">{nav.summary}</p>
+        <p className="mt-8 type-standard-14 docs-fg-muted">{nav.summary}</p>
       </header>
 
       {!detail ? (
-        <p className="type-standard-14 text-secondary">加载中…</p>
+        <p className="type-standard-14 docs-fg-muted">加载中…</p>
       ) : (
         <>
           {detail.contract?.variants && detail.contract.variants.length > 0 && (
             <section>
-              <h2 className="mb-12 type-header-18 text-primary">变体</h2>
+              <h2 className="mb-12 type-header-18 docs-fg">变体</h2>
               <ul className="flex flex-wrap gap-8">
                 {detail.contract.variants.map((v) => (
-                  <li key={v.name} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                  <li key={v.name} className="rounded-4 border docs-border px-9 py-4 type-standard-12 docs-fg-muted">
                     {v.label}
                   </li>
                 ))}
@@ -130,12 +130,12 @@ export function ComponentPage() {
 
           {detail.contract?.states && detail.contract.states.length > 0 && (
             <section>
-              <h2 className="mb-12 type-header-18 text-primary">状态</h2>
+              <h2 className="mb-12 type-header-18 docs-fg">状态</h2>
               {/* 状态显示中文名，英文名作为次要信息（阶段 3 任务 2 需求 3）——与下方「用到的设计变量」
                   一节「{t.label}（{t.path}）」是同一种"中文名在前、英文标识符括注在后"的展示约定。 */}
               <ul className="flex flex-wrap gap-8">
                 {detail.contract.states.map((s) => (
-                  <li key={s.name} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                  <li key={s.name} className="rounded-4 border docs-border px-9 py-4 type-standard-12 docs-fg-muted">
                     {s.label}（{s.name}）
                   </li>
                 ))}
@@ -144,9 +144,9 @@ export function ComponentPage() {
           )}
 
           <section>
-            <h2 className="mb-12 type-header-18 text-primary">示例</h2>
+            <h2 className="mb-12 type-header-18 docs-fg">示例</h2>
             {demos.length === 0 ? (
-              <p className="type-standard-14 text-secondary">该组件暂无示例。</p>
+              <p className="type-standard-14 docs-fg-muted">该组件暂无示例。</p>
             ) : (
               <div className="flex flex-col gap-12">
                 <div className="flex flex-wrap gap-8">
@@ -157,8 +157,8 @@ export function ComponentPage() {
                       aria-pressed={i === demoIndex}
                       className={
                         i === demoIndex
-                          ? 'w-fit rounded-4 bg-brand px-9 py-4 type-standard-12 text-inverse'
-                          : 'w-fit rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary'
+                          ? 'w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent'
+                          : 'w-fit rounded-4 border docs-border px-9 py-4 type-standard-12 docs-fg-muted'
                       }
                     >
                       {d.label}
@@ -175,7 +175,7 @@ export function ComponentPage() {
                       height: previewHeight,
                       minHeight: isTemplate ? undefined : vars.docs.componentPreviewMinHeight,
                     }}
-                    className="rounded-12 border border-default"
+                    className="rounded-12 border docs-border"
                   />
                 )}
               </div>
@@ -190,55 +190,55 @@ export function ComponentPage() {
               执行——其它组件页的这段 JSX 完全不渲染，不会触发这两个 chunk 的网络请求。 */}
           {nav.name === 'Icon' && (
             <section>
-              <h2 className="mb-12 type-header-18 text-primary">全部图标</h2>
+              <h2 className="mb-12 type-header-18 docs-fg">全部图标</h2>
               <IconGallery />
             </section>
           )}
 
           <section>
-            <h2 className="mb-12 type-header-18 text-primary">参数</h2>
+            <h2 className="mb-12 type-header-18 docs-fg">参数</h2>
             <PropsTable schema={(detail.contract?.jsonSchema ?? {}) as PropsTableSchema} />
           </section>
 
           {detail.contract?.callbacks && detail.contract.callbacks.length > 0 && (
             <section>
-              <h2 className="mb-12 type-header-18 text-primary">回调</h2>
+              <h2 className="mb-12 type-header-18 docs-fg">回调</h2>
               <EventLikeTable items={detail.contract.callbacks} />
             </section>
           )}
 
           {detail.contract?.events && detail.contract.events.length > 0 && (
             <section>
-              <h2 className="mb-12 type-header-18 text-primary">事件</h2>
+              <h2 className="mb-12 type-header-18 docs-fg">事件</h2>
               <EventLikeTable items={detail.contract.events} />
             </section>
           )}
 
           <section>
-            <h2 className="mb-12 type-header-18 text-primary">使用规则</h2>
+            <h2 className="mb-12 type-header-18 docs-fg">使用规则</h2>
             {rulesHtml ? (
               <div className="markdown-body" dangerouslySetInnerHTML={{ __html: rulesHtml }} />
             ) : (
-              <p className="type-standard-14 text-secondary">该组件暂无使用规则文档。</p>
+              <p className="type-standard-14 docs-fg-muted">该组件暂无使用规则文档。</p>
             )}
           </section>
 
           <section>
-            <h2 className="mb-12 type-header-18 text-primary">用到的设计变量</h2>
+            <h2 className="mb-12 type-header-18 docs-fg">用到的设计变量</h2>
             {!manifestAvailable ? (
-              <p className="type-standard-14 text-secondary">
+              <p className="type-standard-14 docs-fg-muted">
                 尚未生成设计变量使用清单，请先运行 <code>pnpm manifest</code>。
               </p>
             ) : usedTokens && usedTokens.length > 0 ? (
               <ul className="flex flex-wrap gap-8">
                 {usedTokens.map((t) => (
-                  <li key={t.path} className="rounded-4 border border-default px-9 py-4 type-standard-12 text-secondary">
+                  <li key={t.path} className="rounded-4 border docs-border px-9 py-4 type-standard-12 docs-fg-muted">
                     {t.label}（{t.path}）
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="type-standard-14 text-secondary">未检测到用到的设计变量。</p>
+              <p className="type-standard-14 docs-fg-muted">未检测到用到的设计变量。</p>
             )}
           </section>
         </>

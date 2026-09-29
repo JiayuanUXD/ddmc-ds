@@ -18,14 +18,14 @@ function ComponentTokenPreview({ token }: { token: TokenEntry }) {
   switch (token.type) {
     case 'color':
     case 'gradient':
-      return <div className="h-44 w-44 rounded-12 border border-default" style={{ background: `var(${token.cssVar})` }} />
+      return <div className="h-44 w-44 rounded-12 border docs-border" style={{ background: `var(${token.cssVar})` }} />
     case 'shadow':
-      return <div className="h-44 w-44 rounded-12 bg-card" style={{ boxShadow: `var(${token.cssVar})` }} />
+      return <div className="h-44 w-44 rounded-12 docs-bg-surface" style={{ boxShadow: `var(${token.cssVar})` }} />
     case 'typography': {
       const v = token.value as TypographyValue
       return (
         <div
-          className="text-primary"
+          className="docs-fg"
           style={{ font: `var(${token.cssVar})`, letterSpacing: v.letterSpacing ? `var(${token.cssVar}-letter-spacing)` : undefined }}
         >
           叮咚 Aa
@@ -33,7 +33,7 @@ function ComponentTokenPreview({ token }: { token: TokenEntry }) {
       )
     }
     case 'dimension':
-      return <div className="h-16 rounded-4 bg-brand" style={{ width: `var(${token.cssVar})` }} />
+      return <div className="h-16 rounded-4 docs-bg-accent" style={{ width: `var(${token.cssVar})` }} />
     default:
       // number（旋转角度/透明度比例/高度比例等无单位系数）：塞进任何 CSS 长度/颜色属性都没有意义，
       // 取值本身已经在行内的「取值」文字里，这里只留一个占位，与 RadiusShadow.tsx 里
@@ -43,12 +43,12 @@ function ComponentTokenPreview({ token }: { token: TokenEntry }) {
 }
 
 function MigratedBadge() {
-  return <span className="w-fit shrink-0 rounded-4 bg-status-success px-6 py-1 type-standard-11 text-inverse">已迁移</span>
+  return <span className="w-fit shrink-0 rounded-4 bg-status-success px-6 py-1 type-standard-11 docs-fg-on-accent">已迁移</span>
 }
 
 function PendingBadge({ plannedComponent }: { plannedComponent: ComponentTokenGroup['plannedComponent'] }) {
   return (
-    <span className="w-fit shrink-0 rounded-4 bg-status-info px-6 py-1 type-standard-11 text-inverse">
+    <span className="w-fit shrink-0 rounded-4 bg-status-info px-6 py-1 type-standard-11 docs-fg-on-accent">
       待迁移{plannedComponent ? `（阶段 ${plannedComponent.phase}）` : ''}
     </span>
   )
@@ -58,14 +58,14 @@ function ComponentGroup({ group }: { group: ComponentTokenGroup }) {
   return (
     <section>
       <div className="mb-16 flex flex-wrap items-center gap-8">
-        <h2 className="type-header-18 text-primary">
+        <h2 className="type-header-18 docs-fg">
           {group.kebabName}
-          {group.chineseLabel && <span className="text-secondary">（{group.chineseLabel}）</span>}
-          {group.plannedComponent && <span className="text-secondary">（规划为 {group.plannedComponent.name}）</span>}
+          {group.chineseLabel && <span className="docs-fg-muted">（{group.chineseLabel}）</span>}
+          {group.plannedComponent && <span className="docs-fg-muted">（规划为 {group.plannedComponent.name}）</span>}
         </h2>
         {group.contractName ? <MigratedBadge /> : <PendingBadge plannedComponent={group.plannedComponent} />}
         {group.contractName && (
-          <Link className="type-standard-12 text-brand" to={`/components/${group.contractName}`}>
+          <Link className="type-standard-12 docs-fg-accent" to={`/components/${group.contractName}`}>
             查看组件页
           </Link>
         )}
@@ -83,7 +83,7 @@ export function ComponentTokens() {
   const groups = componentTokenGroups()
   return (
     <div className="flex flex-col gap-32">
-      <p className="type-standard-12 text-tertiary">
+      <p className="type-standard-12 docs-fg-subtle">
         按组件分组的组件值（tier: component），含还没有迁移到新组件库的组件——「待迁移」组件的变量是按普查证据提前登记，供迁移时直接使用，不是凭空发明。
       </p>
       {groups.map((g) => (

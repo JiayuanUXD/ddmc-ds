@@ -13,9 +13,9 @@ export function SizeScale() {
   const sorted = [...sizeTokens].sort((a, b) => pxValue(a.value) - pxValue(b.value))
   return (
     <div className="flex flex-col gap-16">
-      <p className="type-standard-12 text-tertiary">
+      <p className="type-standard-12 docs-fg-subtle">
         尺寸阶梯是像素原始值（`dimension.*`）的别名，原始阶梯见
-        <Link className="text-brand" to="/tokens/spacing">
+        <Link className="docs-fg-accent" to="/tokens/spacing">
           间距页的「原始值」一节
         </Link>
         。
@@ -25,7 +25,7 @@ export function SizeScale() {
           <TokenRow
             key={t.path}
             token={t}
-            preview={<div className="rounded-4 bg-brand" style={{ width: `var(${t.cssVar})`, height: `var(${t.cssVar})` }} />}
+            preview={<div className="rounded-4 docs-bg-accent" style={{ width: `var(${t.cssVar})`, height: `var(${t.cssVar})` }} />}
           />
         ))}
       </div>

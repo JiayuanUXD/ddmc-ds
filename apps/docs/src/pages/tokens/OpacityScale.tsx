@@ -10,7 +10,7 @@ export function OpacityScale() {
         <TokenRow
           key={t.path}
           token={t}
-          preview={<div className="h-44 w-44 rounded-12 bg-brand" style={{ opacity: `var(${t.cssVar})` }} />}
+          preview={<div className="h-44 w-44 rounded-12 docs-bg-accent" style={{ opacity: `var(${t.cssVar})` }} />}
         />
       ))}
     </div>

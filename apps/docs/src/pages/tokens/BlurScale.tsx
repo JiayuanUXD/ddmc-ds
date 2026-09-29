@@ -21,7 +21,7 @@ export function BlurScale() {
                   之前只认 -webkit-backdrop-filter，而 Vite 默认构建目标包含 Safari/iOS 16.4，所以标准属性与前缀
                   属性同值双写（与 Keyboard 一致）。改成 CSS 规则时的前缀写法另有坑，见 toast.css 注释。 */}
               <div
-                className="absolute inset-9 rounded-8 border border-default"
+                className="absolute inset-9 rounded-8 border docs-border"
                 style={{
                   backdropFilter: `blur(var(${t.cssVar}))`,
                   WebkitBackdropFilter: `blur(var(${t.cssVar}))`,

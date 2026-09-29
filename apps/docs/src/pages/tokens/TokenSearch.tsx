@@ -15,13 +15,13 @@ export interface TokenSearchProps {
 export function TokenSearch({ query, onQueryChange }: TokenSearchProps) {
   return (
     <label className="flex w-full flex-1 items-center gap-8">
-      <span className="shrink-0 type-standard-12 text-secondary">搜索</span>
+      <span className="shrink-0 type-standard-12 docs-fg-muted">搜索</span>
       <input
         type="search"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder="按路径、中文名或取值搜索全部设计变量"
-        className="w-full rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+        className="w-full rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
       />
     </label>
   )
@@ -31,27 +31,27 @@ export function TokenSearchResults({ query }: { query: string }) {
   const results = searchTokens(query)
 
   if (results.length === 0) {
-    return <p className="type-standard-14 text-secondary">没有找到匹配「{query}」的设计变量。</p>
+    return <p className="type-standard-14 docs-fg-muted">没有找到匹配「{query}」的设计变量。</p>
   }
 
   return (
     <div className="flex flex-col gap-8">
-      <p className="type-standard-12 text-tertiary">找到 {results.length} 条匹配的设计变量</p>
+      <p className="type-standard-12 docs-fg-subtle">找到 {results.length} 条匹配的设计变量</p>
       <ul className="flex flex-col">
         {results.map((t) => {
           const category = categoryRouteFor(t)
           return (
-            <li key={t.path} className="flex flex-wrap items-center justify-between gap-16 border-b border-subtle py-12">
+            <li key={t.path} className="flex flex-wrap items-center justify-between gap-16 border-b docs-border py-12">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-8">
-                  <span className="type-standard-12 text-primary">{t.label}</span>
-                  {category && <span className="type-standard-11 text-tertiary">{TOKEN_CATEGORY_LABELS[category] ?? category}</span>}
+                  <span className="type-standard-12 docs-fg">{t.label}</span>
+                  {category && <span className="type-standard-11 docs-fg-subtle">{TOKEN_CATEGORY_LABELS[category] ?? category}</span>}
                 </div>
-                <div className="break-all type-standard-11 text-tertiary">{t.path}</div>
-                <div className="type-standard-11 text-secondary">{formatTokenValue(t)}</div>
+                <div className="break-all type-standard-11 docs-fg-subtle">{t.path}</div>
+                <div className="type-standard-11 docs-fg-muted">{formatTokenValue(t)}</div>
               </div>
               {category && (
-                <Link className="shrink-0 type-standard-12 text-brand" to={`/tokens/${category}`}>
+                <Link className="shrink-0 type-standard-12 docs-fg-accent" to={`/tokens/${category}`}>
                   查看类别
                 </Link>
               )}

@@ -1,0 +1,60 @@
+/* 文档站颜色与文字类（方案 §4、§3.5）。
+ * 外壳和文档站自己的页面只用这里的类取色、取字号：取值来自 docs.* 设计变量，
+ * 深色取值由 packages/tokens/src/app/docs.dark.json 生成的 [data-theme="dark"] 覆盖块提供。
+ * :root[data-theme] 只在文档站外壳文档里成立（index.html 首绘前脚本与 ThemeToggle 会设置它）；
+ * 组件预览 iframe（preview.html）也引入 docs.css，但它不设 data-theme，正文排版不受影响。 */
+:root[data-theme] body {
+  font: var(--docs-text-body);
+  color: var(--docs-color-fg);
+  background-color: var(--docs-color-bg);
+}
+
+.docs-bg { background-color: var(--docs-color-bg); }
+.docs-bg-surface { background-color: var(--docs-color-surface); }
+.docs-bg-muted { background-color: var(--docs-color-surface-muted); }
+.docs-bg-accent { background-color: var(--docs-color-accent); }
+.docs-bg-accent-subtle { background-color: var(--docs-color-accent-subtle); }
+.docs-bg-stage { background-color: var(--docs-color-stage); }
+.docs-fg { color: var(--docs-color-fg); }
+.docs-fg-muted { color: var(--docs-color-fg-muted); }
+.docs-fg-subtle { color: var(--docs-color-fg-subtle); }
+.docs-fg-accent { color: var(--docs-color-accent); }
+.docs-fg-on-accent { color: var(--docs-color-on-accent); }
+.docs-border { border-color: var(--docs-color-border); }
+
+.docs-text-h1 { font: var(--docs-text-h1); }
+.docs-text-h2 { font: var(--docs-text-h2); }
+.docs-text-h3 { font: var(--docs-text-h3); }
+.docs-text-body { font: var(--docs-text-body); }
+.docs-text-nav { font: var(--docs-text-nav); }
+.docs-text-label { font: var(--docs-text-label); }
+.docs-text-table { font: var(--docs-text-table); }
+.docs-text-table-head { font: var(--docs-text-table-head); }
+.docs-text-toc { font: var(--docs-text-toc); }
+.docs-text-code { font: var(--docs-text-code); }
+.docs-text-button-sm { font: var(--docs-text-button-sm); }
+.docs-text-card-title { font: var(--docs-text-card-title); }
+.docs-text-search-input { font: var(--docs-text-search-input); }
+.docs-text-badge { font: var(--docs-text-badge); }
+.docs-text-brand { font: var(--docs-text-brand); }
+
+/* 深浅色分段切换：HeroUI 实测容器内边距 4、全圆角，切换项高 26、内边距 6（方案 §14） */
+.docs-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-segmented-item {
+  height: var(--docs-segmented-item-height);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-full);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-segmented-item[aria-checked='true'] {
+  background-color: var(--docs-color-surface);
+  color: var(--docs-color-fg);
+}

@@ -69,36 +69,36 @@ export function IconGallery() {
   // 布局，但视觉上是错的），不符合裁决 5「无闪烁」的要求。加载中只是一句文案，不是骨架屏：这个
   // 效果只在极慢网络下才会被人看到，不值得为了一个骨架屏引入新的截图基准维护成本。
   if (!ready) {
-    return <p className="type-standard-14 text-secondary">图标集加载中…</p>
+    return <p className="type-standard-14 docs-fg-muted">图标集加载中…</p>
   }
 
   return (
     <div className="flex flex-col gap-16">
       <label className="flex w-full flex-1 items-center gap-8">
-        <span className="shrink-0 type-standard-12 text-secondary">搜索</span>
+        <span className="shrink-0 type-standard-12 docs-fg-muted">搜索</span>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="搜索图标名称"
-          className="w-full rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+          className="w-full rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
         />
       </label>
 
-      <p className="type-standard-12 text-tertiary">共 {filtered.length} 个图标</p>
+      <p className="type-standard-12 docs-fg-subtle">共 {filtered.length} 个图标</p>
 
       {filtered.length === 0 ? (
-        <p className="type-standard-14 text-secondary">没有找到匹配「{query}」的图标。</p>
+        <p className="type-standard-14 docs-fg-muted">没有找到匹配「{query}」的图标。</p>
       ) : (
         <ul className="flex flex-wrap gap-12">
           {filtered.map((name) => (
-            <li key={name} className="flex flex-col items-center gap-8 rounded-8 border border-default p-12">
+            <li key={name} className="flex flex-col items-center gap-8 rounded-8 border docs-border p-12">
               <div className="flex items-end gap-8">
                 {SIZES.map((size) => (
                   <Icon key={size} name={name} size={size} />
                 ))}
               </div>
-              <span className="type-standard-11 text-secondary">{name}</span>
+              <span className="type-standard-11 docs-fg-muted">{name}</span>
             </li>
           ))}
         </ul>

@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>叮咚设计系统 · 文档站</title>
+    <script>
+      // 首次绘制前按用户的选择（或系统配色）设置 data-theme，避免深色用户刷新时先闪一下浅色。
+      // 存储键与媒体查询必须与 src/theme/theme.ts 一致（test/theme.test.ts 核对）。
+      ;(function () {
+        var mode = 'system'
+        try {
+          mode = localStorage.getItem('ddmc-docs:theme') || 'system'
+        } catch (e) {}
+        var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

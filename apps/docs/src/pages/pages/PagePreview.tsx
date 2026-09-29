@@ -13,7 +13,7 @@ export function PagePreview() {
   const [stateName, setStateName] = useState('')
 
   if (!config || !id) {
-    return <p className="type-standard-14 text-secondary">未找到页面「{id}」。</p>
+    return <p className="type-standard-14 docs-fg-muted">未找到页面「{id}」。</p>
   }
 
   const stateEntries = Object.entries(config.states ?? {})
@@ -24,16 +24,16 @@ export function PagePreview() {
   return (
     <div className="flex flex-col gap-24">
       <header>
-        <h1 className="type-header-24 text-primary">{config.title}</h1>
-        <p className="mt-8 type-standard-14 text-secondary">
+        <h1 className="type-header-24 docs-fg">{config.title}</h1>
+        <p className="mt-8 type-standard-14 docs-fg-muted">
           页面 id：{config.id} · 设计系统版本 {config.dsVersion}
         </p>
       </header>
 
       <label className="flex w-fit items-center gap-8">
-        <span className="type-standard-12 text-secondary">状态</span>
+        <span className="type-standard-12 docs-fg-muted">状态</span>
         <select
-          className="rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+          className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
           value={stateName}
           onChange={(e) => setStateName(e.target.value)}
         >
@@ -50,7 +50,7 @@ export function PagePreview() {
         title="页面预览"
         src={src}
         style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
-        className="rounded-12 border border-default shadow-level-2"
+        className="rounded-12 border docs-border shadow-level-2"
       />
     </div>
   )

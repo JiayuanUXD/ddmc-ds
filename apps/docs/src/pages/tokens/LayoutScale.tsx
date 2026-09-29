@@ -9,7 +9,7 @@ export function LayoutScale() {
   return (
     <div className="flex flex-col">
       {layoutTokens.map((t) => (
-        <TokenRow key={t.path} token={t} preview={<Icon name="iPhone" size={24} className="icon-secondary" />} />
+        <TokenRow key={t.path} token={t} preview={<Icon name="iPhone" size={24} className="docs-fg-muted" />} />
       ))}
     </div>
   )

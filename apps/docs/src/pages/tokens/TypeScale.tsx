@@ -21,7 +21,7 @@ function SamplePreview({ token }: { token: TokenEntry }) {
   const value = token.value as TypographyValue
   return (
     <div
-      className="text-primary"
+      className="docs-fg"
       style={{
         font: `var(${token.cssVar})`,
         letterSpacing: value.letterSpacing ? `var(${token.cssVar}-letter-spacing)` : undefined,
@@ -39,7 +39,7 @@ const BASE_SIZE = fontTokens.find((t) => t.path === 'font.size.16')
 
 function FontFamilyPreview({ token }: { token: TokenEntry }) {
   return (
-    <span className="text-primary" style={{ fontFamily: `var(${token.cssVar})`, fontSize: BASE_SIZE ? `var(${BASE_SIZE.cssVar})` : undefined }}>
+    <span className="docs-fg" style={{ fontFamily: `var(${token.cssVar})`, fontSize: BASE_SIZE ? `var(${BASE_SIZE.cssVar})` : undefined }}>
       叮咚 Aa 123
     </span>
   )
@@ -47,20 +47,20 @@ function FontFamilyPreview({ token }: { token: TokenEntry }) {
 
 function FontSizePreview({ token }: { token: TokenEntry }) {
   return (
-    <span className="text-primary" style={{ fontFamily: BASE_FAMILY ? `var(${BASE_FAMILY.cssVar})` : undefined, fontSize: `var(${token.cssVar})` }}>
+    <span className="docs-fg" style={{ fontFamily: BASE_FAMILY ? `var(${BASE_FAMILY.cssVar})` : undefined, fontSize: `var(${token.cssVar})` }}>
       Aa
     </span>
   )
 }
 
 function FontLineHeightPreview({ token }: { token: TokenEntry }) {
-  return <div className="w-16 rounded-4 bg-brand" style={{ height: `var(${token.cssVar})` }} />
+  return <div className="w-16 rounded-4 docs-bg-accent" style={{ height: `var(${token.cssVar})` }} />
 }
 
 function FontWeightPreview({ token }: { token: TokenEntry }) {
   return (
     <span
-      className="text-primary"
+      className="docs-fg"
       style={{
         fontFamily: BASE_FAMILY ? `var(${BASE_FAMILY.cssVar})` : undefined,
         fontSize: BASE_SIZE ? `var(${BASE_SIZE.cssVar})` : undefined,
@@ -80,7 +80,7 @@ function FontPrimitiveGroup({ group, tokens }: { group: string; tokens: TokenEnt
   const Preview = group === '字族' ? FontFamilyPreview : group === '字号' ? FontSizePreview : group === '行高' ? FontLineHeightPreview : FontWeightPreview
   return (
     <div>
-      <div className="mb-4 type-standard-12 text-tertiary">{group}</div>
+      <div className="mb-4 type-standard-12 docs-fg-subtle">{group}</div>
       <div className="flex flex-col">
         {sorted.map((t) => (
           <TokenRow key={t.path} token={t} preview={<Preview token={t} />} />
@@ -100,8 +100,8 @@ export function TypeScale() {
       </div>
       {letterSpacingTypographyTokens.length > 0 && (
         <section>
-          <h2 className="mb-16 type-header-18 text-primary">字间距示例</h2>
-          <p className="mb-16 type-standard-12 text-tertiary">目前带字间距字段的都是组件层文字样式，语义层阶梯暂无。</p>
+          <h2 className="mb-16 type-header-18 docs-fg">字间距示例</h2>
+          <p className="mb-16 type-standard-12 docs-fg-subtle">目前带字间距字段的都是组件层文字样式，语义层阶梯暂无。</p>
           <div className="flex flex-col">
             {letterSpacingTypographyTokens.map((t) => (
               <TokenRow key={t.path} token={t} preview={<SamplePreview token={t} />} />
@@ -110,8 +110,8 @@ export function TypeScale() {
         </section>
       )}
       <section>
-        <h2 className="mb-16 type-header-18 text-primary">原始值</h2>
-        <p className="mb-16 type-standard-12 text-tertiary">语义组合文字样式在实现里引用这些原始值；业务代码不应直接使用原始值。</p>
+        <h2 className="mb-16 type-header-18 docs-fg">原始值</h2>
+        <p className="mb-16 type-standard-12 docs-fg-subtle">语义组合文字样式在实现里引用这些原始值；业务代码不应直接使用原始值。</p>
         <div className="flex flex-col gap-16">
           {groupByLabelPrefix(fontTokens).map(([group, tokens]) => (
             <FontPrimitiveGroup key={group} group={group} tokens={tokens} />

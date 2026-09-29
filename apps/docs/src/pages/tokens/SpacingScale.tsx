@@ -16,25 +16,25 @@ export function SpacingScale() {
     <div className="flex flex-col gap-32">
       <div className="flex flex-col">
         {sorted.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<div className="h-16 rounded-4 bg-brand" style={{ width: `var(${t.cssVar})` }} />} />
+          <TokenRow key={t.path} token={t} preview={<div className="h-16 rounded-4 docs-bg-accent" style={{ width: `var(${t.cssVar})` }} />} />
         ))}
       </div>
       <section>
-        <h2 className="mb-4 type-header-18 text-primary">原始值</h2>
-        <p className="mb-16 type-standard-12 text-tertiary">
+        <h2 className="mb-4 type-header-18 docs-fg">原始值</h2>
+        <p className="mb-16 type-standard-12 docs-fg-subtle">
           像素原始阶梯（`dimension.*`）；上面的间距阶梯与
-          <Link className="text-brand" to="/tokens/size">
+          <Link className="docs-fg-accent" to="/tokens/size">
             尺寸
           </Link>
           、
-          <Link className="text-brand" to="/tokens/radius">
+          <Link className="docs-fg-accent" to="/tokens/radius">
             圆角
           </Link>
           两个阶梯都是这些原始值的别名。业务代码不应直接使用原始值。
         </p>
         <div className="flex flex-col">
           {sortedDimension.map((t) => (
-            <TokenRow key={t.path} token={t} preview={<div className="h-16 rounded-4 bg-brand" style={{ width: `var(${t.cssVar})` }} />} />
+            <TokenRow key={t.path} token={t} preview={<div className="h-16 rounded-4 docs-bg-accent" style={{ width: `var(${t.cssVar})` }} />} />
           ))}
         </div>
       </section>

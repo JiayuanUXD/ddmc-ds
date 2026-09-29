@@ -22,7 +22,7 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
     return (
       <div className="flex flex-col">
         {shadowTokens.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 rounded-12 bg-card" style={{ boxShadow: `var(${t.cssVar})` }} />} />
+          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 rounded-12 docs-bg-surface" style={{ boxShadow: `var(${t.cssVar})` }} />} />
         ))}
       </div>
     )
@@ -33,16 +33,16 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
 
   return (
     <div className="flex flex-col gap-16">
-      <p className="type-standard-12 text-tertiary">
+      <p className="type-standard-12 docs-fg-subtle">
         圆角阶梯是像素原始值（`dimension.*`）的别名，原始阶梯见
-        <Link className="text-brand" to="/tokens/spacing">
+        <Link className="docs-fg-accent" to="/tokens/spacing">
           间距页的「原始值」一节
         </Link>
         。
       </p>
       <div className="flex flex-col">
         {shapeTokens.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 border border-default bg-card" style={{ borderRadius: `var(${t.cssVar})` }} />} />
+          <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44 border docs-border docs-bg-surface" style={{ borderRadius: `var(${t.cssVar})` }} />} />
         ))}
         {valueTokens.map((t) => (
           <TokenRow key={t.path} token={t} preview={<div className="h-44 w-44" />} note={SMOOTHING_NOTE} />

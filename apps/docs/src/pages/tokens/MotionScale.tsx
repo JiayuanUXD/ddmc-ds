@@ -22,12 +22,12 @@ function MotionDemo() {
   const boxSize = active ? largeSize : smallSize
 
   return (
-    <div className="flex flex-col gap-16 rounded-8 bg-page p-16">
+    <div className="flex flex-col gap-16 rounded-8 docs-bg-muted p-16">
       <div className="flex flex-wrap items-center gap-16">
         <label className="flex items-center gap-8">
-          <span className="type-standard-12 text-secondary">时长</span>
+          <span className="type-standard-12 docs-fg-muted">时长</span>
           <select
-            className="rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+            className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
             value={durationPath}
             onChange={(e) => setDurationPath(e.target.value)}
           >
@@ -42,9 +42,9 @@ function MotionDemo() {
           </select>
         </label>
         <label className="flex items-center gap-8">
-          <span className="type-standard-12 text-secondary">缓动</span>
+          <span className="type-standard-12 docs-fg-muted">缓动</span>
           <select
-            className="rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+            className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
             value={easingPath}
             onChange={(e) => setEasingPath(e.target.value)}
           >
@@ -55,13 +55,13 @@ function MotionDemo() {
             ))}
           </select>
         </label>
-        <Pressable onPress={() => setActive((v) => !v)} className="w-fit rounded-4 bg-brand px-9 py-4 type-standard-12 text-inverse">
+        <Pressable onPress={() => setActive((v) => !v)} className="w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent">
           播放
         </Pressable>
       </div>
-      <div className="flex h-44 w-72 items-center justify-center rounded-12 border border-default bg-card">
+      <div className="flex h-44 w-72 items-center justify-center rounded-12 border docs-border docs-bg-surface">
         <div
-          className="rounded-8 bg-brand"
+          className="rounded-8 docs-bg-accent"
           style={{
             width: boxSize ? `var(${boxSize.cssVar})` : undefined,
             height: boxSize ? `var(${boxSize.cssVar})` : undefined,
@@ -87,7 +87,7 @@ export function MotionScale() {
           <TokenRow
             key={t.path}
             token={t}
-            preview={<span className="type-standard-11 text-tertiary">{t.path.startsWith('motion.duration.') ? '时长' : '缓动'}</span>}
+            preview={<span className="type-standard-11 docs-fg-subtle">{t.path.startsWith('motion.duration.') ? '时长' : '缓动'}</span>}
           />
         ))}
       </div>

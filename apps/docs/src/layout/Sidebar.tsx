@@ -22,13 +22,13 @@ const LAYER_GROUPS: { layer: Layer; label: string }[] = [
 ]
 
 function linkClassName({ isActive }: { isActive: boolean }): string {
-  return isActive ? 'type-standard-14 text-brand' : 'type-standard-14 text-secondary'
+  return isActive ? 'type-standard-14 docs-fg-accent' : 'type-standard-14 docs-fg-muted'
 }
 
 function SidebarGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mb-24">
-      <div className="mb-8 type-standard-11 text-tertiary">{title}</div>
+      <div className="mb-8 type-standard-11 docs-fg-subtle">{title}</div>
       <div className="flex flex-col gap-6">{children}</div>
     </div>
   )
@@ -37,7 +37,7 @@ function SidebarGroup({ title, children }: { title: string; children: ReactNode 
 export function Sidebar() {
   return (
     <nav
-      className="shrink-0 overflow-y-auto border-r border-default bg-card px-16 py-24"
+      className="shrink-0 overflow-y-auto border-r docs-border docs-bg-surface px-16 py-24"
       style={{ width: vars.docs.sidebarWidth }}
       aria-label="文档站导航"
     >
