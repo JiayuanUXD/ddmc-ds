@@ -178,7 +178,8 @@ describe('路由切换时外壳保持同一个实例', () => {
     const header = document.querySelector('.docs-header')
     expect(header).not.toBeNull()
     await screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '组件', exact: true }).click()
-    await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/')
+    // 「组件」标签现在指向总览页 /components（以前是第一个组件的详情页 /components/<名>）；换页后外壳仍是同一个实例才是这条断言的对象
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/components$/)
     expect(document.querySelector('.docs-header')).toBe(header)
   })
 })

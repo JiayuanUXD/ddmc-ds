@@ -1,5 +1,6 @@
 // 左侧目录（方案 §3.2）：只列当前栏目的内容，当前项浅底圆角高亮（NavLink 自带 aria-current="page"）。
-// 组件按 基础组件 / 业务组件 / 楼层 / 骨架 分组，组内按中文名排序；草稿组件带「草稿」小标记。
+// 组件栏目最上面是「总览 > 全部组件」（只在总览页本身高亮，所以带 end），下面按 基础组件 / 业务组件 / 楼层 / 骨架
+// 分组，组内按中文名排序；草稿组件带「草稿」小标记。
 import type { ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { contractsByLayer, isTemplateContract } from '../data/contracts.js'
@@ -55,21 +56,29 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           ))}
         </Group>
       )}
-      {section.key === 'components' &&
-        COMPONENT_GROUPS.map((group) => {
-          const items = group.items()
-          if (items.length === 0) return null
-          return (
-            <Group key={group.title} title={group.title}>
-              {items.map((c) => (
-                <Item key={c.name} to={`/components/${c.name}`} onNavigate={onNavigate}>
-                  <span className="flex-1">{c.label}</span>
-                  {c.status === 'draft' && <span className="docs-badge docs-text-badge">{statusLabel('draft')}</span>}
-                </Item>
-              ))}
-            </Group>
-          )
-        })}
+      {section.key === 'components' && (
+        <>
+          <Group title="总览">
+            <Item to="/components" end onNavigate={onNavigate}>
+              全部组件
+            </Item>
+          </Group>
+          {COMPONENT_GROUPS.map((group) => {
+            const items = group.items()
+            if (items.length === 0) return null
+            return (
+              <Group key={group.title} title={group.title}>
+                {items.map((c) => (
+                  <Item key={c.name} to={`/components/${c.name}`} onNavigate={onNavigate}>
+                    <span className="flex-1">{c.label}</span>
+                    {c.status === 'draft' && <span className="docs-badge docs-text-badge">{statusLabel('draft')}</span>}
+                  </Item>
+                ))}
+              </Group>
+            )
+          })}
+        </>
+      )}
       {section.key === 'pages' && (
         <Group title="页面">
           {allPageNav.map((p) => (

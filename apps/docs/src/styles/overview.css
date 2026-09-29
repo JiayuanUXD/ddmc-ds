@@ -1,0 +1,41 @@
+/* 总览页（方案 §5.1、§7.1）：HeroUI All Components 实测——导语到分组标题 32、分组标题到网格 24、
+ * 缩略图高 198、圆角 12、1px 边框，缩略图到名称 9，名称 16/28 字重 500（方案 §14）。 */
+.docs-overview-section {
+  margin-top: var(--space-32);
+}
+
+.docs-overview-section > h2 {
+  margin-bottom: var(--space-24);
+}
+
+.docs-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.docs-overview-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--docs-overview-thumbnail-height);
+  overflow: hidden;
+  border-width: var(--size-1);
+  border-style: solid;
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-stage);
+}
+
+.docs-overview-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.docs-overview-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+}
