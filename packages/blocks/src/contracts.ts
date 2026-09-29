@@ -15,6 +15,9 @@
 import type { ZodRawShape } from 'zod'
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import { bottomActionBarDef } from './bottom-action-bar/bottom-action-bar.contract.js'
+import { cartHeaderDef } from './cart-header/cart-header.contract.js'
+import { cartItemGroupDef } from './cart-item-group/cart-item-group.contract.js'
+import { cartSettleBarDef } from './cart-settle-bar/cart-settle-bar.contract.js'
 import { categoryHeaderDef } from './category-header/category-header.contract.js'
 import { categoryViewDef } from './category-view/category-view.contract.js'
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
@@ -66,6 +69,9 @@ export const homeFeaturesContract = defineBlockContract(homeFeaturesDef)
 export const productWaterfallContract = defineBlockContract(productWaterfallDef)
 export const categoryHeaderContract = defineBlockContract(categoryHeaderDef)
 export const categoryViewContract = defineBlockContract(categoryViewDef)
+export const cartHeaderContract = defineBlockContract(cartHeaderDef)
+export const cartItemGroupContract = defineBlockContract(cartItemGroupDef)
+export const cartSettleBarContract = defineBlockContract(cartSettleBarDef)
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -95,6 +101,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ProductWaterfall: productWaterfallContract,
   CategoryHeader: categoryHeaderContract,
   CategoryView: categoryViewContract,
+  CartHeader: cartHeaderContract,
+  CartItemGroup: cartItemGroupContract,
+  CartSettleBar: cartSettleBarContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */

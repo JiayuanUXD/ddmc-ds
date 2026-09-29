@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "cart",
+  "title": "购物车",
+  "dsVersion": "0.1.0",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": "cart",
+      "header": "standard",
+      "statusBarTheme": "dark",
+      "showTabBar": true,
+      "cartBadge": 3
+    }
+  },
+  "vars": {
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "cartHeader",
+        "type": "CartHeader",
+        "props": {
+          "$mock": "cart.header"
+        },
+        "on": {
+          "sitePress": [{ "action": "toast", "text": "切换站点暂未开放" }],
+          "addMorePress": [{ "action": "toast", "text": "跳转凑单专区" }]
+        }
+      },
+      {
+        "id": "cartItemGroup",
+        "type": "CartItemGroup",
+        "props": {
+          "$mock": "cart.itemGroup"
+        },
+        "on": {
+          "itemCheck": [{ "action": "toast", "text": "已变更商品选中状态" }],
+          "itemQuantityChange": [{ "action": "toast", "text": "已更新购买数量" }],
+          "itemPress": [{ "action": "toast", "text": "查看商品详情" }],
+          "clearExpired": [{ "action": "toast", "text": "已清空失效商品" }]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "cartSettleBar",
+        "type": "CartSettleBar",
+        "props": {
+          "$mock": "cart.settleBar"
+        },
+        "on": {
+          "checkAll": [{ "action": "toast", "text": "切换全选状态" }],
+          "settle": [{ "action": "toast", "text": "前往结算确认页" }]
+        }
+      }
+    ]
+  }
+}

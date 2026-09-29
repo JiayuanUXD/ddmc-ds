@@ -34,11 +34,14 @@ const BLOCK_NAMES = [
   'ProductWaterfall',
   'CategoryHeader',
   'CategoryView',
+  'CartHeader',
+  'CartItemGroup',
+  'CartSettleBar',
 ] as const
 
-describe('契约：全部 22 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 25 个契约', () => {
-    expect(contracts).toHaveLength(25)
+describe('契约：全部 25 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 28 个契约', () => {
+    expect(contracts).toHaveLength(28)
   })
 
   it('每个契约都带 jsonSchema', () => {

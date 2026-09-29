@@ -50,6 +50,12 @@ import { categoryHeaderBlock } from './category-header/index.js'
 import { demos as categoryHeaderDemos } from './category-header/category-header.demos.js'
 import { categoryViewBlock } from './category-view/index.js'
 import { demos as categoryViewDemos } from './category-view/category-view.demos.js'
+import { cartHeaderBlock } from './cart-header/index.js'
+import { demos as cartHeaderDemos } from './cart-header/cart-header.demos.js'
+import { cartItemGroupBlock } from './cart-item-group/index.js'
+import { demos as cartItemGroupDemos } from './cart-item-group/cart-item-group.demos.js'
+import { cartSettleBarBlock } from './cart-settle-bar/index.js'
+import { demos as cartSettleBarDemos } from './cart-settle-bar/cart-settle-bar.demos.js'
 
 export * from './contracts.js'
 
@@ -76,6 +82,9 @@ export {
   productWaterfallBlock,
   categoryHeaderBlock,
   categoryViewBlock,
+  cartHeaderBlock,
+  cartItemGroupBlock,
+  cartSettleBarBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -112,6 +121,9 @@ export const blocks: Record<string, Block<any>> = {
   ProductWaterfall: productWaterfallBlock,
   CategoryHeader: categoryHeaderBlock,
   CategoryView: categoryViewBlock,
+  CartHeader: cartHeaderBlock,
+  CartItemGroup: cartItemGroupBlock,
+  CartSettleBar: cartSettleBarBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -145,6 +157,9 @@ export const demos: Record<string, Demo[]> = {
   ProductWaterfall: productWaterfallDemos,
   CategoryHeader: categoryHeaderDemos,
   CategoryView: categoryViewDemos,
+  CartHeader: cartHeaderDemos,
+  CartItemGroup: cartItemGroupDemos,
+  CartSettleBar: cartSettleBarDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
