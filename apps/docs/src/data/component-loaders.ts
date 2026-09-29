@@ -10,7 +10,7 @@
 // 的主入口 eager import 全部实现+antd-mobile，data/rules.ts 用 `eager:true` 打包全部 41 份
 // rules.md，是 ComponentPage/preview chunk 体积的主要来源）。
 //
-// 三个 `import.meta.glob` 都不带 `eager: true`：每个匹配到的文件各自是一个独立的按需 import()
+// 四个 `import.meta.glob` 都不带 `eager: true`：每个匹配到的文件各自是一个独立的按需 import()
 // 模块/chunk，只有真正调用某个 source 对应的 loader 函数时才会触发下载——打开 Button 的组件页/预览
 // 不会连带下载 Sheet 的 antd-mobile 封装实现或其它 38 个组件的契约/示例/文档。
 //
@@ -23,6 +23,13 @@ import type { ZodRawShape } from 'zod'
 const contractLoaders = import.meta.glob('../../../../packages/*/src/**/*.contract.ts') as Record<string, () => Promise<Record<string, Contract<ZodRawShape>>>>
 const demoLoaders = import.meta.glob('../../../../packages/*/src/**/*.demos.tsx') as Record<string, () => Promise<{ demos: Demo[] }>>
 const rulesLoaders = import.meta.glob('../../../../packages/*/src/**/rules.md', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
+
+// 示例代码（方案 §5.2）：同一批 demos.tsx，但带 ?demo-source 查询——scripts/demo-source.ts 的插件在构建期
+// 截好代码，这里拿到的只是 { 示例名: 代码 } 的纯数据模块，不含组件实现。
+const demoSourceLoaders = import.meta.glob('../../../../packages/*/src/**/*.demos.tsx', { query: '?demo-source', import: 'default' }) as Record<
+  string,
+  () => Promise<Record<string, string>>
+>
 
 /** `source`（如 'packages/ui/src/button'）与目录下 `<kebab>.contract.ts`/`<kebab>.demos.tsx` 之间
  * 的文件名关系是固定的（`checkFileSet`/`findContractDirs` 强制这一点，见 tools/structure），可以
@@ -70,4 +77,10 @@ export async function loadDemos(source: string): Promise<Demo[]> {
 export async function loadRulesMd(source: string): Promise<string | undefined> {
   const loader = rulesLoaders[rulesFileKey(source)]
   return loader ? loader() : undefined
+}
+
+/** 懒加载某个组件/楼层/骨架每个示例的渲染代码（示例名 → 代码文本）。找不到时返回空对象。 */
+export async function loadDemoSources(source: string): Promise<Record<string, string>> {
+  const loader = demoSourceLoaders[kebabFileKey(source, '.demos.tsx')]
+  return loader ? loader() : {}
 }

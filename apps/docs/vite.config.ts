@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { docsDataPlugins } from './scripts/docs-plugins.js'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
-import { navIndexPlugin } from './scripts/nav-index-plugin.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
@@ -37,7 +37,7 @@ export default defineConfig({
   server: {
     fs: { allow: [REPO_ROOT] },
   },
-  plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames }), navIndexPlugin()],
+  plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames }), ...docsDataPlugins()],
   build: {
     rollupOptions: {
       // 相对路径，按 Vite 的项目根目录（本文件所在目录，apps/docs）解析。
