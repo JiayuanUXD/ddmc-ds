@@ -97,6 +97,16 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
         entryContent,
         '首屏入口不应该包含与首屏功能无关的清单条目路径字符串（add-to-cart-bar.ai-badge-radius），这曾经是清单被整份打进首屏的证据',
       ).not.toContain('add-to-cart-bar.ai-badge-radius')
+
+      // HeroUI 外壳（docs/superpowers/plans/2026-09-29-docs-heroui-shell.md 任务 4）：外壳改用构建期页面索引后，
+      // data/content.ts（全部 mock、页面配置）不应再出现在首屏入口里。它的 import.meta.glob 键
+      // （'../../../../content/mocks/*.json'）会原样留在产物里，按这个子串判断。正向对照：页面预览的
+      // 按需加载 chunk 或 preview.html 入口里仍然有它。
+      expect(entryContent, '首屏入口不应该包含 data/content.ts 的 mock 数据').not.toContain('content/mocks/')
+      expect(
+        allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('content/mocks/')),
+        '页面预览的按需加载 chunk 或 preview.html 入口里应该还能找到 mock 数据',
+      ).toBe(true)
     },
     30000,
   )

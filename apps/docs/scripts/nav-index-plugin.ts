@@ -33,8 +33,15 @@
 // 钩子），Vitest 跑测试时同理也不保证这个进程全局注册过 tsx 钩子——实测过裸 `import()` 在这两种
 // 场景都会报 "Cannot find module '.../badge.contract.js'"。`tsImport(specifier, parentURL)` 每次
 // 调用都显式套用 tsx 的解析规则，不依赖进程有没有全局注册过钩子，在任何调用方式下都能正确解析。
-import { tsImport } from 'tsx/esm/api'
+// （这次 tsImport 调用现在收拢在同目录的 contracts-node.ts 里，由 loadNodeContracts() 提供给
+// 导航索引、缩略图、楼层用法、搜索索引几个插件共用；解析规则与上面说明的一致。）
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
+import { loadNodeContracts } from './contracts-node.js'
+
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
 export const NAV_INDEX_VIRTUAL_ID = 'virtual:ddmc-nav-index'
 const RESOLVED_NAV_INDEX_ID = '\0' + NAV_INDEX_VIRTUAL_ID
@@ -50,6 +57,36 @@ export interface NavIndexEntry {
    * PreviewComponent 用它按 source 懒加载对应目录下的完整契约/示例/rules.md（见
    * apps/docs/src/data/component-loaders.ts）。 */
   source: string
+  /** 契约声明了 Figma 节点时才有 */
+  figma?: { file: string; node: string }
+}
+
+/** 页面索引（方案 §8）：外壳的左侧目录、页面总览、搜索只需要这几个字段，不需要把全部 mock 和页面配置打进首屏 */
+export interface PageNavEntry {
+  id: string
+  title: string
+  stateCount: number
+  templateType: string
+}
+
+export function collectPageNav(repoRoot: string): PageNavEntry[] {
+  const pagesDir = join(repoRoot, 'content/pages')
+  return readdirSync(pagesDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(pagesDir, d.name, 'page.json')))
+    .map((d) => {
+      const page = JSON.parse(readFileSync(join(pagesDir, d.name, 'page.json'), 'utf8')) as {
+        title?: string
+        states?: Record<string, unknown>
+        template?: { type?: string }
+      }
+      return { id: d.name, title: page.title ?? d.name, stateCount: Object.keys(page.states ?? {}).length, templateType: page.template?.type ?? '' }
+    })
+    .sort((a, b) => a.id.localeCompare(b.id))
+}
+
+/** 顶部栏显示的设计系统版本号 */
+export function readDsVersion(repoRoot: string): string {
+  return (JSON.parse(readFileSync(join(repoRoot, 'packages/ui/package.json'), 'utf8')) as { version: string }).version
 }
 
 export function navIndexPlugin(): Plugin {
@@ -62,21 +99,15 @@ export function navIndexPlugin(): Plugin {
     async load(id) {
       if (id !== RESOLVED_NAV_INDEX_ID) return
       matched = true
-      const parentURL = import.meta.url
-      const [{ contracts: uiContracts }, { contracts: bizContracts }, { contracts: blockContracts, templateContracts }] = await Promise.all([
-        tsImport('@ddmc-ds/ui/contracts', parentURL),
-        tsImport('@ddmc-ds/biz/contracts', parentURL),
-        tsImport('@ddmc-ds/blocks/contracts', parentURL),
-      ])
-      const all = [...uiContracts, ...bizContracts, ...blockContracts]
-      const entries: NavIndexEntry[] = all.map((c) => ({ name: c.name, label: c.label, layer: c.layer, status: c.status, summary: c.summary, source: c.source }))
-      const templateNames = Object.values(templateContracts as Record<string, { name: string }>).map((t) => t.name)
-      return (
-        `// 由 apps/docs/scripts/nav-index-plugin.ts 在构建/开发服务器处理这个虚拟模块时动态生成——\n` +
-        `// 不是磁盘上的真实文件，不需要手动运行任何生成脚本。\n` +
-        `export const navIndex = ${JSON.stringify(entries)}\n` +
-        `export const templateContractNames = ${JSON.stringify(templateNames)}\n`
-      )
+      const { all, templateKeyByName } = await loadNodeContracts()
+      return [
+        `// 由 apps/docs/scripts/nav-index-plugin.ts 在构建/开发服务器处理这个虚拟模块时动态生成。`,
+        `export const navIndex = ${JSON.stringify(all)}`,
+        `export const templateContractNames = ${JSON.stringify([...templateKeyByName.keys()])}`,
+        `export const pageNav = ${JSON.stringify(collectPageNav(REPO_ROOT))}`,
+        `export const dsVersion = ${JSON.stringify(readDsVersion(REPO_ROOT))}`,
+        '',
+      ].join('\n')
     },
     /** 保险丝：与 icon-subset.ts 的 docsIconSubsetPlugin 同一个理由——`resolveId`/`load` 匹配虚拟
      * 模块说明符的方式一旦失效（比如说明符改名却忘了同步改 data/contracts.ts 里的 import），插件会

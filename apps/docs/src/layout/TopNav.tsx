@@ -4,12 +4,12 @@
 import { vars } from '@ddmc-ds/tokens'
 import { Link } from 'react-router'
 import { allContracts } from '../data/contracts.js'
-import { pageSummaries } from '../data/content.js'
+import { allPageNav } from '../data/pages.js'
 import { ThemeToggle } from '../theme/ThemeToggle.js'
 
 export function TopNav() {
   const firstContract = allContracts[0]
-  const firstPage = pageSummaries[0]
+  const firstPage = allPageNav[0]
 
   return (
     <header

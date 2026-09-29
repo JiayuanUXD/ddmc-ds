@@ -12,7 +12,7 @@ import type { Layer } from '@ddmc-ds/ui/contracts'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { contractsByLayer } from '../data/contracts.js'
-import { pageSummaries } from '../data/content.js'
+import { allPageNav } from '../data/pages.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
 
 const LAYER_GROUPS: { layer: Layer; label: string }[] = [
@@ -63,11 +63,11 @@ export function Sidebar() {
         )
       })}
 
-      {pageSummaries.length > 0 && (
+      {allPageNav.length > 0 && (
         <SidebarGroup title="页面">
-          {pageSummaries.map((p) => (
+          {allPageNav.map((p) => (
             <NavLink key={p.id} to={`/pages/${p.id}`} className={linkClassName}>
-              {p.config.title}
+              {p.title}
             </NavLink>
           ))}
         </SidebarGroup>
