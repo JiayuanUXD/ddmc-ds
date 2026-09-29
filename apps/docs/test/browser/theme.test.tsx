@@ -136,7 +136,7 @@ describe('深浅色选择在本地存储不可用时也不丢（换页时顶栏�
     await screen.getByRole('radio', { name: '深色' }).click()
     expect(document.documentElement.dataset.theme).toBe('dark')
 
-    await screen.getByRole('link', { name: '设计变量', exact: true }).click()
+    await screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '设计变量', exact: true }).click()
     await expect.element(screen.getByText(/^设计变量 ·/)).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('dark')
     await expect.element(screen.getByRole('radio', { name: '深色' })).toHaveAttribute('aria-checked', 'true')

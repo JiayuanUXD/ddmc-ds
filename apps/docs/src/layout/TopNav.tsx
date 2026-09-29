@@ -1,55 +1,51 @@
-// 顶部导航：品牌名 + 搜索入口（点击或 ⌘K / Ctrl+K 打开全站搜索）+ 四个入口（设计变量/组件/页面/覆盖率），
-// 呼应架构方案 §7.2 的栏目划分（省去指南——还没有这些内容，加空链接没有意义）。右侧是深浅色切换（ThemeToggle）。
-// 真正的分层浏览在 Sidebar，这里只给一个从任意页面都能回到各分区的快速入口。
-// 阶段 4–5 修复波 Track 5.5（评审 I5）：覆盖率栏目此前缺失，现在有了真实页面，链接不再是空的。
-import { vars } from '@ddmc-ds/tokens'
-import { Link } from 'react-router'
-import { allContracts } from '../data/contracts.js'
-import { allPageNav } from '../data/pages.js'
+// 顶部栏（方案 §3.1）：第一行站名与版本、搜索、深浅色；第二行栏目标签。HeroUI 顶部栏里与本项目
+// 无关的元素（Pro 横幅、GitHub 星数、语言切换、Web/Native、AI 浮钮）不照搬。
+import { Link, useLocation } from 'react-router'
+import { dsVersion } from 'virtual:ddmc-nav-index'
 import { ThemeToggle } from '../theme/ThemeToggle.js'
+import { SECTIONS, sectionOf } from './sections.js'
 import { ShellIcon } from './ShellIcon.js'
 
 export interface TopNavProps {
-  /** 打开全站搜索（⌘K 弹窗），由外壳的 useSearchLauncher 提供 */
   onOpenSearch: () => void
+  /** 窄屏时打开左侧目录抽屉；不传就不显示菜单按钮 */
+  onOpenMenu?: () => void
 }
 
-export function TopNav({ onOpenSearch }: TopNavProps) {
-  const firstContract = allContracts[0]
-  const firstPage = allPageNav[0]
+export function TopNav({ onOpenSearch, onOpenMenu }: TopNavProps) {
+  const { pathname } = useLocation()
+  const current = sectionOf(pathname)
 
   return (
-    <header
-      className="flex shrink-0 items-center justify-between border-b docs-border docs-bg-surface px-32"
-      style={{ height: vars.docs.topNavHeight }}
-    >
-      <Link to="/" className="type-header-16 docs-fg">
-        叮咚设计系统 · 文档站
-      </Link>
-      <button type="button" className="docs-search-trigger docs-text-nav" onClick={onOpenSearch} aria-keyshortcuts="Meta+K Control+K">
-        <ShellIcon name="Search" size={16} />
-        <span className="flex-1 text-left">搜索</span>
-        <kbd className="docs-kbd docs-text-nav">⌘K</kbd>
-      </button>
-      <nav className="flex items-center gap-24" aria-label="快速入口">
-        <Link to="/tokens/color" className="type-standard-14 docs-fg-muted">
-          设计变量
-        </Link>
-        {firstContract && (
-          <Link to={`/components/${firstContract.name}`} className="type-standard-14 docs-fg-muted">
-            组件
+    <header className="docs-header">
+      <div className="docs-header-inner">
+        <div className="docs-header-row">
+          {onOpenMenu && (
+            <button type="button" className="docs-icon-button" aria-label="打开目录" onClick={onOpenMenu}>
+              <ShellIcon name="Burger" size={24} />
+            </button>
+          )}
+          <Link to="/" className="docs-brand">
+            <span className="docs-text-brand">叮咚设计系统</span>
+            <span className="docs-text-label docs-fg-muted">v{dsVersion}</span>
           </Link>
-        )}
-        {firstPage && (
-          <Link to={`/pages/${firstPage.id}`} className="type-standard-14 docs-fg-muted">
-            页面
-          </Link>
-        )}
-        <Link to="/coverage" className="type-standard-14 docs-fg-muted">
-          覆盖率
-        </Link>
-      </nav>
-      <ThemeToggle />
+          <div className="docs-header-center">
+            <button type="button" className="docs-search-trigger docs-text-nav" onClick={onOpenSearch} aria-keyshortcuts="Meta+K Control+K">
+              <ShellIcon name="Search" size={16} />
+              <span className="flex-1 text-left">搜索</span>
+              <kbd className="docs-kbd docs-text-nav">⌘K</kbd>
+            </button>
+          </div>
+          <ThemeToggle />
+        </div>
+        <nav className="docs-tabs-row" aria-label="栏目">
+          {SECTIONS.map((section) => (
+            <Link key={section.key} to={section.to} className="docs-tab docs-text-label" aria-current={current?.key === section.key ? 'page' : undefined}>
+              {section.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </header>
   )
 }

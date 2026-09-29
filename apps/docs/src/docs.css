@@ -6,6 +6,7 @@
 @import '@ddmc-ds/ui/styles.css';
 @import './styles/theme.css';
 @import './styles/search.css';
+@import './styles/shell.css';
 
 @source '.';
 

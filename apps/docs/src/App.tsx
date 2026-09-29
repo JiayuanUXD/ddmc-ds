@@ -3,7 +3,7 @@
 // 构建入口 `preview.html`/`main-preview.tsx`（见 src/preview/PreviewComponent.tsx 顶部注释）。
 //
 // 阶段 2 任务 7 需求 5：按路由懒加载（`React.lazy`）。Shell 本身（含 Sidebar/TopNav）与
-// OverviewPage 保持同步加载——它们只依赖轻量的 data/contracts.ts、data/pages.ts（构建期索引，不含
+// HomePage 保持同步加载——它们只依赖轻量的 data/contracts.ts、data/pages.ts（构建期索引，不含
 // antd-mobile/组件实现，也不含 data/content.ts 的全部 mock 与页面配置），本来就小，没有必要懒加载、
 // 也不应该懒加载（侧边栏是每个页面都要立刻显示的外壳，懒加载反而会让首次进入任何页面都多一次
 // 网络等待）。真正体积大的是各懒加载模块自己依赖的东西：TokensPage 拉普查/覆盖率数据与全部设计
@@ -12,8 +12,7 @@
 import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes } from 'react-router'
-import { allContracts } from './data/contracts.js'
-import { allPageNav } from './data/pages.js'
+import { SECTIONS } from './layout/sections.js'
 import { Shell } from './layout/Shell.js'
 
 const ComponentPage = lazy(() => import('./pages/components/ComponentPage.js').then((m) => ({ default: m.ComponentPage })))
@@ -22,50 +21,35 @@ const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) =>
 const CoveragePage = lazy(() => import('./pages/coverage/CoveragePage.js').then((m) => ({ default: m.CoveragePage })))
 
 function RouteFallback() {
-  return <p className="type-standard-14 docs-fg-muted">加载中…</p>
+  return <p className="docs-text-body docs-fg-muted">加载中…</p>
 }
 
-function OverviewPage() {
-  const firstContract = allContracts[0]
-  const firstPage = allPageNav[0]
-
+function HomePage() {
   return (
-    <div className="flex flex-col gap-16">
-      <h1 className="type-header-24 docs-fg">叮咚设计系统</h1>
-      <p className="type-standard-14 docs-fg-muted">
-        叮咚买菜移动端设计系统文档站：设计变量、契约驱动的组件与楼层（带示例预览）、页面预览。
-      </p>
-      <ul className="flex flex-col gap-8">
-        <li>
-          <Link className="type-standard-14 docs-fg-accent" to="/tokens/color">
-            浏览设计变量
-          </Link>
-        </li>
-        {firstContract && (
-          <li>
-            <Link className="type-standard-14 docs-fg-accent" to={`/components/${firstContract.name}`}>
-              浏览组件
+    <div>
+      <h1 className="docs-text-h1 docs-fg">叮咚设计系统</h1>
+      <p className="docs-page-lead docs-text-body docs-fg-muted">叮咚买菜移动端设计系统文档站：设计变量、组件与楼层、页面，以及使用指南。</p>
+      <ul className="docs-home-links">
+        {SECTIONS.map((section) => (
+          <li key={section.key}>
+            <Link className="docs-link-chip docs-text-label" to={section.to}>
+              {section.label}
             </Link>
           </li>
-        )}
-        {firstPage && (
-          <li>
-            <Link className="type-standard-14 docs-fg-accent" to={`/pages/${firstPage.id}`}>
-              预览页面
-            </Link>
-          </li>
-        )}
+        ))}
       </ul>
     </div>
   )
 }
 
 function NotFoundPage() {
-  return <p className="type-standard-14 docs-fg-muted">没有找到这个页面。</p>
+  return <p className="docs-text-body docs-fg-muted">没有找到这个页面。</p>
 }
 
 /** 套一层 Suspense 再套 Shell：懒加载的正文组件在下载/解析完成前，外壳（导航、侧边栏）已经
- * 显示，只有正文区域显示「加载中…」，不是整页空白。 */
+ * 显示，只有正文区域显示「加载中…」，不是整页空白。所有路由（含首页与未找到页）都用它包正文——
+ * 元素类型与位置一致，React 在路由切换时复用同一个外壳实例，不会因为从首页点到别的页面就重新挂载
+ * 顶部栏、搜索与本页目录（它们的状态、监听不会中断）。 */
 function ShellRoute({ children }: { children: ReactNode }) {
   return (
     <Shell>
@@ -80,9 +64,9 @@ export function App() {
       <Route
         path="/"
         element={
-          <Shell>
-            <OverviewPage />
-          </Shell>
+          <ShellRoute>
+            <HomePage />
+          </ShellRoute>
         }
       />
       <Route
@@ -122,9 +106,9 @@ export function App() {
       <Route
         path="*"
         element={
-          <Shell>
+          <ShellRoute>
             <NotFoundPage />
-          </Shell>
+          </ShellRoute>
         }
       />
     </Routes>

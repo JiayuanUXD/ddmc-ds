@@ -138,7 +138,7 @@ describe('覆盖率看板：/coverage 路由（阶段 4–5 修复波 Track 5.5�
         <App />
       </MemoryRouter>,
     )
-    const nav = document.querySelector('header nav[aria-label="快速入口"]')
+    const nav = document.querySelector('header nav[aria-label="栏目"]')
     expect(nav).not.toBeNull()
     expect([...nav!.querySelectorAll('a')].map((a) => a.textContent)).toContain('覆盖率')
   })

@@ -1,5 +1,6 @@
 // 外壳常驻部分不得静态引入重量级模块（方案 §9）：@ddmc-ds/ui 主入口（实测首屏 +120 KB）与
-// data/content.ts（全部 mock、页面配置、资源地址）。按需加载的组件页、预览 iframe 不在检查范围内。
+// data/content.ts、data/content-source.ts（全部 mock、页面配置、资源地址；main 把 mock 与资源表拆到了
+// content-source.ts，两个都不许进外壳）。按需加载的组件页、预览 iframe 不在检查范围内。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,7 +26,9 @@ describe('外壳常驻部分的静态引入', () => {
     it(relative(SRC, file), () => {
       const text = readFileSync(file, 'utf8')
       expect(text, '外壳不能静态引入 @ddmc-ds/ui 主入口，图标用 ShellIcon').not.toMatch(/^import [^;]*from '@ddmc-ds\/ui'/m)
-      expect(text, '外壳不能引入 data/content.ts，页面列表用 data/pages.ts').not.toMatch(/from '[./]*(?:data\/)?content\.js'/)
+      expect(text, '外壳不能引入 data/content.ts 或 data/content-source.ts，页面列表用 data/pages.ts').not.toMatch(
+        /from '[./]*(?:data\/)?content(?:-source)?\.js'/,
+      )
     })
   }
 })

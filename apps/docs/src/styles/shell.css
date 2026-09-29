@@ -1,0 +1,216 @@
+/* 外壳版式（方案 §3），尺寸照 HeroUI 实测（方案 §14）。 */
+.docs-app {
+  min-height: var(--docs-viewport-height);
+}
+
+.docs-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-bottom: var(--size-1) solid var(--docs-color-border);
+  background-color: var(--docs-color-bg);
+}
+
+.docs-header-inner {
+  max-width: var(--docs-container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+}
+
+.docs-header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--docs-header-row-height);
+  padding: 0 var(--space-24);
+}
+
+.docs-header-center {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.docs-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  color: var(--docs-color-fg);
+}
+
+.docs-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-36);
+  height: var(--size-36);
+  border-radius: var(--radius-12);
+  color: var(--docs-color-fg);
+}
+
+/* 栏目标签行：HeroUI 实测行高 40、左右内边距 24、标签间距 12；标签内边距 0/4/8、选中底边 2 */
+.docs-tabs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-12);
+  height: var(--docs-tabs-row-height);
+  padding: 0 var(--space-24);
+}
+
+.docs-tab {
+  padding: 0 var(--space-4) var(--space-8);
+  border-bottom: var(--size-2) solid transparent;
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-tab[aria-current='page'] {
+  border-bottom-color: var(--docs-color-accent);
+  color: var(--docs-color-fg);
+}
+
+.docs-layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: var(--docs-container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+}
+
+/* 左侧目录：HeroUI 实测宽 220、内边距上 16 左 12；分组标题左内边距 8、上间距 16；条目高 36、内边距 8、圆角 12、条目间距 2 */
+.docs-sidebar,
+.docs-drawer {
+  padding: var(--space-16) 0 var(--space-16) var(--space-12);
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: var(--docs-top-nav-height);
+  flex-shrink: 0;
+  width: var(--docs-sidebar-width);
+  max-height: calc(var(--docs-viewport-height) - var(--docs-top-nav-height));
+  overflow-y: auto;
+}
+
+.docs-sidebar-group-title {
+  margin-top: var(--space-16);
+  padding-left: var(--space-8);
+  color: var(--docs-color-fg);
+}
+
+.docs-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.docs-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-36);
+  padding: var(--space-8);
+  border-radius: var(--radius-12);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-nav-link[aria-current='page'] {
+  background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg);
+}
+
+.docs-badge {
+  padding: 0 var(--space-2);
+  color: var(--docs-color-fg-subtle);
+}
+
+/* 正文列：HeroUI 实测宽 912、内边距 32/48/16 */
+.docs-article {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--docs-content-max-width);
+  padding: var(--space-32) var(--docs-article-padding-x) var(--space-16);
+}
+
+[data-docs-article] [id] {
+  scroll-margin-top: var(--docs-top-nav-height);
+}
+
+/* 本页目录：HeroUI 实测宽 240、内边距 24/16/8；条目内边距 6/8/6/12，下一级左内边距 24 */
+.docs-toc {
+  position: sticky;
+  top: var(--docs-top-nav-height);
+  flex-shrink: 0;
+  width: var(--docs-toc-width);
+  max-height: calc(var(--docs-viewport-height) - var(--docs-top-nav-height));
+  overflow-y: auto;
+  padding: var(--space-24) var(--space-16) var(--space-8);
+}
+
+.docs-toc-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-toc-link {
+  display: block;
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-toc-link[data-level='3'] {
+  padding-left: var(--space-24);
+}
+
+.docs-toc-link[aria-current='location'] {
+  color: var(--docs-color-fg);
+  box-shadow: inset var(--size-2) 0 0 var(--docs-color-accent);
+}
+
+.docs-drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background-color: var(--docs-color-overlay);
+}
+
+.docs-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-overlay);
+  width: var(--docs-sidebar-width);
+  overflow-y: auto;
+  background-color: var(--docs-color-surface);
+  /* 面板本身只是打开时接收焦点的容器（tabIndex=-1，不是可操作控件）：键盘打开时浏览器会给整块面板画一圈焦点框，
+   * 深色下是一圈白线，去掉；里面的目录链接仍有各自的焦点框。 */
+  outline: none;
+}
+
+/* 首页与总览页共用：标题下的导语（HeroUI 实测标题与导语间距 16）、链接小标签 */
+.docs-page-lead {
+  margin-top: var(--space-16);
+}
+
+.docs-link-chips,
+.docs-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+}
+
+/* 链接小标签：HeroUI 实测高 32、左右内边距 12、全圆角、间距 8 */
+.docs-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-32);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-full);
+  background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg);
+}

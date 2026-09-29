@@ -1,82 +1,82 @@
-// 左侧分组目录：设计变量（十一个类别 + 组件值 + 普查与覆盖）＋ 按层分组的组件清单（基础组件/
-// 业务组件/楼层与骨架，需求 3）＋ 页面清单。组件/楼层清单来自 @ddmc-ds/ui、@ddmc-ds/biz、
-// @ddmc-ds/blocks 导出的 contracts（经 data/contracts.ts 的轻量入口，不拖入组件实现/antd-mobile，
-// 见该文件注释）。
-//
-// 设计变量类别的中文名/展示顺序改从 data/token-categories.ts 的 TOKEN_CATEGORIES 派生（阶段 2
-// 任务 7 修复轮 1，minor 3.1）：此前这里、TokensPage.tsx、TokenSearch.tsx 各自维护一份同样内容的
-// Record/数组，见该文件的注释——特别是"为什么不放进 data/tokens.ts"那一段：Sidebar 是常驻外壳，
-// 不能因为要拿这份类别标签列表就连带把整份 tokens.json 也拖进首屏。
-import { vars } from '@ddmc-ds/tokens'
-import type { Layer } from '@ddmc-ds/ui/contracts'
+// 左侧目录（方案 §3.2）：只列当前栏目的内容，当前项浅底圆角高亮（NavLink 自带 aria-current="page"）。
+// 组件按 基础组件 / 业务组件 / 楼层 / 骨架 分组，组内按中文名排序；草稿组件带「草稿」小标记。
 import type { ReactNode } from 'react'
-import { NavLink } from 'react-router'
-import { contractsByLayer } from '../data/contracts.js'
+import { NavLink, useLocation } from 'react-router'
+import { contractsByLayer, isTemplateContract } from '../data/contracts.js'
+import type { NavIndexEntry } from '../data/contracts.js'
 import { allPageNav } from '../data/pages.js'
+import { statusLabel } from '../data/status.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
+import { sectionOf } from './sections.js'
 
-const LAYER_GROUPS: { layer: Layer; label: string }[] = [
-  { layer: 'ui', label: '基础组件' },
-  { layer: 'biz', label: '业务组件' },
-  { layer: 'block', label: '楼层与骨架' },
-]
-
-function linkClassName({ isActive }: { isActive: boolean }): string {
-  return isActive ? 'type-standard-14 docs-fg-accent' : 'type-standard-14 docs-fg-muted'
+export interface SidebarProps {
+  /** 抽屉里点了目录项后关闭抽屉 */
+  onNavigate?: () => void
 }
 
-function SidebarGroup({ title, children }: { title: string; children: ReactNode }) {
+const COMPONENT_GROUPS: { title: string; items: () => NavIndexEntry[] }[] = [
+  { title: '基础组件', items: () => contractsByLayer('ui') },
+  { title: '业务组件', items: () => contractsByLayer('biz') },
+  { title: '楼层', items: () => contractsByLayer('block').filter((c) => !isTemplateContract(c.name)) },
+  { title: '骨架', items: () => contractsByLayer('block').filter((c) => isTemplateContract(c.name)) },
+]
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mb-24">
-      <div className="mb-8 type-standard-11 docs-fg-subtle">{title}</div>
-      <div className="flex flex-col gap-6">{children}</div>
+    <div>
+      <div className="docs-sidebar-group-title docs-text-label">{title}</div>
+      <div className="docs-sidebar-list">{children}</div>
     </div>
   )
 }
 
-export function Sidebar() {
+function Item({ to, end, onNavigate, children }: { to: string; end?: boolean; onNavigate?: () => void; children: ReactNode }) {
   return (
-    <nav
-      className="shrink-0 overflow-y-auto border-r docs-border docs-bg-surface px-16 py-24"
-      style={{ width: vars.docs.sidebarWidth }}
-      aria-label="文档站导航"
-    >
-      <SidebarGroup title="设计变量">
-        {TOKEN_CATEGORIES.map(({ category, label }) => (
-          <NavLink key={category} to={`/tokens/${category}`} className={linkClassName}>
-            {label}
-          </NavLink>
-        ))}
-      </SidebarGroup>
+    <NavLink to={to} end={end} className="docs-nav-link docs-text-nav" onClick={onNavigate}>
+      {children}
+    </NavLink>
+  )
+}
 
-      <SidebarGroup title="质量">
-        <NavLink to="/coverage" className={linkClassName}>
-          覆盖率
-        </NavLink>
-      </SidebarGroup>
+export function Sidebar({ onNavigate }: SidebarProps) {
+  const { pathname } = useLocation()
+  const section = sectionOf(pathname)
+  if (!section) return null
 
-      {LAYER_GROUPS.map(({ layer, label }) => {
-        const contracts = contractsByLayer(layer)
-        if (contracts.length === 0) return null
-        return (
-          <SidebarGroup key={layer} title={label}>
-            {contracts.map((c) => (
-              <NavLink key={c.name} to={`/components/${c.name}`} className={linkClassName}>
-                {c.label}
-              </NavLink>
-            ))}
-          </SidebarGroup>
-        )
-      })}
-
-      {allPageNav.length > 0 && (
-        <SidebarGroup title="页面">
-          {allPageNav.map((p) => (
-            <NavLink key={p.id} to={`/pages/${p.id}`} className={linkClassName}>
-              {p.title}
-            </NavLink>
+  return (
+    <nav aria-label={`${section.label}目录`}>
+      {section.key === 'tokens' && (
+        <Group title="设计变量">
+          {TOKEN_CATEGORIES.map(({ category, label }) => (
+            <Item key={category} to={`/tokens/${category}`} onNavigate={onNavigate}>
+              {label}
+            </Item>
           ))}
-        </SidebarGroup>
+        </Group>
+      )}
+      {section.key === 'components' &&
+        COMPONENT_GROUPS.map((group) => {
+          const items = group.items()
+          if (items.length === 0) return null
+          return (
+            <Group key={group.title} title={group.title}>
+              {items.map((c) => (
+                <Item key={c.name} to={`/components/${c.name}`} onNavigate={onNavigate}>
+                  <span className="flex-1">{c.label}</span>
+                  {c.status === 'draft' && <span className="docs-badge docs-text-badge">{statusLabel('draft')}</span>}
+                </Item>
+              ))}
+            </Group>
+          )
+        })}
+      {section.key === 'pages' && (
+        <Group title="页面">
+          {allPageNav.map((p) => (
+            <Item key={p.id} to={`/pages/${p.id}`} onNavigate={onNavigate}>
+              {p.title}
+            </Item>
+          ))}
+        </Group>
       )}
     </nav>
   )
