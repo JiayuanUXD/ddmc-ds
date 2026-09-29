@@ -1,0 +1,18 @@
+{
+  "docs": {
+    "color": {
+      "bg": { "$type": "color", "$value": "{color.neutral.1000}", "$description": "深色外壳页面背景：纯黑。对应 HeroUI 深色外壳实测约 #030303" },
+      "surface": { "$type": "color", "$value": "{color.neutral.900}", "$description": "深色卡片、弹窗、抽屉背景：原始灰阶最深一档" },
+      "surface-muted": { "$type": "color", "$value": "{color.white.1000-a10}", "$description": "深色次级背景：白色 10% 叠在黑底上。HeroUI 深色目录选中项实测为白色 8%，取原始阶梯里最接近的 10%" },
+      "border": { "$type": "color", "$value": "{color.white.1000-a10}", "$description": "深色边框：HeroUI 深色表格边框实测为白色 10%" },
+      "fg": { "$type": "color", "$value": "{color.white.1000}", "$description": "深色正文：白色" },
+      "fg-muted": { "$type": "color", "$value": "{color.white.1000-a65}", "$description": "深色次级文字：白色 65%。HeroUI 实测约 #737373，在黑底上对比度偏低，取更易读的一档（代为决定，见验收记录）" },
+      "fg-subtle": { "$type": "color", "$value": "{color.neutral.500}", "$description": "与浅色相同：原始灰阶 #808080，在白底、黑底上都够读（黑底对比度约 5.3:1）" },
+      "accent": { "$type": "color", "$value": "{color.brand.default}", "$description": "与浅色相同：品牌绿在黑底上对比度足够" },
+      "accent-subtle": { "$type": "color", "$value": "{color.green.500-a9}", "$description": "深色强调浅底：品牌绿 9% 叠在深色上。浅色用的浅绿在黑底上过亮" },
+      "on-accent": { "$type": "color", "$value": "{color.text.inverse}", "$description": "与浅色相同：品牌绿上的白字" },
+      "overlay": { "$type": "color", "$value": "{color.overlay.mask}", "$description": "与浅色相同：半透明黑遮罩" },
+      "stage": { "$type": "color", "$value": "{color.bg.card}", "$description": "与浅色相同：组件预览区始终浅色（方案 §4）" }
+    }
+  }
+}

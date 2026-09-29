@@ -166,10 +166,58 @@ export const vars = {
     "titleText": "var(--divider-title-title-text)"
   },
   "docs": {
+    "articlePaddingX": "var(--docs-article-padding-x)",
+    "breakpointSidebar": "var(--docs-breakpoint-sidebar)",
+    "breakpointToc": "var(--docs-breakpoint-toc)",
+    "codeCollapsedHeight": "var(--docs-code-collapsed-height)",
+    "color": {
+      "accent": "var(--docs-color-accent)",
+      "accentSubtle": "var(--docs-color-accent-subtle)",
+      "bg": "var(--docs-color-bg)",
+      "border": "var(--docs-color-border)",
+      "fg": "var(--docs-color-fg)",
+      "fgMuted": "var(--docs-color-fg-muted)",
+      "fgSubtle": "var(--docs-color-fg-subtle)",
+      "onAccent": "var(--docs-color-on-accent)",
+      "overlay": "var(--docs-color-overlay)",
+      "stage": "var(--docs-color-stage)",
+      "surface": "var(--docs-color-surface)",
+      "surfaceMuted": "var(--docs-color-surface-muted)"
+    },
     "componentPreviewMinHeight": "var(--docs-component-preview-min-height)",
+    "containerMaxWidth": "var(--docs-container-max-width)",
     "contentMaxWidth": "var(--docs-content-max-width)",
+    "examplePreviewPadding": "var(--docs-example-preview-padding)",
+    "headerRowHeight": "var(--docs-header-row-height)",
+    "overviewGridRowGap": "var(--docs-overview-grid-row-gap)",
+    "overviewThumbnailHeight": "var(--docs-overview-thumbnail-height)",
+    "searchDialogMaxHeight": "var(--docs-search-dialog-max-height)",
+    "searchDialogOffsetTop": "var(--docs-search-dialog-offset-top)",
+    "searchDialogWidth": "var(--docs-search-dialog-width)",
+    "searchWidth": "var(--docs-search-width)",
+    "segmentedItemHeight": "var(--docs-segmented-item-height)",
     "sidebarWidth": "var(--docs-sidebar-width)",
-    "topNavHeight": "var(--docs-top-nav-height)"
+    "tabsRowHeight": "var(--docs-tabs-row-height)",
+    "text": {
+      "badge": "var(--docs-text-badge)",
+      "body": "var(--docs-text-body)",
+      "brand": "var(--docs-text-brand)",
+      "buttonSm": "var(--docs-text-button-sm)",
+      "cardTitle": "var(--docs-text-card-title)",
+      "code": "var(--docs-text-code)",
+      "h1": "var(--docs-text-h1)",
+      "h2": "var(--docs-text-h2)",
+      "h3": "var(--docs-text-h3)",
+      "label": "var(--docs-text-label)",
+      "nav": "var(--docs-text-nav)",
+      "searchInput": "var(--docs-text-search-input)",
+      "table": "var(--docs-text-table)",
+      "tableHead": "var(--docs-text-table-head)",
+      "toc": "var(--docs-text-toc)"
+    },
+    "tocWidth": "var(--docs-toc-width)",
+    "topNavHeight": "var(--docs-top-nav-height)",
+    "viewportHeight": "var(--docs-viewport-height)"
   },
   "faq": {
     "answerTagBg": "var(--faq-answer-tag-bg)",
@@ -1286,10 +1334,133 @@ export const values = {
     }
   },
   "docs": {
+    "articlePaddingX": "48px",
+    "breakpointSidebar": "1024px",
+    "breakpointToc": "1280px",
+    "codeCollapsedHeight": "146px",
+    "color": {
+      "accent": "#00B740",
+      "accentSubtle": "#F2FBF5",
+      "bg": "#FFFFFF",
+      "border": "#E6E6E6",
+      "fg": "#1A1A1A",
+      "fgMuted": "#4D4D4D",
+      "fgSubtle": "#808080",
+      "onAccent": "#FFFFFF",
+      "overlay": "rgba(0,0,0,0.5)",
+      "stage": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F5F5F5"
+    },
     "componentPreviewMinHeight": "96px",
-    "contentMaxWidth": "840px",
-    "sidebarWidth": "260px",
-    "topNavHeight": "56px"
+    "containerMaxWidth": "1400px",
+    "contentMaxWidth": "912px",
+    "examplePreviewPadding": "40px",
+    "headerRowHeight": "60px",
+    "overviewGridRowGap": "40px",
+    "overviewThumbnailHeight": "198px",
+    "searchDialogMaxHeight": "545px",
+    "searchDialogOffsetTop": "200px",
+    "searchDialogWidth": "640px",
+    "searchWidth": "400px",
+    "segmentedItemHeight": "26px",
+    "sidebarWidth": "220px",
+    "tabsRowHeight": "40px",
+    "text": {
+      "badge": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "20px",
+        "fontWeight": 600
+      },
+      "body": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "brand": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "buttonSm": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 500
+      },
+      "cardTitle": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "28px",
+        "fontWeight": 500
+      },
+      "code": {
+        "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "fontSize": "13px",
+        "lineHeight": "18.5714px",
+        "fontWeight": 400
+      },
+      "h1": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "28px",
+        "lineHeight": "42px",
+        "fontWeight": 600
+      },
+      "h2": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 600
+      },
+      "h3": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "32px",
+        "fontWeight": 600
+      },
+      "label": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500
+      },
+      "nav": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "searchInput": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "28px",
+        "fontWeight": 400
+      },
+      "table": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "tableHead": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "toc": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "13px",
+        "lineHeight": "18.5714px",
+        "fontWeight": 400
+      }
+    },
+    "tocWidth": "240px",
+    "topNavHeight": "100px",
+    "viewportHeight": "100dvh"
   },
   "faq": {
     "answerTagBg": "#2EB057",
@@ -4539,10 +4710,133 @@ export const values = {
   },
   "app": {
     "docs": {
+      "articlePaddingX": "48px",
+      "breakpointSidebar": "1024px",
+      "breakpointToc": "1280px",
+      "codeCollapsedHeight": "146px",
+      "color": {
+        "accent": "#00B740",
+        "accentSubtle": "#F2FBF5",
+        "bg": "#FFFFFF",
+        "border": "#E6E6E6",
+        "fg": "#1A1A1A",
+        "fgMuted": "#4D4D4D",
+        "fgSubtle": "#808080",
+        "onAccent": "#FFFFFF",
+        "overlay": "rgba(0,0,0,0.5)",
+        "stage": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "surfaceMuted": "#F5F5F5"
+      },
       "componentPreviewMinHeight": "96px",
-      "contentMaxWidth": "840px",
-      "sidebarWidth": "260px",
-      "topNavHeight": "56px"
+      "containerMaxWidth": "1400px",
+      "contentMaxWidth": "912px",
+      "examplePreviewPadding": "40px",
+      "headerRowHeight": "60px",
+      "overviewGridRowGap": "40px",
+      "overviewThumbnailHeight": "198px",
+      "searchDialogMaxHeight": "545px",
+      "searchDialogOffsetTop": "200px",
+      "searchDialogWidth": "640px",
+      "searchWidth": "400px",
+      "segmentedItemHeight": "26px",
+      "sidebarWidth": "220px",
+      "tabsRowHeight": "40px",
+      "text": {
+        "badge": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "10px",
+          "lineHeight": "20px",
+          "fontWeight": 600
+        },
+        "body": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": 400
+        },
+        "brand": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": 600
+        },
+        "buttonSm": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "fontWeight": 500
+        },
+        "cardTitle": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "28px",
+          "fontWeight": 500
+        },
+        "code": {
+          "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+          "fontSize": "13px",
+          "lineHeight": "18.5714px",
+          "fontWeight": 400
+        },
+        "h1": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "42px",
+          "fontWeight": 600
+        },
+        "h2": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px",
+          "fontWeight": 600
+        },
+        "h3": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "32px",
+          "fontWeight": 600
+        },
+        "label": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "fontWeight": 500
+        },
+        "nav": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "fontWeight": 400
+        },
+        "searchInput": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "18px",
+          "lineHeight": "28px",
+          "fontWeight": 400
+        },
+        "table": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "24px",
+          "fontWeight": 400
+        },
+        "tableHead": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "24px",
+          "fontWeight": 600
+        },
+        "toc": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18.5714px",
+          "fontWeight": 400
+        }
+      },
+      "tocWidth": "240px",
+      "topNavHeight": "100px",
+      "viewportHeight": "100dvh"
     },
     "viewer": {
       "outlineColor": "#FF2D9E",
