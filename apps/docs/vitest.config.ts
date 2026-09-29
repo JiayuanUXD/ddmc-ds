@@ -7,8 +7,10 @@
 // - "browser"：复用 `@ddmc-ds/ui/vitest-preset` 的 `uiBrowserProject`，setupFiles 加载文档站自己的
 //   `docs.css`（不是 `@ddmc-ds/ui/styles.css`）——fix round 1 之前这里直接用 ui 的样式表，测试完全
 //   绕开了 docs.css 自己的 `@source` 配置，`docs.css` 的 `@source` 路径写错也测不出来。
+//   任务 9b 起它也接真实的 `docsIconSubsetPlugin`（与 vite.config.ts 相同的子集），测试里的预览应用与开发服务器加载同样多的
+//   模块，见 plainBrowserProject 的注释。
 // - "icon-safety-net" / "icon-safety-net-counterproof"（阶段 3 任务 4 fix round 1 item 2）：与
-//   "browser" 同一套预设，但各自的 Vite 流水线里额外接入真实的 `docsIconSubsetPlugin`——前者传入
+//   "browser" 同一套预设，各自的 Vite 流水线里接入真实的 `docsIconSubsetPlugin`——前者传入
 //   真实的 `collectDocsIconNames()` 结果（渲染文档站会展示的全部示例/页面，断言零个
 //   `data-ddmc-icon-missing`，见 test/icon-safety-net.test.tsx 顶部注释：这是给文档站补的、
 //   apps/export/test/export.test.ts 的等价物），后者传入"真实子集去掉一个已知会用到的图标"
@@ -16,7 +18,7 @@
 //   传给插件的 iconNames 不同，必须是各自独立的 Vite 开发服务器/project，不能靠同一个 "browser"
 //   project 在不同测试之间切换插件配置——Vite 插件是每个 project 固定一份的，不是按测试文件动态换。
 //   两个新文件都特意放在 `test/` 顶层而不是 `test/browser/` 下："browser" project 的 include 是
-//   `test/browser/**/*.test.tsx`，放在别处才不会被它重复捡到（用不该生效的全量图标子集再跑一遍）。
+//   `test/browser/**/*.test.tsx`，放在别处才不会被它重复捡到（用不该生效的图标子集再跑一遍）。
 // `server.fs.allow` 必须包含仓库根目录——文档站的数据模块用 `import.meta.glob` 读取 apps/docs 之外的
 // content/、packages/*/src/**/rules.md，测试跑的开发服务器默认只放行项目自身目录。
 import { fileURLToPath } from 'node:url'
@@ -49,12 +51,17 @@ function browserPreset() {
 }
 
 /** 原有的 "browser" project——只是从"共用一份 preset 对象"改成"调用一次 browserPreset() 拿自己
- * 专属的一份"，行为不变（同样的 setupFiles/plugins/优化依赖），见 browserPreset 上面的注释。 */
+ * 专属的一份"，行为不变（同样的 setupFiles/plugins/优化依赖），见 browserPreset 上面的注释。
+ *
+ * 任务 9b：接上与 vite.config.ts 相同的文档站图标子集插件（真实子集 DOCS_ICON_NAMES），让测试里的预览应用与开发服务器、生产构建
+ * 加载同样的东西。没接的时候 raw-svgs.ts 是全量 glob，测试里每个预览应用多请求 620 个图标模块（1,562 个请求，开发服务器上是 940 个），
+ * 组件页的两个预览一起加载就可能超过浏览器对一个渲染进程同时进行的请求数上限（实测 1,350），超出的请求直接失败
+ * （net::ERR_INSUFFICIENT_RESOURCES），预览应用不启动——等真实预览渲染的用例因此约一成失败。test/test-env-parity.test.ts 守着这一点。 */
 function plainBrowserProject() {
   const preset = browserPreset()
   return {
     server: { fs: { allow: [REPO_ROOT] } },
-    plugins: [react(), tailwindcss(), ...docsDataPlugins()],
+    plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: DOCS_ICON_NAMES }), ...docsDataPlugins()],
     ...preset,
     optimizeDeps: {
       ...preset.optimizeDeps,
@@ -63,8 +70,8 @@ function plainBrowserProject() {
   }
 }
 
-/** "browser" project 的通用底子（server.fs.allow、react/tailwind 插件、优化依赖列表）+ 一个额外的
- * docsIconSubsetPlugin 实例（真实机制，不是重新实现的模拟版）、独立的 project 名与专属的单文件
+/** "browser" project 的通用底子（server.fs.allow、react/tailwind 插件、优化依赖列表）+ 一个
+ * docsIconSubsetPlugin 实例（真实机制，不是重新实现的模拟版，iconNames 由调用方给）、独立的 project 名与专属的单文件
  * include——icon-safety-net/icon-safety-net-counterproof 两个 project 只有 iconNames 不同，共用
  * 这一份工厂，不重复写四遍几乎一样的 project 配置对象。 */
 function iconSubsetBrowserProject(name: string, testFile: string, iconNames: string[]) {
