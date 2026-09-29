@@ -15,6 +15,14 @@ export const moduleTitleContract = defineContract({
       description: '模块标题变体，目前支持“today-frenzy”（今日疯抢）',
     }),
   }),
+  callbacks: [
+    {
+      name: 'onPress',
+      label: '标题点击回调',
+      description: '点击标题整体触发，载荷是当前变体（阶段 4–5 修复波 Track 3：此前实现里有 onPress 但契约没登记）',
+      payload: z.object({ variant: z.enum(['today-frenzy']) }),
+    },
+  ],
   variants: [
     { name: 'today-frenzy', label: '今日疯抢', props: { variant: 'today-frenzy' } },
   ],

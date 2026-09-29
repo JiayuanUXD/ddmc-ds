@@ -119,7 +119,7 @@ export function Button({
     <button
       type="button"
       disabled={disabled}
-      onClick={disabled ? undefined : onPress}
+      onClick={disabled ? undefined : () => onPress?.()}
       aria-label={ariaLabel}
       {...markers}
       className={wrapClassName}

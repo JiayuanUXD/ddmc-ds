@@ -36,7 +36,6 @@ export const orderTimelineDef = blockDef({
     {
       name: 'statusDetailPress',
       label: '点击查看履约详情轨迹',
-      payload: z.object({}),
     },
   ] as const,
   variants: [

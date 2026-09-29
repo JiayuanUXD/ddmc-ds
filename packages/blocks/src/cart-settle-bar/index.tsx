@@ -25,7 +25,7 @@ export const cartSettleBarBlock = defineBlock({
         <div className="flex items-center" style={{ gap: vars.space['6'] }}>
           <SelectButtonOption
             state={props.allChecked ? 'selected' : 'unselected'}
-            onPress={() => onCheckAll?.({ checked: !props.allChecked })}
+            onPress={onCheckAll && (() => onCheckAll({ checked: !props.allChecked }))}
             aria-label="全选购物车所有商品"
           />
           <span className="type-standard-14 text-secondary">全选</span>
@@ -47,7 +47,7 @@ export const cartSettleBarBlock = defineBlock({
             variant="primary"
             size="large"
             disabled={isSettleDisabled}
-            onPress={() => onSettle?.({ count: props.selectedCount, total: props.totalPrice })}
+            onPress={onSettle && (() => onSettle({ count: props.selectedCount, total: props.totalPrice }))}
           >
             {props.selectedCount > 0 ? `去结算(${props.selectedCount})` : '去结算'}
           </Button>

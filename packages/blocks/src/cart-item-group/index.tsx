@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { QuantityControl, SelectButtonOption } from '@ddmc-ds/ui'
+import { OptionalPressable, QuantityControl, SelectButtonOption } from '@ddmc-ds/ui'
 import { Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { cartItemGroupDef } from './cart-item-group.contract.js'
@@ -59,15 +59,15 @@ export const cartItemGroupBlock = defineBlock({
                   {/* 选择勾选框 */}
                   <SelectButtonOption
                     state={item.checked ? 'selected' : 'unselected'}
-                    onPress={() => onItemCheck?.({ id: item.id, checked: !item.checked })}
+                    onPress={onItemCheck && (() => onItemCheck({ id: item.id, checked: !item.checked }))}
                     aria-label={`勾选${item.title}`}
                   />
 
                   {/* 商品图片 */}
-                  <button
-                    type="button"
-                    onClick={onItemPress ? () => onItemPress({ id: item.id }) : undefined}
-                    className="shrink-0 cursor-pointer border-none bg-transparent p-0 overflow-hidden rounded-2"
+                  <OptionalPressable
+                    aria-label={`查看${item.title}`}
+                    onPress={onItemPress && (() => onItemPress({ id: item.id }))}
+                    className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden rounded-2"
                     style={{
                       width: vars.size['72'],
                       height: vars.size['72'],
@@ -78,20 +78,19 @@ export const cartItemGroupBlock = defineBlock({
                       alt={item.title}
                       className="w-full h-full object-cover block"
                     />
-                  </button>
+                  </OptionalPressable>
 
                   {/* 商品右侧详情与控制 */}
                   <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ height: vars.size['72'] }}>
                     <div className="flex flex-col" style={{ gap: vars.space['2'] }}>
-                      <button
-                        type="button"
-                        onClick={onItemPress ? () => onItemPress({ id: item.id }) : undefined}
-                        className="text-left cursor-pointer border-none bg-transparent p-0"
+                      <OptionalPressable
+                        onPress={onItemPress && (() => onItemPress({ id: item.id }))}
+                        className="text-left cursor-pointer bg-transparent p-0"
                       >
                         <span className="type-header-14 text-primary line-clamp-1 block">
                           {item.title}
                         </span>
-                      </button>
+                      </OptionalPressable>
                       <div className="flex items-center" style={{ gap: vars.space['6'] }}>
                         {item.spec && (
                           <span className="type-standard-11 text-tertiary">{item.spec}</span>
@@ -119,10 +118,14 @@ export const cartItemGroupBlock = defineBlock({
                           <s className="type-strike-10 text-disabled">¥{item.originPrice}</s>
                         )}
                       </div>
+                      {/* 没有接 onChange 时改用 defaultValue（非受控）：CONVENTIONS §3 允许"不传 onChange
+                          也能用"，但受控的 value + 缺席的 onChange 会让加减号变成点了没反应的控件 */}
                       <QuantityControl
-                        value={item.quantity}
+                        {...(onItemQuantityChange
+                          ? { value: item.quantity }
+                          : { defaultValue: item.quantity })}
                         min={1}
-                        onChange={({ value }) => onItemQuantityChange?.({ id: item.id, quantity: value })}
+                        onChange={onItemQuantityChange && (({ value }) => onItemQuantityChange({ id: item.id, quantity: value }))}
                         itemLabel={item.title}
                       />
                     </div>
@@ -148,17 +151,13 @@ export const cartItemGroupBlock = defineBlock({
               <span className="type-header-14 text-secondary">
                 失效商品 ({props.expiredItems.length})
               </span>
-              <button
-                type="button"
-                onClick={
-                  onClearExpired
-                    ? () => onClearExpired({ count: props.expiredItems!.length })
-                    : undefined
-                }
-                className="cursor-pointer border-none bg-transparent p-0 type-standard-12 text-tertiary"
+              <OptionalPressable
+                onPress={onClearExpired && (() => onClearExpired({ count: props.expiredItems!.length }))}
+                className="hit-area-min-y cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
+                style={{ position: 'relative' }}
               >
                 清空失效商品
-              </button>
+              </OptionalPressable>
             </div>
             <div className="flex flex-col">
               {props.expiredItems.map((item, idx) => {

@@ -23,12 +23,10 @@ export const checkoutAddressDeliveryDef = blockDef({
     {
       name: 'addressPress',
       label: '点击选择或更换收货地址',
-      payload: z.object({}),
     },
     {
       name: 'deliveryTimePress',
       label: '点击更换配送时段',
-      payload: z.object({}),
     },
   ] as const,
   variants: [

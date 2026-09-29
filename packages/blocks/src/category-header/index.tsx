@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { categoryHeaderDef } from './category-header.contract.js'
 
@@ -30,8 +30,9 @@ export const categoryHeaderBlock = defineBlock({
             paddingBottom: vars.space['2'],
           }}
         >
-          <Pressable
-            onPress={onSearchPress ? () => onSearchPress() : undefined}
+          <OptionalPressable
+            aria-label={props.searchPlaceholder}
+            onPress={onSearchPress}
             className="w-full flex items-center bg-card rounded-full"
             style={{
               height: vars.size['32'],
@@ -44,7 +45,7 @@ export const categoryHeaderBlock = defineBlock({
             <span className="type-standard-14 text-secondary">
               {props.searchPlaceholder}
             </span>
-          </Pressable>
+          </OptionalPressable>
         </div>
 
         {/* 一级分类横向滚动 */}
@@ -64,11 +65,10 @@ export const categoryHeaderBlock = defineBlock({
               const isSelected = item.id === props.selectedId
               const iconSrc = isSelected ? (item.selectedIcon ?? item.icon) : (item.icon ?? item.selectedIcon)
               return (
-                <button
+                <OptionalPressable
                   key={item.id}
-                  type="button"
-                  onClick={() => onCategorySelect?.({ id: item.id, label: item.label })}
-                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer border-none outline-none bg-transparent"
+                  onPress={onCategorySelect && (() => onCategorySelect({ id: item.id, label: item.label }))}
+                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer bg-transparent"
                   style={{
                     width: vars.categoryHeader.itemWidth,
                     height: vars.categoryHeader.itemHeight,
@@ -116,23 +116,22 @@ export const categoryHeaderBlock = defineBlock({
                       {item.label}
                     </span>
                   </div>
-                </button>
+                </OptionalPressable>
               )
             })}
           </div>
 
           {/* 右侧全部按钮 */}
-          <button
-            type="button"
-            onClick={onAllPress ? () => onAllPress() : undefined}
-            className="absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer border-none bg-card shadow-level-1 type-standard-12 text-brand"
+          <OptionalPressable
+            onPress={onAllPress}
+            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 type-standard-12 text-brand"
             style={{
               width: vars.categoryHeader.allButtonWidth,
             }}
           >
             <span>全</span>
             <span>部</span>
-          </button>
+          </OptionalPressable>
         </div>
       </div>
     )

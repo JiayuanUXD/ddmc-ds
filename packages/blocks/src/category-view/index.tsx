@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Tabs } from '@ddmc-ds/ui'
+import { OptionalPressable, Tabs } from '@ddmc-ds/ui'
 import { ProductCard } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { categoryViewDef } from './category-view.contract.js'
@@ -22,10 +22,13 @@ export const categoryViewBlock = defineBlock({
             orientation="vertical"
             items={props.subCategories.map((sub) => ({ key: sub.id, label: sub.name }))}
             value={props.activeSubCategoryId}
-            onChange={({ key }) => {
-              const sub = props.subCategories.find((s) => s.id === key)
-              if (sub) onSubCategoryChange?.({ id: sub.id, name: sub.name })
-            }}
+            onChange={
+              onSubCategoryChange &&
+              (({ key }) => {
+                const sub = props.subCategories.find((s) => s.id === key)
+                if (sub) onSubCategoryChange({ id: sub.id, name: sub.name })
+              })
+            }
             aria-label="二级分类"
           />
         </div>
@@ -52,12 +55,12 @@ export const categoryViewBlock = defineBlock({
                 {props.subTags.map((tag) => {
                   const isActive = tag === props.activeSubTag
                   return (
-                    <button
+                    <OptionalPressable
                       key={tag}
-                      type="button"
-                      onClick={() => onSubTagChange?.({ tag })}
-                      className="shrink-0 flex items-center justify-center cursor-pointer border-none outline-none rounded-2"
+                      onPress={onSubTagChange && (() => onSubTagChange({ tag }))}
+                      className="hit-area-min-y shrink-0 flex items-center justify-center cursor-pointer rounded-2"
                       style={{
+                        position: 'relative',
                         height: vars.size['24'],
                         paddingLeft: vars.space['8'],
                         paddingRight: vars.space['8'],
@@ -66,7 +69,7 @@ export const categoryViewBlock = defineBlock({
                       }}
                     >
                       <span className="type-standard-11 whitespace-nowrap">{tag}</span>
-                    </button>
+                    </OptionalPressable>
                   )
                 })}
               </div>
@@ -84,11 +87,11 @@ export const categoryViewBlock = defineBlock({
                 ).map((sortItem) => {
                   const isSortActive = props.sort === sortItem.key
                   return (
-                    <button
+                    <OptionalPressable
                       key={sortItem.key}
-                      type="button"
-                      onClick={() => onSortChange?.({ sort: sortItem.key })}
-                      className="cursor-pointer border-none bg-transparent p-0 outline-none"
+                      onPress={onSortChange && (() => onSortChange({ sort: sortItem.key }))}
+                      className="hit-area-min-y cursor-pointer bg-transparent p-0"
+                      style={{ position: 'relative' }}
                     >
                       <span
                         className={
@@ -99,7 +102,7 @@ export const categoryViewBlock = defineBlock({
                       >
                         {sortItem.label}
                       </span>
-                    </button>
+                    </OptionalPressable>
                   )
                 })}
               </div>
@@ -135,10 +138,8 @@ export const categoryViewBlock = defineBlock({
                   orderCount={prod.orderCount}
                   star={prod.star}
                   outOfStock={prod.outOfStock}
-                  onPress={onProductPress ? () => onProductPress({ id: prod.id, title: prod.title }) : undefined}
-                  onCartPress={
-                    onCartAdd ? () => onCartAdd({ id: prod.id, title: prod.title, price: prod.price }) : undefined
-                  }
+                  onPress={onProductPress && (() => onProductPress({ id: prod.id, title: prod.title }))}
+                  onCartPress={onCartAdd && (() => onCartAdd({ id: prod.id, title: prod.title, price: prod.price }))}
                 />
               </div>
             ))}

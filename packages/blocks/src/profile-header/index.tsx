@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileHeaderDef } from './profile-header.contract.js'
 
@@ -27,8 +27,9 @@ export const profileHeaderBlock = defineBlock({
           }}
         >
           {/* 头像与昵称 */}
-          <Pressable
-            onPress={onAvatarPress ? () => onAvatarPress({ nickname: props.nickname }) : undefined}
+          <OptionalPressable
+            aria-label={`${props.nickname} 个人资料`}
+            onPress={onAvatarPress && (() => onAvatarPress({ nickname: props.nickname }))}
             className="flex items-center"
             style={{ gap: vars.space['8'] }}
           >
@@ -78,17 +79,17 @@ export const profileHeaderBlock = defineBlock({
                 <span className="type-standard-12 text-tertiary">{props.phone}</span>
               )}
             </div>
-          </Pressable>
+          </OptionalPressable>
 
           {/* 设置入口 */}
-          <button
-            type="button"
-            onClick={onSettingsPress ? () => onSettingsPress({}) : undefined}
-            className="cursor-pointer border-none bg-transparent p-0 text-secondary"
+          <OptionalPressable
+            onPress={onSettingsPress}
+            className="hit-area-min cursor-pointer bg-transparent p-0 text-secondary"
+            style={{ position: 'relative' }}
             aria-label="设置"
           >
             <Icon name="Settings" size={24} />
-          </button>
+          </OptionalPressable>
         </div>
 
         {/* 会员权益引导卡片 */}
@@ -100,13 +101,9 @@ export const profileHeaderBlock = defineBlock({
               paddingBottom: vars.space['8'],
             }}
           >
-            <div
-              onClick={
-                onMemberCardPress
-                  ? () => onMemberCardPress({ memberType: props.memberType })
-                  : undefined
-              }
-              className="rounded-card flex items-center justify-between cursor-pointer"
+            <OptionalPressable
+              onPress={onMemberCardPress && (() => onMemberCardPress({ memberType: props.memberType }))}
+              className="appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"
               style={{
                 paddingLeft: vars.space['12'],
                 paddingRight: vars.space['12'],
@@ -182,7 +179,7 @@ export const profileHeaderBlock = defineBlock({
                   </span>
                 </div>
               )}
-            </div>
+            </OptionalPressable>
           </div>
         )}
       </div>

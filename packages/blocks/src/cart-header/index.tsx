@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { cartHeaderDef } from './cart-header.contract.js'
 
@@ -25,15 +25,15 @@ export const cartHeaderBlock = defineBlock({
       >
         {/* 站点与时效信息 */}
         <div className="flex items-center justify-between">
-          <Pressable
-            onPress={onSitePress ? () => onSitePress({ siteName: props.siteName }) : undefined}
-            className="flex items-center"
+          <OptionalPressable
+            onPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))}
+            className="hit-area-min-y flex items-center"
             style={{ gap: vars.space['4'] }}
           >
             <Icon name="Location" size={16} />
             <span className="type-header-16 text-primary">{props.siteName}</span>
             <Icon name="Right" size={12} />
-          </Pressable>
+          </OptionalPressable>
           <div className="flex items-center" style={{ gap: vars.space['3'] }}>
             <span className="type-standard-12 text-brand">{props.deliveryNotice}</span>
           </div>
@@ -57,15 +57,14 @@ export const cartHeaderBlock = defineBlock({
             )}
           </div>
           {!isFree && (
-            <button
-              type="button"
-              onClick={onAddMorePress ? () => onAddMorePress({ neededAmount: needed }) : undefined}
-              className="flex items-center cursor-pointer border-none bg-transparent p-0 outline-none"
-              style={{ gap: vars.space['2'] }}
+            <OptionalPressable
+              onPress={onAddMorePress && (() => onAddMorePress({ neededAmount: needed }))}
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0"
+              style={{ position: 'relative', gap: vars.space['2'] }}
             >
               <span className="type-header-14 text-brand">去凑单</span>
               <Icon name="Right" size={12} />
-            </button>
+            </OptionalPressable>
           )}
         </div>
       </div>

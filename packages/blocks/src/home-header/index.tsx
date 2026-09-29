@@ -28,15 +28,15 @@ export const homeHeaderBlock = defineBlock({
         <LocationBar
           address={props.address}
           site={props.site}
-          onAddressPress={addressPress ? () => addressPress({}) : undefined}
-          onMessagePress={messagePress ? () => messagePress({}) : undefined}
+          onAddressPress={addressPress}
+          onMessagePress={messagePress}
         />
         <SearchBar
           hotword={props.hotword}
           showAi={props.showAi}
           onSearch={search ? (p) => search(p) : undefined}
-          onScanPress={scan ? () => scan({}) : undefined}
-          onAiPress={aiPress ? () => aiPress({}) : undefined}
+          onScanPress={scan}
+          onAiPress={aiPress}
         />
       </div>
     )

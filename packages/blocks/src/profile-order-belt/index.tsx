@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Icon } from '@ddmc-ds/ui'
+import { Badge, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import type { IconName } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileOrderBeltDef } from './profile-order-belt.contract.js'
@@ -27,29 +27,23 @@ export const profileOrderBeltBlock = defineBlock({
         {/* 头部：标题与查看全部 */}
         <div className="flex items-center justify-between">
           <span className="type-header-16 text-primary">{props.title}</span>
-          <button
-            type="button"
-            onClick={onAllOrdersPress ? () => onAllOrdersPress({}) : undefined}
-            className="flex items-center cursor-pointer border-none bg-transparent p-0 text-secondary"
-            style={{ gap: vars.space['2'] }}
+          <OptionalPressable
+            onPress={onAllOrdersPress}
+            className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-secondary"
+            style={{ position: 'relative', gap: vars.space['2'] }}
           >
             <span className="type-standard-12 text-secondary">{props.allOrdersText}</span>
             <Icon name="Right" size={12} />
-          </button>
+          </OptionalPressable>
         </div>
 
         {/* 5项状态横向排列 */}
         <div className="flex items-center justify-around">
           {props.items.map((item) => (
-            <button
+            <OptionalPressable
               key={item.key}
-              type="button"
-              onClick={
-                onOrderStatusPress
-                  ? () => onOrderStatusPress({ key: item.key, label: item.label })
-                  : undefined
-              }
-              className="flex flex-col items-center cursor-pointer border-none bg-transparent p-0 relative"
+              onPress={onOrderStatusPress && (() => onOrderStatusPress({ key: item.key, label: item.label }))}
+              className="hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative"
               style={{ gap: vars.space['4'] }}
             >
               <div className="relative">
@@ -63,7 +57,7 @@ export const profileOrderBeltBlock = defineBlock({
               <span className="type-standard-12 text-secondary whitespace-nowrap">
                 {item.label}
               </span>
-            </button>
+            </OptionalPressable>
           ))}
         </div>
       </div>

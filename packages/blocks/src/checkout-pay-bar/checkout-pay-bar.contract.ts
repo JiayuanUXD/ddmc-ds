@@ -28,7 +28,6 @@ export const checkoutPayBarDef = blockDef({
     {
       name: 'detailPress',
       label: '点击优惠明细',
-      payload: z.object({}),
     },
   ] as const,
   variants: [

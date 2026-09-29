@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { checkoutPayBarDef } from './checkout-pay-bar.contract.js'
@@ -30,14 +30,14 @@ export const checkoutPayBarBlock = defineBlock({
             {props.totalDiscount && (
               <span className="type-standard-11 text-price">{props.totalDiscount}</span>
             )}
-            <button
-              type="button"
-              onClick={onDetailPress ? () => onDetailPress({}) : undefined}
-              className="flex items-center cursor-pointer border-none bg-transparent p-0 text-secondary"
+            <OptionalPressable
+              onPress={onDetailPress}
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-secondary"
+              style={{ position: 'relative' }}
             >
               <span className="type-standard-11 text-secondary">明细</span>
               <Icon name="Right" size={12} />
-            </button>
+            </OptionalPressable>
           </div>
         </div>
 

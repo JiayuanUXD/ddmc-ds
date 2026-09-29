@@ -35,7 +35,6 @@ export const profileOrderBeltDef = blockDef({
     {
       name: 'allOrdersPress',
       label: '点击全部订单',
-      payload: z.object({}),
     },
   ] as const,
   variants: [
