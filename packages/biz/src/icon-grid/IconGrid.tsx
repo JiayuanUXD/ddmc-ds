@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
+import { OptionalPressable, type BadgeData } from '@ddmc-ds/ui'
 import { vars } from '@ddmc-ds/tokens'
 import { iconGridMeta } from './icon-grid.meta.js'
 
@@ -7,7 +8,9 @@ export interface IconGridItem {
   id: string
   label: string
   icon: string
-  badge?: string
+  /** 角标数据（CONVENTIONS §7）：与 Badge 共用的数据形状；本组件按 ddds 金刚位的自有变量
+   * （`icon-grid.badge-*`）渲染，不复用 Badge 的视觉。 */
+  badge?: BadgeData
   iconSize?: '48' | '38'
 }
 
@@ -20,10 +23,22 @@ export interface IconGridProps {
   activePage?: number
   /** 底部分页指示器：总页数（≥2 时才显示） */
   totalPages?: number
-  /** 导航项点击回调 */
-  onItemPress?: (payload: { id: string; label: string }) => void
+  /** 选中导航项的回调（CONVENTIONS §2：一组条目里选中某一项用 onSelect({ key })） */
+  onSelect?: (payload: { key: string }) => void
   className?: string
   style?: CSSProperties
+}
+
+/** 把 BadgeData 折算成本组件角标要显示的文本：`text` 类型取 text，`count` 类型取数值（0 且未声明
+ * showZero 时不显示），`dot` 类型没有文字。 */
+function badgeText(badge: BadgeData): string | undefined {
+  if (badge.type === 'dot') return undefined
+  if (badge.type === 'count' || (badge.type === undefined && badge.count !== undefined)) {
+    if (badge.count === undefined) return undefined
+    if (badge.count === 0 && !badge.showZero) return undefined
+    return String(badge.count)
+  }
+  return badge.text
 }
 
 function PageIndicator({
@@ -84,7 +99,7 @@ export function IconGrid({
   columns = 5,
   activePage,
   totalPages,
-  onItemPress,
+  onSelect,
   className,
   style,
 }: IconGridProps): ReactElement {
@@ -126,13 +141,13 @@ export function IconGrid({
             const size = isSmall ? vars.iconGrid.smallIconSize : vars.iconGrid.standardIconSize
             const gap = isSmall ? vars.space['6'] : vars.space['8']
             const labelColor = isSmall ? vars.iconGrid.labelColorSmall : vars.iconGrid.labelColorStandard
+            const itemBadgeText = item.badge ? badgeText(item.badge) : undefined
 
             return (
-              <button
-                type="button"
+              <OptionalPressable
                 key={item.id}
-                aria-label={item.badge ? `${item.label} ${item.badge}` : item.label}
-                onClick={() => onItemPress?.({ id: item.id, label: item.label })}
+                aria-label={itemBadgeText ? `${item.label} ${itemBadgeText}` : item.label}
+                onPress={onSelect && (() => onSelect({ key: item.id }))}
                 style={{
                   flex: 1,
                   display: 'flex',
@@ -143,7 +158,6 @@ export function IconGrid({
                   padding: vars.space['0'],
                   border: 'none',
                   background: 'transparent',
-                  outline: 'none',
                 }}
               >
                 <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
@@ -157,7 +171,7 @@ export function IconGrid({
                       display: 'block',
                     }}
                   />
-                  {item.badge && (
+                  {itemBadgeText && (
                     <div
                       style={{
                         position: 'absolute',
@@ -184,7 +198,7 @@ export function IconGrid({
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {item.badge}
+                        {itemBadgeText}
                       </span>
                     </div>
                   )}
@@ -203,7 +217,7 @@ export function IconGrid({
                 >
                   {item.label}
                 </span>
-              </button>
+              </OptionalPressable>
             )
           })}
           {row.length < columns &&

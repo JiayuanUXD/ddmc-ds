@@ -1,10 +1,11 @@
 import { z } from 'zod'
+import { iconNameSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const serviceGridItemSchema = z.object({
   id: z.string().meta({ label: '服务项 ID' }),
   label: z.string().meta({ label: '服务名称，如“优惠券”' }),
-  icon: z.string().meta({ label: '图标名称' }),
+  icon: iconNameSchema().meta({ label: '图标名称' }),
   subLabel: z.string().optional().meta({ label: '补充说明，如“3张可用”' }),
 })
 

@@ -20,7 +20,7 @@ import { memberBadgeContract } from './member-badge/member-badge.contract.js'
 import { mindBeltContract } from './mind-belt/mind-belt.contract.js'
 import { moduleTitleContract } from './module-title/module-title.contract.js'
 import { priceContract } from './price/price.contract.js'
-import { productCardContract } from './product-card/product-card.contract.js'
+import { marketingTagSchema, productCardContract } from './product-card/product-card.contract.js'
 import { searchBarContract } from './search-bar/search-bar.contract.js'
 import { iconGridContract } from './icon-grid/icon-grid.contract.js'
 import { todayFrenzyContract } from './today-frenzy/today-frenzy.contract.js'
@@ -37,6 +37,7 @@ export {
   memberBadgeContract,
   mindBeltContract,
   moduleTitleContract,
+  marketingTagSchema,
   priceContract,
   productCardContract,
   productInfoListContract,

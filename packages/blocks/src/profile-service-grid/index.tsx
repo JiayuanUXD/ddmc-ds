@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import type { IconName } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileServiceGridDef } from './profile-service-grid.contract.js'
@@ -37,15 +37,10 @@ export const profileServiceGridBlock = defineBlock({
           }}
         >
           {props.items.map((item) => (
-            <button
+            <OptionalPressable
               key={item.id}
-              type="button"
-              onClick={
-                onItemPress
-                  ? () => onItemPress({ id: item.id, label: item.label })
-                  : undefined
-              }
-              className="flex flex-col items-center justify-center cursor-pointer border-none bg-transparent p-0"
+              onPress={onItemPress && (() => onItemPress({ id: item.id, label: item.label }))}
+              className="hit-area-min flex flex-col items-center justify-center cursor-pointer bg-transparent p-0"
               style={{ gap: vars.space['4'] }}
             >
               <Icon name={item.icon as IconName} size={24} className="text-primary" />
@@ -57,7 +52,7 @@ export const profileServiceGridBlock = defineBlock({
                   {item.subLabel}
                 </span>
               )}
-            </button>
+            </OptionalPressable>
           ))}
         </div>
       </div>

@@ -1,21 +1,11 @@
 import { z } from 'zod'
+import { marketingTagSchema } from '@ddmc-ds/biz/contracts'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-export const marketingTagSchema = z.object({
-  type: z.enum([
-    '绿色底',
-    '粉红底',
-    '橙色底',
-    '蓝色底',
-    '省',
-    '折',
-    '绿卡返现',
-    '近N天低价',
-    '疯抢专享价',
-  ]).meta({ label: '标签类型' }),
-  text: z.string().optional().meta({ label: '标签文案' }),
-})
+// 营销标签 schema 直接复用 @ddmc-ds/biz 的 ProductCard 契约里的那一个（同一个 zod 实例，不重新声明
+// 一份枚举——两份枚举以后一定会漂移；做法与 coupon-list 复用 CouponCard 契约字段一致）。
+export { marketingTagSchema }
 
 export const waterfallProductSchema = z.object({
   id: z.string().meta({ label: '商品 ID' }),
@@ -63,7 +53,7 @@ export const productWaterfallDef = blockDef({
             unit: '/把',
             benefitPoint: '叮咚基地｜当日采摘',
             image: placeholderImage('茼蒿', 300, 300),
-            mktTags: [{ type: '绿色底', text: '今日达' }],
+            mktTags: [{ type: 'green', text: '今日达' }],
           },
           {
             id: '2',
@@ -72,7 +62,7 @@ export const productWaterfallDef = blockDef({
             unit: '/盒',
             benefitPoint: '乳山产地｜全批次检测',
             image: placeholderImage('生蚝', 300, 300),
-            mktTags: [{ type: '近N天低价', text: '近14天低价' }],
+            mktTags: [{ type: 'low-price', text: '近14天低价' }],
           },
         ],
       },

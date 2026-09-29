@@ -5,10 +5,29 @@
     "riderName": "李师傅",
     "riderPhone": "13912345678",
     "nodes": [
-      { "id": "ordered", "title": "已下单", "time": "17:30", "active": true },
-      { "id": "packed", "title": "打包完成", "time": "17:45", "active": true },
-      { "id": "delivering", "title": "配送中", "time": "18:02", "active": true },
-      { "id": "finished", "title": "已送达", "active": false }
+      {
+        "id": "ordered",
+        "title": "已下单",
+        "time": "17:30",
+        "active": true
+      },
+      {
+        "id": "packed",
+        "title": "打包完成",
+        "time": "17:45",
+        "active": true
+      },
+      {
+        "id": "delivering",
+        "title": "配送中",
+        "time": "18:02",
+        "active": true
+      },
+      {
+        "id": "finished",
+        "title": "已送达",
+        "active": false
+      }
     ]
   },
   "items": {
@@ -18,7 +37,9 @@
         "id": "od1",
         "title": "崇明生态草莓 500g 精装盒",
         "spec": "500g/盒",
-        "image": { "$asset": "cart/product-yuanqi.png" },
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
         "price": "29.90",
         "quantity": 2,
         "checked": true
@@ -27,7 +48,9 @@
         "id": "od2",
         "title": "日日鲜冷藏鲜牛奶 950ml",
         "spec": "950ml/瓶",
-        "image": { "$asset": "cart/product-haoxian.png" },
+        "image": {
+          "$asset": "cart/product-haoxian.png"
+        },
         "price": "12.80",
         "quantity": 1,
         "checked": true
@@ -39,9 +62,20 @@
     "estimatedPrice": "89.50",
     "total": "实付金额 ¥89.50",
     "rows": [
-      { "label": "商品总价", "value": "¥110.80" },
-      { "label": "配送费", "value": "¥0.00", "originalValue": "¥5.00" },
-      { "label": "优惠券减免", "value": "-¥21.30", "discount": true }
+      {
+        "label": "商品总价",
+        "value": "¥110.80"
+      },
+      {
+        "label": "配送费",
+        "value": "¥0.00",
+        "originalValue": "¥5.00"
+      },
+      {
+        "label": "优惠券减免",
+        "value": "-¥21.30",
+        "discount": true
+      }
     ]
   },
   "faq": {
@@ -50,5 +84,34 @@
       "question": "配送超时如何申请赔付？",
       "answer": "若订单超出预约时段未送达，您可在订单详情页发起超时赔付申请，客服将快速为您核实并补偿无门槛红包。"
     }
+  },
+  "timelineCompleted": {
+    "orderStatus": "订单已送达",
+    "statusDesc": "感谢您对叮咚买菜的信任，期待再次为您服务",
+    "nodes": [
+      {
+        "id": "ordered",
+        "title": "已下单",
+        "time": "17:30",
+        "active": true
+      },
+      {
+        "id": "packed",
+        "title": "打包完成",
+        "time": "17:45",
+        "active": true
+      },
+      {
+        "id": "delivering",
+        "title": "配送中",
+        "time": "18:02",
+        "active": true
+      },
+      {
+        "id": "finished",
+        "title": "已送达",
+        "active": true
+      }
+    ]
   }
 }

@@ -7,7 +7,8 @@
 import { PageView } from '@ddmc-ds/page'
 import type { Issue } from '@ddmc-ds/page/core'
 import { useSearchParams } from 'react-router'
-import { contentSource, findPage } from '../data/content.js'
+import { contentSource } from '../data/content-source.js'
+import { findPage } from '../data/content.js'
 import { pageRegistry } from '../data/demos.js'
 
 function handleIssue(issue: Issue): void {

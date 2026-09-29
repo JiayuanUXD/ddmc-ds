@@ -35,7 +35,6 @@ export const profileHeaderDef = blockDef({
     {
       name: 'settingsPress',
       label: '点击设置',
-      payload: z.object({}),
     },
     {
       name: 'memberCardPress',

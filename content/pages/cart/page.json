@@ -6,14 +6,30 @@
   "template": {
     "type": "primary",
     "props": {
-      "activeTab": "cart",
+      "activeTab": {
+        "$var": "activeTab"
+      },
       "header": "standard",
       "statusBarTheme": "dark",
       "showTabBar": true,
-      "cartBadge": 3
+      "cartBadge": {
+        "$var": "cartCount"
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        }
+      ]
     }
   },
   "vars": {
+    "activeTab": "cart",
     "cartCount": 3
   },
   "slots": {
@@ -25,8 +41,18 @@
           "$mock": "cart.header"
         },
         "on": {
-          "sitePress": [{ "action": "toast", "text": "切换站点暂未开放" }],
-          "addMorePress": [{ "action": "toast", "text": "跳转凑单专区" }]
+          "sitePress": [
+            {
+              "action": "toast",
+              "text": "切换站点暂未开放"
+            }
+          ],
+          "addMorePress": [
+            {
+              "action": "toast",
+              "text": "跳转凑单专区"
+            }
+          ]
         }
       },
       {
@@ -36,10 +62,30 @@
           "$mock": "cart.itemGroup"
         },
         "on": {
-          "itemCheck": [{ "action": "toast", "text": "已变更商品选中状态" }],
-          "itemQuantityChange": [{ "action": "toast", "text": "已更新购买数量" }],
-          "itemPress": [{ "action": "toast", "text": "查看商品详情" }],
-          "clearExpired": [{ "action": "toast", "text": "已清空失效商品" }]
+          "itemCheck": [
+            {
+              "action": "toast",
+              "text": "已变更商品选中状态"
+            }
+          ],
+          "itemQuantityChange": [
+            {
+              "action": "toast",
+              "text": "已更新购买数量"
+            }
+          ],
+          "itemPress": [
+            {
+              "action": "toast",
+              "text": "查看商品详情"
+            }
+          ],
+          "clearExpired": [
+            {
+              "action": "toast",
+              "text": "已清空失效商品"
+            }
+          ]
         }
       }
     ],
@@ -51,10 +97,36 @@
           "$mock": "cart.settleBar"
         },
         "on": {
-          "checkAll": [{ "action": "toast", "text": "切换全选状态" }],
-          "settle": [{ "action": "toast", "text": "前往结算确认页" }]
+          "checkAll": [
+            {
+              "action": "toast",
+              "text": "切换全选状态"
+            }
+          ],
+          "settle": [
+            {
+              "action": "toast",
+              "text": "前往结算确认页"
+            }
+          ]
         }
       }
     ]
+  },
+  "states": {
+    "empty": {
+      "label": "购物车空态",
+      "vars": {
+        "cartCount": 0
+      },
+      "patch": {
+        "cartItemGroup": {
+          "$mock": "cart.itemGroupEmpty"
+        },
+        "cartSettleBar": {
+          "$mock": "cart.settleBarEmpty"
+        }
+      }
+    }
   }
 }

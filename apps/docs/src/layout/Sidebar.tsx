@@ -49,6 +49,12 @@ export function Sidebar() {
         ))}
       </SidebarGroup>
 
+      <SidebarGroup title="质量">
+        <NavLink to="/coverage" className={linkClassName}>
+          覆盖率
+        </NavLink>
+      </SidebarGroup>
+
       {LAYER_GROUPS.map(({ layer, label }) => {
         const contracts = contractsByLayer(layer)
         if (contracts.length === 0) return null

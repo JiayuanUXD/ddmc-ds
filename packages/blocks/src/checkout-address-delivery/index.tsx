@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable, Tag } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { checkoutAddressDeliveryDef } from './checkout-address-delivery.contract.js'
 
@@ -26,8 +26,9 @@ export const checkoutAddressDeliveryBlock = defineBlock({
         }}
       >
         {/* 地址区域 */}
-        <Pressable
-          onPress={onAddressPress ? () => onAddressPress({}) : undefined}
+        <OptionalPressable
+          aria-label="选择收货地址"
+          onPress={onAddressPress}
           className="flex items-center justify-between"
         >
           {hasAddress ? (
@@ -52,14 +53,15 @@ export const checkoutAddressDeliveryBlock = defineBlock({
             </div>
           )}
           <Icon name="Right" size={16} className="text-tertiary shrink-0" />
-        </Pressable>
+        </OptionalPressable>
 
         {/* 分隔线 */}
         <div className="border-b border-subtle" />
 
         {/* 配送时段选择 */}
-        <Pressable
-          onPress={onDeliveryTimePress ? () => onDeliveryTimePress({}) : undefined}
+        <OptionalPressable
+          aria-label="选择配送时段"
+          onPress={onDeliveryTimePress}
           className="flex items-center justify-between"
         >
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
@@ -67,7 +69,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
             <span className="type-header-14 text-brand">{props.deliveryTime}</span>
           </div>
           <Icon name="Right" size={16} className="text-tertiary shrink-0" />
-        </Pressable>
+        </OptionalPressable>
       </div>
     )
   },

@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { placeholderImage } from '@ddmc-ds/ui/contracts'
+import { badgeDataSchema, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const homeIconGridItemSchema = z.object({
   id: z.string().meta({ label: '唯一标识' }),
   label: z.string().meta({ label: '分类标题' }),
   icon: z.string().meta({ label: '图标 URL' }),
-  badge: z.string().optional().meta({ label: '角标文案' }),
+  badge: badgeDataSchema.optional().meta({ label: '角标' }),
   small: z.boolean().optional().meta({ label: '是否为小尺寸图标 (38px)' }),
 })
 
@@ -28,7 +28,7 @@ export const homeIconGridDef = blockDef({
   props: homeIconGridProps,
   slots: ['content'],
   events: [
-    { name: 'itemPress', label: '点击金刚位入口', payload: z.object({ id: z.string(), label: z.string() }) },
+    { name: 'itemPress', label: '点击金刚位入口', payload: z.object({ key: z.string() }) },
   ],
   variants: [
     {
@@ -39,7 +39,7 @@ export const homeIconGridDef = blockDef({
           { id: '1', label: '菜豆制品', icon: placeholderImage('菜豆制品', 100, 100) },
           { id: '2', label: '肉禽蛋', icon: placeholderImage('肉禽蛋', 100, 100) },
           { id: '3', label: '水产海鲜', icon: placeholderImage('水产海鲜', 100, 100) },
-          { id: '4', label: '水果鲜花', icon: placeholderImage('水果鲜花', 100, 100), badge: '新' },
+          { id: '4', label: '水果鲜花', icon: placeholderImage('水果鲜花', 100, 100), badge: { type: 'text', text: '新' } },
           { id: '5', label: '速食冻品', icon: placeholderImage('速食冻品', 100, 100) },
         ],
         columns: 5,

@@ -1,47 +1,34 @@
-// 页面内容：页面配置 + ContentSource（mocks/assets），全部经 `import.meta.glob` 在构建时静态收集
-// （共享接口 D）。不用 `@ddmc-ds/page/node` 的 `loadContent`——那是 node-only（用 node:fs），文档站是
-// 浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事：mocks 按文件名分组、assets 给出可用的
-// URL、pages 按目录名给出页面 id。
+// 页面清单：`content/pages/*/page.json` 经 `import.meta.glob` 在构建时静态收集，给出侧边栏/首页
+// 需要的页面 id 与配置。不用 `@ddmc-ds/page/node` 的 `loadContent`——那是 node-only（用 node:fs），
+// 文档站是浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事。
 //
-// 从 `@ddmc-ds/page/core`（节点安全核心，不含 PageView/actions）导入而不是主入口 `@ddmc-ds/page`
-// （阶段 2 任务 7 修复：Sidebar/TopNav 常驻引用本模块的 `pageSummaries`，若从主入口导入，
-// `PageView.js` 里的 `@ddmc-ds/ui` 主入口（antd-mobile）会被迫拖进首屏——本模块只需要 schema/
-// 类型，`/core` 已经是专门给"会打进浏览器 bundle 但不需要渐染"的场景准备的入口）。
-import { pageConfigSchema } from '@ddmc-ds/page/core'
-import type { ContentSource, PageConfig } from '@ddmc-ds/page/core'
+// 本模块被文档站外壳（Sidebar/TopNav/App，全部同步加载）引用，必须保持轻量：
+// - 只用 `@ddmc-ds/page/core` 的**类型**，不 import 任何运行时代码。阶段 2 任务 7 修过一版"从主入口
+//   导入会把 antd-mobile 拖进首屏"；阶段 4–5 修复波 Track 7（I6）又发现 `pageConfigSchema` 会把 zod
+//   的完整校验机制（core/classic/json-schema 处理器，首屏实测约 16 万字节 renderedLength）拖进来——
+//   首屏只需要 id 与标题，完整校验交给懒加载的页面预览（PagePreview.tsx / PreviewPage.tsx）。
+// - mocks/assets 的 URL 表也搬去了 `content-source.ts`：`content/assets/**` 的 eager `?url` glob 会把
+//   150+ 个资产的 URL/内联 data URI 写进模块体（实测 +104 KB），只有页面预览入口需要它。
+import type { PageConfig } from '@ddmc-ds/page/core'
 
-const mockModules = import.meta.glob('../../../../content/mocks/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
 const pageModules = import.meta.glob('../../../../content/pages/*/page.json', { eager: true, import: 'default' }) as Record<
   string,
   unknown
 >
-const assetModules = import.meta.glob('../../../../content/assets/**', { eager: true, query: '?url', import: 'default' }) as Record<
-  string,
-  string
->
 
-/** 取 glob key 里 marker 之后的部分（如 "…/content/assets/product/x.jpg" → "product/x.jpg"）；
+/** 取 glob key 里 marker 之后的部分（如 "…/content/pages/home/page.json" → "home/page.json"）；
  * 用子串查找而不是数固定几层 "../"，不用在每次调整目录深度时同步改这里 */
 function keyAfter(path: string, marker: string): string {
   const idx = path.indexOf(marker)
   return idx === -1 ? path : path.slice(idx + marker.length)
 }
 
-const mocks: Record<string, unknown> = {}
-for (const [path, value] of Object.entries(mockModules)) {
-  const name = keyAfter(path, 'content/mocks/').replace(/\.json$/, '')
-  mocks[name] = value
-}
-
-const assetUrls = new Map<string, string>()
-for (const [path, url] of Object.entries(assetModules)) {
-  assetUrls.set(keyAfter(path, 'content/assets/'), url)
-}
-
-/** 页面预览需要的 ContentSource：mocks 已按文件名分组好，assetUrl 查表返回 Vite 处理后的 URL */
-export const contentSource: ContentSource = {
-  mocks,
-  assetUrl: (path) => assetUrls.get(path),
+/** 首屏级的最低限度检查：是对象，且 id/title 是字符串。完整 schema 校验（pageConfigSchema）需要
+ * zod，放在懒加载的页面预览里做，不为了导航栏的标题把这套机制打进首屏。 */
+function isPageConfigShallow(raw: unknown): raw is PageConfig {
+  if (typeof raw !== 'object' || raw === null) return false
+  const v = raw as { id?: unknown; title?: unknown }
+  return typeof v.id === 'string' && typeof v.title === 'string'
 }
 
 export interface PageSummary {
@@ -54,12 +41,11 @@ export interface PageSummary {
 export const pageSummaries: PageSummary[] = Object.entries(pageModules)
   .map(([path, raw]) => {
     const id = keyAfter(path, 'content/pages/').split('/')[0]!
-    const parsed = pageConfigSchema.safeParse(raw)
-    if (!parsed.success) {
-      console.error(`[docs] 页面配置解析失败：${id}`, parsed.error)
+    if (!isPageConfigShallow(raw)) {
+      console.error(`[docs] 页面配置结构不合法（缺 id/title）：${id}`)
       return null
     }
-    return { id, config: parsed.data }
+    return { id, config: raw }
   })
   .filter((s): s is PageSummary => s !== null)
   .sort((a, b) => a.id.localeCompare(b.id))

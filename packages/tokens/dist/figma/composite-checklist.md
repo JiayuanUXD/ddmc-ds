@@ -132,7 +132,7 @@
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
 | 首页顶部·背景渐变 | linear-gradient(180deg, #00B740 0%, #00924C 100%) | home-header/bg-gradient | 是 |
-| 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%) | icon-grid/block-bg-gradient | 否 |
+| 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
 | 商品卡片·疯抢专享价底色渐变 | linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%) | product-card/frenzy-price-gradient | 是 |
 | 商品卡片·绿卡返现底色渐变 | linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%) | product-card/green-cashback-gradient | 是 |

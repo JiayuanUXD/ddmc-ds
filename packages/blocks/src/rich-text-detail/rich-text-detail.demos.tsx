@@ -35,8 +35,8 @@ export const demos: Demo[] = [
             },
           ],
           detailImages: [
-            placeholderImage('图文详情长图1', '#10B981', 750, 600),
-            placeholderImage('图文详情长图2', '#059669', 750, 600),
+            placeholderImage('图文详情长图1', 750, 600),
+            placeholderImage('图文详情长图2', 750, 600),
           ],
         },
         demoBlockContext('rich-text-detail-demo'),

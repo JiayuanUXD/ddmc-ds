@@ -177,12 +177,13 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
   })
 
   it('HomeHeader 事件 payload 测试', () => {
-    expect(payloadOf('HomeHeader', 'addressPress')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeHeader', 'messagePress')?.safeParse({}).success).toBe(true)
+    // addressPress/messagePress/scan/aiPress 无载荷（CONVENTIONS §1：没有载荷就不声明 payload）
+    expect(payloadOf('HomeHeader', 'addressPress')).toBeUndefined()
+    expect(payloadOf('HomeHeader', 'messagePress')).toBeUndefined()
     expect(payloadOf('HomeHeader', 'search')?.safeParse({ keyword: '鸡蛋' }).success).toBe(true)
     expect(payloadOf('HomeHeader', 'search')?.safeParse({}).success).toBe(false)
-    expect(payloadOf('HomeHeader', 'scan')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeHeader', 'aiPress')?.safeParse({}).success).toBe(true)
+    expect(payloadOf('HomeHeader', 'scan')).toBeUndefined()
+    expect(payloadOf('HomeHeader', 'aiPress')).toBeUndefined()
   })
 
   it('HomeBanner.bannerPress 的 payload 是 { index: number }', () => {
@@ -191,22 +192,23 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     expect(payload?.safeParse({}).success).toBe(true)
   })
 
-  it('HomeIconGrid.itemPress 的 payload 是 { id: string, label: string }', () => {
+  it('HomeIconGrid.itemPress 的 payload 是 { key: string }', () => {
     const payload = payloadOf('HomeIconGrid', 'itemPress')
-    expect(payload?.safeParse({ id: '1', label: '生鲜' }).success).toBe(true)
+    expect(payload?.safeParse({ key: '1' }).success).toBe(true)
     expect(payload?.safeParse({}).success).toBe(false)
   })
 
   it('HomeTodayFrenzy 事件 payload 测试', () => {
-    expect(payloadOf('HomeTodayFrenzy', 'moreClick')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'flipClick')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({ price: '9.9' }).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({}).success).toBe(false)
+    // morePress/flipPress 无载荷（CONVENTIONS §1：没有载荷就不声明 payload，不再声明成 z.object({})）
+    expect(payloadOf('HomeTodayFrenzy', 'morePress')).toBeUndefined()
+    expect(payloadOf('HomeTodayFrenzy', 'flipPress')).toBeUndefined()
+    expect(payloadOf('HomeTodayFrenzy', 'select')?.safeParse({ key: '0' }).success).toBe(true)
+    expect(payloadOf('HomeTodayFrenzy', 'select')?.safeParse({}).success).toBe(false)
   })
 
   it('HomeFeatures 事件 payload 测试', () => {
-    expect(payloadOf('HomeFeatures', 'activityPress')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({ label: '有机汇' }).success).toBe(true)
+    expect(payloadOf('HomeFeatures', 'activityPress')).toBeUndefined()
+    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({ key: '有机汇' }).success).toBe(true)
     expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({}).success).toBe(false)
   })
 
@@ -834,4 +836,60 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
     expect(html).not.toContain('<button')
     expect(html).toContain('alt="横幅广告"')
   })
+})
+
+// 阶段 4–5 修复波 Track 3（C4 / P1-R11 / CONVENTIONS §4）：把上面那组"事件未绑定时不渲染可用控件"的
+// 检查从"手写的 14 个楼层 + 手写 props"扩展成**从契约推导、覆盖全部楼层**——每个楼层的第一个变体
+// props 先经它自己的 props schema 解析出默认值，再交给 noHandlerCtx 渲染（任何事件都没有绑定）。
+// 以后新增楼层会自动进入这道守卫，不需要再手写一条 it()，也不会出现"新楼层忘了加"的漏网。
+describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4，契约推导，全量楼层）', () => {
+  const blockContracts = contracts.filter((c) => blocks[c.name] !== undefined)
+
+  // 自带内部状态的楼层（非受控级联视图）：即使一个事件都没绑，它的控件点击后也**真的**会改变界面
+  // （换选中项、换列表内容、重排列表），不是"点了没反应"。这类楼层必须有一份用真实点击断言"界面真的变了"
+  // 的浏览器测试，才允许出现在这个白名单里（见 test/browser/interactions.test.tsx）。
+  const UNCONTROLLED_STATE_BLOCKS = new Map([['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了']])
+
+  it('参与守卫的楼层数与注册表一致（防止推导逻辑悄悄漏掉楼层）', () => {
+    expect(blockContracts.length).toBe(BLOCK_NAMES.length)
+  })
+
+  for (const contract of blockContracts) {
+    it(`${contract.name}：第一个变体 + 事件全未绑定时不渲染 <button>`, () => {
+      const block = blocks[contract.name]!
+      const variant = contract.variants?.[0]
+      expect(variant, `${contract.name} 没有声明任何变体，无法推导出可渲染的 props`).toBeTruthy()
+      const parsed = block.props.safeParse(variant?.props ?? {})
+      expect(
+        parsed.success,
+        `${contract.name} 第一个变体的 props 过不了自己的 schema：${parsed.success ? '' : JSON.stringify(parsed.error.issues)}`,
+      ).toBe(true)
+      if (!parsed.success) return
+      const html = renderToStaticMarkup(block.render(parsed.data, noHandlerCtx(`${contract.name}-no-handler`)))
+      // 三类已被 CONVENTIONS 明文接受的例外，不算"假按钮"，从判定里排除：
+      // - `role="tab"`：tablist 的等分列，"聚焦本身是导航的一部分"（Tabs，§4）；
+      // - `role="radio"`：单选控件（SelectButtonOption，§4）；
+      // - 值控件（QuantityControl/Stepper）的加减号：§3 明确允许"不传 onChange 也能用"，此时组件
+      //   走非受控分支（CartItemGroup 在没有接 onChange 时传 defaultValue），点击真的会改变数值，
+      //   不是空操作。它们必然带 §5 约定的"减少/增加<itemLabel>数量"无障碍名称。
+      // - 带原生 `disabled`：表达"这个操作暂时不可用"，原生 disabled 不可聚焦、点了也不响应。
+      const isValueControlButton = (tag: string) => /aria-label="(减少|增加)[^"]*数量"/.test(tag)
+      if (UNCONTROLLED_STATE_BLOCKS.has(contract.name)) {
+        // 白名单楼层：交互真实性由专门的浏览器测试保证（这里只断言"确实有测试覆盖"这件事已经被登记）
+        expect(UNCONTROLLED_STATE_BLOCKS.get(contract.name)).toBeTruthy()
+        return
+      }
+      const offenders = (html.match(/<button[^>]*>/g) ?? []).filter(
+        (tag) =>
+          !tag.includes('role="tab"') &&
+          !tag.includes('role="radio"') &&
+          !tag.includes('disabled') &&
+          !isValueControlButton(tag),
+      )
+      expect(
+        offenders,
+        `${contract.name} 在没有任何事件绑定时仍然渲染了可交互控件（点了没反应）：${offenders.join(' | ')}`,
+      ).toEqual([])
+    })
+  }
 })

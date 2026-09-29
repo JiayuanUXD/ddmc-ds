@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { checkoutPayBarDef } from './checkout-pay-bar.contract.js'
@@ -15,7 +15,11 @@ export const checkoutPayBarBlock = defineBlock({
       <div
         className="w-full bg-card border-t border-subtle flex items-center justify-between"
         style={{
-          height: vars.size['44'],
+          // 阶段 4–5 修复波 Track 5.3（评审 I4）：固定 44px 高度装不下"合计+已减"两行文字，
+          // 小屏上「已减¥18.10」会被截断。改成最小高度 + 纵向内边距，内容多时自然撑高。
+          minHeight: vars.size['44'],
+          paddingTop: vars.space['6'],
+          paddingBottom: vars.space['6'],
           paddingLeft: vars.space['9'],
           paddingRight: vars.space['9'],
         }}
@@ -30,14 +34,14 @@ export const checkoutPayBarBlock = defineBlock({
             {props.totalDiscount && (
               <span className="type-standard-11 text-price">{props.totalDiscount}</span>
             )}
-            <button
-              type="button"
-              onClick={onDetailPress ? () => onDetailPress({}) : undefined}
-              className="flex items-center cursor-pointer border-none bg-transparent p-0 text-secondary"
+            <OptionalPressable
+              onPress={onDetailPress}
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-secondary"
+              style={{ position: 'relative' }}
             >
               <span className="type-standard-11 text-secondary">明细</span>
               <Icon name="Right" size={12} />
-            </button>
+            </OptionalPressable>
           </div>
         </div>
 

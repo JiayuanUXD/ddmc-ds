@@ -14,7 +14,9 @@
         "id": "c1",
         "title": "崇明生态草莓 500g 精装盒",
         "spec": "500g/盒",
-        "image": { "$asset": "cart/product-yuanqi.png" },
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
         "price": "29.90",
         "originPrice": "38.00",
         "quantity": 2,
@@ -25,7 +27,9 @@
         "id": "c2",
         "title": "日日鲜冷藏鲜牛奶 950ml",
         "spec": "950ml/瓶",
-        "image": { "$asset": "cart/product-haoxian.png" },
+        "image": {
+          "$asset": "cart/product-haoxian.png"
+        },
         "price": "12.80",
         "quantity": 1,
         "checked": true
@@ -35,7 +39,9 @@
       {
         "id": "e1",
         "title": "鲜活小龙虾 1kg 尝鲜装",
-        "image": { "$asset": "cart/product-expired.png" },
+        "image": {
+          "$asset": "cart/product-expired.png"
+        },
         "price": "49.90",
         "reason": "已售罄"
       }
@@ -47,5 +53,17 @@
     "discountDesc": "已减¥18.10",
     "selectedCount": 3,
     "disabled": false
+  },
+  "itemGroupEmpty": {
+    "items": [],
+    "expiredItems": [],
+    "title": "购物车"
+  },
+  "settleBarEmpty": {
+    "allChecked": false,
+    "selectedCount": 0,
+    "totalPrice": "0.00",
+    "discountDesc": "",
+    "disabled": true
   }
 }

@@ -12,6 +12,14 @@ export const dividerTitleContract = defineContract({
   props: z.object({
     text: z.string().default('猜你喜欢').meta({ label: '标题文字', description: '居中显示的标题文本，如“猜你喜欢”' }),
   }),
+  callbacks: [
+    {
+      name: 'onPress',
+      label: '标题点击回调',
+      description: '点击标题整体触发，载荷是标题文字（阶段 4–5 修复波 Track 3：此前实现里有 onPress 但契约没登记）',
+      payload: z.object({ text: z.string() }),
+    },
+  ],
   variants: [
     { name: 'default', label: '猜你喜欢（默认）', props: { text: '猜你喜欢' } },
     { name: 'recommend', label: '为你推荐', props: { text: '为你推荐' } },

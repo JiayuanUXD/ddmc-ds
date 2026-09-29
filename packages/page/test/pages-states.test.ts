@@ -1,0 +1,58 @@
+// 页面状态覆盖（阶段 4–5 修复波 Track 5，评审 I4：D4「单页多状态」）。
+// 断言两件事：
+// 1. 阶段 5 新增的 5 个页面各自至少声明一个命名状态（此前 5 个页面都没有）；
+// 2. 每个状态**真的改变了渲染输入**——把它 patch 合并进楼层 props 之后，至少有一个楼层的
+//    props 与默认态不同（防止出现"声明了状态但什么都改不了"的空状态）。
+// 渲染正确性由 `pnpm check:pages`（会用同一个 applyPatch 合并后跑契约校验）与文档站的
+// 状态切换预览保证，这里只守住"状态确实有内容、确实有效果"。
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { applyPatch, applyState } from '../src/state.js'
+import type { BlockEntry, PageConfig } from '../src/schema.js'
+
+const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
+const PHASE5_PAGES = ['category', 'cart', 'checkout', 'profile', 'order-detail']
+
+function loadPage(id: string): PageConfig {
+  return JSON.parse(readFileSync(join(PAGES_DIR, id, 'page.json'), 'utf8')) as PageConfig
+}
+
+function entriesOf(page: PageConfig): BlockEntry[] {
+  return [...(page.slots.content ?? []), ...(page.slots.footer ?? [])]
+}
+
+describe('页面状态：阶段 5 的 5 个页面都有可切换状态（D4）', () => {
+  for (const id of PHASE5_PAGES) {
+    it(`${id} 至少声明一个状态，且每个状态都真的改变了渲染输入`, () => {
+      const page = loadPage(id)
+      const states = Object.entries(page.states ?? {})
+      expect(states.length, `${id} 没有声明任何状态`).toBeGreaterThan(0)
+
+      for (const [name, state] of states) {
+        expect(state.label, `${id} 的状态 ${name} 没有中文名`).toBeTruthy()
+        const applied = applyState(page, name)
+        const changed = entriesOf(page).some((entry) => {
+          const patch = applied.patch[entry.id]
+          if (!patch) return false
+          const merged = applyPatch(entry.props, patch)
+          return JSON.stringify(merged) !== JSON.stringify(entry.props ?? {})
+        })
+        expect(changed, `${id} 的状态「${state.label}」没有改到任何楼层的 props，切了也没有效果`).toBe(true)
+      }
+    })
+  }
+
+  it('仓库全部页面的状态名与状态内 patch 的楼层 id 都自洽（patch 指向的楼层必须存在）', () => {
+    for (const id of readdirSync(PAGES_DIR)) {
+      const page = loadPage(id)
+      const ids = new Set(entriesOf(page).map((entry) => entry.id))
+      for (const [name, state] of Object.entries(page.states ?? {})) {
+        for (const blockId of Object.keys(state.patch ?? {})) {
+          expect(ids.has(blockId), `${id} 的状态 ${name} 的 patch 指向不存在的楼层 ${blockId}`).toBe(true)
+        }
+      }
+    }
+  })
+})

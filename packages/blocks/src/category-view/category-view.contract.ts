@@ -18,14 +18,25 @@ export const categoryProductItemSchema = z.object({
   orderCount: z.string().optional().meta({ label: '销量热度' }),
   star: z.boolean().optional().meta({ label: '五星好评' }),
   outOfStock: z.boolean().optional().meta({ label: '是否缺货' }),
+  /** 阶段 4–5 修复波 Track 5（评审 C4 第 6 条）：商品归属的二级分类 id 列表，用于"点了二级分类，
+   * 右侧列表真的跟着过滤"（旧实现只换高亮、列表一动不动）。不传表示在所有二级分类下都展示，
+   * 因此既有数据不需要一次性补全。 */
+  subCategoryIds: z.array(z.string()).optional().meta({
+    label: '所属二级分类',
+    description: '该商品归属的二级分类 id 列表；不传=任何二级分类下都展示',
+  }),
+  /** 「销量」排序用的数值销量；不传时「销量」排序保持原顺序 */
+  salesCount: z.number().optional().meta({ label: '销量（排序用）' }),
 })
 
 export const categoryViewProps = z.object({
   subCategories: z.array(subCategoryItemSchema).meta({ label: '二级分类列表' }),
-  activeSubCategoryId: z.string().meta({ label: '当前选中的二级分类 ID' }),
+  /** 受控选中值；不传时组件自己维护选中项（CONVENTIONS §3：非受控组件不传 onChange 也能用——
+   * 点二级分类真的会切换选中、真的会过滤右侧列表，不再是"只弹 toast、选中项不动"）。 */
+  activeSubCategoryId: z.string().optional().meta({ label: '当前选中的二级分类 ID（受控时传入）' }),
   subTags: z.array(z.string()).default([]).meta({ label: '三级分类标签列表' }),
-  activeSubTag: z.string().optional().meta({ label: '当前选中的三级标签' }),
-  sort: z.enum(['default', 'sales', 'price']).default('default').meta({ label: '当前排序方式' }),
+  activeSubTag: z.string().optional().meta({ label: '当前选中的三级标签（受控时传入）' }),
+  sort: z.enum(['default', 'sales', 'price']).optional().meta({ label: '当前排序方式（受控时传入）' }),
   products: z.array(categoryProductItemSchema).meta({ label: '商品列表' }),
 })
 
@@ -53,6 +64,8 @@ export const cartAddPayload = z.object({
   price: z.string().meta({ label: '售价' }),
 })
 
+export type CategoryViewProps = z.infer<typeof categoryViewProps>
+
 export const categoryViewDef = blockDef({
   name: 'CategoryView',
   label: '分类主视图',
@@ -75,7 +88,8 @@ export const categoryViewDef = blockDef({
       name: 'default',
       label: '标准分类视图',
       props: {
-        activeSubCategoryId: 'fresh',
+        // 不传 activeSubCategoryId/activeSubTag/sort：让示例走非受控分支，示例里点二级分类/三级标签/
+        // 排序都真的会变（P1-R11：不允许出现"看起来能点、其实什么都不会发生"的控件，示例也一样）。
         subCategories: [
           { id: 'rec', name: '推荐' },
           { id: 'fresh', name: '新品' },

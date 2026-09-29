@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { Icon } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { vars } from '@ddmc-ds/tokens'
 import { searchBarMeta } from './search-bar.meta.js'
 import aiCircle from './assets/ai-circle.svg'
@@ -12,12 +12,12 @@ export interface SearchBarProps {
   hotword?: string
   /** 是否展示左侧 AI 快捷入口，默认 true */
   showAi?: boolean
-  /** 搜索按钮点击回调 */
+  /** 搜索按钮点击回调；载荷是提交的关键词 */
   onSearch?: (payload: { keyword: string }) => void
-  /** 扫码按钮点击回调 */
-  onScan?: (payload: Record<string, never>) => void
-  /** AI 入口点击回调 */
-  onAiPress?: (payload: Record<string, never>) => void
+  /** 扫码按钮点击回调（无载荷，见 CONVENTIONS §1） */
+  onScanPress?: () => void
+  /** AI 入口点击回调（无载荷） */
+  onAiPress?: () => void
   className?: string
   style?: CSSProperties
 }
@@ -26,7 +26,7 @@ export function SearchBar({
   hotword = '有机鸡蛋',
   showAi = true,
   onSearch,
-  onScan,
+  onScanPress,
   onAiPress,
   className,
   style,
@@ -49,11 +49,12 @@ export function SearchBar({
       }}
     >
       {showAi && (
-        <button
-          type="button"
+        <OptionalPressable
           aria-label="AI助手"
-          onClick={() => onAiPress?.({})}
+          onPress={onAiPress}
+          className="hit-area-min"
           style={{
+            display: 'block',
             position: 'relative',
             width: vars.size['32'],
             height: vars.size['32'],
@@ -62,7 +63,6 @@ export function SearchBar({
             padding: vars.space['0'],
             border: 'none',
             background: 'transparent',
-            outline: 'none',
           }}
         >
           <img
@@ -95,7 +95,7 @@ export function SearchBar({
               inset: '46.8% 23.5% 30.34% 24.47%',
             }}
           />
-        </button>
+        </OptionalPressable>
       )}
 
       <div
@@ -115,12 +115,13 @@ export function SearchBar({
           boxSizing: 'border-box',
         }}
       >
-        <button
-          type="button"
+        <OptionalPressable
           aria-label="扫码"
-          onClick={() => onScan?.({})}
+          onPress={onScanPress}
+          className="hit-area-min-e"
           style={{
             display: 'flex',
+            position: 'relative',
             flexShrink: 0,
             cursor: 'pointer',
             padding: vars.space['0'],
@@ -130,7 +131,7 @@ export function SearchBar({
           }}
         >
           <Icon name="Scanner" size={16} />
-        </button>
+        </OptionalPressable>
 
         <span
           data-part="分隔线"
@@ -156,12 +157,13 @@ export function SearchBar({
           {hotword}
         </span>
 
-        <button
-          type="button"
+        <OptionalPressable
           aria-label="搜索"
-          onClick={() => onSearch?.({ keyword: hotword })}
+          onPress={onSearch && (() => onSearch({ keyword: hotword }))}
+          className="hit-area-min-y"
           style={{
             display: 'flex',
+            position: 'relative',
             width: vars.searchBar.btnWidth,
             height: vars.searchBar.btnHeight,
             flexShrink: 0,
@@ -178,7 +180,7 @@ export function SearchBar({
           <span className="type-standard-14" style={{ color: vars.color.text.inverse }}>
             搜索
           </span>
-        </button>
+        </OptionalPressable>
       </div>
     </div>
   )

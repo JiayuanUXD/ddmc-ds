@@ -4,7 +4,7 @@ import type { BadgeData } from '../badge/Badge.js'
 import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
-import { Pressable } from '../pressable/Pressable.js'
+import { OptionalPressable, Pressable } from '../pressable/Pressable.js'
 import { Squircle } from '../squircle/Squircle.js'
 import { cartButtonMeta } from './cart-button.meta.js'
 
@@ -109,19 +109,43 @@ export function CartButton({
   const ariaLabel = ariaLabelProp ?? DEFAULT_ARIA_LABEL[state]
   const iconColorClass = disabled ? 'icon-inverse' : ICON_COLOR_CLASS[state]
   const sizeStyle: CSSProperties = { width: spec.sizeVar, height: spec.sizeVar }
+  const rootClassName = ['hit-area-min relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')
+
+  const content = (
+    <>
+      <CartButtonBackground state={state} disabled={disabled} />
+      <Icon name="Cart" size={spec.iconSize} className={['relative', iconColorClass].join(' ')} />
+      {badge != null && <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -top-3 -right-3" />}
+    </>
+  )
+
+  // 禁用态用原生 `disabled`（不聚焦、不响应）；没有 `onPress` 又没有禁用时用 `OptionalPressable`
+  // 渲染成视觉相同的 `<span>`（P1-R11 / CONVENTIONS §4：不能出现"看着能点、其实什么都不会发生"的
+  // 可聚焦控件——阶段 4–5 修复波 Track 3 发现 ProductCard 的加购按钮在没有 onCartPress 时仍然可点）。
+  if (!disabled) {
+    return (
+      <OptionalPressable
+        {...markers}
+        onPress={onPress}
+        aria-label={ariaLabel}
+        className={rootClassName}
+        style={sizeStyle}
+      >
+        {content}
+      </OptionalPressable>
+    )
+  }
 
   return (
     <Pressable
       {...markers}
-      disabled={disabled}
+      disabled
       onPress={onPress}
       aria-label={ariaLabel}
-      className={['hit-area-min relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')}
+      className={rootClassName}
       style={sizeStyle}
     >
-      <CartButtonBackground state={state} disabled={disabled} />
-      <Icon name="Cart" size={spec.iconSize} className={['relative', iconColorClass].join(' ')} />
-      {badge != null && <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -top-3 -right-3" />}
+      {content}
     </Pressable>
   )
 }

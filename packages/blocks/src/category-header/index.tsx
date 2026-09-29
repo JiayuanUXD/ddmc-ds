@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { categoryHeaderDef } from './category-header.contract.js'
 
@@ -30,8 +30,9 @@ export const categoryHeaderBlock = defineBlock({
             paddingBottom: vars.space['2'],
           }}
         >
-          <Pressable
-            onPress={onSearchPress ? () => onSearchPress() : undefined}
+          <OptionalPressable
+            aria-label={props.searchPlaceholder}
+            onPress={onSearchPress}
             className="w-full flex items-center bg-card rounded-full"
             style={{
               height: vars.size['32'],
@@ -44,7 +45,7 @@ export const categoryHeaderBlock = defineBlock({
             <span className="type-standard-14 text-secondary">
               {props.searchPlaceholder}
             </span>
-          </Pressable>
+          </OptionalPressable>
         </div>
 
         {/* 一级分类横向滚动 */}
@@ -53,10 +54,10 @@ export const categoryHeaderBlock = defineBlock({
             className="flex-1 flex items-center overflow-x-auto"
             style={{
               scrollbarWidth: 'none',
-              paddingLeft: vars.space['8'],
-              paddingRight: vars.space['42'],
+              paddingLeft: vars.categoryHeader.listPaddingLeft,
+              paddingRight: vars.categoryHeader.listPaddingRight,
+              paddingTop: vars.categoryHeader.listPaddingTop,
               height: vars.categoryHeader.categoryRowHeight,
-              gap: vars.space['3'],
               boxSizing: 'border-box',
             }}
           >
@@ -64,33 +65,31 @@ export const categoryHeaderBlock = defineBlock({
               const isSelected = item.id === props.selectedId
               const iconSrc = isSelected ? (item.selectedIcon ?? item.icon) : (item.icon ?? item.selectedIcon)
               return (
-                <button
+                <OptionalPressable
                   key={item.id}
-                  type="button"
-                  onClick={() => onCategorySelect?.({ id: item.id, label: item.label })}
-                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer border-none outline-none bg-transparent"
+                  onPress={onCategorySelect && (() => onCategorySelect({ id: item.id, label: item.label }))}
+                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer bg-transparent"
                   style={{
-                    height: '100%',
-                    paddingBottom: vars.space['4'],
-                    paddingLeft: vars.space['4'],
-                    paddingRight: vars.space['4'],
-                    gap: vars.space['4'],
+                    width: vars.categoryHeader.itemWidth,
+                    height: vars.categoryHeader.itemHeight,
+                    gap: vars.categoryHeader.itemGap,
+                    padding: 0,
                   }}
                 >
                   {iconSrc && (
                     <div
                       className="flex items-end justify-center shrink-0"
                       style={{
-                        width: vars.size['45'],
-                        height: vars.size['45'],
+                        width: vars.categoryHeader.itemWidth,
+                        height: vars.categoryHeader.iconBoxHeight,
                       }}
                     >
                       <img
                         src={iconSrc}
                         alt=""
                         style={{
-                          width: isSelected ? vars.size['45'] : vars.size['39'],
-                          height: isSelected ? vars.size['45'] : vars.size['39'],
+                          width: isSelected ? vars.categoryHeader.iconSizeSelected : vars.categoryHeader.iconSize,
+                          height: isSelected ? vars.categoryHeader.iconSizeSelected : vars.categoryHeader.iconSize,
                           objectFit: 'contain',
                           display: 'block',
                         }}
@@ -100,10 +99,10 @@ export const categoryHeaderBlock = defineBlock({
                   <div
                     className="flex items-center justify-center shrink-0"
                     style={{
-                      height: vars.size['16'],
-                      paddingLeft: vars.space['4'],
-                      paddingRight: vars.space['4'],
-                      borderRadius: vars.radius.full,
+                      height: vars.categoryHeader.labelHeight,
+                      paddingLeft: vars.categoryHeader.labelPaddingX,
+                      paddingRight: vars.categoryHeader.labelPaddingX,
+                      borderRadius: vars.categoryHeader.labelRadius,
                       backgroundColor: isSelected ? vars.color.bg.brand : 'transparent',
                     }}
                   >
@@ -117,22 +116,22 @@ export const categoryHeaderBlock = defineBlock({
                       {item.label}
                     </span>
                   </div>
-                </button>
+                </OptionalPressable>
               )
             })}
           </div>
 
           {/* 右侧全部按钮 */}
-          <button
-            type="button"
-            onClick={onAllPress ? () => onAllPress() : undefined}
-            className="absolute right-0 top-0 bottom-0 flex items-center justify-center cursor-pointer border-none bg-card shadow-level-1 type-header-14 text-brand"
+          <OptionalPressable
+            onPress={onAllPress}
+            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 type-standard-12 text-brand"
             style={{
-              width: vars.size['36'],
+              width: vars.categoryHeader.allButtonWidth,
             }}
           >
-            全
-          </button>
+            <span>全</span>
+            <span>部</span>
+          </OptionalPressable>
         </div>
       </div>
     )

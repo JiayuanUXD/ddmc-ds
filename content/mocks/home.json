@@ -14,7 +14,7 @@
       { "id": "1", "label": "菜豆制品", "icon": { "$asset": "category/normal/蔬菜豆制品.png" } },
       { "id": "2", "label": "肉禽蛋", "icon": { "$asset": "category/normal/肉禽蛋.png" } },
       { "id": "3", "label": "水产海鲜", "icon": { "$asset": "category/normal/水产海鲜.png" } },
-      { "id": "4", "label": "水果鲜花", "icon": { "$asset": "category/normal/水果鲜花.png" }, "badge": "新" },
+      { "id": "4", "label": "水果鲜花", "icon": { "$asset": "category/normal/水果鲜花.png" }, "badge": { "type": "text", "text": "新" } },
       { "id": "5", "label": "速食冻品", "icon": { "$asset": "category/normal/速食冻品.png" } },
       { "id": "6", "label": "粮油调味", "icon": { "$asset": "category/normal/粮油调味.png" } },
       { "id": "7", "label": "熟食卤味", "icon": { "$asset": "category/normal/熟食卤味.png" } },
@@ -54,7 +54,7 @@
         "unit": "/把",
         "benefitPoint": "叮咚基地｜当日采摘｜现摘现送",
         "image": { "$asset": "goods/信息流商品图/1.png" },
-        "mktTags": [{ "type": "绿色底", "text": "今日达" }]
+        "mktTags": [{ "type": "green", "text": "今日达" }]
       },
       {
         "id": "2",
@@ -63,7 +63,7 @@
         "unit": "/盒",
         "benefitPoint": "乳山产地｜全批次检测",
         "image": { "$asset": "goods/信息流商品图/4.png" },
-        "mktTags": [{ "type": "近N天低价", "text": "近14天低价" }]
+        "mktTags": [{ "type": "low-price", "text": "近14天低价" }]
       },
       {
         "id": "3",
@@ -72,7 +72,7 @@
         "unit": "/袋",
         "benefitPoint": "反复揉搓｜传统工艺",
         "image": { "$asset": "goods/自有品牌/良芯匠人/01.png" },
-        "mktTags": [{ "type": "省", "text": "省2.0元" }]
+        "mktTags": [{ "type": "save", "text": "省2.0元" }]
       },
       {
         "id": "4",
@@ -81,7 +81,7 @@
         "unit": "/份",
         "benefitPoint": "现做即食｜麻酱足料",
         "image": { "$asset": "goods/自有品牌/叮咚好食光/02.png" },
-        "mktTags": [{ "type": "粉红底", "text": "限时抢" }]
+        "mktTags": [{ "type": "pink", "text": "限时抢" }]
       },
       {
         "id": "5",
@@ -90,7 +90,7 @@
         "unit": "/盒",
         "benefitPoint": "天然牛乳｜无添加",
         "image": { "$asset": "goods/宝妈严选/01.png" },
-        "mktTags": [{ "type": "绿色底", "text": "明日送达" }]
+        "mktTags": [{ "type": "green", "text": "明日送达" }]
       },
       {
         "id": "6",
@@ -99,7 +99,7 @@
         "unit": "/盒",
         "benefitPoint": "智利进口｜粒粒饱满",
         "image": { "$asset": "goods/紫/车厘子01.png" },
-        "mktTags": [{ "type": "折", "text": "8折" }]
+        "mktTags": [{ "type": "discount", "text": "8折" }]
       }
     ]
   }

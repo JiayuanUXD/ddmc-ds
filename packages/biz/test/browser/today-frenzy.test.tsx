@@ -38,62 +38,60 @@ describe('TodayFrenzy 渲染与交互', () => {
     expect(screen.container.textContent).toContain('¥26.9')
   })
 
-  it('点击副标题/更多按钮触发 onMoreClick 回调', async () => {
-    const onMoreClick = vi.fn()
+  it('点击副标题/更多按钮触发 onMorePress 回调', async () => {
+    const onMorePress = vi.fn()
     const screen = await render(
       <TodayFrenzy
         subtitle="更多疯抢"
         products={mockProducts}
-        onMoreClick={onMoreClick}
+        onMorePress={onMorePress}
       />,
     )
     await screen.getByRole('button', { name: /更多疯抢/ }).click()
-    expect(onMoreClick).toHaveBeenCalledTimes(1)
-    expect(onMoreClick).toHaveBeenCalledWith({})
+    expect(onMorePress).toHaveBeenCalledTimes(1)
+    expect(onMorePress).toHaveBeenCalledWith()
   })
 
-  it('点击去翻牌按钮触发 onFlipClick 回调', async () => {
-    const onFlipClick = vi.fn()
+  it('点击去翻牌按钮触发 onFlipPress 回调', async () => {
+    const onFlipPress = vi.fn()
     const screen = await render(
       <TodayFrenzy
         products={mockProducts}
-        onFlipClick={onFlipClick}
+        onFlipPress={onFlipPress}
       />,
     )
     await screen.getByRole('button', { name: '去翻牌' }).click()
-    expect(onFlipClick).toHaveBeenCalledTimes(1)
-    expect(onFlipClick).toHaveBeenCalledWith({})
+    expect(onFlipPress).toHaveBeenCalledTimes(1)
+    expect(onFlipPress).toHaveBeenCalledWith()
   })
 
-  it('点击商品触发 onProductPress 回调（单对象参数）', async () => {
-    const onProductPress = vi.fn()
+  it('点击商品触发 onSelect 回调（单对象参数）', async () => {
+    const onSelect = vi.fn()
     const screen = await render(
       <TodayFrenzy
         products={mockProducts}
-        onProductPress={onProductPress}
+        onSelect={onSelect}
       />,
     )
     const productButtons = screen.container.querySelectorAll('[data-part="疯抢商品"]')
     expect(productButtons.length).toBe(2)
     await (productButtons[0] as HTMLElement).click()
-    expect(onProductPress).toHaveBeenCalledTimes(1)
-    expect(onProductPress).toHaveBeenCalledWith({
-      price: '5.8',
-    })
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith({ key: '0' })
   })
 
   it('支持键盘 Tab 聚焦并通过 Enter 激活更多入口', async () => {
-    const onMoreClick = vi.fn()
+    const onMorePress = vi.fn()
     await render(
       <TodayFrenzy
         subtitle="更多疯抢"
         products={mockProducts}
-        onMoreClick={onMoreClick}
+        onMorePress={onMorePress}
       />,
     )
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
-    expect(onMoreClick).toHaveBeenCalledTimes(1)
+    expect(onMorePress).toHaveBeenCalledTimes(1)
   })
 
   it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through 与 tertiary 颜色', async () => {

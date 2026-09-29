@@ -5,9 +5,9 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { DingdongFeatures } from '../../src/dingdong-features/DingdongFeatures.js'
 
 const mockTiles = [
-  { label: '有机蔬菜', image: placeholderImage('有机蔬菜', '#10B981', 120, 120) },
-  { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', '#EF4444', 120, 120) },
-  { label: '深海鱼虾', image: placeholderImage('深海鱼虾', '#3B82F6', 120, 120) },
+  { label: '有机蔬菜', image: placeholderImage('有机蔬菜', 120, 120) },
+  { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', 120, 120) },
+  { label: '深海鱼虾', image: placeholderImage('深海鱼虾', 120, 120) },
 ]
 
 describe('DingdongFeatures 渲染与交互', () => {
@@ -32,20 +32,20 @@ describe('DingdongFeatures 渲染与交互', () => {
     )
     await screen.getByRole('button', { name: '天天赢免单' }).click()
     expect(onActivityPress).toHaveBeenCalledTimes(1)
-    expect(onActivityPress).toHaveBeenCalledWith({})
+    expect(onActivityPress).toHaveBeenCalledWith()
   })
 
-  it('点击瓷片触发 onTilePress 回调（单对象参数）', async () => {
-    const onTilePress = vi.fn()
+  it('点击瓷片触发 onSelect 回调（单对象参数）', async () => {
+    const onSelect = vi.fn()
     const screen = await render(
       <DingdongFeatures
         tiles={mockTiles}
-        onTilePress={onTilePress}
+        onSelect={onSelect}
       />,
     )
     await screen.getByRole('button', { name: '有机蔬菜' }).click()
-    expect(onTilePress).toHaveBeenCalledTimes(1)
-    expect(onTilePress).toHaveBeenCalledWith({ label: '有机蔬菜' })
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith({ key: '有机蔬菜' })
   })
 
   it('支持键盘 Tab 聚焦并通过 Enter 激活活动入口', async () => {

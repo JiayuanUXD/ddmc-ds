@@ -12,7 +12,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '叮咚优质会员',
-          avatar: placeholderImage('会员头像', '#10B981', 120, 120),
+          avatar: placeholderImage('会员头像', 120, 120),
           phone: '138****8888',
           memberType: 'green-card',
           memberTitle: '绿卡会员 · 尊享8大特权',
@@ -31,7 +31,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '叮咚新朋友',
-          avatar: placeholderImage('新用户', '#3B82F6', 120, 120),
+          avatar: placeholderImage('新用户', 120, 120),
           phone: '139****1234',
           memberType: 'regular',
           memberTitle: '开通绿卡会员 · 年省1280元',
@@ -50,7 +50,7 @@ export const demos: Demo[] = [
       return profileHeaderBlock.render(
         {
           nickname: '黑金尊享客户',
-          avatar: placeholderImage('黑金头像', '#D97706', 120, 120),
+          avatar: placeholderImage('黑金头像', 120, 120),
           phone: '136****9999',
           memberType: 'black-gold',
           memberTitle: '黑金会员 · 专属管家履约',

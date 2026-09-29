@@ -3,7 +3,7 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { ProductCard } from './ProductCard.js'
 
 const mockProduct = {
-  image: placeholderImage('特选有机草莓', '#10B981', 400, 400),
+  image: placeholderImage('特选有机草莓', 400, 400),
   title: '特选有机草莓 500g',
   price: '29.90',
   unit: '/盒',
@@ -46,8 +46,8 @@ export const demos: Demo[] = [
           benefitPoint={mockProduct.benefitPoint}
           orderCount={mockProduct.orderCount}
           mktTags={[
-            { type: '绿色底', text: '明日送达' },
-            { type: '省', text: '省3元' },
+            { type: 'green', text: '明日送达' },
+            { type: 'save', text: '省3元' },
           ]}
         />
       </div>
@@ -68,8 +68,8 @@ export const demos: Demo[] = [
           orderCount="5000+人已下单"
           rankBanner="热卖榴莲榜第1名"
           mktTags={[
-            { type: '粉红底', text: '限时特惠' },
-            { type: '折', text: '6.8折' },
+            { type: 'pink', text: '限时特惠' },
+            { type: 'discount', text: '6.8折' },
           ]}
         />
       </div>
@@ -88,6 +88,56 @@ export const demos: Demo[] = [
           unit={mockProduct.unit}
           outOfStock
           outOfStockText="补货中"
+        />
+      </div>
+    ),
+  },
+  {
+    name: 'three-col',
+    label: '三列推荐',
+    render: () => (
+      <div style={{ width: 115 }}>
+        <ProductCard
+          layout="three-col"
+          image={placeholderImage('赣南脐橙', 300, 300)}
+          title="赣南脐橙 2.5kg"
+          price="39.90"
+          unit="/箱"
+          mktTags={[{ type: 'orange', text: '限时特价' }]}
+        />
+      </div>
+    ),
+  },
+  {
+    name: 'swimlane',
+    label: '泳道卡片',
+    render: () => (
+      <div style={{ width: 357 }}>
+        <ProductCard
+          layout="swimlane"
+          image={placeholderImage('日日鲜牛奶', 300, 300)}
+          title="日日鲜冷藏鲜牛奶 950ml"
+          price="12.80"
+          unit="/瓶"
+          originPrice="16.90"
+          mktTags={[{ type: 'blue', text: '首单特惠' }]}
+        />
+      </div>
+    ),
+  },
+  {
+    name: 'new-user',
+    label: '新人专区',
+    render: () => (
+      <div style={{ width: 182 }}>
+        <ProductCard
+          layout="new-user"
+          image={placeholderImage('崇明生态草莓', 300, 300)}
+          title="崇明生态草莓 500g 精装盒"
+          price="29.90"
+          unit="/盒"
+          benefitPoint="鲜甜多汁｜自然成熟"
+          mktTags={[{ type: 'green', text: '明日送达' }]}
         />
       </div>
     ),

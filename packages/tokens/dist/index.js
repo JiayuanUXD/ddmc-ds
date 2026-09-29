@@ -32,8 +32,21 @@ export const vars = {
     "sizeSmall": "var(--cart-button-size-small)"
   },
   "categoryHeader": {
+    "allButtonWidth": "var(--category-header-all-button-width)",
     "bgGradient": "var(--category-header-bg-gradient)",
-    "categoryRowHeight": "var(--category-header-category-row-height)"
+    "categoryRowHeight": "var(--category-header-category-row-height)",
+    "iconBoxHeight": "var(--category-header-icon-box-height)",
+    "iconSize": "var(--category-header-icon-size)",
+    "iconSizeSelected": "var(--category-header-icon-size-selected)",
+    "itemGap": "var(--category-header-item-gap)",
+    "itemHeight": "var(--category-header-item-height)",
+    "itemWidth": "var(--category-header-item-width)",
+    "labelHeight": "var(--category-header-label-height)",
+    "labelPaddingX": "var(--category-header-label-padding-x)",
+    "labelRadius": "var(--category-header-label-radius)",
+    "listPaddingLeft": "var(--category-header-list-padding-left)",
+    "listPaddingRight": "var(--category-header-list-padding-right)",
+    "listPaddingTop": "var(--category-header-list-padding-top)"
   },
   "cell": {
     "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
@@ -964,6 +977,7 @@ export const values = {
     "sizeSmall": "18px"
   },
   "categoryHeader": {
+    "allButtonWidth": "33px",
     "bgGradient": [
       {
         "color": "#E1FCEC",
@@ -974,7 +988,19 @@ export const values = {
         "position": 1.02
       }
     ],
-    "categoryRowHeight": "70px"
+    "categoryRowHeight": "70px",
+    "iconBoxHeight": "45px",
+    "iconSize": "39px",
+    "iconSizeSelected": "45px",
+    "itemGap": "4px",
+    "itemHeight": "67px",
+    "itemWidth": "61px",
+    "labelHeight": "16px",
+    "labelPaddingX": "4px",
+    "labelRadius": "30px",
+    "listPaddingLeft": "7px",
+    "listPaddingRight": "44px",
+    "listPaddingTop": "3px"
   },
   "cell": {
     "avatarPlaceholderBg": "#353535"
@@ -3682,6 +3708,7 @@ export const values = {
       "sizeSmall": "18px"
     },
     "categoryHeader": {
+      "allButtonWidth": "33px",
       "bgGradient": [
         {
           "color": "#E1FCEC",
@@ -3692,7 +3719,19 @@ export const values = {
           "position": 1.02
         }
       ],
-      "categoryRowHeight": "70px"
+      "categoryRowHeight": "70px",
+      "iconBoxHeight": "45px",
+      "iconSize": "39px",
+      "iconSizeSelected": "45px",
+      "itemGap": "4px",
+      "itemHeight": "67px",
+      "itemWidth": "61px",
+      "labelHeight": "16px",
+      "labelPaddingX": "4px",
+      "labelRadius": "30px",
+      "listPaddingLeft": "7px",
+      "listPaddingRight": "44px",
+      "listPaddingTop": "3px"
     },
     "cell": {
       "avatarPlaceholderBg": "#353535"

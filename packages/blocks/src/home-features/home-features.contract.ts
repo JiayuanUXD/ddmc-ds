@@ -23,8 +23,8 @@ export const homeFeaturesDef = blockDef({
   props: homeFeaturesProps,
   slots: ['content'],
   events: [
-    { name: 'activityPress', label: '点击活动入口', payload: z.object({}) },
-    { name: 'tilePress', label: '点击特色瓷片', payload: z.object({ label: z.string() }) },
+    { name: 'activityPress', label: '点击活动入口' },
+    { name: 'tilePress', label: '点击特色瓷片', payload: z.object({ key: z.string() }) },
   ],
   variants: [
     {

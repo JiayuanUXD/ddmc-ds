@@ -19,6 +19,7 @@ import { Shell } from './layout/Shell.js'
 const ComponentPage = lazy(() => import('./pages/components/ComponentPage.js').then((m) => ({ default: m.ComponentPage })))
 const PagePreview = lazy(() => import('./pages/pages/PagePreview.js').then((m) => ({ default: m.PagePreview })))
 const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) => ({ default: m.TokensPage })))
+const CoveragePage = lazy(() => import('./pages/coverage/CoveragePage.js').then((m) => ({ default: m.CoveragePage })))
 
 function RouteFallback() {
   return <p className="type-standard-14 docs-fg-muted">加载中…</p>
@@ -105,6 +106,16 @@ export function App() {
         element={
           <ShellRoute>
             <PagePreview />
+          </ShellRoute>
+        }
+      />
+      {/* 覆盖率看板（阶段 4–5 修复波 Track 5.5，评审 I5）：总体方案 §7.3 与阶段 5 验收都要求有
+          这一栏，此前 App.tsx 只有 4 条路由、查不到覆盖率。 */}
+      <Route
+        path="/coverage"
+        element={
+          <ShellRoute>
+            <CoveragePage />
           </ShellRoute>
         }
       />

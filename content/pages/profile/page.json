@@ -6,10 +6,26 @@
   "template": {
     "type": "primary",
     "props": {
-      "activeTab": "mine",
+      "activeTab": {
+        "$var": "activeTab"
+      },
       "header": "standard",
       "statusBarTheme": "dark",
-      "showTabBar": true
+      "showTabBar": true,
+      "cartBadge": {
+        "$var": "cartCount"
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        }
+      ]
     }
   },
   "slots": {
@@ -21,9 +37,24 @@
           "$mock": "profile.header"
         },
         "on": {
-          "avatarPress": [{ "action": "toast", "text": "进入个人信息设置" }],
-          "settingsPress": [{ "action": "toast", "text": "进入系统设置" }],
-          "memberCardPress": [{ "action": "toast", "text": "进入会员特权中心" }]
+          "avatarPress": [
+            {
+              "action": "toast",
+              "text": "进入个人信息设置"
+            }
+          ],
+          "settingsPress": [
+            {
+              "action": "toast",
+              "text": "进入系统设置"
+            }
+          ],
+          "memberCardPress": [
+            {
+              "action": "toast",
+              "text": "进入会员特权中心"
+            }
+          ]
         }
       },
       {
@@ -33,8 +64,18 @@
           "$mock": "profile.orderBelt"
         },
         "on": {
-          "orderStatusPress": [{ "action": "toast", "text": "查看对应订单列表" }],
-          "allOrdersPress": [{ "action": "toast", "text": "进入全部订单列表" }]
+          "orderStatusPress": [
+            {
+              "action": "toast",
+              "text": "查看对应订单列表"
+            }
+          ],
+          "allOrdersPress": [
+            {
+              "action": "toast",
+              "text": "进入全部订单列表"
+            }
+          ]
         }
       },
       {
@@ -44,9 +85,28 @@
           "$mock": "profile.serviceGrid"
         },
         "on": {
-          "itemPress": [{ "action": "toast", "text": "打开对应服务页面" }]
+          "itemPress": [
+            {
+              "action": "toast",
+              "text": "打开对应服务页面"
+            }
+          ]
         }
       }
     ]
+  },
+  "vars": {
+    "activeTab": "mine",
+    "cartCount": 3
+  },
+  "states": {
+    "regular": {
+      "label": "非会员态",
+      "patch": {
+        "profileHeader": {
+          "$mock": "profile.headerRegular"
+        }
+      }
+    }
   }
 }

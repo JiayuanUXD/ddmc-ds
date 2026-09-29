@@ -20,11 +20,11 @@ export const homeHeaderDef = blockDef({
   props: homeHeaderProps,
   slots: ['content'],
   events: [
-    { name: 'addressPress', label: '点击地址', payload: z.object({}) },
-    { name: 'messagePress', label: '点击消息', payload: z.object({}) },
+    { name: 'addressPress', label: '点击地址' },
+    { name: 'messagePress', label: '点击消息' },
     { name: 'search', label: '搜索热词', payload: z.object({ keyword: z.string() }) },
-    { name: 'scan', label: '点击扫码', payload: z.object({}) },
-    { name: 'aiPress', label: '点击AI入口', payload: z.object({}) },
+    { name: 'scan', label: '点击扫码' },
+    { name: 'aiPress', label: '点击AI入口' },
   ],
   variants: [
     {

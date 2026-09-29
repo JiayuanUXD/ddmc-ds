@@ -25,6 +25,10 @@
 @source '../../ui/src';
 @source '../../biz/src';
 @source '../../blocks/src';
+/* 页面草稿（阶段 4–5 修复波 Track 5.6，评审 I5）：`content/pages/<id>/drafts/**` 放页面临时/试做的
+ * 局部组件，里面同样会出现 Tailwind 类名，不纳入扫描范围时这些类不会被生成（样式静默丢失）。
+ * 目录当前可能还不存在——Tailwind 对空 glob 不报错，只是扫不到东西。 */
+@source '../../content/pages/*/drafts/**';
 
 /* 正文排版收敛（Track E，final-review.md I7，CONVENTIONS.md §12）：antd-mobile 的 ESM 入口
  * （`es/index.js` 第一行 `import './global'`）会给当前页面无条件注入 `es/global/global.css`，

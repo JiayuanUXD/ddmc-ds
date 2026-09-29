@@ -83,11 +83,6 @@ export interface TokenKindFieldRef {
   value: string
 }
 
-function tokenKindMetaOf(schema: ZodType): TokenValueKind | undefined {
-  const meta = (schema as { meta?: () => { tokenKind?: TokenValueKind } | undefined }).meta?.()
-  return meta?.tokenKind
-}
-
 /**
  * 递归找出 props 对象里每一处标了 `tokenKind` 的字段的实际取值（阶段 3 修复轮 Track D，
  * final-review.md I4："the page validator walks block props (through the contracts)"）。
@@ -102,24 +97,51 @@ function tokenKindMetaOf(schema: ZodType): TokenValueKind | undefined {
  * 遵守 P3-R16"ui 运行时必须保持无清单"的边界，也因此可以被 `packages/ui` 的组件运行时安全导出。
  */
 export function walkTokenKindFields(schema: ZodType, value: unknown, path: readonly (string | number)[] = []): TokenKindFieldRef[] {
+  return walkMetaTaggedStringFields(schema, value, 'tokenKind', path).map((field) => ({
+    path: field.path,
+    kind: field.meta as TokenValueKind,
+    value: field.value,
+  }))
+}
+
+/** `walkMetaTaggedStringFields` 单条结果：一个标了某个元数据键（`tokenKind`/`iconName` 等）的
+ * 字符串字段在 props 对象里的位置、该元数据的取值与当前字符串取值。 */
+export interface MetaTaggedStringField {
+  path: (string | number)[]
+  meta: string
+  value: string
+}
+
+/**
+ * 按元数据键递归找出 props 对象里每一处"标了这个键"的字符串字段（阶段 4–5 修复波 Track 6）。
+ * `walkTokenKindFields`（设计变量路径）与 `icon-name.ts` 的 `walkIconNameFields`（图标名）共用这一份
+ * 下钻逻辑：两者的需求完全同构——"契约里标了这个字段有特殊语义，node 端拿实际取值去清单里核对"，
+ * 各写一份 ZodObject/ZodArray/optional 解包会很快走样。
+ */
+export function walkMetaTaggedStringFields(
+  schema: ZodType,
+  value: unknown,
+  metaKey: string,
+  path: readonly (string | number)[] = [],
+): MetaTaggedStringField[] {
   const core = coreOf(schema)
-  const kind = tokenKindMetaOf(core)
-  if (kind !== undefined) {
-    return typeof value === 'string' ? [{ path: [...path], kind, value }] : []
+  const meta = (core as { meta?: () => Record<string, unknown> | undefined }).meta?.()
+  if (meta?.[metaKey] !== undefined) {
+    return typeof value === 'string' ? [{ path: [...path], meta: String(meta[metaKey]), value }] : []
   }
   if (core instanceof z.ZodObject) {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) return []
     const record = value as Record<string, unknown>
-    const out: TokenKindFieldRef[] = []
+    const out: MetaTaggedStringField[] = []
     for (const key of Object.keys(core.shape)) {
-      out.push(...walkTokenKindFields(core.shape[key] as ZodType, record[key], [...path, key]))
+      out.push(...walkMetaTaggedStringFields(core.shape[key] as ZodType, record[key], metaKey, [...path, key]))
     }
     return out
   }
   if (core instanceof z.ZodArray) {
     if (!Array.isArray(value)) return []
-    const out: TokenKindFieldRef[] = []
-    value.forEach((item, i) => out.push(...walkTokenKindFields(core.element as ZodType, item, [...path, i])))
+    const out: MetaTaggedStringField[] = []
+    value.forEach((item, i) => out.push(...walkMetaTaggedStringFields(core.element as ZodType, item, metaKey, [...path, i])))
     return out
   }
   return []

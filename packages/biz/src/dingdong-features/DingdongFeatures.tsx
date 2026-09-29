@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
+import { OptionalPressable } from '@ddmc-ds/ui'
 import { vars } from '@ddmc-ds/tokens'
 import { dingdongFeaturesMeta } from './dingdong-features.meta.js'
 import logoText from './assets/logo-text.svg'
@@ -16,10 +17,10 @@ export interface DingdongFeaturesProps {
   activityText?: string
   /** 瓷片列表 */
   tiles: FeatureTile[]
-  /** 点击活动入口回调 */
-  onActivityPress?: (payload: Record<string, never>) => void
-  /** 点击单个瓷片回调 */
-  onTilePress?: (payload: { label: string }) => void
+  /** 点击活动入口回调（无载荷） */
+  onActivityPress?: () => void
+  /** 选中某个瓷片的回调；载荷是该瓷片的 key（即 label，CONVENTIONS §2：一组条目里选中某一项用 onSelect） */
+  onSelect?: (payload: { key: string }) => void
   className?: string
   style?: CSSProperties
 }
@@ -28,7 +29,7 @@ export function DingdongFeatures({
   activityText = '天天赢免单',
   tiles = [],
   onActivityPress,
-  onTilePress,
+  onSelect,
   className,
   style,
 }: DingdongFeaturesProps): ReactElement {
@@ -68,11 +69,12 @@ export function DingdongFeatures({
         />
 
         {/* 活动入口 */}
-        <button
-          type="button"
+        <OptionalPressable
           aria-label={activityText}
-          onClick={() => onActivityPress?.({})}
+          onPress={onActivityPress}
+          className="hit-area-min-y"
           style={{
+            position: 'relative',
             background: vars.dingdongFeatures.activityButtonGradient,
             borderRadius: vars.dingdongFeatures.activityButtonRadius,
             border: 'none',
@@ -95,7 +97,7 @@ export function DingdongFeatures({
           >
             {activityText}
           </span>
-        </button>
+        </OptionalPressable>
       </div>
 
       {/* 瓷片区 */}
@@ -112,11 +114,10 @@ export function DingdongFeatures({
         }}
       >
         {tiles.map((tile) => (
-          <button
-            type="button"
+          <OptionalPressable
             key={tile.label}
             aria-label={tile.label}
-            onClick={() => onTilePress?.({ label: tile.label })}
+            onPress={onSelect && (() => onSelect({ key: tile.label }))}
             style={{
               flexShrink: 0,
               width: vars.dingdongFeatures.tileWidth,
@@ -166,7 +167,7 @@ export function DingdongFeatures({
                 }}
               />
             </div>
-          </button>
+          </OptionalPressable>
         ))}
       </div>
     </div>

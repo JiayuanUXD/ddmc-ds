@@ -1,10 +1,11 @@
 import { z } from 'zod'
+import { iconNameSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const orderBeltItemSchema = z.object({
   key: z.string().meta({ label: '状态标识' }),
   label: z.string().meta({ label: '状态文案，如“待支付”' }),
-  icon: z.string().meta({ label: '图标名称' }),
+  icon: iconNameSchema().meta({ label: '图标名称' }),
   badge: z.number().int().min(0).optional().meta({ label: '角标未读数' }),
 })
 
@@ -35,7 +36,6 @@ export const profileOrderBeltDef = blockDef({
     {
       name: 'allOrdersPress',
       label: '点击全部订单',
-      payload: z.object({}),
     },
   ] as const,
   variants: [

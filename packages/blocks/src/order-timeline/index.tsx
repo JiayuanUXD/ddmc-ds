@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { orderTimelineDef } from './order-timeline.contract.js'
 
@@ -25,8 +25,9 @@ export const orderTimelineBlock = defineBlock({
         }}
       >
         {/* 主状态与描述 */}
-        <Pressable
-          onPress={onStatusDetailPress ? () => onStatusDetailPress({}) : undefined}
+        <OptionalPressable
+          aria-label="查看订单状态明细"
+          onPress={onStatusDetailPress}
           className="flex items-center justify-between"
         >
           <div className="flex flex-col" style={{ gap: vars.space['3'] }}>
@@ -34,7 +35,7 @@ export const orderTimelineBlock = defineBlock({
             <span className="type-standard-12 text-secondary">{props.statusDesc}</span>
           </div>
           <Icon name="Right" size={16} className="text-tertiary shrink-0" />
-        </Pressable>
+        </OptionalPressable>
 
         {/* 配送员快捷联系 */}
         {props.riderName && props.riderPhone && (
@@ -52,17 +53,14 @@ export const orderTimelineBlock = defineBlock({
               <Icon name="Delivery" size={16} className="text-brand" />
               <span className="type-standard-12 text-primary">配送员：{props.riderName}</span>
             </div>
-            <button
-              type="button"
-              onClick={
-                onContactRider ? () => onContactRider({ phone: props.riderPhone! }) : undefined
-              }
-              className="flex items-center cursor-pointer border-none bg-transparent p-0 text-brand"
-              style={{ gap: vars.space['2'] }}
+            <OptionalPressable
+              onPress={onContactRider && (() => onContactRider({ phone: props.riderPhone! }))}
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-brand"
+              style={{ position: 'relative', gap: vars.space['2'] }}
             >
               <Icon name="Call" size={12} />
               <span className="type-header-14 text-brand">联系骑士</span>
-            </button>
+            </OptionalPressable>
           </div>
         )}
 

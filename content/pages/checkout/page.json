@@ -12,7 +12,12 @@
       "showShare": false
     },
     "on": {
-      "back": [{ "action": "toast", "text": "返回上一页" }]
+      "back": [
+        {
+          "action": "toast",
+          "text": "返回上一页"
+        }
+      ]
     }
   },
   "slots": {
@@ -24,8 +29,18 @@
           "$mock": "checkout.address"
         },
         "on": {
-          "addressPress": [{ "action": "toast", "text": "切换收货地址" }],
-          "deliveryTimePress": [{ "action": "toast", "text": "修改配送时段" }]
+          "addressPress": [
+            {
+              "action": "toast",
+              "text": "切换收货地址"
+            }
+          ],
+          "deliveryTimePress": [
+            {
+              "action": "toast",
+              "text": "修改配送时段"
+            }
+          ]
         }
       },
       {
@@ -35,7 +50,12 @@
           "$mock": "checkout.items"
         },
         "on": {
-          "itemPress": [{ "action": "toast", "text": "查看商品详情" }]
+          "itemPress": [
+            {
+              "action": "toast",
+              "text": "查看商品详情"
+            }
+          ]
         }
       },
       {
@@ -54,10 +74,30 @@
           "$mock": "checkout.payBar"
         },
         "on": {
-          "payPress": [{ "action": "toast", "text": "正在发起支付..." }],
-          "detailPress": [{ "action": "toast", "text": "查看优惠明细" }]
+          "payPress": [
+            {
+              "action": "toast",
+              "text": "正在发起支付..."
+            }
+          ],
+          "detailPress": [
+            {
+              "action": "toast",
+              "text": "查看优惠明细"
+            }
+          ]
         }
       }
     ]
+  },
+  "states": {
+    "no-address": {
+      "label": "未选收货地址",
+      "patch": {
+        "checkoutAddressDelivery": {
+          "$mock": "checkout.addressEmpty"
+        }
+      }
+    }
   }
 }

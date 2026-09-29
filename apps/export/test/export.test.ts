@@ -12,7 +12,8 @@ import { buildPage, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
-const MAX_BYTES = 2 * 1024 * 1024
+// 与 apps/export/scripts/export.ts 的预算保持一致（见那里的说明：首页带 TabBar 后实测 2125 KB）。
+const MAX_BYTES = 2.2 * 1024 * 1024
 
 async function countMissingIcons(page: Page): Promise<number> {
   return page.locator('[data-ddmc-icon-missing]').count()

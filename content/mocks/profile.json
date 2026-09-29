@@ -1,7 +1,9 @@
 {
   "header": {
     "nickname": "叮咚优质会员",
-    "avatar": { "$asset": "profile/profile/avatar.png" },
+    "avatar": {
+      "$asset": "profile/profile/avatar.png"
+    },
     "phone": "138****8888",
     "memberType": "green-card",
     "memberTitle": "绿卡会员 · 尊享8大特权",
@@ -12,24 +14,87 @@
     "title": "我的订单",
     "allOrdersText": "全部订单",
     "items": [
-      { "key": "unpaid", "label": "待支付", "icon": "Credit card", "badge": 1 },
-      { "key": "unshipped", "label": "待发货", "icon": "Box 1" },
-      { "key": "unreceived", "label": "待收货", "icon": "Delivery", "badge": 2 },
-      { "key": "unreviewed", "label": "待评价", "icon": "Comment" },
-      { "key": "refund", "label": "退款/售后", "icon": "Call" }
+      {
+        "key": "unpaid",
+        "label": "待支付",
+        "icon": "Credit card",
+        "badge": 1
+      },
+      {
+        "key": "unshipped",
+        "label": "待发货",
+        "icon": "Box 1"
+      },
+      {
+        "key": "unreceived",
+        "label": "待收货",
+        "icon": "Delivery",
+        "badge": 2
+      },
+      {
+        "key": "unreviewed",
+        "label": "待评价",
+        "icon": "Comment"
+      },
+      {
+        "key": "refund",
+        "label": "退款/售后",
+        "icon": "Call"
+      }
     ]
   },
   "serviceGrid": {
     "title": "常用工具",
     "items": [
-      { "id": "coupon", "label": "优惠券", "icon": "Coupon 1", "subLabel": "3张可用" },
-      { "id": "address", "label": "收货地址", "icon": "Location" },
-      { "id": "service", "label": "联系客服", "icon": "Call" },
-      { "id": "security", "label": "账户安全", "icon": "Lock" },
-      { "id": "history", "label": "我的足迹", "icon": "Time Circle" },
-      { "id": "feedback", "label": "意见反馈", "icon": "Comment" },
-      { "id": "about", "label": "关于叮咚", "icon": "Document" },
-      { "id": "settings", "label": "系统设置", "icon": "Settings" }
+      {
+        "id": "coupon",
+        "label": "优惠券",
+        "icon": "Coupon 1",
+        "subLabel": "3张可用"
+      },
+      {
+        "id": "address",
+        "label": "收货地址",
+        "icon": "Location"
+      },
+      {
+        "id": "service",
+        "label": "联系客服",
+        "icon": "Call"
+      },
+      {
+        "id": "security",
+        "label": "账户安全",
+        "icon": "Lock"
+      },
+      {
+        "id": "history",
+        "label": "我的足迹",
+        "icon": "Time Circle"
+      },
+      {
+        "id": "feedback",
+        "label": "意见反馈",
+        "icon": "Comment"
+      },
+      {
+        "id": "about",
+        "label": "关于叮咚",
+        "icon": "Document"
+      },
+      {
+        "id": "settings",
+        "label": "系统设置",
+        "icon": "Settings"
+      }
     ]
+  },
+  "headerRegular": {
+    "nickname": "叮咚优质会员",
+    "avatar": {
+      "$asset": "profile/profile/avatar.png"
+    },
+    "phone": "138****8888",
+    "memberType": "regular"
   }
 }

@@ -15,7 +15,11 @@ export function buildSystemPrompt(context: AIContext): string {
   const blockList = Object.values(context.blocks)
     .map((b) => {
       const eventsStr = b.events.length > 0 ? b.events.map((e) => `${e.name}（${e.label}）`).join(', ') : '无'
-      return `- **${b.name}**（${b.label}）：${b.summary}\n  可用插槽: [${b.slots.join(', ')}]\n  支持事件: ${eventsStr}`
+      const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`, `  示例入参: ${JSON.stringify(b.sampleProps)}`]
+      // 参数定义（阶段 4–5 修复波 Track 6，评审 C1 第 2 条）：来自 dist-manifest/blocks.json 的
+      // JSON Schema，让模型知道每个字段的类型/枚举/必填，而不是靠猜。清单缺失时退化为只给示例入参。
+      if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(b.propsSchema)}`)
+      return lines.join('\n')
     })
     .join('\n')
 
@@ -50,6 +54,8 @@ export function buildSystemPrompt(context: AIContext): string {
 - **命名约束**：页面 \`id\` 必须是 kebab-case；楼层 \`id\` 必须是 camelCase。
 - **插槽约束**：吸底栏组件（BottomActionBar、CheckoutPayBar、CartSettleBar）**必须**且只能放在 \`footer\` 插槽中，不可放入 \`content\` 插槽。
 - **动作约束**：只允许使用下方声明的系统动作，不可编造其它动作名。
+- **事件名约束**：\`on\` 的键**只能**取上方该楼层「支持事件」里列出的名字，一个字都不能差；没有列出事件的楼层不要写 \`on\`。
+- **禁止删除**（修复轮尤其重要）：收到上一轮的校验错误时，**不允许**通过删除楼层、删除事件、删除参数来让校验通过；必须把出错的那一项改成正确的名字/结构。删除内容会被视为生成失败。
 
 ### 可用页面骨架（Templates）
 ${templateList}
@@ -63,10 +69,26 @@ ${actionList}
 }
 
 /**
- * 格式化用户输入需求
+ * 格式化用户输入需求（阶段 4–5 修复波 Track 6）：`errors` 非空时把上一轮校验错误逐条带回，
+ * 并要求模型"改对、不许删"（评审 C1 第 3、4 条）。
  */
-export function buildUserPrompt(requirement: string, options?: { id?: string; title?: string }): string {
+export function buildUserPrompt(
+  requirement: string,
+  options?: { id?: string; title?: string; templateType?: 'primary' | 'secondary' },
+  errors?: string[],
+): string {
   const idHint = options?.id ? `\n指定页面 ID: ${options.id}` : ''
   const titleHint = options?.title ? `\n指定页面标题: ${options.title}` : ''
-  return `请根据以下业务需求生成页面配置 JSON：\n${requirement}${idHint}${titleHint}`
+  const templateHint = options?.templateType ? `\n指定骨架类型: ${options.templateType}` : ''
+  const base = `请根据以下业务需求生成页面配置 JSON：\n${requirement}${idHint}${titleHint}${templateHint}`
+  if (!errors || errors.length === 0) return base
+  return `${base}
+
+### 上一轮生成的配置没有通过结构校验，请逐条修正后重新输出完整 JSON
+${errors.join('\n')}
+
+要求：
+- 逐条改对上面每一个问题（事件名对照该楼层「支持事件」清单，楼层类型对照可用楼层清单，参数按 JSON Schema 补齐）；
+- 完整输出修正后的整份页面 JSON，不要只输出 diff；
+- 不要通过删除楼层/事件/参数来绕过校验。`
 }

@@ -60,6 +60,15 @@ describe('ModuleTitle 渲染与交互', () => {
     expect(onPress).toHaveBeenCalledWith({ variant: 'today-frenzy' })
   })
 
+  it('传入 onPress 时支持键盘 Tab 聚焦与 Enter 触发（I1）', async () => {
+    const onPress = vi.fn()
+    await render(<ModuleTitle variant="today-frenzy" onPress={onPress} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(onPress).toHaveBeenCalledWith({ variant: 'today-frenzy' })
+  })
+
   it('未传 onPress 时不渲染为 button', async () => {
     const screen = await render(<ModuleTitle variant="today-frenzy" />)
     expect(screen.container.querySelector('button')).toBeNull()

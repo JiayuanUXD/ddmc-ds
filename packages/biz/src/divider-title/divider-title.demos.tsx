@@ -5,7 +5,7 @@ export const demos: Demo[] = [
   {
     name: 'default',
     label: '猜你喜欢（默认）',
-    render: () => <DividerTitle text="猜你喜欢" />,
+    render: () => <DividerTitle text="猜你喜欢" onPress={() => {}} />,
   },
   {
     name: 'recommend',

@@ -31,6 +31,149 @@
         }
       },
       "$description": "分类页一级分类横向滚动区域高度 70px，来自 ddds src/dev/pages/分类页.tsx 第 274 行"
+    },
+    "list-padding-left": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表左内边距",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类横向滚动区左内边距 7px，来自 ddds src/dev/pages/分类页.tsx 第 280 行"
+    },
+    "list-padding-right": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表右内边距",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类横向滚动区右内边距 44px，为右侧「全部」按钮留位，来自 ddds src/dev/pages/分类页.tsx 第 280 行"
+    },
+    "list-padding-top": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表上内边距",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类横向滚动区上内边距 3px，来自 ddds src/dev/pages/分类页.tsx 第 281 行"
+    },
+    "item-width": {
+      "$type": "dimension",
+      "$value": "61px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类项宽",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类项固定宽度 61px，来自 ddds src/dev/pages/分类页.tsx 第 288 行"
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": "67px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类项高",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类项固定高度 67px，来自 ddds src/dev/pages/分类页.tsx 第 288 行"
+    },
+    "icon-box-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类图标容器高",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类图标容器固定高 45px，图标底部对齐，来自 ddds src/dev/pages/分类页.tsx 第 300 行"
+    },
+    "icon-size-selected": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·选中态图标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "选中态图标撑满 45px 容器，来自 ddds src/dev/pages/分类页.tsx 第 307 行"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "39px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·未选中态图标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "未选中态图标 39px，距容器顶部留 6px，来自 ddds src/dev/pages/分类页.tsx 第 307 行"
+    },
+    "label-height": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签高",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类文字标签容器固定高 16px，来自 ddds src/dev/pages/分类页.tsx 第 319 行"
+    },
+    "label-padding-x": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签横向内边距",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类文字标签左右内边距 4px，来自 ddds src/dev/pages/分类页.tsx 第 322 行"
+    },
+    "label-radius": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签圆角",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类文字标签圆角 30px，来自 ddds src/dev/pages/分类页.tsx 第 322 行"
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类图标与文字间距",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类图标与文字标签间距 4px，来自 ddds src/dev/pages/分类页.tsx 第 292 行"
+    },
+    "all-button-width": {
+      "$type": "dimension",
+      "$value": "33px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·全部按钮宽",
+          "provisional": true
+        }
+      },
+      "$description": "右侧固定「全部」按钮宽度 33px，高度撑满 70px 行高，来自 ddds src/dev/pages/分类页.tsx 第 340 行"
     }
   }
 }

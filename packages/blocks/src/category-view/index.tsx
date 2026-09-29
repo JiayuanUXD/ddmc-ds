@@ -1,30 +1,83 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Tabs } from '@ddmc-ds/ui'
+import { OptionalPressable, Tabs } from '@ddmc-ds/ui'
 import { ProductCard } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
+import type { CategoryViewProps } from './category-view.contract.js'
 import { categoryViewDef } from './category-view.contract.js'
 
-export const categoryViewBlock = defineBlock({
-  ...categoryViewDef,
-  render: (props, ctx) => {
-    const onSubCategoryChange = ctx.handler('subCategoryChange')
-    const onSubTagChange = ctx.handler('subTagChange')
-    const onSortChange = ctx.handler('sortChange')
-    const onProductPress = ctx.handler('productPress')
-    const onCartAdd = ctx.handler('cartAdd')
+/** 把价格字符串（"29.90"）解析成数值，用于「价格」排序；解析不出时排到最后。 */
+function priceValue(price: string): number {
+  const value = Number.parseFloat(price)
+  return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY
+}
 
-    return (
+interface CategoryViewBodyProps extends CategoryViewProps {
+  onSubCategoryChange?: (payload: { id: string; name: string }) => void
+  onSubTagChange?: (payload: { tag: string }) => void
+  onSortChange?: (payload: { sort: string }) => void
+  onProductPress?: (payload: { id: string; title: string }) => void
+  onCartAdd?: (payload: { id: string; title: string; price: string }) => void
+}
+
+/** 真正渲染的组件（阶段 4–5 修复波 Track 5）。
+ *
+ * 选中项/排序这类"级联视图自己的状态"放在这里用 `useState` 维护（受控/非受控，见 CONVENTIONS §3
+ * 与 Tabs/SegmentedFilter 同一套写法）。**必须是一个真正的 React 组件**：楼层的 `render` 是被当作普通
+ * 函数调用的（`block.render(props, ctx)`），在它里面调 `useState` 会直接报 "Invalid hook call"
+ * （截图测试当场抓到过），所以这里把状态拆到组件里、由 render 返回 `<CategoryViewBody/>`。 */
+function CategoryViewBody({
+  onSubCategoryChange,
+  onSubTagChange,
+  onSortChange,
+  onProductPress,
+  onCartAdd,
+  ...props
+}: CategoryViewBodyProps) {
+  // 调用方传了选中值就是受控，不传时由这里自己维护——阶段 4–5 修复波 Track 5（评审 C4 第 6 条）
+  // 之前这三个值都是必填的受控值，页面只绑了个 toast，于是"点了二级分类，选中项一动不动"。
+  const [internalSubCategoryId, setInternalSubCategoryId] = useState(() => props.subCategories[0]?.id ?? '')
+  const [internalSubTag, setInternalSubTag] = useState(() => props.subTags[0] ?? '')
+  const [internalSort, setInternalSort] = useState<'default' | 'sales' | 'price'>('default')
+  const activeSubCategoryId = props.activeSubCategoryId ?? internalSubCategoryId
+  const activeSubTag = props.activeSubTag ?? internalSubTag
+  const sort = props.sort ?? internalSort
+
+  const selectSubCategory = (id: string, name: string) => {
+    if (props.activeSubCategoryId === undefined) setInternalSubCategoryId(id)
+    onSubCategoryChange?.({ id, name })
+  }
+  const selectSubTag = (tag: string) => {
+    if (props.activeSubTag === undefined) setInternalSubTag(tag)
+    onSubTagChange?.({ tag })
+  }
+  const selectSort = (key: 'default' | 'sales' | 'price') => {
+    if (props.sort === undefined) setInternalSort(key)
+    onSortChange?.({ sort: key })
+  }
+
+  // 右侧商品列表按选中的二级分类真正过滤（商品没声明 subCategoryIds 时视为所有分类下都展示），
+  // 「销量」「价格」排序也真的重排列表——评审 C4 第 6 条要求"页面交互要真的改变状态"。
+  const visibleProducts = props.products
+    .filter((product) => !product.subCategoryIds || product.subCategoryIds.includes(activeSubCategoryId))
+    .slice()
+    .sort((a, b) => {
+      if (sort === 'price') return priceValue(a.price) - priceValue(b.price)
+      if (sort === 'sales') return (b.salesCount ?? 0) - (a.salesCount ?? 0)
+      return 0
+    })
+
+  return (
       <div className="flex-1 flex overflow-hidden bg-card">
         {/* 左侧二级分类竖排导航 */}
         <div className="shrink-0 flex flex-col overflow-y-auto bg-page">
           <Tabs
             orientation="vertical"
             items={props.subCategories.map((sub) => ({ key: sub.id, label: sub.name }))}
-            value={props.activeSubCategoryId}
+            value={activeSubCategoryId}
             onChange={({ key }) => {
               const sub = props.subCategories.find((s) => s.id === key)
-              if (sub) onSubCategoryChange?.({ id: sub.id, name: sub.name })
+              if (sub) selectSubCategory(sub.id, sub.name)
             }}
             aria-label="二级分类"
           />
@@ -50,14 +103,14 @@ export const categoryViewBlock = defineBlock({
                 style={{ scrollbarWidth: 'none', gap: vars.space['2'] }}
               >
                 {props.subTags.map((tag) => {
-                  const isActive = tag === props.activeSubTag
+                  const isActive = tag === activeSubTag
                   return (
-                    <button
+                    <OptionalPressable
                       key={tag}
-                      type="button"
-                      onClick={() => onSubTagChange?.({ tag })}
-                      className="shrink-0 flex items-center justify-center cursor-pointer border-none outline-none rounded-2"
+                      onPress={() => selectSubTag(tag)}
+                      className="hit-area-min-y shrink-0 flex items-center justify-center cursor-pointer rounded-2"
                       style={{
+                        position: 'relative',
                         height: vars.size['24'],
                         paddingLeft: vars.space['8'],
                         paddingRight: vars.space['8'],
@@ -66,7 +119,7 @@ export const categoryViewBlock = defineBlock({
                       }}
                     >
                       <span className="type-standard-11 whitespace-nowrap">{tag}</span>
-                    </button>
+                    </OptionalPressable>
                   )
                 })}
               </div>
@@ -82,13 +135,13 @@ export const categoryViewBlock = defineBlock({
                     { key: 'price', label: '价格' },
                   ] as const
                 ).map((sortItem) => {
-                  const isSortActive = props.sort === sortItem.key
+                  const isSortActive = sort === sortItem.key
                   return (
-                    <button
+                    <OptionalPressable
                       key={sortItem.key}
-                      type="button"
-                      onClick={() => onSortChange?.({ sort: sortItem.key })}
-                      className="cursor-pointer border-none bg-transparent p-0 outline-none"
+                      onPress={() => selectSort(sortItem.key)}
+                      className="hit-area-min-y cursor-pointer bg-transparent p-0"
+                      style={{ position: 'relative' }}
                     >
                       <span
                         className={
@@ -99,7 +152,7 @@ export const categoryViewBlock = defineBlock({
                       >
                         {sortItem.label}
                       </span>
-                    </button>
+                    </OptionalPressable>
                   )
                 })}
               </div>
@@ -115,7 +168,17 @@ export const categoryViewBlock = defineBlock({
               paddingRight: vars.space['9'],
             }}
           >
-            {props.products.map((prod) => (
+            {/* 空态（D4「单页多状态」）：选中的二级分类下没有商品时给出明确提示，而不是留一片空白 */}
+            {visibleProducts.length === 0 && (
+              <div
+                className="flex flex-col items-center justify-center type-standard-12 text-tertiary"
+                style={{ paddingTop: vars.space['30'], paddingBottom: vars.space['30'], gap: vars.space['4'] }}
+              >
+                <span>该分类下暂无商品</span>
+                <span>换个分类看看吧</span>
+              </div>
+            )}
+            {visibleProducts.map((prod) => (
               <div
                 key={prod.id}
                 className="border-b border-subtle"
@@ -135,18 +198,29 @@ export const categoryViewBlock = defineBlock({
                   orderCount={prod.orderCount}
                   star={prod.star}
                   outOfStock={prod.outOfStock}
-                  onPress={onProductPress ? () => onProductPress({ id: prod.id, title: prod.title }) : undefined}
-                  onCartPress={
-                    onCartAdd ? () => onCartAdd({ id: prod.id, title: prod.title, price: prod.price }) : undefined
-                  }
+                  onPress={onProductPress && (() => onProductPress({ id: prod.id, title: prod.title }))}
+                  onCartPress={onCartAdd && (() => onCartAdd({ id: prod.id, title: prod.title, price: prod.price }))}
                 />
               </div>
             ))}
           </div>
         </div>
       </div>
-    )
-  },
+  )
+}
+
+export const categoryViewBlock = defineBlock({
+  ...categoryViewDef,
+  render: (props, ctx) => (
+    <CategoryViewBody
+      {...props}
+      onSubCategoryChange={ctx.handler('subCategoryChange')}
+      onSubTagChange={ctx.handler('subTagChange')}
+      onSortChange={ctx.handler('sortChange')}
+      onProductPress={ctx.handler('productPress')}
+      onCartAdd={ctx.handler('cartAdd')}
+    />
+  ),
 })
 
 export default categoryViewBlock

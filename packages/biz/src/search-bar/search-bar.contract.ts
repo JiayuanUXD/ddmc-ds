@@ -14,9 +14,14 @@ export const searchBarContract = defineContract({
     showAi: z.boolean().default(true).meta({ label: '展示AI入口', description: '是否展示左侧 AI 快捷入口' }),
   }),
   callbacks: [
-    { name: 'onSearch', label: '搜索回调', description: '点击搜索按钮触发' },
-    { name: 'onScan', label: '扫码回调', description: '点击扫码图标触发' },
-    { name: 'onAiPress', label: 'AI入口点击回调', description: '点击 AI 助手图标触发' },
+    {
+      name: 'onSearch',
+      label: '搜索回调',
+      description: '点击搜索按钮触发，载荷是提交的关键词',
+      payload: z.object({ keyword: z.string() }),
+    },
+    { name: 'onScanPress', label: '扫码回调', description: '点击扫码图标触发；无载荷' },
+    { name: 'onAiPress', label: 'AI入口点击回调', description: '点击 AI 助手图标触发；无载荷' },
   ],
   variants: [
     {

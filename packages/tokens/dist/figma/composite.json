@@ -822,7 +822,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·楼层背景渐变",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/block-bg-gradient",
           "angle": 180
         }
