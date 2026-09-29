@@ -7,7 +7,7 @@ UPDATED_AT: 2026-09-29 19:45 CST
 PHASE3: 已关闭（最终评审 + 修复波 Track A–F + 统一复审通过）
 PHASE4: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
 PHASE5: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
-HEAD_AT_UPDATE: 2313d06
+HEAD_AT_UPDATE: 4234b8b
 FIX_WAVE_DOC: docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md
 HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 <!-- 机器可读区结束 -->
@@ -23,7 +23,7 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 
 ## 进展记录（时间倒序）
 
-- 2026-09-29 19:45 CST：**修复波取得阶段性进展，仍未完成，STATUS 保持 `IN_PROGRESS`。** 已完成：Track 3（交互真实性/事件载荷/类型守卫/ProductCard 热区与嵌套控件/键盘可达）、Track 4.1（90 个变量补 `provisional`）、Track 5 的 5.1/5.2/5.3/5.5/5.6（分类页结构、一级页 5 个 Tab 与首页迁移、吸底栏文字截断、文档站 `/coverage`、Dialog iOS 滚动锁与 `@source`）、Track 6（真实大模型调用链路 + 错误回传重试 + 图标名 node 端校验 + CLI `--force` 守卫 + 35 条测试）、Track 7.1/7.3 的一部分（README、两份验收记录勘误与就地更正、阶段 5 计划的不实勾选、路线图状态）。**未完成项与原因见 `FIX_WAVE_DOC` §4**：触控热区逐项收口、变量 `$description` 行号、`layers.ts` 重构（P3-R20）、提单/订单详情页（D-2 阻塞）、页面状态与浮层覆盖、Track 7.2 与其余次要项、真实大模型下的 3 条端到端生成。门禁状态：7 项全绿（数字见 `FIX_WAVE_DOC` §1）。不置 `READY` 的理由：上述未完成项属于评审要求范围内的内容，提请复验收会被驳回。
+- 2026-09-29 19:45 CST：**修复波取得阶段性进展，仍未完成，STATUS 保持 `IN_PROGRESS`。** 已完成：Track 3（交互真实性/事件载荷/类型守卫/ProductCard 热区与嵌套控件/键盘可达）、Track 4.1（90 个变量补 `provisional`）、Track 5 的 5.1/5.2/5.3/5.5/5.6（分类页结构、一级页 5 个 Tab 与首页迁移、吸底栏文字截断、文档站 `/coverage`、Dialog iOS 滚动锁与 `@source`）、Track 6（真实大模型调用链路 + 错误回传重试 + 图标名 node 端校验 + CLI `--force` 守卫 + 35 条测试）、Track 7.1/7.3 的一部分（README、两份验收记录勘误与就地更正、阶段 5 计划的不实勾选、路线图状态）。**未完成项与原因见 `FIX_WAVE_DOC` §4**：触控热区逐项收口、变量 `$description` 行号、`layers.ts` 重构（P3-R20）、提单/订单详情页（D-2 阻塞）、页面状态与浮层覆盖、Track 7.2 与其余次要项、真实大模型下的 3 条端到端生成。Track 5 的页面状态（D4）也已补上 5 个（购物车空态、提单未选地址、订单已送达、分类筛选为空、我的非会员态）。门禁状态：7 项全绿，全量测试 4977 条（数字见 `FIX_WAVE_DOC` §1、§2）。不置 `READY` 的理由：上述未完成项属于评审要求范围内的内容，提请复验收会被驳回。
 
 - 2026-09-29 15:45 CST：**阶段 4–5 验收不通过，修复中。** 任务清单见 `docs/superpowers/reports/2026-09-29-phase4-5-review.md`。Antigravity 启动修复波，涵盖阻塞问题 C1–C5、重要问题 I1–I6 与次要问题 M。
 - 2026-09-29 11:45 CST：阶段 5 提交终审记录（待复核勘误）。

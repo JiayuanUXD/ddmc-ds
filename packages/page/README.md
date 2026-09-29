@@ -110,6 +110,20 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `undefined`（对运行时行为没有影响），但依赖精确实参列表比较的断言（如 `toHaveBeenCalledWith`）
   会因此意外落空。
 
+## `template.on` 与 `entry.visible`（阶段 4–5 修复波 Track 7 补写）
+
+页面配置里有两处容易漏掉的声明，此前 README 没有写：
+
+- **`template.on`**：顶层骨架（以及每个 `overlays.<name>.template`）与楼层一样，可以声明
+  "事件名 → 动作列表"，`PageView` 在骨架 `emit(event, payload)` 时按同样的规则执行。
+  典型用法是 `PrimaryTemplate` 的 `tabChange`：`set` 页面变量 `activeTab`，让底部导航的高亮
+  真的跟着点击变化。校验器会检查事件名是否在该骨架契约的 `events` 里（与楼层用同一套检查）。
+- **`entry.visible`**：楼层条目上的可选引用（通常是 `{ "$var": "..." }`），解析结果为假值时该楼层
+  不渲染。它参与 `$var`/`$mock`/`$asset` 的引用解析与 `E_REF_*` 校验，可以按页面状态显隐楼层。
+
+两者都写在 `packages/page/src/schema.ts` 的 `surfaceRefSchema`/`blockEntrySchema` 里，
+文档站页面预览（`preview.html?kind=page&id=…&state=…`）可以直接验证。
+
 ## 错误编号
 
 `validatePage` 返回的 `Issue.code`，以及 `PageView` 的 `onIssue` 复用同一套编号（运行时场景没有
