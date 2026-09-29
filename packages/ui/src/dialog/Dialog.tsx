@@ -149,10 +149,29 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   // device/DeviceProvider.tsx、templates/secondary/index.tsx）。两者同时生效，互不冲突。
   useEffect(() => {
     if (!visible) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const body = document.body
+    const prev = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    }
+    const scrollY = window.scrollY
+
+    body.style.overflow = 'hidden'
+    // iOS Safari 的橡皮筋滚动（P3-R18，阶段 4–5 修复波 Track 5.6）：只把 `overflow` 切成 hidden
+    // 挡不住 iOS 上的整页回弹与穿透，必须把 body 变成 fixed 并用负 top 补回原来的滚动偏移，
+    // 关闭时再还原并把滚动位置放回去（否则整页会跳到顶部）。
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.width = '100%'
+
     return () => {
-      document.body.style.overflow = prev
+      body.style.overflow = prev.overflow
+      body.style.position = prev.position
+      body.style.top = prev.top
+      body.style.width = prev.width
+      window.scrollTo(0, scrollY)
     }
   }, [visible])
   useDeviceScrollLock(visible)

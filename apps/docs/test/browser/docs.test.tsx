@@ -115,3 +115,31 @@ describe('页面预览：状态切换', () => {
     expect(after).toContain('viewCoupons')
   })
 })
+
+describe('覆盖率看板：/coverage 路由（阶段 4–5 修复波 Track 5.5，评审 I5）', () => {
+  it('侧边栏「覆盖率」入口可点开 /coverage，页面渲染总体覆盖率与按类别表', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/coverage']}>
+        <App />
+      </MemoryRouter>,
+    )
+    // 懒加载：先等正文出现（正文里"按类别"出现两次：标题与说明文字，这里按标题定位）
+    await expect.element(screen.getByRole('heading', { name: '按类别' })).toBeInTheDocument()
+    const shell = document.body.textContent ?? ''
+    expect(shell).toContain('覆盖率')
+    expect(shell).toContain('按「凭什么覆盖」拆分')
+    // 侧边栏有可点的入口（不是死链）
+    expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/coverage')).toBe(true)
+  })
+
+  it('顶栏也有「覆盖率」快速入口', async () => {
+    await render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const nav = document.querySelector('header nav[aria-label="快速入口"]')
+    expect(nav).not.toBeNull()
+    expect([...nav!.querySelectorAll('a')].map((a) => a.textContent)).toContain('覆盖率')
+  })
+})

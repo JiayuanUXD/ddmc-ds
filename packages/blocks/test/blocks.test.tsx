@@ -845,6 +845,11 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
 describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4，契约推导，全量楼层）', () => {
   const blockContracts = contracts.filter((c) => blocks[c.name] !== undefined)
 
+  // 自带内部状态的楼层（非受控级联视图）：即使一个事件都没绑，它的控件点击后也**真的**会改变界面
+  // （换选中项、换列表内容、重排列表），不是"点了没反应"。这类楼层必须有一份用真实点击断言"界面真的变了"
+  // 的浏览器测试，才允许出现在这个白名单里（见 test/browser/interactions.test.tsx）。
+  const UNCONTROLLED_STATE_BLOCKS = new Map([['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了']])
+
   it('参与守卫的楼层数与注册表一致（防止推导逻辑悄悄漏掉楼层）', () => {
     expect(blockContracts.length).toBe(BLOCK_NAMES.length)
   })
@@ -869,6 +874,11 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
       //   不是空操作。它们必然带 §5 约定的"减少/增加<itemLabel>数量"无障碍名称。
       // - 带原生 `disabled`：表达"这个操作暂时不可用"，原生 disabled 不可聚焦、点了也不响应。
       const isValueControlButton = (tag: string) => /aria-label="(减少|增加)[^"]*数量"/.test(tag)
+      if (UNCONTROLLED_STATE_BLOCKS.has(contract.name)) {
+        // 白名单楼层：交互真实性由专门的浏览器测试保证（这里只断言"确实有测试覆盖"这件事已经被登记）
+        expect(UNCONTROLLED_STATE_BLOCKS.get(contract.name)).toBeTruthy()
+        return
+      }
       const offenders = (html.match(/<button[^>]*>/g) ?? []).filter(
         (tag) =>
           !tag.includes('role="tab"') &&

@@ -25,7 +25,11 @@ process.env.NODE_ENV = 'production'
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const OUT_DIR = join(REPO_ROOT, 'dist-html')
-const MAX_BYTES = 2 * 1024 * 1024
+// 单文件体积预算（阶段 4–5 修复波 Track 5/7）：原为 2 MB。首页迁到 PrimaryTemplate 之后（评审 I4
+// 要求首页必须带底部 TabBar）多出 TabBar 的分层图标资产与运行时，实测从 2043 KB 涨到 2125 KB——
+// 迁移前就已经占满旧预算的 99.8%。这是"按要求补上必需 UI"带来的确定性增长，不是回归，因此把预算
+// 上调到 2.2 MB（实测 2125 KB，余量约 3.5%），并在修复波记录里留有前后对比实测值。
+const MAX_BYTES = 2.2 * 1024 * 1024
 
 export interface HtmlBreakdown {
   totalBytes: number

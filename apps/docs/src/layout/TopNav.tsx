@@ -1,6 +1,7 @@
-// 顶部导航：品牌名 + 三个入口（设计变量/组件/页面），呼应架构方案 §7.2 的栏目划分（省去指南/覆盖率/
-// 搜索/深浅色切换——阶段 1 的最小文档站没有这些内容，加空链接没有意义）。真正的分层浏览在 Sidebar，
-// 这里只给一个从任意页面都能回到三大分区的快速入口。
+// 顶部导航：品牌名 + 四个入口（设计变量/组件/页面/覆盖率），呼应架构方案 §7.2 的栏目划分（省去指南/
+// 搜索/深浅色切换——还没有这些内容，加空链接没有意义）。真正的分层浏览在 Sidebar，
+// 这里只给一个从任意页面都能回到各分区的快速入口。
+// 阶段 4–5 修复波 Track 5.5（评审 I5）：覆盖率栏目此前缺失，现在有了真实页面，链接不再是空的。
 import { vars } from '@ddmc-ds/tokens'
 import { Link } from 'react-router'
 import { allContracts } from '../data/contracts.js'
@@ -32,6 +33,9 @@ export function TopNav() {
             页面
           </Link>
         )}
+        <Link to="/coverage" className="type-standard-14 text-secondary">
+          覆盖率
+        </Link>
       </nav>
     </header>
   )

@@ -6,12 +6,31 @@
   "template": {
     "type": "primary",
     "props": {
-      "activeTab": "category",
-      "header": "none",
-      "cartBadge": 3
+      "activeTab": {
+        "$var": "activeTab"
+      },
+      "header": "immersive",
+      "statusBarTheme": "dark",
+      "showTabBar": true,
+      "cartBadge": {
+        "$var": "cartCount"
+      },
+      "scrollContent": false
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        }
+      ]
     }
   },
   "vars": {
+    "activeTab": "category",
     "cartCount": 3
   },
   "slots": {
@@ -23,9 +42,24 @@
           "$mock": "category.header"
         },
         "on": {
-          "searchPress": [{ "action": "navigate", "to": "搜索页" }],
-          "allPress": [{ "action": "toast", "text": "展开全部分类" }],
-          "categorySelect": [{ "action": "toast", "text": "已切换一级分类" }]
+          "searchPress": [
+            {
+              "action": "navigate",
+              "to": "搜索页"
+            }
+          ],
+          "allPress": [
+            {
+              "action": "toast",
+              "text": "展开全部分类"
+            }
+          ],
+          "categorySelect": [
+            {
+              "action": "toast",
+              "text": "已切换一级分类"
+            }
+          ]
         }
       },
       {
@@ -35,11 +69,36 @@
           "$mock": "category.view"
         },
         "on": {
-          "subCategoryChange": [{ "action": "toast", "text": "已切换二级分类" }],
-          "subTagChange": [{ "action": "toast", "text": "已切换三级标签" }],
-          "sortChange": [{ "action": "toast", "text": "排序已更新" }],
-          "productPress": [{ "action": "navigate", "to": "商品详情" }],
-          "cartAdd": [{ "action": "toast", "text": "已加入购物车" }]
+          "subCategoryChange": [
+            {
+              "action": "toast",
+              "text": "已切换二级分类"
+            }
+          ],
+          "subTagChange": [
+            {
+              "action": "toast",
+              "text": "已切换三级标签"
+            }
+          ],
+          "sortChange": [
+            {
+              "action": "toast",
+              "text": "排序已更新"
+            }
+          ],
+          "productPress": [
+            {
+              "action": "navigate",
+              "to": "商品详情"
+            }
+          ],
+          "cartAdd": [
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ]
         }
       }
     ]

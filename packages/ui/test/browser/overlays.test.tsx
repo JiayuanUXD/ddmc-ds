@@ -348,6 +348,35 @@ describe('Dialog（弹窗）', () => {
     expect(document.body.style.overflow).not.toBe('hidden')
   })
 
+  it('P3-R18：iOS 橡皮筋穿透——锁定时 body 变成 fixed 并补回滚动偏移，关闭后完全还原', async () => {
+    function Host() {
+      const [open, setOpen] = useState(false)
+      return (
+        <DeviceProvider>
+          <button onClick={() => setOpen(true)}>打开</button>
+          <Dialog visible={open} title="确认删除" actions={CONFIRM_ACTIONS} onSelect={() => {}} onClose={() => setOpen(false)} />
+        </DeviceProvider>
+      )
+    }
+
+    const bodyStyleBefore = { overflow: document.body.style.overflow, position: document.body.style.position, top: document.body.style.top }
+
+    const screen = await render(<Host />)
+    await screen.getByRole('button', { name: '打开' }).click()
+
+    // 关键断言：只把 overflow 切成 hidden 挡不住 iOS 的整页回弹，必须同时把 body 变成 fixed
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.body.style.position).toBe('fixed')
+    expect(document.body.style.top).toBe(`${-window.scrollY}px`)
+    expect(document.body.style.width).toBe('100%')
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(document.body.style.overflow).toBe(bodyStyleBefore.overflow)
+    expect(document.body.style.position).toBe(bodyStyleBefore.position)
+    expect(document.body.style.top).toBe(bodyStyleBefore.top)
+  })
+
   it('点击 action 按钮触发 onSelect，携带对应的 key；不会自己调用 onClose（由调用方决定）', async () => {
     const onSelect = vi.fn()
     const onClose = vi.fn()

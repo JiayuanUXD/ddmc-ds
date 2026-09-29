@@ -9,10 +9,10 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-home')
       return primaryTemplate.render(
-        { activeTab: 'home', header: 'none', statusBarTheme: 'dark', showTabBar: true },
+        { activeTab: 'home', header: 'none', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
         {
           content: (
-            <div className="p-4 text-center text-sm text-text-sub">
+            <div className="p-4 text-center type-standard-12 text-secondary">
               首页内容区示例（顶部无白底占位状态栏，由首页首屏楼层承接）
             </div>
           ),
@@ -27,10 +27,10 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-category')
       return primaryTemplate.render(
-        { activeTab: 'category', header: 'standard', statusBarTheme: 'dark', showTabBar: true },
+        { activeTab: 'category', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
         {
           content: (
-            <div className="p-4 text-center text-sm text-text-sub">
+            <div className="p-4 text-center type-standard-12 text-secondary">
               分类页内容区示例（标准白底状态栏）
             </div>
           ),
@@ -45,10 +45,10 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-cart')
       return primaryTemplate.render(
-        { activeTab: 'cart', header: 'standard', statusBarTheme: 'dark', showTabBar: true, cartBadge: 5 },
+        { activeTab: 'cart', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true, cartBadge: 5 },
         {
           content: (
-            <div className="p-4 text-center text-sm text-text-sub">
+            <div className="p-4 text-center type-standard-12 text-secondary">
               购物车内容区示例（购物车角标 5）
             </div>
           ),
@@ -63,10 +63,10 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-mine')
       return primaryTemplate.render(
-        { activeTab: 'mine', header: 'standard', statusBarTheme: 'dark', showTabBar: true },
+        { activeTab: 'mine', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
         {
           content: (
-            <div className="p-4 text-center text-sm text-text-sub">
+            <div className="p-4 text-center type-standard-12 text-secondary">
               个人中心内容区示例
             </div>
           ),

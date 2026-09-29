@@ -26,6 +26,13 @@ export const primaryProps = z.object({
     label: '显示底部导航栏',
     description: '是否显示常驻底部 TabBar',
   }),
+  scrollContent: z.boolean().optional().default(true).meta({
+    label: '内容区整体滚动',
+    description:
+      'true（默认）=整个内容区作为一个滚动容器；false=内容区只做等高容器，滚动由楼层自己管——'
+      + '分类页需要它（ddds 分类页是固定头部 + 左侧二级导航与右侧商品列表各自独立滚动，'
+      + '见 src/dev/pages/分类页.tsx 第 254、363-409 行）。阶段 4–5 修复波 Track 5（评审 I4）新增。',
+  }),
 })
 
 export const primaryDef = templateDef({
