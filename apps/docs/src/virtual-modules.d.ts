@@ -35,3 +35,13 @@ declare module 'virtual:ddmc-block-usage' {
   }
   export const blockUsage: Record<string, BlockUsage>
 }
+
+declare module 'virtual:ddmc-search-index' {
+  export const searchDocs: {
+    group: 'component' | 'block' | 'token' | 'page' | 'guide'
+    title: string
+    subtitle: string
+    href: string
+    keywords: string[]
+  }[]
+}

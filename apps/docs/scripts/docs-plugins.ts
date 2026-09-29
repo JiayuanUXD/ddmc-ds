@@ -4,8 +4,9 @@ import type { PluginOption } from 'vite'
 import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
+import { searchIndexPlugin } from './search-index-plugin.js'
 import { thumbnailsPlugin } from './thumbnails-plugin.js'
 
 export function docsDataPlugins(): PluginOption[] {
-  return [navIndexPlugin(), demoSourcePlugin(), thumbnailsPlugin(), blockUsagePlugin()]
+  return [navIndexPlugin(), demoSourcePlugin(), thumbnailsPlugin(), blockUsagePlugin(), searchIndexPlugin()]
 }

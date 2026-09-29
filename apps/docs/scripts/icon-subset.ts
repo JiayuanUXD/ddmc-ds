@@ -1,8 +1,8 @@
 // 文档站图标包子集（阶段 3 任务 4 需求 5，阶段方案 §4「文档站图标包」）：Icon 组件页按需加载全部
 // 图标（见 src/preview/PreviewComponent.tsx 与 @ddmc-ds/ui/icon-registry），其它页面（含全部
 // 组件/楼层示例预览）只打包整站实际用到的图标——按 packages/{ui,biz,blocks}/src 全部实现与示例
-// 源码、content/ 下的页面配置与模拟数据，提取出与 ICON_NAMES 的交集，构建时把
-// packages/ui/src/icon/raw-svgs.ts 的全量 glob 换成只含这个子集的窄导入。
+// 源码、文档站自己的 apps/docs/src（外壳与页面）、content/ 下的页面配置与模拟数据，提取出与
+// ICON_NAMES 的交集，构建时把 packages/ui/src/icon/raw-svgs.ts 的全量 glob 换成只含这个子集的窄导入。
 //
 // 与 apps/export/scripts/icon-subset.ts 是同一种"按文件路径整体替换 raw-svgs.ts"的 Vite load()
 // 钩子写法（不跨 apps 相互 import，两处各自独立维护，互不牵连——那边改了不会影响这里，这里改了
@@ -18,7 +18,9 @@ import { extractStringLiterals } from '@ddmc-ds/page/component-scan'
 import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
 import type { Plugin } from 'vite'
 
-const SCAN_ROOTS = ['packages/ui/src', 'packages/biz/src', 'packages/blocks/src']
+/** 扫描范围除了三个包的实现与示例，还有文档站自己的 `apps/docs/src`：文档站外壳和页面自己用到的图标
+ * （搜索框里的 Search、设计变量行里的 Copy……）也要进子集，否则生产构建里这些图标会缺。 */
+const SCAN_ROOTS = ['packages/ui/src', 'packages/biz/src', 'packages/blocks/src', 'apps/docs/src']
 
 /** Icon 自己的目录下，`names.ts` 是生成的图标名清单（`z.enum(ICON_NAMES)` 的来源），字面量列出
  * 全部 199 个名字——扫进闭包会让"子集"失去意义（与 apps/export 排除 Icon 目录本身同一个理由，

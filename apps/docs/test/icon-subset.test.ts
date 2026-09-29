@@ -47,6 +47,11 @@ describe('collectDocsIconNames：文档站整站会用到的图标子集', () =>
     expect(icons).toContain('Bell')
   })
 
+  it('文档站自己用到的图标也在子集里（Copy 只出现在 apps/docs/src/pages/tokens/TokenRow.tsx）', () => {
+    expect(icons).toContain('Copy')
+    expect(icons).toContain('Search')
+  })
+
   it('不包含 names.ts 生成清单里、但从没被任何真实用法引用的图标（排除 names.ts 本身生效，否则会是全部 199 个）', () => {
     expect(icons).not.toContain('Alarm clock')
     expect(icons).not.toContain('Bag 1')

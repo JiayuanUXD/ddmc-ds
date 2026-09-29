@@ -5,6 +5,7 @@
  * 消费方各自重复一遍、也不用各自算一次相对路径。 */
 @import '@ddmc-ds/ui/styles.css';
 @import './styles/theme.css';
+@import './styles/search.css';
 
 @source '.';
 

@@ -1,0 +1,104 @@
+/* 搜索（方案 §6）：顶部搜索框与弹窗，尺寸照 HeroUI 实测（方案 §14）。 */
+.docs-icon-slot {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.docs-icon-slot[data-size='16'] { width: var(--size-16); height: var(--size-16); }
+.docs-icon-slot[data-size='24'] { width: var(--size-24); height: var(--size-24); }
+
+.docs-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: var(--docs-search-width);
+  max-width: 100%;
+  height: var(--size-32);
+  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-10);
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-kbd {
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-6);
+  background-color: var(--docs-color-surface);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-search-dialog {
+  width: var(--docs-search-dialog-width);
+  max-width: calc(100% - var(--space-32));
+  max-height: var(--docs-search-dialog-max-height);
+  margin: var(--docs-search-dialog-offset-top) auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-surface);
+  color: var(--docs-color-fg);
+}
+
+.docs-search-dialog::backdrop {
+  background-color: var(--docs-color-overlay);
+}
+
+.docs-search-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--docs-search-dialog-max-height);
+}
+
+.docs-search-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-bottom: var(--size-1) solid var(--docs-color-border);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--docs-color-fg);
+}
+
+.docs-search-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.docs-search-group-title {
+  padding: var(--space-8) var(--space-10);
+  color: var(--docs-color-fg-subtle);
+}
+
+/* HeroUI 实测：结果行内边距 8/10、圆角 8、14/20（方案 §14） */
+.docs-search-option {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-8);
+  cursor: pointer;
+}
+
+.docs-search-option[aria-selected='true'] {
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-search-mark {
+  background: transparent;
+  color: var(--docs-color-accent);
+}
+
+.docs-search-empty {
+  padding: var(--space-24) var(--space-16);
+  text-align: center;
+}
