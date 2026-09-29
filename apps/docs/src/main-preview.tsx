@@ -6,6 +6,10 @@
 // `wrapDynamicImport` 报错）；这也顺带保证了懒加载路由需求（阶段 2 任务 7 需求 5）的另一半：
 // 文档站外壳的入口 chunk 完全不会因为这两个预览路由而牵连到 antd-mobile/组件实现——
 // 它们现在属于另一个 HTML 入口，从 Rollup 的角度是完全独立的构建产物。
+//
+// 任务 9b：这个入口引入的一切都必须是静态引入（没有 React.lazy、没有动态 import()）。外壳排队加载预览 iframe，名额在 iframe 的
+// load 事件时让给下一个（src/hooks/usePreviewLoadSlot.ts）；load 要等静态引入的整个模块图下载、执行完才触发，按需加载的请求
+// 却在 load 之后，不受排队约束。test/preview-entry.test.ts 在构建产物里守着这一点。
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './docs.css'

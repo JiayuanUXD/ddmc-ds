@@ -27,42 +27,18 @@
 // 的体积收益也有限：同一个 preview.html 入口还服务 PreviewPage（整页预览），后者本来就需要
 // `@ddmc-ds/blocks` 的完整楼层/骨架实现才能渲染任意页面配置，`allDemos` 里 ui/biz/blocks 的实现
 // 与 PreviewPage 已经需要的部分大量重叠。
+//
+// 任务 9b：预览入口里不能有任何按需加载（React.lazy、动态 import()）。外壳排队加载预览 iframe，以 iframe 的 load 作为「这个预览
+// 加载完了」（src/hooks/usePreviewLoadSlot.ts）；按需加载的请求发生在 load 之后，不受排队约束（test/preview-entry.test.ts 守着）。
+// 原来 Icon 的示例预览在挂载后按需加载并注册全量图标，给将来展示子集之外的图标做准备——Icon 的示例只用到文档站图标子集里的图标，
+// 这份准备不改变任何渲染结果，却让每个 Icon 预览在 load 之后多出一个 583 KB 的 chunk（开发服务器上是 828 个模块请求），已去掉。
+// 全部图标的图库在外壳里（IconGallery.tsx），不受影响。
 import { DeviceProvider } from '@ddmc-ds/ui'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { allContracts, isTemplateContract } from '../data/contracts.js'
 import { allDemos } from '../data/demos.js'
 import { PREVIEW_HEIGHT_MESSAGE } from './message.js'
-
-/**
- * 阶段 3 任务 4 需求 5（文档站图标包）：Icon 组件预览页按需加载全部图标——文档站构建把
- * packages/ui/src/icon/raw-svgs.ts 换成只含整站实际用到图标的窄导入（vite.config.ts 的
- * docsIconSubsetPlugin），Icon 自己的示例（basic/sizes/colors/unknown-fallback）只用到 6 个
- * 图标，都在这个窄子集里，本来就能正常渲染；这个 effect 是额外的、非阻塞的准备工作：把全量图标
- * 集异步注册进 Icon 组件内部的查表，供将来任何需要展示 6 个之外图标的场景使用（如交互式选择器），
- * 不改变当前任何示例的渲染结果。
- *
- * 关键点：这是"在背后把数据准备好"，不是"组件内部异步加载"——`Icon` 组件本身的渲染（下面的
- * `demo.render()`）全程保持同步，不等待这个 effect；`@ddmc-ds/ui/icon-registry`/
- * `@ddmc-ds/ui/icon-registry-all` 都是动态 import()，只有真的进入 Icon 预览页时才会触发下载，
- * 是独立于当前页面主 chunk 的懒加载 chunk。 */
-function useLoadFullIconSetForIconPreview(contractName: string | undefined): void {
-  useEffect(() => {
-    if (contractName !== 'Icon') return
-    let cancelled = false
-    void (async () => {
-      const [{ registerIconSvgs }, { loadAllSvgsRaw }] = await Promise.all([
-        import('@ddmc-ds/ui/icon-registry'),
-        import('@ddmc-ds/ui/icon-registry-all'),
-      ])
-      const svgs = await loadAllSvgsRaw()
-      if (!cancelled) registerIconSvgs(svgs)
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [contractName])
-}
 
 function useReportContentHeight(ref: React.RefObject<HTMLElement | null>): void {
   // 空依赖数组：这个组件只会随 iframe 整页导航（src 变化）而整体重新加载，不会在同一次加载里
@@ -89,7 +65,6 @@ export function PreviewComponent() {
   const measureRef = useRef<HTMLDivElement>(null)
 
   useReportContentHeight(measureRef)
-  useLoadFullIconSetForIconPreview(contract?.name)
 
   if (!demo) {
     return (

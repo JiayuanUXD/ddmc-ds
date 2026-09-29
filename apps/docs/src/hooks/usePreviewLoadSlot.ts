@@ -7,7 +7,7 @@
 // 上限按渲染进程（一个标签页）算，不按页面算，所以全站只有一个队列实例。
 //
 // 以 iframe 的 load 作为「加载完」：load 要等页面静态引入的整个模块图都下载、执行完才触发。这要求预览入口（main-preview.tsx 及它引入
-// 的一切）没有 React.lazy、没有动态 import()——否则那部分请求发生在 load 之后，不受队列约束。
+// 的一切）没有 React.lazy、没有动态 import()——否则那部分请求发生在 load 之后，不受队列约束。test/preview-entry.test.ts 守着这一点。
 import { createLoadQueue } from './load-queue.js'
 import { useLoadSlot } from './useLoadSlot.js'
 import type { LoadSlot } from './useLoadSlot.js'

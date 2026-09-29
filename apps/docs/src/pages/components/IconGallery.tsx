@@ -3,11 +3,11 @@
 // 放在 apps/docs/src 下。
 //
 // 放置位置：挂在 ComponentPage.tsx（文档站外壳正文区域）而不是 375 宽的组件预览 iframe——
-// 见 ComponentPage.tsx 里引用本组件的地方的注释；这里只说明为什么图库自己需要重新注册一次全量
-// 图标集，不能复用 PreviewComponent.tsx 已经注册的那一份：ComponentPage（文档站外壳，main 构建
-// 入口）与 PreviewComponent（组件预览 iframe，preview 构建入口）是两个完全独立的构建产物/文档/
-// JS 模块实例（各自的 `@ddmc-ds/ui` Icon 模块内部查表互不相通），iframe 那份注册只影响 iframe
-// 自己文档里的 Icon 实例，对外壳文档里本组件渲染的 Icon 完全没有作用，必须各自注册一次。
+// 见 ComponentPage.tsx 里引用本组件的地方的注释；这里只说明为什么图库要在外壳里自己注册全量图标集：
+// ComponentPage（文档站外壳，main 构建入口）与 PreviewComponent（组件预览 iframe，preview 构建入口）
+// 是两个完全独立的构建产物/文档/JS 模块实例（各自的 `@ddmc-ds/ui` Icon 模块内部查表互不相通），
+// 只有在外壳文档里注册，本组件渲染的 Icon 才查得到。iframe 那一侧不注册全量图标（任务 9b 去掉了：
+// 预览入口不能有按需加载，见 PreviewComponent.tsx 顶部注释；Icon 的示例只用到图标子集里的图标）。
 //
 // 只有这个组件会触发下面两个动态 import()：`@ddmc-ds/ui/icon-registry`、
 // `@ddmc-ds/ui/icon-registry-all` 都是 Rollup 的动态导入边界，只有真的挂载 IconGallery（也就是
@@ -21,11 +21,9 @@ import { useEffect, useMemo, useState } from 'react'
 const SIZES: readonly IconSize[] = [12, 16, 24, 32]
 
 /**
- * 渲染前把全量图标集异步注册进 Icon 组件内部查表——与
- * apps/docs/src/preview/PreviewComponent.tsx 的 useLoadFullIconSetForIconPreview 同一套机制
- * （见该文件顶部注释、packages/ui/src/icon/rules.md「内部扩展点」一节：唯一合法用途是文档站的
- * Icon 组件预览场景，渲染*之前*注册，Icon 组件自己的渲染路径全程同步不变）。这里是文档站外壳
- * 正文（main 构建入口）自己的一份注册，不是 iframe（preview 构建入口）那一份。
+ * 渲染前把全量图标集异步注册进 Icon 组件内部查表（packages/ui/src/icon/rules.md「内部扩展点」一节：
+ * 唯一合法用途是文档站的 Icon 组件页，渲染*之前*注册，Icon 组件自己的渲染路径全程同步不变）。
+ * 这是文档站外壳正文（main 构建入口）里的注册，只对外壳文档里的 Icon 生效。
  */
 function useFullIconSetRegistered(): boolean {
   const [ready, setReady] = useState(false)
