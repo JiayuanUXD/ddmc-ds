@@ -40,6 +40,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { loadNodeContracts } from './contracts-node.js'
+import { createDepTracker } from './virtual-module-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -69,12 +70,15 @@ export interface PageNavEntry {
   templateType: string
 }
 
-export function collectPageNav(repoRoot: string): PageNavEntry[] {
+/** `onRead`：每读一个文件就回调一次它的绝对路径，供插件记下读过哪些文件（见 virtual-module-deps.ts） */
+export function collectPageNav(repoRoot: string, onRead?: (file: string) => void): PageNavEntry[] {
   const pagesDir = join(repoRoot, 'content/pages')
   return readdirSync(pagesDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(pagesDir, d.name, 'page.json')))
     .map((d) => {
-      const page = JSON.parse(readFileSync(join(pagesDir, d.name, 'page.json'), 'utf8')) as {
+      const file = join(pagesDir, d.name, 'page.json')
+      onRead?.(file)
+      const page = JSON.parse(readFileSync(file, 'utf8')) as {
         title?: string
         states?: Record<string, unknown>
         template?: { type?: string }
@@ -84,13 +88,16 @@ export function collectPageNav(repoRoot: string): PageNavEntry[] {
     .sort((a, b) => a.id.localeCompare(b.id))
 }
 
-/** 顶部栏显示的设计系统版本号 */
-export function readDsVersion(repoRoot: string): string {
-  return (JSON.parse(readFileSync(join(repoRoot, 'packages/ui/package.json'), 'utf8')) as { version: string }).version
+/** 顶部栏显示的设计系统版本号；`onRead` 同 collectPageNav */
+export function readDsVersion(repoRoot: string, onRead?: (file: string) => void): string {
+  const file = join(repoRoot, 'packages/ui/package.json')
+  onRead?.(file)
+  return (JSON.parse(readFileSync(file, 'utf8')) as { version: string }).version
 }
 
 export function navIndexPlugin(): Plugin {
   let matched = false
+  const deps = createDepTracker()
   return {
     name: 'ddmc-docs-nav-index',
     resolveId(id) {
@@ -100,14 +107,26 @@ export function navIndexPlugin(): Plugin {
       if (id !== RESOLVED_NAV_INDEX_ID) return
       matched = true
       const { all, templateKeyByName } = await loadNodeContracts()
+      // 开发服务器：读过的每个 page.json 与 packages/ui/package.json 记下来，在下面的 transform() 里登记为
+      // 依赖（为什么不在这里登记，见 virtual-module-deps.ts）。改动它们后这个虚拟模块重新求值，侧边栏的
+      // 页面标题、状态数、版本号即时刷新（此前页面列表来自 import.meta.glob，本来就会热更新）。
+      // 已知限制（实测）：开发服务器运行期间新建的页面目录不会出现在侧边栏，新的 page.json 还没有被登记，
+      // 需要重启开发服务器；契约源码不在登记范围内。
+      const { pageNav, dsVersion } = await deps.track((record) => ({
+        pageNav: collectPageNav(REPO_ROOT, record),
+        dsVersion: readDsVersion(REPO_ROOT, record),
+      }))
       return [
         `// 由 apps/docs/scripts/nav-index-plugin.ts 在构建/开发服务器处理这个虚拟模块时动态生成。`,
         `export const navIndex = ${JSON.stringify(all)}`,
         `export const templateContractNames = ${JSON.stringify([...templateKeyByName.keys()])}`,
-        `export const pageNav = ${JSON.stringify(collectPageNav(REPO_ROOT))}`,
-        `export const dsVersion = ${JSON.stringify(readDsVersion(REPO_ROOT))}`,
+        `export const pageNav = ${JSON.stringify(pageNav)}`,
+        `export const dsVersion = ${JSON.stringify(dsVersion)}`,
         '',
       ].join('\n')
+    },
+    transform(_code, id) {
+      if (id === RESOLVED_NAV_INDEX_ID) deps.register(this)
     },
     /** 保险丝：与 icon-subset.ts 的 docsIconSubsetPlugin 同一个理由——`resolveId`/`load` 匹配虚拟
      * 模块说明符的方式一旦失效（比如说明符改名却忘了同步改 data/contracts.ts 里的 import），插件会
