@@ -15,6 +15,7 @@
     "tokens:build": "pnpm --filter @ddmc-ds/tokens run build",
     "tokens:migrate": "pnpm --filter @ddmc-ds/tokens run migrate",
     "check:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts",
+    "page:generate": "pnpm --filter @ddmc-ds/page exec tsx scripts/generate-page.ts",
     "manifest": "pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts",
     "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts",
     "docs:dev": "pnpm --filter @ddmc-ds/docs dev",

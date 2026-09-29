@@ -8,12 +8,14 @@
     ".": "./src/index.ts",
     "./core": "./src/core.ts",
     "./node": "./src/node.ts",
+    "./ai": "./src/ai/index.ts",
     "./component-scan": "./scripts/component-scan.ts"
   },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "gen:schema": "tsx scripts/gen-schema.ts",
+    "generate:page": "tsx scripts/generate-page.ts",
     "check-pages": "tsx scripts/check-pages.ts",
     "manifest": "tsx scripts/manifest.ts"
   },
