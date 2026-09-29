@@ -23,15 +23,15 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 34 个楼层
 
 **biz 层（14）**：加购栏 AddToCartBar、优惠券卡片 CouponCard、心智腰封 MindBelt、价格 Price、会员角标 MemberBadge、成分角标 IngredientBadge、搜索栏 SearchBar、金刚区 IconGrid、商品卡片 ProductCard、今日疯抢 TodayFrenzy、叮咚特色 DingdongFeatures、商品信息列表 ProductInfoList、分隔标题 DividerTitle、模块标题 ModuleTitle。
 
-**blocks 核心楼层与模板（34）**：
+**blocks 核心楼层与模板（34）**（以下名单与 `dist-manifest/blocks.json` 一致，可用
+`pnpm manifest` 复核；阶段 4–5 修复波记录 §6 更正了此前 README 里 8 个并不存在的楼层名）：
 - 页面模板（3）：一级页模板 PrimaryTemplate、二级页模板 SecondaryTemplate、半屏面板模板 SheetTemplate；
-- 商详核心楼层（11）：ProductGallery、ProductSummary、CouponBelt、DeliveryInfo、Specifications、ReviewArea、Faq、QualityTraceability、SoulRecipe、IngredientNutrition、RichTextDetail；
-- 首页核心楼层（6）：HomeHeader、HomeBanner、HomeIconGrid、HomeTodayFrenzy、HomeFeatures、ProductWaterfall；
-- 分类页楼层（3）：CategoryNav、CategorySubFilter、CategoryProductList；
+- 商品详情楼层（14）：ProductGallery、ProductSummary、PromoBar、ServiceBar、BottomActionBar、PriceEstimate、PromoActivities、CouponList、ReviewArea、Faq、QualityTraceability、SoulRecipe、IngredientNutrition、RichTextDetail；
+- 首页楼层（6）：HomeHeader、HomeBanner、HomeIconGrid、HomeTodayFrenzy、HomeFeatures、ProductWaterfall；
+- 分类页楼层（2）：CategoryHeader、CategoryView；
 - 购物车楼层（3）：CartHeader、CartItemGroup、CartSettleBar；
 - 「我的」页楼层（3）：ProfileHeader、ProfileOrderBelt、ProfileServiceGrid；
-- 履约与订单楼层（3）：CheckoutAddressDelivery、CheckoutPayBar、OrderTimeline；
-- 占位楼层（2）：PlaceholderBlock、RichTextBlock。
+- 履约与订单楼层（3）：CheckoutAddressDelivery、CheckoutPayBar、OrderTimeline。
 
 **核心业务页面（7）**：首页 `home`、分类页 `category`、购物车页 `cart`、「我的」个人中心 `profile`、商品详情页 `product-detail`、结算提单页 `checkout`、订单详情页 `order-detail`。
 

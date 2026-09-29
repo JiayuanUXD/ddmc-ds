@@ -28,10 +28,12 @@
   - 编写模板测试并确保 `tools/structure` 通过
 
 - [x] **Task 2: 分类页（Category）楼层与端到端页面配置**
-  - 实现 3 个分类业务楼层：
-    - `packages/blocks/src/category-nav/`：一级分类横向滑动胶囊与二级分类竖向导航条
-    - `packages/blocks/src/category-sub-filter/`：三级细分类目与价格/销量排序
-    - `packages/blocks/src/category-product-list/`：分类商品流列表（集成加购与规格）
+  - **【2026-09-29 修复波更正】** 计划里原本写的是"实现 3 个分类业务楼层
+    （`category-nav`/`category-sub-filter`/`category-product-list`）"，但那三个目录从来不存在，
+    勾选是错的。实际实现是两个楼层，职责如下（文件名即 `packages/blocks/src/<dir>/`）：
+    - `category-header/`：一级分类横向滑动导航（含搜索栏与右侧「全部」入口，对应原计划的 `category-nav`）
+    - `category-view/`：左侧二级分类竖向导航 + 右侧三级标签/排序 + 商品单列流
+      （对应原计划的 `category-sub-filter` + `category-product-list`）
   - 编写各楼层 4 个标准文件并在 contracts/index 导出
   - 创建 `content/mocks/category.json` 与 `content/pages/category/page.json`
   - 验证 `pnpm check:pages`
