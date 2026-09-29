@@ -1,10 +1,12 @@
-// 示例卡片（方案 §5.2）：上方预览区（iframe，进入视口才挂载），下方代码（默认折叠）。
+// 示例卡片（方案 §5.2）：上方预览区（iframe，进入视口附近、并在全站共用的预览队列里排到名额才挂载），下方代码（默认折叠）。
 // iframe 高度沿用原来的 postMessage 自适应机制；骨架示例固定整屏 812 高。
+// 排队的原因：每个预览都是一个完整的预览应用，高屏上一页的示例一起加载会撑爆浏览器的请求上限、留下空白（见 hooks/usePreviewLoadSlot.ts）。
 import { vars } from '@ddmc-ds/tokens'
 import type { Demo } from '@ddmc-ds/ui/contracts'
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { useInView } from '../../hooks/useInView.js'
+import { usePreviewLoadSlot } from '../../hooks/usePreviewLoadSlot.js'
 import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/message.js'
 import { CodeBlock } from './CodeBlock.js'
 
@@ -33,6 +35,7 @@ export interface ExamplePreviewProps {
 
 export function ExamplePreview({ contractName, demoName, isTemplate, title }: ExamplePreviewProps) {
   const [slotRef, inView] = useInView<HTMLDivElement>()
+  const { granted, onLoad } = usePreviewLoadSlot(inView)
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const height = usePreviewHeight(iframeRef, `${contractName}/${demoName}`)
   const frameHeight = isTemplate ? vars.layout.screen.height : height !== undefined ? `${height}px` : vars.docs.componentPreviewMinHeight
@@ -47,13 +50,14 @@ export function ExamplePreview({ contractName, demoName, isTemplate, title }: Ex
         minHeight: isTemplate ? vars.layout.screen.height : vars.docs.componentPreviewMinHeight,
       }}
     >
-      {inView && (
+      {granted && (
         <iframe
           ref={iframeRef}
           title={title}
           className="docs-preview-frame"
           src={`/preview.html?${new URLSearchParams({ kind: 'component', name: contractName, demo: demoName })}`}
           style={{ width: vars.layout.screen.width, height: frameHeight }}
+          onLoad={onLoad}
         />
       )}
     </div>

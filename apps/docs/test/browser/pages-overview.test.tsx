@@ -1,14 +1,13 @@
 // 页面总览（方案 §7.1）：每个页面一张卡片（缩小的实时预览 + 标题、id、状态数、骨架类型），点击进入预览页。
 // 第一个 describe 是简报的用例（进入视口后等缩略图用共享的 LAZY_WAIT）；后面几个是补的：不存在的页面外壳照常（评审重点 5）、
 // 卡片的内容与共用的网格类、左侧目录的「总览 > 全部页面」与栏目标签、缩略图的缩放（按卡片宽度算、第一次绘制就是最终高度）、
-// 缩略图 iframe 进入视口才挂载并且不可聚焦不可点、排队加载（同时加载的有上限，见 src/pages/pages/load-queue.ts：
-// 实测大屏上 6、7 张一起开会撑爆浏览器的请求上限，后面几张留下空白）、深色外壳里舞台仍是浅色、预览页套在新外壳里的标题样式。
+// 缩略图 iframe 进入视口才挂载并且不可聚焦不可点、排队加载（全站共用一个预览队列，同时加载的有上限，见 src/hooks/usePreviewLoadSlot.ts；
+// 队列本身的逻辑在 test/load-queue.test.ts，与组件页示例预览共用的用例在 preview-load-queue.test.tsx）、深色外壳里舞台仍是浅色、
+// 预览页套在新外壳里的标题样式。
 //
-// 每张缩略图都是一个完整的预览应用（开发服务器上一次要请求近千个模块）。整个套件并行跑的时候，开发服务器本来就被拖得很紧：
-// component-page、preview-rendering 里等 Button 预览渲染的用例，在负载高的机器上偶尔会超过 10 秒（不含本文件时同样会，见提交说明）。
-// 本文件不给它添负担：不需要缩略图的用例用 withoutPreviewFrames() 让它们永远不挂载；需要 iframe 存在的用例，iframe 一律改指到
-// about:blank（lightPreviewFrames，原来的地址记在 data-preview-src 里）。缩略图里的预览真能渲染出页面，靠 preview-rendering.test.tsx
-// （预览入口本身）与人工在真实浏览器里的核对，这里不再重复加载。
+// 每张缩略图都是一个完整的预览应用（开发服务器上一次要请求近千个模块），本文件不加载真实的预览：不需要缩略图的用例用
+// withoutPreviewFrames() 让它们永远不挂载；需要 iframe 存在的用例，iframe 一律改指到 about:blank（lightPreviewFrames，原来的地址记在
+// data-preview-src 里）。缩略图里的预览真能渲染出页面，靠 preview-rendering.test.tsx（预览入口本身）与人工在真实浏览器里的核对。
 import { Suspense, lazy } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -16,11 +15,11 @@ import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allPageNav, TEMPLATE_TYPE_LABELS } from '../../src/data/pages.js'
-import { createLoadQueue } from '../../src/pages/pages/load-queue.js'
 import { PagesOverview } from '../../src/pages/pages/PagesOverview.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
 import { LAZY_WAIT } from './lazy-wait.js'
+import { holdLoadEvents, lightPreviewFrames } from './preview-frames.js'
 
 function renderAt(path: string) {
   return render(
@@ -77,19 +76,6 @@ function stubIntersectionObserver() {
 /** 不看缩略图的用例用它：没有任何一张缩略图会进入视口，iframe 就不会挂载 */
 const withoutPreviewFrames = stubIntersectionObserver
 
-/** 缩略图与页面预览页的 iframe 指向 /preview.html（整个预览应用）。把它们改指到 about:blank，其它一切照旧：原来的地址记在
- * data-preview-src 里，需要看地址的断言读它。React 用 setAttribute 设 src，所以在这一层改写。 */
-function lightPreviewFrames() {
-  const setAttribute = Element.prototype.setAttribute
-  vi.spyOn(Element.prototype, 'setAttribute').mockImplementation(function (this: Element, name: string, value: string) {
-    if (this instanceof HTMLIFrameElement && name === 'src' && value.startsWith('/preview.html')) {
-      setAttribute.call(this, 'data-preview-src', value)
-      value = 'about:blank'
-    }
-    setAttribute.call(this, name, value)
-  })
-}
-
 /** 一个元素实际的文字样式：字体、字号、字重、行高、颜色、上外边距 */
 function typographyOf(element: Element) {
   const style = getComputedStyle(element)
@@ -114,16 +100,6 @@ function typographyOfClass(tag: string, className: string) {
 }
 
 const cleanups: (() => void)[] = []
-
-/** 拦住真实的 load 事件，让它到不了 React 的 onLoad：加载名额什么时候归还，由用例手动发出的 load 事件（不是真实网络）决定，
- * 结果与网络快慢无关。手动发出的事件 isTrusted 为 false，照常放行。 */
-function holdLoadEvents() {
-  const hold = (event: Event) => {
-    if (event.isTrusted) event.stopImmediatePropagation()
-  }
-  document.addEventListener('load', hold, true)
-  cleanups.push(() => document.removeEventListener('load', hold, true))
-}
 
 let original: { width: number; height: number }
 beforeEach(() => {
@@ -393,7 +369,7 @@ describe('页面总览：缩略图 iframe', () => {
 describe('页面总览：排队加载缩略图', () => {
   beforeEach(async () => {
     await page.viewport(DESKTOP.width, DESKTOP.height)
-    holdLoadEvents()
+    cleanups.push(holdLoadEvents())
   })
 
   it('同时加载的不超过 2 张：第三张要等前面有一张 load 了才挂载', async () => {
@@ -429,42 +405,6 @@ describe('页面总览：排队加载缩略图', () => {
     await io.enter(cards[0]!)
     await io.enter(cards[1]!)
     await expect.poll(() => Boolean(frameOf(cards[0]!) && frameOf(cards[1]!)), LAZY_WAIT).toBe(true)
-  })
-})
-
-describe('createLoadQueue', () => {
-  it('有空位就立刻开始；同时在加载的不超过 limit，多出来的按先后顺序排队，前面的释放了才轮到', () => {
-    const queue = createLoadQueue(2)
-    const started: string[] = []
-    const releases = ['a', 'b', 'c', 'd'].map((name) => queue.enqueue(() => started.push(name)))
-    expect(started, '前两个立刻开始').toEqual(['a', 'b'])
-    releases[1]!()
-    expect(started, 'b 释放，轮到 c').toEqual(['a', 'b', 'c'])
-    releases[0]!()
-    expect(started, 'a 释放，轮到 d').toEqual(['a', 'b', 'c', 'd'])
-  })
-
-  it('还没轮到就释放等于取消排队：不占名额，也不会开始', () => {
-    const queue = createLoadQueue(1)
-    const started: string[] = []
-    const releaseA = queue.enqueue(() => started.push('a'))
-    const releaseB = queue.enqueue(() => started.push('b'))
-    queue.enqueue(() => started.push('c'))
-    releaseB() // b 取消排队
-    releaseA()
-    expect(started, 'a 释放后直接轮到 c，b 被跳过').toEqual(['a', 'c'])
-  })
-
-  it('释放函数可以重复调用，只有第一次生效：不会多让出名额', () => {
-    const queue = createLoadQueue(1)
-    const started: string[] = []
-    const releaseA = queue.enqueue(() => started.push('a'))
-    queue.enqueue(() => started.push('b'))
-    queue.enqueue(() => started.push('c'))
-    releaseA()
-    releaseA()
-    releaseA()
-    expect(started, '只让出一个名额，c 还在排队').toEqual(['a', 'b'])
   })
 })
 
