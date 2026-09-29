@@ -10,7 +10,7 @@ export const demos: Demo[] = [
     render: () =>
       homeBannerBlock.render(
         {
-          image: placeholderImage('生鲜特惠狂欢节', '#10B981', 800, 240),
+          image: placeholderImage('生鲜特惠狂欢节', 800, 240),
           alt: '生鲜特惠狂欢节',
         },
         demoBlockContext('home-banner-demo'),

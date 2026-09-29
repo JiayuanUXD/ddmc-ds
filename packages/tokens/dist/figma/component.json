@@ -174,6 +174,18 @@
     }
   },
   "category-header": {
+    "all-button-width": {
+      "$type": "dimension",
+      "$value": "33px",
+      "$description": "右侧固定「全部」按钮宽度 33px，高度撑满 70px 行高，来自 ddds src/dev/pages/分类页.tsx 第 340 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·全部按钮宽",
+          "provisional": true,
+          "figmaPath": "category-header/all-button-width"
+        }
+      }
+    },
     "category-row-height": {
       "$type": "dimension",
       "$value": "70px",
@@ -183,6 +195,150 @@
           "label": "分类页头部·一级分类行高",
           "provisional": true,
           "figmaPath": "category-header/category-row-height"
+        }
+      }
+    },
+    "icon-box-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$description": "一级分类图标容器固定高 45px，图标底部对齐，来自 ddds src/dev/pages/分类页.tsx 第 300 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类图标容器高",
+          "provisional": true,
+          "figmaPath": "category-header/icon-box-height"
+        }
+      }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "39px",
+      "$description": "未选中态图标 39px，距容器顶部留 6px，来自 ddds src/dev/pages/分类页.tsx 第 307 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·未选中态图标尺寸",
+          "provisional": true,
+          "figmaPath": "category-header/icon-size"
+        }
+      }
+    },
+    "icon-size-selected": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$description": "选中态图标撑满 45px 容器，来自 ddds src/dev/pages/分类页.tsx 第 307 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·选中态图标尺寸",
+          "provisional": true,
+          "figmaPath": "category-header/icon-size-selected"
+        }
+      }
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "一级分类图标与文字标签间距 4px，来自 ddds src/dev/pages/分类页.tsx 第 292 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类图标与文字间距",
+          "provisional": true,
+          "figmaPath": "category-header/item-gap"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": "67px",
+      "$description": "一级分类项固定高度 67px，来自 ddds src/dev/pages/分类页.tsx 第 288 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类项高",
+          "provisional": true,
+          "figmaPath": "category-header/item-height"
+        }
+      }
+    },
+    "item-width": {
+      "$type": "dimension",
+      "$value": "61px",
+      "$description": "一级分类项固定宽度 61px，来自 ddds src/dev/pages/分类页.tsx 第 288 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类项宽",
+          "provisional": true,
+          "figmaPath": "category-header/item-width"
+        }
+      }
+    },
+    "label-height": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "一级分类文字标签容器固定高 16px，来自 ddds src/dev/pages/分类页.tsx 第 319 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签高",
+          "provisional": true,
+          "figmaPath": "category-header/label-height"
+        }
+      }
+    },
+    "label-padding-x": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "一级分类文字标签左右内边距 4px，来自 ddds src/dev/pages/分类页.tsx 第 322 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签横向内边距",
+          "provisional": true,
+          "figmaPath": "category-header/label-padding-x"
+        }
+      }
+    },
+    "label-radius": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "一级分类文字标签圆角 30px，来自 ddds src/dev/pages/分类页.tsx 第 322 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类文字标签圆角",
+          "provisional": true,
+          "figmaPath": "category-header/label-radius"
+        }
+      }
+    },
+    "list-padding-left": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "一级分类横向滚动区左内边距 7px，来自 ddds src/dev/pages/分类页.tsx 第 280 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表左内边距",
+          "provisional": true,
+          "figmaPath": "category-header/list-padding-left"
+        }
+      }
+    },
+    "list-padding-right": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "一级分类横向滚动区右内边距 44px，为右侧「全部」按钮留位，来自 ddds src/dev/pages/分类页.tsx 第 280 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表右内边距",
+          "provisional": true,
+          "figmaPath": "category-header/list-padding-right"
+        }
+      }
+    },
+    "list-padding-top": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "一级分类横向滚动区上内边距 3px，来自 ddds src/dev/pages/分类页.tsx 第 281 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类列表上内边距",
+          "provisional": true,
+          "figmaPath": "category-header/list-padding-top"
         }
       }
     }

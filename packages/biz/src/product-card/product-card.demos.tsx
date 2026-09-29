@@ -3,7 +3,7 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { ProductCard } from './ProductCard.js'
 
 const mockProduct = {
-  image: placeholderImage('特选有机草莓', '#10B981', 400, 400),
+  image: placeholderImage('特选有机草莓', 400, 400),
   title: '特选有机草莓 500g',
   price: '29.90',
   unit: '/盒',

@@ -17,7 +17,7 @@ export const demos: Demo[] = [
               price: '5.90',
               unit: '/把',
               benefitPoint: '叮咚基地｜当日采摘',
-              image: placeholderImage('茼蒿', '#10B981', 300, 300),
+              image: placeholderImage('茼蒿', 300, 300),
               mktTags: [{ type: '绿色底', text: '今日达' }],
             },
             {
@@ -26,7 +26,7 @@ export const demos: Demo[] = [
               price: '29.90',
               unit: '/盒',
               benefitPoint: '乳山产地｜全批次检测',
-              image: placeholderImage('生蚝', '#3B82F6', 300, 300),
+              image: placeholderImage('生蚝', 300, 300),
               mktTags: [{ type: '近N天低价', text: '近14天低价' }],
             },
           ],

@@ -11,10 +11,10 @@ export const demos: Demo[] = [
         <DingdongFeatures
           activityText="天天赢免单"
           tiles={[
-            { label: '有机蔬菜', image: placeholderImage('有机蔬菜', '#10B981', 120, 120) },
-            { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', '#EF4444', 120, 120) },
-            { label: '深海鱼虾', image: placeholderImage('深海鱼虾', '#3B82F6', 120, 120) },
-            { label: '时令鲜果', image: placeholderImage('时令鲜果', '#F59E0B', 120, 120) },
+            { label: '有机蔬菜', image: placeholderImage('有机蔬菜', 120, 120) },
+            { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', 120, 120) },
+            { label: '深海鱼虾', image: placeholderImage('深海鱼虾', 120, 120) },
+            { label: '时令鲜果', image: placeholderImage('时令鲜果', 120, 120) },
           ]}
           onActivityPress={() => {}}
           onTilePress={() => {}}
