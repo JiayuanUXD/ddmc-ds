@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "profile",
+  "title": "我的",
+  "dsVersion": "0.1.0",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": "mine",
+      "header": "standard",
+      "statusBarTheme": "dark",
+      "showTabBar": true
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "profileHeader",
+        "type": "ProfileHeader",
+        "props": {
+          "$mock": "profile.header"
+        },
+        "on": {
+          "avatarPress": [{ "action": "toast", "text": "进入个人信息设置" }],
+          "settingsPress": [{ "action": "toast", "text": "进入系统设置" }],
+          "memberCardPress": [{ "action": "toast", "text": "进入会员特权中心" }]
+        }
+      },
+      {
+        "id": "profileOrderBelt",
+        "type": "ProfileOrderBelt",
+        "props": {
+          "$mock": "profile.orderBelt"
+        },
+        "on": {
+          "orderStatusPress": [{ "action": "toast", "text": "查看对应订单列表" }],
+          "allOrdersPress": [{ "action": "toast", "text": "进入全部订单列表" }]
+        }
+      },
+      {
+        "id": "profileServiceGrid",
+        "type": "ProfileServiceGrid",
+        "props": {
+          "$mock": "profile.serviceGrid"
+        },
+        "on": {
+          "itemPress": [{ "action": "toast", "text": "打开对应服务页面" }]
+        }
+      }
+    ]
+  }
+}

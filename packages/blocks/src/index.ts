@@ -56,6 +56,12 @@ import { cartItemGroupBlock } from './cart-item-group/index.js'
 import { demos as cartItemGroupDemos } from './cart-item-group/cart-item-group.demos.js'
 import { cartSettleBarBlock } from './cart-settle-bar/index.js'
 import { demos as cartSettleBarDemos } from './cart-settle-bar/cart-settle-bar.demos.js'
+import { profileHeaderBlock } from './profile-header/index.js'
+import { demos as profileHeaderDemos } from './profile-header/profile-header.demos.js'
+import { profileOrderBeltBlock } from './profile-order-belt/index.js'
+import { demos as profileOrderBeltDemos } from './profile-order-belt/profile-order-belt.demos.js'
+import { profileServiceGridBlock } from './profile-service-grid/index.js'
+import { demos as profileServiceGridDemos } from './profile-service-grid/profile-service-grid.demos.js'
 
 export * from './contracts.js'
 
@@ -85,6 +91,9 @@ export {
   cartHeaderBlock,
   cartItemGroupBlock,
   cartSettleBarBlock,
+  profileHeaderBlock,
+  profileOrderBeltBlock,
+  profileServiceGridBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -124,6 +133,9 @@ export const blocks: Record<string, Block<any>> = {
   CartHeader: cartHeaderBlock,
   CartItemGroup: cartItemGroupBlock,
   CartSettleBar: cartSettleBarBlock,
+  ProfileHeader: profileHeaderBlock,
+  ProfileOrderBelt: profileOrderBeltBlock,
+  ProfileServiceGrid: profileServiceGridBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -160,6 +172,9 @@ export const demos: Record<string, Demo[]> = {
   CartHeader: cartHeaderDemos,
   CartItemGroup: cartItemGroupDemos,
   CartSettleBar: cartSettleBarDemos,
+  ProfileHeader: profileHeaderDemos,
+  ProfileOrderBelt: profileOrderBeltDemos,
+  ProfileServiceGrid: profileServiceGridDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,

@@ -37,11 +37,14 @@ const BLOCK_NAMES = [
   'CartHeader',
   'CartItemGroup',
   'CartSettleBar',
+  'ProfileHeader',
+  'ProfileOrderBelt',
+  'ProfileServiceGrid',
 ] as const
 
-describe('契约：全部 25 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 28 个契约', () => {
-    expect(contracts).toHaveLength(28)
+describe('契约：全部 28 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 31 个契约', () => {
+    expect(contracts).toHaveLength(31)
   })
 
   it('每个契约都带 jsonSchema', () => {

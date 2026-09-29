@@ -33,6 +33,9 @@ import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
 import { productWaterfallDef } from './product-waterfall/product-waterfall.contract.js'
+import { profileHeaderDef } from './profile-header/profile-header.contract.js'
+import { profileOrderBeltDef } from './profile-order-belt/profile-order-belt.contract.js'
+import { profileServiceGridDef } from './profile-service-grid/profile-service-grid.contract.js'
 import { promoActivitiesDef } from './promo-activities/promo-activities.contract.js'
 import { promoBarDef } from './promo-bar/promo-bar.contract.js'
 import { qualityTraceabilityDef } from './quality-traceability/quality-traceability.contract.js'
@@ -72,6 +75,9 @@ export const categoryViewContract = defineBlockContract(categoryViewDef)
 export const cartHeaderContract = defineBlockContract(cartHeaderDef)
 export const cartItemGroupContract = defineBlockContract(cartItemGroupDef)
 export const cartSettleBarContract = defineBlockContract(cartSettleBarDef)
+export const profileHeaderContract = defineBlockContract(profileHeaderDef)
+export const profileOrderBeltContract = defineBlockContract(profileOrderBeltDef)
+export const profileServiceGridContract = defineBlockContract(profileServiceGridDef)
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -104,6 +110,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   CartHeader: cartHeaderContract,
   CartItemGroup: cartItemGroupContract,
   CartSettleBar: cartSettleBarContract,
+  ProfileHeader: profileHeaderContract,
+  ProfileOrderBelt: profileOrderBeltContract,
+  ProfileServiceGrid: profileServiceGridContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */
