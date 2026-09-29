@@ -2,6 +2,12 @@
 
 > Figma node: `25708:143278`「猜你喜欢标题」（UI-Kits「商品详情主页」猜你喜欢楼层）
 
+## 组件状态：draft
+
+当前状态说明与转正缺口（依 P3-R25）：
+- 细线颜色 typo 校正：已校正对照表细线颜色为 #E6E6E6（对齐 `vars.color.border.default` 与 `分隔标题.tsx:10`）；
+- 转为 stable 的条件：归档阶段性任务测试证据，并通过全量视觉回归审查。
+
 ## 用这个组件的条件
 信息流/推荐商品流上方的居中分隔标题（如“猜你喜欢”、“为你推荐”），两侧菱形点 + 细线把上下内容分开。
 
@@ -32,7 +38,7 @@
 | 右侧文字至菱形间距 | `ml-[6.83px]` (分隔标题.tsx:20) | `vars.dividerTitle.diamondTextGapRight` | 6.83px | 一致 |
 | 右侧菱形至线间距 | `ml-[10.17px]` (分隔标题.tsx:21) | `vars.dividerTitle.lineDiamondGapRight` | 10.17px | 一致 |
 | 细线厚度与上偏移 | `h-[0.5px] mt-[18.5px]` (分隔标题.tsx:10) | `vars.dividerTitle.lineThickness` / `vars.dividerTitle.lineTop` | 0.5px / 18.5px | 一致 |
-| 细线颜色 | `bg-dark-black10` (分隔标题.tsx:10) | `vars.color.border.default` | #E5E5E5 | 一致 |
+| 细线颜色 | `bg-dark-black10` (分隔标题.tsx:10) | `vars.color.border.default` | #E6E6E6 | 一致 |
 
 ## 示例
 

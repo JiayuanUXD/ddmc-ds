@@ -11,7 +11,7 @@ export const dingdongFeaturesContract = defineContract({
   ...dingdongFeaturesMeta,
   label: '叮咚特色',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '首页叮咚特色品质之爱模块，含品质之爱 Logo 标题、活动入口按钮及横向功能磁贴列表',
   source: 'packages/biz/src/dingdong-features',
   props: z.object({

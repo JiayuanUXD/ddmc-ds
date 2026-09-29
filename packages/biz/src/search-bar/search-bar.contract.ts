@@ -6,7 +6,7 @@ export const searchBarContract = defineContract({
   ...searchBarMeta,
   label: '搜索栏',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '首页顶部搜索入口，含 AI 快捷入口、扫码按钮、滚动推荐热词与搜索提交按钮',
   source: 'packages/biz/src/search-bar',
   props: z.object({

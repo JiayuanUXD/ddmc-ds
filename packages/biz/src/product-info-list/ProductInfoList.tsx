@@ -56,7 +56,7 @@ export function ProductInfoList({
     >
       <div
         style={{
-          borderBottom: `${vars.size['1']} dashed ${vars.color.border.subtle}`,
+          borderBottom: `${vars.size['1']} dashed ${vars.color.border.default}`,
           paddingBottom: vars.productInfoList.headerPaddingBottom,
         }}
       >
@@ -86,7 +86,7 @@ export function ProductInfoList({
                 : vars.productInfoList.rowPaddingBottomWithBorder,
               borderBottom: isLast
                 ? undefined
-                : `${vars.size['1']} dashed ${vars.color.border.subtle}`,
+                : `${vars.size['1']} dashed ${vars.color.border.default}`,
             }}
           >
             <p

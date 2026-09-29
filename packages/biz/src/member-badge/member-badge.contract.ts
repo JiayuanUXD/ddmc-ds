@@ -6,7 +6,7 @@ export const memberBadgeContract = defineContract({
   ...memberBadgeMeta,
   label: '会员标识',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '会员年限或等级胶囊角标（如“3年”），金色渐变胶囊背景搭配专属会员图标与文字',
   source: 'packages/biz/src/member-badge',
   props: z.object({

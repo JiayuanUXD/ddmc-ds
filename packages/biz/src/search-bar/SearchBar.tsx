@@ -133,11 +133,12 @@ export function SearchBar({
         </button>
 
         <span
+          data-part="分隔线"
           style={{
             height: vars.searchBar.dividerHeight,
             width: vars.size['1'],
             flexShrink: 0,
-            backgroundColor: vars.color.border.subtle,
+            backgroundColor: vars.searchBar.dividerBg,
           }}
         />
 

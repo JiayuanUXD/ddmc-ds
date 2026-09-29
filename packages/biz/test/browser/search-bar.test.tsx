@@ -52,4 +52,12 @@ describe('SearchBar 渲染与交互', () => {
     expect(onSearch).toHaveBeenCalledTimes(1)
     expect(onSearch).toHaveBeenCalledWith({ keyword: '智利车厘子' })
   })
+
+  it('分隔线颜色精准还原（C2）：#CCCCCC (black20)', async () => {
+    const screen = await render(<SearchBar hotword="草莓" />)
+    const divider = screen.container.querySelector('[data-part="分隔线"]') as HTMLElement
+    expect(divider).not.toBeNull()
+    const style = window.getComputedStyle(divider)
+    expect(style.backgroundColor).toBe('rgb(204, 204, 204)')
+  })
 })

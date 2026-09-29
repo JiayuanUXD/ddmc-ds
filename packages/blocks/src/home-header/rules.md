@@ -1,5 +1,12 @@
 # HomeHeader 首页顶部定位与搜索
 
+
+## 组件状态：draft
+
+当前状态说明与转正缺口（依 P3-R25）：
+- 视觉与设计变量勘误：原 ddds 首页.tsx:23 使用图片资产 hero-bg.png，当前 vars.homeHeader.bgGradient 提炼为渐变近似并在设计变量中标记 provisional: true；
+- 转为 stable 的条件：设计变量与视觉背景决议落地，补齐事件交互测试并归档全量测试证据。
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddds 原始位置 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |

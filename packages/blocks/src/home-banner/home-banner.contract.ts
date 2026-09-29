@@ -11,7 +11,7 @@ export const homeBannerDef = blockDef({
   name: 'HomeBanner',
   label: '首页横幅广告',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页横幅广告轮播/单图区块，支持点击跳转营销活动',
   source: 'packages/blocks/src/home-banner',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

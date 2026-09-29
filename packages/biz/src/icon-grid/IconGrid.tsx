@@ -42,7 +42,7 @@ function PageIndicator({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingTop: vars.space['1'],
+        paddingTop: vars.space['4'],
       }}
     >
       <div
@@ -58,7 +58,7 @@ function PageIndicator({
             position: 'absolute',
             inset: vars.size['0'],
             borderRadius: vars.radius.full,
-            backgroundColor: vars.color.border.subtle,
+            backgroundColor: vars.color.border.default,
           }}
         />
         {/* 滑块 */}
@@ -105,8 +105,8 @@ export function IconGrid({
       style={{
         backgroundColor: vars.iconGrid.cardBg,
         borderRadius: vars.radius['12'],
-        paddingTop: vars.space['3'],
-        paddingBottom: vars.space['3'],
+        paddingTop: vars.space['12'],
+        paddingBottom: vars.space['12'],
         paddingLeft: vars.space['9'],
         paddingRight: vars.space['9'],
         display: 'flex',

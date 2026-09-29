@@ -6,7 +6,7 @@ export const ingredientBadgeContract = defineContract({
   ...ingredientBadgeMeta,
   label: '配料标识',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '商详配料表等场景的认证标识（如“配料干净”），左侧绿色盾牌图形、右侧绿底白色文案与右箭头',
   source: 'packages/biz/src/ingredient-badge',
   props: z.object({

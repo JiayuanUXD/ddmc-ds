@@ -402,6 +402,116 @@
         }
       },
       "$description": "阶段 4 任务 4：ddds 商品卡片榜单横幅 TOP 图标宽度 19.2px（src/components/商品卡片/商品卡片.tsx 第 303 行）"
+    },
+    "tag-orange-bg": {
+      "$type": "color",
+      "$value": "{color.orange.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+    },
+    "tag-orange-border": {
+      "$type": "color",
+      "$value": "{color.orange.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+    },
+    "tag-orange-text": {
+      "$type": "color",
+      "$value": "{color.orange.500}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+    },
+    "tag-blue-bg": {
+      "$type": "color",
+      "$value": "{color.blue.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+    },
+    "tag-blue-border": {
+      "$type": "color",
+      "$value": "{color.blue.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+    },
+    "tag-blue-text": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+    },
+    "green-cashback-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·绿卡返现右侧块描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E），来自 ddds src/components/商品卡片/商品卡片.tsx 第 219 行"
+    },
+    "green-cashback-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·绿卡返现右侧块文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 228 行"
+    },
+    "out-of-stock-dark-bg": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·缺货遮罩深灰底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片缺货态「补货中」胶囊深灰背景，来自 ddds src/components/商品卡片/rules.md 第 46 行"
+    },
+    "out-of-stock-overlay-bg": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·缺货遮罩半透明黑底",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片缺货态「预计到货时间」胶囊半透明黑底，来自 ddds src/components/商品卡片/rules.md 第 47 行"
     }
   }
 }

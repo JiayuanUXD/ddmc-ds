@@ -60,9 +60,10 @@ export const profileHeaderBlock = defineBlock({
                 )}
                 {isBlackGold && (
                   <span
-                    className="type-standard-10 text-member-gold rounded-2"
+                    className="type-standard-10 rounded-2"
                     style={{
-                      backgroundColor: vars.color.member.pressed,
+                      backgroundColor: vars.profileHeader.blackGoldTagBg,
+                      color: vars.profileHeader.blackGoldText,
                       paddingLeft: vars.space['4'],
                       paddingRight: vars.space['4'],
                       paddingTop: vars.space['1'],
@@ -111,8 +112,11 @@ export const profileHeaderBlock = defineBlock({
                 paddingRight: vars.space['12'],
                 paddingTop: vars.space['8'],
                 paddingBottom: vars.space['8'],
+                background: isBlackGold
+                  ? vars.profileHeader.blackGoldBg
+                  : undefined,
                 backgroundColor: isBlackGold
-                  ? vars.color.member.pressed
+                  ? undefined
                   : isGreenCard
                     ? vars.color.bg.brandSubtle
                     : vars.color.bg.page,
@@ -122,11 +126,14 @@ export const profileHeaderBlock = defineBlock({
                 <span
                   className={
                     isBlackGold
-                      ? 'type-header-14 text-member-gold'
+                      ? 'type-header-14'
                       : isGreenCard
                         ? 'type-header-14 text-brand'
                         : 'type-header-14 text-primary'
                   }
+                  style={{
+                    color: isBlackGold ? vars.profileHeader.blackGoldText : undefined,
+                  }}
                 >
                   {props.memberTitle}
                 </span>
@@ -134,11 +141,14 @@ export const profileHeaderBlock = defineBlock({
                   <span
                     className={
                       isBlackGold
-                        ? 'type-standard-11 text-member-gold'
+                        ? 'type-standard-11'
                         : isGreenCard
                           ? 'type-standard-11 text-secondary'
                           : 'type-standard-11 text-tertiary'
                     }
+                    style={{
+                      color: isBlackGold ? vars.profileHeader.blackGoldText : undefined,
+                    }}
                   >
                     {props.memberExpire}
                   </span>

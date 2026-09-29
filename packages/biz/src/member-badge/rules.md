@@ -2,13 +2,11 @@
 
 > 来源：Figma 评价卡会员年限实例（`25708:143098`）；ddds `src/blocks/评价区/index.tsx:30-43`
 
-## 组件状态：stable
+## 组件状态：draft
 
-判定依据（交接文档 §5.3）：
-- (a) API 符合 CONVENTIONS（回调单个对象载荷、`onPress` 命名、`OptionalPressable` 交互守卫）；
-- (b) 视觉经 ddds 对照、有源码逐项依据；
-- (c) 示例覆盖变体 `three-years`、`one-year` 与状态 `default`；
-- (d) 有点击和交互测试。
+当前状态说明与转正缺口（依 P3-R25）：
+- 键盘测试已补齐：已在 `badges.test.tsx` 补充 Tab 聚焦与 Enter 激活交互测试；
+- 转为 stable 的条件：归档阶段性任务测试证据，并通过全量视觉回归审查。
 
 ## 用这个组件的条件
 在评价区用户昵称旁、个人中心卡片、会员专区展示会员等级与年限（如“3年”、“1年”）。

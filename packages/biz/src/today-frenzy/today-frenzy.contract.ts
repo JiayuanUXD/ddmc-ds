@@ -19,7 +19,7 @@ export const todayFrenzyContract = defineContract({
   ...todayFrenzyMeta,
   label: '今日疯抢',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '首页今日疯抢特色专区，含模块标题、场次倒计时、翻牌入口及横向疯抢商品泳道',
   source: 'packages/biz/src/today-frenzy',
   props: z.object({

@@ -48,7 +48,7 @@ export const reviewAreaDef = blockDef({
   name: 'ReviewArea',
   label: '评价区',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详页评价楼层：好评率、评价分类标签与单条精选评价卡片（含头像、等级、星级、小标签、正文、晒图与点赞）',
   source: 'packages/blocks/src/review-area',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143098' },

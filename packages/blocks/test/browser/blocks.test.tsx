@@ -368,3 +368,47 @@ describe('CouponList 交互', () => {
     expect(buttons.length).toBe(1)
   })
 })
+
+describe('CategoryHeader 视觉精准还原（C2）', () => {
+  it('背景渐变与一级分类高度 70px', async () => {
+    const screen = await render(
+      <>
+        {blocks.CategoryHeader.render(
+          {
+            searchPlaceholder: '搜索',
+            categories: [{ id: '1', label: '热销' }],
+            selectedId: '1',
+          },
+          demoBlockContext('cat-1', vi.fn()),
+        )}
+      </>,
+    )
+    const header = screen.container.querySelector('[data-ddmc-block="CategoryHeader"] > div') as HTMLElement
+    expect(header.style.background).toContain('category-header-bg-gradient')
+    const row = header.querySelector('.relative.flex.items-center') as HTMLElement
+    expect(window.getComputedStyle(row).height).toBe('70px')
+  })
+})
+
+describe('ProfileHeader 视觉精准还原（C2）', () => {
+  it('黑金卡背景与文字配色采用黑金系列而非会员绿', async () => {
+    const screen = await render(
+      <>
+        {blocks.ProfileHeader.render(
+          {
+            nickname: '用户',
+            memberType: 'black-gold',
+            memberTitle: '黑金会员',
+            memberSubtitle: '专享权益',
+            memberActionText: '立即续费',
+          },
+          demoBlockContext('prof-1', vi.fn()),
+        )}
+      </>,
+    )
+    const card = screen.container.querySelector('.rounded-card') as HTMLElement
+    expect(card).not.toBeNull()
+    const cardStyle = window.getComputedStyle(card)
+    expect(cardStyle.backgroundColor).not.toBe('rgb(0, 102, 0)')
+  })
+})

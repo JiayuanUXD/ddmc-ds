@@ -13,7 +13,7 @@ export const homeHeaderDef = blockDef({
   name: 'HomeHeader',
   label: '首页顶部定位与搜索',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页顶部区域：包含地址站点选择、福利中心、消息中心，以及搜索热词输入框与扫码、AI助手快捷入口',
   source: 'packages/blocks/src/home-header',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

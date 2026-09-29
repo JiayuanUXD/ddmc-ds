@@ -26,7 +26,7 @@ export const homeTodayFrenzyDef = blockDef({
   name: 'HomeTodayFrenzy',
   label: '首页今日疯抢楼层',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页今日疯抢营销楼层：包含倒计时场次、翻牌互动卡、横滑疯抢商品与专享价格标签',
   source: 'packages/blocks/src/home-today-frenzy',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

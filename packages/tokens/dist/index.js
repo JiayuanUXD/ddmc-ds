@@ -31,6 +31,10 @@ export const vars = {
     "sizeMedium": "var(--cart-button-size-medium)",
     "sizeSmall": "var(--cart-button-size-small)"
   },
+  "categoryHeader": {
+    "bgGradient": "var(--category-header-bg-gradient)",
+    "categoryRowHeight": "var(--category-header-category-row-height)"
+  },
   "cell": {
     "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
   },
@@ -366,7 +370,9 @@ export const vars = {
     "frenzyTagRadius": "var(--product-card-frenzy-tag-radius)",
     "greenCardLeafHeight": "var(--product-card-green-card-leaf-height)",
     "greenCardLeafWidth": "var(--product-card-green-card-leaf-width)",
+    "greenCashbackBorder": "var(--product-card-green-cashback-border)",
     "greenCashbackGradient": "var(--product-card-green-cashback-gradient)",
+    "greenCashbackText": "var(--product-card-green-cashback-text)",
     "imageBadgeGradientBlue": "var(--product-card-image-badge-gradient-blue)",
     "imageBadgeGradientGreen": "var(--product-card-image-badge-gradient-green)",
     "imageBadgeMiniText": "var(--product-card-image-badge-mini-text)",
@@ -380,13 +386,21 @@ export const vars = {
     "newUserContentHeight": "var(--product-card-new-user-content-height)",
     "newUserImageSize": "var(--product-card-new-user-image-size)",
     "orderCountText": "var(--product-card-order-count-text)",
+    "outOfStockDarkBg": "var(--product-card-out-of-stock-dark-bg)",
     "outOfStockMask": "var(--product-card-out-of-stock-mask)",
+    "outOfStockOverlayBg": "var(--product-card-out-of-stock-overlay-bg)",
     "promoTextBorder": "var(--product-card-promo-text-border)",
     "rankBadgeCharText": "var(--product-card-rank-badge-char-text)",
     "rankBannerBg": "var(--product-card-rank-banner-bg)",
     "rankTopWidth": "var(--product-card-rank-top-width)",
     "singleColImageSize": "var(--product-card-single-col-image-size)",
     "swimlaneImageSize": "var(--product-card-swimlane-image-size)",
+    "tagBlueBg": "var(--product-card-tag-blue-bg)",
+    "tagBlueBorder": "var(--product-card-tag-blue-border)",
+    "tagBlueText": "var(--product-card-tag-blue-text)",
+    "tagOrangeBg": "var(--product-card-tag-orange-bg)",
+    "tagOrangeBorder": "var(--product-card-tag-orange-border)",
+    "tagOrangeText": "var(--product-card-tag-orange-text)",
     "threeColMinHeight": "var(--product-card-three-col-min-height)",
     "threeColWidth": "var(--product-card-three-col-width)"
   },
@@ -437,6 +451,11 @@ export const vars = {
     "sincerityCardText": "var(--product-summary-sincerity-card-text)",
     "specAvatarSize": "var(--product-summary-spec-avatar-size)",
     "specPillHeight": "var(--product-summary-spec-pill-height)"
+  },
+  "profileHeader": {
+    "blackGoldBg": "var(--profile-header-black-gold-bg)",
+    "blackGoldTagBg": "var(--profile-header-black-gold-tag-bg)",
+    "blackGoldText": "var(--profile-header-black-gold-text)"
   },
   "promoActivities": {
     "itemText": "var(--promo-activities-item-text)"
@@ -537,6 +556,7 @@ export const vars = {
     "btnHeight": "var(--search-bar-btn-height)",
     "btnRadius": "var(--search-bar-btn-radius)",
     "btnWidth": "var(--search-bar-btn-width)",
+    "dividerBg": "var(--search-bar-divider-bg)",
     "dividerHeight": "var(--search-bar-divider-height)",
     "inputHeight": "var(--search-bar-input-height)"
   },
@@ -894,6 +914,19 @@ export const values = {
     "sizeLarge": "26px",
     "sizeMedium": "22px",
     "sizeSmall": "18px"
+  },
+  "categoryHeader": {
+    "bgGradient": [
+      {
+        "color": "#E1FCEC",
+        "position": 0
+      },
+      {
+        "color": "#FFE9ED",
+        "position": 1.02
+      }
+    ],
+    "categoryRowHeight": "70px"
   },
   "cell": {
     "avatarPlaceholderBg": "#353535"
@@ -1710,6 +1743,7 @@ export const values = {
     "frenzyTagRadius": "3.429px",
     "greenCardLeafHeight": "8.229px",
     "greenCardLeafWidth": "11.314px",
+    "greenCashbackBorder": "#E3CA9E",
     "greenCashbackGradient": [
       {
         "color": "#0C6C4E",
@@ -1720,6 +1754,7 @@ export const values = {
         "position": 0.5473
       }
     ],
+    "greenCashbackText": "#955931",
     "imageBadgeGradientBlue": [
       {
         "color": "#3F72F2",
@@ -1767,7 +1802,9 @@ export const values = {
     "newUserContentHeight": "70px",
     "newUserImageSize": "100px",
     "orderCountText": "#B28E60",
+    "outOfStockDarkBg": "#333333",
     "outOfStockMask": "rgba(255,255,255,0.5)",
+    "outOfStockOverlayBg": "rgba(0,0,0,0.5)",
     "promoTextBorder": "rgba(255,49,51,0.3)",
     "rankBadgeCharText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -1779,6 +1816,12 @@ export const values = {
     "rankTopWidth": "19.2px",
     "singleColImageSize": "90px",
     "swimlaneImageSize": "112px",
+    "tagBlueBg": "#F2FAFF",
+    "tagBlueBorder": "#B3E1FF",
+    "tagBlueText": "#33AFFF",
+    "tagOrangeBg": "#FFF8F2",
+    "tagOrangeBorder": "#FFD7B3",
+    "tagOrangeText": "#FF7A00",
     "threeColMinHeight": "209px",
     "threeColWidth": "120px"
   },
@@ -1862,6 +1905,20 @@ export const values = {
     },
     "specAvatarSize": "29px",
     "specPillHeight": "33px"
+  },
+  "profileHeader": {
+    "blackGoldBg": [
+      {
+        "color": "#262320",
+        "position": 0
+      },
+      {
+        "color": "#181614",
+        "position": 1
+      }
+    ],
+    "blackGoldTagBg": "#1E1C1A",
+    "blackGoldText": "#FFE3A0"
   },
   "promoActivities": {
     "itemText": {
@@ -2041,6 +2098,7 @@ export const values = {
     "btnHeight": "28px",
     "btnRadius": "31.2px",
     "btnWidth": "52px",
+    "dividerBg": "#CCCCCC",
     "dividerHeight": "18px",
     "inputHeight": "32px"
   },
@@ -3452,6 +3510,19 @@ export const values = {
       "sizeMedium": "22px",
       "sizeSmall": "18px"
     },
+    "categoryHeader": {
+      "bgGradient": [
+        {
+          "color": "#E1FCEC",
+          "position": 0
+        },
+        {
+          "color": "#FFE9ED",
+          "position": 1.02
+        }
+      ],
+      "categoryRowHeight": "70px"
+    },
     "cell": {
       "avatarPlaceholderBg": "#353535"
     },
@@ -3920,6 +3991,7 @@ export const values = {
       "frenzyTagRadius": "3.429px",
       "greenCardLeafHeight": "8.229px",
       "greenCardLeafWidth": "11.314px",
+      "greenCashbackBorder": "#E3CA9E",
       "greenCashbackGradient": [
         {
           "color": "#0C6C4E",
@@ -3930,6 +4002,7 @@ export const values = {
           "position": 0.5473
         }
       ],
+      "greenCashbackText": "#955931",
       "imageBadgeGradientBlue": [
         {
           "color": "#3F72F2",
@@ -3977,7 +4050,9 @@ export const values = {
       "newUserContentHeight": "70px",
       "newUserImageSize": "100px",
       "orderCountText": "#B28E60",
+      "outOfStockDarkBg": "#333333",
       "outOfStockMask": "rgba(255,255,255,0.5)",
+      "outOfStockOverlayBg": "rgba(0,0,0,0.5)",
       "promoTextBorder": "rgba(255,49,51,0.3)",
       "rankBadgeCharText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -3989,6 +4064,12 @@ export const values = {
       "rankTopWidth": "19.2px",
       "singleColImageSize": "90px",
       "swimlaneImageSize": "112px",
+      "tagBlueBg": "#F2FAFF",
+      "tagBlueBorder": "#B3E1FF",
+      "tagBlueText": "#33AFFF",
+      "tagOrangeBg": "#FFF8F2",
+      "tagOrangeBorder": "#FFD7B3",
+      "tagOrangeText": "#FF7A00",
       "threeColMinHeight": "209px",
       "threeColWidth": "120px"
     },
@@ -4072,6 +4153,20 @@ export const values = {
       },
       "specAvatarSize": "29px",
       "specPillHeight": "33px"
+    },
+    "profileHeader": {
+      "blackGoldBg": [
+        {
+          "color": "#262320",
+          "position": 0
+        },
+        {
+          "color": "#181614",
+          "position": 1
+        }
+      ],
+      "blackGoldTagBg": "#1E1C1A",
+      "blackGoldText": "#FFE3A0"
     },
     "promoActivities": {
       "itemText": {
@@ -4220,6 +4315,7 @@ export const values = {
       "btnHeight": "28px",
       "btnRadius": "31.2px",
       "btnWidth": "52px",
+      "dividerBg": "#CCCCCC",
       "dividerHeight": "18px",
       "inputHeight": "32px"
     },

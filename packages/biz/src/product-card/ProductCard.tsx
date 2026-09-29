@@ -112,7 +112,7 @@ function LargePrice({ value, unit }: { value: string; unit: string }) {
         {dec && <span className="type-price-16">{dec}</span>}
       </div>
       <span
-        className="type-standard-11 text-secondary whitespace-nowrap"
+        className="type-standard-11 text-tertiary whitespace-nowrap"
         style={{
           paddingTop: vars.space['4'],
         }}
@@ -129,7 +129,7 @@ function SmallPrice({ value, unit }: { value: string; unit: string }) {
     <div className="flex items-baseline text-price">
       <span className="type-price-10">¥</span>
       <span className="type-price-14">{value}</span>
-      <span className="type-standard-10 text-secondary whitespace-nowrap">{unit}</span>
+      <span className="type-standard-10 text-tertiary whitespace-nowrap">{unit}</span>
     </div>
   )
 }
@@ -149,12 +149,15 @@ function PriceWithOrigin({
       <div className="flex items-baseline text-price">
         <span className="type-price-10">¥</span>
         <span className="type-price-14">{value}</span>
-        <span className="type-standard-10 text-secondary whitespace-nowrap">{unit}</span>
+        <span className="type-standard-10 text-tertiary whitespace-nowrap">{unit}</span>
       </div>
       {originPrice && (
-        <span className="type-strike-10 text-secondary">
+        <s
+          className="type-strike-10 text-tertiary"
+          style={{ textDecoration: 'line-through' }}
+        >
           ¥{originPrice}
-        </span>
+        </s>
       )}
     </div>
   )
@@ -178,14 +181,14 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
         text: vars.color.status.error,
       },
       '橙色底': {
-        bg: vars.color.status.warningSubtle,
-        border: vars.color.status.warningBorder,
-        text: vars.color.status.warning,
+        bg: vars.productCard.tagOrangeBg,
+        border: vars.productCard.tagOrangeBorder,
+        text: vars.productCard.tagOrangeText,
       },
       '蓝色底': {
-        bg: vars.color.status.infoSubtle,
-        border: vars.color.status.infoBorder,
-        text: vars.color.status.info,
+        bg: vars.productCard.tagBlueBg,
+        border: vars.productCard.tagBlueBorder,
+        text: vars.productCard.tagBlueText,
       },
     } as const
 
@@ -300,7 +303,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
             style={{
               borderWidth: vars.size['0-5'],
               borderStyle: 'solid',
-              borderColor: vars.productCard.orderCountText,
+              borderColor: vars.productCard.greenCashbackBorder,
               borderLeftWidth: 0,
               borderRadius: `0 ${vars.radius['3']} ${vars.radius['3']} 0`,
               paddingTop: vars.space['1'],
@@ -312,7 +315,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
             <span
               className="type-standard-11 whitespace-nowrap"
               style={{
-                color: vars.productCard.orderCountText,
+                color: vars.productCard.greenCashbackText,
               }}
             >
               {tag.text}
@@ -472,7 +475,85 @@ function StarBadge() {
 }
 
 /** 缺货遮罩 */
-function OutOfStockMask({ text }: { text: string }) {
+function OutOfStockMask({ text, isDoubleCol = false }: { text: string; isDoubleCol?: boolean }) {
+  const isEstimated = text.includes('预计') || text.includes('到货时间')
+  const isRestocking = text === '补货中'
+  const isRemind = text === '到货提醒'
+
+  const fontSize = isDoubleCol ? vars.size['12'] : vars.size['10']
+
+  if (isEstimated) {
+    return (
+      <div
+        data-part="缺货遮罩"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={{
+          backgroundColor: vars.productCard.outOfStockMask,
+        }}
+      >
+        <div
+          className="inline-flex items-center text-center"
+          style={{
+            backgroundColor: vars.productCard.outOfStockOverlayBg,
+            borderRadius: vars.radius['6'],
+            paddingTop: vars.space['2'],
+            paddingBottom: vars.space['2'],
+            paddingLeft: vars.space['6'],
+            paddingRight: vars.space['6'],
+          }}
+        >
+          <span
+            data-part="缺货文字"
+            className="whitespace-normal text-center"
+            style={{
+              color: vars.color.text.inverse,
+              fontSize,
+            }}
+          >
+            {text}
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  if (isRestocking) {
+    return (
+      <div
+        data-part="缺货遮罩"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={{
+          backgroundColor: vars.productCard.outOfStockMask,
+        }}
+      >
+        <div
+          className="inline-flex items-center"
+          style={{
+            backgroundColor: vars.productCard.outOfStockDarkBg,
+            borderRadius: vars.radius.full,
+            paddingTop: vars.space['2'],
+            paddingBottom: vars.space['2'],
+            paddingLeft: vars.space['6'],
+            paddingRight: vars.space['6'],
+          }}
+        >
+          <span
+            data-part="缺货文字"
+            className="whitespace-nowrap"
+            style={{
+              color: vars.color.text.inverse,
+              fontSize,
+            }}
+          >
+            {text}
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  // 缺货公告 / 到货提醒
+  const iconName = isRemind ? 'Bell' : 'Notice'
   return (
     <div
       data-part="缺货遮罩"
@@ -494,8 +575,15 @@ function OutOfStockMask({ text }: { text: string }) {
           boxShadow: vars.shadow.level1,
         }}
       >
-        <Icon name="Notice" size={12} className="icon-secondary" />
-        <span className="type-header-10 text-primary whitespace-nowrap">
+        <Icon name={iconName} size={12} className="icon-secondary" />
+        <span
+          data-part="缺货文字"
+          className="whitespace-nowrap"
+          style={{
+            color: vars.color.text.primary,
+            fontSize,
+          }}
+        >
           {text}
         </span>
       </div>
@@ -567,7 +655,7 @@ export function ProductCard({
           }}
         >
           <img src={image} alt={title} className="block h-full w-full object-cover" />
-          {outOfStock && <OutOfStockMask text={outOfStockText} />}
+          {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
         </div>
 
         {/* 信息区 */}
@@ -585,7 +673,7 @@ export function ProductCard({
                 {star && <StarBadge />}
                 {benefitPoint && (
                   <p
-                    className="type-standard-11 text-secondary m-0 flex-1"
+                    className="type-standard-11 text-tertiary m-0 flex-1"
                   >
                     {benefitPoint}
                   </p>
@@ -655,7 +743,7 @@ export function ProductCard({
         {/* 图片区域 */}
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: '1 / 1' }}>
           <img src={image} alt={title} className="block h-full w-full object-cover" />
-          {outOfStock && <OutOfStockMask text={outOfStockText} />}
+          {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={true} />}
         </div>
 
         {/* 详情与操作 */}
@@ -677,7 +765,7 @@ export function ProductCard({
                 {star && <StarBadge />}
                 {benefitPoint && (
                   <p
-                    className="type-standard-11 text-secondary m-0 flex-1"
+                    className="type-standard-11 text-tertiary m-0 flex-1"
                   >
                     {benefitPoint}
                   </p>
@@ -751,7 +839,7 @@ export function ProductCard({
           }}
         >
           <img src={image} alt={title} className="block h-full w-full object-cover" />
-          {outOfStock && <OutOfStockMask text={outOfStockText} />}
+          {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
         </div>
         <div
           className="flex flex-1 flex-col"
@@ -822,7 +910,7 @@ export function ProductCard({
             }}
           >
             <img src={image} alt={title} className="block h-full w-full object-cover" />
-            {outOfStock && <OutOfStockMask text={outOfStockText} />}
+            {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
           </div>
         </div>
         <div
@@ -886,7 +974,7 @@ export function ProductCard({
         }}
       >
         <img src={image} alt={title} className="block h-full w-full object-cover" />
-        {outOfStock && <OutOfStockMask text={outOfStockText} />}
+        {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
       </div>
 
       <div

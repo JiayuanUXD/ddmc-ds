@@ -6,13 +6,13 @@ import { TodayFrenzy } from '../../src/today-frenzy/TodayFrenzy.js'
 
 const mockProducts = [
   {
-    image: placeholderImage('菠菜卷', '#10B981', 200, 200),
+    image: placeholderImage('菠菜卷', 200, 200),
     price: '5.8',
     originalPrice: '26.9',
     tagType: 'frenzy' as const,
   },
   {
-    image: placeholderImage('沙拉', '#F59E0B', 200, 200),
+    image: placeholderImage('沙拉', 200, 200),
     price: '16.55',
     tagType: 'promo-text' as const,
     tagText: '尝鲜价¥16.55',
@@ -94,5 +94,17 @@ describe('TodayFrenzy 渲染与交互', () => {
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
     expect(onMoreClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through 与 tertiary 颜色', async () => {
+    const screen = await render(
+      <TodayFrenzy products={mockProducts} />
+    )
+    const strike = screen.container.querySelector('s')
+    expect(strike).not.toBeNull()
+    expect(strike?.textContent).toContain('¥26.9')
+    const style = window.getComputedStyle(strike!)
+    expect(style.textDecorationLine).toBe('line-through')
+    expect(style.color).toBe('rgb(128, 128, 128)')
   })
 })

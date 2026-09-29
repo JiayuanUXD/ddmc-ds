@@ -45,4 +45,24 @@ describe('IconGrid 渲染与交互', () => {
     expect(onItemPress).toHaveBeenCalledTimes(1)
     expect(onItemPress).toHaveBeenCalledWith({ id: '1', label: '新鲜蔬菜' })
   })
+
+  it('视觉样式精准还原（C2）：上下内边距 12px、指示器上内边距 4px、轨道色 #E6E6E6', async () => {
+    const screen = await render(
+      <IconGrid items={mockItems} activePage={0} totalPages={2} />
+    )
+    const container = screen.container.firstElementChild as HTMLElement
+    const containerStyle = window.getComputedStyle(container)
+    expect(containerStyle.paddingTop).toBe('12px')
+    expect(containerStyle.paddingBottom).toBe('12px')
+
+    const indicator = screen.container.querySelector('[data-part="分页指示器"]') as HTMLElement
+    expect(indicator).not.toBeNull()
+    const indicatorStyle = window.getComputedStyle(indicator)
+    expect(indicatorStyle.paddingTop).toBe('4px')
+
+    const track = indicator.firstElementChild?.firstElementChild as HTMLElement
+    expect(track).not.toBeNull()
+    const trackStyle = window.getComputedStyle(track)
+    expect(trackStyle.backgroundColor).toBe('rgb(230, 230, 230)')
+  })
 })

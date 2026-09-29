@@ -6,7 +6,7 @@ export const dividerTitleContract = defineContract({
   ...dividerTitleMeta,
   label: '分隔标题',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '信息流/推荐商品流上方的居中分隔标题（如“猜你喜欢”、“为你推荐”），两侧菱形点与细线居中排布',
   source: 'packages/biz/src/divider-title',
   props: z.object({

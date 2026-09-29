@@ -6,7 +6,7 @@ export const productCardContract = defineContract({
   ...productCardMeta,
   label: '商品卡片',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '电商最核心资产；支持单列、双列瀑布流、三列、泳道、新人专区多种布局，内置价格拆分、营销标签、榜单横幅与缺货遮罩',
   source: 'packages/biz/src/product-card',
   props: z.object({

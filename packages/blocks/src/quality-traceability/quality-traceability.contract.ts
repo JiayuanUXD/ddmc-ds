@@ -11,7 +11,7 @@ export const qualityTraceabilityDef = blockDef({
   name: 'QualityTraceability',
   label: '品控溯源',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详页品控溯源卡片：盾牌图标、渐变艺术标题「叮咚品控 安心溯源」与五步虚线时间轴',
   source: 'packages/blocks/src/quality-traceability',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142952' },

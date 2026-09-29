@@ -40,7 +40,7 @@ export const productWaterfallDef = blockDef({
   name: 'ProductWaterfall',
   label: '双列商品瀑布流',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页双列交错瀑布流商品列表，支持商品卡片点击与加购事件',
   source: 'packages/blocks/src/product-waterfall',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

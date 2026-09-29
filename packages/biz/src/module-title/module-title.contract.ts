@@ -6,7 +6,7 @@ export const moduleTitleContract = defineContract({
   ...moduleTitleMeta,
   label: '模块标题',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '首页各功能区块的艺术字标题，使用 SVG 渐变字形组合渲染，极具品牌质感',
   source: 'packages/biz/src/module-title',
   props: z.object({

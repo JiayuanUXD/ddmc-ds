@@ -1,5 +1,12 @@
 # HomeFeatures 首页叮咚特色楼层
 
+
+## 组件状态：draft
+
+当前状态说明与转正缺口（依 P3-R25）：
+- 底层组件依赖：依赖的 DingdongFeatures 处于 draft 状态；
+- 转为 stable 的条件：底层 DingdongFeatures 转正后，归档楼层点击事件与横滑测试证据。
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddds 原始位置 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |

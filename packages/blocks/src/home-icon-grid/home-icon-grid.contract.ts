@@ -21,7 +21,7 @@ export const homeIconGridDef = blockDef({
   name: 'HomeIconGrid',
   label: '首页金刚位楼层',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页核心品类金刚位宫格楼层，支持 5 列多行、分页指示器、大/小图标及角标',
   source: 'packages/blocks/src/home-icon-grid',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

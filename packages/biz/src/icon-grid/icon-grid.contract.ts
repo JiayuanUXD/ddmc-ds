@@ -14,7 +14,7 @@ export const iconGridContract = defineContract({
   ...iconGridMeta,
   label: '金刚位',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '首页入口导航宫格：squircle 图标 + 文字标签，支持多行排列与底部分页指示器',
   source: 'packages/biz/src/icon-grid',
   props: z.object({

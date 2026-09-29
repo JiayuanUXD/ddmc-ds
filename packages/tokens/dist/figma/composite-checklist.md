@@ -109,11 +109,12 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（36 个）
+## 渐变（38 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
+| 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |
 | 优惠券卡片·立即膨胀按钮背景渐变 | linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%) | coupon-card/expand-bg | 是 |
 | 优惠券卡片·会员券左侧背景渐变 | linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%) | coupon-card/member-bg | 是 |
@@ -130,7 +131,7 @@
 | 渐变·促销红 | linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%) | gradient/promo-red | 是 |
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
-| 首页顶部·背景渐变 | linear-gradient(180deg, #00B740 0%, #00924C 100%) | home-header/bg-gradient | 否 |
+| 首页顶部·背景渐变 | linear-gradient(180deg, #00B740 0%, #00924C 100%) | home-header/bg-gradient | 是 |
 | 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%) | icon-grid/block-bg-gradient | 否 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
 | 商品卡片·疯抢专享价底色渐变 | linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%) | product-card/frenzy-price-gradient | 是 |
@@ -139,6 +140,7 @@
 | 商品卡片·图片绿色角标渐变 | linear-gradient(105deg, #01784C 2%, #015F42 86%) | product-card/image-badge-gradient-green | 是 |
 | 商品主图区·底部压暗渐变 | linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%) | product-main-image/dim-gradient-bottom | 是 |
 | 商品主图区·顶部压暗渐变 | linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%) | product-main-image/dim-gradient-top | 是 |
+| 个人中心·黑金卡背景渐变 | linear-gradient(135deg, #262320 0%, #181614 100%) | profile-header/black-gold-bg | 是 |
 | 促销栏·膨胀标签底色渐变 | linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%) | promo-bar/surge-bg | 是 |
 | 促销栏·TOP 标签底色渐变 | linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%) | promo-bar/top-tag-bg | 是 |
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |

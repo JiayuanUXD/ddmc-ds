@@ -15,7 +15,7 @@ export const categoryHeaderBlock = defineBlock({
       <div
         className="shrink-0 flex flex-col relative overflow-hidden"
         style={{
-          background: vars.homeHeader.bgGradient,
+          background: vars.categoryHeader.bgGradient,
           paddingTop: vars.statusBar.height,
           paddingBottom: vars.space['3'],
         }}
@@ -48,40 +48,75 @@ export const categoryHeaderBlock = defineBlock({
         </div>
 
         {/* 一级分类横向滚动 */}
-        <div className="relative flex items-center" style={{ height: vars.size['44'] }}>
+        <div className="relative flex items-center" style={{ height: vars.categoryHeader.categoryRowHeight }}>
           <div
             className="flex-1 flex items-center overflow-x-auto"
             style={{
               scrollbarWidth: 'none',
               paddingLeft: vars.space['8'],
               paddingRight: vars.space['42'],
+              height: vars.categoryHeader.categoryRowHeight,
               gap: vars.space['3'],
+              boxSizing: 'border-box',
             }}
           >
             {props.categories.map((item) => {
               const isSelected = item.id === props.selectedId
+              const iconSrc = isSelected ? (item.selectedIcon ?? item.icon) : (item.icon ?? item.selectedIcon)
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onCategorySelect?.({ id: item.id, label: item.label })}
-                  className="shrink-0 flex items-center justify-center cursor-pointer border-none outline-none rounded-full"
+                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer border-none outline-none bg-transparent"
                   style={{
-                    height: vars.size['28'],
-                    paddingLeft: vars.space['10'],
-                    paddingRight: vars.space['10'],
-                    backgroundColor: isSelected ? vars.color.bg.brand : 'transparent',
+                    height: '100%',
+                    paddingBottom: vars.space['4'],
+                    paddingLeft: vars.space['4'],
+                    paddingRight: vars.space['4'],
+                    gap: vars.space['4'],
                   }}
                 >
-                  <span
-                    className={
-                      isSelected
-                        ? 'type-standard-12 whitespace-nowrap text-inverse'
-                        : 'type-standard-12 whitespace-nowrap text-primary'
-                    }
+                  {iconSrc && (
+                    <div
+                      className="flex items-end justify-center shrink-0"
+                      style={{
+                        width: vars.size['45'],
+                        height: vars.size['45'],
+                      }}
+                    >
+                      <img
+                        src={iconSrc}
+                        alt=""
+                        style={{
+                          width: isSelected ? vars.size['45'] : vars.size['39'],
+                          height: isSelected ? vars.size['45'] : vars.size['39'],
+                          objectFit: 'contain',
+                          display: 'block',
+                        }}
+                      />
+                    </div>
+                  )}
+                  <div
+                    className="flex items-center justify-center shrink-0"
+                    style={{
+                      height: vars.size['16'],
+                      paddingLeft: vars.space['4'],
+                      paddingRight: vars.space['4'],
+                      borderRadius: vars.radius.full,
+                      backgroundColor: isSelected ? vars.color.bg.brand : 'transparent',
+                    }}
                   >
-                    {item.label}
-                  </span>
+                    <span
+                      className={
+                        isSelected
+                          ? 'type-standard-11 whitespace-nowrap text-inverse'
+                          : 'type-standard-11 whitespace-nowrap text-primary'
+                      }
+                    >
+                      {item.label}
+                    </span>
+                  </div>
                 </button>
               )
             })}

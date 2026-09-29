@@ -16,7 +16,7 @@ export const homeFeaturesDef = blockDef({
   name: 'HomeFeatures',
   label: '首页叮咚特色楼层',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '首页品质之爱与特色金刚位横滑瓷片楼层，包含品牌特色标、天天赢免单入口和精选瓷片',
   source: 'packages/blocks/src/home-features',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },

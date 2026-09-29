@@ -1,0 +1,36 @@
+{
+  "category-header": {
+    "bg-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E1FCEC",
+          "position": 0
+        },
+        {
+          "color": "#FFE9ED",
+          "position": 1.02
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·背景渐变",
+          "provisional": true,
+          "angle": 153
+        }
+      },
+      "$description": "分类页顶部背景淡色渐变，来自 ddds src/dev/pages/分类页.tsx 第 250 行"
+    },
+    "category-row-height": {
+      "$type": "dimension",
+      "$value": "70px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类行高",
+          "provisional": true
+        }
+      },
+      "$description": "分类页一级分类横向滚动区域高度 70px，来自 ddds src/dev/pages/分类页.tsx 第 274 行"
+    }
+  }
+}

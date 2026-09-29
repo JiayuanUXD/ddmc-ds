@@ -32,7 +32,7 @@ export const soulRecipeDef = blockDef({
   name: 'SoulRecipe',
   label: '灵魂菜谱',
   version: '1.0.0',
-  status: 'stable',
+  status: 'draft',
   summary: '商详页灵魂菜谱/推荐做法楼层：支持横滑菜谱卡片，卡片包含封面图、视频播放标识、封面艺术字、灵魂食材条、跟做人数、时长、难度与作者信息',
   source: 'packages/blocks/src/soul-recipe',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143149' },

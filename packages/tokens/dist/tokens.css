@@ -20,6 +20,8 @@
   --cart-button-size-large: 26px;
   --cart-button-size-medium: 22px;
   --cart-button-size-small: 18px;
+  --category-header-bg-gradient: linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%);
+  --category-header-category-row-height: 70px;
   --cell-avatar-placeholder-bg: #353535;
   --color-bg-brand: #00B740;
   --color-bg-brand-subtle: #F2FBF5;
@@ -268,7 +270,9 @@
   --product-card-frenzy-tag-radius: 3.429px;
   --product-card-green-card-leaf-height: 8.229px;
   --product-card-green-card-leaf-width: 11.314px;
+  --product-card-green-cashback-border: #E3CA9E;
   --product-card-green-cashback-gradient: linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%);
+  --product-card-green-cashback-text: #955931;
   --product-card-image-badge-gradient-blue: linear-gradient(164deg, #3F72F2 18%, #265BE1 96%);
   --product-card-image-badge-gradient-green: linear-gradient(105deg, #01784C 2%, #015F42 86%);
   --product-card-image-badge-mini-text: 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -282,13 +286,21 @@
   --product-card-new-user-content-height: 70px;
   --product-card-new-user-image-size: 100px;
   --product-card-order-count-text: #B28E60;
+  --product-card-out-of-stock-dark-bg: #333333;
   --product-card-out-of-stock-mask: rgba(255,255,255,0.5);
+  --product-card-out-of-stock-overlay-bg: rgba(0,0,0,0.5);
   --product-card-promo-text-border: rgba(255,49,51,0.3);
   --product-card-rank-badge-char-text: 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-card-rank-banner-bg: rgba(255,199,69,0.1);
   --product-card-rank-top-width: 19.2px;
   --product-card-single-col-image-size: 90px;
   --product-card-swimlane-image-size: 112px;
+  --product-card-tag-blue-bg: #F2FAFF;
+  --product-card-tag-blue-border: #B3E1FF;
+  --product-card-tag-blue-text: #33AFFF;
+  --product-card-tag-orange-bg: #FFF8F2;
+  --product-card-tag-orange-border: #FFD7B3;
+  --product-card-tag-orange-text: #FF7A00;
   --product-card-three-col-min-height: 209px;
   --product-card-three-col-width: 120px;
   --product-gallery-fade-height: 50px;
@@ -327,6 +339,9 @@
   --product-summary-sincerity-card-text: 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-summary-spec-avatar-size: 29px;
   --product-summary-spec-pill-height: 33px;
+  --profile-header-black-gold-bg: linear-gradient(135deg, #262320 0%, #181614 100%);
+  --profile-header-black-gold-tag-bg: #1E1C1A;
+  --profile-header-black-gold-text: #FFE3A0;
   --promo-activities-item-text: 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --promo-bar-discount-bg: #FF5F5F;
   --promo-bar-gold-chip-bg: #FFF9E8;
@@ -413,6 +428,7 @@
   --search-bar-btn-height: 28px;
   --search-bar-btn-radius: 31.2px;
   --search-bar-btn-width: 52px;
+  --search-bar-divider-bg: #CCCCCC;
   --search-bar-divider-height: 18px;
   --search-bar-input-height: 32px;
   --select-button-disabled-fill: #F4F4F5;

@@ -32,7 +32,7 @@ export function IngredientBadge({ label = '配料干净', onPress, className, st
           height: vars.ingredientBadge.height,
           paddingLeft: vars.ingredientBadge.contentPaddingLeft,
           paddingRight: vars.space['2'],
-          paddingTop: vars.space['1'],
+          paddingTop: vars.space['4'],
           ...style,
         }}
       >
@@ -57,7 +57,9 @@ export function IngredientBadge({ label = '配料干净', onPress, className, st
           >
             {label}
           </span>
-          <Icon name="Right 2" size={12} />
+          <span style={{ display: 'inline-flex', transform: 'scale(0.8333)' }}>
+            <Icon name="Right 2" size={12} />
+          </span>
         </span>
         {/* 左侧绿色盾牌 */}
         <img

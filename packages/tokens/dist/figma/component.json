@@ -173,6 +173,20 @@
       }
     }
   },
+  "category-header": {
+    "category-row-height": {
+      "$type": "dimension",
+      "$value": "70px",
+      "$description": "分类页一级分类横向滚动区域高度 70px，来自 ddds src/dev/pages/分类页.tsx 第 274 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类行高",
+          "provisional": true,
+          "figmaPath": "category-header/category-row-height"
+        }
+      }
+    }
+  },
   "cell": {
     "avatar-placeholder-bg": {
       "$type": "color",
@@ -1836,6 +1850,30 @@
         }
       }
     },
+    "green-cashback-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "ddds 商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E），来自 ddds src/components/商品卡片/商品卡片.tsx 第 219 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·绿卡返现右侧块描边",
+          "provisional": true,
+          "figmaPath": "product-card/green-cashback-border"
+        }
+      }
+    },
+    "green-cashback-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "ddds 商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 228 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·绿卡返现右侧块文字",
+          "provisional": true,
+          "figmaPath": "product-card/green-cashback-text"
+        }
+      }
+    },
     "image-badge-text": {
       "$type": "color",
       "$value": "#FF4E15",
@@ -1920,6 +1958,18 @@
         }
       }
     },
+    "out-of-stock-dark-bg": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "ddds 商品卡片缺货态「补货中」胶囊深灰背景，来自 ddds src/components/商品卡片/rules.md 第 46 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·缺货遮罩深灰底色",
+          "provisional": true,
+          "figmaPath": "product-card/out-of-stock-dark-bg"
+        }
+      }
+    },
     "out-of-stock-mask": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.5)",
@@ -1929,6 +1979,18 @@
           "label": "商品卡片·缺货遮罩",
           "provisional": true,
           "figmaPath": "product-card/out-of-stock-mask"
+        }
+      }
+    },
+    "out-of-stock-overlay-bg": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$description": "ddds 商品卡片缺货态「预计到货时间」胶囊半透明黑底，来自 ddds src/components/商品卡片/rules.md 第 47 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·缺货遮罩半透明黑底",
+          "provisional": true,
+          "figmaPath": "product-card/out-of-stock-overlay-bg"
         }
       }
     },
@@ -1989,6 +2051,78 @@
           "label": "商品卡片·泳道图片尺寸",
           "provisional": true,
           "figmaPath": "product-card/swimlane-image-size"
+        }
+      }
+    },
+    "tag-blue-bg": {
+      "$type": "color",
+      "$value": "{color.blue.50}",
+      "$description": "ddds 商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签底色",
+          "provisional": true,
+          "figmaPath": "product-card/tag-blue-bg"
+        }
+      }
+    },
+    "tag-blue-border": {
+      "$type": "color",
+      "$value": "{color.blue.200}",
+      "$description": "ddds 商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签描边",
+          "provisional": true,
+          "figmaPath": "product-card/tag-blue-border"
+        }
+      }
+    },
+    "tag-blue-text": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$description": "ddds 商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·蓝色营销标签文字",
+          "provisional": true,
+          "figmaPath": "product-card/tag-blue-text"
+        }
+      }
+    },
+    "tag-orange-bg": {
+      "$type": "color",
+      "$value": "{color.orange.50}",
+      "$description": "ddds 商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签底色",
+          "provisional": true,
+          "figmaPath": "product-card/tag-orange-bg"
+        }
+      }
+    },
+    "tag-orange-border": {
+      "$type": "color",
+      "$value": "{color.orange.200}",
+      "$description": "ddds 商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签描边",
+          "provisional": true,
+          "figmaPath": "product-card/tag-orange-border"
+        }
+      }
+    },
+    "tag-orange-text": {
+      "$type": "color",
+      "$value": "{color.orange.500}",
+      "$description": "ddds 商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·橙色营销标签文字",
+          "provisional": true,
+          "figmaPath": "product-card/tag-orange-text"
         }
       }
     },
@@ -2395,6 +2529,32 @@
           "label": "首屏信息区·关联规格胶囊高度",
           "provisional": true,
           "figmaPath": "product-summary/spec-pill-height"
+        }
+      }
+    }
+  },
+  "profile-header": {
+    "black-gold-tag-bg": {
+      "$type": "color",
+      "$value": "#1E1C1A",
+      "$description": "「我的」页黑金角标深黑背景色，来自 ddds 「我的」黑金卡视觉规范",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心·黑金角标背景",
+          "provisional": true,
+          "figmaPath": "profile-header/black-gold-tag-bg"
+        }
+      }
+    },
+    "black-gold-text": {
+      "$type": "color",
+      "$value": "{color.member-gold.200}",
+      "$description": "「我的」页黑金会员卡金色文案色，来自 ddds 「我的」黑金卡视觉规范",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心·黑金卡金色文字",
+          "provisional": true,
+          "figmaPath": "profile-header/black-gold-text"
         }
       }
     }
@@ -2948,14 +3108,26 @@
         }
       }
     },
+    "divider-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC），来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·分隔线底色",
+          "provisional": true,
+          "figmaPath": "search-bar/divider-bg"
+        }
+      }
+    },
     "divider-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·分隔线高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/divider-height"
         }
       }

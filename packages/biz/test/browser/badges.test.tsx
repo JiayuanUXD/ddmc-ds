@@ -34,6 +34,18 @@ describe('IngredientBadge 交互与渲染', () => {
     const screen = await render(<IngredientBadge label="配料干净" />)
     expect(screen.container.querySelector('button')).toBeNull()
   })
+
+  it('视觉样式精准还原（C2）：上内边距 4px、右箭头缩放', async () => {
+    const screen = await render(<IngredientBadge label="配料干净" />)
+    const pressable = screen.container.firstElementChild?.firstElementChild as HTMLElement
+    expect(pressable).not.toBeNull()
+    const style = window.getComputedStyle(pressable)
+    expect(style.paddingTop).toBe('4px')
+
+    const iconWrapper = pressable.querySelector('span[style*="scale(0.8333)"]') as HTMLElement
+    expect(iconWrapper).not.toBeNull()
+    expect(iconWrapper.style.transform).toContain('scale(0.8333)')
+  })
 })
 
 describe('MemberBadge 交互与渲染', () => {
@@ -47,6 +59,14 @@ describe('MemberBadge 交互与渲染', () => {
     const onPress = vi.fn()
     const screen = await render(<MemberBadge level="5年" onPress={onPress} />)
     await screen.getByRole('button').click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('传入 onPress 时支持键盘 Tab 聚焦与 Enter 触发（I1）', async () => {
+    const onPress = vi.fn()
+    await render(<MemberBadge level="3年" onPress={onPress} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
     expect(onPress).toHaveBeenCalledTimes(1)
   })
 

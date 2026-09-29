@@ -17,7 +17,7 @@ export const productInfoListContract = defineContract({
   ...productInfoListMeta,
   label: '商品信息列表',
   layer: 'biz',
-  status: 'stable',
+  status: 'draft',
   summary: '商品详情图文详情楼层参数列表，展示生产日期、保质期、净含量、贮存条件、产地等基础参数',
   source: 'packages/biz/src/product-info-list',
   props: z.object({

@@ -1,0 +1,47 @@
+{
+  "profile-header": {
+    "black-gold-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#262320",
+          "position": 0
+        },
+        {
+          "color": "#181614",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心·黑金卡背景渐变",
+          "provisional": true,
+          "angle": 135
+        }
+      },
+      "$description": "「我的」页黑金会员卡深色背景渐变，来自 ddds 「我的」黑金卡视觉规范"
+    },
+    "black-gold-text": {
+      "$type": "color",
+      "$value": "{color.member-gold.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心·黑金卡金色文字",
+          "provisional": true
+        }
+      },
+      "$description": "「我的」页黑金会员卡金色文案色，来自 ddds 「我的」黑金卡视觉规范"
+    },
+    "black-gold-tag-bg": {
+      "$type": "color",
+      "$value": "#1E1C1A",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心·黑金角标背景",
+          "provisional": true
+        }
+      },
+      "$description": "「我的」页黑金角标深黑背景色，来自 ddds 「我的」黑金卡视觉规范"
+    }
+  }
+}

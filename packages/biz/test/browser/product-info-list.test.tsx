@@ -45,4 +45,14 @@ describe('ProductInfoList 渲染', () => {
     const screen = await render(<ProductInfoList rows={mockRows} />)
     expect(screen.container.textContent).toContain('具体产地以实际购买商品批次为准')
   })
+
+  it('分隔虚线颜色精准还原（C2）：#E6E6E6 (black10)', async () => {
+    const screen = await render(
+      <ProductInfoList title="商品详情参数" rows={mockRows} />
+    )
+    const header = screen.container.querySelector('div[style*="border-bottom"]') as HTMLElement
+    expect(header).not.toBeNull()
+    const style = window.getComputedStyle(header)
+    expect(style.borderBottomColor).toBe('rgb(230, 230, 230)')
+  })
 })

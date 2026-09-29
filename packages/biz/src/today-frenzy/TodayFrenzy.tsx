@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { vars } from '@ddmc-ds/tokens'
-import { FrenzyPriceTag, PriceTextTag } from '@ddmc-ds/ui'
+import { FrenzyPriceTag, Icon, PriceTextTag } from '@ddmc-ds/ui'
 import { ModuleTitle } from '../module-title/ModuleTitle.js'
 import { todayFrenzyMeta } from './today-frenzy.meta.js'
 import flipCardImg from './assets/flip-card.svg'
@@ -256,15 +256,16 @@ function ProductItem({
       </div>
 
       {item.originalPrice && (
-        <span
+        <s
           className="type-strike-10"
           style={{
-            color: vars.todayFrenzy.originalPriceText,
+            color: vars.color.text.tertiary,
+            textDecoration: 'line-through',
             marginTop: vars.space['3'],
           }}
         >
           ¥{item.originalPrice}
-        </span>
+        </s>
       )}
     </button>
   )
@@ -368,15 +369,7 @@ export function TodayFrenzy({
           >
             {subtitle}
           </span>
-          <svg width="6" height="10" viewBox="0 0 6 10" fill="none" style={{ color: vars.todayFrenzy.subtitleTextColor }}>
-            <path
-              d="M1 1L5 5L1 9"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <Icon name="Right 2" size={12} className="shrink-0" />
         </button>
       </div>
 

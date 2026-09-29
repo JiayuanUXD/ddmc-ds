@@ -95,10 +95,22 @@
       "$value": "18px",
       "$extensions": {
         "com.ddmc": {
-          "label": "搜索栏·分隔线高度"
+          "label": "搜索栏·分隔线高度",
+          "provisional": true
         }
       },
-      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行"
+    },
+    "divider-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏·分隔线底色",
+          "provisional": true
+        }
+      },
+      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC），来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行"
     }
   }
 }
