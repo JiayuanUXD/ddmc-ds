@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "order-detail",
+  "title": "订单详情",
+  "dsVersion": "0.1.0",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "standard",
+      "title": "订单详情",
+      "showCart": false,
+      "showShare": false
+    },
+    "on": {
+      "back": [{ "action": "toast", "text": "返回上一页" }]
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "orderTimeline",
+        "type": "OrderTimeline",
+        "props": {
+          "$mock": "order-detail.timeline"
+        },
+        "on": {
+          "contactRider": [{ "action": "toast", "text": "正在呼叫配送员" }],
+          "statusDetailPress": [{ "action": "toast", "text": "查看履约轨迹" }]
+        }
+      },
+      {
+        "id": "cartItemGroup",
+        "type": "CartItemGroup",
+        "props": {
+          "$mock": "order-detail.items"
+        },
+        "on": {
+          "itemPress": [{ "action": "toast", "text": "查看商品详情" }]
+        }
+      },
+      {
+        "id": "priceEstimate",
+        "type": "PriceEstimate",
+        "props": {
+          "$mock": "order-detail.priceEstimate"
+        }
+      },
+      {
+        "id": "faq",
+        "type": "Faq",
+        "props": {
+          "$mock": "order-detail.faq"
+        },
+        "on": {
+          "press": [{ "action": "toast", "text": "查看常见问题" }]
+        }
+      }
+    ]
+  }
+}

@@ -20,6 +20,8 @@ import { cartItemGroupDef } from './cart-item-group/cart-item-group.contract.js'
 import { cartSettleBarDef } from './cart-settle-bar/cart-settle-bar.contract.js'
 import { categoryHeaderDef } from './category-header/category-header.contract.js'
 import { categoryViewDef } from './category-view/category-view.contract.js'
+import { checkoutAddressDeliveryDef } from './checkout-address-delivery/checkout-address-delivery.contract.js'
+import { checkoutPayBarDef } from './checkout-pay-bar/checkout-pay-bar.contract.js'
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
 import { faqDef } from './faq/faq.contract.js'
@@ -29,6 +31,7 @@ import { homeHeaderDef } from './home-header/home-header.contract.js'
 import { homeIconGridDef } from './home-icon-grid/home-icon-grid.contract.js'
 import { homeTodayFrenzyDef } from './home-today-frenzy/home-today-frenzy.contract.js'
 import { ingredientNutritionDef } from './ingredient-nutrition/ingredient-nutrition.contract.js'
+import { orderTimelineDef } from './order-timeline/order-timeline.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
@@ -78,6 +81,9 @@ export const cartSettleBarContract = defineBlockContract(cartSettleBarDef)
 export const profileHeaderContract = defineBlockContract(profileHeaderDef)
 export const profileOrderBeltContract = defineBlockContract(profileOrderBeltDef)
 export const profileServiceGridContract = defineBlockContract(profileServiceGridDef)
+export const checkoutAddressDeliveryContract = defineBlockContract(checkoutAddressDeliveryDef)
+export const checkoutPayBarContract = defineBlockContract(checkoutPayBarDef)
+export const orderTimelineContract = defineBlockContract(orderTimelineDef)
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -113,6 +119,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ProfileHeader: profileHeaderContract,
   ProfileOrderBelt: profileOrderBeltContract,
   ProfileServiceGrid: profileServiceGridContract,
+  CheckoutAddressDelivery: checkoutAddressDeliveryContract,
+  CheckoutPayBar: checkoutPayBarContract,
+  OrderTimeline: orderTimelineContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */

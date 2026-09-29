@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "checkout",
+  "title": "确认订单",
+  "dsVersion": "0.1.0",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "standard",
+      "title": "确认订单",
+      "showCart": false,
+      "showShare": false
+    },
+    "on": {
+      "back": [{ "action": "toast", "text": "返回上一页" }]
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "checkoutAddressDelivery",
+        "type": "CheckoutAddressDelivery",
+        "props": {
+          "$mock": "checkout.address"
+        },
+        "on": {
+          "addressPress": [{ "action": "toast", "text": "切换收货地址" }],
+          "deliveryTimePress": [{ "action": "toast", "text": "修改配送时段" }]
+        }
+      },
+      {
+        "id": "cartItemGroup",
+        "type": "CartItemGroup",
+        "props": {
+          "$mock": "checkout.items"
+        },
+        "on": {
+          "itemPress": [{ "action": "toast", "text": "查看商品详情" }]
+        }
+      },
+      {
+        "id": "priceEstimate",
+        "type": "PriceEstimate",
+        "props": {
+          "$mock": "checkout.priceEstimate"
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "checkoutPayBar",
+        "type": "CheckoutPayBar",
+        "props": {
+          "$mock": "checkout.payBar"
+        },
+        "on": {
+          "payPress": [{ "action": "toast", "text": "正在发起支付..." }],
+          "detailPress": [{ "action": "toast", "text": "查看优惠明细" }]
+        }
+      }
+    ]
+  }
+}

@@ -62,6 +62,12 @@ import { profileOrderBeltBlock } from './profile-order-belt/index.js'
 import { demos as profileOrderBeltDemos } from './profile-order-belt/profile-order-belt.demos.js'
 import { profileServiceGridBlock } from './profile-service-grid/index.js'
 import { demos as profileServiceGridDemos } from './profile-service-grid/profile-service-grid.demos.js'
+import { checkoutAddressDeliveryBlock } from './checkout-address-delivery/index.js'
+import { demos as checkoutAddressDeliveryDemos } from './checkout-address-delivery/checkout-address-delivery.demos.js'
+import { checkoutPayBarBlock } from './checkout-pay-bar/index.js'
+import { demos as checkoutPayBarDemos } from './checkout-pay-bar/checkout-pay-bar.demos.js'
+import { orderTimelineBlock } from './order-timeline/index.js'
+import { demos as orderTimelineDemos } from './order-timeline/order-timeline.demos.js'
 
 export * from './contracts.js'
 
@@ -94,6 +100,9 @@ export {
   profileHeaderBlock,
   profileOrderBeltBlock,
   profileServiceGridBlock,
+  checkoutAddressDeliveryBlock,
+  checkoutPayBarBlock,
+  orderTimelineBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -136,6 +145,9 @@ export const blocks: Record<string, Block<any>> = {
   ProfileHeader: profileHeaderBlock,
   ProfileOrderBelt: profileOrderBeltBlock,
   ProfileServiceGrid: profileServiceGridBlock,
+  CheckoutAddressDelivery: checkoutAddressDeliveryBlock,
+  CheckoutPayBar: checkoutPayBarBlock,
+  OrderTimeline: orderTimelineBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -175,6 +187,9 @@ export const demos: Record<string, Demo[]> = {
   ProfileHeader: profileHeaderDemos,
   ProfileOrderBelt: profileOrderBeltDemos,
   ProfileServiceGrid: profileServiceGridDemos,
+  CheckoutAddressDelivery: checkoutAddressDeliveryDemos,
+  CheckoutPayBar: checkoutPayBarDemos,
+  OrderTimeline: orderTimelineDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
