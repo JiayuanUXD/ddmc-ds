@@ -102,6 +102,12 @@
       "$extensions": { "com.ddmc": { "label": "文档站·总览缩略图高度", "provisional": true } },
       "$description": "组件总览卡片缩略图区域高度，HeroUI All Components 页实测（方案 §14）"
     },
+    "overview-card-min-width": {
+      "$type": "dimension",
+      "$value": "200px",
+      "$extensions": { "com.ddmc": { "label": "文档站·总览卡片最小宽度", "provisional": true } },
+      "$description": "总览卡片网格每列的最小宽度（放得下几列就几列）：正文最宽 816px 时仍是三列（HeroUI All Components 页实测三列，方案 §14），正文不足 632px（三列各 200 加两个 16 列距）才自动减列。200 是本项目按这个条件反推的取值，HeroUI 没有窄屏实测"
+    },
     "breakpoint-toc": {
       "$type": "dimension",
       "$value": "1280px",

@@ -148,6 +148,25 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(PAGES_GLOB_KEY)),
           `产物里应该有 chunk 含 ${PAGES_GLOB_KEY}（data/content.ts 的 glob 键，页面预览需要），否则上面的否定断言是空转`,
         ).toBe(true)
+
+        // 组件总览缩略图（任务 7 修复轮 1，评审 I1）：基准图是按需的总览页用 ?url&no-inline 引入的独立文件。
+        // (1) 不进首屏；(2) 不能被 Vite 内联成 base64 塞进 chunk——默认 4 KB 以下的图会被内联，曾让总览页 chunk 涨到
+        // 366 kB，其中约 240 KB 是没有任何卡片显示的内联图；(3) 基准图确实作为独立文件进了产物。
+        // 按基准图路径的后缀找 chunk（thumbnailPaths 与 glob 的键里都有），不按 chunk 文件名找：文件名是 Rollup 按模块起的。
+        const BASELINE_SUFFIX = '-chromium-darwin.png'
+        expect(entryContent, '首屏入口不应该包含缩略图基准图的路径——总览页按需加载').not.toContain(BASELINE_SUFFIX)
+        const baselineChunks = allJsFiles.filter((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(BASELINE_SUFFIX))
+        expect(baselineChunks.length, `产物里应该有 chunk 含 ${BASELINE_SUFFIX}（总览页），否则下面的否定断言是空转`).toBeGreaterThan(0)
+        for (const f of baselineChunks) {
+          expect(
+            readFileSync(join(distDir, 'assets', f), 'utf8'),
+            `${f} 里不应该有内联的 PNG（data:image/png）——缩略图要用 ?url&no-inline 引入，见 data/thumbnails.ts`,
+          ).not.toContain('data:image/png')
+        }
+        expect(
+          readdirSync(join(distDir, 'assets')).some((f) => /-chromium-darwin-.+\.png$/.test(f)),
+          '基准图应该作为带哈希的独立文件进产物',
+        ).toBe(true)
       } finally {
         docsBuild.dispose()
       }

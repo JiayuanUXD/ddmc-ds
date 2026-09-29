@@ -9,6 +9,7 @@ import { App } from '../../src/App.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
 import { Sidebar } from '../../src/layout/Sidebar.js'
 import { collectTocItems, Toc } from '../../src/layout/Toc.js'
+import { LAZY_WAIT } from './lazy-wait.js'
 
 function LocationProbe() {
   const location = useLocation()
@@ -44,10 +45,6 @@ function renderAt(path: string) {
     </MemoryRouter>,
   )
 }
-
-// expect.poll 默认只等 1000ms，而图标 chunk、懒加载页面在开发服务器上首次加载（要转换一大串模块）经常超过它，
-// 整个文档站套件并行跑时更明显。只放宽等待上限，断言不变。
-const LAZY_WAIT = { timeout: 10_000 }
 
 /** 等两帧：本页目录用 requestAnimationFrame 合并 DOM 变化，断言「没有出现」之前要让它有机会出现 */
 const twoFrames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))

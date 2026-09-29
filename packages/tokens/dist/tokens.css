@@ -156,6 +156,7 @@
   --docs-content-max-width: 912px;
   --docs-example-preview-padding: 40px;
   --docs-header-row-height: 60px;
+  --docs-overview-card-min-width: 200px;
   --docs-overview-grid-row-gap: 40px;
   --docs-overview-thumbnail-height: 198px;
   --docs-search-dialog-max-height: 545px;

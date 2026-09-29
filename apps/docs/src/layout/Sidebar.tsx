@@ -1,10 +1,9 @@
 // 左侧目录（方案 §3.2）：只列当前栏目的内容，当前项浅底圆角高亮（NavLink 自带 aria-current="page"）。
 // 组件栏目最上面是「总览 > 全部组件」（只在总览页本身高亮，所以带 end），下面按 基础组件 / 业务组件 / 楼层 / 骨架
-// 分组，组内按中文名排序；草稿组件带「草稿」小标记。
+// 分组（分组定义在 data/contracts.ts 的 COMPONENT_GROUPS，组件总览页共用），组内按中文名排序；草稿组件带「草稿」小标记。
 import type { ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { contractsByLayer, isTemplateContract } from '../data/contracts.js'
-import type { NavIndexEntry } from '../data/contracts.js'
+import { COMPONENT_GROUPS } from '../data/contracts.js'
 import { allPageNav } from '../data/pages.js'
 import { statusLabel } from '../data/status.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
@@ -14,13 +13,6 @@ export interface SidebarProps {
   /** 抽屉里点了目录项后关闭抽屉 */
   onNavigate?: () => void
 }
-
-const COMPONENT_GROUPS: { title: string; items: () => NavIndexEntry[] }[] = [
-  { title: '基础组件', items: () => contractsByLayer('ui') },
-  { title: '业务组件', items: () => contractsByLayer('biz') },
-  { title: '楼层', items: () => contractsByLayer('block').filter((c) => !isTemplateContract(c.name)) },
-  { title: '骨架', items: () => contractsByLayer('block').filter((c) => isTemplateContract(c.name)) },
-]
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -67,7 +59,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             const items = group.items()
             if (items.length === 0) return null
             return (
-              <Group key={group.title} title={group.title}>
+              <Group key={group.id} title={group.title}>
                 {items.map((c) => (
                   <Item key={c.name} to={`/components/${c.name}`} onNavigate={onNavigate}>
                     <span className="flex-1">{c.label}</span>

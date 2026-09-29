@@ -49,7 +49,7 @@ export function TopNav({ onOpenSearch, onOpenMenu, menuOpen = false }: TopNavPro
         </div>
         <nav className="docs-tabs-row" aria-label="栏目">
           {SECTIONS.map((section) => (
-            // 标签指向各栏目的入口页，不是「当前页面」本身（在 /components/Button 上，「组件」标签指向别的组件）：
+            // 标签指向各栏目的入口页，不是「当前页面」本身（在 /components/Button 上，「组件」标签指向总览页 /components）：
             // 用 aria-current="true" 表示「当前栏目」，不用 "page"。左侧目录里的 NavLink 才是真正的当前页面（"page"）。
             <Link key={section.key} to={section.to} className="docs-tab docs-text-label" aria-current={current?.key === section.key ? 'true' : undefined}>
               {section.label}

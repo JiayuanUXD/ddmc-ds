@@ -1,7 +1,7 @@
 // 轻量导航索引（Track F，final-review.md I2，取代此前直接 import `@ddmc-ds/{ui,biz,blocks}/contracts`
-// 的做法）：外壳常驻的部分（Sidebar 分组目录、栏目标签「组件」的落点 layout/sections.ts）每个
-// 路由都会渲染，不能懒加载；它们只需要 name/label/layer/status/summary/source 这几个字段，不需要
-// 完整契约（zod props schema、variants/states/callbacks/events、jsonSchema）。
+// 的做法）：外壳常驻的部分（Sidebar 分组目录）每个路由都会渲染，不能懒加载；它们只需要
+// name/label/layer/status/summary/source 这几个字段，不需要完整契约（zod props schema、
+// variants/states/callbacks/events、jsonSchema）。
 //
 // 数据来自 `virtual:ddmc-nav-index`——一个由 apps/docs/scripts/nav-index-plugin.ts 在构建/开发服务器
 // 处理这个说明符时动态生成的虚拟模块（Node 端算好、序列化成纯字面量数组交给浏览器），不是这里直接
@@ -44,3 +44,24 @@ const TEMPLATE_CONTRACT_NAMES = new Set(templateContractNames)
 export function isTemplateContract(name: string): boolean {
   return TEMPLATE_CONTRACT_NAMES.has(name)
 }
+
+export interface ComponentGroup {
+  /** 组件总览页里这个分组标题的锚点（本页目录、深链接用） */
+  id: string
+  title: string
+  /** 这个分组的契约，组内按中文名排序（同 contractsByLayer） */
+  items: () => NavIndexEntry[]
+}
+
+/**
+ * 组件的四个分组：左侧目录（layout/Sidebar.tsx）与组件总览（pages/components/ComponentsOverview.tsx）共用这一份，
+ * 分组、顺序和组内排序只在这里定义一次。`layer` 只有 ui / biz / block 三种，block 再按是否骨架拆成楼层与骨架，
+ * 四组合起来正好覆盖全部契约（test/browser/components-overview.test.tsx 数卡片核对）。
+ * 放在这个常驻文件里：只依赖上面的导航索引，不引入 @ddmc-ds/tokens 或页面内容（外壳常驻部分的约束，见 shell-imports.test.ts）。
+ */
+export const COMPONENT_GROUPS: ComponentGroup[] = [
+  { id: 'group-ui', title: '基础组件', items: () => contractsByLayer('ui') },
+  { id: 'group-biz', title: '业务组件', items: () => contractsByLayer('biz') },
+  { id: 'group-block', title: '楼层', items: () => contractsByLayer('block').filter((c) => !isTemplateContract(c.name)) },
+  { id: 'group-template', title: '骨架', items: () => contractsByLayer('block').filter((c) => isTemplateContract(c.name)) },
+]

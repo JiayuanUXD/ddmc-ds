@@ -8,6 +8,16 @@
   margin-bottom: var(--space-24);
 }
 
+/* 卡片网格（组件总览、页面总览共用）：每列不小于 --docs-overview-card-min-width，放得下几列就几列——正文最宽
+ * （816）时是 HeroUI 实测的三列，正文不足 632 才减列，窄屏是单列。min(100%, …) 让容器比最小宽度还窄时也不溢出。
+ * 列距 16、行距 40（HeroUI All Components 实测，方案 §14）。 */
+.docs-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--docs-overview-card-min-width)), 1fr));
+  column-gap: var(--space-16);
+  row-gap: var(--docs-overview-grid-row-gap);
+}
+
 .docs-overview-card {
   display: flex;
   flex-direction: column;

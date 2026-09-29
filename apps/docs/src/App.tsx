@@ -8,8 +8,7 @@
 // 也不应该懒加载（侧边栏是每个页面都要立刻显示的外壳，懒加载反而会让首次进入任何页面都多一次
 // 网络等待）。真正体积大的是各懒加载模块自己依赖的东西：TokensPage 拉普查/覆盖率数据与全部设计
 // 变量；ComponentPage 拉 marked + 契约规则文档 + data/demos.ts（组件实现，含示例）；ComponentsOverview
-// 拉 @ddmc-ds/tokens 的 vars 与全部截图基准图的 ?url glob（data/thumbnails.ts）——这些都不应该
-// 在首次打开文档站首页时就下载。
+// 拉全部截图基准图的 ?url glob（data/thumbnails.ts）——这些都不应该在首次打开文档站首页时就下载。
 import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes } from 'react-router'

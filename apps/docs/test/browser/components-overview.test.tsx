@@ -1,18 +1,31 @@
 // 组件总览（方案 §5.1）：四个分组、卡片缩略图来自第一个示例的截图基准图、本页目录列出分组。
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
+import { allContracts } from '../../src/data/contracts.js'
+import { LAZY_WAIT } from './lazy-wait.js'
 
 // 浏览器模式的默认视口只有 414 宽（窄屏：没有左侧目录与本页目录，本页目录要 ≥ 1280）；与 shell.test.tsx 一样先设成桌面宽度
 beforeEach(async () => {
   await page.viewport(1280, 960)
 })
 
-// expect.poll 默认只等 1000ms。开发服务器上总览页要先加载全部基准图的 ?url 模块，整个文档站套件并行跑时缩略图实测
-// 要 2 秒多才加载完（单独跑只要几十毫秒）；与 shell.test.tsx 的 LAZY_WAIT 一样，只放宽等待上限，断言不变。
-const LAZY_WAIT = { timeout: 10_000 }
+// 有用例会改视口（看网格减列），改完还原
+afterEach(async () => {
+  await page.viewport(1280, 960)
+})
+
+function renderOverview() {
+  return render(
+    <MemoryRouter initialEntries={['/components']}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
+const overviewCards = () => [...document.querySelectorAll<HTMLAnchorElement>('[data-docs-article] a.docs-overview-card')]
 
 describe('组件总览', () => {
   it('四个分组；Button 卡片带缩略图并链接到详情页；组件栏目标签指向总览', async () => {
@@ -37,12 +50,60 @@ describe('组件总览', () => {
     await expect.element(screen.getByRole('navigation', { name: '本页目录' })).toBeInTheDocument()
   })
 
+  it('每个契约恰好一张卡片：卡片数等于契约数，每个契约名各出现一次', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const hrefs = overviewCards().map((a) => a.getAttribute('href'))
+    expect(hrefs.length, '卡片数应该等于契约数（分组漏了某个层的契约，它就会从「全部组件」里消失）').toBe(allContracts.length)
+    for (const c of allContracts) expect(hrefs.filter((h) => h === `/components/${c.name}`), `${c.name} 应该恰好一张卡片`).toHaveLength(1)
+  })
+
+  it('每张卡片都有缩略图（地址非空、指向基准图）；缩略图是装饰图，alt 为空（名称就在旁边）', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const cards = overviewCards()
+    expect(cards.length).toBeGreaterThan(0)
+    for (const card of cards) {
+      const name = card.getAttribute('href')
+      const img = card.querySelector('img')
+      expect(img, `${name} 没有缩略图`).not.toBeNull()
+      expect(img!.getAttribute('src'), `${name} 的缩略图地址是空的`).toBeTruthy()
+      expect(img!.getAttribute('src'), `${name} 的缩略图不是基准图`).toMatch(/-chromium-darwin/)
+      expect(img!.getAttribute('alt'), `${name} 的缩略图 alt 应该为空：旁边就是名称，重复会让链接的可访问名称变成「按钮示例截图 按钮 Button」`).toBe('')
+    }
+  })
+
+  it('草稿组件的卡片带「草稿」标记，其余的没有', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    // 前提：数据里现在既有草稿也有稳定的组件（Button 等是草稿）；只有一边的话这条用例什么也没测。
+    // 哪天草稿都转稳定了，这里会失败，到时候换一种方式造出草稿卡片
+    expect(allContracts.some((c) => c.status === 'draft'), '契约数据里应该有草稿组件').toBe(true)
+    expect(allContracts.some((c) => c.status !== 'draft'), '契约数据里应该有非草稿组件').toBe(true)
+    const cards = new Map(overviewCards().map((a) => [a.getAttribute('href'), a]))
+    for (const c of allContracts) {
+      const badge = cards.get(`/components/${c.name}`)?.querySelector('.docs-badge')
+      if (c.status === 'draft') expect(badge?.textContent, `${c.name} 是草稿，卡片上要有「草稿」标记`).toBe('草稿')
+      else expect(badge, `${c.name} 不是草稿，卡片上不该有标记`).toBeNull()
+    }
+  })
+
+  it('卡片网格随正文宽度减列：桌面宽度三列，窄屏少于三列', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    // 网格就是卡片的容器；用列轨道数（计算样式里每条轨道一个取值）数列
+    const grid = overviewCards()[0]!.parentElement!
+    const columns = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length
+
+    await page.viewport(1440, 900) // 左侧目录与本页目录都在，正文最宽（816）
+    await expect.poll(columns).toBe(3)
+    await page.viewport(500, 800) // 窄屏：正文只剩三百多像素
+    await expect.poll(columns).toBeLessThan(3)
+    expect(grid.classList.contains('docs-overview-grid'), '网格用共用的 docs-overview-grid 类（页面总览也要用它）').toBe(true)
+  })
+
   it('左侧目录最上面是「总览 > 全部组件」，在总览页高亮', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components']}>
-        <App />
-      </MemoryRouter>,
-    )
+    const screen = await renderOverview()
     const nav = screen.getByRole('navigation', { name: '组件目录' })
     const all = nav.getByRole('link', { name: '全部组件' })
     await expect.element(all).toHaveAttribute('href', '/components')
@@ -66,15 +127,11 @@ describe('组件总览', () => {
   })
 
   it('本页目录列出四个分组，每一项都指向正文里对应的分组标题', async () => {
-    const screen = await render(
-      <MemoryRouter initialEntries={['/components']}>
-        <App />
-      </MemoryRouter>,
-    )
+    const screen = await renderOverview()
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.element(toc).toBeInTheDocument()
     const links = () => [...toc.element().querySelectorAll('a')]
-    await expect.poll(() => links().map((a) => a.textContent)).toEqual(['基础组件', '业务组件', '楼层', '骨架'])
+    await expect.poll(() => links().map((a) => a.textContent), LAZY_WAIT).toEqual(['基础组件', '业务组件', '楼层', '骨架'])
     for (const a of links()) {
       const target = document.getElementById(a.getAttribute('href')!.slice(1))
       expect(target?.tagName, `${a.textContent} 的锚点`).toBe('H2')
