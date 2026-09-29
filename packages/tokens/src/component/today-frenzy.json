@@ -117,7 +117,8 @@
       "$value": "17px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·倒计时框宽度"
+          "label": "今日疯抢·倒计时框宽度",
+          "provisional": true
         }
       },
       "$description": "倒计时数字框宽度 17px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 21 行"
@@ -127,7 +128,8 @@
       "$value": "15px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·倒计时框高度"
+          "label": "今日疯抢·倒计时框高度",
+          "provisional": true
         }
       },
       "$description": "倒计时数字框高度 15px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 22 行"
@@ -137,7 +139,8 @@
       "$value": "3px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·倒计时框圆角"
+          "label": "今日疯抢·倒计时框圆角",
+          "provisional": true
         }
       },
       "$description": "倒计时数字框圆角 3px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 20 行"
@@ -147,7 +150,8 @@
       "$value": "80px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·翻牌卡宽度"
+          "label": "今日疯抢·翻牌卡宽度",
+          "provisional": true
         }
       },
       "$description": "翻牌卡宽度 80px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 53 行"
@@ -157,7 +161,8 @@
       "$value": "68px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·翻牌卡图片宽度"
+          "label": "今日疯抢·翻牌卡图片宽度",
+          "provisional": true
         }
       },
       "$description": "翻牌卡图片宽度 68px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行"
@@ -167,7 +172,8 @@
       "$value": "64px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·翻牌卡图片高度"
+          "label": "今日疯抢·翻牌卡图片高度",
+          "provisional": true
         }
       },
       "$description": "翻牌卡图片高度 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行"
@@ -177,7 +183,8 @@
       "$value": "51px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·翻牌按钮宽度"
+          "label": "今日疯抢·翻牌按钮宽度",
+          "provisional": true
         }
       },
       "$description": "去翻牌按钮宽度 51px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 65 行"
@@ -187,7 +194,8 @@
       "$value": "16px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·翻牌按钮高度"
+          "label": "今日疯抢·翻牌按钮高度",
+          "provisional": true
         }
       },
       "$description": "去翻牌按钮高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 66 行"
@@ -197,7 +205,8 @@
       "$value": "64px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·普通商品图尺寸"
+          "label": "今日疯抢·普通商品图尺寸",
+          "provisional": true
         }
       },
       "$description": "无品牌普通商品图尺寸 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行"
@@ -207,7 +216,8 @@
       "$value": "52px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·带品牌商品图尺寸"
+          "label": "今日疯抢·带品牌商品图尺寸",
+          "provisional": true
         }
       },
       "$description": "带品牌商品图尺寸 52px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行"
@@ -217,7 +227,8 @@
       "$value": "16px",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·品牌行高度"
+          "label": "今日疯抢·品牌行高度",
+          "provisional": true
         }
       },
       "$description": "品牌行高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 112 行"
@@ -227,7 +238,8 @@
       "$value": "#808080",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·品牌文字颜色"
+          "label": "今日疯抢·品牌文字颜色",
+          "provisional": true
         }
       },
       "$description": "品牌文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 122 行"
@@ -237,7 +249,8 @@
       "$value": "#808080",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·副标题文字颜色"
+          "label": "今日疯抢·副标题文字颜色",
+          "provisional": true
         }
       },
       "$description": "副标题文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 234 行"
@@ -247,7 +260,8 @@
       "$value": "#1A1A1A",
       "$extensions": {
         "com.ddmc": {
-          "label": "今日疯抢·倒计时冒号颜色"
+          "label": "今日疯抢·倒计时冒号颜色",
+          "provisional": true
         }
       },
       "$description": "倒计时冒号颜色 #1A1A1A，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 213 行"

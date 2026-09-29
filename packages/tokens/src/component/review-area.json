@@ -102,7 +102,8 @@
       "$value": "4.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "评价区·星级间距"
+          "label": "评价区·星级间距",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 7：ddds「评价区」评价星级间距 4.5px（src/blocks/评价区/index.tsx 第 103 行）"

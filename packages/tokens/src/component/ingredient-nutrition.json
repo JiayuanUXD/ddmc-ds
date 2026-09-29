@@ -42,7 +42,8 @@
       "$value": "#FAFAFC",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·卡片底色"
+          "label": "营养成分·卡片底色",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」配料卡与营养表底色 #FAFAFC（src/blocks/配料营养/index.tsx 第 11 行）"
@@ -52,7 +53,8 @@
       "$value": "#F8F8F9",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·规格切换器底色"
+          "label": "营养成分·规格切换器底色",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器底色 #F8F8F9（src/blocks/配料营养/index.tsx 第 13 行）"
@@ -62,7 +64,8 @@
       "$value": "40px",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·表格渐隐遮罩宽度"
+          "label": "营养成分·表格渐隐遮罩宽度",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」表格右侧 40px 渐隐遮罩宽度（src/blocks/配料营养/index.tsx 第 85 行）"
@@ -72,7 +75,8 @@
       "$value": "13px",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·切换器外圆角"
+          "label": "营养成分·切换器外圆角",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器外框圆角 13px（src/blocks/配料营养/index.tsx 第 67 行）"
@@ -82,7 +86,8 @@
       "$value": "14px",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·切换器激活圆角"
+          "label": "营养成分·切换器激活圆角",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器选中项圆角 14px（src/blocks/配料营养/index.tsx 第 72 行）"
@@ -92,7 +97,8 @@
       "$value": "0.6px",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·首列右边框宽度"
+          "label": "营养成分·首列右边框宽度",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右侧分隔边框宽度 0.6px（src/blocks/配料营养/index.tsx 第 49 行）"
@@ -102,7 +108,8 @@
       "$value": "11px",
       "$extensions": {
         "com.ddmc": {
-          "label": "营养成分·首列右内边距"
+          "label": "营养成分·首列右内边距",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右内边距 11px（src/blocks/配料营养/index.tsx 第 48 行）"

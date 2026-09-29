@@ -5,7 +5,8 @@
       "$value": "90px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·左列名称宽度"
+          "label": "商品信息列表·左列名称宽度",
+          "provisional": true
         }
       },
       "$description": "商品信息列表左列参数名称宽度 90px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"
@@ -15,7 +16,8 @@
       "$value": "11px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·标题行下内边距"
+          "label": "商品信息列表·标题行下内边距",
+          "provisional": true
         }
       },
       "$description": "商品信息列表标题行下内边距 11px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 12 行"
@@ -25,7 +27,8 @@
       "$value": "9px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·行垂直内边距"
+          "label": "商品信息列表·行垂直内边距",
+          "provisional": true
         }
       },
       "$description": "商品信息列表行垂直内边距 9px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
@@ -35,7 +38,8 @@
       "$value": "8px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·带边框行底内边距"
+          "label": "商品信息列表·带边框行底内边距",
+          "provisional": true
         }
       },
       "$description": "商品信息列表带边框行底内边距 8px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
@@ -45,7 +49,8 @@
       "$value": "18px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·标题行高"
+          "label": "商品信息列表·标题行高",
+          "provisional": true
         }
       },
       "$description": "商品信息列表标题行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 13 行"
@@ -55,7 +60,8 @@
       "$value": "18px",
       "$extensions": {
         "com.ddmc": {
-          "label": "商品信息列表·标签行高"
+          "label": "商品信息列表·标签行高",
+          "provisional": true
         }
       },
       "$description": "商品信息列表标签行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"

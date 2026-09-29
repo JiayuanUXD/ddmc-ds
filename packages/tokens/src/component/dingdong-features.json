@@ -96,7 +96,8 @@
       "$value": "175px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·Logo宽度"
+          "label": "叮咚特色·Logo宽度",
+          "provisional": true
         }
       },
       "$description": "叮咚特色标题 Logo 宽度 175px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行"
@@ -106,7 +107,8 @@
       "$value": "26px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·Logo高度"
+          "label": "叮咚特色·Logo高度",
+          "provisional": true
         }
       },
       "$description": "叮咚特色标题 Logo 高度 26px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行"
@@ -116,7 +118,8 @@
       "$value": "18px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·活动入口按钮高度"
+          "label": "叮咚特色·活动入口按钮高度",
+          "provisional": true
         }
       },
       "$description": "活动入口按钮高度 18px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 33 行"
@@ -126,7 +129,8 @@
       "$value": "10.22px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·活动入口按钮圆角"
+          "label": "叮咚特色·活动入口按钮圆角",
+          "provisional": true
         }
       },
       "$description": "活动入口按钮圆角 10.22px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 32 行"
@@ -136,7 +140,8 @@
       "$value": "74px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片宽度"
+          "label": "叮咚特色·瓷片宽度",
+          "provisional": true
         }
       },
       "$description": "功能磁贴宽度 74px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行"
@@ -146,7 +151,8 @@
       "$value": "85px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片高度"
+          "label": "叮咚特色·瓷片高度",
+          "provisional": true
         }
       },
       "$description": "功能磁贴高度 85px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行"
@@ -156,7 +162,8 @@
       "$value": "9px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片圆角"
+          "label": "叮咚特色·瓷片圆角",
+          "provisional": true
         }
       },
       "$description": "功能磁贴圆角 9px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 60 行"
@@ -166,7 +173,8 @@
       "$value": "50px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片图片尺寸"
+          "label": "叮咚特色·瓷片图片尺寸",
+          "provisional": true
         }
       },
       "$description": "功能磁贴图片尺寸 50px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行"
@@ -176,7 +184,8 @@
       "$value": "4px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片图片圆角"
+          "label": "叮咚特色·瓷片图片圆角",
+          "provisional": true
         }
       },
       "$description": "功能磁贴图片圆角 4px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行"
@@ -186,7 +195,8 @@
       "$value": "60px",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片文案宽度"
+          "label": "叮咚特色·瓷片文案宽度",
+          "provisional": true
         }
       },
       "$description": "功能磁贴文案容器宽度 60px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 69 行"
@@ -196,7 +206,8 @@
       "$value": "#1A1A1A",
       "$extensions": {
         "com.ddmc": {
-          "label": "叮咚特色·瓷片文案颜色"
+          "label": "叮咚特色·瓷片文案颜色",
+          "provisional": true
         }
       },
       "$description": "功能磁贴文案颜色 #1A1A1A，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 67 行"

@@ -125,7 +125,8 @@
       "$value": "306px",
       "$extensions": {
         "com.ddmc": {
-          "label": "灵魂菜谱·菜谱卡宽度"
+          "label": "灵魂菜谱·菜谱卡宽度",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡宽度 306px（src/blocks/灵魂菜谱/index.tsx 第 45 行）"
@@ -135,7 +136,8 @@
       "$value": "230px",
       "$extensions": {
         "com.ddmc": {
-          "label": "灵魂菜谱·封面高度"
+          "label": "灵魂菜谱·封面高度",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡封面高度 230px（src/blocks/灵魂菜谱/index.tsx 第 46 行）"
@@ -145,7 +147,8 @@
       "$value": "98px",
       "$extensions": {
         "com.ddmc": {
-          "label": "灵魂菜谱·封面文字顶偏移"
+          "label": "灵魂菜谱·封面文字顶偏移",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「灵魂菜谱」封面艺术字顶偏移 98px（src/blocks/灵魂菜谱/index.tsx 第 50 行）"
@@ -155,7 +158,8 @@
       "$value": "28.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "灵魂菜谱·播放按钮尺寸"
+          "label": "灵魂菜谱·播放按钮尺寸",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「灵魂菜谱」视频播放按钮尺寸 28.5px（src/blocks/灵魂菜谱/index.tsx 第 54 行）"
@@ -165,7 +169,8 @@
       "$value": "0.6px",
       "$extensions": {
         "com.ddmc": {
-          "label": "灵魂菜谱·配图描边宽度"
+          "label": "灵魂菜谱·配图描边宽度",
+          "provisional": true
         }
       },
       "$description": "阶段 4 任务 8：ddds「灵魂菜谱」食材图描边宽度 0.6px（src/blocks/灵魂菜谱/index.tsx 第 59 行）"

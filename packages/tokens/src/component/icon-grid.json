@@ -5,7 +5,8 @@
       "$value": "rgba(255,255,255,0.97)",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·卡片背景色"
+          "label": "金刚位·卡片背景色",
+          "provisional": true
         }
       },
       "$description": "ddds「金刚位」宫格卡片背景，src/components/金刚位/金刚位.tsx 第 175 行"
@@ -15,7 +16,8 @@
       "$value": "48px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·标准图标尺寸"
+          "label": "金刚位·标准图标尺寸",
+          "provisional": true
         }
       },
       "$description": "金刚位标准图标尺寸（第 1-2 行），来自 ddds src/components/金刚位/金刚位.tsx"
@@ -25,7 +27,8 @@
       "$value": "38px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·小图标尺寸"
+          "label": "金刚位·小图标尺寸",
+          "provisional": true
         }
       },
       "$description": "金刚位小图标尺寸（第 3 行），来自 ddds src/components/金刚位/金刚位.tsx"
@@ -35,7 +38,8 @@
       "$value": "#FF3133",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标底色"
+          "label": "金刚位·角标底色",
+          "provisional": true
         }
       },
       "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -45,7 +49,8 @@
       "$value": "9px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标字号"
+          "label": "金刚位·角标字号",
+          "provisional": true
         }
       },
       "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -55,7 +60,8 @@
       "$value": "10px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标行高"
+          "label": "金刚位·角标行高",
+          "provisional": true
         }
       },
       "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -65,7 +71,8 @@
       "$value": "2.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标垂直内边距"
+          "label": "金刚位·角标垂直内边距",
+          "provisional": true
         }
       },
       "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -75,7 +82,8 @@
       "$value": "3px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标水平内边距"
+          "label": "金刚位·角标水平内边距",
+          "provisional": true
         }
       },
       "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -85,7 +93,8 @@
       "$value": "7.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标大圆角"
+          "label": "金刚位·角标大圆角",
+          "provisional": true
         }
       },
       "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -95,7 +104,8 @@
       "$value": "2px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·角标小圆角"
+          "label": "金刚位·角标小圆角",
+          "provisional": true
         }
       },
       "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -105,7 +115,8 @@
       "$value": "22px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·分页轨道宽度"
+          "label": "金刚位·分页轨道宽度",
+          "provisional": true
         }
       },
       "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -115,7 +126,8 @@
       "$value": "12.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·分页滑块宽度"
+          "label": "金刚位·分页滑块宽度",
+          "provisional": true
         }
       },
       "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -125,7 +137,8 @@
       "$value": "5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·分页指示器高度"
+          "label": "金刚位·分页指示器高度",
+          "provisional": true
         }
       },
       "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -135,7 +148,8 @@
       "$value": "#4D4D4D",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·标准标签文字颜色"
+          "label": "金刚位·标准标签文字颜色",
+          "provisional": true
         }
       },
       "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -145,7 +159,8 @@
       "$value": "#333333",
       "$extensions": {
         "com.ddmc": {
-          "label": "金刚位·小图标标签文字颜色"
+          "label": "金刚位·小图标标签文字颜色",
+          "provisional": true
         }
       },
       "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
@@ -165,7 +180,8 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·楼层背景渐变",
-          "angle": 180
+          "angle": 180,
+          "provisional": true
         }
       },
       "$description": "ddds「金刚位区」楼层背景渐变，src/blocks/金刚位区/index.tsx 第 24 行"

@@ -37,7 +37,8 @@
       "$value": "#FFFFFF",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·卡片内描边色"
+          "label": "品控溯源·卡片内描边色",
+          "provisional": true
         }
       },
       "$description": "品控溯源卡片 0.5px 白色内描边，来自 ddds src/blocks/品控溯源/index.tsx 第 61 行"
@@ -96,7 +97,8 @@
       "$value": "#21CC46",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·时间轴节点颜色"
+          "label": "品控溯源·时间轴节点颜色",
+          "provisional": true
         }
       },
       "$description": "品控溯源时间轴节点圆点与点线颜色 #21CC46，来自 ddds src/blocks/品控溯源/index.tsx 第 24、79 行"
@@ -106,7 +108,8 @@
       "$value": "5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·时间轴节点尺寸"
+          "label": "品控溯源·时间轴节点尺寸",
+          "provisional": true
         }
       },
       "$description": "品控溯源时间轴节点圆点尺寸 5px，来自 ddds src/blocks/品控溯源/index.tsx 第 79 行"
@@ -116,7 +119,8 @@
       "$value": "0.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·时间轴虚线高度"
+          "label": "品控溯源·时间轴虚线高度",
+          "provisional": true
         }
       },
       "$description": "品控溯源时间轴点线高度 0.5px，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行"
@@ -126,7 +130,8 @@
       "$value": 0.6,
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·时间轴虚线透明度"
+          "label": "品控溯源·时间轴虚线透明度",
+          "provisional": true
         }
       },
       "$description": "品控溯源时间轴点线不透明度 0.6，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行"
@@ -136,7 +141,8 @@
       "$value": "15.75px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌外框宽度"
+          "label": "品控溯源·盾牌外框宽度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌图标外框宽度 15.75px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行"
@@ -146,7 +152,8 @@
       "$value": "18px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌外框高度"
+          "label": "品控溯源·盾牌外框高度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌图标外框高度 18px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行"
@@ -156,7 +163,8 @@
       "$value": "1.13px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌主体左偏移"
+          "label": "品控溯源·盾牌主体左偏移",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌主体左偏移 1.13px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行"
@@ -166,7 +174,8 @@
       "$value": "1.13px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌主体顶偏移"
+          "label": "品控溯源·盾牌主体顶偏移",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌主体顶偏移 1.13px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行"
@@ -176,7 +185,8 @@
       "$value": "13.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌主体宽度"
+          "label": "品控溯源·盾牌主体宽度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌主体宽度 13.5px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行"
@@ -186,7 +196,8 @@
       "$value": "15.75px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌主体高度"
+          "label": "品控溯源·盾牌主体高度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌主体高度 15.75px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行"
@@ -196,7 +207,8 @@
       "$value": "1.21px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌高光顶偏移"
+          "label": "品控溯源·盾牌高光顶偏移",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌高光顶偏移 1.21px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行"
@@ -206,7 +218,8 @@
       "$value": "8.682px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌高光宽度"
+          "label": "品控溯源·盾牌高光宽度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌高光宽度 8.682px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行"
@@ -216,7 +229,8 @@
       "$value": "13.521px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌高光高度"
+          "label": "品控溯源·盾牌高光高度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌高光高度 13.521px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行"
@@ -226,7 +240,8 @@
       "$value": "4.96px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌对勾左偏移"
+          "label": "品控溯源·盾牌对勾左偏移",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌对勾左偏移 4.96px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行"
@@ -236,7 +251,8 @@
       "$value": "5.84px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌对勾顶偏移"
+          "label": "品控溯源·盾牌对勾顶偏移",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌对勾顶偏移 5.84px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行"
@@ -246,7 +262,8 @@
       "$value": "6.672px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌对勾宽度"
+          "label": "品控溯源·盾牌对勾宽度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌对勾宽度 6.672px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行"
@@ -256,7 +273,8 @@
       "$value": "5.969px",
       "$extensions": {
         "com.ddmc": {
-          "label": "品控溯源·盾牌对勾高度"
+          "label": "品控溯源·盾牌对勾高度",
+          "provisional": true
         }
       },
       "$description": "品控溯源盾牌对勾高度 5.969px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行"

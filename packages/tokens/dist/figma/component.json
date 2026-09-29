@@ -597,7 +597,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/activity-button-height"
         }
       }
@@ -609,7 +609,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/activity-button-radius"
         }
       }
@@ -621,7 +621,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/logo-height"
         }
       }
@@ -633,7 +633,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/logo-width"
         }
       }
@@ -645,7 +645,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-height"
         }
       }
@@ -657,7 +657,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-image-radius"
         }
       }
@@ -669,7 +669,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-image-size"
         }
       }
@@ -681,7 +681,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-label-width"
         }
       }
@@ -693,7 +693,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-radius"
         }
       }
@@ -705,7 +705,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-text-color"
         }
       }
@@ -717,7 +717,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "dingdong-features/tile-width"
         }
       }
@@ -865,7 +865,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·答标签垂直内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "faq/answer-tag-padding-y"
         }
       }
@@ -877,7 +877,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·问答卡片底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "faq/card-bg"
         }
       }
@@ -889,7 +889,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·提问角标底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "faq/question-tag-bg"
         }
       }
@@ -955,7 +955,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-bg"
         }
       }
@@ -967,7 +967,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标字号",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-font-size"
         }
       }
@@ -979,7 +979,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标行高",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-line-height"
         }
       }
@@ -991,7 +991,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标水平内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-padding-x"
         }
       }
@@ -1003,7 +1003,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标垂直内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-padding-y"
         }
       }
@@ -1015,7 +1015,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标大圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-radius-round"
         }
       }
@@ -1027,7 +1027,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标小圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/badge-radius-sharp"
         }
       }
@@ -1039,7 +1039,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·卡片背景色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/card-bg"
         }
       }
@@ -1051,7 +1051,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页指示器高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/indicator-height"
         }
       }
@@ -1063,7 +1063,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页滑块宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/indicator-pill-width"
         }
       }
@@ -1075,7 +1075,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页轨道宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/indicator-track-width"
         }
       }
@@ -1087,7 +1087,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标标签文字颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/label-color-small"
         }
       }
@@ -1099,7 +1099,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/label-color-standard"
         }
       }
@@ -1111,7 +1111,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/small-icon-size"
         }
       }
@@ -1123,7 +1123,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准图标尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "icon-grid/standard-icon-size"
         }
       }
@@ -1211,7 +1211,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·卡片底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/card-bg"
         }
       }
@@ -1223,7 +1223,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·首列右边框宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/first-col-border-width"
         }
       }
@@ -1235,7 +1235,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器激活圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/switcher-active-radius"
         }
       }
@@ -1247,7 +1247,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·规格切换器底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/switcher-bg"
         }
       }
@@ -1259,7 +1259,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器外圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/switcher-radius"
         }
       }
@@ -1271,7 +1271,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·表格渐隐遮罩宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/table-fade-width"
         }
       }
@@ -1283,7 +1283,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·首列右内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "ingredient-nutrition/table-first-col-padding-right"
         }
       }
@@ -2561,7 +2561,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标题行下内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/header-padding-bottom"
         }
       }
@@ -2573,7 +2573,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标签行高",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/label-line-height"
         }
       }
@@ -2585,7 +2585,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·左列名称宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/label-width"
         }
       }
@@ -2597,7 +2597,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·带边框行底内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/row-padding-bottom-with-border"
         }
       }
@@ -2609,7 +2609,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·行垂直内边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/row-padding-y"
         }
       }
@@ -2621,7 +2621,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标题行高",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "product-info-list/title-line-height"
         }
       }
@@ -2845,7 +2845,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·卡片内描边色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/card-border-color"
         }
       }
@@ -2857,7 +2857,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌主体高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-body-height"
         }
       }
@@ -2869,7 +2869,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌主体左偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-body-left"
         }
       }
@@ -2881,7 +2881,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌主体顶偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-body-top"
         }
       }
@@ -2893,7 +2893,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌主体宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-body-width"
         }
       }
@@ -2905,7 +2905,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌对勾高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-check-height"
         }
       }
@@ -2917,7 +2917,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌对勾左偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-check-left"
         }
       }
@@ -2929,7 +2929,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌对勾顶偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-check-top"
         }
       }
@@ -2941,7 +2941,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌对勾宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-check-width"
         }
       }
@@ -2953,7 +2953,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌外框高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-height"
         }
       }
@@ -2965,7 +2965,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌高光高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-highlight-height"
         }
       }
@@ -2977,7 +2977,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌高光顶偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-highlight-top"
         }
       }
@@ -2989,7 +2989,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌高光宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-highlight-width"
         }
       }
@@ -3001,7 +3001,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌外框宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/shield-width"
         }
       }
@@ -3013,7 +3013,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴节点颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/timeline-dot-color"
         }
       }
@@ -3025,7 +3025,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴节点尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/timeline-dot-size"
         }
       }
@@ -3037,7 +3037,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴虚线高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/timeline-line-height"
         }
       }
@@ -3049,7 +3049,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴虚线透明度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "quality-traceability/timeline-line-opacity"
         }
       }
@@ -3161,7 +3161,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·星级间距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "review-area/star-gap"
         }
       }
@@ -3175,7 +3175,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·AI字形高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/ai-glyph-height"
         }
       }
@@ -3187,7 +3187,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·AI字形左边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/ai-glyph-left"
         }
       }
@@ -3199,7 +3199,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·AI字形上边距",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/ai-glyph-top"
         }
       }
@@ -3211,7 +3211,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·AI字形宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/ai-glyph-width"
         }
       }
@@ -3223,7 +3223,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮底色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/btn-bg"
         }
       }
@@ -3235,7 +3235,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/btn-height"
         }
       }
@@ -3247,7 +3247,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/btn-radius"
         }
       }
@@ -3259,7 +3259,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/btn-width"
         }
       }
@@ -3295,7 +3295,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·容器高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "search-bar/input-height"
         }
       }
@@ -3435,7 +3435,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·菜谱卡宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "soul-recipe/card-width"
         }
       }
@@ -3471,7 +3471,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "soul-recipe/cover-height"
         }
       }
@@ -3483,7 +3483,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面文字顶偏移",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "soul-recipe/cover-text-top"
         }
       }
@@ -3507,7 +3507,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·配图描边宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "soul-recipe/image-border-width"
         }
       }
@@ -3531,7 +3531,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·播放按钮尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "soul-recipe/play-icon-size"
         }
       }
@@ -4037,7 +4037,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌文字颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/brand-text-color"
         }
       }
@@ -4049,7 +4049,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/countdown-digit-height"
         }
       }
@@ -4061,7 +4061,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框圆角",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/countdown-digit-radius"
         }
       }
@@ -4073,7 +4073,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/countdown-digit-width"
         }
       }
@@ -4085,7 +4085,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌按钮高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/flip-btn-height"
         }
       }
@@ -4097,7 +4097,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌按钮宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/flip-btn-width"
         }
       }
@@ -4109,7 +4109,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡图片高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/flip-card-image-height"
         }
       }
@@ -4121,7 +4121,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡图片宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/flip-card-image-width"
         }
       }
@@ -4133,7 +4133,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡宽度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/flip-card-width"
         }
       }
@@ -4145,7 +4145,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌行高度",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/item-brand-height"
         }
       }
@@ -4157,7 +4157,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·普通商品图尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/item-image-size"
         }
       }
@@ -4169,7 +4169,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·带品牌商品图尺寸",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/item-image-size-with-brand"
         }
       }
@@ -4205,7 +4205,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时冒号颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/separator-color"
         }
       }
@@ -4217,7 +4217,7 @@
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·副标题文字颜色",
-          "provisional": false,
+          "provisional": true,
           "figmaPath": "today-frenzy/subtitle-text-color"
         }
       }
