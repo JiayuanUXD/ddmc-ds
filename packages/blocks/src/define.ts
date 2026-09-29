@@ -149,6 +149,19 @@ export interface TemplateMarkers {
   'data-ddmc-version': string
 }
 
+/** 骨架实例在页面里的运行时上下文。与 `BlockContext<E>` 同构（阶段 4–5 修复波 Track 7.2：
+ * 评审 M 清单指出骨架的 `emit`/`handler` 一直写成 `(event: string)`，等于骨架事件也没有按契约推导
+ * 类型——`ctx.handler('tabChang')` 这种拼错的事件名在骨架里是合法的，只在运行时静默失效）；差别只有
+ * `markers`（只在 `defineTemplate` 内部注入给骨架自己的 render）与 `closeOverlay`（浮层骨架用）。 */
+export interface TemplateContext<E extends readonly ContractEvent[] = readonly ContractEvent[]> {
+  closeOverlay?: () => void
+  /** 触发一个骨架事件（如 primary 的 `tabChange`、secondary 的 `back`/`cart`/`share`）；事件名必须是
+   * 契约 events 里声明过的名字，有 payload 时必须传、没有 payload 时不能传。 */
+  emit?: <K extends EventNames<E>>(event: K, ...args: EventArgs<E, K>) => void
+  /** 只在页面配置给这个事件绑定了动作时返回回调，否则 `undefined`（同 `BlockContext.handler`）。 */
+  handler?: <K extends EventNames<E>>(event: K) => ((...args: EventArgs<E, K>) => void) | undefined
+}
+
 export interface TemplateDef<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly []>
   extends Omit<ContractDef<S>, 'layer' | 'events'> {
   /** 骨架提供的插槽名，如 secondary: ['content', 'footer']；sheet: ['content'] */
@@ -160,16 +173,7 @@ export interface TemplateDef<S extends ZodRawShape, E extends readonly ContractE
    * portal 的 ui 组件，需要那个组件本身支持转发 data-* 属性，spread 给它）。
    * `emit` 与 `handler` 由页面渲染器注入，用于骨架级事件分发（如标题栏返回、购物车、分享）。
    */
-  render: (
-    props: import('zod').infer<ZodObject<S>>,
-    slots: Record<string, ReactNode>,
-    ctx: {
-      closeOverlay?: () => void
-      markers: TemplateMarkers
-      emit?: (event: string, payload?: unknown) => void
-      handler?: (event: string) => ((payload?: unknown) => void) | undefined
-    },
-  ) => ReactNode
+  render: (props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: TemplateContext<E> & { markers: TemplateMarkers }) => ReactNode
 }
 
 /** 骨架契约：Contract 加上 slots，不含 render */
@@ -189,15 +193,7 @@ export type TemplateContract<S extends ZodRawShape, E extends readonly ContractE
  * `Record<string, Template<any>>`，需要放进一堆具体 props 形状互不相同的骨架。
  */
 export type Template<S extends ZodRawShape, E extends readonly ContractEvent[] = readonly ContractEvent[]> = TemplateContract<S, E> & {
-  render(
-    props: import('zod').infer<ZodObject<S>>,
-    slots: Record<string, ReactNode>,
-    ctx: {
-      closeOverlay?: () => void
-      emit?: (event: string, payload?: unknown) => void
-      handler?: (event: string) => ((payload?: unknown) => void) | undefined
-    },
-  ): ReactNode
+  render(props: import('zod').infer<ZodObject<S>>, slots: Record<string, ReactNode>, ctx: TemplateContext<E>): ReactNode
 }
 
 /** 只生成骨架契约（不含 render），供 defineTemplate 与 `contracts.ts` 共用，理由同 defineBlockContract */
