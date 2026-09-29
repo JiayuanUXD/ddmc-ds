@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { CartButton, Icon } from '@ddmc-ds/ui'
+import { CartButton, Icon, OptionalPressable, type BadgeData } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { splitPrice } from '../price/Price.js'
 import { productCardMeta } from './product-card.meta.js'
@@ -15,15 +15,19 @@ import tagFrenzyPriceSvg from './assets/tag-frenzy-price.svg'
 export type ProductCardLayout = 'single-col' | 'double-col' | 'three-col' | 'swimlane' | 'new-user'
 
 export type MarketingTagType =
-  | '绿色底'
-  | '粉红底'
-  | '橙色底'
-  | '蓝色底'
-  | '省'
-  | '折'
-  | '绿卡返现'
-  | '近N天低价'
-  | '疯抢专享价'
+  | 'green'
+  | 'pink'
+  | 'orange'
+  | 'blue'
+  | 'save'
+  | 'discount'
+  | 'green-card-cashback'
+  | 'low-price'
+  | 'frenzy-price'
+
+/** 分段标签（save/discount）左侧那个中文单字：显示名与标识符分开（总体方案 D8：代码用英文、中文作显示名，
+ * 见 `docs/conventions/naming.md`）。对外 API 只认英文枚举，中文只在渲染这一处出现。 */
+const SEGMENT_TAG_CHAR: Record<'save' | 'discount', string> = { save: '省', discount: '折' }
 
 export interface MarketingTag {
   type: MarketingTagType
@@ -57,8 +61,8 @@ export interface ProductCardProps {
   outOfStock?: boolean
   /** 缺货状态提示文案，默认 "缺货公告" */
   outOfStockText?: string
-  /** 购物车加购数量角标 */
-  cartBadge?: number
+  /** 加购数量角标（CONVENTIONS §7：与 Badge 共用的数据形状） */
+  badge?: BadgeData
   /** 点击卡片整体 */
   onPress?: (payload: { title: string; price: string }) => void
   /** 点击加购按钮 */
@@ -170,22 +174,22 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
   const renderTag = (tag: MarketingTag, i: number) => {
     // 单色底标签（绿/粉/橙/蓝）
     const solidBgConfig = {
-      '绿色底': {
+      green: {
         bg: vars.color.status.successSubtle,
         border: vars.color.status.successBorder,
         text: vars.color.status.success,
       },
-      '粉红底': {
+      pink: {
         bg: vars.color.status.errorSubtle,
         border: vars.color.status.errorBorder,
         text: vars.color.status.error,
       },
-      '橙色底': {
+      orange: {
         bg: vars.productCard.tagOrangeBg,
         border: vars.productCard.tagOrangeBorder,
         text: vars.productCard.tagOrangeText,
       },
-      '蓝色底': {
+      blue: {
         bg: vars.productCard.tagBlueBg,
         border: vars.productCard.tagBlueBorder,
         text: vars.productCard.tagBlueText,
@@ -223,7 +227,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
     }
 
     // 分段标签（省 / 折）
-    if (tag.type === '省' || tag.type === '折') {
+    if (tag.type === 'save' || tag.type === 'discount') {
       return (
         <div key={i} className="flex shrink-0 items-center">
           <div
@@ -245,7 +249,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
                 textAlign: 'center',
               }}
             >
-              {tag.type}
+              {SEGMENT_TAG_CHAR[tag.type]}
             </span>
           </div>
           <div
@@ -276,7 +280,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
     }
 
     // 绿卡返现
-    if (tag.type === '绿卡返现') {
+    if (tag.type === 'green-card-cashback') {
       return (
         <div key={i} className="flex shrink-0 items-center">
           <div
@@ -326,7 +330,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
     }
 
     // 近N天低价
-    if (tag.type === '近N天低价') {
+    if (tag.type === 'low-price') {
       return (
         <div
           key={i}
@@ -368,7 +372,7 @@ function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingTag[]; s
     }
 
     // 疯抢专享价
-    if (tag.type === '疯抢专享价') {
+    if (tag.type === 'frenzy-price') {
       return (
         <div
           key={i}
@@ -605,7 +609,7 @@ export function ProductCard({
   star = false,
   outOfStock = false,
   outOfStockText = '缺货公告',
-  cartBadge,
+  badge,
   onPress,
   onCartPress,
   className = '',
@@ -626,22 +630,11 @@ export function ProductCard({
     return (
       <div
         {...markers}
-        className={`flex items-start overflow-hidden ${className}`.trim()}
-        onClick={onPress ? handleCardClick : undefined}
-        role={onPress ? 'button' : undefined}
-        tabIndex={onPress ? 0 : undefined}
-        onKeyDown={
-          onPress
-            ? (e) => {
-                if (e.key === 'Enter') handleCardClick()
-              }
-            : undefined
-        }
+        className={`relative isolate flex items-start overflow-hidden ${className}`.trim()}
         style={{
           backgroundColor: vars.color.bg.card,
           gap: vars.space['9'],
           padding: vars.space['9'],
-          cursor: onPress ? 'pointer' : undefined,
           ...style,
         }}
       >
@@ -697,22 +690,35 @@ export function ProductCard({
           <div className="mt-auto flex flex-col" style={{ gap: vars.space['3'] }}>
             <div className="flex items-center justify-between">
               <LargePrice value={price} unit={unit} />
-              <div
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => e.stopPropagation()}
-              >
+              <div className="relative z-sticky">
                 <CartButton
                   size="large"
                   state={outOfStock ? 'out-of-stock' : 'default'}
                   disabled={outOfStock}
-                  badge={cartBadge !== undefined ? { count: cartBadge } : undefined}
-                  onPress={outOfStock ? undefined : handleCartClick}
+                  badge={badge}
+                  onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
                 />
               </div>
             </div>
             {rankBanner && <RankBanner text={rankBanner} />}
           </div>
         </div>
+      {/* 整卡点击热区（P1-R11 / CONVENTIONS §4、C4）：铺满卡片的透明按钮，作为根节点的最后一个
+          子节点盖在整个卡片之上；加购按钮用更高的层级（z-sticky，根节点的 isolate 保证不外溢）抬出来——
+          两者是兄弟节点，不形成控件嵌套。onPress 缺席时整块不渲染，不会留下"点了没反应"的可聚焦控件。 */}
+      {onPress && (
+        <OptionalPressable
+          aria-label={`${title} 查看商品详情`}
+          onPress={handleCardClick}
+          className="absolute inset-0 z-base"
+          style={{
+            cursor: 'pointer',
+            padding: vars.space['0'],
+            border: 'none',
+            background: 'transparent',
+          }}
+        />
+      )}
       </div>
     )
   }
@@ -722,21 +728,10 @@ export function ProductCard({
     return (
       <div
         {...markers}
-        className={`flex flex-col overflow-hidden ${className}`.trim()}
-        onClick={onPress ? handleCardClick : undefined}
-        role={onPress ? 'button' : undefined}
-        tabIndex={onPress ? 0 : undefined}
-        onKeyDown={
-          onPress
-            ? (e) => {
-                if (e.key === 'Enter') handleCardClick()
-              }
-            : undefined
-        }
+        className={`relative isolate flex flex-col overflow-hidden ${className}`.trim()}
         style={{
           backgroundColor: vars.color.bg.card,
           borderRadius: vars.radius['12'],
-          cursor: onPress ? 'pointer' : undefined,
           ...style,
         }}
       >
@@ -788,22 +783,35 @@ export function ProductCard({
           <div className="flex flex-col" style={{ gap: vars.space['3'] }}>
             <div className="flex items-center justify-between">
               <LargePrice value={price} unit={unit} />
-              <div
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => e.stopPropagation()}
-              >
+              <div className="relative z-sticky">
                 <CartButton
                   size="large"
                   state={outOfStock ? 'out-of-stock' : 'default'}
                   disabled={outOfStock}
-                  badge={cartBadge !== undefined ? { count: cartBadge } : undefined}
-                  onPress={outOfStock ? undefined : handleCartClick}
+                  badge={badge}
+                  onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
                 />
               </div>
             </div>
             {rankBanner && <RankBanner text={rankBanner} />}
           </div>
         </div>
+      {/* 整卡点击热区（P1-R11 / CONVENTIONS §4、C4）：铺满卡片的透明按钮，作为根节点的最后一个
+          子节点盖在整个卡片之上；加购按钮用更高的层级（z-sticky，根节点的 isolate 保证不外溢）抬出来——
+          两者是兄弟节点，不形成控件嵌套。onPress 缺席时整块不渲染，不会留下"点了没反应"的可聚焦控件。 */}
+      {onPress && (
+        <OptionalPressable
+          aria-label={`${title} 查看商品详情`}
+          onPress={handleCardClick}
+          className="absolute inset-0 z-base"
+          style={{
+            cursor: 'pointer',
+            padding: vars.space['0'],
+            border: 'none',
+            background: 'transparent',
+          }}
+        />
+      )}
       </div>
     )
   }
@@ -813,21 +821,10 @@ export function ProductCard({
     return (
       <div
         {...markers}
-        className={`flex flex-col overflow-hidden ${className}`.trim()}
-        onClick={onPress ? handleCardClick : undefined}
-        role={onPress ? 'button' : undefined}
-        tabIndex={onPress ? 0 : undefined}
-        onKeyDown={
-          onPress
-            ? (e) => {
-                if (e.key === 'Enter') handleCardClick()
-              }
-            : undefined
-        }
+        className={`relative isolate flex flex-col overflow-hidden ${className}`.trim()}
         style={{
           backgroundColor: vars.color.bg.card,
           borderRadius: vars.radius['6'],
-          cursor: onPress ? 'pointer' : undefined,
           ...style,
         }}
       >
@@ -852,20 +849,33 @@ export function ProductCard({
           {mktTags.length > 0 && <MarketingTagRow tags={mktTags} />}
           <div className="mt-auto flex items-center justify-between">
             <PriceWithOrigin value={price} unit={unit} originPrice={originPrice} />
-            <div
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
+            <div className="relative z-sticky">
               <CartButton
                 size="medium"
                 state={outOfStock ? 'out-of-stock' : 'default'}
                 disabled={outOfStock}
-                badge={cartBadge !== undefined ? { count: cartBadge } : undefined}
-                onPress={outOfStock ? undefined : handleCartClick}
+                badge={badge}
+                onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
               />
             </div>
           </div>
         </div>
+      {/* 整卡点击热区（P1-R11 / CONVENTIONS §4、C4）：铺满卡片的透明按钮，作为根节点的最后一个
+          子节点盖在整个卡片之上；加购按钮用更高的层级（z-sticky，根节点的 isolate 保证不外溢）抬出来——
+          两者是兄弟节点，不形成控件嵌套。onPress 缺席时整块不渲染，不会留下"点了没反应"的可聚焦控件。 */}
+      {onPress && (
+        <OptionalPressable
+          aria-label={`${title} 查看商品详情`}
+          onPress={handleCardClick}
+          className="absolute inset-0 z-base"
+          style={{
+            cursor: 'pointer',
+            padding: vars.space['0'],
+            border: 'none',
+            background: 'transparent',
+          }}
+        />
+      )}
       </div>
     )
   }
@@ -875,21 +885,10 @@ export function ProductCard({
     return (
       <div
         {...markers}
-        className={`flex flex-col overflow-hidden ${className}`.trim()}
-        onClick={onPress ? handleCardClick : undefined}
-        role={onPress ? 'button' : undefined}
-        tabIndex={onPress ? 0 : undefined}
-        onKeyDown={
-          onPress
-            ? (e) => {
-                if (e.key === 'Enter') handleCardClick()
-              }
-            : undefined
-        }
+        className={`relative isolate flex flex-col overflow-hidden ${className}`.trim()}
         style={{
           backgroundColor: vars.color.bg.card,
           borderRadius: vars.radius['6'],
-          cursor: onPress ? 'pointer' : undefined,
           ...style,
         }}
       >
@@ -924,20 +923,33 @@ export function ProductCard({
           <TitleRow title={title} maxLines={1} />
           <div className="mt-auto flex items-center justify-between">
             <PriceWithOrigin value={price} unit={unit} originPrice={originPrice} />
-            <div
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
+            <div className="relative z-sticky">
               <CartButton
                 size="medium"
                 state={outOfStock ? 'out-of-stock' : 'default'}
                 disabled={outOfStock}
-                badge={cartBadge !== undefined ? { count: cartBadge } : undefined}
-                onPress={outOfStock ? undefined : handleCartClick}
+                badge={badge}
+                onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
               />
             </div>
           </div>
         </div>
+      {/* 整卡点击热区（P1-R11 / CONVENTIONS §4、C4）：铺满卡片的透明按钮，作为根节点的最后一个
+          子节点盖在整个卡片之上；加购按钮用更高的层级（z-sticky，根节点的 isolate 保证不外溢）抬出来——
+          两者是兄弟节点，不形成控件嵌套。onPress 缺席时整块不渲染，不会留下"点了没反应"的可聚焦控件。 */}
+      {onPress && (
+        <OptionalPressable
+          aria-label={`${title} 查看商品详情`}
+          onPress={handleCardClick}
+          className="absolute inset-0 z-base"
+          style={{
+            cursor: 'pointer',
+            padding: vars.space['0'],
+            border: 'none',
+            background: 'transparent',
+          }}
+        />
+      )}
       </div>
     )
   }
@@ -946,23 +958,12 @@ export function ProductCard({
   return (
     <div
       {...markers}
-      className={`flex flex-col overflow-hidden ${className}`.trim()}
-      onClick={onPress ? handleCardClick : undefined}
-      role={onPress ? 'button' : undefined}
-      tabIndex={onPress ? 0 : undefined}
-      onKeyDown={
-        onPress
-          ? (e) => {
-              if (e.key === 'Enter') handleCardClick()
-            }
-          : undefined
-      }
+      className={`relative isolate flex flex-col overflow-hidden ${className}`.trim()}
       style={{
         width: vars.productCard.threeColWidth,
         minHeight: vars.productCard.threeColMinHeight,
         backgroundColor: vars.color.bg.card,
         borderRadius: vars.radius['6'],
-        cursor: onPress ? 'pointer' : undefined,
         ...style,
       }}
     >
@@ -987,20 +988,33 @@ export function ProductCard({
         {mktTags.length > 0 && <MarketingTagRow tags={mktTags} />}
         <div className="flex items-center justify-between">
           <SmallPrice value={price} unit={unit} />
-          <div
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
+          <div className="relative z-sticky">
             <CartButton
               size="large"
               state={outOfStock ? 'out-of-stock' : 'default'}
               disabled={outOfStock}
-              badge={cartBadge !== undefined ? { count: cartBadge } : undefined}
-              onPress={outOfStock ? undefined : handleCartClick}
+              badge={badge}
+              onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
             />
           </div>
         </div>
       </div>
+    {/* 整卡点击热区（P1-R11 / CONVENTIONS §4、C4）：铺满卡片的透明按钮，作为根节点的最后一个
+        子节点盖在整个卡片之上；加购按钮用更高的层级（z-sticky，根节点的 isolate 保证不外溢）抬出来——
+        两者是兄弟节点，不形成控件嵌套。onPress 缺席时整块不渲染，不会留下"点了没反应"的可聚焦控件。 */}
+    {onPress && (
+      <OptionalPressable
+        aria-label={`${title} 查看商品详情`}
+        onPress={handleCardClick}
+        className="absolute inset-0 z-base"
+        style={{
+          cursor: 'pointer',
+          padding: vars.space['0'],
+          border: 'none',
+          background: 'transparent',
+        }}
+      />
+    )}
     </div>
   )
 }

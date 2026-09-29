@@ -27,7 +27,7 @@ export const homeIconGridBlock = defineBlock({
           columns={props.columns}
           activePage={props.activePage}
           totalPages={props.totalPages}
-          onItemPress={itemPress && ((payload) => itemPress(payload))}
+          onSelect={itemPress && ((payload) => itemPress(payload))}
           style={{
             backgroundColor: 'transparent',
             borderRadius: vars.radius['0'],

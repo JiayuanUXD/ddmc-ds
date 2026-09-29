@@ -7,7 +7,7 @@ export const demos: Demo[] = [
     label: '默认态（含 AI 入口）',
     render: () => (
       <div style={{ width: 375, padding: '8px 0', background: 'linear-gradient(180deg, #E8F5E9 0%, #F5F5F5 100%)' }}>
-        <SearchBar hotword="有机鸡蛋" onSearch={() => {}} onScan={() => {}} onAiPress={() => {}} />
+        <SearchBar hotword="有机鸡蛋" onSearch={() => {}} onScanPress={() => {}} onAiPress={() => {}} />
       </div>
     ),
   },
@@ -16,7 +16,7 @@ export const demos: Demo[] = [
     label: '无 AI 入口',
     render: () => (
       <div style={{ width: 375, padding: '8px 0', background: 'linear-gradient(180deg, #E8F5E9 0%, #F5F5F5 100%)' }}>
-        <SearchBar hotword="日日鲜草莓" showAi={false} onSearch={() => {}} onScan={() => {}} />
+        <SearchBar hotword="日日鲜草莓" showAi={false} onSearch={() => {}} onScanPress={() => {}} />
       </div>
     ),
   },

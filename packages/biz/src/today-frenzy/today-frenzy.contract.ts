@@ -33,9 +33,14 @@ export const todayFrenzyContract = defineContract({
     products: z.array(frenzyProductSchema).default([]).meta({ label: '商品列表', description: '横向疯抢商品数组' }),
   }),
   callbacks: [
-    { name: 'onMoreClick', label: '更多点击回调', description: '点击右侧副标题/更多入口触发' },
-    { name: 'onFlipClick', label: '翻牌点击回调', description: '点击去翻牌按钮触发' },
-    { name: 'onProductPress', label: '商品点击回调', description: '点击某个商品触发' },
+    { name: 'onMorePress', label: '更多点击回调', description: '点击右侧副标题/更多入口触发；无载荷（CONVENTIONS §2：次要点击目标用 on<Target>Press）' },
+    { name: 'onFlipPress', label: '翻牌点击回调', description: '点击去翻牌按钮触发；无载荷' },
+    {
+      name: 'onSelect',
+      label: '商品选中回调',
+      description: '点击某个商品触发，载荷是被点商品在 products 里的下标 key（CONVENTIONS §2：一组条目里选中某一项用 onSelect）',
+      payload: z.object({ key: z.string() }),
+    },
   ],
   variants: [
     {

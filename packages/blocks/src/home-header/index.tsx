@@ -35,7 +35,7 @@ export const homeHeaderBlock = defineBlock({
           hotword={props.hotword}
           showAi={props.showAi}
           onSearch={search ? (p) => search(p) : undefined}
-          onScan={scan ? () => scan({}) : undefined}
+          onScanPress={scan ? () => scan({}) : undefined}
           onAiPress={aiPress ? () => aiPress({}) : undefined}
         />
       </div>

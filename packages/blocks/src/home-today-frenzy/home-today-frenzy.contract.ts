@@ -33,9 +33,9 @@ export const homeTodayFrenzyDef = blockDef({
   props: homeTodayFrenzyProps,
   slots: ['content'],
   events: [
-    { name: 'moreClick', label: '点击更多/预告', payload: z.object({}) },
-    { name: 'flipClick', label: '点击去翻牌', payload: z.object({}) },
-    { name: 'productPress', label: '点击商品', payload: z.object({ price: z.string() }) },
+    { name: 'morePress', label: '点击更多/预告' },
+    { name: 'flipPress', label: '点击去翻牌' },
+    { name: 'select', label: '选中商品', payload: z.object({ key: z.string() }) },
   ],
   variants: [
     {

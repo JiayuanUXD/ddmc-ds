@@ -18,7 +18,7 @@ export const demos: Demo[] = [
               unit: '/把',
               benefitPoint: '叮咚基地｜当日采摘',
               image: placeholderImage('茼蒿', 300, 300),
-              mktTags: [{ type: '绿色底', text: '今日达' }],
+              mktTags: [{ type: 'green', text: '今日达' }],
             },
             {
               id: '2',
@@ -27,7 +27,7 @@ export const demos: Demo[] = [
               unit: '/盒',
               benefitPoint: '乳山产地｜全批次检测',
               image: placeholderImage('生蚝', 300, 300),
-              mktTags: [{ type: '近N天低价', text: '近14天低价' }],
+              mktTags: [{ type: 'low-price', text: '近14天低价' }],
             },
           ],
         },

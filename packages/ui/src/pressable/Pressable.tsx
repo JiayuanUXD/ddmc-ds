@@ -28,6 +28,12 @@ const markers = componentMarkers(pressableMeta)
  * 标记覆盖 `Pressable` 自己的默认值，最终渲染的是调用方组件自己的观测标记，不是 `Pressable` 的。
  * `type`/`disabled`/`onClick`/`aria-label`/`className`/`style` 都是 `Pressable` 自己控制的，
  * 排在 `rest` 后面展开，不会被意外覆盖。
+ *
+ * `onClick` 包一层箭头函数而不是直接传 `onPress`：React 会把原生 click 事件作为第一个实参传给处理函数，
+ * 直接透传会让调用方的 `onPress()`（CONVENTIONS §1：回调"不是没有载荷，就是恰好一个 plain object"）
+ * 在运行时收到一个 SyntheticBaseEvent —— 类型签名说没有参数、实际却有一个，按实参逐项比较的断言
+ * （`toHaveBeenCalledWith()`）会当场失败。阶段 4–5 修复波 Track 3 在 TodayFrenzy/SearchBar/
+ * DingdongFeatures 的测试里实测到这一点。
  */
 export function Pressable({ onPress, disabled = false, 'aria-label': ariaLabel, className, style, children, ...rest }: PressableProps) {
   return (
@@ -36,7 +42,7 @@ export function Pressable({ onPress, disabled = false, 'aria-label': ariaLabel, 
       {...rest}
       type="button"
       disabled={disabled}
-      onClick={disabled ? undefined : onPress}
+      onClick={disabled ? undefined : () => onPress?.()}
       aria-label={ariaLabel}
       className={className}
       style={style}
@@ -46,7 +52,8 @@ export function Pressable({ onPress, disabled = false, 'aria-label': ariaLabel, 
   )
 }
 
-export interface OptionalPressableProps {
+export interface OptionalPressableProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'children' | 'className' | 'style'> {
   /** 未提供时渲染视觉相同的不可交互元素（普通 `<span>`，不聚焦、没有点击语义），而不是一个按下去/
    * Tab 过去什么都不会发生的按钮（P1-R11：不允许出现"看起来能点、其实是空操作"的可聚焦控件，
    * 见 rules.md）。 */
@@ -64,17 +71,29 @@ export interface OptionalPressableProps {
  * `onPress` 缺席时渲染一个 `className`/`style`/子节点完全相同的 `<span>`——同样的视觉，但不是一个
  * 假装能交互、其实什么都不会发生的控件。用于"这个点击目标本来就是可选的"的场景（P1-R11 规则 a，
  * 见 rules.md），比如标题栏的返回按钮在没有可返回的目标时、加购栏的收藏图标在调用方没有接收藏逻辑时。
+ *
+ * 其余原生属性（`data-*`、`title`、`aria-*` 等）原样转发到两种分支上：调用方经常要靠
+ * `data-part`/`data-testid` 定位这个元素，而"有没有 `onPress`"不应该改变这个元素的可定位性
+ * （阶段 4–5 修复波 Track 3：`TodayFrenzy` 的商品项、`ProductCard` 的整卡都需要在两种形态下
+ * 保持同一个 `data-part`，包一层 wrapper 会改变布局与选择器路径）。
  */
-export function OptionalPressable({ onPress, 'aria-label': ariaLabel, className, style, children }: OptionalPressableProps) {
+export function OptionalPressable({
+  onPress,
+  'aria-label': ariaLabel,
+  className,
+  style,
+  children,
+  ...rest
+}: OptionalPressableProps) {
   if (!onPress) {
     return (
-      <span className={className} style={style}>
+      <span {...rest} className={className} style={style}>
         {children}
       </span>
     )
   }
   return (
-    <Pressable onPress={onPress} aria-label={ariaLabel} className={className} style={style}>
+    <Pressable {...rest} onPress={onPress} aria-label={ariaLabel} className={className} style={style}>
       {children}
     </Pressable>
   )

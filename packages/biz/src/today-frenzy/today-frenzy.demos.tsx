@@ -34,9 +34,9 @@ export const demos: Demo[] = [
               tagText: '补贴价¥99.9',
             },
           ]}
-          onMoreClick={() => {}}
-          onFlipClick={() => {}}
-          onProductPress={() => {}}
+          onMorePress={() => {}}
+          onFlipPress={() => {}}
+          onSelect={() => {}}
         />
       </div>
     ),

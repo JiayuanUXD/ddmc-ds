@@ -19,8 +19,13 @@ export const dingdongFeaturesContract = defineContract({
     tiles: z.array(tileSchema).meta({ label: '瓷片列表', description: '横向功能磁贴数组' }),
   }),
   callbacks: [
-    { name: 'onActivityPress', label: '活动入口点击回调', description: '点击右侧活动入口按钮触发' },
-    { name: 'onTilePress', label: '瓷片点击回调', description: '点击某个瓷片时触发' },
+    { name: 'onActivityPress', label: '活动入口点击回调', description: '点击右侧活动入口按钮触发；无载荷' },
+    {
+      name: 'onSelect',
+      label: '瓷片选中回调',
+      description: '点击某个瓷片时触发，载荷是该瓷片的 key（即 label；CONVENTIONS §2：一组条目里选中某一项用 onSelect）',
+      payload: z.object({ key: z.string() }),
+    },
   ],
   variants: [
     {

@@ -17,7 +17,7 @@ export const demos: Demo[] = [
             { label: '时令鲜果', image: placeholderImage('时令鲜果', 120, 120) },
           ]}
           onActivityPress={() => {}}
-          onTilePress={() => {}}
+          onSelect={() => {}}
         />
       </div>
     ),

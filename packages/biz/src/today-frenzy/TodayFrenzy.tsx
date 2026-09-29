@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { vars } from '@ddmc-ds/tokens'
-import { FrenzyPriceTag, Icon, PriceTextTag } from '@ddmc-ds/ui'
+import { FrenzyPriceTag, Icon, OptionalPressable, PriceTextTag } from '@ddmc-ds/ui'
 import { ModuleTitle } from '../module-title/ModuleTitle.js'
 import { todayFrenzyMeta } from './today-frenzy.meta.js'
 import flipCardImg from './assets/flip-card.svg'
@@ -34,12 +34,12 @@ export interface TodayFrenzyProps {
   flipCount?: number
   /** 商品列表 */
   products?: FrenzyProduct[]
-  /** 点击右侧更多/副标题回调 */
-  onMoreClick?: (payload: Record<string, never>) => void
-  /** 点击去翻牌按钮回调 */
-  onFlipClick?: (payload: Record<string, never>) => void
-  /** 点击单个商品回调 */
-  onProductPress?: (payload: { price: string }) => void
+  /** 点击右侧更多/副标题回调（无载荷） */
+  onMorePress?: () => void
+  /** 点击去翻牌按钮回调（无载荷） */
+  onFlipPress?: () => void
+  /** 选中某个疯抢商品回调；载荷是被点商品的下标 key（CONVENTIONS §2：一组条目里选中某一项用 onSelect） */
+  onSelect?: (payload: { key: string }) => void
   className?: string
   style?: CSSProperties
 }
@@ -72,10 +72,10 @@ function CountDigit({ value }: { value: string }): ReactElement {
 
 function FlipCard({
   flipCount = 3,
-  onFlipClick,
+  onFlipPress,
 }: {
   flipCount?: number
-  onFlipClick?: (payload: Record<string, never>) => void
+  onFlipPress?: () => void
 }): ReactElement {
   return (
     <div
@@ -103,10 +103,10 @@ function FlipCard({
         />
       </div>
 
-      <button
-        type="button"
+      <OptionalPressable
         aria-label="去翻牌"
-        onClick={() => onFlipClick?.({})}
+        onPress={onFlipPress}
+        className="hit-area-min-y"
         style={{
           marginTop: vars.space['5'],
           position: 'relative',
@@ -142,7 +142,7 @@ function FlipCard({
         >
           去翻牌
         </span>
-      </button>
+      </OptionalPressable>
 
       <span
         className="type-standard-11"
@@ -160,10 +160,12 @@ function FlipCard({
 
 function ProductItem({
   item,
-  onProductPress,
+  index,
+  onSelect,
 }: {
   item: FrenzyProduct
-  onProductPress?: (payload: { price: string }) => void
+  index: number
+  onSelect?: (payload: { key: string }) => void
 }): ReactElement {
   const hasBrand = !!(item.brand || item.brandImg)
   const imgSize = hasBrand
@@ -173,11 +175,10 @@ function ProductItem({
   const tagType = item.tagType ?? 'frenzy'
 
   return (
-    <button
-      type="button"
+    <OptionalPressable
       data-part="疯抢商品"
       aria-label={`疯抢商品 价格 ${item.price}`}
-      onClick={() => onProductPress?.({ price: item.price })}
+      onPress={onSelect && (() => onSelect({ key: String(index) }))}
       style={{
         flexShrink: 0,
         width: vars.todayFrenzy.flipCardWidth,
@@ -188,7 +189,6 @@ function ProductItem({
         border: 'none',
         background: 'transparent',
         padding: vars.space['0'],
-        outline: 'none',
       }}
     >
       {hasBrand && (
@@ -267,7 +267,7 @@ function ProductItem({
           ¥{item.originalPrice}
         </s>
       )}
-    </button>
+    </OptionalPressable>
   )
 }
 
@@ -279,9 +279,9 @@ export function TodayFrenzy({
   subtitle = '金秋甜柚 低至¥2.8/个',
   flipCount = 3,
   products = [],
-  onMoreClick,
-  onFlipClick,
-  onProductPress,
+  onMorePress,
+  onFlipPress,
+  onSelect,
   className,
   style,
 }: TodayFrenzyProps): ReactElement {
@@ -346,11 +346,12 @@ export function TodayFrenzy({
           </div>
         </div>
 
-        <button
-          type="button"
+        <OptionalPressable
           aria-label={subtitle}
-          onClick={() => onMoreClick?.({})}
+          onPress={onMorePress}
+          className="hit-area-min-y"
           style={{
+            position: 'relative',
             background: 'none',
             border: 'none',
             padding: vars.space['0'],
@@ -370,7 +371,7 @@ export function TodayFrenzy({
             {subtitle}
           </span>
           <Icon name="Right 2" size={12} className="shrink-0" />
-        </button>
+        </OptionalPressable>
       </div>
 
       {/* 横向滚动商品列 */}
@@ -386,12 +387,13 @@ export function TodayFrenzy({
           alignItems: 'flex-start',
         }}
       >
-        <FlipCard flipCount={flipCount} onFlipClick={onFlipClick} />
+        <FlipCard flipCount={flipCount} onFlipPress={onFlipPress} />
         {products.map((item, i) => (
           <ProductItem
             key={item.image + i}
             item={item}
-            onProductPress={onProductPress}
+            index={i}
+            onSelect={onSelect}
           />
         ))}
       </div>

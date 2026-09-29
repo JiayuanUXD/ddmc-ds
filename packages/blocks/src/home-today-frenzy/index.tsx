@@ -6,9 +6,9 @@ import { homeTodayFrenzyDef } from './home-today-frenzy.contract.js'
 export const homeTodayFrenzyBlock = defineBlock({
   ...homeTodayFrenzyDef,
   render: (props, ctx) => {
-    const moreClick = ctx.handler('moreClick')
-    const flipClick = ctx.handler('flipClick')
-    const productPress = ctx.handler('productPress')
+    const morePress = ctx.handler('morePress')
+    const flipPress = ctx.handler('flipPress')
+    const select = ctx.handler('select')
     return (
       <div
         style={{
@@ -24,9 +24,9 @@ export const homeTodayFrenzyBlock = defineBlock({
           subtitle={props.subtitle}
           flipCount={props.flipCount}
           products={props.products}
-          onMoreClick={moreClick}
-          onFlipClick={flipClick}
-          onProductPress={productPress && ((p) => productPress(p))}
+          onMorePress={morePress}
+          onFlipPress={flipPress}
+          onSelect={select && ((p) => select(p))}
         />
       </div>
     )

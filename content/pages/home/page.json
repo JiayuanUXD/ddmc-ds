@@ -54,9 +54,9 @@
         "type": "HomeTodayFrenzy",
         "props": { "$mock": "home.todayFrenzy" },
         "on": {
-          "moreClick": [{ "action": "navigate", "to": "今日疯抢" }],
-          "flipClick": [{ "action": "navigate", "to": "去翻牌" }],
-          "productPress": [{ "action": "navigate", "to": "商品详情" }]
+          "morePress": [{ "action": "navigate", "to": "今日疯抢" }],
+          "flipPress": [{ "action": "navigate", "to": "去翻牌" }],
+          "select": [{ "action": "navigate", "to": "商品详情" }]
         }
       },
       {

@@ -19,7 +19,7 @@ export const homeFeaturesBlock = defineBlock({
           activityText={props.activityText}
           tiles={props.tiles}
           onActivityPress={activityPress}
-          onTilePress={tilePress && ((p) => tilePress(p))}
+          onSelect={tilePress && ((p) => tilePress(p))}
         />
       </div>
     )

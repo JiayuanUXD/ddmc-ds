@@ -1,9 +1,10 @@
 import type { Demo } from '@ddmc-ds/ui'
 import { placeholderImage } from '@ddmc-ds/ui'
+import type { IconGridItem } from './IconGrid.js'
 import { IconGrid } from './IconGrid.js'
 
-const mockItems = [
-  { id: '1', label: '新鲜蔬菜', icon: placeholderImage('新鲜蔬菜', 120, 120), badge: '热卖' },
+const mockItems: IconGridItem[] = [
+  { id: '1', label: '新鲜蔬菜', icon: placeholderImage('新鲜蔬菜', 120, 120), badge: { type: 'text', text: '热卖' } },
   { id: '2', label: '时令水果', icon: placeholderImage('时令水果', 120, 120) },
   { id: '3', label: '肉禽蛋品', icon: placeholderImage('肉禽蛋品', 120, 120) },
   { id: '4', label: '海鲜水产', icon: placeholderImage('海鲜水产', 120, 120) },
@@ -21,7 +22,7 @@ export const demos: Demo[] = [
     label: '五列十宫格（默认态）',
     render: () => (
       <div style={{ width: 375, padding: '8px 9px', background: '#F5F5F5' }}>
-        <IconGrid items={mockItems} columns={5} onItemPress={() => {}} />
+        <IconGrid items={mockItems} columns={5} onSelect={() => {}} />
       </div>
     ),
   },
@@ -30,7 +31,7 @@ export const demos: Demo[] = [
     label: '带分页指示器',
     render: () => (
       <div style={{ width: 375, padding: '8px 9px', background: '#F5F5F5' }}>
-        <IconGrid items={mockItems} columns={5} activePage={0} totalPages={2} onItemPress={() => {}} />
+        <IconGrid items={mockItems} columns={5} activePage={0} totalPages={2} onSelect={() => {}} />
       </div>
     ),
   },

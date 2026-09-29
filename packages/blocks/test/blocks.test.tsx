@@ -191,22 +191,23 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     expect(payload?.safeParse({}).success).toBe(true)
   })
 
-  it('HomeIconGrid.itemPress 的 payload 是 { id: string, label: string }', () => {
+  it('HomeIconGrid.itemPress 的 payload 是 { key: string }', () => {
     const payload = payloadOf('HomeIconGrid', 'itemPress')
-    expect(payload?.safeParse({ id: '1', label: '生鲜' }).success).toBe(true)
+    expect(payload?.safeParse({ key: '1' }).success).toBe(true)
     expect(payload?.safeParse({}).success).toBe(false)
   })
 
   it('HomeTodayFrenzy 事件 payload 测试', () => {
-    expect(payloadOf('HomeTodayFrenzy', 'moreClick')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'flipClick')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({ price: '9.9' }).success).toBe(true)
-    expect(payloadOf('HomeTodayFrenzy', 'productPress')?.safeParse({}).success).toBe(false)
+    // morePress/flipPress 无载荷（CONVENTIONS §1：没有载荷就不声明 payload，不再声明成 z.object({})）
+    expect(payloadOf('HomeTodayFrenzy', 'morePress')).toBeUndefined()
+    expect(payloadOf('HomeTodayFrenzy', 'flipPress')).toBeUndefined()
+    expect(payloadOf('HomeTodayFrenzy', 'select')?.safeParse({ key: '0' }).success).toBe(true)
+    expect(payloadOf('HomeTodayFrenzy', 'select')?.safeParse({}).success).toBe(false)
   })
 
   it('HomeFeatures 事件 payload 测试', () => {
-    expect(payloadOf('HomeFeatures', 'activityPress')?.safeParse({}).success).toBe(true)
-    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({ label: '有机汇' }).success).toBe(true)
+    expect(payloadOf('HomeFeatures', 'activityPress')).toBeUndefined()
+    expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({ key: '有机汇' }).success).toBe(true)
     expect(payloadOf('HomeFeatures', 'tilePress')?.safeParse({}).success).toBe(false)
   })
 

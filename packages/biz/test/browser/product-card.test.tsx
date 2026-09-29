@@ -53,8 +53,8 @@ describe('ProductCard 渲染与布局变体', () => {
         title={mockProduct.title}
         price={mockProduct.price}
         mktTags={[
-          { type: '绿色底', text: '明日送达' },
-          { type: '省', text: '省3元' },
+          { type: 'green', text: '明日送达' },
+          { type: 'save', text: '省3元' },
         ]}
       />,
     )
@@ -97,14 +97,56 @@ describe('ProductCard 渲染与布局变体', () => {
         onPress={onPress}
       />,
     )
-    // 点击卡片根部或图片区域
-    const img = screen.container.querySelector('img')!
-    await img.click()
+    // 整卡点击热区是一个铺满卡片的透明按钮（C4：与加购按钮是兄弟节点，不嵌套）
+    await screen.getByRole('button', { name: `${mockProduct.title} 查看商品详情` }).click()
     expect(onPress).toHaveBeenCalledTimes(1)
     expect(onPress).toHaveBeenCalledWith({
       title: mockProduct.title,
       price: mockProduct.price,
     })
+  })
+
+  it('未提供任何回调时不渲染可聚焦控件（P1-R11 / CONVENTIONS §4）', async () => {
+    const screen = await render(
+      <ProductCard layout="double-col" image={mockProduct.image} title={mockProduct.title} price={mockProduct.price} />,
+    )
+    expect(screen.container.querySelector('button')).toBeNull()
+    expect(screen.container.textContent).toContain(mockProduct.title)
+  })
+
+  it('只接了 onPress 时，加购按钮不渲染（不出现"点了没反应"的控件）', async () => {
+    const screen = await render(
+      <ProductCard
+        layout="double-col"
+        image={mockProduct.image}
+        title={mockProduct.title}
+        price={mockProduct.price}
+        onPress={() => {}}
+      />,
+    )
+    const buttons = [...screen.container.querySelectorAll('button')]
+    expect(buttons.length).toBe(1)
+    expect(buttons[0]?.getAttribute('aria-label')).toBe(`${mockProduct.title} 查看商品详情`)
+  })
+
+  it('整卡点击热区支持键盘 Enter 与 Space 激活（C4）', async () => {
+    const onPress = vi.fn()
+    await render(
+      <ProductCard
+        layout="double-col"
+        image={mockProduct.image}
+        title={mockProduct.title}
+        price={mockProduct.price}
+        onPress={onPress}
+        onCartPress={() => {}}
+      />,
+    )
+    // Tab 顺序：先到加购按钮，再到整卡热区
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    expect(onPress).toHaveBeenCalledTimes(2)
   })
 
   it('点击购物车按钮触发 onCartPress 回调且阻止冒泡到卡片 onPress', async () => {
@@ -189,8 +231,8 @@ describe('ProductCard 渲染与布局变体', () => {
         title={mockProduct.title}
         price={mockProduct.price}
         mktTags={[
-          { type: '橙色底', text: '限时特价' },
-          { type: '蓝色底', text: '首单特惠' },
+          { type: 'orange', text: '限时特价' },
+          { type: 'blue', text: '首单特惠' },
         ]}
       />,
     )
@@ -213,7 +255,7 @@ describe('ProductCard 渲染与布局变体', () => {
         title={mockProduct.title}
         price={mockProduct.price}
         mktTags={[
-          { type: '绿卡返现', text: '返¥0.88' },
+          { type: 'green-card-cashback', text: '返¥0.88' },
         ]}
       />,
     )
