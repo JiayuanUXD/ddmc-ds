@@ -100,12 +100,21 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
 
       // HeroUI 外壳（docs/superpowers/plans/2026-09-29-docs-heroui-shell.md 任务 4）：外壳改用构建期页面索引后，
       // data/content.ts（全部 mock、页面配置）不应再出现在首屏入口里。它的 import.meta.glob 键
-      // （'../../../../content/mocks/*.json'）会原样留在产物里，按这个子串判断。正向对照：页面预览的
-      // 按需加载 chunk 或 preview.html 入口里仍然有它。
+      // （'../../../../content/mocks/*.json'、'../../../../content/pages/*/page.json'）会原样留在产物里，
+      // 按 'content/mocks/' 与 'content/pages/' 这两个子串判断。
+      //
+      // 正向对照要求「同一个文件」同时含这两个子串，不能只查 'content/mocks/'：CouponList、PriceEstimate 的
+      // rules.md 正文里写着 `content/mocks/coupon.json`，它们随 rules-*.js 按需 chunk 一起进产物，只查
+      // 'content/mocks/' 的话，即使 content.ts 消失或改了 glob 键，这条对照也仍然为真，上面的否定断言就会空转。
+      // 目前只有 content.ts 所在的 chunk 同时含 mocks 与 pages 两个键（rules 文档只提到 mock 路径）。
       expect(entryContent, '首屏入口不应该包含 data/content.ts 的 mock 数据').not.toContain('content/mocks/')
+      expect(entryContent, '首屏入口不应该包含 data/content.ts 的页面配置').not.toContain('content/pages/')
       expect(
-        allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('content/mocks/')),
-        '页面预览的按需加载 chunk 或 preview.html 入口里应该还能找到 mock 数据',
+        allJsFiles.some((f) => {
+          const text = readFileSync(join(distDir, 'assets', f), 'utf8')
+          return text.includes('content/mocks/') && text.includes('content/pages/')
+        }),
+        '页面预览的按需加载 chunk 或 preview.html 入口里应该有一个文件同时含 content/mocks/ 与 content/pages/（data/content.ts 的 glob 键）',
       ).toBe(true)
     },
     30000,
