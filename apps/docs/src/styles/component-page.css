@@ -81,12 +81,27 @@
   border-bottom: 0;
   border-top-left-radius: var(--radius-12);
   border-top-right-radius: var(--radius-12);
-  background-color: var(--docs-color-stage);
+  /* 预览舞台：浅色下是白色，深色下是深色（docs.color.preview-stage，设计负责人 2026-09-30）。组件只有浅色，不跟着变深，
+   * 它自己的浅色画布只在里面的设备框上（.docs-preview-device） */
+  background-color: var(--docs-color-preview-stage);
 }
 
 .docs-example-preview-standalone {
   border-bottom: var(--size-1) solid var(--docs-color-border);
   border-radius: var(--radius-12);
+}
+
+/* 设备框：组件预览的浅色画布，宽度是设备宽度（layout.screen.width，由外面的行内样式给，随 layout.screen 变，不在这里写死）、高度是内容高度，
+ * 加 1px 边框与 --radius-12 圆角，深色的舞台上读起来是一块浅色的手机屏幕。
+ * content-box：宽高只算内容，里面的 iframe 保持设备的整宽（预览按这个宽度排版），边框不吃它一像素。
+ * 浅色画布只画到内边距为止（padding-box），边框落在舞台上——深色下边框是半透明白，画在白色画布上就看不见了 */
+.docs-preview-device {
+  box-sizing: content-box;
+  overflow: hidden;
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-stage);
+  background-clip: padding-box;
 }
 
 .docs-preview-frame {

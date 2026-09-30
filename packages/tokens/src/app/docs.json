@@ -233,27 +233,45 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg.card}",
+        "$value": "{color.bg.page}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·页面背景", "provisional": true } },
-        "$description": "外壳页面背景。HeroUI 浅色外壳是白底，取叮咚卡片白（DS-1）"
+        "$description": "外壳页面背景（浅色）。设计负责人 2026-09-30 决定 D1：浅色底色层次对齐 HeroUI。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：页面底是 #F5F5F5 浅灰，当前目录项与顶部搜索框才是白色。取叮咚页面灰 color.bg.page（等于原始灰 neutral.50，DS-1），与实测完全一致。原来取卡片白，是方案 §4 按「HeroUI 浅色外壳是白底」定的，与实测相反"
       },
       "surface": {
         "$type": "color",
         "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·卡片背景", "provisional": true } },
-        "$description": "卡片、弹窗、抽屉背景。取叮咚 color.bg.card（DS-1），用途见方案 §4"
+        "$description": "卡片、弹窗、顶部搜索框的背景：白色，比页面底浅灰高一档。取叮咚 color.bg.card（DS-1）。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：顶部搜索框、当前目录项是 #FFFFFF（设计负责人 2026-09-30 决定 D1）；用途见方案 §4"
       },
       "surface-muted": {
         "$type": "color",
-        "$value": "{color.bg.page}",
+        "$value": "{color.neutral.100}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·次级背景", "provisional": true } },
-        "$description": "次级背景：表头、代码块、目录选中项、搜索框、链接小标签。取叮咚 color.bg.page（DS-1），用途见方案 §4"
+        "$description": "次级背景（比页面底再深一档）：表头、代码块、链接小标签、状态标记、按键框、分段切换的底、搜索结果的选中行、行内代码。设计负责人 2026-09-30 决定 D1：浅色底色层次对齐 HeroUI。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）这一档是 #EBEBEC（表头、链接小标签、复制按钮、按键框）与黑色 3.9% 叠在页面灰上得到的 #EBEBEB（代码块、目录项悬停）；叮咚原始灰阶里最接近的是 color.neutral.100 (#E6E6E6)，色差 ΔE2000 = 1.22，低于自动合并阈值 2。原来取页面灰 color.bg.page，现在页面底自己用它，这一档改为更深一档"
+      },
+      "nav-selected": {
+        "$type": "color",
+        "$value": "{color.bg.card}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·当前目录项底色", "provisional": true } },
+        "$description": "左侧目录里当前项的底色：白色。设计负责人 2026-09-30 决定 D1：页面底是浅灰，当前项是白色，对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）的 #FFFFFF。取叮咚 color.bg.card（DS-1）。浅色下与 surface 同值，单独登记是为了让「当前项」这个角色能单独调整，也让深色沿用原来当前项的写法（白色 10%，在黑底上与 surface 是同一个灰）"
+      },
+      "nav-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·目录项悬停底色", "provisional": true } },
+        "$description": "左侧目录项悬停时的底色，比当前项（白色）深一档，两者分得开。设计负责人 2026-09-30 决定 D1：导航项悬停浅底随浅色底色层次一起补上。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：悬停项是黑色 3.9% 叠在页面灰上（#EBEBEB）；取原始灰阶里最接近的 color.neutral.100 (#E6E6E6)，色差 ΔE2000 = 1.08"
+      },
+      "drawer": {
+        "$type": "color",
+        "$value": "{color.bg.page}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·抽屉底色", "provisional": true } },
+        "$description": "窄屏抽屉的底色：与页面底同色，浅色是页面灰 #F5F5F5，深色是黑（见 docs.dark.json）。设计负责人 2026-09-30 决定 D1 之后当前目录项是白色，抽屉不能也是白色，否则当前项看不出来；HeroUI 文档站实测（v3.2.6，2026-09-30）窄屏抽屉的底就是页面底（浅色 #F5F5F5、深色 #060607）。取叮咚页面灰 color.bg.page（DS-1）"
       },
       "border": {
         "$type": "color",
         "$value": "{color.border.default}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·边框", "provisional": true } },
-        "$description": "边框与分隔线。取叮咚 color.border.default（DS-1），用途见方案 §4"
+        "$description": "边框与分隔线。取叮咚 color.border.default（DS-1），用途见方案 §4。分隔线深浅（评审 T7）设计负责人 2026-09-30 要求与 D1 一起定，执行时按实测代为决定：HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）顶部栏底边分隔线、示例卡片与行内代码的边框都是 #E4E4E7，与这一档 (#E6E6E6) 色差 ΔE2000 = 1.65。页面底改成 #F5F5F5 之后，更浅的 color.border.subtle 同为 #F5F5F5，画在页面上看不见，所以分隔线保持这一档，不另设更浅的一档"
       },
       "fg": {
         "$type": "color",
@@ -265,13 +283,19 @@
         "$type": "color",
         "$value": "{color.text.secondary}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·次级文字", "provisional": true } },
-        "$description": "导语、次级文字、未选中的目录项。取叮咚 color.text.secondary（DS-1），用途见方案 §4"
+        "$description": "导语、次级文字。取叮咚 color.text.secondary（DS-1），用途见方案 §4。未选中的导航文字不再用这一档，改用 docs.color.fg-nav（设计负责人 2026-09-30 决定 D2）"
       },
       "fg-subtle": {
         "$type": "color",
         "$value": "{color.text.tertiary}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·弱化文字", "provisional": true } },
         "$description": "说明性小字、英文名、小标记。取叮咚 color.text.tertiary（DS-1），用途见方案 §4"
+      },
+      "fg-nav": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·导航文字", "provisional": true } },
+        "$description": "未选中的导航文字：左侧目录项、栏目标签、本页目录项。设计负责人 2026-09-30 决定 D2：新登记原始灰 #737373（color.neutral.600），对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）——侧栏、栏目标签、本页目录里未选中的文字浅色、深色下都是 #737373。对比度：白底 4.74:1，页面灰 #F5F5F5 上 4.35:1，低于 14px 文字要求的 4.5:1；设计负责人已知并接受与 HeroUI 一致"
       },
       "accent": {
         "$type": "color",
@@ -300,8 +324,14 @@
       "stage": {
         "$type": "color",
         "$value": "{color.bg.card}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·浅色画布", "provisional": true } },
+        "$description": "设备框里组件自己的浅色画布，以及设计变量页阴影、圆角、组件值演示块的浅色底：始终是浅色（组件第一期只有浅色，方案 §4、总体方案 §7.2；叮咚的阴影也要落在浅色底上才看得见）。预览区（舞台）本身的底色是 docs.color.preview-stage，深色外壳里它是深色，组件只在设备框里保留这块浅色画布（设计负责人 2026-09-30）"
+      },
+      "preview-stage": {
+        "$type": "color",
+        "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·预览舞台", "provisional": true } },
-        "$description": "组件与页面预览区的底色。组件第一期只有浅色，所以深色外壳里这块仍是浅色舞台（方案 §4）"
+        "$description": "组件与页面预览区的底色（舞台）：组件示例、用法预览、页面预览页里设备框外面的一圈，以及组件总览、页面总览的缩略图框。浅色下是白色，取叮咚 color.bg.card（DS-1），与 docs.color.stage 同值；深色下是深色（见 docs.dark.json）。组件第一期只有浅色（方案 §4、总体方案 §7.2），原来深色外壳里预览区是一大块白色，设计负责人 2026-09-30 决定改成深色舞台，组件只在设备框里保留自己的浅色画布（画布仍用 docs.color.stage）。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：示例卡片与总览缩略图是透明底（就是页面底，浅色 #F5F5F5、深色 #060607）加 1px 分隔线边框；叮咚浅色下组件要落在白底上，所以浅色仍是白色"
       }
     }
   }

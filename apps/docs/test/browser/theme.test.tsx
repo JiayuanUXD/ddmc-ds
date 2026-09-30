@@ -69,7 +69,8 @@ describe('深浅色切换', () => {
 
     await screen.getByRole('radio', { name: '浅色' }).click()
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(backgroundOf('docs-bg')).toBe('rgb(255, 255, 255)')
+    // 浅色的页面底是 HeroUI 的浅灰 #F5F5F5（设计负责人 2026-09-30 决定 D1），原来是白色；深色的黑不变
+    expect(backgroundOf('docs-bg')).toBe('rgb(245, 245, 245)')
   })
 
   it('方向键在三个选项之间移动并立即切换', async () => {

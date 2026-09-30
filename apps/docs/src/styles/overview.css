@@ -34,13 +34,20 @@
   border-width: var(--size-1);
   border-style: solid;
   border-radius: var(--radius-12);
-  background-color: var(--docs-color-stage);
+  /* 预览舞台（docs.color.preview-stage）：深色下是深色，缩略图不再是一整块白色 */
+  background-color: var(--docs-color-preview-stage);
 }
 
+/* 缩略图是组件自己的浅色截图（基准图，组件只有浅色）：落在舞台上，带 1px 边框与圆角，读起来是一块浅色的屏幕。浅色画布只画到内边距为止，
+ * 边框落在舞台上（深色下边框是半透明白，画在白色画布上就看不见了） */
 .docs-overview-thumb img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-8);
+  background-color: var(--docs-color-stage);
+  background-clip: padding-box;
 }
 
 .docs-overview-card-title {
@@ -57,20 +64,36 @@
   border-width: var(--size-1);
   border-style: solid;
   border-radius: var(--radius-12);
-  background-color: var(--docs-color-stage);
+  /* 预览舞台（docs.color.preview-stage）：iframe 还没挂载（排队等加载名额）的时候露出来，深色下不再是一整块白色 */
+  background-color: var(--docs-color-preview-stage);
 }
 
+/* 缩放到卡片宽度的整页预览：它自己就是设备屏幕（浅色画布），边框与圆角由外面这个框给（overflow: hidden 加圆角） */
 .docs-page-thumb-frame {
   position: absolute;
   top: 0;
   left: 0;
   border: 0;
+  background-color: var(--docs-color-stage);
   transform-origin: top left;
   pointer-events: none;
 }
 
-/* 页面预览页（/pages/:id）里手机框外面的容器（评审复查，裁决 P35）：手机框是固定的真机宽度，手机宽度下（紧凑模式，正文两侧各留 16）比正文列
- * 还宽，在这一层里横向滚动，不撑宽整页。只在紧凑模式加滚动：桌面宽度下放得下，而容器一旦是滚动容器，手机框投在外面的阴影就会被容器的边裁掉 */
-[data-compact] .docs-page-frame {
+/* 页面预览页（/pages/:id）里设备框外面的舞台：与组件页的示例预览区同一套——预览舞台底色（docs.color.preview-stage，深色下是深色）、1px 边框、
+ * 圆角与内边距，设备框居中（评审复查，裁决 P35；设计负责人 2026-09-30）。设备框是固定的真机宽度，手机宽度下（紧凑模式，正文两侧各留 16）比正文列
+ * 还宽：safe 对齐让它装不下时靠起点，在这一层里横向滚动，不撑宽整页 */
+.docs-page-frame {
+  display: flex;
+  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
+  padding: var(--docs-example-preview-padding);
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-preview-stage);
+}
+
+/* 设备框在舞台里不被压窄（预览按设备宽度排版） */
+.docs-page-frame > .docs-preview-device {
+  flex-shrink: 0;
 }

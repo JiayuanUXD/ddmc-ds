@@ -17,7 +17,8 @@
   height: var(--size-32);
   padding: var(--space-6) var(--space-6) var(--space-6) var(--space-10);
   border-radius: var(--radius-12);
-  background-color: var(--docs-color-surface-muted);
+  /* 浅色下页面底是浅灰、搜索框是白色（设计负责人 2026-09-30 决定 D1，对齐 HeroUI 实测）；深色下 surface 与原来的取值在黑底上是同一个灰 */
+  background-color: var(--docs-color-surface);
   color: var(--docs-color-fg-muted);
 }
 
@@ -44,14 +45,9 @@
 .docs-kbd {
   padding: 0 var(--space-6);
   border-radius: var(--radius-6);
-  background-color: var(--docs-color-surface);
-  color: var(--docs-color-fg-muted);
-}
-
-/* 弹窗本身的底色就是 surface，里面的按键框再用 surface 就看不出框了，改用 surface-muted（浅色、深色下都与
- * surface 不同）。顶部搜索框自己的底色是 surface-muted，那里的按键框保持 surface。 */
-.docs-search-dialog .docs-kbd {
+  /* 顶部搜索框与弹窗的底色都是 surface，按键框统一用 surface-muted（浅色、深色下都与 surface 不同），才看得出框 */
   background-color: var(--docs-color-surface-muted);
+  color: var(--docs-color-fg-muted);
 }
 
 .docs-search-dialog {

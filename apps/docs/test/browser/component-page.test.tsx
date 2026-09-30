@@ -28,6 +28,7 @@ import { renderRulesMarkdown } from '../../src/pages/components/rules-markdown.j
 import { UsageSection } from '../../src/pages/components/UsageSection.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { LAZY_WAIT } from './lazy-wait.js'
+import { lightPreviewFrames } from './preview-frames.js'
 
 function renderAt(path: string) {
   return render(
@@ -92,6 +93,15 @@ afterEach(() => {
 })
 
 const articleText = () => document.querySelector('[data-docs-article]')!.textContent ?? ''
+
+/** 计算样式里的底色是不是「深色」：完全透明不算；其余按亮度判断（rgb() 或 rgba()，别的写法直接报错，免得算出 NaN 还通过） */
+function paintsDark(css: string): boolean {
+  const match = css.match(/^rgba?\((.+)\)$/)
+  if (!match) throw new Error(`认不出的颜色写法：${css}`)
+  const [r, g, b, a = 1] = match[1]!.split(/[\s,/]+/).filter(Boolean).map(Number)
+  if (a === 0) return false
+  return (0.2126 * r! + 0.7152 * g! + 0.0722 * b!) / 255 < 0.5
+}
 
 /** 不看预览的用例用它：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 就不会挂载。每个 iframe 都要向开发服务器
  * 请求整个预览入口，整个套件并行跑的时候，多出来的这些请求会把服务器拖慢，连累别的文件里等 iframe 加载的用例超时
@@ -164,7 +174,9 @@ describe('组件详情页', () => {
     await expect.element(screen.getByRole('link', { name: 'Figma' })).toHaveAttribute('href', expect.stringContaining('figma.com/design/'))
   })
 
-  it('深色外壳里，预览区仍是浅色舞台，预览文档不带 data-theme', async () => {
+  // 设计负责人 2026-09-30 看过深色外壳之后的决定（这条断言的改动经他授权）：组件只有浅色（方案 §4、总体方案 §7.2），深色外壳里预览区原来是一大块白色的
+  // 舞台，现在舞台是深色（docs.color.preview-stage），组件只在里面的设备框里保留自己的浅色画布；预览文档本身仍是浅色的，不带 data-theme。
+  it('深色外壳里，预览区是深色舞台，组件在设备框里保留自己的浅色画布，预览文档不带 data-theme', async () => {
     const screen = await renderAt('/components/Button')
     await screen.getByRole('radio', { name: '深色' }).click()
     const frame = screen.getByTitle('组件预览')
@@ -172,13 +184,82 @@ describe('组件详情页', () => {
     const iframe = frame.element() as HTMLIFrameElement
     await expect.poll(() => iframe.contentDocument?.querySelector('[data-ddmc-component="Button"]') ?? null, LAZY_WAIT).not.toBeNull()
     expect(iframe.contentDocument!.documentElement.dataset.theme).toBeUndefined()
-    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(255, 255, 255)')
+    // 舞台是深色的（预览舞台色，深色下是 surface 一档），不再是一大块白色
+    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(26, 26, 26)')
+    // 组件自己的浅色画布只在设备框里：设备框（iframe 外面的槽）是白色，iframe 自己不画深色，里面的预览文档也是浅色方案、没有画深色底
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的浅色画布').toBe('rgb(255, 255, 255)')
+    expect(paintsDark(getComputedStyle(iframe).backgroundColor), 'iframe 本身没有画深色').toBe(false)
+    const previewDocument = iframe.contentDocument!
+    expect(getComputedStyle(previewDocument.documentElement).colorScheme, '预览文档不是深色方案').not.toBe('dark')
+    expect(paintsDark(getComputedStyle(previewDocument.documentElement).backgroundColor), '预览文档的根元素没有画深色底').toBe(false)
+    expect(paintsDark(getComputedStyle(previewDocument.body).backgroundColor), '预览文档的 body 没有画深色底').toBe(false)
+  })
+
+  it('浅色外壳里，舞台与设备框的画布都是白色；设备框在舞台里带 1px 边框', async () => {
+    const screen = await renderAt('/components/Button')
+    await screen.getByRole('radio', { name: '浅色' }).click()
+    const iframe = screen.getByTitle('组件预览')
+    await expect.element(iframe).toBeInTheDocument()
+    const stage = iframe.element().closest('.docs-example-preview') as HTMLElement
+    const device = iframe.element().closest('.docs-preview-device') as HTMLElement
+    expect(getComputedStyle(stage).backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(device).backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(device).borderTopWidth).toBe('1px')
   })
 
   it('不存在的组件：显示未找到，外壳照常', async () => {
     const screen = await renderAt('/components/NotExist')
     await expect.element(screen.getByText('未找到组件「NotExist」。')).toBeInTheDocument()
     await expect.element(screen.getByRole('navigation', { name: '栏目' })).toBeInTheDocument()
+  })
+})
+
+// 设备框（设计负责人 2026-09-30 看过深色外壳之后的决定）：预览槽就是设备框——浅色画布、设备宽度、内容高度、1px 边框、--radius-12 圆角，深色的舞台上读起来是一块
+// 浅色的手机屏幕。尺寸一律来自 layout.screen（整个设计系统之后会把它换成 390×844），文档站里不另写设备尺寸，所以预览要自己跟着变。
+describe('预览区的设备框：尺寸来自 layout.screen', () => {
+  const root = () => document.documentElement
+  const cssVar = (name: string) => getComputedStyle(root()).getPropertyValue(name).trim()
+
+  it('iframe 保持设备整宽（边框在设备框上，不吃 iframe 的宽度）；设备框带 1px 边框与 --radius-12 圆角', async () => {
+    const screen = await renderAt('/components/Button')
+    const iframe = screen.getByTitle('组件预览')
+    await expect.element(iframe).toBeInTheDocument()
+    const frame = iframe.element() as HTMLIFrameElement
+    const device = frame.closest('.docs-preview-device') as HTMLElement
+    const deviceWidth = parseFloat(cssVar('--layout-screen-width'))
+    expect(frame.getBoundingClientRect().width, 'iframe 的宽度就是设备宽度').toBe(deviceWidth)
+    expect(frame.clientWidth, 'iframe 里的内容也是设备整宽（自带边框会把它压成 373）').toBe(deviceWidth)
+    const border = parseFloat(getComputedStyle(device).borderTopWidth)
+    expect(border).toBe(1)
+    expect(device.getBoundingClientRect().width, '设备框外宽 = 设备宽度加两侧边框').toBe(deviceWidth + 2 * border)
+    expect(getComputedStyle(device).borderTopLeftRadius, '圆角是 --radius-12').toBe(cssVar('--radius-12'))
+    expect(getComputedStyle(device).overflow, '圆角要裁住里面的 iframe').toBe('hidden')
+  })
+
+  it('宽高跟着 layout.screen：换成 390×844，组件预览与骨架预览的设备框、iframe 都跟着变', async () => {
+    lightPreviewFrames()
+    root().style.setProperty('--layout-screen-width', '390px')
+    root().style.setProperty('--layout-screen-height', '844px')
+    try {
+      const screen = await render(
+        <div>
+          <ExamplePreview contractName="Button" demoName="default" isTemplate={false} title="组件预览" />
+          <ExamplePreview contractName="Button" demoName="default" isTemplate title="骨架预览" />
+        </div>,
+      )
+      const [component, template] = [...screen.container.querySelectorAll<HTMLElement>('.docs-preview-device')]
+      expect(getComputedStyle(component!).width, '组件预览的设备框宽度').toBe('390px')
+      expect(getComputedStyle(template!).width, '骨架预览的设备框宽度').toBe('390px')
+      expect(parseFloat(getComputedStyle(template!).minHeight), '骨架预览的设备框高度是整屏').toBe(844)
+      await expect.poll(() => screen.container.querySelectorAll('iframe').length, LAZY_WAIT).toBe(2)
+      const [componentFrame, templateFrame] = [...screen.container.querySelectorAll('iframe')]
+      expect(componentFrame!.getBoundingClientRect().width).toBe(390)
+      expect(templateFrame!.getBoundingClientRect().width).toBe(390)
+      expect(templateFrame!.getBoundingClientRect().height, '骨架预览的 iframe 是整屏高').toBe(844)
+    } finally {
+      root().style.removeProperty('--layout-screen-width')
+      root().style.removeProperty('--layout-screen-height')
+    }
   })
 })
 

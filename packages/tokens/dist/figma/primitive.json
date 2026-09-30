@@ -371,6 +371,18 @@
           }
         }
       },
+      "600": {
+        "$type": "color",
+        "$value": "#737373",
+        "$description": "文档站跟进新登记的原始灰，不是旧仓库取值：设计负责人 2026-09-30 的决定 D2——未选中的导航文字用它，对齐 HeroUI。出处：HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30），侧栏、栏目标签、本页目录里未选中的文字，浅色、深色下都是 #737373。旧仓库色板没有这一档，按取值插在 neutral.500 (#808080) 与 neutral.700 (#4D4D4D) 之间；与 neutral.500 色差 ΔE2000 = 5.13、与 neutral.700 色差 13.92，都超过自动合并阈值 2（tools/figma/snap-rules.json），所以登记为新档位，不合并。目前只有 docs.color.fg-nav 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·600",
+            "provisional": true,
+            "figmaPath": "color/neutral/600"
+          }
+        }
+      },
       "700": {
         "$type": "color",
         "$value": "#4D4D4D",
