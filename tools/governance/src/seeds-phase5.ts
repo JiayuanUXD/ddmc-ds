@@ -4,9 +4,13 @@
 //    进展记录）。seed 之后用 `pnpm governance resolve <id> --phase 5 --status accepted --by 设计负责人 --note …` 入账。
 // 2. 接手计划（docs/superpowers/plans/2026-09-30-phase4-5-takeover.md）「待设计负责人决定」一节由 T3 登记的 Q1、Q3、Q4、Q5，
 //    说明按 P7 写现状、选项、建议、决定前的做法。设计负责人同日授权主会话「按推荐方案执行，无需拍板」：Q1、Q3、Q4 按推荐项用
-//    `--by "Claude Code（设计负责人授权）"` 入账，note 写所取的选项；Q5 的推荐做法执行前在内存里模拟，会让覆盖率由 99.5% 降到
-//    99.4%（与 D-4 冲突），没有执行，仍是待确认项（现状里写明）。Q2（rules.referenceDeviceCoverage）只在参考机型改为 390 后
-//    覆盖率变化时登记——接手 T2 实测不变（99.5%，1810/1819），不登记。Q6–Q10 由后续任务按 P7 追加。
+//    `--by "Claude Code（设计负责人授权）"` 入账，note 写所取的选项。Q5 的推荐做法（A：把阶段 2 的例外改成 modified）执行前在
+//    内存里模拟，会让覆盖率由 99.5% 降到 99.4%（与 D-4 冲突），T3 没有执行、登记为待确认项（本项 summary 写的是当时的现状）；
+//    主会话随后依据同一授权裁定取 A′，修复轮 1 用 CLI 入账：exception.insufficient-attribution-evidence（阶段 2）整条例外仍为
+//    accepted、只把决定人改标为授权值，note 写明 #FFFFFF@0.5 已由 product-card.out-of-stock-mask 变量化、取值清单 CLI 改不了
+//    所以仍含该值（路线图「未闭环」）；rules.p3r9Residual 的 note 指向这条决定。覆盖率仍是 99.5%（1810/1819）。
+//    Q2（rules.referenceDeviceCoverage）只在参考机型改为 390 后覆盖率变化时登记——接手 T2 实测不变，不登记。
+//    Q6–Q10 由后续任务按 P7 追加。带「Claude Code（设计负责人授权）」的决定由 test/authorized-decisions.test.ts 钉住名单。
 //
 // 已经决定的项，重新 seed 时 mergeItems 只看 digest。rules.touchTargetExceptions 与 component.profileMemberStatesWithoutSource
 // 的内容会被后续任务改动（T4/T11 改触控例外，T9 补全无来源会员态），所以带 detail 与按 detail 算的 digest：改了 detail 再 seed，
@@ -249,8 +253,9 @@ export const PHASE_5: PendingItem[] = [
       '仍列着 color #FFFFFF@0.5；设计系统已有同值的 product-card.out-of-stock-mask（rgba(255,255,255,0.5)），P3-R9 查明节点 22765:49778 ' +
       '是商品卡「缺货公告」遮罩。CLI 能追认/修改这条决定，但改不了它的取值清单。覆盖率只把最新决定为 accepted 的例外当作生效' +
       '（tools/figma/src/coverage.ts 的 acceptedExceptionKeysFrom）；这个取值的普查样本只有数字节点 id，componentMap 归不到 product-card，' +
-      '目前靠这条例外算作已覆盖。设计负责人 2026-09-30 授权按推荐执行 A；接手 T3 执行前在内存里模拟（不写任何文件；脚本与输出见 ' +
-      'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/）：改成 modified 后这条例外整条失效，#FFFFFF@0.5 ' +
+      '目前靠这条例外算作已覆盖。设计负责人 2026-09-30 授权按推荐执行 A；接手 T3 执行前在内存里模拟（不写任何文件；脚本 ' +
+      'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t03-q5-coverage-sim.mts，输出 ' +
+      'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/q5-coverage-sim.log）：改成 modified 后这条例外整条失效，#FFFFFF@0.5 ' +
       '与 #999999（「关联一级分类」楼层，与 P3-R9 无关）都变成未覆盖，总体覆盖率由 99.5%（1810/1819）降到 99.4%（1808/1819），与 D-4' +
       '（接受 99.5%）冲突；而且之后 CLI 改不回来（该 id 既不在待确认列表里，最新决定也不再是代为决定）。所以没有执行，重新提请。' +
       '选项：A 照原授权执行 pnpm governance resolve exception.insufficient-attribution-evidence --phase 2 --status modified，接受 99.4% 并同步' +

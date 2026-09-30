@@ -254,7 +254,11 @@ pnpm docs:build
 - 测试结束后 `git status` 必须干净，也不能遗留临时目录。
 
 ### 5.7 治理与文档
-- `governance/` 下的 JSON **只能用 CLI 修改**（`pnpm governance resolve <id> --status accepted|rejected|modified --by <谁做的决定> --note "<中文依据>"`），不能手改。`--by` 只接受三个值：`设计负责人`（设计负责人本人的决定）；`主会话（代为决定）`（交接 §1.3 的代为决策，2026-09-30 起不再延续（D-3），只剩历史记录）；`Claude Code（设计负责人授权）`（设计负责人明确授权按推荐方案执行的项，`--note` 写所取的选项，接手 T3 起）。
+- `governance/` 下的 JSON **只能用 CLI 修改**（`pnpm governance resolve <id> --status accepted|rejected|modified --by <谁做的决定> --note "<中文依据>"`），不能手改。`--by` 只接受三个值：`设计负责人`（设计负责人本人的决定）；`主会话（代为决定）`（交接 §1.3 的代为决策，2026-09-30 起不再延续（D-3），只剩历史记录）；`Claude Code（设计负责人授权）`（设计负责人明确授权按推荐方案执行的项，`--note` 写所取的选项，接手 T3 起）。哪些决定带这个值由 `tools/governance/test/authorized-decisions.test.ts` 钉住名单，新增一条就要同时改那份名单。
+- **已决定的项不能用 `resolve` 直接重新打开**：`resolve` 只找得到待确认列表里的项，以及最新决定是「主会话（代为决定）」的项（`tools/governance/src/pending.ts` 的 `resolveItems` 委托路径）；最新决定是「设计负责人」或「Claude Code（设计负责人授权）」的项它找不到。设计负责人要推翻或重议这样的决定时：
+  - 带 digest 的项（如 `rules.touchTargetExceptions`、阶段 2 的例外）：在该阶段的种子里放一条同 id、`detail` 不同的项（digest 随之变化），`pnpm governance seed --phase N` 后它回到待确认列表，再 `resolve`；
+  - 不带 digest 的项（如 `rules.statusBarModel`、D-1…D-7）：同 id 重新 seed 会被跳过，要在该阶段的种子里新增一个 id（例如 `rules.statusBarModelRevisit`），summary 写明要重议哪条决定、为什么，seed 后再 `resolve`。
+  - 两种做法都只追加记录，原决定保留在 `governance/decisions/` 里；不要手改 JSON。
 - 每个阶段收尾时要做三件事：
   - 写验收记录 `docs/superpowers/reports/<日期>-phaseN-acceptance.md`，包括命令摘录、组件清单与状态、截图数量、决定汇总、待确认项；
   - 更新 `docs/superpowers/roadmap.md`，包括阶段状态和「遗留到后续阶段的事项」表；

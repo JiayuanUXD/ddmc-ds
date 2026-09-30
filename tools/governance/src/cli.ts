@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { localDate } from './local-date.js'
 import {
+  AUTHORIZED, DELEGATED, DESIGN_LEAD,
   checkPhase, detectSeedDrift, loadDecisions, loadPending, mergeItems, pruneDecidedDuplicates, resolveItems,
   saveDecisions, savePending,
   type Decision, type DecisionStatus,
@@ -27,11 +28,11 @@ const USAGE = `用法：
                                               · 该阶段动态生成的固定项（如阶段 1 的 tokens.provisional）内容
                                                 已经变化但还没重新 seed（摘要漂移，打印中文提示）
   pnpm governance seed    [--phase 0]      写入该阶段固定要确认的项（取舍规则、豁免清单、命名规范）
-  pnpm governance resolve <id 或 前缀*>... --status accepted|rejected|modified [--note 说明] [--by 设计负责人|主会话（代为决定）|Claude Code（设计负责人授权）] [--phase 0]
+  pnpm governance resolve <id 或 前缀*>... --status accepted|rejected|modified [--note 说明] [--by ${DESIGN_LEAD}|${DELEGATED}|${AUTHORIZED}] [--phase 0]
                                             记录决定：从待确认项移到决策记录；也可以对最新一条决定是
                                             「主会话（代为决定）」的 id 追认/推翻，即使它已经不在待确认
                                             列表里（此时不传 --by 默认记作「设计负责人」）；
-                                            驳回或修改必须写说明；「Claude Code（设计负责人授权）」只用于
+                                            驳回或修改必须写说明；「${AUTHORIZED}」只用于
                                             设计负责人明确授权按推荐方案执行的项，note 写明所取的选项
   pnpm governance prune   [--phase 0]      清理内容与最新决定完全一致、但仍滞留在待确认列表里的重复项`
 

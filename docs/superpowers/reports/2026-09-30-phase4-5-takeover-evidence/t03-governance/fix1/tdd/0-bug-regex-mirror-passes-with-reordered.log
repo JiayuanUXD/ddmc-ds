@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/governance exec vitest run test/seeds-phase5.test.ts
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3d31a8f + 临时在 touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 末尾埋了一条字段顺序不同的新楼层 NewBlockSwappedOrder（reason 在 match 前）；镜像测试还是 3d31a8f 的正则写法）
+# 开始：2026-10-01 00:46:48 CST
+
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:46:48
+   Duration  145ms (transform 39ms, setup 0ms, import 78ms, tests 4ms, environment 0ms)
+
+# 结束：2026-10-01 00:46:48 CST
+exit=0

@@ -598,6 +598,38 @@
       "note": "证据：候选文字样式 22 个组合（字号 9/10/11/12/13/14/16/20/24；字重 400/500/600/700；行高 auto/8/10/11/12/14/16/18/22），候选覆盖率 81.5%（governance/census/2026-09-26-proxy-5/report.html#typography）；pnpm tokens:coverage 对着同一份 proxy-5 普查实测最终文字覆盖率 100%（288 精确命中 + 2 按规则归并 + 23 例外，共 313/313 次，见 coverage.md/coverage.json）。候选组合已落地为对应字号/行高/字重的文字样式变量，低频组合按既有分类规则处理（例外见 governance/evidence/phase-2-exceptions.md）。此前依据旧普查目录 governance/census/2026-09-26-proxy/（275/275，100%）做出的同 id 决定是 accepted；本次依据阶段 3 期间普查适配器修复后的最终数据（proxy-5，313 次分母）重新确认，结论不变。代为决定：接受候选文字样式组合，不新增字号/行高/字重档位。",
       "decidedAt": "2026-09-28",
       "decidedBy": "主会话（代为决定）"
+    },
+    {
+      "id": "exception.insufficient-attribution-evidence",
+      "phase": 2,
+      "kind": "exception",
+      "title": "出处证据不足（无中文名根屏或无对应组件文件），暂不新增变量",
+      "summary": "以下 4 组取值的出处只有数字节点 id（设计上下文根屏缺中文 data-name，无法判断真正属于哪个组件/楼层）或所属楼层没有对应的组件文件——与 componentMap 现有 43 条映射的核对方法一致（final-fix-C：只在能核对该 id 下全部取值内容、确认语义后才登记映射），本次没有找到足够证据支持新增映射或语义变量，代为决定登记为例外，留待下次普查（真实 REST 普查，或设计上下文补全中文 data-name 后）重新核对。",
+      "ref": "governance/evidence/phase-2-exceptions.md#insufficient-attribution-evidence",
+      "digest": "4dae6ece5219",
+      "detail": "4 组取值：color #999999 ×1（「关联一级分类」楼层，无对应组件文件）；color #FFFFFF@0.5 ×1（无中文名节点）；gradient GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90 ×1（无中文名节点）；gradient GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90 ×1（无中文名节点）。",
+      "values": [
+        {
+          "group": "color",
+          "key": "#999999"
+        },
+        {
+          "group": "color",
+          "key": "#FFFFFF@0.5"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90"
+        },
+        {
+          "group": "gradient",
+          "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90"
+        }
+      ],
+      "status": "accepted",
+      "note": "主会话 2026-10-01 依据设计负责人 2026-09-30 的授权（「按推荐方案执行，无需拍板」）就接手计划 Q5 裁定取 A′。本记录追认的是整条例外：它登记的 4 个取值（color #999999、color #FFFFFF@0.5、渐变 GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90、渐变 GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90）全部照旧，状态仍为 accepted，只把决定人由「主会话（代为决定）」改标为「Claude Code（设计负责人授权）」。其中 #999999（「关联一级分类」楼层）与两个渐变与 P3-R9 无关，本次没有逐条复核；本条从此不再出现在 check --phase 2 的「代为决定、待设计负责人追认」里，设计负责人按阶段 2 待确认项 rules.phase2Exceptions 逐条确认例外时仍应包括本条。#FFFFFF@0.5 已变量化为 product-card.out-of-stock-mask（rgba(255,255,255,0.5)；P3-R9 查明节点 22765:49778 是商品卡「缺货公告」遮罩），但普查样本的 frameName 只是数字 id 22765:49778，componentMap 归不到 product-card，覆盖率里它仍靠本例外算作已覆盖。CLI 改不了例外的取值清单，所以清单里仍有 #FFFFFF@0.5（路线图写「未闭环」）。覆盖率不变：99.5%（1810/1819）。见阶段 5 治理项 rules.p3r9Residual。",
+      "decidedAt": "2026-10-01",
+      "decidedBy": "Claude Code（设计负责人授权）"
     }
   ]
 }

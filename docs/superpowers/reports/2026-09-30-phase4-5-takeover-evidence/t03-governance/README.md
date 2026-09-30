@@ -7,7 +7,7 @@
 - **治理 CLI 入账**（`cli/`）：新建 `tools/governance/src/seeds-phase5.ts`（`SEEDS` 加阶段 5），`pnpm governance seed --phase 5` 写入 11 项，再逐条 `resolve`：
   - D-1…D-7 共 7 项：`--status accepted --by 设计负责人`，`--note` 用计划 Task 3 Step 3 给的原文；
   - Q1 `rules.statusBarModel`、Q3 `rules.touchTargetExceptions`、Q4 `component.profileMemberStatesWithoutSource`：设计负责人 2026-09-30 授权「按推荐方案执行，无需拍板」，`--status accepted --by "Claude Code（设计负责人授权）"`，`--note "设计负责人授权按推荐执行（2026-09-30）：<所取的选项>"`；
-  - Q5 `rules.p3r9Residual`：**没有入账为已决定**，见 §2；
+  - Q5 `rules.p3r9Residual`：T3 **没有照原授权（A）执行**，登记为待确认，见 §2；修复轮 1 按主会话的裁定（A′）用 CLI 入账，见 §7；
   - Q2 不登记：接手 T2 实测覆盖率不变（99.5%，1810/1819，`../t02-device/README.md` §3）；Q6–Q10 按计划由 T11–T13 登记。
 - **CLI 的 `--by` 多一个取值**：`tools/governance/src/pending.ts` 的 `decidedBy` 原来只接受「设计负责人」「主会话（代为决定）」，`Claude Code（设计负责人授权）` 会被 zod 拒绝。加了这个取值；`check` 只把「主会话（代为决定）」算作待追认，新取值与「设计负责人」一样视为已决定。先写失败的测试（`tdd/1-red-decided-by.log`）。
 - **`rules.antdWrappers`**（阶段 3，仍待确认）：summary 末尾追加 D-6 的推迟理由与代价，`pnpm governance seed --phase 3`（`cli/14-seed-p3.log`），`check --phase 3` 显示新内容（`cli/15-check-p3.log`）。
@@ -26,7 +26,7 @@
 - 总体覆盖率由 99.5%（1810/1819）降到 99.4%（1808/1819），与 D-4「接受 99.5%」冲突。
 - 执行之后 CLI 也改不回来：这个 id 既不在待确认列表里，最新决定也不再是「主会话（代为决定）」，`resolve` 找不到它。
 
-所以只把 `rules.p3r9Residual` 登记为待确认项，说明里写了这次模拟和四个选项（A 照原授权执行并接受 99.4%；A′ 用 `accepted` 追认并在 note 写明已变量化；B 给 CLI 加编辑取值清单的命令；C 保持），建议 A′。`pnpm governance check --phase 5` 现在只列这一项（`cli/16-check-p5.log`）。
+所以只把 `rules.p3r9Residual` 登记为待确认项，说明里写了这次模拟和四个选项（A 照原授权执行并接受 99.4%；A′ 用 `accepted` 追认并在 note 写明已变量化；B 给 CLI 加编辑取值清单的命令；C 保持），建议 A′。T3 提交时 `pnpm governance check --phase 5` 只列这一项（`cli/16-check-p5.log`）。主会话随后依据同一授权裁定取 A′，修复轮 1 已执行，见 §7。
 
 ## 3. 治理命令一览（`cli/`）
 
@@ -87,6 +87,25 @@
 - `cli/`：§3 的每条命令。
 - `tdd/`：§4 的 RED/GREEN。
 - `gates/`：§5 的门禁日志。
+- `fix1/`：§7 修复轮 1 的日志（`cli/` 治理命令、`tdd/` RED/GREEN 与反证、`verify/` 验证）。
 - `facts/contract-facts.log`：`../scripts/t03-contract-facts.mts` 的输出（26 个契约的变体、状态、回调、事件、枚举、`badge`/`disabled` 参数）。
 - `facts/facts-grep.log`：`../scripts/t03-facts-grep.sh` 的输出（示例名、测试用例行、键盘用例、对照表行号与复验收核对结果）。
 - 脚本在 `../scripts/`：`t03-q5-coverage-sim.mts`、`t03-contract-facts.mts`、`t03-facts-grep.sh`。
+
+## 7. 修复轮 1（评审 `task-T3-review.md`）
+
+日志都在 `fix1/`，检出一栏写「提交 `3d31a8f` + 修复轮 1 工作区改动」。
+
+**Q5 → A′（主会话依据设计负责人授权的裁定）**，用 CLI 执行（`fix1/cli/`）：
+1. `seeds-phase5.ts` 里 `rules.p3r9Residual` 的 summary 改正脚本路径（评审 Minor 8a：脚本在 `../scripts/t03-q5-coverage-sim.mts`，输出是 `q5-coverage-sim.log`），`pnpm governance seed --phase 5`（`01-seed-p5.log`），让这一项在入账前带上改正后的文字。
+2. `pnpm governance resolve exception.insufficient-attribution-evidence --phase 2 --status accepted --by "Claude Code（设计负责人授权）" --note …`（`02-resolve-exception-p2.log`）。note 写明范围：追认的是整条例外，4 个取值全部照旧，其中 `#999999` 与两个渐变与 P3-R9 无关、这次没有逐条复核；状态仍为 accepted，只改决定人标注；`#FFFFFF@0.5` 已变量化为 `product-card.out-of-stock-mask`，但普查样本归不到组件，覆盖率里仍靠本例外；CLI 改不了取值清单，清单仍含该值（路线图「未闭环」）。`decisions/phase-2.json` 因此多了一条决定（原决定保留，`values`、`summary`、`digest` 与原决定相同）。
+3. `pnpm governance resolve rules.p3r9Residual --phase 5 --status accepted --by "Claude Code（设计负责人授权）" --note …`（`03-resolve-p3r9Residual.log`），note 指向上面那条决定，并说明本项 summary 写的是裁定前的状态。
+4. `check --phase 2`：待确认 5 条不变，「代为决定、待设计负责人追认」由 20 条变为 19 条（`04-check-p2.log`）；`check --phase 5`：没有待确认项（`05-check-p5.log`）。
+5. 覆盖率仍是 99.5%（1810/1819），见 `fix1/verify/`。
+
+**其余各项**：
+- 触控例外的镜像测试改为用 TypeScript 编译器解析 `TOUCH_EXCEPTIONS` 的语法树（评审 Minor 3）。反证：在 `touch-targets.test.tsx` 临时埋一条字段顺序不同的新楼层，旧的正则写法照样 9 条通过（`tdd/0-bug-regex-mirror-passes-with-reordered.log`）；新写法 2 条失败（`tdd/1-red-mirror-reordered.log`）；删掉埋点（`git restore`，与埋点前逐字节相同，`tdd/1b-restore-check.txt`）后 9 条通过（`tdd/2-green-mirror.log`）。
+- 新增 `tools/governance/test/authorized-decisions.test.ts`，钉住带「Claude Code（设计负责人授权）」的决定只限 5 个「阶段:id」（评审 Minor 4）：入账前 RED（仓库里只有 3 个，`tdd/3-red-authorized-ids.log`），入账后 GREEN（`tdd/4-green-authorized-ids.log`）。交接 §5.7 写明这类决定 `resolve` 打不开、要重议时怎么做。
+- `pending.ts` 把三个 `decidedBy` 取值提成导出常量 `DESIGN_LEAD`、`DELEGATED`、`AUTHORIZED`，枚举、默认值与 CLI 用法说明都用常量（评审 Minor 8c）；测试常量 `PENDING` 改名 `Q_ITEMS`（Minor 8b）。
+- `rules.md` 三处：CartItemGroup 去掉不实的「交接 §5.5」引用（Minor 1）；ProfileServiceGrid 去掉机器核对误判的「部分一致」与无关的行号（Minor 2）；CategoryHeader 第 26 行改为 `vars.categoryHeader.bgGradient` 并写明出处，状态段里指出这处过时的句子随之删掉（Minor 6）。
+- 路线图第 13 条、第 67 行（保留「未闭环」）与第 6 条（阶段 2 代为决定 20 → 19）按现状更新；`seeds-phase5.ts` 文件头注释同步。

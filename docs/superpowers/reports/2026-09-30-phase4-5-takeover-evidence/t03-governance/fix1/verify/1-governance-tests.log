@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/governance exec vitest run
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3d31a8f + 修复轮 1 全部工作区改动（提交前，最终内容））
+# 开始：2026-10-01 00:52:55 CST
+
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+
+ Test Files  7 passed (7)
+      Tests  95 passed (95)
+   Start at  00:52:55
+   Duration  261ms (transform 407ms, setup 0ms, import 718ms, tests 146ms, environment 0ms)
+
+# 结束：2026-10-01 00:52:56 CST
+exit=0

@@ -4,7 +4,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `categorySelect`（载荷 `{ id, label }`）、`searchPress`、`allPress`（无载荷）；
-- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.13（第 331–333 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行一致、1 行不符（搜索框行的 `分类页.tsx:255` 对不上）。另：本文件「视觉与实现对照」写顶层用 `vars.homeHeader.bgGradient`，实现用的是 `vars.categoryHeader.bgGradient`（`index.tsx:18`）。计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
+- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.13（第 331–333 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行一致、1 行不符（搜索框行的 `分类页.tsx:255` 对不上）。计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-header.demos.tsx:7`）；
 - (d) 测试：点击——无（三个事件都没有点击用例）；键盘测试：无；
 - 转为 stable 的条件：对照表按 ddds 逐行重做（复验收 §4 严重-2：每个组件至少 5 行、每行可复核）；补三个事件的点击测试与键盘测试。
@@ -23,7 +23,7 @@
 - `allPress`: 点击“全部”按钮展开全部分类抽屉/弹窗。
 
 ## 视觉与实现对照
-- 顶层使用 `vars.homeHeader.bgGradient` 作为统一的叮咚品牌绿色渐变浸润背景。
+- 顶层使用 `vars.categoryHeader.bgGradient`（分类页顶部淡色渐变 #E1FCEC → #FFE9ED，出处 ddds `src/dev/pages/分类页.tsx` 第 250 行）作为浸润背景。
 - 搜索条圆角使用 `vars.radius.full`，与首页搜索栏保持设计语言一致。
 - 零硬编码像素与字号，全部消费 `@ddmc-ds/tokens`。
 
