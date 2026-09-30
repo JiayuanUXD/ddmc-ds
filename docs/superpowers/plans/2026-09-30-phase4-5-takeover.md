@@ -63,6 +63,7 @@
 g0  pnpm install --frozen-lockfile
 g1  pnpm tokens:build            # 之后 git status：dist 只允许 tokens.json / tokens-lite.json 的 generatedAt 变化；有别的变化=源与产物不一致，停下修
 g2  pnpm -r run typecheck
+g2b pnpm manifest                # 测试前先生成清单：文档站 component-page.test.tsx 读 git 忽略的 dist-manifest/（T1 评审 I-3）；文档站分支改成 vitest globalSetup 生成后可去掉，g6 仍保留
 g3  pnpm -r --no-bail run test
 g4  pnpm lint:tokens
 g5  pnpm check:pages
