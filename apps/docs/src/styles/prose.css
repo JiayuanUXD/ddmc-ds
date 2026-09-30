@@ -85,12 +85,15 @@
   background-color: var(--docs-color-surface-muted);
 }
 
-/* 表格单元格与行内代码里很长的、没有空格的字串（设计变量路径、文件路径）可以在任意位置折行：否则窄屏上它们把整页撑出
- * 横向滚动（最终评审 I-1：375 宽时指南「设计变量怎么用」的 docs.sidebar-width 一格就多出 242）。代码块（pre）不受影响：
- * 它的 white-space 是 pre，本来就不折行，照旧横向滚动 */
-.docs-prose td,
-.docs-prose th,
-.docs-prose code {
+/* 手机宽度（紧凑模式，Shell 在 .docs-app 上标 data-compact）下，表格单元格与行内代码里很长的、没有空格的字串（设计变量路径、
+ * 文件路径）可以在任意位置折行：否则窄屏上它们把整页撑出横向滚动（最终评审 I-1：375 宽时指南「设计变量怎么用」的
+ * docs.sidebar-width 一格就多出 242）。只在紧凑模式生效（评审复查，裁决 P35）：`anywhere` 会把表格自动布局里一列的最小宽度压到
+ * 一个字符，桌面宽度下短代码那一列被压得比字串还窄，「false」「stackActions」被从中间劈成两行（71 份使用规则、3 篇指南都带表格）。
+ * 桌面宽度下太宽的表格不折字，改成在自己外面那一层里横向滚动（见下面的 .docs-prose-table）。代码块（pre）不受影响：它的
+ * white-space 是 pre，本来就不折行，照旧横向滚动 */
+[data-compact] .docs-prose td,
+[data-compact] .docs-prose th,
+[data-compact] .docs-prose code {
   overflow-wrap: anywhere;
 }
 
@@ -109,6 +112,21 @@
 .docs-prose table {
   width: 100%;
   border-collapse: collapse;
+}
+
+/* 表格外面的横向滚动容器（评审复查，裁决 P35）：使用规则由 rules-markdown.ts 的 table 渲染器、指南由 scripts/docs-plugins.ts 里的
+ * rehype 插件套上。桌面宽度下长字串不折行（见上面的紧凑模式规则），表格比正文列还宽时（宽表格、窄一点的桌面窗口）在这一层里横向滚动，
+ * 不撑宽整页。
+ * 没有照 GitHub 的写法直接给 table 加 display: block、width: max-content：那样表格只有内容那么宽，每张短表都缩成一截（实测 169 张
+ * 表里 116 张变窄，如 816 缩到 184），不再撑满正文列，与「表格：全宽」的排版不一致；套一层容器，放得下的表格照旧撑满正文列，
+ * 与原来完全一样。表格自己的下外边距挪到容器上：容器与下一个块的外边距照旧合并，间距不变 */
+.docs-prose .docs-prose-table {
+  margin-bottom: var(--space-16);
+  overflow-x: auto;
+}
+
+.docs-prose .docs-prose-table > table {
+  margin-bottom: 0;
 }
 
 .docs-prose th,

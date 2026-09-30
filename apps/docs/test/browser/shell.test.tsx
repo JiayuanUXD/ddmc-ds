@@ -702,12 +702,13 @@ describe('悬停与光标', () => {
   })
 })
 
+/** 整页没有横向滚动：文档的内容宽度不超过视口 */
+const pageWidths = () => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })
+
 // 最终评审 I-1：手机宽度（窄于 docs.breakpoint-compact）下，搜索入口曾缩到 16 宽（触屏没有 ⌘K，它是唯一的搜索入口）、
 // 站名和标题一字一行、好几个页面能横向滚动。紧凑模式收窄内边距、搜索入口只留图标（可访问名称仍是「搜索」）。
 describe('手机宽度（紧凑模式）', () => {
   const PHONE = { width: 375, height: 812 }
-  /** 整页没有横向滚动：文档的内容宽度不超过视口 */
-  const pageWidths = () => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })
 
   it('375 宽：搜索入口至少 32 宽，可访问名称是「搜索」，点它打开搜索弹窗；站名不逐字换行', async () => {
     await page.viewport(PHONE.width, PHONE.height)
@@ -738,5 +739,125 @@ describe('手机宽度（紧凑模式）', () => {
     expect(document.querySelector('[data-docs-article] .docs-prose'), '前提：使用规则已经渲染').not.toBeNull()
     await twoFrames()
     expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+  })
+
+  // 最终评审复查（裁决 P35）：下面三个页面在 375 宽下仍然横向滚动，原因都是里面有一块东西比一行正文还宽——组件值页里 9999px 的全圆角值
+  // 画成的横条、文字页 32 号字的样张、页面预览里固定 375 宽的手机框（放在两侧各 16 的边距里）。改成各在自己的框里收窄、换行或滚动。
+  it('375 宽打开「设计变量 · 组件值」：页面没有横向滚动（全圆角值画成的横条不再把整页撑到一万多像素）', async () => {
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/tokens/component')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 组件值' })).toBeInTheDocument()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+  })
+
+  it('375 宽打开「设计变量 · 文字」：页面没有横向滚动（最大号的文字样张比一行还宽）', async () => {
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/tokens/typography')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 文字' })).toBeInTheDocument()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+  })
+
+  it('375 宽打开页面预览 /pages/product-detail：页面没有横向滚动，375 宽的手机框在自己的框里滚动，宽度不变', async () => {
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/pages/product-detail')
+    const frame = screen.getByTitle('页面预览')
+    await expect.element(frame).toBeInTheDocument()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+    // 手机框仍是真机宽度（预览按 375 宽排版，不能缩）。它比正文列宽，所以外面要有一层横向滚动容器（在正文里面，不是整页），滚动由它承担
+    const iframe = frame.element() as HTMLIFrameElement
+    const screenWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width'))
+    expect(iframe.getBoundingClientRect().width, '手机框的宽度不变，还是 layout.screen.width').toBe(screenWidth)
+    const article = document.querySelector('[data-docs-article]')!
+    let scroller: HTMLElement | null = iframe.parentElement
+    while (scroller && scroller !== article && !/^(auto|scroll)$/.test(getComputedStyle(scroller).overflowX)) scroller = scroller.parentElement
+    expect(scroller !== null && scroller !== article, '手机框外面要有一层横向滚动容器，在正文里面').toBe(true)
+    expect(scroller!.scrollWidth, '手机框比容器宽，靠容器横向滚动').toBeGreaterThan(scroller!.clientWidth)
+  })
+})
+
+// 最终评审复查（裁决 P35）：折行规则 `overflow-wrap: anywhere`（正文表格单元格与行内代码里的长字串可以在任意位置折行）最初写成了任何宽度都生效，
+// 它让桌面宽度下表格的自动布局把短代码那一列压到比字串还窄，「false」「stackActions」被从中间劈成两行，71 份使用规则和 3 篇指南都带表格。
+// 现在只在紧凑模式（手机宽度）生效；桌面宽度下太宽的表格改成在自己外面那一层（.docs-prose-table）里横向滚动，不撑宽整页，放得下的表格照旧撑满正文列。
+describe('桌面宽度的正文表格', () => {
+  /** 正文（使用规则、指南）里每张表格外面的横向滚动容器 */
+  const tableScrollers = () => [...document.querySelectorAll<HTMLElement>('.docs-prose .docs-prose-table')]
+
+  it.each([
+    ['/components/Dialog', ['false', 'stackActions']],
+    ['/guides/figma-writeback', ['primitive.json', 'semantic.json', 'component.json']],
+  ])('1440 宽 %s：表格里的短代码 %j 各占一行，不从中间劈开', async (path, tokens) => {
+    withoutPreviewFrames()
+    await page.viewport(1440, 900)
+    await renderAt(path)
+    const codes = () => [...document.querySelectorAll<HTMLElement>('.docs-prose td code')].filter((code) => tokens.includes(code.textContent ?? ''))
+    // 使用规则、指南正文都是按需加载的：等表格里的代码出现
+    await expect.poll(() => new Set(codes().map((code) => code.textContent)).size, LAZY_WAIT).toBe(tokens.length)
+    await twoFrames()
+    for (const code of codes()) expect(code.getClientRects().length, `「${code.textContent}」占了几行`).toBe(1)
+  })
+
+  it.each([900, 1024])('%d 宽打开楼层 SoulRecipe：使用规则里太宽的表格在自己外面的容器里横向滚动，页面没有横向滚动', async (width) => {
+    withoutPreviewFrames()
+    await page.viewport(width, 900)
+    const screen = await renderAt('/components/SoulRecipe')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    expect(document.querySelector('[data-docs-article] .docs-prose table'), '前提：使用规则里的表格已经渲染').not.toBeNull()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: width, clientWidth: width })
+    // 不是把溢出藏起来：每张表格外面都有横向滚动容器，这一档宽度下有表格比正文列还宽，撑出来的部分在容器里滚得到
+    const tables = [...document.querySelectorAll<HTMLElement>('.docs-prose table')]
+    expect(tableScrollers().length, '每张表格外面都套着一层容器').toBe(tables.length)
+    for (const scroller of tableScrollers()) expect(getComputedStyle(scroller).overflowX, '容器是横向滚动容器').toBe('auto')
+    expect(tableScrollers().filter((scroller) => scroller.scrollWidth > scroller.clientWidth).length, '前提：这个宽度下至少有一张表格比正文列宽').toBeGreaterThan(0)
+  })
+
+  // 手机宽度以外最窄的一档（刚过紧凑模式的断点）：这一档宽度下正文只有 504 宽，使用规则里 34 张表格、指南「设计变量怎么用」的第一张表都比它宽。
+  // 指南由 MDX 编译，表格的容器由 rehype 插件套上；表格不能伸出正文列，撑出来的部分在容器里滚动
+  it('640 宽（刚过紧凑模式的断点）打开指南「设计变量怎么用」：比正文列宽的表格在自己外面的容器里滚动，没有伸出正文列', async () => {
+    await page.viewport(640, 900)
+    const screen = await renderAt('/guides/tokens')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量怎么用' })).toBeInTheDocument()
+    await twoFrames()
+    expect(document.querySelector('.docs-app')!.hasAttribute('data-compact'), '前提：640 宽不是紧凑模式（长字串不折行）').toBe(false)
+    const article = document.querySelector<HTMLElement>('[data-docs-article]')!
+    const columnRight = article.getBoundingClientRect().right - parseFloat(getComputedStyle(article).paddingRight)
+    expect(document.querySelectorAll('.docs-prose table').length, '前提：指南里有表格').toBeGreaterThan(0)
+    expect(tableScrollers().length, '每张表格外面都套着一层容器').toBe(document.querySelectorAll('.docs-prose table').length)
+    expect(tableScrollers().filter((scroller) => scroller.scrollWidth > scroller.clientWidth).length, '前提：这个宽度下有表格比正文列宽').toBeGreaterThan(0)
+    for (const scroller of tableScrollers()) {
+      expect(getComputedStyle(scroller).overflowX, '容器是横向滚动容器').toBe('auto')
+      expect(scroller.getBoundingClientRect().right, '容器没有伸出正文列').toBeLessThanOrEqual(columnRight + 1)
+    }
+    expect(pageWidths()).toEqual({ scrollWidth: 640, clientWidth: 640 })
+  })
+
+  // 放得下的表格不受影响：容器只在表格比正文列宽时才用得上。GitHub 的写法（table 自己 display: block、width: max-content）会让每张短表缩成内容那么宽
+  // （实测 169 张表里 116 张变窄，Dialog 的第一张表 816 缩到 674），与「表格：全宽」的排版不一致，所以用容器
+  it.each(['/components/Dialog', '/guides/tokens'])('1440 宽 %s：放得下的表格照旧撑满正文列', async (path) => {
+    withoutPreviewFrames()
+    await page.viewport(1440, 900)
+    await renderAt(path)
+    await expect.poll(() => tableScrollers().length, LAZY_WAIT).toBeGreaterThan(0)
+    await twoFrames()
+    const fitting = tableScrollers().filter((scroller) => scroller.scrollWidth <= scroller.clientWidth)
+    expect(fitting.length, '前提：有放得下的表格').toBeGreaterThan(0)
+    for (const scroller of fitting) {
+      const table = scroller.querySelector('table')!
+      expect(table.getBoundingClientRect().width, `「${scroller.querySelector('th')?.textContent}」表的宽度`).toBeGreaterThanOrEqual(scroller.clientWidth - 1)
+    }
+  })
+})
+
+// 最终评审复查（裁决 P35）：组件值页里 `swiper.indicator-dot-radius` 是 9999px 的全圆角值，画成横条就有一万多像素宽，任何宽度下整页都能横向滚动
+describe('桌面宽度的组件值页', () => {
+  it('1440 宽打开「设计变量 · 组件值」：页面没有横向滚动', async () => {
+    await page.viewport(1440, 900)
+    const screen = await renderAt('/tokens/component')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 组件值' })).toBeInTheDocument()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: 1440, clientWidth: 1440 })
   })
 })

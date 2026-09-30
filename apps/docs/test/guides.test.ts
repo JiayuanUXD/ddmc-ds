@@ -169,6 +169,19 @@ describe('MDX 编译', () => {
     }
   })
 
+  // 最终评审复查（裁决 P35）：表格外面套一层横向滚动容器（scripts/docs-plugins.ts 里的 rehype 插件），表格比正文列还宽时在容器里滚动，不撑宽整页；
+  // 使用规则里的表格由 rules-markdown.ts 的 table 渲染器套同一个类名（样式在 prose.css）
+  it('表格外面套着横向滚动容器（docs-prose-table），.md 与 .mdx 都是', async () => {
+    const plugin = mdxPlugin()
+    const table = '| 甲 | 乙 |\n|---|---|\n| 1 | 2 |\n'
+    for (const name of ['sample.md', 'sample.mdx']) {
+      const result = await plugin.transform.call({}, table, join(REPO_ROOT, 'docs/guides', name))
+      const code = result!.code
+      expect(code, `${name} 的表格外面要有容器`).toContain('"docs-prose-table"')
+      expect(code.indexOf('"docs-prose-table"'), `${name}：容器在表格外面`).toBeLessThan(code.indexOf('_components.table'))
+    }
+  })
+
   it('.md 里的尖括号与花括号原样保留（不当 JSX 或表达式解析）', async () => {
     const file = join(REPO_ROOT, 'docs/guides/sample.md')
     const result = await mdxPlugin().transform.call({}, '# 标题\n\n用法：pnpm tokens:compare-figma <文件1> [文件2 …]，取值写成 {color.text.primary}。\n', file)

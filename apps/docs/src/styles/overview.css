@@ -68,3 +68,9 @@
   transform-origin: top left;
   pointer-events: none;
 }
+
+/* 页面预览页（/pages/:id）里手机框外面的容器（评审复查，裁决 P35）：手机框是固定的真机宽度，手机宽度下（紧凑模式，正文两侧各留 16）比正文列
+ * 还宽，在这一层里横向滚动，不撑宽整页。只在紧凑模式加滚动：桌面宽度下放得下，而容器一旦是滚动容器，手机框投在外面的阴影就会被容器的边裁掉 */
+[data-compact] .docs-page-frame {
+  overflow-x: auto;
+}

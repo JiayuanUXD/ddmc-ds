@@ -382,6 +382,23 @@ describe.each(['light', 'dark'] as const)('%s 主题下的弹窗外观', (theme)
       expect(contrast(over(parseRgba(style.color), background), background)).toBeGreaterThanOrEqual(4.5)
     }
   })
+
+  // 最终评审复查（P35）：副标题里的命中（最终评审 M3）原来没有测试守着对比度——上面那条用「按钮」搜，命中只在标题里。副标题是次级文字色，
+  // 落在同一块浅底上，实测浅色 8.0:1；深色下选中的那一行（底色是 surface-muted）5.9:1、没选中的行 7.3:1（当初注释里写的「深色约 7:1」只对没选中的行），
+  // 都不低于 4.5:1。第一条结果默认就是选中的，所以最低的那一档也在检查范围内。
+  it.each([
+    ['Button', '组件英文名'],
+    ['color.text', '设计变量路径'],
+  ])('搜「%s」（%s）：副标题里命中的字，文字与底色的对比度不低于 4.5:1', async (query) => {
+    await openDialog(query)
+    const marks = [...document.querySelectorAll<HTMLElement>('.docs-search-subtitle mark')]
+    expect(marks.length, '前提：命中在副标题里').toBeGreaterThan(0)
+    for (const mark of marks) {
+      const style = getComputedStyle(mark)
+      const background = effectiveBackground(mark)
+      expect(contrast(over(parseRgba(style.color), background), background), `「${mark.textContent}」的对比度`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
 })
 
 // 最终评审 M3：方案 §6「匹配到的文字加高亮」。英文名、设计变量路径显示在副标题里，命中在那里时原来一个 <mark> 都没有

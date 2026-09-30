@@ -573,4 +573,18 @@ describe('renderRulesMarkdown', () => {
   it('只有文档标题的文件渲染成空', () => {
     expect(renderRulesMarkdown('# 只有标题').trim()).toBe('')
   })
+
+  // 最终评审复查（裁决 P35）：表格外面套一层横向滚动容器（样式在 prose.css），表格比正文列还宽时在容器里滚动，不撑宽整页；
+  // 指南里的表格由 scripts/docs-plugins.ts 的 rehype 插件套同一个类名。表格本身的输出照默认的来
+  it('每张表格外面套着一层横向滚动容器，表格本身的输出不变；表格以外的内容不受影响', () => {
+    const table = '| 甲 | `乙` |\n|---|:-:|\n| 1 | **2** |\n'
+    const html = renderRulesMarkdown(`## 标题\n\n${table}\n段落\n\n${table}`)
+    const wrapped = /<div class="docs-prose-table"><table>\n<thead>[\s\S]*?<\/table>\n<\/div>/g
+    expect(html.match(wrapped)?.length, '两张表格各套一层容器').toBe(2)
+    expect(html.match(/<table>/g)?.length).toBe(2)
+    expect(html).toContain('<th align="center"><code>乙</code></th>')
+    expect(html).toContain('<td align="center"><strong>2</strong></td>')
+    expect(html).toContain('<p>段落</p>')
+    expect(html).toContain('<h3 id="rules-1">标题</h3>')
+  })
 })

@@ -46,12 +46,16 @@ export function PagePreview() {
         </select>
       </label>
 
-      <iframe
-        title="页面预览"
-        src={src}
-        style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
-        className="rounded-12 border docs-border shadow-level-2"
-      />
+      {/* 手机框固定是真机宽度（预览按这个宽度排版，不能缩）：手机宽度下比两侧各留 16 的正文列还宽，放进自己的横向滚动容器里，不撑宽整页
+          （评审复查，裁决 P35；样式见 styles/overview.css）。iframe 用 block：放进容器后不再是 flex 子项，行内的 iframe 下面会多出一截基线空隙 */}
+      <div className="docs-page-frame">
+        <iframe
+          title="页面预览"
+          src={src}
+          style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+          className="block rounded-12 border docs-border shadow-level-2"
+        />
+      </div>
     </div>
   )
 }
