@@ -6,8 +6,8 @@
 
 | 位置 | 原说法 | 更正 | 依据 |
 |---|---|---|---|
-| §1 表、§2 | 各项数字（导出 category 1487 KB 等、「4977 条全绿」、截图 ui 175 / biz 37 / blocks 63 合计 275） | 这些数字取自早于 `0ebfd28` 的提交；`0ebfd28` 实测见复验收 §2（149 个测试文件 / 5090 个用例，通过 148 / 5087，失败 3）；截图基准真实数为 ui 175、biz 34、blocks 63（biz 的 37 里有 3 张失败截图，接手 T1 已删除） | 复验收 §2；其证据 `2026-09-30-phase4-5-reacceptance-evidence/ra-logs/g2-test.log`（逐包相加：测试文件 148 通过 / 1 失败 / 共 149，用例 5087 / 3 / 5090）、`x1-export-all.log`、`g5-manifest.log`；截图数按 `git ls-tree -r --name-only 0ebfd28` 数 `*-chromium-darwin.png`：ui 175、biz 34、blocks 63，同一提交里另有 biz 3、blocks 7、docs 1 张失败截图（`*-1.png`）入库，接手 T1 已逐个 `git rm` |
-| §3 Track 4（原第 89 行，现第 111 行） | 「`pnpm governance check` 不再报 `tokens.provisional` 摘要漂移」 | 这句只在 `e9b3f36` 当时成立：`f330ac0` 新增 17 个 provisional 变量后没重跑 seed，`0ebfd28` 上仍报漂移（记录在案的摘要 `deaeab245997` ≠ 最新构建的 `43ae63679a6f`）。漂移已由 main 的 `905f9a6`（2026-09-30 登记 `neutral.600` 时重跑 `pnpm governance seed --phase 1`，摘要改为 `442073b07202`，暂定变量 731 → 749）消除；接手 T1 在 `3757f07` 上再跑 `pnpm governance seed --phase 1` 没有产生变化，并加了 `tools/governance/test/repo-drift.test.ts`（阶段 0–5 的固定项未写入或摘要漂移都会让 `pnpm -r run test` 失败） | 复验收 §2 附加检查；`git show --stat f330ac0`（新增 `order-action-bar.json`、`order-item.json`、`order-item-corridor.json`，provisional 3 + 6 + 8 = 17 个，没有改 `governance/`）；`git show 905f9a6 -- governance/pending/phase-1.json`；接手证据 `t01-gates/tdd/`（守卫在 `fc29499` 上复现漂移失败） |
+| §1 表、§2、§6 第 5 条 | 各项数字（导出 category 1487 KB 等、「4977 条全绿」、截图 ui 175 / biz 37 / blocks 63 合计 275、「blocks 在修复波里净增 7 张」、「修复波后 63 张」） | 这些数字取自早于 `0ebfd28` 的提交；`0ebfd28` 实测见复验收 §2（149 个测试文件 / 5090 个用例，通过 148 / 5087，失败 3）。截图张数要分提交看：写本记录时（`197222a`）`find` 数到的 175 / 37 / 63（合计 275）里有 biz 3、blocks 7 张失败截图，真实基准是 ui 175、biz 34、blocks 56（合计 265）；`0ebfd28` 上 `f330ac0` 新增三个订单楼层 7 张基准后是 175 / 34 / 63（合计 272），另有 biz 3、blocks 7、docs 1 张失败截图，接手 T1 已删除。「blocks 净增 7 张」不实：ProductCard 的三个新示例是 biz 的基准（biz 31 → 34），blocks 当时多出的 7 张是 `04d11c8` 加进来的失败截图 | 复验收 §2；其证据 `2026-09-30-phase4-5-reacceptance-evidence/ra-logs/g2-test.log`（逐包相加：测试文件 148 通过 / 1 失败 / 共 149，用例 5087 / 3 / 5090）、`x1-export-all.log`、`g5-manifest.log`；截图按提交用 `git ls-tree -r --name-only <提交>` 分别数 `*-chromium-darwin.png` 与 `*-<数字>.png`：`ec2de0d` 基准 175 / 31 / 56；`197222a` 基准 175 / 34 / 56、失败截图 0 / 3 / 7（另 docs 1）；`0ebfd28` 基准 175 / 34 / 63、失败截图 0 / 3 / 7（另 docs 1）；`git diff --name-status ec2de0d 197222a`、`197222a 0ebfd28`（两个截图目录）。命令与输出见 `2026-09-30-phase4-5-takeover-evidence/t01-gates/fix1/screenshot-counts.log` |
+| §3 Track 4（原第 89 行，现第 115 行） | 「`pnpm governance check` 不再报 `tokens.provisional` 摘要漂移」 | 这句从 `e9b3f36` 到 `f330ac0` 之前成立（其间 `b868d9e` 改设计变量后也重跑了 seed，摘要 `1e63e8398977` → `deaeab245997`，暂定变量 763 → 731）：`f330ac0` 新增 17 个 provisional 变量后没重跑 seed，`0ebfd28` 上仍报漂移（记录在案的摘要 `deaeab245997` ≠ 最新构建的 `43ae63679a6f`）。漂移已由 main 的 `905f9a6`（2026-09-30 登记 `neutral.600` 时重跑 `pnpm governance seed --phase 1`，摘要改为 `442073b07202`，暂定变量 731 → 749）消除；接手 T1 在 `3757f07` 上再跑 `pnpm governance seed --phase 1` 没有产生变化，并加了 `tools/governance/test/repo-drift.test.ts`（阶段 0–5 的固定项未写入或摘要漂移都会让 `pnpm -r run test` 失败） | 复验收 §2 附加检查；`git show --stat f330ac0`（新增 `order-action-bar.json`、`order-item.json`、`order-item-corridor.json`，provisional 3 + 6 + 8 = 17 个，没有改 `governance/`）；`git show 905f9a6 -- governance/pending/phase-1.json`；接手证据 `t01-gates/tdd/`（守卫在 `fc29499` 上复现漂移失败）；逐提交核对（重算每个提交 `dist/tokens.json` 的摘要，与同一提交的 `pending/phase-1.json` 比较）见 `t01-gates/fix1/provisional-drift-history.log`：`e9b3f36`、`b868d9e` 无漂移，`f330ac0` 起漂移，`905f9a6` 消除 |
 | §4.1–4.3 标题 | 「（未提交）」 | 已提交：§4.1 在 `06d40e0`；§4.2、§4.3 在 `b868d9e` | `git log --format=%h -1 -- packages/tokens/src/component/search-bar.json`、`… -- packages/biz/src/module-title/assets/layers.ts` 都是 `b868d9e`（该提交给 search-bar、icon-grid 的描述补了行号，并新建三个 `layers.ts`）；`… -- packages/blocks/test/browser/touch-targets.test.tsx` 查到的是 `f330ac0`，那是 §4.4 后来追加订单楼层例外的提交，§4.1 的内容由 `06d40e0` 新建该文件（+284 行）提交 |
 | §4.4、§4.8、§7 | 「D-2 阻塞解除」 | 修复波自行宣布，当时设计负责人没有决定；设计负责人 2026-09-30 才决定 D-2（采用 `25720:188895`、`25708:175995`），见复验收 §1.1 | 复验收 §1.1、§4 重要-4 |
 | §4.6 | 「文档站『待迁移』断言已在既有测试里落地」（M7） | 不实：修复波没有改 `apps/docs/test/browser/tokens-categories.test.tsx`；接手 T4 补 | `git log ec2de0d..0ebfd28 -- apps/docs/test/browser/tokens-categories.test.tsx` 输出为空；复验收 §3 M7 |
@@ -16,7 +16,7 @@
 | §5.8 | 「阶段 3 用 `2026-09-26-proxy`、阶段 4/5 用 `proxy-5`，分母变大」 | 不实：阶段 3 也用 `proxy-5`（99.7%，1813/1819，阶段 3 验收记录第 11、252 行），两次分母都是 1819；真正原因是 `98239ec`（标题栏角标改用 Badge）、`98a28c1`（促销栏两个艺术字变量加弃用指向）之后 `51b8613` 重算，`PingFang SC\|600\|9\|10\|0`、`PingFang SC\|900\|11\|11\|-0.5`、`PingFang SC\|900\|12\|12\|0.3` 三次取值失去精确匹配，1813→1810（P3-R8、P3-R13 两处归一化）；设计负责人 2026-09-30 接受 99.5%（D-4），不合并 `claude/wonderful-dijkstra-30f80d` 上的两条例外 | `docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 第 11 行（普查目录 `proxy-5`）、第 252 行（99.7%，1813/1819）；`git show 98239ec`（`nav-bar`、`add-to-cart-bar` 的角标文字弃用，指向 `badge.label-text-small`）、`git show 98a28c1`（`promo-bar` 两个文字样式弃用，指向 `text.standard.11`、`text.standard.12`）；接手 T1 基线 `t01-gates/baseline/g11-tokens-coverage.log`（`3757f07`：99.5%，1810/1819），`governance/census/2026-09-26-proxy-5/coverage.json` 里这三个取值是 `uncovered`，样本在 ddds `src/components/标题栏/标题栏.tsx:84`、`src/blocks/促销栏/index.tsx:43`、`:60`；复验收 §4 重要-7 |
 | §6 第 11 条 | M5「无法复现」 | 不实：`census/proxy/config.json:29` 已由 `875521c` 改为 `"商品瀑布流": "product-card"` | `sed -n 29p census/proxy/config.json`；`git log -L29,29:census/proxy/config.json` 最近一次修改是 `875521c` |
 | §7 | 「7 道门禁在 `7e5c7f9` 上全绿」「148 个测试文件 / 5087 个用例全过」「需要 `CODEBUDDY_SAFE_DELETE_BULK_THRESHOLD`」 | 不实：`7e5c7f9` 干净检出上 `apps/docs` 类型检查 TS2307（`CoveragePage.tsx` 直到 `0ebfd28` 才入库）、`tools/structure` 3 个用例失败；148/5087 是 `0ebfd28` 失败运行里通过的部分；复验收环境里 `docs:build` 不需要那个变量 | 复验收 §2（`7e5c7f9` 一行）；`git ls-tree 7e5c7f9 apps/docs/src/pages/coverage/` 为空，而同一提交的 `apps/docs/src/App.tsx:21` 引用 `./pages/coverage/CoveragePage.js`；三个订单楼层的 `rules.md` 在 `7e5c7f9`、`0ebfd28` 都不存在（main 的 `d98a757` 才补上草稿）；接手 T1 基线 `t01-gates/baseline/g09-docs-build.log` 在没有设这个变量的环境里 exit 0 |
-| §7（原第 324 行，现第 359 行） | Figma 文件 key `AJikPirZ5Gqhnn` | 应为 `AJikPirZmrpaP59L6Gqhnn`（交接 §1.2） | `docs/handoff/2026-09-28-antigravity-handoff.md` 第 53 行；本记录 §4.8 第一段写的就是正确的 key |
+| §7（原第 324 行，现第 363 行） | Figma 文件 key `AJikPirZ5Gqhnn` | 应为 `AJikPirZmrpaP59L6Gqhnn`（交接 §1.2） | `docs/handoff/2026-09-28-antigravity-handoff.md` 第 53 行；本记录 §4.8 第一段写的就是正确的 key |
 
 > **依据**：`docs/superpowers/reports/2026-09-29-phase4-5-review.md`（阶段 4–5 验收评审：**不通过**）
 > **计划**：`docs/superpowers/plans/2026-09-29-phase4-5-fixes.md`
@@ -50,10 +50,14 @@
   5090 个用例，通过 148 / 5087，`tools/structure` 失败 3）（4966 → 4977：本波新增页面状态测试 6 条、
   `/coverage` 路由测试 2 条、Dialog iOS 滚动锁测试 1 条、CategoryView 真实交互测试 7 条、
   AI 生成 35 条等，同时删掉了若干条断言旧行为（"自愈会删未知楼层"）的用例）。
-- 截图基准（`find … -name '*.png' | wc -l`）：ui 175 张、biz ~~37~~ 34 张、blocks 63 张，**合计 ~~275~~ 272 张**
-  （勘误见文首：`find` 把失败截图也数进去了；`0ebfd28` 上 biz 有 3 张、blocks 有 7 张、docs 有 1 张失败截图入库，接手 T1 已删除）。
-  其中 blocks 在修复波里净增 7 张（新增 ProductCard 的 three-col/swimlane/new-user 三个示例、
-  primary 模板 5 Tab 后的基准更新、两个吸底栏高度变化）。
+- 截图基准（`find … -name '*.png' | wc -l`）：ui 175 张、biz ~~37~~ 34 张、blocks ~~63~~ 56 张，**合计 ~~275~~ 265 张**
+  （勘误见文首：写本记录时（`197222a`）`find` 把失败截图也数进去了——真实基准是 ui 175、biz 34、blocks 56，合计 265，
+  另有失败截图 biz 3、blocks 7；`0ebfd28` 上 `f330ac0` 新增三个订单楼层的 7 张基准后是 ui 175、biz 34、blocks 63，合计 272，
+  另有 biz 3、blocks 7、docs 1 张失败截图，接手 T1 已删除。逐提交计数见 `2026-09-30-phase4-5-takeover-evidence/t01-gates/fix1/screenshot-counts.log`。）
+  ~~其中 blocks 在修复波里净增 7 张（新增 ProductCard 的 three-col/swimlane/new-user 三个示例、
+  primary 模板 5 Tab 后的基准更新、两个吸底栏高度变化）。~~（勘误见文首：不实。ProductCard 这三个示例是 biz 的基准
+  （biz 31 → 34）；blocks 在 `197222a` 上多出的 7 张是 `04d11c8` 加进来的失败截图，primary 模板与两个吸底栏只是改了已有基准、
+  张数不变；blocks 真正新增的 7 张基准是 `f330ac0` 的三个订单楼层，`0ebfd28` 上才有。）
 - 契约数（`dist-manifest`）：组件 49、楼层与骨架 ~~34~~ 37、页面 7（勘误见文首：34 是更早提交上的数，`0ebfd28` 上是 37，见复验收 §2 第 6 行）。
 - 导出体积：见上表；首页因迁到 PrimaryTemplate（带底部 TabBar）从 2043 KB 涨到 2125 KB（见 §5.7）。
 
@@ -109,7 +113,7 @@
   search-bar 9、ingredient-nutrition 7、product-info-list 6、soul-recipe 5、faq 3、review-area 1，
   合计 90 条；home-header 的变量原本就有标记），重新 `pnpm tokens:build` 并
   `pnpm governance seed --phase 1`，`pnpm governance check` 不再报 `tokens.provisional` 摘要漂移
-  （勘误见文首：这句只在 `e9b3f36` 当时成立；`f330ac0` 新增 17 个暂定变量后没有重跑 seed，`0ebfd28` 上仍报漂移，
+  （勘误见文首：这句从 `e9b3f36` 到 `f330ac0` 之前成立（其间 `b868d9e` 也重跑了 seed）；`f330ac0` 新增 17 个暂定变量后没有重跑 seed，`0ebfd28` 上仍报漂移，
   直到 main 的 `905f9a6` 重跑 seed 才消除）。
 - **4.2 / 4.3 未完成**：见 §4.2、§4.3。
 
@@ -335,7 +339,7 @@ cart-empty/home）原本就有 overlays，不动。所有 overlay 内容是占�
 | 2 | P4-R3：把遮罩归并为 `product-card.out-of-stock-mask` 与 `product-card.out-of-stock-badge`（`phase4-acceptance.md:160`） | **半不实**：`product-card.out-of-stock-mask` 存在，`product-card.out-of-stock-badge` **不存在**（`packages/tokens/src/component/product-card.json` 里查不到）。 |
 | 3 | P5-R3：`generator.ts` 支持"外部 LLM 适配器"（`phase5-acceptance.md:143,155`） | **当时不实**：`llmCaller` 是可选参数、命令行从来不传，实际只跑关键词匹配；修复波（`055e69a`）才补上真实调用链路。 |
 | 4 | PrimaryTemplate"完美复刻 ddds 真实 6 个 `iconAsset` 切图"（`phase5-acceptance.md:118`） | **不实**：当时只用了 4 个（`home`/`category`/`cart`/`mine`），素材是阶段 3 就搬好的；修复波把第 5 个 tab（中间 AI 广告位）补上后仍是 4 个 `iconAsset` + 1 个 `variant: 'ai'`。 |
-| 5 | 阶段 5 报告写 blocks 有"74 个"截图基准（`phase5-acceptance.md:49`） | 实际是 56 张（修复波后 63 张，见 §2）。 |
+| 5 | 阶段 5 报告写 blocks 有"74 个"截图基准（`phase5-acceptance.md:49`） | 实际是 56 张（~~修复波后 63 张~~，见 §2）。（勘误见文首：写本条时（`197222a`）blocks 的 63 张里有 7 张失败截图，真实基准仍是 56；63 张基准要到 `f330ac0` 新增三个订单楼层之后才有，`0ebfd28` 上是 63。阶段 5 验收时（`a303f37`）blocks 基准 56 张，本条的「56」无误。） |
 | 6 | 阶段 4 报告声称实现、代码里没有的功能：搜索栏热词滚动、商品卡片会员价/价格阶梯、商品信息列表展开收起、模块标题副标题/跳转链接/操作区、会员角标黑金/折扣/年卡变体、常见问题折叠、首页轮播（实为静态图） | 逐项核对属实：这些描述在代码里都不存在，原报告的相关表述已按本记录更正。 |
 | 7 | 阶段 5 报告没有说明 11 个新楼层全部是 `draft` | 属实：那 11 个楼层的契约 `status` 都是 `draft`，原报道未提。 |
 | 8 | 阶段 5 的决定表缺「代价（如何推翻）」列 | 属实：本波未回填原表的每一行，代之以本记录 §5 与各提交信息里的"理由/代价"。 |

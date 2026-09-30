@@ -4,14 +4,16 @@
 # 文件头三行是命令、检出与提交号、开始时间，最后一行是 `exit=<退出码>`。
 #
 # 用法：bash p1-gates.sh <检出根目录> <日志目录>
-#       P1_PURE=1 bash p1-gates.sh …   严格按计划 P1 的顺序，不加下面的 g02b（T1 基线用它记录原样的失败）
+#       P1_PURE=1 bash p1-gates.sh …   不跑 g02b，也就是计划 d8c87ab 修订之前的 P1 顺序（T1 基线就是这样跑的，
+#                                       用来原样记录 g3 的失败）；现行的 P1 请用默认方式
 #
 # 约定（计划 G3）：arm64 原生 shell；不用 timeout 包装；不运行 playwright install；构建与测试依次执行、不并行。
-# g02b（默认执行）：在 g3 之前先跑一次 pnpm manifest。原因：apps/docs 的
-#   test/browser/component-page.test.tsx「在 Button 点『设计变量』→ 从左侧目录去图标页 → 后退」依赖 git 忽略的构建产物
-#   dist-manifest/（「设计变量」一节的变量清单撑出页面高度，#tokens 才能滚到顶部栏下沿）；P1 的 g6 在 g3 之后，
-#   干净检出上 g3 因此必然失败 1 条（接手 T1 基线 3757f07，见 t01-gates/baseline）。这条测试属于文档站分支
-#   （计划 G15 不许本计划改），根因修复已提请主会话；在那之前按主会话的说明「干净检出要先 pnpm manifest 再跑文档站浏览器测试」执行。
+# g02b（默认执行）= 计划 P1 的 g2b（d8c87ab 写进计划；交接 §4.3 也改成先生成清单再测试）：在 g3 之前先跑一次
+#   pnpm manifest。原因：apps/docs 的 test/browser/component-page.test.tsx「在 Button 点『设计变量』→ 从左侧目录去图标页
+#   → 后退」依赖 git 忽略的构建产物 dist-manifest/（「设计变量」一节的变量清单撑出页面高度，#tokens 才能滚到顶部栏下沿）；
+#   修订前的 P1 只在 g3 之后的 g6 生成它，干净检出上 g3 因此必然失败 1 条（T1 基线 3757f07 见 t01-gates/baseline；
+#   同一克隆只差这一步的对照见 t01-gates/fix1/docs-control-*.log）。文档站分支把清单改成由 Vitest globalSetup 自己生成
+#   之后，g2b 可以去掉，g6 仍保留。
 # 辅助核对（各自一个日志，exit=0 表示合格）：
 #   g01b  g1 之后：只允许 packages/tokens/dist/tokens.json、tokens-lite.json 变化，而且把 ISO 时间戳
 #         换成 <TS> 之后与 HEAD 逐字节一致（= 只有 generatedAt 变了）；

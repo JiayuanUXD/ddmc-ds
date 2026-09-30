@@ -1,0 +1,227 @@
+# 命令：bash docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t01-drift-guard-red.sh <干净克隆> tools/governance/test/repo-drift.test.ts（工作树里的新版，尚未提交）
+# 克隆：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean（提交 d8c87ab）
+
+## 场景 0：不改任何文件
+----- 旧版：pnpm exec vitest run --reporter=verbose test/repo-drift.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移 2ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移 4ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移 1ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移 0ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:27:43
+   Duration  127ms (transform 31ms, setup 0ms, import 61ms, tests 8ms, environment 0ms)
+
+exit=0
+----- 新版：pnpm exec vitest run --reporter=verbose test/repo-drift.fix1.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 3ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 4ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 1ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 反证：复制一份阶段 1 的待确认文件，手改其中一条不带 digest 的固定项的 summary——只比 digest 的检查看不出来，逐字段比较能报出来 6ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:27:43
+   Duration  128ms (transform 31ms, setup 0ms, import 61ms, tests 14ms, environment 0ms)
+
+exit=0
+
+## 场景 1：手改 governance/pending/phase-1.json 里 rules.figmaWriteback 的 summary（在末尾加「（手改）」）
+ governance/pending/phase-1.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+----- 旧版：pnpm exec vitest run --reporter=verbose test/repo-drift.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移 3ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移 4ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移 1ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移 0ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:27:44
+   Duration  132ms (transform 33ms, setup 0ms, import 65ms, tests 8ms, environment 0ms)
+
+exit=0
+----- 新版：pnpm exec vitest run --reporter=verbose test/repo-drift.fix1.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 3ms
+ × test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 7ms
+   → 待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 pnpm governance seed --phase 1: expected [ Array(1) ] to deeply equal []
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 1ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 反证：复制一份阶段 1 的待确认文件，手改其中一条不带 digest 的固定项的 summary——只比 digest 的检查看不出来，逐字段比较能报出来 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致
+AssertionError: 待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 pnpm governance seed --phase 1: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "field": "summary",
++     "id": "rules.figmaWriteback",
++   },
++ ]
+
+ ❯ test/repo-drift.fix1.test.ts:66:9
+     64|         textDrift,
+     65|         `待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 …
+     66|       ).toEqual([])
+       |         ^
+     67|     })
+     68|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:27:44
+   Duration  136ms (transform 31ms, setup 0ms, import 62ms, tests 17ms, environment 0ms)
+
+exit=1
+（已还原 phase-1.json）
+
+## 场景 2：改 seeds-phase3.ts 里 rules.antdWrappers 的 summary（开头加「（推迟，D-6）」），不重跑 pnpm governance seed
+ tools/governance/src/seeds-phase3.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+----- 旧版：pnpm exec vitest run --reporter=verbose test/repo-drift.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移 3ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移 4ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移 1ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移 0ms
+ ✓ test/repo-drift.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移 0ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:27:45
+   Duration  135ms (transform 34ms, setup 0ms, import 67ms, tests 9ms, environment 0ms)
+
+exit=0
+----- 新版：pnpm exec vitest run --reporter=verbose test/repo-drift.fix1.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 3ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 4ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 1ms
+ × test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 3ms
+   → 待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 pnpm governance seed --phase 3: expected [ { id: 'rules.antdWrappers', …(1) } ] to deeply equal []
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 反证：复制一份阶段 1 的待确认文件，手改其中一条不带 digest 的固定项的 summary——只比 digest 的检查看不出来，逐字段比较能报出来 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/repo-drift.fix1.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致
+AssertionError: 待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 pnpm governance seed --phase 3: expected [ { id: 'rules.antdWrappers', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "field": "summary",
++     "id": "rules.antdWrappers",
++   },
++ ]
+
+ ❯ test/repo-drift.fix1.test.ts:66:9
+     64|         textDrift,
+     65|         `待确认项的文字与最新种子不一致（改了种子文案没重跑 seed，或手改了 governance/ 下的 JSON）：请运行 …
+     66|       ).toEqual([])
+       |         ^
+     67|     })
+     68|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:27:45
+   Duration  142ms (transform 31ms, setup 0ms, import 62ms, tests 17ms, environment 0ms)
+
+exit=1
+（已还原 seeds-phase3.ts）
+
+## 场景 3：变异检查——新版里逐字段比较不再记录差异（drift.push 换成空操作），数据不改
+1
+----- 变异版：pnpm exec vitest run --reporter=verbose test/repo-drift.mutant.test.ts
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/tools/governance
+
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 0：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 3ms
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 1：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 4ms
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 2：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 1ms
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 3：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 4：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ ✓ test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 阶段 5：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致 0ms
+ × test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 反证：复制一份阶段 1 的待确认文件，手改其中一条不带 digest 的固定项的 summary——只比 digest 的检查看不出来，逐字段比较能报出来 8ms
+   → expected [] to deeply equal [ Array(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/repo-drift.mutant.test.ts > 仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed） > 反证：复制一份阶段 1 的待确认文件，手改其中一条不带 digest 的固定项的 summary——只比 digest 的检查看不出来，逐字段比较能报出来
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "field": "summary",
+-     "id": "rules.figmaWriteback",
+-   },
+- ]
++ []
+
+ ❯ test/repo-drift.mutant.test.ts:84:25
+     82|       expect(unseeded).toEqual([])
+     83|       expect(digestDrift, '只比 digest 的检查看不出手改的 summary（这正是修复轮 1 补上的漏洞）…
+     84|       expect(textDrift).toEqual([{ id: target!.id, field: 'summary' }])
+       |                         ^
+     85|     } finally {
+     86|       rmSync(root, { recursive: true, force: true })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:27:46
+   Duration  138ms (transform 32ms, setup 0ms, import 64ms, tests 17ms, environment 0ms)
+
+exit=1
+
+# 结束：0 个未提交改动（应为 0）
+exit=0

@@ -1,0 +1,33 @@
+# 命令：pnpm manifest；然后 cd apps/docs && pnpm exec vitest run --project browser test/browser/component-page.test.tsx
+# 检出：同一个干净克隆 d8c87ab，紧接上一次（A）之后，只多了 pnpm manifest 这一步
+$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
+已生成 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/dist-manifest/：tokens.json（820 个设计变量）、components.json（49 个组件）、blocks.json（37 个楼层/骨架）、pages.json（7 个页面）
+exit(manifest)=0
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01-fix1/clean/apps/docs
+
+9:26:25 PM [vite] (client) [Unhandled error] TypeError: text.replace is not a function
+ > cell src/pages/components/component-markdown.ts:62:14
+    60 |  
+    61 |  function cell(text: string): string {
+    62 |    return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+       |                ^
+    63 |  }
+    64 |  
+ > buildComponentMarkdown src/pages/components/component-markdown.ts:113:46
+ > onClick src/pages/components/CopyMarkdownButton.tsx:15:14
+ > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+ > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+ > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+ > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+ > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+
+
+ Test Files  1 passed (1)
+      Tests  54 passed (54)
+   Start at  21:26:20
+   Duration  8.65s (transform 0ms, setup 126ms, import 840ms, tests 7.20s, environment 0ms)
+
+exit=0

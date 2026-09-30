@@ -25,7 +25,7 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 
 ## 进展记录（时间倒序）
 
-- 2026-09-30 20:44 CST：Claude Code 按接手计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md` 开工；T1 完成：门禁在干净检出上复绿、失败截图删除并加忽略规则、修复波记录勘误。STATUS 仍为 BLOCKED（接手期间防止 Antigravity 恢复修改），全部完成后由 Claude Code 提请设计负责人批准再改。补充：阶段 1 的 `tokens.provisional` 摘要漂移已由 main 的 `905f9a6` 重跑种子消除，T1 加了守卫 `tools/governance/test/repo-drift.test.ts`；干净检出上要先 `pnpm manifest` 再跑全量测试（文档站 `component-page.test.tsx` 有一条浏览器测试依赖 git 忽略的 `dist-manifest/`，不先生成就失败 1 条；这条测试属于文档站分支，根因修复已提请主会话），门禁原始输出与说明见 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/`。
+- 2026-09-30 20:44 CST：Claude Code 按接手计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md` 开工；T1 完成：门禁在干净检出上复绿（`d3e00a3` 干净检出终验，见 `t01-gates/final/`）、失败截图删除并加忽略规则、修复波记录勘误。STATUS 仍为 BLOCKED（接手期间防止 Antigravity 恢复修改），全部完成后由 Claude Code 提请设计负责人批准再改。补充：阶段 1 的 `tokens.provisional` 摘要漂移已由 main 的 `905f9a6` 重跑种子消除，T1 加了守卫 `tools/governance/test/repo-drift.test.ts`；干净检出上要先 `pnpm manifest` 再跑全量测试（文档站 `component-page.test.tsx` 有一条浏览器测试依赖 git 忽略的 `dist-manifest/`，不先生成就失败 1 条；这条测试属于文档站分支，根因修复已提请主会话），门禁原始输出与说明见 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/`。
 
 - 2026-09-30 19:00 CST：**设计负责人决定：阶段 4–5 的后续工作全部由 Claude Code 完成，不再交给 Antigravity。STATUS 置为 `BLOCKED`（原因即此条）。Antigravity 请停止在本仓库的修改，不要再按复验收报告 §7 动手。** 复验收报告 §7 的清单与 §1.1 的决定由 Claude Code 在单独分支上执行，完成后由 Claude Code 更新本文件。
 

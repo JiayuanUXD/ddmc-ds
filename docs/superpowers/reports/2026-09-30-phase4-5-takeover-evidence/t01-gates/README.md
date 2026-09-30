@@ -4,16 +4,22 @@
 
 ## 文件
 
-- `baseline/`：基线，干净检出 `3757f07`（`baseline/commit.txt`）。计划写的基线提交是 `fc29499`，之后分支又同步了 main 的 `f2792c7`、`3757f07`，基线按分支当时的 HEAD 跑；严格按 P1 顺序（`P1_PURE=1`，不加 g02b）。
-- `final/`、`commit.txt`：终验，干净检出 `d3e00a3`（T1 的修复提交），用该提交里的 `scripts/p1-gates.sh` 按 P1 全跑，外加 g02b（见「g3 与 dist-manifest」）。
+- `baseline/`：基线，干净检出 `3757f07`（`baseline/commit.txt`）。计划写的基线提交是 `fc29499`，之后分支又同步了 main 的 `f2792c7`、`3757f07`，基线按分支当时的 HEAD 跑；按当时的 P1 顺序（计划 `d8c87ab` 加入 g2b 之前；`P1_PURE=1`，不跑 g02b）。基线实际跑了两次：第一次的 g11b 把 `coverage.md` 标题里的生成日期（「设计变量覆盖率报告（2026-09-29）」→「（2026-09-30）」）判成了时间戳以外的变化，于是把 `p1-gates.sh` 的时间戳归一化放宽到这个标题日期，在新的干净克隆上重跑。两次各门禁的结果逐项相同，这里只归档第二次（开始于 20:36:17）；第一次的日志没有保留。
+- `final/`、`commit.txt`：终验，干净检出 `d3e00a3`（T1 的修复提交），用该提交里的 `scripts/p1-gates.sh` 按 P1 全跑，外加 g02b（即计划现在的 g2b，见「g3 与 dist-manifest」）。
 - `tdd/`：两个守卫测试与根因核对的原始输出。
   - `1-red-worktree-3757f07.log`：修复前在工作树跑计划 Step 3 的命令——`screenshots.test.ts` 3 条里 2 条失败（第 1 条列出 11 个被跟踪的失败截图，第 3 条 `git check-ignore` 对 `b-1.png` 返回 1）；`repo-drift.test.ts` 6 条全过（漂移已由 main 的 `905f9a6` 消除，见下）。
   - `2-red-repo-drift-fc29499.log`：把 `repo-drift.test.ts` 放进切到 `fc29499` 的干净克隆里跑——「阶段 1」失败，`tokens.provisional` 记录在案的摘要 `deaeab245997` ≠ 最新构建的 `43ae63679a6f`，与复验收 §2 报告的漂移完全一致，证明守卫能拦住这类漂移。
   - `3-seed-phase1-noop.log`：工作树里 `pnpm governance seed --phase 1`，`governance/` 没有任何变化（`phase-1.json` 已是最新）。
   - `4-green-worktree.log`：删掉 11 张失败截图、加上忽略规则之后，同一条命令两个测试全过（6 + 3 条）。
-  - `5-docs-component-page-with-manifest.log`：基线克隆在 g6 生成 `dist-manifest/` 之后单独跑 `apps/docs` 的 `component-page.test.tsx`，54 条全过（见下面「g3 与 dist-manifest」）。
+  - `5-docs-component-page-with-manifest.log`：第一次（未归档的）基线克隆在 g6 生成 `dist-manifest/` 之后单独跑 `apps/docs` 的 `component-page.test.tsx`，54 条全过（开始于 20:33:28，见下面「g3 与 dist-manifest」）。只改一个变量的对照见 `fix1/docs-control-*.log`。
+- `fix1/`：评审修复轮 1 的证据（命令与输出）。
+  - `docs-control-A-without-manifest.log`、`docs-control-B-with-manifest.log`：同一个干净克隆（`d8c87ab`），A 在没有 `dist-manifest/` 时单独跑 `component-page.test.tsx`，1 条失败 / 53 条通过；B 只多跑一次 `pnpm manifest`，54 条全过。
+  - `screenshot-counts.log`：按提交数被跟踪的截图（基准 / 失败截图），核对修复波记录 §2、§6 第 5 条（评审 I-1），脚本 `../scripts/t01-screenshot-counts.sh`。
+  - `provisional-drift-history.log`：逐提交重算 `tokens.provisional` 摘要并与记录在案的比较（评审 M-3），脚本 `../scripts/t01-provisional-drift-history.mjs`。
+  - `drift-guard-red.log`：新旧两版 `repo-drift.test.ts` 在干净克隆里对「手改待确认 JSON」「改种子文案不重跑 seed」两种情形的反应，以及反证那一条的变异检查（评审 I-2），脚本 `../scripts/t01-drift-guard-red.sh`。
+  - `governance-test-green.log`：工作树里 `pnpm --filter @ddmc-ds/governance test` 全过。
 
-## 基线（`3757f07`，严格按 P1 顺序）
+## 基线（`3757f07`，修订前的 P1 顺序）
 
 | 日志 | exit | 摘录 |
 |---|---|---|
@@ -69,7 +75,7 @@ g10 摘要（基线）：
 3. 阶段 1 的 `tokens.provisional` 摘要漂移（复验收 §2 报告的那一条）在基线上**已经不存在**：main 的 `905f9a6`（2026-09-30 登记 `neutral.600`）重跑了 `pnpm governance seed --phase 1`，摘要 `deaeab245997` → `442073b07202`，暂定变量 731 → 749（`git show 905f9a6 -- governance/pending/phase-1.json`）。
 4. g3 日志里的 `[Unhandled error] TypeError: text.replace is not a function` 不是缺陷：它来自 `component-page.test.tsx`「复制为 Markdown：程序错误照常抛出」这条测试故意喂入的坏数据（`callbacks: [{ name: 5 }]`），测试断言的正是这个错误；它不计入失败，有没有 `dist-manifest/` 都会出现。
 
-## 终验（`d3e00a3`，P1 + g02b）
+## 终验（`d3e00a3`，P1 含 g2b）
 
 | 日志 | exit | 摘录 |
 |---|---|---|
@@ -112,6 +118,6 @@ g10 摘要（基线）：
 
 ## g3 与 dist-manifest
 
-`apps/docs/src/data/manifest.ts` 用 `import.meta.glob` 读 git 忽略的构建产物 `dist-manifest/`（没有时页面照常渲染、只显示「请先运行 pnpm manifest」）。组件页「设计变量」一节的变量清单撑出页面高度，上面那条测试要求点「设计变量」后 `#tokens` 标题能滚到顶部栏下沿——清单不存在时页面不够长，滚不到。P1 的 g6（`pnpm manifest`）排在 g3 之后，所以**干净检出上 g3 必然失败 1 条**；工作树里通常已有 `dist-manifest/`，所以平时看不到。核对：同一个克隆在 g6 之后单独跑这个文件 54 条全过（`tdd/5-docs-component-page-with-manifest.log`）。这条测试来自文档站分支（`b435048`），在 `fc29499` 之前就已进入本分支，不是接手引入的。
+`apps/docs/src/data/manifest.ts` 用 `import.meta.glob` 读 git 忽略的构建产物 `dist-manifest/`（没有时页面照常渲染、只显示「请先运行 pnpm manifest」）。组件页「设计变量」一节的变量清单撑出页面高度，上面那条测试要求点「设计变量」后 `#tokens` 标题能滚到顶部栏下沿——清单不存在时页面不够长，滚不到。修订前的 P1 只在 g3 之后的 g6（`pnpm manifest`）生成它，所以**干净检出上 g3 必然失败 1 条**；工作树里通常已有 `dist-manifest/`，所以平时看不到。核对：第一次基线的克隆在 g6 之后单独跑这个文件 54 条全过（`tdd/5-docs-component-page-with-manifest.log`）；修复轮 1 在同一个干净克隆里只改这一个变量做了对照——没有清单时 1 条失败 / 53 条通过，`pnpm manifest` 之后 54 条全过（`fix1/docs-control-A-without-manifest.log`、`fix1/docs-control-B-with-manifest.log`）。这条测试来自文档站分支（`b435048`），在 `fc29499` 之前就已进入本分支，不是接手引入的。
 
-计划 G15 不允许本计划改 `component-page.test.tsx` 或文档站的测试配置，所以 T1 没有改代码，而是按主会话的说明（「干净检出要先 `pnpm manifest` 再跑文档站浏览器测试」）在 `p1-gates.sh` 里默认加一步 **g02b = `pnpm manifest`**（排在 g3 之前，g6 照常再跑一次），并把根因修复交给主会话：让这条测试不依赖 `dist-manifest/`（例如文档站 Vitest 的 globalSetup 先生成清单，或测试自己保证页面够长），或者把 P1 的 g6 挪到 g3 之前。修好之前，干净检出上的全量测试都要先 `pnpm manifest`。
+计划 G15 不允许本计划改 `component-page.test.tsx` 或文档站的测试配置，所以 T1 没有改代码，而是按主会话的说明（「干净检出要先 `pnpm manifest` 再跑文档站浏览器测试」）在 `p1-gates.sh` 里默认加一步 **g02b = `pnpm manifest`**（排在 g3 之前，g6 照常再跑一次），并把根因修复交给主会话。之后主会话在 `d8c87ab` 把这一步写进了计划 P1（g2b），修复轮 1 把交接文档 §4.3 的门禁顺序同样改成先 `pnpm manifest` 再测试。根因修复（文档站 Vitest 的 globalSetup 先生成清单，或让测试不依赖清单撑出的页面高度）归文档站分支；在那之前，干净检出上的全量测试都要先 `pnpm manifest`。

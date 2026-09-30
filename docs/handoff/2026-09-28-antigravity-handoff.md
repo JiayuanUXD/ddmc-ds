@@ -128,7 +128,7 @@ ddmc-ds/
 | `pnpm governance check [--phase N]` / `resolve …` / `seed …` | 治理：查看待确认项、记录决定、刷新种子项 |
 | `pnpm check:pages` | 校验全部页面配置（含 `E_EVENT_FIELD`、`E_TOKEN_PATH` 等） |
 | `pnpm manifest` | 生成 `dist-manifest/`（组件/楼层/页面/设计变量清单，给 AI 用） |
-| `pnpm export <页面 id>` | 导出单文件 HTML，例如 `pnpm export product-detail`（约 0.7 MB，预算 2.2 MB——D-5，2026-09-30） |
+| `pnpm export <页面 id>` | 导出单文件 HTML，例如 `pnpm export product-detail`（约 0.7 MB（阶段 3 时），`d3e00a3` 上为 968 KB；预算 2.2 MB——D-5，2026-09-30） |
 | `pnpm docs:dev` / `pnpm docs:build` | 文档站开发 / 构建 |
 | `pnpm --filter @ddmc-ds/ui gen:icons` | 新增图标目录后重新生成 `names.ts`（不要手改） |
 
@@ -137,14 +137,16 @@ ddmc-ds/
 ### 4.3 每次提交前的完整验证（组件任务标准 §9）
 ```
 pnpm -r run typecheck
+pnpm manifest              # 先于测试：文档站有测试读它生成的 dist-manifest/（见下）
 pnpm -r run test
 pnpm lint:tokens
 pnpm check:pages
-pnpm manifest
 pnpm export product-detail
 pnpm docs:build
 ```
-提交后 `git status` 必须干净。测试产生的失败截图（`__screenshots__` 下名字很长的 `*-1.png`）要删掉。
+`pnpm manifest` 要放在测试之前（2026-09-30 起，与接手计划 P1 的 g2b 一致）：文档站 `apps/docs/test/browser/component-page.test.tsx` 有一条浏览器测试依赖 git 忽略的构建产物 `dist-manifest/`——组件页「设计变量」一节的变量清单撑出页面高度，没有清单时 `#tokens` 滚不到顶部栏下沿。干净检出上先跑测试就会失败 1 条；工作树里通常留着以前生成的 `dist-manifest/`，所以平时看不出来。文档站分支把清单改成由 Vitest globalSetup 自己生成之后，这一步可以回到原来的位置。
+
+提交后 `git status` 必须干净。测试产生的失败截图（`__screenshots__` 下名字很长的 `*-1.png`）要删掉；`.gitignore` 已忽略这类文件（2026-09-30 起），`git status` 里看不到，要用 `find packages apps -path '*/__screenshots__/*' -name '*-[0-9].png'` 查。
 
 ### 4.4 Figma 令牌的安全规则（设计负责人明确要求，必须遵守）
 - 令牌只从环境变量或 `.env.local` 里的 `FIGMA_TOKEN` 读取。**绝不打印、不写入日志、不提交**；**绝不要求设计负责人把令牌粘贴到对话里**。
