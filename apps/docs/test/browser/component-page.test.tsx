@@ -236,12 +236,16 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
     expect(getComputedStyle(device).overflow, '圆角要裁住里面的 iframe').toBe('hidden')
   })
 
-  // 参考机型改成 390×844（D-7）之后，原来「换成 390×844」的覆盖值正好就是默认值，用例什么也证明不了（跟进计划 F2 交接）。换成一个与默认值不同的尺寸——
-  // 375×812（原来的参考机型，读起来一目了然）——并先断言它确实与默认值不同：哪天参考机型又变回这个尺寸，这里会明说，而不是悄悄又空转。
-  it('宽高跟着 layout.screen：换成与默认不同的 375×812，组件预览与骨架预览的设备框、iframe 都跟着变', async () => {
-    const OVERRIDE = { width: 375, height: 812 }
+  // 参考机型改成 390×844（D-7）之后，原来「换成 390×844」的覆盖值正好就是默认值，用例什么也证明不了（跟进计划 F2 交接）。F2 的交接改成 375×812（原来的参考机型）
+  // 又留了个洞（F2 评审 M2）：有人把预览的高度写回旧机型的 `812px`，这条用例照样通过，要靠别的用例才抓得到。所以覆盖值取一个既不是现在的默认值、
+  // 也不是原来的参考机型的尺寸——360×780（一款真实存在的较小手机）——并先断言这两点：哪天参考机型变成这个尺寸，这里会明说，而不是悄悄又空转。
+  it('宽高跟着 layout.screen：换成既不是默认、也不是旧参考机型的 360×780，组件预览与骨架预览的设备框、iframe 都跟着变', async () => {
+    const OVERRIDE = { width: 360, height: 780 }
+    const PREVIOUS_REFERENCE = { width: 375, height: 812 }
     expect(parseFloat(cssVar('--layout-screen-width')), '前提：覆盖的宽度与默认的参考机型宽度不同，否则这条用例证明不了任何事').not.toBe(OVERRIDE.width)
     expect(parseFloat(cssVar('--layout-screen-height')), '前提：覆盖的高度与默认的参考机型高度不同').not.toBe(OVERRIDE.height)
+    expect(OVERRIDE.width, '前提：覆盖的宽度也不是旧参考机型（375）的宽度，写回旧的字面量会被抓到').not.toBe(PREVIOUS_REFERENCE.width)
+    expect(OVERRIDE.height, '前提：覆盖的高度也不是旧参考机型（812）的高度，写回旧的字面量会被抓到').not.toBe(PREVIOUS_REFERENCE.height)
     lightPreviewFrames()
     root().style.setProperty('--layout-screen-width', `${OVERRIDE.width}px`)
     root().style.setProperty('--layout-screen-height', `${OVERRIDE.height}px`)
