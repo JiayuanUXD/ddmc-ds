@@ -11,13 +11,14 @@
       "fg": { "$type": "color", "$value": "{color.white.1000}", "$description": "深色正文：白色" },
       "fg-muted": { "$type": "color", "$value": "{color.white.1000-a65}", "$description": "深色次级文字：白色 65%。HeroUI 实测约 #737373，在黑底上对比度偏低，取更易读的一档（代为决定，见验收记录）" },
       "fg-subtle": { "$type": "color", "$value": "{color.neutral.500}", "$description": "与浅色相同：原始灰阶 #808080（黑底对比度约 5.3:1，白底约 3.95:1，与浅色主题的弱化文字一致）" },
-      "fg-nav": { "$type": "color", "$value": "{color.neutral.600}", "$description": "与浅色相同：原始灰 #737373（color.neutral.600）。深色取值是执行方代为决定，待设计负责人确认：设计负责人 2026-09-30 的决定 D2 写的是「未选中导航文字用 #737373，对齐 HeroUI」，跟进计划 F1 要求深色也与 HeroUI 实测一致，HeroUI 深色（v3.2.6，2026-09-30）侧栏、栏目标签、本页目录里未选中的文字同样是 #737373。已有的原始色里没有等价的一档（最近的 neutral.500 #808080 色差 ΔE2000 = 5.13，白色 35% 叠在黑底上是 #595959，色差 9.77），所以与浅色共用这个新登记的原始灰。对比度：黑底 4.43:1，低于 14px 文字要求的 4.5:1；原来的白色 65%（8.6:1）更易读" },
+      "fg-nav": { "$type": "color", "$value": "{color.neutral.600}", "$description": "与浅色相同：原始灰 #737373（color.neutral.600）。深色取值是执行方代为决定，待设计负责人确认：设计负责人 2026-09-30 的决定 D2 写的是「未选中导航文字用 #737373，对齐 HeroUI」，跟进计划 F1 要求深色也与 HeroUI 实测一致，HeroUI 深色（v3.2.6，2026-09-30）侧栏、栏目标签、本页目录里未选中的文字、深浅色切换里未选中的图标同样是 #737373。已有的原始色里没有等价的一档（最近的 neutral.500 #808080 色差 ΔE2000 = 5.13，白色 35% 叠在黑底上是 #595959，色差 9.77），所以与浅色共用这个新登记的原始灰。对比度：黑底 4.43:1，低于 14px 文字要求的 4.5:1；原来的白色 65%（8.6:1）更易读" },
       "accent": { "$type": "color", "$value": "{color.brand.default}", "$description": "与浅色相同：品牌绿在黑底上对比度足够" },
       "accent-subtle": { "$type": "color", "$value": "{color.green.500-a9}", "$description": "深色强调浅底：品牌绿 9% 叠在深色上。浅色用的浅绿在黑底上过亮" },
       "on-accent": { "$type": "color", "$value": "{color.text.inverse}", "$description": "与浅色相同：品牌绿上的白字" },
       "overlay": { "$type": "color", "$value": "{color.overlay.mask}", "$description": "与浅色相同：半透明黑遮罩" },
       "stage": { "$type": "color", "$value": "{color.bg.card}", "$description": "与浅色相同：设备框里组件自己的浅色画布，以及设计变量页阴影、圆角、组件值演示块的浅色底，深色外壳里也始终是浅色（方案 §4、总体方案 §7.2）。预览区（舞台）本身在深色外壳里是深色，见 preview-stage" },
-      "preview-stage": { "$type": "color", "$value": "{color.neutral.900}", "$description": "深色预览舞台：原始灰阶 color.neutral.900（#1A1A1A，与 surface 同值），比黑色页面底浅一档。组件第一期只有浅色，所以深色外壳里预览区不再是一大块白色，而是这块深色舞台，组件只在里面的设备框里保留自己的浅色画布（docs.color.stage）——设计负责人 2026-09-30 的决定。舞台取 surface 这一档而不是页面底：接在下面的代码面板（白色 10% 叠在黑底上，同为 #1A1A1A）与它连成一块，总览缩略图框也看得出范围；HeroUI 深色的示例卡片与缩略图是透明底（页面底 #060607）加边框（#212124），「页面底还是 surface」由执行方代为决定" }
+      "preview-stage": { "$type": "color", "$value": "{color.neutral.900}", "$description": "深色预览舞台：原始灰阶 color.neutral.900（#1A1A1A，与 surface 同值），比黑色页面底浅一档。组件第一期只有浅色，所以深色外壳里预览区不再是一大块白色，而是这块深色舞台，组件只在里面的设备框里保留自己的浅色画布（docs.color.stage）——设计负责人 2026-09-30 的决定。舞台取 surface 这一档而不是页面底：接在下面的代码面板（白色 10% 叠在黑底上，同为 #1A1A1A）与它连成一块，总览缩略图框也看得出范围；HeroUI 深色的示例卡片与缩略图是透明底（页面底 #060607）加边框（#212124），「页面底还是 surface」由执行方代为决定" },
+      "segmented-selected": { "$type": "color", "$value": "{color.neutral.700}", "$description": "深色切换选中项底色：原始灰阶 color.neutral.700（#4D4D4D）。HeroUI 深色实测（v3.2.6，2026-09-30，像素取样）页面底 #060607、容器 #202023、选中项 #2C2C2C：容器明显比页面底亮，选中项只比容器再亮一点。叮咚深色的容器是 docs.color.surface-muted（白 10% 叠在黑底上，#1A1A1A），比黑色页面底亮的程度与 HeroUI 一致；选中项要比容器亮，就得取比 #1A1A1A 更亮的原始色，现有原始灰里只有 neutral.700（#4D4D4D），比 HeroUI 的 #2C2C2C 亮不少，但白色图标落在上面对比度够，不新增原始色（主会话裁定）。另一种做法是把容器改成黑色、选中项取 surface（#1A1A1A）：容器会与黑色页面底融为一体，与 HeroUI 容器明显比页面底亮的层次不符，没有采用" }
     }
   }
 }

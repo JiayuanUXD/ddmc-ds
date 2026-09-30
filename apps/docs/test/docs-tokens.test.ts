@@ -22,15 +22,16 @@ const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/
 }
 
 // 方案 §4 的 12 个，加跟进计划 F1（设计负责人 2026-09-30 决定 D1、D2）新增的 4 个：导航文字灰、当前目录项底色、目录项悬停底色、窄屏抽屉底色；
-// 再加修复轮 1（设计负责人看过深色外壳之后的决定）新增的 1 个：预览舞台（深色下不再是一大块白色）
+// 再加修复轮 1（设计负责人看过深色外壳之后的决定）新增的 1 个：预览舞台（深色下不再是一大块白色）；
+// 再加 F2 修复轮 1 新增的 1 个：深浅色切换选中项的底色（深色下原来与容器同色，看不出选中的是哪一项）
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
-  'preview-stage',
+  'preview-stage', 'segmented-selected',
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })
@@ -211,5 +212,56 @@ describe('文档站变量说明里的参考机型（D-7）', () => {
   it('layout.screen 自己登记的就是 390 × 844（说明里写的数字以它为准）', () => {
     expect(byPath.get('layout.screen.width')?.value).toBe('390px')
     expect(byPath.get('layout.screen.height')?.value).toBe('844px')
+  })
+})
+
+// F2 修复轮 1：深浅色切换选中项的底色。HeroUI 实测（v3.2.6，1440×900，2026-09-30，像素取样）：深色页面底 #060607、容器 #202023、选中项 #2C2C2C；
+// 浅色页面底 #F5F5F5、容器 #EDEDEE、选中项 #F9F9F9。叮咚深色原来选中项取 docs.color.surface（#1A1A1A），容器取 docs.color.surface-muted
+// （白 10% 叠在黑底上，也是 #1A1A1A），同色；不新增原始色（主会话裁定），现有原始灰里比 #1A1A1A 亮的一档是 neutral.700（#4D4D4D）。
+// HeroUI 深色的容器明显比页面底亮（#202023 对 #060607），所以保持容器是 surface-muted，只把选中项抬高一档；
+// 「容器改黑、选中项取 #1A1A1A」会让容器与页面底融为一体，与 HeroUI 的层次关系不符。
+describe('深浅色切换选中项的底色（F2 修复轮 1）', () => {
+  const light = (path: string) => byPath.get(path)?.modes?.light ?? byPath.get(path)?.value
+  const dark = (path: string) => byPath.get(path)?.modes?.dark ?? byPath.get(path)?.value
+
+  it('docs.color.segmented-selected：浅色是白色（与原来选中项用的 surface 一样，浅色不变），深色是 neutral.700（#4D4D4D）', () => {
+    expect(light('docs.color.segmented-selected')).toBe('#FFFFFF')
+    expect(dark('docs.color.segmented-selected')).toBe('#4D4D4D')
+    expect(light('docs.color.segmented-selected'), '浅色与 surface 同值，浅色外观没有变').toBe(light('docs.color.surface'))
+  })
+
+  it('深色下它与容器（docs.color.surface-muted）、页面底（docs.color.bg）都分得开；不靠新增原始色', () => {
+    expect(dark('docs.color.segmented-selected')).not.toBe(dark('docs.color.surface'))
+    expect(dark('docs.color.segmented-selected')).not.toBe(dark('docs.color.surface-muted'))
+    expect(dark('docs.color.segmented-selected')).not.toBe(dark('docs.color.bg'))
+    // 没有新增原始色：#4D4D4D 是 color.neutral.700，原来就在
+    expect(byPath.get('color.neutral.700')?.value).toBe('#4D4D4D')
+  })
+
+  it('说明写明出处：HeroUI 实测（版本、日期、三个颜色）、为什么不取 surface、不新增原始色', () => {
+    const description = byPath.get('docs.color.segmented-selected')?.description ?? ''
+    for (const needle of ['HeroUI', 'v3.2.6', '2026-09-30', '#202023', '#2C2C2C', '#060607', 'neutral.700', '不新增原始色']) {
+      expect(description, `docs.color.segmented-selected 的说明要写「${needle}」`).toContain(needle)
+    }
+    const darkDescription = darkSource.docs.color['segmented-selected']?.$description ?? ''
+    for (const needle of ['neutral.700', '#1A1A1A', 'HeroUI']) expect(darkDescription, `深色说明要写「${needle}」`).toContain(needle)
+  })
+})
+
+// F2 评审 M5：令牌的说明要跟着用途改。切换项现在是 26 × 26 的正方形（宽高共用 docs.segmented-item-height），未选中的图标用 docs.color.fg-nav。
+describe('令牌说明与用途一致（F2 评审 M5）', () => {
+  it('docs.segmented-item-height 的说明写明宽与高都取它（26 × 26 的正方形），标签不再只说「高度」', () => {
+    const token = byPath.get('docs.segmented-item-height') as (ManifestToken & { label?: string }) | undefined
+    expect(token?.description ?? '').toContain('宽')
+    expect(token?.description ?? '').toContain('26 × 26')
+    expect(token?.description ?? '').toContain('图标')
+    expect(token?.label ?? '', '标签跟着用途改成「尺寸」').toContain('尺寸')
+  })
+
+  it('docs.color.fg-nav 的说明把深浅色切换里未选中的图标也列为用途，并写明 HeroUI 实测', () => {
+    const description = byPath.get('docs.color.fg-nav')?.description ?? ''
+    expect(description).toContain('深浅色切换')
+    expect(description).toContain('图标')
+    for (const needle of ['HeroUI', 'v3.2.6', '2026-09-30', 'D2']) expect(description, `docs.color.fg-nav 的说明仍要写「${needle}」`).toContain(needle)
   })
 })

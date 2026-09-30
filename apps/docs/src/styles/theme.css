@@ -56,8 +56,7 @@
 
 /* 切换项是 26 × 26 的正方形：宽、高取同一个变量 docs.segmented-item-height（它登记的就是「切换项 26 × 26」）。
  * 图标是实心的（ThemeToggle 给 DocsIcon 传 filled，fill 取当前文字色），所以选中、悬停时文字色一变，图标跟着变。
- * 未选中的图标用 docs.color.fg-nav（原始灰 #737373）：HeroUI 实测两个主题下未选中的切换项都是 #737373，选中项是正文色。深色下选中项的底色与容器同为
- * #1A1A1A（没有更亮的一档可用），选中与否全靠图标颜色区分，这一档灰比原来的次级文字色（白 65%）离正文色更远，区分得更清楚 */
+ * 未选中的图标用 docs.color.fg-nav（原始灰 #737373）：HeroUI 实测两个主题下未选中的切换项都是 #737373，选中项是正文色 */
 .docs-segmented-item {
   display: inline-flex;
   align-items: center;
@@ -69,8 +68,10 @@
   color: var(--docs-color-fg-nav);
 }
 
+/* 选中项的底色是专门登记的 docs.color.segmented-selected：浅色是白色（与原来一样），深色是 neutral.700。原来深色下取 docs.color.surface（#1A1A1A），
+ * 与容器（docs.color.surface-muted，白 10% 叠在黑底上，也是 #1A1A1A）同色，看不出选中的是哪一项（F2 评审）。HeroUI 深色：容器 #202023、选中项 #2C2C2C */
 .docs-segmented-item[aria-checked='true'] {
-  background-color: var(--docs-color-surface);
+  background-color: var(--docs-color-segmented-selected);
   color: var(--docs-color-fg);
 }
 

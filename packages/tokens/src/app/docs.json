@@ -75,8 +75,8 @@
     "segmented-item-height": {
       "$type": "dimension",
       "$value": "26px",
-      "$extensions": { "com.ddmc": { "label": "文档站·分段切换项高度", "provisional": true } },
-      "$description": "深浅色分段切换每一项的高度，HeroUI 文档站实测（方案 §14）切换项 26 × 26、容器内边距 4"
+      "$extensions": { "com.ddmc": { "label": "文档站·分段切换项尺寸", "provisional": true } },
+      "$description": "深浅色分段切换每一项的宽与高：26 × 26 的正方形，宽、高都取这一个变量（里面放 14 × 14 的图标，内边距 6 用通用间距阶梯）。HeroUI 文档站实测（方案 §14）切换项 26 × 26、容器内边距 4。变量名沿用「高度」：切换项原来是文字，只用它作高度，跟进计划 F2 改成图标之后宽也取它，没有另登记一个同值的宽度变量"
     },
     "example-preview-padding": {
       "$type": "dimension",
@@ -295,7 +295,7 @@
         "$type": "color",
         "$value": "{color.neutral.600}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·导航文字", "provisional": true } },
-        "$description": "未选中的导航文字：左侧目录项、栏目标签、本页目录项。设计负责人 2026-09-30 决定 D2：新登记原始灰 #737373（color.neutral.600），对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）——侧栏、栏目标签、本页目录里未选中的文字浅色、深色下都是 #737373。对比度：白底 4.74:1，页面灰 #F5F5F5 上 4.35:1，低于 14px 文字要求的 4.5:1；设计负责人已知并接受与 HeroUI 一致"
+        "$description": "未选中的导航文字与图标：左侧目录项、栏目标签、本页目录项，以及深浅色切换里未选中的图标（跟进计划 F2 起，见 styles/theme.css）。设计负责人 2026-09-30 决定 D2：新登记原始灰 #737373（color.neutral.600），对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）——侧栏、栏目标签、本页目录里未选中的文字、深浅色切换里未选中的图标，浅色、深色下都是 #737373。对比度：白底 4.74:1，页面灰 #F5F5F5 上 4.35:1，低于 14px 文字要求的 4.5:1；设计负责人已知并接受与 HeroUI 一致"
       },
       "accent": {
         "$type": "color",
@@ -332,6 +332,12 @@
         "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·预览舞台", "provisional": true } },
         "$description": "组件与页面预览区的底色（舞台）：组件示例、用法预览、页面预览页里设备框外面的一圈，以及组件总览、页面总览的缩略图框。浅色下是白色，取叮咚 color.bg.card（DS-1），与 docs.color.stage 同值；深色下是深色（见 docs.dark.json）。组件第一期只有浅色（方案 §4、总体方案 §7.2），原来深色外壳里预览区是一大块白色，设计负责人 2026-09-30 决定改成深色舞台，组件只在设备框里保留自己的浅色画布（画布仍用 docs.color.stage）。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：示例卡片与总览缩略图是透明底（就是页面底，浅色 #F5F5F5、深色 #060607）加 1px 分隔线边框；叮咚浅色下组件要落在白底上，所以浅色仍是白色"
+      },
+      "segmented-selected": {
+        "$type": "color",
+        "$value": "{color.bg.card}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·切换选中项底色", "provisional": true } },
+        "$description": "深浅色图标分段切换里选中项的底色。浅色下是白色，取叮咚 color.bg.card（DS-1），与 docs.color.surface 同值（浅色外观没有变），落在容器（docs.color.surface-muted，#E6E6E6）上；深色下取现有原始灰里比容器亮一档的 neutral.700（#4D4D4D），见 docs.dark.json。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30，像素取样）：浅色页面底 #F5F5F5、容器 #EDEDEE、选中项 #F9F9F9；深色页面底 #060607、容器 #202023、选中项 #2C2C2C。F2 评审（2026-10-01）指出，深色下原来的选中项（docs.color.surface，#1A1A1A）与容器（docs.color.surface-muted，白 10% 叠在黑底上，同为 #1A1A1A）同色，看不出选中的是哪一项；主会话裁定单独登记这个角色，不新增原始色"
       }
     }
   }
