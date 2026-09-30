@@ -31,14 +31,14 @@
         "on": {
           "contactRider": [
             {
-              "action": "toast",
-              "text": "正在呼叫配送员"
+              "action": "openOverlay",
+              "overlay": "riderContact"
             }
           ],
           "statusDetailPress": [
             {
-              "action": "toast",
-              "text": "查看履约轨迹"
+              "action": "openOverlay",
+              "overlay": "orderTracking"
             }
           ]
         }
@@ -118,6 +118,56 @@
         "orderActionBar": {
           "$mock": "order-detail.actionBarPendingPay"
         }
+      }
+    }
+  },
+  "overlays": {
+    "riderContact": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "联系配送员",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "riderFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持直接呼叫",
+                "answer": "示例页面展示联系配送员的入口；真实实现需要权限申请与通讯协议接入。"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "orderTracking": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "履约轨迹",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "trackingFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂未接入地图",
+                "answer": "示例页面展示履约轨迹入口；地图组件接入待接入。"
+              }
+            }
+          }
+        ]
       }
     }
   }

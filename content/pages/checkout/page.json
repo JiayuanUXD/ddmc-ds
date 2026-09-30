@@ -31,14 +31,14 @@
         "on": {
           "addressPress": [
             {
-              "action": "toast",
-              "text": "切换收货地址"
+              "action": "openOverlay",
+              "overlay": "addressSelector"
             }
           ],
           "deliveryTimePress": [
             {
-              "action": "toast",
-              "text": "修改配送时段"
+              "action": "openOverlay",
+              "overlay": "deliveryTime"
             }
           ]
         }
@@ -109,6 +109,56 @@
         "checkoutAddressDelivery": {
           "$mock": "checkout.addressEmpty"
         }
+      }
+    }
+  },
+  "overlays": {
+    "addressSelector": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "选择收货地址",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "addressFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持切换地址",
+                "answer": "示例页面只读展示了当前地址；真实切换逻辑需要配合收货地址服务。"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "deliveryTime": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "选择配送时段",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "deliveryTimeFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持切换时段",
+                "answer": "示例页面只读展示了默认「尽快送达」选项；真实切换逻辑需要配合时间选择器组件。"
+              }
+            }
+          }
+        ]
       }
     }
   }
