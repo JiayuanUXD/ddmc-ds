@@ -27,7 +27,7 @@ export function IngredientBadge({ label = '配料干净', onPress, className, st
     <span {...markers} className="inline-flex shrink-0">
       <OptionalPressable
         onPress={onPress}
-        className={['hit-area-min-y relative inline-flex shrink-0 items-center overflow-visible', className].filter(Boolean).join(' ')}
+        className={['hit-area-min-y relative inline-flex shrink-0 items-center overflow-visible text-center', className].filter(Boolean).join(' ')}
         style={{
           height: vars.ingredientBadge.height,
           paddingLeft: vars.ingredientBadge.contentPaddingLeft,

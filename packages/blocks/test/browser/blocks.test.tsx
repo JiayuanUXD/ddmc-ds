@@ -478,3 +478,22 @@ describe('ProfileHeader 视觉精准还原（C2）', () => {
     expect(cardStyle.backgroundColor).not.toBe('rgb(0, 102, 0)')
   })
 })
+
+// 接手 T4（主会话裁定第 5 条，CONVENTIONS §7）：PrimaryTemplate 的购物车角标改为 badge（Badge 数据形状），原样交给底部 TabBar 的
+// 购物车 Tab（items[].badge），数字与文字角标都能显示。
+describe('PrimaryTemplate：购物车角标（badge，Badge 数据形状）显示在底部 TabBar 的购物车 Tab 上', () => {
+  async function cartTabText(badge: unknown): Promise<string> {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const props = templates.primary!.props.parse({ activeTab: 'cart', badge })
+    const screen = await render(<>{templates.primary!.render(props, {}, demoBlockContext('primary-badge'))}</>)
+    const text = screen.getByRole('tab', { name: '购物车' }).element().textContent ?? ''
+    await screen.unmount()
+    return text
+  }
+
+  it('{ count: 5 } 显示 5；{ type: "text", text: "新" } 显示「新」；不传不显示', async () => {
+    expect(await cartTabText({ count: 5 })).toContain('5')
+    expect(await cartTabText({ type: 'text', text: '新' })).toContain('新')
+    expect(await cartTabText(undefined)).toBe('购物车')
+  })
+})

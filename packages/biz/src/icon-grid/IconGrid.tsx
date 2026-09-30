@@ -148,6 +148,7 @@ export function IconGrid({
                 key={item.id}
                 aria-label={itemBadgeText ? `${item.label} ${itemBadgeText}` : item.label}
                 onPress={onSelect && (() => onSelect({ key: item.id }))}
+                className="text-center"
                 style={{
                   flex: 1,
                   display: 'flex',

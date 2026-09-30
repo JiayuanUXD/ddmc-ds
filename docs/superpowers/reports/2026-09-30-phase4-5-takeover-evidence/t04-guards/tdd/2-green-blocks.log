@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 02:08:01 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+
+ Test Files  14 passed (14)
+      Tests  794 passed (794)
+   Start at  02:08:02
+   Duration  10.24s (transform 24.58s, setup 1.90s, import 49.61s, tests 13.26s, environment 0ms)
+
+# 结束：2026-10-01 02:08:16 CST
+exit=0

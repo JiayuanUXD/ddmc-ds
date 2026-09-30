@@ -151,9 +151,12 @@ export const cartItemGroupBlock = defineBlock({
               <span className="type-header-14 text-secondary">
                 失效商品 ({props.expiredItems.length})
               </span>
+              {/* 接手 T4（触控探针遍历全部变体后发现）：下面的失效商品行带 opacity-disabled，透明度会建立层叠上下文、画在本按钮
+                  之上，热区往下扩的 15px 被第一行盖住（5 个探针有 2 个落在行上）。失效商品行不可交互，按 CONVENTIONS §8.3
+                  热区探入纯展示元素不算重叠——用 z-sticky 把本按钮抬到它们上面（与 ProductCard 加购按钮的做法相同），视觉不变。 */}
               <OptionalPressable
                 onPress={onClearExpired && (() => onClearExpired({ count: props.expiredItems!.length }))}
-                className="hit-area-min-y cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
+                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
                 style={{ position: 'relative' }}
               >
                 清空失效商品

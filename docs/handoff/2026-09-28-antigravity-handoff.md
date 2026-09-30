@@ -256,7 +256,7 @@ pnpm docs:build
 ### 5.7 治理与文档
 - `governance/` 下的 JSON **只能用 CLI 修改**（`pnpm governance resolve <id> --status accepted|rejected|modified --by <谁做的决定> --note "<中文依据>"`），不能手改。`--by` 只接受三个值：`设计负责人`（设计负责人本人的决定）；`主会话（代为决定）`（交接 §1.3 的代为决策，2026-09-30 起不再延续（D-3），只剩历史记录）；`Claude Code（设计负责人授权）`（设计负责人明确授权按推荐方案执行的项，`--note` 写所取的选项，接手 T3 起）。哪些决定带这个值由 `tools/governance/test/authorized-decisions.test.ts` 钉住名单，新增一条就要同时改那份名单。
 - **已决定的项不能用 `resolve` 直接重新打开**：`resolve` 只找得到待确认列表里的项，以及最新决定是「主会话（代为决定）」的项（`tools/governance/src/pending.ts` 的 `resolveItems` 委托路径）；最新决定是「设计负责人」或「Claude Code（设计负责人授权）」的项它找不到。设计负责人要推翻或重议这样的决定时：
-  - 带 digest 的项（如 `rules.touchTargetExceptions`、阶段 2 的例外）：在该阶段的种子里放一条同 id、`detail` 不同的项（digest 随之变化），`pnpm governance seed --phase N` 后它回到待确认列表，再 `resolve`；
+  - 带 digest 的项（如 `rules.touchTargetExceptions`、阶段 2 的例外）：在该阶段的种子里放一条同 id、`detail` 不同的项（digest 随之变化），`pnpm governance seed --phase N` 后它回到待确认列表，再 `resolve`；重新打开**阶段 2 的例外**（`kind: "exception"`）时，种子里的这一项必须带上完整的 `values`（照原决定逐条抄），`digest` 用 `computeItemDigest({ detail, values })` 算（`tools/governance/src/digest.ts` 把 `values` 算进摘要），入账后跑一次 `pnpm tokens:coverage` 核对——漏了 `values`，`seed` 与 `resolve … accepted` 都会成功，但覆盖率普查按 `values` 认例外、找不到这些取值：接手 T3 复审在副本里实测过，覆盖率会从 99.5% 掉到 99.4%（1808/1819）；
   - 不带 digest 的项（如 `rules.statusBarModel`、D-1…D-7）：同 id 重新 seed 会被跳过，要在该阶段的种子里新增一个 id（例如 `rules.statusBarModelRevisit`），summary 写明要重议哪条决定、为什么，seed 后再 `resolve`。
   - 两种做法都只追加记录，原决定保留在 `governance/decisions/` 里；不要手改 JSON。
 - 每个阶段收尾时要做三件事：

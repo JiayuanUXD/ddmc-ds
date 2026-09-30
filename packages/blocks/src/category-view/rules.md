@@ -2,12 +2,12 @@
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `subCategoryChange`（`{ id, name }`）、`subTagChange`（`{ tag }`）、`sortChange`（`{ sort }`）、`productPress`（`{ id, title }`）、`cartAdd`（`{ id, title, price }`）；`sort` 是英文键；
 - (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.14（第 343–345 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：3 行都不符（例如写「`width: 85, bg: #F7F8FA`（分类页.tsx:290）」，实为 `:368` 的 `#FAFAFA`；标条写 h16 w3，实为 `:389` 的 w3 h24，复验收 §3 C2 行）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-view.demos.tsx:8`）；
-- (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；`productPress`、`cartAdd` 没有点击用例，`subTagChange`、`sortChange` 没有断言载荷；键盘测试：无；
-- 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）；补 `productPress`、`cartAdd` 的点击用例与 `subTagChange`、`sortChange` 的载荷断言；补键盘测试；真实页面里右侧列表能滚动（复验收 §3 I4）。
+- (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；接手 T4 补齐五个事件的点击与键盘用例：`packages/blocks/test/browser/event-payloads.test.tsx:68`–`:78`（`subCategoryChange` `{ id: 'live', name: '活鲜' }`、`subTagChange` `{ tag: '崇明好菜' }`、`sortChange` `{ sort: 'sales' }`、`productPress` `{ id: 'p1', title: '上海崇明本地茼蒿 200g' }`、`cartAdd` `{ id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' }`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；二级分类是 `role="tab"` 的原生按钮，同样按 Enter；
+- 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）；真实页面里右侧列表能滚动（复验收 §3 I4）。
 
 ## 设计目标
 实现分类页的核心交互主视图：左侧二级品类纵向导航列表与右侧三级细分类目、排序切换与单列商品卡片流的双列联动。

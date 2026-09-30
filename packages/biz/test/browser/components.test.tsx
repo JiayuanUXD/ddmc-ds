@@ -11,49 +11,49 @@ import type { Demo } from '@ddmc-ds/ui'
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 describe('AddToCartBar 交互', () => {
-  it('点击「加入购物车」触发 onAdd', async () => {
-    const onAdd = vi.fn()
-    const screen = await render(<AddToCartBar onAdd={onAdd} />)
+  it('点击「加入购物车」触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<AddToCartBar onPress={onPress} />)
     await screen.getByRole('button', { name: '加入购物车' }).click()
-    expect(onAdd).toHaveBeenCalledTimes(1)
+    expect(onPress).toHaveBeenCalledTimes(1)
   })
 
-  it('缺货时点击不触发 onAdd', async () => {
-    const onAdd = vi.fn()
-    const screen = await render(<AddToCartBar outOfStock onAdd={onAdd} />)
+  it('缺货时点击不触发 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<AddToCartBar outOfStock onPress={onPress} />)
     // force：绕过 Playwright 的可操作性检查，直接派发点击——验证浏览器对原生 disabled 按钮
     // 本身就不派发 click 事件（而不仅仅是测试工具跳过了点击）
     await screen.getByRole('button', { name: '到货提醒' }).click({ force: true })
-    expect(onAdd).not.toHaveBeenCalled()
+    expect(onPress).not.toHaveBeenCalled()
   })
 
-  it('点击购物车图标触发 onCart', async () => {
-    const onCart = vi.fn()
-    const screen = await render(<AddToCartBar badge={{ count: 2 }} onCart={onCart} />)
+  it('点击购物车图标触发 onCartPress', async () => {
+    const onCartPress = vi.fn()
+    const screen = await render(<AddToCartBar badge={{ count: 2 }} onCartPress={onCartPress} />)
     // exact：默认的子串匹配会连"加入购物车"主按钮也算作命中，需要精确匹配这个图标入口自己的无障碍名
     await screen.getByRole('button', { name: '购物车', exact: true }).click()
-    expect(onCart).toHaveBeenCalledTimes(1)
+    expect(onCartPress).toHaveBeenCalledTimes(1)
   })
 
-  it('Tab 到购物车图标、按 Enter 触发 onCart（原生 button 天生可通过 Tab 聚焦、Enter 激活，不是手写 role="button" 的 span）', async () => {
-    const onCart = vi.fn()
-    await render(<AddToCartBar onCart={onCart} />)
+  it('Tab 到购物车图标、按 Enter 触发 onCartPress（原生 button 天生可通过 Tab 聚焦、Enter 激活，不是手写 role="button" 的 span）', async () => {
+    const onCartPress = vi.fn()
+    await render(<AddToCartBar onCartPress={onCartPress} />)
     // 购物车是渲染顺序里第一个可聚焦元素，从空白焦点状态 Tab 一次即可到达
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
-    expect(onCart).toHaveBeenCalledTimes(1)
+    expect(onCartPress).toHaveBeenCalledTimes(1)
   })
 
-  it('Tab 两次到收藏图标、按 Space 触发 onFavorite', async () => {
-    const onFavorite = vi.fn()
-    // onCart 也要传：P1-R11 之后，没有回调的图标不再进 Tab 顺序（fix round 1 #2），
+  it('Tab 两次到收藏图标、按 Space 触发 onFavoritePress', async () => {
+    const onFavoritePress = vi.fn()
+    // onCartPress 也要传：P1-R11 之后，没有回调的图标不再进 Tab 顺序（fix round 1 #2），
     // 这里特意保留购物车可交互，才能验证"收藏是第二个可聚焦元素"这个 Tab 顺序
-    await render(<AddToCartBar onCart={() => {}} onFavorite={onFavorite} />)
+    await render(<AddToCartBar onCartPress={() => {}} onFavoritePress={onFavoritePress} />)
     // 购物车、收藏依次是第一、第二个可聚焦元素
     await userEvent.tab()
     await userEvent.tab()
     await userEvent.keyboard(' ')
-    expect(onFavorite).toHaveBeenCalledTimes(1)
+    expect(onFavoritePress).toHaveBeenCalledTimes(1)
   })
 })
 
@@ -162,4 +162,39 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
       })
     }
   }
+})
+
+// 接手 T4：AddToCartBar 的回调按 CONVENTIONS §2 改名（onAdd→onPress、onCart→onCartPress、onFavorite→onFavoritePress、onAssistant→onAssistantPress，
+// 上面「AddToCartBar 交互」一组原地改了名字），这里补上原来缺的四条：主按钮键盘、收藏点击、AI 助手点击与键盘（rules.md「组件状态」(d) 列的缺口）。
+// 放在文件末尾，不挪动前面用例的行号（各 rules.md「组件状态」段按行号引用它们）。
+describe('AddToCartBar 交互（接手 T4 补）', () => {
+  it('Tab 到「加入购物车」、按 Enter 触发 onPress（只传 onPress 时它是唯一可聚焦的元素）', async () => {
+    const onPress = vi.fn()
+    await render(<AddToCartBar onPress={onPress} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('点击收藏图标触发 onFavoritePress', async () => {
+    const onFavoritePress = vi.fn()
+    const screen = await render(<AddToCartBar onFavoritePress={onFavoritePress} />)
+    await screen.getByRole('button', { name: '收藏' }).click()
+    expect(onFavoritePress).toHaveBeenCalledTimes(1)
+  })
+
+  it('点击「AI助手」触发 onAssistantPress', async () => {
+    const onAssistantPress = vi.fn()
+    const screen = await render(<AddToCartBar onAssistantPress={onAssistantPress} />)
+    await screen.getByRole('button', { name: 'AI助手' }).click()
+    expect(onAssistantPress).toHaveBeenCalledTimes(1)
+  })
+
+  it('Tab 到「AI助手」、按 Enter 触发 onAssistantPress（只传它时它是唯一可聚焦的元素）', async () => {
+    const onAssistantPress = vi.fn()
+    await render(<AddToCartBar onAssistantPress={onAssistantPress} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    expect(onAssistantPress).toHaveBeenCalledTimes(1)
+  })
 })

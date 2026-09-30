@@ -1,0 +1,60 @@
+组件	变体	元素	可访问名称	计算 text-align	对齐写法	宽度写法	所处位置	宽(px)
+MindBelt	default	button	有机汇	center	text-center	—	绝对定位	49
+CouponCard	regular-use	button	限指定商品可用	left	text-left	—	普通流（父纵向 flex）	172
+CouponCard	regular-use	button	去使用	center	text-center	—	横排（父 flex）	69
+CouponCard	regular-claim	button	立即领取	center	text-center	—	横排（父 flex）	66
+CouponCard	member-use	button	去使用	center	text-center	—	横排（父 flex）	69
+CouponCard	member-expanded	button	立即膨胀	center	text-center	—	横排（父 flex）	69
+AddToCartBar	default	button	购物车	center	text-center	—	横排（父 flex）	24
+AddToCartBar	default	button	收藏	center	text-center	—	横排（父 flex）	24
+AddToCartBar	default	button	AI助手	center	text-center	—	横排（父 flex）	24
+AddToCartBar	default	button	加入购物车	center	text-center	w-full	普通流（父 block）	215
+AddToCartBar	empty-cart	button	购物车	center	text-center	—	横排（父 flex）	24
+AddToCartBar	empty-cart	button	收藏	center	text-center	—	横排（父 flex）	24
+AddToCartBar	empty-cart	button	AI助手	center	text-center	—	横排（父 flex）	24
+AddToCartBar	empty-cart	button	加入购物车	center	text-center	w-full	普通流（父 block）	215
+AddToCartBar	out-of-stock	button	购物车	center	text-center	—	横排（父 flex）	24
+AddToCartBar	out-of-stock	button	收藏	center	text-center	—	横排（父 flex）	24
+AddToCartBar	out-of-stock	button	AI助手	center	text-center	—	横排（父 flex）	24
+AddToCartBar	out-of-stock	button	到货提醒	center	text-center	w-full	普通流（父 block）	215
+AddToCartBar	favorited	button	购物车	center	text-center	—	横排（父 flex）	24
+AddToCartBar	favorited	button	收藏	center	text-center	—	横排（父 flex）	24
+AddToCartBar	favorited	button	AI助手	center	text-center	—	横排（父 flex）	24
+AddToCartBar	favorited	button	加入购物车	center	text-center	w-full	普通流（父 block）	215
+IngredientBadge	clean	button	配料干净	center	text-center	—	横排（父 inline-flex）	82
+MemberBadge	three-years	button	3年	center	text-center	—	横排（父 inline-flex）	34
+MemberBadge	one-year	button	1年	center	text-center	—	横排（父 inline-flex）	33
+DividerTitle	default	button	猜你喜欢	center	text-center	w-full	横排（父 flex）	372
+DividerTitle	recommend	button	为你推荐	center	text-center	w-full	横排（父 flex）	372
+ModuleTitle	today-frenzy	button		center	text-center	—	横排（父 inline-flex）	60
+ProductCard	double-col	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+ProductCard	single-col	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+ProductCard	out-of-stock	button	到货提醒	center	text-center	style:width	普通流（父 block）	26
+ProductCard	three-col	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+ProductCard	swimlane	button	加入购物车	center	text-center	style:width	普通流（父 block）	22
+ProductCard	new-user	button	加入购物车	center	text-center	style:width	普通流（父 block）	22
+SearchBar	default	button	AI助手	center	text-center	style:width	横排（父 flex）	32
+SearchBar	default	button	扫码	center	text-center	—	横排（父 flex）	16
+SearchBar	default	button	搜索	center	text-center	style:width	横排（父 flex）	52
+SearchBar	without-ai	button	扫码	center	text-center	—	横排（父 flex）	16
+SearchBar	without-ai	button	搜索	center	text-center	style:width	横排（父 flex）	52
+IconGrid	default	button	新鲜蔬菜 热卖	center	text-center	—	横排（父 flex）	71
+IconGrid	default	button	时令水果	center	text-center	—	横排（父 flex）	71
+IconGrid	default	button	肉禽蛋品	center	text-center	—	横排（父 flex）	71
+IconGrid	default	button	海鲜水产	center	text-center	—	横排（父 flex）	71
+IconGrid	default	button	乳品烘焙	center	text-center	—	横排（父 flex）	71
+IconGrid	with-indicator	button	新鲜蔬菜	center	text-center	—	横排（父 flex）	71
+IconGrid	with-indicator	button	时令水果	center	text-center	—	横排（父 flex）	71
+IconGrid	with-indicator	button	肉禽蛋品	center	text-center	—	横排（父 flex）	71
+IconGrid	with-indicator	button	海鲜水产	center	text-center	—	横排（父 flex）	71
+IconGrid	with-indicator	button	乳品烘焙	center	text-center	—	横排（父 flex）	71
+TodayFrenzy	default	button	金秋甜柚 低至¥2.8/个	center	text-center	—	横排（父 flex）	133
+TodayFrenzy	default	button	去翻牌	center	text-center	style:width	普通流（父纵向 flex）	51
+TodayFrenzy	default	button	疯抢商品 价格 5.8	center	text-center	style:width	横排（父 flex）	80
+TodayFrenzy	default	button	疯抢商品 价格 16.55	center	text-center	style:width	横排（父 flex）	80
+TodayFrenzy	default	button	疯抢商品 价格 99.9	center	text-center	style:width	横排（父 flex）	80
+DingdongFeatures	default	button	天天赢免单	center	text-center	—	横排（父 flex）	71
+DingdongFeatures	default	button	有机蔬菜	center	text-center	style:width	横排（父 flex）	74
+DingdongFeatures	default	button	黑猪鲜肉	center	text-center	style:width	横排（父 flex）	74
+DingdongFeatures	default	button	深海鱼虾	center	text-center	style:width	横排（父 flex）	74
+DingdongFeatures	default	button	时令鲜果	center	text-center	style:width	横排（父 flex）	74

@@ -52,7 +52,7 @@ export const productGalleryBlock = defineBlock({
           {props.careGuide && (
             <OptionalPressable
               onPress={careGuidePress && (() => careGuidePress())}
-              className="hit-area-min-y relative type-standard-11 flex h-20 items-center gap-1 rounded-full pl-9 pr-4 whitespace-nowrap text-inverse backdrop-blur-glass"
+              className="hit-area-min-y relative type-standard-11 flex h-20 items-center gap-1 rounded-full pl-9 pr-4 whitespace-nowrap text-center text-inverse backdrop-blur-glass"
               style={{ background: vars.productGallery.pillBg }}
             >
               {props.careGuide}

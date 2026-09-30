@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { templateDef } from '../../define.js'
 
 export const tabChangeEventPayload = z.object({
@@ -18,9 +19,11 @@ export const primaryProps = z.object({
     label: '当前活跃 Tab',
     description: '对应底部 TabBar 选中的 tab key',
   }),
-  cartBadge: z.union([z.number(), z.string()]).optional().meta({
+  badge: badgeDataSchema.optional().meta({
     label: '购物车角标',
-    description: '购物车 Tab 上显示的商品数量',
+    description:
+      '底部 TabBar 购物车 Tab 上的角标，Badge 数据形状（CONVENTIONS §7，照 SecondaryTemplate 的 badge）；不传不显示。' +
+      '页面变量是数字时写 { "count": { "$var": "cartCount" } }。原名 cartBadge（number | string），接手 T4 改',
   }),
   showTabBar: z.boolean().optional().default(true).meta({
     label: '显示底部导航栏',
@@ -51,7 +54,7 @@ export const primaryDef = templateDef({
   variants: [
     { name: 'home', label: '首页态', props: { activeTab: 'home', header: 'none' } },
     { name: 'category', label: '分类态', props: { activeTab: 'category', header: 'standard' } },
-    { name: 'cart', label: '购物车态', props: { activeTab: 'cart', header: 'standard', cartBadge: 3 } },
+    { name: 'cart', label: '购物车态', props: { activeTab: 'cart', header: 'standard', badge: { count: 3 } } },
     { name: 'mine', label: '我的态', props: { activeTab: 'mine', header: 'standard' } },
   ],
 })

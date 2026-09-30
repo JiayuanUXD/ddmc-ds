@@ -109,7 +109,7 @@ export function CartButton({
   const ariaLabel = ariaLabelProp ?? DEFAULT_ARIA_LABEL[state]
   const iconColorClass = disabled ? 'icon-inverse' : ICON_COLOR_CLASS[state]
   const sizeStyle: CSSProperties = { width: spec.sizeVar, height: spec.sizeVar }
-  const rootClassName = ['hit-area-min relative inline-flex shrink-0 items-center justify-center', className].filter(Boolean).join(' ')
+  const rootClassName = ['hit-area-min relative inline-flex shrink-0 items-center justify-center text-center', className].filter(Boolean).join(' ')
 
   const content = (
     <>

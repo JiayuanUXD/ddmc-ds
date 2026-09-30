@@ -10,7 +10,7 @@
 - 契约 `status` 为 `draft`。提交 `f330ac0` 与修复波记录 §4.8 没有写明定为 draft 的理由，以下只列对照 P3-R25 四条、在仓库里能核实的现状；
 - 视觉证据：按 Figma 实测（节点见开头），3 个示例各有一张截图基准；仓库里没有本楼层的逐项对照表（`docs/handoff/2026-09-28-antigravity-handoff.md` §5.4 把这张表作为判定 stable 的依据）；
 - 示例：契约的 3 个变体都有同名示例；
-- 测试：`packages/blocks/test` 里没有针对本楼层的点击与键盘测试，也没有 `morePress`/`buttonPress` 的载荷测试和「事件未绑定时不渲染 `<button>`」测试；现有覆盖是通用的首个示例渲染、截图基准和触控热区探针（见「触控热区」）；
+- 测试（接手 T4 更新）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:127`–`:131`（`morePress` 在 in-transit、pending-sort 各一条，载荷 `{ state }`；`buttonPress` 在 in-transit「催单」→ `action: '催单'`、pending-sort「追单」→ `action: '追加商品'`、pending-pay「立即支付」→ `action: 'pay'`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）与触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`）都遍历全部变体，另有交接 §5.5 的卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）；截图基准每个示例一张（见「触控热区」）；
 - 契约文字与实现有出入：`state` 的中文名写「决定按钮组与标题文案」，实际标题文案全部由 `statusTitle` 传入；`buttonPress` 的说明列了 payPress / cancelPress 等并不存在的事件名；摘要写「已分拣」，变体名是「待分拣」。本文以实现与变体为准；
 - 设计变量：用到的 3 个组件值 `order-action-bar.*` 都带 `provisional`，按 P3-R25 这是独立维度，不影响组件状态；
 - 转为 stable 的条件：P3-R25 四条同时满足——API 符合 `packages/ui/CONVENTIONS.md`、视觉对照有证据、示例覆盖全部变体与状态、有点击和键盘测试。
@@ -127,8 +127,8 @@ blocks.OrderActionBar.render(
 
 ## 触控热区
 
-操作按钮与「更多」都挂 `hit-area-min-y`：纵向扩到 44px，横向保持自身宽度。按钮视觉高 30px，宽度都在 44px 以上（实测最窄的「分享」约 52px）。
+操作按钮挂 `hit-area-min-y`：纵向扩到 44px，横向保持自身宽度。按钮视觉高 30px，宽度都在 44px 以上（实测最窄的「分享」约 52px）。
 
-触控热区守卫（`packages/blocks/test/browser/touch-targets.test.tsx`）给本楼层登记了例外 `TOUCH_EXCEPTIONS.OrderActionBar`：所有目标每 5 个探针里允许最多 2 个没落在自己身上。登记理由：按钮高度固定 30px（Figma 设计），`hit-area-min-y` 扩到 44 后顶、底探针落在状态标题行或相邻按钮上；修复波记录 §4.8 说明这是设计意图，不是回归。
+「更多」挂 `hit-area-min`（接手 T4 由 `hit-area-min-y` 改过来）：视觉约 28×16，四周对称扩到 44×44——它在按钮行最左边，左侧是卡片内边距、上方是摘要与按钮行之间 `space.15` 的空白，扩出去不会压到别的目标，探针 5 个都落在自己身上。改之前它只在 `pending-sort`、`in-transit` 出现、热区 28×44 宽度不足，而触控探针当时只渲染第一个变体 `pending-pay`，一直没量到；接手 T4 让探针遍历全部变体后才暴露。
 
-守卫只渲染契约的第一个变体 `pending-pay`，那里没有「更多」。「更多」只在 `pending-sort`、`in-transit` 出现，实测（文档站生产构建的示例预览，375 宽）视觉约 28×16，扩展后命中盒约 28×44，宽度不足 44px；它没有被探针量到，也没有登记例外，待确认。
+触控热区守卫（`packages/blocks/test/browser/touch-targets.test.tsx`，遍历全部 3 个变体）给本楼层登记了例外 `TOUCH_EXCEPTIONS.OrderActionBar`：所有目标每 5 个探针里允许最多 2 个没落在自己身上。原因（接手 T4 按实情改写）：操作按钮高 30（Figma 订单操作实例 `25708:176003` 的 Button/_Button Large 80×30），`hit-area-min-y` 扩到 44 后顶/底探针落在状态标题行或相邻按钮上；本楼层没有 ddds 对应物，原来写的「Figma 与 ddds 一致」不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 `rules.touchTargetExceptions`）。

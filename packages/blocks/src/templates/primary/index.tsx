@@ -39,7 +39,8 @@ export const primaryTemplate = defineTemplate({
         key: 'cart',
         label: '购物车',
         iconAsset: 'cart',
-        badge: props.cartBadge != null ? { count: typeof props.cartBadge === 'number' ? props.cartBadge : Number(props.cartBadge) || 0 } : undefined,
+        // 接手 T4（CONVENTIONS §7）：badge 已是 Badge 数据形状，原样交给 TabBar（原来 cartBadge 是 number | string，要在这里换算）
+        badge: props.badge,
       },
       { key: 'mine', label: '我的', iconAsset: 'mine' },
     ]

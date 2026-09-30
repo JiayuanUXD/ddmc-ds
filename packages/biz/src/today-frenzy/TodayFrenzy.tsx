@@ -106,7 +106,7 @@ function FlipCard({
       <OptionalPressable
         aria-label="去翻牌"
         onPress={onFlipPress}
-        className="hit-area-min-y"
+        className="hit-area-min-y text-center"
         style={{
           marginTop: vars.space['5'],
           position: 'relative',
@@ -179,6 +179,7 @@ function ProductItem({
       data-part="疯抢商品"
       aria-label={`疯抢商品 价格 ${item.price}`}
       onPress={onSelect && (() => onSelect({ key: String(index) }))}
+      className="text-center"
       style={{
         flexShrink: 0,
         width: vars.todayFrenzy.flipCardWidth,
@@ -349,7 +350,7 @@ export function TodayFrenzy({
         <OptionalPressable
           aria-label={subtitle}
           onPress={onMorePress}
-          className="hit-area-min-y"
+          className="hit-area-min-y text-center"
           style={{
             position: 'relative',
             background: 'none',

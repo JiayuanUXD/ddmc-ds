@@ -68,7 +68,7 @@ export const orderActionBarBlock = defineBlock({
             {showMore ? (
               <OptionalPressable
                 onPress={onMorePress && (() => onMorePress({ state: props.state }))}
-                className="hit-area-min-y flex items-center bg-transparent p-0 cursor-pointer"
+                className="hit-area-min flex items-center bg-transparent p-0 cursor-pointer text-left"
                 style={{ position: 'relative' }}
               >
                 <span className="type-standard-14 text-primary">更多</span>
@@ -86,7 +86,7 @@ export const orderActionBarBlock = defineBlock({
               <OptionalPressable
                 key={b.action}
                 onPress={onButtonPress && (() => onButtonPress({ state: props.state, action: b.action }))}
-                className="hit-area-min-y flex items-center justify-center cursor-pointer"
+                className="hit-area-min-y flex items-center justify-center cursor-pointer text-center"
                 style={{
                   position: 'relative',
                   height: vars.size['30'],

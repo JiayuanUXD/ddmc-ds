@@ -1,0 +1,142 @@
+楼层	变体	元素	可访问名称	计算 text-align	对齐写法	宽度写法	所处位置	宽(px)
+ProductGallery	default	button	养护手册	center	text-center	—	横排（父 flex）	70
+ProductSummary	default	button	有机汇	center	text-center	—	绝对定位	49
+ProductSummary	default	button	元气绿洲0蔗糖茯苓薏米水 680g/杯	center	text-center	—	横排（父 flex）	270
+ProductSummary	default	button	元气绿洲0蔗糖红豆薏米水 680g/杯	center	text-center	—	横排（父 flex）	268
+ProductSummary	minimal	button	有机汇	center	text-center	—	绝对定位	49
+PromoBar	default	button	活动满折第2件立享7.5折 领券膨胀 最高至8元	left	text-left	w-full	普通流（父 block）	372
+ServiceBar	default	button	配送明日送达最快明日13:00-13:30送达资	left	text-left	w-full	普通流（父 block）	372
+BottomActionBar	default	button	购物车	center	text-center	—	横排（父 flex）	24
+BottomActionBar	default	button	收藏	center	text-center	—	横排（父 flex）	24
+BottomActionBar	default	button	AI助手	center	text-center	—	横排（父 flex）	24
+BottomActionBar	default	button	加入购物车	center	text-center	w-full	普通流（父 block）	233
+BottomActionBar	out-of-stock	button	购物车	center	text-center	—	横排（父 flex）	24
+BottomActionBar	out-of-stock	button	收藏	center	text-center	—	横排（父 flex）	24
+BottomActionBar	out-of-stock	button	AI助手	center	text-center	—	横排（父 flex）	24
+BottomActionBar	out-of-stock	button	到货提醒	center	text-center	w-full	普通流（父 block）	233
+PromoActivities	default	button	查看全部	center	text-center	—	横排（父 flex）	68
+CouponList	member	button	限指定商品可用	left	text-left	—	普通流（父纵向 flex）	172
+CouponList	member	button	立即膨胀	center	text-center	—	横排（父 flex）	69
+CouponList	available	button	限指定商品可用	left	text-left	—	普通流（父纵向 flex）	172
+CouponList	available	button	去使用	center	text-center	—	横排（父 flex）	69
+ReviewArea	default	button	评价(999+)近1个月好评率99.8%	left	text-left	—	普通流（父纵向 flex）	354
+ReviewArea	default	button	新鲜脆嫩 128	center	text-center	—	普通流（父 block）	107
+ReviewArea	default	button	分量足 86	center	text-center	—	普通流（父 block）	87
+ReviewArea	default	button	包装好 42	center	text-center	—	普通流（父 block）	87
+ReviewArea	default	div[role=button]	叮咚优质买家3年回购多次超值推荐白萝卜非常新鲜，	start	（无）	—	普通流（父纵向 flex）	354
+ReviewArea	default	button	点赞	center	text-center	—	横排（父 flex）	24
+Faq	default	button	常见问题(6) 问白萝卜如何储存保鲜？答建议带泥	left	text-left	w-full	普通流（父 block）	372
+QualityTraceability	default	button	叮咚品控 安心溯源 基地直采冷链直达入库质检严格	left	text-left	w-full	普通流（父 block）	372
+SoulRecipe	default	button	清甜润燥 灵魂食材秋冬喝一碗，暖胃又润燥白萝卜排	left	text-left	style:width	横排（父 flex）	306
+IngredientNutrition	default	button	配料干净	center	text-center	—	横排（父 flex）	82
+IngredientNutrition	default	span[role=button]	干酵母	left	style:left	—	普通流（父 block）	336
+IngredientNutrition	default	span[role=button]		start	（无）	—	横排（父 flex）	16
+HomeHeader	default	button	收货地址： 张建创业工坊唐镇站	left	text-left	—	横排（父 flex）	312
+HomeHeader	default	button	消息	center	text-center	—	横排（父 flex）	24
+HomeHeader	default	button	AI助手	center	text-center	style:width	横排（父 flex）	32
+HomeHeader	default	button	扫码	center	text-center	—	横排（父 flex）	16
+HomeHeader	default	button	搜索	center	text-center	style:width	横排（父 flex）	52
+HomeIconGrid	default	button	菜豆制品	center	text-center	—	横排（父 flex）	74
+HomeIconGrid	default	button	肉禽蛋	center	text-center	—	横排（父 flex）	74
+HomeIconGrid	default	button	水产海鲜	center	text-center	—	横排（父 flex）	74
+HomeIconGrid	default	button	水果鲜花 新	center	text-center	—	横排（父 flex）	74
+HomeIconGrid	default	button	速食冻品	center	text-center	—	横排（父 flex）	74
+HomeTodayFrenzy	default	button	金秋甜柚 低至¥2.8/个	center	text-center	—	横排（父 flex）	133
+HomeTodayFrenzy	default	button	去翻牌	center	text-center	style:width	普通流（父纵向 flex）	51
+HomeTodayFrenzy	default	button	疯抢商品 价格 7.8	center	text-center	style:width	横排（父 flex）	80
+HomeTodayFrenzy	default	button	疯抢商品 价格 12.8	center	text-center	style:width	横排（父 flex）	80
+HomeTodayFrenzy	default	button	疯抢商品 价格 15.8	center	text-center	style:width	横排（父 flex）	80
+HomeFeatures	default	button	天天赢免单	center	text-center	—	横排（父 flex）	71
+HomeFeatures	default	button	寻味中国	center	text-center	style:width	横排（父 flex）	74
+HomeFeatures	default	button	有机汇	center	text-center	style:width	横排（父 flex）	74
+HomeFeatures	default	button	澳洲直达	center	text-center	style:width	横排（父 flex）	74
+HomeFeatures	default	button	配料干净	center	text-center	style:width	横排（父 flex）	74
+HomeFeatures	default	button	减脂	center	text-center	style:width	横排（父 flex）	74
+ProductWaterfall	default	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+ProductWaterfall	default	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+CategoryHeader	default	button	请输入商品名称	left	text-left	w-full	普通流（父 block）	372
+CategoryHeader	default	button	蔬菜豆制品	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	肉禽蛋	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	水产海鲜	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	水果鲜花	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	乳品烘焙	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	熟食卤味	center	text-center	style:width	横排（父 flex）	61
+CategoryHeader	default	button	全部	center	text-center	style:width	绝对定位	33
+CategoryView	default	button	全部	center	text-center	—	横排（父 flex）	38
+CategoryView	default	button	崇明好菜	center	text-center	—	横排（父 flex）	60
+CategoryView	default	button	绿叶蔬菜	center	text-center	—	横排（父 flex）	60
+CategoryView	default	button	根茎菌菇	center	text-center	—	横排（父 flex）	60
+CategoryView	default	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+CategoryView	default	button	加入购物车	center	text-center	style:width	普通流（父 block）	26
+CartHeader	default	button	叮咚长宁站	left	text-left	—	横排（父 flex）	116
+CartHeader	default	button	去凑单	center	text-center	—	横排（父 flex）	56
+CartHeader	free	button	叮咚长宁站	left	text-left	—	横排（父 flex）	116
+CartItemGroup	default	button	崇明生态草莓 500g 精装盒	left	text-left	—	普通流（父纵向 flex）	242
+CartItemGroup	default	button	减少崇明生态草莓 500g 精装盒数量	center	text-center	style:width	横排（父 flex）	22
+CartItemGroup	default	button	增加崇明生态草莓 500g 精装盒数量	center	text-center	style:width	横排（父 flex）	22
+CartItemGroup	default	button	日日鲜冷藏鲜牛奶 950ml	left	text-left	—	普通流（父纵向 flex）	242
+CartItemGroup	default	button	减少日日鲜冷藏鲜牛奶 950ml数量	center	text-center	style:width	横排（父 flex）	22
+CartItemGroup	default	button	增加日日鲜冷藏鲜牛奶 950ml数量	center	text-center	style:width	横排（父 flex）	22
+CartItemGroup	with-expired	button	崇明生态草莓 500g 精装盒	left	text-left	—	普通流（父纵向 flex）	242
+CartItemGroup	with-expired	button	减少崇明生态草莓 500g 精装盒数量	center	text-center	style:width	横排（父 flex）	22
+CartItemGroup	with-expired	button	增加崇明生态草莓 500g 精装盒数量	center	text-center	style:width	横排（父 flex）	22
+CartSettleBar	default	button	去结算(3)	center	text-center	—	横排（父 flex）	84
+CartSettleBar	empty	button	去结算	center	text-center	—	横排（父 flex）	66
+ProfileHeader	default	button	叮咚优质会员 个人资料	left	text-left	—	横排（父 flex）	192
+ProfileHeader	default	button	绿卡会员 · 尊享8大特权2026-12-31 	left	text-left	w-full	普通流（父 block）	372
+ProfileHeader	regular	button	叮咚新朋友 个人资料	left	text-left	—	横排（父 flex）	142
+ProfileHeader	regular	button	开通绿卡会员 · 年省1280元限时 88元/年	left	text-left	w-full	普通流（父 block）	372
+ProfileHeader	black-gold	button	黑金尊享客户 个人资料	left	text-left	—	横排（父 flex）	192
+ProfileHeader	black-gold	button	黑金会员 · 专属管家履约专享优先配送与极速退款	left	text-left	w-full	普通流（父 block）	372
+ProfileOrderBelt	default	button	全部订单	center	text-center	—	横排（父 flex）	62
+ProfileOrderBelt	default	button	1待支付	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	default	button	待发货	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	default	button	2待收货	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	default	button	待评价	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	default	button	退款/售后	center	text-center	—	横排（父 flex）	54
+ProfileOrderBelt	empty-badge	button	全部订单	center	text-center	—	横排（父 flex）	62
+ProfileOrderBelt	empty-badge	button	待支付	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	empty-badge	button	待发货	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	empty-badge	button	待收货	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	empty-badge	button	待评价	center	text-center	—	横排（父 flex）	36
+ProfileOrderBelt	empty-badge	button	退款/售后	center	text-center	—	横排（父 flex）	54
+ProfileServiceGrid	default	button	优惠券3张可用	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	收货地址	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	联系客服	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	账户安全	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	我的足迹	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	意见反馈	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	关于叮咚	center	text-center	—	grid 格子	83
+ProfileServiceGrid	default	button	系统设置	center	text-center	—	grid 格子	83
+CheckoutAddressDelivery	default	button	选择收货地址	left	text-left	—	普通流（父纵向 flex）	354
+CheckoutAddressDelivery	default	button	选择配送时段	left	text-left	—	普通流（父纵向 flex）	354
+CheckoutAddressDelivery	empty-address	button	选择收货地址	left	text-left	—	普通流（父纵向 flex）	354
+CheckoutAddressDelivery	empty-address	button	选择配送时段	left	text-left	—	普通流（父纵向 flex）	354
+CheckoutPayBar	default	button	明细	left	text-left	—	横排（父 flex）	34
+CheckoutPayBar	default	button	立即支付	center	text-center	—	横排（父 flex）	80
+CheckoutPayBar	disabled	button	明细	left	text-left	—	横排（父 flex）	34
+CheckoutPayBar	disabled	button	立即支付	center	text-center	—	横排（父 flex）	80
+OrderTimeline	delivering	button	查看订单状态明细	left	text-left	—	普通流（父纵向 flex）	354
+OrderTimeline	delivering	button	联系骑士	center	text-center	—	横排（父 flex）	70
+OrderTimeline	completed	button	查看订单状态明细	left	text-left	—	普通流（父纵向 flex）	354
+OrderActionBar	pending-pay	button	取消订单	center	text-center	—	横排（父 flex）	82
+OrderActionBar	pending-pay	button	立即支付	center	text-center	—	横排（父 flex）	80
+OrderActionBar	pending-sort	button	更多	left	text-left	—	横排（父 flex）	28
+OrderActionBar	pending-sort	button	再来一单	center	text-center	—	横排（父 flex）	80
+OrderActionBar	pending-sort	button	分享	center	text-center	—	横排（父 flex）	52
+OrderActionBar	pending-sort	button	追单	center	text-center	—	横排（父 flex）	54
+OrderActionBar	in-transit	button	更多	left	text-left	—	横排（父 flex）	28
+OrderActionBar	in-transit	button	再来一单	center	text-center	—	横排（父 flex）	80
+OrderActionBar	in-transit	button	分享	center	text-center	—	横排（父 flex）	52
+OrderActionBar	in-transit	button	催单	center	text-center	—	横排（父 flex）	54
+OrderItem	default	button	查看崇明生态草莓 500g 精装盒	center	text-center	style:width	横排（父 flex）	75
+OrderItem	default	button	崇明生态草莓 500g 精装盒	left	text-left	—	普通流（父纵向 flex）	181
+OrderItem	default	button	加购物车	center	text-center	—	横排（父 flex）	80
+OrderItem	default	button	查看日日鲜冷藏鲜牛奶 950ml	center	text-center	style:width	横排（父 flex）	75
+OrderItem	default	button	日日鲜冷藏鲜牛奶 950ml	left	text-left	—	普通流（父纵向 flex）	184
+OrderItem	default	button	加购物车	center	text-center	—	横排（父 flex）	80
+OrderItemCorridor	default	button	送达时间	left	text-left	—	横排（父 flex）	56
+OrderItemCorridor	default	button	尽快送达（预计 18:30）	center	text-center	—	横排（父 flex）	170
+OrderItemCorridor	default	button	查看赣南脐橙	center	text-center	style:width	横排（父 flex）	54
+OrderItemCorridor	default	button	查看智利车厘子	center	text-center	style:width	横排（父 flex）	54
+OrderItemCorridor	default	button	共 4 件	center	text-center	—	绝对定位	58

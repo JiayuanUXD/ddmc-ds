@@ -266,6 +266,7 @@ export const ingredientNutritionBlock = defineBlock({
                   style={{
                     color: vars.color.brand.pressed,
                     cursor: ingredientPress ? 'pointer' : undefined,
+                    textAlign: 'left',
                   }}
                 >
                   {seg.text}

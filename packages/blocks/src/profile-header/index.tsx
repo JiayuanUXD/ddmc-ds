@@ -30,7 +30,7 @@ export const profileHeaderBlock = defineBlock({
           <OptionalPressable
             aria-label={`${props.nickname} 个人资料`}
             onPress={onAvatarPress && (() => onAvatarPress({ nickname: props.nickname }))}
-            className="flex items-center"
+            className="flex items-center text-left"
             style={{ gap: vars.space['8'] }}
           >
             <img

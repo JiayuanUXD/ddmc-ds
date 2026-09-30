@@ -1,0 +1,248 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (89 tests | 8 failed) 6961ms
+     × coupon-list：member 164ms
+     × coupon-list：available 160ms
+     × profile-header：default 162ms
+     × profile-header：regular 163ms
+     × profile-header：black-gold 154ms
+     × checkout-address-delivery：default 155ms
+     × order-timeline：delivering 158ms
+     × order-timeline：completed 154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > coupon-list：member
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+503 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-list-member-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/coupon-list-member-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/coupon-list-member-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > coupon-list：available
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+503 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-list-available-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/coupon-list-available-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/coupon-list-available-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > profile-header：default
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+343 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-default-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-default-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-default-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > profile-header：regular
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+272 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-regular-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-regular-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-regular-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > profile-header：black-gold
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+355 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-black-gold-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-black-gold-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/profile-header-black-gold-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > checkout-address-delivery：default
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+2577 pixels (ratio 0.06) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/checkout-address-delivery-default-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/checkout-address-delivery-default-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/checkout-address-delivery-default-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > order-timeline：delivering
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+1491 pixels (ratio 0.03) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/order-timeline-delivering-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/order-timeline-delivering-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/order-timeline-delivering-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > order-timeline：completed
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+806 pixels (ratio 0.02) differ.
+
+Reference screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/order-timeline-completed-chromium-darwin.png
+
+Actual screenshot:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/order-timeline-completed-actual-chromium-darwin.png
+
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/order-timeline-completed-diff-chromium-darwin.png
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  8 failed | 773 passed (781)
+   Start at  01:50:28
+   Duration  10.81s (transform 24.96s, setup 1.87s, import 49.39s, tests 13.48s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run

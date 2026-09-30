@@ -2,12 +2,12 @@
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `categorySelect`（载荷 `{ id, label }`）、`searchPress`、`allPress`（无载荷）；
 - (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.13（第 331–333 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行一致、1 行不符（搜索框行的 `分类页.tsx:255` 对不上）。计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-header.demos.tsx:7`）；
-- (d) 测试：点击——无（三个事件都没有点击用例）；键盘测试：无；
-- 转为 stable 的条件：对照表按 ddds 逐行重做（复验收 §4 严重-2：每个组件至少 5 行、每行可复核）；补三个事件的点击测试与键盘测试。
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:63`–`:65` 三条用例（`categorySelect` 载荷 `{ id: 'meat', label: '肉禽蛋' }`、`searchPress`、`allPress`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；
+- 转为 stable 的条件：对照表按 ddds 逐行重做（复验收 §4 严重-2：每个组件至少 5 行、每行可复核）。
 
 ## 设计目标
 承接分类页顶部的全功能导航：状态栏区域渐变浸润、全局商品搜索入口、一级高频分类横向滑动胶囊与“全部”分类展开入口。

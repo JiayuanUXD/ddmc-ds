@@ -1,0 +1,222 @@
+// 接手 T4（评审 I6：阶段 5 楼层与订单楼层没有「点击 → 事件载荷」测试）：一张用例表，每条写明楼层、变体、要点的目标
+// （按可访问名称找，名称是渲染变体后按实际读出来的）、应发出的事件与载荷（按契约写出具体值）。两组测试：
+// 1. 完整性：COVERED_BLOCKS 里每个楼层，契约里的每个事件都至少有一条用例（新事件不会漏掉）；
+// 2. 真实点击：渲染变体（demoBlockContext 让每个事件都有绑定，控件都是可交互形态），点目标，断言 emit 恰好被调用一次、
+//    事件名与载荷都对，载荷还要能过契约里这个事件的 payload schema；
+// 3. 键盘（主会话追加）：同一目标聚焦后按 Enter（checkbox 按空格），断言同样的事件与载荷——目标必须真的能获得焦点。
+//
+// 后续任务要维护（计划 Task 4 Interfaces）：改动或新建楼层的任务必须把楼层加进 COVERED_BLOCKS，并给它的每个事件至少一条用例。
+// OrderTimeline 已决定删除（Q8），由接手 T13 删楼层时一并删掉这里的用例。
+import { values } from '@ddmc-ds/tokens'
+import { describe, expect, it, vi } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
+import { render } from 'vitest-browser-react'
+import { blocks, contracts, demoBlockContext } from '../../src/index.js'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+
+interface PayloadCase {
+  block: string // 契约名
+  variant?: string // 默认第一个变体
+  props?: Record<string, unknown> // 需要时覆盖变体 props（先过楼层自己的 props schema）
+  target: { role: 'button' | 'checkbox' | 'tab' | 'radio'; name: string | RegExp }
+  event: string
+  payload?: Record<string, unknown> // 没有载荷的事件不写
+}
+
+export const COVERED_BLOCKS: readonly string[] = [
+  // 接手 T4 另加：BottomActionBar 透传的 AddToCartBar 回调本任务按 CONVENTIONS §2 改了名，把它的四个事件也钉住
+  'BottomActionBar',
+  'CategoryHeader',
+  'CategoryView',
+  'CartHeader',
+  'CartItemGroup',
+  'CartSettleBar',
+  'ProfileHeader',
+  'ProfileOrderBelt',
+  'ProfileServiceGrid',
+  'CheckoutAddressDelivery',
+  'CheckoutPayBar',
+  'OrderTimeline',
+  'OrderActionBar',
+  'OrderItem',
+  'OrderItemCorridor',
+]
+
+/** 变体 props 里的某个数组字段（用例需要把列表缩到只剩一项、让目标的可访问名称唯一时用） */
+function variantList(block: string, variant: string, field: string): unknown[] {
+  const props = contracts.find((c) => c.name === block)?.variants?.find((v) => v.name === variant)?.props
+  const list = props?.[field]
+  if (!Array.isArray(list)) throw new Error(`${block} 变体 ${variant} 没有数组字段 ${field}`)
+  return list
+}
+
+const CASES: PayloadCase[] = [
+  // BottomActionBar（变体 default：角标 2）。「购物车」要整名匹配，否则会连「加入购物车」一起命中
+  { block: 'BottomActionBar', target: { role: 'button', name: '加入购物车' }, event: 'add' },
+  { block: 'BottomActionBar', target: { role: 'button', name: /^购物车$/ }, event: 'cart' },
+  { block: 'BottomActionBar', target: { role: 'button', name: '收藏' }, event: 'favorite' },
+  { block: 'BottomActionBar', target: { role: 'button', name: 'AI助手' }, event: 'assistant' },
+
+  // CategoryHeader（变体 default：选中「水产海鲜」）
+  { block: 'CategoryHeader', target: { role: 'button', name: '肉禽蛋' }, event: 'categorySelect', payload: { id: 'meat', label: '肉禽蛋' } },
+  { block: 'CategoryHeader', target: { role: 'button', name: '请输入商品名称' }, event: 'searchPress' },
+  { block: 'CategoryHeader', target: { role: 'button', name: /^全\s*部$/ }, event: 'allPress' },
+
+  // CategoryView（变体 default：二级分类 推荐/新品/活鲜…，三级标签 全部/崇明好菜…，两件商品）
+  { block: 'CategoryView', target: { role: 'tab', name: '活鲜' }, event: 'subCategoryChange', payload: { id: 'live', name: '活鲜' } },
+  { block: 'CategoryView', target: { role: 'button', name: '崇明好菜' }, event: 'subTagChange', payload: { tag: '崇明好菜' } },
+  { block: 'CategoryView', target: { role: 'button', name: '销量' }, event: 'sortChange', payload: { sort: 'sales' } },
+  {
+    block: 'CategoryView',
+    target: { role: 'button', name: '上海崇明本地茼蒿 200g 查看商品详情' },
+    event: 'productPress',
+    payload: { id: 'p1', title: '上海崇明本地茼蒿 200g' },
+  },
+  {
+    // 两件商品的加购按钮可访问名称都是「加入购物车」：只留第一件，名称才唯一
+    block: 'CategoryView',
+    props: { products: variantList('CategoryView', 'default', 'products').slice(0, 1) },
+    target: { role: 'button', name: '加入购物车' },
+    event: 'cartAdd',
+    payload: { id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' },
+  },
+
+  // CartHeader（变体 default：还差 39 − 28.5 = 10.5 元）
+  { block: 'CartHeader', target: { role: 'button', name: '叮咚长宁站' }, event: 'sitePress', payload: { siteName: '叮咚长宁站' } },
+  { block: 'CartHeader', target: { role: 'button', name: '去凑单' }, event: 'addMorePress', payload: { neededAmount: 10.5 } },
+
+  // CartItemGroup（变体 default：草莓 c1 数量 2 已勾选；with-expired 有 1 件失效商品）
+  // itemCheck 现在是单选语义（role="radio"，复验收 §4 次要-6），接手 T7 改成 checkbox 时改这一行
+  { block: 'CartItemGroup', target: { role: 'radio', name: '勾选崇明生态草莓 500g 精装盒' }, event: 'itemCheck', payload: { id: 'c1', checked: false } },
+  // 接手 T7 会改这一行（数量改为页面状态）
+  { block: 'CartItemGroup', target: { role: 'button', name: '增加崇明生态草莓 500g 精装盒数量' }, event: 'itemQuantityChange', payload: { id: 'c1', quantity: 3 } },
+  { block: 'CartItemGroup', target: { role: 'button', name: '查看崇明生态草莓 500g 精装盒' }, event: 'itemPress', payload: { id: 'c1' } },
+  { block: 'CartItemGroup', variant: 'with-expired', target: { role: 'button', name: '清空失效商品' }, event: 'clearExpired', payload: { count: 1 } },
+
+  // CartSettleBar（变体 default：已全选，3 件，合计 72.60）
+  { block: 'CartSettleBar', target: { role: 'radio', name: '全选购物车所有商品' }, event: 'checkAll', payload: { checked: false } },
+  { block: 'CartSettleBar', target: { role: 'button', name: '去结算(3)' }, event: 'settle', payload: { count: 3, total: '72.60' } },
+
+  // ProfileHeader（变体 default：绿卡会员）
+  { block: 'ProfileHeader', target: { role: 'button', name: '叮咚优质会员 个人资料' }, event: 'avatarPress', payload: { nickname: '叮咚优质会员' } },
+  { block: 'ProfileHeader', target: { role: 'button', name: '设置' }, event: 'settingsPress' },
+  { block: 'ProfileHeader', target: { role: 'button', name: '绿卡会员 · 尊享8大特权' }, event: 'memberCardPress', payload: { memberType: 'green-card' } },
+
+  // ProfileOrderBelt（变体 default）
+  { block: 'ProfileOrderBelt', target: { role: 'button', name: '待发货' }, event: 'orderStatusPress', payload: { key: 'unshipped', label: '待发货' } },
+  { block: 'ProfileOrderBelt', target: { role: 'button', name: '全部订单' }, event: 'allOrdersPress' },
+
+  // ProfileServiceGrid（变体 default）
+  { block: 'ProfileServiceGrid', target: { role: 'button', name: '收货地址' }, event: 'itemPress', payload: { id: 'address', label: '收货地址' } },
+
+  // CheckoutAddressDelivery（变体 default）
+  { block: 'CheckoutAddressDelivery', target: { role: 'button', name: '选择收货地址' }, event: 'addressPress' },
+  { block: 'CheckoutAddressDelivery', target: { role: 'button', name: '选择配送时段' }, event: 'deliveryTimePress' },
+
+  // CheckoutPayBar（变体 default：实付 89.50）
+  { block: 'CheckoutPayBar', target: { role: 'button', name: '立即支付' }, event: 'payPress', payload: { amount: '89.50' } },
+  { block: 'CheckoutPayBar', target: { role: 'button', name: '明细' }, event: 'detailPress' },
+
+  // OrderTimeline（变体 delivering：李师傅 13912345678）
+  { block: 'OrderTimeline', target: { role: 'button', name: '联系骑士' }, event: 'contactRider', payload: { phone: '13912345678' } },
+  { block: 'OrderTimeline', target: { role: 'button', name: '查看订单状态明细' }, event: 'statusDetailPress' },
+
+  // OrderActionBar（「更多」只在 pending-sort、in-transit 出现；每个状态的按钮组不同）
+  { block: 'OrderActionBar', variant: 'in-transit', target: { role: 'button', name: '更多' }, event: 'morePress', payload: { state: 'in-transit' } },
+  { block: 'OrderActionBar', variant: 'pending-sort', target: { role: 'button', name: '更多' }, event: 'morePress', payload: { state: 'pending-sort' } },
+  { block: 'OrderActionBar', variant: 'in-transit', target: { role: 'button', name: '催单' }, event: 'buttonPress', payload: { state: 'in-transit', action: '催单' } },
+  { block: 'OrderActionBar', variant: 'pending-sort', target: { role: 'button', name: '追单' }, event: 'buttonPress', payload: { state: 'pending-sort', action: '追加商品' } },
+  { block: 'OrderActionBar', variant: 'pending-pay', target: { role: 'button', name: '立即支付' }, event: 'buttonPress', payload: { state: 'pending-pay', action: 'pay' } },
+
+  // OrderItem（变体 default：两件商品，各有一个「加购物车」）
+  {
+    block: 'OrderItem',
+    props: { items: variantList('OrderItem', 'default', 'items').slice(0, 1) },
+    target: { role: 'button', name: '加购物车' },
+    event: 'addToCart',
+    payload: { id: 'oi1' },
+  },
+  { block: 'OrderItem', target: { role: 'button', name: '查看崇明生态草莓 500g 精装盒' }, event: 'itemPress', payload: { id: 'oi1' } },
+
+  // OrderItemCorridor（变体 default：4 件商品）
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '送达时间' }, event: 'titlePress' },
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '尽快送达（预计 18:30）' }, event: 'deliveryPress' },
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '查看崇明生态草莓' }, event: 'itemPress', payload: { id: 'c1' } },
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '共 4 件' }, event: 'morePress', payload: { count: 4 } },
+]
+
+function contractOf(name: string) {
+  const contract = contracts.find((c) => c.name === name)
+  if (!contract) throw new Error(`没有契约 ${name}`)
+  return contract
+}
+
+async function renderCase(c: PayloadCase) {
+  await page.viewport(DEVICE.width, DEVICE.height)
+  const contract = contractOf(c.block)
+  const variant = c.variant ? contract.variants!.find((v) => v.name === c.variant)! : contract.variants![0]!
+  const props = blocks[c.block]!.props.parse({ ...(variant.props ?? {}), ...(c.props ?? {}) })
+  const emit = vi.fn()
+  const screen = await render(<>{blocks[c.block]!.render(props, demoBlockContext(`${c.block}-payload`, emit))}</>)
+  return { contract, emit, target: screen.getByRole(c.target.role, { name: c.target.name }) }
+}
+
+function expectEmitted(c: PayloadCase, contract: ReturnType<typeof contractOf>, emit: ReturnType<typeof vi.fn>) {
+  expect(emit, '恰好发出一次事件').toHaveBeenCalledTimes(1)
+  if (c.payload === undefined) {
+    expect(emit).toHaveBeenCalledWith(c.event)
+  } else {
+    expect(emit).toHaveBeenCalledWith(c.event, c.payload)
+    const eventDef = contract.events!.find((e) => e.name === c.event)!
+    expect(eventDef.payload!.safeParse(c.payload).success, '载荷要符合契约').toBe(true)
+  }
+}
+
+const caseTitle = (c: PayloadCase) => `${c.block}${c.variant ? `（${c.variant}）` : ''}：「${String(c.target.name)}」→ ${c.event}`
+
+describe('完整性：列入的楼层，契约里的每个事件都有点击用例', () => {
+  for (const name of COVERED_BLOCKS) {
+    const contract = contracts.find((c) => c.name === name)!
+    it(`${name} 是真实存在的楼层契约，且声明了事件`, () => {
+      expect(contract, `${name} 没有对应的契约`).toBeTruthy()
+      expect(contract.events?.length ?? 0).toBeGreaterThan(0)
+    })
+    for (const ev of contract?.events ?? []) {
+      it(`${name}.${ev.name} 有用例`, () => expect(CASES.some((c) => c.block === name && c.event === ev.name)).toBe(true))
+    }
+  }
+
+  it('每条用例的事件都在契约里声明过，有无载荷与契约一致（写错事件名或漏写载荷会在这里报出）', () => {
+    const wrong = CASES.filter((c) => {
+      const eventDef = contractOf(c.block).events?.find((e) => e.name === c.event)
+      return !eventDef || (eventDef.payload === undefined) !== (c.payload === undefined)
+    }).map(caseTitle)
+    expect(wrong).toEqual([])
+  })
+})
+
+describe('真实点击 → 事件与载荷', () => {
+  for (const c of CASES) {
+    it(`点击 ${caseTitle(c)}`, async () => {
+      const { contract, emit, target } = await renderCase(c)
+      await target.click()
+      expectEmitted(c, contract, emit)
+    })
+  }
+})
+
+describe('键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷', () => {
+  for (const c of CASES) {
+    const key = c.target.role === 'checkbox' ? ' ' : '{Enter}'
+    it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c)}`, async () => {
+      const { contract, emit, target } = await renderCase(c)
+      const el = target.element() as HTMLElement
+      el.focus()
+      expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(el)
+      await userEvent.keyboard(key)
+      expectEmitted(c, contract, emit)
+    })
+  }
+})

@@ -53,7 +53,7 @@ export function ModuleTitle({
     <span {...markers} className="inline-flex shrink-0">
       <OptionalPressable
         onPress={onPress ? () => onPress({ variant }) : undefined}
-        className={`inline-flex shrink-0 items-center ${className}`.trim()}
+        className={`inline-flex shrink-0 items-center text-center ${className}`.trim()}
         style={style}
       >
         {variant === 'today-frenzy' && <TodayFrenzyTitle />}

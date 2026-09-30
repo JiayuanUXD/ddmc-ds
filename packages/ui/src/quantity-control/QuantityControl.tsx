@@ -73,7 +73,7 @@ export function QuantityControl({ value, defaultValue, min = 1, max = 999, step 
         aria-disabled={atMin || undefined}
         onPress={() => commit(current - step)}
         aria-label={decreaseLabel}
-        className="hit-area-min-s relative inline-flex shrink-0 items-center justify-center"
+        className="hit-area-min-s relative inline-flex shrink-0 items-center justify-center text-center"
         style={buttonSizeStyle}
       >
         <Squircle radius="full" className="absolute inset-0 bg-card" />
@@ -86,7 +86,7 @@ export function QuantityControl({ value, defaultValue, min = 1, max = 999, step 
         aria-disabled={atMax || undefined}
         onPress={() => commit(current + step)}
         aria-label={increaseLabel}
-        className="hit-area-min-e relative inline-flex shrink-0 items-center justify-center"
+        className="hit-area-min-e relative inline-flex shrink-0 items-center justify-center text-center"
         style={buttonSizeStyle}
       >
         <Squircle radius="full" className={['absolute inset-0', atMax ? undefined : 'bg-brand'].filter(Boolean).join(' ')}>

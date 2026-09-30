@@ -44,8 +44,8 @@ export const productSummaryBlock = defineBlock({
                   onPress={specPress && (() => specPress({ spec: spec.name }))}
                   className={
                     spec.selected
-                      ? 'type-header-14 flex shrink-0 items-center gap-6 rounded-full pr-9 pl-2 whitespace-nowrap text-brand'
-                      : 'type-standard-14 flex shrink-0 items-center gap-6 rounded-full pr-9 pl-2 whitespace-nowrap text-primary'
+                      ? 'type-header-14 flex shrink-0 items-center gap-6 rounded-full pr-9 pl-2 whitespace-nowrap text-center text-brand'
+                      : 'type-standard-14 flex shrink-0 items-center gap-6 rounded-full pr-9 pl-2 whitespace-nowrap text-center text-primary'
                   }
                   style={{
                     height: vars.productSummary.specPillHeight,

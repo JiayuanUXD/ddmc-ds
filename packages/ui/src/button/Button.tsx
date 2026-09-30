@@ -77,7 +77,7 @@ export function Button({
   if (variant === 'secondary') style.borderWidth = vars.size['0-5']
 
   const wrapClassName = [
-    'relative hit-area-min inline-flex items-center justify-center rounded-full whitespace-nowrap select-none',
+    'relative hit-area-min inline-flex items-center justify-center rounded-full whitespace-nowrap select-none text-center',
     spec.wrapClass,
     VARIANT_CLASS[variant],
     fullWidth && 'w-full',

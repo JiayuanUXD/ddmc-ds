@@ -23,7 +23,8 @@ const REACCEPTANCE = 'docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.
 const T02_README = 'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/README.md'
 
 /** packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS，逐条照抄（楼层、命中文本、放宽的轴或允许落在
- * 别处的探针数、原因）；note 是接手 T3 的注，不是测试原文。 */
+ * 别处的探针数、原因）；note 是接手 T3 的注，origin 写「哪个接手任务新增的」（没有 origin 的是修复波代为登记的），两者都不是测试原文。
+ * 接手 T4：OrderActionBar 那条的原因按实情改写（T3 的注因此去掉，内容已写进原因）；探针遍历全部变体后新增 CheckoutAddressDelivery 一条。 */
 export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   block: string
   match: string
@@ -31,6 +32,7 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   allowMisses?: number
   reason: string
   note?: string
+  origin?: string
 }> = [
   { block: 'ProductGallery', match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
   {
@@ -76,11 +78,19 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   { block: 'ProfileHeader', match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' },
   { block: 'ProfileOrderBelt', match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' },
   {
+    block: 'CheckoutAddressDelivery',
+    match: '选择收货地址',
+    allowMisses: 2,
+    origin: '接手 T4',
+    reason:
+      '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
+  },
+  {
     block: 'OrderActionBar',
     match: '*',
     allowMisses: 2,
-    reason: '按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。横向自身已 ≥80',
-    note: '原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（grep -r 订单操作 ~/App/ddds/src 为空，复验收 §4 严重-2）',
+    reason:
+      '操作按钮高 30（Figma 订单操作实例 25708:176003 的 Button/_Button Large 80×30），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。OrderActionBar 没有 ddds 对应物，原写『Figma 与 ddds 一致』不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 rules.touchTargetExceptions）',
   },
   {
     block: 'OrderItemCorridor',
@@ -101,12 +111,19 @@ const AXIS_ZH = { width: '宽可以不足 44px', height: '高可以不足 44px',
 function touchExceptionLine(e: (typeof TOUCH_TARGET_EXCEPTIONS)[number]): string {
   const target = e.match === '*' ? '全部目标' : `「${e.match}」`
   const allowance = [e.axis ? AXIS_ZH[e.axis] : '', e.allowMisses ? `允许 ${e.allowMisses} 个探针落在别的元素上` : ''].filter(Boolean).join('，')
-  return `${e.block} ${target}（${allowance}）：${e.reason}${e.note ? `〔接手 T3 注：${e.note}〕` : ''}`
+  return `${e.block} ${target}（${allowance}）：${e.reason}${e.note ? `〔接手 T3 注：${e.note}〕` : ''}${e.origin ? `〔${e.origin} 新增〕` : ''}`
 }
 
+/** 两个订单楼层：它们的例外由接手 T11 按 Figma 重做后重新评估（Q3） */
+const ORDER_BLOCKS = new Set(['OrderActionBar', 'OrderItemCorridor'])
 const touchLines = TOUCH_TARGET_EXCEPTIONS.map(touchExceptionLine)
 const touchBlockCount = new Set(TOUCH_TARGET_EXCEPTIONS.map((e) => e.block)).size
 const touchDetail = touchLines.join('\n')
+/** 修复波代为登记的（没有 origin）与接手任务新增的 */
+const fixWaveTouch = TOUCH_TARGET_EXCEPTIONS.filter((e) => !e.origin)
+const fixWaveTouchBlocks = new Set(fixWaveTouch.map((e) => e.block))
+const addedTouch = TOUCH_TARGET_EXCEPTIONS.filter((e) => e.origin)
+const nonOrderFixWaveBlockCount = [...fixWaveTouchBlocks].filter((b) => !ORDER_BLOCKS.has(b)).length
 
 /** 「我的」页没有设计来源的会员态与黑金卡取值（接手 T9 补全其它无来源状态） */
 const profileNoSourceDetail = [
@@ -214,14 +231,19 @@ export const PHASE_5: PendingItem[] = [
     id: 'rules.touchTargetExceptions',
     phase: 5,
     kind: 'rule',
-    title: `${touchBlockCount} 个楼层的触控热区例外（修复波代为登记）`,
+    title: `${touchBlockCount} 个楼层的触控热区例外（修复波代为登记${addedTouch.length > 0 ? `，接手任务增补 ${addedTouch.length} 条` : ''}）`,
     summary:
-      `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记了 ${touchBlockCount} 个楼层、` +
-      `${TOUCH_TARGET_EXCEPTIONS.length} 条触控热区例外（D-3 要求逐条提请），逐条照抄如下（楼层、命中目标、放宽什么：测试里的原因）：` +
+      `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记了 ${fixWaveTouchBlocks.size} 个楼层、` +
+      `${fixWaveTouch.length} 条触控热区例外（D-3 要求逐条提请）；接手 T4 把其中 OrderActionBar 那条的原因按实情改写（原写「Figma 与 ddds 一致」不实）` +
+      (addedTouch.length > 0
+        ? `；接手任务新增 ${addedTouch.length} 条（${addedTouch.map((e) => `${e.origin}：${e.block}「${e.match}」`).join('、')}；接手 T4 让触控探针遍历全部变体后才量到）`
+        : '') +
+      `。现有 ${touchBlockCount} 个楼层、${TOUCH_TARGET_EXCEPTIONS.length} 条，逐条照抄如下（楼层、命中目标、放宽什么：测试里的原因）：` +
       `${touchLines.join('；')}。` +
       '选项：A 全部接受；B 逐条接受/推翻（推翻的要改间距或热区方向，会改视觉）；C 全部推翻。' +
-      '建议：12 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；' +
-      'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要。' +
+      `建议：修复波登记的 ${nonOrderFixWaveBlockCount} 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；` +
+      'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要；' +
+      'CheckoutAddressDelivery（接手 T4 新增，两行热区必然重叠约 3px）同样取 A，由接手 T12 按 Figma 帧重做提单页时重新评估。' +
       '决定前的做法：例外留在 touch-targets.test.tsx；任何新增或删除都先改本项（detail 与测试原文逐条一致，由 test/seeds-phase5.test.ts 核对）并重跑 seed。',
     ref: 'packages/blocks/test/browser/touch-targets.test.tsx',
     detail: touchDetail,

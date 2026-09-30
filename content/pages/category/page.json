@@ -12,8 +12,10 @@
       "header": "immersive",
       "statusBarTheme": "dark",
       "showTabBar": true,
-      "cartBadge": {
-        "$var": "cartCount"
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
       },
       "scrollContent": false
     },

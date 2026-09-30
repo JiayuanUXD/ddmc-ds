@@ -39,14 +39,14 @@ export const orderItemCorridorBlock = defineBlock({
         >
           <OptionalPressable
             onPress={onTitlePress}
-            className="hit-area-min-y flex items-center bg-transparent p-0 cursor-pointer"
+            className="hit-area-min-y flex items-center bg-transparent p-0 cursor-pointer text-left"
             style={{ position: 'relative' }}
           >
             <span className="type-header-14 text-primary">{props.title}</span>
           </OptionalPressable>
           <OptionalPressable
             onPress={onDeliveryPress}
-            className="hit-area-min-y flex items-center bg-transparent p-0 cursor-pointer"
+            className="hit-area-min-y flex items-center bg-transparent p-0 cursor-pointer text-center"
             style={{ position: 'relative', gap: vars.space['3'] }}
           >
             <span className="type-header-14 text-brand">{props.deliveryNotice}</span>
@@ -69,7 +69,7 @@ export const orderItemCorridorBlock = defineBlock({
                 key={it.id}
                 aria-label={`查看${it.title}`}
                 onPress={onItemPress && (() => onItemPress({ id: it.id }))}
-                className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden"
+                className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden text-center"
                 style={{
                   position: 'relative',
                   width: vars.orderItemCorridor.itemSize,
@@ -117,7 +117,7 @@ export const orderItemCorridorBlock = defineBlock({
           />
           <OptionalPressable
             onPress={onMorePress && (() => onMorePress({ count: total }))}
-            className="absolute flex items-center justify-end cursor-pointer"
+            className="absolute flex items-center justify-end cursor-pointer text-center"
             style={{
               top: vars.space['12'],
               right: vars.space['9'],

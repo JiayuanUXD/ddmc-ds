@@ -43,7 +43,7 @@ export const orderItemBlock = defineBlock({
                 <OptionalPressable
                   aria-label={`查看${item.title}`}
                   onPress={onItemPress && (() => onItemPress({ id: item.id }))}
-                  className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden"
+                  className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden text-center"
                   style={{
                     position: 'relative',
                     width: vars.orderItem.imageSize,
@@ -93,7 +93,7 @@ export const orderItemBlock = defineBlock({
                 <div className="flex justify-end" style={{ marginTop: vars.space['9'] }}>
                   <OptionalPressable
                     onPress={onAddToCart && (() => onAddToCart({ id: item.id }))}
-                    className="hit-area-min-y flex items-center justify-center cursor-pointer"
+                    className="hit-area-min-y flex items-center justify-center cursor-pointer text-center"
                     style={{
                       position: 'relative',
                       height: vars.size['30'],

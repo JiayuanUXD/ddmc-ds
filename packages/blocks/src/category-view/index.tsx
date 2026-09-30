@@ -108,7 +108,7 @@ function CategoryViewBody({
                     <OptionalPressable
                       key={tag}
                       onPress={() => selectSubTag(tag)}
-                      className="shrink-0 flex items-center justify-center cursor-pointer rounded-2"
+                      className="shrink-0 flex items-center justify-center cursor-pointer rounded-2 text-center"
                       style={{
                         position: 'relative',
                         height: vars.size['24'],

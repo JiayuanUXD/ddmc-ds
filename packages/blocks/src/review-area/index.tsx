@@ -29,7 +29,7 @@ export const reviewAreaBlock = defineBlock({
         {/* 标题行 */}
         <OptionalPressable
           onPress={headerPress}
-          className="flex items-center cursor-pointer"
+          className="flex items-center cursor-pointer text-left"
           style={{ gap: vars.space['1'] }}
         >
           <div className="flex flex-1 min-w-0 items-baseline whitespace-nowrap" style={{ gap: vars.space['6'] }}>
@@ -58,7 +58,7 @@ export const reviewAreaBlock = defineBlock({
               <span key={t.label} className="shrink-0">
                 <OptionalPressable
                   onPress={tagPress && (() => tagPress({ tag: t.label }))}
-                  className="shrink-0 cursor-pointer"
+                  className="shrink-0 cursor-pointer text-center"
                 >
                   <Tag variant="basic" color="neutral" size="28" pill>
                     <span>
@@ -228,7 +228,7 @@ export const reviewAreaBlock = defineBlock({
                       like({ nickname: r.nickname })
                     })
                   }
-                  className="hit-area-min relative flex items-center justify-center cursor-pointer"
+                  className="hit-area-min relative flex items-center justify-center cursor-pointer text-center"
                 >
                   <Icon name="like" size={24} />
                 </OptionalPressable>

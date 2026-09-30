@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/page exec vitest run test/no-toast-only.test.ts test/browser/tab-change.test.tsx
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 02:08:30 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  02:08:30
+   Duration  1.73s (transform 10ms, setup 110ms, import 911ms, tests 274ms, environment 0ms)
+
+# 结束：2026-10-01 02:08:32 CST
+exit=0
