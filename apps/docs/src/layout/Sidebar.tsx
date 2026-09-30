@@ -1,10 +1,11 @@
 // 左侧目录（方案 §3.2）：只列当前栏目的内容，当前项浅底圆角高亮（NavLink 自带 aria-current="page"）。
 // 组件栏目最上面是「总览 > 全部组件」（只在总览页本身高亮，所以带 end），下面按 基础组件 / 业务组件 / 楼层 / 骨架
 // 分组（分组定义在 data/contracts.ts 的 COMPONENT_GROUPS，组件总览页共用），组内按中文名排序；草稿组件带「草稿」小标记。
-// 页面栏目同样以「总览 > 全部页面」开头，下面是每个页面。
+// 页面栏目同样以「总览 > 全部页面」开头，下面是每个页面。指南栏目按指南顺序列出每一篇。
 import type { ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { COMPONENT_GROUPS } from '../data/contracts.js'
+import { allGuides } from '../data/guides.js'
 import { allPageNav } from '../data/pages.js'
 import { statusLabel } from '../data/status.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
@@ -87,6 +88,15 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             ))}
           </Group>
         </>
+      )}
+      {section.key === 'guides' && (
+        <Group title="指南">
+          {allGuides.map((g) => (
+            <Item key={g.slug} to={`/guides/${g.slug}`} onNavigate={onNavigate}>
+              {g.title}
+            </Item>
+          ))}
+        </Group>
       )}
     </nav>
   )

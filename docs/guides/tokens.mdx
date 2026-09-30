@@ -1,0 +1,34 @@
+# 设计变量怎么用
+
+设计变量是设计系统里全部颜色、字号、间距、圆角等取值的唯一来源。组件、楼层和应用代码只引用设计变量，不写具体数值。
+
+## 四个级别
+
+| 级别 | 放在哪里 | 用途 | 例子 |
+|---|---|---|---|
+| 原始值 | `packages/tokens/src/primitive/` | 色板、字号、行高等原料，组件不直接用 | `color.green.500` |
+| 语义值 | `packages/tokens/src/semantic/` | 按用途命名，组件优先用这一级 | `color.text.primary`、`space.12`、`text.standard.14` |
+| 组件值 | `packages/tokens/src/component/` | 只服务某一个组件或楼层的专属数值 | `button.label-md` |
+| 应用级 | `packages/tokens/src/app/` | 文档站、导出查看器自己用，不进 Figma 回写 | `docs.sidebar-width` |
+
+## 在代码里怎么用
+
+- **Tailwind 工具类**：颜色用 `text-primary`、`bg-card` 这类语义类，文字样式用 `type-standard-14`，间距用 `px-12`、`gap-8`。
+- **TypeScript**：`import { vars } from '@ddmc-ds/tokens'`，写 `vars.color.text.primary`，得到的是 CSS 变量引用。
+- **CSS**：直接写 `var(--color-text-primary)`。
+
+## 零写死数值
+
+组件、楼层和应用代码里不能出现颜色字面量、带单位的长度、Tailwind 任意值（如 `w-[13px]`）。`pnpm lint:tokens` 会拦下来，不加豁免。
+
+缺的值先登记成设计变量，再引用：
+
+- 组件、楼层里缺的，登记为组件值：写在 `packages/tokens/src/component/` 下以组件目录名命名的 JSON 里，如 `button.json`。
+- 应用里缺的，登记为应用级：写在 `packages/tokens/src/app/` 下以应用名命名的 JSON 里，如文档站的 `docs.json`。
+
+两种都要写中文 `label` 和写明出处的 `$description`，标 `provisional: true`，然后运行 `pnpm tokens:build` 并提交 `dist/`。
+
+## 暂定与弃用
+
+- 「暂定」表示取值还没经设计负责人最终确认。
+- 已发布的变量不直接改名或删除：先标 `deprecated` 并写明替代变量，再运行 `pnpm tokens:migrate`，把工具类和 `vars.…` 写法的引用改过去；写成 `var(--…)` 的引用不会被改，要手动处理。

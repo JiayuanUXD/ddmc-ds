@@ -8,6 +8,7 @@ import type { Plugin } from 'vite'
 import type { TokenEntry } from '../src/data/tokens.js'
 import type { SearchDoc } from '../src/search/search-core.js'
 import { loadNodeContracts } from './contracts-node.js'
+import { collectGuides } from './guides-source.js'
 import { collectPageNav } from './nav-index-plugin.js'
 import { createDepTracker } from './virtual-module-deps.js'
 
@@ -55,6 +56,11 @@ export async function buildSearchDocs(repoRoot: string, onRead?: (file: string) 
     const config = JSON.parse(readFileSync(file, 'utf8')) as { states?: Record<string, unknown> }
     docs.push({ group: 'page', title: page.title, subtitle: page.id, href: `/pages/${page.id}`, keywords: [page.id, ...Object.keys(config.states ?? {})] })
   }
+
+  // 指南（方案 §6）：按标题与各小节标题搜，不搜正文；每个指南文件都登记（collectGuides 逐篇报告）
+  for (const guide of collectGuides(repoRoot, undefined, onRead)) {
+    docs.push({ group: 'guide', title: guide.title, subtitle: '指南', href: `/guides/${guide.slug}`, keywords: guide.headings })
+  }
   return docs
 }
 
@@ -67,10 +73,10 @@ export function searchIndexPlugin(): Plugin {
     },
     async load(id) {
       if (id !== RESOLVED_ID) return
-      // 开发服务器：读过的每个 page.json、设计变量模块与它读取的 tokens.json 记下来，在下面的 transform() 里
-      // 登记为依赖（为什么不在这里登记，见 virtual-module-deps.ts），改动后这个虚拟模块重新求值，搜索结果
-      // 即时刷新。已知限制（与导航索引相同）：开发服务器运行期间新建的页面目录不会出现在搜索里，新的
-      // page.json 还没有被登记，需要重启开发服务器；契约源码不在登记范围内。
+      // 开发服务器：读过的每个 page.json、每个指南文件、设计变量模块与它读取的 tokens.json 记下来，在下面的
+      // transform() 里登记为依赖（为什么不在这里登记，见 virtual-module-deps.ts），改动后这个虚拟模块重新求值，
+      // 搜索结果即时刷新。已知限制（与导航索引相同）：开发服务器运行期间新建的页面目录、新增的指南文件不会出现在
+      // 搜索里，它们还没有被登记，需要重启开发服务器；契约源码不在登记范围内。
       const docs = await deps.track((record) => buildSearchDocs(REPO_ROOT, record))
       return `export const searchDocs = ${JSON.stringify(docs)}\n`
     },

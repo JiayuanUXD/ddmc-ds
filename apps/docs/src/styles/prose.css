@@ -59,6 +59,11 @@
   list-style: decimal;
 }
 
+/* GFM 任务列表（figma-writeback.md 的验证清单，编译时由 remark-gfm 生成）：复选框自己就是项目符号，不再叠一个圆点 */
+.docs-prose .task-list-item {
+  list-style: none;
+}
+
 .docs-prose code {
   padding: 0 var(--space-4);
   border-radius: var(--radius-4);

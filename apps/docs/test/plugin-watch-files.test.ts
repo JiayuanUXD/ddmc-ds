@@ -1,6 +1,6 @@
 // 构建期数据插件登记依赖文件：开发服务器下，改 content/pages/*/page.json、packages/ui/package.json、
-// 示例文件、截图基准图或设计变量清单后，导航索引、缩略图映射、楼层用法、搜索索引这几个虚拟模块要跟着
-// 重新求值——Vite 靠 this.addWatchFile 知道虚拟模块依赖了哪些磁盘文件。
+// 示例文件、截图基准图、设计变量清单或 docs/guides 下的指南后，导航索引、缩略图映射、楼层用法、搜索索引、
+// 指南列表这几个虚拟模块要跟着重新求值——Vite 靠 this.addWatchFile 知道虚拟模块依赖了哪些磁盘文件。
 //
 // 必须在 transform() 里登记，不能在 load() 里（Vite 8.3 实测，见 scripts/virtual-module-deps.ts 顶部注释）：
 // 模块首次求值时，load() 返回之后 Vite 才建模块图节点，load() 里登记的文件挂不到模块上，改文件不会触发
@@ -15,6 +15,8 @@ import type { Plugin } from 'vite'
 import { describe, expect, it } from 'vitest'
 import { BLOCK_USAGE_VIRTUAL_ID, blockUsagePlugin } from '../scripts/block-usage-plugin.js'
 import { loadNodeContracts } from '../scripts/contracts-node.js'
+import { GUIDES_VIRTUAL_ID, guidesPlugin } from '../scripts/guides-plugin.js'
+import { collectGuides } from '../scripts/guides-source.js'
 import { NAV_INDEX_VIRTUAL_ID, navIndexPlugin } from '../scripts/nav-index-plugin.js'
 import { SEARCH_INDEX_VIRTUAL_ID, searchIndexPlugin } from '../scripts/search-index-plugin.js'
 import { THUMBNAILS_VIRTUAL_ID, resolveThumbnailPaths, thumbnailsPlugin } from '../scripts/thumbnails-plugin.js'
@@ -25,6 +27,9 @@ const PAGES_DIR = join(REPO_ROOT, 'content/pages')
 const pageJsonFiles = readdirSync(PAGES_DIR)
   .filter((id) => existsSync(join(PAGES_DIR, id, 'page.json')))
   .map((id) => join(PAGES_DIR, id, 'page.json'))
+
+/** docs/guides 下每个指南文件（.md 与 .mdx 都算） */
+const guideFiles = collectGuides(REPO_ROOT).map((guide) => join(REPO_ROOT, guide.file))
 
 interface Ctx {
   addWatchFile: (file: string) => void
@@ -72,12 +77,26 @@ describe('构建期数据插件登记依赖文件（开发服务器下改动后�
     expectExistingAbsolutePaths('楼层用法', watched)
   })
 
-  it('搜索索引：每个 page.json、设计变量模块 data/tokens.ts 与它读取的 tokens.json', async () => {
+  it('搜索索引：每个 page.json、每个指南文件、设计变量模块 data/tokens.ts 与它读取的 tokens.json', async () => {
     const watched = await watchedFilesOf(searchIndexPlugin(), SEARCH_INDEX_VIRTUAL_ID)
     expect(watched).toEqual(
-      expect.arrayContaining([...pageJsonFiles, join(REPO_ROOT, 'apps/docs/src/data/tokens.ts'), join(REPO_ROOT, 'packages/tokens/dist/tokens.json')]),
+      expect.arrayContaining([
+        ...pageJsonFiles,
+        ...guideFiles,
+        join(REPO_ROOT, 'apps/docs/src/data/tokens.ts'),
+        join(REPO_ROOT, 'packages/tokens/dist/tokens.json'),
+      ]),
     )
     expectExistingAbsolutePaths('搜索索引', watched)
+  })
+
+  it('指南列表：docs/guides 下每个指南文件（.md 与 .mdx）', async () => {
+    const watched = await watchedFilesOf(guidesPlugin(), GUIDES_VIRTUAL_ID)
+    expect(guideFiles.length, '前提：指南目录里既有 .md 也有 .mdx').toBeGreaterThan(1)
+    expect(guideFiles.some((file) => file.endsWith('.md'))).toBe(true)
+    expect(guideFiles.some((file) => file.endsWith('.mdx'))).toBe(true)
+    expect(watched).toEqual(expect.arrayContaining(guideFiles))
+    expectExistingAbsolutePaths('指南列表', watched)
   })
 
   it('缩略图映射：每个契约的示例文件与解析到的截图基准图', async () => {

@@ -53,3 +53,14 @@ declare module 'virtual:ddmc-search-index' {
     keywords: string[]
   }[]
 }
+
+declare module 'virtual:ddmc-guides' {
+  /** 指南列表，按 GUIDE_ORDER 的顺序。只有 slug 与标题：这个模块在外壳常驻的首屏里，小节标题与正文都不能带进来 */
+  export const guides: { slug: string; title: string }[]
+}
+
+declare module '*.mdx' {
+  import type { ComponentType } from 'react'
+  const MDXContent: ComponentType
+  export default MDXContent
+}

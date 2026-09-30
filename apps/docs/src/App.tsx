@@ -22,6 +22,7 @@ const PagePreview = lazy(() => import('./pages/pages/PagePreview.js').then((m) =
 const PagesOverview = lazy(() => import('./pages/pages/PagesOverview.js').then((m) => ({ default: m.PagesOverview })))
 const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) => ({ default: m.TokensPage })))
 const CoveragePage = lazy(() => import('./pages/coverage/CoveragePage.js').then((m) => ({ default: m.CoveragePage })))
+const GuidePage = lazy(() => import('./pages/guides/GuidePage.js').then((m) => ({ default: m.GuidePage })))
 
 function RouteFallback() {
   return <p className="docs-text-body docs-fg-muted">加载中…</p>
@@ -109,6 +110,15 @@ export function App() {
         element={
           <ShellRoute>
             <PagePreview />
+          </ShellRoute>
+        }
+      />
+      {/* 指南（方案 §7.2）：正文是 MDX 编译出来的组件，按 slug 按需加载，不进首屏 */}
+      <Route
+        path="/guides/:slug"
+        element={
+          <ShellRoute>
+            <GuidePage />
           </ShellRoute>
         }
       />

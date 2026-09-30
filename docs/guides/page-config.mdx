@@ -1,0 +1,49 @@
+# 写页面配置
+
+页面配置是一份 JSON，放在 `content/pages/页面id/page.json`。文档站的「页面」栏目和单文件导出都用它渲染页面。
+
+## 结构
+
+```json
+{
+  "id": "product-detail",
+  "title": "商品详情",
+  "dsVersion": "0.1.0",
+  "template": { "type": "secondary", "props": { "header": "immersive" } },
+  "vars": { "cartCount": 2 },
+  "slots": {
+    "content": [
+      { "id": "summary", "type": "ProductSummary", "props": { "$mock": "product.summary" } }
+    ]
+  }
+}
+```
+
+- `template`：页面顶层的骨架。`type` 是骨架名，用 `primary`（一级页）或 `secondary`（二级页）；`on` 给骨架事件绑定动作，如返回、分享、购物车。半屏面板骨架 `sheet` 不写在这里，它是浮层自己的骨架，写在 `overlays` 里。
+- `slots`：骨架的插槽，每个插槽是一组楼层。每个楼层有 `id`（整页唯一，浮层里的也算，用小驼峰）、`type`（楼层名）和 `props`（参数）；`on` 给楼层事件绑定动作，`visible` 控制显示或隐藏。
+- `vars`：页面变量。动作可以改它们，参数里可以引用它们。
+- `overlays`：浮层，键是浮层名。每个浮层有自己的 `template`（半屏弹层用 `sheet`）和 `slots`，用 `openOverlay` 动作打开，也可以由某个状态自动打开。
+- `states`：命名状态。切换状态时，变量、楼层参数补丁和打开的浮层会整体替换。文档站预览可以直接切换状态。
+
+## 四种引用
+
+| 写法 | 含义 |
+|---|---|
+| `{ "$mock": "文件名.路径" }` | 取 `content/mocks/` 下对应 JSON 文件里的数据，路径按点号逐级下钻 |
+| `{ "$asset": "目录/文件名" }` | 取 `content/assets/` 下的图片等资源，只能用相对路径 |
+| `{ "$var": "变量名" }` | 取页面变量的当前值 |
+| `{ "$event": "字段" }` | 只在动作里使用，取触发事件的载荷字段；空字符串表示整个载荷 |
+
+## 动作
+
+一共 8 种：`navigate`、`toast`、`openOverlay`、`closeOverlay`、`set`、`increment`、`toggle`、`setState`。
+
+## 校验
+
+写完运行：
+
+```bash
+pnpm check:pages
+```
+
+它会检查骨架、插槽、楼层、参数、引用、动作和状态是否都对得上。报错是中文，带错误编号和 JSON 路径。完整的错误编号表见 `packages/page/README.md` 的「错误编号」一节。

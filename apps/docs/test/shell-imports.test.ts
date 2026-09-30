@@ -1,7 +1,8 @@
 // 外壳常驻部分不得静态引入重量级模块（方案 §9）：@ddmc-ds/ui 主入口（实测首屏 +120 KB）、@ddmc-ds/tokens 的运行时
-// 值（`vars` 整份约 97 KB，旧外壳就是这样把首屏顶到预算边上的）与 data/content.ts、data/content-source.ts（全部 mock、
-// 页面配置、资源地址；main 把 mock 与资源表拆到了 content-source.ts，两个都不许进外壳）。按需加载的组件页、预览
-// iframe 不在检查范围内。
+// 值（`vars` 整份约 97 KB，旧外壳就是这样把首屏顶到预算边上的）、data/content.ts、data/content-source.ts（全部 mock、
+// 页面配置、资源地址；main 把 mock 与资源表拆到了 content-source.ts，两个都不许进外壳），以及指南正文（docs/guides 下的
+// .md/.mdx：外壳只带指南列表 virtual:ddmc-guides，正文经非 eager 的 glob 按需加载）。按需加载的组件页、预览
+// iframe、指南页不在检查范围内。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,10 +10,11 @@ import { describe, expect, it } from 'vitest'
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url))
 const SHELL_DIRS = ['layout', 'theme']
-// 外壳的 Sidebar 静态引入 data/status.ts、data/token-categories.ts，它们也是常驻文件
+// 外壳的 Sidebar 静态引入 data/status.ts、data/token-categories.ts、data/guides.ts（指南列表），它们也是常驻文件
 const SHELL_FILES = [
   'App.tsx',
   'data/contracts.ts',
+  'data/guides.ts',
   'data/pages.ts',
   'data/status.ts',
   'data/token-categories.ts',
@@ -56,6 +58,16 @@ function runtimeTokensImports(text: string): string[] {
   return hits
 }
 
+/** 把指南正文静态带进外壳的写法：`import Body from '….mdx'` / `import '….md'` / `export … from '….mdx'`，
+ * 或者 docs/guides 的 glob 带 `eager: true`。指南正文留在按需加载的 chunk 里，外壳只需要指南列表。 */
+function guideBodyImports(text: string): string[] {
+  const hits: string[] = []
+  for (const m of text.matchAll(/^(?:import|export)\b([^;'"]*?)\bfrom\s*['"][^'"]*\.mdx?['"]/gm)) hits.push(m[0])
+  for (const m of text.matchAll(/^import\s*['"][^'"]*\.mdx?['"]/gm)) hits.push(m[0])
+  for (const m of text.matchAll(/import\.meta\.glob\(\s*['"][^'"]*docs\/guides[^'"]*['"][^)]*\beager\s*:\s*true/g)) hits.push(m[0])
+  return hits
+}
+
 describe('外壳常驻部分的静态引入', () => {
   for (const file of shellFiles()) {
     it(relative(SRC, file), () => {
@@ -68,8 +80,31 @@ describe('外壳常驻部分的静态引入', () => {
         runtimeTokensImports(text),
         '外壳常驻文件不能在运行时引入 @ddmc-ds/tokens（`vars` 整份进首屏约 97 KB）：只用 CSS 变量与 docs-* 类；仅类型的 import type 可以',
       ).toEqual([])
+      expect(guideBodyImports(text), '外壳常驻文件不能静态引入指南正文（.md/.mdx，或 eager 的 glob）：正文按需加载，外壳只带指南列表').toEqual([])
     })
   }
+})
+
+describe('guideBodyImports（守卫自检）', () => {
+  it('静态引入指南正文、eager 的 glob 都拦得住', () => {
+    expect(guideBodyImports("import Body from '../../../../docs/guides/tokens.mdx'")).toHaveLength(1)
+    expect(guideBodyImports("import '../../../../docs/guides/figma-writeback.md'")).toHaveLength(1)
+    expect(guideBodyImports("export { default } from '../../../../docs/guides/tokens.mdx'")).toHaveLength(1)
+    expect(guideBodyImports("const all = import.meta.glob('../../../../docs/guides/*.{md,mdx}', { eager: true })")).toHaveLength(1)
+  })
+
+  it('外壳该有的写法放行：指南列表的虚拟模块、非 eager 的 glob（按需 import()）；别处的 eager glob 不归这条管', () => {
+    expect(guideBodyImports("import { guides } from 'virtual:ddmc-guides'")).toEqual([])
+    expect(guideBodyImports("const loaders = import.meta.glob('../../../../docs/guides/*.{md,mdx}')")).toEqual([])
+    expect(guideBodyImports("const loaders = import.meta.glob('../../../../docs/guides/*.{md,mdx}', { import: 'default' })")).toEqual([])
+    expect(guideBodyImports("const mocks = import.meta.glob('../../../../content/mocks/*.json', { eager: true })")).toEqual([])
+    expect(guideBodyImports("// import Body from './tokens.mdx'")).toEqual([])
+  })
+
+  it('没有分号的代码里，前一条普通 import 不会连累后一条', () => {
+    expect(guideBodyImports("import { a } from './a.js'\nimport { b } from './b.js'\n")).toEqual([])
+    expect(guideBodyImports("import { a } from './a.js'\nimport Body from './tokens.mdx'\n")).toHaveLength(1)
+  })
 })
 
 describe('runtimeTokensImports（守卫自检）', () => {
