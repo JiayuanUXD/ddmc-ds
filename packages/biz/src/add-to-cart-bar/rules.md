@@ -1,5 +1,14 @@
 # 加购栏（AddToCartBar）使用规则
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：不符合 CONVENTIONS §2。四个回调叫 `onAdd`、`onCart`、`onFavorite`、`onAssistant`（`add-to-cart-bar.contract.ts:24`–`:27`，`AddToCartBar.tsx:17`–`:20`），§2 规定次要点击目标写成 `on<Target>Press`（如 `onCartPress`）。其余符合：回调都可选、都没有载荷（§1、§3），角标用 `badge` + Badge 数据形状（§7）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:186` 列了已知视觉差异（收藏态是新增的图标颜色切换，ddds 没有收藏态）；阶段 3 任务 5 报告 `docs/superpowers/reports/2026-09-28-phase3-evidence/task-5-report.md:150` 记录角标改用 Badge 后 4 张截图逐字节不变；
+- (c) 示例：契约变体 4 个（default、empty-cart、out-of-stock、favorited）、状态 2 个（default、out-of-stock），示例 4 个（`add-to-cart-bar.demos.tsx:10`、`:15`、`:20`、`:25`），变体与状态都有同名示例；
+- (d) 测试：点击——`packages/biz/test/browser/components.test.tsx:14`（onAdd）、`:21`（缺货时不触发）、`:30`（onCart）；键盘——`:38`（Tab + Enter → onCart）、`:47`（Tab + Space → onFavorite）。`onAssistant` 没有点击和键盘测试，`onAdd` 没有键盘测试；
+- 转为 stable 的条件：回调按 §2 改名；补逐项对照表；补 `onAssistant` 的点击与键盘测试、`onAdd` 的键盘测试。
+
 ## 什么时候用
 
 商品详情页底部固定操作栏：购物车 / 收藏 / AI 助手入口 + 加入购物车主按钮。

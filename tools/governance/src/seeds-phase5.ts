@@ -1,0 +1,263 @@
+// 阶段 5 的固定项（接手 T3，2026-09-30）。两类：
+//
+// 1. 设计负责人 2026-09-30 的决定 D-1…D-7：D-1…D-6 原文在复验收报告 §1.1，D-7 由主会话转达（docs/handoff/STATUS.md 当日
+//    进展记录）。seed 之后用 `pnpm governance resolve <id> --phase 5 --status accepted --by 设计负责人 --note …` 入账。
+// 2. 接手计划（docs/superpowers/plans/2026-09-30-phase4-5-takeover.md）「待设计负责人决定」一节由 T3 登记的 Q1、Q3、Q4、Q5，
+//    说明按 P7 写现状、选项、建议、决定前的做法。设计负责人同日授权主会话「按推荐方案执行，无需拍板」：Q1、Q3、Q4 按推荐项用
+//    `--by "Claude Code（设计负责人授权）"` 入账，note 写所取的选项；Q5 的推荐做法执行前在内存里模拟，会让覆盖率由 99.5% 降到
+//    99.4%（与 D-4 冲突），没有执行，仍是待确认项（现状里写明）。Q2（rules.referenceDeviceCoverage）只在参考机型改为 390 后
+//    覆盖率变化时登记——接手 T2 实测不变（99.5%，1810/1819），不登记。Q6–Q10 由后续任务按 P7 追加。
+//
+// 已经决定的项，重新 seed 时 mergeItems 只看 digest。rules.touchTargetExceptions 与 component.profileMemberStatesWithoutSource
+// 的内容会被后续任务改动（T4/T11 改触控例外，T9 补全无来源会员态），所以带 detail 与按 detail 算的 digest：改了 detail 再 seed，
+// 这一项会回到待确认列表，由改动它的任务重新提请（或按授权重新入账），不会停在决定时的旧内容上；改了却没 seed，
+// tools/governance/test/repo-drift.test.ts 会报摘要漂移。触控例外与测试原文逐条一致由 test/seeds-phase5.test.ts 核对。
+import { computeItemDigest } from './digest.js'
+import type { PendingItem } from './pending.js'
+
+const REACCEPTANCE = 'docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md'
+const T02_README = 'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/README.md'
+
+/** packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS，逐条照抄（楼层、命中文本、放宽的轴或允许落在
+ * 别处的探针数、原因）；note 是接手 T3 的注，不是测试原文。 */
+export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
+  block: string
+  match: string
+  axis?: 'width' | 'height' | 'both'
+  allowMisses?: number
+  reason: string
+  note?: string
+}> = [
+  { block: 'ProductGallery', match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+  {
+    block: 'ProductSummary',
+    match: '*',
+    axis: 'height',
+    reason: '规格胶囊在 overflow-x-auto 行里，腰封「有机汇」在 overflow-hidden 的 52px 腰封内且被上叠的信息卡盖住下沿，纵向都扩不到 44px（§8.4）。横向已超过 44px',
+  },
+  {
+    block: 'BottomActionBar',
+    match: '收藏',
+    axis: 'width',
+    reason: '三个图标入口相邻（gap 18px）。购物车只往左扩、AI 助手只往右扩，中间的收藏横向两侧都被挡住，视觉 24×24，纵向已扩到 44（§8.3）',
+  },
+  { block: 'ReviewArea', match: '*', axis: 'height', reason: '标题行下面是标签滚动行、标签行本身又被祖先 overflow-x-auto 纵向裁剪（§8.3/§8.4）' },
+  {
+    block: 'HomeFeatures',
+    match: '天天赢免单',
+    axis: 'height',
+    reason: '活动入口视觉高 18px，与下面的功能胶囊只隔 space.8，纵向扩展会压到相邻目标（§8.3）。横向 71px 已达标',
+  },
+  { block: 'ProductWaterfall', match: '加入购物车', allowMisses: 1, reason: '商品卡的 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），有效命中盒 ≈ 44×44 缺一角' },
+  {
+    block: 'CategoryHeader',
+    match: '请输入商品名称',
+    axis: 'height',
+    reason: '搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
+  },
+  {
+    block: 'CategoryView',
+    match: '全部',
+    axis: 'both',
+    reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）',
+  },
+  { block: 'CategoryView', match: '崇明好菜', axis: 'height', reason: '同上，胶囊视觉高 24px，横向已超过 44px' },
+  { block: 'CategoryView', match: '绿叶蔬菜', axis: 'height', reason: '同上' },
+  { block: 'CategoryView', match: '根茎菌菇', axis: 'height', reason: '同上' },
+  { block: 'CategoryView', match: '综合', axis: 'width', reason: '排序文字间距 space.16，横向扩到 44px 会互相重叠。纵向已用 hit-area-min-y 扩到 44（§8.3）' },
+  { block: 'CategoryView', match: '销量', axis: 'width', reason: '同上' },
+  { block: 'CategoryView', match: '价格', axis: 'width', reason: '同上' },
+  { block: 'HomeHeader', match: '收货地址', allowMisses: 1, reason: '定位栏与下方搜索栏只隔 space.9，热区下沿有 1 个探针落在搜索按钮上（§8.3）' },
+  { block: 'HomeHeader', match: '消息', allowMisses: 3, reason: '消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）' },
+  { block: 'ProfileHeader', match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' },
+  { block: 'ProfileOrderBelt', match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' },
+  {
+    block: 'OrderActionBar',
+    match: '*',
+    allowMisses: 2,
+    reason: '按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。横向自身已 ≥80',
+    note: '原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（grep -r 订单操作 ~/App/ddds/src 为空，复验收 §4 严重-2）',
+  },
+  {
+    block: 'OrderItemCorridor',
+    match: '*',
+    allowMisses: 2,
+    reason: '顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56',
+  },
+  {
+    block: 'IngredientNutrition',
+    match: '*',
+    axis: 'both',
+    reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束',
+  },
+]
+
+const AXIS_ZH = { width: '宽可以不足 44px', height: '高可以不足 44px', both: '宽、高都可以不足 44px' } as const
+
+function touchExceptionLine(e: (typeof TOUCH_TARGET_EXCEPTIONS)[number]): string {
+  const target = e.match === '*' ? '全部目标' : `「${e.match}」`
+  const allowance = [e.axis ? AXIS_ZH[e.axis] : '', e.allowMisses ? `允许 ${e.allowMisses} 个探针落在别的元素上` : ''].filter(Boolean).join('，')
+  return `${e.block} ${target}（${allowance}）：${e.reason}${e.note ? `〔接手 T3 注：${e.note}〕` : ''}`
+}
+
+const touchLines = TOUCH_TARGET_EXCEPTIONS.map(touchExceptionLine)
+const touchBlockCount = new Set(TOUCH_TARGET_EXCEPTIONS.map((e) => e.block)).size
+const touchDetail = touchLines.join('\n')
+
+/** 「我的」页没有设计来源的会员态与黑金卡取值（接手 T9 补全其它无来源状态） */
+const profileNoSourceDetail = [
+  '变体 black-gold「黑金会员」：packages/blocks/src/profile-header/profile-header.contract.ts:9（memberType 枚举）、:75（变体）；示例 profile-header.demos.tsx:46；实现 index.tsx:14 起按 isBlackGold 切换',
+  'profile-header.black-gold-bg：#262320 → #181614 渐变（packages/tokens/src/component/profile-header.json:3），描述写「来自 ddds 「我的」黑金卡视觉规范」（:22）',
+  'profile-header.black-gold-text：{color.member-gold.200}（同文件 :24），描述同上（:33）',
+  'profile-header.black-gold-tag-bg：#1E1C1A（同文件 :35），描述同上（:44）',
+].join('\n')
+
+export const PHASE_5: PendingItem[] = [
+  // ── 设计负责人 2026-09-30 的决定 D-1…D-7 ──────────────────────────────────────────
+  {
+    id: 'rules.llmProvider',
+    phase: 5,
+    kind: 'rule',
+    title: 'AI 生成接入的大模型与密钥方式（D-1）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-1，原文）：大模型接入 DeepSeek。对下一步的影响：密钥只从环境变量或 .env.local 读取' +
+      '（如 DEEPSEEK_API_KEY），不提交、不打印；模型名做成配置项，不写死默认值；不再因为环境里有其它厂商的密钥就自动启用（§4 次要-4）。' +
+      '接入后按评审 C1 完成标准做 3 条非关键词描述的真实生成，把命令输出入档。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.orderPagesDesignSource',
+    phase: 5,
+    kind: 'rule',
+    title: '提单、订单详情页的设计来源（D-2）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-2，原文）：采用修复波选用的两个 Figma 帧作为设计来源：提单页 25720:188895、' +
+      '订单详情_配送中 25708:175995。对下一步的影响：两页按帧补齐结构（§4 重要-4）；' +
+      '做不到的模块在 rules.md 和记录里写明「暂不做」与原因。三个订单楼层按节点还原（§4 重要-2、重要-3）。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.delegatedAuthority',
+    phase: 5,
+    kind: 'rule',
+    title: '交接 §1.3 代为决策授权（D-3）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-3，原文）：交接 §1.3 的代为决策授权不延续。对下一步的影响：修复波里代为做出的决定' +
+      '（导出预算上调、14 个楼层的触控例外、8 个占位浮层、自行宣布 D-2 解除、大模型默认值）逐条提请设计负责人；今后需要决定的事项只登记' +
+      '待确认项，不代为决定。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.coverageAcceptance',
+    phase: 5,
+    kind: 'rule',
+    title: '覆盖率 99.5%（D-4）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-4，原文）：接受覆盖率 99.5%。对下一步的影响：只需按 §4 重要-7 改正记录 §5.8 写错的原因；' +
+      '不合并 wonderful-dijkstra 分支上的两条例外。真实原因（接手 T1 已据此更正修复波记录 §5.8）：阶段 3 也用 proxy-5 普查（99.7%，1813/1819），' +
+      '两次分母都是 1819；98239ec（标题栏角标改用 Badge）、98a28c1（促销栏两个艺术字变量加弃用指向）之后 51b8613 重算，' +
+      'PingFang SC|600|9|10|0、PingFang SC|900|11|11|-0.5、PingFang SC|900|12|12|0.3 三次取值失去精确匹配，1813→1810（P3-R8、P3-R13 两处视觉归一化）。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.exportBudget',
+    phase: 5,
+    kind: 'rule',
+    title: '单文件导出预算 2.2 MB（D-5）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-5，原文）：接受单文件导出预算 2.2 MB。对下一步的影响：不必把首页压回 2 MB；' +
+      '把总体方案 §6.5、README 与测试标题（export.test.ts:55,232,305 的「小于 2 MB」）统一为 2.2 MB，并在记录里注明是设计负责人 2026-09-30 的决定。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.pickerWrappersDeferred',
+    phase: 5,
+    kind: 'rule',
+    title: '选择器封装推迟、8 个占位浮层保留并标注（D-6）',
+    summary:
+      '设计负责人 2026-09-30 决定（复验收报告 §1.1 D-6，原文）：时间、地址等选择器封装推迟；8 个占位浮层保留并标注。对下一步的影响：' +
+      '在 page.json、对应 rules.md 与记录里标明「占位，待选择器封装」；浮层说明不要再借用业务楼层（Faq）拼装（§4 次要-1），改用中性的占位说明；' +
+      '治理项 rules.antdWrappers 写明「推迟 + 理由 + 代价」。',
+    ref: REACCEPTANCE,
+  },
+  {
+    id: 'rules.referenceDevice',
+    phase: 5,
+    kind: 'rule',
+    title: '参考机型 390×844（D-7）',
+    summary:
+      '设计负责人 2026-09-30 决定（主会话转达，见 docs/handoff/STATUS.md 当日进展记录）：参考机型由 375×812 改为 390×844，' +
+      '与 Figma DDMC APP UI Kits 帧一致。接手 T2 落地：layout.screen 改为 390×844（依据 Figma 帧 25720:188895「提单页」与 25708:175995' +
+      '「订单详情_配送中」均为 390×844），测试视口一律取 layout.screen；覆盖率前后相同（99.5%，1810/1819），不需要登记 Q2。',
+    ref: T02_README,
+  },
+
+  // ── 接手计划「待设计负责人决定」由 T3 登记的项（P7） ──────────────────────────────
+  {
+    id: 'rules.statusBarModel',
+    phase: 5,
+    kind: 'rule',
+    title: '状态栏机型与顶部安全区（Q1）',
+    summary:
+      '现状：D-2 的两个 Figma 帧状态栏不一致——提单页 25720:188895 里的 StatusBar 实例 25720:188899 是灵动岛（组件 19359:27982），390×59；' +
+      '订单详情_配送中 25708:175995 里的 Status Bar / iPhone X 实例 25708:176037 是刘海（组件 539:50734），390×44（接手 T2 证据 t02-device/README.md ' +
+      '§1、§2，节点数据来自复验收证据 ra-logs/figma-nodes.txt）。仓库现状：status-bar.height = 59（ddds 状态栏 mockup 组件的高度），' +
+      'layout.safe-area.top = 44（ddds DESIGN.md:131）。选项：A 灵动岛 59（保持现状）；B 刘海 44；C StatusBar 两种都做成变体。' +
+      '建议：A（改动最小，与 ddds 和较新的组件 19359:27982 一致）。决定前的做法：status-bar.height 59、layout.safe-area.top 44 都不变。',
+    ref: T02_README,
+  },
+  {
+    id: 'rules.touchTargetExceptions',
+    phase: 5,
+    kind: 'rule',
+    title: `${touchBlockCount} 个楼层的触控热区例外（修复波代为登记）`,
+    summary:
+      `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记了 ${touchBlockCount} 个楼层、` +
+      `${TOUCH_TARGET_EXCEPTIONS.length} 条触控热区例外（D-3 要求逐条提请），逐条照抄如下（楼层、命中目标、放宽什么：测试里的原因）：` +
+      `${touchLines.join('；')}。` +
+      '选项：A 全部接受；B 逐条接受/推翻（推翻的要改间距或热区方向，会改视觉）；C 全部推翻。' +
+      '建议：12 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；' +
+      'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要。' +
+      '决定前的做法：例外留在 touch-targets.test.tsx；任何新增或删除都先改本项（detail 与测试原文逐条一致，由 test/seeds-phase5.test.ts 核对）并重跑 seed。',
+    ref: 'packages/blocks/test/browser/touch-targets.test.tsx',
+    detail: touchDetail,
+    digest: computeItemDigest({ detail: touchDetail }),
+  },
+  {
+    id: 'component.profileMemberStatesWithoutSource',
+    phase: 5,
+    kind: 'component',
+    title: '「我的」页没有设计来源的会员态与黑金卡取值（Q4）',
+    summary:
+      '现状：ProfileHeader 的 black-gold（黑金会员）变体与 3 个组件值 profile-header.black-gold-bg、profile-header.black-gold-text、' +
+      'profile-header.black-gold-tag-bg 在 ddds 全仓库查不到（grep -rn 黑金 ~/App/ddds/src 为空），变量描述却写「来自 ddds 「我的」黑金卡视觉规范」' +
+      '（复验收 C2、§4 严重-2）；ddds 我的.tsx 只有过期会员态（文件第 2 行注释「「我的」页面 — 过期会员态」）。逐项位置见 detail；' +
+      '接手 T9 补全其它没有设计来源的会员态。选项：A 删除无来源的变体、状态与变量；B 保留为 draft、取值标「无出处」；' +
+      'C 设计负责人给参考后按参考还原。建议：C；没有参考就 A。决定前的做法：保留；变量描述与 rules.md 写' +
+      '「无出处（待设计负责人确认，治理项 component.profileMemberStatesWithoutSource）」。',
+    ref: 'packages/tokens/src/component/profile-header.json',
+    detail: profileNoSourceDetail,
+    digest: computeItemDigest({ detail: profileNoSourceDetail }),
+  },
+  {
+    id: 'rules.p3r9Residual',
+    phase: 5,
+    kind: 'rule',
+    title: 'P3-R9 残留：阶段 2 例外里的 #FFFFFF@0.5（Q5）',
+    summary:
+      '现状：governance/decisions/phase-2.json 的 exception.insufficient-attribution-evidence（最新决定：主会话（代为决定），accepted）' +
+      '仍列着 color #FFFFFF@0.5；设计系统已有同值的 product-card.out-of-stock-mask（rgba(255,255,255,0.5)），P3-R9 查明节点 22765:49778 ' +
+      '是商品卡「缺货公告」遮罩。CLI 能追认/修改这条决定，但改不了它的取值清单。覆盖率只把最新决定为 accepted 的例外当作生效' +
+      '（tools/figma/src/coverage.ts 的 acceptedExceptionKeysFrom）；这个取值的普查样本只有数字节点 id，componentMap 归不到 product-card，' +
+      '目前靠这条例外算作已覆盖。设计负责人 2026-09-30 授权按推荐执行 A；接手 T3 执行前在内存里模拟（不写任何文件；脚本与输出见 ' +
+      'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/）：改成 modified 后这条例外整条失效，#FFFFFF@0.5 ' +
+      '与 #999999（「关联一级分类」楼层，与 P3-R9 无关）都变成未覆盖，总体覆盖率由 99.5%（1810/1819）降到 99.4%（1808/1819），与 D-4' +
+      '（接受 99.5%）冲突；而且之后 CLI 改不回来（该 id 既不在待确认列表里，最新决定也不再是代为决定）。所以没有执行，重新提请。' +
+      '选项：A 照原授权执行 pnpm governance resolve exception.insufficient-attribution-evidence --phase 2 --status modified，接受 99.4% 并同步' +
+      '更新 D-4 相关记录；A′ 用 --status accepted 追认这条例外，在 note 写明 #FFFFFF@0.5 已由 product-card.out-of-stock-mask 变量化' +
+      '（覆盖率不变，取值清单里仍有这个值）；B 给治理 CLI 加编辑取值清单的命令（另起任务）——单纯去掉这个值它会变成未覆盖，' +
+      '除非同时让 componentMap 把这条样本（frameName 是数字 id 22765:49778）归到 product-card；C 保持现状。' +
+      '建议：A′（只记录事实，不改覆盖率）；要让例外清单本身闭环选 B。决定前的做法：不执行上面任何一条 resolve；路线图写「未闭环」；不手改 JSON。',
+    ref: 'governance/decisions/phase-2.json',
+  },
+]

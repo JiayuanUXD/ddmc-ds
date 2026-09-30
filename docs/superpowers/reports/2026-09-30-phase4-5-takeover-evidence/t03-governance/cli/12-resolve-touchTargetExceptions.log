@@ -1,0 +1,8 @@
+# 命令：pnpm governance resolve rules.touchTargetExceptions --phase 5 --status accepted --by Claude Code（设计负责人授权） --note 设计负责人授权按推荐执行（2026-09-30）：12 个非订单楼层取 A，例外全部接受；OrderActionBar、OrderItemCorridor 两个订单楼层的例外先保留，由接手 T11 按 Figma 重做后重新评估，能去掉就去掉。
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
+# 开始：2026-10-01 00:01:25 CST
+
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.touchTargetExceptions --phase 5 --status accepted --by 'Claude Code（设计负责人授权）' --note '设计负责人授权按推荐执行（2026-09-30）：12 个非订单楼层取 A，例外全部接受；OrderActionBar、OrderItemCorridor 两个订单楼层的例外先保留，由接手 T11 按 Figma 重做后重新评估，能去掉就去掉。'
+已记录 1 条决定（accepted）；还剩 2 条待确认。
+# 结束：2026-10-01 00:01:26 CST
+exit=0

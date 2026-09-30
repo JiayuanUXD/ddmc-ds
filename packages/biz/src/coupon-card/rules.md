@@ -1,5 +1,14 @@
 # 优惠券卡片（CouponCard）使用规则
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。回调 `onButtonPress`、`onScopePress` 可选、没有载荷（`CouponCard.tsx:34`–`:35`），是 CONVENTIONS §2 列举的写法；枚举 `type`（member/regular）、`button`（use/claim/expand/none）都是英文键；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「决策：两处布局细节做了简化」「视觉规范」写了与 ddds 的差异与已还原的取值；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:185` 把「去掉按钮列负外边距叠压」列为已知视觉差异；
+- (c) 示例：契约变体 4 个（regular-use、regular-claim、member-use、member-expanded），示例 4 个（`coupon-card.demos.tsx:9`、`:27`、`:43`、`:62`），一一对应；`button="none"` 没有变体也没有示例；
+- (d) 测试：点击——本组件自身没有（`onButtonPress` 只有 `packages/biz/test/components.test.tsx:108` 的静态渲染检查；CouponList 的 `packages/blocks/test/browser/blocks.test.tsx:376`、`:393` 经由本组件点到「去使用」与「使用范围」）；键盘——`packages/biz/test/browser/components.test.tsx:95`（Tab + Enter 触发 `onScopePress`），`onButtonPress` 没有键盘测试；
+- 转为 stable 的条件：补逐项对照表；补 `onButtonPress` 在本组件层面的点击与键盘测试。
+
 ## 什么时候用
 
 优惠面板、优惠券列表等展示一张可领取/可使用的优惠券时使用。

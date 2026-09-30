@@ -1,0 +1,8 @@
+# 命令：pnpm governance resolve rules.exportBudget --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（同上 §1.1 D-5）：接受单文件导出预算 2.2 MB；总体方案 §6.5、README 与测试标题统一为 2.2 MB。
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
+# 开始：2026-10-01 00:01:14 CST
+
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.exportBudget --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（同上 §1.1 D-5）：接受单文件导出预算 2.2 MB；总体方案 §6.5、README 与测试标题统一为 2.2 MB。'
+已记录 1 条决定（accepted）；还剩 6 条待确认。
+# 结束：2026-10-01 00:01:15 CST
+exit=0

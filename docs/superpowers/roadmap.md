@@ -28,6 +28,7 @@
 10. **阶段 4 决定汇总**：`docs/superpowers/reports/2026-09-29-phase4-acceptance.md` 「核心裁决汇总」一节（P4-R1 至 P4-R5），逐条可推翻。
 11. **阶段 5 决定汇总**：`docs/superpowers/reports/2026-09-29-phase5-acceptance.md` 「核心裁决与设计决策汇总」一节（P5-R1 至 P5-R4），逐条可推翻。
 12. **文档站 HeroUI 版式重做**（分支 `docs/heroui-shell`）：验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md` 的 §7「待确认项」（含 main 缺失的覆盖率页源文件）与 §5「决定汇总」，逐条可推翻；合并时机与步骤见同一记录 §6.2。
+13. **阶段 4–5 接手**：设计负责人 2026-09-30 的决定 D-1…D-7 已用 CLI 入账（`governance/decisions/phase-5.json`，`decidedBy` 为「设计负责人」）。接手计划「待设计负责人决定」各项，设计负责人同日授权「按推荐方案执行，无需拍板」：状态栏机型（Q1）、14 个楼层的触控例外（Q3）、黑金卡等无来源会员态（Q4）已按推荐项入账（`decidedBy` 为「Claude Code（设计负责人授权）」，`note` 写所取的选项）；P3-R9 残留（Q5，`rules.p3r9Residual`）按推荐做法执行会让覆盖率由 99.5% 降到 99.4%、与 D-4 冲突，没有执行，仍是待确认项，见 `pnpm governance check --phase 5`；接手后续任务追加的项（Q6–Q10）同样入账。逐项的选项与建议见 `plans/2026-09-30-phase4-5-takeover.md`「待设计负责人决定」。
 
 ## 执行约定
 

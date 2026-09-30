@@ -3,6 +3,15 @@
 参考：ddds `src/blocks/底部加购栏/index.tsx`。是 `@ddmc-ds/biz` `AddToCartBar` 的薄封装
 （透传全部 props 与事件），本身不做额外渲染逻辑。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `add`、`cart`、`favorite`、`assistant`，都没有载荷；透传的 AddToCartBar 回调命名不符合 CONVENTIONS §2（见 `packages/biz/src/add-to-cart-bar/rules.md`「组件状态」）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；视觉全部由 AddToCartBar 负责；
+- (c) 示例：契约变体 2 个（default、out-of-stock），示例 2 个（`bottom-action-bar.demos.tsx:7`、`:12`），一一对应；
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:103`（add）、`:110`（cart）；`favorite`、`assistant` 没有点击测试；键盘测试：无（AddToCartBar 自己的键盘用例在 `packages/biz/test/browser/components.test.tsx:38`、`:47`）；
+- 转为 stable 的条件：随 AddToCartBar 补逐项对照表；补 `favorite`、`assistant` 的点击测试；补键盘测试。
+
 ## 什么时候用
 
 商品详情页底部固定操作栏，`footer` 插槽唯一楼层。

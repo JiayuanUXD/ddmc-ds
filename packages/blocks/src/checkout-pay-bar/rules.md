@@ -1,5 +1,14 @@
 # 提单支付底栏（CheckoutPayBar）设计与实现规范
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `payPress`（`{ amount }`）、`detailPress`（无载荷）；禁用是独立的 `disabled: boolean`（CONVENTIONS §6）；
+- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.22（第 434–435 行）2 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行都没有出处。设计来源同 D-2 的 Figma 帧 `提单页` 25720:188895；
+- (c) 示例：契约变体 2 个（default、disabled），示例 2 个（`checkout-pay-bar.demos.tsx:7`、`:23`），一一对应；
+- (d) 测试：点击——无；键盘测试：无；
+- 转为 stable 的条件：按 D-2 的帧还原并做逐项对照（每行写 Figma 节点 id）；补两个事件的点击测试与键盘测试。
+
 ## 1. 结构与排版
 - 结算提单页底部固定吸底栏，高度固定为 `vars.size['44']`，上边框为 `border-t border-subtle`。
 - 左侧展示实付金额与优惠省钱明细入口，右侧为大号 Primary 主操作支付按钮。

@@ -3,6 +3,15 @@
 参考：ddds `src/blocks/优惠活动/index.tsx`（Figma 25708:144137）。内部复用 `@ddmc-ds/ui` 的 `Tag`
 （活动标签）与 `Button`（底部"查看全部"）。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `viewAll`（无载荷）；`activities[].badge` 是红色实心 Tag 的文字，不是 CONVENTIONS §7 说的叠在图标上的角标；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；
+- (c) 示例：契约变体 1 个（default），示例 1 个（`promo-activities.demos.tsx:7`）；
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:360`（viewAll）；键盘测试：无；
+- 转为 stable 的条件：补逐项对照表；补键盘测试。
+
 ## 什么时候用
 
 优惠面板（`sheet` 浮层）里展示满减/任选/绿卡专享等优惠活动明细，`content` 插槽内使用，紧跟在

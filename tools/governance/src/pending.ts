@@ -31,8 +31,10 @@ export const decisionSchema = itemSchema
     status: z.enum(['accepted', 'rejected', 'modified']),
     note: z.string(),
     decidedAt: z.string().min(1),
-    /** 谁做的决定：设计负责人本人，或设计负责人不在场时由主会话依据授权代为决定 */
-    decidedBy: z.enum(['设计负责人', '主会话（代为决定）']).optional(),
+    /** 谁做的决定：设计负责人本人；设计负责人不在场时由主会话依据授权代为决定（交接 §1.3，D-3 起不再延续，
+     * 这类决定一直算「待追认」）；或接手阶段 4–5 时设计负责人 2026-09-30 明确授权「按推荐方案执行，无需拍板」、
+     * 由 Claude Code 按接手计划「待设计负责人决定」一节的推荐项入账的决定（不算待追认，note 写明所取的选项） */
+    decidedBy: z.enum(['设计负责人', '主会话（代为决定）', 'Claude Code（设计负责人授权）']).optional(),
   })
   .refine((d) => d.status === 'accepted' || d.note.trim().length > 0, { message: '驳回或修改时必须写明说明（note）' })
 

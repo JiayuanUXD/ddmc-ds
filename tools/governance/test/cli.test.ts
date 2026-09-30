@@ -128,6 +128,22 @@ describe('governance 命令行', () => {
     expect(logs.some((l) => l.includes('rules.snap'))).toBe(true)
   })
 
+  // 接手 T3：设计负责人授权按推荐方案执行的项用 --by「Claude Code（设计负责人授权）」入账，之后不再是待确认，
+  // 也不是「代为决定、待追认」（设计负责人说了无需拍板）。
+  it('resolve --by「Claude Code（设计负责人授权）」：决定记录带这个 decidedBy，之后 check 通过', () => {
+    const root = mkTmp('gov-cli-authorized-')
+    const { out } = capture()
+    const today = () => '2026-09-30'
+    run(['seed'], root, out, today)
+    const note = '设计负责人授权按推荐执行（2026-09-30）：取 A'
+    expect(
+      run(['resolve', 'rules.*', 'conventions.naming', '--status', 'accepted', '--by', 'Claude Code（设计负责人授权）', '--note', note], root, out, today),
+    ).toBe(0)
+    const decisions = loadDecisions(root, 0).decisions
+    expect(decisions.map((d) => [d.decidedBy, d.note])).toEqual(decisions.map(() => ['Claude Code（设计负责人授权）', note]))
+    expect(run(['check'], root, out, today)).toBe(0)
+  })
+
   it('check：既没有待确认项也没有代为决定待追认时通过', () => {
     const root = mkTmp('gov-cli-delegated-ok-')
     const { out } = capture()

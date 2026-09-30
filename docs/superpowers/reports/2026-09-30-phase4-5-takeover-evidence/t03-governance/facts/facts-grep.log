@@ -1,0 +1,749 @@
+# 命令：bash /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t03-facts-grep.sh /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 全部工作区改动（提交前））
+# 开始：2026-10-01 00:13:50 CST
+
+### 1. 示例名（grep -nE "^\s{2,6}name: '" <demos 文件>）
+== packages/biz/src/price/price.demos.tsx
+6:    name: 'default',
+11:    name: 'with-extra',
+16:    name: 'integer',
+== packages/biz/src/mind-belt/mind-belt.demos.tsx
+9:    name: 'default',
+== packages/biz/src/coupon-card/coupon-card.demos.tsx
+9:    name: 'regular-use',
+27:    name: 'regular-claim',
+43:    name: 'member-use',
+62:    name: 'member-expanded',
+== packages/biz/src/add-to-cart-bar/add-to-cart-bar.demos.tsx
+10:    name: 'default',
+15:    name: 'empty-cart',
+20:    name: 'out-of-stock',
+25:    name: 'favorited',
+== packages/blocks/src/product-gallery/product-gallery.demos.tsx
+9:    name: 'default',
+23:    name: 'minimal',
+== packages/blocks/src/product-summary/product-summary.demos.tsx
+7:    name: 'default',
+39:    name: 'minimal',
+== packages/blocks/src/promo-bar/promo-bar.demos.tsx
+7:    name: 'default',
+== packages/blocks/src/service-bar/service-bar.demos.tsx
+7:    name: 'default',
+== packages/blocks/src/bottom-action-bar/bottom-action-bar.demos.tsx
+7:    name: 'default',
+12:    name: 'out-of-stock',
+== packages/blocks/src/price-estimate/price-estimate.demos.tsx
+7:    name: 'default',
+23:    name: 'multi',
+== packages/blocks/src/promo-activities/promo-activities.demos.tsx
+7:    name: 'default',
+== packages/blocks/src/coupon-list/coupon-list.demos.tsx
+7:    name: 'member',
+31:    name: 'available',
+== packages/blocks/src/category-header/category-header.demos.tsx
+7:    name: 'default',
+== packages/blocks/src/category-view/category-view.demos.tsx
+8:    name: 'default',
+== packages/blocks/src/cart-header/cart-header.demos.tsx
+7:    name: 'default',
+25:    name: 'free',
+== packages/blocks/src/cart-item-group/cart-item-group.demos.tsx
+8:    name: 'default',
+43:    name: 'with-expired',
+== packages/blocks/src/cart-settle-bar/cart-settle-bar.demos.tsx
+7:    name: 'default',
+24:    name: 'empty',
+== packages/blocks/src/profile-header/profile-header.demos.tsx
+8:    name: 'default',
+27:    name: 'regular',
+46:    name: 'black-gold',
+== packages/blocks/src/profile-order-belt/profile-order-belt.demos.tsx
+7:    name: 'default',
+28:    name: 'empty-badge',
+== packages/blocks/src/profile-service-grid/profile-service-grid.demos.tsx
+7:    name: 'default',
+== packages/blocks/src/checkout-address-delivery/checkout-address-delivery.demos.tsx
+7:    name: 'default',
+25:    name: 'empty-address',
+== packages/blocks/src/checkout-pay-bar/checkout-pay-bar.demos.tsx
+7:    name: 'default',
+23:    name: 'disabled',
+== packages/blocks/src/order-timeline/order-timeline.demos.tsx
+7:    name: 'delivering',
+29:    name: 'completed',
+== packages/blocks/src/templates/primary/primary.demos.tsx
+7:    name: 'home',
+25:    name: 'category',
+43:    name: 'cart',
+61:    name: 'mine',
+== packages/blocks/src/templates/secondary/secondary.demos.tsx
+83:    name: 'default',
+90:    name: 'immersive',
+95:    name: 'standard',
+100:    name: 'none',
+== packages/blocks/src/templates/sheet/sheet.demos.tsx
+7:    name: 'default',
+23:    name: 'auto',
+36:    name: 'max85',
+
+### 2. 测试：biz 浏览器与 node 用例（describe / it 行）
+packages/biz/test/browser/components.test.tsx:13:describe('AddToCartBar 交互', () => {
+packages/biz/test/browser/components.test.tsx:14:  it('点击「加入购物车」触发 onAdd', async () => {
+packages/biz/test/browser/components.test.tsx:21:  it('缺货时点击不触发 onAdd', async () => {
+packages/biz/test/browser/components.test.tsx:30:  it('点击购物车图标触发 onCart', async () => {
+packages/biz/test/browser/components.test.tsx:38:  it('Tab 到购物车图标、按 Enter 触发 onCart（原生 button 天生可通过 Tab 聚焦、Enter 激活，不是手写 role="button" 的 span）', async () => {
+packages/biz/test/browser/components.test.tsx:47:  it('Tab 两次到收藏图标、按 Space 触发 onFavorite', async () => {
+packages/biz/test/browser/components.test.tsx:60:describe('CouponCard', () => {
+packages/biz/test/browser/components.test.tsx:61:  it('无「使用范围」的卡片与带「使用范围」的卡片渲染高度一致（面额区/信息区的最小高度组件值把两者都撑到同一个楼层）', async () => {
+packages/biz/test/browser/components.test.tsx:90:    it('没有 onScopePress 时不渲染按钮（鼠标点不出东西，也 Tab 不到）', async () => {
+packages/biz/test/browser/components.test.tsx:95:    it('提供 onScopePress 时，Tab 聚焦、Enter 激活（原生 button 天生可达，不是手写 role="button" 的 span）', async () => {
+packages/biz/test/browser/components.test.tsx:149:describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
+packages/biz/test/components.test.tsx:17:describe('splitPrice（价格拆分规则，与 ddds 一致）', () => {
+packages/biz/test/components.test.tsx:18:  it('按小数点拆分，小数部分保留前导的点，不做补零/截断', () => {
+packages/biz/test/components.test.tsx:23:  it('没有小数点时，小数部分为空字符串', () => {
+packages/biz/test/components.test.tsx:28:describe('Price', () => {
+packages/biz/test/components.test.tsx:29:  it('渲染符号、整数、小数、单位与附加信息，带观测标记', () => {
+packages/biz/test/components.test.tsx:35:  it('不传单位与附加信息时不渲染对应文字', () => {
+packages/biz/test/components.test.tsx:41:  it('没有小数部分时不渲染小数 span（type-price-16 只出现一次，即 ¥ 符号）', () => {
+packages/biz/test/components.test.tsx:47:describe('MindBelt', () => {
+packages/biz/test/components.test.tsx:48:  it('渲染标签文字与观测标记', () => {
+packages/biz/test/components.test.tsx:55:  it('P1-R11：没有 onPress 时右侧标签区不是可聚焦按钮（也不是手写的 role="button"）', () => {
+packages/biz/test/components.test.tsx:62:  it('P1-R11：提供 onPress 时渲染真正的按钮（原生可聚焦、Enter/Space 可激活）', () => {
+packages/biz/test/components.test.tsx:68:describe('CouponCard', () => {
+packages/biz/test/components.test.tsx:71:  it('渲染面额、门槛、标题、有效期，默认按钮"去使用"，带观测标记', () => {
+packages/biz/test/components.test.tsx:77:  it('会员券：绿卡角标、金色说明、已膨胀印章', () => {
+packages/biz/test/components.test.tsx:83:  it('剩余提示、使用范围、按钮变体', () => {
+packages/biz/test/components.test.tsx:91:  it('P1-R11：有 scope 但没有 onScopePress 时，该行不是可聚焦按钮（文字仍然显示）', () => {
+packages/biz/test/components.test.tsx:97:  it('P1-R11：有 scope 且提供 onScopePress 时，该行是可聚焦按钮', () => {
+packages/biz/test/components.test.tsx:102:  it('P1-R11：有按钮变体但没有 onButtonPress 时，按钮区不是可聚焦按钮（文案仍然显示）', () => {
+packages/biz/test/components.test.tsx:108:  it('P1-R11：提供 onButtonPress 时按钮区是可聚焦按钮', () => {
+packages/biz/test/components.test.tsx:113:  it('颜色全部来自设计变量：渲染结果不出现十六进制颜色字面量', () => {
+packages/biz/test/components.test.tsx:125:  it('expanded 时印章带旋转角度（引用 coupon-card.stamp-rotation 组件值，不写死角度）', () => {
+packages/biz/test/components.test.tsx:130:  it('button="expand" 时渲染箭头贴图与固定高度（引用组件值）', () => {
+packages/biz/test/components.test.tsx:139:  it('面额区与信息区引用统一的最小高度组件值，保证不同内容的卡片高度一致', () => {
+packages/biz/test/components.test.tsx:149:describe('AddToCartBar', () => {
+packages/biz/test/components.test.tsx:150:  it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
+packages/biz/test/components.test.tsx:157:  it('badge 传入时显示购物车数量徽标，不传时不显示', () => {
+packages/biz/test/components.test.tsx:162:  it('outOfStock 时按钮置灰（disabled）且文案变化', () => {
+packages/biz/test/components.test.tsx:168:  it('favorited 时收藏图标切换为价格红色', () => {
+packages/biz/test/components.test.tsx:173:  it('AI 提示条使用非对称圆角组件值（右上/左上/右下 7px，左下沿用已有的 2px 阶梯值）', () => {
+packages/biz/test/components.test.tsx:179:  it('购物车/收藏/AI 助手三个图标入口 + 加入购物车主按钮，回调都提供时都是原生 button（Pressable/Button），不是手写 role="button" 的 span', () => {
+packages/biz/test/components.test.tsx:187:  it('P1-R11：所有回调（含 onAdd）都缺席时没有任何可聚焦按钮——加入购物车主按钮是普通的 Button，同样遵守"没有 onPress 就不是假按钮"（Track B 修复后，这条规则不再只对三个图标入口生效）', () => {
+packages/biz/test/components.test.tsx:195:  it('P1-R11：单独提供某一个图标回调时，只有它对应的图标变成按钮（onAdd 单独提供，加入购物车主按钮固定是按钮，隔离本用例只关注图标粒度）', () => {
+
+### 3. 测试：blocks 浏览器用例（describe / it 行）
+packages/blocks/test/browser/blocks.test.tsx:56:describe('楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
+packages/blocks/test/browser/blocks.test.tsx:74:describe('骨架示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
+packages/blocks/test/browser/blocks.test.tsx:102:describe('BottomActionBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:103:  it('点击「加入购物车」触发 emit("add")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:110:  it('点击购物车图标触发 emit("cart")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:118:describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上（不是空壳）', () => {
+packages/blocks/test/browser/blocks.test.tsx:119:  it('primary：标记就是骨架自己的根节点，高度非零', async () => {
+packages/blocks/test/browser/blocks.test.tsx:133:  it('secondary：标记就是骨架自己的根节点，高度非零', async () => {
+packages/blocks/test/browser/blocks.test.tsx:147:  it('sheet：标记落在 Sheet 实际渲染面板内容的节点上（含标题与 .adm-popup-body），高度非零', async () => {
+packages/blocks/test/browser/blocks.test.tsx:159:describe('ProductGallery 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:160:  it('点击锚点触发 emit("anchorPress", { anchor })', async () => {
+packages/blocks/test/browser/blocks.test.tsx:174:  it('点击养护手册触发 emit("careGuidePress")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:184:describe('ProductSummary 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:185:  it('点击心智腰封触发 emit("beltPress")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:201:  it('点击规格胶囊触发 emit("specPress", { spec })', async () => {
+packages/blocks/test/browser/blocks.test.tsx:228:describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修复轮 1 补）', () => {
+packages/blocks/test/browser/blocks.test.tsx:244:  it('PromoBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:251:  it('ServiceBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:260:  it('QualityTraceability（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:267:  it('Faq（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:279:describe('块级 OptionalPressable 卡片的文字靠左，不继承 <button> 默认的居中（接手 T2 修复轮 1）', () => {
+packages/blocks/test/browser/blocks.test.tsx:286:  it('QualityTraceability 整卡（press）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:292:  it('Faq 整卡（press）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:298:  it('SoulRecipe 菜谱卡（recipePress）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:312:describe('PromoBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:313:  it('点击整卡触发 emit("press")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:321:describe('ServiceBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:322:  it('点击整卡触发 emit("press")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:336:  it('重复的资质文案不触发 React 的重复 key 警告（碰撞不安全的 key 已改为 q+下标）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:359:describe('PromoActivities 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:360:  it('点击「查看全部」触发 emit("viewAll")', async () => {
+packages/blocks/test/browser/blocks.test.tsx:375:describe('CouponList 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:376:  it('点击优惠券按钮触发 emit("claim", { couponId })', async () => {
+packages/blocks/test/browser/blocks.test.tsx:393:  it('点击「使用范围」行触发 emit("scopePress", { couponId })（fix round 1 #2）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:419:  it('P1-R11：没有 scope 字段时不渲染使用范围行（也没有多余的可聚焦控件）', async () => {
+packages/blocks/test/browser/blocks.test.tsx:438:describe('CategoryHeader 视觉精准还原（C2）', () => {
+packages/blocks/test/browser/blocks.test.tsx:439:  it('背景渐变与一级分类高度 70px', async () => {
+packages/blocks/test/browser/blocks.test.tsx:459:describe('ProfileHeader 视觉精准还原（C2）', () => {
+packages/blocks/test/browser/blocks.test.tsx:460:  it('黑金卡背景与文字配色采用黑金系列而非会员绿', async () => {
+packages/blocks/test/browser/interactions.test.tsx:68:describe('CategoryView：点二级分类真的切换选中并过滤右侧列表', () => {
+packages/blocks/test/browser/interactions.test.tsx:69:  it('默认显示「推荐」下的商品；点「活鲜」后列表真的变了', async () => {
+packages/blocks/test/browser/interactions.test.tsx:81:  it('点「贝类」显示三种贝类商品；选中项 aria-selected 真的跟着变', async () => {
+packages/blocks/test/browser/interactions.test.tsx:91:  it('点三级标签真的切换选中态（「崇明好菜」被选中后与「全部」文字色互换）', async () => {
+packages/blocks/test/browser/interactions.test.tsx:105:  it('点「价格」真的按价格升序重排列表', async () => {
+packages/blocks/test/browser/interactions.test.tsx:119:  it('点「销量」真的按销量降序重排列表', async () => {
+packages/blocks/test/browser/interactions.test.tsx:129:  it('选中的分类下没有商品时给出空态提示，而不是一片空白', async () => {
+packages/blocks/test/browser/interactions.test.tsx:139:  it('接了 subCategoryChange 回调时，切换会同时把载荷发出去（并且仍然是真切换）', async () => {
+
+### 4. 测试：blocks node 用例里与这 26 个相关的行
+239:describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', () => {
+247:  it('P1-R11：标题栏返回按钮不可交互——骨架自己没有页面动作可挂，不冒充一个真的接了线的按钮', () => {
+399:describe('PriceEstimate', () => {
+848:describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4，契约推导，全量楼层）', () => {
+52:function typedTemplateHandlerChecks(primaryCtx: TemplateContext<PrimaryTemplateEvents>, secondaryCtx: TemplateContext<SecondaryTemplateEvents>): void {
+53:  // 正例：primary 的 tabChange 有 payload `{ key: string }`，返回类型精确等于它的 z.infer。
+54:  const tabChange = primaryCtx.handler?.('tabChange')
+55:  expectTypeOf(tabChange).toEqualTypeOf<((payload: { key: string }) => void) | undefined>()
+56:  tabChange?.({ key: 'cart' })
+57:  primaryCtx.emit?.('tabChange', { key: 'home' })
+65:  // @ts-expect-error primary 骨架只有 tabChange 一个事件，tabChang 拼错了
+69:  // @ts-expect-error tabChange 的 payload 是 { key: string }，没有 wrongField
+70:  tabChange?.({ wrongField: 'x' })
+77:  // @ts-expect-error secondary 骨架没有 tabChange 事件
+78:  secondaryCtx.handler?.('tabChange')
+90:    expect(typeof typedTemplateHandlerChecks).toBe('function')
+
+### 5. 键盘用例（userEvent.keyboard / userEvent.tab）在 biz、blocks、page、export 测试里的全部位置
+packages/biz/test/browser/dingdong-features.test.tsx:60:    await userEvent.tab()
+packages/biz/test/browser/dingdong-features.test.tsx:61:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/icon-grid.test.tsx:44:    await userEvent.tab()
+packages/biz/test/browser/icon-grid.test.tsx:45:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/product-card.test.tsx:145:    await userEvent.tab()
+packages/biz/test/browser/product-card.test.tsx:146:    await userEvent.tab()
+packages/biz/test/browser/product-card.test.tsx:147:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/product-card.test.tsx:148:    await userEvent.keyboard(' ')
+packages/biz/test/browser/product-card.test.tsx:186:    await userEvent.tab()
+packages/biz/test/browser/product-card.test.tsx:187:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/components.test.tsx:42:    await userEvent.tab()
+packages/biz/test/browser/components.test.tsx:43:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/components.test.tsx:53:    await userEvent.tab()
+packages/biz/test/browser/components.test.tsx:54:    await userEvent.tab()
+packages/biz/test/browser/components.test.tsx:55:    await userEvent.keyboard(' ')
+packages/biz/test/browser/components.test.tsx:99:      await userEvent.tab()
+packages/biz/test/browser/components.test.tsx:100:      await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/search-bar.test.tsx:73:    await userEvent.tab()
+packages/biz/test/browser/search-bar.test.tsx:74:    await userEvent.tab()
+packages/biz/test/browser/search-bar.test.tsx:75:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/today-frenzy.test.tsx:92:    await userEvent.tab()
+packages/biz/test/browser/today-frenzy.test.tsx:93:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/titles.test.tsx:37:    await userEvent.tab()
+packages/biz/test/browser/titles.test.tsx:38:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/titles.test.tsx:66:    await userEvent.tab()
+packages/biz/test/browser/titles.test.tsx:67:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/badges.test.tsx:28:    await userEvent.tab()
+packages/biz/test/browser/badges.test.tsx:29:    await userEvent.keyboard('{Enter}')
+packages/biz/test/browser/badges.test.tsx:68:    await userEvent.tab()
+packages/biz/test/browser/badges.test.tsx:69:    await userEvent.keyboard('{Enter}')
+
+### 6. 这 26 个契约名在测试里出现的位置（不含截图目录）
+== Price
+packages/biz/test/callback-signatures.types.ts:69:// Price / ProductInfoList 没有回调（对应 contract 无 callbacks 字段），无需断言。
+packages/biz/test/node-safe-contracts.test.ts:28:          'Price',
+packages/biz/test/components.test.tsx:9:import { Price, splitPrice } from '../src/price/Price.js'
+packages/biz/test/components.test.tsx:28:describe('Price', () => {
+packages/biz/test/components.test.tsx:30:    const html = renderToStaticMarkup(<Price value="38.76" unit="/份" extra="约¥33.5/500g" />)
+packages/biz/test/components.test.tsx:36:    const html = renderToStaticMarkup(<Price value="9.9" />)
+packages/biz/test/components.test.tsx:42:    const html = renderToStaticMarkup(<Price value="5" />)
+apps/docs/test/component-markdown.test.ts:68:    expect(importLine('Price', 'biz')).toBe("import { Price } from '@ddmc-ds/biz'")
+tools/structure/test/checkers.test.ts:155:      export { Price } from '@ddmc-ds/biz'
+tools/structure/test/checkers.test.ts:171:    const violations = checkImportDirection('packages/ui/src/x.ts', "import { Price } from '@ddmc-ds/biz'", 'ui')
+tools/structure/test/checkers.test.ts:227:    expect(checkUniqueNames([{ name: 'Button', source: 'ui' }, { name: 'Price', source: 'biz' }, { name: 'ProductGallery', source: 'blocks' }])).toEqual([])
+== MindBelt
+packages/biz/test/callback-signatures.types.ts:5:// 阶段 4–5 修复波 Track 3（I2）：原来只覆盖阶段 1 的 3 个组件（AddToCartBar/CouponCard/MindBelt），
+packages/biz/test/callback-signatures.types.ts:12:import type { MindBeltProps } from '../src/mind-belt/MindBelt.js'
+packages/biz/test/callback-signatures.types.ts:37:// ---- MindBelt ----
+packages/biz/test/node-safe-contracts.test.ts:29:          'MindBelt',
+packages/biz/test/components.test.tsx:7:import { MindBelt } from '../src/mind-belt/MindBelt.js'
+packages/biz/test/components.test.tsx:47:describe('MindBelt', () => {
+packages/biz/test/components.test.tsx:49:    const html = renderToStaticMarkup(<MindBelt label="有机汇" />)
+packages/biz/test/components.test.tsx:56:    const html = renderToStaticMarkup(<MindBelt label="有机汇" />)
+packages/biz/test/components.test.tsx:63:    const html = renderToStaticMarkup(<MindBelt label="有机汇" onPress={() => {}} />)
+packages/biz/test/callback-payload-shape.test.ts:8:// 先收集全部 (契约, 回调) 对：本包当前全部回调都没有声明 payload（AddToCartBar/CouponCard/MindBelt
+packages/biz/test/callback-payload-shape.test.ts:17:    it('本包当前没有声明 payload 的回调（AddToCartBar/CouponCard/MindBelt 均为无参数回调）', () => {
+packages/blocks/test/browser/blocks.test.tsx:195:    // MindBelt 的心智专区入口是 OptionalPressable：有 onPress 时是原生 <button>（隐式 role="button"，
+apps/docs/test/icon-subset.test.ts:26:  it('包含各组件/楼层实现里直接用到的图标（Cell/NavBar/Sheet/AddToCartBar/CouponCard/MindBelt/ServiceBar 等）', () => {
+apps/docs/test/icon-subset.test.ts:27:    expect(icons).toContain('Right 2') // Cell、MindBelt、多个楼层的箭头
+== CouponCard
+packages/biz/test/callback-signatures.types.ts:5:// 阶段 4–5 修复波 Track 3（I2）：原来只覆盖阶段 1 的 3 个组件（AddToCartBar/CouponCard/MindBelt），
+packages/biz/test/callback-signatures.types.ts:11:import type { CouponCardProps } from '../src/coupon-card/CouponCard.js'
+packages/biz/test/callback-signatures.types.ts:33:// ---- CouponCard ----
+packages/biz/test/node-safe-contracts.test.ts:30:          'CouponCard',
+packages/biz/test/browser/components.test.tsx:7:import { CouponCard } from '../../src/coupon-card/CouponCard.js'
+packages/biz/test/browser/components.test.tsx:60:describe('CouponCard', () => {
+packages/biz/test/browser/components.test.tsx:68:        <CouponCard {...base} />
+packages/biz/test/browser/components.test.tsx:77:        <CouponCard {...base} scope="限指定商品可用" />
+packages/biz/test/browser/components.test.tsx:91:      const screen = await render(<CouponCard {...base} />)
+packages/biz/test/browser/components.test.tsx:97:      await render(<CouponCard {...base} onScopePress={onScopePress} />)
+packages/biz/test/components.test.tsx:5:import { CouponCard } from '../src/coupon-card/CouponCard.js'
+packages/biz/test/components.test.tsx:68:describe('CouponCard', () => {
+packages/biz/test/components.test.tsx:72:    const html = renderToStaticMarkup(<CouponCard {...base} />)
+packages/biz/test/components.test.tsx:78:    const html = renderToStaticMarkup(<CouponCard {...base} type="member" memberBadge note="已膨胀" expanded />)
+packages/biz/test/components.test.tsx:84:    const html = renderToStaticMarkup(<CouponCard {...base} remainingHint="剩 3 天" scope="限指定商品可用" button="claim" />)
+packages/biz/test/components.test.tsx:88:    expect(renderToStaticMarkup(<CouponCard {...base} button="none" />)).not.toContain('去使用')
+packages/biz/test/components.test.tsx:92:    const html = renderToStaticMarkup(<CouponCard {...base} scope="限指定商品可用" />)
+packages/biz/test/components.test.tsx:98:    const html = renderToStaticMarkup(<CouponCard {...base} scope="限指定商品可用" onScopePress={() => {}} />)
+packages/biz/test/components.test.tsx:103:    const html = renderToStaticMarkup(<CouponCard {...base} button="claim" />)
+packages/biz/test/components.test.tsx:109:    const html = renderToStaticMarkup(<CouponCard {...base} button="claim" onButtonPress={() => {}} />)
+packages/biz/test/components.test.tsx:115:      <CouponCard key="regular" {...base} />,
+packages/biz/test/components.test.tsx:116:      <CouponCard key="member" {...base} type="member" memberBadge expanded note="已膨胀" />,
+packages/biz/test/components.test.tsx:117:      <CouponCard key="expand" {...base} button="expand" />,
+packages/biz/test/components.test.tsx:126:    const html = renderToStaticMarkup(<CouponCard {...base} type="member" expanded note="已膨胀" />)
+packages/biz/test/components.test.tsx:131:    const html = renderToStaticMarkup(<CouponCard {...base} button="expand" />)
+packages/biz/test/components.test.tsx:140:    const bare = renderToStaticMarkup(<CouponCard {...base} />)
+packages/biz/test/components.test.tsx:141:    const withExtra = renderToStaticMarkup(<CouponCard {...base} note="已膨胀" scope="限指定商品可用" remainingHint="剩 3 天" />)
+packages/biz/test/callback-payload-shape.test.ts:8:// 先收集全部 (契约, 回调) 对：本包当前全部回调都没有声明 payload（AddToCartBar/CouponCard/MindBelt
+packages/biz/test/callback-payload-shape.test.ts:17:    it('本包当前没有声明 payload 的回调（AddToCartBar/CouponCard/MindBelt 均为无参数回调）', () => {
+packages/blocks/test/blocks.test.tsx:704:  it('CouponList：claim/scopePress 都未绑定（CouponCard 已是 OptionalPressable）', () => {
+packages/blocks/test/coupon-list-schema.test.ts:2:// 字段名/类型与 @ddmc-ds/biz 的 CouponCard 契约凑巧一致，但 label/description 文案是各自维护的
+packages/blocks/test/coupon-list-schema.test.ts:12:// CouponCard 契约里不进入"列表项"schema 的字段：两个事件回调改由楼层自己的 claim/scopePress 事件
+packages/blocks/test/coupon-list-schema.test.ts:26:describe('CouponList 的优惠券项 schema 派生自 CouponCard 契约，不再手工复制一份（C2）', () => {
+packages/blocks/test/coupon-list-schema.test.ts:31:  it(`与 CouponCard 共享的 ${sharedFieldNames.length} 个字段是同一个 zod 定义（引用相同的实例，不是各自重复声明）`, ()
+packages/blocks/test/coupon-list-schema.test.ts:39:  it('列表专属的 id 字段之外，不包含 CouponCard 的事件回调 / className', () => {
+packages/blocks/test/coupon-list-schema.test.ts:45:  it('JSON Schema 结构等价：字段集合、必填集合、每个字段的 type/enum 都不变（说明书 C2 要求的"输出等价"；文案改
+apps/docs/test/icon-subset.test.ts:26:  it('包含各组件/楼层实现里直接用到的图标（Cell/NavBar/Sheet/AddToCartBar/CouponCard/MindBelt/ServiceBar 等）', () => {
+apps/docs/test/icon-subset.test.ts:31:    expect(icons).toContain('Down 2') // CouponCard
+apps/export/test/icon-subset.test.ts:48:    expect(icons).toContain('Down 2') // CouponCard 展开箭头
+== AddToCartBar
+packages/biz/test/callback-signatures.types.ts:5:// 阶段 4–5 修复波 Track 3（I2）：原来只覆盖阶段 1 的 3 个组件（AddToCartBar/CouponCard/MindBelt），
+packages/biz/test/callback-signatures.types.ts:10:import type { AddToCartBarProps } from '../src/add-to-cart-bar/AddToCartBar.js'
+packages/biz/test/callback-signatures.types.ts:27:// ---- AddToCartBar ----（4 个回调均无 payload，见 add-to-cart-bar.contract.ts）
+packages/biz/test/node-safe-contracts.test.ts:31:          'AddToCartBar',
+packages/biz/test/browser/components.test.tsx:5:import { AddToCartBar } from '../../src/add-to-cart-bar/AddToCartBar.js'
+packages/biz/test/browser/components.test.tsx:13:describe('AddToCartBar 交互', () => {
+packages/biz/test/browser/components.test.tsx:16:    const screen = await render(<AddToCartBar onAdd={onAdd} />)
+packages/biz/test/browser/components.test.tsx:23:    const screen = await render(<AddToCartBar outOfStock onAdd={onAdd} />)
+packages/biz/test/browser/components.test.tsx:32:    const screen = await render(<AddToCartBar badge={{ count: 2 }} onCart={onCart} />)
+packages/biz/test/browser/components.test.tsx:40:    await render(<AddToCartBar onCart={onCart} />)
+packages/biz/test/browser/components.test.tsx:51:    await render(<AddToCartBar onCart={() => {}} onFavorite={onFavorite} />)
+packages/biz/test/components.test.tsx:3:import { AddToCartBar } from '../src/add-to-cart-bar/AddToCartBar.js'
+packages/biz/test/components.test.tsx:149:describe('AddToCartBar', () => {
+packages/biz/test/components.test.tsx:151:    const html = renderToStaticMarkup(<AddToCartBar onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
+packages/biz/test/components.test.tsx:158:    expect(renderToStaticMarkup(<AddToCartBar badge={{ count: 3 }} />)).toContain('>3<')
+packages/biz/test/components.test.tsx:159:    expect(renderToStaticMarkup(<AddToCartBar />)).not.toContain('>0<')
+packages/biz/test/components.test.tsx:163:    const html = renderToStaticMarkup(<AddToCartBar outOfStock />)
+packages/biz/test/components.test.tsx:169:    expect(renderToStaticMarkup(<AddToCartBar favorited />)).toContain('text-price')
+packages/biz/test/components.test.tsx:170:    expect(renderToStaticMarkup(<AddToCartBar />)).not.toContain('text-price')
+packages/biz/test/components.test.tsx:174:    const html = renderToStaticMarkup(<AddToCartBar />)
+packages/biz/test/components.test.tsx:181:      <AddToCartBar onAdd={() => {}} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />,
+packages/biz/test/components.test.tsx:188:    const html = renderToStaticMarkup(<AddToCartBar />)
+packages/biz/test/components.test.tsx:196:    const html = renderToStaticMarkup(<AddToCartBar onAdd={() => {}} onCart={() => {}} />)
+packages/biz/test/callback-payload-shape.test.ts:8:// 先收集全部 (契约, 回调) 对：本包当前全部回调都没有声明 payload（AddToCartBar/CouponCard/MindBelt
+packages/biz/test/callback-payload-shape.test.ts:17:    it('本包当前没有声明 payload 的回调（AddToCartBar/CouponCard/MindBelt 均为无参数回调）', () => {
+packages/blocks/test/blocks.test.tsx:121:  it('BottomActionBar 的四个事件都没有 payload（透传 AddToCartBar，均为空载荷）', () => {
+packages/blocks/test/blocks.test.tsx:390:  it('透传 AddToCartBar：badge 与 outOfStock', () => {
+packages/blocks/test/blocks.test.tsx:690:  it('BottomActionBar：add/cart/favorite/assistant 都未绑定（AddToCartBar 已是 OptionalPressable/Button）', () => {
+packages/blocks/test/node-safe-contracts.test.ts:9:// `@ddmc-ds/blocks` 的主入口经楼层 render（`Icon`/`Pressable`/`AddToCartBar`）间接引入 antd-mobile，
+apps/docs/test/component-tokens.test.ts:32:  it('已迁移组件（add-to-cart-bar，对应契约 AddToCartBar）：带上契约中文名，不带规划元数据', () => {
+apps/docs/test/component-tokens.test.ts:35:    expect(group!.contractName).toBe('AddToCartBar')
+apps/docs/test/icon-safety-net-counterproof.test.tsx:3:// 结果里剔除一个已知会被 Icon 组件自己「basic」示例用到的图标（"Cart"，同时也是 NavBar/AddToCartBar
+apps/docs/test/icon-subset.test.ts:26:  it('包含各组件/楼层实现里直接用到的图标（Cell/NavBar/Sheet/AddToCartBar/CouponCard/MindBelt/ServiceBar 等）', () => {
+apps/docs/test/icon-subset.test.ts:28:    expect(icons).toContain('Cart') // NavBar、AddToCartBar
+apps/docs/test/icon-subset.test.ts:30:    expect(icons).toContain('Star') // AddToCartBar
+apps/docs/test/browser/tokens-categories.test.tsx:109:    '组件值（修复轮 1 新增）：已迁移组件按契约中文名分组，能跳到组件页（如 AddToCartBar、ProductCard）',
+apps/docs/test/browser/tokens-categories.test.tsx:116:      expect(screen.container.querySelector('a[href="/components/AddToCartBar"]')).not.toBeNull()
+apps/docs/test/browser/token-row.test.tsx:109:    const usage: TokenUsage[] = [{ name: 'AddToCartBar', label: '加购栏', layer: 'biz' }]
+apps/docs/test/browser/token-row.test.tsx:114:    expect(screen.container.textContent).toContain('加购栏（AddToCartBar）')
+apps/export/test/icon-subset.test.ts:45:    expect(icons).toContain('Cart') // NavBar（secondary 骨架）与 AddToCartBar（BottomActionBar）
+apps/export/test/icon-subset.test.ts:47:    expect(icons).toContain('Star') // AddToCartBar 收藏图标
+tools/structure/test/checkers.test.ts:29:    expect(pascalCase('add-to-cart-bar')).toBe('AddToCartBar')
+== ProductGallery
+packages/blocks/test/blocks.test.tsx:15:  'ProductGallery',
+packages/blocks/test/blocks.test.tsx:101:  it('ProductGallery.anchorPress 的 payload 是 { anchor: string }', () => {
+packages/blocks/test/blocks.test.tsx:102:    const payload = payloadOf('ProductGallery', 'anchorPress')
+packages/blocks/test/blocks.test.tsx:107:  it('ProductGallery.careGuidePress 没有 payload（点击养护手册不携带数据）', () => {
+packages/blocks/test/blocks.test.tsx:108:    expect(payloadOf('ProductGallery', 'careGuidePress')).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:310:describe('ProductGallery', () => {
+packages/blocks/test/blocks.test.tsx:314:      blocks.ProductGallery.render(
+packages/blocks/test/blocks.test.tsx:639:  it('ProductGallery：anchorPress/careGuidePress 都未绑定，锚点与养护手册渲染成不可交互元素，但文案还在', () => {
+packages/blocks/test/blocks.test.tsx:641:      blocks.ProductGallery.render(
+packages/blocks/test/subpath-naming.test.ts:4://   - 楼层：注册表键（PascalCase，如 "ProductGallery"）→ kebab-case 目录名（"product-gallery"）→
+packages/blocks/test/block-context-types.test.ts:8:// ProductGallery 的 `careGuidePress`（无 payload）覆盖"无 payload 事件传了参数"，PriceEstimate（完全
+packages/blocks/test/node-safe-contracts.test.ts:30:          'ProductGallery',
+packages/blocks/test/browser/blocks.test.tsx:159:describe('ProductGallery 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:164:        {blocks.ProductGallery.render(
+packages/blocks/test/browser/blocks.test.tsx:177:      <>{blocks.ProductGallery.render({ images: ['/radish.jpg'], anchors: [], careGuide: '养护手册' }, demoBlockContext('gallery-1', emit))}</>,
+packages/blocks/test/browser/touch-targets.test.tsx:43:  ProductGallery: [{ match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' }],
+packages/page/test/manifest.test.ts:108:        'ProductGallery',
+packages/page/test/manifest.test.ts:319:    const gallery = blocksManifest.find((b) => b.name === 'ProductGallery')
+packages/page/test/schema.test.ts:31:        content: [{ id: 'gallery', type: 'ProductGallery', props: { images: ['a.jpg'] }, on: { press: [{ action: 'toast', text: '你好' }] } }],
+packages/page/test/schema.test.ts:90:            type: 'ProductGallery',
+packages/page/test/check-pages.test.ts:54:          { id: 'b', type: 'ProductGallery', props: { images: { $mock: 'product.doesNotExist' } } },
+packages/page/test/check-pages.test.ts:93:        content: [{ id: 'a', type: 'ProductGallery', props: { images: [{ $asset: '../../../../../etc/passwd' }] } }],
+apps/docs/test/shell-data.test.ts:76:  it('骨架按注册表键匹配；ProductGallery 出自商详页', async () => {
+apps/docs/test/shell-data.test.ts:79:    expect(usage.ProductGallery!.file).toBe('content/pages/product-detail/page.json')
+apps/docs/test/shell-data.test.ts:111:    expect(usage.ProductGallery!.where).toEqual({ kind: 'block' })
+apps/docs/test/browser/preview-rendering.test.tsx:43:describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点条', () => {
+apps/docs/test/browser/preview-rendering.test.tsx:46:      <MemoryRouter initialEntries={['/?kind=component&name=ProductGallery&demo=default']}>
+apps/docs/test/browser/preview-rendering.test.tsx:51:    const gallery = document.querySelector('[data-ddmc-block="ProductGallery"] .aspect-square') as HTMLElement | null
+apps/docs/test/browser/preview-rendering.test.tsx:52:    expect(gallery, '应该渲染出 ProductGallery 楼层的正方形主图容器').not.toBeNull()
+apps/docs/test/browser/preview-rendering.test.tsx:130:    '楼层层（ProductGallery）：预览 iframe 保持设备宽度（layout.screen.width）、按内容高度自适应（不是固定 420）',
+apps/docs/test/browser/preview-rendering.test.tsx:133:        <MemoryRouter initialEntries={['/components/ProductGallery']}>
+apps/docs/test/browser/preview-rendering.test.tsx:140:      await waitForIframeReady(iframe, '[data-ddmc-block="ProductGallery"]', 10000)
+apps/docs/test/browser/component-page.test.tsx:108: * （实测：没有它，preview-rendering 里等 ProductGallery 预览的用例在全量套件里稳定超过 10 秒）。 */
+apps/docs/test/build-css.test.ts:39:      // ProductGallery 的 `relative`/`right-9`、secondary 骨架的 `z-sticky`
+apps/export/test/mock-chain.test.ts:32:      content: [{ id: 'gallery', type: 'ProductGallery', props: { images: { $mock: 'fixtureA.images' } } }],
+apps/export/test/mock-chain.test.ts:44:      content: [{ id: 'gallery', type: 'ProductGallery', props: { images: { $mock: 'cycleA.images' } } }],
+apps/export/test/mock-chain.test.ts:100:      const img = page.locator('[data-ddmc-block="ProductGallery"] img')
+apps/export/test/tree-shaking.test.ts:4:// ProductGallery/ProductSummary/PromoBar/ServiceBar/BottomActionBar 五个楼层 + 一张示例图片；
+apps/export/test/tree-shaking.test.ts:59:  { type: 'ProductGallery', label: '商品主图区' },
+apps/export/test/export.test.ts:71:  it('能找到商品图区块 [data-ddmc-block="ProductGallery"]', async () => {
+apps/export/test/export.test.ts:75:      const gallery = page.locator('[data-ddmc-block="ProductGallery"]')
+apps/export/test/export.test.ts:193:      await page.locator('[data-ddmc-block="ProductGallery"]').waitFor({ state: 'visible' })
+tools/structure/test/checkers.test.ts:227:    expect(checkUniqueNames([{ name: 'Button', source: 'ui' }, { name: 'Price', source: 'biz' }, { name: 'ProductGallery', source: 'blocks' }])).toEqual([])
+== ProductSummary
+packages/blocks/test/blocks.test.tsx:16:  'ProductSummary',
+packages/blocks/test/blocks.test.tsx:111:  it('ProductSummary.specPress 的 payload 是 { spec: string }', () => {
+packages/blocks/test/blocks.test.tsx:112:    const payload = payloadOf('ProductSummary', 'specPress')
+packages/blocks/test/blocks.test.tsx:117:  it('ProductSummary.beltPress 没有 payload（点击腰封不携带数据）', () => {
+packages/blocks/test/blocks.test.tsx:118:    expect(payloadOf('ProductSummary', 'beltPress')).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:335:describe('ProductSummary', () => {
+packages/blocks/test/blocks.test.tsx:339:      blocks.ProductSummary.render(
+packages/blocks/test/blocks.test.tsx:652:  it('ProductSummary：beltPress/specPress 都未绑定', () => {
+packages/blocks/test/blocks.test.tsx:654:      blocks.ProductSummary.render(
+packages/blocks/test/node-safe-contracts.test.ts:31:          'ProductSummary',
+packages/blocks/test/browser/blocks.test.tsx:184:describe('ProductSummary 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:189:        {blocks.ProductSummary.render(
+packages/blocks/test/browser/blocks.test.tsx:205:        {blocks.ProductSummary.render(
+packages/blocks/test/browser/touch-targets.test.tsx:44:  ProductSummary: [
+packages/page/test/manifest.test.ts:109:        'ProductSummary',
+apps/export/test/tree-shaking.test.ts:4:// ProductGallery/ProductSummary/PromoBar/ServiceBar/BottomActionBar 五个楼层 + 一张示例图片；
+apps/export/test/tree-shaking.test.ts:60:  { type: 'ProductSummary', label: '首屏信息区' },
+== PromoBar
+packages/blocks/test/blocks.test.tsx:17:  'PromoBar',
+packages/blocks/test/blocks.test.tsx:127:  it('PromoActivities.viewAll / PromoBar.press / ServiceBar.press 都没有 payload', () => {
+packages/blocks/test/blocks.test.tsx:129:    expect(payloadOf('PromoBar', 'press')).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:357:describe('PromoBar', () => {
+packages/blocks/test/blocks.test.tsx:362:      blocks.PromoBar.render({ rows: [{ title: '活动', text: '第2件立享7.5折', coupons: [] }] }, ctx),
+packages/blocks/test/blocks.test.tsx:671:  it('PromoBar：press 未绑定，整卡渲染成不可交互元素', () => {
+packages/blocks/test/blocks.test.tsx:673:      blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, noHandlerCtx('promo-1')),
+packages/blocks/test/node-safe-contracts.test.ts:32:          'PromoBar',
+packages/blocks/test/browser/blocks.test.tsx:228:describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修
+packages/blocks/test/browser/blocks.test.tsx:244:  it('PromoBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:246:    await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, demoBlockContext('promo-w', vi.fn()))}</>)
+packages/blocks/test/browser/blocks.test.tsx:247:    const { width, expected } = pressableCardWidth('PromoBar')
+packages/blocks/test/browser/blocks.test.tsx:312:describe('PromoBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:315:    const screen = await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, demoBlockContext('promo-1', emi
+packages/page/test/manifest.test.ts:110:        'PromoBar',
+packages/ui/test/token-ref.test.ts:168:  it('数组字段：每个元素各自递归（仿 PromoBar 的 rows[] 若含 tokenKind 字段）', () => {
+apps/docs/test/build-lazy.test.ts:103:        // `PromoBar` 等首屏会用到的组件都不引用这个变量，它只应该出现在读取过清单的场景，例如懒加载的
+apps/export/test/tree-shaking.test.ts:4:// ProductGallery/ProductSummary/PromoBar/ServiceBar/BottomActionBar 五个楼层 + 一张示例图片；
+apps/export/test/tree-shaking.test.ts:61:  { type: 'PromoBar', label: '促销栏' },
+tools/structure/test/checkers.test.ts:136:    const dir = makeComponentDir('promo-bar', 'PromoBar', "import { promoBarDef } from './promo-bar.contract.js'\n")
+== ServiceBar
+packages/blocks/test/blocks.test.tsx:18:  'ServiceBar',
+packages/blocks/test/blocks.test.tsx:127:  it('PromoActivities.viewAll / PromoBar.press / ServiceBar.press 都没有 payload', () => {
+packages/blocks/test/blocks.test.tsx:130:    expect(payloadOf('ServiceBar', 'press')).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:369:describe('ServiceBar', () => {
+packages/blocks/test/blocks.test.tsx:373:      blocks.ServiceBar.render(
+packages/blocks/test/blocks.test.tsx:679:  it('ServiceBar：press 未绑定，整卡渲染成不可交互元素', () => {
+packages/blocks/test/blocks.test.tsx:681:      blocks.ServiceBar.render(
+packages/blocks/test/node-safe-contracts.test.ts:33:          'ServiceBar',
+packages/blocks/test/browser/blocks.test.tsx:228:describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修
+packages/blocks/test/browser/blocks.test.tsx:251:  it('ServiceBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+packages/blocks/test/browser/blocks.test.tsx:254:      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, demoBlockContext('servic
+packages/blocks/test/browser/blocks.test.tsx:256:    const { width, expected } = pressableCardWidth('ServiceBar')
+packages/blocks/test/browser/blocks.test.tsx:321:describe('ServiceBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:325:      <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, demoBlockContext('servic
+packages/blocks/test/browser/blocks.test.tsx:346:          {blocks.ServiceBar.render(
+packages/page/test/manifest.test.ts:111:        'ServiceBar',
+apps/docs/test/icon-subset.test.ts:26:  it('包含各组件/楼层实现里直接用到的图标（Cell/NavBar/Sheet/AddToCartBar/CouponCard/MindBelt/ServiceBar 等）', () => {
+apps/export/test/tree-shaking.test.ts:4:// ProductGallery/ProductSummary/PromoBar/ServiceBar/BottomActionBar 五个楼层 + 一张示例图片；
+apps/export/test/tree-shaking.test.ts:62:  { type: 'ServiceBar', label: '服务栏' },
+== BottomActionBar
+packages/blocks/test/blocks.test.tsx:19:  'BottomActionBar',
+packages/blocks/test/blocks.test.tsx:121:  it('BottomActionBar 的四个事件都没有 payload（透传 AddToCartBar，均为空载荷）', () => {
+packages/blocks/test/blocks.test.tsx:123:      expect(payloadOf('BottomActionBar', name), `${name} 不应该有 payload`).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:389:describe('BottomActionBar', () => {
+packages/blocks/test/blocks.test.tsx:392:    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ badge: { count: 2 } }, ctx))
+packages/blocks/test/blocks.test.tsx:394:    const outOfStockHtml = renderToStaticMarkup(blocks.BottomActionBar.render({ outOfStock: true }, ctx))
+packages/blocks/test/blocks.test.tsx:690:  it('BottomActionBar：add/cart/favorite/assistant 都未绑定（AddToCartBar 已是 OptionalPressable/Button）', () => {
+packages/blocks/test/blocks.test.tsx:691:    const html = renderToStaticMarkup(blocks.BottomActionBar.render({ badge: { count: 2 } }, noHandlerCtx('bar-1')))
+packages/blocks/test/node-safe-contracts.test.ts:34:          'BottomActionBar',
+packages/blocks/test/browser/blocks.test.tsx:102:describe('BottomActionBar 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:105:    const screen = await render(<>{blocks.BottomActionBar.render({}, demoBlockContext('bar-1', emit))}</>)
+packages/blocks/test/browser/blocks.test.tsx:112:    const screen = await render(<>{blocks.BottomActionBar.render({ badge: { count: 2 } }, demoBlockContext('bar-1', emit))}</>)
+packages/blocks/test/browser/touch-targets.test.tsx:51:  BottomActionBar: [
+packages/page/test/manifest.test.ts:112:        'BottomActionBar',
+apps/export/test/tree-shaking.test.ts:4:// ProductGallery/ProductSummary/PromoBar/ServiceBar/BottomActionBar 五个楼层 + 一张示例图片；
+apps/export/test/tree-shaking.test.ts:7:// secondary 骨架的页面，哪怕自己的 page.json 只用了 secondary + BottomActionBar，也会把另外
+apps/export/test/tree-shaking.test.ts:10:// 用一个只用 secondary 骨架 + BottomActionBar 楼层的夹具页面验证：导出的单文件 HTML（vite-plugin-
+apps/export/test/tree-shaking.test.ts:18:// 不该摇掉的 BottomActionBar），弃用。
+apps/export/test/tree-shaking.test.ts:30: * 只用 secondary 骨架 + BottomActionBar 楼层、没有任何 $mock/$asset/$var 引用的最小页面配置。
+apps/export/test/tree-shaking.test.ts:52:      footer: [{ id: 'cta', type: 'BottomActionBar', props: {} }],
+apps/export/test/tree-shaking.test.ts:89:  it('用到的 BottomActionBar 确实在产物里（正对照，排除"构建本身产出空内容"的误判）', () => {
+apps/export/test/tree-shaking.test.ts:90:    expect(html.includes('BottomActionBar')).toBe(true)
+apps/export/test/icon-subset.test.ts:45:    expect(icons).toContain('Cart') // NavBar（secondary 骨架）与 AddToCartBar（BottomActionBar）
+== PriceEstimate
+packages/blocks/test/blocks.test.tsx:20:  'PriceEstimate',
+packages/blocks/test/blocks.test.tsx:399:describe('PriceEstimate', () => {
+packages/blocks/test/blocks.test.tsx:403:      blocks.PriceEstimate.render(
+packages/blocks/test/blocks.test.tsx:423:    const html = renderToStaticMarkup(blocks.PriceEstimate.render({ title: '标题', estimatedPrice: '9.9', rows: [] }, ctx))
+packages/blocks/test/block-context-types.test.ts:8:// ProductGallery 的 `careGuidePress`（无 payload）覆盖"无 payload 事件传了参数"，PriceEstimate（完全
+packages/blocks/test/block-context-types.test.ts:36:  // 反例 1：事件名不存在——PriceEstimate 完全没有声明 events，任何事件名都不合法。
+packages/blocks/test/block-context-types.test.ts:37:  // @ts-expect-error PriceEstimate 没有声明任何事件，handler 不接受任何事件名
+packages/blocks/test/node-safe-contracts.test.ts:35:          'PriceEstimate',
+packages/page/test/manifest.test.ts:113:        'PriceEstimate',
+packages/page/test/manifest.test.ts:323:    const priceEstimate = blocksManifest.find((b) => b.name === 'PriceEstimate')
+packages/page/test/schema.test.ts:52:      slots: { content: [{ id: 'estimate-single', type: 'PriceEstimate' }] },
+packages/page/test/schema.test.ts:60:      slots: { content: [{ id: 'estimateSingle', type: 'PriceEstimate' }] },
+packages/page/test/schema.test.ts:68:      slots: { content: [{ id: 'EstimateSingle', type: 'PriceEstimate' }] },
+apps/docs/test/build-lazy.test.ts:144:        // - 任务 4 复审发现，CouponList、PriceEstimate 的 rules.md 正文写着 `content/mocks/coupon.json`，
+apps/export/test/tree-shaking.test.ts:63:  { type: 'PriceEstimate', label: '预估价明细' },
+== PromoActivities
+packages/blocks/test/blocks.test.tsx:21:  'PromoActivities',
+packages/blocks/test/blocks.test.tsx:127:  it('PromoActivities.viewAll / PromoBar.press / ServiceBar.press 都没有 payload', () => {
+packages/blocks/test/blocks.test.tsx:128:    expect(payloadOf('PromoActivities', 'viewAll')).toBeUndefined()
+packages/blocks/test/blocks.test.tsx:428:describe('PromoActivities', () => {
+packages/blocks/test/blocks.test.tsx:432:      blocks.PromoActivities.render(
+packages/blocks/test/blocks.test.tsx:696:  it('PromoActivities：viewAll 未绑定，"查看全部" 不是按钮', () => {
+packages/blocks/test/blocks.test.tsx:698:      blocks.PromoActivities.render({ activities: [{ badge: '满两件', text: '文案', gifts: [] }] }, noHandlerCtx('activities-1')),
+packages/blocks/test/node-safe-contracts.test.ts:36:          'PromoActivities',
+packages/blocks/test/browser/blocks.test.tsx:359:describe('PromoActivities 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:364:        {blocks.PromoActivities.render(
+packages/page/test/manifest.test.ts:114:        'PromoActivities',
+apps/export/test/tree-shaking.test.ts:64:  { type: 'PromoActivities', label: '优惠活动' },
+== CouponList
+packages/blocks/test/blocks.test.tsx:22:  'CouponList',
+packages/blocks/test/blocks.test.tsx:89:  it('CouponList.claim 的 payload 是 { couponId: string }', () => {
+packages/blocks/test/blocks.test.tsx:90:    const payload = payloadOf('CouponList', 'claim')
+packages/blocks/test/blocks.test.tsx:95:  it('CouponList.scopePress 的 payload 是 { couponId: string }', () => {
+packages/blocks/test/blocks.test.tsx:96:    const payload = payloadOf('CouponList', 'scopePress')
+packages/blocks/test/blocks.test.tsx:449:describe('CouponList', () => {
+packages/blocks/test/blocks.test.tsx:453:      blocks.CouponList.render(
+packages/blocks/test/blocks.test.tsx:704:  it('CouponList：claim/scopePress 都未绑定（CouponCard 已是 OptionalPressable）', () => {
+packages/blocks/test/blocks.test.tsx:706:      blocks.CouponList.render(
+packages/blocks/test/coupon-list-schema.test.ts:1:// C2（final-fix-C）：CouponList 的优惠券项 schema 曾经在 coupon-list.contract.ts 里重新手写一份，
+packages/blocks/test/coupon-list-schema.test.ts:18:  // 通过公开契约（而不是私有的 couponItemSchema）拿到列表项 schema：CouponList 的顶层 props 是
+packages/blocks/test/coupon-list-schema.test.ts:22:  const couponsField = blockContracts.CouponList.props.shape.coupons as unknown as { element: { shape: ZodRawShape } }
+packages/blocks/test/coupon-list-schema.test.ts:26:describe('CouponList 的优惠券项 schema 派生自 CouponCard 契约，不再手工复制一份（C2）', () => {
+packages/blocks/test/coupon-list-schema.test.ts:46:    const items = (blockContracts.CouponList.jsonSchema as { properties: { coupons: { items: Record<string, unknown> } } }).properties.coupons.items 
+packages/blocks/test/block-context-types.test.ts:7:// 列出的三个场景：CouponList 的 `claim`（有 payload `{ couponId: string }`）覆盖"payload 字段写错"，
+packages/blocks/test/node-safe-contracts.test.ts:37:          'CouponList',
+packages/blocks/test/browser/blocks.test.tsx:375:describe('CouponList 交互', () => {
+packages/blocks/test/browser/blocks.test.tsx:380:        {blocks.CouponList.render(
+packages/blocks/test/browser/blocks.test.tsx:397:        {blocks.CouponList.render(
+packages/blocks/test/browser/blocks.test.tsx:423:        {blocks.CouponList.render(
+packages/page/test/manifest.test.ts:115:        'CouponList',
+packages/page/test/manifest.test.ts:127:    const couponList = blocksManifest.find((b) => b.name === 'CouponList')
+packages/page/test/manifest.test.ts:289:    const couponList = blocksManifest.find((b) => b.name === 'CouponList')
+packages/page/test/manifest.test.ts:311:    const couponList = blocksManifest.find((b) => b.name === 'CouponList')
+packages/page/test/component-scan.test.ts:35:    expect(index.get('CouponList')).toBe(`${REPO_ROOT}packages/blocks/src/coupon-list`)
+apps/docs/test/browser/shell.test.tsx:967:  it('375 宽打开楼层 CouponList：内容到齐后页面没有横向滚动', async () => {
+apps/docs/test/browser/shell.test.tsx:970:    const screen = await renderAt('/components/CouponList')
+apps/docs/test/browser/shell.test.tsx:1089:// （生产构建实测：CouponList 640 宽多 30、figma-writeback 640 宽多 59、680 宽多 19；680 起 CouponList 的字串只是伸进右边的留白
+apps/docs/test/browser/shell.test.tsx:1092:  // 两页里没有空格、比 640 宽的正文列（504）还宽的一串：CouponList 使用规则一段里用斜杠连成一串的八个字段名（586 
+apps/docs/test/browser/shell.test.tsx:1100:    [640, '/components/CouponList', COUPON_FIELDS],
+apps/docs/test/browser/shell.test.tsx:1101:    [680, '/components/CouponList', COUPON_FIELDS],
+apps/docs/test/browser/shell.test.tsx:1123:    ['/components/CouponList', ['button', 'expanded']],
+apps/docs/test/browser/docs.test.tsx:78:describe('组件页：CouponList（楼层，事件带载荷）', () => {
+apps/docs/test/browser/docs.test.tsx:81:      <MemoryRouter initialEntries={['/components/CouponList']}>
+apps/docs/test/browser/docs.test.tsx:95:    // CouponList 没有声明 callbacks，「回调」一节应该整块隐藏，不是渲染一张空表格
+apps/docs/test/build-lazy.test.ts:144:        // - 任务 4 复审发现，CouponList、PriceEstimate 的 rules.md 正文写着 `content/mocks/coupon.json`，
+apps/export/test/tree-shaking.test.ts:65:  { type: 'CouponList', label: '优惠券列表区' },
+== CategoryHeader
+packages/blocks/test/blocks.test.tsx:35:  'CategoryHeader',
+packages/blocks/test/node-safe-contracts.test.ts:50:          'CategoryHeader',
+packages/blocks/test/browser/blocks.test.tsx:438:describe('CategoryHeader 视觉精准还原（C2）', () => {
+packages/blocks/test/browser/blocks.test.tsx:442:        {blocks.CategoryHeader.render(
+packages/blocks/test/browser/blocks.test.tsx:452:    const header = screen.container.querySelector('[data-ddmc-block="CategoryHeader"] > div') as HTMLElement
+packages/blocks/test/browser/touch-targets.test.tsx:71:  CategoryHeader: [
+== CategoryView
+packages/blocks/test/blocks.test.tsx:36:  'CategoryView',
+packages/blocks/test/blocks.test.tsx:854:  const UNCONTROLLED_STATE_BLOCKS = new Map([['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了']])
+packages/blocks/test/node-safe-contracts.test.ts:51:          'CategoryView',
+packages/blocks/test/browser/interactions.test.tsx:68:describe('CategoryView：点二级分类真的切换选中并过滤右侧列表', () => {
+packages/blocks/test/browser/interactions.test.tsx:70:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-1'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:82:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-2'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:92:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-3'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:106:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-4'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:120:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-4b'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:135:    const screen = await render(<>{blocks.CategoryView!.render(props, noHandlerCtx('category-view-5'))}</>)
+packages/blocks/test/browser/interactions.test.tsx:146:    const screen = await render(<>{blocks.CategoryView!.render(baseProps, ctx)}</>)
+packages/blocks/test/browser/touch-targets.test.tsx:78:  CategoryView: [
+apps/export/test/export.test.ts:300:  { id: 'category', block: 'CategoryView' },
+== CartHeader
+packages/blocks/test/blocks.test.tsx:37:  'CartHeader',
+packages/blocks/test/node-safe-contracts.test.ts:52:          'CartHeader',
+== CartItemGroup
+packages/blocks/test/blocks.test.tsx:38:  'CartItemGroup',
+packages/blocks/test/blocks.test.tsx:876:      //   走非受控分支（CartItemGroup 在没有接 onChange 时传 defaultValue），点击真的会改变数值，
+packages/blocks/test/node-safe-contracts.test.ts:53:          'CartItemGroup',
+packages/page/test/ai-generate.test.ts:28:    expect(context.blocks).toHaveProperty('CartItemGroup')
+apps/export/test/export.test.ts:301:  { id: 'cart', block: 'CartItemGroup' },
+== CartSettleBar
+packages/blocks/test/blocks.test.tsx:39:  'CartSettleBar',
+packages/blocks/test/node-safe-contracts.test.ts:54:          'CartSettleBar',
+== ProfileHeader
+packages/blocks/test/blocks.test.tsx:40:  'ProfileHeader',
+packages/blocks/test/node-safe-contracts.test.ts:55:          'ProfileHeader',
+packages/blocks/test/browser/blocks.test.tsx:459:describe('ProfileHeader 视觉精准还原（C2）', () => {
+packages/blocks/test/browser/blocks.test.tsx:463:        {blocks.ProfileHeader.render(
+packages/blocks/test/browser/touch-targets.test.tsx:119:  ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效�
+apps/export/test/export.test.ts:302:  { id: 'profile', block: 'ProfileHeader' },
+== ProfileOrderBelt
+packages/blocks/test/blocks.test.tsx:41:  'ProfileOrderBelt',
+packages/blocks/test/node-safe-contracts.test.ts:56:          'ProfileOrderBelt',
+packages/blocks/test/browser/touch-targets.test.tsx:120:  ProfileOrderBelt: [{ match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角�
+== ProfileServiceGrid
+packages/blocks/test/blocks.test.tsx:42:  'ProfileServiceGrid',
+packages/blocks/test/node-safe-contracts.test.ts:57:          'ProfileServiceGrid',
+packages/page/test/ai-generate.test.ts:306:            type: 'ProfileServiceGrid',
+packages/page/test/ai-generate.test.ts:317:    const realIcon = (context.blocks.ProfileServiceGrid!.sampleProps as { items: { icon: string }[] }).items[0]!.icon
+== CheckoutAddressDelivery
+packages/blocks/test/blocks.test.tsx:43:  'CheckoutAddressDelivery',
+packages/blocks/test/node-safe-contracts.test.ts:58:          'CheckoutAddressDelivery',
+apps/export/test/export.test.ts:303:  { id: 'checkout', block: 'CheckoutAddressDelivery' },
+== CheckoutPayBar
+packages/blocks/test/blocks.test.tsx:44:  'CheckoutPayBar',
+packages/blocks/test/node-safe-contracts.test.ts:59:          'CheckoutPayBar',
+packages/page/test/ai-generate.test.ts:29:    expect(context.blocks).toHaveProperty('CheckoutPayBar')
+packages/page/test/ai-generate.test.ts:47:    expect(prompt).toContain('CheckoutPayBar')
+packages/page/test/ai-generate.test.ts:118:          type: 'CheckoutPayBar',
+packages/page/test/ai-generate.test.ts:138:    expect(contentTypes).not.toContain('CheckoutPayBar')
+packages/page/test/ai-generate.test.ts:139:    expect(footerTypes).toContain('CheckoutPayBar')
+== OrderTimeline
+packages/blocks/test/blocks.test.tsx:45:  'OrderTimeline',
+packages/blocks/test/node-safe-contracts.test.ts:60:          'OrderTimeline',
+apps/export/test/export.test.ts:304:  { id: 'order-detail', block: 'OrderTimeline' },
+== PrimaryTemplate
+packages/blocks/test/node-safe-contracts.test.ts:61:          'PrimaryTemplate',
+packages/blocks/test/browser/blocks.test.tsx:75:  for (const demo of demos.PrimaryTemplate!) {
+packages/blocks/test/browser/blocks.test.tsx:121:    const demo = demos.PrimaryTemplate![0]!
+apps/docs/test/shell-data.test.ts:109:    expect(usage.PrimaryTemplate!.where).toEqual({ kind: 'page-template' })
+apps/docs/test/browser/component-page.test.tsx:433:  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 的联合类型写成 number | string', async ()
+apps/docs/test/browser/component-page.test.tsx:441:    const primary = await renderWithoutDemos('/components/PrimaryTemplate')
+apps/docs/test/browser/component-page.test.tsx:460:  it('有默认值的参数不标必填：PrimaryTemplate 的 header 有默认值 "standard"，虽然在 JSON Schema 的 required 里，调用方可�
+apps/docs/test/browser/component-page.test.tsx:461:    const screen = await renderWithoutDemos('/components/PrimaryTemplate')
+apps/docs/test/browser/component-page.test.tsx:471:  it('复制骨架（PrimaryTemplate，参数里有联合类型）：写进剪贴板的有参数表和 template 字段的真实写法，按钮提示�
+apps/docs/test/browser/component-page.test.tsx:473:    const screen = await renderWithoutDemos('/components/PrimaryTemplate')
+apps/docs/test/browser/component-page.test.tsx:482:    expect(text).not.toContain('"type": "PrimaryTemplate"')
+apps/docs/test/component-markdown.test.ts:168:  // 真实契约里 163 个 required 项有 72 个带默认值（PrimaryTemplate 的 header、ProductCard 的 layout……）
+apps/docs/test/component-markdown.test.ts:405:// 复制为 Markdown 是给 AI 看的：任何一个真实契约都不能拼不出来（评审 I2：PrimaryTemplate 的联合类型参数曾让它整个�
+apps/docs/test/component-markdown.test.ts:478:    expect(copies.get('PrimaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
+apps/export/test/export.test.ts:16:// 原为 2 MB，修复波首页迁到 PrimaryTemplate 后实测 2125 KB 超出旧预算）。
+tools/structure/test/status-pass.test.ts:66:  it('sanity：确实发现了楼层与骨架契约（含 PrimaryTemplate、SecondaryTemplate、SheetTemplate）', () => {
+tools/structure/test/status-pass.test.ts:68:    expect(blockContracts.map((c) => c.name)).toEqual(expect.arrayContaining(['PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']))
+== SecondaryTemplate
+packages/blocks/test/blocks.test.tsx:69:    expect(templates.secondary?.name).toBe('SecondaryTemplate')
+packages/blocks/test/blocks.test.tsx:73:  it('SecondaryTemplate 声明 back、cart、share 骨架事件', () => {
+packages/blocks/test/blocks.test.tsx:240:  it('SecondaryTemplate 的示例渲染出 data-ddmc-template="secondary"', () => {
+packages/blocks/test/blocks.test.tsx:241:    const list = demos.SecondaryTemplate
+packages/blocks/test/blocks.test.tsx:248:    const list = demos.SecondaryTemplate
+packages/blocks/test/node-safe-contracts.test.ts:62:          'SecondaryTemplate',
+packages/blocks/test/browser/blocks.test.tsx:84:  for (const demo of demos.SecondaryTemplate!) {
+packages/blocks/test/browser/blocks.test.tsx:135:    const demo = demos.SecondaryTemplate![0]!
+apps/docs/test/shell-data.test.ts:78:    expect((JSON.parse(usage.SecondaryTemplate!.snippet) as EntryLike).type).toBe('secondary')
+apps/docs/test/shell-data.test.ts:110:    expect(usage.SecondaryTemplate!.where).toEqual({ kind: 'page-template' })
+apps/docs/test/search-index.test.ts:13:    expect(docs.find((d) => d.href === '/components/SecondaryTemplate')?.group).toBe('block')
+apps/docs/test/browser/preview-rendering.test.tsx:154:    '骨架层（SecondaryTemplate）：预览 iframe 保持完整的设备高度（layout.screen.height），不按内容裁剪',
+apps/docs/test/browser/preview-rendering.test.tsx:157:        <MemoryRouter initialEntries={['/components/SecondaryTemplate']}>
+apps/docs/test/component-markdown.test.ts:222:      name: 'SecondaryTemplate',
+apps/docs/test/component-markdown.test.ts:230:    expect(md).not.toContain('"type": "SecondaryTemplate"')
+apps/docs/test/component-markdown.test.ts:250:    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true })
+apps/docs/test/component-markdown.test.ts:256:    const md = buildComponentMarkdown({ ...base, name: 'SecondaryTemplate', layer: 'block', isTemplate: true })
+apps/docs/test/component-markdown.test.ts:258:    expect(md).not.toContain('"type": "SecondaryTemplate"')
+apps/docs/test/component-markdown.test.ts:357:      name: 'SecondaryTemplate',
+apps/docs/test/component-markdown.test.ts:373:      "# 二级页（SecondaryTemplate）
+apps/docs/test/component-markdown.test.ts:479:    expect(copies.get('SecondaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
+tools/structure/test/status-pass.test.ts:66:  it('sanity：确实发现了楼层与骨架契约（含 PrimaryTemplate、SecondaryTemplate、SheetTemplate）', () => {
+tools/structure/test/status-pass.test.ts:68:    expect(blockContracts.map((c) => c.name)).toEqual(expect.arrayContaining(['PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']))
+== SheetTemplate
+packages/blocks/test/blocks.test.tsx:70:    expect(templates.sheet?.name).toBe('SheetTemplate')
+packages/blocks/test/blocks.test.tsx:257:  // SheetTemplate 不在这里用 renderToStaticMarkup 渲染：它内部是 ui 的 Sheet（antd-mobile Popup），
+packages/blocks/test/blocks.test.tsx:262:  it('SheetTemplate 只提供 content 插槽', () => {
+packages/blocks/test/node-safe-contracts.test.ts:63:          'SheetTemplate',
+packages/blocks/test/browser/blocks.test.tsx:93:  for (const demo of demos.SheetTemplate!) {
+packages/blocks/test/browser/blocks.test.tsx:149:    const demo = demos.SheetTemplate![0]!
+packages/page/test/manifest.test.ts:259:  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding、text.standard.14 只在 sheet.demos.tsx 的示例内容里
+packages/page/test/manifest.test.ts:263:    const sheet = blocksManifest.find((b) => b.name === 'SheetTemplate')
+apps/docs/test/shell-data.test.ts:103:  // SheetTemplate 只在浮层里用到。main 的修复波（§4.5）给分类、提单、订单详情、「我的」4 页也加了半屏浮层，页面按 id �
+apps/docs/test/shell-data.test.ts:105:  it('SheetTemplate 只在浮层里用到：记的是第一处（分类页）的 overlays.allCategories.template，不是页面顶层；页面自己的骨架与�
+apps/docs/test/shell-data.test.ts:107:    expect(usage.SheetTemplate!.file).toBe('content/pages/category/page.json')
+apps/docs/test/shell-data.test.ts:108:    expect(usage.SheetTemplate!.where).toEqual({ kind: 'overlay-template', overlay: 'allCategories' })
+apps/docs/test/browser/component-page.test.tsx:485:  // 评审 N1：SheetTemplate 只在浮层里用到，复制出去的说明要写 overlays.<名>.template，不能说成页面顶层的 template。
+apps/docs/test/browser/component-page.test.tsx:487:  it('复制浮层骨架（SheetTemplate）：说明写在 overlays.allCategories.template 里，不说页面顶层的 template', async () => {
+apps/docs/test/browser/component-page.test.tsx:489:    const screen = await renderWithoutDemos('/components/SheetTemplate')
+apps/docs/test/browser/component-page.test.tsx:498:    expect(text).not.toContain('"type": "SheetTemplate"')
+apps/docs/test/component-markdown.test.ts:234:  it('骨架的真实用例在浮层里（SheetTemplate）：说明它写在页面配置的 overlays.<名>.template 里，不说成页面顶层的 templat
+apps/docs/test/component-markdown.test.ts:237:      name: 'SheetTemplate',
+apps/docs/test/component-markdown.test.ts:246:    expect(md).not.toContain('"type": "SheetTemplate"')
+apps/docs/test/component-markdown.test.ts:457:  // 评审 N1：SheetTemplate 只在浮层里用到，说明曾对它也说「页面配置顶层的 template」，照着写会让整页变成浮层。
+apps/docs/test/component-markdown.test.ts:459:  // 在出处 page.json 里取出来，必须就是复制出去的那一段。SheetTemplate 的第一处用例是分类页的「全部分类」浮层
+apps/docs/test/component-markdown.test.ts:461:  it('骨架都拿得到真实用例，说明点名的位置上就是复制出去的那一段（页面自己的骨架写顶层 template，SheetTemplate �
+apps/docs/test/component-markdown.test.ts:480:    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.allCategories.template` 字段（浮层自己的骨架）里这样写：')
+apps/docs/test/component-markdown.test.ts:481:    expect(copies.get('SheetTemplate')).not.toContain('在页面配置顶层的 `template` 字段里这样写')
+tools/structure/test/status-pass.test.ts:66:  it('sanity：确实发现了楼层与骨架契约（含 PrimaryTemplate、SecondaryTemplate、SheetTemplate）', () => {
+tools/structure/test/status-pass.test.ts:68:    expect(blockContracts.map((c) => c.name)).toEqual(expect.arrayContaining(['PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']))
+
+### 7. 对照表各节的表格行号（阶段 4–5 对照表）与复验收逐行核对结果
+114: ### 2.6 ProductCard 商品卡片
+115: ### 2.6 ProductCard 商品卡片
+116: ### 2.6 ProductCard 商品卡片
+117: ### 2.6 ProductCard 商品卡片
+118: ### 2.6 ProductCard 商品卡片
+119: ### 2.6 ProductCard 商品卡片
+120: ### 2.6 ProductCard 商品卡片
+121: ### 2.6 ProductCard 商品卡片
+122: ### 2.6 ProductCard 商品卡片
+123: ### 2.6 ProductCard 商品卡片
+331: ### 3.13 CategoryHeader 分类页头部
+332: ### 3.13 CategoryHeader 分类页头部
+333: ### 3.13 CategoryHeader 分类页头部
+343: ### 3.14 CategoryView 分类双栏联动视图
+344: ### 3.14 CategoryView 分类双栏联动视图
+345: ### 3.14 CategoryView 分类双栏联动视图
+355: ### 3.15 CartHeader 购物车顶部栏
+356: ### 3.15 CartHeader 购物车顶部栏
+366: ### 3.16 CartItemGroup 购物车商品分组
+367: ### 3.16 CartItemGroup 购物车商品分组
+368: ### 3.16 CartItemGroup 购物车商品分组
+378: ### 3.17 CartSettleBar 购物车底部结算条
+379: ### 3.17 CartSettleBar 购物车底部结算条
+380: ### 3.17 CartSettleBar 购物车底部结算条
+390: ### 3.18 ProfileHeader 个人中心头部
+391: ### 3.18 ProfileHeader 个人中心头部
+392: ### 3.18 ProfileHeader 个人中心头部
+402: ### 3.19 ProfileOrderBelt 个人中心订单腰封
+403: ### 3.19 ProfileOrderBelt 个人中心订单腰封
+413: ### 3.20 ProfileServiceGrid 个人中心常用服务宫格
+423: ### 3.21 CheckoutAddressDelivery 提单地址与配送时段
+424: ### 3.21 CheckoutAddressDelivery 提单地址与配送时段
+434: ### 3.22 CheckoutPayBar 提单底部支付栏
+435: ### 3.22 CheckoutPayBar 提单底部支付栏
+445: ### 3.23 OrderTimeline 订单时效流水
+455: ### 3.24 PrimaryTemplate 一级页骨架模板
+456: ### 3.24 PrimaryTemplate 一级页骨架模板
+457: ### 3.24 PrimaryTemplate 一级页骨架模板
+section | rows | ok | partial | bad | noref | nofile
+2.1 SearchBar 搜索栏 | 10 | 9 | 1 | 0 | 0 | 0
+2.2 IconGrid 金刚位导航 | 10 | 8 | 2 | 0 | 0 | 0
+2.3 TodayFrenzy 今日疯抢 | 8 | 7 | 0 | 1 | 0 | 0
+2.4 DingdongFeatures 叮咚特色 | 5 | 4 | 0 | 1 | 0 | 0
+2.5 ProductInfoList 商品信息列表 | 6 | 6 | 0 | 0 | 0 | 0
+2.6 ProductCard 商品卡片 | 10 | 5 | 2 | 3 | 0 | 0
+2.7 IngredientBadge 配料标识 | 5 | 5 | 0 | 0 | 0 | 0
+2.8 MemberBadge 会员标识 | 6 | 5 | 1 | 0 | 0 | 0
+2.9 ModuleTitle 模块标题 | 3 | 2 | 0 | 1 | 0 | 0
+2.10 DividerTitle 分隔标题 | 5 | 5 | 0 | 0 | 0 | 0
+3.1 HomeHeader 首页顶部 | 4 | 3 | 0 | 1 | 0 | 0
+3.2 HomeBanner 首页横幅 | 4 | 4 | 0 | 0 | 0 | 0
+3.3 HomeIconGrid 首页金刚位楼层 | 3 | 2 | 0 | 1 | 0 | 0
+3.4 HomeTodayFrenzy 首页今日疯抢楼层 | 2 | 2 | 0 | 0 | 0 | 0
+3.5 HomeFeatures 首页叮咚特色楼层 | 2 | 2 | 0 | 0 | 0 | 0
+3.6 ProductWaterfall 双列商品瀑布流 | 3 | 3 | 0 | 0 | 0 | 0
+3.7 ReviewArea 商详评价区 | 3 | 1 | 0 | 2 | 0 | 0
+3.8 Faq 商详常见问题 | 3 | 2 | 0 | 1 | 0 | 0
+3.9 QualityTraceability 品控溯源 | 2 | 0 | 1 | 0 | 1 | 0
+3.10 SoulRecipe 灵魂菜谱 | 2 | 0 | 0 | 2 | 0 | 0
+3.11 IngredientNutrition 配料营养 | 2 | 1 | 0 | 1 | 0 | 0
+3.12 RichTextDetail 图文详情 | 3 | 3 | 0 | 0 | 0 | 0
+3.13 CategoryHeader 分类页头部 | 3 | 2 | 0 | 1 | 0 | 0
+3.14 CategoryView 分类双栏联动视图 | 3 | 0 | 0 | 3 | 0 | 0
+3.15 CartHeader 购物车顶部栏 | 2 | 0 | 0 | 2 | 0 | 0
+3.16 CartItemGroup 购物车商品分组 | 3 | 2 | 0 | 1 | 0 | 0
+3.17 CartSettleBar 购物车底部结算条 | 3 | 0 | 0 | 3 | 0 | 0
+3.18 ProfileHeader 个人中心头部 | 3 | 0 | 0 | 1 | 2 | 0
+3.19 ProfileOrderBelt 个人中心订单腰封 | 2 | 0 | 0 | 2 | 0 | 0
+3.20 ProfileServiceGrid 个人中心常用服务宫格 | 1 | 0 | 1 | 0 | 0 | 0
+3.21 CheckoutAddressDelivery 提单地址与配送时段 | 2 | 0 | 0 | 0 | 2 | 0
+3.22 CheckoutPayBar 提单底部支付栏 | 2 | 0 | 0 | 0 | 2 | 0
+3.23 OrderTimeline 订单时效流水 | 1 | 0 | 0 | 0 | 1 | 0
+3.24 PrimaryTemplate 一级页骨架模板 | 3 | 0 | 0 | 1 | 2 | 0
+TOTAL {'rows': 129, 'noref': 10, 'ok': 83, 'partial': 8, 'bad': 28, 'nofile': 0}
+# 结束：2026-10-01 00:13:50 CST
+exit=0

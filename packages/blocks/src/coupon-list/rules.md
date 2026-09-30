@@ -3,6 +3,15 @@
 参考：ddds `src/blocks/优惠券列表区/index.tsx`（Figma 专享券 25708:144209 / 可用优惠券
 25708:144220）。内部渲染 `@ddmc-ds/biz` 的 `CouponCard` 列表。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `claim`、`scopePress`，载荷都是 `{ couponId }`；`coupons[].type`、`coupons[].button` 是英文键；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；券的视觉由 CouponCard 负责；
+- (c) 示例：契约变体 2 个（member、available），示例 2 个（`coupon-list.demos.tsx:7`、`:31`），一一对应；
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:376`（claim 载荷）、`:393`（scopePress 载荷）；键盘测试：无；
+- 转为 stable 的条件：随 CouponCard 补逐项对照表；补键盘测试。
+
 ## 什么时候用
 
 优惠面板（`sheet` 浮层）里展示一组优惠券（会员专享券、可用优惠券等），`content` 插槽内使用。商详页

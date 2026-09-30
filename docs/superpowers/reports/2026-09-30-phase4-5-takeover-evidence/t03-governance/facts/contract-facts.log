@@ -1,0 +1,214 @@
+# 命令：pnpm --filter @ddmc-ds/structure exec tsx /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t03-contract-facts.mts /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 全部工作区改动（提交前））
+# 开始：2026-10-01 00:13:47 CST
+
+## Price（packages/biz/src/price）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、with-extra、integer
+  状态：（无）
+  回调：（无）
+  事件：（无）
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## MindBelt（packages/biz/src/mind-belt）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：onPress 无载荷
+  事件：（无）
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CouponCard（packages/biz/src/coupon-card）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：regular-use、regular-claim、member-use、member-expanded
+  状态：（无）
+  回调：onButtonPress 无载荷；onScopePress 无载荷
+  事件：（无）
+  枚举参数：type:enum(member|regular)；button:enum(use|claim|expand|none)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## AddToCartBar（packages/biz/src/add-to-cart-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、empty-cart、out-of-stock、favorited
+  状态：default、out-of-stock
+  回调：onAdd 无载荷；onCart 无载荷；onFavorite 无载荷；onAssistant 无载荷
+  事件：（无）
+  枚举参数：badge.type:enum(count|dot|text)；其中含中文取值：无
+  badge 类参数：badge.type:enum(count|dot|text)；badge.count:number；badge.max:number；badge.showZero:boolean；badge.text:string；disabled 参数：（无）
+## ProductGallery（packages/blocks/src/product-gallery）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、minimal
+  状态：（无）
+  回调：（无）
+  事件：anchorPress { anchor }；careGuidePress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## ProductSummary（packages/blocks/src/product-summary）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、minimal
+  状态：（无）
+  回调：（无）
+  事件：beltPress 无载荷；specPress { spec }
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：badge:string；disabled 参数：（无）
+## PromoBar（packages/blocks/src/promo-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：press 无载荷
+  枚举参数：rows.[].badge.style:enum(discount|surge|top)；rows.[].coupons.[].style:enum(gold|red)；其中含中文取值：无
+  badge 类参数：rows.[].badge.label:string；rows.[].badge.style:enum(discount|surge|top)；disabled 参数：（无）
+## ServiceBar（packages/blocks/src/service-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：press 无载荷
+  枚举参数：services.[].icon:enum(scale|shield)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## BottomActionBar（packages/blocks/src/bottom-action-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、out-of-stock
+  状态：（无）
+  回调：（无）
+  事件：add 无载荷；cart 无载荷；favorite 无载荷；assistant 无载荷
+  枚举参数：badge.type:enum(count|dot|text)；其中含中文取值：无
+  badge 类参数：badge.type:enum(count|dot|text)；badge.count:number；badge.max:number；badge.showZero:boolean；badge.text:string；disabled 参数：（无）
+## PriceEstimate（packages/blocks/src/price-estimate）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、multi
+  状态：（无）
+  回调：（无）
+  事件：（无）
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## PromoActivities（packages/blocks/src/promo-activities）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：viewAll 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：activities.[].badge:string；disabled 参数：（无）
+## CouponList（packages/blocks/src/coupon-list）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：member、available
+  状态：（无）
+  回调：（无）
+  事件：claim { couponId }；scopePress { couponId }
+  枚举参数：coupons.[].type:enum(member|regular)；coupons.[].button:enum(use|claim|expand|none)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CategoryHeader（packages/blocks/src/category-header）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：categorySelect { id, label }；searchPress 无载荷；allPress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CategoryView（packages/blocks/src/category-view）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：subCategoryChange { id, name }；subTagChange { tag }；sortChange { sort }；productPress { id, title }；cartAdd { id, title, price }
+  枚举参数：sort:enum(default|sales|price)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CartHeader（packages/blocks/src/cart-header）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、free
+  状态：（无）
+  回调：（无）
+  事件：sitePress { siteName }；addMorePress { neededAmount }
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CartItemGroup（packages/blocks/src/cart-item-group）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、with-expired
+  状态：（无）
+  回调：（无）
+  事件：itemCheck { id, checked }；itemQuantityChange { id, quantity }；itemPress { id }；clearExpired { count }
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CartSettleBar（packages/blocks/src/cart-settle-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、empty
+  状态：（无）
+  回调：（无）
+  事件：checkAll { checked }；settle { count, total }
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：disabled:boolean
+## ProfileHeader（packages/blocks/src/profile-header）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、regular、black-gold
+  状态：（无）
+  回调：（无）
+  事件：avatarPress { nickname }；settingsPress 无载荷；memberCardPress { memberType }
+  枚举参数：memberType:enum(regular|green-card|black-gold)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## ProfileOrderBelt（packages/blocks/src/profile-order-belt）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、empty-badge
+  状态：（无）
+  回调：（无）
+  事件：orderStatusPress { key, label }；allOrdersPress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：items.[].badge:number；disabled 参数：（无）
+## ProfileServiceGrid（packages/blocks/src/profile-service-grid）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default
+  状态：（无）
+  回调：（无）
+  事件：itemPress { id, label }
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CheckoutAddressDelivery（packages/blocks/src/checkout-address-delivery）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、empty-address
+  状态：（无）
+  回调：（无）
+  事件：addressPress 无载荷；deliveryTimePress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## CheckoutPayBar（packages/blocks/src/checkout-pay-bar）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：default、disabled
+  状态：（无）
+  回调：（无）
+  事件：payPress { amount }；detailPress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：disabled:boolean
+## OrderTimeline（packages/blocks/src/order-timeline）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：delivering、completed
+  状态：（无）
+  回调：（无）
+  事件：contactRider { phone }；statusDetailPress 无载荷
+  枚举参数：（无）；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+## PrimaryTemplate（packages/blocks/src/templates/primary）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：home、category、cart、mine
+  状态：（无）
+  回调：（无）
+  事件：tabChange { key }
+  枚举参数：header:enum(standard|immersive|none)；statusBarTheme:enum(light|dark)；activeTab:enum(home|category|eat|rank|cart|mine)；其中含中文取值：无
+  badge 类参数：cartBadge:union(number|string)；disabled 参数：（无）
+## SecondaryTemplate（packages/blocks/src/templates/secondary）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：immersive、standard、none
+  状态：（无）
+  回调：（无）
+  事件：back 无载荷；cart 无载荷；share 无载荷
+  枚举参数：header:enum(immersive|standard|none)；badge.type:enum(count|dot|text)；其中含中文取值：无
+  badge 类参数：badge.type:enum(count|dot|text)；badge.count:number；badge.max:number；badge.showZero:boolean；badge.text:string；disabled 参数：（无）
+## SheetTemplate（packages/blocks/src/templates/sheet）
+  现在 rules.md 有「## 组件状态：draft」：是
+  变体：auto、max85
+  状态：（无）
+  回调：（无）
+  事件：（无）
+  枚举参数：height:enum(auto|max85)；其中含中文取值：无
+  badge 类参数：（无）；disabled 参数：（无）
+# 结束：2026-10-01 00:13:50 CST
+exit=0

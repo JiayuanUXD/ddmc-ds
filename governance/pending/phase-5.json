@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "rules.p3r9Residual",
+      "phase": 5,
+      "kind": "rule",
+      "title": "P3-R9 残留：阶段 2 例外里的 #FFFFFF@0.5（Q5）",
+      "summary": "现状：governance/decisions/phase-2.json 的 exception.insufficient-attribution-evidence（最新决定：主会话（代为决定），accepted）仍列着 color #FFFFFF@0.5；设计系统已有同值的 product-card.out-of-stock-mask（rgba(255,255,255,0.5)），P3-R9 查明节点 22765:49778 是商品卡「缺货公告」遮罩。CLI 能追认/修改这条决定，但改不了它的取值清单。覆盖率只把最新决定为 accepted 的例外当作生效（tools/figma/src/coverage.ts 的 acceptedExceptionKeysFrom）；这个取值的普查样本只有数字节点 id，componentMap 归不到 product-card，目前靠这条例外算作已覆盖。设计负责人 2026-09-30 授权按推荐执行 A；接手 T3 执行前在内存里模拟（不写任何文件；脚本与输出见 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/）：改成 modified 后这条例外整条失效，#FFFFFF@0.5 与 #999999（「关联一级分类」楼层，与 P3-R9 无关）都变成未覆盖，总体覆盖率由 99.5%（1810/1819）降到 99.4%（1808/1819），与 D-4（接受 99.5%）冲突；而且之后 CLI 改不回来（该 id 既不在待确认列表里，最新决定也不再是代为决定）。所以没有执行，重新提请。选项：A 照原授权执行 pnpm governance resolve exception.insufficient-attribution-evidence --phase 2 --status modified，接受 99.4% 并同步更新 D-4 相关记录；A′ 用 --status accepted 追认这条例外，在 note 写明 #FFFFFF@0.5 已由 product-card.out-of-stock-mask 变量化（覆盖率不变，取值清单里仍有这个值）；B 给治理 CLI 加编辑取值清单的命令（另起任务）——单纯去掉这个值它会变成未覆盖，除非同时让 componentMap 把这条样本（frameName 是数字 id 22765:49778）归到 product-card；C 保持现状。建议：A′（只记录事实，不改覆盖率）；要让例外清单本身闭环选 B。决定前的做法：不执行上面任何一条 resolve；路线图写「未闭环」；不手改 JSON。",
+      "ref": "governance/decisions/phase-2.json"
+    }
+  ]
+}

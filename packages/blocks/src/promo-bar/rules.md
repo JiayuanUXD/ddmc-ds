@@ -2,6 +2,15 @@
 
 参考：ddds `src/blocks/促销栏/index.tsx`（Figma 25708:142974）。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `press`（无载荷）；`badge.style`（discount/surge/top）、`coupons[].style`（gold/red）都是英文键；`rows[].badge` 是行首 Tag，不是 CONVENTIONS §7 说的叠在图标上的角标；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」与「决策：五个标签/券改用 Tag……的像素差异」写了与 ddds 的差异（P3-R13）；阶段 3 任务 8 报告 `docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md` 有改用 Tag 前后的像素对比，不是逐项对照表；
+- (c) 示例：契约变体 1 个（default），示例 1 个（`promo-bar.demos.tsx:7`）；
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:313`（整卡 press）；另有卡片宽度用例 `:244`；键盘测试：无；
+- 转为 stable 的条件：补逐项对照表；补键盘测试。
+
 ## 什么时候用
 
 商品详情页首屏的促销信息卡（活动/领券/榜单等多行），`content` 插槽第三个楼层，整卡可点击查看详情。

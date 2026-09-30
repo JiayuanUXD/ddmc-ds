@@ -1,0 +1,8 @@
+# 命令：pnpm governance resolve rules.coverageAcceptance --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（同上 §1.1 D-4）：接受覆盖率 99.5%；只改正修复波记录 §5.8 的原因；不合并 wonderful-dijkstra 分支上的两条例外。
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
+# 开始：2026-10-01 00:01:14 CST
+
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.coverageAcceptance --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（同上 §1.1 D-4）：接受覆盖率 99.5%；只改正修复波记录 §5.8 的原因；不合并 wonderful-dijkstra 分支上的两条例外。'
+已记录 1 条决定（accepted）；还剩 7 条待确认。
+# 结束：2026-10-01 00:01:14 CST
+exit=0

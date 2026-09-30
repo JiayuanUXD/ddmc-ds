@@ -1,0 +1,1720 @@
+# 命令：pnpm --filter @ddmc-ds/structure exec vitest run test/status-pass.test.ts
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + 工作区里只加了新测试，实现与治理记录都还没改）
+# 开始：2026-09-30 23:57:07 CST
+
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure
+
+ ❯ test/status-pass.test.ts (89 tests | 26 failed) 17ms
+     × Price（draft）：rules.md 写明了 draft 原因 3ms
+     × MindBelt（draft）：rules.md 写明了 draft 原因 1ms
+     × CouponCard（draft）：rules.md 写明了 draft 原因 1ms
+     × AddToCartBar（draft）：rules.md 写明了 draft 原因 1ms
+     × ProductGallery（draft）：rules.md 写明了 draft 原因 1ms
+     × ProductSummary（draft）：rules.md 写明了 draft 原因 1ms
+     × PromoBar（draft）：rules.md 写明了 draft 原因 1ms
+     × ServiceBar（draft）：rules.md 写明了 draft 原因 0ms
+     × BottomActionBar（draft）：rules.md 写明了 draft 原因 0ms
+     × PriceEstimate（draft）：rules.md 写明了 draft 原因 0ms
+     × PromoActivities（draft）：rules.md 写明了 draft 原因 0ms
+     × CouponList（draft）：rules.md 写明了 draft 原因 0ms
+     × CategoryHeader（draft）：rules.md 写明了 draft 原因 0ms
+     × CategoryView（draft）：rules.md 写明了 draft 原因 0ms
+     × CartHeader（draft）：rules.md 写明了 draft 原因 0ms
+     × CartItemGroup（draft）：rules.md 写明了 draft 原因 0ms
+     × CartSettleBar（draft）：rules.md 写明了 draft 原因 0ms
+     × ProfileHeader（draft）：rules.md 写明了 draft 原因 0ms
+     × ProfileOrderBelt（draft）：rules.md 写明了 draft 原因 0ms
+     × ProfileServiceGrid（draft）：rules.md 写明了 draft 原因 0ms
+     × CheckoutAddressDelivery（draft）：rules.md 写明了 draft 原因 0ms
+     × CheckoutPayBar（draft）：rules.md 写明了 draft 原因 0ms
+     × OrderTimeline（draft）：rules.md 写明了 draft 原因 0ms
+     × PrimaryTemplate（draft）：rules.md 写明了 draft 原因 0ms
+     × SecondaryTemplate（draft）：rules.md 写明了 draft 原因 0ms
+     × SheetTemplate（draft）：rules.md 写明了 draft 原因 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：biz 契约的 status 与 rules.md 的说明一致 > Price（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz/src/price/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 价格（Price）使用规则\n\n## 什么时候用\n\n商品详情首屏…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 价格（Price）使用规则
++
++ ## 什么时候用
++
++ 商品详情首屏、价格明细等需要展示"¥ + 整数 + 小数 + 单位"的售价时使用。
++
++ ## 什么时候不用
++
++ - 商品卡片内的价格 → 由 `商品卡片`（尚未迁移）内部渲染
++ - 今日疯抢场次价 → 用 `疯抢价标签`（尚未迁移）
++ - 尝鲜价/补贴价等文字价 → 用 `价格文字标签`（尚未迁移）
++
++ ## 拆分规则（迁移自 ddds，逐字保留）
++
++ `value` 按第一个 `.` 拆分：
++
++ - 整数部分 = 点之前的子串（没有点则整串都是整数部分）
++ - 小数部分 = 从点开始（**含这个点**）到末尾的子串；不补零、不截断
++
++ 示例（`splitPrice` 的实际行为，也是本组件渲染前调用的函数）：
++
++ | 输入 | 整数 | 小数 |
++ |------|------|------|
++ | `"38.76"` | `"38"` | `".76"` |
++ | `"9.9"` | `"9"` | `".9"` |
++ | `"5"` | `"5"` | `""`（不渲染小数 span） |
++
++ 注意任务简报里"`3.5` → `3` 与 `.50`"只是示意；ddds 的真实实现不补零，`3.5` 拆完是 `"3"` 与 `".5"`，本组件以 ddds 为准。
++
++ ## 变体选择
++
++ | 场景 | 用法 |
++ |------|------|
++ | 商详首屏售价 | 默认（大号），`unit` 必传 |
++ | 需要展示折算单价 | 传 `extra`，如 `"约¥33.5/500g"` |
++
++ ## 关键 Props
++
++ - `value`：字符串，组件内部按小数点拆分，调用方不要自己拆
++ - `extra`：灰色附加信息，只放一段文字
++
++ ## 视觉规范
++
++ - 整数、小数、¥ 符号统一用 `text.price.*`（`font.family.price` 字族）与 `color.price.default`（红色）
++ - 单位、附加信息用 `text.standard.14` 与 `color.text.tertiary`（灰色），底部对齐整数基线
++
++ ## 常见误用
++
++ - 把 "¥" 放进 `value` 字符串 → 会显示两个 ¥
++ - 用本组件展示划线原价 → 划线价不属于本组件
++
++ ## 可替代组件
++
++ `价格文字标签`、`疯抢价标签`（均尚未迁移）
++
++ ## 示例
++
++ ```tsx
++ import { Price } from '@ddmc-ds/biz'
++
++ <Price value="38.76" unit="/份" extra="约¥33.5/500g" />
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：biz 契约的 status 与 rules.md 的说明一致 > MindBelt（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz/src/mind-belt/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 心智腰封（MindBelt）使用规则\n\n## 什么时候用\n\n商…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 心智腰封（MindBelt）使用规则
++
++ ## 什么时候用
++
++ 商品详情首屏信息卡顶部，展示"品质之爱"心智及对应专区入口时使用。
++
++ ## 什么时候不用
++
++ - 首页的叮咚特色楼层 → 用 `叮咚特色`（尚未迁移）
++ - 非心智类的活动横幅 → 不用本组件
++
++ ## 变体选择
++
++ | 场景 | 用法 |
++ |------|------|
++ | 商品属于某心智专区 | 传 `label` 为专区名（如 "有机汇"） |
++
++ ## 关键 Props
++
++ - `label`：专区名，点击整个右侧区域触发 `onPress`
++
++ ## 视觉规范
++
++ - 高度固定 52px（`mind-belt.height` 组件值，不在通用 dimension 阶梯里）
++ - 顶部圆角复用 `radius.card`（12px），与下方紧贴的信息卡圆角一致
++ - 背景与左侧 logo 是两张迁移自 ddds 的资源图（`assets/bg.svg`、`assets/logo.svg`），不是可替换的设计变量
++ - 右侧文字用 `text.standard.12`、颜色 `color.text.inverse`（反白）
++
++ ## 常见误用
++
++ - 放在卡片中间 → 只能作为首屏信息卡的顶边，下方紧贴白色卡片
++ - 自己再包一层圆角/裁切 → 组件已经处理好顶部圆角与溢出裁切
++
++ ## 可替代组件
++
++ `叮咚特色`（首页品质之爱楼层，尚未迁移）
++
++ ## 示例
++
++ ```tsx
++ import { MindBelt } from '@ddmc-ds/biz'
++
++ <MindBelt label="有机汇" onPress={goZone} />
++ ```
++
++ ## 触控热区
++
++ 右侧入口视觉约 49×14，贴在 52px 高、`overflow-hidden` 的腰封右上角，下沿又被上叠的信息卡盖住。纵向扩到 44px 会被裁掉或点到标题（CONVENTIONS §8.4），所以不挂 `hit-area-*`。横向已经超过 44px。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：biz 契约的 status 与 rules.md 的说明一致 > CouponCard（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz/src/coupon-card/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 优惠券卡片（CouponCard）使用规则\n\n## 什么时候用\n…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 优惠券卡片（CouponCard）使用规则
++
++ ## 什么时候用
++
++ 优惠面板、优惠券列表等展示一张可领取/可使用的优惠券时使用。
++
++ ## 什么时候不用
++
++ - 商品卡片上的"满30减2"小标签 → 用 `标签`（尚未迁移）
++ - 结算页的优惠抵扣行 → 用价格明细行
++
++ ## 变体选择
++
++ | 场景 | type | button |
++ |------|------|--------|
++ | 绿卡会员专享券，已领取 | `member`（金色） | `use`；可膨胀时 `expand` |
++ | 普通券已领取 | `regular`（红色，默认） | `use`（默认） |
++ | 普通券待领取 | `regular` | `claim` |
++
++ ## 关键 Props
++
++ - `amount`：面额数字，不要自己带 ¥（组件已渲染）
++ - `remainingHint`：临期提醒（如 "剩 3 天"），红色显示在有效期前
++ - `expanded`：左上角"已膨胀"印章，仅会员券使用
++ - `scope`：传入时该行可点击，触发 `onScopePress`；不传则不渲染这一行
++ - "使用范围"行与右侧按钮都用 `Pressable`（原生 `<button>`），键盘 Tab 能聚焦、Enter/Space 能触发，
++   不是手写 `role="button"` 的 div
++
++ ## 决策：两处布局细节做了简化（fix round 1 复核后维持）
++
++ 对照 ddds 源码，以下两处细节仍然是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
++
++ 1. **"使用范围"分隔线不延伸到按钮下方**：ddds 用负外边距（`mr-[-69px]` + `pr-[78px]`）让分隔线
++    视觉上延伸到按钮列下面；`69`/`78` 都不在 `dimension` 阶梯里，且这只影响分隔线右端在按钮下方
++    露出的几像素。本组件用信息列（`flex-1`）与按钮列（`shrink-0`）两个普通 flex 兄弟节点，分隔线
++    在信息列边界处结束。
++ 2. **"立即领取"按钮不固定 `w-[69px]`**：同样是因为不需要跟第 1 条的负外边距布局对齐，
++    改为跟"去使用""立即膨胀"一样按内容撑开宽度。
++
++ 如果后续设计明确要求这两处必须像素级还原，应先在 `packages/tokens/src/component/coupon-card.json`
++ 补充对应的组件值，而不是在组件里写死数值。
++
++ ## 视觉规范（含 fix round 1 补齐的三处还原）
++
++ - 会员券（金色系）与普通券（红色系）的描边、分隔线、背景渐变、按钮渐变全部来自
++   `packages/tokens/src/component/coupon-card.json` 登记的组件值，具体取值与登记理由见该文件
++ - 渐变已还原 ddds 原始的斜向角度与真实色标位置（`member-bg`/`regular-bg` 的 -1.07deg/-0.91deg、
++   `member-button-bg` 的 92.53deg、`cta-bg`/`expand-bg` 的 -70.14deg/-70.66deg），
++   不再统一按构建默认的 90deg 简化，具体取值见 `packages/tokens/src/component/coupon-card.json`
++ - 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸
++ - **卡片/信息区最小高度**：面额区与信息区外层都引用 `coupon-card.panel-min-height`（99px），信息区
++   里标题/剩余提示/说明这一段（不含"使用范围"）引用 `coupon-card.content-min-height`（71px），
++   两层嵌套结构与 ddds 一致，保证有无"使用范围"/"说明"的卡片在列表里高度一致
++ - **"已膨胀"印章旋转**：`coupon-card.stamp-rotation` 登记为不带单位的 `number`（-18.5，DTCG 没有
++   角度 `$type`），组件里用 `rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))` 换算成角度，
++   参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
++ - **"立即膨胀"按钮的箭头贴图**：`assets/expand-arrow.svg`（迁移自 ddds `assets/膨胀箭头.svg`），
++   尺寸/偏移登记为 `coupon-card.expand-arrow-{width,height,left}`，按钮固定高度
++   `coupon-card.expand-height`（26px，其余两个按钮由内边距撑开）
++
++ ## 常见误用
++
++ - 普通券传 `memberBadge` → 绿卡角标只用于会员券
++ - `amount` 里带 "¥" → 组件已经渲染 ¥
++ - 需要"去使用"以外的按钮态时忘记传 `button` → 默认是 `use`
++
++ ## 可替代组件
++
++ 无
++
++ ## 示例
++
++ ```tsx
++ import { CouponCard } from '@ddmc-ds/biz'
++
++ <CouponCard
++   type="member"
++   amount="8"
++   threshold="满 55 元使用"
++   title="正大品牌会员券"
++   memberBadge
++   expiry="有效期至 2026-08-31 23:59"
++   note="已膨胀"
++   expanded
++   scope="限指定商品可用"
++   onButtonPress={useCoupon}
++   onScopePress={showScope}
++ />
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：biz 契约的 status 与 rules.md 的说明一致 > AddToCartBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz/src/add-to-cart-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 加购栏（AddToCartBar）使用规则\n\n## 什么时候用\n…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 加购栏（AddToCartBar）使用规则
++
++ ## 什么时候用
++
++ 商品详情页底部固定操作栏：购物车 / 收藏 / AI 助手入口 + 加入购物车主按钮。
++
++ ## 什么时候不用
++
++ - 购物车页底部结算 → 结算栏（尚未迁移）
++ - 提单页底部支付 → 支付栏（尚未迁移）
++ - 商品卡片上的加购 → 用 `购物车按钮`（尚未迁移）
++
++ ## 变体选择
++
++ | 场景 | 用法 |
++ |------|------|
++ | 正常可售 | 默认 |
++ | 缺货 | `outOfStock` |
++ | 已收藏 | `favorited` |
++
++ ## 关键 Props
++
++ - `badge`：可选，Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`，CONVENTIONS.md §7，与 `CartButton`/`NavBar`/`TabBar` 统一）；不传不显示徽标（原名 `cartCount`，number，必传）
++ - `outOfStock`：加购按钮变为 `Button` 的 `disabled` 态（置灰、不触发 `onAdd`），文案变为"到货提醒"
++ - `favorited`：收藏图标的选中态（见下方"决策"）
++ - 主按钮内部使用 `<Button size="xlarge" fullWidth>`，不要再包一层按钮
++
++ ## 决策：`outOfStock` 复用 `Button` 的 `disabled`，不 fork Button
++
++ ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺货"只是一个建议用法（调用方自己传 `按钮文案="到货提醒"`）。本次接口要求 `outOfStock` 是会真正禁用按钮的 prop（缺货时置灰、不触发 `onAdd`）。`Button` 现有的 `disabled` 态（置灰 + 不触发 `onPress`）已经能表达这个需求，本组件直接把 `outOfStock` 转发为 `<Button disabled={outOfStock}>`，不需要新建或改造 `Button`。
++
++ ## 决策：`favorited` 的视觉——切换图标颜色，不是切换图标
++
++ `Icon` 目前只有一个 "Star" 图标（没有描边/填充两种状态的星形变体），ddds 原始的 `加购栏` 也没有 `favorited` 这个 prop。本组件把 `favorited=true` 表现为图标颜色从 `icon-primary` 切换为 `text-price`（价格红），未收藏为默认的深色描边星形。如果后续设计确认需要一个真正的"实心星"图标，应该给 `Icon` 补充对应的图标资源，而不是在本组件里内联一个自定义 SVG。
++
++ ## 决策：购物车数量徽标用 `Badge`，不描边（阶段 3 任务 5）
++
++ ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" 尺寸="小" count={购物车badge} />`，没有传"描边"），本组件的购物车角标现在改为 `<Badge type={badge.type ?? 'count'} size="small" count={badge.count} ... />`（不传 `bordered`，默认 `false`）——与 ddds 完全一致地复用同一个组件，不再是本组件自己内联实现的 `CartBadge`。这与 `packages/ui/src/nav-bar` 的购物车角标（`bordered` 传 `true`，额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
++
++ ## 视觉规范
++
++ - 三个图标入口间距 18px，图标尺寸均为 24px；三个图标入口都用 `Pressable`（原生 `<button>`），
++   键盘 Tab 能依次聚焦、Enter/Space 能触发，不是手写 `role="button"` 的 span
++ - 顶部 0.5px 分隔线，颜色 `color.border.subtle`
++ - 购物车数量徽标文字用 `add-to-cart-bar.badge-text`（10px/12px medium，语义层没有这个尺寸的 medium 变体）
++ - AI 提示条文字用 `add-to-cart-bar.ai-badge-text`（9px/10px medium，同样语义层没有对应变体）
++ - AI 提示条圆角是非对称的：右上/左上/右下三个角用 `add-to-cart-bar.ai-badge-radius`（7px），左下角
++   沿用已有的 `radius.2`——朝 AI 图标一侧做出"对话气泡"尖角，与 ddds 一致
++
++ ## 常见误用
++
++ - 放在页面内容中间 → 只用于二级页骨架的"底部固定栏"
++ - 与底部导航同时出现 → 二级页没有底部导航
++ - 自己再包一层判断"缺货就不渲染按钮点击" → `outOfStock` 已经通过 `Button` 的 `disabled` 处理，`onAdd` 不会被触发
++
++ ## 可替代组件
++
++ | 场景 | 替代组件 |
++ |------|---------|
++ | 只需要一个主操作 | `Button`（尚未有 biz 层壳） |
++ | 商品卡片右下角加购 | `购物车按钮`（尚未迁移） |
++
++ ## 示例
++
++ ```tsx
++ import { AddToCartBar } from '@ddmc-ds/biz'
++
++ <AddToCartBar badge={{ count: 2 }} onAdd={addToCart} onCart={openCart} onFavorite={toggleFavorite} onAssistant={openAssistant} />
++
++ // 缺货
++ <AddToCartBar outOfStock onAdd={addToCart} />
++ ```
++
++ ## 触控热区
++
++ 三个 24px 图标入口相邻（间距 `gap-18`），对称扩到 44px 会互相重叠（CONVENTIONS §8.3）。
++
++ - 购物车：`hit-area-min-s`，只往左扩，命中盒 44×44。
++ - AI 助手：`hit-area-min-e`，只往右扩，命中盒 44×44。
++ - 收藏：夹在中间，横向扩出会压到两侧图标。只用 `hit-area-min-y`，视觉 24×24，纵向命中高 44。探针见 `packages/blocks/test/browser/touch-targets.test.tsx`。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ProductGallery（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/product-gallery/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 商品主图区（ProductGallery）使用规则\n\n参考：ddd…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 商品主图区（ProductGallery）使用规则
++
++ 参考：ddds `src/blocks/商品主图区/index.tsx`（Figma 主图 25708:142881、主图导航 25708:142884）。
++
++ ## 什么时候用
++
++ 商品详情页首屏顶部的主图区域，`content` 插槽的第一个楼层。
++
++ ## Props 与期望的 mock 路径
++
++ | Prop | 类型 | 期望的 mock 路径 | 说明 |
++ |------|------|------|------|
++ | `images` | `string[]`（必填，至少 1 张） | `product.gallery.images` | 商品主图列表（URL）；当前只展示 `images[0]`，其余留待后续阶段实现轮播/`$asset` 解析 |
++ | `totalCount` | `number`（可选） | `product.gallery.totalCount` | 选中「图片」锚点时显示"图片1/总数" |
++ | `anchors` | `{ label: string; active?: boolean }[]`（默认 `[]`） | `product.gallery.anchors` | 主图右下角媒体分类胶囊 |
++ | `careGuide` | `string`（可选） | `product.gallery.careGuide` | 养护手册入口文案 |
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `anchorPress` | `{ anchor: string }` | 点击某个锚点，`anchor` 为该锚点的 `label` |
++ | `careGuidePress` | 无 | 点击养护手册入口 |
++
++ ## 决策：`anchors` 用对象数组，不用 ddds 的"字符串数组 + 硬编码选中判断"
++
++ ddds 的 `锚点: z.array(z.string())` 是纯字符串数组，选中态靠组件内部硬编码比较 `a === '图片'`
++ 判断——这个写法把"哪个锚点是选中态"这一页面数据钉死在组件代码里的一个中文字面量上，翻译成英文标识符
++ 后这个硬编码比较会更脆弱（要求调用方的锚点文案必须精确等于某个约定好的英文词）。新实现把"是否选中"
++ 做成每个锚点自己的 `active` 字段，数据驱动，不依赖锚点文字的具体取值。
++
++ ## 视觉简化
++
++ - **主图压暗渐变**：ddds 用两条独立的斜向渐变叠加（178.04deg 与 176.21deg，各自两个停靠点）。
++   新实现合并成一条竖直四段渐变（`product-gallery.scrim-top`/`scrim-bottom` 两个组件值），视觉效果
++   等价（顶部压暗、中段透明、底部再压暗，保证锚点胶囊贴在浅色照片上时仍可读），颜色/渐隐条带高度
++   全部来自设计变量。裁切百分比（`top: -26.08%`、`height: 136.85%`）与 ddds 完全一致——
++   `pnpm lint:tokens` 的 `allowPercentages` 配置允许百分比，不需要简化这部分。
++ - 选中锚点的"胶囊里再嵌一层胶囊"效果做了简化：不再精确还原 ddds 内层胶囊的独立内边距/圆角层级，
++   改为选中态直接在同一个 `Pressable` 上应用背景色（`product-gallery.pill-selected-bg`）+ 胶囊圆角，
++   视觉上仍是"选中项有一个更深的胶囊底"，只是实现更直接。
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.ProductGallery.render(
++   { images: [mainPhoto], totalCount: 6, anchors: [{ label: '图片', active: true }, { label: '视频' }], careGuide: '养护手册' },
++   demoBlockContext('gallery-1'),
++ )
++ ```
++
++ ## 触控热区
++
++ 锚点胶囊同一行、间距 9px，横向扩到 44px 会重叠（CONVENTIONS §8.3）。用 `hit-area-min-y` 只加高，视觉宽可以小于 44px。纵向命中高 44px。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ProductSummary（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/product-summary/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 首屏信息区（ProductSummary）使用规则\n\n参考：ddd…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 首屏信息区（ProductSummary）使用规则
++
++ 参考：ddds `src/blocks/首屏信息区/index.tsx`（Figma 首屏模块+心智腰封 25708:142904）。内部复用
++ `@ddmc-ds/biz` 的 `MindBelt`（心智腰封）与 `Price`（价格），以及 `@ddmc-ds/ui` 的 `Tag`（角标/时令标签）。
++
++ ## 什么时候用
++
++ 商品详情页首屏的心智腰封 + 白色信息卡，紧跟在 `ProductGallery` 之后，`content` 插槽第二个楼层。
++
++ ## Props 与期望的 mock 路径
++
++ 全部路径以 `product.summary.*` 为前缀（`product.json` 内按楼层分区，`gallery`/`summary` 两段）：
++
++ | Prop | 类型 | mock 路径 | 说明 |
++ |------|------|------|------|
++ | `beltLabel` | `string`（必填） | `product.summary.beltLabel` | 传给 `MindBelt` 的 `label` |
++ | `relatedSpecs` | `{ name; image?; selected? }[]`（默认 `[]`） | `product.summary.relatedSpecs` | 横向滚动规格胶囊；无 `image` 时显示默认圆形占位图标 |
++ | `price` | `string`（必填） | `product.summary.price` | 传给 `Price` 的 `value` |
++ | `unit` | `string`（必填） | `product.summary.unit` | 传给 `Price` 的 `unit` |
++ | `extraPrice` | `string`（可选） | `product.summary.extraPrice` | 传给 `Price` 的 `extra` |
++ | `badge` | `string`（可选） | `product.summary.badge` | 价格行右侧营销角标，用 `Tag variant="outline" color="red" size="18"` |
++ | `seasonalTag` | `string`（可选） | `product.summary.seasonalTag` | 标题前实心标签，用 `Tag variant="solid" color="green" size="18"` |
++ | `title` | `string`（必填） | `product.summary.title` | 商品标题 |
++ | `sellingPoint` | `string`（可选） | `product.summary.sellingPoint` | 卖点文案 |
++ | `harvestDate` | `string`（可选） | `product.summary.harvestDate` | 采摘信息小胶囊 |
++ | `expiryDate` | `string`（可选） | `product.summary.expiryDate` | 保质期信息小胶囊 |
++ | `attributes` | `{ value; name }[]`（默认 `[]`） | `product.summary.attributes` | 基础信息泳道（产地/推荐理由等） |
++ | `sincerityCard` | `string`（可选） | `product.summary.sincerityCard` | 真诚卡文案 |
++ | `sincerityCardHighlight` | `string`（可选） | `product.summary.sincerityCardHighlight` | 真诚卡文案中需要绿色强调的子串 |
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与 ddds `点击腰封` 对应 |
++ | `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与 ddds `点击规格`（载荷 `{ 名称 }`）对应 |
++
++ fix round 1 之前的版本认为任务书事件清单未列出 `ProductSummary` 就是有意省略，因此没有给规格胶囊/
++ 心智腰封接事件——复核认定这是遗漏（ddds 原实现就有这两个事件），已按 ddds 补齐并接线：规格胶囊
++ （已经是 `Pressable`）现在真正调用 `onPress`；`MindBelt` 传入 `onPress={() => ctx.emit('beltPress')}`。
++
++ ## 视觉简化
++
++ - **规格默认头像**：ddds 用两张叠放的 SVG（白色描边圆「规格图-底」+ 灰色图标「规格图-图标」）。
++   新实现只保留图标 SVG（`assets/spec-avatar-icon.svg`），白色圆形底改用 `bg-card + rounded-full`
++   画出（`product-summary.spec-avatar-size` 组件值控制直径），视觉等价，少一个资源文件。
++ - **真诚卡文案行高**：ddds 是 14px/22px；语义层最接近的 `text.paragraph.14` 是 14px/18px。
++   为保持像素级还原，登记了组件值 `product-summary.sincerity-card-text`（14/22 regular）而不是
++   直接复用语义值——细节见该 token 的 `$description`。
++ - 其余数值（真诚卡区域"40 高"、基础信息泳道"66 高"、规格胶囊"33 高"、默认头像"29 直径"、
++   右侧渐隐"43 宽"）均已通过组件值或既有设计变量还原，没有丢失。
++
++ ## 常见误用
++
++ - 把 `ProductSummary` 放进 `footer` 插槽 → 只放 `content`
++ - 自己再包一层判断"没有真诚卡就不渲染卡片区域" → 组件内部已按 `sincerityCard` 是否存在条件渲染
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.ProductSummary.render(
++   { beltLabel: '有机汇', price: '38.76', unit: '/份', title: '有机白萝卜 500g/份', relatedSpecs: [], attributes: [] },
++   demoBlockContext('summary-1'),
++ )
++ ```
++
++ ## 触控热区
++
++ 规格胶囊在 `overflow-x-auto` 行里，腰封「有机汇」在 `overflow-hidden` 的 52px 腰封内，下沿又被上叠的信息卡盖住。纵向扩到 44px 会被裁掉或点到标题（CONVENTIONS §8.4）。这两类目标保持视觉高度（胶囊约 14–33px，腰封入口约 14px），横向都超过 44px。探针见 `touch-targets.test.tsx`。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > PromoBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/promo-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 促销栏（PromoBar）使用规则\n\n参考：ddds `src/b…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 促销栏（PromoBar）使用规则
++
++ 参考：ddds `src/blocks/促销栏/index.tsx`（Figma 25708:142974）。
++
++ ## 什么时候用
++
++ 商品详情页首屏的促销信息卡（活动/领券/榜单等多行），`content` 插槽第三个楼层，整卡可点击查看详情。
++
++ ## Props 与期望的 mock 路径
++
++ | Prop | 类型 | mock 路径 | 说明 |
++ |------|------|------|------|
++ | `rows` | `Row[]`（必填） | `promo.rows` | 每行一条促销信息 |
++
++ `Row` 形状：
++
++ | 字段 | 类型 | 说明 |
++ |------|------|------|
++ | `title` | `string` | 行标题，如"活动""领券""榜单" |
++ | `badge` | `{ label; style: 'discount' \| 'surge' \| 'top' }`（可选） | 行首标签 |
++ | `text` | `string`（可选） | 行文案 |
++ | `coupons` | `{ label; style: 'gold' \| 'red' }[]`（默认 `[]`） | 券列表 |
++
++ `badge.style`：
++
++ | 场景 | style | 说明 |
++ |------|------|------|
++ | 满折/多件优惠 | `discount` | 红底白字实心标签 |
++ | 膨胀/加价购类活动 | `surge` | 金色渐变标签；**`label` 需自带"膨胀 "前缀**（如`"膨胀 最高至8元"`），组件不再像 ddds 那样在代码里硬编码"膨胀"两个字 |
++ | 榜单 | `top` | 金色渐变标签，通常 `label` 就是"TOP" |
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `press` | 无 | 点击整卡（不是某一行），与 ddds 一致 |
++
++ ## 决策：`coupons[].style` 固定为对象形式，不做 ddds 的"字符串 = 红色券"简写
++
++ ddds 的券字段是 `z.union([z.string(), z.object({文字,样式})])`，字符串简写默认红色券。新实现统一用
++ 对象形式（`{ label, style }`，`style` 默认 `'red'`），去掉联合类型简写，契约更简单、mock 数据更规整。
++
++ ## 视觉简化
++
++ - **"膨胀"标签**：ddds 用金色渐变底 + 斜体粗体艺术字 + 火焰形箭头贴图（`clip-path` 绘制）。
++   新实现简化为纯色渐变胶囊（`promo-bar.surge-bg` 组件值）+ 常规字重文字，去掉火焰箭头装饰图形——
++   这是一段纯装饰性图形，且需要多个百分比坐标点才能用 `clip-path` 还原，性价比低。
++   "膨胀"两个字本身通过 `label` 传入（见上面的决策），不再是组件内置的硬编码图形文字。
++ - **"TOP"/"膨胀"标签文字**：ddds 是斜体+粗体。新实现统一用常规字重、非斜体的 `type-standard-12`/
++   `type-standard-11`——语义层没有 11/12px 的 medium 字重变体，新增专属组件值的收益太小（只影响
++   两个小标签的装饰性字重），予以简化。
++ - **渐变方向**：`surge-bg`/`top-tag-bg` 已还原 ddds 原始的 180deg（竖直）角度与真实色标位置
++   （见 `packages/tokens/src/component/promo-bar.json`），不再统一按构建默认的 90deg 简化。
++
++ ## 决策：五个标签/券改用 `Tag`（任务 8 裁决 3）后与手写实现的像素差异
++
++ 任务 8 之前，"满折"/"膨胀"/"TOP"/两个优惠券都是本文件手写的 `<span>`（各自拼 `rounded-2`/`px-4`/
++ 文字类名 + 内联 `background`/`border`）。任务 8 把它们全部换成 `<Tag tone={...} gradient={...}
++ size="18">`（`Tag` 的自定义色调/渐变扩展，见 `tag/rules.md`），颜色/渐变逐一对应，但**结构性数值
++ （圆角、水平内边距、部分标签的字号）跟原手写值不完全相等**，原因是 `Tag` 的 `size` 阶梯是它自己
++ Figma 组件的尺寸变体（`28`/`24`/`18`/`14` 各自绑定一套固定的 padding/radius/字号），不是为促销栏
++ 这一个楼层单独定制的：
++
++ | 属性 | 原手写值 | `Tag size="18"` | 差异 |
++ |------|------|------|------|
++ | 高度 | `18px`（`size.18`，显式 `height`） | `18px`（`lineHeight 14 + paddingY 2×2` 算出） | 两者结果相等，无差异 |
++ | 圆角 | `rounded-2`（`radius.2` = 2px） | `radius.3` = 3px | +1px |
++ | 水平内边距 | `px-4`（`space.4` = 4px） | `space.6` = 6px | +2px（每侧） |
++ | 字号（满折/TOP/两个券） | `type-standard-12`（12px） | `type-standard-11`（11px，`Tag size="18"` 固定绑定） | -1px |
++ | 字号（膨胀） | `type-standard-11`（11px） | `type-standard-11`（11px） | 相等，无差异 |
++
++ `Tag` 没有一档 `size` 同时满足"18px 高度 + 2px 圆角 + 4px 内边距 + 12px 字号"——这四个数字凑不出
++ `Tag` 自己 Figma 组件的任何一个尺寸变体。这不是需要修的 bug，有两条独立的路都不走，理由并不相同
++ （fix round 1 #4，ruling P3-R13，controller 更正）：
++
++ - **不新增一档 `size`，理由是 Figma 溯源性，不是"加了会破坏基准图"**：ddds `标签/rules.md:33-40`
++   明确定义了 `Tag`（标签）恰好 4 档尺寸——`28`/`24`/`18`/`14`，每一档都 1:1 对应 Figma 组件的一个
++   真实尺寸变体（见该文件"尺寸"小节的对照表）。促销栏这里的旧手写值（内边距 4、圆角 2、字号 12）
++   从一开始就不是这 4 个官方变体中的任何一个——它是阶段 1 手写实现时自造的一次性数值，不是"曾经
++   存在、现在弄丢了"的第 5 个 Figma 变体。给 `Tag` 加一档新尺寸本身是纯增量操作，不会动到、也不会
++   改变现有 4 档的行为，*不会*让 `Tag` 已有的基准图发生任何变化——真正的理由是：新增一档只为了凑
++   这组从来没有 Figma 出处的数字，会破坏"`Tag` 的每一档尺寸都对应一个真实 Figma 变体"这个约定本身，
++   以后任何想复用 `Tag` 又数值对不上的楼层都能以同样的理由再造一档，`size` 阶梯会失去它本该有的
++   溯源意义。
++ - **不修改 `Tag` 现有 `size="18"` 的 padding/radius/字号**：这条的理由才是基准图——`size="18"` 是
++   `Tag` 自己已经登记、已经有截图基准的尺寸变体，改它的数值会直接改变 `Tag` 自己的基准图（`tag-*`
++   系列 8 张），违反"既有 `Tag` 基准图不应变化"的约束，与是否有 Figma 出处无关。
++
++ 两条理由都成立，因此选择接受这个小的、有据可查的像素差异，而不是新增一档 `Tag` 尺寸或改动 `Tag`
++ 现有尺寸。
++
++ **实测影响**：`promo-bar-default` 截图基准的 2542 个像素（约 6%）随之改变，肉眼可见但不明显——
++ 标签整体略宽（内边距 +2px/侧）、圆角略更圆（+1px）、"满折"/"TOP"/两个优惠券的文字略小
++ （-1px，"膨胀"不受影响）；已更新该基准图，任务报告里有放大前后对比图。`template-secondary-*`
++ （把促销栏拼进商详首屏整页的模板示例）截图基准**没有变化**——同样的差异按比例落在整页截图里，
++ 没有超出截图比对工具的容差。
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.PromoBar.render(
++   { rows: [{ title: '活动', badge: { label: '满折', style: 'discount' }, text: '第2件立享7.5折', coupons: [] }] },
++   demoBlockContext('promo-1'),
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ServiceBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/service-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 服务栏（ServiceBar）使用规则\n\n参考：ddds `src…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 服务栏（ServiceBar）使用规则
++
++ 参考：ddds `src/blocks/服务栏/index.tsx`（Figma 25708:143012）。
++
++ ## 什么时候用
++
++ 商品详情页首屏的服务信息卡（配送/资质/服务三行），`content` 插槽第四个楼层，整卡可点击查看详情。
++
++ ## Props 与期望的 mock 路径
++
++ 全部路径以 `service.*` 为前缀（`service.json` 顶层即本楼层的字段，不再像 ddds 那样嵌一层"服务"）：
++
++ | Prop | 类型 | mock 路径 | 说明 |
++ |------|------|------|------|
++ | `deliveryLabel` | `string`（必填） | `service.deliveryLabel` | 配送行蓝色描边小标签，如"明日送达" |
++ | `deliveryText` | `string`（必填） | `service.deliveryText` | 配送行文案 |
++ | `qualifications` | `string[]`（默认 `[]`） | `service.qualifications` | 资质行标签文字列表，统一绿色对勾图标 |
++ | `services` | `{ label; icon: 'scale' \| 'shield' }[]`（默认 `[]`） | `service.services` | 服务行标签；`icon` 默认 `'shield'` |
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `press` | 无 | 点击整卡（不是某一行），与 ddds 一致 |
++
++ ## 决策：`services[]` 统一用对象形式，不做 ddds 的"字符串 = 保障图标"简写
++
++ ddds 的服务字段是 `z.union([z.string(), z.object({文字,图标})])`，字符串简写默认盾牌勾图标。新实现
++ 统一用对象形式（`{ label, icon }`，`icon` 默认 `'shield'`），去掉联合类型简写，与 `PromoBar.coupons`
++ 的处理方式一致。
++
++ ## 决策：`icon` 用语义键（`scale`/`shield`），不直接传 `Icon` 的图标名
++
++ `scale` 映射到 `Icon name="Balance"`（图标库没有称重秤砣形状，语义最接近的是天平 Balance，与 ddds
++ 一致）；`shield` 映射到 `Icon name="Shield 1"`（盾牌勾）。用语义键而不是直接暴露 `IconName`，
++ 避免楼层的 mock 数据与图标库的具体图标名强耦合。
++
++ ## 常见误用
++
++ - 把 `ServiceBar` 放进 `footer` 插槽 → 只放 `content`
++ - 期望资质/服务标签支持自定义图标 → 目前 `qualifications` 固定绿色对勾图标，`services` 只能选
++   `scale`/`shield` 两种
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.ServiceBar.render(
++   { deliveryLabel: '明日送达', deliveryText: '最快明日13:00-13:30送达', qualifications: ['食品安全检测报告'], services: [{ label: '坏果必退', icon: 'shield' }] },
++   demoBlockContext('service-1'),
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > BottomActionBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/bottom-action-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 底部加购栏（BottomActionBar）使用规则\n\n参考：dd…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 底部加购栏（BottomActionBar）使用规则
++
++ 参考：ddds `src/blocks/底部加购栏/index.tsx`。是 `@ddmc-ds/biz` `AddToCartBar` 的薄封装
++ （透传全部 props 与事件），本身不做额外渲染逻辑。
++
++ ## 什么时候用
++
++ 商品详情页底部固定操作栏，`footer` 插槽唯一楼层。
++
++ ## Props 与期望的 mock 路径
++
++ | Prop | 类型 | mock 路径 | 说明 |
++ |------|------|------|------|
++ | `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | 页面变量 `{ "count": { "$var": "cartCount" } }` | 透传给 `AddToCartBar`；不传不显示（CONVENTIONS.md §7；原名 `cartCount`，number，必填） |
++ | `outOfStock` | `boolean`（可选，默认 `false`） | `product.summary.outOfStock` | 透传给 `AddToCartBar` |
++ | `favorited` | `boolean`（可选，默认 `false`） | 通常来自页面变量而不是静态 mock（收藏态会变化） | 透传给 `AddToCartBar` |
++
++ `badge.count`/`favorited` 是会随用户操作变化的运行时状态，页面配置更可能通过 `$var` 引用页面变量
++ 而不是 `$mock` 引用静态 mock 文件；页面变量本身仍是一个数字（如 `cartCount`），`$var` 引用可以出现
++ 在 `badge.count` 这样的嵌套路径里，不需要把变量本身也建成对象（见 `product-detail/page.json`、
++ `packages/ui/CONVENTIONS.md` §7.1）。
++
++ ## 事件
++
++ 透传 `AddToCartBar` 的四个事件，载荷均为空：
++
++ | 事件 | 说明 |
++ |------|------|
++ | `add` | 点击"加入购物车"/"到货提醒"主按钮 |
++ | `cart` | 点击购物车图标 |
++ | `favorite` | 点击收藏图标 |
++ | `assistant` | 点击 AI 助手图标 |
++
++ ## 决策：不再保留 ddds 的"按钮文案"自定义参数
++
++ ddds 的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）参数。新版 `@ddmc-ds/biz` 的 `AddToCartBar`
++ 把按钮文案固定为"加入购物车"/"到货提醒"（由 `outOfStock` 决定），不再支持自定义文案（见
++ `packages/biz/src/add-to-cart-bar/rules.md` 的决策说明）。本楼层作为 `AddToCartBar` 的薄封装，
++ 不重新引入这个已经被上游组件废弃的参数。
++
++ ## 常见误用
++
++ - 放进 `content` 插槽 → 只用于 `footer`
++ - 期望能自定义按钮文案 → 见上面的决策说明
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.BottomActionBar.render({ badge: { count: 2 } }, demoBlockContext('bar-1'))
++ ```
++
++ ## 触控热区
++
++ 图标热区由 `AddToCartBar` 负责，约束见该组件 `rules.md`「触控热区」。加入购物车按钮用 `Button` 的 `hit-area-min`，高度不足 44px 的尺寸会扩到 44。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > PriceEstimate（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/price-estimate/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 预估价明细（PriceEstimate）使用规则\n\n参考：ddds…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 预估价明细（PriceEstimate）使用规则
++
++ 参考：ddds `src/blocks/预估价明细/index.tsx`（Figma 25708:144104 / 25708:144117）。
++
++ ## 什么时候用
++
++ 优惠面板（`sheet` 浮层）里展示"按购买份数计算的预估到手价"，`content` 插槽内使用。商详页的优惠
++ 面板通常按购买份数（1 份、3 份……）各放一个实例。
++
++ ## Props 与期望的 mock 路径
++
++ 优惠面板里有两个实例，分别对应 `content/mocks/coupon.json` 的 `estimate.single`（购买 1 份）与
++ `estimate.multi`（购买 3 份）。
++
++ | Prop | 类型 | mock 路径（以 single 为例） | 说明 |
++ |------|------|------|------|
++ | `title` | `string`（必填） | `coupon.estimate.single.title` | 如"购买 1 份享受以下优惠" |
++ | `estimatedPrice` | `string`（必填） | `coupon.estimate.single.estimatedPrice` | 不带 ¥，组件已渲染 |
++ | `total` | `string`（可选） | `coupon.estimate.multi.total` | 如"合计 ¥47.76"，购买多份时展示；购买 1 份不传 |
++ | `rows` | `Row[]`（必填） | `coupon.estimate.single.rows` | 明细行 |
++
++ `Row` 形状：
++
++ | 字段 | 类型 | 说明 |
++ |------|------|------|
++ | `label` | `string` | 如"商品金额（绿卡价）" |
++ | `value` | `string` | 需自带正负号/¥，如"-￥3" |
++ | `originalValue` | `string`（可选） | 划线原值，如"3 × ¥19.9" |
++ | `discount` | `boolean`（可选） | true 时该行文字显示为价格红色，默认 false |
++
++ ## 事件
++
++ 无（与 ddds 一致，`events: []`）。
++
++ ## 决策：`明细` 单键包装被拉平
++
++ ddds 把整块数据包在单个 `明细` 键下（`props.明细.标题`……）。新实现拉平成 `title`/`estimatedPrice`/
++ `total`/`rows` 四个顶层字段，与 `ServiceBar` 拉平 `服务` 键的处理方式一致（阶段 1 既有约定）：mock
++ 数据里每个购买份数是一个独立对象（`estimate.single`/`estimate.multi`），不再需要中间的包装键。
++
++ ## 视觉简化
++
++ - 卡片头部底色/描边使用新增组件值 `price-estimate.header-bg`（别名 `color.red.50`）、
++   `price-estimate.border`（别名 `color.red.150`），与 ddds 的 `accentRed.opacity5`/`opacity20`
++   精确对应（同一色板色阶，不是近似值）。
++ - 标题（ddds fontSize 13）、明细行（ddds fontSize 13）在本系统字号阶梯里就近取 `type-standard-12`
++   （12px），划线原值（ddds fontSize 11）取 `type-strike-10`（10px）；颜色全部精确对应现有语义值，
++   不需要新增组件值：black90→`text-primary`、black70→`text-secondary`、black30→`text-disabled`
++   （均是同一色阶 neutral.300/700/900 的既有映射）。
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.PriceEstimate.render(
++   { title: '购买 1 份享受以下优惠', estimatedPrice: '16.9', rows: [{ label: '商品金额（绿卡价）', value: '￥19.9' }] },
++   demoBlockContext('price-estimate-1'),
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > PromoActivities（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/promo-activities/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 优惠活动（PromoActivities）使用规则\n\n参考：ddd…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 优惠活动（PromoActivities）使用规则
++
++ 参考：ddds `src/blocks/优惠活动/index.tsx`（Figma 25708:144137）。内部复用 `@ddmc-ds/ui` 的 `Tag`
++ （活动标签）与 `Button`（底部"查看全部"）。
++
++ ## 什么时候用
++
++ 优惠面板（`sheet` 浮层）里展示满减/任选/绿卡专享等优惠活动明细，`content` 插槽内使用，紧跟在
++ `PriceEstimate` 之后。
++
++ ## Props 与期望的 mock 路径
++
++ 全部路径以 `coupon.activities` 为前缀：
++
++ | Prop | 类型 | mock 路径 | 说明 |
++ |------|------|------|------|
++ | `activities` | `Activity[]`（必填） | `coupon.activities` | 活动列表 |
++
++ `Activity` 形状：
++
++ | 字段 | 类型 | 说明 |
++ |------|------|------|
++ | `badge` | `string` | 红色实心标签文字，如"满两件""N元任选""绿卡专享" |
++ | `text` | `string` | 活动文案 |
++ | `gifts` | `Gift[]`（默认 `[]`） | 赠品行列表 |
++
++ `Gift` 形状：`{ name: string; quantity: string; image?: string }`（`image` 不传则不渲染图片）。
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `viewAll` | 无 | 点击底部"查看全部"按钮，与 ddds `查看全部` 对应 |
++
++ ## 决策：标签固定用 `Tag variant="solid" color="red" size="18"`
++
++ ddds 的 `<标签 类型="实心" 颜色="红色" 尺寸="18">` 直接对应 `@ddmc-ds/ui` 已迁移的 `Tag` 组件同一
++ 变体组合，不再引入专属组件值——颜色/圆角/内边距全部由 `Tag` 自己的契约与组件值负责。
++
++ ## 决策：`赠品` 用对象数组，字段名与 `CouponList`/其余楼层的数组字段风格一致
++
++ ddds 的赠品字段是 `名`/`数量`/`图`；新实现改为 `name`/`quantity`/`image`，与本仓库其余楼层的
++ "对象数组、每个字段都标中文名"约定一致。本阶段的 mock 数据（`coupon.activities` 的"绿卡专享"活动）
++ 没有赠品图片，`image` 字段留空即可，不需要新增图片资源。
++
++ ## 常见误用
++
++ - 把 `PromoActivities` 放进 `footer` 插槽 → 只放 `content`
++ - 期望标签支持自定义颜色 → 目前固定红色实心，与 ddds 一致（ddds 源码里也没有其它颜色的用例）
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.PromoActivities.render(
++   { activities: [{ badge: '满两件', text: '满两件立享8.00折；满3件立享6.50折', gifts: [] }] },
++   demoBlockContext('promo-activities-1'),
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CouponList（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/coupon-list/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 优惠券列表区（CouponList）使用规则\n\n参考：ddds `…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 优惠券列表区（CouponList）使用规则
++
++ 参考：ddds `src/blocks/优惠券列表区/index.tsx`（Figma 专享券 25708:144209 / 可用优惠券
++ 25708:144220）。内部渲染 `@ddmc-ds/biz` 的 `CouponCard` 列表。
++
++ ## 什么时候用
++
++ 优惠面板（`sheet` 浮层）里展示一组优惠券（会员专享券、可用优惠券等），`content` 插槽内使用。商详页
++ 的优惠面板通常放两个实例：会员专享券在前，可用优惠券在后。
++
++ ## Props 与期望的 mock 路径
++
++ 优惠面板里有两个实例，分别对应 `content/mocks/coupon.json` 的 `memberCoupons`（会员专享）与
++ `availableCoupons`（可用优惠券）。
++
++ | Prop | 类型 | mock 路径（以 memberCoupons 为例） | 说明 |
++ |------|------|------|------|
++ | `title` | `string`（必填） | `coupon.memberCoupons.title` | 如"会员专享品牌券" |
++ | `coupons` | `CouponItem[]`（必填） | `coupon.memberCoupons.coupons` | 优惠券列表 |
++
++ `CouponItem` 字段与 `@ddmc-ds/biz` `CouponCard` 的契约同名同形（`type`/`amount`/`threshold`/
++ `title`/`memberBadge`/`remainingHint`/`expiry`/`note`/`scope`/`button`/`expanded`，详见
++ `packages/biz/src/coupon-card/rules.md`），多一个：
++
++ | 字段 | 类型 | 说明 |
++ |------|------|------|
++ | `id` | `string` | 事件载荷 `{ couponId }` 用它标识具体是哪一张券；页面内建议保持唯一 |
++
++ ## 事件
++
++ | 事件 | 载荷 | 说明 |
++ |------|------|------|
++ | `claim` | `{ couponId: string }` | 点击某张券的按钮（"去使用"/"立即领取"/"立即膨胀"），`couponId` 为该券的 `id` |
++ | `scopePress` | `{ couponId: string }` | 点击某张券的"使用范围"行，`couponId` 为该券的 `id`（fix round 1 #2：之前没有事件时，`CouponCard` 会把这一行渲染成一个按下去没反应的可聚焦按钮；现在要么真的接了这个事件，要么——`scope` 字段本来就没传的券——`CouponCard` 根本不渲染这一行，两种情况都不会出现"看起来能点、其实是空操作"的控件） |
++
++ ## 决策：ddds 的"使用"/"领取"两个事件合并为一个 `claim`
++
++ ddds 按 `按钮` 字段的取值把点击分成 `使用`/`领取` 两个不同事件（载荷 `{ 标题 }`）。阶段 1 的优惠
++ 面板没有真实的领取/核销后端，页面侧目前不需要区分这两种意图；新实现统一成一个 `claim` 事件，载荷
++ 换成更适合跨页面追踪的 `{ couponId }`（而不是容易重复的标题文案）。如果后续阶段需要区分领取与
++ 使用两种流程，应在这里拆回两个事件，而不是让页面配置自己解析 `couponId` 反推按钮类型。
++
++ ## 修订：补上 `scopePress` 事件（fix round 1 #2）
++
++ 第一版认为任务书只要求 `claim` 一个事件，`scope` 行暂不接线——复核认定这违反 P1-R11（不允许出现
++ "看起来能点、其实是空操作"的可聚焦控件）：`CouponCard` 的 `scope` 行只要 `scope` 有值就会渲染
++ （内部逻辑是 `{scope && (...)}`），如果不接 `onScopePress`，`CouponCard` 会把它渲染成一个真正的
++ `<button>`，鼠标点、键盘 Tab 都能到达，但点下去/按 Enter 什么都不会发生。现在总是把 `onScopePress`
++ 接到新增的 `scopePress` 事件上；`scope` 字段本身没传的券，`CouponCard` 根本不渲染这一行，同样不会
++ 出现空操作控件。
++
++ ## 常见误用
++
++ - 把 `CouponList` 放进 `footer` 插槽 → 只放 `content`
++ - 忘记给每张券一个唯一 `id` → `claim` 事件的 `couponId` 会重复，页面侧无法区分点的是哪一张
++
++ ## 示例
++
++ ```tsx
++ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
++
++ blocks.CouponList.render(
++   { title: '可用优惠券', coupons: [{ id: 'c1', amount: '6', threshold: '满 109 元使用', title: '优惠券名称', expiry: '有效期至 2026-08-31 23:59' }] },
++   demoBlockContext('coupon-list-1'),
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CategoryHeader（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/category-header/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 分类页头部（CategoryHeader）设计规范\n\n## 设计目…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 分类页头部（CategoryHeader）设计规范
++
++ ## 设计目标
++ 承接分类页顶部的全功能导航：状态栏区域渐变浸润、全局商品搜索入口、一级高频分类横向滑动胶囊与“全部”分类展开入口。
++
++ ## 关键参数
++ - `searchPlaceholder`: 搜索框占位引导词，默认“请输入商品名称”。
++ - `categories`: 一级分类列表，包含 `id`、`label` 与可选切图。
++ - `selectedId`: 当前选中的一级分类 ID。
++
++ ## 交互事件
++ - `categorySelect`: 点击分类胶囊切换当前一级分类，载荷 `{ id, label }`。
++ - `searchPress`: 点击搜索框跳转至搜索页。
++ - `allPress`: 点击“全部”按钮展开全部分类抽屉/弹窗。
++
++ ## 视觉与实现对照
++ - 顶层使用 `vars.homeHeader.bgGradient` 作为统一的叮咚品牌绿色渐变浸润背景。
++ - 搜索条圆角使用 `vars.radius.full`，与首页搜索栏保持设计语言一致。
++ - 零硬编码像素与字号，全部消费 `@ddmc-ds/tokens`。
++
++ ## 触控热区
++
++ 搜索条视觉高 32px，和下面的分类行紧挨着，纵向扩展的下沿会被分类行抢走（CONVENTIONS §8.3），所以搜索条不挂 `hit-area-*`。横向已经超过 44px。「全部」用 `hit-area-min-s`，只往左扩。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CategoryView（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/category-view/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 分类主视图（CategoryView）设计规范\n\n## 设计目标\…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 分类主视图（CategoryView）设计规范
++
++ ## 设计目标
++ 实现分类页的核心交互主视图：左侧二级品类纵向导航列表与右侧三级细分类目、排序切换与单列商品卡片流的双列联动。
++
++ ## 关键参数
++ - `subCategories`: 二级类目列表（如：推荐、新品、活鲜、虾蟹、贝类等）。
++ - `activeSubCategoryId`: 当前选中的二级类目 ID。
++ - `subTags`: 三级分类筛选胶囊（如：崇明好菜、绿叶蔬菜等）。
++ - `activeSubTag`: 当前激活的三级标签。
++ - `sort`: 排序类型，`'default'`（综合）、`'sales'`（销量）、`'price'`（价格）。
++ - `products`: 商品列表数据，使用 `ProductCard`（`layout="single-col"`）承接展示。
++
++ ## 交互事件
++ - `subCategoryChange`: 点击二级分类项触发，载荷 `{ id, name }`。
++ - `subTagChange`: 点击三级筛选胶囊触发，载荷 `{ tag }`。
++ - `sortChange`: 切换排序触发，载荷 `{ sort }`。
++ - `productPress`: 点击商品卡片进入商详，载荷 `{ id, title }`。
++ - `cartAdd`: 点击加购按钮触发，载荷 `{ id, title, price }`。
++
++ ## 视觉与实现对照
++ - 左侧导航栏宽度为 `vars.dimension['85']`，背景使用 `vars.color.bg.page`；选中项背景为白色卡片底，左边缘带品牌绿指示竖条。
++ - 右侧商品单列采用 `ProductCard layout="single-col"`，高度自适应，底部分割线 `vars.color.line.card`。
++ - 100% 消费设计变量，零写死数值。
++
++ ## 触控热区
++
++ 三级胶囊行的祖先是 `overflow-x-auto`，胶囊之间只隔 `space.2`。胶囊视觉高 24px，「全部」宽约 38px，两向都扩不到 44px（CONVENTIONS §8.3/§8.4）。排序文字（综合 / 销量 / 价格）间距 `space.16`，横向扩到 44px 会互相重叠；纵向用 `hit-area-min-y` 扩到 44，视觉宽约 28px。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CartHeader（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/cart-header/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 购物车头部提示（CartHeader）设计与实现规范\n\n## 1.…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 购物车头部提示（CartHeader）设计与实现规范
++
++ ## 1. 结构与排版
++ - 顶部展示当前站点名称与配送时效说明，支持点击切换/查看站点。
++ - 下方胶囊容器提供免运费门槛进度，提示还需凑单金额，未满足时展示「去凑单」快捷入口。
++
++ ## 2. 变量约束
++ - 容器背景使用 `vars.color.bg.card` 与 `vars.color.bg.brandSubtle`。
++ - 文本使用语义化排版类：`type-header-16 text-primary`、`type-header-14 text-brand`、`type-standard-11 text-secondary`。
++ - 尺寸与间距均使用 `vars.space` 系列变量，严格禁止硬编码。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CartItemGroup（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/cart-item-group/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 购物车商品分组（CartItemGroup）设计与实现规范\n\n##…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 购物车商品分组（CartItemGroup）设计与实现规范
++
++ ## 1. 结构与排版
++ - 分组卡片包裹在售商品列表，支持勾选单选按钮 `SelectButtonOption`、商品图片、标题规格及 `QuantityControl` 步进器。
++ - 支持可选的失效商品区，支持一键清空失效商品。
++
++ ## 2. 状态与交互
++ - 勾选变化触发 `itemCheck` 事件。
++ - 数量变化触发 `itemQuantityChange` 事件。
++ - 商品点击触发 `itemPress` 事件。
++ - 清空失效商品触发 `clearExpired` 事件。
++
++ ## 3. 变量约束
++ - 使用 `vars.color.bg.card`、`vars.color.bg.page` 与 `vars.color.border.subtle`。
++ - 文本使用 `type-header-16`、`type-header-14`、`type-standard-12`、`type-standard-11`、`type-strike-10`。
++ - 尺寸使用 `vars.size['72']`、`vars.size['44']`、`vars.size['18']`，禁止任何数字硬编码。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CartSettleBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/cart-settle-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 购物车结算底栏（CartSettleBar）设计与实现规范\n\n##…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 购物车结算底栏（CartSettleBar）设计与实现规范
++
++ ## 1. 结构与排版
++ - 常驻在购物车骨架底部的固定操作栏，集成全选勾选框、合计金额与去结算按钮。
++ - 高度使用 `vars.size['44']`，上边框使用 `border-t border-subtle`。
++
++ ## 2. 状态与交互
++ - 点击全选触发 `checkAll` 事件，传递 `{ checked: boolean }`。
++ - 点击去结算按钮在非禁用态下触发 `settle` 事件，传递 `{ count: number, total: string }`。
++ - 未选中任何商品（`selectedCount === 0`）或显式 `disabled` 时，按钮处于禁用态。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card`，边框使用 `vars.color.border.subtle`。
++ - 文本使用 `type-standard-14 text-secondary`、`type-standard-12 text-primary`、`type-standard-11 text-price`。
++ - 金额使用 `Price` 业务组件渲染。
++ - 尺寸间距统一使用 `vars.space` 与 `vars.size`。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ProfileHeader（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/profile-header/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 个人中心头部（ProfileHeader）设计与实现规范\n\n## …' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 个人中心头部（ProfileHeader）设计与实现规范
++
++ ## 1. 结构与排版
++ - 顶部展示用户头像、昵称、身份标签、脱敏手机号与设置入口。
++ - 下方承接会员权益特权卡片（支持普通用户开卡引导、绿卡会员续费、黑金会员特权三种主题状态）。
++
++ ## 2. 状态与交互
++ - 点击头像触发 `avatarPress`。
++ - 点击设置触发 `settingsPress`。
++ - 点击会员卡片触发 `memberCardPress`。
++
++ ## 3. 变量约束
++ - 使用 `vars.size.avatar.md` 约束头像尺寸。
++ - 使用 `vars.color.bg.card`、`vars.color.bg.brandSubtle`、`vars.color.memberAux['900']` 与 `vars.color.member.gold`。
++ - 文本使用 `type-header-18`、`type-header-14`、`type-standard-12`、`type-standard-11`、`type-standard-10`。
++ - 尺寸间距统一使用设计变量，严格禁止硬编码。
++
++ ## 触控热区
++
++ 设置图标用 `hit-area-min`。它贴着头像行上沿，热区上沿有 2 个探针落在同层容器上（CONVENTIONS §8.4），有效命中盒大约 44×36。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ProfileOrderBelt（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/profile-order-belt/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 订单状态金刚区（ProfileOrderBelt）设计与实现规范\n\…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 订单状态金刚区（ProfileOrderBelt）设计与实现规范
++
++ ## 1. 结构与排版
++ - 白色圆角卡片，顶部展示标题与「全部订单」入口，下方等间距排列 5 个履约状态。
++ - 每个状态项包含 24px 图标、可选的小红点/数字角标与描述文字。
++
++ ## 2. 状态与交互
++ - 点击状态项触发 `orderStatusPress`，传递 `{ key, label }`。
++ - 点击查看全部触发 `allOrdersPress`。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card`。
++ - 图标尺寸固定使用 24px。
++ - 文本使用 `type-header-16 text-primary` 与 `type-standard-12 text-secondary`。
++ - 间距统一使用 `vars.space` 变量。
++
++ ## 触控热区
++
++ 「全部订单」用 `hit-area-min-y`。它右边紧挨 5 个订单状态入口，热区右下角会被相邻目标抢走（CONVENTIONS §8.3）。探针允许这 1 个落点。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > ProfileServiceGrid（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/profile-service-grid/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 常用服务网格（ProfileServiceGrid）设计与实现规范\n…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 常用服务网格（ProfileServiceGrid）设计与实现规范
++
++ ## 1. 结构与排版
++ - 白色圆角卡片，内部以 4 列网格（九宫格形式）排列常用工具与服务入口。
++ - 每个网格项居中对齐，展示 24px 图标、服务标题与可选的提示小标签（如优惠券张数）。
++
++ ## 2. 状态与交互
++ - 点击服务项触发 `itemPress` 事件，传递 `{ id, label }`。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card`。
++ - 图标尺寸固定使用 24px。
++ - 文本使用 `type-header-16 text-primary`、`type-standard-12 text-secondary`、`type-standard-10 text-price`。
++ - 尺寸间距统一使用 `vars.space` 变量。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CheckoutAddressDelivery（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/checkout-address-delivery/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 提单地址与配送时效（CheckoutAddressDelivery）设…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 提单地址与配送时效（CheckoutAddressDelivery）设计与实现规范
++
++ ## 1. 结构与排版
++ - 白色圆角卡片，承载收货地址展示（支持标签、地址名、姓名、电话）以及配送时段与专送服务商选择。
++ - 当未设置收货地址时，展示「点击添加收货地址」高亮状态。
++
++ ## 2. 状态与交互
++ - 点击地址区域触发 `addressPress`。
++ - 点击配送时段触发 `deliveryTimePress`。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card`，边框使用 `vars.color.border.subtle`。
++ - 文本使用 `type-header-16 text-primary`、`type-header-14 text-brand`、`type-standard-14 text-secondary`。
++ - 标签采用 `@ddmc-ds/ui` 的 `Tag` 组件。
++ - 尺寸间距统一使用 `vars.space` 变量。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > CheckoutPayBar（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/checkout-pay-bar/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 提单支付底栏（CheckoutPayBar）设计与实现规范\n\n##…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 提单支付底栏（CheckoutPayBar）设计与实现规范
++
++ ## 1. 结构与排版
++ - 结算提单页底部固定吸底栏，高度固定为 `vars.size['44']`，上边框为 `border-t border-subtle`。
++ - 左侧展示实付金额与优惠省钱明细入口，右侧为大号 Primary 主操作支付按钮。
++
++ ## 2. 状态与交互
++ - 点击立即支付触发 `payPress`，传递 `{ amount }`。
++ - 点击明细触发 `detailPress`。
++ - `disabled` 状态下按钮禁用。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card`，边框使用 `vars.color.border.subtle`。
++ - 文本使用 `type-standard-12 text-primary`、`type-standard-11 text-price`、`type-standard-11 text-secondary`。
++ - 金额使用 `Price` 业务组件。
++ - 按钮采用 `@ddmc-ds/ui` 的 `Button` 组件。
++
++ ## 触控热区
++
++ 「明细」视觉约 34×14。它左边贴着优惠文案，所以用 `hit-area-min-e` 只往右扩，命中盒宽高都到 44px。支付按钮走 `Button` 的 `hit-area-min`。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > OrderTimeline（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/order-timeline/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 订单履约时间轴（OrderTimeline）设计与实现规范\n\n##…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 订单履约时间轴（OrderTimeline）设计与实现规范
++
++ ## 1. 结构与排版
++ - 订单详情页顶部主状态区块，白色圆角卡片，包含订单整体状态大字标题、状态描述。
++ - 包含可选的骑士联系人卡片与拨打电话快捷按钮。
++ - 下方展示横向履约节点进度轴（小圆点、步骤名、完成时间点及连线）。
++
++ ## 2. 状态与交互
++ - 点击联系骑士触发 `contactRider`，传递 `{ phone }`。
++ - 点击顶部状态区域触发 `statusDetailPress`。
++
++ ## 3. 变量约束
++ - 背景使用 `vars.color.bg.card` 与 `vars.color.bg.brandSubtle`。
++ - 节点激活颜色使用 `vars.color.bg.brand` 与 `vars.color.brand.default`。
++ - 文本使用 `type-header-18 text-primary`、`type-header-14 text-brand`、`type-standard-12 text-secondary`、`type-standard-10 text-tertiary`。
++ - 尺寸间距统一使用 `vars.space` 与 `vars.size`。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > PrimaryTemplate（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/templates/primary/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 一级页骨架模板（PrimaryTemplate）设计规范\n\n## …' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 一级页骨架模板（PrimaryTemplate）设计规范
++
++ ## 设计目标
++ 为移动端 App 一级常驻 Tab 页面（首页、分类、购物车、我的）提供标准化容器骨架，统一参考机型视口 layout.screen（390×844，设计负责人 2026-09-30 决定 D-7）、顶部状态栏排版、内容区独立滚动锁、底部常驻 TabBar 与 iOS HomeIndicator。
++
++ ## 关键参数
++ - `activeTab`: 当前选中的 Tab 项（`'home' | 'category' | 'eat' | 'rank' | 'cart' | 'mine'`），默认为 `'home'`。
++ - `header`: 顶部状态栏形态，支持 `'standard'`（标准占位白底）、`'immersive'`（绝对悬浮）与 `'none'`（无模板状态栏，适合有专用浸润背景的首页头部）。
++ - `statusBarTheme`: 状态栏颜色模式，`'light'`（白字反白）与 `'dark'`（黑字深色），默认为 `'dark'`。
++ - `cartBadge`: 购物车图标右上角角标数值或文案。
++ - `showTabBar`: 是否渲染底部 TabBar（默认 `true`）。
++
++ ## 事件
++ - `tabChange`: 底部 Tab 切换事件，载荷为 `{ key: string }`。
++
++ ## 视觉与实现对照
++ - 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），1:1 还原 `~/App/ddds` 的原始多层切图与选中渐变底色效果。
++ - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > SecondaryTemplate（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/templates/secondary/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 二级页骨架（secondary）使用规则\n\n契约名 `Second…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 二级页骨架（secondary）使用规则
++
++ 契约名 `SecondaryTemplate`（避免与 ui 层 `NavBar`/`StatusBar` 等组件在文档站路由/清单里撞名），
++ 注册表键与 `data-ddmc-template` 取值均为 `secondary`。参考 ddds
++ `src/page-engine/templates/二级页.tsx`（Figma 顶部操作 25708:142893）。
++
++ ## 什么时候用
++
++ 二级及以下页面（商品详情等），页面配置的 `template.type` 填 `secondary`。
++
++ ## 插槽
++
++ | 插槽 | 说明 |
++ |------|------|
++ | `content` | 可滚动内容区，放 `ProductGallery`/`ProductSummary`/`PromoBar`/`ServiceBar` 等楼层 |
++ | `footer` | 底部固定栏，放 `BottomActionBar` |
++
++ ## Props
++
++ | Prop | 类型 | 默认值 | 说明 |
++ |------|------|--------|------|
++ | `header` | `'immersive' \| 'standard'` | `'immersive'` | 见下 |
++ | `title` | `string`（可选） | — | 透传给内部 `NavBar` 的标题 |
++ | `showCart` | `boolean`（可选） | — | 透传给内部 `NavBar` |
++ | `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | — | 透传给内部 `NavBar`（CONVENTIONS.md §7；原名 `cartBadge`，number） |
++ | `showShare` | `boolean`（可选） | — | 透传给内部 `NavBar` |
++
++ **`header`（头部样式，互斥）：**
++
++ | 场景 | header |
++ |------|--------|
++ | 商详主图等大图铺满首屏，标题栏叠在图片上、透明背景反白图标 | `immersive`（默认） |
++ | 常规二级页面，标题栏正常占位、白底深色图标 | `standard` |
++
++ ## 决策：`content` 插槽响应设备容器的滚动锁定信号（Track C，ddmc-ds fix-wave.md）
++
++ `content` 插槽（`.overflow-x-hidden.overflow-y-auto`）是这个骨架自己的独立滚动上下文。`@ddmc-ds/ui`
++ 的 `Dialog` 打开时只锁 `document.body`——真实浏览器视口锁住了，但这个插槽自己的滚动条是另一回事，
++ 不受 `body.style.overflow` 影响，背后内容理论上仍能被拖动。骨架内部拆出一个 `ScrollableContent`
++ 函数组件，用 `useDeviceScrollLocked()`（`@ddmc-ds/ui` 的 `device/DeviceProvider.tsx`）读取"当前是否
++ 有浮层请求了滚动锁定"，读到 `true` 时把 `overflow-y` 从 `auto` 切成 `hidden`。
++
++ **为什么单独拆一个组件，不直接在 `render` 里调用这个 hook**：`render(props, slots, ctx)` 是按
++ `TemplateDef` 约定被当**普通函数**调用的（文档站/导出/demo 都直接
++ `secondaryTemplate.render(props, slots, ctx)`，不是当 JSX 组件 `<SecondaryTemplate/>` 渲染），
++ 调用点不一定处于某个组件的渲染期间——直接在 `render` 函数体里调用 Hook 会报 "Invalid hook call"
++ （React 的 Hook 只能在真正被 React 当组件调用、出现在 JSX 树里被 reconcile 的函数里使用）。
++ `<ScrollableContent>` 作为 JSX 元素出现在 `render` 返回的树里，`slots.content` 通过 `children`
++ 传入，这样调用就落在了 React reconcile 这棵树、真正把它当组件调用的时机，满足 Hook 规则。
++
++ ## 决策：不做 ddds 的"沉浸式随滚动渐变过渡到标准态"
++
++ ddds 的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超过阈值后渐变为白底。`@ddmc-ds/ui` 的
++ `NavBar` 自己的 `rules.md` 已经明确把这个交互放到阶段 4（"`appearance="immersive"` 目前只做静态的
++ 透明背景+反白图标"）。本骨架据此保持静态：`immersive` 时标题栏用绝对定位叠在内容区之上、透明背景，
++ 不随滚动变化；`standard` 时标题栏正常占位（不叠加），白底。两种模式都不依赖滚动事件，简化了实现。
++
++ ## 决策：返回按钮走浏览器原生历史返回
++
++ 共享接口 C 的骨架 `render` 签名只有 `(props, slots, ctx: { closeOverlay? })`，没有给"二级页"这类
++ 非浮层骨架传导航/返回回调（`closeOverlay` 只服务于浮层骨架）。`NavBar` 的返回按钮因此调用
++ `window.history.back()` 作为安全默认。页面引擎（Task 7）如果需要接管返回行为（如返回前弹确认），
++ 需要在共享接口之外另行设计。
++
++ ## 尺寸
++
++ 外层容器固定 `layout.screen.width` × `layout.screen.height`（390×844，设计负责人 2026-09-30 决定 D-7），页面底色 `bg-page`；
++ `HomeIndicator` 固定渲染在最底部，`footer` 插槽为空时也会显示。
++
++ ## 决策：`data-ddmc-template`/`data-ddmc-version` 通过 `ctx.markers` 交给骨架自己 spread
++
++ `defineTemplate` 不会像早期实现那样外包一层 `<div data-ddmc-template=…>`：那样包住会 portal 内容的
++ 骨架（如 `sheet`）时，外层 div 是空壳，真正的内容在 DOM 别处（见 `sheet` 骨架的同类说明）。改为把
++ 标记算好放进 `ctx.markers`（`{ 'data-ddmc-template': string; 'data-ddmc-version': string }`），由
++ 骨架自己的 `render` 决定 spread 到哪个节点。`secondary` 自己的返回值就是最外层元素（一个固定
++ layout.screen 整屏尺寸的 div），直接 `<div {...ctx.markers} className="relative flex flex-col ...">` 即可——本骨架
++ 不涉及 portal，marker 的位置不会因为这次改动而变化，截图基准保持不变。
++
++ 外部调用方（页面引擎、`demos`、测试）调用 `templates.secondary.render(props, slots, ctx)` 时不需要
++ 自己提供 `markers`：`ctx` 参数仍然只是 `{ closeOverlay? }`，`markers` 是 `defineTemplate` 内部注入
++ 给骨架自己 `render` 用的，不是对外契约的一部分。
++
++ ## 示例
++
++ ```tsx
++ import { templates } from '@ddmc-ds/blocks'
++
++ templates.secondary.render(
++   { header: 'immersive', showCart: true, badge: { count: 2 }, showShare: true },
++   { content: <>...楼层...</>, footer: <>...BottomActionBar...</> },
++   {},
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/26]⎯
+
+ FAIL  test/status-pass.test.ts > 状态核对（接手 T3）：blocks 契约（楼层与三个骨架）的 status 与 rules.md 的说明一致 > SheetTemplate（draft）：rules.md 写明了 draft 原因
+AssertionError: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/src/templates/sheet/rules.md 缺少 "## 组件状态：draft" 说明: expected '# 半屏面板骨架（sheet）使用规则\n\n契约名 `SheetTemp…' to contain '## 组件状态：draft'
+
+- Expected
++ Received
+
+- ## 组件状态：draft
++ # 半屏面板骨架（sheet）使用规则
++
++ 契约名 `SheetTemplate`（避免与 `@ddmc-ds/ui` 的 `Sheet` 组件在文档站路由/清单里撞名），注册表键与
++ `data-ddmc-template` 取值均为 `sheet`。参考 ddds `src/page-engine/templates/半屏面板.tsx`。
++
++ ## 什么时候用
++
++ 浮层页面（`page.json` 的 `overlays.<name>.template.type` 填 `sheet`），承载优惠面板、优惠券列表等
++ 需要在页面内以半屏浮层展示的内容。
++
++ ## 插槽
++
++ | 插槽 | 说明 |
++ |------|------|
++ | `content` | 面板内容区（可滚动） |
++
++ ## Props
++
++ | Prop | 类型 | 说明 |
++ |------|------|------|
++ | `title` | `string`（可选） | 透传给 `Sheet` 的标题；不传则头部只保留右上角关闭图标 |
++ | `height` | `'auto' \| 'max85'`（可选，默认 `'auto'`） | 透传给 `Sheet` 的 `height` |
++
++ ## 实现要点
++
++ 内部直接渲染 `@ddmc-ds/ui` 的 `Sheet`，`visible` 固定为 `true`——页面引擎（Task 7）通过挂载/卸载
++ 本骨架来控制浮层的显示与隐藏，而不是切换一个内部的 `visible` 状态。`onClose` 调用
++ `ctx.closeOverlay?.()`：共享接口 C 把 `closeOverlay` 声明为可选（`ctx: { closeOverlay?: () => void }`），
++ 但 `Sheet.onClose` 要求一个非可选的 `() => void`，因此用可选链包一层适配，语义上等价于"关闭时调用
++ `ctx.closeOverlay`"（阶段方案 P1-R4）。
++
++ ## 挂载容器
++
++ `Sheet` 必须在 `DeviceProvider` 内部渲染（见 `packages/ui/src/sheet/rules.md`）。本骨架自己不渲染
++ `DeviceProvider`——页面引擎在页面级别提供"手机框"容器，本骨架的示例（`index.tsx` 的 `demos`）为了能
++ 独立预览/截图，自行包了一层 `DeviceProvider`。
++
++ ## 决策：`data-ddmc-template`/`data-ddmc-version` 转交给 `<Sheet>` 转发，不外包 div
++
++ `Sheet` 内部是 antd-mobile `Popup`，用 `createPortal` 把内容传送到设备容器，不是原地渲染——如果
++ `defineTemplate` 像 `secondary` 那样外包一层 `<div data-ddmc-template="sheet">`，这层 div 会是空壳
++ （零子节点、零尺寸），真正可见的面板在 DOM 的另一个位置，`[data-ddmc-template="sheet"]` 选择器找到
++ 的元素毫无意义（fix round 1 #1 修复的问题）。因此本骨架把 `ctx.markers` 直接 spread 到
++ `<Sheet {...ctx.markers}>` 上；`@ddmc-ds/ui` 的 `Sheet` 已扩展为把额外的 `data-*` 属性转发到它自己
++ 的 `Popup` 根节点——与 `Sheet` 自身的 `data-ddmc-component`/`data-ddmc-version` 观测标记同一个元素。
++ 两者都可能出现 `data-ddmc-version` 这个键时，`Sheet` 自己的组件版本标记优先（不会被这里的骨架版本
++ 覆盖），实际落地的属性是：`data-ddmc-component="Sheet"`、`data-ddmc-version="<Sheet 自己的版本>"`、
++ `data-ddmc-template="sheet"`（骨架的短名，不冲突，正常透传）。骨架自身的版本号因此不会单独出现在
++ 这个 DOM 节点上，只能从 `templates.sheet.version` 读取——这是两套观测标记共享同一个宿主元素时的
++ 必然取舍，不是遗漏。
++
++ ## 示例
++
++ ```tsx
++ import { templates } from '@ddmc-ds/blocks'
++
++ templates.sheet.render(
++   { title: '优惠明细' },
++   { content: <div>预估价明细 / 优惠活动 / 优惠券列表</div> },
++   { closeOverlay: () => setOpen(false) },
++ )
++ ```
++
+
+ ❯ test/status-pass.test.ts:38:72
+     36|       it(`${contract.name}（draft）：rules.md 写明了 draft 原因`, () => {
+     37|         const content = readFileSync(rulesPath, 'utf8')
+     38|         expect(content, `${rulesPath} 缺少 "${DRAFT_STATUS_MARKER}" 说明`)…
+       |                                                                        ^
+     39|       })
+     40|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/26]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 63 passed (89)
+   Start at  23:57:08
+   Duration  412ms (transform 203ms, setup 0ms, import 311ms, tests 17ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/status-pass.test.ts
+# 结束：2026-09-30 23:57:08 CST
+exit=1

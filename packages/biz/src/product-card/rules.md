@@ -5,10 +5,10 @@
 ## 组件状态：draft
 
 当前状态说明与转正缺口（依 P3-R25）：
-- 示例覆盖缺口：契约声明了 5 种布局（single-col, double-col, three-col, swimlane, new-user），示例目前仅覆盖了 single-col 与 double-col；
-- 契约与实现载荷一致性：Track 3 正在对齐 onPress/onCartPress 的 payload 声明；
+- 示例覆盖（接手 T3，2026-10-01 按当前契约核对；原写「示例仅覆盖 single-col 与 double-col」已过时）：契约变体 6 个（double-col、single-col、out-of-stock、three-col、swimlane、new-user）、状态 2 个（default、out-of-stock），示例 7 个（`product-card.demos.tsx:19` default、`:38` double-col、`:60` single-col、`:85` out-of-stock、`:102` three-col、`:118` swimlane、`:135` new-user）；5 种布局（single-col、double-col、three-col、swimlane、new-user）都有同名示例与截图基准；
+- 契约与实现载荷一致（接手 T3 核对；原写「Track 3 正在对齐」已过时）：`onPress`、`onCartPress` 的载荷都声明为 `{ title, price }`（`product-card.contract.ts:54`–`:66`），与实现 `ProductCard.tsx:73`、`:75` 一致，`packages/biz/test/callback-signatures.types.ts:49`–`:50` 在类型层面检查；
 - 视觉偏差已校正：次要文字已对齐 #808080，删除线已使用 `<s>` 标签与 #808080，橙色/蓝色营销标签已映射至准确颜色 token，绿卡返现右侧描边与文字已对齐，缺货状态已支持 4 种胶囊与字号差异（C2 修复）；
-- 转为 stable 的条件：补全 5 种布局示例及对应截图测试，完成载荷契约一致性校验，并通过全量视觉与可访问性审查。
+- 转为 stable 的条件：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §2.6（第 114–123 行，10 行）按复验收逐行核对（`2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）有 3 行出处不符、2 行部分一致，需要改正；并通过全量视觉与可访问性审查。
 
 ## 用这个组件的条件
 需要展示可购买商品（有图片、价格、加购操作）时使用，覆盖搜索列表、双列瀑布流、三列紧凑位、横滑泳道与新人专区。

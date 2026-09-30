@@ -1,0 +1,8 @@
+# 命令：pnpm governance resolve rules.referenceDevice --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（主会话转达，docs/handoff/STATUS.md 当日进展记录）：设计系统参考机型由 375×812 改为 390×844，与 Figma DDMC APP UI Kits 帧一致。
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
+# 开始：2026-10-01 00:01:16 CST
+
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.referenceDevice --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（主会话转达，docs/handoff/STATUS.md 当日进展记录）：设计系统参考机型由 375×812 改为 390×844，与 Figma DDMC APP UI Kits 帧一致。'
+已记录 1 条决定（accepted）；还剩 4 条待确认。
+# 结束：2026-10-01 00:01:16 CST
+exit=0

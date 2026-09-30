@@ -1,5 +1,14 @@
 # 一级页骨架模板（PrimaryTemplate）设计规范
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：不符合 CONVENTIONS §7。购物车角标参数叫 `cartBadge`、类型 `number | string`（`primary.contract.ts:21`），§7 要求叫 `badge`、用 Badge 的数据形状（SecondaryTemplate 已按 §7 改好）。事件 `tabChange`（`{ key }`）符合；
+- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.24（第 455–457 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：1 行不符（`底部导航.tsx:40-60`）、2 行没有出处；第 455 行仍写 375×812 视口，设计负责人 2026-09-30 决定 D-7 之后是 390×844；
+- (c) 示例：契约变体 4 个（home、category、cart、mine），示例 4 个（`primary.demos.tsx:7`、`:25`、`:43`、`:61`），一一对应；
+- (d) 测试：点击——无（`tabChange` 只有类型测试 `packages/blocks/test/block-context-types.test.ts:52`–`:57`）；键盘测试：无；
+- 转为 stable 的条件：`cartBadge` 按 §7 改名、改形状；对照表按 ddds 逐行重做；补 `tabChange` 的点击与键盘测试。
+
 ## 设计目标
 为移动端 App 一级常驻 Tab 页面（首页、分类、购物车、我的）提供标准化容器骨架，统一参考机型视口 layout.screen（390×844，设计负责人 2026-09-30 决定 D-7）、顶部状态栏排版、内容区独立滚动锁、底部常驻 TabBar 与 iOS HomeIndicator。
 
