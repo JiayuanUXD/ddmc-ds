@@ -72,14 +72,21 @@
    - 测试：先在 `packages/blocks/test/browser/blocks.test.tsx` 的卡片宽度用例组里加 QualityTraceability 一条。RED 时实测宽 91.2px，期望 372px（`tdd/3-red-quality-traceability-width.log`）；修完后 GREEN（`tdd/4-green-…`）。
    - 新基准：卡片整宽，时间轴铺开，标题靠左。
 2. **订单楼层卡片写死 372 宽（留给 T11）。** `order-item-{default,long-list}` 与 `order-item-corridor-{default,more-items}` 用 `order-item.card-width` / `order-item-corridor.card-width` = 372px（Figma designedWidth），不随屏宽变化。这是复验收重要-2，计划指定由 T11 按 Figma 节点改为 9px 页边距自适应（计划 T11 的「覆盖」与「清理旧变量」两段，以及问题覆盖对照「重要-2 372px 与 9px 页边距 → T11」）。T2 不抢做，也不改这 4 张图的实现。390 下卡片正好等于 Figma 帧里的 372 宽，右侧比 375 下多空 15。
-3. **示例容器写死的组件宽度（保留）。**
+3. **示例容器写死的组件宽度。**
    - 这些示例容器写死了宽度：coupon-card 4 个、mind-belt 1 个、product-card 的 single-col 与 swimlane 用 357（= 375 − 2×9），product-card 的 default/double-col/out-of-stock/new-user 用 182，three-col 用 115，button 的 primary-xlarge-fullwidth 用 320。
-   - 它们是「组件放在某个容器里」的示例宽度，不是设备宽度，计划 T2 只要求把示例里等于设备宽度的 375 改成 `layout.screen.width`，所以没改。
-   - 390 下它们右侧多空 15。其中 357 实际是「旧机型宽度减页边距」，要不要改成 `calc(layout.screen.width − 2×page.gutter)`，已记进报告的顾虑，交后续任务或 T14 对照时处理。
+   - 它们是「组件放在某个容器里」的示例宽度，不是设备宽度，计划 T2 只要求把示例里等于设备宽度的 375 改成 `layout.screen.width`，所以 T2 首轮没改，390 下它们右侧多空 15。
+   - 〔修复轮 1 更正（评审 M-7）〕357 那 7 个已改为 `calc(layout.screen.width − 2 × space.page.gutter)`，390 下是 372，即页面里卡片的真实宽度，见文末「修复轮 1」。182、115、320 不是由 375 推出来的，不改。
 4. **按设计就是固定宽度的内容。** 灵魂菜谱卡 306 宽（`soul-recipe.card-width`，ddds 灵魂菜谱 index.tsx:45，横滑卡片）；叮咚特色磁贴条（74 宽磁贴、间距 6、横向滚动，ddds 叮咚特色.tsx:49-58）。两者都与 ddds 一致，不改。
-5. **FAQ 有同样的隐患，但当前没有表现出来。** `packages/blocks/src/faq/index.tsx` 也把页边距写在 `OptionalPressable` 上。它的内容是长问答文字，max-content 大于可用宽度，所以目前在示例与商品详情页里都是整宽，筛查结果是 stretched。只有内容很短时才会收缩。本任务没改，记进报告的顾虑。
+5. **Faq 与 SoulRecipe 的文字居中（修复轮 1 已修）。**
+   - 〔修复轮 1 更正（评审 I-1）〕这里原来写「FAQ 有同样的隐患，但当前没有表现出来」，这是**不实的**。
+   - 右侧留白筛查只量宽度，看不出对齐。Faq 的卡片确实是整宽：回答文字很长，max-content 大于可用宽度，筛查结果是 stretched。但它的回答文字继承了 `<button>` 默认的 `text-align: center`，在 `08d8d7d` 和 `3b76a1d` 的基准里，折行后的末行「天。」都居中。SoulRecipe 的菜谱名同样居中。
+   - ddds 两张卡都是块级 `<div role="button">`，文字靠左：`常见问题/index.tsx:25`、`:41`，`灵魂菜谱/index.tsx:44`、`:79`。商品详情页绑定了这两个事件，真实页面也是这样。
+   - Faq 也把页边距写在 `OptionalPressable` 上，内容一短就会收缩：RED 实测 110.8px，期望 372px。
+   - 修复轮 1 已按 QualityTraceability 的做法修好，见文末「修复轮 1」。
 
 ## 逐张说明（272 张，`scripts/t02-baselines-table.mjs` 生成）
+
+其中 9 行末尾的〔修复轮 1 又更新了这张……〕是修复轮 1 手工加的注，表的其余部分仍是 T2 首轮（`3b76a1d`）相对 `08d8d7d` 的生成结果。
 
 | # | 基准 | 分类 | 旧 → 新 | 性质 | 原因 |
 |---|---|---|---|---|---|
@@ -87,10 +94,10 @@
 | 2 | `biz/add-to-cart-bar-empty-cart` | resized | 375x55 → 390x55 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
 | 3 | `biz/add-to-cart-bar-favorited` | resized | 375x55 → 390x55 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
 | 4 | `biz/add-to-cart-bar-out-of-stock` | resized | 375x55 → 390x55 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
-| 5 | `biz/coupon-card-member-expanded` | resized | 375x101 → 390x101 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
-| 6 | `biz/coupon-card-member-use` | resized | 375x102 → 390x102 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
-| 7 | `biz/coupon-card-regular-claim` | resized | 375x101 → 390x101 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
-| 8 | `biz/coupon-card-regular-use` | resized | 375x111 → 390x111 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
+| 5 | `biz/coupon-card-member-expanded` | resized | 375x101 → 390x101 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
+| 6 | `biz/coupon-card-member-use` | resized | 375x102 → 390x102 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
+| 7 | `biz/coupon-card-regular-claim` | resized | 375x101 → 390x101 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
+| 8 | `biz/coupon-card-regular-use` | resized | 375x111 → 390x111 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
 | 9 | `biz/dingdong-features-default` | resized | 375x142 → 390x142 | 示例内容变化 | 示例容器宽由写死的 375 改取 layout.screen.width（390）；磁贴是 ddds 的横滑条（74 宽磁贴、间距 6，ddds 叮咚特色.tsx:49-58），内容本身不变宽，右侧空白多 15 |
 | 10 | `biz/divider-title-default` | resized | 375x36 → 390x36 | 仅容器变宽 | 居中内容，自身尺寸不变，两侧留白各多 7～8（右留白 133→141） |
 | 11 | `biz/divider-title-recommend` | resized | 375x36 → 390x36 | 仅容器变宽 | 居中内容，自身尺寸不变，两侧留白各多 7～8（右留白 133→141） |
@@ -101,7 +108,7 @@
 | 16 | `biz/member-badge-default` | resized | 375x16 → 390x16 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 17 | `biz/member-badge-one-year` | resized | 375x16 → 390x16 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 18 | `biz/member-badge-three-years` | resized | 375x16 → 390x16 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
-| 19 | `biz/mind-belt-default` | resized | 375x52 → 390x52 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
+| 19 | `biz/mind-belt-default` | resized | 375x52 → 390x52 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
 | 20 | `biz/module-title-today-frenzy` | resized | 375x22 → 390x22 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 21 | `biz/price-default` | resized | 375x36 → 390x36 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 22 | `biz/price-integer` | resized | 375x36 → 390x36 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
@@ -110,8 +117,8 @@
 | 25 | `biz/product-card-double-col` | resized | 375x309 → 390x309 | 仅容器变宽 | 示例容器写死 182 宽（双列卡片宽），组件不变，右侧空白多 15 |
 | 26 | `biz/product-card-new-user` | resized | 375x176 → 390x176 | 仅容器变宽 | 示例容器写死 182 宽（双列卡片宽），组件不变，右侧空白多 15 |
 | 27 | `biz/product-card-out-of-stock` | resized | 375x245 → 390x245 | 仅容器变宽 | 示例容器写死 182 宽（双列卡片宽），组件不变，右侧空白多 15 |
-| 28 | `biz/product-card-single-col` | resized | 375x189 → 390x189 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
-| 29 | `biz/product-card-swimlane` | resized | 375x195 → 390x195 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15 |
+| 28 | `biz/product-card-single-col` | resized | 375x189 → 390x189 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
+| 29 | `biz/product-card-swimlane` | resized | 375x195 → 390x195 | 仅容器变宽 | 示例容器写死 357 宽（375 − 2×9 页边距），组件不变，右侧空白多 15〔修复轮 1 又更新了这张：示例容器改为 layout.screen.width − 2×page.gutter（372），见文末〕 |
 | 30 | `biz/product-card-three-col` | resized | 375x209 → 390x209 | 仅容器变宽 | 示例容器写死 115 宽（三列卡片宽），组件不变，右侧空白多 15 |
 | 31 | `biz/product-info-list-default` | resized | 375x250 → 390x250 | 示例内容变化 | 示例容器宽由写死的 375 改取 layout.screen.width（390），内容随之变宽 |
 | 32 | `biz/search-bar-default` | resized | 375x48 → 390x48 | 示例内容变化 | 示例容器宽由写死的 375 改取 layout.screen.width（390），内容随之变宽 |
@@ -133,7 +140,7 @@
 | 48 | `blocks/checkout-pay-bar-disabled` | resized | 375x63 → 390x63 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
 | 49 | `blocks/coupon-list-available` | resized | 375x142 → 390x142 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
 | 50 | `blocks/coupon-list-member` | resized | 375x133 → 390x133 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
-| 51 | `blocks/faq-default` | resized | 375x169 → 390x169 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
+| 51 | `blocks/faq-default` | resized | 375x169 → 390x169 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变〔修复轮 1 又更新了这张：回答文字改为靠左（Faq 卡片 text-left，页边距挪到外层 div），见文末〕 |
 | 52 | `blocks/home-banner-default` | resized | 375x108 → 390x112 | 随机型的布局变化 | 横幅按宽高比缩放（宽 357→372，高 108→112） |
 | 53 | `blocks/home-features-default` | resized | 375x118 → 390x118 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
 | 54 | `blocks/home-header-default` | resized | 375x133 → 390x133 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
@@ -168,7 +175,7 @@
 | 83 | `blocks/review-area-default` | resized | 375x340 → 390x344 | 随机型的布局变化 | 晒图按宽度等比变大（340→344） |
 | 84 | `blocks/rich-text-detail-default` | resized | 375x814 → 390x838 | 随机型的布局变化 | 图文详情长图按宽度等比变高（814→838） |
 | 85 | `blocks/service-bar-default` | resized | 375x126 → 390x126 | 随机型的布局变化 | 整宽内容随容器 375→390 变宽，高度与内容不变 |
-| 86 | `blocks/soul-recipe-default` | resized | 375x390 → 390x390 | 仅容器变宽 | 菜谱卡宽 306（soul-recipe.card-width = ddds 灵魂菜谱 index.tsx:45，横滑卡片），右侧空白多 15 |
+| 86 | `blocks/soul-recipe-default` | resized | 375x390 → 390x390 | 仅容器变宽 | 菜谱卡宽 306（soul-recipe.card-width = ddds 灵魂菜谱 index.tsx:45，横滑卡片），右侧空白多 15〔修复轮 1 又更新了这张：菜谱名改为靠左（菜谱卡 text-left），见文末〕 |
 | 87 | `blocks/template-primary-cart` | resized | 375x812 → 390x844 | 随机型的布局变化 | 整屏：骨架根节点按 layout.screen 375×812→390×844，状态栏、TabBar/底栏整宽，HomeIndicator 贴新底边，内容区多出 32 高 |
 | 88 | `blocks/template-primary-category` | resized | 375x812 → 390x844 | 随机型的布局变化 | 整屏：骨架根节点按 layout.screen 375×812→390×844，状态栏、TabBar/底栏整宽，HomeIndicator 贴新底边，内容区多出 32 高 |
 | 89 | `blocks/template-primary-home` | resized | 375x812 → 390x844 | 随机型的布局变化 | 整屏：骨架根节点按 layout.screen 375×812→390×844，状态栏、TabBar/底栏整宽，HomeIndicator 贴新底边，内容区多出 32 高 |
@@ -355,3 +362,24 @@
 | 270 | `ui/title-tag-trend` | resized | 375x14 → 390x14 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 271 | `ui/title-tag-with-title` | resized | 375x18 → 390x18 | 仅容器变宽 | 按内容收缩的控件，自身尺寸不变，右侧空白多 15 |
 | 272 | `ui/toast-basic` | resized | 375x812 → 390x844 | 仅容器变宽 | 整屏：设备容器 375×812→390×844，轻提示尺寸不变、在新容器里居中 |
+
+## 修复轮 1（评审 `task-T2-review.md` 的 I-1、M-7；相对 `3a59be2`，`fix1/classify.txt`、`fix1/right-margin.txt`）
+
+- 先不带 `-u` 跑 blocks 与 biz（`fix1/6-blocks-browser-before-u.log`、`fix1/7-biz-browser-before-u.log`）。截图不一致的只有下面 9 张，其余用例全过：blocks 130 条，含本轮新增 4 条；biz 100 条。
+- 然后只对这 9 张 `vitest run --project browser -t … -u`：
+  - `fix1/8-blocks-update-faq-soul-recipe.log`：`-t "faq：default|soul-recipe：default"`；
+  - `fix1/9-biz-update-in-page-width.log`：`-t "mind-belt：default|coupon-card：|product-card：(single-col|swimlane)"`。
+- 9 张都是 repainted（尺寸不变），都用「旧图 | 新图」拼图打开看过。
+- 张数不变：ui 175、biz 34、blocks 63。RED 运行留下的 3 张 `*-1.png` 已删。
+
+| 基准 | 分类 | 尺寸 | 右留白（旧→新） | 性质 | 原因 |
+|---|---|---|---|---|---|
+| `blocks/faq-default` | repainted | 390x169 | 18→18 | 实现修复 | 回答折行后的末行「天。」由居中改为靠左，与 ddds `常见问题/index.tsx:41` 一致。卡片 `text-left`，页面边距挪到外层 div，`w-full`；这张示例的卡片本来就是整宽，所以宽度不变 |
+| `blocks/soul-recipe-default` | repainted | 390x390 | 66→66 | 实现修复 | 菜谱名「白萝卜排骨养生汤」由在 306 宽卡片里居中改为靠左，与 ddds `灵魂菜谱/index.tsx:79` 一致。菜谱卡 `text-left` |
+| `biz/coupon-card-regular-use` | repainted | 390x111 | 33→18 | 示例内容变化 | 示例容器由写死 357 改为 `layout.screen.width − 2 × space.page.gutter`（372），券卡跟着变宽 15 |
+| `biz/coupon-card-regular-claim` | repainted | 390x101 | 33→18 | 示例内容变化 | 同上 |
+| `biz/coupon-card-member-use` | repainted | 390x102 | 33→18 | 示例内容变化 | 同上 |
+| `biz/coupon-card-member-expanded` | repainted | 390x101 | 33→18 | 示例内容变化 | 同上 |
+| `biz/mind-belt-default` | repainted | 390x52 | 33→18 | 示例内容变化 | 同上：心智腰封跟着变宽 15，右侧「有机汇 >」贴新右边 |
+| `biz/product-card-single-col` | repainted | 390x189 | 42→27 | 示例内容变化 | 同上：单列卡片右侧的购物车按钮跟着右移 15 |
+| `biz/product-card-swimlane` | repainted | 390x195 | 39→24 | 示例内容变化 | 同上：泳道卡片右侧的购物车按钮跟着右移 15 |

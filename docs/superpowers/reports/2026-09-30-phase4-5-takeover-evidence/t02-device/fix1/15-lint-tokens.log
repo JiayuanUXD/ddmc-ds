@@ -1,0 +1,7 @@
+# 命令：pnpm lint:tokens
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3a59be2 + 修复轮 1 全部改动）
+# 开始：2026-09-30 23:15:18 CST
+$ pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts
+检查了 493 个文件，没有发现写死的数值。
+# 结束：2026-09-30 23:15:19 CST
+exit=0

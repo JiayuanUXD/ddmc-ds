@@ -1,0 +1,26 @@
+# 截图基准分类（相对 HEAD 3a59be2 的工作区改动；脚本 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/classify-baselines.mjs）
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-member-expanded-chromium-darwin.png 390x101 → 390x101
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-member-use-chromium-darwin.png 390x102 → 390x102
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-claim-chromium-darwin.png 390x101 → 390x101
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-use-chromium-darwin.png 390x111 → 390x111
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/mind-belt-default-chromium-darwin.png 390x52 → 390x52
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/product-card-single-col-chromium-darwin.png 390x189 → 390x189
+repainted packages/biz/test/browser/__screenshots__/components.test.tsx/product-card-swimlane-chromium-darwin.png 390x195 → 390x195
+repainted packages/blocks/test/browser/__screenshots__/blocks.test.tsx/faq-default-chromium-darwin.png 390x169 → 390x169
+repainted packages/blocks/test/browser/__screenshots__/blocks.test.tsx/soul-recipe-default-chromium-darwin.png 390x390 → 390x390
+
+# 按包汇总
+packages/biz repainted 7
+packages/blocks repainted 2
+
+# 按尺寸变化汇总
+2 repainted 390x101 → 390x101
+1 repainted 390x102 → 390x102
+1 repainted 390x111 → 390x111
+1 repainted 390x169 → 390x169
+1 repainted 390x189 → 390x189
+1 repainted 390x195 → 390x195
+1 repainted 390x390 → 390x390
+1 repainted 390x52 → 390x52
+
+# 合计 9 张

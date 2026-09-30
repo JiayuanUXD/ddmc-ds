@@ -246,7 +246,7 @@ pnpm docs:build
 
 ### 5.6 测试
 - **TDD**：先写失败的测试，再实现。
-- **Vitest**：node 单元测试，加上浏览器模式（Playwright Chromium）。截图固定 1:1，`page.viewport(375, 812)`。
+- **Vitest**：node 单元测试，加上浏览器模式（Playwright Chromium）。截图固定 1:1；视口一律取 `layout.screen`：`page.viewport(DEVICE.width, DEVICE.height)`（`DEVICE` 由 `values.layout.screen` 换算，设计负责人 2026-09-30 决定 D-7 起为 390×844；守卫 `tools/structure/test/device-viewport.test.ts`，不许写死数字）。
 - 截图循环**由契约推导**（ui/biz/blocks），另有完整性守卫：每个示例都必须有基准图。新示例的基准图会自动生成，**要打开检查**。已有基准图不应变化；有意的变化要逐张说明（附放大对比）。
 - 触控和布局测试要**测真实的交互元素**，热区用 `document.elementFromPoint` 探针，不要只量外层包装。阶段 3 出过「量的是外层 div，删掉 `w-full` 也测不出来」的错。
 - `packages/ui/src/styles.css` 用 `:root body` 设定设计系统自己的正文排版，压过 antd 的全局 `body` 规则，统一各包的测试环境。截图容器 `lineHeight: 0`，消除行盒支柱带来的高度差。

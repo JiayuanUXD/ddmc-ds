@@ -1,0 +1,44 @@
+# 反证（修复轮 1，评审 M-6）：临时把 packages/ui/test/browser/screenshot-scale.test.tsx 的视口改成跨行的 page.viewport(DEVICE.width, 812)，跑守卫应当失败并指出这一处；跑完原样恢复（末尾 cmp）
+# 命令：pnpm --filter @ddmc-ds/structure exec vitest run test/device-viewport.test.ts
+# 开始：2026-09-30 23:08:28 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure
+
+ ❯ test/device-viewport.test.ts (3 tests | 1 failed) 55ms
+     × 没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/device-viewport.test.ts > 测试视口一律取自 layout.screen（D-7：参考机型 390×844，不许写死数字） > 没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packages/ui/test/browser/screenshot-scale.test.tsx:22: .viewport( DEVICE.width, 812,",
++ ]
+
+ ❯ test/device-viewport.test.ts:51:23
+     49|   it('没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口', () …
+     50|     const offenders = files.flatMap((f) => hardCodedViewports(f, readF…
+     51|     expect(offenders).toEqual([])
+       |                       ^
+     52|   })
+     53|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  23:08:28
+   Duration  134ms (transform 9ms, setup 0ms, import 21ms, tests 55ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/device-viewport.test.ts
+exit=1
+# 已恢复：cmp 相同
+# 结束：2026-09-30 23:08:29 CST

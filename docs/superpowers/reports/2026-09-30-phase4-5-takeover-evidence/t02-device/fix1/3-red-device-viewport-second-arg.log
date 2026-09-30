@@ -1,0 +1,41 @@
+# 命令：pnpm --filter @ddmc-ds/structure exec vitest run test/device-viewport.test.ts
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3a59be2 + 修复轮 1：规则用例补了第二个参数与跨行调用，守卫实现还是只看同一行第一个参数）
+# 开始：2026-09-30 23:07:43 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure
+
+ ❯ test/device-viewport.test.ts (3 tests | 1 failed) 120ms
+     × 规则本身：文档站只放行外壳的桌面/窄屏窗口，手机宽度照样拦；别的包任何数字视口都拦（防止放行范围悄悄变大） 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/device-viewport.test.ts > 测试视口一律取自 layout.screen（D-7：参考机型 390×844，不许写死数字） > 规则本身：文档站只放行外壳的桌面/窄屏窗口，手机宽度照样拦；别的包任何数字视口都拦（防止放行范围悄悄变大）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/device-viewport.test.ts:56:79
+     54|     expect(isHardCodedViewport('apps/export/test/x.test.ts', 'await pa…
+     55|     // 接手 T2 修复轮 1（评审 M-6）：apps/docs 以外，第二个参数写死数字也拦；调用写成多行也要认得出来
+     56|     expect(isHardCodedViewport(ui, 'await page.viewport(DEVICE.width, …
+       |                                                                               ^
+     57|     expect(isHardCodedViewport('apps/export/test/x.test.ts', 'await pa…
+     58|     expect(isHardCodedViewport(ui, 'await page.viewport(\n  DEVICE.wid…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  23:07:43
+   Duration  207ms (transform 10ms, setup 0ms, import 22ms, tests 120ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/device-viewport.test.ts
+# 结束：2026-09-30 23:07:43 CST
+exit=1

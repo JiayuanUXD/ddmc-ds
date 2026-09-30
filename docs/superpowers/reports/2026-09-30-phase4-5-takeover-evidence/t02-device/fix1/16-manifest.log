@@ -1,0 +1,7 @@
+# 命令：pnpm manifest
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3a59be2 + 修复轮 1 全部改动）
+# 开始：2026-09-30 23:15:19 CST
+$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
+已生成 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/dist-manifest/：tokens.json（821 个设计变量）、components.json（49 个组件）、blocks.json（37 个楼层/骨架）、pages.json（7 个页面）
+# 结束：2026-09-30 23:15:20 CST
+exit=0

@@ -79,11 +79,11 @@ RED 列出的正好是 19 处 `viewport(375, 812)`，与计划说的「约 20 �
 
 `packages/tokens/README.md:284` 原来写 `layout.screen.width` = `375px`；`packages/ui/README.md:35` 原来写「最大内容视口 375×812」。这两处直接陈述取值，不改就会变成错的。
 
-还有一些没有改：
-- 文档站里的旧说法：`IconGallery.tsx:5`、`styles/component-page.css:75`、`test/browser/component-page.test.tsx:660/676`、`test/browser/shell.test.tsx:65` 仍写「375 宽的预览槽/iframe」；
-- `packages/tokens/src/app/docs.json:139` 的描述写「（812）」「（375）」。
+修复轮 1（评审 I-2）又改了一处：交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md:249`（§5.6 测试，属于「必须遵守的规则（绑定）」）原来写「截图固定 1:1，`page.viewport(375, 812)`」，照做会被新守卫拦下。现在改为「视口一律取 `layout.screen`：`page.viewport(DEVICE.width, DEVICE.height)`」，并写明守卫文件。
 
-这些文件属于文档站分支（G15），交给那边改。
+还有一些没有改，原因分两类：
+- **G15：本计划不能改的文档站文件。** `apps/docs/src/pages/components/IconGallery.tsx:5`、`apps/docs/src/styles/component-page.css:75`、`apps/docs/test/browser/component-page.test.tsx:660/676`、`apps/docs/test/browser/shell.test.tsx:65/995/1002` 仍写「375 宽的预览槽/iframe/手机框」。另外，`apps/docs/test/browser/component-page.test.tsx:239-262` 用 390×844 覆盖 `layout.screen`，D-7 之后这等于默认值，测不出「跟随」（T2 评审 M-4）。这些都交文档站分支。
+- **为免冲突：不是 G15 的限制。** `packages/tokens/src/app/docs.json:139` 的描述写「（812）」「（375）」。G15 只管 `apps/docs` 里的文件，这个文件在 `packages/tokens` 下，本计划可以改。没改的原因是文档站分支也在这个文件里登记 `docs.*` 变量，两边同时改容易冲突，所以由主会话转交文档站分支（T2 评审 M-3）。
 
 ## 7. 文档站预览按 390 渲染的核对
 
@@ -174,4 +174,51 @@ g3 比 T1 终验（176 / 5765）多 2 个文件、8 个用例：
 - `docs-prod-build.log`、`docs-prod-check.log`：§7 的生产构建核对。
 - `tdd/`：§9 的 RED/GREEN 日志；`0-docs-shell-viewports.txt` 是 §6 ① 的依据。
 - `gates/`、`commit.txt`：提交后在干净检出上跑 P1 的原始日志与被验证的提交号，在第二个提交里补上。
+- `fix1/`：修复轮 1 的证据，见 §12。
 - 脚本在 `../scripts/`：`classify-baselines.mjs`（计划指定）、`t02-right-margin.mjs`、`t02-side-by-side.mjs`、`t02-baselines-table.mjs`、`t02-docs-prod-check.mjs`。凡是用 sharp 或 playwright 的，都用 `pnpm --filter @ddmc-ds/export exec node <脚本>` 运行。
+
+## 12. 修复轮 1（评审 `task-T2-review.md` 的 I-1、I-2、M-1、M-2、M-3、M-5、M-6、M-7）
+
+日志都在 `fix1/`，检出一栏写「提交 `3a59be2` + 修复轮 1 改动」。
+
+**I-1 Faq、SoulRecipe 的文字居中。**
+- 原因：`OptionalPressable` 绑定了事件就渲染成原生 `<button>`，浏览器默认的 `text-align: center` 会被卡片里的文字继承，Tailwind 4 的 preflight 不重置它。结果是 Faq 的回答、SoulRecipe 的菜谱名居中。ddds 两张卡都是块级 `<div role="button">`，文字靠左：`常见问题/index.tsx:25`、`:41`，`灵魂菜谱/index.tsx:44`、`:79`。
+- Faq 还是最后一个把页面边距写在 `OptionalPressable` 上的楼层，内容一短就会收缩。
+- 修法：Faq 同 QualityTraceability，外层 div 管页边距，卡片 `w-full text-left`；SoulRecipe 菜谱卡加 `text-left`。
+- 测试先写：Faq 加进「卡片宽度铺满容器」用例组；另加一组「卡片的文字靠左」，读 QualityTraceability、Faq、SoulRecipe 三张卡计算后的 `text-align`。
+  - RED（`1-red-faq-soul-recipe.log`）：Faq 卡片宽 110.8px，期望 372px；Faq 与 SoulRecipe 的 `text-align` 为 `center`，期望 `left`。
+  - GREEN（`2-green-faq-soul-recipe.log`）：7 条全过。
+
+**M-6 视口守卫加固。**
+- 改动：apps/docs 以外，宽、高两个参数只要有一个写死数字就拦。改为按整个 `.viewport(…)` 调用匹配，调用写成多行也认得出来。
+- RED（`3-red-device-viewport-second-arg.log`）：旧实现漏掉 `viewport(DEVICE.width, 812)`。
+- GREEN（`4-green-device-viewport-second-arg.log`）：3 条全过。
+- 反证（`5-counterproof-planted-second-arg.log`）：把一个真实测试文件临时改成跨行的 `page.viewport(DEVICE.width, 812)`，守卫在正确的行号报出这一处；跑完原样恢复，用 `cmp` 核对。
+
+**M-7 示例容器宽度。**
+- 这些示例原来写死 357：coupon-card 4 个、mind-belt、product-card 的 single-col 与 swimlane。357 是旧机型 375 − 2×9。
+- 现在改为 `calc(layout.screen.width − 2 × space.page.gutter)`，390 下是 372，也就是页面里卡片的真实宽度。
+- product-card 的 182、115 与 button 的 320 不是由 375 推出来的（评审 M-7 的分析），不改。
+
+**截图基准。**
+- 先不带 `-u` 跑 blocks 与 biz（`6-blocks-browser-before-u.log`、`7-biz-browser-before-u.log`）。只有下面 9 张不一致，其余用例全过：blocks 130 条，含新增 4 条；biz 100 条。
+- 然后只对这 9 张 `-t … -u`（`8-…`、`9-…`）。
+- `classify.txt`、`right-margin.txt` 相对 `3a59be2`：9 张全是 repainted，尺寸不变；7 张 biz 右侧留白都少了正好 15（内容由 357 变 372），Faq 与 SoulRecipe 的留白不变，只有文字对齐变了。
+- 9 张都用「旧图 | 新图」拼图打开看过，逐张说明见 `baselines.md`「修复轮 1」。
+- RED 运行留下的 3 张 `*-1.png` 已删。
+
+**记录。**
+- `baselines.md`：「发现与处理」第 3、5 条（原第 5 条说 FAQ「当前没有表现出来」，不实）已更正，新增「修复轮 1」一节。
+- 本文件 §6 ④：`docs.json` 的原因写对了；补上交接文档一行，补上 M-4 的转交。
+- STATUS 机器可读区：`UPDATED_AT` 改为 T2 进展记录的时间 22:30，`HEAD_AT_UPDATE` 改为 `3b76a1d`（主会话的约定）。`STATUS:` 行不动。
+- `packages/ui/test/browser/device-size.test.tsx` 文件头：列出全部仍写着 390/844 字面值的断言。
+
+**验证。** 依次在工作树里跑：
+- 受影响各包的测试：`10-test-blocks.log`、`11-test-ui.log`、`12-test-biz.log`、`13-test-structure.log`；
+- `pnpm -r run typecheck`（`14-typecheck.log`）；
+- `pnpm lint:tokens`（`15-lint-tokens.log`）；
+- `pnpm manifest`（`16-manifest.log`）；
+- `pnpm -r --no-bail run test`（`17-test-all.log`）。
+
+结果见任务报告「修复轮 1」一节。
+

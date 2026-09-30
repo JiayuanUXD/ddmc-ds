@@ -223,7 +223,9 @@ describe('ProductSummary 交互', () => {
 // 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——ddds 品控溯源是块级 <div>
 // （~/App/ddds/src/blocks/品控溯源/index.tsx:62 `margin: '9px 9px 0'`，整宽减页边距），这里页面边距写在 OptionalPressable 上，
 // 绑定了 press（商品详情页 page.json 绑了）就渲染成 <button> 并收缩到内容宽度（375 下约 262 宽，390 下不变），一并收进这组用例。
-describe('PromoBar/ServiceBar/QualityTraceability 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补）', () => {
+// 接手 T2 修复轮 1（评审 I-1）：Faq 是最后一个把页面边距写在 OptionalPressable 上的楼层（ddds 常见问题/index.tsx:25-26 同样是块级
+// <div role="button"> + `margin: '9px 9px 0'`）；现有示例的回答很长所以看着是整宽，内容一短就会收缩，这里用短文案量。
+describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修复轮 1 补）', () => {
   function pageGutterPx(): number {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-page-gutter').trim()
     const px = Number.parseFloat(raw)
@@ -260,6 +262,50 @@ describe('PromoBar/ServiceBar/QualityTraceability 卡片宽度铺满容器（fix
     await render(<>{blocks.QualityTraceability.render({ title: '品控', steps: ['直采', '配送'] }, demoBlockContext('quality-w', vi.fn()))}</>)
     const { width, expected } = pressableCardWidth('QualityTraceability')
     expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
+  })
+
+  it('Faq（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(<>{blocks.Faq.render({ totalCount: 1, faq: { question: '短', answer: '短' } }, demoBlockContext('faq-w', vi.fn()))}</>)
+    const { width, expected } = pressableCardWidth('Faq')
+    expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
+  })
+})
+
+// 接手 T2 修复轮 1（评审 I-1）：OptionalPressable 绑定了事件就渲染成原生 <button>，浏览器默认的 text-align: center 会被卡片里的
+// 文字继承（Tailwind 4 的 preflight 不重置 text-align）——Faq 的回答、SoulRecipe 的菜谱名因此居中。ddds 这三张卡都是块级
+// <div role="button">，文字默认靠左：品控溯源/index.tsx:60、常见问题/index.tsx:25、灵魂菜谱/index.tsx:44（菜谱名在第 79 行）。
+// 上面的宽度用例量不出对齐，这里直接读卡片 <button> 计算后的 text-align。
+describe('块级 OptionalPressable 卡片的文字靠左，不继承 <button> 默认的居中（接手 T2 修复轮 1）', () => {
+  function pressableCardTextAlign(blockName: string): string {
+    const card = document.querySelector<HTMLElement>(`[data-ddmc-block="${blockName}"] button`)
+    if (!card) throw new Error(`${blockName} 绑定了事件，但没有渲染出可点击的卡片 <button>`)
+    return getComputedStyle(card).textAlign
+  }
+
+  it('QualityTraceability 整卡（press）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(<>{blocks.QualityTraceability.render({ title: '品控', steps: ['直采', '配送'] }, demoBlockContext('quality-align', vi.fn()))}</>)
+    expect(pressableCardTextAlign('QualityTraceability')).toBe('left')
+  })
+
+  it('Faq 整卡（press）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(<>{blocks.Faq.render({ totalCount: 1, faq: { question: '短', answer: '短' } }, demoBlockContext('faq-align', vi.fn()))}</>)
+    expect(pressableCardTextAlign('Faq')).toBe('left')
+  })
+
+  it('SoulRecipe 菜谱卡（recipePress）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(
+      <>
+        {blocks.SoulRecipe.render(
+          { title: '灵魂菜谱', recipes: [{ cover: '/radish.jpg', title: '白萝卜排骨汤', cookCount: 1, duration: 10, difficulty: '简单', authorName: '小叮' }] },
+          demoBlockContext('soul-align', vi.fn()),
+        )}
+      </>,
+    )
+    expect(pressableCardTextAlign('SoulRecipe')).toBe('left')
   })
 })
 

@@ -1,0 +1,24 @@
+# 右侧留白筛查（相对 HEAD 3a59be2 的工作区改动；脚本 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t02-right-margin.mjs）
+
+## other：7 张
+other     biz/coupon-card-member-expanded  390x101→390x101  右留白 33→18（-15）  左留白 1→1
+other     biz/coupon-card-member-use  390x102→390x102  右留白 33→18（-15）  左留白 1→1
+other     biz/coupon-card-regular-claim  390x101→390x101  右留白 33→18（-15）  左留白 1→1
+other     biz/coupon-card-regular-use  390x111→390x111  右留白 33→18（-15）  左留白 1→1
+other     biz/mind-belt-default  390x52→390x52  右留白 33→18（-15）  左留白 1→1
+other     biz/product-card-single-col  390x189→390x189  右留白 42→27（-15）  左留白 9→9
+other     biz/product-card-swimlane  390x195→390x195  右留白 39→24（-15）  左留白 1→1
+
+## fixed：0 张
+
+## centered：0 张
+
+## stretched：2 张
+stretched blocks/faq-default  390x169→390x169  右留白 18→18（+0）  左留白 18→18
+stretched blocks/soul-recipe-default  390x390→390x390  右留白 66→66（+0）  左留白 18→18
+
+# 按包 × 类别
+ui: stretched 0、centered 0、fixed 0、other 0
+biz: stretched 0、centered 0、fixed 0、other 7
+blocks: stretched 2、centered 0、fixed 0、other 0
+# 合计 9 张

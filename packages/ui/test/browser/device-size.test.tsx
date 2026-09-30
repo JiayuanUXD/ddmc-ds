@@ -1,6 +1,14 @@
-// 接手 T2（设计负责人 2026-09-30 决定 D-7）：设计系统的参考机型由 375×812 改为 390×844，与 Figma DDMC APP UI Kits
-// 的帧一致。这是全仓库唯一写着 390×844 这两个数的测试：其余浏览器测试的视口一律从 layout.screen 取（DEVICE），
-// 参考机型再变时只改设计变量和这里（tools/structure/test/device-viewport.test.ts 拦截写死的视口）。
+// 接手 T2（设计负责人 2026-09-30 决定 D-7）：设计系统的参考机型由 375×812 改为 390×844，与 Figma DDMC APP UI Kits 的帧一致。
+// 浏览器测试的视口一律从 layout.screen 取（DEVICE），不写死数字（守卫 tools/structure/test/device-viewport.test.ts）。但下面这些
+// 断言按接手计划写了字面值 390/844——正因为是字面值，改设计变量之前它们能先失败（RED）。参考机型再变时，除了设计变量本身
+// （packages/tokens/src/semantic/layout.json 的 screen.width/height），要一起改的就是这些断言（行号以接手 T2 修复轮 1 为准）：
+//   - 本文件：「layout.screen 是 390×844」「DeviceProvider 的手机框按 layout.screen 渲染成 390×844」两条；
+//   - packages/blocks/test/browser/blocks.test.tsx:130、:144：一级页、二级页骨架根节点整屏；
+//   - apps/docs/test/browser/pages-overview.test.tsx:135：页面总览缩略图 iframe 缩放前的尺寸；
+//   - apps/export/test/export.test.ts:122、:129、:132-133：查看器默认屏宽 390 与「390」按钮（「375」对照档不随参考机型变）；
+//   - apps/docs/test/browser/component-page.test.tsx:239-258（文档站分支的文件）：用 390×844 覆盖 layout.screen，D-7 之后等于
+//     默认值，要换成与默认值不同的尺寸才测得出「跟随」（T2 评审 M-4，转给文档站分支）。
+// 各浏览器测试 DEVICE 常量上方注释里的「D-7 起为 390×844」只是说明，换机型时顺手改；守卫规则用例里的 375/390 只是举例，不用改。
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'

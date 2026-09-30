@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/biz exec vitest run --project browser -t mind-belt：default|coupon-card：|product-card：(single-col|swimlane) -u
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3a59be2 + 修复轮 1 改动）
+# 开始：2026-09-30 23:10:10 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+
+
+ Test Files  1 passed | 8 skipped (9)
+      Tests  7 passed | 100 skipped (107)
+   Start at  23:10:11
+   Duration  4.91s (transform 0ms, setup 1.70s, import 21.57s, tests 1.09s, environment 0ms)
+
+# 结束：2026-09-30 23:10:21 CST
+exit=0
