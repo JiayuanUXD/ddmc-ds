@@ -65,3 +65,7 @@ blocks.ProductSummary.render(
   demoBlockContext('summary-1'),
 )
 ```
+
+## 触控热区
+
+规格胶囊在 `overflow-x-auto` 行里，腰封「有机汇」在 `overflow-hidden` 的 52px 腰封内，下沿又被上叠的信息卡盖住。纵向扩到 44px 会被裁掉或点到标题（CONVENTIONS §8.4）。这两类目标保持视觉高度（胶囊约 14–33px，腰封入口约 14px），横向都超过 44px。探针见 `touch-targets.test.tsx`。

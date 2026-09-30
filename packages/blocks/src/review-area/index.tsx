@@ -228,7 +228,7 @@ export const reviewAreaBlock = defineBlock({
                       like({ nickname: r.nickname })
                     })
                   }
-                  className="flex items-center justify-center cursor-pointer"
+                  className="hit-area-min relative flex items-center justify-center cursor-pointer"
                 >
                   <Icon name="like" size={24} />
                 </OptionalPressable>

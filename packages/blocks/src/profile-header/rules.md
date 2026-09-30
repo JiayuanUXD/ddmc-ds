@@ -14,3 +14,7 @@
 - 使用 `vars.color.bg.card`、`vars.color.bg.brandSubtle`、`vars.color.memberAux['900']` 与 `vars.color.member.gold`。
 - 文本使用 `type-header-18`、`type-header-14`、`type-standard-12`、`type-standard-11`、`type-standard-10`。
 - 尺寸间距统一使用设计变量，严格禁止硬编码。
+
+## 触控热区
+
+设置图标用 `hit-area-min`。它贴着头像行上沿，热区上沿有 2 个探针落在同层容器上（CONVENTIONS §8.4），有效命中盒大约 44×36。

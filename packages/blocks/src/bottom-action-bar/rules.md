@@ -50,3 +50,7 @@ import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
 
 blocks.BottomActionBar.render({ badge: { count: 2 } }, demoBlockContext('bar-1'))
 ```
+
+## 触控热区
+
+图标热区由 `AddToCartBar` 负责，约束见该组件 `rules.md`「触控热区」。加入购物车按钮用 `Button` 的 `hit-area-min`，高度不足 44px 的尺寸会扩到 44。

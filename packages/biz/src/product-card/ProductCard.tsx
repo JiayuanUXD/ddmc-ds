@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { CartButton, Icon, OptionalPressable, type BadgeData } from '@ddmc-ds/ui'
+import { CartButton, Icon, OptionalPressable, TitleTag, type BadgeData, type TitleTagType } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { splitPrice } from '../price/Price.js'
 import { productCardMeta } from './product-card.meta.js'
@@ -55,6 +55,12 @@ export interface ProductCardProps {
   orderCount?: string
   /** 榜单横幅文案，如 "新鲜水果榜第1名" */
   rankBanner?: string
+  /** 榜单标签文案，金色纯文字，如 "水产海鲜榜 第1名" */
+  rankTag?: string
+  /** 推荐理由，如 "免费宰杀｜高蛋白｜干净无沙" */
+  recommendReason?: string
+  /** 标题前业务标签，取值与 TitleTag 的 type 一致 */
+  titleTags?: TitleTagType[]
   /** 是否显示品质五星徽标 */
   star?: boolean
   /** 是否缺货售罄 */
@@ -74,9 +80,11 @@ export interface ProductCardProps {
 /** 标题行 */
 function TitleRow({
   title,
+  titleTags,
   maxLines,
 }: {
   title: string
+  titleTags?: TitleTagType[]
   maxLines?: number
 }) {
   const clampStyle: React.CSSProperties = maxLines
@@ -98,8 +106,33 @@ function TitleRow({
         ...clampStyle,
       }}
     >
+      {titleTags?.map((type) => (
+        <React.Fragment key={type}>
+          <TitleTag type={type} size="small" />{' '}
+        </React.Fragment>
+      ))}
       {title}
     </p>
+  )
+}
+
+/** 榜单标签：金色纯文字（ddds 商品卡片.tsx:317-334） */
+function RankTag({ text }: { text: string }) {
+  return (
+    <span
+      className="type-standard-11 inline-flex self-start whitespace-nowrap"
+      style={{
+        backgroundColor: vars.productCard.rankTagBg,
+        color: vars.productCard.rankTagText,
+        borderRadius: vars.radius['3'],
+        paddingTop: vars.space['1'],
+        paddingBottom: vars.space['1'],
+        paddingLeft: vars.space['3'],
+        paddingRight: vars.space['3'],
+      }}
+    >
+      {text}
+    </span>
   )
 }
 
@@ -606,6 +639,9 @@ export function ProductCard({
   mktTags = [],
   orderCount,
   rankBanner,
+  rankTag,
+  recommendReason,
+  titleTags,
   star = false,
   outOfStock = false,
   outOfStockText = '缺货公告',
@@ -660,7 +696,7 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} />
+            <TitleRow title={title} titleTags={titleTags} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}
@@ -684,6 +720,8 @@ export function ProductCard({
                 {orderCount}
               </p>
             )}
+            {recommendReason && <p className="type-standard-11 text-tertiary m-0">{recommendReason}</p>}
+            {rankTag && <RankTag text={rankTag} />}
           </div>
 
           {/* 价格与加购 */}
@@ -754,7 +792,7 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} />
+            <TitleRow title={title} titleTags={titleTags} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}
@@ -778,6 +816,8 @@ export function ProductCard({
                 {orderCount}
               </p>
             )}
+            {recommendReason && <p className="type-standard-11 text-tertiary m-0">{recommendReason}</p>}
+            {rankTag && <RankTag text={rankTag} />}
           </div>
 
           <div className="flex flex-col" style={{ gap: vars.space['3'] }}>
@@ -845,7 +885,7 @@ export function ProductCard({
             padding: vars.space['6'],
           }}
         >
-          <TitleRow title={title} maxLines={1} />
+          <TitleRow title={title} titleTags={titleTags} maxLines={1} />
           {mktTags.length > 0 && <MarketingTagRow tags={mktTags} />}
           <div className="mt-auto flex items-center justify-between">
             <PriceWithOrigin value={price} unit={unit} originPrice={originPrice} />
@@ -920,7 +960,7 @@ export function ProductCard({
             padding: vars.space['6'],
           }}
         >
-          <TitleRow title={title} maxLines={1} />
+          <TitleRow title={title} titleTags={titleTags} maxLines={1} />
           <div className="mt-auto flex items-center justify-between">
             <PriceWithOrigin value={price} unit={unit} originPrice={originPrice} />
             <div className="relative z-sticky">
@@ -984,7 +1024,7 @@ export function ProductCard({
           padding: vars.space['6'],
         }}
       >
-        <TitleRow title={title} maxLines={2} />
+        <TitleRow title={title} titleTags={titleTags} maxLines={2} />
         {mktTags.length > 0 && <MarketingTagRow tags={mktTags} />}
         <div className="flex items-center justify-between">
           <SmallPrice value={price} unit={unit} />

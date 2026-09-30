@@ -133,26 +133,31 @@
 
 ## 4. 未完成事项（含原因与代价）
 
-### 4.1 触控热区只覆盖了改造过的目标，未逐项补齐
-**现状**：本波在 16 处改造过的控件上按 §8 加了 `hit-area-*`；biz/blocks 里仍有小于 44px、
-**没有**加 `hit-area-*` 的图标/胶囊类目标（例如分类页三级标签胶囊与排序按钮在密集工具条里，
-纵向扩展会被相邻的可交互目标或裁切祖先吃掉；楼层里还有若干 18–24px 的图标按钮）。
-**代价**：这些目标的可触摸范围仍小于 44×44（WCAG 2.5.5）。CONVENTIONS §8.4 明确允许
-"两侧都被约束、扩不出 44px"的场景接受一个更小的热区并写明理由，但本波**还没有逐条写进
-各楼层的 `rules.md`**，也没有为它们补 `document.elementFromPoint` 探针测试。
-**下一步**：(a) 逐目标判定"能否扩"，能扩的补类名并用探针测试守住；(b) 不能扩的在该楼层的
-`rules.md` 的「触控热区」小节写明约束来源与实测的有效命中尺寸。
+### 4.1 触控热区——2026-09-30 已收口（未提交）
+**做法**：`packages/blocks/test/browser/touch-targets.test.tsx` 用 `document.elementFromPoint`
+探针遍历每个楼层第一个变体的可交互目标。能扩且探针落在自己身上的补了 `hit-area-*`
+（加购栏购物车只往左、AI 助手只往右，明细只往右，按钮统一 `hit-area-min`）。
+扩出去会压到相邻目标或被 `overflow` 裁掉的，不挂无效热区，在测试的 `TOUCH_EXCEPTIONS`
+和对应 `rules.md`「触控热区」里写明约束与实测尺寸。
+**实测**：`pnpm exec vitest run test/browser/touch-targets.test.tsx`（在 `packages/blocks`）
+31 条全绿。全量 7 道门禁还没在这批改动上重跑。
 
-### 4.2 变量 `$description` 的行号出处没有逐条补齐
-**现状**：评审 I3 指出 search-bar、icon-grid 等文件的 `$description` 只写到文件、没有行号。
-本波没有逐条补齐（部分条目的行号在 `5e9c525` 里已经补上，但没有做完一轮全量核对）。
-**代价**：设计负责人复核时要自己回 ddds 源码定位。**下一步**：按文件逐个核对并补 `第 N 行`。
+### 4.2 变量 `$description` 行号——评审点名的 search-bar / icon-grid 已补（未提交）
+**已做**：`search-bar.json` 9 条、`icon-grid.json` 12 条原先只写到文件名。已对照 ddds
+`搜索栏.tsx`、`金刚位.tsx` 补上 `第 N 行`，并重跑 `pnpm tokens:build`。
+**未做**：阶段 2「按代理普查补充」的描述（quality-traceability 2 条、today-frenzy 1 条、
+ingredient-nutrition 1 条、faq 1 条、review-area 1 条）没有单一源码行，这次没改。
+原始色板 / 语义变量里还有大量没有行号的描述，不在 I3 点名范围内。
 
-### 4.3 逐层定位变量没有重构成 `layers.ts`（P3-R20）
-**现状**：`module-title`（21 个 `frenzy-*`）、`quality-traceability`（盾牌图层）、`search-bar`
-（AI 字形）仍以"每个图层一个定位变量"的形式存在，没有改成同目录 `layers.ts` 的百分比 inset。
-**代价**：图层定位变量数量偏多、与 P3-R20 不符。**下一步**：按 P3-R20 重构；删变量前按交接
-§5.1 第 4 条判断能否直接删，拿不准走弃用流程。
+### 4.3 逐层定位变量已改成 `layers.ts`（P3-R20，2026-09-30，未提交）
+**做法**：字形、盾牌图层、AI 圆底/字形的像素位置换成相对容器的百分比 inset，放在
+`module-title/assets/layers.ts`、`quality-traceability/assets/layers.ts`、`search-bar/assets/layers.ts`。
+容器框本身仍是设计变量：`module-title.frenzy-width/height`（60×22）、`quality-traceability.shield-width/height`（15.75×18）。
+AI 火花保持 ddds 的写法（只给 inset、不把图片拉满盒子），否则截图会变形。
+**删变量**：19 个 `frenzy-char/flame-*`、4 个 `search-bar.ai-glyph-*`、11 个盾牌图层变量。
+它们是阶段 4/5 新增的 provisional，重构后没有消费者，按交接 §5.1 第 4 条例外直接删，没有替代变量可走弃用。
+已跑 `pnpm tokens:build` 和 `pnpm governance seed --phase 1`。
+**实测**：模块标题、搜索栏、品控溯源的示例截图与基准一致。`pnpm lint:tokens` 检查了 431 个文件，没有写死数值。
 
 ### 4.4 提单页 / 订单详情页（Track 5.4）——被 D-2 阻塞，未重构
 **现状**：两页仍复用 `CartItemGroup`（已解耦交互：未绑定事件时勾选框/步进器不再渲染成可用控件，
@@ -168,16 +173,18 @@
 分类页另外有「该分类下暂无商品」的列表空态。文档站的页面预览会把 `config.states` 渲染成可点状态
 入口（`preview.html?kind=page&id=<id>&state=<name>`），可逐一点开验证；`packages/page/test/
 pages-states.test.ts` 守住"每个状态都真的改到了某个楼层的 props"。
-**未做**：商品详情页的规格切换/库存态、购物车的失效商品单独状态、浮层（overlays）在新页面上的使用
-（`page.overlays` 目前只有商详的优惠浮层在用）；每个页面"覆盖 ddds 原型里出现的全部状态"没有逐条核对。
-**代价**：D4 在 5 个页面上各有一个可演示状态，但还不是"每个原型状态都有"。
-**下一步**：按 ddds 原型逐页列状态清单（含浮层），逐个补 `states`/`overlays` 并补测试。
+**2026-09-30 续作**：商详补了「切换规格」（`product.summaryOtherSpec`，选中另一条规格）；库存态沿用已有的「缺货」。
+购物车默认不再带失效商品，另有「含失效商品」状态（`cart.itemGroupExpired`）。`pnpm check:pages` 7 个页面通过，
+`pages-states.test.ts` 6 条通过。
+**仍未做**：分类、我的、提单、订单详情没有 ddds 浮层可照抄，`overlays` 仍只有商详优惠浮层。
+ddds 购物车原型里的「相似推荐卡」没有对应楼层，失效状态用的是现有失效商品列表，不是那张推荐卡。
 
 ### 4.6 Track 7.2 与其余次要项
-未完成：`componentMap` 的"商品瀑布流→product-gallery"（本波核对时该条目已不存在于仓库里任何
-配置文件，见 §6）、骨架 `handler` 按契约推导类型、`packages/page/README.md` 补 `template.on`
-与 `visible` 的说明、`apps/docs/test/browser/tokens-categories.test.tsx` 的「待迁移」断言、
-ProductCard 使用 ui 的 `TitleTag`/推荐理由/榜单标签。
+`componentMap` 瀑布流映射、骨架 `handler` 类型、`packages/page/README.md` 的 `template.on`/`visible`、
+文档站「待迁移」断言已在 `875521c` / `e015350` 及既有测试里落地。
+**2026-09-30**：ProductCard 接上 ui `TitleTag`（`titleTags`）、推荐理由（`recommendReason`）、
+榜单标签（`rankTag`，底色 `product-card.rank-tag-bg`、文字 `product-card.rank-tag-text`）。
+单列示例截图已更新，能看到「新品」「疯抢」、推荐理由和金色榜单标签。
 
 ### 4.7 大模型的实际生成验收（C1 完成标准的后半段）
 **现状**：C1 完成标准要求"D-1 决定之后，用 3 条不在关键词表里的描述生成页面"。D-1 未决定，
@@ -244,7 +251,10 @@ ProductCard 使用 ui 的 `TitleTag`/推荐理由/榜单标签。
 
 - 阻塞项 C1/C3/C4/C5 与重要项 I1/I2/I3(4.1)/I4(5.1/5.2/5.3)/I5(5.5/5.6)/I6 已完成修复并有测试守住；
   7 道门禁在 `2313d06` 上全绿（数字见 §1、§2）。
-- **仍未完成**：§4 列出的 7 组事项（触控热区逐项收口、变量行号、`layers.ts` 重构、
-  提单/订单详情页（D-2 阻塞）、页面状态覆盖、Track 7.2 与其余次要项、真实大模型端到端生成）。
+- **2026-09-30 续作（未提交）**：§4.1 触控热区已收口；§4.2 里 search-bar / icon-grid 的行号已补；
+  §4.3 图层定位已改成 `layers.ts`。ProductCard 已接上 TitleTag、推荐理由和榜单标签。
+  商详有「切换规格」，购物车有「含失效商品」。
+  仍未完成：提单/订单详情页（D-2，没有设计来源）、其它页面的浮层（没有可照抄的 ddds 浮层）、
+  真实大模型端到端生成（没有密钥）。
 - 因此本记录**不**声明"阶段 4–5 修复波全部完成"，也不把交接状态置为 `READY`；
   交接状态见 `docs/handoff/STATUS.md`（当前 `IN_PROGRESS`，下一步按 §4 逐项推进）。

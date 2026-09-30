@@ -66,3 +66,7 @@
 | 第 85 行 渐隐遮罩 `width: 40`, `linear-gradient` | 内联渐变与 40 宽度 | `vars.ingredientNutrition.tableFadeWidth` + `vars.ingredientNutrition.rightFadeGradient` | 结构化渐变变量 |
 | 第 99 行 `<配料标识 文案={...} />` | ddds 独立私有组件 | 复用 `@ddmc-ds/biz` 的 `<IngredientBadge />` | 业务组件下沉复用 |
 | 第 125 行 勾图标 | `./assets/勾.svg` | `./assets/check.svg` | 英文规范化重命名 |
+
+## 触控热区
+
+配料表和营养成分表里的可点片段是连续文本中的行内目标（含行内放大镜），高度受行高约束。这是 WCAG 2.5.5 的 Inline 例外，不挂 `hit-area-*`。

@@ -18,3 +18,7 @@
 
 - `activityPress`: 点击天天赢免单等营销活动入口
 - `tilePress`: 点击特定特色瓷片，携带 `{ label: string }`
+
+## 触控热区
+
+「天天赢免单」视觉高 18px、宽 71px。它和下面的功能胶囊只隔 `space.8`，纵向扩到 44px 会压到胶囊（CONVENTIONS §8.3），所以不挂 `hit-area-*`。横向已经超过 44px。

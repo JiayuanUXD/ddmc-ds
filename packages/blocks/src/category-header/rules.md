@@ -17,3 +17,7 @@
 - 顶层使用 `vars.homeHeader.bgGradient` 作为统一的叮咚品牌绿色渐变浸润背景。
 - 搜索条圆角使用 `vars.radius.full`，与首页搜索栏保持设计语言一致。
 - 零硬编码像素与字号，全部消费 `@ddmc-ds/tokens`。
+
+## 触控热区
+
+搜索条视觉高 32px，和下面的分类行紧挨着，纵向扩展的下沿会被分类行抢走（CONVENTIONS §8.3），所以搜索条不挂 `hit-area-*`。横向已经超过 44px。「全部」用 `hit-area-min-s`，只往左扩。

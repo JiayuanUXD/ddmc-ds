@@ -72,7 +72,6 @@ export function DingdongFeatures({
         <OptionalPressable
           aria-label={activityText}
           onPress={onActivityPress}
-          className="hit-area-min-y"
           style={{
             position: 'relative',
             background: vars.dingdongFeatures.activityButtonGradient,

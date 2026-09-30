@@ -36,7 +36,7 @@ export const checkoutPayBarBlock = defineBlock({
             )}
             <OptionalPressable
               onPress={onDetailPress}
-              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-secondary"
+              className="hit-area-min-e flex items-center cursor-pointer bg-transparent p-0 text-secondary"
               style={{ position: 'relative' }}
             >
               <span className="type-standard-11 text-secondary">明细</span>

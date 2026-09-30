@@ -50,3 +50,7 @@ blocks.ProductGallery.render(
   demoBlockContext('gallery-1'),
 )
 ```
+
+## 触控热区
+
+锚点胶囊同一行、间距 9px，横向扩到 44px 会重叠（CONVENTIONS §8.3）。用 `hit-area-min-y` 只加高，视觉宽可以小于 44px。纵向命中高 44px。

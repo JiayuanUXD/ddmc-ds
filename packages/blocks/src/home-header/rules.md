@@ -24,3 +24,7 @@
 - `search`: 触发热词/输入内容搜索，载荷 `{ keyword: string }`
 - `scan`: 点击扫码图标
 - `aiPress`: 点击左侧 AI 快捷入口
+
+## 触控热区
+
+定位栏地址用 `hit-area-min-y`，消息图标用 `hit-area-min`。地址热区和下面的搜索栏只隔 `space.9`，下沿有 1 个探针落在搜索按钮上。消息图标贴在顶栏右上角，44px 热区有探针落在视口外。这两处按 CONVENTIONS §8.3/§8.4 登记为例外，探针见 `touch-targets.test.tsx`。

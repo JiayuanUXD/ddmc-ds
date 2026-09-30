@@ -39,8 +39,8 @@ export const productGalleryBlock = defineBlock({
                   onPress={anchorPress && (() => anchorPress({ anchor: anchor.label }))}
                   className={
                     anchor.active
-                      ? 'type-standard-11 flex items-center rounded-full px-9 py-3 whitespace-nowrap text-inverse'
-                      : 'type-standard-11 whitespace-nowrap text-inverse'
+                      ? 'hit-area-min-y relative type-standard-11 flex items-center rounded-full px-9 py-3 whitespace-nowrap text-inverse'
+                      : 'hit-area-min-y relative type-standard-11 whitespace-nowrap text-inverse'
                   }
                   style={anchor.active ? { background: vars.productGallery.pillSelectedBg } : undefined}
                 >
@@ -52,7 +52,7 @@ export const productGalleryBlock = defineBlock({
           {props.careGuide && (
             <OptionalPressable
               onPress={careGuidePress && (() => careGuidePress())}
-              className="type-standard-11 flex h-20 items-center gap-1 rounded-full pl-9 pr-4 whitespace-nowrap text-inverse backdrop-blur-glass"
+              className="hit-area-min-y relative type-standard-11 flex h-20 items-center gap-1 rounded-full pl-9 pr-4 whitespace-nowrap text-inverse backdrop-blur-glass"
               style={{ background: vars.productGallery.pillBg }}
             >
               {props.careGuide}

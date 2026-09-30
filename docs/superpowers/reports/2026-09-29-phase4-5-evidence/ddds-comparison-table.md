@@ -30,7 +30,7 @@
 | 容器布局 | `flex w-full items-start gap-[9px] px-[9px]` (搜索栏.tsx:17) | `vars.space['9']` | 9px 间距与留白 | 一致 |
 | AI 入口容器 | `div role="button" ... size-[32px]` (搜索栏.tsx:19) | `vars.searchBar.aiSize` | 32px × 32px | 一致 |
 | AI 背景圆形 | `size-[30px]` (搜索栏.tsx:20) | `vars.searchBar.aiCircleSize` | 30px × 30px | 一致 |
-| AI 字符尺寸 | `h-[13.431px] w-[16.576px]` (搜索栏.tsx:21) | `vars.searchBar.aiGlyph*` | 16.576px × 13.431px | 一致 |
+| AI 字符尺寸 | `h-[13.431px] w-[16.576px]` (搜索栏.tsx:21) | `search-bar/assets/layers.ts` 百分比 inset（P3-R20） | 相对 32×32 容器 | 一致 |
 | AI 星火定位 | `inset: 46.8% 23.5% 30.34% 24.47%` (搜索栏.tsx:22) | `vars.searchBar.aiSpark*` | 46.8% / 23.5% | 一致 |
 | 胶囊输入区 | `rounded-[16px] bg-light-white py-[2px]` (搜索栏.tsx:25) | `vars.radius['16']`, `vars.color.bg.card` | 16px 圆角，#FFFFFF | 一致 |
 | 扫码图标 | `<Icon name="Scanner" size={16}>` (搜索栏.tsx:27) | `<Icon name="Scanner" size={16}>` | 16px 扫码图标 | 一致 |
@@ -160,11 +160,8 @@
 | 视觉与结构要素 | ddds 原实现（文件:行） | ddmc-ds 设计变量 / 属性 | 解析值 | 是否一致 |
 |---|---|---|---|---|
 | 今日疯抢标题尺寸 | `width: 60, height: 22` (模块标题.tsx:21) | `vars.moduleTitle.frenzyWidth*` | 60px × 22px | 一致 |
-| 字形「今」定位 | `left: 0, top: 4, 13.885 × 13.931` (模块标题.tsx:28-32) | `vars.moduleTitle.frenzyCharJin*` | left: 0, top: 4px | 一致 |
-| 字形「日」定位 | `left: 16.55, top: 4.31, 11.344 × 13.625` (模块标题.tsx:40-44) | `vars.moduleTitle.frenzyCharRi*` | left: 16.55px, top: 4.31px | 一致 |
-| 字形「疯」定位 | `left: 30.56, top: 4, 13.901 × 13.931` (模块标题.tsx:52-56) | `vars.moduleTitle.frenzyCharFeng*` | left: 30.56px, top: 4px | 一致 |
-| 字形「抢」定位 | `left: 45.87, top: 4, 13.962 × 13.931` (模块标题.tsx:64-68) | `vars.moduleTitle.frenzyCharQiang*` | left: 45.87px, top: 4px | 一致 |
-| 火焰装饰定位 | `left: 35.93, top: 8.53, 6.787 × 9.032, -11.31deg` (模块标题.tsx:76-81) | `vars.moduleTitle.frenzyFlame*` | 旋转 -11.31deg | 一致 |
+| 字形定位 | 今/日/疯/抢的绝对像素 (模块标题.tsx:28-68) | `module-title/assets/layers.ts` 百分比 inset（P3-R20） | 相对 60×22 容器 | 一致 |
+| 火焰装饰定位 | `left: 35.93, top: 8.53, 6.787 × 9.032, -11.31deg` (模块标题.tsx:76-81) | `module-title/assets/layers.ts` 的 `FRENZY_FLAME` | 相对 60×22，旋转 -11.31deg | 一致 |
 
 ---
 

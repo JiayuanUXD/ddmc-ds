@@ -70,3 +70,11 @@ import { AddToCartBar } from '@ddmc-ds/biz'
 // 缺货
 <AddToCartBar outOfStock onAdd={addToCart} />
 ```
+
+## 触控热区
+
+三个 24px 图标入口相邻（间距 `gap-18`），对称扩到 44px 会互相重叠（CONVENTIONS §8.3）。
+
+- 购物车：`hit-area-min-s`，只往左扩，命中盒 44×44。
+- AI 助手：`hit-area-min-e`，只往右扩，命中盒 44×44。
+- 收藏：夹在中间，横向扩出会压到两侧图标。只用 `hit-area-min-y`，视觉 24×24，纵向命中高 44。探针见 `packages/blocks/test/browser/touch-targets.test.tsx`。

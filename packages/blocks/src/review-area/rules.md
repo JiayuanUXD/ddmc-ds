@@ -63,3 +63,7 @@
 | 第 103-107 行 星级展示 | 间距 4.5、未点亮 0.3 透明度 | `vars.reviewArea.starGap`、`vars.reviewArea.starEmptyOpacity` | 间距与透明度全部变量化 |
 | 第 115-116 行 正文 | 行高 22px 3行截断 | `vars.text.paragraph['14Loose']`（14px/22px） | 语义化段落排版变量 |
 | 第 129-133 行 点赞按钮 | `ctx.emit('点赞', ...)` 阻止冒泡 | `OptionalPressable` + `ctx.handler('like')` 阻止冒泡 | 符合 P1-R11 交互规范 |
+
+## 触控热区
+
+标题行视觉高约 18px，标签行视觉高 28px，两行之间只隔 `space.12`，标签行还有 `overflow-x-auto`。纵向扩到 44px 会互相抢走点击（CONVENTIONS §8.3/§8.4），所以这两行不挂 `hit-area-*`。点赞图标用 `hit-area-min`，命中盒 44×44。

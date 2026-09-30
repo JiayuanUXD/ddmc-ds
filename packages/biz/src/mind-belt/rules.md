@@ -42,3 +42,7 @@ import { MindBelt } from '@ddmc-ds/biz'
 
 <MindBelt label="有机汇" onPress={goZone} />
 ```
+
+## 触控热区
+
+右侧入口视觉约 49×14，贴在 52px 高、`overflow-hidden` 的腰封右上角，下沿又被上叠的信息卡盖住。纵向扩到 44px 会被裁掉或点到标题（CONVENTIONS §8.4），所以不挂 `hit-area-*`。横向已经超过 44px。

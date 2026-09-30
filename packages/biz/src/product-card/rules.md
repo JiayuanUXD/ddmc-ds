@@ -38,6 +38,9 @@
 | 单列主图尺寸 | `width: 90, height: 90` (商品卡片.tsx:399) | `vars.productCard.singleColImageSize` | 90px × 90px | 一致 |
 | 单列卡片内边距 | `padding: 9` (商品卡片.tsx:395) | `vars.space['9']` | 9px | 一致 |
 | 双列卡片圆角 | `borderRadius: 12` (商品卡片.tsx:449) | `vars.radius['12']` | 12px | 一致 |
+| 标题前标签 | `标题前标签` 尺寸小 (商品卡片.tsx:51-54) | ui `TitleTag` `size="small"` | 类型与文案锁定 | 一致 |
+| 推荐理由 | 类型注释「免费宰杀｜高蛋白｜干净无沙」(types.ts:82-83)；定高布局在 ddds 里未渲染 | `recommendReason`，`type-standard-11` | 有值才显示 | 补上 ddds 声明了但没画出来的字段 |
+| 榜单标签 | 金色纯文字 (商品卡片.tsx:317-334) | `rankTag`，`rank-tag-bg` / `rank-tag-text` | #F6EACE / #955931 | 一致 |
 | 双列卡片内边距 | `padding: '6px 9px 9px'` (商品卡片.tsx:463) | `vars.space['6']` / `vars.space['9']` | 6px 9px 9px | 一致 |
 | 下单数金色文字 | `ORDER_COUNT_GOLD = '#B28E60'` (商品卡片.tsx:14) | `vars.productCard.orderCountText` | #B28E60 | 一致 |
 | 榜单横幅底色 | `rgba(255,199,69,0.1)` (商品卡片.tsx:296) | `vars.productCard.rankBannerBg` | rgba(255,199,69,0.1) | 一致 |
