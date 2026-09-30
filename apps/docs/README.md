@@ -35,7 +35,8 @@
 - `pnpm docs:build`（根目录）/ `pnpm build`（本目录）：产出 `dist/`，两个构建入口——`index.html`（外壳）与 `preview.html`
   （组件/页面预览 iframe，见 `vite.config.ts` 顶部注释）。
 - `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
-  预算数字不要改，超了先查是什么混进了首屏。
+  预算数字不要改，超了先查是什么混进了首屏。组件页的「设计变量」一节读 `dist-manifest/`（git 忽略的构建产物），浏览器测试开始前
+  由 `test/global-setup.ts` 补上（两份清单都在就不动；缺了就跑 `pnpm manifest` 背后的同一个脚本），干净检出上不用先 `pnpm manifest`。
 
 ## 部署 `dist/` 时的注意事项
 
