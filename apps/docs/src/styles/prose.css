@@ -51,6 +51,19 @@
   padding-left: var(--space-20);
 }
 
+/* 引用块（最终评审 G8）：30 份 rules.md 开头的出处说明、figma-writeback.md 开头的提示都是引用块，原来没有任何样式（外边距、
+ * 内边距、边框都是 0，读起来就是正文）。照常见的写法：左边一条细线、左内边距、次级文字色；里面最后一段不再多留下边距 */
+.docs-prose blockquote {
+  margin-bottom: var(--space-16);
+  padding-left: var(--space-16);
+  border-left: var(--size-2) solid var(--docs-color-border);
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
 .docs-prose ul {
   list-style: disc;
 }
