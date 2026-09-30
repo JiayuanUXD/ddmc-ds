@@ -13,6 +13,8 @@
 //    Icon 组件页的「全部图标」图库（IconGallery）和设计变量·版式页里的机型示意（LayoutScale）；
 // 3. 两个包只在 apps/docs 的 package.json 里声明；
 // 4. 每个图标都经 DocsIcon 渲染（对读屏隐藏、尺寸取 --size-* 变量），不直接把包里的图标组件写进页面。
+// 5. DocsIcon 的尺寸类型（DocsIconSize）与样式表（styles/icons.css）里的 [data-size] 规则一一对应：加新尺寸要两处一起加，漏了样式表那一处，
+//    图标悄悄按默认的 16 画（F2 评审 M7）。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -273,5 +275,38 @@ describe('依赖只加在 apps/docs', () => {
       )
     })
     expect(offenders).toEqual([])
+  })
+})
+
+describe('图标尺寸：DocsIconSize 与 styles/icons.css 一一对应', () => {
+  // DocsIcon.tsx 里写着「样式表里每个取值一条规则，要加新尺寸两处一起加」——靠人记的事交给测试。各个尺寸真正画出来是不是那么大，由
+  // test/browser/icons.test.tsx 按页面上的每处图标逐个量；这里守的是「类型里有、样式表里没有」这种量不出来的遗漏。
+  const docsIcon = readFileSync(join(SRC, 'icons/DocsIcon.tsx'), 'utf8')
+  const css = readFileSync(join(SRC, 'styles/icons.css'), 'utf8')
+  const declared = (/export type DocsIconSize = ([\d\s|]+)/.exec(docsIcon)?.[1] ?? '')
+    .split('|')
+    .map((n) => Number(n.trim()))
+    .filter((n) => n > 0)
+  const defaultSize = Number(/\bsize = (\d+)/.exec(docsIcon)?.[1])
+  const baseRule = /\.docs-icon\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+  const rules = [...css.matchAll(/\.docs-icon\[data-size='(\d+)'\]\s*\{([^}]*)\}/g)].map((m) => ({ size: Number(m[1]), body: m[2]! }))
+  const ascending = (a: number, b: number) => a - b
+
+  it('解析出了类型里的尺寸、默认尺寸和样式表里的规则（防止写法变了让下面的断言空转）', () => {
+    expect(declared.length).toBeGreaterThan(1)
+    expect(Number.isInteger(defaultSize)).toBe(true)
+    expect(baseRule).not.toBe('')
+    expect(rules.length).toBeGreaterThan(0)
+  })
+
+  it('默认尺寸由 .docs-icon 自己给（宽高都取 --size-<默认值>）；其余每个尺寸各有一条 [data-size] 规则，宽高都取 --size-<尺寸>，样式表里没有类型里没有的尺寸', () => {
+    expect(declared, '默认尺寸是类型允许的尺寸').toContain(defaultSize)
+    expect(baseRule).toContain(`width: var(--size-${defaultSize})`)
+    expect(baseRule).toContain(`height: var(--size-${defaultSize})`)
+    expect(rules.map((rule) => rule.size).sort(ascending)).toEqual(declared.filter((n) => n !== defaultSize).sort(ascending))
+    for (const { size, body } of rules) {
+      expect(body, `${size} 的规则：宽`).toContain(`width: var(--size-${size})`)
+      expect(body, `${size} 的规则：高`).toContain(`height: var(--size-${size})`)
+    }
   })
 })

@@ -2,7 +2,8 @@
 //
 // 实测 heroui.com 文档站（v3.2.6，1440×900，2026-09-30）用两套第三方开源图标：外壳（fumadocs）的搜索、菜单、深浅色切换、本页目录标题
 // 用 lucide（ISC），HeroUI 自己的组件与示例（复制、已复制、关闭、箭头）用 Gravity UI 图标（@gravity-ui/icons，MIT）。文档站在同一处用同一个图标，
-// 尺寸照实测：顶部栏搜索 16、菜单 18、深浅色切换 14、搜索弹窗里的搜索 20、本页目录标题 16、复制 16、关闭 16。
+// 尺寸照实测：顶部栏搜索 16、菜单 18、深浅色切换 14、搜索弹窗里的搜索 20、本页目录标题 16、复制 16、关闭 16；设计变量行里的复制是 12（沿用原来的尺寸，
+// HeroUI 没有对应的用法，F2 评审 M7 补上断言）。
 // 这里钉住三件事：图标都渲染出来（顶部栏、抽屉、代码块、头部、本页目录、搜索弹窗）、是这两个包里的那个图标、尺寸对；以及读屏不被图标打扰
 // （图标一律 aria-hidden，控件的名称由 aria-label 或文字给）。
 import checkSvg from '@gravity-ui/icons/svgs/check.svg?raw'
@@ -16,7 +17,9 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts } from '../../src/data/contracts.js'
+import type { TokenEntry } from '../../src/data/tokens.js'
 import { CodeBlock } from '../../src/pages/components/CodeBlock.js'
+import { TokenRow } from '../../src/pages/tokens/TokenRow.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -158,6 +161,35 @@ describe('代码块', () => {
     expect(toggle.element().querySelector('svg'), '折叠按钮里没有图标').toBeNull()
     await toggle.click()
     expect(screen.getByRole('button', { name: '收起代码' }).element().querySelector('svg')).toBeNull()
+  })
+})
+
+// 设计变量行里「详情」展开后的复制按钮（CSS 变量、工具类各一个）：12 × 12 是 DocsIcon 的 size={12}（TokenRow.tsx）、样式表里 [data-size='12'] 那条规则一起给的。
+// 原来没有任何断言：删掉样式表里那条规则，这两个图标悄悄变回默认的 16，所有用例照样通过（F2 评审 M7，变异实测）。
+describe('设计变量行', () => {
+  const TOKEN: TokenEntry = {
+    path: 'space.9',
+    cssVar: '--space-9',
+    tier: 'semantic',
+    type: 'dimension',
+    value: '9px',
+    label: '间距·9',
+    provisional: false,
+    figmaPath: 'space/9',
+    description: '测试用的变量。',
+    utilities: ['p-9'],
+  }
+
+  it('「详情」里 CSS 变量与工具类的复制按钮是 Gravity 的 copy，12 × 12（布局尺寸与计算出的宽高都是），对读屏隐藏', async () => {
+    const screen = await render(<TokenRow token={TOKEN} preview={<div />} />)
+    await screen.getByText('详情').click()
+    for (const name of ['复制 var(--space-9)', '复制 p-9']) {
+      const icon = svgIn(screen.getByRole('button', { name }).element(), name)
+      expect(icon.querySelector('path')!.getAttribute('d'), `${name}：是 copy 图标`).toBe(pathData(copySvg))
+      expect(boxOf(icon), `${name}：图标 12 × 12`).toEqual({ width: 12, height: 12 })
+      expect([getComputedStyle(icon).width, getComputedStyle(icon).height], `${name}：样式表给的宽高`).toEqual(['12px', '12px'])
+      expect(icon.getAttribute('aria-hidden')).toBe('true')
+    }
   })
 })
 
