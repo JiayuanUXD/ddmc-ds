@@ -132,6 +132,40 @@ describe('覆盖率看板：/coverage 路由（阶段 4–5 修复波 Track 5.5�
     expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/coverage')).toBe(true)
   })
 
+  // 同步 main 后迁到文档站配色时顺带对齐（与设计变量页的最终评审 M4 同一改法）：main 提交的覆盖率页一级标题是旧字号
+  // type-header-24，导语是 type-standard-14，而且两者外面包着一层 flex 间距。这里要求与别的栏目一致：一级标题
+  // docs-text-h1 docs-fg，导语 docs-page-lead docs-text-body docs-fg-muted，两者之间只有导语自己的上边距。
+  it('一级标题与导语的样式、间距与别的栏目相同', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/coverage']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const heading = screen.getByRole('heading', { level: 1, name: '覆盖率' })
+    await expect.element(heading).toBeInTheDocument()
+    const h1 = heading.element()
+    const lead = document.querySelector('[data-docs-article] .docs-page-lead')
+    expect(lead?.textContent, '标题下的导语').toContain('普查目录')
+    const probeH1 = document.createElement('h1')
+    probeH1.className = 'docs-text-h1 docs-fg'
+    const probeLead = document.createElement('p')
+    probeLead.className = 'docs-page-lead docs-text-body docs-fg-muted'
+    document.body.append(probeH1, probeLead)
+    const pick = (element: Element) => {
+      const style = getComputedStyle(element)
+      return { fontSize: style.fontSize, lineHeight: style.lineHeight, fontWeight: style.fontWeight, color: style.color }
+    }
+    try {
+      expect(pick(h1)).toEqual(pick(probeH1))
+      expect(pick(lead!)).toEqual(pick(probeLead))
+    } finally {
+      probeH1.remove()
+      probeLead.remove()
+    }
+    const gap = lead!.getBoundingClientRect().top - h1.getBoundingClientRect().bottom
+    expect(gap, '标题与导语之间只有导语自己的上边距').toBeCloseTo(parseFloat(getComputedStyle(lead!).marginTop), 0)
+  })
+
   it('顶栏的栏目标签行里也有「覆盖率」', async () => {
     await render(
       <MemoryRouter initialEntries={['/']}>
