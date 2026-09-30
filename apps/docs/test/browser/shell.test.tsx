@@ -851,6 +851,56 @@ describe('桌面宽度的正文表格', () => {
   })
 })
 
+// 段落与列表项里没有空格的长行内代码（字段名串、文件路径）：640 起是桌面宽度，`overflow-wrap: anywhere` 只在紧凑模式生效（见上面），
+// 表格外面有滚动容器兜着，段落和列表项里的没有。一串比正文列还宽的字在 640 到约 700 宽下伸出正文列，把整页撑出横向滚动条
+// （生产构建实测：CouponList 640 宽多 30、figma-writeback 640 宽多 59、680 宽多 19；680 起 CouponList 的字串只是伸进右边的留白，页面还不滚动）。
+// 段落与列表项里的行内代码用 `overflow-wrap: break-word`：放不下一整行的字串在行尾折断，放得下的短代码不受影响。
+describe('桌面宽度的段落与列表里的行内代码', () => {
+  // 两页里没有空格、比 640 宽的正文列（504）还宽的一串：CouponList 使用规则一段里用斜杠连成一串的八个字段名（586 宽，每个字段名各是一个行内代码），
+  // figma-writeback 指南列表项里一个 72 个字符的路径（587 宽，一个行内代码）
+  const COUPON_FIELDS = 'title/memberBadge/remainingHint/expiry/note/scope/button/expanded'
+  const FIGMA_PATH = 'packages/tokens/dist/figma/{primitive,semantic,component,composite}.json'
+  /** 正文里含这一串字的段落或列表项 */
+  const blockWith = (run: string) => [...document.querySelectorAll<HTMLElement>('.docs-prose p, .docs-prose li')].find((block) => block.textContent?.includes(run))
+
+  it.each([
+    [640, '/components/CouponList', COUPON_FIELDS],
+    [680, '/components/CouponList', COUPON_FIELDS],
+    [640, '/guides/figma-writeback', FIGMA_PATH],
+    [680, '/guides/figma-writeback', FIGMA_PATH],
+  ])('%d 宽打开 %s：没有空格的长行内代码在正文列里折行，页面没有横向滚动', async (width, path, run) => {
+    withoutPreviewFrames()
+    await page.viewport(width, 900)
+    await renderAt(path)
+    // 使用规则、指南正文都是按需加载的：等那一串字出现
+    await expect.poll(() => blockWith(run), LAZY_WAIT).toBeDefined()
+    await twoFrames()
+    expect(document.querySelector('.docs-app')!.hasAttribute('data-compact'), '前提：这个宽度不是紧凑模式（紧凑模式本来就折）').toBe(false)
+    expect(pageWidths()).toEqual({ scrollWidth: width, clientWidth: width })
+    // 页面没有滚动不等于没有伸出去：字串也可能只是伸进右边的留白。每个行内代码都在它所在的段落或列表项的右边缘之内
+    const block = blockWith(run)!
+    const blockRight = block.getBoundingClientRect().right
+    for (const code of block.querySelectorAll('code')) {
+      for (const rect of code.getClientRects()) expect(rect.right, `「${code.textContent}」伸出了正文列`).toBeLessThanOrEqual(blockRight + 1)
+    }
+  })
+
+  // 放得下的短代码不受影响：规则只折放不下一整行的字串。1440 宽的正文列有 816，比上面两串都宽，这两页里的短代码各占一行
+  it.each([
+    ['/components/CouponList', ['button', 'expanded']],
+    ['/guides/figma-writeback', ['primitive.json', 'semantic.json', 'component.json', 'composite.json']],
+  ])('1440 宽 %s：段落与列表里的短行内代码 %j 各占一行，不从中间劈开', async (path, tokens) => {
+    withoutPreviewFrames()
+    await page.viewport(1440, 900)
+    await renderAt(path)
+    const codes = () => [...document.querySelectorAll<HTMLElement>('.docs-prose p code, .docs-prose li code')].filter((code) => tokens.includes(code.textContent ?? ''))
+    // 使用规则、指南正文都是按需加载的：等这几个行内代码出现
+    await expect.poll(() => new Set(codes().map((code) => code.textContent)).size, LAZY_WAIT).toBe(tokens.length)
+    await twoFrames()
+    for (const code of codes()) expect(code.getClientRects().length, `「${code.textContent}」占了几行`).toBe(1)
+  })
+})
+
 // 最终评审复查（裁决 P35）：组件值页里 `swiper.indicator-dot-radius` 是 9999px 的全圆角值，画成横条就有一万多像素宽，任何宽度下整页都能横向滚动
 describe('桌面宽度的组件值页', () => {
   it('1440 宽打开「设计变量 · 组件值」：页面没有横向滚动', async () => {

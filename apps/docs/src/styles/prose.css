@@ -97,6 +97,15 @@
   overflow-wrap: anywhere;
 }
 
+/* 段落与列表项里的行内代码在任何宽度下放不下一整行时，也在行尾折断：640 到约 700 宽（紧凑模式之外最窄的一档）下，正文列比 CouponList 里的
+ * 字段名串、figma-writeback 里的路径还窄，整页会横向滚动。用 `break-word` 而不用 `anywhere`：`anywhere` 会把最小内容宽度压到一个字符，
+ * 表格的自动布局按它分列，短代码那一列被压窄、短代码被劈开（见上面）；`break-word` 不改内在尺寸，就算表格嵌在列表项里（`li code` 也会选中它的
+ * 单元格）也压不窄列。所以表格单元格另外处理：仍只在紧凑模式折字，桌面宽度下太宽的表格靠自己外面的容器滚动 */
+.docs-prose p code,
+.docs-prose li code {
+  overflow-wrap: break-word;
+}
+
 .docs-prose pre {
   padding: var(--space-16);
   overflow-x: auto;
