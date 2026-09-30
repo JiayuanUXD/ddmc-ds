@@ -16,9 +16,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import type { CSSProperties } from 'react'
+import { values } from '@ddmc-ds/tokens'
 import { Swiper } from '../../src/swiper/Swiper.js'
 import type { SwiperRef } from '../../src/swiper/Swiper.js'
 import { swiperDemos } from '../../src/swiper/index.js'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
   function slides(n: number) {
@@ -157,10 +161,10 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：Swiper 的契约示例截图基准放在这个独立文件里
 // （不是 components.test.tsx 共用的那个循环），原因见文件顶部的注释。
-describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const demo of swiperDemos) {
     it(`swiper：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
       // describe block 顶部注释——`lineHeight: 0` 消灭 container 与内联级 demo 根节点之间的
       // "支柱"，不用 flex（会拉伸没有显式宽度的子节点）。

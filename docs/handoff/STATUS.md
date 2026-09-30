@@ -25,6 +25,9 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 
 ## 进展记录（时间倒序）
 
+- 2026-09-30 22:30 CST：**设计负责人决定（D-7，主会话转达）：设计系统参考机型由 375×812 改为 390×844（与 Figma DDMC APP UI Kits 帧一致）。** 接手 T2 已落地：`layout.screen` 390×844、测试视口改取设计变量、ui/biz/blocks 截图基准按新机型重建。STATUS 仍为 BLOCKED。
+  补充：依据是 Figma 帧 `25720:188895`「提单页」与 `25708:175995`「订单详情_配送中」均为 390×844。覆盖率不变（99.5%，1810/1819），不需要登记 Q2。导出查看器默认按 390 显示，另留一个 375 供与 ddds 对照。截图基准三个包的张数不变（ui 175、biz 34、blocks 63），全部重建。查看基准时发现 QualityTraceability 卡片没有铺满，已按 ddds 改为整宽。订单楼层写死的 372 宽留给 T11。证据在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/`。
+
 - 2026-09-30 20:44 CST：Claude Code 按接手计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md` 开工；T1 完成：门禁在干净检出上复绿（`d3e00a3` 干净检出终验，见 `t01-gates/final/`）、失败截图删除并加忽略规则、修复波记录勘误。STATUS 仍为 BLOCKED（接手期间防止 Antigravity 恢复修改），全部完成后由 Claude Code 提请设计负责人批准再改。补充：阶段 1 的 `tokens.provisional` 摘要漂移已由 main 的 `905f9a6` 重跑种子消除，T1 加了守卫 `tools/governance/test/repo-drift.test.ts`；干净检出上要先 `pnpm manifest` 再跑全量测试（文档站 `component-page.test.tsx` 有一条浏览器测试依赖 git 忽略的 `dist-manifest/`，不先生成就失败 1 条；这条测试属于文档站分支，根因修复已提请主会话），门禁原始输出与说明见 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/`。
 
 - 2026-09-30 19:00 CST：**设计负责人决定：阶段 4–5 的后续工作全部由 Claude Code 完成，不再交给 Antigravity。STATUS 置为 `BLOCKED`（原因即此条）。Antigravity 请停止在本仓库的修改，不要再按复验收报告 §7 动手。** 复验收报告 §7 的清单与 §1.1 的决定由 Claude Code 在单独分支上执行，完成后由 Claude Code 更新本文件。

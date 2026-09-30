@@ -1,8 +1,12 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { blocks, contracts, demoBlockContext, demos, templateContracts, templates } from '../../src/index.js'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 // Track E（final-review.md I8）：以前是一份手写的 8 项 [kebabName, demos] 数组，新增楼层容易忘记
 // 同步。`contracts`（`../../src/contracts.ts`，`pnpm manifest`/`check:pages` 依赖其完整性）里
@@ -49,11 +53,11 @@ async function ensureImagesLoaded(): Promise<void> {
 
 // Track E（final-review.md I8）：`blockDemoSets` 现在从 `contracts`+`demos` 派生（见上），新增
 // 楼层、新增示例都会自动被纳入这个循环，不需要再手动往数组里加一行——这次这句话是真的。
-describe('楼层示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const [kebabName, list] of blockDemoSets) {
     for (const demo of list) {
       it(`${kebabName}：${demo.name}`, async () => {
-        await page.viewport(375, 812)
+        await page.viewport(DEVICE.width, DEVICE.height)
         // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
         // describe block 顶部注释——`lineHeight: 0` 让 container 与内联级 demo 根节点之间的
         // "支柱"（CSS2.1 §10.8）恒为 0 高度，不再随 body 是否加载过 antd-mobile 的全局排版而抖动；
@@ -67,10 +71,10 @@ describe('楼层示例截图基准（375 宽视口，每个契约的每个示例
   }
 })
 
-describe('骨架示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('骨架示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const demo of demos.PrimaryTemplate!) {
     it(`primary：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await ensurePriceFontLoaded()
       await expect.element(screen.locator).toMatchScreenshot(`template-primary-${demo.name}`)
@@ -79,7 +83,7 @@ describe('骨架示例截图基准（375 宽视口，每个契约的每个示例
 
   for (const demo of demos.SecondaryTemplate!) {
     it(`secondary：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await ensurePriceFontLoaded()
       await expect.element(screen.locator).toMatchScreenshot(`template-secondary-${demo.name}`)
@@ -88,7 +92,7 @@ describe('骨架示例截图基准（375 宽视口，每个契约的每个示例
 
   for (const demo of demos.SheetTemplate!) {
     it(`sheet：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}`)
     })
@@ -113,7 +117,7 @@ describe('BottomActionBar 交互', () => {
 
 describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上（不是空壳）', () => {
   it('primary：标记就是骨架自己的根节点，高度非零', async () => {
-    await page.viewport(375, 812)
+    await page.viewport(DEVICE.width, DEVICE.height)
     const demo = demos.PrimaryTemplate![0]!
     const screen = await render(<>{demo.render()}</>)
     const marked = document.querySelector('[data-ddmc-template="primary"]')
@@ -121,10 +125,13 @@ describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上
     expect(marked).toBe(screen.container.firstElementChild)
     expect(marked!.getAttribute('data-ddmc-version')).toBe(templates.primary.version)
     expect((marked as HTMLElement).getBoundingClientRect().height).toBeGreaterThan(0)
+    // 接手 T2（设计负责人 2026-09-30 决定 D-7）：骨架根节点就是整屏，按 layout.screen 渲染成参考机型 390×844
+    const rect = (marked as HTMLElement).getBoundingClientRect()
+    expect([rect.width, rect.height], '一级页骨架根节点是整屏 390×844（layout.screen，D-7）').toEqual([390, 844])
   })
 
   it('secondary：标记就是骨架自己的根节点，高度非零', async () => {
-    await page.viewport(375, 812)
+    await page.viewport(DEVICE.width, DEVICE.height)
     const demo = demos.SecondaryTemplate![0]!
     const screen = await render(<>{demo.render()}</>)
     const marked = document.querySelector('[data-ddmc-template="secondary"]')
@@ -132,10 +139,13 @@ describe('骨架：data-ddmc-template 标记落在真正渲染内容的节点上
     expect(marked).toBe(screen.container.firstElementChild)
     expect(marked!.getAttribute('data-ddmc-version')).toBe(templates.secondary.version)
     expect((marked as HTMLElement).getBoundingClientRect().height).toBeGreaterThan(0)
+    // 接手 T2（D-7）：同上，二级页骨架根节点也是整屏 390×844
+    const rect = (marked as HTMLElement).getBoundingClientRect()
+    expect([rect.width, rect.height], '二级页骨架根节点是整屏 390×844（layout.screen，D-7）').toEqual([390, 844])
   })
 
   it('sheet：标记落在 Sheet 实际渲染面板内容的节点上（含标题与 .adm-popup-body），高度非零', async () => {
-    await page.viewport(375, 812)
+    await page.viewport(DEVICE.width, DEVICE.height)
     const demo = demos.SheetTemplate![0]!
     await render(<>{demo.render()}</>)
     const marked = document.querySelector('[data-ddmc-template="sheet"]')
@@ -210,7 +220,10 @@ describe('ProductSummary 交互', () => {
 // （外层 div 是块级元素，永远等于容器减边距，量它测不出 w-full 被删掉的回归，Task 8 复审指出）。
 // 期望宽度 = 楼层标记宽度 − 2×页面边距；页面边距从设计变量 `--space-page-gutter` 的计算值读取，
 // 不在测试里手抄数值。内容故意很短（shrink-wrap 时会比整宽窄得多），回归会被明确捕获。
-describe('PromoBar/ServiceBar 卡片宽度铺满容器（fix round 1 #1）', () => {
+// 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——ddds 品控溯源是块级 <div>
+// （~/App/ddds/src/blocks/品控溯源/index.tsx:62 `margin: '9px 9px 0'`，整宽减页边距），这里页面边距写在 OptionalPressable 上，
+// 绑定了 press（商品详情页 page.json 绑了）就渲染成 <button> 并收缩到内容宽度（375 下约 262 宽，390 下不变），一并收进这组用例。
+describe('PromoBar/ServiceBar/QualityTraceability 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补）', () => {
   function pageGutterPx(): number {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-page-gutter').trim()
     const px = Number.parseFloat(raw)
@@ -227,18 +240,25 @@ describe('PromoBar/ServiceBar 卡片宽度铺满容器（fix round 1 #1）', () 
   }
 
   it('PromoBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
-    await page.viewport(375, 812)
+    await page.viewport(DEVICE.width, DEVICE.height)
     await render(<>{blocks.PromoBar.render({ rows: [{ title: '活动', text: '文案', coupons: [] }] }, demoBlockContext('promo-w', vi.fn()))}</>)
     const { width, expected } = pressableCardWidth('PromoBar')
     expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
   })
 
   it('ServiceBar（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
-    await page.viewport(375, 812)
+    await page.viewport(DEVICE.width, DEVICE.height)
     await render(
       <>{blocks.ServiceBar.render({ deliveryLabel: '明日送达', deliveryText: '文案', qualifications: [], services: [] }, demoBlockContext('service-w', vi.fn()))}</>,
     )
     const { width, expected } = pressableCardWidth('ServiceBar')
+    expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
+  })
+
+  it('QualityTraceability（绑定 press、渲染成 <button>）：卡片宽度 = 容器宽度 − 2×页面边距，不随内容 shrink-wrap', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(<>{blocks.QualityTraceability.render({ title: '品控', steps: ['直采', '配送'] }, demoBlockContext('quality-w', vi.fn()))}</>)
+    const { width, expected } = pressableCardWidth('QualityTraceability')
     expect(Math.abs(width - expected), `实测宽度 ${width}px，期望 ${expected}px`).toBeLessThanOrEqual(0.1)
   })
 })

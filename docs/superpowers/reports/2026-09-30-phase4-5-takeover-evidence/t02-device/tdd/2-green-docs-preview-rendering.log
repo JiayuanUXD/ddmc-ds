@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/docs exec vitest run --project browser test/browser/preview-rendering.test.tsx
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 08d8d7d + T2 工作区改动：设计变量 390×844、视口改取设计变量、查看器；截图基准尚未重建）
+# 开始：2026-09-30 22:07:06 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:07:07
+   Duration  3.28s (transform 0ms, setup 128ms, import 980ms, tests 1.68s, environment 0ms)
+
+# 结束：2026-09-30 22:07:10 CST
+exit=0

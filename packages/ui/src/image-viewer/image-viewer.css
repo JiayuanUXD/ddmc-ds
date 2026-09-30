@@ -23,11 +23,11 @@
 
 /* .adm-image-viewer-content 默认 width:100vw / height:100vh（相对浏览器视口，不是相对它的父节点
  * .adm-mask-content）——.adm-mask 虽然已经被上面那条规则改成了相对设备容器 absolute+inset:0
- * 定位，容器内部这一层用视口单位撑出的 100vw/100vh 仍然会按浏览器窗口大小渲染，超出 375×812 的
- * 设备容器边界（.adm-mask 自己没有 overflow:hidden，超出的内容不会被裁掉，只是布局上跑到设备容器
+ * 定位，容器内部这一层用视口单位撑出的 100vw/100vh 仍然会按浏览器窗口大小渲染，超出 layout.screen
+ * （390×844，D-7）的设备容器边界（.adm-mask 自己没有 overflow:hidden，超出的内容不会被裁掉，只是布局上跑到设备容器
  * 之外）——footer 里的关闭按钮因此可能被撑到设备容器可视区域以外，点不到（浏览器测试用 Playwright
  * 的可操作性检查会等它进入视口，等不到就超时，正是这样测出来的）。覆盖成 100%，相对的是
- * .adm-mask-content（一个没有显式宽高的普通块级元素，会撑满 .adm-mask 已经限定好的 375×812）。
+ * .adm-mask-content（一个没有显式宽高的普通块级元素，会撑满 .adm-mask 已经限定好的设备容器尺寸 layout.screen）。
  * 用复合选择器（.adm-image-viewer-content.ddmc-image-viewer-body，两个类名）而不是单独
  * .ddmc-image-viewer-body：两条规则的选中对象是同一个节点（classNames.body 与 antd 自己的
  * "adm-image-viewer-content" 类名并列合并在一起，不是新包一层），单类名选择器和 antd 自己的单类名

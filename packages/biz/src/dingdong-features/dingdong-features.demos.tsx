@@ -1,3 +1,4 @@
+import { vars } from '@ddmc-ds/tokens'
 import type { Demo } from '@ddmc-ds/ui'
 import { placeholderImage } from '@ddmc-ds/ui'
 import { DingdongFeatures } from './DingdongFeatures.js'
@@ -7,7 +8,7 @@ export const demos: Demo[] = [
     name: 'default',
     label: '默认态（品质之爱磁贴）',
     render: () => (
-      <div style={{ width: 375, padding: '12px 0', background: '#F5F5F5' }}>
+      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: '#F5F5F5' }}>
         <DingdongFeatures
           activityText="天天赢免单"
           tiles={[

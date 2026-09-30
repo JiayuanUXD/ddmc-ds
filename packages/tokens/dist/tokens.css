@@ -260,8 +260,8 @@
   --keyboard-letter-upper-letter-spacing: 0.35px;
   --layout-safe-area-bottom: 34px;
   --layout-safe-area-top: 44px;
-  --layout-screen-height: 812px;
-  --layout-screen-width: 375px;
+  --layout-screen-height: 844px;
+  --layout-screen-width: 390px;
   --location-bar-address-text: 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --location-bar-badge-text: #3F292A;
   --location-bar-site-text: 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -683,6 +683,7 @@
   --today-frenzy-session-text: 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --today-frenzy-subtitle-text-color: #808080;
   --viewer-outline-color: #FF2D9E;
+  --viewer-screen-width-375: 375px;
   --viewer-screen-width-390: 390px;
   --viewer-toolbar-height: 56px;
   --z-base: 0;

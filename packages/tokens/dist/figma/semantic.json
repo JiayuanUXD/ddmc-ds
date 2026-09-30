@@ -683,7 +683,7 @@
       "bottom": {
         "$type": "dimension",
         "$value": "34px",
-        "$description": "与 ddds「HomeIndicator」组件高度 34px 一致",
+        "$description": "与 ddds「HomeIndicator」组件高度 34px 一致；Figma 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·底部安全区",
@@ -695,7 +695,7 @@
       "top": {
         "$type": "dimension",
         "$value": "44px",
-        "$description": "阶段方案 §2 固定值（标准状态栏高度）；ddds「状态栏」mockup 组件自身高度 59px（含 Dynamic Island）属于该 mockup 组件的展示细节，不进入此通用版式变量",
+        "$description": "阶段方案 §2 固定值（标准状态栏高度）；ddds「状态栏」mockup 组件自身高度 59px（含 Dynamic Island）属于该 mockup 组件的展示细节，不进入此通用版式变量。两个 Figma 帧的状态栏不一致（25720:188899 灵动岛 390×59、25708:176037 刘海 390×44）；设计负责人 2026-09-30 授权按推荐方案执行（接手计划 Q1 取 A）：状态栏保持灵动岛 59（status-bar.height），这里保持 44（ddds DESIGN.md:131），治理项 rules.statusBarModel 由接手 T3 登记",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·顶部安全区",
@@ -708,8 +708,8 @@
     "screen": {
       "height": {
         "$type": "dimension",
-        "$value": "812px",
-        "$description": "与 layout.screen.width 同机型（iPhone X/11 Pro 等）的逻辑高度 812，与 packages/ui/test/browser/components.test.tsx 已经统一使用的 375×812 截图视口一致；供 DeviceProvider 的「手机框」容器固定尺寸使用，使 Sheet 的 height=\"max85\"（sheet.max-height 占容器高度的百分比）在预览/测试中有确定的换算结果",
+        "$value": "844px",
+        "$description": "参考机型屏高 844（D-7，原为 812），出处同屏宽的两个 Figma 帧；DeviceProvider 手机框、Sheet max85 等按它换算",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·屏高",
@@ -720,8 +720,8 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "375px",
-        "$description": "DESIGN.md canvas.width 390px 与 ddds 大量 375 基准并存；阶段方案 §2 固定取 375（iPhone 标准逻辑宽度），供导出/预览使用",
+        "$value": "390px",
+        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844；ddds DESIGN.md:129 画布 390px。ddds 组件示例多按 375 宽写（如 src/dev/component-docs/HomeIndicator.tsx:12），与 ddds 做像素对照时要注明屏宽差异",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·屏宽",

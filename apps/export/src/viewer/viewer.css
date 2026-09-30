@@ -11,10 +11,12 @@
   outline: var(--space-2) solid var(--viewer-outline-color);
 }
 
-/* 屏宽切换：DeviceProvider 与 secondary 骨架都用 vars.layout.screen.width 设置手机框宽度，
+/* 屏宽切换：DeviceProvider 与两个骨架都用 vars.layout.screen.width 设置手机框宽度，
    而 vars.layout.screen.width 本身就是对 --layout-screen-width 的引用（见
-   packages/tokens/dist/index.js）。在包着 PageView 的容器上按开关重新声明这个变量，
-   由 CSS 变量的层叠机制让容器内的手机框跟着变宽，不需要改 @ddmc-ds/ui 或 @ddmc-ds/blocks。 */
-[data-viewer-screen='390'] {
-  --layout-screen-width: var(--viewer-screen-width-390);
+   packages/tokens/dist/index.js）。默认不覆盖，手机框就是参考机型 layout.screen.width
+   （设计负责人 2026-09-30 决定 D-7 起为 390）。选「375」时在包着 PageView 的容器上把这个变量
+   重新声明成 viewer.screen-width-375，供与 ddds 组件示例（多按 375 宽写）对照——由 CSS 变量的
+   层叠机制让容器内的手机框跟着变窄，不需要改 @ddmc-ds/ui 或 @ddmc-ds/blocks。 */
+[data-viewer-screen='375'] {
+  --layout-screen-width: var(--viewer-screen-width-375);
 }

@@ -32,8 +32,8 @@ DDMC 设计系统的基础组件包。三个入口：
   }
   ```
 
-  这里面把 Playwright 的外层浏览器视口显式设成 1280×960（比项目里用到的最大内容视口 375×812 宽裕
-  很多），保证截图像素比例是 1:1（CSS px = PNG px）——不设的话 Vitest 浏览器模式的编排页面会把测试
+  这里面把 Playwright 的外层浏览器视口显式设成 1280×960（比项目里用到的最大内容视口 layout.screen——
+  390×844，D-7——宽裕很多），保证截图像素比例是 1:1（CSS px = PNG px）——不设的话 Vitest 浏览器模式的编排页面会把测试
   内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
   断言的就是这个前提。
 

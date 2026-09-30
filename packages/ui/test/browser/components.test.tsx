@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { values } from '@ddmc-ds/tokens'
 import { Button } from '../../src/button/Button.js'
 import { CartButton } from '../../src/cart-button/CartButton.js'
 import { Cell } from '../../src/cell/Cell.js'
@@ -23,6 +24,9 @@ import { Tabs } from '../../src/tabs/Tabs.js'
 import { TextArea } from '../../src/text-area/TextArea.js'
 import { ANTD_WRAPPER_SCREENSHOT_FILES } from '../screenshot-registry.js'
 import { boxesOverlap, expectHitBoxHits, pinnedHitBox, PROBE_WRAPPER_STYLE, symmetricHitBox, touchMinPx, verticalOnlyHitBox } from '../touch-target.js'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 describe('Button 交互', () => {
   it('点击触发 onPress', async () => {
@@ -1361,11 +1365,11 @@ const demoSets: Array<[string, Demo[]]> = contracts
   .filter((contract) => !(contract.name in ANTD_WRAPPER_SCREENSHOT_FILES))
   .map((contract) => [contract.source.split('/').at(-1)!, demos[contract.name] ?? []])
 
-describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const [kebabName, demoList] of demoSets) {
     for (const demo of demoList) {
       it(`${kebabName}：${demo.name}`, async () => {
-        await page.viewport(375, 812)
+        await page.viewport(DEVICE.width, DEVICE.height)
         // Track E（final-review.md I7，「Button flake」）：screenshot 的目标（`screen.locator`指向
         // vitest-browser-react 自动创建的外层 container，一个普通 block `<div>`）如果直接包一个
         // 内联级的 demo 根节点（比如 `Button`/`Tag`/`Badge` 这类根元素是裸 `<button>`/`<span>`、
@@ -1388,7 +1392,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
         // 特意不用 `display:flex`（flex 容器同样能消灭支柱，因为 flex 会把全部子节点"块级化"、
         // 不再产生行内格式化上下文）：flex 容器同时会把 `align-items` 的默认值 `stretch` 套用到
         // 每个子节点——`Button`/`Tag`/`Badge` 这类根节点没有自己的 `width`（原本作为 inline-block
-        // 靠"收缩到内容"取宽度）会被拉伸到跟容器一样宽（375px 的整条通栏），实测
+        // 靠"收缩到内容"取宽度）会被拉伸到跟容器一样宽（设备宽度 layout.screen.width 的整条通栏），实测
         // `button-primary-medium` 会从一个左对齐的窄"购买"胶囊变成撑满整行的绿色横条——这不是
         // strut 的问题，是 flex 布局本身对"没有显式宽度的子节点"的处理方式，跟`Input`/`StatusBar`/
         // `Notification` 这类没有显式 `w-full`、纯靠 block 布局"自动填满"取得全宽的组件形成正面

@@ -85,8 +85,8 @@ export interface DeviceProviderProps {
 
 /**
  * 「手机框」容器：`Sheet`/`showToast` 等浮层的挂载点。容器本身 `position: relative` +
- * `overflow: hidden`，固定为标准机型逻辑尺寸（`layout.screen.width` × `layout.screen.height`，
- * 375×812，与本包浏览器测试的截图视口一致），使浮层的定位、裁切相对这个容器而不是整个浏览器
+ * `overflow: hidden`，固定为参考机型逻辑尺寸（`layout.screen.width` × `layout.screen.height`，
+ * 390×844——设计负责人 2026-09-30 决定 D-7，与本包浏览器测试的截图视口一致），使浮层的定位、裁切相对这个容器而不是整个浏览器
  * 视口——预览、导出（页面被缩放/裁切展示）时浮层才能正确对齐（阶段方案 §4.3）。
  *
  * 内部包一层 antd-mobile `ConfigProvider` 统一设置中文语言包：只在这里设置一次，业务代码不需要

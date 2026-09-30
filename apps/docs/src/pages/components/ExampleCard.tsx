@@ -1,5 +1,5 @@
 // 示例卡片（方案 §5.2）：上方预览区（iframe，进入视口附近、并在全站共用的预览队列里排到名额才挂载），下方代码（默认折叠）。
-// iframe 高度沿用原来的 postMessage 自适应机制；骨架示例固定整屏 812 高。
+// iframe 高度沿用原来的 postMessage 自适应机制；骨架示例固定整屏高（layout.screen.height，D-7 起 844）。
 // 排队的原因：每个预览都是一个完整的预览应用，高屏上一页的示例一起加载会撑爆浏览器的请求上限、留下空白（见 hooks/usePreviewLoadSlot.ts）。
 import { vars } from '@ddmc-ds/tokens'
 import type { Demo } from '@ddmc-ds/ui/contracts'

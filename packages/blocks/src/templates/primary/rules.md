@@ -1,7 +1,7 @@
 # 一级页骨架模板（PrimaryTemplate）设计规范
 
 ## 设计目标
-为移动端 App 一级常驻 Tab 页面（首页、分类、购物车、我的）提供标准化容器骨架，统一标准 375×812 视口、顶部状态栏排版、内容区独立滚动锁、底部常驻 TabBar 与 iOS HomeIndicator。
+为移动端 App 一级常驻 Tab 页面（首页、分类、购物车、我的）提供标准化容器骨架，统一参考机型视口 layout.screen（390×844，设计负责人 2026-09-30 决定 D-7）、顶部状态栏排版、内容区独立滚动锁、底部常驻 TabBar 与 iOS HomeIndicator。
 
 ## 关键参数
 - `activeTab`: 当前选中的 Tab 项（`'home' | 'category' | 'eat' | 'rank' | 'cart' | 'mine'`），默认为 `'home'`。

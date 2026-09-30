@@ -1,0 +1,16 @@
+# 命令：pnpm --filter @ddmc-ds/export exec node docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t02-docs-prod-check.mjs http://127.0.0.1:4179
+# 被测对象：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover 的 pnpm docs:build 产物（apps/docs/dist，见 docs-prod-build.log），用 pnpm --filter @ddmc-ds/docs exec vite preview --port 4179 --strictPort 起静态服务
+# 检出：提交 08d8d7d + T2 全部工作区改动
+# 开始：2026-09-30 22:25:09 CST
+PASS 文档站外壳根节点 --layout-screen-width / --layout-screen-height：实测 ["390px","844px"]，期望 ["390px","844px"]
+PASS ProductGallery 示例预览 iframe 宽：实测 390，期望 390
+PASS ProductGallery 设备框外宽（含两侧 1px 边框）：实测 392，期望 392
+PASS iframe 里 ProductGallery 楼层宽：实测 390，期望 390
+PASS SecondaryTemplate 骨架预览 iframe 宽×高：实测 [390,844]，期望 [390,844]
+PASS iframe 里 secondary 骨架根节点宽×高：实测 [390,844]，期望 [390,844]
+PASS 页面预览 product-detail 的 iframe 宽×高：实测 [390,844]，期望 [390,844]
+PASS iframe 里 [data-ddmc-device] 手机框宽×高：实测 [390,844]，期望 [390,844]
+PASS 页面总览第一张缩略图 iframe 缩放前 offsetWidth×offsetHeight：实测 [390,844]，期望 [390,844]
+# 9 项，失败 0 项
+# 结束：2026-09-30 22:25:14 CST
+exit=0

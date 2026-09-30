@@ -69,12 +69,12 @@ export const uiVitestPreset = {
 // `packages/ui/vitest.config.ts` 自己调用这个函数时需要传 `true`，其余全部保持默认。
 //
 // 截图像素比例必须是 1:1（CSS px = PNG px），下次要跟 Figma 逐像素比对时这个前提不能破——
-// Vitest 浏览器模式默认会给 Playwright 开一个较小的浏览器视口，测试代码里 `page.viewport(375, 812)`
-// 设置的是"测试内容"的视口，跑在编排页面内嵌的 iframe 里；当外层 Playwright 视口不够放下这个 iframe
+// Vitest 浏览器模式默认会给 Playwright 开一个较小的浏览器视口，测试代码里 `page.viewport(DEVICE.width, DEVICE.height)`
+// （DEVICE 取自 layout.screen，设计负责人 2026-09-30 决定 D-7 起为 390×844）设置的是"测试内容"的视口，跑在编排页面内嵌的 iframe 里；当外层 Playwright 视口不够放下这个 iframe
 // （加上编排页面自身的 UI）时，编排页面会把 iframe 整体缩小以适应窗口——截图这块 iframe 得到的 PNG
 // 就带上了这个缩放（实测约 0.888 倍：72px 的元素截出来只有 64px）。用 `playwright()` 的
 // `contextOptions.viewport` 把外层 Playwright 视口显式设大（1280×960，比项目里用到的最大内容视口
-// 375×812 宽裕很多），编排页面就不再需要缩放 iframe，`packages/ui/test/browser/screenshot-scale.test.tsx`
+// layout.screen（390×844，D-7）宽裕很多），编排页面就不再需要缩放 iframe，`packages/ui/test/browser/screenshot-scale.test.tsx`
 // 断言的就是这件事。
 export function uiBrowserProject({ setupFiles, isUiPackage = false }: { setupFiles: string[]; isUiPackage?: boolean }) {
   // 避免首次运行时 Vite 依赖预打包中途发现新依赖触发 reload（vitest 会提示 "may cause tests

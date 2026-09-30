@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { values } from '@ddmc-ds/tokens'
 import { expect } from 'vitest'
 
 /**
@@ -27,14 +28,18 @@ export function touchMinPx(el: Element = document.documentElement): number {
 export const PROBE_HEADROOM_PX = 60
 
 /** 探针测试专用的渲染容器样式：`<div style={PROBE_WRAPPER_STYLE}>` 包一层——
- * `paddingTop`/`paddingLeft` 解决上面的视口上/左边界问题；`width: 375`（border-box，Tailwind
- * preflight 全局设置）把 `w-full` 组件的实际渲染宽度锁定到设计目标的设备宽度（375px 是外层盒的
- * 总宽度，不受 `paddingLeft` 影响，因为 border-box 下内容区宽度才会因 padding 收窄），而不是任由它
- * 撑满测试浏览器窗口的实际宽度（可能明显宽于 375px）——贴右边缘的目标（如 NoticeBar 关闭图标）
- * 往右扩展热区时，如果宿主本身已经贴着一个远比 375px 宽的视口右边界，扩展出来的部分会超出真实
- * 浏览器窗口、落到 `elementFromPoint` 探测不到的视口外，与这些组件实际部署时"设备宽度 375px、
- * 右侧有真实内容边界"的场景不符。 */
-export const PROBE_WRAPPER_STYLE: CSSProperties = { paddingTop: PROBE_HEADROOM_PX, paddingLeft: PROBE_HEADROOM_PX, width: 375 }
+ * `paddingTop`/`paddingLeft` 解决上面的视口上/左边界问题；`width` 取参考机型屏宽 `layout.screen.width`
+ * （设计负责人 2026-09-30 决定 D-7 起为 390；border-box，Tailwind preflight 全局设置）把 `w-full` 组件的
+ * 实际渲染宽度锁定到设计目标的设备宽度（这是外层盒的总宽度，不受 `paddingLeft` 影响，因为 border-box
+ * 下内容区宽度才会因 padding 收窄），而不是任由它撑满测试浏览器窗口的实际宽度（可能明显宽于设备宽度）
+ * ——贴右边缘的目标（如 NoticeBar 关闭图标）往右扩展热区时，如果宿主本身已经贴着一个远比设备宽度宽的
+ * 视口右边界，扩展出来的部分会超出真实浏览器窗口、落到 `elementFromPoint` 探测不到的视口外，与这些
+ * 组件实际部署时"设备宽度 layout.screen.width、右侧有真实内容边界"的场景不符。 */
+export const PROBE_WRAPPER_STYLE: CSSProperties = {
+  paddingTop: PROBE_HEADROOM_PX,
+  paddingLeft: PROBE_HEADROOM_PX,
+  width: Number.parseFloat(values.layout.screen.width),
+}
 
 export interface HitBox {
   left: number

@@ -893,6 +893,7 @@ export const vars = {
   },
   "viewer": {
     "outlineColor": "var(--viewer-outline-color)",
+    "screenWidth375": "var(--viewer-screen-width-375)",
     "screenWidth390": "var(--viewer-screen-width-390)",
     "toolbarHeight": "var(--viewer-toolbar-height)"
   },
@@ -1787,8 +1788,8 @@ export const values = {
       "top": "44px"
     },
     "screen": {
-      "height": "812px",
-      "width": "375px"
+      "height": "844px",
+      "width": "390px"
     }
   },
   "locationBar": {
@@ -2889,6 +2890,7 @@ export const values = {
   },
   "viewer": {
     "outlineColor": "#FF2D9E",
+    "screenWidth375": "375px",
     "screenWidth390": "390px",
     "toolbarHeight": "56px"
   },
@@ -3231,8 +3233,8 @@ export const values = {
         "top": "44px"
       },
       "screen": {
-        "height": "812px",
-        "width": "375px"
+        "height": "844px",
+        "width": "390px"
       }
     },
     "motion": {
@@ -4901,6 +4903,7 @@ export const values = {
     },
     "viewer": {
       "outlineColor": "#FF2D9E",
+      "screenWidth375": "375px",
       "screenWidth390": "390px",
       "toolbarHeight": "56px"
     }

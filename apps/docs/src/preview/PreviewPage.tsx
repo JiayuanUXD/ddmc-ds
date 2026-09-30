@@ -1,5 +1,5 @@
 // `preview.html?kind=page&id=...&state=...`：iframe 里渲染的整页预览，独立于文档站外壳。
-// `PageView` 自己会包一层 `DeviceProvider`（375×812），这里不需要再包一层。
+// `PageView` 自己会包一层 `DeviceProvider`（layout.screen，390×844，D-7），这里不需要再包一层。
 //
 // 阶段 2 任务 7：id/state 都改从查询参数读，不再是 `/preview/page/:id` 路径参数 + `?state=` 混合
 // 的写法——原因见 PreviewComponent.tsx 顶部注释（独立构建入口，避开 Vitest 浏览器模式下

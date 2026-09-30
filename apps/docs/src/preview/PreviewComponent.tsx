@@ -1,5 +1,5 @@
 // `preview.html?kind=component&name=...&demo=...`：iframe 里渲染的组件示例，独立于文档站外壳
-// （组件样式与文档站外壳样式互不影响），在 DeviceProvider 里按 375 宽渲染。
+// （组件样式与文档站外壳样式互不影响），在 DeviceProvider 里按设备宽度（layout.screen，390×844，D-7）渲染。
 //
 // 阶段 2 任务 7：这条路径改从查询参数读 name/demo，不再是 `/preview/component/:name/:demo`
 // 这种路径参数——连同 PreviewPage 一起挪到独立的构建入口 `main-preview.tsx`/`preview.html`
@@ -74,7 +74,7 @@ export function PreviewComponent() {
     )
   }
 
-  // 骨架：整屏布局，不做内容测量/居中，父页面固定给它完整的 812 高度。
+  // 骨架：整屏布局，不做内容测量/居中，父页面固定给它完整的设备高度（layout.screen.height）。
   if (contract && isTemplateContract(contract.name)) {
     return <DeviceProvider>{demo.render()}</DeviceProvider>
   }

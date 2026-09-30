@@ -1,4 +1,6 @@
-// 单文件导出的查看器：顶部工具条（状态下拉、375/390 屏宽、楼层轮廓开关）+ 手机框里的 PageView。
+// 单文件导出的查看器：顶部工具条（状态下拉、屏宽切换、楼层轮廓开关）+ 手机框里的 PageView。
+// 屏宽默认跟随参考机型 layout.screen.width（设计负责人 2026-09-30 决定 D-7 起为 390，按钮文字取自设计变量）；另留一个「375」
+// （viewer.screen-width-375）供与 ddds 组件示例对照——ddds 组件示例多按 375 宽写，ddds 查看器同样提供 375/390 两档。
 // 页面本身的数据（config/registry/mocks/assets）来自构建时生成的虚拟模块，查看器只负责交互态。
 import { useEffect, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
@@ -7,8 +9,15 @@ import { PageView } from '@ddmc-ds/page'
 import type { Issue } from '@ddmc-ds/page'
 import { assets, config, mocks, registry } from 'virtual:ddmc-page'
 
-type ScreenWidth = '375' | '390'
-const SCREEN_WIDTHS: ScreenWidth[] = ['375', '390']
+/** 'device'：参考机型，跟随 layout.screen.width；'375'：与 ddds 对照用的 375 宽（viewer.screen-width-375，见 viewer.css） */
+type ScreenWidth = 'device' | '375'
+
+/** 按钮文字：从页面上已经生效的设计变量读像素数（根节点上的取值，查看器切到 375 时只覆盖包着 PageView 的容器，不影响这里）。
+ * 不 import values：token-lint 的 TL_VALUES 不许 apps 源码导入原始取值，而且会把整份取值打进每一页（实测每页多约 64 KB）；
+ * 文档站 apps/docs/src/pages/pages/PagesOverview.tsx 读设备宽度也是这个做法。 */
+function screenWidthLabel(cssVar: string): string {
+  return String(Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(cssVar)))
+}
 
 const content = { mocks, assetUrl: (path: string) => assets[path] }
 
@@ -27,7 +36,11 @@ function handleIssue(issue: Issue): void {
 
 export function Viewer() {
   const [stateName, setStateName] = useState<string | undefined>(() => readStateFromHash())
-  const [screenWidth, setScreenWidth] = useState<ScreenWidth>('375')
+  const [screenWidth, setScreenWidth] = useState<ScreenWidth>('device')
+  const [screenWidths] = useState<{ value: ScreenWidth; label: string }[]>(() => [
+    { value: '375', label: screenWidthLabel('--viewer-screen-width-375') },
+    { value: 'device', label: screenWidthLabel('--layout-screen-width') },
+  ])
   const [showOutline, setShowOutline] = useState(false)
 
   useEffect(() => {
@@ -64,9 +77,9 @@ export function Viewer() {
 
         <div className="flex items-center gap-6">
           <span className="type-standard-12 text-secondary">屏宽</span>
-          {SCREEN_WIDTHS.map((width) => (
-            <Button key={width} size="small" variant={screenWidth === width ? 'primary' : 'secondary'} onPress={() => setScreenWidth(width)}>
-              {width}
+          {screenWidths.map(({ value, label }) => (
+            <Button key={value} size="small" variant={screenWidth === value ? 'primary' : 'secondary'} onPress={() => setScreenWidth(value)}>
+              {label}
             </Button>
           ))}
         </div>
@@ -76,7 +89,7 @@ export function Viewer() {
         </Button>
       </div>
 
-      <div data-viewer-screen={screenWidth} data-ddmc-outline={showOutline ? '' : undefined} className="shadow-level-2">
+      <div data-viewer-screen={screenWidth === '375' ? '375' : undefined} data-ddmc-outline={showOutline ? '' : undefined} className="shadow-level-2">
         <PageView config={config} registry={registry} content={content} state={stateName} onIssue={handleIssue} />
       </div>
     </div>

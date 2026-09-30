@@ -1,0 +1,22 @@
+# 计划 T2 Step 4 最后一条：其余消费方只读设计变量，逐个核实（工作区，提交 08d8d7d + T2 改动）
+# 命令 1：grep -n "layout.screen" packages/ui/src/device/DeviceProvider.tsx packages/blocks/src/templates/primary/index.tsx packages/blocks/src/templates/secondary/index.tsx apps/docs/src/pages/components/ExampleCard.tsx apps/docs/src/pages/pages/PagePreview.tsx apps/docs/src/pages/pages/PagesOverview.tsx apps/export/scripts/export.ts
+packages/blocks/src/templates/primary/index.tsx:51:        style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+apps/docs/src/pages/components/ExampleCard.tsx:2:// iframe 高度沿用原来的 postMessage 自适应机制；骨架示例固定整屏高（layout.screen.height，D-7 起 844）。
+apps/docs/src/pages/components/ExampleCard.tsx:41:  const frameHeight = isTemplate ? vars.layout.screen.height : height !== undefined ? `${height}px` : vars.docs.componentPreviewMinHeight
+apps/docs/src/pages/components/ExampleCard.tsx:45:    // 都来自 layout.screen，不在文档站里另写设备尺寸。flexShrink: 0：预览区窄于设备宽度时槽保持设备宽度（预览区横向滚动），
+apps/docs/src/pages/components/ExampleCard.tsx:51:        width: vars.layout.screen.width,
+apps/docs/src/pages/components/ExampleCard.tsx:53:        minHeight: isTemplate ? vars.layout.screen.height : vars.docs.componentPreviewMinHeight,
+apps/docs/src/pages/components/ExampleCard.tsx:62:          style={{ width: vars.layout.screen.width, height: frameHeight }}
+packages/blocks/src/templates/secondary/index.tsx:56:        style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+packages/ui/src/device/DeviceProvider.tsx:88: * `overflow: hidden`，固定为参考机型逻辑尺寸（`layout.screen.width` × `layout.screen.height`，
+packages/ui/src/device/DeviceProvider.tsx:123:    <div ref={ref} data-ddmc-device className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+apps/docs/src/pages/pages/PagesOverview.tsx:23:    const screenWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width'))
+apps/docs/src/pages/pages/PagesOverview.tsx:39:      style={{ height: measured ? `calc(${vars.layout.screen.height} * ${scale})` : vars.docs.overviewThumbnailHeight }}
+apps/docs/src/pages/pages/PagesOverview.tsx:48:          style={{ width: vars.layout.screen.width, height: vars.layout.screen.height, transform: `scale(${scale})` }}
+apps/export/scripts/export.ts:159: * 只有移动端设备宽度（`values.layout.screen.width`）与文档站内容宽度（`values.docs.
+apps/docs/src/pages/pages/PagePreview.tsx:50:          （预览按这个宽度排版，不能缩，来自 layout.screen）：手机宽度下比两侧各留 16 的正文列还宽，舞台自己横向滚动，不撑宽整页（评审复查，
+apps/docs/src/pages/pages/PagePreview.tsx:54:        <div className="docs-preview-device" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+apps/docs/src/pages/pages/PagePreview.tsx:58:            style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+
+# 命令 2：grep -nE '375|812' 同一批文件（应只剩注释，不能有字面量取值）
+# 命令 2 exit=1（1 表示没有匹配）

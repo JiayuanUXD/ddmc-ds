@@ -94,7 +94,7 @@ Track C 追加了两项、同一个函数一起做：补 `role="dialog"`、补 `
 
 antd-mobile 的 `.adm-image-viewer-content` 默认 `width: 100vw; height: 100vh`——是相对**浏览器
 视口**的视口单位，不是相对它的父节点。本组件已经把 `.adm-mask` 覆盖成相对设备容器
-`absolute + inset:0`（375×812），但子节点用视口单位撑出的 100vw/100vh 仍然按浏览器窗口大小渲染，
+`absolute + inset:0`（layout.screen，390×844，D-7），但子节点用视口单位撑出的 100vw/100vh 仍然按浏览器窗口大小渲染，
 超出设备容器边界（`.adm-mask` 自己没有 `overflow:hidden`，超出的内容不会被裁掉，只是布局上跑到
 容器之外）——`renderFooter` 里的关闭按钮因此被撑到设备容器可视区域以外，点不到（浏览器测试用
 Playwright 的可操作性检查等它进入视口，等不到就超时，正是这样测出来的）。

@@ -281,7 +281,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 - 层级：`z.base/sticky/overlay/sheet/toast` = `0/10/100/200/300`，阶段方案 §2 给定的固定值（与 ddds 组件内联的 z-index 无对应关系）。
 - 透明度：`opacity.disabled` = `0.4`（旧仓库「按钮」组件 disabled 态）；`opacity.mask` = `0.5`（旧仓库弹窗/半屏面板实际值，不是阶段方案建议的 0.6）。
 - 模糊：`blur.glass` = `9.7px`（旧仓库「商品主图区」锚点胶囊）。
-- 版式：`layout.screen.width` = `375px`、`layout.safe-area.top` = `44px`、`layout.safe-area.bottom` = `34px`（与 HomeIndicator 组件高度一致）。
+- 版式：`layout.screen.width` × `layout.screen.height` = `390px` × `844px`（设计负责人 2026-09-30 决定 D-7，原为 375×812）、`layout.safe-area.top` = `44px`、`layout.safe-area.bottom` = `34px`（与 HomeIndicator 组件高度一致）。
 
 ## Tailwind 主题（`dist/theme.css`）
 

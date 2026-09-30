@@ -1,0 +1,8 @@
+# 命令：grep -n '390x844\|"StatusBar"\|Home Indicator\|Status Bar / iPhone' docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/figma-nodes.txt
+# 数据来源：复验收证据（已入库）；T10 取数时用 Figma REST 复核这 5 个节点
+3:FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5
+8:      INSTANCE "StatusBar" (25720:188899) 390x59 comp=19359:27982
+422:    INSTANCE "Home Indicator - On Light" (25720:189041) 390x34 fill=#FFFFFF comp=811:51043
+426:FRAME "订单详情_配送中" (25708:175995) 390x844 fill=#F5F5F5
+1343:    INSTANCE "Status Bar / iPhone X (or newer)" (25708:176037) 390x44 fill= comp=539:50734
+exit=0

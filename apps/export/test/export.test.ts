@@ -117,6 +117,25 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 
+  // 接手 T2（设计负责人 2026-09-30 决定 D-7）：查看器默认按参考机型（layout.screen，390 宽）显示；工具条另留一个「375」，
+  // 供与 ddds 组件示例（多按 375 宽写）对照——点它手机框变 375 宽，再点「390」回到参考机型。
+  it('屏宽切换：默认 390（layout.screen，D-7）；点「375」变 375；再点「390」回到 390', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      const device = page.locator('[data-ddmc-device]').first()
+      await device.waitFor({ state: 'visible' })
+      const width = () => device.evaluate((el) => el.getBoundingClientRect().width)
+      expect(await width()).toBe(390)
+      await page.getByRole('button', { name: '375', exact: true }).click()
+      await expect.poll(width).toBe(375)
+      await page.getByRole('button', { name: '390', exact: true }).click()
+      await expect.poll(width).toBe(390)
+    } finally {
+      await page.close()
+    }
+  })
+
   // Track C 给 @ddmc-ds/ui 加了 "sideEffects": ["**/*.css"]（而不是跟 biz/blocks/page 一样直接
   // false）：Sheet.tsx/Toast.tsx 的 `import './sheet.css'`/`import './toast.css'` 是纯副作用导入
   // （没有绑定任何具名导入），如果 ui 也整包标 `sideEffects: false`，Rollup 会认为“没人用这次 import

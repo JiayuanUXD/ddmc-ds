@@ -1,0 +1,35 @@
+# 计划原文的正则 /\.viewport\(\s*\d/ 不分目录时，在 apps/docs/test 里会命中的行（文档站外壳的桌面/窄屏窗口，不是参考机型；G15 不许本计划改这些文件）
+# 命令：grep -rnE '\.viewport\(\s*[0-9]' apps/docs/test --include=*.ts --include=*.tsx（提交 08d8d7d 的工作区）
+apps/docs/test/browser/preview-load-queue.test.tsx:188:    await page.viewport(1280, 960)
+apps/docs/test/browser/guides.test.tsx:37:  await page.viewport(1280, 960)
+apps/docs/test/browser/guides.test.tsx:45:  await page.viewport(1280, 960)
+apps/docs/test/browser/shell.test.tsx:84:  await page.viewport(1280, 960)
+apps/docs/test/browser/shell.test.tsx:90:  await page.viewport(1280, 960)
+apps/docs/test/browser/shell.test.tsx:163:    await page.viewport(900, 800)
+apps/docs/test/browser/shell.test.tsx:261:    await page.viewport(1280, 600) // 本页目录在（≥ 1280），高度只有 600 - 100
+apps/docs/test/browser/shell.test.tsx:416:    await page.viewport(900, 800)
+apps/docs/test/browser/shell.test.tsx:438:    await page.viewport(1100, 800)
+apps/docs/test/browser/shell.test.tsx:449:    await page.viewport(900, 800)
+apps/docs/test/browser/shell.test.tsx:454:    await page.viewport(1100, 800)
+apps/docs/test/browser/shell.test.tsx:456:    await page.viewport(900, 800)
+apps/docs/test/browser/shell.test.tsx:468:    await page.viewport(900, 800)
+apps/docs/test/browser/shell.test.tsx:664:      await page.viewport(1100, 800)
+apps/docs/test/browser/shell.test.tsx:846:    await page.viewport(900, 800) // 窄屏才有「打开目录」按钮
+apps/docs/test/browser/shell.test.tsx:1026:    await page.viewport(1440, 900)
+apps/docs/test/browser/shell.test.tsx:1053:    await page.viewport(640, 900)
+apps/docs/test/browser/shell.test.tsx:1074:    await page.viewport(1440, 900)
+apps/docs/test/browser/shell.test.tsx:1127:    await page.viewport(1440, 900)
+apps/docs/test/browser/shell.test.tsx:1140:    await page.viewport(1440, 900)
+apps/docs/test/browser/component-page.test.tsx:306:    await page.viewport(1280, 960)
+apps/docs/test/browser/pages-overview.test.tsx:193:    await page.viewport(1440, 900) // 左侧目录在，正文最宽（816）
+apps/docs/test/browser/pages-overview.test.tsx:195:    await page.viewport(500, 800) // 窄屏：正文只剩三百多像素
+apps/docs/test/browser/pages-overview.test.tsx:233:    await page.viewport(900, 800)
+apps/docs/test/browser/pages-overview.test.tsx:263:    await page.viewport(700, 900)
+apps/docs/test/browser/surface-layers.test.tsx:130:  await page.viewport(1280, 960)
+apps/docs/test/browser/surface-layers.test.tsx:145:  await page.viewport(1280, 960)
+apps/docs/test/browser/surface-layers.test.tsx:260:    await page.viewport(900, 800)
+apps/docs/test/browser/components-overview.test.tsx:14:  await page.viewport(1280, 960)
+apps/docs/test/browser/components-overview.test.tsx:19:  await page.viewport(1280, 960)
+apps/docs/test/browser/components-overview.test.tsx:103:    await page.viewport(1440, 900) // 左侧目录与本页目录都在，正文最宽（816）
+apps/docs/test/browser/components-overview.test.tsx:109:    await page.viewport(500, 800) // 窄屏：正文只剩三百多像素
+# 合计 32 行，第一个参数最小值 500

@@ -1,0 +1,50 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run --project browser
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 08d8d7d + T2 工作区改动；基准已按 390 重建，QualityTraceability 刚修，不带 -u 看哪些基准受影响）
+# 开始：2026-09-30 22:18:13 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (84 tests | 1 failed) 6358ms
+     × quality-traceability：default 160ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > quality-traceability：default
+Error: [2mexpect([22m[31melement[39m[2m).[22mtoMatchScreenshot[2m()[22m
+
+Screenshot does not match the stored reference.
+3378 pixels (ratio 0.11) differ.
+
+Reference screenshot:
+  [32m/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/quality-traceability-default-chromium-darwin.png[39m
+
+Actual screenshot:
+  [31m/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/quality-traceability-default-actual-chromium-darwin.png[39m
+[2m
+Diff image:
+  /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/quality-traceability-default-diff-chromium-darwin.png[22m
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed (128)
+   Start at  22:18:14
+   Duration  8.99s (transform 0ms, setup 852ms, import 7.12s, tests 7.00s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser
+# 结束：2026-09-30 22:18:27 CST
+exit=1

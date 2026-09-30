@@ -1,15 +1,27 @@
 {
   "viewer": {
-    "screen-width-390": {
+    "screen-width-375": {
       "$type": "dimension",
-      "$value": "390px",
+      "$value": "375px",
       "$extensions": {
         "com.ddmc": {
-          "label": "查看器·屏宽390",
+          "label": "查看器·屏宽375",
           "provisional": true
         }
       },
-      "$description": "单文件导出查看器（apps/export）顶部工具条的屏宽切换选项之一；375 已经是 layout.screen.width，这里补一个 390（DESIGN.md canvas.width 用的另一基准），供查看器覆盖 --layout-screen-width 用。查看器本身不是 Figma 节点，登记为组件值而不是通用版式变量"
+      "$description": "单文件导出查看器的对照屏宽：ddds 查看器提供 375/390 两档（ddds src/page-engine/viewer/Viewer.tsx:97-98），ddds 组件示例多按 375 宽实现；参考机型改为 390（D-7）后保留 375 供与 ddds 对照"
+    },
+    "screen-width-390": {
+      "$type": "dimension",
+      "$value": "{layout.screen.width}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "查看器·屏宽390",
+          "provisional": true,
+          "deprecated": { "replacedBy": "layout.screen.width", "since": "2026-09-30" }
+        }
+      },
+      "$description": "已弃用（D-7，2026-09-30）：参考机型改为 390 后与 layout.screen.width 相同。原说明：单文件导出查看器（apps/export）顶部工具条的屏宽切换选项之一；375 已经是 layout.screen.width，这里补一个 390（DESIGN.md canvas.width 用的另一基准），供查看器覆盖 --layout-screen-width 用。查看器本身不是 Figma 节点，登记为组件值而不是通用版式变量"
     },
     "toolbar-height": {
       "$type": "dimension",

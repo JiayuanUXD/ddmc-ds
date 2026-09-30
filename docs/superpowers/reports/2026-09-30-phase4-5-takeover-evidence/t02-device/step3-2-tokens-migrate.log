@@ -1,0 +1,8 @@
+# 命令：pnpm tokens:migrate
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 08d8d7d + T2 工作区改动）
+# 开始：2026-09-30 22:02:28 CST
+$ pnpm --filter @ddmc-ds/tokens run migrate
+$ tsx scripts/migrate.ts
+没有发现对已弃用设计变量的引用，无需迁移。
+# 结束：2026-09-30 22:02:29 CST
+exit=0

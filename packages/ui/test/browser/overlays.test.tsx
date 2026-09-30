@@ -18,6 +18,9 @@ import { Toast } from '../../src/toast/Toast.js'
 import { clearToast, showToast, toastDemos } from '../../src/toast/index.js'
 import { expectHitBoxHits, pinnedHitBox, touchMinPx } from '../touch-target.js'
 
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+
 /** 当前聚焦元素的文案，去掉全部空白——`<Icon>` 用 dangerouslySetInnerHTML 内联渲染原始 SVG，
  * 源文件里的缩进换行本身是 SVG 内的文本节点，会被父元素的 `textContent` 一并读出来（穿插在图标和
  * 文案之间），直接用原始 `textContent` 断言在带图标的按钮/菜单项上会带一堆看不见的空白，这里统一
@@ -1040,10 +1043,10 @@ describe('Toast（声明式组件）', () => {
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历 Sheet/Toast 的每一个示例（都是"打开态"——
 // Toast 只在 visible 时才渲染任何东西，Sheet 的示例同样都传 visible，见各自的 demos.tsx），
 // 而不是像以前那样只截固定的第一个/唯一一个示例。
-describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const demo of sheetDemos) {
     it(`sheet：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
       // describe block 顶部注释。
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
@@ -1053,7 +1056,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
 
   for (const demo of toastDemos) {
     it(`toast：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       // Toast.show() 是 antd-mobile 的命令式调用，挂载到设备容器是在 React 提交之外发生的一步；
       // 等契约标记出现在 DOM 里再截图，避免偶发截到还没挂载完成的空白帧（Sheet 走 Popup 的常规
@@ -1089,7 +1092,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   // 模态影响（WHATWG/浏览器对可编辑控件的 `:focus-visible` 判定不看模态，一律显示），不会被误清除。
   for (const demo of dialogDemos) {
     it(`dialog：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       const mask = document.querySelector('[data-ddmc-dialog-mask]')
       if (mask) await userEvent.click(mask, { position: { x: 4, y: 4 } })
@@ -1099,7 +1102,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
 
   for (const demo of menuDemos) {
     it(`menu：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}`)
     })
@@ -1109,7 +1112,7 @@ describe('组件示例截图基准（375 宽视口，每个契约的每个示例
   // 环境下走 createPortal），示例已经把 visible 固定传 true，不需要 Toast 那条 expect.poll 等待步骤。
   for (const demo of imageViewerDemos) {
     it(`image-viewer：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}`)
     })

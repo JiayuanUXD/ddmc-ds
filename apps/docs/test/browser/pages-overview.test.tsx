@@ -130,6 +130,9 @@ describe('页面总览', () => {
     expect(cards.length).toBe(allPageNav.length)
     const first = allPageNav[0]!
     await expect.poll(() => cards[0]!.querySelector('iframe'), LAZY_WAIT).not.toBeNull()
+    // 接手 T2（设计负责人 2026-09-30 决定 D-7）：缩略图里按 layout.screen 设尺寸的 iframe（缩放靠 transform，offsetWidth/offsetHeight 是缩放前的布局尺寸）是整屏 390×844
+    const thumbFrame = cards[0]!.querySelector('iframe')!
+    expect([thumbFrame.offsetWidth, thumbFrame.offsetHeight], '缩略图 iframe 缩放前是整屏 390×844（layout.screen，D-7）').toEqual([390, 844])
     await screen.getByRole('link', { name: new RegExp(first.title) }).first().click()
     await expect.element(screen.getByRole('heading', { level: 1, name: first.title })).toBeInTheDocument()
   })

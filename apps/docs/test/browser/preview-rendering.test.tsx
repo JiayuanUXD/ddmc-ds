@@ -4,7 +4,7 @@
 // 断言的都是只有 CSS 管线工作正常才会成立的计算几何事实，而不是"元素存在"这种弱断言。
 //
 // fix round 1 item 3：HeroUI 风格的组件预览——ui/biz 示例按内容高度自适应并水平居中，楼层示例保持
-// 375 宽按内容高度自适应，骨架示例保持完整 812 高度。这几个用例渲染完整 `App`（走真实
+// 设备宽度（layout.screen.width）按内容高度自适应，骨架示例保持完整的设备高度（layout.screen.height）。这几个用例渲染完整 `App`（走真实
 // `/components/:name` 路由 + 真实 iframe + postMessage 高度上报），不是直接渲染 PreviewComponent，
 // 因为要验证的正是 ComponentPage 与 iframe 之间的高度通信。
 //
@@ -16,6 +16,7 @@
 // 不再是 `/preview/component/:name/:demo`/`/preview/page/:id` 路径参数——两者独立到 preview.html
 // 构建入口（见 src/preview/PreviewComponent.tsx 顶部注释），直接渲染时也不再需要包一层
 // `<Routes><Route path="..." /></Routes>` 来提供路径参数，`initialEntries` 直接给查询串即可。
+import { values } from '@ddmc-ds/tokens'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
@@ -24,6 +25,8 @@ import { PreviewComponent } from '../../src/preview/PreviewComponent.js'
 import { PreviewPage } from '../../src/preview/PreviewPage.js'
 
 const OLD_FIXED_HEIGHT = 420
+/** 参考机型（layout.screen；接手 T2：设计负责人 2026-09-30 决定 D-7 起为 390×844）：设备尺寸一律从设计变量取，不写死 375/812 */
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 async function waitForIframeReady(iframe: HTMLIFrameElement, markerSelector: string, timeout = 5000): Promise<Document> {
   return vi.waitFor(
@@ -63,7 +66,7 @@ describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点�
 })
 
 describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', () => {
-  it('沉浸式头部 position:absolute 贴顶，HomeIndicator 贴住 812 设备框底部', async () => {
+  it('沉浸式头部 position:absolute 贴顶，HomeIndicator 贴住设备框底部（设备框整屏高 = layout.screen.height）', async () => {
     await render(
       <MemoryRouter initialEntries={['/?kind=page&id=product-detail']}>
         <PreviewPage />
@@ -77,7 +80,7 @@ describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', ()
     // 这条直接断言不依赖任何巧合。
     expect(getComputedStyle(device!).position).toBe('relative')
     const deviceRect = device!.getBoundingClientRect()
-    expect(Math.abs(deviceRect.height - 812)).toBeLessThanOrEqual(2)
+    expect(Math.abs(deviceRect.height - DEVICE.height)).toBeLessThanOrEqual(2)
 
     const templateRoot = document.querySelector('[data-ddmc-template="secondary"]') as HTMLElement | null
     expect(templateRoot, '应该渲染出 secondary 骨架的根节点').not.toBeNull()
@@ -124,7 +127,7 @@ describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
   )
 
   it(
-    '楼层层（ProductGallery）：预览 iframe 保持 375 宽、按内容高度自适应（不是固定 420）',
+    '楼层层（ProductGallery）：预览 iframe 保持设备宽度（layout.screen.width）、按内容高度自适应（不是固定 420）',
     async () => {
       const screen = await render(
         <MemoryRouter initialEntries={['/components/ProductGallery']}>
@@ -138,17 +141,17 @@ describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
 
       await vi.waitFor(() => {
         const height = iframe.getBoundingClientRect().height
-        // 默认示例的主图是正方形（≈375），比旧的固定 420 矮，且明显不是「被夹到最小高度」。
+        // 默认示例的主图是正方形（边长≈设备宽度，现为 390），比旧的固定 420 矮，且明显不是「被夹到最小高度」。
         expect(height).toBeLessThan(OLD_FIXED_HEIGHT)
         expect(height).toBeGreaterThan(200)
       })
-      expect(iframe.getBoundingClientRect().width).toBeCloseTo(375, 0)
+      expect(iframe.getBoundingClientRect().width).toBeCloseTo(DEVICE.width, 0)
     },
     15000,
   )
 
   it(
-    '骨架层（SecondaryTemplate）：预览 iframe 保持完整 812 高度，不按内容裁剪',
+    '骨架层（SecondaryTemplate）：预览 iframe 保持完整的设备高度（layout.screen.height），不按内容裁剪',
     async () => {
       const screen = await render(
         <MemoryRouter initialEntries={['/components/SecondaryTemplate']}>
@@ -159,7 +162,7 @@ describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
       await expect.element(iframeLocator).toBeInTheDocument()
       const iframe = iframeLocator.element() as HTMLIFrameElement
       await waitForIframeReady(iframe, '[data-ddmc-template="secondary"]', 10000)
-      expect(iframe.getBoundingClientRect().height).toBeCloseTo(812, 0)
+      expect(iframe.getBoundingClientRect().height).toBeCloseTo(DEVICE.height, 0)
     },
     15000,
   )

@@ -6,8 +6,12 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { values } from '@ddmc-ds/tokens'
 import { InfiniteScroll } from '../../src/infinite-scroll/InfiniteScroll.js'
 import { infiniteScrollContract, infiniteScrollDemos } from '../../src/infinite-scroll/index.js'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 /** 一个真实可滚动的容器（固定高度 + overflow-y:auto + 足够多的内容撑出滚动条），模拟设备容器内部
  * 页面自己的滚动区域（`packages/blocks/src/templates/secondary/index.tsx` 的
@@ -115,10 +119,10 @@ describe('InfiniteScroll（无限滚动，task-13-rulings.md 13b 裁决 4）', (
 
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：InfiniteScroll 的两个示例都是纯 hasMore 驱动的
 // 同步文案，不涉及任何异步/滚动触发，截图是确定的（见 infinite-scroll.demos.tsx 顶部注释）。
-describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const demo of infiniteScrollDemos) {
     it(`infinite-scroll：${demo.name}`, async () => {
-      await page.viewport(375, 812)
+      await page.viewport(DEVICE.width, DEVICE.height)
       // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
       // describe block 顶部注释。
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)

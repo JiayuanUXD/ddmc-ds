@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { values } from '@ddmc-ds/tokens'
 import { AddToCartBar } from '../../src/add-to-cart-bar/AddToCartBar.js'
 import { contracts, demos } from '../../src/index.js'
 import { CouponCard } from '../../src/coupon-card/CouponCard.js'
 import type { Demo } from '@ddmc-ds/ui'
+
+// 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 describe('AddToCartBar 交互', () => {
   it('点击「加入购物车」触发 onAdd', async () => {
@@ -142,11 +146,11 @@ async function ensureImagesLoaded(): Promise<void> {
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历每个契约的每一个示例，不是只截固定的
 // 第一个——原来单独为 coupon-card「会员券·已膨胀」加的一条用例现在被这个循环自然覆盖，不需要再
 // 单独写。Track E（final-review.md I8）：`demoSets` 现在从 `contracts` 派生，新契约自动被纳入。
-describe('组件示例截图基准（375 宽视口，每个契约的每个示例）', () => {
+describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const [kebabName, demoList] of demoSets) {
     for (const demo of demoList) {
       it(`${kebabName}：${demo.name}`, async () => {
-        await page.viewport(375, 812)
+        await page.viewport(DEVICE.width, DEVICE.height)
         // Track E（final-review.md I7）：见 packages/ui/test/browser/components.test.tsx 同名
         // describe block 顶部注释——`lineHeight: 0` 消灭 container 与内联级 demo 根节点之间的
         // "支柱"，让截图尺寸不再受 body 是否加载过 antd-mobile 全局排版影响；不用 flex（会拉伸
