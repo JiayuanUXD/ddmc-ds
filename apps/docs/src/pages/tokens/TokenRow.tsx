@@ -19,6 +19,8 @@ import type { TokenEntry } from '../../data/tokens.js'
 import { formatTokenValue } from '../../data/tokens.js'
 import { useCopy } from '../../hooks/useCopy.js'
 
+// 下面两处 Pressable（复制、详情）和 MotionScale 的「播放」都带 docs-pressable：Pressable 渲染的是一个没有样式的原生 <button>，
+// Tailwind 的预设样式给它的光标是箭头，手形光标只能由调用方的类名给（styles/shell.css，遗留问题 L5；不改 packages/ui）
 function CopyButton({ text }: { text: string }) {
   // 复制的统一实现（hooks/useCopy.ts，评审修复轮 I5）：复制失败（浏览器拒绝授权、无浏览器环境等）只是锦上添花的辅助功能失效，
   // useCopy 已经接住，不会抛出未捕获异常打断页面其它交互；这里沿用原来的取舍——不为失败另设提示，只在成功时显示「已复制」。
@@ -28,7 +30,7 @@ function CopyButton({ text }: { text: string }) {
     <Pressable
       onPress={() => void copy(text)}
       aria-label={`复制 ${text}`}
-      className="inline-flex w-fit items-center gap-4 rounded-4 border docs-border docs-bg-surface px-6 py-2 type-standard-11 docs-fg-muted"
+      className="docs-pressable inline-flex w-fit items-center gap-4 rounded-4 border docs-border docs-bg-surface px-6 py-2 type-standard-11 docs-fg-muted"
     >
       <code className="break-all">{text}</code>
       <Icon name="Copy" size={12} className="docs-fg-subtle" />
@@ -166,7 +168,7 @@ export function TokenRow({
             </div>
           )}
         </div>
-        <Pressable onPress={() => setExpanded((v) => !v)} aria-expanded={expanded} className="shrink-0 type-standard-12 docs-fg-accent">
+        <Pressable onPress={() => setExpanded((v) => !v)} aria-expanded={expanded} className="docs-pressable shrink-0 type-standard-12 docs-fg-accent">
           {expanded ? '收起详情' : '详情'}
         </Pressable>
       </div>

@@ -10,6 +10,7 @@ import { App } from '../../src/App.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
 import { allGuides } from '../../src/data/guides.js'
 import { TOKEN_CATEGORY_LABELS } from '../../src/data/token-categories.js'
+import { lockPageScroll } from '../../src/layout/Drawer.js'
 import { Sidebar } from '../../src/layout/Sidebar.js'
 import { collectTocItems, Toc } from '../../src/layout/Toc.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -583,6 +584,84 @@ describe('窄屏抽屉是原生模态对话框', () => {
     await userEvent.keyboard('{Escape}')
     await expect.element(drawer).not.toBeInTheDocument()
   })
+
+  // 遗留问题 L10：原生模态对话框只让抽屉之外的文档惰性，并不拦页面自己的滚动——鼠标滚轮打在抽屉或遮罩上，底下的页面照样跟着滚
+  // （抽屉自己滚不动、或者滚到头的时候尤其明显）。抽屉开着期间锁住页面的滚动，关掉以后还原。
+  describe('抽屉开着时底下的页面不能滚动', () => {
+    /** 设计变量栏目的目录只有十几项，抽屉比窗口矮、自己滚不动：滚轮打在抽屉上没有谁接着，不锁的话就一路传给底下的页面 */
+    async function openShortDrawer() {
+      const opened = await openDrawerByKeyboard('/tokens/color')
+      const dialog = opened.drawer.element() as HTMLDialogElement
+      expect(dialog.scrollHeight, '前提：抽屉自己滚不动').toBeLessThanOrEqual(dialog.clientHeight)
+      const scroller = document.scrollingElement as HTMLElement
+      // 颜色页的正文是按需加载的，等它到齐、页面比窗口长得多
+      await expect.poll(() => scroller.scrollHeight, LAZY_WAIT).toBeGreaterThan(scroller.clientHeight + 1000)
+      return { ...opened, scroller }
+    }
+    const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 400))
+
+    it('滚轮打在抽屉上，页面纹丝不动；关上抽屉以后同样的滚轮又能滚', async () => {
+      const { screen, drawer, scroller } = await openShortDrawer()
+      expect(scroller.scrollTop, '前提：页面在最上面').toBe(0)
+      await userEvent.wheel(drawer, { delta: { y: 400 } })
+      await settle()
+      expect(scroller.scrollTop, '抽屉开着，页面不该被滚动').toBe(0)
+
+      await userEvent.keyboard('{Escape}')
+      await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+      // 对照：同样的滚轮，抽屉关掉以后滚得动——上面的「纹丝不动」不是因为这个环境里滚轮本来就滚不动页面
+      await userEvent.wheel(screen.getByRole('heading', { level: 1 }), { delta: { y: 400 } })
+      await expect.poll(() => scroller.scrollTop, { message: '抽屉关掉以后页面又能滚' }).toBeGreaterThan(0)
+    })
+
+    it('锁的是 <html> 的溢出设置；关掉以后还原成锁之前的取值，不是一律清空', async () => {
+      const root = document.documentElement
+      root.style.overflow = 'scroll'
+      try {
+        const { screen } = await openDrawerByKeyboard('/tokens/color')
+        expect(root.style.overflow, '抽屉开着').toBe('hidden')
+        expect(getComputedStyle(root).overflowY, '视口的滚动被锁住').toBe('hidden')
+        await userEvent.keyboard('{Escape}')
+        await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+        expect(root.style.overflow, '关掉以后还原成锁之前的内联取值').toBe('scroll')
+      } finally {
+        root.style.removeProperty('overflow')
+      }
+    })
+
+    it('抽屉不是被「关」掉、而是因为视口拉宽被收起时，也要解锁', async () => {
+      const { screen } = await openDrawerByKeyboard('/tokens/color')
+      expect(document.documentElement.style.overflow, '抽屉开着').toBe('hidden')
+      await page.viewport(1100, 800)
+      await expect.poll(() => document.querySelector('.docs-sidebar')).not.toBeNull()
+      await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+      expect(document.documentElement.style.overflow, '抽屉收起以后页面又能滚').toBe('')
+    })
+
+    // 无头 Chromium 的滚动条是隐藏的（宽度 0），真页面上量不到占位的滚动条：用假的 <html>（clientWidth 比视口窄 15）验证补偿
+    it('经典（占位）滚动条：锁住时补一段等宽的右内边距，页面宽度不跳；覆盖式滚动条不补；解锁时都还原', () => {
+      const fakeRoot = (clientWidth: number) => {
+        const element = document.createElement('div')
+        Object.defineProperty(element, 'clientWidth', { value: clientWidth })
+        return element
+      }
+      const classic = fakeRoot(785)
+      classic.style.paddingRight = '4px'
+      const unlock = lockPageScroll(classic, 800)
+      expect(classic.style.overflow).toBe('hidden')
+      expect(classic.style.paddingRight, '补的就是滚动条的宽度（800 减 785）').toBe('15px')
+      unlock()
+      expect(classic.style.overflow).toBe('')
+      expect(classic.style.paddingRight, '解锁时还原成锁之前的内联取值').toBe('4px')
+
+      const overlay = fakeRoot(800)
+      const unlockOverlay = lockPageScroll(overlay, 800)
+      expect(overlay.style.overflow).toBe('hidden')
+      expect(overlay.style.paddingRight, '覆盖式滚动条不占位，什么都不补').toBe('')
+      unlockOverlay()
+      expect(overlay.style.overflow).toBe('')
+    })
+  })
 })
 
 // 最终评审 M5：原来每个页面的标题都是 index.html 里那一个，浏览器标签、历史记录、书签里分不清。
@@ -686,19 +765,64 @@ describe('悬停与光标', () => {
     const screen = await renderAt('/components/Button')
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.poll(() => toc.element().querySelectorAll('a').length, LAZY_WAIT).toBeGreaterThan(2)
+    // 未选中的导航文字用 docs.color.fg-nav（原始灰 #737373，设计负责人 2026-09-30 决定 D2），不再是次级文字色
     const fg = colorOfClass('docs-fg')
-    const muted = colorOfClass('docs-fg-muted')
-    expect(fg, '前提：正文色与次级文字色不同').not.toBe(muted)
+    const muted = colorOfClass('docs-fg-nav')
+    expect(fg, '前提：正文色与导航文字色不同').not.toBe(muted)
     const targets = [
       document.querySelector<HTMLElement>('nav[aria-label="组件目录"] a:not([aria-current])')!,
       document.querySelector<HTMLElement>('nav[aria-label="栏目"] a:not([aria-current])')!,
       document.querySelector<HTMLElement>('nav[aria-label="本页目录"] a:not([aria-current])')!,
     ]
     for (const target of targets) {
-      expect(getComputedStyle(target).color, `${target.textContent} 平时是次级文字色`).toBe(muted)
+      expect(getComputedStyle(target).color, `${target.textContent} 平时是导航文字色`).toBe(muted)
       await userEvent.hover(target)
       await expect.poll(() => getComputedStyle(target).color, { message: `${target.textContent} 悬停时` }).toBe(fg)
     }
+  })
+
+  // 遗留问题 L5：设计变量页里用 ui 的 Pressable 做的复制、详情、演示按钮。Pressable 渲染的是一个没有样式的原生按钮，光标只能由调用方的类名给；
+  // 没给的话，没加载过组件实现的页面上是箭头，加载过（antd-mobile 的全局样式给所有按钮 cursor: pointer）才碰巧是手形。
+  // 用与上面那条用例同样的办法，把组件实现的全局光标压回浏览器默认，量到的才是文档站自己的样式。压回去的那条规则必须在页面（连同它按需加载的
+  // 组件实现样式）加载完之后才加：早加的话，后加载的组件实现样式排在它后面，特指性相同、后来者赢，又把光标改回了手形，用例就量不出东西。
+  describe('设计变量页里 ui 的 Pressable 做的按钮（遗留问题 L5）', () => {
+    let withoutLibraryCursor: HTMLStyleElement | undefined
+    const neutralizeLibraryCursor = () => {
+      withoutLibraryCursor = document.createElement('style')
+      withoutLibraryCursor.textContent = 'button { cursor: default; }'
+      document.head.append(withoutLibraryCursor)
+    }
+    afterEach(() => withoutLibraryCursor?.remove())
+
+    it('对照：把组件实现的全局光标压回默认以后，不带文档站类名的按钮是箭头', () => {
+      neutralizeLibraryCursor()
+      const plain = document.createElement('button')
+      document.body.append(plain)
+      expect(getComputedStyle(plain).cursor).toBe('default')
+      plain.remove()
+    })
+
+    it('颜色页：「详情」按钮、展开后的复制按钮都是手形光标', async () => {
+      withoutPreviewFrames()
+      const screen = await renderAt('/tokens/color')
+      const toggle = screen.getByRole('button', { name: '详情' }).first()
+      await expect.element(toggle).toBeInTheDocument()
+      await toggle.click()
+      const copies = () => [...document.querySelectorAll<HTMLElement>('button[aria-label^="复制 "]')]
+      await expect.poll(() => copies().length, { message: '前提：展开以后有复制按钮' }).toBeGreaterThan(0)
+      neutralizeLibraryCursor()
+      expect(getComputedStyle(toggle.element()).cursor, '「详情」').toBe('pointer')
+      for (const copy of copies()) expect(getComputedStyle(copy).cursor, copy.getAttribute('aria-label')!).toBe('pointer')
+    })
+
+    it('动效页：「播放」演示按钮是手形光标', async () => {
+      withoutPreviewFrames()
+      const screen = await renderAt('/tokens/motion')
+      const play = screen.getByRole('button', { name: '播放' })
+      await expect.element(play).toBeInTheDocument()
+      neutralizeLibraryCursor()
+      expect(getComputedStyle(play.element()).cursor, '「播放」').toBe('pointer')
+    })
   })
 })
 

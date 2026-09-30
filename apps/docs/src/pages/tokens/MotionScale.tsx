@@ -55,7 +55,7 @@ function MotionDemo() {
             ))}
           </select>
         </label>
-        <Pressable onPress={() => setActive((v) => !v)} className="w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent">
+        <Pressable onPress={() => setActive((v) => !v)} className="docs-pressable w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent">
           播放
         </Pressable>
       </div>

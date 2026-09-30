@@ -24,6 +24,7 @@
 .docs-fg { color: var(--docs-color-fg); }
 .docs-fg-muted { color: var(--docs-color-fg-muted); }
 .docs-fg-subtle { color: var(--docs-color-fg-subtle); }
+.docs-fg-nav { color: var(--docs-color-fg-nav); }
 .docs-fg-accent { color: var(--docs-color-accent); }
 .docs-fg-on-accent { color: var(--docs-color-on-accent); }
 .docs-border { border-color: var(--docs-color-border); }

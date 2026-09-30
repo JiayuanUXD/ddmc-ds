@@ -73,10 +73,11 @@
   padding: 0 var(--space-24);
 }
 
+/* 未选中的导航文字（栏目标签、左侧目录项、本页目录项）用 docs.color.fg-nav（原始灰 #737373，设计负责人 2026-09-30 决定 D2，对齐 HeroUI 实测） */
 .docs-tab {
   padding: 0 var(--space-4) var(--space-8);
   border-bottom: var(--size-2) solid transparent;
-  color: var(--docs-color-fg-muted);
+  color: var(--docs-color-fg-nav);
 }
 
 .docs-tab[aria-current='true'] {
@@ -123,11 +124,12 @@
   min-height: var(--size-36);
   padding: var(--space-8);
   border-radius: var(--radius-12);
-  color: var(--docs-color-fg-muted);
+  color: var(--docs-color-fg-nav);
 }
 
+/* 当前项：浅色下页面底是浅灰、当前项是白色（设计负责人 2026-09-30 决定 D1，对齐 HeroUI 实测） */
 .docs-nav-link[aria-current='page'] {
-  background-color: var(--docs-color-surface-muted);
+  background-color: var(--docs-color-nav-selected);
   color: var(--docs-color-fg);
 }
 
@@ -169,7 +171,7 @@
 .docs-toc-link {
   display: block;
   padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
-  color: var(--docs-color-fg-muted);
+  color: var(--docs-color-fg-nav);
 }
 
 .docs-toc-link[data-level='3'] {
@@ -187,25 +189,33 @@
   box-shadow: inset var(--size-2) 0 0 var(--docs-color-accent);
 }
 
-/* 悬停反馈（最终评审 I-2，照 HeroUI）：左侧目录项、栏目标签、本页目录项悬停时文字变成正文色。目录项悬停不加底色：
- * 选中项已经是 surface-muted 浅底，悬停也用它就像选中了一样——等设计负责人对浅色底色层次（评审 V1）的决定再加 */
+/* 悬停反馈（最终评审 I-2，照 HeroUI）：左侧目录项、栏目标签、本页目录项悬停时文字变成正文色。 */
 .docs-nav-link:hover,
 .docs-tab:hover,
 .docs-toc-link:hover {
   color: var(--docs-color-fg);
 }
 
+/* 左侧目录项悬停时再加一层浅底（设计负责人 2026-09-30 决定 D1：浅色底色层次对齐 HeroUI 之后补上）：浅色下当前项是白色、悬停项比它深一档
+ * （docs.color.nav-hover），两者分得开；当前项自己悬停时不变，还是白色 */
+.docs-nav-link:hover:not([aria-current='page']) {
+  background-color: var(--docs-color-nav-hover);
+}
+
 /* 可点的控件用手形光标（最终评审 I-2）。Tailwind 的预设样式不给 <button> 手形光标；组件实现（antd-mobile）的全局样式
  * 倒是给所有按钮加了，但它只在加载过组件实现的页面上才有，首页、设计变量页上的按钮就是箭头。「复制为 Markdown」在详情
  * 没加载完时是 not-allowed（component-page.css 里带 [aria-disabled] 的规则特指性更高，照旧生效）。
- * 平时是次级文字色的几个（搜索框、深浅色切换项、代码的复制按钮）悬停时文字变成正文色，规则跟着各自的样式写 */
+ * 平时是次级文字色的几个（搜索框、深浅色切换项、代码的复制按钮）悬停时文字变成正文色，规则跟着各自的样式写。
+ * .docs-pressable 是设计变量页里用 ui 的 Pressable 做的复制、详情、演示按钮（遗留问题 L5）：Pressable 渲染的是一个没有样式的
+ * 原生按钮，光标只能由调用方的类名给，不能去改 packages/ui */
 .docs-search-trigger,
 .docs-segmented-item,
 .docs-icon-button,
 .docs-pill-button,
 .docs-link-chip,
 .docs-code-copy,
-.docs-code-toggle {
+.docs-code-toggle,
+.docs-pressable {
   cursor: pointer;
 }
 
@@ -224,7 +234,8 @@
   /* 让出顶部吸顶的「关闭目录」那一栏（上内边距 8 加按钮 36，见下面的 .docs-drawer-header）：键盘回退到被它盖住的链接时，
    * 浏览器把链接滚到这一栏下面，焦点所在的链接不会被挡住（最终评审 S6） */
   scroll-padding-top: calc(var(--space-8) + var(--size-36));
-  background-color: var(--docs-color-surface);
+  /* 底色是 docs.color.drawer：浅色下与页面底同色（HeroUI 的窄屏抽屉就是页面底），当前项才是白色、看得出来；深色下不动（比页面底浅一档） */
+  background-color: var(--docs-color-drawer);
   color: var(--docs-color-fg);
 }
 
@@ -246,7 +257,7 @@
   display: flex;
   justify-content: flex-end;
   padding: var(--space-8) var(--space-8) 0;
-  background-color: var(--docs-color-surface);
+  background-color: var(--docs-color-drawer);
 }
 
 .docs-drawer-panel {
