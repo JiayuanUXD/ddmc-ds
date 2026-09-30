@@ -1,17 +1,44 @@
 # @ddmc-ds/docs
 
-DDMC 设计系统文档站：设计变量、契约驱动的组件/楼层（带示例预览）、页面预览。Vite + React 19 +
-React Router 8 + Tailwind 4。
+叮咚设计系统文档站。版式照 HeroUI 文档站，颜色和字体用叮咚设计变量（`docs.*` 应用级变量，见
+`packages/tokens/src/app/docs.json`）。Vite + React 19 + React Router 8 + Tailwind 4，指南用 MDX 编译。
 
-- `pnpm docs:dev`（根目录）/ `pnpm dev`（本目录）：启动开发服务器。
-- `pnpm docs:build`（根目录）/ `pnpm build`（本目录）：产出 `dist/`，两个构建入口——
-  `index.html`（外壳）与 `preview.html`（组件/页面预览 iframe，见 `vite.config.ts` 顶部注释）。
-- `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。
+## 栏目
+
+顶部第二行的栏目标签由 `src/layout/sections.ts` 的数据决定：
+
+- **设计变量** `/tokens/:category`：各类别的变量路径、中文名与取值，外加「组件值」「普查与覆盖」；`/tokens` 跳到第一个类别。
+- **组件** `/components`：总览（缩略图取自截图基准图）；`/components/:name` 是 83 个组件、楼层、骨架的详情页——用法、示例
+  （预览 iframe 与代码）、使用规则、API 参考、设计变量，右上角「复制为 Markdown」可以贴给 AI。
+- **页面** `/pages`：总览（页面默认状态缩小后的实时预览）；`/pages/:id` 是页面预览，可以切换状态。
+- **指南** `/guides/:slug`：`docs/guides/` 下的 `.md` / `.mdx`，顺序由 `src/data/guides-order.ts` 决定，每篇单独按需加载；
+  `/guides` 跳到第一篇。
+- **覆盖率** `/coverage`：设计变量覆盖率看板，单页栏目，没有左侧目录。
+
+## 外壳
+
+- ⌘K / Ctrl+K 或点顶部搜索框打开全站搜索（组件、楼层与骨架、设计变量、页面、指南），索引在构建期生成、第一次打开时才加载。
+- 深浅色三段切换「浅色 / 深色 / 跟随系统」，只作用于外壳；组件和页面预览在 iframe 里，永远是浅色。选择存在浏览器本地存储里。
+- 左侧目录随栏目变化；右侧本页目录从正文的二、三级标题生成，宽度 ≥ 1280 才显示。窄于 1024 时左侧目录收进抽屉；窄于 640（手机）
+  时进入紧凑模式：顶部栏与正文收紧、搜索框只留图标。断点都是 `docs.breakpoint-*` 变量。
+- 每个页面有自己的浏览器标题（「页面 · 栏目 · 叮咚设计系统」）；按需加载的部分下载失败时，正文显示「加载失败，请刷新页面重试。」，
+  外壳照常。
+
+## 命令
+
+- `pnpm docs:dev`（根目录）/ `pnpm dev`（本目录）：启动开发服务器。开发服务器运行期间新建的页面目录、新增的指南文件要重启才出现。
+- `pnpm docs:build`（根目录）/ `pnpm build`（本目录）：产出 `dist/`，两个构建入口——`index.html`（外壳）与 `preview.html`
+  （组件/页面预览 iframe，见 `vite.config.ts` 顶部注释）。
+- `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
+  预算数字不要改，超了先查是什么混进了首屏。
 
 ## 部署 `dist/` 时的注意事项
 
-`preview.html` 靠**查询字符串**（`?kind=component&name=&demo=`）挑选要渲染的内容，不是路径参数。
-静态托管这份 `dist/` 时必须原样保留请求的查询字符串——常见的"清爽 URL"重写规则（如
-`serve -s`/`serve --single` 那种单页应用重写，如果丢弃或不透传 query）会导致预览 iframe
-打开后拿不到 `kind`/`name`/`demo`，渲染不出内容。用 `vite preview`（或任何按原样转发查询
-字符串的静态文件服务器）验证/托管，不要用会丢查询串的方案。
+1. **深链接要回退到 `index.html`**：外壳用 BrowserRouter，`/components/Button`、`/guides/tokens` 这样的地址在 `dist/` 里
+   没有对应的文件。静态托管时要配「找不到文件就返回 `index.html`」的回退（状态码 200），否则直接打开或刷新这些地址是 404。
+   只对不存在的路径回退：`preview.html`、`assets/` 下的文件都是真实文件，要原样返回。
+2. **回退与重写都要原样保留查询字符串**：`preview.html` 靠查询字符串（`?kind=component&name=&demo=`、`?kind=page&id=`）挑选
+   要渲染的内容，不是路径参数。常见的「清爽 URL」或单页应用重写规则如果丢弃、不透传 query（比如某些 `serve -s` /
+   `serve --single` 式的配置），预览 iframe 打开后拿不到 `kind`/`name`/`demo`，渲染不出内容。
+3. 用 `vite preview`（对未知路径回退到 `index.html`，并按原样转发查询字符串）验证；换成别的静态服务器时，按上面两条核对它的
+   回退与重写规则。
