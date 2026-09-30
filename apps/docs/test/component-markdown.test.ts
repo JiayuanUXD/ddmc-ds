@@ -454,10 +454,11 @@ describe('真实契约：每个组件、楼层、骨架都拼得出 Markdown', (
     60_000,
   )
 
-  // 评审 N1：SheetTemplate 只在商详页的浮层里用到，说明曾对它也说「页面配置顶层的 template」，照着写会让整页变成浮层。
+  // 评审 N1：SheetTemplate 只在浮层里用到，说明曾对它也说「页面配置顶层的 template」，照着写会让整页变成浮层。
   // 这里不复述实现，而是拿页面配置当裁判：说明点名的位置（没写 overlays.<名>.template 就是页面顶层的 template）
-  // 在出处 page.json 里取出来，必须就是复制出去的那一段
-  it('骨架都拿得到真实用例，说明点名的位置上就是复制出去的那一段（页面自己的骨架写顶层 template，SheetTemplate 写 overlays.coupons.template）；楼层的写在插槽里', async () => {
+  // 在出处 page.json 里取出来，必须就是复制出去的那一段。SheetTemplate 的第一处用例是分类页的「全部分类」浮层
+  // （main 修复波 §4.5 加的；原来是商详页的优惠浮层 coupons）
+  it('骨架都拿得到真实用例，说明点名的位置上就是复制出去的那一段（页面自己的骨架写顶层 template，SheetTemplate 写 overlays.allCategories.template）；楼层的写在插槽里', async () => {
     const templates = allContracts.filter((nav) => isTemplateContract(nav.name))
     expect(templates.length, '前提：有骨架').toBeGreaterThan(0)
     const copies = new Map<string, string>()
@@ -476,7 +477,7 @@ describe('真实契约：每个组件、楼层、骨架都拼得出 Markdown', (
     }
     expect(copies.get('PrimaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
     expect(copies.get('SecondaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
-    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.coupons.template` 字段（浮层自己的骨架）里这样写：')
+    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.allCategories.template` 字段（浮层自己的骨架）里这样写：')
     expect(copies.get('SheetTemplate')).not.toContain('在页面配置顶层的 `template` 字段里这样写')
     const reviewArea = allContracts.find((nav) => nav.name === 'ReviewArea')!
     const usage = await loadBlockUsage('ReviewArea')
