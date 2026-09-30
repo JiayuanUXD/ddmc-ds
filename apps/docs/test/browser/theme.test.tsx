@@ -169,6 +169,18 @@ describe('图标分段控件', () => {
     expect(getComputedStyle(dark).backgroundColor, '选中项的底色').toBe(surfaceColor)
     expect(getComputedStyle(light).backgroundColor, '未选中项没有底色').toBe('rgba(0, 0, 0, 0)')
     expect(getComputedStyle(dark).color, '选中项的图标色是正文色').not.toBe(getComputedStyle(light).color)
+    // 未选中的图标是 docs.color.fg-nav（原始灰 #737373）：HeroUI 实测两个主题下未选中的切换项都是 #737373，选中项是正文色。预期值由设计变量说：
+    // 用一个临时元素带上 var(--docs-color-fg-nav) / var(--docs-color-fg) 量出来
+    const colorOfVar = (name: string) => {
+      const measure = document.createElement('div')
+      measure.style.color = `var(${name})`
+      document.body.append(measure)
+      const color = getComputedStyle(measure).color
+      measure.remove()
+      return color
+    }
+    expect(getComputedStyle(light).color, '未选中的图标用导航灰').toBe(colorOfVar('--docs-color-fg-nav'))
+    expect(getComputedStyle(dark).color, '选中的图标用正文色').toBe(colorOfVar('--docs-color-fg'))
     for (const radio of [dark, light]) {
       const svg = radio.querySelector('svg')!
       expect(getComputedStyle(svg).fill, '图标填成当前文字色').toBe(getComputedStyle(radio).color)

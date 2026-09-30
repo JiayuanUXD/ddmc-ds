@@ -55,7 +55,9 @@
 }
 
 /* 切换项是 26 × 26 的正方形：宽、高取同一个变量 docs.segmented-item-height（它登记的就是「切换项 26 × 26」）。
- * 图标是实心的（ThemeToggle 给 DocsIcon 传 filled，fill 取当前文字色），所以选中、悬停时文字色一变，图标跟着变 */
+ * 图标是实心的（ThemeToggle 给 DocsIcon 传 filled，fill 取当前文字色），所以选中、悬停时文字色一变，图标跟着变。
+ * 未选中的图标用 docs.color.fg-nav（原始灰 #737373）：HeroUI 实测两个主题下未选中的切换项都是 #737373，选中项是正文色。深色下选中项的底色与容器同为
+ * #1A1A1A（没有更亮的一档可用），选中与否全靠图标颜色区分，这一档灰比原来的次级文字色（白 65%）离正文色更远，区分得更清楚 */
 .docs-segmented-item {
   display: inline-flex;
   align-items: center;
@@ -64,7 +66,7 @@
   height: var(--docs-segmented-item-height);
   padding: var(--space-6);
   border-radius: var(--radius-full);
-  color: var(--docs-color-fg-muted);
+  color: var(--docs-color-fg-nav);
 }
 
 .docs-segmented-item[aria-checked='true'] {
