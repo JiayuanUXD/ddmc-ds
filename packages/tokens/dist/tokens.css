@@ -142,16 +142,20 @@
   --docs-code-collapsed-height: 146px;
   --docs-color-accent: #00B740;
   --docs-color-accent-subtle: #F2FBF5;
-  --docs-color-bg: #FFFFFF;
+  --docs-color-bg: #F5F5F5;
   --docs-color-border: #E6E6E6;
+  --docs-color-drawer: #F5F5F5;
   --docs-color-fg: #1A1A1A;
   --docs-color-fg-muted: #4D4D4D;
+  --docs-color-fg-nav: #737373;
   --docs-color-fg-subtle: #808080;
+  --docs-color-nav-hover: #E6E6E6;
+  --docs-color-nav-selected: #FFFFFF;
   --docs-color-on-accent: #FFFFFF;
   --docs-color-overlay: rgba(0,0,0,0.5);
   --docs-color-stage: #FFFFFF;
   --docs-color-surface: #FFFFFF;
-  --docs-color-surface-muted: #F5F5F5;
+  --docs-color-surface-muted: #E6E6E6;
   --docs-component-preview-min-height: 96px;
   --docs-container-max-width: 1400px;
   --docs-content-max-width: 912px;
@@ -694,8 +698,11 @@
   --docs-color-accent-subtle: rgba(0,183,64,0.09);
   --docs-color-bg: #000000;
   --docs-color-border: rgba(255,255,255,0.10);
+  --docs-color-drawer: #1A1A1A;
   --docs-color-fg: #FFFFFF;
   --docs-color-fg-muted: rgba(255,255,255,0.65);
+  --docs-color-nav-hover: rgba(255,255,255,0.02);
+  --docs-color-nav-selected: rgba(255,255,255,0.10);
   --docs-color-surface: #1A1A1A;
   --docs-color-surface-muted: rgba(255,255,255,0.10);
 }

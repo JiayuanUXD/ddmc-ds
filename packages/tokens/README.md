@@ -113,6 +113,8 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `dark.black4` | `color.neutral.50` | `#F5F5F5` |
 | （组件内联，非 colors.ts 分组）弹窗/半屏面板遮罩 `rgba(0,0,0,0.5)` | `color.neutral.1000-a50` | `rgba(0,0,0,0.5)` |
 
+**本仓库新增的一档（不来自旧仓库）**：`color.neutral.600` = `#737373`。设计负责人 2026-09-30 的决定（文档站跟进计划 D2）：文档站里未选中的导航文字用它，对齐 HeroUI 文档站实测（v3.2.6，浅色、深色下都是 #737373）。按取值插在 500（`#808080`）与 700（`#4D4D4D`）之间，与这两档的色差 ΔE2000 分别是 5.13 和 13.92，都超过自动合并阈值 2（`tools/figma/snap-rules.json`），所以登记为新档位，不合并。同样标 `provisional: true`，目前只有 `docs.color.fg-nav` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+
 ### 白色系 `light.*` → `color.white.*`
 
 | 旧名 | 新路径 | 值 |
