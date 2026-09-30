@@ -192,3 +192,24 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
   })
 })
 
+
+// 跟进计划 F2 的交接事项：参考机型改为 390×844（设计负责人 2026-09-30 决定 D-7，layout.screen；已合并到 main）。docs.component-preview-min-height 的说明
+// 里写着 layout.screen 的取值，原来是旧机型的 812、375，没有跟着改。说明里写出 layout.screen 的取值时必须是现在的机型。
+describe('文档站变量说明里的参考机型（D-7）', () => {
+  it('docs.* 的说明里写 layout.screen.width、layout.screen.height 的取值时，是 390、844，不是旧机型的 375、812', () => {
+    const stated = manifest.tokens
+      .filter((token) => token.path.startsWith('docs.'))
+      .flatMap((token) =>
+        [...(token.description ?? '').matchAll(/layout\.screen\.(width|height)[（(](\d+)[）)]/g)].map((match) => ({ path: token.path, which: match[1]!, value: match[2]! })),
+      )
+    expect(stated.length, '前提：至少有一处说明写了 layout.screen 的取值（否则这条用例空转）').toBeGreaterThan(0)
+    for (const { path, which, value } of stated) {
+      expect(value, `${path} 的说明里 layout.screen.${which} 写成了 ${value}`).toBe(which === 'width' ? '390' : '844')
+    }
+  })
+
+  it('layout.screen 自己登记的就是 390 × 844（说明里写的数字以它为准）', () => {
+    expect(byPath.get('layout.screen.width')?.value).toBe('390px')
+    expect(byPath.get('layout.screen.height')?.value).toBe('844px')
+  })
+})

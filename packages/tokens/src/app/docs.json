@@ -136,7 +136,7 @@
       "$type": "dimension",
       "$value": "96px",
       "$extensions": { "com.ddmc": { "label": "文档站·组件预览最小高度", "provisional": true } },
-      "$description": "fix round 1 item 3：组件/楼层页的示例预览 iframe 改为按内容高度自适应（iframe 内容通过 postMessage 上报自身高度，父页面据此设置 iframe 高度），这个值只作为下限——避免图标、单个标签这类天然很矮的示例把 iframe 挤压到贴着边缘、看起来像渲染失败。骨架（模板）示例不用这个值，始终保持完整的 layout.screen.height（812）；iframe 宽度始终是 layout.screen.width（375），不单独登记"
+      "$description": "fix round 1 item 3：组件/楼层页的示例预览 iframe 改为按内容高度自适应（iframe 内容通过 postMessage 上报自身高度，父页面据此设置 iframe 高度），这个值只作为下限——避免图标、单个标签这类天然很矮的示例把 iframe 挤压到贴着边缘、看起来像渲染失败。骨架（模板）示例不用这个值，始终保持完整的 layout.screen.height（844）；iframe 宽度始终是 layout.screen.width（390），不单独登记。参考机型是 390×844（设计负责人 2026-09-30 决定 D-7，原为 375×812），说明里的数字以 layout.screen 为准"
     },
     "text": {
       "h1": {

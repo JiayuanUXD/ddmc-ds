@@ -72,7 +72,7 @@
 .docs-example-preview {
   display: flex;
   justify-content: center;
-  /* 正文比预览槽（375 宽）还窄时（窄屏），居中对齐会把溢出的部分左右各分一半，左边永远够不着。safe 对齐：装不下时改成靠起点，
+  /* 正文比预览槽（设备宽度 layout.screen.width，390）还窄时（窄屏），居中对齐会把溢出的部分左右各分一半，左边永远够不着。safe 对齐：装不下时改成靠起点，
    * 配合 overflow-x 让预览区自己横向滚动。不认识 safe 的浏览器丢掉这一行，退回上面的居中 */
   justify-content: safe center;
   overflow-x: auto;

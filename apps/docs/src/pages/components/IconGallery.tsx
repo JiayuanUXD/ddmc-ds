@@ -2,7 +2,7 @@
 // ui 示例（不放进 packages/ui 的 *.demos.tsx，不产生 ui 截图基准），只给文档站自己的 Icon 组件页用，
 // 放在 apps/docs/src 下。
 //
-// 放置位置：挂在 ComponentPage.tsx（文档站外壳正文区域）而不是 375 宽的组件预览 iframe——
+// 放置位置：挂在 ComponentPage.tsx（文档站外壳正文区域）而不是设备宽度（layout.screen.width，390）的组件预览 iframe——
 // 见 ComponentPage.tsx 里引用本组件的地方的注释；这里只说明为什么图库要在外壳里自己注册全量图标集：
 // ComponentPage（文档站外壳，main 构建入口）与 PreviewComponent（组件预览 iframe，preview 构建入口）
 // 是两个完全独立的构建产物/文档/JS 模块实例（各自的 `@ddmc-ds/ui` Icon 模块内部查表互不相通），
