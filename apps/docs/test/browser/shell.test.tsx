@@ -743,11 +743,6 @@ describe('窄屏抽屉是原生模态对话框', () => {
 
     // 无头 Chromium 的滚动条是隐藏的（宽度 0），真页面上量不到占位的滚动条：用假的 <html>（clientWidth 比视口窄 15）验证补偿
     it('经典（占位）滚动条：锁住时补一段等宽的右内边距，页面宽度不跳；覆盖式滚动条不补；解锁时都还原', () => {
-      const fakeRoot = (clientWidth: number) => {
-        const element = document.createElement('div')
-        Object.defineProperty(element, 'clientWidth', { value: clientWidth })
-        return element
-      }
       const classic = fakeRoot(785)
       classic.style.paddingRight = '4px'
       const unlock = lockPageScroll(classic, 800)
