@@ -143,6 +143,11 @@
   color: var(--docs-color-fg-muted);
 }
 
+/* 悬停时图标变成正文色（最终评审 I-2；手形光标见 shell.css） */
+.docs-code-copy:hover {
+  color: var(--docs-color-fg);
+}
+
 .docs-code-toggle {
   position: absolute;
   bottom: var(--space-12);

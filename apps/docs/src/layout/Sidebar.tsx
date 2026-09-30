@@ -63,8 +63,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             return (
               <Group key={group.id} title={group.title}>
                 {items.map((c) => (
+                  // 「草稿」小标记紧跟在名称后面（照 HeroUI 目录里 New / Updated 标记的位置，最终评审 M8），不靠右对齐
                   <Item key={c.name} to={`/components/${c.name}`} onNavigate={onNavigate}>
-                    <span className="flex-1">{c.label}</span>
+                    <span>{c.label}</span>
                     {c.status === 'draft' && <span className="docs-badge docs-text-badge">{statusLabel('draft')}</span>}
                   </Item>
                 ))}

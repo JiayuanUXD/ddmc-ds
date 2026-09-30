@@ -97,6 +97,10 @@ describe('组件总览', () => {
 
     await page.viewport(1440, 900) // 左侧目录与本页目录都在，正文最宽（816）
     await expect.poll(columns).toBe(3)
+    // 最终评审 M1：1440 宽下的横向位置照方案 §14 的 HeroUI 实测——一级标题左边缘在 288、正文宽 816（容器 1400 宽，两侧各留 20
+    // 在容器之外）。曾经是 308、804：内容容器的左右内边距算进了 1400 以内
+    const h1 = screen.getByRole('heading', { level: 1, name: '全部组件' }).element()
+    expect({ h1Left: h1.getBoundingClientRect().left, textWidth: grid.getBoundingClientRect().width }).toEqual({ h1Left: 288, textWidth: 816 })
     await page.viewport(500, 800) // 窄屏：正文只剩三百多像素
     await expect.poll(columns).toBeLessThan(3)
     expect(grid.classList.contains('docs-overview-grid'), '网格用共用的 docs-overview-grid 类（页面总览也要用它）').toBe(true)

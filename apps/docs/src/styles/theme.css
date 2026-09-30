@@ -71,3 +71,8 @@
   background-color: var(--docs-color-surface);
   color: var(--docs-color-fg);
 }
+
+/* 悬停时文字变成正文色（最终评审 I-2；手形光标见 shell.css） */
+.docs-segmented-item:hover {
+  color: var(--docs-color-fg);
+}

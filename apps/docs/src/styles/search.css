@@ -21,6 +21,11 @@
   color: var(--docs-color-fg-muted);
 }
 
+/* 悬停时文字与图标变成正文色（最终评审 I-2；手形光标见 shell.css） */
+.docs-search-trigger:hover {
+  color: var(--docs-color-fg);
+}
+
 /* 紧凑模式（手机宽度，最终评审 I-1）：搜索框只留图标，36 × 32，不再跟着顶部栏被挤窄（原来 375 宽时只剩 16，文字被裁掉）——
  * 触屏没有 ⌘K，它是唯一的搜索入口。文字与快捷键提示藏起来，可访问名称由按钮自己的 aria-label 给出 */
 [data-compact] .docs-search-trigger {

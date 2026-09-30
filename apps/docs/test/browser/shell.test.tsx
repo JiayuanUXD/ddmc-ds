@@ -58,6 +58,22 @@ function rowVisibleBelowHeader(id: string): boolean {
   return top >= header.getBoundingClientRect().bottom - 1 && top < window.innerHeight
 }
 
+/** 不看预览的用例用它：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 不挂载（预览槽照样占着 375 宽）。
+ * 每个预览都是一整个预览应用，不需要它的用例不去加载，免得拖慢整个套件 */
+function withoutPreviewFrames() {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    },
+  )
+}
+
 // 浏览器模式的默认视口只有 414 宽（窄屏：没有左侧目录与本页目录）。每条用例开始前都设成桌面宽度，
 // 单独跑某一条（-t）也一样；要测窄屏的用例自己再改，afterEach 只是把改过的视口还原。
 beforeEach(async () => {
@@ -66,6 +82,7 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
+  vi.unstubAllGlobals()
   await page.viewport(1280, 960)
 })
 
@@ -514,31 +531,77 @@ describe('窄屏抽屉是原生模态对话框', () => {
   })
 })
 
+// 最终评审 I-2：外壳原来没有任何悬停反馈，按钮也都是箭头光标（Tailwind 的预设样式把 <button> 设成 cursor: default）。
+describe('悬停与光标', () => {
+  /** 某个颜色类在当前主题下的实际颜色：预期值由类名说，不在测试里抄取值 */
+  function colorOfClass(className: string): string {
+    const probe = document.createElement('span')
+    probe.className = className
+    document.body.append(probe)
+    const color = getComputedStyle(probe).color
+    probe.remove()
+    return color
+  }
+
+  afterEach(async () => {
+    // 把鼠标移开，免得停在某个元素上影响后面的用例
+    await userEvent.unhover(document.body)
+  })
+
+  it('可点的控件都是手形光标：搜索框、深浅色切换、菜单按钮、复制为 Markdown、链接小标签、代码的复制与展开', async () => {
+    withoutPreviewFrames()
+    await page.viewport(900, 800) // 窄屏才有「打开目录」按钮
+    const screen = await renderAt('/components/ReviewArea') // 楼层的示例代码长，有「展开代码」按钮
+    await expect.element(screen.getByRole('button', { name: '展开代码' }).first()).toBeInTheDocument()
+    // 组件实现（antd-mobile）被加载后，它的全局样式会给所有 <button> 加上 cursor: pointer——只有加载过组件实现的时候才有，
+    // 外壳不能靠它（首页、设计变量页上就没有）。用一条同样特指性、排在后面的规则把它压回浏览器默认，量到的才是外壳自己的样式
+    const withoutLibraryCursor = document.createElement('style')
+    withoutLibraryCursor.textContent = 'button { cursor: default; }'
+    document.head.append(withoutLibraryCursor)
+    const plain = document.createElement('button')
+    document.body.append(plain)
+    try {
+      expect(getComputedStyle(plain).cursor, '对照：不带文档站类名的按钮是浏览器默认的箭头').toBe('default')
+      // 链接小标签里「源码」是按钮（点了复制路径），「设计变量」是链接（链接本来就是手形）：查按钮那一个
+      const selectors = ['.docs-search-trigger', '.docs-segmented-item', '.docs-icon-button', '.docs-pill-button', 'button.docs-link-chip', '.docs-code-copy', '.docs-code-toggle']
+      for (const selector of selectors) {
+        const element = document.querySelector(selector)
+        expect(element, `前提：页面上有 ${selector}`).not.toBeNull()
+        expect(getComputedStyle(element!).cursor, `${selector} 的光标`).toBe('pointer')
+      }
+    } finally {
+      plain.remove()
+      withoutLibraryCursor.remove()
+    }
+  })
+
+  it('左侧目录项、栏目标签、本页目录项悬停时文字变成正文色', async () => {
+    withoutPreviewFrames()
+    const screen = await renderAt('/components/Button')
+    const toc = screen.getByRole('navigation', { name: '本页目录' })
+    await expect.poll(() => toc.element().querySelectorAll('a').length, LAZY_WAIT).toBeGreaterThan(2)
+    const fg = colorOfClass('docs-fg')
+    const muted = colorOfClass('docs-fg-muted')
+    expect(fg, '前提：正文色与次级文字色不同').not.toBe(muted)
+    const targets = [
+      document.querySelector<HTMLElement>('nav[aria-label="组件目录"] a:not([aria-current])')!,
+      document.querySelector<HTMLElement>('nav[aria-label="栏目"] a:not([aria-current])')!,
+      document.querySelector<HTMLElement>('nav[aria-label="本页目录"] a:not([aria-current])')!,
+    ]
+    for (const target of targets) {
+      expect(getComputedStyle(target).color, `${target.textContent} 平时是次级文字色`).toBe(muted)
+      await userEvent.hover(target)
+      await expect.poll(() => getComputedStyle(target).color, { message: `${target.textContent} 悬停时` }).toBe(fg)
+    }
+  })
+})
+
 // 最终评审 I-1：手机宽度（窄于 docs.breakpoint-compact）下，搜索入口曾缩到 16 宽（触屏没有 ⌘K，它是唯一的搜索入口）、
 // 站名和标题一字一行、好几个页面能横向滚动。紧凑模式收窄内边距、搜索入口只留图标（可访问名称仍是「搜索」）。
 describe('手机宽度（紧凑模式）', () => {
   const PHONE = { width: 375, height: 812 }
   /** 整页没有横向滚动：文档的内容宽度不超过视口 */
   const pageWidths = () => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })
-
-  /** 不看预览：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 不挂载（预览槽照样占着 375 宽） */
-  function withoutPreviewFrames() {
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        observe() {}
-        unobserve() {}
-        disconnect() {}
-        takeRecords() {
-          return []
-        }
-      },
-    )
-  }
-
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
 
   it('375 宽：搜索入口至少 32 宽，可访问名称是「搜索」，点它打开搜索弹窗；站名不逐字换行', async () => {
     await page.viewport(PHONE.width, PHONE.height)

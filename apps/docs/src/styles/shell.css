@@ -13,7 +13,11 @@
   box-shadow: inset 0 calc(var(--size-1) * -1) 0 var(--docs-color-border);
 }
 
+/* 内容容器 1400 宽，左右各留 20 在容器之外（方案 §14：HeroUI 实测视口 1440 时容器 1400、两侧各 20）：content-box 让
+ * max-width 只管内容、不含内边距。Tailwind 的预设样式是 border-box，20 的内边距曾吃进 1400 以内，1440 宽下一级标题在
+ * 308、正文宽 804，比实测的 288、816 整体右移 20（最终评审 M1/V2）。.docs-layout 同理 */
 .docs-header-inner {
+  box-sizing: content-box;
   max-width: var(--docs-container-max-width);
   margin: 0 auto;
   padding: 0 var(--space-20);
@@ -81,6 +85,7 @@
 }
 
 .docs-layout {
+  box-sizing: content-box;
   display: flex;
   align-items: flex-start;
   max-width: var(--docs-container-max-width);
@@ -180,6 +185,28 @@
 .docs-toc-link[aria-current='location'] {
   color: var(--docs-color-fg);
   box-shadow: inset var(--size-2) 0 0 var(--docs-color-accent);
+}
+
+/* 悬停反馈（最终评审 I-2，照 HeroUI）：左侧目录项、栏目标签、本页目录项悬停时文字变成正文色。目录项悬停不加底色：
+ * 选中项已经是 surface-muted 浅底，悬停也用它就像选中了一样——等设计负责人对浅色底色层次（评审 V1）的决定再加 */
+.docs-nav-link:hover,
+.docs-tab:hover,
+.docs-toc-link:hover {
+  color: var(--docs-color-fg);
+}
+
+/* 可点的控件用手形光标（最终评审 I-2）。Tailwind 的预设样式不给 <button> 手形光标；组件实现（antd-mobile）的全局样式
+ * 倒是给所有按钮加了，但它只在加载过组件实现的页面上才有，首页、设计变量页上的按钮就是箭头。「复制为 Markdown」在详情
+ * 没加载完时是 not-allowed（component-page.css 里带 [aria-disabled] 的规则特指性更高，照旧生效）。
+ * 平时是次级文字色的几个（搜索框、深浅色切换项、代码的复制按钮）悬停时文字变成正文色，规则跟着各自的样式写 */
+.docs-search-trigger,
+.docs-segmented-item,
+.docs-icon-button,
+.docs-pill-button,
+.docs-link-chip,
+.docs-code-copy,
+.docs-code-toggle {
+  cursor: pointer;
 }
 
 /* 窄屏抽屉：原生 <dialog>（showModal，在顶层，不用 z-index），靠左、上下拉满，遮罩是 ::backdrop。UA 给模态
