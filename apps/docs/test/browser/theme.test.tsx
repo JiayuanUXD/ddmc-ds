@@ -155,14 +155,15 @@ describe('深浅色切换', () => {
 })
 
 // 图标分段控件（跟进计划 F2、R1；方案 §14 的实测：容器内边距 4、全圆角，切换项 26 × 26、内边距 6）：三项是太阳（浅色）、月亮（深色）、
-// 显示器（跟随系统），和 HeroUI 一样只有图标；文字只作为可访问名称与悬停提示。radiogroup 语义、键盘行为不变（上面的用例照常守着）。
+// 显示器（跟随系统），和 HeroUI 一样只有图标；文字只作为可访问名称（aria-label）。radiogroup 语义、键盘行为不变（上面的用例照常守着）。
 describe('图标分段控件', () => {
-  it('三项都只有图标：没有可见文字，可访问名称与悬停提示（title）都是中文名；仍是 radiogroup 里的 radio', async () => {
+  it('三项都只有图标：没有可见文字，可访问名称是中文名（aria-label），不再带 title；仍是 radiogroup 里的 radio', async () => {
     const screen = await render(<ThemeToggle />)
     await expect.element(screen.getByRole('radiogroup', { name: '配色' })).toBeInTheDocument()
     const radios = [...document.querySelectorAll<HTMLElement>('[role="radio"]')]
     expect(radios.map((radio) => radio.getAttribute('aria-label'))).toEqual(['浅色', '深色', '跟随系统'])
-    expect(radios.map((radio) => radio.getAttribute('title')), '悬停提示').toEqual(['浅色', '深色', '跟随系统'])
+    // F2 评审 M1：title 与 aria-label 一样，浏览器的无障碍树里每个 radio 会多出一个与名称相同的描述，读屏可能把名字读两遍；HeroUI 这三个按钮也只有 aria-label
+    expect(radios.map((radio) => radio.getAttribute('title')), 'title 与 aria-label 重复，不要 title').toEqual([null, null, null])
     for (const radio of radios) {
       expect(radio.tagName, '仍是按钮').toBe('BUTTON')
       expect(radio.textContent, `「${radio.getAttribute('aria-label')}」没有可见文字`).toBe('')

@@ -1,7 +1,8 @@
 // 深浅色分段切换（方案 §3.1）：照 HeroUI 顶部栏右侧的图标分段控件——太阳（浅色）、月亮（深色）、显示器（跟随系统），三项都只有图标。
 // 图标是 lucide 的 sun、moon、airplay，与 heroui.com 用的是同一套（跟进计划 F2、R1，见 icons/DocsIcon.tsx）；尺寸照实测（方案 §14）：容器内边距 4、
 // 全圆角，切换项 26 × 26、内边距 6，图标 14 × 14，画成实心（DocsIcon 的 filled，HeroUI 也是给这三个图标加 fill）。原来叮咚图标库没有太阳/月亮图标，只好用文字，现在换成图标。
-// 文字只作为可访问名称（aria-label，读屏与测试都按「浅色 / 深色 / 跟随系统」找）和悬停提示（title）。
+// 文字只作为可访问名称（aria-label，读屏与测试都按「浅色 / 深色 / 跟随系统」找）。不加 title：它与 aria-label 重复，无障碍树里每个 radio 会多出一个
+// 与名称相同的描述，读屏可能把名字读两遍（F2 评审 M1）；HeroUI 这三个按钮也只有 aria-label，没有悬停提示。
 // WAI-ARIA radiogroup：Tab 只停在选中项，方向键移动并立即生效。
 import { Airplay, Moon, Sun } from 'lucide-react'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
@@ -63,7 +64,6 @@ export function ThemeToggle() {
           role="radio"
           aria-checked={mode === option.mode}
           aria-label={option.label}
-          title={option.label}
           tabIndex={mode === option.mode ? 0 : -1}
           className="docs-segmented-item"
           onClick={() => setMode(option.mode)}

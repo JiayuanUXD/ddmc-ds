@@ -230,3 +230,21 @@ describe('指南的生产构建', () => {
     }
   })
 })
+
+// F2 评审 M6：指南里对外壳控件的描述要与代码一致。深浅色切换原来是三个文字按钮（「浅色 / 深色 / 跟随系统」），F2 起是太阳、月亮、显示器三个图标，
+// 没有可见文字，也没有悬停提示（title 已去掉，名称只由 aria-label 给）；「快速上手」里那一节还写着「右上角可以选浅色、深色或跟随系统」，读起来像有三个文字选项。
+describe('指南里对深浅色切换的描述与控件一致（F2 评审 M6）', () => {
+  const gettingStarted = readFileSync(join(REPO_ROOT, 'docs/guides/getting-started.mdx'), 'utf8')
+  const section = /^## 深浅色\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(gettingStarted)?.[1] ?? ''
+
+  it('「快速上手」的「深浅色」一节找得到（防止用例空转）', () => {
+    expect(section.trim().length).toBeGreaterThan(20)
+  })
+
+  it('写明右上角是太阳、月亮、显示器三个图标，依次是浅色、深色、跟随系统；不说有文字选项，也不承诺悬停提示', () => {
+    for (const word of ['太阳', '月亮', '显示器', '浅色', '深色', '跟随系统']) expect(section, `这一节要提到「${word}」`).toContain(word)
+    expect(section, '不再写「可以选浅色、深色或跟随系统」（读起来像文字选项）').not.toContain('可以选浅色')
+    expect(section, '没有悬停提示，不能写悬停可见名称').not.toMatch(/悬停|提示/)
+    expect(section, '仍说明只影响文档站本身，组件预览始终是浅色').toContain('组件预览始终是浅色')
+  })
+})

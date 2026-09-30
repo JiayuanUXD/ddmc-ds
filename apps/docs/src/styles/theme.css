@@ -45,7 +45,7 @@
 .docs-text-brand { font: var(--docs-text-brand); }
 
 /* 深浅色图标分段切换（跟进计划 F2）：HeroUI 实测容器内边距 4、全圆角，切换项 26 × 26、内边距 6（方案 §14），里面是 14 × 14 的图标（太阳、月亮、显示器），
- * 没有文字（可访问名称与悬停提示见 theme/ThemeToggle.tsx）。三项拼起来 86 × 34。 */
+ * 没有文字（可访问名称见 theme/ThemeToggle.tsx）。三项拼起来 86 × 34。 */
 .docs-segmented {
   display: inline-flex;
   align-items: center;
