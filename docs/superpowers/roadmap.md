@@ -27,6 +27,7 @@
 9. **阶段 3 决定汇总**：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 「决定汇总」一节（逐字引用 P3-R1…P3-R23 与已停放事项），逐条可推翻。
 10. **阶段 4 决定汇总**：`docs/superpowers/reports/2026-09-29-phase4-acceptance.md` 「核心裁决汇总」一节（P4-R1 至 P4-R5），逐条可推翻。
 11. **阶段 5 决定汇总**：`docs/superpowers/reports/2026-09-29-phase5-acceptance.md` 「核心裁决与设计决策汇总」一节（P5-R1 至 P5-R4），逐条可推翻。
+12. **文档站 HeroUI 版式重做**（分支 `docs/heroui-shell`）：验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md` 的 §7「待确认项」（含 main 缺失的覆盖率页源文件）与 §5「决定汇总」，逐条可推翻；合并时机与步骤见同一记录 §6.2。
 
 ## 执行约定
 
@@ -43,6 +44,7 @@
 | 3（阻塞于阶段 0 REST 普查，重新明确推迟，final-fix E） | 卡片圆角改用 Squircle——阻塞：需要阶段 0 的真实 REST 普查测出 `cornerSmoothing`（圆角平滑度）字段后才能定参数；代理普查的两个离线来源（Figma 设计上下文文本、旧仓库源码）都不带这个字段，只有 Figma REST 接口才提供（见 `census/proxy/README.md`「限制」）。阶段 2 未做，不是遗漏，是明确等待 Figma 令牌到位、跑一次 `pnpm census run` 之后再排期到阶段 3。 |
 | 3 | 半屏面板关闭按钮的触控面积；角标数字格式重复实现（随徽标组件统一）；列表行（Cell）的交互结构问题；`knownComponentNames` 两处推导合并；契约 `status` 如实标注；契约里的 `className`/回调参数的去留；事件载荷 schema、类型化 `emit`、状态带中文名；未知 Tailwind 类名检查（TL_UNKNOWN）；清单扫描改为契约声明源码目录；未被使用的组件（Cell、TitleTag、Squircle）与促销栏手写标签（扩展 Tag） |
 | 4/5 | **部分已在阶段 4 解决**：骨架级事件与动作（标题栏搜索/分享/购物车、二级页 NavBar）、楼层条件显隐已在阶段 4 落地并有完整测试覆盖；按楼层类型生成的编辑器补全 schema、单文件导出支持多页面已落地；一级页 Tab 栏联动与剩余原型页面留待阶段 5 |
+| 文档站（`specs/2026-09-29-docs-heroui-shell-design.md`） | **已完成**（2026-09-30，分支 `docs/heroui-shell`，尚未合并到 main；验收记录 `reports/2026-09-29-docs-heroui-shell-acceptance.md`）：阶段 1 方案 §7.2 留到后续阶段的右侧本页目录、搜索、深浅色，连同指南栏目、页面总览，随外壳和组件部分按 HeroUI 版式重做一起补齐。「覆盖率」栏目仍归修复波（Task 5.5）：路由已在 main 上，但页面源文件没有提交（被根目录 `.gitignore` 的 `coverage/` 忽略），合并前要由修复波补交，见验收记录 §7 第 1 条 |
 
 ## 阶段 2 遗留到后续阶段的事项（最终评审与修复轮裁定）
 

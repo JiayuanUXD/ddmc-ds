@@ -37,6 +37,19 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 34 个楼层
 
 **draft（14，`rules.md`「## 组件状态：draft」小节写明原因）**：按钮 Button、列表行 Cell、横条 HomeIndicator、图标 Icon、图片查看器 ImageViewer、无限滚动 InfiniteScroll、标题栏 NavBar、可按压容器 Pressable、半屏面板 Sheet、超椭圆 Squircle、状态栏 StatusBar、轮播 Swiper、标题前标签 TitleTag、轻提示 Toast。其中 Swiper/ImageViewer/InfiniteScroll 是阶段 4 新增但视觉证据不足/含未核实推断，其余 11 个是阶段 1 遗留（缺与 ddds 逐项对照的证据表，不是阶段 4/5 引入的回归）。
 
+## 文档站
+
+`apps/docs`（Vite + React Router），版式照 HeroUI 文档站，颜色和字体用叮咚设计变量。这一版在分支 `docs/heroui-shell` 上完成：方案 `docs/superpowers/specs/2026-09-29-docs-heroui-shell-design.md`，验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md`（含与 HeroUI 的并排截图、已知差异与待确认项）。
+
+- **栏目**（顶部第二行的标签）：
+  - 设计变量：各类别的取值，外加「组件值」「普查与覆盖」；
+  - 组件：总览（缩略图取自截图基准图）和 83 个组件、楼层、骨架的详情页（用法、示例、使用规则、API 参考、设计变量，可「复制为 Markdown」贴给 AI）；
+  - 页面：总览（缩小的实时预览）和 7 个页面的预览；
+  - 指南：`docs/guides/` 下的 4 篇（快速上手、设计变量怎么用、写页面配置、Figma 变量回写）；
+  - 覆盖率：页面和 `/coverage` 路由来自 main 上的修复波（Task 5.5），本分支只把它接进栏目标签。main 目前没有提交它的源文件 `apps/docs/src/pages/coverage/CoveragePage.tsx`（被根目录 `.gitignore` 的 `coverage/` 规则忽略了），干净检出构建不了这一栏，要等 main 补交，见验收记录 §7 第 1 条。
+- **外壳**：⌘K / Ctrl+K 全站搜索（组件、楼层与骨架、设计变量、页面、指南）；深浅色三段切换「浅色 / 深色 / 跟随系统」（只作用于外壳，组件和页面预览永远是浅色）；左侧目录随栏目变化；右侧本页目录；窄于 1024 时左侧目录收进抽屉。
+- **按需加载的边界**：首屏只有外壳（导航、搜索框、深浅色切换）和构建期生成的轻量索引（组件名、页面标题、指南标题）。搜索索引、指南正文、示例代码、楼层用法片段、图标、组件实现、全部 mock 与页面配置都按需加载。`apps/docs/test/build-lazy.test.ts` 用字节预算和结构断言守着这条边界：预算数字不要改，超了先查是什么混进了首屏。
+
 ## 常用命令
 
 ```bash
@@ -64,7 +77,7 @@ pnpm check:pages            # 校验 content/pages/ 下的页面配置：结构�
 pnpm manifest               # 生成 dist-manifest/{tokens,components,blocks,pages}.json，供文档站使用——
                              #   不参与 check:pages 的校验，两者各自独立读取契约与页面内容，互不依赖
 pnpm export <页面 id>        # 把指定页面打包成单文件 HTML（体积超过 2 MB 会导出失败并列出占用）
-pnpm docs:dev               # 本地启动最小文档站（设计变量、组件、楼层、页面预览、普查与覆盖）
+pnpm docs:dev               # 本地启动文档站（设计变量、组件、页面、指南、覆盖率，见上文「文档站」）
 pnpm docs:build             # 构建文档站静态产物
 ```
 

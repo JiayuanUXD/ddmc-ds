@@ -111,10 +111,21 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
         // 阶段 4–5 修复波 Track 7（I6）：`content/assets/**` 的 eager `?url` glob key（形如
         // "../../../../content/assets/…"）只应该出现在 preview.html 这个独立入口的产物里。它曾经
         // 因为和 pageSummaries 挤在同一个模块而整体落进外壳首屏（搬入 153 个本地资产后实测 +104 KB）。
+        //
+        // HeroUI 外壳（任务 11）：标记从 'content/assets' 改成带相对路径前缀的 glob 键本身（与下面 mocks、pages
+        // 两个标记同一写法，见裁决 P12），并补上正向对照。原因：「写页面配置」指南正文写着 `content/assets/`，
+        // 随按需加载的 page-config chunk 进了产物，不带前缀的写法在产物里总能找到，没法做正向对照；带前缀的
+        // glob 键只在 data/content-source.ts 所在的 chunk（preview.html 入口）里。断言的意图不变：首屏入口里
+        // 没有资源地址表。
+        const ASSETS_GLOB_KEY = '../../../../content/assets/'
         expect(
           entryContent,
           '首屏入口不应该包含 content/assets 的 glob key——asset URL 表只有 preview.html 入口需要，见 data/content-source.ts',
-        ).not.toContain('content/assets')
+        ).not.toContain(ASSETS_GLOB_KEY)
+        expect(
+          allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(ASSETS_GLOB_KEY)),
+          `产物里应该有 chunk 含 ${ASSETS_GLOB_KEY}（data/content-source.ts 的 glob 键，preview.html 入口需要），否则上面的否定断言是空转`,
+        ).toBe(true)
         expect(
           entryContent,
           '首屏入口不应该包含与首屏功能无关的清单条目路径字符串（add-to-cart-bar.ai-badge-radius），这曾经是清单被整份打进首屏的证据',
@@ -167,6 +178,30 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           readdirSync(join(distDir, 'assets')).some((f) => /-chromium-darwin-.+\.png$/.test(f)),
           '基准图应该作为带哈希的独立文件进产物',
         ).toBe(true)
+
+        // HeroUI 外壳（任务 11，方案 §9）：按需加载的新模块都不应该出现在首屏入口里。判断依据是这些模块的字符串内容，
+        // 压缩不会改写它们（对象键、函数名会被压缩，所以不用它们）：
+        // - 搜索索引里设计变量的链接前缀（virtual:ddmc-search-index，第一次打开搜索弹窗才加载）；
+        // - 「写页面配置」指南正文里的一句话（docs/guides/page-config.mdx「动作」一节，每篇指南是单独的按需 chunk）。
+        //   这句话只在正文里，不是标题，所以不会随指南列表或搜索索引出现；改写这句话时要同步改这里，否则正向对照会失败；
+        // - 页面配置引用写法 $mock（楼层用法片段 virtual:ddmc-block-usage 与页面引擎都含有）；
+        // - 图标 SVG 源码的 <svg（外壳图标经 ShellIcon 按需加载）；
+        // - 示例代码里的 JSX 源码写法 onPress={() => {}}（?demo-source 截取的代码文本，随组件详情按需加载；编译后的 JSX
+        //   是函数调用，产物里不会有这种写法，所以它只可能来自截取的代码）。方案 §9 列了「示例代码」，任务 3 把这一条
+        //   留给了这里。
+        // 每条都附正向对照：dist 里别处确实有它。
+        const markers: [string, string][] = [
+          ['/tokens/color#token-color.', '搜索索引'],
+          ['一共 8 种', 'MDX 指南正文'],
+          ['$mock', '楼层用法片段'],
+          ['<svg', '图标 SVG'],
+          ['onPress={() => {}}', '示例代码'],
+        ]
+        const everyJs = allJsFiles.map((f) => readFileSync(join(distDir, 'assets', f), 'utf8'))
+        for (const [marker, what] of markers) {
+          expect(entryContent, `首屏入口不应该包含${what}（标记 ${marker}）`).not.toContain(marker)
+          expect(everyJs.some((text) => text.includes(marker)), `产物里别处应该能找到${what}（标记 ${marker}，正向对照）`).toBe(true)
+        }
       } finally {
         docsBuild.dispose()
       }
