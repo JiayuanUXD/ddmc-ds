@@ -1,0 +1,115 @@
+# 命令：pnpm export
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t02/clean-t02（提交 3b76a1d）
+# 开始：2026-09-30 22:35:52 CST
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1323 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BT6PiYu_.js
+[plugin vite:singlefile] Inlining: style-Dq1_JnoB.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-kjpiHB/index.html  857.22 kB │ gzip: 361.49 kB
+
+✓ built in 281ms
+✓ cart.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1357 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Bry5URPm.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-sZebCn/index.html  1,563.08 kB │ gzip: 852.73 kB
+
+✓ built in 835ms
+✓ category.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1337 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BZofZYdA.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-OtlsU4/index.html  813.82 kB │ gzip: 356.01 kB
+
+✓ built in 237ms
+✓ checkout.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1361 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-5sGU6Lga.js
+[plugin vite:singlefile] Inlining: style-Dq1_JnoB.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-TEiTJj/index.html  2,181.54 kB │ gzip: 1,290.53 kB
+
+✓ built in 1.03s
+✓ home.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1345 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-8hFPQhqa.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-8bBigY/index.html  822.24 kB │ gzip: 358.99 kB
+
+✓ built in 233ms
+✓ order-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1412 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-B3Eb52kx.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-z0Fdvc/index.html  991.21 kB │ gzip: 418.75 kB
+
+✓ built in 224ms
+✓ product-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1261 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-sQjx0Sd0.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-4Hvm3j/index.html  684.78 kB │ gzip: 210.00 kB
+
+✓ built in 203ms
+✓ profile.html
+
+预算检查：
+  ✅ cart.html  837 KB / 2253 KB（余量 1416 KB）
+     JS 540 KB · CSS 66 KB · 图片 230 KB（3 张）· 其它 0 KB · 图标 5 个
+  ✅ category.html  1526 KB / 2253 KB（余量 726 KB）
+     JS 609 KB · CSS 68 KB · 图片 849 KB（31 张）· 其它 0 KB · 图标 6 个
+  ✅ checkout.html  795 KB / 2253 KB（余量 1458 KB）
+     JS 490 KB · CSS 68 KB · 图片 237 KB（3 张）· 其它 0 KB · 图标 7 个
+  ✅ home.html  2130 KB / 2253 KB（余量 122 KB）
+     JS 654 KB · CSS 66 KB · 图片 1410 KB（29 张）· 其它 0 KB · 图标 7 个
+  ✅ order-detail.html  803 KB / 2253 KB（余量 1450 KB）
+     JS 498 KB · CSS 68 KB · 图片 237 KB（3 张）· 其它 0 KB · 图标 9 个
+  ✅ product-detail.html  968 KB / 2253 KB（余量 1285 KB）
+     JS 648 KB · CSS 68 KB · 图片 252 KB（9 张）· 其它 0 KB · 图标 16 个
+  ✅ profile.html  669 KB / 2253 KB（余量 1584 KB）
+     JS 592 KB · CSS 68 KB · 图片 9 KB（1 张）· 其它 0 KB · 图标 14 个
+
+✅ 导出完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t02/clean-t02/dist-html
+# 结束：2026-09-30 22:35:56 CST
+exit=0

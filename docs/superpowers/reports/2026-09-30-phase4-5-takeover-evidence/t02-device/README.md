@@ -125,7 +125,40 @@ RED 列出的正好是 19 处 `viewport(375, 812)`，与计划说的「约 20 �
 | `apps/docs/test/browser/preview-rendering.test.tsx`（改断言取 `DEVICE`） | — | `2-green-docs-preview-rendering.log`，5 条 |
 | `blocks.test.tsx`：QualityTraceability 卡片宽 = 容器宽 − 2×页边距 | `3-red-quality-traceability-width.log`：实测 91.2px，期望 372px | `4-green-quality-traceability-width.log` |
 
-## 10. 文件
+## 10. P1 门禁（干净检出，`gates/`，摘要见 `gates/summary.md`）
+
+按 P2 取 `3b76a1d` 的干净检出：本工作树打 bundle 后克隆到会话 scratchpad，跑完已删除。用该提交里的 `scripts/p1-gates.sh` 跑 P1 全套，含 g2b。
+
+| 门禁 | 结果 |
+|---|---|
+| g0 install | exit 0 |
+| g1 tokens:build | exit 0；g01b：只有 `tokens.json`、`tokens-lite.json` 的时间戳变化 |
+| g2 typecheck | exit 0 |
+| g2b manifest | exit 0；清单 821 个设计变量（T1 为 820，多 `viewer.screen-width-375`）、49 个组件、37 个楼层/骨架、7 个页面 |
+| g3 test | exit 0；178 个测试文件 / 5773 个用例，失败 0 |
+| g4 lint:tokens | 493 个文件，exit 0 |
+| g5 check:pages | 7 页，exit 0 |
+| g6 manifest | exit 0 |
+| g7 export product-detail | 968 KB |
+| g8 export | 7 页，同 §8，全部 ≤ 2253 KB |
+| g9 docs:build | exit 0 |
+| g10 governance p0–p5 | exit 1/1/1/1/0/0；p0 1 条待确认 + 2 条代为决定，p1 3 条，p2 5 + 20 条，p3 6 条，p4、p5 没有待确认项；没有「内容已经漂移」「尚未写入阶段」 |
+| g11 coverage | 99.5%（1810/1819）；g11b：只有时间戳变化 |
+| g12 git status | 空 |
+| g12b 失败截图 | 没有 |
+
+g3 比 T1 终验（176 / 5765）多 2 个文件、8 个用例：
+- ui +2：`device-size.test.tsx`；
+- structure +3：`device-viewport.test.ts`；
+- blocks +1：QualityTraceability 卡片宽度；
+- export +1：查看器屏宽切换；
+- governance +1：T1 修复轮 1 的反证用例。
+
+文档站的新断言加在已有用例里，不增加用例数。
+
+提交前在工作树里跑过同样的 P1，日志没有入库：g0–g11 的结果与上表相同；g01b、g11b、g12 当时列出的是尚未提交的 T2 改动，属正常。
+
+## 11. 文件
 
 - `README.md`：本说明。
 - `baselines.md`：截图基准三类数量，52 张看过的图，发现与处理，272 张逐张说明。
