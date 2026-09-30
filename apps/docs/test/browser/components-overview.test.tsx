@@ -5,6 +5,8 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts } from '../../src/data/contracts.js'
+import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
+import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
 import { LAZY_WAIT } from './lazy-wait.js'
 
 // 浏览器模式的默认视口只有 414 宽（窄屏：没有左侧目录与本页目录，本页目录要 ≥ 1280）；与 shell.test.tsx 一样先设成桌面宽度
@@ -12,9 +14,12 @@ beforeEach(async () => {
   await page.viewport(1280, 960)
 })
 
-// 有用例会改视口（看网格减列），改完还原
+// 有用例会改视口（看网格减列）、切深浅色，改完还原
 afterEach(async () => {
   await page.viewport(1280, 960)
+  window.localStorage.removeItem(THEME_STORAGE_KEY)
+  delete document.documentElement.dataset.theme
+  resetThemeStoreForTests()
 })
 
 function renderOverview() {
@@ -141,5 +146,26 @@ describe('组件总览', () => {
       expect(target?.tagName, `${a.textContent} 的锚点`).toBe('H2')
       expect(target?.textContent).toBe(a.textContent)
     }
+  })
+})
+
+// 设计负责人 2026-09-30 看过深色外壳之后的决定：深色外壳里缩略图框原来是一片片白色，现在是深色的预览舞台（docs.color.preview-stage），缩略图（组件自己的浅色截图，
+// 组件只有浅色）落在上面，带 1px 边框与圆角，读起来是一块浅色的屏幕。
+describe.each([
+  ['light', 'rgb(255, 255, 255)'],
+  ['dark', 'rgb(26, 26, 26)'],
+] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor) => {
+  it('缩略图框是预览舞台色；缩略图是带 1px 边框与 --radius-8 圆角的浅色画布，边框落在舞台上', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    await screen.getByRole('radio', { name: theme === 'dark' ? '深色' : '浅色' }).click()
+    const card = document.querySelector('[data-docs-article] a.docs-overview-card[href="/components/Button"]')!
+    const box = card.querySelector<HTMLElement>('.docs-overview-thumb')!
+    const img = box.querySelector('img')!
+    expect(getComputedStyle(box).backgroundColor, '缩略图框').toBe(stageColor)
+    expect(getComputedStyle(img).backgroundColor, '缩略图的浅色画布').toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(img).borderTopWidth, '缩略图的边框').toBe('1px')
+    expect(getComputedStyle(img).borderTopLeftRadius, '缩略图的圆角是 --radius-8').toBe(getComputedStyle(document.documentElement).getPropertyValue('--radius-8').trim())
+    expect(getComputedStyle(img).backgroundClip, '浅色画布只画到内边距为止，边框落在舞台上').toBe('padding-box')
   })
 })

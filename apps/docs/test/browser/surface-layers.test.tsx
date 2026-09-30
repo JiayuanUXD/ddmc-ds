@@ -3,6 +3,8 @@
 // - 浅色：页面底是浅灰 #F5F5F5，当前目录项与顶部搜索框是白色，悬停项比当前项深一档（#E6E6E6），代码块、表头、小标签等「内凹」的一档也是它；
 //   未选中的导航文字是 #737373；分隔线仍是 #E6E6E6。
 // - 深色不动：页面底、当前项、搜索框、内凹的一档都与原来一致；只有导航文字改成与 HeroUI 一致（#737373）、悬停补了一层极淡的底。
+// 修复轮 1（设计负责人看过深色外壳之后的决定与评审 I1、I2）：深色抽屉改成页面底（加 1px 右边框）、展开的设计变量详情面板是白色卡片、预览区在深色下是
+// 深色舞台（组件在里面的设备框里保留自己的浅色画布）。
 // 预期值直接写成计算出来的颜色：这些数字就是设计负责人拍板的结果，改了要有人知道。
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -30,8 +32,12 @@ interface Expected {
   fg: string
   /** 顶部栏底边分隔线 */
   divider: string
-  /** 抽屉的底色 */
+  /** 抽屉的底色（与页面底同色） */
   drawer: string
+  /** 预览舞台：组件示例、缩略图框的底色（深色下不再是一大块白色） */
+  previewStage: string
+  /** 设备框里组件自己的浅色画布（组件只有浅色，两个主题下都是白色） */
+  canvas: string
 }
 
 const EXPECTED: Record<'light' | 'dark', Expected> = {
@@ -45,6 +51,8 @@ const EXPECTED: Record<'light' | 'dark', Expected> = {
     fg: 'rgb(26, 26, 26)',
     divider: 'rgb(230, 230, 230)',
     drawer: 'rgb(245, 245, 245)',
+    previewStage: 'rgb(255, 255, 255)',
+    canvas: 'rgb(255, 255, 255)',
   },
   dark: {
     page: 'rgb(0, 0, 0)',
@@ -55,7 +63,9 @@ const EXPECTED: Record<'light' | 'dark', Expected> = {
     navText: 'rgb(115, 115, 115)',
     fg: 'rgb(255, 255, 255)',
     divider: 'rgba(255, 255, 255, 0.1)',
-    drawer: 'rgb(26, 26, 26)',
+    drawer: 'rgb(0, 0, 0)',
+    previewStage: 'rgb(26, 26, 26)',
+    canvas: 'rgb(255, 255, 255)',
   },
 }
 
@@ -87,6 +97,26 @@ async function renderIn(path: string, theme: 'light' | 'dark') {
 }
 
 const style = (element: Element) => getComputedStyle(element)
+
+type Rgb = [number, number, number]
+/** 计算样式里的 rgb() 转成 [r, g, b]；别的写法（半透明、lab() 等）直接报错，免得算出 NaN 还通过 */
+const parseRgb = (css: string): Rgb => {
+  const match = css.match(/^rgb\((.+)\)$/)
+  if (!match) throw new Error(`认不出的颜色写法（只认不透明的 rgb()）：${css}`)
+  const [r, g, b] = match[1]!.split(/[\s,/]+/).filter(Boolean).map(Number)
+  return [r!, g!, b!]
+}
+const luminance = ([r, g, b]: Rgb) => {
+  const linear = (v: number) => {
+    const s = v / 255
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+}
+const contrast = (a: Rgb, b: Rgb) => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (light! + 0.05) / (dark! + 0.05)
+}
 const first = <T extends Element>(selector: string): T => {
   const element = document.querySelector<T>(selector)
   if (!element) throw new Error(`页面上没有 ${selector}`)
@@ -183,6 +213,18 @@ describe.each(['light', 'dark'] as const)('%s 主题下的表面与导航文字�
     expect(style(current).backgroundColor, '当前项悬停时还是当前项的底色，不换成悬停浅底').toBe(want.selected)
   })
 
+  it('示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，边框落在舞台上看得见', async () => {
+    await renderButtonPage()
+    const stage = first('.docs-example-preview')
+    expect(style(stage).backgroundColor, '舞台：深色下不再是一大块白色').toBe(want.previewStage)
+    const device = first('.docs-preview-device')
+    expect(style(device).backgroundColor, '设备框里组件自己的浅色画布（组件只有浅色）').toBe(want.canvas)
+    expect(style(device).borderTopWidth, '设备框有 1px 边框').toBe('1px')
+    expect(style(device).borderTopColor, '边框与分隔线同色').toBe(want.divider)
+    // 浅色画布只画到内边距为止：边框落在舞台上。深色下边框是半透明白，画在白色画布上就看不见了
+    expect(style(device).backgroundClip).toBe('padding-box')
+  })
+
   it('代码块、参数表的表头、链接小标签、复制为 Markdown 按钮都是「内凹」的一档', async () => {
     await renderButtonPage()
     expect(style(first('.docs-code-block')).backgroundColor, '代码块').toBe(want.inset)
@@ -196,58 +238,84 @@ describe.each(['light', 'dark'] as const)('%s 主题下的表面与导航文字�
 // （页面灰 4.35:1、白 4.74:1、深色黑底 4.43:1），设计负责人已知并接受与 HeroUI 一致；这条守的是「不比 HeroUI 同款取值更差」——
 // 有人把它换成更浅的灰，或者把页面底换成更深的灰，这里会提醒。
 describe('导航文字的对比度（D2：与 HeroUI 同款取值）', () => {
-  type Rgb = [number, number, number]
-  const parse = (css: string): Rgb => {
-    const match = css.match(/^rgba?\((.+)\)$/)
-    if (!match) throw new Error(`认不出的颜色写法：${css}`)
-    const [r, g, b] = match[1]!.split(/[\s,/]+/).filter(Boolean).map(Number)
-    return [r!, g!, b!]
-  }
-  const luminance = ([r, g, b]: Rgb) => {
-    const linear = (v: number) => {
-      const s = v / 255
-      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-    }
-    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
-  }
-  const contrast = (a: Rgb, b: Rgb) => {
-    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-    return (light! + 0.05) / (dark! + 0.05)
-  }
-
   it.each(['light', 'dark'] as const)('%s：左侧目录项、栏目标签、本页目录项的文字落在页面底上，对比度不低于 4.3:1', async (theme) => {
     const screen = await renderIn('/components/Button', theme)
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.poll(() => toc.element().querySelectorAll('a').length, LAZY_WAIT).toBeGreaterThan(2)
-    const background = parse(style(document.body).backgroundColor)
+    const background = parseRgb(style(document.body).backgroundColor)
     for (const selector of ['nav[aria-label="组件目录"] a:not([aria-current])', 'nav[aria-label="栏目"] a:not([aria-current])', 'nav[aria-label="本页目录"] a:not([aria-current])']) {
-      const ratio = contrast(parse(style(first(selector)).color), background)
+      const ratio = contrast(parseRgb(style(first(selector)).color), background)
       expect(ratio, `${selector} 的对比度`).toBeGreaterThanOrEqual(4.3)
     }
   })
 })
 
-// 窄屏抽屉：浅色下当前目录项是白色，所以抽屉的底色不能也是白色（HeroUI 的窄屏抽屉就是页面底）；深色下抽屉比页面底浅一档，不动。
+// 窄屏抽屉：与页面底同色（HeroUI 的窄屏抽屉就是页面底）。浅色下当前目录项是白色，抽屉不能也是白色；深色下原来是比页面底浅一档的 #1A1A1A，未选中的导航文字
+// 落在上面只有 3.67:1，改成页面底以后与页面上一样是 4.43:1（设计负责人看过深色外壳之后的决定，评审 I1）。黑色抽屉与半透明黑的遮罩之间没有别的边界，
+// 右边加一条 1px 的边框。
 describe.each(['light', 'dark'] as const)('%s 主题下的窄屏抽屉', (theme) => {
   const want = EXPECTED[theme]
 
-  it('抽屉的底色与当前项的底色不同，当前项看得出来；悬停项又与当前项不同', async () => {
+  async function openDrawer() {
     await page.viewport(900, 800)
     const screen = await renderIn('/components/Button', theme)
     await screen.getByRole('button', { name: '打开目录' }).click()
     const drawer = screen.getByRole('dialog', { name: '目录' })
     await expect.element(drawer).toBeInTheDocument()
-    const dialog = drawer.element() as HTMLElement
-    expect(style(dialog).backgroundColor, '抽屉底色').toBe(want.drawer)
-    expect(style(dialog.querySelector('.docs-drawer-header')!).backgroundColor, '吸顶的关闭按钮栏与抽屉同色').toBe(want.drawer)
+    return { screen, dialog: drawer.element() as HTMLElement }
+  }
 
+  it('抽屉与页面底同色，右边有一条 1px 的边框（边框色同分隔线）', async () => {
+    const { dialog } = await openDrawer()
+    expect(style(dialog).backgroundColor, '抽屉底色').toBe(want.drawer)
+    expect(style(dialog).backgroundColor, '抽屉与页面底同色').toBe(style(document.body).backgroundColor)
+    expect(style(dialog.querySelector('.docs-drawer-header')!).backgroundColor, '吸顶的关闭按钮栏与抽屉同色').toBe(want.drawer)
+    expect(style(dialog).borderRightWidth, '右边框宽').toBe('1px')
+    expect(style(dialog).borderRightStyle).toBe('solid')
+    expect(style(dialog).borderRightColor, '右边框色同分隔线').toBe(want.divider)
+    expect(style(dialog).borderLeftWidth, '只有右边有边框').toBe('0px')
+  })
+
+  it('当前项的底色与抽屉底色不同，当前项看得出来；悬停项又与当前项不同', async () => {
+    const { dialog } = await openDrawer()
     const current = dialog.querySelector<HTMLElement>('a[aria-current="page"]')!
     expect(style(current).backgroundColor).toBe(want.selected)
-    expect(style(current).backgroundColor, '当前项的底色与抽屉底色不同').not.toBe(want.drawer)
+    expect(style(current).backgroundColor, '当前项的底色与抽屉底色不同').not.toBe(style(dialog).backgroundColor)
 
     const idle = dialog.querySelector<HTMLElement>('a:not([aria-current])')!
     await userEvent.hover(idle)
     await expect.poll(() => style(idle).backgroundColor, { message: '抽屉里悬停项的底色' }).toBe(want.hover)
     expect(style(idle).backgroundColor, '悬停底色与当前项底色不同').not.toBe(style(current).backgroundColor)
+  })
+
+  it('抽屉里未选中的导航文字对比度不低于页面上的（深色 4.43:1；原来落在 #1A1A1A 上只有 3.67:1）', async () => {
+    const { dialog } = await openDrawer()
+    const idle = dialog.querySelector<HTMLElement>('a:not([aria-current])')!
+    const inDrawer = contrast(parseRgb(style(idle).color), parseRgb(style(dialog).backgroundColor))
+    const onPage = contrast(parseRgb(style(idle).color), parseRgb(style(document.body).backgroundColor))
+    expect(inDrawer, '抽屉里的对比度不低于页面上的').toBeGreaterThanOrEqual(onPage)
+  })
+})
+
+// 展开的设计变量详情（评审 I2）：原来是内凹的灰（#E6E6E6），里面 11 号的弱化文字（标签、普查样例）落在上面只有 3.16:1（页面底改成浅灰之前是 3.62:1）。
+// 现在是 surface 一档的卡片（白色，加 1px 边框），弱化文字回到 3.95:1，不比 D1 之前更差。
+describe.each(['light', 'dark'] as const)('%s 主题下展开的设计变量详情', (theme) => {
+  const want = EXPECTED[theme]
+
+  it('详情面板是 surface 一档的卡片，带 1px 边框；里面的弱化文字对比度不低于 3.94:1（#808080 落在白底上的值，四舍五入 3.95）', async () => {
+    const screen = await renderIn('/tokens/color', theme)
+    const toggle = screen.getByRole('button', { name: '详情' }).first()
+    await expect.element(toggle).toBeInTheDocument()
+    await toggle.click()
+    const cssVarLabel = () => [...document.querySelectorAll<HTMLElement>('span.docs-fg-subtle')].find((span) => span.textContent === 'CSS 变量')
+    await expect.poll(cssVarLabel).toBeDefined()
+    const panel = cssVarLabel()!.parentElement!.parentElement!
+    expect(style(panel).backgroundColor, '详情面板').toBe(want.raised)
+    expect(style(panel).borderTopWidth, '详情面板的边框').toBe('1px')
+    expect(style(panel).borderTopColor).toBe(want.divider)
+    const labels = [...panel.querySelectorAll<HTMLElement>('.docs-fg-subtle')]
+    expect(labels.length, '前提：面板里有弱化文字').toBeGreaterThan(2)
+    const background = parseRgb(style(panel).backgroundColor)
+    for (const label of labels) expect(contrast(parseRgb(style(label).color), background), `「${label.textContent}」的对比度`).toBeGreaterThanOrEqual(3.94)
   })
 })

@@ -21,14 +21,16 @@ const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/
   docs: { color: Record<string, { $description?: string }> }
 }
 
-// 方案 §4 的 12 个，加跟进计划 F1（设计负责人 2026-09-30 决定 D1、D2）新增的 4 个：导航文字灰、当前目录项底色、目录项悬停底色、窄屏抽屉底色
+// 方案 §4 的 12 个，加跟进计划 F1（设计负责人 2026-09-30 决定 D1、D2）新增的 4 个：导航文字灰、当前目录项底色、目录项悬停底色、窄屏抽屉底色；
+// 再加修复轮 1（设计负责人看过深色外壳之后的决定）新增的 1 个：预览舞台（深色下不再是一大块白色）
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
+  'preview-stage',
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })
@@ -104,16 +106,26 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
     expect(light('docs.color.border')).not.toBe(light('docs.color.bg'))
   })
 
-  it('深色不动：页面底、卡片、内凹一档、当前项、抽屉、边框都与原来一致；只有悬停底色是新补的，导航文字与 HeroUI 一致', () => {
+  it('深色：页面底、卡片、内凹一档、当前项、边框都与原来一致；悬停底色是新补的，导航文字与 HeroUI 一致；抽屉与页面底同色（设计负责人看过深色外壳之后的决定）', () => {
     expect(dark('docs.color.bg')).toBe('#000000')
     expect(dark('docs.color.surface')).toBe('#1A1A1A')
     expect(dark('docs.color.surface-muted')).toBe('rgba(255,255,255,0.10)')
     expect(dark('docs.color.nav-selected'), '当前项：与原来当前项用的 surface-muted 相同').toBe(dark('docs.color.surface-muted'))
-    expect(dark('docs.color.drawer'), '抽屉：与原来抽屉用的 surface 相同').toBe(dark('docs.color.surface'))
     expect(dark('docs.color.border')).toBe('rgba(255,255,255,0.10)')
     expect(dark('docs.color.nav-hover')).toBe('rgba(255,255,255,0.02)')
     expect(dark('docs.color.nav-hover'), '悬停底色与当前项底色分得开').not.toBe(dark('docs.color.nav-selected'))
     expect(dark('docs.color.fg-nav')).toBe('#737373')
+    // 抽屉：原来是 surface 那一档（#1A1A1A），未选中的导航文字落在上面只有 3.67:1；改成页面底（HeroUI 的窄屏抽屉就是页面底），与页面上一样是 4.43:1
+    expect(dark('docs.color.drawer'), '深色抽屉与页面底同色').toBe(dark('docs.color.bg'))
+    expect(light('docs.color.drawer'), '浅色抽屉与页面底同色').toBe(light('docs.color.bg'))
+  })
+
+  it('预览舞台：浅色是白色，深色是深色（#1A1A1A，与 surface 同值）；组件自己的浅色画布 stage 在两个主题下都是白色', () => {
+    expect(light('docs.color.preview-stage')).toBe('#FFFFFF')
+    expect(dark('docs.color.preview-stage')).toBe('#1A1A1A')
+    expect(dark('docs.color.preview-stage'), '深色舞台与页面底分得开').not.toBe(dark('docs.color.bg'))
+    expect(light('docs.color.stage')).toBe('#FFFFFF')
+    expect(dark('docs.color.stage'), '组件只有浅色：画布不跟着变深').toBe('#FFFFFF')
   })
 
   it('新登记的原始灰 color.neutral.600 = #737373：标暂定，未选中的导航文字（浅色、深色）引用它', () => {
@@ -149,6 +161,9 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
       'docs.color.fg-nav': 'D2',
       'color.neutral.600': 'D2',
     }
+    // 预览舞台没有对应的 D 编号：出处是设计负责人 2026-09-30 看过深色外壳之后的决定，加 HeroUI 示例卡片与缩略图的实测
+    const stageDescription = byPath.get('docs.color.preview-stage')?.description ?? ''
+    for (const needle of ['HeroUI', 'v3.2.6', '2026-09-30', '设计负责人']) expect(stageDescription, `docs.color.preview-stage 的说明要写「${needle}」`).toContain(needle)
     for (const [path, decision] of Object.entries(decided)) {
       const description = byPath.get(path)?.description ?? ''
       expect(description, `${path} 的说明要写 HeroUI 实测`).toContain('HeroUI')
@@ -157,6 +172,23 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
       expect(description, `${path} 的说明要写决定编号 ${decision}`).toContain(decision)
     }
     expect(byPath.get('docs.color.border')?.description, '分隔线深浅（T7）的取舍写在边框的说明里').toContain('T7')
+  })
+
+  it('深色说明：近似取值写明色差与「代为决定」，角色变了的说明跟着改（评审 M4）', () => {
+    const description = (name: string) => darkSource.docs.color[name]?.$description ?? ''
+    // 悬停底色是取最近的原始色（白 2%，与 HeroUI 的 #101011 色差 2.05，超过自动合并阈值 2）：色差与「代为决定」都要写在说明里
+    expect(description('nav-hover')).toContain('ΔE2000 = 2.05')
+    expect(description('nav-hover')).toContain('代为决定')
+    // 深色导航文字对齐 HeroUI 是执行方代为决定（D2 只写了未选中导航文字用 #737373，没有写深色）
+    expect(description('fg-nav')).toContain('代为决定')
+    // 舞台取 surface 还是页面底，由执行方代为决定
+    expect(description('preview-stage')).toContain('代为决定')
+    // 抽屉改成页面底是设计负责人的决定，说明写明改之前与之后的对比度
+    expect(description('drawer')).toContain('设计负责人')
+    expect(description('drawer')).toContain('3.67:1')
+    // surface、surface-muted 的角色已经挪走（抽屉、目录选中项），说明不再点这两个名字
+    expect(description('surface'), 'surface 不再是抽屉背景').not.toContain('抽屉')
+    expect(description('surface-muted'), 'surface-muted 不再是目录选中项').not.toContain('目录选中项')
   })
 })
 

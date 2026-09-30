@@ -12,18 +12,43 @@ export interface DrawerProps {
   children?: ReactNode
 }
 
-/** 锁住底下页面的滚动，返回解锁函数（遗留问题 L10）。原生模态 <dialog> 只让抽屉之外的文档惰性，并不拦页面自己的滚动：滚轮、触摸在遮罩上滑动
- * 照样带着底下的页面走。给 <html> 加 overflow: hidden——它的溢出设置管的就是视口的滚动。解锁时还原成锁之前的内联取值，不是一律清空。
+/** 对同一个根元素的锁按次数记：第一次锁住时记下原来的取值并改写，最后一次解开才还原。两处锁重叠（抽屉开着时又开了别的模态、或者两次锁的解锁顺序颠倒）
+ * 不会把「已经被第一处锁改成 hidden」的值当成原来的取值记下来，也不会第一个解开就放开另一处还在要的锁 */
+const pageScrollLocks = new WeakMap<HTMLElement, { count: number; restore: () => void }>()
+
+/** 锁住底下页面的滚动，返回解锁函数（遗留问题 L10；解锁函数只算一次，重复调用不会多减）。原生模态 <dialog> 只让抽屉之外的文档惰性，并不拦页面自己的
+ * 滚动：滚轮、触摸在遮罩上滑动照样带着底下的页面走。给 <html> 加 overflow: hidden——它的溢出设置管的就是视口的滚动。最后一处锁解开时还原成
+ * 锁之前的内联取值，不是一律清空；内联样式全部清空以后浏览器会留下一个空的 style 属性，一并去掉。
  * 经典的（占位的）滚动条一旦被锁掉就消失，页面会一下子变宽一个滚动条的宽度，所以补一段同宽的右内边距，页面不跳；覆盖式滚动条
  * （macOS 的默认设置、手机）不占位，宽度是 0，什么都不补。两个参数只是为了测试能换成假的 <html> 与视口宽度 */
 export function lockPageScroll(root: HTMLElement = document.documentElement, viewportWidth: number = window.innerWidth): () => void {
-  const { overflow, paddingRight } = root.style
-  const scrollbarWidth = viewportWidth - root.clientWidth
-  root.style.overflow = 'hidden'
-  if (scrollbarWidth > 0) root.style.paddingRight = `${scrollbarWidth}px`
+  let lock = pageScrollLocks.get(root)
+  if (!lock) {
+    const { overflow, paddingRight } = root.style
+    const scrollbarWidth = viewportWidth - root.clientWidth
+    root.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) root.style.paddingRight = `${scrollbarWidth}px`
+    lock = {
+      count: 0,
+      restore: () => {
+        root.style.overflow = overflow
+        root.style.paddingRight = paddingRight
+        if (root.getAttribute('style') === '') root.removeAttribute('style')
+      },
+    }
+    pageScrollLocks.set(root, lock)
+  }
+  lock.count += 1
+  const held = lock
+  let released = false
   return () => {
-    root.style.overflow = overflow
-    root.style.paddingRight = paddingRight
+    if (released) return
+    released = true
+    held.count -= 1
+    if (held.count === 0) {
+      held.restore()
+      pageScrollLocks.delete(root)
+    }
   }
 }
 

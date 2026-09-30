@@ -230,11 +230,15 @@
   margin: 0;
   padding: 0;
   border: 0;
+  /* 右边一条 1px 的边框（docs.color.border）：抽屉与页面底同色，深色下遮罩是半透明黑，黑色抽屉与变暗的页面之间没有别的边界（HeroUI 靠背景
+   * 模糊分开，叮咚的遮罩没有模糊） */
+  border-right: var(--size-1) solid var(--docs-color-border);
   overflow-y: auto;
   /* 让出顶部吸顶的「关闭目录」那一栏（上内边距 8 加按钮 36，见下面的 .docs-drawer-header）：键盘回退到被它盖住的链接时，
    * 浏览器把链接滚到这一栏下面，焦点所在的链接不会被挡住（最终评审 S6） */
   scroll-padding-top: calc(var(--space-8) + var(--size-36));
-  /* 底色是 docs.color.drawer：浅色下与页面底同色（HeroUI 的窄屏抽屉就是页面底），当前项才是白色、看得出来；深色下不动（比页面底浅一档） */
+  /* 底色是 docs.color.drawer：与页面底同色（HeroUI 的窄屏抽屉就是页面底）。浅色下当前项是白色，抽屉不能也是白色；深色下未选中的导航文字
+   * 落在黑底上是 4.43:1，落在原来的 #1A1A1A 上只有 3.67:1（设计负责人 2026-09-30 修复轮的决定） */
   background-color: var(--docs-color-drawer);
   color: var(--docs-color-fg);
 }

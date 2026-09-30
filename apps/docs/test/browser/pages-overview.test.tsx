@@ -2,8 +2,8 @@
 // 第一个 describe 是简报的用例（进入视口后等缩略图用共享的 LAZY_WAIT）；后面几个是补的：不存在的页面外壳照常（评审重点 5）、
 // 卡片的内容与共用的网格类、左侧目录的「总览 > 全部页面」与栏目标签、缩略图的缩放（按卡片宽度算、第一次绘制就是最终高度）、
 // 缩略图 iframe 进入视口才挂载并且不可聚焦不可点、排队加载（全站共用一个预览队列，同时加载的有上限，见 src/hooks/usePreviewLoadSlot.ts；
-// 队列本身的逻辑在 test/load-queue.test.ts，与组件页示例预览共用的用例在 preview-load-queue.test.tsx）、深色外壳里舞台仍是浅色、
-// 预览页套在新外壳里的标题样式。
+// 队列本身的逻辑在 test/load-queue.test.ts，与组件页示例预览共用的用例在 preview-load-queue.test.tsx）、深色外壳里缩略图框是深色舞台（设计负责人
+// 2026-09-30 看过深色外壳之后的决定，原来是一整块白色）、预览页套在新外壳里的标题样式与舞台。
 //
 // 每张缩略图都是一个完整的预览应用（开发服务器上一次要请求近千个模块），本文件不加载真实的预览：不需要缩略图的用例用
 // withoutPreviewFrames() 让它们永远不挂载；需要 iframe 存在的用例，iframe 一律改指到 about:blank（lightPreviewFrames，原来的地址记在
@@ -411,15 +411,34 @@ describe('页面总览：排队加载缩略图', () => {
   })
 })
 
+// 设计负责人 2026-09-30 看过深色外壳之后的决定（这条断言的改动经他授权）：组件第一期只有浅色，深色外壳里缩略图框（页面预览还没加载好的时候露出来的舞台）原来是
+// 一整块白色，现在是深色的预览舞台（docs.color.preview-stage）；页面预览本身是浅色的，画在自己的浅色画布上。
 describe('页面总览：深色外壳', () => {
-  it('缩略图的舞台仍是浅色（组件第一期只有浅色，预览里的页面也是浅色的）', async () => {
-    withoutPreviewFrames()
+  it('缩略图框是深色的预览舞台（不再是一整块白色）；挂载以后的页面预览带浅色画布，框带 1px 边框与圆角', async () => {
+    const io = stubIntersectionObserver()
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     await screen.getByRole('radio', { name: '深色' }).click()
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(getComputedStyle(document.body).backgroundColor, '前提：外壳确实是深色').toBe('rgb(0, 0, 0)')
+    const card = overviewCards()[0]!
+    const thumb = thumbOf(card)
+    expect(getComputedStyle(thumb).backgroundColor, '没挂载页面预览时露出来的舞台是深色').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(thumb).borderTopWidth).toBe('1px')
+    expect(getComputedStyle(thumb).overflow, '圆角要裁住缩放后的页面预览').toBe('hidden')
+
+    await io.enter(card)
+    await expect.poll(() => frameOf(card), LAZY_WAIT).not.toBeNull()
+    expect(getComputedStyle(frameOf(card)!).backgroundColor, '页面预览是浅色的，画在自己的浅色画布上').toBe('rgb(255, 255, 255)')
+  })
+
+  it('浅色外壳里缩略图框是白色（对照）', async () => {
+    withoutPreviewFrames()
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/pages')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
+    await screen.getByRole('radio', { name: '浅色' }).click()
     expect(getComputedStyle(thumbOf(overviewCards()[0]!)).backgroundColor).toBe('rgb(255, 255, 255)')
   })
 })
@@ -441,5 +460,38 @@ describe('页面预览页：套着新外壳', () => {
     expect(article.querySelectorAll('select option'), '状态下拉：「默认」加每个命名状态').toHaveLength(entry.stateCount + 1)
     expect(typographyOf(article.querySelector('h1')!), '标题与「全部页面」同一套').toEqual(typographyOfClass('h1', 'docs-text-h1 docs-fg'))
     expect(typographyOf(article.querySelector('header > p')!), '副标题与总览页的导语同一套间距').toEqual(typographyOfClass('p', 'docs-page-lead docs-text-nav docs-fg-muted'))
+  })
+
+  // 设计负责人 2026-09-30 看过深色外壳之后的决定：预览页里设备框外面的一圈是预览舞台（浅色白、深色 #1A1A1A），设备框（浅色画布、1px 边框、圆角）居中；
+  // 边框在设备框上，iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压成 373 宽）。尺寸来自 layout.screen
+  describe.each([
+    ['light', 'rgb(255, 255, 255)'],
+    ['dark', 'rgb(26, 26, 26)'],
+  ] as const)('%s 主题下的舞台与设备框', (theme, stageColor) => {
+    it('舞台是预览舞台色，设备框是浅色画布、带 1px 边框与圆角，iframe 保持设备整宽整高', async () => {
+      await page.viewport(DESKTOP.width, DESKTOP.height)
+      const entry = allPageNav[0]!
+      const screen = await renderAt(`/pages/${entry.id}`)
+      await screen.getByRole('radio', { name: theme === 'dark' ? '深色' : '浅色' }).click()
+      const frame = screen.getByTitle('页面预览')
+      await expect.element(frame).toBeInTheDocument()
+      const iframe = frame.element() as HTMLIFrameElement
+      const stage = iframe.closest('.docs-page-frame') as HTMLElement
+      const device = iframe.closest('.docs-preview-device') as HTMLElement
+      const root = getComputedStyle(document.documentElement)
+
+      expect(getComputedStyle(stage).backgroundColor, '舞台').toBe(stageColor)
+      expect(getComputedStyle(stage).borderTopWidth, '舞台的边框').toBe('1px')
+      expect(getComputedStyle(device).backgroundColor, '设备框的浅色画布').toBe('rgb(255, 255, 255)')
+      expect(getComputedStyle(device).borderTopWidth, '设备框的边框').toBe('1px')
+      expect(getComputedStyle(device).borderTopLeftRadius, '设备框的圆角是 --radius-12').toBe(root.getPropertyValue('--radius-12').trim())
+      expect(getComputedStyle(iframe).borderTopWidth, 'iframe 自己没有边框').toBe('0px')
+      expect(iframe.clientWidth, 'iframe 内容宽度是 layout.screen.width').toBe(parseFloat(root.getPropertyValue('--layout-screen-width')))
+      expect(iframe.clientHeight, 'iframe 内容高度是 layout.screen.height').toBe(parseFloat(root.getPropertyValue('--layout-screen-height')))
+      // 设备框在舞台里居中（宽度放得下的时候）
+      const stageBox = stage.getBoundingClientRect()
+      const deviceBox = device.getBoundingClientRect()
+      expect(deviceBox.left - stageBox.left, '设备框在舞台里居中').toBeCloseTo(stageBox.right - deviceBox.right, 0)
+    })
   })
 })

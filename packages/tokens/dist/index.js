@@ -198,6 +198,7 @@ export const vars = {
       "navSelected": "var(--docs-color-nav-selected)",
       "onAccent": "var(--docs-color-on-accent)",
       "overlay": "var(--docs-color-overlay)",
+      "previewStage": "var(--docs-color-preview-stage)",
       "stage": "var(--docs-color-stage)",
       "surface": "var(--docs-color-surface)",
       "surfaceMuted": "var(--docs-color-surface-muted)"
@@ -1377,6 +1378,7 @@ export const values = {
       "navSelected": "#FFFFFF",
       "onAccent": "#FFFFFF",
       "overlay": "rgba(0,0,0,0.5)",
+      "previewStage": "#FFFFFF",
       "stage": "#FFFFFF",
       "surface": "#FFFFFF",
       "surfaceMuted": "#E6E6E6"
@@ -4781,6 +4783,7 @@ export const values = {
         "navSelected": "#FFFFFF",
         "onAccent": "#FFFFFF",
         "overlay": "rgba(0,0,0,0.5)",
+        "previewStage": "#FFFFFF",
         "stage": "#FFFFFF",
         "surface": "#FFFFFF",
         "surfaceMuted": "#E6E6E6"

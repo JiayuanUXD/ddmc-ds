@@ -253,7 +253,7 @@
         "$type": "color",
         "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·当前目录项底色", "provisional": true } },
-        "$description": "左侧目录里当前项的底色：白色。设计负责人 2026-09-30 决定 D1：页面底是浅灰，当前项是白色，对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）的 #FFFFFF。取叮咚 color.bg.card（DS-1）。浅色下与 surface 同值，单独登记是因为深色下二者要分开：深色的当前项是白色 10%，而抽屉的底色是 surface 那一档，两者相同就看不出当前项"
+        "$description": "左侧目录里当前项的底色：白色。设计负责人 2026-09-30 决定 D1：页面底是浅灰，当前项是白色，对齐 HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）的 #FFFFFF。取叮咚 color.bg.card（DS-1）。浅色下与 surface 同值，单独登记是为了让「当前项」这个角色能单独调整，也让深色沿用原来当前项的写法（白色 10%，在黑底上与 surface 是同一个灰）"
       },
       "nav-hover": {
         "$type": "color",
@@ -265,7 +265,7 @@
         "$type": "color",
         "$value": "{color.bg.page}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·抽屉底色", "provisional": true } },
-        "$description": "窄屏抽屉的底色（浅色）：与页面底同色。设计负责人 2026-09-30 决定 D1 之后当前目录项是白色，抽屉不能也是白色，否则当前项看不出来；HeroUI 文档站实测（v3.2.6，2026-09-30）窄屏抽屉的底就是页面底（浅色 #F5F5F5）。取叮咚页面灰 color.bg.page（DS-1）"
+        "$description": "窄屏抽屉的底色：与页面底同色，浅色是页面灰 #F5F5F5，深色是黑（见 docs.dark.json）。设计负责人 2026-09-30 决定 D1 之后当前目录项是白色，抽屉不能也是白色，否则当前项看不出来；HeroUI 文档站实测（v3.2.6，2026-09-30）窄屏抽屉的底就是页面底（浅色 #F5F5F5、深色 #060607）。取叮咚页面灰 color.bg.page（DS-1）"
       },
       "border": {
         "$type": "color",
@@ -324,8 +324,14 @@
       "stage": {
         "$type": "color",
         "$value": "{color.bg.card}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·浅色画布", "provisional": true } },
+        "$description": "设备框里组件自己的浅色画布，以及设计变量页阴影、圆角、组件值演示块的浅色底：始终是浅色（组件第一期只有浅色，方案 §4、总体方案 §7.2；叮咚的阴影也要落在浅色底上才看得见）。预览区（舞台）本身的底色是 docs.color.preview-stage，深色外壳里它是深色，组件只在设备框里保留这块浅色画布（设计负责人 2026-09-30）"
+      },
+      "preview-stage": {
+        "$type": "color",
+        "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·预览舞台", "provisional": true } },
-        "$description": "组件与页面预览区的底色。组件第一期只有浅色，所以深色外壳里这块仍是浅色舞台（方案 §4）"
+        "$description": "组件与页面预览区的底色（舞台）：组件示例、用法预览、页面预览页里设备框外面的一圈，以及组件总览、页面总览的缩略图框。浅色下是白色，取叮咚 color.bg.card（DS-1），与 docs.color.stage 同值；深色下是深色（见 docs.dark.json）。组件第一期只有浅色（方案 §4、总体方案 §7.2），原来深色外壳里预览区是一大块白色，设计负责人 2026-09-30 决定改成深色舞台，组件只在设备框里保留自己的浅色画布（画布仍用 docs.color.stage）。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30）：示例卡片与总览缩略图是透明底（就是页面底，浅色 #F5F5F5、深色 #060607）加 1px 分隔线边框；叮咚浅色下组件要落在白底上，所以浅色仍是白色"
       }
     }
   }

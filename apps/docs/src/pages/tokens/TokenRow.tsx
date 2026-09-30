@@ -172,8 +172,10 @@ export function TokenRow({
           {expanded ? '收起详情' : '详情'}
         </Pressable>
       </div>
+      {/* 展开的详情面板是一块白色的卡片（surface 一档，加 1px 边框），不是内凹的灰：里面有不少 11 号的弱化文字（标签、普查样例），
+          落在内凹的 #E6E6E6 上只有 3.16:1，落在白底上是 3.95:1，不比页面底改成浅灰之前更差（跟进计划 F1 评审 I2） */}
       {expanded && (
-        <div className="flex flex-col gap-12 rounded-8 docs-bg-muted p-12">
+        <div className="flex flex-col gap-12 rounded-8 border docs-border docs-bg-surface p-12">
           <div className="flex flex-wrap items-center gap-8">
             <span className="type-standard-11 docs-fg-subtle">CSS 变量</span>
             <CopyButton text={`var(${token.cssVar})`} />
