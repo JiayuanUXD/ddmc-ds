@@ -54,6 +54,9 @@ function PageThumb({ id }: { id: string }) {
 }
 
 function PageCard({ page }: { page: PageNavEntry }) {
+  // 状态数含默认状态（最终评审 O4）：与预览页「状态」下拉的项数一致——「默认」加每个命名状态（page.json 的 states）。
+  // 原来只数命名状态，没有命名状态的首页写着「0 个状态」，点进去却有「默认」可选
+  const stateCount = page.stateCount + 1
   return (
     <Link to={`/pages/${page.id}`} className="docs-overview-card">
       <PageThumb id={page.id} />
@@ -62,7 +65,7 @@ function PageCard({ page }: { page: PageNavEntry }) {
         <span className="docs-text-nav docs-fg-subtle">{page.id}</span>
       </div>
       <span className="docs-text-nav docs-fg-muted">
-        {page.stateCount} 个状态 · {TEMPLATE_TYPE_LABELS[page.templateType] ?? page.templateType}
+        {stateCount} 个状态 · {TEMPLATE_TYPE_LABELS[page.templateType] ?? page.templateType}
       </span>
     </Link>
   )

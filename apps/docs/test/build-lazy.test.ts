@@ -122,6 +122,9 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           entryContent,
           '首屏入口不应该包含 content/assets 的 glob key——asset URL 表只有 preview.html 入口需要，见 data/content-source.ts',
         ).not.toContain(ASSETS_GLOB_KEY)
+        // 继承自 main 的宽写法也保留（最终评审 R2）：首屏入口里连 content/assets 这几个字都不该有（今天是 0 处），断言不比原来弱。
+        // 它没有正向对照（指南正文也写着 content/assets/，产物里总能找到），正向对照由上面带前缀的 glob 键负责
+        expect(entryContent, '首屏入口不应该出现 content/assets（继承自 main 的宽断言）').not.toContain('content/assets')
         expect(
           allJsFiles.some((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(ASSETS_GLOB_KEY)),
           `产物里应该有 chunk 含 ${ASSETS_GLOB_KEY}（data/content-source.ts 的 glob 键，preview.html 入口需要），否则上面的否定断言是空转`,

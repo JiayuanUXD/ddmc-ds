@@ -97,7 +97,8 @@ export function buildComponentMarkdown(input: ComponentMarkdownInput): string {
     for (const [key, prop] of props) {
       const label = `${prop.label ?? ''}${isRequired(input.props, key) ? '（必填）' : ''}`
       const note = [label, prop.description].filter(Boolean).join('：')
-      lines.push(`| ${cell(key)} | ${cell(describeType(prop))} | ${cell(defaultText(prop))} | ${cell(note)} |`)
+      // 枚举写全（full）：贴给 AI 的说明要列出每个合法取值（如 Squircle 的 radius 有 28 个），不能像页面上的参数表那样缩写（最终评审 C1）
+      lines.push(`| ${cell(key)} | ${cell(describeType(prop, { full: true }))} | ${cell(defaultText(prop))} | ${cell(note)} |`)
     }
     lines.push('')
   }

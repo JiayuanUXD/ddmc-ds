@@ -94,6 +94,14 @@ describe('describeType', () => {
     expect(describeType({ enum: 'abcdefghij'.split('') })).toBe('a / b / c / d / e / f / g / h 等共 10 个取值')
     expect(describeType({ label: '子节点' })).toBe('—')
   })
+
+  // 最终评审 C1：「复制为 Markdown」是给 AI 用的，AI 要知道每个合法取值；参数表（页面上给人看）仍然缩写
+  it('full：枚举写全，超过 8 个也逐个列出；联合类型里的枚举成员同样写全', () => {
+    const values = 'abcdefghij'.split('')
+    expect(describeType({ enum: values }, { full: true })).toBe(values.join(' / '))
+    expect(describeType({ anyOf: [{ enum: values }, { type: 'number' }] }, { full: true })).toBe(`${values.join(' / ')} | number`)
+    expect(describeType({ enum: values }), '不给 full 时照旧缩写').toBe('a / b / c / d / e / f / g / h 等共 10 个取值')
+  })
 })
 
 describe('isRequired', () => {
@@ -110,6 +118,29 @@ describe('isRequired', () => {
     expect(isRequired(schema, 'flag')).toBe(false)
     expect(isRequired(schema, 'count')).toBe(false)
   })
+})
+
+describe('buildComponentMarkdown：枚举写全（最终评审 C1）', () => {
+  it('枚举超过 8 个取值：Markdown 里逐个列出，不写「等共 N 个取值」', () => {
+    const values = 'abcdefghij'.split('')
+    const md = buildComponentMarkdown({ ...base, layer: 'ui', props: { properties: { radius: { enum: values, label: '圆角' } } } })
+    expect(md).toContain(`| radius | ${values.join(' / ')} | — | 圆角 |`)
+    expect(md).not.toContain('等共')
+  })
+
+  it(
+    '真实契约：Squircle 的 radius（设计变量的全部圆角阶梯名）在 Markdown 里一个不漏',
+    async () => {
+      const nav = allContracts.find((c) => c.name === 'Squircle')!
+      const contract = await loadContractDetail(nav.source, nav.name)
+      const values = ((contract?.jsonSchema as { properties?: Record<string, { enum?: unknown[] }> } | undefined)?.properties?.radius?.enum ?? []).map(String)
+      expect(values.length, '前提：radius 的取值多于参数表缩写的 8 个').toBeGreaterThan(8)
+      const md = buildComponentMarkdown(markdownInputFrom(nav, { contract, rulesMd: undefined, usage: undefined }))
+      const row = md.split('\n').find((line) => line.startsWith('| radius |'))!
+      expect(row.split(' | ')[1]).toBe(values.join(' / '))
+    },
+    60_000,
+  )
 })
 
 describe('buildComponentMarkdown：联合类型、必填、回调与事件', () => {
@@ -256,6 +287,8 @@ describe('buildComponentMarkdown：快照', () => {
           fullWidth: { type: 'boolean', label: '撑满宽度', description: '宽度撑满父容器', default: false },
           cartBadge: { type: ['number', 'string'], label: '购物车角标' },
           note: { type: 'string', label: '备注', description: '第一行\n第二行含 | 竖线' },
+          // 最终评审 C1：超过 8 个取值的枚举，Markdown 里也逐个列出（参数表里才缩写成「等共 N 个取值」）
+          radius: { enum: ['0', '2', '4', '6', '8', '10', '12', '16', '20', 'full'], label: '圆角' },
         },
         // size 有默认值：在 required 里也不标必填（快照里它那一行没有「（必填）」）
         required: ['children', 'cartBadge', 'size'],
@@ -286,6 +319,7 @@ describe('buildComponentMarkdown：快照', () => {
       | fullWidth | boolean | false | 撑满宽度：宽度撑满父容器 |
       | cartBadge | number \\| string | — | 购物车角标（必填） |
       | note | string | — | 备注：第一行 第二行含 \\| 竖线 |
+      | radius | 0 / 2 / 4 / 6 / 8 / 10 / 12 / 16 / 20 / full | — | 圆角 |
 
       ## 回调
 

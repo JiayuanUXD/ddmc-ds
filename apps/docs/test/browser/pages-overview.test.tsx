@@ -15,6 +15,7 @@ import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allPageNav, TEMPLATE_TYPE_LABELS } from '../../src/data/pages.js'
+import { MAX_LOADING_PREVIEWS } from '../../src/hooks/usePreviewLoadSlot.js'
 import { PagesOverview } from '../../src/pages/pages/PagesOverview.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
@@ -175,7 +176,8 @@ describe('页面总览：卡片', () => {
       const label = TEMPLATE_TYPE_LABELS[entry.templateType]
       expect(label, `骨架类型「${entry.templateType}」要有中文名，不然卡片上露出的是英文的注册名`).toBeDefined()
       expect([...card.querySelectorAll('.docs-overview-card-title > span')].map((span) => span.textContent), `${entry.id} 的标题与 id`).toEqual([entry.title, entry.id])
-      expect(card.lastElementChild?.textContent, `${entry.id} 的状态数与骨架类型`).toBe(`${entry.stateCount} 个状态 · ${label}`)
+      // 状态数含默认状态（最终评审 O4）：与预览页「状态」下拉里的项数一致（「默认」加每个命名状态）。原来不含，首页卡片写「0 个状态」
+      expect(card.lastElementChild?.textContent, `${entry.id} 的状态数与骨架类型`).toBe(`${entry.stateCount + 1} 个状态 · ${label}`)
     }
   })
 
@@ -372,39 +374,40 @@ describe('页面总览：排队加载缩略图', () => {
     cleanups.push(holdLoadEvents())
   })
 
-  it('同时加载的不超过 2 张：第三张要等前面有一张 load 了才挂载', async () => {
+  // 上限取自 MAX_LOADING_PREVIEWS（最终评审 O10）：usePreviewLoadSlot.ts 的维护规则说「接近请求上限时降到 1」，这里写死 2 的话，
+  // 按规则调低上限反而让这条用例无关地变红
+  it(`同时加载的不超过 ${MAX_LOADING_PREVIEWS} 张：再多一张要等前面有一张 load 了才挂载`, async () => {
     const io = stubIntersectionObserver()
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    const [first, second, third] = overviewCards() as [HTMLAnchorElement, HTMLAnchorElement, HTMLAnchorElement]
-    await io.enter(first)
-    await io.enter(second)
-    await io.enter(third)
-    await expect.poll(() => Boolean(frameOf(first) && frameOf(second)), LAZY_WAIT).toBe(true)
+    const cards = overviewCards()
+    expect(cards.length, '前提：卡片比名额多').toBeGreaterThan(MAX_LOADING_PREVIEWS)
+    const loading = cards.slice(0, MAX_LOADING_PREVIEWS)
+    const waiting = cards[MAX_LOADING_PREVIEWS]!
+    for (const card of [...loading, waiting]) await io.enter(card)
+    await expect.poll(() => loading.every((card) => frameOf(card)), LAZY_WAIT).toBe(true)
     await twoFrames()
-    expect(frameOf(third), '两个名额都占着，第三张排队').toBeNull()
+    expect(frameOf(waiting), '名额都占着，多出来的这一张排队').toBeNull()
 
-    frameOf(first)!.dispatchEvent(new Event('load'))
-    await expect.poll(() => frameOf(third), LAZY_WAIT).not.toBeNull()
+    frameOf(loading[0]!)!.dispatchEvent(new Event('load'))
+    await expect.poll(() => frameOf(waiting), LAZY_WAIT).not.toBeNull()
   })
 
   // 没有这一条，用户在缩略图还在加载时点进一张卡片、再回到总览，名额永远还不回来，之后一张缩略图都挂不上
-  it('离开总览页时归还名额：两张还在加载的缩略图被卸载后，再进总览页，缩略图照常挂载', async () => {
+  it(`离开总览页时归还名额：${MAX_LOADING_PREVIEWS} 张还在加载的缩略图被卸载后，再进总览页，缩略图照常挂载`, async () => {
     const io = stubIntersectionObserver()
     const before = await renderAt('/pages')
     await expect.element(before.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    const oldCards = overviewCards()
-    await io.enter(oldCards[0]!)
-    await io.enter(oldCards[1]!)
-    await expect.poll(() => Boolean(frameOf(oldCards[0]!) && frameOf(oldCards[1]!)), LAZY_WAIT).toBe(true) // 两个名额都占着，load 被拦住没有归还
+    const oldLoading = overviewCards().slice(0, MAX_LOADING_PREVIEWS)
+    for (const card of oldLoading) await io.enter(card)
+    await expect.poll(() => oldLoading.every((card) => frameOf(card)), LAZY_WAIT).toBe(true) // 名额都占着，load 被拦住没有归还
     await before.unmount()
 
     const after = await renderAt('/pages')
     await expect.element(after.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    const cards = overviewCards()
-    await io.enter(cards[0]!)
-    await io.enter(cards[1]!)
-    await expect.poll(() => Boolean(frameOf(cards[0]!) && frameOf(cards[1]!)), LAZY_WAIT).toBe(true)
+    const loading = overviewCards().slice(0, MAX_LOADING_PREVIEWS)
+    for (const card of loading) await io.enter(card)
+    await expect.poll(() => loading.every((card) => frameOf(card)), LAZY_WAIT).toBe(true)
   })
 })
 
@@ -434,6 +437,8 @@ describe('页面预览页：套着新外壳', () => {
     await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '页面' })).toHaveAttribute('aria-current', 'true')
 
     const article = document.querySelector('[data-docs-article]')!
+    // 最终评审 O4：总览卡片上的状态数（含默认状态）就是这里「状态」下拉的项数
+    expect(article.querySelectorAll('select option'), '状态下拉：「默认」加每个命名状态').toHaveLength(entry.stateCount + 1)
     expect(typographyOf(article.querySelector('h1')!), '标题与「全部页面」同一套').toEqual(typographyOfClass('h1', 'docs-text-h1 docs-fg'))
     expect(typographyOf(article.querySelector('header > p')!), '副标题与总览页的导语同一套间距').toEqual(typographyOfClass('p', 'docs-page-lead docs-text-nav docs-fg-muted'))
   })

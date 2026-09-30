@@ -21,9 +21,14 @@ export interface PropsTableSchema {
   required?: string[]
 }
 
-export function describeType(prop: JsonSchemaProperty): string {
+export interface DescribeTypeOptions {
+  /** 枚举写全：「复制为 Markdown」用（给 AI 看，要知道每个合法取值，最终评审 C1）。页面上的参数表不传，超过 8 个取值时缩写 */
+  full?: boolean
+}
+
+export function describeType(prop: JsonSchemaProperty, options: DescribeTypeOptions = {}): string {
   if (prop.enum && prop.enum.length > 0) {
-    const shown = prop.enum.slice(0, ENUM_PREVIEW_LIMIT).map(String)
+    const shown = (options.full ? prop.enum : prop.enum.slice(0, ENUM_PREVIEW_LIMIT)).map(String)
     const rest = prop.enum.length - shown.length
     return rest > 0 ? `${shown.join(' / ')} 等共 ${prop.enum.length} 个取值` : shown.join(' / ')
   }
@@ -32,7 +37,7 @@ export function describeType(prop: JsonSchemaProperty): string {
   const members = prop.anyOf ?? prop.oneOf
   if (members && members.length > 0) {
     // 固定值直接写值；描述不出来的成员（React 节点这类）不占位；重复的合并
-    const parts = new Set(members.map((member) => (member.const !== undefined ? String(member.const) : describeType(member))))
+    const parts = new Set(members.map((member) => (member.const !== undefined ? String(member.const) : describeType(member, options))))
     parts.delete('—')
     return parts.size > 0 ? [...parts].join(' | ') : '—'
   }
