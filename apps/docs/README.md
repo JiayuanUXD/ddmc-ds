@@ -8,7 +8,7 @@
 顶部第二行的栏目标签由 `src/layout/sections.ts` 的数据决定：
 
 - **设计变量** `/tokens/:category`：各类别的变量路径、中文名与取值，外加「组件值」「普查与覆盖」；`/tokens` 跳到第一个类别。
-- **组件** `/components`：总览（缩略图取自截图基准图）；`/components/:name` 是 83 个组件、楼层、骨架的详情页——用法、示例
+- **组件** `/components`：总览（缩略图取自截图基准图）；`/components/:name` 是 86 个组件、楼层、骨架的详情页——用法、示例
   （预览 iframe 与代码）、使用规则、API 参考、设计变量，右上角「复制为 Markdown」可以贴给 AI。
 - **页面** `/pages`：总览（页面默认状态缩小后的实时预览）；`/pages/:id` 是页面预览，可以切换状态。
 - **指南** `/guides/:slug`：`docs/guides/` 下的 `.md` / `.mdx`，顺序由 `src/data/guides-order.ts` 决定，每篇单独按需加载；
