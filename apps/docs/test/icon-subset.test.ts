@@ -47,8 +47,12 @@ describe('collectDocsIconNames：文档站整站会用到的图标子集', () =>
     expect(icons).toContain('Bell')
   })
 
-  it('文档站自己用到的图标也在子集里（Copy 只出现在 apps/docs/src/pages/tokens/TokenRow.tsx）', () => {
-    expect(icons).toContain('Copy')
+  // 跟进计划 F2：外壳与页面上的复制、搜索、关闭等图标改用 lucide-react、@gravity-ui/icons（图标名不再是字符串字面量，不进这份子集）。文档站自己
+  // 还在用叮咚 Icon 的只剩设计变量·版式页里的机型示意（apps/docs/src/pages/tokens/LayoutScale.tsx 的 name="iPhone"）与 Icon 组件页的全部图标图库
+  // （后者按需加载全量图标，不走这份子集），所以这里改看 iPhone：它只出现在文档站自己的源码里，证明 apps/docs/src 仍在扫描范围内。
+  // 原来的 Copy（只出现在 TokenRow.tsx）随 TokenRow 换图标一起离开；Search 的断言保留，现在由 Icon 自己的 demos 提供（上面「Icon 组件自己 demos」那条也在守着）。
+  it('文档站自己用到的图标也在子集里（iPhone 只出现在 apps/docs/src/pages/tokens/LayoutScale.tsx）', () => {
+    expect(icons).toContain('iPhone')
     expect(icons).toContain('Search')
   })
 

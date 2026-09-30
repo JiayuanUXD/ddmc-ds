@@ -1,9 +1,12 @@
 // 代码块（方案 §5.2）：照 HeroUI——右上角复制，长代码默认折叠到 docs.code-collapsed-height，底部「展开代码」。
 // 代码没超出折叠高度时不显示折叠按钮，避免「点了没反应」（P1-R11）。折叠只截断竖直方向：超长的行照样能横向滚到行尾
 // （短代码没有展开按钮，只有这一条路）；被截断时底部渐隐，「展开代码」不压在看得清的字上。不做语法高亮（代为决定，见验收记录）。
-import { Icon } from '@ddmc-ds/ui'
+// 图标（跟进计划 F2）：复制按钮里是 Gravity UI 的 copy，复制成功后换成 check（HeroUI 的代码块也是这样，1.5 秒后换回来）；「展开代码」「收起代码」
+// 与 HeroUI 一样只有文字，没有图标。
+import { Check, Copy } from '@gravity-ui/icons'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useCopy } from '../../hooks/useCopy.js'
+import { DocsIcon } from '../../icons/DocsIcon.js'
 import { CopyStatus } from './CopyStatus.js'
 
 export interface CodeBlockProps {
@@ -31,9 +34,7 @@ export function CodeBlock({ code, language, collapsible = true, attached = false
   return (
     <div className="docs-code-block" data-attached={attached || undefined} data-expanded={expanded} data-overflowing={(collapsible && overflowing) || undefined}>
       <button type="button" className="docs-code-copy" aria-label={copyState === 'done' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制代码'} onClick={() => void copy(code)}>
-        <span aria-hidden="true">
-          <Icon name="Copy" size={16} />
-        </span>
+        <DocsIcon icon={copyState === 'done' ? Check : Copy} size={16} />
       </button>
       <CopyStatus state={copyState} />
       <pre ref={preRef} id={id} className="docs-code docs-text-code">

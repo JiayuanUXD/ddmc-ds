@@ -112,6 +112,70 @@ describe('深浅色切换', () => {
   })
 })
 
+// 图标分段控件（跟进计划 F2、R1；方案 §14 的实测：容器内边距 4、全圆角，切换项 26 × 26、内边距 6）：三项是太阳（浅色）、月亮（深色）、
+// 显示器（跟随系统），和 HeroUI 一样只有图标；文字只作为可访问名称与悬停提示。radiogroup 语义、键盘行为不变（上面的用例照常守着）。
+describe('图标分段控件', () => {
+  it('三项都只有图标：没有可见文字，可访问名称与悬停提示（title）都是中文名；仍是 radiogroup 里的 radio', async () => {
+    const screen = await render(<ThemeToggle />)
+    await expect.element(screen.getByRole('radiogroup', { name: '配色' })).toBeInTheDocument()
+    const radios = [...document.querySelectorAll<HTMLElement>('[role="radio"]')]
+    expect(radios.map((radio) => radio.getAttribute('aria-label'))).toEqual(['浅色', '深色', '跟随系统'])
+    expect(radios.map((radio) => radio.getAttribute('title')), '悬停提示').toEqual(['浅色', '深色', '跟随系统'])
+    for (const radio of radios) {
+      expect(radio.tagName, '仍是按钮').toBe('BUTTON')
+      expect(radio.textContent, `「${radio.getAttribute('aria-label')}」没有可见文字`).toBe('')
+      expect(radio.querySelector('svg'), `「${radio.getAttribute('aria-label')}」里有图标`).not.toBeNull()
+    }
+  })
+
+  it('尺寸照 HeroUI 实测：容器内边距 4、全圆角，切换项 26 × 26、内边距 6，图标 14 × 14 在项的正中；三项拼起来 86 × 34', async () => {
+    const screen = await render(<ThemeToggle />)
+    const group = screen.getByRole('radiogroup', { name: '配色' }).element()
+    const groupStyle = getComputedStyle(group)
+    expect(groupStyle.paddingTop).toBe('4px')
+    expect(groupStyle.paddingLeft).toBe('4px')
+    const full = getComputedStyle(document.documentElement).getPropertyValue('--radius-full').trim()
+    expect(groupStyle.borderTopLeftRadius, '容器是全圆角').toBe(full)
+    const groupBox = group.getBoundingClientRect()
+    expect({ width: groupBox.width, height: groupBox.height }, '3 × 26 加两侧内边距 4，高 26 加上下内边距 4').toEqual({ width: 86, height: 34 })
+
+    for (const radio of group.querySelectorAll<HTMLElement>('[role="radio"]')) {
+      const name = radio.getAttribute('aria-label')
+      const box = radio.getBoundingClientRect()
+      expect({ width: box.width, height: box.height }, `「${name}」是 26 × 26`).toEqual({ width: 26, height: 26 })
+      const style = getComputedStyle(radio)
+      expect(style.paddingTop, `「${name}」内边距`).toBe('6px')
+      expect(style.paddingLeft).toBe('6px')
+      expect(style.borderTopLeftRadius, `「${name}」是全圆角`).toBe(full)
+      const icon = radio.querySelector('svg')!.getBoundingClientRect()
+      expect({ width: icon.width, height: icon.height }, `「${name}」的图标 14 × 14`).toEqual({ width: 14, height: 14 })
+      expect(icon.left + icon.width / 2, `「${name}」的图标水平居中`).toBe(box.left + box.width / 2)
+      expect(icon.top + icon.height / 2, `「${name}」的图标垂直居中`).toBe(box.top + box.height / 2)
+    }
+  })
+
+  it('选中项有底色（docs.color.surface）、文字色是正文色；未选中的没有底色；图标是实心的（HeroUI 把 lucide 图标填成 currentColor）', async () => {
+    const screen = await render(<ThemeToggle />)
+    await screen.getByRole('radio', { name: '深色' }).click()
+    const dark = screen.getByRole('radio', { name: '深色' }).element()
+    const light = screen.getByRole('radio', { name: '浅色' }).element()
+    const surface = getComputedStyle(document.documentElement).getPropertyValue('--docs-color-surface').trim()
+    expect(surface, '前提：变量有取值').not.toBe('')
+    const probe = document.createElement('div')
+    probe.style.backgroundColor = surface
+    document.body.append(probe)
+    const surfaceColor = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    expect(getComputedStyle(dark).backgroundColor, '选中项的底色').toBe(surfaceColor)
+    expect(getComputedStyle(light).backgroundColor, '未选中项没有底色').toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(dark).color, '选中项的图标色是正文色').not.toBe(getComputedStyle(light).color)
+    for (const radio of [dark, light]) {
+      const svg = radio.querySelector('svg')!
+      expect(getComputedStyle(svg).fill, '图标填成当前文字色').toBe(getComputedStyle(radio).color)
+    }
+  })
+})
+
 describe('深浅色选择在本地存储不可用时也不丢（切换控件重新挂载、换页都不丢）', () => {
   it('读、写都抛异常：选「深色」后卸载，再挂一个全新的切换控件，仍是深色', async () => {
     stubSystemScheme(false)

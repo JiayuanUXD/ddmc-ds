@@ -37,9 +37,10 @@ const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 // icon-safety-net 系列的两个 project 都从这份结果派生，不是各自重新扫描一遍。
 const DOCS_ICON_NAMES = collectDocsIconNames(REPO_ROOT)
 
-// 文档站额外用到 marked/react-router（预设的默认列表里没有）：不预先声明会在测试运行中途才发现
-// 这两个依赖需要预打包，触发一次重载（"Vite unexpectedly reloaded a test"），偶发导致收尾卡住。
-const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router']
+// 文档站额外用到 marked/react-router，以及图标包 lucide-react、@gravity-ui/icons（跟进计划 F2；预设的默认列表里都没有）：不预先声明会在测试运行中途才发现
+// 这几个依赖需要预打包，触发一次重载（"Vite unexpectedly reloaded a test"），偶发导致收尾卡住。图标包每个图标一个模块（lucide-react 一千八百多个、Gravity UI
+// 近八百个），预打包后各是一个文件。
+const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router', 'lucide-react', '@gravity-ui/icons']
 
 /** 每个 project 必须各自调用一次 `uiBrowserProject`，不能像 "browser" project 原来那样共用同一个
  * 预设对象再展开——`browser.instances`（`[{ browser: 'chromium' }]`）是这份返回值里的一个嵌套对象，

@@ -1,0 +1,28 @@
+/* 文档站图标的尺寸（跟进计划 F2；图标本身与来源见 src/icons/DocsIcon.tsx）。图标包里的图标自带 width/height 属性，这里用 --size-* 变量覆盖成
+ * HeroUI 实测的尺寸：默认 16（顶部栏搜索、复制、关闭、本页目录标题），其余按 data-size 取：12 设计变量行里的复制、14 深浅色切换、
+ * 18 窄屏的菜单、20 搜索弹窗里的搜索。flex-shrink: 0：图标在一行里不被文字挤扁。 */
+.docs-icon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.docs-icon[data-size='12'] {
+  width: var(--size-12);
+  height: var(--size-12);
+}
+
+.docs-icon[data-size='14'] {
+  width: var(--size-14);
+  height: var(--size-14);
+}
+
+.docs-icon[data-size='18'] {
+  width: var(--size-18);
+  height: var(--size-18);
+}
+
+.docs-icon[data-size='20'] {
+  width: var(--size-20);
+  height: var(--size-20);
+}

@@ -1,13 +1,4 @@
-/* 搜索（方案 §6）：顶部搜索框与弹窗，尺寸照 HeroUI 实测（方案 §14）。 */
-.docs-icon-slot {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-}
-.docs-icon-slot[data-size='16'] { width: var(--size-16); height: var(--size-16); }
-.docs-icon-slot[data-size='24'] { width: var(--size-24); height: var(--size-24); }
-
+/* 搜索（方案 §6）：顶部搜索框与弹窗，尺寸照 HeroUI 实测（方案 §14）。图标的尺寸见 icons.css。 */
 .docs-search-trigger {
   display: inline-flex;
   align-items: center;

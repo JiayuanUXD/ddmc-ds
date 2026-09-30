@@ -1,12 +1,13 @@
 // 最终评审 S14：按需加载的 chunk 失败时（部署了新版本、旧标签页要的文件已经不在；开发服务器重新优化了依赖；断网），原来没有任何
 // 错误边界，整个根组件卸载、页面一片空白——数据加载失败时倒有明确的「加载失败」。现在：
 // - 路由正文的 chunk 失败：正文显示「加载失败，请刷新页面重试。」，外壳（顶部栏、栏目标签）照常；换到别的页面后复原；
-// - 搜索弹窗的 chunk 失败：弹窗不打开，外壳照常，焦点回到搜索框；
-// - 外壳图标的 chunk 失败：图标的位置留空，外壳照常。
-// 用 vi.mock 让这三个按需模块加载失败，走的是 App 真实的路由表、搜索入口与外壳图标。浏览器模式下工厂本身不能抛错（会在
+// - 搜索弹窗的 chunk 失败：弹窗不打开，外壳照常，焦点回到搜索框。
+// 外壳图标原来也是按需加载的、也有一条「图标的位置留空」的用例；跟进计划 F2 起图标来自 lucide-react、@gravity-ui/icons，随外壳一起打包，
+// 没有按需加载的图标，那条用例与对应的 vi.mock 随 ShellIcon 一起删除（不是放宽：它守着的那个 chunk 已经不存在）。
+// 用 vi.mock 让这两个按需模块加载失败，走的是 App 真实的路由表与搜索入口。浏览器模式下工厂本身不能抛错（会在
 // vitest 自己的模块拦截里变成未处理的错误，到不了页面），所以工厂返回一个「一读导出就抛错」的模块：模拟出来的模块在页面里
 // 求值时读导出、抛错，页面里的 import() 因此被拒——与 chunk 下载失败时按需加载拿到的结果一样。
-// 这三个模块在本文件里都是坏的，所以这里只放这几条用例。
+// 这两个模块在本文件里都是坏的，所以这里只放这几条用例。
 import { MemoryRouter, useNavigate } from 'react-router'
 import type { NavigateFunction } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -22,11 +23,6 @@ vi.mock('../../src/pages/guides/GuidePage.js', () => ({
 vi.mock('../../src/search/SearchDialog.js', () => ({
   get SearchDialog(): never {
     throw new Error('模拟：搜索弹窗的按需 chunk 加载失败')
-  },
-}))
-vi.mock('../../src/layout/shell-icon-impl.js', () => ({
-  get Icon(): never {
-    throw new Error('模拟：外壳图标的按需 chunk 加载失败')
   },
 }))
 
@@ -82,16 +78,5 @@ describe('按需加载失败', () => {
       expect(document.querySelector('dialog[open]'), `第 ${attempt} 次：没有打开的弹窗`).toBeNull()
       expect(document.querySelector('.docs-header'), `第 ${attempt} 次：外壳还在`).not.toBeNull()
     }
-  })
-
-  it('外壳图标的 chunk 加载失败：图标的位置留空（占位尺寸不变），外壳照常', async () => {
-    const errors = watchConsoleErrors()
-    const screen = await renderAt('/pages')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    await expect.poll(() => errors.loggedFailure('外壳图标的按需 chunk 加载失败'), LAZY_WAIT).toBe(true)
-    const slot = screen.getByRole('button', { name: '搜索' }).element().querySelector<HTMLElement>('.docs-icon-slot')!
-    expect(slot.querySelector('svg'), '图标没有加载出来').toBeNull()
-    expect(slot.getBoundingClientRect().width, '占位尺寸不变').toBeGreaterThan(0)
-    expect(document.querySelector('.docs-header'), '外壳还在').not.toBeNull()
   })
 })

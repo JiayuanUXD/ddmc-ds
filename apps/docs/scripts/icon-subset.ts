@@ -19,8 +19,10 @@ import { extractStringLiterals } from '@ddmc-ds/page/component-scan'
 import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
 import type { Plugin } from 'vite'
 
-/** 扫描范围除了三个包的实现与示例，还有文档站自己的 `apps/docs/src`：文档站外壳和页面自己用到的图标
- * （搜索框里的 Search、设计变量行里的 Copy……）也要进子集，否则生产构建里这些图标会缺。 */
+/** 扫描范围除了三个包的实现与示例，还有文档站自己的 `apps/docs/src`：文档站自己用到的叮咚图标也要进子集，否则生产构建里这些图标会缺。
+ * 跟进计划 F2 之前，这里主要是外壳的搜索框（Search）、菜单（Burger）、复制（Copy）等；现在外壳与页面的图标改用 lucide-react、@gravity-ui/icons
+ * （按名字 import，不是字符串字面量，也不走叮咚的 Icon 与这份子集），apps/docs/src 里只剩设计变量·版式页的机型示意（LayoutScale.tsx 的 iPhone）
+ * 还在用叮咚 Icon；Icon 组件页的「全部图标」图库另走按需加载的全量图标，不受子集限制。目录仍然要扫：以后文档站再用叮咚图标，不用记得来改这里。 */
 const SCAN_ROOTS = ['packages/ui/src', 'packages/biz/src', 'packages/blocks/src', 'apps/docs/src']
 
 /** Icon 自己的目录下，`names.ts` 是生成的图标名清单（`z.enum(ICON_NAMES)` 的来源），字面量列出

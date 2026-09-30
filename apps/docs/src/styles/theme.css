@@ -44,7 +44,8 @@
 .docs-text-badge { font: var(--docs-text-badge); }
 .docs-text-brand { font: var(--docs-text-brand); }
 
-/* 深浅色分段切换：HeroUI 实测容器内边距 4、全圆角，切换项高 26、内边距 6（方案 §14） */
+/* 深浅色图标分段切换（跟进计划 F2）：HeroUI 实测容器内边距 4、全圆角，切换项 26 × 26、内边距 6（方案 §14），里面是 14 × 14 的图标（太阳、月亮、显示器），
+ * 没有文字（可访问名称与悬停提示见 theme/ThemeToggle.tsx）。三项拼起来 86 × 34。 */
 .docs-segmented {
   display: inline-flex;
   align-items: center;
@@ -53,18 +54,17 @@
   background-color: var(--docs-color-surface-muted);
 }
 
-/* 切换项的文字不换行：窄屏上「跟随系统」曾被挤成一字一行（最终评审 I-1） */
+/* 切换项是 26 × 26 的正方形：宽、高取同一个变量 docs.segmented-item-height（它登记的就是「切换项 26 × 26」）。
+ * 图标是实心的（ThemeToggle 给 DocsIcon 传 filled，fill 取当前文字色），所以选中、悬停时文字色一变，图标跟着变 */
 .docs-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--docs-segmented-item-height);
   height: var(--docs-segmented-item-height);
-  padding: 0 var(--space-6);
+  padding: var(--space-6);
   border-radius: var(--radius-full);
-  white-space: nowrap;
   color: var(--docs-color-fg-muted);
-}
-
-/* 紧凑模式（手机宽度）：切换项左右内边距收窄，给顶部栏的其它部分让出位置 */
-[data-compact] .docs-segmented-item {
-  padding: 0 var(--space-4);
 }
 
 .docs-segmented-item[aria-checked='true'] {
@@ -72,7 +72,7 @@
   color: var(--docs-color-fg);
 }
 
-/* 悬停时文字变成正文色（最终评审 I-2；手形光标见 shell.css） */
+/* 悬停时图标变成正文色（最终评审 I-2；手形光标见 shell.css） */
 .docs-segmented-item:hover {
   color: var(--docs-color-fg);
 }

@@ -3,9 +3,10 @@
 // Esc 由浏览器交给最上层的对话框（cancel 事件），⌘K 搜索开在抽屉上面时一次 Esc 只关搜索；遮罩是 ::backdrop。
 // 点遮罩、点「关闭目录」按钮、按 Esc 都能关。打开时焦点放到目录里的当前项（没有就第一个链接）；抽屉卸载后
 // （Esc、点目录项、点遮罩、视口变宽……）焦点回到打开它的按钮。抽屉开着的时候底下的页面不能滚（遗留问题 L10），卸载时恢复。
+import { Xmark } from '@gravity-ui/icons'
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { ShellIcon } from './ShellIcon.js'
+import { DocsIcon } from '../icons/DocsIcon.js'
 
 export interface DrawerProps {
   onClose: () => void
@@ -101,7 +102,7 @@ export function Drawer({ onClose, children }: DrawerProps) {
       <div className="docs-drawer-inner">
         <div className="docs-drawer-header">
           <button type="button" className="docs-icon-button" aria-label="关闭目录" onClick={close}>
-            <ShellIcon name="Close" size={24} />
+            <DocsIcon icon={Xmark} size={16} />
           </button>
         </div>
         <div className="docs-drawer-panel">{children}</div>

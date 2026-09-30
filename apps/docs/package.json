@@ -16,6 +16,8 @@
     "@ddmc-ds/page": "workspace:*",
     "@ddmc-ds/tokens": "workspace:*",
     "@ddmc-ds/ui": "workspace:*",
+    "@gravity-ui/icons": "^2.22.0",
+    "lucide-react": "0.533.0",
     "marked": "^18.0.14",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

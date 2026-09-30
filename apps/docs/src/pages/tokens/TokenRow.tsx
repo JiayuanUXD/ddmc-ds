@@ -8,7 +8,8 @@
 // 兼容 docs.test.tsx 的既有断言（final-fix E4）：`token.path` 这段文本所在元素的直接父节点，
 // 必须同时能读到中文名与「暂定」文案——这里把 path/label/badges 都放在同一个 `meta` 容器里，
 // path 是这个容器的直接子元素，天然满足这个约束（不受详情是否展开影响）。
-import { Icon, Pressable } from '@ddmc-ds/ui'
+import { Pressable } from '@ddmc-ds/ui'
+import { Copy } from '@gravity-ui/icons'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import type { TokenCensusEvidence } from '../../data/coverage.js'
@@ -18,6 +19,7 @@ import { manifestAvailable as realManifestAvailable, usersOfToken as realUsersOf
 import type { TokenEntry } from '../../data/tokens.js'
 import { formatTokenValue } from '../../data/tokens.js'
 import { useCopy } from '../../hooks/useCopy.js'
+import { DocsIcon } from '../../icons/DocsIcon.js'
 
 // 下面两处 Pressable（复制、详情）和 MotionScale 的「播放」都带 docs-pressable：Pressable 渲染的是一个没有样式的原生 <button>，
 // Tailwind 的预设样式给它的光标是箭头，手形光标只能由调用方的类名给（styles/shell.css，遗留问题 L5；不改 packages/ui）
@@ -33,7 +35,7 @@ function CopyButton({ text }: { text: string }) {
       className="docs-pressable inline-flex w-fit items-center gap-4 rounded-4 border docs-border docs-bg-surface px-6 py-2 type-standard-11 docs-fg-muted"
     >
       <code className="break-all">{text}</code>
-      <Icon name="Copy" size={12} className="docs-fg-subtle" />
+      <DocsIcon icon={Copy} size={12} className="docs-fg-subtle" />
       {state === 'done' && <span className="docs-fg-accent">已复制</span>}
     </Pressable>
   )

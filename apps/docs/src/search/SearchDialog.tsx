@@ -1,10 +1,11 @@
 // 搜索弹窗（方案 §6）：原生 <dialog> + 组合框模式——焦点始终在输入框里，上下键移动选中项，回车跳转，
 // Esc 或点遮罩关闭。结果按分组展示，分组按组内最高分排序。输入为空时显示「最近搜索」。
+import { Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { searchDocs } from 'virtual:ddmc-search-index'
-import { ShellIcon } from '../layout/ShellIcon.js'
+import { DocsIcon } from '../icons/DocsIcon.js'
 import { pushRecent, readRecent } from './recent.js'
 import { groupHits, highlightParts, search, SEARCH_GROUP_LABELS } from './search-core.js'
 import type { SearchDoc } from './search-core.js'
@@ -105,7 +106,7 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
     >
       <div className="docs-search-panel" onKeyDown={onKeyDown}>
         <div className="docs-search-input-row">
-          <ShellIcon name="Search" size={24} />
+          <DocsIcon icon={Search} size={20} />
           <input
             className="docs-search-input docs-text-search-input"
             role="combobox"
