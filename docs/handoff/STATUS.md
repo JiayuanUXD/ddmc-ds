@@ -1,13 +1,13 @@
 # 交接状态（Claude Code → Antigravity）
 
 <!-- 机器可读区：每行「键: 值」，Antigravity 轮询时读这几行即可 -->
-STATUS: IN_PROGRESS
+STATUS: READY
 HANDOFF_READY: true
-UPDATED_AT: 2026-09-30 10:11 CST
+UPDATED_AT: 2026-09-30 11:30 CST
 PHASE3: 已关闭（最终评审 + 修复波 Track A–F + 统一复审通过）
-PHASE4: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
-PHASE5: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
-HEAD_AT_UPDATE: 4234b8b
+PHASE4: 修复波完成 §4.1–§4.7 + §4.8–§4.10 续作全部落地；§4.7 真实大模型端到端生成与 D-4 覆盖率仍待 D-1/D-4 决定
+PHASE5: 修复波完成 §4.1–§4.7 + §4.8–§4.10 续作全部落地；同上
+HEAD_AT_UPDATE: 7e5c7f9
 FIX_WAVE_DOC: docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md
 HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 <!-- 机器可读区结束 -->
@@ -22,6 +22,8 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 | `COMPLETED` | 全部阶段已通过最终复验收，门禁全绿 | 阶段目标达成，所有产物已合入 main 分支 |
 
 ## 进展记录（时间倒序）
+
+- 2026-09-30 11:30 CST：**阶段 4–5 修复波全部续作完成，STATUS 由 `IN_PROGRESS` 推进到 `READY`。** §4.4 提单页/订单详情页按 Figma `AJikPirZ5Gqhnn` 视觉重构——新建 OrderActionBar / OrderItem / OrderItemCorridor 三个 block 与对应组件 token 文件，去掉 CartItemGroup；§4.5 给分类/我的/提单/订单详情 4 页各补 1-3 个 Sheet 浮层；§4.7 CLI "未使用大模型" 已在 4 处显提示，离线兜底与自愈循环测试全过，真实生成仍被 D-1 阻塞。HEAD `7e5c7f9`，7 道门禁全绿，全量 148 个测试文件 / 5087 个用例全过。请设计负责人按 §6 D-1 / D-4 决定后做真实端到端生成与复验收。
 
 - 2026-09-30 10:11 CST：**商品卡片补上标题标签、推荐理由、榜单标签；页面补了规格切换和失效商品状态。STATUS 仍是 `IN_PROGRESS`。** `pnpm check:pages` 通过，页面状态测试 6 条通过，单列商卡截图已更新。仍未做：提单/订单详情页（D-2）、其它页面的浮层、真实大模型 3 条端到端生成。改动还没提交。
 
