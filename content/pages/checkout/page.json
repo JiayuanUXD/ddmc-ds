@@ -44,16 +44,28 @@
         }
       },
       {
-        "id": "cartItemGroup",
-        "type": "CartItemGroup",
+        "id": "orderItemCorridor",
+        "type": "OrderItemCorridor",
         "props": {
           "$mock": "checkout.items"
         },
         "on": {
+          "titlePress": [
+            { "action": "toast", "text": "查看配送时间" }
+          ],
+          "deliveryPress": [
+            { "action": "toast", "text": "打开选择配送时段浮层" }
+          ],
           "itemPress": [
             {
               "action": "toast",
               "text": "查看商品详情"
+            }
+          ],
+          "morePress": [
+            {
+              "action": "toast",
+              "text": "查看全部商品"
             }
           ]
         }

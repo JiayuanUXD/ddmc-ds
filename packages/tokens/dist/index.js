@@ -347,6 +347,29 @@ export const vars = {
     "mask": "var(--opacity-mask)",
     "pressed": "var(--opacity-pressed)"
   },
+  "orderActionBar": {
+    "buttonTextLineHeight": "var(--order-action-bar-button-text-line-height)",
+    "secondaryBorder": "var(--order-action-bar-secondary-border)",
+    "secondaryRadius": "var(--order-action-bar-secondary-radius)"
+  },
+  "orderItemCorridor": {
+    "cardWidth": "var(--order-item-corridor-card-width)",
+    "itemRadius": "var(--order-item-corridor-item-radius)",
+    "itemSize": "var(--order-item-corridor-item-size)",
+    "moreAreaHeight": "var(--order-item-corridor-more-area-height)",
+    "moreAreaWidth": "var(--order-item-corridor-more-area-width)",
+    "moreOverlayGradient": "var(--order-item-corridor-more-overlay-gradient)",
+    "temperatureTagBg": "var(--order-item-corridor-temperature-tag-bg)",
+    "temperatureTagTextLineHeight": "var(--order-item-corridor-temperature-tag-text-line-height)"
+  },
+  "orderItem": {
+    "cardWidth": "var(--order-item-card-width)",
+    "cartButtonRadius": "var(--order-item-cart-button-radius)",
+    "cartButtonTextLineHeight": "var(--order-item-cart-button-text-line-height)",
+    "imageOverlay": "var(--order-item-image-overlay)",
+    "imageRadius": "var(--order-item-image-radius)",
+    "imageSize": "var(--order-item-image-size)"
+  },
   "priceEstimate": {
     "border": "var(--price-estimate-border)",
     "headerBg": "var(--price-estimate-header-bg)"
@@ -1686,6 +1709,42 @@ export const values = {
     "disabled": 0.4,
     "mask": 0.5,
     "pressed": 0.7
+  },
+  "orderActionBar": {
+    "buttonTextLineHeight": "18px",
+    "secondaryBorder": "#CCCCCC",
+    "secondaryRadius": "100px"
+  },
+  "orderItemCorridor": {
+    "cardWidth": "372px",
+    "itemRadius": "9px",
+    "itemSize": "54px",
+    "moreAreaHeight": "54px",
+    "moreAreaWidth": "78px",
+    "moreOverlayGradient": [
+      {
+        "color": "rgba(255, 255, 255, 0)",
+        "position": 0
+      },
+      {
+        "color": "rgba(255, 255, 255, 1)",
+        "position": 0.47
+      },
+      {
+        "color": "rgba(255, 255, 255, 1)",
+        "position": 1
+      }
+    ],
+    "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
+    "temperatureTagTextLineHeight": "12px"
+  },
+  "orderItem": {
+    "cardWidth": "372px",
+    "cartButtonRadius": "100px",
+    "cartButtonTextLineHeight": "18px",
+    "imageOverlay": "rgba(0, 0, 0, 0.03)",
+    "imageRadius": "9px",
+    "imageSize": "75px"
   },
   "priceEstimate": {
     "border": "#FFD6D6",
@@ -3915,6 +3974,42 @@ export const values = {
       "blur": "4px",
       "tagBg": "#808080",
       "tagBgImportant": "#FFE9EA"
+    },
+    "orderActionBar": {
+      "buttonTextLineHeight": "18px",
+      "secondaryBorder": "#CCCCCC",
+      "secondaryRadius": "100px"
+    },
+    "orderItemCorridor": {
+      "cardWidth": "372px",
+      "itemRadius": "9px",
+      "itemSize": "54px",
+      "moreAreaHeight": "54px",
+      "moreAreaWidth": "78px",
+      "moreOverlayGradient": [
+        {
+          "color": "rgba(255, 255, 255, 0)",
+          "position": 0
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 0.47
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 1
+        }
+      ],
+      "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
+      "temperatureTagTextLineHeight": "12px"
+    },
+    "orderItem": {
+      "cardWidth": "372px",
+      "cartButtonRadius": "100px",
+      "cartButtonTextLineHeight": "18px",
+      "imageOverlay": "rgba(0, 0, 0, 0.03)",
+      "imageRadius": "9px",
+      "imageSize": "75px"
     },
     "priceEstimate": {
       "border": "#FFD6D6",

@@ -118,6 +118,25 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   ],
   ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' }],
   ProfileOrderBelt: [{ match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' }],
+  OrderActionBar: [
+    {
+      // Figma「订单操作」实例里的按钮组 button 高度 30（与 ddds 一致），hit-area-min-y 把它扩到 44
+      // 后上下多出来的 7px 会落到状态标题行或同行相邻按钮——这是设计原意，不是回归。同注册
+      // allowMisses=2（5 个探针里有 2 个落在行外），且锁宽 80×44 不变。
+      match: '*',
+      allowMisses: 2,
+      reason: '按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。横向自身已 ≥80',
+    },
+  ],
+  OrderItemCorridor: [
+    {
+      // 「送达时间」/「尽快送达」右箭头按钮本身 16 高，Figma 设计；上方紧挨着标题行顶部、下方是商品泳道
+      // （54 高），热区上下扩展 44 后必然挤入两者。允许 2 个探针落在兄弟元素上。
+      match: '*',
+      allowMisses: 2,
+      reason: '顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56',
+    },
+  ],
   IngredientNutrition: [
     { match: '*', axis: 'both', reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束' },
   ],

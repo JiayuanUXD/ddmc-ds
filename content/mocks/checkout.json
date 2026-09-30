@@ -8,31 +8,13 @@
     "deliveryType": "叮咚专送"
   },
   "items": {
-    "title": "商品清单",
+    "title": "送达时间",
+    "deliveryNotice": "尽快送达（预计 18:30）",
+    "totalCount": 10,
     "items": [
-      {
-        "id": "ck1",
-        "title": "崇明生态草莓 500g 精装盒",
-        "spec": "500g/盒",
-        "image": {
-          "$asset": "cart/product-yuanqi.png"
-        },
-        "price": "29.90",
-        "originPrice": "38.00",
-        "quantity": 2,
-        "checked": true
-      },
-      {
-        "id": "ck2",
-        "title": "日日鲜冷藏鲜牛奶 950ml",
-        "spec": "950ml/瓶",
-        "image": {
-          "$asset": "cart/product-haoxian.png"
-        },
-        "price": "12.80",
-        "quantity": 1,
-        "checked": true
-      }
+      { "id": "ck1", "title": "崇明生态草莓 500g 精装盒", "image": { "$asset": "cart/product-yuanqi.png" } },
+      { "id": "ck2", "title": "日日鲜冷藏鲜牛奶 950ml", "image": { "$asset": "cart/product-haoxian.png" }, "temperatureTag": "冰鲜" },
+      { "id": "ck3", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.png" }, "temperatureTag": "常温" }
     ]
   },
   "priceEstimate": {

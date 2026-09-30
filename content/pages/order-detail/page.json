@@ -44,12 +44,30 @@
         }
       },
       {
-        "id": "cartItemGroup",
-        "type": "CartItemGroup",
+        "id": "orderActionBar",
+        "type": "OrderActionBar",
+        "props": {
+          "$mock": "order-detail.actionBar"
+        },
+        "on": {
+          "morePress": [
+            { "action": "toast", "text": "打开更多菜单" }
+          ],
+          "buttonPress": [
+            { "action": "toast", "text": "操作按钮已按下" }
+          ]
+        }
+      },
+      {
+        "id": "orderItem",
+        "type": "OrderItem",
         "props": {
           "$mock": "order-detail.items"
         },
         "on": {
+          "addToCart": [
+            { "action": "toast", "text": "已加入购物车" }
+          ],
           "itemPress": [
             {
               "action": "toast",
@@ -88,6 +106,17 @@
       "patch": {
         "orderTimeline": {
           "$mock": "order-detail.timelineCompleted"
+        },
+        "orderActionBar": {
+          "$mock": "order-detail.actionBarCompleted"
+        }
+      }
+    },
+    "pending-pay": {
+      "label": "待支付态",
+      "patch": {
+        "orderActionBar": {
+          "$mock": "order-detail.actionBarPendingPay"
         }
       }
     }

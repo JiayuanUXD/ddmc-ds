@@ -1,0 +1,97 @@
+{
+  "order-item-corridor": {
+    "card-width": {
+      "$type": "size",
+      "$value": "372px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·卡片宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma DDMC APP UI Kits「甬道商卡」(component 4470:134365) 的 designedWidth=372"
+    },
+    "item-size": {
+      "$type": "size",
+      "$value": "54px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·单图边长",
+          "provisional": true
+        }
+      },
+      "$description": "Figma DDMC APP UI Kits「甬道商卡」商品图 54×54，比 OrderItem 的 75×75 更小"
+    },
+    "item-radius": {
+      "$type": "size",
+      "$value": "9px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·商品图圆角",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 「甬道商卡」商品图 9px 圆角，与 OrderItem 共享"
+    },
+    "more-area-width": {
+      "$type": "size",
+      "$value": "78px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多区宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 「甬道商卡」右侧「共 N 件」覆盖区 77.11px 取整到 78"
+    },
+    "more-area-height": {
+      "$type": "size",
+      "$value": "54px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多区高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 「甬道商卡」右侧「共 N 件」覆盖区高与商品图一致 54px"
+    },
+    "temperature-tag-bg": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.6)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·温层标签背景",
+          "provisional": true
+        }
+      },
+      "$description": "温层标签「冰鲜/常温/冷冻」黑底半透明 rgba(0,0,0,0.6)，色板没有对应值"
+    },
+    "temperature-tag-text-line-height": {
+      "$type": "size",
+      "$value": "12px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·温层标签文字行高",
+          "provisional": true
+        }
+      },
+      "$description": "温层标签 10px 字配 12px 行高，与 type-standard-10 一致"
+    },
+    "more-overlay-gradient": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "rgba(255, 255, 255, 0)", "position": 0 },
+        { "color": "rgba(255, 255, 255, 1)", "position": 0.47 },
+        { "color": "rgba(255, 255, 255, 1)", "position": 1 }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多白渐变",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "Figma 「甬道商卡」用 SVG「透明渐变」(component 4299:128902) 实现的「共 N 件」白渐变，本路由用 CSS 渐变等价还原（horizontal 90°）"
+    }
+  }
+}

@@ -1655,6 +1655,204 @@
       }
     }
   },
+  "order-action-bar": {
+    "button-text-line-height": {
+      "$type": "size",
+      "$value": "18px",
+      "$description": "按钮文字 lineHeight:18，尺寸上不是字体的 14，但视觉上与 14px 字号配 30 高的按钮对齐",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·按钮文字行高",
+          "provisional": true,
+          "figmaPath": "order-action-bar/button-text-line-height"
+        }
+      }
+    },
+    "secondary-border": {
+      "$type": "color",
+      "$value": "#CCCCCC",
+      "$description": "ddds「订单操作」次要按钮（取消订单/追单/催单）的 0.5px 描边色，色板里没有完全对应的灰，登记成组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·次要按钮描边",
+          "provisional": true,
+          "figmaPath": "order-action-bar/secondary-border"
+        }
+      }
+    },
+    "secondary-radius": {
+      "$type": "size",
+      "$value": "100px",
+      "$description": "订单操作按钮组是 100px 椭圆圆角（Figma 按钮 Primary/Secondary 的统一圆角），与全局 radius 无关",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·按钮圆角",
+          "provisional": true,
+          "figmaPath": "order-action-bar/secondary-radius"
+        }
+      }
+    }
+  },
+  "order-item-corridor": {
+    "card-width": {
+      "$type": "size",
+      "$value": "372px",
+      "$description": "Figma DDMC APP UI Kits「甬道商卡」(component 4470:134365) 的 designedWidth=372",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·卡片宽度",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/card-width"
+        }
+      }
+    },
+    "item-radius": {
+      "$type": "size",
+      "$value": "9px",
+      "$description": "Figma 「甬道商卡」商品图 9px 圆角，与 OrderItem 共享",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·商品图圆角",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/item-radius"
+        }
+      }
+    },
+    "item-size": {
+      "$type": "size",
+      "$value": "54px",
+      "$description": "Figma DDMC APP UI Kits「甬道商卡」商品图 54×54，比 OrderItem 的 75×75 更小",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·单图边长",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/item-size"
+        }
+      }
+    },
+    "more-area-height": {
+      "$type": "size",
+      "$value": "54px",
+      "$description": "Figma 「甬道商卡」右侧「共 N 件」覆盖区高与商品图一致 54px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多区高度",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/more-area-height"
+        }
+      }
+    },
+    "more-area-width": {
+      "$type": "size",
+      "$value": "78px",
+      "$description": "Figma 「甬道商卡」右侧「共 N 件」覆盖区 77.11px 取整到 78",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多区宽度",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/more-area-width"
+        }
+      }
+    },
+    "temperature-tag-bg": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.6)",
+      "$description": "温层标签「冰鲜/常温/冷冻」黑底半透明 rgba(0,0,0,0.6)，色板没有对应值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·温层标签背景",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/temperature-tag-bg"
+        }
+      }
+    },
+    "temperature-tag-text-line-height": {
+      "$type": "size",
+      "$value": "12px",
+      "$description": "温层标签 10px 字配 12px 行高，与 type-standard-10 一致",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·温层标签文字行高",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/temperature-tag-text-line-height"
+        }
+      }
+    }
+  },
+  "order-item": {
+    "card-width": {
+      "$type": "size",
+      "$value": "372px",
+      "$description": "Figma DDMC APP UI Kits「商品卡片」(component 10204:25180) 的 designedWidth=372；与一/二级页 390 容器内边距（左右各 9）后剩余宽度一致",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·卡片宽度",
+          "provisional": true,
+          "figmaPath": "order-item/card-width"
+        }
+      }
+    },
+    "cart-button-radius": {
+      "$type": "size",
+      "$value": "100px",
+      "$description": "订单卡底部「加购物车」按钮的椭圆圆角 100px，与订单操作栏按钮共用同一圆角",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·加购按钮圆角",
+          "provisional": true,
+          "figmaPath": "order-item/cart-button-radius"
+        }
+      }
+    },
+    "cart-button-text-line-height": {
+      "$type": "size",
+      "$value": "18px",
+      "$description": "按钮文字 lineHeight:18，与订单操作栏按钮文字行高一致",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·加购按钮文字行高",
+          "provisional": true,
+          "figmaPath": "order-item/cart-button-text-line-height"
+        }
+      }
+    },
+    "image-overlay": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.03)",
+      "$description": "ddds 「商品卡片」component 10204:25180 内「叠加色」矩形（rgba(0,0,0,0.03)），用于让退色产品照不出戏，色板没有对应值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·商品图叠加色",
+          "provisional": true,
+          "figmaPath": "order-item/image-overlay"
+        }
+      }
+    },
+    "image-radius": {
+      "$type": "size",
+      "$value": "9px",
+      "$description": "ddds 「商品卡片」component 10204:25180 内商品图 9px 圆角，不是全局 radius-9，是 Figma 切图半径",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·商品图圆角",
+          "provisional": true,
+          "figmaPath": "order-item/image-radius"
+        }
+      }
+    },
+    "image-size": {
+      "$type": "size",
+      "$value": "75px",
+      "$description": "ddds 「商品卡片」component 10204:25180 内商品图 75×75，比 CartItemGroup 的 72 多 3px，是 Figma 专属值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·商品图边长",
+          "provisional": true,
+          "figmaPath": "order-item/image-size"
+        }
+      }
+    }
+  },
   "price-estimate": {
     "border": {
       "$type": "color",
