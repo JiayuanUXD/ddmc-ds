@@ -17,7 +17,7 @@
 
 ## 核心组件与楼层清单
 
-ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 34 个楼层与模板，7 个完整业务页面配置。
+ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 37 个楼层与模板，7 个完整业务页面配置。
 
 **ui 层 stable（21）**：徽标 Badge、购物车按钮 CartButton、弹窗 Dialog、疯抢价标签 FrenzyPriceTag、输入框 Input、键盘 Keyboard、定位 LocationBar、菜单 Menu、通知条 NoticeBar、页内提示 Notification、价格文字标签 PriceTextTag、商品图标签 ProductImageTag、加减号 QuantityControl、分段筛选器 SegmentedFilter、选择按钮 SelectButton、步进器 Stepper、开关 Switch、底部导航 TabBar、选项卡 Tabs、标签 Tag、多行输入 TextArea。
 
