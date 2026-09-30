@@ -8,6 +8,7 @@ import { useLocation } from 'react-router'
 import { useSearchLauncher } from '../search/useSearchLauncher.js'
 import { useDocumentTitle } from './document-title.js'
 import { Drawer } from './Drawer.js'
+import { NOTICES_HREF } from './notices.js'
 import { sectionOf } from './sections.js'
 import { Sidebar } from './Sidebar.js'
 import { Toc } from './Toc.js'
@@ -57,6 +58,12 @@ export function Shell({ children }: ShellProps) {
         </main>
         {showToc && <Toc />}
       </div>
+      {/* 页脚：只有一个指向第三方许可声明的链接（构建时生成，见 scripts/third-party-notices.ts）。新标签页打开，它是一份纯文本文件 */}
+      <footer className="docs-footer">
+        <a className="docs-footer-link docs-text-nav" href={NOTICES_HREF} target="_blank" rel="noreferrer">
+          第三方许可声明
+        </a>
+      </footer>
       {!wide && hasSidebar && drawerOpen && (
         <Drawer onClose={closeDrawer}>
           <Sidebar onNavigate={closeDrawer} />

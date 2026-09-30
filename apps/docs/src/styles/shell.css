@@ -94,6 +94,24 @@
   padding: 0 var(--space-20);
 }
 
+/* 页脚（F2 修复轮 1）：只有一个指向第三方许可声明的链接，与 .docs-layout 同宽（容器最大宽度，左右各 20），在正文与本页目录的下面，居中：
+ * 有的栏目有左侧目录、有的没有（首页），正文起点不同，居中不用跟着对齐。文字是次级色，悬停变正文色，与目录项、栏目标签的悬停反馈一致 */
+.docs-footer {
+  box-sizing: content-box;
+  max-width: var(--docs-container-max-width);
+  margin: 0 auto;
+  padding: var(--space-32) var(--space-20) var(--space-24);
+  text-align: center;
+}
+
+.docs-footer-link {
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-footer-link:hover {
+  color: var(--docs-color-fg);
+}
+
 /* 左侧目录：HeroUI 实测宽 220、内边距上 16 左 12；分组标题左内边距 8、上间距 16；条目高 36、内边距 8、圆角 12、条目间距 2 */
 .docs-sidebar {
   position: sticky;
@@ -302,6 +320,11 @@
 [data-compact] .docs-header-inner,
 [data-compact] .docs-layout {
   padding: 0 var(--space-16);
+}
+
+[data-compact] .docs-footer {
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
 }
 
 [data-compact] .docs-header-row {
