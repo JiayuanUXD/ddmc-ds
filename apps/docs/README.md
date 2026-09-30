@@ -39,7 +39,7 @@
   链接指向它；开发服务器不生成这份文件，开发时点链接是 404。
 - `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
   预算数字不要改，超了先查是什么混进了首屏。组件页的「设计变量」一节读 `dist-manifest/`（git 忽略的构建产物），浏览器测试开始前
-  由 `test/global-setup.ts` 补上（两份清单都在就不动；缺了就跑 `pnpm manifest` 背后的同一个脚本），干净检出上不用先 `pnpm manifest`。
+  由 `test/global-setup.ts` 每次都重新生成（跑 `pnpm manifest` 背后的同一个脚本，约 0.3 秒，写到临时目录再原子地换过去），干净检出上不用先 `pnpm manifest`，旧清单也不会被沿用。
 
 ## 部署 `dist/` 时的注意事项
 

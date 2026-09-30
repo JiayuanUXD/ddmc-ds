@@ -2,15 +2,16 @@
 //
 // 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）。干净检出里没有它，组件页那一节只有一句提示，
 // component-page.test.tsx 里「在 Button 点『设计变量』…后退回到 #tokens」的用例因为页面下方内容太少、滚不到顶部栏下沿而失败。
-// 现在 "browser" project 有一个 globalSetup，用例开始前缺清单就补上。这里守住：补清单的函数做对了事、并且真的接进了 "browser" project。
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+// 现在 "browser" project 有一个 globalSetup，用例开始前重新生成清单（F2 修复轮 1 评审 M4：原来只查文件在不在，旧的、被截断的清单也照单全收；现在每次都重新生成，
+// 写到临时目录再原子地换过去，失败时已有的清单原样留着）。这里守住：生成的函数做对了事、并且真的接进了 "browser" project。
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { PluginOption } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
 import vitestConfig from '../vitest.config.js'
-import { ensureManifest, missingManifestFiles, REQUIRED_MANIFEST_FILES } from './global-setup.js'
+import { generateManifest, missingManifestFiles, REQUIRED_MANIFEST_FILES } from './global-setup.js'
 
 const SETUP_FILE = fileURLToPath(new URL('./global-setup.ts', import.meta.url))
 
@@ -45,10 +46,10 @@ describe('missingManifestFiles', () => {
   })
 })
 
-describe('ensureManifest', () => {
-  it('缺清单：跑 pnpm manifest 背后的同一个脚本，生成组件与楼层两份清单（有内容，条目带「用到的设计变量」）', () => {
-    const outDir = join(tempDir(), 'dist-manifest') // 输出目录本身也还不存在
-    expect(ensureManifest(outDir), '生成了').toBe(true)
+describe('generateManifest：每次都重新生成', () => {
+  it('缺清单：跑 pnpm manifest 背后的同一个脚本，生成组件与楼层两份清单（有内容，条目带「用到的设计变量」）；输出目录本身还不存在也行', () => {
+    const outDir = join(tempDir(), 'dist-manifest')
+    generateManifest(outDir)
     expect(missingManifestFiles(outDir)).toEqual([])
     for (const name of REQUIRED_MANIFEST_FILES) {
       const entries = JSON.parse(readFileSync(join(outDir, name), 'utf8')) as { name: string; tokens: unknown[] }[]
@@ -57,14 +58,33 @@ describe('ensureManifest', () => {
     }
   }, 60_000)
 
-  it('清单都在：什么也不做，不覆盖已有的文件（手动生成的、别处放进来的都保持原样）', () => {
+  // F2 评审 M4：原来两份文件在就什么也不做，拉了新代码之后留着的旧清单、中途中断的 pnpm manifest 留下的半截文件都被照单全收
+  it('清单都在但是旧的、手工放的、被截断的：每次都被换成最新生成的', () => {
     const outDir = tempDir()
-    mkdirSync(outDir, { recursive: true })
-    for (const name of REQUIRED_MANIFEST_FILES) writeFileSync(join(outDir, name), '["手工放进来的"]')
-    const before = REQUIRED_MANIFEST_FILES.map((name) => statSync(join(outDir, name)).mtimeMs)
-    expect(ensureManifest(outDir), '没有生成').toBe(false)
-    expect(REQUIRED_MANIFEST_FILES.map((name) => readFileSync(join(outDir, name), 'utf8'))).toEqual(['["手工放进来的"]', '["手工放进来的"]'])
-    expect(REQUIRED_MANIFEST_FILES.map((name) => statSync(join(outDir, name)).mtimeMs)).toEqual(before)
+    writeFileSync(join(outDir, 'components.json'), '["手工放进来的"]')
+    writeFileSync(join(outDir, 'blocks.json'), '{"truncated": ')
+    generateManifest(outDir)
+    for (const name of REQUIRED_MANIFEST_FILES) {
+      const entries = JSON.parse(readFileSync(join(outDir, name), 'utf8')) as unknown[]
+      expect(entries.length, `${name} 被重新生成`).toBeGreaterThan(10)
+    }
+  }, 60_000)
+
+  it('生成成功后输出目录里只有脚本产出的四份清单，没有留下临时目录', () => {
+    const outDir = tempDir()
+    generateManifest(outDir)
+    expect(readdirSync(outDir).sort()).toEqual(['blocks.json', 'components.json', 'pages.json', 'tokens.json'])
+  }, 60_000)
+
+  it('生成失败：已有的清单原样留着，不留临时目录，报错带着脚本的输出', () => {
+    const outDir = tempDir()
+    for (const name of REQUIRED_MANIFEST_FILES) writeFileSync(join(outDir, name), '["旧的"]')
+    const failing = join(tempDir(), 'fail.mjs')
+    writeFileSync(failing, "console.error('boom from script'); process.exit(3)\n")
+    expect(() => generateManifest(outDir, { script: failing })).toThrow(/boom from script/)
+    expect(() => generateManifest(outDir, { script: failing })).toThrow(/已有的清单没有动/)
+    expect(REQUIRED_MANIFEST_FILES.map((name) => readFileSync(join(outDir, name), 'utf8'))).toEqual(['["旧的"]', '["旧的"]'])
+    expect(readdirSync(outDir).sort()).toEqual([...REQUIRED_MANIFEST_FILES].sort())
   })
 })
 
