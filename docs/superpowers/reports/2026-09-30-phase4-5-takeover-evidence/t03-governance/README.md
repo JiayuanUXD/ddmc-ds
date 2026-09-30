@@ -55,7 +55,29 @@
 
 ## 5. 门禁（`gates/`，P1 中与本任务相关的部分）
 
-提交后按 P2 在干净检出上跑，日志与 `commit.txt` 在随后的证据提交里补上。提交前在工作树里跑过同样的一组（g1、g2、g2b、g3、g4、g5、g10、g11），日志没有入库。
+按 P2 取 `2af8ec3`（T3 主提交）的干净检出：本工作树打 bundle 后克隆到会话 scratchpad，用 `../scripts/p1-gates.sh` 跑 P1 全套（含 g2b），跑完已删除克隆与 bundle。被验证的提交号在 `commit.txt`，摘要在 `gates/summary.md`（`../scripts/p1-summary.mjs` 的输出）。
+
+| 门禁 | 结果 |
+|---|---|
+| g0 install | exit 0 |
+| g1 tokens:build | exit 0；g01b：只有 `tokens.json`、`tokens-lite.json` 的时间戳变化 |
+| g2 typecheck | exit 0 |
+| g2b manifest | exit 0；821 个设计变量、49 个组件、37 个楼层/骨架、7 个页面 |
+| g3 test | exit 0；179 个测试文件 / 5842 个用例，失败 0 |
+| g4 lint:tokens | 494 个文件，exit 0 |
+| g5 check:pages | 7 页，exit 0 |
+| g6 manifest | exit 0 |
+| g7 export product-detail | 968 KB |
+| g8 export | cart 837、category 1526、checkout 795、home 2130、order-detail 803、product-detail 968、profile 669 KB，都不超过 2253 KB |
+| g9 docs:build | exit 0 |
+| g10 governance p0–p5 | exit 1/1/1/1/0/1：p0 1 条待确认 + 2 条代为决定，p1 3 条，p2 5 + 20 条，p3 6 条，p4 没有，p5 1 条（`rules.p3r9Residual`，正是 `seeds-phase5.ts` 里唯一没决定的项）；没有「内容已经漂移」「尚未写入阶段」 |
+| g11 coverage | 99.5%（1810/1819）；g11b：只有时间戳变化 |
+| g12 git status | 空 |
+| g12b 失败截图 | 没有 |
+
+与 T2 修复轮 1 的全量（178 / 5777，`../t02-device/fix1/17-test-all.log`）相比，g3 多 1 个文件、65 个用例：governance 81 → 93（新建 `seeds-phase5.test.ts` 9 条，`pending.test.ts` +2，`cli.test.ts` +1），structure 1207 → 1260（状态守卫 biz 14+1、blocks 37+1）。g4 多 1 个文件，是新文件 `tools/governance/src/seeds-phase5.ts`（lint 的 values 导入检查覆盖 `tools/**`）。g10 的 p5 由「没有待确认项」变为 1 条。
+
+提交前在工作树里跑过其中的 g1、g2、g2b、g3、g4、g5、g10、g11，结果相同，日志没有入库。
 
 ## 6. 文件
 

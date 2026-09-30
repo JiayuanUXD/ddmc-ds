@@ -1,0 +1,10 @@
+# 命令：git status --short（之前先 git restore 只有时间戳变化的文件）
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t03（提交 2af8ec3）
+# 开始：2026-10-01 00:17:46 CST
+# git restore -- governance/census/2026-09-26-proxy-5/coverage.json
+# git restore -- governance/census/2026-09-26-proxy-5/coverage.md
+# git restore -- packages/tokens/dist/tokens-lite.json
+# git restore -- packages/tokens/dist/tokens.json
+# git status --short 输出为空
+# 结束：2026-10-01 00:17:46 CST
+exit=0
