@@ -39,20 +39,20 @@
         "on": {
           "avatarPress": [
             {
-              "action": "toast",
-              "text": "进入个人信息设置"
+              "action": "openOverlay",
+              "overlay": "memberBenefits"
             }
           ],
           "settingsPress": [
             {
-              "action": "toast",
-              "text": "进入系统设置"
+              "action": "openOverlay",
+              "overlay": "settingsPanel"
             }
           ],
           "memberCardPress": [
             {
-              "action": "toast",
-              "text": "进入会员特权中心"
+              "action": "openOverlay",
+              "overlay": "memberUpgrade"
             }
           ]
         }
@@ -106,6 +106,80 @@
         "profileHeader": {
           "$mock": "profile.headerRegular"
         }
+      }
+    }
+  },
+  "overlays": {
+    "memberBenefits": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "会员特权",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "memberBenefitsFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持查看会员特权详情",
+                "answer": "示例页面展示会员入口；真实实现需要特权清单与权益落地。"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "settingsPanel": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "设置",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "settingsFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持设置面板",
+                "answer": "示例页面展示设置入口；真实实现需要完整的设置项分组与持久化。"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "memberUpgrade": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "升级会员",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "memberUpgradeFaq",
+            "type": "Faq",
+            "props": {
+              "totalCount": 1,
+              "faq": {
+                "question": "本演示暂不支持会员升级流程",
+                "answer": "示例页面展示会员升级入口；真实实现需要支付与会员服务接入。"
+              }
+            }
+          }
+        ]
       }
     }
   }

@@ -59,16 +59,16 @@ export function AddToCartBar({
   return (
     <div {...markers} className={['flex w-full items-center gap-24 bg-card py-6 pl-16 pr-9', className].filter(Boolean).join(' ')} style={barStyle}>
       <div className="flex shrink-0 items-center gap-18">
-        <OptionalPressable aria-label="购物车" onPress={onCart} className="relative flex">
+        <OptionalPressable aria-label="购物车" onPress={onCart} className="hit-area-min-s relative flex">
           <Icon name="Cart" size={24} className="icon-primary" />
           {badge != null && (
             <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -right-6 -top-6" />
           )}
         </OptionalPressable>
-        <OptionalPressable aria-label="收藏" onPress={onFavorite} className="flex">
+        <OptionalPressable aria-label="收藏" onPress={onFavorite} className="hit-area-min-y relative flex">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />
         </OptionalPressable>
-        <OptionalPressable aria-label="AI助手" onPress={onAssistant} className="relative flex">
+        <OptionalPressable aria-label="AI助手" onPress={onAssistant} className="hit-area-min-e relative flex">
           <img src={aiIcon} alt="" className="size-24" />
           <span className="absolute left-9 -top-8 whitespace-nowrap bg-status-error px-3 py-2 text-inverse" style={aiBadgeStyle}>
             AI助手

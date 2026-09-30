@@ -1,0 +1,37 @@
+{
+  "order-action-bar": {
+    "secondary-border": {
+      "$type": "color",
+      "$value": "#CCCCCC",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·次要按钮描边",
+          "provisional": true
+        }
+      },
+      "$description": "ddds「订单操作」次要按钮（取消订单/追单/催单）的 0.5px 描边色，色板里没有完全对应的灰，登记成组件值"
+    },
+    "secondary-radius": {
+      "$type": "size",
+      "$value": "100px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·按钮圆角",
+          "provisional": true
+        }
+      },
+      "$description": "订单操作按钮组是 100px 椭圆圆角（Figma 按钮 Primary/Secondary 的统一圆角），与全局 radius 无关"
+    },
+    "button-text-line-height": {
+      "$type": "size",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作栏·按钮文字行高",
+          "provisional": true
+        }
+      },
+      "$description": "按钮文字 lineHeight:18，尺寸上不是字体的 14，但视觉上与 14px 字号配 30 高的按钮对齐"
+    }
+  }
+}

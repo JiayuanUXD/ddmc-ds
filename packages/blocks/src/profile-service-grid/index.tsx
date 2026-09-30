@@ -40,7 +40,7 @@ export const profileServiceGridBlock = defineBlock({
             <OptionalPressable
               key={item.id}
               onPress={onItemPress && (() => onItemPress({ id: item.id, label: item.label }))}
-              className="hit-area-min flex flex-col items-center justify-center cursor-pointer bg-transparent p-0"
+              className="hit-area-min relative flex flex-col items-center justify-center cursor-pointer bg-transparent p-0"
               style={{ gap: vars.space['4'] }}
             >
               <Icon name={item.icon as IconName} size={24} className="text-primary" />

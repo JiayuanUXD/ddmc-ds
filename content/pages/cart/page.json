@@ -114,6 +114,14 @@
     ]
   },
   "states": {
+    "expired": {
+      "label": "含失效商品",
+      "patch": {
+        "cartItemGroup": {
+          "$mock": "cart.itemGroupExpired"
+        }
+      }
+    },
     "empty": {
       "label": "购物车空态",
       "vars": {

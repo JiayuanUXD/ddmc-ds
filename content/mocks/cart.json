@@ -34,6 +34,24 @@
         "quantity": 1,
         "checked": true
       }
+    ]
+  },
+  "itemGroupExpired": {
+    "title": "自营生鲜",
+    "items": [
+      {
+        "id": "c1",
+        "title": "崇明生态草莓 500g 精装盒",
+        "spec": "500g/盒",
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
+        "price": "29.90",
+        "originPrice": "38.00",
+        "quantity": 2,
+        "checked": true,
+        "benefitTag": "直降¥8.1"
+      }
     ],
     "expiredItems": [
       {

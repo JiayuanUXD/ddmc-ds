@@ -1,0 +1,303 @@
+import { describe, expect, it } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { blocks, contracts, demoBlockContext, templateContracts } from '../../src/index.js'
+
+// 触控热区守卫（阶段 4–5 修复波 Track 3，评审 C4 第 3 条 + CONVENTIONS §8）：
+// 楼层里每一个可交互目标，只要它自己渲染出来的盒子在任一维度小于 `--size-touch-min`（44px），
+// 就必须通过 `hit-area-*` 把命中盒扩到 44×44。
+//
+// 判定按 CONVENTIONS §8.2：**用 `document.elementFromPoint` 探针真实的命中元素**，不看
+// `getBoundingClientRect()`（`::before` 是脱离文档流的生成内容，量不出探出去的热区）。探针同时暴露
+// 两件事：热区被祖先裁掉了（§8.4）、热区落到了另一个元素上（§8.3 的"相邻目标不重叠"）。
+//
+// 期望命中盒的几何与 `packages/ui/src/styles.css` 的四个 `hit-area-*` 一一对应：
+//   hit-area-min    四周对称扩展（尺寸 = `::before` 的计算宽高）
+//   hit-area-min-y  纵向对称扩展，横向保持宿主自身宽度
+//   hit-area-min-e  纵向对称扩展，横向左缘钉死在宿主左缘、往右扩
+//   hit-area-min-s  纵向对称扩展，横向右缘钉死在宿主右缘、往左扩
+// 没有挂任何工具类的元素，它的命中盒就是它自己的 border box（不探针：圆角控件的 border box 四角
+// 本来就在圆角之外，拿四角去探针必然探到父元素，那是方法用错了，不是热区有问题）。
+//
+// 已知例外（WCAG 2.5.5 的 Inline 例外，以及"两侧都被相邻可交互目标/裁切祖先约束、扩不出 44px"
+// 的场景）登记在 `TOUCH_EXCEPTIONS`：每条写明允许哪条轴不足 44px、约束来自哪里。CONVENTIONS §8.4
+// 明确允许这种"具体案例具体判断"，对应楼层的 `rules.md` 里有更完整的说明。
+
+const TEMPLATE_CONTRACT_NAMES = new Set(Object.values(templateContracts).map((t) => t.name))
+const blockContracts = contracts.filter((c) => !TEMPLATE_CONTRACT_NAMES.has(c.name))
+
+const INTERACTIVE_SELECTOR =
+  'button, a[href], input, select, textarea, [role="radio"], [role="tab"], [role="switch"], [role="button"], [tabindex]:not([tabindex="-1"])'
+
+interface Exception {
+  /** 命中盒的 aria-label / 文本里包含这个子串就认为命中该例外；`'*'` 表示该楼层里所有目标 */
+  match: string
+  /** 允许哪条轴不足 44px */
+  axis?: 'width' | 'height' | 'both'
+  /** 允许有几个探针落在别人身上（默认 0；用于"只被裁掉一角"的场景） */
+  allowMisses?: number
+  /** 约束来自哪里 */
+  reason: string
+}
+
+const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
+  ProductGallery: [{ match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' }],
+  ProductSummary: [
+    {
+      match: '*',
+      axis: 'height',
+      reason: '规格胶囊在 overflow-x-auto 行里，腰封「有机汇」在 overflow-hidden 的 52px 腰封内且被上叠的信息卡盖住下沿，纵向都扩不到 44px（§8.4）。横向已超过 44px',
+    },
+  ],
+  BottomActionBar: [
+    {
+      match: '收藏',
+      axis: 'width',
+      reason: '三个图标入口相邻（gap 18px）。购物车只往左扩、AI 助手只往右扩，中间的收藏横向两侧都被挡住，视觉 24×24，纵向已扩到 44（§8.3）',
+    },
+  ],
+  ReviewArea: [
+    { match: '*', axis: 'height', reason: '标题行下面是标签滚动行、标签行本身又被祖先 overflow-x-auto 纵向裁剪（§8.3/§8.4）' },
+  ],
+  HomeFeatures: [
+    {
+      match: '天天赢免单',
+      axis: 'height',
+      reason: '活动入口视觉高 18px，与下面的功能胶囊只隔 space.8，纵向扩展会压到相邻目标（§8.3）。横向 71px 已达标',
+    },
+  ],
+  ProductWaterfall: [
+    { match: '加入购物车', allowMisses: 1, reason: '商品卡的 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），有效命中盒 ≈ 44×44 缺一角' },
+  ],
+  CategoryHeader: [
+    {
+      match: '请输入商品名称',
+      axis: 'height',
+      reason: '搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
+    },
+  ],
+  CategoryView: [
+    {
+      match: '全部',
+      axis: 'both',
+      reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）',
+    },
+    {
+      match: '崇明好菜',
+      axis: 'height',
+      reason: '同上，胶囊视觉高 24px，横向已超过 44px',
+    },
+    {
+      match: '绿叶蔬菜',
+      axis: 'height',
+      reason: '同上',
+    },
+    {
+      match: '根茎菌菇',
+      axis: 'height',
+      reason: '同上',
+    },
+    {
+      match: '综合',
+      axis: 'width',
+      reason: '排序文字间距 space.16，横向扩到 44px 会互相重叠。纵向已用 hit-area-min-y 扩到 44（§8.3）',
+    },
+    { match: '销量', axis: 'width', reason: '同上' },
+    { match: '价格', axis: 'width', reason: '同上' },
+  ],
+  HomeHeader: [
+    {
+      match: '收货地址',
+      allowMisses: 1,
+      reason: '定位栏与下方搜索栏只隔 space.9，热区下沿有 1 个探针落在搜索按钮上（§8.3）',
+    },
+    {
+      match: '消息',
+      allowMisses: 3,
+      reason: '消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）',
+    },
+  ],
+  ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' }],
+  ProfileOrderBelt: [{ match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' }],
+  OrderActionBar: [
+    {
+      // Figma「订单操作」实例里的按钮组 button 高度 30（与 ddds 一致），hit-area-min-y 把它扩到 44
+      // 后上下多出来的 7px 会落到状态标题行或同行相邻按钮——这是设计原意，不是回归。同注册
+      // allowMisses=2（5 个探针里有 2 个落在行外），且锁宽 80×44 不变。
+      match: '*',
+      allowMisses: 2,
+      reason: '按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。横向自身已 ≥80',
+    },
+  ],
+  OrderItemCorridor: [
+    {
+      // 「送达时间」/「尽快送达」右箭头按钮本身 16 高，Figma 设计；上方紧挨着标题行顶部、下方是商品泳道
+      // （54 高），热区上下扩展 44 后必然挤入两者。允许 2 个探针落在兄弟元素上。
+      match: '*',
+      allowMisses: 2,
+      reason: '顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56',
+    },
+  ],
+  IngredientNutrition: [
+    { match: '*', axis: 'both', reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束' },
+  ],
+}
+
+const HIT_AREA_CLASSES = ['hit-area-min-y', 'hit-area-min-e', 'hit-area-min-s', 'hit-area-min']
+
+function hitAreaClass(el: Element): string | undefined {
+  const cls = el.getAttribute('class') ?? ''
+  return HIT_AREA_CLASSES.find((name) => cls.includes(name))
+}
+
+function touchMin(): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--size-touch-min')
+  const parsed = Number.parseFloat(raw)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 44
+}
+
+interface Box {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+interface Measured {
+  box: Box
+  hitClass: string | undefined
+  pseudoSize: string
+  staticHost: boolean
+  /** 需要探针吗（挂了工具类的才有探针意义） */
+  probe: boolean
+}
+
+/** 期望命中盒：按宿主实际挂的类 + `::before` 的计算宽高算出来（与 styles.css 的几何一致）。 */
+function measure(el: Element): Measured {
+  const rect = el.getBoundingClientRect()
+  const hitClass = hitAreaClass(el)
+  const before = getComputedStyle(el, '::before')
+  const hasPseudo = before.content !== 'none' && before.content !== 'normal' && before.content !== ''
+  const pseudoSize = `${Math.round(Number.parseFloat(before.width))}×${Math.round(Number.parseFloat(before.height))}`
+  const staticHost = hitClass !== undefined && getComputedStyle(el).position === 'static'
+  if (!hitClass || !hasPseudo) {
+    return {
+      box: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom },
+      hitClass,
+      pseudoSize: hasPseudo ? pseudoSize : '无',
+      staticHost,
+      probe: false,
+    }
+  }
+  const w = Number.parseFloat(before.width)
+  const h = Number.parseFloat(before.height)
+  const cx = rect.left + rect.width / 2
+  const cy = rect.top + rect.height / 2
+  if (hitClass === 'hit-area-min-y') {
+    return { box: { left: rect.left, top: cy - h / 2, right: rect.right, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+  }
+  if (hitClass === 'hit-area-min-e') {
+    return { box: { left: rect.left, top: cy - h / 2, right: rect.left + w, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+  }
+  if (hitClass === 'hit-area-min-s') {
+    return { box: { left: rect.right - w, top: cy - h / 2, right: rect.right, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+  }
+  return { box: { left: cx - w / 2, top: cy - h / 2, right: cx + w / 2, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+}
+
+function probesOf(box: Box): Array<[number, number]> {
+  const inset = 1
+  const points: Array<[number, number]> = [
+    [box.left + inset, box.top + inset],
+    [box.right - inset, box.top + inset],
+    [box.left + inset, box.bottom - inset],
+    [box.right - inset, box.bottom - inset],
+    [(box.left + box.right) / 2, (box.top + box.bottom) / 2],
+  ]
+  return points.filter((point): point is [number, number] => {
+    const [x, y] = point
+    return x >= 0 && y >= 0 && x <= window.innerWidth && y <= window.innerHeight
+  })
+}
+
+interface Offender {
+  tag: string
+  label: string
+  rect: string
+  hitClass: string
+  pseudoSize: string
+  short: string
+  misses: number
+  blockedBy: string
+}
+
+describe('楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8）', () => {
+  for (const contract of blockContracts) {
+    it(`${contract.name}：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记`, async () => {
+      const block = blocks[contract.name]!
+      const parsed = block.props.safeParse(contract.variants?.[0]?.props ?? {})
+      expect(parsed.success, `${contract.name} 第一个变体的 props 不过 schema`).toBe(true)
+      if (!parsed.success) return
+
+      // demoBlockContext 让每个事件都有绑定（控件因此都渲染成可交互形态），
+      // 否则"没有回调就渲染成不可交互元素"的控件会被误判成"热区不够"。
+      const screen = await render(block.render(parsed.data, demoBlockContext(`${contract.name}-touch`)))
+      const min = touchMin()
+      const exceptions = TOUCH_EXCEPTIONS[contract.name] ?? []
+      const offenders: Offender[] = []
+
+      for (const el of screen.container.querySelectorAll(INTERACTIVE_SELECTOR)) {
+        if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') continue
+        // 先把目标滚进视口再量、再探针：楼层动辄几百像素高，渲染在页面下方时四角会落在视口外，
+        // `elementFromPoint` 对视口外的点返回 null，会被误判成"没命中自己"。
+        el.scrollIntoView({ block: 'center', inline: 'nearest' })
+        const rect = el.getBoundingClientRect()
+        if (rect.width === 0 && rect.height === 0) continue
+        const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)
+        const m = measure(el)
+        const width = m.box.right - m.box.left
+        const height = m.box.bottom - m.box.top
+        const matching = exceptions.filter((e) => e.match === '*' || label.includes(e.match))
+        const allows = (axis: 'width' | 'height') => matching.some((e) => e.axis === axis || e.axis === 'both')
+        const short: string[] = []
+        if (width < min - 0.5 && !allows('width')) short.push(`宽 ${Math.round(width)}<${min}`)
+        if (height < min - 0.5 && !allows('height')) short.push(`高 ${Math.round(height)}<${min}`)
+
+        const probes = m.probe ? probesOf(m.box) : []
+        const misses = probes.filter(([x, y]) => {
+          const hit = document.elementFromPoint(x, y)
+          // 落在页面背景（html/body）上不算被别人抢走：楼层是单独渲染的，热区探出楼层边界时
+          // 外面就是空白页面，真实页面里那里会有别的内容，但不会有"另一个可交互目标"。
+          if (hit === document.documentElement || hit === document.body) return false
+          return !hit || !(el === hit || el.contains(hit))
+        })
+        const allowedMisses = matching.reduce((max, e) => Math.max(max, e.allowMisses ?? 0), 0)
+        if (!m.staticHost && short.length === 0 && misses.length <= allowedMisses) continue
+
+        const blocked = misses.length > 0 ? document.elementFromPoint(misses[0]![0], misses[0]![1]) : null
+        offenders.push({
+          tag: el.tagName.toLowerCase(),
+          label,
+          rect: `${Math.round(rect.width)}×${Math.round(rect.height)}`,
+          hitClass: m.hitClass ?? '无',
+          pseudoSize: m.pseudoSize,
+          short: m.staticHost ? '宿主不是定位元素（::before 的 100% 解析到了别的祖先）' : short.join('、'),
+          misses: misses.length,
+          blockedBy: blocked ? `<${blocked.tagName.toLowerCase()}>${(blocked.textContent ?? '').trim().slice(0, 12)}` : '',
+        })
+      }
+
+      expect(
+        offenders,
+        `${contract.name} 的可交互目标命中盒不达标：` +
+          offenders
+            .map(
+              (o) =>
+                `<${o.tag}>「${o.label}」自身 ${o.rect}，${o.hitClass}（::before ${o.pseudoSize}）` +
+                (o.short ? `，${o.short}` : '') +
+                (o.misses > 0 ? `，${o.misses}/5 个探针没落在自己身上（那里是 ${o.blockedBy}）` : ''),
+            )
+            .join(' | '),
+      ).toEqual([])
+    })
+  }
+})

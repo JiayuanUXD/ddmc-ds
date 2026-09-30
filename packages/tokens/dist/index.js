@@ -359,25 +359,6 @@ export const vars = {
     "height": "var(--mind-belt-height)"
   },
   "moduleTitle": {
-    "frenzyCharFengHeight": "var(--module-title-frenzy-char-feng-height)",
-    "frenzyCharFengLeft": "var(--module-title-frenzy-char-feng-left)",
-    "frenzyCharFengTop": "var(--module-title-frenzy-char-feng-top)",
-    "frenzyCharFengWidth": "var(--module-title-frenzy-char-feng-width)",
-    "frenzyCharJinHeight": "var(--module-title-frenzy-char-jin-height)",
-    "frenzyCharJinTop": "var(--module-title-frenzy-char-jin-top)",
-    "frenzyCharJinWidth": "var(--module-title-frenzy-char-jin-width)",
-    "frenzyCharQiangHeight": "var(--module-title-frenzy-char-qiang-height)",
-    "frenzyCharQiangLeft": "var(--module-title-frenzy-char-qiang-left)",
-    "frenzyCharQiangTop": "var(--module-title-frenzy-char-qiang-top)",
-    "frenzyCharQiangWidth": "var(--module-title-frenzy-char-qiang-width)",
-    "frenzyCharRiHeight": "var(--module-title-frenzy-char-ri-height)",
-    "frenzyCharRiLeft": "var(--module-title-frenzy-char-ri-left)",
-    "frenzyCharRiTop": "var(--module-title-frenzy-char-ri-top)",
-    "frenzyCharRiWidth": "var(--module-title-frenzy-char-ri-width)",
-    "frenzyFlameHeight": "var(--module-title-frenzy-flame-height)",
-    "frenzyFlameLeft": "var(--module-title-frenzy-flame-left)",
-    "frenzyFlameTop": "var(--module-title-frenzy-flame-top)",
-    "frenzyFlameWidth": "var(--module-title-frenzy-flame-width)",
     "frenzyHeight": "var(--module-title-frenzy-height)",
     "frenzyWidth": "var(--module-title-frenzy-width)"
   },
@@ -415,6 +396,29 @@ export const vars = {
     "disabled": "var(--opacity-disabled)",
     "mask": "var(--opacity-mask)",
     "pressed": "var(--opacity-pressed)"
+  },
+  "orderActionBar": {
+    "buttonTextLineHeight": "var(--order-action-bar-button-text-line-height)",
+    "secondaryBorder": "var(--order-action-bar-secondary-border)",
+    "secondaryRadius": "var(--order-action-bar-secondary-radius)"
+  },
+  "orderItemCorridor": {
+    "cardWidth": "var(--order-item-corridor-card-width)",
+    "itemRadius": "var(--order-item-corridor-item-radius)",
+    "itemSize": "var(--order-item-corridor-item-size)",
+    "moreAreaHeight": "var(--order-item-corridor-more-area-height)",
+    "moreAreaWidth": "var(--order-item-corridor-more-area-width)",
+    "moreOverlayGradient": "var(--order-item-corridor-more-overlay-gradient)",
+    "temperatureTagBg": "var(--order-item-corridor-temperature-tag-bg)",
+    "temperatureTagTextLineHeight": "var(--order-item-corridor-temperature-tag-text-line-height)"
+  },
+  "orderItem": {
+    "cardWidth": "var(--order-item-card-width)",
+    "cartButtonRadius": "var(--order-item-cart-button-radius)",
+    "cartButtonTextLineHeight": "var(--order-item-cart-button-text-line-height)",
+    "imageOverlay": "var(--order-item-image-overlay)",
+    "imageRadius": "var(--order-item-image-radius)",
+    "imageSize": "var(--order-item-image-size)"
   },
   "priceEstimate": {
     "border": "var(--price-estimate-border)",
@@ -455,6 +459,8 @@ export const vars = {
     "promoTextBorder": "var(--product-card-promo-text-border)",
     "rankBadgeCharText": "var(--product-card-rank-badge-char-text)",
     "rankBannerBg": "var(--product-card-rank-banner-bg)",
+    "rankTagBg": "var(--product-card-rank-tag-bg)",
+    "rankTagText": "var(--product-card-rank-tag-text)",
     "rankTopWidth": "var(--product-card-rank-top-width)",
     "singleColImageSize": "var(--product-card-single-col-image-size)",
     "swimlaneImageSize": "var(--product-card-swimlane-image-size)",
@@ -542,18 +548,7 @@ export const vars = {
     "cardBgGradient1": "var(--quality-traceability-card-bg-gradient-1)",
     "cardBgGradient2": "var(--quality-traceability-card-bg-gradient-2)",
     "cardBorderColor": "var(--quality-traceability-card-border-color)",
-    "shieldBodyHeight": "var(--quality-traceability-shield-body-height)",
-    "shieldBodyLeft": "var(--quality-traceability-shield-body-left)",
-    "shieldBodyTop": "var(--quality-traceability-shield-body-top)",
-    "shieldBodyWidth": "var(--quality-traceability-shield-body-width)",
-    "shieldCheckHeight": "var(--quality-traceability-shield-check-height)",
-    "shieldCheckLeft": "var(--quality-traceability-shield-check-left)",
-    "shieldCheckTop": "var(--quality-traceability-shield-check-top)",
-    "shieldCheckWidth": "var(--quality-traceability-shield-check-width)",
     "shieldHeight": "var(--quality-traceability-shield-height)",
-    "shieldHighlightHeight": "var(--quality-traceability-shield-highlight-height)",
-    "shieldHighlightTop": "var(--quality-traceability-shield-highlight-top)",
-    "shieldHighlightWidth": "var(--quality-traceability-shield-highlight-width)",
     "shieldWidth": "var(--quality-traceability-shield-width)",
     "timelineDotColor": "var(--quality-traceability-timeline-dot-color)",
     "timelineDotSize": "var(--quality-traceability-timeline-dot-size)",
@@ -611,10 +606,6 @@ export const vars = {
     "starGap": "var(--review-area-star-gap)"
   },
   "searchBar": {
-    "aiGlyphHeight": "var(--search-bar-ai-glyph-height)",
-    "aiGlyphLeft": "var(--search-bar-ai-glyph-left)",
-    "aiGlyphTop": "var(--search-bar-ai-glyph-top)",
-    "aiGlyphWidth": "var(--search-bar-ai-glyph-width)",
     "btnBg": "var(--search-bar-btn-bg)",
     "btnHeight": "var(--search-bar-btn-height)",
     "btnRadius": "var(--search-bar-btn-radius)",
@@ -1841,25 +1832,6 @@ export const values = {
     "height": "52px"
   },
   "moduleTitle": {
-    "frenzyCharFengHeight": "13.931px",
-    "frenzyCharFengLeft": "30.56px",
-    "frenzyCharFengTop": "4px",
-    "frenzyCharFengWidth": "13.901px",
-    "frenzyCharJinHeight": "13.931px",
-    "frenzyCharJinTop": "4px",
-    "frenzyCharJinWidth": "13.885px",
-    "frenzyCharQiangHeight": "13.931px",
-    "frenzyCharQiangLeft": "45.87px",
-    "frenzyCharQiangTop": "4px",
-    "frenzyCharQiangWidth": "13.962px",
-    "frenzyCharRiHeight": "13.625px",
-    "frenzyCharRiLeft": "16.55px",
-    "frenzyCharRiTop": "4.31px",
-    "frenzyCharRiWidth": "11.344px",
-    "frenzyFlameHeight": "9.032px",
-    "frenzyFlameLeft": "35.93px",
-    "frenzyFlameTop": "8.53px",
-    "frenzyFlameWidth": "6.787px",
     "frenzyHeight": "22px",
     "frenzyWidth": "60px"
   },
@@ -1912,6 +1884,42 @@ export const values = {
     "disabled": 0.4,
     "mask": 0.5,
     "pressed": 0.7
+  },
+  "orderActionBar": {
+    "buttonTextLineHeight": "18px",
+    "secondaryBorder": "#CCCCCC",
+    "secondaryRadius": "100px"
+  },
+  "orderItemCorridor": {
+    "cardWidth": "372px",
+    "itemRadius": "9px",
+    "itemSize": "54px",
+    "moreAreaHeight": "54px",
+    "moreAreaWidth": "78px",
+    "moreOverlayGradient": [
+      {
+        "color": "rgba(255, 255, 255, 0)",
+        "position": 0
+      },
+      {
+        "color": "rgba(255, 255, 255, 1)",
+        "position": 0.47
+      },
+      {
+        "color": "rgba(255, 255, 255, 1)",
+        "position": 1
+      }
+    ],
+    "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
+    "temperatureTagTextLineHeight": "12px"
+  },
+  "orderItem": {
+    "cardWidth": "372px",
+    "cartButtonRadius": "100px",
+    "cartButtonTextLineHeight": "18px",
+    "imageOverlay": "rgba(0, 0, 0, 0.03)",
+    "imageRadius": "9px",
+    "imageSize": "75px"
   },
   "priceEstimate": {
     "border": "#FFD6D6",
@@ -2014,6 +2022,8 @@ export const values = {
       "fontWeight": 500
     },
     "rankBannerBg": "rgba(255,199,69,0.1)",
+    "rankTagBg": "#F6EACE",
+    "rankTagText": "#955931",
     "rankTopWidth": "19.2px",
     "singleColImageSize": "90px",
     "swimlaneImageSize": "112px",
@@ -2189,18 +2199,7 @@ export const values = {
       }
     ],
     "cardBorderColor": "#FFFFFF",
-    "shieldBodyHeight": "15.75px",
-    "shieldBodyLeft": "1.13px",
-    "shieldBodyTop": "1.13px",
-    "shieldBodyWidth": "13.5px",
-    "shieldCheckHeight": "5.969px",
-    "shieldCheckLeft": "4.96px",
-    "shieldCheckTop": "5.84px",
-    "shieldCheckWidth": "6.672px",
     "shieldHeight": "18px",
-    "shieldHighlightHeight": "13.521px",
-    "shieldHighlightTop": "1.21px",
-    "shieldHighlightWidth": "8.682px",
     "shieldWidth": "15.75px",
     "timelineDotColor": "#21CC46",
     "timelineDotSize": "5px",
@@ -2291,10 +2290,6 @@ export const values = {
     "starGap": "4.5px"
   },
   "searchBar": {
-    "aiGlyphHeight": "13.431px",
-    "aiGlyphLeft": "7.51px",
-    "aiGlyphTop": "8.1px",
-    "aiGlyphWidth": "16.576px",
     "btnBg": "#2F2D30",
     "btnHeight": "28px",
     "btnRadius": "31.2px",
@@ -4119,25 +4114,6 @@ export const values = {
       "height": "52px"
     },
     "moduleTitle": {
-      "frenzyCharFengHeight": "13.931px",
-      "frenzyCharFengLeft": "30.56px",
-      "frenzyCharFengTop": "4px",
-      "frenzyCharFengWidth": "13.901px",
-      "frenzyCharJinHeight": "13.931px",
-      "frenzyCharJinTop": "4px",
-      "frenzyCharJinWidth": "13.885px",
-      "frenzyCharQiangHeight": "13.931px",
-      "frenzyCharQiangLeft": "45.87px",
-      "frenzyCharQiangTop": "4px",
-      "frenzyCharQiangWidth": "13.962px",
-      "frenzyCharRiHeight": "13.625px",
-      "frenzyCharRiLeft": "16.55px",
-      "frenzyCharRiTop": "4.31px",
-      "frenzyCharRiWidth": "11.344px",
-      "frenzyFlameHeight": "9.032px",
-      "frenzyFlameLeft": "35.93px",
-      "frenzyFlameTop": "8.53px",
-      "frenzyFlameWidth": "6.787px",
       "frenzyHeight": "22px",
       "frenzyWidth": "60px"
     },
@@ -4173,6 +4149,42 @@ export const values = {
       "blur": "4px",
       "tagBg": "#808080",
       "tagBgImportant": "#FFE9EA"
+    },
+    "orderActionBar": {
+      "buttonTextLineHeight": "18px",
+      "secondaryBorder": "#CCCCCC",
+      "secondaryRadius": "100px"
+    },
+    "orderItemCorridor": {
+      "cardWidth": "372px",
+      "itemRadius": "9px",
+      "itemSize": "54px",
+      "moreAreaHeight": "54px",
+      "moreAreaWidth": "78px",
+      "moreOverlayGradient": [
+        {
+          "color": "rgba(255, 255, 255, 0)",
+          "position": 0
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 0.47
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 1
+        }
+      ],
+      "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
+      "temperatureTagTextLineHeight": "12px"
+    },
+    "orderItem": {
+      "cardWidth": "372px",
+      "cartButtonRadius": "100px",
+      "cartButtonTextLineHeight": "18px",
+      "imageOverlay": "rgba(0, 0, 0, 0.03)",
+      "imageRadius": "9px",
+      "imageSize": "75px"
     },
     "priceEstimate": {
       "border": "#FFD6D6",
@@ -4275,6 +4287,8 @@ export const values = {
         "fontWeight": 500
       },
       "rankBannerBg": "rgba(255,199,69,0.1)",
+      "rankTagBg": "#F6EACE",
+      "rankTagText": "#955931",
       "rankTopWidth": "19.2px",
       "singleColImageSize": "90px",
       "swimlaneImageSize": "112px",
@@ -4450,18 +4464,7 @@ export const values = {
         }
       ],
       "cardBorderColor": "#FFFFFF",
-      "shieldBodyHeight": "15.75px",
-      "shieldBodyLeft": "1.13px",
-      "shieldBodyTop": "1.13px",
-      "shieldBodyWidth": "13.5px",
-      "shieldCheckHeight": "5.969px",
-      "shieldCheckLeft": "4.96px",
-      "shieldCheckTop": "5.84px",
-      "shieldCheckWidth": "6.672px",
       "shieldHeight": "18px",
-      "shieldHighlightHeight": "13.521px",
-      "shieldHighlightTop": "1.21px",
-      "shieldHighlightWidth": "8.682px",
       "shieldWidth": "15.75px",
       "timelineDotColor": "#21CC46",
       "timelineDotSize": "5px",
@@ -4521,10 +4524,6 @@ export const values = {
       "starGap": "4.5px"
     },
     "searchBar": {
-      "aiGlyphHeight": "13.431px",
-      "aiGlyphLeft": "7.51px",
-      "aiGlyphTop": "8.1px",
-      "aiGlyphWidth": "16.576px",
       "btnBg": "#2F2D30",
       "btnHeight": "28px",
       "btnRadius": "31.2px",

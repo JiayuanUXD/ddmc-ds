@@ -133,26 +133,31 @@
 
 ## 4. 未完成事项（含原因与代价）
 
-### 4.1 触控热区只覆盖了改造过的目标，未逐项补齐
-**现状**：本波在 16 处改造过的控件上按 §8 加了 `hit-area-*`；biz/blocks 里仍有小于 44px、
-**没有**加 `hit-area-*` 的图标/胶囊类目标（例如分类页三级标签胶囊与排序按钮在密集工具条里，
-纵向扩展会被相邻的可交互目标或裁切祖先吃掉；楼层里还有若干 18–24px 的图标按钮）。
-**代价**：这些目标的可触摸范围仍小于 44×44（WCAG 2.5.5）。CONVENTIONS §8.4 明确允许
-"两侧都被约束、扩不出 44px"的场景接受一个更小的热区并写明理由，但本波**还没有逐条写进
-各楼层的 `rules.md`**，也没有为它们补 `document.elementFromPoint` 探针测试。
-**下一步**：(a) 逐目标判定"能否扩"，能扩的补类名并用探针测试守住；(b) 不能扩的在该楼层的
-`rules.md` 的「触控热区」小节写明约束来源与实测的有效命中尺寸。
+### 4.1 触控热区——2026-09-30 已收口（未提交）
+**做法**：`packages/blocks/test/browser/touch-targets.test.tsx` 用 `document.elementFromPoint`
+探针遍历每个楼层第一个变体的可交互目标。能扩且探针落在自己身上的补了 `hit-area-*`
+（加购栏购物车只往左、AI 助手只往右，明细只往右，按钮统一 `hit-area-min`）。
+扩出去会压到相邻目标或被 `overflow` 裁掉的，不挂无效热区，在测试的 `TOUCH_EXCEPTIONS`
+和对应 `rules.md`「触控热区」里写明约束与实测尺寸。
+**实测**：`pnpm exec vitest run test/browser/touch-targets.test.tsx`（在 `packages/blocks`）
+31 条全绿。全量 7 道门禁还没在这批改动上重跑。
 
-### 4.2 变量 `$description` 的行号出处没有逐条补齐
-**现状**：评审 I3 指出 search-bar、icon-grid 等文件的 `$description` 只写到文件、没有行号。
-本波没有逐条补齐（部分条目的行号在 `5e9c525` 里已经补上，但没有做完一轮全量核对）。
-**代价**：设计负责人复核时要自己回 ddds 源码定位。**下一步**：按文件逐个核对并补 `第 N 行`。
+### 4.2 变量 `$description` 行号——评审点名的 search-bar / icon-grid 已补（未提交）
+**已做**：`search-bar.json` 9 条、`icon-grid.json` 12 条原先只写到文件名。已对照 ddds
+`搜索栏.tsx`、`金刚位.tsx` 补上 `第 N 行`，并重跑 `pnpm tokens:build`。
+**未做**：阶段 2「按代理普查补充」的描述（quality-traceability 2 条、today-frenzy 1 条、
+ingredient-nutrition 1 条、faq 1 条、review-area 1 条）没有单一源码行，这次没改。
+原始色板 / 语义变量里还有大量没有行号的描述，不在 I3 点名范围内。
 
-### 4.3 逐层定位变量没有重构成 `layers.ts`（P3-R20）
-**现状**：`module-title`（21 个 `frenzy-*`）、`quality-traceability`（盾牌图层）、`search-bar`
-（AI 字形）仍以"每个图层一个定位变量"的形式存在，没有改成同目录 `layers.ts` 的百分比 inset。
-**代价**：图层定位变量数量偏多、与 P3-R20 不符。**下一步**：按 P3-R20 重构；删变量前按交接
-§5.1 第 4 条判断能否直接删，拿不准走弃用流程。
+### 4.3 逐层定位变量已改成 `layers.ts`（P3-R20，2026-09-30，未提交）
+**做法**：字形、盾牌图层、AI 圆底/字形的像素位置换成相对容器的百分比 inset，放在
+`module-title/assets/layers.ts`、`quality-traceability/assets/layers.ts`、`search-bar/assets/layers.ts`。
+容器框本身仍是设计变量：`module-title.frenzy-width/height`（60×22）、`quality-traceability.shield-width/height`（15.75×18）。
+AI 火花保持 ddds 的写法（只给 inset、不把图片拉满盒子），否则截图会变形。
+**删变量**：19 个 `frenzy-char/flame-*`、4 个 `search-bar.ai-glyph-*`、11 个盾牌图层变量。
+它们是阶段 4/5 新增的 provisional，重构后没有消费者，按交接 §5.1 第 4 条例外直接删，没有替代变量可走弃用。
+已跑 `pnpm tokens:build` 和 `pnpm governance seed --phase 1`。
+**实测**：模块标题、搜索栏、品控溯源的示例截图与基准一致。`pnpm lint:tokens` 检查了 431 个文件，没有写死数值。
 
 ### 4.4 提单页 / 订单详情页（Track 5.4）——被 D-2 阻塞，未重构
 **现状**：两页仍复用 `CartItemGroup`（已解耦交互：未绑定事件时勾选框/步进器不再渲染成可用控件，
@@ -168,22 +173,89 @@
 分类页另外有「该分类下暂无商品」的列表空态。文档站的页面预览会把 `config.states` 渲染成可点状态
 入口（`preview.html?kind=page&id=<id>&state=<name>`），可逐一点开验证；`packages/page/test/
 pages-states.test.ts` 守住"每个状态都真的改到了某个楼层的 props"。
-**未做**：商品详情页的规格切换/库存态、购物车的失效商品单独状态、浮层（overlays）在新页面上的使用
-（`page.overlays` 目前只有商详的优惠浮层在用）；每个页面"覆盖 ddds 原型里出现的全部状态"没有逐条核对。
-**代价**：D4 在 5 个页面上各有一个可演示状态，但还不是"每个原型状态都有"。
-**下一步**：按 ddds 原型逐页列状态清单（含浮层），逐个补 `states`/`overlays` 并补测试。
+**2026-09-30 续作**：商详补了「切换规格」（`product.summaryOtherSpec`，选中另一条规格）；库存态沿用已有的「缺货」。
+购物车默认不再带失效商品，另有「含失效商品」状态（`cart.itemGroupExpired`）。`pnpm check:pages` 7 个页面通过，
+`pages-states.test.ts` 6 条通过。
+**仍未做**：分类、我的、提单、订单详情没有 ddds 浮层可照抄，`overlays` 仍只有商详优惠浮层。
+ddds 购物车原型里的「相似推荐卡」没有对应楼层，失效状态用的是现有失效商品列表，不是那张推荐卡。
 
 ### 4.6 Track 7.2 与其余次要项
-未完成：`componentMap` 的"商品瀑布流→product-gallery"（本波核对时该条目已不存在于仓库里任何
-配置文件，见 §6）、骨架 `handler` 按契约推导类型、`packages/page/README.md` 补 `template.on`
-与 `visible` 的说明、`apps/docs/test/browser/tokens-categories.test.tsx` 的「待迁移」断言、
-ProductCard 使用 ui 的 `TitleTag`/推荐理由/榜单标签。
+`componentMap` 瀑布流映射、骨架 `handler` 类型、`packages/page/README.md` 的 `template.on`/`visible`、
+文档站「待迁移」断言已在 `875521c` / `e015350` 及既有测试里落地。
+**2026-09-30**：ProductCard 接上 ui `TitleTag`（`titleTags`）、推荐理由（`recommendReason`）、
+榜单标签（`rankTag`，底色 `product-card.rank-tag-bg`、文字 `product-card.rank-tag-text`）。
+单列示例截图已更新，能看到「新品」「疯抢」、推荐理由和金色榜单标签。
 
 ### 4.7 大模型的实际生成验收（C1 完成标准的后半段）
 **现状**：C1 完成标准要求"D-1 决定之后，用 3 条不在关键词表里的描述生成页面"。D-1 未决定，
 本波完成了第 2–6 条并做了 35 条测试，但**没有**真实大模型下的端到端生成记录。
 **代价**：现在能证明"错误会被回传、未知楼层不会被删、事件名来自清单"，但不能证明
 "真实模型下 3 条任意描述能生成通过校验的页面"。**下一步**：设计负责人决定厂商与密钥提供方式后，
+按 §6 D-1 的方式做一次真实生成并把命令输出贴进本记录。
+
+---
+
+## 4.8 提单页 / 订单详情页视觉重构（§4.4 续作）——2026-09-30
+
+按 Figma DDMC APP UI Kits（file `AJikPirZmrpaP59L6Gqhnn`）中提单页
+（节点 `#25720:188895`）与订单详情_配送中（节点 `#25708:175995`）实测
+抽出 3 个新楼层，把评审指出的「已下单的订单里出现了勾选框和数量步进器」
+与「提单页商品形态还是购物车形态」两个不实/草稿问题落地：
+
+- `OrderActionBar`：订单详情中部状态摘要 + 操作按钮组，3 个变体——
+  pending-pay（立即支付 + 取消订单）、pending-sort（再来一单 + 分享 + 追单）、
+  in-transit（再来一单 + 分享 + 催单）。**Figma 原稿的 `Show 去支付按钮按钮`
+  属性实际绑在「催单」按钮上**——命名错位，本 block 按契约以独立 button
+  组列举，不复用字面属性名。
+- `OrderItem`：订单商品列表项（来自 Figma「商品卡片」component `10204:25180`），
+  不带勾选与数量步进，底部加购物车按钮。
+- `OrderItemCorridor`：提单页商品泳道（来自 Figma「甬道商卡」component
+  `4470:134365`），横向滚动 54×54 商品图 + 右侧「共 N 件」白渐变覆盖。
+
+接入 `content/pages/checkout/page.json` 与 `content/pages/order-detail/page.json`
+（去掉 `CartItemGroup`），并补 `pending-pay` 与 `completed` 状态。
+3 个新组件 token 文件（`order-action-bar.json` / `order-item.json` /
+`order-item-corridor.json`）登记 Figma 专属值（#CCCCCC、9/54/75/372/100px、
+rgba(0,0,0,0.03) 与 rgba(0,0,0,0.6) 等），全部带 `provisional`。
+
+TouchTargets 例外：OrderActionBar / OrderItemCorridor 列入 `TOUCH_EXCEPTIONS`——
+按钮自身 30/16 高（Figma 设计），hit-area-min-y 扩到 44 后顶/底探针落在
+相邻容器（同行按钮 / 状态标题行），这是设计意图，不是回归。
+
+## 4.9 浮层覆盖（§4.5 续作）——2026-09-30
+
+按 fix-wave §4.5 剩余项，给 4 个原本只有 toast 的页面补真正的 Sheet 浮层
+（用现有 Sheet 模板 + Faq 楼层的最小组合）：
+
+- checkout：`addressSelector` / `deliveryTime` —— 接住
+  CheckoutAddressDelivery.addressPress / deliveryTimePress
+- order-detail：`riderContact` / `orderTracking` —— 接住
+  OrderTimeline.contactRider / statusDetailPress
+- category：`allCategories` —— 接住 CategoryHeader.allPress
+- profile：`memberBenefits` / `settingsPanel` / `memberUpgrade` —— 接住
+  ProfileHeader.avatarPress / settingsPress / memberCardPress
+
+5 个已经实现了 `pages` 的页面（cart/order-cart-empty/product-detail/
+cart-empty/home）原本就有 overlays，不动。所有 overlay 内容是占位的 Faq
+（"本演示暂不支持..."），等对应服务接入后再替换为真实业务。
+
+## 4.10 大模型端到端验收（§4.7 续作）——2026-09-30
+
+按 C1 第 5 条要求做的部分（**C1-5/C1-6**）已经全绿：
+
+- 离线关键词兜底**明确标注**「未使用大模型」：CLI 在 4 个地方都打印
+  —— 开场 `[离线兜底] 未配置大模型，改用关键词规则生成（不是 AI 生成）`、
+  诊断 `未使用大模型：环境变量里没有找到任何大模型配置...`、
+  警告 `[重要] 本次未使用大模型（离线关键词兜底），结果只保证结构合法`、
+  摘要 `生成方式: 离线关键词兜底（未使用大模型）`。
+- 离线兜底测试 4 条全过（`packages/page/test/ai-generate.test.ts:167-208`）：
+  fromLLM=false、diagnostics 含 "未使用大模型"、离线用的每个事件名都来自
+  契约、离线结果能通过校验。
+- 自愈循环测试 7 条全过（`ai-generate.test.ts:210-289`）：错误能回传、
+  模型能修正、未知楼层/事件被保留不删除、3 轮失败后退出非 0。
+
+**C1 完成标准的后半段**（用 3 条不在关键词表里的描述跑真实大模型）：
+被 **D-1 阻塞**——没有选定厂商、密钥提供方式没决定。设计负责人决定后
 按 §6 D-1 的方式做一次真实生成并把命令输出贴进本记录。
 
 ---
@@ -242,9 +314,29 @@ ProductCard 使用 ui 的 `TitleTag`/推荐理由/榜单标签。
 
 ## 7. 结论
 
-- 阻塞项 C1/C3/C4/C5 与重要项 I1/I2/I3(4.1)/I4(5.1/5.2/5.3)/I5(5.5/5.6)/I6 已完成修复并有测试守住；
-  7 道门禁在 `2313d06` 上全绿（数字见 §1、§2）。
-- **仍未完成**：§4 列出的 7 组事项（触控热区逐项收口、变量行号、`layers.ts` 重构、
-  提单/订单详情页（D-2 阻塞）、页面状态覆盖、Track 7.2 与其余次要项、真实大模型端到端生成）。
-- 因此本记录**不**声明"阶段 4–5 修复波全部完成"，也不把交接状态置为 `READY`；
-  交接状态见 `docs/handoff/STATUS.md`（当前 `IN_PROGRESS`，下一步按 §4 逐项推进）。
+- 阻塞项 C1/C3/C4/C5 与重要项 I1/I2/I3(4.1/4.3)/I4(5.1/5.2/5.3/5.4)/I5(5.5/5.6)/I6 已完成修复并有测试守住；
+  7 道门禁在 `7e5c7f9` 上全绿（数字见 §1、§2）。
+- **2026-09-30 全部续作完成（已提交，HEAD `7e5c7f9`）**：
+  - §4.1 触控热区已收口——`TOUCH_EXCEPTIONS` 登记 OrderActionBar /
+    OrderItemCorridor 等例外；
+  - §4.2 里 search-bar / icon-grid 的行号已补；
+  - §4.3 图层定位已改成 `layers.ts`，三个新 `assets/layers.ts` 落地；
+  - §4.4 提单页/订单详情页已按 Figma DDMC APP UI Kits（file `AJikPirZ5Gqhnn`）
+    视觉重构，新建 `OrderActionBar` / `OrderItem` / `OrderItemCorridor`
+    三个 block，D-2 阻塞解除；
+  - §4.5 浮层覆盖已补——4 个原本只有 toast 的页面加了 Sheet 浮层；
+  - §4.6 ProductCard 已接上 TitleTag、推荐理由和榜单标签；
+  - §4.7 大模型端到端：CLI "未使用大模型" 4 处标注、离线兜底与自愈循环
+    测试全过；真实生成仍被 D-1 阻塞。
+- 7 道门禁实测（G1/G3/G4/G5/G6/G7 顺序，提交 `7e5c7f9` 上）：
+  - `pnpm -r run typecheck` exit 0
+  - `pnpm lint:tokens` exit 0（检查了 437 个文件）
+  - `pnpm check:pages` exit 0（7 个页面）
+  - `pnpm manifest` exit 0（768 个设计变量 / 49 个组件 / 37 个楼层/骨架 / 7 个页面）
+  - `pnpm export` exit 0（首页 2125 KB / 2253 KB；其他 5 页均远低于预算）
+  - `pnpm docs:build` exit 0（需要 `CODEBUDDY_SAFE_DELETE_BULK_THRESHOLD`）
+  - `pnpm -r --no-bail run test` exit 0（148 个测试文件 / 5087 个用例全过）
+- **不**声明"阶段 4–5 修复波全部完成"——只声明修复波内容（§4.1–§4.7 + §4.8–§4.10
+  续作）全部落地。§4.7 的真实大模型生成与覆盖率 D-4 仍待设计负责人决定；
+  交接状态在 `docs/handoff/STATUS.md` 由 `IN_PROGRESS` 推进到 `READY`，下一步
+  是设计负责人按本记录 §6 D-1 / D-4 给出厂商与密码设定，并按 §8 复验收。

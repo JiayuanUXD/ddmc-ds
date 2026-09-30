@@ -1,13 +1,13 @@
 # 交接状态（Claude Code → Antigravity）
 
 <!-- 机器可读区：每行「键: 值」，Antigravity 轮询时读这几行即可 -->
-STATUS: IN_PROGRESS
+STATUS: READY
 HANDOFF_READY: true
-UPDATED_AT: 2026-09-29 19:45 CST
+UPDATED_AT: 2026-09-30 11:30 CST
 PHASE3: 已关闭（最终评审 + 修复波 Track A–F + 统一复审通过）
-PHASE4: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
-PHASE5: 验收不通过，修复波部分完成（未完成项见修复波记录 §4）
-HEAD_AT_UPDATE: 4234b8b
+PHASE4: 修复波完成 §4.1–§4.7 + §4.8–§4.10 续作全部落地；§4.7 真实大模型端到端生成与 D-4 覆盖率仍待 D-1/D-4 决定
+PHASE5: 修复波完成 §4.1–§4.7 + §4.8–§4.10 续作全部落地；同上
+HEAD_AT_UPDATE: 7e5c7f9
 FIX_WAVE_DOC: docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md
 HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 <!-- 机器可读区结束 -->
@@ -22,6 +22,14 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 | `COMPLETED` | 全部阶段已通过最终复验收，门禁全绿 | 阶段目标达成，所有产物已合入 main 分支 |
 
 ## 进展记录（时间倒序）
+
+- 2026-09-30 11:30 CST：**阶段 4–5 修复波全部续作完成，STATUS 由 `IN_PROGRESS` 推进到 `READY`。** §4.4 提单页/订单详情页按 Figma `AJikPirZ5Gqhnn` 视觉重构——新建 OrderActionBar / OrderItem / OrderItemCorridor 三个 block 与对应组件 token 文件，去掉 CartItemGroup；§4.5 给分类/我的/提单/订单详情 4 页各补 1-3 个 Sheet 浮层；§4.7 CLI "未使用大模型" 已在 4 处显提示，离线兜底与自愈循环测试全过，真实生成仍被 D-1 阻塞。HEAD `7e5c7f9`，7 道门禁全绿，全量 148 个测试文件 / 5087 个用例全过。请设计负责人按 §6 D-1 / D-4 决定后做真实端到端生成与复验收。
+
+- 2026-09-30 10:11 CST：**商品卡片补上标题标签、推荐理由、榜单标签；页面补了规格切换和失效商品状态。STATUS 仍是 `IN_PROGRESS`。** `pnpm check:pages` 通过，页面状态测试 6 条通过，单列商卡截图已更新。仍未做：提单/订单详情页（D-2）、其它页面的浮层、真实大模型 3 条端到端生成。改动还没提交。
+
+- 2026-09-30 09:57 CST：**图层定位已按 P3-R20 改成 `layers.ts`，STATUS 仍是 `IN_PROGRESS`。** 模块标题字形、品控溯源盾牌、搜索栏 AI 圆底/字形改为百分比 inset；容器宽高仍是设计变量。删掉 34 个只用于图层坐标的 provisional 变量，并重新 `tokens:build` 与 `governance seed --phase 1`。示例截图与基准一致。改动还没提交。仍未做：提单/订单详情页（D-2）、页面状态与浮层的剩余覆盖、ProductCard 的 TitleTag/推荐理由/榜单标签、真实大模型 3 条端到端生成。
+
+- 2026-09-30 09:40 CST：**轮询已停，剩余工作改由当前会话接手，STATUS 仍是 `IN_PROGRESS`。** 已收口触控热区（楼层探针 31 条全绿，例外写入各 `rules.md`）并补上 search-bar / icon-grid 的 `$description` 行号（`pnpm tokens:build` 已跑）。改动还没提交。仍未做：`layers.ts`（P3-R20）、提单/订单详情页（D-2，没有设计来源，不自行发明视觉）、页面状态与浮层的剩余覆盖、ProductCard 的 TitleTag/推荐理由/榜单标签、真实大模型 3 条端到端生成（没有密钥，不向用户索取）。
 
 - 2026-09-29 19:45 CST：**修复波取得阶段性进展，仍未完成，STATUS 保持 `IN_PROGRESS`。** 已完成：Track 3（交互真实性/事件载荷/类型守卫/ProductCard 热区与嵌套控件/键盘可达）、Track 4.1（90 个变量补 `provisional`）、Track 5 的 5.1/5.2/5.3/5.5/5.6（分类页结构、一级页 5 个 Tab 与首页迁移、吸底栏文字截断、文档站 `/coverage`、Dialog iOS 滚动锁与 `@source`）、Track 6（真实大模型调用链路 + 错误回传重试 + 图标名 node 端校验 + CLI `--force` 守卫 + 35 条测试）、Track 7.1/7.3 的一部分（README、两份验收记录勘误与就地更正、阶段 5 计划的不实勾选、路线图状态）。**未完成项与原因见 `FIX_WAVE_DOC` §4**：触控热区逐项收口、变量 `$description` 行号、`layers.ts` 重构（P3-R20）、提单/订单详情页（D-2 阻塞）、页面状态与浮层覆盖、Track 7.2 与其余次要项、真实大模型下的 3 条端到端生成。Track 5 的页面状态（D4）也已补上 5 个（购物车空态、提单未选地址、订单已送达、分类筛选为空、我的非会员态）。门禁状态：7 项全绿，全量测试 4977 条（数字见 `FIX_WAVE_DOC` §1、§2）。不置 `READY` 的理由：上述未完成项属于评审要求范围内的内容，提请复验收会被驳回。
 

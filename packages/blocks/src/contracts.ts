@@ -32,6 +32,9 @@ import { homeIconGridDef } from './home-icon-grid/home-icon-grid.contract.js'
 import { homeTodayFrenzyDef } from './home-today-frenzy/home-today-frenzy.contract.js'
 import { ingredientNutritionDef } from './ingredient-nutrition/ingredient-nutrition.contract.js'
 import { orderTimelineDef } from './order-timeline/order-timeline.contract.js'
+import { orderActionBarDef } from './order-action-bar/order-action-bar.contract.js'
+import { orderItemDef } from './order-item/order-item.contract.js'
+import { orderItemCorridorDef } from './order-item-corridor/order-item-corridor.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
@@ -84,6 +87,9 @@ export const profileServiceGridContract = defineBlockContract(profileServiceGrid
 export const checkoutAddressDeliveryContract = defineBlockContract(checkoutAddressDeliveryDef)
 export const checkoutPayBarContract = defineBlockContract(checkoutPayBarDef)
 export const orderTimelineContract = defineBlockContract(orderTimelineDef)
+export const orderActionBarContract = defineBlockContract(orderActionBarDef)
+export const orderItemContract = defineBlockContract(orderItemDef)
+export const orderItemCorridorContract = defineBlockContract(orderItemCorridorDef)
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -122,6 +128,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   CheckoutAddressDelivery: checkoutAddressDeliveryContract,
   CheckoutPayBar: checkoutPayBarContract,
   OrderTimeline: orderTimelineContract,
+  OrderActionBar: orderActionBarContract,
+  OrderItem: orderItemContract,
+  OrderItemCorridor: orderItemCorridorContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */

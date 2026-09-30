@@ -85,7 +85,7 @@ export const cartItemGroupBlock = defineBlock({
                     <div className="flex flex-col" style={{ gap: vars.space['2'] }}>
                       <OptionalPressable
                         onPress={onItemPress && (() => onItemPress({ id: item.id }))}
-                        className="text-left cursor-pointer bg-transparent p-0"
+                        className="hit-area-min-y relative text-left cursor-pointer bg-transparent p-0"
                       >
                         <span className="type-header-14 text-primary line-clamp-1 block">
                           {item.title}

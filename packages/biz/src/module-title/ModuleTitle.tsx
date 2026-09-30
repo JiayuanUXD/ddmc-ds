@@ -1,14 +1,9 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable } from '@ddmc-ds/ui'
+import { LayeredImage, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { moduleTitleMeta } from './module-title.meta.js'
-
-import charJin from './assets/frenzy-char-jin.svg'
-import charRi from './assets/frenzy-char-ri.svg'
-import charFeng from './assets/frenzy-char-feng.svg'
-import charQiang from './assets/frenzy-char-qiang.svg'
-import flame from './assets/frenzy-flame.svg'
+import { FRENZY_CHAR_LAYERS, FRENZY_FLAME, FRENZY_FLAME_TRANSFORM } from './assets/layers.js'
 
 export type ModuleTitleVariant = 'today-frenzy'
 
@@ -31,68 +26,17 @@ function TodayFrenzyTitle() {
         flexShrink: 0,
       }}
     >
-      {/* 今 */}
-      <img
-        src={charJin}
-        alt=""
+      <LayeredImage layers={FRENZY_CHAR_LAYERS} />
+      <div
         style={{
           position: 'absolute',
-          left: 0,
-          top: vars.moduleTitle.frenzyCharJinTop,
-          width: vars.moduleTitle.frenzyCharJinWidth,
-          height: vars.moduleTitle.frenzyCharJinHeight,
-        }}
-      />
-      {/* 日 */}
-      <img
-        src={charRi}
-        alt=""
-        style={{
-          position: 'absolute',
-          left: vars.moduleTitle.frenzyCharRiLeft,
-          top: vars.moduleTitle.frenzyCharRiTop,
-          width: vars.moduleTitle.frenzyCharRiWidth,
-          height: vars.moduleTitle.frenzyCharRiHeight,
-        }}
-      />
-      {/* 疯 */}
-      <img
-        src={charFeng}
-        alt=""
-        style={{
-          position: 'absolute',
-          left: vars.moduleTitle.frenzyCharFengLeft,
-          top: vars.moduleTitle.frenzyCharFengTop,
-          width: vars.moduleTitle.frenzyCharFengWidth,
-          height: vars.moduleTitle.frenzyCharFengHeight,
-        }}
-      />
-      {/* 抢 */}
-      <img
-        src={charQiang}
-        alt=""
-        style={{
-          position: 'absolute',
-          left: vars.moduleTitle.frenzyCharQiangLeft,
-          top: vars.moduleTitle.frenzyCharQiangTop,
-          width: vars.moduleTitle.frenzyCharQiangWidth,
-          height: vars.moduleTitle.frenzyCharQiangHeight,
-        }}
-      />
-      {/* 火焰装饰（疯抢之间的小闪电/火焰） */}
-      <img
-        src={flame}
-        alt=""
-        style={{
-          position: 'absolute',
-          left: vars.moduleTitle.frenzyFlameLeft,
-          top: vars.moduleTitle.frenzyFlameTop,
-          width: vars.moduleTitle.frenzyFlameWidth,
-          height: vars.moduleTitle.frenzyFlameHeight,
-          transform: 'rotate(-11.31deg)',
+          inset: FRENZY_FLAME.inset,
+          transform: FRENZY_FLAME_TRANSFORM,
           transformOrigin: 'center',
         }}
-      />
+      >
+        <img src={FRENZY_FLAME.src} alt="" aria-hidden style={{ display: 'block', width: '100%', height: '100%' }} />
+      </div>
     </div>
   )
 }

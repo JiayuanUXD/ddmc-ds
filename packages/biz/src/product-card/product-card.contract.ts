@@ -40,6 +40,12 @@ export const productCardContract = defineContract({
     mktTags: z.array(marketingTagSchema).default([]).meta({ label: '营销标签', description: '营销标签数组，最多展示 3 个' }),
     orderCount: z.string().optional().meta({ label: '下单热度', description: '下单人数文案，如 "2.1万人已下单"' }),
     rankBanner: z.string().optional().meta({ label: '榜单横幅', description: '榜单横幅文案，如 "新鲜水果榜第1名"' }),
+    rankTag: z.string().optional().meta({ label: '榜单标签', description: '金色纯文字榜单标签，如 "水产海鲜榜 第1名"（ddds 商品卡片.tsx 第 317 行）' }),
+    recommendReason: z.string().optional().meta({ label: '推荐理由', description: '推荐理由文案，如 "免费宰杀｜高蛋白｜干净无沙"' }),
+    titleTags: z
+      .array(z.enum(['frenzy', 'presale', 'new', 'trend', 'momSelect', 'dingdongPick', 'meiQiLin']))
+      .optional()
+      .meta({ label: '标题前标签', description: '标题前的业务标签，取值与 ui TitleTag 的 type 一致：frenzy=疯抢、presale=预售、new=新品、trend=趋势、momSelect=宝妈严选、dingdongPick=叮咚心选、meiQiLin=美麒麟' }),
     star: z.boolean().default(false).meta({ label: '五星徽标', description: '是否显示五星品质徽标' }),
     outOfStock: z.boolean().default(false).meta({ label: '是否缺货', description: '是否缺货售罄' }),
     outOfStockText: z.string().default('缺货公告').meta({ label: '缺货提示', description: '缺货状态提示文案' }),
@@ -85,6 +91,9 @@ export const productCardContract = defineContract({
         star: true,
         orderCount: '5000+人已下单',
         rankBanner: '热卖榴莲榜第1名',
+        rankTag: '水产海鲜榜 第1名',
+        recommendReason: '果肉细腻｜香甜无核',
+        titleTags: ['new', 'frenzy'],
       },
     },
     {

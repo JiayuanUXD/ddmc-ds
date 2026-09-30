@@ -28,7 +28,7 @@ export const cartHeaderBlock = defineBlock({
           <OptionalPressable
             onPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))}
             className="hit-area-min-y flex items-center"
-            style={{ gap: vars.space['4'] }}
+            style={{ position: 'relative', gap: vars.space['4'] }}
           >
             <Icon name="Location" size={16} />
             <span className="type-header-16 text-primary">{props.siteName}</span>

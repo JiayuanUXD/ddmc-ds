@@ -32,6 +32,21 @@
     "sincerityCard": "萝卜自然生长，个别果实会有轻微花皮",
     "sincerityCardHighlight": "轻微花皮"
   },
+  "summaryOtherSpec": {
+    "beltLabel": "有机汇",
+    "relatedSpecs": [
+      { "name": "元气绿洲0蔗糖茯苓薏米水 680g/杯" },
+      { "name": "元气绿洲0蔗糖红豆薏米水 680g/杯", "selected": true }
+    ],
+    "price": "36.80",
+    "unit": "/杯",
+    "title": "元气绿洲0蔗糖红豆薏米水 680g/杯",
+    "sellingPoint": "红豆香气，0蔗糖",
+    "attributes": [
+      { "value": "0蔗糖", "name": "推荐理由" },
+      { "value": "红豆薏米", "name": "推荐理由" }
+    ]
+  },
   "review": {
     "totalCount": "999+",
     "positiveRate": "99.8%",

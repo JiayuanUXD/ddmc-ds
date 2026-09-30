@@ -20,3 +20,7 @@
 
 - `cardPress`: 点击商品卡片，携带 `{ id: string }`
 - `add`: 点击加购按钮，携带 `{ id: string }`
+
+## 触控热区
+
+加购按钮用 `hit-area-min`。商品卡有 `overflow-hidden`，热区伸到卡片外的一个角会被裁掉（CONVENTIONS §8.4），有效命中盒大约 44×44 缺一角。探针允许这 1 个落点。

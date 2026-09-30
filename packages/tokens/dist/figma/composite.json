@@ -1110,6 +1110,34 @@
       }
     }
   },
+  "order-item-corridor": {
+    "more-overlay-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255, 255, 255, 0)",
+          "position": 0
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 0.47
+        },
+        {
+          "color": "rgba(255, 255, 255, 1)",
+          "position": 1
+        }
+      ],
+      "$description": "Figma 「甬道商卡」用 SVG「透明渐变」(component 4299:128902) 实现的「共 N 件」白渐变，本路由用 CSS 渐变等价还原（horizontal 90°）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·查看更多白渐变",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/more-overlay-gradient",
+          "angle": 90
+        }
+      }
+    }
+  },
   "price-text-tag": {
     "label-text": {
       "$type": "typography",

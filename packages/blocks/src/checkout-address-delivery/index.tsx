@@ -62,7 +62,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
         <OptionalPressable
           aria-label="选择配送时段"
           onPress={onDeliveryTimePress}
-          className="flex items-center justify-between"
+          className="hit-area-min relative flex items-center justify-between"
         >
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
             <span className="type-standard-14 text-secondary">{props.deliveryType}</span>

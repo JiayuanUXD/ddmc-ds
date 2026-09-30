@@ -68,6 +68,12 @@ import { checkoutPayBarBlock } from './checkout-pay-bar/index.js'
 import { demos as checkoutPayBarDemos } from './checkout-pay-bar/checkout-pay-bar.demos.js'
 import { orderTimelineBlock } from './order-timeline/index.js'
 import { demos as orderTimelineDemos } from './order-timeline/order-timeline.demos.js'
+import { orderActionBarBlock } from './order-action-bar/index.js'
+import { demos as orderActionBarDemos } from './order-action-bar/order-action-bar.demos.js'
+import { orderItemBlock } from './order-item/index.js'
+import { demos as orderItemDemos } from './order-item/order-item.demos.js'
+import { orderItemCorridorBlock } from './order-item-corridor/index.js'
+import { demos as orderItemCorridorDemos } from './order-item-corridor/order-item-corridor.demos.js'
 
 export * from './contracts.js'
 
@@ -103,6 +109,9 @@ export {
   checkoutAddressDeliveryBlock,
   checkoutPayBarBlock,
   orderTimelineBlock,
+  orderActionBarBlock,
+  orderItemBlock,
+  orderItemCorridorBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -148,6 +157,9 @@ export const blocks: Record<string, Block<any>> = {
   CheckoutAddressDelivery: checkoutAddressDeliveryBlock,
   CheckoutPayBar: checkoutPayBarBlock,
   OrderTimeline: orderTimelineBlock,
+  OrderActionBar: orderActionBarBlock,
+  OrderItem: orderItemBlock,
+  OrderItemCorridor: orderItemCorridorBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -190,6 +202,9 @@ export const demos: Record<string, Demo[]> = {
   CheckoutAddressDelivery: checkoutAddressDeliveryDemos,
   CheckoutPayBar: checkoutPayBarDemos,
   OrderTimeline: orderTimelineDemos,
+  OrderActionBar: orderActionBarDemos,
+  OrderItem: orderItemDemos,
+  OrderItemCorridor: orderItemCorridorDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,

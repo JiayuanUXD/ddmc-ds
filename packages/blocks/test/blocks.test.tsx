@@ -43,11 +43,14 @@ const BLOCK_NAMES = [
   'CheckoutAddressDelivery',
   'CheckoutPayBar',
   'OrderTimeline',
+  'OrderActionBar',
+  'OrderItem',
+  'OrderItemCorridor',
 ] as const
 
-describe('契约：全部 31 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 34 个契约', () => {
-    expect(contracts).toHaveLength(34)
+describe('契约：全部 34 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 37 个契约', () => {
+    expect(contracts).toHaveLength(37)
   })
 
   it('每个契约都带 jsonSchema', () => {

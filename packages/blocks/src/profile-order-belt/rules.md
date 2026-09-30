@@ -13,3 +13,7 @@
 - 图标尺寸固定使用 24px。
 - 文本使用 `type-header-16 text-primary` 与 `type-standard-12 text-secondary`。
 - 间距统一使用 `vars.space` 变量。
+
+## 触控热区
+
+「全部订单」用 `hit-area-min-y`。它右边紧挨 5 个订单状态入口，热区右下角会被相邻目标抢走（CONVENTIONS §8.3）。探针允许这 1 个落点。

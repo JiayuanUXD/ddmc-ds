@@ -14,3 +14,7 @@
 - 文本使用 `type-standard-12 text-primary`、`type-standard-11 text-price`、`type-standard-11 text-secondary`。
 - 金额使用 `Price` 业务组件。
 - 按钮采用 `@ddmc-ds/ui` 的 `Button` 组件。
+
+## 触控热区
+
+「明细」视觉约 34×14。它左边贴着优惠文案，所以用 `hit-area-min-e` 只往右扩，命中盒宽高都到 44px。支付按钮走 `Button` 的 `hit-area-min`。

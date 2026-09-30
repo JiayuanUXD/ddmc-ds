@@ -1,33 +1,11 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, LayeredImage, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { qualityTraceabilityDef } from './quality-traceability.contract.js'
-import shieldBase from './assets/shield-base.svg'
-import shieldCheck from './assets/shield-check.svg'
-import shieldFrame from './assets/shield-frame.png'
-import shieldHighlight from './assets/shield-highlight.svg'
-import shieldInnerBorder from './assets/shield-inner-border.svg'
-import shieldMask from './assets/shield-mask.svg'
-import shieldOuterBorder from './assets/shield-outer-border.svg'
-
-function ShieldLayer({ src, style, inset = '0' }: { src: string; style: React.CSSProperties; inset?: string }) {
-  return (
-    <span style={{ position: 'absolute', ...style }}>
-      <span style={{ position: 'absolute', inset }}>
-        <img src={src} alt="" className="block w-full h-full max-w-none" />
-      </span>
-    </span>
-  )
-}
+import { SHIELD_LAYERS } from './assets/layers.js'
 
 function Shield() {
-  const bodyStyle: React.CSSProperties = {
-    left: vars.qualityTraceability.shieldBodyLeft,
-    top: vars.qualityTraceability.shieldBodyTop,
-    width: vars.qualityTraceability.shieldBodyWidth,
-    height: vars.qualityTraceability.shieldBodyHeight,
-  }
   return (
     <span
       className="flex items-center justify-center shrink-0"
@@ -40,42 +18,7 @@ function Shield() {
           height: vars.qualityTraceability.shieldHeight,
         }}
       >
-        <ShieldLayer
-          src={shieldFrame}
-          style={{
-            left: 0,
-            top: 0,
-            width: vars.qualityTraceability.shieldWidth,
-            height: vars.qualityTraceability.shieldHeight,
-          }}
-          inset="-0.89% -1.53% -1.34% -1.53%"
-        />
-        <ShieldLayer
-          src={shieldOuterBorder}
-          style={bodyStyle}
-          inset="-1.65% -2.55% -2.18% -2.55%"
-        />
-        <ShieldLayer src={shieldBase} style={bodyStyle} inset="0.53% 0 0 0" />
-        <ShieldLayer
-          src={shieldHighlight}
-          style={{
-            left: vars.qualityTraceability.shieldBodyLeft,
-            top: vars.qualityTraceability.shieldHighlightTop,
-            width: vars.qualityTraceability.shieldHighlightWidth,
-            height: vars.qualityTraceability.shieldHighlightHeight,
-          }}
-        />
-        <ShieldLayer src={shieldMask} style={bodyStyle} />
-        <ShieldLayer src={shieldInnerBorder} style={bodyStyle} inset="0.53% 0 0 0" />
-        <ShieldLayer
-          src={shieldCheck}
-          style={{
-            left: vars.qualityTraceability.shieldCheckLeft,
-            top: vars.qualityTraceability.shieldCheckTop,
-            width: vars.qualityTraceability.shieldCheckWidth,
-            height: vars.qualityTraceability.shieldCheckHeight,
-          }}
-        />
+        <LayeredImage layers={SHIELD_LAYERS} />
       </span>
     </span>
   )

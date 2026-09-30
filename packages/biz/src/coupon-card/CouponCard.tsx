@@ -213,14 +213,14 @@ export function CouponCard({
             )}
           </div>
           {scope && (
-            <OptionalPressable onPress={onScopePress} className="flex items-end gap-3 py-6 text-tertiary" style={scopeDividerStyle}>
+            <OptionalPressable onPress={onScopePress} className="hit-area-min-y relative flex items-end gap-3 py-6 text-tertiary" style={scopeDividerStyle}>
               <p className="min-w-0 flex-1 truncate type-paragraph-11">{scope}</p>
               <Icon name="Down 2" size={12} />
             </OptionalPressable>
           )}
         </div>
         {hasButton && (
-          <OptionalPressable onPress={onButtonPress} className="flex shrink-0">
+          <OptionalPressable onPress={onButtonPress} className="hit-area-min relative flex shrink-0">
             <ButtonContent button={button} theme={theme} />
           </OptionalPressable>
         )}

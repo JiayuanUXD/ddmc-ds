@@ -67,6 +67,9 @@ export const demos: Demo[] = [
           star
           orderCount="5000+人已下单"
           rankBanner="热卖榴莲榜第1名"
+          rankTag="水产海鲜榜 第1名"
+          recommendReason="果肉细腻｜香甜无核"
+          titleTags={['new', 'frenzy']}
           mktTags={[
             { type: 'pink', text: '限时特惠' },
             { type: 'discount', text: '6.8折' },

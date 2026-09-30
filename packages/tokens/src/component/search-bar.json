@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx SEARCH_BTN_BG"
+      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx 第 13 行 SEARCH_BTN_BG"
     },
     "btn-width": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 w-[52px]"
     },
     "btn-height": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 h-[28px]"
     },
     "btn-radius": {
       "$type": "dimension",
@@ -42,51 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx"
-    },
-    "ai-glyph-width": {
-      "$type": "dimension",
-      "$value": "16.576px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形宽度",
-          "provisional": true
-        }
-      },
-      "$description": "搜索栏 AI 字形宽度，来自 ddds src/components/搜索栏/搜索栏.tsx"
-    },
-    "ai-glyph-height": {
-      "$type": "dimension",
-      "$value": "13.431px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形高度",
-          "provisional": true
-        }
-      },
-      "$description": "搜索栏 AI 字形高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
-    },
-    "ai-glyph-left": {
-      "$type": "dimension",
-      "$value": "7.51px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形左边距",
-          "provisional": true
-        }
-      },
-      "$description": "搜索栏 AI 字形左边距，来自 ddds src/components/搜索栏/搜索栏.tsx"
-    },
-    "ai-glyph-top": {
-      "$type": "dimension",
-      "$value": "8.1px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形上边距",
-          "provisional": true
-        }
-      },
-      "$description": "搜索栏 AI 字形上边距，来自 ddds src/components/搜索栏/搜索栏.tsx"
+      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 rounded-[31.2px]"
     },
     "input-height": {
       "$type": "dimension",
@@ -97,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx"
+      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 1 行注释「高 32」与第 19 行 AI 入口 size-[32px]"
     },
     "divider-height": {
       "$type": "dimension",

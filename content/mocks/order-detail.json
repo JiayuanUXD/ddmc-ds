@@ -30,8 +30,22 @@
       }
     ]
   },
+  "actionBar": {
+    "state": "in-transit",
+    "statusTitle": "尽快送达（预计 16:30 前）",
+    "statusNote": "因特殊时期配送量大，暂时取消超时补偿，敬请谅解"
+  },
+  "actionBarPendingPay": {
+    "state": "pending-pay",
+    "statusTitle": "等待支付（剩余 14:32 自动取消）",
+    "totalAmount": "89.50"
+  },
+  "actionBarCompleted": {
+    "state": "in-transit",
+    "statusTitle": "已送达",
+    "statusNote": "感谢您选择叮咚买菜，期待再次为您服务"
+  },
   "items": {
-    "title": "购买商品",
     "items": [
       {
         "id": "od1",
@@ -41,8 +55,8 @@
           "$asset": "cart/product-yuanqi.png"
         },
         "price": "29.90",
-        "quantity": 2,
-        "checked": true
+        "originPrice": "38.00",
+        "showAddToCart": true
       },
       {
         "id": "od2",
@@ -52,8 +66,17 @@
           "$asset": "cart/product-haoxian.png"
         },
         "price": "12.80",
-        "quantity": 1,
-        "checked": true
+        "showAddToCart": true
+      },
+      {
+        "id": "od3",
+        "title": "崇明小葱 200g 现摘",
+        "spec": "200g/把",
+        "image": {
+          "$asset": "cart/product-xiaocong.png"
+        },
+        "price": "3.90",
+        "showAddToCart": true
       }
     ]
   },

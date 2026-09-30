@@ -166,6 +166,12 @@
   },
   "states": {
     "viewCoupons": { "label": "看优惠", "overlay": "coupons" },
-    "outOfStock": { "label": "缺货", "patch": { "cta": { "outOfStock": true } } }
+    "outOfStock": { "label": "缺货", "patch": { "cta": { "outOfStock": true } } },
+    "otherSpec": {
+      "label": "切换规格",
+      "patch": {
+        "summary": { "$mock": "product.summaryOtherSpec" }
+      }
+    }
   }
 }

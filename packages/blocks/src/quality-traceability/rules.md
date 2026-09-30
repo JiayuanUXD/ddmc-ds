@@ -33,7 +33,7 @@
 | 第 16 行 `卡片底` | 手写两层 linear-gradient 叠加（rgba(255,255,255,0.4) + -88.62deg 浅绿） | `vars.qualityTraceability.cardBgGradient1/2` | Token 变量化 |
 | 第 19 行 `标题渐变` | 手写黑 60% 叠加深绿渐变（rgba(0,0,0,0.6) + 90deg 深绿） | `vars.qualityTraceability.titleGradientOverlay/Base` | Token 变量化 |
 | 第 24 行 `虚线` | 手写 `0.5px`、`0.6` 透明度、`2px/4px` 虚线渐变 | `vars.qualityTraceability.timelineLineHeight/Opacity/DotColor` + `vars.space['2']/['4']` | 零硬编码，严格遵循 Token 规范 |
-| 第 35-50 行 `盾牌` | 手写 1.13、13.5、15.75、8.682 等数十处数值 | `vars.qualityTraceability.shield*` | 全部位置、尺寸均收拢到组件级设计变量 |
+| 第 35-50 行 `盾牌` | 手写 1.13、13.5、15.75、8.682 等数十处数值 | 外框尺寸 `shield-width/height`，各层位置在 `assets/layers.ts` 百分比 inset（P3-R20） | 图层坐标不登记成逐层设计变量 |
 | 第 60-63 行 外卡 | 硬编码内阴影 0.5px 与 padding 14px 9px 12px | `vars.size['0-5']` + `vars.space['14']` + `vars.space.card.padding` + `vars.space['12']` | 结构化空间尺度 |
 | 第 67-68 行 标题字 | 13/18px bold 字间距 0.6px | `vars.qualityTraceability.titleText` + `titleTextLetterSpacing` | 复合排版变量完整还原 |
 | 第 79 行 时间轴圆点 | 5×5 圆点、accentGreen.hover 色 | `vars.qualityTraceability.timelineDotSize` + `vars.qualityTraceability.timelineDotColor` | 设计变量驱动节点样式 |
