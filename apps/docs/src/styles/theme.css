@@ -53,11 +53,18 @@
   background-color: var(--docs-color-surface-muted);
 }
 
+/* 切换项的文字不换行：窄屏上「跟随系统」曾被挤成一字一行（最终评审 I-1） */
 .docs-segmented-item {
   height: var(--docs-segmented-item-height);
   padding: 0 var(--space-6);
   border-radius: var(--radius-full);
+  white-space: nowrap;
   color: var(--docs-color-fg-muted);
+}
+
+/* 紧凑模式（手机宽度）：切换项左右内边距收窄，给顶部栏的其它部分让出位置 */
+[data-compact] .docs-segmented-item {
+  padding: 0 var(--space-4);
 }
 
 .docs-segmented-item[aria-checked='true'] {

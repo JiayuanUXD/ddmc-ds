@@ -180,6 +180,7 @@ export const vars = {
   },
   "docs": {
     "articlePaddingX": "var(--docs-article-padding-x)",
+    "breakpointCompact": "var(--docs-breakpoint-compact)",
     "breakpointSidebar": "var(--docs-breakpoint-sidebar)",
     "breakpointToc": "var(--docs-breakpoint-toc)",
     "codeCollapsedHeight": "var(--docs-code-collapsed-height)",
@@ -1362,6 +1363,7 @@ export const values = {
   },
   "docs": {
     "articlePaddingX": "48px",
+    "breakpointCompact": "640px",
     "breakpointSidebar": "1024px",
     "breakpointToc": "1280px",
     "codeCollapsedHeight": "146px",
@@ -4752,6 +4754,7 @@ export const values = {
   "app": {
     "docs": {
       "articlePaddingX": "48px",
+      "breakpointCompact": "640px",
       "breakpointSidebar": "1024px",
       "breakpointToc": "1280px",
       "codeCollapsedHeight": "146px",

@@ -9,6 +9,11 @@
   gap: var(--space-12);
 }
 
+/* 紧凑模式（手机宽度，最终评审 I-1）：标题一行放不下时「复制为 Markdown」换到下一行，标题不再被挤成一字一行 */
+[data-compact] .docs-component-title-row {
+  flex-wrap: wrap;
+}
+
 .docs-component-title {
   display: flex;
   flex-wrap: wrap;

@@ -35,13 +35,21 @@ export function TopNav({ onOpenSearch, onOpenMenu, menuOpen = false }: TopNavPro
             </button>
           )}
           <Link to="/" className="docs-brand">
-            <span className="docs-text-brand">叮咚设计系统</span>
-            <span className="docs-text-label docs-fg-muted">v{dsVersion}</span>
+            <span className="docs-brand-name docs-text-brand">叮咚设计系统</span>
+            <span className="docs-brand-version docs-text-label docs-fg-muted">v{dsVersion}</span>
           </Link>
           <div className="docs-header-center">
-            <button type="button" className="docs-search-trigger docs-text-nav" onClick={onOpenSearch} aria-keyshortcuts="Meta+K Control+K">
+            {/* 可访问名称固定是「搜索」（aria-label）：紧凑模式（手机宽度）下文字和快捷键提示都藏起来、只留图标，名称不能跟着没了；
+                快捷键由 aria-keyshortcuts 说明 */}
+            <button
+              type="button"
+              className="docs-search-trigger docs-text-nav"
+              aria-label="搜索"
+              onClick={onOpenSearch}
+              aria-keyshortcuts="Meta+K Control+K"
+            >
               <ShellIcon name="Search" size={16} />
-              <span className="flex-1 text-left">搜索</span>
+              <span className="docs-search-trigger-label flex-1 text-left">搜索</span>
               <kbd className="docs-kbd docs-text-nav">⌘K</kbd>
             </button>
           </div>

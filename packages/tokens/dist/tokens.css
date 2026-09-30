@@ -136,6 +136,7 @@
   --divider-title-line-top: 18.5px;
   --divider-title-title-text: 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --docs-article-padding-x: 48px;
+  --docs-breakpoint-compact: 640px;
   --docs-breakpoint-sidebar: 1024px;
   --docs-breakpoint-toc: 1280px;
   --docs-code-collapsed-height: 146px;

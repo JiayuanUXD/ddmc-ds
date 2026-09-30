@@ -72,6 +72,15 @@
   background-color: var(--docs-color-surface-muted);
 }
 
+/* 表格单元格与行内代码里很长的、没有空格的字串（设计变量路径、文件路径）可以在任意位置折行：否则窄屏上它们把整页撑出
+ * 横向滚动（最终评审 I-1：375 宽时指南「设计变量怎么用」的 docs.sidebar-width 一格就多出 242）。代码块（pre）不受影响：
+ * 它的 white-space 是 pre，本来就不折行，照旧横向滚动 */
+.docs-prose td,
+.docs-prose th,
+.docs-prose code {
+  overflow-wrap: anywhere;
+}
+
 .docs-prose pre {
   padding: var(--space-16);
   overflow-x: auto;

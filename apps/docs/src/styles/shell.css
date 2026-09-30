@@ -34,11 +34,20 @@
   min-width: 0;
 }
 
+/* 站名不换行：一行放不下时（最窄的手机）站名截断成省略号，不一字一行地往下排（最终评审 I-1） */
 .docs-brand {
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-10);
+  min-width: 0;
+  white-space: nowrap;
   color: var(--docs-color-fg);
+}
+
+.docs-brand-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .docs-icon-button {
@@ -238,4 +247,36 @@
   border-radius: var(--radius-full);
   background-color: var(--docs-color-surface-muted);
   color: var(--docs-color-fg);
+}
+
+/* 紧凑模式（手机宽度：视口窄于 docs.breakpoint-compact，Shell 在 .docs-app 上标 data-compact；最终评审 I-1）。
+ * 原来的内边距是给桌面的：顶部栏容器 20 加顶部栏行 24、正文列 48，375 宽的手机上正文只剩 239 宽，站名、标题一字一行。
+ * 改成顶部栏与正文左右各留 16，行内不再另加；版本号藏起来。顶部栏行的间距收到 4：菜单按钮、站名、只留图标的搜索框、
+ * 深浅色切换在 360 宽（常见的安卓手机）也能排成一行；更窄时站名截断（见上面的 .docs-brand）。 */
+[data-compact] .docs-header-inner,
+[data-compact] .docs-layout {
+  padding: 0 var(--space-16);
+}
+
+[data-compact] .docs-header-row {
+  gap: var(--space-4);
+  padding: 0;
+}
+
+/* 搜索框在紧凑模式下是固定宽度的图标按钮：中间这一栏不能被挤得比它还窄 */
+[data-compact] .docs-header-center {
+  min-width: auto;
+}
+
+[data-compact] .docs-brand-version {
+  display: none;
+}
+
+[data-compact] .docs-tabs-row {
+  padding: 0;
+}
+
+[data-compact] .docs-article {
+  padding-right: 0;
+  padding-left: 0;
 }

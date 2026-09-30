@@ -513,3 +513,61 @@ describe('窄屏抽屉是原生模态对话框', () => {
     await expect.element(drawer).not.toBeInTheDocument()
   })
 })
+
+// 最终评审 I-1：手机宽度（窄于 docs.breakpoint-compact）下，搜索入口曾缩到 16 宽（触屏没有 ⌘K，它是唯一的搜索入口）、
+// 站名和标题一字一行、好几个页面能横向滚动。紧凑模式收窄内边距、搜索入口只留图标（可访问名称仍是「搜索」）。
+describe('手机宽度（紧凑模式）', () => {
+  const PHONE = { width: 375, height: 812 }
+  /** 整页没有横向滚动：文档的内容宽度不超过视口 */
+  const pageWidths = () => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })
+
+  /** 不看预览：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 不挂载（预览槽照样占着 375 宽） */
+  function withoutPreviewFrames() {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+        takeRecords() {
+          return []
+        }
+      },
+    )
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('375 宽：搜索入口至少 32 宽，可访问名称是「搜索」，点它打开搜索弹窗；站名不逐字换行', async () => {
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/components/Button')
+    const trigger = screen.getByRole('button', { name: '搜索', exact: true })
+    await expect.element(trigger).toBeInTheDocument()
+    expect(trigger.element().getBoundingClientRect().width, '搜索入口的宽度').toBeGreaterThanOrEqual(32)
+    const brand = document.querySelector<HTMLElement>('.docs-brand .docs-text-brand')!
+    expect(brand.getBoundingClientRect().height, '站名只占一行').toBe(parseFloat(getComputedStyle(brand).lineHeight))
+    await trigger.click()
+    await expect.element(screen.getByRole('dialog', { name: '搜索文档' })).toBeInTheDocument()
+  })
+
+  it('375 宽打开指南「设计变量怎么用」：内容到齐后页面没有横向滚动', async () => {
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/guides/tokens')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量怎么用' })).toBeInTheDocument()
+    expect(document.querySelector('[data-docs-article] table'), '前提：正文里的表格已经渲染').not.toBeNull()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+  })
+
+  it('375 宽打开楼层 CouponList：内容到齐后页面没有横向滚动', async () => {
+    withoutPreviewFrames()
+    await page.viewport(PHONE.width, PHONE.height)
+    const screen = await renderAt('/components/CouponList')
+    await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    expect(document.querySelector('[data-docs-article] .docs-prose'), '前提：使用规则已经渲染').not.toBeNull()
+    await twoFrames()
+    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
+  })
+})

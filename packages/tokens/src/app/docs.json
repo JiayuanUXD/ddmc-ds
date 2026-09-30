@@ -120,6 +120,12 @@
       "$extensions": { "com.ddmc": { "label": "文档站·侧边栏断点", "provisional": true } },
       "$description": "视口宽度低于这个值时左侧目录收进抽屉（方案 §3.4，设计负责人 2026-09-29 确认），读取方式同 docs.breakpoint-toc"
     },
+    "breakpoint-compact": {
+      "$type": "dimension",
+      "$value": "640px",
+      "$extensions": { "com.ddmc": { "label": "文档站·紧凑模式断点", "provisional": true } },
+      "$description": "视口宽度低于这个值时进入紧凑模式（手机宽度）：收窄顶部栏与正文的左右内边距、隐藏版本号、搜索框只留图标。方案 §3.4 只规定 1024 以下用抽屉，没有规定手机宽度；取值来自文档站最终评审 I-1 的修法（本项目自定，HeroUI 没有对应实测），读取方式同 docs.breakpoint-toc"
+    },
     "viewport-height": {
       "$type": "dimension",
       "$value": "100dvh",
