@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx 第 55 行 #FF3133"
     },
     "badge-font-size": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx 第 66 行 fontSize 9"
     },
     "badge-line-height": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx 第 69 行 lineHeight 10px"
     },
     "badge-padding-y": {
       "$type": "dimension",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 2.5px"
     },
     "badge-padding-x": {
       "$type": "dimension",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 3px"
     },
     "badge-radius-round": {
       "$type": "dimension",
@@ -97,7 +97,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 7.5px"
     },
     "badge-radius-sharp": {
       "$type": "dimension",
@@ -108,7 +108,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 2px"
     },
     "indicator-track-width": {
       "$type": "dimension",
@@ -119,7 +119,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 110 行 trackWidth 22"
     },
     "indicator-pill-width": {
       "$type": "dimension",
@@ -130,7 +130,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 111 行 pillWidth 12.5"
     },
     "indicator-height": {
       "$type": "dimension",
@@ -141,7 +141,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx 第 124 行 height 5"
     },
     "label-color-standard": {
       "$type": "color",
@@ -152,7 +152,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行 size === 38 时 #333333"
     },
     "label-color-small": {
       "$type": "color",
@@ -163,7 +163,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx"
+      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行其余尺寸 #4D4D4D"
     },
     "block-bg-gradient": {
       "$type": "gradient",

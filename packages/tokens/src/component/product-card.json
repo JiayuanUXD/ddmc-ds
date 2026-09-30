@@ -38,6 +38,28 @@
       },
       "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，第 296 行，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」与 ddds 源码两处独立来源印证"
     },
+    "rank-tag-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片榜单标签底色（accentGold.hover #F6EACE），来自 ddds src/components/商品卡片/商品卡片.tsx 第 321 行，精确对应 color.rank-gold.200"
+    },
+    "rank-tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds 商品卡片榜单标签文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 330 行，精确对应 color.rank-gold.800"
+    },
     "light-green-badge-bg": {
       "$type": "color",
       "$value": "#E6F8EC",

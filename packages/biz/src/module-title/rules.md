@@ -27,11 +27,7 @@
 | 属性 / 元素 | ddds 取值（文件:行） | 新设计变量 / 实现 | 解析值 | 是否一致 |
 |---|---|---|---|---|
 | 今日疯抢容器尺寸 | `width: 60, height: 22` (模块标题.tsx:21) | `vars.moduleTitle.frenzyWidth` / `vars.moduleTitle.frenzyHeight` | 60px × 22px | 一致 |
-| 字形「今」定位与尺寸 | `left: 0, top: 4, width: 13.885, height: 13.931` (模块标题.tsx:28-32) | `0` / `vars.moduleTitle.frenzyCharJin*` | left: 0, top: 4px, 13.885×13.931px | 一致 |
-| 字形「日」定位与尺寸 | `left: 16.55, top: 4.31, width: 11.344, height: 13.625` (模块标题.tsx:40-44) | `vars.moduleTitle.frenzyCharRi*` | left: 16.55px, top: 4.31px, 11.344×13.625px | 一致 |
-| 字形「疯」定位与尺寸 | `left: 30.56, top: 4, width: 13.901, height: 13.931` (模块标题.tsx:52-56) | `vars.moduleTitle.frenzyCharFeng*` | left: 30.56px, top: 4px, 13.901×13.931px | 一致 |
-| 字形「抢」定位与尺寸 | `left: 45.87, top: 4, width: 13.962, height: 13.931` (模块标题.tsx:64-68) | `vars.moduleTitle.frenzyCharQiang*` | left: 45.87px, top: 4px, 13.962×13.931px | 一致 |
-| 火焰装饰定位与尺寸 | `left: 35.93, top: 8.53, width: 6.787, height: 9.032, rotate(-11.31deg)` (模块标题.tsx:76-81) | `vars.moduleTitle.frenzyFlame*` / `rotate(-11.31deg)` | left: 35.93px, top: 8.53px, 6.787×9.032px, rotate(-11.31deg) | 一致 |
+| 字形与火焰的位置 | 绝对像素 (模块标题.tsx:28-81) | `assets/layers.ts` 的百分比 inset（P3-R20） | 相对 60×22 容器，火焰另加 `rotate(-11.31deg)` | 一致 |
 
 ## 示例
 

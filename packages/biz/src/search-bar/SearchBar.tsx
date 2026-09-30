@@ -1,11 +1,9 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, LayeredImage, OptionalPressable } from '@ddmc-ds/ui'
 import { vars } from '@ddmc-ds/tokens'
 import { searchBarMeta } from './search-bar.meta.js'
-import aiCircle from './assets/ai-circle.svg'
-import aiGlyph from './assets/ai-glyph.svg'
-import aiSpark from './assets/ai-spark.svg'
+import { SEARCH_AI_LAYERS, SEARCH_AI_SPARK } from './assets/layers.js'
 
 export interface SearchBarProps {
   /** 推荐搜索热词 */
@@ -65,36 +63,8 @@ export function SearchBar({
             background: 'transparent',
           }}
         >
-          <img
-            src={aiCircle}
-            alt=""
-            style={{
-              position: 'absolute',
-              left: vars.size['1'],
-              top: vars.size['1'],
-              width: vars.size['30'],
-              height: vars.size['30'],
-            }}
-          />
-          <img
-            src={aiGlyph}
-            alt=""
-            style={{
-              position: 'absolute',
-              left: vars.searchBar.aiGlyphLeft,
-              top: vars.searchBar.aiGlyphTop,
-              width: vars.searchBar.aiGlyphWidth,
-              height: vars.searchBar.aiGlyphHeight,
-            }}
-          />
-          <img
-            src={aiSpark}
-            alt=""
-            style={{
-              position: 'absolute',
-              inset: '46.8% 23.5% 30.34% 24.47%',
-            }}
-          />
+          <LayeredImage layers={SEARCH_AI_LAYERS} />
+          <img src={SEARCH_AI_SPARK.src} alt="" aria-hidden style={{ position: 'absolute', inset: SEARCH_AI_SPARK.inset }} />
         </OptionalPressable>
       )}
 

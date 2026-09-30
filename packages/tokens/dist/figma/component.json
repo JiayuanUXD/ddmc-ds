@@ -951,7 +951,7 @@
     "badge-bg": {
       "$type": "color",
       "$value": "#FF3133",
-      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx 第 55 行 #FF3133",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
@@ -963,7 +963,7 @@
     "badge-font-size": {
       "$type": "dimension",
       "$value": "9px",
-      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx 第 66 行 fontSize 9",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标字号",
@@ -975,7 +975,7 @@
     "badge-line-height": {
       "$type": "dimension",
       "$value": "10px",
-      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx 第 69 行 lineHeight 10px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标行高",
@@ -987,7 +987,7 @@
     "badge-padding-x": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 3px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标水平内边距",
@@ -999,7 +999,7 @@
     "badge-padding-y": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 2.5px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标垂直内边距",
@@ -1011,7 +1011,7 @@
     "badge-radius-round": {
       "$type": "dimension",
       "$value": "7.5px",
-      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 7.5px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标大圆角",
@@ -1023,7 +1023,7 @@
     "badge-radius-sharp": {
       "$type": "dimension",
       "$value": "2px",
-      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 2px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标小圆角",
@@ -1047,7 +1047,7 @@
     "indicator-height": {
       "$type": "dimension",
       "$value": "5px",
-      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx 第 124 行 height 5",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页指示器高度",
@@ -1059,7 +1059,7 @@
     "indicator-pill-width": {
       "$type": "dimension",
       "$value": "12.5px",
-      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 111 行 pillWidth 12.5",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页滑块宽度",
@@ -1071,7 +1071,7 @@
     "indicator-track-width": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 110 行 trackWidth 22",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页轨道宽度",
@@ -1083,7 +1083,7 @@
     "label-color-small": {
       "$type": "color",
       "$value": "#333333",
-      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行其余尺寸 #4D4D4D",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标标签文字颜色",
@@ -1095,7 +1095,7 @@
     "label-color-standard": {
       "$type": "color",
       "$value": "#4D4D4D",
-      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行 size === 38 时 #333333",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
@@ -1516,234 +1516,6 @@
     }
   },
   "module-title": {
-    "frenzy-char-feng-height": {
-      "$type": "dimension",
-      "$value": "13.931px",
-      "$description": "ddds 模块标题今日疯抢字形「疯」高 13.931px（src/components/模块标题/模块标题.tsx 第 55 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形疯高",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-feng-height"
-        }
-      }
-    },
-    "frenzy-char-feng-left": {
-      "$type": "dimension",
-      "$value": "30.56px",
-      "$description": "ddds 模块标题今日疯抢字形「疯」左偏移 30.56px（src/components/模块标题/模块标题.tsx 第 52 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形疯左偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-feng-left"
-        }
-      }
-    },
-    "frenzy-char-feng-top": {
-      "$type": "dimension",
-      "$value": "4px",
-      "$description": "ddds 模块标题今日疯抢字形「疯」上偏移 4px（src/components/模块标题/模块标题.tsx 第 53 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形疯上偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-feng-top"
-        }
-      }
-    },
-    "frenzy-char-feng-width": {
-      "$type": "dimension",
-      "$value": "13.901px",
-      "$description": "ddds 模块标题今日疯抢字形「疯」宽 13.901px（src/components/模块标题/模块标题.tsx 第 54 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形疯宽",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-feng-width"
-        }
-      }
-    },
-    "frenzy-char-jin-height": {
-      "$type": "dimension",
-      "$value": "13.931px",
-      "$description": "ddds 模块标题今日疯抢字形「今」高 13.931px（src/components/模块标题/模块标题.tsx 第 31 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形今高",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-jin-height"
-        }
-      }
-    },
-    "frenzy-char-jin-top": {
-      "$type": "dimension",
-      "$value": "4px",
-      "$description": "ddds 模块标题今日疯抢字形「今」上偏移 4px（src/components/模块标题/模块标题.tsx 第 29 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形今上偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-jin-top"
-        }
-      }
-    },
-    "frenzy-char-jin-width": {
-      "$type": "dimension",
-      "$value": "13.885px",
-      "$description": "ddds 模块标题今日疯抢字形「今」宽 13.885px（src/components/模块标题/模块标题.tsx 第 30 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形今宽",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-jin-width"
-        }
-      }
-    },
-    "frenzy-char-qiang-height": {
-      "$type": "dimension",
-      "$value": "13.931px",
-      "$description": "ddds 模块标题今日疯抢字形「抢」高 13.931px（src/components/模块标题/模块标题.tsx 第 67 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形抢高",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-qiang-height"
-        }
-      }
-    },
-    "frenzy-char-qiang-left": {
-      "$type": "dimension",
-      "$value": "45.87px",
-      "$description": "ddds 模块标题今日疯抢字形「抢」左偏移 45.87px（src/components/模块标题/模块标题.tsx 第 64 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形抢左偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-qiang-left"
-        }
-      }
-    },
-    "frenzy-char-qiang-top": {
-      "$type": "dimension",
-      "$value": "4px",
-      "$description": "ddds 模块标题今日疯抢字形「抢」上偏移 4px（src/components/模块标题/模块标题.tsx 第 65 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形抢上偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-qiang-top"
-        }
-      }
-    },
-    "frenzy-char-qiang-width": {
-      "$type": "dimension",
-      "$value": "13.962px",
-      "$description": "ddds 模块标题今日疯抢字形「抢」宽 13.962px（src/components/模块标题/模块标题.tsx 第 66 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形抢宽",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-qiang-width"
-        }
-      }
-    },
-    "frenzy-char-ri-height": {
-      "$type": "dimension",
-      "$value": "13.625px",
-      "$description": "ddds 模块标题今日疯抢字形「日」高 13.625px（src/components/模块标题/模块标题.tsx 第 43 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形日高",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-ri-height"
-        }
-      }
-    },
-    "frenzy-char-ri-left": {
-      "$type": "dimension",
-      "$value": "16.55px",
-      "$description": "ddds 模块标题今日疯抢字形「日」左偏移 16.55px（src/components/模块标题/模块标题.tsx 第 40 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形日左偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-ri-left"
-        }
-      }
-    },
-    "frenzy-char-ri-top": {
-      "$type": "dimension",
-      "$value": "4.31px",
-      "$description": "ddds 模块标题今日疯抢字形「日」上偏移 4.31px（src/components/模块标题/模块标题.tsx 第 41 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形日上偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-ri-top"
-        }
-      }
-    },
-    "frenzy-char-ri-width": {
-      "$type": "dimension",
-      "$value": "11.344px",
-      "$description": "ddds 模块标题今日疯抢字形「日」宽 11.344px（src/components/模块标题/模块标题.tsx 第 42 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·字形日宽",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-char-ri-width"
-        }
-      }
-    },
-    "frenzy-flame-height": {
-      "$type": "dimension",
-      "$value": "9.032px",
-      "$description": "ddds 模块标题今日疯抢火焰装饰高 9.032px（src/components/模块标题/模块标题.tsx 第 79 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·火焰高",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-flame-height"
-        }
-      }
-    },
-    "frenzy-flame-left": {
-      "$type": "dimension",
-      "$value": "35.93px",
-      "$description": "ddds 模块标题今日疯抢火焰装饰左偏移 35.93px（src/components/模块标题/模块标题.tsx 第 76 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·火焰左偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-flame-left"
-        }
-      }
-    },
-    "frenzy-flame-top": {
-      "$type": "dimension",
-      "$value": "8.53px",
-      "$description": "ddds 模块标题今日疯抢火焰装饰上偏移 8.53px（src/components/模块标题/模块标题.tsx 第 77 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·火焰上偏移",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-flame-top"
-        }
-      }
-    },
-    "frenzy-flame-width": {
-      "$type": "dimension",
-      "$value": "6.787px",
-      "$description": "ddds 模块标题今日疯抢火焰装饰宽 6.787px（src/components/模块标题/模块标题.tsx 第 78 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "模块标题·火焰宽",
-          "provisional": true,
-          "figmaPath": "module-title/frenzy-flame-width"
-        }
-      }
-    },
     "frenzy-height": {
       "$type": "dimension",
       "$value": "22px",
@@ -1759,7 +1531,7 @@
     "frenzy-width": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "ddds 模块标题今日疯抢容器宽 60px（src/components/模块标题/模块标题.tsx 第 21 行）",
+      "$description": "ddds 模块标题今日疯抢容器宽 60px（src/components/模块标题/模块标题.tsx 第 21 行）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量",
       "$extensions": {
         "com.ddmc": {
           "label": "模块标题·今日疯抢容器宽度",
@@ -2171,6 +1943,30 @@
           "label": "商品卡片·榜单横幅底色",
           "provisional": true,
           "figmaPath": "product-card/rank-banner-bg"
+        }
+      }
+    },
+    "rank-tag-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.200}",
+      "$description": "ddds 商品卡片榜单标签底色（accentGold.hover #F6EACE），来自 ddds src/components/商品卡片/商品卡片.tsx 第 321 行，精确对应 color.rank-gold.200",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单标签底色",
+          "provisional": true,
+          "figmaPath": "product-card/rank-tag-bg"
+        }
+      }
+    },
+    "rank-tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "ddds 商品卡片榜单标签文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 330 行，精确对应 color.rank-gold.800",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·榜单标签文字",
+          "provisional": true,
+          "figmaPath": "product-card/rank-tag-text"
         }
       }
     },
@@ -2850,147 +2646,15 @@
         }
       }
     },
-    "shield-body-height": {
-      "$type": "dimension",
-      "$value": "15.75px",
-      "$description": "品控溯源盾牌主体高度 15.75px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌主体高度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-body-height"
-        }
-      }
-    },
-    "shield-body-left": {
-      "$type": "dimension",
-      "$value": "1.13px",
-      "$description": "品控溯源盾牌主体左偏移 1.13px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌主体左偏移",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-body-left"
-        }
-      }
-    },
-    "shield-body-top": {
-      "$type": "dimension",
-      "$value": "1.13px",
-      "$description": "品控溯源盾牌主体顶偏移 1.13px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌主体顶偏移",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-body-top"
-        }
-      }
-    },
-    "shield-body-width": {
-      "$type": "dimension",
-      "$value": "13.5px",
-      "$description": "品控溯源盾牌主体宽度 13.5px，来自 ddds src/blocks/品控溯源/index.tsx 第 36 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌主体宽度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-body-width"
-        }
-      }
-    },
-    "shield-check-height": {
-      "$type": "dimension",
-      "$value": "5.969px",
-      "$description": "品控溯源盾牌对勾高度 5.969px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌对勾高度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-check-height"
-        }
-      }
-    },
-    "shield-check-left": {
-      "$type": "dimension",
-      "$value": "4.96px",
-      "$description": "品控溯源盾牌对勾左偏移 4.96px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌对勾左偏移",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-check-left"
-        }
-      }
-    },
-    "shield-check-top": {
-      "$type": "dimension",
-      "$value": "5.84px",
-      "$description": "品控溯源盾牌对勾顶偏移 5.84px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌对勾顶偏移",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-check-top"
-        }
-      }
-    },
-    "shield-check-width": {
-      "$type": "dimension",
-      "$value": "6.672px",
-      "$description": "品控溯源盾牌对勾宽度 6.672px，来自 ddds src/blocks/品控溯源/index.tsx 第 46 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌对勾宽度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-check-width"
-        }
-      }
-    },
     "shield-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "品控溯源盾牌图标外框高度 18px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行",
+      "$description": "品控溯源盾牌图标外框高度 18px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行。各层位置在楼层 assets/layers.ts 里，按 P3-R20 用百分比 inset",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌外框高度",
           "provisional": true,
           "figmaPath": "quality-traceability/shield-height"
-        }
-      }
-    },
-    "shield-highlight-height": {
-      "$type": "dimension",
-      "$value": "13.521px",
-      "$description": "品控溯源盾牌高光高度 13.521px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌高光高度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-highlight-height"
-        }
-      }
-    },
-    "shield-highlight-top": {
-      "$type": "dimension",
-      "$value": "1.21px",
-      "$description": "品控溯源盾牌高光顶偏移 1.21px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌高光顶偏移",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-highlight-top"
-        }
-      }
-    },
-    "shield-highlight-width": {
-      "$type": "dimension",
-      "$value": "8.682px",
-      "$description": "品控溯源盾牌高光宽度 8.682px，来自 ddds src/blocks/品控溯源/index.tsx 第 43 行",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "品控溯源·盾牌高光宽度",
-          "provisional": true,
-          "figmaPath": "quality-traceability/shield-highlight-width"
         }
       }
     },
@@ -3168,58 +2832,10 @@
     }
   },
   "search-bar": {
-    "ai-glyph-height": {
-      "$type": "dimension",
-      "$value": "13.431px",
-      "$description": "搜索栏 AI 字形高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形高度",
-          "provisional": true,
-          "figmaPath": "search-bar/ai-glyph-height"
-        }
-      }
-    },
-    "ai-glyph-left": {
-      "$type": "dimension",
-      "$value": "7.51px",
-      "$description": "搜索栏 AI 字形左边距，来自 ddds src/components/搜索栏/搜索栏.tsx",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形左边距",
-          "provisional": true,
-          "figmaPath": "search-bar/ai-glyph-left"
-        }
-      }
-    },
-    "ai-glyph-top": {
-      "$type": "dimension",
-      "$value": "8.1px",
-      "$description": "搜索栏 AI 字形上边距，来自 ddds src/components/搜索栏/搜索栏.tsx",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形上边距",
-          "provisional": true,
-          "figmaPath": "search-bar/ai-glyph-top"
-        }
-      }
-    },
-    "ai-glyph-width": {
-      "$type": "dimension",
-      "$value": "16.576px",
-      "$description": "搜索栏 AI 字形宽度，来自 ddds src/components/搜索栏/搜索栏.tsx",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "搜索栏·AI字形宽度",
-          "provisional": true,
-          "figmaPath": "search-bar/ai-glyph-width"
-        }
-      }
-    },
     "btn-bg": {
       "$type": "color",
       "$value": "#2F2D30",
-      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx SEARCH_BTN_BG",
+      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx 第 13 行 SEARCH_BTN_BG",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮底色",
@@ -3231,7 +2847,7 @@
     "btn-height": {
       "$type": "dimension",
       "$value": "28px",
-      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 h-[28px]",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮高度",
@@ -3243,7 +2859,7 @@
     "btn-radius": {
       "$type": "dimension",
       "$value": "31.2px",
-      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 rounded-[31.2px]",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮圆角",
@@ -3255,7 +2871,7 @@
     "btn-width": {
       "$type": "dimension",
       "$value": "52px",
-      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 w-[52px]",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮宽度",
@@ -3291,7 +2907,7 @@
     "input-height": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx",
+      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 1 行注释「高 32」与第 19 行 AI 入口 size-[32px]",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·容器高度",

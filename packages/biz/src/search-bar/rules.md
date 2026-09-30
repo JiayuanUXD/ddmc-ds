@@ -14,7 +14,7 @@
 | 功能点 / 结构 | ddds 原实现（`搜索栏.tsx`） | ddmc-ds 重构实现（`SearchBar.tsx`） | 差异与重构理由 |
 |-------------|--------------------------|-----------------------------------|---------------|
 | 容器布局 | `flex w-full items-start gap-[9px] px-[9px]` (搜索栏.tsx:17) | flex, `gap: vars.space['9']`, `paddingLeft: vars.space['9']`, `paddingRight: vars.space['9']` | 消除硬编码，改用 tokens |
-| AI 入口 | `div role="button"` 手写容器 + 绝对定位 3 图层 (搜索栏.tsx:19-23) | 原生 `button type="button"`，无障碍支持键盘 Tab 聚焦与 Enter 激活 | 提升 a11y 无障碍标准 |
+| AI 入口 | `div role="button"` 手写容器 + 绝对定位 3 图层 (搜索栏.tsx:19-23) | 原生 button + `assets/layers.ts` 百分比 inset（P3-R20） | 图层位置不再登记成设计变量 |
 | 扫码图标 | `<Icon name="Scanner" size={16}>` (搜索栏.tsx:27) | `<Icon name="Scanner" size={16}>` | 1:1 视觉保持，包装为原生语义 button |
 | 分隔线 | `h-[18px] w-px bg-dark-black20` (搜索栏.tsx:29) | `vars.searchBar.dividerBg` (#CCCCCC) | 消除硬编码，精准还原 #CCCCCC |
 | 推荐热词 | 文本单行省略 `text-[14px] leading-[16px]` (搜索栏.tsx:30) | `type-standard-14` 排版类与 `vars.color.text.secondary` | 使用统一排版与文本颜色 token |
