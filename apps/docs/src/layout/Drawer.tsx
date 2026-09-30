@@ -88,8 +88,14 @@ export function Drawer({ onClose, children }: DrawerProps) {
         close()
       }}
       onClick={(event) => {
-        // 点在 <dialog> 元素本身上的只可能是遮罩：抽屉盒子里全是内容，没有空白（见 shell.css）
-        if (event.target === dialogRef.current) close()
+        // 遮罩是 <dialog> 的 ::backdrop，点在遮罩上事件的目标是 <dialog> 元素本身；但抽屉盒子里没落在里面那层上的地方，目标也是 <dialog>
+        // 本身——右边缘那条 1px 的边框就画在 <dialog> 上（见 shell.css）。所以光看目标不够，还要看指针落点：在抽屉的盒子外面才算点遮罩。
+        // 盒子的右沿、下沿不含在里面（再挪一个像素就已经是遮罩了）。
+        const dialog = dialogRef.current
+        if (!dialog || event.target !== dialog) return
+        const box = dialog.getBoundingClientRect()
+        const { clientX: x, clientY: y } = event
+        if (x < box.left || x >= box.right || y < box.top || y >= box.bottom) close()
       }}
     >
       <div className="docs-drawer-inner">

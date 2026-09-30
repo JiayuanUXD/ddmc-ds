@@ -231,7 +231,7 @@
   padding: 0;
   border: 0;
   /* 右边一条 1px 的边框（docs.color.border）：抽屉与页面底同色，深色下遮罩是半透明黑，黑色抽屉与变暗的页面之间没有别的边界（HeroUI 靠背景
-   * 模糊分开，叮咚的遮罩没有模糊） */
+   * 模糊分开，叮咚的遮罩没有模糊）。边框画在 <dialog> 元素自己身上，点它算点在抽屉上、不算点遮罩（Drawer.tsx 按指针落点判断） */
   border-right: var(--size-1) solid var(--docs-color-border);
   overflow-y: auto;
   /* 让出顶部吸顶的「关闭目录」那一栏（上内边距 8 加按钮 36，见下面的 .docs-drawer-header）：键盘回退到被它盖住的链接时，
@@ -247,7 +247,8 @@
   background-color: var(--docs-color-overlay);
 }
 
-/* 里面这层铺满抽屉的整个高度：抽屉自己的盒子里没有空白处，点在 <dialog> 元素本身上的只可能是遮罩 */
+/* 里面这层铺满抽屉的整个高度（目录比抽屉矮时，下面的空白也在这一层里，面板把它撑开）。点击算不算点遮罩不靠这一层撑满：
+ * 点在抽屉边框上的目标也是 <dialog> 本身，Drawer.tsx 看指针落点在不在抽屉的盒子外面 */
 .docs-drawer-inner {
   display: flex;
   flex-direction: column;

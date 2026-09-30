@@ -525,8 +525,8 @@ describe('窄屏抽屉是原生模态对话框', () => {
   })
 
   it('点遮罩关闭；点抽屉里面（包括目录下面的空白处）不关', async () => {
-    // 设计变量栏目的目录只有十几项，比窗口矮：目录下面有一片空白，点在那里也不该关（浏览器把点在 <dialog> 元素本身上的点击
-    // 当成点遮罩，所以抽屉里面那一层必须铺满整个抽屉）
+    // 设计变量栏目的目录只有十几项，比窗口矮：目录下面有一片空白，点在那里也不该关（那片空白是里面那一层的，铺满整个抽屉；
+    // 点在 <dialog> 元素本身上的点击要看指针落点才知道是不是遮罩，见下一条）
     const { screen, drawer } = await openDrawerByKeyboard('/tokens/color')
     await drawer.getByText('设计变量', { exact: true }).click()
     expect(document.querySelector('[aria-label="目录"]'), '点抽屉里的分组标题不该关').not.toBeNull()
@@ -536,6 +536,26 @@ describe('窄屏抽屉是原生模态对话框', () => {
     // 遮罩铺满整个视口；抽屉靠左，点在它右边缘外面 8 像素
     const width = drawer.element().getBoundingClientRect().width
     await userEvent.click(drawer, { position: { x: width + 8, y: 8 } })
+    await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
+    expect(document.documentElement.style.overflow, '点遮罩关掉以后锁解开').toBe('')
+  })
+
+  // F1 修复轮 1 复审：抽屉右边那条 1px 的边框（docs.color.border）画在 <dialog> 元素自己身上，不在里面那层上，点在边框上事件的目标就是
+  // <dialog> 本身，与点遮罩没有区别。所以不能光看「目标是 <dialog>」就当成点遮罩，还要看指针落点在不在抽屉的盒子外面。
+  it('点抽屉右边缘的 1px 边框不关（边框是抽屉盒子的一部分）；点紧挨着边框外面的遮罩才关', async () => {
+    const { screen, drawer } = await openDrawerByKeyboard('/tokens/color')
+    const dialog = drawer.element() as HTMLDialogElement
+    const { width, height } = dialog.getBoundingClientRect()
+    const borderWidth = parseFloat(getComputedStyle(dialog).borderRightWidth)
+    expect(borderWidth, '前提：抽屉右边有边框').toBeGreaterThan(0)
+
+    // 边框占盒子最右边的 borderWidth 宽：点在它的正中，纵向取抽屉的中间（这里目录下面是一片空白）
+    await userEvent.click(drawer, { position: { x: width - borderWidth / 2, y: height / 2 } })
+    expect(document.querySelector('[aria-label="目录"]'), '点边框不该关').not.toBeNull()
+    expect(document.documentElement.style.overflow, '没关，锁还在').toBe('hidden')
+
+    // 边框外面的第一列像素已经是遮罩：指针的横坐标恰好等于盒子的右沿（盒子的右沿不含在盒子里；整数坐标的鼠标事件就落在这一列）
+    await userEvent.click(drawer, { position: { x: width, y: height / 2 } })
     await expect.element(screen.getByRole('dialog', { name: '目录' })).not.toBeInTheDocument()
     expect(document.documentElement.style.overflow, '点遮罩关掉以后锁解开').toBe('')
   })
