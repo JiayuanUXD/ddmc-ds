@@ -18,6 +18,20 @@ interface ResultSection {
   docs: SearchDoc[]
 }
 
+/** 标出文字里命中搜索词的部分（方案 §6「匹配到的文字加高亮」）。标题（中文名）与副标题（英文名、设计变量路径、页面 id）
+ * 都走它：工程师多半搜英文或路径，命中在副标题里（最终评审 M3） */
+function Highlighted({ text, query }: { text: string; query: string }) {
+  return highlightParts(text, query).map((part, k) =>
+    part.hit ? (
+      <mark key={k} className="docs-search-mark">
+        {part.text}
+      </mark>
+    ) : (
+      <span key={k}>{part.text}</span>
+    ),
+  )
+}
+
 export function SearchDialog({ onClose }: SearchDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
@@ -132,17 +146,11 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
                       onClick={() => choose(doc)}
                     >
                       <span className="docs-text-nav docs-fg">
-                        {highlightParts(doc.title, trimmed).map((part, k) =>
-                          part.hit ? (
-                            <mark key={k} className="docs-search-mark">
-                              {part.text}
-                            </mark>
-                          ) : (
-                            <span key={k}>{part.text}</span>
-                          ),
-                        )}
+                        <Highlighted text={doc.title} query={trimmed} />
                       </span>
-                      <span className="docs-text-toc docs-fg-muted">{doc.subtitle}</span>
+                      <span className="docs-search-subtitle docs-text-toc docs-fg-muted">
+                        <Highlighted text={doc.subtitle} query={trimmed} />
+                      </span>
                     </div>
                   )
                 })}

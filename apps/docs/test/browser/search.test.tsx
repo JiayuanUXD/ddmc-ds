@@ -384,6 +384,29 @@ describe.each(['light', 'dark'] as const)('%s 主题下的弹窗外观', (theme)
   })
 })
 
+// 最终评审 M3：方案 §6「匹配到的文字加高亮」。英文名、设计变量路径显示在副标题里，命中在那里时原来一个 <mark> 都没有
+// （工程师多半搜英文或路径）。副标题里的命中同样标出，字号、行高跟着副标题走，字形不跳。
+describe('副标题（英文名、路径）里的命中也高亮', () => {
+  it.each([
+    ['Button', '组件英文名，完全匹配'],
+    ['butt', '组件英文名，前缀、不分大小写'],
+    ['color.text', '设计变量路径'],
+  ])('搜「%s」（%s）：第一条结果的副标题里命中的部分带 <mark>', async (query) => {
+    const screen = await renderAt('/tokens/color')
+    await userEvent.keyboard('{Meta>}k{/Meta}')
+    await screen.getByRole('combobox').fill(query)
+    await expect.element(screen.getByRole('option').first()).toBeInTheDocument()
+    const subtitle = document.querySelector('[role="option"]')!.lastElementChild as HTMLElement
+    expect(subtitle.textContent!.toLowerCase(), '前提：命中确实在副标题里').toContain(query.toLowerCase())
+    const marks = [...subtitle.querySelectorAll('mark')]
+    expect(marks.map((mark) => mark.textContent!.toLowerCase())).toEqual([query.toLowerCase()])
+    const mark = getComputedStyle(marks[0]!)
+    const around = getComputedStyle(subtitle)
+    expect({ fontSize: mark.fontSize, lineHeight: mark.lineHeight }, '字号、行高跟着副标题').toEqual({ fontSize: around.fontSize, lineHeight: around.lineHeight })
+    expect(mark.textDecorationLine, '与标题里的命中一样带下划线').toContain('underline')
+  })
+})
+
 // 评审 M9：最近搜索的读写（存储抛异常的情形在上面「全站搜索」里已有用例）。
 describe('最近搜索的存储读写', () => {
   const doc = (n: number): SearchDoc => ({ group: 'component', title: `组件${n}`, subtitle: `Comp${n}`, href: `/components/Comp${n}`, keywords: [`Comp${n}`] })

@@ -5,8 +5,11 @@ import type { NavigateFunction } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import indexHtml from '../../index.html?raw'
 import { App } from '../../src/App.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
+import { allGuides } from '../../src/data/guides.js'
+import { TOKEN_CATEGORY_LABELS } from '../../src/data/token-categories.js'
 import { Sidebar } from '../../src/layout/Sidebar.js'
 import { collectTocItems, Toc } from '../../src/layout/Toc.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -528,6 +531,58 @@ describe('窄屏抽屉是原生模态对话框', () => {
 
     await userEvent.keyboard('{Escape}')
     await expect.element(drawer).not.toBeInTheDocument()
+  })
+})
+
+// 最终评审 M5：原来每个页面的标题都是 index.html 里那一个，浏览器标签、历史记录、书签里分不清。
+// 格式：「页面 · 栏目 · 叮咚设计系统」；首页（以及不属于任何栏目的地址）用 index.html 的默认标题。
+describe('页面标题', () => {
+  it('组件页、设计变量类别页、指南页各有自己的标题，换页跟着变', async () => {
+    const button = findContract('Button')!
+    await renderAt('/components/Button')
+    await expect.poll(() => document.title).toBe(`${button.label} ${button.name} · 组件 · 叮咚设计系统`)
+    navigateHandle!('/tokens/color')
+    await expect.poll(() => document.title).toBe(`${TOKEN_CATEGORY_LABELS.color} · 设计变量 · 叮咚设计系统`)
+    const guide = allGuides[0]!
+    navigateHandle!(`/guides/${guide.slug}`)
+    await expect.poll(() => document.title).toBe(`${guide.title} · 指南 · 叮咚设计系统`)
+  })
+
+  it('首页是 index.html 里的默认标题；外壳卸载后标题复原', async () => {
+    const before = document.title
+    const defaultTitle = /<title>([^<]+)<\/title>/.exec(indexHtml)?.[1]
+    expect(defaultTitle, '前提：index.html 有 <title>').toBeTruthy()
+    const screen = await renderAt('/pages')
+    await expect.poll(() => document.title).toBe('全部页面 · 页面 · 叮咚设计系统')
+    navigateHandle!('/')
+    await expect.poll(() => document.title).toBe(defaultTitle)
+    await screen.unmount()
+    expect(document.title, '卸载后还原成外壳挂载之前的标题').toBe(before)
+  })
+})
+
+// 最终评审 M7：把地址删到栏目那一级（/tokens、/guides）曾显示「没有找到这个页面」。改成跳到栏目的第一页（替换当前地址）。
+describe('栏目入口地址', () => {
+  it('/tokens 跳到第一个类别 /tokens/color；是替换，后退回到来的页面，不会又被跳回来', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/', '/tokens']} initialIndex={1}>
+        <App />
+        <LocationProbe />
+        <NavigateProbe />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/tokens\/color$/)
+    await expect.element(screen.getByRole('heading', { level: 1, name: /设计变量 · 颜色/ })).toBeInTheDocument()
+    navigateHandle!(-1)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+  })
+
+  it('/guides 跳到第一篇指南；「指南」栏目标签也指向第一篇（取自指南列表，不写死）', async () => {
+    const first = allGuides[0]!
+    const screen = await renderAt('/guides')
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(new RegExp(`^/guides/${first.slug}$`))
+    await expect.element(screen.getByRole('heading', { level: 1, name: first.title })).toBeInTheDocument()
+    await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '指南' })).toHaveAttribute('href', `/guides/${first.slug}`)
   })
 })
 

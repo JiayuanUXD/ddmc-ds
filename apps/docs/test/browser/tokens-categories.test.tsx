@@ -139,3 +139,26 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('分类覆盖率')
   })
 })
+
+// 最终评审 M4：设计变量栏目的页面标题曾用旧字号（type-header-24，24/28 字重 500），别的栏目都是文档站的一级标题（28/42 字重 600），
+// 换栏目时标题大小会变；也没有别的栏目都有的导语。子页面里的二级标题大小是设计决定，不在这里管。
+describe('设计变量：页面标题与导语', () => {
+  it('一级标题用文档站的一级标题样式（与组件、页面、指南栏目相同），标题下有导语', async () => {
+    const screen = await renderCategory('color')
+    const h1 = screen.getByRole('heading', { level: 1 }).element()
+    const probe = document.createElement('h1')
+    probe.className = 'docs-text-h1 docs-fg'
+    document.body.append(probe)
+    const pick = (element: Element) => {
+      const style = getComputedStyle(element)
+      return { fontSize: style.fontSize, lineHeight: style.lineHeight, fontWeight: style.fontWeight, color: style.color }
+    }
+    try {
+      expect(pick(h1)).toEqual(pick(probe))
+    } finally {
+      probe.remove()
+    }
+    const lead = document.querySelector('[data-docs-article] .docs-page-lead')
+    expect(lead?.textContent, '标题下的导语').toBeTruthy()
+  })
+})

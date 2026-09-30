@@ -21,6 +21,10 @@ import { TokenSearch, TokenSearchResults } from './TokenSearch.js'
 import { TypeScale } from './TypeScale.js'
 import { ZIndexScale } from './ZIndexScale.js'
 
+// 页面标题下的导语（最终评审 M4：与别的栏目一样，一级标题用 docs-text-h1，下面接一句 docs-page-lead 导语）
+const TOKENS_LEAD = '设计变量是全部颜色、字号、间距、圆角等取值的唯一来源，这里按类别列出每一项的路径、中文名与取值。'
+const COVERAGE_LEAD = '普查到的取值里，有多少已经有对应的设计变量：总覆盖率、分类覆盖率、未覆盖的取值与已登记的例外。'
+
 export function TokensPage() {
   const { category } = useParams<{ category: string }>()
   const [query, setQuery] = useState('')
@@ -30,10 +34,13 @@ export function TokensPage() {
 
   return (
     <div className="flex flex-col gap-24">
-      <div className="flex flex-wrap items-center justify-between gap-16">
-        <h1 className="type-header-24 docs-fg">设计变量 · {label ?? '未知类别'}</h1>
-        {!isCoverage && <TokenSearch query={query} onQueryChange={setQuery} />}
-      </div>
+      <header>
+        <div className="flex flex-wrap items-center justify-between gap-16">
+          <h1 className="docs-text-h1 docs-fg">设计变量 · {label ?? '未知类别'}</h1>
+          {!isCoverage && <TokenSearch query={query} onQueryChange={setQuery} />}
+        </div>
+        {label && <p className="docs-page-lead docs-text-body docs-fg-muted">{isCoverage ? COVERAGE_LEAD : TOKENS_LEAD}</p>}
+      </header>
 
       {!isCoverage && trimmedQuery ? (
         <TokenSearchResults query={trimmedQuery} />

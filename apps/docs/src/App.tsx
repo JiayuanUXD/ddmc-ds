@@ -12,8 +12,9 @@
 // ——这些都不应该在首次打开文档站首页时就下载。
 import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
-import { Link, Route, Routes } from 'react-router'
+import { Link, Navigate, Route, Routes } from 'react-router'
 import { SECTIONS } from './layout/sections.js'
+import type { SectionKey } from './layout/sections.js'
 import { Shell } from './layout/Shell.js'
 
 const ComponentPage = lazy(() => import('./pages/components/ComponentPage.js').then((m) => ({ default: m.ComponentPage })))
@@ -50,6 +51,13 @@ function NotFoundPage() {
   return <p className="docs-text-body docs-fg-muted">没有找到这个页面。</p>
 }
 
+/** 没有总览页的栏目（设计变量、指南）：地址删到栏目那一级（/tokens、/guides）时，替换成栏目的第一页——就是栏目标签指向的地方
+ * （最终评审 M7，原来显示「没有找到这个页面」）。用 replace，后退不会又回到这里被跳走；放在 ShellRoute 里，跳转时外壳不重新挂载 */
+function SectionIndex({ sectionKey }: { sectionKey: SectionKey }) {
+  const section = SECTIONS.find((s) => s.key === sectionKey)
+  return section && section.to !== section.prefix ? <Navigate replace to={section.to} /> : <NotFoundPage />
+}
+
 /** 套一层 Suspense 再套 Shell：懒加载的正文组件在下载/解析完成前，外壳（导航、侧边栏）已经
  * 显示，只有正文区域显示「加载中…」，不是整页空白。所有路由（含首页与未找到页）都用它包正文——
  * 元素类型与位置一致，React 在路由切换时复用同一个外壳实例，不会因为从首页点到别的页面就重新挂载
@@ -70,6 +78,14 @@ export function App() {
         element={
           <ShellRoute>
             <HomePage />
+          </ShellRoute>
+        }
+      />
+      <Route
+        path="/tokens"
+        element={
+          <ShellRoute>
+            <SectionIndex sectionKey="tokens" />
           </ShellRoute>
         }
       />
@@ -110,6 +126,14 @@ export function App() {
         element={
           <ShellRoute>
             <PagePreview />
+          </ShellRoute>
+        }
+      />
+      <Route
+        path="/guides"
+        element={
+          <ShellRoute>
+            <SectionIndex sectionKey="guides" />
           </ShellRoute>
         }
       />

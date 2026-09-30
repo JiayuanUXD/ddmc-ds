@@ -150,6 +150,12 @@
   text-underline-offset: var(--size-2);
 }
 
+/* 副标题（英文名、设计变量路径）里的命中（最终评审 M3）：字号、行高跟着副标题（13/18.5714），不换成上面标题用的 14/20，
+ * 字形不跳；标法仍是浅底加强调色下划线。副标题是次级文字色，落在浅底上对比度浅色约 8:1、深色约 7:1 */
+.docs-search-subtitle .docs-search-mark {
+  font: inherit;
+}
+
 .docs-search-empty {
   padding: var(--space-24) var(--space-16);
   text-align: center;

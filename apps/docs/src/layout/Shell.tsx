@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { useSearchLauncher } from '../search/useSearchLauncher.js'
+import { useDocumentTitle } from './document-title.js'
 import { Drawer } from './Drawer.js'
 import { sectionOf } from './sections.js'
 import { Sidebar } from './Sidebar.js'
@@ -31,6 +32,7 @@ export function Shell({ children }: ShellProps) {
   const section = sectionOf(pathname)
   const hasSidebar = section !== undefined && section.sidebar !== false
   useHashScroll()
+  useDocumentTitle(pathname)
 
   useEffect(() => {
     setDrawerOpen(false)
