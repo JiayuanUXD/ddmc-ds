@@ -1,0 +1,509 @@
+$ pnpm --filter @ddmc-ds/docs build
+$ vite build
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2630 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.58 kB │ gzip:   0.36 kB
+dist/assets/tag-frenzy-price-BxvK8hat.svg                       4.14 kB │ gzip:   1.45 kB
+dist/assets/welfare-inner-CLAVi1Xo.svg                          4.39 kB │ gzip:   1.91 kB
+dist/assets/shield-outer-border-nFEjIslQ.svg                    4.84 kB │ gzip:   1.49 kB
+dist/assets/ai-circle-CY5D-1DP.svg                              5.63 kB │ gzip:   1.64 kB
+dist/assets/mine-default-CjjlD6Gn.svg                           5.87 kB │ gzip:   2.11 kB
+dist/assets/shield-mask-C4wtgcuB.svg                            6.27 kB │ gzip:   2.44 kB
+dist/assets/cart-sel-body-BdGL4izf.svg                          6.45 kB │ gzip:   2.23 kB
+dist/assets/cart-default-BlgivpPo.svg                           6.52 kB │ gzip:   2.25 kB
+dist/assets/icon-points-sm-D9VgTmhD.svg                         6.67 kB │ gzip:   2.10 kB
+dist/assets/icon-points-md-8bE_i0WT.svg                         6.67 kB │ gzip:   2.11 kB
+dist/assets/icon-welfare-DVGXJb61.svg                           6.69 kB │ gzip:   2.10 kB
+dist/assets/icon-points-CJ5PVkVb.svg                            6.70 kB │ gzip:   2.11 kB
+dist/assets/ai-3W96Odlr.svg                                     7.45 kB │ gzip:   2.40 kB
+dist/assets/免费领绿卡-fUUcLhOR.png                                  7.52 kB
+dist/assets/评价头像-OJRWCPZk.png                                   7.61 kB
+dist/assets/logo-CEoGwZeN.svg                                   7.99 kB │ gzip:   3.44 kB
+dist/assets/绿卡会员logo-CjHqYjWS.svg                               8.62 kB │ gzip:   2.24 kB
+dist/assets/评价图1-BatEWFTO.jpg                                   8.69 kB
+dist/assets/expand-arrow-BOSfvQTL.svg                           8.92 kB │ gzip:   3.30 kB
+dist/assets/福利中心-CUp1bkoV.png                                   9.02 kB
+dist/assets/ai-circle-CY09uwnu.svg                              9.14 kB │ gzip:   2.45 kB
+dist/assets/评价图3-BsoDIXfp.jpg                                   9.36 kB
+dist/assets/邀友领好礼-OX7swkBw.png                                  9.74 kB
+dist/assets/叮咚果园-BCcN2N16.png                                  10.36 kB
+dist/assets/叮咚鱼塘-Ca3QfkmS.png                                  10.76 kB
+dist/assets/评价图2-DYboIhJJ.jpg                                  11.22 kB
+dist/assets/评价图4--6pMVx8b.jpg                                  12.06 kB
+dist/assets/subcard-free-delivery-CKFlpbkq.png                 12.81 kB
+dist/assets/免费领绿卡-CJzsbZH7.svg                                 13.17 kB │ gzip:   2.20 kB
+dist/assets/叮咚果园-w_7r-hZZ.svg                                  13.66 kB │ gzip:   3.10 kB
+dist/assets/logo-text-DQrQA5um.svg                             14.38 kB │ gzip:   5.88 kB
+dist/assets/叮咚鱼塘-BwI3ELYk.svg                                  15.85 kB │ gzip:   3.20 kB
+dist/assets/avatar-7SUdpUGd.png                                17.67 kB
+dist/assets/eat-default-DH5-tzwB.svg                           20.55 kB │ gzip:   6.21 kB
+dist/assets/乳品烘焙-B_-UqmJ0.png                                  20.97 kB
+dist/assets/菜谱-rQhJjLLK.svg                                    21.08 kB │ gzip:   6.35 kB
+dist/preview.html                                              21.68 kB │ gzip:   3.61 kB
+dist/assets/个护清洁-CAog9sHU.png                                  22.61 kB
+dist/assets/酒水饮料-DO3qfn__.png                                  23.55 kB
+dist/assets/粮油调味-Cmbxxm83.png                                  25.09 kB
+dist/assets/火锅到家-fyKPcpCh.png                                  25.25 kB
+dist/assets/乳品烘焙-C4n28N9u.png                                  26.37 kB
+dist/assets/熟食卤味-CV6ImI1d.png                                  26.63 kB
+dist/assets/蔬菜豆制品-uTE660-5.png                                 26.66 kB
+dist/assets/水果鲜花-CowYwA9n.png                                  26.73 kB
+dist/assets/速食冻品-Cby9TkwR.png                                  26.94 kB
+dist/assets/水产海鲜-CcFvIvRx.png                                  27.23 kB
+dist/assets/快手菜-CtMDC9ZK.png                                   27.49 kB
+dist/assets/肉禽蛋-CXV23Y67.png                                   27.68 kB
+dist/assets/个护清洁-Dm5yWJcO.png                                  28.46 kB
+dist/assets/酒水饮料-40mUWSVK.png                                  30.44 kB
+dist/assets/flip-card-CWrI2xpk.svg                             31.74 kB │ gzip:  23.85 kB
+dist/assets/粮油调味-BU0l5U-F.png                                  32.25 kB
+dist/assets/火锅到家-BCdEjSW1.png                                  32.30 kB
+dist/assets/product-thumb-Bqv2HJRz.png                         32.76 kB
+dist/assets/熟食卤味-DnHpOo-b.png                                  33.69 kB
+dist/assets/水果鲜花-a3ckO-hn.png                                  33.98 kB
+dist/assets/蔬菜豆制品-z5qvkJHi.png                                 34.26 kB
+dist/assets/水产海鲜-000arIZn.png                                  34.56 kB
+dist/assets/速食冻品-D0lyKCWP.png                                  35.09 kB
+dist/assets/快手菜-CvgVw1p1.png                                   35.29 kB
+dist/assets/肉禽蛋-BkPa2NbV.png                                   36.38 kB
+dist/assets/member-card-bottom-DnZFJwUy.png                    45.59 kB
+dist/assets/菜谱封面-萝卜炖牛腩-TrOJkMTg.jpg                            54.22 kB
+dist/assets/菜谱封面-法式萝卜-BxQr2x3x.jpg                             55.91 kB
+dist/assets/subcard-delivery-D8FBeJDv.png                      59.00 kB
+dist/assets/图文详情-长图-H97BuQPL.jpg                               69.91 kB
+dist/assets/radish-main-yN7THfiy.jpg                           70.32 kB
+dist/assets/product-expired-rDHyYoQD.png                      102.27 kB
+dist/assets/banner-DaNs4f1l.png                               132.32 kB
+dist/assets/product-lettuce-CYgc-Er_.png                      172.25 kB
+dist/assets/车厘子01-1-DQKREcPU.png                              177.65 kB
+dist/assets/苦瓜-D14P-ILw.png                                   206.46 kB
+dist/assets/车厘子01-C8MLDMz7.png                                213.50 kB
+dist/assets/01-C6xSw1sQ.png                                   214.46 kB
+dist/assets/01-CNcYON2b.png                                   218.65 kB
+dist/assets/南瓜-D3NLwSbq.png                                   238.87 kB
+dist/assets/桃子-D4n4DStj.png                                   258.66 kB
+dist/assets/橘子-B1o03n5T.png                                   261.44 kB
+dist/assets/山竹-BctNsRS5.png                                   273.83 kB
+dist/assets/01-BK2ZPzkx.png                                   279.71 kB
+dist/assets/甘蓝-DxE9dtjG.png                                   285.24 kB
+dist/assets/mask-group-C7lFJFZ5.png                           287.42 kB
+dist/assets/4-JYxeXxq_.png                                    299.39 kB
+dist/assets/02-BT6ZKUV7.png                                   304.52 kB
+dist/assets/洋葱-C83CAJUH.png                                   306.77 kB
+dist/assets/西兰花-HvWGz_gT.png                                  317.22 kB
+dist/assets/02-BcyYICLO.png                                   319.59 kB
+dist/assets/product-eggs-q4AlwO-k.png                         326.12 kB
+dist/assets/product-yuanqi-7tvBXCrO.png                       329.16 kB
+dist/assets/03-YJkgNf9h.png                                   330.12 kB
+dist/assets/洋葱-1-DHHhWlzh.png                                 358.00 kB
+dist/assets/04-C61tmVYw.png                                   361.20 kB
+dist/assets/1-Bun8SAAD.png                                    380.57 kB
+dist/assets/bg-dsuSpIiE.png                                   414.81 kB
+dist/assets/03-4-CDfIfn.png                                   458.25 kB
+dist/assets/01-D6kOLZj-.png                                   471.09 kB
+dist/assets/product-haoxian-BT86F0Gv.png                      771.14 kB
+dist/assets/product-xiaocong-BBZ_F6Hj.png                     928.21 kB
+dist/assets/tab-img-5-s5YtmkHO.png                            952.15 kB
+dist/assets/白萝卜主图-tO_KDO-o.jpg                                971.31 kB
+dist/assets/product-free-veg-BzIitcUb.png                   1,823.08 kB
+dist/assets/hero-bg-CeFO4DJ1.png                            2,351.62 kB
+dist/assets/tab-img-3-jpt3SMDU.png                          2,524.28 kB
+dist/assets/tab-img-4-BS45mar7.png                          4,561.28 kB
+dist/assets/tab-img-2-Q13-HLMj.png                          5,887.56 kB
+dist/assets/tab-img-1-BFdwFTay.png                          5,922.86 kB
+dist/assets/infinite-scroll-D8xUKhrX.css                        0.26 kB │ gzip:   0.17 kB
+dist/assets/mask-D9OZn9WM.css                                   0.27 kB │ gzip:   0.16 kB
+dist/assets/image-viewer-C8B3EJWI.css                           1.54 kB │ gzip:   0.51 kB
+dist/assets/toast-BZrp4ou5.css                                  1.58 kB │ gzip:   0.61 kB
+dist/assets/Sheet-Detsj22K.css                                  2.07 kB │ gzip:   0.60 kB
+dist/assets/es-Cpm4sYMw.css                                     2.26 kB │ gzip:   0.83 kB
+dist/assets/swiper-D9nuJlOV.css                                 2.96 kB │ gzip:   0.73 kB
+dist/assets/TokensPage-CNDCLLTH.css                             3.48 kB │ gzip:   0.95 kB
+dist/assets/docs-DPcWlH7X.css                                  63.08 kB │ gzip:  17.29 kB
+dist/assets/cell.meta-Bk1Pumm-.js                               0.05 kB │ gzip:   0.07 kB
+dist/assets/menu.meta-flX5GS0L.js                               0.05 kB │ gzip:   0.07 kB
+dist/assets/tabs.meta-CCG-48z4.js                               0.05 kB │ gzip:   0.07 kB
+dist/assets/badge.meta-Bj8clLAq.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/input.meta-Cf2-HUka.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/price.meta-HpOhWAku.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/sheet.meta-BQnSgHBH.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/toast.meta-D_XR6vU1.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/button.meta-DcFFdnzM.js                             0.05 kB │ gzip:   0.07 kB
+dist/assets/dialog.meta-D5tOSWzC.js                             0.05 kB │ gzip:   0.07 kB
+dist/assets/nav-bar.meta-Cw66wupa.js                            0.05 kB │ gzip:   0.07 kB
+dist/assets/swiper.meta-BghCVVFw.js                             0.05 kB │ gzip:   0.07 kB
+dist/assets/switch.meta-DrQwuxFW.js                             0.05 kB │ gzip:   0.07 kB
+dist/assets/tab-bar.meta-Br8Qjv3b.js                            0.05 kB │ gzip:   0.07 kB
+dist/assets/stepper.meta-CkoZWEKj.js                            0.05 kB │ gzip:   0.07 kB
+dist/assets/icon-grid.meta-BT-4NKNj.js                          0.05 kB │ gzip:   0.07 kB
+dist/assets/keyboard.meta-DV5lhPjW.js                           0.05 kB │ gzip:   0.07 kB
+dist/assets/mind-belt.meta-TBY-p9a5.js                          0.05 kB │ gzip:   0.07 kB
+dist/assets/squircle.meta-HdDdQnZQ.js                           0.05 kB │ gzip:   0.07 kB
+dist/assets/text-area.meta-mnFezfhw.js                          0.05 kB │ gzip:   0.07 kB
+dist/assets/title-tag.meta-D3i9MXgF.js                          0.05 kB │ gzip:   0.07 kB
+dist/assets/notice-bar.meta-XbBcHi8f.js                         0.05 kB │ gzip:   0.07 kB
+dist/assets/search-bar.meta-9Wkh6Glb.js                         0.05 kB │ gzip:   0.07 kB
+dist/assets/status-bar.meta-BTeOBKDY.js                         0.05 kB │ gzip:   0.07 kB
+dist/assets/cart-button.meta-CPB1Uxch.js                        0.05 kB │ gzip:   0.07 kB
+dist/assets/coupon-card.meta-COfW07H5.js                        0.05 kB │ gzip:   0.07 kB
+dist/assets/image-viewer.meta-W2J5j_O1.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/location-bar.meta-VD-mndB-.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/member-badge.meta-CS6CAdvV.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/module-title.meta-BMZrti0d.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/product-card.meta-DLK-qLO3.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/today-frenzy.meta-BEViUKii.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/add-to-cart-bar.meta-BalrmhJ8.js                    0.05 kB │ gzip:   0.07 kB
+dist/assets/divider-title.meta-CkDvE4rc.js                      0.05 kB │ gzip:   0.07 kB
+dist/assets/notification.meta-D8gQKufW.js                       0.05 kB │ gzip:   0.07 kB
+dist/assets/price-text-tag.meta--FiVPCO5.js                     0.05 kB │ gzip:   0.07 kB
+dist/assets/select-button.meta-B3gPt2rr.js                      0.05 kB │ gzip:   0.07 kB
+dist/assets/home-indicator.meta-CTzB9cjM.js                     0.06 kB │ gzip:   0.08 kB
+dist/assets/frenzy-price-tag.meta-CbVSK9LC.js                   0.06 kB │ gzip:   0.08 kB
+dist/assets/infinite-scroll.meta-DXUKdqR8.js                    0.06 kB │ gzip:   0.08 kB
+dist/assets/ingredient-badge.meta-9EAblS0q.js                   0.06 kB │ gzip:   0.08 kB
+dist/assets/product-image-tag.meta-BxQ3pM1K.js                  0.06 kB │ gzip:   0.08 kB
+dist/assets/product-info-list.meta-DADZfdCR.js                  0.06 kB │ gzip:   0.08 kB
+dist/assets/quantity-control.meta-EzdQBQh6.js                   0.06 kB │ gzip:   0.08 kB
+dist/assets/segmented-filter.meta-BapbwZcH.js                   0.06 kB │ gzip:   0.08 kB
+dist/assets/dingdong-features.meta-CQwnJ70k.js                  0.06 kB │ gzip:   0.08 kB
+dist/assets/registry-DjxUqZlN.js                                0.07 kB │ gzip:   0.08 kB
+dist/assets/icon-name-DH7-8O9h.js                               0.12 kB │ gzip:   0.14 kB
+dist/assets/useLatest-Bh2-KnPe.js                               0.13 kB │ gzip:   0.13 kB
+dist/assets/useIsomorphicLayoutEffect-CHeT4f-c.js               0.15 kB │ gzip:   0.15 kB
+dist/assets/es-Ry6TT5Vl.js                                      0.16 kB │ gzip:   0.13 kB
+dist/assets/useUnmount-jCbdgZ4Z.js                              0.21 kB │ gzip:   0.18 kB
+dist/assets/bound-BxZTdh5K.js                                   0.24 kB │ gzip:   0.16 kB
+dist/assets/module-title.demos-CYWuYHIa.js                      0.25 kB │ gzip:   0.22 kB
+dist/assets/mind-belt.demos-CHvkHwvb.js                         0.30 kB │ gzip:   0.26 kB
+dist/assets/ingredient-badge.demos-CjGckI79.js                  0.33 kB │ gzip:   0.25 kB
+dist/assets/get-scroll-parent-CVIetuv_.js                       0.34 kB │ gzip:   0.27 kB
+dist/assets/layered-image-DgWeD-wA.js                           0.38 kB │ gzip:   0.26 kB
+dist/assets/bottom-action-bar.demos-BR8MMYPi.js                 0.40 kB │ gzip:   0.29 kB
+dist/assets/demo-BiPgcGv6.js                                    0.43 kB │ gzip:   0.31 kB
+dist/assets/member-badge.demos-xTv7LI5Q.js                      0.43 kB │ gzip:   0.27 kB
+dist/assets/price.demos-DBR_L8Cc.js                             0.47 kB │ gzip:   0.34 kB
+dist/assets/bottom-action-bar-mMafST7h.js                       0.49 kB │ gzip:   0.31 kB
+dist/assets/service-bar.demos-E0jD2cus.js                       0.52 kB │ gzip:   0.39 kB
+dist/assets/quantity-control.demos-DGQdAsKe.js                  0.53 kB │ gzip:   0.34 kB
+dist/assets/HomeIndicator-BZI0J4ma.js                           0.54 kB │ gzip:   0.36 kB
+dist/assets/tag.meta-B0Fy6m_A.js                                0.56 kB │ gzip:   0.46 kB
+dist/assets/add-to-cart-bar.demos-7WqX3J35.js                   0.56 kB │ gzip:   0.36 kB
+dist/assets/interopRequireDefault-5zqNKMhH.js                   0.59 kB │ gzip:   0.27 kB
+dist/assets/promo-bar.demos-C5YpwybB.js                         0.61 kB │ gzip:   0.42 kB
+dist/assets/icon.contract-BwfqQz_-.js                           0.61 kB │ gzip:   0.48 kB
+dist/assets/mind-belt.contract-Cayp-jMT.js                      0.63 kB │ gzip:   0.48 kB
+dist/assets/rules-DYQBCIJH.js                                   0.65 kB │ gzip:   0.52 kB
+dist/assets/frenzy-price-tag.demos-B_ZGxYZs.js                  0.65 kB │ gzip:   0.38 kB
+dist/assets/dingdong-features.demos-CfyIBMBi.js                 0.65 kB │ gzip:   0.46 kB
+dist/assets/search-bar.demos-DRYSvjBW.js                        0.68 kB │ gzip:   0.42 kB
+dist/assets/rules-d8LoLm4a.js                                   0.70 kB │ gzip:   0.55 kB
+dist/assets/product-info-list.demos-CjcuHGEw.js                 0.71 kB │ gzip:   0.51 kB
+dist/assets/squircle.contract-BIoDqA8J.js                       0.72 kB │ gzip:   0.52 kB
+dist/assets/home-indicator.contract-CiUrMXYv.js                 0.72 kB │ gzip:   0.48 kB
+dist/assets/status-bar.demos-alYyQxIB.js                        0.75 kB │ gzip:   0.33 kB
+dist/assets/ingredient-badge.contract-GEe0EgcT.js               0.78 kB │ gzip:   0.53 kB
+dist/assets/home-indicator.demos-rIZnjaaf.js                    0.78 kB │ gzip:   0.35 kB
+dist/assets/toast.contract-BeKmrCDn.js                          0.79 kB │ gzip:   0.58 kB
+dist/assets/member-badge.contract-CqCXS0RR.js                   0.80 kB │ gzip:   0.54 kB
+dist/assets/rules-CcWaCz-H.js                                   0.80 kB │ gzip:   0.57 kB
+dist/assets/today-frenzy.demos-DUy3BLcH.js                      0.80 kB │ gzip:   0.58 kB
+dist/assets/location-bar.demos-iMGNGPLt.js                      0.81 kB │ gzip:   0.51 kB
+dist/assets/pressable.demos-DC-1sIF5.js                         0.83 kB │ gzip:   0.43 kB
+dist/assets/frenzy-price-tag.contract-8wpNGfQC.js               0.83 kB │ gzip:   0.58 kB
+dist/assets/status-bar.contract-EHm2X_Rc.js                     0.85 kB │ gzip:   0.56 kB
+dist/assets/home-banner.contract-D3sDt7yU.js                    0.88 kB │ gzip:   0.61 kB
+dist/assets/home-banner.demos-BljLa2VE.js                       0.89 kB │ gzip:   0.57 kB
+dist/assets/rules-DOvzUdO-.js                                   0.89 kB │ gzip:   0.59 kB
+dist/assets/module-title.contract-BMrA0rGS.js                   0.89 kB │ gzip:   0.63 kB
+dist/assets/rules-BEgBftqz.js                                   0.90 kB │ gzip:   0.68 kB
+dist/assets/Price-BYLBr0XB.js                                   0.91 kB │ gzip:   0.43 kB
+dist/assets/define-DthdsgaY.js                                  0.92 kB │ gzip:   0.48 kB
+dist/assets/nav-bar.demos-DCSpnXoD.js                           0.94 kB │ gzip:   0.56 kB
+dist/assets/rules-B0eqzem4.js                                   0.94 kB │ gzip:   0.65 kB
+dist/assets/infinite-scroll.contract-CwUlOj_j.js                0.95 kB │ gzip:   0.63 kB
+dist/assets/rules-CTnCFbUv.js                                   0.95 kB │ gzip:   0.65 kB
+dist/assets/divider-title.contract-CqP8wYvt.js                  0.96 kB │ gzip:   0.66 kB
+dist/assets/home-features.demos-D3W07903.js                     0.96 kB │ gzip:   0.58 kB
+dist/assets/price-text-tag.demos-D0_XDzS_.js                    0.96 kB │ gzip:   0.47 kB
+dist/assets/quality-traceability.contract-BEkM-2Hd.js           0.96 kB │ gzip:   0.67 kB
+dist/assets/cart-button.demos-CBVTKjG0.js                       0.98 kB │ gzip:   0.49 kB
+dist/assets/token-values-BxYt0AOW.js                            0.98 kB │ gzip:   0.41 kB
+dist/assets/price.contract-Bxiw2e9h.js                          0.99 kB │ gzip:   0.64 kB
+dist/assets/rules-DhWGhSqz.js                                   1.00 kB │ gzip:   0.70 kB
+dist/assets/home-header.demos-m2NBQjVu.js                       1.01 kB │ gzip:   0.65 kB
+dist/assets/rules-CNzQfceL.js                                   1.02 kB │ gzip:   0.69 kB
+dist/assets/rules-BixAlPO3.js                                   1.02 kB │ gzip:   0.70 kB
+dist/assets/icon.demos-Bbvxjtj6.js                              1.03 kB │ gzip:   0.53 kB
+dist/assets/sheet.contract-D74JIE8-.js                          1.04 kB │ gzip:   0.72 kB
+dist/assets/sheet.demos-CIGzcgvp.js                             1.06 kB │ gzip:   0.60 kB
+dist/assets/faq.contract-BgapvdBE.js                            1.07 kB │ gzip:   0.78 kB
+dist/assets/roving-focus-SUFp1n4M.js                            1.07 kB │ gzip:   0.57 kB
+dist/assets/rules-DP1BQRh3.js                                   1.07 kB │ gzip:   0.74 kB
+dist/assets/input.demos-Dp12RGWl.js                             1.10 kB │ gzip:   0.62 kB
+dist/assets/pressable.contract-IOL6Ee0J.js                      1.10 kB │ gzip:   0.72 kB
+dist/assets/switch.demos-CGNtWnAy.js                            1.11 kB │ gzip:   0.36 kB
+dist/assets/tabs.demos-C1Br6heQ.js                              1.11 kB │ gzip:   0.45 kB
+dist/assets/home-today-frenzy.demos-DCjuxRmu.js                 1.16 kB │ gzip:   0.67 kB
+dist/assets/rules-EtBWI4ge.js                                   1.17 kB │ gzip:   0.76 kB
+dist/assets/render-imperatively-CQc6UwdL.js                     1.18 kB │ gzip:   0.58 kB
+dist/assets/keyboard.contract-J2lh6HU_.js                       1.18 kB │ gzip:   0.74 kB
+dist/assets/home-header.contract-CFIZNGMZ.js                    1.18 kB │ gzip:   0.75 kB
+dist/assets/search-bar.contract-CKgDLfok.js                     1.20 kB │ gzip:   0.68 kB
+dist/assets/rules-C9d85HOn.js                                   1.20 kB │ gzip:   0.86 kB
+dist/assets/product-summary.demos-na-a1XXj.js                   1.20 kB │ gzip:   0.78 kB
+dist/assets/checkout-pay-bar.contract-CyeU4gPs.js               1.22 kB │ gzip:   0.70 kB
+dist/assets/bottom-action-bar.contract-4T7uQnRN.js              1.23 kB │ gzip:   0.74 kB
+dist/assets/icon-grid.demos-CJw9M9gx.js                         1.25 kB │ gzip:   0.63 kB
+dist/assets/sheet.demos-CvbC75A6.js                             1.25 kB │ gzip:   0.56 kB
+dist/assets/with-default-props-CEXp6Njp.js                      1.25 kB │ gzip:   0.65 kB
+dist/assets/FrenzyPriceTag-C3S-n3Yf.js                          1.27 kB │ gzip:   0.66 kB
+dist/assets/badge.demos-CGTbLsW_.js                             1.27 kB │ gzip:   0.59 kB
+dist/assets/Input-CCOLOVpS.js                                   1.28 kB │ gzip:   0.77 kB
+dist/assets/home-icon-grid.demos-BoaD_Son.js                    1.29 kB │ gzip:   0.75 kB
+dist/assets/rules-CNSuUIvo.js                                   1.30 kB │ gzip:   0.91 kB
+dist/assets/home-features.contract-tzvpAWd7.js                  1.34 kB │ gzip:   0.79 kB
+dist/assets/PagePreview-K0tBMDKV.js                             1.35 kB │ gzip:   0.74 kB
+dist/assets/coupon-list.demos-Ce5KNHe5.js                       1.35 kB │ gzip:   0.74 kB
+dist/assets/promo-activities.contract-BEcqw4Fx.js               1.35 kB │ gzip:   0.82 kB
+dist/assets/cart-settle-bar.contract-D3o2iqgc.js                1.36 kB │ gzip:   0.78 kB
+dist/assets/rules-BimwjmjG.js                                   1.37 kB │ gzip:   0.98 kB
+dist/assets/title-tag.demos--nmSWOtk.js                         1.38 kB │ gzip:   0.65 kB
+dist/assets/title-tag.contract-C8weFnIA.js                      1.38 kB │ gzip:   0.78 kB
+dist/assets/PriceTextTag-DtstcQmn.js                            1.39 kB │ gzip:   0.68 kB
+dist/assets/coupon-card.demos-CcZAPjkl.js                       1.40 kB │ gzip:   0.53 kB
+dist/assets/checkout-address-delivery.contract-BQNcqYMU.js      1.41 kB │ gzip:   0.78 kB
+dist/assets/sheet.contract-FQQPjsqx.js                          1.43 kB │ gzip:   0.90 kB
+dist/assets/add-to-cart-bar.contract-BfvO4xPb.js                1.44 kB │ gzip:   0.80 kB
+dist/assets/rich-text-detail.demos-D2Vv58zg.js                  1.44 kB │ gzip:   0.95 kB
+dist/assets/overlay-focus-B06jcbfh.js                           1.44 kB │ gzip:   0.71 kB
+dist/assets/product-image-tag.contract-C0w9KP-8.js              1.47 kB │ gzip:   0.85 kB
+dist/assets/TitleTag-pq815Psa.js                                1.49 kB │ gzip:   0.73 kB
+dist/assets/rules-BWgc5c54.js                                   1.52 kB │ gzip:   0.96 kB
+dist/assets/squircle.demos-B8pHbYF9.js                          1.53 kB │ gzip:   0.62 kB
+dist/assets/price-text-tag.contract-DXtgVedB.js                 1.53 kB │ gzip:   0.79 kB
+dist/assets/Button-C_3jUeaN.js                                  1.54 kB │ gzip:   0.84 kB
+dist/assets/order-item.contract-DhZ-wPSK.js                     1.54 kB │ gzip:   0.87 kB
+dist/assets/category-header.contract-DDabJBG1.js                1.55 kB │ gzip:   0.84 kB
+dist/assets/dingdong-features.contract-6kHmE7Gm.js              1.56 kB │ gzip:   0.89 kB
+dist/assets/service-bar.contract-Chdx-_uT.js                    1.58 kB │ gzip:   0.92 kB
+dist/assets/profile-service-grid.contract-Dyr7mYuG.js           1.59 kB │ gzip:   0.86 kB
+dist/assets/SelectButtonOption-CsYu8RPT.js                      1.62 kB │ gzip:   0.66 kB
+dist/assets/rules-D5W9jrT6.js                                   1.64 kB │ gzip:   1.14 kB
+dist/assets/home-icon-grid.contract-D3hNmwN8.js                 1.66 kB │ gzip:   0.94 kB
+dist/assets/secondary.contract-CLlFNjWX.js                      1.66 kB │ gzip:   0.97 kB
+dist/assets/rules-BYpnVl2x.js                                   1.66 kB │ gzip:   1.13 kB
+dist/assets/Switch-D_RBhszY.js                                  1.67 kB │ gzip:   0.83 kB
+dist/assets/product-info-list.contract-yd4_s1Ar.js              1.67 kB │ gzip:   0.91 kB
+dist/assets/cart-header.contract-CeMexNBu.js                    1.70 kB │ gzip:   0.84 kB
+dist/assets/coupon-list.contract-B2WM4rJl.js                    1.70 kB │ gzip:   0.94 kB
+dist/assets/define-contract-DxNQeCeW.js                         1.72 kB │ gzip:   0.92 kB
+dist/assets/promo-bar.contract-C_tpiREE.js                      1.74 kB │ gzip:   1.00 kB
+dist/assets/product-gallery.contract-Dbq_RpEr.js                1.76 kB │ gzip:   1.01 kB
+dist/assets/menu.contract-wCZgixlC.js                           1.76 kB │ gzip:   1.06 kB
+dist/assets/image-viewer.contract-Du_2SNAy.js                   1.77 kB │ gzip:   1.13 kB
+dist/assets/NavBar-CyQI_O8N.js                                  1.81 kB │ gzip:   0.87 kB
+dist/assets/promo-activities.demos-DuUOoyKa.js                  1.81 kB │ gzip:   0.91 kB
+dist/assets/rich-text-detail.contract-BvZ0NOhe.js               1.82 kB │ gzip:   1.04 kB
+dist/assets/price-estimate.contract-BkpA2_be.js                 1.82 kB │ gzip:   0.96 kB
+dist/assets/order-action-bar.contract-B9duiQLq.js               1.83 kB │ gzip:   1.06 kB
+dist/assets/button.demos-CUDnnaMh.js                            1.84 kB │ gzip:   0.73 kB
+dist/assets/CloseOutline-BtLEpkMt.js                            1.85 kB │ gzip:   0.96 kB
+dist/assets/rules-DG0fNVqk.js                                   1.88 kB │ gzip:   1.17 kB
+dist/assets/AddToCartBar-y59wsJHk.js                            1.88 kB │ gzip:   0.93 kB
+dist/assets/Badge-BdwRjSVG.js                                   1.90 kB │ gzip:   0.81 kB
+dist/assets/profile-service-grid.demos-DGxpQVIJ.js              1.90 kB │ gzip:   0.98 kB
+dist/assets/checkout-pay-bar.demos-BsaSmh5m.js                  1.91 kB │ gzip:   0.87 kB
+dist/assets/QuantityControl-CBc3x5ho.js                         1.91 kB │ gzip:   0.92 kB
+dist/assets/tab-bar.demos-Bsxy4Y3v.js                           1.92 kB │ gzip:   0.72 kB
+dist/assets/rules-DzOzf0_y.js                                   1.92 kB │ gzip:   1.24 kB
+dist/assets/rules-G5lsDurN.js                                   1.92 kB │ gzip:   1.14 kB
+dist/assets/CartButton-DDJpskLD.js                              1.93 kB │ gzip:   0.90 kB
+dist/assets/nav-bar.contract-yvo6mFnb.js                        1.93 kB │ gzip:   1.05 kB
+dist/assets/message-ChiOBbm2.js                                 1.94 kB │ gzip:   0.97 kB
+dist/assets/rules-DCQCnwG0.js                                   1.94 kB │ gzip:   1.13 kB
+dist/assets/Tag-BgzWgqgJ.js                                     1.96 kB │ gzip:   0.86 kB
+dist/assets/product-waterfall.contract-CGapVa0R.js              1.96 kB │ gzip:   1.07 kB
+dist/assets/profile-order-belt.contract-CyVehIzw.js             1.97 kB │ gzip:   0.88 kB
+dist/assets/promo-bar-B6kWnQJa.js                               1.97 kB │ gzip:   0.79 kB
+dist/assets/order-item-corridor.contract-DLwuthmR.js            1.97 kB │ gzip:   1.06 kB
+dist/assets/price-estimate.demos-BHSL6SmG.js                    1.98 kB │ gzip:   0.88 kB
+dist/assets/location-bar.contract-DkuTKIc3.js                   1.99 kB │ gzip:   1.23 kB
+dist/assets/ProductInfoList-BHx1nNiW.js                         2.00 kB │ gzip:   0.81 kB
+dist/assets/rules-DwgY-j26.js                                   2.01 kB │ gzip:   1.25 kB
+dist/assets/product-waterfall.demos-Ds2JptLW.js                 2.03 kB │ gzip:   0.95 kB
+dist/assets/divider-title.demos-BW6-ACy0.js                     2.04 kB │ gzip:   0.76 kB
+dist/assets/service-bar-CR_Iwmqo.js                             2.04 kB │ gzip:   0.90 kB
+dist/assets/cart-settle-bar.demos-BY4_A6hU.js                   2.05 kB │ gzip:   0.94 kB
+dist/assets/radish-main-CNg7eulW.js                             2.07 kB │ gzip:   0.92 kB
+dist/assets/order-timeline.contract-DmjZYzzd.js                 2.08 kB │ gzip:   1.01 kB
+dist/assets/rules-AakaM38G.js                                   2.10 kB │ gzip:   1.25 kB
+dist/assets/rules-Dfoz1UH8.js                                   2.11 kB │ gzip:   1.31 kB
+dist/assets/home-today-frenzy.contract-BtmjCmQx.js              2.14 kB │ gzip:   1.08 kB
+dist/assets/profile-header.contract-D6fKJ3tn.js                 2.17 kB │ gzip:   1.08 kB
+dist/assets/soul-recipe.contract-BpJ8K2_b.js                    2.24 kB │ gzip:   1.19 kB
+dist/assets/swiper.contract-Dt3UsSCS.js                         2.24 kB │ gzip:   1.37 kB
+dist/assets/rules-By6xYrI7.js                                   2.25 kB │ gzip:   1.32 kB
+dist/assets/Tabs-DcsGO58B.js                                    2.26 kB │ gzip:   0.99 kB
+dist/assets/tag.demos-DPC5zNC0.js                               2.28 kB │ gzip:   0.84 kB
+dist/assets/rules-C7cdT43O.js                                   2.31 kB │ gzip:   1.46 kB
+dist/assets/StatusBar-CKLfWO1Q.js                               2.33 kB │ gzip:   0.85 kB
+dist/assets/primary.contract-BkSwU2Lj.js                        2.34 kB │ gzip:   1.34 kB
+dist/assets/quantity-control.contract-CI9pRp7N.js               2.35 kB │ gzip:   1.27 kB
+dist/assets/product-image-tag.demos-BVU_jqLI.js                 2.36 kB │ gzip:   1.01 kB
+dist/assets/text-area.demos-CejcrfUF.js                         2.37 kB │ gzip:   1.25 kB
+dist/assets/button.contract-DjhCjOir.js                         2.37 kB │ gzip:   1.13 kB
+dist/assets/text-area.contract-CoVyDki_.js                      2.43 kB │ gzip:   1.26 kB
+dist/assets/DingdongFeatures-Box74uXq.js                        2.46 kB │ gzip:   0.97 kB
+dist/assets/icon-grid.contract-UXy1yhgp.js                      2.48 kB │ gzip:   1.17 kB
+dist/assets/input.contract-D1LNSALm.js                          2.49 kB │ gzip:   1.25 kB
+dist/assets/ingredient-nutrition.contract-CYl9ybwR.js           2.50 kB │ gzip:   1.28 kB
+dist/assets/rules-BNzDxw9x.js                                   2.50 kB │ gzip:   1.50 kB
+dist/assets/faq.demos-Dht_4aSi.js                               2.52 kB │ gzip:   1.11 kB
+dist/assets/Squircle-DhdLXAj4.js                                2.52 kB │ gzip:   1.04 kB
+dist/assets/cart-header.demos-BJT-bZCk.js                       2.53 kB │ gzip:   1.02 kB
+dist/assets/MindBelt-QJo-0okD.js                                2.53 kB │ gzip:   1.06 kB
+dist/assets/rules-urrlFZad.js                                   2.56 kB │ gzip:   1.47 kB
+dist/assets/product-card.demos-DgxxhBlI.js                      2.56 kB │ gzip:   1.07 kB
+dist/assets/rules-DSv7k50z.js                                   2.56 kB │ gzip:   1.47 kB
+dist/assets/switch.contract-Jh58VS14.js                         2.57 kB │ gzip:   1.22 kB
+dist/assets/profile-order-belt.demos-CJ0bhN1k.js                2.62 kB │ gzip:   1.04 kB
+dist/assets/rules-C5N29Tm6.js                                   2.67 kB │ gzip:   1.49 kB
+dist/assets/coupon-card.contract-CFuTQYUN.js                    2.68 kB │ gzip:   1.18 kB
+dist/assets/checkout-address-delivery.demos-hMK0mHje.js         2.72 kB │ gzip:   1.08 kB
+dist/assets/cart-item-group.contract-frgTX9qh.js                2.72 kB │ gzip:   1.20 kB
+dist/assets/rules-DVKXfksF.js                                   2.72 kB │ gzip:   1.58 kB
+dist/assets/rules-2Km6dM_N.js                                   2.79 kB │ gzip:   1.41 kB
+dist/assets/segmented-filter.demos-BtEJl8fz.js                  2.79 kB │ gzip:   1.27 kB
+dist/assets/rules-CleqOl9q.js                                   2.80 kB │ gzip:   1.57 kB
+dist/assets/review-area.contract-Dcj56dAq.js                    2.82 kB │ gzip:   1.43 kB
+dist/assets/notice-bar.demos-CRuZhlYO.js                        2.83 kB │ gzip:   1.36 kB
+dist/assets/rules-CBSGX8n7.js                                   2.88 kB │ gzip:   1.68 kB
+dist/assets/rules-CdsOJcf1.js                                   2.89 kB │ gzip:   1.57 kB
+dist/assets/segmented-filter.contract-DONmnV1C.js               2.90 kB │ gzip:   1.33 kB
+dist/assets/notification.demos-78X_IwqC.js                      2.91 kB │ gzip:   1.40 kB
+dist/assets/cart-button.contract-DuzANPbW.js                    2.92 kB │ gzip:   1.47 kB
+dist/assets/tabs.contract-a-kbVbOd.js                           2.93 kB │ gzip:   1.50 kB
+dist/assets/menu.demos-D0Gpu_-s.js                              2.97 kB │ gzip:   1.56 kB
+dist/assets/notification.contract-B23V3tVo.js                   2.97 kB │ gzip:   1.56 kB
+dist/assets/rules-B30tpmXN.js                                   3.03 kB │ gzip:   1.71 kB
+dist/assets/product-summary.contract-BjesRUOv.js                3.06 kB │ gzip:   1.54 kB
+dist/assets/today-frenzy.contract-CUL9WzbB.js                   3.09 kB │ gzip:   1.41 kB
+dist/assets/stepper.contract-DYLwUvvi.js                        3.15 kB │ gzip:   1.57 kB
+dist/assets/rules-rQxwUL_i.js                                   3.17 kB │ gzip:   1.58 kB
+dist/assets/LocationBar-_TWN6d_Z.js                             3.20 kB │ gzip:   1.39 kB
+dist/assets/primary.demos-Cg_5hvAI.js                           3.21 kB │ gzip:   1.24 kB
+dist/assets/tag.contract-DgoPz5Y5.js                            3.21 kB │ gzip:   1.54 kB
+dist/assets/config-provider-D11IlpC8.js                         3.25 kB │ gzip:   1.89 kB
+dist/assets/select-button.demos-BXuogEzs.js                     3.26 kB │ gzip:   1.43 kB
+dist/assets/notice-bar.contract-uEwOWlVM.js                     3.28 kB │ gzip:   1.76 kB
+dist/assets/rules-G1lyhNQ6.js                                   3.30 kB │ gzip:   2.05 kB
+dist/assets/badge.contract-LpXtB5C9.js                          3.36 kB │ gzip:   1.49 kB
+dist/assets/keyboard.demos-CcodACdj.js                          3.38 kB │ gzip:   1.43 kB
+dist/assets/IconGrid-CGXu-7bl.js                                3.39 kB │ gzip:   1.36 kB
+dist/assets/rules-CdJvpt7X.js                                   3.41 kB │ gzip:   1.99 kB
+dist/assets/category-view.contract-BR9-VYWJ.js                  3.41 kB │ gzip:   1.50 kB
+dist/assets/order-action-bar.demos-CyzE_0Mi.js                  3.42 kB │ gzip:   1.36 kB
+dist/assets/category-header.demos-Dh0UM8rn.js                   3.43 kB │ gzip:   1.36 kB
+dist/assets/rules-975dQs0i.js                                   3.44 kB │ gzip:   1.98 kB
+dist/assets/rules-Bedqg3Sf.js                                   3.49 kB │ gzip:   1.81 kB
+dist/assets/dialog.contract-8yOlcLg8.js                         3.63 kB │ gzip:   1.82 kB
+dist/assets/rules-DKIV_EN5.js                                   3.66 kB │ gzip:   2.13 kB
+dist/assets/select-button.contract-BirVST0B.js                  3.75 kB │ gzip:   1.74 kB
+dist/assets/secondary.demos-B_nPaUay.js                         3.87 kB │ gzip:   2.01 kB
+dist/assets/cell.contract-Cx-uvnbU.js                           3.97 kB │ gzip:   1.62 kB
+dist/assets/order-timeline.demos-35_KVjCw.js                    3.98 kB │ gzip:   1.47 kB
+dist/assets/rules-BXzwm0sM.js                                   3.99 kB │ gzip:   2.14 kB
+dist/assets/order-item-corridor.demos-BshQs0kQ.js               4.02 kB │ gzip:   1.50 kB
+dist/assets/order-item.demos-BgkcCPFg.js                        4.04 kB │ gzip:   1.56 kB
+dist/assets/stepper.demos-DMNI331S.js                           4.06 kB │ gzip:   1.32 kB
+dist/assets/Sheet-CUIlk47I.js                                   4.07 kB │ gzip:   1.81 kB
+dist/assets/IngredientBadge-BRioBqcP.js                         4.15 kB │ gzip:   1.30 kB
+dist/assets/mask-AU5QWGk_.js                                    4.24 kB │ gzip:   1.94 kB
+dist/assets/rules-Do0txIcI.js                                   4.30 kB │ gzip:   2.18 kB
+dist/assets/rules-BVjPZ0DW.js                                   4.38 kB │ gzip:   2.32 kB
+dist/assets/cell.demos-BnJ9mbPz.js                              4.39 kB │ gzip:   1.59 kB
+dist/assets/rules-BDwAvLQp.js                                   4.45 kB │ gzip:   2.60 kB
+dist/assets/rules-C24w86k-.js                                   4.45 kB │ gzip:   2.04 kB
+dist/assets/profile-header.demos-ui2nolIc.js                    4.53 kB │ gzip:   1.60 kB
+dist/assets/rules-D5btyzPu.js                                   4.54 kB │ gzip:   2.53 kB
+dist/assets/product-gallery.demos-Dyglexgl.js                   4.67 kB │ gzip:   3.43 kB
+dist/assets/rules-icYGbjh3.js                                   4.77 kB │ gzip:   2.33 kB
+dist/assets/rules-BTtxFMtP.js                                   4.84 kB │ gzip:   2.53 kB
+dist/assets/category-view.demos-BY4QvXGK.js                     4.85 kB │ gzip:   2.08 kB
+dist/assets/rules-Dv_V0Gyu.js                                   4.88 kB │ gzip:   2.69 kB
+dist/assets/rules-mWtNNtbv.js                                   4.94 kB │ gzip:   2.94 kB
+dist/assets/product-card.contract-B5KltWG4.js                   5.31 kB │ gzip:   2.40 kB
+dist/assets/cart-item-group.demos-C1mHRlKU.js                   5.50 kB │ gzip:   1.79 kB
+dist/assets/rules-BEMuFETN.js                                   5.50 kB │ gzip:   3.12 kB
+dist/assets/SearchBar-4LWODoCF.js                               5.52 kB │ gzip:   2.28 kB
+dist/assets/rules-Zkl5nPEv.js                                   5.71 kB │ gzip:   2.82 kB
+dist/assets/rules-DewAs0jH.js                                   5.75 kB │ gzip:   3.24 kB
+dist/assets/MemberBadge-CukfuTMF.js                             5.83 kB │ gzip:   2.06 kB
+dist/assets/rules-Dwe9ZuEz.js                                   5.84 kB │ gzip:   3.36 kB
+dist/assets/tab-bar.contract-hEtRGNag.js                        5.87 kB │ gzip:   2.61 kB
+dist/assets/main-D7Onv_Ls.js                                    5.88 kB │ gzip:   2.06 kB
+dist/assets/toast.demos-CDyVU6nM.js                             5.89 kB │ gzip:   2.79 kB
+dist/assets/dialog.demos-BWC19mti.js                            6.11 kB │ gzip:   2.54 kB
+dist/assets/CoveragePage-B5FbKbe4.js                            6.16 kB │ gzip:   1.64 kB
+dist/assets/CouponCard-D7pUyq0t.js                              6.48 kB │ gzip:   2.52 kB
+dist/assets/rules-UscTUHpN.js                                   6.61 kB │ gzip:   3.38 kB
+dist/assets/ingredient-nutrition.demos-Co1FDH4U.js              6.79 kB │ gzip:   2.63 kB
+dist/assets/review-area.demos-BgTtNfbT.js                       6.80 kB │ gzip:   2.74 kB
+dist/assets/TodayFrenzy-CSmytqYh.js                             6.92 kB │ gzip:   2.84 kB
+dist/assets/rules-BDOinWcB.js                                   6.92 kB │ gzip:   3.79 kB
+dist/assets/rules-D1Ms0orC.js                                   6.92 kB │ gzip:   3.80 kB
+dist/assets/rules-KfqS-D0E.js                                   7.04 kB │ gzip:   3.82 kB
+dist/assets/rules-BEcl7aEE.js                                   7.06 kB │ gzip:   3.48 kB
+dist/assets/infinite-scroll.demos-BgTIL4PL.js                   7.18 kB │ gzip:   3.01 kB
+dist/assets/rules-DSHLthtG.js                                   7.45 kB │ gzip:   3.68 kB
+dist/assets/rules-CYeFncgb.js                                   7.46 kB │ gzip:   3.85 kB
+dist/assets/rules-fIzLRhjq.js                                   7.57 kB │ gzip:   4.07 kB
+dist/assets/rules-oKfmhSsU.js                                   7.69 kB │ gzip:   3.91 kB
+dist/assets/rules-Dpsm4-BF.js                                   8.53 kB │ gzip:   4.30 kB
+dist/assets/rules-B9LIhhCC.js                                   8.56 kB │ gzip:   4.48 kB
+dist/assets/rules-BSMgvcCI.js                                   8.92 kB │ gzip:   4.63 kB
+dist/assets/swiper.demos-CDtqsmHE.js                            8.95 kB │ gzip:   3.98 kB
+dist/assets/rules-B5i49Xlt.js                                   9.00 kB │ gzip:   4.98 kB
+dist/assets/rules-BQtJYwUa.js                                   9.18 kB │ gzip:   5.02 kB
+dist/assets/product-summary-Cyubl2D4.js                         9.29 kB │ gzip:   4.73 kB
+dist/assets/rules-Dj2KWJ0m.js                                   9.78 kB │ gzip:   5.13 kB
+dist/assets/soul-recipe.demos-C21igorC.js                       9.83 kB │ gzip:   3.59 kB
+dist/assets/rules-C-IHvFiJ.js                                  10.42 kB │ gzip:   5.30 kB
+dist/assets/rules-BZcxTE-H.js                                  10.60 kB │ gzip:   5.48 kB
+dist/assets/DeviceProvider-DhlA1Iyy.js                         10.90 kB │ gzip:   3.98 kB
+dist/assets/rules-Da6XgT1I.js                                  10.99 kB │ gzip:   5.40 kB
+dist/assets/rules-H_hbqF7s.js                                  11.56 kB │ gzip:   5.78 kB
+dist/assets/rules-B0q3IbrW.js                                  11.59 kB │ gzip:   5.74 kB
+dist/assets/rules-OGs-uRPe.js                                  11.71 kB │ gzip:   5.68 kB
+dist/assets/ModuleTitle-BtJIXf-I.js                            12.71 kB │ gzip:   5.16 kB
+dist/assets/quality-traceability.demos-w-PHmnxf.js             14.30 kB │ gzip:   5.77 kB
+dist/assets/rules-Z3JOTR4m.js                                  14.79 kB │ gzip:   7.49 kB
+dist/assets/rules-A6qGt7VR.js                                  15.39 kB │ gzip:   7.58 kB
+dist/assets/rules-CG9dZlBK.js                                  15.51 kB │ gzip:   7.29 kB
+dist/assets/rules-DXU4aKkr.js                                  16.72 kB │ gzip:   8.24 kB
+dist/assets/rules-De95_ZwJ.js                                  16.83 kB │ gzip:   8.18 kB
+dist/assets/image-viewer.demos-DpTmgj-O.js                     18.56 kB │ gzip:   6.79 kB
+dist/assets/use-gesture-react.esm-D1CDe_V4.js                  25.84 kB │ gzip:   8.35 kB
+dist/assets/ProductCard-Cgn8X-gU.js                            25.94 kB │ gzip:   6.11 kB
+dist/assets/TabBar-B5ERR7Mz.js                                 28.13 kB │ gzip:   7.42 kB
+dist/assets/react-spring-web.esm-CW0J2iOz.js                   43.14 kB │ gzip:  17.19 kB
+dist/assets/schemas-e4U2ld6f.js                                90.25 kB │ gzip:  25.68 kB
+dist/assets/ComponentPage-bQlR4jyr.js                         106.78 kB │ gzip:  26.93 kB
+dist/assets/Pressable-BzRT9rE6.js                             123.09 kB │ gzip:  30.43 kB
+dist/assets/preview-BI8Wu6Op.js                               142.94 kB │ gzip:  50.27 kB
+dist/assets/docs-GacMXH3B.js                                  173.38 kB │ gzip:  45.06 kB
+dist/assets/client-B9OxgkN3.js                                206.78 kB │ gzip:  64.76 kB
+dist/assets/coverage-CUdvUPVb.js                              307.13 kB │ gzip:  42.17 kB
+dist/assets/TokensPage-Dno5mEYE.js                            358.89 kB │ gzip:  73.32 kB
+dist/assets/manifest-DOt3epyy.js                              388.76 kB │ gzip:  69.09 kB
+dist/assets/all-svgs-lazy-BjuYUGgt.js                         587.61 kB │ gzip: 146.06 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 803ms
+exit=0
