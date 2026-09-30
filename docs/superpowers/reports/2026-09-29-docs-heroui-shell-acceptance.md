@@ -160,7 +160,7 @@
 |---|---|---|---|
 | 1 | `pnpm -r run typecheck` | exit 0 | 11 个项目全部通过，0 个错误 |
 | 2 | `pnpm -r run test` | exit 0 | 11 个包、172 个文件、5,579 条全部通过：tokens 4/133、governance 4/74、token-lint 6/124、ui 46/1637、figma 22/379、biz 14/304、blocks 10/480、structure 3/1174、page 16/304、export 6/74、docs 41/896。比最终修复波之后多 17 条，都在文档站（§3.8） |
-| 3 | `pnpm --filter @ddmc-ds/docs test` 连跑 2 次 | 每次 exit 0 | 每次 41 个文件、896 条全部通过（20.03 秒、19.53 秒） |
+| 3 | `pnpm --filter @ddmc-ds/docs test` 连跑 2 次 | 每次 exit 0 | 每次 41 个文件、896 条全部通过（20.26 秒、19.96 秒） |
 | 4 | `pnpm lint:tokens` | exit 0 | 「检查了 484 个文件，没有发现写死的数值。」文件数不变：没有新增源文件 |
 | 5 | `pnpm docs:build` | exit 0 | 2.12 秒；首屏入口 298,579 字节（18,290 + 73,503 + 206,786），与最终修复波之后相同；`dist/assets` 833 个文件；既有的 `all-svgs-lazy` 超过 500 kB 警告照旧 |
 | 6 | 首屏守卫口径：`NODE_ENV=test` 的构建，按 build-lazy.test.ts 同一算法统计 | — | **514,835** 字节（26,486 + 98,530 + 389,819），与最终修复波之后相同，预算 600,000 没有动，余 85,165。这次改的都不在首屏里：表格容器在按需加载的组件页与指南 chunk，其余是样式与测试 |
