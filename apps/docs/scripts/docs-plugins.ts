@@ -22,7 +22,11 @@ export function guidesMdxPlugins(): PluginOption[] {
     // MDX 编译出来的指南会 `import 'react/jsx-runtime'`，而 docs/guides 在仓库根，往上找不到 react（只有 apps/docs 装了它）：
     // 生产构建里 Rolldown 报「failed to resolve import "react/jsx-runtime"」；开发服务器与测试靠预打包的依赖按名字命中，
     // 所以一直没暴露。dedupe 让 react 一律从文档站自己的项目根解析。
-    { name: 'ddmc-docs-guides-react', config: () => ({ resolve: { dedupe: ['react'] } }) },
+    // 注意作用范围（最终评审 G1）：resolve.dedupe 是整份 Vite 配置的设置，不只管指南——文档站的开发服务器、两个构建入口
+    // （外壳 index.html 与预览 preview.html）和 vitest.config.ts 的四个测试 project 里，所有对 react 的引入都从这里解析。
+    // 这依赖整个工作区只装了一份 react（今天是这样，等于没改变解析结果）；哪天某个包自带了另一个版本的 react，它也会被
+    // 换成文档站这一份。插件名写成 react-dedupe，不再叫 guides-react，免得读成「只影响指南」。
+    { name: 'ddmc-docs-react-dedupe', config: () => ({ resolve: { dedupe: ['react'] } }) },
   ]
 }
 

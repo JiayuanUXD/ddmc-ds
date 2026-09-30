@@ -17,8 +17,10 @@
 //   （证明前者的断言不是环境凑巧一直全绿，见 test/icon-safety-net-counterproof.test.tsx）。两者
 //   传给插件的 iconNames 不同，必须是各自独立的 Vite 开发服务器/project，不能靠同一个 "browser"
 //   project 在不同测试之间切换插件配置——Vite 插件是每个 project 固定一份的，不是按测试文件动态换。
-//   两个新文件都特意放在 `test/` 顶层而不是 `test/browser/` 下："browser" project 的 include 是
-//   `test/browser/**/*.test.tsx`，放在别处才不会被它重复捡到（用不该生效的图标子集再跑一遍）。
+//   两个文件都特意放在 `test/` 顶层而不是 `test/browser/` 下："browser" project 的 include 是
+//   `test/browser/**/*.test.tsx`，放在别处才不会被它捡到。任务 9b 起 "browser" 接的是与安全网相同的真实子集，
+//   安全网被它捡到只是重复跑一遍；反证那条被它捡到则会失败——"browser" 的子集里有反证特意去掉的 Cart。
+//   （这两个 project 可以并进 "browser"，评审决定暂不合并，配置保持四个 project。）
 // `server.fs.allow` 必须包含仓库根目录——文档站的数据模块用 `import.meta.glob` 读取 apps/docs 之外的
 // content/、packages/*/src/**/rules.md，测试跑的开发服务器默认只放行项目自身目录。
 import { fileURLToPath } from 'node:url'
@@ -50,8 +52,8 @@ function browserPreset() {
   return uiBrowserProject({ setupFiles: ['./src/docs.css'] })
 }
 
-/** 原有的 "browser" project——只是从"共用一份 preset 对象"改成"调用一次 browserPreset() 拿自己
- * 专属的一份"，行为不变（同样的 setupFiles/plugins/优化依赖），见 browserPreset 上面的注释。
+/** 原有的 "browser" project：调用一次 browserPreset() 拿自己专属的一份预设（不与别的 project 共用同一个预设对象，
+ * 原因见 browserPreset 上面的注释）。
  *
  * 任务 9b：接上与 vite.config.ts 相同的文档站图标子集插件（真实子集 DOCS_ICON_NAMES），让测试里的预览应用与开发服务器、生产构建
  * 加载同样的东西。没接的时候 raw-svgs.ts 是全量 glob，测试里每个预览应用多请求 620 个图标模块（1,562 个请求，开发服务器上是 940 个），

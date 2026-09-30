@@ -471,7 +471,7 @@ describe('示例预览与全部图标', () => {
   })
 
   it('Icon 页：「全部图标」图库仍在，位置在「示例」之后、「使用规则」之前', async () => {
-    withoutPreviewFrames() // Icon 的预览 iframe 每个都要再加载一遍全量图标集，这里只看图库与标题顺序
+    withoutPreviewFrames() // 每个预览 iframe 都是一整个预览应用（Icon 的示例预览只用图标子集，不注册全量图标），这里只看图库与标题顺序
     const screen = await renderWithoutDemos('/components/Icon')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     expect([...document.querySelectorAll('[data-docs-article] h2')].map((h) => h.textContent)).toEqual(['用法', '示例', '全部图标', '使用规则', 'API 参考', '设计变量'])

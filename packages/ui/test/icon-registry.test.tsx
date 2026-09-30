@@ -1,6 +1,7 @@
 // registerIconSvgs：内部/仅文档站使用的图标注册扩展点（阶段 3 任务 4 需求 5，文档站图标包）。
-// 见 src/icon/Icon.tsx 里该函数自己的注释与 src/icon/rules.md「内部扩展点」一节：唯一合法用途是
-// 文档站的 Icon 组件预览页在渲染*之前*异步注册全量图标，Icon 组件自己的渲染路径保持同步不变。
+// 见 src/icon/Icon.tsx 里该函数自己的注释与 src/icon/rules.md「内部扩展点」一节：唯一的调用方是
+// 文档站外壳里 Icon 组件页的「全部图标」图库（apps/docs/src/pages/components/IconGallery.tsx）在渲染*之前*
+// 异步注册全量图标（组件预览 iframe 不注册），Icon 组件自己的渲染路径保持同步不变。
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import * as publicBarrel from '../src/index.js'

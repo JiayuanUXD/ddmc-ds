@@ -15,10 +15,11 @@
 //
 // 实现手法与同目录 icon-subset.ts 的 docsIconSubsetPlugin 同构：一个只在 Vite 处理这一个虚拟模块
 // 说明符时才触发的 `load()` 钩子，在 Node 端 import 三个包的 node 安全入口、跑一遍已经在运行的
-// `defineContract()`，摘出五个轻量字段，序列化成一段静态 JS 返回给 Vite——浏览器最终看到的是
-// `export const navIndex = [{name,label,layer,status,summary,source}, ...]` 这样的纯字面量数组，
-// 不含任何 zod 引用、不含 `defineContract` 这个函数名本身（build-lazy.test.ts 的结构化检查断言的
-// 正是这一点）。
+// `defineContract()`，每个契约只摘出导航要用的轻量字段（name、label、layer、status、summary、source，契约声明了
+// Figma 节点时再加 figma），连同骨架契约名（templateContractNames）、页面索引（pageNav）与设计系统版本号（dsVersion）
+// 序列化成一段静态 JS 返回给 Vite——浏览器最终看到的是 `export const navIndex = [{name,label,layer,status,summary,source,
+// figma?}, ...]` 这样的纯字面量数组，不含任何 zod 引用、不含 `defineContract` 这个函数名本身（build-lazy.test.ts 的
+// 结构化检查断言的正是这一点）。
 //
 // 用虚拟模块（而不是像 `pnpm manifest` 那样落一份 `dist-manifest/*.json` 再用
 // `import.meta.glob(eager:true)` 读取）：后者要求开发者在 `docs:dev`/`docs:build` 之前先手动跑一次

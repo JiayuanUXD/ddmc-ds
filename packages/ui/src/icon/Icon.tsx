@@ -47,9 +47,10 @@ registerRawSvgs(RAW_SVGS)
  * 导出，只能通过 "@ddmc-ds/ui/icon-registry" 这个显式深路径导入（package.json exports 单独
  * 声明的子路径，与 "./icon-names" 是同一类"内部但需要被少数特定调用方用到"的深路径，不进公开
  * 桶）。真正的图标数据来源应该始终是 raw-svgs.ts 的全量 glob（库自身构建/开发/测试）或
- * apps/export 的图标子集插件（导出构建按页算出的窄子集）；这个函数唯一的合法用途是文档站的
- * Icon 组件预览页——渲染该页面*之前*把全量图标集异步注册进来（见
- * apps/docs/src/preview/PreviewComponent.tsx），是"渲染前准备好数据"，不是"边渲染边异步加载"：
+ * apps/export 的图标子集插件（导出构建按页算出的窄子集）；这个函数唯一的调用方是文档站 Icon 组件页的
+ * 「全部图标」图库（apps/docs/src/pages/components/IconGallery.tsx，渲染在文档站外壳里）——渲染图库*之前*
+ * 把全量图标集异步注册进来。组件预览 iframe 不调用它：预览入口不能有按需加载（见 apps/docs/src/main-preview.tsx，
+ * apps/docs/test/preview-entry.test.ts 守着）。这是"渲染前准备好数据"，不是"边渲染边异步加载"：
  * Icon 组件自己的渲染路径（下面的 Icon() 函数）全程保持同步，不因为这个函数的存在而改变
  * （src/icon/rules.md 已注明这条边界）。
  */

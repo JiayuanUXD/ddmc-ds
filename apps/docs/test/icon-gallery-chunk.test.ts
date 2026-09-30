@@ -2,8 +2,9 @@
 // `packages/ui/src/icon/all-svgs-lazy.ts` 用 `import.meta.glob('./svg/**/*.svg', {query:'?raw',
 // import:'default'})`（不带 eager）——Vite 给每一个匹配到的 SVG 各自拆一个按需 import() 的模块，
 // 207 个图标 × 4 个尺寸 ≈ 680 个独立小 chunk 文件（真实构建实测过，见本轮修复报告）。这份 glob
-// 本身已经只在文档站 Icon 组件预览页被"整体懒加载一次"（`@ddmc-ds/ui/icon-registry-all` 这一个
-// 深路径动态 import），680 个子 chunk 不会提前下载，不是首屏问题，但徒增构建产物文件数与 HTTP 请求
+// 本身已经只在文档站 Icon 组件页的「全部图标」图库（外壳里的 src/pages/components/IconGallery.tsx，唯一的调用方；
+// 组件预览 iframe 不加载它，见 src/main-preview.tsx 与 test/preview-entry.test.ts）被"整体懒加载一次"
+// （`@ddmc-ds/ui/icon-registry-all` 这一个深路径动态 import），680 个子 chunk 不会提前下载，不是首屏问题，但徒增构建产物文件数与 HTTP 请求
 // 数（浏览器打开 Icon 图库那一刻要发 680 个并发请求，而不是 1 个）。
 //
 // 真跑一次 `vite build`（与 build-lazy.test.ts 同一种"构建产物冒烟检查"手法），数一数产物 assets 下

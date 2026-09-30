@@ -56,7 +56,9 @@ export function thumbnailsPlugin(): Plugin {
       // 开发服务器：解析过的每个示例文件、每张基准图记下来，在下面的 transform() 里登记为依赖（为什么不在
       // 这里登记，见 virtual-module-deps.ts），改动后这个虚拟模块重新求值。
       // 已知限制：开发服务器运行期间新增的契约（连同它的示例文件、基准图）不会被算进来，还没有被登记，
-      // 需要重启开发服务器。
+      // 需要重启开发服务器。契约源码（*.contract.ts 与骨架注册表，经 loadNodeContracts() 读）和
+      // packages/ui/test/screenshot-registry.ts 也不在登记范围内：改了契约名、骨架注册表键或 antd 封装组件的截图文件登记，
+      // 同样要重启开发服务器。
       const paths = await deps.track((record) => resolveThumbnailPaths(REPO_ROOT, record))
       return `export const thumbnailPaths = ${JSON.stringify(paths)}\n`
     },

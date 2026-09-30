@@ -1,6 +1,6 @@
-// 页面清单：`content/pages/*/page.json` 经 `import.meta.glob` 在构建时静态收集，给出侧边栏/首页
-// 需要的页面 id 与配置。不用 `@ddmc-ds/page/node` 的 `loadContent`——那是 node-only（用 node:fs），
-// 文档站是浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事。
+// 页面配置：`content/pages/*/page.json` 经 `import.meta.glob` 在构建时静态收集，供页面预览按 id 取完整配置。
+// （外壳的左侧目录、页面总览、搜索用的是构建期的轻量页面索引 data/pages.ts，不经过这里。）不用 `@ddmc-ds/page/node`
+// 的 `loadContent`——那是 node-only（用 node:fs），文档站是浏览器应用，改用 Vite 的 `import.meta.glob` 做等价的事。
 //
 // 本模块只给页面预览用：按需加载的页面预览路由（pages/pages/PagePreview.tsx）与独立构建入口 preview.html
 // （preview/PreviewPage.tsx）。文档站外壳（Sidebar/TopNav/App）不再引用它——外壳的页面清单来自构建期索引

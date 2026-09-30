@@ -1,6 +1,7 @@
-// 文档站图标包子集（阶段 3 任务 4 需求 5，阶段方案 §4「文档站图标包」）：Icon 组件页按需加载全部
-// 图标（见 src/preview/PreviewComponent.tsx 与 @ddmc-ds/ui/icon-registry），其它页面（含全部
-// 组件/楼层示例预览）只打包整站实际用到的图标——按 packages/{ui,biz,blocks}/src 全部实现与示例
+// 文档站图标包子集（阶段 3 任务 4 需求 5，阶段方案 §4「文档站图标包」）：只有 Icon 组件页外壳里的「全部图标」
+// 图库（src/pages/components/IconGallery.tsx，唯一的调用方）按需加载并注册全部图标（@ddmc-ds/ui/icon-registry、
+// icon-registry-all）；其它一切——包括全部组件/楼层的示例预览，也包括 Icon 自己的示例预览（预览入口不能有按需加载，
+// 见 src/main-preview.tsx 与 test/preview-entry.test.ts）——只打包整站实际用到的图标：按 packages/{ui,biz,blocks}/src 全部实现与示例
 // 源码、文档站自己的 apps/docs/src（外壳与页面）、content/ 下的页面配置与模拟数据，提取出与
 // ICON_NAMES 的交集，构建时把 packages/ui/src/icon/raw-svgs.ts 的全量 glob 换成只含这个子集的窄导入。
 //

@@ -73,7 +73,8 @@ export function blockUsagePlugin(): Plugin {
       // 开发服务器：读过的每个 page.json 记下来，在下面的 transform() 里登记为依赖（为什么不在这里登记，
       // 见 virtual-module-deps.ts），改页面配置后这个虚拟模块重新求值。
       // 已知限制（实测）：开发服务器运行期间新建的页面目录不会被算进来，新的 page.json 还没有被登记，
-      // 需要重启开发服务器。
+      // 需要重启开发服务器。骨架契约名与注册表键的对应来自契约源码（经 loadNodeContracts() 读），契约源码不在登记
+      // 范围内：改了骨架注册表或契约名也要重启开发服务器。
       const usage = await deps.track((record) => collectBlockUsage(REPO_ROOT, record))
       return `export const blockUsage = ${JSON.stringify(usage)}\n`
     },
