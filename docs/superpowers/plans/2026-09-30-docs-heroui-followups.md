@@ -15,6 +15,7 @@
 - **工作位置**：工作树 `/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-heroui-followups`，分支 `docs/heroui-followups`。所有命令在工作树根目录运行（命令前加 `cd` 到工作树，或用 `pnpm -C`、`git -C`）。**绝不在 `/Users/liujiayuan/App/ddmc-ds`（main 的检出，同时是 Antigravity 的工作区）里改文件、切分支、跑构建或测试。**
 - **来源约束（DS-3）**：不引入 HeroUI 自己的代码、组件库、Logo、品牌素材。第三方开源资源（例如 HeroUI 也在用的开源图标集、语法高亮库）可以用，但要核对许可证并在提交说明里写明来源与许可证。
 - **零写死数值**：`apps/*/src` 不写字面颜色、带单位长度等；新数值登记为 `packages/tokens/src/app/docs.json` 的 `docs.*`（中文 label、写明出处的 `$description`、`provisional: true`），改完 `pnpm tokens:build` 并提交 dist。新的原始色（D2）按设计变量仓库的规矩登记（见 `packages/tokens` 的 README 与交接文档 §5）。
+- **图标**：上一轮 Global Constraints 里「图标一律经 `<Icon>`／`ShellIcon`」一条由本计划 R1 取代——文档站外壳与页面的图标用 lucide-react（ISC）与 @gravity-ui/icons（MIT），只装在 `apps/docs`，F2 起 `ShellIcon` 已删除；设计系统组件（`packages/*`）的图标仍走 ui 的 `<Icon>`。
 - **首屏**：`apps/docs/test/build-lazy.test.ts` 的 `ENTRY_BUDGET_BYTES = 600_000` 不改；常驻文件守卫 `apps/docs/test/shell-imports.test.ts` 保持通过。
 - **提交**：中文提交信息，不带署名行；只 `git add` 具体路径；不用 `git stash`；不改写已有提交。
 - **环境**：arm64 原生 shell，不用 `timeout`，不 `playwright install`；构建与测试不要同时跑；浏览器测试失败生成的 `__screenshots__/…-1.png` 自己删掉。
