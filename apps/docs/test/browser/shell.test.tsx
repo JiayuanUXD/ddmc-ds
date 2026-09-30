@@ -252,6 +252,39 @@ describe('本页目录', () => {
     await expect.poll(() => toc.element().querySelector('a[aria-current="location"]')?.textContent).toBe('第一节')
   })
 
+  // 最终评审 S3：组件页的本页目录很长，比视口还高；滚动正文时当前项会走到目录的可见区之外（1440×900 的 Button 页上，
+  // 「API 参考」「设计变量」高亮时在屏幕外）。目录要跟着滚，让当前项看得见——只滚目录自己（改它的 scrollTop），
+  // 不用 scrollIntoView：那会连带滚动整个窗口。
+  it('目录比视口高：滚到页面底部，目录自己滚到能看见当前项；窗口的滚动位置不被带着动；回到顶部，目录也回到顶部', async () => {
+    withoutPreviewFrames()
+    await page.viewport(1280, 600) // 本页目录在（≥ 1280），高度只有 600 - 100
+    const screen = await renderAt('/components/Button')
+    const toc = screen.getByRole('navigation', { name: '本页目录' })
+    await expect.element(toc).toBeInTheDocument()
+    const nav = toc.element() as HTMLElement
+    await expect.poll(() => nav.querySelector('a[href="#tokens"]'), LAZY_WAIT).not.toBeNull()
+    await twoFrames()
+    expect(nav.scrollHeight, '前提：本页目录比它的可见区高，自己能滚').toBeGreaterThan(nav.clientHeight)
+    expect(nav.scrollTop).toBe(0)
+    const current = () => nav.querySelector<HTMLElement>('a[aria-current="location"]')
+    const currentVisible = () => {
+      const link = current()?.getBoundingClientRect()
+      const box = nav.getBoundingClientRect()
+      return link !== undefined && link.top >= box.top - 1 && link.bottom <= box.bottom + 1
+    }
+
+    window.scrollTo(0, document.documentElement.scrollHeight)
+    await expect.poll(() => current()?.getAttribute('href'), LAZY_WAIT).toBe('#tokens')
+    const windowY = window.scrollY
+    await expect.poll(currentVisible).toBe(true)
+    expect(nav.scrollTop, '目录自己滚动了').toBeGreaterThan(0)
+    expect(window.scrollY, '窗口没有被目录带着动').toBe(windowY)
+
+    window.scrollTo(0, 0)
+    await expect.poll(() => current()?.getAttribute('href')).toBe(nav.querySelector('a')!.getAttribute('href'))
+    await expect.poll(() => nav.scrollTop, { message: '回到第一项时目录回到顶部，「本页目录」标题也露出来' }).toBe(0)
+  })
+
   // 评审 M13：正文里别的东西在变（标题没变）时，本页目录不该每次都换一个新数组——那会让滚动监听每次都重新订阅、
   // 每个标题的位置每次都重新量一遍。
   it('正文变了但标题没变：本页目录不重新订阅滚动', async () => {
@@ -516,6 +549,24 @@ describe('窄屏抽屉是原生模态对话框', () => {
       const active = document.activeElement
       expect(active === document.body || dialog.contains(active), `第 ${i} 次 Tab 后焦点跑到了抽屉外：${active?.outerHTML.slice(0, 80)}`).toBe(true)
     }
+  })
+
+  // 最终评审 S6：抽屉顶部吸顶的「关闭目录」那一栏盖在滚过的目录项上面。Shift+Tab 回退到正好被它盖住的链接时，浏览器认为
+  // 链接在可见区里、不滚动，焦点所在的链接就被挡住。抽屉的 scroll-padding-top 让出这一栏的高度，浏览器会把链接滚到它下面。
+  it('Shift+Tab 回退到被吸顶的「关闭目录」栏盖住的链接：抽屉滚到它露出来', async () => {
+    const { drawer } = await openDrawerByKeyboard('/components/Button')
+    const dialog = drawer.element() as HTMLElement
+    expect(dialog.scrollHeight, '前提：目录比抽屉高，抽屉自己能滚').toBeGreaterThan(dialog.clientHeight)
+    const bar = dialog.querySelector<HTMLElement>('.docs-drawer-header')!
+    const links = [...dialog.querySelectorAll<HTMLElement>('a[href]')]
+    const [target, next] = [links[20]!, links[21]!]
+    // 把 target 滚到抽屉的最上沿：它正好藏在吸顶的关闭按钮栏下面，下一项就在它下面
+    dialog.scrollTop += target.getBoundingClientRect().top - dialog.getBoundingClientRect().top
+    expect(target.getBoundingClientRect().bottom, '前提：target 被关闭按钮栏盖住').toBeLessThanOrEqual(bar.getBoundingClientRect().bottom)
+    next.focus()
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+    expect(document.activeElement, '焦点回退到了 target').toBe(target)
+    await expect.poll(() => target.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom - 1, { message: 'target 在关闭按钮栏下面露出来' }).toBe(true)
   })
 
   it('⌘K 搜索开在抽屉上面时，Esc 一次只关搜索，抽屉还在', async () => {

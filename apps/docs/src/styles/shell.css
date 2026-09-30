@@ -221,6 +221,9 @@
   padding: 0;
   border: 0;
   overflow-y: auto;
+  /* 让出顶部吸顶的「关闭目录」那一栏（上内边距 8 加按钮 36，见下面的 .docs-drawer-header）：键盘回退到被它盖住的链接时，
+   * 浏览器把链接滚到这一栏下面，焦点所在的链接不会被挡住（最终评审 S6） */
+  scroll-padding-top: calc(var(--space-8) + var(--size-36));
   background-color: var(--docs-color-surface);
   color: var(--docs-color-fg);
 }

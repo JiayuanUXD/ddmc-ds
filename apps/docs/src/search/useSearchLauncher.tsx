@@ -1,6 +1,8 @@
 // 搜索入口（方案 §6）：全局 ⌘K / Ctrl+K 监听，弹窗与索引第一次打开时才按需加载；关闭后焦点回到打开前的位置。
+// 弹窗的 chunk 加载失败时（最终评审 S14）：错误边界接住，当作弹窗已经关闭（焦点回到打开前的位置），外壳照常。
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { LoadErrorBoundary } from '../layout/LoadErrorBoundary.js'
 
 const SearchDialog = lazy(() => import('./SearchDialog.js').then((m) => ({ default: m.SearchDialog })))
 
@@ -31,9 +33,11 @@ export function useSearchLauncher(): { open: () => void; element: ReactNode } {
   }, [open])
 
   const element = isOpen ? (
-    <Suspense fallback={null}>
-      <SearchDialog onClose={close} />
-    </Suspense>
+    <LoadErrorBoundary onError={close}>
+      <Suspense fallback={null}>
+        <SearchDialog onClose={close} />
+      </Suspense>
+    </LoadErrorBoundary>
   ) : null
   return { open, element }
 }

@@ -5,7 +5,8 @@
 // 最后一个顶边已经滚过顶部栏的标题；页面能滚动、并且已经滚到底部时高亮最后一项（页面不能滚动就不算「到底」，
 // 高亮第一项）。没有 id 的标题按出现顺序补 toc-<序号>；序号已经被文档里别的元素占着（比如后到的标题插在已经补过
 // id 的标题前面，位置序号撞上了它的 id）就往后找一个空的，不会补出重复的 id。
-import { useEffect, useState } from 'react'
+// 目录比它的可见区高时（组件页），当前项跟着滚进目录的可见区（最终评审 S3）：只改目录自己的 scrollTop，不用 scrollIntoView。
+import { useEffect, useRef, useState } from 'react'
 
 export interface TocItem {
   id: string
@@ -51,7 +52,24 @@ function headerOffset(): number {
   return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--docs-top-nav-height')) || 0
 }
 
+/** 让当前项出现在目录的可见区里：只滚目录自己（改它的 scrollTop）。不用 scrollIntoView——它会连带滚动整个窗口，正在滚动正文的
+ * 用户会被拽走。当前项在上面就把它顶到可见区上沿，在下面就把它拉到下沿（与 scrollIntoView 的 nearest 一样）；当前项是第一项时
+ * 回到顶部，「本页目录」标题也露出来 */
+function keepCurrentVisible(nav: HTMLElement): void {
+  const link = nav.querySelector<HTMLElement>('a[aria-current="location"]')
+  if (!link) return
+  if (link === nav.querySelector('a')) {
+    nav.scrollTop = 0
+    return
+  }
+  const box = nav.getBoundingClientRect()
+  const target = link.getBoundingClientRect()
+  if (target.top < box.top) nav.scrollTop -= box.top - target.top
+  else if (target.bottom > box.bottom) nav.scrollTop += target.bottom - box.bottom
+}
+
 export function Toc() {
+  const navRef = useRef<HTMLElement>(null)
   const [items, setItems] = useState<TocItem[]>([])
   const [activeId, setActiveId] = useState<string>()
 
@@ -83,10 +101,15 @@ export function Toc() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [items])
 
+  // 当前项变了（或目录内容变了）：让它留在目录的可见区里
+  useEffect(() => {
+    if (navRef.current) keepCurrentVisible(navRef.current)
+  }, [activeId, items])
+
   if (items.length < 2) return null
 
   return (
-    <nav className="docs-toc" aria-label="本页目录">
+    <nav ref={navRef} className="docs-toc" aria-label="本页目录">
       <div className="docs-toc-title docs-text-nav">本页目录</div>
       <ul>
         {items.map((item) => (

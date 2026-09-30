@@ -12,7 +12,8 @@
 // ——这些都不应该在首次打开文档站首页时就下载。
 import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
+import { LoadErrorBoundary } from './layout/LoadErrorBoundary.js'
 import { SECTIONS } from './layout/sections.js'
 import type { SectionKey } from './layout/sections.js'
 import { Shell } from './layout/Shell.js'
@@ -27,6 +28,15 @@ const GuidePage = lazy(() => import('./pages/guides/GuidePage.js').then((m) => (
 
 function RouteFallback() {
   return <p className="docs-text-body docs-fg-muted">加载中…</p>
+}
+
+/** 正文的按需 chunk 加载失败（最终评审 S14）：与组件页、指南页数据加载失败时同一句话 */
+function RouteLoadFailed() {
+  return (
+    <p className="docs-text-body docs-fg-muted" role="alert">
+      加载失败，请刷新页面重试。
+    </p>
+  )
 }
 
 function HomePage() {
@@ -61,11 +71,15 @@ function SectionIndex({ sectionKey }: { sectionKey: SectionKey }) {
 /** 套一层 Suspense 再套 Shell：懒加载的正文组件在下载/解析完成前，外壳（导航、侧边栏）已经
  * 显示，只有正文区域显示「加载中…」，不是整页空白。所有路由（含首页与未找到页）都用它包正文——
  * 元素类型与位置一致，React 在路由切换时复用同一个外壳实例，不会因为从首页点到别的页面就重新挂载
- * 顶部栏、搜索与本页目录（它们的状态、监听不会中断）。 */
+ * 顶部栏、搜索与本页目录（它们的状态、监听不会中断）。
+ * 正文的按需 chunk 加载失败时，错误边界把失败圈在正文里（最终评审 S14）：外壳照常，换页（地址变了）就复位。 */
 function ShellRoute({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
   return (
     <Shell>
-      <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+      <LoadErrorBoundary resetKey={pathname} fallback={<RouteLoadFailed />}>
+        <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+      </LoadErrorBoundary>
     </Shell>
   )
 }
