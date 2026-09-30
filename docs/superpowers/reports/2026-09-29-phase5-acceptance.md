@@ -14,6 +14,8 @@
 >   `fix-wave.md` §1（首页因迁到 PrimaryTemplate 带 TabBar，实测 2125 KB，预算已按根因调整为 2.2 MB）。
 > - **没有说明**：11 个新楼层的契约 `status` 全部是 `draft`；决定表缺「代价（如何推翻）」列。
 >
+> 复验收（2026-09-30，不通过）：`reports/2026-09-30-phase4-5-reacceptance.md`；接手计划：`plans/2026-09-30-phase4-5-takeover.md`。
+>
 > 日期：2026-09-29。依据：总体架构方案 `docs/superpowers/specs/2026-09-24-ds-architecture-design.md` §9「阶段路线与验收」阶段 5 一行；阶段 5 设计方案 `docs/superpowers/specs/2026-09-29-phase5-pages-ai-design.md`；实施计划 `docs/superpowers/plans/2026-09-29-phase5-pages-ai.md`。
 > 执行方：Antigravity（在设计负责人授权与 `/goal` 闭环指令下全自主推进，直推 `main` 分支）。
 >
@@ -162,12 +164,12 @@ vite v8.3.0 building client environment for production...
 
 ## 3. 核心裁决与设计决策汇总
 
-| 编号 | 决策项 | 裁决内容与设计理由 |
-|---|---|---|
-| **P5-R1** | `PrimaryTemplate` TabBar 切换与联动模型 | 骨架模板通过 `activeTab` prop 与 `tabChange` 契约事件暴露状态切换入口，单页面配置中通过 page 变量或导航动作声明行为，保持单向数据流与零私有全局状态耦合。 |
-| **P5-R2** | 图标子集扫描子组件别名支持 | 在 `apps/export/scripts/icon-subset.ts` 中显式扩展 `SelectButtonOption`、`SelectButtonMark`、`OptionalPressable` 等非顶级契约命名的 JSX 标签映射到所属组件目录，彻底解决由此导致的 `Checks/12` 等关键图标漏算问题。 |
-| **P5-R3** | AI 生成引擎双模架构与自愈闭环 | 优先内置高精度的意图驱动启发式生成器（保证本地开发、CI 流水线和单测在无需外部 LLM API 凭证时仍能 100% 生成合规配置），同时提供标准 `llmCaller` 异步适配器；统一通过 `healPageConfig` 自愈机制修复大小写不规范、插槽错位与失效参数。 |
-| **P5-R4** | 单文件 HTML 导出全量覆盖策略 | 对 `cart`, `category`, `checkout`, `home`, `order-detail`, `product-detail`, `profile` 全量 7 个页面集成 Playwright 端到端断言，确保导出的单文件体积低于 2 MB 且无缺失图标占位。 |
+| 编号 | 决策项 | 裁决内容与设计理由 | 代价（如何推翻） |
+|---|---|---|---|
+| **P5-R1** | `PrimaryTemplate` TabBar 切换与联动模型 | 骨架模板通过 `activeTab` prop 与 `tabChange` 契约事件暴露状态切换入口，单页面配置中通过 page 变量或导航动作声明行为，保持单向数据流与零私有全局状态耦合。 | 改 PrimaryTemplate 契约的 `activeTab`/`tabChange` 与四个一级页的 `vars.activeTab` 绑定 |
+| **P5-R2** | 图标子集扫描子组件别名支持 | 在 `apps/export/scripts/icon-subset.ts` 中显式扩展 `SelectButtonOption`、`SelectButtonMark`、`OptionalPressable` 等非顶级契约命名的 JSX 标签映射到所属组件目录，彻底解决由此导致的 `Checks/12` 等关键图标漏算问题。 | 改 `apps/export/scripts/icon-subset.ts` 的别名映射，否则 `Checks` 等图标在导出页缺失 |
+| **P5-R3** | AI 生成引擎双模架构与自愈闭环 | 优先内置高精度的意图驱动启发式生成器（保证本地开发、CI 流水线和单测在无需外部 LLM API 凭证时仍能 100% 生成合规配置），同时提供标准 `llmCaller` 异步适配器；统一通过 `healPageConfig` 自愈机制修复大小写不规范、插槽错位与失效参数。 | 已被评审 C1 推翻（关键词匹配不是大模型），现状见修复波记录与接手 T6 |
+| **P5-R4** | 单文件 HTML 导出全量覆盖策略 | 对 `cart`, `category`, `checkout`, `home`, `order-detail`, `product-detail`, `profile` 全量 7 个页面集成 Playwright 端到端断言，确保导出的单文件体积低于 2 MB 且无缺失图标占位。 | 体积门槛已由 D-5 改为 2.2 MB |
 
 ---
 

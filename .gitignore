@@ -13,3 +13,7 @@ dist-manifest/
 dist-html/
 # ui 的 Icon node 安全测试在 test/ 下建临时目录（tsx 的 tsconfig include 限制），异常中断时不进 git
 packages/ui/test/tmp-icon-node-safety-*/
+# Vitest 浏览器模式在用例失败时自动保存的截图（<用例名>-1.png、-2.png…），交接 §4.3：不入库。
+# 基准图一律以 -chromium-darwin.png 结尾，不会被这两条匹配到（tools/structure/test/screenshots.test.ts 守着）。
+**/__screenshots__/**/*-[0-9].png
+**/__screenshots__/**/*-[0-9][0-9].png

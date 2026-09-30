@@ -5,15 +5,11 @@
 - 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
-- 当前状态：**阶段 0–5 已完成（阶段 0 的真实普查仍待 Figma 令牌）**。由 Antigravity 接手自主推进闭环。
-  - 阶段 3「基础组件」完成（验收记录 `docs/superpowers/reports/2026-09-28-phase3-acceptance.md`）；
-  - 阶段 4「业务组件与楼层」完成（验收记录 `docs/superpowers/reports/2026-09-29-phase4-acceptance.md`）；
-  - 阶段 5「页面与 AI 生成」已于 2026-09-29 完成（验收记录 `docs/superpowers/reports/2026-09-29-phase5-acceptance.md`）：
-    - blocks 层新增一级页骨架模板 `PrimaryTemplate` 与 12 个业务楼层，共计 34 个楼层与模板；
-    - 落地 7 大核心业务页面（`home`、`category`、`cart`、`profile`、`product-detail`、`checkout`、`order-detail`）；
-    - 搭建 AI 页面配置生成链路与命令行工具（`pnpm page:generate`），内置自愈修复循环；
-    - 单文件 HTML 导出全量覆盖 7 个页面，单文件体积 527 KB ~ 772 KB（严格控制在 2048 KB 预算内）；
-    - 4376 个测试用例全绿，754 个设计变量，零写死数值。
+- 当前状态：阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌）。**阶段 4–5 复验收不通过（2026-09-30）**，设计负责人决定由 Claude Code 接手全部后续工作（分支 `fix/phase45-takeover`，计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md`）；交接状态以 `docs/handoff/STATUS.md` 为准。
+  - 阶段 3「基础组件」验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`；
+  - 阶段 4、5 的原验收记录（`docs/superpowers/reports/2026-09-29-phase4-acceptance.md`、`2026-09-29-phase5-acceptance.md`）已加勘误，事实以修复波记录 `2026-09-29-phase4-5-fix-wave.md`（含接手时的勘误）与复验收报告 `2026-09-30-phase4-5-reacceptance.md` 为准；
+  - 单文件 HTML 导出预算 2.2 MB（设计负责人 2026-09-30 决定 D-5，原为 2 MB）；
+  - 测试数、设计变量数、各页导出体积等数字在接手完成时按当次命令输出更新，这里不再保留旧数字。
 
 ## 核心组件与楼层清单
 
@@ -76,7 +72,7 @@ pnpm check:pages            # 校验 content/pages/ 下的页面配置：结构�
                              #   页面级规则（完整错误编号见 packages/page/README.md「错误编号」一节）
 pnpm manifest               # 生成 dist-manifest/{tokens,components,blocks,pages}.json，供文档站使用——
                              #   不参与 check:pages 的校验，两者各自独立读取契约与页面内容，互不依赖
-pnpm export <页面 id>        # 把指定页面打包成单文件 HTML（体积超过 2 MB 会导出失败并列出占用）
+pnpm export <页面 id>        # 把指定页面打包成单文件 HTML（体积超过 2.2 MB 会导出失败并列出占用）
 pnpm docs:dev               # 本地启动文档站（设计变量、组件、页面、指南、覆盖率，见上文「文档站」）
 pnpm docs:build             # 构建文档站静态产物
 ```

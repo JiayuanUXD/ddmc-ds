@@ -89,7 +89,7 @@ ddmc-ds/
 │  ├─ blocks/      楼层 + 骨架（templates/secondary、templates/sheet）；defineBlock、按契约事件类型化的 ctx.handler/emit
 │  └─ page/        页面配置 schema、引用解析（$mock/$asset/$var/$event）、校验器、PageView、清单生成、check-pages
 ├─ apps/
-│  ├─ export/      单文件 HTML 导出（按页 registry、图标子集、图片压缩、2 MB 预算）
+│  ├─ export/      单文件 HTML 导出（按页 registry、图标子集、图片压缩、2.2 MB 预算——D-5）
 │  └─ docs/        文档站（HeroUI 风格；组件页、设计变量页、覆盖率页、图标库）
 ├─ tools/
 │  ├─ token-lint/  写死数值检查（TL_ARBITRARY/BARE/COLOR/LENGTH/PRIMITIVE/APP/DEPRECATED/VALUES/UNKNOWN）
@@ -128,7 +128,7 @@ ddmc-ds/
 | `pnpm governance check [--phase N]` / `resolve …` / `seed …` | 治理：查看待确认项、记录决定、刷新种子项 |
 | `pnpm check:pages` | 校验全部页面配置（含 `E_EVENT_FIELD`、`E_TOKEN_PATH` 等） |
 | `pnpm manifest` | 生成 `dist-manifest/`（组件/楼层/页面/设计变量清单，给 AI 用） |
-| `pnpm export <页面 id>` | 导出单文件 HTML，例如 `pnpm export product-detail`（约 0.7 MB，预算 2 MB） |
+| `pnpm export <页面 id>` | 导出单文件 HTML，例如 `pnpm export product-detail`（约 0.7 MB，预算 2.2 MB——D-5，2026-09-30） |
 | `pnpm docs:dev` / `pnpm docs:build` | 文档站开发 / 构建 |
 | `pnpm --filter @ddmc-ds/ui gen:icons` | 新增图标目录后重新生成 `names.ts`（不要手改） |
 
@@ -398,7 +398,7 @@ grep -l plannedComponent packages/tokens/src/component/*.json
 - **`$event` 引用**：空字符串表示整个载荷，其余按 `.` 逐级下钻。校验器（`E_EVENT_FIELD`）与运行时一致。
 - **截图基准变化要放大检查**：比如一次「66 张基准变化」其实只是截图容器高度变了，组件像素完全一致。这种要和真实回归区分开。
 - **子代理和工具链的环境差异**：有评审在 x86 shell 里跑，原生二进制报错，这不代表仓库有问题。
-- **`pnpm export` 的体积**：product-detail 为 661 KB，预算 2 MB。运行时不要引入契约全文或变量清单：组件标记从 `<kebab>.meta.ts` 取 `name`/`version`（结构测试会拦截组件实现里对完整契约的引用），数值取值走 `@ddmc-ds/tokens/numeric`（阶段 3 修复波 Track F）。
+- **`pnpm export` 的体积**：product-detail 为 661 KB（阶段 3 时），预算 2.2 MB（D-5）。运行时不要引入契约全文或变量清单：组件标记从 `<kebab>.meta.ts` 取 `name`/`version`（结构测试会拦截组件实现里对完整契约的引用），数值取值走 `@ddmc-ds/tokens/numeric`（阶段 3 修复波 Track F）。
 
 ---
 

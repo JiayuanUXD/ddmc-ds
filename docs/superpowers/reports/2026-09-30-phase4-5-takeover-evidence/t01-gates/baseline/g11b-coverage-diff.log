@@ -1,0 +1,15 @@
+# 命令：git status --short，并核对变化是否只有时间戳；允许变化的路径：packages/tokens/dist/tokens.json packages/tokens/dist/tokens-lite.json governance/census/*/coverage.json governance/census/*/coverage.md
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t01/clean-t01（提交 3757f07）
+# 开始：2026-09-30 20:38:23 CST
+ M governance/census/2026-09-26-proxy-5/coverage.json
+ M governance/census/2026-09-26-proxy-5/coverage.md
+ M packages/tokens/dist/tokens-lite.json
+ M packages/tokens/dist/tokens.json
+?? apps/docs/test/browser/__screenshots__/component-page.test.tsx/
+只有时间戳变化：governance/census/2026-09-26-proxy-5/coverage.json
+只有时间戳变化：governance/census/2026-09-26-proxy-5/coverage.md
+只有时间戳变化：packages/tokens/dist/tokens-lite.json
+只有时间戳变化：packages/tokens/dist/tokens.json
+不在允许范围内的变化：?? apps/docs/test/browser/__screenshots__/component-page.test.tsx/
+# 结束：2026-09-30 20:38:23 CST
+exit=1

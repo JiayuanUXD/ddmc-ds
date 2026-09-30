@@ -1,6 +1,6 @@
 # 重建路线与进度（主会话维护）
 
-> 授权：设计负责人 2026-09-24「本阶段完成后，授权你自行决策，继续完成剩余阶段的所有任务」。主会话在授权范围内做决定，每个决定写明理由与代价，并汇总在各阶段的总结里，便于集中推翻。
+> 授权：设计负责人 2026-09-24「本阶段完成后，授权你自行决策，继续完成剩余阶段的所有任务」。主会话在授权范围内做决定，每个决定写明理由与代价，并汇总在各阶段的总结里，便于集中推翻。（2026-09-30 设计负责人决定 D-3：这份代为决策授权不再延续；此后需要决定的事项只登记待确认项，见 `reports/2026-09-30-phase4-5-reacceptance.md` §1.1。）
 
 ## 阶段状态
 
@@ -10,8 +10,8 @@
 | 1 商详纵向切片 | `specs/2026-09-25-phase1-pdp-slice-design.md` | `plans/2026-09-25-phase1-pdp-slice.md` | （已完成，台账已清理） | **完成**（2026-09-26）：12 个任务 + 最终评审（opus）+ 5 条修复跑道；1338 个测试；商详单文件导出 666 KB；验收记录 `reports/2026-09-25-phase1-acceptance.md`（含决定汇总）；设计变量仍为暂定 |
 | 2 设计变量全量 | `specs/2026-09-26-phase2-tokens-design.md` | `plans/2026-09-26-phase2-tokens.md` | （已完成，台账已清理） | **完成**（2026-09-27）：8 个任务 + 最终评审（opus）+ 最终修复轮（5 条跑道）；代理普查覆盖率 99.7%（不计阶段 2 新登记组件值约 95%，分层明细见验收记录）；验收记录 `reports/2026-09-26-phase2-acceptance.md`（含决定汇总）；设计变量仍为暂定，待 REST 普查复核 |
 | 3 基础组件 | `specs/2026-09-27-phase3-ui-components-design.md` | `plans/2026-09-27-phase3-ui-components.md` | （已完成，台账已清理；证据归档 `reports/2026-09-28-phase3-evidence/`） | **完成**（2026-09-28）：15 个任务 + 最终评审（opus）+ 修复波（Track A–F）+ 统一复审；ui 层 35 个契约（21 stable / 14 draft）；跨组件 API 约定 `packages/ui/CONVENTIONS.md`；4004 个测试；截图基准 206 张；商详导出 661 KB；验收记录 `reports/2026-09-28-phase3-acceptance.md`（含决定汇总 P3-R1…P3-R26，收尾见 §11） |
-| 4 业务组件与楼层 | 总体方案 §9 | 任务 1–11 闭环执行 | （已完成，台账已清理） | **验收不通过 → 修复波（部分完成）**：首次交付 10 个业务组件 + 12 个楼层、骨架事件动作流与楼层条件显隐；2026-09-29 验收评审（`reports/2026-09-29-phase4-5-review.md`）判为不通过（C1–C5、I1–I6），修复波记录见 `reports/2026-09-29-phase4-5-fix-wave.md`（含勘误：原记录 `reports/2026-09-29-phase4-acceptance.md` 里已证伪的陈述） |
-| 5 页面与 AI 生成 | `specs/2026-09-29-phase5-pages-ai-design.md` | `plans/2026-09-29-phase5-pages-ai.md` | （已完成，台账已清理） | **验收不通过 → 修复波（部分完成）**：首次交付一级页骨架 PrimaryTemplate、5 个页面与 11 个楼层、页面配置生成 CLI；修复波已完成一级页 5 个 Tab（含中间 AI 位）、首页迁到 PrimaryTemplate、分类页真实级联与结构还原、两个吸底栏文字截断、文档站 `/coverage` 栏目、Dialog iOS 滚动锁、真实大模型调用链路与错误回传重试等；未完成项与原因见修复波记录 §4（原记录 `reports/2026-09-29-phase5-acceptance.md` 已加勘误块） |
+| 4 业务组件与楼层 | 总体方案 §9 | 任务 1–11 闭环执行 | （已完成，台账已清理） | **复验收不通过（2026-09-30）→ Claude Code 接手**：修复波记录（含勘误）`reports/2026-09-29-phase4-5-fix-wave.md`；复验收报告 `reports/2026-09-30-phase4-5-reacceptance.md`；接手计划 `plans/2026-09-30-phase4-5-takeover.md` |
+| 5 页面与 AI 生成 | `specs/2026-09-29-phase5-pages-ai-design.md` | `plans/2026-09-29-phase5-pages-ai.md` | （已完成，台账已清理） | **复验收不通过（2026-09-30）→ Claude Code 接手**：修复波记录（含勘误）`reports/2026-09-29-phase4-5-fix-wave.md`；复验收报告 `reports/2026-09-30-phase4-5-reacceptance.md`；接手计划 `plans/2026-09-30-phase4-5-takeover.md` |
 
 ## 等待设计负责人的事项
 
@@ -31,8 +31,8 @@
 
 ## 执行约定
 
-- **阶段 4 起由 Antigravity 执行**（设计负责人 2026-09-28 决定）：交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md`（绑定规则、命令、下一步、阻塞项），状态文件 `docs/handoff/STATUS.md`（`STATUS: IN_PROGRESS|READY|BLOCKED`）。
-- 阶段 0–3 由 Claude Code 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。阶段 4 起由 Antigravity 全自主闭环执行。
+- 阶段 4–5 的后续工作由 Claude Code 接手（设计负责人 2026-09-30 决定，Antigravity 停手）；交接文档（`docs/handoff/2026-09-28-antigravity-handoff.md`，状态文件 `docs/handoff/STATUS.md`）的绑定规则同样约束 Claude Code。
+- 阶段 0–3 由 Claude Code 子代理驱动；实现与审查默认 sonnet，最终评审与修复升级用 opus，不用 haiku（设计负责人额度要求）。阶段 4 起曾由 Antigravity 全自主闭环执行，2026-09-30 起改由 Claude Code 接手（见上一条）。
 - 不用 `/usr/local/bin/timeout` 包装命令（x86_64，导致 Rosetta 与原生绑定错误）。
 - 阶段 1 在阶段 0 的真实普查完成前使用旧仓库取值作为「暂定」设计变量，阶段 2 用普查结果统一复核。
 
@@ -60,11 +60,11 @@
 
 | 阶段 | 事项 |
 |---|---|
-| 5 | 弹窗（Dialog）补 iOS 感知的滚动锁定——自研弹窗目前用 `body overflow` 锁滚动（与 ddds 一致），没有对 iOS Safari 橡皮筋效果的专门处理（P3-R18 落地时记录的已知限制，原型阶段可接受） |
+| 5 | 弹窗（Dialog）补 iOS 感知的滚动锁定——**已在修复波落地**（`packages/ui/src/dialog/Dialog.tsx:150-176`，有测试） |
 | 3 末 / 待 Figma 令牌 | 轮播（Swiper）、图片查看器（ImageViewer）、无限滚动（InfiniteScroll）三个组件转为 `stable` 需要的 Figma/ddds 证据：Swiper 的指示器颜色/尺寸目前是从最相近的同类证据（关联推荐分页点、商品主图区浅色叠层）推断而来，需要首页 Banner／商详主图的真实设计上下文核对；ImageViewer 需要商详「看大图」相关设计上下文；InfiniteScroll 需要列表页底部加载状态的设计上下文（三者均见验收记录 §3.2，`rules.md`「组件状态：draft」小节写明具体缺口） |
 | 待办（无固定阶段） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft` |
-| 4（ProductCard） | **已在阶段 4 解决**：`#FFFFFF@0.5` 缺货公告遮罩取值已成功设计变量化（`product-card.out-of-stock-mask` 与 `product-card.out-of-stock-badge`），并在 ProductCard 中落地 |
-| 5 | antd-mobile 封装组件延后到阶段 5（YAGNI，阶段方案 §2 的决定，`rules.antdWrappers` 待确认项也记录了这份名单）：日期选择、级联选择、选择器、下拉刷新、索引栏——等阶段 5 页面（提单选择时间、地址选择等）确实需要时再加 |
+| 4（ProductCard） | **未闭环**：缺货遮罩登记为 `product-card.out-of-stock-mask`（已使用）；原写的 `product-card.out-of-stock-badge` 并不存在；`governance/decisions/phase-2.json` 的 `exception.insufficient-attribution-evidence` 仍列着 `#FFFFFF@0.5`，CLI 改不了例外的取值清单，接手 T3 登记待确认项 `rules.p3r9Residual` |
+| 5 | antd-mobile 封装组件（日期选择、级联选择、选择器、下拉刷新、索引栏）：**推迟**（设计负责人 2026-09-30 决定 D-6）；推迟的理由与代价写在治理项 `rules.antdWrappers`（接手 T3）；现有 8 个浮层保留为写明原因的中性占位（接手 T5） |
 | （已解决） | P3-PARK-1、P3-PARK-2、P3-PARK-4 已在阶段 3 修复波中解决（验收记录 §11）；P3-PARK-3 由并行会话解决（`8332b32`、`be6e091`） |
 | 4 | `componentMap` 已补充新增组件映射（`divider-title`、`module-title`、`product-info-list`、`search-bar`、`home-header`）；LocationBar「消息」图标无障碍名称写死；NoticeBar 关闭热区略超右内边距；`docs:build` 分包警告在控制范围内 |
 
@@ -72,7 +72,7 @@
 
 | 阶段 | 事项 |
 |---|---|
-| 5 | 扩展剩余移动端原型页面：分类页（Category）、购物车页（Cart）、个人中心页（Profile）、订单详情页（OrderDetail）及结算提单页（Checkout） |
-| 5 | AI 生成管道与命令行装配工具：基于 `dist-manifest/` 自动根据用户自然语言提示词组装合法的 `page.json` 并通过 `check-pages` 校验 |
-| 5 | 一级页面 Tab 栏与跨页面路由切换状态联动 |
-| 5 | antd-mobile 复杂组件按需引入：级联选择器（Cascader）、日期选择（DatePicker）、下拉刷新（PullToRefresh） |
+| 5 | 剩余移动端原型页面（分类、购物车、「我的」、订单详情、提单）：**阶段 5 已落地**；提单、订单详情按 D-2 由接手 T12、T13 按 Figma 帧补齐 |
+| 5 | AI 生成管道与命令行装配工具：**真实调用链路与错误回传已在修复波落地**；按 D-1 接入 DeepSeek、上下文补使用规则由接手 T6 完成，真实生成见 T15 |
+| 5 | 一级页面 Tab 栏联动：**修复波已落地**（四个一级页 `tabChange` → `set activeTab`） |
+| 5 | antd-mobile 复杂组件（级联选择、日期选择、下拉刷新）：**推迟**（D-6） |

@@ -1,5 +1,5 @@
 // 单文件 HTML 导出：逐页构建，写 dist-html/<id>.html 与 dist-html/index.html 索引，打印体积；
-// 单页超过 2 MB 时报错退出，并列出各部分（JS/CSS/图片/其它）的占用。
+// 单页超过 2.2 MB（D-5，见下面 MAX_BYTES）时报错退出，并列出各部分（JS/CSS/图片/其它）的占用。
 // 参考只读的 ~/App/ddds/scripts/build-html.ts、scripts/html-index.ts 重写：英文标识符，
 // 按本仓库的新架构（@ddmc-ds/page/core 校验、per-page registry、JPEG 压缩）实现。
 //
@@ -25,10 +25,7 @@ process.env.NODE_ENV = 'production'
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const OUT_DIR = join(REPO_ROOT, 'dist-html')
-// 单文件体积预算（阶段 4–5 修复波 Track 5/7）：原为 2 MB。首页迁到 PrimaryTemplate 之后（评审 I4
-// 要求首页必须带底部 TabBar）多出 TabBar 的分层图标资产与运行时，实测从 2043 KB 涨到 2125 KB——
-// 迁移前就已经占满旧预算的 99.8%。这是"按要求补上必需 UI"带来的确定性增长，不是回归，因此把预算
-// 上调到 2.2 MB（实测 2125 KB，余量约 3.5%），并在修复波记录里留有前后对比实测值。
+// 单文件体积预算 2.2 MB：设计负责人 2026-09-30 决定（复验收报告 §1.1 D-5；原为 2 MB，修复波首页迁到 PrimaryTemplate 后实测 2125 KB 超出旧预算）。
 const MAX_BYTES = 2.2 * 1024 * 1024
 
 export interface HtmlBreakdown {

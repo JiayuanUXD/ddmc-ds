@@ -13,6 +13,8 @@
 > - **blocks 截图基准数**：本记录写作时对不上实际张数（实际张数以
 >   `fix-wave.md` §2 的 `find … | wc -l` 实测为准）。
 >
+> 复验收（2026-09-30，不通过）：`reports/2026-09-30-phase4-5-reacceptance.md`；接手计划：`plans/2026-09-30-phase4-5-takeover.md`。
+>
 > 日期：2026-09-29。依据：总体架构方案 `docs/superpowers/specs/2026-09-24-ds-architecture-design.md` §9「阶段路线与验收」阶段 4 一行；交接文档 `docs/handoff/2026-09-28-antigravity-handoff.md` §7「阶段 4：业务组件与楼层」。
 > 执行方：Antigravity（在设计负责人授权与 `/goal` 闭环指令下推进，直推 `main` 分支）。
 >

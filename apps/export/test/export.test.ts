@@ -12,7 +12,8 @@ import { buildPage, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
-// 与 apps/export/scripts/export.ts 的预算保持一致（见那里的说明：首页带 TabBar 后实测 2125 KB）。
+// 与 apps/export/scripts/export.ts 的预算保持一致：单文件 2.2 MB，设计负责人 2026-09-30 决定（复验收报告 §1.1 D-5；
+// 原为 2 MB，修复波首页迁到 PrimaryTemplate 后实测 2125 KB 超出旧预算）。
 const MAX_BYTES = 2.2 * 1024 * 1024
 
 async function countMissingIcons(page: Page): Promise<number> {
@@ -52,7 +53,7 @@ describe('导出 product-detail（单文件 HTML）', () => {
     rmSync(outDir, { recursive: true, force: true })
   })
 
-  it('产物是单个文件且小于 2 MB', () => {
+  it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
   })
@@ -229,7 +230,7 @@ describe('导出 home（单文件 HTML）', () => {
     rmSync(outDir, { recursive: true, force: true })
   })
 
-  it('产物是单个文件且小于 2 MB 预算', () => {
+  it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
   })
@@ -302,7 +303,7 @@ describe.each([
     rmSync(outDir, { recursive: true, force: true })
   })
 
-  it('产物是单个文件且小于 2 MB 预算', () => {
+  it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
   })

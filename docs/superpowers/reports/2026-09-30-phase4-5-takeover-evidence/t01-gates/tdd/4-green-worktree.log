@@ -1,0 +1,22 @@
+# 命令：pnpm --filter @ddmc-ds/governance exec vitest run test/repo-drift.test.ts; pnpm --filter @ddmc-ds/structure exec vitest run test/screenshots.test.ts
+# 工作树：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（HEAD 3757f07；已 git rm 11 张失败截图、.gitignore 加两条规则、pnpm governance seed --phase 1 无变化）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  20:39:50
+   Duration  122ms (transform 32ms, setup 0ms, import 60ms, tests 8ms, environment 0ms)
+
+exit(repo-drift)=0
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:39:51
+   Duration  257ms (transform 8ms, setup 0ms, import 13ms, tests 184ms, environment 0ms)
+
+exit(screenshots)=0
