@@ -6,12 +6,17 @@
 // - 每个层级一个样本：「中文」两个汉字宽 = 2 × 中文字号（±0.5）；同一元素里的拉丁字母、数字与去掉别名的对照元素一样宽（±0.5）；全角标点按同样的比例缩小；
 //   计算出的 font-size 仍是原字号，行高不变、单行高度就是行高。浅色、深色各跑一遍。
 // - 粗体是真的字面：用 Chrome 开发者协议（CSS.getPlatformFontsForNode）查汉字实际用的字体，400/500/600 分别是苹方的常规、中黑、中粗，
-//   正文里的 <strong>（700）也是中粗——不是拿常规字面让浏览器合成粗体。
+//   正文里的 <strong>（700）用到的也是中粗字面。协议只报用了哪个平台字体，不报浏览器是否又做了合成加粗：「不合成」靠的是 Blink 的规则
+//   （请求字重 ≥ 600 而字面声明的字重 < 600 时才合成，这里 600 那条声明的就是 600），这些用例证明不了这一点（F3 评审 Minor 1）。
 // - 真实页面上的元素（首页、指南、组件页）同样量一遍；组件预览 iframe 里的中文字号不变（它不用 docs.text.*，补充说明裁定 7）。
+//
+// 只在 macOS 上跑（F3 评审 Minor 3）：字面断言写的是苹方的 PostScript 名，字宽断言假设汉字是 1 em 宽（苹方如此）；别的平台的中文字体
+// 名字、字宽都不一样，这几组用 describe.skipIf 在非 darwin 平台跳过（server.platform 是跑测试的那台机器的 process.platform）。
+// 仓库的截图基准本来也只有 -chromium-darwin 一套。
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cdp, page } from 'vitest/browser'
+import { cdp, page, server } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -37,6 +42,8 @@ const SCALE = [
 /** 共用的基础字体列表（font.family.base）：对照元素用它，等于「去掉别名」 */
 const BASE_FAMILY = String((tokensManifest.tokens as { path: string; value: unknown }[]).find((t) => t.path === 'font.family.base')!.value)
 const TOLERANCE = 0.5
+/** 字面与字宽断言依赖 macOS 的苹方：别的平台跳过（见文件头） */
+const NOT_MACOS = server.platform !== 'darwin'
 
 /** 元素（或文字节点的一段）在屏幕上的宽度：Range 的外接矩形，量的是字形的排版宽度，不含元素的内边距 */
 function textWidth(node: Node, start?: number, end?: number): number {
@@ -130,7 +137,7 @@ async function platformFontsOf(element: Element): Promise<PlatformFont[]> {
   }
 }
 
-describe.each(['light', 'dark'] as const)('中文字号降一级（%s）', (theme) => {
+describe.skipIf(NOT_MACOS).each(['light', 'dark'] as const)('中文字号降一级（%s）', (theme) => {
   beforeEach(() => {
     document.documentElement.dataset.theme = theme
   })
@@ -171,7 +178,7 @@ describe.each(['light', 'dark'] as const)('中文字号降一级（%s）', (them
   })
 })
 
-describe('粗体是真的字面，不靠浏览器合成（补充说明裁定 3）', () => {
+describe.skipIf(NOT_MACOS)('每档字重用真的字面（补充说明裁定 3）', () => {
   /** 只放汉字的样本：查到的字体就是别名指向的那个字面 */
   function mountHan(level: string, html = '中文汉字'): HTMLElement {
     const root = document.createElement('p')
@@ -196,7 +203,8 @@ describe('粗体是真的字面，不靠浏览器合成（补充说明裁定 3�
     expect(fonts.map((f) => f.postScriptName)).toEqual([postScriptName])
   })
 
-  it('正文里的 <strong>（浏览器默认 bolder，400 → 700）：汉字用中粗字面 PingFangSC-Semibold 画，宽度仍按正文的中文字号', async () => {
+  // 只证明 700 落到了 600 那条声明的真实字面（中粗），不证明浏览器没有在它上面再合成加粗——那由 Blink 的规则保证，见文件头（F3 评审 Minor 1）
+  it('正文里的 <strong>（浏览器默认 bolder，400 → 700）：汉字落到 600 那条声明的中粗字面 PingFangSC-Semibold，宽度仍按正文的中文字号', async () => {
     const element = mountHan('body', '正文<strong>加粗汉字</strong>')
     const strong = element.querySelector('strong')!
     await document.fonts.load('700 16px ddmc-docs-cjk-body', '加粗汉字')
@@ -224,7 +232,7 @@ function firstTwoHanWidth(element: Element): number {
   throw new Error(`元素里没有连续两个汉字：${element.textContent?.slice(0, 40)}`)
 }
 
-describe('真实页面上的元素', () => {
+describe.skipIf(NOT_MACOS)('真实页面上的元素', () => {
   beforeEach(async () => {
     await page.viewport(1440, 900)
   })
