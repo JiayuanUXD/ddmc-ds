@@ -7,7 +7,7 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
-- (a) API：符合。参数 `items[]`（`id`、`title`、`image`、`options`、`unitPrice`、`paidPrice`、`quantityText`、`tags`、`tip`、`hints`、`showRefund`、`showAddToCart`）、`moreText`、`feeRows[]`；事件 `itemPress`、`refundPress`、`addToCartPress`（载荷都是 `{ id }`）、`morePress`（无载荷）。原来的 `spec`/`price`/`originPrice`（帧里没有划线价）与事件 `addToCart` 改掉（接手 T11，提交 `T11-COMMIT`）；
+- (a) API：符合。参数 `items[]`（`id`、`title`、`image`、`options`、`unitPrice`、`paidPrice`、`quantityText`、`tags`、`tip`、`hints`、`showRefund`、`showAddToCart`）、`moreText`、`feeRows[]`；事件 `itemPress`、`refundPress`、`addToCartPress`（载荷都是 `{ id }`）、`morePress`（无载荷）。原来的 `spec`/`price`/`originPrice`（帧里没有划线价）与事件 `addToCart` 改掉（接手 T11，提交 `aab4c8c`）；
 - (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:130` 起 3 条（「申请退款」「加购物车」描边按钮、商品图 75×75 r=9 与标题 14/16/400 且没有划线价、「还有 N 种商品」与费用行），用例名写节点 id。组件值 4 个 `order-item.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 2 个（`default`、`with-refund`），示例 2 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:136`–`:139`（4 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；

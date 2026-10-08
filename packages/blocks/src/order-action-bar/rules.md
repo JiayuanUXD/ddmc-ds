@@ -7,7 +7,7 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
-- (a) API：符合。参数 `state`（`pendingPayment` | `delivering`）、`statusTitle`、`tip`、`compensationLabel`、`statusNote`、`payCountdown`、`showAddItems`；8 个按钮级事件都没有载荷（`morePress`、`compensationPress`、`sharePress`、`modifyPress`、`payPress`、`reorderPress`、`urgePress`、`addItemsPress`）。原来的 `buttonPress { state, action }`（`action` 有中文值「追加商品」「催单」）、`morePress { state }` 与 `pending-pay`/`pending-sort`/`in-transit` 三个状态删除（接手 T11，提交 `T11-COMMIT`）；
+- (a) API：符合。参数 `state`（`pendingPayment` | `delivering`）、`statusTitle`、`tip`、`compensationLabel`、`statusNote`、`payCountdown`、`showAddItems`；8 个按钮级事件都没有载荷（`morePress`、`compensationPress`、`sharePress`、`modifyPress`、`payPress`、`reorderPress`、`urgePress`、`addItemsPress`）。原来的 `buttonPress { state, action }`（`action` 有中文值「追加商品」「催单」）、`morePress { state }` 与 `pending-pay`/`pending-sort`/`in-transit` 三个状态删除（接手 T11，提交 `aab4c8c`）；
 - (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:73` 起 5 条（描边按钮、实心「去支付」、标题与说明文字、追加商品胶囊与切图、每个状态的按钮文案），用例名写节点 id。组件值只有 `order-action-bar.button-border`（由 color.neutral.200 推导，`packages/tokens/test/provenance.test.ts` 守着出处格式）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 3 个（`pending-payment`、`delivering`、`delivering-add-items`），示例 3 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:127`–`:134`（8 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）、触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`，全部变体，不再有例外）与卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）都遍历全部变体；

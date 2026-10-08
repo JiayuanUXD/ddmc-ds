@@ -7,7 +7,7 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
-- (a) API：符合。参数 `title`、`titleTag`、`deliveryText`、`items[]`（`id`、`title`、`image`、`temperatureTag`）、`totalText`、`note`；事件 `deliveryPress`（无载荷）、`itemPress`（`{ id }`）、`morePress`（无载荷）。原来的 `titlePress`（帧里标题不是控件）、`deliveryNotice`/`totalCount` 参数与 `morePress { count }` 载荷改掉（接手 T11，提交 `T11-COMMIT`）；
+- (a) API：符合。参数 `title`、`titleTag`、`deliveryText`、`items[]`（`id`、`title`、`image`、`temperatureTag`）、`totalText`、`note`；事件 `deliveryPress`（无载荷）、`itemPress`（`{ id }`）、`morePress`（无载荷）。原来的 `titlePress`（帧里标题不是控件）、`deliveryNotice`/`totalCount` 参数与 `morePress { count }` 载荷改掉（接手 T11，提交 `aab4c8c`）；
 - (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:160` 起 3 条（温层标签渐变、「共 N 件」文字、标题不是按钮），用例名写节点 id。组件值 4 个 `order-item-corridor.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 2 个（`default`、`with-tags`），示例 2 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:142`–`:144`（3 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
