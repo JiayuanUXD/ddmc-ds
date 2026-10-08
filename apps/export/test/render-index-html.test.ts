@@ -15,6 +15,7 @@ function fakeResult(id: string, title: string): PageBuildResult {
     id,
     title,
     file: `/tmp/${id}.html`,
+    noticesFile: `/tmp/${id}.third-party-notices.txt`, // 接手整修 B：PageBuildResult 新增字段，夹具补上（不影响本文件断言）
     breakdown: { totalBytes: 0, jsBytes: 0, cssBytes: 0, imageBytes: 0, imageCount: 0, otherBytes: 0 },
     iconCount: 0,
     buildLogs: [],

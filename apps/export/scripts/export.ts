@@ -1,4 +1,5 @@
-// 单文件 HTML 导出：逐页构建，写 dist-html/<id>.html 与 dist-html/index.html 索引，打印体积；
+// 单文件 HTML 导出：逐页构建，写 dist-html/<id>.html、每页的第三方许可声明 dist-html/<id>.third-party-notices.txt（接手整修 B）
+// 与 dist-html/index.html 索引，打印体积；
 // 单页超过 2.2 MB（D-5，见下面 MAX_BYTES）时报错退出，并列出各部分（JS/CSS/图片/其它）的占用。
 // 参考只读的 ~/App/ddds/scripts/build-html.ts、scripts/html-index.ts 重写：英文标识符，
 // 按本仓库的新架构（@ddmc-ds/page/core 校验、per-page registry、JPEG 压缩）实现。
@@ -17,6 +18,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 import { collectPageIconNames, iconSubsetPlugin } from './icon-subset.js'
 import { imageCompressPlugin } from './images.js'
 import { ddmcPagePlugin, planPage } from './page-plugin.js'
+// 第三方许可声明（接手整修 B 第 3 项）：复用文档站的生成脚本（按构建模块图与 CSS 横幅取包、读包自带的许可证全文），只换开头说明
+import { NOTICES_FILE_NAME, thirdPartyNoticesPlugin } from '../../docs/scripts/third-party-notices.js'
 
 // vite-node/tsx 默认不设 NODE_ENV，vite build 沿用未设值会打进 React 开发版
 process.env.NODE_ENV = 'production'
@@ -69,10 +72,17 @@ export function assertNoRemoteAssets(html: string, pageId: string): void {
   }
 }
 
+/** 导出页旁边的第三方许可声明文件名：每页一份，和 `<id>.html` 放在同一个目录（单文件 HTML 被单独转发时，声明按页面 id 找得到） */
+export function noticesFileName(pageId: string): string {
+  return `${pageId}.${NOTICES_FILE_NAME}`
+}
+
 export interface PageBuildResult {
   id: string
   title: string
   file: string
+  /** 这一页的第三方许可声明（`outDir/<id>.third-party-notices.txt`，接手整修 B） */
+  noticesFile: string
   breakdown: HtmlBreakdown
   /** 本页图标子集的图标数量（fix round 1 #2），供 CLI 打印与测试断言"远小于全量 199 个" */
   iconCount: number
@@ -123,16 +133,30 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
         ddmcPagePlugin({ repoRoot, plan }),
         iconSubsetPlugin({ iconNames }),
         imageCompressPlugin(),
+        // 放在 viteSingleFile 之前：它在 generateBundle 里把 JS/CSS 内联进 HTML，声明要在那之前看到各个 chunk 的模块图与 CSS 横幅
+        thirdPartyNoticesPlugin({
+          name: 'ddmc-export-third-party-notices',
+          cssModuleBanners: true,
+          header: {
+            product: `DDMC exported page "${pageId}" (叮咚设计系统页面导出：${plan.config.title})`,
+            generator: 'apps/export/scripts/export.ts, reusing apps/docs/scripts/third-party-notices.ts',
+            artifact: `${pageId}.html`,
+          },
+        }),
         viteSingleFile(),
       ],
       build: { outDir: tmpDir, emptyOutDir: true },
     })
     const html = readFileSync(join(tmpDir, 'index.html'), 'utf8')
     assertNoRemoteAssets(html, pageId)
+    const builtNotices = join(tmpDir, NOTICES_FILE_NAME)
+    if (!existsSync(builtNotices)) throw new Error(`页面「${pageId}」的构建产物里没有第三方许可声明（${NOTICES_FILE_NAME}）`)
     mkdirSync(outDir, { recursive: true })
     const file = join(outDir, `${pageId}.html`)
     writeFileSync(file, html)
-    return { id: pageId, title: plan.config.title, file, breakdown: analyzeHtml(html), iconCount: iconNames.length, buildLogs: logs }
+    const noticesFile = join(outDir, noticesFileName(pageId))
+    writeFileSync(noticesFile, readFileSync(builtNotices, 'utf8'))
+    return { id: pageId, title: plan.config.title, file, noticesFile, breakdown: analyzeHtml(html), iconCount: iconNames.length, buildLogs: logs }
   } finally {
     rmSync(tmpDir, { recursive: true, force: true })
   }

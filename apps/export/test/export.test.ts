@@ -2,19 +2,65 @@
 // 再用 `playwright` 包的 `chromium`（不是 Vitest 浏览器模式）直接打开导出的 `file://` 文件，
 // 覆盖任务简报 §4 的四个场景。用的是 playwright 原生 API（`locator.isVisible()`/`waitFor()` 等），
 // 不是 `@playwright/test` 的 `expect(locator).toBeVisible()`——本包只装了 `playwright`。
-import { mkdtempSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { buildPage, type PageBuildResult } from '../scripts/export.js'
+import { buildPage, noticesFileName, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 // 与 apps/export/scripts/export.ts 的预算保持一致：单文件 2.2 MB，设计负责人 2026-09-30 决定（复验收报告 §1.1 D-5；
 // 原为 2 MB，修复波首页迁到 PrimaryTemplate 后实测 2125 KB 超出旧预算）。
 const MAX_BYTES = 2.2 * 1024 * 1024
+
+/**
+ * 第三方许可声明（接手整修 B 第 3 项）：导出的单文件 HTML 带着 React、react-dom、antd-mobile 等第三方代码，许可证要求随代码附上声明。
+ * 每个导出页面旁边放一份 `<id>.third-party-notices.txt`，由构建的模块图生成（复用 apps/docs/scripts/third-party-notices.ts）。
+ * 按「====」分隔线切成每个包一段：{ heading: 'react 19.x.y', name: 'react', body }
+ */
+function noticeSections(text: string): { heading: string; name: string; body: string }[] {
+  return text
+    .split(/^={20,}$/m)
+    .slice(1)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk) => {
+      const heading = chunk.split('\n')[0]!
+      return { heading, name: heading.replace(/ \d[^ ]*$/, ''), body: chunk }
+    })
+}
+
+/** 导出页的声明：真实打包进去的包都在、带许可证全文；第一方的包与只在 Node 里跑的构建工具不在 */
+function expectExportNotices(result: PageBuildResult, pageId: string): void {
+  expect(result.noticesFile, '构建结果要给出声明文件的路径').toBe(join(result.file, '..', noticesFileName(pageId)))
+  expect(existsSync(result.noticesFile), `${noticesFileName(pageId)} 要和 ${pageId}.html 放在同一个目录`).toBe(true)
+  const text = readFileSync(result.noticesFile, 'utf8')
+  const header = text.slice(0, text.search(/^={20,}$/m))
+  expect(header, '开头写明这是哪一页的声明').toContain(`${pageId}.html`)
+  expect(header, '不能沿用文档站的标题').not.toContain('docs site')
+  const sections = noticeSections(text)
+  const names = new Set(sections.map((s) => s.name))
+  // tailwindcss：开发依赖，但 @ddmc-ds/ui/styles.css 的 @import 'tailwindcss' 让它的预设样式与工具类进了产物 CSS（导出页的 CSS 经压缩后
+  // 横幅不在文件开头、被压掉了，只看最终产物会漏掉它）
+  for (const name of ['react', 'react-dom', 'antd-mobile', 'tailwindcss']) expect(names.has(name), `${name} 打包进了 ${pageId}.html，应该在声明里`).toBe(true)
+  for (const name of ['react', 'react-dom']) {
+    const version = (JSON.parse(readFileSync(join(APP_ROOT, 'node_modules', name, 'package.json'), 'utf8')) as { version: string }).version
+    expect(names.has(name) && sections.find((s) => s.name === name)!.heading, `${name} 的标题带安装的版本`).toBe(`${name} ${version}`)
+    expect(text, `${name} 的许可证全文（LICENSE 原文）要完整出现`).toContain(readFileSync(join(APP_ROOT, 'node_modules', name, 'LICENSE'), 'utf8').trim())
+  }
+  for (const section of sections) {
+    expect(/License: \S+/.test(section.body), `${section.heading} 要写许可证`).toBe(true)
+    expect(/^\[[^\]]+\]$/m.test(section.body) || section.body.includes('ships no license file'), `${section.heading} 要有许可证原文或写明没有许可证文件`).toBe(true)
+  }
+  for (const name of [...names]) expect(name.startsWith('@ddmc-ds/'), `第一方的包 ${name} 不是第三方`).toBe(false)
+  for (const name of ['vite', 'sharp', 'playwright', 'typescript', 'tsx', 'vite-plugin-singlefile', '@vitejs/plugin-react']) {
+    expect(names.has(name), `${name} 只在构建时用，没有进 ${pageId}.html`).toBe(false)
+  }
+  expect(text).toContain(`${sections.length} package`)
+}
 
 async function countMissingIcons(page: Page): Promise<number> {
   return page.locator('[data-ddmc-icon-missing]').count()
@@ -56,6 +102,10 @@ describe('导出 product-detail（单文件 HTML）', () => {
   it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it('第三方许可声明：product-detail.third-party-notices.txt 与 HTML 同目录，React 等真实打包进去的包都在（接手整修 B）', () => {
+    expectExportNotices(result, 'product-detail')
   })
 
   it('构建日志里没有 "externalized for browser compatibility" 警告（fix round 1 #1：loadContent 已经不在浏览器端模块图里了）', () => {
@@ -252,6 +302,10 @@ describe('导出 home（单文件 HTML）', () => {
   it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it('第三方许可声明：home.third-party-notices.txt 与 HTML 同目录，React 等真实打包进去的包都在（接手整修 B）', () => {
+    expectExportNotices(result, 'home')
   })
 
   it('打印了本页图标子集的数量，且远小于全量 199 个', () => {
