@@ -32,10 +32,13 @@ const USAGE = `用法：
                                                       Tokens Studio 原生／扁平映射）后合并，与
                                                       dist/figma/{primitive,semantic,component}.json
                                                       逐条比对，输出缺失/多余/取值不同/别名不同四类差异
-  pnpm census nodes --file <key> --ids <id,…> --out <目录> [--images <id,…>] [--scale 3]
+  pnpm census nodes --file <key> --ids <id,…> --out <目录> [--images <id,…>] [--scale 3] [--resolve-remote]
                                                       取指定节点的完整子树（不限深度）：nodes/<id>.json 原始 JSON、
                                                       trees/<id>.txt 可读树；--images 另导出 PNG 到 images/（下载不带令牌）。
-                                                      文件名里的「:」「;」换成「-」；--out 按敲命令时所在目录解析`
+                                                      文件名里的「:」「;」换成「-」；--out 按敲命令时所在目录解析
+    --resolve-remote  远程库组件（及子树为空的组件集）经 /v1/components、/v1/component_sets 找到库文件，
+                      再取库文件里的节点，写到 library/<库文件 key>/，对应关系写 remote-map.json；
+                      按 key 查不到（404）的存证后记入 remote-unresolved.json 继续；403 或库文件取不到时存证并停下`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
@@ -49,6 +52,7 @@ const OPTIONS = {
   out: { type: 'string' },
   images: { type: 'string' },
   scale: { type: 'string' },
+  'resolve-remote': { type: 'boolean', default: false },
 } as const
 
 function splitIds(raw: string | undefined): string[] {
@@ -111,10 +115,22 @@ export async function main(argv: string[]): Promise<number> {
         return 1
       }
       const outDir = resolve(process.env.INIT_CWD ?? process.cwd(), values.out)
-      const result = await pullNodes({ fileKey: values.file, ids, images, scale, outDir, token: loadToken(REPO_ROOT), log })
+      const result = await pullNodes({
+        fileKey: values.file,
+        ids,
+        images,
+        scale,
+        outDir,
+        token: loadToken(REPO_ROOT),
+        resolveRemote: values['resolve-remote'] === true,
+        log,
+      })
       console.log(`\n取数完成：${outDir}`)
       console.log(`  写出 ${result.files.length} 个文件；接口请求 ${result.requestCount} 次`)
       if (result.componentSetIds.length > 0) console.log(`  返回的组件所属组件集：${result.componentSetIds.join(',')}`)
+      if (result.unresolved.length > 0)
+        console.log(`  按 key 查不到的远程组件/组件集 ${result.unresolved.length} 个（404，原始响应在 remote-errors/，名单在 remote-unresolved.json）`)
+      if (result.remote.length > 0) console.log(`  远程库组件 ${result.remote.length} 个，已从库文件取回（remote-map.json）`)
       if (result.missingImages.length > 0) console.log(`  没有导出地址的切图：${result.missingImages.join(',')}`)
       return 0
     }

@@ -21,7 +21,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4470:134375;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4470:134375;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4470:134375;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4470:134375;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4470:134375;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4470:134375;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4470:134375;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4470:134376) 54x54 at=72,12 comp=4402:136334 props={Property 1=54*54}
@@ -33,7 +33,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4470:134376;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4470:134376;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4470:134376;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4470:134376;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4470:134376;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4470:134376;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4470:134376;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4470:134377) 54x54 at=135,12 comp=4402:136334 props={Property 1=54*54}
@@ -45,7 +45,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4470:134377;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4470:134377;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4470:134377;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4470:134377;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4470:134377;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4470:134377;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4470:134377;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4474:138405) 54x54 at=198,12 comp=4402:136334 props={Property 1=54*54}
@@ -57,7 +57,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4474:138405;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4474:138405;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4474:138405;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4474:138405;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4474:138405;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4474:138405;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4474:138405;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4474:138489) 54x54 at=261,12 comp=4402:136334 props={Property 1=54*54}
@@ -69,7 +69,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4474:138489;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4474:138489;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4474:138489;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4474:138489;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4474:138489;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4474:138489;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4474:138489;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4474:138585) 54x54 at=324,12 comp=4402:136334 props={Property 1=54*54}
@@ -81,7 +81,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4474:138585;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4474:138585;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4474:138585;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4474:138585;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4474:138585;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4474:138585;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4474:138585;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4470:134378) 54x54 at=387,12 comp=4402:136334 props={Property 1=54*54}
@@ -93,7 +93,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4470:134378;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4470:134378;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4470:134378;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4470:134378;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4470:134378;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4470:134378;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4470:134378;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
       INSTANCE "商品图" (4470:134379) 54x54 at=450,12 comp=4402:136334 props={Property 1=54*54}
@@ -105,7 +105,7 @@ COMPONENT "Property 1=商品图泳道" (4470:134365) 357x126 fill=#FFFFFF layout
             GROUP "mask-3" (I4470:134379;2861:6350) 23x13 at=0,0 r=9
               VECTOR "Vector" (I4470:134379;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
             VECTOR "蒙版" (I4470:134379;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-          GROUP "冰鲜" (I4470:134379;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+          GROUP "冰鲜" (I4470:134379;2861:6353) 18x10 at=2.5,2
             TEXT "冰鲜" (I4470:134379;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
             TEXT "冰鲜" (I4470:134379;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
     FRAME "查看更多" (10232:95915) 74x54 at=283,12

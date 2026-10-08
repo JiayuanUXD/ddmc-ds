@@ -1,0 +1,1 @@
+COMPONENT "Property 1=无法送货上门" (5702:192114) 339x34 r=9 fill=#F5F5F5 layout=H pad=9/0/9/6 gap=6 align=CENTER

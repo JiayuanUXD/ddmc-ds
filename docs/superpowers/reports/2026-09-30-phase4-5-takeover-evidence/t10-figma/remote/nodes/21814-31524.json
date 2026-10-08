@@ -1,0 +1,69 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "21814:31524": {
+   "document": {
+    "id": "21814:31524",
+    "name": "地址",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [],
+    "fills": [],
+    "strokes": [],
+    "cornerRadius": 6,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "itemSpacing": 6,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 0,
+     "y": 0,
+     "width": 339,
+     "height": 38
+    },
+    "absoluteRenderBounds": {
+     "x": 0,
+     "y": 0,
+     "width": 339,
+     "height": 38
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "HUG",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "21814:31524": {
+     "key": "499efb017ea50e137cfa69e17ad29bd4f754d290",
+     "name": "地址",
+     "description": "",
+     "remote": true,
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {},
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

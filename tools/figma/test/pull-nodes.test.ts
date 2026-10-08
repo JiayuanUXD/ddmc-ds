@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { afterEach, describe, expect, it } from 'vitest'
+import { RateLimitError } from '../src/client.js'
 import { pullNodes, renderTree, safeFileName, type PullNodesOptions } from '../src/pull-nodes.js'
 import type { FigmaNode } from '../src/types.js'
 
@@ -208,6 +209,162 @@ describe('pullNodes', () => {
   })
 })
 
+describe('pullNodes：日志与限流报错（T10 修复轮 1）', () => {
+  it('log 回调里不出现令牌：429、5xx、网络错误各走一遍', async () => {
+    const logs: string[] = []
+    const { opts } = setup(
+      [
+        new Response('', { status: 429, headers: { 'retry-after': '1' } }),
+        new Response('', { status: 502 }),
+        () => {
+          throw new TypeError(`fetch failed ${TOKEN}`)
+        },
+        json(NODES_BODY),
+      ],
+      { log: (m) => logs.push(m) },
+    )
+    await pullNodes(opts)
+    expect(logs.length).toBeGreaterThanOrEqual(4)
+    expect(logs.join('\n')).not.toContain(TOKEN)
+  })
+
+  it('限流报错不重复「限流：」前缀（CLI 会自己加）', async () => {
+    const limited = () => new Response('', { status: 429, headers: { 'retry-after': '1' } })
+    const { opts } = setup([limited(), limited(), limited(), limited()])
+    const err = await pullNodes(opts).then(
+      () => null,
+      (e: Error) => e,
+    )
+    expect(err).toBeInstanceOf(RateLimitError)
+    expect(err!.message).not.toMatch(/^限流：/)
+  })
+})
+
+describe('pullNodes --resolve-remote（远程库组件去库文件取）', () => {
+  const REMOTE_COMPONENT = {
+    name: '文件',
+    version: '42',
+    nodes: {
+      '7:1': {
+        document: { id: '7:1', name: '状态=默认', type: 'COMPONENT', children: [] },
+        components: { '7:1': { key: 'COMPKEY', name: '状态=默认', remote: true, componentSetId: '7:0' } },
+        componentSets: { '7:0': { key: 'SETKEY0', name: '按钮' } },
+      },
+      '7:5': {
+        document: { id: '7:5', name: '通知条', type: 'COMPONENT_SET', children: [] },
+        components: {},
+        componentSets: { '7:5': { key: 'SETKEY', name: '通知条' } },
+      },
+      '7:9': {
+        document: { id: '7:9', name: '订单操作', type: 'COMPONENT', children: [{ id: '7:10', name: '子层', type: 'FRAME' }] },
+        components: { '7:9': { key: 'LOCALKEY', name: '订单操作', remote: false } },
+        componentSets: {},
+      },
+    },
+  }
+  const LIB_NODES = {
+    name: '组件库',
+    version: '99',
+    nodes: {
+      '100:1': { document: { id: '100:1', name: '状态=默认', type: 'COMPONENT', children: [{ id: '100:2', name: '底', type: 'RECTANGLE' }] }, components: {}, componentSets: {} },
+      '100:0': { document: { id: '100:0', name: '按钮', type: 'COMPONENT_SET', children: [{ id: '100:1', name: '状态=默认', type: 'COMPONENT' }] }, components: {}, componentSets: {} },
+      '200:5': { document: { id: '200:5', name: '通知条', type: 'COMPONENT_SET', children: [{ id: '200:6', name: '颜色=白色', type: 'COMPONENT' }] }, components: {}, componentSets: {} },
+    },
+  }
+
+  it('远程组件与子树为空的组件集：查 /v1/components、/v1/component_sets 拿库文件与节点，再按库文件取节点；本地组件不查', async () => {
+    const { opts, calls, outDir } = setup(
+      [
+        json(REMOTE_COMPONENT),
+        json({ status: 200, error: false, meta: { key: 'COMPKEY', file_key: 'LIBFILE', node_id: '100:1', containing_frame: { containingComponentSet: { nodeId: '100:0', name: '按钮' } } } }),
+        json({ status: 200, error: false, meta: { key: 'SETKEY', file_key: 'LIBFILE', node_id: '200:5' } }),
+        json(LIB_NODES),
+      ],
+      { ids: ['7:1', '7:5', '7:9'], resolveRemote: true },
+    )
+    const result = await pullNodes(opts)
+    expect(calls.map((c) => c.url)).toEqual([
+      'https://api.figma.com/v1/files/FILEKEY/nodes?ids=7%3A1%2C7%3A5%2C7%3A9',
+      'https://api.figma.com/v1/components/COMPKEY',
+      'https://api.figma.com/v1/component_sets/SETKEY',
+      'https://api.figma.com/v1/files/LIBFILE/nodes?ids=100%3A1%2C100%3A0%2C200%3A5',
+    ])
+    for (const c of calls) expect(c.token).toBe(TOKEN)
+    const files = listFiles(outDir).map((p) => p.slice(outDir.length + 1)).sort()
+    expect(files).toEqual(
+      expect.arrayContaining([
+        'library/LIBFILE/nodes/100-0.json',
+        'library/LIBFILE/nodes/100-1.json',
+        'library/LIBFILE/nodes/200-5.json',
+        'library/LIBFILE/trees/100-1.txt',
+        'remote-map.json',
+      ]),
+    )
+    const map = JSON.parse(readFileSync(join(outDir, 'remote-map.json'), 'utf8'))
+    expect(map).toEqual([
+      { localId: '7:1', kind: 'component', key: 'COMPKEY', name: '状态=默认', libraryFileKey: 'LIBFILE', libraryNodeId: '100:1', libraryComponentSetId: '100:0' },
+      { localId: '7:5', kind: 'componentSet', key: 'SETKEY', name: '通知条', libraryFileKey: 'LIBFILE', libraryNodeId: '200:5' },
+    ])
+    expect(result.remote).toHaveLength(2)
+    expect(readFileSync(join(outDir, 'library/LIBFILE/trees/100-1.txt'), 'utf8')).toContain('RECTANGLE "底" (100:2)')
+    for (const f of listFiles(outDir)) expect(readFileSync(f).includes(TOKEN)).toBe(false)
+  })
+
+  it('库文件 403：把原始响应（抹掉令牌）存进 remote-errors/，报错停下，不重试', async () => {
+    const { opts, calls, outDir } = setup(
+      [
+        json(REMOTE_COMPONENT),
+        json({ status: 200, error: false, meta: { key: 'COMPKEY', file_key: 'LIBFILE', node_id: '100:1' } }),
+        json({ status: 200, error: false, meta: { key: 'SETKEY', file_key: 'LIBFILE', node_id: '200:5' } }),
+        new Response(JSON.stringify({ status: 403, err: `Forbidden ${TOKEN}` }), { status: 403 }),
+      ],
+      { ids: ['7:1', '7:5', '7:9'], resolveRemote: true },
+    )
+    const err = await pullNodes(opts).then(
+      () => null,
+      (e: Error) => e,
+    )
+    expect(err!.message).toContain('令牌无效或无权访问该文件')
+    expect(err!.message).not.toContain(TOKEN)
+    expect(calls).toHaveLength(4)
+    const saved = JSON.parse(readFileSync(join(outDir, 'remote-errors/files-LIBFILE-nodes.json'), 'utf8'))
+    expect(saved.status).toBe(403)
+    expect(saved.request).toBe('GET https://api.figma.com/v1/files/LIBFILE/nodes?ids=100%3A1%2C200%3A5')
+    expect(saved.body).toContain('Forbidden ***')
+    for (const f of listFiles(outDir)) expect(readFileSync(f).includes(TOKEN)).toBe(false)
+  })
+
+  it('/v1/components/:key 返回 404（库里查不到这个 key）：存证、记为未解析，继续查下一个，不重试', async () => {
+    const { opts, calls, outDir } = setup(
+      [
+        json(REMOTE_COMPONENT),
+        new Response(JSON.stringify({ status: 404, error: true, message: 'Not found' }), { status: 404 }),
+        json({ status: 200, error: false, meta: { key: 'SETKEY', file_key: 'LIBFILE', node_id: '200:5' } }),
+        json(LIB_NODES),
+      ],
+      { ids: ['7:1', '7:5'], resolveRemote: true },
+    )
+    const result = await pullNodes(opts)
+    expect(calls).toHaveLength(4)
+    expect(calls[3].url).toBe('https://api.figma.com/v1/files/LIBFILE/nodes?ids=200%3A5')
+    const saved = JSON.parse(readFileSync(join(outDir, 'remote-errors/components-COMPKEY.json'), 'utf8'))
+    expect(saved.status).toBe(404)
+    expect(saved.body).toContain('Not found')
+    expect(result.unresolved).toEqual([{ localId: '7:1', kind: 'component', key: 'COMPKEY', status: 404 }])
+    expect(result.remote.map((m) => m.localId)).toEqual(['7:5'])
+  })
+
+  it('查 key 时遇到 403（令牌无权）：存证并立刻停下', async () => {
+    const { opts, calls } = setup(
+      [json(REMOTE_COMPONENT), new Response(JSON.stringify({ status: 403, err: 'Invalid token' }), { status: 403 })],
+      { ids: ['7:1', '7:5'], resolveRemote: true },
+    )
+    await expect(pullNodes(opts)).rejects.toThrow('令牌无效或无权访问该文件')
+    expect(calls).toHaveLength(2)
+  })
+})
+
+
 describe('renderTree', () => {
   const text = renderTree(FRAME)
   const lines = text.trimEnd().split('\n')
@@ -239,6 +396,11 @@ describe('renderTree', () => {
     } as FigmaNode)
     expect(line).toContain('deco=STRIKETHROUGH')
     expect(line).toContain('lines=2')
+  })
+
+  it('全零的 radii 不输出', () => {
+    const line = renderTree({ id: '4:1', name: '组', type: 'GROUP', rectangleCornerRadii: [0, 0, 0, 0] } as FigmaNode)
+    expect(line).not.toContain('radii=')
   })
 
   it('只有部分边有描边时按「上/右/下/左」输出各边粗细', () => {

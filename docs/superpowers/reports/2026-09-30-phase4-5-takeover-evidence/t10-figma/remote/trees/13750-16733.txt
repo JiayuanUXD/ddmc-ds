@@ -1,0 +1,1 @@
+COMPONENT_SET "按钮" (13750:16733) 752x1400 r=32 fill=#F9F9F9 clip defs={图标_左#2881:438:BOOLEAN=false; 图标_右#3011:0:BOOLEAN=false; 文案内容#3034:0:TEXT=按钮文案; 尺寸:VARIANT=Large[XLarge|Large|Medium|Small]; 状态:VARIANT=Default[Default|Clicked|Disabled]; 类型:VARIANT=Primary[Primary|Secondary]; 自适应:VARIANT=True[True|False]; 文案:VARIANT=True[False|True]; 颜色:VARIANT=绿色[绿色]}

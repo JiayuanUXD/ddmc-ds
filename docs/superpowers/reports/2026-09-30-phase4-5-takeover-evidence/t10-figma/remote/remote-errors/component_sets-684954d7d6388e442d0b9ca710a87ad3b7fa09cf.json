@@ -1,0 +1,5 @@
+{
+  "request": "GET https://api.figma.com/v1/component_sets/684954d7d6388e442d0b9ca710a87ad3b7fa09cf",
+  "status": 404,
+  "body": "{\"error\":true,\"status\":404,\"message\":\"Component set not found.\",\"i18n\":null}"
+}

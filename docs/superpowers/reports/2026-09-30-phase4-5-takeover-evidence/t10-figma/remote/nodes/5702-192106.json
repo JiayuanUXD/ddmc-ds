@@ -1,0 +1,104 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "5702:192106": {
+   "document": {
+    "id": "5702:192106",
+    "name": "Property 1=50m<M<100m",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 0.9686274528503418,
+       "b": 0.9764705896377563,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 0.9686274528503418,
+       "b": 0.9764705896377563,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "cornerRadius": 9,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 1,
+     "g": 0.9686274528503418,
+     "b": 0.9764705896377563,
+     "a": 1
+    },
+    "layoutMode": "HORIZONTAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisAlignItems": "CENTER",
+    "paddingLeft": 6,
+    "paddingTop": 9,
+    "paddingBottom": 9,
+    "itemSpacing": 6,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 9,
+     "y": 17,
+     "width": 339,
+     "height": 36
+    },
+    "absoluteRenderBounds": {
+     "x": 9,
+     "y": 17,
+     "width": 339,
+     "height": 36
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "5702:192106": {
+     "key": "d99de6685c1f270a8d4bc2d65b0c0625e7e1d204",
+     "name": "Property 1=50m<M<100m",
+     "description": "",
+     "remote": true,
+     "componentSetId": "5702:192101",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "5702:192101": {
+     "key": "a0fa317ff0a778261dcaacc464560bd30ac60649",
+     "name": "地址距离提示",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

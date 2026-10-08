@@ -1,0 +1,1 @@
+COMPONENT "左边=icon+文字信息, 右边=关闭, 颜色=白色" (10139:52293) 357x34 r=12 fill=#FFFFFF@0.9 fx=BACKGROUND_BLUR(0,0,4,0) layout=H pad=9/9/9/9 gap=9 align=CENTER

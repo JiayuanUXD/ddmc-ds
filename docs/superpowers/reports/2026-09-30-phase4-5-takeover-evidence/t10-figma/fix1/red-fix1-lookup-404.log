@@ -1,0 +1,31 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+
+ ❯ test/pull-nodes.test.ts (22 tests | 1 failed) 28ms
+     × /v1/components/:key 返回 404（库里查不到这个 key）：存证、记为未解析，继续查下一个，不重试 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes --resolve-remote（远程库组件去库文件取） > /v1/components/:key 返回 404（库里查不到这个 key）：存证、记为未解析，继续查下一个，不重试
+Error: Figma 返回 404：文件或节点不存在（/v1/components/COMPKEY）。
+ ❯ pullNodes src/pull-nodes.ts:78:11
+     76|     // 不再加「限流：」前缀：CLI 打印时会加（评审 Minor 2）
+     77|     if (e instanceof RateLimitError) throw new RateLimitError(message,…
+     78|     throw new Error(message)
+       |           ^
+     79|   }
+     80| }
+ ❯ test/pull-nodes.test.ts:347:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  16:34:06
+   Duration  133ms (transform 30ms, setup 0ms, import 41ms, tests 28ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/pull-nodes.test.ts
+exit=1

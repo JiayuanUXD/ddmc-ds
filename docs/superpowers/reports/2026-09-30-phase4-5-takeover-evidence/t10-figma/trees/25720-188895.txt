@@ -34,8 +34,8 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
       FRAME "Frame 967" (I25720:188906;4566:38509) 354x16 at=9,9 layout=H pad=0/0/0/0 gap=9 align=CENTER
         FRAME "Frame 964" (I25720:188906;4566:38519) 329x16 at=0,0 layout=H pad=0/0/0/0 gap=3 align=CENTER clip
           INSTANCE "Notice" (I25720:188906;4566:38520) 16x16 at=0,0 comp=3455:45131 props={Size=16}
-            GROUP "Volume down" (I25720:188906;4566:38520;1041:23902) 12x14 at=2,1 radii=0/0/0/0
-              VECTOR "Union" (I25720:188906;4566:38520;1041:23903) 8x14 at=0,0 radii=0/0/0/0 stroke=#00B740 sw=1 sa=CENTER
+            GROUP "Volume down" (I25720:188906;4566:38520;1041:23902) 12x14 at=2,1
+              VECTOR "Union" (I25720:188906;4566:38520;1041:23903) 8x14 at=0,0 stroke=#00B740 sw=1 sa=CENTER
               VECTOR "路径 57" (I25720:188906;4566:38520;1041:23904) 2x0 at=10,7 stroke=#00B740 sw=1 sa=CENTER
               VECTOR "路径 57备份 2" (I25720:188906;4566:38520;1041:23905) 1.36x1 at=9.82,3 stroke=#00B740 sw=1 sa=CENTER
               VECTOR "路径 57备份 3" (I25720:188906;4566:38520;1041:23906) 1.36x1 at=9.82,10 stroke=#00B740 sw=1 sa=CENTER
@@ -49,7 +49,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
         GROUP "异形左" (25720:188911) 50x36 at=161,0
           RECTANGLE "Rectangle 40040" (25720:188912) 50x36 at=0,0 fill=#D9D9D9
           FRAME "边" (25720:188913) 50x36 at=0,0 layout=H pad=0/0/0/0 gap=10 align=CENTER/CENTER
-            VECTOR "Rectangle 2889" (25720:188914) 50x36 at=0,0 radii=0/0/0/0 fill=#FFFFFF fx=DROP_SHADOW(0,0,28,0,#000000@0.06)
+            VECTOR "Rectangle 2889" (25720:188914) 50x36 at=0,0 fill=#FFFFFF fx=DROP_SHADOW(0,0,28,0,#000000@0.06)
         FRAME "右" (25720:188915) 161x36 at=211,0 layout=H pad=0/0/0/0 gap=0 align=CENTER/CENTER
           TEXT "站点自提" (25720:188916) 56x16 at=52.5,10 fill=#808080 font=14/16/400/0 ff=PingFang SC ta=CENTER "站点自提"
       FRAME "收货地址模块" (25720:188917) 372x134 at=0,48 r=12 fill=#FFFFFF layout=V pad=0/9/0/9 gap=12 align=CENTER
@@ -100,7 +100,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4470:134375;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4470:134375;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4470:134375;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4470:134375;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4470:134375;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4470:134375;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4470:134375;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4470:134376) 54x54 at=72,12 comp=4402:136334 props={Property 1=54*54}
@@ -112,7 +112,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4470:134376;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4470:134376;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4470:134376;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4470:134376;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4470:134376;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4470:134376;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4470:134376;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4470:134377) 54x54 at=135,12 comp=4402:136334 props={Property 1=54*54}
@@ -124,7 +124,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4470:134377;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4470:134377;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4470:134377;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4470:134377;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4470:134377;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4470:134377;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4470:134377;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4474:138405) 54x54 at=198,12 comp=4402:136334 props={Property 1=54*54}
@@ -136,7 +136,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4474:138405;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4474:138405;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4474:138405;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4474:138405;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4474:138405;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4474:138405;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4474:138405;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4474:138489) 54x54 at=261,12 comp=4402:136334 props={Property 1=54*54}
@@ -148,7 +148,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4474:138489;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4474:138489;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4474:138489;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4474:138489;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4474:138489;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4474:138489;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4474:138489;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4474:138585) 54x54 at=324,12 comp=4402:136334 props={Property 1=54*54}
@@ -160,7 +160,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4474:138585;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4474:138585;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4474:138585;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4474:138585;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4474:138585;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4474:138585;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4474:138585;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4470:134378) 54x54 at=387,12 comp=4402:136334 props={Property 1=54*54}
@@ -172,7 +172,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4470:134378;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4470:134378;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4470:134378;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4470:134378;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4470:134378;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4470:134378;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4470:134378;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
           INSTANCE "商品图" (I25720:188929;4470:134379) 54x54 at=450,12 comp=4402:136334 props={Property 1=54*54}
@@ -184,7 +184,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 GROUP "mask-3" (I25720:188929;4470:134379;2861:6350) 23x13 at=0,0 r=9
                   VECTOR "Vector" (I25720:188929;4470:134379;2861:6351) 23x13 at=0,0 r=9 fill=#FFFFFF
                 VECTOR "蒙版" (I25720:188929;4470:134379;2861:6352) 23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1) [0.41,0.36→0.88,0.65]
-              GROUP "冰鲜" (I25720:188929;4470:134379;2861:6353) 18x10 at=2.5,2 radii=0/0/0/0
+              GROUP "冰鲜" (I25720:188929;4470:134379;2861:6353) 18x10 at=2.5,2
                 TEXT "冰鲜" (I25720:188929;4470:134379;2861:6354) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
                 TEXT "冰鲜" (I25720:188929;4470:134379;2861:6355) 18x10 at=0,0 fill=#FFFFFF font=9/10.37/400/0 ff=FZLanTingYuanS-B-GB "冰鲜"
         FRAME "查看更多" (I25720:188929;10232:95915) 77.11x54 at=294.89,12
@@ -203,8 +203,8 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
     FRAME "绿卡会员" (25720:188930) 372x76 at=9,461 r=12 fill=GRADIENT_LINEAR(#FFFFFF 0.18→#EFFFF1) [-0.5,0.48→0.45,1.58] stroke=#3CB963@0.1,#158237@0.75 sw=1 sa=INSIDE layout=V pad=1/0/0/1 gap=11
       FRAME "信息" (25720:188931) 362x75 at=1,1 layout=V pad=0/0/12/0 gap=6
         FRAME "左上logo" (25720:188932) 152x20 at=0,0 radii=12/0/12/0 fill=#FFF2DB layout=H pad=0/6/0/0 gap=0 align=CENTER
-          GROUP "绿卡logo" (25720:188933) 38x20 at=0,0 radii=0/0/0/0
-            VECTOR "形状结合" (25720:188934) 38x20 at=0,0 radii=0/0/0/0 fill=GRADIENT_LINEAR(#178931→#05555C) [0.09,0.58→0.99,0.58]
+          GROUP "绿卡logo" (25720:188933) 38x20 at=0,0
+            VECTOR "形状结合" (25720:188934) 38x20 at=0,0 fill=GRADIENT_LINEAR(#178931→#05555C) [0.09,0.58→0.99,0.58]
             INSTANCE "vip" (25720:188935) 16x16 at=8.3,2 comp=4103:114399
               GROUP "Group" (I25720:188935;0:497) 15.2x11.2 at=0.4,1.6
                 VECTOR "路径" (I25720:188935;0:498) 15.2x11.2 at=0,0 fill=GRADIENT_LINEAR(#F3D275→#FFEAAF) [1.3,0.46→0.58,-0.14]
@@ -226,7 +226,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
           FRAME "说明信息" (25720:188945) 156x16 at=8,21 layout=H pad=0/0/0/0 gap=0 align=CENTER
             TEXT "开通绿卡，本单立减" (25720:188946) 140x14 at=0,1 fill=#823D00 font=11/14/400/0 ff=PingFang SC "续费最高送价值39.99元好礼" runs=["续费最高送价值":11/14/400/0 #889A8E; "39.99元":11/14/400/0 #FF3133; "好礼":11/14/400/0 #889A8E]
             INSTANCE "Question circle" (25720:188947) 16x16 at=140,0 comp=12431:91283 props={Size=16}
-              GROUP "Info circle" (I25720:188947;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+              GROUP "Info circle" (I25720:188947;1041:23560) 12x12 at=2,2
                 RECTANGLE "Rectangle 74" (I25720:188947;1041:23561) 12x12 at=0,0 r=8 stroke=#889A8E sw=1 sa=CENTER
                 BOOLEAN_OPERATION "？" (I25720:188947;2900:10782) 4.61x8.25 at=3.6,2 visible=false fill=#1A1A1A
                   BOOLEAN_OPERATION "Union" (I25720:188947;2900:10783) 4.61x8.25 at=0,0 fill=#999999
@@ -243,7 +243,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
                 VECTOR "Rectangle 1" (I25720:188950;3981:60328;246:74187) 7.07x7.07 at=12,4 fill=#FFFFFF
               TEXT "预约时间" (I25720:188950;3981:60329) 56x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "商品金额"
               INSTANCE "Question circle" (I25720:188950;3981:60330) 16x16 at=72,4 visible=false comp=4299:128998 props={Size=16}
-                GROUP "Info circle" (I25720:188950;3981:60330;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:188950;3981:60330;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:188950;3981:60330;1041:23561) 12x12 at=0,0 r=8 stroke=#B2B2B2 sw=1 sa=CENTER
                   BOOLEAN_OPERATION "？" (I25720:188950;3981:60330;2900:10782) 4.61x8.25 at=3.6,2 visible=false fill=#333333
                     BOOLEAN_OPERATION "Union" (I25720:188950;3981:60330;2900:10783) 4.61x8.25 at=0,0 fill=#999999
@@ -267,7 +267,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
               FRAME "lable" (25720:188956) 108x14.5 at=45,0.75 r=3 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=1/3/1.5/3 gap=10 align=MAX/CENTER
                 TEXT "M选N" (25720:188957) 102x12 at=3,1 fill=#808080 font=10/12/400/0 ff=PingFang SC ta=RIGHT "满39元已免基础配送费"
               INSTANCE "Question circle" (25720:188958) 16x16 at=156,0 comp=3434:42349 props={Size=16}
-                GROUP "Info circle" (I25720:188958;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:188958;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:188958;1041:23561) 12x12 at=0,0 r=8 stroke=#B3B3B3 sw=1 sa=CENTER
                   VECTOR "Vector 175" (I25720:188958;1041:23562) 3x7 at=5,3 r=2 stroke=#B3B3B3 sw=1 sa=CENTER
           FRAME "右" (25720:188959) 54x17 at=309,0 layout=H pad=0/0/0/0 gap=6 align=CENTER/CENTER
@@ -293,7 +293,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
             FRAME "标题区域" (25720:188977) 42x16 at=0,0 layout=H pad=0/0/0/0 gap=3
               TEXT "商品总价" (25720:188978) 42x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "包装费"
               INSTANCE "Question circle" (25720:188979) 16x16 at=31,0 visible=false comp=3434:42349 props={Size=16}
-                GROUP "Info circle" (I25720:188979;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:188979;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:188979;1041:23561) 12x12 at=0,0 r=8 stroke=#808080 sw=1 sa=CENTER
                   VECTOR "Vector 175" (I25720:188979;1041:23562) 3x7 at=5,3 r=2 stroke=#808080 sw=1 sa=CENTER
           FRAME "右" (25720:188980) 312x16 at=42,0 layout=H pad=0/0/0/0 gap=6 align=MAX/CENTER
@@ -311,7 +311,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
             FRAME "标题区域" (I25720:188987;929:14784) 56x16 at=0,0 layout=H pad=0/0/0/0 gap=3
               TEXT "商品总价" (I25720:188987;929:14785) 56x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "开通绿卡"
               INSTANCE "Question circle" (I25720:188987;929:14786) 16x16 at=45,0 visible=false comp=3434:42349 props={Size=16}
-                GROUP "Info circle" (I25720:188987;929:14786;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:188987;929:14786;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:188987;929:14786;1041:23561) 12x12 at=0,0 r=8 stroke=#B8B8B8 sw=1 sa=CENTER
                   VECTOR "Vector 175" (I25720:188987;929:14786;1041:23562) 3x7 at=5,3 r=2 stroke=#B8B8B8 sw=1 sa=CENTER
           FRAME "右" (I25720:188987;929:14787) 26x16 at=328,0 layout=H pad=0/0/0/0 gap=6 align=CENTER/CENTER
@@ -331,7 +331,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
               VECTOR "Rectangle 1" (I25720:188991;246:74187) 7.07x7.07 at=12,4 fill=#FFFFFF
             TEXT "预约时间" (25720:188992) 56x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "活动立减"
             INSTANCE "Question circle" (25720:188993) 16x16 at=72,4 visible=false comp=4299:128998 props={Size=16}
-              GROUP "Info circle" (I25720:188993;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+              GROUP "Info circle" (I25720:188993;1041:23560) 12x12 at=2,2
                 RECTANGLE "Rectangle 74" (I25720:188993;1041:23561) 12x12 at=0,0 r=8 stroke=#B3B3B3 sw=1 sa=CENTER
                 BOOLEAN_OPERATION "？" (I25720:188993;2900:10782) 4.61x8.25 at=3.6,2 visible=false fill=#333333
                   BOOLEAN_OPERATION "Union" (I25720:188993;2900:10783) 4.61x8.25 at=0,0 fill=#999999
@@ -351,7 +351,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
               VECTOR "Rectangle 1" (I25720:189002;246:74187) 7.07x7.07 at=12,4 fill=#FFFFFF
             TEXT "预约时间" (25720:189003) 42x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "优惠券"
             INSTANCE "Question circle" (25720:189004) 16x16 at=72,4 visible=false comp=4299:128998 props={Size=16}
-              GROUP "Info circle" (I25720:189004;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+              GROUP "Info circle" (I25720:189004;1041:23560) 12x12 at=2,2
                 RECTANGLE "Rectangle 74" (I25720:189004;1041:23561) 12x12 at=0,0 r=8 stroke=#B3B3B3 sw=1 sa=CENTER
                 BOOLEAN_OPERATION "？" (I25720:189004;2900:10782) 4.61x8.25 at=3.6,2 visible=false fill=#333333
                   BOOLEAN_OPERATION "Union" (I25720:189004;2900:10783) 4.61x8.25 at=0,0 fill=#999999
@@ -373,7 +373,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
             FRAME "标题区域" (I25720:189012;930:13462) 28x16 at=0,0 layout=H pad=0/0/0/0 gap=3
               TEXT "商品总价" (I25720:189012;930:13463) 28x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "余额"
               INSTANCE "Question circle" (I25720:189012;930:13464) 16x16 at=31,0 visible=false comp=3434:42349 props={Size=16}
-                GROUP "Info circle" (I25720:189012;930:13464;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:189012;930:13464;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:189012;930:13464;1041:23561) 12x12 at=0,0 r=8 stroke=#B8B8B8 sw=1 sa=CENTER
                   VECTOR "Vector 175" (I25720:189012;930:13464;1041:23562) 3x7 at=5,3 r=2 stroke=#B8B8B8 sw=1 sa=CENTER
           FRAME "右" (I25720:189012;930:13465) 170x26 at=184,0 layout=H pad=0/0/0/0 gap=3 align=MAX/CENTER
@@ -388,7 +388,7 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
             FRAME "标题区域" (25720:189016) 42x16 at=0,0 layout=H pad=0/0/0/0 gap=3
               TEXT "商品总价" (25720:189017) 42x16 at=0,0 op=0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "包装费"
               INSTANCE "Question circle" (25720:189018) 16x16 at=45,0 visible=false comp=3434:42349 props={Size=16}
-                GROUP "Info circle" (I25720:189018;1041:23560) 12x12 at=2,2 radii=0/0/0/0
+                GROUP "Info circle" (I25720:189018;1041:23560) 12x12 at=2,2
                   RECTANGLE "Rectangle 74" (I25720:189018;1041:23561) 12x12 at=0,0 r=8 stroke=#808080 sw=1 sa=CENTER
                   VECTOR "Vector 175" (I25720:189018;1041:23562) 3x7 at=5,3 r=2 stroke=#808080 sw=1 sa=CENTER
           FRAME "右" (25720:189019) 274x20 at=65,0 layout=H pad=0/0/0/0 gap=6 align=CENTER/CENTER
@@ -417,9 +417,9 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
       INSTANCE "按钮" (25720:189040) 112x42 at=263,6 layout=V pad=0/0/0/0 gap=0 align=CENTER/CENTER comp=21814:31690 props={文案内容#3034:0=立即支付; 图标_右#3011:0=false; 图标_左#2881:438=false; 尺寸=XLarge; 状态=Default; 类型=Primary; 自适应=True; 文案=True; 颜色=绿色}
         FRAME "Button/_Button XLarge" (I25720:189040;3036:23577) 112x42 at=0,0 r=20 fill=GRADIENT_LINEAR(#FF5758→#EF3D3E) [0,1→1,1] layout=H pad=12/24/12/24 gap=6 align=CENTER/CENTER
           INSTANCE "Icon Left" (I25720:189040;3036:23578) 16x16 at=24,13 visible=false comp=12321:29598 props={Size=16}
-            GROUP "Alarm clock" (I25720:189040;3036:23578;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            GROUP "Alarm clock" (I25720:189040;3036:23578;1041:23580) 10.92x12 at=3,2
               ELLIPSE "Ellipse 32" (I25720:189040;3036:23578;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-              VECTOR "Vector 132" (I25720:189040;3036:23578;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+              VECTOR "Vector 132" (I25720:189040;3036:23578;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 134" (I25720:189040;3036:23578;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 136" (I25720:189040;3036:23578;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 137" (I25720:189040;3036:23578;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
@@ -428,9 +428,9 @@ FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5 clip
           FRAME "Text" (I25720:189040;3036:23579) 64x18 at=24,12 layout=H pad=0/0/0/0 gap=0 align=CENTER/CENTER
             TEXT "Button Text" (I25720:189040;3036:23580) 64x18 at=0,0 fill=#FFFFFF font=16/18/500/0 ff=PingFang SC "立即支付"
           INSTANCE "Icon Right" (I25720:189040;3036:23581) 16x16 at=94,13 visible=false comp=12321:29598 props={Size=16}
-            GROUP "Alarm clock" (I25720:189040;3036:23581;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            GROUP "Alarm clock" (I25720:189040;3036:23581;1041:23580) 10.92x12 at=3,2
               ELLIPSE "Ellipse 32" (I25720:189040;3036:23581;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-              VECTOR "Vector 132" (I25720:189040;3036:23581;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+              VECTOR "Vector 132" (I25720:189040;3036:23581;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 134" (I25720:189040;3036:23581;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 136" (I25720:189040;3036:23581;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
               VECTOR "Vector 137" (I25720:189040;3036:23581;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER

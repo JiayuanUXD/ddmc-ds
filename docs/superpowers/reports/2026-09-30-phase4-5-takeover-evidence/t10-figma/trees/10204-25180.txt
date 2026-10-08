@@ -26,9 +26,9 @@ COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/
     INSTANCE "按钮" (10204:24262) 80x30 at=0,0 layout=V pad=0/0/0/0 gap=0 align=CENTER comp=13750:16734 props={图标_右#3011:0=false; 文案内容#3034:0=申请退款; 图标_左#2881:438=false; 尺寸=Large; 状态=Default; 类型=Primary; 自适应=True; 文案=True; 颜色=绿色}
       FRAME "Button/_Button Large" (I10204:24262;3036:23571) 80x30 at=0,0 r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12 gap=3 align=CENTER/CENTER
         INSTANCE "Icon Left" (I10204:24262;3036:23572) 16x16 at=12,7 visible=false comp=12321:29598 props={Size=16}
-          GROUP "Alarm clock" (I10204:24262;3036:23572;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+          GROUP "Alarm clock" (I10204:24262;3036:23572;1041:23580) 10.92x12 at=3,2
             ELLIPSE "Ellipse 32" (I10204:24262;3036:23572;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-            VECTOR "Vector 132" (I10204:24262;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24262;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 134" (I10204:24262;3036:23572;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 136" (I10204:24262;3036:23572;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 137" (I10204:24262;3036:23572;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
@@ -37,9 +37,9 @@ COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/
         FRAME "Text" (I10204:24262;3036:23573) 56x18 at=12,6 layout=H pad=1/0/1/0 gap=0 align=CENTER
           TEXT "Button Text" (I10204:24262;3036:23574) 56x16 at=0,1 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "申请退款"
         INSTANCE "Icon Right" (I10204:24262;3036:23575) 16x16 at=71,7 visible=false comp=12321:29598 props={Size=16}
-          GROUP "Alarm clock" (I10204:24262;3036:23575;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+          GROUP "Alarm clock" (I10204:24262;3036:23575;1041:23580) 10.92x12 at=3,2
             ELLIPSE "Ellipse 32" (I10204:24262;3036:23575;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-            VECTOR "Vector 132" (I10204:24262;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24262;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 134" (I10204:24262;3036:23575;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 136" (I10204:24262;3036:23575;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 137" (I10204:24262;3036:23575;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
@@ -48,9 +48,9 @@ COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/
     INSTANCE "按钮" (10204:24263) 80x30 at=86,0 layout=V pad=0/0/0/0 gap=0 align=CENTER comp=13750:16734 props={图标_右#3011:0=false; 文案内容#3034:0=加购物车; 图标_左#2881:438=false; 尺寸=Large; 状态=Default; 类型=Primary; 自适应=True; 文案=True; 颜色=绿色}
       FRAME "Button/_Button Large" (I10204:24263;3036:23571) 80x30 at=0,0 r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12 gap=3 align=CENTER/CENTER
         INSTANCE "Icon Left" (I10204:24263;3036:23572) 16x16 at=12,7 visible=false comp=12321:29598 props={Size=16}
-          GROUP "Alarm clock" (I10204:24263;3036:23572;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+          GROUP "Alarm clock" (I10204:24263;3036:23572;1041:23580) 10.92x12 at=3,2
             ELLIPSE "Ellipse 32" (I10204:24263;3036:23572;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-            VECTOR "Vector 132" (I10204:24263;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24263;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 134" (I10204:24263;3036:23572;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 136" (I10204:24263;3036:23572;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 137" (I10204:24263;3036:23572;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
@@ -59,9 +59,9 @@ COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/
         FRAME "Text" (I10204:24263;3036:23573) 56x18 at=12,6 layout=H pad=1/0/1/0 gap=0 align=CENTER
           TEXT "Button Text" (I10204:24263;3036:23574) 56x16 at=0,1 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "加购物车"
         INSTANCE "Icon Right" (I10204:24263;3036:23575) 16x16 at=71,7 visible=false comp=12321:29598 props={Size=16}
-          GROUP "Alarm clock" (I10204:24263;3036:23575;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+          GROUP "Alarm clock" (I10204:24263;3036:23575;1041:23580) 10.92x12 at=3,2
             ELLIPSE "Ellipse 32" (I10204:24263;3036:23575;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
-            VECTOR "Vector 132" (I10204:24263;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24263;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 134" (I10204:24263;3036:23575;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 136" (I10204:24263;3036:23575;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
             VECTOR "Vector 137" (I10204:24263;3036:23575;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
@@ -79,13 +79,13 @@ COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/
       FRAME "标签" (10204:24275) 56x14 at=6,9 r=3 stroke=#FFC1C2 sw=0.5 sa=CENTER layout=H pad=1/3/1/3 gap=10 clip
         TEXT "缺重退款" (10204:24276) 50x12 at=3,1 fill=#FF3133 font=10/12/400/0 ff=PingFang SC "称重退差价"
       TEXT "提示文案" (10204:24277) 268x14 at=68,9 fill=#4D4D4D font=12/14/400/0 ff=PingFang SC "因重量误差300g，已退款￥1.99"
-    GROUP "小贴士" (10204:24280) 327x28 at=15,76 radii=0/0/0/0
-      VECTOR "矩形" (10204:24281) 266.63x28 at=60.37,0 radii=0/0/0/0 fill=#F5F5F5
+    GROUP "小贴士" (10204:24280) 327x28 at=15,76
+      VECTOR "矩形" (10204:24281) 266.63x28 at=60.37,0 fill=#F5F5F5
       INSTANCE "Right 4" (10204:24282) 12.07x12 at=308.89,8 comp=3432:35256 props={Size=12}
         GROUP "Right" (I10204:24282;572:26281) 3x7.5 at=4.57,2.25 r=0.6
           VECTOR "Vector 140" (I10204:24282;572:26282) 3x7.5 at=0,0 r=0.6 stroke=#4D4D4D sw=1 sa=CENTER
       TEXT "距结束: 02:34:34 | 和该订单" (10204:24283) 176.08x14 at=66.41,7 fill=#1A1A1A font=12/14/400/0 ff=PingFang SC "夏天的榴莲放多久才可以拿出来?"
-      VECTOR "Rectangle 2198" (10204:24284) 60.37x28 at=0,0 radii=0/0/0/0 fill=GRADIENT_LINEAR(#FFE9C9→#F8D1B6) [0.46,0→0.7,1],#FFFFFF@0.5
+      VECTOR "Rectangle 2198" (10204:24284) 60.37x28 at=0,0 fill=GRADIENT_LINEAR(#FFE9C9→#F8D1B6) [0.46,0→0.7,1],#FFFFFF@0.5
       GROUP "Group 404" (10204:24285) 40.25x12 at=10.06,8
         VECTOR "Vector" (10204:24286) 12.05x11.93 at=0,0.07 fill=GRADIENT_LINEAR(#EF8A37→#EA7138) [0.02,0.05→0.28,0.97]
         VECTOR "Vector" (10204:24287) 12.91x11.94 at=13.83,0.06 fill=GRADIENT_LINEAR(#EF8A37→#EA7138) [0.02,0.05→0.28,0.97]

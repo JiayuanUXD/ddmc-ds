@@ -1,16 +1,16 @@
 COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 clip
   FRAME "Frame 42175" (10204:53704) 372x46 at=0,0 fill=#F2FFF4 layout=H pad=9/12/15/12 gap=6 align=CENTER
     FRAME "Frame 42174" (10204:53705) 85.5x22 at=12,9 layout=H pad=0/0/0/0 gap=3 align=CENTER
-      GROUP "安心配送" (10204:53706) 82x22 at=0,0 radii=0/0/0/0
-        GROUP "安心配送切图" (10204:53707) 82x22 at=0,0 radii=0/0/0/0
+      GROUP "安心配送" (10204:53706) 82x22 at=0,0
+        GROUP "安心配送切图" (10204:53707) 82x22 at=0,0
           RECTANGLE "Rectangle 2109" (10204:53708) 82x22 at=0,0 fill=#FFFFFF@0
-          GROUP "Group 66" (10204:53709) 79x22 at=0,0 radii=0/0/0/0
+          GROUP "Group 66" (10204:53709) 79x22 at=0,0
             TEXT "安心配送" (10204:53710) 56x16 at=23,4 fill=#00BF30 font=14/16.13/400/0 ff=FZLanTingYuanS-B-GB "安心配送"
-            GROUP "Group 55" (10204:53711) 22x22 at=0,0 radii=0/0/0/0
+            GROUP "Group 55" (10204:53711) 22x22 at=0,0
               RECTANGLE "Rectangle 2098" (10204:53712) 22x22 at=0,0 fill=#FFFFFF@0
-              GROUP "Group 54" (10204:53713) 16x16 at=3,3 radii=0/0/0/0
+              GROUP "Group 54" (10204:53713) 16x16 at=3,3
                 RECTANGLE "Rectangle 2097" (10204:53714) 16x16 at=0,0 fill=#FFFFFF@0
-                GROUP "Group 53" (10204:53715) 13x15 at=2,0.5 radii=0/0/0/0 fx=DROP_SHADOW(1,1,4,0,#00BF30@0.25)
+                GROUP "Group 53" (10204:53715) 13x15 at=2,0.5 fx=DROP_SHADOW(1,1,4,0,#00BF30@0.25)
                   VECTOR "形状" (10204:53716) 13x15 at=0,0 fill=GRADIENT_LINEAR(#50F67A→#03D738 0.46→#00BD30) [-0.18,0.25→0.33,1.1]
                   GROUP "编组 21" (10204:53717) 6.5x6.5 at=3.25,4.25 r=1
                     RECTANGLE "矩形" (10204:53718) 1.5x6.5 at=2.5,0 r=1 fill=#FFFFFF
@@ -21,15 +21,15 @@ COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 
     FRAME "Frame 42177" (10204:53723) 342x41 at=15,9 layout=H pad=0/0/0/0 gap=9 align=SPACE_BETWEEN/CENTER
       FRAME "骑手" (10218:113774) 91x40 at=0,0.5 layout=H pad=0/0/0/0 gap=9 align=CENTER
         INSTANCE "骑手默认头像" (10204:53724) 40x40 at=0,0 comp=2922:18848
-          GROUP "Group 429" (I10204:53724;1879:9315) 40x40 at=0,0 visible=false radii=0/0/0/0
-            GROUP "矩形" (I10204:53724;2:154) 40x40 at=0,0 radii=0/0/0/0
+          GROUP "Group 429" (I10204:53724;1879:9315) 40x40 at=0,0 visible=false
+            GROUP "矩形" (I10204:53724;2:154) 40x40 at=0,0
               ELLIPSE "蒙版" (I10204:53724;2:155) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
               ELLIPSE "蒙版" (I10204:53724;2:156) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
-              GROUP "矩形" (I10204:53724;2:157) 29.82x25.09 at=5.09,30.55 radii=0/0/0/0
+              GROUP "矩形" (I10204:53724;2:157) 29.82x25.09 at=5.09,30.55
                 RECTANGLE "蒙版" (I10204:53724;2:158) 29.82x25.09 at=0,0 r=50 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
                 RECTANGLE "蒙版" (I10204:53724;2:159) 29.82x25.09 at=0,0 r=50 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
                 RECTANGLE "矩形" (I10204:53724;2:160) 8x3.64 at=10.91,0.38 op=0.3 radii=0/0/4.42/4.42 fill=#6BC589 fx=INNER_SHADOW(-0.8,0,1.2,0,#38AF60) blend=MULTIPLY
-            GROUP "小哥" (I10204:53724;2:161) 21.09x26.19 at=9.45,7.64 radii=0/0/0/0
+            GROUP "小哥" (I10204:53724;2:161) 21.09x26.19 at=9.45,7.64
               RECTANGLE "矩形" (I10204:53724;2:162) 6.8x3.06 at=7.14,23.13 radii=0/0/4.42/4.42 fill=#FFB77F fx=INNER_SHADOW(-0.8,0.4,1.2,0,#E6833B)
               GROUP "路径 4" (I10204:53724;2:163) 17.01x19.73 at=2.04,4.76
                 ELLIPSE "蒙版" (I10204:53724;2:164) 17.01x19.73 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.2,2.4,0,#FFBD8A@0.9)
@@ -41,10 +41,10 @@ COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 
                   ELLIPSE "椭圆形" (I10204:53724;2:170) 16.36x14.18 at=-0.01,-7.44 fill=#704343
                   ELLIPSE "椭圆形" (I10204:53724;2:171) 16.73x15.31 at=-0.17,-9.22 fill=#FFC89B
                 ELLIPSE "Oval 13" (I10204:53724;2:172) 2.72x1.36 at=6.83,5.41 fill=#BC3C3C
-              GROUP "椭圆形" (I10204:53724;2:173) 7.2x3.2 at=6.91,18.55 radii=0/0/0/0
-                VECTOR "蒙版" (I10204:53724;2:174) 7.2x3.2 at=0,0 radii=0/0/0/0 fill=#6A4546
-                VECTOR "蒙版" (I10204:53724;2:175) 7.2x3.2 at=0,0 radii=0/0/0/0 fill=#6A4546
-                VECTOR "矩形" (I10204:53724;2:176) 5.6x2 at=0.8,-1.2 radii=0/0/0/0 fill=#FFFFFF
+              GROUP "椭圆形" (I10204:53724;2:173) 7.2x3.2 at=6.91,18.55
+                VECTOR "蒙版" (I10204:53724;2:174) 7.2x3.2 at=0,0 fill=#6A4546
+                VECTOR "蒙版" (I10204:53724;2:175) 7.2x3.2 at=0,0 fill=#6A4546
+                VECTOR "矩形" (I10204:53724;2:176) 5.6x2 at=0.8,-1.2 fill=#FFFFFF
                 ELLIPSE "椭圆形" (I10204:53724;2:177) 5.6x3.6 at=0.8,2 fill=#FC9E9F
               GROUP "眼睛" (I10204:53724;2:178) 9.45x0.73 at=5.82,14.55
                 VECTOR "路径" (I10204:53724;2:179) 2.18x0.73 at=0,0 stroke=#6A4546 sw=0.55 sa=CENTER
@@ -54,11 +54,11 @@ COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 
               GROUP "路径 3" (I10204:53724;2:183) 21.09x15.81 at=0,0
                 BOOLEAN_OPERATION "蒙版" (I10204:53724;2:184) 21.09x15.81 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.12,0.31→0.42,0.65]
                   ELLIPSE "椭圆形" (I10204:53724;2:185) 21.09x18.71 at=0,0 op=0.46 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
-                  VECTOR "矩形" (I10204:53724;2:186) 15.27x12 at=2.91,10.18 radii=0/0/0/0 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                  VECTOR "矩形" (I10204:53724;2:186) 15.27x12 at=2.91,10.18 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
                 BOOLEAN_OPERATION "蒙版" (I10204:53724;2:187) 21.09x15.81 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.12,0.31→0.42,0.65]
                   ELLIPSE "椭圆形" (I10204:53724;2:188) 21.09x18.71 at=0,0 op=0.46 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
-                  VECTOR "矩形" (I10204:53724;2:189) 15.27x12 at=2.91,10.18 radii=0/0/0/0 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
-                VECTOR "矩形" (I10204:53724;2:190) 16x9.82 at=2.55,9.82 visible=false radii=0/0/0/0 fill=GRADIENT_LINEAR(#FEB5B7→#F94C4D) [0.02,0.82→0.73,0.79] fx=LAYER_BLUR(0,0,0.99,0)
+                  VECTOR "矩形" (I10204:53724;2:189) 15.27x12 at=2.91,10.18 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                VECTOR "矩形" (I10204:53724;2:190) 16x9.82 at=2.55,9.82 visible=false fill=GRADIENT_LINEAR(#FEB5B7→#F94C4D) [0.02,0.82→0.73,0.79] fx=LAYER_BLUR(0,0,0.99,0)
                 VECTOR "路径 3" (I10204:53724;2:191) 15.36x22.62 at=11.45,-3.18 fill=GRADIENT_LINEAR(#FF4E50→#ED2E2F) [-0.38,0.45→0.4,0.84] fx=LAYER_BLUR(0,0,6.92,0)
                 VECTOR "路径 5" (I10204:53724;2:192) 12.87x17.18 at=-3.68,-2.01 op=0.76 fill=#FFC1C2 fx=LAYER_BLUR(0,0,3.95,0)
             BOOLEAN_OPERATION "形状结合" (I10204:53724;2:193) 3.73x5.66 at=18.13,10.49 op=0.7 fill=#C83F41 blend=MULTIPLY
@@ -67,14 +67,14 @@ COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 
               VECTOR "路径" (I10204:53724;2:196) 0.68x0.87 at=2.02,0.5 fill=#C83F41
               VECTOR "路径" (I10204:53724;2:197) 0.68x0.87 at=1.04,0.5 fill=#C83F41
           FRAME "小哥头像" (I10204:53724;1879:11881) 40x40 at=0,0
-            GROUP "绿色背景和身体" (I10204:53724;1879:11882) 40x40 at=0,0 radii=0/0/0/0
+            GROUP "绿色背景和身体" (I10204:53724;1879:11882) 40x40 at=0,0
               ELLIPSE "蒙版" (I10204:53724;1879:11883) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
               ELLIPSE "蒙版" (I10204:53724;1879:11884) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
-              GROUP "身体" (I10204:53724;1879:11885) 33.13x27.88 at=3.43,29.5 radii=0/0/0/0
+              GROUP "身体" (I10204:53724;1879:11885) 33.13x27.88 at=3.43,29.5
                 RECTANGLE "蒙版" (I10204:53724;1879:11886) 33.13x27.88 at=0,0 r=62.5 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
                 RECTANGLE "蒙版" (I10204:53724;1879:11887) 33.13x27.88 at=0,0 r=62.5 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
                 RECTANGLE "矩形" (I10204:53724;1879:11888) 8.89x4.04 at=12.12,0.42 op=0.3 radii=0/0/5.53/5.53 fill=#6BC589 fx=INNER_SHADOW(-1,0,1.5,0,#38AF60) blend=MULTIPLY
-            GROUP "小哥头部" (I10204:53724;1879:11889) 22.68x28.5 at=8.99,4.64 radii=0/0/0/0
+            GROUP "小哥头部" (I10204:53724;1879:11889) 22.68x28.5 at=8.99,4.64
               RECTANGLE "矩形" (I10204:53724;1879:11890) 7.56x3.4 at=7.23,25.1 radii=0/0/5.53/5.53 fill=#FFB77F fx=INNER_SHADOW(-1,0.5,1.5,0,#E6833B)
               GROUP "路径 4" (I10204:53724;1879:11891) 18.9x21.92 at=1.56,4.69
                 ELLIPSE "蒙版" (I10204:53724;1879:11892) 18.9x21.92 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.5,3,0,#FFBD8A@0.9)
@@ -86,10 +86,10 @@ COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 
                   ELLIPSE "椭圆形" (I10204:53724;1879:11898) 18.18x15.76 at=-0.01,-8.27 fill=#704343
                   ELLIPSE "椭圆形" (I10204:53724;1879:11899) 18.59x17.01 at=-0.19,-10.23 fill=#FFC89B
                 ELLIPSE "Oval 13" (I10204:53724;1879:11900) 3.02x1.51 at=7.59,6.02 fill=#BC3C3C
-              GROUP "椭圆形" (I10204:53724;1879:11901) 8x3.56 at=6.97,20 radii=0/0/0/0
-                VECTOR "蒙版" (I10204:53724;1879:11902) 8x3.56 at=0,0 radii=0/0/0/0 fill=#6A4546
-                VECTOR "蒙版" (I10204:53724;1879:11903) 8x3.56 at=0,0 radii=0/0/0/0 fill=#6A4546
-                VECTOR "矩形" (I10204:53724;1879:11904) 6.23x2.22 at=0.89,-1.33 radii=0/0/0/0 fill=#FFFFFF
+              GROUP "椭圆形" (I10204:53724;1879:11901) 8x3.56 at=6.97,20
+                VECTOR "蒙版" (I10204:53724;1879:11902) 8x3.56 at=0,0 fill=#6A4546
+                VECTOR "蒙版" (I10204:53724;1879:11903) 8x3.56 at=0,0 fill=#6A4546
+                VECTOR "矩形" (I10204:53724;1879:11904) 6.23x2.22 at=0.89,-1.33 fill=#FFFFFF
                 ELLIPSE "椭圆形" (I10204:53724;1879:11905) 6.23x4 at=0.89,2.22 fill=#FC9E9F
               GROUP "眼睛" (I10204:53724;1879:11906) 10.5x0.81 at=5.75,15.56
                 VECTOR "路径" (I10204:53724;1879:11907) 2.42x0.81 at=0,0 stroke=#6A4546 sw=0.68 sa=CENTER

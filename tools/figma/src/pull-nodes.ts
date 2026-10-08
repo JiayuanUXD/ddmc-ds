@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { FigmaClient, RateLimitError } from './client.js'
+import { FigmaClient, FigmaHttpError, RateLimitError, type LibraryComponentMeta, type NodesResponse } from './client.js'
 import type { FigmaColor, FigmaEffect, FigmaNode, FigmaPaint, FigmaTypeStyle } from './types.js'
 
 /**
@@ -22,6 +22,13 @@ export interface PullNodesOptions {
   fetchImpl?: typeof fetch
   sleep?: (ms: number) => Promise<void>
   minIntervalMs?: number
+  /**
+   * 远程库组件（`components[id].remote === true`，或子树为空的组件/组件集）去库文件取：
+   * `GET /v1/components/:key`（组件集 `/v1/component_sets/:key`）拿库文件 key 与节点 id，再取库文件的节点，
+   * 写到 `library/<库文件 key>/{nodes,trees}/`，对应关系写 `remote-map.json`。403/404 时把原始响应（抹掉令牌）
+   * 存进 `remote-errors/` 并报错停下。
+   */
+  resolveRemote?: boolean
   /** 单个 JSON 超过这个字节数就写成 .json.gz，默认 5 MB（P10） */
   gzipOverBytes?: number
   log?: (message: string) => void
@@ -35,6 +42,20 @@ export interface PullNodesResult {
   /** 导出接口返回 null 的切图 id */
   missingImages: string[]
   requestCount: number
+  /** --resolve-remote 时：本文件节点 → 库文件节点的对应关系（同 remote-map.json） */
+  remote: RemoteMapping[]
+  /** --resolve-remote 时：按 key 查不到的远程组件/组件集（404，原始响应在 remote-errors/） */
+  unresolved: { localId: string; kind: 'component' | 'componentSet'; key: string; status: number }[]
+}
+
+export interface RemoteMapping {
+  localId: string
+  kind: 'component' | 'componentSet'
+  key: string
+  name: string
+  libraryFileKey: string
+  libraryNodeId: string
+  libraryComponentSetId?: string
 }
 
 const DEFAULT_GZIP_OVER = 5 * 1024 * 1024
@@ -54,16 +75,20 @@ export async function pullNodes(opts: PullNodesOptions): Promise<PullNodesResult
   } catch (e) {
     const err = e as Error
     const message = redact(err.message, opts.token)
-    if (e instanceof RateLimitError) throw new RateLimitError(`限流：${message}`, e)
+    // 不再加「限流：」前缀：CLI 打印时会加（评审 Minor 2）
+    if (e instanceof RateLimitError) throw new RateLimitError(message, e)
     throw new Error(message)
   }
 }
 
 async function pullNodesInner(opts: PullNodesOptions): Promise<PullNodesResult> {
-  const log = opts.log ?? (() => {})
+  const rawLog = opts.log ?? (() => {})
+  // 客户端的重试日志里可能带底层报错原文（例如网络错误），一律先抹掉令牌（评审 Minor 1）
+  const log = (message: string) => rawLog(redact(message, opts.token))
   const client = new FigmaClient({
     token: opts.token,
-    cacheDir: join(opts.outDir, '.unused-cache'),
+    // 不写任何接口缓存：取数结果只按下面的格式写进 outDir（评审 Minor 4）
+    cacheDir: '',
     minIntervalMs: opts.minIntervalMs ?? 6500,
     // 主会话裁定：429 按 Retry-After 退避，最多重试 3 次，仍失败就停下
     maxRetries: 3,
@@ -75,33 +100,104 @@ async function pullNodesInner(opts: PullNodesOptions): Promise<PullNodesResult> 
   const setIds = new Set<string>()
   const gzipOver = opts.gzipOverBytes ?? DEFAULT_GZIP_OVER
 
-  if (opts.ids.length > 0) {
-    const data = await client.fetchNodesRaw(opts.fileKey, opts.ids)
-    const missing = opts.ids.filter((id) => !data.nodes?.[id])
+  /** 把一次节点请求的结果按 id 逐个写成 <sub>nodes/<id>.json(.gz) 与 <sub>trees/<id>.txt */
+  const writeNodes = (data: NodesResponse & { lastModified?: string; version?: string }, ids: string[], sub: string) => {
+    const missing = ids.filter((id) => !data.nodes?.[id])
     if (missing.length > 0) throw new Error(`Figma 没有返回这些节点：${missing.join('、')}`)
-    mkdirSync(join(opts.outDir, 'nodes'), { recursive: true })
-    mkdirSync(join(opts.outDir, 'trees'), { recursive: true })
-    for (const id of opts.ids) {
+    mkdirSync(join(opts.outDir, sub, 'nodes'), { recursive: true })
+    mkdirSync(join(opts.outDir, sub, 'trees'), { recursive: true })
+    for (const id of ids) {
       const entry = data.nodes[id]!
-      for (const c of Object.values(entry.components ?? {})) if (c.componentSetId) setIds.add(c.componentSetId)
-      const raw = {
-        name: data.name,
-        lastModified: data.lastModified,
-        version: data.version,
-        nodes: { [id]: entry },
-      }
+      const raw = { name: data.name, lastModified: data.lastModified, version: data.version, nodes: { [id]: entry } }
       const body = JSON.stringify(raw, null, 1)
       const base = safeFileName(id)
-      if (Buffer.byteLength(body) > gzipOver) {
-        writeFileSync(join(opts.outDir, 'nodes', `${base}.json.gz`), gzipSync(body))
-        files.push(`nodes/${base}.json.gz`)
-      } else {
-        writeFileSync(join(opts.outDir, 'nodes', `${base}.json`), body)
-        files.push(`nodes/${base}.json`)
+      const rel = Buffer.byteLength(body) > gzipOver ? `${sub}nodes/${base}.json.gz` : `${sub}nodes/${base}.json`
+      writeFileSync(join(opts.outDir, rel), rel.endsWith('.gz') ? gzipSync(body) : body)
+      files.push(rel)
+      writeFileSync(join(opts.outDir, `${sub}trees/${base}.txt`), renderTree(entry.document))
+      files.push(`${sub}trees/${base}.txt`)
+      log(`节点 ${id}「${entry.document.name}」已写出${sub ? `（${sub.replace(/\/$/, '')}）` : ''}`)
+    }
+  }
+
+  /** 403/404 等：把原始响应（抹掉令牌）存进 remote-errors/<name>.json，再把错误抛出去（停下，不重试） */
+  const keepEvidence = async <T>(name: string, run: () => Promise<T>): Promise<T> => {
+    try {
+      return await run()
+    } catch (e) {
+      if (e instanceof FigmaHttpError) {
+        mkdirSync(join(opts.outDir, 'remote-errors'), { recursive: true })
+        const record = { request: `GET ${e.url}`, status: e.status, body: redact(e.body, opts.token) }
+        writeFileSync(join(opts.outDir, 'remote-errors', `${safeFileName(name)}.json`), `${JSON.stringify(record, null, 2)}\n`)
+        files.push(`remote-errors/${safeFileName(name)}.json`)
       }
-      writeFileSync(join(opts.outDir, 'trees', `${base}.txt`), renderTree(entry.document))
-      files.push(`trees/${base}.txt`)
-      log(`节点 ${id}「${entry.document.name}」已写出`)
+      throw e
+    }
+  }
+
+  const remote: RemoteMapping[] = []
+  const unresolved: PullNodesResult['unresolved'] = []
+  if (opts.ids.length > 0) {
+    const data = await client.fetchNodesRaw(opts.fileKey, opts.ids)
+    writeNodes(data, opts.ids, '')
+    for (const id of opts.ids) {
+      for (const c of Object.values(data.nodes[id]!.components ?? {})) if (c.componentSetId) setIds.add(c.componentSetId)
+    }
+
+    if (opts.resolveRemote) {
+      for (const id of opts.ids) {
+        const entry = data.nodes[id]!
+        const doc = entry.document
+        const empty = (doc.children ?? []).length === 0
+        const comp = entry.components?.[id]
+        const set = entry.componentSets?.[id]
+        let kind: RemoteMapping['kind']
+        let key: string
+        if (doc.type === 'COMPONENT' && comp && (comp.remote === true || empty)) {
+          kind = 'component'
+          key = comp.key
+        } else if (doc.type === 'COMPONENT_SET' && set && empty) {
+          kind = 'componentSet'
+          key = set.key
+        } else continue
+        let meta: LibraryComponentMeta
+        try {
+          meta =
+            kind === 'component'
+              ? (await keepEvidence(`components-${key}`, () => client.getComponentMeta(key))).meta
+              : (await keepEvidence(`component_sets-${key}`, () => client.getComponentSetMeta(key))).meta
+        } catch (e) {
+          // 404 = 这个 key 在可访问的团队库里查不到（未发布或无权）：已存证，记下来接着查下一个（每个 key 只请求一次）；
+          // 403 等其它错误（令牌问题）直接停下
+          if (!(e instanceof FigmaHttpError) || e.status !== 404) throw e
+          unresolved.push({ localId: id, kind, key, status: e.status })
+          log(`远程${kind === 'component' ? '组件' : '组件集'} ${id}：按 key 查不到（404），已存证`)
+          continue
+        }
+        const mapping: RemoteMapping = { localId: id, kind, key, name: doc.name, libraryFileKey: meta.file_key, libraryNodeId: meta.node_id }
+        const setId = meta.containing_frame?.containingComponentSet?.nodeId
+        if (kind === 'component' && setId) mapping.libraryComponentSetId = setId
+        remote.push(mapping)
+        log(`远程${kind === 'component' ? '组件' : '组件集'} ${id} → 库文件 ${meta.file_key} 节点 ${meta.node_id}`)
+      }
+      const byFile = new Map<string, string[]>()
+      for (const m of remote) {
+        const list = byFile.get(m.libraryFileKey) ?? []
+        for (const nid of [m.libraryNodeId, m.libraryComponentSetId]) if (nid && !list.includes(nid)) list.push(nid)
+        byFile.set(m.libraryFileKey, list)
+      }
+      for (const [libKey, libIds] of byFile) {
+        const libData = await keepEvidence(`files-${libKey}-nodes`, () => client.fetchNodesRaw(libKey, libIds))
+        writeNodes(libData, libIds, `library/${libKey}/`)
+      }
+      if (remote.length > 0 || unresolved.length > 0) {
+        writeFileSync(join(opts.outDir, 'remote-map.json'), `${JSON.stringify(remote, null, 2)}\n`)
+        files.push('remote-map.json')
+      }
+      if (unresolved.length > 0) {
+        writeFileSync(join(opts.outDir, 'remote-unresolved.json'), `${JSON.stringify(unresolved, null, 2)}\n`)
+        files.push('remote-unresolved.json')
+      }
     }
   }
 
@@ -121,7 +217,7 @@ async function pullNodesInner(opts: PullNodesOptions): Promise<PullNodesResult> 
     }
   }
 
-  return { files, componentSetIds: [...setIds].sort(), missingImages, requestCount: client.requestCount }
+  return { files, componentSetIds: [...setIds].sort(), missingImages, requestCount: client.requestCount, remote, unresolved }
 }
 
 // ─── 可读树 ───
@@ -222,7 +318,7 @@ function describe(node: TreeNode, parentBox: FigmaNode['absoluteBoundingBox'] | 
   if (node.visible === false) parts.push('visible=false')
   if (node.opacity !== undefined && node.opacity < 1) parts.push(`op=${num(node.opacity)}`)
   if (node.cornerRadius) parts.push(`r=${num(node.cornerRadius)}`)
-  if (node.rectangleCornerRadii) parts.push(`radii=${node.rectangleCornerRadii.map(num).join('/')}`)
+  if (node.rectangleCornerRadii && node.rectangleCornerRadii.some((r) => r !== 0)) parts.push(`radii=${node.rectangleCornerRadii.map(num).join('/')}`)
   const fill = paints(node.fills)
   if (fill) parts.push(`fill=${fill}`)
   const stroke = paints(node.strokes)

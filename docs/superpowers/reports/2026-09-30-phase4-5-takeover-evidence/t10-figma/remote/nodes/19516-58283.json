@@ -1,0 +1,79 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "19516:58283": {
+   "document": {
+    "id": "19516:58283",
+    "name": "Property 1=开",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [],
+    "fills": [],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "counterAxisAlignItems": "MAX",
+    "primaryAxisAlignItems": "CENTER",
+    "paddingTop": 12,
+    "paddingBottom": 12,
+    "itemSpacing": 6,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 22,
+     "y": 1183,
+     "width": 339,
+     "height": 50
+    },
+    "absoluteRenderBounds": {
+     "x": 22,
+     "y": 1183,
+     "width": 339,
+     "height": 50
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "HUG",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "19516:58283": {
+     "key": "1d2035cf5dcf3889fe4914c47e469e88761edf0f",
+     "name": "Property 1=开",
+     "description": "",
+     "remote": true,
+     "componentSetId": "19516:58272",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "19516:58272": {
+     "key": "684954d7d6388e442d0b9ca710a87ad3b7fa09cf",
+     "name": "余额",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

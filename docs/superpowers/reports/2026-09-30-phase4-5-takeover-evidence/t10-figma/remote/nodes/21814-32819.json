@@ -1,0 +1,94 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "21814:32819": {
+   "document": {
+    "id": "21814:32819",
+    "name": "Property 1=常规",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "absoluteBoundingBox": {
+     "x": -2098,
+     "y": -444,
+     "width": 375,
+     "height": 187.99998474121094
+    },
+    "absoluteRenderBounds": {
+     "x": -2098,
+     "y": -444,
+     "width": 375,
+     "height": 188
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "21814:32819": {
+     "key": "7cde32c3fec8da2d6d7f2e146e0c43afe3e36380",
+     "name": "Property 1=常规",
+     "description": "",
+     "remote": true,
+     "componentSetId": "21814:32818",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "21814:32818": {
+     "key": "e570f451857d961b7e30aecd8a7972353313fdc0",
+     "name": "提单页背景",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

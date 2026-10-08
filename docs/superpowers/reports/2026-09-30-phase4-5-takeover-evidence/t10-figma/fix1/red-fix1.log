@@ -1,0 +1,149 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+
+ ❯ test/pull-nodes.test.ts (21 tests | 6 failed) 30ms
+     × log 回调里不出现令牌：429、5xx、网络错误各走一遍 4ms
+     × 限流报错不重复「限流：」前缀（CLI 会自己加） 1ms
+     × 远程组件与子树为空的组件集：查 /v1/components、/v1/component_sets 拿库文件与节点，再按库文件取节点；本地组件不查 3ms
+     × 库文件 403：把原始响应（抹掉令牌）存进 remote-errors/，报错停下，不重试 2ms
+     × /v1/components/:key 返回 404：同样存证并停下 1ms
+     × 全零的 radii 不输出 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes：日志与限流报错（T10 修复轮 1） > log 回调里不出现令牌：429、5xx、网络错误各走一遍
+AssertionError: expected '接口限流，1 秒后重试（第 1 次）\nFigma 服务端错误 502，2…' not to contain 'FAKE-figma-token-for-pull-nodes-test_…'
+
+- Expected
++ Received
+
+- FAKE-figma-token-for-pull-nodes-test_0123456789
++ 接口限流，1 秒后重试（第 1 次）
++ Figma 服务端错误 502，2 秒后重试
++ 网络请求出错，4 秒后重试：fetch failed FAKE-figma-token-for-pull-nodes-test_0123456789
++ 节点 1:2「提单页」已写出
+
+ ❯ test/pull-nodes.test.ts:228:33
+    226|     await pullNodes(opts)
+    227|     expect(logs.length).toBeGreaterThanOrEqual(4)
+    228|     expect(logs.join('\n')).not.toContain(TOKEN)
+       |                                 ^
+    229|   })
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes：日志与限流报错（T10 修复轮 1） > 限流报错不重复「限流：」前缀（CLI 会自己加）
+AssertionError: expected '限流：Figma 接口限流，需要等待 1 秒，已停止。请稍后重新运行（已下…' not to match /^限流：/
+
+- Expected:
+/^限流：/
+
++ Received:
+"限流：Figma 接口限流，需要等待 1 秒，已停止。请稍后重新运行（已下载的数据有缓存，不会重复请求）。"
+
+ ❯ test/pull-nodes.test.ts:239:30
+    237|     )
+    238|     expect(err).toBeInstanceOf(RateLimitError)
+    239|     expect(err!.message).not.toMatch(/^限流：/)
+       |                              ^
+    240|   })
+    241| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes --resolve-remote（远程库组件去库文件取） > 远程组件与子树为空的组件集：查 /v1/components、/v1/component_sets 拿库文件与节点，再按库文件取节点；本地组件不查
+AssertionError: expected [ Array(1) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "https://api.figma.com/v1/files/FILEKEY/nodes?ids=7%3A1%2C7%3A5%2C7%3A9",
+-   "https://api.figma.com/v1/components/COMPKEY",
+-   "https://api.figma.com/v1/component_sets/SETKEY",
+-   "https://api.figma.com/v1/files/LIBFILE/nodes?ids=100%3A1%2C100%3A0%2C200%3A5",
+  ]
+
+ ❯ test/pull-nodes.test.ts:286:37
+    284|     )
+    285|     const result = await pullNodes(opts)
+    286|     expect(calls.map((c) => c.url)).toEqual([
+       |                                     ^
+    287|       'https://api.figma.com/v1/files/FILEKEY/nodes?ids=7%3A1%2C7%3A5%…
+    288|       'https://api.figma.com/v1/components/COMPKEY',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes --resolve-remote（远程库组件去库文件取） > 库文件 403：把原始响应（抹掉令牌）存进 remote-errors/，报错停下，不重试
+TypeError: Cannot read properties of null (reading 'message')
+ ❯ test/pull-nodes.test.ts:327:17
+    325|       (e: Error) => e,
+    326|     )
+    327|     expect(err!.message).toContain('令牌无效或无权访问该文件')
+       |                 ^
+    328|     expect(err!.message).not.toContain(TOKEN)
+    329|     expect(calls).toHaveLength(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/pull-nodes.test.ts > pullNodes --resolve-remote（远程库组件去库文件取） > /v1/components/:key 返回 404：同样存证并停下
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "componentSetIds": [
++     "7:0",
++   ],
++   "files": [
++     "nodes/7-1.json",
++     "trees/7-1.txt",
++   ],
++   "missingImages": [],
++   "requestCount": 1,
+  }
+
+ ❯ test/pull-nodes.test.ts:342:34
+    340|       { ids: ['7:1'], resolveRemote: true },
+    341|     )
+    342|     await expect(pullNodes(opts)).rejects.toThrow('404')
+       |                                  ^
+    343|     const saved = JSON.parse(readFileSync(join(outDir, 'remote-errors/…
+    344|     expect(saved.status).toBe(404)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/pull-nodes.test.ts > renderTree > 全零的 radii 不输出
+AssertionError: expected 'GROUP "组" (4:1) radii=0/0/0/0\n' not to contain 'radii='
+
+- Expected
++ Received
+
+- radii=
++ GROUP "组" (4:1) radii=0/0/0/0
++
+
+ ❯ test/pull-nodes.test.ts:384:22
+    382|   it('全零的 radii 不输出', () => {
+    383|     const line = renderTree({ id: '4:1', name: '组', type: 'GROUP', rec…
+    384|     expect(line).not.toContain('radii=')
+       |                      ^
+    385|   })
+    386|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 15 passed (21)
+   Start at  16:32:18
+   Duration  152ms (transform 30ms, setup 0ms, import 41ms, tests 30ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/pull-nodes.test.ts
+exit=1

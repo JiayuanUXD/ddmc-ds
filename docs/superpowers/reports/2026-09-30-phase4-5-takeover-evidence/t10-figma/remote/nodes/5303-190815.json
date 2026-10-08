@@ -1,0 +1,98 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "5303:190815": {
+   "document": {
+    "id": "5303:190815",
+    "name": "尺寸=Medium, 状态=Default, 类型=Primary, 自适应=True, 文案=True",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 80,
+     "y": 240,
+     "width": 66,
+     "height": 24
+    },
+    "absoluteRenderBounds": {
+     "x": 80,
+     "y": 240,
+     "width": 66,
+     "height": 24
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "HUG",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "5303:190815": {
+     "key": "719b304c920d097f25b033bafe29c026aea7414b",
+     "name": "尺寸=Medium, 状态=Default, 类型=Primary, 自适应=True, 文案=True",
+     "description": "",
+     "remote": true,
+     "componentSetId": "5303:190766",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "5303:190766": {
+     "key": "f1c5bcd0f35e919284a7215aaec9fb98bc410cf5",
+     "name": "按钮/黑夜",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

@@ -1,0 +1,22 @@
+COMPONENT "尺寸=Large, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色" (3036:23570) 80x30 layout=V pad=0/0/0/0 gap=0 align=CENTER
+  FRAME "Button/_Button Large" (3036:23571) 80x30 at=0,0 r=100 fill=GRADIENT_LINEAR(#24D64E→#2DBA59) [0,0.5→1,0.5] layout=H pad=6/12/6/12 gap=3 align=CENTER/CENTER
+    INSTANCE "Icon Left" (3036:23572) 16x16 at=12,7 visible=false comp=1041:24417 props={Size=16}
+      GROUP "Alarm clock" (I3036:23572;1041:23580) 10.92x12 at=3,2
+        ELLIPSE "Ellipse 32" (I3036:23572;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 132" (I3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 134" (I3036:23572;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 136" (I3036:23572;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 137" (I3036:23572;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 138" (I3036:23572;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 135" (I3036:23572;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER
+    FRAME "Text" (3036:23573) 56x18 at=12,6 layout=H pad=1/0/1/0 gap=0 align=CENTER
+      TEXT "Button Text" (3036:23574) 56x16 at=0,1 fill=#FFFFFF font=14/16/500/0 ff=PingFang SC "按钮文案"
+    INSTANCE "Icon Right" (3036:23575) 16x16 at=71,7 visible=false comp=1041:24417 props={Size=16}
+      GROUP "Alarm clock" (I3036:23575;1041:23580) 10.92x12 at=3,2
+        ELLIPSE "Ellipse 32" (I3036:23575;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 132" (I3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 134" (I3036:23575;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 136" (I3036:23575;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 137" (I3036:23575;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 138" (I3036:23575;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+        VECTOR "Vector 135" (I3036:23575;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER

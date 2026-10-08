@@ -42,9 +42,24 @@ export class RateLimitError extends Error {
   }
 }
 
+/** 接口返回非 2xx（429/5xx 重试用尽以外）时的错误：带状态码、请求地址（不含令牌）与原始响应文本，供调用方存证 */
+export class FigmaHttpError extends Error {
+  readonly status: number
+  readonly url: string
+  readonly body: string
+  constructor(message: string, info: { status: number; url: string; body: string }) {
+    super(message)
+    this.name = 'FigmaHttpError'
+    this.status = info.status
+    this.url = info.url
+    this.body = info.body
+  }
+}
+
 export interface FigmaClientOptions {
   /** 离线模式可以为 null */
   token: string | null
+  /** 空字符串表示不写任何接口缓存（T10 取数命令用：缓存不能落进证据目录） */
   cacheDir: string
   offline?: boolean
   /** 忽略节点缓存与页面缓存，重新抓取并覆盖缓存 */
@@ -67,6 +82,14 @@ function safeNodeId(id: string): string {
 
 function isNetworkError(e: unknown): e is Error {
   return e instanceof TypeError || (e instanceof Error && e.name === 'AbortError')
+}
+
+export interface LibraryComponentMeta {
+  key: string
+  file_key: string
+  node_id: string
+  name?: string
+  containing_frame?: { nodeId?: string; name?: string; containingComponentSet?: { nodeId: string; name?: string } | null }
 }
 
 export class FigmaClient {
@@ -182,6 +205,16 @@ export class FigmaClient {
     return this.request(`${API}/v1/files/${fileKey}/nodes?${params}`)
   }
 
+  /** 远程库组件的元数据（库文件 key、库里的节点 id、所属组件集）：`GET /v1/components/:key`，不缓存 */
+  async getComponentMeta(key: string): Promise<{ meta: LibraryComponentMeta }> {
+    return this.api(`/v1/components/${encodeURIComponent(key)}`, null)
+  }
+
+  /** 远程库组件集的元数据：`GET /v1/component_sets/:key`，不缓存 */
+  async getComponentSetMeta(key: string): Promise<{ meta: LibraryComponentMeta }> {
+    return this.api(`/v1/component_sets/${encodeURIComponent(key)}`, null)
+  }
+
   async getImageUrls(fileKey: string, ids: string[], scale: number): Promise<Record<string, string | null>> {
     const params = new URLSearchParams({ ids: ids.join(','), scale: String(scale), format: 'png' })
     const res = await this.api<{ images?: Record<string, string | null> }>(`/v1/images/${fileKey}?${params}`, null)
@@ -198,11 +231,12 @@ export class FigmaClient {
   }
 
   private writeCache(file: string, data: unknown): void {
+    if (!this.cacheDir) return
     writeJsonAtomic(file, data)
   }
 
   private async api<T>(path: string, cacheKey: string | null): Promise<T> {
-    const file = cacheKey ? join(this.cacheDir, cacheKey) : null
+    const file = cacheKey && this.cacheDir ? join(this.cacheDir, cacheKey) : null
     if (file && !this.refresh && existsSync(file)) return readJsonFile<T>(file, '接口缓存')
     if (this.offline) throw new Error(`离线模式下缺少缓存：${cacheKey ?? path}。请先联网运行一次 pnpm census run。`)
     const data = await this.request<T>(`${API}${path}`)
@@ -252,9 +286,14 @@ export class FigmaClient {
         await this.sleep(backoff)
         continue
       }
-      if (res.status === 403) throw new Error('Figma 返回 403：令牌无效或无权访问该文件（也可能已过期）。')
-      if (res.status === 404) throw new Error(`Figma 返回 404：文件或节点不存在（${url.slice(API.length)}）。`)
-      if (!res.ok) throw new Error(`Figma 请求失败：HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
+      if (res.status === 403)
+        throw new FigmaHttpError('Figma 返回 403：令牌无效或无权访问该文件（也可能已过期）。', { status: 403, url, body: await res.text() })
+      if (res.status === 404)
+        throw new FigmaHttpError(`Figma 返回 404：文件或节点不存在（${url.slice(API.length)}）。`, { status: 404, url, body: await res.text() })
+      if (!res.ok) {
+        const body = await res.text()
+        throw new FigmaHttpError(`Figma 请求失败：HTTP ${res.status} ${body.slice(0, 200)}`, { status: res.status, url, body })
+      }
       const body = (await res.json()) as T & { err?: string | null }
       if (body.err) throw new Error(`Figma 返回错误：${body.err}`)
       return body
