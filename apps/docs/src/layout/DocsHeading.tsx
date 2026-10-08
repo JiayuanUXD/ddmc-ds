@@ -33,7 +33,7 @@ export function HeadingAnchor({ id, text }: { id: string; text: string }) {
 
 export interface DocsHeadingProps {
   level: 2 | 3 | 4
-  /** 不给就按标题文字算，同一页里重名的去重（见 dedupedId） */
+  /** 不给就按标题文字算，同一页里重名的去重（见 assignAutoIds） */
   id?: string
   className?: string
   children?: ReactNode
@@ -42,18 +42,22 @@ export interface DocsHeadingProps {
 /** 不传 id 的标题带这个属性，值是按文字算出的 slug（没去重） */
 const AUTO_ID_ATTR = 'data-docs-auto-id'
 
-/** 不传 id 的标题在页面里的最终 id（F4 评审 Minor 3）：与指南构建期同一规则（createSlugger）——按文档顺序，重名的第一个不加序号、之后
- * -2、-3；页面上别的元素（显式给了 id 的标题、其它带 id 的元素）已经占着的 id 让开，与运行时补 id（heading-ids.ts）一致。每个标题各算
- * 一遍、算法相同，结果一致；只看文档里在它前面的自动标题，后来插进来的标题不会改动已经有的 id */
-function dedupedId(heading: HTMLElement): string {
-  const autoHeadings = [...document.querySelectorAll<HTMLElement>(`[${AUTO_ID_ATTR}]`)]
+/** 页面上挂着的、不传 id 的标题：元素 → 设置它 id 的函数（见 assignAutoIds） */
+const autoHeadings = new Map<HTMLElement, (id: string) => void>()
+
+/** 不传 id 的标题在页面里的最终 id（F4 评审 Minor 3；F5 评审 Minor 1）：与指南构建期同一规则（createSlugger）——按文档顺序，重名的第一个
+ * 不加序号、之后 -2、-3；页面上别的元素（显式给了 id 的标题、其它带 id 的元素）已经占着的 id 让开，与运行时补 id（heading-ids.ts）一致。
+ * 任何一个自动标题挂载、卸载或文字变化时，按文档顺序把页面上全部自动标题整体重算一遍再各自设上：后插到已有同名标题前面的标题拿到不带
+ * 序号的 id，原来的那个顺延成 -2（与构建期对同一份正文的结果一致），不会出现两个相同的 id */
+function assignAutoIds() {
+  // 只算登记着的：正在卸载的标题清理时还在文档里，不能再占序号；刚挂载、还没登记的会在自己登记时再算一遍
+  const ordered = [...document.querySelectorAll<HTMLElement>(`[${AUTO_ID_ATTR}]`)].filter((heading) => autoHeadings.has(heading))
   const taken = new Set([...document.querySelectorAll('[id]')].filter((element) => !element.hasAttribute(AUTO_ID_ATTR)).map((element) => element.id))
   const slug = createSlugger((candidate) => taken.has(candidate))
-  for (const other of autoHeadings) {
-    const id = slug(other.getAttribute(AUTO_ID_ATTR) ?? '')
-    if (other === heading) return id
+  for (const heading of ordered) {
+    const id = slug(heading.getAttribute(AUTO_ID_ATTR) ?? '')
+    autoHeadings.get(heading)?.(id)
   }
-  return heading.getAttribute(AUTO_ID_ATTR) ?? ''
 }
 
 export function DocsHeading({ level, id, className, children }: DocsHeadingProps) {
@@ -62,9 +66,16 @@ export function DocsHeading({ level, id, className, children }: DocsHeadingProps
   const baseId = headingSlug(text)
   const ref = useRef<HTMLHeadingElement>(null)
   const [autoId, setAutoId] = useState(baseId)
-  // 在浏览器绘制之前定下去重后的 id，页面上不会有一帧出现重复的 id
+  // 在浏览器绘制之前定下去重后的 id，页面上不会有一帧出现重复的 id；卸载时也重算（后面的同名标题顺延回来）
   useLayoutEffect(() => {
-    if (id === undefined && ref.current) setAutoId(dedupedId(ref.current))
+    const heading = ref.current
+    if (id !== undefined || !heading) return
+    autoHeadings.set(heading, setAutoId)
+    assignAutoIds()
+    return () => {
+      autoHeadings.delete(heading)
+      assignAutoIds()
+    }
   }, [id, baseId])
   const headingId = id ?? autoId
   return (

@@ -239,6 +239,31 @@ describe('标题 id 去重与组件值分组（F4 评审 Minor 3、4）', () => 
     expect(headings.map((h) => h.querySelector('a')?.getAttribute('href'))).toEqual(['#参数', '#参数-2', '#参数-3', '#其它-2'])
   })
 
+  it('DocsHeading 后插到已有同名标题之前：按文档顺序整体重算（与构建期同一规则），不出现两个相同的 id；移除后顺延回来（F5 评审 Minor 1）', async () => {
+    function Toggle() {
+      const [early, setEarly] = useState(false)
+      return (
+        <MemoryRouter>
+          <button type="button" onClick={() => setEarly((value) => !value)}>
+            插入或移除
+          </button>
+          {early ? <DocsHeading level={2}>参数</DocsHeading> : null}
+          <DocsHeading level={2}>参数</DocsHeading>
+        </MemoryRouter>
+      )
+    }
+    const screen = await render(<Toggle />)
+    await expect.poll(() => [...document.querySelectorAll('h2')].map((h) => h.id)).toEqual(['参数'])
+    await screen.getByRole('button', { name: '插入或移除' }).click()
+    await expect.poll(() => document.querySelectorAll('h2').length).toBe(2)
+    const headings = [...document.querySelectorAll('h2')]
+    expect(headings.map((h) => h.id)).toEqual(['参数', '参数-2'])
+    expect(headings.map((h) => h.querySelector('a')?.getAttribute('href'))).toEqual(['#参数', '#参数-2'])
+    // 前面那个移除后，剩下的顺延回不带序号的 id
+    await screen.getByRole('button', { name: '插入或移除' }).click()
+    await expect.poll(() => [...document.querySelectorAll('h2')].map((h) => h.id)).toEqual(['参数'])
+  })
+
   it('设计变量组件值页：分组标题的 id 就是 kebab 组件名（不带中文名、规划说明）', async () => {
     await renderAt(['/tokens/component'])
     await expect.poll(() => document.querySelectorAll('[data-docs-article] h2').length, LAZY_WAIT).toBeGreaterThan(2)
