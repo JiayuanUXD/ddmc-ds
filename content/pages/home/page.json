@@ -11,7 +11,6 @@
         "$var": "activeTab"
       },
       "header": "none",
-      "statusBarTheme": "dark",
       "heroImage": {
         "$asset": "home/hero-bg.png"
       },

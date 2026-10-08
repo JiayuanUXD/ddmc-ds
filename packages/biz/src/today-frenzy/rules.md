@@ -6,7 +6,7 @@
 
 当前状态说明与转正缺口（依 P3-R25）：
 - 契约与实现载荷一致性：Track 3 正在规范 `onProductPress` 事件载荷声明；
-- 视觉偏差校正：删除线为 `<s>` 语义标签，颜色恢复 ddds 的 #C0C0C0（`src/components/今日疯抢/今日疯抢.tsx:160`，变量 `today-frenzy.original-price-text`；接手 T8 更正——此前写的「#808080（今日疯抢.tsx:133）」不实，:133 不是划线价，#808080 在 :122、:234 是别的文字），测试 `packages/biz/test/browser/today-frenzy.test.tsx:96`；内联 SVG 箭头已替换为 `<Icon name="Right 2" size={12} />`；
+- 视觉偏差校正：删除线为 `<s>` 语义标签，颜色恢复 ddds 的 #C0C0C0（`src/components/今日疯抢/今日疯抢.tsx:160`，变量 `today-frenzy.original-price-text`；接手 T8 更正——此前写的「#808080（今日疯抢.tsx:133）」不实，:133 不是划线价，#808080 在 :122、:234 是别的文字），测试 `packages/biz/test/browser/today-frenzy.test.tsx:97`；内联 SVG 箭头已替换为 `<Icon name="Right 2" size={12} />`；
 - 证据与行号：已在对照表中补齐精准 ddds 行号引用；
 - 转为 stable 的条件：完成事件载荷一致性校验，归档完整变体与状态截图基准。
 
