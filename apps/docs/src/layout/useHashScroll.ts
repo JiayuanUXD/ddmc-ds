@@ -62,13 +62,14 @@ export function useHashScroll(): void {
       const top = target.getBoundingClientRect().top
       return { top, documentTop: top + window.scrollY, scrollHeight: document.documentElement.scrollHeight }
     }
-    let settleTimer = 0
+    /** 到时就松开：目标出现之前是等它出现的上限 HASH_WAIT_MS（超时就放弃，不报错，停在原处）；定位之后每定位一次重新计 PIN_SETTLE_MS
+     * （版面连续这么久没有再让目标挪位置，就松开）。一个计时器管两段，首屏入口少几十个字节 */
+    let timer = 0
     const place = (target: HTMLElement) => {
       target.scrollIntoView({ block: 'start' })
       placed = measure(target)
-      // 每定位一次就重新计时：版面连续 PIN_SETTLE_MS 没有再让目标挪位置，就松开
-      window.clearTimeout(settleTimer)
-      settleTimer = window.setTimeout(release, PIN_SETTLE_MS)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(release, PIN_SETTLE_MS)
     }
     /** DOM 或尺寸变了：目标第一次出现就滚过去；已经定位过的，目标在文档里挪了位置或页面高度变了就重新定位 */
     const check = () => {
@@ -103,10 +104,7 @@ export function useHashScroll(): void {
     window.addEventListener('scroll', onScroll, { passive: true })
     for (const type of USER_INPUT_EVENTS) window.addEventListener(type, release, { capture: true, passive: true })
     window.addEventListener('blur', release)
-    // 目标一直没出现：最多等 HASH_WAIT_MS，超时就放弃（不报错，停在原处）
-    const timer = window.setTimeout(() => {
-      if (!placed) release()
-    }, HASH_WAIT_MS)
+    timer = window.setTimeout(release, HASH_WAIT_MS)
 
     function release() {
       if (released) return
@@ -118,7 +116,6 @@ export function useHashScroll(): void {
       for (const type of USER_INPUT_EVENTS) window.removeEventListener(type, release, { capture: true })
       window.removeEventListener('blur', release)
       window.clearTimeout(timer)
-      window.clearTimeout(settleTimer)
     }
 
     // 目标已经在页面里：马上滚过去（不等一帧）

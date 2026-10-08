@@ -14,7 +14,6 @@ import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { LoadErrorBoundary } from './layout/LoadErrorBoundary.js'
-import { ROUTE_PATHS } from './layout/routes.js'
 import { SECTIONS } from './layout/sections.js'
 import type { SectionKey } from './layout/sections.js'
 import { Shell } from './layout/Shell.js'
@@ -89,7 +88,7 @@ export function App() {
   return (
     <Routes>
       <Route
-        path={ROUTE_PATHS.home}
+        path="/"
         element={
           <ShellRoute>
             <HomePage />
@@ -97,7 +96,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.tokens}
+        path="/tokens"
         element={
           <ShellRoute>
             <SectionIndex sectionKey="tokens" />
@@ -105,7 +104,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.tokenCategory}
+        path="/tokens/:category"
         element={
           <ShellRoute>
             <TokensPage />
@@ -113,7 +112,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.components}
+        path="/components"
         element={
           <ShellRoute>
             <ComponentsOverview />
@@ -121,7 +120,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.component}
+        path="/components/:name"
         element={
           <ShellRoute>
             <ComponentPage />
@@ -129,7 +128,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.pages}
+        path="/pages"
         element={
           <ShellRoute>
             <PagesOverview />
@@ -137,7 +136,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.page}
+        path="/pages/:id"
         element={
           <ShellRoute>
             <PagePreview />
@@ -145,7 +144,7 @@ export function App() {
         }
       />
       <Route
-        path={ROUTE_PATHS.guides}
+        path="/guides"
         element={
           <ShellRoute>
             <SectionIndex sectionKey="guides" />
@@ -154,7 +153,7 @@ export function App() {
       />
       {/* 指南（方案 §7.2）：正文是 MDX 编译出来的组件，按 slug 按需加载，不进首屏 */}
       <Route
-        path={ROUTE_PATHS.guide}
+        path="/guides/:slug"
         element={
           <ShellRoute>
             <GuidePage />
@@ -164,7 +163,7 @@ export function App() {
       {/* 覆盖率看板（阶段 4–5 修复波 Track 5.5，评审 I5）：总体方案 §7.3 与阶段 5 验收都要求有
           这一栏，此前 App.tsx 只有 4 条路由、查不到覆盖率。 */}
       <Route
-        path={ROUTE_PATHS.coverage}
+        path="/coverage"
         element={
           <ShellRoute>
             <CoveragePage />
