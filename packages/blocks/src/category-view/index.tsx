@@ -101,7 +101,7 @@ function CategoryViewBody({
                   if (next) selectSubCategory(next.id, next.name)
                 }}
                 className={`relative shrink-0 flex w-full items-center justify-center cursor-pointer text-center ${selected ? 'bg-card' : 'bg-transparent'}`}
-                style={{ height: vars.categoryView.sidebarRowHeight }}
+                style={{ height: vars.categoryView.sidebarRowHeight, ...(selected ? { boxShadow: vars.categoryView.sidebarActiveShadow } : {}) }}
               >
                 {selected && (
                   <span

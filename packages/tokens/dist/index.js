@@ -61,6 +61,7 @@ export const vars = {
     "listPaddingTop": "var(--category-header-list-padding-top)"
   },
   "categoryView": {
+    "sidebarActiveShadow": "var(--category-view-sidebar-active-shadow)",
     "sidebarActiveText": "var(--category-view-sidebar-active-text)",
     "sidebarRowHeight": "var(--category-view-sidebar-row-height)",
     "sidebarWidth": "var(--category-view-sidebar-width)",
@@ -1126,6 +1127,13 @@ export const values = {
     "listPaddingTop": "3px"
   },
   "categoryView": {
+    "sidebarActiveShadow": {
+      "color": "rgba(0,0,0,0.38)",
+      "offsetX": "-1px",
+      "offsetY": "5px",
+      "blur": "14px",
+      "spread": "-14px"
+    },
     "sidebarActiveText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
@@ -4090,6 +4098,13 @@ export const values = {
       "listPaddingTop": "3px"
     },
     "categoryView": {
+      "sidebarActiveShadow": {
+        "color": "rgba(0,0,0,0.38)",
+        "offsetX": "-1px",
+        "offsetY": "5px",
+        "blur": "14px",
+        "spread": "-14px"
+      },
       "sidebarActiveText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",

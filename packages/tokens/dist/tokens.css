@@ -41,6 +41,7 @@
   --category-header-list-padding-left: 7px;
   --category-header-list-padding-right: 44px;
   --category-header-list-padding-top: 3px;
+  --category-view-sidebar-active-shadow: -1px 5px 14px -14px rgba(0,0,0,0.38);
   --category-view-sidebar-active-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --category-view-sidebar-row-height: 48px;
   --category-view-sidebar-width: 85px;

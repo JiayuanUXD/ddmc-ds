@@ -11,6 +11,7 @@
 - **屏宽（D-7）**：ddds 组件示例多按 375 宽实现（ddds `DESIGN.md:129` 的画布为 390），本仓库自设计负责人 2026-09-30 决定（D-7）起参考机型为 390×844；与屏宽有关的行（整宽元素、百分比布局）按 390 核对并在结论里注明，数值类取值不受影响。
 - **本任务不改实现**：发现实现与出处不一致只在「结论」写偏差与现状，确属缺陷的另列在任务报告「建议修复」一节，由主会话决定是否处理。
 - **接手整修 A（T16 之前，T14 报告「五、建议修复」第 1–7 条）**：实现按 ddds/Figma 改正后，§3.3、§3.9、§3.10、§4.1–§4.5、§5.13 的对应行改为「一致」并在结论里写明「接手整修 A 由…改正」；§4.4、§4.5 各新增一行（商品图叠色、结算按钮文字）。SoulRecipe 封面字族、CategoryView 侧栏底色（ΔE2000 1.02）仍是偏差；小偏差（ΔE < 2 或 ≤ 2px）按主会话裁定不处理。复核：`t15b-fixes/verify.txt`。
+- **接手 T16**：按整修 A 评审 Minor-1，§4.2 新增一行「选中行阴影」（ddds `分类页.tsx:382`，组件值 `category-view.sidebar-active-shadow`），实现同步补上。复核：`t16-final/verify-table.txt`。
 - **另一个 Figma 文件 key**：多份阶段 1–4 契约的 `figma.file` 写 `An7YbG0EWIpL2ha3r1Wd0B`（交接 §2 写明它是组件库「Design System - Mobile」，`tools/figma/census.config.json` 也登记为 library；T10 修复轮从这个文件取回过 7 个库组件，见 `t10-figma/remote/remote-map.json`）。但这些契约写的节点（如 SoulRecipe `25708:143149`、Faq `25708:143133`）不在 T10 的取数结果里，仓库里只有阶段 0 代理普查以 `fileKey: "proxy:dc"` 记过它们（`governance/census/2026-09-26-proxy-5/sources.json`），**这些节点属于哪个文件未核实**（节点号段 `25708:` 与 `AJikPirZmrpaP59L6Gqhnn` 的两帧相同）。本表不引用这些契约节点，契约也不改。
 
 ## 覆盖范围
@@ -408,6 +409,7 @@
 | 二级分类侧栏宽与底色 | `ddds:src/dev/pages/分类页.tsx:368` | `width: 85, flexShrink: 0, background: '#FAFAFA',` | `category-view.sidebar-width`、`color.bg.page` | 85px、#F5F5F5 | 偏差：宽一致（接手整修 A 新增组件值，侧栏由 ui Tabs 竖排的 124 改为楼层自己实现的 85，保持 `tablist`/`tab`、`aria-selected` 与方向键）；底色 #FAFAFA 按 G5 复用 `color.bg.page` #F5F5F5（ΔE2000 1.02），小偏差不处理。旧表写成「width: 85, bg: #F7F8FA（分类页.tsx:290）」，已改正 |
 | 侧栏行高 | `ddds:src/dev/pages/分类页.tsx:378` | `width: '100%', height: 48,` | `category-view.sidebar-row-height` | 48px | 一致 |
 | 选中行底色 | `ddds:src/dev/pages/分类页.tsx:380` | `background: isSel ? '#fff' : 'transparent',` | `color.bg.card` | #FFFFFF | 一致 |
+| 选中行阴影 | `ddds:src/dev/pages/分类页.tsx:382` | `boxShadow: isSel ? '-1px 5px 14px -14px rgba(0,0,0,0.38)' : 'none',` | `category-view.sidebar-active-shadow` | -1px 5px 14px -14px rgba(0,0,0,0.38) | 一致（接手 T16 补：整修 A 评审 Minor-1 指出这层阴影既没还原也没进表；未选中行无阴影） |
 | 选中标条 | `ddds:src/dev/pages/分类页.tsx:389-390` | `width: 3, height: 24, background: '#00B740',` `borderRadius: '0 2px 2px 0',` | `size.3`、`size.24`、`color.brand.default`、`radius.2` | 3px、24px、#00B740、2px | 一致（接手整修 A 新增：选中行左侧竖直居中，旧表写成 h16 w3，已改正） |
 | 侧栏文字 | `ddds:src/dev/pages/分类页.tsx:394-397` | `fontSize: 12, lineHeight: '14px', fontFamily: FONT,` `color: isSel ? '#00B740' : '#1A1A1A',` `fontWeight: isSel ? 500 : 400,` | `text.standard.12`、`category-view.sidebar-active-text`、`color.brand.default`、`color.text.primary` | 12px/14px/400、12px/14px/500、#00B740、#1A1A1A | 一致（接手整修 A 由 14/16 改为 12/14；选中 500 用组件值 `category-view.sidebar-active-text`） |
 | 三级标签栏 | `ddds:src/dev/pages/分类页.tsx:416-421` | `height: 40, display: 'flex', alignItems: 'center',` `flex: 1, display: 'flex', gap: 6,` `padding: '0 0 0 9px'` | `category-view.sub-tag-bar-height`、`space.6`、`space.9` | 40px、6px、9px | 一致（接手整修 A：栏高 40、标签间距由 2 改为 6） |

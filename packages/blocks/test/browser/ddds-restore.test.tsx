@@ -133,6 +133,17 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     }
   })
 
+  it('选中行淡阴影 -1px 5px 14px -14px rgba(0,0,0,0.38)（:382，T16 补整修 A 评审 Minor-1）；未选中行没有阴影', async () => {
+    const { screen } = await renderBlock('CategoryView')
+    const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
+    const tabs = [...rail.querySelectorAll('[role="tab"]')]
+    expect(tabs.some((tab) => tab.getAttribute('aria-selected') === 'true'), '默认变体有选中行').toBe(true)
+    for (const tab of tabs) {
+      const selected = tab.getAttribute('aria-selected') === 'true'
+      expect(css(tab).boxShadow, tab.textContent ?? '').toBe(selected ? 'rgba(0, 0, 0, 0.38) -1px 5px 14px -14px' : 'none')
+    }
+  })
+
   it('侧栏底色 #FAFAFA（:368）按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()

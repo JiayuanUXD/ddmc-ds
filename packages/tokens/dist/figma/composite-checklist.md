@@ -111,10 +111,11 @@
 | 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
 | 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
 
-## 投影（9 个）
+## 投影（10 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
+| 分类页主视图·二级分类选中行阴影 | -1px 5px 14px -14px rgba(0,0,0,0.38) | category-view/sidebar-active-shadow | 是 |
 | 提单地址·选中页签阴影 | 0px 0px 28px 0px rgba(0,0,0,0.06) | checkout-address-delivery/tab-shadow | 是 |
 | 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
 | 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
