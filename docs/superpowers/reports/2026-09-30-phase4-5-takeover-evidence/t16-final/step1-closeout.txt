@@ -1,0 +1,17 @@
+# T16 Step 1 收口检查（提交 76a3731，2026-10-08 22:03:57 CST）
+## 1. grep -n NOT_YET_FIXED packages/page/test/no-toast-only.test.ts
+2:// 接手 T4 建立时带一份随修复缩短的名单 NOT_YET_FIXED（名单里的页面必须「仍然」有违规），接手 T13 修完最后一个页面 order-detail 后
+grep exit=0（1 = 没有匹配）
+## 2. git diff --name-only fc29499..HEAD -- packages/tokens/src/component 涉及的组名 与 CHECKED_GROUPS
+ad-slot cart-item-group cart-settle-bar category-header category-view checkout-address-delivery checkout-member-card checkout-price-detail home-header icon-grid nav-bar notice-bar order-action-bar order-info-rows order-item order-item-corridor order-reward-entry order-rider-panel primary-template profile-ad-row profile-header profile-order-belt profile-service-grid secondary-template soul-recipe 
+不在 CHECKED_GROUPS 里的组：home-header
+--- home-header 的变化：
+ 1 file changed, 25 deletions(-)
+（文件已删除）
+## 3. node scripts/verify-table.mjs
+合计 422 行（48 节）：PASS 404，MANUAL 18，FAIL 0
+exit=0
+## 4. pnpm governance check --phase 5
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 5
+阶段 5 没有待确认项。
+exit=0
