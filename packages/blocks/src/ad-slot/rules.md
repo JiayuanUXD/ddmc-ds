@@ -10,7 +10,7 @@
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:291`，由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实订单详情页不绑定、不是控件——`packages/page/test/browser/order-detail-page.test.tsx:146`；无处理器守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：有真实广告素材与去向设计；全局对照表重做（接手 T14）；
-- 主体提交：接手 T13 `PENDING`。
+- 主体提交：接手 T13 `ba8d630`。
 
 ## 什么时候用
 

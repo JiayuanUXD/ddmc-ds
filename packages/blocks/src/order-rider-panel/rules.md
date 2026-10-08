@@ -10,7 +10,7 @@
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；防疫结构按 Q9 取 B 不进示例；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:288`、`:289`，由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实订单详情页两个入口打开联系配送员占位浮层、待支付态不显示——`packages/page/test/browser/order-detail-page.test.tsx:129`、`:107`；无处理器守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：联系入口的去向有设计（Q7）；「Check 5」勾图标有切图或进图标库（见下）；全局对照表重做（接手 T14）；
-- 主体提交：接手 T13 `PENDING`。
+- 主体提交：接手 T13 `ba8d630`。
 
 ## 什么时候用
 

@@ -11,7 +11,7 @@
 - (c) 示例：契约变体 3 个（`default`、`white-button`、`with-action`），示例 3 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:273`、`:274`（`closePress`、`actionPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；真实提单页里关闭后真的收起——`packages/page/test/browser/checkout-page.test.tsx:71`；接手 T13 的 `white-button` 变体——`event-payloads.test.tsx:292`、`:293`（`actionPress`、`closePress`），真实订单详情页关闭后收起——`packages/page/test/browser/order-detail-page.test.tsx:178`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认文案处理（见「常见误用」第 1 条）；全局对照表重做（接手 T14）；
-- 主体提交：接手 T12 `f1718a6`；接手 T13（`white-button` 变体）`PENDING`。
+- 主体提交：接手 T12 `f1718a6`；接手 T13（`white-button` 变体）`ba8d630`。
 
 ## 什么时候用
 

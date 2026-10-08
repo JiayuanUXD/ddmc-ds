@@ -10,7 +10,7 @@
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：没有事件；真实订单详情页的位置与 mock 时间自洽——`packages/page/test/browser/order-detail-page.test.tsx:55`、`:81`；
 - 转为 stable 的条件：全局对照表重做（接手 T14）；
-- 主体提交：接手 T13 `PENDING`。
+- 主体提交：接手 T13 `ba8d630`。
 
 ## 什么时候用
 
