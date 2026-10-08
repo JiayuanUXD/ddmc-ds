@@ -9,7 +9,7 @@
 - (a) API：符合。事件 `add`、`cart`、`favorite`、`assistant`，都没有载荷；透传的 AddToCartBar 回调已按 CONVENTIONS §2 改名（`onPress`、`onCartPress`、`onFavoritePress`、`onAssistantPress`，`index.tsx:22`–`:25`，接手 T4）；楼层事件名是页面配置的公开接口，没有改；
 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；视觉全部由 AddToCartBar 负责；
 - (c) 示例：契约变体 2 个（default、out-of-stock），示例 2 个（`bottom-action-bar.demos.tsx:7`、`:12`），一一对应；
-- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:57`–`:60`（`add`、`cart`、`favorite`、`assistant` 各一条），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；另有 `packages/blocks/test/browser/blocks.test.tsx:103`（add）、`:110`（cart）两条点击用例；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:57`–`:60`（`add`、`cart`、`favorite`、`assistant` 各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；另有 `packages/blocks/test/browser/blocks.test.tsx:103`（add）、`:110`（cart）两条点击用例；
 - 转为 stable 的条件：随 AddToCartBar 补逐项对照表。
 
 ## 什么时候用

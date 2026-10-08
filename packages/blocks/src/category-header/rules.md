@@ -6,7 +6,7 @@
 - (a) API：符合。事件 `categorySelect`（载荷 `{ id, label }`）、`searchPress`、`allPress`（无载荷）；
 - (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.13（第 331–333 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行一致、1 行不符（搜索框行的 `分类页.tsx:255` 对不上）。计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-header.demos.tsx:7`）；
-- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:63`–`:65` 三条用例（`categorySelect` 载荷 `{ id: 'meat', label: '肉禽蛋' }`、`searchPress`、`allPress`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:63`–`:65` 三条用例（`categorySelect` 载荷 `{ id: 'meat', label: '肉禽蛋' }`、`searchPress`、`allPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；
 - 转为 stable 的条件：对照表按 ddds 逐行重做（复验收 §4 严重-2：每个组件至少 5 行、每行可复核）。
 
 ## 设计目标

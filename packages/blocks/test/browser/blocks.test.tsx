@@ -497,3 +497,25 @@ describe('PrimaryTemplate：购物车角标（badge，Badge 数据形状）显�
     expect(await cartTabText(undefined)).toBe('购物车')
   })
 })
+
+// 接手 T4 修复轮 1（评审 M-3）：「清空失效商品」按钮用 z-sticky 抬到失效商品行之上（触控热区，见 cart-item-group/index.tsx），
+// 但 CartItemGroup 自己不建层叠上下文时，这个 z-index 会外溢到页面骨架里：沉浸式头部（header: 'immersive'）的状态栏也是 z-sticky，
+// 在 DOM 里更靠前，内容滚到顶部时按钮会画在状态栏上面。这里在楼层前面放一个绝对定位、z-sticky 的遮罩盖住按钮（模拟状态栏），
+// 命中的必须是遮罩——与 ProductCard 用根节点 isolate 把加购按钮的层级关在卡片里是同一个要求（ProductCard.tsx 根节点）。
+describe('CartItemGroup：「清空失效商品」的 z-sticky 关在楼层里，不盖过页面上更早出现的 z-sticky 层（接手 T4 修复轮 1）', () => {
+  it('楼层前面一个盖住按钮的 z-sticky 遮罩：按钮中心命中的是遮罩，不是按钮', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const variant = contracts.find((c) => c.name === 'CartItemGroup')!.variants!.find((v) => v.name === 'with-expired')!
+    const props = blocks.CartItemGroup!.props.parse(variant.props)
+    const screen = await render(
+      <div className="relative">
+        <div data-testid="sticky-overlay" className="absolute inset-0 z-sticky" />
+        {blocks.CartItemGroup!.render(props, demoBlockContext('cart-item-group-isolate'))}
+      </div>,
+    )
+    const button = screen.getByRole('button', { name: '清空失效商品' }).element()
+    const rect = button.getBoundingClientRect()
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+    expect(hit).toBe(screen.getByTestId('sticky-overlay').element())
+  })
+})

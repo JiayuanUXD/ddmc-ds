@@ -10,7 +10,7 @@
 - 契约 `status` 为 `draft`。提交 `f330ac0` 与修复波记录 §4.8 没有写明定为 draft 的理由，以下只列对照 P3-R25 四条、在仓库里能核实的现状；
 - 视觉证据：按 Figma 实测（节点见开头），2 个示例各有一张截图基准；仓库里没有本楼层的逐项对照表（`docs/handoff/2026-09-28-antigravity-handoff.md` §5.4 把这张表作为判定 stable 的依据）；
 - 示例：契约只声明了一个变体 `default`，有同名示例，另有 `long-list`；
-- 测试（接手 T4 更新）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:134`、`:141`（`addToCart` `{ id: 'oi1' }`，用例只留第一件商品，「加购物车」按钮名才唯一；`itemPress` `{ id: 'oi1' }`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）与触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`）都遍历全部变体，另有交接 §5.5 的卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）；截图基准每个示例一张；
+- 测试（接手 T4 更新）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:134`、`:141`（`addToCart` `{ id: 'oi1' }`，用例只留第一件商品，「加购物车」按钮名才唯一；`itemPress` `{ id: 'oi1' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）与触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`）都遍历全部变体，另有交接 §5.5 的卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）；截图基准每个示例一张；
 - 设计变量：用到的 6 个组件值 `order-item.*` 都带 `provisional`，按 P3-R25 这是独立维度，不影响组件状态；
 - 转为 stable 的条件：P3-R25 四条同时满足——API 符合 `packages/ui/CONVENTIONS.md`、视觉对照有证据、示例覆盖全部变体与状态、有点击和键盘测试。
 

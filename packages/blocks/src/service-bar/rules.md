@@ -8,8 +8,8 @@
 - (a) API：符合。事件 `press`（无载荷）；`services[].icon` 是英文键（scale/shield）；
 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`service-bar.demos.tsx:7`）；
-- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:322`（整卡 press）；另有卡片宽度用例 `:251`；键盘测试：无；
-- 转为 stable 的条件：补逐项对照表；补键盘测试。
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:322`（整卡 press）；另有卡片宽度用例 `:251`；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:158`（`press`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次（接手 T4 修复轮 1）；
+- 转为 stable 的条件：补逐项对照表。
 
 ## 什么时候用
 

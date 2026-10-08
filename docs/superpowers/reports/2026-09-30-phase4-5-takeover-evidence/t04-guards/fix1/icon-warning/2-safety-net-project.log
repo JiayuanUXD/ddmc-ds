@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/docs exec vitest run --project icon-safety-net
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 72e9f10 + 工作区改动）
+# 开始：2026-10-08 10:50:11 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs
+
+10:50:13 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+
+ Test Files  1 passed (1)
+      Tests  289 passed (289)
+   Start at  10:50:11
+   Duration  1.85s (transform 0ms, setup 139ms, import 702ms, tests 508ms, environment 0ms)
+
+# 结束：2026-10-08 10:50:13 CST
+exit=0

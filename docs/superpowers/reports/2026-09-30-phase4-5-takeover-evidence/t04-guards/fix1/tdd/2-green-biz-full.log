@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/biz run test
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 72e9f10 + 工作区改动）
+# 开始：2026-10-08 10:52:30 CST
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+
+
+ Test Files  16 passed (16)
+      Tests  372 passed (372)
+   Start at  10:52:30
+   Duration  9.20s (transform 32.28s, setup 5.98s, import 74.15s, tests 7.74s, environment 0ms)
+
+# 结束：2026-10-08 10:52:44 CST
+exit=0

@@ -1,4 +1,6 @@
+import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
+import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { blocks, contracts, demoBlockContext, templateContracts } from '../../src/index.js'
 
@@ -231,6 +233,19 @@ function probesOf(box: Box): Array<[number, number]> {
   })
 }
 
+/** 期望命中盒四角与中心的探针里，没落在宿主自己身上的那些（宿主没挂 hit-area-* 时不探针，两个都返回空）。
+ * 落在页面背景（html/body）上不算被别人抢走：楼层是单独渲染的，热区探出楼层边界时外面就是空白页面，真实页面里那里会有
+ * 别的内容，但不会有"另一个可交互目标"。接手 T4 修复轮 1 从主循环里抽出来，文件末尾钉住两处保证的用例也用它。 */
+function missedProbes(el: Element, m: Measured): { probes: Array<[number, number]>; misses: Array<[number, number]> } {
+  const probes = m.probe ? probesOf(m.box) : []
+  const misses = probes.filter(([x, y]) => {
+    const hit = document.elementFromPoint(x, y)
+    if (hit === document.documentElement || hit === document.body) return false
+    return !hit || !(el === hit || el.contains(hit))
+  })
+  return { probes, misses }
+}
+
 interface Offender {
   tag: string
   label: string
@@ -281,14 +296,7 @@ describe('楼层触控热区：每个可交互目标的真实命中盒都够大�
           if (width < min - 0.5 && !allows('width')) short.push(`宽 ${Math.round(width)}<${min}`)
           if (height < min - 0.5 && !allows('height')) short.push(`高 ${Math.round(height)}<${min}`)
 
-          const probes = m.probe ? probesOf(m.box) : []
-          const misses = probes.filter(([x, y]) => {
-            const hit = document.elementFromPoint(x, y)
-            // 落在页面背景（html/body）上不算被别人抢走：楼层是单独渲染的，热区探出楼层边界时
-            // 外面就是空白页面，真实页面里那里会有别的内容，但不会有"另一个可交互目标"。
-            if (hit === document.documentElement || hit === document.body) return false
-            return !hit || !(el === hit || el.contains(hit))
-          })
+          const { misses } = missedProbes(el, m)
           const allowedMisses = matching.reduce((max, e) => Math.max(max, e.allowMisses ?? 0), 0)
           if (!m.staticHost && short.length === 0 && misses.length <= allowedMisses) continue
 
@@ -319,5 +327,37 @@ describe('楼层触控热区：每个可交互目标的真实命中盒都够大�
         ).toEqual([])
       })
     }
+  }
+})
+
+// 接手 T4 修复轮 1（评审 M-4）：例外按楼层生效、不分变体——CheckoutAddressDelivery 那条（allowMisses 2）只有未填地址（empty-address）
+// 需要，却同样放宽了 default 变体的地址行；OrderActionBar 的 '*' 也盖住了扩到 44×44 的「更多」。例外表不改（改表要同步治理种子并重新
+// 入账），改由下面几条把两份 rules.md 写的保证钉住：这些目标挂着 hit-area-*，5 个探针都在视口内，而且一个都不落在别处。
+// 视口取参考机型（layout.screen），与 rules.md 里写的实测一致。
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+
+describe('例外放宽不到的目标：5 个探针都落在自己身上（接手 T4 修复轮 1）', () => {
+  async function missesOf(block: string, variant: string, name: string): Promise<Array<[number, number]>> {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const contract = blockContracts.find((c) => c.name === block)!
+    const props = blocks[block]!.props.parse(contract.variants!.find((v) => v.name === variant)!.props)
+    const screen = await render(blocks[block]!.render(props, demoBlockContext(`${block}-${variant}-pinned`)))
+    const el = screen.getByRole('button', { name }).element()
+    el.scrollIntoView({ block: 'center', inline: 'nearest' })
+    const m = measure(el)
+    expect(m.probe, `前提：「${name}」挂了 hit-area-*，探针才有意义`).toBe(true)
+    const { probes, misses } = missedProbes(el, m)
+    expect(probes.length, '前提：5 个探针都在视口内').toBe(5)
+    return misses
+  }
+
+  it('CheckoutAddressDelivery／default：有地址时地址行的探针没有一个落在别处（例外的 allowMisses 2 只为 empty-address 登记）', async () => {
+    expect(await missesOf('CheckoutAddressDelivery', 'default', '选择收货地址')).toEqual([])
+  })
+
+  for (const variant of ['pending-sort', 'in-transit']) {
+    it(`OrderActionBar／${variant}：「更多」（hit-area-min，44×44）的探针没有一个落在别处（'*' 例外用不着放宽它）`, async () => {
+      expect(await missesOf('OrderActionBar', variant, '更多')).toEqual([])
+    })
   }
 })

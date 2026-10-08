@@ -8,8 +8,8 @@
 - (a) API：符合。事件 `anchorPress`（载荷 `{ anchor }`）、`careGuidePress`（无载荷），英文驼峰；没有中文枚举值；
 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」列了两处简化（压暗渐变合并、选中锚点胶囊）；
 - (c) 示例：契约变体 2 个（default、minimal），示例 2 个（`product-gallery.demos.tsx:9`、`:23`），一一对应；
-- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:160`（anchorPress 载荷）、`:174`（careGuidePress）；键盘测试：无；
-- 转为 stable 的条件：补逐项对照表；补键盘测试。
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:160`（anchorPress 载荷）、`:174`（careGuidePress）；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:151`、`:152`（`anchorPress` `{ anchor: '视频' }`、`careGuidePress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4 修复轮 1）；
+- 转为 stable 的条件：补逐项对照表。
 
 ## 什么时候用
 

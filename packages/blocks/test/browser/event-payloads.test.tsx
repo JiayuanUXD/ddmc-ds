@@ -26,8 +26,8 @@ interface PayloadCase {
 }
 
 export const COVERED_BLOCKS: readonly string[] = [
-  // 接手 T4 另加：BottomActionBar 透传的 AddToCartBar 回调本任务按 CONVENTIONS §2 改了名，把它的四个事件也钉住
-  'BottomActionBar',
+  // 接手 T4 另加 BottomActionBar（它透传的 AddToCartBar 回调本任务改了名）；修复轮 1（评审 I-1）再加本任务改过交互元素的六个楼层——写在同一行，不挪动下面各行（各 rules.md 按行号引用）
+  'BottomActionBar', 'ProductGallery', 'ProductSummary', 'PromoBar', 'ServiceBar', 'ReviewArea', 'IngredientNutrition',
   'CategoryHeader',
   'CategoryView',
   'CartHeader',
@@ -145,6 +145,27 @@ const CASES: PayloadCase[] = [
   { block: 'OrderItemCorridor', target: { role: 'button', name: '尽快送达（预计 18:30）' }, event: 'deliveryPress' },
   { block: 'OrderItemCorridor', target: { role: 'button', name: '查看崇明生态草莓' }, event: 'itemPress', payload: { id: 'c1' } },
   { block: 'OrderItemCorridor', target: { role: 'button', name: '共 4 件' }, event: 'morePress', payload: { count: 4 } },
+
+  // 以下是修复轮 1（评审 I-1）补的六个楼层，接在末尾，不挪动上面各条的行号
+  // ProductGallery（变体 default：锚点「图片」选中、「视频」未选中，有养护手册）
+  { block: 'ProductGallery', target: { role: 'button', name: '视频' }, event: 'anchorPress', payload: { anchor: '视频' } },
+  { block: 'ProductGallery', target: { role: 'button', name: '养护手册' }, event: 'careGuidePress' },
+  // ProductSummary（变体 default：腰封「有机汇」，两个关联规格、第一个选中）
+  { block: 'ProductSummary', target: { role: 'button', name: '有机汇' }, event: 'beltPress' },
+  { block: 'ProductSummary', target: { role: 'button', name: '元气绿洲0蔗糖红豆薏米水 680g/杯' }, event: 'specPress', payload: { spec: '元气绿洲0蔗糖红豆薏米水 680g/杯' } },
+  // PromoBar、ServiceBar：整卡一个按钮，按卡里的一段文字找
+  { block: 'PromoBar', target: { role: 'button', name: '第2件立享7.5折' }, event: 'press' },
+  { block: 'ServiceBar', target: { role: 'button', name: '最快明日13:00-13:30送达' }, event: 'press' },
+  // ReviewArea（变体 default）。精选评价卡是 role="button" 的 div，名称取自卡里全部文字（含「点赞」），所以点赞按钮要整名匹配
+  { block: 'ReviewArea', target: { role: 'button', name: '近1个月好评率' }, event: 'headerPress' },
+  { block: 'ReviewArea', target: { role: 'button', name: '分量足' }, event: 'tagPress', payload: { tag: '分量足' } },
+  { block: 'ReviewArea', target: { role: 'button', name: '白萝卜非常新鲜' }, event: 'reviewPress', payload: { nickname: '叮咚优质买家' } },
+  { block: 'ReviewArea', target: { role: 'button', name: /^点赞$/ }, event: 'like', payload: { nickname: '叮咚优质买家' } },
+  // IngredientNutrition（变体 default：每100g / 每份，高亮配料「干酵母」）
+  { block: 'IngredientNutrition', target: { role: 'button', name: '每份' }, event: 'specChange', payload: { spec: '每份' } },
+  { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
+  { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
+  { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
 ]
 
 function contractOf(name: string) {

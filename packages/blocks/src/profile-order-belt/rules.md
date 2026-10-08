@@ -3,10 +3,10 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
-- (a) API：符合。订单状态入口的角标 `items[].badge` 用 Badge 的数据形状（`badgeDataSchema`，CONVENTIONS §7；`profile-order-belt.contract.ts:9`，接手 T4 由 number 改过来，示例与页面 mock `content/mocks/profile.json` 同步改为 `{ "count": n }`）。事件 `orderStatusPress`（`{ key, label }`）、`allOrdersPress`（无载荷）符合；
+- (a) API：符合。订单状态入口的角标 `items[].badge` 用 Badge 的数据形状（`badgeDataSchema`，CONVENTIONS §7；`profile-order-belt.contract.ts:9`，接手 T4 由 number 改过来，示例与页面 mock `content/mocks/profile.json` 同步改为 `{ "count": n }`，提交 `eb98340`）。事件 `orderStatusPress`（`{ key, label }`）、`allOrdersPress`（无载荷）符合；
 - (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.19（第 402–403 行）2 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：2 行都不符（`我的.tsx:160`、`:155`）；
 - (c) 示例：契约变体 2 个（default、empty-badge），示例 2 个（`profile-order-belt.demos.tsx:7`、`:28`），一一对应；
-- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:108`、`:109`（`orderStatusPress` `{ key: 'unshipped', label: '待发货' }`、`allOrdersPress`），由同文件「真实点击 → 事件与载荷」（`:200`）与「键盘触发」（`:210`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；角标形状——`packages/blocks/test/blocks.test.tsx:914`、`:920`（接受 Badge 数据、拒绝裸数字；数字与文字角标都能显示、count 为 0 不显示）；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:108`、`:109`（`orderStatusPress` `{ key: 'unshipped', label: '待发货' }`、`allOrdersPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；角标形状——`packages/blocks/test/blocks.test.tsx:914`、`:920`（接受 Badge 数据、拒绝裸数字；数字与文字角标都能显示、count 为 0 不显示）；
 - 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）。
 
 ## 1. 结构与排版
