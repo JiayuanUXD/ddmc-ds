@@ -7,22 +7,56 @@
   "template": {
     "type": "secondary",
     "props": {
-      "header": "standard",
+      "header": "immersive",
       "title": "确认订单",
+      "titleSize": "large",
+      "headerBackdrop": true,
       "showCart": false,
       "showShare": false
     },
     "on": {
       "back": [
         {
-          "action": "toast",
-          "text": "返回上一页"
+          "action": "navigate",
+          "to": "cart"
         }
       ]
     }
   },
+  "vars": {
+    "noticeVisible": true,
+    "greenCardChecked": true,
+    "useBalance": true
+  },
   "slots": {
     "content": [
+      {
+        "id": "pageNotice",
+        "type": "PageNotice",
+        "props": {
+          "type": {
+            "$mock": "checkout.notice.type"
+          },
+          "iconName": {
+            "$mock": "checkout.notice.iconName"
+          },
+          "text": {
+            "$mock": "checkout.notice.text"
+          },
+          "visible": {
+            "$var": "noticeVisible"
+          }
+        },
+        "on": {
+          "closePress": [
+            {
+              "action": "set",
+              "var": "noticeVisible",
+              "value": false
+            }
+          ]
+        }
+      },
       {
         "id": "checkoutAddressDelivery",
         "type": "CheckoutAddressDelivery",
@@ -34,12 +68,6 @@
             {
               "action": "openOverlay",
               "overlay": "addressSelector"
-            }
-          ],
-          "deliveryTimePress": [
-            {
-              "action": "openOverlay",
-              "overlay": "deliveryTime"
             }
           ]
         }
@@ -53,29 +81,89 @@
         "on": {
           "deliveryPress": [
             {
-              "action": "toast",
-              "text": "打开选择配送时段浮层"
+              "action": "openOverlay",
+              "overlay": "deliveryTime"
             }
           ],
           "itemPress": [
             {
-              "action": "toast",
-              "text": "查看商品详情"
+              "action": "navigate",
+              "to": "product-detail"
             }
           ],
           "morePress": [
             {
-              "action": "toast",
-              "text": "查看全部商品"
+              "action": "navigate",
+              "to": "提单商品清单"
             }
           ]
         }
       },
       {
-        "id": "priceEstimate",
-        "type": "PriceEstimate",
+        "id": "checkoutMemberCard",
+        "type": "CheckoutMemberCard",
         "props": {
-          "$mock": "checkout.priceEstimate"
+          "badgeText": {
+            "$mock": "checkout.memberCard.badgeText"
+          },
+          "title": {
+            "$mock": "checkout.memberCard.title"
+          },
+          "price": {
+            "$mock": "checkout.memberCard.price"
+          },
+          "originalPrice": {
+            "$mock": "checkout.memberCard.originalPrice"
+          },
+          "note": {
+            "$mock": "checkout.memberCard.note"
+          },
+          "noteHighlight": {
+            "$mock": "checkout.memberCard.noteHighlight"
+          },
+          "checked": {
+            "$var": "greenCardChecked"
+          }
+        },
+        "on": {
+          "checkChange": [
+            {
+              "action": "set",
+              "var": "greenCardChecked",
+              "value": {
+                "$event": "checked"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "checkoutPriceDetail",
+        "type": "CheckoutPriceDetail",
+        "props": {
+          "rows": {
+            "$mock": "checkout.priceDetail.rows"
+          },
+          "balance": {
+            "$mock": "checkout.priceDetail.balance"
+          },
+          "subtotal": {
+            "$mock": "checkout.priceDetail.subtotal"
+          },
+          "balanceChecked": {
+            "$var": "useBalance"
+          }
+        },
+        "on": {
+          "balanceChange": [
+            {
+              "action": "set",
+              "var": "useBalance",
+              "value": {
+                "$event": "checked"
+              }
+            }
+          ]
         }
       }
     ],
@@ -89,29 +177,13 @@
         "on": {
           "payPress": [
             {
-              "action": "toast",
-              "text": "正在发起支付..."
-            }
-          ],
-          "detailPress": [
-            {
-              "action": "toast",
-              "text": "查看优惠明细"
+              "action": "navigate",
+              "to": "order-detail"
             }
           ]
         }
       }
     ]
-  },
-  "states": {
-    "no-address": {
-      "label": "未选收货地址",
-      "patch": {
-        "checkoutAddressDelivery": {
-          "$mock": "checkout.addressEmpty"
-        }
-      }
-    }
   },
   "overlays": {
     "addressSelector": {

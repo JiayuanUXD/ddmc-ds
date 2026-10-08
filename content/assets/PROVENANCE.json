@@ -139,6 +139,11 @@
     "renderedAt": "src/dev/pages/分类页.tsx:69",
     "subject": null
   },
+  "checkout/product-yuanqi-qipaoshui.png": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;4470:134375;2760:5088",
+    "renderedAt": null,
+    "subject": "元气森林气泡水"
+  },
   "goods/信息流商品图/1.png": {
     "source": "src/dev/assets/商品图/信息流商品图/1.png",
     "renderedAt": "src/dev/pages/首页.tsx:90；src/dev/pages/分类页.tsx:97",

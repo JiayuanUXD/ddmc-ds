@@ -2,37 +2,20 @@ import type { Demo } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { checkoutAddressDeliveryBlock } from './index.js'
 
+// 接手 T12：示例与契约变体一一同名、props 相同（default＝提单页帧 25720:188907）
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '已有收货地址',
-    render: () => {
-      const ctx = demoBlockContext('checkout-address-demo-default')
-      return checkoutAddressDeliveryBlock.render(
-        {
-          name: '张先生',
-          phone: '138****8888',
-          tag: '家',
-          address: '上海市长宁区金钟路968号凌空SOHO 1号楼 502室',
-          deliveryTime: '今天 18:30-19:00 送达',
-          deliveryType: '叮咚专送',
-        },
-        ctx,
-      )
-    },
-  },
-  {
-    name: 'empty-address',
-    label: '未填写收货地址',
-    render: () => {
-      const ctx = demoBlockContext('checkout-address-demo-empty')
-      return checkoutAddressDeliveryBlock.render(
-        {
-          deliveryTime: '最快29分钟送达',
-          deliveryType: '叮咚专送',
-        },
-        ctx,
-      )
-    },
+    label: '提单页帧（25720:188907）',
+    render: () =>
+      checkoutAddressDeliveryBlock.render(
+        checkoutAddressDeliveryBlock.props.parse({
+          address: '上海市浦东新区鑫智慧企业园2号楼11',
+          contact: '叮小咚  16660654099',
+          distanceTip: { tag: '温馨提示', text: '所选地址距离您300m以上，请仔细核对', highlight: '300m' },
+          remark: '联系不上我时放家门口；到了不要敲门',
+        }),
+        demoBlockContext('checkout-address-delivery-demo-default'),
+      ),
   },
 ]

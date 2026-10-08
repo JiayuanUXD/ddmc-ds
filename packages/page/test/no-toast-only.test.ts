@@ -14,7 +14,7 @@ import type { Action, BlockEntry, PageConfig } from '../src/schema.js'
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
 
-const NOT_YET_FIXED: Record<string, string> = { checkout: 'T12', 'order-detail': 'T13' } // 接手 T9 修完 profile，已从名单删除
+const NOT_YET_FIXED: Record<string, string> = { 'order-detail': 'T13' } // 接手 T9 修完 profile、接手 T12 修完 checkout，已从名单删除
 
 function toastOnlyBindings(config: PageConfig): string[] {
   const out: string[] = []

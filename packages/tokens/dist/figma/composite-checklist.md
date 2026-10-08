@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（94 个）
+## 文字样式（97 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -13,6 +13,8 @@
 | 徽标·文字样式-大 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-large | 是 |
 | 徽标·文字样式-小 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-small | 是 |
 | 按钮·文字·中号 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | button/label-md | 是 |
+| 绿卡会员·角条文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | checkout-member-card/badge-label | 是 |
+| 价格明细·小计金额 | 700 22px/20px DdmcSans, 'PingFang SC', sans-serif | checkout-price-detail/subtotal-amount | 是 |
 | 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
 | 优惠券卡片·剩余提示文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/hint-text | 是 |
 | 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
@@ -35,6 +37,7 @@
 | 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
 | 标题栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |
+| 标题栏·大号标题 | 600 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/title-large | 是 |
 | NoticeBar·CTA 按钮文案 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/action-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
 | 价格文字标签·文字风格文案 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price-text-tag/label-text | 是 |
@@ -103,10 +106,11 @@
 | 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
 | 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
 
-## 投影（8 个）
+## 投影（9 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
+| 提单地址·选中页签阴影 | 0px 0px 28px 0px rgba(0,0,0,0.06) | checkout-address-delivery/tab-shadow | 是 |
 | 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
 | 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
 | 阴影·1级 | 0px 2px 8px 0px rgba(0,0,0,0.08) | shadow/level-1 | 是 |
@@ -116,12 +120,13 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（41 个）
+## 渐变（43 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
+| 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |
 | 优惠券卡片·立即膨胀按钮背景渐变 | linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%) | coupon-card/expand-bg | 是 |
 | 优惠券卡片·会员券左侧背景渐变 | linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%) | coupon-card/member-bg | 是 |
@@ -156,6 +161,7 @@
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |
 | 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
+| 二级页·渐变页头背景 | linear-gradient(180deg, #00B740 62%, #F5F5F5 98%) | secondary-template/header-backdrop | 是 |
 | 灵魂菜谱·封面底部压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%) | soul-recipe/cover-dim-gradient | 是 |
 | 灵魂菜谱·灵魂食材条渐变底 | linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%) | soul-recipe/ingredient-bar-gradient | 是 |
 | 标题前标签·新品渐变 | linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%) | title-tag/gradient/new | 是 |

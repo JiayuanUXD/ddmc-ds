@@ -1,0 +1,107 @@
+{
+  "checkout-member-card": {
+    "bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#F9FFFA",
+          "position": 0
+        },
+        {
+          "color": "#EFFFF1",
+          "position": 0.502
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·卡片底色",
+          "provisional": true,
+          "angle": 103.31
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930（「绿卡会员」）GRADIENT_LINEAR #FFFFFF 18% → #EFFFF1 100%，渐变把手 (-0.5,0.48)→(0.45,1.58)，原值 #FFFFFF@18% / #EFFFF1@100%。在 372×76 的框里换算：方向 103.31°，Figma 的 18% 与 100% 落在 CSS 渐变线的 −28.26% 与 50.21%；CSS 0% 处的颜色按线性插值预先算成 #F9FFFA（白往 #EFFFF1 走了 36%），50.21% 之后保持 #EFFFF1（近似，CSS 渐变线长度与 Figma 把手不完全相同）"
+    },
+    "stroke-top": {
+      "$type": "color",
+      "$value": "rgba(21,130,55,0.75)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·上层内描边",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930 第二层描边 #158237、不透明度 0.75、1px 内侧，原值 #158237@0.75（Figma 的描边数组后一项画在上面）"
+    },
+    "stroke-bottom": {
+      "$type": "color",
+      "$value": "rgba(60,185,99,0.1)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·下层内描边",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930 第一层描边 #3CB963、不透明度 0.1、1px 内侧，原值 #3CB963@0.1"
+    },
+    "badge-bg": {
+      "$type": "color",
+      "$value": "#FFF2DB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·左上角条底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188932（「左上logo」152×20，圆角 12/0/12/0）填充 #FFF2DB，原值 #FFF2DB"
+    },
+    "badge-text": {
+      "$type": "color",
+      "$value": "#018751",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·角条文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188936（「续费绿卡会员享优惠」12/14/500）填充 #018751，原值 #018751"
+    },
+    "muted-text": {
+      "$type": "color",
+      "$value": "#889A8E",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·划线价与说明文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188943（划线价「￥380」）、25720:188946（说明文字分段色）、I25720:188947;1041:23561（问号图标描边）都是 #889A8E，原值 #889A8E"
+    },
+    "badge-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·角条文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188936（「续费绿卡会员享优惠」）12/14/500 PingFang SC，原值 12/14/500；语义文字样式没有 12 号 500 字重的 PingFang 档（text.price.12-medium 是 DdmcSans 价格字体）"
+    },
+    "logo-width": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·绿卡 logo 宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188933（「绿卡logo」组，切图同名）38×20，原值 38；写明宽度，图片加载前角条也是 152 宽，不随图片加载跳动"
+    }
+  }
+}

@@ -19,6 +19,8 @@ const AUTHORIZED_IDS: Record<string, string> = {
   '5:component.profileMemberStatesWithoutSource': 'Q4 取 A（接手 T3）',
   '5:rules.p3r9Residual': 'Q5：主会话依据授权裁定取 A′（接手 T3 修复轮 1）',
   '5:rules.orderBlocksRulesDraft': 'Q6 确认：三份订单楼层 rules.md 按 Figma 重做后改写，接手 T11 评审通过后由主会话入账',
+  '5:rules.orderPagesStatesSource': 'Q7 取 C（提单页部分；帧里推不出的状态删除）：设计负责人授权按推荐执行（2026-09-30），接手 T12 按 T12 补充裁定 1 入账',
+  '5:rules.navBarHeightConflict': 'Q10 取 A（NavBar 保持 42，提单页写明 2px 偏差）：设计负责人授权按推荐执行（2026-09-30），接手 T12 按 T12 补充裁定 1 入账',
   '2:exception.insufficient-attribution-evidence': 'Q5 A′ 的执行：整条例外仍为 accepted，只改决定人标注（接手 T3 修复轮 1）',
 }
 

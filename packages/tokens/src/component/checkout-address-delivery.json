@@ -1,0 +1,76 @@
+{
+  "checkout-address-delivery": {
+    "tab-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.06)",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "28px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·选中页签阴影",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188909（页签「送货上门」选中块）DROP_SHADOW x 0、y 0、模糊 28、扩展 0、#000000@0.06，原值 0 0 28 0 #000000@0.06；异形连接里的 25720:188914 同值"
+    },
+    "tab-connector-width": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·页签异形连接宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188911（页签「异形左」组，切图同名）50×36，原值 50"
+    },
+    "arrow-width": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·右箭头宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188922;946:13140、25720:188928（组件 19516:58222「Right-居右」实例）7×16，原值 7；图标库没有这个窄箭头，按 T10 切图还原"
+    },
+    "tip-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·距离提示文案色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188923;918:13185（「地址距离提示」实例的提示文案，组件 5702:192106「50m<M<100m」）填充 #333333，原值 #333333；语义层没有这个灰"
+    },
+    "tip-tag-bg": {
+      "$type": "color",
+      "$value": "#FFE9EA",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·温馨提示标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188923;918:13183（「温馨提示标签」）填充 #FFE9EA，原值 #FFE9EA；与 notification.tag-bg-important 同值，但由本楼层自己持有，不跨组件引用"
+    },
+    "remark-border": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·收货备注上边线",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188924（「收货备注」行）上边线 0.5 #EBEBEB 内侧，原值 #EBEBEB；与 stepper.cell-border 同值，由本楼层自己持有"
+    }
+  }
+}

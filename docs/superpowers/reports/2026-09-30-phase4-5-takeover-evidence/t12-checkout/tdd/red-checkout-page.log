@@ -1,0 +1,675 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/checkout-page.test.tsx (11 tests | 10 failed) 19105ms
+     × 楼层顺序等于帧里的模块顺序：PageNotice、CheckoutAddressDelivery、OrderItemCorridor、CheckoutMemberCard、CheckoutPriceDetail + 底部 CheckoutPayBar 127ms
+     × 头部：浅色状态栏、白色返回箭头与白色标题「确认订单」，背后是渐变背景（含 #00B740） 83ms
+     × 点「尽快送达（预计18:30）」→ 打开配送时段占位浮层 1187ms
+     × 绿卡会员的勾选是 checkbox，点击后 aria-checked 真的切换（页面变量 greenCardChecked） 110ms
+     × 余额开关点击后真的切换（页面变量 useBalance） 100ms
+     × 通知条关闭后真的不显示（页面变量 noticeVisible） 14967ms
+     × 「立即支付」→ navigate order-detail（提示「将跳转到 order-detail」） 1137ms
+     × 返回 → navigate cart；点商品图 → navigate product-detail 1162ms
+     × 「站点自提」页签没有内容设计（Q7 取 C）：渲染但不绑定，不是可交互控件 99ms
+     × 页面没有命名状态（帧只有一个默认态，删除没有设计来源的「未选收货地址」，Q7 取 C） 77ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 楼层顺序等于帧里的模块顺序：PageNotice、CheckoutAddressDelivery、OrderItemCorridor、CheckoutMemberCard、CheckoutPriceDetail + 底部 CheckoutPayBar
+AssertionError: expected [ 'CheckoutAddressDelivery', …(2) ] to deeply equal [ 'PageNotice', …(4) ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895------------------PageNotice-CheckoutAddressDelivery-OrderItemCorridor-CheckoutMemberCard-CheckoutPriceDetail------CheckoutPayBar-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "PageNotice",[39m
+[2m    "CheckoutAddressDelivery",[22m
+[2m    "OrderItemCorridor",[22m
+[32m-   "CheckoutMemberCard",[39m
+[32m-   "CheckoutPriceDetail",[39m
+[31m+   "PriceEstimate",[39m
+[2m  ][22m
+
+ ❯ test/browser/checkout-page.test.tsx:21:42
+     19|   it('楼层顺序等于帧里的模块顺序：PageNotice、CheckoutAddressDelivery、OrderItemCorrid…
+     20|     const screen = await renderRealPage('checkout')
+     21|     expect(blockOrder(screen, 'content')).toEqual(['PageNotice', 'Chec…
+       |                                          ^
+     22|     expect(blockOrder(screen, 'footer')).toEqual(['CheckoutPayBar'])
+     23|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 头部：浅色状态栏、白色返回箭头与白色标题「确认订单」，背后是渐变背景（含 #00B740）
+AssertionError: 浅色状态栏（白字）: expected 'rgb(26, 26, 26)' to be 'rgb(255, 255, 255)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895------------------------------------------00B740--1.png
+
+Expected: [32m"rgb(2[7m55[27m, 2[7m55[27m, 2[7m55[27m)"[39m
+Received: [31m"rgb(2[7m6[27m, 2[7m6[27m, 2[7m6[27m)"[39m
+
+ ❯ test/browser/checkout-page.test.tsx:28:60
+     26|     const screen = await renderRealPage('checkout')
+     27|     const statusTime = screen.container.querySelector('[data-ddmc-comp…
+     28|     expect(getComputedStyle(statusTime).color, '浅色状态栏（白字）').toBe('rgb(…
+       |                                                            ^
+     29|     const title = screen.getByText('确认订单', { exact: true }).element()
+     30|     expect(getComputedStyle(title).color).toBe('rgb(255, 255, 255)')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 点「尽快送达（预计18:30）」→ 打开配送时段占位浮层
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895-------------18-30---------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/checkout-page.test.tsx:42:68
+     40|     const screen = await renderRealPage('checkout')
+     41|     await screen.getByRole('button', { name: '尽快送达（预计18:30）' }).click()
+     42|     await expect.poll(() => bodyText(screen).includes('占位：选择配送时段')).to…
+       |                                                                    ^
+     43|   })
+     44|
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/checkout-page.test.tsx:42:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 绿卡会员的勾选是 checkbox，点击后 aria-checked 真的切换（页面变量 greenCardChecked）
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('checkbox', { name: '勾选续费绿卡会员' })
+
+[36m<body[39m
+  [33mclass[39m=[32m""[39m
+[36m>[39m
+  [0m
+  
+
+[0m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"secondary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full items-center justify-between bg-card"[39m
+            [33mdata-ddmc-component[39m=[32m"NavBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center overflow-hidden"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center justify-end gap-18 px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 overflow-x-hidden overflow-y-auto"[39m
+          [33mstyle[39m=[32m"scrollbar-width: none; overflow-y: auto;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutAddressDelivery"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutAddressDelivery"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col bg-card rounded-card"[39m
+              [33mstyle[39m=[32m"margin-left: var(--space-9); margin-right: var(--space-9); margin-top: var(--space-8); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-10); padding-bottom: var(--space-10); gap: var(--space-10);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"OrderItemCorridor"[39m
+            [33mdata-ddmc-block-id[39m=[32m"orderItemCorridor"[39m
+            [33mdata-ddmc-version[39m=[32m"2.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"margin: var(--space-page-gutter) var(--space-page-gutter) 0;"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"PriceEstimate"[39m
+            [33mdata-ddmc-block-id[39m=[32m"priceEstimate"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"px-page-gutter pb-page-gutter"[39m
+            [36m>[39m
+              [36m<p[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutPayBar"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutPayBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-full bg-card border-t border-subtle flex items-center justify-between"[39m
+              [33mstyle[39m=[32m"min-height: var(--size-44); padding-top: var(--space-6); padding-bottom: var(--space-6); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+          [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+          [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h-5 rounded-full"[39m
+            [33mstyle[39m=[32m"width: var(--home-indicator-bar-width); background: var(--home-indicator-bar-color-light);"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895-------------checkbox-----aria-checked-----------greenCardChecked--1.png
+
+ ❯ test/browser/checkout-page.test.tsx:54:15
+     52|     const screen = await renderRealPage('checkout')
+     53|     const box = screen.getByRole('checkbox', { name: '勾选续费绿卡会员' })
+     54|     expect(box.element().getAttribute('aria-checked')).toBe('true')
+       |               ^
+     55|     await box.click()
+     56|     await expect.element(box).toHaveAttribute('aria-checked', 'false')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 余额开关点击后真的切换（页面变量 useBalance）
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('switch', { name: '用通用余额抵扣' })
+
+[36m<body[39m
+  [33mclass[39m=[32m""[39m
+[36m>[39m
+  [0m
+  
+
+[0m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"secondary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full items-center justify-between bg-card"[39m
+            [33mdata-ddmc-component[39m=[32m"NavBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center overflow-hidden"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center justify-end gap-18 px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 overflow-x-hidden overflow-y-auto"[39m
+          [33mstyle[39m=[32m"scrollbar-width: none; overflow-y: auto;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutAddressDelivery"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutAddressDelivery"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col bg-card rounded-card"[39m
+              [33mstyle[39m=[32m"margin-left: var(--space-9); margin-right: var(--space-9); margin-top: var(--space-8); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-10); padding-bottom: var(--space-10); gap: var(--space-10);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"OrderItemCorridor"[39m
+            [33mdata-ddmc-block-id[39m=[32m"orderItemCorridor"[39m
+            [33mdata-ddmc-version[39m=[32m"2.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"margin: var(--space-page-gutter) var(--space-page-gutter) 0;"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"PriceEstimate"[39m
+            [33mdata-ddmc-block-id[39m=[32m"priceEstimate"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"px-page-gutter pb-page-gutter"[39m
+            [36m>[39m
+              [36m<p[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutPayBar"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutPayBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-full bg-card border-t border-subtle flex items-center justify-between"[39m
+              [33mstyle[39m=[32m"min-height: var(--size-44); padding-top: var(--space-6); padding-bottom: var(--space-6); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+          [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+          [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h-5 rounded-full"[39m
+            [33mstyle[39m=[32m"width: var(--home-indicator-bar-width); background: var(--home-indicator-bar-color-light);"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895---------------------useBalance--1.png
+
+ ❯ test/browser/checkout-page.test.tsx:64:18
+     62|     const screen = await renderRealPage('checkout')
+     63|     const toggle = screen.getByRole('switch', { name: '用通用余额抵扣' })
+     64|     expect(toggle.element().getAttribute('aria-checked')).toBe('true')
+       |                  ^
+     65|     await toggle.click()
+     66|     await expect.element(toggle).toHaveAttribute('aria-checked', 'fals…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 通知条关闭后真的不显示（页面变量 noticeVisible）
+TimeoutError: locator.click: Timeout 14892ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '关闭通知' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895---------------------noticeVisible--1.png
+
+ ❯ test/browser/checkout-page.test.tsx:71:55
+     69|   it('通知条关闭后真的不显示（页面变量 noticeVisible）', async () => {
+     70|     const screen = await renderRealPage('checkout')
+     71|     await screen.getByRole('button', { name: '关闭通知' }).click()
+       |                                                       ^
+     72|     await expect.poll(() => screen.container.querySelector('[data-ddmc…
+     73|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 「立即支付」→ navigate order-detail（提示「将跳转到 order-detail」）
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895------------navigate-order-detail---------order-detail---1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/checkout-page.test.tsx:78:76
+     76|     const screen = await renderRealPage('checkout')
+     77|     await screen.getByRole('button', { name: '立即支付' }).click()
+     78|     await expect.poll(() => bodyText(screen).includes('将跳转到 order-deta…
+       |                                                                            ^
+     79|   })
+     80|
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/checkout-page.test.tsx:78:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 返回 → navigate cart；点商品图 → navigate product-detail
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895---------navigate-cart--------navigate-product-detail-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/checkout-page.test.tsx:84:68
+     82|     const screen = await renderRealPage('checkout')
+     83|     await screen.getByRole('button', { name: '返回' }).click()
+     84|     await expect.poll(() => bodyText(screen).includes('将跳转到 cart')).to…
+       |                                                                    ^
+     85|     await screen.getByRole('button', { name: '查看元气森林气泡水' }).first().cl…
+     86|     await expect.poll(() => bodyText(screen).includes('将跳转到 product-de…
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/checkout-page.test.tsx:84:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 「站点自提」页签没有内容设计（Q7 取 C）：渲染但不绑定，不是可交互控件
+VitestBrowserElementError: Cannot find element with locator: page.getByText('站点自提', { exact: true })
+
+[36m<body[39m
+  [33mclass[39m=[32m""[39m
+[36m>[39m
+  [0m
+  
+
+[0m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"secondary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full items-center justify-between bg-card"[39m
+            [33mdata-ddmc-component[39m=[32m"NavBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center overflow-hidden"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-center justify-end gap-18 px-9 py-9"[39m
+              [33mstyle[39m=[32m"width: var(--nav-bar-side-width);"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 overflow-x-hidden overflow-y-auto"[39m
+          [33mstyle[39m=[32m"scrollbar-width: none; overflow-y: auto;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutAddressDelivery"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutAddressDelivery"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col bg-card rounded-card"[39m
+              [33mstyle[39m=[32m"margin-left: var(--space-9); margin-right: var(--space-9); margin-top: var(--space-8); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-10); padding-bottom: var(--space-10); gap: var(--space-10);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"OrderItemCorridor"[39m
+            [33mdata-ddmc-block-id[39m=[32m"orderItemCorridor"[39m
+            [33mdata-ddmc-version[39m=[32m"2.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"margin: var(--space-page-gutter) var(--space-page-gutter) 0;"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"PriceEstimate"[39m
+            [33mdata-ddmc-block-id[39m=[32m"priceEstimate"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"px-page-gutter pb-page-gutter"[39m
+            [36m>[39m
+              [36m<p[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CheckoutPayBar"[39m
+            [33mdata-ddmc-block-id[39m=[32m"checkoutPayBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-full bg-card border-t border-subtle flex items-center justify-between"[39m
+              [33mstyle[39m=[32m"min-height: var(--size-44); padding-top: var(--space-6); padding-bottom: var(--space-6); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+          [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+          [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h-5 rounded-full"[39m
+            [33mstyle[39m=[32m"width: var(--home-indicator-bar-width); background: var(--home-indicator-bar-color-light);"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895-------------------Q7---C-----------------1.png
+
+ ❯ test/browser/checkout-page.test.tsx:91:61
+     89|   it('「站点自提」页签没有内容设计（Q7 取 C）：渲染但不绑定，不是可交互控件', async () => {
+     90|     const screen = await renderRealPage('checkout')
+     91|     const pickup = screen.getByText('站点自提', { exact: true }).element()
+       |                                                             ^
+     92|     expect(pickup.closest('button')).toBeNull()
+     93|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/checkout-page.test.tsx > 真实提单页（content/pages/checkout）按帧 25720:188895 补齐 > 页面没有命名状态（帧只有一个默认态，删除没有设计来源的「未选收货地址」，Q7 取 C）
+AssertionError: expected [ 'no-address' ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/checkout-page.test.tsx/------content-pages-checkout----25720-188895----------------------------------------Q7---C--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "no-address",[39m
+[31m+ ][39m
+
+ ❯ test/browser/checkout-page.test.tsx:98:66
+     96|     const { pageConfigSchema } = await import('../../src/schema.js')
+     97|     const raw = (await import('../../../../content/pages/checkout/page…
+     98|     expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEq…
+       |                                                                  ^
+     99|   })
+    100| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Start at  17:58:29
+   Duration  20.59s (transform 0ms, setup 110ms, import 867ms, tests 19.11s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/checkout-page.test.tsx
+exit=1

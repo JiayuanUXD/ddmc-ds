@@ -19,6 +19,11 @@ export const demos: Demo[] = [
     ),
   },
   {
+    name: 'large-title',
+    label: '大号标题（提单页，18/22/600）',
+    render: () => <NavBar title="确认订单" titleSize="large" onBack={() => {}} />,
+  },
+  {
     name: 'close-with-right-text',
     label: '关闭 + 右侧文案（筛选面板）',
     render: () => <NavBar leftAction="close" title="筛选" rightText="重置" onBack={() => {}} onRightTextPress={() => {}} />,

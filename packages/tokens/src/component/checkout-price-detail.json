@@ -1,0 +1,75 @@
+{
+  "checkout-price-detail": {
+    "subtitle-text": {
+      "$type": "color",
+      "$value": "#999999",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·副标题文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188950;3981:60331（「商品金额」行的副标题「共10件」12/14/400）填充 #999999，原值 #999999；最近的灰 ΔE2000 4.33，不能归并"
+    },
+    "value-dark": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·开通绿卡金额色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188987;929:14790（「开通绿卡」行的金额「¥45」14/16/500）填充 #333333，原值 #333333"
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·配送费标签描边",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188956（「满39元已免基础配送费」标签）描边 #CCCCCC 0.5 内侧，原值 #CCCCCC；取值由 color.neutral.200 推导（相同）"
+    },
+    "arrow-width": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·右箭头宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188973、25720:188984、25720:189011（组件 19516:58222「Right-居右」实例）7×16，原值 7；图标库没有这个窄箭头，按 T10 切图 25720:188928 还原"
+    },
+    "subtotal-border": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·小计上分隔线",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:189013（「小计」行）内阴影 INNER_SHADOW(0,0.5,0,0,#EBEBEB) 画出的上分隔线，原值 #EBEBEB；另两条白色内阴影 (9,0,0,0,#FFFFFF)、(-9,0,4,0,#FFFFFF) 把线的左右两端各遮掉 9，实现为左右各缩进 space.9 的 0.5 上边线"
+    },
+    "subtotal-amount": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "22px",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·小计金额",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:189029（小计金额「17」）22/20/700 DdmcSans，原值 22/20/700；现有文字样式没有 22 号（text.price.20 是 20/20/700、text.price.24 是 24/28/700）"
+    }
+  }
+}

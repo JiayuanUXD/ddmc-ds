@@ -25,7 +25,8 @@ const T02_README = 'docs/superpowers/reports/2026-09-30-phase4-5-takeover-eviden
 /** packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS，逐条照抄（楼层、命中文本、放宽的轴或允许落在
  * 别处的探针数、原因）；note 是接手任务的注（注文自己写明是哪个任务，接手 T9 起不再固定写「接手 T3 注」），origin 写「哪个接手任务新增的」（没有 origin 的是修复波代为登记的），两者都不是测试原文。
  * 接手 T4：OrderActionBar 那条的原因按实情改写（T3 的注因此去掉，内容已写进原因）；探针遍历全部变体后新增 CheckoutAddressDelivery 一条。
- * 接手 T11：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后探针全部落在自身，两条删除（变化写在本项 summary 与 resolve 的 note 里）。 */
+ * 接手 T11：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后探针全部落在自身，两条删除（变化写在本项 summary 与 resolve 的 note 里）。
+ * 接手 T12：CheckoutAddressDelivery 按 Figma 收货地址模块 25720:188907 重做后探针全部落在自身，接手 T4 新增的那一条删除。 */
 export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   block: string
   match: string
@@ -84,14 +85,6 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
     note: '接手 T9 按 ddds 重做「我的」页后按新布局改写原因（原因原文：设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36）；同时删除 ProfileOrderBelt「全部订单」一条——重做后没有这个目标',
   },
   {
-    block: 'CheckoutAddressDelivery',
-    match: '选择收货地址',
-    allowMisses: 2,
-    origin: '接手 T4',
-    reason:
-      '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
-  },
-  {
     block: 'IngredientNutrition',
     match: '*',
     axis: 'both',
@@ -126,6 +119,16 @@ const profileNoSourceDetail = [
   '「有效绿卡」写法：原 default 变体「绿卡会员 · 尊享8大特权 / 2026-12-31 到期 / 立即续费」与页面 mock profile.header 同样的内容，连同参数 memberType（regular | green-card | black-gold）、memberTitle、memberExpire',
   '设计变量 profile-header.black-gold-bg（#262320 → #181614 渐变）、profile-header.black-gold-text（{color.member-gold.200}）、profile-header.black-gold-tag-bg（#1E1C1A）：阶段 4–5 新增、provisional，删除前 grep 全仓库只有 ProfileHeader 自己用到',
   '删除后 ProfileHeader 只剩 ddds 的过期会员态（契约 default 一个变体，没有状态开关），按 ddds 我的.tsx:179-370 还原；「我的」页的命名状态改为 ddds 能推出的「订单入口无角标」（我的.tsx:416 的角标条件）'].join('\n')
+
+/** Q7（提单页部分，接手 T12 登记；订单详情部分由接手 T13 补全）：帧里推不出来、已从 page.json 删除的状态与不绑定的控件，逐条列出 */
+const orderPagesStatesDetail = [
+  '提单页（content/pages/checkout，帧 AJikPirZmrpaP59L6Gqhnn 25720:188895，只有一个默认态）：',
+  '删除页面状态 no-address「未选收货地址」（原 states.no-address，mock checkout.addressEmpty）与 CheckoutAddressDelivery 的 empty-address 变体：帧里只有已选地址的收货地址模块 25720:188907，「地址」组件 21814:31524 没有未选地址的变体',
+  '「站点自提」页签（25720:188915/188916）：帧里只有未选中的页签，没有站点自提的内容设计——页签照帧渲染，pickupTabPress 不绑定（渲染成不可交互）',
+  '收货备注行（25720:188924）、价格明细各行（25720:188951 配送费、25720:188974 包装费、25720:188999 优惠券）右侧的箭头、绿卡会员与价格明细的问号（25720:188947、25720:188958）：帧里没有去向设计，不做成控件',
+  '绿卡会员取消勾选、余额关闭之后的金额：帧里没有对应的数字（小计、待支付、已优惠在帧里本来就互相对不上：小计 ¥17、待支付 ¥88、已优惠 ¥4 / ¥10.01），勾选与开关只改页面变量 greenCardChecked、useBalance，金额保持帧里的原文，不推算',
+  '帧里隐藏的「距离较远」行（25720:188918）、「免基础配送费」金色标签（25720:188961）、「本月还可免基础配送费5次」（25720:188970）按 P8 不还原；占位文字「请改为线上真实文案」（25720:188986）不进 mock',
+].join('\n')
 
 export const PHASE_5: PendingItem[] = [
   // ── 设计负责人 2026-09-30 的决定 D-1…D-7 ──────────────────────────────────────────
@@ -233,7 +236,10 @@ export const PHASE_5: PendingItem[] = [
       '接手 T11 按 Figma 节点重做三个订单楼层后删除 OrderActionBar「全部目标」（允许 2 个探针落在别处）与 OrderItemCorridor「全部目标」（允许 2 个探针落在别处）两条——' +
       '重做后两个楼层全部变体的全部目标 5 个探针都落在自身：OrderActionBar 原来的落空是描边按钮用 CSS border（Chromium 1 倍屏把 0.5px 取整成 1px），' +
       'hit-area-min-y 的 ::before 只盖 padding box、左右各缺 1px，不是「顶/底探针落在状态标题行或相邻按钮上」，改成 inset box-shadow 画 0.5px 内侧描边（与 Figma 的 INSIDE 描边一致）后探针全部命中；' +
-      'OrderItemCorridor 的标题「送达时间」在帧里不是控件（删掉 titlePress），配送时效按钮把标题区的上内边距 12 放进自己，热区落在卡片上沿与泳道之间' +
+      'OrderItemCorridor 的标题「送达时间」在帧里不是控件（删掉 titlePress），配送时效按钮把标题区的上内边距 12 放进自己，热区落在卡片上沿与泳道之间；' +
+      '接手 T12 按 Figma 收货地址模块 25720:188907 重做 CheckoutAddressDelivery 后删除接手 T4 新增的「选择收货地址」（允许 2 个探针落在别处）一条——' +
+      '原来的重叠出在没有设计来源的「未填地址」变体（按 Q7 取 C 删除）与已移到甬道商卡的配送时段行；重做后「站点自提」页签（36 高）挂在不裁切的控件层上、' +
+      '地址行 40 高挂 hit-area-min-y，两者相隔 12，全部探针落在自身' +
       (addedTouch.length > 0
         ? `；接手任务新增 ${addedTouch.length} 条（${addedTouch.map((e) => `${e.origin}：${e.block}「${e.match}」`).join('、')}；接手 T4 让触控探针遍历全部变体后才量到）`
         : '') +
@@ -242,7 +248,7 @@ export const PHASE_5: PendingItem[] = [
       '选项：A 全部接受；B 逐条接受/推翻（推翻的要改间距或热区方向，会改视觉）；C 全部推翻。' +
       `建议：修复波登记的 ${nonOrderFixWaveBlockCount} 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；` +
       'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要（接手 T11 已重做，两条例外删除，见上）；' +
-      'CheckoutAddressDelivery（接手 T4 新增，两行热区必然重叠约 3px）同样取 A，由接手 T12 按 Figma 帧重做提单页时重新评估。' +
+      'CheckoutAddressDelivery（接手 T4 新增）由接手 T12 按 Figma 帧重做提单页后重新评估：例外已删除，见上。' +
       '决定前的做法：例外留在 touch-targets.test.tsx；任何新增或删除都先改本项（detail 与测试原文逐条一致，由 test/seeds-phase5.test.ts 核对）并重跑 seed。',
     ref: 'packages/blocks/test/browser/touch-targets.test.tsx',
     detail: touchDetail,
@@ -302,5 +308,35 @@ export const PHASE_5: PendingItem[] = [
       '⑤ 温层标签字体 FZLanTingYuanS-B-GB 9/10.37 按 PingFang 9/10（type-standard-9）还原。选项：确认；提出修改（逐条指出要改的地方）。' +
       '建议：确认（T11 评审通过后）。决定前的做法：三份 rules.md 开头标「草稿，待设计负责人确认」；确认后由主会话按授权入账并把标注改为「已确认」。',
     ref: 'packages/blocks/src/order-action-bar/rules.md',
+  },
+  // 接手 T12：Q7（提单页部分）与 Q10 按 P7 登记；设计负责人已授权按推荐执行（2026-09-30），按 T12 补充裁定 1 直接以授权入账
+  {
+    id: 'rules.orderPagesStatesSource',
+    phase: 5,
+    kind: 'rule',
+    title: '提单页、订单详情页帧以外的状态与交互去向（Q7）',
+    summary:
+      '现状：两帧（提单页 AJikPirZmrpaP59L6Gqhnn 25720:188895、订单详情_配送中 25708:175995）都只有一个默认态，以下状态与去向没有设计：提单页「未选地址」（原页面状态 no-address）、' +
+      '「站点自提」页签内容；订单详情「待支付」「已送达」等状态（若「订单操作」10204:23480 没有对应变体）、「更多」菜单、「催单/分享/客服」等点击后的去向。' +
+      '接手 T12 已处理提单页部分（逐条见 detail）；订单详情部分由接手 T13 补进 detail。' +
+      '选项：A 设计负责人指定同文件的其它帧；B 保留执行方按逻辑推导的最小状态（标「无设计来源」）；C 删除这些状态、控件不接线。建议：A；没有帧就 C。' +
+      '决定前的做法：只保留能从 Figma 节点（帧本身、组件变体与组件属性）推出来的状态；推不出来的状态从 page.json 删除并在本项逐条列出；没有去向的控件按 P9 不绑定。' +
+      '已决定：设计负责人授权按推荐执行（2026-09-30），没有指定其它帧，取 C。',
+    ref: 'content/pages/checkout/page.json',
+    detail: orderPagesStatesDetail,
+    digest: computeItemDigest({ detail: orderPagesStatesDetail }),
+  },
+  {
+    id: 'rules.navBarHeightConflict',
+    phase: 5,
+    kind: 'rule',
+    title: '标题栏高度：订单详情帧 42 与提单页帧 44 不一致（Q10）',
+    summary:
+      '现状：订单详情帧的 TitleBar（AJikPirZmrpaP59L6Gqhnn 25708:176038）高 42，与 ddds 标题栏（src/components/标题栏/标题栏.tsx:4「高度 42px」）、组件值 nav-bar.height 一致；' +
+      '提单页帧的标题行（25720:188900）高 44（返回区 pad 10/0/10/9 + 24 图标）。接手 T12 提单页沿用 NavBar（42），头部总高 59 + 42 = 101，比帧（103）少 2，下面的楼层整体上移 2。' +
+      '选项：A 保持 42；B 提单页单独 44（给 NavBar 加高度档位或页面自己画标题行）。建议：A（与 ddds、订单详情帧一致，改动最小）。' +
+      '决定前的做法：保持 42，提单页 rules.md（SecondaryTemplate、CheckoutAddressDelivery）与对照表写明 2px 偏差。' +
+      '已决定：设计负责人授权按推荐执行（2026-09-30），取 A。',
+    ref: 'packages/blocks/src/templates/secondary/rules.md',
   },
 ]

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui
+
+6:28:54 PM [vite] (client) [console.error] You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. 
+6:28:54 PM [vite] (client) [console.error] You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. 
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 301 skipped (305)
+   Start at  18:28:53
+   Duration  1.47s (transform 0ms, setup 131ms, import 659ms, tests 213ms, environment 0ms)
+
+exit=0

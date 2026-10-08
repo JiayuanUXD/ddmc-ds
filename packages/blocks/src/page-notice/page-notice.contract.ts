@@ -1,0 +1,44 @@
+import { z } from 'zod'
+import { noticeBarContract } from '@ddmc-ds/ui/contracts'
+import { blockDef } from '../define.js'
+
+/** 页面通知条楼层（接手 T12 新建）：把 ui NoticeBar 放进页面内容列，左右与上方留页面边距（P3-R15）。
+ * 视觉源：Figma AJikPirZmrpaP59L6Gqhnn 提单页帧 25720:188895 的「通知条」实例 25720:188906（组件 10139:52293
+ * 「左边=icon+文字信息, 右边=关闭, 颜色=白色」）→ NoticeBar type="white"。参数就是 NoticeBar 的数据参数，外加 `visible`（关闭后由页面变量收起）。 */
+export const pageNoticeProps = noticeBarContract.props.extend({
+  visible: z.boolean().default(true).meta({
+    label: '是否显示',
+    description: '默认显示；页面把它绑到页面变量（如 { "$var": "noticeVisible" }），closePress 时 set 为 false，通知条就收起（不渲染任何内容）',
+  }),
+})
+
+export const pageNoticeDef = blockDef({
+  name: 'PageNotice',
+  label: '页面通知条',
+  version: '1.0.0',
+  status: 'draft',
+  summary: '页面内容列里的一条通知（ui NoticeBar），左右与上方留页面边距；可关闭、可带按钮。提单页按 Figma 通知条 10139:52293「颜色=白色」',
+  source: 'packages/blocks/src/page-notice',
+  props: pageNoticeProps,
+  slots: ['content'],
+  events: [
+    { name: 'closePress', label: '点关闭图标' },
+    { name: 'actionPress', label: '点右侧按钮（actionText 有值时才有）' },
+  ] as const,
+  variants: [
+    {
+      name: 'default',
+      label: '提单页帧（白色、可关闭，25720:188906）',
+      // 文案取 Figma 文字层 I25720:188906;4566:38521 的层名：帧里这一层的内容是防疫时期文案「疫情期间订单激增…」（Q9 取 B：结构保留、示例与 mock 换中性文案），
+      // 层名本身就是这条通知原本的中性文案
+      props: { type: 'white', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息' },
+    },
+    {
+      name: 'with-action',
+      label: '带按钮（ui NoticeBar green-card 类型）',
+      props: { type: 'green-card', text: '剩28天到期，续费平均省1728元/年', actionText: '去续费' },
+    },
+  ],
+})
+
+export default pageNoticeDef

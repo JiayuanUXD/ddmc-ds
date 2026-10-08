@@ -51,6 +51,32 @@ export const vars = {
   "cell": {
     "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
   },
+  "checkoutAddressDelivery": {
+    "arrowWidth": "var(--checkout-address-delivery-arrow-width)",
+    "remarkBorder": "var(--checkout-address-delivery-remark-border)",
+    "tabConnectorWidth": "var(--checkout-address-delivery-tab-connector-width)",
+    "tabShadow": "var(--checkout-address-delivery-tab-shadow)",
+    "tipTagBg": "var(--checkout-address-delivery-tip-tag-bg)",
+    "tipText": "var(--checkout-address-delivery-tip-text)"
+  },
+  "checkoutMemberCard": {
+    "badgeBg": "var(--checkout-member-card-badge-bg)",
+    "badgeLabel": "var(--checkout-member-card-badge-label)",
+    "badgeText": "var(--checkout-member-card-badge-text)",
+    "bg": "var(--checkout-member-card-bg)",
+    "logoWidth": "var(--checkout-member-card-logo-width)",
+    "mutedText": "var(--checkout-member-card-muted-text)",
+    "strokeBottom": "var(--checkout-member-card-stroke-bottom)",
+    "strokeTop": "var(--checkout-member-card-stroke-top)"
+  },
+  "checkoutPriceDetail": {
+    "arrowWidth": "var(--checkout-price-detail-arrow-width)",
+    "subtitleText": "var(--checkout-price-detail-subtitle-text)",
+    "subtotalAmount": "var(--checkout-price-detail-subtotal-amount)",
+    "subtotalBorder": "var(--checkout-price-detail-subtotal-border)",
+    "tagBorder": "var(--checkout-price-detail-tag-border)",
+    "valueDark": "var(--checkout-price-detail-value-dark)"
+  },
   "color": {
     "bg": {
       "brand": "var(--color-bg-brand)",
@@ -380,7 +406,8 @@ export const vars = {
   "navBar": {
     "badgeText": "var(--nav-bar-badge-text)",
     "height": "var(--nav-bar-height)",
-    "sideWidth": "var(--nav-bar-side-width)"
+    "sideWidth": "var(--nav-bar-side-width)",
+    "titleLarge": "var(--nav-bar-title-large)"
   },
   "noticeBar": {
     "actionText": "var(--notice-bar-action-text)",
@@ -649,6 +676,10 @@ export const vars = {
     "dividerBg": "var(--search-bar-divider-bg)",
     "dividerHeight": "var(--search-bar-divider-height)",
     "inputHeight": "var(--search-bar-input-height)"
+  },
+  "secondaryTemplate": {
+    "headerBackdrop": "var(--secondary-template-header-backdrop)",
+    "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)"
   },
   "selectButton": {
     "disabledFill": "var(--select-button-disabled-fill)",
@@ -1034,6 +1065,57 @@ export const values = {
   },
   "cell": {
     "avatarPlaceholderBg": "#353535"
+  },
+  "checkoutAddressDelivery": {
+    "arrowWidth": "7px",
+    "remarkBorder": "#EBEBEB",
+    "tabConnectorWidth": "50px",
+    "tabShadow": {
+      "color": "rgba(0,0,0,0.06)",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "28px",
+      "spread": "0px"
+    },
+    "tipTagBg": "#FFE9EA",
+    "tipText": "#333333"
+  },
+  "checkoutMemberCard": {
+    "badgeBg": "#FFF2DB",
+    "badgeLabel": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "badgeText": "#018751",
+    "bg": [
+      {
+        "color": "#F9FFFA",
+        "position": 0
+      },
+      {
+        "color": "#EFFFF1",
+        "position": 0.502
+      }
+    ],
+    "logoWidth": "38px",
+    "mutedText": "#889A8E",
+    "strokeBottom": "rgba(60,185,99,0.1)",
+    "strokeTop": "rgba(21,130,55,0.75)"
+  },
+  "checkoutPriceDetail": {
+    "arrowWidth": "7px",
+    "subtitleText": "#999999",
+    "subtotalAmount": {
+      "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+      "fontSize": "22px",
+      "lineHeight": "20px",
+      "fontWeight": 700
+    },
+    "subtotalBorder": "#EBEBEB",
+    "tagBorder": "#CCCCCC",
+    "valueDark": "#333333"
   },
   "color": {
     "bg": {
@@ -1887,7 +1969,13 @@ export const values = {
       "fontWeight": 500
     },
     "height": "42px",
-    "sideWidth": "125px"
+    "sideWidth": "125px",
+    "titleLarge": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "18px",
+      "lineHeight": "22px",
+      "fontWeight": 600
+    }
   },
   "noticeBar": {
     "actionText": {
@@ -2424,6 +2512,19 @@ export const values = {
     "dividerBg": "#CCCCCC",
     "dividerHeight": "18px",
     "inputHeight": "32px"
+  },
+  "secondaryTemplate": {
+    "headerBackdrop": [
+      {
+        "color": "#00B740",
+        "position": 0.62
+      },
+      {
+        "color": "#F5F5F5",
+        "position": 0.98
+      }
+    ],
+    "headerBackdropHeight": "196px"
   },
   "selectButton": {
     "disabledFill": "#F4F4F5",
@@ -3864,6 +3965,57 @@ export const values = {
     "cell": {
       "avatarPlaceholderBg": "#353535"
     },
+    "checkoutAddressDelivery": {
+      "arrowWidth": "7px",
+      "remarkBorder": "#EBEBEB",
+      "tabConnectorWidth": "50px",
+      "tabShadow": {
+        "color": "rgba(0,0,0,0.06)",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "28px",
+        "spread": "0px"
+      },
+      "tipTagBg": "#FFE9EA",
+      "tipText": "#333333"
+    },
+    "checkoutMemberCard": {
+      "badgeBg": "#FFF2DB",
+      "badgeLabel": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "badgeText": "#018751",
+      "bg": [
+        {
+          "color": "#F9FFFA",
+          "position": 0
+        },
+        {
+          "color": "#EFFFF1",
+          "position": 0.502
+        }
+      ],
+      "logoWidth": "38px",
+      "mutedText": "#889A8E",
+      "strokeBottom": "rgba(60,185,99,0.1)",
+      "strokeTop": "rgba(21,130,55,0.75)"
+    },
+    "checkoutPriceDetail": {
+      "arrowWidth": "7px",
+      "subtitleText": "#999999",
+      "subtotalAmount": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "22px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "subtotalBorder": "#EBEBEB",
+      "tagBorder": "#CCCCCC",
+      "valueDark": "#333333"
+    },
     "couponCard": {
       "amountWidth": "102px",
       "buttonText": {
@@ -4242,7 +4394,13 @@ export const values = {
         "fontWeight": 500
       },
       "height": "42px",
-      "sideWidth": "125px"
+      "sideWidth": "125px",
+      "titleLarge": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "22px",
+        "fontWeight": 600
+      }
     },
     "noticeBar": {
       "actionText": {
@@ -4743,6 +4901,19 @@ export const values = {
       "dividerBg": "#CCCCCC",
       "dividerHeight": "18px",
       "inputHeight": "32px"
+    },
+    "secondaryTemplate": {
+      "headerBackdrop": [
+        {
+          "color": "#00B740",
+          "position": 0.62
+        },
+        {
+          "color": "#F5F5F5",
+          "position": 0.98
+        }
+      ],
+      "headerBackdropHeight": "196px"
     },
     "selectButton": {
       "disabledFill": "#F4F4F5",

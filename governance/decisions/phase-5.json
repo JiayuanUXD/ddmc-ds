@@ -204,6 +204,46 @@
       "note": "设计负责人授权按推荐执行（2026-09-30）：Q6 确认——三份订单楼层 rules.md（order-action-bar、order-item、order-item-corridor）按 Figma 节点重做后改写，接手 T11 评审通过（2026-10-08），草稿标注改为已确认。",
       "decidedAt": "2026-10-08",
       "decidedBy": "Claude Code（设计负责人授权）"
+    },
+    {
+      "id": "rules.orderPagesStatesSource",
+      "phase": 5,
+      "kind": "rule",
+      "title": "提单页、订单详情页帧以外的状态与交互去向（Q7）",
+      "summary": "现状：两帧（提单页 AJikPirZmrpaP59L6Gqhnn 25720:188895、订单详情_配送中 25708:175995）都只有一个默认态，以下状态与去向没有设计：提单页「未选地址」（原页面状态 no-address）、「站点自提」页签内容；订单详情「待支付」「已送达」等状态（若「订单操作」10204:23480 没有对应变体）、「更多」菜单、「催单/分享/客服」等点击后的去向。接手 T12 已处理提单页部分（逐条见 detail）；订单详情部分由接手 T13 补进 detail。选项：A 设计负责人指定同文件的其它帧；B 保留执行方按逻辑推导的最小状态（标「无设计来源」）；C 删除这些状态、控件不接线。建议：A；没有帧就 C。决定前的做法：只保留能从 Figma 节点（帧本身、组件变体与组件属性）推出来的状态；推不出来的状态从 page.json 删除并在本项逐条列出；没有去向的控件按 P9 不绑定。已决定：设计负责人授权按推荐执行（2026-09-30），没有指定其它帧，取 C。",
+      "ref": "content/pages/checkout/page.json",
+      "digest": "6f0525f53e83",
+      "detail": "提单页（content/pages/checkout，帧 AJikPirZmrpaP59L6Gqhnn 25720:188895，只有一个默认态）：\n删除页面状态 no-address「未选收货地址」（原 states.no-address，mock checkout.addressEmpty）与 CheckoutAddressDelivery 的 empty-address 变体：帧里只有已选地址的收货地址模块 25720:188907，「地址」组件 21814:31524 没有未选地址的变体\n「站点自提」页签（25720:188915/188916）：帧里只有未选中的页签，没有站点自提的内容设计——页签照帧渲染，pickupTabPress 不绑定（渲染成不可交互）\n收货备注行（25720:188924）、价格明细各行（25720:188951 配送费、25720:188974 包装费、25720:188999 优惠券）右侧的箭头、绿卡会员与价格明细的问号（25720:188947、25720:188958）：帧里没有去向设计，不做成控件\n绿卡会员取消勾选、余额关闭之后的金额：帧里没有对应的数字（小计、待支付、已优惠在帧里本来就互相对不上：小计 ¥17、待支付 ¥88、已优惠 ¥4 / ¥10.01），勾选与开关只改页面变量 greenCardChecked、useBalance，金额保持帧里的原文，不推算\n帧里隐藏的「距离较远」行（25720:188918）、「免基础配送费」金色标签（25720:188961）、「本月还可免基础配送费5次」（25720:188970）按 P8 不还原；占位文字「请改为线上真实文案」（25720:188986）不进 mock",
+      "status": "accepted",
+      "note": "设计负责人授权按推荐执行（2026-09-30）：Q7 取 C（提单页部分，接手 T12 入账；帧里推不出的状态——提单页「未选收货地址」no-address——已删除，「站点自提」页签渲染但不绑定，逐条见 detail；订单详情部分由接手 T13 补进 detail 后按同一授权重新入账）",
+      "decidedAt": "2026-10-08",
+      "decidedBy": "Claude Code（设计负责人授权）"
+    },
+    {
+      "id": "rules.navBarHeightConflict",
+      "phase": 5,
+      "kind": "rule",
+      "title": "标题栏高度：订单详情帧 42 与提单页帧 44 不一致（Q10）",
+      "summary": "现状：订单详情帧的 TitleBar（AJikPirZmrpaP59L6Gqhnn 25708:176038）高 42，与 ddds 标题栏（src/components/标题栏/标题栏.tsx:4「高度 42px」）、组件值 nav-bar.height 一致；提单页帧的标题行（25720:188900）高 44（返回区 pad 10/0/10/9 + 24 图标）。接手 T12 提单页沿用 NavBar（42），头部总高 59 + 42 = 101，比帧（103）少 2，下面的楼层整体上移 2。选项：A 保持 42；B 提单页单独 44（给 NavBar 加高度档位或页面自己画标题行）。建议：A（与 ddds、订单详情帧一致，改动最小）。决定前的做法：保持 42，提单页 rules.md（SecondaryTemplate、CheckoutAddressDelivery）与对照表写明 2px 偏差。已决定：设计负责人授权按推荐执行（2026-09-30），取 A。",
+      "ref": "packages/blocks/src/templates/secondary/rules.md",
+      "status": "accepted",
+      "note": "设计负责人授权按推荐执行（2026-09-30）：Q10 取 A（NavBar 保持 42；提单页帧标题行 25720:188900 高 44，偏差 2px 写进 SecondaryTemplate 与 CheckoutAddressDelivery 的 rules.md，接手 T14 写进对照表）",
+      "decidedAt": "2026-10-08",
+      "decidedBy": "Claude Code（设计负责人授权）"
+    },
+    {
+      "id": "rules.touchTargetExceptions",
+      "phase": 5,
+      "kind": "rule",
+      "title": "11 个楼层的触控热区例外（修复波代为登记）",
+      "summary": "现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记的触控热区例外，现仍保留 11 个楼层、18 条（D-3 要求逐条提请）；接手 T4 把其中 OrderActionBar 那条的原因按实情改写（原写「Figma 与 ddds 一致」不实）；接手 T9 按 ddds 我的.tsx 重做「我的」页后删除 ProfileOrderBelt「全部订单」一条（重做后没有这个目标），ProfileHeader「设置」一条按新布局改写原因；接手 T11 按 Figma 节点重做三个订单楼层后删除 OrderActionBar「全部目标」（允许 2 个探针落在别处）与 OrderItemCorridor「全部目标」（允许 2 个探针落在别处）两条——重做后两个楼层全部变体的全部目标 5 个探针都落在自身：OrderActionBar 原来的落空是描边按钮用 CSS border（Chromium 1 倍屏把 0.5px 取整成 1px），hit-area-min-y 的 ::before 只盖 padding box、左右各缺 1px，不是「顶/底探针落在状态标题行或相邻按钮上」，改成 inset box-shadow 画 0.5px 内侧描边（与 Figma 的 INSIDE 描边一致）后探针全部命中；OrderItemCorridor 的标题「送达时间」在帧里不是控件（删掉 titlePress），配送时效按钮把标题区的上内边距 12 放进自己，热区落在卡片上沿与泳道之间；接手 T12 按 Figma 收货地址模块 25720:188907 重做 CheckoutAddressDelivery 后删除接手 T4 新增的「选择收货地址」（允许 2 个探针落在别处）一条——原来的重叠出在没有设计来源的「未填地址」变体（按 Q7 取 C 删除）与已移到甬道商卡的配送时段行；重做后「站点自提」页签（36 高）挂在不裁切的控件层上、地址行 40 高挂 hit-area-min-y，两者相隔 12，全部探针落在自身。现有 11 个楼层、18 条，逐条照抄如下（楼层、命中目标、放宽什么：测试里的原因）：ProductGallery 「视频」（宽可以不足 44px）：同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）；ProductSummary 全部目标（高可以不足 44px）：规格胶囊在 overflow-x-auto 行里，腰封「有机汇」在 overflow-hidden 的 52px 腰封内且被上叠的信息卡盖住下沿，纵向都扩不到 44px（§8.4）。横向已超过 44px；BottomActionBar 「收藏」（宽可以不足 44px）：三个图标入口相邻（gap 18px）。购物车只往左扩、AI 助手只往右扩，中间的收藏横向两侧都被挡住，视觉 24×24，纵向已扩到 44（§8.3）；ReviewArea 全部目标（高可以不足 44px）：标题行下面是标签滚动行、标签行本身又被祖先 overflow-x-auto 纵向裁剪（§8.3/§8.4）；HomeFeatures 「天天赢免单」（高可以不足 44px）：活动入口视觉高 18px，与下面的功能胶囊只隔 space.8，纵向扩展会压到相邻目标（§8.3）。横向 71px 已达标；ProductWaterfall 「加入购物车」（允许 1 个探针落在别的元素上）：商品卡的 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），有效命中盒 ≈ 44×44 缺一角；CategoryHeader 「请输入商品名称」（高可以不足 44px）：搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px；CategoryView 「全部」（宽、高都可以不足 44px）：三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）；CategoryView 「崇明好菜」（高可以不足 44px）：同上，胶囊视觉高 24px，横向已超过 44px；CategoryView 「绿叶蔬菜」（高可以不足 44px）：同上；CategoryView 「根茎菌菇」（高可以不足 44px）：同上；CategoryView 「综合」（宽可以不足 44px）：排序文字间距 space.16，横向扩到 44px 会互相重叠。纵向已用 hit-area-min-y 扩到 44（§8.3）；CategoryView 「销量」（宽可以不足 44px）：同上；CategoryView 「价格」（宽可以不足 44px）：同上；HomeHeader 「收货地址」（允许 1 个探针落在别的元素上）：定位栏与下方搜索栏只隔 space.9，热区下沿有 1 个探针落在搜索按钮上（§8.3）；HomeHeader 「消息」（允许 3 个探针落在别的元素上）：消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）；ProfileHeader 「设置」（允许 2 个探针落在别的元素上）：设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）〔注：接手 T9 按 ddds 重做「我的」页后按新布局改写原因（原因原文：设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36）；同时删除 ProfileOrderBelt「全部订单」一条——重做后没有这个目标〕；IngredientNutrition 全部目标（宽、高都可以不足 44px）：WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束。选项：A 全部接受；B 逐条接受/推翻（推翻的要改间距或热区方向，会改视觉）；C 全部推翻。建议：修复波登记的 11 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要（接手 T11 已重做，两条例外删除，见上）；CheckoutAddressDelivery（接手 T4 新增）由接手 T12 按 Figma 帧重做提单页后重新评估：例外已删除，见上。决定前的做法：例外留在 touch-targets.test.tsx；任何新增或删除都先改本项（detail 与测试原文逐条一致，由 test/seeds-phase5.test.ts 核对）并重跑 seed。",
+      "ref": "packages/blocks/test/browser/touch-targets.test.tsx",
+      "digest": "e0a3c133a0c7",
+      "detail": "ProductGallery 「视频」（宽可以不足 44px）：同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）\nProductSummary 全部目标（高可以不足 44px）：规格胶囊在 overflow-x-auto 行里，腰封「有机汇」在 overflow-hidden 的 52px 腰封内且被上叠的信息卡盖住下沿，纵向都扩不到 44px（§8.4）。横向已超过 44px\nBottomActionBar 「收藏」（宽可以不足 44px）：三个图标入口相邻（gap 18px）。购物车只往左扩、AI 助手只往右扩，中间的收藏横向两侧都被挡住，视觉 24×24，纵向已扩到 44（§8.3）\nReviewArea 全部目标（高可以不足 44px）：标题行下面是标签滚动行、标签行本身又被祖先 overflow-x-auto 纵向裁剪（§8.3/§8.4）\nHomeFeatures 「天天赢免单」（高可以不足 44px）：活动入口视觉高 18px，与下面的功能胶囊只隔 space.8，纵向扩展会压到相邻目标（§8.3）。横向 71px 已达标\nProductWaterfall 「加入购物车」（允许 1 个探针落在别的元素上）：商品卡的 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），有效命中盒 ≈ 44×44 缺一角\nCategoryHeader 「请输入商品名称」（高可以不足 44px）：搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px\nCategoryView 「全部」（宽、高都可以不足 44px）：三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）\nCategoryView 「崇明好菜」（高可以不足 44px）：同上，胶囊视觉高 24px，横向已超过 44px\nCategoryView 「绿叶蔬菜」（高可以不足 44px）：同上\nCategoryView 「根茎菌菇」（高可以不足 44px）：同上\nCategoryView 「综合」（宽可以不足 44px）：排序文字间距 space.16，横向扩到 44px 会互相重叠。纵向已用 hit-area-min-y 扩到 44（§8.3）\nCategoryView 「销量」（宽可以不足 44px）：同上\nCategoryView 「价格」（宽可以不足 44px）：同上\nHomeHeader 「收货地址」（允许 1 个探针落在别的元素上）：定位栏与下方搜索栏只隔 space.9，热区下沿有 1 个探针落在搜索按钮上（§8.3）\nHomeHeader 「消息」（允许 3 个探针落在别的元素上）：消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）\nProfileHeader 「设置」（允许 2 个探针落在别的元素上）：设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）〔注：接手 T9 按 ddds 重做「我的」页后按新布局改写原因（原因原文：设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36）；同时删除 ProfileOrderBelt「全部订单」一条——重做后没有这个目标〕\nIngredientNutrition 全部目标（宽、高都可以不足 44px）：WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束",
+      "status": "accepted",
+      "note": "设计负责人授权按推荐执行（2026-09-30）：Q3 取 A。接手 T12 变化：按 Figma 收货地址模块 25720:188907 重做 CheckoutAddressDelivery 后删除接手 T4 新增的 CheckoutAddressDelivery「选择收货地址」（允许 2 个探针落在别处）一条，重做后该楼层全部探针落在自身；其余 11 个楼层、18 条不变",
+      "decidedAt": "2026-10-08",
+      "decidedBy": "Claude Code（设计负责人授权）"
     }
   ]
 }

@@ -40,7 +40,7 @@ const BLOCK_NAMES = [
   'ProfileHeader', 'ProfileBenefitBar', 'ProfileAdRow', // 接手 T9 新建的两个楼层写在同一行，不挪动下面各行的行号
   'ProfileOrderBelt',
   'ProfileServiceGrid',
-  'CheckoutAddressDelivery',
+  'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建的三个楼层写在同一行，不挪动下面各行的行号
   'CheckoutPayBar',
   'OrderTimeline',
   'OrderActionBar',
@@ -48,9 +48,9 @@ const BLOCK_NAMES = [
   'OrderItemCorridor',
 ] as const
 
-describe('契约：全部 36 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 39 个契约', () => {
-    expect(contracts).toHaveLength(39)
+describe('契约：全部 39 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 42 个契约', () => {
+    expect(contracts).toHaveLength(42)
   })
 
   it('每个契约都带 jsonSchema', () => {

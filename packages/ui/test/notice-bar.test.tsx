@@ -114,3 +114,21 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
     expect(html).toContain(`data-ddmc-version="${noticeBarContract.version}"`)
   })
 })
+
+// 接手 T12：Figma 通知条 10139:52293「颜色=白色」（提单页帧实例 25720:188906，文件 AJikPirZmrpaP59L6Gqhnn）
+describe('NoticeBar type="white"（SSR）', () => {
+  it('白底（color.bg.card）、品牌绿文字（color.text.brand）、关闭图标 color.text.tertiary、圆角 radius.card；role="status"', () => {
+    const html = renderToStaticMarkup(<NoticeBar type="white" iconName="Notice" text="文案" />)
+    expect(html).toContain('role="status"')
+    expect(html).toContain('background-color:var(--color-bg-card)')
+    expect(html).toContain('color:var(--color-text-brand)')
+    expect(html).toContain('color:var(--color-text-tertiary)')
+    expect(html).toContain('border-radius:var(--radius-card)')
+  })
+
+  it('契约的 type 枚举含 white，且有同名变体（G7：变体与示例同名）', () => {
+    const typeSchema = noticeBarContract.props.shape.type
+    expect(typeSchema.safeParse('white').success).toBe(true)
+    expect(noticeBarContract.variants?.some((v) => v.name === 'white' && v.props.type === 'white')).toBe(true)
+  })
+})

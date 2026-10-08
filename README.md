@@ -13,13 +13,13 @@
 
 ## 核心组件与楼层清单
 
-ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 39 个楼层与模板，7 个完整业务页面配置。
+ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 42 个楼层与模板，7 个完整业务页面配置。
 
 **ui 层 stable（21）**：徽标 Badge、购物车按钮 CartButton、弹窗 Dialog、疯抢价标签 FrenzyPriceTag、输入框 Input、键盘 Keyboard、定位 LocationBar、菜单 Menu、通知条 NoticeBar、页内提示 Notification、价格文字标签 PriceTextTag、商品图标签 ProductImageTag、加减号 QuantityControl、分段筛选器 SegmentedFilter、选择按钮 SelectButton、步进器 Stepper、开关 Switch、底部导航 TabBar、选项卡 Tabs、标签 Tag、多行输入 TextArea。
 
 **biz 层（14）**：加购栏 AddToCartBar、优惠券卡片 CouponCard、心智腰封 MindBelt、价格 Price、会员角标 MemberBadge、成分角标 IngredientBadge、搜索栏 SearchBar、金刚区 IconGrid、商品卡片 ProductCard、今日疯抢 TodayFrenzy、叮咚特色 DingdongFeatures、商品信息列表 ProductInfoList、分隔标题 DividerTitle、模块标题 ModuleTitle。
 
-**blocks 核心楼层与模板（39）**（以下名单与 `dist-manifest/blocks.json` 一致，可用
+**blocks 核心楼层与模板（42）**（以下名单与 `dist-manifest/blocks.json` 一致，可用
 `pnpm manifest` 复核；阶段 4–5 修复波记录 §6 更正了此前 README 里 8 个并不存在的楼层名）：
 - 页面模板（3）：一级页模板 PrimaryTemplate、二级页模板 SecondaryTemplate、半屏面板模板 SheetTemplate；
 - 商品详情楼层（14）：ProductGallery、ProductSummary、PromoBar、ServiceBar、BottomActionBar、PriceEstimate、PromoActivities、CouponList、ReviewArea、Faq、QualityTraceability、SoulRecipe、IngredientNutrition、RichTextDetail；
@@ -27,7 +27,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 39 个楼层
 - 分类页楼层（2）：CategoryHeader、CategoryView；
 - 购物车楼层（3）：CartHeader、CartItemGroup、CartSettleBar；
 - 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 按 ddds 我的.tsx 的容器边界拆出权益栏与广告位）；
-- 履约与订单楼层（6）：CheckoutAddressDelivery、CheckoutPayBar、OrderTimeline、OrderActionBar、OrderItem、OrderItemCorridor。
+- 履约与订单楼层（9）：PageNotice、CheckoutAddressDelivery、CheckoutMemberCard、CheckoutPriceDetail、CheckoutPayBar、OrderTimeline、OrderActionBar、OrderItem、OrderItemCorridor（接手 T12 按 Figma 提单页帧新建 PageNotice、CheckoutMemberCard、CheckoutPriceDetail）。
 
 **核心业务页面（7）**：首页 `home`、分类页 `category`、购物车页 `cart`、「我的」个人中心 `profile`、商品详情页 `product-detail`、结算提单页 `checkout`、订单详情页 `order-detail`。
 

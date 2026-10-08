@@ -8,6 +8,10 @@ import { promoBarBlock } from '../../promo-bar/index.js'
 import radishMain from '../../product-gallery/radish-main.jpg'
 import { serviceBarBlock } from '../../service-bar/index.js'
 import { secondaryTemplate } from './index.js'
+import { demos as addressDemos } from '../../checkout-address-delivery/checkout-address-delivery.demos.js'
+import { demos as memberCardDemos } from '../../checkout-member-card/checkout-member-card.demos.js'
+import { demos as payBarDemos } from '../../checkout-pay-bar/checkout-pay-bar.demos.js'
+import { demos as noticeDemos } from '../../page-notice/page-notice.demos.js'
 
 /** default/immersive/standard 三个示例共用同一套商详首屏内容——三者只是骨架自己的 header 参数不同 */
 function pdpContent(): ReactNode {
@@ -100,5 +104,25 @@ export const demos: Demo[] = [
     name: 'none',
     label: '无标题栏（首页/一级页）',
     render: () => secondaryTemplate.render({ header: 'none' }, { content: pdpContent(), footer }, {}),
+  },
+  {
+    // 接手 T12：提单页帧 25720:188895 的页头（渐变背景 + 白色标题栏，标题 18/22/600），内容取提单页几个楼层自己的示例
+    name: 'immersive-backdrop',
+    label: '渐变页头（提单页，Figma 25720:188895）',
+    render: () =>
+      secondaryTemplate.render(
+        { header: 'immersive', title: '确认订单', titleSize: 'large', headerBackdrop: true },
+        {
+          content: (
+            <>
+              {noticeDemos[0]!.render()}
+              {addressDemos[0]!.render()}
+              {memberCardDemos[0]!.render()}
+            </>
+          ),
+          footer: payBarDemos[0]!.render(),
+        },
+        {},
+      ),
   },
 ]

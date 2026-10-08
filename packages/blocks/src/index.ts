@@ -70,6 +70,12 @@ import { checkoutAddressDeliveryBlock } from './checkout-address-delivery/index.
 import { demos as checkoutAddressDeliveryDemos } from './checkout-address-delivery/checkout-address-delivery.demos.js'
 import { checkoutPayBarBlock } from './checkout-pay-bar/index.js'
 import { demos as checkoutPayBarDemos } from './checkout-pay-bar/checkout-pay-bar.demos.js'
+import { pageNoticeBlock } from './page-notice/index.js'
+import { demos as pageNoticeDemos } from './page-notice/page-notice.demos.js'
+import { checkoutMemberCardBlock } from './checkout-member-card/index.js'
+import { demos as checkoutMemberCardDemos } from './checkout-member-card/checkout-member-card.demos.js'
+import { checkoutPriceDetailBlock } from './checkout-price-detail/index.js'
+import { demos as checkoutPriceDetailDemos } from './checkout-price-detail/checkout-price-detail.demos.js'
 import { orderTimelineBlock } from './order-timeline/index.js'
 import { demos as orderTimelineDemos } from './order-timeline/order-timeline.demos.js'
 import { orderActionBarBlock } from './order-action-bar/index.js'
@@ -114,6 +120,9 @@ export {
   profileServiceGridBlock,
   checkoutAddressDeliveryBlock,
   checkoutPayBarBlock,
+  pageNoticeBlock,
+  checkoutMemberCardBlock,
+  checkoutPriceDetailBlock,
   orderTimelineBlock,
   orderActionBarBlock,
   orderItemBlock,
@@ -164,6 +173,9 @@ export const blocks: Record<string, Block<any>> = {
   ProfileServiceGrid: profileServiceGridBlock,
   CheckoutAddressDelivery: checkoutAddressDeliveryBlock,
   CheckoutPayBar: checkoutPayBarBlock,
+  PageNotice: pageNoticeBlock,
+  CheckoutMemberCard: checkoutMemberCardBlock,
+  CheckoutPriceDetail: checkoutPriceDetailBlock,
   OrderTimeline: orderTimelineBlock,
   OrderActionBar: orderActionBarBlock,
   OrderItem: orderItemBlock,
@@ -211,6 +223,9 @@ export const demos: Record<string, Demo[]> = {
   ProfileServiceGrid: profileServiceGridDemos,
   CheckoutAddressDelivery: checkoutAddressDeliveryDemos,
   CheckoutPayBar: checkoutPayBarDemos,
+  PageNotice: pageNoticeDemos,
+  CheckoutMemberCard: checkoutMemberCardDemos,
+  CheckoutPriceDetail: checkoutPriceDetailDemos,
   OrderTimeline: orderTimelineDemos,
   OrderActionBar: orderActionBarDemos,
   OrderItem: orderItemDemos,

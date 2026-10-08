@@ -122,16 +122,16 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   ],
   ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）' }],
   // 接手 T9：ProfileOrderBelt 按 ddds 重做后没有「全部订单」行（第 5 个入口「我的订单」与其它入口等分一行，探针全部命中），原例外删除；ProfileHeader 的原因按新布局改写
-  // 接手 T4：探针遍历全部变体后新暴露（原来只量第一个变体 default，那里地址行 54 高）。地址行已加 hit-area-min-y，
-  // 仍扩不出不重叠的 44px（两行中心距 41px），按 CONVENTIONS §8.3 登记；提单页按 Figma 帧重做时（接手 T12）重新评估。
-  CheckoutAddressDelivery: [
-    {
-      match: '选择收货地址',
-      allowMisses: 2,
-      reason:
-        '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
-    },
-  ],
+  // 接手 T12：CheckoutAddressDelivery 按 Figma 收货地址模块 25720:188907 重做后，原来的例外（未填地址时地址行与配送时段行热区重叠）删除——
+  // 「未填地址」变体没有设计来源（Q7 取 C 删除），配送时段也移到了甬道商卡；现在的两个目标：「站点自提」页签（36 高，挂在不裁切的控件层上，
+  // 热区向上下各伸出 4）、地址（40 高，hit-area-min-y），两者之间隔 12，热区不重叠，全部探针落在自身，不需要例外。
+  // 同步 tools/governance/src/seeds-phase5.ts 的 TOUCH_TARGET_EXCEPTIONS 与治理项 rules.touchTargetExceptions（按授权重新入账）。
+  //（下面空注释行占住原来例外的行数，不挪动本文件后面各行的行号——各 rules.md 按行号引用本文件）
+  //
+  //
+  //
+  //
+  //
   // 接手 T11（Q3 订单部分）：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后，全部目标的 5 个探针都落在自己身上，两条例外删除
   // （同步 tools/governance/src/seeds-phase5.ts 的 TOUCH_TARGET_EXCEPTIONS 与治理项 rules.touchTargetExceptions）。
   IngredientNutrition: [
@@ -334,7 +334,7 @@ describe('例外放宽不到的目标：5 个探针都落在自己身上（接�
     return misses
   }
 
-  it('CheckoutAddressDelivery／default：有地址时地址行的探针没有一个落在别处（例外的 allowMisses 2 只为 empty-address 登记）', async () => {
+  it('CheckoutAddressDelivery／default：地址行（hit-area-min-y）的探针没有一个落在别处（接手 T12 重做后楼层已没有触控例外）', async () => {
     expect(await missesOf('CheckoutAddressDelivery', 'default', '选择收货地址')).toEqual([])
   })
 

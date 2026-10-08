@@ -31,6 +31,16 @@ describe('阶段 5 固定项（接手 T3）', () => {
     expect(item, '缺 rules.orderBlocksRulesDraft').toBeTruthy()
     for (const name of ['OrderActionBar', 'OrderItem', 'OrderItemCorridor']) expect(item!.summary).toContain(name)
   })
+  // 接手 T12：Q7（提单页部分）、Q10 按 P7 登记，并按设计负责人授权直接入账（补充裁定 1）；Q7 由接手 T13 补全订单详情部分，所以带 detail
+  it('包含接手 T12 登记的 rules.orderPagesStatesSource（Q7，提单页部分）与 rules.navBarHeightConflict（Q10）', () => {
+    const states = PHASE_5.find((i) => i.id === 'rules.orderPagesStatesSource')
+    expect(states, '缺 rules.orderPagesStatesSource').toBeTruthy()
+    for (const word of ['25720:188895', 'no-address', '站点自提']) expect(states!.summary + (states!.detail ?? '')).toContain(word)
+    expect(states!.digest, 'Q7 由 T13 补全，内容会变：digest 按 detail 计算').toBe(computeItemDigest({ detail: states!.detail! }))
+    const navBar = PHASE_5.find((i) => i.id === 'rules.navBarHeightConflict')
+    expect(navBar, '缺 rules.navBarHeightConflict').toBeTruthy()
+    for (const word of ['25708:176038', '25720:188900', '42', '44']) expect(navBar!.summary).toContain(word)
+  })
   it('已决定项的说明引用了决定原文出处', () => {
     for (const id of DECIDED) expect(PHASE_5.find((i) => i.id === id)!.summary).toMatch(/2026-09-30/)
   })

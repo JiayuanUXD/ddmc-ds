@@ -357,6 +357,204 @@
       }
     }
   },
+  "checkout-address-delivery": {
+    "arrow-width": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188922;946:13140、25720:188928（组件 19516:58222「Right-居右」实例）7×16，原值 7；图标库没有这个窄箭头，按 T10 切图还原",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·右箭头宽度",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/arrow-width"
+        }
+      }
+    },
+    "remark-border": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188924（「收货备注」行）上边线 0.5 #EBEBEB 内侧，原值 #EBEBEB；与 stepper.cell-border 同值，由本楼层自己持有",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·收货备注上边线",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/remark-border"
+        }
+      }
+    },
+    "tab-connector-width": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188911（页签「异形左」组，切图同名）50×36，原值 50",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·页签异形连接宽度",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/tab-connector-width"
+        }
+      }
+    },
+    "tip-tag-bg": {
+      "$type": "color",
+      "$value": "#FFE9EA",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188923;918:13183（「温馨提示标签」）填充 #FFE9EA，原值 #FFE9EA；与 notification.tag-bg-important 同值，但由本楼层自己持有，不跨组件引用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·温馨提示标签底色",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/tip-tag-bg"
+        }
+      }
+    },
+    "tip-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188923;918:13185（「地址距离提示」实例的提示文案，组件 5702:192106「50m<M<100m」）填充 #333333，原值 #333333；语义层没有这个灰",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·距离提示文案色",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/tip-text"
+        }
+      }
+    }
+  },
+  "checkout-member-card": {
+    "badge-bg": {
+      "$type": "color",
+      "$value": "#FFF2DB",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188932（「左上logo」152×20，圆角 12/0/12/0）填充 #FFF2DB，原值 #FFF2DB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·左上角条底色",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/badge-bg"
+        }
+      }
+    },
+    "badge-text": {
+      "$type": "color",
+      "$value": "#018751",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188936（「续费绿卡会员享优惠」12/14/500）填充 #018751，原值 #018751",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·角条文字色",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/badge-text"
+        }
+      }
+    },
+    "logo-width": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188933（「绿卡logo」组，切图同名）38×20，原值 38；写明宽度，图片加载前角条也是 152 宽，不随图片加载跳动",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·绿卡 logo 宽度",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/logo-width"
+        }
+      }
+    },
+    "muted-text": {
+      "$type": "color",
+      "$value": "#889A8E",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188943（划线价「￥380」）、25720:188946（说明文字分段色）、I25720:188947;1041:23561（问号图标描边）都是 #889A8E，原值 #889A8E",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·划线价与说明文字色",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/muted-text"
+        }
+      }
+    },
+    "stroke-bottom": {
+      "$type": "color",
+      "$value": "rgba(60,185,99,0.1)",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930 第一层描边 #3CB963、不透明度 0.1、1px 内侧，原值 #3CB963@0.1",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·下层内描边",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/stroke-bottom"
+        }
+      }
+    },
+    "stroke-top": {
+      "$type": "color",
+      "$value": "rgba(21,130,55,0.75)",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930 第二层描边 #158237、不透明度 0.75、1px 内侧，原值 #158237@0.75（Figma 的描边数组后一项画在上面）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·上层内描边",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/stroke-top"
+        }
+      }
+    }
+  },
+  "checkout-price-detail": {
+    "arrow-width": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188973、25720:188984、25720:189011（组件 19516:58222「Right-居右」实例）7×16，原值 7；图标库没有这个窄箭头，按 T10 切图 25720:188928 还原",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·右箭头宽度",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/arrow-width"
+        }
+      }
+    },
+    "subtitle-text": {
+      "$type": "color",
+      "$value": "#999999",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188950;3981:60331（「商品金额」行的副标题「共10件」12/14/400）填充 #999999，原值 #999999；最近的灰 ΔE2000 4.33，不能归并",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·副标题文字色",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/subtitle-text"
+        }
+      }
+    },
+    "subtotal-border": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:189013（「小计」行）内阴影 INNER_SHADOW(0,0.5,0,0,#EBEBEB) 画出的上分隔线，原值 #EBEBEB；另两条白色内阴影 (9,0,0,0,#FFFFFF)、(-9,0,4,0,#FFFFFF) 把线的左右两端各遮掉 9，实现为左右各缩进 space.9 的 0.5 上边线",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·小计上分隔线",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/subtotal-border"
+        }
+      }
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188956（「满39元已免基础配送费」标签）描边 #CCCCCC 0.5 内侧，原值 #CCCCCC；取值由 color.neutral.200 推导（相同）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·配送费标签描边",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/tag-border"
+        }
+      }
+    },
+    "value-dark": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188987;929:14790（「开通绿卡」行的金额「¥45」14/16/500）填充 #333333，原值 #333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·开通绿卡金额色",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/value-dark"
+        }
+      }
+    }
+  },
   "coupon-card": {
     "amount-width": {
       "$type": "dimension",
@@ -1545,7 +1743,7 @@
     "height": {
       "$type": "dimension",
       "$value": "42px",
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds 标题栏.tsx 第 4 行的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds src/components/标题栏/标题栏.tsx:4 的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·高度",
@@ -1557,7 +1755,7 @@
     "side-width": {
       "$type": "dimension",
       "$value": "125px",
-      "$description": "ddds 标题栏左右两栏的固定宽度，是该组件专属的结构尺寸，tokens/README 已预留为组件值",
+      "$description": "ddds src/components/标题栏/标题栏.tsx:224（左栏 width: 125）、:253（右栏 width: 125）；同文件 :4 注释「三列布局：左(125px) | 中(flex-1) | 右(125px)」。是该组件专属的结构尺寸，tokens/README 已预留为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·侧栏宽度",
@@ -3299,6 +3497,20 @@
           "label": "搜索栏·容器高度",
           "provisional": true,
           "figmaPath": "search-bar/input-height"
+        }
+      }
+    }
+  },
+  "secondary-template": {
+    "header-backdrop-height": {
+      "$type": "dimension",
+      "$value": "196px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188896（提单页帧里的「提单页背景」实例，组件 21814:32819「Property 1=常规」）390×196，原值 196；组件母版是 375×188，以帧实例为准（D-2）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·渐变页头背景高度",
+          "provisional": true,
+          "figmaPath": "secondary-template/header-backdrop-height"
         }
       }
     }

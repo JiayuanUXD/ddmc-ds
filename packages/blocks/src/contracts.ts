@@ -22,6 +22,9 @@ import { categoryHeaderDef } from './category-header/category-header.contract.js
 import { categoryViewDef } from './category-view/category-view.contract.js'
 import { checkoutAddressDeliveryDef } from './checkout-address-delivery/checkout-address-delivery.contract.js'
 import { checkoutPayBarDef } from './checkout-pay-bar/checkout-pay-bar.contract.js'
+import { checkoutMemberCardDef } from './checkout-member-card/checkout-member-card.contract.js'
+import { checkoutPriceDetailDef } from './checkout-price-detail/checkout-price-detail.contract.js'
+import { pageNoticeDef } from './page-notice/page-notice.contract.js'
 import { couponListDef } from './coupon-list/coupon-list.contract.js'
 import type { BlockContract, TemplateContract } from './define.js'
 import { faqDef } from './faq/faq.contract.js'
@@ -90,6 +93,9 @@ export const profileAdRowContract = defineBlockContract(profileAdRowDef)
 export const profileServiceGridContract = defineBlockContract(profileServiceGridDef)
 export const checkoutAddressDeliveryContract = defineBlockContract(checkoutAddressDeliveryDef)
 export const checkoutPayBarContract = defineBlockContract(checkoutPayBarDef)
+export const pageNoticeContract = defineBlockContract(pageNoticeDef)
+export const checkoutMemberCardContract = defineBlockContract(checkoutMemberCardDef)
+export const checkoutPriceDetailContract = defineBlockContract(checkoutPriceDetailDef)
 export const orderTimelineContract = defineBlockContract(orderTimelineDef)
 export const orderActionBarContract = defineBlockContract(orderActionBarDef)
 export const orderItemContract = defineBlockContract(orderItemDef)
@@ -133,6 +139,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ProfileServiceGrid: profileServiceGridContract,
   CheckoutAddressDelivery: checkoutAddressDeliveryContract,
   CheckoutPayBar: checkoutPayBarContract,
+  PageNotice: pageNoticeContract,
+  CheckoutMemberCard: checkoutMemberCardContract,
+  CheckoutPriceDetail: checkoutPriceDetailContract,
   OrderTimeline: orderTimelineContract,
   OrderActionBar: orderActionBarContract,
   OrderItem: orderItemContract,

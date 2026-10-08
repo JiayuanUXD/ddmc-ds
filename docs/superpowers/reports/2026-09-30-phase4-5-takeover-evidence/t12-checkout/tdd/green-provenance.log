@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens
+
+
+ Test Files  1 passed (1)
+      Tests  84 passed (84)
+   Start at  18:29:01
+   Duration  118ms (transform 18ms, setup 0ms, import 52ms, tests 4ms, environment 0ms)
+
+exit=0

@@ -32,6 +32,18 @@ ddds 的 `NoticeBar类型` 有五种：一般/重要/绿卡/红包/倒计时。`
 | 系统通知、订单提醒等普通消息 | `general`（深色底，白字，默认） |
 | 需要用户注意的重要提示 | `important`（浅黄底，警示色字） |
 | 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） |
+| 页面内容列里的白色通知（提单页「通知条」） | `white`（白底品牌绿字，接手 T12） |
+
+## 决策：`white` 类型按 Figma 通知条 10139:52293（接手 T12）
+
+Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139:52293`「左边=icon+文字信息, 右边=关闭, 颜色=白色」，
+以提单页帧实例 `25720:188906` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 #FFFFFF（`color.bg.card`；母版是 #FFFFFF@0.9 +
+背景模糊 4，实例覆盖成实白）、`radius.card`、四周内边距 `space.9`、高 9 + 16 + 9 = 34（不套 `notice-bar.min-height` 40，那是 ddds 的值）；
+图标与文字间距 `space.3`、左组与关闭间距 `space.9`；Notice 16 与文字 `type-standard-12` 都是 `color.text.brand`；关闭 16 `color.text.tertiary`。
+新增类型、默认不变，其余三种类型的版式与截图不变（按主会话既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。
+测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾
+「NoticeBar type="white"」（计算样式）；示例 `white` 与截图基准 `notice-bar-white-chromium-darwin.png`。
+同时给关闭图标与 CTA 按钮显式写 `text-center`（交接 §5.5：以 `<button>` 渲染、里面有块级后代的按钮要显式写对齐），视觉不变。
 
 ## 关键 Props
 

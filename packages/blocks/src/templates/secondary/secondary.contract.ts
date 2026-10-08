@@ -15,6 +15,18 @@ export const secondaryProps = z.object({
     description: '透传给内部 NavBar（原名 cartBadge，number）',
   }),
   showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
+  titleSize: z.enum(['medium', 'large']).optional().meta({
+    label: '标题档位',
+    description: '透传给内部 NavBar 的 titleSize：medium=16/18/500（默认）；large=18/22/600（Figma AJikPirZmrpaP59L6Gqhnn 提单页标题 25720:188904）。接手 T12 新增',
+  }),
+  headerBackdrop: z.boolean().optional().meta({
+    label: '渐变页头背景',
+    description:
+      '只在 header=immersive 时生效（接手 T12 新增，Figma AJikPirZmrpaP59L6Gqhnn「提单页背景」25720:188896，组件 21814:32819「常规」）：' +
+      '可滚动内容区最上方垫一层高 secondary-template.header-backdrop-height（196）、渐变 secondary-template.header-backdrop（品牌绿 → 页面灰）的背景，' +
+      '随内容滚动、位于所有楼层之下（与一级页 heroImage 的头图层同样做法）；状态栏与标题栏照帧里的结构放进内容区最上方（帧里头部 25720:188898 是内容列 Frame 59 的第一项），' +
+      '楼层从标题栏下方开始。不传不渲染',
+  }),
 })
 
 export const secondaryDef = templateDef({
@@ -36,5 +48,10 @@ export const secondaryDef = templateDef({
     { name: 'immersive', label: '沉浸式（商详主图场景，默认）', props: { header: 'immersive', showCart: true, showShare: true } },
     { name: 'standard', label: '标准（白底标题栏）', props: { header: 'standard', title: '商品详情', showCart: true, showShare: true } },
     { name: 'none', label: '无标题栏（首页/一级页）', props: { header: 'none' } },
+    {
+      name: 'immersive-backdrop',
+      label: '渐变页头（提单页，Figma 25720:188895）',
+      props: { header: 'immersive', title: '确认订单', titleSize: 'large', headerBackdrop: true },
+    },
   ],
 })

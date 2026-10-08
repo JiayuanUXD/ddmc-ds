@@ -1,11 +1,18 @@
 {
+  "notice": {
+    "type": "white",
+    "iconName": "Notice",
+    "text": "开启消息通知，及时获取订单配送信息"
+  },
   "address": {
-    "name": "张先生",
-    "phone": "138****8888",
-    "tag": "家",
-    "address": "上海市长宁区金钟路968号凌空SOHO 1号楼 502室",
-    "deliveryTime": "今天 18:30-19:00 送达",
-    "deliveryType": "叮咚专送"
+    "address": "上海市浦东新区鑫智慧企业园2号楼11",
+    "contact": "叮小咚  16660654099",
+    "distanceTip": {
+      "tag": "温馨提示",
+      "text": "所选地址距离您300m以上，请仔细核对",
+      "highlight": "300m"
+    },
+    "remark": "联系不上我时放家门口；到了不要敲门"
   },
   "items": {
     "title": "送达时间",
@@ -14,58 +21,124 @@
     "items": [
       {
         "id": "ck1",
-        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "title": "元气森林气泡水",
         "image": {
-          "$asset": "cart/product-yuanqi.png"
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
         }
       },
       {
         "id": "ck2",
-        "title": "海鲜捞汁（升级版本）500ml",
+        "title": "元气森林气泡水",
         "image": {
-          "$asset": "cart/product-haoxian.png"
-        },
-        "temperatureTag": "冰鲜"
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
       },
       {
         "id": "ck3",
-        "title": "崇明小葱 200g 现摘",
+        "title": "元气森林气泡水",
         "image": {
-          "$asset": "cart/product-xiaocong.png"
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
+      },
+      {
+        "id": "ck4",
+        "title": "元气森林气泡水",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
+      },
+      {
+        "id": "ck5",
+        "title": "元气森林气泡水",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
+      },
+      {
+        "id": "ck6",
+        "title": "元气森林气泡水",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
+      },
+      {
+        "id": "ck7",
+        "title": "元气森林气泡水",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        }
+      },
+      {
+        "id": "ck8",
+        "title": "元气森林气泡水",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
         },
-        "temperatureTag": "常温"
+        "temperatureTag": "冰鲜"
       }
     ]
   },
-  "priceEstimate": {
-    "title": "金额明细",
-    "estimatedPrice": "89.50",
-    "total": "实付以结算页为准",
+  "memberCard": {
+    "badgeText": "续费绿卡会员享优惠",
+    "title": "14天后过期，立即续费年卡会员",
+    "price": "¥299/年",
+    "originalPrice": "￥380",
+    "note": "续费最高送价值39.99元好礼",
+    "noteHighlight": "39.99元"
+  },
+  "priceDetail": {
     "rows": [
       {
-        "label": "商品总价",
-        "value": "¥110.80"
+        "label": "商品金额",
+        "subtitle": "共10件",
+        "originalValue": "¥112",
+        "value": "¥102"
       },
       {
         "label": "配送费",
-        "value": "¥0.00",
-        "originalValue": "¥5.00"
+        "tag": "满39元已免基础配送费",
+        "help": true,
+        "originalValue": "¥5",
+        "value": "¥0",
+        "arrow": true,
+        "loose": true
       },
       {
-        "label": "店铺优惠",
-        "value": "-¥21.30",
-        "discount": true
+        "label": "包装费",
+        "originalValue": "¥1",
+        "value": "¥0",
+        "arrow": true
+      },
+      {
+        "label": "开通绿卡",
+        "value": "¥45",
+        "tone": "dark"
+      },
+      {
+        "label": "活动立减",
+        "value": "-¥50",
+        "tone": "discount"
+      },
+      {
+        "label": "优惠券",
+        "hint": "已选最大优惠",
+        "value": "-¥50",
+        "tone": "discount",
+        "arrow": true
       }
-    ]
+    ],
+    "balance": {
+      "label": "余额",
+      "text": "用通用余额抵扣¥20",
+      "highlight": "¥20"
+    },
+    "subtotal": {
+      "discount": "已优惠 ¥4",
+      "amount": "17"
+    }
   },
   "payBar": {
-    "totalPrice": "89.50",
-    "totalDiscount": "已省¥26.30",
-    "payButtonText": "立即支付",
-    "disabled": false
-  },
-  "addressEmpty": {
-    "deliveryTime": "今天 18:30-19:00 送达",
-    "deliveryType": "叮咚专送"
+    "amount": "88",
+    "discountText": "已优惠￥10.01"
   }
 }

@@ -20,7 +20,7 @@ interface PayloadCase {
   block: string // 契约名
   variant?: string // 默认第一个变体
   props?: Record<string, unknown> // 需要时覆盖变体 props（先过楼层自己的 props schema）
-  target: { role: 'button' | 'checkbox' | 'tab' | 'radio'; name: string | RegExp }
+  target: { role: 'button' | 'checkbox' | 'tab' | 'radio' | 'switch'; name: string | RegExp } // 接手 T12 加 switch（CheckoutPriceDetail 的余额开关）
   event: string
   payload?: Record<string, unknown> // 没有载荷的事件不写
 }
@@ -36,7 +36,7 @@ export const COVERED_BLOCKS: readonly string[] = [
   'ProfileHeader', 'ProfileBenefitBar', 'ProfileAdRow', // 接手 T9 新建的两个楼层写在同一行，不挪动下面各行的行号
   'ProfileOrderBelt',
   'ProfileServiceGrid',
-  'CheckoutAddressDelivery',
+  'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建的三个楼层写在同一行，不挪动下面各行的行号
   'CheckoutPayBar',
   'OrderTimeline',
   'OrderActionBar',
@@ -111,13 +111,13 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'ProfileAdRow', target: { role: 'button', name: /福利中心/ }, event: 'itemPress', payload: { key: 'welfare', label: '福利中心' } },
   { block: 'ProfileServiceGrid', target: { role: 'button', name: '收货地址' }, event: 'itemPress', payload: { id: 'address', label: '收货地址' } },
 
-  // CheckoutAddressDelivery（变体 default）
+  // CheckoutAddressDelivery（接手 T12 按帧 25720:188907 重做，变体 default；配送时段改由 OrderItemCorridor 的 deliveryPress 承担，deliveryTimePress 删除）
   { block: 'CheckoutAddressDelivery', target: { role: 'button', name: '选择收货地址' }, event: 'addressPress' },
-  { block: 'CheckoutAddressDelivery', target: { role: 'button', name: '选择配送时段' }, event: 'deliveryTimePress' },
+  { block: 'CheckoutAddressDelivery', target: { role: 'button', name: '站点自提' }, event: 'pickupTabPress' },
 
-  // CheckoutPayBar（变体 default：实付 89.50）
-  { block: 'CheckoutPayBar', target: { role: 'button', name: '立即支付' }, event: 'payPress', payload: { amount: '89.50' } },
-  { block: 'CheckoutPayBar', target: { role: 'button', name: '明细' }, event: 'detailPress' },
+  // CheckoutPayBar（接手 T12 按帧 25720:189034 重做，变体 default：待支付 ¥88；帧里没有「明细」入口，detailPress 删除）
+  { block: 'CheckoutPayBar', target: { role: 'button', name: '立即支付' }, event: 'payPress', payload: { amount: '88' } },
+  // 接手 T12 新建的 PageNotice、CheckoutMemberCard、CheckoutPriceDetail 用例在文件末尾 t12Cases（不挪动下面各行的行号）
 
   // OrderTimeline（变体 delivering：李师傅 13912345678）
   { block: 'OrderTimeline', target: { role: 'button', name: '联系骑士' }, event: 'contactRider', payload: { phone: '13912345678' } },
@@ -166,7 +166,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases()] // 接手 T7/T8：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases()] // 接手 T7/T8/T12：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -261,5 +261,18 @@ function t8FollowupCases(): PayloadCase[] {
     { block: 'CouponList', variant: 'available', target: { role: 'button', name: '去使用' }, event: 'use', payload: { couponId: 'available-6' } },
     // 已领的 member-8（claimedIds 含它）按钮变「去使用」，再点发 use 而不是 claim
     { block: 'CouponList', variant: 'member', props: { claimedIds: ['member-8'] }, target: { role: 'button', name: '去使用' }, event: 'use', payload: { couponId: 'member-8' } },
+  ]
+}
+
+// 接手 T12：提单页按帧 25720:188895 新建的三个楼层，同样放在文件末尾、不挪动上面的行号
+// - PageNotice 变体 default＝帧实例 25720:188906（白色、可关闭）；with-action＝ui NoticeBar green-card 类型带按钮「去续费」
+// - CheckoutMemberCard 变体 default：已勾选，点一下 → checkChange { checked: false }
+// - CheckoutPriceDetail 变体 default：余额开关已打开，点一下 → balanceChange { checked: false }
+function t12Cases(): PayloadCase[] {
+  return [
+    { block: 'PageNotice', target: { role: 'button', name: '关闭通知' }, event: 'closePress' },
+    { block: 'PageNotice', variant: 'with-action', target: { role: 'button', name: '去续费' }, event: 'actionPress' },
+    { block: 'CheckoutMemberCard', target: { role: 'checkbox', name: '勾选续费绿卡会员' }, event: 'checkChange', payload: { checked: false } },
+    { block: 'CheckoutPriceDetail', target: { role: 'switch', name: '用通用余额抵扣' }, event: 'balanceChange', payload: { checked: false } },
   ]
 }

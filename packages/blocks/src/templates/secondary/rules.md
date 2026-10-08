@@ -7,11 +7,12 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
-- (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/page-engine/templates/二级页.tsx`；
-- (c) 示例：契约变体 3 个（immersive、standard、none），示例 4 个（`secondary.demos.tsx:83`、`:90`、`:95`、`:100`）：多一个 default，内容与 immersive 相同（`:88`–`:89` 的注释）；
+- (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；接手 T12 新增可选参数 `titleSize`（透传 NavBar）与 `headerBackdrop`（渐变页头），默认不变（主体提交号见本节末行）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/page-engine/templates/二级页.tsx`。接手 T12 的渐变页头按 Figma `AJikPirZmrpaP59L6Gqhnn` 提单页帧 `25720:188895` 还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:45` 起 2 条（背景层 196 高、渐变、在内容区里随内容滚动；标题 18/22/600 白、返回箭头白、内容从标题栏下方开始），组件值 2 个 `secondary-template.*`（`packages/tokens/test/provenance.test.ts` 守着）；
+- (c) 示例：契约变体 4 个（immersive、standard、none、immersive-backdrop），示例 5 个（`secondary.demos.tsx:87`、`:94`、`:99`、`:104`、`:110`）：多一个 default，内容与 immersive 相同（`:92`–`:93` 的注释）；
 - (d) 测试：点击——无（`packages/blocks/test/blocks.test.tsx:247` 只断言未绑定时返回按钮不可交互）；键盘测试：无；
-- 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试。
+- 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试；
+- 接手 T12 主体提交：`（待补）`。
 
 ## 什么时候用
 
@@ -33,6 +34,8 @@
 | `showCart` | `boolean`（可选） | — | 透传给内部 `NavBar` |
 | `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | — | 透传给内部 `NavBar`（CONVENTIONS.md §7；原名 `cartBadge`，number） |
 | `showShare` | `boolean`（可选） | — | 透传给内部 `NavBar` |
+| `titleSize` | `'medium' \| 'large'`（可选） | `'medium'` | 透传给内部 `NavBar`：large=18/22/600（`nav-bar.title-large`，提单页标题 `25720:188904`）。接手 T12 |
+| `headerBackdrop` | `boolean`（可选） | — | 只在 `header: 'immersive'` 时生效：渐变页头，见下面的决策。接手 T12 |
 
 **`header`（头部样式，互斥）：**
 
@@ -40,6 +43,14 @@
 |------|--------|
 | 商详主图等大图铺满首屏，标题栏叠在图片上、透明背景反白图标 | `immersive`（默认） |
 | 常规二级页面，标题栏正常占位、白底深色图标 | `standard` |
+
+## 决策：渐变页头 `headerBackdrop`（接手 T12，提单页帧 `25720:188895`）
+
+- 背景：Figma「提单页背景」实例 `25720:188896`（组件 `21814:32819`「常规」）390×196，渐变 `#00B740 → #F5F5F5`（把手 0.62→0.98，竖直向下）→ 组件值 `secondary-template.header-backdrop-height`（196）与 `secondary-template.header-backdrop`（180°，色标 62% / 98%）。组件集另一个变体「大促」是远程库组件、按 key 查不到（inventory §2.5），不做。
+- 做法与一级页 `heroImage` 的头图层相同：背景层绝对定位在可滚动内容区最上方（不接收指针、`aria-hidden`），头部与楼层用 `relative` 包住画在它上面，背景随内容滚动。
+- 帧里头部（`25720:188898`：灰岛状态栏 `25720:188899` + 标题行 `25720:188900`）是内容列 Frame 59 的第一项、和卡片一起排版，所以 `headerBackdrop` 时状态栏（浅色）与标题栏（沉浸式白色图标与标题）放进内容流最上方，随内容滚动，楼层从标题栏下方开始；帧里没有滚动后的吸顶设计。
+- 标题栏高度：帧里标题行 44，NavBar 保持 42（Q10 取 A，设计负责人授权按推荐执行，治理项 `rules.navBarHeightConflict`）：头部 59 + 42 = 101，比帧（103）少 2，下面的楼层整体比帧高 2。
+- 页面用法（提单页）：`{ "header": "immersive", "title": "确认订单", "titleSize": "large", "headerBackdrop": true }`。
 
 ## 决策：`content` 插槽响应设备容器的滚动锁定信号（Track C，ddmc-ds fix-wave.md）
 

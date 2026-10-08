@@ -9,6 +9,7 @@ import { navBarMeta } from './nav-bar.meta.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
 export type NavBarAppearance = 'standard' | 'immersive'
+export type NavBarTitleSize = 'medium' | 'large'
 
 export interface NavBarProps {
   /** standard=白底深色图标（默认），immersive=透明背景+反白图标（叠在主图上） */
@@ -18,6 +19,8 @@ export interface NavBarProps {
   onBack?: () => void
   /** 标题：居中单行，超长省略号截断 */
   title?: string
+  /** 标题档位（接手 T12）：medium=16/18/500（默认，type-header-16）；large=18/22/600（nav-bar.title-large，Figma 提单页标题 25720:188904） */
+  titleSize?: NavBarTitleSize
   /** 右侧文案，与图标入口（购物车/分享）互斥 */
   rightText?: string
   onRightTextPress?: () => void
@@ -49,6 +52,7 @@ export function NavBar({
   leftAction = 'back',
   onBack,
   title,
+  titleSize = 'medium',
   rightText,
   onRightTextPress,
   showCart = false,
@@ -76,7 +80,14 @@ export function NavBar({
       </div>
 
       <div className="flex flex-1 items-center justify-center overflow-hidden">
-        {title != null && <span className={`type-header-16 overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}>{title}</span>}
+        {title != null && (
+          <span
+            className={`${titleSize === 'large' ? '' : 'type-header-16 '}overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}
+            style={titleSize === 'large' ? { font: vars.navBar.titleLarge } : undefined}
+          >
+            {title}
+          </span>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center justify-end gap-18 px-9 py-9" style={sideStyle}>

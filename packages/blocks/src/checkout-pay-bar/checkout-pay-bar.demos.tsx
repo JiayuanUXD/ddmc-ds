@@ -2,36 +2,15 @@ import type { Demo } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { checkoutPayBarBlock } from './index.js'
 
+// 接手 T12：示例与契约变体一一同名、props 相同（default＝提单页帧 25720:189034）
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '正常支付态',
-    render: () => {
-      const ctx = demoBlockContext('checkout-pay-bar-demo-default')
-      return checkoutPayBarBlock.render(
-        {
-          totalPrice: '89.50',
-          totalDiscount: '已省¥21.30',
-          payButtonText: '立即支付',
-          disabled: false,
-        },
-        ctx,
-      )
-    },
-  },
-  {
-    name: 'disabled',
-    label: '禁用态',
-    render: () => {
-      const ctx = demoBlockContext('checkout-pay-bar-demo-disabled')
-      return checkoutPayBarBlock.render(
-        {
-          totalPrice: '0.00',
-          payButtonText: '立即支付',
-          disabled: true,
-        },
-        ctx,
-      )
-    },
+    label: '提单页帧（25720:189034）',
+    render: () =>
+      checkoutPayBarBlock.render(
+        checkoutPayBarBlock.props.parse({ amount: '88', discountText: '已优惠￥10.01' }),
+        demoBlockContext('checkout-pay-bar-demo-default'),
+      ),
   },
 ]

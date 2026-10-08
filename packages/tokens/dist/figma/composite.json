@@ -131,6 +131,86 @@
       }
     }
   },
+  "checkout-address-delivery": {
+    "tab-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.06)",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "28px",
+        "spread": "0px"
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188909（页签「送货上门」选中块）DROP_SHADOW x 0、y 0、模糊 28、扩展 0、#000000@0.06，原值 0 0 28 0 #000000@0.06；异形连接里的 25720:188914 同值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单地址·选中页签阴影",
+          "provisional": true,
+          "figmaPath": "checkout-address-delivery/tab-shadow"
+        }
+      }
+    }
+  },
+  "checkout-member-card": {
+    "badge-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188936（「续费绿卡会员享优惠」）12/14/500 PingFang SC，原值 12/14/500；语义文字样式没有 12 号 500 字重的 PingFang 档（text.price.12-medium 是 DdmcSans 价格字体）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·角条文字",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/badge-label"
+        }
+      }
+    },
+    "bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#F9FFFA",
+          "position": 0
+        },
+        {
+          "color": "#EFFFF1",
+          "position": 0.502
+        }
+      ],
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188930（「绿卡会员」）GRADIENT_LINEAR #FFFFFF 18% → #EFFFF1 100%，渐变把手 (-0.5,0.48)→(0.45,1.58)，原值 #FFFFFF@18% / #EFFFF1@100%。在 372×76 的框里换算：方向 103.31°，Figma 的 18% 与 100% 落在 CSS 渐变线的 −28.26% 与 50.21%；CSS 0% 处的颜色按线性插值预先算成 #F9FFFA（白往 #EFFFF1 走了 36%），50.21% 之后保持 #EFFFF1（近似，CSS 渐变线长度与 Figma 把手不完全相同）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·卡片底色",
+          "provisional": true,
+          "figmaPath": "checkout-member-card/bg",
+          "angle": 103.31
+        }
+      }
+    }
+  },
+  "checkout-price-detail": {
+    "subtotal-amount": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "22px",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:189029（小计金额「17」）22/20/700 DdmcSans，原值 22/20/700；现有文字样式没有 22 号（text.price.20 是 20/20/700、text.price.24 是 24/28/700）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格明细·小计金额",
+          "provisional": true,
+          "figmaPath": "checkout-price-detail/subtotal-amount"
+        }
+      }
+    }
+  },
   "coupon-card": {
     "button-text": {
       "$type": "typography",
@@ -1040,12 +1120,29 @@
         "lineHeight": "{font.line-height.12}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "已废弃（阶段 3 任务 5）：NavBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值是 ddds 标题栏自绘角标的 9px/10px/字重 semibold（现有组合文字样式没有这个字号，当时登记为组件值）；ddds 标题栏这个自绘角标既不匹配 Badge/徽标的「大」变体（16px/11px/500）也不匹配「小」变体（12px/10px/500），Badge 落地时按裁决 1 取最接近的「小」变体近似（残留的尺寸/字重偏差见 task-5-report.md 对比表），故这里改写为与 badge.label-text-small 一致的取值，只作为已废弃别名保留",
+      "$description": "已废弃（阶段 3 任务 5）：NavBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值是 ddds 标题栏自绘角标的 9px/10px/字重 semibold（src/components/标题栏/标题栏.tsx:84；现有组合文字样式没有这个字号，当时登记为组件值）；ddds 标题栏这个自绘角标既不匹配 Badge/徽标的「大」变体（16px/11px/500）也不匹配「小」变体（12px/10px/500），Badge 落地时按裁决 1 取最接近的「小」变体近似（残留的尺寸/字重偏差见 task-5-report.md 对比表），故这里改写为与 badge.label-text-small 一致的取值，只作为已废弃别名保留",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·购物车角标文字",
           "provisional": true,
           "figmaPath": "nav-bar/badge-text"
+        }
+      }
+    },
+    "title-large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188904（提单页标题「确认订单」）18/22/600 PingFang SC，原值 18/22/600；text.header.18 是 18/22/500，字重不同，登记为组件值。NavBar titleSize=\"large\" 使用（接手 T12）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题栏·大号标题",
+          "provisional": true,
+          "figmaPath": "nav-bar/title-large"
         }
       }
     }
@@ -1831,6 +1928,30 @@
           "label": "评价区·评价卡渐隐底色",
           "provisional": true,
           "figmaPath": "review-area/review-card-fade-gradient",
+          "angle": 180
+        }
+      }
+    }
+  },
+  "secondary-template": {
+    "header-backdrop": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00B740",
+          "position": 0.62
+        },
+        {
+          "color": "#F5F5F5",
+          "position": 0.98
+        }
+      ],
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·渐变页头背景",
+          "provisional": true,
+          "figmaPath": "secondary-template/header-backdrop",
           "angle": 180
         }
       }

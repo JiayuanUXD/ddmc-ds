@@ -13,7 +13,9 @@ import { applyPatch, applyState } from '../src/state.js'
 import type { BlockEntry, PageConfig } from '../src/schema.js'
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
-const PHASE5_PAGES = ['category', 'cart', 'checkout', 'profile', 'order-detail']
+// 接手 T12：提单页按 Figma 帧 25720:188895 补齐后没有命名状态——帧只有一个默认态，原来的「未选收货地址」没有设计来源，
+// 按 Q7 取 C 删除（治理项 rules.orderPagesStatesSource）；「没有状态」由 packages/page/test/browser/checkout-page.test.tsx 钉住
+const PHASE5_PAGES = ['category', 'cart', 'profile', 'order-detail']
 
 function loadPage(id: string): PageConfig {
   return JSON.parse(readFileSync(join(PAGES_DIR, id, 'page.json'), 'utf8')) as PageConfig
@@ -23,7 +25,7 @@ function entriesOf(page: PageConfig): BlockEntry[] {
   return [...(page.slots.content ?? []), ...(page.slots.footer ?? [])]
 }
 
-describe('页面状态：阶段 5 的 5 个页面都有可切换状态（D4）', () => {
+describe('页面状态：阶段 5 的页面（提单页除外，见上）都有可切换状态（D4）', () => {
   for (const id of PHASE5_PAGES) {
     it(`${id} 至少声明一个状态，且每个状态都真的改变了渲染输入`, () => {
       const page = loadPage(id)

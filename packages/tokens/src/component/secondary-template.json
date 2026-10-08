@@ -1,0 +1,36 @@
+{
+  "secondary-template": {
+    "header-backdrop-height": {
+      "$type": "dimension",
+      "$value": "196px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·渐变页头背景高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188896（提单页帧里的「提单页背景」实例，组件 21814:32819「Property 1=常规」）390×196，原值 196；组件母版是 375×188，以帧实例为准（D-2）"
+    },
+    "header-backdrop": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00B740",
+          "position": 0.62
+        },
+        {
+          "color": "#F5F5F5",
+          "position": 0.98
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·渐变页头背景",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做"
+    }
+  }
+}

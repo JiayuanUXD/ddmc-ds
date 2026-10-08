@@ -107,3 +107,8 @@ task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft；�
 真实缺口，已记入报告 Concerns，不在本任务范围内补（Task 14 的 brief/rulings 都没有点名 `NavBar`）。
 **升级为 stable 需要**：(1) 补 ddds `标题栏` 属性级对照表；(2) 在
 `test/browser/components.test.tsx` 里给 `NavBar` 补一组真实的点击/键盘浏览器交互测试。
+
+接手 T12：新增可选参数 `titleSize`（`medium` 默认 16/18/500，`large` 18/22/600 = 组件值 `nav-bar.title-large`，Figma `AJikPirZmrpaP59L6Gqhnn`
+提单页标题 `25720:188904`），默认不变；示例 `large-title`，计算样式测试在 `packages/ui/test/browser/components.test.tsx` 末尾
+「NavBar titleSize="large"」。同时把 `nav-bar` 组三条旧描述改成可复核的 ddds `src/components/标题栏/标题栏.tsx:行`（`packages/tokens/test/provenance.test.ts`
+从本任务起检查 `nav-bar` 组）。提单页帧的标题行高 44（`25720:188900`），本组件保持 42（Q10 取 A，治理项 `rules.navBarHeightConflict`）。

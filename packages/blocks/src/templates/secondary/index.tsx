@@ -28,10 +28,35 @@ function ScrollableContent({ children }: { children?: ReactNode }) {
   )
 }
 
+/**
+ * 渐变页头（接手 T12，Figma AJikPirZmrpaP59L6Gqhnn 提单页帧 25720:188895）：背景层绝对定位在内容最上方（`absolute inset-x-0 top-0`，
+ * 高 secondary-template.header-backdrop-height、渐变 secondary-template.header-backdrop，不接收指针），头部与插槽内容用 `relative` 包住——
+ * 后出现的定位元素画在上面，所以头部与所有楼层都在背景之上；整个外层在可滚动内容区里，背景随内容一起滚动（与一级页 HeroLayer 同样做法）。
+ * 帧里头部（25720:188898：StatusBar 25720:188899 + 标题行 25720:188900）是内容列 Frame 59 的第一项、和卡片一起排版，所以这里也把头部放进内容流，
+ * 楼层从标题栏下方开始。标题行在帧里高 44，NavBar 保持 42（Q10 取 A，治理项 rules.navBarHeightConflict）。
+ */
+function HeaderBackdrop({ header, children }: { header: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="relative">
+      <div
+        data-part="header-backdrop"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0"
+        style={{ height: vars.secondaryTemplate.headerBackdropHeight, backgroundImage: vars.secondaryTemplate.headerBackdrop }}
+      />
+      <div className="relative">
+        {header}
+        {children}
+      </div>
+    </div>
+  )
+}
+
 export const secondaryTemplate = defineTemplate({
   ...secondaryDef,
   render: (props, slots, ctx) => {
     const immersive = props.header === 'immersive'
+    const backdrop = immersive && props.headerBackdrop === true
     const standard = props.header === 'standard'
     const none = props.header === 'none'
     const onBack = ctx.handler?.('back')
@@ -41,6 +66,7 @@ export const secondaryTemplate = defineTemplate({
       <NavBar
         appearance={immersive ? 'immersive' : 'standard'}
         title={props.title}
+        titleSize={props.titleSize}
         showCart={props.showCart}
         badge={props.badge}
         showShare={props.showShare}
@@ -61,8 +87,23 @@ export const secondaryTemplate = defineTemplate({
             {navBar}
           </div>
         )}
-        <ScrollableContent>{slots.content}</ScrollableContent>
-        {immersive && (
+        <ScrollableContent>
+          {backdrop ? (
+            <HeaderBackdrop
+              header={
+                <>
+                  <StatusBar theme="light" />
+                  {navBar}
+                </>
+              }
+            >
+              {slots.content}
+            </HeaderBackdrop>
+          ) : (
+            slots.content
+          )}
+        </ScrollableContent>
+        {immersive && !backdrop && (
           <div className="absolute inset-x-0 top-0 z-sticky">
             <StatusBar theme="light" />
             {navBar}

@@ -1440,3 +1440,47 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
     }
   }
 })
+
+// 接手 T12：import 写在这里而不是文件头，不挪动上面各行的行号（各 rules.md 按行号引用本文件）
+import { NavBar } from '../../src/nav-bar/NavBar.js'
+
+// 接手 T12（提单页按帧补齐）：NoticeBar 新类型 white 与 NavBar 可选标题档位 titleSize="large" 的计算样式。期望值取自
+// docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md §1.1（文件 AJikPirZmrpaP59L6Gqhnn，帧 25720:188895）。
+describe('NoticeBar type="white"（Figma 通知条 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，帧实例 25720:188906）', () => {
+  it('白底 r=12、内边距 9、高 34；图标与文字间距 3、文字与关闭间距 9；文字 12/14/400 #00B740；Notice 图标 #00B740；关闭图标 #808080', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '372px' }}>
+        <NoticeBar type="white" iconName="Notice" text="开启消息通知，及时获取订单配送信息" onClose={() => {}} />
+      </div>,
+    )
+    const bar = screen.container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+    const s = getComputedStyle(bar)
+    expect(s.backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(s.borderTopLeftRadius).toBe('12px')
+    expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual(['9px', '9px', '9px', '9px'])
+    expect(bar.getBoundingClientRect().height).toBeCloseTo(34, 0)
+    const text = screen.getByText('开启消息通知，及时获取订单配送信息', { exact: true }).element()
+    const t = getComputedStyle(text)
+    expect([t.fontSize, t.lineHeight, t.fontWeight, t.color]).toEqual(['12px', '14px', '400', 'rgb(0, 183, 64)'])
+    const icon = bar.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    expect(getComputedStyle(icon).color).toBe('rgb(0, 183, 64)')
+    expect(text.getBoundingClientRect().left - icon.getBoundingClientRect().right, '图标与文字间距 3（I25720:188906;4566:38519 gap 3）').toBeCloseTo(3, 0)
+    const close = screen.getByRole('button', { name: '关闭通知' }).element()
+    expect(getComputedStyle(close).color).toBe('rgb(128, 128, 128)')
+    expect(close.getBoundingClientRect().left - text.getBoundingClientRect().right, '文字与关闭间距 9（I25720:188906;4566:38509 gap 9）').toBeCloseTo(9, 0)
+  })
+})
+
+describe('NavBar titleSize="large"（提单页标题 25720:188904：18/22/600）', () => {
+  it('large：标题 18/22/600；默认（medium）仍是 16/18/500', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const large = await render(<NavBar title="确认订单" titleSize="large" />)
+    const l = getComputedStyle(large.getByText('确认订单', { exact: true }).element())
+    expect([l.fontSize, l.lineHeight, l.fontWeight]).toEqual(['18px', '22px', '600'])
+    large.unmount()
+    const medium = await render(<NavBar title="商品详情" />)
+    const m = getComputedStyle(medium.getByText('商品详情', { exact: true }).element())
+    expect([m.fontSize, m.lineHeight, m.fontWeight]).toEqual(['16px', '18px', '500'])
+  })
+})
