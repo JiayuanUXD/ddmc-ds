@@ -18,7 +18,8 @@
 //   B 实现：反引号里能在 tokens.json 找到的路径按设计变量解析，解析值必须出现在「解析值」列；还要在「实现文件」里找到它被用到
 //     （vars 访问路径、CSS 变量名、theme.css 里引用该变量的 @utility 类名，或 Tailwind 间距/圆角类）。
 //   C 结论：以「一致」或「偏差：」开头；写「一致」的行，原文里的每个颜色（含 ddds 色板名，按 src/tokens/colors.ts 换算）都必须等于
-//     某个设计变量的解析颜色（有设计变量时）。
+//     某个设计变量的解析颜色（有设计变量时）；尺寸、间距、圆角、字号、行高、字重、数字类设计变量的解析值都必须在原文里找到相等的
+//     数值（规则见「数值类『一致』行」一节，修复轮 1 加）。
 //   出处不是 ddds/figma 写法、或实现里有不是设计变量的项（组件名、layers.ts 等），该行（或该行的实现部分）列为 MANUAL，
 //   必须在 t14-table/manual-check.md 里有同一行号的人工结论（「| <节>#<行> | … | 结论 |」），否则 FAIL。
 //
@@ -174,6 +175,82 @@ function paletteColors(text) {
   return out
 }
 
+// ---------- 数值类「一致」行：出处原文里的数值与设计变量的解析值比较（接手 T14 修复轮 1，评审 Important-1） ----------
+// 规则（写「一致」的行，逐个设计变量检查；颜色、渐变、阴影由上面的颜色检查管，这里跳过）：
+//   - 尺寸/间距/圆角/边长类（type dimension、size）：解析值（px）必须与原文里某个数字相等（差 < 0.01）；负数按绝对值比
+//     （如 ddds `top: -13` 对组件值 13，楼层取负值）。Tailwind 的 `w-px`、`gap-px` 这类写法按 1 计。
+//     例外：`radius.full`（G5：全圆角一律用 radius.full，原文写 2.5、100、30、'50%' 都算）。
+//   - 数字类（type number，如不透明度 0.3）：必须与原文里某个数字相等。
+//   - 文字样式（typography）：从原文里分别读出字号、行高、字重——Figma 的 `14/16/400/0`（含 runs 里的 `"¥":12/14/700/0`）、
+//     （Tailwind 不带宽度的 `border`、`border-b` 按 1px 计；同一行另有长度类设计变量正好等于原文行高时，视为行高被它覆盖。）
+//     ddds 的 `fontSize: 14`、`text-[14px]`、`lineHeight: '16px'`、`leading-[16px]`、`lineHeight: 1`（= 字号）、`fontWeight: 500`、
+//     `font-medium/semibold/bold`。原文写了的那一项必须对得上：字号、字重相等；行高差 ≤ 1px（G5 的行高归并，如 18.2 → 18）。
+//     原文没写的项不比（ddds 常常不写行高，浏览器取 normal；字重不写＝400，但原文有多套字号、字重写得比字号少时，400 也算在内）。
+//     三项都读不到时 FAIL（没法核对）。
+//   不一致却写「一致」的行判 FAIL；应当改写成「偏差：…」。
+const WEIGHT_WORD = { 'font-normal': 400, 'font-medium': 500, 'font-semibold': 600, 'font-bold': 700 }
+function quoteNumbers(text) {
+  const cleaned = text
+    .replace(/#[0-9A-Fa-f]{3,8}(@[\d.]+)?/g, ' ')
+    .replace(/rgba?\([^)]*\)/g, ' ')
+    .replace(/(?<=[a-z]-)px(?![\w-])/g, '1')
+    .replace(/(?<![\w-])border(?:-[trblxy])?(?![\w\[-])/g, ' 1 ')
+  return (cleaned.match(NUM) ?? []).map((n) => Math.abs(Number(n)))
+}
+function typographyFacts(text) {
+  const sizes = []
+  const lines = []
+  const weights = []
+  for (const m of text.matchAll(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d{3})(?:\/-?[\d.]+)?/g)) {
+    sizes.push(Number(m[1]))
+    lines.push(Number(m[2]))
+    weights.push(Number(m[3]))
+  }
+  for (const m of text.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)/g)) sizes.push(Number(m[1]))
+  for (const m of text.matchAll(/(?<![\w-])text-\[(\d+(?:\.\d+)?)px\]/g)) sizes.push(Number(m[1]))
+  for (const m of text.matchAll(/lineHeight:\s*'(\d+(?:\.\d+)?)px'/g)) lines.push(Number(m[1]))
+  for (const m of text.matchAll(/lineHeight:\s*(\d+(?:\.\d+)?)(?![\d.]*px)/g)) {
+    const n = Number(m[1])
+    if (n <= 3) for (const sz of sizes.length ? sizes : []) lines.push(sz * n)
+    else lines.push(n)
+  }
+  for (const m of text.matchAll(/leading-\[(\d+(?:\.\d+)?)px\]/g)) lines.push(Number(m[1]))
+  for (const m of text.matchAll(/fontWeight:\s*(\d{3})/g)) weights.push(Number(m[1]))
+  for (const [word, w] of Object.entries(WEIGHT_WORD)) if (new RegExp(`(?<![\\w-])${word}(?![\\w-])`).test(text)) weights.push(w)
+  if (weights.length > 0 && sizes.length > weights.length) weights.push(400)
+  return { sizes, lines, weights }
+}
+function numericMismatches(text, rowTokens) {
+  const out = []
+  const nums = quoteNumbers(text)
+  const has = (v, tol = 0.01) => nums.some((q) => Math.abs(q - v) < tol)
+  for (const t of rowTokens) {
+    if (t.type === 'dimension' || t.type === 'size') {
+      if (t.path === 'radius.full') continue
+      const v = Number.parseFloat(String(t.value))
+      if (Number.isNaN(v)) continue
+      if (!has(Math.abs(v))) out.push(`结论写一致，但 ${t.path}（${t.value}）在出处原文里找不到相等的数值`)
+    } else if (t.type === 'number') {
+      if (!has(Math.abs(Number(t.value)))) out.push(`结论写一致，但 ${t.path}（${t.value}）在出处原文里找不到相等的数值`)
+    } else if (t.type === 'typography') {
+      const { sizes, lines, weights } = typographyFacts(text)
+      const size = Number.parseFloat(t.value.fontSize)
+      const line = Number.parseFloat(t.value.lineHeight)
+      const weight = Number(t.value.fontWeight)
+      if (sizes.length + lines.length + weights.length === 0) {
+        out.push(`结论写一致，但出处原文里读不到字号、行高、字重，无法核对 ${t.path}`)
+        continue
+      }
+      if (sizes.length && !sizes.some((x) => Math.abs(x - size) < 0.01)) out.push(`结论写一致，但 ${t.path} 字号 ${size} 与原文字号 ${sizes.join('/')} 不符`)
+      // 同一行另有一个长度类设计变量正好等于原文行高时，视为实现用它覆盖了文字样式的行高（如 ProductInfoList 左列 14 号字配 18 行高）
+      const overridden = rowTokens.some((o) => o.type === 'dimension' && lines.some((x) => Math.abs(x - Number.parseFloat(String(o.value))) < 0.01))
+      if (lines.length && !overridden && !lines.some((x) => Math.abs(x - line) <= 1)) out.push(`结论写一致，但 ${t.path} 行高 ${line} 与原文行高 ${lines.join('/')} 相差超过 1px`)
+      if (weights.length && !weights.includes(weight)) out.push(`结论写一致，但 ${t.path} 字重 ${weight} 与原文字重 ${weights.join('/')} 不符`)
+    }
+  }
+  return out
+}
+
 // ---------- 人工核对 ----------
 const manualDone = new Map()
 if (existsSync(MANUAL)) {
@@ -252,6 +329,7 @@ for (const raw of lines) {
   // B 实现
   const items = implCell.split('、').map((s) => s.trim()).filter(Boolean)
   const tokenColors = []
+  const rowTokens = []
   let tokenCount = 0
   for (const item of items) {
     const name = backticks(item)[0]
@@ -261,6 +339,7 @@ for (const raw of lines) {
       continue
     }
     tokenCount++
+    rowTokens.push(t)
     const val = formatToken(t)
     if (t.type === 'color') tokenColors.push(normColor(val))
     if (t.type === 'gradient') tokenColors.push(...val.split('→'))
@@ -291,6 +370,7 @@ for (const raw of lines) {
     for (const { name, value } of paletteColors(quotes.join(' '))) {
       if (!tokenColors.includes(value)) fails.push(`结论写一致，但原文色板 ${name}（${value}）不等于任何设计变量的解析颜色`)
     }
+    fails.push(...numericMismatches(quotes.join(' '), rowTokens))
   }
   if (manual.length && !manualDone.has(id)) fails.push(`需要人工核对（${manual.join('；')}），manual-check.md 里没有 ${id} 的结论`)
   const status = fails.length ? 'FAIL' : manual.length ? 'MANUAL' : 'PASS'

@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T13 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `status`（必填）、`detailText`（默认「详细信息」）；事件 `detailPress` 没有载荷；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:48`、`:58` 两条（高 24、左内边距 6、页面边距 9、20/24/500；「详细信息」14/16/400、向右箭头与间距 3），用例名写节点 id。没有组件值。全局对照表由接手 T14 重做；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.6 共 6 行（一致 6、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:48`、`:58` 两条（高 24、左内边距 6、页面边距 9、20/24/500；「详细信息」14/16/400、向右箭头与间距 3），用例名写节点 id。没有组件值。逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.6 共 6 行（一致 6、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:287`，由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实订单详情页「详细信息」打开履约轨迹占位浮层——`packages/page/test/browser/order-detail-page.test.tsx:123`；无处理器守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：「详细信息」的去向有设计（Q7）；对照表 §5.6 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；

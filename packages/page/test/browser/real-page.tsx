@@ -12,7 +12,7 @@ import { render, type RenderResult } from 'vitest-browser-react'
 import { PageView } from '../../src/PageView.js'
 import type { ContentSource } from '../../src/refs.js'
 import type { Registry } from '../../src/registry.js'
-import { pageConfigSchema } from '../../src/schema.js'
+import { pageConfigSchema, type PageConfig } from '../../src/schema.js'
 import type { Issue } from '../../src/validate.js'
 
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
@@ -48,15 +48,25 @@ export function realPageIds(): string[] {
   return [...pages.keys()].sort()
 }
 
-export async function renderRealPage(pageId: string, state?: string): Promise<RenderResult> {
+/** content/pages/<id>/page.json 原文（未过 schema），给需要在测试里派生配置的用例用 */
+export function realPageRaw(pageId: string): unknown {
   const raw = pages.get(pageId)
   if (raw === undefined) throw new Error(`content/pages/${pageId}/page.json 不存在（现有：${realPageIds().join('、')}）`)
-  const config = pageConfigSchema.parse(raw)
+  return raw
+}
+
+export async function renderRealPage(pageId: string, state?: string): Promise<RenderResult> {
+  return renderPageConfig(pageConfigSchema.parse(realPageRaw(pageId)), pageId, state)
+}
+
+/** 用真实注册表与内容源渲染一份页面配置（接手 T14 修复轮：给只在测试里派生的配置用，例如给页面变量挂一个显示位置）；
+ * 视口与「渲染时报问题即抛错」的规则与 renderRealPage 相同 */
+export async function renderPageConfig(config: PageConfig, label: string, state?: string): Promise<RenderResult> {
   await page.viewport(DEVICE.width, DEVICE.height)
   const issues: Issue[] = []
   const screen = await render(<PageView config={config} registry={realRegistry} content={realContent} state={state} onIssue={(issue) => issues.push(issue)} />)
   if (issues.length > 0) {
-    throw new Error(`页面 ${pageId}${state ? `（状态 ${state}）` : ''} 渲染时报出 ${issues.length} 个问题：${issues.map((i) => `${i.code} ${i.path} ${i.message}`).join('；')}`)
+    throw new Error(`页面 ${label}${state ? `（状态 ${state}）` : ''} 渲染时报出 ${issues.length} 个问题：${issues.map((i) => `${i.code} ${i.path} ${i.message}`).join('；')}`)
   }
   return screen
 }

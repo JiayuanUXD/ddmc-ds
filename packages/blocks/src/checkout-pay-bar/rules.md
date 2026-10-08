@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T12 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `label`、`currency`、`amount`、`discountText`、`payButtonText`；事件 `payPress`，载荷 `{ amount }`。原来的 `totalPrice`/`totalDiscount`/`disabled`、事件 `detailPress` 与变体 `disabled` 删除——帧里没有「明细」入口，也没有禁用态，版本 2.0.0（接手 T12，主体提交号见本节末行）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:283` 起 2 条（白底高 54 与内边距、金额与已优惠的文字；「立即支付」112×42、r=20、红渐变），用例名写节点 id。没有组件值（全部复用已有变量）。全局对照表由接手 T14 重做；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §4.10 共 7 行（一致 7、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:283` 起 2 条（白底高 54 与内边距、金额与已优惠的文字；「立即支付」112×42、r=20、红渐变），用例名写节点 id。没有组件值（全部复用已有变量）。逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §4.10 共 7 行（一致 7、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:119`（`payPress { amount: '88' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实提单页里「立即支付」跳转订单详情——`packages/page/test/browser/checkout-page.test.tsx:77`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：对照表 §4.10 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；

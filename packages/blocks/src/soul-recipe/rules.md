@@ -53,4 +53,5 @@
 | 第 45-54 行 结构数值 | 手写 306 宽、230 高、top 98、28.5 图标 | `vars.soulRecipe.cardWidth/coverHeight/coverTextTop/playIconSize` | 结构化空间尺寸变量 |
 | 第 59 行 食材图描边 | 手写 0.6px 及近似 token `accentGold.hover` | `vars.soulRecipe.imageBorderWidth` + `vars.soulRecipe.imageStroke`（精确值 #FFEAD3） | 精确还原设计稿描边色 |
 | 第 63 行 芯片颜色 | 近似色 `accentOrange.opacity30` / `accentGold.brown1` | `vars.soulRecipe.chipBg`（#FFDBB4） + `vars.soulRecipe.chipLabelText`（#763900） | 精确还原设计稿芯片颜色 |
+| 第 50 行 封面文字 | `fontSize: 24, fontWeight: 600`，字族 `zihunbudingti` | `vars.text.header['24']`（24/28/500）+ 基础字族 | 偏差：字重 600 → 500、没有还原 zihunbudingti 字族；见对照表 §3.10（接手 T14），待修复 |
 | 第 70 行 引语颜色 | 近似色 `accentGoldMember.gold4` | `vars.soulRecipe.descriptionText`（#FFF4CB） | 精确还原设计稿文字色 |

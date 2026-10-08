@@ -9,10 +9,8 @@
 import { describe, expect, it } from 'vitest'
 import type { RenderResult } from 'vitest-browser-react'
 import mock from '../../../../content/mocks/order-detail.json'
-import { runActions } from '../../src/actions.js'
-import type { Action } from '../../src/schema.js'
 import { pageConfigSchema } from '../../src/schema.js'
-import { realContent, renderRealPage } from './real-page.js'
+import { renderPageConfig, renderRealPage } from './real-page.js'
 
 const bodyText = (screen: RenderResult) => screen.container.ownerDocument.body.textContent ?? ''
 
@@ -174,17 +172,23 @@ describe('真实订单详情页（content/pages/order-detail）按帧 25708:1759
     expect(binding.map((a) => a.action)).toEqual(['increment', 'toast'])
     expect(binding[0]!.var).toBe('cartCount')
     expect(raw.vars, '页面声明了 cartCount').toHaveProperty('cartCount')
-    // 行为层面：把页面真实的绑定交给引擎的 runActions，从页面声明的初始值出发，cartCount 每点一次加一（0 → 1 → 2）
+    // 行为层面（接手 T14 修复轮）：在真实页面里点「加购物车」，读页面变量 cartCount 的显示值。cartCount 在帧里没有显示位置，
+    // 测试派生一份配置：只把「小哥面板」的未读角标 unreadCount 改成 { $var: 'cartCount' } 当作探针（为 0 时不显示），
+    // 其余（含 orderItem 的 addToCartPress 绑定）与 page.json 原样相同——点击链路「按钮 → 楼层事件 → 引擎动作 → 页面变量」全程是真的
     const config = pageConfigSchema.parse(raw)
-    const ctx = { config, content: realContent }
-    const once = runActions(binding as Action[], { ...ctx, vars: { ...config.vars } })
-    expect(once.error).toBeUndefined()
-    expect(config.vars?.cartCount).toBe(0)
-    expect(once.vars.cartCount).toBe(1)
-    expect(runActions(binding as Action[], { ...ctx, vars: once.vars }).vars.cartCount).toBe(2)
-    const screen = await renderRealPage('order-detail')
-    await screen.getByRole('button', { name: '加购物车' }).first().click()
+    expect(config.vars?.cartCount, '初值 0').toBe(0)
+    const probe = structuredClone(config)
+    const rider = probe.slots.content!.find((e) => e.id === 'orderRiderPanel')!
+    rider.props = { ...(mock.rider as Record<string, unknown>), unreadCount: { $var: 'cartCount' } }
+    const screen = await renderPageConfig(probe, 'order-detail（cartCount 探针）')
+    const badge = () => blockEl(screen, 'OrderRiderPanel').querySelector('[data-ddmc-component="Badge"]')?.textContent ?? null
+    expect(badge(), '0 时角标不显示').toBeNull()
+    const addToCart = screen.getByRole('button', { name: '加购物车' }).first()
+    await addToCart.click()
+    await expect.poll(badge, { message: '点一次后 cartCount = 1' }).toBe('1')
     await expect.poll(() => bodyText(screen).includes('已加入购物车')).toBe(true)
+    await addToCart.click()
+    await expect.poll(badge, { message: '点两次后 cartCount = 2' }).toBe('2')
   })
 
   it('通知条关闭后真的不显示（页面变量 noticeVisible）', async () => {

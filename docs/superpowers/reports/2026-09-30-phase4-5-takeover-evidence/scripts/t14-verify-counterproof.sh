@@ -24,3 +24,7 @@ run "5 写一个实现里没用到的设计变量" table '| `search-bar.btn-bg` 
 run "6 Figma 原文写错字重" table '| `figma:25708:175998` | `fill=#1A1A1A font=20/24/500/0`' '| `figma:25708:175998` | `fill=#1A1A1A font=20/24/600/0`'
 run "7 解析值与设计变量不符" table '| `search-bar.divider-height`、`size.1`、`search-bar.divider-bg` | 18px、1px、#CCCCCC |' '| `search-bar.divider-height`、`size.1`、`search-bar.divider-bg` | 18px、1px、#E6E6E6 |'
 run "8 删掉一行人工结论" manual '| 2.9#2 |' '| 2.9#99 |'
+# 修复轮 1（评审 Important-1）：数值类「一致」行
+run "9 评审的反证：变量换成实现里也用到的 space.2、解析值同步改 2px，出处仍是 9px，结论仍写一致" table '`gap-[9px] px-[9px]` | `space.9` | 9px | 一致' '`gap-[9px] px-[9px]` | `space.2` | 2px | 一致'
+run "10 文字样式换成字重不同的 text.header.14（解析值同步），原文是 400" table '| `figma:25708:176000` | `fill=#1A1A1A font=14/16/400/0` | `text.standard.14`、`color.text.primary` | 14px/16px/400、#1A1A1A | 一致 |' '| `figma:25708:176000` | `fill=#1A1A1A font=14/16/400/0` | `text.header.14`、`color.text.primary` | 14px/16px/500、#1A1A1A | 一致 |'
+run "11 数字类变量对不上（星级空心不透明度原文 0.3）" table '| `review-area.star-gap`、`size.10`、`review-area.star-empty-opacity` | 4.5px、10px、0.3 | 一致 |' '| `review-area.star-gap`、`size.10`、`profile-header.action-icon-opacity` | 4.5px、10px、0.9 | 一致 |'

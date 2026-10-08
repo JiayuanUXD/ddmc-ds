@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T12 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `badgeText`、`title`、`price`、`originalPrice`、`note`、`noteHighlight`、`checked`（默认 true）、`checkLabel`；事件 `checkChange`，载荷 `{ checked }`（点击之后的状态）（接手 T12，主体提交号见本节末行）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:172` 起 4 条（r=12、高 76、渐变底、两层内描边、左右各留 9；左上角条；主文案与右侧最小间距 24、价格、划线价、勾选；说明与标红），用例名写节点 id。组件值 8 个 `checkout-member-card.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.4 共 9 行（一致 8、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:172` 起 4 条（r=12、高 76、渐变底、两层内描边、左右各留 9；左上角条；主文案与右侧最小间距 24、价格、划线价、勾选；说明与标红），用例名写节点 id。组件值 8 个 `checkout-member-card.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.4 共 9 行（一致 8、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:275`（`checkChange { checked: false }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`，checkbox 按空格）两组执行；真实提单页里勾选真的切换——`packages/page/test/browser/checkout-page.test.tsx:53`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：对照表 §5.4 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；勾选后金额怎么变需要设计（见「常见误用」）；

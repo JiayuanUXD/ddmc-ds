@@ -54,7 +54,7 @@
 | 卡片底色与圆角 | `ddds:src/components/金刚位/金刚位.tsx:175-176` | `backgroundColor: 'rgba(255,255,255,0.97)', borderRadius: 12,` | `icon-grid.card-bg`、`radius.12` | rgba(255,255,255,0.97)、12px | 一致 |
 | 卡片内边距 | `ddds:src/components/金刚位/金刚位.tsx:177-180` | `paddingTop: 12, paddingBottom: 12, paddingLeft: 9, paddingRight: 9,` | `space.12`、`space.9` | 12px、9px | 一致 |
 | 行间距 | `ddds:src/components/金刚位/金刚位.tsx:183` | `gap: 9,` | `space.9` | 9px | 一致 |
-| 图标尺寸（标准 / 第三行小图标） | `ddds:src/components/金刚位/金刚位.tsx:20` | `const size = item.iconSize ?? 48` | `icon-grid.standard-icon-size`、`icon-grid.small-icon-size` | 48px、38px | 一致（38 见同文件第 21 行 `size === 38`） |
+| 图标尺寸（标准 / 第三行小图标） | `ddds:src/components/金刚位/金刚位.tsx:20-21` | `const size = item.iconSize ?? 48` `size === 38` | `icon-grid.standard-icon-size`、`icon-grid.small-icon-size` | 48px、38px | 一致 |
 | 图标与文字间距 | `ddds:src/components/金刚位/金刚位.tsx:21` | `const gap = size === 38 ? 6 : 8` | `space.6`、`space.8` | 6px、8px | 一致 |
 | 文字颜色（小图标 / 标准） | `ddds:src/components/金刚位/金刚位.tsx:23` | `const labelColor = size === 38 ? '#333333' : '#4D4D4D'` | `icon-grid.label-color-small`、`icon-grid.label-color-standard` | #333333、#4D4D4D | 一致 |
 | 角标底色与圆角 | `ddds:src/components/金刚位/金刚位.tsx:55-57` | `backgroundColor: '#FF3133',` `borderRadius: '7.5px 7.5px 7.5px 2px',` | `icon-grid.badge-bg`、`icon-grid.badge-radius-round`、`icon-grid.badge-radius-sharp` | #FF3133、7.5px、2px | 一致 |
@@ -725,7 +725,7 @@
 | 补偿说明 | `figma:I25708:176003;10204:23446` | `fill=#808080 font=14/16/400/0` | `text.standard.14`、`color.text.tertiary` | 14px/16px/400、#808080 | 一致 |
 | 「更多」 | `figma:I25708:176003;10204:23448` | `fill=#1A1A1A font=14/16/400/0` | `text.standard.14`、`color.text.primary` | 14px/16px/400、#1A1A1A | 一致 |
 | 按钮组间距 | `figma:I25708:176003;10204:23449` | `layout=H pad=0/0/0/0 gap=6` | `space.6` | 6px | 一致 |
-| 描边按钮 | `figma:I25708:176003;10204:23451;3036:23571` | `r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12` | `radius.full`、`order-action-bar.button-border`、`size.0-5`、`space.12`、`size.30` | 9999px、#CCCCCC、0.5px、12px、30px | 一致（高 30 见同行 `80x30`） |
+| 描边按钮 | `figma:I25708:176003;10204:23451;3036:23571` | `80x30` `r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12` | `radius.full`、`order-action-bar.button-border`、`size.0-5`、`space.12`、`size.30` | 9999px、#CCCCCC、0.5px、12px、30px | 一致 |
 | 按钮文字 | `figma:I25708:176003;10204:23451;3036:23574` | `fill=#1A1A1A font=14/16/400/0` | `text.standard.14`、`color.text.primary` | 14px/16px/400、#1A1A1A | 一致 |
 | 待支付「去支付」实心按钮 | `figma:I10204:23454;3036:23571` | `r=100 fill=GRADIENT_LINEAR(#24D64E→#2DBA59)` | `radius.full`、`gradient.brand` | 9999px、#24D64E→#2DBA59 | 一致 |
 | 待支付提示条 | `figma:10204:23441` | `r=9 fill=#F5F5F5 layout=H pad=9/0/9/6 gap=6` | `radius.9`、`color.bg.page`、`space.9`、`space.6` | 9px、#F5F5F5、9px、6px | 一致 |
@@ -765,7 +765,7 @@
 | 商品图 | `figma:I25720:188929;4470:134375;2760:5087` | `54x54 at=0,0 r=9 fill=#FFFFFF` | `order-item-corridor.item-size`、`radius.9`、`color.bg.card` | 54px、9px、#FFFFFF | 一致 |
 | 商品图叠色 | `figma:I25720:188929;4470:134375;2760:5089` | `fill=#F8F8F8 blend=MULTIPLY` | `stepper.box-bg` | #F7F7F7 | 偏差：Figma #F8F8F8、实现借用 Stepper 的 #F7F7F7（差 1 个色阶），且跨组件引用了 `stepper.*`，与 T11–T13「组件值不跨组件引用」的做法不一致；列入报告「建议修复」 |
 | 温层标签 | `figma:I25720:188929;4470:134379;2861:6352` | `23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1)` | `order-item-corridor.temperature-tag-gradient`、`radius.9` | #3F72F2→#265BE1、9px | 一致 |
-| 「查看更多」阴影 | `figma:I25720:188929;10232:95916;2977:11736` | `op=0.6 fill=#CCCCCC fx=LAYER_BLUR(0,0,14,0)` | `order-item-corridor.more-shadow`、`order-item-corridor.more-shadow-blur` | rgba(204, 204, 204, 0.6)、7px | 一致（Figma 模糊半径 14 换算为 CSS blur 7，见变量描述） |
+| 「查看更多」阴影 | `figma:I25720:188929;10232:95916;2977:11736` | `op=0.6 fill=#CCCCCC fx=LAYER_BLUR(0,0,14,0)` | `order-item-corridor.more-shadow`、`order-item-corridor.more-shadow-blur` | rgba(204, 204, 204, 0.6)、7px | 偏差：数值经过换算——Figma 图层模糊 14 是半径，CSS `blur()` 取标准差，按 Figma 开发模式「复制为 CSS」换算为 7（见变量描述），视觉等价，不处理 |
 | 「共10件」 | `figma:I25720:188929;10232:95919` | `fill=#808080 font=12/14/400/0` | `text.standard.12`、`color.text.tertiary` | 12px/14px/400、#808080 | 一致 |
 
 ### 5.14 NoticeBar white-button 类型（ui，接手 T13 新增）
