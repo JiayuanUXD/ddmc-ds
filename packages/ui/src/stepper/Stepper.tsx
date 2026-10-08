@@ -133,11 +133,12 @@ function SmallStepper({
   className?: string
 }) {
   const overlap: CSSProperties = { marginRight: `calc(${vars.size['0-5']} * -1)` }
+  // 每格 0.5px 描边用内侧阴影画，不用 CSS border（接手整修 A）：Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，而减号/加号的
+  // hit-area-min-s/-e 的 ::before 容纳块是 padding box，钉死的那一侧会缩进 1px，上下探出去的热区在格子外沿缺 1px
+  //（packages/ui/test/browser/outline-hit-area.test.tsx 量到）。相邻格仍用 -0.5px 负边距叠合，两格的阴影落在同一条 0.5px 上
   const cellBase: CSSProperties = {
     height: vars.stepper.cellHeightSmall,
-    borderWidth: vars.size['0-5'],
-    borderStyle: 'solid',
-    borderColor: vars.stepper.cellBorder,
+    boxShadow: `inset 0 0 0 ${vars.size['0-5']} ${vars.stepper.cellBorder}`,
     boxSizing: 'border-box',
   }
 

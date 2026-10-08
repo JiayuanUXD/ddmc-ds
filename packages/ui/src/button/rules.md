@@ -65,6 +65,12 @@
 
 ddds 参考实现里，`Primary` 按下时渐变加深、`Secondary` 按下时浅绿底，对应 Figma `状态=Clicked`。这两个按下态的取值在现有设计变量里都没有对应（分别需要一个更深的渐变、一个 9% 透明度的绿色浅底），且任务的测试要求（点击触发 `onPress`、禁用不触发、截图基准）都不依赖按下态视觉。本阶段先不迁移，避免为一个未测试的视觉细节新增多个组件值；如后续页面明确需要，再补充 `button.gradient-pressed` 等组件值。
 
+## 决策：secondary 的 0.5px 描边用内侧阴影画（接手整修 A，改了视觉）
+
+`secondary` 的绿描边（`color.brand.default`，`size.0-5`）用 `box-shadow: inset 0 0 0 0.5px` 画，不用 CSS `border`。原因：Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，而 `hit-area-min` 的 `::before` 是绝对定位、容纳块是按钮的 padding box——按钮宽于 44 时，上下探出去的热区左右各缺 1px（`packages/ui/test/browser/outline-hit-area.test.tsx` 按按钮外沿量 5 个探针，改前四档尺寸全部落空，改后全部命中；订单楼层的描边按钮 `order-button.tsx` 在接手 T11 查到同一根因，做法相同）。
+
+视觉变化：描边不再占盒子，1 倍屏上描边由取整后的 1px 变回 0.5px（更细），按钮宽度少 2px（左右两条 border）；2 倍屏上描边位置与粗细不变，宽度少 1px。截图基准 `button-secondary-large`、`button-secondary-medium` 与楼层 `promo-activities-default` 随之更新（逐张检查见 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/baselines.md`）。primary 不受影响。
+
 ## 示例
 
 ```tsx

@@ -45,7 +45,7 @@ const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: 'text-inverse',
-  secondary: 'border bg-transparent text-brand border-brand',
+  secondary: 'bg-transparent text-brand',
 }
 
 const markers = componentMarkers(buttonMeta)
@@ -74,7 +74,10 @@ export function Button({
   const spec = SIZE_SPEC[size]
   const style: CSSProperties = {}
   if (variant === 'primary') style.backgroundImage = vars.gradient.brand
-  if (variant === 'secondary') style.borderWidth = vars.size['0-5']
+  // secondary 的 0.5px 绿描边用内侧阴影画，不用 CSS border（接手整修 A，同订单楼层 order-button.tsx 的做法）：Chromium 在 1 倍屏上把
+  // 0.5px 的 border 取整成 1px，而 hit-area-min 的 ::before 容纳块是 padding box，按钮宽于 44 时上下探出去的热区左右各缺 1px
+  //（packages/ui/test/browser/outline-hit-area.test.tsx 量到）。内侧阴影不占盒子，描边位置与粗细在 2 倍屏上与原来相同
+  if (variant === 'secondary') style.boxShadow = `inset 0 0 0 ${vars.size['0-5']} ${vars.color.brand.default}`
 
   const wrapClassName = [
     'relative hit-area-min inline-flex items-center justify-center rounded-full whitespace-nowrap select-none text-center',

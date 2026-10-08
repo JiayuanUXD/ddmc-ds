@@ -94,6 +94,12 @@ final-review.md I5 点名，本轮补齐：
   重叠，不需要知道数字格当前的实际渲染宽度是多少（这个宽度本身还会随显示的数字位数变化，见下方
   决策）。
 
+## 决策：small 每格的 0.5px 描边用内侧阴影画（接手整修 A，改了视觉）
+
+`small` 三格的描边（`stepper.cell-border`，`size.0-5`）用 `box-shadow: inset 0 0 0 0.5px` 画，不用 CSS `border`；相邻格仍用 `marginRight: calc(0.5px * -1)` 叠合，两格的阴影落在同一条 0.5px 上。原因同 `button/rules.md`「决策：secondary 的 0.5px 描边用内侧阴影画」：1 倍屏上 0.5px 的 border 被取整成 1px，减号 `hit-area-min-s`、加号 `hit-area-min-e` 的 `::before` 钉在 padding box 边缘，上下探出去的热区在格子外沿缺 1px（`packages/ui/test/browser/outline-hit-area.test.tsx` 按格子外沿量 5 个探针，改前减号落空，改后减号、加号全部命中）。
+
+视觉变化：1 倍屏上每格描边由 1px 变回 0.5px，中间数字格少了左右两条 border 的宽度（数字格宽度随内容撑开，见上一节）；截图基准 `stepper-small-*` 四张随之更新（逐张检查见 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/baselines.md`）。`large` 没有描边，不受影响。
+
 ## 示例
 
 ```tsx
