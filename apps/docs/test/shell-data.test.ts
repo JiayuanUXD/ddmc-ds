@@ -9,6 +9,8 @@ import { collectPageNav, readDsVersion } from '../scripts/nav-index-plugin.js'
 import { resolveThumbnailPaths } from '../scripts/thumbnails-plugin.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+/** 楼层用法的夹具「仓库根」：下面只有 content/pages（见 F6 用例） */
+const BLOCK_USAGE_FIXTURE_ROOT = fileURLToPath(new URL('./fixtures/block-usage/', import.meta.url))
 
 interface EntryLike {
   type?: string
@@ -109,5 +111,29 @@ describe('楼层用法', () => {
     expect(usage.PrimaryTemplate!.where).toEqual({ kind: 'page-template' })
     expect(usage.SecondaryTemplate!.where).toEqual({ kind: 'page-template' })
     expect(usage.ProductGallery!.where).toEqual({ kind: 'block' })
+  })
+
+  // 设计负责人 2026-09-30 决定 D10（跟进计划 F6）：同一个楼层（骨架）既在页面正文里、又在浮层里用到时，用法例子取页面正文里的；
+  // 同一级里保持原来的顺序（页面按 id 排序后的第一处）。夹具 test/fixtures/block-usage：a 页只在浮层里用 Faq 与 sheet 骨架，
+  // b、c 页在正文里用 Faq，c 页的顶层骨架是 sheet；CouponList 只在 a 页的浮层里。
+  it('同一楼层有多处用法时，页面正文里的优先于浮层里的，同一级保持页面顺序；只在浮层里用到的照样记下（夹具）', async () => {
+    const usage = await collectBlockUsage(BLOCK_USAGE_FIXTURE_ROOT)
+    expect(usage.Faq!.file).toBe('content/pages/b-body/page.json')
+    expect(JSON.parse(usage.Faq!.snippet)).toEqual({ type: 'Faq', title: '正文里的 Faq（b）' })
+    expect(usage.Faq!.where).toEqual({ kind: 'block' })
+    expect(usage.SheetTemplate!.file).toBe('content/pages/c-body/page.json')
+    expect(usage.SheetTemplate!.where).toEqual({ kind: 'page-template' })
+    expect(usage.PrimaryTemplate!.file).toBe('content/pages/a-overlay-first/page.json')
+    expect(usage.CouponList!.file).toBe('content/pages/a-overlay-first/page.json')
+    expect(JSON.parse(usage.CouponList!.snippet)).toEqual({ type: 'CouponList', title: '只在浮层里用到' })
+  })
+
+  it('Faq 的用法来自页面正文（真实数据）：片段是出处页面顶层插槽里的一项，不是浮层里的', async () => {
+    const usage = await collectBlockUsage(REPO_ROOT)
+    const { file, snippet, where } = usage.Faq!
+    expect(where).toEqual({ kind: 'block' })
+    const page = JSON.parse(readFileSync(join(REPO_ROOT, file), 'utf8')) as PageLike
+    const bodyEntries = Object.values(page.slots ?? {}).flat()
+    expect(bodyEntries.some((entry) => JSON.stringify(entry, null, 2) === snippet), `Faq 的片段不在 ${file} 的页面正文里`).toBe(true)
   })
 })

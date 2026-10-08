@@ -189,6 +189,34 @@ describe('MDX 编译', () => {
     expect(result?.code).toContain('{color.text.primary}')
   })
 
+  // 遗留 L38（跟进计划 F6）：remark-gfm 默认把单个波浪线也当删除线，「3~5 天，7~15 天」会删掉「5 天，7」。中文里「~」常用来写范围，
+  // 所以只认双波浪线（singleTilde: false）
+  it('单个波浪线不是删除线：「3~5 天」原样保留，双波浪线仍是删除线（.md 与 .mdx 都是）', async () => {
+    const plugin = mdxPlugin()
+    for (const name of ['sample.md', 'sample.mdx']) {
+      const file = join(REPO_ROOT, 'docs/guides', name)
+      const range = await plugin.transform.call({}, '配送 3~5 天，退款 7~15 天。\n', file)
+      expect(range?.code, `${name}：单个波浪线不出删除线`).not.toContain('_components.del')
+      expect(range?.code, `${name}：范围原样保留`).toContain('配送 3~5 天，退款 7~15 天。')
+      const strike = await plugin.transform.call({}, '~~旧~~\n', file)
+      expect(strike?.code, `${name}：双波浪线仍是删除线`).toContain('_components.del')
+    }
+  })
+
+  // 遗留 L38（跟进计划 F6）：.md 指南按普通 Markdown 编译，原始 HTML（如 <kbd>）被丢掉、只剩里面的文字（scripts/docs-plugins.ts 的注释与
+  // apps/docs/README.md「写指南」一节写明了这一点：要用 HTML 就写 .mdx 里的 JSX）。这里钉住这个行为，说明与实际不一致时会失败；
+  // 并检查现有的 .md 指南里没有会被丢掉的 HTML 标签。
+  it('.md 里的原始 HTML 标签被丢掉（只留文字），现有 .md 指南里没有这样的标签', async () => {
+    const file = join(REPO_ROOT, 'docs/guides/sample.md')
+    const result = await mdxPlugin().transform.call({}, '按 <kbd>K</kbd> 打开搜索。\n', file)
+    expect(result?.code).not.toContain('kbd')
+    expect(result?.code).toContain('打开搜索')
+    for (const guide of collectGuides(REPO_ROOT).filter((g) => g.file.endsWith('.md'))) {
+      const source = readFileSync(join(REPO_ROOT, guide.file), 'utf8')
+      expect(source.match(/<\/?[A-Za-z][A-Za-z0-9-]*(?=[\s>/])/g) ?? [], `${guide.file} 里的 HTML 标签会被丢掉，改写成 Markdown 或改成 .mdx`).toEqual([])
+    }
+  })
+
   it('只处理 docs/guides 下的文件：别处的 .md（如各组件的 rules.md，按 ?raw 读原文）与 .mdx 不动', async () => {
     const plugin = mdxPlugin()
     expect(await plugin.transform.call({}, '# 使用规则\n', join(REPO_ROOT, 'packages/ui/src/button/rules.md'))).toBeUndefined()

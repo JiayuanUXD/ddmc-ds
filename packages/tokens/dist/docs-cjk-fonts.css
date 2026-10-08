@@ -1,0 +1,341 @@
+/* 由 packages/tokens/scripts/build.ts 生成（scripts/docs-cjk-fonts.ts），请勿手改。
+ * 文档站「只缩小汉字」的字体别名（设计负责人 2026-09-30 的决定；跟进计划 R3、F3）：docs.text.<层级> 的字体列表最前面是 ddmc-docs-cjk-<层级>，
+ * 这里按字重给每个别名一条 @font-face——unicode-range 只有汉字与全角标点（docs.font.cjk-unicode-range），
+ * size-adjust = docs.font.cjk-size.<层级> ÷ docs.text.<层级> 的字号，src 是本机的中文字体（docs.font.cjk-local.<字重>）。
+ * 英文、数字不在 unicode-range 里，落到原来的字体，字号不变。apps/docs/src/docs.css 引入这份文件。 */
+
+@font-face {
+  font-family: "ddmc-docs-cjk-badge";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-badge";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-badge";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-body";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-body";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-body";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-brand";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-brand";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-brand";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-button-sm";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 91.6667%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-button-sm";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 91.6667%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-button-sm";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 91.6667%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-card-title";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-card-title";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-card-title";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h1";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 89.2858%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h1";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 89.2858%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h1";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 89.2858%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h2";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h2";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h2";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 87.5%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h3";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h3";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-h3";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 90%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-label";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-label";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-label";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-nav";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-nav";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-nav";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-search-input";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 88.8889%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-search-input";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 88.8889%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-search-input";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 88.8889%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table-head";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table-head";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-table-head";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 85.7143%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-toc";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("Noto Sans CJK SC Regular"), local("SourceHanSansSC-Regular"), local("Source Han Sans SC Regular");
+  font-weight: 400;
+  size-adjust: 84.6154%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-toc";
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("MicrosoftYaHei"), local("Microsoft YaHei"), local("NotoSansCJKsc-Medium"), local("Noto Sans CJK SC Medium"), local("SourceHanSansSC-Medium"), local("Source Han Sans SC Medium");
+  font-weight: 500;
+  size-adjust: 84.6154%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}
+
+@font-face {
+  font-family: "ddmc-docs-cjk-toc";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"), local("SourceHanSansSC-Bold"), local("Source Han Sans SC Bold");
+  font-weight: 600;
+  size-adjust: 84.6154%;
+  unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
+}

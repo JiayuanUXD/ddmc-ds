@@ -23,6 +23,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { docsDataPlugins } from './scripts/docs-plugins.js'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
+import { SHIKI_OPTIMIZE_DEPS } from './scripts/optimize-deps.js'
 import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
@@ -39,6 +40,8 @@ export default defineConfig({
   server: {
     fs: { allow: [REPO_ROOT] },
   },
+  // 语法高亮的 Shiki 只在按需 chunk 里引入，开发服务器的依赖扫描看不到，预先声明（见 scripts/optimize-deps.ts；只作用于开发服务器，不影响构建）
+  optimizeDeps: { include: SHIKI_OPTIMIZE_DEPS },
   // thirdPartyNoticesPlugin：构建时生成第三方许可声明（third-party-notices.txt）放进产物根目录，页脚有链接（scripts/third-party-notices.ts 顶部说明了怎么算出哪些包进了产物）
   plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames }), ...docsDataPlugins(), thirdPartyNoticesPlugin()],
   build: {

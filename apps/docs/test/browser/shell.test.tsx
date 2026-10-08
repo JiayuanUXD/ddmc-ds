@@ -213,17 +213,20 @@ describe('本页目录', () => {
     await expect.poll(() => second.getAttribute('aria-current')).toBe('location')
   })
 
-  // 评审 M4：没有 id 的标题按「当前位置」补 toc-<序号>。后到的内容如果在已经补过 id 的标题前面插入无 id 的标题，
-  // 位置序号会撞上已有的 id——重复的 id 会让锚点指错标题，也会让本页目录出现重复的 React key。
+  // 评审 M4：后到的内容如果在已经补过 id 的标题前面插入无 id 的标题，不能补出重复的 id——重复的 id 会让锚点指错标题，
+  // 也会让本页目录出现重复的 React key。
+  // 跟进计划 F4（裁定 3）起补的 id 不再是位置序号 toc-<序号>，而是按标题文字算的 slug（与指南构建期同一个函数，重名加 -2、-3），
+  // 第一条断言的对象从 toc-0、toc-1 改成按文字算出的「甲」「乙」；后插进来的同名标题「甲」补成「甲-2」。
   it('collectTocItems：后到的无 id 标题插在已补过 id 的标题前面，不会补出重复的 id', () => {
     const root = document.createElement('div')
     root.innerHTML = '<h2>甲</h2><h3>乙</h3>'
     document.body.append(root)
     try {
-      expect(collectTocItems(root).map((item) => item.id), '第一次：按出现顺序补 toc-<序号>').toEqual(['toc-0', 'toc-1'])
-      root.insertAdjacentHTML('afterbegin', '<h2>新</h2>')
+      expect(collectTocItems(root).map((item) => item.id), '第一次：按标题文字补 slug').toEqual(['甲', '乙'])
+      root.insertAdjacentHTML('afterbegin', '<h2>新</h2><h2>甲</h2>')
       const items = collectTocItems(root)
-      expect(items.map((item) => item.text)).toEqual(['新', '甲', '乙'])
+      expect(items.map((item) => item.text)).toEqual(['新', '甲', '甲', '乙'])
+      expect(items.map((item) => item.id), '已补过的不变，后来的同名标题加序号').toEqual(['新', '甲-2', '甲', '乙'])
       const ids = items.map((item) => item.id)
       expect(new Set(ids).size, `id 不能重复：${ids.join('、')}`).toBe(ids.length)
       for (const id of ids) expect(document.querySelectorAll(`[id="${id}"]`).length, `页面里只能有一个 id="${id}"`).toBe(1)

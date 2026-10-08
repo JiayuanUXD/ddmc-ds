@@ -7,6 +7,7 @@
 // 各自留一句话链接过来，不重复渐染三遍原始值。
 import { Link } from 'react-router'
 import { dimensionTokens, pxValue, spacingTokens } from '../../data/tokens.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { TokenRow } from './TokenRow.js'
 
 export function SpacingScale() {
@@ -20,7 +21,7 @@ export function SpacingScale() {
         ))}
       </div>
       <section>
-        <h2 className="mb-4 type-header-18 docs-fg">原始值</h2>
+        <DocsHeading level={2} className="mb-4 type-header-18 docs-fg">原始值</DocsHeading>
         <p className="mb-16 type-standard-12 docs-fg-subtle">
           像素原始阶梯（`dimension.*`）；上面的间距阶梯与
           <Link className="docs-fg-accent" to="/tokens/size">

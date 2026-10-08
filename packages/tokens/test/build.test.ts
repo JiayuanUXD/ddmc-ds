@@ -91,6 +91,8 @@ describe('build（真实源目录 → 临时输出目录）', () => {
       'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts', 'tokens.json', 'tokens-lite.json',
       'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
       'figma/composite-checklist.md',
+      // 跟进计划 F3：文档站「只缩小汉字」的字体别名（见 test/docs-cjk-fonts.test.ts）
+      'docs-cjk-fonts.css',
     ]) {
       expect(existsSync(join(outDir, f)), `缺少产物 ${f}`).toBe(true)
     }
@@ -341,7 +343,7 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     for (const f of [
       'tokens.css', 'primitives.css', 'theme.css', 'index.js', 'index.d.ts',
       'figma/primitive.json', 'figma/semantic.json', 'figma/component.json', 'figma/composite.json',
-      'figma/composite-checklist.md',
+      'figma/composite-checklist.md', 'docs-cjk-fonts.css',
     ]) {
       const committed = readFileSync(join(REAL_DIST, f), 'utf8')
       const fresh = readFileSync(join(outDir, f), 'utf8')

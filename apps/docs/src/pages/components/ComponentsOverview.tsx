@@ -5,6 +5,7 @@ import { COMPONENT_GROUPS } from '../../data/contracts.js'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { statusLabel } from '../../data/status.js'
 import { thumbnailUrl } from '../../data/thumbnails.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 
 // 分组与组内排序由 data/contracts.ts 的 COMPONENT_GROUPS 定义（左侧目录共用）。契约是构建期数据，运行时不变，所以只算一次；
 // 空分组不画
@@ -33,9 +34,9 @@ export function ComponentsOverview() {
       <p className="docs-page-lead docs-text-body docs-fg-muted">设计系统的基础组件、业务组件、楼层和骨架，点卡片进入详情。</p>
       {OVERVIEW_GROUPS.map((group) => (
         <section key={group.id} className="docs-overview-section">
-          <h2 id={group.id} className="docs-text-h2 docs-fg">
+          <DocsHeading level={2} id={group.id} className="docs-text-h2 docs-fg">
             {group.title}
-          </h2>
+          </DocsHeading>
           <div className="docs-overview-grid">
             {group.items.map((c) => (
               <OverviewCard key={c.name} contract={c} />

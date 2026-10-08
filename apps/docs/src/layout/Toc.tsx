@@ -3,13 +3,16 @@
 // 别处的四级标题不收，二、三级的约定不变。正文按需加载，用
 // MutationObserver 等内容到齐后重建（标题的 id、文字、级别都没变就不更新状态）。滚动时高亮当前所在的节：
 // 最后一个顶边已经滚过顶部栏的标题；页面能滚动、并且已经滚到底部时高亮最后一项（页面不能滚动就不算「到底」，
-// 高亮第一项）。没有 id 的标题按出现顺序补 toc-<序号>；序号已经被文档里别的元素占着（比如后到的标题插在已经补过
-// id 的标题前面，位置序号撞上了它的 id）就往后找一个空的，不会补出重复的 id。
+// 高亮第一项）。没有 id 的标题补 id 用 heading-ids.ts（跟进计划 F4 起是按标题文字算的 slug，不再是位置序号 toc-<序号>；
+// 外壳也一直在补，不依赖目录是否显示），不会补出重复的 id。
+// 点目录项（跟进计划 F4，补充说明裁定 1）：链接带 data-docs-hash-link，由外壳（Shell 的 onClick）拦下来用路由把 hash 写进地址
+// （replace：不整页跳转、不新增历史记录），滚动交给 useHashScroll；这里只把它立刻设为当前项。
 // 目录比它的可见区高时（组件页），当前项跟着滚进目录的可见区（最终评审 S3）：只改目录自己的 scrollTop，不用 scrollIntoView。
 // 标题「本页目录」前有一个 lucide 的 text 图标，16 × 16，与 heroui.com 的「On this page」一样（跟进计划 F2，见 icons/DocsIcon.tsx）。
 import { Text as TextIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { DocsIcon } from '../icons/DocsIcon.js'
+import { ANCHORED_HEADINGS, ensureHeadingIds } from './heading-ids.js'
 
 export interface TocItem {
   id: string
@@ -20,16 +23,8 @@ export interface TocItem {
 const EPSILON = 1
 
 export function collectTocItems(root: ParentNode): TocItem[] {
-  // 文档里已经有的 id（root 不在文档里时，root 自己的 id 也要算上）
-  const taken = new Set([...root.querySelectorAll('[id]')].map((element) => element.id))
-  const isTaken = (id: string) => taken.has(id) || document.getElementById(id) !== null
-  return [...root.querySelectorAll<HTMLHeadingElement>('h2, h3, h4[id^="rules-"]')].map((heading, index) => {
-    if (!heading.id) {
-      let serial = index
-      while (isTaken(`toc-${serial}`)) serial++
-      heading.id = `toc-${serial}`
-      taken.add(heading.id)
-    }
+  ensureHeadingIds(root)
+  return [...root.querySelectorAll<HTMLHeadingElement>(ANCHORED_HEADINGS)].map((heading) => {
     const level = heading.tagName === 'H2' ? 2 : heading.tagName === 'H3' ? 3 : 4
     return { id: heading.id, text: heading.textContent?.trim() ?? '', level }
   })
@@ -125,11 +120,8 @@ export function Toc() {
               className="docs-toc-link docs-text-toc"
               data-level={item.level}
               aria-current={item.id === activeId ? 'location' : undefined}
-              onClick={(event) => {
-                event.preventDefault()
-                document.getElementById(item.id)?.scrollIntoView({ block: 'start' })
-                setActiveId(item.id)
-              }}
+              data-docs-hash-link=""
+              onClick={() => setActiveId(item.id)}
             >
               {item.text}
             </a>

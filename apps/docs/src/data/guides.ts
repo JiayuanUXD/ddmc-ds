@@ -4,11 +4,14 @@
 import type { ComponentType } from 'react'
 import { guides } from 'virtual:ddmc-guides'
 
-const guideLoaders = import.meta.glob('../../../../docs/guides/*.{md,mdx}') as Record<string, () => Promise<{ default: ComponentType }>>
+/** 编译好的指南正文：components 按标签名替换渲染用的元素（指南页把链接、二三级标题换掉，见 pages/guides/guide-components.tsx） */
+export type GuideContent = ComponentType<{ components?: Record<string, unknown> }>
+
+const guideLoaders = import.meta.glob('../../../../docs/guides/*.{md,mdx}') as Record<string, () => Promise<{ default: GuideContent }>>
 
 export const allGuides: { slug: string; title: string }[] = guides
 
-export async function loadGuide(slug: string): Promise<ComponentType | undefined> {
+export async function loadGuide(slug: string): Promise<GuideContent | undefined> {
   const key = Object.keys(guideLoaders).find((k) => k.endsWith(`/docs/guides/${slug}.mdx`) || k.endsWith(`/docs/guides/${slug}.md`))
   return key ? (await guideLoaders[key]!()).default : undefined
 }

@@ -255,3 +255,38 @@
   border: var(--size-1) solid var(--docs-color-border);
   border-radius: var(--radius-4);
 }
+
+/* 代码语法高亮（跟进计划 F5：D6、R2）：code/HighlightedCode.tsx 把 Shiki CSS 变量主题的每个记号类别渲染成 .docs-code-token-<类别>，
+ * 颜色取 docs.color.code-<类别>（浅色、深色各一套，深色跟着主题变；取值与对比度见 packages/tokens/src/app/docs.json）。
+ * CodeBlock、指南与使用规则里的围栏代码都用这一套。没有类别的分段（正文色）不带类，跟着代码块的文字色 */
+.docs-code-token-keyword {
+  color: var(--docs-color-code-keyword);
+}
+
+.docs-code-token-string {
+  color: var(--docs-color-code-string);
+}
+
+.docs-code-token-string-expression {
+  color: var(--docs-color-code-string-expression);
+}
+
+.docs-code-token-constant {
+  color: var(--docs-color-code-constant);
+}
+
+.docs-code-token-function {
+  color: var(--docs-color-code-function);
+}
+
+.docs-code-token-parameter {
+  color: var(--docs-color-code-parameter);
+}
+
+.docs-code-token-punctuation {
+  color: var(--docs-color-code-punctuation);
+}
+
+.docs-code-token-comment {
+  color: var(--docs-color-code-comment);
+}

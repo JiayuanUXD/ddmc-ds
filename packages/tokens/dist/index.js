@@ -235,6 +235,14 @@ export const vars = {
       "accentSubtle": "var(--docs-color-accent-subtle)",
       "bg": "var(--docs-color-bg)",
       "border": "var(--docs-color-border)",
+      "codeComment": "var(--docs-color-code-comment)",
+      "codeConstant": "var(--docs-color-code-constant)",
+      "codeFunction": "var(--docs-color-code-function)",
+      "codeKeyword": "var(--docs-color-code-keyword)",
+      "codeParameter": "var(--docs-color-code-parameter)",
+      "codePunctuation": "var(--docs-color-code-punctuation)",
+      "codeString": "var(--docs-color-code-string)",
+      "codeStringExpression": "var(--docs-color-code-string-expression)",
       "drawer": "var(--docs-color-drawer)",
       "fg": "var(--docs-color-fg)",
       "fgMuted": "var(--docs-color-fg-muted)",
@@ -254,6 +262,30 @@ export const vars = {
     "containerMaxWidth": "var(--docs-container-max-width)",
     "contentMaxWidth": "var(--docs-content-max-width)",
     "examplePreviewPadding": "var(--docs-example-preview-padding)",
+    "font": {
+      "cjkLocal": {
+        "medium": "var(--docs-font-cjk-local-medium)",
+        "regular": "var(--docs-font-cjk-local-regular)",
+        "semibold": "var(--docs-font-cjk-local-semibold)"
+      },
+      "cjkSize": {
+        "badge": "var(--docs-font-cjk-size-badge)",
+        "body": "var(--docs-font-cjk-size-body)",
+        "brand": "var(--docs-font-cjk-size-brand)",
+        "buttonSm": "var(--docs-font-cjk-size-button-sm)",
+        "cardTitle": "var(--docs-font-cjk-size-card-title)",
+        "h1": "var(--docs-font-cjk-size-h1)",
+        "h2": "var(--docs-font-cjk-size-h2)",
+        "h3": "var(--docs-font-cjk-size-h3)",
+        "label": "var(--docs-font-cjk-size-label)",
+        "nav": "var(--docs-font-cjk-size-nav)",
+        "searchInput": "var(--docs-font-cjk-size-search-input)",
+        "table": "var(--docs-font-cjk-size-table)",
+        "tableHead": "var(--docs-font-cjk-size-table-head)",
+        "toc": "var(--docs-font-cjk-size-toc)"
+      },
+      "cjkUnicodeRange": "var(--docs-font-cjk-unicode-range)"
+    },
     "headerRowHeight": "var(--docs-header-row-height)",
     "overviewCardMinWidth": "var(--docs-overview-card-min-width)",
     "overviewGridRowGap": "var(--docs-overview-grid-row-gap)",
@@ -1213,7 +1245,8 @@ export const values = {
       "300": "#80CDFF",
       "400": "#33AFFF",
       "500": "#009BFF",
-      "700": "#0088DF"
+      "700": "#0088DF",
+      "800": "#005CC5"
     },
     "border": {
       "brand": "#00B740",
@@ -1309,7 +1342,8 @@ export const values = {
       "300": "#FF9899",
       "400": "#FF5F5F",
       "500": "#FF3133",
-      "700": "#EC1212"
+      "700": "#EC1212",
+      "800": "#B31D28"
     },
     "status": {
       "error": "#FF3133",
@@ -1565,6 +1599,14 @@ export const values = {
       "accentSubtle": "#F2FBF5",
       "bg": "#F5F5F5",
       "border": "#E6E6E6",
+      "codeComment": "#4D4D4D",
+      "codeConstant": "#005CC5",
+      "codeFunction": "#55331D",
+      "codeKeyword": "#B31D28",
+      "codeParameter": "#1A1A1A",
+      "codePunctuation": "#1A1A1A",
+      "codeString": "#006600",
+      "codeStringExpression": "#006600",
       "drawer": "#F5F5F5",
       "fg": "#1A1A1A",
       "fgMuted": "#4D4D4D",
@@ -1584,6 +1626,57 @@ export const values = {
     "containerMaxWidth": "1400px",
     "contentMaxWidth": "912px",
     "examplePreviewPadding": "40px",
+    "font": {
+      "cjkLocal": {
+        "medium": [
+          "PingFangSC-Medium",
+          "PingFang SC Medium",
+          "MicrosoftYaHei",
+          "Microsoft YaHei",
+          "NotoSansCJKsc-Medium",
+          "Noto Sans CJK SC Medium",
+          "SourceHanSansSC-Medium",
+          "Source Han Sans SC Medium"
+        ],
+        "regular": [
+          "PingFangSC-Regular",
+          "PingFang SC Regular",
+          "MicrosoftYaHei",
+          "Microsoft YaHei",
+          "NotoSansCJKsc-Regular",
+          "Noto Sans CJK SC Regular",
+          "SourceHanSansSC-Regular",
+          "Source Han Sans SC Regular"
+        ],
+        "semibold": [
+          "PingFangSC-Semibold",
+          "PingFang SC Semibold",
+          "MicrosoftYaHei-Bold",
+          "Microsoft YaHei Bold",
+          "NotoSansCJKsc-Bold",
+          "Noto Sans CJK SC Bold",
+          "SourceHanSansSC-Bold",
+          "Source Han Sans SC Bold"
+        ]
+      },
+      "cjkSize": {
+        "badge": "9px",
+        "body": "14px",
+        "brand": "14px",
+        "buttonSm": "11px",
+        "cardTitle": "14px",
+        "h1": "25px",
+        "h2": "21px",
+        "h3": "18px",
+        "label": "12px",
+        "nav": "12px",
+        "searchInput": "16px",
+        "table": "12px",
+        "tableHead": "12px",
+        "toc": "11px"
+      },
+      "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
+    },
     "headerRowHeight": "60px",
     "overviewCardMinWidth": "200px",
     "overviewGridRowGap": "40px",
@@ -1597,31 +1690,31 @@ export const values = {
     "tabsRowHeight": "40px",
     "text": {
       "badge": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-badge, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "10px",
         "lineHeight": "20px",
         "fontWeight": 600
       },
       "body": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-body, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "16px",
         "lineHeight": "24px",
         "fontWeight": 400
       },
       "brand": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-brand, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "16px",
         "lineHeight": "24px",
         "fontWeight": 600
       },
       "buttonSm": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-button-sm, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
         "lineHeight": "16px",
         "fontWeight": 500
       },
       "cardTitle": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-card-title, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "16px",
         "lineHeight": "28px",
         "fontWeight": 500
@@ -1633,57 +1726,57 @@ export const values = {
         "fontWeight": 400
       },
       "h1": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-h1, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "28px",
         "lineHeight": "42px",
         "fontWeight": 600
       },
       "h2": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-h2, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "24px",
         "lineHeight": "32px",
         "fontWeight": 600
       },
       "h3": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-h3, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "20px",
         "lineHeight": "32px",
         "fontWeight": 600
       },
       "label": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-label, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "14px",
         "lineHeight": "20px",
         "fontWeight": 500
       },
       "nav": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-nav, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "14px",
         "lineHeight": "20px",
         "fontWeight": 400
       },
       "searchInput": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-search-input, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "18px",
         "lineHeight": "28px",
         "fontWeight": 400
       },
       "table": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-table, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "14px",
         "lineHeight": "24px",
         "fontWeight": 400
       },
       "tableHead": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-table-head, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "14px",
         "lineHeight": "24px",
         "fontWeight": 600
       },
       "toc": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "ddmc-docs-cjk-toc, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "13px",
-        "lineHeight": "18.5714px",
+        "lineHeight": "19px",
         "fontWeight": 400
       }
     },
@@ -3241,7 +3334,8 @@ export const values = {
         "300": "#80CDFF",
         "400": "#33AFFF",
         "500": "#009BFF",
-        "700": "#0088DF"
+        "700": "#0088DF",
+        "800": "#005CC5"
       },
       "green": {
         "50": "#F2FBF5",
@@ -3306,7 +3400,8 @@ export const values = {
         "300": "#FF9899",
         "400": "#FF5F5F",
         "500": "#FF3133",
-        "700": "#EC1212"
+        "700": "#EC1212",
+        "800": "#B31D28"
       },
       "white": {
         "1000": "#FFFFFF",
@@ -5330,6 +5425,14 @@ export const values = {
         "accentSubtle": "#F2FBF5",
         "bg": "#F5F5F5",
         "border": "#E6E6E6",
+        "codeComment": "#4D4D4D",
+        "codeConstant": "#005CC5",
+        "codeFunction": "#55331D",
+        "codeKeyword": "#B31D28",
+        "codeParameter": "#1A1A1A",
+        "codePunctuation": "#1A1A1A",
+        "codeString": "#006600",
+        "codeStringExpression": "#006600",
         "drawer": "#F5F5F5",
         "fg": "#1A1A1A",
         "fgMuted": "#4D4D4D",
@@ -5349,6 +5452,57 @@ export const values = {
       "containerMaxWidth": "1400px",
       "contentMaxWidth": "912px",
       "examplePreviewPadding": "40px",
+      "font": {
+        "cjkLocal": {
+          "medium": [
+            "PingFangSC-Medium",
+            "PingFang SC Medium",
+            "MicrosoftYaHei",
+            "Microsoft YaHei",
+            "NotoSansCJKsc-Medium",
+            "Noto Sans CJK SC Medium",
+            "SourceHanSansSC-Medium",
+            "Source Han Sans SC Medium"
+          ],
+          "regular": [
+            "PingFangSC-Regular",
+            "PingFang SC Regular",
+            "MicrosoftYaHei",
+            "Microsoft YaHei",
+            "NotoSansCJKsc-Regular",
+            "Noto Sans CJK SC Regular",
+            "SourceHanSansSC-Regular",
+            "Source Han Sans SC Regular"
+          ],
+          "semibold": [
+            "PingFangSC-Semibold",
+            "PingFang SC Semibold",
+            "MicrosoftYaHei-Bold",
+            "Microsoft YaHei Bold",
+            "NotoSansCJKsc-Bold",
+            "Noto Sans CJK SC Bold",
+            "SourceHanSansSC-Bold",
+            "Source Han Sans SC Bold"
+          ]
+        },
+        "cjkSize": {
+          "badge": "9px",
+          "body": "14px",
+          "brand": "14px",
+          "buttonSm": "11px",
+          "cardTitle": "14px",
+          "h1": "25px",
+          "h2": "21px",
+          "h3": "18px",
+          "label": "12px",
+          "nav": "12px",
+          "searchInput": "16px",
+          "table": "12px",
+          "tableHead": "12px",
+          "toc": "11px"
+        },
+        "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
+      },
       "headerRowHeight": "60px",
       "overviewCardMinWidth": "200px",
       "overviewGridRowGap": "40px",
@@ -5362,31 +5516,31 @@ export const values = {
       "tabsRowHeight": "40px",
       "text": {
         "badge": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-badge, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "10px",
           "lineHeight": "20px",
           "fontWeight": 600
         },
         "body": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-body, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "16px",
           "lineHeight": "24px",
           "fontWeight": 400
         },
         "brand": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-brand, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "16px",
           "lineHeight": "24px",
           "fontWeight": 600
         },
         "buttonSm": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-button-sm, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "12px",
           "lineHeight": "16px",
           "fontWeight": 500
         },
         "cardTitle": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-card-title, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "16px",
           "lineHeight": "28px",
           "fontWeight": 500
@@ -5398,57 +5552,57 @@ export const values = {
           "fontWeight": 400
         },
         "h1": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-h1, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "28px",
           "lineHeight": "42px",
           "fontWeight": 600
         },
         "h2": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-h2, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "24px",
           "lineHeight": "32px",
           "fontWeight": 600
         },
         "h3": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-h3, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "20px",
           "lineHeight": "32px",
           "fontWeight": 600
         },
         "label": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-label, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "14px",
           "lineHeight": "20px",
           "fontWeight": 500
         },
         "nav": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-nav, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "14px",
           "lineHeight": "20px",
           "fontWeight": 400
         },
         "searchInput": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-search-input, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "18px",
           "lineHeight": "28px",
           "fontWeight": 400
         },
         "table": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-table, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "14px",
           "lineHeight": "24px",
           "fontWeight": 400
         },
         "tableHead": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-table-head, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "14px",
           "lineHeight": "24px",
           "fontWeight": 600
         },
         "toc": {
-          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontFamily": "ddmc-docs-cjk-toc, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "13px",
-          "lineHeight": "18.5714px",
+          "lineHeight": "19px",
           "fontWeight": 400
         }
       },

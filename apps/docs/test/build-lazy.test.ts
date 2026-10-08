@@ -36,12 +36,30 @@
 // 无脑上调阈值。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { generateManifest, missingManifestFiles, REQUIRED_MANIFEST_FILES } from './global-setup.js'
 import { buildDocs } from './helpers/docs-build.js'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
+const MANIFEST_DIR = fileURLToPath(new URL('../../../dist-manifest/', import.meta.url))
 const ENTRY_BUDGET_BYTES = 600_000
+/** 语法高亮的按需 chunk（连同它静态引入、首屏里没有的 chunk）gzip 后的上限：跟进计划 R2——Shiki 超过 200 KB 就改用 Prism */
+const HIGHLIGHT_CHUNK_GZIP_LIMIT = 200 * 1024
+
+/** 一个 chunk 连同它静态引入的 chunk（递归；首屏入口里已有的不算）：按需加载它时浏览器要下载的全部 JS */
+function chunkClosure(assetsDir: string, start: string, exclude: ReadonlySet<string>): string[] {
+  const seen = new Set<string>()
+  const visit = (file: string) => {
+    if (seen.has(file) || exclude.has(file)) return
+    seen.add(file)
+    const text = readFileSync(join(assetsDir, file), 'utf8')
+    for (const m of text.matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)) visit(m[1]!)
+  }
+  visit(start)
+  return [...seen]
+}
 
 /** 解析产物 index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的
@@ -200,12 +218,64 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           ['$mock', '楼层用法片段'],
           ['<svg', '图标 SVG'],
           ['onPress={() => {}}', '示例代码'],
+          // 跟进计划 F5（R2，补充说明裁定 3）：语法高亮（Shiki 与它的 tsx 语法）只在组件页与指南用到时按需加载。标记是 tsx 语法的 scopeName，
+          // 只在语法定义里出现
+          ['source.tsx', '语法高亮（Shiki 的 tsx 语法）'],
         ]
         const everyJs = allJsFiles.map((f) => readFileSync(join(distDir, 'assets', f), 'utf8'))
         for (const [marker, what] of markers) {
           expect(entryContent, `首屏入口不应该包含${what}（标记 ${marker}）`).not.toContain(marker)
           expect(everyJs.some((text) => text.includes(marker)), `产物里别处应该能找到${what}（标记 ${marker}，正向对照）`).toBe(true)
         }
+
+        // 语法高亮的按需 chunk：只有一个（Shiki 核心、JavaScript 正则引擎、用到的语法都在里面或它静态引入的 chunk 里），gzip 后不超过 R2 的 200 KB
+        const highlightChunks = allJsFiles.filter((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('source.tsx'))
+        expect(highlightChunks, '带 tsx 语法的 chunk 只有一个').toHaveLength(1)
+        const entryFiles = new Set(scripts.map((p) => p.split('/').at(-1)!))
+        const closure = chunkClosure(join(distDir, 'assets'), highlightChunks[0]!, entryFiles)
+        const gzipBytes = closure.reduce((sum, f) => sum + gzipSync(readFileSync(join(distDir, 'assets', f))).length, 0)
+        expect(gzipBytes, `语法高亮按需加载 ${closure.join('、')}，gzip 后共 ${gzipBytes} 字节`).toBeLessThanOrEqual(HIGHLIGHT_CHUNK_GZIP_LIMIT)
+      } finally {
+        docsBuild.dispose()
+      }
+    },
+    30000,
+  )
+})
+
+// 清单瘦身（跟进计划 F6，补充说明裁定 3；来自接手分支 T6 评审）：dist-manifest/{components,blocks}.json 的每个条目有 rules（rules.md 全文）、
+// propsSchema、variants 等很多字段，文档站只用 name、label、layer 与 tokens（「用到的设计变量」与设计变量页的「使用它的组件与楼层」，
+// src/data/manifest.ts）。整份读进来时按需加载的清单 chunk 约 0.90 MB（T6 加 rules 之前约 0.39 MB）。使用规则正文另有出处（各组件的 rules.md
+// 按 ?raw 按需加载），清单里的不用。这里钉住：清单所在的 chunk 里没有任何条目的 rules 正文，也没有 propsSchema、variants 字段；
+// 正向对照：每个条目的中文名都在（清单确实读进来了）。
+describe('构建产物：文档站读的清单只带用到的字段', () => {
+  it(
+    '清单所在的 chunk 不含 rules 全文与 propsSchema、variants，条目的中文名都在',
+    async () => {
+      if (missingManifestFiles(MANIFEST_DIR).length > 0) generateManifest(MANIFEST_DIR)
+      const entries = REQUIRED_MANIFEST_FILES.flatMap(
+        (name) => JSON.parse(readFileSync(join(MANIFEST_DIR, name), 'utf8')) as { name: string; label: string; rules?: string }[],
+      )
+      const withRules = entries.filter((entry) => typeof entry.rules === 'string' && entry.rules.length > 0)
+      expect(withRules.length, '前提：清单条目带着 rules 全文').toBeGreaterThan(0)
+      const docsBuild = await buildDocs(APP_ROOT)
+      try {
+        const assetsDir = docsBuild.assetsDir
+        const manifestChunks = readdirSync(assetsDir)
+          .filter((f) => f.endsWith('.js'))
+          .filter((f) => readFileSync(join(assetsDir, f), 'utf8').includes('dist-manifest/components.json'))
+        expect(manifestChunks, '读清单（glob 键 dist-manifest/components.json）的 chunk 只有一个').toHaveLength(1)
+        const text = readFileSync(join(assetsDir, manifestChunks[0]!), 'utf8')
+        // 断言写成布尔值：chunk 有几百 KB，失败时不把整段内容打进日志
+        for (const entry of entries) expect(text.includes(entry.label), `${entry.name} 的中文名应该在清单 chunk 里（正向对照）`).toBe(true)
+        for (const entry of withRules) {
+          // rules 里一行足够长、不含引号与反斜杠（这几个字符进产物时会被转义）的正文，作为这份 rules 的标记
+          const line = entry.rules!.split('\n').find((l) => l.trim().length >= 12 && !/['"`\\]/.test(l))
+          if (line === undefined) continue
+          expect(text.includes(line), `清单 chunk 里不应该有 ${entry.name} 的 rules 正文（${line.trim()}）`).toBe(false)
+        }
+        expect(/propsSchema"?:/.test(text), '清单 chunk 里不应该有 propsSchema 字段').toBe(false)
+        expect(/variants"?:/.test(text), '清单 chunk 里不应该有 variants 字段').toBe(false)
       } finally {
         docsBuild.dispose()
       }

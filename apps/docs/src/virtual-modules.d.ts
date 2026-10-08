@@ -61,6 +61,7 @@ declare module 'virtual:ddmc-guides' {
 
 declare module '*.mdx' {
   import type { ComponentType } from 'react'
-  const MDXContent: ComponentType
+  /** MDX 编译出来的组件：components 按标签名替换渲染用的元素（指南把 a、h2、h3 换掉，见 pages/guides/guide-components.tsx） */
+  const MDXContent: ComponentType<{ components?: Record<string, unknown> }>
   export default MDXContent
 }

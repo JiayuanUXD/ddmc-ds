@@ -5,6 +5,7 @@
 import '@ddmc-ds/tokens/primitives.css'
 import type { TokenEntry } from '../../data/tokens.js'
 import { colorTokens, gradientTokens, groupByLabelPrefix } from '../../data/tokens.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { TokenRow } from './TokenRow.js'
 
 function ColorSwatch({ token }: { token: TokenEntry }) {
@@ -35,11 +36,11 @@ export function ColorPalette() {
   return (
     <div className="flex flex-col gap-32">
       <section>
-        <h2 className="mb-16 type-header-18 docs-fg">语义色</h2>
+        <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">语义色</DocsHeading>
         <ColorGroups tokens={semantic} />
       </section>
       <section>
-        <h2 className="mb-16 type-header-18 docs-fg">渐变</h2>
+        <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">渐变</DocsHeading>
         <div className="flex flex-col">
           {gradientTokens.map((t) => (
             <TokenRow key={t.path} token={t} preview={<ColorSwatch token={t} />} />
@@ -47,7 +48,7 @@ export function ColorPalette() {
         </div>
       </section>
       <section>
-        <h2 className="mb-16 type-header-18 docs-fg">原始色板</h2>
+        <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">原始色板</DocsHeading>
         <p className="mb-16 type-standard-12 docs-fg-subtle">语义色在实现里引用这些原始值；业务代码不应直接使用原始色板。</p>
         <ColorGroups tokens={primitive} />
       </section>

@@ -64,4 +64,33 @@ describe('构建产物冒烟检查：产物 CSS 含楼层与骨架用到的工�
       docsBuild.dispose()
     }
   }, 30000)
+
+  // 跟进计划 F3：文档站「只缩小汉字」的字体别名（@ddmc-ds/tokens 构建出的 docs-cjk-fonts.css，docs.css 引入）要进首屏 CSS——index.html 直接链接的样式表，
+  // 不是哪个按需加载的 chunk：别名用的是本机字体（local()），没有网络请求，放在首屏，正文第一次绘制就是缩小后的汉字。
+  it('首屏 CSS（index.html 链接的样式表）里有设计变量生成的全部中文别名 @font-face：层级、字重、size-adjust 一条不少，只用 local()', async () => {
+    const generated = readFileSync(fileURLToPath(new URL('../../../packages/tokens/dist/docs-cjk-fonts.css', import.meta.url)), 'utf8')
+    /** 一条 @font-face 的「层级 字重 size-adjust」，去掉引号与空白，压缩前后可比 */
+    const faceKeys = (css: string) =>
+      [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+        .map((m) => m[1]!.replace(/["'\s]/g, ''))
+        .filter((body) => body.includes('font-family:ddmc-docs-cjk-'))
+        .map((body) => ['font-family', 'font-weight', 'size-adjust'].map((prop) => new RegExp(`(?:^|;)${prop}:([^;]+)`).exec(body)?.[1]).join(' '))
+    const expected = faceKeys(generated)
+    expect(expected.length, '前提：设计变量生成了中文别名（14 个层级 × 3 个字重）').toBe(42)
+    const docsBuild = await buildDocs(APP_ROOT)
+    try {
+      const html = readFileSync(join(docsBuild.outDir, 'index.html'), 'utf8')
+      const hrefs = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"/g)].map((m) => m[1]!)
+      expect(hrefs.length, 'index.html 至少链接一份样式表').toBeGreaterThan(0)
+      const entryCss = hrefs.map((href) => readFileSync(join(docsBuild.outDir, href), 'utf8')).join('\n')
+      expect(faceKeys(entryCss).sort()).toEqual([...expected].sort())
+      const aliasFaces = [...entryCss.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]!).filter((body) => body.includes('ddmc-docs-cjk-'))
+      for (const body of aliasFaces) {
+        expect(body, '别名只用本机字体，没有网络请求').not.toMatch(/url\(/)
+        expect(body).toMatch(/unicode-range/)
+      }
+    } finally {
+      docsBuild.dispose()
+    }
+  }, 30000)
 })

@@ -4,6 +4,9 @@
  * `@source` 已经用相对自己文件位置的正确路径（packages/{ui,biz,blocks}/src）声明过，不用在每个
  * 消费方各自重复一遍、也不用各自算一次相对路径。 */
 @import '@ddmc-ds/ui/styles.css';
+/* 跟进计划 F3：文档站文字样式（docs.text.*）的「只缩小汉字」字体别名，由 pnpm tokens:build 按设计变量生成（@font-face 里不能写 var()）。
+ * 只用本机字体（local()），没有网络请求，放在首屏 */
+@import '@ddmc-ds/tokens/docs-cjk-fonts.css';
 @import './styles/theme.css';
 @import './styles/icons.css';
 @import './styles/search.css';

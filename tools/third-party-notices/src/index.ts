@@ -20,6 +20,11 @@ import type { Plugin } from 'vite'
 
 export const NOTICES_FILE_NAME = 'third-party-notices.txt'
 
+/** 写文件时放在最前面的 UTF-8 BOM（F2 遗留 1，复审 Minor 1）。声明里有中文（标题行、个别包的版权人）与弯引号、©，而 `vite preview` 等静态服务器按扩展名
+ * 给 `Content-Type: text/plain`、不带 charset，Chromium 这时按 windows-1252 解码，整份乱码；开头有 BOM，浏览器就按 UTF-8 解码（实测）。
+ * 只加在写出的文件上，renderNotices 返回的仍是纯文本。文档站与导出页（apps/export 原样拷贝插件产出的文件）的声明都带 BOM */
+export const UTF8_BOM = '\uFEFF'
+
 export interface NoticeFile {
   name: string
   text: string
@@ -219,7 +224,7 @@ export function thirdPartyNoticesPlugin(options: ThirdPartyNoticesOptions = {}):
       if (packages.size === 0) {
         throw new Error('第三方许可声明：构建产物里没有找到任何第三方包（node_modules 下的模块）。多半是模块 id 的写法变了，先检查 tools/third-party-notices/src/index.ts 的 packageRootOf，不能产出一份空的声明')
       }
-      this.emitFile({ type: 'asset', fileName: NOTICES_FILE_NAME, source: renderNotices([...packages.values()], options.header) })
+      this.emitFile({ type: 'asset', fileName: NOTICES_FILE_NAME, source: UTF8_BOM + renderNotices([...packages.values()], options.header) })
     },
   }
 }

@@ -15,6 +15,7 @@
 // 语义色/原始色板的分组方式（ColorPalette.tsx）用同一份 groupByLabelPrefix。
 import type { TokenEntry, TypographyValue } from '../../data/tokens.js'
 import { fontTokens, groupByLabelPrefix, letterSpacingTypographyTokens, pxValue, typographyTokens } from '../../data/tokens.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { TokenRow } from './TokenRow.js'
 
 function SamplePreview({ token }: { token: TokenEntry }) {
@@ -100,7 +101,7 @@ export function TypeScale() {
       </div>
       {letterSpacingTypographyTokens.length > 0 && (
         <section>
-          <h2 className="mb-16 type-header-18 docs-fg">字间距示例</h2>
+          <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">字间距示例</DocsHeading>
           <p className="mb-16 type-standard-12 docs-fg-subtle">目前带字间距字段的都是组件层文字样式，语义层阶梯暂无。</p>
           <div className="flex flex-col">
             {letterSpacingTypographyTokens.map((t) => (
@@ -110,7 +111,7 @@ export function TypeScale() {
         </section>
       )}
       <section>
-        <h2 className="mb-16 type-header-18 docs-fg">原始值</h2>
+        <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">原始值</DocsHeading>
         <p className="mb-16 type-standard-12 docs-fg-subtle">语义组合文字样式在实现里引用这些原始值；业务代码不应直接使用原始值。</p>
         <div className="flex flex-col gap-16">
           {groupByLabelPrefix(fontTokens).map(([group, tokens]) => (

@@ -3,15 +3,19 @@
 // ManifestEntry），只是覆盖的层不同。两个文件都是构建产物、git 忽略、可能还没生成——用
 // `import.meta.glob` 读取，匹配不到文件时得到空对象而不是报错，文档站在没运行过 `pnpm manifest`
 // 时也能正常构建/展示，只是提示先运行它。
+// 只读用到的字段（跟进计划 F6）：glob 带查询后缀 ?docs-fields，构建期由 scripts/manifest-fields-plugin.ts 把每个条目裁成下面
+// ManifestEntry 的几个字段——清单里的 rules 全文、propsSchema、variants 等不进产物（整份读进来时这个按需 chunk 约 0.90 MB）。
+// 要用别的字段时，在 ManifestEntry 与那个插件的 pickManifestFields 里一起加上。
+// 后缀的出处是那个插件的 MANIFEST_FIELDS_QUERY；import.meta.glob 的参数必须是字面量，这里只能照抄，test/manifest-fields-plugin.test.ts 检查两者一致。
 export interface ManifestTokenRef {
   path: string
   label: string
   cssVar: string
 }
 
-/** 只声明本文件实际用到的字段（真实 JSON 里字段更多，如 propsSchema/variants——见
- * packages/page/scripts/manifest.ts 的 ManifestEntry，这里不需要全部） */
-interface ManifestEntry {
+/** 文档站用到的字段（真实 JSON 里字段更多，如 rules/propsSchema/variants——见 packages/page/scripts/manifest.ts 的
+ * ManifestEntry）；构建期只留这几个（scripts/manifest-fields-plugin.ts） */
+export interface ManifestEntry {
   name: string
   label: string
   layer: string
@@ -20,11 +24,13 @@ interface ManifestEntry {
 
 const componentsManifest = import.meta.glob('../../../../dist-manifest/components.json', {
   eager: true,
+  query: '?docs-fields',
   import: 'default',
 }) as Record<string, ManifestEntry[]>
 
 const blocksManifest = import.meta.glob('../../../../dist-manifest/blocks.json', {
   eager: true,
+  query: '?docs-fields',
   import: 'default',
 }) as Record<string, ManifestEntry[]>
 
