@@ -5,7 +5,7 @@ import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { loadContent } from '../src/node.js'
 import { validatePage } from '../src/core.js'
-import { loadAIContext } from '../src/ai/context.js'
+import { BLOCK_RULES_EXCERPT_LIMIT, loadAIContext, rulesExcerpt } from '../src/ai/context.js'
 import { SYSTEM_PROMPT_MAX_CHARS, buildSystemPrompt, buildUserPrompt } from '../src/ai/prompt.js'
 import { OFFLINE_KEYWORDS, generatePage, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
 import { main as generateMain, parseArgs, writeGeneratedPage } from '../scripts/generate-page.js'
@@ -411,6 +411,56 @@ describe('离线兜底关键词只有一份（T15 据此选描述）', () => {
     ]
     for (const d of t15) for (const k of OFFLINE_KEYWORDS) expect(d.includes(k), `「${d}」含关键词「${k}」`).toBe(false)
   })
+})
+
+describe('使用规则摘要的兜底跳过 Markdown 表格（T6 复审 Minor-1，接手 T7 先做）', () => {
+  it('一级标题后先是表格（及其前面的空行）时，取表格之后第一段正文', () => {
+    const md = [
+      '# 某楼层',
+      '',
+      '## 组件状态：draft',
+      '',
+      '治理状态记录 P3-R25',
+      '',
+      '## 视觉与实现对照',
+      '',
+      '| 属性 | 出处 |',
+      '|---|---|',
+      '| 背景 | x.tsx:1 |',
+      '',
+      '## 事件交互',
+      '',
+      '- `press`: 点击整行',
+    ].join('\n')
+    expect(rulesExcerpt(md, 'packages/blocks/src/x', BLOCK_RULES_EXCERPT_LIMIT)).toBe('- `press`: 点击整行')
+  })
+
+  it('同一节里表格后面跟着正文时取正文', () => {
+    const md = '# 标题\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n正文第一段\n'
+    expect(rulesExcerpt(md, 'x', BLOCK_RULES_EXCERPT_LIMIT)).toBe('正文第一段')
+  })
+
+  it('真实清单：没有任何楼层或组件的摘要是表格（首页 6 个楼层原来取到的是对照表表头）', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ddmc-ai-excerpt-'))
+    let context: ReturnType<typeof loadAIContext>
+    try {
+      expect(manifestMain(['--out', dir], { log: () => {}, error: () => {} })).toBe(0)
+      context = loadAIContext(dir)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+    for (const name of ['HomeHeader', 'HomeBanner', 'HomeIconGrid', 'HomeTodayFrenzy', 'HomeFeatures', 'ProductWaterfall']) {
+      const excerpt = context.blocks[name]!.rulesExcerpt
+      expect(excerpt.length, `${name} 摘要为空`).toBeGreaterThan(0)
+      expect(excerpt.trimStart().startsWith('|'), `${name} 摘要仍是表格：${excerpt.slice(0, 40)}`).toBe(false)
+    }
+    for (const [name, info] of Object.entries(context.blocks)) {
+      for (const line of info.rulesExcerpt.split('\n')) expect(/^\s*\|/.test(line), `${name} 摘要含表格行`).toBe(false)
+    }
+    for (const c of context.components) {
+      for (const line of c.rulesExcerpt.split('\n')) expect(/^\s*\|/.test(line), `${c.name} 摘要含表格行`).toBe(false)
+    }
+  }, 60000)
 })
 
 describe('生成上下文：使用规则与组件清单进系统提示词（评审 C1 第 2 条）', () => {

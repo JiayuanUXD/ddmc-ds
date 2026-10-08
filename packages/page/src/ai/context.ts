@@ -66,6 +66,8 @@ export const COMPONENT_RULES_EXCERPT_LIMIT = 200
 const RULES_SECTIONS = ['什么时候用', '常见误用'] as const
 /** 兜底取「一级标题后第一段」时跳过的节：这是治理状态记录（接手 T3 加到每份 rules.md），不是使用规则 */
 const NON_USAGE_SECTION = /^##\s*组件状态/
+/** 兜底同样跳过 Markdown 表格段（以 `|` 开头）：多是 ddds/Figma 对照表，表头对模型没用（T6 复审 Minor-1）；表格前后的空行按段落切分自然跳过 */
+const MARKDOWN_TABLE = /^\|/
 
 function truncate(text: string, limit: number, source: string): string {
   return text.length <= limit ? text : `${text.slice(0, limit)}…（全文见 ${source}/rules.md）`
@@ -92,7 +94,7 @@ function splitSections(markdown: string): Array<[string, string]> {
 
 /**
  * rules.md 的使用规则摘要（接手 T6）：取「## 什么时候用」「## 常见误用」两节（各截到 `limit` 字，截断处加
- * 「…（全文见 <source>/rules.md）」）；两节都没有时，取一级标题后第一段（跳过「组件状态」节与各级标题）的前 `limit` 字。
+ * 「…（全文见 <source>/rules.md）」）；两节都没有时，取一级标题后第一段（跳过「组件状态」节、各级标题与 Markdown 表格）的前 `limit` 字。
  */
 export function rulesExcerpt(markdown: string | null | undefined, source: string, limit: number): string {
   if (!markdown) return ''
@@ -109,7 +111,7 @@ export function rulesExcerpt(markdown: string | null | undefined, source: string
     const paragraph = body
       .split(/\n\s*\n/)
       .map((p) => p.trim())
-      .find((p) => p.length > 0 && !/^#/.test(p))
+      .find((p) => p.length > 0 && !/^#/.test(p) && !MARKDOWN_TABLE.test(p))
     if (paragraph) return truncate(paragraph, limit, source)
   }
   return ''

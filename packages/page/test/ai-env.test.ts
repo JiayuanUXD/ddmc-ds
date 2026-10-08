@@ -46,6 +46,32 @@ describe('loadLlmEnv', () => {
     expect(loadLlmEnv(tmpRoot(false), {})).toEqual({})
   })
 
+  it('.env.local 无法解析时抛「.env.local 无法解析（内容不显示）」，报错不含文件内容（T6 复审 Minor-4）', async () => {
+    // Node 的 parseEnv 对几乎所有输入都不抛错，这里用替身让它抛出带原文的错误，钉住「不带出文件内容」
+    vi.resetModules()
+    vi.doMock('node:util', async (importOriginal) => ({
+      ...(await importOriginal<typeof import('node:util')>()),
+      parseEnv: (text: string) => {
+        throw new Error(`cannot parse: ${text}`)
+      },
+    }))
+    try {
+      const { loadLlmEnv: load } = await import('../src/ai/env.js')
+      let message = ''
+      try {
+        load(tmpRoot(true), {})
+      } catch (e) {
+        message = (e as Error).message
+      }
+      expect(message).toBe('.env.local 无法解析（内容不显示）')
+      expect(message).not.toContain(FAKE_KEY)
+      expect(message).not.toContain(FAKE_FIGMA)
+    } finally {
+      vi.doUnmock('node:util')
+      vi.resetModules()
+    }
+  })
+
   it('加载过程中 console.log/error 零调用', () => {
     const log = vi.spyOn(console, 'log')
     const error = vi.spyOn(console, 'error')

@@ -110,6 +110,30 @@ describe('响应解析与报错脱敏', () => {
     expect(() => extractModelText({ choices: [] })).toThrow(/没有文本内容/)
   })
 
+  it('密钥不以 sk- 开头时，按真实密钥值替换那一层同样把它去掉（T6 复审 Minor-3）', () => {
+    // 不带 sk- 前缀、也不跟在 Bearer 后面：兜底正则匹配不到，只有「按 apiKey 原值替换」能去掉它
+    const plainKey = 'plainFakeKey0123456789abcdef'
+    expect(safeErrorMessage(new Error(`upstream said: key ${plainKey} is invalid`), plainKey)).not.toContain(plainKey)
+    expect(safeErrorMessage(`x-api-key=${plainKey}`, plainKey)).toBe('x-api-key=***')
+  })
+
+  it('不带 sk- 前缀的密钥：HTTP 失败的报错里也不出现', async () => {
+    const plainKey = 'plainFakeKey0123456789abcdef'
+    const caller = createDeepSeekCaller(readyConfig({ DEEPSEEK_API_KEY: plainKey, DEEPSEEK_MODEL: 'm1' }), async () => ({
+      ok: false,
+      status: 401,
+      text: async () => `{"error":"invalid api key: ${plainKey}"}`,
+    }))
+    let message = ''
+    try {
+      await caller('sys', 'usr')
+    } catch (e) {
+      message = (e as Error).message
+    }
+    expect(message.length).toBeGreaterThan(0)
+    expect(message).not.toContain(plainKey)
+  })
+
   it('safeErrorMessage 兜底处理 sk- 片段与 Bearer 头', () => {
     expect(safeErrorMessage('Bearer abcdefghijklmn')).not.toContain('abcdefghijklmn')
     expect(safeErrorMessage('key=sk-abcdefghijkl')).not.toContain('sk-abcdefghijkl')
