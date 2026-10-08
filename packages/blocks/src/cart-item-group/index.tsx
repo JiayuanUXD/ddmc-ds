@@ -13,6 +13,25 @@ export const cartItemGroupBlock = defineBlock({
     const onItemPress = ctx.handler('itemPress')
     const onClearExpired = ctx.handler('clearExpired')
 
+    // 接手 T7（评审 C4）：数量与勾选以 quantities / checkedIds 为准（页面变量受控），不传时退回 items[] 里的值（旧示例不变）
+    const quantityOf = (item: (typeof props.items)[number]) => props.quantities?.[item.id] ?? item.quantity
+    const isChecked = (item: (typeof props.items)[number]) => (props.checkedIds ? props.checkedIds.includes(item.id) : item.checked)
+    const currentQuantities = (): Record<string, number> => Object.fromEntries(props.items.map((item) => [item.id, quantityOf(item)]))
+    const changeQuantity =
+      onItemQuantityChange &&
+      ((id: string, quantity: number) => {
+        const quantities = { ...currentQuantities(), [id]: quantity }
+        const totalQuantity = Object.values(quantities).reduce((sum, n) => sum + n, 0)
+        onItemQuantityChange({ id, quantity, quantities, totalQuantity })
+      })
+    const toggleCheck =
+      onItemCheck &&
+      ((id: string, checked: boolean) => {
+        const checkedIds = props.items.filter((item) => (item.id === id ? checked : isChecked(item))).map((item) => item.id)
+        onItemCheck({ id, checked, checkedIds })
+      })
+    const showExpired = props.expiredVisible && props.expiredItems && props.expiredItems.length > 0
+
     return (
       // isolate（接手 T4 修复轮 1，评审 M-3）：下面「清空失效商品」按钮用 z-sticky 抬层，根节点建层叠上下文把这个层级关在楼层里，
       // 不外溢到页面骨架（否则会盖过沉浸式头部同为 z-sticky、在 DOM 里更靠前的状态栏）——与 ProductCard 根节点的 isolate 同一做法
@@ -58,10 +77,11 @@ export const cartItemGroupBlock = defineBlock({
                     gap: vars.space['8'],
                   }}
                 >
-                  {/* 选择勾选框 */}
+                  {/* 选择勾选框：多选语义（复验收 §4 次要-6，接手 T7） */}
                   <SelectButtonOption
-                    state={item.checked ? 'selected' : 'unselected'}
-                    onPress={onItemCheck && (() => onItemCheck({ id: item.id, checked: !item.checked }))}
+                    selectionMode="multiple"
+                    state={isChecked(item) ? 'selected' : 'unselected'}
+                    onPress={toggleCheck && (() => toggleCheck(item.id, !isChecked(item)))}
                     aria-label={`勾选${item.title}`}
                   />
 
@@ -123,11 +143,11 @@ export const cartItemGroupBlock = defineBlock({
                       {/* 没有接 onChange 时改用 defaultValue（非受控）：CONVENTIONS §3 允许"不传 onChange
                           也能用"，但受控的 value + 缺席的 onChange 会让加减号变成点了没反应的控件 */}
                       <QuantityControl
-                        {...(onItemQuantityChange
-                          ? { value: item.quantity }
-                          : { defaultValue: item.quantity })}
+                        {...(changeQuantity
+                          ? { value: quantityOf(item) }
+                          : { defaultValue: quantityOf(item) })}
                         min={1}
-                        onChange={onItemQuantityChange && (({ value }) => onItemQuantityChange({ id: item.id, quantity: value }))}
+                        onChange={changeQuantity && (({ value }) => changeQuantity(item.id, value))}
                         itemLabel={item.title}
                       />
                     </div>
@@ -139,7 +159,7 @@ export const cartItemGroupBlock = defineBlock({
         </div>
 
         {/* 失效商品折叠/清理区 */}
-        {props.expiredItems && props.expiredItems.length > 0 && (
+        {showExpired && props.expiredItems && (
           <div
             className="bg-card rounded-card flex flex-col"
             style={{

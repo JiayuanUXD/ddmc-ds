@@ -34,7 +34,8 @@
   },
   "vars": {
     "activeTab": "category",
-    "cartCount": 3
+    "cartCount": 3,
+    "categoryId": "seafood"
   },
   "slots": {
     "content": [
@@ -42,7 +43,15 @@
         "id": "header",
         "type": "CategoryHeader",
         "props": {
-          "$mock": "category.header"
+          "searchPlaceholder": {
+            "$mock": "category.header.searchPlaceholder"
+          },
+          "categories": {
+            "$mock": "category.header.categories"
+          },
+          "selectedId": {
+            "$var": "categoryId"
+          }
         },
         "on": {
           "searchPress": [
@@ -59,8 +68,11 @@
           ],
           "categorySelect": [
             {
-              "action": "toast",
-              "text": "已切换一级分类"
+              "action": "set",
+              "var": "categoryId",
+              "value": {
+                "$event": "id"
+              }
             }
           ]
         }
@@ -69,34 +81,34 @@
         "id": "view",
         "type": "CategoryView",
         "props": {
-          "$mock": "category.view"
+          "categoryId": {
+            "$mock": "category.view.categoryId"
+          },
+          "subCategories": {
+            "$mock": "category.view.subCategories"
+          },
+          "subTags": {
+            "$mock": "category.view.subTags"
+          },
+          "products": {
+            "$mock": "category.view.products"
+          },
+          "activeCategoryId": {
+            "$var": "categoryId"
+          }
         },
         "on": {
-          "subCategoryChange": [
-            {
-              "action": "toast",
-              "text": "已切换二级分类"
-            }
-          ],
-          "subTagChange": [
-            {
-              "action": "toast",
-              "text": "已切换三级标签"
-            }
-          ],
-          "sortChange": [
-            {
-              "action": "toast",
-              "text": "排序已更新"
-            }
-          ],
           "productPress": [
             {
               "action": "navigate",
-              "to": "商品详情"
+              "to": "product-detail"
             }
           ],
           "cartAdd": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
             {
               "action": "toast",
               "text": "已加入购物车"
@@ -111,7 +123,15 @@
       "label": "筛选结果为空",
       "patch": {
         "view": {
-          "$mock": "category.viewEmpty"
+          "subCategories": {
+            "$mock": "category.viewEmpty.subCategories"
+          },
+          "subTags": {
+            "$mock": "category.viewEmpty.subTags"
+          },
+          "products": {
+            "$mock": "category.viewEmpty.products"
+          }
         }
       }
     }

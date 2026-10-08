@@ -5,12 +5,12 @@
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
-- (a) API：符合。事件 `claim`、`scopePress`，载荷都是 `{ couponId }`；`coupons[].type`、`coupons[].button` 是英文键；
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；接手 T7 加 `claimedIds` 后更新；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `claim`（载荷 `{ couponId, claimedIds }`，`claimedIds` 是点击之后全部已领取的券 id，接手 T7）、`scopePress`（载荷 `{ couponId }`）；`coupons[].type`、`coupons[].button` 是英文键；新增可选 prop `claimedIds`，在其中的券按钮显示为「去使用」（`index.tsx:18`–`:28`，接手 T7）；
 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；券的视觉由 CouponCard 负责；
 - (c) 示例：契约变体 2 个（member、available），示例 2 个（`coupon-list.demos.tsx:7`、`:31`），一一对应；
-- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:376`（claim 载荷）、`:393`（scopePress 载荷）；键盘测试：无；
-- 转为 stable 的条件：随 CouponCard 补逐项对照表；补键盘测试。
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:376`（claim 载荷）、`:393`（scopePress 载荷）；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:250`、`:251`（member 变体 `claim` `{ couponId: 'member-8', claimedIds: ['member-8'] }`、`scopePress` `{ couponId: 'member-8' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组执行（接手 T7 加入 `COVERED_BLOCKS`）；真实页面——`packages/page/test/browser/product-detail-coupons.test.tsx:7`（商详优惠浮层点「立即膨胀」后这一张变「去使用」，接手 T7）；
+- 转为 stable 的条件：随 CouponCard 补逐项对照表。
 
 ## 什么时候用
 
@@ -26,6 +26,7 @@
 |------|------|------|------|
 | `title` | `string`（必填） | `coupon.memberCoupons.title` | 如"会员专享品牌券" |
 | `coupons` | `CouponItem[]`（必填） | `coupon.memberCoupons.coupons` | 优惠券列表 |
+| `claimedIds` | `string[]`（可选） | 不来自 mock：绑定页面变量（商详是 `claimedCouponIds`） | 已领取的券 id；在其中的券按钮显示为「去使用」（接手 T7） |
 
 `CouponItem` 字段与 `@ddmc-ds/biz` `CouponCard` 的契约同名同形（`type`/`amount`/`threshold`/
 `title`/`memberBadge`/`remainingHint`/`expiry`/`note`/`scope`/`button`/`expanded`，详见
@@ -39,7 +40,7 @@
 
 | 事件 | 载荷 | 说明 |
 |------|------|------|
-| `claim` | `{ couponId: string }` | 点击某张券的按钮（"去使用"/"立即领取"/"立即膨胀"），`couponId` 为该券的 `id` |
+| `claim` | `{ couponId: string; claimedIds: string[] }` | 点击某张券的按钮（"去使用"/"立即领取"/"立即膨胀"），`couponId` 为该券的 `id`；`claimedIds` 是点击之后全部已领取的券 id（这一张已在其中就不重复加，接手 T7）。商详页绑定 `set claimedCouponIds = $event.claimedIds`，领完按钮变「去使用」，不再只弹「领取成功」toast（P9） |
 | `scopePress` | `{ couponId: string }` | 点击某张券的"使用范围"行，`couponId` 为该券的 `id`（fix round 1 #2：之前没有事件时，`CouponCard` 会把这一行渲染成一个按下去没反应的可聚焦按钮；现在要么真的接了这个事件，要么——`scope` 字段本来就没传的券——`CouponCard` 根本不渲染这一行，两种情况都不会出现"看起来能点、其实是空操作"的控件） |
 
 ## 决策：ddds 的"使用"/"领取"两个事件合并为一个 `claim`

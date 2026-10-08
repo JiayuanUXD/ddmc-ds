@@ -22,11 +22,11 @@ function typedHandlerChecks(
   galleryCtx: BlockContext<ProductGalleryEvents>,
   estimateCtx: BlockContext<PriceEstimateEvents>,
 ): void {
-  // 正例：有 payload 的事件（claim 的 payload 是 { couponId: string }）——handler 的参数类型精确
+  // 正例：有 payload 的事件（claim 的 payload 是 { couponId: string; claimedIds: string[] }，接手 T7 加 claimedIds）——handler 的参数类型精确
   // 等于 payload 的 z.infer，不是 unknown/any。
   const claim = couponCtx.handler('claim')
-  expectTypeOf(claim).toEqualTypeOf<((payload: { couponId: string }) => void) | undefined>()
-  claim?.({ couponId: 'coupon-1' })
+  expectTypeOf(claim).toEqualTypeOf<((payload: { couponId: string; claimedIds: string[] }) => void) | undefined>()
+  claim?.({ couponId: 'coupon-1', claimedIds: ['coupon-1'] })
 
   // 正例：没有 payload 的事件（careGuidePress）——handler 是零参数函数，不是 (payload?: unknown) => void。
   const careGuidePress = galleryCtx.handler('careGuidePress')
@@ -37,8 +37,8 @@ function typedHandlerChecks(
   // @ts-expect-error PriceEstimate 没有声明任何事件，handler 不接受任何事件名
   estimateCtx.handler('anything')
 
-  // 反例 2：payload 字段写错——claim 的 payload 只有 couponId，没有 wrongField。
-  // @ts-expect-error claim 的 payload 是 { couponId: string }，没有 wrongField 这个字段
+  // 反例 2：payload 字段写错——claim 的 payload 只有 couponId 与 claimedIds，没有 wrongField。
+  // @ts-expect-error claim 的 payload 是 { couponId: string; claimedIds: string[] }，没有 wrongField 这个字段
   claim?.({ wrongField: 'x' })
 
   // 反例 3：没有 payload 的事件被传了参数——careGuidePress 应该是零参数函数。

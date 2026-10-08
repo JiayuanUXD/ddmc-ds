@@ -86,10 +86,10 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     return event!.payload
   }
 
-  it('CouponList.claim 的 payload 是 { couponId: string }', () => {
+  it('CouponList.claim 的 payload 是 { couponId: string; claimedIds: string[] }（接手 T7 加 claimedIds）', () => {
     const payload = payloadOf('CouponList', 'claim')
-    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(true)
-    expect(payload?.safeParse({}).success).toBe(false)
+    expect(payload?.safeParse({ couponId: 'c1', claimedIds: ['c1'] }).success).toBe(true)
+    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(false)
   })
 
   it('CouponList.scopePress 的 payload 是 { couponId: string }', () => {

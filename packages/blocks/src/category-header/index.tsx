@@ -50,7 +50,10 @@ export const categoryHeaderBlock = defineBlock({
 
         {/* 一级分类横向滚动 */}
         <div className="relative flex items-center" style={{ height: vars.categoryHeader.categoryRowHeight }}>
+          {/* 接手 T7：一级分类是一组互斥的选中项，用 tablist/tab + aria-selected 报出当前选中（以前只有视觉高亮，读屏与测试都看不出选中了哪个） */}
           <div
+            role="tablist"
+            aria-label="一级分类"
             className="flex-1 flex items-center overflow-x-auto"
             style={{
               scrollbarWidth: 'none',
@@ -67,6 +70,8 @@ export const categoryHeaderBlock = defineBlock({
               return (
                 <OptionalPressable
                   key={item.id}
+                  role="tab"
+                  aria-selected={isSelected}
                   onPress={onCategorySelect && (() => onCategorySelect({ id: item.id, label: item.label }))}
                   className="shrink-0 flex flex-col items-center justify-end cursor-pointer bg-transparent text-center"
                   style={{

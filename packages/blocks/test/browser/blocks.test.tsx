@@ -373,7 +373,7 @@ describe('PromoActivities 交互', () => {
 })
 
 describe('CouponList 交互', () => {
-  it('点击优惠券按钮触发 emit("claim", { couponId })', async () => {
+  it('点击优惠券按钮触发 emit("claim", { couponId, claimedIds })（接手 T7：claimedIds 是点击之后全部已领取的券）', async () => {
     const emit = vi.fn()
     const screen = await render(
       <>
@@ -387,7 +387,7 @@ describe('CouponList 交互', () => {
       </>,
     )
     await screen.getByRole('button', { name: '去使用' }).click()
-    expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9' })
+    expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9', claimedIds: ['coupon-9'] })
   })
 
   it('点击「使用范围」行触发 emit("scopePress", { couponId })（fix round 1 #2）', async () => {

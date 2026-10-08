@@ -32,7 +32,7 @@ export const COVERED_BLOCKS: readonly string[] = [
   'CategoryView',
   'CartHeader',
   'CartItemGroup',
-  'CartSettleBar',
+  'CartSettleBar', 'CouponList', // 接手 T7 加 CouponList（用例在文件末尾 couponListCases，不挪动下面各行的行号）
   'ProfileHeader',
   'ProfileOrderBelt',
   'ProfileServiceGrid',
@@ -52,7 +52,7 @@ function variantList(block: string, variant: string, field: string): unknown[] {
   return list
 }
 
-const CASES: PayloadCase[] = [
+const LISTED_CASES: PayloadCase[] = [
   // BottomActionBar（变体 default：角标 2）。「购物车」要整名匹配，否则会连「加入购物车」一起命中
   { block: 'BottomActionBar', target: { role: 'button', name: '加入购物车' }, event: 'add' },
   { block: 'BottomActionBar', target: { role: 'button', name: /^购物车$/ }, event: 'cart' },
@@ -60,7 +60,7 @@ const CASES: PayloadCase[] = [
   { block: 'BottomActionBar', target: { role: 'button', name: 'AI助手' }, event: 'assistant' },
 
   // CategoryHeader（变体 default：选中「水产海鲜」）
-  { block: 'CategoryHeader', target: { role: 'button', name: '肉禽蛋' }, event: 'categorySelect', payload: { id: 'meat', label: '肉禽蛋' } },
+  { block: 'CategoryHeader', target: { role: 'tab', name: '肉禽蛋' }, event: 'categorySelect', payload: { id: 'meat', label: '肉禽蛋' } }, // 接手 T7：一级分类改 role="tab" + aria-selected
   { block: 'CategoryHeader', target: { role: 'button', name: '请输入商品名称' }, event: 'searchPress' },
   { block: 'CategoryHeader', target: { role: 'button', name: /^全\s*部$/ }, event: 'allPress' },
 
@@ -87,16 +87,16 @@ const CASES: PayloadCase[] = [
   { block: 'CartHeader', target: { role: 'button', name: '叮咚长宁站' }, event: 'sitePress', payload: { siteName: '叮咚长宁站' } },
   { block: 'CartHeader', target: { role: 'button', name: '去凑单' }, event: 'addMorePress', payload: { neededAmount: 10.5 } },
 
-  // CartItemGroup（变体 default：草莓 c1 数量 2 已勾选；with-expired 有 1 件失效商品）
-  // itemCheck 现在是单选语义（role="radio"，复验收 §4 次要-6），接手 T7 改成 checkbox 时改这一行
-  { block: 'CartItemGroup', target: { role: 'radio', name: '勾选崇明生态草莓 500g 精装盒' }, event: 'itemCheck', payload: { id: 'c1', checked: false } },
-  // 接手 T7 会改这一行（数量改为页面状态）
-  { block: 'CartItemGroup', target: { role: 'button', name: '增加崇明生态草莓 500g 精装盒数量' }, event: 'itemQuantityChange', payload: { id: 'c1', quantity: 3 } },
+  // CartItemGroup（变体 default：草莓 c1 数量 2、牛奶 c2 数量 1，都已勾选；with-expired 有 1 件失效商品）
+  // 接手 T7：勾选改多选语义（role="checkbox"，复验收 §4 次要-6）；载荷带点击之后完整的 checkedIds（c1 取消 → 只剩 c2）
+  { block: 'CartItemGroup', target: { role: 'checkbox', name: '勾选崇明生态草莓 500g 精装盒' }, event: 'itemCheck', payload: { id: 'c1', checked: false, checkedIds: ['c2'] } },
+  // 接手 T7：载荷带点击之后完整的 quantities 与总件数（c1 2→3，c2 仍 1，总 4）
+  { block: 'CartItemGroup', target: { role: 'button', name: '增加崇明生态草莓 500g 精装盒数量' }, event: 'itemQuantityChange', payload: { id: 'c1', quantity: 3, quantities: { c1: 3, c2: 1 }, totalQuantity: 4 } },
   { block: 'CartItemGroup', target: { role: 'button', name: '查看崇明生态草莓 500g 精装盒' }, event: 'itemPress', payload: { id: 'c1' } },
   { block: 'CartItemGroup', variant: 'with-expired', target: { role: 'button', name: '清空失效商品' }, event: 'clearExpired', payload: { count: 1 } },
 
-  // CartSettleBar（变体 default：已全选，3 件，合计 72.60）
-  { block: 'CartSettleBar', target: { role: 'radio', name: '全选购物车所有商品' }, event: 'checkAll', payload: { checked: false } },
+  // CartSettleBar（computed：只勾了 c1，全选后两件都勾；default：已全选，3 件，合计 72.60）
+  { block: 'CartSettleBar', variant: 'computed', target: { role: 'checkbox', name: '全选购物车所有商品' }, event: 'checkAll', payload: { checked: true, checkedIds: ['c1', 'c2'] } }, // 接手 T7：computed 只勾了 c1，全选后两件都勾
   { block: 'CartSettleBar', target: { role: 'button', name: '去结算(3)' }, event: 'settle', payload: { count: 3, total: '72.60' } },
 
   // ProfileHeader（变体 default：绿卡会员）
@@ -166,7 +166,7 @@ const CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases()] // 接手 T7：CouponList 的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -241,3 +241,13 @@ describe('键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同
     })
   }
 })
+
+// 接手 T7：CouponList（领券后按钮变「去使用」，claim 载荷带点击之后完整的 claimedIds）。放在文件末尾、由 CASES 末尾 concat 进去，
+// 不挪动上面各条与各 describe 的行号（各 rules.md 按行号引用）。
+function couponListCases(): PayloadCase[] {
+  return [
+    // 变体 member：一张会员券 member-8，按钮「立即膨胀」，使用范围「限指定商品可用」；没有已领的券
+    { block: 'CouponList', variant: 'member', target: { role: 'button', name: '立即膨胀' }, event: 'claim', payload: { couponId: 'member-8', claimedIds: ['member-8'] } },
+    { block: 'CouponList', variant: 'member', target: { role: 'button', name: '限指定商品可用' }, event: 'scopePress', payload: { couponId: 'member-8' } },
+  ]
+}

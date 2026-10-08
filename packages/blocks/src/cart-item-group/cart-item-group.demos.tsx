@@ -10,7 +10,7 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('cart-item-group-demo-default')
       return cartItemGroupBlock.render(
-        {
+        cartItemGroupBlock.props.parse({
           title: '自营生鲜',
           items: [
             {
@@ -34,7 +34,7 @@ export const demos: Demo[] = [
               checked: true,
             },
           ],
-        },
+        }),
         ctx,
       )
     },
@@ -45,7 +45,7 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('cart-item-group-demo-expired')
       return cartItemGroupBlock.render(
-        {
+        cartItemGroupBlock.props.parse({
           title: '自营生鲜',
           items: [
             {
@@ -67,7 +67,7 @@ export const demos: Demo[] = [
               reason: '已售罄',
             },
           ],
-        },
+        }),
         ctx,
       )
     },

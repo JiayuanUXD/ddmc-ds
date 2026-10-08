@@ -36,4 +36,23 @@ export const demos: Demo[] = [
       )
     },
   },
+  {
+    // 接手 T7：传 items/quantities/checkedIds，合计、已减、件数、全选由组件按整数分计算（只勾了 c1：¥17.80、已减¥7.80、2 件）
+    name: 'computed',
+    label: '按商品实时计算',
+    render: () => {
+      const ctx = demoBlockContext('cart-settle-bar-demo-computed')
+      return cartSettleBarBlock.render(
+        cartSettleBarBlock.props.parse({
+          items: [
+            { id: 'c1', price: '8.90', originPrice: '12.80' },
+            { id: 'c2', price: '19.90', originPrice: '20.89' },
+          ],
+          quantities: { c1: 2, c2: 1 },
+          checkedIds: ['c1'],
+        }),
+        ctx,
+      )
+    },
+  },
 ]

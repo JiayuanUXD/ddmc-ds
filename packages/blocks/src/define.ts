@@ -65,6 +65,13 @@ export interface BlockDef<S extends ZodRawShape, E extends readonly ContractEven
   /** 允许放入的页面插槽名，如 ['content']、['footer'] */
   slots: string[]
   events?: E
+  /**
+   * 楼层在「不滚动的内容区」里吃满剩余高度（接手 T7，评审 I4）：一级页骨架 `scrollContent: false` 时内容区是
+   * `flex flex-col overflow-hidden` 的等高容器，楼层要自己在剩余高度里滚动（分类页右侧列表）。为 true 时外包的
+   * `data-ddmc-block` 元素加 `flex flex-1 flex-col min-h-0`，楼层根节点再用 `flex-1` 就能拿到确定的高度；
+   * 不设时外包元素是普通块，高度由内容撑开（会被内容区裁掉，滚不动）。只影响渲染，不进契约与清单。
+   */
+  fillHeight?: boolean
   render: (props: import('zod').infer<ZodObject<S>>, ctx: BlockContext<E>) => ReactNode
 }
 
@@ -114,23 +121,26 @@ export type Block<S extends ZodRawShape, E extends readonly ContractEvent[] = re
 export function defineBlockContract<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(
   def: Omit<BlockDef<S, E>, 'render'>,
 ): BlockContract<S, E> {
-  const { slots, ...contractDef } = def
+  // fillHeight 只影响渲染（见 BlockDef.fillHeight），不进契约与清单
+  const { slots, fillHeight: _fillHeight, ...contractDef } = def
   const contract = defineContract({ ...contractDef, layer: 'block' })
   return { ...contract, slots } as BlockContract<S, E>
 }
 
 /**
  * 定义一个完整楼层：内部调用 defineContract（layer 固定为 'block'），渲染时外包一层带
- * data-ddmc-block / data-ddmc-block-id / data-ddmc-version 观测标记的元素（阶段方案 P1-R8）。
+ * data-ddmc-block / data-ddmc-block-id / data-ddmc-version 观测标记的元素（阶段方案 P1-R8）；
+ * `fillHeight: true` 时这层外包元素再带 `flex flex-1 flex-col min-h-0`（见 BlockDef.fillHeight）。
  * `const E` 的作用与 `defineBlockContract` 相同（见上方注释）。
  */
 export function defineBlock<S extends ZodRawShape, const E extends readonly ContractEvent[] = readonly []>(def: BlockDef<S, E>): Block<S, E> {
   const { render, ...rest } = def
   const contract = defineBlockContract(rest)
+  const fillClass = def.fillHeight ? { className: 'flex flex-1 flex-col min-h-0' } : {}
   const wrappedRender: Block<S, E>['render'] = (props, ctx) =>
     createElement(
       'div',
-      { 'data-ddmc-block': contract.name, 'data-ddmc-block-id': ctx.id, 'data-ddmc-version': contract.version },
+      { 'data-ddmc-block': contract.name, 'data-ddmc-block-id': ctx.id, 'data-ddmc-version': contract.version, ...fillClass },
       render(props, ctx),
     )
   return { ...contract, render: wrappedRender }

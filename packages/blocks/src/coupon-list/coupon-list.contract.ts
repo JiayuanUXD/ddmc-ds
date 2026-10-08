@@ -23,9 +23,18 @@ const couponItemSchema = z.object({
 export const couponListProps = z.object({
   title: z.string().meta({ label: '标题', description: '如"会员专享品牌券""可用优惠券（4张）"' }),
   coupons: z.array(couponItemSchema).meta({ label: '优惠券列表' }),
+  // 接手 T7（商详「领取成功」只弹 toast）：已领的券 id；在其中的券按钮显示为「去使用」（CouponCard 已有的 button: 'use'）
+  claimedIds: z
+    .array(z.string())
+    .optional()
+    .meta({ label: '已领取的优惠券 id', description: '通常绑定页面变量，claim 的 claimedIds 写回它；在其中的券按钮显示为「去使用」' }),
 })
 
 const couponIdPayload = z.object({ couponId: z.string().meta({ label: '优惠券 id' }) })
+const claimPayload = z.object({
+  couponId: z.string().meta({ label: '优惠券 id' }),
+  claimedIds: z.array(z.string()).meta({ label: '点击之后全部已领取的优惠券 id（含这一张）' }),
+})
 
 export const couponListDef = blockDef({
   name: 'CouponList',
@@ -38,7 +47,7 @@ export const couponListDef = blockDef({
   props: couponListProps,
   slots: ['content'],
   events: [
-    { name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id', payload: couponIdPayload },
+    { name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id', payload: claimPayload },
     { name: 'scopePress', label: '查看使用范围', description: 'couponId 为该券的 id', payload: couponIdPayload },
   ],
   variants: [

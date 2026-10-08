@@ -10,7 +10,7 @@
 
 - 开关类设置项（通知、免打扰）→ 用 `Switch`
 - 数量选择 → 用 `Stepper`/`QuantityControl`
-- 多选场景 → 原生 checkbox（设计系统未封装）
+- 多选场景 → 组件层面没有多选组；单个多选勾选框用 `SelectButtonOption selectionMode="multiple"`（`role="checkbox"`，见下面「`SelectButtonOption` 的多选语义」，接手 T7）
 
 ## 组 API 决策（裁决 1）
 
@@ -197,9 +197,14 @@ const [addressId, setAddressId] = useState<string>()
 />
 ```
 
+## `SelectButtonOption` 的多选语义（接手 T7，复验收 §4 次要-6）
+
+`SelectButtonOption` 加可选 prop `selectionMode?: 'single' | 'multiple'`，默认 `'single'`（`role="radio"`，行为与以前完全相同）。`'multiple'`：有 `onPress` 时渲染 `<button type="button" role="checkbox" aria-checked>`（可聚焦，点击与空格都触发）；没有 `onPress` 时渲染 `<span role="checkbox" aria-checked aria-disabled="true">`（不进 Tab 顺序，P1-R11）。两种语义视觉完全相同（同一个 `SelectButtonMark`），截图基准不变。第一批消费方：楼层 CartItemGroup 的商品勾选、CartSettleBar 的全选。测试：`packages/ui/test/browser/components.test.tsx:452`、`:469`、`:480`。`SelectButton`（选项组）的契约与行为没有变化，契约 `status` 仍是 `stable`。
+
 ## 常见误用
 
-- 用 `SelectButton` 实现多选（此组件只有单选语义，多选用 checkbox）
+- 用 `SelectButton` 实现多选（此组件只有单选语义，多选用 checkbox；单个勾选框用 `SelectButtonOption selectionMode="multiple"`）
+- 多选场景（购物车商品勾选、全选）用 `SelectButtonOption` 却不传 `selectionMode="multiple"`——读屏会报成单选按钮（复验收 §4 次要-6）
 - 把 `Switch` 拿来做单选（语义错误：开关是 on/off，`SelectButton` 是 N 选 1）
 - 不传 `aria-label`（无障碍名称是必填项，不是可选的锦上添花）
 - 单个选项的 `disabled` 仍然让它响应点击（组件内部已经处理，调用方不需要、也不应该在 `onChange`
@@ -211,5 +216,5 @@ const [addressId, setAddressId] = useState<string>()
 |------|---------|
 | 开/关二态设置 | `Switch` |
 | 数量输入 | `Stepper`/`QuantityControl` |
-| 多选场景 | 原生 checkbox（设计系统未封装） |
+| 多选场景（单个勾选框） | `SelectButtonOption selectionMode="multiple"`（接手 T7） |
 | 只需要一个不带文字、可复用的裸圆点（如 `Cell` 的「单选按钮」附件类型） | `SelectButtonOption` |

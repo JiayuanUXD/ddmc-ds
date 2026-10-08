@@ -12,25 +12,23 @@
     "items": [
       {
         "id": "c1",
-        "title": "崇明生态草莓 500g 精装盒",
-        "spec": "500g/盒",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
         "image": {
           "$asset": "cart/product-yuanqi.png"
         },
-        "price": "29.90",
-        "originPrice": "38.00",
+        "price": "8.90",
+        "originPrice": "12.80",
         "quantity": 2,
-        "checked": true,
-        "benefitTag": "直降¥8.1"
+        "checked": true
       },
       {
         "id": "c2",
-        "title": "日日鲜冷藏鲜牛奶 950ml",
-        "spec": "950ml/瓶",
+        "title": "海鲜捞汁（升级版本）500ml",
         "image": {
           "$asset": "cart/product-haoxian.png"
         },
-        "price": "12.80",
+        "price": "19.90",
+        "originPrice": "20.89",
         "quantity": 1,
         "checked": true
       }
@@ -41,47 +39,31 @@
     "items": [
       {
         "id": "c1",
-        "title": "崇明生态草莓 500g 精装盒",
-        "spec": "500g/盒",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
         "image": {
           "$asset": "cart/product-yuanqi.png"
         },
-        "price": "29.90",
-        "originPrice": "38.00",
+        "price": "8.90",
+        "originPrice": "12.80",
         "quantity": 2,
-        "checked": true,
-        "benefitTag": "直降¥8.1"
+        "checked": true
       }
     ],
     "expiredItems": [
       {
         "id": "e1",
-        "title": "鲜活小龙虾 1kg 尝鲜装",
+        "title": "红洋葱",
         "image": {
           "$asset": "cart/product-expired.png"
         },
-        "price": "49.90",
-        "reason": "已售罄"
+        "price": "8.90",
+        "reason": "补货中"
       }
     ]
-  },
-  "settleBar": {
-    "allChecked": true,
-    "totalPrice": "72.60",
-    "discountDesc": "已减¥18.10",
-    "selectedCount": 3,
-    "disabled": false
   },
   "itemGroupEmpty": {
     "items": [],
     "expiredItems": [],
     "title": "购物车"
-  },
-  "settleBarEmpty": {
-    "allChecked": false,
-    "selectedCount": 0,
-    "totalPrice": "0.00",
-    "discountDesc": "",
-    "disabled": true
   }
 }

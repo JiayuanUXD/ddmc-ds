@@ -58,7 +58,9 @@ function CategoryViewBody({
 
   // 右侧商品列表按选中的二级分类真正过滤（商品没声明 subCategoryIds 时视为所有分类下都展示），
   // 「销量」「价格」排序也真的重排列表——评审 C4 第 6 条要求"页面交互要真的改变状态"。
-  const visibleProducts = props.products
+  // 接手 T7：页面当前选中的一级分类不是本份数据所属的一级分类时，右侧没有可展示的商品（显示下面已有的空态）
+  const otherCategory = props.categoryId !== undefined && props.activeCategoryId !== undefined && props.categoryId !== props.activeCategoryId
+  const visibleProducts = (otherCategory ? [] : props.products)
     .filter((product) => !product.subCategoryIds || product.subCategoryIds.includes(activeSubCategoryId))
     .slice()
     .sort((a, b) => {
@@ -211,6 +213,8 @@ function CategoryViewBody({
 
 export const categoryViewBlock = defineBlock({
   ...categoryViewDef,
+  // 接手 T7（评审 I4）：在一级页骨架 scrollContent: false 的内容区里吃满剩余高度，右侧商品列表才有确定高度、能独立滚动
+  fillHeight: true,
   render: (props, ctx) => (
     <CategoryViewBody
       {...props}

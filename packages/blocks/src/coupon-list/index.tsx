@@ -15,13 +15,17 @@ export const couponListBlock = defineBlock({
         <div className="flex flex-col gap-9">
           {props.coupons.map((coupon) => {
             const { id, ...cardProps } = coupon
+            const claimedIds = props.claimedIds ?? []
+            const claimed = claimedIds.includes(id)
             // onScopePress 总是传（未绑定时是 undefined）：CouponCard 内部只在 scope 有值时才渲染
             // 这一行（P1-R11 规则 a），这里不需要重复判断一遍 scope 是否存在。
             return (
               <CouponCard
                 key={id}
                 {...cardProps}
-                onButtonPress={claim && (() => claim({ couponId: id }))}
+                // 接手 T7：已领的券按钮显示为「去使用」；claim 载荷带点击之后完整的 claimedIds（已在其中就不重复加）
+                {...(claimed ? { button: 'use' as const } : {})}
+                onButtonPress={claim && (() => claim({ couponId: id, claimedIds: claimed ? claimedIds : [...claimedIds, id] }))}
                 onScopePress={scopePress && (() => scopePress({ couponId: id }))}
               />
             )
