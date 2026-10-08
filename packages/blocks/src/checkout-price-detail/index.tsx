@@ -51,9 +51,10 @@ export const checkoutPriceDetailBlock = defineBlock({
     return (
       <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
         <div className="bg-card flex flex-col" style={{ borderRadius: vars.radius.card, paddingTop: vars.space['9'] }}>
-          {props.rows.map((row) => (
+          {props.rows.map((row, index) => (
             <div
-              key={row.label}
+              // 行标题可能重复（例如两行「优惠券」），key 用下标 + 标题
+              key={`${index}-${row.label}`}
               data-part="row"
               className="flex flex-col"
               style={{

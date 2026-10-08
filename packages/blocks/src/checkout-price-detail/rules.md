@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T12 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `rows[]`（`label`、`subtitle`、`tag`、`help`、`hint`、`originalValue`、`value`、`tone`、`arrow`、`note`、`loose`）、`balance { label, text, highlight }`、`balanceChecked`、`balanceAriaLabel`、`subtotal { discount, label, currency, amount }`；事件 `balanceChange`，载荷 `{ checked }`（点击之后的状态）（接手 T12，主体提交号见本节末行）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:217` 起 6 条（整块高与左右 9、商品金额、配送费、开通绿卡与活动立减、余额、小计），用例名写节点 id。组件值 6 个 `checkout-price-detail.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:219` 起 6 条（整块高与左右 9、商品金额、配送费、开通绿卡与活动立减、余额、小计），用例名写节点 id。组件值 6 个 `checkout-price-detail.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:276`（`balanceChange { checked: false }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实提单页里余额开关真的切换——`packages/page/test/browser/checkout-page.test.tsx:63`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：全局对照表重做（接手 T14）；开关尺寸与金额联动需要设计确认（见「常见误用」与「结构」）；

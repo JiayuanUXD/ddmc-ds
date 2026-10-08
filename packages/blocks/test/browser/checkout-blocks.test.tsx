@@ -192,9 +192,11 @@ describe('CheckoutMemberCard（「绿卡会员」25720:188930）', () => {
     expect([Math.round(r.width), Math.round(r.height)]).toEqual([152, 20])
   })
 
-  it('主文案 14/18/400（25720:188939）；「¥299/年」14/16/500（25720:188942）；划线价 12/14/400 #889A8E 删除线（25720:188943）；勾选是 checkbox 且已选中（25720:188944）', async () => {
+  it('主文案 14/18/400（25720:188939）与右侧最小间距 24（25720:188938）；「¥299/年」14/16/500（25720:188942）；划线价 12/14/400 #889A8E 删除线（25720:188943）；勾选是 checkbox 且已选中（25720:188944）', async () => {
     const { screen, props } = await renderBlock('CheckoutMemberCard')
-    expect(font(screen.getByText(String(props.title), { exact: true }).element())).toEqual(['14px', '18px', '400'])
+    const title = screen.getByText(String(props.title), { exact: true }).element()
+    expect(font(title)).toEqual(['14px', '18px', '400'])
+    expect(css(title.parentElement!).columnGap, '「顶」25720:188938 gap 24（主文案与右侧的最小间距）').toBe('24px')
     expect(font(screen.getByText(String(props.price), { exact: true }).element())).toEqual(['14px', '16px', '500'])
     const original = screen.getByText(String(props.originalPrice), { exact: true }).element()
     expect(font(original)).toEqual(['12px', '14px', '400'])
@@ -266,10 +268,11 @@ describe('CheckoutPriceDetail（「价格明细模块」25720:188948）', () => 
     expect(css(amount).color).toBe('rgb(255, 49, 51)')
   })
 
-  it('小计（25720:189013）：「17」22/20/700（25720:189029）、「已优惠 ¥4」#FF3133（25720:189023）；上分隔线 0.5 #EBEBEB', async () => {
+  it('小计（25720:189013）：「17」22/20/700（25720:189029）、「¥」14/16/700（25720:189028）、「已优惠 ¥4」#FF3133（25720:189023）；上分隔线 0.5 #EBEBEB', async () => {
     const { screen } = await renderBlock('CheckoutPriceDetail')
     const amount = screen.getByText('17', { exact: true }).element()
     expect(font(amount)).toEqual(['22px', '20px', '700'])
+    expect(font(screen.getByText('¥', { exact: true }).element()), '「¥」14/16/700 DdmcSans（25720:189028）').toEqual(['14px', '16px', '700'])
     const discount = screen.getByText('已优惠 ¥4', { exact: true }).element()
     expect(css(discount).color).toBe('rgb(255, 49, 51)')
     const row = amount.closest('[data-part="subtotal"]') as HTMLElement

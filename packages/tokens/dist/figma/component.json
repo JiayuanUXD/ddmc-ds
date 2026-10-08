@@ -1907,7 +1907,7 @@
     "more-shadow-blur": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;10232:95916;2977:11736（同上矩形）图层模糊 LAYER_BLUR 14，原值 14。Figma 的模糊值是半径，CSS filter: blur() 的参数是高斯标准差，Figma 导出 CSS 时取半径 ÷ 2，所以登记 14 ÷ 2 = 7px（接手 T11 评审 Minor 2）",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;10232:95916;2977:11736（同上矩形）图层模糊 LAYER_BLUR 14，原值 14。换算：CSS Filter Effects 规范里 blur() 的参数是高斯模糊的标准差，Figma 的图层模糊值是模糊半径；按 Figma 开发模式「复制为 CSS」对图层模糊输出 blur(半径 ÷ 2) 的惯例登记 14 ÷ 2 = 7px（接手 T11 评审 Minor 2）。未对照帧截图核实：T10 的 images/ 没有这一块的切图（inventory §3 只导出了商品图），这个换算是按惯例推的，不是按图量的",
       "$extensions": {
         "com.ddmc": {
           "label": "提单页商品泳道·查看更多左侧阴影模糊",

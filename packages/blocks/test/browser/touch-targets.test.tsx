@@ -313,9 +313,9 @@ describe('楼层触控热区：每个可交互目标的真实命中盒都够大�
   }
 })
 
-// 接手 T4 修复轮 1（评审 M-4）：例外按楼层生效、不分变体——CheckoutAddressDelivery 那条（allowMisses 2）只有未填地址（empty-address）
-// 需要，却同样放宽了 default 变体的地址行；OrderActionBar 的 '*' 也盖住了扩到 44×44 的「更多」（接手 T11 已删除该例外）。例外表不改（改表要同步治理种子并重新
-// 入账），改由下面几条把两份 rules.md 写的保证钉住：这些目标挂着 hit-area-*，5 个探针都在视口内，而且一个都不落在别处。
+// 接手 T4 修复轮 1（评审 M-4）起，下面几条把 rules.md 写的保证钉住：这些目标挂着 hit-area-*，5 个探针都在视口内，而且一个都不落在别处。
+// 原来钉的理由是例外按楼层生效、会顺带放宽别的目标；CheckoutAddressDelivery（接手 T12）与 OrderActionBar（接手 T11）的例外都已删除，
+// 这两个楼层的全部目标本来就由上面的主循环按 0 个落在别处检查，这里继续单独钉住地址行与「更多」。
 // 视口取参考机型（layout.screen），与 rules.md 里写的实测一致。
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 

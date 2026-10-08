@@ -48,6 +48,14 @@
 
 楼层自带的切图（不进 content/assets）：`checkout-address-delivery/assets/tab-connector.png`（`25720:188911`）、`checkout-address-delivery/assets/arrow-right.png`（`25720:188928`，价格明细也用）、`checkout-member-card/assets/green-card-logo.png`（`25720:188933`）。
 
+## TDD 记录补记（修复轮 1，评审 Important 1）
+
+RED（`tdd/red-*.log`）之后、GREEN 之前，对本任务新写的测试做过这些改动：
+- 改了 4 处，都没有放宽：分隔线断言由 border 改为 inset box-shadow；价格明细整块高 325→307、配送费行高 41→40；状态栏颜色改量时间文字；「-¥50」按行定位。
+- **删除了 1 处**：`checkout-blocks.test.tsx` 小计用例的「¥」14/16/700（`25720:189028`）断言。这是放宽，主体报告漏写；实现一直满足这条断言，修复轮 1 已恢复。
+- **新增了 1 条用例**：`checkout-page.test.tsx`「点地址 → 打开选择收货地址占位浮层」不在 RED 日志里（RED 10 条、GREEN 11 条）。
+修复轮 1 另加 1 条断言：绿卡会员「顶」行间距 24（`25720:188938`）。日志在 `fix1/`。
+
 ## 文件
 
 - `tdd/red-t11-minors.log`、`tdd/green-t11-minors.log`：前置的 T11 评审 Minor 1–3（提交 `4226af4`）。
@@ -55,3 +63,4 @@
 - `tdd/green-*.log`：同样的命令在实现后的结果。
 - `baselines.md`：截图基准逐张原因。
 - `gates/`：干净检出上的 P1 门禁原始输出、`commit.txt`、`summary.md`（主体提交之后补）。
+- `fix1/`：修复轮 1 的聚焦测试日志、基准重录日志，以及修复提交上的 P1 门禁（`fix1/gates/`）。

@@ -20,3 +20,7 @@
 没有变化的基准：
 - 前置小项（提交 `4226af4`）把「查看更多」阴影模糊从 14px 改成 7px：`order-item-corridor-*`、`template-secondary-*` 等基准在比较阈值内仍然通过，`-u` 不改写，基准文件没有变化（视觉差异很小：阴影边缘变窄）。
 - NoticeBar 其余四种类型只给按钮加了 `text-center`（内容只有图标或居中的胶囊），截图不变。
+
+## 修复轮 1
+
+绿卡会员顶行间距改为 24（`25720:188938`）：先不带 `-u` 跑，`checkout-member-card：default`、`checkout-price-detail：default`、`secondary：immersive-backdrop` 全部通过；再对 member-card 与 immersive-backdrop 跑 `-u`，基准文件没有改写，没有新增、修改或删除基准。打开 `checkout-member-card-default-chromium-darwin.png` 看过。原因：现有文案下两端对齐后，主文案与价格之间的实际距离远大于最小间距 24，像素不变。

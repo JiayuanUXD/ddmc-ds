@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T12 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `badgeText`、`title`、`price`、`originalPrice`、`note`、`noteHighlight`、`checked`（默认 true）、`checkLabel`；事件 `checkChange`，载荷 `{ checked }`（点击之后的状态）（接手 T12，主体提交号见本节末行）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:172` 起 4 条（r=12、高 76、渐变底、两层内描边、左右各留 9；左上角条；主文案、价格、划线价、勾选；说明与标红），用例名写节点 id。组件值 8 个 `checkout-member-card.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:172` 起 4 条（r=12、高 76、渐变底、两层内描边、左右各留 9；左上角条；主文案与右侧最小间距 24、价格、划线价、勾选；说明与标红），用例名写节点 id。组件值 8 个 `checkout-member-card.*`，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:275`（`checkChange { checked: false }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`，checkbox 按空格）两组执行；真实提单页里勾选真的切换——`packages/page/test/browser/checkout-page.test.tsx:53`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：全局对照表重做（接手 T14）；勾选后金额怎么变需要设计（见「常见误用」）；
@@ -48,7 +48,7 @@
 - 外包 div：左右与上方 `space.page.gutter`（9）。
 - 卡片：`radius.card`；底 `checkout-member-card.bg`（Figma #FFFFFF 18% → #EFFFF1，按把手换算成 103.31°、#F9FFFA 0% → #EFFFF1 50.21%，近似）；两层 1px 内侧描边用两层 inset box-shadow 画，上层 `checkout-member-card.stroke-top`（#158237@0.75）、下层 `stroke-bottom`（#3CB963@0.1）；内边距上、左 `space.1`，右 `space.9`，下 `space.12`，纵向间距 `space.6`。
 - 左上角条（`25720:188932`）：高 `size.20`，左上与右下 `radius.card`，底 `checkout-member-card.badge-bg`（#FFF2DB），右内边距 `space.6`；绿卡 logo 切图（`assets/green-card-logo.png`，`25720:188933`）宽 `checkout-member-card.logo-width`（38）高 `size.20`；文字 `checkout-member-card.badge-label`（12/14/500）、颜色 `badge-text`（#018751）。
-- 下半（`25720:188937`）：左 `space.8`、间距 `space.3`。第一行两端对齐：主文案 `type-paragraph-14 text-primary`；右侧间距 `space.3`：价格 `type-header-14 text-primary` + 划线价 `type-standard-12`、`checkout-member-card.muted-text`（#889A8E）删除线 + 勾选（ui `SelectButtonOption` 多选，24×24，在 18 高的行里上下各伸出 3，用 `-my-3`）。第二行：说明 `type-standard-11`、`muted-text`，`noteHighlight` 用 `text-status-error` + Question circle 16（`muted-text`）。
+- 下半（`25720:188937`）：左 `space.8`、间距 `space.3`。第一行两端对齐、最小间距 `space.24`（「顶」`25720:188938` gap 24）：主文案 `type-paragraph-14 text-primary`；右侧间距 `space.3`：价格 `type-header-14 text-primary` + 划线价 `type-standard-12`、`checkout-member-card.muted-text`（#889A8E）删除线 + 勾选（ui `SelectButtonOption` 多选，24×24，在 18 高的行里上下各伸出 3，用 `-my-3`）。第二行：说明 `type-standard-11`、`muted-text`，`noteHighlight` 用 `text-status-error` + Question circle 16（`muted-text`）。
 
 ## 示例
 
