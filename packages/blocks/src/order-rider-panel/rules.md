@@ -6,10 +6,10 @@
 
 按 P3-R25 四条逐条列事实（接手 T13 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `riderName`（必填）、`avatar`、`unreadCount`、`safetyNote`、`checkTags`（后两个是 Q9 取 B 保留的防疫结构，可选）；事件 `chatPress`、`callPress` 都没有载荷；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:109`、`:121`、`:132`、`:148` 四条（外框与内容、头像与名字、联系入口与角标、传入防疫结构时的颜色），用例名写节点 id。组件值 `order-rider-panel.*` 8 个，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 的 `CHECKED_GROUPS` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:109`、`:121`、`:132`、`:148` 四条（外框与内容、头像与名字、联系入口与角标、传入防疫结构时的颜色），用例名写节点 id。组件值 `order-rider-panel.*` 8 个，描述写 Figma 节点 id 与原值（`packages/tokens/test/provenance.test.ts` 的 `CHECKED_GROUPS` 守着）。全局对照表由接手 T14 重做；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.7 共 14 行（一致 13、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；防疫结构按 Q9 取 B 不进示例；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:288`、`:289`，由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实订单详情页两个入口打开联系配送员占位浮层、待支付态不显示——`packages/page/test/browser/order-detail-page.test.tsx:129`、`:107`；无处理器守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
-- 转为 stable 的条件：联系入口的去向有设计（Q7）；「Check 5」勾图标有切图或进图标库（见下）；全局对照表重做（接手 T14）；
+- 转为 stable 的条件：联系入口的去向有设计（Q7）；「Check 5」勾图标有切图或进图标库（见下）；对照表 §5.7 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；
 - 主体提交：接手 T13 `ba8d630`。
 
 ## 什么时候用

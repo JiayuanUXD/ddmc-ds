@@ -37,4 +37,4 @@
 | 第 60-63 行 外卡 | 硬编码内阴影 0.5px 与 padding 14px 9px 12px | `vars.size['0-5']` + `vars.space['14']` + `vars.space.card.padding` + `vars.space['12']` | 结构化空间尺度 |
 | 第 67-68 行 标题字 | 13/18px bold 字间距 0.6px | `vars.qualityTraceability.titleText` + `titleTextLetterSpacing` | 复合排版变量完整还原 |
 | 第 79 行 时间轴圆点 | 5×5 圆点、accentGreen.hover 色 | `vars.qualityTraceability.timelineDotSize` + `vars.qualityTraceability.timelineDotColor` | 设计变量驱动节点样式 |
-| 第 82 行 步骤文案 | 12/16px 居中文字 | `vars.text.standard['12']` + `vars.color.text.secondary` | 语义化文字排版与颜色变量 |
+| 第 82 行 步骤文案 | 12/16px 居中文字 | `vars.text.standard['12']` + `vars.color.text.secondary` | 偏差：`text.standard.12` 行高 14，ddds 是 16；见对照表 §3.9（接手 T14），待修复 |

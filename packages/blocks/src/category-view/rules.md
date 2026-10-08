@@ -4,10 +4,10 @@
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；接手 T7 加一级分类与滚动后再更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `subCategoryChange`（`{ id, name }`）、`subTagChange`（`{ tag }`）、`sortChange`（`{ sort }`）、`productPress`（`{ id, title }`）、`cartAdd`（`{ id, title, price }`）；`sort` 是英文键；接手 T7 新增可选 props `categoryId`（本份数据所属的一级分类）与 `activeCategoryId`（页面当前选中的一级分类），两者都给且不相等时显示已有空态「该分类下暂无商品」（`index.tsx:62`–`:63`）；楼层定义带 `fillHeight: true`（`index.tsx:217`，见 `define.ts` 的 `BlockDef.fillHeight`），在一级页骨架 `scrollContent: false` 的内容区里吃满剩余高度；
-- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.14（第 343–345 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：3 行都不符（例如写「`width: 85, bg: #F7F8FA`（分类页.tsx:290）」，实为 `:368` 的 `#FAFAFA`；标条写 h16 w3，实为 `:389` 的 w3 h24，复验收 §3 C2 行）；
+- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §4.2 共 12 行（一致 5、偏差 7），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-view.demos.tsx:8`）；接手 T7 的两个新 props 不改示例（示例不传，行为不变，截图基准不变）；
 - (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；接手 T4 补齐五个事件的点击与键盘用例：`packages/blocks/test/browser/event-payloads.test.tsx:68`–`:78`（`subCategoryChange` `{ id: 'live', name: '活鲜' }`、`subTagChange` `{ tag: '崇明好菜' }`、`sortChange` `{ sort: 'sales' }`、`productPress` `{ id: 'p1', title: '上海崇明本地茼蒿 200g' }`、`cartAdd` `{ id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；二级分类是 `role="tab"` 的原生按钮，同样按 Enter；滚动——`packages/blocks/test/browser/category-scroll.test.tsx:38`（CategoryHeader + 8 个商品放进一级页骨架，右侧列表 scrollHeight > clientHeight，滚到底后最后一个商品卡片下沿不低于 TabBar 顶边，接手 T7）；真实页面——`packages/page/test/browser/category-page.test.tsx:30`（同一滚动断言）、`:42`（切到「肉禽蛋」显示空态、切回「水产海鲜」恢复列表）、`:64`（加购后 TabBar 角标加一）；
-- 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）（复验收 §3 I4「真实页面里右侧列表能滚动」已由接手 T7 完成）。
+- 转为 stable 的条件：对照表已按 ddds 逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复（复验收 §3 I4「真实页面里右侧列表能滚动」已由接手 T7 完成）。
 
 ## 设计目标
 实现分类页的核心交互主视图：左侧二级品类纵向导航列表与右侧三级细分类目、排序切换与单列商品卡片流的双列联动。

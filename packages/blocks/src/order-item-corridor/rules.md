@@ -8,10 +8,10 @@
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `title`、`titleTag`、`deliveryText`、`items[]`（`id`、`title`、`image`、`temperatureTag`）、`totalText`、`note`；事件 `deliveryPress`（无载荷）、`itemPress`（`{ id }`）、`morePress`（无载荷）。原来的 `titlePress`（帧里标题不是控件）、`deliveryNotice`/`totalCount` 参数与 `morePress { count }` 载荷改掉（接手 T11，提交 `aab4c8c`）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:190` 起 4 条（温层标签渐变、「查看更多」阴影模糊 blur(7px)（接手 T12 前置小项，提交 `4226af4`）、「共 N 件」文字、标题不是按钮），用例名写节点 id。组件值 4 个 `order-item-corridor.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:190` 起 4 条（温层标签渐变、「查看更多」阴影模糊 blur(7px)（接手 T12 前置小项，提交 `4226af4`）、「共 N 件」文字、标题不是按钮），用例名写节点 id。组件值 4 个 `order-item-corridor.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.13 共 10 行（一致 9、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 2 个（`default`、`with-tags`），示例 2 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:142`–`:144`（3 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
-- 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；全局对照表重做（接手 T14）。
+- 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；对照表 §5.13 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）。
 
 ## 什么时候用
 

@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T9 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `items[]`：`{ key, value, label, badge? }`（`badge` 是 Badge 数据形状，CONVENTIONS §7，默认小红点）；事件 `itemPress`（`{ key, label }`）（接手 T9，提交 `435a2af`）；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:153` 起 3 条（卡片外边距/圆角/白底与上下内边距 9/15、数值 DdmcSans 20/20 粗体与标签 12/16、三项等分），用例名写 ddds 行号；取值全部复用已有设计变量，没有组件值；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:153` 起 3 条（卡片外边距/圆角/白底与上下内边距 9/15、数值 DdmcSans 20/20 粗体与标签 12/16、三项等分），用例名写 ddds 行号；取值全部复用已有设计变量，没有组件值；逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.1 共 5 行（一致 5、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`profile-benefit-bar.demos.tsx:7`）；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:110`（`itemPress` `{ key: 'coupon', label: '优惠券' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；
 - 转为 stable 的条件：全局对照表按 ddds 逐行重做（接手 T14）；页面去向有设计来源后再绑定。
