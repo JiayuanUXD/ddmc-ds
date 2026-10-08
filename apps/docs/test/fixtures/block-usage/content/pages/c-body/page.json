@@ -1,0 +1,4 @@
+{
+  "template": { "type": "sheet", "title": "正文骨架" },
+  "slots": { "main": [{ "type": "Faq", "title": "正文里的 Faq（c）" }] }
+}

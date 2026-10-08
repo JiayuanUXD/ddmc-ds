@@ -1,0 +1,4 @@
+{
+  "template": { "type": "secondary" },
+  "slots": { "main": [{ "type": "Faq", "title": "正文里的 Faq（b）" }] }
+}

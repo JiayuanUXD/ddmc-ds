@@ -1,0 +1,15 @@
+{
+  "template": { "type": "primary" },
+  "slots": { "main": [] },
+  "overlays": {
+    "panel": {
+      "template": { "type": "sheet", "title": "浮层骨架" },
+      "slots": {
+        "content": [
+          { "type": "Faq", "title": "浮层里的 Faq" },
+          { "type": "CouponList", "title": "只在浮层里用到" }
+        ]
+      }
+    }
+  }
+}
