@@ -37,7 +37,8 @@
   react-router、marked、zod、antd-mobile、两个图标包、Tailwind 的预设样式等）的名称、版本、许可证与随包的许可证文件原文，是构建时从模块图里
   算出来的，不手写（`scripts/third-party-notices.ts` 顶部说明了算法，以及为什么不用 `pnpm licenses list --prod`）。文件以 UTF-8 BOM 开头：
   `vite preview` 之类按扩展名给 `text/plain`、不带 charset 的静态服务器，浏览器也能按 UTF-8 显示里面的中文。每一页的页脚有一个「第三方许可声明」
-  链接指向它；开发服务器不生成这份文件，开发时点链接是 404。
+  链接指向它。开发服务器不生成这份文件：开发时点这个链接，开发服务器按单页应用回退返回 HTTP 200（内容是 `index.html`），新标签页里是站内的
+  「没有找到这个页面。」，要看声明请用 `pnpm build` 之后的 `vite preview`。
 - `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
   预算数字不要改，超了先查是什么混进了首屏。组件页的「设计变量」一节读 `dist-manifest/`（git 忽略的构建产物），浏览器测试开始前
   由 `test/global-setup.ts` 每次都重新生成（跑 `pnpm manifest` 背后的同一个脚本，约 0.3 秒，写到临时目录再原子地换过去），干净检出上不用先 `pnpm manifest`，旧清单也不会被沿用。
