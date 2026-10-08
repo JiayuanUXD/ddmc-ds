@@ -2,6 +2,7 @@
 // 接手 T4 建立时带一份随修复缩短的名单 NOT_YET_FIXED（名单里的页面必须「仍然」有违规），接手 T13 修完最后一个页面 order-detail 后
 // 名单已空，按计划删掉常量与名单分支：现在所有页面都必须一条都没有。
 //
+// 接手整修 B：判定函数抽到 packages/page/src/bindings.ts（validatePage 据此报 E_TOAST_ONLY，check:pages 与生成器共用），本文件改为调用它，判定不变。
 // 「只弹 toast」＝某个事件绑定的动作全部是 toast（没有 set/increment/toggle/openOverlay/closeOverlay/setState/navigate
 // 这类真实动作）。扫描范围：页面骨架的 on、各插槽楼层的 on、每个浮层的骨架与浮层插槽楼层的 on。
 // 接手 T4 建立时各页面的违规条数（按下面的 toastOnlyBindings 数真实页面配置）：home 0；cart 8、category 5、product-detail 3、
@@ -10,26 +11,13 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import type { Action, BlockEntry, PageConfig } from '../src/schema.js'
+import type { PageConfig } from '../src/schema.js'
+import { toastOnlyBindings as toastOnlyBindingList } from '../src/core.js'
+
+/** 判定在 src/bindings.ts（接手整修 B 抽出，validatePage 的 E_TOAST_ONLY 用同一个函数）；这里只取「位置.事件名」比对 */
+const toastOnlyBindings = (config: PageConfig): string[] => toastOnlyBindingList(config).map((b) => b.where)
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
-
-function toastOnlyBindings(config: PageConfig): string[] {
-  const out: string[] = []
-  const scan = (where: string, on?: Record<string, Action[]>) => {
-    for (const [event, actions] of Object.entries(on ?? {})) if (actions.every((a) => a.action === 'toast')) out.push(`${where}.${event}`)
-  }
-  scan('template', config.template.on)
-  const scanSlots = (prefix: string, slots: Record<string, BlockEntry[]>) => {
-    for (const entries of Object.values(slots)) for (const e of entries) scan(`${prefix}${e.id}`, e.on)
-  }
-  scanSlots('', config.slots)
-  for (const [name, overlay] of Object.entries(config.overlays ?? {})) {
-    scan(`overlay:${name}.template`, overlay.template.on)
-    scanSlots(`overlay:${name}/`, overlay.slots)
-  }
-  return out
-}
 
 function loadPage(id: string): PageConfig {
   return JSON.parse(readFileSync(join(PAGES_DIR, id, 'page.json'), 'utf8')) as PageConfig

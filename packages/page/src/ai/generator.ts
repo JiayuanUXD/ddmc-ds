@@ -297,25 +297,16 @@ export function healPageConfig(
   return { page, healingRounds: 0, issues, corrections, diagnostics }
 }
 
-/** 按楼层契约声明的事件生成默认动作：事件名一律从清单读，不写死（评审 C1 第 2 条）。 */
-function defaultActionsFor(context: AIContext, blockType: string): Record<string, { action: string; text: string }[]> | undefined {
-  const info = context.blocks[blockType]
-  if (!info || info.events.length === 0) return undefined
-  const on: Record<string, { action: string; text: string }[]> = {}
-  for (const event of info.events) {
-    on[event.name] = [{ action: 'toast', text: event.label }]
-  }
-  return on
-}
-
-/** 用契约第一个变体的示例参数 + 契约声明的事件构造一个楼层条目（离线兜底用）。 */
+/**
+ * 用契约第一个变体的示例参数构造一个楼层条目（离线兜底用）。
+ * 接手整修 B（P9）：不再给每个事件绑一条 toast——离线兜底不知道任何事件的去向，只弹 toast 会冒充没有发生的结果
+ * （validatePage 报 E_TOAST_ONLY）；没有去向的事件不绑定，楼层按 P1-R11 渲染成不可交互。
+ */
 function sampleEntry(context: AIContext, blockType: string, id: string): BlockEntry {
-  const on = defaultActionsFor(context, blockType)
   return {
     id,
     type: blockType,
     props: clone(context.blocks[blockType]?.sampleProps ?? {}),
-    ...(on ? { on } : {}),
   } as BlockEntry
 }
 
@@ -340,7 +331,7 @@ export const OFFLINE_KEYWORDS: readonly string[] = Object.values(OFFLINE_KEYWORD
  * 离线兜底：意图驱动的关键词生成器（**不是 AI**）。
  *
  * 评审 C1 第 5 条要求它只能作为"明确标注的离线兜底或测试替身"。因此：
- * - 事件绑定全部从契约动态推导（旧版写死了 16 个事件，其中 8 个与契约对不上）；
+ * - 不绑定任何事件（旧版写死了 16 个事件，其中 8 个与契约对不上；之后改为按契约给每个事件绑 toast，接手整修 B 按 P9 去掉）；
  * - 调用方（`generatePage`）必须在 `diagnostics` 里写明"未使用大模型"，命令行还要再打印一次。
  */
 export function generatePageByIntent(
@@ -504,7 +495,7 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
   if (!caller) {
     diagnostics.push(
       '未使用大模型：没有找到 DEEPSEEK_API_KEY（环境变量或仓库根目录 .env.local）。' +
-        '本次生成走的是离线的关键词规则兜底，只保证结构合法，动作全部是提示性 toast，不代表真实交互——不要把它当作大模型生成结果。',
+        '本次生成走的是离线的关键词规则兜底，只保证结构合法，不绑定任何事件（离线兜底不知道事件的去向，P9），不代表真实交互——不要把它当作大模型生成结果。',
     )
     report('[离线兜底] 没有 DeepSeek 配置，改用关键词规则生成（未使用大模型）')
     const repaired = repairPageConfig(

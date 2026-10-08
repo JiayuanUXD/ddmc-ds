@@ -1050,8 +1050,9 @@ describe('骨架级事件与动作校验（template.on）', () => {
         template: {
           type: 'eventTemplate',
           on: {
-            back: [{ action: 'toast', text: '返回上一页' }],
-            cart: [{ action: 'toast', text: '前往购物车' }],
+            // 接手整修 B：只弹 toast 的绑定现在报 E_TOAST_ONLY（P9），合法写法要带真实动作，toast 只作附带提示
+            back: [{ action: 'navigate', to: 'home' }, { action: 'toast', text: '返回上一页' }],
+            cart: [{ action: 'navigate', to: 'cart' }, { action: 'toast', text: '前往购物车' }],
           },
         },
       }),

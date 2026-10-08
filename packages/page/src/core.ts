@@ -1,5 +1,5 @@
 // 浏览器 + node 都安全的核心入口（`@ddmc-ds/page/core`，裁决 1 / 阶段方案 P1-R5，fix round 1 #1
-// 收紧）：这里只重新导出 schema/refs/state/validate/registry 五个纯逻辑模块——它们分别只导入
+// 收紧）：这里只重新导出 schema/refs/state/validate/registry 五个纯逻辑模块（接手整修 B 加上同样纯逻辑的 bindings）——它们分别只导入
 // zod（经 `zod-zh.ts`）、`@ddmc-ds/blocks/contracts` 的类型与彼此，不碰 `@ddmc-ds/ui`/
 // `@ddmc-ds/blocks` 主入口、antd-mobile、任何 CSS，也不碰 `node:*`。任务 9 的 `check-pages`/
 // `manifest` 这类纯 node/tsx 脚本用它；`apps/export`/Task 11 文档站这类会打进浏览器 bundle 的
@@ -15,4 +15,5 @@ export * from './schema.js'
 export * from './refs.js'
 export * from './state.js'
 export * from './validate.js'
+export * from './bindings.js'
 export * from './registry.js'

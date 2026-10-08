@@ -152,6 +152,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_STATE_OVERLAY` | 状态自己的 `overlay` 字段指向不存在的浮层——静态校验、初始 `state` prop、`setState` 动作三处都会检查（final-fix D5 补上后两处，此前运行时会静默不渲染任何东西） | 校验器、`PageView`（含初始 `state` prop 与 `setState` 动作） |
 | `E_STATE_PATCH` | 状态的 `patch` 指向不存在的楼层 id | 校验器 |
 | `E_STATE_UNKNOWN` | `setState` 或 `PageView` 的 `state` prop 指向不存在的状态 | `PageView`（运行时新增，无对应静态场景） |
+| `E_TOAST_ONLY` | 事件绑定的动作全部是 `toast`（或为空），没有任何真实动作：只弹 toast 冒充没有发生的结果（P9）。骨架、楼层、浮层骨架、浮层楼层的 `on` 都查；判定是 `src/bindings.ts` 的 `toastOnlyBindings`，`test/no-toast-only.test.ts` 用同一个函数扫仓库页面（接手整修 B） | 校验器（`check:pages`、AI 生成器的回传、导出都经过它） |
 | `W_EVENT_REF` | `$event` 出现在动作之外（警告）；`set.value` 内部是唯一合法的位置，不会触发这条警告（final-fix D1） | 校验器 |
 | 契约自定义 `checks[].id` | 契约声明的页面级规则未通过；`code` 就是这条 check 自己的 `id`，`level`/`message` 取自声明（最小 runner，final-fix D1） | 校验器 |
 
@@ -224,7 +225,11 @@ DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）�
 - 可用图片：系统提示词末尾的「可用图片」一节由 `src/ai/assets.ts` 的 `loadAssetCatalog` 在构建上下文时从
   `<内容目录>/assets/PROVENANCE.json` 读出（按目录分组，每件一行「路径｜内容」，没有 subject 的写「装饰图」），模型只能从里面选；
   校验报 `E_ASSET_MISSING` 时，回传给模型的那一条附上同目录（或按关键词最接近的）最多 10 个可用路径（`findAssetCandidates`）。
-- 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成。
+- 事件绑定（P9，接手整修 B）：系统提示词写明 `EVENT_BINDING_RULE`（`src/ai/prompt.ts`）——每条绑定至少一个真实动作（navigate、openOverlay、
+  set/increment/toggle、setState），toast 只作附带提示，没有去向的事件不绑定；「可跳转的页面」一节列出内容目录 `pages/` 下真实存在的页面 id
+  （`loadPageCatalog`）。只弹 toast 的绑定由 `validatePage` 报 `E_TOAST_ONLY`，和其它校验错误一样逐条回传给模型；修复轮里这一种错误允许只删掉
+  那一个事件（确实没有去向时）。
+- 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成；不绑定任何事件（不知道去向，P9）。
 
 ## Schema 生成
 

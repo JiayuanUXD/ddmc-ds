@@ -233,7 +233,8 @@ describe('AI 页面生成：携带错误重试的自愈循环（评审 C1 第 3�
       if (prompts.length === 1) {
         return JSON.stringify(basePage({ 这个事件不存在: [{ action: 'toast', text: 'x' }] }))
       }
-      return JSON.stringify(basePage({ [bannerEvent]: [{ action: 'toast', text: '查看大促会场' }] }))
+      // 接手整修 B：第二轮的正确写法要带真实动作（只弹 toast 现在报 E_TOAST_ONLY，P9）
+      return JSON.stringify(basePage({ [bannerEvent]: [{ action: 'navigate', to: '大促会场' }, { action: 'toast', text: '查看大促会场' }] }))
     }
 
     const result = await generatePage('金秋丰收大促', { llmCaller: caller, id: 'autumn-harvest' })
@@ -255,7 +256,7 @@ describe('AI 页面生成：携带错误重试的自愈循环（评审 C1 第 3�
     const caller = async (_system: string, user: string) => {
       prompts.push(user)
       if (prompts.length === 1) return '抱歉，我做不到'
-      return JSON.stringify(basePage({ [bannerEvent]: [{ action: 'toast', text: 'ok' }] }))
+      return JSON.stringify(basePage({ [bannerEvent]: [{ action: 'navigate', to: '大促会场' }] }))
     }
     const result = await generatePage('金秋丰收大促', { llmCaller: caller })
     expect(result.healingRounds).toBe(2)

@@ -151,3 +151,31 @@ describe('check-pages：格式错误的 page.json（任务 9 fix round 1 #3）',
     expect(result.stdout).not.toContain('SyntaxError')
   }, 30000)
 })
+
+// 接手整修 B 第 1 项（T15 修复报告疑虑 2）：只弹 toast 的事件绑定（P9）此前只由 no-toast-only.test.ts 扫仓库页面，
+// check:pages 不查——T15 生成的页面里有「已加入购物车」「签到成功，积分 +5」这类只弹 toast 的绑定照样通过。现在 validatePage 报 E_TOAST_ONLY，
+// check:pages 对 --root 指向的任意内容目录都查。夹具里一页只弹 toast、一页 toast 伴随 navigate，只有前一页报错。
+describe('check-pages：只弹 toast 的事件绑定（接手整修 B，新增 E_TOAST_ONLY）', () => {
+  it('只弹 toast 的页面报 E_TOAST_ONLY（带页面 id 与绑定位置），toast 伴随 navigate 的页面不报，退出码 1', () => {
+    const root = mkTmp('ddmc-toast-only-')
+    mkdirSync(join(root, 'mocks'), { recursive: true })
+    const page = (id: string, on: unknown) => ({
+      id,
+      title: '只弹 toast 夹具',
+      dsVersion: '0.1.0',
+      template: { type: 'secondary', on },
+      slots: { content: [] },
+    })
+    for (const [id, on] of [
+      ['toast-only', { back: [{ action: 'toast', text: '已返回' }] }],
+      ['toast-with-navigate', { back: [{ action: 'navigate', to: 'home' }, { action: 'toast', text: '返回首页' }] }],
+    ] as const) {
+      mkdirSync(join(root, 'pages', id), { recursive: true })
+      writeFileSync(join(root, 'pages', id, 'page.json'), JSON.stringify(page(id, on)), 'utf8')
+    }
+    const result = run(['--root', root])
+    expect(result.status).toBe(1)
+    const lines = result.stdout.split('\n').filter((l) => /\bE_[A-Z_]+/.test(l))
+    expect(lines).toEqual([expect.stringMatching(/^toast-only {2}E_TOAST_ONLY {2}\/template\/on\/back {2}/)])
+  }, 30000)
+})

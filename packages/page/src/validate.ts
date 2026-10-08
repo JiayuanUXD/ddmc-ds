@@ -11,6 +11,7 @@ import { isPlainObject, isSafeAssetPath, lookupMock, refOf, resolveRefs } from '
 import type { ContentSource } from './refs.js'
 import type { ContractRegistry } from './registry.js'
 import { applyPatch } from './state.js'
+import { toastOnlyBindings } from './bindings.js'
 
 export interface Issue {
   code: string
@@ -518,6 +519,17 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
         )
       }
     }
+  }
+
+  // E_TOAST_ONLY（接手整修 B，P9）：动作全部是 toast 的事件绑定——用 toast 冒充没有发生的结果。判定与 no-toast-only.test.ts 共用
+  // bindings.ts 的 toastOnlyBindings；放在最后，不改变既有问题的先后顺序。
+  for (const binding of toastOnlyBindings(page)) {
+    err(
+      'E_TOAST_ONLY',
+      binding.path,
+      `事件「${binding.event}」的动作全部是 toast（或为空），没有任何真实动作：只弹 toast 会冒充没有发生的结果（P9）`,
+      '加一个真实动作：navigate（真实页面 id，没有对应页面时写中文页名）、openOverlay、set/increment/toggle 页面变量或 setState，toast 只作为它的附带提示；没有去向的事件就删掉这条绑定（楼层会渲染成不可交互）',
+    )
   }
 
   return issues

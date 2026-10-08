@@ -65,6 +65,22 @@ export function formatAssetCatalog(context: AIContext): string {
   return `${ASSET_CATALOG_RULE}\n${body}`
 }
 
+/**
+ * 事件绑定规则 P9（接手整修 B，T15 修复报告疑虑 2：真实生成的页面里有只弹 toast 的绑定，如「已加入购物车」「签到成功，积分 +5」）。
+ * 测试钉住原文；校验侧对应 validate.ts 的 E_TOAST_ONLY。
+ */
+export const EVENT_BINDING_RULE =
+  '每条事件绑定至少要有一个真实动作：navigate（跳到下方「可跳转的页面」里的页面 id；没有对应页面时写中文页名，如 "搜索结果页"）、' +
+  'openOverlay（打开本页 overlays 里声明的浮层）、set / increment / toggle（改本页 vars 里声明的变量）或 setState。' +
+  'toast 只能作为真实动作的附带提示，而且不能宣称没有发生的结果（没有真的改变量就不许写「已加入购物车」「签到成功」之类）；只弹 toast 的绑定会报 E_TOAST_ONLY。' +
+  '没有去向的事件不绑定（on 里不写这个事件，楼层会渲染成不可交互）。'
+
+/** 「可跳转的页面」一节（接手整修 B）：来自 `context.pages`（构建上下文时读内容目录的 pages/），这里不写任何具体页面 id */
+export function formatPageCatalog(context: AIContext): string {
+  if (context.pages.length === 0) return '（内容目录里还没有页面：navigate.to 写中文页名）'
+  return context.pages.map((p) => `- \`${p.id}\`${p.title ? `（${p.title}）` : ''}`).join('\n')
+}
+
 /** 多行摘要缩进到条目下面 */
 function indent(text: string, pad: string): string {
   return text.split('\n').join(`\n${pad}`)
@@ -128,8 +144,8 @@ export function buildSystemPrompt(context: AIContext): string {
    - \`type\`: 楼层契约类型名称，必须严格等于下方可用楼层之一
    - \`props\`: 楼层入参配置（符合该组件的数据结构）
    - 图片：页面配置里图片一律写 \`{"$asset": "…"}\`（\`content/assets/\` 下的相对路径，**只能**取下方「可用图片」清单里的路径）；下方示例入参里的 \`"${SAMPLE_IMAGE_MARKER}"\` 只表示这里放一张图，不要照抄
-   - \`on\`: 事件监听对象，键必须是该组件支持的事件名，值必须是动作对象数组，例如：
-     \`"on": { "press": [{ "action": "toast", "text": "查看详情" }] }\`
+   - \`on\`: 事件监听对象，键必须是该组件支持的事件名，值必须是动作对象数组（规则见下方「事件绑定规则」），例如：
+     \`"on": { "<事件名>": [{ "action": "navigate", "to": "<页面 id>" }] }\`
 
 ### 强约束准则（Violations will fail validation）
 - **格式约束**：严禁输出任何 Markdown 标记（不要使用 \`\`\`json 或 \`\`\` 包装），只输出纯合法的 JSON 字符串。
@@ -137,7 +153,8 @@ export function buildSystemPrompt(context: AIContext): string {
 - **插槽约束**：吸底栏组件（BottomActionBar、CheckoutPayBar、CartSettleBar）**必须**且只能放在 \`footer\` 插槽中，不可放入 \`content\` 插槽。
 - **动作约束**：只允许使用下方声明的系统动作，不可编造其它动作名。
 - **事件名约束**：\`on\` 的键**只能**取上方该楼层「支持事件」里列出的名字，一个字都不能差；没有列出事件的楼层不要写 \`on\`。
-- **禁止删除**（修复轮尤其重要）：收到上一轮的校验错误时，**不允许**通过删除楼层、删除事件、删除参数来让校验通过；必须把出错的那一项改成正确的名字/结构。删除内容会被视为生成失败。
+- **禁止删除**（修复轮尤其重要）：收到上一轮的校验错误时，**不允许**通过删除楼层、删除事件、删除参数来让校验通过；必须把出错的那一项改成正确的名字/结构。删除内容会被视为生成失败。唯一的例外是 E_TOAST_ONLY：这条绑定确实没有去向时，可以只删掉 on 里的这一个事件（楼层与参数保留）。
+- **事件绑定规则（P9）**：${EVENT_BINDING_RULE}
 
 ### 可用页面骨架（Templates）
 ${templateList}
@@ -150,6 +167,9 @@ ${componentList}
 
 ### 可用动作列表（Actions）
 ${actionList}
+
+### 可跳转的页面（navigate.to 优先写这里的 id）
+${formatPageCatalog(context)}
 
 ### 可用图片（content/assets）
 ${formatAssetCatalog(context)}
@@ -176,7 +196,7 @@ export function buildUserPrompt(
 ${errors.join('\n')}
 
 要求：
-- 逐条改对上面每一个问题（事件名对照该楼层「支持事件」清单，楼层类型对照可用楼层清单，参数按 JSON Schema 补齐，图片路径从「可用图片」清单或该条给出的候选里选）；
+- 逐条改对上面每一个问题（事件名对照该楼层「支持事件」清单，楼层类型对照可用楼层清单，参数按 JSON Schema 补齐，图片路径从「可用图片」清单或该条给出的候选里选；E_TOAST_ONLY 给这条绑定补一个真实动作，确实没有去向就只删掉这一个事件）；
 - 完整输出修正后的整份页面 JSON，不要只输出 diff；
 - 不要通过删除楼层/事件/参数来绕过校验。`
 }

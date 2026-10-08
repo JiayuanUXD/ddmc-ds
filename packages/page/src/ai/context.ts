@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
@@ -50,6 +50,13 @@ export interface AIActionInfo {
   signature: string
 }
 
+/** 内容目录里真实存在的页面（`<contentDir>/pages/<id>/page.json`，接手整修 B）：navigate 优先写这些 id（P9） */
+export interface AIPageInfo {
+  id: string
+  /** page.json 的 title；读不出来时为空字符串 */
+  title: string
+}
+
 export interface AIContext {
   templates: Record<string, AITemplateInfo>
   blocks: Record<string, AIBlockInfo>
@@ -58,6 +65,8 @@ export interface AIContext {
   actions: AIActionInfo[]
   /** 可用图片（`<contentDir>/assets/PROVENANCE.json`，接手 T15 修复）；没有该文件时为空数组 */
   assets: AIAssetInfo[]
+  /** 可跳转的真实页面（`<contentDir>/pages/`，接手整修 B）；没有页面时为空数组 */
+  pages: AIPageInfo[]
   /** 没读到的清单文件（如 `blocks.json`），生成时作为诊断提示「先运行 pnpm manifest」 */
   missingManifests?: string[]
 }
@@ -145,7 +154,7 @@ function readManifestArray(file: string): ManifestItemLike[] | undefined {
 
 const ACTION_DESCRIPTIONS: Record<string, { description: string; signature: string }> = {
   toast: {
-    description: '弹出轻提示 Toast',
+    description: '弹出轻提示 Toast（只能伴随真实动作，见事件绑定规则）',
     signature: '{ action: "toast", text: string }',
   },
   navigate: {
@@ -178,6 +187,27 @@ const ACTION_DESCRIPTIONS: Record<string, { description: string; signature: stri
   },
 }
 
+/** 读 `<contentDir>/pages/` 下每个含 page.json 的直接子目录（id 取目录名，与 check:pages 一致），按 id 排序 */
+export function loadPageCatalog(contentDir: string): AIPageInfo[] {
+  const pagesDir = join(contentDir, 'pages')
+  if (!existsSync(pagesDir)) return []
+  const out: AIPageInfo[] = []
+  for (const entry of readdirSync(pagesDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const file = join(pagesDir, entry.name, 'page.json')
+    if (!existsSync(file)) continue
+    let title = ''
+    try {
+      const raw = JSON.parse(readFileSync(file, 'utf8')) as { title?: unknown }
+      if (typeof raw.title === 'string') title = raw.title
+    } catch {
+      // 格式错误的 page.json 仍算一个页面（check:pages 会报 E_JSON），标题留空
+    }
+    out.push({ id: entry.name, title })
+  }
+  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+}
+
 /** 仓库根目录定位（从当前文件向上 4 级：packages/page/src/ai/ -> repo root） */
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
 
@@ -186,7 +216,7 @@ const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
  * 包含所有模板（Primary/Secondary/Sheet）、业务楼层（契约、插槽、事件、示例入参）、可用动作列表；
  * 从 manifestDir（默认仓库根目录 dist-manifest/）读 blocks.json（参数定义 propsSchema、使用规则 rules）与
  * components.json（ui/biz 组件清单与使用规则）——评审 C1 第 2 条、总体方案 §6.4 第 2 条（接手 T6）；
- * 从 contentDir（默认仓库根目录 content/）读 assets/PROVENANCE.json 作为可用图片清单（接手 T15 修复）。
+ * 从 contentDir（默认仓库根目录 content/）读 assets/PROVENANCE.json 作为可用图片清单（接手 T15 修复），读 pages/ 作为可跳转页面清单（接手整修 B）。
  */
 export function loadAIContext(manifestDir?: string, contentDir?: string): AIContext {
   const targetDir = manifestDir ?? join(REPO_ROOT, 'dist-manifest')
@@ -273,7 +303,11 @@ export function loadAIContext(manifestDir?: string, contentDir?: string): AICont
   }))
 
   // 5. 可用图片清单（接手 T15 修复：不给清单时模型会编造资源名）
-  const assets = loadAssetCatalog(contentDir ?? join(REPO_ROOT, 'content'))
+  const resolvedContentDir = contentDir ?? join(REPO_ROOT, 'content')
+  const assets = loadAssetCatalog(resolvedContentDir)
+
+  // 6. 可跳转的真实页面（接手整修 B，P9：navigate.to 优先写 content/pages/ 下存在的页面 id）
+  const pages = loadPageCatalog(resolvedContentDir)
 
   return {
     templates,
@@ -281,6 +315,7 @@ export function loadAIContext(manifestDir?: string, contentDir?: string): AICont
     components,
     actions,
     assets,
+    pages,
     ...(missingManifests.length > 0 ? { missingManifests } : {}),
   }
 }
