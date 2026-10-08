@@ -13,7 +13,7 @@ export const demos: Demo[] = [
         {
           content: (
             <div className="p-4 text-center type-standard-12 text-secondary">
-              首页内容区示例（顶部无白底占位状态栏，由首页首屏楼层承接）
+              首页内容区示例（顶部无白底占位状态栏，由首页首屏楼层承接；真实首页另传 heroImage 渲染头图与遮罩，示例不带图）
             </div>
           ),
         },

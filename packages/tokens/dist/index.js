@@ -261,9 +261,6 @@ export const vars = {
     "promoRedStrong": "var(--gradient-promo-red-strong)",
     "promoYellow": "var(--gradient-promo-yellow)"
   },
-  "homeHeader": {
-    "bgGradient": "var(--home-header-bg-gradient)"
-  },
   "homeHeroInfo": {
     "specChipText": "var(--home-hero-info-spec-chip-text)"
   },
@@ -432,6 +429,10 @@ export const vars = {
   },
   "priceTextTag": {
     "labelText": "var(--price-text-tag-label-text)"
+  },
+  "primaryTemplate": {
+    "heroHeight": "var(--primary-template-hero-height)",
+    "heroMask": "var(--primary-template-hero-mask)"
   },
   "productCard": {
     "discountTagCharWidth": "var(--product-card-discount-tag-char-width)",
@@ -1655,18 +1656,6 @@ export const values = {
       }
     ]
   },
-  "homeHeader": {
-    "bgGradient": [
-      {
-        "color": "#00B740",
-        "position": 0
-      },
-      {
-        "color": "#00924C",
-        "position": 1
-      }
-    ]
-  },
   "homeHeroInfo": {
     "specChipText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -1946,6 +1935,23 @@ export const values = {
       "lineHeight": "14px",
       "fontWeight": 500
     }
+  },
+  "primaryTemplate": {
+    "heroHeight": "290px",
+    "heroMask": [
+      {
+        "color": "rgba(0,0,0,0.45)",
+        "position": 0
+      },
+      {
+        "color": "rgba(0,0,0,0.12)",
+        "position": 0.28
+      },
+      {
+        "color": "rgba(0,0,0,0)",
+        "position": 0.55
+      }
+    ]
   },
   "productCard": {
     "discountTagCharWidth": "11px",
@@ -3949,18 +3955,6 @@ export const values = {
       },
       "badgeWidth": "31px"
     },
-    "homeHeader": {
-      "bgGradient": [
-        {
-          "color": "#00B740",
-          "position": 0
-        },
-        {
-          "color": "#00924C",
-          "position": 1
-        }
-      ]
-    },
     "homeHeroInfo": {
       "specChipText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -4213,6 +4207,23 @@ export const values = {
         "lineHeight": "14px",
         "fontWeight": 500
       }
+    },
+    "primaryTemplate": {
+      "heroHeight": "290px",
+      "heroMask": [
+        {
+          "color": "rgba(0,0,0,0.45)",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0.12)",
+          "position": 0.28
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 0.55
+        }
+      ]
     },
     "productCard": {
       "discountTagCharWidth": "11px",

@@ -1,0 +1,38 @@
+# 变异验证：把 primary-template.hero-height 的描述改成「首页头图高度 290，来自 ddds 首页」（提到 ddds 却没有 src/…:行），tokens:build 后跑 provenance 测试，应当失败；随后恢复原描述并重新构建
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens
+
+ ❯ test/provenance.test.ts (3 tests | 1 failed) 4ms
+     × primary-template.hero-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > primary-template.hero-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：首页头图高度 290，来自 ddds 首页: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:27:106
+     25|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     26|         const d = entry.description ?? ''
+     27|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     28|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     29|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  13:08:21
+   Duration  124ms (transform 18ms, setup 0ms, import 53ms, tests 4ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/provenance.test.ts
+exit=1

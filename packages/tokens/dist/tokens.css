@@ -206,7 +206,6 @@
   --gradient-promo-red: linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%);
   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%);
   --gradient-promo-yellow: linear-gradient(90deg, #FFC745 0%, #FFB51C 100%);
-  --home-header-bg-gradient: linear-gradient(180deg, #00B740 0%, #00924C 100%);
   --home-hero-info-spec-chip-text: 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --home-indicator-bar-color-dark: #FFFFFF;
   --home-indicator-bar-color-light: #000000;
@@ -324,6 +323,8 @@
   --price-estimate-border: #FFD6D6;
   --price-estimate-header-bg: #FFF5F5;
   --price-text-tag-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --primary-template-hero-height: 290px;
+  --primary-template-hero-mask: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%);
   --product-card-discount-tag-char-width: 11px;
   --product-card-discount-tag-left-padding-x: 2.5px;
   --product-card-frenzy-price-gradient: linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%);

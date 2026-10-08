@@ -20,6 +20,24 @@ function ContentArea({ scrollable, children }: { scrollable: boolean; children?:
   )
 }
 
+/**
+ * 首页头图（接手 T8，复验收重要-8、§3 C2；ddds src/dev/pages/首页.tsx:411-418）：头图层绝对定位在内容最上方
+ * （`absolute inset-x-0 top-0`，图片 + 黑色渐变遮罩，不接收指针），插槽内容用 `relative` 包住——后出现的定位元素画在上面，
+ * 所以所有楼层都在头图之上，不需要负 z-index；整个外层在可滚动内容区里，头图随内容一起滚动。
+ */
+function HeroLayer({ image, scrollable, children }: { image: string; scrollable: boolean; children?: ReactNode }) {
+  const fill = scrollable ? '' : ' flex flex-1 flex-col min-h-0'
+  return (
+    <div className={`relative${fill}`}>
+      <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true" style={{ height: vars.primaryTemplate.heroHeight }}>
+        <img src={image} alt="" className="block h-full w-full object-cover" style={{ objectPosition: 'center top' }} />
+        <div className="absolute inset-0" style={{ background: vars.primaryTemplate.heroMask }} />
+      </div>
+      <div className={`relative${fill}`}>{children}</div>
+    </div>
+  )
+}
+
 export const primaryTemplate = defineTemplate({
   ...primaryDef,
   render: (props, slots, ctx) => {
@@ -62,7 +80,13 @@ export const primaryTemplate = defineTemplate({
           </div>
         )}
         <ContentArea scrollable={props.scrollContent !== false}>
-          {slots?.content}
+          {props.heroImage ? (
+            <HeroLayer image={props.heroImage} scrollable={props.scrollContent !== false}>
+              {slots?.content}
+            </HeroLayer>
+          ) : (
+            slots?.content
+          )}
         </ContentArea>
         {slots?.footer && <div className="shrink-0">{slots.footer}</div>}
         {props.showTabBar !== false && (

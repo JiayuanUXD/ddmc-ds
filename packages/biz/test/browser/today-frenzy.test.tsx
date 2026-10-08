@@ -94,7 +94,7 @@ describe('TodayFrenzy 渲染与交互', () => {
     expect(onMorePress).toHaveBeenCalledTimes(1)
   })
 
-  it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through 与 tertiary 颜色', async () => {
+  it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through，颜色是 ddds #C0C0C0（src/components/今日疯抢/今日疯抢.tsx:160，接手 T8）', async () => {
     const screen = await render(
       <TodayFrenzy products={mockProducts} />
     )
@@ -103,6 +103,6 @@ describe('TodayFrenzy 渲染与交互', () => {
     expect(strike?.textContent).toContain('¥26.9')
     const style = window.getComputedStyle(strike!)
     expect(style.textDecorationLine).toBe('line-through')
-    expect(style.color).toBe('rgb(128, 128, 128)')
+    expect(style.color).toBe('rgb(192, 192, 192)')
   })
 })

@@ -56,7 +56,6 @@
     "模块标题": "module-title",
     "商品信息列表": "product-info-list",
     "搜索栏": "search-bar",
-    "搜索栏区": "search-bar",
-    "定位栏": "home-header"
+    "搜索栏区": "search-bar"
   }
 }

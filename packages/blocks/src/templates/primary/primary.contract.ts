@@ -29,6 +29,13 @@ export const primaryProps = z.object({
     label: '显示底部导航栏',
     description: '是否显示常驻底部 TabBar',
   }),
+  heroImage: z.string().optional().meta({
+    label: '首页头图',
+    description:
+      '图片地址（页面里写 { "$asset": "home/hero-bg.png" }）。设置后在可滚动内容区最上层之下渲染头图：宽铺满、'
+      + '高 primary-template.hero-height、object-fit: cover、object-position: center top，叠加 primary-template.hero-mask 黑色渐变遮罩，'
+      + '随内容滚动、位于所有楼层之下（ddds src/dev/pages/首页.tsx:411-418）。不传不渲染。接手 T8 新增',
+  }),
   scrollContent: z.boolean().optional().default(true).meta({
     label: '内容区整体滚动',
     description:

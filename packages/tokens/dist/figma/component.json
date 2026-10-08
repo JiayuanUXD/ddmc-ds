@@ -1879,6 +1879,20 @@
       }
     }
   },
+  "primary-template": {
+    "hero-height": {
+      "$type": "dimension",
+      "$value": "290px",
+      "$description": "首页头图高度：ddds src/dev/pages/首页.tsx:412 height: 290（hero-bg.png 头图，:411-414；遮罩层 :415 同为 290）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "一级页·首页头图高度",
+          "provisional": true,
+          "figmaPath": "primary-template/hero-height"
+        }
+      }
+    }
+  },
   "product-card": {
     "discount-tag-char-width": {
       "$type": "dimension",

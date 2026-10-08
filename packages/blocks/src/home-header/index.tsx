@@ -1,5 +1,5 @@
 import { vars } from '@ddmc-ds/tokens'
-import { LocationBar } from '@ddmc-ds/ui'
+import { LocationBar, StatusBar } from '@ddmc-ds/ui'
 import { SearchBar } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { homeHeaderDef } from './home-header.contract.js'
@@ -13,31 +13,34 @@ export const homeHeaderBlock = defineBlock({
     const scan = ctx.handler('scan')
     const aiPress = ctx.handler('aiPress')
 
+    // 接手 T8（复验收重要-8、§3 C2）：按 ddds src/dev/pages/首页.tsx:420-421，首页头部最上方是白色图标的状态栏，随内容滚动；
+    // 自身没有背景——透出 PrimaryTemplate heroImage 渲染的头图与遮罩（:411-418）。原来的绿色渐变 home-header.bg-gradient 没有出处，已删除。
     return (
-      <div
-        style={{
-          background: vars.homeHeader.bgGradient,
-          paddingTop: vars.statusBar.height,
-          paddingBottom: vars.space['9'],
-          display: 'flex',
-          flexDirection: 'column',
-          gap: vars.space['9'],
-          boxSizing: 'border-box',
-        }}
-      >
-        <LocationBar
-          address={props.address}
-          site={props.site}
-          onAddressPress={addressPress}
-          onMessagePress={messagePress}
-        />
-        <SearchBar
-          hotword={props.hotword}
-          showAi={props.showAi}
-          onSearch={search ? (p) => search(p) : undefined}
-          onScanPress={scan}
-          onAiPress={aiPress}
-        />
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <StatusBar theme="light" />
+        <div
+          style={{
+            paddingBottom: vars.space['9'],
+            display: 'flex',
+            flexDirection: 'column',
+            gap: vars.space['9'],
+            boxSizing: 'border-box',
+          }}
+        >
+          <LocationBar
+            address={props.address}
+            site={props.site}
+            onAddressPress={addressPress}
+            onMessagePress={messagePress}
+          />
+          <SearchBar
+            hotword={props.hotword}
+            showAi={props.showAi}
+            onSearch={search ? (p) => search(p) : undefined}
+            onScanPress={scan}
+            onAiPress={aiPress}
+          />
+        </div>
       </div>
     )
   },
