@@ -7,6 +7,7 @@
 // 用例因此不稳定，而真实的开发服务器、生产构建不会这样加载。
 //
 // 这里比较两份配置里图标子集插件对 raw-svgs.ts 给出的内容：测试环境与开发服务器、生产构建（vite.config.ts）必须完全一样。
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Plugin, PluginOption } from 'vite'
@@ -44,5 +45,26 @@ describe('测试环境与开发服务器、生产构建加载同样的图标', (
     )
     expect(browser, '前提：找得到 "browser" project').toBeDefined()
     expect(rawSvgsModule(browser!.plugins), '"browser" project 的预览应用要加载与开发服务器相同的图标子集，不是全量 glob').toBe(shipped)
+  })
+})
+
+// F5 评审 Minor 2：语法高亮的 Shiki 只在按需 chunk（src/code/highlighter.ts）里引入，开发服务器启动时的依赖扫描看不到它；不预先声明的话，
+// 本地第一次打开代码页 Vite 才发现要预打包、整页刷新（测试里同样的情况会出现两份 React）。开发服务器与浏览器测试用同一份列表。
+const HIGHLIGHTER_SOURCE = fileURLToPath(new URL('../src/code/highlighter.ts', import.meta.url))
+
+describe('开发服务器与浏览器测试预打包同样的 Shiki 模块', () => {
+  it('highlighter.ts 引入的每个 shiki 模块都在 vite.config.ts 与 "browser" project 的 optimizeDeps.include 里', () => {
+    const source = readFileSync(HIGHLIGHTER_SOURCE, 'utf8')
+    const shikiImports = [...source.matchAll(/from '(shiki\/[^']+)'/g)].map((match) => match[1])
+    expect(shikiImports.length, '前提：highlighter.ts 引入了 shiki 模块').toBeGreaterThan(0)
+
+    const browser = vitestConfig.test?.projects?.find(
+      (project): project is { optimizeDeps?: { include?: string[] }; test?: { name?: string } } =>
+        typeof project === 'object' && project !== null && 'test' in project && project.test?.name === 'browser',
+    )
+    for (const specifier of shikiImports) {
+      expect(viteConfig.optimizeDeps?.include ?? [], `开发服务器预打包 ${specifier}`).toContain(specifier)
+      expect(browser?.optimizeDeps?.include ?? [], `浏览器测试预打包 ${specifier}`).toContain(specifier)
+    }
   })
 })

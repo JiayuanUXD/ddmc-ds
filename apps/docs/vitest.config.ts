@@ -31,6 +31,7 @@ import { defineConfig } from 'vitest/config'
 import { uiBrowserProject, uiVitestPreset } from '@ddmc-ds/ui/vitest-preset'
 import { docsDataPlugins } from './scripts/docs-plugins.js'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
+import { SHIKI_OPTIMIZE_DEPS } from './scripts/optimize-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 /** 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）：在这个 project 的用例开始前重新生成，见文件里的说明 */
@@ -45,17 +46,8 @@ const DOCS_ICON_NAMES = collectDocsIconNames(REPO_ROOT)
 // 近八百个），预打包后各是一个文件。
 // 跟进计划 F5 起还有语法高亮的 Shiki（只在按需 chunk code/HighlightedCode.tsx 里用到）：不预先声明的话，第一个渲染代码的用例才发现它，
 // Vite 重新预打包、页面上出现两份 React，按需页面报「Cannot read properties of null (reading 'useContext')」（实测）。
-const EXTRA_OPTIMIZE_DEPS = [
-  'marked',
-  'react-router',
-  'lucide-react',
-  '@gravity-ui/icons',
-  'shiki/core',
-  'shiki/engine/javascript',
-  'shiki/langs/tsx.mjs',
-  'shiki/langs/json.mjs',
-  'shiki/langs/shellscript.mjs',
-]
+// Shiki 的列表与 vite.config.ts（开发服务器）共用 scripts/optimize-deps.ts 的同一份（F5 评审 Minor 2）。
+const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router', 'lucide-react', '@gravity-ui/icons', ...SHIKI_OPTIMIZE_DEPS]
 
 /** 每个 project 必须各自调用一次 `uiBrowserProject`，不能像 "browser" project 原来那样共用同一个
  * 预设对象再展开——`browser.instances`（`[{ browser: 'chromium' }]`）是这份返回值里的一个嵌套对象，
