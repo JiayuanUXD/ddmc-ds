@@ -7,6 +7,7 @@ import { createSlugger } from '../src/layout/heading-slug.js'
 import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
 import { guidesPlugin } from './guides-plugin.js'
+import { manifestFieldsPlugin } from './manifest-fields-plugin.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
 import { searchIndexPlugin } from './search-index-plugin.js'
 import { thumbnailsPlugin } from './thumbnails-plugin.js'
@@ -98,5 +99,6 @@ export function docsDataPlugins(): PluginOption[] {
     blockUsagePlugin(),
     searchIndexPlugin(),
     guidesPlugin(),
+    manifestFieldsPlugin(),
   ]
 }
