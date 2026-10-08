@@ -8,7 +8,7 @@
 当前状态说明与转正缺口（依 P3-R25）：
 - 底层组件依赖：依赖的 MemberBadge 处于 draft 状态；
 - 测试（接手 T4 修复轮 1）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:160`–`:163`（`headerPress`、`tagPress` `{ tag: '分量足' }`、`reviewPress` `{ nickname: '叮咚优质买家' }`、`like` `{ nickname: '叮咚优质买家' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；
-- 点赞冒泡缺陷（接手 T4 修复轮 1 补用例时发现并修复）：点赞按钮嵌在精选评价卡（`role="button"`）里，原来点一次点赞会同时发出 `like` 与 `reviewPress`，聚焦点赞按 Enter 共发出 3 次——点赞回调里写的 `stopPropagation` 从来没执行过（`OptionalPressable` 调 `onPress` 时不传事件对象）。现在精选评价卡只处理落在卡片自己身上的激活（`index.tsx:83`、`:90`）：点击的目标最近的按钮语义祖先是卡片本身才发 `reviewPress`，Enter 只在焦点就在卡片上时发，点赞回调只发 `like`（`:232`）；上面 `:163` 的点击与键盘两条用例钉住「点赞只发一次 `like`」；
+- 点赞冒泡缺陷（接手 T4 修复轮 1 补用例时发现并修复）：点赞按钮嵌在精选评价卡（`role="button"`）里，原来点一次点赞会同时发出 `like` 与 `reviewPress`，聚焦点赞按 Enter 共发出 3 次——点赞回调里写的 `stopPropagation` 从来没执行过（`OptionalPressable` 调 `onPress` 时不传事件对象）。现在精选评价卡只处理落在卡片自己身上的激活（`index.tsx:83`、`:90`）：点击的目标最近的按钮语义祖先是卡片本身才发 `reviewPress`，Enter 只在焦点就在卡片上时发，点赞回调只发 `like`（`:232`）；上面 `:163` 的点击与键盘两条用例钉住「点赞只发一次 `like`」；没绑 `like`、只绑 `reviewPress`（商详真实配置，`content/pages/product-detail/page.json` 的 `reviewArea`）时，点赞位置渲染成不可交互的 `<span>`，点它就是点卡片：恰好发一次 `reviewPress`、不发 `like`，由 `packages/blocks/test/browser/blocks.test.tsx:526` 的自定义 ctx 用例钉住（接手 T5，T4 复审 Minor-1）；
 - 转为 stable 的条件：底层组件转正后，归档全量测试证据。原写的「补齐标签筛选交互测试」：本楼层不做筛选，点标签只发 `tagPress`（契约「点击评价标签」），它的点击与键盘用例已由上面 `:161` 补上；按标签筛选评价由页面接 `tagPress` 实现，不在本楼层。
 
 ## 什么时候用

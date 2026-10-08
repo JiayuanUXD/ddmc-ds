@@ -519,3 +519,28 @@ describe('CartItemGroup：「清空失效商品」的 z-sticky 关在楼层里�
     expect(hit).toBe(screen.getByTestId('sticky-overlay').element())
   })
 })
+
+// 接手 T5 先做的 T4 遗留小项（复审 task-T4-rereview-1 Minor-1）：商详真实配置只给 ReviewArea 绑 headerPress/tagPress/reviewPress、
+// 不绑 like（content/pages/product-detail/page.json 的 reviewArea）。这时点赞位置不是按钮（OptionalPressable 渲染成 span），
+// 点它属于点评价卡片本身：恰好发一次 reviewPress，不发 like。event-payloads.test.tsx 的 CASES 都在全绑定的 demoBlockContext 下跑，覆盖不到这条分支。
+describe('ReviewArea：只绑 reviewPress、不绑 like（商详真实配置）时，点点赞图标只发 reviewPress（接手 T5 / T4 复审 Minor-1）', () => {
+  it('点点赞图标：reviewPress 恰好一次、载荷为评价人昵称，like 不发', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const emit = vi.fn()
+    const ctx = {
+      id: 'review-area-no-like',
+      emit,
+      handler: (event: string) => (event === 'reviewPress' ? (payload?: unknown) => emit(event, payload) : undefined),
+    } as unknown as Parameters<typeof blocks.ReviewArea.render>[1]
+    const variant = contracts.find((c) => c.name === 'ReviewArea')!.variants!.find((v) => v.name === 'default')!
+    const screen = await render(<>{blocks.ReviewArea!.render(blocks.ReviewArea!.props.parse(variant.props), ctx)}</>)
+    // 没绑 like：页面上不该有名为「点赞」的按钮
+    expect(screen.container.querySelector('button[aria-label="点赞"]')).toBeNull()
+    const card = screen.getByRole('button', { name: /白萝卜非常新鲜/ }).element()
+    const likeIcon = card.querySelector('.hit-area-min') as HTMLElement
+    expect(likeIcon).not.toBeNull()
+    await page.elementLocator(likeIcon).click()
+    expect(emit).toHaveBeenCalledTimes(1)
+    expect(emit).toHaveBeenCalledWith('reviewPress', { nickname: '叮咚优质买家' })
+  })
+})
