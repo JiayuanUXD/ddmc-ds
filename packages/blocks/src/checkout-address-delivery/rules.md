@@ -10,7 +10,7 @@
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:115`、`:116`（`addressPress`、`pickupTabPress`，无载荷），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；真实提单页里点地址打开占位浮层、「站点自提」不可交互——`packages/page/test/browser/checkout-page.test.tsx:47`、`:91`；触控热区探针（全部变体，本楼层不再有例外，地址行另由 `packages/blocks/test/browser/touch-targets.test.tsx:337` 钉住）、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认「常见误用」里列的两处取舍；全局对照表重做（接手 T14）；
-- 主体提交：接手 T12 `（待补）`。
+- 主体提交：接手 T12 `f1718a6`。
 
 ## 什么时候用
 

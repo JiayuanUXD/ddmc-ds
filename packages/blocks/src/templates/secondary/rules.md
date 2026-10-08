@@ -12,7 +12,7 @@
 - (c) 示例：契约变体 4 个（immersive、standard、none、immersive-backdrop），示例 5 个（`secondary.demos.tsx:87`、`:94`、`:99`、`:104`、`:110`）：多一个 default，内容与 immersive 相同（`:92`–`:93` 的注释）；
 - (d) 测试：点击——无（`packages/blocks/test/blocks.test.tsx:247` 只断言未绑定时返回按钮不可交互）；键盘测试：无；
 - 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试；
-- 接手 T12 主体提交：`（待补）`。
+- 接手 T12 主体提交：`f1718a6`。
 
 ## 什么时候用
 

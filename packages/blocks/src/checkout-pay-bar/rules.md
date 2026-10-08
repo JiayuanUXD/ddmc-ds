@@ -10,7 +10,7 @@
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:119`（`payPress { amount: '88' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实提单页里「立即支付」跳转订单详情——`packages/page/test/browser/checkout-page.test.tsx:77`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：全局对照表重做（接手 T14）；
-- 主体提交：接手 T12 `（待补）`。
+- 主体提交：接手 T12 `f1718a6`。
 
 ## 什么时候用
 
