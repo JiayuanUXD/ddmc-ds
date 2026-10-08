@@ -6,16 +6,18 @@
 // F2 遗留 1（复审 Minor 1）：文件里有中文（标题行、个别包的版权人）与弯引号、©，`vite preview` 这类静态服务器按扩展名给 `text/plain`、不带 charset，
 // Chromium 就按 windows-1252 解码，全乱。文件开头加 UTF-8 BOM 之后浏览器按 UTF-8 解码——这里真用 vite preview 托管、真用 Chromium 打开来验证。
 // 整个文件只构建一次（beforeAll），各条用例共用同一份产物。
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import type { Plugin } from 'vite'
 import { preview } from 'vite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { buildDocs } from './helpers/docs-build.js'
 import type { DocsBuild } from './helpers/docs-build.js'
-import { NOTICES_FILE_NAME } from '../scripts/third-party-notices.js'
+import { NOTICES_FILE_NAME, thirdPartyNoticesPlugin } from '../scripts/third-party-notices.js'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const UTF8_BOM_BYTES = [0xef, 0xbb, 0xbf]
@@ -36,6 +38,60 @@ function sectionsOf(text: string): { heading: string; body: string }[] {
     .map((chunk) => chunk.trim())
     .filter(Boolean)
     .map((chunk) => ({ heading: chunk.split('\n')[0]!, body: chunk }))
+}
+
+/** 声明里列出的包名（每段标题去掉版本） */
+function noticePackageNames(text: string): string[] {
+  return sectionsOf(text).map((s) => s.heading.replace(/ \d[^ ]*$/, ''))
+}
+
+/** 一个目录下全部 .css 文件的内容，按文件名排序 */
+function cssFilesIn(dir: string): { name: string; text: string }[] {
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.css'))
+    .sort()
+    .map((name) => ({ name, text: readFileSync(join(dir, name), 'utf8') }))
+}
+
+/** CSS 里全部「保留注释」（/*! … *\/：压缩器约定要原样保留的版权、许可横幅）。不只认「包名 v版本 |」这一种写法，任何一条保留注释都要对得上一个包 */
+const PRESERVED_COMMENT = /\/\*![\s\S]*?\*\//g
+
+/** 保留注释属于哪个包：去掉开头的 /*! 与空白，取第一个词（`tailwindcss v4.3.3 | MIT License | …` → tailwindcss）；第一个词不像 npm 包名就认不出 */
+function bannerPackageName(comment: string): string | undefined {
+  const first = comment.replace(/^\/\*!\s*/, '').split(/\s/)[0] ?? ''
+  return /^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/i.test(first) ? first : undefined
+}
+
+/** F2 遗留 4：产物 CSS 与声明对得上吗。返回问题清单（空 = 对得上）：
+ * - 每一条保留注释都要认得出是哪个包，并且这个包在声明里（横幅里的包解析不到时插件会悄悄跳过，这里兜住）；
+ * - tailwindcss 必须在声明里：它是开发依赖，只贡献 CSS（预设样式），模块图里没有它，唯一的线索就是产物 CSS 顶上的横幅——
+ *   哪天压缩器不再保留横幅，它会从声明里悄悄消失，这一条让测试失败。 */
+function cssNoticeProblems(cssTexts: readonly string[], noticesText: string): string[] {
+  const names = new Set(noticePackageNames(noticesText))
+  const problems: string[] = []
+  for (const css of cssTexts) {
+    for (const match of css.matchAll(PRESERVED_COMMENT)) {
+      const name = bannerPackageName(match[0])
+      if (!name) problems.push(`认不出这条保留注释属于哪个包：${match[0].slice(0, 120)}`)
+      else if (!names.has(name)) problems.push(`产物 CSS 里有 ${name} 的横幅，声明里却没有 ${name}`)
+    }
+  }
+  if (!names.has('tailwindcss')) problems.push('tailwindcss 不在声明里（它的预设样式在产物 CSS 里，只能靠横幅进声明）')
+  return problems
+}
+
+/** 用真实的声明插件，从「一个 JS chunk（里面有一个真实的第三方模块，免得插件因为一个包都没有而报错）+ 给定的 CSS 产物」生成声明文本 */
+function noticesFromCss(cssFiles: readonly { name: string; text: string }[]): string {
+  const plugin = thirdPartyNoticesPlugin()
+  ;(plugin.configResolved as unknown as (config: { root: string }) => void)({ root: APP_ROOT })
+  const bundle: Record<string, unknown> = {
+    'assets/a.js': { type: 'chunk', fileName: 'assets/a.js', modules: { [join(APP_ROOT, 'node_modules/react/index.js')]: { renderedLength: 100 } } },
+  }
+  for (const file of cssFiles) bundle[`assets/${file.name}`] = { type: 'asset', fileName: `assets/${file.name}`, source: file.text }
+  const emitted: { source: string }[] = []
+  type GenerateBundle = (this: { emitFile: (file: { source: string }) => void }, options: unknown, bundle: Record<string, unknown>) => void
+  ;((plugin as Plugin).generateBundle as unknown as GenerateBundle).call({ emitFile: (file) => emitted.push(file) }, {}, bundle)
+  return emitted[0]!.source
 }
 
 describe('构建产物里的第三方许可声明', () => {
@@ -127,4 +183,42 @@ describe('构建产物里的第三方许可声明', () => {
     },
     60000,
   )
+
+  // F2 遗留 4（复审 Minor 4）：只贡献 CSS 的第三方包在模块图里没有代码（renderedLength 是 0），声明靠产物 CSS 顶上的 /*! 横幅才收得到它们；
+  // tailwindcss 今天就是这样进声明的。这里兜住两件事：横幅对应的包都在声明里；tailwindcss 在声明里（横幅哪天被压缩器去掉，这条就失败）。
+  it('产物 CSS 里每一条保留注释（/*! … */ 横幅）都对得上声明里的一个包；tailwindcss 在声明里，而且是靠横幅收进来的（F2 遗留 4）', () => {
+    const css = cssFilesIn(docsBuild.assetsDir).map((f) => f.text)
+    const banners = css.flatMap((text) => [...text.matchAll(PRESERVED_COMMENT)].map((m) => m[0]))
+    expect(banners.map(bannerPackageName), '前提：产物 CSS 里有 tailwindcss 的横幅').toContain('tailwindcss')
+    const notices = readFileSync(join(docsBuild.outDir, NOTICES_FILE_NAME), 'utf8')
+    expect(cssNoticeProblems(css, notices)).toEqual([])
+  })
+
+  it('反证（临时副本）：把产物 CSS 复制一份、去掉横幅，用同一个插件重新生成声明，tailwindcss 就不在了，上一条的检查会报出来（F2 遗留 4）', () => {
+    const copyDir = mkdtempSync(join(tmpdir(), 'ddmc-notices-css-copy-'))
+    try {
+      for (const file of cssFilesIn(docsBuild.assetsDir)) writeFileSync(join(copyDir, file.name), file.text.replace(PRESERVED_COMMENT, ''))
+      const stripped = cssFilesIn(copyDir)
+      expect(stripped.some((f) => f.text.includes('/*!')), '副本里已经没有横幅').toBe(false)
+      const noticesWithoutBanner = noticesFromCss(stripped)
+      expect(noticePackageNames(noticesWithoutBanner)).not.toContain('tailwindcss')
+      expect(cssNoticeProblems(stripped.map((f) => f.text), noticesWithoutBanner)).toEqual([
+        'tailwindcss 不在声明里（它的预设样式在产物 CSS 里，只能靠横幅进声明）',
+      ])
+      // 对照：同样的办法、不去掉横幅，tailwindcss 在、检查不报问题——上面报出的问题确实来自「横幅没了」
+      const original = cssFilesIn(docsBuild.assetsDir)
+      const noticesWithBanner = noticesFromCss(original)
+      expect(noticePackageNames(noticesWithBanner)).toContain('tailwindcss')
+      expect(cssNoticeProblems(original.map((f) => f.text), noticesWithBanner)).toEqual([])
+    } finally {
+      rmSync(copyDir, { recursive: true, force: true })
+    }
+  })
+
+  it('检查本身：认不出包名的保留注释、横幅的包不在声明里，都会报出来（F2 遗留 4）', () => {
+    const notices = noticesFromCss([{ name: 'x.css', text: '/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */' }])
+    expect(cssNoticeProblems(['/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */'], notices)).toEqual([])
+    expect(cssNoticeProblems(['/*! some-font-pkg v1.0.0 | OFL-1.1 */'], notices)).toEqual(['产物 CSS 里有 some-font-pkg 的横幅，声明里却没有 some-font-pkg'])
+    expect(cssNoticeProblems(['/*!\n * (c) 2020 某个作者\n */'], notices)[0]).toMatch(/^认不出这条保留注释属于哪个包/)
+  })
 })
