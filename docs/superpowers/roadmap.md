@@ -29,6 +29,7 @@
 11. **阶段 5 决定汇总**：`docs/superpowers/reports/2026-09-29-phase5-acceptance.md` 「核心裁决与设计决策汇总」一节（P5-R1 至 P5-R4），逐条可推翻。
 12. **文档站 HeroUI 版式重做**（分支 `docs/heroui-shell`）：验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md` 的 §7「待确认项」（含 main 缺失的覆盖率页源文件）与 §5「决定汇总」，逐条可推翻；合并时机与步骤见同一记录 §6.2。
 13. **阶段 4–5 接手**：设计负责人 2026-09-30 的决定 D-1…D-7 已用 CLI 入账（`governance/decisions/phase-5.json`，`decidedBy` 为「设计负责人」）。接手计划「待设计负责人决定」各项，设计负责人同日授权「按推荐方案执行，无需拍板」：状态栏机型（Q1）、14 个楼层的触控例外（Q3）、黑金卡等无来源会员态（Q4）已按推荐项入账（`decidedBy` 为「Claude Code（设计负责人授权）」，`note` 写所取的选项）；P3-R9 残留（Q5，`rules.p3r9Residual`）：原推荐做法 A 会让覆盖率由 99.5% 降到 99.4%、与 D-4 冲突，T3 没有执行；主会话随后依据同一授权裁定取 A′，接手 T3 修复轮 1 用 CLI 入账——阶段 2 的 `exception.insufficient-attribution-evidence` 整条例外（4 个取值）仍为 accepted，只把决定人改标为授权值，note 写明 `#FFFFFF@0.5` 已由 `product-card.out-of-stock-mask` 变量化、CLI 改不了取值清单所以清单仍含该值（见下方阶段 3 遗留表「未闭环」），覆盖率仍为 99.5%；接手后续任务追加的项（Q6–Q10）同样入账。逐项的选项与建议见 `plans/2026-09-30-phase4-5-takeover.md`「待设计负责人决定」。
+14. **阶段 4–5 接手的待认可清单与后续事项**：见 `reports/2026-10-08-phase4-5-takeover-acceptance.md` §8（保留的偏差与 T16 改动的交互，逐条附证据）与 §10。其中首页单文件导出 2212 KB，离 2253 KB 预算（D-5）只剩 41 KB——下一次往首页加图会让 `apps/export/test/export.test.ts` 的预算断言失败，届时要么按用途压图，要么请设计负责人重新决定预算。
 
 ## 执行约定
 

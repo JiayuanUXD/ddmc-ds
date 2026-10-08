@@ -1,0 +1,161 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-09-30-phase4-5-takeover.md
+
+- Spec: docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md（§1.1 决定、§3、§4、§7）＋ docs/superpowers/reports/2026-09-29-phase4-5-review.md（完成标准）＋ 交接文档 §4.3/§5。
+- Worktree: /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover，branch fix/phase45-takeover，起点 main@fc29499；计划提交 e87ea24（草稿由规划代理 a52589737aac5bad6 起草，主会话审阅后落定 Q1–Q10 并提交）。
+- 会话本身在 /Users/liujiayuan/App/ddmc-ds（main 检出）——绝不在那里改文件或跑构建/测试；子代理一律在本工作树里工作。
+- 设计负责人授权（2026-09-30）：「按照你的推荐方案执行，无需我拍板」——Q1–Q10 全部按计划「执行方建议」落定（见计划「待设计负责人决定」的已决定说明）；合并 main、推送、STATUS 最终取值由主会话按授权处理。
+- 前置条件：FIGMA_TOKEN 已就绪（从 main 的 .env.local 复制，git 忽略，权限 600，未显示）；DeepSeek 密钥缺（main 的 .env.local 只有 FIGMA_TOKEN）——T15 需要设计负责人自己把 DEEPSEEK_API_KEY（及可选 DEEPSEEK_MODEL）写进 .env.local，已提示。
+- 与文档站跟进分支的次序：docs/heroui-followups 先做完 F1（修复轮中）与 F0（挑两个 Safari 修复），合进 main 并推送；再把 main 合进本分支，然后 T1 → T2 → 合进 main → 文档站 F2、F3 → T3 … T16 → 文档站 F4–F6、F8 → 各自整体评审 → 合并推送。
+
+## Tasks
+- 计划行号（提交 e87ea24）：公共部分 1–163（头、范围、前置条件、Global Constraints、共用做法 P1–P10、Review Focus、待决定表、任务总览）；各任务段见 `grep -n "^### Task"`。派发时让实现方读 1–163 与自己的任务段。
+- 合入 main（文档站 F1、F0，main f2792c7）→ 本分支 3757f07；依赖已刷新。F1 的 governance seed --phase 1 已吸收 17 个订单组件暂定变量（T1 核对漂移时注意）。
+- T1: dispatched (base 3757f07, implementer af9dab8732ab87597, opus)
+- T1: implementer DONE_WITH_CONCERNS, commits d3e00a3（漂移守卫、删 11 张失败截图 + 忽略规则与守卫、D-5 2.2 MB 统一、各记录更正、基线与 TDD 证据）、d2ae938（干净检出终态日志、commit.txt、STATUS HEAD_AT_UPDATE=d3e00a3，STATUS 行仍 BLOCKED）。终态：干净 d3e00a3 上 g0–g9 exit 0，176 文件 / 5,765 条 0 失败，g10 无漂移，覆盖率 99.5%（1810/1819），7 页导出 ≤2253 KB，g12 空。偏离：干净检出上 g3 需先 pnpm manifest（component-page.test.tsx:390 读 git 忽略的 dist-manifest；G15 不许改该测试）——在文档站分支用 vitest globalSetup 生成清单来根治（记入文档站 F 系列）；漂移守卫的 RED 在 fc29499 上演示（main 的 905f9a6 已消除漂移）；§4.1 实际提交是 06d40e0；docs 日志里的 text.replace 是测试有意输入。
+- T1: review dispatched (base 3757f07, head d2ae938, reviewer a761eb3b4917714c1, opus)
+- T1: review — spec ✅；Needs fixes：I-1 修复波记录里截图数的更正本身不准（197222a 时 blocks 真实基准 56，「63」含 7 张失败截图；272 是 0ebfd28 的真实数；「blocks 多 7 张基准」一句不实）；I-2 漂移守卫只比摘要，只有 tokens.provisional 有摘要——另 15 个固定项与今后阶段 5 的项手改也拦不住，需同时比对存储文本与重新生成的种子；I-3（主会话）计划 P1/T16 与交接 §4.3 仍在测试之后才生成清单。Minor 4（证据 README 未记第一次基线、三处 D-5 旧说法、勘误措辞、STATUS 条目早于终验）。
+- 主会话：计划加 g2b pnpm manifest（d8c87ab）。T1 fix round 1 dispatched（resume af9dab8732ab87597）：I-1、I-2、交接 §4.3 顺序、M-1–M-4。
+- T1: fix round 1 实现完成，commit 08d8d7d（截图数按提交更正：197222a 真实基准 265、0ebfd28 为 272；漂移守卫逐字段比对待确认项并加反证测试，RED/GREEN 在 scratch 克隆；交接 §4.3 先生成清单再测；M-1–M-4）；治理测试 81/81；typecheck、lint 通过。
+- T1: re-review 1 dispatched (base d8c87ab, head 08d8d7d, reviewer ab726944af6780372, sonnet)
+- T1: fix round 1/5 addressed（复审 PASS；治理测试 81/81；截图张数与摘要历史复算一致）
+- T1: minor (deferred): 证据 README 引言仍写「基线一次」；反证测试读实时阶段 1 文件，真漂移时会以误导的名字一起失败；交接 §4.3 的 find 提示只匹配一位数 *-[0-9].png（.gitignore 也忽略两位数）
+- T1: complete (commits 3757f07..08d8d7d)
+- T2: dispatched (base 08d8d7d, implementer a667d80b143841aa8, opus)
+- T2: implementer DONE_WITH_CONCERNS, commits 3b76a1d（layout.screen 390×844 与全部使用方、测试视口、导出查看器、272 张基准按新尺寸重建、QualityTraceability 缩成内容宽的 bug 修复）、3a59be2（干净检出日志）。干净 3b76a1d：g0–g9 exit 0，178/5,773 0 失败，g10 无漂移，覆盖率 99.5% 不变（Q2 无需），导出 ≤2253 KB（home 2130），文档站生产构建预览 390×844（9/9）。偏离：apps/docs 视口守卫只拒绝手机宽度（G15 不许改 32 处桌面视口）；导出查看器按钮文字读 CSS 变量而非 values（计划写法过不了 lint:tokens 且每页 +64 KB）。疑虑：订单楼层 372 留 T11；部分示例外层仍写死 357/182/115；Faq 有同样的缩宽隐患；文档站分支文件里仍有 375 字样；STATUS 的 UPDATED_AT/HEAD_AT_UPDATE 未更新。
+- 新决定（设计负责人授权按推荐）：layout.screen 取值已由 D-7 定下，T3 去掉其 provisional 标记。
+- T2: review dispatched (base 08d8d7d, head 3a59be2, reviewer ace3e6d335e74c4fd, opus)
+- T2: review — spec ✅（两处偏离可接受）；Needs fixes：I-1 Faq 答案文字与 SoulRecipe 食谱标题继承 <button> 的居中对齐（ddds 左对齐），基准里已可见，记录误写「无症状」；I-2 交接 :249 仍写 page.viewport(375, 812)。Minor 7（STATUS 字段、device-size 注释、docs.json:139 仍写 375/812、文档站一条测试因默认值变 390 而失效、报告对订单楼层 390 的描述不准、视口守卫只查第一个参数、357 示例外层可按设备宽度推导）。
+- 约定（主会话）：追加 STATUS 进展条目时，同时把 UPDATED_AT 设为该条时间、HEAD_AT_UPDATE 设为该条核对过的提交。
+- T2: fix round 1 dispatched（resume a667d80b143841aa8）：I-1、I-2、M-1、M-2、M-3（只改 README 措辞，docs.json:139 交文档站分支）、M-5（报告）、M-6、M-7。
+- T2: fix round 1 实现完成，commit 2abaee8（Faq/SoulRecipe 靠左、Faq 铺满；交接改用 layout.screen 视口；STATUS 字段同步；device-size 注释；证据更正；守卫查第二参数；357 示例容器由变量推导；只重录 9 张基准并逐张查看）；全量 178/5,777 0 失败。
+- 新决定（授权按推荐）：交接 §5.5 加一条绑定规则「用 <button> 做卡片容器时显式写左对齐与铺满，不继承 button 的居中与收缩」，由 T4 加守卫并审计所有以 <button> 渲染卡片的楼层。视口守卫对复杂首参数（如 Math.min）看不到——记为 Minor。
+- T2: re-review 1 dispatched (base 3a59be2, head 2abaee8, reviewer a0e28d8051cc1f9d1, sonnet)
+- T2: fix round 1/5 addressed（复审 PASS；只 9 张基准变化且都查看过；blocks 560/560、structure 1207/1207；全量 178/5,777）
+- T2: minor (deferred): 视口守卫的新正则对「首参是含括号表达式或算式」的写法反而比原规则松（今天 80/80 调用都能匹配），且头注释说过头；baselines.md 顶部计数是首轮口径，缺一句说明。历史文档（阶段 2、3 计划与证据）仍写 page.viewport(375, 812)。
+- T2: complete (commits 08d8d7d..2abaee8)
+- main 快进到 2abaee8（T1、T2）并推送。
+- 并行执行（主会话决定）：两个工作树各跑一个实现方以提速——文件互不重叠，合并时 tokens dist 若冲突以重新生成解决；实现方被告知另一条流可能在跑测试，超时先重跑一次再判定，绝不放宽断言。
+- T3: dispatched (base 2abaee8, implementer a4afbb0805dd18f21, opus)：D-1…D-7 按 --by 设计负责人 入账；Q1–Q10 按授权登记为已决定；layout.screen 去掉 provisional；交接 §5.5 加「button 卡片显式左对齐与铺满」绑定规则（守卫由 T4 加）；26 个组件状态段；状态守卫扩展。
+- T3: implementer DONE_WITH_CONCERNS, commits 2af8ec3、3d31a8f（干净 2af8ec3 上 P1 全绿：179/5,842 0 失败，治理 0–5 无漂移，覆盖率 99.5%，git status 空）。D-1…D-7 以「设计负责人」入账；Q1/Q3/Q4 以「Claude Code（设计负责人授权）」登记为已决定（给 decidedBy 枚举加了该值，先写测试；交接 §5.7 更正）；rules.antdWrappers 写明 D-6 推迟；layout.screen 去掉 provisional（749→747）；26 份组件状态段 + product-card 更正；状态守卫覆盖 biz 与 blocks（加段前 26 失败，加后 89 通过）；交接 §5.5 新规则与路线图第 13 条。
+- Ruling（授权按推荐）Q5 改为 A′：`exception.insufficient-attribution-evidence` 按 accepted 追认并注明「该值已由 product-card.out-of-stock-mask 变量化」，不用 modified——modified 会让整条例外失效、#FFFFFF@0.5 与无关的 #999999 失配，覆盖率降到 99.4%（1808/1819），与 D-4 冲突，且 CLI 撤不回。放进 T3 修复轮执行。
+- Q6–Q10 按计划分别由 T11–T13 登记（接受）。Q3、Q4 两项现在带摘要：T4/T9/T11 改动触控例外或无来源会员态后重跑种子会回到待确认，需要再按授权登记——派发时提醒。
+- 无主的三处契约接口违规（AddToCartBar 回调名、ProfileOrderBelt items[].badge、PrimaryTemplate cartBadge）→ 分给 T4。CategoryHeader rules.md 写错渐变变量名 → T3 修复轮顺手改。phase-1 契约里的 Figma 文件 key（An7YbG0EWIpL2ha3r1Wd0B）与计划不同 → T14 核对。
+- T3: review dispatched (base 2abaee8, head 3d31a8f, reviewer a5a2a9de35122baff, sonnet)
+- T3: review — spec PASS、quality PASS（治理目录可由 CLI 从基点逐字节重放；状态守卫实测有效；抽查 >20 处出处属实）；Minor 8。评审在副本上实测 A′：覆盖率保持 99.5%，check --phase 5 干净，治理测试 93/93。
+- T3: fix round 1 dispatched（resume a4afbb0805dd18f21）：执行 Q5 A′（注明范围含无关的 #999999、值清单改不了、路线图保留「未闭环」）+ Minor 1–4、6、8。Minor 7（状态段的测试覆盖描述随 T4 更新、§5.5 新规则的守卫）→ T4。
+- T3: fix round 1 实现完成，commit 7c293a5（Q5 A′ 经 CLI 入账，覆盖率 99.5%；镜像测试改语法树解析；授权决定名单钉住并写明重开办法；三处 rules.md 更正；decidedBy 用常量）；治理 95、structure 1,260、check 0–5 无漂移。遗留（→T4）：rules.phase2Exceptions 的待确认说明在 A′ 后不再准确，T4 重写种子文本并重跑 seed。
+- 主会话：计划 G8 更正出处，commit 4e07f36。
+- T3: re-review 1 dispatched (base 3d31a8f, head 7c293a5, reviewer a1dcaab556c5e227f, sonnet)
+- T3: fix round 1/5 addressed（复审 PASS；副本里重放 A′ 三条 CLI 命令，治理 JSON 与 7c293a5 逐字节一致；覆盖率 99.5%；check 0–5 无漂移）
+- T3: minor (→T4 第 10 条): 交接 §5.7 重新打开阶段 2 例外的做法没写「种子要带 values」，漏了会让覆盖率掉到 99.4%。
+- T3: complete (commits 2abaee8..7c293a5；另有主会话计划修订 4e07f36、b815b30)
+- T4: dispatched (base b815b30, implementer a1ca81a3dc41f74b1, opus；需求 = 计划 1–166 + Task 4 + task-T4-notes.md)
+- 主会话备注（→T16）：文档站 F2 修复轮给 apps/docs 加了构建期生成的第三方许可声明；导出应用（apps/export）的产物同样打包了 React 等依赖，T16 或收尾时用同一生成方式补上（合并文档站分支后再做，避免冲突）。
+- T4: implementer DONE_WITH_CONCERNS, commits eb98340（守卫、行为测试、实现修复、治理重新入账、rules.md、10 张基准、证据）、72e9f10（干净检出门禁日志、STATUS 进展条目，STATUS 行仍 BLOCKED）。干净 eb98340：187/6,160 0 失败，阶段 5 无待确认、无漂移，覆盖率 99.5%。疑虑要点：§5.5 卡片守卫收窄了判定（tab/radio、纯图片/图标按钮不算卡片，行内按钮不查宽度；按字面判定会多报 20 个）；为显式对齐改了 4 个 ui 组件（Button、CartButton、QuantityControl、LocationBar，截图不变）；宽度检查用契约变体内容，Faq 去掉 w-full 抓不到（原有短文本宽度测试仍覆盖）；AddToCartBar 改名先改实现后补 RED；只加对齐类的 6 个楼层未列入 COVERED_BLOCKS；AddToCartBar 主回调取 onPress（§2「主操作」）；审计发现 IngredientNutrition 信息按钮、ModuleTitle 按钮无可访问名称（未修）；提交说明「38 条」实为 43；按补充说明加了 STATUS 条目（计划 G14 只许 T1/T2/T16）；曾对 main 检出跑过一次只读 git status。
+- 下一步：T4 评审（base b815b30, head 72e9f10）。会话处于用量上限，暂不派发。
+- T4: review dispatched (base b815b30, head 72e9f10, reviewer ad8c893428a9004d6, opus；包 review-T4.diff 889 KB)
+- Ruling：T4 多写的 STATUS 进展条目保留——是主会话补充说明要求的（与 G14 不一致，是主会话的疏忽，无害）；T5 起按 G14 不再写，补充说明已注明。
+- T4: review — spec ❌（仅 I-1）、quality Needs fixes。I-1：改过的六个楼层没进 COVERED_BLOCKS，ReviewArea、IngredientNutrition 的 8 个事件没有真实点击用例；IngredientNutrition infoPress 无可访问名称。Minor 8（铺满一臂无反证、G7 三个 stable ui 组件、CartItemGroup 缺 isolate、触控例外不分变体、(a) 缺提交号、判据四份、两个无障碍缺陷未入库、main 检出 git status）；观察：文档站日志 [Icon] 未找到图标 Cart 未解释。
+- Ruling（M-2 / G7）：给 stable ui 组件加显式对齐声明，计算值与 API 不变 → 不触发 G7，不降级。— 依据：G7 针对行为/视觉改动；降级代价与收益不成比例。— 若错：把三个组件降为 draft 即可。
+- Ruling（M-4）：不改触控例外表（会触发种子镜像与重新入账），改为加两条「misses 为 0」断言钉住 rules.md 的保证。
+- Ruling（M-7）：两个无障碍缺陷都在本轮修（ModuleTitle 一并修），不只入库记录。
+- T4: fix round 1 dispatched（resume a1ca81a3dc41f74b1）：I-1、M-1（反证＋注释）、M-2 裁定入证据、M-3、M-4、M-5、M-6（共享判据模块）、M-7、Cart 图标告警查明。
+- T4: fix round 1 实现完成（DONE_WITH_CONCERNS），commits d66460a（实现、测试、rules.md、共享判据 packages/ui/test/card-buttons.ts、证据）、aeac496（干净检出 d66460a 的 P1 日志与反证）。干净 d66460a：187/6,213 0 失败，阶段 4/5 无待确认、无漂移，覆盖率 99.5%，5 个反证按预期失败。疑虑：两个可访问名称「营养特征说明」「今日疯抢」由事件名/契约/页面绑定推出；IngredientNutrition 说明按钮 16×16 靠楼层例外 '*' 放行而理由不贴切；ReviewArea 点赞不再顺带发 reviewPress（原来一次点击两次事件）；M-4 三条用例 RED 时即通过（保证本来成立），能失败由反证证明。
+- T4: re-review 1 dispatched (base 72e9f10, head aeac496, reviewer a0184fa22dc5add35, sonnet)
+- 停放（→整体评审修复波）：IngredientNutrition 说明按钮 16×16 只靠楼层例外 '*' 放行、理由不贴切——整体评审时按 G8 扩热区或改成有准确理由的单独例外（经 CLI 重新入账）。
+- T4: fix round 1/5 addressed（复审 PASS，9 项全部 ADDRESSED；Minor 4：Minor-1/2 并入 T5 开头，Minor-3 跨包相对引用 ui/test 记一笔，Minor-4 措辞）
+- T4: complete (commits b815b30..aeac496)
+- main 合入 main（F2）→ 本分支 cc17be3（只有 tokens dist 冲突，重新生成；全仓测试全绿、typecheck、lint、治理无漂移）；main 快进到 cc17be3 并推送。
+- T5: dispatched (base cc17be3, implementer ac0ecd2ba7d7fd914, opus；需求 = 计划 1–166 + Task 5 + task-T5-notes.md，先做 T4 遗留 1–2)
+- T5: implementer DONE_WITH_CONCERNS, commits 3ef652c（T4 遗留）、f3a1d66（主体）、39f216d（证据）。干净 f3a1d66：6,354 条 0 失败，覆盖率 99.5%。疑虑：product-detail 来源写 ddds pages/商品详情.page.json（非兜底文案）；OrderItemCorridor 实际只弹 toast，改绑留 T12；manifest.test 一条断言改严；误删基准目录已 git restore。
+- T5: review dispatched (base cc17be3, head 39f216d, reviewer ac2a24b6038dc1dd1, sonnet)
+- T5: review — spec ✅、quality Approved；Minor 2（空字符串 placeholder 渲染空 <p> → T6 开头；manifest 精确列表断言的维护成本 → 记录）。
+- T5: complete (commits cc17be3..39f216d)
+- T6: dispatched (base 39f216d, implementer a0b358b88c5dc5eb5, opus)
+- T6: implementer DONE_WITH_CONCERNS, commits cf9d1cd（T5 遗留）、862d86e（主体）、e647abf（证据）。干净 862d86e：195/6,369 0 失败。疑虑：系统提示词 79,036/80,000（已启用压缩①②）；cart-item-group 无「什么时候用」→ 断言改为两条；兜底段落跳过「组件状态」；manifest 过程记录守卫跳过 rules 字段；文档站懒加载 manifest 块 0.39→0.90 MB；假 Figma 令牌改拼接以免密钥扫描误报；main 加可选 env 参数；28 份 rules.md 无两节。
+- T6: review dispatched (base 39f216d, head e647abf, reviewer a13861728806d48d3, opus)
+- T6: review — spec ✅、quality Approved；Minor 4（1、3、4 并入 T7 开头；2 沿革记录进提示词源于 rules.md 本身，记录）。提示词余量裁定：先去表格兜底、再启用③、仍超停下回报（已写进 T7 补充说明）。
+- T6: complete (commits 39f216d..e647abf)
+- 转文档站分支（F6）：apps/docs/src/data/manifest.ts 只取用到的字段，懒加载 manifest 块因清单加 rules 从 0.39 涨到 0.90 MB。
+- T7: dispatched (base e647abf, implementer a7881214381e176a9, opus)
+- T7: implementer DONE_WITH_CONCERNS, commits 60bd8b6（T6 遗留，提示词 79,036→77,544）、bb1fcfd（主体）、958f101（证据）。干净 bb1fcfd：6,404 条 0 失败；新增基准 cart-settle-bar-computed。疑虑：CategoryHeader 改 role=tab（计划文件外）；SelectButton 留 stable（G7）；红洋葱命名；购物车头部「还差 10.5 元免配送费」仍是静态 mock；提示词 79,173/80,000；加了商详领券真实页面测试；分类页商品点击改为 product-detail id。
+- T7: review dispatched (base e647abf, head 958f101, reviewer ae45e0b2c19484cff, opus)
+- T7: review — spec ✅（3 处可接受偏离）、quality Approved；Minor 7（1 购物车免配送费差额写死、2 去使用无反应 → 并入 T8 开头；其余记录）。
+- T7: complete (commits e647abf..958f101)
+- T8: dispatched (base 958f101, implementer a96d1bc7ca14fdd9f, opus；先做 T7 遗留 1–2)
+- T8: implementer DONE_WITH_CONCERNS, commits 68058a2（T7 遗留：免配送费差额实时计算、去使用跳分类；提示词超限→启用压缩③，80,036→68,032）、1e15994（主体）、f56e46b（证据）。干净 1e15994：6,433 条 0 失败；首页导出 2203 KB；覆盖率 99.5%。疑虑：hero-height 出处行号按实情 :412；对照表删「状态栏沉浸安全间距」行；heroImage 无截图基准；CartHeader 两个属性改可选；免配送费门槛 39 元无出处（写明示例值）；删 census 代理配置里指向已删组的映射；T16 要列出已删变量 home-header.bg-gradient。
+- Ruling（免配送费 39 元）：是 mock 示例数据，不是设计取值，不登记治理项；rules.md 与证据已写明示例值。
+- T8: review dispatched (base 958f101, head f56e46b, reviewer ada9d6c434ead2e5e, opus)
+- T8: review — spec ✅、quality ✅、Approved；5 张基准变化均为有意；Minor 4（1–3 并入 T9 开头；4 首页导出余量 50 KB 记录）。
+- T8: complete (commits 958f101..f56e46b)
+- T9: dispatched (base f56e46b, implementer af0acf7ce63bfc27b, opus；Q4 A 删除无来源会员态)
+- T9: implementer DONE（有疑虑），commits eddda06（T8 遗留）、435a2af（主体）、9346c72、10a2897（证据）。干净 9346c72：6,541 条 0 失败；profile 导出 1040 KB；阶段 5 无待确认。疑虑 13 条，要点：订单入口跳「订单列表」；navigate.to 只能固定字符串；提示词超限→契约变体图片改素材路径字符串（楼层测试/示例里图片加载失败显示为空）；会员卡圆角改在底图上；6 处行高按实测取近似变量；radish-main.jpg 无逐字节来源；首页导出余 47 KB。
+- T9: review dispatched (base f56e46b, head 10a2897, reviewer a975ea545b444865b, opus)
+- T9: review — spec ✅（⚠️ 提示词超限时没停下报 BLOCKED，自行改契约数据）、Needs fixes；Important：三个契约变体图片改成裸素材路径，提示词里 21 处裸路径，离线生成的「我的」页图片无法解析（文档站预览不受影响）。Minor 5。
+- Ruling（压缩④）：生成提示词时把示例入参里的 data: URI 换成短标记并说明一律写 $asset；三个变体改回占位图；加「无 data:、无裸素材路径、≤上限、离线生成图片都能解析」测试。— 依据：腾出约 1.6 万字，不动契约/参数/事件名/上限。— 若错：只影响提示词示例的直观性。
+- T9: fix round 1 dispatched（resume af0acf7ce63bfc27b）：Important + Minor 1；Minor 3（order-detail 合计）→T13，Minor 4（README 86→88）→T16。
+- T9: fix round 1 实现完成，commits 583384e（压缩④、三变体改回占位图、4 条新测试先 RED；广告位用例改真图并做变异）、7671c7e（干净检出 P1：6,545 条 0 失败；提示词 54,071/80,000）。主会话直接核对 prompt.ts 修复 diff，符合裁定，不另派复审。
+- T9: complete (commits f56e46b..7671c7e)
+- T10: dispatched (base 7671c7e, implementer abbe82382d1c7aa16, opus)
+- T10: implementer DONE_WITH_CONCERNS, commits 9f9abbf（pnpm census nodes + 取数 + inventory.md）、4b8ae57（干净检出 P1：6,560 条 0 失败）。主会话扫描提交内容：figd_ 只出现在说明文字，无令牌泄露。疑虑：32/39 组件节点子树为空；订单操作只有待支付/配送中两态有出处；小哥面板防疫头部在帧里隐藏（Q9 前提不成立）；19516:58238 属包装费组件集。
+- T10: review dispatched (base 7671c7e, head 4b8ae57, reviewer a6ea460582e85f076, opus)
+- T10: review — spec ✅（3 处 ⚠️）、Needs fixes；Important：32 个空子树节点是远程库组件，应经 /v1/components/:key 找到库文件再取。Minor 5。
+- T10: fix round 1 dispatched（resume abbe82382d1c7aa16）：补取远程库组件（无权则存原始响应并停下）+ Minor 1–3。
+- T10: fix round 1 实现完成，commits 171f5ad（--resolve-remote；按钮 96 变体、营销标签 9 类型取回；其余 23 个 key 404，原始响应存证；Minor 1–5）、5182756（干净检出 P1：6,567 条 0 失败）。主会话接受：404 逐个存证后继续查下一个、每个只请求一次，不算反复重试。取不到的变体按 Q7 C（帧里推不出的状态不做）处理。
+- T10: complete (commits 7671c7e..5182756)
+- T11: dispatched (base 5182756, implementer a453658a01acf0989, opus；Q7 C 只保留待支付/配送中两态)
+- T11: implementer DONE_WITH_CONCERNS, commits aab4c8c、38a275b、29607f3。干净 38a275b：6,625 条 0 失败；阶段 5 只剩 rules.orderBlocksRulesDraft；提示词 56,141。偏离：OrderActionBar 去 totalAmount/cancelPress、加 payCountdown/modifyPress；描边改 inset box-shadow（两个订单楼层触控例外删除）；hints 形状；商品图未进 content/assets。疑虑：ui Button secondary 可能同样 0.5px 取整问题；删 completed 状态与 timelineCompleted mock；订单详情按钮无绑定、更多仍只弹 toast（T13）；Notice 图标借 faq 变量。
+- 停放（→整体评审修复波）：ui Button secondary 0.5px border + hit-area-min 是否同样落空，需核对。
+- T11: review dispatched (base 5182756, head 29607f3, reviewer a9b2f78ded3b12057, opus)
+- T11: review — spec ✅、Approved；根因实验成立；治理 JSON 可由 CLI 逐字节重放；22 项取值一致。Minor 5（1–3 → T12 开头；4 订单详情「加购物车」只弹 toast、5 登记被删「已送达」状态 → T13；ui Button 描边热区已停放）。
+- T11: complete (commits 5182756..29607f3)
+- 主会话：Q6 入账（rules.orderBlocksRulesDraft accepted，授权标注），三份 rules.md 改为已确认，AUTHORIZED_IDS 补该 id；governance 96、structure 1,286 通过，阶段 5 无待确认。commit 19cbc15。
+- T12: dispatched (base 19cbc15, implementer a5f91129d3be8ee6b, opus；先做 T11 遗留 1–3)
+- T12: implementer DONE_WITH_CONCERNS, commits 4226af4（T11 遗留）、f1718a6、5307ccd、138d4ff。干净 5307ccd：6,777 条 0 失败；checkout 导出 603 KB；提示词 66,116。疑虑：绿卡/余额切换不改金额（帧里无数字）；阴影 14→7 未对图核实；Switch 尺寸 48×24 vs 帧 43×26；头部随内容滚动；价格明细 307 vs 325；改过自写断言 4 处（未放宽）；PageNotice 加 visible；通知条文案用层名（Q9 B）。
+- T12: review dispatched (base 19cbc15, head 138d4ff)
+- T12: review — spec ✅（1 ⚠️）、Needs fixes；Important：RED 后删了「¥」14/16/700 断言且报告未提，另有 RED 后才加的地址浮层测试未提。Minor 6；疑虑判定：绿卡/余额只改变量可接受（非 P9 问题）。
+- T12: fix round 1 dispatched（resume a5f91129d3be8ee6b）：Important + Minor 1、3、5、6。
+- T12: fix round 1 实现完成，commits cb0a0d6、a4b3e1b（干净 cb0a0d6：6,777 条 0 失败）。主会话核对断言恢复与间距断言，不另派复审。
+- T12: complete (commits 19cbc15..a4b3e1b)
+- T13: dispatched (base a4b3e1b, implementer ac09ea5cf4e2539b0, opus；Q8 A 删 OrderTimeline)
+- T13: implementer DONE_WITH_CONCERNS, commits ba8d630、f84b24b、a5bb398。干净 f84b24b：6,948 条 0 失败；order-detail 导出 896 KB；阶段 5 干净；提示词 68,988。疑虑：去支付→navigate 收银台（引擎回不到默认态）；时间自洽断言改为预计送达在预约时段内；标题栏红包未做；头部白底标准标题栏 vs 帧透明模糊；角标略差；加购计数无处显示；小贴士文不对题；折叠第 7 件金额；README 86 未改。
+- T13: review dispatched (base a4b3e1b, head a5bb398)
+- T13: review — spec ✅（3 处登记偏离）、quality ✅、Approved；28 项取值一致；Minor 7（2–6 → T14 开头；1 红包/透明头部单列 → T14 表与 T16；7 热区重叠暂无影响记录）；README「86」应为 95 → T16。
+- T13: complete (commits a4b3e1b..a5bb398)
+- T14: dispatched (base a5bb398, implementer a3095c0c0b38f140d, opus；先做 T13 遗留 1–5)
+- 设计负责人已在 main 的 .env.local 写入 DEEPSEEK_API_KEY（未写 DEEPSEEK_MODEL）；主会话已不显示地复制到工作树 .env.local（600，git 忽略）。T15 可做。
+- T14: implementer DONE, commits 6bdadda（T13 遗留）、687aa5e（对照表 419 行/48 节，45 行偏差；verify FAIL 0；人工 20 行；同步 28 份 rules.md）、b8c94a8（证据）。建议修复：分类页侧栏 124 vs 85、缺选中标条、字重字号；购物车结算按钮绿 vs ddds 红渐变、商品图 72 vs 75；灵魂菜谱字重；品控溯源行高；金刚位渐变取值；商品甬道借 stepper 变量。An7YbG0EWIpL2ha3r1Wd0B 的 25 个节点未核实。
+- Ruling（建议修复清单）：对照表查出的实现与 ddds 不符属于原评审 C2 的还原范围——在整体评审修复波里一并修（实现跟 ddds），不是可选项。
+- T14: review dispatched (base a5bb398, head b8c94a8, reviewer ac6c11fd906d941d5, sonnet)
+- T15: dispatched (base b8c94a8, implementer a0d1d8ba3b7a16dd9, sonnet；模型名经 /models 查询后由进程环境传入)
+- T14: review — spec 通过（⚠️ 阶段 1–3 组件未进表）、Needs fixes；Important：verify-table 对尺寸/间距/字号「一致」行不比出处数值与解析值；cartCount 断言绕过页面点击。Minor 5。
+- Ruling（覆盖 ⚠️）：对照表范围按计划 Step 2 的清单（阶段 4–5 + 10 个 biz + 接手新增/重做）；阶段 1–3 组件已有各自阶段的验收，不纳入本表。补充说明「以现存组件为准」指删除/新增的变化，不扩大到阶段 1–3。
+- T14: fix round 1 待 T15 结束后派发（同一工作树，避免并发提交）：Important 1–2 + Minor 1–5。
+- T15: implementer 完成并提交 099965d，但三条生成全部失败（各跑 2 次、每次 3 轮，残留错误都是 E_ASSET_MISSING：模型编造图片资源名）。模型 deepseek-flash（/models 只返回 deepseek-flash 与 deepseek-v4-pro）。根因：T6 的提示词没有可用资源清单、错误回传不附可用列表。check-pages exit=0 只覆盖原有 7 页。
+- Ruling（T15 失败）：属于 T6 的实现缺陷，不是模型问题——补「T15 修复」：提示词给出可用图片清单（按目录压缩，受 80,000 上限约束）且资源错误回传附同目录可用候选，再重跑三条生成。顺序：先 T14 修复轮，再 T15 修复（同一工作树）。
+- T14: fix round 1 dispatched（resume a3095c0c0b38f140d）。
+- T14: fix round 1 实现完成，commits 08b1544、9e71e96（干净 08b1544：6,948 条 0 失败；对照表 419 行 FAIL 0，反证 11 处全判失败）。主会话接受（cartCount 测试借派生配置把角标挂成显示位置——测试手段，不改页面）。
+- T14: complete (commits a5bb398..9e71e96)
+- T15 修复: dispatched (base 9e71e96, implementer a5f245030302b34e4, opus；提示词加可用图片清单 + 资源错误回传附候选 + 重跑三条)
+- T15 修复: 完成，commits 064fadc（提示词可用图片清单 + 资源错误附候选，12 条测试先 RED）、d0d12c0（重跑证据，review.md 重写）、28234ae（干净 d0d12c0：6,962 条 0 失败）。三条生成都在第 1 轮成功（deepseek-flash），check:pages 覆盖 10 页 exit 0；2、3 部分符合。疑虑：生成页里有只弹 toast 的绑定（P9，生成侧缺口）；页面 2 用首页头部当搜索框；积分显示成「¥500积分」。
+- T15: complete (commits b8c94a8..28234ae，含 099965d 第一轮)
+- Ruling（T16 前加整修任务 T15b，分两次派发）：A＝对照表建议修复（分类页、购物车、灵魂菜谱、品控溯源、金刚位渐变出处、甬道借用变量）＋ ui Button 描边热区核对＋IngredientNutrition 说明按钮触控；B＝AI 生成补 P9（提示词规则＋check:pages/生成校验拒绝只弹 toast 的绑定并回传）＋README 计数＋导出应用第三方许可声明。理由：这些都是已知缺陷，留到 T16 之后会让终验证据失效。
+- 整修 A: dispatched (base 28234ae, implementer a860832267c2f4af2, opus)
+- 整修 A: implementer DONE, commits 85a431a（ui Button secondary 与 Stepper small 热区落空，改 inset box-shadow，9 条探针先 RED）、c46bebb（T14 建议修复 1–7，22 条计算样式断言先 RED）、0c55c3a（营养特征说明热区 44×44，例外重写并 CLI resolve）、77d4879（干净 0c55c3a：7,056 条 0 失败；首页 2211 KB；对照表 421 行 0 FAIL）。疑虑：勾选框热区与商品图重叠 2px 用 z-sticky；5 处变化小于截图容差；19 条偏差交 T16；结算禁用态与排序选中态无出处。
+- 整修 A: review dispatched (base 28234ae, head 77d4879, reviewer a07f95c181dddc21e, opus)
+- 整修 B: dispatched (base 77d4879, implementer ad1d7e26d581a511d, opus；AI 生成 P9 + README 计数 + 导出许可声明)
+- 整修 A: review — spec ✅（3 ⚠️）、Approved；Minor 5（1 侧栏选中阴影未还原、2 category-view rules.md 旧变量名 → T16 开头；3 勾选框 2px 重叠、4 Button secondary 2x 屏窄 1px、结算禁用态/排序选中态无出处 → T16 待认可清单；5 可读性记录）。
+- 整修 A: complete (commits 28234ae..77d4879)
+- 整修 B: implementer DONE_WITH_CONCERNS, commits bd4b7bb（E_TOAST_ONLY 校验 + 提示词 P9 + 可跳转页面清单）、679374d（重跑三条：都 1 轮成功、只弹 toast 0 条）、27ce848（README 86→95）、6478c33（导出页许可声明，复用文档站脚本）、e9c144b、e4bb7b0（干净 6478c33：7,074 条 0 失败）。疑虑：积分 +20 不改显示余额；跳中文页名无实际去向；apps/export 引用 apps/docs 脚本（G15）；离线兜底不绑事件。
+- Ruling（导出引用文档站脚本）：可以接受到整体评审；整体评审时决定是否把生成脚本挪到 tools/ 共用。
+- 整修 B: review dispatched (base 77d4879, head e4bb7b0, reviewer a54b796a1bdd05f56, sonnet)
+- T16: dispatched (base e4bb7b0, implementer ad45e37702958f3f8, opus；与整修 B 评审并行，评审若有 Important 再转给 T16)
+- 整修 B: review — spec ✅、Approved；Minor 5（离线兜底测试补「零 error、无 on」断言；docs 声明前后哈希；导出目录页与 README 提声明文件；声明脚本搬到 tools/ 共用；README 错误表补空数组说明）→ 整体评审修复波。建议后续警告级 W_VAR_UNREAD、W_NAVIGATE_UNKNOWN 记为待办。
+- 整修 B: complete (commits 77d4879..e4bb7b0)
+- T16: implementer DONE_WITH_CONCERNS, commits 76a3731（整修 A 遗留）、001e4c4（点击第一轮 5 类问题，先 RED）、593ad0d（click-through/check-record 脚本）、f0d0432（门禁、点击记录、验收记录 2026-10-08、README、路线图、STATUS 提案）。干净 593ad0d：7,080 条 0 失败；七页 612–2212 KB；阶段 4/5 无待确认；覆盖率 99.5- T16: implementer DONE_WITH_CONCERNS, commits 76a3731（整修 A 遗留）、001e4c4（点击第一轮 5 类问题，先 RED）、593ad0d（click-through/check-record 脚本）、f0d0432（门禁、点击记录、验收记录 2026-10-08、README、路线图、STATUS 提案）。干净 593ad0d：7,080 条 0 失败；七页 612–2212 KB；阶段 4/5 无待确认；覆盖率 99.5%；点击 7 页 15 状态 380+56 元素失败 0。疑虑：TabBar 只切选中不跳页；收藏无 aria-pressed；订单详情加购改跳转、提单页商品条可滑动（列 §8）；首页余 41 KB。
+- 主会话：T16 的评审并入整体评审（覆盖全分支），修复波处理 TabBar 跳页、收藏 aria-pressed、整修 B 的 Minor 等。
+- 整体评审 dispatched (fc29499..f0d0432，reviewer ae8feae1dffc9c6be, opus；包 review-final.diff 3.5 MB)
+- 整体评审：Needs fixes；Important：I-1 一级页 TabBar 只切选中不跳页（假交互，点击脚本误判通过）；I-2 rules.orderPagesStatesSource detail 与 T16 后实现不符；I-3 收藏无 aria-pressed。Minor 15。
+- Ruling（I-1）：navigate.to 支持取事件载荷，tabChange = set + navigate；点击脚本「只换选中态」判失败。
+- Ruling：台账与评审复制归档到 t16-final/process/，验收记录改引用归档路径（合并后可读）。
+- 整体评审修复波 dispatched（resume ad45e37702958f3f8）：I-1–I-3 + 全部 Minor + 整修 B Minor + 重跑门禁/点击/对照表/记录比对。
