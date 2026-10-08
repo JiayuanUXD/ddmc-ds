@@ -1,0 +1,34 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (93 tests | 1 failed | 91 skipped) 132ms
+     × 带 placeholder：面板里显示这段说明（<p>），不渲染 content 插槽内容 119ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > SheetTemplate：placeholder（占位说明，D-6） > 带 placeholder：面板里显示这段说明（<p>），不渲染 content 插槽内容
+AssertionError: 面板里有一段 <p> 正好是占位说明: expected undefined to be defined
+
+Failure screenshot:
+  - test/browser/__screenshots__/blocks.test.tsx/SheetTemplate-placeholder------D-6----placeholder------------p-------content------1.png
+
+ ❯ test/browser/blocks.test.tsx:178:36
+    176|     expect(marked).not.toBeNull()
+    177|     const p = [...marked!.querySelectorAll('p')].find((el) => el.textC…
+    178|     expect(p, '面板里有一段 <p> 正好是占位说明').toBeDefined()
+       |                                    ^
+    179|     expect(document.querySelector('[data-testid="slot-content"]'), 'co…
+    180|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 91 skipped (93)
+   Start at  11:38:15
+   Duration  1.53s (transform 0ms, setup 111ms, import 836ms, tests 132ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/blocks.test.tsx -t 'SheetTemplate：placeholder'
+exit=1

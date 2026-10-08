@@ -3,6 +3,7 @@
   "id": "cart",
   "title": "购物车",
   "dsVersion": "0.1.0",
+  "source": "ddds src/dev/pages/购物车.tsx",
   "template": {
     "type": "primary",
     "props": {
@@ -32,7 +33,16 @@
   },
   "vars": {
     "activeTab": "cart",
-    "cartCount": 3
+    "cartCount": 3,
+    "cartQuantities": {
+      "c1": 2,
+      "c2": 1
+    },
+    "cartCheckedIds": [
+      "c1",
+      "c2"
+    ],
+    "expiredVisible": true
   },
   "slots": {
     "content": [
@@ -41,51 +51,65 @@
         "type": "CartHeader",
         "props": {
           "$mock": "cart.header"
-        },
-        "on": {
-          "sitePress": [
-            {
-              "action": "toast",
-              "text": "切换站点暂未开放"
-            }
-          ],
-          "addMorePress": [
-            {
-              "action": "toast",
-              "text": "跳转凑单专区"
-            }
-          ]
         }
       },
       {
         "id": "cartItemGroup",
         "type": "CartItemGroup",
         "props": {
-          "$mock": "cart.itemGroup"
+          "title": {
+            "$mock": "cart.itemGroup.title"
+          },
+          "items": {
+            "$mock": "cart.itemGroup.items"
+          },
+          "quantities": {
+            "$var": "cartQuantities"
+          },
+          "checkedIds": {
+            "$var": "cartCheckedIds"
+          },
+          "expiredVisible": {
+            "$var": "expiredVisible"
+          }
         },
         "on": {
           "itemCheck": [
             {
-              "action": "toast",
-              "text": "已变更商品选中状态"
+              "action": "set",
+              "var": "cartCheckedIds",
+              "value": {
+                "$event": "checkedIds"
+              }
             }
           ],
           "itemQuantityChange": [
             {
-              "action": "toast",
-              "text": "已更新购买数量"
+              "action": "set",
+              "var": "cartQuantities",
+              "value": {
+                "$event": "quantities"
+              }
+            },
+            {
+              "action": "set",
+              "var": "cartCount",
+              "value": {
+                "$event": "totalQuantity"
+              }
             }
           ],
           "itemPress": [
             {
-              "action": "toast",
-              "text": "查看商品详情"
+              "action": "navigate",
+              "to": "product-detail"
             }
           ],
           "clearExpired": [
             {
-              "action": "toast",
-              "text": "已清空失效商品"
+              "action": "set",
+              "var": "expiredVisible",
+              "value": false
             }
           ]
         }
@@ -96,19 +120,30 @@
         "id": "cartSettleBar",
         "type": "CartSettleBar",
         "props": {
-          "$mock": "cart.settleBar"
+          "items": {
+            "$mock": "cart.itemGroup.items"
+          },
+          "quantities": {
+            "$var": "cartQuantities"
+          },
+          "checkedIds": {
+            "$var": "cartCheckedIds"
+          }
         },
         "on": {
           "checkAll": [
             {
-              "action": "toast",
-              "text": "切换全选状态"
+              "action": "set",
+              "var": "cartCheckedIds",
+              "value": {
+                "$event": "checkedIds"
+              }
             }
           ],
           "settle": [
             {
-              "action": "toast",
-              "text": "前往结算确认页"
+              "action": "navigate",
+              "to": "checkout"
             }
           ]
         }
@@ -118,23 +153,54 @@
   "states": {
     "expired": {
       "label": "含失效商品",
+      "vars": {
+        "cartCount": 2,
+        "cartQuantities": {
+          "c1": 2
+        },
+        "cartCheckedIds": [
+          "c1"
+        ]
+      },
       "patch": {
         "cartItemGroup": {
-          "$mock": "cart.itemGroupExpired"
+          "items": {
+            "$mock": "cart.itemGroupExpired.items"
+          },
+          "expiredItems": {
+            "$mock": "cart.itemGroupExpired.expiredItems"
+          }
+        },
+        "cartSettleBar": {
+          "items": {
+            "$mock": "cart.itemGroupExpired.items"
+          }
         }
       }
     },
     "empty": {
       "label": "购物车空态",
       "vars": {
-        "cartCount": 0
+        "cartCount": 0,
+        "cartQuantities": {},
+        "cartCheckedIds": []
       },
       "patch": {
         "cartItemGroup": {
-          "$mock": "cart.itemGroupEmpty"
+          "title": {
+            "$mock": "cart.itemGroupEmpty.title"
+          },
+          "items": {
+            "$mock": "cart.itemGroupEmpty.items"
+          },
+          "expiredItems": {
+            "$mock": "cart.itemGroupEmpty.expiredItems"
+          }
         },
         "cartSettleBar": {
-          "$mock": "cart.settleBarEmpty"
+          "items": {
+            "$mock": "cart.itemGroupEmpty.items"
+          }
         }
       }
     }

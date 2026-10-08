@@ -1,0 +1,105 @@
+// D-6（设计负责人 2026-09-30）：8 个占位浮层保留并标注；浮层说明不再借用业务楼层（Faq）拼装。
+// 占位浮层一律用 SheetTemplate 的 placeholder（中性说明，写明原因），插槽留空；D-6 只覆盖已有的这 8 个，不许新增（P9）。
+// 同时检查页面配置的 source（设计来源，评审 D-2、复验收重要-4）：每个页面都写了、非空，两个按 Figma 帧还原的页面写明节点 id。
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import type { BlockEntry, PageConfig } from '../src/schema.js'
+
+const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
+
+const EXPECTED = [
+  'category/allCategories',
+  'checkout/addressSelector',
+  'checkout/deliveryTime',
+  'order-detail/orderTracking',
+  'order-detail/riderContact',
+  'profile/memberBenefits',
+  'profile/memberUpgrade',
+  'profile/settingsPanel',
+]
+
+// 计划 T5 Step 3 给定的说明原文：不是选择器的浮层不许写「待选择器封装」之类的原因
+const TEXTS: Record<string, string> = {
+  'checkout/addressSelector': '占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）',
+  'checkout/deliveryTime': '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）',
+  'order-detail/riderContact': '占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）',
+  'order-detail/orderTracking': '占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）',
+  'category/allCategories': '占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）',
+  'profile/memberBenefits': '占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）',
+  'profile/settingsPanel': '占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）',
+  'profile/memberUpgrade': '占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）',
+}
+
+const PLACEHOLDER = /^占位：.+（.*D-6.*）$/
+
+const PAGE_IDS = readdirSync(PAGES_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort()
+
+function loadPage(id: string): PageConfig {
+  return JSON.parse(readFileSync(join(PAGES_DIR, id, 'page.json'), 'utf8')) as PageConfig
+}
+
+function blockTypes(slots: Record<string, BlockEntry[]>): string[] {
+  return Object.values(slots).flatMap((entries) => entries.map((e) => e.type))
+}
+
+const overlays = PAGE_IDS.flatMap((id) => Object.entries(loadPage(id).overlays ?? {}).map(([name, overlay]) => ({ key: `${id}/${name}`, overlay })))
+
+describe('占位浮层（D-6）：保留并标注，不借 Faq 拼装', () => {
+  it('扫到了 content/pages 下的全部页面与浮层（防止路径写错让守卫空转）', () => {
+    expect(PAGE_IDS).toEqual(expect.arrayContaining(['home', 'product-detail', 'category', 'cart', 'profile', 'checkout', 'order-detail']))
+    expect(overlays.map((o) => o.key)).toEqual(expect.arrayContaining(EXPECTED))
+  })
+
+  for (const { key, overlay } of overlays) {
+    it(`${key}：内容楼层里没有 Faq`, () => {
+      expect(blockTypes(overlay.slots)).not.toContain('Faq')
+    })
+
+    const placeholder = overlay.template.props?.placeholder
+    if (placeholder !== undefined) {
+      it(`${key}：placeholder 是「占位：…（…D-6…）」形式的中性说明，所有插槽为空`, () => {
+        expect(placeholder).toMatch(PLACEHOLDER)
+        for (const entries of Object.values(overlay.slots)) expect(entries).toEqual([])
+      })
+    }
+  }
+
+  it('带 placeholder 的浮层恰好是 D-6 覆盖的 8 个（不新增）', () => {
+    const withPlaceholder = overlays.filter((o) => o.overlay.template.props?.placeholder !== undefined).map((o) => o.key)
+    expect(withPlaceholder.sort()).toEqual([...EXPECTED].sort())
+  })
+
+  it('8 个浮层的说明与计划给定的原因逐字一致', () => {
+    const actual = Object.fromEntries(
+      overlays.filter((o) => EXPECTED.includes(o.key)).map((o) => [o.key, o.overlay.template.props?.placeholder]),
+    )
+    expect(actual).toEqual(TEXTS)
+  })
+
+  it('8 个浮层用的都是 SheetTemplate（template.type 为 sheet）', () => {
+    for (const o of overlays.filter((x) => EXPECTED.includes(x.key))) expect(o.overlay.template.type, o.key).toBe('sheet')
+  })
+})
+
+describe('页面配置的设计来源（source，评审 D-2、复验收重要-4）', () => {
+  for (const id of PAGE_IDS) {
+    it(`${id}：有非空 source`, () => {
+      const source = loadPage(id).source
+      expect(typeof source).toBe('string')
+      expect(source!.trim().length).toBeGreaterThan(0)
+    })
+  }
+
+  it('checkout 的 source 含提单页帧节点「25720:188895」', () => {
+    expect(loadPage('checkout').source).toContain('25720:188895')
+  })
+
+  it('order-detail 的 source 含订单详情帧节点「25708:175995」', () => {
+    expect(loadPage('order-detail').source).toContain('25708:175995')
+  })
+})

@@ -1,15 +1,16 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { loadContent } from '../src/node.js'
 import { validatePage } from '../src/core.js'
-import { loadAIContext } from '../src/ai/context.js'
-import { buildSystemPrompt, buildUserPrompt } from '../src/ai/prompt.js'
-import { generatePage, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
-import { parseArgs, writeGeneratedPage } from '../scripts/generate-page.js'
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { BLOCK_RULES_EXCERPT_LIMIT, loadAIContext, rulesExcerpt } from '../src/ai/context.js'
+import { SYSTEM_PROMPT_MAX_CHARS, buildSystemPrompt, buildUserPrompt } from '../src/ai/prompt.js'
+import { OFFLINE_KEYWORDS, generatePage, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
+import { main as generateMain, parseArgs, writeGeneratedPage } from '../scripts/generate-page.js'
+import { main as manifestMain } from '../scripts/manifest.js'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
 const CONTENT_ROOT = fileURLToPath(new URL('../../../content', import.meta.url))
@@ -351,4 +352,184 @@ describe('页面生成命令行：覆盖守卫（评审 I6）', () => {
     expect(forced.ok).toBe(true)
     expect(readFileSync(file, 'utf8')).toContain('新的购物车')
   })
+})
+
+// ── 接手 T6（D-1、复验收次要-4、评审 C1 第 2 条）──────────────────────────────
+// 全部离线：env 一律显式注入（{} 或假密钥），不读仓库 .env.local，不发任何网络请求。
+const FAKE_KEY = 'sk-test-not-a-real-key'
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+
+function captureOut() {
+  const lines: string[] = []
+  return {
+    lines,
+    out: { log: (...a: unknown[]) => lines.push(a.map(String).join(' ')), error: (...a: unknown[]) => lines.push(a.map(String).join(' ')) } as unknown as Console,
+  }
+}
+
+describe('页面生成命令行：不冒称 AI 生成（复验收次要-4）', () => {
+  it('离线时第一行以「[页面生成]」开头，全部输出不含「AI 生成」「[生成成功]」，含「未使用大模型」', async () => {
+    const { lines, out } = captureOut()
+    const code = await generateMain(['生成一个订单详情页，展示配送状态、骑手信息和订单商品清单'], out, {})
+    expect(code).toBe(0)
+    expect(lines[0]!.startsWith('[页面生成]')).toBe(true)
+    const all = lines.join('\n')
+    expect(all).not.toContain('AI 生成')
+    expect(all).not.toContain('[生成成功]')
+    expect(all).toContain('未使用大模型')
+  }, 30000)
+
+  it('有 DEEPSEEK_API_KEY、没有 DEEPSEEK_MODEL → 返回 1，输出「[配置错误]」且不含密钥', async () => {
+    const { lines, out } = captureOut()
+    const code = await generateMain(['任意页面'], out, { DEEPSEEK_API_KEY: FAKE_KEY })
+    expect(code).toBe(1)
+    const all = lines.join('\n')
+    expect(all).toContain('[配置错误]')
+    expect(all).toContain('DEEPSEEK_MODEL')
+    expect(all).not.toContain(FAKE_KEY)
+  }, 30000)
+})
+
+describe('离线兜底关键词只有一份（T15 据此选描述）', () => {
+  const EXPECTED = ['分类', '类目', '购物车', '结算清单', '我的', '个人中心', '会员', '提单', '确认订单', '西瓜', '水果', '秒杀', '抢购', '大促', '疯抢', '特惠', '金刚区', '导航', '入口']
+
+  it('OFFLINE_KEYWORDS 按集合等于离线兜底用到的 19 个词', () => {
+    expect(new Set(OFFLINE_KEYWORDS)).toEqual(new Set(EXPECTED))
+    expect(OFFLINE_KEYWORDS).toHaveLength(EXPECTED.length)
+  })
+
+  it('generator.ts 源码里不再有 req.includes(\'…\') 字面量（关键词只从常量走）', () => {
+    const src = readFileSync(fileURLToPath(new URL('../src/ai/generator.ts', import.meta.url)), 'utf8')
+    expect(src).not.toContain("req.includes('")
+  })
+
+  it('T15 的 3 条描述不含任何离线关键词', () => {
+    const t15 = [
+      '生成一个订单详情页，展示配送状态、骑手信息和订单商品清单',
+      '生成一个搜索结果页：顶部是搜索框，下面按销量排列的双列商品流',
+      '生成一个积分商城页：顶部显示积分余额和签到按钮，下面是可兑换的商品列表',
+    ]
+    for (const d of t15) for (const k of OFFLINE_KEYWORDS) expect(d.includes(k), `「${d}」含关键词「${k}」`).toBe(false)
+  })
+})
+
+describe('使用规则摘要的兜底跳过 Markdown 表格（T6 复审 Minor-1，接手 T7 先做）', () => {
+  it('一级标题后先是表格（及其前面的空行）时，取表格之后第一段正文', () => {
+    const md = [
+      '# 某楼层',
+      '',
+      '## 组件状态：draft',
+      '',
+      '治理状态记录 P3-R25',
+      '',
+      '## 视觉与实现对照',
+      '',
+      '| 属性 | 出处 |',
+      '|---|---|',
+      '| 背景 | x.tsx:1 |',
+      '',
+      '## 事件交互',
+      '',
+      '- `press`: 点击整行',
+    ].join('\n')
+    expect(rulesExcerpt(md, 'packages/blocks/src/x', BLOCK_RULES_EXCERPT_LIMIT)).toBe('- `press`: 点击整行')
+  })
+
+  it('同一节里表格后面跟着正文时取正文', () => {
+    const md = '# 标题\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n正文第一段\n'
+    expect(rulesExcerpt(md, 'x', BLOCK_RULES_EXCERPT_LIMIT)).toBe('正文第一段')
+  })
+
+  it('真实清单：没有任何楼层或组件的摘要是表格（首页 6 个楼层原来取到的是对照表表头）', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ddmc-ai-excerpt-'))
+    let context: ReturnType<typeof loadAIContext>
+    try {
+      expect(manifestMain(['--out', dir], { log: () => {}, error: () => {} })).toBe(0)
+      context = loadAIContext(dir)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+    for (const name of ['HomeHeader', 'HomeBanner', 'HomeIconGrid', 'HomeTodayFrenzy', 'HomeFeatures', 'ProductWaterfall']) {
+      const excerpt = context.blocks[name]!.rulesExcerpt
+      expect(excerpt.length, `${name} 摘要为空`).toBeGreaterThan(0)
+      expect(excerpt.trimStart().startsWith('|'), `${name} 摘要仍是表格：${excerpt.slice(0, 40)}`).toBe(false)
+    }
+    for (const [name, info] of Object.entries(context.blocks)) {
+      for (const line of info.rulesExcerpt.split('\n')) expect(/^\s*\|/.test(line), `${name} 摘要含表格行`).toBe(false)
+    }
+    for (const c of context.components) {
+      for (const line of c.rulesExcerpt.split('\n')) expect(/^\s*\|/.test(line), `${c.name} 摘要含表格行`).toBe(false)
+    }
+  }, 60000)
+})
+
+describe('生成上下文：使用规则与组件清单进系统提示词（评审 C1 第 2 条）', () => {
+  const created: string[] = []
+  const mk = (prefix: string) => {
+    const d = mkdtempSync(join(tmpdir(), prefix))
+    created.push(d)
+    return d
+  }
+  afterEach(() => {
+    for (const d of created.splice(0)) rmSync(d, { recursive: true, force: true })
+  })
+
+  it('临时清单里楼层 rules 与组件 summary 的哨兵都进了系统提示词', () => {
+    const dir = mk('ddmc-ai-ctx-')
+    const blockName = Object.values(blockContracts)[0]!.name
+    writeFileSync(
+      join(dir, 'blocks.json'),
+      JSON.stringify([{ name: blockName, source: 'packages/blocks/src/x', rules: '# 标题\n\n## 什么时候用\n用于 SENTINEL_BLOCK_RULE\n' }]),
+    )
+    writeFileSync(
+      join(dir, 'components.json'),
+      JSON.stringify([{ name: 'Button', label: '按钮', layer: 'ui', summary: 'SENTINEL_COMPONENT', source: 'packages/ui/src/button', rules: null }]),
+    )
+    const prompt = buildSystemPrompt(loadAIContext(dir))
+    expect(prompt).toContain('SENTINEL_BLOCK_RULE')
+    expect(prompt).toContain('SENTINEL_COMPONENT')
+  })
+
+  it('真实清单：系统提示词不超过 SYSTEM_PROMPT_MAX_CHARS，楼层使用规则与组件清单都在里面', () => {
+    const dir = mk('ddmc-ai-manifest-')
+    expect(manifestMain(['--out', dir], { log: () => {}, error: () => {} })).toBe(0)
+    const context = loadAIContext(dir)
+    const prompt = buildSystemPrompt(context)
+    expect(prompt.length).toBeLessThanOrEqual(SYSTEM_PROMPT_MAX_CHARS)
+
+    // 有「## 什么时候用」一节的楼层：该节第一句进了提示词
+    const firstSentenceOf = (md: string): string | undefined => {
+      const m = /^## 什么时候用\s*\n([\s\S]*?)(?=\n## |$)/m.exec(md)
+      const line = m?.[1]?.split('\n').map((l) => l.trim()).find((l) => l.length > 0)
+      if (!line) return undefined
+      const end = line.indexOf('。')
+      return end >= 0 ? line.slice(0, end + 1) : line
+    }
+    let checked = 0
+    for (const info of Object.values(blockContracts)) {
+      const md = readFileSync(join(REPO_ROOT, info.source, 'rules.md'), 'utf8')
+      const sentence = firstSentenceOf(md)
+      if (!sentence) continue
+      expect(prompt, `${info.name}「什么时候用」第一句没进提示词`).toContain(sentence)
+      checked++
+    }
+    expect(checked).toBeGreaterThan(0)
+
+    // CartItemGroup（计划点名）：rules.md 没有「什么时候用」「常见误用」两节，按兜底取一级标题后第一段；
+    // 跳过「组件状态」段（那是治理状态记录，不是使用规则）
+    const cartMd = readFileSync(join(REPO_ROOT, blockContracts.CartItemGroup!.source, 'rules.md'), 'utf8')
+    expect(firstSentenceOf(cartMd)).toBeUndefined()
+    const cartExcerpt = context.blocks.CartItemGroup!.rulesExcerpt
+    expect(cartExcerpt.length).toBeGreaterThan(0)
+    expect(cartMd).toContain(cartExcerpt.split('\n')[0]!)
+    expect(cartExcerpt).not.toContain('P3-R25')
+    expect(prompt).toContain(cartExcerpt.split('\n')[0]!)
+
+    // 组件清单：components.json 里每个组件的名字都在「可用组件」一节
+    const components = JSON.parse(readFileSync(join(dir, 'components.json'), 'utf8')) as { name: string }[]
+    expect(context.components.map((c) => c.name)).toEqual(components.map((c) => c.name))
+    const section = prompt.slice(prompt.indexOf('### 可用组件'))
+    expect(section.length).toBeGreaterThan(0)
+    for (const c of components) expect(section, `组件 ${c.name} 不在可用组件一节`).toContain(c.name)
+  }, 60000)
 })

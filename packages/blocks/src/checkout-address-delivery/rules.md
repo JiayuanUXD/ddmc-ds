@@ -16,6 +16,7 @@
 ## 2. 状态与交互
 - 点击地址区域触发 `addressPress`。
 - 点击配送时段触发 `deliveryTimePress`。
+- 页面里这两个事件打开的是占位浮层（接手 T5，设计负责人 2026-09-30 决定 D-6：浮层保留并标注）：提单页 `addressPress` 打开 `addressSelector`（选择收货地址需要地址选择器，尚未封装），`deliveryTimePress` 打开 `deliveryTime`（选择配送时段需要时间选择器，尚未封装）；面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/checkout/page.json`）。
 
 ## 3. 变量约束
 - 背景使用 `vars.color.bg.card`，边框使用 `vars.color.border.subtle`。

@@ -17,6 +17,7 @@
 - 点击头像触发 `avatarPress`。
 - 点击设置触发 `settingsPress`。
 - 点击会员卡片触发 `memberCardPress`。
+- 页面里这三个事件打开的都是占位浮层（接手 T5，D-6：浮层保留并标注；三者都没有设计来源，本原型不实现）：「我的」页 `avatarPress` 打开 `memberBenefits`（会员特权），`settingsPress` 打开 `settingsPanel`（设置），`memberCardPress` 打开 `memberUpgrade`（会员升级）；面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/profile/page.json`）。
 
 ## 3. 变量约束
 - 使用 `vars.size.avatar.md` 约束头像尺寸。

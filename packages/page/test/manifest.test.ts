@@ -1,7 +1,7 @@
 // manifest 脚本测试（任务 9，裁决 1）：用 `pnpm exec tsx` 跑真实脚本，`--out` 指向临时目录，
 // 不写进仓库的 dist-manifest/（该目录被 git 忽略，但测试仍应避免依赖/污染仓库内的产物）。
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -183,6 +183,9 @@ describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-r
 // 整个 JSON 结构的每个字符串字段，不假设只有哪几个具体字段名会中招——新字段以后加了同样受保护。
 const PROCESS_NOTE_PATTERN = /fix round|P\d+-R\d+|Task\s?\d+|阶段\s?\d+\s?任务/
 
+// 接手 T6（评审 C1 第 2 条）：条目新增的 `rules` 字段是 rules.md 全文，而本守卫自己就说「沿革记录应该写在各组件的
+// rules.md」——所以只跳过每个条目顶层的 `rules` 键（它与 rules.md 逐字相等，由下面「条目带 rules」用例钉住），
+// 其余字段照查。
 function collectProcessNoteHits(value: unknown, path: string, hits: string[]): void {
   if (typeof value === 'string') {
     if (PROCESS_NOTE_PATTERN.test(value)) hits.push(`${path}: ${value}`)
@@ -204,9 +207,35 @@ describe('manifest：components.json/blocks.json 不含内部过程记录（fina
     const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as unknown[]
     const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as unknown[]
     const hits: string[] = []
-    components.forEach((c, i) => collectProcessNoteHits(c, `components[${i}]`, hits))
-    blocksManifest.forEach((b, i) => collectProcessNoteHits(b, `blocks[${i}]`, hits))
+    const withoutRules = (entry: unknown) => {
+      const { rules: _rules, ...rest } = entry as Record<string, unknown>
+      return rest
+    }
+    components.forEach((c, i) => collectProcessNoteHits(withoutRules(c), `components[${i}]`, hits))
+    blocksManifest.forEach((b, i) => collectProcessNoteHits(withoutRules(b), `blocks[${i}]`, hits))
     expect(hits).toEqual([])
+  }, 30000)
+})
+
+// 接手 T6（评审 C1 第 2 条、总体方案 §6.4 第 2 条「AI 读取 blocks.json、components.json（含参数定义、使用规则）」）
+describe('manifest：条目带 rules（rules.md 全文）', () => {
+  it('blocks.json/components.json 每个条目都有 rules 字段（字符串或 null），内容等于对应 rules.md', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const repoRoot = resolve(packageRoot, '../..')
+    let withRules = 0
+    for (const file of ['components.json', 'blocks.json']) {
+      const entries = JSON.parse(readFileSync(join(outDir, file), 'utf8')) as Array<{ name: string; source: string; rules?: unknown }>
+      expect(entries.length).toBeGreaterThan(0)
+      for (const entry of entries) {
+        expect(entry, `${file} ${entry.name} 没有 rules 字段`).toHaveProperty('rules')
+        const rulesPath = join(repoRoot, entry.source, 'rules.md')
+        const expected = existsSync(rulesPath) ? readFileSync(rulesPath, 'utf8') : null
+        expect(entry.rules, `${file} ${entry.name} 的 rules 与 ${entry.source}/rules.md 不一致`).toBe(expected)
+        if (expected !== null) withRules++
+      }
+    }
+    expect(withRules).toBeGreaterThan(0)
   }, 30000)
 })
 
@@ -256,7 +285,10 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     expect(navBar!.tokens.map((t) => t.path)).not.toContain('color.brand.pressed')
   }, 30000)
 
-  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding、text.standard.14 只在 sheet.demos.tsx 的示例内容里出现，Sheet 骨架自己的实现不用它们）', () => {
+  // 接手 T5（D-6）：骨架实现新增了占位说明（index.tsx 的 <p className="type-standard-14 text-tertiary" style={{ padding: vars.space['15'] }}>），
+  // text.standard.14 从此是实现自己用到的变量，不再是「只在 demos 里出现」的例子；space.card.padding 仍然只在 sheet.demos.tsx 的示例内容里出现。
+  // 所以这里改为：示例专用的 space.card.padding 必须被排除，实现里真用到的三个变量必须列出（列表恰好是这三个）。
+  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding 只在 sheet.demos.tsx 的示例内容里出现），只列实现用到的（占位说明的 text.standard.14、color.text.tertiary、space.15）', () => {
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as BlockEntry[]
@@ -264,7 +296,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     expect(sheet).toBeDefined()
     const paths = sheet!.tokens.map((t) => t.path)
     expect(paths).not.toContain('space.card.padding')
-    expect(paths).not.toContain('text.standard.14')
+    expect([...paths].sort()).toEqual(['color.text.tertiary', 'space.15', 'text.standard.14'])
   }, 30000)
 
   it('components.json/blocks.json 条目带 states（契约声明的状态列表，带中文名——任务 2 需求 2）', () => {

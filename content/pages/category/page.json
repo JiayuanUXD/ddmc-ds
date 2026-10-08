@@ -3,6 +3,7 @@
   "id": "category",
   "title": "分类",
   "dsVersion": "0.1.0",
+  "source": "ddds src/dev/pages/分类页.tsx",
   "template": {
     "type": "primary",
     "props": {
@@ -33,7 +34,8 @@
   },
   "vars": {
     "activeTab": "category",
-    "cartCount": 3
+    "cartCount": 3,
+    "categoryId": "seafood"
   },
   "slots": {
     "content": [
@@ -41,7 +43,15 @@
         "id": "header",
         "type": "CategoryHeader",
         "props": {
-          "$mock": "category.header"
+          "searchPlaceholder": {
+            "$mock": "category.header.searchPlaceholder"
+          },
+          "categories": {
+            "$mock": "category.header.categories"
+          },
+          "selectedId": {
+            "$var": "categoryId"
+          }
         },
         "on": {
           "searchPress": [
@@ -58,8 +68,11 @@
           ],
           "categorySelect": [
             {
-              "action": "toast",
-              "text": "已切换一级分类"
+              "action": "set",
+              "var": "categoryId",
+              "value": {
+                "$event": "id"
+              }
             }
           ]
         }
@@ -68,34 +81,34 @@
         "id": "view",
         "type": "CategoryView",
         "props": {
-          "$mock": "category.view"
+          "categoryId": {
+            "$mock": "category.view.categoryId"
+          },
+          "subCategories": {
+            "$mock": "category.view.subCategories"
+          },
+          "subTags": {
+            "$mock": "category.view.subTags"
+          },
+          "products": {
+            "$mock": "category.view.products"
+          },
+          "activeCategoryId": {
+            "$var": "categoryId"
+          }
         },
         "on": {
-          "subCategoryChange": [
-            {
-              "action": "toast",
-              "text": "已切换二级分类"
-            }
-          ],
-          "subTagChange": [
-            {
-              "action": "toast",
-              "text": "已切换三级标签"
-            }
-          ],
-          "sortChange": [
-            {
-              "action": "toast",
-              "text": "排序已更新"
-            }
-          ],
           "productPress": [
             {
               "action": "navigate",
-              "to": "商品详情"
+              "to": "product-detail"
             }
           ],
           "cartAdd": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
             {
               "action": "toast",
               "text": "已加入购物车"
@@ -110,7 +123,15 @@
       "label": "筛选结果为空",
       "patch": {
         "view": {
-          "$mock": "category.viewEmpty"
+          "subCategories": {
+            "$mock": "category.viewEmpty.subCategories"
+          },
+          "subTags": {
+            "$mock": "category.viewEmpty.subTags"
+          },
+          "products": {
+            "$mock": "category.viewEmpty.products"
+          }
         }
       }
     }
@@ -121,23 +142,12 @@
         "type": "sheet",
         "props": {
           "title": "全部分类",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "allCategoriesFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持全部分类导航",
-                "answer": "示例页面展示全部分类入口；真实实现需要按一级分类展开二级 / 三级树。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     }
   }

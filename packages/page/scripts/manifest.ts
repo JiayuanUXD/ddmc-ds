@@ -320,6 +320,8 @@ interface ManifestEntry {
   summary: string
   /** 组件/楼层/骨架所在目录，相对仓库根（任务 2 需求 2；契约 v2 新增字段，直接搬过来） */
   source: string
+  /** `<source>/rules.md` 全文，没有这个文件时为 null（接手 T6，评审 C1 第 2 条：AI 上下文要读到使用规则） */
+  rules: string | null
   propsSchema: unknown
   variants: ContractVariant[]
   /** 回调（onPress、onChange 等），contract.props 之外单独列出（任务 2 需求 2） */
@@ -361,6 +363,12 @@ function injectTokenKindEnums(schemaNode: unknown, pathsByType: Record<string, s
   if (node.items) injectTokenKindEnums(node.items, pathsByType)
 }
 
+/** 读 `<仓库根>/<source>/rules.md`；没有这个文件返回 null。 */
+function readRules(source: string): string | null {
+  const file = join(REPO_ROOT, source, 'rules.md')
+  return existsSync(file) ? readFileSync(file, 'utf8') : null
+}
+
 function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string>, index: TokenIndex, pathsByType: Record<string, string[]>): ManifestEntry {
   const tokens = tokensUsedIn(dirIndex.get(c.name), index)
   // 结构化克隆一份，不原地修改 `c.jsonSchema`——同一个 Contract 对象在契约定义那一刻只生成一次
@@ -377,6 +385,7 @@ function manifestEntryFor(c: Contract<ZodRawShape>, dirIndex: Map<string, string
     status: c.status,
     summary: c.summary,
     source: c.source,
+    rules: readRules(c.source),
     propsSchema,
     variants: c.variants ?? [],
     callbacks: eventLikeEntries(c.callbacks),

@@ -1,0 +1,7 @@
+# 命令：pnpm lint:tokens
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t06（提交 862d86e）
+# 开始：2026-10-08 12:08:45 CST
+$ pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts
+检查了 497 个文件，没有发现写死的数值。
+# 结束：2026-10-08 12:08:47 CST
+exit=0

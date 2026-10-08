@@ -1,0 +1,1167 @@
+$ pnpm --filter @ddmc-ds/blocks exec vitest run --project browser test/browser/category-scroll.test.tsx test/browser/event-payloads.test.tsx
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/category-scroll.test.tsx (1 test | 1 failed) 147ms
+     × 8 个商品：右侧列表 scrollHeight > clientHeight；滚到底后最后一个商品卡片的下沿不低于 TabBar 顶边 146ms
+ ❯ |browser (chromium)| test/browser/event-payloads.test.tsx (197 tests | 10 failed) 36192ms
+     × 点击 CategoryHeader：「肉禽蛋」→ categorySelect 14981ms
+     × 点击 CartItemGroup：「勾选崇明生态草莓 500g 精装盒」→ itemCheck 14957ms
+     × 点击 CartItemGroup：「增加崇明生态草莓 500g 精装盒数量」→ itemQuantityChange 132ms
+     × 点击 CartSettleBar（computed）：「全选购物车所有商品」→ checkAll 89ms
+     × 点击 CouponList（member）：「立即膨胀」→ claim 140ms
+     × Enter CategoryHeader：「肉禽蛋」→ categorySelect 93ms
+     × 空格 CartItemGroup：「勾选崇明生态草莓 500g 精装盒」→ itemCheck 107ms
+     × Enter CartItemGroup：「增加崇明生态草莓 500g 精装盒数量」→ itemQuantityChange 100ms
+     × 空格 CartSettleBar（computed）：「全选购物车所有商品」→ checkAll 88ms
+     × Enter CouponList（member）：「立即膨胀」→ claim 106ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/category-scroll.test.tsx > 分类页布局：一级页骨架（scrollContent: false）里 CategoryView 右侧列表可以独立滚动 > 8 个商品：右侧列表 scrollHeight > clientHeight；滚到底后最后一个商品卡片的下沿不低于 TabBar 顶边
+AssertionError: 右侧列表的内容比可视高度高（能滚）: expected 1064 to be greater than 1064
+
+Failure screenshot:
+  - test/browser/__screenshots__/category-scroll.test.tsx/------------scrollContent--false---CategoryView------------8----------scrollHeight---clientHeight--------------------TabBar----1.png
+
+ ❯ test/browser/category-scroll.test.tsx:57:51
+     55|     const last = cards[cards.length - 1]!
+     56|     const list = scrollParentOf(last)
+     57|     expect(list.scrollHeight, '右侧列表的内容比可视高度高（能滚）').toBeGreaterThan(lis…
+       |                                                   ^
+     58|
+     59|     list.scrollTop = list.scrollHeight
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 CategoryHeader：「肉禽蛋」→ categorySelect
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 CartItemGroup：「勾选崇明生态草莓 500g 精装盒」→ itemCheck
+TimeoutError: locator.click: Timeout 14882ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('tab', { name: '肉禽蛋' })
+
+
+Failure screenshots:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------CategoryHeader--------categorySelect-1.png
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------CartItemGroup-----------500g-------itemCheck-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:225:19
+    223|     it(`点击 ${caseTitle(c)}`, async () => {
+    224|       const { contract, emit, target } = await renderCase(c)
+    225|       await target.click()
+       |                   ^
+    226|       expectEmitted(c, contract, emit)
+    227|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 CartItemGroup：「增加崇明生态草莓 500g 精装盒数量」→ itemQuantityChange
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'itemQuantityChange', …(1) ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    "itemQuantityChange",[22m
+[2m    {[22m
+[2m      "id": "c1",[22m
+[32m-     "quantities": {[90m
+[32m-       "c1": 3,[90m
+[32m-       "c2": 1,[90m
+[32m-     },[90m
+[2m      "quantity": 3,[22m
+[32m-     "totalQuantity": 4,[90m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------CartItemGroup-----------500g---------itemQuantityChange-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:192:17
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+    191|   } else {
+    192|     expect(emit).toHaveBeenCalledWith(c.event, c.payload)
+       |                 ^
+    193|     const eventDef = contract.events!.find((e) => e.name === c.event)!
+    194|     expect(eventDef.payload!.safeParse(c.payload).success, '载荷要符合契约').…
+ ❯ test/browser/event-payloads.test.tsx:226:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 CartSettleBar（computed）：「全选购物车所有商品」→ checkAll
+TypeError: Cannot read properties of undefined (reading 'props')
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------CartSettleBar-computed---------------checkAll-1.png
+
+ ❯ renderCase test/browser/event-payloads.test.tsx:181:59
+    179|   const contract = contractOf(c.block)
+    180|   const variant = c.variant ? contract.variants!.find((v) => v.name ==…
+    181|   const props = blocks[c.block]!.props.parse({ ...(variant.props ?? {}…
+       |                                                           ^
+    182|   const emit = vi.fn()
+    183|   const screen = await render(<>{blocks[c.block]!.render(props, demoBl…
+ ❯ test/browser/event-payloads.test.tsx:224:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 CouponList（member）：「立即膨胀」→ claim
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'claim', …(1) ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    "claim",[22m
+[2m    {[22m
+[32m-     "claimedIds": [[90m
+[32m-       "member-8",[90m
+[32m-     ],[90m
+[2m      "couponId": "member-8",[22m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------CouponList-member----------claim-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:192:17
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+    191|   } else {
+    192|     expect(emit).toHaveBeenCalledWith(c.event, c.payload)
+       |                 ^
+    193|     const eventDef = contract.events!.find((e) => e.name === c.event)!
+    194|     expect(eventDef.payload!.safeParse(c.payload).success, '载荷要符合契约').…
+ ❯ test/browser/event-payloads.test.tsx:226:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter CategoryHeader：「肉禽蛋」→ categorySelect
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('tab', { name: '肉禽蛋' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"CategoryHeader"[39m
+      [33mdata-ddmc-block-id[39m=[32m"CategoryHeader-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m …[36m />[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-CategoryHeader--------categorySelect-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > 空格 CartItemGroup：「勾选崇明生态草莓 500g 精装盒」→ itemCheck
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('checkbox', { name: '勾选崇明生态草莓 500g 精装盒' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"CartItemGroup"[39m
+      [33mdata-ddmc-block-id[39m=[32m"CartItemGroup-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"isolate flex flex-col"[39m
+        [33mstyle[39m=[32m"gap: var(--space-9); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-card rounded-card flex flex-col"[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-10); padding-bottom: var(--space-10);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center justify-between"[39m
+            [33mstyle[39m=[32m"padding-bottom: var(--space-8);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-header-16 text-primary"[39m
+            [36m>[39m
+              [0m自营生鲜[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center border-b border-subtle"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-9); padding-bottom: var(--space-9); gap: var(--space-8);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center "[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-9); padding-bottom: var(--space-9); gap: var(--space-8);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox-------------------CartItemGroup-----------500g-------itemCheck-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter CartItemGroup：「增加崇明生态草莓 500g 精装盒数量」→ itemQuantityChange
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'itemQuantityChange', …(1) ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    "itemQuantityChange",[22m
+[2m    {[22m
+[2m      "id": "c1",[22m
+[32m-     "quantities": {[90m
+[32m-       "c1": 3,[90m
+[32m-       "c2": 1,[90m
+[32m-     },[90m
+[2m      "quantity": 3,[22m
+[32m-     "totalQuantity": 4,[90m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-CartItemGroup-----------500g---------itemQuantityChange-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:192:17
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+    191|   } else {
+    192|     expect(emit).toHaveBeenCalledWith(c.event, c.payload)
+       |                 ^
+    193|     const eventDef = contract.events!.find((e) => e.name === c.event)!
+    194|     expect(eventDef.payload!.safeParse(c.payload).success, '载荷要符合契约').…
+ ❯ test/browser/event-payloads.test.tsx:240:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > 空格 CartSettleBar（computed）：「全选购物车所有商品」→ checkAll
+TypeError: Cannot read properties of undefined (reading 'props')
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox-------------------CartSettleBar-computed---------------checkAll-1.png
+
+ ❯ renderCase test/browser/event-payloads.test.tsx:181:59
+    179|   const contract = contractOf(c.block)
+    180|   const variant = c.variant ? contract.variants!.find((v) => v.name ==…
+    181|   const props = blocks[c.block]!.props.parse({ ...(variant.props ?? {}…
+       |                                                           ^
+    182|   const emit = vi.fn()
+    183|   const screen = await render(<>{blocks[c.block]!.render(props, demoBl…
+ ❯ test/browser/event-payloads.test.tsx:235:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter CouponList（member）：「立即膨胀」→ claim
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'claim', …(1) ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    "claim",[22m
+[2m    {[22m
+[32m-     "claimedIds": [[90m
+[32m-       "member-8",[90m
+[32m-     ],[90m
+[2m      "couponId": "member-8",[22m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-CouponList-member----------claim-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:192:17
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+    191|   } else {
+    192|     expect(emit).toHaveBeenCalledWith(c.event, c.payload)
+       |                 ^
+    193|     const eventDef = contract.events!.find((e) => e.name === c.event)!
+    194|     expect(eventDef.payload!.safeParse(c.payload).success, '载荷要符合契约').…
+ ❯ test/browser/event-payloads.test.tsx:240:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 187 passed (198)
+   Start at  12:24:04
+   Duration  37.99s (transform 0ms, setup 293ms, import 2.17s, tests 36.34s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/category-scroll.test.tsx test/browser/event-payloads.test.tsx
+exit=1
+$ pnpm --filter @ddmc-ds/page exec vitest run --project browser test/browser/cart-page.test.tsx test/browser/category-page.test.tsx test/browser/product-detail-coupons.test.tsx
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/product-detail-coupons.test.tsx (1 test | 1 failed) 1274ms
+     × 会员专享券点「立即膨胀」→ 这一张变「去使用」，另一张仍是「立即膨胀」 1273ms
+ ❯ |browser (chromium)| test/browser/category-page.test.tsx (3 tests | 3 failed) 1518ms
+     × 右侧列表滚到底后，最后一个商品卡片的下沿不低于 TabBar 顶边 154ms
+     × 点「肉禽蛋」→ 选中切过去、右侧显示「该分类下暂无商品」；点回「水产海鲜」恢复列表 162ms
+     × 点第一个商品的「加入购物车」→ TabBar 购物车角标加一 1201ms
+ ❯ |browser (chromium)| test/browser/cart-page.test.tsx (6 tests | 6 failed) 31489ms
+     × 默认：数量与 mock 一致；合计 ¥37.70、已减 ¥8.79、去结算(3)、角标 3 173ms
+     × 点「增加元气森林气泡水乳酸菌味 1瓶数量」：数量 2→3，合计 ¥46.60、已减 ¥12.69、去结算(4)，TabBar 角标 3→4 14965ms
+     × 点 c2 的勾选：aria-checked 变 false，合计只剩 c1（¥17.80、已减 ¥7.80、去结算(2)） 118ms
+     × 全选：先取消 c2 → 点全选两个都选中；再点全选 → 都不选中，「去结算」不可用 14983ms
+     × 「含失效商品」状态下点「清空失效商品」→ 失效区消失 1165ms
+     × 页面里没有 role="radio" 的勾选控件（多选用 checkbox 语义） 83ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 默认：数量与 mock 一致；合计 ¥37.70、已减 ¥8.79、去结算(3)、角标 3
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '增加元气森林气泡水乳酸菌味 1瓶数量' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"primary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 overflow-x-hidden overflow-y-auto"[39m
+          [33mstyle[39m=[32m"scrollbar-width: none; overflow-y: auto;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartHeader"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartHeader"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col bg-card"[39m
+              [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-8); padding-bottom: var(--space-8); gap: var(--space-8);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartItemGroup"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartItemGroup"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"isolate flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-9); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartSettleBar"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartSettleBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-full bg-card border-t border-subtle flex items-center justify-between"[39m
+              [33mstyle[39m=[32m"min-height: var(--size-44); padding-top: var(--space-6); padding-bottom: var(--space-6); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full shrink-0 flex-col bg-page"[39m
+            [33mdata-ddmc-component[39m=[32m"TabBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"border-top-width: var(--size-0-5); border-top-style: solid; border-top-color: var(--color-border-default);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"主导航"[39m
+              [33mclass[39m=[32m"flex w-full"[39m
+              [33mrole[39m=[32m"tablist"[39m
+              [33mstyle[39m=[32m"height: var(--size-44);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+              [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+              [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart----------------------------mock--------37-70-----8-79-----3-----3-1.png
+
+ ❯ quantityOf test/browser/cart-page.test.tsx:34:68
+     32|
+     33| function quantityOf(screen: RenderResult, title: string): string {
+     34|   const plus = screen.getByRole('button', { name: `增加${title}数量` }).el…
+       |                                                                    ^
+     35|   return plus.parentElement?.querySelector('[aria-live]')?.textContent…
+     36| }
+ ❯ test/browser/cart-page.test.tsx:46:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 点「增加元气森林气泡水乳酸菌味 1瓶数量」：数量 2→3，合计 ¥46.60、已减 ¥12.69、去结算(4)，TabBar 角标 3→4
+TimeoutError: locator.click: Timeout 14890ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '增加元气森林气泡水乳酸菌味 1瓶数量' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart-------------------------------------1--------2-3-----46-60-----12-69-----4--TabBar----3-4-1.png
+
+ ❯ test/browser/cart-page.test.tsx:57:60
+     55|   it(`点「增加${C1}数量」：数量 2→3，合计 ¥46.60、已减 ¥12.69、去结算(4)，TabBar 角标 3→4`, a…
+     56|     const screen = await renderRealPage('cart')
+     57|     await screen.getByRole('button', { name: `增加${C1}数量` }).click()
+       |                                                            ^
+     58|     await expect.poll(() => quantityOf(screen, C1)).toBe('3')
+     59|     expect(quantityOf(screen, C2)).toBe('1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 点 c2 的勾选：aria-checked 变 false，合计只剩 c1（¥17.80、已减 ¥7.80、去结算(2)）
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('checkbox', { name: '勾选海鲜捞汁（升级版本）500ml' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"primary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0 bg-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 overflow-x-hidden overflow-y-auto"[39m
+          [33mstyle[39m=[32m"scrollbar-width: none; overflow-y: auto;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartHeader"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartHeader"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col bg-card"[39m
+              [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-8); padding-bottom: var(--space-8); gap: var(--space-8);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartItemGroup"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartItemGroup"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"isolate flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-9); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CartSettleBar"[39m
+            [33mdata-ddmc-block-id[39m=[32m"cartSettleBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-full bg-card border-t border-subtle flex items-center justify-between"[39m
+              [33mstyle[39m=[32m"min-height: var(--size-44); padding-top: var(--space-6); padding-bottom: var(--space-6); padding-left: var(--space-9); padding-right: var(--space-9);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full shrink-0 flex-col bg-page"[39m
+            [33mdata-ddmc-component[39m=[32m"TabBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"border-top-width: var(--size-0-5); border-top-style: solid; border-top-color: var(--color-border-default);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"主导航"[39m
+              [33mclass[39m=[32m"flex w-full"[39m
+              [33mrole[39m=[32m"tablist"[39m
+              [33mstyle[39m=[32m"height: var(--size-44);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+              [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+              [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart-----------------------c2-----aria-checked---false------c1--17-80-----7-80-----2---1.png
+
+ ❯ test/browser/cart-page.test.tsx:70:15
+     68|     const screen = await renderRealPage('cart')
+     69|     const box = screen.getByRole('checkbox', { name: `勾选${C2}` })
+     70|     expect(box.element().getAttribute('aria-checked')).toBe('true')
+       |               ^
+     71|     await box.click()
+     72|     await expect.element(box).toHaveAttribute('aria-checked', 'false')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 全选：先取消 c2 → 点全选两个都选中；再点全选 → 都不选中，「去结算」不可用
+TimeoutError: locator.click: Timeout 14890ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('checkbox', { name: '勾选海鲜捞汁（升级版本）500ml' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart----------------------------c2---------------------------------1.png
+
+ ❯ test/browser/cart-page.test.tsx:86:13
+     84|     const c1 = screen.getByRole('checkbox', { name: `勾选${C1}` })
+     85|     const c2 = screen.getByRole('checkbox', { name: `勾选${C2}` })
+     86|     await c2.click()
+       |             ^
+     87|     await expect.element(all).toHaveAttribute('aria-checked', 'false')
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 「含失效商品」状态下点「清空失效商品」→ 失效区消失
+AssertionError: expected true to be false // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart------------------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ test/browser/cart-page.test.tsx:110:78
+    108|     expect(screen.container.textContent).toContain('失效商品 (1)')
+    109|     await screen.getByRole('button', { name: '清空失效商品' }).click()
+    110|     await expect.poll(() => screen.container.textContent?.includes('失效…
+       |                                                                              ^
+    111|     expect([...screen.container.querySelectorAll('button')].some((b) =…
+    112|   })
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/cart-page.test.tsx:110:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 页面里没有 role="radio" 的勾选控件（多选用 checkbox 语义）
+AssertionError: expected 3 to be +0 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart---------------------------role--radio------------checkbox-----1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 3[39m
+
+ ❯ test/browser/cart-page.test.tsx:116:71
+    114|   it('页面里没有 role="radio" 的勾选控件（多选用 checkbox 语义）', async () => {
+    115|     const screen = await renderRealPage('cart')
+    116|     expect(screen.container.querySelectorAll('[role="radio"]').length)…
+       |                                                                       ^
+    117|     expect(screen.container.querySelectorAll('[role="checkbox"]').leng…
+    118|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/category-page.test.tsx > 真实分类页（content/pages/category） > 右侧列表滚到底后，最后一个商品卡片的下沿不低于 TabBar 顶边
+AssertionError: expected 924 to be less than or equal to 765
+
+Failure screenshot:
+  - test/browser/__screenshots__/category-page.test.tsx/------content-pages-category--------------------------TabBar----1.png
+
+ ❯ test/browser/category-page.test.tsx:39:48
+     37|     const tabBar = screen.container.querySelector('[data-ddmc-componen…
+     38|     expect(tabBar, '前提：TabBar 渲染了').not.toBeNull()
+     39|     expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(ta…
+       |                                                ^
+     40|   })
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/category-page.test.tsx > 真实分类页（content/pages/category） > 点「肉禽蛋」→ 选中切过去、右侧显示「该分类下暂无商品」；点回「水产海鲜」恢复列表
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('tab', { name: '水产海鲜' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden"[39m
+      [33mdata-ddmc-device[39m=[32m"true"[39m
+      [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex flex-col overflow-hidden bg-page"[39m
+        [33mdata-ddmc-template[39m=[32m"primary"[39m
+        [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [33mstyle[39m=[32m"width: var(--layout-screen-width); height: var(--layout-screen-height);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"absolute inset-x-0 top-0 z-sticky pointer-events-none"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative flex w-full items-stretch"[39m
+            [33mdata-ddmc-component[39m=[32m"StatusBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"height: var(--status-bar-height);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex shrink-0 items-start"[39m
+              [33mstyle[39m=[32m"padding-top: var(--space-10);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-1 items-center justify-center gap-8"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+              [36m<svg[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 flex flex-col overflow-hidden min-h-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CategoryHeader"[39m
+            [33mdata-ddmc-block-id[39m=[32m"header"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"shrink-0 flex flex-col relative overflow-hidden"[39m
+              [33mstyle[39m=[32m"background: var(--category-header-bg-gradient); padding-top: var(--status-bar-height); padding-bottom: var(--space-3);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mdata-ddmc-block[39m=[32m"CategoryView"[39m
+            [33mdata-ddmc-block-id[39m=[32m"view"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 flex overflow-hidden bg-card"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex w-full shrink-0 flex-col bg-page"[39m
+            [33mdata-ddmc-component[39m=[32m"TabBar"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"border-top-width: var(--size-0-5); border-top-style: solid; border-top-color: var(--color-border-default);"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"主导航"[39m
+              [33mclass[39m=[32m"flex w-full"[39m
+              [33mrole[39m=[32m"tablist"[39m
+              [33mstyle[39m=[32m"height: var(--size-44);"[39m
+            [36m>[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+              [36m<button[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex w-full items-end justify-center pb-8"[39m
+              [33mdata-ddmc-component[39m=[32m"HomeIndicator"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+              [33mstyle[39m=[32m"height: var(--layout-safe-area-bottom);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/category-page.test.tsx/------content-pages-category--------------------------------------------1.png
+
+ ❯ test/browser/category-page.test.tsx:46:19
+     44|     const meat = screen.getByRole('tab', { name: '肉禽蛋' })
+     45|     const seafood = screen.getByRole('tab', { name: '水产海鲜' })
+     46|     expect(seafood.element().getAttribute('aria-selected'), '前提：初始选中「水…
+       |                   ^
+     47|     expect(meat.element().getAttribute('aria-selected')).toBe('false')
+     48|     const before = productCards(screen).length
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/category-page.test.tsx > 真实分类页（content/pages/category） > 点第一个商品的「加入购物车」→ TabBar 购物车角标加一
+AssertionError: expected '3' to be '4' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/category-page.test.tsx/------content-pages-category------------------TabBar---------1.png
+
+Expected: [32m"4"[39m
+Received: [31m"3"[39m
+
+ ❯ test/browser/category-page.test.tsx:69:47
+     67|     expect(before, '前提：角标是数字').toBeGreaterThan(0)
+     68|     await screen.getByRole('button', { name: '加入购物车' }).first().click()
+     69|     await expect.poll(() => cartBadge(screen)).toBe(String(before + 1))
+       |                                               ^
+     70|   })
+     71| })
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/category-page.test.tsx:69:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |browser (chromium)| test/browser/product-detail-coupons.test.tsx > 真实商详页（content/pages/product-detail）：领券后按钮变「去使用」 > 会员专享券点「立即膨胀」→ 这一张变「去使用」，另一张仍是「立即膨胀」
+AssertionError: expected 2 to be 1 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/product-detail-coupons.test.tsx/------content-pages-product-detail--------------------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/browser/product-detail-coupons.test.tsx:14:54
+     12|
+     13|     await expand.first().click()
+     14|     await expect.poll(() => expand.elements().length).toBe(1)
+       |                                                      ^
+     15|     expect(screen.getByRole('button', { name: '去使用' }).elements().leng…
+     16|   })
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/product-detail-coupons.test.tsx:14:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  10 failed (10)
+   Start at  12:24:43
+   Duration  33.93s (transform 0ms, setup 660ms, import 4.78s, tests 34.28s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/cart-page.test.tsx test/browser/category-page.test.tsx test/browser/product-detail-coupons.test.tsx
+exit=1
+$ pnpm --filter @ddmc-ds/ui exec vitest run --project browser -t SelectButtonOption
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui
+
+ ❯ |browser (chromium)| test/browser/components.test.tsx (301 tests | 2 failed | 296 skipped) 239ms
+     × selectionMode="multiple" 且有 onPress：可聚焦的 <button role="checkbox" aria-checked>，点击与空格都调用 onPress 102ms
+     × selectionMode="multiple" 没有 onPress：<span role="checkbox" aria-disabled="true">，不进 Tab 顺序 65ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/components.test.tsx > SelectButtonOption 交互（独立复用原子；组内每行见上面「SelectButton 交互」） > selectionMode="multiple" 且有 onPress：可聚焦的 <button role="checkbox" aria-checked>，点击与空格都调用 onPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('checkbox', { name: '勾选草莓' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<button[39m
+      [33maria-checked[39m=[32m"true"[39m
+      [33maria-label[39m=[32m"勾选草莓"[39m
+      [33mclass[39m=[32m"hit-area-min relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0"[39m
+      [33mrole[39m=[32m"radio"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"relative inline-flex h-18 w-18 shrink-0 items-center justify-center rounded-full"[39m
+        [33mstyle[39m=[32m"background-color: var(--color-brand-default);"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-12 h-icon-12 icon-inverse"[39m
+          [33mdata-ddmc-component[39m=[32m"Icon"[39m
+          [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"12"[39m
+            [33mviewBox[39m=[32m"0 0 12 12"[39m
+            [33mwidth[39m=[32m"12"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [0m
+[0m
+            [36m<path[39m
+              [33md[39m=[32m"M3 6.5L6 10L10 2"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+            [36m/>[39m
+            [0m
+[0m
+          [36m</svg>[39m
+          [0m
+[0m
+        [36m</span>[39m
+      [36m</span>[39m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/components.test.tsx/SelectButtonOption-------------------SelectButton------selectionMode--multiple-----onPress-------button-role--checkbox--aria-checked-----------onPress-1.png
+
+ ❯ test/browser/components.test.tsx:456:19
+    454|     const screen = await render(<SelectButtonOption selectionMode="mul…
+    455|     const box = screen.getByRole('checkbox', { name: '勾选草莓' })
+    456|     const el = box.element() as HTMLElement
+       |                   ^
+    457|     expect(el.tagName).toBe('BUTTON')
+    458|     expect(el.getAttribute('type')).toBe('button')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser (chromium)| test/browser/components.test.tsx > SelectButtonOption 交互（独立复用原子；组内每行见上面「SelectButton 交互」） > selectionMode="multiple" 没有 onPress：<span role="checkbox" aria-disabled="true">，不进 Tab 顺序
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('checkbox', { name: '勾选牛奶' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<button[39m
+      [33maria-checked[39m=[32m"false"[39m
+      [33maria-label[39m=[32m"勾选牛奶"[39m
+      [33mclass[39m=[32m"hit-area-min relative inline-flex h-24 w-24 shrink-0 items-center justify-center bg-transparent p-0"[39m
+      [33mrole[39m=[32m"radio"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"inline-block h-18 w-18 shrink-0 rounded-full"[39m
+        [33mstyle[39m=[32m"background-color: var(--color-bg-card); border-width: var(--size-1-5); border-style: solid; border-color: var(--select-button-unselected-stroke); box-sizing: border-box;"[39m
+      [36m/>[39m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/components.test.tsx/SelectButtonOption-------------------SelectButton------selectionMode--multiple-----onPress--span-role--checkbox--aria-disabled--true------Tab----1.png
+
+ ❯ test/browser/components.test.tsx:471:62
+    469|   it('selectionMode="multiple" 没有 onPress：<span role="checkbox" aria-d…
+    470|     const screen = await render(<SelectButtonOption selectionMode="mul…
+    471|     const el = screen.getByRole('checkbox', { name: '勾选牛奶' }).element(…
+       |                                                              ^
+    472|     expect(el.tagName).toBe('SPAN')
+    473|     expect(el.getAttribute('aria-checked')).toBe('false')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  2 failed | 3 passed | 413 skipped (418)
+   Start at  12:25:17
+   Duration  3.29s (transform 0ms, setup 2.89s, import 9.01s, tests 239ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser -t SelectButtonOption
+exit=1
+$ pnpm --filter @ddmc-ds/page exec vitest run --project unit test/no-toast-only.test.ts
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |unit| test/no-toast-only.test.ts (11 tests | 3 failed) 8ms
+     × cart：没有任何只弹 toast 的事件绑定 3ms
+     × category：没有任何只弹 toast 的事件绑定 1ms
+     × product-detail：没有任何只弹 toast 的事件绑定 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/no-toast-only.test.ts > 页面事件绑定：不许只弹 toast 冒充成功（P9、评审 C4 第 6 条） > cart：没有任何只弹 toast 的事件绑定
+AssertionError: expected [ 'cartHeader.sitePress', …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "cartHeader.sitePress",
++   "cartHeader.addMorePress",
++   "cartItemGroup.itemCheck",
++   "cartItemGroup.itemQuantityChange",
++   "cartItemGroup.itemPress",
++   "cartItemGroup.clearExpired",
++   "cartSettleBar.checkAll",
++   "cartSettleBar.settle",
++ ]
+
+ ❯ test/no-toast-only.test.ts:62:49
+     60|     } else {
+     61|       it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
+     62|         expect(toastOnlyBindings(loadPage(id))).toEqual([])
+       |                                                 ^
+     63|       })
+     64|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| test/no-toast-only.test.ts > 页面事件绑定：不许只弹 toast 冒充成功（P9、评审 C4 第 6 条） > category：没有任何只弹 toast 的事件绑定
+AssertionError: expected [ 'header.categorySelect', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "header.categorySelect",
++   "view.subCategoryChange",
++   "view.subTagChange",
++   "view.sortChange",
++   "view.cartAdd",
++ ]
+
+ ❯ test/no-toast-only.test.ts:62:49
+     60|     } else {
+     61|       it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
+     62|         expect(toastOnlyBindings(loadPage(id))).toEqual([])
+       |                                                 ^
+     63|       })
+     64|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| test/no-toast-only.test.ts > 页面事件绑定：不许只弹 toast 冒充成功（P9、评审 C4 第 6 条） > product-detail：没有任何只弹 toast 的事件绑定
+AssertionError: expected [ 'template.share', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "template.share",
++   "overlay:coupons/memberCoupons.claim",
++   "overlay:coupons/availableCoupons.claim",
++ ]
+
+ ❯ test/no-toast-only.test.ts:62:49
+     60|     } else {
+     61|       it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
+     62|         expect(toastOnlyBindings(loadPage(id))).toEqual([])
+       |                                                 ^
+     63|       })
+     64|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  12:25:21
+   Duration  106ms (transform 12ms, setup 0ms, import 18ms, tests 8ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/no-toast-only.test.ts
+exit=1

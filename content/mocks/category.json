@@ -1,7 +1,6 @@
 {
   "header": {
     "searchPlaceholder": "请输入商品名称",
-    "selectedId": "seafood",
     "categories": [
       {
         "id": "veg",
@@ -126,6 +125,7 @@
     ]
   },
   "view": {
+    "categoryId": "seafood",
     "subCategories": [
       {
         "id": "rec",

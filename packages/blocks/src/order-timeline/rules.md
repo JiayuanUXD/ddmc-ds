@@ -17,6 +17,7 @@
 ## 2. 状态与交互
 - 点击联系骑士触发 `contactRider`，传递 `{ phone }`。
 - 点击顶部状态区域触发 `statusDetailPress`。
+- 页面里这两个事件打开的是占位浮层（接手 T5，D-6：浮层保留并标注）：订单详情页 `contactRider` 打开 `riderContact`（联系配送员没有设计来源，本原型不实现），`statusDetailPress` 打开 `orderTracking`（履约轨迹需要地图组件，本原型不实现）；面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/order-detail/page.json`）。本楼层按 Q8 由接手 T13 删除，届时两个浮层改由重做后的楼层打开或按 P9 不绑定。
 
 ## 3. 变量约束
 - 背景使用 `vars.color.bg.card` 与 `vars.color.bg.brandSubtle`。

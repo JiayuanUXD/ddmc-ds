@@ -3,6 +3,7 @@
   "id": "home",
   "title": "首页",
   "dsVersion": "0.1.0",
+  "source": "ddds src/dev/pages/首页.tsx",
   "template": {
     "type": "primary",
     "props": {

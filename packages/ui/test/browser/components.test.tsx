@@ -447,6 +447,41 @@ describe('SelectButtonOption 交互（独立复用原子；组内每行见上面
     const el = screen.getByRole('radio', { name: '家' }).element()
     expectHitBoxHits(el, symmetricHitBox(el, touchMinPx()))
   })
+
+  // 接手 T7（复验收 §4 次要-6：购物车勾选是多选，不能用单选语义）：selectionMode="multiple" 渲染成 checkbox
+  it('selectionMode="multiple" 且有 onPress：可聚焦的 <button role="checkbox" aria-checked>，点击与空格都调用 onPress', async () => {
+    const onPress = vi.fn()
+    const screen = await render(<SelectButtonOption selectionMode="multiple" state="selected" aria-label="勾选草莓" onPress={onPress} />)
+    const box = screen.getByRole('checkbox', { name: '勾选草莓' })
+    const el = box.element() as HTMLElement
+    expect(el.tagName).toBe('BUTTON')
+    expect(el.getAttribute('type')).toBe('button')
+    expect(el.getAttribute('aria-checked')).toBe('true')
+    await box.click()
+    expect(onPress).toHaveBeenCalledTimes(1)
+    el.focus()
+    expect(document.activeElement).toBe(el)
+    await userEvent.keyboard(' ')
+    expect(onPress).toHaveBeenCalledTimes(2)
+    expect(screen.container.querySelector('[role="radio"]')).toBeNull()
+  })
+
+  it('selectionMode="multiple" 没有 onPress：<span role="checkbox" aria-disabled="true">，不进 Tab 顺序', async () => {
+    const screen = await render(<SelectButtonOption selectionMode="multiple" aria-label="勾选牛奶" />)
+    const el = screen.getByRole('checkbox', { name: '勾选牛奶' }).element() as HTMLElement
+    expect(el.tagName).toBe('SPAN')
+    expect(el.getAttribute('aria-checked')).toBe('false')
+    expect(el.getAttribute('aria-disabled')).toBe('true')
+    expect(el.tabIndex).toBe(-1)
+    el.focus()
+    expect(document.activeElement).not.toBe(el)
+  })
+
+  it('不传 selectionMode 默认仍是单选语义（role="radio"，行为不变）', async () => {
+    const screen = await render(<SelectButtonOption aria-label="家" onPress={() => {}} />)
+    expect(screen.getByRole('radio', { name: '家' }).element().tagName).toBe('BUTTON')
+    expect(screen.container.querySelector('[role="checkbox"]')).toBeNull()
+  })
 })
 
 describe('Switch 交互', () => {

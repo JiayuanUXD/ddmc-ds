@@ -2,12 +2,12 @@
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
-- (a) API：符合。事件 `subCategoryChange`（`{ id, name }`）、`subTagChange`（`{ tag }`）、`sortChange`（`{ sort }`）、`productPress`（`{ id, title }`）、`cartAdd`（`{ id, title, price }`）；`sort` 是英文键；
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；接手 T7 加一级分类与滚动后再更新；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `subCategoryChange`（`{ id, name }`）、`subTagChange`（`{ tag }`）、`sortChange`（`{ sort }`）、`productPress`（`{ id, title }`）、`cartAdd`（`{ id, title, price }`）；`sort` 是英文键；接手 T7 新增可选 props `categoryId`（本份数据所属的一级分类）与 `activeCategoryId`（页面当前选中的一级分类），两者都给且不相等时显示已有空态「该分类下暂无商品」（`index.tsx:62`–`:63`）；楼层定义带 `fillHeight: true`（`index.tsx:217`，见 `define.ts` 的 `BlockDef.fillHeight`），在一级页骨架 `scrollContent: false` 的内容区里吃满剩余高度；
 - (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.14（第 343–345 行）3 行；复验收逐行核对（`docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt`）：3 行都不符（例如写「`width: 85, bg: #F7F8FA`（分类页.tsx:290）」，实为 `:368` 的 `#FAFAFA`；标条写 h16 w3，实为 `:389` 的 w3 h24，复验收 §3 C2 行）；
-- (c) 示例：契约变体 1 个（default），示例 1 个（`category-view.demos.tsx:8`）；
-- (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；接手 T4 补齐五个事件的点击与键盘用例：`packages/blocks/test/browser/event-payloads.test.tsx:68`–`:78`（`subCategoryChange` `{ id: 'live', name: '活鲜' }`、`subTagChange` `{ tag: '崇明好菜' }`、`sortChange` `{ sort: 'sales' }`、`productPress` `{ id: 'p1', title: '上海崇明本地茼蒿 200g' }`、`cartAdd` `{ id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；二级分类是 `role="tab"` 的原生按钮，同样按 Enter；
-- 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）；真实页面里右侧列表能滚动（复验收 §3 I4）。
+- (c) 示例：契约变体 1 个（default），示例 1 个（`category-view.demos.tsx:8`）；接手 T7 的两个新 props 不改示例（示例不传，行为不变，截图基准不变）；
+- (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；接手 T4 补齐五个事件的点击与键盘用例：`packages/blocks/test/browser/event-payloads.test.tsx:68`–`:78`（`subCategoryChange` `{ id: 'live', name: '活鲜' }`、`subTagChange` `{ tag: '崇明好菜' }`、`sortChange` `{ sort: 'sales' }`、`productPress` `{ id: 'p1', title: '上海崇明本地茼蒿 200g' }`、`cartAdd` `{ id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；二级分类是 `role="tab"` 的原生按钮，同样按 Enter；滚动——`packages/blocks/test/browser/category-scroll.test.tsx:38`（CategoryHeader + 8 个商品放进一级页骨架，右侧列表 scrollHeight > clientHeight，滚到底后最后一个商品卡片下沿不低于 TabBar 顶边，接手 T7）；真实页面——`packages/page/test/browser/category-page.test.tsx:30`（同一滚动断言）、`:42`（切到「肉禽蛋」显示空态、切回「水产海鲜」恢复列表）、`:64`（加购后 TabBar 角标加一）；
+- 转为 stable 的条件：对照表按 ddds 逐行重做（每行可复核）（复验收 §3 I4「真实页面里右侧列表能滚动」已由接手 T7 完成）。
 
 ## 设计目标
 实现分类页的核心交互主视图：左侧二级品类纵向导航列表与右侧三级细分类目、排序切换与单列商品卡片流的双列联动。
@@ -19,6 +19,7 @@
 - `activeSubTag`: 当前激活的三级标签。
 - `sort`: 排序类型，`'default'`（综合）、`'sales'`（销量）、`'price'`（价格）。
 - `products`: 商品列表数据，使用 `ProductCard`（`layout="single-col"`）承接展示。
+- `categoryId` / `activeCategoryId`（接手 T7）: 本份数据所属的一级分类、页面当前选中的一级分类。页面只有一个一级分类的数据时（分类页 mock 只有「水产海鲜」），切到别的一级分类如实显示已有空态「该分类下暂无商品 / 换个分类看看吧」，不编造其它分类的商品。分类页把 `activeCategoryId` 与 CategoryHeader 的 `selectedId` 绑定同一个页面变量 `categoryId`。
 
 ## 交互事件
 - `subCategoryChange`: 点击二级分类项触发，载荷 `{ id, name }`。
@@ -26,6 +27,11 @@
 - `sortChange`: 切换排序触发，载荷 `{ sort }`。
 - `productPress`: 点击商品卡片进入商详，载荷 `{ id, title }`。
 - `cartAdd`: 点击加购按钮触发，载荷 `{ id, title, price }`。
+- 二级分类、三级标签、排序在不传受控值时由楼层自己维护（非受控），分类页不再给 `subCategoryChange`/`subTagChange`/`sortChange` 绑只弹 toast 的动作（P9，接手 T7）。
+
+## 布局：在一级页里独立滚动（接手 T7，评审 I4）
+
+分类页用一级页骨架 `scrollContent: false`：头部固定，内容区是等高的 `flex flex-col overflow-hidden`。楼层外包的 `data-ddmc-block` 元素原来是普通块，楼层被内容撑高、超出部分被内容区裁掉，右侧列表 `scrollHeight === clientHeight`，滚不动（复验收 `ra-cat-scroll*.mjs` 实测）。现在楼层定义带 `fillHeight: true`，外包元素是 `flex flex-1 flex-col min-h-0`，楼层根节点 `flex-1` 拿到确定高度，右侧商品列表（`flex-1 overflow-y-auto`）在剩余高度里独立滚动。
 
 ## 视觉与实现对照
 - 左侧导航栏宽度为 `vars.dimension['85']`，背景使用 `vars.color.bg.page`；选中项背景为白色卡片底，左边缘带品牌绿指示竖条。

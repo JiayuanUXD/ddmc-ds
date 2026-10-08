@@ -30,6 +30,10 @@ export const categoryProductItemSchema = z.object({
 })
 
 export const categoryViewProps = z.object({
+  /** 接手 T7（评审 C4：一级分类点了不变）：本份数据属于哪个一级分类；与 activeCategoryId 都给且不相等时，
+   * 右侧显示空态「该分类下暂无商品」（页面只有一个一级分类的数据时，切到别的一级分类如实显示空态）。 */
+  categoryId: z.string().optional().meta({ label: '本数据所属的一级分类 ID', description: '与 activeCategoryId 都给且不相等时显示空态' }),
+  activeCategoryId: z.string().optional().meta({ label: '页面当前选中的一级分类 ID', description: '通常绑定页面变量，与 CategoryHeader 的 selectedId 同一个值' }),
   subCategories: z.array(subCategoryItemSchema).meta({ label: '二级分类列表' }),
   /** 受控选中值；不传时组件自己维护选中项（CONVENTIONS §3：非受控组件不传 onChange 也能用——
    * 点二级分类真的会切换选中、真的会过滤右侧列表，不再是"只弹 toast、选中项不动"）。 */

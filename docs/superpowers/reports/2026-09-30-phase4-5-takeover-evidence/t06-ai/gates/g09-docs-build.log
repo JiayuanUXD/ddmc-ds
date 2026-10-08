@@ -1,0 +1,875 @@
+# 命令：pnpm docs:build
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t06（提交 862d86e）
+# 开始：2026-10-08 12:08:54 CST
+$ pnpm --filter @ddmc-ds/docs build
+$ vite build
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 5471 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/icon-unknown-fallback-chromium-darwin-C3WnrHJZ.png                           0.15 kB
+dist/assets/badge-dot-small-chromium-darwin-CBkFiNY4.png                                 0.17 kB
+dist/assets/badge-dot-large-chromium-darwin-C0EGl-Tw.png                                 0.20 kB
+dist/assets/home-indicator-light-chromium-darwin-ZBEDso9O.png                            0.30 kB
+dist/assets/home-indicator-dark-chromium-darwin-hHC9OXIe.png                             0.32 kB
+dist/assets/badge-count-small-chromium-darwin-BbbYP6HW.png                               0.44 kB
+dist/assets/stepper-min-reached-chromium-darwin-hTsDirew.png                             0.51 kB
+dist/assets/badge-count-large-chromium-darwin-DpWYtI4a.png                               0.57 kB
+dist/assets/switch-small-off-chromium-darwin-CxXjNAME.png                                0.64 kB
+dist/assets/pressable-disabled-chromium-darwin-B4Vb4BoB.png                              0.69 kB
+dist/assets/product-image-tag-orange-chromium-darwin-BJ7kFBFP.png                        0.69 kB
+dist/assets/product-image-tag-green-chromium-darwin-BfnrLl7V.png                         0.73 kB
+dist/assets/title-tag-trend-chromium-darwin-DXQ6x9x5.png                                 0.73 kB
+dist/assets/pressable-default-chromium-darwin-Bj4-T4sl.png                               0.74 kB
+dist/assets/stepper-default-chromium-darwin-D_cWYmvX.png                                 0.74 kB
+dist/assets/stepper-disabled-chromium-darwin-CfrEuNvA.png                                0.77 kB
+dist/assets/title-tag-frenzy-chromium-darwin-BpcJ2sqa.png                                0.77 kB
+dist/assets/tag-basic-green-chromium-darwin-CQZj8qMt.png                                 0.80 kB
+dist/assets/cart-button-default-small-chromium-darwin-BDvM2xD6.png                       0.81 kB
+dist/assets/stepper-max-reached-chromium-darwin-BsE3qYpc.png                             0.81 kB
+dist/assets/badge-count-overflow-chromium-darwin-DVUkg1v2.png                            0.83 kB
+dist/assets/price-text-tag-pink-price-chromium-darwin-DsdYXwcC.png                       0.84 kB
+dist/assets/title-tag-presale-chromium-darwin-pXU4eV2c.png                               0.84 kB
+dist/assets/badge-bordered-chromium-darwin-D0_I7i8r.png                                  0.85 kB
+dist/assets/product-image-tag-red-chromium-darwin-BVhvOMeJ.png                           0.85 kB
+dist/assets/switch-small-on-chromium-darwin-C8Z2ENi6.png                                 0.85 kB
+dist/assets/stepper-small-min-reached-chromium-darwin-DwYiMCjT.png                       0.87 kB
+dist/assets/product-image-tag-pink-chromium-darwin-D7bIK75I.png                          0.88 kB
+dist/assets/cart-button-disabled-chromium-darwin-DebaAZno.png                            0.88 kB
+dist/assets/badge-text-small-chromium-darwin-B6XJTKU3.png                                0.90 kB
+dist/assets/cart-button-default-medium-chromium-darwin-Sy_4lOsP.png                      0.92 kB
+dist/assets/product-image-tag-yellow-chromium-darwin-CvUfWFAo.png                        0.94 kB
+dist/assets/squircle-basic-chromium-darwin-BLd699SX.png                                  0.95 kB
+dist/assets/tag-outline-blue-chromium-darwin-CeeSBeLV.png                                0.96 kB
+dist/assets/tag-custom-tone-chromium-darwin-SiNnPpmu.png                                 0.96 kB
+dist/assets/product-image-tag-gray-chromium-darwin-CrYXsDLb.png                          0.96 kB
+dist/assets/tag-solid-red-chromium-darwin-y1gEhnfK.png                                   0.98 kB
+dist/assets/title-tag-new-chromium-darwin-BZK1K_2C.png                                   1.00 kB
+dist/assets/badge-text-large-chromium-darwin-D2WPFri_.png                                1.01 kB
+dist/assets/cart-button-out-of-stock-chromium-darwin-BvqsBMCQ.png                        1.02 kB
+dist/assets/switch-medium-off-chromium-darwin-Cz7n8Xz7.png                               1.05 kB
+dist/assets/cart-button-default-chromium-darwin-1s1veTII.png                             1.07 kB
+dist/assets/member-badge-one-year-chromium-darwin-BojmGW3i.png                           1.09 kB
+dist/assets/title-tag-mom-select-chromium-darwin-442fH4UJ.png                            1.10 kB
+dist/assets/stepper-small-default-chromium-darwin-D9DMsXfC.png                           1.11 kB
+dist/assets/stepper-small-disabled-chromium-darwin-BTY0zx8Q.png                          1.14 kB
+dist/assets/switch-disabled-off-chromium-darwin-9gvrdbdO.png                             1.16 kB
+dist/assets/member-badge-default-chromium-darwin-BuJ0-Ia9.png                            1.16 kB
+dist/assets/title-tag-mei-qi-lin-chromium-darwin-DkEnQdBW.png                            1.18 kB
+dist/assets/stepper-small-max-reached-chromium-darwin-C1R841tb.png                       1.18 kB
+dist/index.html                                                                          1.20 kB │ gzip:   0.76 kB
+dist/assets/title-tag-dingdong-pick-chromium-darwin-1w1cQHlw.png                         1.22 kB
+dist/assets/cart-button-with-badge-chromium-darwin-BZ8EGdC-.png                          1.25 kB
+dist/assets/cart-button-badge-overflow-chromium-darwin-BXTCBIv3.png                      1.26 kB
+dist/assets/squircle-with-content-chromium-darwin-SvA4JWUq.png                           1.28 kB
+dist/assets/pressable-with-text-chromium-darwin-Bg7Lmihx.png                             1.28 kB
+dist/assets/squircle-radius-steps-chromium-darwin-ZiAROdLm.png                           1.29 kB
+dist/assets/infinite-scroll-loading-chromium-darwin-DOKxPgPI.png                         1.35 kB
+dist/assets/switch-medium-on-chromium-darwin-BJ_m_zTu.png                                1.38 kB
+dist/assets/price-integer-chromium-darwin-Ce1nGdTR.png                                   1.39 kB
+dist/assets/switch-disabled-on-chromium-darwin-CdE_j07Q.png                              1.49 kB
+dist/assets/switch-off-chromium-darwin-BEuMYSv_.png                                      1.51 kB
+dist/assets/tag-dashed-neutral-chromium-darwin-Cr4eULWY.png                              1.51 kB
+dist/assets/title-tag-large-chromium-darwin-C9yNbCJT.png                                 1.54 kB
+dist/assets/quantity-control-min-reached-chromium-darwin-wsV0y8la.png                    1.54 kB
+dist/assets/squircle-full-chromium-darwin-1ZRo42mY.png                                   1.65 kB
+dist/assets/module-title-today-frenzy-chromium-darwin-B0XQ7fd5.png                       1.67 kB
+dist/assets/frenzy-price-tag-short-chromium-darwin-CIptkcA2.png                          1.71 kB
+dist/assets/price-text-tag-pink-price-with-original-chromium-darwin-_3-LjJT-.png         1.73 kB
+dist/assets/price-text-tag-red-text-chromium-darwin-B8-n7wIO.png                         1.73 kB
+dist/assets/button-secondary-medium-chromium-darwin-BNdj18n3.png                         1.79 kB
+dist/assets/price-text-tag-pink-text-chromium-darwin-C0-bwAMI.png                        1.79 kB
+dist/assets/quantity-control-default-chromium-darwin-BS0Li_we.png                        1.83 kB
+dist/assets/squircle-smoothing-chromium-darwin-CrnDtJ5P.png                              1.85 kB
+dist/assets/switch-on-chromium-darwin-DMEwUOIp.png                                       1.87 kB
+dist/assets/infinite-scroll-no-more-chromium-darwin-CAzKBbkz.png                         1.89 kB
+dist/assets/input-disabled-chromium-darwin-aCtdiZ2o.png                                  1.91 kB
+dist/assets/frenzy-price-tag-medium-chromium-darwin-BLrZ2IsA.png                         1.92 kB
+dist/assets/nav-bar-no-left-action-chromium-darwin-JvUxJZ1U.png                          1.95 kB
+dist/assets/tabs-two-column-chromium-darwin-dqCFk9BE.png                                 1.98 kB
+dist/assets/button-secondary-large-chromium-darwin-Bs6c-8hr.png                          2.05 kB
+dist/assets/button-primary-small-chromium-darwin-CcUJIApr.png                            2.07 kB
+dist/assets/frenzy-price-tag-long-chromium-darwin-CZhgN3_D.png                           2.08 kB
+dist/assets/button-icon-only-chromium-darwin-Fe1E6j2s.png                                2.09 kB
+dist/assets/tag-custom-gradient-chromium-darwin-DbmtxD8O.png                             2.10 kB
+dist/assets/button-primary-medium-chromium-darwin-8XRz4JI8.png                           2.14 kB
+dist/assets/tag-pill-chromium-darwin-C0yPuChm.png                                        2.14 kB
+dist/assets/quantity-control-max-reached-chromium-darwin-BVi8945y.png                    2.31 kB
+dist/assets/ingredient-badge-clean-chromium-darwin-B6_ghtEQ.png                          2.32 kB
+dist/assets/nav-bar-immersive-chromium-darwin-CPx-R5CJ.png                               2.37 kB
+dist/assets/input-controlled-chromium-darwin-BtZ0iwHr.png                                2.44 kB
+dist/assets/price-default-chromium-darwin-0ZdQt0Oc.png                                   2.46 kB
+dist/assets/icon-colors-chromium-darwin-CmFnqNX_.png                                     2.47 kB
+dist/assets/input-text-chromium-darwin-Cjy-9znV.png                                      2.53 kB
+dist/assets/cell-avatar-chromium-darwin-DabOZ4Hu.png                                     2.58 kB
+dist/assets/divider-title-recommend-chromium-darwin-D1NiWvne.png                         2.61 kB
+dist/assets/divider-title-default-chromium-darwin-S8g-HfvJ.png                           2.65 kB
+dist/assets/nav-bar-close-with-right-text-chromium-darwin-DlsVVRZI.png                   2.65 kB
+dist/assets/status-bar-light-chromium-darwin-BiUlEobd.png                                2.72 kB
+dist/assets/input-search-chromium-darwin-Bv3hzbyL.png                                    2.81 kB
+dist/assets/button-default-chromium-darwin-YTItBBnv.png                                  2.81 kB
+dist/assets/tag-basic-chromium-darwin-BSi7JvTC.png                                       2.84 kB
+dist/assets/status-bar-dark-chromium-darwin-C9Mwk7e6.png                                 2.91 kB
+dist/assets/notification-closable-chromium-darwin-XjiPLwPG.png                           2.99 kB
+dist/assets/icon-basic-chromium-darwin-BPT1gteB.png                                      3.04 kB
+dist/assets/tabs-three-column-chromium-darwin-BC7Scl8J.png                               3.10 kB
+dist/assets/icon-sizes-chromium-darwin-Cn-oIxiG.png                                      3.13 kB
+dist/assets/swiper-single-chromium-darwin-n4CBqoxv.png                                   3.21 kB
+dist/assets/segmented-filter-default-chromium-darwin-B_JsFpOx.png                        3.23 kB
+dist/assets/segmented-filter-descending-chromium-darwin-BHSeeMeH.png                     3.29 kB
+dist/assets/segmented-filter-ascending-chromium-darwin-CFYEGUwe.png                      3.30 kB
+dist/assets/segmented-filter-selected-sortable-default-chromium-darwin-CgBX_0bd.png      3.31 kB
+dist/assets/notice-bar-important-chromium-darwin-BkQW-Sy2.png                            3.32 kB
+dist/assets/notification-important-icon-chromium-darwin-BZRLCqg3.png                     3.32 kB
+dist/assets/swiper-default-chromium-darwin-BwKmso03.png                                  3.49 kB
+dist/assets/button-with-icons-chromium-darwin-BBGhram1.png                               3.65 kB
+dist/assets/notification-default-chromium-darwin-BYI8n3EQ.png                            3.68 kB
+dist/assets/notification-important-tag-chromium-darwin-Dv08ZiQQ.png                      3.73 kB
+dist/assets/home-banner-default-chromium-darwin-Z6eTgdRF.png                             3.78 kB
+dist/assets/tag-sizes-chromium-darwin-Di-m9Kz9.png                                       3.78 kB
+dist/assets/tabs-four-column-chromium-darwin-Dp2n7QrY.png                                3.80 kB
+dist/assets/text-area-disabled-chromium-darwin-DCjYjsgo.png                              3.97 kB
+dist/assets/nav-bar-standard-chromium-darwin-DeWylGI3.png                                3.99 kB
+dist/assets/tag-frenzy-price-BxvK8hat.svg                                                4.14 kB │ gzip:   1.45 kB
+dist/assets/notice-bar-general-icon-chromium-darwin-BdS7YBpj.png                         4.17 kB
+dist/assets/product-image-tag-overview-chromium-darwin-C-aOsxty.png                      4.17 kB
+dist/assets/welfare-inner-CLAVi1Xo.svg                                                   4.39 kB │ gzip:   1.91 kB
+dist/assets/notification-no-callback-chromium-darwin-D2_U21uT.png                        4.62 kB
+dist/assets/toast-basic-chromium-darwin-B5uuQdCW.png                                     4.67 kB
+dist/assets/select-button-unselected-chromium-darwin-CDDKARaT.png                        4.69 kB
+dist/assets/shield-outer-border-nFEjIslQ.svg                                             4.84 kB │ gzip:   1.49 kB
+dist/assets/select-button-group-disabled-chromium-darwin-D9g9WcLS.png                    4.88 kB
+dist/assets/select-button-selected-chromium-darwin-DQK-vVv_.png                          4.91 kB
+dist/assets/notification-general-tag-chromium-darwin-Co1kj4oZ.png                        4.91 kB
+dist/assets/select-button-green-card-chromium-darwin-DZ-iBxZ_.png                        4.92 kB
+dist/assets/price-text-tag-overview-chromium-darwin-RMWQDnKR.png                         4.93 kB
+dist/assets/select-button-disabled-chromium-darwin-DfCoxjFa.png                          4.93 kB
+dist/assets/price-with-extra-chromium-darwin-B7enSpBy.png                                5.11 kB
+dist/assets/frenzy-price-tag-overview-chromium-darwin-Hgnj0ydJ.png                       5.20 kB
+dist/assets/tag-variants-chromium-darwin-Cfa0X9VQ.png                                    5.37 kB
+dist/assets/text-area-default-chromium-darwin-Cs0_MrMv.png                               5.40 kB
+dist/assets/ai-circle-CY5D-1DP.svg                                                       5.63 kB │ gzip:   1.64 kB
+dist/assets/title-tag-all-types-chromium-darwin-C68cT8Eu.png                             5.66 kB
+dist/assets/notice-bar-general-chromium-darwin-zmiNZdU4.png                              5.66 kB
+dist/assets/button-primary-xlarge-chromium-darwin-i4FzuaW0.png                           5.71 kB
+dist/assets/mine-default-CjjlD6Gn.svg                                                    5.87 kB │ gzip:   2.11 kB
+dist/assets/tabs-vertical-chromium-darwin-DYJRI5ql.png                                   6.20 kB
+dist/assets/checkout-pay-bar-disabled-chromium-darwin-AuPew2Nl.png                       6.27 kB
+dist/assets/shield-mask-C4wtgcuB.svg                                                     6.27 kB │ gzip:   2.44 kB
+dist/assets/cart-settle-bar-empty-chromium-darwin-BxvkAVYI.png                           6.29 kB
+dist/assets/location-bar-default-chromium-darwin-qpxmcZmp.png                            6.34 kB
+dist/assets/image-viewer-single-chromium-darwin-D4JdksIf.png                             6.43 kB
+dist/assets/cart-sel-body-BdGL4izf.svg                                                   6.45 kB │ gzip:   2.23 kB
+dist/assets/tab-bar-no-home-indicator-chromium-darwin-C87fIns3.png                       6.51 kB
+dist/assets/cart-default-BlgivpPo.svg                                                    6.52 kB │ gzip:   2.25 kB
+dist/assets/title-tag-with-title-chromium-darwin--POeJOP7.png                            6.55 kB
+dist/assets/icon-points-sm-D9VgTmhD.svg                                                  6.67 kB │ gzip:   2.10 kB
+dist/assets/icon-points-md-8bE_i0WT.svg                                                  6.67 kB │ gzip:   2.11 kB
+dist/assets/icon-welfare-DVGXJb61.svg                                                    6.69 kB │ gzip:   2.10 kB
+dist/assets/icon-points-CJ5PVkVb.svg                                                     6.70 kB │ gzip:   2.11 kB
+dist/assets/tab-bar-selected-mine-chromium-darwin-DXeNCNEU.png                           6.83 kB
+dist/assets/tab-bar-default-chromium-darwin-CvK3jHLG.png                                 6.83 kB
+dist/assets/image-viewer-multi-chromium-darwin-D9AuOcyB.png                              7.06 kB
+dist/assets/tab-bar-with-badge-chromium-darwin-DTNSIIFY.png                              7.12 kB
+dist/assets/text-area-controlled-chromium-darwin-KfgjN6ui.png                            7.42 kB
+dist/assets/ai-3W96Odlr.svg                                                              7.45 kB │ gzip:   2.40 kB
+dist/assets/notice-bar-green-card-chromium-darwin-xZAGphjH.png                           7.49 kB
+dist/assets/免费领绿卡-fUUcLhOR.png                                                           7.52 kB
+dist/assets/评价头像-OJRWCPZk.png                                                            7.61 kB
+dist/assets/cell-with-trailing-info-chromium-darwin-CKQcUANV.png                         7.81 kB
+dist/assets/logo-CEoGwZeN.svg                                                            7.99 kB │ gzip:   3.44 kB
+dist/assets/notice-bar-no-callbacks-chromium-darwin-BskdTBTS.png                         8.07 kB
+dist/assets/checkout-pay-bar-default-chromium-darwin-B7j9TxcG.png                        8.60 kB
+dist/assets/绿卡会员logo-CjHqYjWS.svg                                                        8.62 kB │ gzip:   2.24 kB
+dist/assets/评价图1-BatEWFTO.jpg                                                            8.69 kB
+dist/assets/cart-header-free-chromium-darwin-Ba3kx-3C.png                                8.76 kB
+dist/assets/expand-arrow-BOSfvQTL.svg                                                    8.92 kB │ gzip:   3.30 kB
+dist/assets/cell-switch-chromium-darwin-BYV0IzYJ.png                                     9.02 kB
+dist/assets/福利中心-CUp1bkoV.png                                                            9.02 kB
+dist/assets/product-card-three-col-chromium-darwin-zpX8UZYE.png                          9.10 kB
+dist/assets/product-card-new-user-chromium-darwin-DlMnD3Bt.png                           9.13 kB
+dist/assets/ai-circle-CY09uwnu.svg                                                       9.14 kB │ gzip:   2.45 kB
+dist/assets/cell-default-chromium-darwin-Cl2lEAle.png                                    9.18 kB
+dist/assets/location-bar-long-address-chromium-darwin-BBzgqxud.png                       9.27 kB
+dist/assets/cart-settle-bar-default-chromium-darwin-k5b3FctN.png                         9.33 kB
+dist/assets/评价图3-BsoDIXfp.jpg                                                            9.36 kB
+dist/assets/cell-button-chromium-darwin-Bo9JLmEO.png                                     9.45 kB
+dist/assets/tab-bar-ddds-six-tab-chromium-darwin-Bob6Jx8t.png                            9.58 kB
+dist/assets/menu-default-chromium-darwin-BDKjVnjt.png                                    9.63 kB
+dist/assets/tab-bar-ddds-with-ai-slot-chromium-darwin-CzWrSK0W.png                       9.67 kB
+dist/assets/邀友领好礼-OX7swkBw.png                                                           9.74 kB
+dist/assets/cell-select-button-chromium-darwin-DY_RjMU5.png                              9.84 kB
+dist/assets/dialog-multi-actions-chromium-darwin-B9lvUlKT.png                            9.85 kB
+dist/assets/product-card-swimlane-chromium-darwin-BsZ9zF9b.png                           9.93 kB
+dist/assets/checkout-address-delivery-empty-address-chromium-darwin-B0yDS_UE.png        10.17 kB
+dist/assets/search-bar-without-ai-chromium-darwin-BYQ_DkAU.png                          10.17 kB
+dist/assets/select-button-with-tag-chromium-darwin-CF5LcRjN.png                         10.32 kB
+dist/assets/叮咚果园-BCcN2N16.png                                                           10.36 kB
+dist/assets/叮咚鱼塘-Ca3QfkmS.png                                                           10.76 kB
+dist/assets/dialog-input-chromium-darwin-MCcqxRIQ.png                                   10.99 kB
+dist/assets/评价图2-DYboIhJJ.jpg                                                           11.22 kB
+dist/assets/add-to-cart-bar-out-of-stock-chromium-darwin-DeHbmk23.png                   11.88 kB
+dist/assets/product-card-out-of-stock-chromium-darwin-Bsrv10PQ.png                      11.88 kB
+dist/assets/order-item-corridor-default-chromium-darwin-vTthTejE.png                    12.05 kB
+dist/assets/评价图4--6pMVx8b.jpg                                                           12.06 kB
+dist/assets/dialog-feedback-chromium-darwin-Cl47LNEc.png                                12.09 kB
+dist/assets/template-sheet-max85-chromium-darwin-ElegxYVM.png                           12.32 kB
+dist/assets/profile-order-belt-empty-badge-chromium-darwin-BBgOtYl8.png                 12.63 kB
+dist/assets/template-sheet-auto-chromium-darwin-DTE3INzB.png                            12.69 kB
+dist/assets/subcard-free-delivery-CKFlpbkq.png                                          12.81 kB
+dist/assets/button-disabled-chromium-darwin-DjXp4z6T.png                                12.82 kB
+dist/assets/profile-order-belt-default-chromium-darwin-DSnO1dgV.png                     12.90 kB
+dist/assets/dialog-confirm-chromium-darwin-DSvPS7QT.png                                 12.93 kB
+dist/assets/search-bar-default-chromium-darwin-Cfj5pWQ6.png                             13.02 kB
+dist/assets/order-item-corridor-more-items-chromium-darwin-Bz7AgU_D.png                 13.05 kB
+dist/assets/免费领绿卡-CJzsbZH7.svg                                                          13.17 kB │ gzip:   2.20 kB
+dist/assets/order-action-bar-pending-pay-chromium-darwin-CkvzpK8j.png                   13.45 kB
+dist/assets/mind-belt-default-chromium-darwin-DbatqZJB.png                              13.55 kB
+dist/assets/叮咚果园-w_7r-hZZ.svg                                                           13.66 kB │ gzip:   3.10 kB
+dist/assets/sheet-auto-chromium-darwin-DF_sp-jb.png                                     13.79 kB
+dist/assets/button-primary-xlarge-fullwidth-chromium-darwin-DIEk3De5.png                13.80 kB
+dist/assets/price-estimate-default-chromium-darwin-Bt5SwXZZ.png                         13.99 kB
+dist/assets/logo-text-DQrQA5um.svg                                                      14.38 kB │ gzip:   5.88 kB
+dist/assets/cart-header-default-chromium-darwin-BBGhtqNm.png                            14.50 kB
+dist/assets/profile-header-regular-chromium-darwin-rZtZbCaa.png                         14.63 kB
+dist/assets/add-to-cart-bar-empty-cart-chromium-darwin-CuvqedRJ.png                     15.34 kB
+dist/assets/select-button-with-subtitle-chromium-darwin-CUnj1BQt.png                    15.46 kB
+dist/assets/add-to-cart-bar-favorited-chromium-darwin-BaPZ4Q2G.png                      15.52 kB
+dist/assets/add-to-cart-bar-default-chromium-darwin-59xyWVkJ.png                        15.69 kB
+dist/assets/叮咚鱼塘-BwI3ELYk.svg                                                           15.85 kB │ gzip:   3.20 kB
+dist/assets/product-card-default-chromium-darwin-BvNyzn6b.png                           15.97 kB
+dist/assets/price-estimate-multi-chromium-darwin-BZcKjfP3.png                           16.33 kB
+dist/assets/profile-header-default-chromium-darwin-yzxsY6qS.png                         16.48 kB
+dist/assets/product-summary-minimal-chromium-darwin-BqvcvE9r.png                        16.74 kB
+dist/assets/coupon-card-regular-claim-chromium-darwin-Cu27i8li.png                      17.02 kB
+dist/assets/promo-bar-default-chromium-darwin-D6pbrAlX.png                              17.28 kB
+dist/assets/order-timeline-completed-chromium-darwin-B1yyIp4k.png                       17.64 kB
+dist/assets/avatar-7SUdpUGd.png                                                         17.67 kB
+dist/assets/order-action-bar-pending-sort-chromium-darwin-DC2_Y_aM.png                  17.95 kB
+dist/assets/template-primary-mine-chromium-darwin-BkTPhp30.png                          18.21 kB
+dist/assets/product-card-double-col-chromium-darwin-D4XPj2QV.png                        18.91 kB
+dist/assets/checkout-address-delivery-default-chromium-darwin-C1ZVDPp9.png              19.55 kB
+dist/assets/profile-service-grid-default-chromium-darwin-BJ8pgeA0.png                   19.61 kB
+dist/assets/template-sheet-placeholder-chromium-darwin-CJZJpiFg.png                     19.99 kB
+dist/assets/order-action-bar-in-transit-chromium-darwin-BA7ImYCq.png                    20.46 kB
+dist/assets/eat-default-DH5-tzwB.svg                                                    20.55 kB │ gzip:   6.21 kB
+dist/assets/coupon-card-regular-use-chromium-darwin-DKzJrNFo.png                        20.66 kB
+dist/assets/template-primary-cart-chromium-darwin-BPGZAJHs.png                          20.84 kB
+dist/assets/template-primary-category-chromium-darwin-BLb8ghhP.png                      20.85 kB
+dist/assets/keyboard-symbol-chromium-darwin-DwLnZT_l.png                                20.96 kB
+dist/assets/乳品烘焙-B_-UqmJ0.png                                                           20.97 kB
+dist/assets/icon-grid-default-chromium-darwin-i_5khl3O.png                              21.08 kB
+dist/assets/菜谱-rQhJjLLK.svg                                                             21.08 kB │ gzip:   6.35 kB
+dist/assets/keyboard-upper-chromium-darwin-DPQ1Itrv.png                                 21.29 kB
+dist/assets/icon-grid-with-indicator-chromium-darwin-HAEI-_2S.png                       21.35 kB
+dist/assets/coupon-card-member-use-chromium-darwin-myPE8cf4.png                         21.43 kB
+dist/assets/coupon-card-member-expanded-chromium-darwin-DG2MtF0M.png                    21.43 kB
+dist/assets/template-primary-home-chromium-darwin-BT8HWqD0.png                          21.53 kB
+dist/assets/keyboard-lower-chromium-darwin-BBJvpXKF.png                                 21.55 kB
+dist/assets/service-bar-default-chromium-darwin-CsFJ7Zcq.png                            21.92 kB
+dist/preview.html                                                                       22.00 kB │ gzip:   3.67 kB
+dist/assets/cart-item-group-with-expired-chromium-darwin-BeD3bklU.png                   22.05 kB
+dist/assets/dialog-stacked-chromium-darwin-dYdYcbIj.png                                 22.49 kB
+dist/assets/个护清洁-CAog9sHU.png                                                           22.61 kB
+dist/assets/promo-activities-default-chromium-darwin-BT5WKpC_.png                       23.04 kB
+dist/assets/酒水饮料-DO3qfn__.png                                                           23.55 kB
+dist/assets/coupon-list-available-chromium-darwin-V5Q8_nJd.png                          23.66 kB
+dist/assets/order-timeline-delivering-chromium-darwin-DBDnO9G6.png                      23.91 kB
+dist/assets/order-item-default-chromium-darwin-BWuyUbCy.png                             23.94 kB
+dist/assets/product-waterfall-default-chromium-darwin-DzUxQRm4.png                      24.02 kB
+dist/assets/coupon-list-member-chromium-darwin-DXZaQovQ.png                             24.43 kB
+dist/assets/product-card-single-col-chromium-darwin-DlmR8qjs.png                        24.82 kB
+dist/assets/cart-item-group-default-chromium-darwin-BW1UDOAh.png                        24.98 kB
+dist/assets/粮油调味-Cmbxxm83.png                                                           25.09 kB
+dist/assets/火锅到家-fyKPcpCh.png                                                           25.25 kB
+dist/assets/faq-default-chromium-darwin-Cb35apac.png                                    25.46 kB
+dist/assets/home-icon-grid-default-chromium-darwin-CgyeQQp7.png                         25.84 kB
+dist/assets/乳品烘焙-C4n28N9u.png                                                           26.37 kB
+dist/assets/熟食卤味-CV6ImI1d.png                                                           26.63 kB
+dist/assets/蔬菜豆制品-uTE660-5.png                                                          26.66 kB
+dist/assets/水果鲜花-CowYwA9n.png                                                           26.73 kB
+dist/assets/速食冻品-Cby9TkwR.png                                                           26.94 kB
+dist/assets/水产海鲜-CcFvIvRx.png                                                           27.23 kB
+dist/assets/快手菜-CtMDC9ZK.png                                                            27.49 kB
+dist/assets/肉禽蛋-CXV23Y67.png                                                            27.68 kB
+dist/assets/product-info-list-default-chromium-darwin-D5Wb3WAV.png                      28.32 kB
+dist/assets/个护清洁-Dm5yWJcO.png                                                           28.46 kB
+dist/assets/酒水饮料-40mUWSVK.png                                                           30.44 kB
+dist/assets/today-frenzy-default-chromium-darwin-DfeRuWzR.png                           31.44 kB
+dist/assets/home-today-frenzy-default-chromium-darwin-BibYj8iC.png                      31.70 kB
+dist/assets/flip-card-CWrI2xpk.svg                                                      31.74 kB │ gzip:  23.85 kB
+dist/assets/home-features-default-chromium-darwin-BYa5bXPG.png                          32.13 kB
+dist/assets/profile-header-black-gold-chromium-darwin-Cen9dQ7g.png                      32.22 kB
+dist/assets/粮油调味-BU0l5U-F.png                                                           32.25 kB
+dist/assets/火锅到家-BCdEjSW1.png                                                           32.30 kB
+dist/assets/dingdong-features-default-chromium-darwin-DtDa7ZUp.png                      32.38 kB
+dist/assets/product-thumb-Bqv2HJRz.png                                                  32.76 kB
+dist/assets/熟食卤味-DnHpOo-b.png                                                           33.69 kB
+dist/assets/水果鲜花-a3ckO-hn.png                                                           33.98 kB
+dist/assets/蔬菜豆制品-z5qvkJHi.png                                                          34.26 kB
+dist/assets/水产海鲜-000arIZn.png                                                           34.56 kB
+dist/assets/速食冻品-D0lyKCWP.png                                                           35.09 kB
+dist/assets/快手菜-CvgVw1p1.png                                                            35.29 kB
+dist/assets/肉禽蛋-BkPa2NbV.png                                                            36.38 kB
+dist/assets/category-view-default-chromium-darwin-CPh_gzEn.png                          37.11 kB
+dist/assets/quality-traceability-default-chromium-darwin-CdoNHi4v.png                   37.24 kB
+dist/third-party-notices.txt                                                            38.01 kB │ gzip:   4.17 kB
+dist/assets/home-header-default-chromium-darwin-CYMqDst0.png                            41.05 kB
+dist/assets/rich-text-detail-default-chromium-darwin-DVreW5G6.png                       42.50 kB
+dist/assets/member-card-bottom-DnZFJwUy.png                                             45.59 kB
+dist/assets/soul-recipe-default-chromium-darwin-DPXO3h-6.png                            47.98 kB
+dist/assets/ingredient-nutrition-default-chromium-darwin-DvkVyHZq.png                   50.54 kB
+dist/assets/菜谱封面-萝卜炖牛腩-TrOJkMTg.jpg                                                     54.22 kB
+dist/assets/菜谱封面-法式萝卜-BxQr2x3x.jpg                                                      55.91 kB
+dist/assets/category-header-default-chromium-darwin-amAI7six.png                        56.74 kB
+dist/assets/dialog-scrollable-chromium-darwin-S44F1Io0.png                              57.91 kB
+dist/assets/subcard-delivery-D8FBeJDv.png                                               59.00 kB
+dist/assets/order-item-long-list-chromium-darwin-l2wO7VtS.png                           62.42 kB
+dist/assets/图文详情-长图-H97BuQPL.jpg                                                        69.91 kB
+dist/assets/radish-main-yN7THfiy.jpg                                                    70.32 kB
+dist/assets/product-summary-default-chromium-darwin-DMnuVedl.png                        74.91 kB
+dist/assets/review-area-default-chromium-darwin-k2tAiR3j.png                            91.64 kB
+dist/assets/sheet-max85-chromium-darwin-Cz85mGW3.png                                    98.98 kB
+dist/assets/product-expired-rDHyYoQD.png                                               102.27 kB
+dist/assets/banner-DaNs4f1l.png                                                        132.32 kB
+dist/assets/product-lettuce-CYgc-Er_.png                                               172.25 kB
+dist/assets/车厘子01-1-DQKREcPU.png                                                       177.65 kB
+dist/assets/苦瓜-D14P-ILw.png                                                            206.46 kB
+dist/assets/车厘子01-C8MLDMz7.png                                                         213.50 kB
+dist/assets/01-C6xSw1sQ.png                                                            214.46 kB
+dist/assets/01-CNcYON2b.png                                                            218.65 kB
+dist/assets/南瓜-D3NLwSbq.png                                                            238.87 kB
+dist/assets/product-gallery-minimal-chromium-darwin-DCusxIMf.png                       242.91 kB
+dist/assets/product-gallery-default-chromium-darwin-BBQHrx5z.png                       245.43 kB
+dist/assets/桃子-D4n4DStj.png                                                            258.66 kB
+dist/assets/橘子-B1o03n5T.png                                                            261.44 kB
+dist/assets/山竹-BctNsRS5.png                                                            273.83 kB
+dist/assets/01-BK2ZPzkx.png                                                            279.71 kB
+dist/assets/甘蓝-DxE9dtjG.png                                                            285.24 kB
+dist/assets/mask-group-C7lFJFZ5.png                                                    287.42 kB
+dist/assets/4-JYxeXxq_.png                                                             299.39 kB
+dist/assets/02-BT6ZKUV7.png                                                            304.52 kB
+dist/assets/洋葱-C83CAJUH.png                                                            306.77 kB
+dist/assets/西兰花-HvWGz_gT.png                                                           317.22 kB
+dist/assets/02-BcyYICLO.png                                                            319.59 kB
+dist/assets/template-secondary-standard-chromium-darwin-o2cm-IgL.png                   322.65 kB
+dist/assets/template-secondary-none-chromium-darwin-CA5yHi-f.png                       324.32 kB
+dist/assets/product-eggs-q4AlwO-k.png                                                  326.12 kB
+dist/assets/template-secondary-default-chromium-darwin-MX3ysyzr.png                    326.13 kB
+dist/assets/product-yuanqi-7tvBXCrO.png                                                329.16 kB
+dist/assets/03-YJkgNf9h.png                                                            330.12 kB
+dist/assets/洋葱-1-DHHhWlzh.png                                                          358.00 kB
+dist/assets/04-C61tmVYw.png                                                            361.20 kB
+dist/assets/1-Bun8SAAD.png                                                             380.57 kB
+dist/assets/bg-dsuSpIiE.png                                                            414.81 kB
+dist/assets/03-4-CDfIfn.png                                                            458.25 kB
+dist/assets/01-D6kOLZj-.png                                                            471.09 kB
+dist/assets/product-haoxian-BT86F0Gv.png                                               771.14 kB
+dist/assets/product-xiaocong-BBZ_F6Hj.png                                              928.21 kB
+dist/assets/tab-img-5-s5YtmkHO.png                                                     952.15 kB
+dist/assets/白萝卜主图-tO_KDO-o.jpg                                                         971.31 kB
+dist/assets/product-free-veg-BzIitcUb.png                                            1,823.08 kB
+dist/assets/hero-bg-CeFO4DJ1.png                                                     2,351.62 kB
+dist/assets/tab-img-3-jpt3SMDU.png                                                   2,524.28 kB
+dist/assets/tab-img-4-BS45mar7.png                                                   4,561.28 kB
+dist/assets/tab-img-2-Q13-HLMj.png                                                   5,887.56 kB
+dist/assets/tab-img-1-BFdwFTay.png                                                   5,922.86 kB
+dist/assets/infinite-scroll-D8xUKhrX.css                                                 0.26 kB │ gzip:   0.17 kB
+dist/assets/mask-D9OZn9WM.css                                                            0.27 kB │ gzip:   0.16 kB
+dist/assets/image-viewer-C8B3EJWI.css                                                    1.54 kB │ gzip:   0.51 kB
+dist/assets/toast-BZrp4ou5.css                                                           1.58 kB │ gzip:   0.61 kB
+dist/assets/Sheet-Detsj22K.css                                                           2.07 kB │ gzip:   0.60 kB
+dist/assets/es-Cpm4sYMw.css                                                              2.26 kB │ gzip:   0.83 kB
+dist/assets/swiper-D9nuJlOV.css                                                          2.96 kB │ gzip:   0.73 kB
+dist/assets/TokensPage-UeAyhmOv.css                                                      3.51 kB │ gzip:   0.96 kB
+dist/assets/docs-4LqN_osi.css                                                           83.23 kB │ gzip:  20.87 kB
+dist/assets/cell.meta-Bk1Pumm-.js                                                        0.05 kB │ gzip:   0.07 kB
+dist/assets/menu.meta-flX5GS0L.js                                                        0.05 kB │ gzip:   0.07 kB
+dist/assets/tabs.meta-CCG-48z4.js                                                        0.05 kB │ gzip:   0.07 kB
+dist/assets/badge.meta-Bj8clLAq.js                                                       0.05 kB │ gzip:   0.07 kB
+dist/assets/input.meta-Cf2-HUka.js                                                       0.05 kB │ gzip:   0.07 kB
+dist/assets/price.meta-HpOhWAku.js                                                       0.05 kB │ gzip:   0.07 kB
+dist/assets/sheet.meta-BQnSgHBH.js                                                       0.05 kB │ gzip:   0.07 kB
+dist/assets/toast.meta-D_XR6vU1.js                                                       0.05 kB │ gzip:   0.07 kB
+dist/assets/button.meta-DcFFdnzM.js                                                      0.05 kB │ gzip:   0.07 kB
+dist/assets/dialog.meta-D5tOSWzC.js                                                      0.05 kB │ gzip:   0.07 kB
+dist/assets/nav-bar.meta-Cw66wupa.js                                                     0.05 kB │ gzip:   0.07 kB
+dist/assets/swiper.meta-BghCVVFw.js                                                      0.05 kB │ gzip:   0.07 kB
+dist/assets/switch.meta-DrQwuxFW.js                                                      0.05 kB │ gzip:   0.07 kB
+dist/assets/tab-bar.meta-Br8Qjv3b.js                                                     0.05 kB │ gzip:   0.07 kB
+dist/assets/stepper.meta-CkoZWEKj.js                                                     0.05 kB │ gzip:   0.07 kB
+dist/assets/icon-grid.meta-BT-4NKNj.js                                                   0.05 kB │ gzip:   0.07 kB
+dist/assets/keyboard.meta-DV5lhPjW.js                                                    0.05 kB │ gzip:   0.07 kB
+dist/assets/mind-belt.meta-TBY-p9a5.js                                                   0.05 kB │ gzip:   0.07 kB
+dist/assets/squircle.meta-HdDdQnZQ.js                                                    0.05 kB │ gzip:   0.07 kB
+dist/assets/text-area.meta-mnFezfhw.js                                                   0.05 kB │ gzip:   0.07 kB
+dist/assets/title-tag.meta-D3i9MXgF.js                                                   0.05 kB │ gzip:   0.07 kB
+dist/assets/notice-bar.meta-XbBcHi8f.js                                                  0.05 kB │ gzip:   0.07 kB
+dist/assets/pressable.meta-Da_tKzqw.js                                                   0.05 kB │ gzip:   0.07 kB
+dist/assets/search-bar.meta-9Wkh6Glb.js                                                  0.05 kB │ gzip:   0.07 kB
+dist/assets/status-bar.meta-BTeOBKDY.js                                                  0.05 kB │ gzip:   0.07 kB
+dist/assets/cart-button.meta-CPB1Uxch.js                                                 0.05 kB │ gzip:   0.07 kB
+dist/assets/coupon-card.meta-COfW07H5.js                                                 0.05 kB │ gzip:   0.07 kB
+dist/assets/image-viewer.meta-W2J5j_O1.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/location-bar.meta-VD-mndB-.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/member-badge.meta-CS6CAdvV.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/module-title.meta-BMZrti0d.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/product-card.meta-DLK-qLO3.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/today-frenzy.meta-BEViUKii.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/add-to-cart-bar.meta-BalrmhJ8.js                                             0.05 kB │ gzip:   0.07 kB
+dist/assets/divider-title.meta-CkDvE4rc.js                                               0.05 kB │ gzip:   0.07 kB
+dist/assets/notification.meta-D8gQKufW.js                                                0.05 kB │ gzip:   0.07 kB
+dist/assets/price-text-tag.meta--FiVPCO5.js                                              0.05 kB │ gzip:   0.07 kB
+dist/assets/select-button.meta-B3gPt2rr.js                                               0.05 kB │ gzip:   0.07 kB
+dist/assets/home-indicator.meta-CTzB9cjM.js                                              0.06 kB │ gzip:   0.08 kB
+dist/assets/frenzy-price-tag.meta-CbVSK9LC.js                                            0.06 kB │ gzip:   0.08 kB
+dist/assets/infinite-scroll.meta-DXUKdqR8.js                                             0.06 kB │ gzip:   0.08 kB
+dist/assets/ingredient-badge.meta-9EAblS0q.js                                            0.06 kB │ gzip:   0.08 kB
+dist/assets/product-image-tag.meta-BxQ3pM1K.js                                           0.06 kB │ gzip:   0.08 kB
+dist/assets/product-info-list.meta-DADZfdCR.js                                           0.06 kB │ gzip:   0.08 kB
+dist/assets/quantity-control.meta-EzdQBQh6.js                                            0.06 kB │ gzip:   0.08 kB
+dist/assets/segmented-filter.meta-BapbwZcH.js                                            0.06 kB │ gzip:   0.08 kB
+dist/assets/dingdong-features.meta-CQwnJ70k.js                                           0.06 kB │ gzip:   0.08 kB
+dist/assets/registry-AnescTTE.js                                                         0.06 kB │ gzip:   0.08 kB
+dist/assets/module-title.demos-BthYxClE.js                                               0.10 kB │ gzip:   0.11 kB
+dist/assets/icon-name-_yjGiKeB.js                                                        0.12 kB │ gzip:   0.14 kB
+dist/assets/toast.demos-5jBea4La.js                                                      0.13 kB │ gzip:   0.13 kB
+dist/assets/useLatest-oyJGH-8y.js                                                        0.13 kB │ gzip:   0.13 kB
+dist/assets/keyboard.demos-CAEGgrjB.js                                                   0.13 kB │ gzip:   0.10 kB
+dist/assets/divider-title.demos-CMz2QwYx.js                                              0.14 kB │ gzip:   0.14 kB
+dist/assets/menu.demos-DM0dhmFa.js                                                       0.14 kB │ gzip:   0.13 kB
+dist/assets/ingredient-badge.demos-DnohWTJx.js                                           0.14 kB │ gzip:   0.12 kB
+dist/assets/useIsomorphicLayoutEffect-B1nBIFUG.js                                        0.15 kB │ gzip:   0.15 kB
+dist/assets/infinite-scroll.demos-Ci5RYG7F.js                                            0.16 kB │ gzip:   0.12 kB
+dist/assets/es-Ry6TT5Vl.js                                                               0.16 kB │ gzip:   0.13 kB
+dist/assets/price.demos-CL4T_bDW.js                                                      0.19 kB │ gzip:   0.14 kB
+dist/assets/member-badge.demos-epL1UEU3.js                                               0.19 kB │ gzip:   0.12 kB
+dist/assets/mind-belt.demos-CTWJWVIU.js                                                  0.19 kB │ gzip:   0.18 kB
+dist/assets/useUnmount-Ber0jb2p.js                                                       0.21 kB │ gzip:   0.18 kB
+dist/assets/home-banner.demos-CWXA_D8z.js                                                0.21 kB │ gzip:   0.19 kB
+dist/assets/home-header.demos-DLoKxG9T.js                                                0.21 kB │ gzip:   0.20 kB
+dist/assets/bound-BxZTdh5K.js                                                            0.24 kB │ gzip:   0.16 kB
+dist/assets/module-title.demos-CW0ZRSPT.js                                               0.25 kB │ gzip:   0.22 kB
+dist/assets/bottom-action-bar.demos-DDJiQZwt.js                                          0.25 kB │ gzip:   0.16 kB
+dist/assets/quantity-control.demos-DKLyKOlC.js                                           0.26 kB │ gzip:   0.14 kB
+dist/assets/quality-traceability.demos-DhIAxdO5.js                                       0.26 kB │ gzip:   0.25 kB
+dist/assets/add-to-cart-bar.demos-DmLL2QD5.js                                            0.27 kB │ gzip:   0.15 kB
+dist/assets/image-viewer.demos-DH7AUb-6.js                                               0.31 kB │ gzip:   0.17 kB
+dist/assets/frenzy-price-tag.demos-C1lgLDK7.js                                           0.32 kB │ gzip:   0.18 kB
+dist/assets/ingredient-badge.demos-CVIbAQTr.js                                           0.33 kB │ gzip:   0.25 kB
+dist/assets/faq.demos-DdP1uQem.js                                                        0.34 kB │ gzip:   0.32 kB
+dist/assets/get-scroll-parent-CVIetuv_.js                                                0.34 kB │ gzip:   0.27 kB
+dist/assets/status-bar.demos-BTVDvofo.js                                                 0.35 kB │ gzip:   0.16 kB
+dist/assets/home-indicator.demos-CpFB6VT0.js                                             0.36 kB │ gzip:   0.16 kB
+dist/assets/layered-image-VFPJdR0z.js                                                    0.38 kB │ gzip:   0.26 kB
+dist/assets/mind-belt.demos-D2ClvFMV.js                                                  0.39 kB │ gzip:   0.32 kB
+dist/assets/product-gallery.demos-CSJYcnUJ.js                                            0.40 kB │ gzip:   0.27 kB
+dist/assets/bottom-action-bar.demos-Cef7Aru-.js                                          0.40 kB │ gzip:   0.29 kB
+dist/assets/icon-grid.demos-CFfp9rKq.js                                                  0.41 kB │ gzip:   0.23 kB
+dist/assets/demo-BiPgcGv6.js                                                             0.43 kB │ gzip:   0.31 kB
+dist/assets/member-badge.demos-CF47WkrK.js                                               0.43 kB │ gzip:   0.28 kB
+dist/assets/service-bar.demos-BpoaTuoX.js                                                0.45 kB │ gzip:   0.33 kB
+dist/assets/text-area.demos-DHjzap16.js                                                  0.45 kB │ gzip:   0.29 kB
+dist/assets/promo-activities.demos-LomFDiej.js                                           0.46 kB │ gzip:   0.34 kB
+dist/assets/swiper.demos-C6Rq0a8Y.js                                                     0.47 kB │ gzip:   0.23 kB
+dist/assets/price.demos-DONzFiuD.js                                                      0.47 kB │ gzip:   0.34 kB
+dist/assets/cart-button.demos-BlRoJE-3.js                                                0.47 kB │ gzip:   0.19 kB
+dist/assets/checkout-pay-bar.demos-BcPTgBBN.js                                           0.47 kB │ gzip:   0.26 kB
+dist/assets/cart-settle-bar.demos-D-ftqeVN.js                                            0.48 kB │ gzip:   0.26 kB
+dist/assets/input.demos-CaqGcQF5.js                                                      0.50 kB │ gzip:   0.29 kB
+dist/assets/bottom-action-bar-BihhfxH7.js                                                0.50 kB │ gzip:   0.31 kB
+dist/assets/segmented-filter.demos-wQujo40X.js                                           0.51 kB │ gzip:   0.18 kB
+dist/assets/category-header.demos-DFyECsUC.js                                            0.52 kB │ gzip:   0.34 kB
+dist/assets/service-bar.demos-Dc2Tanh8.js                                                0.52 kB │ gzip:   0.39 kB
+dist/assets/location-bar.demos-DiPFyO4x.js                                               0.53 kB │ gzip:   0.31 kB
+dist/assets/pressable.demos-5MP9bXFR.js                                                  0.53 kB │ gzip:   0.25 kB
+dist/assets/quantity-control.demos-h3cCsdcx.js                                           0.53 kB │ gzip:   0.34 kB
+dist/assets/search-bar.demos-NRVTF1sp.js                                                 0.53 kB │ gzip:   0.29 kB
+dist/assets/tag.meta-BV0KIlYN.js                                                         0.56 kB │ gzip:   0.46 kB
+dist/assets/HomeIndicator-D_IarxTe.js                                                    0.57 kB │ gzip:   0.37 kB
+dist/assets/badge.demos-DvpDl6lK.js                                                      0.57 kB │ gzip:   0.25 kB
+dist/assets/home-features.demos-DhQ99PIR.js                                              0.57 kB │ gzip:   0.29 kB
+dist/assets/nav-bar.demos-1dWBDZE8.js                                                    0.58 kB │ gzip:   0.33 kB
+dist/assets/add-to-cart-bar.demos-B826KnIZ.js                                            0.58 kB │ gzip:   0.36 kB
+dist/assets/promo-bar.demos-CJ_i5lFn.js                                                  0.59 kB │ gzip:   0.36 kB
+dist/assets/interopRequireDefault-BAn43SdX.js                                            0.59 kB │ gzip:   0.27 kB
+dist/assets/home-today-frenzy.demos-D2F-FZSb.js                                          0.59 kB │ gzip:   0.37 kB
+dist/assets/checkout-address-delivery.demos-wzm48LUb.js                                  0.60 kB │ gzip:   0.36 kB
+dist/assets/price-text-tag.demos-BOijfyHH.js                                             0.60 kB │ gzip:   0.27 kB
+dist/assets/secondary.demos-D0cIHNBC.js                                                  0.60 kB │ gzip:   0.22 kB
+dist/assets/icon.contract-CwR8AFtE.js                                                    0.60 kB │ gzip:   0.47 kB
+dist/assets/Pressable-CJK14888.js                                                        0.60 kB │ gzip:   0.31 kB
+dist/assets/dingdong-features.demos-B-c5kquq.js                                          0.60 kB │ gzip:   0.35 kB
+dist/assets/promo-bar.demos-BEJXY7Ih.js                                                  0.61 kB │ gzip:   0.42 kB
+dist/assets/icon.demos-D9NRUkFO.js                                                       0.62 kB │ gzip:   0.29 kB
+dist/assets/mind-belt.contract-90ARzCgT.js                                               0.63 kB │ gzip:   0.48 kB
+dist/assets/cart-header.demos-CVdwNgyZ.js                                                0.65 kB │ gzip:   0.36 kB
+dist/assets/notice-bar.demos-DmIr1bjx.js                                                 0.65 kB │ gzip:   0.41 kB
+dist/assets/frenzy-price-tag.demos-rldcCwp7.js                                           0.65 kB │ gzip:   0.38 kB
+dist/assets/stepper.demos-BLKrjpoY.js                                                    0.66 kB │ gzip:   0.19 kB
+dist/assets/product-info-list.demos-20J1WDSj.js                                          0.67 kB │ gzip:   0.42 kB
+dist/assets/switch.demos-CpgN5C5L.js                                                     0.67 kB │ gzip:   0.20 kB
+dist/assets/soul-recipe.demos-jtQKjxol.js                                                0.68 kB │ gzip:   0.45 kB
+dist/assets/home-icon-grid.demos-DYJP-Zvc.js                                             0.68 kB │ gzip:   0.35 kB
+dist/assets/dingdong-features.demos-BRpQ08hq.js                                          0.71 kB │ gzip:   0.48 kB
+dist/assets/order-action-bar.demos-BsbCP5Fh.js                                           0.71 kB │ gzip:   0.41 kB
+dist/assets/squircle.contract-CeRSegiU.js                                                0.72 kB │ gzip:   0.52 kB
+dist/assets/home-indicator.contract-BLGNfuvB.js                                          0.72 kB │ gzip:   0.48 kB
+dist/assets/notification.demos-CA0rMNFl.js                                               0.73 kB │ gzip:   0.44 kB
+dist/assets/product-waterfall.demos-FrqJxj6o.js                                          0.74 kB │ gzip:   0.42 kB
+dist/assets/profile-service-grid.demos-C0uMq-Sd.js                                       0.74 kB │ gzip:   0.44 kB
+dist/assets/status-bar.demos-Cgkjqnpd.js                                                 0.75 kB │ gzip:   0.33 kB
+dist/assets/price-estimate.demos-758WxoiC.js                                             0.75 kB │ gzip:   0.37 kB
+dist/assets/search-bar.demos-B5Zm_ELm.js                                                 0.75 kB │ gzip:   0.44 kB
+dist/assets/sheet.demos-CnAo5KZu.js                                                      0.76 kB │ gzip:   0.42 kB
+dist/assets/product-info-list.demos-B4eUJAdA.js                                          0.77 kB │ gzip:   0.54 kB
+dist/assets/title-tag.demos-DkcK8y7C.js                                                  0.78 kB │ gzip:   0.36 kB
+dist/assets/ingredient-badge.contract-BrXYzcyp.js                                        0.78 kB │ gzip:   0.53 kB
+dist/assets/home-indicator.demos-U2PWnLAL.js                                             0.78 kB │ gzip:   0.35 kB
+dist/assets/toast.contract-DgD2VRsd.js                                                   0.79 kB │ gzip:   0.59 kB
+dist/assets/member-badge.contract-DZw8-fff.js                                            0.80 kB │ gzip:   0.55 kB
+dist/assets/location-bar.demos-DzeFaLKl.js                                               0.81 kB │ gzip:   0.51 kB
+dist/assets/rich-text-detail.demos-wF6gapvL.js                                           0.81 kB │ gzip:   0.45 kB
+dist/assets/frenzy-price-tag.contract-DsUkNENC.js                                        0.83 kB │ gzip:   0.58 kB
+dist/assets/product-image-tag.demos-DiXXg8TK.js                                          0.83 kB │ gzip:   0.29 kB
+dist/assets/status-bar.contract-DmkPInrl.js                                              0.85 kB │ gzip:   0.56 kB
+dist/assets/today-frenzy.demos-CchSWAKc.js                                               0.86 kB │ gzip:   0.60 kB
+dist/assets/pressable.demos-ChPpBFFz.js                                                  0.86 kB │ gzip:   0.44 kB
+dist/assets/home-banner.contract-DlRjaXf1.js                                             0.88 kB │ gzip:   0.61 kB
+dist/assets/today-frenzy.demos-69B8Z4Q7.js                                               0.88 kB │ gzip:   0.48 kB
+dist/assets/module-title.contract-v93cU1VK.js                                            0.89 kB │ gzip:   0.63 kB
+dist/assets/coupon-list.demos-CZE0CF4k.js                                                0.90 kB │ gzip:   0.44 kB
+dist/assets/Price-lETz_HkG.js                                                            0.91 kB │ gzip:   0.42 kB
+dist/assets/define-Brn4Ky7U.js                                                           0.92 kB │ gzip:   0.48 kB
+dist/assets/home-banner.demos-KkEH_f89.js                                                0.92 kB │ gzip:   0.59 kB
+dist/assets/GuidePage-BD3iKle9.js                                                        0.92 kB │ gzip:   0.56 kB
+dist/assets/nav-bar.demos-iuNPF8HV.js                                                    0.94 kB │ gzip:   0.57 kB
+dist/assets/infinite-scroll.contract-DrX35GIa.js                                         0.95 kB │ gzip:   0.63 kB
+dist/assets/divider-title.contract-Dz5G4ELH.js                                           0.96 kB │ gzip:   0.66 kB
+dist/assets/price-text-tag.demos-Dt802XeE.js                                             0.96 kB │ gzip:   0.47 kB
+dist/assets/quality-traceability.contract-CE7ov2S4.js                                    0.96 kB │ gzip:   0.67 kB
+dist/assets/select-button.demos-dylkToXG.js                                              0.98 kB │ gzip:   0.37 kB
+dist/assets/cart-button.demos-9fHv1hY2.js                                                0.98 kB │ gzip:   0.49 kB
+dist/assets/usePreviewLoadSlot-CB-GU6rP.js                                               0.98 kB │ gzip:   0.56 kB
+dist/assets/review-area.demos-C6cJemlS.js                                                0.98 kB │ gzip:   0.62 kB
+dist/assets/token-values-BxYt0AOW.js                                                     0.98 kB │ gzip:   0.41 kB
+dist/assets/ingredient-nutrition.demos-CobHjGDV.js                                       0.99 kB │ gzip:   0.57 kB
+dist/assets/home-features.demos-CsdGCqr-.js                                              0.99 kB │ gzip:   0.59 kB
+dist/assets/price.contract-DkXlD444.js                                                   0.99 kB │ gzip:   0.64 kB
+dist/assets/rules-DhWGhSqz.js                                                            1.00 kB │ gzip:   0.70 kB
+dist/assets/tabs.demos-YFfyQqKC.js                                                       1.01 kB │ gzip:   0.34 kB
+dist/assets/rules-CNzQfceL.js                                                            1.02 kB │ gzip:   0.69 kB
+dist/assets/icon.demos-BIAMCi-h.js                                                       1.03 kB │ gzip:   0.53 kB
+dist/assets/squircle.demos-CwDIkd84.js                                                   1.03 kB │ gzip:   0.34 kB
+dist/assets/button.demos-C_WNtWPn.js                                                     1.03 kB │ gzip:   0.42 kB
+dist/assets/sheet.demos-BTW-ing0.js                                                      1.04 kB │ gzip:   0.38 kB
+dist/assets/home-header.demos-hr7XNtOm.js                                                1.04 kB │ gzip:   0.66 kB
+dist/assets/sheet.demos-CZEQpQY6.js                                                      1.06 kB │ gzip:   0.61 kB
+dist/assets/faq.contract-DW5OFvo5.js                                                     1.07 kB │ gzip:   0.79 kB
+dist/assets/roving-focus-BMk7jpvH.js                                                     1.07 kB │ gzip:   0.57 kB
+dist/assets/input.demos-DO34RHVf.js                                                      1.10 kB │ gzip:   0.62 kB
+dist/assets/pressable.contract-CV8dbkBE.js                                               1.10 kB │ gzip:   0.71 kB
+dist/assets/switch.demos-CSBlKtX5.js                                                     1.11 kB │ gzip:   0.36 kB
+dist/assets/tabs.demos-Topz3Z_l.js                                                       1.11 kB │ gzip:   0.45 kB
+dist/assets/category-view.demos-BuFm0EyE.js                                              1.14 kB │ gzip:   0.62 kB
+dist/assets/profile-order-belt.demos-y7K15vm7.js                                         1.14 kB │ gzip:   0.39 kB
+dist/assets/rules-EtBWI4ge.js                                                            1.17 kB │ gzip:   0.76 kB
+dist/assets/render-imperatively-CQgw4tvM.js                                              1.18 kB │ gzip:   0.58 kB
+dist/assets/keyboard.contract-d0CBNHRY.js                                                1.18 kB │ gzip:   0.74 kB
+dist/assets/home-header.contract-jOqekYtw.js                                             1.18 kB │ gzip:   0.75 kB
+dist/assets/home-today-frenzy.demos-DaH8WRUQ.js                                          1.20 kB │ gzip:   0.69 kB
+dist/assets/search-bar.contract-0xtBDir2.js                                              1.20 kB │ gzip:   0.68 kB
+dist/assets/rules-C9d85HOn.js                                                            1.20 kB │ gzip:   0.86 kB
+dist/assets/product-summary.demos-suQcFe46.js                                            1.20 kB │ gzip:   0.78 kB
+dist/assets/product-summary.demos-D_T3B_uH.js                                            1.21 kB │ gzip:   0.70 kB
+dist/assets/order-timeline.demos-DAEdXUiD.js                                             1.22 kB │ gzip:   0.53 kB
+dist/assets/checkout-pay-bar.contract-DlzE_jbF.js                                        1.22 kB │ gzip:   0.70 kB
+dist/assets/bottom-action-bar.contract-DusB_5-w.js                                       1.23 kB │ gzip:   0.74 kB
+dist/assets/profile-header.demos-mmzEHNJe.js                                             1.24 kB │ gzip:   0.56 kB
+dist/assets/with-default-props-9QSSRsvE.js                                               1.25 kB │ gzip:   0.65 kB
+dist/assets/tag.demos-NmOfZtYR.js                                                        1.26 kB │ gzip:   0.52 kB
+dist/assets/badge.demos-yEdJvb7J.js                                                      1.27 kB │ gzip:   0.59 kB
+dist/assets/FrenzyPriceTag-RBxf_Xz2.js                                                   1.30 kB │ gzip:   0.67 kB
+dist/assets/home-icon-grid.demos-q4nymYr4.js                                             1.32 kB │ gzip:   0.76 kB
+dist/assets/icon-grid.demos-DyXFAMEg.js                                                  1.32 kB │ gzip:   0.66 kB
+dist/assets/home-features.contract-CHCW3vkm.js                                           1.34 kB │ gzip:   0.79 kB
+dist/assets/Input-B-_n11A8.js                                                            1.34 kB │ gzip:   0.80 kB
+dist/assets/coupon-list.demos-C6KuEPOe.js                                                1.35 kB │ gzip:   0.75 kB
+dist/assets/promo-activities.contract-BfEcZegq.js                                        1.35 kB │ gzip:   0.82 kB
+dist/assets/cart-settle-bar.contract-DIIlyadF.js                                         1.36 kB │ gzip:   0.78 kB
+dist/assets/cart-item-group.demos-DwT2QE9w.js                                            1.37 kB │ gzip:   0.52 kB
+dist/assets/title-tag.demos-BQ09xij8.js                                                  1.38 kB │ gzip:   0.65 kB
+dist/assets/title-tag.contract-D4pHE85M.js                                               1.38 kB │ gzip:   0.78 kB
+dist/assets/tab-bar.demos-DQi_ohiQ.js                                                    1.39 kB │ gzip:   0.46 kB
+dist/assets/checkout-address-delivery.contract--Mf15NIB.js                               1.41 kB │ gzip:   0.78 kB
+dist/assets/PriceTextTag-C64LBc1W.js                                                     1.42 kB │ gzip:   0.69 kB
+dist/assets/sheet.contract-BmXNEblD.js                                                   1.43 kB │ gzip:   0.90 kB
+dist/assets/overlay-focus-BjAEjjt7.js                                                    1.44 kB │ gzip:   0.71 kB
+dist/assets/cell.demos-CIWeO_kZ.js                                                       1.45 kB │ gzip:   0.65 kB
+dist/assets/rich-text-detail.demos-DMydCrqR.js                                           1.47 kB │ gzip:   0.96 kB
+dist/assets/product-image-tag.contract-DY4TcHLJ.js                                       1.47 kB │ gzip:   0.85 kB
+dist/assets/coupon-card.demos-CMIZjHHK.js                                                1.50 kB │ gzip:   0.46 kB
+dist/assets/sheet.contract-Br9QCIV3.js                                                   1.50 kB │ gzip:   0.98 kB
+dist/assets/TitleTag-Do9cSAkQ.js                                                         1.52 kB │ gzip:   0.74 kB
+dist/assets/rules-BWgc5c54.js                                                            1.52 kB │ gzip:   0.96 kB
+dist/assets/squircle.demos-Bi4PnjGq.js                                                   1.53 kB │ gzip:   0.62 kB
+dist/assets/price-text-tag.contract-vWY8wW6k.js                                          1.53 kB │ gzip:   0.79 kB
+dist/assets/order-item.contract-BgUqcUVi.js                                              1.54 kB │ gzip:   0.87 kB
+dist/assets/category-header.contract-BrMWdJyp.js                                         1.55 kB │ gzip:   0.84 kB
+dist/assets/PagePreview-C0ohZuVW.js                                                      1.56 kB │ gzip:   0.79 kB
+dist/assets/dingdong-features.contract-Hka9x1o2.js                                       1.56 kB │ gzip:   0.89 kB
+dist/assets/order-item-corridor.demos-DCAdF6ME.js                                        1.58 kB │ gzip:   0.51 kB
+dist/assets/service-bar.contract-C_l_SAob.js                                             1.58 kB │ gzip:   0.92 kB
+dist/assets/Button-D8S4_Tab.js                                                           1.58 kB │ gzip:   0.86 kB
+dist/assets/primary.demos-DqLb-m-X.js                                                    1.59 kB │ gzip:   0.51 kB
+dist/assets/profile-service-grid.contract-DFIr4xAP.js                                    1.59 kB │ gzip:   0.86 kB
+dist/assets/order-item.demos-CIM1NYAw.js                                                 1.64 kB │ gzip:   0.58 kB
+dist/assets/SelectButtonOption-ClFF0kW5.js                                               1.65 kB │ gzip:   0.67 kB
+dist/assets/home-icon-grid.contract-DbT32EH_.js                                          1.66 kB │ gzip:   0.94 kB
+dist/assets/secondary.contract-CVdRLSsV.js                                               1.66 kB │ gzip:   0.97 kB
+dist/assets/coupon-card.demos-1fQx6Eyg.js                                                1.66 kB │ gzip:   0.59 kB
+dist/assets/sheet.demos-D47xLoTa.js                                                      1.67 kB │ gzip:   0.74 kB
+dist/assets/add-to-cart-bar.contract-CYuIFJFC.js                                         1.67 kB │ gzip:   0.88 kB
+dist/assets/product-info-list.contract-Bj5DLB1W.js                                       1.67 kB │ gzip:   0.91 kB
+dist/assets/Switch-WDwWra8x.js                                                           1.69 kB │ gzip:   0.84 kB
+dist/assets/cart-header.contract-BEmBXeQs.js                                             1.70 kB │ gzip:   0.84 kB
+dist/assets/coupon-list.contract-7Z9BOz11.js                                             1.70 kB │ gzip:   0.94 kB
+dist/assets/promo-bar.contract-Mh8pvYZh.js                                               1.74 kB │ gzip:   1.00 kB
+dist/assets/product-gallery.contract-gZY18XBt.js                                         1.76 kB │ gzip:   1.01 kB
+dist/assets/define-contract-Cq7wWEjW.js                                                  1.76 kB │ gzip:   0.93 kB
+dist/assets/menu.contract-DjzKdXyc.js                                                    1.76 kB │ gzip:   1.07 kB
+dist/assets/image-viewer.contract-D59Mf01f.js                                            1.77 kB │ gzip:   1.13 kB
+dist/assets/rules-D93ro4vj.js                                                            1.80 kB │ gzip:   1.26 kB
+dist/assets/promo-activities.demos-DDOyFA4_.js                                           1.81 kB │ gzip:   0.91 kB
+dist/assets/rich-text-detail.contract-CPsatbaH.js                                        1.82 kB │ gzip:   1.04 kB
+dist/assets/price-estimate.contract-6qkdtcpn.js                                          1.82 kB │ gzip:   0.96 kB
+dist/assets/order-action-bar.contract-DmwBwMgP.js                                        1.83 kB │ gzip:   1.06 kB
+dist/assets/button.demos-Dv6axIQz.js                                                     1.84 kB │ gzip:   0.73 kB
+dist/assets/CloseOutline-DTB2Sgm9.js                                                     1.85 kB │ gzip:   0.96 kB
+dist/assets/dialog.demos-BgPMYjQq.js                                                     1.87 kB │ gzip:   0.70 kB
+dist/assets/NavBar-gQw1muGW.js                                                           1.88 kB │ gzip:   0.90 kB
+dist/assets/tab-bar.demos-BsqynHQM.js                                                    1.92 kB │ gzip:   0.72 kB
+dist/assets/rules-DzOzf0_y.js                                                            1.92 kB │ gzip:   1.24 kB
+dist/assets/rules-G5lsDurN.js                                                            1.92 kB │ gzip:   1.14 kB
+dist/assets/rules-wOpT8uHQ.js                                                            1.92 kB │ gzip:   1.34 kB
+dist/assets/Badge-CtEch4tp.js                                                            1.93 kB │ gzip:   0.82 kB
+dist/assets/nav-bar.contract-B3RPEbiC.js                                                 1.93 kB │ gzip:   1.05 kB
+dist/assets/rules-DCQCnwG0.js                                                            1.94 kB │ gzip:   1.13 kB
+dist/assets/product-waterfall.contract-1wz9T-E4.js                                       1.96 kB │ gzip:   1.08 kB
+dist/assets/order-item-corridor.contract-BROgyvLD.js                                     1.97 kB │ gzip:   1.06 kB
+dist/assets/location-bar.contract-D0vjoij5.js                                            1.99 kB │ gzip:   1.23 kB
+dist/assets/Tag-UaAmKXFg.js                                                              1.99 kB │ gzip:   0.87 kB
+dist/assets/profile-service-grid.demos-Bj-84rk9.js                                       1.99 kB │ gzip:   1.02 kB
+dist/assets/checkout-pay-bar.demos-D6k4JmsA.js                                           2.00 kB │ gzip:   0.90 kB
+dist/assets/QuantityControl-6luyyOmT.js                                                  2.00 kB │ gzip:   0.95 kB
+dist/assets/AddToCartBar-CiOY-vfM.js                                                     2.01 kB │ gzip:   0.96 kB
+dist/assets/promo-bar-Bkyj1mBB.js                                                        2.01 kB │ gzip:   0.80 kB
+dist/assets/rules-DwgY-j26.js                                                            2.01 kB │ gzip:   1.25 kB
+dist/assets/CartButton-C5dcLD76.js                                                       2.01 kB │ gzip:   0.94 kB
+dist/assets/price-estimate.demos-D3EpZHc_.js                                             2.01 kB │ gzip:   0.89 kB
+dist/assets/PagesOverview-2U974mef.js                                                    2.02 kB │ gzip:   1.04 kB
+dist/assets/ProductInfoList-bALJv89o.js                                                  2.04 kB │ gzip:   0.82 kB
+dist/assets/product-waterfall.demos-Q8F468tw.js                                          2.06 kB │ gzip:   0.96 kB
+dist/assets/order-timeline.contract-Bs1CX4F5.js                                          2.08 kB │ gzip:   1.01 kB
+dist/assets/cart-settle-bar.demos-Bq0FDnIT.js                                            2.08 kB │ gzip:   0.96 kB
+dist/assets/rules-Dfoz1UH8.js                                                            2.11 kB │ gzip:   1.31 kB
+dist/assets/divider-title.demos-B3LI7VH-.js                                              2.12 kB │ gzip:   0.80 kB
+dist/assets/service-bar-0Xkfr7tt.js                                                      2.12 kB │ gzip:   0.93 kB
+dist/assets/home-today-frenzy.contract-BMlilFyM.js                                       2.14 kB │ gzip:   1.08 kB
+dist/assets/radish-main-C_Rj1AgG.js                                                      2.15 kB │ gzip:   0.95 kB
+dist/assets/profile-header.contract-CI1QRPqr.js                                          2.17 kB │ gzip:   1.08 kB
+dist/assets/profile-order-belt.contract-CEVvse_m.js                                      2.18 kB │ gzip:   1.03 kB
+dist/assets/soul-recipe.contract-B8zfexaN.js                                             2.24 kB │ gzip:   1.19 kB
+dist/assets/swiper.contract-BrMWJCR5.js                                                  2.24 kB │ gzip:   1.37 kB
+dist/assets/rules-By6xYrI7.js                                                            2.25 kB │ gzip:   1.32 kB
+dist/assets/tag.demos-CeYgA1_R.js                                                        2.28 kB │ gzip:   0.85 kB
+dist/assets/Tabs-B7QgXrjJ.js                                                             2.28 kB │ gzip:   0.99 kB
+dist/assets/rules-C7cdT43O.js                                                            2.31 kB │ gzip:   1.46 kB
+dist/assets/rules-DEatbnTH.js                                                            2.32 kB │ gzip:   1.54 kB
+dist/assets/quantity-control.contract-DCGVjS-O.js                                        2.35 kB │ gzip:   1.27 kB
+dist/assets/StatusBar-YcrIQF2g.js                                                        2.36 kB │ gzip:   0.86 kB
+dist/assets/button.contract--dlGQiMv.js                                                  2.37 kB │ gzip:   1.13 kB
+dist/assets/product-image-tag.demos-SEMEdOwK.js                                          2.38 kB │ gzip:   1.02 kB
+dist/assets/text-area.contract-DMBYNaGw.js                                               2.43 kB │ gzip:   1.26 kB
+dist/assets/text-area.demos-p5dK-d1L.js                                                  2.43 kB │ gzip:   1.28 kB
+dist/assets/icon-grid.contract-CLgMntK4.js                                               2.48 kB │ gzip:   1.18 kB
+dist/assets/input.contract-BCyvz_4V.js                                                   2.49 kB │ gzip:   1.26 kB
+dist/assets/ingredient-nutrition.contract-BCXjbchP.js                                    2.50 kB │ gzip:   1.28 kB
+dist/assets/rules-DgThtdkw.js                                                            2.52 kB │ gzip:   1.61 kB
+dist/assets/Squircle-C2uUwcRd.js                                                         2.52 kB │ gzip:   1.04 kB
+dist/assets/rules-urrlFZad.js                                                            2.56 kB │ gzip:   1.47 kB
+dist/assets/switch.contract-CJhQt3EG.js                                                  2.57 kB │ gzip:   1.23 kB
+dist/assets/primary.contract-C0BFPcxM.js                                                 2.58 kB │ gzip:   1.52 kB
+dist/assets/DingdongFeatures-BEoTkYMi.js                                                 2.58 kB │ gzip:   1.00 kB
+dist/assets/product-card.demos-CogfXDiS.js                                               2.61 kB │ gzip:   0.91 kB
+dist/assets/MindBelt-x--AyqPd.js                                                         2.61 kB │ gzip:   1.09 kB
+dist/assets/cart-header.demos-BHj1avHS.js                                                2.63 kB │ gzip:   1.06 kB
+dist/assets/faq.demos-CgTSW0LQ.js                                                        2.64 kB │ gzip:   1.16 kB
+dist/assets/rules-C5N29Tm6.js                                                            2.67 kB │ gzip:   1.49 kB
+dist/assets/coupon-card.contract-AcksL1d2.js                                             2.68 kB │ gzip:   1.18 kB
+dist/assets/rules-hTEFJrud.js                                                            2.69 kB │ gzip:   1.76 kB
+dist/assets/product-card.demos-BfFg2aoZ.js                                               2.71 kB │ gzip:   1.13 kB
+dist/assets/cart-item-group.contract-DsB_fniI.js                                         2.72 kB │ gzip:   1.20 kB
+dist/assets/rules-C9mpTjsF.js                                                            2.73 kB │ gzip:   1.69 kB
+dist/assets/rules-2Km6dM_N.js                                                            2.79 kB │ gzip:   1.41 kB
+dist/assets/rules-CleqOl9q.js                                                            2.80 kB │ gzip:   1.57 kB
+dist/assets/profile-order-belt.demos-Bx43kyy6.js                                         2.82 kB │ gzip:   1.11 kB
+dist/assets/review-area.contract-DtH1sQrB.js                                             2.82 kB │ gzip:   1.43 kB
+dist/assets/segmented-filter.demos-Dv9zZVav.js                                           2.82 kB │ gzip:   1.28 kB
+dist/assets/checkout-address-delivery.demos-D9u0ycS-.js                                  2.83 kB │ gzip:   1.12 kB
+dist/assets/rules-C9-d7K7b.js                                                            2.85 kB │ gzip:   1.79 kB
+dist/assets/rules-CBSGX8n7.js                                                            2.88 kB │ gzip:   1.68 kB
+dist/assets/rules-CdsOJcf1.js                                                            2.89 kB │ gzip:   1.57 kB
+dist/assets/notice-bar.demos-DQWkEcNx.js                                                 2.90 kB │ gzip:   1.39 kB
+dist/assets/segmented-filter.contract-OEbn7aOU.js                                        2.90 kB │ gzip:   1.33 kB
+dist/assets/cart-button.contract-BgAfqMjd.js                                             2.92 kB │ gzip:   1.47 kB
+dist/assets/tabs.contract-DpFOgWS7.js                                                    2.93 kB │ gzip:   1.50 kB
+dist/assets/notification.contract-5U9iAQBn.js                                            2.97 kB │ gzip:   1.56 kB
+dist/assets/notification.demos-Ba-ZVHjk.js                                               2.98 kB │ gzip:   1.43 kB
+dist/assets/menu.demos-Iumlh3Pm.js                                                       3.00 kB │ gzip:   1.57 kB
+dist/assets/product-summary.contract-CjMO2QWP.js                                         3.06 kB │ gzip:   1.54 kB
+dist/assets/rules-BxBRjWe3.js                                                            3.07 kB │ gzip:   1.92 kB
+dist/assets/rules-B8C3OX6F.js                                                            3.08 kB │ gzip:   1.85 kB
+dist/assets/today-frenzy.contract-Bt75uJQm.js                                            3.09 kB │ gzip:   1.42 kB
+dist/assets/stepper.contract-DiGdaDda.js                                                 3.15 kB │ gzip:   1.56 kB
+dist/assets/primary.demos-Du9QiOJc.js                                                    3.15 kB │ gzip:   1.21 kB
+dist/assets/rules-rQxwUL_i.js                                                            3.17 kB │ gzip:   1.58 kB
+dist/assets/rules-CBmu46of.js                                                            3.19 kB │ gzip:   1.90 kB
+dist/assets/tag.contract-CqkYkNYS.js                                                     3.21 kB │ gzip:   1.55 kB
+dist/assets/config-provider-zMARp0kY.js                                                  3.25 kB │ gzip:   1.89 kB
+dist/assets/select-button.demos-D5XYjOHS.js                                              3.26 kB │ gzip:   1.43 kB
+dist/assets/rules-76N0tLIN.js                                                            3.26 kB │ gzip:   1.97 kB
+dist/assets/notice-bar.contract-DGOpJYbB.js                                              3.28 kB │ gzip:   1.76 kB
+dist/assets/LocationBar-y1EfSeJ3.js                                                      3.29 kB │ gzip:   1.43 kB
+dist/assets/rules-D2w9jO1d.js                                                            3.33 kB │ gzip:   2.03 kB
+dist/assets/badge.contract-L_BD3dZZ.js                                                   3.36 kB │ gzip:   1.48 kB
+dist/assets/rules-DdktYtZG.js                                                            3.37 kB │ gzip:   2.07 kB
+dist/assets/rules-bBmpubmM.js                                                            3.41 kB │ gzip:   2.07 kB
+dist/assets/keyboard.demos-BKKNZkEh.js                                                   3.41 kB │ gzip:   1.44 kB
+dist/assets/category-view.contract-Gai-I8nD.js                                           3.41 kB │ gzip:   1.50 kB
+dist/assets/rules-975dQs0i.js                                                            3.44 kB │ gzip:   1.98 kB
+dist/assets/order-action-bar.demos-BkjWf-Iu.js                                           3.48 kB │ gzip:   1.39 kB
+dist/assets/IconGrid-Dtsfj_ht.js                                                         3.48 kB │ gzip:   1.39 kB
+dist/assets/rules-Bedqg3Sf.js                                                            3.49 kB │ gzip:   1.81 kB
+dist/assets/category-header.demos-C7YaWSvJ.js                                            3.54 kB │ gzip:   1.40 kB
+dist/assets/rules-D_IG4qWC.js                                                            3.54 kB │ gzip:   2.06 kB
+dist/assets/dialog.contract-Cq_sfcPN.js                                                  3.63 kB │ gzip:   1.82 kB
+dist/assets/rules-DKIV_EN5.js                                                            3.66 kB │ gzip:   2.13 kB
+dist/assets/select-button.contract-SIefYIw7.js                                           3.75 kB │ gzip:   1.74 kB
+dist/assets/rules-DxJMcCJV.js                                                            3.88 kB │ gzip:   2.23 kB
+dist/assets/rules-DaHEB6AG.js                                                            3.90 kB │ gzip:   2.20 kB
+dist/assets/secondary.demos-CG6p24Y1.js                                                  3.90 kB │ gzip:   2.02 kB
+dist/assets/cell.contract-D1pLWpbs.js                                                    3.97 kB │ gzip:   1.62 kB
+dist/assets/order-timeline.demos-BLAZ9R53.js                                             4.06 kB │ gzip:   1.51 kB
+dist/assets/order-item.demos-Cy6YcMnb.js                                                 4.10 kB │ gzip:   1.59 kB
+dist/assets/Sheet-OzBQeMU1.js                                                            4.11 kB │ gzip:   1.83 kB
+dist/assets/getting-started-3bgMZfjg.js                                                  4.12 kB │ gzip:   1.87 kB
+dist/assets/rules-6QY055_n.js                                                            4.12 kB │ gzip:   2.35 kB
+dist/assets/stepper.demos-DrPVURRE.js                                                    4.12 kB │ gzip:   1.35 kB
+dist/assets/order-item-corridor.demos-DcIWSgIh.js                                        4.13 kB │ gzip:   1.54 kB
+dist/assets/IngredientBadge-DhoPO9z8.js                                                  4.23 kB │ gzip:   1.33 kB
+dist/assets/mask-1wrZyUFK.js                                                             4.24 kB │ gzip:   1.94 kB
+dist/assets/rules-Do0txIcI.js                                                            4.30 kB │ gzip:   2.18 kB
+dist/assets/rules-SHdcfn9H.js                                                            4.42 kB │ gzip:   2.44 kB
+dist/assets/cell.demos-C8-ivAwH.js                                                       4.46 kB │ gzip:   1.63 kB
+dist/assets/rules-CL5r0NAK.js                                                            4.53 kB │ gzip:   2.70 kB
+dist/assets/profile-header.demos-DQhYBLdP.js                                             4.61 kB │ gzip:   1.63 kB
+dist/assets/product-gallery.demos-Dp0di0Kt.js                                            4.67 kB │ gzip:   3.43 kB
+dist/assets/rules-icYGbjh3.js                                                            4.77 kB │ gzip:   2.33 kB
+dist/assets/rules-vdqE2hLT.js                                                            4.84 kB │ gzip:   2.61 kB
+dist/assets/category-view.demos-O7cq11ci.js                                              4.90 kB │ gzip:   2.10 kB
+dist/assets/rules-mWtNNtbv.js                                                            4.94 kB │ gzip:   2.94 kB
+dist/assets/product-card.contract-C7xwIpTD.js                                            5.31 kB │ gzip:   2.40 kB
+dist/assets/rules-CKDmmZMg.js                                                            5.38 kB │ gzip:   2.96 kB
+dist/assets/rules-BEMuFETN.js                                                            5.50 kB │ gzip:   3.12 kB
+dist/assets/cart-item-group.demos-COh3Pwl3.js                                            5.55 kB │ gzip:   1.82 kB
+dist/assets/SearchBar-BCAoCkL1.js                                                        5.62 kB │ gzip:   2.31 kB
+dist/assets/rules-Zkl5nPEv.js                                                            5.71 kB │ gzip:   2.82 kB
+dist/assets/page-config-BqZbH6dU.js                                                      5.78 kB │ gzip:   2.10 kB
+dist/assets/rules-Dwe9ZuEz.js                                                            5.84 kB │ gzip:   3.36 kB
+dist/assets/tab-bar.contract-B0h1K9ru.js                                                 5.88 kB │ gzip:   2.61 kB
+dist/assets/MemberBadge-EioZtVw-.js                                                      5.91 kB │ gzip:   2.09 kB
+dist/assets/toast.demos-CSiuaBhJ.js                                                      5.92 kB │ gzip:   2.80 kB
+dist/assets/tokens-9G_-hKeV.js                                                           5.93 kB │ gzip:   2.09 kB
+dist/assets/CoveragePage-D7MD0YaQ.js                                                     6.03 kB │ gzip:   1.65 kB
+dist/assets/rules-CcgRjjY8.js                                                            6.05 kB │ gzip:   3.42 kB
+dist/assets/dialog.demos-ChAuNUpp.js                                                     6.17 kB │ gzip:   2.56 kB
+dist/assets/rules-DE1aWY16.js                                                            6.19 kB │ gzip:   3.26 kB
+dist/assets/rules-tlVVlii6.js                                                            6.44 kB │ gzip:   3.29 kB
+dist/assets/rules-DwW5mg-V.js                                                            6.50 kB │ gzip:   3.09 kB
+dist/assets/CouponCard-DWrIykYP.js                                                       6.57 kB │ gzip:   2.55 kB
+dist/assets/rules-UscTUHpN.js                                                            6.61 kB │ gzip:   3.38 kB
+dist/assets/rules-kb0qqxEM.js                                                            6.78 kB │ gzip:   3.80 kB
+dist/assets/ingredient-nutrition.demos-DBnlIXYH.js                                       6.80 kB │ gzip:   2.67 kB
+dist/assets/rules-D1Ms0orC.js                                                            6.92 kB │ gzip:   3.80 kB
+dist/assets/review-area.demos-BvDXebwJ.js                                                6.97 kB │ gzip:   2.80 kB
+dist/assets/rules-Ct1P-QF-.js                                                            6.97 kB │ gzip:   3.68 kB
+dist/assets/TodayFrenzy-DCAUL7l6.js                                                      7.04 kB │ gzip:   2.87 kB
+dist/assets/rules-BEcl7aEE.js                                                            7.06 kB │ gzip:   3.48 kB
+dist/assets/rules-BZ2-hE6x.js                                                            7.11 kB │ gzip:   3.80 kB
+dist/assets/infinite-scroll.demos-s6kfIB92.js                                            7.21 kB │ gzip:   3.02 kB
+dist/assets/rules-CHTEso1c.js                                                            7.32 kB │ gzip:   3.98 kB
+dist/assets/rules-DSHLthtG.js                                                            7.45 kB │ gzip:   3.68 kB
+dist/assets/rules-CYeFncgb.js                                                            7.46 kB │ gzip:   3.85 kB
+dist/assets/rules-fIzLRhjq.js                                                            7.57 kB │ gzip:   4.07 kB
+dist/assets/rules-oKfmhSsU.js                                                            7.69 kB │ gzip:   3.91 kB
+dist/assets/rules-CHGZ68Ho.js                                                            8.44 kB │ gzip:   4.55 kB
+dist/assets/rules-Dpsm4-BF.js                                                            8.53 kB │ gzip:   4.30 kB
+dist/assets/rules-B9LIhhCC.js                                                            8.56 kB │ gzip:   4.48 kB
+dist/assets/rules-DE4GMOf4.js                                                            8.65 kB │ gzip:   4.35 kB
+dist/assets/rules-BSMgvcCI.js                                                            8.92 kB │ gzip:   4.63 kB
+dist/assets/rules-B5i49Xlt.js                                                            9.00 kB │ gzip:   4.98 kB
+dist/assets/swiper.demos-CTzvfPBQ.js                                                     9.03 kB │ gzip:   4.01 kB
+dist/assets/rules-BQtJYwUa.js                                                            9.18 kB │ gzip:   5.02 kB
+dist/assets/product-summary-DD5BzN0s.js                                                  9.38 kB │ gzip:   4.76 kB
+dist/assets/rules-Dj2KWJ0m.js                                                            9.78 kB │ gzip:   5.13 kB
+dist/assets/soul-recipe.demos-B8jvp-zN.js                                                9.91 kB │ gzip:   3.62 kB
+dist/assets/rules-C-IHvFiJ.js                                                           10.42 kB │ gzip:   5.30 kB
+dist/assets/rules-BZcxTE-H.js                                                           10.60 kB │ gzip:   5.48 kB
+dist/assets/DeviceProvider-dzYd3klM.js                                                  10.94 kB │ gzip:   4.00 kB
+dist/assets/rules-Da6XgT1I.js                                                           10.99 kB │ gzip:   5.40 kB
+dist/assets/rules-DRNQUgJg.js                                                           11.13 kB │ gzip:   5.17 kB
+dist/assets/rules-H_hbqF7s.js                                                           11.56 kB │ gzip:   5.78 kB
+dist/assets/rules-B0q3IbrW.js                                                           11.59 kB │ gzip:   5.74 kB
+dist/assets/rules-OGs-uRPe.js                                                           11.71 kB │ gzip:   5.68 kB
+dist/assets/rules-Cpp4PBn6.js                                                           12.23 kB │ gzip:   5.62 kB
+dist/assets/ModuleTitle-DaJin3TY.js                                                     12.84 kB │ gzip:   5.25 kB
+dist/assets/content-BsidWV-s.js                                                         14.41 kB │ gzip:   4.10 kB
+dist/assets/quality-traceability.demos-DB8ee7yD.js                                      14.41 kB │ gzip:   5.83 kB
+dist/assets/rules-Z3JOTR4m.js                                                           14.79 kB │ gzip:   7.49 kB
+dist/assets/rules-DOw_tDe-.js                                                           15.41 kB │ gzip:   7.60 kB
+dist/assets/rules-CG9dZlBK.js                                                           15.51 kB │ gzip:   7.29 kB
+dist/assets/_virtual_ddmc-block-usage-xu6v76Vy.js                                       16.33 kB │ gzip:   2.86 kB
+dist/assets/rules-DXU4aKkr.js                                                           16.72 kB │ gzip:   8.24 kB
+dist/assets/rules-De95_ZwJ.js                                                           16.83 kB │ gzip:   8.18 kB
+dist/assets/image-viewer.demos-oLt7YQ3D.js                                              18.75 kB │ gzip:   6.86 kB
+dist/assets/main-D_-RALPC.js                                                            21.55 kB │ gzip:   7.86 kB
+dist/assets/use-gesture-react.esm-DBeuTstL.js                                           25.84 kB │ gzip:   8.35 kB
+dist/assets/ProductCard-BtLqWWCp.js                                                     26.01 kB │ gzip:   6.13 kB
+dist/assets/TabBar-DQm0CGsX.js                                                          28.15 kB │ gzip:   7.42 kB
+dist/assets/schemas-BjAjMyvv.js                                                         29.47 kB │ gzip:   8.31 kB
+dist/assets/figma-writeback-Cdc_VQj3.js                                                 31.62 kB │ gzip:  10.35 kB
+dist/assets/react-spring-web.esm-CKrCR4eQ.js                                            43.14 kB │ gzip:  17.19 kB
+dist/assets/ComponentsOverview-BKPU2Sum.js                                              61.28 kB │ gzip:   8.75 kB
+dist/assets/message-Dm9CsXS1.js                                                         64.61 kB │ gzip:  20.01 kB
+dist/assets/docs-BHyMP2hv.js                                                            74.29 kB │ gzip:  26.33 kB
+dist/assets/dist-s8Q2DZve.js                                                            96.70 kB │ gzip:  18.18 kB
+dist/assets/Icon-D7lfZ7fn.js                                                           123.75 kB │ gzip:  30.40 kB
+dist/assets/ComponentPage-fCeLb17-.js                                                  132.06 kB │ gzip:  31.39 kB
+dist/assets/preview-BubRskBD.js                                                        142.44 kB │ gzip:  50.03 kB
+dist/assets/SearchDialog-cIcKZjdk.js                                                   165.40 kB │ gzip:  29.65 kB
+dist/assets/client-LgctCxJp.js                                                         206.78 kB │ gzip:  64.76 kB
+dist/assets/coverage-CM7ChwZX.js                                                       344.04 kB │ gzip:  50.04 kB
+dist/assets/TokensPage-NKvBN4kv.js                                                     385.88 kB │ gzip:  79.99 kB
+dist/assets/all-svgs-lazy-BnjGt-yY.js                                                  586.61 kB │ gzip: 145.97 kB
+dist/assets/manifest-CJCQ7Hzg.js                                                       904.73 kB │ gzip: 247.26 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.30s
+# 结束：2026-10-08 12:08:58 CST
+exit=0

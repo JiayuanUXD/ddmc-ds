@@ -26,6 +26,19 @@ export const cartItemGroupProps = z.object({
   title: z.string().default('自营生鲜').meta({ label: '分组标题' }),
   items: z.array(cartItemSchema).meta({ label: '购物车在售商品列表' }),
   expiredItems: z.array(expiredItemSchema).optional().meta({ label: '失效商品列表' }),
+  // 接手 T7（评审 C4）：数量与勾选可由页面变量受控——传了就以它为准，不传时退回 items[].quantity / items[].checked
+  quantities: z
+    .record(z.string(), z.number().int().min(1))
+    .optional()
+    .meta({ label: '各商品数量', description: '商品 id → 数量；不传时用 items[].quantity。通常绑定页面变量，itemQuantityChange 的 quantities 写回它' }),
+  checkedIds: z
+    .array(z.string())
+    .optional()
+    .meta({ label: '已勾选的商品 id', description: '不传时用 items[].checked。通常绑定页面变量，itemCheck 的 checkedIds 写回它' }),
+  expiredVisible: z
+    .boolean()
+    .default(true)
+    .meta({ label: '是否显示失效商品区', description: '默认 true；clearExpired 之后页面把它设为 false，失效区消失' }),
 })
 
 export const cartItemGroupDef = blockDef({
@@ -44,6 +57,7 @@ export const cartItemGroupDef = blockDef({
       payload: z.object({
         id: z.string().meta({ label: '商品 ID' }),
         checked: z.boolean().meta({ label: '是否勾选' }),
+        checkedIds: z.array(z.string()).meta({ label: '点击之后全部已勾选的商品 id（按列表顺序）' }),
       }),
     },
     {
@@ -52,6 +66,8 @@ export const cartItemGroupDef = blockDef({
       payload: z.object({
         id: z.string().meta({ label: '商品 ID' }),
         quantity: z.number().meta({ label: '调整后的数量' }),
+        quantities: z.record(z.string(), z.number()).meta({ label: '点击之后全部商品的数量（商品 id → 数量）' }),
+        totalQuantity: z.number().meta({ label: '点击之后全部在售商品的总件数' }),
       }),
     },
     {

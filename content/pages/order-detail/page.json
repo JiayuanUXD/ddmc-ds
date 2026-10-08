@@ -3,6 +3,7 @@
   "id": "order-detail",
   "title": "订单详情",
   "dsVersion": "0.1.0",
+  "source": "Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25708:175995「订单详情_配送中」（D-2）",
   "template": {
     "type": "secondary",
     "props": {
@@ -127,23 +128,12 @@
         "type": "sheet",
         "props": {
           "title": "联系配送员",
-          "height": "auto"
+          "height": "auto",
+          "placeholder": "占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "riderFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持直接呼叫",
-                "answer": "示例页面展示联系配送员的入口；真实实现需要权限申请与通讯协议接入。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     },
     "orderTracking": {
@@ -151,23 +141,12 @@
         "type": "sheet",
         "props": {
           "title": "履约轨迹",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "trackingFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂未接入地图",
-                "answer": "示例页面展示履约轨迹入口；地图组件接入待接入。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     }
   }

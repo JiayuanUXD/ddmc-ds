@@ -5,7 +5,7 @@
 // 「只弹 toast」＝某个事件绑定的动作全部是 toast（没有 set/increment/toggle/openOverlay/closeOverlay/setState/navigate
 // 这类真实动作）。扫描范围：页面骨架的 on、各插槽楼层的 on、每个浮层的骨架与浮层插槽楼层的 on。
 // 接手 T4 建立时各页面的违规条数（按下面的 toastOnlyBindings 数真实页面配置）：home 0；cart 8、category 5、product-detail 3、
-// profile 3、checkout 7、order-detail 6，分别由名单里写的任务修。
+// profile 3、checkout 7、order-detail 6，分别由名单里写的任务修。接手 T7 修完 cart、category、product-detail，已从名单删除。
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,7 +14,7 @@ import type { Action, BlockEntry, PageConfig } from '../src/schema.js'
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
 
-const NOT_YET_FIXED: Record<string, string> = { cart: 'T7', category: 'T7', 'product-detail': 'T7', profile: 'T9', checkout: 'T12', 'order-detail': 'T13' }
+const NOT_YET_FIXED: Record<string, string> = { profile: 'T9', checkout: 'T12', 'order-detail': 'T13' }
 
 function toastOnlyBindings(config: PageConfig): string[] {
   const out: string[] = []

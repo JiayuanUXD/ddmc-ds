@@ -200,6 +200,29 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `--tokens` 指向了错误路径）时，打印 `出错：找不到设计变量清单：<路径>，请先运行 pnpm
   tokens:build`，退出码 1。
 
+`manifest.ts` 的 `components.json`/`blocks.json` 条目带 `rules`：`<source>/rules.md` 全文，没有这个文件时为
+`null`（接手 T6，供页面生成上下文读取使用规则）。
+
+## AI 生成（DeepSeek）
+
+`pnpm page:generate "<需求描述>"`（`scripts/generate-page.ts` → `src/ai/generator.ts`）。按设计负责人决定 D-1，大模型只接
+DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）；环境里有其它厂商的密钥也不会启用。
+
+| 变量 | 是否必需 | 说明 |
+|------|----------|------|
+| `DEEPSEEK_API_KEY` | 必需 | 没有时不调用大模型，走离线关键词兜底，输出里标明「未使用大模型」 |
+| `DEEPSEEK_MODEL` | 有密钥时必需 | 模型名由设计负责人给，代码里不写默认值；有密钥、缺模型名时输出 `[配置错误] …` 并退出 1 |
+| `DEEPSEEK_BASE_URL` | 可选 | 默认 `https://api.deepseek.com/v1`（厂商官方端点） |
+
+- 放在哪：进程环境变量，或仓库根目录 `.env.local`（已被 git 忽略）；两处都有时进程环境优先。读取由
+  `src/ai/env.ts` 的 `loadLlmEnv` 完成，只挑这三个键，`.env.local` 里的其它键（如 `FIGMA_TOKEN`）不读出。
+- 安全：不提交、不打印（不要 `echo`、`env`、`cat .env.local`）；报错信息里的密钥会被替换成 `***`，日志里的模型标识只有
+  `deepseek:<模型名>`。
+- 上下文：系统提示词读 `dist-manifest/blocks.json`（楼层参数定义与 rules.md 的「什么时候用」「常见误用」摘要）与
+  `components.json`（ui/biz 组件清单，只用来理解楼层）；没生成清单时生成结果会提示「先运行 pnpm manifest」。
+  系统提示词上限 `SYSTEM_PROMPT_MAX_CHARS`（`src/ai/prompt.ts`），超出时按该常量注释里的顺序压缩。
+- 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成。
+
 ## Schema 生成
 
 `schema/page.schema.json` 由 `pnpm gen:schema`（`scripts/gen-schema.ts`）从 `pageConfigSchema` 用

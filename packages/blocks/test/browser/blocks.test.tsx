@@ -1,4 +1,4 @@
-import type { Demo } from '@ddmc-ds/ui'
+import { DeviceProvider, type Demo } from '@ddmc-ds/ui'
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
@@ -373,7 +373,7 @@ describe('PromoActivities 交互', () => {
 })
 
 describe('CouponList 交互', () => {
-  it('点击优惠券按钮触发 emit("claim", { couponId })', async () => {
+  it('点击优惠券按钮触发 emit("claim", { couponId, claimedIds })（接手 T7：claimedIds 是点击之后全部已领取的券）', async () => {
     const emit = vi.fn()
     const screen = await render(
       <>
@@ -387,7 +387,7 @@ describe('CouponList 交互', () => {
       </>,
     )
     await screen.getByRole('button', { name: '去使用' }).click()
-    expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9' })
+    expect(emit).toHaveBeenCalledWith('claim', { couponId: 'coupon-9', claimedIds: ['coupon-9'] })
   })
 
   it('点击「使用范围」行触发 emit("scopePress", { couponId })（fix round 1 #2）', async () => {
@@ -517,5 +517,63 @@ describe('CartItemGroup：「清空失效商品」的 z-sticky 关在楼层里�
     const rect = button.getBoundingClientRect()
     const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
     expect(hit).toBe(screen.getByTestId('sticky-overlay').element())
+  })
+})
+
+// 接手 T5 先做的 T4 遗留小项（复审 task-T4-rereview-1 Minor-1）：商详真实配置只给 ReviewArea 绑 headerPress/tagPress/reviewPress、
+// 不绑 like（content/pages/product-detail/page.json 的 reviewArea）。这时点赞位置不是按钮（OptionalPressable 渲染成 span），
+// 点它属于点评价卡片本身：恰好发一次 reviewPress，不发 like。event-payloads.test.tsx 的 CASES 都在全绑定的 demoBlockContext 下跑，覆盖不到这条分支。
+describe('ReviewArea：只绑 reviewPress、不绑 like（商详真实配置）时，点点赞图标只发 reviewPress（接手 T5 / T4 复审 Minor-1）', () => {
+  it('点点赞图标：reviewPress 恰好一次、载荷为评价人昵称，like 不发', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const emit = vi.fn()
+    const ctx = {
+      id: 'review-area-no-like',
+      emit,
+      handler: (event: string) => (event === 'reviewPress' ? (payload?: unknown) => emit(event, payload) : undefined),
+    } as unknown as Parameters<typeof blocks.ReviewArea.render>[1]
+    const variant = contracts.find((c) => c.name === 'ReviewArea')!.variants!.find((v) => v.name === 'default')!
+    const screen = await render(<>{blocks.ReviewArea!.render(blocks.ReviewArea!.props.parse(variant.props), ctx)}</>)
+    // 没绑 like：页面上不该有名为「点赞」的按钮
+    expect(screen.container.querySelector('button[aria-label="点赞"]')).toBeNull()
+    const card = screen.getByRole('button', { name: /白萝卜非常新鲜/ }).element()
+    const likeIcon = card.querySelector('.hit-area-min') as HTMLElement
+    expect(likeIcon).not.toBeNull()
+    await page.elementLocator(likeIcon).click()
+    expect(emit).toHaveBeenCalledTimes(1)
+    expect(emit).toHaveBeenCalledWith('reviewPress', { nickname: '叮咚优质买家' })
+  })
+})
+
+// 接手 T5（D-6，设计负责人 2026-09-30：8 个占位浮层保留并标注、不再借 Faq 拼装）：SheetTemplate 的 placeholder 设置后，
+// 面板正文只显示这段中性说明，content 插槽即使传了也不渲染。
+describe('SheetTemplate：placeholder（占位说明，D-6）', () => {
+  it('带 placeholder：面板里显示这段说明（<p>），不渲染 content 插槽内容', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const text = '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）'
+    await render(
+      <DeviceProvider>
+        {templates.sheet!.render(
+          templates.sheet!.props.parse({ title: '选择配送时段', placeholder: text }),
+          { content: <div data-testid="slot-content">插槽内容</div> },
+          {},
+        )}
+      </DeviceProvider>,
+    )
+    const marked = document.querySelector('[data-ddmc-template="sheet"]')
+    expect(marked).not.toBeNull()
+    const p = [...marked!.querySelectorAll('p')].find((el) => el.textContent === text)
+    expect(p, '面板里有一段 <p> 正好是占位说明').toBeDefined()
+    expect(document.querySelector('[data-testid="slot-content"]'), 'content 插槽不渲染').toBeNull()
+  })
+
+  it('不带 placeholder：照常渲染 content 插槽', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(
+      <DeviceProvider>
+        {templates.sheet!.render(templates.sheet!.props.parse({ title: '优惠明细' }), { content: <div data-testid="slot-content">插槽内容</div> }, {})}
+      </DeviceProvider>,
+    )
+    expect(document.querySelector('[data-testid="slot-content"]')).not.toBeNull()
   })
 })

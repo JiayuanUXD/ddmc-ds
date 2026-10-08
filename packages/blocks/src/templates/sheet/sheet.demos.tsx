@@ -45,4 +45,19 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  {
+    // 接手 T5（D-6）：与契约的 placeholder 变体同名。占位浮层只显示中性说明、不渲染 content 插槽，
+    // 文案与提单页 deliveryTime 浮层一致（content/pages/checkout/page.json）
+    name: 'placeholder',
+    label: '占位说明（D-6）',
+    render: () => (
+      <DeviceProvider>
+        {sheetTemplate.render(
+          { title: '选择配送时段', placeholder: '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）' },
+          { content: [] },
+          {},
+        )}
+      </DeviceProvider>
+    ),
+  },
 ]

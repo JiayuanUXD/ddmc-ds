@@ -3,6 +3,7 @@
   "id": "product-detail",
   "title": "商品详情",
   "dsVersion": "0.1.0",
+  "source": "ddds pages/商品详情.page.json（ddds 的商品详情页面配置；该文件第 6 行 meta.figma 写 25708:142879）。本页楼层的取舍与顺序和它不完全一致，各楼层出处见各自 rules.md",
   "template": {
     "type": "secondary",
     "props": {
@@ -13,11 +14,10 @@
     },
     "on": {
       "back": [{ "action": "navigate", "to": "上一页" }],
-      "share": [{ "action": "toast", "text": "分享功能开发中" }],
       "cart": [{ "action": "navigate", "to": "购物车" }]
     }
   },
-  "vars": { "cartCount": 2, "favorited": false },
+  "vars": { "cartCount": 2, "favorited": false, "claimedCouponIds": [] },
   "slots": {
     "content": [
       {
@@ -145,18 +145,26 @@
           {
             "id": "memberCoupons",
             "type": "CouponList",
-            "props": { "$mock": "coupon.memberCoupons" },
+            "props": {
+              "title": { "$mock": "coupon.memberCoupons.title" },
+              "coupons": { "$mock": "coupon.memberCoupons.coupons" },
+              "claimedIds": { "$var": "claimedCouponIds" }
+            },
             "on": {
-              "claim": [{ "action": "toast", "text": "领取成功" }],
+              "claim": [{ "action": "set", "var": "claimedCouponIds", "value": { "$event": "claimedIds" } }],
               "scopePress": [{ "action": "navigate", "to": "适用商品" }]
             }
           },
           {
             "id": "availableCoupons",
             "type": "CouponList",
-            "props": { "$mock": "coupon.availableCoupons" },
+            "props": {
+              "title": { "$mock": "coupon.availableCoupons.title" },
+              "coupons": { "$mock": "coupon.availableCoupons.coupons" },
+              "claimedIds": { "$var": "claimedCouponIds" }
+            },
             "on": {
-              "claim": [{ "action": "toast", "text": "领取成功" }],
+              "claim": [{ "action": "set", "var": "claimedCouponIds", "value": { "$event": "claimedIds" } }],
               "scopePress": [{ "action": "navigate", "to": "适用商品" }]
             }
           }

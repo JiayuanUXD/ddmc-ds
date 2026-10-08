@@ -72,3 +72,5 @@
 ## 触控热区
 
 配料表和营养成分表里的可点片段是连续文本中的行内目标（含行内放大镜），高度受行高约束。这是 WCAG 2.5.5 的 Inline 例外，不挂 `hit-area-*`。
+
+例外表与实情不符的一处（接手 T4 复审 `task-T4-rereview-1` Minor-2，记录在此、暂不改表）：营养特征列表末尾的「营养特征说明」按钮（`index.tsx` 里 `aria-label="营养特征说明"` 的 `OptionalPressable`，绑定 `infoPress` 时是原生 `<button>`）是 16×16，靠 `packages/blocks/test/browser/touch-targets.test.tsx` 里本楼层的整楼层例外 `'*'` 放行；那条例外写的原因是「配料表/营养成分表里的一段连续文本中的行内片段」，对这个跟在列表后面的独立按钮并不贴切。待重做触控例外表时一并改（主会话已停放到整体评审）。

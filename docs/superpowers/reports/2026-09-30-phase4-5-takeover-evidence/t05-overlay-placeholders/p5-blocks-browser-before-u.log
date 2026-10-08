@@ -1,0 +1,39 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (94 tests | 1 failed) 6765ms
+     × sheet：placeholder 169ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 骨架示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > sheet：placeholder
+Error: [2mexpect([22m[31melement[39m[2m).[22mtoMatchScreenshot[2m()[22m
+
+No existing reference screenshot found; a new one was created. Review it before running tests again.
+
+Reference screenshot:
+  [32m/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-sheet-placeholder-chromium-darwin.png[39m
+
+ ❯ test/browser/blocks.test.tsx:98:43
+     96|       await page.viewport(DEVICE.width, DEVICE.height)
+     97|       const screen = await render(<div style={{ lineHeight: 0 }}>{demo…
+     98|       await expect.element(screen.locator).toMatchScreenshot(`template…
+       |                                           ^
+     99|     })
+    100|   }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:98:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 402 passed (403)
+   Start at  11:40:18
+   Duration  10.87s (transform 0ms, setup 1.63s, import 20.59s, tests 14.66s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser
+exit=1

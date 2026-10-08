@@ -86,10 +86,10 @@ describe('契约：楼层事件的 payload（rules.md 里写的载荷）', () =>
     return event!.payload
   }
 
-  it('CouponList.claim 的 payload 是 { couponId: string }', () => {
+  it('CouponList.claim 的 payload 是 { couponId: string; claimedIds: string[] }（接手 T7 加 claimedIds）', () => {
     const payload = payloadOf('CouponList', 'claim')
-    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(true)
-    expect(payload?.safeParse({}).success).toBe(false)
+    expect(payload?.safeParse({ couponId: 'c1', claimedIds: ['c1'] }).success).toBe(true)
+    expect(payload?.safeParse({ couponId: 'c1' }).success).toBe(false)
   })
 
   it('CouponList.scopePress 的 payload 是 { couponId: string }', () => {
@@ -261,6 +261,15 @@ describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', ()
   // 验证（有真实 DOM，且需要确认 Sheet 的 portal 根节点收到了标记）；这里只检查契约结构。
   it('SheetTemplate 只提供 content 插槽', () => {
     expect(templates.sheet?.slots).toEqual(['content'])
+  })
+
+  // 接手 T6 先做的 T5 遗留小项：placeholder 为空字符串时骨架会渲染一个空 <p>（index.tsx 只判 undefined），
+  // 所以契约直接拒绝空字符串（与页面配置的 source 字段一致：z.string().min(1).optional()）
+  it('SheetTemplate 的 placeholder 不接受空字符串（不传或非空字符串才合法）', () => {
+    const props = templates.sheet!.props
+    expect(props.safeParse({ placeholder: '' }).success).toBe(false)
+    expect(props.safeParse({}).success).toBe(true)
+    expect(props.safeParse({ placeholder: '占位：说明' }).success).toBe(true)
   })
 })
 

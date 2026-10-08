@@ -3,6 +3,7 @@
   "id": "profile",
   "title": "我的",
   "dsVersion": "0.1.0",
+  "source": "ddds src/dev/pages/我的.tsx（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，见该文件第 3 行）",
   "template": {
     "type": "primary",
     "props": {
@@ -117,23 +118,12 @@
         "type": "sheet",
         "props": {
           "title": "会员特权",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "memberBenefitsFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持查看会员特权详情",
-                "answer": "示例页面展示会员入口；真实实现需要特权清单与权益落地。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     },
     "settingsPanel": {
@@ -141,23 +131,12 @@
         "type": "sheet",
         "props": {
           "title": "设置",
-          "height": "auto"
+          "height": "auto",
+          "placeholder": "占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "settingsFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持设置面板",
-                "answer": "示例页面展示设置入口；真实实现需要完整的设置项分组与持久化。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     },
     "memberUpgrade": {
@@ -165,23 +144,12 @@
         "type": "sheet",
         "props": {
           "title": "升级会员",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "memberUpgradeFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持会员升级流程",
-                "answer": "示例页面展示会员升级入口；真实实现需要支付与会员服务接入。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     }
   }
