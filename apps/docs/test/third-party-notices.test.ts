@@ -213,6 +213,16 @@ describe('thirdPartyNoticesPlugin（generateBundle）', () => {
     expect(emitted[0]!.source, '第一方的包（@ddmc-ds/*）不在声明里').not.toContain('@ddmc-ds/')
   })
 
+  it('产出的文件以 UTF-8 BOM 开头、只有开头这一个，BOM 之后才是正文（F2 遗留 1：不带 charset 的 text/plain 也要按 UTF-8 解码）', () => {
+    const lucide = join(APP_ROOT, 'node_modules/lucide-react')
+    const emitted = run(thirdPartyNoticesPlugin(), { 'assets/a.js': chunk({ [`${lucide}/dist/esm/icons/sun.js`]: 120 }) })
+    expect(emitted[0]!.source.charCodeAt(0), '第一个字符是 U+FEFF').toBe(0xfeff)
+    expect(emitted[0]!.source.indexOf('﻿', 1), '正文里没有第二个 BOM').toBe(-1)
+    expect(emitted[0]!.source.slice(1).startsWith('Third-party notices')).toBe(true)
+    // renderNotices 本身仍是纯文本（不带 BOM）：BOM 是写文件时的编码标记，由插件加
+    expect(renderNotices([]).charCodeAt(0)).not.toBe(0xfeff)
+  })
+
   it('一个第三方包也没找到：报错（多半是模块 id 的写法变了），不悄悄产出一份空声明', () => {
     expect(() => run(thirdPartyNoticesPlugin(), { 'assets/a.js': chunk({ [join(APP_ROOT, 'src/App.tsx')]: 500 }) })).toThrow(/第三方/)
     expect(() => run(thirdPartyNoticesPlugin(), {})).toThrow(/第三方/)

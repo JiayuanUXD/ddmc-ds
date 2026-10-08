@@ -35,7 +35,8 @@
 - `pnpm docs:build`（根目录）/ `pnpm build`（本目录）：产出 `dist/`，两个构建入口——`index.html`（外壳）与 `preview.html`
   （组件/页面预览 iframe，见 `vite.config.ts` 顶部注释）。同时生成 `dist/third-party-notices.txt`：产物里带着的第三方包（React、react-dom、
   react-router、marked、zod、antd-mobile、两个图标包、Tailwind 的预设样式等）的名称、版本、许可证与随包的许可证文件原文，是构建时从模块图里
-  算出来的，不手写（`scripts/third-party-notices.ts` 顶部说明了算法，以及为什么不用 `pnpm licenses list --prod`）。每一页的页脚有一个「第三方许可声明」
+  算出来的，不手写（`scripts/third-party-notices.ts` 顶部说明了算法，以及为什么不用 `pnpm licenses list --prod`）。文件以 UTF-8 BOM 开头：
+  `vite preview` 之类按扩展名给 `text/plain`、不带 charset 的静态服务器，浏览器也能按 UTF-8 显示里面的中文。每一页的页脚有一个「第三方许可声明」
   链接指向它；开发服务器不生成这份文件，开发时点链接是 404。
 - `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
   预算数字不要改，超了先查是什么混进了首屏。组件页的「设计变量」一节读 `dist-manifest/`（git 忽略的构建产物），浏览器测试开始前
