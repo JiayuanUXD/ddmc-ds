@@ -123,6 +123,23 @@ describe('构建产物里的第三方许可声明', () => {
       for (const name of ['react', 'react-dom', 'react-router', 'marked', 'zod', 'antd-mobile', 'tailwindcss']) {
         expect(byName.has(name), `${name} 应该在声明里`).toBe(true)
       }
+      // 跟进计划 F5（补充说明裁定 5）：语法高亮新增的依赖 Shiki（MIT）与它带进产物的包（核心、JavaScript 正则引擎、语法、正则转换）自动进声明
+      for (const name of [
+        '@shikijs/core',
+        '@shikijs/engine-javascript',
+        '@shikijs/langs',
+        '@shikijs/primitive',
+        '@shikijs/types',
+        '@shikijs/vscode-textmate',
+        'oniguruma-parser',
+        'oniguruma-to-es',
+        'regex',
+        'regex-recursion',
+        'regex-utilities',
+      ]) {
+        expect(byName.has(name), `${name} 应该在声明里`).toBe(true)
+        expect(byName.get(name)!.body, `${name} 的许可证`).toContain('License: MIT')
+      }
       // 每一段都写了许可证，并且有许可证文件原文（[LICENSE] 这样的文件名标题），或者如实写了包里没有许可证文件（今天只有 ahooks 是这样）
       for (const section of sections) {
         expect(/License: \S+/.test(section.body), `${section.heading} 要写许可证`).toBe(true)

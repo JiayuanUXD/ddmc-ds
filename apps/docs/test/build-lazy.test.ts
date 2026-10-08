@@ -36,12 +36,28 @@
 // 无脑上调阈值。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { buildDocs } from './helpers/docs-build.js'
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const ENTRY_BUDGET_BYTES = 600_000
+/** 语法高亮的按需 chunk（连同它静态引入、首屏里没有的 chunk）gzip 后的上限：跟进计划 R2——Shiki 超过 200 KB 就改用 Prism */
+const HIGHLIGHT_CHUNK_GZIP_LIMIT = 200 * 1024
+
+/** 一个 chunk 连同它静态引入的 chunk（递归；首屏入口里已有的不算）：按需加载它时浏览器要下载的全部 JS */
+function chunkClosure(assetsDir: string, start: string, exclude: ReadonlySet<string>): string[] {
+  const seen = new Set<string>()
+  const visit = (file: string) => {
+    if (seen.has(file) || exclude.has(file)) return
+    seen.add(file)
+    const text = readFileSync(join(assetsDir, file), 'utf8')
+    for (const m of text.matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)) visit(m[1]!)
+  }
+  visit(start)
+  return [...seen]
+}
 
 /** 解析产物 index.html，找出首屏会同步下载的全部 JS 文件（entry script 的 src + modulepreload
  * 提示的 href）——modulepreload 是 Vite 给"入口静态依赖、但被拆成独立 chunk 复用"的文件加的
@@ -200,12 +216,23 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           ['$mock', '楼层用法片段'],
           ['<svg', '图标 SVG'],
           ['onPress={() => {}}', '示例代码'],
+          // 跟进计划 F5（R2，补充说明裁定 3）：语法高亮（Shiki 与它的 tsx 语法）只在组件页与指南用到时按需加载。标记是 tsx 语法的 scopeName，
+          // 只在语法定义里出现
+          ['source.tsx', '语法高亮（Shiki 的 tsx 语法）'],
         ]
         const everyJs = allJsFiles.map((f) => readFileSync(join(distDir, 'assets', f), 'utf8'))
         for (const [marker, what] of markers) {
           expect(entryContent, `首屏入口不应该包含${what}（标记 ${marker}）`).not.toContain(marker)
           expect(everyJs.some((text) => text.includes(marker)), `产物里别处应该能找到${what}（标记 ${marker}，正向对照）`).toBe(true)
         }
+
+        // 语法高亮的按需 chunk：只有一个（Shiki 核心、JavaScript 正则引擎、用到的语法都在里面或它静态引入的 chunk 里），gzip 后不超过 R2 的 200 KB
+        const highlightChunks = allJsFiles.filter((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes('source.tsx'))
+        expect(highlightChunks, '带 tsx 语法的 chunk 只有一个').toHaveLength(1)
+        const entryFiles = new Set(scripts.map((p) => p.split('/').at(-1)!))
+        const closure = chunkClosure(join(distDir, 'assets'), highlightChunks[0]!, entryFiles)
+        const gzipBytes = closure.reduce((sum, f) => sum + gzipSync(readFileSync(join(distDir, 'assets', f))).length, 0)
+        expect(gzipBytes, `语法高亮按需加载 ${closure.join('、')}，gzip 后共 ${gzipBytes} 字节`).toBeLessThanOrEqual(HIGHLIGHT_CHUNK_GZIP_LIMIT)
       } finally {
         docsBuild.dispose()
       }

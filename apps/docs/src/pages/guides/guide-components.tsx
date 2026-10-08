@@ -4,10 +4,15 @@
 //   定位到目标。相对链接按浏览器的规则相对当前地址解析（/guides/a 里的 ./b 是 /guides/b）；指向指南文件的 .md、.mdx 后缀去掉
 //   （仓库里的 Markdown 互相链接常写文件名）。外链（带协议的 https:、mailto: 等，或 // 开头）原样输出，不改打开方式。
 //   不带协议、但匹配不到文档站路由的站内地址（/preview.html、静态文件）也原样输出，走原生链接（F4 评审 Minor 5，路由表见 layout/routes.ts）。
+// - 围栏代码（跟进计划 F5，补充说明裁定 6）：<pre><code class="language-xx"> 里的文字交给按需加载的 code/HighlightedCode.tsx，与组件页的
+//   CodeBlock 同一套高亮（组件页那份 lazy 在 pages/components/CodeText.tsx，为什么不共用一个模块见 HighlightedCode.tsx）；先显示纯文本，
+//   没标语言的不加载，认不出的语言、加载失败都停在纯文本。
+import { Suspense, isValidElement, lazy } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import type { To } from 'react-router'
-import { DocsHeading } from '../../layout/DocsHeading.js'
+import type { HighlightedCodeProps } from '../../code/HighlightedCode.js'
+import { DocsHeading, nodeText } from '../../layout/DocsHeading.js'
 import { isAppRoute } from '../../layout/routes.js'
 
 /** 解析站内地址用的假源：只借 URL 的相对路径解析规则，结果只取路径、查询、锚点 */
@@ -65,5 +70,32 @@ function GuideH3({ id, children }: { id?: string; children?: ReactNode }) {
   )
 }
 
+function PlainCode({ code }: HighlightedCodeProps) {
+  return <>{code}</>
+}
+
+const HighlightedCode = lazy(() => import('../../code/HighlightedCode.js').catch(() => ({ default: PlainCode })))
+
+function GuidePre({ children, ...rest }: ComponentProps<'pre'>) {
+  if (!isValidElement<{ className?: string; children?: ReactNode }>(children) || children.type !== 'code') return <pre {...rest}>{children}</pre>
+  const { className, children: text } = children.props
+  const code = nodeText(text)
+  // MDX 编译出来的 <code> 带 class="language-xx"
+  const language = /(?:^|\s)language-(\S+)/.exec(className ?? '')?.[1]
+  return (
+    <pre {...rest}>
+      <code className={className}>
+        {language ? (
+          <Suspense fallback={code}>
+            <HighlightedCode code={code} language={language} />
+          </Suspense>
+        ) : (
+          code
+        )}
+      </code>
+    </pre>
+  )
+}
+
 /** 传给 MDX 组件的 components（MDX 编译出来的组件按标签名换成这里的实现） */
-export const GUIDE_COMPONENTS = { a: GuideLink, h2: GuideH2, h3: GuideH3 }
+export const GUIDE_COMPONENTS = { a: GuideLink, h2: GuideH2, h3: GuideH3, pre: GuidePre }
