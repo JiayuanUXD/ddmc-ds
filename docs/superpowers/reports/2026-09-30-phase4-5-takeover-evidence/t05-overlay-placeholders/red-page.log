@@ -1,0 +1,185 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |unit| test/overlay-placeholders.test.ts (22 tests | 19 failed) 9ms
+     × category/allCategories：内容楼层里没有 Faq 2ms
+     × checkout/addressSelector：内容楼层里没有 Faq 0ms
+     × checkout/deliveryTime：内容楼层里没有 Faq 0ms
+     × order-detail/riderContact：内容楼层里没有 Faq 0ms
+     × order-detail/orderTracking：内容楼层里没有 Faq 0ms
+     × profile/memberBenefits：内容楼层里没有 Faq 0ms
+     × profile/settingsPanel：内容楼层里没有 Faq 0ms
+     × profile/memberUpgrade：内容楼层里没有 Faq 0ms
+     × 带 placeholder 的浮层恰好是 D-6 覆盖的 8 个（不新增） 1ms
+     × 8 个浮层的说明与计划给定的原因逐字一致 1ms
+     × cart：有非空 source 1ms
+     × category：有非空 source 0ms
+     × checkout：有非空 source 0ms
+     × home：有非空 source 0ms
+     × order-detail：有非空 source 0ms
+     × product-detail：有非空 source 0ms
+     × profile：有非空 source 0ms
+     × checkout 的 source 含提单页帧节点「25720:188895」 0ms
+     × order-detail 的 source 含订单详情帧节点「25708:175995」 0ms
+ ❯ |unit| test/schema.test.ts (30 tests | 1 failed) 13ms
+     × 接受带 source（设计来源）的页面配置 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > category/allCategories：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > checkout/addressSelector：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > checkout/deliveryTime：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > order-detail/riderContact：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > order-detail/orderTracking：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > profile/memberBenefits：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > profile/settingsPanel：内容楼层里没有 Faq
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > profile/memberUpgrade：内容楼层里没有 Faq
+AssertionError: expected [ 'Faq' ] to not include 'Faq'
+ ❯ test/overlay-placeholders.test.ts:60:45
+     58|   for (const { key, overlay } of overlays) {
+     59|     it(`${key}：内容楼层里没有 Faq`, () => {
+     60|       expect(blockTypes(overlay.slots)).not.toContain('Faq')
+       |                                             ^
+     61|     })
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > 带 placeholder 的浮层恰好是 D-6 覆盖的 8 个（不新增）
+AssertionError: expected [] to deeply equal [ 'category/allCategories', …(7) ]
+
+- Expected
++ Received
+
+- [
+-   "category/allCategories",
+-   "checkout/addressSelector",
+-   "checkout/deliveryTime",
+-   "order-detail/orderTracking",
+-   "order-detail/riderContact",
+-   "profile/memberBenefits",
+-   "profile/memberUpgrade",
+-   "profile/settingsPanel",
+- ]
++ []
+
+ ❯ test/overlay-placeholders.test.ts:74:36
+     72|   it('带 placeholder 的浮层恰好是 D-6 覆盖的 8 个（不新增）', () => {
+     73|     const withPlaceholder = overlays.filter((o) => o.overlay.template.…
+     74|     expect(withPlaceholder.sort()).toEqual([...EXPECTED].sort())
+       |                                    ^
+     75|   })
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 占位浮层（D-6）：保留并标注，不借 Faq 拼装 > 8 个浮层的说明与计划给定的原因逐字一致
+AssertionError: expected { …(8) } to deeply equal { …(8) }
+
+- Expected
++ Received
+
+  {
+-   "category/allCategories": "占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）",
+-   "checkout/addressSelector": "占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）",
+-   "checkout/deliveryTime": "占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）",
+-   "order-detail/orderTracking": "占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）",
+-   "order-detail/riderContact": "占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）",
+-   "profile/memberBenefits": "占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）",
+-   "profile/memberUpgrade": "占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）",
+-   "profile/settingsPanel": "占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）",
++   "category/allCategories": undefined,
++   "checkout/addressSelector": undefined,
++   "checkout/deliveryTime": undefined,
++   "order-detail/orderTracking": undefined,
++   "order-detail/riderContact": undefined,
++   "profile/memberBenefits": undefined,
++   "profile/memberUpgrade": undefined,
++   "profile/settingsPanel": undefined,
+  }
+
+ ❯ test/overlay-placeholders.test.ts:81:20
+     79|       overlays.filter((o) => EXPECTED.includes(o.key)).map((o) => [o.k…
+     80|     )
+     81|     expect(actual).toEqual(TEXTS)
+       |                    ^
+     82|   })
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > cart：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > category：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > checkout：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > home：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > order-detail：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > product-detail：有非空 source
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > profile：有非空 source
+AssertionError: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ test/overlay-placeholders.test.ts:93:29
+     91|     it(`${id}：有非空 source`, () => {
+     92|       const source = loadPage(id).source
+     93|       expect(typeof source).toBe('string')
+       |                             ^
+     94|       expect(source!.trim().length).toBeGreaterThan(0)
+     95|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > checkout 的 source 含提单页帧节点「25720:188895」
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/overlay-placeholders.test.ts:99:41
+     97|
+     98|   it('checkout 的 source 含提单页帧节点「25720:188895」', () => {
+     99|     expect(loadPage('checkout').source).toContain('25720:188895')
+       |                                         ^
+    100|   })
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  |unit| test/overlay-placeholders.test.ts > 页面配置的设计来源（source，评审 D-2、复验收重要-4） > order-detail 的 source 含订单详情帧节点「25708:175995」
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/overlay-placeholders.test.ts:103:45
+    101|
+    102|   it('order-detail 的 source 含订单详情帧节点「25708:175995」', () => {
+    103|     expect(loadPage('order-detail').source).toContain('25708:175995')
+       |                                             ^
+    104|   })
+    105| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  |unit| test/schema.test.ts > pageConfigSchema：结构校验 > 接受带 source（设计来源）的页面配置
+AssertionError: [{"code":"unrecognized_keys","keys":["source"],"path":[],"message":"出现未知的键(key): \"source\""}]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/schema.test.ts:86:87
+     84|   it('接受带 source（设计来源）的页面配置', () => {
+     85|     const result = pageConfigSchema.safeParse({ ...minimalPage, source…
+     86|     expect(result.success, result.success ? '' : JSON.stringify(result…
+       |                                                                                       ^
+     87|   })
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  20 failed | 32 passed (52)
+   Start at  11:38:09
+   Duration  190ms (transform 91ms, setup 0ms, import 130ms, tests 22ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/overlay-placeholders.test.ts test/schema.test.ts
+exit=1

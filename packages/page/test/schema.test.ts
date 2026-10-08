@@ -80,6 +80,21 @@ describe('pageConfigSchema：结构校验', () => {
     expect(result.success).toBe(false)
   })
 
+  // 接手 T5（评审 D-2、复验收重要-4）：页面配置可以写顶层 source，标注可复核的设计来源（ddds 文件路径或 Figma 文件 key 与节点 id）
+  it('接受带 source（设计来源）的页面配置', () => {
+    const result = pageConfigSchema.safeParse({ ...minimalPage, source: 'Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25720:188895' })
+    expect(result.success, result.success ? '' : JSON.stringify(result.error.issues)).toBe(true)
+  })
+
+  it('source 不是字符串时报错', () => {
+    expect(pageConfigSchema.safeParse({ ...minimalPage, source: 42 }).success).toBe(false)
+    expect(pageConfigSchema.safeParse({ ...minimalPage, source: { file: 'x' } }).success).toBe(false)
+  })
+
+  it('source 是空字符串时报错（必须能复核，不许留空）', () => {
+    expect(pageConfigSchema.safeParse({ ...minimalPage, source: '' }).success).toBe(false)
+  })
+
   it('$mock/$asset/$var/$event 引用作为 props 值合法（结构上只是普通 JSON 对象）', () => {
     const page = {
       ...minimalPage,

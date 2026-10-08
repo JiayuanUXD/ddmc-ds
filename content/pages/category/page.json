@@ -3,6 +3,7 @@
   "id": "category",
   "title": "分类",
   "dsVersion": "0.1.0",
+  "source": "ddds src/dev/pages/分类页.tsx",
   "template": {
     "type": "primary",
     "props": {
@@ -121,23 +122,12 @@
         "type": "sheet",
         "props": {
           "title": "全部分类",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "allCategoriesFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持全部分类导航",
-                "answer": "示例页面展示全部分类入口；真实实现需要按一级分类展开二级 / 三级树。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     }
   }

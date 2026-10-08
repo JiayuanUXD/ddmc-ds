@@ -3,6 +3,7 @@
   "id": "checkout",
   "title": "确认订单",
   "dsVersion": "0.1.0",
+  "source": "Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25720:188895「提单页」（设计负责人 2026-09-30 决定 D-2）",
   "template": {
     "type": "secondary",
     "props": {
@@ -118,23 +119,12 @@
         "type": "sheet",
         "props": {
           "title": "选择收货地址",
-          "height": "auto"
+          "height": "auto",
+          "placeholder": "占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "addressFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持切换地址",
-                "answer": "示例页面只读展示了当前地址；真实切换逻辑需要配合收货地址服务。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     },
     "deliveryTime": {
@@ -142,23 +132,12 @@
         "type": "sheet",
         "props": {
           "title": "选择配送时段",
-          "height": "max85"
+          "height": "max85",
+          "placeholder": "占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）"
         }
       },
       "slots": {
-        "content": [
-          {
-            "id": "deliveryTimeFaq",
-            "type": "Faq",
-            "props": {
-              "totalCount": 1,
-              "faq": {
-                "question": "本演示暂不支持切换时段",
-                "answer": "示例页面只读展示了默认「尽快送达」选项；真实切换逻辑需要配合时间选择器组件。"
-              }
-            }
-          }
-        ]
+        "content": []
       }
     }
   }

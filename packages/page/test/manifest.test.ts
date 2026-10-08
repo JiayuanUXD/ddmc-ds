@@ -256,7 +256,10 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     expect(navBar!.tokens.map((t) => t.path)).not.toContain('color.brand.pressed')
   }, 30000)
 
-  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding、text.standard.14 只在 sheet.demos.tsx 的示例内容里出现，Sheet 骨架自己的实现不用它们）', () => {
+  // 接手 T5（D-6）：骨架实现新增了占位说明（index.tsx 的 <p className="type-standard-14 text-tertiary" style={{ padding: vars.space['15'] }}>），
+  // text.standard.14 从此是实现自己用到的变量，不再是「只在 demos 里出现」的例子；space.card.padding 仍然只在 sheet.demos.tsx 的示例内容里出现。
+  // 所以这里改为：示例专用的 space.card.padding 必须被排除，实现里真用到的三个变量必须列出（列表恰好是这三个）。
+  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding 只在 sheet.demos.tsx 的示例内容里出现），只列实现用到的（占位说明的 text.standard.14、color.text.tertiary、space.15）', () => {
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as BlockEntry[]
@@ -264,7 +267,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     expect(sheet).toBeDefined()
     const paths = sheet!.tokens.map((t) => t.path)
     expect(paths).not.toContain('space.card.padding')
-    expect(paths).not.toContain('text.standard.14')
+    expect([...paths].sort()).toEqual(['color.text.tertiary', 'space.15', 'text.standard.14'])
   }, 30000)
 
   it('components.json/blocks.json 条目带 states（契约声明的状态列表，带中文名——任务 2 需求 2）', () => {

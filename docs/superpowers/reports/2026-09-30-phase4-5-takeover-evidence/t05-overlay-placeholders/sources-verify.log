@@ -1,0 +1,57 @@
+$ git -C ~/App/ddds rev-parse --short HEAD
+bc5471a
+$ sed -n 1,4p ~/App/ddds/src/dev/pages/首页.tsx
+/**
+ * 首页 UI Kit 预览
+ * Figma: https://www.figma.com/design/AJikPirZmrpaP59L6Gqhnn/DDMC-APP-UI-Kits?node-id=19356-26329
+ *
+exit=0
+$ sed -n 1,4p ~/App/ddds/src/dev/pages/分类页.tsx
+/**
+ * 分类页 UI Kit 预览
+ * Figma: https://www.figma.com/design/AJikPirZmrpaP59L6Gqhnn/DDMC-APP-UI-Kits?node-id=19364-84030
+ *
+exit=0
+$ sed -n 1,4p ~/App/ddds/src/dev/pages/购物车.tsx
+/**
+ * 购物车页 UI Kit 预览
+ * Figma: 21895-86322（初始） / 21895-88010（上滑后）
+ */
+exit=0
+$ sed -n 1,4p ~/App/ddds/src/dev/pages/我的.tsx
+/**
+ * 「我的」页面 — 过期会员态
+ * Figma: AJikPirZmrpaP59L6Gqhnn, node 12321:43156
+ */
+exit=0
+$ grep -rln "商详\|商品详情" ~/App/ddds/src/dev ~/App/ddds/mocks   # 计划给的搜索命令
+/Users/liujiayuan/App/ddds/src/dev/App.tsx
+/Users/liujiayuan/App/ddds/src/dev/component-docs/标题栏.tsx
+/Users/liujiayuan/App/ddds/src/dev/component-docs/标签.tsx
+/Users/liujiayuan/App/ddds/mocks/菜谱.json
+/Users/liujiayuan/App/ddds/mocks/详情.json
+/Users/liujiayuan/App/ddds/mocks/评价.json
+exit=0
+$ grep -n "商详\|商品详情" <上面命中的 src/dev 文件>   # 命中的都是组件文档里的示例行，不是页面
+/Users/liujiayuan/App/ddds/src/dev/component-docs/标签.tsx:58:        <DemoRow label="大尺寸（商品详情页）">
+/Users/liujiayuan/App/ddds/src/dev/component-docs/标题栏.tsx:12:          <MobileFrame><TitleBar 标题="商品详情" show购物车 购物车Badge={3} show分享 onBack={() => {}} /></MobileFrame>
+/Users/liujiayuan/App/ddds/src/dev/App.tsx:393:        <Row label="大尺寸（商品详情页）">
+/Users/liujiayuan/App/ddds/src/dev/App.tsx:632:            <TitleBar 标题="商品详情" show购物车 购物车Badge={3} show分享 onBack={() => {}} />
+$ git -C ~/App/ddds ls-files pages   # 计划的搜索没有覆盖 ddds 根目录的 pages/，补查
+pages/商品详情.page.json
+pages/首页.page.json
+$ sed -n 1,8p ~/App/ddds/pages/商品详情.page.json
+{
+  "schema": "1.0",
+  "page": "商品详情",
+  "template": "二级页",
+  "device": 375,
+  "meta": { "描述": "商品详情试点：按 Figma 真实页整页楼层 + 优惠面板", "来源": "人工", "figma": "25708:142879" },
+  "templateProps": { "头部样式": "沉浸", "标题": "商品详情", "右侧按钮": ["搜索", "分享"] },
+  "vars": { "购物车数量": 2 },
+$ grep -n "25720:188895\|25708:175995" docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/figma-nodes.txt
+2:######## 25720:188895: 提单页
+3:FRAME "提单页" (25720:188895) 390x844 fill=#F5F5F5
+425:######## 25708:175995: 订单详情_配送中
+426:FRAME "订单详情_配送中" (25708:175995) 390x844 fill=#F5F5F5
+exit=0

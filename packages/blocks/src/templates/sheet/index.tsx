@@ -1,4 +1,5 @@
 import { Sheet } from '@ddmc-ds/ui'
+import { vars } from '@ddmc-ds/tokens'
 import { defineTemplate } from '../../define.js'
 import { sheetDef } from './sheet.contract.js'
 
@@ -10,7 +11,15 @@ export const sheetTemplate = defineTemplate({
   // 不会被这里的 data-ddmc-version 覆盖，见 packages/ui/src/sheet/Sheet.tsx）。
   render: (props, slots, ctx) => (
     <Sheet {...ctx.markers} visible title={props.title} height={props.height} onClose={() => ctx.closeOverlay?.()}>
-      {slots.content}
+      {/* 接手 T5（D-6，设计负责人 2026-09-30）：placeholder 设置后只显示这段中性说明、不渲染 content 插槽，
+          用于尚未实现的功能（原因写在页面配置里），不再借业务楼层（Faq）拼装说明。只用已有设计变量 */}
+      {props.placeholder !== undefined ? (
+        <p className="type-standard-14 text-tertiary" style={{ padding: vars.space['15'] }}>
+          {props.placeholder}
+        </p>
+      ) : (
+        slots.content
+      )}
     </Sheet>
   ),
 })

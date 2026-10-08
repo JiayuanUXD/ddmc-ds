@@ -133,6 +133,11 @@ export const pageConfigSchema = z.strictObject({
     .meta({ description: '页面唯一标识，kebab-case（如 "product-detail"），对应 content/pages/<id>/ 目录名' }),
   title: z.string().min(1).meta({ description: '页面标题（中文），供文档站/预览展示，不出现在实际页面里' }),
   dsVersion: z.string().min(1).meta({ description: '页面依赖的设计系统版本号（semver）' }),
+  source: z
+    .string()
+    .min(1)
+    .optional()
+    .meta({ description: '页面的设计来源（ddds 文件路径或 Figma 文件 key 与节点 id），必须能复核' }),
   template: surfaceRefSchema.meta({ description: '页面顶层骨架' }),
   vars: propsRecord.optional().meta({ description: '页面变量的初始值；动作可以读写它们，$var 引用据此解析' }),
   slots: slotsSchema,

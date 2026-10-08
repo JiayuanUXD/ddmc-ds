@@ -21,6 +21,11 @@
       "minLength": 1,
       "description": "页面依赖的设计系统版本号（semver）"
     },
+    "source": {
+      "description": "页面的设计来源（ddds 文件路径或 Figma 文件 key 与节点 id），必须能复核",
+      "type": "string",
+      "minLength": 1
+    },
     "template": {
       "type": "object",
       "properties": {

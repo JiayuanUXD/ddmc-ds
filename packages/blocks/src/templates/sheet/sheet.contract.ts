@@ -8,6 +8,10 @@ export const sheetProps = z.object({
     label: '高度',
     description: '透传给 ui Sheet 的 height：auto=按内容自适应（默认），max85=固定为设备容器高度的 85%',
   }),
+  placeholder: z.string().optional().meta({
+    label: '占位说明',
+    description: '设置后面板只显示这段中性说明、不渲染 content 插槽，用于尚未实现的功能；页面配置里写明原因（D-6）',
+  }),
 })
 
 export const sheetDef = templateDef({
@@ -23,5 +27,10 @@ export const sheetDef = templateDef({
   variants: [
     { name: 'auto', label: '自适应高度（默认）', props: { title: '优惠明细' } },
     { name: 'max85', label: '固定 85%（内容可滚动）', props: { title: '优惠券', height: 'max85' } },
+    {
+      name: 'placeholder',
+      label: '占位说明（D-6）',
+      props: { title: '选择配送时段', placeholder: '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）' },
+    },
   ],
 })

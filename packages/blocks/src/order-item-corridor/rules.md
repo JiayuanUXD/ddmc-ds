@@ -50,6 +50,7 @@
 | `morePress` | `{ count }` | 点右侧「共 N 件」，`count` 就是显示的 N |
 
 - 楼层只发出事件，自己不切换时间、不打开浮层。提单页目前四个事件都绑的是 toast（「查看配送时间」「打开选择配送时段浮层」「查看商品详情」「查看全部商品」）；同一页的配送时段浮层 `deliveryTime` 现在由 `CheckoutAddressDelivery` 的 `deliveryTimePress` 打开。
+- 占位浮层（接手 T5 核实，D-6）：本楼层的事件在页面里**没有**打开任何占位浮层——提单页的 `deliveryPress` 只绑了 toast「打开选择配送时段浮层」，并没有打开浮层（这条只弹 toast 的绑定由 `packages/page/test/no-toast-only.test.ts` 的待修名单记在 checkout 名下，接手 T12 按帧重做提单页时处理）；同一页的占位浮层 `deliveryTime`（选择配送时段需要时间选择器，尚未封装）由 `CheckoutAddressDelivery` 的 `deliveryTimePress` 打开。订单详情页不使用本楼层。
 - 没有绑定动作的事件，对应控件渲染成不可交互元素（`ctx.handler` 返回 `undefined`，交给 `OptionalPressable`）：标题、配送时效、商品图和「共 N 件」照常显示，但不能点、不能聚焦。
 
 ## 结构与设计变量

@@ -1,4 +1,4 @@
-import type { Demo } from '@ddmc-ds/ui'
+import { DeviceProvider, type Demo } from '@ddmc-ds/ui'
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
@@ -542,5 +542,38 @@ describe('ReviewArea：只绑 reviewPress、不绑 like（商详真实配置）�
     await page.elementLocator(likeIcon).click()
     expect(emit).toHaveBeenCalledTimes(1)
     expect(emit).toHaveBeenCalledWith('reviewPress', { nickname: '叮咚优质买家' })
+  })
+})
+
+// 接手 T5（D-6，设计负责人 2026-09-30：8 个占位浮层保留并标注、不再借 Faq 拼装）：SheetTemplate 的 placeholder 设置后，
+// 面板正文只显示这段中性说明，content 插槽即使传了也不渲染。
+describe('SheetTemplate：placeholder（占位说明，D-6）', () => {
+  it('带 placeholder：面板里显示这段说明（<p>），不渲染 content 插槽内容', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const text = '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）'
+    await render(
+      <DeviceProvider>
+        {templates.sheet!.render(
+          templates.sheet!.props.parse({ title: '选择配送时段', placeholder: text }),
+          { content: <div data-testid="slot-content">插槽内容</div> },
+          {},
+        )}
+      </DeviceProvider>,
+    )
+    const marked = document.querySelector('[data-ddmc-template="sheet"]')
+    expect(marked).not.toBeNull()
+    const p = [...marked!.querySelectorAll('p')].find((el) => el.textContent === text)
+    expect(p, '面板里有一段 <p> 正好是占位说明').toBeDefined()
+    expect(document.querySelector('[data-testid="slot-content"]'), 'content 插槽不渲染').toBeNull()
+  })
+
+  it('不带 placeholder：照常渲染 content 插槽', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    await render(
+      <DeviceProvider>
+        {templates.sheet!.render(templates.sheet!.props.parse({ title: '优惠明细' }), { content: <div data-testid="slot-content">插槽内容</div> }, {})}
+      </DeviceProvider>,
+    )
+    expect(document.querySelector('[data-testid="slot-content"]')).not.toBeNull()
   })
 })

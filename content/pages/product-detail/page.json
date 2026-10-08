@@ -3,6 +3,7 @@
   "id": "product-detail",
   "title": "商品详情",
   "dsVersion": "0.1.0",
+  "source": "ddds pages/商品详情.page.json（ddds 的商品详情页面配置；该文件第 6 行 meta.figma 写 25708:142879）。本页楼层的取舍与顺序和它不完全一致，各楼层出处见各自 rules.md",
   "template": {
     "type": "secondary",
     "props": {

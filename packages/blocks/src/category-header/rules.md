@@ -21,6 +21,7 @@
 - `categorySelect`: 点击分类胶囊切换当前一级分类，载荷 `{ id, label }`。
 - `searchPress`: 点击搜索框跳转至搜索页。
 - `allPress`: 点击“全部”按钮展开全部分类抽屉/弹窗。
+- 页面里 `allPress` 打开的是占位浮层 `allCategories`（接手 T5，D-6：浮层保留并标注）：全部分类面板在 ddds 分类页里没有，本原型不实现，面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/category/page.json`）。
 
 ## 视觉与实现对照
 - 顶层使用 `vars.categoryHeader.bgGradient`（分类页顶部淡色渐变 #E1FCEC → #FFE9ED，出处 ddds `src/dev/pages/分类页.tsx` 第 250 行）作为浸润背景。
