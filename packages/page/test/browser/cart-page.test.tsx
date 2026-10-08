@@ -117,3 +117,33 @@ describe('真实购物车页（content/pages/cart）：数量、勾选、全选�
     expect(screen.container.querySelectorAll('[role="checkbox"]').length).toBe(3)
   })
 })
+
+// 接手 T8 先做的 T7 遗留小项 1（评审 Minor 1）：头部「还差 X 元免配送费」原来是写死的 mock（「还差 10.5 元」），与实时合计矛盾。
+// 现在 CartHeader 与结算栏读同一组变量，按整数分算：差额 = 门槛 − Σ 已选售价 × 数量；门槛 39 元是示例值（ddds 购物车页没有免配送费门槛）。
+//   默认：39.00 − 37.70 = 1.30 → 「还差 1.30 元免配送费」，有「去凑单」
+//   c1 加一：46.60 ≥ 39 → 「已免配送费」，没有「去凑单」
+//   取消勾选 c2：39.00 − 17.80 = 21.20 → 「还差 21.20 元免配送费」
+function headerText(screen: RenderResult): string {
+  const el = screen.container.querySelector('[data-ddmc-block="CartHeader"]')
+  if (!el) throw new Error('没有渲染购物车头部')
+  return el.textContent ?? ''
+}
+
+describe('真实购物车页：头部免配送费差额随合计实时变化', () => {
+  it('默认「还差 1.30 元免配送费」；c1 加一后「已免配送费」且没有「去凑单」', async () => {
+    const screen = await renderRealPage('cart')
+    expect(headerText(screen)).toContain('还差 1.30 元免配送费')
+    expect(headerText(screen)).toContain('去凑单')
+
+    await screen.getByRole('button', { name: `增加${C1}数量` }).click()
+    await expect.poll(() => headerText(screen)).toContain('已免配送费')
+    expect(headerText(screen)).not.toContain('还差')
+    expect(headerText(screen)).not.toContain('去凑单')
+  })
+
+  it('取消勾选 c2：「还差 21.20 元免配送费」', async () => {
+    const screen = await renderRealPage('cart')
+    await screen.getByRole('checkbox', { name: `勾选${C2}` }).click()
+    await expect.poll(() => headerText(screen)).toContain('还差 21.20 元免配送费')
+  })
+})

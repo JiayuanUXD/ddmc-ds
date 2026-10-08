@@ -58,10 +58,9 @@ export function buildSystemPrompt(context: AIContext): string {
   const componentList =
     context.components.length > 0
       ? context.components
-          .map((c) => {
-            const head = `- **${c.name}**（${c.label}，${c.layer}）${c.summary ? `：${c.summary}` : ''}`
-            return c.rulesExcerpt ? `${head}\n  使用规则摘要: ${indent(c.rulesExcerpt, '    ')}` : head
-          })
+          // 压缩第 ③ 步（接手 T8 启用：T7 遗留小项给 CouponList/CartHeader 补事件与字段后，提示词 80,036 字超出上限）：
+          // 组件清单只留名字与中文名；组件只用来理解楼层，楼层的参数定义、事件名与使用规则摘要都不受影响
+          .map((c) => `- **${c.name}**（${c.label}）`)
           .join('\n')
       : '（没有读到 components.json：先运行 pnpm manifest）'
 

@@ -50,7 +50,27 @@
         "id": "cartHeader",
         "type": "CartHeader",
         "props": {
-          "$mock": "cart.header"
+          "siteName": {
+            "$mock": "cart.header.siteName"
+          },
+          "deliveryNotice": {
+            "$mock": "cart.header.deliveryNotice"
+          },
+          "freeShippingThreshold": {
+            "$mock": "cart.header.freeShippingThreshold"
+          },
+          "extraTip": {
+            "$mock": "cart.header.extraTip"
+          },
+          "items": {
+            "$mock": "cart.itemGroup.items"
+          },
+          "quantities": {
+            "$var": "cartQuantities"
+          },
+          "checkedIds": {
+            "$var": "cartCheckedIds"
+          }
         }
       },
       {
@@ -175,6 +195,11 @@
           "items": {
             "$mock": "cart.itemGroupExpired.items"
           }
+        },
+        "cartHeader": {
+          "items": {
+            "$mock": "cart.itemGroupExpired.items"
+          }
         }
       }
     },
@@ -198,6 +223,11 @@
           }
         },
         "cartSettleBar": {
+          "items": {
+            "$mock": "cart.itemGroupEmpty.items"
+          }
+        },
+        "cartHeader": {
           "items": {
             "$mock": "cart.itemGroupEmpty.items"
           }

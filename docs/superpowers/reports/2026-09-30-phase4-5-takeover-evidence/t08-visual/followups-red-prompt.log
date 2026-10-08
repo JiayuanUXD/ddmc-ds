@@ -1,0 +1,279 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |unit| test/ai-generate.test.ts (33 tests | 2 failed) 337ms
+     × 临时清单里楼层 rules 与组件中文名的哨兵进了系统提示词；组件 summary 与规则不进（压缩第 ③ 步，接手 T8 启用） 4ms
+     × 真实清单：系统提示词不超过 SYSTEM_PROMPT_MAX_CHARS，楼层使用规则与组件清单都在里面 94ms
+出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-iq3jpY/tokens.json，请先运行 pnpm tokens:build
+ ❯ |unit| test/manifest.test.ts (25 tests | 1 failed) 9274ms
+     × blocks.json 条目带 events（name/label/description，有 payload 时 payloadSchema 是该 payload 的 JSON Schema，任务 2 需求 2） 501ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/ai-generate.test.ts > 生成上下文：使用规则与组件清单进系统提示词（评审 C1 第 2 条） > 临时清单里楼层 rules 与组件中文名的哨兵进了系统提示词；组件 summary 与规则不进（压缩第 ③ 步，接手 T8 启用）
+AssertionError: expected '你是一个叮咚买菜移动端设计系统（DDMC Mobile Design Sy…' to contain '- **Button**（SENTINEL_LABEL）'
+
+- Expected
++ Received
+
+- - **Button**（SENTINEL_LABEL）
++ 你是一个叮咚买菜移动端设计系统（DDMC Mobile Design System）页面配置生成专家。
++ 你的职责是根据用户的自然语言页面搭建诉求，装配出 100% 结构合法、符合规范的 PageConfig JSON。
++
++ ### 页面配置规范（PageConfig Schema）
++ 生成的 JSON 必须满足以下结构：
++ 1. `$schema`: 固定为 `"../../../packages/page/schema/page.schema.json"`
++ 2. `dsVersion`: 固定为 `"0.1.0"`
++ 3. `id`: 页面英文标识，必须是 **kebab-case**（小写字母、数字与连字符，如 `summer-fresh-sale`）
++ 4. `title`: 页面中文名称（如 `"夏季生鲜特惠场"`）
++ 5. `template`: 顶层骨架引用对象，格式为：
++    - 一级页（带底部导航栏）：`{ "type": "primary", "props": { "activeTab": "home" | "category" | "cart" | "mine" } }`
++    - 二级页（标准页面/详情页）：`{ "type": "secondary", "props": { "header": "standard" | "immersive", "title": "页面标题", "showCart": false, "showShare": false } }`
++ 6. `slots`: 插槽楼层对象
++    - `content`: 必填数组，按从上到下的顺序排列主视觉楼层
++    - `footer`: 选填数组，专门放置吸底操作栏（如 BottomActionBar、CartSettleBar、CheckoutPayBar）
++ 7. 楼层条目（BlockEntry）规范：
++    - `id`: 实例标识，必须是 **camelCase**（如 `homeBanner`, `productWaterfall`），全页面内唯一
++    - `type`: 楼层契约类型名称，必须严格等于下方可用楼层之一
++    - `props`: 楼层入参配置（符合该组件的数据结构）
++    - `on`: 事件监听对象，键必须是该组件支持的事件名，值必须是动作对象数组，例如：
++      `"on": { "press": [{ "action": "toast", "text": "查看详情" }] }`
++
++ ### 强约束准则（Violations will fail validation）
++ - **格式约束**：严禁输出任何 Markdown 标记（不要使用 ```json 或 ``` 包装），只输出纯合法的 JSON 字符串。
++ - **命名约束**：页面 `id` 必须是 kebab-case；楼层 `id` 必须是 camelCase。
++ - **插槽约束**：吸底栏组件（BottomActionBar、CheckoutPayBar、CartSettleBar）**必须**且只能放在 `footer` 插槽中，不可放入 `content` 插槽。
++ - **动作约束**：只允许使用下方声明的系统动作，不可编造其它动作名。
++ - **事件名约束**：`on` 的键**只能**取上方该楼层「支持事件」里列出的名字，一个字都不能差；没有列出事件的楼层不要写 `on`。
++ - **禁止删除**（修复轮尤其重要）：收到上一轮的校验错误时，**不允许**通过删除楼层、删除事件、删除参数来让校验通过；必须把出错的那一项改成正确的名字/结构。删除内容会被视为生成失败。
++
++ ### 可用页面骨架（Templates）
++ - **primary**（一级页 / PrimaryTemplate）：App 一级常驻页面骨架：状态栏 + 可滚动内容区 + 底部常驻 TabBar 导航 + HomeIndicator
++   支持插槽: content, footer
++   默认入参: {"activeTab":"home","header":"none"}
++ - **secondary**（二级页 / SecondaryTemplate）：二级及以下页面骨架：状态栏 + 标题栏、可滚动内容区、底部固定栏插槽、HomeIndicator
++   支持插槽: content, footer
++   默认入参: {"header":"immersive","showCart":true,"showShare":true}
++ - **sheet**（半屏面板 / SheetTemplate）：浮层骨架：从底部滑出的半屏面板，承载优惠面板等需要在页面内展示的滚动内容
++   支持插槽: content
++   默认入参: {"title":"优惠明细"}
++
++ ### 可用业务楼层（Blocks）
++ - **ProductGallery**（商品主图区）：商详首屏顶部的商品主图，右下角带媒体分类锚点与养护手册入口
++   支持插槽: [content]
++   支持事件: anchorPress（点击锚点）, careGuidePress（点击养护手册）
++   示例入参: {"images":["radish-main.jpg"],"totalCount":6,"anchors":[{"label":"图片","active":true},{"label":"视频"}],"careGuide":"养护手册"}
++   使用规则摘要: 什么时候用：用于 SENTINEL_BLOCK_RULE
++ - **ProductSummary**（首屏信息区）：商详首屏的心智腰封 + 白色信息卡：规格、价格、标题、卖点、基础信息与真诚卡
++   支持插槽: [content]
++   支持事件: beltPress（点击腰封）, specPress（点击规格）
++   示例入参: {"beltLabel":"有机汇","relatedSpecs":[{"name":"元气绿洲0蔗糖茯苓薏米水 680g/杯","selected":true},{"name":"元气绿洲0蔗糖红豆薏米水 680g/杯"}],"price":"38.76","unit":"/份","extraPrice":"约¥33.5/500g","badge":"清仓","seasonalTag":"时令","title":"有机白萝卜 500g/份","sellingPoint":"个头饱满，水分充足沉甸甸，鲜嫩脆爽带点甜","harvestDate":"采摘：2025.06.22 23时","expiryDate":"保质期至：2025.06.22","attributes":[{"value":"云南省剑川县","name":"原料产地"},{"value":"水润脆嫩","name":"推荐理由"}],"sincerityCard":"萝卜自然生长，个别果实会有轻微花皮","sincerityCardHighlight":"轻微花皮"}
++ - **PromoBar**（促销栏）：商详首屏的促销信息卡：活动、领券、榜单等多行促销信息，整卡可点击查看详情
++   支持插槽: [content]
++   支持事件: press（点击整行）
++   示例入参: {"rows":[{"title":"活动","badge":{"label":"满折","style":"discount"},"text":"第2件立享7.5折","coupons":[]},{"title":"领券","badge":{"label":"膨胀 最高至8元","style":"surge"},"coupons":[{"label":"满55减4","style":"gold"},{"label":"满30减2","style":"red"}]},{"title":"榜单","badge":{"label":"TOP","style":"top"},"text":"水果人气榜第2名","coupons":[]}]}
++ - **ServiceBar**（服务栏）：商详首屏的服务信息卡：配送、资质、服务三行，整卡可点击查看详情
++   支持插槽: [content]
++   支持事件: press（点击整行）
++   示例入参: {"deliveryLabel":"明日送达","deliveryText":"最快明日13:00-13:30送达","qualifications":["食品安全检测报告","质检报告","低GI"],"services":[{"label":"称重退差价","icon":"scale"},{"label":"可切块/可削皮","icon":"shield"},{"label":"坏果必退","icon":"shield"}]}
++ - **BottomActionBar**（底部加购栏）：商详底部固定操作栏，透传 @ddmc-ds/biz 的 AddToCartBar
++   支持插槽: [footer]
++   支持事件: add（加入购物车）, cart（点击购物车）, favorite（点击收藏）, assistant（点击 AI 助手）
++   示例入参: {"badge":{"count":2}}
++ - **PriceEstimate**（预估价明细）：优惠面板中展示按购买份数计算的预估单价与减免明细，通常按份数各放一个实例
++   支持插槽: [content]
++   支持事件: 无
++   示例入参: {"title":"购买 1 份享受以下优惠","estimatedPrice":"16.9","rows":[{"label":"商品金额（绿卡价）","value":"￥19.9"},{"label":"促销（满15.0元减3.0元）","value":"-￥3","discount":true}]}
++ - **PromoActivities**（优惠活动）：优惠面板中展示满减/任选/绿卡专享等优惠活动明细与赠品，底部可查看全部
++   支持插槽: [content]
++   支持事件: viewAll（查看全部）
++   示例入参: {"activities":[{"badge":"满两件","text":"满两件立享8.00折；满3件立享6.50折","gifts":[]},{"badge":"N元任选","text":"仅需99元，可任选3件","gifts":[]},{"badge":"绿卡专享","text":"每满12件，赠","gifts":[{"name":"叮咚买菜定制元气森林 330ml/瓶","quantity":"x1"}]}]}
++ - **CouponList**（优惠券列表区）：优惠面板中展示一组可领取/可使用的优惠券（会员专享券、可用优惠券等）
++   支持插槽: [content]
++   支持事件: claim（领取优惠券）, use（去使用优惠券）, scopePress（查看使用范围）
++   示例入参: {"title":"会员专享品牌券","coupons":[{"id":"member-8","type":"member","amount":"8","threshold":"满 55 元使用","title":"正大品牌会员券","memberBadge":true,"expiry":"有效期至 2026-08-31 23:59","button":"expand","scope":"限指定商品可用"}]}
++ - **ReviewArea**（评价区）：商详页评价楼层：好评率、评价分类标签与单条精选评价卡片（含头像、等级、星级、小标签、正文、晒图与点赞）
++   支持插槽: [content]
++   支持事件: headerPress（点击评价标题行）, tagPress（点击评价标签）, reviewPress（点击精选评价卡）, like（点赞评价）
++   示例入参: {"totalCount":"999+","positiveRate":"99.8%","tags":[{"label":"新鲜脆嫩","count":128},{"label":"分量足","count":86},{"label":"包装好","count":42}],"review":{"avatar":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%AF%84%E4%BB%B7%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E","nickname":"叮咚优质买家","memberYears":"3年","stars":5,"tags":[{"label":"回购多次","style":"green"},{"label":"超值推荐","style":"orange"}],"content":"白萝卜非常新鲜，水分充足，炖汤特别清甜，家里老人小孩都很喜欢吃，包装完好无破损，送货速度非常快，下次还会继续回购！","images":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2225%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%AF%84%E4%BB%B7%E6%99%92%E5%9B%BE1%3C%2Ftext%3E%3C%2Fsvg%3E","data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2225%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%AF%84%E4%BB%B7%E6%99%92%E5%9B%BE2%3C%2Ftext%3E%3C%2Fsvg%3E"],"date":"2026-09-20","location":"上海","likes":12}}
++ - **Faq**（常见问题）：商详页常见问题卡片：标题栏展示问题总数与查看更多箭头，卡片内部展示黄底「问」与绿底「答」及解答内容
++   支持插槽: [content]
++   支持事件: press（点击常见问题整卡）
++   示例入参: {"totalCount":6,"faq":{"question":"白萝卜如何储存保鲜？","answer":"建议带泥存放于阴凉通风处，或去除叶子后用保鲜膜包裹严实，放入冰箱冷藏保存，保质期约为7-10天。"}}
++ - **QualityTraceability**（品控溯源）：商详页品控溯源卡片：盾牌图标、渐变艺术标题「叮咚品控 安心溯源」与五步虚线时间轴
++   支持插槽: [content]
++   支持事件: press（点击品控溯源整卡）
++   示例入参: {"title":"叮咚品控 安心溯源","steps":["基地直采","冷链直达","入库质检","严格分级","安全配送"]}
++ - **SoulRecipe**（灵魂菜谱）：商详页灵魂菜谱/推荐做法楼层：支持横滑菜谱卡片，卡片包含封面图、视频播放标识、封面艺术字、灵魂食材条、跟做人数、时长、难度与作者信息
++   支持插槽: [content]
++   支持事件: recipePress（点击菜谱卡片）
++   示例入参: {"title":"灵魂菜谱","recipes":[{"cover":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2250%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%8F%9C%E8%B0%B1%E5%B0%81%E9%9D%A2%3C%2Ftext%3E%3C%2Fsvg%3E","coverText":"清甜润燥","hasVideo":true,"ingredientImage":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%81%B5%E9%AD%82%E9%A3%9F%E6%9D%90%3C%2Ftext%3E%3C%2Fsvg%3E","ingredientTag":"灵魂食材","quote":"秋冬喝一碗，暖胃又润燥","title":"白萝卜排骨养生汤","cookCount":2380,"duration":45,"difficulty":"简单","authorAvatar":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BD%9C%E8%80%85%3C%2Ftext%3E%3C%2Fsvg%3E","authorName":"美食品鉴官小叮"}]}
++ - **IngredientNutrition**（配料营养）：商详页配料与营养成分楼层：包含配料表、配料干净标识、规格切换（每100g/每份）、可横滑营养成分表及营养特征标签
++   支持插槽: [content]
++   支持事件: specChange（切换规格）, cleanBadgePress（点击配料标识）, infoPress（点击说明）, ingredientPress（点击配料）
++   示例入参: {"cleanBadge":"配料干净","ingredients":[{"text":"小麦粉、水、全麦粉（添加量≥20%）、食用盐、"},{"text":"干酵母","highlight":true},{"text":"、维生素C。"}],"tableHeader":"项目","nutrients":["能量","蛋白质","脂肪","碳水\n化合物","钠"],"specs":[{"name":"每100g","rows":[{"name":"每100g","values":["988kJ","8.5g","1.2g","49.8g","350mg"]},{"name":"NRV%","values":["12%","14%","2%","17%","18%"]}]},{"name":"每份","rows":[{"name":"每份","values":["494kJ","4.3g","0.6g","24.9g","175mg"]},{"name":"NRV%","values":["6%","7%","1%","8%","9%"]}]}],"features":["高膳食纤维","低脂","0反式脂肪酸"]}
++ - **RichTextDetail**（图文详情）：商详页图文详情楼层：上方承载商品详细信息参数列表（ProductInfoList），下方顺序通栏堆叠详情长图，支持点击大图预览
++   支持插槽: [content]
++   支持事件: imagePress（查看大图）
++   示例入参: {"title":"详情","rows":[{"name":"规格","values":[{"text":"1kg / 份"}]},{"name":"产地","values":[{"text":"山东省青岛市","description":"具体产地以实际购买商品包装批次为准"}]},{"name":"储藏方法","values":[{"text":"冷藏 0-4℃ 保存"}]},{"name":"保质期","values":[{"text":"7天","remark":"时间以实物为准"}]}],"detailImages":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22750%22%20height%3D%22600%22%20viewBox%3D%220%200%20750%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2275%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%9B%BE%E6%96%87%E8%AF%A6%E6%83%85%E5%A4%A7%E5%9B%BE1%3C%2Ftext%3E%3C%2Fsvg%3E","data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22750%22%20height%3D%22600%22%20viewBox%3D%220%200%20750%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2275%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%9B%BE%E6%96%87%E8%AF%A6%E6%83%85%E5%A4%A7%E5%9B%BE2%3C%2Ftext%3E%3C%2Fsvg%3E"]}
++ - **HomeHeader**（首页顶部定位与搜索）：首页顶部区域：包含地址站点选择、福利中心、消息中心，以及搜索热词输入框与扫码、AI助手快捷入口
++   支持插槽: [content]
++   支持事件: addressPress（点击地址）, messagePress（点击消息）, search（搜索热词）, scan（点击扫码）, aiPress（点击AI入口）
++   示例入参: {"address":"张建创业工坊","site":"唐镇站","hotword":"有机鸡蛋","showAi":true}
++ - **HomeBanner**（首页横幅广告）：首页横幅广告轮播/单图区块，支持点击跳转营销活动
++   支持插槽: [content]
++   支持事件: bannerPress（点击 Banner）
++   示例入参: {"image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22240%22%20viewBox%3D%220%200%20800%20240%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E9%B2%9C%E7%89%B9%E6%83%A0%E7%8B%82%E6%AC%A2%E8%8A%82%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"生鲜特惠狂欢节"}
++ - **HomeIconGrid**（首页金刚位楼层）：首页核心品类金刚位宫格楼层，支持 5 列多行、分页指示器、大/小图标及角标
++   支持插槽: [content]
++   支持事件: itemPress（点击金刚位入口）
++   示例入参: {"items":[{"id":"1","label":"菜豆制品","icon":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%8F%9C%E8%B1%86%E5%88%B6%E5%93%81%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"2","label":"肉禽蛋","icon":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%82%89%E7%A6%BD%E8%9B%8B%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"3","label":"水产海鲜","icon":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%B0%B4%E4%BA%A7%E6%B5%B7%E9%B2%9C%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"4","label":"水果鲜花","icon":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%B0%B4%E6%9E%9C%E9%B2%9C%E8%8A%B1%3C%2Ftext%3E%3C%2Fsvg%3E","badge":{"type":"text","text":"新"}},{"id":"5","label":"速食冻品","icon":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E9%80%9F%E9%A3%9F%E5%86%BB%E5%93%81%3C%2Ftext%3E%3C%2Fsvg%3E"}],"columns":5,"activePage":0,"totalPages":1}
++ - **HomeTodayFrenzy**（首页今日疯抢楼层）：首页今日疯抢营销楼层：包含倒计时场次、翻牌互动卡、横滑疯抢商品与专享价格标签
++   支持插槽: [content]
++   支持事件: morePress（点击更多/预告）, flipPress（点击去翻牌）, select（选中商品）
++   示例入参: {"session":"14点场","countdownHours":4,"countdownMinutes":45,"countdownSeconds":26,"subtitle":"金秋甜柚 低至¥2.8/个","flipCount":3,"products":[{"image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2225%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%8F%A0%E8%8F%9C%E5%8D%B7%3C%2Ftext%3E%3C%2Fsvg%3E","price":"7.8","originalPrice":"16.9"},{"image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2225%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%B2%99%E6%8B%89%3C%2Ftext%3E%3C%2Fsvg%3E","price":"12.8","originalPrice":"22.0"},{"image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2225%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%B8%89%E6%98%8E%E6%B2%BB%3C%2Ftext%3E%3C%2Fsvg%3E","price":"15.8","originalPrice":"28.0"}]}
++ - **HomeFeatures**（首页叮咚特色楼层）：首页品质之爱与特色金刚位横滑瓷片楼层，包含品牌特色标、天天赢免单入口和精选瓷片
++   支持插槽: [content]
++   支持事件: activityPress（点击活动入口）, tilePress（点击特色瓷片）
++   示例入参: {"activityText":"天天赢免单","tiles":[{"label":"寻味中国","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%AF%BB%E5%91%B3%E4%B8%AD%E5%9B%BD%3C%2Ftext%3E%3C%2Fsvg%3E"},{"label":"有机汇","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%9C%89%E6%9C%BA%E6%B1%87%3C%2Ftext%3E%3C%2Fsvg%3E"},{"label":"澳洲直达","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%BE%B3%E6%B4%B2%E7%9B%B4%E8%BE%BE%3C%2Ftext%3E%3C%2Fsvg%3E"},{"label":"配料干净","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E9%85%8D%E6%96%99%E5%B9%B2%E5%87%80%3C%2Ftext%3E%3C%2Fsvg%3E"},{"label":"减脂","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%87%8F%E8%84%82%3C%2Ftext%3E%3C%2Fsvg%3E"}]}
++ - **ProductWaterfall**（双列商品瀑布流）：首页双列交错瀑布流商品列表，支持商品卡片点击与加购事件
++   支持插槽: [content]
++   支持事件: cardPress（点击商品卡片）, add（点击加购）
++   示例入参: {"products":[{"id":"1","title":"叮咚自产 鲜嫩茼蒿 300g","price":"5.90","unit":"/把","benefitPoint":"叮咚基地｜当日采摘","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%8C%BC%E8%92%BF%3C%2Ftext%3E%3C%2Fsvg%3E","mktTags":[{"type":"green","text":"今日达"}]},{"id":"2","title":"乳山 鲜活带壳生蚝 6只","price":"29.90","unit":"/盒","benefitPoint":"乳山产地｜全批次检测","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E8%9A%9D%3C%2Ftext%3E%3C%2Fsvg%3E","mktTags":[{"type":"low-price","text":"近14天低价"}]}]}
++ - **CategoryHeader**（分类页头部）：分类页顶部搜索栏与一级横向分类滑动导航
++   支持插槽: [content]
++   支持事件: categorySelect（选择一级分类）, searchPress（点击搜索）, allPress（点击全部）
++   示例入参: {"searchPlaceholder":"请输入商品名称","selectedId":"seafood","categories":[{"id":"veg","label":"蔬菜豆制品"},{"id":"meat","label":"肉禽蛋"},{"id":"seafood","label":"水产海鲜"},{"id":"fruit","label":"水果鲜花"},{"id":"dairy","label":"乳品烘焙"},{"id":"cooked","label":"熟食卤味"}]}
++ - **CategoryView**（分类主视图）：分类页核心双列级联视图：左侧二级类目导航，右侧三级胶囊筛选与商品单列流
++   支持插槽: [content]
++   支持事件: subCategoryChange（切换二级分类）, subTagChange（切换三级标签）, sortChange（切换排序）, productPress（点击商品）, cartAdd（加购商品）
++   示例入参: {"subCategories":[{"id":"rec","name":"推荐"},{"id":"fresh","name":"新品"},{"id":"live","name":"活鲜"},{"id":"crab","name":"虾蟹"},{"id":"shell","name":"贝类"},{"id":"fish","name":"鱼类"}],"subTags":["全部","崇明好菜","绿叶蔬菜","根茎菌菇"],"activeSubTag":"全部","sort":"default","products":[{"id":"p1","title":"上海崇明本地茼蒿 200g","price":"6.90","unit":"/份","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%8C%BC%E8%92%BF%3C%2Ftext%3E%3C%2Fsvg%3E","benefitPoint":"新鲜采摘｜无农残认证","orderCount":"2.1万人已下单"},{"id":"p2","title":"大连鲜活生蚝 6颗/盒","price":"29.90","unit":"/盒","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E8%9A%9D%3C%2Ftext%3E%3C%2Fsvg%3E","benefitPoint":"鲜活直达｜高蛋白低脂","originPrice":"35.00","star":true}]}
++ - **CartHeader**（购物车头部提示）：购物车顶部站点配送时效提示与满额免运费凑单进度栏
++   支持插槽: [content]
++   支持事件: sitePress（点击配送站点）, addMorePress（点击去凑单）
++   示例入参: {"siteName":"叮咚长宁站","deliveryNotice":"最快29分钟送达","freeShippingThreshold":39,"currentAmount":28.5,"notice":"还差 10.5 元免配送费","extraTip":"自营商品满39元免基础运费"}
++ - **CartItemGroup**（购物车商品分组）：购物车商品项卡片流，集成勾选、数量步进、规格信息及失效商品折叠清理
++   支持插槽: [content]
++   支持事件: itemCheck（勾选状态变更）, itemQuantityChange（商品数量变更）, itemPress（点击商品）, clearExpired（清空失效商品）
++   示例入参: {"title":"自营生鲜","items":[{"id":"c1","title":"崇明生态草莓 500g 精装盒","spec":"500g/盒","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E6%80%81%E8%8D%89%E8%8E%93%3C%2Ftext%3E%3C%2Fsvg%3E","price":"29.90","originPrice":"38.00","quantity":2,"checked":true,"benefitTag":"直降¥8.1"},{"id":"c2","title":"日日鲜冷藏鲜牛奶 950ml","spec":"950ml/瓶","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E9%B2%9C%E7%89%9B%E5%A5%B6%3C%2Ftext%3E%3C%2Fsvg%3E","price":"12.80","quantity":1,"checked":true}]}
++ - **CartSettleBar**（购物车结算底栏）：购物车底部常驻结算栏：全选切换、总价计算、优惠明细提示与去结算按钮
++   支持插槽: [footer, content]
++   支持事件: checkAll（点击全选）, settle（点击去结算）
++   示例入参: {"allChecked":true,"totalPrice":"72.60","discountDesc":"已减¥18.10","selectedCount":3,"disabled":false}
++ - **ProfileHeader**（个人中心头部）：个人中心顶部用户信息、设置入口与绿卡/黑金会员特权卡片
++   支持插槽: [content]
++   支持事件: avatarPress（点击头像）, settingsPress（点击设置）, memberCardPress（点击会员卡片）
++   示例入参: {"nickname":"叮咚优质会员","avatar":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2215%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BC%9A%E5%91%98%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E","phone":"138****8888","memberType":"green-card","memberTitle":"绿卡会员 · 尊享8大特权","memberExpire":"2026-12-31 到期","memberActionText":"立即续费"}
++ - **ProfileOrderBelt**（订单状态金刚区）：个人中心订单履约状态横向快捷入口（待支付、待发货、待收货、待评价、退款售后）
++   支持插槽: [content]
++   支持事件: orderStatusPress（点击订单状态）, allOrdersPress（点击全部订单）
++   示例入参: {"title":"我的订单","allOrdersText":"全部订单","items":[{"key":"unpaid","label":"待支付","icon":"Credit card","badge":{"count":1}},{"key":"unshipped","label":"待发货","icon":"Box 1"},{"key":"unreceived","label":"待收货","icon":"Delivery","badge":{"count":2}},{"key":"unreviewed","label":"待评价","icon":"Comment"},{"key":"refund","label":"退款/售后","icon":"Call"}]}
++ - **ProfileServiceGrid**（常用服务网格）：个人中心常用功能与服务九宫格入口列表（优惠券、收货地址、客服、设置等）
++   支持插槽: [content]
++   支持事件: itemPress（点击服务项）
++   示例入参: {"title":"常用工具","items":[{"id":"coupon","label":"优惠券","icon":"Coupon 1","subLabel":"3张可用"},{"id":"address","label":"收货地址","icon":"Location"},{"id":"service","label":"联系客服","icon":"Call"},{"id":"security","label":"账户安全","icon":"Lock"},{"id":"history","label":"我的足迹","icon":"Time Circle"},{"id":"feedback","label":"意见反馈","icon":"Comment"},{"id":"about","label":"关于叮咚","icon":"Document"},{"id":"settings","label":"系统设置","icon":"Settings"}]}
++ - **CheckoutAddressDelivery**（提单地址与配送时效）：结算提单页顶部收货地址选择卡片与送达预约时段配置
++   支持插槽: [content]
++   支持事件: addressPress（点击选择或更换收货地址）, deliveryTimePress（点击更换配送时段）
++   示例入参: {"name":"张先生","phone":"138****8888","tag":"家","address":"上海市长宁区金钟路968号凌空SOHO 1号楼 502室","deliveryTime":"今天 18:30-19:00 送达","deliveryType":"叮咚专送"}
++ - **CheckoutPayBar**（提单支付底栏）：结算提单页底部常驻吸底支付栏，包含实付金额、优惠明细入口与支付按钮
++   支持插槽: [footer, content]
++   支持事件: payPress（点击立即支付）, detailPress（点击优惠明细）
++   示例入参: {"totalPrice":"89.50","totalDiscount":"已省¥21.30","payButtonText":"立即支付","disabled":false}
++ - **OrderTimeline**（订单履约时间轴）：订单详情页顶部履约状态时间轴进度与配送员联系入口
++   支持插槽: [content]
++   支持事件: contactRider（联系配送员）, statusDetailPress（点击查看履约详情轨迹）
++   示例入参: {"orderStatus":"商品正在极速配送中","statusDesc":"叮咚骑士正在赶往您的收货地址，请注意接听电话","riderName":"李师傅","riderPhone":"13912345678","nodes":[{"id":"ordered","title":"已下单","time":"17:30","active":true},{"id":"packed","title":"打包完成","time":"17:45","active":true},{"id":"delivering","title":"配送中","time":"18:02","active":true},{"id":"finished","title":"已送达","active":false}]}
++ - **OrderActionBar**（订单详情操作栏）：订单详情中部状态摘要 + 操作按钮组，按订单状态切换不同按钮文案与排列（待支付/已分拣/配送中）
++   支持插槽: [content]
++   支持事件: morePress（「更多」菜单点击）, buttonPress（操作按钮按下）
++   示例入参: {"state":"pending-pay","statusTitle":"等待支付（剩余 14:32 自动取消）","totalAmount":"89.50"}
++ - **OrderItem**（订单商品项）：订单详情专用商品列表项：不带勾选与数量步进，底部带「加购物车」按钮；按 Figma 商品卡片 10204:25180
++   支持插槽: [content]
++   支持事件: addToCart（加购按钮按下）, itemPress（点击商品）
++   示例入参: {"items":[{"id":"oi1","title":"崇明生态草莓 500g 精装盒","spec":"500g/盒","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E6%80%81%E8%8D%89%E8%8E%93%3C%2Ftext%3E%3C%2Fsvg%3E","price":"29.90","originPrice":"38.00","showAddToCart":true},{"id":"oi2","title":"日日鲜冷藏鲜牛奶 950ml","spec":"950ml/瓶","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E9%B2%9C%E7%89%9B%E5%A5%B6%3C%2Ftext%3E%3C%2Fsvg%3E","price":"12.80","showAddToCart":true}]}
++ - **OrderItemCorridor**（提单页商品泳道）：提单页专用商品清单（横向泳道 + 右侧共 N 件查看更多），按 Figma 甬道商卡 4470:134365
++   支持插槽: [content]
++   支持事件: titlePress（顶部左侧标题点击）, deliveryPress（顶部右侧配送时效点击）, itemPress（点击单个商品）, morePress（查看更多商品）
++   示例入参: {"title":"送达时间","deliveryNotice":"尽快送达（预计 18:30）","items":[{"id":"c1","title":"崇明生态草莓","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E7%94%9F%E6%80%81%E8%8D%89%E8%8E%93%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"c2","title":"日日鲜冷藏鲜牛奶","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E9%B2%9C%E7%89%9B%E5%A5%B6%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"c3","title":"赣南脐橙","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%B5%A3%E5%8D%97%E8%84%90%E6%A9%99%3C%2Ftext%3E%3C%2Fsvg%3E","temperatureTag":"常温"},{"id":"c4","title":"智利车厘子","image":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2237%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E8%BD%A6%E5%8E%98%E5%AD%90%3C%2Ftext%3E%3C%2Fsvg%3E","temperatureTag":"冰鲜"}]}
++
++ ### 可用组件（只用来理解楼层；页面配置里只能写楼层）
++ - **Button**（SENTINEL_LABEL，ui）：SENTINEL_COMPONENT
++   使用规则摘要: 什么时候用：SENTINEL_COMPONENT_RULE
++
++ ### 可用动作列表（Actions）
++ - **set**：为页面状态变量赋值
++   签名格式: `{ action: "set", var: string, value: any }`
++ - **increment**：为数值型状态变量递增或递减
++   签名格式: `{ action: "increment", var: string, by?: number }`
++ - **toggle**：为布尔型状态变量取反
++   签名格式: `{ action: "toggle", var: string }`
++ - **openOverlay**：打开指定名称的浮层面板
++   签名格式: `{ action: "openOverlay", overlay: string }`
++ - **closeOverlay**：关闭当前处于打开状态的浮层面板
++   签名格式: `{ action: "closeOverlay" }`
++ - **toast**：弹出轻提示 Toast
++   签名格式: `{ action: "toast", text: string }`
++ - **setState**：切换到页面配置中声明的命名状态
++   签名格式: `{ action: "setState", state: string }`
++ - **navigate**：页面路由跳转
++   签名格式: `{ action: "navigate", to: string }`
++
+
+ ❯ test/ai-generate.test.ts:490:20
+    488|     const prompt = buildSystemPrompt(loadAIContext(dir))
+    489|     expect(prompt).toContain('SENTINEL_BLOCK_RULE')
+    490|     expect(prompt).toContain('- **Button**（SENTINEL_LABEL）')
+       |                    ^
+    491|     expect(prompt).not.toContain('SENTINEL_COMPONENT')
+    492|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| test/ai-generate.test.ts > 生成上下文：使用规则与组件清单进系统提示词（评审 C1 第 2 条） > 真实清单：系统提示词不超过 SYSTEM_PROMPT_MAX_CHARS，楼层使用规则与组件清单都在里面
+AssertionError: expected 80036 to be less than or equal to 80000
+ ❯ test/ai-generate.test.ts:499:27
+    497|     const context = loadAIContext(dir)
+    498|     const prompt = buildSystemPrompt(context)
+    499|     expect(prompt.length).toBeLessThanOrEqual(SYSTEM_PROMPT_MAX_CHARS)
+       |                           ^
+    500|
+    501|     // 有「## 什么时候用」一节的楼层：该节第一句进了提示词
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| test/manifest.test.ts > manifest：「用到的设计变量」准确性（final-fix D3） > blocks.json 条目带 events（name/label/description，有 payload 时 payloadSchema 是该 payload 的 JSON Schema，任务 2 需求 2）
+AssertionError: expected { name: 'claim', label: '领取优惠券', …(2) } to match object { name: 'claim', …(2) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "description": "couponId 为该券的 id",
+-   "label": "领取/使用优惠券",
++   "description": "按钮为「立即领取」「立即膨胀」时发出；couponId 为该券的 id",
++   "label": "领取优惠券",
+    "name": "claim",
+  }
+
+ ❯ test/manifest.test.ts:345:19
+    343|     const couponList = blocksManifest.find((b) => b.name === 'CouponLi…
+    344|     const claim = couponList!.events.find((e) => e.name === 'claim')
+    345|     expect(claim).toMatchObject({ name: 'claim', label: '领取/使用优惠券', de…
+       |                   ^
+    346|     expect(claim!.payloadSchema).not.toBeNull()
+    347|     const claimSchema = claim!.payloadSchema as { properties?: Record<…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 55 passed (58)
+   Start at  12:53:56
+   Duration  9.70s (transform 489ms, setup 0ms, import 786ms, tests 9.61s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/ai-generate.test.ts test/manifest.test.ts
+exit=1

@@ -47,7 +47,9 @@ export const couponListDef = blockDef({
   props: couponListProps,
   slots: ['content'],
   events: [
-    { name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id', payload: claimPayload },
+    { name: 'claim', label: '领取优惠券', description: '按钮为「立即领取」「立即膨胀」时发出；couponId 为该券的 id', payload: claimPayload },
+    // 接手 T8（T7 评审 Minor 2：「去使用」仍发 claim、点了没反应）：按钮处于「去使用」（没写 button、button: 'use' 或已领取）时发出
+    { name: 'use', label: '去使用优惠券', description: '按钮为「去使用」时发出（含领取之后变成「去使用」的券）；couponId 为该券的 id', payload: couponIdPayload },
     { name: 'scopePress', label: '查看使用范围', description: 'couponId 为该券的 id', payload: couponIdPayload },
   ],
   variants: [

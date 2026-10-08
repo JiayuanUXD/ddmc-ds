@@ -88,9 +88,11 @@ describe('组件页：CouponList（楼层，事件带载荷）', () => {
     // 改用事件表格里「claim」事件自己的中文名单元格（events[].label，只会在 detail.contract?.events
     // 懒加载到位后渲染进表格，且这句话足够具体，不会像"事件"/"couponId"/"claim"这些通用词那样在
     // rules.md 正文或参数表里重复出现，不会撞 strict mode violation）作为等待锚点。
-    await expect.element(screen.getByRole('cell', { name: '领取/使用优惠券', exact: true })).toBeInTheDocument()
+    // 接手 T8：CouponList 把「去使用」拆成 use 事件后，claim 的中文名由「领取/使用优惠券」改为「领取优惠券」，同时断言新事件 use 也在表里
+    await expect.element(screen.getByRole('cell', { name: '领取优惠券', exact: true })).toBeInTheDocument()
     expect(screen.container.textContent).toContain('claim')
-    expect(screen.container.textContent).toContain('领取/使用优惠券')
+    expect(screen.container.textContent).toContain('领取优惠券')
+    await expect.element(screen.getByRole('cell', { name: '去使用优惠券', exact: true })).toBeInTheDocument()
     expect(screen.container.textContent).toContain('couponId')
     // CouponList 没有声明 callbacks，「回调」一节应该整块隐藏，不是渲染一张空表格
     expect(screen.container.textContent).not.toContain('回调')

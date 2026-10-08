@@ -342,7 +342,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
 
     const couponList = blocksManifest.find((b) => b.name === 'CouponList')
     const claim = couponList!.events.find((e) => e.name === 'claim')
-    expect(claim).toMatchObject({ name: 'claim', label: '领取/使用优惠券', description: 'couponId 为该券的 id' })
+    expect(claim).toMatchObject({ name: 'claim', label: '领取优惠券', description: '按钮为「立即领取」「立即膨胀」时发出；couponId 为该券的 id' }) // 接手 T8 拆出 use 后改名
     expect(claim!.payloadSchema).not.toBeNull()
     const claimSchema = claim!.payloadSchema as { properties?: Record<string, unknown>; required?: string[] }
     expect(claimSchema.properties).toHaveProperty('couponId')

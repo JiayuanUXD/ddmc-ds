@@ -15,3 +15,27 @@ describe('真实商详页（content/pages/product-detail）：领券后按钮变
     expect(screen.getByRole('button', { name: '去使用' }).elements().length).toBe(useBefore + 1)
   })
 })
+
+// 接手 T8 先做的 T7 遗留小项 2（评审 Minor 2）：「去使用」原来仍发 claim、写进同一个值，点了没反应。现在 CouponList 在按钮处于
+// 「去使用」时发 use（{ couponId }），商详页把 use 绑到 navigate category（去逛商品），导出页会提示「将跳转到 category」。
+describe('真实商详页：「去使用」跳转到分类页', () => {
+  it('可用券点「去使用」→ 提示「将跳转到 category」', async () => {
+    const screen = await renderRealPage('product-detail', 'viewCoupons')
+    const use = screen.getByRole('button', { name: '去使用' })
+    await expect.poll(() => use.elements().length).toBeGreaterThan(0)
+    await use.first().click()
+    await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('将跳转到 category')).toBe(true)
+  })
+
+  it('领券后变成「去使用」的那一张，再点也跳转到分类页', async () => {
+    const screen = await renderRealPage('product-detail', 'viewCoupons')
+    const expand = screen.getByRole('button', { name: '立即膨胀' })
+    await expect.poll(() => expand.elements().length).toBe(2)
+    const before = screen.getByRole('button', { name: '去使用' }).elements().length
+    await expand.first().click()
+    const use = screen.getByRole('button', { name: '去使用' })
+    await expect.poll(() => use.elements().length).toBe(before + 1)
+    await use.first().click()
+    await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('将跳转到 category')).toBe(true)
+  })
+})

@@ -152,6 +152,7 @@
             },
             "on": {
               "claim": [{ "action": "set", "var": "claimedCouponIds", "value": { "$event": "claimedIds" } }],
+              "use": [{ "action": "navigate", "to": "category" }],
               "scopePress": [{ "action": "navigate", "to": "适用商品" }]
             }
           },
@@ -165,6 +166,7 @@
             },
             "on": {
               "claim": [{ "action": "set", "var": "claimedCouponIds", "value": { "$event": "claimedIds" } }],
+              "use": [{ "action": "navigate", "to": "category" }],
               "scopePress": [{ "action": "navigate", "to": "适用商品" }]
             }
           }

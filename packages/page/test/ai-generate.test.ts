@@ -474,7 +474,7 @@ describe('生成上下文：使用规则与组件清单进系统提示词（评�
     for (const d of created.splice(0)) rmSync(d, { recursive: true, force: true })
   })
 
-  it('临时清单里楼层 rules 与组件 summary 的哨兵都进了系统提示词', () => {
+  it('临时清单里楼层 rules 与组件中文名的哨兵进了系统提示词；组件 summary 与规则不进（压缩第 ③ 步，接手 T8 启用）', () => {
     const dir = mk('ddmc-ai-ctx-')
     const blockName = Object.values(blockContracts)[0]!.name
     writeFileSync(
@@ -483,11 +483,12 @@ describe('生成上下文：使用规则与组件清单进系统提示词（评�
     )
     writeFileSync(
       join(dir, 'components.json'),
-      JSON.stringify([{ name: 'Button', label: '按钮', layer: 'ui', summary: 'SENTINEL_COMPONENT', source: 'packages/ui/src/button', rules: null }]),
+      JSON.stringify([{ name: 'Button', label: 'SENTINEL_LABEL', layer: 'ui', summary: 'SENTINEL_COMPONENT', source: 'packages/ui/src/button', rules: '# 按钮\n\n## 什么时候用\nSENTINEL_COMPONENT_RULE\n' }]),
     )
     const prompt = buildSystemPrompt(loadAIContext(dir))
     expect(prompt).toContain('SENTINEL_BLOCK_RULE')
-    expect(prompt).toContain('SENTINEL_COMPONENT')
+    expect(prompt).toContain('- **Button**（SENTINEL_LABEL）')
+    expect(prompt).not.toContain('SENTINEL_COMPONENT')
   })
 
   it('真实清单：系统提示词不超过 SYSTEM_PROMPT_MAX_CHARS，楼层使用规则与组件清单都在里面', () => {

@@ -166,7 +166,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases()] // 接手 T7：CouponList 的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases()] // 接手 T7/T8：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -249,5 +249,17 @@ function couponListCases(): PayloadCase[] {
     // 变体 member：一张会员券 member-8，按钮「立即膨胀」，使用范围「限指定商品可用」；没有已领的券
     { block: 'CouponList', variant: 'member', target: { role: 'button', name: '立即膨胀' }, event: 'claim', payload: { couponId: 'member-8', claimedIds: ['member-8'] } },
     { block: 'CouponList', variant: 'member', target: { role: 'button', name: '限指定商品可用' }, event: 'scopePress', payload: { couponId: 'member-8' } },
+  ]
+}
+
+// 接手 T8 先做的 T7 遗留小项（评审 Minor 1、2），同样放在文件末尾、不挪动上面的行号：
+// - CartHeader 变体 computed：只勾 c1（8.90 × 2 = 17.80），门槛 39 → 差 39.00 − 17.80 = 21.20 元，「去凑单」载荷 neededAmount 21.2
+// - CouponList 变体 available：available-6 没写 button（默认「去使用」）→ 点「去使用」发 use，载荷 { couponId }
+function t8FollowupCases(): PayloadCase[] {
+  return [
+    { block: 'CartHeader', variant: 'computed', target: { role: 'button', name: '去凑单' }, event: 'addMorePress', payload: { neededAmount: 21.2 } },
+    { block: 'CouponList', variant: 'available', target: { role: 'button', name: '去使用' }, event: 'use', payload: { couponId: 'available-6' } },
+    // 已领的 member-8（claimedIds 含它）按钮变「去使用」，再点发 use 而不是 claim
+    { block: 'CouponList', variant: 'member', props: { claimedIds: ['member-8'] }, target: { role: 'button', name: '去使用' }, event: 'use', payload: { couponId: 'member-8' } },
   ]
 }
