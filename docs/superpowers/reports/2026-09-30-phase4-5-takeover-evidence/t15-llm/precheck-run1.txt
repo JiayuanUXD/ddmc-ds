@@ -1,0 +1,2 @@
+# 模型名 deepseek-flash 来自 GET https://api.deepseek.com/models 查询（见 models.txt），经命令前缀的进程环境传入，未写入 .env.local
+DEEPSEEK_API_KEY: 有 DEEPSEEK_MODEL: 有

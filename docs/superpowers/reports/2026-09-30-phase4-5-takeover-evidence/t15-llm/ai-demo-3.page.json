@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "dsVersion": "0.1.0",
+  "id": "ai-demo-3",
+  "title": "积分商城",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "standard",
+      "title": "积分商城",
+      "showCart": false,
+      "showShare": false
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "pointsBalance",
+        "type": "ProfileBenefitBar",
+        "props": {
+          "items": [
+            {
+              "key": "points",
+              "value": "1280",
+              "label": "我的积分"
+            },
+            {
+              "key": "coupon",
+              "value": "3",
+              "label": "待用券"
+            },
+            {
+              "key": "balance",
+              "value": "0.00",
+              "label": "余额·充值(元)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "signInNotice",
+        "type": "PageNotice",
+        "props": {
+          "type": "white-button",
+          "text": "每日签到领积分，连续签到 7 天最高得 50 积分",
+          "actionText": "签到",
+          "closable": false,
+          "visible": true
+        },
+        "on": {
+          "actionPress": [
+            {
+              "action": "toast",
+              "text": "签到成功，积分 +5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "redeemWaterfall",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": [
+            {
+              "id": "p1",
+              "title": "崇明鲜嫩茼蒿 300g",
+              "price": "500",
+              "unit": "积分",
+              "benefitPoint": "仅需500积分｜积分兑换专区",
+              "image": {
+                "$asset": "goods/信息流商品图/1.png"
+              },
+              "mktTags": [
+                {
+                  "type": "green",
+                  "text": "积分兑换"
+                }
+              ]
+            },
+            {
+              "id": "p2",
+              "title": "良芯匠人手工白馒头 4只",
+              "price": "800",
+              "unit": "积分",
+              "benefitPoint": "仅需800积分｜限量200份",
+              "image": {
+                "$asset": "goods/自有品牌/良芯匠人/01.png"
+              },
+              "mktTags": [
+                {
+                  "type": "orange",
+                  "text": "限量"
+                }
+              ]
+            },
+            {
+              "id": "p3",
+              "title": "智利车厘子 500g",
+              "price": "3000",
+              "unit": "积分",
+              "benefitPoint": "仅需3000积分｜会员加赠",
+              "image": {
+                "$asset": "goods/紫/车厘子01.png"
+              },
+              "mktTags": [
+                {
+                  "type": "low-price",
+                  "text": "积分低价"
+                }
+              ]
+            },
+            {
+              "id": "p4",
+              "title": "叮咚好食光轻食沙拉 1份",
+              "price": "1200",
+              "unit": "积分",
+              "benefitPoint": "仅需1200积分｜当日现做",
+              "image": {
+                "$asset": "goods/自有品牌/叮咚好食光/01.png"
+              },
+              "mktTags": [
+                {
+                  "type": "green",
+                  "text": "积分兑换"
+                }
+              ]
+            },
+            {
+              "id": "p5",
+              "title": "乳山鲜活带壳生蚝 6只",
+              "price": "1800",
+              "unit": "积分",
+              "benefitPoint": "仅需1800积分｜鲜活直达",
+              "image": {
+                "$asset": "goods/信息流商品图/4.png"
+              },
+              "mktTags": [
+                {
+                  "type": "frenzy-price",
+                  "text": "疯抢专享价"
+                }
+              ]
+            }
+          ]
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "toast",
+              "text": "查看兑换商品详情"
+            }
+          ],
+          "add": [
+            {
+              "action": "toast",
+              "text": "已加入兑换清单"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

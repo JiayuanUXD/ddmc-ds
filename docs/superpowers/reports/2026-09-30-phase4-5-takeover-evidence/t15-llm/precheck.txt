@@ -1,2 +1,2 @@
-# 模型名 deepseek-flash 来自 GET https://api.deepseek.com/models 查询（见 models.txt），经命令前缀的进程环境传入，未写入 .env.local
+# 接手 T15 修复轮重跑（提交 064fadc）：DEEPSEEK_MODEL=deepseek-flash 经命令前缀的进程环境传入（模型名来自 T15 的 GET https://api.deepseek.com/models，见 models.txt），密钥来自工作树根 .env.local；本文件只记有/没有
 DEEPSEEK_API_KEY: 有 DEEPSEEK_MODEL: 有

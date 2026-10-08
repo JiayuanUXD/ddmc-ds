@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "dsVersion": "0.1.0",
+  "id": "ai-demo-1",
+  "title": "订单详情",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "standard",
+      "title": "订单详情",
+      "showCart": false,
+      "showShare": false
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "orderStatusHeader",
+        "type": "OrderStatusHeader",
+        "props": {
+          "status": "配送中",
+          "detailText": "详细信息"
+        }
+      },
+      {
+        "id": "orderActionBar",
+        "type": "OrderActionBar",
+        "props": {
+          "state": "delivering",
+          "statusTitle": "尽快送达（预计16:30前）",
+          "tip": "无法送货上门，骑手将在楼下与您联系",
+          "statusNote": "因特殊时期配送量大，送达时间可能略有延迟，敬请谅解"
+        }
+      },
+      {
+        "id": "orderRiderPanel",
+        "type": "OrderRiderPanel",
+        "props": {
+          "riderName": "丁小咚",
+          "unreadCount": 2
+        }
+      },
+      {
+        "id": "orderInfoRows",
+        "type": "OrderInfoRows",
+        "props": {
+          "rows": [
+            {
+              "label": "预约时间",
+              "value": "11月28日 16:00-17:00"
+            },
+            {
+              "label": "收货地址",
+              "value": "上海市浦东新区鑫智汇科技产业园2号楼6楼\n叮小咚 12388889999"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orderItem",
+        "type": "OrderItem",
+        "props": {
+          "items": [
+            {
+              "id": "oi1",
+              "title": "日日鲜 鲜鸡蛋 10枚",
+              "image": {
+                "$asset": "profile/order/product-thumb.png"
+              },
+              "unitPrice": "单价: ¥19.90/份",
+              "paidPrice": "实付￥19.90/份",
+              "quantityText": "数量: 1份",
+              "tags": [
+                {
+                  "text": "安全溯源",
+                  "tone": "marketing"
+                }
+              ],
+              "showAddToCart": true
+            },
+            {
+              "id": "oi2",
+              "title": "海鲜捞汁（升级版本）500ml",
+              "image": {
+                "$asset": "cart/product-haoxian.png"
+              },
+              "options": [
+                "处理方式: 清洗干净"
+              ],
+              "unitPrice": "单价: ¥15.90/份",
+              "paidPrice": "实付￥15.90/份",
+              "quantityText": "数量: 1份",
+              "hints": [
+                {
+                  "tag": "称重退差价",
+                  "text": "因重量误差300g，已退款￥1.99"
+                }
+              ],
+              "showAddToCart": true
+            },
+            {
+              "id": "oi3",
+              "title": "元气森林气泡水 乳酸菌味 1瓶",
+              "image": {
+                "$asset": "checkout/product-yuanqi-qipaoshui.png"
+              },
+              "unitPrice": "单价: ¥6.90/瓶",
+              "paidPrice": "实付￥13.80/份",
+              "quantityText": "数量: 2瓶",
+              "tip": "气泡水冷藏后口感更佳，开封后请尽快饮用",
+              "showAddToCart": true
+            },
+            {
+              "id": "oi4",
+              "title": "崇明小葱 200g",
+              "image": {
+                "$asset": "cart/product-xiaocong.png"
+              },
+              "unitPrice": "单价: ¥4.28/份",
+              "paidPrice": "实付￥4.28/份",
+              "quantityText": "数量: 1份",
+              "showAddToCart": true
+            }
+          ],
+          "feeRows": [
+            {
+              "label": "商品金额",
+              "value": "¥49.60"
+            },
+            {
+              "label": "配送费",
+              "value": "¥5.00"
+            },
+            {
+              "label": "包装费",
+              "value": "¥1.00"
+            },
+            {
+              "label": "优惠券",
+              "value": "-¥10.00"
+            },
+            {
+              "label": "实付金额",
+              "value": "¥45.60",
+              "highlight": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "orderRewardEntry",
+        "type": "OrderRewardEntry",
+        "props": {
+          "title": "叮咚鱼塘奖励",
+          "highlight": "20g",
+          "text": "饲料待领取"
+        }
+      },
+      {
+        "id": "orderAdSlot",
+        "type": "AdSlot",
+        "props": {
+          "alt": "广告"
+        }
+      }
+    ]
+  }
+}
