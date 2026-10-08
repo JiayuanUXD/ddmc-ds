@@ -23,7 +23,7 @@
 
 ## 文件
 
-- `red-p9.log` → `green-p9-unit.log`、`green-p9-page-all.log`：第 1 项。RED 21 条失败（新测试文件 `ai-toast-only.test.ts` 12 条、`check-pages.test.ts` 新增 1 条、`no-toast-only.test.ts` 改为调用 src 函数后 9 条）；GREEN 后 page 包 30 个文件 449 条全部通过。
+- `red-p9.log` → `green-p9-unit.log`、`green-p9-page-all.log`：第 1 项。RED 21 条失败（新测试文件 `ai-toast-only.test.ts` 13 条中 11 条失败，另 2 条「toast 伴随真实动作不报」「提示词长度」是护栏、改前就通过；`check-pages.test.ts` 新增 1 条；`no-toast-only.test.ts` 改为调用 src 函数后 9 条）；GREEN 后 page 包 30 个文件 449 条全部通过。
 - `readme-counts.log`：第 2 项的计数输出。
 - `red-export-notices.log`（函数不存在）、`red-export-notices-tailwind.log`（第一版实现漏了 tailwindcss）→ `green-export-all.log`（export 6 个文件 77 条）、`green-docs-notices.log`（文档站两份声明测试 21 条）：第 3 项。
 - `export-notices-packages.txt`：干净检出上 `pnpm export` 产出的 7 份声明各列了哪些包。
