@@ -5,11 +5,11 @@
 - 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
-- 当前状态：阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌）。**阶段 4–5 复验收不通过（2026-09-30）**，设计负责人决定由 Claude Code 接手全部后续工作（分支 `fix/phase45-takeover`，计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md`）；交接状态以 `docs/handoff/STATUS.md` 为准。
+- 当前状态：阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌）。阶段 4–5 复验收不通过（2026-09-30）后由 Claude Code 接手（分支 `fix/phase45-takeover`，计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md`）；**接手修复完成（2026-10-08），待设计负责人验收**：验收记录 `docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md`。交接状态以 `docs/handoff/STATUS.md` 为准（STATUS 的变更提案待批准）。
   - 阶段 3「基础组件」验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`；
   - 阶段 4、5 的原验收记录（`docs/superpowers/reports/2026-09-29-phase4-acceptance.md`、`2026-09-29-phase5-acceptance.md`）已加勘误，事实以修复波记录 `2026-09-29-phase4-5-fix-wave.md`（含接手时的勘误）与复验收报告 `2026-09-30-phase4-5-reacceptance.md` 为准；
   - 单文件 HTML 导出预算 2.2 MB（设计负责人 2026-09-30 决定 D-5，原为 2 MB）；
-  - 测试数、设计变量数、各页导出体积等数字在接手完成时按当次命令输出更新，这里不再保留旧数字。
+  - 接手终验（干净检出 `593ad0d`，命令原始输出在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/`）：215 个测试文件、7,080 个用例全部通过；896 个设计变量，代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7；7 个导出页 612 KB（提单）～ 2212 KB（首页），预算 2253 KB。
 
 ## 核心组件与楼层清单
 

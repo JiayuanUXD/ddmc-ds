@@ -1,0 +1,56 @@
+# check-record.mjs 反证：把最终记录复制到 scratchpad，逐项改坏一处，应当以 1 退出并指出差异（第一版只查覆盖率原文「出现过」，改坏其中一处时漏报；已改为每一处都比对，下面是改后的结果）
+## 改坏：「packages/ui | 48 | 0 | 1677」→「packages/ui | 48 | 0 | 1676」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g3 packages/ui（文件通过/文件失败/用例通过/用例失败/跳过）：记录「48/0/1676/0/0」 vs 日志「48/0/1677/0/0」
+exit=1
+## 改坏：「home.html | 2212 KB」→「home.html | 2210 KB」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g8 home.html 体积：记录「2210 KB」 vs 日志「2212 KB」
+exit=1
+## 改坏：「阶段 2 | 1 | 5 | 19 | 0」→「阶段 2 | 1 | 5 | 18 | 0」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g10 阶段 2（exit/待确认/代为决定待追认/漂移或尚未写入）：记录「1/5/18/0」 vs 日志「1/5/19/0」
+exit=1
+## 改坏：「总体覆盖率 99.5%（1810/1819 次）」→「总体覆盖率 99.7%（1813/1819 次）」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g11 覆盖率：记录「总体覆盖率 99.7%（1813/1819 次）」 vs 日志「总体覆盖率 99.5%（1810/1819 次）」
+exit=1
+## 改坏：「`g09-docs-build` | 0」→「`g09-docs-build` | 1」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g09-docs-build 的 exit：记录「1」 vs 日志「0」
+exit=1
+## 改坏：「合计（11 个包） | 215 | 0 | 7080」→「合计（11 个包） | 215 | 0 | 7074」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - g3 合计（文件通过/文件失败/用例通过/用例失败/跳过）：记录「215/0/7074/0/0」 vs 日志「215/0/7080/0/0」
+exit=1
+## 改坏：「被验证的提交：`593ad0d`」→「被验证的提交：`6478c33`」
+记录：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/t16/cp.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+不一致 1 处：
+  - 记录「## 2」里没有被验证的提交号 593ad0d
+exit=1
+## 原记录
+记录：docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+全部一致
+exit=0

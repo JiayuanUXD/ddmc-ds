@@ -1,0 +1,5 @@
+记录：docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md
+日志：docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates（22 个，提交 593ad0d）
+比对的表格行：51
+全部一致
+exit=0

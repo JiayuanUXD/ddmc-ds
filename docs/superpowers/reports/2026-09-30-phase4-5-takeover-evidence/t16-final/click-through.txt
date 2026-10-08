@@ -1,0 +1,539 @@
+# 7 个导出页逐页点击记录（接手 T16 Step 2）
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t16（提交 593ad0d）；生成：2026-10-08T14:36:33.466Z
+# 视口 390×844（layout.screen）；http(s) 请求一律拦截计数（断网）；每次点击前重新加载页面；点击后等 400ms
+# 页面：cart、category、checkout、home、order-detail、product-detail、profile（dist-html/index.html 是导出目录页，不在范围内）
+
+== cart #state=（默认）（默认）
+   图片 9 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 13 个，没有可见焦点环 0
+   候选元素 17 个（交互元素 17、cursor:pointer 元素 0）；截图 shots/cart--default.png
+ok   [cart/default#0] checkbox 「勾选元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 状态变化｜文字[cartHeader] 「快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基础运费 」→「快29分钟送达 还差 19.10 元免配送费 自营生鲜满39元免基础运费」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 19 .90 已减¥0.99 去结算(1)」；状态属性 cartItemGroup:勾选元气森林气泡水乳酸菌味 1瓶:checked=false；cartSettleBar:全选购物车所有商品:checked=false
+ok   [cart/default#1] button[button] 「查看元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/default#2] button[button] 「元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/default#3] button[button] 「减少元气森林气泡水乳酸菌味 1瓶数量」 @cartItemGroup → 状态变化｜文字[cartHeader] 「快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基础运费 」→「快29分钟送达 还差 10.20 元免配送费 自营生鲜满39元免基础运费」；文字[cartItemGroup] 「 .90 ¥12.80 2 海鲜捞汁（升级版本）500ml ¥ 19 .」→「 .90 ¥12.80 1 海鲜捞汁（升级版本）500ml ¥ 19 .」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 28 .80 已减¥4.89 去结算(2)」；文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 2 购物车 我的」；状态属性 TabBar:2 购物车:selected=true
+ok   [cart/default#4] button[button] 「增加元气森林气泡水乳酸菌味 1瓶数量」 @cartItemGroup → 状态变化｜文字[cartHeader] 「宁站 最快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基」→「宁站 最快29分钟送达 已免配送费 自营生鲜满39元免基础运费」；文字[cartItemGroup] 「 .90 ¥12.80 2 海鲜捞汁（升级版本）500ml ¥ 19 .」→「 .90 ¥12.80 3 海鲜捞汁（升级版本）500ml ¥ 19 .」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 46 .60 已减¥12.69 去结算(4)」；文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=true；滚动位置变化
+ok   [cart/default#5] checkbox 「勾选海鲜捞汁（升级版本）500ml」 @cartItemGroup → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基础运费」→「最快29分钟送达 还差 21.20 元免配送费 自营生鲜满39元免基础运」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 17 .80 已减¥7.80 去结算(2)」；状态属性 cartItemGroup:勾选海鲜捞汁（升级版本）500ml:checked=false；cartSettleBar:全选购物车所有商品:checked=false
+ok   [cart/default#6] button[button] 「查看海鲜捞汁（升级版本）500ml」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/default#7] button[button] 「海鲜捞汁（升级版本）500ml」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/default#8] button[button] 「减少海鲜捞汁（升级版本）500ml数量」 @cartItemGroup → 不可交互（禁用）｜点击方式：force（真实点击失败：locator.click: Timeout 2500ms exceeded.）
+ok   [cart/default#9] button[button] 「增加海鲜捞汁（升级版本）500ml数量」 @cartItemGroup → 状态变化｜文字[cartHeader] 「宁站 最快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基」→「宁站 最快29分钟送达 已免配送费 自营生鲜满39元免基础运费」；文字[cartItemGroup] 「 .90 ¥20.89 1」→「 .90 ¥20.89 2」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 57 .60 已减¥9.78 去结算(4)」；文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=true；滚动位置变化
+ok   [cart/default#10] checkbox 「全选购物车所有商品」 @cartSettleBar → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 1.30 元免配送费 自营生鲜满39元免基础运费」→「最快29分钟送达 还差 39.00 元免配送费 自营生鲜满39元免基础运」；文字[cartSettleBar] 「全选 合计: ¥ 37 .70 已减¥8.79 去结算(3)」→「全选 合计: ¥ 0 .00 去结算」；状态属性 cartItemGroup:勾选元气森林气泡水乳酸菌味 1瓶:checked=false；cartItemGroup:勾选海鲜捞汁（升级版本）500ml:checked=false；cartSettleBar:全选购物车所有商品:checked=false；滚动位置变化
+ok   [cart/default#11] button[button] 「去结算(3)」 @cartSettleBar → 跳转提示｜toast「将跳转到 checkout」
+ok   [cart/default#12] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:3 购物车:selected=false
+ok   [cart/default#13] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=true；TabBar:3 购物车:selected=false
+ok   [cart/default#14] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:吃什么:selected=true；TabBar:3 购物车:selected=false
+ok   [cart/default#15] tab 「3 购物车」 @TabBar → 已选中项（再次点击保持不变）
+ok   [cart/default#16] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:3 购物车:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== cart #state=expired（含失效商品）
+   图片 9 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 9 个，没有可见焦点环 0
+   候选元素 13 个（交互元素 13、cursor:pointer 元素 0）；截图 shots/cart--expired.png
+ok   [cart/expired#0] checkbox 「勾选元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 21.20 元免配送费 自营生鲜满39元免基础运」→「最快29分钟送达 还差 39.00 元免配送费 自营生鲜满39元免基础运」；文字[cartSettleBar] 「全选 合计: ¥ 17 .80 已减¥7.80 去结算(2)」→「全选 合计: ¥ 0 .00 去结算」；状态属性 cartItemGroup:勾选元气森林气泡水乳酸菌味 1瓶:checked=false；cartSettleBar:全选购物车所有商品:checked=false；滚动位置变化
+ok   [cart/expired#1] button[button] 「查看元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/expired#2] button[button] 「元气森林气泡水乳酸菌味 1瓶」 @cartItemGroup → 跳转提示｜toast「将跳转到 product-detail」
+ok   [cart/expired#3] button[button] 「减少元气森林气泡水乳酸菌味 1瓶数量」 @cartItemGroup → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 21.20 元免配送费 自营生鲜满39元免基础运」→「最快29分钟送达 还差 30.10 元免配送费 自营生鲜满39元免基础运」；文字[cartItemGroup] 「 .90 ¥12.80 2 失效商品 (1) 清空失效商品 ! 红洋葱 」→「 .90 ¥12.80 1 失效商品 (1) 清空失效商品 ! 红洋葱 」；文字[cartSettleBar] 「全选 合计: ¥ 17 .80 已减¥7.80 去结算(2)」→「全选 合计: ¥ 8 .90 已减¥3.90 去结算(1)」；文字[TabBar] 「首页 分类 2 购物车 我的」→「首页 分类 1 购物车 我的」；状态属性 TabBar:1 购物车:selected=true
+ok   [cart/expired#4] button[button] 「增加元气森林气泡水乳酸菌味 1瓶数量」 @cartItemGroup → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 21.20 元免配送费 自营生鲜满39元免基础运」→「最快29分钟送达 还差 12.30 元免配送费 自营生鲜满39元免基础运」；文字[cartItemGroup] 「 .90 ¥12.80 2 失效商品 (1) 清空失效商品 ! 红洋葱 」→「 .90 ¥12.80 3 失效商品 (1) 清空失效商品 ! 红洋葱 」；文字[cartSettleBar] 「全选 合计: ¥ 17 .80 已减¥7.80 去结算(2)」→「全选 合计: ¥ 26 .70 已减¥11.70 去结算(3)」；文字[TabBar] 「首页 分类 2 购物车 我的」→「首页 分类 3 购物车 我的」；状态属性 TabBar:3 购物车:selected=true
+ok   [cart/expired#5] button[button] 「清空失效商品」 @cartItemGroup → 状态变化｜文字[cartItemGroup] 「.90 ¥12.80 2 失效商品 (1) 清空失效商品 ! 红洋葱 补」→「.90 ¥12.80 2」；滚动位置变化
+ok   [cart/expired#6] checkbox 「全选购物车所有商品」 @cartSettleBar → 状态变化｜文字[cartHeader] 「最快29分钟送达 还差 21.20 元免配送费 自营生鲜满39元免基础运」→「最快29分钟送达 还差 39.00 元免配送费 自营生鲜满39元免基础运」；文字[cartSettleBar] 「全选 合计: ¥ 17 .80 已减¥7.80 去结算(2)」→「全选 合计: ¥ 0 .00 去结算」；状态属性 cartItemGroup:勾选元气森林气泡水乳酸菌味 1瓶:checked=false；cartSettleBar:全选购物车所有商品:checked=false；滚动位置变化
+ok   [cart/expired#7] button[button] 「去结算(2)」 @cartSettleBar → 跳转提示｜toast「将跳转到 checkout」
+ok   [cart/expired#8] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:2 购物车:selected=false
+ok   [cart/expired#9] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=true；TabBar:2 购物车:selected=false
+ok   [cart/expired#10] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:吃什么:selected=true；TabBar:2 购物车:selected=false
+ok   [cart/expired#11] tab 「2 购物车」 @TabBar → 已选中项（再次点击保持不变）
+ok   [cart/expired#12] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:2 购物车:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== cart #state=empty（购物车空态）
+   图片 7 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 1 个，没有可见焦点环 0
+   候选元素 7 个（交互元素 7、cursor:pointer 元素 0）；截图 shots/cart--empty.png
+ok   [cart/empty#0] checkbox 「全选购物车所有商品」 @cartSettleBar → 不可交互（禁用）｜点击方式：force（真实点击失败：locator.click: Timeout 2500ms exceeded.）
+ok   [cart/empty#1] button[button] 「去结算」 @cartSettleBar → 不可交互（禁用）｜点击方式：force（真实点击失败：locator.click: Timeout 2500ms exceeded.）
+ok   [cart/empty#2] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:购物车:selected=false
+ok   [cart/empty#3] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=true；TabBar:购物车:selected=false
+ok   [cart/empty#4] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:吃什么:selected=true；TabBar:购物车:selected=false
+ok   [cart/empty#5] tab 「购物车」 @TabBar → 已选中项（再次点击保持不变）
+ok   [cart/empty#6] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:购物车:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== category #state=（默认）（默认）
+   图片 24 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 34 个，没有可见焦点环 0
+   候选元素 47 个（交互元素 47、cursor:pointer 元素 0）；截图 shots/category--default.png
+ok   [category/default#0] button[button] 「请输入商品名称」 @header → 跳转提示｜toast「将跳转到 搜索页」
+ok   [category/default#1] tab 「蔬菜豆制品」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:蔬菜豆制品:selected=true；header:水产海鲜:selected=false；滚动位置变化
+ok   [category/default#2] tab 「肉禽蛋」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:肉禽蛋:selected=true；header:水产海鲜:selected=false；滚动位置变化
+ok   [category/default#3] tab 「水产海鲜」 @header → 已选中项（再次点击保持不变）
+ok   [category/default#4] tab 「水果鲜花」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:水果鲜花:selected=true；滚动位置变化
+ok   [category/default#5] tab 「乳品烘焙」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:乳品烘焙:selected=true；滚动位置变化
+ok   [category/default#6] tab 「熟食卤味」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:熟食卤味:selected=true；滚动位置变化
+ok   [category/default#7] tab 「快手菜」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:快手菜:selected=true；滚动位置变化
+ok   [category/default#8] tab 「速食冻品」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:速食冻品:selected=true；滚动位置变化
+ok   [category/default#9] tab 「粮油调味」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:粮油调味:selected=true；滚动位置变化
+ok   [category/default#10] tab 「酒水饮料」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:酒水饮料:selected=true；滚动位置变化
+ok   [category/default#11] tab 「火锅到家」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:火锅到家:selected=true；滚动位置变化
+ok   [category/default#12] tab 「个护清洁」 @header → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 header:水产海鲜:selected=false；header:个护清洁:selected=true；滚动位置变化
+ok   [category/default#13] button[button] 「全 部」 @header → 打开浮层+状态变化｜滚动位置变化｜浮层「全部分类 占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [category/default#13>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「全部分类 占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮」
+ok   [category/default#14] tab 「推荐」 @view → 已选中项（再次点击保持不变）
+ok   [category/default#15] tab 「新品」 @view → 状态变化｜文字[view] 「 .90 /份 良芯匠人鲜嫩白馒头 4个装 五星 无添加｜松软可口｜现做」→「 .90 /份 良芯匠人菠菜花卷 4个装 天然菠菜汁｜无添加色素 ¥ 1」；状态属性 view:推荐:selected=false；view:新品:selected=true；滚动位置变化
+ok   [category/default#16] tab 「活鲜」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 大连鲜活生蚝 6颗/盒 野生捕捞｜鲜活直达｜高蛋」；状态属性 view:推荐:selected=false；view:活鲜:selected=true；滚动位置变化
+ok   [category/default#17] tab 「虾蟹」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 view:推荐:selected=false；view:虾蟹:selected=true；滚动位置变化
+ok   [category/default#18] tab 「贝类」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 大连鲜活生蚝 6颗/盒 野生捕捞｜鲜活直达｜高蛋」；状态属性 view:推荐:selected=false；view:贝类:selected=true；滚动位置变化
+ok   [category/default#19] tab 「鱼类」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 view:推荐:selected=false；view:鱼类:selected=true；滚动位置变化
+ok   [category/default#20] tab 「海产干货」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 view:推荐:selected=false；view:海产干货:selected=true；滚动位置变化
+ok   [category/default#21] tab 「腌制熏制」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 蔡长青手工蛋饺 约500g 现包现发｜猪肉馅心｜」；状态属性 view:推荐:selected=false；view:腌制熏制:selected=true；滚动位置变化
+ok   [category/default#22] tab 「高端海鲜」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 大连鲜活生蚝 6颗/盒 野生捕捞｜鲜活直达｜高蛋」；状态属性 view:推荐:selected=false；view:高端海鲜:selected=true；滚动位置变化
+ok   [category/default#23] tab 「刺身」 @view → 状态变化｜文字[view] 「瓜类 综合 销量 价格 上海崇明本地茼蒿 200g 新鲜采摘｜无农残认证」→「瓜类 综合 销量 价格 该分类下暂无商品 换个分类看看吧」；状态属性 view:推荐:selected=false；view:刺身:selected=true；滚动位置变化
+ok   [category/default#24] button[button] 「全部」 @view → 已选中项（再次点击保持不变）
+ok   [category/default#25] button[button] 「崇明好菜」 @view → 状态变化｜状态属性 view:全部:pressed=false；view:崇明好菜:pressed=true
+ok   [category/default#26] button[button] 「绿叶蔬菜」 @view → 状态变化｜状态属性 view:全部:pressed=false；view:绿叶蔬菜:pressed=true
+ok   [category/default#27] button[button] 「土豆/培根」 @view → 状态变化｜状态属性 view:全部:pressed=false；view:土豆/培根:pressed=true
+ok   [category/default#28] button[button] 「番茄/瓜类」 @view → 状态变化｜状态属性 view:全部:pressed=false；view:番茄/瓜类:pressed=true
+ok   [category/default#29] button[button] 「综合」 @view → 已选中项（再次点击保持不变）
+ok   [category/default#30] button[button] 「销量」 @view → 状态变化｜文字[view] 「 ¥ 6 .90 /份 良芯匠人鲜嫩白馒头 4个装 五星 无添加｜松软可」→「 ¥ 6 .90 /份 蔡长青手工蛋饺 约500g 现包现发｜猪肉馅心｜」；状态属性 view:综合:pressed=false；view:销量:pressed=true
+ok   [category/default#31] button[button] 「价格」 @view → 状态变化｜文字[view] 「.80 /袋 叮咚好食光轻食沙拉 350g 低卡健康｜营养均衡｜即食方便」→「.80 /袋 叮咚好食光麻酱凉皮 250g 手工制作｜酱香浓郁｜开袋即食」；状态属性 view:综合:pressed=false；view:价格:pressed=true
+ok   [category/default#32] button[button] 「加入购物车」 @view → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [category/default#33] button[button] 「上海崇明本地茼蒿 200g 查看商品详情」 @view → 跳转提示｜toast「将跳转到 product-detail」
+ok   [category/default#34] button[button] 「加入购物车」 @view → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [category/default#35] button[button] 「良芯匠人鲜嫩白馒头 4个装 查看商品详情」 @view → 跳转提示｜toast「将跳转到 product-detail」
+ok   [category/default#36] button[button] 「加入购物车」 @view → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [category/default#37] button[button] 「叮咚好食光轻食沙拉 350g 查看商品详情」 @view → 跳转提示｜toast「将跳转到 product-detail」
+ok   [category/default#38] button[button] 「加入购物车」 @view → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [category/default#39] button[button] 「叮咚好食光麻酱凉皮 250g 查看商品详情」 @view → 跳转提示｜toast「将跳转到 product-detail」
+ok   [category/default#40] button[button] 「加入购物车」 @view → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [category/default#41] button[button] 「蔡长青手工蛋饺 约500g 查看商品详情」 @view → 跳转提示｜toast「将跳转到 product-detail」
+ok   [category/default#42] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:分类:selected=false
+ok   [category/default#43] tab 「分类」 @TabBar → 已选中项（再次点击保持不变）
+ok   [category/default#44] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:吃什么:selected=true
+ok   [category/default#45] tab 「3 购物车」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:3 购物车:selected=true
+ok   [category/default#46] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== category #state=empty-filter（筛选结果为空）
+   图片 19 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 19 个，没有可见焦点环 0
+   候选元素 32 个（交互元素 32、cursor:pointer 元素 0）；截图 shots/category--empty-filter.png
+ok   [category/empty-filter#0] button[button] 「请输入商品名称」 @header → 跳转提示｜toast「将跳转到 搜索页」
+ok   [category/empty-filter#1] tab 「蔬菜豆制品」 @header → 状态变化｜状态属性 header:蔬菜豆制品:selected=true；header:水产海鲜:selected=false
+ok   [category/empty-filter#2] tab 「肉禽蛋」 @header → 状态变化｜状态属性 header:肉禽蛋:selected=true；header:水产海鲜:selected=false
+ok   [category/empty-filter#3] tab 「水产海鲜」 @header → 已选中项（再次点击保持不变）
+ok   [category/empty-filter#4] tab 「水果鲜花」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:水果鲜花:selected=true
+ok   [category/empty-filter#5] tab 「乳品烘焙」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:乳品烘焙:selected=true
+ok   [category/empty-filter#6] tab 「熟食卤味」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:熟食卤味:selected=true
+ok   [category/empty-filter#7] tab 「快手菜」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:快手菜:selected=true
+ok   [category/empty-filter#8] tab 「速食冻品」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:速食冻品:selected=true
+ok   [category/empty-filter#9] tab 「粮油调味」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:粮油调味:selected=true
+ok   [category/empty-filter#10] tab 「酒水饮料」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:酒水饮料:selected=true
+ok   [category/empty-filter#11] tab 「火锅到家」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:火锅到家:selected=true
+ok   [category/empty-filter#12] tab 「个护清洁」 @header → 状态变化｜状态属性 header:水产海鲜:selected=false；header:个护清洁:selected=true
+ok   [category/empty-filter#13] button[button] 「全 部」 @header → 打开浮层+状态变化｜滚动位置变化｜浮层「全部分类 占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [category/empty-filter#13>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「全部分类 占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮」
+ok   [category/empty-filter#14] tab 「推荐」 @view → 已选中项（再次点击保持不变）
+ok   [category/empty-filter#15] tab 「新品」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:新品:selected=true
+ok   [category/empty-filter#16] tab 「活鲜」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:活鲜:selected=true
+ok   [category/empty-filter#17] tab 「虾蟹」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:虾蟹:selected=true
+ok   [category/empty-filter#18] tab 「贝类」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:贝类:selected=true
+ok   [category/empty-filter#19] tab 「鱼类」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:鱼类:selected=true
+ok   [category/empty-filter#20] tab 「海产干货」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:海产干货:selected=true
+ok   [category/empty-filter#21] tab 「腌制熏制」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:腌制熏制:selected=true
+ok   [category/empty-filter#22] tab 「高端海鲜」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:高端海鲜:selected=true
+ok   [category/empty-filter#23] tab 「刺身」 @view → 状态变化｜状态属性 view:推荐:selected=false；view:刺身:selected=true
+ok   [category/empty-filter#24] button[button] 「综合」 @view → 已选中项（再次点击保持不变）
+ok   [category/empty-filter#25] button[button] 「销量」 @view → 状态变化｜状态属性 view:综合:pressed=false；view:销量:pressed=true
+ok   [category/empty-filter#26] button[button] 「价格」 @view → 状态变化｜状态属性 view:综合:pressed=false；view:价格:pressed=true
+ok   [category/empty-filter#27] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:分类:selected=false
+ok   [category/empty-filter#28] tab 「分类」 @TabBar → 已选中项（再次点击保持不变）
+ok   [category/empty-filter#29] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:吃什么:selected=true
+ok   [category/empty-filter#30] tab 「3 购物车」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:3 购物车:selected=true
+ok   [category/empty-filter#31] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== checkout #state=（默认）（默认）
+   图片 15 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 16 个，没有可见焦点环 0
+   候选元素 16 个（交互元素 16、cursor:pointer 元素 0）；截图 shots/checkout--default.png
+ok   [checkout/default#0] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 cart」
+ok   [checkout/default#1] button[button] 「关闭通知」 @pageNotice → 状态变化｜文字[pageNotice] 「开启消息通知，及时获取订单配送信息」→「」；滚动位置变化
+ok   [checkout/default#2] button[button] 「选择收货地址」 @checkoutAddressDelivery → 打开浮层+状态变化｜滚动位置变化｜浮层「选择收货地址 占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）」
+     浮层里新出现的候选元素 1 个：
+ok     [checkout/default#2>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「选择收货地址 占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-」
+ok   [checkout/default#3] button[button] 「尽快送达（预计18:30）」 @orderItemCorridor → 打开浮层+状态变化｜滚动位置变化｜浮层「选择配送时段 占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）」
+     浮层里新出现的候选元素 1 个：
+ok     [checkout/default#3>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「选择配送时段 占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟」
+ok   [checkout/default#4] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#5] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#6] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#7] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#8] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#9] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#10] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#11] button[button] 「查看元气森林气泡水」 @orderItemCorridor → 跳转提示｜toast「将跳转到 product-detail」
+ok   [checkout/default#12] button[button] 「共10件」 @orderItemCorridor → 跳转提示｜toast「将跳转到 提单商品清单」
+ok   [checkout/default#13] checkbox 「勾选续费绿卡会员」 @checkoutMemberCard → 状态变化｜状态属性 checkoutMemberCard:勾选续费绿卡会员:checked=false
+ok   [checkout/default#14] switch 「用通用余额抵扣」 @checkoutPriceDetail → 状态变化｜状态属性 checkoutPriceDetail:用通用余额抵扣:checked=false
+ok   [checkout/default#15] button[button] 「立即支付」 @checkoutPayBar → 跳转提示｜toast「将跳转到 order-detail」
+   本状态外部请求 0；页面错误 0
+
+== home #state=（默认）（默认）
+   图片 56 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 42 个，没有可见焦点环 0
+   候选元素 46 个（交互元素 46、cursor:pointer 元素 0）；截图 shots/home--default.png
+ok   [home/default#0] button[button] 「收货地址： 张建创业工坊 唐镇站」 @header → 跳转提示｜toast「将跳转到 地址选择」
+ok   [home/default#1] button[button] 「消息」 @header → 跳转提示｜toast「将跳转到 消息中心」
+ok   [home/default#2] button[button] 「AI助手」 @header → 跳转提示｜toast「将跳转到 AI助手」
+ok   [home/default#3] button[button] 「扫码」 @header → 跳转提示｜toast「将跳转到 扫码」
+ok   [home/default#4] button[button] 「搜索」 @header → 跳转提示｜toast「将跳转到 搜索结果」
+ok   [home/default#5] button[button] 「天天赢免单」 @features → 跳转提示｜toast「将跳转到 天天赢免单」
+ok   [home/default#6] button[button] 「寻味中国」 @features → 跳转提示｜toast「将跳转到 特色专区」
+ok   [home/default#7] button[button] 「有机汇」 @features → 跳转提示｜toast「将跳转到 特色专区」
+ok   [home/default#8] button[button] 「澳洲直达」 @features → 跳转提示｜toast「将跳转到 特色专区」
+ok   [home/default#9] button[button] 「配料干净」 @features → 跳转提示｜toast「将跳转到 特色专区」
+ok   [home/default#10] button[button] 「减脂」 @features → 跳转提示｜toast「将跳转到 特色专区」
+ok   [home/default#11] button[button] 「菜豆制品」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#12] button[button] 「肉禽蛋」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#13] button[button] 「水产海鲜」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#14] button[button] 「水果鲜花 新」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#15] button[button] 「速食冻品」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#16] button[button] 「粮油调味」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#17] button[button] 「熟食卤味」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#18] button[button] 「个护清洁」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#19] button[button] 「快手菜」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#20] button[button] 「饮品烘焙」 @iconGrid → 跳转提示｜toast「将跳转到 分类列表」
+ok   [home/default#21] button[button] 「生鲜特惠狂欢节」 @banner → 跳转提示｜toast「将跳转到 营销活动」
+ok   [home/default#22] button[button] 「金秋甜柚 低至¥2.8/个」 @todayFrenzy → 跳转提示｜toast「将跳转到 今日疯抢」
+ok   [home/default#23] button[button] 「去翻牌」 @todayFrenzy → 跳转提示｜toast「将跳转到 去翻牌」
+ok   [home/default#24] button[button] 「疯抢商品 价格 7.8」 @todayFrenzy → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#25] button[button] 「疯抢商品 价格 12.8」 @todayFrenzy → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#26] button[button] 「疯抢商品 价格 15.8」 @todayFrenzy → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#27] button[button] 「疯抢商品 价格 9.9」 @todayFrenzy → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#28] button[button] 「疯抢商品 价格 6.5」 @todayFrenzy → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#29] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#30] button[button] 「叮咚自产 鲜嫩茼蒿 300g 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#31] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#32] button[button] 「良芯匠人 软糯白馒头 6只 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#33] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#34] button[button] 「和润 手撕鲜制奶酪条 5支 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#35] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#36] button[button] 「乳山 鲜活带壳生蚝 6只 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#37] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#38] button[button] 「好食光 手工麻酱凉皮 280g 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#39] button[button] 「加入购物车」 @waterfall → 状态变化｜文字[TabBar] 「首页 分类 3 购物车 我的」→「首页 分类 4 购物车 我的」；状态属性 TabBar:4 购物车:selected=false｜toast「已加入购物车」
+ok   [home/default#40] button[button] 「智利进口 特大车厘子 500g 查看商品详情」 @waterfall → 跳转提示｜toast「将跳转到 商品详情」
+ok   [home/default#41] tab 「首页」 @TabBar → 已选中项（再次点击保持不变）
+ok   [home/default#42] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=false；TabBar:分类:selected=true
+ok   [home/default#43] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=false；TabBar:吃什么:selected=true
+ok   [home/default#44] tab 「3 购物车」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=false；TabBar:3 购物车:selected=true
+ok   [home/default#45] tab 「我的」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=false；TabBar:我的:selected=true
+   本状态外部请求 0；页面错误 0
+
+== order-detail #state=（默认）（默认）
+   图片 12 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 18 个，没有可见焦点环 0
+   候选元素 18 个（交互元素 18、cursor:pointer 元素 0）；截图 shots/order-detail--default.png
+ok   [order-detail/default#0] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 profile」
+ok   [order-detail/default#1] button[button] 「详细信息」 @orderStatusHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「履约轨迹 占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [order-detail/default#1>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「履约轨迹 占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）」
+ok   [order-detail/default#2] button[button] 「关闭通知」 @pageNotice → 状态变化｜文字[pageNotice] 「开启消息通知，及时获取订单配送信息 去开启」→「」；滚动位置变化
+ok   [order-detail/default#3] button[button] 「再来一单」 @orderActionBar → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#4] button[button] 「2 在线联系」 @orderRiderPanel → 打开浮层+状态变化｜滚动位置变化｜浮层「联系配送员 占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [order-detail/default#4>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「联系配送员 占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [order-detail/default#5] button[button] 「拨打电话」 @orderRiderPanel → 打开浮层+状态变化｜滚动位置变化｜浮层「联系配送员 占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [order-detail/default#5>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「联系配送员 占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [order-detail/default#6] button[button] 「查看元气森林气泡水乳酸菌味 480ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#7] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#8] button[button] 「查看崇明小葱 200g 现摘」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#9] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#10] button[button] 「查看新鲜紫皮洋葱 500g」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#11] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#12] button[button] 「查看海鲜捞汁（升级版本）500ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#13] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#14] button[button] 「查看元气森林气泡水白桃味 480ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#15] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/default#16] button[button] 「查看崇明小葱 500g 称重装」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/default#17] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+   本状态外部请求 0；页面错误 0
+
+== order-detail #state=pendingPayment（待支付）
+   图片 9 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 16 个，没有可见焦点环 0
+   候选元素 16 个（交互元素 16、cursor:pointer 元素 0）；截图 shots/order-detail--pendingPayment.png
+ok   [order-detail/pendingPayment#0] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 profile」
+ok   [order-detail/pendingPayment#1] button[button] 「详细信息」 @orderStatusHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「履约轨迹 占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [order-detail/pendingPayment#1>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「履约轨迹 占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）」
+ok   [order-detail/pendingPayment#2] button[button] 「关闭通知」 @pageNotice → 状态变化｜文字[pageNotice] 「开启消息通知，及时获取订单配送信息 去开启」→「」；滚动位置变化
+ok   [order-detail/pendingPayment#3] button[button] 「去支付02:03」 @orderActionBar → 跳转提示｜toast「将跳转到 收银台」
+ok   [order-detail/pendingPayment#4] button[button] 「查看元气森林气泡水乳酸菌味 480ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#5] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/pendingPayment#6] button[button] 「查看崇明小葱 200g 现摘」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#7] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/pendingPayment#8] button[button] 「查看新鲜紫皮洋葱 500g」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#9] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/pendingPayment#10] button[button] 「查看海鲜捞汁（升级版本）500ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#11] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/pendingPayment#12] button[button] 「查看元气森林气泡水白桃味 480ml」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#13] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+ok   [order-detail/pendingPayment#14] button[button] 「查看崇明小葱 500g 称重装」 @orderItem → 跳转提示｜toast「将跳转到 product-detail」
+ok   [order-detail/pendingPayment#15] button[button] 「加购物车」 @orderItem → 跳转提示｜toast「将跳转到 cart」
+   本状态外部请求 0；页面错误 0
+
+== product-detail #state=（默认）（默认）
+   图片 39 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 27 个，没有可见焦点环 0
+   候选元素 24 个（交互元素 24、cursor:pointer 元素 0）；截图 shots/product-detail--default.png
+ok   [product-detail/default#0] button[button] 「养护手册」 @gallery → 跳转提示｜toast「将跳转到 养护手册」
+ok   [product-detail/default#1] button[button] 「有机汇」 @summary → 跳转提示｜toast「将跳转到 品质之爱」
+ok   [product-detail/default#2] button[button] 「元气绿洲0蔗糖茯苓薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/default#3] button[button] 「元气绿洲0蔗糖红豆薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/default#4] button[button] 「活动 满折 第2件立享7.5折 领券 膨胀 最高至8元 满55减4 满30减2 」 @promo → 打开浮层+状态变化｜文字[estimateSingle] 「」→「购买 1 份享受以下优惠 预估单价 ¥16.9 」；文字[estimateMulti] 「」→「购买 3 份享受以下优惠 预估单价 ¥11.94」；文字[activities] 「」→「优惠活动 满两件 满两件立享8.00折；满3件立」；文字[memberCoupons] 「」→「会员专享品牌券 ¥ 8 满 55 元使用 正大品」；文字[availableCoupons] 「」→「可用优惠券（4张） ¥ 8 满 55 元使用 已」；滚动位置变化｜浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19.9 促销（满15.0元减3.0元） -￥3 购买 3 份享受以下优惠 预估单价」
+     浮层里新出现的候选元素 14 个：
+ok     [product-detail/default#4>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」
+ok     [product-detail/default#4>1] button[button] 「查看全部」 @activities → 跳转提示｜toast「将跳转到 全部优惠」
+ok     [product-detail/default#4>2] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>3] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀 ¥ 7 满 55 元使用 正大品牌会员」→「:59 限指定商品可用 去使用 ¥ 7 满 55 元使用 正大品牌会员券」；滚动位置变化
+ok     [product-detail/default#4>4] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>5] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀」→「:59 限指定商品可用 去使用」；滚动位置变化
+ok     [product-detail/default#4>6] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>7] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/default#4>8] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>9] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/default#4>10] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>11] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/default#4>12] button[button] 「仅限连续包年抵扣首期会费使用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/default#4>13] button[button] 「立即领取」 @availableCoupons → 状态变化｜文字[availableCoupons] 「续包年抵扣首期会费使用 立即领取」→「续包年抵扣首期会费使用 去使用」
+ok   [product-detail/default#5] button[button] 「配送 明日送达 最快明日13:00-13:30送达 资质 食品安全检测报告 质检」 @service → 跳转提示｜toast「将跳转到 服务说明」
+ok   [product-detail/default#6] button[button] 「评价 (999+) 近1个月好评率 99.8%」 @reviewArea → 跳转提示｜toast「将跳转到 全部评价」
+ok   [product-detail/default#7] button[button] 「新鲜爽口 256」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/default#8] button[button] 「分量足 189」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/default#9] button[button] 「包装完好 142」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/default#10] button 「优质买家小叮 品质保证 回头客 白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别」 @reviewArea → 跳转提示｜toast「将跳转到 评价详情」
+ok   [product-detail/default#11] button[button] 「常见问题 (6) 问 白萝卜如何储存保鲜？ 答 建议带泥存放于阴凉通风处，或去除」 @faq → 跳转提示｜toast「将跳转到 常见问题」
+ok   [product-detail/default#12] button[button] 「叮咚品控 安心溯源 基地直采 冷链直达 入库质检 严格分级 安全配送」 @qualityTraceability → 跳转提示｜toast「将跳转到 品控溯源」
+ok   [product-detail/default#13] button[button] 「原汁原味 超鲜！ 灵魂食材 “耐煮不散，入口即化，甜味明显” 超鲜！萝卜炖牛腩 」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/default#14] button[button] 「原汁原味 超鲜！ 法式萝卜 100人跟做 20分钟 简单 肖先生的餐桌」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/default#15] button[button] 「配料干净」 @ingredientNutrition → 跳转提示｜toast「将跳转到 配料说明」
+ok   [product-detail/default#16] button[button] 「营养特征说明」 @ingredientNutrition → 跳转提示｜toast「将跳转到 营养特征说明」
+ok   [product-detail/default#17] button 「」 @richTextDetail → 跳转提示｜toast「将跳转到 查看大图」
+ok   [product-detail/default#18] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 上一页」
+ok   [product-detail/default#19] button[button] 「购物车」 @Pressable → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/default#20] button[button] 「购物车」 @cta → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/default#21] button[button] 「收藏」 @cta → 状态变化｜DOM 变化（文字与状态属性不变，如图标/样式切换）
+ok   [product-detail/default#22] button[button] 「AI助手」 @cta → 跳转提示｜toast「将跳转到 AI 助手」
+ok   [product-detail/default#23] button[button] 「加入购物车」 @cta → 状态变化｜文字[cta] 「2 AI助手 加入购物车」→「3 AI助手 加入购物车」｜toast「已加入购物车」
+   本状态外部请求 0；页面错误 0
+
+== product-detail #state=viewCoupons（看优惠）
+   图片 44 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 14 个，没有可见焦点环 0
+   候选元素 38 个（交互元素 38、cursor:pointer 元素 0）；截图 shots/product-detail--viewCoupons.png
+ok   [product-detail/viewCoupons#0] button[button] 「养护手册」 @gallery → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#1] button[button] 「有机汇」 @summary → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#2] button[button] 「元气绿洲0蔗糖茯苓薏米水 680g/杯」 @summary → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#3] button[button] 「元气绿洲0蔗糖红豆薏米水 680g/杯」 @summary → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#4] button[button] 「活动 满折 第2件立享7.5折 领券 膨胀 最高至8元 满55减4 满30减2 」 @promo → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#5] button[button] 「配送 明日送达 最快明日13:00-13:30送达 资质 食品安全检测报告 质检」 @service → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#6] button[button] 「评价 (999+) 近1个月好评率 99.8%」 @reviewArea → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#7] button[button] 「新鲜爽口 256」 @reviewArea → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#8] button[button] 「分量足 189」 @reviewArea → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#9] button[button] 「包装完好 142」 @reviewArea → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#10] button 「优质买家小叮 品质保证 回头客 白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别」 @reviewArea → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#11] button[button] 「常见问题 (6) 问 白萝卜如何储存保鲜？ 答 建议带泥存放于阴凉通风处，或去除」 @faq → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#12] button[button] 「叮咚品控 安心溯源 基地直采 冷链直达 入库质检 严格分级 安全配送」 @qualityTraceability → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#13] button[button] 「原汁原味 超鲜！ 灵魂食材 “耐煮不散，入口即化，甜味明显” 超鲜！萝卜炖牛腩 」 @soulRecipe → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#14] button[button] 「原汁原味 超鲜！ 法式萝卜 100人跟做 20分钟 简单 肖先生的餐桌」 @soulRecipe → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#15] button[button] 「配料干净」 @ingredientNutrition → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#16] button[button] 「营养特征说明」 @ingredientNutrition → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#17] button 「」 @richTextDetail → 被模态浮层遮住（点到浮层面板或遮罩：跳转提示）｜toast「将跳转到 全部优惠」｜点击方式：mask
+ok   [product-detail/viewCoupons#18] button[button] 「返回」 @Pressable → 被模态浮层遮住（点到浮层面板或遮罩：关闭浮层+状态变化）｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」｜点击方式：mask
+ok   [product-detail/viewCoupons#19] button[button] 「购物车」 @Pressable → 被模态浮层遮住（点到浮层面板或遮罩：关闭浮层+状态变化）｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」｜点击方式：mask
+ok   [product-detail/viewCoupons#20] button[button] 「购物车」 @cta → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#21] button[button] 「收藏」 @cta → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#22] button[button] 「AI助手」 @cta → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#23] button[button] 「加入购物车」 @cta → 被模态浮层遮住（点到浮层面板或遮罩：无变化）｜点击方式：mask
+ok   [product-detail/viewCoupons#24] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」
+ok   [product-detail/viewCoupons#25] button[button] 「查看全部」 @activities → 跳转提示｜toast「将跳转到 全部优惠」
+ok   [product-detail/viewCoupons#26] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#27] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀 ¥ 7 满 55 元使用 正大品牌会员」→「:59 限指定商品可用 去使用 ¥ 7 满 55 元使用 正大品牌会员券」；滚动位置变化
+ok   [product-detail/viewCoupons#28] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#29] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀」→「:59 限指定商品可用 去使用」；滚动位置变化
+ok   [product-detail/viewCoupons#30] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#31] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok   [product-detail/viewCoupons#32] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#33] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok   [product-detail/viewCoupons#34] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#35] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok   [product-detail/viewCoupons#36] button[button] 「仅限连续包年抵扣首期会费使用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok   [product-detail/viewCoupons#37] button[button] 「立即领取」 @availableCoupons → 状态变化｜文字[availableCoupons] 「续包年抵扣首期会费使用 立即领取」→「续包年抵扣首期会费使用 去使用」
+   本状态外部请求 0；页面错误 0
+
+== product-detail #state=outOfStock（缺货）
+   图片 39 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 26 个，没有可见焦点环 0
+   候选元素 24 个（交互元素 24、cursor:pointer 元素 0）；截图 shots/product-detail--outOfStock.png
+ok   [product-detail/outOfStock#0] button[button] 「养护手册」 @gallery → 跳转提示｜toast「将跳转到 养护手册」
+ok   [product-detail/outOfStock#1] button[button] 「有机汇」 @summary → 跳转提示｜toast「将跳转到 品质之爱」
+ok   [product-detail/outOfStock#2] button[button] 「元气绿洲0蔗糖茯苓薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/outOfStock#3] button[button] 「元气绿洲0蔗糖红豆薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/outOfStock#4] button[button] 「活动 满折 第2件立享7.5折 领券 膨胀 最高至8元 满55减4 满30减2 」 @promo → 打开浮层+状态变化｜文字[estimateSingle] 「」→「购买 1 份享受以下优惠 预估单价 ¥16.9 」；文字[estimateMulti] 「」→「购买 3 份享受以下优惠 预估单价 ¥11.94」；文字[activities] 「」→「优惠活动 满两件 满两件立享8.00折；满3件立」；文字[memberCoupons] 「」→「会员专享品牌券 ¥ 8 满 55 元使用 正大品」；文字[availableCoupons] 「」→「可用优惠券（4张） ¥ 8 满 55 元使用 已」；滚动位置变化｜浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19.9 促销（满15.0元减3.0元） -￥3 购买 3 份享受以下优惠 预估单价」
+     浮层里新出现的候选元素 14 个：
+ok     [product-detail/outOfStock#4>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」
+ok     [product-detail/outOfStock#4>1] button[button] 「查看全部」 @activities → 跳转提示｜toast「将跳转到 全部优惠」
+ok     [product-detail/outOfStock#4>2] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>3] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀 ¥ 7 满 55 元使用 正大品牌会员」→「:59 限指定商品可用 去使用 ¥ 7 满 55 元使用 正大品牌会员券」；滚动位置变化
+ok     [product-detail/outOfStock#4>4] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>5] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀」→「:59 限指定商品可用 去使用」；滚动位置变化
+ok     [product-detail/outOfStock#4>6] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>7] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/outOfStock#4>8] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>9] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/outOfStock#4>10] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>11] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/outOfStock#4>12] button[button] 「仅限连续包年抵扣首期会费使用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/outOfStock#4>13] button[button] 「立即领取」 @availableCoupons → 状态变化｜文字[availableCoupons] 「续包年抵扣首期会费使用 立即领取」→「续包年抵扣首期会费使用 去使用」
+ok   [product-detail/outOfStock#5] button[button] 「配送 明日送达 最快明日13:00-13:30送达 资质 食品安全检测报告 质检」 @service → 跳转提示｜toast「将跳转到 服务说明」
+ok   [product-detail/outOfStock#6] button[button] 「评价 (999+) 近1个月好评率 99.8%」 @reviewArea → 跳转提示｜toast「将跳转到 全部评价」
+ok   [product-detail/outOfStock#7] button[button] 「新鲜爽口 256」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/outOfStock#8] button[button] 「分量足 189」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/outOfStock#9] button[button] 「包装完好 142」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/outOfStock#10] button 「优质买家小叮 品质保证 回头客 白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别」 @reviewArea → 跳转提示｜toast「将跳转到 评价详情」
+ok   [product-detail/outOfStock#11] button[button] 「常见问题 (6) 问 白萝卜如何储存保鲜？ 答 建议带泥存放于阴凉通风处，或去除」 @faq → 跳转提示｜toast「将跳转到 常见问题」
+ok   [product-detail/outOfStock#12] button[button] 「叮咚品控 安心溯源 基地直采 冷链直达 入库质检 严格分级 安全配送」 @qualityTraceability → 跳转提示｜toast「将跳转到 品控溯源」
+ok   [product-detail/outOfStock#13] button[button] 「原汁原味 超鲜！ 灵魂食材 “耐煮不散，入口即化，甜味明显” 超鲜！萝卜炖牛腩 」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/outOfStock#14] button[button] 「原汁原味 超鲜！ 法式萝卜 100人跟做 20分钟 简单 肖先生的餐桌」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/outOfStock#15] button[button] 「配料干净」 @ingredientNutrition → 跳转提示｜toast「将跳转到 配料说明」
+ok   [product-detail/outOfStock#16] button[button] 「营养特征说明」 @ingredientNutrition → 跳转提示｜toast「将跳转到 营养特征说明」
+ok   [product-detail/outOfStock#17] button 「」 @richTextDetail → 跳转提示｜toast「将跳转到 查看大图」
+ok   [product-detail/outOfStock#18] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 上一页」
+ok   [product-detail/outOfStock#19] button[button] 「购物车」 @Pressable → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/outOfStock#20] button[button] 「购物车」 @cta → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/outOfStock#21] button[button] 「收藏」 @cta → 状态变化｜DOM 变化（文字与状态属性不变，如图标/样式切换）
+ok   [product-detail/outOfStock#22] button[button] 「AI助手」 @cta → 跳转提示｜toast「将跳转到 AI 助手」
+ok   [product-detail/outOfStock#23] button[button] 「到货提醒」 @cta → 不可交互（禁用）｜点击方式：force（真实点击失败：locator.click: Timeout 2500ms exceeded.）
+   本状态外部请求 0；页面错误 0
+
+== product-detail #state=otherSpec（切换规格）
+   图片 38 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 26 个，没有可见焦点环 0
+   候选元素 24 个（交互元素 24、cursor:pointer 元素 0）；截图 shots/product-detail--otherSpec.png
+ok   [product-detail/otherSpec#0] button[button] 「养护手册」 @gallery → 跳转提示｜toast「将跳转到 养护手册」
+ok   [product-detail/otherSpec#1] button[button] 「有机汇」 @summary → 跳转提示｜toast「将跳转到 品质之爱」
+ok   [product-detail/otherSpec#2] button[button] 「元气绿洲0蔗糖茯苓薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/otherSpec#3] button[button] 「元气绿洲0蔗糖红豆薏米水 680g/杯」 @summary → 跳转提示｜toast「将跳转到 商品规格」
+ok   [product-detail/otherSpec#4] button[button] 「活动 满折 第2件立享7.5折 领券 膨胀 最高至8元 满55减4 满30减2 」 @promo → 打开浮层+状态变化｜文字[estimateSingle] 「」→「购买 1 份享受以下优惠 预估单价 ¥16.9 」；文字[estimateMulti] 「」→「购买 3 份享受以下优惠 预估单价 ¥11.94」；文字[activities] 「」→「优惠活动 满两件 满两件立享8.00折；满3件立」；文字[memberCoupons] 「」→「会员专享品牌券 ¥ 8 满 55 元使用 正大品」；文字[availableCoupons] 「」→「可用优惠券（4张） ¥ 8 满 55 元使用 已」；滚动位置变化｜浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19.9 促销（满15.0元减3.0元） -￥3 购买 3 份享受以下优惠 预估单价」
+     浮层里新出现的候选元素 14 个：
+ok     [product-detail/otherSpec#4>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜文字[estimateSingle] 「购买 1 份享受以下优惠 预估单价 ¥16.9 」→「」；文字[estimateMulti] 「购买 3 份享受以下优惠 预估单价 ¥11.94」→「」；文字[activities] 「优惠活动 满两件 满两件立享8.00折；满3件立」→「」；文字[memberCoupons] 「会员专享品牌券 ¥ 8 满 55 元使用 正大品」→「」；文字[availableCoupons] 「可用优惠券（4张） ¥ 8 满 55 元使用 已」→「」；滚动位置变化｜关闭浮层「优惠 购买 1 份享受以下优惠 预估单价 ¥16.9 商品金额（绿卡价） ￥19」
+ok     [product-detail/otherSpec#4>1] button[button] 「查看全部」 @activities → 跳转提示｜toast「将跳转到 全部优惠」
+ok     [product-detail/otherSpec#4>2] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>3] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀 ¥ 7 满 55 元使用 正大品牌会员」→「:59 限指定商品可用 去使用 ¥ 7 满 55 元使用 正大品牌会员券」；滚动位置变化
+ok     [product-detail/otherSpec#4>4] button[button] 「限指定商品可用」 @memberCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>5] button[button] 「立即膨胀」 @memberCoupons → 状态变化｜文字[memberCoupons] 「:59 限指定商品可用 立即膨胀」→「:59 限指定商品可用 去使用」；滚动位置变化
+ok     [product-detail/otherSpec#4>6] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>7] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/otherSpec#4>8] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>9] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/otherSpec#4>10] button[button] 「限指定商品可用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>11] button[button] 「去使用」 @availableCoupons → 跳转提示｜toast「将跳转到 category」
+ok     [product-detail/otherSpec#4>12] button[button] 「仅限连续包年抵扣首期会费使用」 @availableCoupons → 跳转提示｜toast「将跳转到 适用商品」
+ok     [product-detail/otherSpec#4>13] button[button] 「立即领取」 @availableCoupons → 状态变化｜文字[availableCoupons] 「续包年抵扣首期会费使用 立即领取」→「续包年抵扣首期会费使用 去使用」
+ok   [product-detail/otherSpec#5] button[button] 「配送 明日送达 最快明日13:00-13:30送达 资质 食品安全检测报告 质检」 @service → 跳转提示｜toast「将跳转到 服务说明」
+ok   [product-detail/otherSpec#6] button[button] 「评价 (999+) 近1个月好评率 99.8%」 @reviewArea → 跳转提示｜toast「将跳转到 全部评价」
+ok   [product-detail/otherSpec#7] button[button] 「新鲜爽口 256」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/otherSpec#8] button[button] 「分量足 189」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/otherSpec#9] button[button] 「包装完好 142」 @reviewArea → 跳转提示｜toast「将跳转到 评价标签」
+ok   [product-detail/otherSpec#10] button 「优质买家小叮 品质保证 回头客 白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别」 @reviewArea → 跳转提示｜toast「将跳转到 评价详情」
+ok   [product-detail/otherSpec#11] button[button] 「常见问题 (6) 问 白萝卜如何储存保鲜？ 答 建议带泥存放于阴凉通风处，或去除」 @faq → 跳转提示｜toast「将跳转到 常见问题」
+ok   [product-detail/otherSpec#12] button[button] 「叮咚品控 安心溯源 基地直采 冷链直达 入库质检 严格分级 安全配送」 @qualityTraceability → 跳转提示｜toast「将跳转到 品控溯源」
+ok   [product-detail/otherSpec#13] button[button] 「原汁原味 超鲜！ 灵魂食材 “耐煮不散，入口即化，甜味明显” 超鲜！萝卜炖牛腩 」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/otherSpec#14] button[button] 「原汁原味 超鲜！ 法式萝卜 100人跟做 20分钟 简单 肖先生的餐桌」 @soulRecipe → 跳转提示｜toast「将跳转到 菜谱详情」
+ok   [product-detail/otherSpec#15] button[button] 「配料干净」 @ingredientNutrition → 跳转提示｜toast「将跳转到 配料说明」
+ok   [product-detail/otherSpec#16] button[button] 「营养特征说明」 @ingredientNutrition → 跳转提示｜toast「将跳转到 营养特征说明」
+ok   [product-detail/otherSpec#17] button 「」 @richTextDetail → 跳转提示｜toast「将跳转到 查看大图」
+ok   [product-detail/otherSpec#18] button[button] 「返回」 @Pressable → 跳转提示｜toast「将跳转到 上一页」
+ok   [product-detail/otherSpec#19] button[button] 「购物车」 @Pressable → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/otherSpec#20] button[button] 「购物车」 @cta → 跳转提示｜toast「将跳转到 购物车」
+ok   [product-detail/otherSpec#21] button[button] 「收藏」 @cta → 状态变化｜DOM 变化（文字与状态属性不变，如图标/样式切换）
+ok   [product-detail/otherSpec#22] button[button] 「AI助手」 @cta → 跳转提示｜toast「将跳转到 AI 助手」
+ok   [product-detail/otherSpec#23] button[button] 「加入购物车」 @cta → 状态变化｜文字[cta] 「2 AI助手 加入购物车」→「3 AI助手 加入购物车」｜toast「已加入购物车」
+   本状态外部请求 0；页面错误 0
+
+== profile #state=（默认）（默认）
+   图片 42 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 25 个，没有可见焦点环 0
+   候选元素 29 个（交互元素 29、cursor:pointer 元素 0）；截图 shots/profile--default.png
+ok   [profile/default#0] button[button] 「豆芽儿 个人资料」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「会员特权 占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/default#0>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「会员特权 占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/default#1] button[button] 「设置」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「设置 占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/default#1>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「设置 占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/default#2] button[button] 「立即开通」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「升级会员 占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/default#2>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「升级会员 占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/default#3] button[button] 「待支付」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/default#4] button[button] 「5 待发货」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/default#5] button[button] 「待评价」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/default#6] button[button] 「售后/退款」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/default#7] button[button] 「我的订单」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/default#8] button[button] 「分拣中 您的商品正在分拣打包，预计14:30-15:00送达」 @profileOrderBelt → 跳转提示｜toast「将跳转到 order-detail」
+ok   [profile/default#9] button[button] 「叮咚鱼塘」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/default#10] button[button] 「福利中心」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/default#11] button[button] 「免费领绿卡」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/default#12] button[button] 「邀友领红包」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/default#13] button[button] 「叮咚果园」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/default#14] button[button] 「商品收藏」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#15] button[button] 「菜谱」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#16] button[button] 「收货地址」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#17] button[button] 「客服与帮助」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#18] button[button] 「开具发票」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#19] button[button] 「意见反馈」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#20] button[button] 「企业采购」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#21] button[button] 「微信公众号」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#22] button[button] 「人才招募」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#23] button[button] 「扫一扫」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/default#24] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:我的:selected=false
+ok   [profile/default#25] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=true；TabBar:我的:selected=false
+ok   [profile/default#26] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:吃什么:selected=true；TabBar:我的:selected=false
+ok   [profile/default#27] tab 「3 购物车」 @TabBar → 状态变化｜状态属性 TabBar:3 购物车:selected=true；TabBar:我的:selected=false
+ok   [profile/default#28] tab 「我的」 @TabBar → 已选中项（再次点击保持不变）
+   本状态外部请求 0；页面错误 0
+
+== profile #state=noOrderBadge（订单入口无角标）
+   图片 42 张，坏图 0；键盘 Tab 一圈手机框内获得焦点 25 个，没有可见焦点环 0
+   候选元素 29 个（交互元素 29、cursor:pointer 元素 0）；截图 shots/profile--noOrderBadge.png
+ok   [profile/noOrderBadge#0] button[button] 「豆芽儿 个人资料」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「会员特权 占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/noOrderBadge#0>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「会员特权 占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/noOrderBadge#1] button[button] 「设置」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「设置 占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/noOrderBadge#1>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「设置 占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/noOrderBadge#2] button[button] 「立即开通」 @profileHeader → 打开浮层+状态变化｜滚动位置变化｜浮层「升级会员 占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+     浮层里新出现的候选元素 1 个：
+ok     [profile/noOrderBadge#2>0] button[button] 「关闭」 @Pressable → 关闭浮层+状态变化｜滚动位置变化｜关闭浮层「升级会员 占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）」
+ok   [profile/noOrderBadge#3] button[button] 「待支付」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/noOrderBadge#4] button[button] 「待发货」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/noOrderBadge#5] button[button] 「待评价」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/noOrderBadge#6] button[button] 「售后/退款」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/noOrderBadge#7] button[button] 「我的订单」 @profileOrderBelt → 跳转提示｜toast「将跳转到 订单列表」
+ok   [profile/noOrderBadge#8] button[button] 「分拣中 您的商品正在分拣打包，预计14:30-15:00送达」 @profileOrderBelt → 跳转提示｜toast「将跳转到 order-detail」
+ok   [profile/noOrderBadge#9] button[button] 「叮咚鱼塘」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/noOrderBadge#10] button[button] 「福利中心」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/noOrderBadge#11] button[button] 「免费领绿卡」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/noOrderBadge#12] button[button] 「邀友领红包」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/noOrderBadge#13] button[button] 「叮咚果园」 @profileAdRow → 跳转提示｜toast「将跳转到 活动页」
+ok   [profile/noOrderBadge#14] button[button] 「商品收藏」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#15] button[button] 「菜谱」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#16] button[button] 「收货地址」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#17] button[button] 「客服与帮助」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#18] button[button] 「开具发票」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#19] button[button] 「意见反馈」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#20] button[button] 「企业采购」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#21] button[button] 「微信公众号」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#22] button[button] 「人才招募」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#23] button[button] 「扫一扫」 @profileServiceGrid → 跳转提示｜toast「将跳转到 服务页」
+ok   [profile/noOrderBadge#24] tab 「首页」 @TabBar → 状态变化｜状态属性 TabBar:首页:selected=true；TabBar:我的:selected=false
+ok   [profile/noOrderBadge#25] tab 「分类」 @TabBar → 状态变化｜状态属性 TabBar:分类:selected=true；TabBar:我的:selected=false
+ok   [profile/noOrderBadge#26] tab 「吃什么」 @TabBar → 状态变化｜状态属性 TabBar:吃什么:selected=true；TabBar:我的:selected=false
+ok   [profile/noOrderBadge#27] tab 「3 购物车」 @TabBar → 状态变化｜状态属性 TabBar:3 购物车:selected=true；TabBar:我的:selected=false
+ok   [profile/noOrderBadge#28] tab 「我的」 @TabBar → 已选中项（再次点击保持不变）
+   本状态外部请求 0；页面错误 0
+
+## 汇总
+页面 7，状态 15，点击的候选元素 380（另有浮层里的 56）
+归类：状态变化 124、跳转提示 234、不可交互（禁用） 4、已选中项（再次点击保持不变） 15、打开浮层+状态变化 17、关闭浮层+状态变化 18、被模态浮层遮住（点到浮层面板或遮罩：无变化） 21、被模态浮层遮住（点到浮层面板或遮罩：跳转提示） 1、被模态浮层遮住（点到浮层面板或遮罩：关闭浮层+状态变化） 2
+外部请求 0，坏图 0，页面错误 0，键盘焦点 311 个中没有可见焦点环 0
+FAIL 0
+结论：通过（失败 0，外部请求、坏图、页面错误、无焦点环均为 0）

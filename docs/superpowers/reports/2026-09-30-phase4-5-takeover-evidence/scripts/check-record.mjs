@@ -8,7 +8,7 @@
 //   ② g3 各包：第一格是包路径（如 packages/ui），后五格依次是 测试文件通过、测试文件失败、用例通过、用例失败、用例跳过；另有「合计」行；
 //   ③ g8 七页体积：第一格是 <页>.html，第二格是「N KB」；
 //   ④ g10 各阶段：第一格是「阶段 N」，后四格依次是 exit、待确认条数、代为决定待追认条数、漂移或尚未写入的提示条数；
-//   ⑤ g11：记录里出现与日志同一行原文的「总体覆盖率 …」；
+//   ⑤ g11：「## 2」里每一处「总体覆盖率 …次）」都与日志同一行原文相同（至少出现一次）；
 //   ⑥ 被验证的提交：日志头里的提交号（与 commit.txt 相同）出现在记录里。
 // 有任何不一致：逐条打印「记录 vs 日志」并以 1 退出；全部一致以 0 退出。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -141,7 +141,12 @@ const g11 = logs.find((f) => f.startsWith('g11-'))
 if (g11) {
   const line = readLog(g11).match(/总体覆盖率 [^\n]*/)?.[0]?.trim()
   if (!line) problems.push('g11 日志里没有「总体覆盖率」一行')
-  else if (!sec[1].includes(line)) problems.push(`g11：记录「## 2」里没有日志原文「${line}」`)
+  else {
+    // 「## 2」里出现的每一处「总体覆盖率 …次）」都必须与日志原文相同（反证时发现：只查「出现过」会放过另一处写错的数字）
+    const mentions = [...sec[1].matchAll(/总体覆盖率 [^\n|]*?次）/g)].map((m) => m[0])
+    if (mentions.length === 0) problems.push(`g11：记录「## 2」里没有日志原文「${line}」`)
+    for (const m of mentions) diff('g11 覆盖率', m, line)
+  }
 }
 
 // ⑥ 提交号
