@@ -72,6 +72,7 @@ export function DingdongFeatures({
         <OptionalPressable
           aria-label={activityText}
           onPress={onActivityPress}
+          className="text-center"
           style={{
             position: 'relative',
             background: vars.dingdongFeatures.activityButtonGradient,
@@ -117,6 +118,7 @@ export function DingdongFeatures({
             key={tile.label}
             aria-label={tile.label}
             onPress={onSelect && (() => onSelect({ key: tile.label }))}
+            className="text-center"
             style={{
               flexShrink: 0,
               width: vars.dingdongFeatures.tileWidth,

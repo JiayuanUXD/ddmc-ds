@@ -243,6 +243,7 @@ pnpm docs:build
   - Sheet 有标题时聚焦标题（`tabIndex=-1`、无焦点环），避免原型截图里出现焦点环，也避免真机上一打开就弹出键盘（P3-R26）。
 - 有遮罩的浮层用 `useDeviceScrollLock(visible)` 锁住设备框里的滚动容器。
 - `<button>` 会按内容收缩宽度，需要撑满时加 `w-full`。卡片类可点击容器的页面边距要写在外层 div 上（P3-R15）。
+- **卡片类容器渲染成 `<button>` 时，对齐和宽度都要显式写**（例如 `OptionalPressable` 绑定了事件就渲染成原生 `<button>`）：文字写 `text-left`；需要撑满时写 `w-full`，页面边距写在外层 div 上（同上一条）。不要让卡片继承 `<button>` 默认的文字居中和按内容收缩——ddds 对应的卡片都是块级元素，文字靠左。依据：接手 T2 修复的 QualityTraceability（`3b76a1d`；ddds `src/blocks/品控溯源/index.tsx:60`、`:62`）、Faq 与 SoulRecipe（`2abaee8`；ddds `src/blocks/常见问题/index.tsx:25`、`:41`，`src/blocks/灵魂菜谱/index.tsx:44`、`:79`）；测试见 `packages/blocks/test/browser/blocks.test.tsx` 的「卡片宽度铺满容器」「块级 OptionalPressable 卡片的文字靠左」两组。
 
 ### 5.6 测试
 - **TDD**：先写失败的测试，再实现。
@@ -253,7 +254,11 @@ pnpm docs:build
 - 测试结束后 `git status` 必须干净，也不能遗留临时目录。
 
 ### 5.7 治理与文档
-- `governance/` 下的 JSON **只能用 CLI 修改**（`pnpm governance resolve <id> --status accepted|rejected|modified --by <设计负责人|执行方（代为决定）> --note "<中文依据>"`），不能手改。
+- `governance/` 下的 JSON **只能用 CLI 修改**（`pnpm governance resolve <id> --status accepted|rejected|modified --by <谁做的决定> --note "<中文依据>"`），不能手改。`--by` 只接受三个值：`设计负责人`（设计负责人本人的决定）；`主会话（代为决定）`（交接 §1.3 的代为决策，2026-09-30 起不再延续（D-3），只剩历史记录）；`Claude Code（设计负责人授权）`（设计负责人明确授权按推荐方案执行的项，`--note` 写所取的选项，接手 T3 起）。哪些决定带这个值由 `tools/governance/test/authorized-decisions.test.ts` 钉住名单，新增一条就要同时改那份名单。
+- **已决定的项不能用 `resolve` 直接重新打开**：`resolve` 只找得到待确认列表里的项，以及最新决定是「主会话（代为决定）」的项（`tools/governance/src/pending.ts` 的 `resolveItems` 委托路径）；最新决定是「设计负责人」或「Claude Code（设计负责人授权）」的项它找不到。设计负责人要推翻或重议这样的决定时：
+  - 带 digest 的项（如 `rules.touchTargetExceptions`、阶段 2 的例外）：在该阶段的种子里放一条同 id、`detail` 不同的项（digest 随之变化），`pnpm governance seed --phase N` 后它回到待确认列表，再 `resolve`；重新打开**阶段 2 的例外**（`kind: "exception"`）时，种子里的这一项必须带上完整的 `values`（照原决定逐条抄），`digest` 用 `computeItemDigest({ detail, values })` 算（`tools/governance/src/digest.ts` 把 `values` 算进摘要），入账后跑一次 `pnpm tokens:coverage` 核对——漏了 `values`，`seed` 与 `resolve … accepted` 都会成功，但覆盖率普查按 `values` 认例外、找不到这些取值：接手 T3 复审在副本里实测过，覆盖率会从 99.5% 掉到 99.4%（1808/1819）；
+  - 不带 digest 的项（如 `rules.statusBarModel`、D-1…D-7）：同 id 重新 seed 会被跳过，要在该阶段的种子里新增一个 id（例如 `rules.statusBarModelRevisit`），summary 写明要重议哪条决定、为什么，seed 后再 `resolve`。
+  - 两种做法都只追加记录，原决定保留在 `governance/decisions/` 里；不要手改 JSON。
 - 每个阶段收尾时要做三件事：
   - 写验收记录 `docs/superpowers/reports/<日期>-phaseN-acceptance.md`，包括命令摘录、组件清单与状态、截图数量、决定汇总、待确认项；
   - 更新 `docs/superpowers/roadmap.md`，包括阶段状态和「遗留到后续阶段的事项」表；

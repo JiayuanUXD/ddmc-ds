@@ -2,9 +2,17 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { z } from './zod-zh.js'
 
+/** 设计负责人本人做的决定；resolve 追认/推翻代为决定却没传 --by 时的默认值 */
+export const DESIGN_LEAD = '设计负责人' as const
+
 /** 「代为决定」时用的 decidedBy 取值——多处（resolveItems 的委托路径、checkPhase 的分类）都要判断这个，
  * 集中成一个常量，不各处重复写这个字符串字面量 */
-const DELEGATED = '主会话（代为决定）' as const
+export const DELEGATED = '主会话（代为决定）' as const
+
+/** 接手阶段 4–5 时设计负责人 2026-09-30 明确授权「按推荐方案执行，无需拍板」、由 Claude Code 入账的决定（接手 T3）。
+ * 与 DESIGN_LEAD 一样算已决定：checkPhase 不把它列为待追认，resolveItems 的委托路径也不会再命中它（重新打开的办法见
+ * docs/handoff/2026-09-28-antigravity-handoff.md §5.7）。哪些 id 允许带这个值，由 test/authorized-decisions.test.ts 钉住。 */
+export const AUTHORIZED = 'Claude Code（设计负责人授权）' as const
 
 /** 例外登记引用的一条普查取值：group、key 与阶段方案 §3、共享接口 C 的 values[].group/key 对应 */
 export const exceptionValueSchema = z.object({ group: z.string().min(1), key: z.string().min(1) })
@@ -31,8 +39,11 @@ export const decisionSchema = itemSchema
     status: z.enum(['accepted', 'rejected', 'modified']),
     note: z.string(),
     decidedAt: z.string().min(1),
-    /** 谁做的决定：设计负责人本人，或设计负责人不在场时由主会话依据授权代为决定 */
-    decidedBy: z.enum(['设计负责人', '主会话（代为决定）']).optional(),
+    /** 谁做的决定：设计负责人本人；设计负责人不在场时由主会话依据授权代为决定（交接 §1.3，D-3 起不再延续，
+     * 这类决定一直算「待追认」）；或接手阶段 4–5 时设计负责人 2026-09-30 明确授权「按推荐方案执行，无需拍板」、
+     * 由 Claude Code 按这份授权入账的决定——接手计划「待设计负责人决定」一节的推荐项，或主会话依据同一授权作出的裁定
+     * （如 Q5 取 A′）；不算待追认，note 写明所取的选项 */
+    decidedBy: z.enum([DESIGN_LEAD, DELEGATED, AUTHORIZED]).optional(),
   })
   .refine((d) => d.status === 'accepted' || d.note.trim().length > 0, { message: '驳回或修改时必须写明说明（note）' })
 
@@ -178,7 +189,7 @@ export function resolveItems(
   if (status !== 'accepted' && note.trim() === '') throw new Error('驳回或修改时必须用 --note 写明说明')
 
   const fromPending = pendingHits.map((i) => decisionSchema.parse({ ...i, status, note, decidedAt, decidedBy }))
-  const fromDelegated = delegatedHits.map((d) => decisionSchema.parse({ ...d, status, note, decidedAt, decidedBy: decidedBy ?? '设计负责人' }))
+  const fromDelegated = delegatedHits.map((d) => decisionSchema.parse({ ...d, status, note, decidedAt, decidedBy: decidedBy ?? DESIGN_LEAD }))
 
   return {
     pending: { version: 1, items: pending.items.filter((i) => !pendingIds.has(i.id)) },

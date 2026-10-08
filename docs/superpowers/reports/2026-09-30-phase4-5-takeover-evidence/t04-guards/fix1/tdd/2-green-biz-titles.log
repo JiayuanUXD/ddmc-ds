@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/biz exec vitest run --project browser test/browser/titles.test.tsx
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 72e9f10 + 工作区改动）
+# 开始：2026-10-08 10:51:19 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  10:51:20
+   Duration  1.61s (transform 0ms, setup 116ms, import 745ms, tests 251ms, environment 0ms)
+
+# 结束：2026-10-08 10:51:21 CST
+exit=0

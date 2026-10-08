@@ -1,0 +1,150 @@
+# 命令：pnpm -r --no-bail run test
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04（提交 eb98340）
+# 开始：2026-10-01 02:10:27 CST
+Scope: 11 of 12 workspace projects
+packages/tokens test$ vitest run
+packages/tokens test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/packages/tokens
+packages/tokens test:  Test Files  4 passed (4)
+packages/tokens test:       Tests  133 passed (133)
+packages/tokens test:    Start at  02:10:28
+packages/tokens test:    Duration  614ms (transform 253ms, setup 0ms, import 622ms, tests 724ms, environment 0ms)
+packages/tokens test: Done
+packages/ui test$ vitest run
+tools/governance test$ vitest run
+tools/token-lint test$ vitest run
+tools/governance test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/tools/governance
+tools/token-lint test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/tools/token-lint
+packages/ui test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/packages/ui
+tools/governance test:  Test Files  7 passed (7)
+tools/governance test:       Tests  95 passed (95)
+tools/governance test:    Start at  02:10:28
+tools/governance test:    Duration  423ms (transform 836ms, setup 0ms, import 1.47s, tests 230ms, environment 0ms)
+tools/governance test: Done
+tools/token-lint test:  Test Files  6 passed (6)
+tools/token-lint test:       Tests  124 passed (124)
+tools/token-lint test:    Start at  02:10:28
+tools/token-lint test:    Duration  1.04s (transform 490ms, setup 0ms, import 1.15s, tests 1.11s, environment 0ms)
+tools/token-lint test: Done
+packages/ui test: 2:10:36 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+packages/ui test:  Test Files  47 passed (47)
+packages/ui test:       Tests  1639 passed (1639)
+packages/ui test:    Start at  02:10:29
+packages/ui test:    Duration  20.17s (transform 51.67s, setup 7.05s, import 75.28s, tests 27.36s, environment 2ms)
+packages/ui test: Done
+tools/figma test$ vitest run
+packages/biz test$ vitest run
+tools/figma test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/tools/figma
+packages/biz test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/packages/biz
+tools/figma test:  Test Files  22 passed (22)
+tools/figma test:       Tests  379 passed (379)
+tools/figma test:    Start at  02:10:54
+tools/figma test:    Duration  925ms (transform 2.66s, setup 0ms, import 4.64s, tests 781ms, environment 1ms)
+tools/figma test: Done
+packages/biz test:  Test Files  16 passed (16)
+packages/biz test:       Tests  371 passed (371)
+packages/biz test:    Start at  02:10:54
+packages/biz test:    Duration  8.12s (transform 24.65s, setup 3.11s, import 57.49s, tests 7.03s, environment 0ms)
+packages/biz test: Done
+packages/blocks test$ vitest run
+packages/blocks test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/packages/blocks
+packages/blocks test:  Test Files  14 passed (14)
+packages/blocks test:       Tests  794 passed (794)
+packages/blocks test:    Start at  02:11:07
+packages/blocks test:    Duration  10.35s (transform 25.13s, setup 1.63s, import 50.45s, tests 13.32s, environment 0ms)
+packages/blocks test: Done
+tools/structure test$ vitest run
+packages/page test$ vitest run
+tools/structure test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/tools/structure
+packages/page test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/packages/page
+tools/structure test:  Test Files  5 passed (5)
+tools/structure test:       Tests  1260 passed (1260)
+tools/structure test:    Start at  02:11:22
+tools/structure test:    Duration  930ms (transform 960ms, setup 0ms, import 1.52s, tests 624ms, environment 0ms)
+tools/structure test: Done
+packages/page test: 共 2 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-1GwCa7/tokens.json，请先运行 pnpm tokens:build
+packages/page test:  Test Files  18 passed (18)
+packages/page test:       Tests  317 passed (317)
+packages/page test:    Start at  02:11:22
+packages/page test:    Duration  11.29s (transform 8.41s, setup 239ms, import 12.76s, tests 14.57s, environment 1ms)
+packages/page test: Done
+apps/docs test$ vitest run
+apps/export test$ vitest run
+apps/export test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/apps/export
+apps/docs test:  RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04/apps/docs
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: ✓ 1295 modules transformed.
+apps/export test: ✓ 1198 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: computing gzip size...
+apps/export test: ✓ 1412 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/docs test: 2:11:35 AM [vite] (client) [optimizer] scanning dependencies...
+apps/docs test: 2:11:35 AM [vite] (client) [optimizer] scanning dependencies...
+apps/docs test: 2:11:35 AM [vite] (client) [optimizer] scanning dependencies...
+apps/docs test: 2:11:37 AM [vite] (client) [optimizer] bundling dependencies...
+apps/docs test: 2:11:37 AM [vite] (client) [optimizer] bundling dependencies...
+apps/docs test: 2:11:37 AM [vite] (client) [optimizer] bundling dependencies...
+apps/export test: transforming...
+apps/export test: ✓ 1361 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1357 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1323 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1261 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1337 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1345 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test:  Test Files  6 passed (6)
+apps/export test:       Tests  75 passed (75)
+apps/export test:    Start at  02:11:33
+apps/export test:    Duration  11.58s (transform 1.66s, setup 0ms, import 3.37s, tests 12.87s, environment 0ms)
+apps/export test: Done
+apps/docs test: 2:11:45 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="Cart" size=24
+apps/docs test: 2:11:46 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+apps/docs test: 2:11:54 AM [vite] (client) [Unhandled error] TypeError: text.replace is not a function
+apps/docs test:  > cell src/pages/components/component-markdown.ts:62:14
+apps/docs test:     60 |  
+apps/docs test:     61 |  function cell(text: string): string {
+apps/docs test:     62 |    return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+apps/docs test:        |                ^
+apps/docs test:     63 |  }
+apps/docs test:     64 |  
+apps/docs test:  > buildComponentMarkdown src/pages/components/component-markdown.ts:113:46
+apps/docs test:  > onClick src/pages/components/CopyMarkdownButton.tsx:15:14
+apps/docs test:  > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+apps/docs test:  > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+apps/docs test:  > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+apps/docs test:  > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+apps/docs test:  > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+apps/docs test:  > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+apps/docs test:  > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+apps/docs test:  Test Files  42 passed (42)
+apps/docs test:       Tests  973 passed (973)
+apps/docs test:    Start at  02:11:34
+apps/docs test:    Duration  23.62s (transform 54.68s, setup 33.93s, import 98.27s, tests 134.65s, environment 1ms)
+apps/docs test: Done
+# 结束：2026-10-01 02:11:58 CST
+exit=0

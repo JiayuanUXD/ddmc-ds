@@ -439,7 +439,10 @@ describe('桌面宽度下的版面', () => {
     expect(parseFloat(getComputedStyle(link()!).paddingLeft), '四级条目缩进更深').toBeGreaterThan(parseFloat(getComputedStyle(level3).paddingLeft))
   })
 
-  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 的联合类型写成 number | string', async () => {
+  // 接手 T4（主会话裁定第 5 条，楼层改动带来的断言调整）：PrimaryTemplate 的 cartBadge（number | string）按 CONVENTIONS §7 改名 badge、
+  // 改成 Badge 数据形状（object），真实契约里不再有 type 为数组的联合类型参数。联合类型的展示改用 Icon 的 size（anyOf 固定值）来查；
+  // type 数组（number | string）的拼法仍由 test/component-markdown.test.ts 的夹具用例覆盖。
+  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 列出 badge；联合类型写成 12 | 16 | 24 | 32（Icon 的 size）', async () => {
     const reviewArea = await renderWithoutDemos('/components/ReviewArea')
     await expect.element(reviewArea.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const names = () => [...document.querySelectorAll<HTMLElement>('#api-props + .docs-table-wrap tbody td:first-child code')].map((c) => c.textContent)
@@ -447,11 +450,19 @@ describe('桌面宽度下的版面', () => {
     expect(articleText()).not.toContain('该组件没有参数')
     await reviewArea.unmount()
 
+    const rowOf = (name: string) =>
+      [...document.querySelectorAll<HTMLTableRowElement>('#api-props + .docs-table-wrap tbody tr')].find((tr) => tr.firstElementChild?.querySelector('code')?.textContent === name)
     const primary = await renderWithoutDemos('/components/PrimaryTemplate')
     await expect.element(primary.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
-    const row = [...document.querySelectorAll<HTMLTableRowElement>('#api-props + .docs-table-wrap tbody tr')].find((tr) => tr.firstElementChild?.textContent?.startsWith('cartBadge'))
-    expect(row, '前提：参数表里有 cartBadge').toBeDefined()
-    expect(row!.children[1]!.textContent, '联合类型不能连成 numberstring').toBe('number | string')
+    expect(rowOf('badge'), '前提：参数表里有 badge').toBeDefined()
+    expect(rowOf('badge')!.children[1]!.textContent).toBe('object')
+    await primary.unmount()
+
+    withoutPreviewFrames()
+    const icon = await renderWithoutDemos('/components/Icon')
+    await expect.element(icon.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    expect(rowOf('size'), '前提：Icon 的参数表里有 size').toBeDefined()
+    expect(rowOf('size')!.children[1]!.textContent, '联合类型不能连成 12162432').toBe('12 | 16 | 24 | 32')
   })
 
   // 评审 M5：必填用屏幕阅读器读得到的文字表达，不只是一个 * 号加 aria-label
@@ -477,14 +488,15 @@ describe('桌面宽度下的版面', () => {
   })
 
   // 评审 I3、I2：复制出去的 Markdown 里，楼层与骨架的用法是页面配置里的真实片段；联合类型的参数也能复制
-  it('复制骨架（PrimaryTemplate，参数里有联合类型）：写进剪贴板的有参数表和 template 字段的真实写法，按钮提示已复制', async () => {
+  // 接手 T4：PrimaryTemplate 的 cartBadge 改名 badge（Badge 数据形状，object），参数表那一行随之改写
+  it('复制骨架（PrimaryTemplate）：写进剪贴板的有参数表和 template 字段的真实写法，按钮提示已复制', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/PrimaryTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
-    expect(text).toContain('| cartBadge | number \\| string | — | 购物车角标：购物车 Tab 上显示的商品数量 |')
+    expect(text).toMatch(/\| badge \| object \| — \| 购物车角标：底部 TabBar 购物车 Tab 上的角标/)
     expect(text).toContain('在页面配置顶层的 `template` 字段里这样写：')
     expect(text).toMatch(/出处：`content\/pages\/[a-z-]+\/page\.json`/)
     expect(text).toContain('"type": "primary"')

@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/docs exec vitest run --project icon-safety-net-counterproof
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 72e9f10 + 工作区改动）
+# 开始：2026-10-08 10:50:08 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs
+
+10:50:10 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="Cart" size=24
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:50:09
+   Duration  1.57s (transform 0ms, setup 153ms, import 626ms, tests 12ms, environment 0ms)
+
+# 结束：2026-10-08 10:50:10 CST
+exit=0

@@ -1,5 +1,14 @@
 # 心智腰封（MindBelt）使用规则
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。唯一回调 `onPress`，可选、没有载荷（`MindBelt.tsx:11`）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/components/心智腰封/`，本文件「视觉规范」列了高度、圆角与两张资源图的来源；
+- (c) 示例：契约变体 1 个（default），示例 1 个（`mind-belt.demos.tsx:9`），一一对应；
+- (d) 测试：本组件没有浏览器点击测试——`packages/biz/test/components.test.tsx:55`、`:62` 只用静态渲染检查有无 `onPress` 时是否渲染成按钮；ProductSummary 的点击用例 `packages/blocks/test/browser/blocks.test.tsx:185` 经由腰封间接点到它。键盘测试：无；
+- 转为 stable 的条件：补逐项对照表；补本组件自己的点击与键盘测试。
+
 ## 什么时候用
 
 商品详情首屏信息卡顶部，展示"品质之爱"心智及对应专区入口时使用。

@@ -1,0 +1,25 @@
+# 命令：pnpm export product-detail
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04-fix1（提交 d66460a）
+# 开始：2026-10-08 10:58:30 CST
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts product-detail
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1412 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-VYyFkNbA.js
+[plugin vite:singlefile] Inlining: style-CzeCyq7W.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-jOW3mE/index.html  991.51 kB │ gzip: 418.81 kB
+
+✓ built in 412ms
+✓ product-detail.html
+
+预算检查：
+  ✅ product-detail.html  968 KB / 2253 KB（余量 1285 KB）
+     JS 648 KB · CSS 68 KB · 图片 252 KB（9 张）· 其它 0 KB · 图标 16 个
+
+✅ 导出完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04-fix1/dist-html
+# 结束：2026-10-08 10:58:32 CST
+exit=0

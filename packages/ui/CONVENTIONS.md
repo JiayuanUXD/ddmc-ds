@@ -66,6 +66,10 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 按这个规则，以后新增"一组可点条目，需要区分点的是哪个"一律叫 `onSelect`；"这个组件/这个位置只有
 一个操作，不需要区分"一律叫 `onPress`（或 `on<Target>Press`），不再使用语义模糊的 `onAction`。
 
+接手 T4（2026-10-01，主会话裁定第 5 条）：biz 的 `AddToCartBar` 原来的 `onAdd`/`onCart`/`onFavorite`/`onAssistant` 按本节改名——
+主操作「加入购物车」叫 `onPress`，三个次要点击目标叫 `onCartPress`/`onFavoritePress`/`onAssistantPress`。透传它的
+`BottomActionBar` 楼层的事件名 `add`/`cart`/`favorite`/`assistant` 是页面配置的公开接口，不跟着改。
+
 ## 3. 回调一律可选；非受控组件不传 `onChange` 也能用
 
 所有回调 prop（含 `onChange`）都是可选的（`onChange?:`，不是 `onChange:`）。非受控组件
@@ -194,6 +198,11 @@ prop，不要把 `"disabled"` 塞进一个视觉状态的枚举当成员——�
 （`cartCount: number` → `badge?: BadgeData`，透传给 `AddToCartBar`）、
 `content/pages/product-detail/page.json`（`BottomActionBar` 的 `cartCount` prop 绑定改成
 `badge.count` 绑定同一个页面变量，页面变量本身仍是数字，`increment` 动作不变，见 §7.1）。
+
+接手 T4（2026-10-01，主会话裁定第 5 条）又统一了 2 处：`ProfileOrderBelt`（楼层，`items[].badge`）由 `number` 改为
+`BadgeData`；`PrimaryTemplate`（一级页骨架）的 `cartBadge`（`number | string`）更名为 `badge: BadgeData`，照上面
+SecondaryTemplate 的改法原样透传给底部 `TabBar` 的购物车 Tab。四个一级页的页面配置按 §7.1 的写法改为
+`"badge": { "count": { "$var": "cartCount" } }`，页面变量本身不变。
 
 ### 7.1 页面变量与 prop 形状是两回事
 

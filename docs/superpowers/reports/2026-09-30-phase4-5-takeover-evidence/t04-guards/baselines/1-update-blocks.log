@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run --project browser test/browser/blocks.test.tsx -t checkout-address-delivery：default|coupon-list：(available|member)|order-timeline：(completed|delivering)|profile-header：(black-gold|default|regular) -u
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 01:52:18 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 81 skipped (89)
+   Start at  01:52:18
+   Duration  2.58s (transform 0ms, setup 106ms, import 778ms, tests 1.25s, environment 0ms)
+
+# 结束：2026-10-01 01:52:26 CST
+exit=0

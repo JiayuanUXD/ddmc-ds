@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
+import { PendingBadge } from '../../src/pages/tokens/ComponentTokens.js'
 
 async function renderCategory(category: string) {
   const screen = await render(
@@ -131,6 +132,27 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('tab.padding-x-two-col')
     expect(screen.container.textContent).toContain('替代变量：tabs.padding-x-two-col')
     expect(screen.container.textContent).not.toContain('规划为 Tab）')
+  })
+
+  // 接手 T4（评审 M7：「待迁移（阶段 N）」没有断言）。M7 原说「home-hero-info、product-main-image 等仍带 plannedComponent」——
+  // ec2de0d、0ebfd28、fc29499 的 packages/tokens/dist/tokens.json 里带 plannedComponent 的变量都是 0 个（这几处只在 $description
+  // 的文字里写着「移除 plannedComponent」），「（阶段 N）」分支没有真实数据可测，所以用下面的组件级用例补；这里先守住真实数据的
+  // 「待迁移」：home-hero-info 没有同名契约（HomeHeroInfo），它的分组显示不带阶段号的「待迁移」。
+  it('组件值（真实数据）：home-hero-info 分组没有同名契约，显示「待迁移」（不带阶段号），不显示「已迁移」', async () => {
+    const screen = await renderCategory('component')
+    const heading = [...screen.container.querySelectorAll('h2')].find((h) => h.textContent?.startsWith('home-hero-info'))
+    expect(heading, '前提：组件值页有 home-hero-info 分组').toBeDefined()
+    const badges = [...heading!.parentElement!.children].filter((el) => el !== heading).map((el) => el.textContent)
+    expect(badges).toContain('待迁移')
+    expect(badges).not.toContain('已迁移')
+  })
+
+  it('组件值：「待迁移」徽标带规划阶段时写「待迁移（阶段 N）」，没有规划元数据时只写「待迁移」（组件级，补 M7 的「阶段 N」分支）', async () => {
+    const planned = await render(<PendingBadge plannedComponent={{ name: 'Foo', phase: 6 }} />)
+    expect(planned.container.textContent).toBe('待迁移（阶段 6）')
+    await planned.unmount()
+    const bare = await render(<PendingBadge plannedComponent={undefined} />)
+    expect(bare.container.textContent).toBe('待迁移')
   })
 
   it('普查与覆盖：展示总覆盖率与至少一个分类', async () => {

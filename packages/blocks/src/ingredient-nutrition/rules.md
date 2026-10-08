@@ -7,7 +7,9 @@
 
 当前状态说明与转正缺口（依 P3-R25）：
 - 底层组件依赖：依赖的 IngredientBadge 处于 draft 状态；
-- 转为 stable 的条件：底层 IngredientBadge 转正后，补充成分表切换与高亮食材点击交互测试并归档证据。
+- 测试（接手 T4 修复轮 1）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:165`–`:168`（`specChange` `{ spec: '每份' }`、`cleanBadgePress`、`infoPress`、`ingredientPress` `{ ingredient: '干酵母' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；
+- 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：ddds 这个图标发的事件叫「点击说明」（`src/blocks/配料营养/index.tsx:94`、`:128`），本楼层契约的事件中文名同（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
+- 转为 stable 的条件：底层 IngredientBadge 转正后，补「切换规格后表格数值随之更换」的断言（四个事件的点击与键盘用例已由上面补上，原写的「高亮食材点击交互测试」即 `:168`），并归档证据。
 
 ## 什么时候用
 

@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/biz exec vitest run --project browser test/browser/components.test.tsx -t coupon-card：(member-use|regular-use) -u
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 01:52:26 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 43 skipped (45)
+   Start at  01:52:26
+   Duration  1.62s (transform 0ms, setup 101ms, import 735ms, tests 334ms, environment 0ms)
+
+# 结束：2026-10-01 01:52:33 CST
+exit=0

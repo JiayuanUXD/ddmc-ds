@@ -50,7 +50,7 @@ export function SearchBar({
         <OptionalPressable
           aria-label="AI助手"
           onPress={onAiPress}
-          className="hit-area-min"
+          className="hit-area-min text-center"
           style={{
             display: 'block',
             position: 'relative',
@@ -88,7 +88,7 @@ export function SearchBar({
         <OptionalPressable
           aria-label="扫码"
           onPress={onScanPress}
-          className="hit-area-min-e"
+          className="hit-area-min-e text-center"
           style={{
             display: 'flex',
             position: 'relative',
@@ -130,7 +130,7 @@ export function SearchBar({
         <OptionalPressable
           aria-label="搜索"
           onPress={onSearch && (() => onSearch({ keyword: hotword }))}
-          className="hit-area-min-y"
+          className="hit-area-min-y text-center"
           style={{
             display: 'flex',
             position: 'relative',

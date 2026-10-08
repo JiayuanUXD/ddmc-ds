@@ -4,6 +4,15 @@
 注册表键与 `data-ddmc-template` 取值均为 `secondary`。参考 ddds
 `src/page-engine/templates/二级页.tsx`（Figma 顶部操作 25708:142893）。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/page-engine/templates/二级页.tsx`；
+- (c) 示例：契约变体 3 个（immersive、standard、none），示例 4 个（`secondary.demos.tsx:83`、`:90`、`:95`、`:100`）：多一个 default，内容与 immersive 相同（`:88`–`:89` 的注释）；
+- (d) 测试：点击——无（`packages/blocks/test/blocks.test.tsx:247` 只断言未绑定时返回按钮不可交互）；键盘测试：无；
+- 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试。
+
 ## 什么时候用
 
 二级及以下页面（商品详情等），页面配置的 `template.type` 填 `secondary`。

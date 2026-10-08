@@ -29,7 +29,7 @@ export const reviewAreaBlock = defineBlock({
         {/* 标题行 */}
         <OptionalPressable
           onPress={headerPress}
-          className="flex items-center cursor-pointer"
+          className="flex items-center cursor-pointer text-left"
           style={{ gap: vars.space['1'] }}
         >
           <div className="flex flex-1 min-w-0 items-baseline whitespace-nowrap" style={{ gap: vars.space['6'] }}>
@@ -58,7 +58,7 @@ export const reviewAreaBlock = defineBlock({
               <span key={t.label} className="shrink-0">
                 <OptionalPressable
                   onPress={tagPress && (() => tagPress({ tag: t.label }))}
-                  className="shrink-0 cursor-pointer"
+                  className="shrink-0 cursor-pointer text-center"
                 >
                   <Tag variant="basic" color="neutral" size="28" pill>
                     <span>
@@ -71,15 +71,23 @@ export const reviewAreaBlock = defineBlock({
           </div>
         )}
 
-        {/* 单条精选评价卡片 */}
+        {/* 单条精选评价卡片。接手 T4 修复轮 1（评审 I-1）：卡片里嵌着点赞按钮，点赞的 click 与 Enter 的 keydown 都会冒泡到卡片，
+            原来一次点赞会同时发出 like 和 reviewPress（键盘还会多发一次）。卡片只处理落在自己身上的激活：click 的目标最近的
+            按钮语义祖先得是卡片本身，keydown 得发生在卡片自己身上（焦点在卡片上） */}
         <div
           role={reviewPress ? 'button' : undefined}
           tabIndex={reviewPress ? 0 : undefined}
-          onClick={reviewPress ? () => reviewPress({ nickname: r.nickname }) : undefined}
+          onClick={
+            reviewPress
+              ? (e) => {
+                  if ((e.target as Element).closest('button, [role="button"]') === e.currentTarget) reviewPress({ nickname: r.nickname })
+                }
+              : undefined
+          }
           onKeyDown={
             reviewPress
               ? (e) => {
-                  if (e.key === 'Enter') reviewPress({ nickname: r.nickname })
+                  if (e.key === 'Enter' && e.target === e.currentTarget) reviewPress({ nickname: r.nickname })
                 }
               : undefined
           }
@@ -221,14 +229,8 @@ export const reviewAreaBlock = defineBlock({
               <span className="flex shrink-0" style={{ color: vars.color.text.primary }}>
                 <OptionalPressable
                   aria-label="点赞"
-                  onPress={
-                    like &&
-                    ((e?: { stopPropagation?: () => void }) => {
-                      e?.stopPropagation?.()
-                      like({ nickname: r.nickname })
-                    })
-                  }
-                  className="hit-area-min relative flex items-center justify-center cursor-pointer"
+                  onPress={like && (() => like({ nickname: r.nickname }))}
+                  className="hit-area-min relative flex items-center justify-center cursor-pointer text-center"
                 >
                   <Icon name="like" size={24} />
                 </OptionalPressable>

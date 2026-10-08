@@ -140,6 +140,13 @@ describe('exception 待确认项与决定（阶段 2 任务 3）', () => {
     expect(() => decisionSchema.parse({ ...base, decidedBy: '别的什么人' })).toThrow()
   })
 
+  // 接手 T3：设计负责人 2026-09-30 授权主会话对接手计划「待设计负责人决定」各项「按推荐方案执行，无需拍板」——
+  // 这类决定不是设计负责人本人做的，也不是 D-3 已经收回的「代为决定」，决策记录要能如实标注。
+  it('decision 的 decidedBy 还可以是「Claude Code（设计负责人授权）」', () => {
+    const base = { ...item('rules.statusBarModel', { kind: 'rule' }), status: 'accepted' as const, note: '', decidedAt: '2026-09-30' }
+    expect(decisionSchema.parse({ ...base, decidedBy: 'Claude Code（设计负责人授权）' }).decidedBy).toBe('Claude Code（设计负责人授权）')
+  })
+
   it('decidedBy 是可选字段，不写也能通过（阶段 1 起的既有决定文件不用改）', () => {
     const base = { ...item('scale.color'), status: 'accepted' as const, note: '', decidedAt: '2026-09-26' }
     const parsed = decisionSchema.parse(base)
@@ -361,6 +368,15 @@ describe('读写与检查', () => {
         decisions: [
           { ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-24', decidedBy: '主会话（代为决定）' },
           { ...item('rules.snap', { kind: 'rule' }), status: 'accepted', note: '', decidedAt: '2026-09-26', decidedBy: '设计负责人' },
+        ],
+      }
+      expect(checkPhase(emptyPending(), decisions)).toEqual({ ok: true, open: [], delegatedAwaitingRatification: [] })
+    })
+    it('最新决定是「Claude Code（设计负责人授权）」时不算待追认（设计负责人已授权按推荐方案执行、无需拍板）', () => {
+      const decisions: DecisionFile = {
+        version: 1,
+        decisions: [
+          { ...item('rules.statusBarModel', { kind: 'rule' }), status: 'accepted', note: '设计负责人授权按推荐执行（2026-09-30）：取 A', decidedAt: '2026-09-30', decidedBy: 'Claude Code（设计负责人授权）' },
         ],
       }
       expect(checkPhase(emptyPending(), decisions)).toEqual({ ok: true, open: [], delegatedAwaitingRatification: [] })

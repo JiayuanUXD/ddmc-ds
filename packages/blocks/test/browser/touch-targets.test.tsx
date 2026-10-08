@@ -1,4 +1,6 @@
+import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
+import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { blocks, contracts, demoBlockContext, templateContracts } from '../../src/index.js'
 
@@ -25,8 +27,10 @@ import { blocks, contracts, demoBlockContext, templateContracts } from '../../sr
 const TEMPLATE_CONTRACT_NAMES = new Set(Object.values(templateContracts).map((t) => t.name))
 const blockContracts = contracts.filter((c) => !TEMPLATE_CONTRACT_NAMES.has(c.name))
 
+// 接手 T4（复验收 §4 次要-5、次要-6）：加 `[role="checkbox"]`——购物车的多选勾选要改成 checkbox 语义（接手 T7），
+// 改完它们仍是这道探针要量的目标。
 const INTERACTIVE_SELECTOR =
-  'button, a[href], input, select, textarea, [role="radio"], [role="tab"], [role="switch"], [role="button"], [tabindex]:not([tabindex="-1"])'
+  'button, a[href], input, select, textarea, [role="radio"], [role="checkbox"], [role="tab"], [role="switch"], [role="button"], [tabindex]:not([tabindex="-1"])'
 
 interface Exception {
   /** 命中盒的 aria-label / 文本里包含这个子串就认为命中该例外；`'*'` 表示该楼层里所有目标 */
@@ -118,14 +122,24 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   ],
   ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' }],
   ProfileOrderBelt: [{ match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' }],
+  // 接手 T4：探针遍历全部变体后新暴露（原来只量第一个变体 default，那里地址行 54 高）。地址行已加 hit-area-min-y，
+  // 仍扩不出不重叠的 44px（两行中心距 41px），按 CONVENTIONS §8.3 登记；提单页按 Figma 帧重做时（接手 T12）重新评估。
+  CheckoutAddressDelivery: [
+    {
+      match: '选择收货地址',
+      allowMisses: 2,
+      reason:
+        '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
+    },
+  ],
   OrderActionBar: [
     {
-      // Figma「订单操作」实例里的按钮组 button 高度 30（与 ddds 一致），hit-area-min-y 把它扩到 44
-      // 后上下多出来的 7px 会落到状态标题行或同行相邻按钮——这是设计原意，不是回归。同注册
-      // allowMisses=2（5 个探针里有 2 个落在行外），且锁宽 80×44 不变。
+      // 接手 T4：原因按实情改写——OrderActionBar 没有 ddds 对应物（原注释与原因写「与 ddds 一致」不实）。
+      // 设计负责人授权按推荐执行（Q3）：订单楼层的例外暂保留，由接手 T11 按 Figma 重做后重新评估。
       match: '*',
       allowMisses: 2,
-      reason: '按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。横向自身已 ≥80',
+      reason:
+        '操作按钮高 30（Figma 订单操作实例 25708:176003 的 Button/_Button Large 80×30），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。OrderActionBar 没有 ddds 对应物，原写『Figma 与 ddds 一致』不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 rules.touchTargetExceptions）',
     },
   ],
   OrderItemCorridor: [
@@ -219,6 +233,19 @@ function probesOf(box: Box): Array<[number, number]> {
   })
 }
 
+/** 期望命中盒四角与中心的探针里，没落在宿主自己身上的那些（宿主没挂 hit-area-* 时不探针，两个都返回空）。
+ * 落在页面背景（html/body）上不算被别人抢走：楼层是单独渲染的，热区探出楼层边界时外面就是空白页面，真实页面里那里会有
+ * 别的内容，但不会有"另一个可交互目标"。接手 T4 修复轮 1 从主循环里抽出来，文件末尾钉住两处保证的用例也用它。 */
+function missedProbes(el: Element, m: Measured): { probes: Array<[number, number]>; misses: Array<[number, number]> } {
+  const probes = m.probe ? probesOf(m.box) : []
+  const misses = probes.filter(([x, y]) => {
+    const hit = document.elementFromPoint(x, y)
+    if (hit === document.documentElement || hit === document.body) return false
+    return !hit || !(el === hit || el.contains(hit))
+  })
+  return { probes, misses }
+}
+
 interface Offender {
   tag: string
   label: string
@@ -230,74 +257,107 @@ interface Offender {
   blockedBy: string
 }
 
-describe('楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8）', () => {
+// 接手 T4（复验收 §4 次要-5）：原来只渲染第一个变体（`contract.variants?.[0]`），只在别的变体里出现的目标量不到——
+// OrderActionBar 的「更多」只在 pending-sort/in-transit 出现，视觉 28×16、热区 28×44 一直没被探针量过。现在每个变体一个 it()。
+describe('楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体）', () => {
+  it('每个楼层都声明了变体（没有变体这道探针就没有可渲染的 props）', () => {
+    expect(blockContracts.filter((c) => (c.variants ?? []).length === 0).map((c) => c.name)).toEqual([])
+  })
+
   for (const contract of blockContracts) {
-    it(`${contract.name}：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记`, async () => {
-      const block = blocks[contract.name]!
-      const parsed = block.props.safeParse(contract.variants?.[0]?.props ?? {})
-      expect(parsed.success, `${contract.name} 第一个变体的 props 不过 schema`).toBe(true)
-      if (!parsed.success) return
+    for (const variant of contract.variants ?? []) {
+      it(`${contract.name}／${variant.name}：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记`, async () => {
+        const block = blocks[contract.name]!
+        const parsed = block.props.safeParse(variant.props ?? {})
+        expect(parsed.success, `${contract.name} 变体 ${variant.name} 的 props 不过 schema`).toBe(true)
+        if (!parsed.success) return
 
-      // demoBlockContext 让每个事件都有绑定（控件因此都渲染成可交互形态），
-      // 否则"没有回调就渲染成不可交互元素"的控件会被误判成"热区不够"。
-      const screen = await render(block.render(parsed.data, demoBlockContext(`${contract.name}-touch`)))
-      const min = touchMin()
-      const exceptions = TOUCH_EXCEPTIONS[contract.name] ?? []
-      const offenders: Offender[] = []
+        // demoBlockContext 让每个事件都有绑定（控件因此都渲染成可交互形态），
+        // 否则"没有回调就渲染成不可交互元素"的控件会被误判成"热区不够"。
+        const screen = await render(block.render(parsed.data, demoBlockContext(`${contract.name}-${variant.name}-touch`)))
+        const min = touchMin()
+        const exceptions = TOUCH_EXCEPTIONS[contract.name] ?? []
+        const offenders: Offender[] = []
 
-      for (const el of screen.container.querySelectorAll(INTERACTIVE_SELECTOR)) {
-        if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') continue
-        // 先把目标滚进视口再量、再探针：楼层动辄几百像素高，渲染在页面下方时四角会落在视口外，
-        // `elementFromPoint` 对视口外的点返回 null，会被误判成"没命中自己"。
-        el.scrollIntoView({ block: 'center', inline: 'nearest' })
-        const rect = el.getBoundingClientRect()
-        if (rect.width === 0 && rect.height === 0) continue
-        const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)
-        const m = measure(el)
-        const width = m.box.right - m.box.left
-        const height = m.box.bottom - m.box.top
-        const matching = exceptions.filter((e) => e.match === '*' || label.includes(e.match))
-        const allows = (axis: 'width' | 'height') => matching.some((e) => e.axis === axis || e.axis === 'both')
-        const short: string[] = []
-        if (width < min - 0.5 && !allows('width')) short.push(`宽 ${Math.round(width)}<${min}`)
-        if (height < min - 0.5 && !allows('height')) short.push(`高 ${Math.round(height)}<${min}`)
+        for (const el of screen.container.querySelectorAll(INTERACTIVE_SELECTOR)) {
+          if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') continue
+          // 先把目标滚进视口再量、再探针：楼层动辄几百像素高，渲染在页面下方时四角会落在视口外，
+          // `elementFromPoint` 对视口外的点返回 null，会被误判成"没命中自己"。
+          el.scrollIntoView({ block: 'center', inline: 'nearest' })
+          const rect = el.getBoundingClientRect()
+          if (rect.width === 0 && rect.height === 0) continue
+          const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)
+          const m = measure(el)
+          const width = m.box.right - m.box.left
+          const height = m.box.bottom - m.box.top
+          const matching = exceptions.filter((e) => e.match === '*' || label.includes(e.match))
+          const allows = (axis: 'width' | 'height') => matching.some((e) => e.axis === axis || e.axis === 'both')
+          const short: string[] = []
+          if (width < min - 0.5 && !allows('width')) short.push(`宽 ${Math.round(width)}<${min}`)
+          if (height < min - 0.5 && !allows('height')) short.push(`高 ${Math.round(height)}<${min}`)
 
-        const probes = m.probe ? probesOf(m.box) : []
-        const misses = probes.filter(([x, y]) => {
-          const hit = document.elementFromPoint(x, y)
-          // 落在页面背景（html/body）上不算被别人抢走：楼层是单独渲染的，热区探出楼层边界时
-          // 外面就是空白页面，真实页面里那里会有别的内容，但不会有"另一个可交互目标"。
-          if (hit === document.documentElement || hit === document.body) return false
-          return !hit || !(el === hit || el.contains(hit))
-        })
-        const allowedMisses = matching.reduce((max, e) => Math.max(max, e.allowMisses ?? 0), 0)
-        if (!m.staticHost && short.length === 0 && misses.length <= allowedMisses) continue
+          const { misses } = missedProbes(el, m)
+          const allowedMisses = matching.reduce((max, e) => Math.max(max, e.allowMisses ?? 0), 0)
+          if (!m.staticHost && short.length === 0 && misses.length <= allowedMisses) continue
 
-        const blocked = misses.length > 0 ? document.elementFromPoint(misses[0]![0], misses[0]![1]) : null
-        offenders.push({
-          tag: el.tagName.toLowerCase(),
-          label,
-          rect: `${Math.round(rect.width)}×${Math.round(rect.height)}`,
-          hitClass: m.hitClass ?? '无',
-          pseudoSize: m.pseudoSize,
-          short: m.staticHost ? '宿主不是定位元素（::before 的 100% 解析到了别的祖先）' : short.join('、'),
-          misses: misses.length,
-          blockedBy: blocked ? `<${blocked.tagName.toLowerCase()}>${(blocked.textContent ?? '').trim().slice(0, 12)}` : '',
-        })
-      }
+          const blocked = misses.length > 0 ? document.elementFromPoint(misses[0]![0], misses[0]![1]) : null
+          offenders.push({
+            tag: el.tagName.toLowerCase(),
+            label,
+            rect: `${Math.round(rect.width)}×${Math.round(rect.height)}`,
+            hitClass: m.hitClass ?? '无',
+            pseudoSize: m.pseudoSize,
+            short: m.staticHost ? '宿主不是定位元素（::before 的 100% 解析到了别的祖先）' : short.join('、'),
+            misses: misses.length,
+            blockedBy: blocked ? `<${blocked.tagName.toLowerCase()}>${(blocked.textContent ?? '').trim().slice(0, 12)}` : '',
+          })
+        }
 
-      expect(
-        offenders,
-        `${contract.name} 的可交互目标命中盒不达标：` +
-          offenders
-            .map(
-              (o) =>
-                `<${o.tag}>「${o.label}」自身 ${o.rect}，${o.hitClass}（::before ${o.pseudoSize}）` +
-                (o.short ? `，${o.short}` : '') +
-                (o.misses > 0 ? `，${o.misses}/5 个探针没落在自己身上（那里是 ${o.blockedBy}）` : ''),
-            )
-            .join(' | '),
-      ).toEqual([])
+        expect(
+          offenders,
+          `${contract.name}（变体 ${variant.name}）的可交互目标命中盒不达标：` +
+            offenders
+              .map(
+                (o) =>
+                  `<${o.tag}>「${o.label}」自身 ${o.rect}，${o.hitClass}（::before ${o.pseudoSize}）` +
+                  (o.short ? `，${o.short}` : '') +
+                  (o.misses > 0 ? `，${o.misses}/5 个探针没落在自己身上（那里是 ${o.blockedBy}）` : ''),
+              )
+              .join(' | '),
+        ).toEqual([])
+      })
+    }
+  }
+})
+
+// 接手 T4 修复轮 1（评审 M-4）：例外按楼层生效、不分变体——CheckoutAddressDelivery 那条（allowMisses 2）只有未填地址（empty-address）
+// 需要，却同样放宽了 default 变体的地址行；OrderActionBar 的 '*' 也盖住了扩到 44×44 的「更多」。例外表不改（改表要同步治理种子并重新
+// 入账），改由下面几条把两份 rules.md 写的保证钉住：这些目标挂着 hit-area-*，5 个探针都在视口内，而且一个都不落在别处。
+// 视口取参考机型（layout.screen），与 rules.md 里写的实测一致。
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+
+describe('例外放宽不到的目标：5 个探针都落在自己身上（接手 T4 修复轮 1）', () => {
+  async function missesOf(block: string, variant: string, name: string): Promise<Array<[number, number]>> {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const contract = blockContracts.find((c) => c.name === block)!
+    const props = blocks[block]!.props.parse(contract.variants!.find((v) => v.name === variant)!.props)
+    const screen = await render(blocks[block]!.render(props, demoBlockContext(`${block}-${variant}-pinned`)))
+    const el = screen.getByRole('button', { name }).element()
+    el.scrollIntoView({ block: 'center', inline: 'nearest' })
+    const m = measure(el)
+    expect(m.probe, `前提：「${name}」挂了 hit-area-*，探针才有意义`).toBe(true)
+    const { probes, misses } = missedProbes(el, m)
+    expect(probes.length, '前提：5 个探针都在视口内').toBe(5)
+    return misses
+  }
+
+  it('CheckoutAddressDelivery／default：有地址时地址行的探针没有一个落在别处（例外的 allowMisses 2 只为 empty-address 登记）', async () => {
+    expect(await missesOf('CheckoutAddressDelivery', 'default', '选择收货地址')).toEqual([])
+  })
+
+  for (const variant of ['pending-sort', 'in-transit']) {
+    it(`OrderActionBar／${variant}：「更多」（hit-area-min，44×44）的探针没有一个落在别处（'*' 例外用不着放宽它）`, async () => {
+      expect(await missesOf('OrderActionBar', variant, '更多')).toEqual([])
     })
   }
 })

@@ -33,7 +33,7 @@ export const categoryHeaderBlock = defineBlock({
           <OptionalPressable
             aria-label={props.searchPlaceholder}
             onPress={onSearchPress}
-            className="w-full flex items-center bg-card rounded-full"
+            className="w-full flex items-center bg-card rounded-full text-left"
             style={{
               height: vars.size['32'],
               paddingLeft: vars.space['9'],
@@ -68,7 +68,7 @@ export const categoryHeaderBlock = defineBlock({
                 <OptionalPressable
                   key={item.id}
                   onPress={onCategorySelect && (() => onCategorySelect({ id: item.id, label: item.label }))}
-                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer bg-transparent"
+                  className="shrink-0 flex flex-col items-center justify-end cursor-pointer bg-transparent text-center"
                   style={{
                     width: vars.categoryHeader.itemWidth,
                     height: vars.categoryHeader.itemHeight,
@@ -124,7 +124,7 @@ export const categoryHeaderBlock = defineBlock({
           {/* 右侧全部按钮 */}
           <OptionalPressable
             onPress={onAllPress}
-            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 type-standard-12 text-brand"
+            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 type-standard-12 text-center text-brand"
             style={{
               width: vars.categoryHeader.allButtonWidth,
             }}

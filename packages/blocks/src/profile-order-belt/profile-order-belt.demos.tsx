@@ -13,9 +13,9 @@ export const demos: Demo[] = [
           title: '我的订单',
           allOrdersText: '全部订单',
           items: [
-            { key: 'unpaid', label: '待支付', icon: 'Credit card', badge: 1 },
+            { key: 'unpaid', label: '待支付', icon: 'Credit card', badge: { count: 1 } },
             { key: 'unshipped', label: '待发货', icon: 'Box 1' },
-            { key: 'unreceived', label: '待收货', icon: 'Delivery', badge: 2 },
+            { key: 'unreceived', label: '待收货', icon: 'Delivery', badge: { count: 2 } },
             { key: 'unreviewed', label: '待评价', icon: 'Comment' },
             { key: 'refund', label: '退款/售后', icon: 'Call' },
           ],

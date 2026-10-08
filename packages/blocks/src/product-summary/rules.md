@@ -3,6 +3,15 @@
 参考：ddds `src/blocks/首屏信息区/index.tsx`（Figma 首屏模块+心智腰封 25708:142904）。内部复用
 `@ddmc-ds/biz` 的 `MindBelt`（心智腰封）与 `Price`（价格），以及 `@ddmc-ds/ui` 的 `Tag`（角标/时令标签）。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。事件 `beltPress`（无载荷）、`specPress`（载荷 `{ spec }`）；参数 `badge` 是价格行右侧 Tag 的文字，不是 CONVENTIONS §7 说的叠在图标上的角标；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」写了规格默认头像与真诚卡行高的处理；
+- (c) 示例：契约变体 2 个（default、minimal），示例 2 个（`product-summary.demos.tsx:7`、`:39`），一一对应；
+- (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:185`（beltPress）、`:201`（specPress 载荷）；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:154`、`:155`（`beltPress`、`specPress` `{ spec: '元气绿洲0蔗糖红豆薏米水 680g/杯' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4 修复轮 1）；
+- 转为 stable 的条件：补逐项对照表。内部用到的 MindBelt、Price 也还是 draft。
+
 ## 什么时候用
 
 商品详情页首屏的心智腰封 + 白色信息卡，紧跟在 `ProductGallery` 之后，`content` 插槽第二个楼层。

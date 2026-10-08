@@ -1,0 +1,14 @@
+# 命令：pnpm --filter @ddmc-ds/figma-tools exec tsx /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t03-q5-coverage-sim.mts /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动；治理 JSON 的阶段 2 决定未改）
+# 开始：2026-10-01 00:00:48 CST
+
+普查目录：2026-09-26-proxy-5
+exception.insufficient-attribution-evidence 当前最新决定：status=accepted，decidedBy=主会话（代为决定），values=[{"group":"color","key":"#999999"},{"group":"color","key":"#FFFFFF@0.5"},{"group":"gradient","key":"GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90"},{"group":"gradient","key":"GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90"}]
+现状（最新决定 accepted）：总体 99.5%（1810/1819）；例外层 41；color 277/277；gradient 35/41
+模拟 Q5-A（最新决定改为 modified）：总体 99.4%（1808/1819）；例外层 39；color 275/277；gradient 35/41
+  color #999999：现状 exception → 模拟 uncovered
+  color #FFFFFF@0.5：现状 exception → 模拟 uncovered
+  gradient GRADIENT_LINEAR|#9DFF4C:0,#CBF529:1@90：现状 exact（title-tag.gradient.new） → 模拟 exact（title-tag.gradient.new）
+  gradient GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90：现状 exact（button.danger-gradient-bg） → 模拟 exact（button.danger-gradient-bg）
+# 结束：2026-10-01 00:00:49 CST
+exit=0

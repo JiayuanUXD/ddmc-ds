@@ -45,7 +45,7 @@ export const demos: Demo[] = [
     render: () => {
       const ctx = demoBlockContext('primary-demo-cart')
       return primaryTemplate.render(
-        { activeTab: 'cart', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true, cartBadge: 5 },
+        { activeTab: 'cart', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true, badge: { count: 5 } },
         {
           content: (
             <div className="p-4 text-center type-standard-12 text-secondary">

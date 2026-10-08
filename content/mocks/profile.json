@@ -18,7 +18,9 @@
         "key": "unpaid",
         "label": "待支付",
         "icon": "Credit card",
-        "badge": 1
+        "badge": {
+          "count": 1
+        }
       },
       {
         "key": "unshipped",
@@ -29,7 +31,9 @@
         "key": "unreceived",
         "label": "待收货",
         "icon": "Delivery",
-        "badge": 2
+        "badge": {
+          "count": 2
+        }
       },
       {
         "key": "unreviewed",

@@ -1,0 +1,15 @@
+# 命令：pnpm --filter @ddmc-ds/governance exec vitest run test/authorized-decisions.test.ts
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3d31a8f + 修复轮 1 工作区改动（Q5 的 A′ 已用 CLI 入账））
+# 开始：2026-10-01 00:49:40 CST
+
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:49:40
+   Duration  101ms (transform 17ms, setup 0ms, import 41ms, tests 5ms, environment 0ms)
+
+# 结束：2026-10-01 00:49:40 CST
+exit=0

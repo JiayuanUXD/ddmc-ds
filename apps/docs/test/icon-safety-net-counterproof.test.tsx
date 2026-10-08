@@ -10,6 +10,13 @@
 // 见 vitest.config.ts 的 "icon-safety-net-counterproof" project：与 "icon-safety-net" 唯一的区别
 // 就是传给 docsIconSubsetPlugin 的 iconNames 少了 "Cart" 这一个名字，其它（插件本身、Vite 流水线）
 // 完全相同。
+//
+// 预期的控制台告警（阶段 4–5 接手 T4 修复轮 1 查明，评审「观察」）：跑这个 project 时日志里会出现一行
+// `[console.warn] [Icon] 未找到图标：name="Cart" size=24`——这是本文件故意制造的缺失触发的（Icon.tsx 找不到图标时
+// 告警），不是哪里用了不存在的图标名。单独跑 `pnpm --filter @ddmc-ds/docs exec vitest run --project
+// icon-safety-net-counterproof` 只出现这一行；跑 "icon-safety-net" project 只出现 Icon「unknown-fallback」示例故意用的
+// `name="__demo_unknown__"` 那一行（见 icon-safety-net.test.tsx）。证据：docs/superpowers/reports/
+// 2026-09-30-phase4-5-takeover-evidence/t04-guards/fix1/icon-warning/。
 import { DeviceProvider } from '@ddmc-ds/ui'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'

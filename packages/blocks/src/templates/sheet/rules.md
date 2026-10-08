@@ -3,6 +3,15 @@
 契约名 `SheetTemplate`（避免与 `@ddmc-ds/ui` 的 `Sheet` 组件在文档站路由/清单里撞名），注册表键与
 `data-ddmc-template` 取值均为 `sheet`。参考 ddds `src/page-engine/templates/半屏面板.tsx`。
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。没有事件；关闭走页面的 `closeOverlay`（`index.tsx:12`）；`height` 是英文键（auto/max85）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；视觉由 ui 的 Sheet 负责（Sheet 也是 draft）；ddds 对应 `src/page-engine/templates/半屏面板.tsx`；
+- (c) 示例：契约变体 2 个（auto、max85），示例 3 个（`sheet.demos.tsx:7`、`:23`、`:36`）：多一个 default，内容与 auto 相同（`:21`–`:22` 的注释）；
+- (d) 测试：点击——无（关闭按钮触发 `closeOverlay` 没有用例；`packages/page/test/browser/page-view.test.tsx` 的 closeOverlay 用例用的是测试夹具骨架）；键盘测试：无；
+- 转为 stable 的条件：补逐项对照表；补关闭（点击与键盘）的测试。
+
 ## 什么时候用
 
 浮层页面（`page.json` 的 `overlays.<name>.template.type` 填 `sheet`），承载优惠面板、优惠券列表等

@@ -1,0 +1,5 @@
+ packages/biz/src/add-to-cart-bar/AddToCartBar.tsx  | 30 ++++++++++------------
+ .../add-to-cart-bar/add-to-cart-bar.contract.ts    | 12 ++++-----
+ .../src/add-to-cart-bar/add-to-cart-bar.demos.tsx  |  2 +-
+ packages/blocks/src/bottom-action-bar/index.tsx    | 14 +++++-----
+ 4 files changed, 25 insertions(+), 33 deletions(-)

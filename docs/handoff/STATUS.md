@@ -4,11 +4,11 @@
 STATUS: BLOCKED
 HANDOFF_READY: false
 OWNER: Claude Code（设计负责人 2026-09-30 决定接手阶段 4–5 的全部后续工作；Antigravity 停止修改本仓库）
-UPDATED_AT: 2026-09-30 22:30 CST
+UPDATED_AT: 2026-10-01 02:15 CST
 PHASE3: 已关闭（最终评审 + 修复波 Track A–F + 统一复审通过）
 PHASE4: 复验收不通过（见 REACCEPTANCE_DOC）；报告 §7 的修复改由 Claude Code 执行
 PHASE5: 同上
-HEAD_AT_UPDATE: 3b76a1d
+HEAD_AT_UPDATE: eb98340
 FIX_WAVE_DOC: docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md
 REACCEPTANCE_DOC: docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md
 HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
@@ -24,6 +24,9 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 | `COMPLETED` | 全部阶段已通过最终复验收，门禁全绿 | 阶段目标达成，所有产物已合入 main 分支 |
 
 ## 进展记录（时间倒序）
+
+- 2026-10-01 02:15 CST：接手 T4 完成（守卫补强与行为测试基建）：「事件全部未绑定时不渲染可交互控件」守卫与触控探针改为遍历全部变体，biz 加契约推导守卫；阶段 5 与订单楼层补「点击 → 事件载荷」与键盘用例，`tabChange` 有了点击、键盘与真实页面切换测试；加「只弹 toast」页面绑定守卫（待修名单随接手 T7/T9/T12/T13 缩短）与交接 §5.5 的卡片按钮守卫。STATUS 仍为 BLOCKED。
+  补充：OrderActionBar「更多」热区扩到 44×44；触控例外的 OrderActionBar 一条改写原因、新增 CheckoutAddressDelivery 一条，治理项 `rules.touchTargetExceptions` 按设计负责人授权重新入账（阶段 5 没有待确认项）。AddToCartBar 回调、ProfileOrderBelt 与 PrimaryTemplate 的角标按 CONVENTIONS 改好，四个一级页的页面配置同步；10 张截图基准因按钮文字由居中改为靠左而更新（逐张说明见证据）。干净检出 `eb98340` 上 P1 全套门禁通过（187 个测试文件 / 6160 个用例，失败 0；覆盖率 99.5%，1810/1819）。证据在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/`。
 
 - 2026-09-30 22:30 CST：**设计负责人决定（D-7，主会话转达）：设计系统参考机型由 375×812 改为 390×844（与 Figma DDMC APP UI Kits 帧一致）。** 接手 T2 已落地：`layout.screen` 390×844、测试视口改取设计变量、ui/biz/blocks 截图基准按新机型重建。STATUS 仍为 BLOCKED。
   补充：依据是 Figma 帧 `25720:188895`「提单页」与 `25708:175995`「订单详情_配送中」均为 390×844。覆盖率不变（99.5%，1810/1819），不需要登记 Q2。导出查看器默认按 390 显示，另留一个 375 供与 ddds 对照。截图基准三个包的张数不变（ui 175、biz 34、blocks 63），全部重建。查看基准时发现 QualityTraceability 卡片没有铺满，已按 ddds 改为整宽。订单楼层写死的 372 宽留给 T11。证据在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/`。

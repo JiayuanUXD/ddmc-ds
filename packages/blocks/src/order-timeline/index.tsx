@@ -28,7 +28,7 @@ export const orderTimelineBlock = defineBlock({
         <OptionalPressable
           aria-label="查看订单状态明细"
           onPress={onStatusDetailPress}
-          className="hit-area-min relative flex items-center justify-between"
+          className="hit-area-min relative flex items-center justify-between text-left"
         >
           <div className="flex flex-col" style={{ gap: vars.space['3'] }}>
             <span className="type-header-18 text-primary">{props.orderStatus}</span>
@@ -55,7 +55,7 @@ export const orderTimelineBlock = defineBlock({
             </div>
             <OptionalPressable
               onPress={onContactRider && (() => onContactRider({ phone: props.riderPhone! }))}
-              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-brand"
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-center text-brand"
               style={{ position: 'relative', gap: vars.space['2'] }}
             >
               <Icon name="Call" size={12} />

@@ -1,0 +1,26 @@
+# 命令：pnpm --filter @ddmc-ds/docs exec vitest run --project browser test/browser/tokens-categories.test.tsx
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 01:36:57 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs
+
+ ❯ |browser (chromium)| test/browser/tokens-categories.test.tsx (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/tokens-categories.test.tsx [ test/browser/tokens-categories.test.tsx ]
+Error: Failed to import test file /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs/test/browser/tokens-categories.test.tsx
+Caused by: SyntaxError: The requested module '/src/pages/tokens/ComponentTokens.tsx' does not provide an export named 'PendingBadge'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:36:58
+   Duration  1.39s (transform 0ms, setup 125ms, import 0ms, tests 0ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/tokens-categories.test.tsx
+# 结束：2026-10-01 01:36:59 CST
+exit=1

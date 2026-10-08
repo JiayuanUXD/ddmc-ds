@@ -24,11 +24,11 @@ type Equal<A, B> = (<T>() => T extends A ? 1 : 0) extends <T>() => T extends B ?
 type Expect<T extends true> = T
 type CallbackParams<Fn extends ((...args: never[]) => unknown) | undefined> = Parameters<NonNullable<Fn>>
 
-// ---- AddToCartBar ----（4 个回调均无 payload，见 add-to-cart-bar.contract.ts）
-type _AddToCartBarOnAdd = Expect<Equal<CallbackParams<AddToCartBarProps['onAdd']>, []>>
-type _AddToCartBarOnCart = Expect<Equal<CallbackParams<AddToCartBarProps['onCart']>, []>>
-type _AddToCartBarOnFavorite = Expect<Equal<CallbackParams<AddToCartBarProps['onFavorite']>, []>>
-type _AddToCartBarOnAssistant = Expect<Equal<CallbackParams<AddToCartBarProps['onAssistant']>, []>>
+// ---- AddToCartBar ----（4 个回调均无 payload；接手 T4 按 CONVENTIONS §2 改名，旧名字的反例在文件末尾）
+type _AddToCartBarOnPress = Expect<Equal<CallbackParams<AddToCartBarProps['onPress']>, []>>
+type _AddToCartBarOnCartPress = Expect<Equal<CallbackParams<AddToCartBarProps['onCartPress']>, []>>
+type _AddToCartBarOnFavoritePress = Expect<Equal<CallbackParams<AddToCartBarProps['onFavoritePress']>, []>>
+type _AddToCartBarOnAssistantPress = Expect<Equal<CallbackParams<AddToCartBarProps['onAssistantPress']>, []>>
 
 // ---- CouponCard ----
 type _CouponCardOnButtonPress = Expect<Equal<CallbackParams<CouponCardProps['onButtonPress']>, []>>
@@ -67,6 +67,13 @@ type _DingdongFeaturesOnActivityPress = Expect<Equal<CallbackParams<DingdongFeat
 type _DingdongFeaturesOnSelect = Expect<Equal<CallbackParams<DingdongFeaturesProps['onSelect']>, [{ key: string }]>>
 
 // Price / ProductInfoList 没有回调（对应 contract 无 callbacks 字段），无需断言。
+
+// 接手 T4：AddToCartBar 原来的回调名 onAdd/onCart/onFavorite/onAssistant 已不存在（放在文件末尾，不挪动上面各断言的行号，
+// 各 rules.md「组件状态」段按行号引用它们）
+// @ts-expect-error 旧名字 onAdd 已改为 onPress
+type _AddToCartBarNoOnAdd = AddToCartBarProps['onAdd']
+// @ts-expect-error 旧名字 onCart 已改为 onCartPress
+type _AddToCartBarNoOnCart = AddToCartBarProps['onCart']
 
 // 上面的 `type _Xxx` 断言全部未使用，TypeScript 默认不会因为"未使用的类型别名"报错；这里保留一个
 // 空的导出对象，避免某些 lint/构建把它们当成死代码整段摇掉（类型断言本身在类型检查阶段已经生效，

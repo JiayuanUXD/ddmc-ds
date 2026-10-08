@@ -842,10 +842,13 @@ describe('楼层：事件未绑定时不渲染任何 <button>（final-fix D4，P
 })
 
 // 阶段 4–5 修复波 Track 3（C4 / P1-R11 / CONVENTIONS §4）：把上面那组"事件未绑定时不渲染可用控件"的
-// 检查从"手写的 14 个楼层 + 手写 props"扩展成**从契约推导、覆盖全部楼层**——每个楼层的第一个变体
+// 检查从"手写的 14 个楼层 + 手写 props"扩展成**从契约推导、覆盖全部楼层**——每个楼层的每个变体
 // props 先经它自己的 props schema 解析出默认值，再交给 noHandlerCtx 渲染（任何事件都没有绑定）。
 // 以后新增楼层会自动进入这道守卫，不需要再手写一条 it()，也不会出现"新楼层忘了加"的漏网。
-describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4，契约推导，全量楼层）', () => {
+// 接手 T4（复验收 §4 次要-5）：原来只取第一个变体（`contract.variants?.[0]`），只在别的变体里出现的控件
+// （OrderActionBar 的「更多」只在 pending-sort/in-transit 出现、ProfileHeader 的会员卡片随变体换样式）守卫看不到。
+// 现在每个变体一个 it()，标题带变体名；判定规则不变。
+describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4，契约推导，全量楼层，全部变体）', () => {
   const blockContracts = contracts.filter((c) => blocks[c.name] !== undefined)
 
   // 自带内部状态的楼层（非受控级联视图）：即使一个事件都没绑，它的控件点击后也**真的**会改变界面
@@ -857,42 +860,77 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
     expect(blockContracts.length).toBe(BLOCK_NAMES.length)
   })
 
+  it('每个楼层都声明了变体（没有变体就推导不出可渲染的 props，守卫会对它空转）', () => {
+    const withoutVariants = blockContracts.filter((c) => (c.variants ?? []).length === 0).map((c) => c.name)
+    expect(withoutVariants).toEqual([])
+  })
+
   for (const contract of blockContracts) {
-    it(`${contract.name}：第一个变体 + 事件全未绑定时不渲染 <button>`, () => {
-      const block = blocks[contract.name]!
-      const variant = contract.variants?.[0]
-      expect(variant, `${contract.name} 没有声明任何变体，无法推导出可渲染的 props`).toBeTruthy()
-      const parsed = block.props.safeParse(variant?.props ?? {})
-      expect(
-        parsed.success,
-        `${contract.name} 第一个变体的 props 过不了自己的 schema：${parsed.success ? '' : JSON.stringify(parsed.error.issues)}`,
-      ).toBe(true)
-      if (!parsed.success) return
-      const html = renderToStaticMarkup(block.render(parsed.data, noHandlerCtx(`${contract.name}-no-handler`)))
-      // 三类已被 CONVENTIONS 明文接受的例外，不算"假按钮"，从判定里排除：
-      // - `role="tab"`：tablist 的等分列，"聚焦本身是导航的一部分"（Tabs，§4）；
-      // - `role="radio"`：单选控件（SelectButtonOption，§4）；
-      // - 值控件（QuantityControl/Stepper）的加减号：§3 明确允许"不传 onChange 也能用"，此时组件
-      //   走非受控分支（CartItemGroup 在没有接 onChange 时传 defaultValue），点击真的会改变数值，
-      //   不是空操作。它们必然带 §5 约定的"减少/增加<itemLabel>数量"无障碍名称。
-      // - 带原生 `disabled`：表达"这个操作暂时不可用"，原生 disabled 不可聚焦、点了也不响应。
-      const isValueControlButton = (tag: string) => /aria-label="(减少|增加)[^"]*数量"/.test(tag)
-      if (UNCONTROLLED_STATE_BLOCKS.has(contract.name)) {
-        // 白名单楼层：交互真实性由专门的浏览器测试保证（这里只断言"确实有测试覆盖"这件事已经被登记）
-        expect(UNCONTROLLED_STATE_BLOCKS.get(contract.name)).toBeTruthy()
-        return
-      }
-      const offenders = (html.match(/<button[^>]*>/g) ?? []).filter(
-        (tag) =>
-          !tag.includes('role="tab"') &&
-          !tag.includes('role="radio"') &&
-          !tag.includes('disabled') &&
-          !isValueControlButton(tag),
-      )
-      expect(
-        offenders,
-        `${contract.name} 在没有任何事件绑定时仍然渲染了可交互控件（点了没反应）：${offenders.join(' | ')}`,
-      ).toEqual([])
-    })
+    for (const variant of contract.variants ?? []) {
+      it(`${contract.name}／${variant.name}：事件全未绑定时不渲染 <button>`, () => {
+        const block = blocks[contract.name]!
+        const parsed = block.props.safeParse(variant.props ?? {})
+        expect(
+          parsed.success,
+          `${contract.name} 变体 ${variant.name} 的 props 过不了自己的 schema：${parsed.success ? '' : JSON.stringify(parsed.error.issues)}`,
+        ).toBe(true)
+        if (!parsed.success) return
+        const html = renderToStaticMarkup(block.render(parsed.data, noHandlerCtx(`${contract.name}-${variant.name}-no-handler`)))
+        // 三类已被 CONVENTIONS 明文接受的例外，不算"假按钮"，从判定里排除：
+        // - `role="tab"`：tablist 的等分列，"聚焦本身是导航的一部分"（Tabs，§4）；
+        // - `role="radio"`：单选控件（SelectButtonOption，§4）；
+        // - 值控件（QuantityControl/Stepper）的加减号：§3 明确允许"不传 onChange 也能用"，此时组件
+        //   走非受控分支（CartItemGroup 在没有接 onChange 时传 defaultValue），点击真的会改变数值，
+        //   不是空操作。它们必然带 §5 约定的"减少/增加<itemLabel>数量"无障碍名称。
+        // - 带原生 `disabled`：表达"这个操作暂时不可用"，原生 disabled 不可聚焦、点了也不响应。
+        const isValueControlButton = (tag: string) => /aria-label="(减少|增加)[^"]*数量"/.test(tag)
+        if (UNCONTROLLED_STATE_BLOCKS.has(contract.name)) {
+          // 白名单楼层：交互真实性由专门的浏览器测试保证（这里只断言"确实有测试覆盖"这件事已经被登记）
+          expect(UNCONTROLLED_STATE_BLOCKS.get(contract.name)).toBeTruthy()
+          return
+        }
+        const offenders = (html.match(/<button[^>]*>/g) ?? []).filter(
+          (tag) =>
+            !tag.includes('role="tab"') &&
+            !tag.includes('role="radio"') &&
+            !tag.includes('disabled') &&
+            !isValueControlButton(tag),
+        )
+        expect(
+          offenders,
+          `${contract.name}（变体 ${variant.name}）在没有任何事件绑定时仍然渲染了可交互控件（点了没反应）：${offenders.join(' | ')}`,
+        ).toEqual([])
+      })
+    }
   }
+})
+
+// 接手 T4（主会话裁定第 5 条，CONVENTIONS §7）：ProfileOrderBelt 的 items[].badge 原来是 number（未读数），改为 Badge 数据形状
+// （badgeDataSchema，与 TabBar/NavBar/AddToCartBar 统一）；PrimaryTemplate 的 cartBadge（number | string）改名 badge、改形状，
+// 照 SecondaryTemplate 的改法（templates/secondary/rules.md 第 34 行），浏览器端的渲染断言在 test/browser/blocks.test.tsx。
+describe('角标统一用 Badge 数据形状（CONVENTIONS §7，接手 T4）', () => {
+  const beltItem = { key: 'unpaid', label: '待支付', icon: 'Credit card' }
+
+  it('ProfileOrderBelt：items[].badge 接受 Badge 数据形状，不再接受裸数字', () => {
+    expect(blocks.ProfileOrderBelt.props.safeParse({ items: [{ ...beltItem, badge: { count: 3 } }] }).success).toBe(true)
+    expect(blocks.ProfileOrderBelt.props.safeParse({ items: [{ ...beltItem, badge: { type: 'dot' } }] }).success).toBe(true)
+    expect(blocks.ProfileOrderBelt.props.safeParse({ items: [{ ...beltItem, badge: 3 }] }).success, '裸数字不再合法').toBe(false)
+  })
+
+  it('ProfileOrderBelt：Badge 数据原样交给 Badge 渲染（数字、文字都能显示；count 为 0 不显示）', () => {
+    const render = (badge: unknown) =>
+      renderToStaticMarkup(blocks.ProfileOrderBelt.render(blocks.ProfileOrderBelt.props.parse({ items: [{ ...beltItem, badge }] }), demoBlockContext('belt-badge')))
+    expect(render({ count: 7 })).toMatch(/>7</)
+    expect(render({ type: 'text', text: '新' })).toMatch(/>新</)
+    expect(render({ count: 0 })).not.toMatch(/>0</)
+  })
+
+  it('PrimaryTemplate：购物车角标参数叫 badge（Badge 数据形状），不再有 cartBadge', () => {
+    const shape = templates.primary!.props.shape as Record<string, unknown>
+    expect(Object.keys(shape)).toContain('badge')
+    expect(Object.keys(shape)).not.toContain('cartBadge')
+    expect(templates.primary!.props.safeParse({ badge: { count: 5 } }).success).toBe(true)
+    expect(templates.primary!.props.safeParse({ badge: { type: 'text', text: '新' } }).success).toBe(true)
+    expect(templates.primary!.props.safeParse({ badge: 5 }).success, '裸数字不再合法').toBe(false)
+  })
 })

@@ -21,13 +21,14 @@
 3. **Figma 回写插件验证**（阶段 1 起）：只能在 Figma 桌面端操作。回写文件已改为标准嵌套 DTCG：`packages/tokens/dist/figma/{primitive,semantic,component}.json`（复合类型在 `composite.json`），操作步骤见 `docs/guides/figma-writeback.md`，对应待确认项 `rules.figmaWriteback`。
 4. **阶段 1 待确认项**（`governance/pending/phase-1.json`，`pnpm governance check --phase 1`）：回写插件验证、暂定设计变量的复核、命名规范修订。
 5. **阶段 1 决定汇总**：`docs/superpowers/reports/2026-09-25-phase1-acceptance.md` 末尾，逐条可推翻。
-6. **阶段 2 待确认项**（`governance/pending/phase-2.json`，`pnpm governance check --phase 2`）：例外清单确认、弃用流程确认、模式结构确认、`tokens:compare-figma` 的实际核对、`color.yellow.50` 推算色的核对，以及 5 条被 final-fix Track B–D2 重跑代理普查后自动重新提请确认的候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`，例行副作用，非新问题）。另有 20 条「主会话（代为决定）」的决定待追认或推翻（`pnpm governance resolve <id> --status accepted|rejected|modified [--by 设计负责人]`，用法与 `check` 输出的三种分类见验收记录 §6.1）。
+6. **阶段 2 待确认项**（`governance/pending/phase-2.json`，`pnpm governance check --phase 2`）：例外清单确认、弃用流程确认、模式结构确认、`tokens:compare-figma` 的实际核对、`color.yellow.50` 推算色的核对，以及 5 条被 final-fix Track B–D2 重跑代理普查后自动重新提请确认的候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`，例行副作用，非新问题）。另有 19 条「主会话（代为决定）」的决定待追认或推翻（原为 20 条；`exception.insufficient-attribution-evidence` 已在接手 T3 修复轮 1 按设计负责人授权追认，见第 13 条）（`pnpm governance resolve <id> --status accepted|rejected|modified [--by 设计负责人]`，用法与 `check` 输出的三种分类见验收记录 §6.1）。
 7. **阶段 2 决定汇总**：`docs/superpowers/reports/2026-09-26-phase2-acceptance.md` 中「阶段 2 决定汇总」一节（已按 final-fix E 替换为 `phase2-decisions-zh-v2.md` 的内容），逐条可推翻。
 8. **阶段 3 待确认项**（`governance/pending/phase-3.json`，`pnpm governance check --phase 3`）：候选组件识别（代理普查未产生候选，本阶段按 53 屏使用频次排序代替）、契约 v2 迁移确认、antd-mobile 封装组件名单与退出条件、组件 `status` 标注规则、8 个非 Figma 图标库的衍生图标族（是否回写 Figma）、三处视觉归一化裁决（P3-R8 标题栏角标、P3-R13 促销栏标签尺寸、P3-R14 ΔE 合并）是否推翻。另有阶段 2 的 5 条候选阶梯（`scale.color`/`scale.radius`/`scale.size.strokeWeight`/`scale.spacing`/`scale.textStyles`）已在阶段 3 用最新普查数据重新代为决定，仍待追认。
 9. **阶段 3 决定汇总**：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md` 「决定汇总」一节（逐字引用 P3-R1…P3-R23 与已停放事项），逐条可推翻。
 10. **阶段 4 决定汇总**：`docs/superpowers/reports/2026-09-29-phase4-acceptance.md` 「核心裁决汇总」一节（P4-R1 至 P4-R5），逐条可推翻。
 11. **阶段 5 决定汇总**：`docs/superpowers/reports/2026-09-29-phase5-acceptance.md` 「核心裁决与设计决策汇总」一节（P5-R1 至 P5-R4），逐条可推翻。
 12. **文档站 HeroUI 版式重做**（分支 `docs/heroui-shell`）：验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md` 的 §7「待确认项」（含 main 缺失的覆盖率页源文件）与 §5「决定汇总」，逐条可推翻；合并时机与步骤见同一记录 §6.2。
+13. **阶段 4–5 接手**：设计负责人 2026-09-30 的决定 D-1…D-7 已用 CLI 入账（`governance/decisions/phase-5.json`，`decidedBy` 为「设计负责人」）。接手计划「待设计负责人决定」各项，设计负责人同日授权「按推荐方案执行，无需拍板」：状态栏机型（Q1）、14 个楼层的触控例外（Q3）、黑金卡等无来源会员态（Q4）已按推荐项入账（`decidedBy` 为「Claude Code（设计负责人授权）」，`note` 写所取的选项）；P3-R9 残留（Q5，`rules.p3r9Residual`）：原推荐做法 A 会让覆盖率由 99.5% 降到 99.4%、与 D-4 冲突，T3 没有执行；主会话随后依据同一授权裁定取 A′，接手 T3 修复轮 1 用 CLI 入账——阶段 2 的 `exception.insufficient-attribution-evidence` 整条例外（4 个取值）仍为 accepted，只把决定人改标为授权值，note 写明 `#FFFFFF@0.5` 已由 `product-card.out-of-stock-mask` 变量化、CLI 改不了取值清单所以清单仍含该值（见下方阶段 3 遗留表「未闭环」），覆盖率仍为 99.5%；接手后续任务追加的项（Q6–Q10）同样入账。逐项的选项与建议见 `plans/2026-09-30-phase4-5-takeover.md`「待设计负责人决定」。
 
 ## 执行约定
 
@@ -63,7 +64,7 @@
 | 5 | 弹窗（Dialog）补 iOS 感知的滚动锁定——**已在修复波落地**（`packages/ui/src/dialog/Dialog.tsx:150-176`，有测试） |
 | 3 末 / 待 Figma 令牌 | 轮播（Swiper）、图片查看器（ImageViewer）、无限滚动（InfiniteScroll）三个组件转为 `stable` 需要的 Figma/ddds 证据：Swiper 的指示器颜色/尺寸目前是从最相近的同类证据（关联推荐分页点、商品主图区浅色叠层）推断而来，需要首页 Banner／商详主图的真实设计上下文核对；ImageViewer 需要商详「看大图」相关设计上下文；InfiniteScroll 需要列表页底部加载状态的设计上下文（三者均见验收记录 §3.2，`rules.md`「组件状态：draft」小节写明具体缺口） |
 | 待办（无固定阶段） | 11 个阶段 1 组件（Button、Cell、HomeIndicator、Icon、NavBar、Pressable、Sheet、Squircle、StatusBar、TitleTag、Toast）目前都因为「缺少与 ddds 逐项对照的证据表」停在 `draft` |
-| 4（ProductCard） | **未闭环**：缺货遮罩登记为 `product-card.out-of-stock-mask`（已使用）；原写的 `product-card.out-of-stock-badge` 并不存在；`governance/decisions/phase-2.json` 的 `exception.insufficient-attribution-evidence` 仍列着 `#FFFFFF@0.5`，CLI 改不了例外的取值清单，接手 T3 登记待确认项 `rules.p3r9Residual` |
+| 4（ProductCard） | **未闭环**：缺货遮罩登记为 `product-card.out-of-stock-mask`（已使用）；原写的 `product-card.out-of-stock-badge` 并不存在；`governance/decisions/phase-2.json` 的 `exception.insufficient-attribution-evidence` 仍列着 `#FFFFFF@0.5`，CLI 改不了例外的取值清单，接手 T3 登记待确认项 `rules.p3r9Residual`；主会话按授权裁定取 A′（接手 T3 修复轮 1）：该例外仍为 accepted、只改决定人标注，note 写明该值已变量化，但取值清单里仍有 `#FFFFFF@0.5` |
 | 5 | antd-mobile 封装组件（日期选择、级联选择、选择器、下拉刷新、索引栏）：**推迟**（设计负责人 2026-09-30 决定 D-6）；推迟的理由与代价写在治理项 `rules.antdWrappers`（接手 T3）；现有 8 个浮层保留为写明原因的中性占位（接手 T5） |
 | （已解决） | P3-PARK-1、P3-PARK-2、P3-PARK-4 已在阶段 3 修复波中解决（验收记录 §11）；P3-PARK-3 由并行会话解决（`8332b32`、`be6e091`） |
 | 4 | `componentMap` 已补充新增组件映射（`divider-title`、`module-title`、`product-info-list`、`search-bar`、`home-header`）；LocationBar「消息」图标无障碍名称写死；NoticeBar 关闭热区略超右内边距；`docs:build` 分包警告在控制范围内 |

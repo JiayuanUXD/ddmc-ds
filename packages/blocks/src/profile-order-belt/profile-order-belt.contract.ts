@@ -1,12 +1,15 @@
 import { z } from 'zod'
-import { iconNameSchema } from '@ddmc-ds/ui/contracts'
+import { badgeDataSchema, iconNameSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 export const orderBeltItemSchema = z.object({
   key: z.string().meta({ label: '状态标识' }),
   label: z.string().meta({ label: '状态文案，如“待支付”' }),
   icon: iconNameSchema().meta({ label: '图标名称' }),
-  badge: z.number().int().min(0).optional().meta({ label: '角标未读数' }),
+  badge: badgeDataSchema.optional().meta({
+    label: '角标',
+    description: 'Badge 数据形状（CONVENTIONS §7，与 TabBar/NavBar/AddToCartBar 统一）；不传或 { count: 0 } 不显示。原为 number（未读数），接手 T4 改',
+  }),
 })
 
 export const profileOrderBeltProps = z.object({
@@ -46,9 +49,9 @@ export const profileOrderBeltDef = blockDef({
         title: '我的订单',
         allOrdersText: '全部订单',
         items: [
-          { key: 'unpaid', label: '待支付', icon: 'Credit card', badge: 1 },
+          { key: 'unpaid', label: '待支付', icon: 'Credit card', badge: { count: 1 } },
           { key: 'unshipped', label: '待发货', icon: 'Box 1' },
-          { key: 'unreceived', label: '待收货', icon: 'Delivery', badge: 2 },
+          { key: 'unreceived', label: '待收货', icon: 'Delivery', badge: { count: 2 } },
           { key: 'unreviewed', label: '待评价', icon: 'Comment' },
           { key: 'refund', label: '退款/售后', icon: 'Call' },
         ],

@@ -148,7 +148,7 @@ describe('CouponCard', () => {
 
 describe('AddToCartBar', () => {
   it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
-    const html = renderToStaticMarkup(<AddToCartBar onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />)
+    const html = renderToStaticMarkup(<AddToCartBar onCartPress={() => {}} onFavoritePress={() => {}} onAssistantPress={() => {}} />)
     expect(html).toContain('加入购物车')
     for (const label of ['购物车', '收藏', 'AI助手']) expect(html).toContain(`aria-label="${label}"`)
     expectMarkers(html, addToCartBarContract)
@@ -178,13 +178,13 @@ describe('AddToCartBar', () => {
 
   it('购物车/收藏/AI 助手三个图标入口 + 加入购物车主按钮，回调都提供时都是原生 button（Pressable/Button），不是手写 role="button" 的 span', () => {
     const html = renderToStaticMarkup(
-      <AddToCartBar onAdd={() => {}} onCart={() => {}} onFavorite={() => {}} onAssistant={() => {}} />,
+      <AddToCartBar onPress={() => {}} onCartPress={() => {}} onFavoritePress={() => {}} onAssistantPress={() => {}} />,
     )
     expect(html).not.toContain('role="button"')
     expect(html.match(/<button/g)?.length).toBeGreaterThanOrEqual(4) // 3 个图标 + 加入购物车主按钮
   })
 
-  it('P1-R11：所有回调（含 onAdd）都缺席时没有任何可聚焦按钮——加入购物车主按钮是普通的 Button，同样遵守"没有 onPress 就不是假按钮"（Track B 修复后，这条规则不再只对三个图标入口生效）', () => {
+  it('P1-R11：所有回调（含主操作 onPress）都缺席时没有任何可聚焦按钮——加入购物车主按钮是普通的 Button，同样遵守"没有 onPress 就不是假按钮"（Track B 修复后，这条规则不再只对三个图标入口生效）', () => {
     const html = renderToStaticMarkup(<AddToCartBar />)
     expect(html).not.toContain('<button')
     // 视觉不变：图标与主按钮文案仍然渲染，只是外壳从 button 换成了不可交互的 span
@@ -192,8 +192,8 @@ describe('AddToCartBar', () => {
     expect(html).toContain('加入购物车')
   })
 
-  it('P1-R11：单独提供某一个图标回调时，只有它对应的图标变成按钮（onAdd 单独提供，加入购物车主按钮固定是按钮，隔离本用例只关注图标粒度）', () => {
-    const html = renderToStaticMarkup(<AddToCartBar onAdd={() => {}} onCart={() => {}} />)
+  it('P1-R11：单独提供某一个图标回调时，只有它对应的图标变成按钮（onPress 单独提供，加入购物车主按钮固定是按钮，隔离本用例只关注图标粒度）', () => {
+    const html = renderToStaticMarkup(<AddToCartBar onPress={() => {}} onCartPress={() => {}} />)
     expect(html.match(/<button/g)?.length).toBe(2) // 购物车图标 + 加入购物车主按钮
     expect(html).toContain('aria-label="购物车"')
     expect(html).not.toContain('aria-label="收藏"')

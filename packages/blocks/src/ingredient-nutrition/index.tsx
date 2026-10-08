@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { IngredientBadge } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import {
@@ -266,6 +266,7 @@ export const ingredientNutritionBlock = defineBlock({
                   style={{
                     color: vars.color.brand.pressed,
                     cursor: ingredientPress ? 'pointer' : undefined,
+                    textAlign: 'left',
                   }}
                 >
                   {seg.text}
@@ -339,28 +340,18 @@ export const ingredientNutritionBlock = defineBlock({
                   {t}
                 </span>
                 {i === props.features.length - 1 && (
-                  <span
-                    role={infoPress ? 'button' : undefined}
-                    tabIndex={infoPress ? 0 : undefined}
-                    onClick={infoPress && (() => infoPress())}
-                    onKeyDown={
-                      infoPress
-                        ? (e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault()
-                              infoPress()
-                            }
-                          }
-                        : undefined
-                    }
-                    style={{
-                      color: vars.color.brand.default,
-                      display: 'flex',
-                      cursor: infoPress ? 'pointer' : undefined,
-                    }}
+                  // 接手 T4 修复轮 1（评审 I-1、M-7）：原来是只有图标的 <span role="button">，没有可访问名称（读屏只念「按钮」）。
+                  // 改用 OptionalPressable：绑定了 infoPress 是原生 <button>（Enter/空格由浏览器处理），没绑定是不可交互的 <span>（G8）。
+                  // 名称「营养特征说明」：ddds 这个图标发的事件叫「点击说明」（src/blocks/配料营养/index.tsx:94、:128），紧跟在营养特征
+                  // 列表最后一项后面；本楼层契约的事件中文名也是「点击说明」（ingredient-nutrition.contract.ts:66）。
+                  <OptionalPressable
+                    aria-label="营养特征说明"
+                    onPress={infoPress && (() => infoPress())}
+                    className="flex text-center"
+                    style={{ color: vars.color.brand.default, cursor: infoPress ? 'pointer' : undefined }}
                   >
                     <Icon name="Info circle" size={16} />
-                  </span>
+                  </OptionalPressable>
                 )}
               </span>
             ))}

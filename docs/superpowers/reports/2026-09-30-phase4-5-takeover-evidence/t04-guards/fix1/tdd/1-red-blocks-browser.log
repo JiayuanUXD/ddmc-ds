@@ -1,0 +1,145 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run --project browser test/browser/event-payloads.test.tsx test/browser/blocks.test.tsx test/browser/touch-targets.test.tsx
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 72e9f10 + 工作区改动）
+# 开始：2026-10-08 10:31:19 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (90 tests | 1 failed) 6500ms
+     × 楼层前面一个盖住按钮的 z-sticky 遮罩：按钮中心命中的是遮罩，不是按钮 91ms
+ ❯ |browser (chromium)| test/browser/event-payloads.test.tsx (190 tests | 4 failed) 20889ms
+     × 点击 ReviewArea：「/^点赞$/」→ like 143ms
+     × 点击 IngredientNutrition：「营养特征说明」→ infoPress 14958ms
+     × Enter ReviewArea：「/^点赞$/」→ like 107ms
+     × Enter IngredientNutrition：「营养特征说明」→ infoPress 107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > CartItemGroup：「清空失效商品」的 z-sticky 关在楼层里，不盖过页面上更早出现的 z-sticky 层（接手 T4 修复轮 1） > 楼层前面一个盖住按钮的 z-sticky 遮罩：按钮中心命中的是遮罩，不是按钮
+AssertionError: expected <button …(5)></button> to be <div …(2)></div> // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/blocks.test.tsx/CartItemGroup-----------z-sticky-------------------z-sticky------T4-----1--------------z-sticky--------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- <div[39m
+[32m-   class="absolute inset-0 z-sticky"[39m
+[32m-   data-testid="sticky-overlay"[39m
+[32m- />[39m
+[31m+ <button[39m
+[31m+   class="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"[39m
+[31m+   data-ddmc-component="Pressable"[39m
+[31m+   data-ddmc-version="1.0.0"[39m
+[31m+   style="position: relative;"[39m
+[31m+   type="button"[39m
+[31m+ >[39m
+[31m+   清空失效商品[39m
+[31m+ </button>[39m
+
+ ❯ test/browser/blocks.test.tsx:519:16
+    517|     const rect = button.getBoundingClientRect()
+    518|     const hit = document.elementFromPoint(rect.left + rect.width / 2, …
+    519|     expect(hit).toBe(screen.getByTestId('sticky-overlay').element())
+       |                ^
+    520|   })
+    521| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ReviewArea：「/^点赞$/」→ like
+AssertionError: 恰好发出一次事件: expected "vi.fn()" to be called 1 times, but got 2 times
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ReviewArea-----------like-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:188:27
+    186|
+    187| function expectEmitted(c: PayloadCase, contract: ReturnType<typeof con…
+    188|   expect(emit, '恰好发出一次事件').toHaveBeenCalledTimes(1)
+       |                           ^
+    189|   if (c.payload === undefined) {
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+ ❯ test/browser/event-payloads.test.tsx:226:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 IngredientNutrition：「营养特征说明」→ infoPress
+TimeoutError: locator.click: Timeout 14882ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '营养特征说明' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------IngredientNutrition-----------infoPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:225:19
+    223|     it(`点击 ${caseTitle(c)}`, async () => {
+    224|       const { contract, emit, target } = await renderCase(c)
+    225|       await target.click()
+       |                   ^
+    226|       expectEmitted(c, contract, emit)
+    227|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ReviewArea：「/^点赞$/」→ like
+AssertionError: 恰好发出一次事件: expected "vi.fn()" to be called 1 times, but got 3 times
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ReviewArea-----------like-1.png
+
+ ❯ expectEmitted test/browser/event-payloads.test.tsx:188:27
+    186|
+    187| function expectEmitted(c: PayloadCase, contract: ReturnType<typeof con…
+    188|   expect(emit, '恰好发出一次事件').toHaveBeenCalledTimes(1)
+       |                           ^
+    189|   if (c.payload === undefined) {
+    190|     expect(emit).toHaveBeenCalledWith(c.event)
+ ❯ test/browser/event-payloads.test.tsx:240:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter IngredientNutrition：「营养特征说明」→ infoPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '营养特征说明' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"IngredientNutrition"[39m
+      [33mdata-ddmc-block-id[39m=[32m"IngredientNutrition-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m …[36m />[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-IngredientNutrition-----------infoPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 329 passed (334)
+   Start at  10:31:19
+   Duration  23.57s (transform 0ms, setup 466ms, import 4.76s, tests 27.66s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/event-payloads.test.tsx test/browser/blocks.test.tsx test/browser/touch-targets.test.tsx
+# 结束：2026-10-08 10:31:43 CST
+exit=1

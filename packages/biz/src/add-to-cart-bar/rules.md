@@ -1,5 +1,14 @@
 # 加购栏（AddToCartBar）使用规则
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
+- (a) API：符合。回调按 CONVENTIONS §2 命名：主操作「加入购物车」叫 `onPress`，三个次要点击目标叫 `onCartPress`、`onFavoritePress`、`onAssistantPress`（`add-to-cart-bar.contract.ts:26`–`:29`，`AddToCartBar.tsx:18`–`:24`；接手 T4 由 `onAdd`、`onCart`、`onFavorite`、`onAssistant` 改名，BottomActionBar 同步透传，提交 `eb98340`）。回调都可选、都没有载荷（§1、§3），角标用 `badge` + Badge 数据形状（§7）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:186` 列了已知视觉差异（收藏态是新增的图标颜色切换，ddds 没有收藏态）；阶段 3 任务 5 报告 `docs/superpowers/reports/2026-09-28-phase3-evidence/task-5-report.md:150` 记录角标改用 Badge 后 4 张截图逐字节不变；
+- (c) 示例：契约变体 4 个（default、empty-cart、out-of-stock、favorited）、状态 2 个（default、out-of-stock），示例 4 个（`add-to-cart-bar.demos.tsx:10`、`:15`、`:20`、`:25`），变体与状态都有同名示例；
+- (d) 测试：点击——`packages/biz/test/browser/components.test.tsx:14`（onPress）、`:21`（缺货时不触发）、`:30`（onCartPress）、`:179`（onFavoritePress）、`:186`（onAssistantPress）；键盘——`:171`（Tab + Enter → onPress）、`:38`（Tab + Enter → onCartPress）、`:47`（Tab + Space → onFavoritePress）、`:193`（Tab + Enter → onAssistantPress）（接手 T4 改名，并补上收藏点击、AI 助手点击与键盘、主按钮键盘，放在同文件末尾「AddToCartBar 交互（接手 T4 补）」一组）；
+- 转为 stable 的条件：补逐项对照表。
+
 ## 什么时候用
 
 商品详情页底部固定操作栏：购物车 / 收藏 / AI 助手入口 + 加入购物车主按钮。
@@ -21,13 +30,13 @@
 ## 关键 Props
 
 - `badge`：可选，Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`，CONVENTIONS.md §7，与 `CartButton`/`NavBar`/`TabBar` 统一）；不传不显示徽标（原名 `cartCount`，number，必传）
-- `outOfStock`：加购按钮变为 `Button` 的 `disabled` 态（置灰、不触发 `onAdd`），文案变为"到货提醒"
+- `outOfStock`：加购按钮变为 `Button` 的 `disabled` 态（置灰、不触发 `onPress`），文案变为"到货提醒"
 - `favorited`：收藏图标的选中态（见下方"决策"）
 - 主按钮内部使用 `<Button size="xlarge" fullWidth>`，不要再包一层按钮
 
 ## 决策：`outOfStock` 复用 `Button` 的 `disabled`，不 fork Button
 
-ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺货"只是一个建议用法（调用方自己传 `按钮文案="到货提醒"`）。本次接口要求 `outOfStock` 是会真正禁用按钮的 prop（缺货时置灰、不触发 `onAdd`）。`Button` 现有的 `disabled` 态（置灰 + 不触发 `onPress`）已经能表达这个需求，本组件直接把 `outOfStock` 转发为 `<Button disabled={outOfStock}>`，不需要新建或改造 `Button`。
+ddds 的 `加购栏` 本身没有真正的禁用逻辑，`rules.md` 里的"缺货"只是一个建议用法（调用方自己传 `按钮文案="到货提醒"`）。本次接口要求 `outOfStock` 是会真正禁用按钮的 prop（缺货时置灰、不触发 `onPress`，原名 `onAdd`）。`Button` 现有的 `disabled` 态（置灰 + 不触发 `onPress`）已经能表达这个需求，本组件直接把 `outOfStock` 转发为 `<Button disabled={outOfStock}>`，不需要新建或改造 `Button`。
 
 ## 决策：`favorited` 的视觉——切换图标颜色，不是切换图标
 
@@ -51,7 +60,7 @@ ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" �
 
 - 放在页面内容中间 → 只用于二级页骨架的"底部固定栏"
 - 与底部导航同时出现 → 二级页没有底部导航
-- 自己再包一层判断"缺货就不渲染按钮点击" → `outOfStock` 已经通过 `Button` 的 `disabled` 处理，`onAdd` 不会被触发
+- 自己再包一层判断"缺货就不渲染按钮点击" → `outOfStock` 已经通过 `Button` 的 `disabled` 处理，`onPress` 不会被触发
 
 ## 可替代组件
 
@@ -65,10 +74,10 @@ ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" �
 ```tsx
 import { AddToCartBar } from '@ddmc-ds/biz'
 
-<AddToCartBar badge={{ count: 2 }} onAdd={addToCart} onCart={openCart} onFavorite={toggleFavorite} onAssistant={openAssistant} />
+<AddToCartBar badge={{ count: 2 }} onPress={addToCart} onCartPress={openCart} onFavoritePress={toggleFavorite} onAssistantPress={openAssistant} />
 
 // 缺货
-<AddToCartBar outOfStock onAdd={addToCart} />
+<AddToCartBar outOfStock onPress={addToCart} />
 ```
 
 ## 触控热区

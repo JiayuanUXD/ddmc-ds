@@ -65,7 +65,7 @@ export function LocationBar({
       className={['relative flex w-full items-center justify-between px-9', className].filter(Boolean).join(' ')}
       style={{ height: vars.size['24'] }}
     >
-      <OptionalPressable onPress={onAddressPress} className="hit-area-min-y relative flex min-w-0 flex-1 items-center gap-3">
+      <OptionalPressable onPress={onAddressPress} className="hit-area-min-y relative flex min-w-0 flex-1 items-center gap-3 text-left">
         {/* fix round 1（P3-R19）：无障碍名称改为完全来自可见内容（WCAG 2.5.3 label-in-name）——
             视觉隐藏的前缀给出上下文，紧跟着的地址/站点文案原样朗读，不再有覆盖内容的静态 aria-label。 */}
         <span className="sr-only">{addressPrefixLabel}</span>
@@ -102,7 +102,7 @@ export function LocationBar({
             免费菜
           </span>
         </div>
-        <OptionalPressable aria-label="消息" onPress={onMessagePress} className="hit-area-min relative flex shrink-0 items-center justify-center">
+        <OptionalPressable aria-label="消息" onPress={onMessagePress} className="hit-area-min relative flex shrink-0 items-center justify-center text-center">
           <Icon name="Bell" size={24} className="icon-inverse" />
         </OptionalPressable>
       </div>

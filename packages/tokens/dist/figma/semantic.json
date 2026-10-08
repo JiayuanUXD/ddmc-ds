@@ -709,11 +709,11 @@
       "height": {
         "$type": "dimension",
         "$value": "844px",
-        "$description": "参考机型屏高 844（D-7，原为 812），出处同屏宽的两个 Figma 帧；DeviceProvider 手机框、Sheet max85 等按它换算",
+        "$description": "参考机型屏高 844（D-7，原为 812），出处同屏宽的两个 Figma 帧；DeviceProvider 手机框、Sheet max85 等按它换算。取值由 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·屏高",
-            "provisional": true,
+            "provisional": false,
             "figmaPath": "layout/screen/height"
           }
         }
@@ -721,11 +721,11 @@
       "width": {
         "$type": "dimension",
         "$value": "390px",
-        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844；ddds DESIGN.md:129 画布 390px。ddds 组件示例多按 375 宽写（如 src/dev/component-docs/HomeIndicator.tsx:12），与 ddds 做像素对照时要注明屏宽差异",
+        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844；ddds DESIGN.md:129 画布 390px。ddds 组件示例多按 375 宽写（如 src/dev/component-docs/HomeIndicator.tsx:12），与 ddds 做像素对照时要注明屏宽差异。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·屏宽",
-            "provisional": true,
+            "provisional": false,
             "figmaPath": "layout/screen/width"
           }
         }

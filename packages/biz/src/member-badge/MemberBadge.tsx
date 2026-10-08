@@ -28,7 +28,7 @@ export function MemberBadge({ level = '3年', onPress, className, style }: Membe
     <span {...markers} className="inline-flex shrink-0">
       <OptionalPressable
         onPress={onPress}
-        className={['hit-area-min-y relative inline-flex shrink-0 items-center overflow-visible', className].filter(Boolean).join(' ')}
+        className={['hit-area-min-y relative inline-flex shrink-0 items-center overflow-visible text-center', className].filter(Boolean).join(' ')}
         style={{
           gap: vars.memberBadge.iconGap,
           ...style,

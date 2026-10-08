@@ -1,0 +1,1295 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
+# 开始：2026-10-01 01:33:32 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/touch-targets.test.tsx (51 tests | 4 failed) 503ms
+     × CartItemGroup／with-expired：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记 97ms
+     × CheckoutAddressDelivery／empty-address：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记 86ms
+     × OrderActionBar／pending-sort：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记 94ms
+     × OrderActionBar／in-transit：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记 68ms
+ ❯ |browser (chromium)| test/browser/card-buttons.test.tsx (51 tests | 42 failed) 3781ms
+     × ProductGallery／default 165ms
+     × ProductSummary／default 100ms
+     × ProductSummary／minimal 89ms
+     × PromoBar／default 82ms
+     × ServiceBar／default 89ms
+     × BottomActionBar／default 80ms
+     × BottomActionBar／out-of-stock 83ms
+     × PromoActivities／default 88ms
+     × CouponList／member 85ms
+     × CouponList／available 82ms
+     × ReviewArea／default 103ms
+     × IngredientNutrition／default 102ms
+     × HomeHeader／default 85ms
+     × HomeIconGrid／default 88ms
+     × HomeTodayFrenzy／default 84ms
+     × HomeFeatures／default 83ms
+     × ProductWaterfall／default 85ms
+     × CategoryHeader／default 88ms
+     × CategoryView／default 78ms
+     × CartHeader／default 83ms
+     × CartHeader／free 82ms
+     × CartItemGroup／default 86ms
+     × CartItemGroup／with-expired 82ms
+     × CartSettleBar／default 83ms
+     × CartSettleBar／empty 83ms
+     × ProfileHeader／default 84ms
+     × ProfileHeader／regular 84ms
+     × ProfileHeader／black-gold 85ms
+     × ProfileOrderBelt／default 97ms
+     × ProfileOrderBelt／empty-badge 83ms
+     × ProfileServiceGrid／default 85ms
+     × CheckoutAddressDelivery／default 82ms
+     × CheckoutAddressDelivery／empty-address 85ms
+     × CheckoutPayBar／default 82ms
+     × CheckoutPayBar／disabled 83ms
+     × OrderTimeline／delivering 84ms
+     × OrderTimeline／completed 84ms
+     × OrderActionBar／pending-pay 82ms
+     × OrderActionBar／pending-sort 84ms
+     × OrderActionBar／in-transit 83ms
+     × OrderItem／default 85ms
+     × OrderItemCorridor／default 82ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 46 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProductGallery／default
+AssertionError: ProductGallery（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProductGallery-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「养护手册」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProductSummary／default
+AssertionError: ProductSummary（变体 default）的卡片型按钮不合格: expected [ …(3) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProductSummary-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「有机汇」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「元气绿洲0蔗糖茯苓薏米水 680g/杯」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「元气绿洲0蔗糖红豆薏米水 680g/杯」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProductSummary／minimal
+AssertionError: ProductSummary（变体 minimal）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProductSummary-minimal-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「有机汇」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > PromoBar／default
+AssertionError: PromoBar（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------PromoBar-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「活动满折第2件立享7.5折 领券膨胀 最高至8元」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ServiceBar／default
+AssertionError: ServiceBar（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ServiceBar-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「配送明日送达最快明日13:00-13:30送达资」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > BottomActionBar／default
+AssertionError: BottomActionBar（变体 default）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------BottomActionBar-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「收藏」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「AI助手」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加入购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > BottomActionBar／out-of-stock
+AssertionError: BottomActionBar（变体 out-of-stock）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------BottomActionBar-out-of-stock-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「收藏」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「AI助手」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「到货提醒」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > PromoActivities／default
+AssertionError: PromoActivities（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------PromoActivities-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「查看全部」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CouponList／member
+AssertionError: CouponList（变体 member）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CouponList-member-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「限指定商品可用」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「立即膨胀」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CouponList／available
+AssertionError: CouponList（变体 available）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CouponList-available-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「限指定商品可用」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「去使用」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ReviewArea／default
+AssertionError: ReviewArea（变体 default）的卡片型按钮不合格: expected [ …(5) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ReviewArea-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「评价(999+)近1个月好评率99.8%」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「新鲜脆嫩 128」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「分量足 86」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「包装好 42」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「点赞」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > IngredientNutrition／default
+AssertionError: IngredientNutrition（变体 default）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------IngredientNutrition-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「配料干净」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「干酵母」text-align 是 justify",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > HomeHeader／default
+AssertionError: HomeHeader（变体 default）的卡片型按钮不合格: expected [ …(5) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------HomeHeader-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「收货地址： 张建创业工坊唐镇站」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「消息」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「AI助手」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「扫码」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「搜索」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > HomeIconGrid／default
+AssertionError: HomeIconGrid（变体 default）的卡片型按钮不合格: expected [ …(5) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------HomeIconGrid-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「菜豆制品」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「肉禽蛋」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「水产海鲜」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「水果鲜花 新」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「速食冻品」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > HomeTodayFrenzy／default
+AssertionError: HomeTodayFrenzy（变体 default）的卡片型按钮不合格: expected [ …(6) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------HomeTodayFrenzy-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「金秋甜柚 低至¥2.8/个」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「去翻牌」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「去翻牌」宽 51.0px，父元素（flex 纵向）内容宽 80.0px——按内容收缩了",[39m
+[31m+   "「疯抢商品 价格 7.8」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「疯抢商品 价格 12.8」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「疯抢商品 价格 15.8」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > HomeFeatures／default
+AssertionError: HomeFeatures（变体 default）的卡片型按钮不合格: expected [ …(6) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------HomeFeatures-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「天天赢免单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「寻味中国」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「有机汇」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「澳洲直达」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「配料干净」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「减脂」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProductWaterfall／default
+AssertionError: ProductWaterfall（变体 default）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProductWaterfall-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「加入购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加入购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CategoryHeader／default
+AssertionError: CategoryHeader（变体 default）的卡片型按钮不合格: expected [ …(8) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CategoryHeader-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「请输入商品名称」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「蔬菜豆制品」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「肉禽蛋」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「水产海鲜」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「水果鲜花」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「乳品烘焙」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「熟食卤味」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「全部」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CategoryView／default
+AssertionError: CategoryView（变体 default）的卡片型按钮不合格: expected [ …(6) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CategoryView-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「全部」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「崇明好菜」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「绿叶蔬菜」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「根茎菌菇」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加入购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加入购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartHeader／default
+AssertionError: CartHeader（变体 default）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartHeader-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「叮咚长宁站」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「去凑单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartHeader／free
+AssertionError: CartHeader（变体 free）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartHeader-free-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「叮咚长宁站」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartItemGroup／default
+AssertionError: CartItemGroup（变体 default）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartItemGroup-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「减少崇明生态草莓 500g 精装盒数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「增加崇明生态草莓 500g 精装盒数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「减少日日鲜冷藏鲜牛奶 950ml数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「增加日日鲜冷藏鲜牛奶 950ml数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartItemGroup／with-expired
+AssertionError: CartItemGroup（变体 with-expired）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartItemGroup-with-expired-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「减少崇明生态草莓 500g 精装盒数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「增加崇明生态草莓 500g 精装盒数量」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartSettleBar／default
+AssertionError: CartSettleBar（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartSettleBar-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「去结算(3)」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CartSettleBar／empty
+AssertionError: CartSettleBar（变体 empty）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CartSettleBar-empty-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「去结算」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileHeader／default
+AssertionError: ProfileHeader（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileHeader-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「叮咚优质会员 个人资料」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileHeader／regular
+AssertionError: ProfileHeader（变体 regular）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileHeader-regular-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「叮咚新朋友 个人资料」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileHeader／black-gold
+AssertionError: ProfileHeader（变体 black-gold）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileHeader-black-gold-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「黑金尊享客户 个人资料」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileOrderBelt／default
+AssertionError: ProfileOrderBelt（变体 default）的卡片型按钮不合格: expected [ …(6) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileOrderBelt-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「全部订单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「1待支付」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待发货」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「2待收货」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待评价」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「退款/售后」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileOrderBelt／empty-badge
+AssertionError: ProfileOrderBelt（变体 empty-badge）的卡片型按钮不合格: expected [ …(6) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileOrderBelt-empty-badge-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「全部订单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待支付」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待发货」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待收货」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「待评价」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「退款/售后」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > ProfileServiceGrid／default
+AssertionError: ProfileServiceGrid（变体 default）的卡片型按钮不合格: expected [ …(8) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------ProfileServiceGrid-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「优惠券3张可用」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「收货地址」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「联系客服」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「账户安全」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「我的足迹」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「意见反馈」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「关于叮咚」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「系统设置」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CheckoutAddressDelivery／default
+AssertionError: CheckoutAddressDelivery（变体 default）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CheckoutAddressDelivery-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「选择收货地址」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「选择配送时段」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CheckoutAddressDelivery／empty-address
+AssertionError: CheckoutAddressDelivery（变体 empty-address）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CheckoutAddressDelivery-empty-address-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「选择收货地址」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「选择配送时段」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CheckoutPayBar／default
+AssertionError: CheckoutPayBar（变体 default）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CheckoutPayBar-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「明细」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「立即支付」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CheckoutPayBar／disabled
+AssertionError: CheckoutPayBar（变体 disabled）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CheckoutPayBar-disabled-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「明细」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「立即支付」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderTimeline／delivering
+AssertionError: OrderTimeline（变体 delivering）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderTimeline-delivering-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「查看订单状态明细」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「联系骑士」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderTimeline／completed
+AssertionError: OrderTimeline（变体 completed）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderTimeline-completed-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「查看订单状态明细」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderActionBar／pending-pay
+AssertionError: OrderActionBar（变体 pending-pay）的卡片型按钮不合格: expected [ …(2) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderActionBar-pending-pay-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「取消订单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「立即支付」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderActionBar／pending-sort
+AssertionError: OrderActionBar（变体 pending-sort）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderActionBar-pending-sort-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「更多」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「再来一单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「分享」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「追单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderActionBar／in-transit
+AssertionError: OrderActionBar（变体 in-transit）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderActionBar-in-transit-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「更多」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「再来一单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「分享」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「催单」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderItem／default
+AssertionError: OrderItem（变体 default）的卡片型按钮不合格: expected [ …(4) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderItem-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「查看崇明生态草莓 500g 精装盒」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「查看日日鲜冷藏鲜牛奶 950ml」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「加购物车」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > OrderItemCorridor／default
+AssertionError: OrderItemCorridor（变体 default）的卡片型按钮不合格: expected [ …(5) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------OrderItemCorridor-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「送达时间」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「尽快送达（预计 18:30）」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「查看赣南脐橙」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「查看智利车厘子」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+   "「共 4 件」text-align 是 center（继承自 <button> 默认值，class 里没有显式的 text-center）",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:84:74
+     82|         const screen = await render(<>{block.render(props, demoBlockCo…
+     83|         const { problems } = checkCardButtons(screen.container)
+     84|         expect(problems, `${contract.name}（变体 ${variant.name}）的卡片型按钮不合…
+       |                                                                          ^
+     85|       })
+     86|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/touch-targets.test.tsx > 楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体） > CartItemGroup／with-expired：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记
+AssertionError: CartItemGroup（变体 with-expired）的可交互目标命中盒不达标：<button>「清空失效商品」自身 72×14，hit-area-min-y（::before 72×44），2/5 个探针没落在自己身上（那里是 <div>!鲜活小龙虾 1kg 尝）: expected [ { tag: 'button', …(7) } ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/touch-targets.test.tsx/------------------------------C4---CONVENTIONS--8-------CartItemGroup-with-expired-------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "blockedBy": "<div>!鲜活小龙虾 1kg 尝",[39m
+[31m+     "hitClass": "hit-area-min-y",[39m
+[31m+     "label": "清空失效商品",[39m
+[31m+     "misses": 2,[39m
+[31m+     "pseudoSize": "72×44",[39m
+[31m+     "rect": "72×14",[39m
+[31m+     "short": "",[39m
+[31m+     "tag": "button",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ test/browser/touch-targets.test.tsx:309:10
+    307|               )
+    308|               .join(' | '),
+    309|         ).toEqual([])
+       |          ^
+    310|       })
+    311|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/touch-targets.test.tsx > 楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体） > CheckoutAddressDelivery／empty-address：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记
+AssertionError: CheckoutAddressDelivery（变体 empty-address）的可交互目标命中盒不达标：<button>「选择收货地址」自身 378×24，无（::before 无），高 24<44: expected [ { tag: 'button', …(7) } ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/touch-targets.test.tsx/------------------------------C4---CONVENTIONS--8-------CheckoutAddressDelivery-empty-address-------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "blockedBy": "",[39m
+[31m+     "hitClass": "无",[39m
+[31m+     "label": "选择收货地址",[39m
+[31m+     "misses": 0,[39m
+[31m+     "pseudoSize": "无",[39m
+[31m+     "rect": "378×24",[39m
+[31m+     "short": "高 24<44",[39m
+[31m+     "tag": "button",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ test/browser/touch-targets.test.tsx:309:10
+    307|               )
+    308|               .join(' | '),
+    309|         ).toEqual([])
+       |          ^
+    310|       })
+    311|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/touch-targets.test.tsx > 楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体） > OrderActionBar／pending-sort：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记
+AssertionError: OrderActionBar（变体 pending-sort）的可交互目标命中盒不达标：<button>「更多」自身 28×16，hit-area-min-y（::before 28×44），宽 28<44: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/touch-targets.test.tsx/------------------------------C4---CONVENTIONS--8-------OrderActionBar-pending-sort-------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "blockedBy": "",[39m
+[31m+     "hitClass": "hit-area-min-y",[39m
+[31m+     "label": "更多",[39m
+[31m+     "misses": 0,[39m
+[31m+     "pseudoSize": "28×44",[39m
+[31m+     "rect": "28×16",[39m
+[31m+     "short": "宽 28<44",[39m
+[31m+     "tag": "button",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ test/browser/touch-targets.test.tsx:309:10
+    307|               )
+    308|               .join(' | '),
+    309|         ).toEqual([])
+       |          ^
+    310|       })
+    311|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/46]⎯
+
+ FAIL  |browser (chromium)| test/browser/touch-targets.test.tsx > 楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体） > OrderActionBar／in-transit：可交互目标的命中盒达标、探针真的落在自己身上，例外都有登记
+AssertionError: OrderActionBar（变体 in-transit）的可交互目标命中盒不达标：<button>「更多」自身 28×16，hit-area-min-y（::before 28×44），宽 28<44: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/touch-targets.test.tsx/------------------------------C4---CONVENTIONS--8-------OrderActionBar-in-transit-------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "blockedBy": "",[39m
+[31m+     "hitClass": "hit-area-min-y",[39m
+[31m+     "label": "更多",[39m
+[31m+     "misses": 0,[39m
+[31m+     "pseudoSize": "28×44",[39m
+[31m+     "rect": "28×16",[39m
+[31m+     "short": "宽 28<44",[39m
+[31m+     "tag": "button",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ test/browser/touch-targets.test.tsx:309:10
+    307|               )
+    308|               .join(' | '),
+    309|         ).toEqual([])
+       |          ^
+    310|       })
+    311|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/46]⎯
+
+
+ Test Files  2 failed | 12 passed (14)
+      Tests  46 failed | 731 passed (777)
+   Start at  01:33:33
+   Duration  10.13s (transform 25.12s, setup 1.38s, import 49.73s, tests 16.09s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run
+# 结束：2026-10-01 01:33:47 CST
+exit=1

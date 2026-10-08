@@ -26,10 +26,12 @@ export const checkoutAddressDeliveryBlock = defineBlock({
         }}
       >
         {/* 地址区域 */}
+        {/* 接手 T4（触控探针遍历全部变体后发现）：未填地址（empty-address）时这一行只有 24 高、原来没有扩热区。
+            加 hit-area-min-y 纵向扩到 44（有地址时行高本来就超过 44，不受影响）。text-left：整行，文字靠左（交接 §5.5）。 */}
         <OptionalPressable
           aria-label="选择收货地址"
           onPress={onAddressPress}
-          className="flex items-center justify-between"
+          className="hit-area-min-y relative flex items-center justify-between text-left"
         >
           {hasAddress ? (
             <div className="flex-1 min-w-0 flex flex-col" style={{ gap: vars.space['4'] }}>
@@ -62,7 +64,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
         <OptionalPressable
           aria-label="选择配送时段"
           onPress={onDeliveryTimePress}
-          className="hit-area-min relative flex items-center justify-between"
+          className="hit-area-min relative flex items-center justify-between text-left"
         >
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
             <span className="type-standard-14 text-secondary">{props.deliveryType}</span>

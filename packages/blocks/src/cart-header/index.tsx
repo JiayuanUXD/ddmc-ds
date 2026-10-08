@@ -27,7 +27,7 @@ export const cartHeaderBlock = defineBlock({
         <div className="flex items-center justify-between">
           <OptionalPressable
             onPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))}
-            className="hit-area-min-y flex items-center"
+            className="hit-area-min-y flex items-center text-left"
             style={{ position: 'relative', gap: vars.space['4'] }}
           >
             <Icon name="Location" size={16} />
@@ -59,7 +59,7 @@ export const cartHeaderBlock = defineBlock({
           {!isFree && (
             <OptionalPressable
               onPress={onAddMorePress && (() => onAddMorePress({ neededAmount: needed }))}
-              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0"
+              className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-center"
               style={{ position: 'relative', gap: vars.space['2'] }}
             >
               <span className="type-header-14 text-brand">去凑单</span>

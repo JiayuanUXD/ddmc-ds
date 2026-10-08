@@ -1,0 +1,26 @@
+diff --git a/packages/blocks/src/faq/index.tsx b/packages/blocks/src/faq/index.tsx
+index f1ef037..96f8e64 100644
+--- a/packages/blocks/src/faq/index.tsx
++++ b/packages/blocks/src/faq/index.tsx
+@@ -34,7 +34,7 @@ export const faqBlock = defineBlock({
+       <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+         <OptionalPressable
+           onPress={press}
+-          className="flex w-full flex-col cursor-pointer overflow-hidden text-left"
++          className="flex flex-col cursor-pointer overflow-hidden"
+           style={{
+             background: vars.color.bg.card,
+             borderRadius: vars.radius.card,
+diff --git a/packages/blocks/src/soul-recipe/index.tsx b/packages/blocks/src/soul-recipe/index.tsx
+index 8eb4688..2364409 100644
+--- a/packages/blocks/src/soul-recipe/index.tsx
++++ b/packages/blocks/src/soul-recipe/index.tsx
+@@ -40,7 +40,7 @@ export const soulRecipeBlock = defineBlock({
+             <OptionalPressable
+               key={`${c.title}-${i}`}
+               onPress={recipePress && (() => recipePress({ title: c.title, index: i }))}
+-              className="flex shrink-0 flex-col cursor-pointer text-left"
++              className="flex shrink-0 flex-col cursor-pointer"
+               style={{ width: vars.soulRecipe.cardWidth, gap: vars.space['18'] }}
+             >
+               {/* 菜谱封面 */}

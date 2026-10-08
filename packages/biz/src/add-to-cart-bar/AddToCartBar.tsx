@@ -10,14 +10,18 @@ export interface AddToCartBarProps {
   /** 购物车图标上的角标（CONVENTIONS.md §7：Badge 数据形状，与 CartButton/NavBar/TabBar 统一）；
    * 不传不显示。原名 cartCount（number，必填） */
   badge?: BadgeData
-  /** 缺货：加购按钮置灰（Button 的 disabled 态）且不触发 onAdd，文案变为"到货提醒"。默认 false */
+  /** 缺货：加购按钮置灰（Button 的 disabled 态）且不触发 onPress，文案变为"到货提醒"。默认 false */
   outOfStock?: boolean
   /** 收藏态：控制收藏图标的选中样式。默认 false */
   favorited?: boolean
-  onAdd?: () => void
-  onCart?: () => void
-  onFavorite?: () => void
-  onAssistant?: () => void
+  /** 主操作「加入购物车」（CONVENTIONS §2：主操作叫 onPress；原名 onAdd） */
+  onPress?: () => void
+  /** 点击购物车图标（次要点击目标 on<Target>Press；原名 onCart） */
+  onCartPress?: () => void
+  /** 点击收藏图标（原名 onFavorite） */
+  onFavoritePress?: () => void
+  /** 点击 AI 助手（原名 onAssistant） */
+  onAssistantPress?: () => void
   className?: string
 }
 
@@ -50,25 +54,25 @@ export function AddToCartBar({
   badge,
   outOfStock = false,
   favorited = false,
-  onAdd,
-  onCart,
-  onFavorite,
-  onAssistant,
+  onPress,
+  onCartPress,
+  onFavoritePress,
+  onAssistantPress,
   className,
 }: AddToCartBarProps) {
   return (
     <div {...markers} className={['flex w-full items-center gap-24 bg-card py-6 pl-16 pr-9', className].filter(Boolean).join(' ')} style={barStyle}>
       <div className="flex shrink-0 items-center gap-18">
-        <OptionalPressable aria-label="购物车" onPress={onCart} className="hit-area-min-s relative flex">
+        <OptionalPressable aria-label="购物车" onPress={onCartPress} className="hit-area-min-s relative flex text-center">
           <Icon name="Cart" size={24} className="icon-primary" />
           {badge != null && (
             <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -right-6 -top-6" />
           )}
         </OptionalPressable>
-        <OptionalPressable aria-label="收藏" onPress={onFavorite} className="hit-area-min-y relative flex">
+        <OptionalPressable aria-label="收藏" onPress={onFavoritePress} className="hit-area-min-y relative flex text-center">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />
         </OptionalPressable>
-        <OptionalPressable aria-label="AI助手" onPress={onAssistant} className="hit-area-min-e relative flex">
+        <OptionalPressable aria-label="AI助手" onPress={onAssistantPress} className="hit-area-min-e relative flex text-center">
           <img src={aiIcon} alt="" className="size-24" />
           <span className="absolute left-9 -top-8 whitespace-nowrap bg-status-error px-3 py-2 text-inverse" style={aiBadgeStyle}>
             AI助手
@@ -76,7 +80,7 @@ export function AddToCartBar({
         </OptionalPressable>
       </div>
       <div className="min-w-0 flex-1">
-        <Button size="xlarge" fullWidth disabled={outOfStock} onPress={onAdd}>
+        <Button size="xlarge" fullWidth disabled={outOfStock} onPress={onPress}>
           {outOfStock ? '到货提醒' : '加入购物车'}
         </Button>
       </div>

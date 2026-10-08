@@ -1,0 +1,10 @@
+# 命令：tokens:coverage 之后核对普查目录的变化是否只有时间戳（与 HEAD 比较，时间戳换成 <TS>/<DATE>），然后 git restore
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 3d31a8f + 修复轮 1 全部工作区改动（提交前，最终内容））
+# 开始：2026-10-01 00:53:00 CST
+ M governance/census/2026-09-26-proxy-5/coverage.json
+ M governance/census/2026-09-26-proxy-5/coverage.md
+只有时间戳变化：governance/census/2026-09-26-proxy-5/coverage.json
+只有时间戳变化：governance/census/2026-09-26-proxy-5/coverage.md
+# 已 git restore 这两个文件
+# 结束：2026-10-01 00:53:00 CST
+exit=0

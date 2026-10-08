@@ -12,8 +12,10 @@
       "header": "standard",
       "statusBarTheme": "dark",
       "showTabBar": true,
-      "cartBadge": {
-        "$var": "cartCount"
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
       }
     },
     "on": {

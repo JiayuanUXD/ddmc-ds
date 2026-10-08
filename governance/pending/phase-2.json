@@ -30,7 +30,7 @@
       "phase": 2,
       "kind": "rule",
       "title": "例外清单确认",
-      "summary": "阶段 2 代为决定登记的覆盖率例外需要设计负责人逐条确认：当前有效的例外以 governance/decisions/phase-2.json 中 kind: \"exception\" 且最新决定为 accepted 的记录为准（pnpm governance check --phase 2 的「代为决定、待设计负责人追认」一节会列出它们及当前状态），每条的取值、理由与出处写在 governance/evidence/phase-2-exceptions.md。这里不写具体组数与次数，避免随清单更新而过时；最新的例外占比见最新普查目录 coverage.md 的「按层级」一节。设计负责人可以用 pnpm governance resolve <id> --status rejected --note … 推翻任意一条，推翻的取值转为设计变量。",
+      "summary": "阶段 2 代为决定登记的覆盖率例外需要设计负责人逐条确认：当前有效的例外以 governance/decisions/phase-2.json 中 kind: \"exception\" 且最新决定为 accepted 的记录为准。其中 exception.insufficient-attribution-evidence 仍在生效例外之列，已由接手计划 Q5 取 A′ 以「Claude Code（设计负责人授权）」追认（见阶段 2 决定记录里该 id 的最新决定与阶段 5 治理项 rules.p3r9Residual），所以不再出现在 pnpm governance check --phase 2 的「代为决定、待设计负责人追认」一节，resolve 也找不到它（要推翻按交接 §5.7 的办法重新打开），设计负责人逐条确认例外时仍应包括它；其余例外照旧由该节列出及当前状态。每条的取值、理由与出处写在 governance/evidence/phase-2-exceptions.md。这里不写具体组数与次数，避免随清单更新而过时；最新的例外占比见最新普查目录 coverage.md 的「按层级」一节。设计负责人可以用 pnpm governance resolve <id> --status rejected --note … 推翻任意一条，推翻的取值转为设计变量。",
       "ref": "governance/evidence/phase-2-exceptions.md"
     },
     {

@@ -47,7 +47,7 @@ function MigratedBadge() {
   return <span className="w-fit shrink-0 rounded-4 bg-status-success px-6 py-1 type-standard-11 docs-fg-on-accent">已迁移</span>
 }
 
-function PendingBadge({ plannedComponent }: { plannedComponent: ComponentTokenGroup['plannedComponent'] }) {
+export function PendingBadge({ plannedComponent }: { plannedComponent: ComponentTokenGroup['plannedComponent'] }) {
   return (
     <span className="w-fit shrink-0 rounded-4 bg-status-info px-6 py-1 type-standard-11 docs-fg-on-accent">
       待迁移{plannedComponent ? `（阶段 ${plannedComponent.phase}）` : ''}

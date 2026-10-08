@@ -25,7 +25,7 @@ export function DividerTitle({
     <div {...markers} className="flex w-full">
       <OptionalPressable
         onPress={onPress ? () => onPress({ text }) : undefined}
-        className={`relative flex w-full items-start ${className}`.trim()}
+        className={`relative flex w-full items-start text-center ${className}`.trim()}
         style={{
           height: vars.dividerTitle.height,
           ...style,

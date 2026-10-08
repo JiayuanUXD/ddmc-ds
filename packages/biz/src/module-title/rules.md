@@ -5,8 +5,9 @@
 ## 组件状态：draft
 
 当前状态说明与转正缺口（依 P3-R25）：
-- 键盘测试缺口：需在 `titles.test.tsx` 补充 Tab 聚焦与 Enter 激活交互测试；
-- 转为 stable 的条件：补齐键盘测试，归档测试证据，并通过全量视觉回归审查。
+- 测试：`packages/biz/test/browser/titles.test.tsx:55`（点击 → `onPress({ variant })`）、`:63`（Tab 聚焦 + Enter → `onPress`）、`:72`（未传 `onPress` 不渲染 `<button>`）、`:82`（按 role + 名称「今日疯抢」找得到并点击，接手 T4 修复轮 1）。这里原写「键盘测试缺口：需在 `titles.test.tsx` 补充 Tab 聚焦与 Enter 激活交互测试」，已过时——`:63` 就是这条用例（接手 T4 修复轮 1 核对时更正）；
+- 可访问名称（接手 T4 修复轮 1，评审 M-7）：绑定 `onPress` 后渲染成 `<button>`，里面只有 `aria-hidden` 的字形图片，原来没有可访问名称（读屏只念「按钮」）。现在按变体给 `aria-label`（`ModuleTitle.tsx:46` 的 `TITLE_TEXT`，today-frenzy →「今日疯抢」；`:59`），只在渲染成按钮时生效，视觉不变。名称依据：ddds `src/components/模块标题/模块标题.tsx:5`（今日疯抢变体由 4 个字形图片拼成这四个字）与契约变体中文名（`module-title.contract.ts:27`）；新增变体时要在 `TITLE_TEXT` 里补一项（类型是 `Record<ModuleTitleVariant, string>`，漏写过不了类型检查）；
+- 转为 stable 的条件：归档测试证据，并通过全量视觉回归审查。
 
 ## 用这个组件的条件
 首页各功能区块的艺术字标题，使用 SVG 字形图片渲染，视觉上比普通文字更具品牌感。

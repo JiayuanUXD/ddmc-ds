@@ -1,5 +1,14 @@
 # 价格（Price）使用规则
 
+## 组件状态：draft
+
+按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
+- (a) API：符合。没有回调；`value`、`unit`、`extra` 三个参数都有中文 label（`price.contract.ts`）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/components/价格/`，本文件「拆分规则」按 ddds 实现写明了拆分行为；
+- (c) 示例：契约变体 3 个（default、with-extra、integer），示例 3 个（`price.demos.tsx:6`、`:11`、`:16`），同名一一对应；integer 示例比契约变体多传了 `unit="/件"`；
+- (d) 测试：不可交互（没有回调），不需要点击、键盘测试；渲染测试见 `packages/biz/test/components.test.tsx:28`–`:45`；
+- 转为 stable 的条件：补与 ddds `价格` 的逐项对照表并留证据。
+
 ## 什么时候用
 
 商品详情首屏、价格明细等需要展示"¥ + 整数 + 小数 + 单位"的售价时使用。

@@ -63,7 +63,7 @@ export const promoBarBlock = defineBlock({
     // <div> 负责页面边距，OptionalPressable 自己只管 `w-full` 撑满这个 <div>。
     return (
       <div className="mx-page-gutter mt-page-gutter">
-        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-card-padding">
+        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-card-padding text-left">
           {props.rows.map((row, i) => (
             <div key={`${row.title}-${i}`} className="flex h-36 items-center gap-24">
               <span className="type-standard-14 w-28 shrink-0 whitespace-nowrap text-secondary">{row.title}</span>

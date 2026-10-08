@@ -14,8 +14,10 @@ export const cartItemGroupBlock = defineBlock({
     const onClearExpired = ctx.handler('clearExpired')
 
     return (
+      // isolate（接手 T4 修复轮 1，评审 M-3）：下面「清空失效商品」按钮用 z-sticky 抬层，根节点建层叠上下文把这个层级关在楼层里，
+      // 不外溢到页面骨架（否则会盖过沉浸式头部同为 z-sticky、在 DOM 里更靠前的状态栏）——与 ProductCard 根节点的 isolate 同一做法
       <div
-        className="flex flex-col"
+        className="isolate flex flex-col"
         style={{
           gap: vars.space['9'],
           paddingLeft: vars.space['9'],
@@ -151,9 +153,13 @@ export const cartItemGroupBlock = defineBlock({
               <span className="type-header-14 text-secondary">
                 失效商品 ({props.expiredItems.length})
               </span>
+              {/* 接手 T4（触控探针遍历全部变体后发现）：下面的失效商品行带 opacity-disabled，透明度会建立层叠上下文、画在本按钮
+                  之上，热区往下扩的 15px 被第一行盖住（5 个探针有 2 个落在行上）。失效商品行不可交互，按 CONVENTIONS §8.3
+                  热区探入纯展示元素不算重叠——用 z-sticky 把本按钮抬到它们上面，视觉不变。层级由根节点的 isolate 关在楼层里
+                  （修复轮 1，评审 M-3），与 ProductCard 加购按钮的做法（z-sticky + 根节点 isolate）相同。 */}
               <OptionalPressable
                 onPress={onClearExpired && (() => onClearExpired({ count: props.expiredItems!.length }))}
-                className="hit-area-min-y cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
+                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
                 style={{ position: 'relative' }}
               >
                 清空失效商品

@@ -1,0 +1,46 @@
+# 命令：pnpm --filter @ddmc-ds/blocks exec vitest run --project browser test/browser/card-buttons.test.tsx
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04-fix1（提交 d66460a + 工作区改动）
+# 开始：2026-10-08 10:59:19 CST
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04-fix1/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/card-buttons.test.tsx (51 tests | 1 failed) 933ms
+     × CategoryHeader／default 108ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/card-buttons.test.tsx > 交接 §5.5：楼层里以 <button> 渲染的卡片显式写对齐与宽度（全部楼层、全部变体、事件全部绑定） > CategoryHeader／default
+AssertionError: CategoryHeader（变体 default）的卡片型按钮不合格: expected [ Array(1) ] to deeply equal []
+
+Failure screenshot:
+  - test/browser/__screenshots__/card-buttons.test.tsx/----5-5-------button----------------------------------CategoryHeader-default-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "「请输入商品名称」宽 134.0px，父元素（block）内容宽 372.0px——按内容收缩了",[39m
+[31m+ ][39m
+
+ ❯ test/browser/card-buttons.test.tsx:37:102
+     35|         const props = block.props.parse(variant.props ?? {})
+     36|         const screen = await render(<>{block.render(props, demoBlockCo…
+     37|         expect(cardButtonProblems(screen.container), `${contract.name}…
+       |                                                                                                      ^
+     38|       })
+     39|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 50 passed (51)
+   Start at  10:59:20
+   Duration  2.45s (transform 0ms, setup 130ms, import 900ms, tests 933ms, environment 0ms)
+
+undefined
+/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04-fix1/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/card-buttons.test.tsx
+# 结束：2026-10-08 10:59:22 CST
+exit=1

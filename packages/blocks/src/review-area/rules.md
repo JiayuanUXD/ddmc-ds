@@ -7,7 +7,9 @@
 
 当前状态说明与转正缺口（依 P3-R25）：
 - 底层组件依赖：依赖的 MemberBadge 处于 draft 状态；
-- 转为 stable 的条件：底层组件转正后，补齐标签筛选交互测试，归档全量测试证据。
+- 测试（接手 T4 修复轮 1）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:160`–`:163`（`headerPress`、`tagPress` `{ tag: '分量足' }`、`reviewPress` `{ nickname: '叮咚优质买家' }`、`like` `{ nickname: '叮咚优质买家' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；
+- 点赞冒泡缺陷（接手 T4 修复轮 1 补用例时发现并修复）：点赞按钮嵌在精选评价卡（`role="button"`）里，原来点一次点赞会同时发出 `like` 与 `reviewPress`，聚焦点赞按 Enter 共发出 3 次——点赞回调里写的 `stopPropagation` 从来没执行过（`OptionalPressable` 调 `onPress` 时不传事件对象）。现在精选评价卡只处理落在卡片自己身上的激活（`index.tsx:83`、`:90`）：点击的目标最近的按钮语义祖先是卡片本身才发 `reviewPress`，Enter 只在焦点就在卡片上时发，点赞回调只发 `like`（`:232`）；上面 `:163` 的点击与键盘两条用例钉住「点赞只发一次 `like`」；
+- 转为 stable 的条件：底层组件转正后，归档全量测试证据。原写的「补齐标签筛选交互测试」：本楼层不做筛选，点标签只发 `tagPress`（契约「点击评价标签」），它的点击与键盘用例已由上面 `:161` 补上；按标签筛选评价由页面接 `tagPress` 实现，不在本楼层。
 
 ## 什么时候用
 
@@ -62,7 +64,7 @@
 | 第 78-89 行 评价标签 | `<标签 类型="基本" 颜色="标准" 尺寸="28" 圆角>` | `<Tag variant="basic" color="neutral" size="28" pill>` | 对齐 `@ddmc-ds/ui` 标签英文枚举 |
 | 第 103-107 行 星级展示 | 间距 4.5、未点亮 0.3 透明度 | `vars.reviewArea.starGap`、`vars.reviewArea.starEmptyOpacity` | 间距与透明度全部变量化 |
 | 第 115-116 行 正文 | 行高 22px 3行截断 | `vars.text.paragraph['14Loose']`（14px/22px） | 语义化段落排版变量 |
-| 第 129-133 行 点赞按钮 | `ctx.emit('点赞', ...)` 阻止冒泡 | `OptionalPressable` + `ctx.handler('like')` 阻止冒泡 | 符合 P1-R11 交互规范 |
+| 第 129-133 行 点赞按钮 | `ctx.emit('点赞', ...)` 阻止冒泡 | `OptionalPressable` + `ctx.handler('like')`；不靠阻止冒泡，由外层精选评价卡只处理落在卡片自身的点击与 Enter（接手 T4 修复轮 1 更正：原写法的 `stopPropagation` 拿不到事件对象、从未执行，一次点赞同时发出 `reviewPress`，见「组件状态」） | 符合 P1-R11 交互规范；点赞只发 `like` |
 
 ## 触控热区
 

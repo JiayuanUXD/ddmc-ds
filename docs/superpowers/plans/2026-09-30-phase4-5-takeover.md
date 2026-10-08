@@ -46,7 +46,7 @@
 - **G5 设计变量**：缺的取值按 P3 登记为组件值；已有变量相同（颜色 ΔE2000 < 2、间距/尺寸/圆角/行高相差 ≤ 1px，`tools/figma/snap-rules.json`）就复用并在描述/对照表里写明 ΔE 或差值；100px 之类全圆角一律用 `radius.full`（已接受的 `exception.radius-full-round`）；已发布变量改名/删除走弃用流程；每次改 `packages/tokens/src` 都要 `pnpm tokens:build`、提交 `dist/`、`pnpm governance seed --phase 1`（T1 起有测试拦截漂移）。
 - **G6 治理与 D-3**：`governance/` 下的 JSON 只能由治理 CLI 写（`pnpm governance seed|resolve|prune`）；新的待确认项写进 `tools/governance/src/seeds-phase5.ts` 后跑 `pnpm governance seed --phase 5`（P7）。**不代为做任何决定**：需要设计负责人决定的事项只登记待确认项、并按「待设计负责人决定」一节给出的「决定前的做法」执行。`--by 设计负责人` 只用于 T3 入账的 D-1…D-7（原文见复验收 §1.1 与 STATUS 的 D-7 进展记录），其它一律不用。
 - **G7 文件集与契约**（交接 §5.3、`packages/ui/CONVENTIONS.md`）：组件目录 `<Name>.tsx`、`<kebab>.contract.ts`、`<kebab>.meta.ts`（只放 name/version）、`<kebab>.demos.tsx`、`rules.md`、`index.ts`；楼层目录 `<kebab>.contract.ts`、`index.tsx`、`<kebab>.demos.tsx`、`rules.md`；新楼层按 P4 登记。契约 v2：每个字段（含嵌套）`.meta({ label })`；回调一律可选、载荷要么没有要么恰好一个对象；命名 `onPress`/`onXxxPress`/`onChange`/`onClose`/`onSelect`，楼层事件名用英文驼峰（`payPress`）；枚举值用英文键、中文只作显示名（D8）；`states[]`/`variants[]` 与示例同名一一对应。新建和本计划改过的组件、楼层一律 `status: 'draft'`。
-- **G8 交互**（交接 §5.5、P1-R11）：没有回调就渲染成不可交互（`OptionalPressable` 或原生语义正确的元素）；热区用 `hit-area-min`/`-y`/`-e`/`-s`，相邻目标不重叠，用 `document.elementFromPoint` 探针测真实元素；不去掉焦点环；多选用 checkbox 语义。页面事件绑定遵守 P9（不许只弹 toast 冒充成功）。
+- **G8 交互**（交接 §5.5、P1-R11）：没有回调就渲染成不可交互（`OptionalPressable` 或原生语义正确的元素）；热区用 `hit-area-min`/`-y`/`-e`/`-s`，相邻目标不重叠，用 `document.elementFromPoint` 探针测真实元素；不去掉焦点环；多选用 checkbox 语义（出处：复验收 §4 次要-6，不是交接 §5.5）；以 `<button>` 渲染的卡片显式写左对齐与铺满（交接 §5.5，T3 新增）。页面事件绑定遵守 P9（不许只弹 toast 冒充成功）。
 - **G9 截图**（交接 §5.6）：1:1；视口一律取自 `layout.screen`（T2 起 390×844，测试里写 `page.viewport(DEVICE.width, DEVICE.height)`，见 T2 的 `DEVICE`）；基准图 `*-chromium-darwin.png`，只对有意变化的示例更新（P5），新增/变化的每一张都打开看并写原因；失败截图 `*-1.png` 不入库。
 - **G10 出处与记录**：每个取值、每条「来自 xx」都要能复核：ddds 写 `src/…/文件.tsx:行`，Figma 写文件 key + 节点 id（如 `AJikPirZmrpaP59L6Gqhnn 25708:176003`）；ddds 里没有的东西不许写「来自 ddds」；找不到出处就写 `无出处（待设计负责人确认，治理项 <id>）` 并登记待确认项。报告里的数字一律来自当次命令输出并注明提交号；「做不到」的结论要附源码或 Figma 证据（交接 §5.4）；记录用中文，放 `docs/superpowers/reports/`，证据按 P10 归档。
 - **G11 资产与图标**（P3-R19/P3-R20/P3-R22）：ddds 有 Figma 导出资产就逐字节搬运；ddds 没有、Figma 有的，用 `/v1/images` 导出（T10）；ddds 没渲染过的资产不搬；图层位置写同目录 `layers.ts` 的百分比 inset，不登记逐层变量；图标一律 `<Icon>`，禁止内联 `<svg>`；每个图标 12/16/24/32 四个尺寸，新增图标后 `pnpm --filter @ddmc-ds/ui gen:icons`。
@@ -126,7 +126,7 @@ git -C "$WT" commit -m "<中文提交信息，不带署名行>"
 
 执行方不决定下面任何一项，只按 P7 登记（登记它的任务写在括号里），并按「决定前的做法」执行。
 
-> **已决定（2026-09-30）**：设计负责人授权主会话「按推荐方案执行，无需拍板」。下表各项因此按「执行方建议」一列落地，登记治理项时 `--status` 写 accepted、`--note` 写「设计负责人授权按推荐执行（2026-09-30）」，`--by` 写 `Claude Code（设计负责人授权）`。具体取舍：Q1 取 A；Q2 若出现变化取 A；Q3 十二个非订单楼层取 A，两个订单楼层由 T11 按 Figma 重做后能去掉例外就去掉；Q4 没有参考，取 A（删除无来源的黑金卡变体、状态与变量）；Q5 取 A，由执行方用 CLI 执行 `resolve … --status modified`；Q6 在 T11 评审通过后确认（三份 rules.md 去掉草稿标注）；Q7 没有指定其它帧，取 C；Q8 取 A（删除 OrderTimeline）；Q9 取 B；Q10 取 A。「决定前的做法」一列作废，任务按上面的取舍执行。
+> **已决定（2026-09-30）**：设计负责人授权主会话「按推荐方案执行，无需拍板」。下表各项因此按「执行方建议」一列落地，登记治理项时 `--status` 写 accepted、`--note` 写「设计负责人授权按推荐执行（2026-09-30）」，`--by` 写 `Claude Code（设计负责人授权）`。具体取舍：Q1 取 A；Q2 若出现变化取 A；Q3 十二个非订单楼层取 A，两个订单楼层由 T11 按 Figma 重做后能去掉例外就去掉；Q4 没有参考，取 A（删除无来源的黑金卡变体、状态与变量）；Q5 取 A′（2026-10-01 主会话裁定，替代原 A：`exception.insufficient-attribution-evidence` 按 accepted 以授权标注重新入账并在 note 写明范围——用 modified 会让整条例外失效、覆盖率降到 99.4%，与 D-4 冲突，且 CLI 撤不回；T3 修复轮已执行）；Q6 在 T11 评审通过后确认（三份 rules.md 去掉草稿标注）；Q7 没有指定其它帧，取 C；Q8 取 A（删除 OrderTimeline）；Q9 取 B；Q10 取 A。「决定前的做法」一列作废，任务按上面的取舍执行。
 
 | # | 事项（治理项 id） | 选项 | 执行方建议 | 决定前的做法 |
 |---|---|---|---|---|
