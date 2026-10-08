@@ -1,0 +1,21 @@
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts product-detail
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1416 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CI_Srv84.js
+[plugin vite:singlefile] Inlining: style-0ni4sjf_.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-NbSe6d/index.html  1,126.68 kB │ gzip: 514.52 kB
+
+✓ built in 342ms
+✓ product-detail.html
+
+预算检查：
+  ✅ product-detail.html  1100 KB / 2253 KB（余量 1153 KB）
+     JS 655 KB · CSS 71 KB · 图片 374 KB（13 张）· 其它 0 KB · 图标 16 个
+
+✅ 导出完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t12/dist-html
+exit=0
