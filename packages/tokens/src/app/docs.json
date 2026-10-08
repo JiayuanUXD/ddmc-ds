@@ -452,6 +452,54 @@
         "$value": "{color.bg.card}",
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·切换选中项底色", "provisional": true } },
         "$description": "深浅色图标分段切换里选中项的底色。浅色下是白色，取叮咚 color.bg.card（DS-1），与 docs.color.surface 同值（浅色外观没有变），落在容器（docs.color.surface-muted，#E6E6E6）上；深色下取现有原始灰里比容器亮一档的 neutral.700（#4D4D4D），见 docs.dark.json。HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30，像素取样）：浅色页面底 #F5F5F5、容器 #EDEDEE、选中项 #F9F9F9；深色页面底 #060607、容器 #202023、选中项 #2C2C2C。F2 评审（2026-10-01）指出，深色下原来的选中项（docs.color.surface，#1A1A1A）与容器（docs.color.surface-muted，白 10% 叠在黑底上，同为 #1A1A1A）同色，看不出选中的是哪一项；主会话裁定单独登记这个角色，不新增原始色"
+      },
+      "code-keyword": {
+        "$type": "color",
+        "$value": "{color.red.800}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码关键字", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：关键字（import、export、const、return，JSON 的键）。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：关键字 #D73A49（对 #E6E6E6 只有 3.67:1）。叮咚现有的红都不到 4.5:1，新登记同一色板深一档的 color.red.800（#B31D28），对 #E6E6E6 是 5.39:1。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 keyword，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-keyword；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-string": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码字符串", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：字符串（没有引号的那一类，如 shell 里的参数文字；带引号的字符串归 code-string-expression，与它同色）。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：字符串 #032F62、标签 #22863A。取叮咚 color.member-green.700（#006600），对 #E6E6E6 是 5.80:1：叮咚原始色里能在这块底上达到 4.5:1 的彩色只有这档绿与 member-aux.900、rank-gold.900 两个近黑色，字符串用绿色与常见配色一致，也和 HeroUI 标签的绿同一色相。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 string，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-string；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-string-expression": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码带引号字符串与标签", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：带引号的字符串、JSX 标签名（Shiki CSS 变量主题把这两类归在一起）。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：字符串 #032F62、标签 #22863A。与 code-string 同为叮咚 color.member-green.700（#006600），对 #E6E6E6 是 5.80:1，理由见 code-string。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 string-expression，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-string-expression；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-constant": {
+        "$type": "color",
+        "$value": "{color.blue.800}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码常量", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：常量（数字、true/false、this、对象名、组件名等 support 类）。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：常量 #005CC5，对 #E6E6E6 是 5.04:1。叮咚现有的蓝（最深 blue.700 #0088DF）只有约 2.9:1，新登记 color.blue.800 照 HeroUI 原值 #005CC5。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 constant，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-constant；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-function": {
+        "$type": "color",
+        "$value": "{color.rank-gold.900}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码函数", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：函数名、类型名、JSX 属性名。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：函数 #6F42C1（紫）。叮咚没有紫色色系，不为它新开一个色系；取叮咚 color.rank-gold.900（#55331D，深棕），对 #E6E6E6 是 8.96:1，与关键字的红、常量的蓝、字符串的绿都分得开。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 function，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-function；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-parameter": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码参数", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：函数参数。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：参数与正文同色 #24292E。取叮咚 color.text.primary（#1A1A1A，与 docs.color.fg 同值），对 #E6E6E6 是 13.94:1。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 parameter，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-parameter；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-punctuation": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码标点", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：分隔符、括号等标点。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：标点与正文同色 #24292E。取叮咚 color.text.primary（#1A1A1A，与 docs.color.fg 同值），对 #E6E6E6 是 13.94:1。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 punctuation，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-punctuation；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
+      },
+      "code-comment": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·代码注释", "provisional": true } },
+        "$description": "代码语法高亮（跟进计划 F5：设计负责人 2026-09-30 决定 D6，代为决定 R2）浅色：注释。HeroUI 文档站用 Shiki 的 github-light / github-dark 配色，实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：注释 #6A737D（对 #E6E6E6 只有 3.86:1）。取叮咚 color.text.secondary（#4D4D4D，原始灰 neutral.700），对 #E6E6E6 是 6.77:1；更浅的 neutral.600（#737373）只有 3.8:1，不达标。配色走 Shiki 的 CSS 变量主题（createCssVariablesTheme），这一项对应其中的记号类别 comment，样式见 apps/docs/src/styles/component-page.css 的 .docs-code-token-comment；深色取值见 docs.dark.json。对比度按叮咚代码底 #E6E6E6（docs.color.surface-muted）算，要求不低于正文文字的 4.5:1。"
       }
     }
   }

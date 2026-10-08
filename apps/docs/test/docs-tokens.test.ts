@@ -24,15 +24,18 @@ const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/
 
 // 方案 §4 的 12 个，加跟进计划 F1（设计负责人 2026-09-30 决定 D1、D2）新增的 4 个：导航文字灰、当前目录项底色、目录项悬停底色、窄屏抽屉底色；
 // 再加修复轮 1（设计负责人看过深色外壳之后的决定）新增的 1 个：预览舞台（深色下不再是一大块白色）；
-// 再加 F2 修复轮 1 新增的 1 个：深浅色切换选中项的底色（深色下原来与容器同色，看不出选中的是哪一项）
+// 再加 F2 修复轮 1 新增的 1 个：深浅色切换选中项的底色（深色下原来与容器同色，看不出选中的是哪一项）；
+// 再加跟进计划 F5（D6、R2）新增的代码高亮 8 个：CSS 变量主题的每个记号类别一个（CODE_KINDS）
+const CODE_KINDS = ['keyword', 'string', 'string-expression', 'constant', 'function', 'parameter', 'punctuation', 'comment']
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
   'preview-stage', 'segmented-selected',
+  ...CODE_KINDS.map((kind) => `code-${kind}`),
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })
@@ -410,3 +413,95 @@ describe('中文字号降一级：只缩小汉字（跟进计划 F3）', () => {
     expect(names('semibold')).toContain('NotoSansCJKsc-Bold')
   })
 })
+
+// 代码语法高亮的配色（跟进计划 F5：D6、R2；补充说明裁定 2）：Shiki 的 CSS 变量主题，每个记号类别映射到一个 docs.color.code-*，浅色、深色各一套；
+// 颜色只用叮咚原始色或已有语义色（浅色代码底 #E6E6E6 上原有的红、蓝都不到 4.5:1，新登记 red.800、blue.800 两档）；每个类别的文字对代码底的
+// 对比度 ≥ 4.5:1（代码字号 13，按正文文字的要求）。深色代码底是白色 10% 叠在黑色页面底上，先叠色再算。
+describe('代码语法高亮的配色（跟进计划 F5）', () => {
+  const light = (path: string) => byPath.get(path)?.modes?.light ?? byPath.get(path)?.value
+  const dark = (path: string) => byPath.get(path)?.modes?.dark ?? byPath.get(path)?.value
+
+  /** '#RRGGBB' 或 'rgba(r,g,b,a)' → [r, g, b, a] */
+  function parseColor(value: unknown): [number, number, number, number] {
+    const text = String(value)
+    const hex = /^#([0-9a-f]{6})$/i.exec(text)?.[1]
+    if (hex) return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).concat(1) as [number, number, number, number]
+    const rgba = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(text)
+    if (rgba) return [Number(rgba[1]), Number(rgba[2]), Number(rgba[3]), Number(rgba[4])]
+    throw new Error(`认不出的颜色：${text}`)
+  }
+  /** 半透明的颜色叠在不透明的底上（底可以是登记的颜色，也可以是已经叠好的 [r, g, b]） */
+  function over(top: unknown, base: unknown): [number, number, number] {
+    const [r, g, b, a] = parseColor(top)
+    const [br, bg, bb] = Array.isArray(base) ? (base as number[]) : parseColor(base)
+    return [r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a)]
+  }
+  /** WCAG 2 相对亮度与对比度 */
+  function luminance([r, g, b]: readonly number[]): number {
+    const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(b!)
+  }
+  function contrast(a: readonly number[], b: readonly number[]): number {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi! + 0.05) / (lo! + 0.05)
+  }
+
+  it('每个记号类别都登记了浅色、深色两套取值，深色与浅色不同', () => {
+    for (const kind of CODE_KINDS) {
+      const path = `docs.color.code-${kind}`
+      expect(light(path), `${path} 浅色`).toMatch(/^#[0-9A-F]{6}$/)
+      expect(dark(path), `${path} 深色`).toMatch(/^#[0-9A-F]{6}$/)
+      expect(dark(path), `${path} 深色与浅色不同`).not.toBe(light(path))
+    }
+  })
+
+  it('每个类别的文字对代码底（docs.color.surface-muted；深色先叠在页面底上）的对比度 ≥ 4.5:1', () => {
+    const lightBase = over(light('docs.color.surface-muted'), light('docs.color.bg'))
+    const darkBase = over(dark('docs.color.surface-muted'), dark('docs.color.bg'))
+    expect(darkBase.map(Math.round), '深色代码底叠出来是 #1A1A1A').toEqual([26, 26, 26])
+    for (const kind of CODE_KINDS) {
+      const path = `docs.color.code-${kind}`
+      expect(contrast(over(light(path), lightBase), lightBase), `${path} 浅色对比度`).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(over(dark(path), darkBase), darkBase), `${path} 深色对比度`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('类别之间分得开：关键字、字符串、常量、函数、注释在同一主题里互不同色', () => {
+    const distinct = ['keyword', 'string-expression', 'constant', 'function', 'comment']
+    for (const mode of [light, dark]) {
+      const values = distinct.map((kind) => mode(`docs.color.code-${kind}`))
+      expect(new Set(values).size, values.join(' ')).toBe(distinct.length)
+    }
+  })
+
+  it('只引用原始色或已有语义色（DS-1）；中文标签、写明出处与对比度的说明、标暂定', () => {
+    const lightSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/app/docs.json'), 'utf8')) as {
+      docs: { color: Record<string, { $value: string; $description?: string; $extensions?: { 'com.ddmc'?: { label?: string; provisional?: boolean } } }> }
+    }
+    const darkColors = darkSource.docs.color as Record<string, { $value?: string; $description?: string }>
+    for (const kind of CODE_KINDS) {
+      const name = `code-${kind}`
+      const source = lightSource.docs.color[name]!
+      expect(source.$value, `${name} 浅色引用叮咚的颜色`).toMatch(/^\{color\.[a-z-]+\.[a-z0-9-]+\}$/)
+      expect(darkColors[name]?.$value, `${name} 深色引用叮咚的颜色`).toMatch(/^\{color\.[a-z-]+\.[a-z0-9-]+\}$/)
+      expect(source.$extensions?.['com.ddmc']?.label, `${name} 的中文标签`).toMatch(/^文档站·颜色·代码/)
+      expect(source.$extensions?.['com.ddmc']?.provisional).toBe(true)
+      for (const needle of ['HeroUI', 'Shiki', ':1']) expect(source.$description, `${name} 的说明要写「${needle}」`).toContain(needle)
+      expect(darkColors[name]?.$description, `${name} 的深色说明要写对比度`).toContain(':1')
+    }
+  })
+
+  it('新登记的原始色 color.red.800、color.blue.800：暂定，按取值排在各自色阶 700 之后（更深），说明写明出处与理由', () => {
+    for (const [path, below] of [
+      ['color.red.800', 'color.red.700'],
+      ['color.blue.800', 'color.blue.700'],
+    ] as const) {
+      const token = byPath.get(path)
+      expect(token?.tier, path).toBe('primitive')
+      expect(token?.provisional, path).toBe(true)
+      expect(luminance(parseColor(token?.value)), `${path} 比 ${below} 深`).toBeLessThan(luminance(parseColor(byPath.get(below)?.value)))
+      for (const needle of ['F5', 'HeroUI', 'ΔE2000', '4.5:1', 'Figma']) expect(token?.description ?? '', `${path} 的说明要写「${needle}」`).toContain(needle)
+    }
+  })
+})
+

@@ -165,6 +165,8 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `accentBlue.opacity30` | `color.blue.200` | `#B3E1FF` |
 | `accentBlue.opacity5` | `color.blue.50` | `#F2FAFF` |
 
+**本仓库新增的一档（不来自旧仓库）**：`color.blue.800` = `#005CC5`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的常量色（`docs.color.code-constant`）。取值照 HeroUI 文档站同款 Shiki 配色 github-light 的常量色（heroui.com 实测，2026-10-08），对叮咚代码底 `#E6E6E6` 是 5.04:1；叮咚现有最深的蓝 `blue.700`（`#0088DF`）只有约 2.9:1，不到正文文字要求的 4.5:1。按取值插在 700 之后，与 700 的色差 ΔE2000 = 16.62，超过自动合并阈值 2（`tools/figma/snap-rules.json`），登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-constant` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+
 ### 橙 `accentOrange.*` → `color.orange.*`
 
 | 旧名 | 新路径 | 值 |
@@ -187,6 +189,8 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `accentRed.opacity30` | `color.red.200` | `#FFC1C2` |
 | `accentRed.opacity20` | `color.red.150` | `#FFD6D6` |
 | `accentRed.opacity5` | `color.red.50` | `#FFF5F5` |
+
+**本仓库新增的一档（不来自旧仓库）**：`color.red.800` = `#B31D28`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的关键字色（`docs.color.code-keyword`）。HeroUI 文档站同款 Shiki 配色 github-light 的关键字色 `#D73A49`（heroui.com 实测，2026-10-08）在叮咚代码底 `#E6E6E6` 上只有 3.67:1，叮咚现有的红（最深 `red.700` `#EC1212`）也只有约 3.6:1，都不到正文文字要求的 4.5:1；取同一 Primer 色板深一档的 `#B31D28`（5.39:1）。按取值插在 700 之后，与 700 的色差 ΔE2000 = 13.11，超过自动合并阈值 2，登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-keyword` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
 
 ### 黄 `accentYellow.*` → `color.yellow.*`
 

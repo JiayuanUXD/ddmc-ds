@@ -189,6 +189,14 @@ export const vars = {
       "accentSubtle": "var(--docs-color-accent-subtle)",
       "bg": "var(--docs-color-bg)",
       "border": "var(--docs-color-border)",
+      "codeComment": "var(--docs-color-code-comment)",
+      "codeConstant": "var(--docs-color-code-constant)",
+      "codeFunction": "var(--docs-color-code-function)",
+      "codeKeyword": "var(--docs-color-code-keyword)",
+      "codeParameter": "var(--docs-color-code-parameter)",
+      "codePunctuation": "var(--docs-color-code-punctuation)",
+      "codeString": "var(--docs-color-code-string)",
+      "codeStringExpression": "var(--docs-color-code-string-expression)",
       "drawer": "var(--docs-color-drawer)",
       "fg": "var(--docs-color-fg)",
       "fgMuted": "var(--docs-color-fg-muted)",
@@ -1043,7 +1051,8 @@ export const values = {
       "300": "#80CDFF",
       "400": "#33AFFF",
       "500": "#009BFF",
-      "700": "#0088DF"
+      "700": "#0088DF",
+      "800": "#005CC5"
     },
     "border": {
       "brand": "#00B740",
@@ -1139,7 +1148,8 @@ export const values = {
       "300": "#FF9899",
       "400": "#FF5F5F",
       "500": "#FF3133",
-      "700": "#EC1212"
+      "700": "#EC1212",
+      "800": "#B31D28"
     },
     "status": {
       "error": "#FF3133",
@@ -1395,6 +1405,14 @@ export const values = {
       "accentSubtle": "#F2FBF5",
       "bg": "#F5F5F5",
       "border": "#E6E6E6",
+      "codeComment": "#4D4D4D",
+      "codeConstant": "#005CC5",
+      "codeFunction": "#55331D",
+      "codeKeyword": "#B31D28",
+      "codeParameter": "#1A1A1A",
+      "codePunctuation": "#1A1A1A",
+      "codeString": "#006600",
+      "codeStringExpression": "#006600",
       "drawer": "#F5F5F5",
       "fg": "#1A1A1A",
       "fgMuted": "#4D4D4D",
@@ -2989,7 +3007,8 @@ export const values = {
         "300": "#80CDFF",
         "400": "#33AFFF",
         "500": "#009BFF",
-        "700": "#0088DF"
+        "700": "#0088DF",
+        "800": "#005CC5"
       },
       "green": {
         "50": "#F2FBF5",
@@ -3054,7 +3073,8 @@ export const values = {
         "300": "#FF9899",
         "400": "#FF5F5F",
         "500": "#FF3133",
-        "700": "#EC1212"
+        "700": "#EC1212",
+        "800": "#B31D28"
       },
       "white": {
         "1000": "#FFFFFF",
@@ -4853,6 +4873,14 @@ export const values = {
         "accentSubtle": "#F2FBF5",
         "bg": "#F5F5F5",
         "border": "#E6E6E6",
+        "codeComment": "#4D4D4D",
+        "codeConstant": "#005CC5",
+        "codeFunction": "#55331D",
+        "codeKeyword": "#B31D28",
+        "codeParameter": "#1A1A1A",
+        "codePunctuation": "#1A1A1A",
+        "codeString": "#006600",
+        "codeStringExpression": "#006600",
         "drawer": "#F5F5F5",
         "fg": "#1A1A1A",
         "fgMuted": "#4D4D4D",

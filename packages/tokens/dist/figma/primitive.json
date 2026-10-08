@@ -72,6 +72,18 @@
             "figmaPath": "color/blue/700"
           }
         }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#005CC5",
+        "$description": "文档站跟进新登记的原始蓝，不是旧仓库取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的常量色（docs.color.code-constant）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：常量与组件名是 #005CC5，对叮咚代码底 #E6E6E6（docs.color.surface-muted）是 5.04:1，达到正文文字要求的 4.5:1；叮咚现有的蓝（最深的 blue.700 #0088DF）只有约 2.9:1，原始色里没有达标的蓝，所以照 HeroUI 原值登记。按取值插在 blue.700 之后（更深）；与 blue.700 色差 ΔE2000 = 16.62，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-constant 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·800",
+            "provisional": true,
+            "figmaPath": "color/blue/800"
+          }
+        }
       }
     },
     "green": {
@@ -674,6 +686,18 @@
             "label": "红·700",
             "provisional": true,
             "figmaPath": "color/red/700"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#B31D28",
+        "$description": "文档站跟进新登记的原始红，不是旧仓库取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的关键字色（docs.color.code-keyword）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：关键字是 #D73A49，落在叮咚代码底 #E6E6E6（docs.color.surface-muted）上只有 3.67:1，不到正文文字要求的 4.5:1；叮咚现有的红（最深的 red.700 #EC1212）也只有约 3.6:1，原始色里没有达标的红。取同一 Primer 色板深一档的 #B31D28，对 #E6E6E6 是 5.39:1。按取值插在 red.700 之后（更深）；与 red.700 色差 ΔE2000 = 13.11、与 HeroUI 的 #D73A49 色差 10.45，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-keyword 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·800",
+            "provisional": true,
+            "figmaPath": "color/red/800"
           }
         }
       }
