@@ -360,7 +360,7 @@ describe('中文字号降一级：只缩小汉字（跟进计划 F3）', () => {
       '扩展 B 及以后（第二、第三辅助平面）': [0x20000, 0x2a6df, 0x30000],
       '兼容汉字': [0xf900, 0xfaff],
       '中文标点（CJK 符号与标点）': [0x3000, ...[...'、。「」『』【】《》〈〉〔〕'].map((c) => c.codePointAt(0)!)],
-      '全角字符': [...'，：；！？（）～￥'].map((c) => c.codePointAt(0)!),
+      '全角字符': [...'，：；！？（）～￥＠Ａｚ０｟｠￠￡￦'].map((c) => c.codePointAt(0)!),
       '竖排形式、CJK 兼容形式': [0xfe10, 0xfe19, 0xfe30, 0xfe4f],
     }
     for (const [what, codePoints] of Object.entries(inside)) {
@@ -373,11 +373,17 @@ describe('中文字号降一级：只缩小汉字（跟进计划 F3）', () => {
       '破折号、省略号': [0x2014, 0x2026],
       '间隔号、乘号': [0xb7, 0xd7],
       '日文假名': [0x3042, 0x30a2],
+      // F3 评审 Minor 2：半角及全角形式（U+FF00–FFEF）里还有半角 CJK 标点（U+FF61–FF64）、半角片假名（U+FF65–FF9F）、半角韩文字母（U+FFA0–FFDC），
+      // 它们不是全角字符，不该换成苹方并缩小。区段收窄为 U+FF00-FF60（全角 ASCII 与全角括号）与 U+FFE0-FFEF（全角符号如 ￥ 与半角符号）
+      '半角 CJK 标点': [0xff61, 0xff64],
+      '半角片假名': [0xff65, 0xff71, 0xff9f],
+      '半角韩文字母': [0xffa0, 0xffa1, 0xffdc],
     }
     for (const [what, codePoints] of Object.entries(outside)) {
       for (const codePoint of codePoints) expect(covers(codePoint), `${what}：U+${codePoint.toString(16).toUpperCase()} 不该在别名里`).toBe(false)
     }
     expect(token?.description ?? '', '说明写明不含中英共用标点的取舍').toContain('2014')
+    expect(token?.description ?? '', '说明写明不含半角片假名、半角韩文与半角 CJK 标点（F3 评审 Minor 2）').toMatch(/半角片假名.*半角韩文|半角韩文.*半角片假名/)
   })
 
   it('本机中文字体名 docs.font.cjk-local.<字重>：三档字重，名字是可以给 local() 用的 PostScript 名与全名（不是家族名）；苹方排最前', () => {

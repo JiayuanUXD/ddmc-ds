@@ -1463,7 +1463,7 @@ export const values = {
         "tableHead": "12px",
         "toc": "11px"
       },
-      "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FFEF, U+20000-3FFFF"
+      "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
     },
     "headerRowHeight": "60px",
     "overviewCardMinWidth": "200px",
@@ -4921,7 +4921,7 @@ export const values = {
           "tableHead": "12px",
           "toc": "11px"
         },
-        "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FFEF, U+20000-3FFFF"
+        "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
       },
       "headerRowHeight": "60px",
       "overviewCardMinWidth": "200px",
