@@ -1,0 +1,52 @@
+// 带锚点链接的标题（跟进计划 F4、D3；补充说明裁定 2）：二、三级标题悬停或聚焦时显示一个 # 链接（lucide 的 hash 图标，F2 起的图标约定，
+// 见 icons/DocsIcon.tsx），是真实的 <a href="#id">，可访问名称「链接到本节：<标题文字>」，键盘 Tab 可达。点它与点本页目录一样：
+// 链接带 data-docs-hash-link，外壳（Shell）拦下来用路由把 hash 写进地址（replace），滚动交给 useHashScroll。
+// 链接放在标题里（标题后面的兄弟元素不变，正文里「#api-props + 表格」这类相邻关系照旧）；图标没有文字，标题的 textContent（本页目录、
+// 搜索用它）不带 #。标题自己的可访问名称用 aria-label 定为标题文字——不然读屏会把链接的名称也算进标题，读成「参数 链接到本节：参数」。
+// 显示与隐藏写在样式表里（styles/prose.css 的 .docs-heading-anchor）。
+//
+// React 写的各节标题用 <DocsHeading>；指南（MDX）经 pages/guides/guide-components.tsx 把 h2、h3 换成它；组件页使用规则是 marked 渲染的
+// HTML，由 pages/components/RulesProse.tsx 用 portal 把 <HeadingAnchor> 放进去。
+import { Hash } from 'lucide-react'
+import { isValidElement } from 'react'
+import type { ReactNode } from 'react'
+import { DocsIcon } from '../icons/DocsIcon.js'
+import { headingSlug } from './heading-slug.js'
+
+/** React 节点里的文字（与渲染出来的 textContent 一致）：字符串、数字按顺序拼起来，元素取它的 children */
+export function nodeText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(nodeText).join('')
+  if (isValidElement<{ children?: ReactNode }>(node)) return nodeText(node.props.children)
+  return ''
+}
+
+export const anchorLabel = (text: string) => `链接到本节：${text}`
+
+export function HeadingAnchor({ id, text }: { id: string; text: string }) {
+  return (
+    <a className="docs-heading-anchor" href={`#${id}`} aria-label={anchorLabel(text)} data-docs-hash-link="">
+      <DocsIcon icon={Hash} size={16} />
+    </a>
+  )
+}
+
+export interface DocsHeadingProps {
+  level: 2 | 3 | 4
+  /** 不给就按标题文字算（headingSlug）。同一页里可能重名的标题要自己给 id */
+  id?: string
+  className?: string
+  children?: ReactNode
+}
+
+export function DocsHeading({ level, id, className, children }: DocsHeadingProps) {
+  const Tag = `h${level}` as const
+  const text = nodeText(children).trim()
+  const headingId = id ?? headingSlug(text)
+  return (
+    <Tag id={headingId} className={className} aria-label={text}>
+      {children}
+      <HeadingAnchor id={headingId} text={text} />
+    </Tag>
+  )
+}

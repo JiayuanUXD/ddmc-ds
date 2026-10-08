@@ -168,6 +168,28 @@
   scroll-margin-top: var(--docs-top-nav-height);
 }
 
+/* 标题的 # 锚点链接（跟进计划 F4，补充说明裁定 2；组件见 layout/DocsHeading.tsx）：跟在标题文字后面，平时透明——仍然在 Tab 顺序里，
+ * 悬停标题或链接拿到焦点时显示（opacity 回到初始值，即完全不透明）。颜色与本页目录标题一样是次级色，悬停变正文色；
+ * 指南与使用规则的正文里链接是品牌绿（styles/prose.css 的 .docs-prose a），所以每条规则都带一个 .docs-prose 的写法压过它 */
+.docs-heading-anchor,
+.docs-prose .docs-heading-anchor {
+  display: inline-flex;
+  margin-left: var(--space-8);
+  vertical-align: middle;
+  color: var(--docs-color-fg-muted);
+  opacity: 0;
+}
+
+:hover > .docs-heading-anchor,
+.docs-heading-anchor:focus {
+  opacity: initial;
+}
+
+.docs-heading-anchor:hover,
+.docs-prose .docs-heading-anchor:hover {
+  color: var(--docs-color-fg);
+}
+
 /* 本页目录：HeroUI 实测宽 240、内边距 24/16/8；条目内边距 6/8/6/12，下一级左内边距 24 */
 .docs-toc {
   position: sticky;

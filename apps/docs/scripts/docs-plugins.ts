@@ -3,6 +3,7 @@
 import mdx from '@mdx-js/rollup'
 import remarkGfm from 'remark-gfm'
 import type { PluginOption } from 'vite'
+import { createSlugger } from '../src/layout/heading-slug.js'
 import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
 import { guidesPlugin } from './guides-plugin.js'
@@ -16,6 +17,8 @@ interface HastNode {
   tagName?: string
   properties?: Record<string, unknown>
   children?: HastNode[]
+  /** 文字节点的内容 */
+  value?: string
 }
 
 /** 指南里的表格套一层横向滚动容器（评审复查，裁决 P35）：表格比正文列还宽时在容器里滚动，不撑宽整页。与使用规则
@@ -34,6 +37,33 @@ function rehypeScrollableTables() {
 }
 
 /** 指南（docs/guides 下的 .md 与 .mdx）编译成 React 组件。单独导出：test/guides.test.ts 用它单独做一次真实的生产构建。 */
+/** 节点里的文字（文字节点与行内代码等子元素里的文字，按顺序拼起来）：与浏览器里标题的 textContent 一致 */
+function hastText(node: HastNode): string {
+  if (node.type === 'text') return node.value ?? ''
+  return (node.children ?? []).map(hastText).join('')
+}
+
+/** 指南的二、三级标题在构建期按标题文字写 id（跟进计划 F4，补充说明裁定 3）：与运行时补 id（src/layout/heading-ids.ts）用同一个
+ * createSlugger，重名的加 -2、-3；作者自己写了 id 的不改，补出来的也不撞它。这样指南的锚点不依赖本页目录是否显示（1280 以下没有目录）、
+ * 不依赖标题的位置，改了别的小节也不变 */
+export function rehypeHeadingIds() {
+  return (tree: HastNode): void => {
+    const taken = new Set<string>()
+    const headings: HastNode[] = []
+    const walk = (node: HastNode): void => {
+      if (node.type === 'element') {
+        const id = node.properties?.id
+        if (typeof id === 'string' && id !== '') taken.add(id)
+        else if (node.tagName === 'h2' || node.tagName === 'h3') headings.push(node)
+      }
+      node.children?.forEach(walk)
+    }
+    walk(tree)
+    const slug = createSlugger((id) => taken.has(id))
+    for (const heading of headings) heading.properties = { ...heading.properties, id: slug(hastText(heading)) }
+  }
+}
+
 export function guidesMdxPlugins(): PluginOption[] {
   return [
     // 要排在 React 插件前面（enforce: 'pre'）。
@@ -41,8 +71,8 @@ export function guidesMdxPlugins(): PluginOption[] {
     // 不会被当成 JSX 或表达式；`include` 限定在 docs/guides，别处的 .md（各组件的 rules.md 按 ?raw 读原文）不受影响。
     // remark-gfm：MDX 默认不带 GFM，没有它管道表格会变成一行行带竖线的文字（figma-writeback.md 与新指南里的表格都受影响，
     // 实测），任务列表（figma-writeback.md 的验证清单）、删除线、裸网址也一并认。
-    // rehypeScrollableTables：表格套一层横向滚动容器，见上面的说明。
-    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx'], remarkPlugins: [remarkGfm], rehypePlugins: [rehypeScrollableTables] }) },
+    // rehypeHeadingIds：二、三级标题按标题文字写 id（锚点，跟进计划 F4）；rehypeScrollableTables：表格套一层横向滚动容器，见上面的说明。
+    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx'], remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds, rehypeScrollableTables] }) },
     // MDX 编译出来的指南会 `import 'react/jsx-runtime'`，而 docs/guides 在仓库根，往上找不到 react（只有 apps/docs 装了它）：
     // 生产构建里 Rolldown 报「failed to resolve import "react/jsx-runtime"」；开发服务器与测试靠预打包的依赖按名字命中，
     // 所以一直没暴露。dedupe 让 react 一律从文档站自己的项目根解析。

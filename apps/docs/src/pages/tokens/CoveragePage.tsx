@@ -9,6 +9,7 @@
 // 任务 7 需求 7：覆盖页读取夹具 coverage.json）。
 import type { CoverageCategory, CoverageReport, Decision } from '../../data/coverage.js'
 import { CATEGORY_LABELS, groupLabel } from '../../data/coverage.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 
 function ratioText(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`
@@ -17,7 +18,7 @@ function ratioText(ratio: number): string {
 function TotalStat({ report }: { report: CoverageReport }) {
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">总覆盖率</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">总覆盖率</DocsHeading>
       <p className="type-standard-14 docs-fg-muted">
         普查目录 {report.census} · 生成于 {report.generatedAt}
       </p>
@@ -42,7 +43,7 @@ function TierBreakdown({ report }: { report: CoverageReport }) {
   ]
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">按层级（归属）</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">按层级（归属）</DocsHeading>
       <ul className="flex flex-wrap gap-16">
         {rows.map((r) => (
           <li key={r.label} className="flex flex-col gap-2">
@@ -66,7 +67,7 @@ function TierBreakdown({ report }: { report: CoverageReport }) {
 function ScopeCaveat() {
   return (
     <section className="flex flex-col gap-8 rounded-8 docs-bg-muted p-12">
-      <h2 className="type-header-18 docs-fg">数据范围说明</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">数据范围说明</DocsHeading>
       <p className="type-standard-12 docs-fg-muted">
         本报告基于<strong className="docs-fg">代理普查</strong>：阶段 0 的 Figma REST 普查依赖的个人访问令牌至今未到位，
         数据来源为 Figma 设计上下文导出与旧仓库 <code>~/App/ddds</code> 的组件/楼层源码。
@@ -88,7 +89,7 @@ function ScopeCaveat() {
 function CountingCaveat() {
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">计数口径</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">计数口径</DocsHeading>
       <ul className="flex flex-col gap-6">
         <li className="type-standard-12 docs-fg-muted">
           <strong className="docs-fg">计数颗粒度</strong>：出现次数按「代码位置」计——设计上下文遇到复用的组件/楼层结构时同一处只记一次，
@@ -111,7 +112,7 @@ function CategoryTable({ report }: { report: CoverageReport }) {
   const categories = Object.keys(CATEGORY_LABELS) as CoverageCategory[]
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">分类覆盖率</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">分类覆盖率</DocsHeading>
       <div className="flex flex-col">
         {categories.map((category) => {
           const stat = report.byCategory[category]
@@ -133,7 +134,7 @@ function UncoveredValues({ report }: { report: CoverageReport }) {
   const uncovered = report.values.filter((v) => v.status === 'uncovered').sort((a, b) => b.count - a.count)
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">未覆盖取值</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">未覆盖取值</DocsHeading>
       {uncovered.length === 0 ? (
         <p className="type-standard-14 docs-fg-muted">没有未覆盖的取值。</p>
       ) : (
@@ -164,7 +165,7 @@ function UncoveredValues({ report }: { report: CoverageReport }) {
 function AcceptedExceptions({ exceptions }: { exceptions: Decision[] }) {
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="type-header-18 docs-fg">已登记例外</h2>
+      <DocsHeading level={2} className="type-header-18 docs-fg">已登记例外</DocsHeading>
       {exceptions.length === 0 ? (
         <p className="type-standard-14 docs-fg-muted">没有已登记的例外。</p>
       ) : (

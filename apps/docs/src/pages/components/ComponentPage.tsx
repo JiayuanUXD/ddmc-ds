@@ -10,11 +10,13 @@ import type { ZodRawShape } from 'zod'
 import { loadBlockUsage, loadContractDetail, loadDemoSources, loadDemos, loadRulesMd } from '../../data/component-loaders.js'
 import { findContract, isTemplateContract } from '../../data/contracts.js'
 import type { NavIndexEntry } from '../../data/contracts.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { ApiSection } from './ApiSection.js'
 import { ComponentHeader } from './ComponentHeader.js'
 import { ExampleCard } from './ExampleCard.js'
 import { IconGallery } from './IconGallery.js'
 import { renderRulesMarkdown } from './rules-markdown.js'
+import { RulesProse } from './RulesProse.js'
 import { TokensTable } from './TokensTable.js'
 import { UsageSection } from './UsageSection.js'
 
@@ -99,23 +101,23 @@ export function ComponentPage({ load = loadComponentDetail }: { load?: Component
       ) : (
         <>
           <section className="docs-section">
-            <h2 id="usage" className="docs-text-h2 docs-fg">
+            <DocsHeading level={2} id="usage" className="docs-text-h2 docs-fg">
               用法
-            </h2>
+            </DocsHeading>
             <UsageSection nav={nav} firstDemo={detail.demos[0]} isTemplate={isTemplate} usage={detail.usage} />
           </section>
           <section className="docs-section">
-            <h2 id="examples" className="docs-text-h2 docs-fg">
+            <DocsHeading level={2} id="examples" className="docs-text-h2 docs-fg">
               示例
-            </h2>
+            </DocsHeading>
             {detail.demos.length === 0 ? (
               <p className="docs-text-body docs-fg-muted">该组件暂无示例。</p>
             ) : (
               detail.demos.map((demo) => (
                 <div key={demo.name}>
-                  <h3 id={`example-${demo.name}`} className="docs-text-h3 docs-fg">
+                  <DocsHeading level={3} id={`example-${demo.name}`} className="docs-text-h3 docs-fg">
                     {demo.label}
-                  </h3>
+                  </DocsHeading>
                   <ExampleCard contractName={nav.name} demo={demo} code={detail.demoSources[demo.name] ?? ''} isTemplate={isTemplate} />
                 </div>
               ))
@@ -123,23 +125,23 @@ export function ComponentPage({ load = loadComponentDetail }: { load?: Component
           </section>
           {nav.name === 'Icon' && (
             <section className="docs-section">
-              <h2 id="icon-gallery" className="docs-text-h2 docs-fg">
+              <DocsHeading level={2} id="icon-gallery" className="docs-text-h2 docs-fg">
                 全部图标
-              </h2>
+              </DocsHeading>
               <IconGallery />
             </section>
           )}
           <section className="docs-section">
-            <h2 id="rules" className="docs-text-h2 docs-fg">
+            <DocsHeading level={2} id="rules" className="docs-text-h2 docs-fg">
               使用规则
-            </h2>
-            {rulesHtml ? <div className="docs-prose" dangerouslySetInnerHTML={{ __html: rulesHtml }} /> : <p className="docs-text-body docs-fg-muted">该组件暂无使用规则文档。</p>}
+            </DocsHeading>
+            {rulesHtml ? <RulesProse html={rulesHtml} /> : <p className="docs-text-body docs-fg-muted">该组件暂无使用规则文档。</p>}
           </section>
           <ApiSection contract={detail.contract} />
           <section className="docs-section">
-            <h2 id="tokens" className="docs-text-h2 docs-fg">
+            <DocsHeading level={2} id="tokens" className="docs-text-h2 docs-fg">
               设计变量
-            </h2>
+            </DocsHeading>
             <TokensTable contractName={nav.name} />
           </section>
         </>

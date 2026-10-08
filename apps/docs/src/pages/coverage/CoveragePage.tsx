@@ -8,6 +8,7 @@
 // 颜色只用 docs-* 类（文档站方案 §4，test/docs-color-classes.test.ts 守着）：语义颜色类在深色外壳里不会变色。
 // 同步进文档站分支时按任务 2 的映射改过；一级标题与导语同别的栏目（docs-text-h1、docs-page-lead）。
 import { CATEGORY_LABELS, acceptedExceptions, groupLabel, latestCoverage } from '../../data/coverage.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 
 function percent(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`
@@ -52,7 +53,7 @@ export function CoveragePage() {
       </div>
 
       <section className="flex flex-col gap-8">
-        <h2 className="type-header-18 docs-fg">总体</h2>
+        <DocsHeading level={2} className="type-header-18 docs-fg">总体</DocsHeading>
         <p className="type-header-28 docs-fg-accent" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {percent(report.total.ratio)}
         </p>
@@ -63,7 +64,7 @@ export function CoveragePage() {
       </section>
 
       <section className="flex flex-col gap-8">
-        <h2 className="type-header-18 docs-fg">按「凭什么覆盖」拆分</h2>
+        <DocsHeading level={2} className="type-header-18 docs-fg">按「凭什么覆盖」拆分</DocsHeading>
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b docs-border">
@@ -93,7 +94,7 @@ export function CoveragePage() {
       </section>
 
       <section className="flex flex-col gap-8">
-        <h2 className="type-header-18 docs-fg">按类别</h2>
+        <DocsHeading level={2} className="type-header-18 docs-fg">按类别</DocsHeading>
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b docs-border">
@@ -112,7 +113,8 @@ export function CoveragePage() {
       </section>
 
       <section className="flex flex-col gap-8">
-        <h2 className="type-header-18 docs-fg">未覆盖取值（{uncovered.length}）</h2>
+        {/* 标题里带条数，id 不按文字算（条数一变 id 就变，深链接失效）：写死成不带条数的 slug（跟进计划 F4） */}
+        <DocsHeading level={2} id="未覆盖取值" className="type-header-18 docs-fg">未覆盖取值（{uncovered.length}）</DocsHeading>
         {uncovered.length === 0 ? (
           <p className="type-standard-14 docs-fg-muted">没有未覆盖的取值。</p>
         ) : (
@@ -132,7 +134,7 @@ export function CoveragePage() {
       </section>
 
       <section className="flex flex-col gap-8">
-        <h2 className="type-header-18 docs-fg">已登记例外（{exceptional.length}）</h2>
+        <DocsHeading level={2} id="已登记例外" className="type-header-18 docs-fg">已登记例外（{exceptional.length}）</DocsHeading>
         {exceptional.length === 0 ? (
           <p className="type-standard-14 docs-fg-muted">没有落在例外上的取值。</p>
         ) : (

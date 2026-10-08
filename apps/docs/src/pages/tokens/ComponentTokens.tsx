@@ -9,6 +9,7 @@ import { Link } from 'react-router'
 import type { ComponentTokenGroup } from '../../data/component-tokens.js'
 import { componentTokenGroups } from '../../data/component-tokens.js'
 import type { TokenEntry, TypographyValue } from '../../data/tokens.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { ShadowSwatch } from './ShadowSwatch.js'
 import { TokenRow } from './TokenRow.js'
 
@@ -59,11 +60,11 @@ function ComponentGroup({ group }: { group: ComponentTokenGroup }) {
   return (
     <section>
       <div className="mb-16 flex flex-wrap items-center gap-8">
-        <h2 className="type-header-18 docs-fg">
+        <DocsHeading level={2} className="type-header-18 docs-fg">
           {group.kebabName}
           {group.chineseLabel && <span className="docs-fg-muted">（{group.chineseLabel}）</span>}
           {group.plannedComponent && <span className="docs-fg-muted">（规划为 {group.plannedComponent.name}）</span>}
-        </h2>
+        </DocsHeading>
         {group.contractName ? <MigratedBadge /> : <PendingBadge plannedComponent={group.plannedComponent} />}
         {group.contractName && (
           <Link className="type-standard-12 docs-fg-accent" to={`/components/${group.contractName}`}>

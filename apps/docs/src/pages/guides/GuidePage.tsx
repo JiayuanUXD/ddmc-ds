@@ -3,17 +3,19 @@
 // 换指南时，第一次渲染里新的 slug 配着上一篇的结果，slug 对不上就当作还没加载——不能靠 effect 里「先清空」，
 // effect 在那次渲染提交之后才跑，那一帧里上一篇的正文已经挂在新指南的地址下面了。
 // 加载失败（网络错误、部署新旧版本不一致导致按需文件不存在）显示「加载失败」，不停在「加载中…」。
+// 正文里的链接、二三级标题换成 guide-components.tsx 里的实现（跟进计划 F4）：站内链接走路由，标题带 # 锚点链接。
 import { useEffect, useState } from 'react'
-import type { ComponentType } from 'react'
 import { useParams } from 'react-router'
 import { allGuides, loadGuide } from '../../data/guides.js'
+import type { GuideContent } from '../../data/guides.js'
+import { GUIDE_COMPONENTS } from './guide-components.js'
 
-export type GuideLoader = (slug: string) => Promise<ComponentType | undefined>
+export type GuideLoader = (slug: string) => Promise<GuideContent | undefined>
 
 interface LoadState {
   slug: string
   /** 编译好的指南正文；没有这篇（列表里有、文件对不上）是 null */
-  content?: ComponentType | null
+  content?: GuideContent | null
   failed?: boolean
 }
 
@@ -54,7 +56,7 @@ export function GuidePage({ load = loadGuide }: { load?: GuideLoader } = {}) {
   if (!Content) return <p className="docs-text-body docs-fg-muted">加载中…</p>
   return (
     <article className="docs-prose">
-      <Content />
+      <Content components={GUIDE_COMPONENTS} />
     </article>
   )
 }
