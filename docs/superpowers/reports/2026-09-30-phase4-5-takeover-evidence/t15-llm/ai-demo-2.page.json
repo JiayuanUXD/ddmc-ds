@@ -2,13 +2,13 @@
   "$schema": "../../../packages/page/schema/page.schema.json",
   "dsVersion": "0.1.0",
   "id": "ai-demo-2",
-  "title": "搜索结果",
+  "title": "搜索结果页",
   "template": {
     "type": "secondary",
     "props": {
       "header": "standard",
       "title": "搜索结果",
-      "showCart": true,
+      "showCart": false,
       "showShare": false
     }
   },
@@ -16,51 +16,55 @@
     "content": [
       {
         "id": "searchHeader",
-        "type": "HomeHeader",
+        "type": "CategoryHeader",
         "props": {
-          "address": "张建创业工坊",
-          "site": "唐镇站",
-          "hotword": "白萝卜",
-          "showAi": true
+          "searchPlaceholder": "白萝卜",
+          "selectedId": "sales",
+          "categories": [
+            {
+              "id": "comprehensive",
+              "label": "综合"
+            },
+            {
+              "id": "sales",
+              "label": "销量"
+            },
+            {
+              "id": "price",
+              "label": "价格"
+            },
+            {
+              "id": "fresh",
+              "label": "新品"
+            }
+          ]
         },
         "on": {
-          "addressPress": [
+          "searchPress": [
             {
-              "action": "toast",
-              "text": "切换收货地址"
+              "action": "navigate",
+              "to": "搜索页"
             }
           ],
-          "search": [
+          "categorySelect": [
             {
-              "action": "toast",
-              "text": "正在搜索"
-            }
-          ],
-          "scan": [
-            {
-              "action": "toast",
-              "text": "扫一扫"
-            }
-          ],
-          "aiPress": [
-            {
-              "action": "toast",
-              "text": "叮咚 AI 助手"
+              "action": "navigate",
+              "to": "搜索结果页"
             }
           ]
         }
       },
       {
-        "id": "productWaterfall",
+        "id": "searchResultWaterfall",
         "type": "ProductWaterfall",
         "props": {
           "products": [
             {
-              "id": "sp-1",
-              "title": "上海崇明本地茼蒿 200g",
-              "price": "6.90",
-              "unit": "/份",
-              "benefitPoint": "新鲜采摘｜无农残认证",
+              "id": "p1",
+              "title": "叮咚自产 鲜嫩茼蒿 300g",
+              "price": "5.90",
+              "unit": "/把",
+              "benefitPoint": "叮咚基地｜当日采摘",
               "image": {
                 "$asset": "goods/信息流商品图/1.png"
               },
@@ -70,10 +74,10 @@
                   "text": "今日达"
                 }
               ],
-              "orderCount": "2.1万人已下单"
+              "orderCount": "3.2万人已下单"
             },
             {
-              "id": "sp-2",
+              "id": "p2",
               "title": "乳山 鲜活带壳生蚝 6只",
               "price": "29.90",
               "unit": "/盒",
@@ -87,33 +91,33 @@
                   "text": "近14天低价"
                 }
               ],
-              "originPrice": "35.00",
-              "orderCount": "1.8万人已下单"
+              "orderCount": "2.8万人已下单"
             },
             {
-              "id": "sp-3",
-              "title": "智利车厘子 1kg 精装礼盒",
-              "price": "89.00",
+              "id": "p3",
+              "title": "智利车厘子 JJ级 500g/盒",
+              "price": "59.90",
               "unit": "/盒",
+              "originPrice": "79.90",
               "benefitPoint": "空运直达｜脆甜多汁",
               "image": {
                 "$asset": "goods/紫/车厘子01.png"
               },
               "mktTags": [
                 {
-                  "type": "green-card-cashback",
-                  "text": "绿卡返现"
+                  "type": "save",
+                  "text": "省20元"
                 }
               ],
-              "originPrice": "119.00",
-              "orderCount": "1.2万人已下单"
+              "orderCount": "1.9万人已下单",
+              "star": true
             },
             {
-              "id": "sp-4",
-              "title": "良芯匠人 老面白馒头 6只",
+              "id": "p4",
+              "title": "良芯匠人 白馒头 480g",
               "price": "8.90",
               "unit": "/袋",
-              "benefitPoint": "叮咚自有品牌｜当日现蒸",
+              "benefitPoint": "自有品牌｜现蒸工艺",
               "image": {
                 "$asset": "goods/自有品牌/良芯匠人/01.png"
               },
@@ -123,90 +127,56 @@
                   "text": "今日达"
                 }
               ],
-              "orderCount": "9800人已下单"
+              "orderCount": "1.2万人已下单"
             },
             {
-              "id": "sp-5",
-              "title": "蔡长青 手工蛋饺 260g",
-              "price": "15.80",
-              "unit": "/盒",
-              "benefitPoint": "手工现做｜火锅好搭档",
-              "image": {
-                "$asset": "goods/自有品牌/蔡长青/01.png"
-              },
-              "mktTags": [
-                {
-                  "type": "save",
-                  "text": "省3元"
-                }
-              ],
-              "originPrice": "18.80",
-              "orderCount": "7600人已下单"
-            },
-            {
-              "id": "sp-6",
-              "title": "叮咚好食光 鸡胸肉蔬菜沙拉 220g",
-              "price": "19.90",
-              "unit": "/份",
-              "benefitPoint": "低脂轻食｜开盒即食",
-              "image": {
-                "$asset": "goods/自有品牌/叮咚好食光/01.png"
-              },
-              "mktTags": [
-                {
-                  "type": "blue",
-                  "text": "低脂"
-                }
-              ],
-              "orderCount": "5400人已下单"
-            },
-            {
-              "id": "sp-7",
-              "title": "宝妈严选 儿童高钙奶酪条 100g",
-              "price": "25.90",
-              "unit": "/盒",
-              "benefitPoint": "高钙配方｜独立小包装",
-              "image": {
-                "$asset": "goods/宝妈严选/01.png"
-              },
-              "mktTags": [
-                {
-                  "type": "orange",
-                  "text": "宝妈严选"
-                }
-              ],
-              "orderCount": "3200人已下单"
-            },
-            {
-              "id": "sp-8",
-              "title": "元气森林 0糖0脂气泡水 480ml",
-              "price": "4.50",
+              "id": "p5",
+              "title": "元气森林 白桃味气泡水 480ml",
+              "price": "5.50",
               "unit": "/瓶",
-              "benefitPoint": "0蔗糖｜清爽解腻",
+              "originPrice": "6.50",
+              "benefitPoint": "0糖0脂0卡",
               "image": {
                 "$asset": "cart/product-yuanqi.png"
               },
               "mktTags": [
                 {
-                  "type": "pink",
-                  "text": "爆款"
+                  "type": "frenzy-price",
+                  "text": "疯抢专享价"
                 }
               ],
-              "orderCount": "2100人已下单"
+              "orderCount": "9800人已下单"
+            },
+            {
+              "id": "p6",
+              "title": "蔡长青 手工蛋饺 240g",
+              "price": "19.90",
+              "unit": "/盒",
+              "benefitPoint": "手工现做｜鲜香嫩滑",
+              "image": {
+                "$asset": "goods/自有品牌/蔡长青/01.png"
+              },
+              "mktTags": [
+                {
+                  "type": "discount",
+                  "text": "2件9折"
+                }
+              ],
+              "orderCount": "7600人已下单"
             }
           ]
         },
         "on": {
           "cardPress": [
             {
-              "action": "toast",
-              "text": "查看商品详情"
+              "action": "navigate",
+              "to": "product-detail"
             }
           ],
           "add": [
             {
-              "action": "toast",
-              "text": "已加入购物车"
+              "action": "navigate",
+              "to": "cart"
             }
           ]
         }

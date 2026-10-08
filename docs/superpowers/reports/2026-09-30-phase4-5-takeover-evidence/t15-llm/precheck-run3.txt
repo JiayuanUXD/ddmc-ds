@@ -1,0 +1,2 @@
+# 接手整修 B 重跑（提交 bd4b7bb）：DEEPSEEK_MODEL=deepseek-flash 经命令前缀的进程环境传入（沿用 T15 的模型裁定，见 models.txt），密钥来自工作树根 .env.local；本文件只记有/没有
+DEEPSEEK_API_KEY: 有 DEEPSEEK_MODEL: 有

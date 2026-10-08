@@ -20,6 +20,14 @@
         "props": {
           "status": "配送中",
           "detailText": "详细信息"
+        },
+        "on": {
+          "detailPress": [
+            {
+              "action": "navigate",
+              "to": "订单详细信息页"
+            }
+          ]
         }
       },
       {
@@ -28,8 +36,17 @@
         "props": {
           "state": "delivering",
           "statusTitle": "尽快送达（预计16:30前）",
-          "tip": "无法送货上门，骑手将在楼下与您联系",
-          "statusNote": "因特殊时期配送量大，送达时间可能略有延迟，敬请谅解"
+          "tip": "骑手正在赶来的路上，请保持电话畅通",
+          "compensationLabel": "超时补偿",
+          "statusNote": "因特殊时期配送量大，订单可能稍有延误，敬请谅解"
+        },
+        "on": {
+          "urgePress": [
+            {
+              "action": "navigate",
+              "to": "催单页"
+            }
+          ]
         }
       },
       {
@@ -38,6 +55,20 @@
         "props": {
           "riderName": "丁小咚",
           "unreadCount": 2
+        },
+        "on": {
+          "chatPress": [
+            {
+              "action": "navigate",
+              "to": "在线联系骑手"
+            }
+          ],
+          "callPress": [
+            {
+              "action": "navigate",
+              "to": "拨打电话"
+            }
+          ]
         }
       },
       {
@@ -47,49 +78,69 @@
           "rows": [
             {
               "label": "预约时间",
-              "value": "11月28日 16:00-17:00"
+              "value": "11月28日 16:00-16:30"
             },
             {
               "label": "收货地址",
               "value": "上海市浦东新区鑫智汇科技产业园2号楼6楼\n叮小咚 12388889999"
+            },
+            {
+              "label": "支付方式",
+              "value": "微信支付"
             }
           ]
         }
       },
       {
-        "id": "orderItem",
+        "id": "orderItemList",
         "type": "OrderItem",
         "props": {
           "items": [
             {
               "id": "oi1",
-              "title": "日日鲜 鲜鸡蛋 10枚",
+              "title": "叮咚自产 鲜嫩茼蒿 300g",
               "image": {
-                "$asset": "profile/order/product-thumb.png"
+                "$asset": "goods/信息流商品图/1.png"
               },
-              "unitPrice": "单价: ¥19.90/份",
-              "paidPrice": "实付￥19.90/份",
-              "quantityText": "数量: 1份",
+              "unitPrice": "单价: ¥5.90/把",
+              "paidPrice": "实付￥5.90/把",
+              "quantityText": "数量: 1把",
+              "showAddToCart": true
+            },
+            {
+              "id": "oi2",
+              "title": "乳山 鲜活带壳生蚝 6只",
+              "image": {
+                "$asset": "goods/信息流商品图/4.png"
+              },
+              "options": [
+                "处理方式: 清洗干净"
+              ],
+              "unitPrice": "单价: ¥29.90/盒",
+              "paidPrice": "实付￥29.90/盒",
+              "quantityText": "数量: 1盒",
+              "tip": "生蚝建议冷藏保存，尽快食用口感更佳",
+              "showAddToCart": true
+            },
+            {
+              "id": "oi3",
+              "title": "元气森林气泡水乳酸菌味 1瓶",
+              "image": {
+                "$asset": "cart/product-yuanqi.png"
+              },
+              "unitPrice": "单价: ¥5.50/瓶",
+              "paidPrice": "实付￥5.50/瓶",
+              "quantityText": "数量: 2瓶",
               "tags": [
+                {
+                  "text": "含1件清仓品",
+                  "tone": "discount"
+                },
                 {
                   "text": "安全溯源",
                   "tone": "marketing"
                 }
               ],
-              "showAddToCart": true
-            },
-            {
-              "id": "oi2",
-              "title": "海鲜捞汁（升级版本）500ml",
-              "image": {
-                "$asset": "cart/product-haoxian.png"
-              },
-              "options": [
-                "处理方式: 清洗干净"
-              ],
-              "unitPrice": "单价: ¥15.90/份",
-              "paidPrice": "实付￥15.90/份",
-              "quantityText": "数量: 1份",
               "hints": [
                 {
                   "tag": "称重退差价",
@@ -97,39 +148,17 @@
                 }
               ],
               "showAddToCart": true
-            },
-            {
-              "id": "oi3",
-              "title": "元气森林气泡水 乳酸菌味 1瓶",
-              "image": {
-                "$asset": "checkout/product-yuanqi-qipaoshui.png"
-              },
-              "unitPrice": "单价: ¥6.90/瓶",
-              "paidPrice": "实付￥13.80/份",
-              "quantityText": "数量: 2瓶",
-              "tip": "气泡水冷藏后口感更佳，开封后请尽快饮用",
-              "showAddToCart": true
-            },
-            {
-              "id": "oi4",
-              "title": "崇明小葱 200g",
-              "image": {
-                "$asset": "cart/product-xiaocong.png"
-              },
-              "unitPrice": "单价: ¥4.28/份",
-              "paidPrice": "实付￥4.28/份",
-              "quantityText": "数量: 1份",
-              "showAddToCart": true
             }
           ],
+          "moreText": "还有1种商品",
           "feeRows": [
             {
               "label": "商品金额",
-              "value": "¥49.60"
+              "value": "¥47.30"
             },
             {
               "label": "配送费",
-              "value": "¥5.00"
+              "value": "¥0.00"
             },
             {
               "label": "包装费",
@@ -137,12 +166,32 @@
             },
             {
               "label": "优惠券",
-              "value": "-¥10.00"
+              "value": "-¥5.00"
             },
             {
               "label": "实付金额",
-              "value": "¥45.60",
+              "value": "¥43.30",
               "highlight": true
+            }
+          ]
+        },
+        "on": {
+          "itemPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "addToCartPress": [
+            {
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "morePress": [
+            {
+              "action": "navigate",
+              "to": "订单商品清单页"
             }
           ]
         }
@@ -154,13 +203,14 @@
           "title": "叮咚鱼塘奖励",
           "highlight": "20g",
           "text": "饲料待领取"
-        }
-      },
-      {
-        "id": "orderAdSlot",
-        "type": "AdSlot",
-        "props": {
-          "alt": "广告"
+        },
+        "on": {
+          "press": [
+            {
+              "action": "navigate",
+              "to": "叮咚鱼塘"
+            }
+          ]
         }
       }
     ]

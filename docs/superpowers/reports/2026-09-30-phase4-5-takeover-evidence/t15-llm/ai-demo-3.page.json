@@ -12,27 +12,30 @@
       "showShare": false
     }
   },
+  "vars": {
+    "points": 1280
+  },
   "slots": {
     "content": [
       {
-        "id": "pointsBalance",
+        "id": "pointsSummary",
         "type": "ProfileBenefitBar",
         "props": {
           "items": [
             {
               "key": "points",
               "value": "1280",
-              "label": "我的积分"
+              "label": "积分余额"
+            },
+            {
+              "key": "signed",
+              "value": "3",
+              "label": "连续签到(天)"
             },
             {
               "key": "coupon",
-              "value": "3",
-              "label": "待用券"
-            },
-            {
-              "key": "balance",
-              "value": "0.00",
-              "label": "余额·充值(元)"
+              "value": "2",
+              "label": "兑换券"
             }
           ]
         }
@@ -41,103 +44,125 @@
         "id": "signInNotice",
         "type": "PageNotice",
         "props": {
-          "type": "white-button",
-          "text": "每日签到领积分，连续签到 7 天最高得 50 积分",
-          "actionText": "签到",
+          "type": "general",
+          "iconName": "Gift",
+          "text": "每日签到领 20 积分，连续签到 7 天再送 100 积分",
+          "actionText": "立即签到",
           "closable": false,
           "visible": true
         },
         "on": {
           "actionPress": [
             {
+              "action": "increment",
+              "var": "points",
+              "by": 20
+            },
+            {
               "action": "toast",
-              "text": "签到成功，积分 +5"
+              "text": "签到成功，积分 +20"
             }
           ]
         }
       },
       {
-        "id": "redeemWaterfall",
+        "id": "pointsGoods",
         "type": "ProductWaterfall",
         "props": {
           "products": [
             {
-              "id": "p1",
-              "title": "崇明鲜嫩茼蒿 300g",
-              "price": "500",
+              "id": "pg1",
+              "title": "良芯匠人 手撕白馒头 6只",
+              "price": "600",
               "unit": "积分",
-              "benefitPoint": "仅需500积分｜积分兑换专区",
-              "image": {
-                "$asset": "goods/信息流商品图/1.png"
-              },
-              "mktTags": [
-                {
-                  "type": "green",
-                  "text": "积分兑换"
-                }
-              ]
-            },
-            {
-              "id": "p2",
-              "title": "良芯匠人手工白馒头 4只",
-              "price": "800",
-              "unit": "积分",
-              "benefitPoint": "仅需800积分｜限量200份",
+              "benefitPoint": "积分兑换｜限量 200 份",
               "image": {
                 "$asset": "goods/自有品牌/良芯匠人/01.png"
               },
               "mktTags": [
                 {
-                  "type": "orange",
-                  "text": "限量"
+                  "type": "green",
+                  "text": "可兑换"
                 }
               ]
             },
             {
-              "id": "p3",
-              "title": "智利车厘子 500g",
-              "price": "3000",
+              "id": "pg2",
+              "title": "叮咚好食光 麻酱凉皮 380g",
+              "price": "800",
               "unit": "积分",
-              "benefitPoint": "仅需3000积分｜会员加赠",
+              "benefitPoint": "积分兑换｜自有品牌",
+              "image": {
+                "$asset": "goods/自有品牌/叮咚好食光/02.png"
+              },
+              "mktTags": [
+                {
+                  "type": "green",
+                  "text": "可兑换"
+                }
+              ]
+            },
+            {
+              "id": "pg3",
+              "title": "蔡长青 手工蛋饺 200g",
+              "price": "1200",
+              "unit": "积分",
+              "benefitPoint": "积分兑换｜冷链直达",
+              "image": {
+                "$asset": "goods/自有品牌/蔡长青/01.png"
+              },
+              "mktTags": [
+                {
+                  "type": "save",
+                  "text": "省800分"
+                }
+              ]
+            },
+            {
+              "id": "pg4",
+              "title": "智利车厘子 精选礼盒 500g",
+              "price": "2500",
+              "unit": "积分",
+              "benefitPoint": "积分兑换｜空运直达",
               "image": {
                 "$asset": "goods/紫/车厘子01.png"
               },
               "mktTags": [
                 {
-                  "type": "low-price",
-                  "text": "积分低价"
+                  "type": "green-card-cashback",
+                  "text": "兑后返 200 积分"
                 }
               ]
             },
             {
-              "id": "p4",
-              "title": "叮咚好食光轻食沙拉 1份",
-              "price": "1200",
+              "id": "pg5",
+              "title": "宝妈严选 儿童奶酪条 90g",
+              "price": "900",
               "unit": "积分",
-              "benefitPoint": "仅需1200积分｜当日现做",
+              "benefitPoint": "积分兑换｜宝妈优选",
               "image": {
-                "$asset": "goods/自有品牌/叮咚好食光/01.png"
+                "$asset": "goods/宝妈严选/01.png"
               },
               "mktTags": [
                 {
                   "type": "green",
-                  "text": "积分兑换"
+                  "text": "可兑换"
                 }
               ]
             },
             {
-              "id": "p5",
-              "title": "乳山鲜活带壳生蚝 6只",
-              "price": "1800",
+              "id": "pg6",
+              "title": "叮咚好食光 全麦三明治 1份",
+              "price": "700",
               "unit": "积分",
-              "benefitPoint": "仅需1800积分｜鲜活直达",
+              "benefitPoint": "积分兑换｜当日制作",
               "image": {
-                "$asset": "goods/信息流商品图/4.png"
+                "$asset": "goods/自有品牌/叮咚好食光/03.png"
               },
               "mktTags": [
                 {
-                  "type": "frenzy-price",
-                  "text": "疯抢专享价"
+                  "type": "green",
+                  "text": "可兑换"
                 }
               ]
             }
@@ -146,14 +171,8 @@
         "on": {
           "cardPress": [
             {
-              "action": "toast",
-              "text": "查看兑换商品详情"
-            }
-          ],
-          "add": [
-            {
-              "action": "toast",
-              "text": "已加入兑换清单"
+              "action": "navigate",
+              "to": "product-detail"
             }
           ]
         }
