@@ -97,6 +97,15 @@ describe('OrderActionBar 按「订单操作」10204:23480 与帧实例 25708:176
     expect([note.fontSize, note.lineHeight, note.fontWeight, note.color]).toEqual(['14px', '16px', '400', 'rgb(128, 128, 128)'])
   })
 
+  it('提示条 Notice 图标颜色用订单楼层自己的组件值 order-action-bar.tip-icon（I10204:23441;1017:47507;1041:23903 #2FB157），不借用 faq.*（T11 评审 Minor 3）', async () => {
+    const { screen, props } = await renderIn('OrderActionBar', 'pending-payment')
+    const tipRow = screen.getByText(String(props.tip), { exact: true }).element().parentElement!
+    const iconWrap = tipRow.firstElementChild as HTMLElement
+    expect(iconWrap.getAttribute('style') ?? '').toContain('--order-action-bar-tip-icon')
+    expect(iconWrap.getAttribute('style') ?? '').not.toContain('--faq-')
+    expect(css(iconWrap).color).toBe('rgb(46, 176, 87)')
+  })
+
   it('追加商品胶囊（25929:24272/24273）：渐变背景、r=20、高 30，商品切图（25929:24274）与「免配送费」角标（25929:24295）都加载成功', async () => {
     const { screen } = await renderIn('OrderActionBar', 'delivering-add-items')
     const pill = screen.getByRole('button', { name: '追加商品' }).element() as HTMLElement
@@ -155,6 +164,27 @@ describe('OrderItem 按「商品卡片」10204:25180 与帧实例 25708:176022�
       expect(label.parentElement!.textContent, `费用行「${row.label}」`).toBe(`${row.label}${row.value}`)
     }
   })
+
+  it('附加区顺序按母版「提示」10204:24266：提示条（10204:24267 y=0、10204:24274 y=38）在前，小贴士（10204:24280 y=76）在后（T11 评审 Minor 1）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const props = blocks.OrderItem!.props.parse({
+      items: [
+        {
+          id: 'both',
+          title: '同时有提示条与小贴士的商品',
+          image: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
+          paidPrice: '实付￥1.00',
+          quantityText: '数量: 1',
+          tip: '小贴士文案',
+          hints: [{ tag: '称重退差价', text: '提示条文案' }],
+        },
+      ],
+    })
+    const screen = await render(<div>{blocks.OrderItem!.render(props, demoBlockContext('OrderItem-order-check'))}</div>)
+    const hint = screen.getByText('提示条文案', { exact: true }).element()
+    const tip = screen.getByText('小贴士文案', { exact: true }).element()
+    expect(hint.compareDocumentPosition(tip) & Node.DOCUMENT_POSITION_FOLLOWING, '小贴士应在提示条之后').toBeTruthy()
+  })
 })
 
 describe('OrderItemCorridor 按「甬道商卡」4470:134365 与帧实例 25720:188929 还原（补充）', () => {
@@ -163,6 +193,13 @@ describe('OrderItemCorridor 按「甬道商卡」4470:134365 与帧实例 25720:
     const bg = css(screen.getByText('冰鲜').element()).backgroundImage
     expect(bg).toContain('rgb(63, 114, 242)')
     expect(bg).toContain('rgb(38, 91, 225)')
+  })
+
+  it('「查看更多」左侧阴影：Figma 图层模糊 LAYER_BLUR 14 是半径，CSS blur() 取标准差 = 半径 ÷ 2 → blur(7px)（I25720:188929;10232:95916;2977:11736，T11 评审 Minor 2）', async () => {
+    const { screen, props } = await renderIn('OrderItemCorridor', 'default')
+    const more = screen.getByText(String(props.totalText), { exact: true }).element().parentElement!
+    const filters = [...more.querySelectorAll('[aria-hidden="true"]')].map((el) => css(el).filter).filter((f) => f !== 'none')
+    expect(filters).toEqual(['blur(7px)'])
   })
 
   it('「共 N 件」12/14/400 #808080（I25720:188929;10232:95919）', async () => {

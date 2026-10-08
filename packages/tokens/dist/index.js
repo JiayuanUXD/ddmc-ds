@@ -401,7 +401,8 @@ export const vars = {
     "pressed": "var(--opacity-pressed)"
   },
   "orderActionBar": {
-    "buttonBorder": "var(--order-action-bar-button-border)"
+    "buttonBorder": "var(--order-action-bar-button-border)",
+    "tipIcon": "var(--order-action-bar-tip-icon)"
   },
   "orderItemCorridor": {
     "itemSize": "var(--order-item-corridor-item-size)",
@@ -1917,12 +1918,13 @@ export const values = {
     "pressed": 0.7
   },
   "orderActionBar": {
-    "buttonBorder": "#CCCCCC"
+    "buttonBorder": "#CCCCCC",
+    "tipIcon": "#2EB057"
   },
   "orderItemCorridor": {
     "itemSize": "54px",
     "moreShadow": "rgba(204, 204, 204, 0.6)",
-    "moreShadowBlur": "14px",
+    "moreShadowBlur": "7px",
     "temperatureTagGradient": [
       {
         "color": "#3F72F2",
@@ -4266,12 +4268,13 @@ export const values = {
       "tagBgImportant": "#FFE9EA"
     },
     "orderActionBar": {
-      "buttonBorder": "#CCCCCC"
+      "buttonBorder": "#CCCCCC",
+      "tipIcon": "#2EB057"
     },
     "orderItemCorridor": {
       "itemSize": "54px",
       "moreShadow": "rgba(204, 204, 204, 0.6)",
-      "moreShadowBlur": "14px",
+      "moreShadowBlur": "7px",
       "temperatureTagGradient": [
         {
           "color": "#3F72F2",

@@ -8,7 +8,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `items[]`（`id`、`title`、`image`、`options`、`unitPrice`、`paidPrice`、`quantityText`、`tags`、`tip`、`hints`、`showRefund`、`showAddToCart`）、`moreText`、`feeRows[]`；事件 `itemPress`、`refundPress`、`addToCartPress`（载荷都是 `{ id }`）、`morePress`（无载荷）。原来的 `spec`/`price`/`originPrice`（帧里没有划线价）与事件 `addToCart` 改掉（接手 T11，提交 `aab4c8c`）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:130` 起 3 条（「申请退款」「加购物车」描边按钮、商品图 75×75 r=9 与标题 14/16/400 且没有划线价、「还有 N 种商品」与费用行），用例名写节点 id。组件值 4 个 `order-item.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:139` 起 4 条（「申请退款」「加购物车」描边按钮、商品图 75×75 r=9 与标题 14/16/400 且没有划线价、「还有 N 种商品」与费用行、附加区先提示条后小贴士），用例名写节点 id。组件值 4 个 `order-item.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 2 个（`default`、`with-refund`），示例 2 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:136`–`:139`（4 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；全局对照表重做（接手 T14）。
@@ -59,8 +59,8 @@
   - 主行间距 `space.9`：商品图 `order-item.image-size`（75）、`radius.9`，叠加 `order-item.image-overlay`（#000000@0.03）；信息区间距 `space.12`：左列（间距 `space.6`）标题 `type-standard-14 text-primary` 两行省略，规格与单价 `type-standard-11 text-tertiary`，标签行间距 `space.3`；右列（间距 `space.6`，右对齐）实付 `type-standard-14 text-primary`、数量 `type-standard-11 text-tertiary`。没有划线价。
   - 标签用 ui `Tag` 尺寸 14：折扣 描边 `color.status.error-border`（#F9C4C5，ΔE2000 1.98）文字 `color.status.error`；营销 `color.bg.brand-subtle` 底、`color.status.success-border` 描边、`color.brand.default` 字，加 Right 2 12（Figma 是 Right 4 12，图标库没有，Right 2 12 同形），营销标签的右内边距比 Figma（0）多 3；说明 `color.bg.page` 底、`color.border.default` 描边（#E1E1E1，ΔE2000 1.10）、`color.text.tertiary` 字。
   - 按钮行间距 `space.6`：「申请退款」「加购物车」与 OrderActionBar 共用描边按钮（`../order-action-bar/order-button.tsx`）。
-  - 小贴士（`10204:24280`）：高 `size.28`，左缩进 `space.15`；左块 `order-item.tip-label-bg` 渐变底 + 字图切图（`assets/tip-label.png`，T10 导出的 `I25708-176024-10204-24285.png`，高 `size.12`，左右 `space.10`）；右块 `bg-page`，文案 `type-standard-12 text-primary` + Right 2 12（`icon-secondary`）。
   - 提示条（`10204:24274`）：`bg-page`、`radius.9`、上下 `space.9` 左右 `space.6`、间距 `space.6`；标签 Tag 14 描边 `color.status.error-border` 文字 `color.status.error`；文案 `type-standard-12 text-secondary`。
+  - 小贴士（`10204:24280`，在提示条之后——母版「提示」`10204:24266` 里提示条 y=0/38、小贴士 y=76）：高 `size.28`，左缩进 `space.15`；左块 `order-item.tip-label-bg` 渐变底 + 字图切图（`assets/tip-label.png`，T10 导出的 `I25708-176024-10204-24285.png`，高 `size.12`，左右 `space.10`）；右块 `bg-page`，文案 `type-standard-12 text-primary` + Right 2 12（`icon-secondary`）。
 - 「还有 N 种商品」（`25708:176028`）：整行按钮，上下 `space.12` 左右 `space.15`，间距 `space.3`，`type-standard-14 text-secondary` + Down 2 16（Figma 是向下的 Right 4 16，图标库里同形的是 Down 2），下边线 0.5 `color.border.default`。帧里这一行与费用行的实例宽 357（没拉满 372），按铺满实现。
 - 费用行（`10137:19073`）：上下 `order-item.fee-row-padding-y`、左右 `space.15`；费用名 `type-standard-14 text-tertiary`，金额 `type-standard-14 text-primary`，`highlight` 用 `type-header-14 text-price`。
 

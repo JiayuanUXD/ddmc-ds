@@ -10,7 +10,7 @@ import { OrderButton } from './order-button.js'
 // 卡片：白底 r=12（radius.card）、pad 15、gap 15（10204:23480）；页面边距在外包 div 上（P3-R15），左右与上方 9＝两帧内容容器的 pad 9 / gap 9
 // （25708:175996），卡片宽度随容器，不写死 372。
 // 上半（Frame 42499 10204:23439，纵向 gap 6）：标题 16/18/500 #1A1A1A（10204:23440）→ 提示条（地址距离提示「无法送货上门」10204:23441，
-// 组件 5702:192114：底 #F5F5F5 r=9 pad 9/0/9/6 gap 6，Notice 16 描边 #2FB157→faq.answer-tag-bg ΔE 0.32，文字 12/14/400 #1A1A1A）→
+// 组件 5702:192114：底 #F5F5F5 r=9 pad 9/0/9/6 gap 6，Notice 16 描边 #2FB157→order-action-bar.tip-icon（#2EB057，ΔE 0.32），文字 12/14/400 #1A1A1A）→
 // 「超时补偿」14/16/400 + Question circle 16（10204:23442，gap 3）→ 说明 14/16/400 #808080（10204:23446）。
 // 下半（Frame 375318 10218:113045，两端对齐）：左「更多」14/16/400（10204:23448），右按钮组 gap 6（10204:23449）。
 
@@ -54,7 +54,7 @@ export const orderActionBarBlock = defineBlock({
                   gap: vars.space['6'],
                 }}
               >
-                <span className="flex" style={{ color: vars.faq.answerTagBg }}>
+                <span className="flex" style={{ color: vars.orderActionBar.tipIcon }}>
                   <Icon name="Notice" size={16} />
                 </span>
                 <span className="type-standard-12 text-primary">{props.tip}</span>

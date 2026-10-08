@@ -304,9 +304,10 @@
   --opacity-mask: 0.5;
   --opacity-pressed: 0.7;
   --order-action-bar-button-border: #CCCCCC;
+  --order-action-bar-tip-icon: #2EB057;
   --order-item-corridor-item-size: 54px;
   --order-item-corridor-more-shadow: rgba(204, 204, 204, 0.6);
-  --order-item-corridor-more-shadow-blur: 14px;
+  --order-item-corridor-more-shadow-blur: 7px;
   --order-item-corridor-temperature-tag-gradient: linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%);
   --order-item-fee-row-padding-y: 7.5px;
   --order-item-image-overlay: rgba(0, 0, 0, 0.03);

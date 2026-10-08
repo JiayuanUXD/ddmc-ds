@@ -14,7 +14,7 @@ import { orderItemDef } from './order-item.contract.js'
 //   左列 gap 6——标题 14/16/400 #1A1A1A 最多 2 行（10204:24219）、规格与单价 11/14/400 #808080（10204:24221、10204:25983）、标签行 gap 3（10204:24249）；
 //   右列右对齐 gap 6——实付 14/16/400 #1A1A1A（10204:24259）、数量 11/14/400 #808080（10204:24260）。帧里没有划线价。
 //   按钮行 gap 6（10204:24261）：「申请退款」「加购物车」都是描边 Large 按钮（见 ../order-action-bar/order-button.tsx）。
-//   附加区（「提示」10204:24266，纵向 gap 6、右对齐）：小贴士 10204:24280、提示条 10204:24274。
+//   附加区（「提示」10204:24266，纵向 gap 6、右对齐）：按母版顺序先提示条（10204:24267 y=0、10204:24274 y=38），后小贴士（10204:24280 y=76）。
 
 const TAG_TONES = {
   // 折扣标签 1:422「空心红字」帧实例（I25708:176027;10204:24250）：无填充、描边 #F9C4C5→color.status.error-border（ΔE 1.98）、文字 #FF3133
@@ -104,6 +104,19 @@ export const orderItemBlock = defineBlock({
 
               {(item.tip || (item.hints && item.hints.length > 0)) && (
                 <div className="flex flex-col items-end self-stretch" style={{ gap: vars.space['6'] }}>
+                  {item.hints?.map((hint) => (
+                    // 提示条 10204:24274：底 #F5F5F5 r=9 pad 9/6 gap 6；标签描边 #FFC1C2（color.status.error-border）文字 #FF3133；文案 12/14/400 #4D4D4D
+                    <div
+                      key={hint.tag}
+                      className="flex items-center self-stretch bg-page"
+                      style={{ borderRadius: vars.radius['9'], padding: `${vars.space['9']} ${vars.space['6']}`, gap: vars.space['6'] }}
+                    >
+                      <Tag size="14" tone={{ border: 'color.status.error-border', text: 'color.status.error' }}>
+                        {hint.tag}
+                      </Tag>
+                      <span className="flex-1 min-w-0 type-standard-12 text-secondary">{hint.text}</span>
+                    </div>
+                  ))}
                   {item.tip && (
                     // 小贴士 10204:24280：左块 60.37×28 渐变底（order-item.tip-label-bg）+ 字图（切图 Group 404 10204:24285，40.25×12，左右各 10.06）；
                     // 右块底 #F5F5F5（color.bg.page），文案 12/14/400 #1A1A1A 距左 6，Right 4 12 描边 #4D4D4D 距右 6（图标库没有 Right 4，用同形的 Right 2）
@@ -125,19 +138,6 @@ export const orderItemBlock = defineBlock({
                       </span>
                     </div>
                   )}
-                  {item.hints?.map((hint) => (
-                    // 提示条 10204:24274：底 #F5F5F5 r=9 pad 9/6 gap 6；标签描边 #FFC1C2（color.status.error-border）文字 #FF3133；文案 12/14/400 #4D4D4D
-                    <div
-                      key={hint.tag}
-                      className="flex items-center self-stretch bg-page"
-                      style={{ borderRadius: vars.radius['9'], padding: `${vars.space['9']} ${vars.space['6']}`, gap: vars.space['6'] }}
-                    >
-                      <Tag size="14" tone={{ border: 'color.status.error-border', text: 'color.status.error' }}>
-                        {hint.tag}
-                      </Tag>
-                      <span className="flex-1 min-w-0 type-standard-12 text-secondary">{hint.text}</span>
-                    </div>
-                  ))}
                 </div>
               )}
             </div>

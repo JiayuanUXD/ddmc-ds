@@ -8,7 +8,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `state`（`pendingPayment` | `delivering`）、`statusTitle`、`tip`、`compensationLabel`、`statusNote`、`payCountdown`、`showAddItems`；8 个按钮级事件都没有载荷（`morePress`、`compensationPress`、`sharePress`、`modifyPress`、`payPress`、`reorderPress`、`urgePress`、`addItemsPress`）。原来的 `buttonPress { state, action }`（`action` 有中文值「追加商品」「催单」）、`morePress { state }` 与 `pending-pay`/`pending-sort`/`in-transit` 三个状态删除（接手 T11，提交 `aab4c8c`）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:73` 起 5 条（描边按钮、实心「去支付」、标题与说明文字、追加商品胶囊与切图、每个状态的按钮文案），用例名写节点 id。组件值只有 `order-action-bar.button-border`（由 color.neutral.200 推导，`packages/tokens/test/provenance.test.ts` 守着出处格式）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:73` 起 6 条（描边按钮、实心「去支付」、标题与说明文字、提示条图标色、追加商品胶囊与切图、每个状态的按钮文案），用例名写节点 id。组件值 `order-action-bar.button-border`（由 color.neutral.200 推导）与 `order-action-bar.tip-icon`（提示条 Notice 图标色，接手 T12 前置小项从借用 `faq.answer-tag-bg` 改为自己登记），`packages/tokens/test/provenance.test.ts` 守着出处格式。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 3 个（`pending-payment`、`delivering`、`delivering-add-items`），示例 3 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:127`–`:134`（8 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）、触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`，全部变体，不再有例外）与卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；全局对照表重做（接手 T14）。
@@ -62,7 +62,7 @@
 ## 结构与设计变量
 
 - 外包 div 负责页面边距：左右与上方 `space.page.gutter`（9，两帧内容容器 `25708:175996` pad 9、gap 9）；卡片宽度随容器，不写死。
-- 卡片：白底、`radius.card`（12）、内边距与上下两部分间距 `space.15`（`10204:23480`）。上半纵向间距 `space.6`：标题 `type-header-16 text-primary`（`10204:23440`）→ 提示条（地址距离提示「无法送货上门」`5702:192114`：`bg-page`、`radius.9`、上下 `space.9` 左 `space.6`、间距 `space.6`；Notice 16 的描边 #2FB157 复用 `faq.answer-tag-bg`，ΔE2000 0.32；文字 `type-standard-12 text-primary`）→「超时补偿」`type-standard-14 text-primary` + Question circle 16，间距 `space.3`（`10204:23442`）→ 说明 `type-standard-14 text-tertiary`（`10204:23446`）。
+- 卡片：白底、`radius.card`（12）、内边距与上下两部分间距 `space.15`（`10204:23480`）。上半纵向间距 `space.6`：标题 `type-header-16 text-primary`（`10204:23440`）→ 提示条（地址距离提示「无法送货上门」`5702:192114`：`bg-page`、`radius.9`、上下 `space.9` 左 `space.6`、间距 `space.6`；Notice 16 的描边 #2FB157 用本楼层组件值 `order-action-bar.tip-icon`（#2EB057，ΔE2000 0.32，不引用 `faq.*`）；文字 `type-standard-12 text-primary`）→「超时补偿」`type-standard-14 text-primary` + Question circle 16，间距 `space.3`（`10204:23442`）→ 说明 `type-standard-14 text-tertiary`（`10204:23446`）。
 - 下半两端对齐：「更多」`type-standard-14 text-primary`（`10204:23448`），按钮组间距 `space.6`（`10204:23449`）。
 - 按钮（`order-button.tsx`，OrderItem 共用）：高 `size.30`、`radius.full`、左右 `space.12`、`type-standard-14 text-primary`；描边是 0.5px 内侧描边，用 `inset` box-shadow 画（颜色 `order-action-bar.button-border`），不用 CSS border——Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，热区 `::before` 只盖 padding box，左右会各缺 1px。实心「去支付」：`gradient.brand` 底、`text-inverse`。
 - 追加商品胶囊（`25929:24272`）：高 `size.30`、`radius.20`、左 `space.3` 右 `space.9`、间距 `space.1`；渐变 #24D74E→#2EBA5A 与 `gradient.brand` 两个色标 ΔE2000 0.25、0.15，复用 `gradient.brand`；左侧商品切图（`25929:24274`）与右上「免配送费」角标（`25929:24295`）是 T10 导出的切图，放在 `assets/`，位置写在 `assets/layers.ts`（百分比 inset）。

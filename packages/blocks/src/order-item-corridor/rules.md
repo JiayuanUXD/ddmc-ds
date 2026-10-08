@@ -8,7 +8,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `title`、`titleTag`、`deliveryText`、`items[]`（`id`、`title`、`image`、`temperatureTag`）、`totalText`、`note`；事件 `deliveryPress`（无载荷）、`itemPress`（`{ id }`）、`morePress`（无载荷）。原来的 `titlePress`（帧里标题不是控件）、`deliveryNotice`/`totalCount` 参数与 `morePress { count }` 载荷改掉（接手 T11，提交 `aab4c8c`）；
-- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:160` 起 3 条（温层标签渐变、「共 N 件」文字、标题不是按钮），用例名写节点 id。组件值 4 个 `order-item-corridor.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:190` 起 4 条（温层标签渐变、「查看更多」阴影模糊 blur(7px)、「共 N 件」文字、标题不是按钮），用例名写节点 id。组件值 4 个 `order-item-corridor.*`，描述写 Figma 节点 id（`packages/tokens/test/provenance.test.ts` 守着）。全局对照表由接手 T14 重做；
 - (c) 示例：契约变体 2 个（`default`、`with-tags`），示例 2 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:142`–`:144`（3 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；全局对照表重做（接手 T14）。
@@ -48,7 +48,7 @@
 - 卡片：白底、`radius.card`（帧实例 r=12）、下内边距 `space.12`。
 - 标题区（`I25720:188929;4470:134366`）：左 `space.9`，两端对齐。左：标题 `type-header-14 text-primary`（帧实例覆盖成 500，母版 400），间距 `space.3` 后接「即时配送」Tag 14（`color.bg.brand-subtle` 底、`color.brand.default` 描边与文字，`19277:26580`）。右：配送时效 `type-header-14 text-brand` + Right 2 16，右内边距 `space.9`；标题区的上内边距 12 放在这个按钮自己身上（视觉不变，见「触控热区」）。
 - 商品泳道（`I25720:188929;4470:134374`）：上 `space.12`、左 `space.9`、间距 `space.9`、裁切。商品图 `order-item-corridor.item-size`（54）、`radius.9`、白底；叠加 #F8F8F8 正片叠底，复用 `stepper.box-bg`（#F7F7F7，ΔE2000 0.20）。温层标签：右上 `space.2`，`order-item-corridor.temperature-tag-gradient`（#3F72F2→#265BE1），文字 `type-standard-9 text-inverse`（Figma 是 FZLanTingYuanS-B-GB 9/10.37，按 PingFang 9/10 还原，行高差 0.37），上下 `space.1-5` 左右 `space.2`（Figma 2.5，差 0.5），`radius.9`。帧里只有第 8 张图带温层标签，且在卡片外被裁掉。
-- 「共 N 件」（`I25720:188929;10232:95915`）：盖在泳道右侧，高 `order-item-corridor.item-size`，文字距左 `space.15` 距右 `space.9`（15 + 37 + 16 + 9 = 77，与 Figma 77.11 差 0.11）；左侧灰色模糊阴影（「透明渐变」`4299:128902`：`order-item-corridor.more-shadow` + 模糊 `order-item-corridor.more-shadow-blur`，位置 `assets/layers.ts`）、白底、`type-standard-12 text-tertiary` + Right 2 16。
+- 「共 N 件」（`I25720:188929;10232:95915`）：盖在泳道右侧，高 `order-item-corridor.item-size`，文字距左 `space.15` 距右 `space.9`（15 + 37 + 16 + 9 = 77，与 Figma 77.11 差 0.11）；左侧灰色模糊阴影（「透明渐变」`4299:128902`：`order-item-corridor.more-shadow` + 模糊 `order-item-corridor.more-shadow-blur`（Figma 图层模糊 14 是半径，CSS `blur()` 取标准差，登记 14 ÷ 2 = 7px），位置 `assets/layers.ts`）、白底、`type-standard-12 text-tertiary` + Right 2 16。
 - 说明行（`I25720:188929;4470:134381`）：上 `space.6` 左 `space.9`，Tag 14：`color.bg.page` 底、`color.border.default` 描边（#E1E1E1，ΔE2000 1.10）、`color.text.tertiary` 字。
 
 ## 常见误用

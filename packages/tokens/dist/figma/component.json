@@ -1667,6 +1667,18 @@
           "figmaPath": "order-action-bar/button-border"
         }
       }
+    },
+    "tip-icon": {
+      "$type": "color",
+      "$value": "#2EB057",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I10204:23441;1017:47507;1041:23903（「订单操作」10204:23480 里地址距离提示「无法送货上门」的 Notice 图标）描边 #2FB157，原值 #2FB157。取值写成与 faq.answer-tag-bg 相同的原始色 #2EB057（ΔE2000 0.32，G5 可归并），但不引用 faq.*：订单楼层自己持有这个值，FAQ 的取值以后改了不会连带改这里（接手 T11 评审 Minor 3）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单操作·提示条 Notice 图标色",
+          "provisional": true,
+          "figmaPath": "order-action-bar/tip-icon"
+        }
+      }
     }
   },
   "order-item-corridor": {
@@ -1696,8 +1708,8 @@
     },
     "more-shadow-blur": {
       "$type": "dimension",
-      "$value": "14px",
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;10232:95916;2977:11736（同上矩形）图层模糊 LAYER_BLUR 14，原值 14",
+      "$value": "7px",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;10232:95916;2977:11736（同上矩形）图层模糊 LAYER_BLUR 14，原值 14。Figma 的模糊值是半径，CSS filter: blur() 的参数是高斯标准差，Figma 导出 CSS 时取半径 ÷ 2，所以登记 14 ÷ 2 = 7px（接手 T11 评审 Minor 2）",
       "$extensions": {
         "com.ddmc": {
           "label": "提单页商品泳道·查看更多左侧阴影模糊",
