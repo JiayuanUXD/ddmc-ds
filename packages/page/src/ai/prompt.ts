@@ -1,3 +1,4 @@
+import { assetDir } from './assets.js'
 import type { AIContext } from './context.js'
 
 /**
@@ -36,6 +37,32 @@ export const SAMPLE_IMAGE_MARKER = '<示例图片>'
  */
 export function stringifySampleProps(props: unknown): string {
   return JSON.stringify(props, (_key, value) => (typeof value === 'string' && value.startsWith('data:') ? SAMPLE_IMAGE_MARKER : value))
+}
+
+/** 「可用图片」一节的使用规则（接手 T15 修复；测试钉住原文） */
+export const ASSET_CATALOG_RULE =
+  '图片只能从这里选，写成 {"$asset": "<路径>"}；没有合适的图就不传可选图片字段（必填的图片字段选内容最接近的一张）。不要编造路径，也不要省略目录。'
+
+/** subject 为空的图片在清单里的写法 */
+export const DECORATIVE_ASSET_LABEL = '装饰图'
+
+/**
+ * 「可用图片」一节（接手 T15 修复）：按目录分组，每组一个 `#### <目录>/` 小标题，每件一行 `- <路径>｜<内容>`。
+ * 清单来自 `context.assets`（构建上下文时从 PROVENANCE.json 读取），这里不写任何具体路径。
+ */
+export function formatAssetCatalog(context: AIContext): string {
+  if (context.assets.length === 0) {
+    return '（没有读到 content/assets/PROVENANCE.json：当前没有可用图片，不要写 $asset，可选图片字段不传）'
+  }
+  const groups = new Map<string, string[]>()
+  for (const asset of context.assets) {
+    const dir = assetDir(asset.path)
+    const lines = groups.get(dir) ?? []
+    lines.push(`- ${asset.path}｜${asset.subject ?? DECORATIVE_ASSET_LABEL}`)
+    groups.set(dir, lines)
+  }
+  const body = [...groups.entries()].map(([dir, lines]) => `#### ${dir ? `${dir}/` : '（根目录）'}\n${lines.join('\n')}`).join('\n')
+  return `${ASSET_CATALOG_RULE}\n${body}`
 }
 
 /** 多行摘要缩进到条目下面 */
@@ -100,7 +127,7 @@ export function buildSystemPrompt(context: AIContext): string {
    - \`id\`: 实例标识，必须是 **camelCase**（如 \`homeBanner\`, \`productWaterfall\`），全页面内唯一
    - \`type\`: 楼层契约类型名称，必须严格等于下方可用楼层之一
    - \`props\`: 楼层入参配置（符合该组件的数据结构）
-   - 图片：页面配置里图片一律写 \`{"$asset": "…"}\`（\`content/assets/\` 下的相对路径）；下方示例入参里的 \`"${SAMPLE_IMAGE_MARKER}"\` 只表示这里放一张图，不要照抄
+   - 图片：页面配置里图片一律写 \`{"$asset": "…"}\`（\`content/assets/\` 下的相对路径，**只能**取下方「可用图片」清单里的路径）；下方示例入参里的 \`"${SAMPLE_IMAGE_MARKER}"\` 只表示这里放一张图，不要照抄
    - \`on\`: 事件监听对象，键必须是该组件支持的事件名，值必须是动作对象数组，例如：
      \`"on": { "press": [{ "action": "toast", "text": "查看详情" }] }\`
 
@@ -123,6 +150,9 @@ ${componentList}
 
 ### 可用动作列表（Actions）
 ${actionList}
+
+### 可用图片（content/assets）
+${formatAssetCatalog(context)}
 `
 }
 
@@ -146,7 +176,7 @@ export function buildUserPrompt(
 ${errors.join('\n')}
 
 要求：
-- 逐条改对上面每一个问题（事件名对照该楼层「支持事件」清单，楼层类型对照可用楼层清单，参数按 JSON Schema 补齐）；
+- 逐条改对上面每一个问题（事件名对照该楼层「支持事件」清单，楼层类型对照可用楼层清单，参数按 JSON Schema 补齐，图片路径从「可用图片」清单或该条给出的候选里选）；
 - 完整输出修正后的整份页面 JSON，不要只输出 diff；
 - 不要通过删除楼层/事件/参数来绕过校验。`
 }

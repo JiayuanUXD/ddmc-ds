@@ -221,6 +221,9 @@ DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）�
 - 上下文：系统提示词读 `dist-manifest/blocks.json`（楼层参数定义与 rules.md 的「什么时候用」「常见误用」摘要）与
   `components.json`（ui/biz 组件清单，只用来理解楼层）；没生成清单时生成结果会提示「先运行 pnpm manifest」。
   系统提示词上限 `SYSTEM_PROMPT_MAX_CHARS`（`src/ai/prompt.ts`），超出时按该常量注释里的顺序压缩。
+- 可用图片：系统提示词末尾的「可用图片」一节由 `src/ai/assets.ts` 的 `loadAssetCatalog` 在构建上下文时从
+  `<内容目录>/assets/PROVENANCE.json` 读出（按目录分组，每件一行「路径｜内容」，没有 subject 的写「装饰图」），模型只能从里面选；
+  校验报 `E_ASSET_MISSING` 时，回传给模型的那一条附上同目录（或按关键词最接近的）最多 10 个可用路径（`findAssetCandidates`）。
 - 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成。
 
 ## Schema 生成

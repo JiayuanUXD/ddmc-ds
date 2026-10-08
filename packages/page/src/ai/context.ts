@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import type { ContractRegistry } from '../registry.js'
 import { ACTION_NAMES } from '../schema.js'
+import { loadAssetCatalog, type AIAssetInfo } from './assets.js'
+
+export type { AIAssetInfo }
 
 export interface AIBlockEvent {
   name: string
@@ -53,6 +56,8 @@ export interface AIContext {
   /** components.json 里的全部 ui/biz 组件；清单缺失时为空数组 */
   components: AIComponentInfo[]
   actions: AIActionInfo[]
+  /** 可用图片（`<contentDir>/assets/PROVENANCE.json`，接手 T15 修复）；没有该文件时为空数组 */
+  assets: AIAssetInfo[]
   /** 没读到的清单文件（如 `blocks.json`），生成时作为诊断提示「先运行 pnpm manifest」 */
   missingManifests?: string[]
 }
@@ -180,9 +185,10 @@ const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
  * 构建并提取页面生成所需的系统上下文。
  * 包含所有模板（Primary/Secondary/Sheet）、业务楼层（契约、插槽、事件、示例入参）、可用动作列表；
  * 从 manifestDir（默认仓库根目录 dist-manifest/）读 blocks.json（参数定义 propsSchema、使用规则 rules）与
- * components.json（ui/biz 组件清单与使用规则）——评审 C1 第 2 条、总体方案 §6.4 第 2 条（接手 T6）。
+ * components.json（ui/biz 组件清单与使用规则）——评审 C1 第 2 条、总体方案 §6.4 第 2 条（接手 T6）；
+ * 从 contentDir（默认仓库根目录 content/）读 assets/PROVENANCE.json 作为可用图片清单（接手 T15 修复）。
  */
-export function loadAIContext(manifestDir?: string): AIContext {
+export function loadAIContext(manifestDir?: string, contentDir?: string): AIContext {
   const targetDir = manifestDir ?? join(REPO_ROOT, 'dist-manifest')
   const blocksManifest = readManifestArray(join(targetDir, 'blocks.json'))
   const componentsManifest = readManifestArray(join(targetDir, 'components.json'))
@@ -266,11 +272,15 @@ export function loadAIContext(manifestDir?: string): AIContext {
     signature: ACTION_DESCRIPTIONS[name]?.signature ?? `{ action: "${name}" }`,
   }))
 
+  // 5. 可用图片清单（接手 T15 修复：不给清单时模型会编造资源名）
+  const assets = loadAssetCatalog(contentDir ?? join(REPO_ROOT, 'content'))
+
   return {
     templates,
     blocks,
     components,
     actions,
+    assets,
     ...(missingManifests.length > 0 ? { missingManifests } : {}),
   }
 }

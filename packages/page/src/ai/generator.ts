@@ -5,6 +5,7 @@ import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import type { ContractRegistry, Issue, PageConfig, BlockEntry } from '../core.js'
 import { validatePage } from '../core.js'
 import { loadContent } from '../node.js'
+import { ASSET_CANDIDATE_LIMIT, findAssetCandidates, type AIAssetInfo } from './assets.js'
 import { loadAIContext, type AIContext } from './context.js'
 import { loadLlmEnv } from './env.js'
 import { LLMConfigError, createDeepSeekCaller, resolveDeepSeekConfig, safeErrorMessage, type DeepSeekConfig, type LLMCaller } from './llm.js'
@@ -448,11 +449,26 @@ export function generatePageByIntent(
   }
 }
 
-/** 把校验错误整理成"回传给模型的修复清单"（C1 第 3 条：错误逐条回传）。 */
-export function formatIssuesForModel(issues: Issue[]): string[] {
+/** 从 E_ASSET_MISSING 的消息里取出模型写的资源名（消息由 validate.ts 生成：「找不到资源：<路径>」） */
+const ASSET_MISSING_MESSAGE = /找不到资源：(.+)$/
+
+/**
+ * 把校验错误整理成"回传给模型的修复清单"（C1 第 3 条：错误逐条回传）。
+ * 接手 T15 修复：传入可用图片清单时，E_ASSET_MISSING 这一条后面附上同目录（或按关键词最接近的）最多
+ * `ASSET_CANDIDATE_LIMIT` 个可用路径——T15 首次执行里只回传「找不到资源：xxx」，模型 3 轮都改不对。
+ */
+export function formatIssuesForModel(issues: Issue[], assets: readonly AIAssetInfo[] = []): string[] {
   return issues
     .filter((issue) => issue.level === 'error')
-    .map((issue) => `- [${issue.code}] ${issue.path || '/'}：${issue.message}${issue.hint ? `（${issue.hint}）` : ''}`)
+    .map((issue) => {
+      const line = `- [${issue.code}] ${issue.path || '/'}：${issue.message}${issue.hint ? `（${issue.hint}）` : ''}`
+      if (issue.code !== 'E_ASSET_MISSING' || assets.length === 0) return line
+      const missing = ASSET_MISSING_MESSAGE.exec(issue.message)?.[1]?.trim()
+      if (!missing) return line
+      const candidates = findAssetCandidates(missing, assets, ASSET_CANDIDATE_LIMIT)
+      if (candidates.length === 0) return line
+      return `${line}\n  可用候选（只能从这里或「可用图片」清单里选，写成 {"$asset": "<路径>"}；都不合适且字段可选就不传）：${candidates.join('、')}`
+    })
 }
 
 /**
@@ -465,9 +481,11 @@ export function formatIssuesForModel(issues: Issue[]): string[] {
  * 3. 校验通过即返回；3 轮后仍有错误 → `failures` 里带上完整清单，命令行据此非 0 退出。
  */
 export async function generatePage(requirement: string, options: GeneratePageOptions = {}): Promise<GenerateResult> {
-  const context = options.context ?? loadAIContext(options.manifestDir)
+  const contentDir = options.contentDir ?? join(REPO_ROOT, 'content')
+  // 可用图片清单与资源校验读同一个内容目录（接手 T15 修复）
+  const context = options.context ?? loadAIContext(options.manifestDir, contentDir)
   const registry: ContractRegistry = { blocks: blockContracts, templates: templateContracts }
-  const content = loadContent(options.contentDir ?? join(REPO_ROOT, 'content'))
+  const content = loadContent(contentDir)
   const tokenManifest = loadLiteTokenManifest()
   const maxRounds = Math.max(1, options.maxRounds ?? options.maxHealAttempts ?? 3)
   const diagnostics: string[] = []
@@ -519,7 +537,7 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
 
   for (let round = 1; round <= maxRounds; round++) {
     rounds = round
-    const errorList = round === 1 ? [] : formatIssuesForModel(lastErrors)
+    const errorList = round === 1 ? [] : formatIssuesForModel(lastErrors, context.assets)
     const userPrompt = buildUserPrompt(requirement, { id: options.id, title: options.title, templateType: options.templateType }, errorList)
     report(`[大模型] 第 ${round}/${maxRounds} 轮：${envConfig ? envConfig.label : '注入的调用器'}${round > 1 ? `（携带 ${errorList.length} 条校验错误）` : ''}`)
 

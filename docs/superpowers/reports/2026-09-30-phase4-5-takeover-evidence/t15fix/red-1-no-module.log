@@ -1,0 +1,29 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |unit| test/ai-assets.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/ai-assets.test.ts [ test/ai-assets.test.ts ]
+Error: Cannot find module '../src/ai/assets.js' imported from /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page/test/ai-assets.test.ts
+ ❯ test/ai-assets.test.ts:17:1
+     15| import { loadContent } from '../src/node.js'
+     16| import { validatePage } from '../src/core.js'
+     17| import { ASSET_CANDIDATE_LIMIT, findAssetCandidates, loadAssetCatalog …
+       | ^
+     18| import { loadAIContext } from '../src/ai/context.js'
+     19| import { ASSET_CATALOG_RULE, SYSTEM_PROMPT_MAX_CHARS, buildSystemPromp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:52:18
+   Duration  441ms (transform 252ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/ai-assets.test.ts
+exit=1
