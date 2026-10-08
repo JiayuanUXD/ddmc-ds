@@ -1,0 +1,15 @@
+{
+  "cart-settle-bar": {
+    "button-width": {
+      "$type": "dimension",
+      "$value": "105px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算栏·结算按钮宽",
+          "provisional": true
+        }
+      },
+      "$description": "「去结算」按钮宽度，ddds src/dev/pages/购物车.tsx:535 原值 width: 105（渐变用 gradient.promo-red，原值 linear-gradient(to right, #ff5758, #ef3d3e)，ΔE2000 0）"
+    }
+  }
+}

@@ -66,7 +66,7 @@ export const soulRecipeBlock = defineBlock({
                     className="absolute left-0 right-0 text-center whitespace-nowrap"
                     style={{
                       top: vars.soulRecipe.coverTextTop,
-                      font: vars.text.header['24'],
+                      font: vars.soulRecipe.coverText,
                       color: vars.color.text.inverse,
                       textShadow: vars.soulRecipe.coverTextShadow,
                     }}

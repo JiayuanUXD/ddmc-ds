@@ -17,17 +17,18 @@ export const categoryHeaderBlock = defineBlock({
         style={{
           background: vars.categoryHeader.bgGradient,
           paddingTop: vars.statusBar.height,
-          paddingBottom: vars.space['3'],
+          // 头部与内容之间留 9（ddds 分类页.tsx:361 间距层 height: 9，透明、露出渐变）
+          paddingBottom: vars.space['9'],
         }}
       >
-        {/* 搜索栏 */}
+        {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32（ddds 分类页.tsx:261 height: 42, padding: '5px 9px'） */}
         <div
           className="box-border"
           style={{
             paddingLeft: vars.space['9'],
             paddingRight: vars.space['9'],
-            paddingTop: vars.space['2'],
-            paddingBottom: vars.space['2'],
+            paddingTop: vars.space['5'],
+            paddingBottom: vars.space['5'],
           }}
         >
           <OptionalPressable
@@ -38,11 +39,13 @@ export const categoryHeaderBlock = defineBlock({
               height: vars.size['32'],
               paddingLeft: vars.space['9'],
               paddingRight: vars.space['9'],
-              gap: vars.space['2'],
+              // 图标与文字间距 6（ddds 分类页.tsx:264 gap: 6）
+              gap: vars.space['6'],
             }}
           >
             <Icon name="Search" size={16} />
-            <span className="type-standard-14 text-secondary">
+            {/* 占位文字 14/16 #808080（ddds 分类页.tsx:267） */}
+            <span className="type-standard-14 text-tertiary">
               {props.searchPlaceholder}
             </span>
           </OptionalPressable>
@@ -111,12 +114,10 @@ export const categoryHeaderBlock = defineBlock({
                       backgroundColor: isSelected ? vars.color.bg.brand : 'transparent',
                     }}
                   >
+                    {/* 名称 11/14/500（ddds 分类页.tsx:323），选中白字、未选中 #1A1A1A（:325） */}
                     <span
-                      className={
-                        isSelected
-                          ? 'type-standard-11 whitespace-nowrap text-inverse'
-                          : 'type-standard-11 whitespace-nowrap text-primary'
-                      }
+                      className={isSelected ? 'whitespace-nowrap text-inverse' : 'whitespace-nowrap text-primary'}
+                      style={{ font: vars.categoryHeader.labelText }}
                     >
                       {item.label}
                     </span>
@@ -129,9 +130,11 @@ export const categoryHeaderBlock = defineBlock({
           {/* 右侧全部按钮 */}
           <OptionalPressable
             onPress={onAllPress}
-            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 type-standard-12 text-center text-brand"
+            className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 text-center text-brand"
             style={{
               width: vars.categoryHeader.allButtonWidth,
+              // 「全部」12/14/500 #00B740（ddds 分类页.tsx:348）
+              font: vars.categoryHeader.allText,
             }}
           >
             <span>全</span>

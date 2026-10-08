@@ -7,7 +7,8 @@
 
 当前状态说明与转正缺口（依 P3-R25）：
 - 示例与状态覆盖：需补充多卡片横滑与不同食材配图的截图基准；
-- 转为 stable 的条件：补齐菜谱点击交互测试，归档全量测试证据。
+- 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.10 共 16 行（一致 15、偏差 1：封面字族未还原），`verify-table.mjs` 0 失败（证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）；
+- 转为 stable 的条件：补齐菜谱点击交互测试，归档全量测试证据；封面字族偏差由设计负责人认可。
 
 ## 什么时候用
 
@@ -53,5 +54,5 @@
 | 第 45-54 行 结构数值 | 手写 306 宽、230 高、top 98、28.5 图标 | `vars.soulRecipe.cardWidth/coverHeight/coverTextTop/playIconSize` | 结构化空间尺寸变量 |
 | 第 59 行 食材图描边 | 手写 0.6px 及近似 token `accentGold.hover` | `vars.soulRecipe.imageBorderWidth` + `vars.soulRecipe.imageStroke`（精确值 #FFEAD3） | 精确还原设计稿描边色 |
 | 第 63 行 芯片颜色 | 近似色 `accentOrange.opacity30` / `accentGold.brown1` | `vars.soulRecipe.chipBg`（#FFDBB4） + `vars.soulRecipe.chipLabelText`（#763900） | 精确还原设计稿芯片颜色 |
-| 第 50 行 封面文字 | `fontSize: 24, fontWeight: 600`，字族 `zihunbudingti` | `vars.text.header['24']`（24/28/500）+ 基础字族 | 偏差：字重 600 → 500、没有还原 zihunbudingti 字族；见对照表 §3.10（接手 T14），待修复 |
+| 第 50 行 封面文字 | `fontSize: 24, fontWeight: 600`，字族 `zihunbudingti` | `vars.soulRecipe.coverText`（24/28/600，接手整修 A 新增组件值）+ 基础字族 | 字号、字重一致（接手整修 A 由 500 改为 600）；**字族未还原**：`zihunbudingti`（字魂布丁体，ddds 第 18 行注释「无该字体时回退系统字体」）在 ddds 与本仓库都没有字体文件，按约束不引入新字体，沿用基础字族——对照表 §3.10 保留这一条偏差，待设计负责人认可 |
 | 第 70 行 引语颜色 | 近似色 `accentGoldMember.gold4` | `vars.soulRecipe.descriptionText`（#FFF4CB） | 精确还原设计稿文字色 |

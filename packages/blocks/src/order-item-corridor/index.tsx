@@ -13,7 +13,7 @@ import { orderItemCorridorDef } from './order-item-corridor.contract.js'
 // Right 2 16，右内边距 9（I25720:188929;4470:134370）。标题区的上内边距 12 放进配送时效按钮自己，让按钮的 44 热区落在卡片上沿与泳道之间
 // （视觉不变；否则热区下沿会压到泳道里「共 N 件」按钮的上沿 2px）。
 // 商品泳道 I25720:188929;4470:134374：pad 12/0/0/9、gap 9、裁切；商品图 54×54（组件 4402:136334）：白底 r=9 + 图片 + 叠加 #F8F8F8 正片叠底
-// （→ stepper.box-bg ΔE 0.20）；温层标签 23×13 在 29,2（渐变 order-item-corridor.temperature-tag-gradient，文字 9/10.37 白，
+// （order-item-corridor.image-overlay，接手整修 A 由借用 stepper.box-bg 改为自己的组件值）；温层标签 23×13 在 29,2（渐变 order-item-corridor.temperature-tag-gradient，文字 9/10.37 白，
 // 字体 FZLanTingYuanS-B-GB → type-standard-9 PingFang 9/10，行高差 0.37）。
 // 查看更多 I25720:188929;10232:95915：77.11×54 靠右，左侧灰色模糊阴影（透明渐变 4299:128902）+ 白底 + 「共10件」12/14/400 #808080 + Right 2 16，
 // 文字距左 15、距右 9（15 + 37 + 16 + 9 = 77，与 77.11 差 0.11）。
@@ -61,7 +61,7 @@ export const orderItemCorridorBlock = defineBlock({
                     style={{ width: vars.orderItemCorridor.itemSize, height: vars.orderItemCorridor.itemSize, borderRadius: vars.radius['9'] }}
                   >
                     <img src={it.image} alt={it.title} className="block w-full h-full object-cover" />
-                    <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: vars.stepper.boxBg, mixBlendMode: 'multiply' }} />
+                    <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: vars.orderItemCorridor.imageOverlay, mixBlendMode: 'multiply' }} />
                     {it.temperatureTag && (
                       <span
                         className="absolute type-standard-9 text-inverse"

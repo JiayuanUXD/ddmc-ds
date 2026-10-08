@@ -7,6 +7,7 @@
 
 当前状态说明与转正缺口（依 P3-R25）：
 - 示例与状态覆盖：需补充多步骤溯源流程与图文分支示例；
+- 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.9 共 9 行，全部一致（接手整修 A 改正步骤文案行高后），`verify-table.mjs` 0 失败（证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）；
 - 转为 stable 的条件：补齐交互与可访问性审查，归档全量测试证据。
 
 ## 什么时候用
@@ -37,4 +38,4 @@
 | 第 60-63 行 外卡 | 硬编码内阴影 0.5px 与 padding 14px 9px 12px | `vars.size['0-5']` + `vars.space['14']` + `vars.space.card.padding` + `vars.space['12']` | 结构化空间尺度 |
 | 第 67-68 行 标题字 | 13/18px bold 字间距 0.6px | `vars.qualityTraceability.titleText` + `titleTextLetterSpacing` | 复合排版变量完整还原 |
 | 第 79 行 时间轴圆点 | 5×5 圆点、accentGreen.hover 色 | `vars.qualityTraceability.timelineDotSize` + `vars.qualityTraceability.timelineDotColor` | 设计变量驱动节点样式 |
-| 第 82 行 步骤文案 | 12/16px 居中文字 | `vars.text.standard['12']` + `vars.color.text.secondary` | 偏差：`text.standard.12` 行高 14，ddds 是 16；见对照表 §3.9（接手 T14），待修复 |
+| 第 82 行 步骤文案 | 12/16px 居中文字 | `vars.text.paragraph['12']`（12/16/400）+ `vars.color.text.secondary` | 一致（接手整修 A 由 `text.standard.12` 的 12/14 改为 12/16；对照表 §3.9，计算样式用例 `packages/blocks/test/browser/ddds-restore.test.tsx`「建议修复 2」） |

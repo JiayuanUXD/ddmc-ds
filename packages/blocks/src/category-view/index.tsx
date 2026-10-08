@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable, Tabs } from '@ddmc-ds/ui'
+import { OptionalPressable, useRovingFocus } from '@ddmc-ds/ui'
 import { ProductCard } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import type { CategoryViewProps } from './category-view.contract.js'
@@ -40,6 +40,10 @@ function CategoryViewBody({
   const [internalSubTag, setInternalSubTag] = useState(() => props.subTags[0] ?? '')
   const [internalSort, setInternalSort] = useState<'default' | 'sales' | 'price'>('default')
   const activeSubCategoryId = props.activeSubCategoryId ?? internalSubCategoryId
+  // 接手整修 A：二级分类侧栏按 ddds 自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
+  const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({ length: props.subCategories.length, orientation: 'vertical' })
+  const selectedSubIndex = props.subCategories.findIndex((sub) => sub.id === activeSubCategoryId)
+  const tabbableSubIndex = selectedSubIndex >= 0 ? selectedSubIndex : 0
   const activeSubTag = props.activeSubTag ?? internalSubTag
   const sort = props.sort ?? internalSort
 
@@ -71,38 +75,77 @@ function CategoryViewBody({
 
   return (
       <div className="flex-1 flex overflow-hidden bg-card">
-        {/* 左侧二级分类竖排导航 */}
-        <div className="shrink-0 flex flex-col overflow-y-auto bg-page">
-          <Tabs
-            orientation="vertical"
-            items={props.subCategories.map((sub) => ({ key: sub.id, label: sub.name }))}
-            value={activeSubCategoryId}
-            onChange={({ key }) => {
-              const sub = props.subCategories.find((s) => s.id === key)
-              if (sub) selectSubCategory(sub.id, sub.name)
-            }}
-            aria-label="二级分类"
-          />
+        {/* 左侧二级分类竖排导航（ddds 分类页.tsx:366-404）：宽 85、底 #FAFAFA（:368，按 G5 归并为 color.bg.page #F5F5F5）、行高 48（:378）、
+            选中行白底（:380）+ 左侧 3×24 绿色标条右侧圆角 2（:389-390）、文字 12/14，选中 #00B740/500、未选中 #1A1A1A/400（:394-397） */}
+        <div
+          role="tablist"
+          aria-label="二级分类"
+          aria-orientation="vertical"
+          className="shrink-0 flex flex-col overflow-y-auto bg-page"
+          style={{ width: vars.categoryView.sidebarWidth, scrollbarWidth: 'none' }}
+        >
+          {props.subCategories.map((sub, index) => {
+            const selected = sub.id === activeSubCategoryId
+            return (
+              <button
+                key={sub.id}
+                ref={itemRef(index)}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                tabIndex={index === tabbableSubIndex ? 0 : -1}
+                onClick={() => selectSubCategory(sub.id, sub.name)}
+                onKeyDown={(e) => {
+                  const target = rovingKeyDown(e, index)
+                  const next = target === undefined ? undefined : props.subCategories[target]
+                  if (next) selectSubCategory(next.id, next.name)
+                }}
+                className={`relative shrink-0 flex w-full items-center justify-center cursor-pointer text-center ${selected ? 'bg-card' : 'bg-transparent'}`}
+                style={{ height: vars.categoryView.sidebarRowHeight }}
+              >
+                {selected && (
+                  <span
+                    aria-hidden="true"
+                    data-part="active-indicator"
+                    className="absolute left-0 bg-brand"
+                    style={{
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: vars.size['3'],
+                      height: vars.size['24'],
+                      borderRadius: `0 ${vars.radius['2']} ${vars.radius['2']} 0`,
+                    }}
+                  />
+                )}
+                <span
+                  className={selected ? 'text-brand' : 'type-standard-12 text-primary'}
+                  style={{
+                    paddingLeft: vars.space['5'],
+                    paddingRight: vars.space['5'],
+                    ...(selected ? { font: vars.categoryView.sidebarActiveText } : {}),
+                  }}
+                >
+                  {sub.name}
+                </span>
+              </button>
+            )
+          })}
         </div>
 
         {/* 右侧主内容流 */}
         <div className="flex-1 flex flex-col overflow-hidden bg-card">
           {/* 三级分类筛选胶囊与排序栏 */}
-          <div
-            className="shrink-0 flex flex-col border-b border-subtle"
-            style={{
-              paddingTop: vars.space['2'],
-              paddingBottom: vars.space['2'],
-              paddingLeft: vars.space['9'],
-              paddingRight: vars.space['9'],
-              gap: vars.space['2'],
-            }}
-          >
-            {/* 三级类目标签胶囊 */}
+          <div className="shrink-0 flex flex-col">
+            {/* 三级类目标签栏：高 40（ddds 分类页.tsx:416）、左内边距 9、标签间距 6（:420-421） */}
             {props.subTags.length > 0 && (
               <div
                 className="flex items-center overflow-x-auto"
-                style={{ scrollbarWidth: 'none', gap: vars.space['2'] }}
+                style={{
+                  scrollbarWidth: 'none',
+                  height: vars.categoryView.subTagBarHeight,
+                  paddingLeft: vars.space['9'],
+                  gap: vars.space['6'],
+                }}
               >
                 {props.subTags.map((tag) => {
                   const isActive = tag === activeSubTag
@@ -110,10 +153,11 @@ function CategoryViewBody({
                     <OptionalPressable
                       key={tag}
                       onPress={() => selectSubTag(tag)}
-                      className="shrink-0 flex items-center justify-center cursor-pointer rounded-2 text-center"
+                      className="shrink-0 flex items-center justify-center cursor-pointer rounded-3 text-center"
                       style={{
                         position: 'relative',
-                        height: vars.size['24'],
+                        // 标签高 22、左右 8、圆角 3（ddds 分类页.tsx:431）
+                        height: vars.categoryView.subTagHeight,
                         paddingLeft: vars.space['8'],
                         paddingRight: vars.space['8'],
                         backgroundColor: isActive ? vars.color.bg.brandSubtle : vars.color.bg.page,
@@ -127,8 +171,18 @@ function CategoryViewBody({
               </div>
             )}
 
-            {/* 排序栏 */}
-            <div className="flex items-center justify-between" style={{ height: vars.size['24'] }}>
+            {/* 排序栏：高 32、左右 9（ddds 分类页.tsx:460-461）；下分隔 0.5 #F5F5F5（:462）用内侧阴影画——
+                Chromium 在 1 倍屏上会把 0.5px 的 border 取整成 1px（同 order-button.tsx 的描边） */}
+            <div
+              data-part="sort-bar"
+              className="flex items-center justify-between"
+              style={{
+                height: vars.size['32'],
+                paddingLeft: vars.space['9'],
+                paddingRight: vars.space['9'],
+                boxShadow: `inset 0 calc(${vars.size['0-5']} * -1) 0 ${vars.color.border.subtle}`,
+              }}
+            >
               <div className="flex items-center" style={{ gap: vars.space['16'] }}>
                 {(
                   [
@@ -145,13 +199,8 @@ function CategoryViewBody({
                       className="hit-area-min-y cursor-pointer bg-transparent p-0"
                       style={{ position: 'relative' }}
                     >
-                      <span
-                        className={
-                          isSortActive
-                            ? 'type-header-14 text-brand'
-                            : 'type-standard-14 text-secondary'
-                        }
-                      >
+                      {/* 排序文字 12/14 #4D4D4D（ddds 分类页.tsx:469）；ddds 没有选中态，本楼层的选中项只换品牌色 */}
+                      <span className={isSortActive ? 'type-standard-12 text-brand' : 'type-standard-12 text-secondary'}>
                         {sortItem.label}
                       </span>
                     </OptionalPressable>

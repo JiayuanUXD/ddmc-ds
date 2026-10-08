@@ -1,0 +1,64 @@
+{
+  "category-view": {
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类侧栏宽",
+          "provisional": true
+        }
+      },
+      "$description": "二级分类侧栏宽度，ddds src/dev/pages/分类页.tsx:368 原值 width: 85（ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现）"
+    },
+    "sidebar-row-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类行高",
+          "provisional": true
+        }
+      },
+      "$description": "二级分类每行高度，ddds src/dev/pages/分类页.tsx:378 原值 height: 48"
+    },
+    "sub-tag-bar-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·三级标签栏高",
+          "provisional": true
+        }
+      },
+      "$description": "三级标签栏高度，ddds src/dev/pages/分类页.tsx:416 原值 height: 40"
+    },
+    "sub-tag-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·三级标签高",
+          "provisional": true
+        }
+      },
+      "$description": "三级标签高度，ddds src/dev/pages/分类页.tsx:431 原值 height: 22"
+    },
+    "sidebar-active-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类选中文字",
+          "provisional": true
+        }
+      },
+      "$description": "二级分类选中行文字，ddds src/dev/pages/分类页.tsx:394-397 原值 fontSize: 12, lineHeight: '14px', fontWeight: isSel ? 500 : 400 的 500（未选中用 text.standard.12）；没有 12/14/500 的基础文字样式"
+    }
+  }
+}

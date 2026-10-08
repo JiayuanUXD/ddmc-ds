@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, SelectButtonOption } from '@ddmc-ds/ui'
+import { OptionalPressable, Pressable, SelectButtonOption } from '@ddmc-ds/ui'
 import { Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import type { z } from 'zod'
@@ -87,9 +87,10 @@ export const cartSettleBarBlock = defineBlock({
           // 阶段 4–5 修复波 Track 5.3（评审 I4）：固定 44px 高度装不下"合计+已减"两行文字，
           // 小屏上「已减¥18.10」会被截断。改成最小高度 + 纵向内边距，内容多时自然撑高。
           minHeight: vars.size['44'],
+          // 内边距 6/9/6/18（ddds 购物车.tsx:511 padding: '6px 9px 6px 18px'）
           paddingTop: vars.space['6'],
           paddingBottom: vars.space['6'],
-          paddingLeft: vars.space['9'],
+          paddingLeft: vars.space['18'],
           paddingRight: vars.space['9'],
         }}
       >
@@ -101,11 +102,12 @@ export const cartSettleBarBlock = defineBlock({
             onPress={onCheckAll && (() => onCheckAll({ checked: !summary.allChecked, checkedIds: summary.allChecked ? [] : summary.allIds }))}
             aria-label="全选购物车所有商品"
           />
-          <span className="type-standard-14 text-secondary">全选</span>
+          {/* 「全选」12/14 DARK #1A1A1A（ddds 购物车.tsx:514） */}
+          <span className="type-standard-12 text-primary">全选</span>
         </div>
 
-        {/* 合计与结算按钮 */}
-        <div className="flex items-center" style={{ gap: vars.space['12'] }}>
+        {/* 合计与结算按钮：间距 6（ddds 购物车.tsx:516） */}
+        <div className="flex items-center" style={{ gap: vars.space['6'] }}>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline" style={{ gap: vars.space['3'] }}>
               <span className="type-standard-12 text-primary">合计:</span>
@@ -116,14 +118,38 @@ export const cartSettleBarBlock = defineBlock({
             )}
           </div>
 
-          <Button
-            variant="primary"
-            size="large"
-            disabled={isSettleDisabled}
-            onPress={onSettle && (() => onSettle({ count: summary.selectedCount, total: summary.totalPrice }))}
-          >
-            {summary.selectedCount > 0 ? `去结算(${summary.selectedCount})` : '去结算'}
-          </Button>
+          {/* 结算按钮（ddds 购物车.tsx:534-541）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red，ΔE2000 0）、全圆角、
+              上下 12 左右 14、文字 16/18 白，高 42。ui Button 的 primary 固定是绿色 gradient.brand、没有红色类型（同 checkout-pay-bar 的「去支付」），
+              所以在楼层里用 Pressable 画。没有已选商品时是原生 disabled 按钮并置灰（与原来 ui Button 的 disabled 一致）；没接 settle 时渲染成不可交互的 span（G8） */}
+          {(() => {
+            const label = summary.selectedCount > 0 ? `去结算(${summary.selectedCount})` : '去结算'
+            const className = `relative hit-area-min-y flex shrink-0 items-center justify-center rounded-full whitespace-nowrap text-center${isSettleDisabled ? ' cursor-not-allowed opacity-disabled' : ' cursor-pointer'}`
+            const style = {
+              width: vars.cartSettleBar.buttonWidth,
+              paddingTop: vars.space['12'],
+              paddingBottom: vars.space['12'],
+              paddingLeft: vars.space['14'],
+              paddingRight: vars.space['14'],
+              backgroundImage: vars.gradient.promoRed,
+            }
+            const text = <span className="type-standard-16 text-inverse">{label}</span>
+            if (isSettleDisabled) {
+              return (
+                <Pressable disabled className={className} style={style}>
+                  {text}
+                </Pressable>
+              )
+            }
+            return (
+              <OptionalPressable
+                onPress={onSettle && (() => onSettle({ count: summary.selectedCount, total: summary.totalPrice }))}
+                className={className}
+                style={style}
+              >
+                {text}
+              </OptionalPressable>
+            )
+          })()}
         </div>
       </div>
     )

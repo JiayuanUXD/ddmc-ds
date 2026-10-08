@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（98 个）
+## 文字样式（102 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -13,6 +13,9 @@
 | 徽标·文字样式-大 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-large | 是 |
 | 徽标·文字样式-小 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-small | 是 |
 | 按钮·文字·中号 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | button/label-md | 是 |
+| 分类页头部·「全部」文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | category-header/all-text | 是 |
+| 分类页头部·一级分类名称文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | category-header/label-text | 是 |
+| 分类页主视图·二级分类选中文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | category-view/sidebar-active-text | 是 |
 | 绿卡会员·角条文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | checkout-member-card/badge-label | 是 |
 | 价格明细·小计金额 | 700 22px/20px DdmcSans, 'PingFang SC', sans-serif | checkout-price-detail/subtotal-amount | 是 |
 | 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
@@ -61,6 +64,7 @@
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
+| 灵魂菜谱·封面艺术字 | 600 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | soul-recipe/cover-text | 是 |
 | 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif，字间距 -0.41px | status-bar/time-text | 是 |
 | 文字·header·10 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/10 | 是 |
 | 文字·header·14 | 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/14 | 是 |
@@ -144,7 +148,7 @@
 | 渐变·促销红 | linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%) | gradient/promo-red | 是 |
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
-| 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%) | icon-grid/block-bg-gradient | 是 |
+| 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
 | 提单页商品泳道·温层标签底色 | linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%) | order-item-corridor/temperature-tag-gradient | 是 |
 | 订单商品项·小贴士左块底色 | linear-gradient(152.64deg, #FFF4E4 0%, #FCE8DB 100%) | order-item/tip-label-bg | 是 |

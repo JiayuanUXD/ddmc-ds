@@ -10,6 +10,7 @@
 - **每节一行「实现文件」**：校验脚本在这些文件里找设计变量的真实用法（vars 访问路径、CSS 变量、`theme.css` 里的工具类），表里写了而代码里没用的设计变量算失败。
 - **屏宽（D-7）**：ddds 组件示例多按 375 宽实现（ddds `DESIGN.md:129` 的画布为 390），本仓库自设计负责人 2026-09-30 决定（D-7）起参考机型为 390×844；与屏宽有关的行（整宽元素、百分比布局）按 390 核对并在结论里注明，数值类取值不受影响。
 - **本任务不改实现**：发现实现与出处不一致只在「结论」写偏差与现状，确属缺陷的另列在任务报告「建议修复」一节，由主会话决定是否处理。
+- **接手整修 A（T16 之前，T14 报告「五、建议修复」第 1–7 条）**：实现按 ddds/Figma 改正后，§3.3、§3.9、§3.10、§4.1–§4.5、§5.13 的对应行改为「一致」并在结论里写明「接手整修 A 由…改正」；§4.4、§4.5 各新增一行（商品图叠色、结算按钮文字）。SoulRecipe 封面字族、CategoryView 侧栏底色（ΔE2000 1.02）仍是偏差；小偏差（ΔE < 2 或 ≤ 2px）按主会话裁定不处理。复核：`t15b-fixes/verify.txt`。
 - **另一个 Figma 文件 key**：多份阶段 1–4 契约的 `figma.file` 写 `An7YbG0EWIpL2ha3r1Wd0B`（交接 §2 写明它是组件库「Design System - Mobile」，`tools/figma/census.config.json` 也登记为 library；T10 修复轮从这个文件取回过 7 个库组件，见 `t10-figma/remote/remote-map.json`）。但这些契约写的节点（如 SoulRecipe `25708:143149`、Faq `25708:143133`）不在 T10 的取数结果里，仓库里只有阶段 0 代理普查以 `fileKey: "proxy:dc"` 记过它们（`governance/census/2026-09-26-proxy-5/sources.json`），**这些节点属于哪个文件未核实**（节点号段 `25708:` 与 `AJikPirZmrpaP59L6Gqhnn` 的两帧相同）。本表不引用这些契约节点，契约也不改。
 
 ## 覆盖范围
@@ -226,7 +227,7 @@
 
 | 属性 | 出处 | 出处原文取值 | 实现 | 解析值 | 结论 |
 |---|---|---|---|---|---|
-| 楼层背景渐变 | `ddds:src/blocks/金刚位区/index.tsx:24` | `linear-gradient(180deg, ${light.white} 0%, ${dark.black4} 100%)` | `icon-grid.block-bg-gradient` | #FFFFFF→#FAFAFC | 偏差：ddds 终点是 `dark.black4` #F5F5F5（`首页.tsx:445` 同为 `#F5F5F5`），组件值是 #FAFAFC，而它的描述写「src/blocks/金刚位区/index.tsx 第 24 行」；ΔE 很小但描述与取值不符，列入报告「建议修复」 |
+| 楼层背景渐变 | `ddds:src/blocks/金刚位区/index.tsx:24` | `linear-gradient(180deg, ${light.white} 0%, ${dark.black4} 100%)` | `icon-grid.block-bg-gradient` | #FFFFFF→#F5F5F5 | 一致（`dark.black4` #F5F5F5，`ddds:src/tokens/colors.ts:24`；`首页.tsx:445` 同为 `#F5F5F5`。接手整修 A 把组件值由 #FAFAFC 改为 #F5F5F5，描述改写为本行出处） |
 | 楼层圆角 | `ddds:src/blocks/金刚位区/index.tsx:24` | `borderRadius: '12px 12px 0 0', marginTop: 9` | `radius.12`、`space.9` | 12px、9px | 一致（只有上两角） |
 | 内部组件去底色、去圆角、去下内边距 | `ddds:src/blocks/金刚位区/index.tsx:34` | `style={{ backgroundColor: 'transparent', borderRadius: 0, paddingBottom: 0 }}` | `radius.0`、`space.0` | 0px、0px | 一致 |
 | 图标尺寸 | `ddds:src/blocks/金刚位区/index.tsx:28` | `iconSize: i.小图标 ? 38 : 48,` | `icon-grid.small-icon-size`、`icon-grid.standard-icon-size` | 38px、48px | 一致 |
@@ -319,7 +320,7 @@
 | 盾牌尺寸 | `ddds:src/blocks/品控溯源/index.tsx:39` | `width: 15.75, height: 18` | `quality-traceability.shield-width`、`quality-traceability.shield-height` | 15.75px、18px | 一致 |
 | 时间轴虚线 | `ddds:src/blocks/品控溯源/index.tsx:24` | `height: 0.5, opacity: 0.6` `accentGreen.hover` | `quality-traceability.timeline-line-height`、`quality-traceability.timeline-line-opacity`、`quality-traceability.timeline-dot-color` | 0.5px、0.6、#21CC46 | 一致 |
 | 时间轴圆点 | `ddds:src/blocks/品控溯源/index.tsx:79` | `width: 5, height: 5, borderRadius: '50%', flexShrink: 0, background: accentGreen.hover` | `quality-traceability.timeline-dot-size`、`radius.full`、`quality-traceability.timeline-dot-color` | 5px、9999px、#21CC46 | 一致 |
-| 步骤文字 | `ddds:src/blocks/品控溯源/index.tsx:82` | `fontSize: 12, lineHeight: '16px', color: dark.black70` | `text.standard.12`、`color.text.secondary` | 12px/14px/400、#4D4D4D | 偏差：行高 ddds 16、实现 14（`text.standard.12`）；单行文字、居中，整行矮 2px，列入报告「建议修复」 |
+| 步骤文字 | `ddds:src/blocks/品控溯源/index.tsx:82` | `fontSize: 12, lineHeight: '16px', color: dark.black70` | `text.paragraph.12`、`color.text.secondary` | 12px/16px/400、#4D4D4D | 一致（接手整修 A 由 `text.standard.12` 的 12/14 改为 12/16） |
 
 ### 3.10 SoulRecipe 灵魂菜谱
 - **实现文件**：`packages/blocks/src/soul-recipe/`
@@ -333,7 +334,7 @@
 | 封面高度与圆角 | `ddds:src/blocks/灵魂菜谱/index.tsx:46` | `height: 230, borderRadius: 12` | `soul-recipe.cover-height`、`radius.card` | 230px、12px | 一致 |
 | 卡片横向间距 | `ddds:src/blocks/灵魂菜谱/index.tsx:42` | `display: 'flex', gap: 9` | `space.9` | 9px | 一致 |
 | 封面压暗 | `ddds:src/blocks/灵魂菜谱/index.tsx:11` | `linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)` | `soul-recipe.cover-dim-gradient` | rgba(0,0,0,0)→rgba(0,0,0,0.3) | 一致 |
-| 封面文字 | `ddds:src/blocks/灵魂菜谱/index.tsx:50` | `top: 98` `fontSize: 24, fontWeight: 600, color: light.white` | `soul-recipe.cover-text-top`、`text.header.24`、`color.text.inverse` | 98px、24px/28px/500、#FFFFFF | 偏差：字重 ddds 600、实现 500（`text.header.24`），字族 ddds 是 `zihunbudingti`（同行），实现用基础字族；列入报告「建议修复」 |
+| 封面文字 | `ddds:src/blocks/灵魂菜谱/index.tsx:50` | `top: 98` `fontSize: 24, fontWeight: 600, color: light.white` | `soul-recipe.cover-text-top`、`soul-recipe.cover-text`、`color.text.inverse` | 98px、24px/28px/600、#FFFFFF | 偏差：字号、字重一致（接手整修 A 新增组件值 `soul-recipe.cover-text`，字重由 500 改为 600）；字族 ddds 是 `zihunbudingti`（同行；`:18` 注释「无该字体时回退系统字体」），ddds 与本仓库都没有这个字体文件，字族未还原（沿用基础字族），待设计负责人认可；ddds 没写行高，沿用 28 |
 | 封面文字阴影 | `ddds:src/blocks/灵魂菜谱/index.tsx:14` | `0 2px 0 rgb(193,69,0)` | `soul-recipe.cover-text-shadow` | 0px 2px 0px 0px #C14500 | 一致（rgb(193,69,0)=#C14500） |
 | 播放图标 | `ddds:src/blocks/灵魂菜谱/index.tsx:54` | `top: 10, right: 12, width: 28.5, height: 28.5` | `space.10`、`space.12`、`soul-recipe.play-icon-size` | 10px、12px、28.5px | 一致 |
 | 灵魂食材条 | `ddds:src/blocks/灵魂菜谱/index.tsx:56` | `gap: 6, padding: '6px 4px 6px 6px', borderRadius: 12` | `space.6`、`space.4`、`radius.card` | 6px、4px、12px | 一致 |
@@ -385,37 +386,37 @@
 | 属性 | 出处 | 出处原文取值 | 实现 | 解析值 | 结论 |
 |---|---|---|---|---|---|
 | 头部背景渐变 | `ddds:src/dev/pages/分类页.tsx:250` | `background: 'linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%)',` | `category-header.bg-gradient` | #E1FCEC→#FFE9ED | 一致（铺满屏宽，390 宽下按 390 核对） |
-| 搜索区高与内边距 | `ddds:src/dev/pages/分类页.tsx:261` | `height: 42, padding: '5px 9px'` | `space.9`、`space.2` | 9px、2px | 偏差：上下内边距 ddds 5（区高 42），实现 2（区高 36）；列入报告「建议修复」 |
-| 搜索框 | `ddds:src/dev/pages/分类页.tsx:263-264` | `height: 32, background: '#fff', borderRadius: 32,` `gap: 6, padding: '0 9px',` | `size.32`、`color.bg.card`、`radius.full`、`space.2` | 32px、#FFFFFF、9999px、2px | 偏差：图标与文字间距 ddds 6、实现 2；高、底色、全圆角一致 |
-| 搜索占位文字 | `ddds:src/dev/pages/分类页.tsx:267` | `fontSize: 14, color: '#808080', fontFamily: FONT, lineHeight: '16px'` | `text.standard.14`、`color.text.secondary` | 14px/16px/400、#4D4D4D | 偏差：颜色 ddds #808080、实现 #4D4D4D（ΔE2000 19.19）；列入报告「建议修复」 |
+| 搜索区高与内边距 | `ddds:src/dev/pages/分类页.tsx:261` | `height: 42, padding: '5px 9px'` | `space.9`、`space.5` | 9px、5px | 一致（区高 42 = 上下 5 + 搜索框 32；接手整修 A 由上下 2 改为 5） |
+| 搜索框 | `ddds:src/dev/pages/分类页.tsx:263-264` | `height: 32, background: '#fff', borderRadius: 32,` `gap: 6, padding: '0 9px',` | `size.32`、`color.bg.card`、`radius.full`、`space.6`、`space.9` | 32px、#FFFFFF、9999px、6px、9px | 一致（全圆角按 G5 用 `radius.full`；图标与文字间距接手整修 A 由 2 改为 6） |
+| 搜索占位文字 | `ddds:src/dev/pages/分类页.tsx:267` | `fontSize: 14, color: '#808080', fontFamily: FONT, lineHeight: '16px'` | `text.standard.14`、`color.text.tertiary` | 14px/16px/400、#808080 | 一致（接手整修 A 由 `color.text.secondary` #4D4D4D 改为 #808080） |
 | 一级分类行 | `ddds:src/dev/pages/分类页.tsx:280-281` | `paddingLeft: 7, paddingRight: 44, height: 70,` `paddingTop: 3` | `category-header.list-padding-left`、`category-header.list-padding-right`、`category-header.category-row-height`、`category-header.list-padding-top` | 7px、44px、70px、3px | 一致 |
 | 分类项尺寸与间距 | `ddds:src/dev/pages/分类页.tsx:291-294` | `width: 61, height: 67,` `gap: 4` | `category-header.item-width`、`category-header.item-height`、`category-header.item-gap` | 61px、67px、4px | 一致 |
 | 图标框 | `ddds:src/dev/pages/分类页.tsx:300` | `width: 61, height: 45, flexShrink: 0,` | `category-header.item-width`、`category-header.icon-box-height` | 61px、45px | 一致 |
 | 图标尺寸（选中 / 未选中） | `ddds:src/dev/pages/分类页.tsx:307-308` | `width: isSelected ? 45 : 39,` | `category-header.icon-size-selected`、`category-header.icon-size` | 45px、39px | 一致 |
 | 名称胶囊 | `ddds:src/dev/pages/分类页.tsx:317-320` | `height: 16, flexShrink: 0,` `padding: '0 4px', borderRadius: 30,` `background: isSelected ? '#00B740' : 'transparent',` | `category-header.label-height`、`category-header.label-padding-x`、`category-header.label-radius`、`color.bg.brand` | 16px、4px、30px、#00B740 | 一致 |
-| 名称文字 | `ddds:src/dev/pages/分类页.tsx:323-325` | `fontSize: 11, fontWeight: 500, lineHeight: '14px',` `color: isSelected ? '#fff' : '#1A1A1A',` | `text.standard.11`、`color.text.inverse`、`color.text.primary` | 11px/14px/400、#FFFFFF、#1A1A1A | 偏差：字重 ddds 500、实现 400；列入报告「建议修复」 |
+| 名称文字 | `ddds:src/dev/pages/分类页.tsx:323-325` | `fontSize: 11, fontWeight: 500, lineHeight: '14px',` `color: isSelected ? '#fff' : '#1A1A1A',` | `category-header.label-text`、`color.text.inverse`、`color.text.primary` | 11px/14px/500、#FFFFFF、#1A1A1A | 一致（接手整修 A 新增组件值 `category-header.label-text`，字重由 400 改为 500） |
 | 「全部」按钮 | `ddds:src/dev/pages/分类页.tsx:336` | `height: 70, width: 33` | `category-header.category-row-height`、`category-header.all-button-width` | 70px、33px | 一致 |
-| 「全部」文字 | `ddds:src/dev/pages/分类页.tsx:348` | `fontSize: 12, color: '#00B740', fontFamily: FONT, lineHeight: '14px', fontWeight: 500` | `text.standard.12`、`color.brand.default` | 12px/14px/400、#00B740 | 偏差：字重 ddds 500、实现 400 |
-| 头部与内容之间 | `ddds:src/dev/pages/分类页.tsx:361` | `height: 9, flexShrink: 0` | `space.3` | 3px | 偏差：ddds 头部下方留 9，实现头部下内边距 3；列入报告「建议修复」 |
+| 「全部」文字 | `ddds:src/dev/pages/分类页.tsx:348` | `fontSize: 12, color: '#00B740', fontFamily: FONT, lineHeight: '14px', fontWeight: 500` | `category-header.all-text`、`color.brand.default` | 12px/14px/500、#00B740 | 一致（接手整修 A 新增组件值 `category-header.all-text`，字重由 400 改为 500） |
+| 头部与内容之间 | `ddds:src/dev/pages/分类页.tsx:361` | `height: 9, flexShrink: 0` | `space.9` | 9px | 一致（头部下内边距 9，透明、露出渐变；接手整修 A 由 3 改为 9） |
 
 ### 4.2 CategoryView 分类页主视图
-- **实现文件**：`packages/blocks/src/category-view/`、`packages/ui/src/tabs/`、`packages/biz/src/product-card/`
+- **实现文件**：`packages/blocks/src/category-view/`、`packages/biz/src/product-card/`（接手整修 A 起侧栏在楼层里自己实现，不再用 ui 的 Tabs）
 - 基准：`ddds:src/dev/pages/分类页.tsx:364-490`
 
 | 属性 | 出处 | 出处原文取值 | 实现 | 解析值 | 结论 |
 |---|---|---|---|---|---|
-| 二级分类侧栏宽与底色 | `ddds:src/dev/pages/分类页.tsx:368` | `width: 85, flexShrink: 0, background: '#FAFAFA',` | `tabs.vertical-rail-width`、`tabs.vertical-inactive-bg` | 124px、#F3F3F3 | 偏差：宽 ddds 85、实现 124（ui Tabs 竖排的宽）；底色 #FAFAFA 对 #F3F3F3（ΔE2000 1.43，G5 内）。旧表写成「width: 85, bg: #F7F8FA（分类页.tsx:290）」，已改正；宽度列入报告「建议修复」 |
-| 侧栏行高 | `ddds:src/dev/pages/分类页.tsx:378` | `width: '100%', height: 48,` | `tabs.vertical-row-height` | 48px | 一致 |
+| 二级分类侧栏宽与底色 | `ddds:src/dev/pages/分类页.tsx:368` | `width: 85, flexShrink: 0, background: '#FAFAFA',` | `category-view.sidebar-width`、`color.bg.page` | 85px、#F5F5F5 | 偏差：宽一致（接手整修 A 新增组件值，侧栏由 ui Tabs 竖排的 124 改为楼层自己实现的 85，保持 `tablist`/`tab`、`aria-selected` 与方向键）；底色 #FAFAFA 按 G5 复用 `color.bg.page` #F5F5F5（ΔE2000 1.02），小偏差不处理。旧表写成「width: 85, bg: #F7F8FA（分类页.tsx:290）」，已改正 |
+| 侧栏行高 | `ddds:src/dev/pages/分类页.tsx:378` | `width: '100%', height: 48,` | `category-view.sidebar-row-height` | 48px | 一致 |
 | 选中行底色 | `ddds:src/dev/pages/分类页.tsx:380` | `background: isSel ? '#fff' : 'transparent',` | `color.bg.card` | #FFFFFF | 一致 |
-| 选中标条 | `ddds:src/dev/pages/分类页.tsx:389-390` | `width: 3, height: 24, background: '#00B740',` `borderRadius: '0 2px 2px 0',` | 无（ui Tabs 竖排没有选中标条） | — | 偏差：ddds 选中行左侧有 3×24 绿色标条，实现没有；旧表写成 h16 w3，已改正；列入报告「建议修复」 |
-| 侧栏文字 | `ddds:src/dev/pages/分类页.tsx:394-396` | `fontSize: 12, lineHeight: '14px', fontFamily: FONT,` `color: isSel ? '#00B740' : '#1A1A1A',` | `text.standard.14`、`text.header.14`、`color.brand.default`、`color.text.primary` | 14px/16px/400、14px/16px/500、#00B740、#1A1A1A | 偏差：字号 ddds 12/14、实现 14/16，选中态实现另加粗到 500；颜色一致 |
-| 三级标签栏 | `ddds:src/dev/pages/分类页.tsx:420-421` | `flex: 1, display: 'flex', gap: 6,` `padding: '0 0 0 9px'` | `space.2`、`space.9` | 2px、9px | 偏差：标签间距 ddds 6、实现 2；栏高 ddds 40（`:416`），实现由内容撑出 |
-| 三级标签 | `ddds:src/dev/pages/分类页.tsx:431` | `height: 22, padding: '0 8px', borderRadius: 3` | `size.24`、`space.8`、`radius.2` | 24px、8px、2px | 偏差：高 ddds 22、实现 24，圆角 ddds 3、实现 2 |
+| 选中标条 | `ddds:src/dev/pages/分类页.tsx:389-390` | `width: 3, height: 24, background: '#00B740',` `borderRadius: '0 2px 2px 0',` | `size.3`、`size.24`、`color.brand.default`、`radius.2` | 3px、24px、#00B740、2px | 一致（接手整修 A 新增：选中行左侧竖直居中，旧表写成 h16 w3，已改正） |
+| 侧栏文字 | `ddds:src/dev/pages/分类页.tsx:394-397` | `fontSize: 12, lineHeight: '14px', fontFamily: FONT,` `color: isSel ? '#00B740' : '#1A1A1A',` `fontWeight: isSel ? 500 : 400,` | `text.standard.12`、`category-view.sidebar-active-text`、`color.brand.default`、`color.text.primary` | 12px/14px/400、12px/14px/500、#00B740、#1A1A1A | 一致（接手整修 A 由 14/16 改为 12/14；选中 500 用组件值 `category-view.sidebar-active-text`） |
+| 三级标签栏 | `ddds:src/dev/pages/分类页.tsx:416-421` | `height: 40, display: 'flex', alignItems: 'center',` `flex: 1, display: 'flex', gap: 6,` `padding: '0 0 0 9px'` | `category-view.sub-tag-bar-height`、`space.6`、`space.9` | 40px、6px、9px | 一致（接手整修 A：栏高 40、标签间距由 2 改为 6） |
+| 三级标签 | `ddds:src/dev/pages/分类页.tsx:431` | `height: 22, padding: '0 8px', borderRadius: 3` | `category-view.sub-tag-height`、`space.8`、`radius.3` | 22px、8px、3px | 一致（接手整修 A 由高 24、圆角 2 改正） |
 | 三级标签底色 | `ddds:src/dev/pages/分类页.tsx:433` | `background: isActive ? '#F2FBF5' : '#F5F5F5',` | `color.bg.brand-subtle`、`color.bg.page` | #F2FBF5、#F5F5F5 | 一致 |
 | 三级标签文字 | `ddds:src/dev/pages/分类页.tsx:437-438` | `fontSize: 11, lineHeight: '14px'` `color: isActive ? '#00B740' : '#1A1A1A',` | `text.standard.11`、`color.text.brand`、`color.text.primary` | 11px/14px/400、#00B740、#1A1A1A | 一致 |
-| 排序栏 | `ddds:src/dev/pages/分类页.tsx:460-462` | `height: 32,` `padding: '0 9px',` `borderBottom: '0.5px solid #F5F5F5'` | `size.24`、`space.9`、`color.border.subtle` | 24px、9px、#F5F5F5 | 偏差：高 ddds 32、实现 24；分隔线 ddds 0.5、实现 Tailwind `border-b` 1px；颜色一致 |
+| 排序栏 | `ddds:src/dev/pages/分类页.tsx:460-462` | `height: 32,` `padding: '0 9px',` `borderBottom: '0.5px solid #F5F5F5'` | `size.32`、`space.9`、`size.0-5`、`color.border.subtle` | 32px、9px、0.5px、#F5F5F5 | 一致（接手整修 A 由高 24 改为 32；0.5 分隔线用内侧阴影画——Chromium 在 1 倍屏上会把 0.5px 的 border 取整成 1px） |
 | 排序项间距 | `ddds:src/dev/pages/分类页.tsx:467` | `display: 'flex', gap: 16` | `space.16` | 16px | 一致 |
-| 排序文字 | `ddds:src/dev/pages/分类页.tsx:469` | `fontSize: 12, color: '#4D4D4D', fontFamily: FONT, lineHeight: '14px'` | `text.standard.14`、`color.text.secondary` | 14px/16px/400、#4D4D4D | 偏差：字号 ddds 12、实现 14；颜色一致 |
+| 排序文字 | `ddds:src/dev/pages/分类页.tsx:469` | `fontSize: 12, color: '#4D4D4D', fontFamily: FONT, lineHeight: '14px'` | `text.standard.12`、`color.text.secondary` | 12px/14px/400、#4D4D4D | 一致（接手整修 A 由 14 改为 12；ddds 排序项没有选中态，本楼层的选中项只换成 `color.text.brand`） |
 
 ### 4.3 CartHeader 购物车头部
 - **实现文件**：`packages/blocks/src/cart-header/`
@@ -424,10 +425,10 @@
 | 属性 | 出处 | 出处原文取值 | 实现 | 解析值 | 结论 |
 |---|---|---|---|---|---|
 | 左右留白 | `ddds:src/dev/pages/购物车.tsx:66` | `display: 'flex', alignItems: 'center', padding: '0 9px'` | `space.9` | 9px | 一致 |
-| 配送地址文字 | `ddds:src/dev/pages/购物车.tsx:389` | `fontSize: 12, color: DARK2, fontFamily: F, lineHeight: '14px'` | `text.header.16`、`color.text.primary` | 16px/18px/500、#1A1A1A | 偏差：ddds「配送至：…」是 12/14 #4D4D4D（DARK2，`:24`），实现的站点名是 16/18/500 #1A1A1A；列入报告「建议修复」 |
+| 配送地址文字 | `ddds:src/dev/pages/购物车.tsx:389` | `fontSize: 12, color: DARK2, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.text.secondary` | 12px/14px/400、#4D4D4D | 一致（站点名按 ddds「配送至：…」还原，DARK2 #4D4D4D 见 `:24`；接手整修 A 由 16/18/500 #1A1A1A 改正） |
 | 满减条底与圆角 | `ddds:src/dev/pages/购物车.tsx:399` | `background: '#fff', borderRadius: 12` | `color.bg.brand-subtle`、`radius.card` | #F2FBF5、12px | 偏差：ddds 满减行在白色卡片里，实现是浅绿底的独立横条；圆角一致 |
-| 满减文案 | `ddds:src/dev/pages/购物车.tsx:406` | `fontSize: 12, color: DARK, fontFamily: F, lineHeight: '14px'` | `text.header.14`、`color.text.primary` | 14px/16px/500、#1A1A1A | 偏差：字号字重 ddds 12/400、实现 14/500 |
-| 「去凑单」 | `ddds:src/dev/pages/购物车.tsx:409` | `fontSize: 12, color: GREEN, fontFamily: F, lineHeight: '14px'` | `text.header.14`、`color.brand.default` | 14px/16px/500、#00B740 | 偏差：字号字重 ddds 12/400、实现 14/500；颜色一致（GREEN #00B740，`:21`） |
+| 满减文案 | `ddds:src/dev/pages/购物车.tsx:406` | `fontSize: 12, color: DARK, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.text.primary` | 12px/14px/400、#1A1A1A | 一致（接手整修 A 由 14/500 改为 12/400） |
+| 「去凑单」 | `ddds:src/dev/pages/购物车.tsx:409` | `fontSize: 12, color: GREEN, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.brand.default` | 12px/14px/400、#00B740 | 一致（GREEN #00B740，`:21`；接手整修 A 由 14/500 改为 12/400） |
 | 送达时效 | `ddds:src/dev/pages/购物车.tsx:187` | `fontSize: 11, color: GREEN, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.brand.default` | 12px/14px/400、#00B740 | 偏差：ddds「明日送达」在商品行里、11 号；实现放在头部、12 号 |
 
 ### 4.4 CartItemGroup 购物车商品组
@@ -439,11 +440,12 @@
 | 卡片间距与留白 | `ddds:src/dev/pages/购物车.tsx:381` | `display: 'flex', flexDirection: 'column', gap: 9, padding: '0 9px'` | `space.9` | 9px | 一致 |
 | 卡片底色与圆角 | `ddds:src/dev/pages/购物车.tsx:422` | `background: '#fff', borderRadius: 12` | `color.bg.card`、`radius.card` | #FFFFFF、12px | 一致 |
 | 商品行内边距与间距 | `ddds:src/dev/pages/购物车.tsx:170` | `display: 'flex', gap: 9, alignItems: 'flex-start', padding: 9` | `space.9`、`space.8` | 9px、8px | 偏差：元素间距 ddds 9、实现 8 |
-| 商品图 | `ddds:src/dev/pages/购物车.tsx:175-176` | `width: 75, height: 75` `borderRadius: 9` | `size.72`、`radius.2` | 72px、2px | 偏差：尺寸 ddds 75、实现 72；圆角 ddds 9、实现 2；列入报告「建议修复」 |
-| 商品名 | `ddds:src/dev/pages/购物车.tsx:183` | `fontSize: 14, color: DARK, fontFamily: F, lineHeight: '16px'` | `text.header.14`、`color.text.primary` | 14px/16px/500、#1A1A1A | 偏差：字重 ddds 400、实现 500 |
-| 划线价 | `ddds:src/dev/pages/购物车.tsx:194` | `fontSize: 12, color: GRAY, fontFamily: F, lineHeight: '14px', textDecoration: 'line-through'` | `text.strike.10`、`color.text.disabled` | 10px/10px/400、#B3B3B3 | 偏差：ddds 12 号 #808080（GRAY，`:23`），实现 10 号 #B3B3B3 |
-| 失效区标题 | `ddds:src/dev/pages/购物车.tsx:451` | `fontSize: 14, color: DARK, fontFamily: F, lineHeight: '16px'` | `text.header.14`、`color.text.secondary` | 14px/16px/500、#4D4D4D | 偏差：ddds 400 #1A1A1A，实现 500 #4D4D4D |
-| 「清空失效商品」 | `ddds:src/dev/pages/购物车.tsx:452` | `fontSize: 14, color: RED, fontFamily: F, lineHeight: '16px'` | `text.standard.12`、`color.text.tertiary` | 12px/14px/400、#808080 | 偏差：ddds 14 号红字（RED #FF3133，`:20`），实现 12 号灰字；列入报告「建议修复」 |
+| 商品图 | `ddds:src/dev/pages/购物车.tsx:175-176` | `width: 75, height: 75` `borderRadius: 9` | `cart-item-group.image-size`、`radius.9`、`color.bg.card` | 75px、9px、#FFFFFF | 一致（白底 `:176`；接手整修 A 由 72/r2 改正） |
+| 商品图叠色 | `ddds:src/dev/pages/购物车.tsx:178` | `background: '#f8f8f8', mixBlendMode: 'multiply', borderRadius: 9` | `cart-item-group.image-overlay` | #F8F8F8 | 一致（接手整修 A 新增；图片按 contain 铺，`:177`） |
+| 商品名 | `ddds:src/dev/pages/购物车.tsx:183` | `fontSize: 14, color: DARK, fontFamily: F, lineHeight: '16px'` | `text.standard.14`、`color.text.primary` | 14px/16px/400、#1A1A1A | 一致（接手整修 A 由 500 改为 400） |
+| 划线价 | `ddds:src/dev/pages/购物车.tsx:194` | `fontSize: 12, color: GRAY, fontFamily: F, lineHeight: '14px', textDecoration: 'line-through'` | `text.strike.12`、`color.text.tertiary` | 12px/14px/400、#808080 | 一致（GRAY #808080，`:23`；接手整修 A 由 10 号 #B3B3B3 改正） |
+| 失效区标题 | `ddds:src/dev/pages/购物车.tsx:451` | `fontSize: 14, color: DARK, fontFamily: F, lineHeight: '16px'` | `text.standard.14`、`color.text.primary` | 14px/16px/400、#1A1A1A | 一致（接手整修 A 由 500 #4D4D4D 改正；标题文案仍是「失效商品 (N)」） |
+| 「清空失效商品」 | `ddds:src/dev/pages/购物车.tsx:452` | `fontSize: 14, color: RED, fontFamily: F, lineHeight: '16px'` | `text.standard.14`、`color.status.error` | 14px/16px/400、#FF3133 | 一致（RED #FF3133，`:20`；破坏性操作取 `color.status.error`。接手整修 A 由 12 号灰字改正） |
 
 ### 4.5 CartSettleBar 购物车结算栏
 - **实现文件**：`packages/blocks/src/cart-settle-bar/`
@@ -451,12 +453,13 @@
 
 | 属性 | 出处 | 出处原文取值 | 实现 | 解析值 | 结论 |
 |---|---|---|---|---|---|
-| 栏底色与内边距 | `ddds:src/dev/pages/购物车.tsx:511` | `background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 9px 6px 18px'` | `color.bg.card`、`space.6`、`space.9` | #FFFFFF、6px、9px | 偏差：左内边距 ddds 18、实现 9；上下与右一致 |
-| 全选 | `ddds:src/dev/pages/购物车.tsx:512-514` | `onClick={toggleAll}` `fontSize: 12, color: DARK, fontFamily: F, lineHeight: '14px'` | `text.standard.14`、`color.text.secondary` | 14px/16px/400、#4D4D4D | 偏差：文字 ddds 12/14 #1A1A1A、实现 14/16 #4D4D4D。行为一致：接手 T7 起全选是真实状态变化（绑定 `set cartCheckedIds`，`content/pages/cart/page.json`；测试 `packages/page/test/browser/cart-page.test.tsx:81`），旧表「全选联动状态」而实际只弹 toast 的情况已不存在 |
+| 栏底色与内边距 | `ddds:src/dev/pages/购物车.tsx:511` | `background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 9px 6px 18px'` | `color.bg.card`、`space.6`、`space.9`、`space.18` | #FFFFFF、6px、9px、18px | 一致（接手整修 A 左内边距由 9 改为 18） |
+| 全选 | `ddds:src/dev/pages/购物车.tsx:512-514` | `onClick={toggleAll}` `fontSize: 12, color: DARK, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.text.primary` | 12px/14px/400、#1A1A1A | 一致（接手整修 A 由 14/16 #4D4D4D 改正）。行为：接手 T7 起全选是真实状态变化（绑定 `set cartCheckedIds`，`content/pages/cart/page.json`；测试 `packages/page/test/browser/cart-page.test.tsx:81`），旧表「全选联动状态」而实际只弹 toast 的情况已不存在 |
 | 合计 | `ddds:src/dev/pages/购物车.tsx:519` | `fontSize: 12, color: DARK, fontFamily: F, lineHeight: '14px'` | `text.standard.12`、`color.text.primary` | 12px/14px/400、#1A1A1A | 一致 |
 | 已减金额 | `ddds:src/dev/pages/购物车.tsx:522` | `fontSize: 12, color: RED, fontFamily: F, lineHeight: '14px'` | `text.standard.11`、`color.price.default` | 11px/14px/400、#FF3133 | 偏差：字号 ddds 12、实现 11 |
-| 合计与按钮间距 | `ddds:src/dev/pages/购物车.tsx:516` | `display: 'flex', alignItems: 'center', gap: 6` | `space.12` | 12px | 偏差：ddds 6、实现 12 |
-| 结算按钮 | `ddds:src/dev/pages/购物车.tsx:535-537` | `width: 105, background: 'linear-gradient(to right, #ff5758, #ef3d3e)',` `borderRadius: 100,` `padding: '12px 14px',` | ui `Button` primary large | 绿色渐变（`gradient.brand`）、高 30 | 偏差：ddds 是红色渐变、高约 42 的结算按钮，实现用 ui Button 的绿色主按钮（Large 30）；列入报告「建议修复」 |
+| 合计与按钮间距 | `ddds:src/dev/pages/购物车.tsx:516` | `display: 'flex', alignItems: 'center', gap: 6` | `space.6` | 6px | 一致（接手整修 A 由 12 改为 6） |
+| 结算按钮 | `ddds:src/dev/pages/购物车.tsx:535-537` | `width: 105, background: 'linear-gradient(to right, #ff5758, #ef3d3e)',` `borderRadius: 100,` `padding: '12px 14px',` | `cart-settle-bar.button-width`、`gradient.promo-red`、`radius.full`、`space.12`、`space.14` | 105px、#FF5758→#EF3D3E、9999px、12px、14px | 一致（高 42 = 12 + 18 + 12；渐变复用 `gradient.promo-red`，ΔE2000 0，向右 90deg；全圆角按 G5 用 `radius.full`。接手整修 A 由 ui Button 绿色 Large 30 改为楼层里的 Pressable：ui Button 没有红色类型） |
+| 结算按钮文字 | `ddds:src/dev/pages/购物车.tsx:539` | `fontSize: 16, color: '#fff', fontFamily: F, lineHeight: '18px'` | `text.standard.16`、`color.text.inverse` | 16px/18px/400、#FFFFFF | 一致（接手整修 A 新增） |
 
 ### 4.6 ProfileHeader「我的」头部与会员卡
 - **实现文件**：`packages/blocks/src/profile-header/`
@@ -763,7 +766,7 @@
 | 送达时效 | `figma:I25720:188929;4470:134371` | `fill=#00B740 font=14/16/500/0` | `text.header.14`、`color.brand.default` | 14px/16px/500、#00B740 | 一致 |
 | 商品甬道 | `figma:I25720:188929;4470:134374` | `layout=H pad=12/0/0/9 gap=9 clip` | `space.12`、`space.9` | 12px、9px | 一致 |
 | 商品图 | `figma:I25720:188929;4470:134375;2760:5087` | `54x54 at=0,0 r=9 fill=#FFFFFF` | `order-item-corridor.item-size`、`radius.9`、`color.bg.card` | 54px、9px、#FFFFFF | 一致 |
-| 商品图叠色 | `figma:I25720:188929;4470:134375;2760:5089` | `fill=#F8F8F8 blend=MULTIPLY` | `stepper.box-bg` | #F7F7F7 | 偏差：Figma #F8F8F8、实现借用 Stepper 的 #F7F7F7（差 1 个色阶），且跨组件引用了 `stepper.*`，与 T11–T13「组件值不跨组件引用」的做法不一致；列入报告「建议修复」 |
+| 商品图叠色 | `figma:I25720:188929;4470:134375;2760:5089` | `fill=#F8F8F8 blend=MULTIPLY` | `order-item-corridor.image-overlay` | #F8F8F8 | 一致（接手整修 A 登记自己的组件值，不再借用 `stepper.box-bg` #F7F7F7） |
 | 温层标签 | `figma:I25720:188929;4470:134379;2861:6352` | `23x13 at=0,0 r=9 fill=GRADIENT_LINEAR(#3F72F2→#265BE1)` | `order-item-corridor.temperature-tag-gradient`、`radius.9` | #3F72F2→#265BE1、9px | 一致 |
 | 「查看更多」阴影 | `figma:I25720:188929;10232:95916;2977:11736` | `op=0.6 fill=#CCCCCC fx=LAYER_BLUR(0,0,14,0)` | `order-item-corridor.more-shadow`、`order-item-corridor.more-shadow-blur` | rgba(204, 204, 204, 0.6)、7px | 偏差：数值经过换算——Figma 图层模糊 14 是半径，CSS `blur()` 取标准差，按 Figma 开发模式「复制为 CSS」换算为 7（见变量描述），视觉等价，不处理 |
 | 「共10件」 | `figma:I25720:188929;10232:95919` | `fill=#808080 font=12/14/400/0` | `text.standard.12`、`color.text.tertiary` | 12px/14px/400、#808080 | 一致 |

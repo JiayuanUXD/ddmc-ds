@@ -187,11 +187,51 @@
       }
     }
   },
+  "cart-item-group": {
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$description": "购物车商品图上叠的正片叠底色，ddds src/dev/pages/购物车.tsx:178 原值 background: '#f8f8f8', mixBlendMode: 'multiply'（底下是白底 :176）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车商品组·商品图叠色",
+          "provisional": true,
+          "figmaPath": "cart-item-group/image-overlay"
+        }
+      }
+    },
+    "image-size": {
+      "$type": "dimension",
+      "$value": "75px",
+      "$description": "购物车商品行商品图尺寸，ddds src/dev/pages/购物车.tsx:175 原值 width: 75, height: 75（失效商品图同为 75，:242）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车商品组·商品图边长",
+          "provisional": true,
+          "figmaPath": "cart-item-group/image-size"
+        }
+      }
+    }
+  },
+  "cart-settle-bar": {
+    "button-width": {
+      "$type": "dimension",
+      "$value": "105px",
+      "$description": "「去结算」按钮宽度，ddds src/dev/pages/购物车.tsx:535 原值 width: 105（渐变用 gradient.promo-red，原值 linear-gradient(to right, #ff5758, #ef3d3e)，ΔE2000 0）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算栏·结算按钮宽",
+          "provisional": true,
+          "figmaPath": "cart-settle-bar/button-width"
+        }
+      }
+    }
+  },
   "category-header": {
     "all-button-width": {
       "$type": "dimension",
       "$value": "33px",
-      "$description": "右侧固定「全部」按钮宽度 33px，高度撑满 70px 行高，来自 ddds src/dev/pages/分类页.tsx 第 340 行",
+      "$description": "右侧固定「全部」按钮宽度，高度撑满 70 行高，ddds src/dev/pages/分类页.tsx:336 原值 height: 70, width: 33",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·全部按钮宽",
@@ -203,7 +243,7 @@
     "category-row-height": {
       "$type": "dimension",
       "$value": "70px",
-      "$description": "分类页一级分类横向滚动区域高度 70px，来自 ddds src/dev/pages/分类页.tsx 第 274 行",
+      "$description": "分类页一级分类横向滚动区域高度，ddds src/dev/pages/分类页.tsx:274 原值 height: 70",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类行高",
@@ -215,7 +255,7 @@
     "icon-box-height": {
       "$type": "dimension",
       "$value": "45px",
-      "$description": "一级分类图标容器固定高 45px，图标底部对齐，来自 ddds src/dev/pages/分类页.tsx 第 300 行",
+      "$description": "一级分类图标容器固定高度，图标底部对齐，ddds src/dev/pages/分类页.tsx:300 原值 width: 61, height: 45",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类图标容器高",
@@ -227,7 +267,7 @@
     "icon-size": {
       "$type": "dimension",
       "$value": "39px",
-      "$description": "未选中态图标 39px，距容器顶部留 6px，来自 ddds src/dev/pages/分类页.tsx 第 307 行",
+      "$description": "一级分类未选中态图标尺寸，ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 39",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·未选中态图标尺寸",
@@ -239,7 +279,7 @@
     "icon-size-selected": {
       "$type": "dimension",
       "$value": "45px",
-      "$description": "选中态图标撑满 45px 容器，来自 ddds src/dev/pages/分类页.tsx 第 307 行",
+      "$description": "一级分类选中态图标尺寸（撑满 45 的图标容器），ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 45",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·选中态图标尺寸",
@@ -251,7 +291,7 @@
     "item-gap": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "一级分类图标与文字标签间距 4px，来自 ddds src/dev/pages/分类页.tsx 第 292 行",
+      "$description": "一级分类图标与文字标签间距，ddds src/dev/pages/分类页.tsx:294 原值 gap: 4",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类图标与文字间距",
@@ -263,7 +303,7 @@
     "item-height": {
       "$type": "dimension",
       "$value": "67px",
-      "$description": "一级分类项固定高度 67px，来自 ddds src/dev/pages/分类页.tsx 第 288 行",
+      "$description": "一级分类项固定高度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 67",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类项高",
@@ -275,7 +315,7 @@
     "item-width": {
       "$type": "dimension",
       "$value": "61px",
-      "$description": "一级分类项固定宽度 61px，来自 ddds src/dev/pages/分类页.tsx 第 288 行",
+      "$description": "一级分类项固定宽度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 61",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类项宽",
@@ -287,7 +327,7 @@
     "label-height": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "一级分类文字标签容器固定高 16px，来自 ddds src/dev/pages/分类页.tsx 第 319 行",
+      "$description": "一级分类文字标签容器固定高度，ddds src/dev/pages/分类页.tsx:317 原值 height: 16",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签高",
@@ -299,7 +339,7 @@
     "label-padding-x": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "一级分类文字标签左右内边距 4px，来自 ddds src/dev/pages/分类页.tsx 第 322 行",
+      "$description": "一级分类文字标签左右内边距，ddds src/dev/pages/分类页.tsx:319 原值 padding: '0 4px'",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签横向内边距",
@@ -311,7 +351,7 @@
     "label-radius": {
       "$type": "dimension",
       "$value": "30px",
-      "$description": "一级分类文字标签圆角 30px，来自 ddds src/dev/pages/分类页.tsx 第 322 行",
+      "$description": "一级分类文字标签圆角，ddds src/dev/pages/分类页.tsx:319 原值 borderRadius: 30",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签圆角",
@@ -323,7 +363,7 @@
     "list-padding-left": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "一级分类横向滚动区左内边距 7px，来自 ddds src/dev/pages/分类页.tsx 第 280 行",
+      "$description": "一级分类横向滚动区左内边距，ddds src/dev/pages/分类页.tsx:280 原值 paddingLeft: 7",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表左内边距",
@@ -335,7 +375,7 @@
     "list-padding-right": {
       "$type": "dimension",
       "$value": "44px",
-      "$description": "一级分类横向滚动区右内边距 44px，为右侧「全部」按钮留位，来自 ddds src/dev/pages/分类页.tsx 第 280 行",
+      "$description": "一级分类横向滚动区右内边距（为右侧「全部」按钮留位），ddds src/dev/pages/分类页.tsx:280 原值 paddingRight: 44",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表右内边距",
@@ -347,12 +387,62 @@
     "list-padding-top": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "一级分类横向滚动区上内边距 3px，来自 ddds src/dev/pages/分类页.tsx 第 281 行",
+      "$description": "一级分类横向滚动区上内边距，ddds src/dev/pages/分类页.tsx:281 原值 paddingTop: 3",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表上内边距",
           "provisional": true,
           "figmaPath": "category-header/list-padding-top"
+        }
+      }
+    }
+  },
+  "category-view": {
+    "sidebar-row-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "二级分类每行高度，ddds src/dev/pages/分类页.tsx:378 原值 height: 48",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类行高",
+          "provisional": true,
+          "figmaPath": "category-view/sidebar-row-height"
+        }
+      }
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "二级分类侧栏宽度，ddds src/dev/pages/分类页.tsx:368 原值 width: 85（ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类侧栏宽",
+          "provisional": true,
+          "figmaPath": "category-view/sidebar-width"
+        }
+      }
+    },
+    "sub-tag-bar-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "三级标签栏高度，ddds src/dev/pages/分类页.tsx:416 原值 height: 40",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·三级标签栏高",
+          "provisional": true,
+          "figmaPath": "category-view/sub-tag-bar-height"
+        }
+      }
+    },
+    "sub-tag-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "三级标签高度，ddds src/dev/pages/分类页.tsx:431 原值 height: 22",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·三级标签高",
+          "provisional": true,
+          "figmaPath": "category-view/sub-tag-height"
         }
       }
     }
@@ -1163,7 +1253,7 @@
     "badge-bg": {
       "$type": "color",
       "$value": "#FF3133",
-      "$description": "金刚位图标右上角红色角标底色，来自 ddds src/components/金刚位/金刚位.tsx 第 55 行 #FF3133",
+      "$description": "金刚位图标右上角红色角标底色，ddds src/components/金刚位/金刚位.tsx:55 原值 '#FF3133'",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
@@ -1175,7 +1265,7 @@
     "badge-font-size": {
       "$type": "dimension",
       "$value": "9px",
-      "$description": "金刚位角标文字字号，来自 ddds src/components/金刚位/金刚位.tsx 第 66 行 fontSize 9",
+      "$description": "金刚位角标文字字号，ddds src/components/金刚位/金刚位.tsx:66 原值 fontSize 9",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标字号",
@@ -1187,7 +1277,7 @@
     "badge-line-height": {
       "$type": "dimension",
       "$value": "10px",
-      "$description": "金刚位角标文字行高，来自 ddds src/components/金刚位/金刚位.tsx 第 69 行 lineHeight 10px",
+      "$description": "金刚位角标文字行高，ddds src/components/金刚位/金刚位.tsx:69 原值 lineHeight '10px'",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标行高",
@@ -1199,7 +1289,7 @@
     "badge-padding-x": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "金刚位角标水平内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 3px",
+      "$description": "金刚位角标水平内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的左右 3px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标水平内边距",
@@ -1211,7 +1301,7 @@
     "badge-padding-y": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "金刚位角标垂直内边距，来自 ddds src/components/金刚位/金刚位.tsx 第 59 行 padding 2.5px",
+      "$description": "金刚位角标垂直内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的上下 2.5px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标垂直内边距",
@@ -1223,7 +1313,7 @@
     "badge-radius-round": {
       "$type": "dimension",
       "$value": "7.5px",
-      "$description": "金刚位角标右上/左上/右下圆角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 7.5px",
+      "$description": "金刚位角标左上/右上/右下圆角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 7.5px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标大圆角",
@@ -1235,7 +1325,7 @@
     "badge-radius-sharp": {
       "$type": "dimension",
       "$value": "2px",
-      "$description": "金刚位角标左下直角，来自 ddds src/components/金刚位/金刚位.tsx 第 57 行 2px",
+      "$description": "金刚位角标左下角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 2px",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标小圆角",
@@ -1247,7 +1337,7 @@
     "card-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.97)",
-      "$description": "ddds「金刚位」宫格卡片背景，src/components/金刚位/金刚位.tsx 第 175 行",
+      "$description": "ddds「金刚位」宫格卡片背景，ddds src/components/金刚位/金刚位.tsx:175 原值 'rgba(255,255,255,0.97)'",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·卡片背景色",
@@ -1259,7 +1349,7 @@
     "indicator-height": {
       "$type": "dimension",
       "$value": "5px",
-      "$description": "金刚位分页指示器高度，来自 ddds src/components/金刚位/金刚位.tsx 第 124 行 height 5",
+      "$description": "金刚位分页指示器高度，ddds src/components/金刚位/金刚位.tsx:124 原值 height 5",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页指示器高度",
@@ -1271,7 +1361,7 @@
     "indicator-pill-width": {
       "$type": "dimension",
       "$value": "12.5px",
-      "$description": "金刚位分页指示器滑块宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 111 行 pillWidth 12.5",
+      "$description": "金刚位分页指示器滑块宽度，ddds src/components/金刚位/金刚位.tsx:111 原值 pillWidth = 12.5",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页滑块宽度",
@@ -1283,7 +1373,7 @@
     "indicator-track-width": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "金刚位分页指示器轨道宽度，来自 ddds src/components/金刚位/金刚位.tsx 第 110 行 trackWidth 22",
+      "$description": "金刚位分页指示器轨道宽度，ddds src/components/金刚位/金刚位.tsx:110 原值 trackWidth = 22",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页轨道宽度",
@@ -1295,7 +1385,7 @@
     "label-color-small": {
       "$type": "color",
       "$value": "#333333",
-      "$description": "金刚位小图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行其余尺寸 #4D4D4D",
+      "$description": "金刚位小图标（38）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #333333（:22 注释「第三行小图标用 Dark/Primary #333」）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标标签文字颜色",
@@ -1307,7 +1397,7 @@
     "label-color-standard": {
       "$type": "color",
       "$value": "#4D4D4D",
-      "$description": "金刚位标准图标文字颜色，来自 ddds src/components/金刚位/金刚位.tsx 第 23 行 size === 38 时 #333333",
+      "$description": "金刚位标准图标（48）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #4D4D4D（:22 注释「标准行用 Dark/2 #4D4D4D」）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
@@ -1319,7 +1409,7 @@
     "small-icon-size": {
       "$type": "dimension",
       "$value": "38px",
-      "$description": "金刚位小图标尺寸（第 3 行），来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位小图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 38",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标尺寸",
@@ -1331,7 +1421,7 @@
     "standard-icon-size": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "金刚位标准图标尺寸（第 1-2 行），来自 ddds src/components/金刚位/金刚位.tsx",
+      "$description": "金刚位标准图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 48（组件缺省值同为 48，src/components/金刚位/金刚位.tsx:20）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准图标尺寸",
@@ -1944,6 +2034,18 @@
     }
   },
   "order-item-corridor": {
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;4470:134375;2760:5089（商品图组件里的矩形「叠加色」，组件 4470:134364 内 I4470:134375;2760:5089）填充 #F8F8F8、混合模式 MULTIPLY，原值 #F8F8F8 blend=MULTIPLY。接手整修 A 登记：原来借用 stepper.box-bg #F7F7F7（跨组件引用，T14 对照表 §5.13 偏差）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·商品图叠色",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/image-overlay"
+        }
+      }
+    },
     "item-size": {
       "$type": "size",
       "$value": "54px",
@@ -3809,7 +3911,7 @@
     "card-width": {
       "$type": "dimension",
       "$value": "306px",
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡宽度 306px（src/blocks/灵魂菜谱/index.tsx 第 45 行）",
+      "$description": "ddds「灵魂菜谱」菜谱卡宽度，ddds src/blocks/灵魂菜谱/index.tsx:45 原值 width: 306",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·菜谱卡宽度",
@@ -3821,7 +3923,7 @@
     "chip-bg": {
       "$type": "color",
       "$value": "#FFDBB4",
-      "$description": "final-fix-D（D2，final-fix-C 推翻 exception.soul-recipe-illustration-colors 后按 P2-R6 第②类补的未来组件变量）：ddds「灵魂菜谱」推荐做法芯片背景色（食材标签），设计上下文节点 25708:143163；ddds 源码 src/blocks/灵魂菜谱/index.tsx 第 63 行注释「Figma 底 #FFDBB4 / 字 #763900，取最接近 token accentOrange.opacity30 / accentGold.brown1」印证（实现里用近似色 accentOrange.opacity30 顶替，这里按 Figma 精确值登记）。重新核对确认这是卡片本身的 UI 底色（不是插画/封面图的画面颜色），色板无精确对应。「灵魂菜谱」是商详推荐楼层，规划阶段 4 随楼层落地",
+      "$description": "ddds「灵魂菜谱」食材标签底色，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「Figma 底 #FFDBB4 / 字 #763900」（ddds 渲染时用近似色 accentOrange.opacity30 顶替，:64），这里按注释里的 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·芯片底色",
@@ -3833,7 +3935,7 @@
     "chip-label-text": {
       "$type": "color",
       "$value": "#763900",
-      "$description": "final-fix-D（D2）：与 chip-bg 成对使用的芯片文字色，设计上下文节点 25708:143167；ddds 源码第 63 行同一条注释印证（实现里用近似色 accentGold.brown1 顶替）；色板无精确对应；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」食材标签文字色，与 chip-bg 成对，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「字 #763900」（ddds 渲染时用近似色 accentGold.brown1 顶替，:64）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·芯片文字色",
@@ -3845,7 +3947,7 @@
     "cover-height": {
       "$type": "dimension",
       "$value": "230px",
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡封面高度 230px（src/blocks/灵魂菜谱/index.tsx 第 46 行）",
+      "$description": "ddds「灵魂菜谱」菜谱卡封面高度，ddds src/blocks/灵魂菜谱/index.tsx:46 原值 height: 230",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面高度",
@@ -3857,7 +3959,7 @@
     "cover-text-top": {
       "$type": "dimension",
       "$value": "98px",
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」封面艺术字顶偏移 98px（src/blocks/灵魂菜谱/index.tsx 第 50 行）",
+      "$description": "ddds「灵魂菜谱」封面艺术字顶偏移，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 top: 98",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面文字顶偏移",
@@ -3869,7 +3971,7 @@
     "description-text": {
       "$type": "color",
       "$value": "#FFF4CB",
-      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），设计上下文节点 25708:143168；ddds 源码第 69 行注释「Figma 字色 #FFF4CB，取最接近 token accentGoldMember.gold4」印证（实现里用近似色顶替）；色板无精确对应；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），ddds src/blocks/灵魂菜谱/index.tsx:69 注释原值「Figma 字色 #FFF4CB」（ddds 渲染时用近似色 accentGoldMember.gold4 顶替）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·说明文字色",
@@ -3881,7 +3983,7 @@
     "image-border-width": {
       "$type": "dimension",
       "$value": "0.6px",
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」食材图描边宽度 0.6px（src/blocks/灵魂菜谱/index.tsx 第 59 行）",
+      "$description": "ddds「灵魂菜谱」食材图描边宽度，ddds src/blocks/灵魂菜谱/index.tsx:59 原值 border 0.6px solid",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·配图描边宽度",
@@ -3893,7 +3995,7 @@
     "image-stroke": {
       "$type": "color",
       "$value": "#FFEAD3",
-      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」食材图描边色，设计上下文节点 25708:143161；ddds 源码第 58 行注释「Figma 描边 #FFEAD3，取最接近 token accentGold.hover」印证（实现里用近似色 accentGold.hover 顶替）；色板无精确对应；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」食材图描边色，ddds src/blocks/灵魂菜谱/index.tsx:58 注释原值「Figma 描边 #FFEAD3」（ddds 渲染时用近似色 accentGold.hover 顶替，:59）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·配图描边色",
@@ -3905,7 +4007,7 @@
     "play-icon-size": {
       "$type": "dimension",
       "$value": "28.5px",
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」视频播放按钮尺寸 28.5px（src/blocks/灵魂菜谱/index.tsx 第 54 行）",
+      "$description": "ddds「灵魂菜谱」视频播放按钮尺寸，ddds src/blocks/灵魂菜谱/index.tsx:54 原值 width: 28.5, height: 28.5",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·播放按钮尺寸",

@@ -1,0 +1,26 @@
+{
+  "cart-item-group": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "75px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车商品组·商品图边长",
+          "provisional": true
+        }
+      },
+      "$description": "购物车商品行商品图尺寸，ddds src/dev/pages/购物车.tsx:175 原值 width: 75, height: 75（失效商品图同为 75，:242）"
+    },
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车商品组·商品图叠色",
+          "provisional": true
+        }
+      },
+      "$description": "购物车商品图上叠的正片叠底色，ddds src/dev/pages/购物车.tsx:178 原值 background: '#f8f8f8', mixBlendMode: 'multiply'（底下是白底 :176）"
+    }
+  }
+}

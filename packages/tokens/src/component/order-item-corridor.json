@@ -26,6 +26,17 @@
       },
       "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;4470:134379;2861:6352（温层标签「蒙版」）渐变 #3F72F2→#265BE1；角度由渐变把手 (0.41,0.36)→(0.88,0.65) 在 23×13 的框里换算为 109.22°（近似，CSS 渐变线长度与 Figma 把手不完全相同）"
     },
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "提单页商品泳道·商品图叠色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;4470:134375;2760:5089（商品图组件里的矩形「叠加色」，组件 4470:134364 内 I4470:134375;2760:5089）填充 #F8F8F8、混合模式 MULTIPLY，原值 #F8F8F8 blend=MULTIPLY。接手整修 A 登记：原来借用 stepper.box-bg #F7F7F7（跨组件引用，T14 对照表 §5.13 偏差）"
+    },
     "more-shadow": {
       "$type": "color",
       "$value": "rgba(204, 204, 204, 0.6)",

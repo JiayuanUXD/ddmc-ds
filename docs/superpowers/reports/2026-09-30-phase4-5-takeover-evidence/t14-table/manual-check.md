@@ -4,6 +4,8 @@
 
 核对时的提交：本任务工作树 `fix/phase45-takeover` 的 `687aa5e`（对照表与本文件所在提交；核对的实现代码与它的父提交 `6bdadda` 相同，T14 没有改实现）。
 
+接手整修 A（T14 建议修复 1–7 落地后）删去两行：4.2#4 CategoryView 选中标条、4.5#6 CartSettleBar 结算按钮——实现改成了设计变量（`size.3`、`size.24`、`radius.2`；`cart-settle-bar.button-width`、`gradient.promo-red` 等），这两行改由脚本自动核对（`t15b-fixes/verify.txt`），不再需要人工结论。其余行号不受影响（§4.4、§4.5 新增的两行插在这两节已有人工行之后或本节没有人工行）。
+
 | 行号 | 属性 | 为什么要人工核对 | 核对依据（实现源码） | 结论 |
 |---|---|---|---|---|
 | 2.1#5 | SearchBar 扫码图标 | 实现是 ui Icon | `packages/biz/src/search-bar/SearchBar.tsx` 扫码按钮里是 `<Icon name="Scanner" size={16} />`，与 ddds `搜索栏.tsx:27` 同名同尺寸 | 一致 |
@@ -17,8 +19,6 @@
 | 3.2#4 | HomeBanner 图片铺满 | 实现是 `<img>` 样式 | `packages/blocks/src/home-banner/index.tsx`：`<img>` 的 `width: '100%'`、`display: 'block'`、`objectFit: 'cover'`；外层左右 `space.9`，390 宽下图片宽 372 | 一致 |
 | 3.12#2 | RichTextDetail 通栏宽度 | 实现是「不加左右外边距」 | `packages/blocks/src/rich-text-detail/index.tsx` 外层只有 `marginTop: vars.space['9']`，没有左右外边距，宽度随页面（390） | 一致（D-7：ddds 注释按 375 画布） |
 | 3.12#3 | RichTextDetail 详情长图 | 实现是 `<img>` 样式 | 同文件 `<img>` 的 `display: 'block'`、`width: '100%'`、`height: 'auto'`，与 ddds `图文详情/index.tsx:23` 相同 | 一致 |
-| 4.2#4 | CategoryView 选中标条 | 实现里没有这个元素 | `packages/ui/src/tabs/Tabs.tsx:100-125` 竖排分支只画按钮底色与文字，没有 3×24 标条；`packages/blocks/src/category-view/index.tsx` 直接用 ui Tabs，也没有另画 | 偏差（与表中结论相同）：缺 ddds `分类页.tsx:389-390` 的选中标条，列入报告「建议修复」 |
-| 4.5#6 | CartSettleBar 结算按钮 | 实现是 ui Button | `packages/blocks/src/cart-settle-bar/index.tsx` 用 `<Button variant="primary" size="large">`；`packages/ui/src/button/Button.tsx:40` large 是 `h-30`，`:76` primary 底是 `gradient.brand`（绿） | 偏差（与表中结论相同）：ddds 是宽 105、红色渐变 #ff5758→#ef3d3e、内边距 12/14 的按钮（`购物车.tsx:535-537`），列入报告「建议修复」 |
 | 4.8#4 | ProfileServiceGrid 图标图片 | 实现是 `<img>` 样式 | `packages/blocks/src/profile-service-grid/index.tsx:32`：`<img className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />`，放在 40×40 居中容器里 | 一致（ddds 给原宽高加 `contain`，结果相同） |
 | 5.7#7 | OrderRiderPanel 未读角标 | 实现是 ui Badge | `packages/blocks/src/order-rider-panel/index.tsx:87`：`<Badge count={c.badge} bordered className="absolute top-0 left-16" />`；ui Badge 数字小号 16、#FF3133 | 偏差（与表中结论相同）：帧里 15、#FF4D4D，已写进 rules.md |
 | 5.9#7 | OrderRewardEntry 箭头 | 实现是 ui Icon | `packages/blocks/src/order-reward-entry/index.tsx`：`<Icon name="Right 2" size={16} className="icon-primary" />`；`packages/blocks/test/browser/order-detail-blocks.test.tsx`「20g饲料待领取」用例断言与 Icon「Right 2」16 同一图形、宽 16、与文字间距 3（本任务前置提交 `6bdadda` 补的断言） | 一致 |

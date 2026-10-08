@@ -108,6 +108,23 @@
     }
   },
   "category-header": {
+    "all-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "右侧「全部」按钮文字，ddds src/dev/pages/分类页.tsx:348 原值 fontSize: 12, lineHeight: '14px', fontWeight: 500（颜色 #00B740 用 color.brand.default）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·「全部」文字",
+          "provisional": true,
+          "figmaPath": "category-header/all-text"
+        }
+      }
+    },
     "bg-gradient": {
       "$type": "gradient",
       "$value": [
@@ -120,13 +137,49 @@
           "position": 1
         }
       ],
-      "$description": "分类页顶部背景淡色渐变，来自 ddds src/dev/pages/分类页.tsx 第 250 行",
+      "$description": "分类页顶部背景淡色渐变，ddds src/dev/pages/分类页.tsx:250 原值 linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%)",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·背景渐变",
           "provisional": true,
           "figmaPath": "category-header/bg-gradient",
           "angle": 153
+        }
+      }
+    },
+    "label-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "一级分类名称文字，ddds src/dev/pages/分类页.tsx:323 原值 fontSize: 11, fontWeight: 500, lineHeight: '14px'；没有 11/14/500 的基础文字样式（text.standard.11 是 400）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页头部·一级分类名称文字",
+          "provisional": true,
+          "figmaPath": "category-header/label-text"
+        }
+      }
+    }
+  },
+  "category-view": {
+    "sidebar-active-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "二级分类选中行文字，ddds src/dev/pages/分类页.tsx:394-397 原值 fontSize: 12, lineHeight: '14px', fontWeight: isSel ? 500 : 400 的 500（未选中用 text.standard.12）；没有 12/14/500 的基础文字样式",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·二级分类选中文字",
+          "provisional": true,
+          "figmaPath": "category-view/sidebar-active-text"
         }
       }
     }
@@ -870,11 +923,11 @@
           "position": 0
         },
         {
-          "color": "#FAFAFC",
+          "color": "#F5F5F5",
           "position": 1
         }
       ],
-      "$description": "ddds「金刚位区」楼层背景渐变，src/blocks/金刚位区/index.tsx 第 24 行",
+      "$description": "ddds「金刚位区」楼层背景渐变，ddds src/blocks/金刚位区/index.tsx:24 原值 linear-gradient(180deg, light.white 0%, dark.black4 100%)；light.white #FFFFFF、dark.black4 #F5F5F5 见 ddds src/tokens/colors.ts:24（首页内联版 src/dev/pages/首页.tsx:445 同为 #ffffff→#F5F5F5）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向这一行，取值却不是这一行的颜色，T14 对照表 §3.3）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·楼层背景渐变",
@@ -2063,13 +2116,30 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」菜谱封面底部压暗渐变 `linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)`，第 11 行，保证叠在封面图上的白字可读）；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」封面底部压暗渐变，ddds src/blocks/灵魂菜谱/index.tsx:11 原值 linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)，保证叠在封面图上的白字可读",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面底部压暗渐变",
           "provisional": true,
           "figmaPath": "soul-recipe/cover-dim-gradient",
           "angle": 180
+        }
+      }
+    },
+    "cover-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.24}",
+        "lineHeight": "{font.line-height.28}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "ddds「灵魂菜谱」封面艺术字，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 fontSize: 24, fontWeight: 600（ddds 没写行高，沿用 text.header.24 的 28）。字族原文 \"zihunbudingti, 'PingFang SC', sans-serif\"（:18 注释：Figma 用「字魂布丁体」，无该字体时回退系统字体）：ddds 与本仓库都没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面艺术字",
+          "provisional": true,
+          "figmaPath": "soul-recipe/cover-text"
         }
       }
     },
@@ -2082,7 +2152,7 @@
         "spread": "0px",
         "color": "#C14500"
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱封面艺术字投影 `0 2px 0 rgb(193,69,0)`，src/blocks/灵魂菜谱/index.tsx 第 13 行，与既有 4 级中性灰阴影都不同色，属于装饰性艺术字描边效果）。「灵魂菜谱」是商详推荐楼层（对应设计上下文「推荐做法/灵魂菜谱」），规划阶段 4 随楼层落地",
+      "$description": "ddds「灵魂菜谱」封面艺术字投影，ddds src/blocks/灵魂菜谱/index.tsx:14 原值 '0 2px 0 rgb(193,69,0)'，装饰性艺术字描边效果，与 4 级中性灰阴影都不同色",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面艺术字投影",
@@ -2103,7 +2173,7 @@
           "position": 0.996
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变 `linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)`，第 12 行；设计上下文「灵魂食材」节点与 ddds 源码两处独立来源印证）；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变，ddds src/blocks/灵魂菜谱/index.tsx:12 原值 linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·灵魂食材条渐变底",
@@ -2122,7 +2192,7 @@
         "spread": "0px",
         "color": "rgba(0,0,0,0.3)"
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱卡「引语」文字投影 `0 0 4px rgba(0,0,0,0.3)`，第 14 行），用于叠在封面图上的白字保持可读性；规划阶段 4 落地",
+      "$description": "ddds「灵魂菜谱」引语文字投影，ddds src/blocks/灵魂菜谱/index.tsx:13 原值 '0 0 4px rgba(0,0,0,0.3)'，用于叠在封面图上的白字保持可读",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·引语投影",

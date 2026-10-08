@@ -83,33 +83,43 @@ export const cartItemGroupBlock = defineBlock({
                     state={isChecked(item) ? 'selected' : 'unselected'}
                     onPress={toggleCheck && (() => toggleCheck(item.id, !isChecked(item)))}
                     aria-label={`勾选${item.title}`}
+                    // z-sticky（接手整修 A）：右边商品图里的叠色层是定位元素，会画在勾选框 44 热区（向右探出 10，与商品图相隔 space.8）之上；
+                    // 抬层后与改版前一样由勾选框占住这 2px（层级由根节点的 isolate 关在楼层里，同下面「清空失效商品」的做法）
+                    className="z-sticky"
                   />
 
-                  {/* 商品图片 */}
+                  {/* 商品图：75×75（ddds 购物车.tsx:175）、白底圆角 9（:176）、图片按 contain 铺（:177），上叠 #F8F8F8 正片叠底（:178） */}
                   <OptionalPressable
                     aria-label={`查看${item.title}`}
                     onPress={onItemPress && (() => onItemPress({ id: item.id }))}
-                    className="shrink-0 cursor-pointer bg-transparent p-0 overflow-hidden rounded-2"
+                    className="relative shrink-0 cursor-pointer bg-card p-0 overflow-hidden rounded-9 text-center"
                     style={{
-                      width: vars.size['72'],
-                      height: vars.size['72'],
+                      width: vars.cartItemGroup.imageSize,
+                      height: vars.cartItemGroup.imageSize,
                     }}
                   >
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-full object-cover block"
+                      className="w-full h-full object-contain block"
+                    />
+                    <span
+                      aria-hidden="true"
+                      data-part="image-overlay"
+                      className="absolute inset-0"
+                      style={{ backgroundColor: vars.cartItemGroup.imageOverlay, mixBlendMode: 'multiply' }}
                     />
                   </OptionalPressable>
 
-                  {/* 商品右侧详情与控制 */}
-                  <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ height: vars.size['72'] }}>
+                  {/* 商品右侧详情与控制（高与商品图相同，ddds 购物车.tsx:181） */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ height: vars.cartItemGroup.imageSize }}>
                     <div className="flex flex-col" style={{ gap: vars.space['2'] }}>
                       <OptionalPressable
                         onPress={onItemPress && (() => onItemPress({ id: item.id }))}
                         className="hit-area-min-y relative text-left cursor-pointer bg-transparent p-0"
                       >
-                        <span className="type-header-14 text-primary line-clamp-1 block">
+                        {/* 商品名 14/16/400 DARK（ddds 购物车.tsx:183） */}
+                        <span className="type-standard-14 text-primary line-clamp-1 block">
                           {item.title}
                         </span>
                       </OptionalPressable>
@@ -137,7 +147,8 @@ export const cartItemGroupBlock = defineBlock({
                       <div className="flex items-baseline" style={{ gap: vars.space['4'] }}>
                         <Price value={item.price} />
                         {item.originPrice && (
-                          <s className="type-strike-10 text-disabled">¥{item.originPrice}</s>
+                          // 划线价 12/14 GRAY #808080、删除线（ddds 购物车.tsx:194）
+                          <s className="type-strike-12 text-tertiary">¥{item.originPrice}</s>
                         )}
                       </div>
                       {/* 没有接 onChange 时改用 defaultValue（非受控）：CONVENTIONS §3 允许"不传 onChange
@@ -170,7 +181,8 @@ export const cartItemGroupBlock = defineBlock({
             }}
           >
             <div className="flex items-center justify-between" style={{ paddingBottom: vars.space['8'] }}>
-              <span className="type-header-14 text-secondary">
+              {/* 失效区标题 14/16 DARK #1A1A1A（ddds 购物车.tsx:451） */}
+              <span className="type-standard-14 text-primary">
                 失效商品 ({props.expiredItems.length})
               </span>
               {/* 接手 T4（触控探针遍历全部变体后发现）：下面的失效商品行带 opacity-disabled，透明度会建立层叠上下文、画在本按钮
@@ -179,8 +191,9 @@ export const cartItemGroupBlock = defineBlock({
                   （修复轮 1，评审 M-3），与 ProductCard 加购按钮的做法（z-sticky + 根节点 isolate）相同。 */}
               <OptionalPressable
                 onPress={onClearExpired && (() => onClearExpired({ count: props.expiredItems!.length }))}
-                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-12 text-tertiary"
-                style={{ position: 'relative' }}
+                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-14"
+                // 「清空失效商品」14/16 RED #FF3133（ddds 购物车.tsx:452）；红字表示破坏性操作，取 color.status.error
+                style={{ position: 'relative', color: vars.color.status.error }}
               >
                 清空失效商品
               </OptionalPressable>

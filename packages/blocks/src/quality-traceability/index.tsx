@@ -112,7 +112,7 @@ export const qualityTraceabilityBlock = defineBlock({
                     <span
                       className="whitespace-nowrap text-center"
                       style={{
-                        font: vars.text.standard['12'],
+                        font: vars.text.paragraph['12'],
                         color: vars.color.text.secondary,
                       }}
                     >

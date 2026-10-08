@@ -34,8 +34,16 @@ export const vars = {
     "sizeMedium": "var(--cart-button-size-medium)",
     "sizeSmall": "var(--cart-button-size-small)"
   },
+  "cartItemGroup": {
+    "imageOverlay": "var(--cart-item-group-image-overlay)",
+    "imageSize": "var(--cart-item-group-image-size)"
+  },
+  "cartSettleBar": {
+    "buttonWidth": "var(--cart-settle-bar-button-width)"
+  },
   "categoryHeader": {
     "allButtonWidth": "var(--category-header-all-button-width)",
+    "allText": "var(--category-header-all-text)",
     "bgGradient": "var(--category-header-bg-gradient)",
     "categoryRowHeight": "var(--category-header-category-row-height)",
     "iconBoxHeight": "var(--category-header-icon-box-height)",
@@ -47,9 +55,17 @@ export const vars = {
     "labelHeight": "var(--category-header-label-height)",
     "labelPaddingX": "var(--category-header-label-padding-x)",
     "labelRadius": "var(--category-header-label-radius)",
+    "labelText": "var(--category-header-label-text)",
     "listPaddingLeft": "var(--category-header-list-padding-left)",
     "listPaddingRight": "var(--category-header-list-padding-right)",
     "listPaddingTop": "var(--category-header-list-padding-top)"
+  },
+  "categoryView": {
+    "sidebarActiveText": "var(--category-view-sidebar-active-text)",
+    "sidebarRowHeight": "var(--category-view-sidebar-row-height)",
+    "sidebarWidth": "var(--category-view-sidebar-width)",
+    "subTagBarHeight": "var(--category-view-sub-tag-bar-height)",
+    "subTagHeight": "var(--category-view-sub-tag-height)"
   },
   "cell": {
     "avatarPlaceholderBg": "var(--cell-avatar-placeholder-bg)"
@@ -441,6 +457,7 @@ export const vars = {
     "valueText": "var(--order-info-rows-value-text)"
   },
   "orderItemCorridor": {
+    "imageOverlay": "var(--order-item-corridor-image-overlay)",
     "itemSize": "var(--order-item-corridor-item-size)",
     "moreShadow": "var(--order-item-corridor-more-shadow)",
     "moreShadowBlur": "var(--order-item-corridor-more-shadow-blur)",
@@ -775,6 +792,7 @@ export const vars = {
     "chipLabelText": "var(--soul-recipe-chip-label-text)",
     "coverDimGradient": "var(--soul-recipe-cover-dim-gradient)",
     "coverHeight": "var(--soul-recipe-cover-height)",
+    "coverText": "var(--soul-recipe-cover-text)",
     "coverTextShadow": "var(--soul-recipe-cover-text-shadow)",
     "coverTextTop": "var(--soul-recipe-cover-text-top)",
     "descriptionText": "var(--soul-recipe-description-text)",
@@ -1062,8 +1080,21 @@ export const values = {
     "sizeMedium": "22px",
     "sizeSmall": "18px"
   },
+  "cartItemGroup": {
+    "imageOverlay": "#F8F8F8",
+    "imageSize": "75px"
+  },
+  "cartSettleBar": {
+    "buttonWidth": "105px"
+  },
   "categoryHeader": {
     "allButtonWidth": "33px",
+    "allText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
     "bgGradient": [
       {
         "color": "#E1FCEC",
@@ -1084,9 +1115,27 @@ export const values = {
     "labelHeight": "16px",
     "labelPaddingX": "4px",
     "labelRadius": "30px",
+    "labelText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
     "listPaddingLeft": "7px",
     "listPaddingRight": "44px",
     "listPaddingTop": "3px"
+  },
+  "categoryView": {
+    "sidebarActiveText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    },
+    "sidebarRowHeight": "48px",
+    "sidebarWidth": "85px",
+    "subTagBarHeight": "40px",
+    "subTagHeight": "22px"
   },
   "cell": {
     "avatarPlaceholderBg": "#353535"
@@ -1819,7 +1868,7 @@ export const values = {
         "position": 0
       },
       {
-        "color": "#FAFAFC",
+        "color": "#F5F5F5",
         "position": 1
       }
     ],
@@ -2041,6 +2090,7 @@ export const values = {
     "valueText": "#333333"
   },
   "orderItemCorridor": {
+    "imageOverlay": "#F8F8F8",
     "itemSize": "54px",
     "moreShadow": "rgba(204, 204, 204, 0.6)",
     "moreShadowBlur": "7px",
@@ -2680,6 +2730,12 @@ export const values = {
       }
     ],
     "coverHeight": "230px",
+    "coverText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "24px",
+      "lineHeight": "28px",
+      "fontWeight": 600
+    },
     "coverTextShadow": {
       "offsetX": "0px",
       "offsetY": "2px",
@@ -3988,8 +4044,21 @@ export const values = {
       "sizeMedium": "22px",
       "sizeSmall": "18px"
     },
+    "cartItemGroup": {
+      "imageOverlay": "#F8F8F8",
+      "imageSize": "75px"
+    },
+    "cartSettleBar": {
+      "buttonWidth": "105px"
+    },
     "categoryHeader": {
       "allButtonWidth": "33px",
+      "allText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
       "bgGradient": [
         {
           "color": "#E1FCEC",
@@ -4010,9 +4079,27 @@ export const values = {
       "labelHeight": "16px",
       "labelPaddingX": "4px",
       "labelRadius": "30px",
+      "labelText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
       "listPaddingLeft": "7px",
       "listPaddingRight": "44px",
       "listPaddingTop": "3px"
+    },
+    "categoryView": {
+      "sidebarActiveText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "sidebarRowHeight": "48px",
+      "sidebarWidth": "85px",
+      "subTagBarHeight": "40px",
+      "subTagHeight": "22px"
     },
     "cell": {
       "avatarPlaceholderBg": "#353535"
@@ -4293,7 +4380,7 @@ export const values = {
           "position": 0
         },
         {
-          "color": "#FAFAFC",
+          "color": "#F5F5F5",
           "position": 1
         }
       ],
@@ -4488,6 +4575,7 @@ export const values = {
       "valueText": "#333333"
     },
     "orderItemCorridor": {
+      "imageOverlay": "#F8F8F8",
       "itemSize": "54px",
       "moreShadow": "rgba(204, 204, 204, 0.6)",
       "moreShadowBlur": "7px",
@@ -5022,6 +5110,12 @@ export const values = {
         }
       ],
       "coverHeight": "230px",
+      "coverText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      },
       "coverTextShadow": {
         "offsetX": "0px",
         "offsetY": "2px",

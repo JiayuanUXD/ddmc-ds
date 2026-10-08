@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "final-fix-D（D2，final-fix-C 推翻 exception.soul-recipe-illustration-colors 后按 P2-R6 第②类补的未来组件变量）：ddds「灵魂菜谱」推荐做法芯片背景色（食材标签），设计上下文节点 25708:143163；ddds 源码 src/blocks/灵魂菜谱/index.tsx 第 63 行注释「Figma 底 #FFDBB4 / 字 #763900，取最接近 token accentOrange.opacity30 / accentGold.brown1」印证（实现里用近似色 accentOrange.opacity30 顶替，这里按 Figma 精确值登记）。重新核对确认这是卡片本身的 UI 底色（不是插画/封面图的画面颜色），色板无精确对应。「灵魂菜谱」是商详推荐楼层，规划阶段 4 随楼层落地"
+      "$description": "ddds「灵魂菜谱」食材标签底色，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「Figma 底 #FFDBB4 / 字 #763900」（ddds 渲染时用近似色 accentOrange.opacity30 顶替，:64），这里按注释里的 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应"
     },
     "chip-label-text": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "final-fix-D（D2）：与 chip-bg 成对使用的芯片文字色，设计上下文节点 25708:143167；ddds 源码第 63 行同一条注释印证（实现里用近似色 accentGold.brown1 顶替）；色板无精确对应；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」食材标签文字色，与 chip-bg 成对，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「字 #763900」（ddds 渲染时用近似色 accentGold.brown1 顶替，:64）；色板无精确对应"
     },
     "description-text": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），设计上下文节点 25708:143168；ddds 源码第 69 行注释「Figma 字色 #FFF4CB，取最接近 token accentGoldMember.gold4」印证（实现里用近似色顶替）；色板无精确对应；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），ddds src/blocks/灵魂菜谱/index.tsx:69 注释原值「Figma 字色 #FFF4CB」（ddds 渲染时用近似色 accentGoldMember.gold4 顶替）；色板无精确对应"
     },
     "image-stroke": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "final-fix-D（D2）：ddds「灵魂菜谱」食材图描边色，设计上下文节点 25708:143161；ddds 源码第 58 行注释「Figma 描边 #FFEAD3，取最接近 token accentGold.hover」印证（实现里用近似色 accentGold.hover 顶替）；色板无精确对应；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」食材图描边色，ddds src/blocks/灵魂菜谱/index.tsx:58 注释原值「Figma 描边 #FFEAD3」（ddds 渲染时用近似色 accentGold.hover 顶替，:59）；色板无精确对应"
     },
     "cover-text-shadow": {
       "$type": "shadow",
@@ -59,7 +59,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱封面艺术字投影 `0 2px 0 rgb(193,69,0)`，src/blocks/灵魂菜谱/index.tsx 第 13 行，与既有 4 级中性灰阴影都不同色，属于装饰性艺术字描边效果）。「灵魂菜谱」是商详推荐楼层（对应设计上下文「推荐做法/灵魂菜谱」），规划阶段 4 随楼层落地"
+      "$description": "ddds「灵魂菜谱」封面艺术字投影，ddds src/blocks/灵魂菜谱/index.tsx:14 原值 '0 2px 0 rgb(193,69,0)'，装饰性艺术字描边效果，与 4 级中性灰阴影都不同色"
     },
     "quote-text-shadow": {
       "$type": "shadow",
@@ -76,7 +76,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「灵魂菜谱」菜谱卡「引语」文字投影 `0 0 4px rgba(0,0,0,0.3)`，第 14 行），用于叠在封面图上的白字保持可读性；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」引语文字投影，ddds src/blocks/灵魂菜谱/index.tsx:13 原值 '0 0 4px rgba(0,0,0,0.3)'，用于叠在封面图上的白字保持可读"
     },
     "ingredient-bar-gradient": {
       "$type": "gradient",
@@ -97,7 +97,7 @@
           "angle": 80.56
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变 `linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)`，第 12 行；设计上下文「灵魂食材」节点与 ddds 源码两处独立来源印证）；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变，ddds src/blocks/灵魂菜谱/index.tsx:12 原值 linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)"
     },
     "cover-dim-gradient": {
       "$type": "gradient",
@@ -118,7 +118,7 @@
           "angle": 180
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「灵魂菜谱」菜谱封面底部压暗渐变 `linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)`，第 11 行，保证叠在封面图上的白字可读）；规划阶段 4 落地"
+      "$description": "ddds「灵魂菜谱」封面底部压暗渐变，ddds src/blocks/灵魂菜谱/index.tsx:11 原值 linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)，保证叠在封面图上的白字可读"
     },
     "card-width": {
       "$type": "dimension",
@@ -129,7 +129,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡宽度 306px（src/blocks/灵魂菜谱/index.tsx 第 45 行）"
+      "$description": "ddds「灵魂菜谱」菜谱卡宽度，ddds src/blocks/灵魂菜谱/index.tsx:45 原值 width: 306"
     },
     "cover-height": {
       "$type": "dimension",
@@ -140,7 +140,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」菜谱卡封面高度 230px（src/blocks/灵魂菜谱/index.tsx 第 46 行）"
+      "$description": "ddds「灵魂菜谱」菜谱卡封面高度，ddds src/blocks/灵魂菜谱/index.tsx:46 原值 height: 230"
     },
     "cover-text-top": {
       "$type": "dimension",
@@ -151,7 +151,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」封面艺术字顶偏移 98px（src/blocks/灵魂菜谱/index.tsx 第 50 行）"
+      "$description": "ddds「灵魂菜谱」封面艺术字顶偏移，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 top: 98"
     },
     "play-icon-size": {
       "$type": "dimension",
@@ -162,7 +162,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」视频播放按钮尺寸 28.5px（src/blocks/灵魂菜谱/index.tsx 第 54 行）"
+      "$description": "ddds「灵魂菜谱」视频播放按钮尺寸，ddds src/blocks/灵魂菜谱/index.tsx:54 原值 width: 28.5, height: 28.5"
     },
     "image-border-width": {
       "$type": "dimension",
@@ -173,7 +173,23 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「灵魂菜谱」食材图描边宽度 0.6px（src/blocks/灵魂菜谱/index.tsx 第 59 行）"
+      "$description": "ddds「灵魂菜谱」食材图描边宽度，ddds src/blocks/灵魂菜谱/index.tsx:59 原值 border 0.6px solid"
+    },
+    "cover-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.24}",
+        "lineHeight": "{font.line-height.28}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "灵魂菜谱·封面艺术字",
+          "provisional": true
+        }
+      },
+      "$description": "ddds「灵魂菜谱」封面艺术字，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 fontSize: 24, fontWeight: 600（ddds 没写行高，沿用 text.header.24 的 28）。字族原文 \"zihunbudingti, 'PingFang SC', sans-serif\"（:18 注释：Figma 用「字魂布丁体」，无该字体时回退系统字体）：ddds 与本仓库都没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）"
     }
   }
 }
