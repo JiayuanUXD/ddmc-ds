@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 // 接手 T9 新建：ddds src/dev/pages/我的.tsx 广告位（:446-467）——5 个活动入口（素材图 + 文字，:35-39 导入、:167-173 的 adIcons）
@@ -38,12 +39,11 @@ export const profileAdRowDef = blockDef({
       label: '5 个活动入口（ddds 我的.tsx）',
       props: {
         items: [
-          // 图片写真实页面所用素材的路径（content/assets 下，页面里用 $asset 引用），理由见 profile-order-belt.contract.ts 的 ITEMS 注释
-          { key: 'fishpond', label: '叮咚鱼塘', image: 'profile/ad/叮咚鱼塘.svg' },
-          { key: 'welfare', label: '福利中心', image: 'profile/ad/福利中心.png' },
-          { key: 'greencard', label: '免费领绿卡', image: 'profile/ad/免费领绿卡.svg' },
-          { key: 'invite', label: '邀友领红包', image: 'profile/ad/邀友领好礼.png' },
-          { key: 'orchard', label: '叮咚果园', image: 'profile/ad/叮咚果园.svg' },
+          { key: 'fishpond', label: '叮咚鱼塘', image: placeholderImage('鱼塘', 40, 40) },
+          { key: 'welfare', label: '福利中心', image: placeholderImage('福利', 40, 40) },
+          { key: 'greencard', label: '免费领绿卡', image: placeholderImage('绿卡', 40, 40) },
+          { key: 'invite', label: '邀友领红包', image: placeholderImage('邀友', 40, 40) },
+          { key: 'orchard', label: '叮咚果园', image: placeholderImage('果园', 40, 40) },
         ],
       },
     },

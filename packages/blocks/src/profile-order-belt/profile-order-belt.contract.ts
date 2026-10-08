@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
+import { badgeDataSchema, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 // 接手 T9：按 ddds src/dev/pages/我的.tsx 订单栏（:406-444）重做——5 个订单入口用 ddds 的 Figma 导出素材图（:28-32 导入，
@@ -23,16 +23,15 @@ export const profileOrderBeltProps = z.object({
   tracking: orderTrackingSchema.optional().meta({ label: '订单跟踪卡', description: '不传不显示' }),
 })
 
-// 变体里的图片写真实页面所用素材的路径（content/assets 下，页面里用 $asset 引用）：与 ProductGallery 契约的 'radish-main.jpg' 同一做法，
-// 不用 placeholderImage——22 张内嵌 SVG 占位图会让 AI 系统提示词超出 SYSTEM_PROMPT_MAX_CHARS（接手 T9 实测 81,580 字）。示例（demos）仍用占位图。
+// 变体的图片用占位图（接手 T9 修复轮 1：主体曾改成裸素材路径来压系统提示词字数，离线生成的页面图片会坏；现在提示词由压缩第 ④ 步省略 data: URI）
 const ITEMS = [
-  { key: 'unpaid', label: '待支付', image: 'profile/order/待支付.svg' },
-  { key: 'unshipped', label: '待发货', image: 'profile/order/待发货.svg', badge: { count: 5 } },
-  { key: 'unreviewed', label: '待评价', image: 'profile/order/待评价.svg' },
-  { key: 'refund', label: '售后/退款', image: 'profile/order/售后退款.svg' },
-  { key: 'all', label: '我的订单', image: 'profile/order/我的订单.svg' },
+  { key: 'unpaid', label: '待支付', image: placeholderImage('待支付', 24, 24) },
+  { key: 'unshipped', label: '待发货', image: placeholderImage('待发货', 24, 24), badge: { count: 5 } },
+  { key: 'unreviewed', label: '待评价', image: placeholderImage('待评价', 24, 24) },
+  { key: 'refund', label: '售后/退款', image: placeholderImage('售后', 24, 24) },
+  { key: 'all', label: '我的订单', image: placeholderImage('订单', 24, 24) },
 ]
-const TRACKING = { image: 'profile/order/product-thumb.png', status: '分拣中', text: '您的商品正在分拣打包，预计14:30-15:00送达' }
+const TRACKING = { image: placeholderImage('商品', 88, 88), status: '分拣中', text: '您的商品正在分拣打包，预计14:30-15:00送达' }
 
 export const profileOrderBeltDef = blockDef({
   name: 'ProfileOrderBelt',

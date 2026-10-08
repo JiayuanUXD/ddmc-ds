@@ -4,6 +4,7 @@
 // ProfileOrderBelt = 订单栏（:406-444）；ProfileAdRow = 广告位（:446-467）；ProfileServiceGrid = 服务栏（:470-488）。
 // 每条用例名里写 ddds 行号；取值一律按 ddds 原文写成计算样式（rgb/px），不经设计变量换算——这样变量登记错了也会被发现。
 import { values } from '@ddmc-ds/tokens'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
@@ -237,14 +238,20 @@ describe('ProfileAdRow：广告位（ddds 我的.tsx:446-467）', () => {
     expect(css(c).paddingTop).toBe('9px')
   })
 
-  it('图标容器 40×40，图片不超出容器（我的.tsx:452-454）', async () => {
-    const { screen } = await renderVariant('ProfileAdRow')
+  // 接手 T9 修复轮 1（T9 评审 Minor 1）：原来用契约变体的图片量，T9 主体时那是加载不出来的空图，「≤ 40」必然成立。改为传入
+  // 真能解码的 120×120 占位图（与 ddds 福利中心、邀友领好礼 png 的原尺寸相同），等图片 load 完再量：必须缩到 40×40、不超出容器。
+  it('图标容器 40×40，120×120 的素材缩到 40×40、不超出容器（我的.tsx:452-454、:169）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const items = ['叮咚鱼塘', '福利中心', '免费领绿卡', '邀友领红包', '叮咚果园'].map((label, i) => ({ key: `ad${i}`, label, image: placeholderImage(label.slice(0, 2), 120, 120) }))
+    const props = blocks.ProfileAdRow!.props.parse({ items })
+    const screen = await render(<>{blocks.ProfileAdRow!.render(props, demoBlockContext('ProfileAdRow-large-image'))}</>)
     const item = screen.getByRole('button', { name: /福利中心/ }).element()
     const img = item.querySelector('img')!
+    await expect.poll(() => img.complete && img.naturalWidth === 120).toBe(true)
     const box = img.parentElement!
     expect([css(box).width, css(box).height]).toEqual(['40px', '40px'])
-    expect(img.getBoundingClientRect().width).toBeLessThanOrEqual(40)
-    expect(img.getBoundingClientRect().height).toBeLessThanOrEqual(40)
+    expect(img.getBoundingClientRect().width).toBe(40)
+    expect(img.getBoundingClientRect().height).toBe(40)
   })
 
   it('导航点 18×3、圆角 1.5，左半 #00B740、右半 #E8F9EE，上下内边距 8（我的.tsx:461-464）', async () => {

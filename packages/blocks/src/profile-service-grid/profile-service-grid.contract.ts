@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 // 接手 T9：按 ddds src/dev/pages/我的.tsx 服务栏（:470-488）重做——每行 5 项、两行，图标用 ddds 的 Figma 导出素材图
@@ -49,8 +50,7 @@ export const profileServiceGridDef = blockDef({
     {
       name: 'default',
       label: '两行 10 项（ddds 我的.tsx）',
-      // 图片写真实页面所用素材的路径（content/assets 下，页面里用 $asset 引用），理由见 profile-order-belt.contract.ts 的 ITEMS 注释
-      props: { items: NAMES.map(([id, label]) => ({ id, label, image: `profile/service/${label}.svg` })) },
+      props: { items: NAMES.map(([id, label]) => ({ id, label, image: placeholderImage(label.slice(0, 2), 24, 24) })) },
     },
   ],
 })

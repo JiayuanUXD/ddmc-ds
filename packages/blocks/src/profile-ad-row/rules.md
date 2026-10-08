@@ -6,8 +6,8 @@
 
 按 P3-R25 四条逐条列事实（接手 T9 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `items[]`：`{ key, label, image }`（`image` 在页面里用 `$asset`）；事件 `itemPress`（`{ key, label }`）（接手 T9，提交 `435a2af`）；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:231` 起 3 条（卡片、40×40 图标容器、导航点），用例名写 ddds 行号；组件值 `profile-ad-row.icon-box-size`、`profile-ad-row.indicator-track`，描述写 ddds 行号；真实页面图片接线 `packages/page/test/browser/profile-page.test.tsx:30`（福利中心 png 120×120 缩到 40×40）；
-- (c) 示例：契约变体 1 个（default），示例 1 个（`profile-ad-row.demos.tsx:9`）。契约变体里的图片写真实页面所用素材的路径（与 ProductGallery 契约同一做法），示例用占位图；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:232` 起 3 条（卡片、40×40 图标容器里 120×120 的素材缩到 40×40、导航点），用例名写 ddds 行号；组件值 `profile-ad-row.icon-box-size`、`profile-ad-row.indicator-track`，描述写 ddds 行号；真实页面图片接线 `packages/page/test/browser/profile-page.test.tsx:30`（福利中心 png 120×120 缩到 40×40）；
+- (c) 示例：契约变体 1 个（default），示例 1 个（`profile-ad-row.demos.tsx:9`）。契约变体与示例的图片都用占位图（接手 T9 修复轮 1：主体曾把变体图片改成裸素材路径，离线生成的页面图片会坏，已改回；系统提示词里由压缩第 ④ 步省略 data: URI）；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:111`（`itemPress` `{ key: 'welfare', label: '福利中心' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；
 - 转为 stable 的条件：全局对照表按 ddds 逐行重做（接手 T14）；导航点是否要做成可翻页由设计负责人决定（ddds 是静态的）。
 

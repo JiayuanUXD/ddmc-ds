@@ -1,0 +1,42 @@
+# 变异：ProfileAdRow 的 <img> 把 maxWidth/maxHeight 改成 none（连 Tailwind preflight 的 img max-width:100% 一起取消）并加 shrink-0——图片不再受 40×40 容器约束，期望「120×120 缩到 40×40」用例失败。
+# 前两次尝试（只去掉本楼层的 maxWidth/maxHeight、再加 shrink-0）用例仍通过：preflight 的 img { max-width: 100% } 还在起作用，所以变异必须把它也取消
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/profile-blocks.test.tsx (21 tests | 1 failed | 20 skipped) 106ms
+     × 图标容器 40×40，120×120 的素材缩到 40×40、不超出容器（我的.tsx:452-454、:169） 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileAdRow：广告位（ddds 我的.tsx:446-467） > 图标容器 40×40，120×120 的素材缩到 40×40、不超出容器（我的.tsx:452-454、:169）
+AssertionError: expected 120 to be 40 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileAdRow-----ddds----tsx-446-467-------40-40-120-120-------40-40----------tsx-452-454--169--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 40[39m
+[31m+ 120[39m
+
+ ❯ test/browser/profile-blocks.test.tsx:253:46
+    251|     const box = img.parentElement!
+    252|     expect([css(box).width, css(box).height]).toEqual(['40px', '40px'])
+    253|     expect(img.getBoundingClientRect().width).toBe(40)
+       |                                              ^
+    254|     expect(img.getBoundingClientRect().height).toBe(40)
+    255|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  15:55:04
+   Duration  1.46s (transform 0ms, setup 120ms, import 794ms, tests 106ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/profile-blocks.test.tsx -t '120×120'
+exit=1

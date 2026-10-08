@@ -10,7 +10,7 @@ import { loadContent } from '../src/node.js'
 import { validatePage } from '../src/core.js'
 import { BLOCK_RULES_EXCERPT_LIMIT, loadAIContext, rulesExcerpt } from '../src/ai/context.js'
 import { SYSTEM_PROMPT_MAX_CHARS, buildSystemPrompt, buildUserPrompt } from '../src/ai/prompt.js'
-import { OFFLINE_KEYWORDS, generatePage, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
+import { OFFLINE_KEYWORDS, generatePage, generatePageByIntent, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
 import { main as generateMain, parseArgs, writeGeneratedPage } from '../scripts/generate-page.js'
 import { main as manifestMain } from '../scripts/manifest.js'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -560,4 +560,54 @@ describe('生成上下文：使用规则与组件清单进系统提示词（评�
     expect(section.length).toBeGreaterThan(0)
     for (const c of components) expect(section, `组件 ${c.name} 不在可用组件一节`).toContain(c.name)
   }, 60000)
+})
+
+// 接手 T9 修复轮 1（T9 评审 Important 1，主会话裁定 1）：压缩第 ④ 步——系统提示词序列化示例入参时，把 data: URI（内嵌 SVG 占位图）
+// 换成短标记，并在提示词里写明「页面配置里图片一律写 {"$asset": "…"}」。只作用于提示词，不改契约数据、清单与文档站。
+// 订单、广告、服务三个契约变体的图片因此改回 placeholderImage（T9 主体曾改成裸素材路径来压字数，离线生成的「我的」页图片会坏）。
+describe('压缩第 ④ 步：示例入参里的图片（接手 T9 修复轮 1）', () => {
+  const context = loadAIContext()
+  const prompt = buildSystemPrompt(context)
+
+  it('系统提示词里没有 data: URI', () => {
+    expect(prompt.match(/data:[a-z]+\/[^"\s]*/g) ?? []).toEqual([])
+  })
+
+  it('系统提示词里没有裸的 profile/… 素材路径（图片要写 $asset，不能是相对路径字符串）', () => {
+    expect(prompt.match(/"profile\/[^"]+\.(?:svg|png|jpe?g|webp)"/g) ?? []).toEqual([])
+  })
+
+  it('系统提示词不超过 SYSTEM_PROMPT_MAX_CHARS，并写明图片一律用 {"$asset": "…"}', () => {
+    expect(prompt.length).toBeLessThanOrEqual(SYSTEM_PROMPT_MAX_CHARS)
+    expect(prompt).toContain('{"$asset": "…"}')
+  })
+
+  it('离线生成的「我的」页：所有图片都能解析（$asset 且文件存在，或是内嵌占位图），没有裸相对路径', () => {
+    const page = generatePageByIntent('我的个人中心', context)
+    const content = loadContent(CONTENT_ROOT)
+    const bad: string[] = []
+    let images = 0
+    const walk = (node: unknown, path: string, key: string) => {
+      if (Array.isArray(node)) return node.forEach((x, i) => walk(x, `${path}[${i}]`, key))
+      if (node && typeof node === 'object') {
+        const rec = node as Record<string, unknown>
+        if (typeof rec.$asset === 'string') {
+          images++
+          if (!content.assetUrl(rec.$asset)) bad.push(`${path}：$asset ${rec.$asset} 不存在`)
+          return
+        }
+        for (const [k, v] of Object.entries(rec)) walk(v, `${path}.${k}`, k)
+        return
+      }
+      if (typeof node !== 'string') return
+      const looksImage = /^(image|avatar|cover|icon|thumb)/i.test(key) || /\.(?:svg|png|jpe?g|webp)$/i.test(node)
+      if (!looksImage) return
+      images++
+      if (!node.startsWith('data:image/')) bad.push(`${path}：${node.slice(0, 40)} 既不是 $asset 也不是内嵌占位图`)
+    }
+    walk(page.slots, 'slots', '')
+    expect(page.slots.content?.map((e) => e.type)).toEqual(['ProfileHeader', 'ProfileBenefitBar', 'ProfileOrderBelt', 'ProfileAdRow', 'ProfileServiceGrid'])
+    expect(images, '至少扫到头像、订单、广告、服务的图片').toBeGreaterThanOrEqual(21)
+    expect(bad).toEqual([])
+  })
 })

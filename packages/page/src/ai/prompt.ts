@@ -3,7 +3,9 @@ import type { AIContext } from './context.js'
 /**
  * 系统提示词字数上限（接手 T6）：DeepSeek 对话模型 64K token 上下文的保守换算，给用户提示与 4096 token 输出留余量。
  * 超预算时的压缩顺序：① 规则摘要上限 600→300；② 清单 JSON Schema 去掉 `$schema`、`additionalProperties: false`
- * 与和 label 相同的 `description`；③ 组件清单只留名字与中文名。仍超就停下汇报，不删参数定义与事件名。
+ * 与和 label 相同的 `description`；③ 组件清单只留名字与中文名；④ 示例入参里的 `data:` URI（内嵌 SVG 占位图）换成短标记
+ * `SAMPLE_IMAGE_MARKER`，并在提示词里写明图片一律写 `{"$asset": "…"}`（接手 T9 修复轮 1 主会话批准；只作用于提示词，
+ * 不改契约数据、清单与文档站）。仍超就停下汇报，不删参数定义与事件名。
  */
 export const SYSTEM_PROMPT_MAX_CHARS = 80_000
 
@@ -25,6 +27,17 @@ export function compactSchema(node: unknown): unknown {
   return out
 }
 
+/** 压缩第 ④ 步：示例入参里内嵌占位图（data: URI）的替换标记 */
+export const SAMPLE_IMAGE_MARKER = '<示例图片>'
+
+/**
+ * 压缩第 ④ 步（接手 T9 修复轮 1）：序列化示例入参，字符串值以 `data:` 开头的（placeholderImage 生成的内嵌 SVG，每张约 450 字）
+ * 换成 `SAMPLE_IMAGE_MARKER`。不改动传入对象。
+ */
+export function stringifySampleProps(props: unknown): string {
+  return JSON.stringify(props, (_key, value) => (typeof value === 'string' && value.startsWith('data:') ? SAMPLE_IMAGE_MARKER : value))
+}
+
 /** 多行摘要缩进到条目下面 */
 function indent(text: string, pad: string): string {
   return text.split('\n').join(`\n${pad}`)
@@ -38,14 +51,14 @@ export function buildSystemPrompt(context: AIContext): string {
   const templateList = Object.values(context.templates)
     .map(
       (t) =>
-        `- **${t.type}**（${t.label} / ${t.name}）：${t.summary}\n  支持插槽: ${t.slots.join(', ')}\n  默认入参: ${JSON.stringify(t.sampleProps)}`,
+        `- **${t.type}**（${t.label} / ${t.name}）：${t.summary}\n  支持插槽: ${t.slots.join(', ')}\n  默认入参: ${stringifySampleProps(t.sampleProps)}`,
     )
     .join('\n')
 
   const blockList = Object.values(context.blocks)
     .map((b) => {
       const eventsStr = b.events.length > 0 ? b.events.map((e) => `${e.name}（${e.label}）`).join(', ') : '无'
-      const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`, `  示例入参: ${JSON.stringify(b.sampleProps)}`]
+      const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`, `  示例入参: ${stringifySampleProps(b.sampleProps)}`]
       // 参数定义（阶段 4–5 修复波 Track 6，评审 C1 第 2 条）：来自 dist-manifest/blocks.json 的
       // JSON Schema，让模型知道每个字段的类型/枚举/必填，而不是靠猜。清单缺失时退化为只给示例入参。
       if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(compactSchema(b.propsSchema))}`)
@@ -87,6 +100,7 @@ export function buildSystemPrompt(context: AIContext): string {
    - \`id\`: 实例标识，必须是 **camelCase**（如 \`homeBanner\`, \`productWaterfall\`），全页面内唯一
    - \`type\`: 楼层契约类型名称，必须严格等于下方可用楼层之一
    - \`props\`: 楼层入参配置（符合该组件的数据结构）
+   - 图片：页面配置里图片一律写 \`{"$asset": "…"}\`（\`content/assets/\` 下的相对路径）；下方示例入参里的 \`"${SAMPLE_IMAGE_MARKER}"\` 只表示这里放一张图，不要照抄
    - \`on\`: 事件监听对象，键必须是该组件支持的事件名，值必须是动作对象数组，例如：
      \`"on": { "press": [{ "action": "toast", "text": "查看详情" }] }\`
 
