@@ -1,6 +1,6 @@
 # 订单详情操作栏（OrderActionBar）使用规则
 
-> 草稿（按 Figma 节点重做后改写，待设计负责人确认——设计负责人 2026-09-30 决定：三份 rules.md 恢复为草稿，按 Figma 重做后再确认；治理项 `rules.orderBlocksRulesDraft`）。
+> 已确认（2026-10-08）：按 Figma 节点重做后改写；设计负责人 2026-09-30 决定三份 rules.md 恢复为草稿、按 Figma 重做后再确认，接手 T11 评审通过后由主会话依据设计负责人授权确认（Q6，治理项 `rules.orderBlocksRulesDraft`）。
 >
 > 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）「订单操作」组件 `10204:23480`（单个组件，不是组件集；母版默认就是待支付）与订单详情_配送中帧 `25708:175995` 里的实例 `25708:176003`（配送中）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §2.1、§6。
 

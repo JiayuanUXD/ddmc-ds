@@ -1,6 +1,6 @@
 # 提单页商品泳道（OrderItemCorridor）使用规则
 
-> 草稿（按 Figma 节点重做后改写，待设计负责人确认——设计负责人 2026-09-30 决定：三份 rules.md 恢复为草稿，按 Figma 重做后再确认；治理项 `rules.orderBlocksRulesDraft`）。
+> 已确认（2026-10-08）：按 Figma 节点重做后改写；设计负责人 2026-09-30 决定三份 rules.md 恢复为草稿、按 Figma 重做后再确认，接手 T11 评审通过后由主会话依据设计负责人授权确认（Q6，治理项 `rules.orderBlocksRulesDraft`）。
 >
 > 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）「甬道商卡」组件集 `4470:134364` 的「商品图泳道」变体 `4470:134365`，与提单页帧 `25720:188895` 里的实例 `25720:188929`（以实例为准）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §2.2、§6。组件集另一个变体「单商品」`4470:134410` 两帧都没用到，不做。
 

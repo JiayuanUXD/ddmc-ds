@@ -1,6 +1,6 @@
 # 订单商品项（OrderItem）使用规则
 
-> 草稿（按 Figma 节点重做后改写，待设计负责人确认——设计负责人 2026-09-30 决定：三份 rules.md 恢复为草稿，按 Figma 重做后再确认；治理项 `rules.orderBlocksRulesDraft`）。
+> 已确认（2026-10-08）：按 Figma 节点重做后改写；设计负责人 2026-09-30 决定三份 rules.md 恢复为草稿、按 Figma 重做后再确认，接手 T11 评审通过后由主会话依据设计负责人授权确认（Q6，治理项 `rules.orderBlocksRulesDraft`）。
 >
 > 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）订单详情_配送中帧 `25708:175995` 的「商品信息」模块 `25708:176021`：商品卡片组件 `10204:25180`（帧实例 `25708:176022`…`25708:176027`）、「还有N种商品」`25708:176028`、费用列表（「列表」组件 `10137:19073`，帧实例 `25708:176031`…`25708:176035`）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §1.2、§2.3、§6。
 

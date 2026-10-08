@@ -18,6 +18,7 @@ const AUTHORIZED_IDS: Record<string, string> = {
   '5:rules.touchTargetExceptions': 'Q3：12 个非订单楼层取 A，两个订单楼层由接手 T11 重评（接手 T3）',
   '5:component.profileMemberStatesWithoutSource': 'Q4 取 A（接手 T3）',
   '5:rules.p3r9Residual': 'Q5：主会话依据授权裁定取 A′（接手 T3 修复轮 1）',
+  '5:rules.orderBlocksRulesDraft': 'Q6 确认：三份订单楼层 rules.md 按 Figma 重做后改写，接手 T11 评审通过后由主会话入账',
   '2:exception.insufficient-attribution-evidence': 'Q5 A′ 的执行：整条例外仍为 accepted，只改决定人标注（接手 T3 修复轮 1）',
 }
 
