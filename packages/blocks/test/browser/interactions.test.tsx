@@ -102,6 +102,19 @@ describe('CategoryView：点二级分类真的切换选中并过滤右侧列表'
     expect(textColorOf(screen.container, '全部')).toBe(idleColor)
   })
 
+  it('三级标签与排序项的选中态报给读屏：选中项 aria-pressed="true"、其余 "false"，点击后跟着变（接手 T16 逐页点击发现选中态只靠颜色）', async () => {
+    const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-3b'))}</>)
+    const pressed = (label: string) => screen.getByRole('button', { name: label, exact: true }).element().getAttribute('aria-pressed')
+    expect([pressed('全部'), pressed('崇明好菜')]).toEqual(['true', 'false'])
+    expect([pressed('综合'), pressed('销量'), pressed('价格')]).toEqual(['true', 'false', 'false'])
+
+    await screen.getByRole('button', { name: '崇明好菜', exact: true }).click()
+    await screen.getByRole('button', { name: '价格', exact: true }).click()
+
+    expect([pressed('全部'), pressed('崇明好菜')]).toEqual(['false', 'true'])
+    expect([pressed('综合'), pressed('销量'), pressed('价格')]).toEqual(['false', 'false', 'true'])
+  })
+
   it('点「价格」真的按价格升序重排列表', async () => {
     const screen = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-4'))}</>)
     await screen.getByRole('tab', { name: '贝类' }).click()

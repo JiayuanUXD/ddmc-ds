@@ -111,6 +111,15 @@ describe('真实购物车页（content/pages/cart）：数量、勾选、全选�
     expect([...screen.container.querySelectorAll('button')].some((b) => b.textContent === '清空失效商品')).toBe(false)
   })
 
+  it('「购物车空态」下没有商品可选：「全选」不可交互（aria-disabled、不是按钮、Tab 不到），而不是点了没反应（接手 T16 逐页点击发现）', async () => {
+    const screen = await renderRealPage('cart', 'empty')
+    const all = screen.getByRole('checkbox', { name: '全选购物车所有商品' }).element()
+    expect(all.tagName).not.toBe('BUTTON')
+    expect(all.getAttribute('aria-disabled')).toBe('true')
+    expect(all.getAttribute('aria-checked')).toBe('false')
+    expect((all as HTMLElement).tabIndex).toBe(-1)
+  })
+
   it('页面里没有 role="radio" 的勾选控件（多选用 checkbox 语义）', async () => {
     const screen = await renderRealPage('cart')
     expect(screen.container.querySelectorAll('[role="radio"]').length).toBe(0)

@@ -27,6 +27,7 @@
 - `sortChange`: 切换排序触发，载荷 `{ sort }`。
 - `productPress`: 点击商品卡片进入商详，载荷 `{ id, title }`。
 - `cartAdd`: 点击加购按钮触发，载荷 `{ id, title, price }`。
+- 三级标签与排序项的选中态用 `aria-pressed` 报给读屏（选中 `true`、其余 `false`），不只靠颜色（接手 T16 逐页点击发现；用例 `packages/blocks/test/browser/interactions.test.tsx`「三级标签与排序项的选中态报给读屏」）。
 - 二级分类、三级标签、排序在不传受控值时由楼层自己维护（非受控），分类页不再给 `subCategoryChange`/`subTagChange`/`sortChange` 绑只弹 toast 的动作（P9，接手 T7）。
 
 ## 布局：在一级页里独立滚动（接手 T7，评审 I4）

@@ -9,8 +9,7 @@
 import { describe, expect, it } from 'vitest'
 import type { RenderResult } from 'vitest-browser-react'
 import mock from '../../../../content/mocks/order-detail.json'
-import { pageConfigSchema } from '../../src/schema.js'
-import { renderPageConfig, renderRealPage } from './real-page.js'
+import { renderRealPage } from './real-page.js'
 
 const bodyText = (screen: RenderResult) => screen.container.ownerDocument.body.textContent ?? ''
 
@@ -163,32 +162,22 @@ describe('真实订单详情页（content/pages/order-detail）按帧 25708:1759
     await expect.poll(() => bodyText(screen).includes('将跳转到 product-detail')).toBe(true)
   })
 
-  it('「加购物车」是真实状态变化：绑定 increment 页面变量 cartCount（不是只弹 toast），点了弹「已加入购物车」', async () => {
+  // 接手 T16 逐页点击记录：原绑定「increment cartCount + toast『已加入购物车』」在导出页上看不到任何变化（订单详情帧里没有购物车计数的显示位置，
+  // cartCount 没有任何地方读取），点击记录判为「只弹 toast」。改为 navigate cart：导出页如实提示「将跳转到 cart」（跨页未实现，D4），
+  // 与「再来一单」一致；不再宣称本页上看不到的结果。原用例的 7 条断言（绑定是 increment+toast、cartCount 声明与初值 0、探针角标 0→1→2、toast）
+  // 随绑定一起改写，见 T16 报告「断言变化」。若要停留在本页加购并显示计数，需设计负责人给出显示位置（列入待认可清单）。
+  it('「加购物车」→ navigate cart（订单详情页没有购物车计数的显示位置，不弹看不到结果的「已加入购物车」）', async () => {
     const raw = (await import('../../../../content/pages/order-detail/page.json')).default as {
       vars?: Record<string, unknown>
-      slots: { content: Array<{ id: string; on?: Record<string, Array<{ action: string; var?: string }>> }> }
+      slots: { content: Array<{ id: string; on?: Record<string, Array<{ action: string; to?: string }>> }> }
     }
     const binding = raw.slots.content.find((e) => e.id === 'orderItem')!.on!.addToCartPress!
-    expect(binding.map((a) => a.action)).toEqual(['increment', 'toast'])
-    expect(binding[0]!.var).toBe('cartCount')
-    expect(raw.vars, '页面声明了 cartCount').toHaveProperty('cartCount')
-    // 行为层面（接手 T14 修复轮）：在真实页面里点「加购物车」，读页面变量 cartCount 的显示值。cartCount 在帧里没有显示位置，
-    // 测试派生一份配置：只把「小哥面板」的未读角标 unreadCount 改成 { $var: 'cartCount' } 当作探针（为 0 时不显示），
-    // 其余（含 orderItem 的 addToCartPress 绑定）与 page.json 原样相同——点击链路「按钮 → 楼层事件 → 引擎动作 → 页面变量」全程是真的
-    const config = pageConfigSchema.parse(raw)
-    expect(config.vars?.cartCount, '初值 0').toBe(0)
-    const probe = structuredClone(config)
-    const rider = probe.slots.content!.find((e) => e.id === 'orderRiderPanel')!
-    rider.props = { ...(mock.rider as Record<string, unknown>), unreadCount: { $var: 'cartCount' } }
-    const screen = await renderPageConfig(probe, 'order-detail（cartCount 探针）')
-    const badge = () => blockEl(screen, 'OrderRiderPanel').querySelector('[data-ddmc-component="Badge"]')?.textContent ?? null
-    expect(badge(), '0 时角标不显示').toBeNull()
-    const addToCart = screen.getByRole('button', { name: '加购物车' }).first()
-    await addToCart.click()
-    await expect.poll(badge, { message: '点一次后 cartCount = 1' }).toBe('1')
-    await expect.poll(() => bodyText(screen).includes('已加入购物车')).toBe(true)
-    await addToCart.click()
-    await expect.poll(badge, { message: '点两次后 cartCount = 2' }).toBe('2')
+    expect(binding).toEqual([{ action: 'navigate', to: 'cart' }])
+    expect(raw.vars, '不再声明没有读者的 cartCount').not.toHaveProperty('cartCount')
+    const screen = await renderRealPage('order-detail')
+    await screen.getByRole('button', { name: '加购物车' }).first().click()
+    await expect.poll(() => bodyText(screen).includes('将跳转到 cart')).toBe(true)
+    expect(bodyText(screen)).not.toContain('已加入购物车')
   })
 
   it('通知条关闭后真的不显示（页面变量 noticeVisible）', async () => {

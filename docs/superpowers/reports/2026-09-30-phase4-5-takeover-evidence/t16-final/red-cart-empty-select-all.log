@@ -1,0 +1,35 @@
+# RED：提交 76a3731 + 工作区新增用例（实现未改）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/cart-page.test.tsx (9 tests | 1 failed | 8 skipped) 117ms
+     × 「购物车空态」下没有商品可选：「全选」不可交互（aria-disabled、不是按钮、Tab 不到），而不是点了没反应（接手 T16 逐页点击发现） 116ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/cart-page.test.tsx > 真实购物车页（content/pages/cart）：数量、勾选、全选、清空失效都是真交互 > 「购物车空态」下没有商品可选：「全选」不可交互（aria-disabled、不是按钮、Tab 不到），而不是点了没反应（接手 T16 逐页点击发现）
+AssertionError: expected 'BUTTON' not to be 'BUTTON' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/cart-page.test.tsx/-------content-pages-cart---------------------------------------------aria-disabled------Tab-----------------T16---------1.png
+
+ ❯ test/browser/cart-page.test.tsx:117:28
+    115|     const screen = await renderRealPage('cart', 'empty')
+    116|     const all = screen.getByRole('checkbox', { name: '全选购物车所有商品' }).el…
+    117|     expect(all.tagName).not.toBe('BUTTON')
+       |                            ^
+    118|     expect(all.getAttribute('aria-disabled')).toBe('true')
+    119|     expect(all.getAttribute('aria-checked')).toBe('false')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  22:12:21
+   Duration  1.46s (transform 0ms, setup 111ms, import 792ms, tests 117ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/cart-page.test.tsx -t '购物车空态'
+exit=1

@@ -208,6 +208,29 @@ describe('OrderItemCorridor 按「甬道商卡」4470:134365 与帧实例 25720:
     expect([s.fontSize, s.lineHeight, s.fontWeight, s.color]).toEqual(['12px', '14px', '400', 'rgb(128, 128, 128)'])
   })
 
+  it('商品条可横向滑动、末尾留出「共 N 件」的宽度：每件商品都能在某个滚动位置被点到，不会一直压在「共 N 件」下面（接手 T16 逐页点击发现第 8 件永远点不到）', async () => {
+    const { screen, props } = await renderIn('OrderItemCorridor', 'default')
+    const items = (props.items as Array<{ title: string }>).map((it) => screen.getByRole('button', { name: `查看${it.title}` }).elements())
+    const buttons = [...new Set(items.flat())]
+    expect(buttons.length, '每件商品一个按钮').toBe((props.items as unknown[]).length)
+    const strip = buttons[0]!.parentElement!
+    expect(css(strip).overflowX, '商品条可横向滚动').toBe('auto')
+    const max = strip.scrollWidth - strip.clientWidth
+    expect(max, '商品比可视宽度多，需要能滑动').toBeGreaterThan(0)
+    const reached = new Set<Element>()
+    for (let left = 0; ; left = Math.min(left + 9, max)) {
+      strip.scrollLeft = left
+      for (const b of buttons) {
+        const r = b.getBoundingClientRect()
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        if (hit && b.contains(hit)) reached.add(b)
+      }
+      if (left === max) break
+    }
+    const missed = buttons.filter((b) => !reached.has(b)).map((b) => `${b.getAttribute('aria-label')}#${buttons.indexOf(b) + 1}`)
+    expect(missed, '在任何滚动位置都点不到的商品').toEqual([])
+  })
+
   it('标题「送达时间」（I25720:188929;4470:134368）是纯文字，不是按钮', async () => {
     const { screen, props } = await renderIn('OrderItemCorridor', 'default')
     expect(screen.getByText(String(props.title), { exact: true }).element().closest('button')).toBeNull()

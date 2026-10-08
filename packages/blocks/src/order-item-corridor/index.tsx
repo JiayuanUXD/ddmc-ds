@@ -50,8 +50,11 @@ export const orderItemCorridorBlock = defineBlock({
 
           {/* 泳道的上内边距 12 放在不定位的外层：定位容器（给「共 N 件」用）从商品图上沿开始，不压住配送时效按钮的热区 */}
           <div style={{ paddingTop: vars.space['12'] }}>
-            <div className="relative">
-              <div className="flex overflow-hidden" style={{ paddingLeft: vars.space['9'], gap: vars.space['9'] }}>
+            <div className="relative flex">
+              {/* 接手 T16 逐页点击：原来商品条 overflow-hidden、「共 N 件」绝对定位盖在右端，第 6 件以后被盖住或裁掉，永远点不到，Tab 却能聚焦到。
+                  现在「共 N 件」是同一行里不收缩的兄弟节点，商品条占剩余宽度并可横向滑动，滑到底时最后一件停在「共 N 件」左侧；
+                  「共 N 件」仍画在商品之上（定位元素、DOM 在后），初始位置的画面不变 */}
+              <div className="flex min-w-0 flex-1 overflow-x-auto" style={{ paddingLeft: vars.space['9'], gap: vars.space['9'], scrollbarWidth: 'none' }}>
                 {props.items.map((it) => (
                   <OptionalPressable
                     key={it.id}
@@ -85,7 +88,7 @@ export const orderItemCorridorBlock = defineBlock({
 
               <OptionalPressable
                 onPress={onMorePress && (() => onMorePress())}
-                className="absolute top-0 right-0 flex items-center cursor-pointer text-center type-standard-12 text-tertiary"
+                className="relative flex shrink-0 items-center cursor-pointer text-center type-standard-12 text-tertiary"
                 style={{
                   height: vars.orderItemCorridor.itemSize,
                   paddingLeft: vars.space['15'],

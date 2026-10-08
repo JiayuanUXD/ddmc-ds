@@ -28,6 +28,13 @@
   原生 `<button>` 的默认边框/背景/内边距重置掉了，不用自己再清一遍
 - 其余原生 `<button>` 属性（`id`/`tabIndex`/`name`/`data-*` 等）会原样转发到底层 `<button>` 上
 
+## OptionalPressable 不可交互时去掉手形光标
+
+`OptionalPressable` 没有 `onPress` 时渲染成 `<span>`，并从 `className` 里去掉 `cursor-pointer`（其余类名原样保留）：调用方常把
+`cursor-pointer` 写在两种形态共用的类名里，留着它会让这段文字「看起来能点、其实什么都不会发生」（P1-R11）。接手 T16 逐页点击时
+在购物车「去凑单」、订单详情「分享 / 催单 / 更多」等未绑定的控件上发现，用例 `packages/ui/test/components.test.tsx`
+「onPress 缺席时去掉 cursor-pointer」。
+
 ## 作为其他组件的根元素时，传入该组件自己的观测标记
 
 `Pressable` 自己会带 `data-ddmc-component="Pressable"` 的观测标记。当另一个组件把 `Pressable` 当

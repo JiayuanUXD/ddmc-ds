@@ -1,0 +1,35 @@
+# RED：提交 76a3731 + 工作区新增用例（实现未改）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui
+
+ ❯ |unit| test/components.test.tsx (34 tests | 1 failed | 33 skipped) 7ms
+     × onPress 缺席时去掉 cursor-pointer（接手 T16 逐页点击发现：购物车「去凑单」不可交互却显示手形光标，看起来可点）；其余类名原样保留 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/components.test.tsx > OptionalPressable（P1-R11：不允许出现看起来能点、其实是空操作的可聚焦控件） > onPress 缺席时去掉 cursor-pointer（接手 T16 逐页点击发现：购物车「去凑单」不可交互却显示手形光标，看起来可点）；其余类名原样保留
+AssertionError: expected '<span class="hit-area-min-y flex curs…' to contain 'class="hit-area-min-y flex items-cent…'
+
+Expected: "class="hit-area-min-y flex items-center""
+Received: "<span class="hit-area-min-y flex cursor-pointer items-center"><span>去凑单</span></span>"
+
+ ❯ test/components.test.tsx:150:19
+    148|       </OptionalPressable>,
+    149|     )
+    150|     expect(inert).toContain('class="hit-area-min-y flex items-center"')
+       |                   ^
+    151|     expect(inert).not.toContain('cursor-pointer')
+    152|     const live = renderToStaticMarkup(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 skipped (34)
+   Start at  22:10:47
+   Duration  1.13s (transform 829ms, setup 0ms, import 1.06s, tests 7ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/components.test.tsx -t cursor-pointer
+exit=1

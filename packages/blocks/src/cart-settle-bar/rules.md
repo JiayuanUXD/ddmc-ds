@@ -18,6 +18,7 @@
 - 点击去结算按钮在非禁用态下触发 `settle` 事件，传递 `{ count: number, total: string }`。
 - 未选中任何商品（`selectedCount === 0`）或显式 `disabled` 时，按钮处于禁用态。
 - 实时计算（传了 `items` 时，接手 T7）：金额先换成整数分再算，结果格式化为两位小数——合计 = Σ 已选商品售价 × 数量；已减 = Σ 已选且有划线价的 (划线价 − 售价) × 数量（为 0 时不显示「已减」）；件数 = Σ 已选数量；全选 = 至少一件且全部已选；件数为 0 时禁用。`quantities` 里没写的商品按 1 件算，不传 `checkedIds` 视为都没勾选；售价写法不合法（不是「数字」或「数字.一到两位」）时按 0 分算。
+- 传了 `items` 却是空列表（购物车空态）时没有可选的商品：「全选」不给 `onPress`，渲染成不可交互的复选框（`aria-disabled`，不是按钮、Tab 不到），不做「点了没反应」的控件（接手 T16 逐页点击发现，用例 `packages/page/test/browser/cart-page.test.tsx`「购物车空态」）。
 - 页面用法（`content/pages/cart/page.json`）：`items` 与 CartItemGroup 用同一份 mock 商品列表（多出来的字段被契约忽略），`quantities`/`checkedIds` 绑定与 CartItemGroup 相同的页面变量；`checkAll` → `set cartCheckedIds = $event.checkedIds`；`settle` → `navigate checkout`。
 
 ## 3. 变量约束

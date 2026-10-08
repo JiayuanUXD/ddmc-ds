@@ -1,0 +1,51 @@
+# RED：提交 76a3731 + 工作区改写的用例（page.json 未改）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/order-detail-page.test.tsx (17 tests | 1 failed | 16 skipped) 79ms
+     × 「加购物车」→ navigate cart（订单详情页没有购物车计数的显示位置，不弹看不到结果的「已加入购物车」） 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「加购物车」→ navigate cart（订单详情页没有购物车计数的显示位置，不弹看不到结果的「已加入购物车」）
+AssertionError: expected [ { action: 'increment', …(1) }, …(1) ] to deeply equal [ { action: 'navigate', to: 'cart' } ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995------------navigate-cart-------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[32m-     "action": "navigate",[39m
+[32m-     "to": "cart",[39m
+[31m+     "action": "increment",[39m
+[31m+     "var": "cartCount",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "action": "toast",[39m
+[31m+     "text": "已加入购物车",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/browser/order-detail-page.test.tsx:175:20
+    173|     }
+    174|     const binding = raw.slots.content.find((e) => e.id === 'orderItem'…
+    175|     expect(binding).toEqual([{ action: 'navigate', to: 'cart' }])
+       |                    ^
+    176|     expect(raw.vars, '不再声明没有读者的 cartCount').not.toHaveProperty('cartCo…
+    177|     const screen = await renderRealPage('order-detail')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  22:14:07
+   Duration  1.50s (transform 0ms, setup 132ms, import 824ms, tests 79ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/order-detail-page.test.tsx -t '加购物车'
+exit=1

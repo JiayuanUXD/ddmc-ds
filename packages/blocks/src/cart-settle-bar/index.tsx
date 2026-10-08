@@ -99,7 +99,13 @@ export const cartSettleBarBlock = defineBlock({
           <SelectButtonOption
             selectionMode="multiple"
             state={summary.allChecked ? 'selected' : 'unselected'}
-            onPress={onCheckAll && (() => onCheckAll({ checked: !summary.allChecked, checkedIds: summary.allChecked ? [] : summary.allIds }))}
+            // 传了 items 却一件都没有（购物车空态）时没有可选的商品：不给 onPress，渲染成不可交互的复选框（aria-disabled），
+            // 不做「点了没反应」的按钮（接手 T16 逐页点击发现，P1-R11）
+            onPress={
+              onCheckAll && !(props.items && props.items.length === 0)
+                ? () => onCheckAll({ checked: !summary.allChecked, checkedIds: summary.allChecked ? [] : summary.allIds })
+                : undefined
+            }
             aria-label="全选购物车所有商品"
           />
           {/* 「全选」12/14 DARK #1A1A1A（ddds 购物车.tsx:514） */}

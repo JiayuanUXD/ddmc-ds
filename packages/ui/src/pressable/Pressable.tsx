@@ -86,8 +86,14 @@ export function OptionalPressable({
   ...rest
 }: OptionalPressableProps) {
   if (!onPress) {
+    // 不可交互时去掉手形光标：调用方常把 `cursor-pointer` 写在两种形态共用的 className 里，
+    // 留着它会让这个 span「看起来能点、其实什么都不会发生」（接手 T16 逐页点击发现，P1-R11）
+    const inertClassName = className
+      ?.split(/\s+/)
+      .filter((name) => name !== '' && name !== 'cursor-pointer')
+      .join(' ')
     return (
-      <span {...rest} className={className} style={style}>
+      <span {...rest} className={inertClassName} style={style}>
         {children}
       </span>
     )

@@ -140,6 +140,22 @@ describe('OptionalPressable（P1-R11：不允许出现看起来能点、其实�
     expect(html).toContain('class="flex"')
     expect(html).toContain('icon')
   })
+
+  it('onPress 缺席时去掉 cursor-pointer（接手 T16 逐页点击发现：购物车「去凑单」不可交互却显示手形光标，看起来可点）；其余类名原样保留', () => {
+    const inert = renderToStaticMarkup(
+      <OptionalPressable className="hit-area-min-y flex cursor-pointer items-center">
+        <span>去凑单</span>
+      </OptionalPressable>,
+    )
+    expect(inert).toContain('class="hit-area-min-y flex items-center"')
+    expect(inert).not.toContain('cursor-pointer')
+    const live = renderToStaticMarkup(
+      <OptionalPressable onPress={() => {}} className="hit-area-min-y flex cursor-pointer items-center">
+        <span>去凑单</span>
+      </OptionalPressable>,
+    )
+    expect(live).toContain('class="hit-area-min-y flex cursor-pointer items-center"')
+  })
 })
 
 describe('Tag', () => {

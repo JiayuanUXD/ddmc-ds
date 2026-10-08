@@ -152,6 +152,7 @@ function CategoryViewBody({
                   return (
                     <OptionalPressable
                       key={tag}
+                      aria-pressed={isActive}
                       onPress={() => selectSubTag(tag)}
                       className="shrink-0 flex items-center justify-center cursor-pointer rounded-3 text-center"
                       style={{
@@ -195,6 +196,7 @@ function CategoryViewBody({
                   return (
                     <OptionalPressable
                       key={sortItem.key}
+                      aria-pressed={isSortActive}
                       onPress={() => selectSort(sortItem.key)}
                       className="hit-area-min-y cursor-pointer bg-transparent p-0"
                       style={{ position: 'relative' }}

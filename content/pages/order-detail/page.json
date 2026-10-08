@@ -24,8 +24,7 @@
   },
   "vars": {
     "noticeVisible": true,
-    "riderVisible": true,
-    "cartCount": 0
+    "riderVisible": true
   },
   "slots": {
     "content": [
@@ -135,12 +134,8 @@
         "on": {
           "addToCartPress": [
             {
-              "action": "increment",
-              "var": "cartCount"
-            },
-            {
-              "action": "toast",
-              "text": "已加入购物车"
+              "action": "navigate",
+              "to": "cart"
             }
           ],
           "itemPress": [
