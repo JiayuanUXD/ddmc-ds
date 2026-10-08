@@ -1,0 +1,12 @@
+# RED（点击脚本新判定）：工作树里修复前的导出产物（I-1 之前导出），只跑首页
+FAIL [home/default#42] tab 「分类」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:分类:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+FAIL [home/default#43] tab 「吃什么」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:吃什么:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+FAIL [home/default#44] tab 「3 购物车」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:3 购物车:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+FAIL [home/default#45] tab 「我的」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:我的:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+FAIL 4
+  FAIL [home/default#42] tab 「分类」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:分类:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+  FAIL [home/default#43] tab 「吃什么」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:吃什么:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+  FAIL [home/default#44] tab 「3 购物车」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:3 购物车:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+  FAIL [home/default#45] tab 「我的」 @TabBar → 只换选中态｜状态属性 TabBar:首页:selected=false；TabBar:我的:selected=true｜失败原因：Tab 只换了选中态，页面内容没有变化，也没有跳转提示
+结论：不通过
+exit=1

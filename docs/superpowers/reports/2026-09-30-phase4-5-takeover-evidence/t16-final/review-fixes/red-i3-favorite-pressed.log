@@ -1,0 +1,79 @@
+# RED（I-3）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+
+ ❯ |unit| test/components.test.tsx (28 tests | 1 failed | 27 skipped) 6ms
+     × 「收藏」用 aria-pressed 报收藏状态（整体评审 I-3）：接了 onFavoritePress 时 favorited=false → "false"、true → "true"；没接时是不可交互的 span，不带 aria-pressed 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/components.test.tsx > AddToCartBar > 「收藏」用 aria-pressed 报收藏状态（整体评审 I-3）：接了 onFavoritePress 时 favorited=false → "false"、true → "true"；没接时是不可交互的 span，不带 aria-pressed
+AssertionError: expected undefined to be 'false' // Object.is equality
+
+- Expected:
+"false"
+
++ Received:
+undefined
+
+ ❯ test/components.test.tsx:152:90
+    150|   it('「收藏」用 aria-pressed 报收藏状态（整体评审 I-3）：接了 onFavoritePress 时 favorite…
+    151|     const pressedOf = (html: string) => /<button[^>]*aria-label="收藏"[^…
+    152|     expect(pressedOf(renderToStaticMarkup(<AddToCartBar onFavoritePres…
+       |                                                                                          ^
+    153|     expect(pressedOf(renderToStaticMarkup(<AddToCartBar favorited onFa…
+    154|     expect(renderToStaticMarkup(<AddToCartBar favorited />)).not.toCon…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 skipped (28)
+   Start at  23:10:33
+   Duration  2.52s (transform 1.96s, setup 0ms, import 2.46s, tests 6ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/components.test.tsx -t aria-pressed
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/product-detail-coupons.test.tsx (4 tests | 1 failed | 3 skipped) 15065ms
+     × 初始 aria-pressed="false"；点一下（toggle favorited）变 "true"，再点变回 "false" 15064ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/product-detail-coupons.test.tsx > 真实商详页：底栏「收藏」的收藏状态报给读屏 > 初始 aria-pressed="false"；点一下（toggle favorited）变 "true"，再点变回 "false"
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"aria-pressed"[32m[39m[2m, [22m[32m[32m"false"[32m[39m[2m) // element.getAttribute("aria-pressed") === "false"[22m
+
+Expected the element to have attribute:
+[32m  aria-pressed="false"[39m
+Received:
+[31m  null[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/product-detail-coupons.test.tsx/-------------------------aria-pressed--false------toggle-favorited----true--------false--1.png
+
+ ❯ test/browser/product-detail-coupons.test.tsx:48:31
+     46|     const screen = await renderRealPage('product-detail')
+     47|     const star = screen.getByRole('button', { name: '收藏' })
+     48|     await expect.element(star).toHaveAttribute('aria-pressed', 'false')
+       |                               ^
+     49|     await star.click()
+     50|     await expect.element(star).toHaveAttribute('aria-pressed', 'true')
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/product-detail-coupons.test.tsx:48:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  23:10:36
+   Duration  16.47s (transform 0ms, setup 112ms, import 839ms, tests 15.06s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/product-detail-coupons.test.tsx -t '收藏'
+exit=1

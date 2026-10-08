@@ -20,7 +20,7 @@
 //   状态自带打开的模态浮层时（如商详「看优惠」），浮层外的元素在可视区里就按中心点做真实鼠标点击（点到的是浮层面板或遮罩，记下结果），
 //   不在可视区（背后内容区锁定滚动）就不点；都归为「被模态浮层遮住」，不算失败——这些元素在没有浮层的状态里已逐个点过；
 //   单选组里已选中的那一项（tab/radio/option 已 selected/checked、aria-current、同组 aria-pressed=true）再点一次不变，归为「已选中项」，不算失败；
-//   「只有 toast、没有别的变化」或「可聚焦/看起来可点却没有任何变化」判为 FAIL；
+//   「只有 toast、没有别的变化」「可聚焦/看起来可点却没有任何变化」「Tab 只换选中态、页面内容不变」（整体评审 I-1）判为 FAIL；
 // - 点开浮层的元素，再对浮层里新出现的每个候选元素做同样的点击（重新加载 → 打开浮层 → 点击），一层；
 // - 每页每个状态另记：外部请求数、坏图数（<img> 解码失败）、页面错误数（pageerror + console.error）、键盘 Tab 一圈里手机框内获得焦点的元素
 //   有没有可见焦点环（与未聚焦时比较 outline/box-shadow/边框，含 ::before/::after 与父元素）。
@@ -249,6 +249,8 @@ function classify(item, d, clickNote) {
   if (d.changes.length && !(overlayOnlyChanges && d.changes.every((c) => c.startsWith('DOM 变化') || c.startsWith('文字[template]')))) cats.push('状态变化')
   let fail = null
   if (clickNote === 'mask-offscreen') return { cat: '被模态浮层遮住（不在可视区，未点击）', fail: null }
+  // 注意（整体评审 Minor-12）：这一支对任何结果都不判失败。成立的前提是这些元素在「没有模态浮层的状态」里已经逐个点过；
+  // 复用本脚本时，如果某个元素只在带模态浮层的状态里出现，它在这里得不到检验，要另加状态或改判定
   if (clickNote === 'mask') return { cat: `被模态浮层遮住（点到浮层面板或遮罩：${cats.join('+') || '无变化'}）`, fail: null }
   if (item.disabled) {
     if (cats.length) fail = `禁用元素点击后仍有变化：${cats.join('、')}`
@@ -256,6 +258,11 @@ function classify(item, d, clickNote) {
   }
   if (clickNote === 'forced') return { cat: cats.join('+') || '无变化', fail: '真实鼠标点击失败（被别的元素挡住或不可点），只能用 force 点到' }
   if (!cats.length && !d.toast && item.selectedBefore) return { cat: '已选中项（再次点击保持不变）', fail: null }
+  // 整体评审 I-1：Tab（role=tab）点了只换选中态、页面内容没变（各楼层文字、表单、滚动、地址都不变，也没有跳转提示或浮层）——
+  // 界面宣称「已经切过去了」，实际什么都没发生，与只弹 toast 同类，判失败（原来这种记录归为「状态变化」通过，一级页 TabBar 因此漏过）
+  if (item.role === 'tab' && cats.length === 1 && cats[0] === '状态变化' && d.changes.every((c) => c.startsWith('状态属性') || c.startsWith('DOM 变化'))) {
+    return { cat: '只换选中态', fail: 'Tab 只换了选中态，页面内容没有变化，也没有跳转提示' }
+  }
   if (!cats.length && d.toast) fail = `只弹 toast「${d.toast}」，没有别的变化`
   else if (!cats.length) fail = item.kind === 'pointer' ? '看起来可点（cursor: pointer）却没有任何变化' : '可交互元素点击后没有任何变化'
   return { cat: cats.join('+') || '无变化', fail }

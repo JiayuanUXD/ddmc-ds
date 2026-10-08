@@ -46,6 +46,12 @@ describe('阶段 5 固定项（接手 T3）', () => {
     const states = PHASE_5.find((i) => i.id === 'rules.orderPagesStatesSource')!
     for (const word of ['25708:175995', '已送达', 'pendingPayment', '更多', '10204:23480']) expect(states.detail).toContain(word)
   })
+  // 整体评审 I-2：T16 把订单详情「加购物车」改成 navigate cart、删掉了 cartCount，detail 不能还写旧绑定
+  it('rules.orderPagesStatesSource 的 detail 与 T16 之后的页面一致：「加购物车」→ navigate cart，不再把 increment cartCount 写成现行绑定', () => {
+    const states = PHASE_5.find((i) => i.id === 'rules.orderPagesStatesSource')!
+    expect(states.detail).not.toContain('「加购物车」→ increment')
+    expect(states.detail).toContain('「加购物车」→ navigate cart')
+  })
   it('包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.epidemicContent（Q9，取 B）', () => {
     const orphan = PHASE_5.find((i) => i.id === 'component.orderTimelineOrphan')
     expect(orphan, '缺 component.orderTimelineOrphan').toBeTruthy()

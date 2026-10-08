@@ -81,7 +81,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `Registry` 不需要任何转换——`Block`/`Template` 的 `render` 用方法简写语法声明
   （`packages/blocks/src/define.ts`），TypeScript 按双变检查，不会像属性箭头函数类型那样按参数逆变
   拒绝异构集合（fix round 1 #3；`test/registry-assignability.test.ts` 有编译期回归测试）。
-- `actions.ts`：动作执行器 `runActions`。`toast`/`navigate` 调用 `@ddmc-ds/ui` 的 `showToast`，
+- `actions.ts`：动作执行器 `runActions`。`navigate.to` 可以写页面 id 或 `{ "$event": "<字段>" }`（整体评审 I-1：按事件载荷决定去向，例如一级页 `tabChange` 的 `{ "$event": "page" }`；校验器像 `set` 的 `value` 一样用 `E_EVENT_FIELD` 核对字段，运行时取不到非空字符串报 `E_ACTION_TARGET`）。`toast`/`navigate` 调用 `@ddmc-ds/ui` 的 `showToast`，
   所以不属于节点安全核心（`core.ts` 不导出它）。纯粹按顺序折叠：`setState` 在折叠中途执行时立刻用
   `applyState` 整体替换 vars/patch/overlay，之后的动作接着在新快照上继续生效。**从不抛异常**：
   `set` 的引用解析失败、`setState`/`openOverlay` 指向未声明的状态/浮层，都会被捕获成
@@ -152,7 +152,7 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_STATE_OVERLAY` | 状态自己的 `overlay` 字段指向不存在的浮层——静态校验、初始 `state` prop、`setState` 动作三处都会检查（final-fix D5 补上后两处，此前运行时会静默不渲染任何东西） | 校验器、`PageView`（含初始 `state` prop 与 `setState` 动作） |
 | `E_STATE_PATCH` | 状态的 `patch` 指向不存在的楼层 id | 校验器 |
 | `E_STATE_UNKNOWN` | `setState` 或 `PageView` 的 `state` prop 指向不存在的状态 | `PageView`（运行时新增，无对应静态场景） |
-| `E_TOAST_ONLY` | 事件绑定的动作全部是 `toast`（或为空），没有任何真实动作：只弹 toast 冒充没有发生的结果（P9）。骨架、楼层、浮层骨架、浮层楼层的 `on` 都查；判定是 `src/bindings.ts` 的 `toastOnlyBindings`，`test/no-toast-only.test.ts` 用同一个函数扫仓库页面（接手整修 B） | 校验器（`check:pages`、AI 生成器的回传、导出都经过它） |
+| `E_TOAST_ONLY` | 事件绑定的动作全部是 `toast`（或为空：`"on": { "x": [] }` 这种空数组同样报出——没有真实动作，与只弹 toast 一样），没有任何真实动作：只弹 toast 冒充没有发生的结果（P9）。骨架、楼层、浮层骨架、浮层楼层的 `on` 都查；判定是 `src/bindings.ts` 的 `toastOnlyBindings`，`test/no-toast-only.test.ts` 用同一个函数扫仓库页面（接手整修 B） | 校验器（`check:pages`、AI 生成器的回传、导出都经过它） |
 | `W_EVENT_REF` | `$event` 出现在动作之外（警告）；`set.value` 内部是唯一合法的位置，不会触发这条警告（final-fix D1） | 校验器 |
 | 契约自定义 `checks[].id` | 契约声明的页面级规则未通过；`code` 就是这条 check 自己的 `id`，`level`/`message` 取自声明（最小 runner，final-fix D1） | 校验器 |
 

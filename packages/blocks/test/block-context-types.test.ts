@@ -50,11 +50,11 @@ function typedHandlerChecks(
 // 骨架事件名拼错（`ctx.handler('tabChang')`）能通过编译、只在运行时静默失效。改成按骨架契约
 // 的 `events` 推导之后，这里用同一个手法把三个场景钉住。
 function typedTemplateHandlerChecks(primaryCtx: TemplateContext<PrimaryTemplateEvents>, secondaryCtx: TemplateContext<SecondaryTemplateEvents>): void {
-  // 正例：primary 的 tabChange 有 payload `{ key: string }`，返回类型精确等于它的 z.infer。
+  // 正例：primary 的 tabChange 有 payload `{ key: string; page: string }`（整体评审 I-1 加 page），返回类型精确等于它的 z.infer。
   const tabChange = primaryCtx.handler?.('tabChange')
-  expectTypeOf(tabChange).toEqualTypeOf<((payload: { key: string }) => void) | undefined>()
-  tabChange?.({ key: 'cart' })
-  primaryCtx.emit?.('tabChange', { key: 'home' })
+  expectTypeOf(tabChange).toEqualTypeOf<((payload: { key: string; page: string }) => void) | undefined>()
+  tabChange?.({ key: 'cart', page: 'cart' })
+  primaryCtx.emit?.('tabChange', { key: 'home', page: 'home' })
 
   // 正例：secondary 的 back/cart/share 都没有 payload，是零参数函数。
   const back = secondaryCtx.handler?.('back')

@@ -158,8 +158,8 @@ const ACTION_DESCRIPTIONS: Record<string, { description: string; signature: stri
     signature: '{ action: "toast", text: string }',
   },
   navigate: {
-    description: '页面路由跳转',
-    signature: '{ action: "navigate", to: string }',
+    description: '页面路由跳转（to 写页面 id；一级页 tabChange 这类按载荷决定去向的事件可写 { "$event": "page" }）',
+    signature: '{ action: "navigate", to: string | { $event: string } }',
   },
   set: {
     description: '为页面状态变量赋值',

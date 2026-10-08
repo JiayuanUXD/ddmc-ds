@@ -152,7 +152,7 @@ const orderPagesStatesDetail = [
   '删除的状态：「已送达」（原 mock actionBarDelivered，原 OrderTimeline 的 completed 变体；接手 T11 已从 OrderActionBar 契约删除）、「待分拣」、「已取消」——10204:23480 没有对应的变体，也没有帧；页面因此不会再出现「已送达」配「催单」',
   '默认态的「催单」只在配送中出现（帧实例第三个按钮 I25708:176003;10204:23454）；时间轴已随 OrderTimeline 删除（Q8），mock 的预计送达（状态标题「预计16:30前」）与预约时间（16:00-16:30）改成自洽的值；商品金额、费用与实付按整数分重算',
   '不绑定的控件（帧里没有去向设计，渲染成不可交互）：「更多」（10204:23448，没有菜单）、「分享」「催单」「修改订单信息」、「超时补偿」（10204:23442）、通知条「去开启」（I25708:176002;4566:38494）、鱼塘（25708:176008）、广告位（25708:176020）、「还有1种商品」（25708:176028）、标题栏客服（25708:176044）',
-  '有真实动作的绑定：「详细信息」→ 打开 orderTracking 占位浮层；「在线联系」「拨打电话」→ 打开 riderContact 占位浮层（D-6）；「再来一单」→ navigate cart；「加购物车」→ increment 页面变量 cartCount + toast；商品图 → navigate product-detail；返回 → navigate profile；通知条关闭 → set noticeVisible；待支付态「去支付」→ navigate「收银台」（帧里没有收银台设计，导出页如实显示「将跳转到 收银台」；页面引擎的 setState 回不到没有名字的默认态，所以没有按计划写成 setState 到配送中）',
+  '有真实动作的绑定：「详细信息」→ 打开 orderTracking 占位浮层；「在线联系」「拨打电话」→ 打开 riderContact 占位浮层（D-6）；「再来一单」→ navigate cart；「加购物车」→ navigate cart（接手 T16 改：原来 increment 页面变量 cartCount + toast「已加入购物车」，帧里没有显示购物车计数的位置，导出页点了看不到任何变化，逐页点击判为「只弹 toast」；改成与「再来一单」一样的跳转提示，删除没有读者的 cartCount，待设计负责人认可，见最终验收记录 §8）；商品图 → navigate product-detail；返回 → navigate profile；通知条关闭 → set noticeVisible；待支付态「去支付」→ navigate「收银台」（帧里没有收银台设计，导出页如实显示「将跳转到 收银台」；页面引擎的 setState 回不到没有名字的默认态，所以没有按计划写成 setState 到配送中）',
   '帧里可见、本任务没有还原：标题栏右侧红包 25708:176045（切图带投影、导出边界 42×46 超出 30×30 的框，也没有去向；ui NavBar 本任务只加客服图标）；Top Navigation 25708:176036 无填充 + 背景模糊 20，页面用 SecondaryTemplate standard（白底标题栏）；帧里没有 Home Indicator，骨架照常画出',
 ].join('\n')
 

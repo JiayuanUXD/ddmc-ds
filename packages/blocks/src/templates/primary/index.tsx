@@ -38,6 +38,9 @@ function HeroLayer({ image, scrollable, children }: { image: string; scrollable:
   )
 }
 
+/** Tab 标识 → 目标页面（整体评审 I-1）：有页面的写 content/pages/ 下的页面 id，AI 位没有页面写中文页名 */
+const TAB_PAGES: Record<string, string> = { home: 'home', category: 'category', eat: '吃什么', cart: 'cart', mine: 'profile' }
+
 export const primaryTemplate = defineTemplate({
   ...primaryDef,
   render: (props, slots, ctx) => {
@@ -94,7 +97,15 @@ export const primaryTemplate = defineTemplate({
             <TabBar
               items={tabItems}
               value={props.activeTab ?? 'home'}
-              onChange={onTabChange ? (payload) => onTabChange(payload) : undefined}
+              onChange={
+                onTabChange
+                  ? ({ key }) => {
+                      // 点当前已选中的 Tab 不发事件：已经在这一页，不提示跳转（整体评审 I-1）
+                      if (key === (props.activeTab ?? 'home')) return
+                      onTabChange({ key, page: TAB_PAGES[key] ?? key })
+                    }
+                  : undefined
+              }
               showHomeIndicator={true}
             />
           </div>

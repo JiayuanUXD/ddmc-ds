@@ -384,9 +384,15 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
           err('E_ACTION_TARGET', path, `状态不存在：${action.state}`, `已声明的状态：${[...stateNames].join('、') || '无'}`)
         }
         break
+      case 'navigate':
+        // 整体评审 I-1：to 写成 { $event: "<字段>" } 时，与 set 的 value 一样按事件载荷核对字段
+        if (typeof action.to !== 'string') {
+          scanRefs(action.to, [...path, 'to'], true)
+          if (eventContract) checkEventFieldRefs(action.to, [...path, 'to'], eventContract)
+        }
+        break
       case 'closeOverlay':
       case 'toast':
-      case 'navigate':
         break
     }
   }

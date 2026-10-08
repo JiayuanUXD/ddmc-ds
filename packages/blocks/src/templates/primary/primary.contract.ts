@@ -4,6 +4,12 @@ import { templateDef } from '../../define.js'
 
 export const tabChangeEventPayload = z.object({
   key: z.string().meta({ label: '选中的 Tab 标识' }),
+  // 整体评审 I-1：一级页切 Tab 要能如实跳页（navigate { "$event": "page" }），Tab 标识与页面 id 不完全一致（mine↔profile，AI 位没有页面），
+  // 映射写在骨架里，与 Tab 的文字、图标同处
+  page: z.string().meta({
+    label: '目标页面',
+    description: '这个 Tab 对应的页面：content/pages/ 下的页面 id（home、category、cart、profile）；没有页面的 AI 位写中文页名「吃什么」',
+  }),
 })
 
 export const primaryProps = z.object({

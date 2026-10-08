@@ -205,9 +205,26 @@
                       "const": "navigate"
                     },
                     "to": {
-                      "type": "string",
-                      "minLength": 1,
-                      "description": "目标页面标识"
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "$event": {
+                              "type": "string",
+                              "description": "事件载荷里的字段路径（点分），取到的值作为目标页面"
+                            }
+                          },
+                          "required": [
+                            "$event"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "目标页面标识：content/pages/ 下的页面 id（没有对应页面时写中文页名），或 { \"$event\": \"<字段>\" } 取事件载荷"
                     }
                   },
                   "required": [
@@ -451,9 +468,26 @@
                           "const": "navigate"
                         },
                         "to": {
-                          "type": "string",
-                          "minLength": 1,
-                          "description": "目标页面标识"
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "$event": {
+                                  "type": "string",
+                                  "description": "事件载荷里的字段路径（点分），取到的值作为目标页面"
+                                }
+                              },
+                              "required": [
+                                "$event"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "目标页面标识：content/pages/ 下的页面 id（没有对应页面时写中文页名），或 { \"$event\": \"<字段>\" } 取事件载荷"
                         }
                       },
                       "required": [
@@ -665,9 +699,26 @@
                             "const": "navigate"
                           },
                           "to": {
-                            "type": "string",
-                            "minLength": 1,
-                            "description": "目标页面标识"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "$event": {
+                                    "type": "string",
+                                    "description": "事件载荷里的字段路径（点分），取到的值作为目标页面"
+                                  }
+                                },
+                                "required": [
+                                  "$event"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "description": "目标页面标识：content/pages/ 下的页面 id（没有对应页面时写中文页名），或 { \"$event\": \"<字段>\" } 取事件载荷"
                           }
                         },
                         "required": [
@@ -901,9 +952,26 @@
                                 "const": "navigate"
                               },
                               "to": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "目标页面标识"
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "$event": {
+                                        "type": "string",
+                                        "description": "事件载荷里的字段路径（点分），取到的值作为目标页面"
+                                      }
+                                    },
+                                    "required": [
+                                      "$event"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "目标页面标识：content/pages/ 下的页面 id（没有对应页面时写中文页名），或 { \"$event\": \"<字段>\" } 取事件载荷"
                               }
                             },
                             "required": [

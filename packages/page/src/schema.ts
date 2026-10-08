@@ -67,7 +67,13 @@ export const actionSchema = z.discriminatedUnion('action', [
   z
     .strictObject({
       action: z.literal('navigate'),
-      to: z.string().min(1).meta({ description: '目标页面标识' }),
+      to: z
+        .union([
+          z.string().min(1),
+          // 整体评审 I-1：与 set 的 value 一样可以取事件载荷（例如一级页 tabChange 的 { "$event": "page" }），运行时取到的必须是非空字符串
+          z.strictObject({ $event: z.string().meta({ description: '事件载荷里的字段路径（点分），取到的值作为目标页面' }) }),
+        ])
+        .meta({ description: '目标页面标识：content/pages/ 下的页面 id（没有对应页面时写中文页名），或 { "$event": "<字段>" } 取事件载荷' }),
     })
     .meta({ description: 'navigate：跳转到另一个页面（阶段 1 尚未实现真正跳转，先弹出提示"将跳转到 <to>"）' }),
 ])

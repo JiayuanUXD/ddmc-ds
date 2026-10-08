@@ -147,6 +147,13 @@ describe('CouponCard', () => {
 })
 
 describe('AddToCartBar', () => {
+  it('「收藏」用 aria-pressed 报收藏状态（整体评审 I-3）：接了 onFavoritePress 时 favorited=false → "false"、true → "true"；没接时是不可交互的 span，不带 aria-pressed', () => {
+    const pressedOf = (html: string) => /<button[^>]*aria-label="收藏"[^>]*>/.exec(html)?.[0].match(/aria-pressed="(\w+)"/)?.[1]
+    expect(pressedOf(renderToStaticMarkup(<AddToCartBar onFavoritePress={() => {}} />))).toBe('false')
+    expect(pressedOf(renderToStaticMarkup(<AddToCartBar favorited onFavoritePress={() => {}} />))).toBe('true')
+    expect(renderToStaticMarkup(<AddToCartBar favorited />)).not.toContain('aria-pressed')
+  })
+
   it('渲染默认按钮文案与三个图标入口，带观测标记', () => {
     const html = renderToStaticMarkup(<AddToCartBar onCartPress={() => {}} onFavoritePress={() => {}} onAssistantPress={() => {}} />)
     expect(html).toContain('加入购物车')

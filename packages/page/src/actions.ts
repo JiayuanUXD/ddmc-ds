@@ -100,9 +100,16 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
       case 'toast':
         showToast(action.text)
         break
-      case 'navigate':
-        showToast(`将跳转到 ${action.to}`)
+      case 'navigate': {
+        // 整体评审 I-1：to 可以是 { $event: "<字段>" }，按触发这批动作的事件载荷取值（同 set 的 value）
+        const to = typeof action.to === 'string' ? action.to : resolveRefs(action.to, { content: ctx.content, vars, event: ctx.event })
+        if (typeof to !== 'string' || to === '') {
+          error = { index, code: 'E_ACTION_TARGET', message: `跳转目标取不到页面：${JSON.stringify(action.to)}` }
+          break
+        }
+        showToast(`将跳转到 ${to}`)
         break
+      }
       case 'setState': {
         if (!ctx.config.states?.[action.state]) {
           error = { index, code: 'E_STATE_UNKNOWN', message: `未知状态：${action.state}` }

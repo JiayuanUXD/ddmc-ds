@@ -1,0 +1,254 @@
+# RED（I-1 骨架与页面）：提交 f0d0432 + 工作区（引擎已支持 $event，骨架与页面未改）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/template-events.test.tsx (5 tests | 4 failed) 777ms
+     × 点「分类」：tabChange 恰好被调用一次，载荷 { key: "category", page: "category" }（整体评审 I-1：载荷带目标页面） 167ms
+     × 键盘：聚焦「分类」按 Enter，同样恰好调用一次、载荷 { key: "category", page: "category" } 131ms
+     × 每个 Tab 的载荷 page：首页 home、分类 category、购物车 cart、我的 profile（与 content/pages 的页面 id 一致），中间 AI 位没有页面写中文页名「吃什么」 289ms
+     × 点当前已选中的 Tab（activeTab: cart 时点「购物车」）不发 tabChange——已经在这一页，不提示跳转 131ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/template-events.test.tsx > PrimaryTemplate：底部 TabBar 的 tabChange > 点「分类」：tabChange 恰好被调用一次，载荷 { key: "category", page: "category" }（整体评审 I-1：载荷带目标页面）
+AssertionError: expected "vi.fn()" to be called with arguments: [ { key: 'category', …(1) } ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    {[22m
+[2m      "key": "category",[22m
+[32m-     "page": "category",[90m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/template-events.test.tsx/PrimaryTemplate----TabBar---tabChange-------tabChange--------------key---category---page---category---------I-1----------1.png
+
+ ❯ test/browser/template-events.test.tsx:28:24
+     26|     await screen.getByRole('tab', { name: '分类' }).click()
+     27|     expect(onTabChange).toHaveBeenCalledTimes(1)
+     28|     expect(onTabChange).toHaveBeenCalledWith({ key: 'category', page: …
+       |                        ^
+     29|   })
+     30|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |browser (chromium)| test/browser/template-events.test.tsx > PrimaryTemplate：底部 TabBar 的 tabChange > 键盘：聚焦「分类」按 Enter，同样恰好调用一次、载荷 { key: "category", page: "category" }
+AssertionError: expected "vi.fn()" to be called with arguments: [ { key: 'category', …(1) } ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[2m    {[22m
+[2m      "key": "category",[22m
+[32m-     "page": "category",[90m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/template-events.test.tsx/PrimaryTemplate----TabBar---tabChange------------Enter---------------key---category---page---category----1.png
+
+ ❯ test/browser/template-events.test.tsx:39:24
+     37|     await userEvent.keyboard('{Enter}')
+     38|     expect(onTabChange).toHaveBeenCalledTimes(1)
+     39|     expect(onTabChange).toHaveBeenCalledWith({ key: 'category', page: …
+       |                        ^
+     40|   })
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |browser (chromium)| test/browser/template-events.test.tsx > PrimaryTemplate：底部 TabBar 的 tabChange > 每个 Tab 的载荷 page：首页 home、分类 category、购物车 cart、我的 profile（与 content/pages 的页面 id 一致），中间 AI 位没有页面写中文页名「吃什么」
+AssertionError: expected [ { key: 'home' }, …(3) ] to deeply equal [ { key: 'home', page: 'home' }, …(3) ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/template-events.test.tsx/PrimaryTemplate----TabBar---tabChange----Tab-----page----home----category-----cart----profile---content-pages-----id--------AI-----------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[2m      "key": "home",[22m
+[32m-     "page": "home",[39m
+[2m    },[22m
+[2m    {[22m
+[2m      "key": "category",[22m
+[32m-     "page": "category",[39m
+[2m    },[22m
+[2m    {[22m
+[2m      "key": "eat",[22m
+[32m-     "page": "吃什么",[39m
+[2m    },[22m
+[2m    {[22m
+[2m      "key": "mine",[22m
+[32m-     "page": "profile",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/browser/template-events.test.tsx:46:52
+     44|     const screen = await renderPrimary({ handler: ((event: string) => …
+     45|     for (const name of ['首页', '分类', '吃什么', '我的']) await screen.getByRo…
+     46|     expect(onTabChange.mock.calls.map((c) => c[0])).toEqual([
+       |                                                    ^
+     47|       { key: 'home', page: 'home' },
+     48|       { key: 'category', page: 'category' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |browser (chromium)| test/browser/template-events.test.tsx > PrimaryTemplate：底部 TabBar 的 tabChange > 点当前已选中的 Tab（activeTab: cart 时点「购物车」）不发 tabChange——已经在这一页，不提示跳转
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times[90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m    Array [
+      Object {
+        "key": "cart",
+      },
+    ]
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/template-events.test.tsx/PrimaryTemplate----TabBar---tabChange---------Tab-activeTab--cart------------tabChange---------------1.png
+
+ ❯ test/browser/template-events.test.tsx:58:28
+     56|     const screen = await renderPrimary({ handler: ((event: string) => …
+     57|     await screen.getByRole('tab', { name: '购物车' }).click()
+     58|     expect(onTabChange).not.toHaveBeenCalled()
+       |                            ^
+     59|   })
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  23:07:09
+   Duration  2.40s (transform 0ms, setup 139ms, import 847ms, tests 777ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/template-events.test.tsx
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/tab-change.test.tsx (3 tests | 3 failed) 2611ms
+     × 购物车页（content/pages/cart）：「分类」变成 aria-selected="true"，「购物车」变成 "false" 1237ms
+     × 首页（content/pages/home）：同样的切换——「分类」选中，「首页」取消选中 1298ms
+     × 四个一级页的 tabChange 都是 set activeTab + navigate { $event: "page" }；「我的」页点「首页」提示「将跳转到 home」 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/tab-change.test.tsx > 真实页面：点底部 TabBar 的「分类」，选中项真的切换（页面变量 activeTab 跟着变） > 购物车页（content/pages/cart）：「分类」变成 aria-selected="true"，「购物车」变成 "false"
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/tab-change.test.tsx/---------TabBar--------------------activeTab-----------content-pages-cart---------aria-selected--true-----------false--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/tab-change.test.tsx:25:82
+     23|     await expect.element(category).toHaveAttribute('aria-selected', 't…
+     24|     await expect.element(cart).toHaveAttribute('aria-selected', 'false…
+     25|     await expect.poll(() => document.body.textContent?.includes('将跳转到 …
+       |                                                                                  ^
+     26|   })
+     27|
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/tab-change.test.tsx:25:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/tab-change.test.tsx > 真实页面：点底部 TabBar 的「分类」，选中项真的切换（页面变量 activeTab 跟着变） > 首页（content/pages/home）：同样的切换——「分类」选中，「首页」取消选中
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/tab-change.test.tsx/---------TabBar--------------------activeTab---------content-pages-home-------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/tab-change.test.tsx:38:82
+     36|     await expect.element(category).toHaveAttribute('aria-selected', 't…
+     37|     await expect.element(home).toHaveAttribute('aria-selected', 'false…
+     38|     await expect.poll(() => document.body.textContent?.includes('将跳转到 …
+       |                                                                                  ^
+     39|   })
+     40|
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/tab-change.test.tsx:38:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/tab-change.test.tsx > 真实页面：点底部 TabBar 的「分类」，选中项真的切换（页面变量 activeTab 跟着变） > 四个一级页的 tabChange 都是 set activeTab + navigate { $event: "page" }；「我的」页点「首页」提示「将跳转到 home」
+AssertionError: home: expected [ { action: 'set', …(2) } ] to deeply equal [ { action: 'set', …(2) }, …(1) ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/tab-change.test.tsx/---------TabBar--------------------activeTab-------------tabChange----set-activeTab---navigate----event---page----------------------home--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -4,12 +4,6 @@[39m
+[2m      "value": {[22m
+[2m        "$event": "key",[22m
+[2m      },[22m
+[2m      "var": "activeTab",[22m
+[2m    },[22m
+[32m-   {[39m
+[32m-     "action": "navigate",[39m
+[32m-     "to": {[39m
+[32m-       "$event": "page",[39m
+[32m-     },[39m
+[32m-   },[39m
+[2m  ][22m
+
+ ❯ test/browser/tab-change.test.tsx:44:44
+     42|     for (const id of ['home', 'category', 'cart', 'profile']) {
+     43|       const raw = (await import(`../../../../content/pages/${id}/page.…
+     44|       expect(raw.template.on.tabChange, id).toEqual([
+       |                                            ^
+     45|         { action: 'set', var: 'activeTab', value: { $event: 'key' } },
+     46|         { action: 'navigate', to: { $event: 'page' } },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  23:07:12
+   Duration  4.02s (transform 0ms, setup 114ms, import 859ms, tests 2.61s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/tab-change.test.tsx
+exit=1

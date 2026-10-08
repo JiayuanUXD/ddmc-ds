@@ -1,0 +1,20 @@
+# GREEN（I-1 骨架与页面）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:07:31
+   Duration  1.91s (transform 0ms, setup 134ms, import 839ms, tests 473ms, environment 0ms)
+
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:07:33
+   Duration  1.81s (transform 0ms, setup 114ms, import 833ms, tests 415ms, environment 0ms)
+
+exit=0

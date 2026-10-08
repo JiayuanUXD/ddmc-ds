@@ -69,7 +69,8 @@ export function AddToCartBar({
             <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -right-6 -top-6" />
           )}
         </OptionalPressable>
-        <OptionalPressable aria-label="收藏" onPress={onFavoritePress} className="hit-area-min-y relative flex text-center">
+        {/* aria-pressed 报收藏状态（整体评审 I-3：原来只换图标颜色，读屏读不出）；没接 onFavoritePress 时是不可交互的 span，不带它 */}
+        <OptionalPressable aria-label="收藏" aria-pressed={onFavoritePress ? Boolean(favorited) : undefined} onPress={onFavoritePress} className="hit-area-min-y relative flex text-center">
           <Icon name="Star" size={24} className={favorited ? 'text-price' : 'icon-primary'} />
         </OptionalPressable>
         <OptionalPressable aria-label="AI助手" onPress={onAssistantPress} className="hit-area-min-e relative flex text-center">

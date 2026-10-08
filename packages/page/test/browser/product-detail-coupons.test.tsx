@@ -39,3 +39,16 @@ describe('真实商详页：「去使用」跳转到分类页', () => {
     await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('将跳转到 category')).toBe(true)
   })
 })
+
+// 整体评审 I-3：商详底栏「收藏」只换图标颜色，读屏读不出状态——现在 aria-pressed 跟着页面变量 favorited 变
+describe('真实商详页：底栏「收藏」的收藏状态报给读屏', () => {
+  it('初始 aria-pressed="false"；点一下（toggle favorited）变 "true"，再点变回 "false"', async () => {
+    const screen = await renderRealPage('product-detail')
+    const star = screen.getByRole('button', { name: '收藏' })
+    await expect.element(star).toHaveAttribute('aria-pressed', 'false')
+    await star.click()
+    await expect.element(star).toHaveAttribute('aria-pressed', 'true')
+    await star.click()
+    await expect.element(star).toHaveAttribute('aria-pressed', 'false')
+  })
+})

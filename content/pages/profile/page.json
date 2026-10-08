@@ -26,6 +26,12 @@
           "value": {
             "$event": "key"
           }
+        },
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
         }
       ]
     }

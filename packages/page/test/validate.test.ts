@@ -1062,6 +1062,39 @@ describe('骨架级事件与动作校验（template.on）', () => {
     expect(issues.filter((i) => i.level === 'error')).toHaveLength(0)
   })
 
+  // 整体评审 I-1：navigate.to 可以写 { $event: "<字段>" }，与 set 的 value 一样按事件载荷核对字段（E_EVENT_FIELD）
+  const pageEventTemplateContract = defineTemplateContract({
+    name: 'PageEventTemplate',
+    label: '测试骨架（带载荷的切换事件）',
+    version: '1.0.0',
+    status: 'draft',
+    summary: '测试夹具：tabChange 带 { key, page }',
+    source: 'packages/page/test/fixtures/page-event-template',
+    props: z.object({}),
+    slots: ['content'],
+    events: [{ name: 'tabChange', label: '切换 Tab', payload: z.object({ key: z.string(), page: z.string() }) }] as const,
+  })
+  const pageEventRegistry: ContractRegistry = { blocks: registry.blocks, templates: { ...registry.templates, pageEventTemplate: pageEventTemplateContract } }
+
+  it('navigate.to 写 { $event: "page" }，字段在载荷里：通过校验', () => {
+    const issues = validatePage(
+      basePage({ template: { type: 'pageEventTemplate', on: { tabChange: [{ action: 'navigate', to: { $event: 'page' } }] } } }),
+      pageEventRegistry,
+      content,
+    )
+    expect(issues.filter((i) => i.level === 'error')).toEqual([])
+  })
+
+  it('navigate.to 写 { $event: "nope" }，载荷里没有这个字段：E_EVENT_FIELD，路径指向 to', () => {
+    const issues = validatePage(
+      basePage({ template: { type: 'pageEventTemplate', on: { tabChange: [{ action: 'navigate', to: { $event: 'nope' } }] } } }),
+      pageEventRegistry,
+      content,
+    )
+    const issue = issues.find((i) => i.code === 'E_EVENT_FIELD')
+    expect(issue?.path).toBe('/template/on/tabChange/0/to')
+  })
+
   it('未知骨架事件报 E_EVENT_UNKNOWN，指出骨架名与可用事件', () => {
     const issues = validatePage(
       basePage({

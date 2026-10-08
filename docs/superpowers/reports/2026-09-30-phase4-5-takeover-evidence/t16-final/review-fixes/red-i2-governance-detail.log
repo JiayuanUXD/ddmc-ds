@@ -1,0 +1,55 @@
+# RED（I-2）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+ ❯ test/seeds-phase5.test.ts (14 tests | 1 failed) 7ms
+     × rules.orderPagesStatesSource 的 detail 与 T16 之后的页面一致：「加购物车」→ navigate cart，不再提 cartCount 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/seeds-phase5.test.ts > 阶段 5 固定项（接手 T3） > rules.orderPagesStatesSource 的 detail 与 T16 之后的页面一致：「加购物车」→ navigate cart，不再提 cartCount
+AssertionError: expected '提单页（content/pages/checkout，帧 AJikPirZ…' not to contain 'cartCount'
+
+- Expected
++ Received
+
+- cartCount
++ 提单页（content/pages/checkout，帧 AJikPirZmrpaP59L6Gqhnn 25720:188895，只有一个默认态）：
++ 删除页面状态 no-address「未选收货地址」（原 states.no-address，mock checkout.addressEmpty）与 CheckoutAddressDelivery 的 empty-address 变体：帧里只有已选地址的收货地址模块 25720:188907，「地址」组件 21814:31524 没有未选地址的变体
++ 「站点自提」页签（25720:188915/188916）：帧里只有未选中的页签，没有站点自提的内容设计——页签照帧渲染，pickupTabPress 不绑定（渲染成不可交互）
++ 收货备注行（25720:188924）、价格明细各行（25720:188951 配送费、25720:188974 包装费、25720:188999 优惠券）右侧的箭头、绿卡会员与价格明细的问号（25720:188947、25720:188958）：帧里没有去向设计，不做成控件
++ 绿卡会员取消勾选、余额关闭之后的金额：帧里没有对应的数字（小计、待支付、已优惠在帧里本来就互相对不上：小计 ¥17、待支付 ¥88、已优惠 ¥4 / ¥10.01），勾选与开关只改页面变量 greenCardChecked、useBalance，金额保持帧里的原文，不推算
++ 帧里隐藏的「距离较远」行（25720:188918）、「免基础配送费」金色标签（25720:188961）、「本月还可免基础配送费5次」（25720:188970）按 P8 不还原；占位文字「请改为线上真实文案」（25720:188986）不进 mock
++ 订单详情（content/pages/order-detail，帧 AJikPirZmrpaP59L6Gqhnn 25708:175995「订单详情_配送中」只有一份；「订单操作」10204:23480 是单个组件、不是组件集，有出处的只有待支付（组件母版默认）与配送中（帧实例 25708:176003）两份）：
++ 保留命名状态 pendingPayment「待支付」（原 pending-pay 改名）：操作栏换成组件母版默认（标题「逾期未支付订单将自动取消」、提示条、「分享」「修改订单信息」「去支付02:03」）；状态行文案改为「待支付」（由母版的「去支付」按钮推出，帧里没有待支付的状态行）；小哥面板 25708:176004 用页面变量 riderVisible 隐藏（待支付时还没有骑手配送，与面板明显矛盾）
++ 删除的状态：「已送达」（原 mock actionBarDelivered，原 OrderTimeline 的 completed 变体；接手 T11 已从 OrderActionBar 契约删除）、「待分拣」、「已取消」——10204:23480 没有对应的变体，也没有帧；页面因此不会再出现「已送达」配「催单」
++ 默认态的「催单」只在配送中出现（帧实例第三个按钮 I25708:176003;10204:23454）；时间轴已随 OrderTimeline 删除（Q8），mock 的预计送达（状态标题「预计16:30前」）与预约时间（16:00-16:30）改成自洽的值；商品金额、费用与实付按整数分重算
++ 不绑定的控件（帧里没有去向设计，渲染成不可交互）：「更多」（10204:23448，没有菜单）、「分享」「催单」「修改订单信息」、「超时补偿」（10204:23442）、通知条「去开启」（I25708:176002;4566:38494）、鱼塘（25708:176008）、广告位（25708:176020）、「还有1种商品」（25708:176028）、标题栏客服（25708:176044）
++ 有真实动作的绑定：「详细信息」→ 打开 orderTracking 占位浮层；「在线联系」「拨打电话」→ 打开 riderContact 占位浮层（D-6）；「再来一单」→ navigate cart；「加购物车」→ increment 页面变量 cartCount + toast；商品图 → navigate product-detail；返回 → navigate profile；通知条关闭 → set noticeVisible；待支付态「去支付」→ navigate「收银台」（帧里没有收银台设计，导出页如实显示「将跳转到 收银台」；页面引擎的 setState 回不到没有名字的默认态，所以没有按计划写成 setState 到配送中）
++ 帧里可见、本任务没有还原：标题栏右侧红包 25708:176045（切图带投影、导出边界 42×46 超出 30×30 的框，也没有去向；ui NavBar 本任务只加客服图标）；Top Navigation 25708:176036 无填充 + 背景模糊 20，页面用 SecondaryTemplate standard（白底标题栏）；帧里没有 Home Indicator，骨架照常画出
+
+ ❯ test/seeds-phase5.test.ts:52:31
+     50|   it('rules.orderPagesStatesSource 的 detail 与 T16 之后的页面一致：「加购物车」→ navi…
+     51|     const states = PHASE_5.find((i) => i.id === 'rules.orderPagesState…
+     52|     expect(states.detail).not.toContain('cartCount')
+       |                               ^
+     53|     expect(states.detail).toContain('「加购物车」→ navigate cart')
+     54|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  23:09:14
+   Duration  270ms (transform 69ms, setup 0ms, import 206ms, tests 7ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/seeds-phase5.test.ts
+exit=1
+# RED 复核（改窄后的断言在旧种子上仍失败）：临时还原 seeds-phase5.ts 为 HEAD 版本
+     × rules.orderPagesStatesSource 的 detail 与 T16 之后的页面一致：「加购物车」→ navigate cart，不再把 increment cartCount 写成现行绑定 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++ 帧里可见、本任务没有还原：标题栏右侧红包 25708:176045（切图带投影、导出边界 42×46 超出 30×30 的框，也没有去向；ui NavBar 本任务只加客服图标）；Top Navigation 25708:176036 无填充 + 背景模糊 20，页面用 SecondaryTemplate standard（白底标题栏）；帧里没有 Home Indicator，骨架照常画出
+      Tests  1 failed | 13 skipped (14)

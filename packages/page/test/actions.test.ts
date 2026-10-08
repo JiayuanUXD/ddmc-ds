@@ -102,6 +102,20 @@ describe('runActions：toast / navigate', () => {
     runActions([{ action: 'navigate', to: 'home' }], { config, vars: {}, content })
     expect(showToast).toHaveBeenCalledWith('将跳转到 home')
   })
+
+  it('navigate 的 to 可以取事件载荷 { $event: "page" }（整体评审 I-1：一级页 Tab 按点到的 Tab 跳页），提示「将跳转到 <载荷值>」', () => {
+    vi.mocked(showToast).mockClear()
+    const result = runActions([{ action: 'navigate', to: { $event: 'page' } }], { config, vars: {}, content, event: { key: 'category', page: 'category' } })
+    expect(result.error).toBeUndefined()
+    expect(showToast).toHaveBeenCalledWith('将跳转到 category')
+  })
+
+  it('navigate 的 $event 取不到非空字符串：不弹提示，error.code 是 E_ACTION_TARGET', () => {
+    vi.mocked(showToast).mockClear()
+    const result = runActions([{ action: 'navigate', to: { $event: 'page' } }], { config, vars: {}, content, event: { key: 'category' } })
+    expect(showToast).not.toHaveBeenCalled()
+    expect(result.error?.code).toBe('E_ACTION_TARGET')
+  })
 })
 
 describe('runActions：setState', () => {
