@@ -1,0 +1,6 @@
+# RED（整修 B Minor-3）
+     × 每个页面一条指向 ./<id>.third-party-notices.txt 的链接，文字说明是第三方许可声明 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+# GREEN
+      Tests  5 passed (5)

@@ -14,7 +14,7 @@
     },
     "on": {
       "back": [{ "action": "navigate", "to": "上一页" }],
-      "cart": [{ "action": "navigate", "to": "购物车" }]
+      "cart": [{ "action": "navigate", "to": "cart" }]
     }
   },
   "vars": { "cartCount": 2, "favorited": false, "claimedCouponIds": [] },
@@ -121,8 +121,8 @@
             { "action": "toast", "text": "已加入购物车" }
           ],
           "favorite": [{ "action": "toggle", "var": "favorited" }],
-          "cart": [{ "action": "navigate", "to": "购物车" }],
-          "assistant": [{ "action": "navigate", "to": "AI 助手" }]
+          "cart": [{ "action": "navigate", "to": "cart" }],
+          "assistant": [{ "action": "navigate", "to": "AI助手" }]
         }
       }
     ]

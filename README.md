@@ -72,7 +72,8 @@ pnpm check:pages            # 校验 content/pages/ 下的页面配置：结构�
                              #   页面级规则（完整错误编号见 packages/page/README.md「错误编号」一节）
 pnpm manifest               # 生成 dist-manifest/{tokens,components,blocks,pages}.json，供文档站使用——
                              #   不参与 check:pages 的校验，两者各自独立读取契约与页面内容，互不依赖
-pnpm export <页面 id>        # 把指定页面打包成单文件 HTML（体积超过 2.2 MB 会导出失败并列出占用）
+pnpm export <页面 id>        # 把指定页面打包成单文件 HTML（体积超过 2.2 MB 会导出失败并列出占用）；不带 id 导出全部页面
+                             #   每页旁边另有 <id>.third-party-notices.txt（第三方许可声明），目录页 index.html 列出了它们
 pnpm docs:dev               # 本地启动文档站（设计变量、组件、页面、指南、覆盖率，见上文「文档站」）
 pnpm docs:build             # 构建文档站静态产物
 ```

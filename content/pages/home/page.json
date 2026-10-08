@@ -118,7 +118,7 @@
           "itemPress": [
             {
               "action": "navigate",
-              "to": "分类列表"
+              "to": "category"
             }
           ]
         }
@@ -160,7 +160,7 @@
           "select": [
             {
               "action": "navigate",
-              "to": "商品详情"
+              "to": "product-detail"
             }
           ]
         }
@@ -175,7 +175,7 @@
           "cardPress": [
             {
               "action": "navigate",
-              "to": "商品详情"
+              "to": "product-detail"
             }
           ],
           "add": [

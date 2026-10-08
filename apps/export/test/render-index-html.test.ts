@@ -58,3 +58,13 @@ describe('renderIndexHtml：目录页样式取自设计变量，不写死颜色/
     expect(html).toContain('product-detail')
   })
 })
+
+// 整修 B 评审 Minor-3：导出目录页原来没提每页旁边的 <id>.third-party-notices.txt
+describe('renderIndexHtml：列出每页的第三方许可声明文件', () => {
+  it('每个页面一条指向 ./<id>.third-party-notices.txt 的链接，文字说明是第三方许可声明', () => {
+    const html = renderIndexHtml([fakeResult('product-detail', '商品详情'), fakeResult('home', '首页')])
+    expect(html).toContain('第三方许可声明')
+    expect(html).toContain('href="./product-detail.third-party-notices.txt"')
+    expect(html).toContain('href="./home.third-party-notices.txt"')
+  })
+})

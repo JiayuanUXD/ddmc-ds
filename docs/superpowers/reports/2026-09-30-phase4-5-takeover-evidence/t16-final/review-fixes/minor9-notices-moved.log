@@ -1,0 +1,6 @@
+# Minor-9 守卫（挪动后新加；挪动前的 export.ts 直接引用 ../../docs/scripts/third-party-notices.js，第一条会失败——见下方对 HEAD 版本的反证）
+      Tests  3 passed (3)
+## 反证：export.ts 取 HEAD（挪动前）版本
+     × 导出脚本从 @ddmc-ds/third-party-notices 引用，不再引用 apps/docs 的脚本 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 skipped (3)

@@ -15,6 +15,12 @@ describe('密钥防泄露', () => {
     expect(FIGMA_TOKEN_PATTERN.test(content)).toBe(false)
   })
 
+  it('.env.example 列出 DeepSeek 的三个键（D-1，整体评审 Minor-14），值都是空的', () => {
+    const content = readFileSync(join(REPO_ROOT, '.env.example'), 'utf8')
+    for (const key of ['DEEPSEEK_API_KEY', 'DEEPSEEK_MODEL', 'DEEPSEEK_BASE_URL']) expect(content, key).toMatch(new RegExp(`^${key}=\\s*$`, 'm'))
+    expect(/sk-[A-Za-z0-9]{20,}/.test(content)).toBe(false)
+  })
+
   it('git 已跟踪的文件里没有一个包含疑似真实的 Figma 令牌', () => {
     const output = execFileSync('git', ['ls-files', '-z'], { cwd: REPO_ROOT, encoding: 'utf8' })
     const files = output.split('\0').filter(Boolean)

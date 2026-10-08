@@ -27,7 +27,7 @@ interface PayloadCase {
 
 export const COVERED_BLOCKS: readonly string[] = [
   // 接手 T4 另加 BottomActionBar（它透传的 AddToCartBar 回调本任务改了名）；修复轮 1（评审 I-1）再加本任务改过交互元素的六个楼层——写在同一行，不挪动下面各行（各 rules.md 按行号引用）
-  'BottomActionBar', 'ProductGallery', 'ProductSummary', 'PromoBar', 'ServiceBar', 'ReviewArea', 'IngredientNutrition',
+  'BottomActionBar', 'ProductGallery', 'ProductSummary', 'PromoBar', 'ServiceBar', 'ReviewArea', 'IngredientNutrition', 'HomeHeader', 'SoulRecipe', 'QualityTraceability', 'Faq', // 整体评审 Minor-5 加后四个（用例在文件末尾 reviewFixCases）
   'CategoryHeader',
   'CategoryView',
   'CartHeader',
@@ -166,7 +166,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases(), ...reviewFixCases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -291,5 +291,20 @@ function t13Cases(): PayloadCase[] {
     { block: 'AdSlot', target: { role: 'button', name: '广告' }, event: 'press' },
     { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '去开启' }, event: 'actionPress' },
     { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '关闭通知' }, event: 'closePress' },
+  ]
+}
+
+// 整体评审 Minor-5：接手期间改过的 HomeHeader（T8 重做）、SoulRecipe 与 QualityTraceability（整修 A）、Faq（T2）补点击 → 事件载荷，
+// 同样放在文件末尾、不挪动上面的行号。变体都是 default：HomeHeader 地址「张建创业工坊 唐镇站」、热词「有机鸡蛋」；SoulRecipe 一张菜谱「白萝卜排骨养生汤」
+function reviewFixCases(): PayloadCase[] {
+  return [
+    { block: 'HomeHeader', target: { role: 'button', name: /张建创业工坊/ }, event: 'addressPress' },
+    { block: 'HomeHeader', target: { role: 'button', name: '消息' }, event: 'messagePress' },
+    { block: 'HomeHeader', target: { role: 'button', name: '扫码' }, event: 'scan' },
+    { block: 'HomeHeader', target: { role: 'button', name: 'AI助手' }, event: 'aiPress' },
+    { block: 'HomeHeader', target: { role: 'button', name: '搜索' }, event: 'search', payload: { keyword: '有机鸡蛋' } },
+    { block: 'SoulRecipe', target: { role: 'button', name: /白萝卜排骨养生汤/ }, event: 'recipePress', payload: { title: '白萝卜排骨养生汤', index: 0 } },
+    { block: 'QualityTraceability', target: { role: 'button', name: /叮咚品控/ }, event: 'press' },
+    { block: 'Faq', target: { role: 'button', name: /常见问题/ }, event: 'press' },
   ]
 }

@@ -1,5 +1,5 @@
 // P9 / 评审 C4 第 6 条：页面里不许有「只弹 toast」的事件绑定——做不到的交互不要用 toast 冒充成功。
-// 接手 T4 建立时带一份随修复缩短的名单 NOT_YET_FIXED（名单里的页面必须「仍然」有违规），接手 T13 修完最后一个页面 order-detail 后
+// 接手 T4 建立时带一份随修复缩短的待修页面名单（名单里的页面必须「仍然」有违规），接手 T13 修完最后一个页面 order-detail 后
 // 名单已空，按计划删掉常量与名单分支：现在所有页面都必须一条都没有。
 //
 // 接手整修 B：判定函数抽到 packages/page/src/bindings.ts（validatePage 据此报 E_TOAST_ONLY，check:pages 与生成器共用），本文件改为调用它，判定不变。

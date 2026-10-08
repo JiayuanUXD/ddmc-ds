@@ -189,6 +189,25 @@ describe('离线兜底：没有去向的事件不绑定（P9）', () => {
     }
   })
 
+  // 整体评审 Minor-10 / 整修 B 评审 Minor-1：上一条在兜底页没有任何 on 时是空真断言，补两条把离线页面钉住
+  it('五类离线页面整页校验零 error（不只是没有 E_TOAST_ONLY）', async () => {
+    const content = loadContent(CONTENT_ROOT)
+    const tokenManifest = loadLiteTokenManifest()
+    for (const p of prompts) {
+      const result = await generatePage(p, { env: {} })
+      expect(validatePage(result.page, registry, content, tokenManifest).filter((i) => i.level === 'error'), p).toEqual([])
+    }
+  })
+
+  it('五类离线页面不绑任何事件：骨架、插槽楼层、浮层里都没有 on（P1-R11：没有去向的控件渲染成不可交互）', async () => {
+    const hasOn = (value: unknown): boolean =>
+      Array.isArray(value) ? value.some(hasOn) : value !== null && typeof value === 'object' ? 'on' in value || Object.values(value).some(hasOn) : false
+    for (const p of prompts) {
+      const result = await generatePage(p, { env: {} })
+      expect(hasOn(result.page), p).toBe(false)
+    }
+  })
+
   it('离线诊断不再说「动作全部是提示性 toast」', async () => {
     const result = await generatePage(prompts[0]!, { env: {} })
     expect(result.diagnostics.join('\n')).not.toContain('提示性 toast')

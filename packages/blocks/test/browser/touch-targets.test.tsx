@@ -241,7 +241,8 @@ interface Offender {
 }
 
 // 接手 T4（复验收 §4 次要-5）：原来只渲染第一个变体（`contract.variants?.[0]`），只在别的变体里出现的目标量不到——
-// OrderActionBar 的「更多」只在 pending-sort/in-transit 出现，视觉 28×16、热区 28×44 一直没被探针量过。现在每个变体一个 it()。
+// 当时 OrderActionBar 的「更多」只在 pending-sort/in-transit 变体出现（接手 T11 重做后变体是 pending-payment、delivering、delivering-add-items，「更多」在每个变体里都有），
+// 视觉 28×16、热区 28×44 一直没被探针量过。现在每个变体一个 it()。
 describe('楼层触控热区：每个可交互目标的真实命中盒都够大且真的可命中（C4 / CONVENTIONS §8，全部变体）', () => {
   it('每个楼层都声明了变体（没有变体这道探针就没有可渲染的 props）', () => {
     expect(blockContracts.filter((c) => (c.variants ?? []).length === 0).map((c) => c.name)).toEqual([])

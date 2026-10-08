@@ -19,7 +19,7 @@ import { collectPageIconNames, iconSubsetPlugin } from './icon-subset.js'
 import { imageCompressPlugin } from './images.js'
 import { ddmcPagePlugin, planPage } from './page-plugin.js'
 // 第三方许可声明（接手整修 B 第 3 项）：复用文档站的生成脚本（按构建模块图与 CSS 横幅取包、读包自带的许可证全文），只换开头说明
-import { NOTICES_FILE_NAME, thirdPartyNoticesPlugin } from '../../docs/scripts/third-party-notices.js'
+import { NOTICES_FILE_NAME, thirdPartyNoticesPlugin } from '@ddmc-ds/third-party-notices'
 
 // vite-node/tsx 默认不设 NODE_ENV，vite build 沿用未设值会打进 React 开发版
 process.env.NODE_ENV = 'production'
@@ -139,7 +139,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
           cssModuleBanners: true,
           header: {
             product: `DDMC exported page "${pageId}" (叮咚设计系统页面导出：${plan.config.title})`,
-            generator: 'apps/export/scripts/export.ts, reusing apps/docs/scripts/third-party-notices.ts',
+            generator: 'apps/export/scripts/export.ts, reusing tools/third-party-notices',
             artifact: `${pageId}.html`,
           },
         }),
@@ -192,6 +192,10 @@ export function renderIndexHtml(results: PageBuildResult[]): string {
 </a>`,
     )
     .join('\n')
+  // 整修 B 评审 Minor-3：每页旁边的第三方许可声明在目录页上列出来（卡片本身是链接，声明链接放在网格下面，不嵌套 <a>）
+  const notices = results
+    .map((r) => `<a href="./${encodeURIComponent(r.id)}.${NOTICES_FILE_NAME}">${esc(r.title)}</a>`)
+    .join('、')
   return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>叮咚设计系统 · 页面导出</title>
 <style>
@@ -205,6 +209,7 @@ h1{font-size:${values.font.size['20']};margin:0 0 ${values.space['24']}}
 </style></head><body><main>
 <h1>叮咚设计系统 · 页面导出</h1>
 <div class="grid">${rows}</div>
+<p class="id">第三方许可声明（每页打包进去的第三方代码的版权与许可证全文）：${notices}</p>
 </main></body></html>`
 }
 

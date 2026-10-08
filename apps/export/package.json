@@ -20,6 +20,7 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@ddmc-ds/third-party-notices": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
