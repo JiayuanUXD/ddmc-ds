@@ -6,6 +6,7 @@
 // 只读用到的字段（跟进计划 F6）：glob 带查询后缀 ?docs-fields，构建期由 scripts/manifest-fields-plugin.ts 把每个条目裁成下面
 // ManifestEntry 的几个字段——清单里的 rules 全文、propsSchema、variants 等不进产物（整份读进来时这个按需 chunk 约 0.90 MB）。
 // 要用别的字段时，在 ManifestEntry 与那个插件的 pickManifestFields 里一起加上。
+// 后缀的出处是那个插件的 MANIFEST_FIELDS_QUERY；import.meta.glob 的参数必须是字面量，这里只能照抄，test/manifest-fields-plugin.test.ts 检查两者一致。
 export interface ManifestTokenRef {
   path: string
   label: string
