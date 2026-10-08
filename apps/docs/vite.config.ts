@@ -23,6 +23,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { docsDataPlugins } from './scripts/docs-plugins.js'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
+import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
@@ -38,7 +39,8 @@ export default defineConfig({
   server: {
     fs: { allow: [REPO_ROOT] },
   },
-  plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames }), ...docsDataPlugins()],
+  // thirdPartyNoticesPlugin：构建时生成第三方许可声明（third-party-notices.txt）放进产物根目录，页脚有链接（scripts/third-party-notices.ts 顶部说明了怎么算出哪些包进了产物）
+  plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: docsIconNames }), ...docsDataPlugins(), thirdPartyNoticesPlugin()],
   build: {
     rollupOptions: {
       // 相对路径，按 Vite 的项目根目录（本文件所在目录，apps/docs）解析。

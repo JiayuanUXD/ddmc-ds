@@ -62,7 +62,7 @@ function rowVisibleBelowHeader(id: string): boolean {
   return top >= header.getBoundingClientRect().bottom - 1 && top < window.innerHeight
 }
 
-/** 不看预览的用例用它：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 不挂载（预览槽照样占着 375 宽）。
+/** 不看预览的用例用它：IntersectionObserver 永远不报「进入视口」，示例预览的 iframe 不挂载（预览槽照样占着设备宽度，layout.screen.width）。
  * 每个预览都是一整个预览应用，不需要它的用例不去加载，免得拖慢整个套件 */
 function withoutPreviewFrames() {
   vi.stubGlobal(
@@ -975,7 +975,7 @@ describe('手机宽度（紧凑模式）', () => {
   })
 
   // 最终评审复查（裁决 P35）：下面三个页面在 375 宽下仍然横向滚动，原因都是里面有一块东西比一行正文还宽——组件值页里 9999px 的全圆角值
-  // 画成的横条、文字页 32 号字的样张、页面预览里固定 375 宽的手机框（放在两侧各 16 的边距里）。改成各在自己的框里收窄、换行或滚动。
+  // 画成的横条、文字页 32 号字的样张、页面预览里固定设备宽度（layout.screen.width，390）的手机框（放在两侧各 16 的边距里）。改成各在自己的框里收窄、换行或滚动。
   it('375 宽打开「设计变量 · 组件值」：页面没有横向滚动（全圆角值画成的横条不再把整页撑到一万多像素）', async () => {
     await page.viewport(PHONE.width, PHONE.height)
     const screen = await renderAt('/tokens/component')
@@ -992,14 +992,14 @@ describe('手机宽度（紧凑模式）', () => {
     expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
   })
 
-  it('375 宽打开页面预览 /pages/product-detail：页面没有横向滚动，375 宽的手机框在自己的框里滚动，宽度不变', async () => {
+  it('375 宽打开页面预览 /pages/product-detail：页面没有横向滚动，设备宽度（390）的手机框在自己的框里滚动，宽度不变', async () => {
     await page.viewport(PHONE.width, PHONE.height)
     const screen = await renderAt('/pages/product-detail')
     const frame = screen.getByTitle('页面预览')
     await expect.element(frame).toBeInTheDocument()
     await twoFrames()
     expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
-    // 手机框仍是真机宽度（预览按 375 宽排版，不能缩）。它比正文列宽，所以外面要有一层横向滚动容器（在正文里面，不是整页），滚动由它承担
+    // 手机框仍是真机宽度（预览按设备宽度 layout.screen.width，即 390 排版，不能缩）。它比正文列宽，所以外面要有一层横向滚动容器（在正文里面，不是整页），滚动由它承担
     const iframe = frame.element() as HTMLIFrameElement
     const screenWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width'))
     expect(iframe.getBoundingClientRect().width, '手机框的宽度不变，还是 layout.screen.width').toBe(screenWidth)

@@ -215,7 +215,7 @@ describe('组件详情页', () => {
 })
 
 // 设备框（设计负责人 2026-09-30 看过深色外壳之后的决定）：预览槽就是设备框——浅色画布、设备宽度、内容高度、1px 边框、--radius-12 圆角，深色的舞台上读起来是一块
-// 浅色的手机屏幕。尺寸一律来自 layout.screen（整个设计系统之后会把它换成 390×844），文档站里不另写设备尺寸，所以预览要自己跟着变。
+// 浅色的手机屏幕。尺寸一律来自 layout.screen（参考机型现在是 390×844，设计负责人 2026-09-30 决定 D-7，原为 375×812），文档站里不另写设备尺寸，所以预览要自己跟着变。
 describe('预览区的设备框：尺寸来自 layout.screen', () => {
   const root = () => document.documentElement
   const cssVar = (name: string) => getComputedStyle(root()).getPropertyValue(name).trim()
@@ -228,7 +228,7 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
     const device = frame.closest('.docs-preview-device') as HTMLElement
     const deviceWidth = parseFloat(cssVar('--layout-screen-width'))
     expect(frame.getBoundingClientRect().width, 'iframe 的宽度就是设备宽度').toBe(deviceWidth)
-    expect(frame.clientWidth, 'iframe 里的内容也是设备整宽（自带边框会把它压成 373）').toBe(deviceWidth)
+    expect(frame.clientWidth, 'iframe 里的内容也是设备整宽（自带边框会把它压窄两个像素）').toBe(deviceWidth)
     const border = parseFloat(getComputedStyle(device).borderTopWidth)
     expect(border).toBe(1)
     expect(device.getBoundingClientRect().width, '设备框外宽 = 设备宽度加两侧边框').toBe(deviceWidth + 2 * border)
@@ -236,10 +236,19 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
     expect(getComputedStyle(device).overflow, '圆角要裁住里面的 iframe').toBe('hidden')
   })
 
-  it('宽高跟着 layout.screen：换成 390×844，组件预览与骨架预览的设备框、iframe 都跟着变', async () => {
+  // 参考机型改成 390×844（D-7）之后，原来「换成 390×844」的覆盖值正好就是默认值，用例什么也证明不了（跟进计划 F2 交接）。F2 的交接改成 375×812（原来的参考机型）
+  // 又留了个洞（F2 评审 M2）：有人把预览的高度写回旧机型的 `812px`，这条用例照样通过，要靠别的用例才抓得到。所以覆盖值取一个既不是现在的默认值、
+  // 也不是原来的参考机型的尺寸——360×780（一款真实存在的较小手机）——并先断言这两点：哪天参考机型变成这个尺寸，这里会明说，而不是悄悄又空转。
+  it('宽高跟着 layout.screen：换成既不是默认、也不是旧参考机型的 360×780，组件预览与骨架预览的设备框、iframe 都跟着变', async () => {
+    const OVERRIDE = { width: 360, height: 780 }
+    const PREVIOUS_REFERENCE = { width: 375, height: 812 }
+    expect(parseFloat(cssVar('--layout-screen-width')), '前提：覆盖的宽度与默认的参考机型宽度不同，否则这条用例证明不了任何事').not.toBe(OVERRIDE.width)
+    expect(parseFloat(cssVar('--layout-screen-height')), '前提：覆盖的高度与默认的参考机型高度不同').not.toBe(OVERRIDE.height)
+    expect(OVERRIDE.width, '前提：覆盖的宽度也不是旧参考机型（375）的宽度，写回旧的字面量会被抓到').not.toBe(PREVIOUS_REFERENCE.width)
+    expect(OVERRIDE.height, '前提：覆盖的高度也不是旧参考机型（812）的高度，写回旧的字面量会被抓到').not.toBe(PREVIOUS_REFERENCE.height)
     lightPreviewFrames()
-    root().style.setProperty('--layout-screen-width', '390px')
-    root().style.setProperty('--layout-screen-height', '844px')
+    root().style.setProperty('--layout-screen-width', `${OVERRIDE.width}px`)
+    root().style.setProperty('--layout-screen-height', `${OVERRIDE.height}px`)
     try {
       const screen = await render(
         <div>
@@ -248,14 +257,14 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
         </div>,
       )
       const [component, template] = [...screen.container.querySelectorAll<HTMLElement>('.docs-preview-device')]
-      expect(getComputedStyle(component!).width, '组件预览的设备框宽度').toBe('390px')
-      expect(getComputedStyle(template!).width, '骨架预览的设备框宽度').toBe('390px')
-      expect(parseFloat(getComputedStyle(template!).minHeight), '骨架预览的设备框高度是整屏').toBe(844)
+      expect(getComputedStyle(component!).width, '组件预览的设备框宽度').toBe(`${OVERRIDE.width}px`)
+      expect(getComputedStyle(template!).width, '骨架预览的设备框宽度').toBe(`${OVERRIDE.width}px`)
+      expect(parseFloat(getComputedStyle(template!).minHeight), '骨架预览的设备框高度是整屏').toBe(OVERRIDE.height)
       await expect.poll(() => screen.container.querySelectorAll('iframe').length, LAZY_WAIT).toBe(2)
       const [componentFrame, templateFrame] = [...screen.container.querySelectorAll('iframe')]
-      expect(componentFrame!.getBoundingClientRect().width).toBe(390)
-      expect(templateFrame!.getBoundingClientRect().width).toBe(390)
-      expect(templateFrame!.getBoundingClientRect().height, '骨架预览的 iframe 是整屏高').toBe(844)
+      expect(componentFrame!.getBoundingClientRect().width).toBe(OVERRIDE.width)
+      expect(templateFrame!.getBoundingClientRect().width).toBe(OVERRIDE.width)
+      expect(templateFrame!.getBoundingClientRect().height, '骨架预览的 iframe 是整屏高').toBe(OVERRIDE.height)
     } finally {
       root().style.removeProperty('--layout-screen-width')
       root().style.removeProperty('--layout-screen-height')
@@ -669,7 +678,7 @@ describe('代码块：折叠的横向滚动、底部渐隐、复制按钮', () =
   })
 })
 
-// 评审 M1：正文比 375 宽的预览槽窄时（窄屏），预览区横向滚动，槽的左边够得着（居中对齐时溢出会左右各分一半，左边永远看不到）
+// 评审 M1：正文比设备宽度（layout.screen.width，390）的预览槽窄时（窄屏），预览区横向滚动，槽的左边够得着（居中对齐时溢出会左右各分一半，左边永远看不到）
 describe('示例卡片：窄屏', () => {
   beforeEach(withoutPreviewFrames)
 
@@ -685,7 +694,7 @@ describe('示例卡片：窄屏', () => {
     expect(getComputedStyle(stage).overflowX).toBe('auto')
     expect(stage.scrollWidth, '前提：槽比预览区宽').toBeGreaterThan(stage.clientWidth)
     expect(slot.getBoundingClientRect().left, '槽的左边没被裁掉').toBeGreaterThanOrEqual(stage.getBoundingClientRect().left)
-    expect(slot.getBoundingClientRect().width, '槽保持 375 宽，不被压窄').toBeGreaterThan(stage.clientWidth)
+    expect(slot.getBoundingClientRect().width, '槽保持设备宽度，不被压窄').toBeGreaterThan(stage.clientWidth)
   })
 })
 

@@ -6,7 +6,10 @@
 // 高亮第一项）。没有 id 的标题按出现顺序补 toc-<序号>；序号已经被文档里别的元素占着（比如后到的标题插在已经补过
 // id 的标题前面，位置序号撞上了它的 id）就往后找一个空的，不会补出重复的 id。
 // 目录比它的可见区高时（组件页），当前项跟着滚进目录的可见区（最终评审 S3）：只改目录自己的 scrollTop，不用 scrollIntoView。
+// 标题「本页目录」前有一个 lucide 的 text 图标，16 × 16，与 heroui.com 的「On this page」一样（跟进计划 F2，见 icons/DocsIcon.tsx）。
+import { Text as TextIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { DocsIcon } from '../icons/DocsIcon.js'
 
 export interface TocItem {
   id: string
@@ -110,7 +113,10 @@ export function Toc() {
 
   return (
     <nav ref={navRef} className="docs-toc" aria-label="本页目录">
-      <div className="docs-toc-title docs-text-nav">本页目录</div>
+      <div className="docs-toc-title docs-text-nav">
+        <DocsIcon icon={TextIcon} size={16} />
+        本页目录
+      </div>
       <ul>
         {items.map((item) => (
           <li key={item.id}>

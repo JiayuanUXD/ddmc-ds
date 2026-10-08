@@ -8,7 +8,8 @@
 //   `docs.css`（不是 `@ddmc-ds/ui/styles.css`）——fix round 1 之前这里直接用 ui 的样式表，测试完全
 //   绕开了 docs.css 自己的 `@source` 配置，`docs.css` 的 `@source` 路径写错也测不出来。
 //   任务 9b 起它也接真实的 `docsIconSubsetPlugin`（与 vite.config.ts 相同的子集），测试里的预览应用与开发服务器加载同样多的
-//   模块，见 plainBrowserProject 的注释。
+//   模块，见 plainBrowserProject 的注释。跟进计划 F2 起它还有一个 globalSetup（test/global-setup.ts）：用例开始前重新生成 dist-manifest/
+//   （每次都生成，0.3 秒；F2 评审 M4 之前是「不在才生成」），干净检出上不用先手动 `pnpm manifest`，旧的清单也不会被照单全收。
 // - "icon-safety-net" / "icon-safety-net-counterproof"（阶段 3 任务 4 fix round 1 item 2）：与
 //   "browser" 同一套预设，各自的 Vite 流水线里接入真实的 `docsIconSubsetPlugin`——前者传入
 //   真实的 `collectDocsIconNames()` 结果（渲染文档站会展示的全部示例/页面，断言零个
@@ -32,14 +33,17 @@ import { docsDataPlugins } from './scripts/docs-plugins.js'
 import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subset.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
+/** 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）：在这个 project 的用例开始前重新生成，见文件里的说明 */
+const MANIFEST_GLOBAL_SETUP = fileURLToPath(new URL('./test/global-setup.ts', import.meta.url))
 
 // 与 vite.config.ts 同一个真实子集（渲染文档站会展示的全部实现/示例/content 用到的图标名）——
 // icon-safety-net 系列的两个 project 都从这份结果派生，不是各自重新扫描一遍。
 const DOCS_ICON_NAMES = collectDocsIconNames(REPO_ROOT)
 
-// 文档站额外用到 marked/react-router（预设的默认列表里没有）：不预先声明会在测试运行中途才发现
-// 这两个依赖需要预打包，触发一次重载（"Vite unexpectedly reloaded a test"），偶发导致收尾卡住。
-const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router']
+// 文档站额外用到 marked/react-router，以及图标包 lucide-react、@gravity-ui/icons（跟进计划 F2；预设的默认列表里都没有）：不预先声明会在测试运行中途才发现
+// 这几个依赖需要预打包，触发一次重载（"Vite unexpectedly reloaded a test"），偶发导致收尾卡住。图标包每个图标一个模块（lucide-react 一千八百多个、Gravity UI
+// 近八百个），预打包后各是一个文件。
+const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router', 'lucide-react', '@gravity-ui/icons']
 
 /** 每个 project 必须各自调用一次 `uiBrowserProject`，不能像 "browser" project 原来那样共用同一个
  * 预设对象再展开——`browser.instances`（`[{ browser: 'chromium' }]`）是这份返回值里的一个嵌套对象，
@@ -65,6 +69,7 @@ function plainBrowserProject() {
     server: { fs: { allow: [REPO_ROOT] } },
     plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: DOCS_ICON_NAMES }), ...docsDataPlugins()],
     ...preset,
+    test: { ...preset.test, globalSetup: [MANIFEST_GLOBAL_SETUP] },
     optimizeDeps: {
       ...preset.optimizeDeps,
       include: [...preset.optimizeDeps.include, ...EXTRA_OPTIMIZE_DEPS],

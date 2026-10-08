@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url))
-const SHELL_DIRS = ['layout', 'theme']
+// icons：DocsIcon 被顶部栏、抽屉、深浅色切换直接用，也是常驻文件（跟进计划 F2）
+const SHELL_DIRS = ['layout', 'theme', 'icons']
 // 外壳的 Sidebar 静态引入 data/status.ts、data/token-categories.ts、data/guides.ts（指南列表），它们也是常驻文件
 const SHELL_FILES = [
   'App.tsx',
@@ -20,7 +21,6 @@ const SHELL_FILES = [
   'data/token-categories.ts',
   'search/useSearchLauncher.tsx',
 ]
-const ALLOWED = new Set([join(SRC, 'layout/shell-icon-impl.ts')])
 
 function shellFiles(): string[] {
   const out = SHELL_FILES.map((f) => join(SRC, f)).filter((f) => existsSync(f))
@@ -29,7 +29,7 @@ function shellFiles(): string[] {
     if (!existsSync(full)) continue
     for (const entry of readdirSync(full)) if (/\.tsx?$/.test(entry)) out.push(join(full, entry))
   }
-  return out.filter((f) => !ALLOWED.has(f))
+  return out
 }
 
 /** `import type { X }`、`import { type A, type B }` 只在编译期存在，不进产物 */
@@ -72,7 +72,7 @@ describe('外壳常驻部分的静态引入', () => {
   for (const file of shellFiles()) {
     it(relative(SRC, file), () => {
       const text = readFileSync(file, 'utf8')
-      expect(text, '外壳不能静态引入 @ddmc-ds/ui 主入口，图标用 ShellIcon').not.toMatch(/^import [^;]*from '@ddmc-ds\/ui'/m)
+      expect(text, '外壳不能静态引入 @ddmc-ds/ui 主入口，图标用 DocsIcon（lucide-react、@gravity-ui/icons）').not.toMatch(/^import [^;]*from '@ddmc-ds\/ui'/m)
       expect(text, '外壳不能引入 data/content.ts 或 data/content-source.ts，页面列表用 data/pages.ts').not.toMatch(
         /from '[./]*(?:data\/)?content(?:-source)?\.js'/,
       )
