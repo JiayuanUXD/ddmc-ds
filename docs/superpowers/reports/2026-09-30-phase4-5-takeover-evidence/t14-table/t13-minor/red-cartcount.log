@@ -1,0 +1,41 @@
+# 变异：page.json 的 addToCartPress increment 临时加 by: 0（验证新断言能抓到「cartCount 没加」）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/order-detail-page.test.tsx (17 tests | 1 failed | 16 skipped) 98ms
+     × 「加购物车」是真实状态变化：绑定 increment 页面变量 cartCount（不是只弹 toast），点了弹「已加入购物车」 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「加购物车」是真实状态变化：绑定 increment 页面变量 cartCount（不是只弹 toast），点了弹「已加入购物车」
+AssertionError: expected +0 to be 1 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------------increment------cartCount------toast--------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ test/browser/order-detail-page.test.tsx:183:32
+    181|     expect(once.error).toBeUndefined()
+    182|     expect(config.vars?.cartCount).toBe(0)
+    183|     expect(once.vars.cartCount).toBe(1)
+       |                                ^
+    184|     expect(runActions(binding as Action[], { ...ctx, vars: once.vars }…
+    185|     const screen = await renderRealPage('order-detail')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  19:54:04
+   Duration  1.56s (transform 0ms, setup 132ms, import 874ms, tests 98ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/order-detail-page.test.tsx -t '加购物车'
+exit=1

@@ -1,0 +1,35 @@
+# 变异：order-reward-entry 右组 gap 临时改为 space.6（验证新断言能抓到箭头间距不是 3）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/order-detail-blocks.test.tsx (14 tests | 1 failed | 13 skipped) 112ms
+     × 「20g饲料待领取」14/16/400，「20g」#FF3133（25708:176018 runs）、其余 #1A1A1A；后面向右箭头 16，间距 3（25708:176017 gap 3） 112ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-blocks.test.tsx > OrderRewardEntry（「鱼塘」25708:176008） > 「20g饲料待领取」14/16/400，「20g」#FF3133（25708:176018 runs）、其余 #1A1A1A；后面向右箭头 16，间距 3（25708:176017 gap 3）
+AssertionError: expected 6 to be close to 3, received difference is 3, but expected 0.5
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-blocks.test.tsx/OrderRewardEntry-----25708-176008---20g------14-16-400--20g--FF3133-25708-176018-runs------1A1A1A--------16----3-25708-176017-gap-3--1.png
+
+ ❯ test/browser/order-detail-blocks.test.tsx:216:83
+    214|     expect(icon.innerHTML, '与 ui Icon「Right 2」16 同一个图形').toBe(referenc…
+    215|     expect(Math.round(icon.getBoundingClientRect().width), '箭头 16').to…
+    216|     expect(icon.getBoundingClientRect().left - rest.getBoundingClientR…
+       |                                                                                   ^
+    217|   })
+    218| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  19:54:06
+   Duration  1.45s (transform 0ms, setup 119ms, import 771ms, tests 112ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/order-detail-blocks.test.tsx -t '20g饲料待领取'
+exit=1

@@ -208,6 +208,12 @@ describe('OrderRewardEntry（「鱼塘」25708:176008）', () => {
     const rest = screen.getByText('饲料待领取', { exact: true }).element()
     expect(css(rest).color).toBe('rgb(26, 26, 26)')
     expect(font(rest)).toEqual(['14px', '16px', '400'])
+    // 箭头（25708:176019：组件 12431:52144 旋转 180°＝向右）与文字的间距 3（25708:176017 gap 3）
+    const icon = rest.parentElement!.parentElement!.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    const reference = await render(<Icon name="Right 2" size={16} />)
+    expect(icon.innerHTML, '与 ui Icon「Right 2」16 同一个图形').toBe(reference.container.querySelector('[data-ddmc-component="Icon"]')!.innerHTML)
+    expect(Math.round(icon.getBoundingClientRect().width), '箭头 16').toBe(16)
+    expect(icon.getBoundingClientRect().left - rest.getBoundingClientRect().right).toBeCloseTo(3, 0)
   })
 })
 

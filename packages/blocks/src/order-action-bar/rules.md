@@ -32,7 +32,7 @@
 
 ## Props 与期望的 mock 路径
 
-订单详情页用 `content/mocks/order-detail.json` 的两份数据，整份作为 props：`actionBar`（默认，`delivering`）、`actionBarPendingPay`（页面状态 `pending-pay`）。
+订单详情页用 `content/mocks/order-detail.json` 的两份数据，整份作为 props：`actionBar`（默认，`delivering`）、`actionBarPendingPay`（页面状态 `pendingPayment`，同时把页面变量 `riderVisible` 设为 `false`、状态行换成 `statusHeaderPendingPay`）。
 
 | Prop | 类型 | mock 路径 | 说明 |
 |------|------|------|------|
@@ -82,7 +82,14 @@
 ```json
 {
   "states": {
-    "pending-pay": { "label": "待支付态", "patch": { "orderActionBar": { "$mock": "order-detail.actionBarPendingPay" } } }
+    "pendingPayment": {
+      "label": "待支付",
+      "vars": { "riderVisible": false },
+      "patch": {
+        "orderStatusHeader": { "$mock": "order-detail.statusHeaderPendingPay" },
+        "orderActionBar": { "$mock": "order-detail.actionBarPendingPay" }
+      }
+    }
   }
 }
 ```

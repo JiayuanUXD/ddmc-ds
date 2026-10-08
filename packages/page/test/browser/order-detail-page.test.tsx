@@ -9,7 +9,10 @@
 import { describe, expect, it } from 'vitest'
 import type { RenderResult } from 'vitest-browser-react'
 import mock from '../../../../content/mocks/order-detail.json'
-import { renderRealPage } from './real-page.js'
+import { runActions } from '../../src/actions.js'
+import type { Action } from '../../src/schema.js'
+import { pageConfigSchema } from '../../src/schema.js'
+import { realContent, renderRealPage } from './real-page.js'
 
 const bodyText = (screen: RenderResult) => screen.container.ownerDocument.body.textContent ?? ''
 
@@ -92,7 +95,8 @@ describe('真实订单详情页（content/pages/order-detail）按帧 25708:1759
   it('mock 里的金额按整数分算对：每件实付 × 数量求和 + 折叠的第 7 种商品 1990 分 = 商品金额；商品金额 + 配送费 + 包装费 + 优惠券（负数）= 实付金额', () => {
     const lines = mock.items.items.map((item) => cents(item.paidPrice) * quantity(item.quantityText))
     const fee = (label: string) => cents(mock.items.feeRows.find((r) => r.label === label)!.value)
-    // 「还有1种商品」25708:176028 折叠的那一件：帧里没有展开态设计，金额只体现在商品金额里（rules.md 与 mock 说明里写明）
+    // 「还有1种商品」25708:176028 折叠的那一件：帧里没有展开态设计，金额只体现在商品金额里（算式写在
+    // docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t13-order-detail/README.md「金额」一条；JSON mock 写不了说明）
     expect(lines.reduce((a, b) => a + b, 0) + 1990).toBe(fee('商品金额'))
     expect(fee('商品金额') + fee('配送费') + fee('包装费') + fee('优惠券')).toBe(fee('实付金额'))
     expect(mock.items.moreText).toBe('还有1种商品')
@@ -170,6 +174,14 @@ describe('真实订单详情页（content/pages/order-detail）按帧 25708:1759
     expect(binding.map((a) => a.action)).toEqual(['increment', 'toast'])
     expect(binding[0]!.var).toBe('cartCount')
     expect(raw.vars, '页面声明了 cartCount').toHaveProperty('cartCount')
+    // 行为层面：把页面真实的绑定交给引擎的 runActions，从页面声明的初始值出发，cartCount 每点一次加一（0 → 1 → 2）
+    const config = pageConfigSchema.parse(raw)
+    const ctx = { config, content: realContent }
+    const once = runActions(binding as Action[], { ...ctx, vars: { ...config.vars } })
+    expect(once.error).toBeUndefined()
+    expect(config.vars?.cartCount).toBe(0)
+    expect(once.vars.cartCount).toBe(1)
+    expect(runActions(binding as Action[], { ...ctx, vars: once.vars }).vars.cartCount).toBe(2)
     const screen = await renderRealPage('order-detail')
     await screen.getByRole('button', { name: '加购物车' }).first().click()
     await expect.poll(() => bodyText(screen).includes('已加入购物车')).toBe(true)
