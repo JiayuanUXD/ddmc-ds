@@ -1,0 +1,15 @@
+# 命令：pnpm install --frozen-lockfile
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t07（提交 bb1fcfd）
+# 开始：2026-10-08 12:37:46 CST
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +376
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 376, reused 376, downloaded 0, added 373
+Progress: resolved 376, reused 376, downloaded 0, added 376, done
+
+Done in 1.5s using pnpm v11.7.0
+# 结束：2026-10-08 12:37:48 CST
+exit=0
