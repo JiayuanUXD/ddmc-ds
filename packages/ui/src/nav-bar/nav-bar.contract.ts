@@ -34,17 +34,23 @@ export const navBarContract = defineContract({
       description: '原名 cartBadge（number）',
     }),
     showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
+    showService: z.boolean().optional().meta({
+      label: '显示客服入口',
+      description: '右侧 Headphones 24 图标（接手 T13 新增：Figma AJikPirZmrpaP59L6Gqhnn 订单详情标题栏 25708:176038 右侧 25708:176044）；与 rightText 互斥',
+    }),
   }),
   callbacks: [
     { name: 'onBack', label: '返回/关闭点击回调' },
     { name: 'onRightTextPress', label: '右侧文案点击回调' },
     { name: 'onCartPress', label: '购物车点击回调' },
     { name: 'onSharePress', label: '分享点击回调' },
+    { name: 'onServicePress', label: '客服点击回调', description: '缺席时客服图标不可交互（OptionalPressable）' },
   ],
   variants: [
     { name: 'standard', label: '标准（默认，白底）', props: { title: '商品详情', leftAction: 'back', showCart: true, showShare: true, badge: { count: 3 } } },
     { name: 'immersive', label: '沉浸式（叠在主图上）', props: { appearance: 'immersive', leftAction: 'back', showCart: true, showShare: true } },
     { name: 'large-title', label: '大号标题（提单页，18/22/600）', props: { leftAction: 'back', title: '确认订单', titleSize: 'large' } },
+    { name: 'service', label: '右侧客服图标（订单详情，25708:176038）', props: { leftAction: 'back', title: '订单详情', showService: true } },
     { name: 'close-with-right-text', label: '关闭 + 右侧文案', props: { leftAction: 'close', title: '筛选', rightText: '重置' } },
   ],
 })

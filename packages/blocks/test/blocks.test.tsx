@@ -42,15 +42,15 @@ const BLOCK_NAMES = [
   'ProfileServiceGrid',
   'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建的三个楼层写在同一行，不挪动下面各行的行号
   'CheckoutPayBar',
-  'OrderTimeline',
+  'OrderStatusHeader', 'OrderRiderPanel', 'OrderInfoRows', 'OrderRewardEntry', 'AdSlot', // 接手 T13：替换按 Q8 A 删除的 OrderTimeline 这一行，不挪动下面各行的行号
   'OrderActionBar',
   'OrderItem',
   'OrderItemCorridor',
 ] as const
 
-describe('契约：全部 39 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 42 个契约', () => {
-    expect(contracts).toHaveLength(42)
+describe('契约：全部 43 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 46 个契约', () => {
+    expect(contracts).toHaveLength(46)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -70,9 +70,9 @@ describe('契约：全部 39 个楼层 + 3 个骨架都能生成 JSON Schema', (
     expect(templates.sheet?.name).toBe('SheetTemplate')
   })
 
-  it('SecondaryTemplate 声明 back、cart、share 骨架事件', () => {
+  it('SecondaryTemplate 声明 back、cart、share、service 骨架事件', () => { // 接手 T13 加 service（订单详情标题栏右侧客服图标 25708:176044）
     const eventNames = templates.secondary.events?.map((e) => e.name)
-    expect(eventNames).toEqual(['back', 'cart', 'share'])
+    expect(eventNames).toEqual(['back', 'cart', 'share', 'service'])
   })
 })
 

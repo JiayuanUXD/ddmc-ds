@@ -26,7 +26,7 @@ describe('componentTokenGroups：按组件分组全部组件值', () => {
     const groups = componentTokenGroups()
     const names = groups.map((g) => g.kebabName)
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
-    expect(names[0]).toBe('add-to-cart-bar')
+    expect(names[0]).toBe('ad-slot') // 接手 T13：新楼层 AdSlot 的组件值组 ad-slot 按字母序排在 add-to-cart-bar 前面（G15：楼层改动导致的断言更新）
   })
 
   it('已迁移组件（add-to-cart-bar，对应契约 AddToCartBar）：带上契约中文名，不带规划元数据', () => {

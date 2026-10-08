@@ -1,0 +1,92 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+ ❯ test/authorized-decisions.test.ts (2 tests | 1 failed) 10ms
+     × 仓库里带这个 decidedBy 的决定，恰好是 AUTHORIZED_IDS 列出的那些（新增要同时改名单） 8ms
+ ❯ test/seeds-phase5.test.ts (13 tests | 2 failed) 8ms
+     × rules.orderPagesStatesSource 的 detail 补全了订单详情部分（25708:175995、已送达、pendingPayment、更多） 3ms
+     × 包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.epidemicContent（Q9，取 B） 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/authorized-decisions.test.ts > 带「Claude Code（设计负责人授权）」的决定只限名单里的 id > 仓库里带这个 decidedBy 的决定，恰好是 AUTHORIZED_IDS 列出的那些（新增要同时改名单）
+AssertionError: expected [ …(8) ] to deeply equal [ …(10) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,8 @@
+  [
+    "2:exception.insufficient-attribution-evidence",
+-   "5:component.orderTimelineOrphan",
+    "5:component.profileMemberStatesWithoutSource",
+-   "5:rules.epidemicContent",
+    "5:rules.navBarHeightConflict",
+    "5:rules.orderBlocksRulesDraft",
+    "5:rules.orderPagesStatesSource",
+    "5:rules.p3r9Residual",
+    "5:rules.statusBarModel",
+
+ ❯ test/authorized-decisions.test.ts:44:47
+     42| describe(`带「${AUTHORIZED}」的决定只限名单里的 id`, () => {
+     43|   it('仓库里带这个 decidedBy 的决定，恰好是 AUTHORIZED_IDS 列出的那些（新增要同时改名单）', () => {
+     44|     expect(authorizedDecisionKeys(REPO_ROOT)).toEqual(Object.keys(AUTH…
+       |                                               ^
+     45|   })
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/seeds-phase5.test.ts > 阶段 5 固定项（接手 T3） > rules.orderPagesStatesSource 的 detail 补全了订单详情部分（25708:175995、已送达、pendingPayment、更多）
+AssertionError: expected '提单页（content/pages/checkout，帧 AJikPirZ…' to contain '25708:175995'
+
+- Expected
++ Received
+
+- 25708:175995
++ 提单页（content/pages/checkout，帧 AJikPirZmrpaP59L6Gqhnn 25720:188895，只有一个默认态）：
++ 删除页面状态 no-address「未选收货地址」（原 states.no-address，mock checkout.addressEmpty）与 CheckoutAddressDelivery 的 empty-address 变体：帧里只有已选地址的收货地址模块 25720:188907，「地址」组件 21814:31524 没有未选地址的变体
++ 「站点自提」页签（25720:188915/188916）：帧里只有未选中的页签，没有站点自提的内容设计——页签照帧渲染，pickupTabPress 不绑定（渲染成不可交互）
++ 收货备注行（25720:188924）、价格明细各行（25720:188951 配送费、25720:188974 包装费、25720:188999 优惠券）右侧的箭头、绿卡会员与价格明细的问号（25720:188947、25720:188958）：帧里没有去向设计，不做成控件
++ 绿卡会员取消勾选、余额关闭之后的金额：帧里没有对应的数字（小计、待支付、已优惠在帧里本来就互相对不上：小计 ¥17、待支付 ¥88、已优惠 ¥4 / ¥10.01），勾选与开关只改页面变量 greenCardChecked、useBalance，金额保持帧里的原文，不推算
++ 帧里隐藏的「距离较远」行（25720:188918）、「免基础配送费」金色标签（25720:188961）、「本月还可免基础配送费5次」（25720:188970）按 P8 不还原；占位文字「请改为线上真实文案」（25720:188986）不进 mock
+
+ ❯ test/seeds-phase5.test.ts:47:110
+     45|   it('rules.orderPagesStatesSource 的 detail 补全了订单详情部分（25708:175995、已送达…
+     46|     const states = PHASE_5.find((i) => i.id === 'rules.orderPagesState…
+     47|     for (const word of ['25708:175995', '已送达', 'pendingPayment', '更多',…
+       |                                                                                                              ^
+     48|   })
+     49|   it('包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.ep…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/seeds-phase5.test.ts > 阶段 5 固定项（接手 T3） > 包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.epidemicContent（Q9，取 B）
+AssertionError: 缺 component.orderTimelineOrphan: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/seeds-phase5.test.ts:51:55
+     49|   it('包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.ep…
+     50|     const orphan = PHASE_5.find((i) => i.id === 'component.orderTimeli…
+     51|     expect(orphan, '缺 component.orderTimelineOrphan').toBeTruthy()
+       |                                                       ^
+     52|     expect(orphan!.kind).toBe('component')
+     53|     for (const word of ['OrderTimeline', '已按 Q8 A 删除']) expect(orphan!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 12 passed (15)
+   Start at  19:13:48
+   Duration  284ms (transform 88ms, setup 0ms, import 282ms, tests 17ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/seeds-phase5.test.ts test/authorized-decisions.test.ts
+exit=1

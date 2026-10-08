@@ -62,6 +62,7 @@ export const secondaryTemplate = defineTemplate({
     const onBack = ctx.handler?.('back')
     const onCartPress = ctx.handler?.('cart')
     const onSharePress = ctx.handler?.('share')
+    const onServicePress = ctx.handler?.('service')
     const navBar = !none ? (
       <NavBar
         appearance={immersive ? 'immersive' : 'standard'}
@@ -70,9 +71,11 @@ export const secondaryTemplate = defineTemplate({
         showCart={props.showCart}
         badge={props.badge}
         showShare={props.showShare}
+        showService={props.showService}
         onBack={onBack ? () => onBack() : undefined}
         onCartPress={onCartPress ? () => onCartPress() : undefined}
         onSharePress={onSharePress ? () => onSharePress() : undefined}
+        onServicePress={onServicePress ? () => onServicePress() : undefined}
       />
     ) : null
     return (

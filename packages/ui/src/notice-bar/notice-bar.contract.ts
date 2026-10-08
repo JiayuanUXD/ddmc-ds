@@ -3,7 +3,7 @@ import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
 import { noticeBarMeta } from './notice-bar.meta.js'
 
-const TYPES = ['general', 'important', 'green-card', 'white'] as const
+const TYPES = ['general', 'important', 'green-card', 'white', 'white-button'] as const
 
 export const noticeBarContract = defineContract({
   ...noticeBarMeta,
@@ -18,7 +18,8 @@ export const noticeBarContract = defineContract({
       label: '类型',
       description:
         'ddds NoticeBar「类型」变体的子集（task-9-brief.md 只落地一般/重要/绿卡三种）：general=深色底白字（原「一般」，默认），important=浅黄底警示色字（原「重要」），green-card=浅灰底深字（原「绿卡」）。「红包」「倒计时」两种未落地（需要倒计时实时刷新与专属图片资源，超出本任务静态展示范围，见 rules.md）。' +
-        'white=白底品牌绿字、r=12、内边距 9、高 34（接手 T12 新增：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「颜色=白色」，提单页帧实例 25720:188906）',
+        'white=白底品牌绿字、r=12、内边距 9、高 34（接手 T12 新增：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「颜色=白色」，提单页帧实例 25720:188906）。' +
+        'white-button=白底深灰字、关闭在左、右侧渐变按钮（actionText）、内边距 6/9、高 36（接手 T13 新增：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002）',
     }),
     text: z.string().meta({ label: '文案', description: '单行展示，超出宽度用省略号截断，不换行、不自动滚动' }),
     iconName: z
@@ -47,6 +48,11 @@ export const noticeBarContract = defineContract({
     { name: 'important', label: '重要 + 图标（不可关闭）', props: { type: 'important', text: '请在截止时间前完成支付', iconName: 'Notice', closable: false } },
     { name: 'green-card', label: '绿卡续费（CTA + 可关闭）', props: { type: 'green-card', text: '剩28天到期，续费平均省1728元/年', actionText: '去续费' } },
     { name: 'white', label: '白色（提单页，Figma 10139:52293）', props: { type: 'white', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息' } },
+    {
+      name: 'white-button',
+      label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
+      props: { type: 'white-button', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
+    },
     {
       name: 'no-callbacks',
       label: '无回调（mockup：CTA 与关闭均不可交互）',

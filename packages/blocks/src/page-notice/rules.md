@@ -1,20 +1,21 @@
 # 页面通知条（PageNotice）使用规则
 
-> 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）提单页帧 `25720:188895` 的「通知条」实例 `25720:188906`（组件 `10139:52293`「左边=icon+文字信息, 右边=关闭, 颜色=白色」）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §1.1。
+> 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）提单页帧 `25720:188895` 的「通知条」实例 `25720:188906`（组件 `10139:52293`「左边=icon+文字信息, 右边=关闭, 颜色=白色」）；订单详情帧 `25708:175995` 的「通知条」实例 `25708:176002`（组件 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §1.1。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T12 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数就是 ui NoticeBar 的数据参数（`type`、`text`、`iconName`、`imageSrc`、`actionText`、`closable`、`closeAriaLabel`），外加 `visible`（默认 true）；事件 `closePress`、`actionPress` 都没有载荷（接手 T12，主体提交号见本节末行）；
 - (b) 视觉证据：通知条本身的视觉全部来自 ui NoticeBar 新类型 `white`（`packages/ui/test/browser/components.test.tsx` 末尾「NoticeBar type="white"」一组）；楼层的计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:85` 起 2 条（白底 r=12、高 34、内边距 9、左右各留 9；文字与关闭图标颜色），用例名写节点 id。没有组件值。全局对照表由接手 T14 重做；
-- (c) 示例：契约变体 2 个（`default`、`with-action`），示例 2 个同名、props 相同；
-- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:273`、`:274`（`closePress`、`actionPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；真实提单页里关闭后真的收起——`packages/page/test/browser/checkout-page.test.tsx:71`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
+- (b′) 接手 T13：订单详情的 `white-button` 变体，计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:72`、`:82`、`:93` 三条（白底 r=12、高 36、内边距 6/9；关闭在左 #999999、文字 14/16/400 #333333；「去开启」渐变按钮），视觉来自 ui NoticeBar 新类型 `white-button`（组件值 `notice-bar.white-button-text`、`notice-bar.close-icon-muted`）；
+- (c) 示例：契约变体 3 个（`default`、`white-button`、`with-action`），示例 3 个同名、props 相同；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:273`、`:274`（`closePress`、`actionPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；真实提单页里关闭后真的收起——`packages/page/test/browser/checkout-page.test.tsx:71`；接手 T13 的 `white-button` 变体——`event-payloads.test.tsx:292`、`:293`（`actionPress`、`closePress`），真实订单详情页关闭后收起——`packages/page/test/browser/order-detail-page.test.tsx:178`；「事件全部未绑定时不渲染可交互控件」守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：设计负责人确认文案处理（见「常见误用」第 1 条）；全局对照表重做（接手 T14）；
-- 主体提交：接手 T12 `f1718a6`。
+- 主体提交：接手 T12 `f1718a6`；接手 T13（`white-button` 变体）`PENDING`。
 
 ## 什么时候用
 
-页面内容列里的一条通知（提醒开启消息、配送延误说明、会员到期等）：左边图标 + 一行文字，右边关闭或一个按钮。放在 `content` 插槽，楼层自己留出左右与上方的页面边距（9）。提单页用 `type: "white"`（白底品牌绿字）。
+页面内容列里的一条通知（提醒开启消息、配送延误说明、会员到期等）：左边图标 + 一行文字，右边关闭或一个按钮。放在 `content` 插槽，楼层自己留出左右与上方的页面边距（9）。提单页用 `type: "white"`（白底品牌绿字）；订单详情用 `type: "white-button"`（关闭在左、右侧「去开启」按钮），按钮没有设计去向时不绑定 `actionPress`。
 
 需要用户确认的操作用弹窗；轻量自动消失的反馈用 toast；页面顶部固定的系统通知直接用 ui `NoticeBar`。
 
@@ -24,7 +25,7 @@
 
 | Prop | 类型 | 说明 |
 |------|------|------|
-| `type` | `general` \| `important` \| `green-card` \| `white` | ui NoticeBar 的类型；提单页 `white` |
+| `type` | `general` \| `important` \| `green-card` \| `white` \| `white-button` | ui NoticeBar 的类型；提单页 `white`，订单详情 `white-button` |
 | `text` | `string` | 单行，超长省略 |
 | `iconName` | 图标名（可选） | 提单页 `Notice` |
 | `actionText` | `string`（可选） | 有值才画按钮 |

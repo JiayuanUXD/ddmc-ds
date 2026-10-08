@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx 第 61 行）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx:61）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。接手 T13：出处改写成 src/…:行 格式（取值不变）"
     },
     "bg-dark": {
       "$type": "color",
@@ -25,7 +25,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」DARK_BG = '#3C3C3C'（src/components/NoticeBar/NoticeBar.tsx 第 6 行，类型=一般/倒计时 的底色；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值"
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」DARK_BG = '#3C3C3C'（src/components/NoticeBar/NoticeBar.tsx:6，类型=一般/倒计时 的底色；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）"
     },
     "close-icon-inverse": {
       "$type": "color",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（src/components/NoticeBar/NoticeBar.tsx 第 96 行，isDark 为真时的取值，isDark 为假时取 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记"
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（src/components/NoticeBar/NoticeBar.tsx:96，isDark 为真时的取值，isDark 为假时取 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。接手 T13：出处改写成 src/…:行 格式（取值不变）"
     },
     "action-text": {
       "$type": "typography",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx 第 75-79 行，className 含 font-medium，行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例"
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx:75 className 含 font-medium，src/components/NoticeBar/NoticeBar.tsx:78 行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。接手 T13：出处改写成 src/…:行 格式（取值不变）"
     },
     "min-height": {
       "$type": "dimension",
@@ -63,7 +63,29 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」整条最小高度 40px（src/components/NoticeBar/NoticeBar.tsx 第 36 行 `minHeight: 40`），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值"
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」整条最小高度 40px（src/components/NoticeBar/NoticeBar.tsx:36 `minHeight: 40`），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）"
+    },
+    "white-button-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·白色带按钮类型文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38493（订单详情帧「通知条」实例，组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」）文字 14/16/400 填充 #333333，原值 #333333；语义层没有这个灰，由 NoticeBar 自己持有（与 checkout-address-delivery.tip-text 等同值，但不跨组件引用）。type=\"white-button\" 使用（接手 T13）"
+    },
+    "close-icon-muted": {
+      "$type": "color",
+      "$value": "#999999",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·白色带按钮类型关闭图标色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38500;1041:23656（订单详情帧「通知条」左侧 Close 16 的描边）#999999，原值 #999999；语义层没有可归并的灰（到最近的已有灰 ΔE2000 4.33，见 T10 value-map.md），登记为组件值。type=\"white-button\" 使用（接手 T13）"
     }
   }
 }

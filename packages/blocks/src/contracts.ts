@@ -34,7 +34,11 @@ import { homeHeaderDef } from './home-header/home-header.contract.js'
 import { homeIconGridDef } from './home-icon-grid/home-icon-grid.contract.js'
 import { homeTodayFrenzyDef } from './home-today-frenzy/home-today-frenzy.contract.js'
 import { ingredientNutritionDef } from './ingredient-nutrition/ingredient-nutrition.contract.js'
-import { orderTimelineDef } from './order-timeline/order-timeline.contract.js'
+import { orderStatusHeaderDef } from './order-status-header/order-status-header.contract.js'
+import { orderRiderPanelDef } from './order-rider-panel/order-rider-panel.contract.js'
+import { orderInfoRowsDef } from './order-info-rows/order-info-rows.contract.js'
+import { orderRewardEntryDef } from './order-reward-entry/order-reward-entry.contract.js'
+import { adSlotDef } from './ad-slot/ad-slot.contract.js'
 import { orderActionBarDef } from './order-action-bar/order-action-bar.contract.js'
 import { orderItemDef } from './order-item/order-item.contract.js'
 import { orderItemCorridorDef } from './order-item-corridor/order-item-corridor.contract.js'
@@ -96,7 +100,11 @@ export const checkoutPayBarContract = defineBlockContract(checkoutPayBarDef)
 export const pageNoticeContract = defineBlockContract(pageNoticeDef)
 export const checkoutMemberCardContract = defineBlockContract(checkoutMemberCardDef)
 export const checkoutPriceDetailContract = defineBlockContract(checkoutPriceDetailDef)
-export const orderTimelineContract = defineBlockContract(orderTimelineDef)
+export const orderStatusHeaderContract = defineBlockContract(orderStatusHeaderDef)
+export const orderRiderPanelContract = defineBlockContract(orderRiderPanelDef)
+export const orderInfoRowsContract = defineBlockContract(orderInfoRowsDef)
+export const orderRewardEntryContract = defineBlockContract(orderRewardEntryDef)
+export const adSlotContract = defineBlockContract(adSlotDef)
 export const orderActionBarContract = defineBlockContract(orderActionBarDef)
 export const orderItemContract = defineBlockContract(orderItemDef)
 export const orderItemCorridorContract = defineBlockContract(orderItemCorridorDef)
@@ -142,7 +150,11 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   PageNotice: pageNoticeContract,
   CheckoutMemberCard: checkoutMemberCardContract,
   CheckoutPriceDetail: checkoutPriceDetailContract,
-  OrderTimeline: orderTimelineContract,
+  OrderStatusHeader: orderStatusHeaderContract,
+  OrderRiderPanel: orderRiderPanelContract,
+  OrderInfoRows: orderInfoRowsContract,
+  OrderRewardEntry: orderRewardEntryContract,
+  AdSlot: adSlotContract,
   OrderActionBar: orderActionBarContract,
   OrderItem: orderItemContract,
   OrderItemCorridor: orderItemCorridorContract,

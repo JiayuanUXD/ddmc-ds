@@ -1,112 +1,132 @@
 {
-  "timeline": {
-    "orderStatus": "商品正在极速配送中",
-    "statusDesc": "叮咚骑士正在赶往您的收货地址，请注意接听电话",
-    "riderName": "李师傅",
-    "riderPhone": "13912345678",
-    "nodes": [
-      {
-        "id": "ordered",
-        "title": "已下单",
-        "time": "17:30",
-        "active": true
-      },
-      {
-        "id": "packed",
-        "title": "打包完成",
-        "time": "17:45",
-        "active": true
-      },
-      {
-        "id": "delivering",
-        "title": "配送中",
-        "time": "18:02",
-        "active": true
-      },
-      {
-        "id": "finished",
-        "title": "已送达",
-        "active": false
-      }
-    ]
+  "statusHeader": {
+    "status": "配送中"
+  },
+  "statusHeaderPendingPay": {
+    "status": "待支付"
+  },
+  "notice": {
+    "type": "white-button",
+    "text": "开启消息通知，及时获取订单配送信息",
+    "actionText": "去开启"
   },
   "actionBar": {
     "state": "delivering",
     "statusTitle": "尽快送达（预计16:30前）",
-    "compensationLabel": "超时补偿",
-    "statusNote": "因特殊时期配送量大，暂时取消超时补偿，敬请谅解"
+    "compensationLabel": "超时补偿"
   },
   "actionBarPendingPay": {
     "state": "pendingPayment",
     "statusTitle": "逾期未支付订单将自动取消",
     "tip": "支付后尽快送达时间将更新，早支付早送达",
     "compensationLabel": "超时补偿",
-    "statusNote": "因特殊时期配送量大，暂时取消超时补偿，敬请谅解",
     "payCountdown": "02:03"
+  },
+  "rider": {
+    "riderName": "丁小咚",
+    "unreadCount": 2
+  },
+  "infoRows": {
+    "rows": [
+      {
+        "label": "预约时间",
+        "value": "11月28日 16:00-16:30"
+      },
+      {
+        "label": "收货地址",
+        "value": "鑫智汇科技产业园2号楼6楼\n叮小咚 12388889999"
+      }
+    ]
+  },
+  "reward": {
+    "title": "叮咚鱼塘奖励",
+    "highlight": "20g",
+    "text": "饲料待领取"
   },
   "items": {
     "items": [
       {
         "id": "od1",
-        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "title": "元气森林气泡水乳酸菌味 480ml",
         "image": {
           "$asset": "cart/product-yuanqi.png"
         },
-        "unitPrice": "单价: ¥8.90/瓶",
-        "paidPrice": "实付￥8.90/瓶",
-        "quantityText": "数量: 1瓶",
-        "showAddToCart": true
+        "unitPrice": "单价: ¥5.90/瓶",
+        "paidPrice": "实付￥5.90/瓶",
+        "quantityText": "数量: 1瓶"
       },
       {
         "id": "od2",
+        "title": "崇明小葱 200g 现摘",
+        "image": {
+          "$asset": "cart/product-xiaocong.png"
+        },
+        "options": ["处理方式: 清洗干净"],
+        "unitPrice": "单价: ¥3.90/把",
+        "paidPrice": "实付￥3.90/把",
+        "quantityText": "数量: 1把"
+      },
+      {
+        "id": "od3",
+        "title": "新鲜紫皮洋葱 500g",
+        "image": {
+          "$asset": "cart/product-expired.png"
+        },
+        "options": ["处理方式: 清洗干净"],
+        "unitPrice": "单价: ¥2.90/份",
+        "paidPrice": "实付￥2.90/份",
+        "quantityText": "数量: 1份",
+        "tip": "夏天的榴莲放多久才可以拿出来?"
+      },
+      {
+        "id": "od4",
         "title": "海鲜捞汁（升级版本）500ml",
         "image": {
           "$asset": "cart/product-haoxian.png"
         },
         "unitPrice": "单价: ¥19.90/瓶",
-        "paidPrice": "实付￥19.90/瓶",
-        "quantityText": "数量: 1瓶",
-        "showAddToCart": true
+        "paidPrice": "赠品",
+        "quantityText": "数量: 1瓶"
       },
       {
-        "id": "od3",
-        "title": "崇明小葱 200g 现摘",
+        "id": "od5",
+        "title": "元气森林气泡水白桃味 480ml",
+        "image": {
+          "$asset": "checkout/product-yuanqi-qipaoshui.png"
+        },
+        "unitPrice": "单价: ¥5.90/瓶",
+        "paidPrice": "实付￥5.90/瓶",
+        "quantityText": "数量: 1瓶"
+      },
+      {
+        "id": "od6",
+        "title": "崇明小葱 500g 称重装",
         "image": {
           "$asset": "cart/product-xiaocong.png"
         },
-        "unitPrice": "单价: ¥3.90/把",
-        "paidPrice": "实付￥3.90/把",
-        "quantityText": "数量: 1把",
-        "showAddToCart": true
+        "unitPrice": "单价: ¥5.00/份",
+        "tags": [
+          { "text": "含2件清仓品", "tone": "discount" },
+          { "text": "安全溯源", "tone": "marketing" },
+          { "text": "不支持开发票", "tone": "neutral" }
+        ],
+        "paidPrice": "实付￥4.00/份",
+        "quantityText": "数量: 2份",
+        "hints": [
+          {
+            "tag": "称重退差价",
+            "text": "因重量误差300g，已退款￥2.00"
+          }
+        ]
       }
+    ],
+    "moreText": "还有1种商品",
+    "feeRows": [
+      { "label": "商品金额", "value": "¥46.50" },
+      { "label": "配送费", "value": "¥5.00" },
+      { "label": "包装费", "value": "¥5.00" },
+      { "label": "优惠券", "value": "-¥20.00" },
+      { "label": "实付金额", "value": "¥36.50", "highlight": true }
     ]
-  },
-  "priceEstimate": {
-    "title": "费用明细",
-    "estimatedPrice": "89.50",
-    "total": "实付金额 ¥89.50",
-    "rows": [
-      {
-        "label": "商品总价",
-        "value": "¥110.80"
-      },
-      {
-        "label": "配送费",
-        "value": "¥0.00",
-        "originalValue": "¥5.00"
-      },
-      {
-        "label": "优惠券减免",
-        "value": "-¥21.30",
-        "discount": true
-      }
-    ]
-  },
-  "faq": {
-    "totalCount": 4,
-    "faq": {
-      "question": "配送超时如何申请赔付？",
-      "answer": "若订单超出预约时段未送达，您可在订单详情页发起超时赔付申请，客服将快速为您核实并补偿无门槛红包。"
-    }
   }
 }

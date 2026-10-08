@@ -28,6 +28,11 @@ export const demos: Demo[] = [
     render: () => <NoticeBar type="white" iconName="Notice" text="开启消息通知，及时获取订单配送信息" onClose={() => {}} />,
   },
   {
+    name: 'white-button',
+    label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
+    render: () => <NoticeBar type="white-button" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />,
+  },
+  {
     name: 'no-callbacks',
     label: '无回调（mockup：CTA 与关闭均不可交互）',
     render: () => <NoticeBar type="green-card" text="示例：没有 onActionPress/onClose 时不可交互" actionText="去续费" closable />,

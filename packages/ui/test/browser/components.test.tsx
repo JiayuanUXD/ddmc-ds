@@ -1478,9 +1478,58 @@ describe('NavBar titleSize="large"（提单页标题 25720:188904：18/22/600）
     const large = await render(<NavBar title="确认订单" titleSize="large" />)
     const l = getComputedStyle(large.getByText('确认订单', { exact: true }).element())
     expect([l.fontSize, l.lineHeight, l.fontWeight]).toEqual(['18px', '22px', '600'])
-    large.unmount()
+    await large.unmount() // 接手 T13：unmount 返回 Promise，原来没有 await，留下的 act 与下一条用例的 render 重叠（下一条用例渲染为空）
     const medium = await render(<NavBar title="商品详情" />)
     const m = getComputedStyle(medium.getByText('商品详情', { exact: true }).element())
     expect([m.fontSize, m.lineHeight, m.fontWeight]).toEqual(['16px', '18px', '500'])
+  })
+})
+
+// 接手 T13（订单详情页按帧补齐）：NoticeBar 新类型 white-button 与 NavBar 右侧客服图标 showService 的计算样式。期望值取自
+// docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md §1.2（文件 AJikPirZmrpaP59L6Gqhnn，帧 25708:175995）。
+describe('NoticeBar type="white-button"（Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，帧实例 25708:176002）', () => {
+  it('白底 r=12、内边距 6/9、高 36；关闭在左 #999999、与文字间距 3；文字 14/16/400 #333333；左组与按钮间距 9；按钮 24 高、渐变 gradient.brand、左右 9、12/14/400 白', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '372px' }}>
+        <NoticeBar type="white-button" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />
+      </div>,
+    )
+    const bar = screen.container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+    const s = getComputedStyle(bar)
+    expect(s.backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(s.borderTopLeftRadius).toBe('12px')
+    expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual(['6px', '9px', '6px', '9px'])
+    expect(bar.getBoundingClientRect().height).toBeCloseTo(36, 0)
+    const close = screen.getByRole('button', { name: '关闭通知' }).element()
+    const text = screen.getByText('开启消息通知，及时获取订单配送信息', { exact: true }).element()
+    expect(getComputedStyle(close).color, '关闭图标 #999999（I25708:176002;4566:38500;1041:23656）').toBe('rgb(153, 153, 153)')
+    expect(text.getBoundingClientRect().left - close.getBoundingClientRect().right, '关闭与文字间距 3（I25708:176002;4566:38506 gap 3）').toBeCloseTo(3, 0)
+    const t = getComputedStyle(text)
+    expect([t.fontSize, t.lineHeight, t.fontWeight, t.color]).toEqual(['14px', '16px', '400', 'rgb(51, 51, 51)'])
+    const action = screen.getByRole('button', { name: '去开启' }).element()
+    const pill = action.firstElementChild as HTMLElement
+    const p = getComputedStyle(pill)
+    expect(pill.getBoundingClientRect().height).toBeCloseTo(24, 0)
+    expect(p.backgroundImage).toContain('rgb(36, 214, 78)')
+    expect([p.paddingLeft, p.paddingRight]).toEqual(['9px', '9px'])
+    expect([p.fontSize, p.lineHeight, p.fontWeight, p.color]).toEqual(['12px', '14px', '400', 'rgb(255, 255, 255)'])
+    expect(pill.getBoundingClientRect().right, '按钮靠右（与右内边距 9 对齐）').toBeCloseTo(bar.getBoundingClientRect().right - 9, 0)
+  })
+})
+
+describe('NavBar showService（订单详情标题栏 25708:176038 右侧 Headphones 24，25708:176044）', () => {
+  it('右侧画出客服图标（24×24、#1A1A1A），有 onServicePress 时是名为「客服」的按钮，没有时不可交互', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const withHandler = await render(<NavBar title="订单详情" showService onServicePress={() => {}} />)
+    const button = withHandler.getByRole('button', { name: '客服' }).element()
+    const icon = button.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    const r = icon.getBoundingClientRect()
+    expect([Math.round(r.width), Math.round(r.height)]).toEqual([24, 24])
+    expect(getComputedStyle(icon).color).toBe('rgb(26, 26, 26)')
+    await withHandler.unmount()
+    const without = await render(<NavBar title="订单详情" showService />)
+    expect(without.getByRole('button', { name: '客服' }).elements()).toHaveLength(0)
+    expect(without.container.querySelector('[data-part="service"] [data-ddmc-component="Icon"]'), '图标仍然画出').toBeTruthy()
   })
 })

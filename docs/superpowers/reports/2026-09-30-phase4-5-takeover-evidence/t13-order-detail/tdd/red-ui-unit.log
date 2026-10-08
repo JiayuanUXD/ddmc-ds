@@ -1,0 +1,59 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui
+
+ ❯ |unit| test/notice-bar.test.tsx (21 tests | 2 failed) 11ms
+     × 白底、文字 notice-bar.white-button-text（#333333）、关闭图标 notice-bar.close-icon-muted（#999999）、按钮 gradient.brand；关闭在文字前面 2ms
+     × 契约的 type 枚举含 white-button，且有同名变体（G7：变体与示例同名） 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/notice-bar.test.tsx > NoticeBar type="white-button"（SSR） > 白底、文字 notice-bar.white-button-text（#333333）、关闭图标 notice-bar.close-icon-muted（#999999）、按钮 gradient.brand；关闭在文字前面
+TypeError: Cannot read properties of undefined (reading 'bg')
+ ❯ NoticeBar src/notice-bar/NoticeBar.tsx:150:52
+    148|       role="status"
+    149|       className={['flex w-full items-center', className].filter(Boolea…
+    150|       style={{ ...rowStyle, backgroundColor: style.bg, color: style.te…
+       |                                                    ^
+    151|     >
+    152|       {imageSrc ? (
+ ❯ Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:10371:18
+ ❯ renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5361:19
+ ❯ renderElement ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5796:23
+ ❯ retryNode ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6783:21
+ ❯ performWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:7919:19
+ ❯ startWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:8807:7
+ ❯ renderToStringImpl ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:8933:7
+ ❯ process.env.NODE_ENV.exports.renderToStaticMarkup ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:10426:14
+ ❯ test/notice-bar.test.tsx:139:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| test/notice-bar.test.tsx > NoticeBar type="white-button"（SSR） > 契约的 type 枚举含 white-button，且有同名变体（G7：变体与示例同名）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/notice-bar.test.tsx:150:58
+    148|   it('契约的 type 枚举含 white-button，且有同名变体（G7：变体与示例同名）', () => {
+    149|     const typeSchema = noticeBarContract.props.shape.type
+    150|     expect(typeSchema.safeParse('white-button').success).toBe(true)
+       |                                                          ^
+    151|     expect(noticeBarContract.variants?.some((v) => v.name === 'white-b…
+    152|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  19:13:44
+   Duration  1.04s (transform 761ms, setup 0ms, import 954ms, tests 11ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/notice-bar.test.tsx
+exit=1

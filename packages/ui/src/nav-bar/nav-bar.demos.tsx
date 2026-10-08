@@ -24,6 +24,11 @@ export const demos: Demo[] = [
     render: () => <NavBar title="确认订单" titleSize="large" onBack={() => {}} />,
   },
   {
+    name: 'service',
+    label: '右侧客服图标（订单详情，25708:176038）',
+    render: () => <NavBar title="订单详情" showService onBack={() => {}} onServicePress={() => {}} />,
+  },
+  {
     name: 'close-with-right-text',
     label: '关闭 + 右侧文案（筛选面板）',
     render: () => <NavBar leftAction="close" title="筛选" rightText="重置" onBack={() => {}} onRightTextPress={() => {}} />,

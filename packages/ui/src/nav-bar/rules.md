@@ -34,6 +34,7 @@
 | `rightText` | 编辑、筛选、重置等文字操作 |
 | `showCart` | 商品详情页、搜索页 |
 | `showShare` | 商品详情页 |
+| `showService` | 订单详情页（右侧客服 Headphones 24，接手 T13） |
 
 > `showCart`/`showShare` 可以同时存在（商详页常见）；真正互斥的是「`rightText`」与「整组图标入口」二选一。
 
@@ -112,3 +113,5 @@ task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft；�
 提单页标题 `25720:188904`），默认不变；示例 `large-title`，计算样式测试在 `packages/ui/test/browser/components.test.tsx` 末尾
 「NavBar titleSize="large"」。同时把 `nav-bar` 组三条旧描述改成可复核的 ddds `src/components/标题栏/标题栏.tsx:行`（`packages/tokens/test/provenance.test.ts`
 从本任务起检查 `nav-bar` 组）。提单页帧的标题行高 44（`25720:188900`），本组件保持 42（Q10 取 A，治理项 `rules.navBarHeightConflict`）。
+
+接手 T13：新增可选参数 `showService` 与回调 `onServicePress`（Figma `AJikPirZmrpaP59L6Gqhnn` 订单详情标题栏 `25708:176038` 右侧 `Headphones` 24，`25708:176044`），图标与购物车、分享同样排在右侧区里（gap 18、pad 9），颜色随 `appearance`；没有回调时图标仍画出但不可交互（`OptionalPressable`，元素带 `data-part="service"` 便于定位）。默认不变；示例 `service`，计算样式与可交互形态测试在 `packages/ui/test/browser/components.test.tsx` 末尾「NavBar showService」。同一标题栏右侧的红包（`25708:176045`）本任务没有做（切图带投影、没有去向，见治理项 `rules.orderPagesStatesSource`）。

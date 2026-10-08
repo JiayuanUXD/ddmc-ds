@@ -3,43 +3,62 @@
   "id": "order-detail",
   "title": "订单详情",
   "dsVersion": "0.1.0",
-  "source": "Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25708:175995「订单详情_配送中」（D-2）",
+  "source": "Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25708:175995「订单详情_配送中」（D-2）；待支付状态取「订单操作」组件 10204:23480 的母版默认",
   "template": {
     "type": "secondary",
     "props": {
       "header": "standard",
       "title": "订单详情",
       "showCart": false,
-      "showShare": false
+      "showShare": false,
+      "showService": true
     },
     "on": {
       "back": [
         {
-          "action": "toast",
-          "text": "返回上一页"
+          "action": "navigate",
+          "to": "profile"
         }
       ]
     }
   },
+  "vars": {
+    "noticeVisible": true,
+    "riderVisible": true,
+    "cartCount": 0
+  },
   "slots": {
     "content": [
       {
-        "id": "orderTimeline",
-        "type": "OrderTimeline",
+        "id": "orderStatusHeader",
+        "type": "OrderStatusHeader",
         "props": {
-          "$mock": "order-detail.timeline"
+          "$mock": "order-detail.statusHeader"
         },
         "on": {
-          "contactRider": [
-            {
-              "action": "openOverlay",
-              "overlay": "riderContact"
-            }
-          ],
-          "statusDetailPress": [
+          "detailPress": [
             {
               "action": "openOverlay",
               "overlay": "orderTracking"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pageNotice",
+        "type": "PageNotice",
+        "props": {
+          "$mock": "order-detail.notice"
+        },
+        "visible": {
+          "$var": "noticeVisible"
+        },
+        "on": {
+          "closePress": [
+            {
+              "action": "set",
+              "var": "noticeVisible",
+              "value": false
             }
           ]
         }
@@ -51,13 +70,61 @@
           "$mock": "order-detail.actionBar"
         },
         "on": {
-          "morePress": [
+          "reorderPress": [
             {
-              "action": "toast",
-              "text": "打开更多菜单"
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "payPress": [
+            {
+              "action": "navigate",
+              "to": "收银台"
             }
           ]
         }
+      },
+      {
+        "id": "orderRiderPanel",
+        "type": "OrderRiderPanel",
+        "props": {
+          "$mock": "order-detail.rider"
+        },
+        "visible": {
+          "$var": "riderVisible"
+        },
+        "on": {
+          "chatPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "riderContact"
+            }
+          ],
+          "callPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "riderContact"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orderInfoRows",
+        "type": "OrderInfoRows",
+        "props": {
+          "$mock": "order-detail.infoRows"
+        }
+      },
+      {
+        "id": "orderRewardEntry",
+        "type": "OrderRewardEntry",
+        "props": {
+          "$mock": "order-detail.reward"
+        }
+      },
+      {
+        "id": "adSlot",
+        "type": "AdSlot"
       },
       {
         "id": "orderItem",
@@ -68,36 +135,18 @@
         "on": {
           "addToCartPress": [
             {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
               "action": "toast",
               "text": "已加入购物车"
             }
           ],
           "itemPress": [
             {
-              "action": "toast",
-              "text": "查看商品详情"
-            }
-          ]
-        }
-      },
-      {
-        "id": "priceEstimate",
-        "type": "PriceEstimate",
-        "props": {
-          "$mock": "order-detail.priceEstimate"
-        }
-      },
-      {
-        "id": "faq",
-        "type": "Faq",
-        "props": {
-          "$mock": "order-detail.faq"
-        },
-        "on": {
-          "press": [
-            {
-              "action": "toast",
-              "text": "查看常见问题"
+              "action": "navigate",
+              "to": "product-detail"
             }
           ]
         }
@@ -105,9 +154,15 @@
     ]
   },
   "states": {
-    "pending-pay": {
-      "label": "待支付态",
+    "pendingPayment": {
+      "label": "待支付",
+      "vars": {
+        "riderVisible": false
+      },
       "patch": {
+        "orderStatusHeader": {
+          "$mock": "order-detail.statusHeaderPendingPay"
+        },
         "orderActionBar": {
           "$mock": "order-detail.actionBarPendingPay"
         }

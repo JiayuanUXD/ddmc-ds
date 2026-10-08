@@ -41,6 +41,20 @@ describe('阶段 5 固定项（接手 T3）', () => {
     expect(navBar, '缺 rules.navBarHeightConflict').toBeTruthy()
     for (const word of ['25708:176038', '25720:188900', '42', '44']) expect(navBar!.summary).toContain(word)
   })
+  // 接手 T13：Q7 补全订单详情部分（detail 逐条列出被删的状态，含「已送达」）；Q8、Q9 按 P7 登记，并按设计负责人授权直接入账（T13 补充裁定 1）
+  it('rules.orderPagesStatesSource 的 detail 补全了订单详情部分（25708:175995、已送达、pendingPayment、更多）', () => {
+    const states = PHASE_5.find((i) => i.id === 'rules.orderPagesStatesSource')!
+    for (const word of ['25708:175995', '已送达', 'pendingPayment', '更多', '10204:23480']) expect(states.detail).toContain(word)
+  })
+  it('包含接手 T13 登记的 component.orderTimelineOrphan（Q8，已按 A 删除）与 rules.epidemicContent（Q9，取 B）', () => {
+    const orphan = PHASE_5.find((i) => i.id === 'component.orderTimelineOrphan')
+    expect(orphan, '缺 component.orderTimelineOrphan').toBeTruthy()
+    expect(orphan!.kind).toBe('component')
+    for (const word of ['OrderTimeline', '已按 Q8 A 删除']) expect(orphan!.summary + (orphan!.detail ?? '')).toContain(word)
+    const epidemic = PHASE_5.find((i) => i.id === 'rules.epidemicContent')
+    expect(epidemic, '缺 rules.epidemicContent').toBeTruthy()
+    for (const word of ['I25708:176004;10204:53704', 'I25708:176004;10204:53736', 'visible=false', 'I25708:176003;10204:23446']) expect(epidemic!.summary + (epidemic!.detail ?? '')).toContain(word)
+  })
   it('已决定项的说明引用了决定原文出处', () => {
     for (const id of DECIDED) expect(PHASE_5.find((i) => i.id === id)!.summary).toMatch(/2026-09-30/)
   })

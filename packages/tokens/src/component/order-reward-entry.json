@@ -1,0 +1,15 @@
+{
+  "order-reward-entry": {
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "27px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "鱼塘·图标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25708:176010（订单详情帧「鱼塘」里的图标组「1_04709」）27×27，原值 27；尺寸阶梯没有 27。切图 25708-176010.png 由 T10 /v1/images 导出（scale 3）"
+    }
+  }
+}

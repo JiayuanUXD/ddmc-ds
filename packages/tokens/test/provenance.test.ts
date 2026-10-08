@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest'
 import { loadTokenManifest } from '../src/manifest.js'
 
 // 接手 T9 加「我的」页四组（ProfileBenefitBar 全部复用已有变量，没有组件值）；接手 T11 加三个订单楼层组；接手 T12 加提单页的二级页骨架、
-// NavBar（新增大号标题、改写三条旧描述）、收货地址、绿卡会员、价格明细五组（PageNotice、CheckoutPayBar 全部复用已有变量，没有组件值）
-export const CHECKED_GROUPS = ['primary-template', 'profile-header', 'profile-order-belt', 'profile-ad-row', 'profile-service-grid', 'order-action-bar', 'order-item', 'order-item-corridor', 'secondary-template', 'nav-bar', 'checkout-address-delivery', 'checkout-member-card', 'checkout-price-detail']
+// NavBar（新增大号标题、改写三条旧描述）、收货地址、绿卡会员、价格明细五组（PageNotice、CheckoutPayBar 全部复用已有变量，没有组件值）；
+// 接手 T13 加订单详情页的 NoticeBar（新类型 white-button 的两个颜色，并把五条旧描述改成 ddds src/…:行）、小哥面板、预约时间与地址、鱼塘
+// 与广告位（高度）共五组（OrderStatusHeader 全部复用已有变量，没有组件值）
+export const CHECKED_GROUPS = ['primary-template', 'profile-header', 'profile-order-belt', 'profile-ad-row', 'profile-service-grid', 'order-action-bar', 'order-item', 'order-item-corridor', 'secondary-template', 'nav-bar', 'checkout-address-delivery', 'checkout-member-card', 'checkout-price-detail', 'notice-bar', 'order-rider-panel', 'order-info-rows', 'order-reward-entry', 'ad-slot']
 
 const DDDS_LINE = /src\/[^\s，。；（）()]+\.(?:tsx|ts|md|json|css):\d+/
 const FIGMA_NODE = /Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B)[^。]*?\b\d+:\d+\b/

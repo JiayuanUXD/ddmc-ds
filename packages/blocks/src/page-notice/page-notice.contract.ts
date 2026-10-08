@@ -17,7 +17,7 @@ export const pageNoticeDef = blockDef({
   label: '页面通知条',
   version: '1.0.0',
   status: 'draft',
-  summary: '页面内容列里的一条通知（ui NoticeBar），左右与上方留页面边距；可关闭、可带按钮。提单页按 Figma 通知条 10139:52293「颜色=白色」',
+  summary: '页面内容列里的一条通知（ui NoticeBar），左右与上方留页面边距；可关闭、可带按钮。提单页按 Figma 通知条 10139:52293「颜色=白色」，订单详情按 10079:54927（white-button）',
   source: 'packages/blocks/src/page-notice',
   props: pageNoticeProps,
   slots: ['content'],
@@ -32,6 +32,12 @@ export const pageNoticeDef = blockDef({
       // 文案取 Figma 文字层 I25720:188906;4566:38521 的层名：帧里这一层的内容是防疫时期文案「疫情期间订单激增…」（Q9 取 B：结构保留、示例与 mock 换中性文案），
       // 层名本身就是这条通知原本的中性文案
       props: { type: 'white', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息' },
+    },
+    {
+      name: 'white-button',
+      label: '订单详情帧（白色、左关闭右按钮，25708:176002）',
+      // 接手 T13：Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，文案与按钮取帧实例原文（I25708:176002;4566:38493、;4566:38494）
+      props: { type: 'white-button', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
     },
     {
       name: 'with-action',

@@ -30,6 +30,9 @@ export interface NavBarProps {
   onCartPress?: () => void
   showShare?: boolean
   onSharePress?: () => void
+  /** 右侧客服图标入口（接手 T13，Figma AJikPirZmrpaP59L6Gqhnn 订单详情标题栏 25708:176038 右侧 Headphones 24，25708:176044） */
+  showService?: boolean
+  onServicePress?: () => void
   className?: string
 }
 
@@ -60,6 +63,8 @@ export function NavBar({
   onCartPress,
   showShare = false,
   onSharePress,
+  showService = false,
+  onServicePress,
   className,
 }: NavBarProps) {
   const immersive = appearance === 'immersive'
@@ -108,6 +113,12 @@ export function NavBar({
                 {badge != null && (
                   <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="absolute -top-4 -right-4" />
                 )}
+              </OptionalPressable>
+            )}
+            {showService && (
+              // 接手 T13：订单详情标题栏右侧「Headphones」24（25708:176044，描边 #1A1A1A → icon-primary），与其它图标入口同样排在右侧区里（gap 18、pad 9）
+              <OptionalPressable aria-label="客服" data-part="service" onPress={onServicePress} className="flex">
+                <Icon name="Headphones" size={24} className={iconClassName} />
               </OptionalPressable>
             )}
           </>

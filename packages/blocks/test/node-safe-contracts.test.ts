@@ -21,10 +21,11 @@ function importContractNames(specifier: string): string[] {
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 39 个楼层与 3 个骨架',
+    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 43 个楼层与 3 个骨架',
     () => {
       const names = importContractNames('@ddmc-ds/blocks/contracts')
-      expect(names).toHaveLength(42)
+      expect(names).toHaveLength(46)
+      expect(names, 'OrderTimeline 已按 Q8 A 删除（接手 T13）').not.toContain('OrderTimeline')
       expect(names).toEqual(
         expect.arrayContaining([
           'ProductGallery',
@@ -57,7 +58,7 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
           'ProfileServiceGrid',
           'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建
           'CheckoutPayBar',
-          'OrderTimeline',
+          'OrderStatusHeader', 'OrderRiderPanel', 'OrderInfoRows', 'OrderRewardEntry', 'AdSlot', // 接手 T13 新建（OrderTimeline 按 Q8 A 删除）
           'PrimaryTemplate',
           'SecondaryTemplate',
           'SheetTemplate',

@@ -1,0 +1,611 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |browser (chromium)| test/browser/order-detail-page.test.tsx (17 tests | 17 failed) 61005ms
+     × 楼层顺序等于帧里的模块顺序：OrderStatusHeader、PageNotice、OrderActionBar、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot、OrderItem 159ms
+     × 页面里没有 OrderTimeline、PriceEstimate、Faq（帧里没有时间轴、价格预估与常见问题） 84ms
+     × 标题栏：标题「订单详情」（帧里「标题」25708:176042 是 op=0 的占位文字），右侧客服图标 Headphones（25708:176044）；返回 → navigate profile 83ms
+     × 默认态：状态「配送中」（25708:175998）；操作栏按钮组等于帧实例「配送中」：再来一单、分享、催单（I25708:176003;10204:23451/23453/23454） 83ms
+     × mock 里的时间自洽：状态标题「预计 HH:MM 前」落在预约时间段里（晚于开始、不晚于结束） 78ms
+     × mock 里的金额按整数分算对：每件实付 × 数量求和 + 折叠的第 7 种商品 1990 分 = 商品金额；商品金额 + 配送费 + 包装费 + 优惠券（负数）= 实付金额 66ms
+     × 命名状态只有 pendingPayment（待支付）：「订单操作」10204:23480 只有待支付与配送中两份，没有「已送达」（Q7 取 C） 66ms
+     × 待支付态：操作栏按钮组等于组件母版默认：分享、修改订单信息、去支付02:03（10204:23451/23453/23454）；状态「待支付」；小哥面板不可见；没有「催单」 92ms
+     × 「催单」只在配送中出现：默认态有、待支付态没有 99ms
+     × 「详细信息」→ 打开 orderTracking 占位浮层 14973ms
+     × 「在线联系」「拨打电话」→ 打开 riderContact 占位浮层 14958ms
+     × 「更多」没有设计去向（Q7）：渲染成不可交互文字，不是 button 81ms
+     × 没有设计去向的控件都不绑定：分享、催单、超时补偿、去开启、鱼塘、广告位、还有1种商品、客服都不是 button 87ms
+     × 「再来一单」→ navigate cart；点商品图 → navigate product-detail 14971ms
+     × 「加购物车」是真实状态变化：绑定 increment 页面变量 cartCount（不是只弹 toast），点了弹「已加入购物车」 74ms
+     × 通知条关闭后真的不显示（页面变量 noticeVisible） 14969ms
+     × 待支付态「去支付」→ navigate 收银台（帧里没有收银台设计，导出页如实提示「将跳转到 收银台」） 82ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 楼层顺序等于帧里的模块顺序：OrderStatusHeader、PageNotice、OrderActionBar、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot、OrderItem
+AssertionError: expected [ 'OrderTimeline', …(4) ] to deeply equal [ 'OrderStatusHeader', …(7) ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995------------------OrderStatusHeader-PageNotice-OrderActionBar-OrderRiderPanel-OrderInfoRows-OrderRewardEntry-AdSlot-OrderItem-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "OrderStatusHeader",[39m
+[32m-   "PageNotice",[39m
+[31m+   "OrderTimeline",[39m
+[2m    "OrderActionBar",[22m
+[32m-   "OrderRiderPanel",[39m
+[32m-   "OrderInfoRows",[39m
+[32m-   "OrderRewardEntry",[39m
+[32m-   "AdSlot",[39m
+[2m    "OrderItem",[22m
+[31m+   "PriceEstimate",[39m
+[31m+   "Faq",[39m
+[2m  ][22m
+
+ ❯ test/browser/order-detail-page.test.tsx:57:31
+     55|   it('楼层顺序等于帧里的模块顺序：OrderStatusHeader、PageNotice、OrderActionBar、OrderR…
+     56|     const screen = await renderRealPage('order-detail')
+     57|     expect(blockOrder(screen)).toEqual(['OrderStatusHeader', 'PageNoti…
+       |                               ^
+     58|   })
+     59|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 页面里没有 OrderTimeline、PriceEstimate、Faq（帧里没有时间轴、价格预估与常见问题）
+AssertionError: OrderTimeline: expected <div …(3)><div …(2)>…(3)</div></div> to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995----------OrderTimeline-PriceEstimate-Faq--------------------1.png
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+<div
+  data-ddmc-block="OrderTimeline"
+  data-ddmc-block-id="orderTimeline"
+  data-ddmc-version="1.0.0"
+>
+  <div
+    class="flex flex-col bg-card rounded-card"
+    style="margin-left: var(--space-9); margin-right: var(--space-9); margin-top: var(--space-8); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-12); padding-bottom: var(--space-12); gap: var(--space-12);"
+  >
+    <button
+      aria-label="查看订单状态明细"
+      class="hit-area-min relative flex items-center justify-between text-left"
+      data-ddmc-component="Pressable"
+      data-ddmc-version="1.0.0"
+      type="button"
+    >
+      <div
+        class="flex flex-col"
+        style="gap: var(--space-3);"
+      >
+        <span
+          class="type-header-18 text-primary"
+        >
+          商品正在极速配送中
+        </span>
+        <span
+          class="type-standard-12 text-secondary"
+        >
+          叮咚骑士正在赶往您的收货地址，请注意接听电话
+        </span>
+      </div>
+      <span
+        class="inline-flex items-center justify-center shrink-0 w-icon-16 h-icon-16 text-tertiary shrink-0"
+        data-ddmc-component="Icon"
+        data-ddmc-version="1.0.0"
+      >
+        <svg
+          fill="none"
+          height="16"
+          viewBox="0 0 16 16"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          
+
+          <path
+            d="M10.2234 11L12.8031 8.27273C13.0656 7.97983 13.0656 8.02017 12.8031 7.72727L10.2234 5M12.2872 8L3 8"
+            stroke="currentColor"
+            stroke-linecap="round"
+          />
+          
+
+        </svg>
+        
+
+      </span>
+    </button>
+    <div
+      class="flex items-center justify-between rounded-card"
+      style="background-color: var(--color-bg-brand-subtle); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-6); padding-bottom: var(--space-6);"
+    >
+      <div
+        class="flex items-center"
+        style="gap: var(--space-6);"
+      >
+        <span
+          class="inline-flex items-center justify-center shrink-0 w-icon-16 h-icon-16 text-brand"
+          data-ddmc-component="Icon"
+          data-ddmc-version="1.0.0"
+        >
+          <svg
+            fill="none"
+            height="16"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            
+
+            <path
+              d="M10.667 0.5625C12.7493 0.562676 14.4373 2.25069 14.4375 4.33301V10.667C14.4373 12.7493 12.7493 14.4373 10.667 14.4375H4.33301C2.25069 14.4373 0.562676 12.7493 0.5625 10.667V4.33301C0.562676 2.25069 2.25069 0.562676 4.33301 0.5625H10.667ZM4.33301 4.4375C2.73394 4.43768 1.43768 5.73394 1.4375 7.33301V10.667C1.43768 12.2661 2.73394 13.5623 4.33301 13.5625H10.667C12.2661 13.5623 13.5623 12.2661 13.5625 10.667V7.33301C13.5623 5.73394 12.2661 4.43768 10.667 4.4375H10.4375V9.47266C10.4373 10.0525 9.76329 10.372 9.31445 10.0049L8.14551 9.04785C8.06109 8.97878 7.93891 8.97878 7.85449 9.04785L6.68555 10.0049C6.23671 10.372 5.56267 10.0525 5.5625 9.47266V4.4375H4.33301ZM6.4375 9.07617L7.30078 8.37012C7.70746 8.03749 8.29254 8.03749 8.69922 8.37012L9.5625 9.07617V4.4375H6.4375V9.07617ZM4.33301 1.4375C2.73394 1.43768 1.43768 2.73394 1.4375 4.33301V4.91797C2.12914 4.08964 3.16952 3.5626 4.33301 3.5625H10.667C11.8305 3.5626 12.8709 4.08964 13.5625 4.91797V4.33301C13.5623 2.73394 12.2661 1.43768 10.667 1.4375H4.33301Z"
+              fill="currentColor"
+            />
+            
+
+          </svg>
+          
+
+        </span>
+        <span
+          class="type-standard-12 text-primary"
+        >
+          配送员：
+          李师傅
+        </span>
+      </div>
+      <button
+        class="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-center text-brand"
+        data-ddmc-component="Pressable"
+        data-ddmc-version="1.0.0"
+        style="position: relative; gap: var(--space-2);"
+        type="button"
+      >
+        <span
+          class="inline-flex items-center justify-center shrink-0 w-icon-12 h-icon-12"
+          data-ddmc-component="Icon"
+          data-ddmc-version="1.0.0"
+        >
+          <svg
+            fill="none"
+            height="12"
+            viewBox="0 0 12 12"
+            width="12"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            
+
+            <path
+              d="M9.40485 10.1405C8.42178 11.1235 6.24564 9.9994 4.12312 7.87688C2.0006 5.75436 0.876461 3.57822 1.85952 2.59515L2.61405 1.84062C3.0609 1.39377 3.6617 1.3792 4.12312 1.84062L5.25492 2.97242C5.71634 3.43384 5.70177 4.03464 5.25492 4.48148C5.24221 4.49419 4.47917 5.14533 4.875 5.625C5.09123 5.88703 5.37943 6.11506 5.63218 6.36781C5.88494 6.62057 6.12468 6.90612 6.38672 7.12235C6.87198 7.52279 7.5 6.75 7.51851 6.74508C7.96536 6.29823 8.56616 6.28366 9.02758 6.74508L10.1594 7.87688C10.6208 8.3383 10.6062 8.9391 10.1594 9.38594L9.40485 10.1405Z"
+              stroke="currentColor"
+            />
+            
+
+          </svg>
+          
+
+        </span>
+        <span
+          class="type-header-14 text-brand"
+        >
+          联系骑士
+        </span>
+      </button>
+    </div>
+    <div
+      class="flex items-center justify-between relative"
+      style="padding-top: var(--space-4);"
+    >
+      <div
+        class="flex flex-col items-center"
+        style="gap: var(--space-3);"
+      >
+        <div
+          class="rounded-full flex items-center justify-center shrink-0 border-none"
+          style="width: var(--size-12); height: var(--size-12); background-color: var(--color-bg-brand);"
+        />
+        <span
+          class="type-header-14 text-primary whitespace-nowrap"
+        >
+          已下单
+        </span>
+        <span
+          class="type-standard-10 text-tertiary whitespace-nowrap"
+        >
+          17:30
+        </span>
+      </div>
+      <div
+        class="flex-1 self-start border-t"
+        style="margin-top: var(--space-5); border-color: var(--color-brand-default);"
+      />
+      <div
+        class="flex flex-col items-center"
+        style="gap: var(--space-3);"
+      >
+        <div
+          class="rounded-full flex items-center justify-center shrink-0 border-none"
+          style="width: var(--size-12); height: var(--size-12); background-color: var(--color-bg-brand);"
+        />
+        <span
+          class="type-header-14 text-primary whitespace-nowrap"
+        >
+          打包完成
+        </span>
+        <span
+          class="type-standard-10 text-tertiary whitespace-nowrap"
+        >
+          17:45
+        </span>
+      </div>
+      <div
+        class="flex-1 self-start border-t"
+        style="margin-top: var(--space-5); border-color: var(--color-brand-default);"
+      />
+      <div
+        class="flex flex-col items-center"
+        style="gap: var(--space-3);"
+      >
+        <div
+          class="rounded-full flex items-center justify-center shrink-0 border-none"
+          style="width: var(--size-12); height: var(--size-12); background-color: var(--color-bg-brand);"
+        />
+        <span
+          class="type-header-14 text-primary whitespace-nowrap"
+        >
+          配送中
+        </span>
+        <span
+          class="type-standard-10 text-tertiary whitespace-nowrap"
+        >
+          18:02
+        </span>
+      </div>
+      <div
+        class="flex-1 self-start border-t"
+        style="margin-top: var(--space-5); border-color: var(--color-brand-default);"
+      />
+      <div
+        class="flex flex-col items-center"
+        style="gap: var(--space-3);"
+      >
+        <div
+          class="rounded-full flex items-center justify-center shrink-0 border border-default"
+          style="width: var(--size-12); height: var(--size-12); background-color: var(--color-bg-page);"
+        />
+        <span
+          class="type-standard-12 text-tertiary whitespace-nowrap"
+        >
+          已送达
+        </span>
+        <span
+          class="type-standard-10 text-transparent whitespace-nowrap"
+        >
+          -
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+ ❯ test/browser/order-detail-page.test.tsx:62:142
+     60|   it('页面里没有 OrderTimeline、PriceEstimate、Faq（帧里没有时间轴、价格预估与常见问题）', async…
+     61|     const screen = await renderRealPage('order-detail')
+     62|     for (const name of ['OrderTimeline', 'PriceEstimate', 'Faq']) expe…
+       |                                                                                                                                              ^
+     63|   })
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 标题栏：标题「订单详情」（帧里「标题」25708:176042 是 op=0 的占位文字），右侧客服图标 Headphones（25708:176044）；返回 → navigate profile
+AssertionError: 右侧有客服图标: expected null to be truthy
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995-----------------------25708-176042---op-0---------------Headphones-25708-176044-------navigate-profile-1.png
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+null
+
+ ❯ test/browser/order-detail-page.test.tsx:69:62
+     67|     const nav = screen.container.querySelector('[data-ddmc-component="…
+     68|     expect(nav.textContent).toContain('订单详情')
+     69|     expect(nav.querySelector('[aria-label="客服"]'), '右侧有客服图标').toBeTrut…
+       |                                                              ^
+     70|     await screen.getByRole('button', { name: '返回' }).click()
+     71|     await expect.poll(() => bodyText(screen).includes('将跳转到 profile'))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 默认态：状态「配送中」（25708:175998）；操作栏按钮组等于帧实例「配送中」：再来一单、分享、催单（I25708:176003;10204:23451/23453/23454）
+Error: 页面里没有楼层 OrderStatusHeader
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995----------------25708-175998------------------------------I25708-176003-10204-23451-23453-23454--1.png
+
+ ❯ blockEl test/browser/order-detail-page.test.tsx:22:17
+     20| function blockEl(screen: RenderResult, name: string): HTMLElement {
+     21|   const el = screen.container.querySelector(`[data-ddmc-block="${name}…
+     22|   if (!el) throw new Error(`页面里没有楼层 ${name}`)
+       |                 ^
+     23|   return el
+     24| }
+ ❯ test/browser/order-detail-page.test.tsx:76:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > mock 里的时间自洽：状态标题「预计 HH:MM 前」落在预约时间段里（晚于开始、不晚于结束）
+TypeError: Cannot read properties of undefined (reading 'rows')
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995----mock----------------HH-MM------------------------1.png
+
+ ❯ test/browser/order-detail-page.test.tsx:84:34
+     82|     const predicted = /预计(\d{1,2}:\d{2})前/.exec(mock.actionBar.statusT…
+     83|     expect(predicted, `状态标题里读不出预计送达时间：${mock.actionBar.statusTitle}`).…
+     84|     const reserve = mock.infoRows.rows.find((r) => r.label === '预约时间')!
+       |                                  ^
+     85|     const window = /(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/.exec(reserve.valu…
+     86|     expect(window, `预约时间里读不出时间段：${reserve.value}`).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > mock 里的金额按整数分算对：每件实付 × 数量求和 + 折叠的第 7 种商品 1990 分 = 商品金额；商品金额 + 配送费 + 包装费 + 优惠券（负数）= 实付金额
+TypeError: Cannot read properties of undefined (reading 'find')
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995----mock-------------------------------7-----1990-------------------------------------------1.png
+
+ ❯ fee test/browser/order-detail-page.test.tsx:94:60
+     92|   it('mock 里的金额按整数分算对：每件实付 × 数量求和 + 折叠的第 7 种商品 1990 分 = 商品金额；商品金额 + 配送…
+     93|     const lines = mock.items.items.map((item) => cents(item.paidPrice)…
+     94|     const fee = (label: string) => cents(mock.items.feeRows.find((r) =…
+       |                                                            ^
+     95|     // 「还有1种商品」25708:176028 折叠的那一件：帧里没有展开态设计，金额只体现在商品金额里（rules.md 与 mo…
+     96|     expect(lines.reduce((a, b) => a + b, 0) + 1990).toBe(fee('商品金额'))
+ ❯ test/browser/order-detail-page.test.tsx:96:57
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 命名状态只有 pendingPayment（待支付）：「订单操作」10204:23480 只有待支付与配送中两份，没有「已送达」（Q7 取 C）
+AssertionError: expected [ 'pending-pay' ] to deeply equal [ 'pendingPayment' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995-----------pendingPayment------------10204-23480---------------------Q7---C--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "pendingPayment",[39m
+[31m+   "pending-pay",[39m
+[2m  ][22m
+
+ ❯ test/browser/order-detail-page.test.tsx:104:66
+    102|     const { pageConfigSchema } = await import('../../src/schema.js')
+    103|     const raw = (await import('../../../../content/pages/order-detail/…
+    104|     expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEq…
+       |                                                                  ^
+    105|   })
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 待支付态：操作栏按钮组等于组件母版默认：分享、修改订单信息、去支付02:03（10204:23451/23453/23454）；状态「待支付」；小哥面板不可见；没有「催单」
+Error: 页面 order-detail（状态 pendingPayment） 渲染时报出 1 个问题：E_STATE_UNKNOWN  未知状态：pendingPayment
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995-------------------------------------02-03-10204-23451-23453-23454-------------------------1.png
+
+ ❯ renderRealPage test/browser/real-page.tsx:59:10
+     57|   const screen = await render(<PageView config={config} registry={real…
+     58|   if (issues.length > 0) {
+     59|     throw new Error(`页面 ${pageId}${state ? `（状态 ${state}）` : ''} 渲染时报出…
+       |          ^
+     60|   }
+     61|   return screen
+ ❯ test/browser/order-detail-page.test.tsx:108:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「催单」只在配送中出现：默认态有、待支付态没有
+Error: 页面 order-detail（状态 pendingPayment） 渲染时报出 1 个问题：E_STATE_UNKNOWN  未知状态：pendingPayment
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995----------------------------1.png
+
+ ❯ renderRealPage test/browser/real-page.tsx:59:10
+     57|   const screen = await render(<PageView config={config} registry={real…
+     58|   if (issues.length > 0) {
+     59|     throw new Error(`页面 ${pageId}${state ? `（状态 ${state}）` : ''} 渲染时报出…
+       |          ^
+     60|   }
+     61|   return screen
+ ❯ test/browser/order-detail-page.test.tsx:119:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「详细信息」→ 打开 orderTracking 占位浮层
+TimeoutError: locator.click: Timeout 14893ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: /详细信息/ })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------orderTracking------1.png
+
+ ❯ test/browser/order-detail-page.test.tsx:125:55
+    123|   it('「详细信息」→ 打开 orderTracking 占位浮层', async () => {
+    124|     const screen = await renderRealPage('order-detail')
+    125|     await screen.getByRole('button', { name: /详细信息/ }).click()
+       |                                                       ^
+    126|     await expect.poll(() => bodyText(screen).includes('占位：履约轨迹')).toBe…
+    127|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「在线联系」「拨打电话」→ 打开 riderContact 占位浮层
+TimeoutError: locator.click: Timeout 14882ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: /在线联系/ })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------------riderContact------1.png
+
+ ❯ test/browser/order-detail-page.test.tsx:131:53
+    129|   it('「在线联系」「拨打电话」→ 打开 riderContact 占位浮层', async () => {
+    130|     const chat = await renderRealPage('order-detail')
+    131|     await chat.getByRole('button', { name: /在线联系/ }).click()
+       |                                                     ^
+    132|     await expect.poll(() => bodyText(chat).includes('占位：联系配送员')).toBe(…
+    133|     chat.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「更多」没有设计去向（Q7）：渲染成不可交互文字，不是 button
+AssertionError: expected <button …(5)></button> to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------Q7---------------button-1.png
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+<button
+  class="hit-area-min flex items-center cursor-pointer text-left type-standard-14 text-primary"
+  data-ddmc-component="Pressable"
+  data-ddmc-version="1.0.0"
+  style="position: relative;"
+  type="button"
+>
+  更多
+</button>
+
+ ❯ test/browser/order-detail-page.test.tsx:142:35
+    140|     const screen = await renderRealPage('order-detail')
+    141|     const more = screen.getByText('更多', { exact: true }).element()
+    142|     expect(more.closest('button')).toBeNull()
+       |                                   ^
+    143|     expect(more.closest('[role="button"]')).toBeNull()
+    144|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 没有设计去向的控件都不绑定：分享、催单、超时补偿、去开启、鱼塘、广告位、还有1种商品、客服都不是 button
+Error: 页面里没有楼层 OrderRewardEntry
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995------------------------------------------1----------button-1.png
+
+ ❯ blockEl test/browser/order-detail-page.test.tsx:22:17
+     20| function blockEl(screen: RenderResult, name: string): HTMLElement {
+     21|   const el = screen.container.querySelector(`[data-ddmc-block="${name}…
+     22|   if (!el) throw new Error(`页面里没有楼层 ${name}`)
+       |                 ^
+     23|   return el
+     24| }
+ ❯ test/browser/order-detail-page.test.tsx:151:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「再来一单」→ navigate cart；点商品图 → navigate product-detail
+TimeoutError: locator.click: Timeout 14892ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '再来一单' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995------------navigate-cart--------navigate-product-detail-1.png
+
+ ❯ test/browser/order-detail-page.test.tsx:158:55
+    156|   it('「再来一单」→ navigate cart；点商品图 → navigate product-detail', async () …
+    157|     const screen = await renderRealPage('order-detail')
+    158|     await screen.getByRole('button', { name: '再来一单' }).click()
+       |                                                       ^
+    159|     await expect.poll(() => bodyText(screen).includes('将跳转到 cart')).to…
+    160|     await screen.getByRole('button', { name: `查看${mock.items.items[0]!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 「加购物车」是真实状态变化：绑定 increment 页面变量 cartCount（不是只弹 toast），点了弹「已加入购物车」
+AssertionError: expected [ 'toast' ] to deeply equal [ 'increment', 'toast' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------------increment------cartCount------toast--------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "increment",[39m
+[2m    "toast",[22m
+[2m  ][22m
+
+ ❯ test/browser/order-detail-page.test.tsx:170:41
+    168|     }
+    169|     const binding = raw.slots.content.find((e) => e.id === 'orderItem'…
+    170|     expect(binding.map((a) => a.action)).toEqual(['increment', 'toast'…
+       |                                         ^
+    171|     expect(binding[0]!.var).toBe('cartCount')
+    172|     expect(raw.vars, '页面声明了 cartCount').toHaveProperty('cartCount')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 通知条关闭后真的不显示（页面变量 noticeVisible）
+TimeoutError: locator.click: Timeout 14885ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '关闭通知' })
+
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------------noticeVisible--1.png
+
+ ❯ test/browser/order-detail-page.test.tsx:180:55
+    178|   it('通知条关闭后真的不显示（页面变量 noticeVisible）', async () => {
+    179|     const screen = await renderRealPage('order-detail')
+    180|     await screen.getByRole('button', { name: '关闭通知' }).click()
+       |                                                       ^
+    181|     await expect.poll(() => screen.container.querySelector('[data-ddmc…
+    182|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/order-detail-page.test.tsx > 真实订单详情页（content/pages/order-detail）按帧 25708:175995 补齐 > 待支付态「去支付」→ navigate 收银台（帧里没有收银台设计，导出页如实提示「将跳转到 收银台」）
+Error: 页面 order-detail（状态 pendingPayment） 渲染时报出 1 个问题：E_STATE_UNKNOWN  未知状态：pendingPayment
+
+Failure screenshot:
+  - test/browser/__screenshots__/order-detail-page.test.tsx/--------content-pages-order-detail----25708-175995---------------navigate----------------------------------1.png
+
+ ❯ renderRealPage test/browser/real-page.tsx:59:10
+     57|   const screen = await render(<PageView config={config} registry={real…
+     58|   if (issues.length > 0) {
+     59|     throw new Error(`页面 ${pageId}${state ? `（状态 ${state}）` : ''} 渲染时报出…
+       |          ^
+     60|   }
+     61|   return screen
+ ❯ test/browser/order-detail-page.test.tsx:185:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  19:12:08
+   Duration  62.87s (transform 0ms, setup 140ms, import 939ms, tests 61.01s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/order-detail-page.test.tsx
+exit=1

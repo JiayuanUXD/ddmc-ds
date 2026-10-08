@@ -121,6 +121,21 @@ const profileNoSourceDetail = [
   '删除后 ProfileHeader 只剩 ddds 的过期会员态（契约 default 一个变体，没有状态开关），按 ddds 我的.tsx:179-370 还原；「我的」页的命名状态改为 ddds 能推出的「订单入口无角标」（我的.tsx:416 的角标条件）'].join('\n')
 
 /** Q7（提单页部分，接手 T12 登记；订单详情部分由接手 T13 补全）：帧里推不出来、已从 page.json 删除的状态与不绑定的控件，逐条列出 */
+/** Q9（接手 T13 登记）：帧里的防疫时期文案，逐处列出与处理 */
+const epidemicDetail = [
+  '小哥面板（组件 10204:53878）的「安心配送」头部 I25708:176004;10204:53704（「骑手每日进行防疫检测」）与检测标签行 I25708:176004;10204:53736（体温正常/核酸阴性/疫苗已接种/抗原阴性）在帧实例里本来就是 visible=false：按 P8 不还原；OrderRiderPanel 保留为可选参数 safetyNote、checkTags（不传不渲染），示例与 mock 都不传',
+  '订单操作的说明 I25708:176003;10204:23446「因特殊时期配送量大，暂时取消超时补偿，敬请谅解」在帧里可见：OrderActionBar 保留可选参数 statusNote，订单详情页 mock 不传（「超时补偿」入口保留）；OrderActionBar 自己的示例沿用 T11 的帧原文（不是页面 mock）',
+  '提单页通知条 I25720:188906;4566:38521「疫情期间订单激增…」在帧里可见：接手 T12 已用同一文字层的层名「开启消息通知，及时获取订单配送信息」替代；订单详情的通知条 I25708:176002;4566:38493 本来就是这句中性文案，照帧',
+].join('\n')
+
+/** Q8（接手 T13 登记）：已按 A 删除的 OrderTimeline 涉及的文件与引用 */
+const orderTimelineDetail = [
+  '已按 Q8 A 删除（设计负责人授权按推荐执行，接手 T13）：packages/blocks/src/order-timeline/ 下的契约 order-timeline.contract.ts、实现 index.tsx、示例 order-timeline.demos.tsx、rules.md',
+  '注册：packages/blocks/src/contracts.ts、packages/blocks/src/index.ts（楼层、示例、导出）；截图基准 order-timeline-delivering / order-timeline-completed（packages/blocks/test/browser/__screenshots__/blocks.test.tsx/）',
+  '测试：event-payloads.test.tsx 的 COVERED_BLOCKS 与两条用例（contactRider、statusDetailPress）、blocks.test.tsx 的 BLOCK_NAMES、node-safe-contracts.test.ts 的名单、apps/export/test/export.test.ts 的订单详情核心楼层（改查 OrderRiderPanel）；README.md 楼层清单',
+  '页面：content/pages/order-detail/page.json 的 orderTimeline 楼层与 mock order-detail.timeline；OrderTimeline 没有组件值（packages/tokens/src/component 里没有 order-timeline 组），没有触控例外',
+].join('\n')
+
 const orderPagesStatesDetail = [
   '提单页（content/pages/checkout，帧 AJikPirZmrpaP59L6Gqhnn 25720:188895，只有一个默认态）：',
   '删除页面状态 no-address「未选收货地址」（原 states.no-address，mock checkout.addressEmpty）与 CheckoutAddressDelivery 的 empty-address 变体：帧里只有已选地址的收货地址模块 25720:188907，「地址」组件 21814:31524 没有未选地址的变体',
@@ -128,6 +143,14 @@ const orderPagesStatesDetail = [
   '收货备注行（25720:188924）、价格明细各行（25720:188951 配送费、25720:188974 包装费、25720:188999 优惠券）右侧的箭头、绿卡会员与价格明细的问号（25720:188947、25720:188958）：帧里没有去向设计，不做成控件',
   '绿卡会员取消勾选、余额关闭之后的金额：帧里没有对应的数字（小计、待支付、已优惠在帧里本来就互相对不上：小计 ¥17、待支付 ¥88、已优惠 ¥4 / ¥10.01），勾选与开关只改页面变量 greenCardChecked、useBalance，金额保持帧里的原文，不推算',
   '帧里隐藏的「距离较远」行（25720:188918）、「免基础配送费」金色标签（25720:188961）、「本月还可免基础配送费5次」（25720:188970）按 P8 不还原；占位文字「请改为线上真实文案」（25720:188986）不进 mock',
+  // 接手 T13：订单详情部分
+  '订单详情（content/pages/order-detail，帧 AJikPirZmrpaP59L6Gqhnn 25708:175995「订单详情_配送中」只有一份；「订单操作」10204:23480 是单个组件、不是组件集，有出处的只有待支付（组件母版默认）与配送中（帧实例 25708:176003）两份）：',
+  '保留命名状态 pendingPayment「待支付」（原 pending-pay 改名）：操作栏换成组件母版默认（标题「逾期未支付订单将自动取消」、提示条、「分享」「修改订单信息」「去支付02:03」）；状态行文案改为「待支付」（由母版的「去支付」按钮推出，帧里没有待支付的状态行）；小哥面板 25708:176004 用页面变量 riderVisible 隐藏（待支付时还没有骑手配送，与面板明显矛盾）',
+  '删除的状态：「已送达」（原 mock actionBarDelivered，原 OrderTimeline 的 completed 变体；接手 T11 已从 OrderActionBar 契约删除）、「待分拣」、「已取消」——10204:23480 没有对应的变体，也没有帧；页面因此不会再出现「已送达」配「催单」',
+  '默认态的「催单」只在配送中出现（帧实例第三个按钮 I25708:176003;10204:23454）；时间轴已随 OrderTimeline 删除（Q8），mock 的预计送达（状态标题「预计16:30前」）与预约时间（16:00-16:30）改成自洽的值；商品金额、费用与实付按整数分重算',
+  '不绑定的控件（帧里没有去向设计，渲染成不可交互）：「更多」（10204:23448，没有菜单）、「分享」「催单」「修改订单信息」、「超时补偿」（10204:23442）、通知条「去开启」（I25708:176002;4566:38494）、鱼塘（25708:176008）、广告位（25708:176020）、「还有1种商品」（25708:176028）、标题栏客服（25708:176044）',
+  '有真实动作的绑定：「详细信息」→ 打开 orderTracking 占位浮层；「在线联系」「拨打电话」→ 打开 riderContact 占位浮层（D-6）；「再来一单」→ navigate cart；「加购物车」→ increment 页面变量 cartCount + toast；商品图 → navigate product-detail；返回 → navigate profile；通知条关闭 → set noticeVisible；待支付态「去支付」→ navigate「收银台」（帧里没有收银台设计，导出页如实显示「将跳转到 收银台」；页面引擎的 setState 回不到没有名字的默认态，所以没有按计划写成 setState 到配送中）',
+  '帧里可见、本任务没有还原：标题栏右侧红包 25708:176045（切图带投影、导出边界 42×46 超出 30×30 的框，也没有去向；ui NavBar 本任务只加客服图标）；Top Navigation 25708:176036 无填充 + 背景模糊 20，页面用 SecondaryTemplate standard（白底标题栏）；帧里没有 Home Indicator，骨架照常画出',
 ].join('\n')
 
 export const PHASE_5: PendingItem[] = [
@@ -318,11 +341,11 @@ export const PHASE_5: PendingItem[] = [
     summary:
       '现状：两帧（提单页 AJikPirZmrpaP59L6Gqhnn 25720:188895、订单详情_配送中 25708:175995）都只有一个默认态，以下状态与去向没有设计：提单页「未选地址」（原页面状态 no-address）、' +
       '「站点自提」页签内容；订单详情「待支付」「已送达」等状态（若「订单操作」10204:23480 没有对应变体）、「更多」菜单、「催单/分享/客服」等点击后的去向。' +
-      '接手 T12 已处理提单页部分（逐条见 detail）；订单详情部分由接手 T13 补进 detail。' +
+      '接手 T12 已处理提单页部分、接手 T13 已处理订单详情部分（逐条见 detail）。' +
       '选项：A 设计负责人指定同文件的其它帧；B 保留执行方按逻辑推导的最小状态（标「无设计来源」）；C 删除这些状态、控件不接线。建议：A；没有帧就 C。' +
       '决定前的做法：只保留能从 Figma 节点（帧本身、组件变体与组件属性）推出来的状态；推不出来的状态从 page.json 删除并在本项逐条列出；没有去向的控件按 P9 不绑定。' +
       '已决定：设计负责人授权按推荐执行（2026-09-30），没有指定其它帧，取 C。',
-    ref: 'content/pages/checkout/page.json',
+    ref: 'content/pages/order-detail/page.json',
     detail: orderPagesStatesDetail,
     digest: computeItemDigest({ detail: orderPagesStatesDetail }),
   },
@@ -338,5 +361,35 @@ export const PHASE_5: PendingItem[] = [
       '决定前的做法：保持 42，提单页 rules.md（SecondaryTemplate、CheckoutAddressDelivery）与对照表写明 2px 偏差。' +
       '已决定：设计负责人授权按推荐执行（2026-09-30），取 A。',
     ref: 'packages/blocks/src/templates/secondary/rules.md',
+  },
+  // 接手 T13：Q8、Q9 按 P7 登记；设计负责人已授权按推荐执行（2026-09-30），按 T13 补充裁定 1 直接以授权入账
+  {
+    id: 'component.orderTimelineOrphan',
+    phase: 5,
+    kind: 'component',
+    title: 'OrderTimeline（阶段 5 自创的时间轴楼层）按 D-2 重做订单详情后没有页面使用，是否保留（Q8）',
+    summary:
+      '现状：OrderTimeline 是阶段 5 自创的楼层，没有设计来源（ddds 与 Figma 订单详情帧 AJikPirZmrpaP59L6Gqhnn 25708:175995 都没有时间轴）；接手 T13 按帧重做订单详情页后，没有任何页面使用它。' +
+      '选项：A 删除楼层；B 保留为 draft 楼层，rules.md 写「无设计来源，当前没有页面使用」。建议：A（没有设计来源、没有使用者）。' +
+      '决定前的做法：保留，rules.md 写「无设计来源（阶段 5 自创），当前没有页面使用」。' +
+      '已决定：设计负责人授权按推荐执行（2026-09-30），取 A——已按 Q8 A 删除（删除范围见 detail）。',
+    ref: 'packages/blocks/src/contracts.ts',
+    detail: orderTimelineDetail,
+    digest: computeItemDigest({ detail: orderTimelineDetail }),
+  },
+  {
+    id: 'rules.epidemicContent',
+    phase: 5,
+    kind: 'rule',
+    title: '小哥面板与通知条里的防疫时期文案（Q9）',
+    summary:
+      '现状：两帧里有防疫时期的文案与结构：小哥面板的「骑手每日进行防疫检测」头部与「体温正常/核酸阴性/疫苗已接种/抗原阴性」检测标签（帧实例里 visible=false）、' +
+      '订单操作的「因特殊时期配送量大，暂时取消超时补偿，敬请谅解」、提单页通知条的「疫情期间订单激增…」（逐处见 detail）。' +
+      '选项：A 按帧 1:1；B 楼层保留这些结构（可选参数），页面 mock 换成当下的中性文案或不传；C 连结构一起删。建议：B。' +
+      '决定前的做法：按帧 1:1（D-2「按帧补齐」），示例与 mock 用帧里原文。' +
+      '已决定：设计负责人授权按推荐执行（2026-09-30），取 B；帧里本来隐藏的两块按 P8 不还原。',
+    ref: 'packages/blocks/src/order-rider-panel/rules.md',
+    detail: epidemicDetail,
+    digest: computeItemDigest({ detail: epidemicDetail }),
   },
 ]

@@ -1,0 +1,97 @@
+{
+  "order-rider-panel": {
+    "avatar-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·骑手头像尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176004;10204:53724（订单详情帧「小哥面板」里的「骑手默认头像」实例，组件 2922:18848）40×40，原值 40；尺寸阶梯没有 40"
+    },
+    "safety-bg": {
+      "$type": "color",
+      "$value": "#F2FFF4",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送头部与检测标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53704（「小哥面板」组件 10204:53878 母版的头部 Frame 42175）填充 #F2FFF4，原值 #F2FFF4；同值见检测标签 10204:53737。帧实例里这两块都是 visible=false，只在传入 safetyNote / checkTags 时画出（Q9 取 B，治理项 rules.epidemicContent）"
+    },
+    "safety-divider": {
+      "$type": "color",
+      "$value": "#B3E0B6",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送头部分隔线",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53720（「小哥面板」母版头部里「安心配送」后面的 0.5×10 竖线）填充 #B3E0B6，原值 #B3E0B6"
+    },
+    "safety-text": {
+      "$type": "color",
+      "$value": "#7DAD85",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送头部说明文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53721（「小哥面板」母版头部说明文字）填充 #7DAD85，原值 #7DAD85"
+    },
+    "safety-text-font": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送头部说明文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53721（「小哥面板」母版头部说明文字）13/18.2/400 PingFang SC，原值 13/18.2/400；行高按 G5 取 18（差 0.2）；语义层没有 13 号字样式"
+    },
+    "safety-badge-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送切图高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53707（「小哥面板」母版头部「安心配送切图」组）82×22，原值 22；宽度按切图比例自适应。切图 I25708-176004-10204-53707.png 由 T10 /v1/images 导出（scale 3）"
+    },
+    "check-dot": {
+      "$type": "color",
+      "$value": "#00BF30",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·检测标签勾选圆点色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I10204:53738;449:14370（「小哥面板」母版检测标签「Check 5」图标里 9×9 的圆）填充 #00BF30，原值 #00BF30；图标里的白色勾线（I10204:53738;449:14371）图标库没有、T10 没有导出切图，未还原"
+    },
+    "check-text": {
+      "$type": "color",
+      "$value": "#2FB157",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·检测标签文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53739（「小哥面板」母版检测标签文字）填充 #2FB157，原值 #2FB157；与 order-action-bar.tip-icon 等可归并，但由本楼层自己持有，不跨组件引用"
+    }
+  }
+}

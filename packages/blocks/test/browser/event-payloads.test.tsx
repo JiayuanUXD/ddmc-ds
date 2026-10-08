@@ -6,7 +6,7 @@
 // 3. 键盘（主会话追加）：同一目标聚焦后按 Enter（checkbox 按空格），断言同样的事件与载荷——目标必须真的能获得焦点。
 //
 // 后续任务要维护（计划 Task 4 Interfaces）：改动或新建楼层的任务必须把楼层加进 COVERED_BLOCKS，并给它的每个事件至少一条用例。
-// OrderTimeline 已决定删除（Q8），由接手 T13 删楼层时一并删掉这里的用例。
+// OrderTimeline 已按 Q8 A 删除（接手 T13），这里的用例一并删掉；原位置改成注释行，不挪动其它各行的行号。
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
@@ -38,7 +38,7 @@ export const COVERED_BLOCKS: readonly string[] = [
   'ProfileServiceGrid',
   'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建的三个楼层写在同一行，不挪动下面各行的行号
   'CheckoutPayBar',
-  'OrderTimeline',
+  'OrderStatusHeader', 'OrderRiderPanel', 'OrderRewardEntry', 'AdSlot', // 接手 T13：替换已删除的 OrderTimeline 这一行（OrderInfoRows 是纯展示、没有事件，不列入）
   'OrderActionBar',
   'OrderItem',
   'OrderItemCorridor',
@@ -119,9 +119,9 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'CheckoutPayBar', target: { role: 'button', name: '立即支付' }, event: 'payPress', payload: { amount: '88' } },
   // 接手 T12 新建的 PageNotice、CheckoutMemberCard、CheckoutPriceDetail 用例在文件末尾 t12Cases（不挪动下面各行的行号）
 
-  // OrderTimeline（变体 delivering：李师傅 13912345678）
-  { block: 'OrderTimeline', target: { role: 'button', name: '联系骑士' }, event: 'contactRider', payload: { phone: '13912345678' } },
-  { block: 'OrderTimeline', target: { role: 'button', name: '查看订单状态明细' }, event: 'statusDetailPress' },
+  // 接手 T13：原 OrderTimeline 的两条用例（contactRider、statusDetailPress）随楼层按 Q8 A 删除；
+  // 这三行改成注释，不挪动下面各条与各 describe 的行号（各 rules.md 按行号引用本文件）。
+  // 接手 T13 新建的 OrderStatusHeader、OrderRiderPanel、OrderRewardEntry、AdSlot 用例在文件末尾 t13Cases。
 
   // OrderActionBar（接手 T11 按 Figma 重做：按钮级事件、都没有载荷；pending-payment＝组件母版 10204:23480，delivering＝帧实例 25708:176003）
   { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: '更多' }, event: 'morePress' },
@@ -166,7 +166,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases()] // 接手 T7/T8/T12：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -274,5 +274,22 @@ function t12Cases(): PayloadCase[] {
     { block: 'PageNotice', variant: 'with-action', target: { role: 'button', name: '去续费' }, event: 'actionPress' },
     { block: 'CheckoutMemberCard', target: { role: 'checkbox', name: '勾选续费绿卡会员' }, event: 'checkChange', payload: { checked: false } },
     { block: 'CheckoutPriceDetail', target: { role: 'switch', name: '用通用余额抵扣' }, event: 'balanceChange', payload: { checked: false } },
+  ]
+}
+
+// 接手 T13：订单详情页按帧 25708:175995 新建的楼层与 PageNotice 新变体，同样放在文件末尾、不挪动上面的行号
+// - OrderStatusHeader 变体 default＝状态行 25708:175997（「配送中」「详细信息」）
+// - OrderRiderPanel 变体 default＝小哥面板帧实例 25708:176004（丁小咚，在线联系带角标 2）
+// - OrderRewardEntry 变体 default＝鱼塘 25708:176008；AdSlot 变体 default＝广告位 25708:176020（整卡一个按钮，按无障碍名称找）
+// - PageNotice 变体 white-button＝通知条 25708:176002（关闭在左、按钮「去开启」在右）
+function t13Cases(): PayloadCase[] {
+  return [
+    { block: 'OrderStatusHeader', target: { role: 'button', name: /详细信息/ }, event: 'detailPress' },
+    { block: 'OrderRiderPanel', target: { role: 'button', name: /在线联系/ }, event: 'chatPress' },
+    { block: 'OrderRiderPanel', target: { role: 'button', name: /拨打电话/ }, event: 'callPress' },
+    { block: 'OrderRewardEntry', target: { role: 'button', name: /叮咚鱼塘奖励/ }, event: 'press' },
+    { block: 'AdSlot', target: { role: 'button', name: '广告' }, event: 'press' },
+    { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '去开启' }, event: 'actionPress' },
+    { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '关闭通知' }, event: 'closePress' },
   ]
 }

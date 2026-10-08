@@ -1,5 +1,8 @@
 // 由 packages/tokens/scripts/build.ts 生成，请勿手改。
 export const vars = {
+  "adSlot": {
+    "height": "var(--ad-slot-height)"
+  },
   "addToCartBar": {
     "aiBadgeRadius": "var(--add-to-cart-bar-ai-badge-radius)",
     "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)",
@@ -413,8 +416,10 @@ export const vars = {
     "actionText": "var(--notice-bar-action-text)",
     "bgDark": "var(--notice-bar-bg-dark)",
     "closeIconInverse": "var(--notice-bar-close-icon-inverse)",
+    "closeIconMuted": "var(--notice-bar-close-icon-muted)",
     "minHeight": "var(--notice-bar-min-height)",
-    "text": "var(--notice-bar-text)"
+    "text": "var(--notice-bar-text)",
+    "whiteButtonText": "var(--notice-bar-white-button-text)"
   },
   "notification": {
     "bgDefault": "var(--notification-bg-default)",
@@ -431,6 +436,10 @@ export const vars = {
     "buttonBorder": "var(--order-action-bar-button-border)",
     "tipIcon": "var(--order-action-bar-tip-icon)"
   },
+  "orderInfoRows": {
+    "divider": "var(--order-info-rows-divider)",
+    "valueText": "var(--order-info-rows-value-text)"
+  },
   "orderItemCorridor": {
     "itemSize": "var(--order-item-corridor-item-size)",
     "moreShadow": "var(--order-item-corridor-more-shadow)",
@@ -442,6 +451,19 @@ export const vars = {
     "imageOverlay": "var(--order-item-image-overlay)",
     "imageSize": "var(--order-item-image-size)",
     "tipLabelBg": "var(--order-item-tip-label-bg)"
+  },
+  "orderRewardEntry": {
+    "iconSize": "var(--order-reward-entry-icon-size)"
+  },
+  "orderRiderPanel": {
+    "avatarSize": "var(--order-rider-panel-avatar-size)",
+    "checkDot": "var(--order-rider-panel-check-dot)",
+    "checkText": "var(--order-rider-panel-check-text)",
+    "safetyBadgeHeight": "var(--order-rider-panel-safety-badge-height)",
+    "safetyBg": "var(--order-rider-panel-safety-bg)",
+    "safetyDivider": "var(--order-rider-panel-safety-divider)",
+    "safetyText": "var(--order-rider-panel-safety-text)",
+    "safetyTextFont": "var(--order-rider-panel-safety-text-font)"
   },
   "priceEstimate": {
     "border": "var(--price-estimate-border)",
@@ -972,6 +994,9 @@ export const vars = {
 }
 
 export const values = {
+  "adSlot": {
+    "height": "75px"
+  },
   "addToCartBar": {
     "aiBadgeRadius": "7px",
     "aiBadgeText": {
@@ -1986,13 +2011,15 @@ export const values = {
     },
     "bgDark": "#3C3C3C",
     "closeIconInverse": "rgba(255,255,255,0.6)",
+    "closeIconMuted": "#999999",
     "minHeight": "40px",
     "text": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
       "lineHeight": "18px",
       "fontWeight": 400
-    }
+    },
+    "whiteButtonText": "#333333"
   },
   "notification": {
     "bgDefault": "rgba(255,255,255,0.8)",
@@ -2008,6 +2035,10 @@ export const values = {
   "orderActionBar": {
     "buttonBorder": "#CCCCCC",
     "tipIcon": "#2EB057"
+  },
+  "orderInfoRows": {
+    "divider": "#EEEEEE",
+    "valueText": "#333333"
   },
   "orderItemCorridor": {
     "itemSize": "54px",
@@ -2038,6 +2069,24 @@ export const values = {
         "position": 1
       }
     ]
+  },
+  "orderRewardEntry": {
+    "iconSize": "27px"
+  },
+  "orderRiderPanel": {
+    "avatarSize": "40px",
+    "checkDot": "#00BF30",
+    "checkText": "#2FB157",
+    "safetyBadgeHeight": "22px",
+    "safetyBg": "#F2FFF4",
+    "safetyDivider": "#B3E0B6",
+    "safetyText": "#7DAD85",
+    "safetyTextFont": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400
+    }
   },
   "priceEstimate": {
     "border": "#FFD6D6",
@@ -3874,6 +3923,9 @@ export const values = {
     }
   },
   "component": {
+    "adSlot": {
+      "height": "75px"
+    },
     "addToCartBar": {
       "aiBadgeRadius": "7px",
       "aiBadgeText": {
@@ -4411,13 +4463,15 @@ export const values = {
       },
       "bgDark": "#3C3C3C",
       "closeIconInverse": "rgba(255,255,255,0.6)",
+      "closeIconMuted": "#999999",
       "minHeight": "40px",
       "text": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
         "lineHeight": "18px",
         "fontWeight": 400
-      }
+      },
+      "whiteButtonText": "#333333"
     },
     "notification": {
       "bgDefault": "rgba(255,255,255,0.8)",
@@ -4428,6 +4482,10 @@ export const values = {
     "orderActionBar": {
       "buttonBorder": "#CCCCCC",
       "tipIcon": "#2EB057"
+    },
+    "orderInfoRows": {
+      "divider": "#EEEEEE",
+      "valueText": "#333333"
     },
     "orderItemCorridor": {
       "itemSize": "54px",
@@ -4458,6 +4516,24 @@ export const values = {
           "position": 1
         }
       ]
+    },
+    "orderRewardEntry": {
+      "iconSize": "27px"
+    },
+    "orderRiderPanel": {
+      "avatarSize": "40px",
+      "checkDot": "#00BF30",
+      "checkText": "#2FB157",
+      "safetyBadgeHeight": "22px",
+      "safetyBg": "#F2FFF4",
+      "safetyDivider": "#B3E0B6",
+      "safetyText": "#7DAD85",
+      "safetyTextFont": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      }
     },
     "priceEstimate": {
       "border": "#FFD6D6",

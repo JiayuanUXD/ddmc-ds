@@ -1156,7 +1156,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx 第 75-79 行，className 含 font-medium，行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例",
+      "$description": "阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx:75 className 含 font-medium，src/components/NoticeBar/NoticeBar.tsx:78 行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。接手 T13：出处改写成 src/…:行 格式（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·CTA 按钮文案",
@@ -1173,7 +1173,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx 第 61 行）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx:61）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。接手 T13：出处改写成 src/…:行 格式（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·文案",
@@ -1227,6 +1227,25 @@
           "provisional": true,
           "figmaPath": "order-item/tip-label-bg",
           "angle": 152.64
+        }
+      }
+    }
+  },
+  "order-rider-panel": {
+    "safety-text-font": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 10204:53721（「小哥面板」母版头部说明文字）13/18.2/400 PingFang SC，原值 13/18.2/400；行高按 G5 取 18（差 0.2）；语义层没有 13 号字样式",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·安心配送头部说明文字",
+          "provisional": true,
+          "figmaPath": "order-rider-panel/safety-text-font"
         }
       }
     }

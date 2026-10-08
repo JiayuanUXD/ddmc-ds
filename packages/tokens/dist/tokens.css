@@ -1,4 +1,5 @@
 :root {
+  --ad-slot-height: 75px;
   --add-to-cart-bar-ai-badge-radius: 7px;
   --add-to-cart-bar-ai-badge-text: 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --add-to-cart-bar-badge-text: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -315,8 +316,10 @@
   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-bg-dark: #3C3C3C;
   --notice-bar-close-icon-inverse: rgba(255,255,255,0.6);
+  --notice-bar-close-icon-muted: #999999;
   --notice-bar-min-height: 40px;
   --notice-bar-text: 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --notice-bar-white-button-text: #333333;
   --notification-bg-default: rgba(255,255,255,0.8);
   --notification-blur: 4px;
   --notification-tag-bg: #808080;
@@ -326,6 +329,8 @@
   --opacity-pressed: 0.7;
   --order-action-bar-button-border: #CCCCCC;
   --order-action-bar-tip-icon: #2EB057;
+  --order-info-rows-divider: #EEEEEE;
+  --order-info-rows-value-text: #333333;
   --order-item-corridor-item-size: 54px;
   --order-item-corridor-more-shadow: rgba(204, 204, 204, 0.6);
   --order-item-corridor-more-shadow-blur: 7px;
@@ -334,6 +339,15 @@
   --order-item-image-overlay: rgba(0, 0, 0, 0.03);
   --order-item-image-size: 75px;
   --order-item-tip-label-bg: linear-gradient(152.64deg, #FFF4E4 0%, #FCE8DB 100%);
+  --order-reward-entry-icon-size: 27px;
+  --order-rider-panel-avatar-size: 40px;
+  --order-rider-panel-check-dot: #00BF30;
+  --order-rider-panel-check-text: #2FB157;
+  --order-rider-panel-safety-badge-height: 22px;
+  --order-rider-panel-safety-bg: #F2FFF4;
+  --order-rider-panel-safety-divider: #B3E0B6;
+  --order-rider-panel-safety-text: #7DAD85;
+  --order-rider-panel-safety-text-font: 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --price-estimate-border: #FFD6D6;
   --price-estimate-header-bg: #FFF5F5;
   --price-text-tag-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;

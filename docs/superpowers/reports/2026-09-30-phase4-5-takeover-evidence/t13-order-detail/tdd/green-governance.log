@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  19:32:17
+   Duration  373ms (transform 153ms, setup 0ms, import 426ms, tests 17ms, environment 0ms)
+
+exit=0

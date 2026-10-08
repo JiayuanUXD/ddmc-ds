@@ -15,6 +15,10 @@ export const secondaryProps = z.object({
     description: '透传给内部 NavBar（原名 cartBadge，number）',
   }),
   showShare: z.boolean().optional().meta({ label: '显示分享入口' }),
+  showService: z.boolean().optional().meta({
+    label: '显示客服入口',
+    description: '透传给内部 NavBar 的 showService：右侧 Headphones 图标（Figma AJikPirZmrpaP59L6Gqhnn 订单详情标题栏 25708:176038 右侧 25708:176044）。接手 T13 新增；点了发 service 事件',
+  }),
   titleSize: z.enum(['medium', 'large']).optional().meta({
     label: '标题档位',
     description: '透传给内部 NavBar 的 titleSize：medium=16/18/500（默认）；large=18/22/600（Figma AJikPirZmrpaP59L6Gqhnn 提单页标题 25720:188904）。接手 T12 新增',
@@ -43,6 +47,7 @@ export const secondaryDef = templateDef({
     { name: 'back', label: '点击返回' },
     { name: 'cart', label: '点击购物车' },
     { name: 'share', label: '点击分享' },
+    { name: 'service', label: '点击客服', description: '只在 showService 为 true 时有这个图标；没有绑定时图标不可交互' },
   ] as const,
   variants: [
     { name: 'immersive', label: '沉浸式（商详主图场景，默认）', props: { header: 'immersive', showCart: true, showShare: true } },

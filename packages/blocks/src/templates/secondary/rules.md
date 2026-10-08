@@ -7,12 +7,12 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
-- (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；接手 T12 新增可选参数 `titleSize`（透传 NavBar）与 `headerBackdrop`（渐变页头），默认不变（主体提交号见本节末行）；
+- (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；接手 T12 新增可选参数 `titleSize`（透传 NavBar）与 `headerBackdrop`（渐变页头），默认不变；接手 T13 新增可选参数 `showService`（透传 NavBar 的客服图标）与事件 `service`（没有载荷），默认不变（主体提交号见本节末行）；
 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/page-engine/templates/二级页.tsx`。接手 T12 的渐变页头按 Figma `AJikPirZmrpaP59L6Gqhnn` 提单页帧 `25720:188895` 还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:45` 起 2 条（背景层 196 高、渐变、在内容区里随内容滚动；标题 18/22/600 白、返回箭头白、内容从标题栏下方开始），组件值 2 个 `secondary-template.*`（`packages/tokens/test/provenance.test.ts` 守着）；
 - (c) 示例：契约变体 4 个（immersive、standard、none、immersive-backdrop），示例 5 个（`secondary.demos.tsx:87`、`:94`、`:99`、`:104`、`:110`）：多一个 default，内容与 immersive 相同（`:92`–`:93` 的注释）；
 - (d) 测试：点击——无（`packages/blocks/test/blocks.test.tsx:247` 只断言未绑定时返回按钮不可交互）；键盘测试：无；
 - 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试；
-- 接手 T12 主体提交：`f1718a6`。
+- 接手 T12 主体提交：`f1718a6`；接手 T13 主体提交：`PENDING`（`showService`/`service`，事件清单的断言在 `packages/blocks/test/blocks.test.tsx:73`，真实订单详情页标题栏右侧有客服图标——`packages/page/test/browser/order-detail-page.test.tsx:65`）。
 
 ## 什么时候用
 
@@ -36,6 +36,7 @@
 | `showShare` | `boolean`（可选） | — | 透传给内部 `NavBar` |
 | `titleSize` | `'medium' \| 'large'`（可选） | `'medium'` | 透传给内部 `NavBar`：large=18/22/600（`nav-bar.title-large`，提单页标题 `25720:188904`）。接手 T12 |
 | `headerBackdrop` | `boolean`（可选） | — | 只在 `header: 'immersive'` 时生效：渐变页头，见下面的决策。接手 T12 |
+| `showService` | `boolean`（可选） | — | 透传给内部 `NavBar`：右侧客服图标（订单详情标题栏 `25708:176044`），点了发 `service`。接手 T13 |
 
 **`header`（头部样式，互斥）：**
 

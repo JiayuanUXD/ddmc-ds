@@ -149,3 +149,6 @@ type _ToastOnClose = Expect<Equal<CallbackParams<ToastProps['onClose']>, []>>
 // 函数而不是"事件通知"，因此不落进 CONVENTIONS.md §1/§2 的回调载荷/命名约定（该文件已注明这类
 // 命名例外），这里不做 payload 形状断言。
 type _InfiniteScrollLoadMoreIsFunction = Expect<Equal<InfiniteScrollProps['loadMore'] extends () => Promise<void> ? true : false, true>>
+
+// 接手 T13：NavBar 右侧客服图标（订单详情帧 25708:176044）——回调没有载荷
+type _NavBarOnServicePress = Expect<Equal<CallbackParams<NavBarProps['onServicePress']>, []>>

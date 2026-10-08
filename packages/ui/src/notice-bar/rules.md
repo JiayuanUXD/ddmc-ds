@@ -33,6 +33,7 @@ ddds 的 `NoticeBar类型` 有五种：一般/重要/绿卡/红包/倒计时。`
 | 需要用户注意的重要提示 | `important`（浅黄底，警示色字） |
 | 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） |
 | 页面内容列里的白色通知（提单页「通知条」） | `white`（白底品牌绿字，接手 T12） |
+| 页面内容列里带按钮的白色通知（订单详情「通知条」，关闭在左、按钮在右） | `white-button`（接手 T13） |
 
 ## 决策：`white` 类型按 Figma 通知条 10139:52293（接手 T12）
 
@@ -44,6 +45,10 @@ Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139
 测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾
 「NoticeBar type="white"」（计算样式）；示例 `white` 与截图基准 `notice-bar-white-chromium-darwin.png`。
 同时给关闭图标与 CTA 按钮显式写 `text-center`（交接 §5.5：以 `<button>` 渲染、里面有块级后代的按钮要显式写对齐），视觉不变。
+
+## 决策：`white-button` 类型按 Figma 通知条 10079:54927（接手 T13）
+
+Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white-button"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾「NoticeBar type="white-button"」；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述的 ddds 出处改写成 `src/components/NoticeBar/NoticeBar.tsx:行`（取值不变）。
 
 ## 关键 Props
 

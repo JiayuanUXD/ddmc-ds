@@ -76,8 +76,16 @@ import { checkoutMemberCardBlock } from './checkout-member-card/index.js'
 import { demos as checkoutMemberCardDemos } from './checkout-member-card/checkout-member-card.demos.js'
 import { checkoutPriceDetailBlock } from './checkout-price-detail/index.js'
 import { demos as checkoutPriceDetailDemos } from './checkout-price-detail/checkout-price-detail.demos.js'
-import { orderTimelineBlock } from './order-timeline/index.js'
-import { demos as orderTimelineDemos } from './order-timeline/order-timeline.demos.js'
+import { orderStatusHeaderBlock } from './order-status-header/index.js'
+import { demos as orderStatusHeaderDemos } from './order-status-header/order-status-header.demos.js'
+import { orderRiderPanelBlock } from './order-rider-panel/index.js'
+import { demos as orderRiderPanelDemos } from './order-rider-panel/order-rider-panel.demos.js'
+import { orderInfoRowsBlock } from './order-info-rows/index.js'
+import { demos as orderInfoRowsDemos } from './order-info-rows/order-info-rows.demos.js'
+import { orderRewardEntryBlock } from './order-reward-entry/index.js'
+import { demos as orderRewardEntryDemos } from './order-reward-entry/order-reward-entry.demos.js'
+import { adSlotBlock } from './ad-slot/index.js'
+import { demos as adSlotDemos } from './ad-slot/ad-slot.demos.js'
 import { orderActionBarBlock } from './order-action-bar/index.js'
 import { demos as orderActionBarDemos } from './order-action-bar/order-action-bar.demos.js'
 import { orderItemBlock } from './order-item/index.js'
@@ -123,7 +131,11 @@ export {
   pageNoticeBlock,
   checkoutMemberCardBlock,
   checkoutPriceDetailBlock,
-  orderTimelineBlock,
+  orderStatusHeaderBlock,
+  orderRiderPanelBlock,
+  orderInfoRowsBlock,
+  orderRewardEntryBlock,
+  adSlotBlock,
   orderActionBarBlock,
   orderItemBlock,
   orderItemCorridorBlock,
@@ -176,7 +188,11 @@ export const blocks: Record<string, Block<any>> = {
   PageNotice: pageNoticeBlock,
   CheckoutMemberCard: checkoutMemberCardBlock,
   CheckoutPriceDetail: checkoutPriceDetailBlock,
-  OrderTimeline: orderTimelineBlock,
+  OrderStatusHeader: orderStatusHeaderBlock,
+  OrderRiderPanel: orderRiderPanelBlock,
+  OrderInfoRows: orderInfoRowsBlock,
+  OrderRewardEntry: orderRewardEntryBlock,
+  AdSlot: adSlotBlock,
   OrderActionBar: orderActionBarBlock,
   OrderItem: orderItemBlock,
   OrderItemCorridor: orderItemCorridorBlock,
@@ -226,7 +242,11 @@ export const demos: Record<string, Demo[]> = {
   PageNotice: pageNoticeDemos,
   CheckoutMemberCard: checkoutMemberCardDemos,
   CheckoutPriceDetail: checkoutPriceDetailDemos,
-  OrderTimeline: orderTimelineDemos,
+  OrderStatusHeader: orderStatusHeaderDemos,
+  OrderRiderPanel: orderRiderPanelDemos,
+  OrderInfoRows: orderInfoRowsDemos,
+  OrderRewardEntry: orderRewardEntryDemos,
+  AdSlot: adSlotDemos,
   OrderActionBar: orderActionBarDemos,
   OrderItem: orderItemDemos,
   OrderItemCorridor: orderItemCorridorDemos,

@@ -1,11 +1,11 @@
 // P9 / 评审 C4 第 6 条：页面里不许有「只弹 toast」的事件绑定——做不到的交互不要用 toast 冒充成功。
-// NOT_YET_FIXED 是随修复缩短的名单：名单里的页面必须「仍然」有违规（防止修好了忘记删名单），
-// 名单外的页面必须一条都没有。T13 删完最后一项后，删掉这个常量与第一个分支。
+// 接手 T4 建立时带一份随修复缩短的名单 NOT_YET_FIXED（名单里的页面必须「仍然」有违规），接手 T13 修完最后一个页面 order-detail 后
+// 名单已空，按计划删掉常量与名单分支：现在所有页面都必须一条都没有。
 //
 // 「只弹 toast」＝某个事件绑定的动作全部是 toast（没有 set/increment/toggle/openOverlay/closeOverlay/setState/navigate
 // 这类真实动作）。扫描范围：页面骨架的 on、各插槽楼层的 on、每个浮层的骨架与浮层插槽楼层的 on。
 // 接手 T4 建立时各页面的违规条数（按下面的 toastOnlyBindings 数真实页面配置）：home 0；cart 8、category 5、product-detail 3、
-// profile 3、checkout 7、order-detail 6，分别由名单里写的任务修。接手 T7 修完 cart、category、product-detail，已从名单删除。
+// profile 3、checkout 7、order-detail 6。接手 T7 修完 cart、category、product-detail，T9 修完 profile，T12 修完 checkout，T13 修完 order-detail。
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,8 +13,6 @@ import { describe, expect, it } from 'vitest'
 import type { Action, BlockEntry, PageConfig } from '../src/schema.js'
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
-
-const NOT_YET_FIXED: Record<string, string> = { 'order-detail': 'T13' } // 接手 T9 修完 profile、接手 T12 修完 checkout，已从名单删除
 
 function toastOnlyBindings(config: PageConfig): string[] {
   const out: string[] = []
@@ -47,21 +45,10 @@ describe('页面事件绑定：不许只弹 toast 冒充成功（P9、评审 C4 
     expect(PAGE_IDS).toEqual(expect.arrayContaining(['home', 'product-detail', 'category', 'cart', 'profile', 'checkout', 'order-detail']))
   })
 
-  it('NOT_YET_FIXED 里的页面都真实存在', () => {
-    expect(Object.keys(NOT_YET_FIXED).filter((id) => !PAGE_IDS.includes(id))).toEqual([])
-  })
-
   for (const id of PAGE_IDS) {
-    const owner = NOT_YET_FIXED[id]
-    if (owner) {
-      it(`${id}：还在待修名单里（接手 ${owner} 负责修），所以必须仍然有只弹 toast 的绑定——修完就把它从 NOT_YET_FIXED 删掉`, () => {
-        expect(toastOnlyBindings(loadPage(id)).length).toBeGreaterThan(0)
-      })
-    } else {
-      it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
-        expect(toastOnlyBindings(loadPage(id))).toEqual([])
-      })
-    }
+    it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
+      expect(toastOnlyBindings(loadPage(id))).toEqual([])
+    })
   }
 })
 

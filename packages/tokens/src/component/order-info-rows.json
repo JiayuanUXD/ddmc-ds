@@ -1,0 +1,26 @@
+{
+  "order-info-rows": {
+    "divider": {
+      "$type": "color",
+      "$value": "#EEEEEE",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "预约时间与地址·行分隔线",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25708:176006（订单详情帧「预约时间/收货地址」第一行「列表」实例，组件 10204:54355）下边线 0.5 #EEEEEE 内侧（sw=0/0/0.5/0），原值 #EEEEEE；与 stepper.cell-border（#EBEBEB，ΔE2000 0.64）可归并，但由本楼层自己持有，不跨组件引用"
+    },
+    "value-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "预约时间与地址·内容文字色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176006;3981:58511（「预约时间」行的内容「主信息」）填充 #333333，原值 #333333；同值见 I25708:176007;3981:58511（收货地址）。语义层没有这个灰，由本楼层自己持有"
+    }
+  }
+}

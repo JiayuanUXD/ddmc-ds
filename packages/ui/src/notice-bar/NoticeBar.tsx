@@ -6,10 +6,11 @@ import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { noticeBarMeta } from './notice-bar.meta.js'
 
-export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white'
+export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white' | 'white-button'
 
 export interface NoticeBarProps {
-  /** 类型：general=深色底白字（默认），important=浅黄底警示色字，green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12） */
+  /** 类型：general=深色底白字（默认），important=浅黄底警示色字，green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12），
+   * white-button=白底深灰字、关闭在左、右侧渐变按钮（Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13） */
   type?: NoticeBarType
   /** 文案：单行展示，超出宽度用省略号截断 */
   text: string
@@ -49,6 +50,9 @@ const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   // 接手 T12：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，以提单页帧实例 25720:188906 为准：
   // 底 #FFFFFF（实例覆盖；母版是 #FFFFFF@0.9 + 背景模糊 4）、Notice 16 描边 #00B740、文字 #00B740、关闭 16 描边 #808080
   white: { bg: vars.color.bg.card, text: vars.color.text.brand, closeIcon: vars.color.text.tertiary },
+  // 接手 T13：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 25708:176002 为准：
+  // 底 #FFFFFF、文字 #333333（I25708:176002;4566:38493 → notice-bar.white-button-text）、关闭 16 描边 #999999（I25708:176002;4566:38500;1041:23656 → notice-bar.close-icon-muted）
+  'white-button': { bg: vars.color.bg.card, text: vars.noticeBar.whiteButtonText, closeIcon: vars.noticeBar.closeIconMuted },
 }
 
 const rowStyle: CSSProperties = {
@@ -66,6 +70,27 @@ const whiteRowStyle: CSSProperties = {
   borderRadius: vars.radius.card,
   padding: vars.space['9'],
   gap: vars.space['9'],
+}
+
+// 接手 T13：white-button 类型的版式按帧实例 25708:176002——r=12（radius.card）、内边距 6/9（25708:176002 pad 6/9/6/9）、左组与按钮之间 9
+// （I25708:176002;4566:38492 gap 9）、关闭与文字之间 3（I25708:176002;4566:38506 gap 3）、文字 14/16/400（type-standard-14）；高 6 + 24 + 6 = 36。
+// 按钮「去开启」（I25708:176002;4566:38494，组件 5303:190815 Medium Primary）：高 24、r=100（radius.full）、渐变 #24D64E→#2DBA59（gradient.brand）、
+// 左右内边距 9（3175:13729 pad 5/9）、文字 12/14/400 白（3175:13732，type-standard-12）。
+const whiteButtonRowStyle: CSSProperties = {
+  borderRadius: vars.radius.card,
+  paddingTop: vars.space['6'],
+  paddingBottom: vars.space['6'],
+  paddingLeft: vars.space['9'],
+  paddingRight: vars.space['9'],
+  gap: vars.space['9'],
+}
+
+const gradientPillStyle: CSSProperties = {
+  backgroundImage: vars.gradient.brand,
+  color: vars.color.text.inverse,
+  height: vars.size['24'],
+  paddingLeft: vars.space['9'],
+  paddingRight: vars.space['9'],
 }
 
 const markers = componentMarkers(noticeBarMeta)
@@ -102,6 +127,41 @@ export function NoticeBar({
 }: NoticeBarProps) {
   const style = TYPE_STYLE[type]
   const imageSize = type === 'green-card' ? vars.size['30'] : vars.size['18']
+
+  if (type === 'white-button') {
+    return (
+      <div
+        {...markers}
+        role="status"
+        className={['flex w-full items-center', className].filter(Boolean).join(' ')}
+        style={{ ...whiteButtonRowStyle, backgroundColor: style.bg, color: style.text }}
+      >
+        {/* 左组不加 overflow-hidden：关闭图标的 hit-area-min-s 热区要往左探出左组（文字自己截断） */}
+        <span className="flex min-w-0 flex-1 items-center" style={{ gap: vars.space['3'] }}>
+          {closable && (
+            // 关闭在最左：热区只往左扩（hit-area-min-s，右缘钉在图标右缘），不盖住右边的文字
+            <OptionalPressable
+              aria-label={closeAriaLabel}
+              onPress={onClose}
+              className="hit-area-min-s relative inline-flex shrink-0 items-center justify-center text-center"
+              style={{ color: style.closeIcon }}
+            >
+              <Icon name="Close" size={16} />
+            </OptionalPressable>
+          )}
+          <span className="type-standard-14 min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{text}</span>
+        </span>
+
+        {actionText != null && (
+          <OptionalPressable onPress={onActionPress} className="hit-area-min-y relative inline-flex shrink-0 items-center justify-center text-center">
+            <span className="type-standard-12 inline-flex items-center justify-center whitespace-nowrap rounded-full" style={gradientPillStyle}>
+              {actionText}
+            </span>
+          </OptionalPressable>
+        )}
+      </div>
+    )
+  }
 
   if (type === 'white') {
     return (

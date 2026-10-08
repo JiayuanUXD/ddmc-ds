@@ -1,0 +1,15 @@
+{
+  "ad-slot": {
+    "height": {
+      "$type": "dimension",
+      "$value": "75px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "广告位·高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25708:176020（订单详情帧「广告位」实例，组件 10079:53892）372×75，原值 75（组件母版 357×90，以帧实例为准）；尺寸阶梯没有 75。广告图按 object-fit: cover 铺满这个高度"
+    }
+  }
+}

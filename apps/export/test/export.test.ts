@@ -301,7 +301,7 @@ describe.each([
   { id: 'cart', block: 'CartItemGroup' },
   { id: 'profile', block: 'ProfileHeader' },
   { id: 'checkout', block: 'CheckoutAddressDelivery' },
-  { id: 'order-detail', block: 'OrderTimeline' },
+  { id: 'order-detail', block: 'OrderRiderPanel' }, // 接手 T13：OrderTimeline 按 Q8 A 删除，改查订单详情帧里的小哥面板
 ])('导出 $id（单文件 HTML）', ({ id, block }) => {
   let outDir: string
   let fileUrl: string
