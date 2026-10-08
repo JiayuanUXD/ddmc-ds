@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (96 tests | 1 failed | 95 skipped) 235ms
+     × order-item：default 234ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > order-item：default
+Error: [2mexpect([22m[31melement[39m[2m).[22mtoMatchScreenshot[2m()[22m
+
+Screenshot does not match the stored reference.
+Expected image dimensions to be 390×719px, but received 390×701px.
+
+Reference screenshot:
+  [32m/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/test/browser/__screenshots__/blocks.test.tsx/order-item-default-chromium-darwin.png[39m
+
+Actual screenshot:
+  [31m/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks/.vitest-attachments/test/browser/blocks.test.tsx/order-item-default-actual-chromium-darwin.png[39m
+
+ ❯ test/browser/blocks.test.tsx:68:45
+     66|         await ensurePriceFontLoaded()
+     67|         await ensureImagesLoaded()
+     68|         await expect.element(screen.locator).toMatchScreenshot(`${keba…
+       |                                             ^
+     69|       })
+     70|     }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/blocks.test.tsx:68:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 95 skipped (96)
+   Start at  17:14:48
+   Duration  1.80s (transform 0ms, setup 115ms, import 989ms, tests 235ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/blocks.test.tsx -t 'order-item：default'
+exit=1
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 95 skipped (96)
+   Start at  17:15:01
+   Duration  1.99s (transform 0ms, setup 138ms, import 858ms, tests 242ms, environment 0ms)
+
+exit=0

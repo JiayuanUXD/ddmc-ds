@@ -1,0 +1,297 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens
+
+ ❯ test/provenance.test.ts (56 tests | 14 failed) 8ms
+     × order-item.card-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 2ms
+     × order-item.cart-button-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item.cart-button-text-line-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item.image-overlay：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item.image-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item.image-size：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.card-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.item-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.item-size：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.more-area-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.more-area-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.more-overlay-gradient：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.temperature-tag-bg：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+     × order-item-corridor.temperature-tag-text-line-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.card-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma DDMC APP UI Kits「商品卡片」(component 10204:25180) 的 designedWidth=372；与一/二级页 390 容器内边距（左右各 9）后剩余宽度一致: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.cart-button-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：订单卡底部「加购物车」按钮的椭圆圆角 100px，与订单操作栏按钮共用同一圆角: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.cart-button-text-line-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：按钮文字 lineHeight:18，与订单操作栏按钮文字行高一致: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.image-overlay：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：ddds 「商品卡片」component 10204:25180 内「叠加色」矩形（rgba(0,0,0,0.03)），用于让退色产品照不出戏，色板没有对应值: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.image-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：ddds 「商品卡片」component 10204:25180 内商品图 9px 圆角，不是全局 radius-9，是 Figma 切图半径: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item.image-size：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：ddds 「商品卡片」component 10204:25180 内商品图 75×75，比 CartItemGroup 的 72 多 3px，是 Figma 专属值: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.card-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma DDMC APP UI Kits「甬道商卡」(component 4470:134365) 的 designedWidth=372: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.item-radius：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma 「甬道商卡」商品图 9px 圆角，与 OrderItem 共享: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.item-size：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma DDMC APP UI Kits「甬道商卡」商品图 54×54，比 OrderItem 的 75×75 更小: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.more-area-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma 「甬道商卡」右侧「共 N 件」覆盖区高与商品图一致 54px: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.more-area-width：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma 「甬道商卡」右侧「共 N 件」覆盖区 77.11px 取整到 78: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.more-overlay-gradient：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：Figma 「甬道商卡」用 SVG「透明渐变」(component 4299:128902) 实现的「共 N 件」白渐变，本路由用 CSS 渐变等价还原（horizontal 90°）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.temperature-tag-bg：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：温层标签「冰鲜/常温/冷冻」黑底半透明 rgba(0,0,0,0.6)，色板没有对应值: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > order-item-corridor.temperature-tag-text-line-height：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行
+AssertionError: 描述：温层标签 10px 字配 12px 行高，与 type-standard-10 一致: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:28:106
+     26|       it(`${entry.path}：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…
+     27|         const d = entry.description ?? ''
+     28|         expect(DDDS_LINE.test(d) || FIGMA_NODE.test(d) || DERIVED.test…
+       |                                                                                                          ^
+     29|         if (d.includes('ddds')) expect(DDDS_LINE.test(d), `提到 ddds 却没有…
+     30|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 42 passed (56)
+   Start at  16:58:46
+   Duration  146ms (transform 19ms, setup 0ms, import 56ms, tests 8ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/provenance.test.ts
+exit=1

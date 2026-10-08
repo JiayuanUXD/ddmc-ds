@@ -123,28 +123,28 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'OrderTimeline', target: { role: 'button', name: '联系骑士' }, event: 'contactRider', payload: { phone: '13912345678' } },
   { block: 'OrderTimeline', target: { role: 'button', name: '查看订单状态明细' }, event: 'statusDetailPress' },
 
-  // OrderActionBar（「更多」只在 pending-sort、in-transit 出现；每个状态的按钮组不同）
-  { block: 'OrderActionBar', variant: 'in-transit', target: { role: 'button', name: '更多' }, event: 'morePress', payload: { state: 'in-transit' } },
-  { block: 'OrderActionBar', variant: 'pending-sort', target: { role: 'button', name: '更多' }, event: 'morePress', payload: { state: 'pending-sort' } },
-  { block: 'OrderActionBar', variant: 'in-transit', target: { role: 'button', name: '催单' }, event: 'buttonPress', payload: { state: 'in-transit', action: '催单' } },
-  { block: 'OrderActionBar', variant: 'pending-sort', target: { role: 'button', name: '追单' }, event: 'buttonPress', payload: { state: 'pending-sort', action: '追加商品' } },
-  { block: 'OrderActionBar', variant: 'pending-pay', target: { role: 'button', name: '立即支付' }, event: 'buttonPress', payload: { state: 'pending-pay', action: 'pay' } },
+  // OrderActionBar（接手 T11 按 Figma 重做：按钮级事件、都没有载荷；pending-payment＝组件母版 10204:23480，delivering＝帧实例 25708:176003）
+  { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: '更多' }, event: 'morePress' },
+  { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: '再来一单' }, event: 'reorderPress' },
+  { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: '分享' }, event: 'sharePress' },
+  { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: '催单' }, event: 'urgePress' },
+  { block: 'OrderActionBar', variant: 'delivering', target: { role: 'button', name: /^超时补偿/ }, event: 'compensationPress' },
+  { block: 'OrderActionBar', variant: 'delivering-add-items', target: { role: 'button', name: '追加商品' }, event: 'addItemsPress' },
+  { block: 'OrderActionBar', variant: 'pending-payment', target: { role: 'button', name: '修改订单信息' }, event: 'modifyPress' },
+  { block: 'OrderActionBar', variant: 'pending-payment', target: { role: 'button', name: /^去支付/ }, event: 'payPress' },
+  // OrderItem（接手 T11：变体 default 第一件 oi1；with-refund 只有一件商品，「申请退款」「加购物车」的名称才唯一）
+  { block: 'OrderItem', target: { role: 'button', name: '查看恒都原切谷饲牛肉块 300g' }, event: 'itemPress', payload: { id: 'oi1' } },
+  { block: 'OrderItem', variant: 'with-refund', target: { role: 'button', name: '申请退款' }, event: 'refundPress', payload: { id: 'oi1' } },
+  { block: 'OrderItem', variant: 'with-refund', target: { role: 'button', name: '加购物车' }, event: 'addToCartPress', payload: { id: 'oi1' } },
+  { block: 'OrderItem', target: { role: 'button', name: '还有1种商品' }, event: 'morePress' },
 
-  // OrderItem（变体 default：两件商品，各有一个「加购物车」）
-  {
-    block: 'OrderItem',
-    props: { items: variantList('OrderItem', 'default', 'items').slice(0, 1) },
-    target: { role: 'button', name: '加购物车' },
-    event: 'addToCart',
-    payload: { id: 'oi1' },
-  },
-  { block: 'OrderItem', target: { role: 'button', name: '查看崇明生态草莓 500g 精装盒' }, event: 'itemPress', payload: { id: 'oi1' } },
-
-  // OrderItemCorridor（变体 default：4 件商品）
-  { block: 'OrderItemCorridor', target: { role: 'button', name: '送达时间' }, event: 'titlePress' },
-  { block: 'OrderItemCorridor', target: { role: 'button', name: '尽快送达（预计 18:30）' }, event: 'deliveryPress' },
-  { block: 'OrderItemCorridor', target: { role: 'button', name: '查看崇明生态草莓' }, event: 'itemPress', payload: { id: 'c1' } },
-  { block: 'OrderItemCorridor', target: { role: 'button', name: '共 4 件' }, event: 'morePress', payload: { count: 4 } },
+  // OrderItemCorridor（接手 T11：变体 default＝帧实例 25720:188929；标题「送达时间」不是控件，titlePress 已删除）
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '尽快送达（预计18:30）' }, event: 'deliveryPress' },
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '查看元气森林气泡水' }, event: 'itemPress', payload: { id: 'c1' } },
+  { block: 'OrderItemCorridor', target: { role: 'button', name: '共10件' }, event: 'morePress' },
+  // 接手 T11：以上三个订单楼层的用例写满原来的 22 行（第 126–147 行），不挪动下面各条与各 describe 的行号——
+  // 各 rules.md 按行号引用本文件（「真实点击」:221、「键盘触发」:231 等）；
+  // OrderActionBar 的 8 个事件、OrderItem 的 4 个事件、OrderItemCorridor 的 3 个事件各一条，完整性由下面「完整性」一组核对。
 
   // 以下是修复轮 1（评审 I-1）补的六个楼层，接在末尾，不挪动上面各条的行号
   // ProductGallery（变体 default：锚点「图片」选中、「视频」未选中，有养护手册）

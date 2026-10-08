@@ -25,6 +25,12 @@ describe('阶段 5 固定项（接手 T3）', () => {
   it('包含设计负责人已决定的 7 项与 T3 登记的 4 项', () => {
     expect(PHASE_5.map((i) => i.id)).toEqual(expect.arrayContaining([...DECIDED, ...Q_ITEMS]))
   })
+  // 接手 T11：Q6（三份订单楼层 rules.md 按 Figma 重做后是否确认）按 P7 登记为待确认项，由主会话在评审通过后按授权入账
+  it('包含接手 T11 登记的 rules.orderBlocksRulesDraft（Q6），说明点名三个订单楼层的 rules.md', () => {
+    const item = PHASE_5.find((i) => i.id === 'rules.orderBlocksRulesDraft')
+    expect(item, '缺 rules.orderBlocksRulesDraft').toBeTruthy()
+    for (const name of ['OrderActionBar', 'OrderItem', 'OrderItemCorridor']) expect(item!.summary).toContain(name)
+  })
   it('已决定项的说明引用了决定原文出处', () => {
     for (const id of DECIDED) expect(PHASE_5.find((i) => i.id === id)!.summary).toMatch(/2026-09-30/)
   })

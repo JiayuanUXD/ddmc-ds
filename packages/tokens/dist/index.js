@@ -401,27 +401,19 @@ export const vars = {
     "pressed": "var(--opacity-pressed)"
   },
   "orderActionBar": {
-    "buttonTextLineHeight": "var(--order-action-bar-button-text-line-height)",
-    "secondaryBorder": "var(--order-action-bar-secondary-border)",
-    "secondaryRadius": "var(--order-action-bar-secondary-radius)"
+    "buttonBorder": "var(--order-action-bar-button-border)"
   },
   "orderItemCorridor": {
-    "cardWidth": "var(--order-item-corridor-card-width)",
-    "itemRadius": "var(--order-item-corridor-item-radius)",
     "itemSize": "var(--order-item-corridor-item-size)",
-    "moreAreaHeight": "var(--order-item-corridor-more-area-height)",
-    "moreAreaWidth": "var(--order-item-corridor-more-area-width)",
-    "moreOverlayGradient": "var(--order-item-corridor-more-overlay-gradient)",
-    "temperatureTagBg": "var(--order-item-corridor-temperature-tag-bg)",
-    "temperatureTagTextLineHeight": "var(--order-item-corridor-temperature-tag-text-line-height)"
+    "moreShadow": "var(--order-item-corridor-more-shadow)",
+    "moreShadowBlur": "var(--order-item-corridor-more-shadow-blur)",
+    "temperatureTagGradient": "var(--order-item-corridor-temperature-tag-gradient)"
   },
   "orderItem": {
-    "cardWidth": "var(--order-item-card-width)",
-    "cartButtonRadius": "var(--order-item-cart-button-radius)",
-    "cartButtonTextLineHeight": "var(--order-item-cart-button-text-line-height)",
+    "feeRowPaddingY": "var(--order-item-fee-row-padding-y)",
     "imageOverlay": "var(--order-item-image-overlay)",
-    "imageRadius": "var(--order-item-image-radius)",
-    "imageSize": "var(--order-item-image-size)"
+    "imageSize": "var(--order-item-image-size)",
+    "tipLabelBg": "var(--order-item-tip-label-bg)"
   },
   "priceEstimate": {
     "border": "var(--price-estimate-border)",
@@ -1925,40 +1917,37 @@ export const values = {
     "pressed": 0.7
   },
   "orderActionBar": {
-    "buttonTextLineHeight": "18px",
-    "secondaryBorder": "#CCCCCC",
-    "secondaryRadius": "100px"
+    "buttonBorder": "#CCCCCC"
   },
   "orderItemCorridor": {
-    "cardWidth": "372px",
-    "itemRadius": "9px",
     "itemSize": "54px",
-    "moreAreaHeight": "54px",
-    "moreAreaWidth": "78px",
-    "moreOverlayGradient": [
+    "moreShadow": "rgba(204, 204, 204, 0.6)",
+    "moreShadowBlur": "14px",
+    "temperatureTagGradient": [
       {
-        "color": "rgba(255, 255, 255, 0)",
+        "color": "#3F72F2",
         "position": 0
       },
       {
-        "color": "rgba(255, 255, 255, 1)",
-        "position": 0.47
-      },
-      {
-        "color": "rgba(255, 255, 255, 1)",
+        "color": "#265BE1",
         "position": 1
       }
-    ],
-    "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
-    "temperatureTagTextLineHeight": "12px"
+    ]
   },
   "orderItem": {
-    "cardWidth": "372px",
-    "cartButtonRadius": "100px",
-    "cartButtonTextLineHeight": "18px",
+    "feeRowPaddingY": "7.5px",
     "imageOverlay": "rgba(0, 0, 0, 0.03)",
-    "imageRadius": "9px",
-    "imageSize": "75px"
+    "imageSize": "75px",
+    "tipLabelBg": [
+      {
+        "color": "#FFF4E4",
+        "position": 0
+      },
+      {
+        "color": "#FCE8DB",
+        "position": 1
+      }
+    ]
   },
   "priceEstimate": {
     "border": "#FFD6D6",
@@ -4277,40 +4266,37 @@ export const values = {
       "tagBgImportant": "#FFE9EA"
     },
     "orderActionBar": {
-      "buttonTextLineHeight": "18px",
-      "secondaryBorder": "#CCCCCC",
-      "secondaryRadius": "100px"
+      "buttonBorder": "#CCCCCC"
     },
     "orderItemCorridor": {
-      "cardWidth": "372px",
-      "itemRadius": "9px",
       "itemSize": "54px",
-      "moreAreaHeight": "54px",
-      "moreAreaWidth": "78px",
-      "moreOverlayGradient": [
+      "moreShadow": "rgba(204, 204, 204, 0.6)",
+      "moreShadowBlur": "14px",
+      "temperatureTagGradient": [
         {
-          "color": "rgba(255, 255, 255, 0)",
+          "color": "#3F72F2",
           "position": 0
         },
         {
-          "color": "rgba(255, 255, 255, 1)",
-          "position": 0.47
-        },
-        {
-          "color": "rgba(255, 255, 255, 1)",
+          "color": "#265BE1",
           "position": 1
         }
-      ],
-      "temperatureTagBg": "rgba(0, 0, 0, 0.6)",
-      "temperatureTagTextLineHeight": "12px"
+      ]
     },
     "orderItem": {
-      "cardWidth": "372px",
-      "cartButtonRadius": "100px",
-      "cartButtonTextLineHeight": "18px",
+      "feeRowPaddingY": "7.5px",
       "imageOverlay": "rgba(0, 0, 0, 0.03)",
-      "imageRadius": "9px",
-      "imageSize": "75px"
+      "imageSize": "75px",
+      "tipLabelBg": [
+        {
+          "color": "#FFF4E4",
+          "position": 0
+        },
+        {
+          "color": "#FCE8DB",
+          "position": 1
+        }
+      ]
     },
     "priceEstimate": {
       "border": "#FFD6D6",

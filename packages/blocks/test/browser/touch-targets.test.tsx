@@ -132,25 +132,8 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
         '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
     },
   ],
-  OrderActionBar: [
-    {
-      // 接手 T4：原因按实情改写——OrderActionBar 没有 ddds 对应物（原注释与原因写「与 ddds 一致」不实）。
-      // 设计负责人授权按推荐执行（Q3）：订单楼层的例外暂保留，由接手 T11 按 Figma 重做后重新评估。
-      match: '*',
-      allowMisses: 2,
-      reason:
-        '操作按钮高 30（Figma 订单操作实例 25708:176003 的 Button/_Button Large 80×30），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。OrderActionBar 没有 ddds 对应物，原写『Figma 与 ddds 一致』不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 rules.touchTargetExceptions）',
-    },
-  ],
-  OrderItemCorridor: [
-    {
-      // 「送达时间」/「尽快送达」右箭头按钮本身 16 高，Figma 设计；上方紧挨着标题行顶部、下方是商品泳道
-      // （54 高），热区上下扩展 44 后必然挤入两者。允许 2 个探针落在兄弟元素上。
-      match: '*',
-      allowMisses: 2,
-      reason: '顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56',
-    },
-  ],
+  // 接手 T11（Q3 订单部分）：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后，全部目标的 5 个探针都落在自己身上，两条例外删除
+  // （同步 tools/governance/src/seeds-phase5.ts 的 TOUCH_TARGET_EXCEPTIONS 与治理项 rules.touchTargetExceptions）。
   IngredientNutrition: [
     { match: '*', axis: 'both', reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束' },
   ],
@@ -331,7 +314,7 @@ describe('楼层触控热区：每个可交互目标的真实命中盒都够大�
 })
 
 // 接手 T4 修复轮 1（评审 M-4）：例外按楼层生效、不分变体——CheckoutAddressDelivery 那条（allowMisses 2）只有未填地址（empty-address）
-// 需要，却同样放宽了 default 变体的地址行；OrderActionBar 的 '*' 也盖住了扩到 44×44 的「更多」。例外表不改（改表要同步治理种子并重新
+// 需要，却同样放宽了 default 变体的地址行；OrderActionBar 的 '*' 也盖住了扩到 44×44 的「更多」（接手 T11 已删除该例外）。例外表不改（改表要同步治理种子并重新
 // 入账），改由下面几条把两份 rules.md 写的保证钉住：这些目标挂着 hit-area-*，5 个探针都在视口内，而且一个都不落在别处。
 // 视口取参考机型（layout.screen），与 rules.md 里写的实测一致。
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
@@ -355,8 +338,9 @@ describe('例外放宽不到的目标：5 个探针都落在自己身上（接�
     expect(await missesOf('CheckoutAddressDelivery', 'default', '选择收货地址')).toEqual([])
   })
 
-  for (const variant of ['pending-sort', 'in-transit']) {
-    it(`OrderActionBar／${variant}：「更多」（hit-area-min，44×44）的探针没有一个落在别处（'*' 例外用不着放宽它）`, async () => {
+  // 接手 T11：OrderActionBar 的例外已删除，全部目标本来就由上面的主循环按 0 个落在别处检查；这里继续钉住「更多」（帧里只有 28×16 的文字，§5 第 1 条）
+  for (const variant of ['pending-payment', 'delivering']) {
+    it(`OrderActionBar／${variant}：「更多」（hit-area-min，44×44）的探针没有一个落在别处`, async () => {
       expect(await missesOf('OrderActionBar', variant, '更多')).toEqual([])
     })
   }

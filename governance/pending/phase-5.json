@@ -1,4 +1,13 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "rules.orderBlocksRulesDraft",
+      "phase": 5,
+      "kind": "rule",
+      "title": "三份订单楼层 rules.md 按 Figma 重做后是否确认（Q6）",
+      "summary": "现状：设计负责人 2026-09-30 决定（复验收报告 §1.1）三份订单楼层 rules.md 恢复为草稿、按 Figma 重做后再确认。接手 T11 按 Figma AJikPirZmrpaP59L6Gqhnn 的节点（取数依据 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md）重做了 OrderActionBar（订单操作 10204:23480，帧实例 25708:176003）、OrderItem（商品信息 25708:176021，商品卡片 10204:25180）、OrderItemCorridor（甬道商卡 4470:134365，帧实例 25720:188929），三份 rules.md 按新实现整篇改写，开头标「草稿，待设计负责人确认」。要确认的取舍：① 按钮样式以帧里的实例为准（灰描边黑字），不用库母版的实心绿 / 绿描边（库文件 An7YbG0EWIpL2ha3r1Wd0B 3036:23570、3036:23594）；② OrderActionBar 的 state 只保留有出处的待支付（组件母版默认）与配送中（帧实例），待分拣、已送达等其余状态没有设计来源，按 Q7 取 C 删除；③ 帧里不是控件的「送达时间」标题不再可点（删除 titlePress），按钮拆成按钮级事件、枚举改英文键；④ 图标库没有 Right 4，用同形的 Right 2（向右）与 Down 2（向下）代替；⑤ 温层标签字体 FZLanTingYuanS-B-GB 9/10.37 按 PingFang 9/10（type-standard-9）还原。选项：确认；提出修改（逐条指出要改的地方）。建议：确认（T11 评审通过后）。决定前的做法：三份 rules.md 开头标「草稿，待设计负责人确认」；确认后由主会话按授权入账并把标注改为「已确认」。",
+      "ref": "packages/blocks/src/order-action-bar/rules.md"
+    }
+  ]
 }

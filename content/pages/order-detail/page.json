@@ -52,10 +52,10 @@
         },
         "on": {
           "morePress": [
-            { "action": "toast", "text": "打开更多菜单" }
-          ],
-          "buttonPress": [
-            { "action": "toast", "text": "操作按钮已按下" }
+            {
+              "action": "toast",
+              "text": "打开更多菜单"
+            }
           ]
         }
       },
@@ -66,8 +66,11 @@
           "$mock": "order-detail.items"
         },
         "on": {
-          "addToCart": [
-            { "action": "toast", "text": "已加入购物车" }
+          "addToCartPress": [
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
           ],
           "itemPress": [
             {
@@ -102,17 +105,6 @@
     ]
   },
   "states": {
-    "completed": {
-      "label": "已送达完成态",
-      "patch": {
-        "orderTimeline": {
-          "$mock": "order-detail.timelineCompleted"
-        },
-        "orderActionBar": {
-          "$mock": "order-detail.actionBarCompleted"
-        }
-      }
-    },
     "pending-pay": {
       "label": "待支付态",
       "patch": {

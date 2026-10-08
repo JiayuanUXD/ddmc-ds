@@ -28,4 +28,4 @@
 - 地址行、配送时段行在有事件绑定时渲染成 `<button>`，都显式写 `text-left`：整行文字靠左，长地址换行后第二行不再居中（交接 §5.5，接手 T4；守卫 `packages/blocks/test/browser/card-buttons.test.tsx`）。
 - 地址行挂 `hit-area-min-y`（接手 T4 加）：有地址时行高 54，本来就超过 44；未填地址（`empty-address`）时只有 24 高，纵向扩到 44。配送时段行挂 `hit-area-min`。
 - 未填地址时两行的中心距只有 41px，两个 44px 热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上。触控热区守卫（`packages/blocks/test/browser/touch-targets.test.tsx`）为此登记了例外 `TOUCH_EXCEPTIONS.CheckoutAddressDelivery`（允许 2 个探针落在别处，CONVENTIONS §8.3），治理项 `rules.touchTargetExceptions` 已按设计负责人授权入账；提单页按 Figma 帧重做时（接手 T12）重新评估。
-- 例外按楼层登记、不分变体，`allowMisses: 2` 也作用在 default 变体上；但有地址时地址行不需要它：5 个探针都落在自己身上、0 个落在别处——由测试钉住：`packages/blocks/test/browser/touch-targets.test.tsx:354`（default 变体「选择收货地址」，参考机型视口；接手 T4 修复轮 1，评审 M-4）。例外表本身没改（改表要同步治理种子并重新入账）。
+- 例外按楼层登记、不分变体，`allowMisses: 2` 也作用在 default 变体上；但有地址时地址行不需要它：5 个探针都落在自己身上、0 个落在别处——由测试钉住：`packages/blocks/test/browser/touch-targets.test.tsx:337`（default 变体「选择收货地址」，参考机型视口；接手 T4 修复轮 1，评审 M-4）。例外表本身没改（改表要同步治理种子并重新入账）。

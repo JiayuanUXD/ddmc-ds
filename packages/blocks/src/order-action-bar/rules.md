@@ -1,107 +1,88 @@
 # 订单详情操作栏（OrderActionBar）使用规则
 
-> 草稿（2026-09-30）：依据本目录的契约 `order-action-bar.contract.ts`、实现 `index.tsx`、示例 `order-action-bar.demos.tsx`，以及页面配置 `content/pages/order-detail/page.json`（及其引用的 `content/mocks/order-detail.json`）整理；设计意图参考提交 `f330ac0` 与修复波记录 `docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md` §4.8，其余出处就地注明。只写这些来源能核实的内容，待设计负责人 / Antigravity 确认。
+> 草稿（按 Figma 节点重做后改写，待设计负责人确认——设计负责人 2026-09-30 决定：三份 rules.md 恢复为草稿，按 Figma 重做后再确认；治理项 `rules.orderBlocksRulesDraft`）。
 >
-> 视觉源：Figma DDMC APP UI Kits「订单操作」（component `10204:23480`），所在页面为订单详情_配送中（节点 `25708:175995`）。
+> 视觉源：Figma `AJikPirZmrpaP59L6Gqhnn`（DDMC APP UI Kits）「订单操作」组件 `10204:23480`（单个组件，不是组件集；母版默认就是待支付）与订单详情_配送中帧 `25708:175995` 里的实例 `25708:176003`（配送中）。取数依据：`docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md` §2.1、§6。
 
 ## 组件状态：draft
 
-当前状态说明与转正缺口（依 P3-R25）：
-- 契约 `status` 为 `draft`。提交 `f330ac0` 与修复波记录 §4.8 没有写明定为 draft 的理由，以下只列对照 P3-R25 四条、在仓库里能核实的现状；
-- 视觉证据：按 Figma 实测（节点见开头），3 个示例各有一张截图基准；仓库里没有本楼层的逐项对照表（`docs/handoff/2026-09-28-antigravity-handoff.md` §5.4 把这张表作为判定 stable 的依据）；
-- 示例：契约的 3 个变体都有同名示例；
-- 测试（接手 T4 更新）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:127`–`:131`（`morePress` 在 in-transit、pending-sort 各一条，载荷 `{ state }`；`buttonPress` 在 in-transit「催单」→ `action: '催单'`、pending-sort「追单」→ `action: '追加商品'`、pending-pay「立即支付」→ `action: 'pay'`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）与触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`）都遍历全部变体，另有交接 §5.5 的卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）；截图基准每个示例一张（见「触控热区」）；
-- 契约文字与实现有出入：`state` 的中文名写「决定按钮组与标题文案」，实际标题文案全部由 `statusTitle` 传入；`buttonPress` 的说明列了 payPress / cancelPress 等并不存在的事件名；摘要写「已分拣」，变体名是「待分拣」。本文以实现与变体为准；
-- 设计变量：用到的 3 个组件值 `order-action-bar.*` 都带 `provisional`，按 P3-R25 这是独立维度，不影响组件状态；
-- 转为 stable 的条件：P3-R25 四条同时满足——API 符合 `packages/ui/CONVENTIONS.md`、视觉对照有证据、示例覆盖全部变体与状态、有点击和键盘测试。
+按 P3-R25 四条逐条列事实（接手 T11 按 Figma 节点整篇改写；只写仓库里能核实的内容）：
+- (a) API：符合。参数 `state`（`pendingPayment` | `delivering`）、`statusTitle`、`tip`、`compensationLabel`、`statusNote`、`payCountdown`、`showAddItems`；8 个按钮级事件都没有载荷（`morePress`、`compensationPress`、`sharePress`、`modifyPress`、`payPress`、`reorderPress`、`urgePress`、`addItemsPress`）。原来的 `buttonPress { state, action }`（`action` 有中文值「追加商品」「催单」）、`morePress { state }` 与 `pending-pay`/`pending-sort`/`in-transit` 三个状态删除（接手 T11，提交 `T11-COMMIT`）；
+- (b) 视觉证据：按 Figma 节点逐项还原，计算样式断言 `packages/blocks/test/browser/order-blocks.test.tsx:54` 起（390 与 375 两种容器下左右都留 9）、`:73` 起 5 条（描边按钮、实心「去支付」、标题与说明文字、追加商品胶囊与切图、每个状态的按钮文案），用例名写节点 id。组件值只有 `order-action-bar.button-border`（由 color.neutral.200 推导，`packages/tokens/test/provenance.test.ts` 守着出处格式）。全局对照表由接手 T14 重做；
+- (c) 示例：契约变体 3 个（`pending-payment`、`delivering`、`delivering-add-items`），示例 3 个同名、props 相同；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:127`–`:134`（8 个事件各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`）两组逐条执行；「事件全部未绑定时不渲染可交互控件」守卫（`packages/blocks/test/blocks.test.tsx`）、触控热区探针（`packages/blocks/test/browser/touch-targets.test.tsx`，全部变体，不再有例外）与卡片按钮守卫（`packages/blocks/test/browser/card-buttons.test.tsx`）都遍历全部变体；
+- 转为 stable 的条件：设计负责人确认本文件（`rules.orderBlocksRulesDraft`）；全局对照表重做（接手 T14）。
 
 ## 什么时候用
 
-订单详情页（`order-detail`）中部的一张卡片：上面一行订单状态摘要（可再带一行灰色说明），下面是这个状态下的操作按钮。放在 `content` 插槽；订单详情页里接在履约时间轴 `OrderTimeline` 之后、订单商品 `OrderItem` 之前。
+订单详情页（`order-detail`）上方的状态与操作卡片：一行状态标题，可带提示条、「超时补偿」与灰色说明；下面左边「更多」、右边这个状态的操作按钮。放在 `content` 插槽，一个页面一个实例；订单状态不同时用页面状态的 `patch` 换整份 props。
 
-上方的 `OrderTimeline` 展示订单主状态与履约节点，本楼层只负责一行摘要和操作按钮。订单详情页里只有一个实例，订单状态不同时用页面状态的 `patch` 换它的 props（见「变体选择」「示例」）。
+只有两种状态有设计来源：`pendingPayment`（待支付，「订单操作」组件母版的默认内容）与 `delivering`（配送中，订单详情帧里的实例）。待分拣、已送达、已取消等状态在 Figma 里没有设计，按设计负责人授权（Q7 取 C）不做，契约里也没有这些值。
 
 ## 变体选择
 
-`state` 决定右侧按钮组和按钮行左侧显示什么。契约的 3 个变体与示例同名：
-
-| `state` | 变体 / 示例 | 按钮行左侧 | 右侧按钮（从左到右） |
+| `state` | 变体 / 示例 | 右侧按钮（从左到右） | 出处 |
 |------|------|------|------|
-| `pending-pay` | 待支付 | `totalAmount` 有值时显示「¥ + 金额」；不显示「更多」 | 取消订单（次要）、立即支付（主要） |
-| `pending-sort` | 待分拣 | 「更多」 | 再来一单（主要）、分享（主要）、追单（次要） |
-| `in-transit` | 配送中 | 「更多」 | 再来一单（主要）、分享（主要）、催单（次要） |
+| `pendingPayment` | `pending-payment` | 分享、修改订单信息、去支付 + `payCountdown`（唯一的实心按钮） | 组件母版 `10204:23451`/`23453`/`23454` |
+| `delivering` | `delivering`、`delivering-add-items` | 再来一单、分享、催单 | 帧实例 `I25708:176003;10204:23451`/`23453`/`23454` |
 
-- 主要按钮是品牌绿底、反白字；次要按钮是白底、灰色细描边、品牌绿字（见「结构与设计变量」）。
-- `state` 只管按钮行；`statusTitle`、`statusNote` 不会随 `state` 自动变化，要和 `state` 一起传对应的文案。
-- 按钮的文案、个数、顺序都写死在实现里（按 `state` 查表），契约没有能改按钮的参数。
-- 契约只有这三种状态。订单详情页的「已送达完成态」（`states.completed`）没有单独的状态值：它换成 `order-detail.actionBarCompleted`，其中 `state` 仍是 `in-transit`、`statusTitle` 是「已送达」，所以按钮仍是「再来一单 / 分享 / 催单」这一组。
-- `pending-sort` 只出现在契约变体和示例里，现有页面配置没有用到。
+- `showAddItems: true` 在按钮组最后加「追加商品」胶囊（Figma 布尔属性 `Show 追单按钮#25929:2`，两份状态里默认都隐藏），对应变体 `delivering-add-items`。
+- `state` 只决定按钮组；`statusTitle`、`tip`、`compensationLabel`、`statusNote` 要和 `state` 一起传。母版的待支付有提示条（「支付后尽快送达时间将更新，早支付早送达」），帧里的配送中把提示条隐藏了。
+- 按钮样式按帧里的实例做（D-2）：库母版（库文件 `An7YbG0EWIpL2ha3r1Wd0B`，Primary `3036:23570` 实心绿、Secondary `3036:23594` 绿描边）在帧实例里被覆盖成灰描边黑字（`I25708:176003;10204:23451;3036:23571`、`I25708:176003;10204:23454;3036:23595`）。只有母版待支付的「去支付」（`10204:23454`）是实心渐变白字。
 
 ## Props 与期望的 mock 路径
 
-订单详情页用 `content/mocks/order-detail.json` 里的三份数据，都是整份作为 props（`{ "$mock": "order-detail.<键>" }`）：`actionBar`（默认，`in-transit`）、`actionBarPendingPay`（页面状态 `pending-pay` 用）、`actionBarCompleted`（页面状态 `completed` 用，`state` 仍是 `in-transit`）。下表的 mock 路径以默认的 `actionBar` 为例。
+订单详情页用 `content/mocks/order-detail.json` 的两份数据，整份作为 props：`actionBar`（默认，`delivering`）、`actionBarPendingPay`（页面状态 `pending-pay`）。
 
 | Prop | 类型 | mock 路径 | 说明 |
 |------|------|------|------|
-| `state` | `'pending-pay' \| 'pending-sort' \| 'in-transit'`（必填） | `order-detail.actionBar.state` | 见「变体选择」 |
-| `statusTitle` | `string`（必填） | `order-detail.actionBar.statusTitle` | 顶部状态摘要，如「尽快送达（预计 16:30 前）」「等待支付（剩余 14:32 自动取消）」 |
-| `statusNote` | `string`（可选） | `order-detail.actionBar.statusNote` | 摘要下面一行灰色说明，如「因特殊时期配送量大，暂时取消超时补偿，敬请谅解」；不传不显示 |
-| `totalAmount` | `string`（可选） | `order-detail.actionBarPendingPay.totalAmount` | 只在 `pending-pay` 显示，位于按钮行左侧；不带 ¥（楼层自己渲染 ¥），如 `"89.50"` |
+| `state` | `'pendingPayment' \| 'delivering'`（必填） | `order-detail.actionBar.state` | 见「变体选择」 |
+| `statusTitle` | `string`（必填） | `order-detail.actionBar.statusTitle` | 16/18/500，如「尽快送达（预计16:30前）」 |
+| `tip` | `string`（可选） | `order-detail.actionBarPendingPay.tip` | 灰底提示条，左侧绿色 Notice 图标 |
+| `compensationLabel` | `string`（可选） | `order-detail.actionBar.compensationLabel` | 「超时补偿」+ 问号图标，可点（`compensationPress`） |
+| `statusNote` | `string`（可选） | `order-detail.actionBar.statusNote` | 14/16/400 #808080 |
+| `payCountdown` | `string`（可选） | `order-detail.actionBarPendingPay.payCountdown` | 只在 `pendingPayment`，拼在「去支付」后面，如 `02:03` |
+| `showAddItems` | `boolean`（可选） | — | 显示「追加商品」胶囊 |
 
 ## 事件
 
-| 事件 | 载荷 | 说明 |
-|------|------|------|
-| `morePress` | `{ state }` | 点「更多」（只有 `pending-sort`、`in-transit` 显示）。楼层只发出事件，不自带菜单；订单详情页绑的是 toast「打开更多菜单」 |
-| `buttonPress` | `{ state, action }` | 点右侧任一操作按钮；`action` 见下表 |
+| 事件 | 载荷 | 控件 | 出现在 |
+|------|------|------|------|
+| `morePress` | 无 | 「更多」 | 两个状态 |
+| `compensationPress` | 无 | 「超时补偿」 | 传了 `compensationLabel` 时 |
+| `sharePress` | 无 | 分享 | 两个状态 |
+| `modifyPress` | 无 | 修改订单信息 | `pendingPayment` |
+| `payPress` | 无 | 去支付 | `pendingPayment` |
+| `reorderPress` | 无 | 再来一单 | `delivering` |
+| `urgePress` | 无 | 催单 | `delivering` |
+| `addItemsPress` | 无 | 追加商品 | `showAddItems` 为 true 时 |
 
-按钮与 `action` 的对应（实现里按 `state` 查的按钮表）：
-
-| 按钮 | `action` |
-|------|------|
-| 立即支付 | `pay` |
-| 取消订单 | `cancel` |
-| 再来一单 | `reorder` |
-| 分享 | `share` |
-| 追单 | `追加商品` |
-| 催单 | `催单` |
-
-- 「追单」按钮发出的 `action` 是 `追加商品`，载荷的取值里没有 `追单`。
-- 本楼层只有这两个事件。`buttonPress` 的契约说明里提到的 payPress、cancelPress、reorderPress、sharePress 不是事件名，写进页面配置的 `on` 会被 `pnpm check:pages` 报 `E_EVENT_UNKNOWN`。
-- 所有操作按钮共用 `buttonPress`：给它绑定的动作，点哪个按钮都会执行（订单详情页目前绑的是同一条 toast「操作按钮已按下」）。页面动作没有按载荷分支的写法；需要记下点的是哪个按钮时，可以在 `set` 动作的 `value` 里用 `{ "$event": "action" }` 取载荷字段（见 `docs/guides/page-config.mdx`「四种引用」）。
-- 没有绑定动作的事件，对应控件渲染成不可交互元素（`ctx.handler` 返回 `undefined`，交给 `OptionalPressable`）：外观照常，但不能点、不能聚焦。
+没有绑定的事件，对应控件渲染成不可交互的 `<span>`（外观不变，不能点、不能聚焦）。页面绑定建议（P9）：「更多」菜单、超时补偿说明、分享、催单的去向在两帧里都没有设计，没有真实去向时不要绑定，也不要只弹 toast 冒充成功；「去支付」「再来一单」能落到真实动作或 `navigate` 时再绑。
 
 ## 结构与设计变量
 
-- 白底圆角卡片（`bg-card rounded-card`），四周内边距 `space.15`，摘要区与按钮行之间 `space.15`；宽度随容器，不固定。
-- 摘要：`statusTitle` 用 `type-header-16 text-primary`；`statusNote` 用 `type-standard-14 text-secondary`，两行间隔 `space.6`。
-- 按钮行两端对齐：左边是「更多」（`type-standard-14 text-primary`）或金额（「¥」用 `type-standard-12 text-secondary`，数字用 `type-header-20 text-primary`），右边是按钮组，按钮间隔 `space.6`。
-- 按钮：高 `size.30`，左右内边距 `space.12`，文字 `type-standard-14`、行高 `order-action-bar.button-text-line-height`（18px），圆角 `order-action-bar.secondary-radius`（100px，主次按钮共用）。主要按钮 `color.bg.brand` 底、`text-inverse` 字；次要按钮 `color.bg.card` 底、`size.0-5` 宽的 `order-action-bar.secondary-border`（#CCCCCC）描边、`text-brand` 字。
-- 3 个组件值见 `packages/tokens/src/component/order-action-bar.json`，都带 `provisional`。
+- 外包 div 负责页面边距：左右与上方 `space.page.gutter`（9，两帧内容容器 `25708:175996` pad 9、gap 9）；卡片宽度随容器，不写死。
+- 卡片：白底、`radius.card`（12）、内边距与上下两部分间距 `space.15`（`10204:23480`）。上半纵向间距 `space.6`：标题 `type-header-16 text-primary`（`10204:23440`）→ 提示条（地址距离提示「无法送货上门」`5702:192114`：`bg-page`、`radius.9`、上下 `space.9` 左 `space.6`、间距 `space.6`；Notice 16 的描边 #2FB157 复用 `faq.answer-tag-bg`，ΔE2000 0.32；文字 `type-standard-12 text-primary`）→「超时补偿」`type-standard-14 text-primary` + Question circle 16，间距 `space.3`（`10204:23442`）→ 说明 `type-standard-14 text-tertiary`（`10204:23446`）。
+- 下半两端对齐：「更多」`type-standard-14 text-primary`（`10204:23448`），按钮组间距 `space.6`（`10204:23449`）。
+- 按钮（`order-button.tsx`，OrderItem 共用）：高 `size.30`、`radius.full`、左右 `space.12`、`type-standard-14 text-primary`；描边是 0.5px 内侧描边，用 `inset` box-shadow 画（颜色 `order-action-bar.button-border`），不用 CSS border——Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，热区 `::before` 只盖 padding box，左右会各缺 1px。实心「去支付」：`gradient.brand` 底、`text-inverse`。
+- 追加商品胶囊（`25929:24272`）：高 `size.30`、`radius.20`、左 `space.3` 右 `space.9`、间距 `space.1`；渐变 #24D74E→#2EBA5A 与 `gradient.brand` 两个色标 ΔE2000 0.25、0.15，复用 `gradient.brand`；左侧商品切图（`25929:24274`）与右上「免配送费」角标（`25929:24295`）是 T10 导出的切图，放在 `assets/`，位置写在 `assets/layers.ts`（百分比 inset）。
 
 ## 常见误用
 
-- 给 `state` 写三种之外的值（如 `completed`）→ 不符合契约，`pnpm check:pages` 报 `E_PROPS`，页面上这个楼层不渲染；已送达的现有写法见「变体选择」
-- 只换 `state`、不换 `statusTitle`/`statusNote` → 摘要还是原来的文案
-- `totalAmount` 带「¥」→ 会显示两个 ¥；在 `pending-pay` 以外的状态传了也不显示
-- 在 `on` 里写 `payPress`、`cancelPress` 这类名字 → 不是本楼层的事件，按钮统一走 `buttonPress`
-- 放进 `footer` 插槽 → 契约 `slots` 只有 `content`，页面引擎报 `E_BLOCK_SLOT`
+- 写 `pending-pay`、`in-transit`、`completed` 等旧状态值 → 不符合契约，`pnpm check:pages` 报 `E_PROPS`；只有 `pendingPayment`、`delivering`
+- 在 `on` 里写 `buttonPress` → 已删除，按钮各有自己的事件
+- 只换 `state` 不换文案 → 标题、说明还是原来的
+- 给没有去向的按钮绑只弹 toast 的动作（P9）→ 不绑定，按钮会渲染成不可点
+- 放进 `footer` 插槽 → 契约 `slots` 只有 `content`
 
 ## 示例
 
-文档站的 3 个示例与契约变体同名：`pending-pay`（待支付，带金额）、`pending-sort`（待分拣，带补充说明）、`in-transit`（配送中，带补充说明），每个都有截图基准。
-
-订单详情页切到待支付的写法（`content/pages/order-detail/page.json` 的 `states`，与它引用的 `content/mocks/order-detail.json` 里的数据）：
+订单详情页切到待支付（`content/pages/order-detail/page.json` 的 `states` 与 `content/mocks/order-detail.json`）：
 
 ```json
 {
   "states": {
-    "pending-pay": {
-      "label": "待支付态",
-      "patch": {
-        "orderActionBar": { "$mock": "order-detail.actionBarPendingPay" }
-      }
-    }
+    "pending-pay": { "label": "待支付态", "patch": { "orderActionBar": { "$mock": "order-detail.actionBarPendingPay" } } }
   }
 }
 ```
@@ -109,26 +90,18 @@
 ```json
 {
   "actionBarPendingPay": {
-    "state": "pending-pay",
-    "statusTitle": "等待支付（剩余 14:32 自动取消）",
-    "totalAmount": "89.50"
+    "state": "pendingPayment",
+    "statusTitle": "逾期未支付订单将自动取消",
+    "tip": "支付后尽快送达时间将更新，早支付早送达",
+    "compensationLabel": "超时补偿",
+    "statusNote": "因特殊时期配送量大，暂时取消超时补偿，敬请谅解",
+    "payCountdown": "02:03"
   }
 }
 ```
 
-```tsx
-import { blocks, demoBlockContext } from '@ddmc-ds/blocks'
-
-blocks.OrderActionBar.render(
-  { state: 'in-transit', statusTitle: '尽快送达（预计 16:30 前）', statusNote: '因特殊时期配送量大，暂时取消超时补偿，敬请谅解' },
-  demoBlockContext('order-action-bar-1'),
-)
-```
-
 ## 触控热区
 
-操作按钮挂 `hit-area-min-y`：纵向扩到 44px，横向保持自身宽度。按钮视觉高 30px，宽度都在 44px 以上（实测最窄的「分享」约 52px）。
-
-「更多」挂 `hit-area-min`（接手 T4 由 `hit-area-min-y` 改过来）：视觉约 28×16，四周对称扩到 44×44——它在按钮行最左边，左侧是卡片内边距、上方是摘要与按钮行之间 `space.15` 的空白，扩出去不会压到别的目标，探针 5 个都落在自己身上——由测试钉住：`packages/blocks/test/browser/touch-targets.test.tsx:359`（pending-sort、in-transit 各一条，参考机型视口；下面的楼层例外 `'*'` 允许每个目标最多 2 个探针落在别处，这两条断言「更多」一个都不落在别处；接手 T4 修复轮 1，评审 M-4）。改之前它只在 `pending-sort`、`in-transit` 出现、热区 28×44 宽度不足，而触控探针当时只渲染第一个变体 `pending-pay`，一直没量到；接手 T4 让探针遍历全部变体后才暴露。
-
-触控热区守卫（`packages/blocks/test/browser/touch-targets.test.tsx`，遍历全部 3 个变体）给本楼层登记了例外 `TOUCH_EXCEPTIONS.OrderActionBar`：所有目标每 5 个探针里允许最多 2 个没落在自己身上。原因（接手 T4 按实情改写）：操作按钮高 30（Figma 订单操作实例 `25708:176003` 的 Button/_Button Large 80×30），`hit-area-min-y` 扩到 44 后顶/底探针落在状态标题行或相邻按钮上；本楼层没有 ddds 对应物，原来写的「Figma 与 ddds 一致」不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 `rules.touchTargetExceptions`）。
+- 按钮（30 高）、「超时补偿」（16 高）、追加商品胶囊（30 高）挂 `hit-area-min-y`，纵向扩到 44、横向保持自身宽度；按钮之间间距 6，横向不重叠。
+- 「更多」只有 28×16 的文字（`10204:23448`），挂 `hit-area-min`，四周扩到 44×44；左边是卡片内边距 15，上下是两部分之间的 15 与卡片内边距 15，不压到别的目标——由 `packages/blocks/test/browser/touch-targets.test.tsx:343`（`pending-payment`、`delivering`）钉住 5 个探针都落在自身。
+- 触控热区守卫遍历全部 3 个变体，本楼层不再登记例外：原来的 `'*'`（允许 2 个探针落在别处）是描边按钮用 CSS border 造成的（见「结构与设计变量」），接手 T11 改用内侧 box-shadow 后删除（治理项 `rules.touchTargetExceptions`，Q3 订单部分）。

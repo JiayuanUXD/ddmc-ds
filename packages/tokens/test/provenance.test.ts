@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest'
 import { loadTokenManifest } from '../src/manifest.js'
 
-export const CHECKED_GROUPS = ['primary-template', 'profile-header', 'profile-order-belt', 'profile-ad-row', 'profile-service-grid'] // 接手 T9 加「我的」页四组（ProfileBenefitBar 全部复用已有变量，没有组件值）
+// 接手 T9 加「我的」页四组（ProfileBenefitBar 全部复用已有变量，没有组件值）；接手 T11 加三个订单楼层组
+export const CHECKED_GROUPS = ['primary-template', 'profile-header', 'profile-order-belt', 'profile-ad-row', 'profile-service-grid', 'order-action-bar', 'order-item', 'order-item-corridor']
 
 const DDDS_LINE = /src\/[^\s，。；（）()]+\.(?:tsx|ts|md|json|css):\d+/
 const FIGMA_NODE = /Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B)[^。]*?\b\d+:\d+\b/

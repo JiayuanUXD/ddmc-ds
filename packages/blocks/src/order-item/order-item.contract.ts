@@ -2,76 +2,129 @@ import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-/** 订单商品列表项（来自 Figma DDMC APP UI Kits「商品卡片」component 10204:25180）。
+/** 订单详情「商品信息」模块（接手 T11，按 Figma AJikPirZmrpaP59L6Gqhnn「商品信息」25708:176021 与「商品卡片」组件 10204:25180 重做）。
  *
- * 阶段 4–5 修复波 §4.4：从 CartItemGroup 解耦出来的「订单专用商品项」——
- * 区别是订单列表只读、不需要勾选与数量步进器，但底部多了按钮行（通常是「加购物车」）。
- *
- * 注意与 CartItemGroup 的视觉差异：
- * - 没有左侧勾选框；
- * - 商品图固定 75×75，9px 圆角，加 0.03 黑色叠加（让退色产品照不出戏）；
- * - 下方是按钮行（加购物车按钮，30 高、Primary 绿色或 Secondary 描边）；
- * - 整张卡用 0.5px 下边线（#E6E6E6 = --color-border-default）与下方相邻卡片分隔。 */
+ * 一个实例渲染整个模块：若干张商品卡片（帧实例 25708:176022…176027）→ 可选的「还有 N 种商品」行（25708:176028）→ 可选的费用行
+ * （「列表」实例 25708:176031…176035，组件 10137:19073）。商品卡片之间没有间距，靠 0.5 下边线分隔；外框白底 r=12 裁切。
+ * 卡片里的可选部分都对应组件母版里的层：规格行（处理方式 10204:24221、单价 10204:25983）、标签行（10204:24249）、
+ * 「申请退款」（10204:24262，帧里隐藏、母版可见）、「加购物车」（10204:24263）、小贴士（10204:24280）、提示条（10204:24274）。 */
+
+export const orderItemTagSchema = z.object({
+  text: z.string().meta({ label: '标签文字' }),
+  tone: z.enum(['discount', 'marketing', 'neutral']).meta({
+    label: '标签样式：discount 折扣（红字红描边，10204:24250）、marketing 营销（绿底绿字带箭头，10204:24251）、neutral 说明（灰底灰字，10204:24256）',
+  }),
+})
+
+export const orderItemHintSchema = z.object({
+  tag: z.string().meta({ label: '提示条左侧的红色描边标签，如「称重退差价」' }),
+  text: z.string().meta({ label: '提示条文案，如「因重量误差300g，已退款￥1.99」' }),
+})
 
 export const orderItemSchema = z.object({
   id: z.string().meta({ label: '商品 ID' }),
-  title: z.string().meta({ label: '商品标题' }),
-  spec: z.string().optional().meta({ label: '规格说明，如 500g/盒' }),
-  image: z.string().meta({ label: '商品主图 URL' }),
-  price: z.string().meta({ label: '售价，如 29.90' }),
-  originPrice: z.string().optional().meta({ label: '划线原价，如 38.00' }),
-  /** 是否在底部显示「加购物车」按钮。订单详情页默认 true（ddds 里所有订单卡都有加购按钮，
-   * 即使配送中也允许用户「再下一单」回购买）；如果以后做不可加购变体可以关掉 */
-  showAddToCart: z.boolean().default(true).meta({ label: '是否显示底部加购按钮' }),
+  title: z.string().meta({ label: '商品标题（最多 2 行）' }),
+  image: z.string().meta({ label: '商品图 URL' }),
+  options: z.array(z.string()).optional().meta({ label: '规格行（11/14 灰字），如「处理方式: 清洗干净」' }),
+  unitPrice: z.string().optional().meta({ label: '单价行，整行文字，如「单价: ¥17.90/份」' }),
+  paidPrice: z.string().meta({ label: '右侧实付，整段文字，如「实付￥17.90/份」「赠品」' }),
+  quantityText: z.string().meta({ label: '右侧数量，整段文字，如「数量: 1条」' }),
+  tags: z.array(orderItemTagSchema).optional().meta({ label: '标签行' }),
+  tip: z.string().optional().meta({ label: '「小贴士」一行的文案；不传不显示' }),
+  hints: z.array(orderItemHintSchema).optional().meta({ label: '灰底提示条（如称重退差价）' }),
+  showRefund: z.boolean().optional().meta({ label: '显示「申请退款」按钮（组件母版可见、订单详情帧里隐藏，默认不显示）' }),
+  showAddToCart: z.boolean().default(true).meta({ label: '显示「加购物车」按钮（默认显示）' }),
+})
+
+export const orderItemFeeRowSchema = z.object({
+  label: z.string().meta({ label: '费用名，如「商品金额」' }),
+  value: z.string().meta({ label: '金额，整段文字，如「¥88.88」「-¥50.00」' }),
+  highlight: z.boolean().optional().meta({ label: '金额用红色 14/16/500（帧里只有「实付金额」这样）' }),
 })
 
 export const orderItemProps = z.object({
-  items: z.array(orderItemSchema).meta({ label: '订单商品列表' }),
+  items: z.array(orderItemSchema).meta({ label: '商品卡片列表' }),
+  moreText: z.string().optional().meta({ label: '商品卡片下面的展开行文字，如「还有1种商品」；不传不显示' }),
+  feeRows: z.array(orderItemFeeRowSchema).optional().meta({ label: '模块底部的费用行；不传不显示' }),
 })
 
 export const orderItemDef = blockDef({
   name: 'OrderItem',
   label: '订单商品项',
-  version: '1.0.0',
+  version: '2.0.0',
   status: 'draft',
-  summary: '订单详情专用商品列表项：不带勾选与数量步进，底部带「加购物车」按钮；按 Figma 商品卡片 10204:25180',
+  summary: '订单详情的商品信息模块：只读商品卡片（标题、规格、标签、实付与数量、申请退款/加购物车、小贴士与提示条），可带「还有 N 种商品」与费用行；按 Figma 商品卡片 10204:25180',
   source: 'packages/blocks/src/order-item',
   props: orderItemProps,
   slots: ['content'],
   events: [
-    {
-      name: 'addToCart',
-      label: '加购按钮按下',
-      payload: z.object({ id: z.string().meta({ label: '商品 ID' }) }),
-    },
-    {
-      name: 'itemPress',
-      label: '点击商品',
-      payload: z.object({ id: z.string().meta({ label: '商品 ID' }) }),
-    },
+    { name: 'itemPress', label: '点商品图', payload: z.object({ id: z.string().meta({ label: '商品 ID' }) }) },
+    { name: 'refundPress', label: '点「申请退款」', payload: z.object({ id: z.string().meta({ label: '商品 ID' }) }) },
+    { name: 'addToCartPress', label: '点「加购物车」', payload: z.object({ id: z.string().meta({ label: '商品 ID' }) }) },
+    { name: 'morePress', label: '点「还有 N 种商品」' },
   ] as const,
   variants: [
     {
       name: 'default',
-      label: '常规订单商品',
+      label: '订单详情帧（25708:176021）',
       props: {
         items: [
           {
             id: 'oi1',
-            title: '崇明生态草莓 500g 精装盒',
-            spec: '500g/盒',
-            image: placeholderImage('生态草莓', 300, 300),
-            price: '29.90',
-            originPrice: '38.00',
-            showAddToCart: true,
+            title: '恒都原切谷饲牛肉块 300g',
+            image: placeholderImage('牛肉块', 300, 300),
+            unitPrice: '单价: ¥17.90/份',
+            paidPrice: '实付￥17.90/份',
+            quantityText: '数量: 1条',
           },
           {
             id: 'oi2',
-            title: '日日鲜冷藏鲜牛奶 950ml',
-            spec: '950ml/瓶',
-            image: placeholderImage('鲜牛奶', 300, 300),
-            price: '12.80',
-            showAddToCart: true,
+            title: '元气森林气泡水乳酸菌味 1瓶',
+            image: placeholderImage('气泡水', 300, 300),
+            options: ['处理方式: 清洗干净'],
+            unitPrice: '单价: ¥17.90/份',
+            paidPrice: '实付￥17.90/份',
+            quantityText: '数量: 1条',
+            tip: '夏天的榴莲放多久才可以拿出来?',
+          },
+          {
+            id: 'oi3',
+            title: '海鲜捞汁（升级版本）500ml',
+            image: placeholderImage('海鲜捞汁', 300, 300),
+            unitPrice: '单价: ¥17.90/份',
+            paidPrice: '实付￥17.90/份',
+            quantityText: '数量: 1条',
+            tags: [
+              { text: '含2件清仓品', tone: 'discount' },
+              { text: '安全溯源', tone: 'marketing' },
+              { text: '不支持开发票', tone: 'neutral' },
+            ],
+            hints: [{ tag: '称重退差价', text: '因重量误差300g，已退款￥1.99' }],
+          },
+        ],
+        moreText: '还有1种商品',
+        feeRows: [
+          { label: '商品金额', value: '¥88.88' },
+          { label: '配送费', value: '¥5.00' },
+          { label: '包装费', value: '¥5.00' },
+          { label: '优惠券', value: '-¥50.00' },
+          { label: '实付金额', value: '¥18.30', highlight: true },
+        ],
+      },
+    },
+    {
+      name: 'with-refund',
+      label: '带「申请退款」（组件母版 10204:25180）',
+      props: {
+        items: [
+          {
+            id: 'oi1',
+            title: '恒都原切谷饲牛肉块 300g',
+            image: placeholderImage('牛肉块', 300, 300),
+            unitPrice: '单价: ¥17.90/份',
+            paidPrice: '实付￥17.90/份',
+            quantityText: '数量: 1条',
+            showRefund: true,
           },
         ],
       },

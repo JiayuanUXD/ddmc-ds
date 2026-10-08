@@ -51,11 +51,11 @@
           "$mock": "checkout.items"
         },
         "on": {
-          "titlePress": [
-            { "action": "toast", "text": "查看配送时间" }
-          ],
           "deliveryPress": [
-            { "action": "toast", "text": "打开选择配送时段浮层" }
+            {
+              "action": "toast",
+              "text": "打开选择配送时段浮层"
+            }
           ],
           "itemPress": [
             {

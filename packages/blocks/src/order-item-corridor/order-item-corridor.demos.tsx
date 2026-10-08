@@ -1,51 +1,54 @@
 import React from 'react'
 import { placeholderImage } from '@ddmc-ds/ui'
-import { demoBlockContext } from "../define.js"
+import { demoBlockContext } from '../define.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { orderItemCorridorBlock } from './index.js'
 
+// 接手 T11：示例与契约变体一一同名、props 相同（default＝提单页帧实例 25720:188929，with-tags＝组件母版 4470:134365 里可见的标签与说明行）
 const baseCtx = (id: string) => demoBlockContext(`order-item-corridor-demo-${id}`)
 
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '常规商品泳道',
+    label: '提单页帧（25720:188929）',
     render: () =>
       orderItemCorridorBlock.render(
         {
           title: '送达时间',
-          deliveryNotice: '尽快送达（预计 18:30）',
+          deliveryText: '尽快送达（预计18:30）',
+          totalText: '共10件',
           items: [
-            { id: 'c1', title: '崇明生态草莓', image: placeholderImage('生态草莓', 300, 300) },
-            { id: 'c2', title: '日日鲜冷藏鲜牛奶', image: placeholderImage('鲜牛奶', 300, 300) },
-            { id: 'c3', title: '赣南脐橙', image: placeholderImage('赣南脐橙', 300, 300), temperatureTag: '常温' },
-            { id: 'c4', title: '智利车厘子', image: placeholderImage('车厘子', 300, 300), temperatureTag: '冰鲜' },
+            { id: 'c1', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'c2', title: '海鲜捞汁', image: placeholderImage('海鲜捞汁', 162, 162) },
+            { id: 'c3', title: '崇明小葱', image: placeholderImage('小葱', 162, 162) },
+            { id: 'c4', title: '生态草莓', image: placeholderImage('草莓', 162, 162) },
+            { id: 'c5', title: '鲜牛奶', image: placeholderImage('牛奶', 162, 162) },
+            { id: 'c6', title: '赣南脐橙', image: placeholderImage('脐橙', 162, 162) },
+            { id: 'c7', title: '智利车厘子', image: placeholderImage('车厘子', 162, 162) },
+            { id: 'c8', title: '冰鲜三文鱼', image: placeholderImage('三文鱼', 162, 162), temperatureTag: '冰鲜' },
           ],
         },
         baseCtx('default'),
       ),
   },
   {
-    name: 'more-items',
-    label: '10 件超长泳道',
+    name: 'with-tags',
+    label: '带「即时配送」标签、温层标签与说明行（组件母版 4470:134365）',
     render: () =>
       orderItemCorridorBlock.render(
         {
           title: '送达时间',
-          deliveryNotice: '尽快送达（预计 18:30）',
-          totalCount: 10,
+          titleTag: '即时配送',
+          deliveryText: '尽快送达（预计18:30）',
+          totalText: '共3件',
+          note: '含不支持开发票商品',
           items: [
-            { id: 'a', title: '草莓', image: placeholderImage('草莓', 300, 300) },
-            { id: 'b', title: '牛奶', image: placeholderImage('牛奶', 300, 300) },
-            { id: 'c', title: '橙', image: placeholderImage('橙', 300, 300), temperatureTag: '常温' },
-            { id: 'd', title: '车厘子', image: placeholderImage('车厘子', 300, 300), temperatureTag: '冰鲜' },
-            { id: 'e', title: '蓝莓', image: placeholderImage('蓝莓', 300, 300) },
-            { id: 'f', title: '五花肉', image: placeholderImage('五花肉', 300, 300), temperatureTag: '冷冻' },
-            { id: 'g', title: '生菜', image: placeholderImage('生菜', 300, 300) },
-            { id: 'h', title: '鸡蛋', image: placeholderImage('鸡蛋', 300, 300) },
+            { id: 'c1', title: '冰鲜三文鱼', image: placeholderImage('三文鱼', 162, 162), temperatureTag: '冰鲜' },
+            { id: 'c2', title: '海鲜捞汁', image: placeholderImage('海鲜捞汁', 162, 162) },
+            { id: 'c3', title: '崇明小葱', image: placeholderImage('小葱', 162, 162) },
           ],
         },
-        baseCtx('more-items'),
+        baseCtx('with-tags'),
       ),
   },
 ]

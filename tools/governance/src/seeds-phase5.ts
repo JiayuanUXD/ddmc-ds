@@ -10,7 +10,7 @@
 //    accepted、只把决定人改标为授权值，note 写明 #FFFFFF@0.5 已由 product-card.out-of-stock-mask 变量化、取值清单 CLI 改不了
 //    所以仍含该值（路线图「未闭环」）；rules.p3r9Residual 的 note 指向这条决定。覆盖率仍是 99.5%（1810/1819）。
 //    Q2（rules.referenceDeviceCoverage）只在参考机型改为 390 后覆盖率变化时登记——接手 T2 实测不变，不登记。
-//    Q6–Q10 由后续任务按 P7 追加。带「Claude Code（设计负责人授权）」的决定由 test/authorized-decisions.test.ts 钉住名单。
+//    Q6–Q10 由后续任务按 P7 追加（接手 T11 登记 Q6 rules.orderBlocksRulesDraft，待确认，由主会话在 T11 评审通过后按授权入账）。带「Claude Code（设计负责人授权）」的决定由 test/authorized-decisions.test.ts 钉住名单。
 //
 // 已经决定的项，重新 seed 时 mergeItems 只看 digest。rules.touchTargetExceptions 与 component.profileMemberStatesWithoutSource
 // 的内容会被后续任务改动（T4/T11 改触控例外，T9 补全无来源会员态），所以带 detail 与按 detail 算的 digest：改了 detail 再 seed，
@@ -24,7 +24,8 @@ const T02_README = 'docs/superpowers/reports/2026-09-30-phase4-5-takeover-eviden
 
 /** packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS，逐条照抄（楼层、命中文本、放宽的轴或允许落在
  * 别处的探针数、原因）；note 是接手任务的注（注文自己写明是哪个任务，接手 T9 起不再固定写「接手 T3 注」），origin 写「哪个接手任务新增的」（没有 origin 的是修复波代为登记的），两者都不是测试原文。
- * 接手 T4：OrderActionBar 那条的原因按实情改写（T3 的注因此去掉，内容已写进原因）；探针遍历全部变体后新增 CheckoutAddressDelivery 一条。 */
+ * 接手 T4：OrderActionBar 那条的原因按实情改写（T3 的注因此去掉，内容已写进原因）；探针遍历全部变体后新增 CheckoutAddressDelivery 一条。
+ * 接手 T11：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后探针全部落在自身，两条删除（变化写在本项 summary 与 resolve 的 note 里）。 */
 export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   block: string
   match: string
@@ -89,19 +90,6 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
     origin: '接手 T4',
     reason:
       '未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估',
-  },
-  {
-    block: 'OrderActionBar',
-    match: '*',
-    allowMisses: 2,
-    reason:
-      '操作按钮高 30（Figma 订单操作实例 25708:176003 的 Button/_Button Large 80×30），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。OrderActionBar 没有 ddds 对应物，原写『Figma 与 ddds 一致』不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 rules.touchTargetExceptions）',
-  },
-  {
-    block: 'OrderItemCorridor',
-    match: '*',
-    allowMisses: 2,
-    reason: '顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56',
   },
   {
     block: 'IngredientNutrition',
@@ -241,7 +229,11 @@ export const PHASE_5: PendingItem[] = [
     summary:
       `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记的触控热区例外，现仍保留 ${fixWaveTouchBlocks.size} 个楼层、` +
       `${fixWaveTouch.length} 条（D-3 要求逐条提请）；接手 T4 把其中 OrderActionBar 那条的原因按实情改写（原写「Figma 与 ddds 一致」不实）；` +
-      '接手 T9 按 ddds 我的.tsx 重做「我的」页后删除 ProfileOrderBelt「全部订单」一条（重做后没有这个目标），ProfileHeader「设置」一条按新布局改写原因' +
+      '接手 T9 按 ddds 我的.tsx 重做「我的」页后删除 ProfileOrderBelt「全部订单」一条（重做后没有这个目标），ProfileHeader「设置」一条按新布局改写原因；' +
+      '接手 T11 按 Figma 节点重做三个订单楼层后删除 OrderActionBar「全部目标」（允许 2 个探针落在别处）与 OrderItemCorridor「全部目标」（允许 2 个探针落在别处）两条——' +
+      '重做后两个楼层全部变体的全部目标 5 个探针都落在自身：OrderActionBar 原来的落空是描边按钮用 CSS border（Chromium 1 倍屏把 0.5px 取整成 1px），' +
+      'hit-area-min-y 的 ::before 只盖 padding box、左右各缺 1px，不是「顶/底探针落在状态标题行或相邻按钮上」，改成 inset box-shadow 画 0.5px 内侧描边（与 Figma 的 INSIDE 描边一致）后探针全部命中；' +
+      'OrderItemCorridor 的标题「送达时间」在帧里不是控件（删掉 titlePress），配送时效按钮把标题区的上内边距 12 放进自己，热区落在卡片上沿与泳道之间' +
       (addedTouch.length > 0
         ? `；接手任务新增 ${addedTouch.length} 条（${addedTouch.map((e) => `${e.origin}：${e.block}「${e.match}」`).join('、')}；接手 T4 让触控探针遍历全部变体后才量到）`
         : '') +
@@ -249,7 +241,7 @@ export const PHASE_5: PendingItem[] = [
       `${touchLines.join('；')}。` +
       '选项：A 全部接受；B 逐条接受/推翻（推翻的要改间距或热区方向，会改视觉）；C 全部推翻。' +
       `建议：修复波登记的 ${nonOrderFixWaveBlockCount} 个非订单楼层取 A（都是 CONVENTIONS §8.3/§8.4 允许的「相邻目标 / 裁切祖先」情形；其中 IngredientNutrition 那条按 WCAG 2.5.5 的 Inline 例外登记）；` +
-      'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要；' +
+      'OrderActionBar、OrderItemCorridor 由接手 T11 按 Figma 重做后重新评估，能不要例外就不要（接手 T11 已重做，两条例外删除，见上）；' +
       'CheckoutAddressDelivery（接手 T4 新增，两行热区必然重叠约 3px）同样取 A，由接手 T12 按 Figma 帧重做提单页时重新评估。' +
       '决定前的做法：例外留在 touch-targets.test.tsx；任何新增或删除都先改本项（detail 与测试原文逐条一致，由 test/seeds-phase5.test.ts 核对）并重跑 seed。',
     ref: 'packages/blocks/test/browser/touch-targets.test.tsx',
@@ -292,5 +284,23 @@ export const PHASE_5: PendingItem[] = [
       '除非同时让 componentMap 把这条样本（frameName 是数字 id 22765:49778）归到 product-card；C 保持现状。' +
       '建议：A′（只记录事实，不改覆盖率）；要让例外清单本身闭环选 B。决定前的做法：不执行上面任何一条 resolve；路线图写「未闭环」；不手改 JSON。',
     ref: 'governance/decisions/phase-2.json',
+  },
+
+  // ── 接手 T11 登记（P7） ──────────────────────────────────────────────────────────
+  {
+    id: 'rules.orderBlocksRulesDraft',
+    phase: 5,
+    kind: 'rule',
+    title: '三份订单楼层 rules.md 按 Figma 重做后是否确认（Q6）',
+    summary:
+      '现状：设计负责人 2026-09-30 决定（复验收报告 §1.1）三份订单楼层 rules.md 恢复为草稿、按 Figma 重做后再确认。接手 T11 按 Figma AJikPirZmrpaP59L6Gqhnn 的节点' +
+      '（取数依据 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md）重做了 OrderActionBar（订单操作 10204:23480，帧实例 25708:176003）、' +
+      'OrderItem（商品信息 25708:176021，商品卡片 10204:25180）、OrderItemCorridor（甬道商卡 4470:134365，帧实例 25720:188929），三份 rules.md 按新实现整篇改写，' +
+      '开头标「草稿，待设计负责人确认」。要确认的取舍：① 按钮样式以帧里的实例为准（灰描边黑字），不用库母版的实心绿 / 绿描边（库文件 An7YbG0EWIpL2ha3r1Wd0B 3036:23570、3036:23594）；' +
+      '② OrderActionBar 的 state 只保留有出处的待支付（组件母版默认）与配送中（帧实例），待分拣、已送达等其余状态没有设计来源，按 Q7 取 C 删除；' +
+      '③ 帧里不是控件的「送达时间」标题不再可点（删除 titlePress），按钮拆成按钮级事件、枚举改英文键；④ 图标库没有 Right 4，用同形的 Right 2（向右）与 Down 2（向下）代替；' +
+      '⑤ 温层标签字体 FZLanTingYuanS-B-GB 9/10.37 按 PingFang 9/10（type-standard-9）还原。选项：确认；提出修改（逐条指出要改的地方）。' +
+      '建议：确认（T11 评审通过后）。决定前的做法：三份 rules.md 开头标「草稿，待设计负责人确认」；确认后由主会话按授权入账并把标注改为「已确认」。',
+    ref: 'packages/blocks/src/order-action-bar/rules.md',
   },
 ]

@@ -1,0 +1,80 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+
+ ❯ test/seeds-phase5.test.ts (10 tests | 2 failed) 8ms
+     × 包含接手 T11 登记的 rules.orderBlocksRulesDraft（Q6），说明点名三个订单楼层的 rules.md 2ms
+     × 楼层与每条例外（命中文本、放宽的轴或允许的探针数、原因）逐条相同 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/seeds-phase5.test.ts > 阶段 5 固定项（接手 T3） > 包含接手 T11 登记的 rules.orderBlocksRulesDraft（Q6），说明点名三个订单楼层的 rules.md
+AssertionError: 缺 rules.orderBlocksRulesDraft: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/seeds-phase5.test.ts:31:51
+     29|   it('包含接手 T11 登记的 rules.orderBlocksRulesDraft（Q6），说明点名三个订单楼层的 rules.m…
+     30|     const item = PHASE_5.find((i) => i.id === 'rules.orderBlocksRulesD…
+     31|     expect(item, '缺 rules.orderBlocksRulesDraft').toBeTruthy()
+       |                                                   ^
+     32|     for (const name of ['OrderActionBar', 'OrderItem', 'OrderItemCorri…
+     33|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/seeds-phase5.test.ts > rules.touchTargetExceptions 与 touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 逐条一致 > 楼层与每条例外（命中文本、放宽的轴或允许的探针数、原因）逐条相同
+AssertionError: expected [ …(21) ] to deeply equal [ …(19) ]
+
+- Expected
++ Received
+
+@@ -124,10 +124,24 @@
+      "block": "CheckoutAddressDelivery",
+      "match": "选择收货地址",
+      "reason": "未填地址（empty-address）时地址行只有 24 高，与下方「选择配送时段」行（16 高，hit-area-min）中心距 41px，两个 44px 纵向热区必然重叠约 3px，地址行底部 2 个探针落在配送时段行的热区上（§8.3）。有地址时地址行 54 高，不受影响；提单页按帧重做时（接手 T12）重新评估",
+    },
+    {
++     "allowMisses": 2,
++     "axis": undefined,
++     "block": "OrderActionBar",
++     "match": "*",
++     "reason": "操作按钮高 30（Figma 订单操作实例 25708:176003 的 Button/_Button Large 80×30），hit-area-min-y 扩到 44 后顶/底探针落在状态标题行或相邻按钮上。OrderActionBar 没有 ddds 对应物，原写『Figma 与 ddds 一致』不实。按设计负责人授权暂保留，由接手 T11 按 Figma 重做后重新评估（治理项 rules.touchTargetExceptions）",
++   },
++   {
++     "allowMisses": 2,
++     "axis": undefined,
++     "block": "OrderItemCorridor",
++     "match": "*",
++     "reason": "顶部标题行按钮高 16（Figma 设计），上下紧挨标题上沿与商品泳道，热区上下扩 44 后探针落在相邻容器。横向自身已 ≥56",
++   },
++   {
+      "allowMisses": undefined,
+      "axis": "both",
+      "block": "IngredientNutrition",
+      "match": "*",
+      "reason": "WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束",
+
+ ❯ test/seeds-phase5.test.ts:130:20
+    128|   it('楼层与每条例外（命中文本、放宽的轴或允许的探针数、原因）逐条相同', () => {
+    129|     const seeded = TOUCH_TARGET_EXCEPTIONS.map(({ block, match, axis, …
+    130|     expect(seeded).toEqual(entries)
+       |                    ^
+    131|   })
+    132|   it('本项的 detail 逐条包含这些原因', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  16:58:45
+   Duration  296ms (transform 75ms, setup 0ms, import 222ms, tests 8ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/seeds-phase5.test.ts
+exit=1

@@ -1,16 +1,5 @@
 {
   "order-item": {
-    "card-width": {
-      "$type": "size",
-      "$value": "372px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "订单商品项·卡片宽度",
-          "provisional": true
-        }
-      },
-      "$description": "Figma DDMC APP UI Kits「商品卡片」(component 10204:25180) 的 designedWidth=372；与一/二级页 390 容器内边距（左右各 9）后剩余宽度一致"
-    },
     "image-size": {
       "$type": "size",
       "$value": "75px",
@@ -20,18 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 「商品卡片」component 10204:25180 内商品图 75×75，比 CartItemGroup 的 72 多 3px，是 Figma 专属值"
-    },
-    "image-radius": {
-      "$type": "size",
-      "$value": "9px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "订单商品项·商品图圆角",
-          "provisional": true
-        }
-      },
-      "$description": "ddds 「商品卡片」component 10204:25180 内商品图 9px 圆角，不是全局 radius-9，是 Figma 切图半径"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25929:18724（商品卡片 10204:25180 的「商品图」框，帧实例 I25708:176022;25929:18724）75×75，原值 75"
     },
     "image-overlay": {
       "$type": "color",
@@ -42,29 +20,33 @@
           "provisional": true
         }
       },
-      "$description": "ddds 「商品卡片」component 10204:25180 内「叠加色」矩形（rgba(0,0,0,0.03)），用于让退色产品照不出戏，色板没有对应值"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25929:18726（商品卡片 10204:25180 商品图上的 Rectangle 3292，帧实例 I25708:176022;25929:18726）填充 #000000@0.03，原值 rgba(0,0,0,0.03)"
     },
-    "cart-button-radius": {
+    "fee-row-padding-y": {
       "$type": "size",
-      "$value": "100px",
+      "$value": "7.5px",
       "$extensions": {
         "com.ddmc": {
-          "label": "订单商品项·加购按钮圆角",
+          "label": "订单商品项·费用行上下内边距",
           "provisional": true
         }
       },
-      "$description": "订单卡底部「加购物车」按钮的椭圆圆角 100px，与订单操作栏按钮共用同一圆角"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25708:176031（费用列表实例，组件 10137:19073）pad=7.5/15/7.5/15 的上下内边距；「商品信息」外框 25708:176021 的下内边距同为 7.5，原值 7.5"
     },
-    "cart-button-text-line-height": {
-      "$type": "size",
-      "$value": "18px",
+    "tip-label-bg": {
+      "$type": "gradient",
+      "$value": [
+        { "color": "#FFF4E4", "position": 0 },
+        { "color": "#FCE8DB", "position": 1 }
+      ],
       "$extensions": {
         "com.ddmc": {
-          "label": "订单商品项·加购按钮文字行高",
-          "provisional": true
+          "label": "订单商品项·小贴士左块底色",
+          "provisional": true,
+          "angle": 152.64
         }
       },
-      "$description": "按钮文字 lineHeight:18，与订单操作栏按钮文字行高一致"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176024;10204:24284（商品卡片「小贴士」左块 Rectangle 2198）填充两层：渐变 #FFE9C9→#F8D1B6 上叠 #FFFFFF@0.5，按叠加后的颜色登记为 #FFF4E4→#FCE8DB；角度由渐变把手 (0.46,0)→(0.7,1) 在 60.37×28 的框里换算为 152.64°（近似，CSS 渐变线长度与 Figma 把手不完全相同）"
     }
   }
 }

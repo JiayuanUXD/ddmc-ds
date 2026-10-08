@@ -1087,29 +1087,49 @@
     }
   },
   "order-item-corridor": {
-    "more-overlay-gradient": {
+    "temperature-tag-gradient": {
       "$type": "gradient",
       "$value": [
         {
-          "color": "rgba(255, 255, 255, 0)",
+          "color": "#3F72F2",
           "position": 0
         },
         {
-          "color": "rgba(255, 255, 255, 1)",
-          "position": 0.47
-        },
-        {
-          "color": "rgba(255, 255, 255, 1)",
+          "color": "#265BE1",
           "position": 1
         }
       ],
-      "$description": "Figma 「甬道商卡」用 SVG「透明渐变」(component 4299:128902) 实现的「共 N 件」白渐变，本路由用 CSS 渐变等价还原（horizontal 90°）",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188929;4470:134379;2861:6352（温层标签「蒙版」）渐变 #3F72F2→#265BE1；角度由渐变把手 (0.41,0.36)→(0.88,0.65) 在 23×13 的框里换算为 109.22°（近似，CSS 渐变线长度与 Figma 把手不完全相同）",
       "$extensions": {
         "com.ddmc": {
-          "label": "提单页商品泳道·查看更多白渐变",
+          "label": "提单页商品泳道·温层标签底色",
           "provisional": true,
-          "figmaPath": "order-item-corridor/more-overlay-gradient",
-          "angle": 90
+          "figmaPath": "order-item-corridor/temperature-tag-gradient",
+          "angle": 109.22
+        }
+      }
+    }
+  },
+  "order-item": {
+    "tip-label-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF4E4",
+          "position": 0
+        },
+        {
+          "color": "#FCE8DB",
+          "position": 1
+        }
+      ],
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176024;10204:24284（商品卡片「小贴士」左块 Rectangle 2198）填充两层：渐变 #FFE9C9→#F8D1B6 上叠 #FFFFFF@0.5，按叠加后的颜色登记为 #FFF4E4→#FCE8DB；角度由渐变把手 (0.46,0)→(0.7,1) 在 60.37×28 的框里换算为 152.64°（近似，CSS 渐变线长度与 Figma 把手不完全相同）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品项·小贴士左块底色",
+          "provisional": true,
+          "figmaPath": "order-item/tip-label-bg",
+          "angle": 152.64
         }
       }
     }

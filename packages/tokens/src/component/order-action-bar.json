@@ -1,37 +1,15 @@
 {
   "order-action-bar": {
-    "secondary-border": {
+    "button-border": {
       "$type": "color",
-      "$value": "#CCCCCC",
+      "$value": "{color.neutral.200}",
       "$extensions": {
         "com.ddmc": {
-          "label": "订单操作栏·次要按钮描边",
+          "label": "订单操作·描边按钮的描边色",
           "provisional": true
         }
       },
-      "$description": "ddds「订单操作」次要按钮（取消订单/追单/催单）的 0.5px 描边色，色板里没有完全对应的灰，登记成组件值"
-    },
-    "secondary-radius": {
-      "$type": "size",
-      "$value": "100px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "订单操作栏·按钮圆角",
-          "provisional": true
-        }
-      },
-      "$description": "订单操作按钮组是 100px 椭圆圆角（Figma 按钮 Primary/Secondary 的统一圆角），与全局 radius 无关"
-    },
-    "button-text-line-height": {
-      "$type": "size",
-      "$value": "18px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "订单操作栏·按钮文字行高",
-          "provisional": true
-        }
-      },
-      "$description": "按钮文字 lineHeight:18，尺寸上不是字体的 14，但视觉上与 14px 字号配 30 高的按钮对齐"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176003;10204:23451;3036:23571（订单详情帧里「订单操作」实例的 Large 按钮）描边 #CCCCCC 0.5 内侧——帧实例把库母版（实心绿 / 绿描边）覆盖成灰描边，D-2 以帧为准；同值见 I25708:176022;10204:24263;3036:23571（商品卡片「加购物车」）。取值由 color.neutral.200 推导（相同，#CCCCCC）；OrderActionBar 与 OrderItem 的描边按钮共用"
     }
   }
 }
