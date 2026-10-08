@@ -1,12 +1,12 @@
-# 组件清单与状态（干净检出 593ad0d 的 dist-manifest/components.json、blocks.json）
+# 组件清单与状态（干净检出 388aee8 的 dist-manifest/components.json、blocks.json）
 
-由 `pnpm manifest`（g06）生成的清单逐条列出；「接手」一列：新增 = 接手期间新建，重做 = 按 ddds/Figma 重做或改过实现与契约。接手期间删除：OrderTimeline（T13，Q8 取 A）。
+由 `pnpm manifest`（g06）生成的清单逐条列出；「接手」一列：新增 = 接手期间新建，重做/改动 = 按 ddds/Figma 重做或改过实现与契约。接手期间删除：OrderTimeline（T13，Q8 取 A）。
 
 ## components.json（49 条）
 
 | 层 | 契约 | 中文名 | 版本 | status | 接手 |
 |---|---|---|---|---|---|
-| biz | AddToCartBar | 加购栏 | 1.0.0 | draft |  |
+| biz | AddToCartBar | 加购栏 | 1.0.0 | draft | 重做/改动（T4 回调改名；整体评审 I-3：收藏 aria-pressed） |
 | biz | CouponCard | 优惠券卡片 | 1.0.0 | draft |  |
 | biz | DingdongFeatures | 叮咚特色 | 1.0.0 | draft |  |
 | biz | DividerTitle | 分隔标题 | 1.0.0 | draft |  |
@@ -62,12 +62,12 @@
 |---|---|---|---|---|---|
 | block | AdSlot | 广告位 | 1.0.0 | draft | 新增（T13） |
 | block | BottomActionBar | 底部加购栏 | 1.0.0 | draft |  |
-| block | CartHeader | 购物车头部提示 | 1.0.0 | draft | 重做（T7/T8、整修 A） |
-| block | CartItemGroup | 购物车商品分组 | 1.0.0 | draft | 重做（T7、整修 A） |
-| block | CartSettleBar | 购物车结算底栏 | 1.0.0 | draft | 重做（T7、整修 A（T16 空态全选）） |
-| block | CategoryHeader | 分类页头部 | 1.0.0 | draft | 重做（整修 A） |
-| block | CategoryView | 分类主视图 | 1.0.0 | draft | 重做（整修 A（T16 补阴影、aria-pressed）） |
-| block | CheckoutAddressDelivery | 提单收货地址 | 2.0.0 | draft | 重做（T12） |
+| block | CartHeader | 购物车头部提示 | 1.0.0 | draft | 重做/改动（T7/T8、整修 A） |
+| block | CartItemGroup | 购物车商品分组 | 1.0.0 | draft | 重做/改动（T7、整修 A） |
+| block | CartSettleBar | 购物车结算底栏 | 1.0.0 | draft | 重做/改动（T7、整修 A（T16 空态全选）） |
+| block | CategoryHeader | 分类页头部 | 1.0.0 | draft | 重做/改动（整修 A） |
+| block | CategoryView | 分类主视图 | 1.0.0 | draft | 重做/改动（整修 A（T16 补阴影、aria-pressed、空态标记）） |
+| block | CheckoutAddressDelivery | 提单收货地址 | 2.0.0 | draft | 重做/改动（T12） |
 | block | CheckoutMemberCard | 提单绿卡会员 | 1.0.0 | draft | 新增（T12） |
 | block | CheckoutPayBar | 提单支付栏 | 2.0.0 | draft |  |
 | block | CheckoutPriceDetail | 提单价格明细 | 1.0.0 | draft | 新增（T12） |
@@ -75,28 +75,28 @@
 | block | Faq | 常见问题 | 1.0.0 | draft |  |
 | block | HomeBanner | 首页横幅广告 | 1.0.0 | draft |  |
 | block | HomeFeatures | 首页叮咚特色楼层 | 1.0.0 | draft |  |
-| block | HomeHeader | 首页顶部定位与搜索 | 1.0.0 | draft | 重做（T8） |
+| block | HomeHeader | 首页顶部定位与搜索 | 1.0.0 | draft | 重做/改动（T8） |
 | block | HomeIconGrid | 首页金刚位楼层 | 1.0.0 | draft |  |
 | block | HomeTodayFrenzy | 首页今日疯抢楼层 | 1.0.0 | draft |  |
 | block | IngredientNutrition | 配料营养 | 1.0.0 | draft |  |
-| block | OrderActionBar | 订单详情操作栏 | 2.0.0 | draft | 重做（T11） |
+| block | OrderActionBar | 订单详情操作栏 | 2.0.0 | draft | 重做/改动（T11） |
 | block | OrderInfoRows | 订单信息行 | 1.0.0 | draft | 新增（T13） |
-| block | OrderItem | 订单商品项 | 2.0.0 | draft | 重做（T11） |
-| block | OrderItemCorridor | 提单页商品泳道 | 2.0.0 | draft | 重做（T11（T16 改为可横向滑动）） |
+| block | OrderItem | 订单商品项 | 2.0.0 | draft | 重做/改动（T11） |
+| block | OrderItemCorridor | 提单页商品泳道 | 2.0.0 | draft | 重做/改动（T11（T16 改为可横向滑动）） |
 | block | OrderRewardEntry | 订单奖励入口 | 1.0.0 | draft | 新增（T13） |
 | block | OrderRiderPanel | 小哥面板 | 1.0.0 | draft | 新增（T13） |
 | block | OrderStatusHeader | 订单状态行 | 1.0.0 | draft | 新增（T13） |
 | block | PageNotice | 页面通知条 | 1.0.0 | draft | 新增（T12） |
 | block | PriceEstimate | 预估价明细 | 1.0.0 | draft |  |
-| block | PrimaryTemplate | 一级页 | 1.0.0 | draft |  |
+| block | PrimaryTemplate | 一级页 | 1.0.0 | draft | 重做/改动（整体评审 I-1：tabChange 载荷加 page） |
 | block | ProductGallery | 商品主图区 | 1.0.0 | draft |  |
 | block | ProductSummary | 首屏信息区 | 1.0.0 | draft |  |
 | block | ProductWaterfall | 双列商品瀑布流 | 1.0.0 | draft |  |
 | block | ProfileAdRow | 广告位 | 1.0.0 | draft | 新增（T9） |
 | block | ProfileBenefitBar | 权益栏 | 1.0.0 | draft | 新增（T9） |
-| block | ProfileHeader | 个人中心头部 | 2.0.0 | draft | 重做（T9） |
-| block | ProfileOrderBelt | 订单栏 | 2.0.0 | draft | 重做（T9） |
-| block | ProfileServiceGrid | 服务栏 | 2.0.0 | draft | 重做（T9） |
+| block | ProfileHeader | 个人中心头部 | 2.0.0 | draft | 重做/改动（T9） |
+| block | ProfileOrderBelt | 订单栏 | 2.0.0 | draft | 重做/改动（T9） |
+| block | ProfileServiceGrid | 服务栏 | 2.0.0 | draft | 重做/改动（T9） |
 | block | PromoActivities | 优惠活动 | 1.0.0 | draft |  |
 | block | PromoBar | 促销栏 | 1.0.0 | draft |  |
 | block | QualityTraceability | 品控溯源 | 1.0.0 | draft |  |

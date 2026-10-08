@@ -1,0 +1,30 @@
+# 命令：pnpm -r run typecheck
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t16s（提交 388aee8）
+# 开始：2026-10-08 23:32:14 CST
+Scope: 12 of 13 workspace projects
+packages/tokens typecheck$ tsc -p tsconfig.json
+tools/third-party-notices typecheck$ tsc -p tsconfig.json
+tools/third-party-notices typecheck: Done
+packages/tokens typecheck: Done
+tools/token-lint typecheck$ tsc -p tsconfig.json
+packages/ui typecheck$ tsc -p tsconfig.json
+tools/governance typecheck$ tsc -p tsconfig.json
+tools/token-lint typecheck: Done
+tools/governance typecheck: Done
+packages/ui typecheck: Done
+packages/biz typecheck$ tsc -p tsconfig.json
+tools/figma typecheck$ tsc -p tsconfig.json
+tools/figma typecheck: Done
+packages/biz typecheck: Done
+packages/blocks typecheck$ tsc -p tsconfig.json
+packages/blocks typecheck: Done
+packages/page typecheck$ tsc -p tsconfig.json
+tools/structure typecheck$ tsc -p tsconfig.json
+tools/structure typecheck: Done
+packages/page typecheck: Done
+apps/docs typecheck$ tsc -p tsconfig.json
+apps/export typecheck$ tsc -p tsconfig.json
+apps/export typecheck: Done
+apps/docs typecheck: Done
+# 结束：2026-10-08 23:32:25 CST
+exit=0
