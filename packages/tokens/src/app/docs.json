@@ -141,57 +141,57 @@
     "text": {
       "h1": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.28}", "lineHeight": "42px", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-h1, {font.family.base}", "fontSize": "{font.size.28}", "lineHeight": "42px", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·一级标题", "provisional": true } },
-        "$description": "页面一级标题 28/42 字重 600，HeroUI 文档站实测（方案 §14）；字体用叮咚基础字体（DS-1）"
+        "$description": "页面一级标题 28/42 字重 600，HeroUI 文档站实测（方案 §14）；字体用叮咚基础字体（DS-1）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-h1：汉字按 docs.font.cjk-size.h1（25）显示，英文、数字仍是 28（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "h2": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.24}", "lineHeight": "32px", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-h2, {font.family.base}", "fontSize": "{font.size.24}", "lineHeight": "32px", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·二级标题", "provisional": true } },
-        "$description": "二级标题 24/32 字重 600，HeroUI 文档站实测（方案 §14）"
+        "$description": "二级标题 24/32 字重 600，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-h2：汉字按 docs.font.cjk-size.h2（21）显示，英文、数字仍是 24（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "h3": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.20}", "lineHeight": "32px", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-h3, {font.family.base}", "fontSize": "{font.size.20}", "lineHeight": "32px", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·三级标题", "provisional": true } },
-        "$description": "三级标题 20/32 字重 600，HeroUI 文档站实测（方案 §14）"
+        "$description": "三级标题 20/32 字重 600，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-h3：汉字按 docs.font.cjk-size.h3（18）显示，英文、数字仍是 20（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "body": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.regular}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-body, {font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.regular}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·正文", "provisional": true } },
-        "$description": "正文与导语 16/24，HeroUI 文档站实测（方案 §14）"
+        "$description": "正文与导语 16/24，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-body：汉字按 docs.font.cjk-size.body（14）显示，英文、数字仍是 16（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "nav": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.regular}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-nav, {font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.regular}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·导航", "provisional": true } },
-        "$description": "左侧目录项、搜索框、本页目录标题、快捷键提示 14/20，HeroUI 文档站实测（方案 §14）"
+        "$description": "左侧目录项、搜索框、本页目录标题、快捷键提示 14/20，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-nav：汉字按 docs.font.cjk-size.nav（12）显示，英文、数字仍是 14（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "label": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.medium}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-label, {font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.medium}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·标签", "provisional": true } },
-        "$description": "栏目标签、链接小标签、按钮、目录分组标题、版本号 14/20 字重 500，HeroUI 文档站实测（方案 §14）"
+        "$description": "栏目标签、链接小标签、按钮、目录分组标题、版本号 14/20 字重 500，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-label：汉字按 docs.font.cjk-size.label（12）显示，英文、数字仍是 14（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "table": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.regular}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-table, {font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.regular}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·表格", "provisional": true } },
-        "$description": "参数表单元格 14/24，HeroUI 文档站实测（方案 §14）"
+        "$description": "参数表单元格 14/24，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-table：汉字按 docs.font.cjk-size.table（12）显示，英文、数字仍是 14（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "table-head": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-table-head, {font.family.base}", "fontSize": "{font.size.14}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·表头", "provisional": true } },
-        "$description": "参数表表头 14/24 字重 600，HeroUI 文档站实测（方案 §14）"
+        "$description": "参数表表头 14/24 字重 600，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-table-head：汉字按 docs.font.cjk-size.table-head（12）显示，英文、数字仍是 14（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "toc": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.13}", "lineHeight": "18.5714px", "fontWeight": "{font.weight.regular}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-toc, {font.family.base}", "fontSize": "{font.size.13}", "lineHeight": "19px", "fontWeight": "{font.weight.regular}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·本页目录", "provisional": true } },
-        "$description": "本页目录条目 13/18.5714（13 × 1.428571），HeroUI 文档站实测（方案 §14）"
+        "$description": "本页目录条目 13/19。HeroUI 文档站实测是 13/18.5714（13 × 1.428571，方案 §14）；设计负责人 2026-09-30 决定字号值取整，行高随之取整为 19（跟进计划 R3、F3）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-toc：汉字按 docs.font.cjk-size.toc（11）显示，英文、数字仍是 13（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "code": {
         "$type": "typography",
@@ -201,33 +201,147 @@
       },
       "button-sm": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.12}", "lineHeight": "{font.line-height.16}", "fontWeight": "{font.weight.medium}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-button-sm, {font.family.base}", "fontSize": "{font.size.12}", "lineHeight": "{font.line-height.16}", "fontWeight": "{font.weight.medium}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·小按钮", "provisional": true } },
-        "$description": "「展开代码」按钮 12/16 字重 500，HeroUI 文档站实测（方案 §14）"
+        "$description": "「展开代码」按钮 12/16 字重 500，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-button-sm：汉字按 docs.font.cjk-size.button-sm（11）显示，英文、数字仍是 12（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "card-title": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.28}", "fontWeight": "{font.weight.medium}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-card-title, {font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.28}", "fontWeight": "{font.weight.medium}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·卡片标题", "provisional": true } },
-        "$description": "总览卡片标题 16/28 字重 500，HeroUI All Components 页实测（方案 §14）"
+        "$description": "总览卡片标题 16/28 字重 500，HeroUI All Components 页实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-card-title：汉字按 docs.font.cjk-size.card-title（14）显示，英文、数字仍是 16（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "search-input": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.18}", "lineHeight": "{font.line-height.28}", "fontWeight": "{font.weight.regular}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-search-input, {font.family.base}", "fontSize": "{font.size.18}", "lineHeight": "{font.line-height.28}", "fontWeight": "{font.weight.regular}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·搜索输入", "provisional": true } },
-        "$description": "搜索弹窗输入框 18/28，HeroUI 文档站实测（方案 §14）"
+        "$description": "搜索弹窗输入框 18/28，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-search-input：汉字按 docs.font.cjk-size.search-input（16）显示，英文、数字仍是 18（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "badge": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.10}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-badge, {font.family.base}", "fontSize": "{font.size.10}", "lineHeight": "{font.line-height.20}", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·小标记", "provisional": true } },
-        "$description": "目录里的「草稿」等小标记 10/20 字重 600，对应 HeroUI 文档站目录里「New」标记的实测（方案 §14）"
+        "$description": "目录里的「草稿」等小标记 10/20 字重 600，对应 HeroUI 文档站目录里「New」标记的实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-badge：汉字按 docs.font.cjk-size.badge（9）显示，英文、数字仍是 10（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
       },
       "brand": {
         "$type": "typography",
-        "$value": { "fontFamily": "{font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.semibold}" },
+        "$value": { "fontFamily": "ddmc-docs-cjk-brand, {font.family.base}", "fontSize": "{font.size.16}", "lineHeight": "{font.line-height.24}", "fontWeight": "{font.weight.semibold}" },
         "$extensions": { "com.ddmc": { "label": "文档站·文字·站名", "provisional": true } },
-        "$description": "顶部栏站名 16/24 字重 600，HeroUI 文档站实测（方案 §14）"
+        "$description": "顶部栏站名 16/24 字重 600，HeroUI 文档站实测（方案 §14）。字体列表最前面是只覆盖汉字与全角标点的别名 ddmc-docs-cjk-brand：汉字按 docs.font.cjk-size.brand（14）显示，英文、数字仍是 16（设计负责人 2026-09-30 决定只缩小汉字，跟进计划 R3、F3；别名的 @font-face 由构建生成到 dist/docs-cjk-fonts.css）"
+      }
+    },
+    "font": {
+      "cjk-size": {
+        "h1": {
+          "$type": "dimension",
+          "$value": "25px",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·一级标题", "provisional": true } },
+          "$description": "一级标题（docs.text.h1）里汉字与全角标点的字号 25：28 × 14/16 = 24.5，取整为 25；原始字号阶梯里没有 25，直接登记像素值。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.h1 的字号仍是 28），行高不变。构建时据此生成 ddmc-docs-cjk-h1 的 @font-face，size-adjust = 25 ÷ 28"
+        },
+        "h2": {
+          "$type": "dimension",
+          "$value": "21px",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·二级标题", "provisional": true } },
+          "$description": "二级标题（docs.text.h2）里汉字与全角标点的字号 21：24 × 14/16 = 21；原始字号阶梯里没有 21，直接登记像素值。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.h2 的字号仍是 24），行高不变。构建时据此生成 ddmc-docs-cjk-h2 的 @font-face，size-adjust = 21 ÷ 24"
+        },
+        "h3": {
+          "$type": "dimension",
+          "$value": "{font.size.18}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·三级标题", "provisional": true } },
+          "$description": "三级标题（docs.text.h3）里汉字与全角标点的字号 18：20 × 14/16 = 17.5，取整为 18；取原始字号 font.size.18。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.h3 的字号仍是 20），行高不变。构建时据此生成 ddmc-docs-cjk-h3 的 @font-face，size-adjust = 18 ÷ 20"
+        },
+        "body": {
+          "$type": "dimension",
+          "$value": "{font.size.14}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·正文", "provisional": true } },
+          "$description": "正文（docs.text.body）里汉字与全角标点的字号 14：16 × 14/16 = 14；取原始字号 font.size.14。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.body 的字号仍是 16），行高不变。构建时据此生成 ddmc-docs-cjk-body 的 @font-face，size-adjust = 14 ÷ 16"
+        },
+        "card-title": {
+          "$type": "dimension",
+          "$value": "{font.size.14}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·卡片标题", "provisional": true } },
+          "$description": "卡片标题（docs.text.card-title）里汉字与全角标点的字号 14：16 × 14/16 = 14；取原始字号 font.size.14。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.card-title 的字号仍是 16），行高不变。构建时据此生成 ddmc-docs-cjk-card-title 的 @font-face，size-adjust = 14 ÷ 16"
+        },
+        "brand": {
+          "$type": "dimension",
+          "$value": "{font.size.14}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·站名", "provisional": true } },
+          "$description": "站名（docs.text.brand）里汉字与全角标点的字号 14：16 × 14/16 = 14；取原始字号 font.size.14。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.brand 的字号仍是 16），行高不变。构建时据此生成 ddmc-docs-cjk-brand 的 @font-face，size-adjust = 14 ÷ 16"
+        },
+        "search-input": {
+          "$type": "dimension",
+          "$value": "{font.size.16}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·搜索输入", "provisional": true } },
+          "$description": "搜索输入（docs.text.search-input）里汉字与全角标点的字号 16：18 × 14/16 = 15.75，取整为 16；取原始字号 font.size.16。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.search-input 的字号仍是 18），行高不变。构建时据此生成 ddmc-docs-cjk-search-input 的 @font-face，size-adjust = 16 ÷ 18"
+        },
+        "nav": {
+          "$type": "dimension",
+          "$value": "{font.size.12}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·导航", "provisional": true } },
+          "$description": "导航（docs.text.nav）里汉字与全角标点的字号 12：14 × 14/16 = 12.25，取整为 12；取原始字号 font.size.12。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.nav 的字号仍是 14），行高不变。构建时据此生成 ddmc-docs-cjk-nav 的 @font-face，size-adjust = 12 ÷ 14"
+        },
+        "label": {
+          "$type": "dimension",
+          "$value": "{font.size.12}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·标签", "provisional": true } },
+          "$description": "标签（docs.text.label）里汉字与全角标点的字号 12：14 × 14/16 = 12.25，取整为 12；取原始字号 font.size.12。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.label 的字号仍是 14），行高不变。构建时据此生成 ddmc-docs-cjk-label 的 @font-face，size-adjust = 12 ÷ 14"
+        },
+        "table": {
+          "$type": "dimension",
+          "$value": "{font.size.12}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·表格", "provisional": true } },
+          "$description": "表格（docs.text.table）里汉字与全角标点的字号 12：14 × 14/16 = 12.25，取整为 12；取原始字号 font.size.12。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.table 的字号仍是 14），行高不变。构建时据此生成 ddmc-docs-cjk-table 的 @font-face，size-adjust = 12 ÷ 14"
+        },
+        "table-head": {
+          "$type": "dimension",
+          "$value": "{font.size.12}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·表头", "provisional": true } },
+          "$description": "表头（docs.text.table-head）里汉字与全角标点的字号 12：14 × 14/16 = 12.25，取整为 12；取原始字号 font.size.12。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.table-head 的字号仍是 14），行高不变。构建时据此生成 ddmc-docs-cjk-table-head 的 @font-face，size-adjust = 12 ÷ 14"
+        },
+        "toc": {
+          "$type": "dimension",
+          "$value": "{font.size.11}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·本页目录", "provisional": true } },
+          "$description": "本页目录（docs.text.toc）里汉字与全角标点的字号 11：13 × 14/16 = 11.375，取整为 11；取原始字号 font.size.11。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.toc 的字号仍是 13），行高不变。构建时据此生成 ddmc-docs-cjk-toc 的 @font-face，size-adjust = 11 ÷ 13"
+        },
+        "button-sm": {
+          "$type": "dimension",
+          "$value": "{font.size.11}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·小按钮", "provisional": true } },
+          "$description": "小按钮（docs.text.button-sm）里汉字与全角标点的字号 11：12 × 14/16 = 10.5，取整为 11；取原始字号 font.size.11。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.button-sm 的字号仍是 12），行高不变。构建时据此生成 ddmc-docs-cjk-button-sm 的 @font-face，size-adjust = 11 ÷ 12"
+        },
+        "badge": {
+          "$type": "dimension",
+          "$value": "{font.size.9}",
+          "$extensions": { "com.ddmc": { "label": "文档站·中文字号·小标记", "provisional": true } },
+          "$description": "小标记（docs.text.badge）里汉字与全角标点的字号 9：10 × 14/16 = 8.75，取整为 9；取原始字号 font.size.9。设计负责人 2026-09-30 决定：只缩小汉字，按 14/16 同比取整（「正文改为 14 号字，其他字号相应降级」→「仅针对中文部分」→「字号值取整」，跟进计划 R3、F3）；英文、数字、代码的字号不变（docs.text.badge 的字号仍是 10），行高不变。构建时据此生成 ddmc-docs-cjk-badge 的 @font-face，size-adjust = 9 ÷ 10"
+        }
+      },
+      "cjk-local": {
+        "regular": {
+          "$type": "fontFamily",
+          "$value": ["PingFangSC-Regular", "PingFang SC Regular", "MicrosoftYaHei", "Microsoft YaHei", "NotoSansCJKsc-Regular", "Noto Sans CJK SC Regular", "SourceHanSansSC-Regular", "Source Han Sans SC Regular"],
+          "$extensions": { "com.ddmc": { "label": "文档站·中文别名·常规字体", "provisional": true } },
+          "$description": "中文别名（ddmc-docs-cjk-<层级>）字重 400 那条 @font-face 的 src：按顺序找本机装着的第一个——macOS 苹方常规体、Windows 微软雅黑、Linux 的 Noto Sans CJK SC 与思源黑体常规体。写 PostScript 名与全名：local() 只认具体的字面，不认家族名（本机 Chromium 实测 PingFang SC 这样的家族名匹配不上）。一个都找不到时别名不生效，汉字退回原来的字体与字号。设计负责人 2026-09-30 决定只缩小汉字（跟进计划 R3、F3）；按 F3 补充说明裁定 3 登记为设计变量，按字重分"
+        },
+        "medium": {
+          "$type": "fontFamily",
+          "$value": ["PingFangSC-Medium", "PingFang SC Medium", "MicrosoftYaHei", "Microsoft YaHei", "NotoSansCJKsc-Medium", "Noto Sans CJK SC Medium", "SourceHanSansSC-Medium", "Source Han Sans SC Medium"],
+          "$extensions": { "com.ddmc": { "label": "文档站·中文别名·中黑字体", "provisional": true } },
+          "$description": "中文别名字重 500 那条 @font-face 的 src：macOS 苹方中黑体；微软雅黑没有中黑，用常规（与浏览器给 500 挑字面的结果一致：500 先找 400）；Noto Sans CJK SC、思源黑体有中黑。写 PostScript 名与全名，原因同 docs.font.cjk-local.regular。设计负责人 2026-09-30 决定只缩小汉字（跟进计划 R3、F3）"
+        },
+        "semibold": {
+          "$type": "fontFamily",
+          "$value": ["PingFangSC-Semibold", "PingFang SC Semibold", "MicrosoftYaHei-Bold", "Microsoft YaHei Bold", "NotoSansCJKsc-Bold", "Noto Sans CJK SC Bold", "SourceHanSansSC-Bold", "Source Han Sans SC Bold"],
+          "$extensions": { "com.ddmc": { "label": "文档站·中文别名·中粗字体", "provisional": true } },
+          "$description": "中文别名字重 600 那条 @font-face 的 src，正文里的加粗（strong 是 bolder，400 → 700）也落到这一条：macOS 苹方中粗体；微软雅黑、Noto Sans CJK SC、思源黑体没有中粗，用粗体（CSS 字重匹配 600 先找更粗的）。每档字重都有真的字面，不让浏览器拿常规字面合成粗体（F3 补充说明裁定 3）。写 PostScript 名与全名，原因同 docs.font.cjk-local.regular。设计负责人 2026-09-30 决定只缩小汉字（跟进计划 R3、F3）"
+        }
+      },
+      "cjk-unicode-range": {
+        "$type": "string",
+        "$value": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FFEF, U+20000-3FFFF",
+        "$extensions": { "com.ddmc": { "label": "文档站·中文别名·覆盖范围", "provisional": true } },
+        "$description": "中文别名 @font-face 的 unicode-range：只有这些字符用别名（缩小后的中文字号），其余字符落到原来的字体、原来的字号。包含：CJK 部首补充与康熙部首（U+2E80–2FDF）、表意文字描述符（U+2FF0–2FFF）、CJK 符号与标点（U+3000–303F，含全角空格与、。「」【】《》）、注音符号（U+3100–312F、U+31A0–31BF）、CJK 笔画（U+31C0–31EF）、汉字扩展 A（U+3400–4DBF）、汉字基本区（U+4E00–9FFF）、兼容汉字（U+F900–FAFF）、竖排形式（U+FE10–FE1F）、CJK 兼容形式（U+FE30–FE4F）、半角及全角形式（U+FF00–FFEF，含，：；！？（）～￥）、第二与第三辅助平面的汉字（U+20000–3FFFF，扩展 B 以后各区与兼容汉字补充）。不含中英文共用的标点：U+2018–201D 弯引号、U+2014 破折号、U+2026 省略号、U+00B7 间隔号（免得英文里的引号、破折号换成中文字体并跟着缩小，F3 补充说明裁定 2），这些字符保持原字号；也不含日文假名、韩文。设计负责人 2026-09-30 决定只缩小汉字（跟进计划 R3、F3）"
       }
     },
     "color": {

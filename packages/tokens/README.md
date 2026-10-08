@@ -21,6 +21,7 @@ src/
                 component/ 移到这里单独分层）。新增 app 级别变量时同样按 app 名新增文件。
 scripts/
   build.ts      构建脚本，导出 build({ srcDir, outDir })，命令行直接执行会用 src/ → dist/
+  docs-cjk-fonts.ts  文档站「只缩小汉字」的字体别名生成器（build.ts 调用，产出 dist/docs-cjk-fonts.css，见下）
 dist/           构建产物（提交进仓库，见下）
 ```
 
@@ -67,6 +68,7 @@ import { vars, values } from '@ddmc-ds/tokens'
 import '@ddmc-ds/tokens/tokens.css'   // :root 下的语义值 + 组件值 + app 值（CSS 变量，取值已解析）
 import '@ddmc-ds/tokens/theme.css'    // Tailwind v4 @theme 主题 + 工具类
 import '@ddmc-ds/tokens/primitives.css' // 原始值 CSS 变量（只给文档站设计变量页用）
+import '@ddmc-ds/tokens/docs-cjk-fonts.css' // 文档站专用：docs.text.* 的「只缩小汉字」字体别名（@font-face，见下）
 import tokensManifest from '@ddmc-ds/tokens/tokens.json' // 设计变量清单（共享接口 A/D）
 import { loadTokenManifest } from '@ddmc-ds/tokens/manifest' // node 端读取入口（共享接口 E）
 
@@ -85,6 +87,20 @@ const manifest = loadTokenManifest() // 缺省读本包自己的 dist/tokens.jso
 **`values` 的导入范围受限（阶段 2 任务 4 需求 3）**：`pnpm lint:tokens` 的 `TL_VALUES` 规则只允许 `packages/ui/src/token-values.ts`、`apps/docs/src/pages/tokens/**`、`tools/**`、测试文件，以及 `exemptions.json` 里额外登记的少数脚本（如 `apps/export/scripts/export.ts`，手写不经过 Tailwind 管线的 HTML，没有 CSS 变量可用）导入 `values`；组件/业务代码一律应该用 `vars`（CSS 变量引用）或对应的 Tailwind 工具类，只有确实需要"解析后的字面量"做数值运算（如 `token-values.ts` 的 `spaceToPx`/`radiusToPx`）或展示原始取值（文档站）时才走 `values`，且要收在允许的文件里，不要在别处再 `import { values }`。
 
 `@ddmc-ds/tokens/manifest` 是全仓库唯一的设计变量清单读取入口（阶段 2 任务 4 需求 4）：`TokenEntry`/`TokenManifest`/`ThemeKey` 三个类型只在这里定义一次，`tools/governance`、`tools/figma`、`packages/page/scripts/manifest.ts`、`tools/token-lint`（node 端）与 `apps/docs`（浏览器端，只 `import type`）都从这里导入，不再各自维护一份容易漏同步的副本。
+
+## 文档站的中文字体别名（`dist/docs-cjk-fonts.css`，跟进计划 F3）
+
+设计负责人 2026-09-30 决定文档站的中文字号降一级、只缩小汉字（英文、数字、代码不变）。做法：`docs.text.<层级>` 的字体列表最前面是一个只覆盖
+汉字与全角标点的别名 `ddmc-docs-cjk-<层级>`，构建按设计变量给每个别名、每档字重写一条 `@font-face`：
+
+- `unicode-range` 取 `docs.font.cjk-unicode-range`（汉字、中文标点、全角字符等；不含中英共用的弯引号、破折号、省略号）；
+- `size-adjust` = `docs.font.cjk-size.<层级>` ÷ `docs.text.<层级>` 的字号（四位小数、只进不舍，渲染出的汉字正好是整数像素）；
+- `src` 只有 `local()`，取 `docs.font.cjk-local.<字重>` 登记的本机字体名（苹方、微软雅黑、Noto Sans CJK SC……的 PostScript 名与全名），没有网络请求；
+  字重取 `font.weight.<字重>`，每档都是真的字面。
+
+`@font-face` 的描述符不支持 `var()`，这些数只能在构建期由设计变量算成字面量。别名与中文字号对不上（登记了中文字号却没在字体列表里用别名、
+用了别名却没登记中文字号、字号不是像素值等）时构建直接失败。共用的 `font.family.base` 不改，组件预览与导出页面不受影响。
+文档站的 `apps/docs/src/docs.css` 引入这份文件；其它包用不到它。测试见 `test/docs-cjk-fonts.test.ts`。
 
 ## 构建
 

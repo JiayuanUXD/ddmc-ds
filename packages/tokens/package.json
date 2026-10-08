@@ -17,6 +17,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./primitives.css": "./dist/primitives.css",
+    "./docs-cjk-fonts.css": "./dist/docs-cjk-fonts.css",
     "./tokens.json": "./dist/tokens.json",
     "./tokens-lite.json": "./dist/tokens-lite.json"
   },

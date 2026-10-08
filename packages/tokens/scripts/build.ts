@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import StyleDictionary from 'style-dictionary'
 import type { LiteTokenManifest, PlannedComponent, TokenEntry, TokenManifest, ThemeKey } from '../src/manifest.js'
 import { cssVarFromPathSegments, segmentToCamel } from '../src/path-utils.js'
+import { buildDocsCjkFontsCss, DOCS_CJK_FONTS_FILE } from './docs-cjk-fonts.js'
 
 export interface BuildOptions {
   srcDir: string
@@ -515,7 +516,13 @@ export async function build(options: BuildOptions): Promise<void> {
     entryCssValue,
   )
 
+  // ── docs-cjk-fonts.css：文档站「只缩小汉字」的字体别名（跟进计划 F3，见 scripts/docs-cjk-fonts.ts）。@font-face 的描述符不支持 var()，
+  // size-adjust、unicode-range、src 只能由设计变量在这里算成字面量；校验不过（别名与中文字号对不上等）直接让构建失败。
+  // 一个中文字号都没登记时（夹具、其它源目录）也写出这份文件，只有开头的说明。
+  const docsCjkFontsCss = buildDocsCjkFontsCss(entries)
+
   writeFile(join(outDir, 'tokens.css'), tokensCss)
+  writeFile(join(outDir, DOCS_CJK_FONTS_FILE), docsCjkFontsCss)
   writeFile(join(outDir, 'primitives.css'), primitivesCss)
   writeFile(join(outDir, 'theme.css'), themeCss)
   writeFile(join(outDir, 'index.js'), indexJs)
