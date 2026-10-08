@@ -13,9 +13,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
+import { componentTokenGroups } from '../../src/data/component-tokens.js'
 import { loadGuide } from '../../src/data/guides.js'
+import { DocsHeading } from '../../src/layout/DocsHeading.js'
 import { createSlugger } from '../../src/layout/heading-slug.js'
 import { Shell } from '../../src/layout/Shell.js'
+import { PIN_SETTLE_MS } from '../../src/layout/useHashScroll.js'
 import { GuidePage } from '../../src/pages/guides/GuidePage.js'
 import { LAZY_WAIT } from './lazy-wait.js'
 
@@ -219,6 +222,31 @@ describe('标题 id 稳定（裁定 3）', () => {
   })
 })
 
+describe('标题 id 去重与组件值分组（F4 评审 Minor 3、4）', () => {
+  it('DocsHeading 不传 id：同一页里重名的标题与构建期同一规则去重（第一个不加序号，之后 -2、-3），锚点链接跟着 id 走；已被别的元素占用的 id 让开', async () => {
+    const screen = await render(
+      <MemoryRouter>
+        <p id="其它">已占用</p>
+        <DocsHeading level={2}>参数</DocsHeading>
+        <DocsHeading level={3}>参数</DocsHeading>
+        <DocsHeading level={2}>参数</DocsHeading>
+        <DocsHeading level={2}>其它</DocsHeading>
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByRole('heading', { name: '其它' })).toBeInTheDocument()
+    const headings = [...document.querySelectorAll('h2, h3')]
+    expect(headings.map((h) => h.id)).toEqual(['参数', '参数-2', '参数-3', '其它-2'])
+    expect(headings.map((h) => h.querySelector('a')?.getAttribute('href'))).toEqual(['#参数', '#参数-2', '#参数-3', '#其它-2'])
+  })
+
+  it('设计变量组件值页：分组标题的 id 就是 kebab 组件名（不带中文名、规划说明）', async () => {
+    await renderAt(['/tokens/component'])
+    await expect.poll(() => document.querySelectorAll('[data-docs-article] h2').length, LAZY_WAIT).toBeGreaterThan(2)
+    const ids = [...document.querySelectorAll('[data-docs-article] h2')].map((h) => h.id)
+    expect(ids).toEqual(componentTokenGroups().map((group) => group.kebabName))
+  })
+})
+
 /** 指南页换成夹具正文（test/fixtures/docs/guides/links.mdx，经同一套 MDX 插件编译）：路由仍是一篇真实指南的地址 */
 const loadLinksFixture = async (): Promise<ComponentType> => (await import('../fixtures/docs/guides/links.mdx')).default
 /** page-config 的地址上用夹具正文，别的指南照常加载真实正文（跳过去以后看真实的标题） */
@@ -275,6 +303,23 @@ describe('指南里的链接（裁定 4）', () => {
       expect(clicks.prevented, '路由接管了这次点击').toEqual([true])
       await expect.element(screen.getByTestId('location')).toHaveTextContent(to)
       expect(document.querySelector('.docs-header')).toBe(header)
+    } finally {
+      clicks.dispose()
+    }
+  })
+
+  it.each([
+    ['预览页入口', '/preview.html'],
+    ['许可声明文件', '/third-party-notices.txt'],
+  ])('站内的非路由地址「%s」（%s）走原生链接，不交给路由（F4 评审 Minor 5）', async (name, href) => {
+    const clicks = recordClicks()
+    try {
+      const screen = await renderFixtureGuide()
+      const link = screen.getByRole('link', { name, exact: true })
+      await expect.element(link).toHaveAttribute('href', href)
+      await userEvent.click(link.element())
+      expect(clicks.prevented, '路由没有拦下这次点击').toEqual([false])
+      await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/guides\/getting-started$/)
     } finally {
       clicks.dispose()
     }
@@ -387,6 +432,39 @@ describe('锚点定位不怕版面后变（根治「后退到 #tokens」的偶�
     await expect.poll(() => document.querySelector<HTMLElement>('[data-testid="above"]')!.offsetHeight).toBe(900)
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
     expect(window.scrollY, '用户滚走以后版面再变，不再拉回目标').toBe(0)
+  })
+
+  /** 等两帧：让 MutationObserver、ResizeObserver 排进来的那一次检查跑完 */
+  const twoFrames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+
+  it('窗口失去焦点（焦点进了预览 iframe、切到别的窗口）就松开：之后版面再变，不再拉回（F4 评审 Minor 2）', async () => {
+    document.documentElement.style.overflowAnchor = 'none'
+    const { grow } = renderLate()
+    await expect.poll(() => atHeaderOffset('target'), LAZY_WAIT).toBe(true)
+    const scrollY = window.scrollY
+    window.dispatchEvent(new FocusEvent('blur'))
+    grow(900)
+    await expect.poll(() => document.querySelector<HTMLElement>('[data-testid="above"]')!.offsetHeight).toBe(900)
+    await twoFrames()
+    expect(window.scrollY, '失去焦点以后不再钉住目标').toBe(scrollY)
+    expect(atHeaderOffset('target')).toBe(false)
+  })
+
+  it(`版面稳定 PIN_SETTLE_MS（${PIN_SETTLE_MS} 毫秒）以后自动松开：再变版面不再拉回；稳定之前的变化照常重新定位（F4 评审 Minor 2）`, async () => {
+    document.documentElement.style.overflowAnchor = 'none'
+    const { grow } = renderLate()
+    await expect.poll(() => atHeaderOffset('target'), LAZY_WAIT).toBe(true)
+    const placedY = window.scrollY
+    grow(400)
+    await expect.poll(() => document.querySelector<HTMLElement>('[data-testid="above"]')!.offsetHeight).toBe(400)
+    await expect.poll(() => window.scrollY, { message: '稳定之前的变化：重新定位（往下 300）' }).toBe(placedY + 300)
+    expect(atHeaderOffset('target')).toBe(true)
+    const scrollY = window.scrollY
+    await new Promise<void>((resolve) => window.setTimeout(resolve, PIN_SETTLE_MS + 200))
+    grow(900)
+    await expect.poll(() => document.querySelector<HTMLElement>('[data-testid="above"]')!.offsetHeight).toBe(900)
+    await twoFrames()
+    expect(window.scrollY, '稳定以后不再钉住目标').toBe(scrollY)
   })
 
   it('程序滚动（不是锚点自己）之后同样不再拉回', async () => {

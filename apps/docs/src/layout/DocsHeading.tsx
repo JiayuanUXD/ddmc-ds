@@ -3,15 +3,15 @@
 // 链接带 data-docs-hash-link，外壳（Shell）拦下来用路由把 hash 写进地址（replace），滚动交给 useHashScroll。
 // 链接放在标题里（标题后面的兄弟元素不变，正文里「#api-props + 表格」这类相邻关系照旧）；图标没有文字，标题的 textContent（本页目录、
 // 搜索用它）不带 #。标题自己的可访问名称用 aria-label 定为标题文字——不然读屏会把链接的名称也算进标题，读成「参数 链接到本节：参数」。
-// 显示与隐藏写在样式表里（styles/prose.css 的 .docs-heading-anchor）。
+// 显示与隐藏写在样式表里（styles/shell.css 的 .docs-heading-anchor）。
 //
 // React 写的各节标题用 <DocsHeading>；指南（MDX）经 pages/guides/guide-components.tsx 把 h2、h3 换成它；组件页使用规则是 marked 渲染的
 // HTML，由 pages/components/RulesProse.tsx 用 portal 把 <HeadingAnchor> 放进去。
 import { Hash } from 'lucide-react'
-import { isValidElement } from 'react'
+import { isValidElement, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { DocsIcon } from '../icons/DocsIcon.js'
-import { headingSlug } from './heading-slug.js'
+import { createSlugger, headingSlug } from './heading-slug.js'
 
 /** React 节点里的文字（与渲染出来的 textContent 一致）：字符串、数字按顺序拼起来，元素取它的 children */
 export function nodeText(node: ReactNode): string {
@@ -33,18 +33,42 @@ export function HeadingAnchor({ id, text }: { id: string; text: string }) {
 
 export interface DocsHeadingProps {
   level: 2 | 3 | 4
-  /** 不给就按标题文字算（headingSlug）。同一页里可能重名的标题要自己给 id */
+  /** 不给就按标题文字算，同一页里重名的去重（见 dedupedId） */
   id?: string
   className?: string
   children?: ReactNode
 }
 
+/** 不传 id 的标题带这个属性，值是按文字算出的 slug（没去重） */
+const AUTO_ID_ATTR = 'data-docs-auto-id'
+
+/** 不传 id 的标题在页面里的最终 id（F4 评审 Minor 3）：与指南构建期同一规则（createSlugger）——按文档顺序，重名的第一个不加序号、之后
+ * -2、-3；页面上别的元素（显式给了 id 的标题、其它带 id 的元素）已经占着的 id 让开，与运行时补 id（heading-ids.ts）一致。每个标题各算
+ * 一遍、算法相同，结果一致；只看文档里在它前面的自动标题，后来插进来的标题不会改动已经有的 id */
+function dedupedId(heading: HTMLElement): string {
+  const autoHeadings = [...document.querySelectorAll<HTMLElement>(`[${AUTO_ID_ATTR}]`)]
+  const taken = new Set([...document.querySelectorAll('[id]')].filter((element) => !element.hasAttribute(AUTO_ID_ATTR)).map((element) => element.id))
+  const slug = createSlugger((candidate) => taken.has(candidate))
+  for (const other of autoHeadings) {
+    const id = slug(other.getAttribute(AUTO_ID_ATTR) ?? '')
+    if (other === heading) return id
+  }
+  return heading.getAttribute(AUTO_ID_ATTR) ?? ''
+}
+
 export function DocsHeading({ level, id, className, children }: DocsHeadingProps) {
   const Tag = `h${level}` as const
   const text = nodeText(children).trim()
-  const headingId = id ?? headingSlug(text)
+  const baseId = headingSlug(text)
+  const ref = useRef<HTMLHeadingElement>(null)
+  const [autoId, setAutoId] = useState(baseId)
+  // 在浏览器绘制之前定下去重后的 id，页面上不会有一帧出现重复的 id
+  useLayoutEffect(() => {
+    if (id === undefined && ref.current) setAutoId(dedupedId(ref.current))
+  }, [id, baseId])
+  const headingId = id ?? autoId
   return (
-    <Tag id={headingId} className={className} aria-label={text}>
+    <Tag ref={ref} id={headingId} className={className} aria-label={text} {...(id === undefined ? { [AUTO_ID_ATTR]: baseId } : {})}>
       {children}
       <HeadingAnchor id={headingId} text={text} />
     </Tag>
