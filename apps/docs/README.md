@@ -22,8 +22,11 @@
 
 ## 写指南
 
-- 指南放在仓库根的 `docs/guides/`，`.md` 或 `.mdx` 都行，新增时在 `src/data/guides-order.ts` 登记顺序；第一个一级标题是指南标题，二、三级标题
-  按文字生成锚点 id。
+- 指南放在仓库根的 `docs/guides/`，`.md` 或 `.mdx` 都行，新增时在 `src/data/guides-order.ts` 登记顺序；第一个一级标题是指南标题。
+- 二、三级标题的 id 在构建期按标题文字生成（`src/layout/heading-slug.ts`，运行时给其余页面补 id 用同一个函数）：英文转小写，中文原样，标点与符号去掉（只留 `-`、`_`），空白连成一个 `-`；
+  同一页重名的依次加 `-2`、`-3`；作者手写的 id 优先，不会被自动生成的撞掉。所以改标题文字会改它的 id，指向旧 id 的链接要同步改。
+- 指南里的站内链接：路径能匹配文档站某条路由的走路由（不整页刷新，`/guides/` 下的 `.md`、`.mdx` 后缀会去掉），不是路由的站内地址（如 `/preview.html`、`/third-party-notices.txt`）走原生链接；带协议的是外链，原样输出。
+- 围栏代码自动语法高亮：标 `tsx`、`ts`、`json`、`bash`（`sh`、`shell`）的会上色，别的语言或没标语言显示纯文本，不报错。
 - 支持 GFM：管道表格、任务列表、裸网址、删除线。删除线只认 `~~双波浪线~~`，`3~5 天` 这样的单个波浪线原样显示。
 - `.md` 按普通 Markdown 编译，**不支持原始 HTML**：`<kbd>K</kbd>` 这样的标签会被丢掉、只剩里面的文字（不报错）。要用 HTML 或组件就写成
   `.mdx`，用 JSX。`.md` 里的 `<文件1>`、`{color.text.primary}` 这类不是标签的尖括号与花括号原样显示。
@@ -37,6 +40,12 @@
   HeroUI 自己的组件用 Gravity UI 图标，文档站在同一处用同一个图标——`lucide-react`（ISC，固定 0.533.0，原因见 `src/icons/DocsIcon.tsx`）与
   `@gravity-ui/icons`（MIT），只加在本包里，按名字引入、只打包用到的，经 `DocsIcon` 渲染（对读屏隐藏，尺寸取 `--size-*` 变量）。
   叮咚自己的 `Icon` 只留在 Icon 组件页的「全部图标」图库和设计变量·版式页的机型示意里。
+- 锚点：点右侧本页目录的条目用路由把 `#标题` 写进地址栏（replace，不新增历史记录，不整页跳转）；二、三级标题末尾有 `#` 锚点链接（`DocsHeading`，悬停标题或键盘聚焦链接时显示，
+  可访问名称是「链接到本节：标题」）；打开带 `#标题` 的地址后，目标定位完还会继续钉住一阵——上方按需加载的内容让它挪位置就重新定位，用户滚动、按键、点击、窗口失去焦点，或版面连续 3 秒没让目标挪动，就松开（`src/layout/useHashScroll.ts`）。
+  标题 id 不依赖本页目录是否显示，1280 以下同样有 id。
+- 代码语法高亮：Shiki，细粒度引入（`shiki/core` + JavaScript 正则引擎，只带 tsx、json、shellscript 三种语法；`ts` 借 tsx，`bash`/`sh`/`shell` 借 shellscript），
+  在按需 chunk 里（`src/code/`，经 `React.lazy` 引入，gzip 约 78 KB，不进首屏）。配色是 Shiki 的 CSS 变量主题：每个记号类别对应一个 `docs.color.code-*` 设计变量（浅色、深色各 8 个），颜色写在样式表里，
+  不写在 JS 里。`CodeBlock`（示例代码、引入代码）、指南和组件页使用规则里的围栏代码是同一套；复制按钮复制的是原文；认不出的语言、还没加载完、加载失败时都显示纯文本。
 - 左侧目录随栏目变化；右侧本页目录从正文的二、三级标题生成，宽度 ≥ 1280 才显示。窄于 1024 时左侧目录收进抽屉；窄于 640（手机）
   时进入紧凑模式：顶部栏与正文收紧、搜索框只留图标。断点都是 `docs.breakpoint-*` 变量。
 - 每个页面有自己的浏览器标题（「页面 · 栏目 · 叮咚设计系统」）；按需加载的部分下载失败时，正文显示「加载失败，请刷新页面重试。」，
@@ -54,7 +63,8 @@
   「没有找到这个页面。」，要看声明请用 `pnpm build` 之后的 `vite preview`。
 - `pnpm test` / `pnpm typecheck`：本目录测试与类型检查。`test/build-lazy.test.ts` 用字节预算和结构断言守着首屏的边界：
   预算数字不要改，超了先查是什么混进了首屏。组件页的「设计变量」一节读 `dist-manifest/`（git 忽略的构建产物），浏览器测试开始前
-  由 `test/global-setup.ts` 每次都重新生成（跑 `pnpm manifest` 背后的同一个脚本，约 0.3 秒，写到临时目录再原子地换过去），干净检出上不用先 `pnpm manifest`，旧清单也不会被沿用。
+  由 `test/global-setup.ts` 每次都重新生成（跑 `pnpm manifest` 背后的同一个脚本，约 0.3 秒，写到临时目录再原子地换过去），干净检出上不用先 `pnpm manifest`，旧清单也不会被沿用。文档站读的两份清单（`components.json`、`blocks.json`）在构建时只留用到的字段（名称、中文名、层级、设计变量的路径与中文名与 CSS 变量名），
+  由 `scripts/manifest-fields-plugin.ts` 裁剪（`src/data/manifest.ts` 的 glob 带 `?docs-fields` 后缀）；使用规则正文读各组件自己的 `rules.md`，不走清单。开发服务器预打包 Shiki（`scripts/optimize-deps.ts` 一份列表，测试配置共用），免得第一次打开带代码的页面时整页刷新。
 
 ## 部署 `dist/` 时的注意事项
 
