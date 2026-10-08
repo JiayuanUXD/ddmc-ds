@@ -1,7 +1,7 @@
 // manifest 脚本测试（任务 9，裁决 1）：用 `pnpm exec tsx` 跑真实脚本，`--out` 指向临时目录，
 // 不写进仓库的 dist-manifest/（该目录被 git 忽略，但测试仍应避免依赖/污染仓库内的产物）。
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -183,6 +183,9 @@ describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-r
 // 整个 JSON 结构的每个字符串字段，不假设只有哪几个具体字段名会中招——新字段以后加了同样受保护。
 const PROCESS_NOTE_PATTERN = /fix round|P\d+-R\d+|Task\s?\d+|阶段\s?\d+\s?任务/
 
+// 接手 T6（评审 C1 第 2 条）：条目新增的 `rules` 字段是 rules.md 全文，而本守卫自己就说「沿革记录应该写在各组件的
+// rules.md」——所以只跳过每个条目顶层的 `rules` 键（它与 rules.md 逐字相等，由下面「条目带 rules」用例钉住），
+// 其余字段照查。
 function collectProcessNoteHits(value: unknown, path: string, hits: string[]): void {
   if (typeof value === 'string') {
     if (PROCESS_NOTE_PATTERN.test(value)) hits.push(`${path}: ${value}`)
@@ -204,9 +207,35 @@ describe('manifest：components.json/blocks.json 不含内部过程记录（fina
     const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as unknown[]
     const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as unknown[]
     const hits: string[] = []
-    components.forEach((c, i) => collectProcessNoteHits(c, `components[${i}]`, hits))
-    blocksManifest.forEach((b, i) => collectProcessNoteHits(b, `blocks[${i}]`, hits))
+    const withoutRules = (entry: unknown) => {
+      const { rules: _rules, ...rest } = entry as Record<string, unknown>
+      return rest
+    }
+    components.forEach((c, i) => collectProcessNoteHits(withoutRules(c), `components[${i}]`, hits))
+    blocksManifest.forEach((b, i) => collectProcessNoteHits(withoutRules(b), `blocks[${i}]`, hits))
     expect(hits).toEqual([])
+  }, 30000)
+})
+
+// 接手 T6（评审 C1 第 2 条、总体方案 §6.4 第 2 条「AI 读取 blocks.json、components.json（含参数定义、使用规则）」）
+describe('manifest：条目带 rules（rules.md 全文）', () => {
+  it('blocks.json/components.json 每个条目都有 rules 字段（字符串或 null），内容等于对应 rules.md', () => {
+    const outDir = mkTmp('ddmc-manifest-')
+    runManifest(outDir)
+    const repoRoot = resolve(packageRoot, '../..')
+    let withRules = 0
+    for (const file of ['components.json', 'blocks.json']) {
+      const entries = JSON.parse(readFileSync(join(outDir, file), 'utf8')) as Array<{ name: string; source: string; rules?: unknown }>
+      expect(entries.length).toBeGreaterThan(0)
+      for (const entry of entries) {
+        expect(entry, `${file} ${entry.name} 没有 rules 字段`).toHaveProperty('rules')
+        const rulesPath = join(repoRoot, entry.source, 'rules.md')
+        const expected = existsSync(rulesPath) ? readFileSync(rulesPath, 'utf8') : null
+        expect(entry.rules, `${file} ${entry.name} 的 rules 与 ${entry.source}/rules.md 不一致`).toBe(expected)
+        if (expected !== null) withRules++
+      }
+    }
+    expect(withRules).toBeGreaterThan(0)
   }, 30000)
 })
 

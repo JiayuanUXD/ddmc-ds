@@ -1,6 +1,36 @@
 import type { AIContext } from './context.js'
 
 /**
+ * 系统提示词字数上限（接手 T6）：DeepSeek 对话模型 64K token 上下文的保守换算，给用户提示与 4096 token 输出留余量。
+ * 超预算时的压缩顺序：① 规则摘要上限 600→300；② 清单 JSON Schema 去掉 `$schema`、`additionalProperties: false`
+ * 与和 label 相同的 `description`；③ 组件清单只留名字与中文名。仍超就停下汇报，不删参数定义与事件名。
+ */
+export const SYSTEM_PROMPT_MAX_CHARS = 80_000
+
+/**
+ * 压缩第 ② 步（实测超预算后启用，见 SYSTEM_PROMPT_MAX_CHARS）：递归去掉 `$schema`、`additionalProperties: false`，
+ * 以及与同一节点 `label` 相同的 `description`；类型、枚举、必填、label 与其余说明都保留。不改动传入对象。
+ */
+export function compactSchema(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(compactSchema)
+  if (!node || typeof node !== 'object') return node
+  const record = node as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(record)) {
+    if (key === '$schema') continue
+    if (key === 'additionalProperties' && value === false) continue
+    if (key === 'description' && typeof record.label === 'string' && value === record.label) continue
+    out[key] = compactSchema(value)
+  }
+  return out
+}
+
+/** 多行摘要缩进到条目下面 */
+function indent(text: string, pad: string): string {
+  return text.split('\n').join(`\n${pad}`)
+}
+
+/**
  * 组装针对 LLM 的高质量系统提示词（System Prompt）。
  * 明确页面配置 JSON 规范、骨架与插槽约束、所有可用楼层契约与动作模型。
  */
@@ -18,10 +48,22 @@ export function buildSystemPrompt(context: AIContext): string {
       const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`, `  示例入参: ${JSON.stringify(b.sampleProps)}`]
       // 参数定义（阶段 4–5 修复波 Track 6，评审 C1 第 2 条）：来自 dist-manifest/blocks.json 的
       // JSON Schema，让模型知道每个字段的类型/枚举/必填，而不是靠猜。清单缺失时退化为只给示例入参。
-      if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(b.propsSchema)}`)
+      if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(compactSchema(b.propsSchema))}`)
+      // 使用规则（接手 T6，评审 C1 第 2 条）：rules.md 的「什么时候用」「常见误用」摘要
+      if (b.rulesExcerpt) lines.push(`  使用规则摘要: ${indent(b.rulesExcerpt, '    ')}`)
       return lines.join('\n')
     })
     .join('\n')
+
+  const componentList =
+    context.components.length > 0
+      ? context.components
+          .map((c) => {
+            const head = `- **${c.name}**（${c.label}，${c.layer}）${c.summary ? `：${c.summary}` : ''}`
+            return c.rulesExcerpt ? `${head}\n  使用规则摘要: ${indent(c.rulesExcerpt, '    ')}` : head
+          })
+          .join('\n')
+      : '（没有读到 components.json：先运行 pnpm manifest）'
 
   const actionList = context.actions
     .map((a) => `- **${a.action}**：${a.description}\n  签名格式: \`${a.signature}\``)
@@ -62,6 +104,9 @@ ${templateList}
 
 ### 可用业务楼层（Blocks）
 ${blockList}
+
+### 可用组件（只用来理解楼层；页面配置里只能写楼层）
+${componentList}
 
 ### 可用动作列表（Actions）
 ${actionList}

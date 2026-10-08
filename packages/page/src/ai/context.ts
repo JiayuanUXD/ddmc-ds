@@ -18,6 +18,17 @@ export interface AIBlockInfo {
   events: AIBlockEvent[]
   sampleProps: Record<string, unknown>
   propsSchema?: Record<string, unknown>
+  /** rules.md 的使用规则摘要（来自 blocks.json 的 rules，见 `rulesExcerpt`）；清单缺失时为空字符串 */
+  rulesExcerpt: string
+}
+
+/** ui/biz 组件（来自 components.json）：只用来让模型理解楼层由什么组成，页面配置里只能写楼层（接手 T6） */
+export interface AIComponentInfo {
+  name: string
+  label: string
+  layer: string
+  summary: string
+  rulesExcerpt: string
 }
 
 export interface AITemplateInfo {
@@ -39,7 +50,90 @@ export interface AIActionInfo {
 export interface AIContext {
   templates: Record<string, AITemplateInfo>
   blocks: Record<string, AIBlockInfo>
+  /** components.json 里的全部 ui/biz 组件；清单缺失时为空数组 */
+  components: AIComponentInfo[]
   actions: AIActionInfo[]
+  /** 没读到的清单文件（如 `blocks.json`），生成时作为诊断提示「先运行 pnpm manifest」 */
+  missingManifests?: string[]
+}
+
+/** 楼层使用规则摘要每节的字数上限（超系统提示词预算时按 prompt.ts 的压缩顺序第 ① 步调小） */
+export const BLOCK_RULES_EXCERPT_LIMIT = 300
+/** 组件使用规则摘要每节的字数上限 */
+export const COMPONENT_RULES_EXCERPT_LIMIT = 200
+
+/** 摘要优先取的两节（按这个顺序拼接） */
+const RULES_SECTIONS = ['什么时候用', '常见误用'] as const
+/** 兜底取「一级标题后第一段」时跳过的节：这是治理状态记录（接手 T3 加到每份 rules.md），不是使用规则 */
+const NON_USAGE_SECTION = /^##\s*组件状态/
+
+function truncate(text: string, limit: number, source: string): string {
+  return text.length <= limit ? text : `${text.slice(0, limit)}…（全文见 ${source}/rules.md）`
+}
+
+/** 按二级标题切节：返回 [标题, 正文][]；一级标题与第一个二级标题之间的内容标题记为空字符串 */
+function splitSections(markdown: string): Array<[string, string]> {
+  const sections: Array<[string, string]> = []
+  let heading = ''
+  let body: string[] = []
+  for (const line of markdown.split('\n')) {
+    if (/^#\s/.test(line)) continue
+    if (/^##\s/.test(line)) {
+      sections.push([heading, body.join('\n')])
+      heading = line
+      body = []
+    } else {
+      body.push(line)
+    }
+  }
+  sections.push([heading, body.join('\n')])
+  return sections
+}
+
+/**
+ * rules.md 的使用规则摘要（接手 T6）：取「## 什么时候用」「## 常见误用」两节（各截到 `limit` 字，截断处加
+ * 「…（全文见 <source>/rules.md）」）；两节都没有时，取一级标题后第一段（跳过「组件状态」节与各级标题）的前 `limit` 字。
+ */
+export function rulesExcerpt(markdown: string | null | undefined, source: string, limit: number): string {
+  if (!markdown) return ''
+  const sections = splitSections(markdown)
+  const parts: string[] = []
+  for (const name of RULES_SECTIONS) {
+    const found = sections.find(([heading]) => heading.replace(/^##\s*/, '').trim() === name)
+    const text = found?.[1].trim()
+    if (text) parts.push(`${name}：${truncate(text, limit, source)}`)
+  }
+  if (parts.length > 0) return parts.join('\n')
+  for (const [heading, body] of sections) {
+    if (NON_USAGE_SECTION.test(heading)) continue
+    const paragraph = body
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p.length > 0 && !/^#/.test(p))
+    if (paragraph) return truncate(paragraph, limit, source)
+  }
+  return ''
+}
+
+interface ManifestItemLike {
+  name?: string
+  label?: string
+  layer?: string
+  summary?: string
+  source?: string
+  rules?: string | null
+  propsSchema?: Record<string, unknown>
+}
+
+function readManifestArray(file: string): ManifestItemLike[] | undefined {
+  if (!existsSync(file)) return undefined
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8'))
+    return Array.isArray(raw) ? (raw as ManifestItemLike[]) : undefined
+  } catch {
+    // 格式错误按「没读到」处理，由 missingManifests 提示重新生成
+    return undefined
+  }
 }
 
 const ACTION_DESCRIPTIONS: Record<string, { description: string; signature: string }> = {
@@ -81,28 +175,23 @@ const ACTION_DESCRIPTIONS: Record<string, { description: string; signature: stri
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
 
 /**
- * 构建并提取 AI 生成页面所需的系统上下文。
- * 包含所有模板（Primary/Secondary/Sheet）、业务楼层（契约、插槽、事件、示例入参）、可用动作列表。
- * 若提供了 manifestDir 或仓库根目录下的 dist-manifest/blocks.json 存在，会自动融合 propsSchema。
+ * 构建并提取页面生成所需的系统上下文。
+ * 包含所有模板（Primary/Secondary/Sheet）、业务楼层（契约、插槽、事件、示例入参）、可用动作列表；
+ * 从 manifestDir（默认仓库根目录 dist-manifest/）读 blocks.json（参数定义 propsSchema、使用规则 rules）与
+ * components.json（ui/biz 组件清单与使用规则）——评审 C1 第 2 条、总体方案 §6.4 第 2 条（接手 T6）。
  */
 export function loadAIContext(manifestDir?: string): AIContext {
   const targetDir = manifestDir ?? join(REPO_ROOT, 'dist-manifest')
-  const blocksJsonPath = join(targetDir, 'blocks.json')
+  const blocksManifest = readManifestArray(join(targetDir, 'blocks.json'))
+  const componentsManifest = readManifestArray(join(targetDir, 'components.json'))
+  const missingManifests = [
+    ...(blocksManifest ? [] : ['blocks.json']),
+    ...(componentsManifest ? [] : ['components.json']),
+  ]
 
-  let manifestBlocks: Record<string, any> = {}
-  if (existsSync(blocksJsonPath)) {
-    try {
-      const raw = JSON.parse(readFileSync(blocksJsonPath, 'utf8'))
-      if (Array.isArray(raw)) {
-        for (const item of raw) {
-          if (item?.name) {
-            manifestBlocks[item.name] = item
-          }
-        }
-      }
-    } catch {
-      // 容错忽略格式错误，直接以 contracts 运行
-    }
+  const manifestBlocks: Record<string, ManifestItemLike> = {}
+  for (const item of blocksManifest ?? []) {
+    if (item?.name) manifestBlocks[item.name] = item
   }
 
   // 1. 骨架模板映射
@@ -153,10 +242,22 @@ export function loadAIContext(manifestDir?: string): AIContext {
       events: (contract.events ?? []).map((e) => ({ name: e.name, label: e.label })),
       sampleProps: contract.variants?.[0]?.props ?? {},
       propsSchema: manifestItem?.propsSchema,
+      rulesExcerpt: rulesExcerpt(manifestItem?.rules, manifestItem?.source ?? contract.source, BLOCK_RULES_EXCERPT_LIMIT),
     }
   }
 
-  // 3. 动作列表映射
+  // 3. ui/biz 组件清单（components.json；只用来理解楼层）
+  const components: AIComponentInfo[] = (componentsManifest ?? [])
+    .filter((item) => typeof item?.name === 'string')
+    .map((item) => ({
+      name: item.name!,
+      label: item.label ?? '',
+      layer: item.layer ?? '',
+      summary: item.summary ?? '',
+      rulesExcerpt: rulesExcerpt(item.rules, item.source ?? '', COMPONENT_RULES_EXCERPT_LIMIT),
+    }))
+
+  // 4. 动作列表映射
   const actions: AIActionInfo[] = ACTION_NAMES.map((name) => ({
     action: name,
     description: ACTION_DESCRIPTIONS[name]?.description ?? name,
@@ -166,6 +267,8 @@ export function loadAIContext(manifestDir?: string): AIContext {
   return {
     templates,
     blocks,
+    components,
     actions,
+    ...(missingManifests.length > 0 ? { missingManifests } : {}),
   }
 }

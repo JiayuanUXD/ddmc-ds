@@ -6,10 +6,12 @@ import type { ContractRegistry, Issue, PageConfig, BlockEntry } from '../core.js
 import { validatePage } from '../core.js'
 import { loadContent } from '../node.js'
 import { loadAIContext, type AIContext } from './context.js'
-import { createEnvLLMCaller, resolveEnvLLM, safeErrorMessage, type LLMCaller } from './llm.js'
+import { loadLlmEnv } from './env.js'
+import { LLMConfigError, createDeepSeekCaller, resolveDeepSeekConfig, safeErrorMessage, type DeepSeekConfig, type LLMCaller } from './llm.js'
 import { buildSystemPrompt, buildUserPrompt } from './prompt.js'
 
 export type { LLMCaller }
+export { LLMConfigError }
 
 export interface GeneratePageOptions {
   id?: string
@@ -22,10 +24,10 @@ export interface GeneratePageOptions {
   manifestDir?: string
   contentDir?: string
   context?: AIContext
-  /** 注入大模型调用器（测试用替身）；不传时按环境变量探测（`resolveEnvLLM`）。 */
+  /** 注入大模型调用器（测试用替身）；不传时按 DeepSeek 配置（`resolveDeepSeekConfig`）。 */
   llmCaller?: LLMCaller
-  /** 读取大模型配置的环境变量，默认 `process.env`；测试可注入。 */
-  env?: NodeJS.ProcessEnv
+  /** DeepSeek 配置来源；不传时用 `loadLlmEnv(仓库根目录)`（进程环境优先，其次仓库根目录 .env.local）。测试一律注入。 */
+  env?: Record<string, string | undefined>
   /** 进度输出（命令行用来提示"第 N 轮/未使用大模型"等）；不传则静默。 */
   onProgress?: (message: string) => void
 }
@@ -44,7 +46,7 @@ export interface GenerateResult {
   issues: Issue[]
   /** 是否真的调用了大模型。`false` 表示走的是离线关键词兜底，命令行必须明确提示（C1 第 5 条）。 */
   fromLLM: boolean
-  /** 实际使用的大模型标识（`provider:model`），离线兜底时是 `undefined`；**不含密钥**。 */
+  /** 实际使用的大模型标识（`deepseek:<模型名>`），离线兜底时是 `undefined`；**不含密钥**。 */
   model?: string
   /** 诊断：必须让人看见的事实（未使用大模型、未知楼层被保留、未知事件被保留……） */
   diagnostics: string[]
@@ -317,6 +319,23 @@ function sampleEntry(context: AIContext, blockType: string, id: string): BlockEn
 }
 
 /**
+ * 离线兜底用到的全部关键词（接手 T6）：`generatePageByIntent` 只通过这里的分组判断，不再在函数里各写一份字面量；
+ * `OFFLINE_KEYWORDS` 是它们的并集，T15 据此挑「不在关键词表里」的描述。
+ */
+const OFFLINE_KEYWORD_GROUPS = {
+  category: ['分类', '类目'],
+  cart: ['购物车', '结算清单'],
+  profile: ['我的', '个人中心', '会员'],
+  checkout: ['提单', '确认订单'],
+  watermelon: ['西瓜'],
+  fruit: ['水果'],
+  frenzy: ['秒杀', '抢购', '大促', '疯抢', '特惠'],
+  iconGrid: ['金刚区', '导航', '入口'],
+} as const satisfies Record<string, readonly string[]>
+
+export const OFFLINE_KEYWORDS: readonly string[] = Object.values(OFFLINE_KEYWORD_GROUPS).flat()
+
+/**
  * 离线兜底：意图驱动的关键词生成器（**不是 AI**）。
  *
  * 评审 C1 第 5 条要求它只能作为"明确标注的离线兜底或测试替身"。因此：
@@ -329,10 +348,11 @@ export function generatePageByIntent(
   options?: { id?: string; title?: string },
 ): PageConfig {
   const req = requirement.toLowerCase()
+  const hits = (group: keyof typeof OFFLINE_KEYWORD_GROUPS) => OFFLINE_KEYWORD_GROUPS[group].some((word) => req.includes(word))
   let title = options?.title
   let pageId = options?.id
 
-  if (req.includes('分类') || req.includes('类目')) {
+  if (hits('category')) {
     title = title ?? '分类导购'
     pageId = pageId ?? 'category-showcase'
     return {
@@ -347,7 +367,7 @@ export function generatePageByIntent(
     }
   }
 
-  if (req.includes('购物车') || req.includes('结算清单')) {
+  if (hits('cart')) {
     title = title ?? '购物车'
     pageId = pageId ?? 'cart-showcase'
     return {
@@ -363,7 +383,7 @@ export function generatePageByIntent(
     }
   }
 
-  if (req.includes('我的') || req.includes('个人中心') || req.includes('会员')) {
+  if (hits('profile')) {
     title = title ?? '个人中心'
     pageId = pageId ?? 'profile-showcase'
     return {
@@ -382,7 +402,7 @@ export function generatePageByIntent(
     }
   }
 
-  if (req.includes('提单') || req.includes('确认订单')) {
+  if (hits('checkout')) {
     title = title ?? '确认订单'
     pageId = pageId ?? 'checkout-showcase'
     return {
@@ -403,14 +423,14 @@ export function generatePageByIntent(
   }
 
   // 默认：活动/大促/生鲜专场页面（二级页骨架 + 横幅 + 可选疯抢/金刚区 + 双列商品瀑布流）
-  title = title ?? (req.includes('西瓜') ? '时令西瓜大促专场' : req.includes('水果') ? '时令生鲜水果节' : '特惠大促专场')
-  pageId = pageId ?? (req.includes('西瓜') ? 'watermelon-frenzy' : req.includes('水果') ? 'fruit-frenzy' : 'promo-sale')
+  title = title ?? (hits('watermelon') ? '时令西瓜大促专场' : hits('fruit') ? '时令生鲜水果节' : '特惠大促专场')
+  pageId = pageId ?? (hits('watermelon') ? 'watermelon-frenzy' : hits('fruit') ? 'fruit-frenzy' : 'promo-sale')
 
   const contentEntries: BlockEntry[] = [sampleEntry(context, 'HomeBanner', 'promoBanner')]
-  if (req.includes('秒杀') || req.includes('抢购') || req.includes('大促') || req.includes('疯抢') || req.includes('特惠')) {
+  if (hits('frenzy')) {
     contentEntries.push(sampleEntry(context, 'HomeTodayFrenzy', 'todayFrenzy'))
   }
-  if (req.includes('金刚区') || req.includes('导航') || req.includes('入口')) {
+  if (hits('iconGrid')) {
     contentEntries.push(sampleEntry(context, 'HomeIconGrid', 'iconGrid'))
   }
   contentEntries.push(sampleEntry(context, 'ProductWaterfall', 'productWaterfall'))
@@ -436,8 +456,8 @@ export function formatIssuesForModel(issues: Issue[]): string[] {
  * 完整生成管道（阶段 4–5 修复波 Track 6，评审 C1）。
  *
  * 流程：
- * 1. `llmCaller` 或环境变量里的大模型配置，二者都没有 → 明确标注的离线兜底（`fromLLM: false`；
- *    评审 C1 第 5 条：不得宣称生成成功）；
+ * 1. `llmCaller` 或 DeepSeek 配置（D-1），二者都没有 → 明确标注的离线兜底（`fromLLM: false`；
+ *    评审 C1 第 5 条：不得宣称生成成功）；有密钥没模型名 → 抛 `LLMConfigError`（不写死默认模型）；
  * 2. 每轮：把"上一轮的错误清单"逐条拼进用户提示词 → 调模型 → 解析 JSON → 结构规整 → 校验；
  * 3. 校验通过即返回；3 轮后仍有错误 → `failures` 里带上完整清单，命令行据此非 0 退出。
  */
@@ -451,16 +471,21 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
   const corrections: string[] = []
   const report = options.onProgress ?? (() => {})
 
-  const envConfig = options.llmCaller ? undefined : resolveEnvLLM(options.env)
-  const caller: LLMCaller | undefined = options.llmCaller ?? (envConfig ? createEnvLLMCaller(envConfig) : undefined)
+  let envConfig: DeepSeekConfig | undefined
+  if (!options.llmCaller) {
+    const resolved = resolveDeepSeekConfig(options.env ?? loadLlmEnv(REPO_ROOT))
+    if (resolved.kind === 'invalid') throw new LLMConfigError(resolved.message)
+    if (resolved.kind === 'ready') envConfig = resolved.config
+  }
+  const caller: LLMCaller | undefined = options.llmCaller ?? (envConfig ? createDeepSeekCaller(envConfig) : undefined)
 
   // —— 离线兜底（没有大模型可用）——
   if (!caller) {
     diagnostics.push(
-      '未使用大模型：环境变量里没有找到任何大模型配置（DDMC_LLM_API_KEY / ANTHROPIC_API_KEY / DEEPSEEK_API_KEY / OPENAI_API_KEY 都没配）。' +
+      '未使用大模型：没有找到 DEEPSEEK_API_KEY（环境变量或仓库根目录 .env.local）。' +
         '本次生成走的是离线的关键词规则兜底，只保证结构合法，动作全部是提示性 toast，不代表真实交互——不要把它当作大模型生成结果。',
     )
-    report('[离线兜底] 未配置大模型，改用关键词规则生成（不是 AI 生成）')
+    report('[离线兜底] 没有 DeepSeek 配置，改用关键词规则生成（未使用大模型）')
     const repaired = repairPageConfig(
       generatePageByIntent(requirement, context, { id: options.id, title: options.title }),
       context,
@@ -478,6 +503,11 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
     }
   }
 
+  if (context.missingManifests && context.missingManifests.length > 0) {
+    diagnostics.push(
+      `没有读到清单 ${context.missingManifests.join('、')}：提示词里缺参数定义、使用规则或组件清单（先运行 pnpm manifest）`,
+    )
+  }
   const systemPrompt = buildSystemPrompt(context)
   let lastErrors: Issue[] = []
   let page: PageConfig | undefined

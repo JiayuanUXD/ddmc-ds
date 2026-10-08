@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { generatePage } from '../src/ai/generator.js'
+import { LLMConfigError, generatePage } from '../src/ai/generator.js'
+import { safeErrorMessage } from '../src/ai/llm.js'
 import type { PageConfig } from '../src/core.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -73,7 +74,10 @@ export function parseArgs(argv: string[]): GeneratePageCliArgs {
   return { prompt, outputId, title, write, force, contentDir }
 }
 
-export async function main(argv: string[], out = console): Promise<number> {
+/**
+ * 命令行入口。`env` 只给测试注入 DeepSeek 配置（不传时由生成管道按「进程环境优先，其次仓库根目录 .env.local」读取）。
+ */
+export async function main(argv: string[], out = console, env?: Record<string, string | undefined>): Promise<number> {
   const args = parseArgs(argv)
 
   if (!args.prompt) {
@@ -84,8 +88,10 @@ export async function main(argv: string[], out = console): Promise<number> {
   --output/-o  只指定页面 id（不会自动写文件）
   --write/-w   写入 content/pages/<id>/page.json
   --force/-f   目标页面已存在时允许覆盖（不传则拒绝写入）
-  未配置大模型时（DDMC_LLM_API_KEY / ANTHROPIC_API_KEY / DEEPSEEK_API_KEY / OPENAI_API_KEY
-  都没有）会明确提示"未使用大模型"，走离线关键词兜底。
+  大模型只接 DeepSeek（D-1），配置放环境变量或仓库根目录 .env.local（不提交、不打印）：
+    DEEPSEEK_API_KEY   必需；没有时明确提示"未使用大模型"，走离线关键词兜底
+    DEEPSEEK_MODEL     有密钥时必需（不提供默认模型）；缺了报「配置错误」退出 1
+    DEEPSEEK_BASE_URL  可选，默认 https://api.deepseek.com/v1
 
 示例:
   pnpm page:generate "创建一个大促生鲜专场页面，包含顶部红色大促横幅、时令西瓜秒杀以及双列商品流" --output summer-watermelon
@@ -94,7 +100,7 @@ export async function main(argv: string[], out = console): Promise<number> {
     return 1
   }
 
-  out.log(`[AI 生成] 正在分析页面需求: "${args.prompt}"...`)
+  out.log(`[页面生成] 需求：「${args.prompt}」`)
 
   try {
     const result = await generatePage(args.prompt, {
@@ -102,6 +108,7 @@ export async function main(argv: string[], out = console): Promise<number> {
       title: args.title,
       contentDir: args.contentDir,
       onProgress: (message) => out.log(message),
+      ...(env ? { env } : {}),
     })
 
     const errors = result.issues.filter((i) => i.level === 'error')
@@ -160,7 +167,12 @@ export async function main(argv: string[], out = console): Promise<number> {
 
     return 0
   } catch (e) {
-    out.error(`[AI 生成异常]: ${(e as Error).stack}`)
+    if (e instanceof LLMConfigError) {
+      out.error(`[配置错误] ${e.message}`)
+      return 1
+    }
+    // 只输出脱敏后的消息，不输出堆栈（堆栈里可能带请求参数）
+    out.error(`[页面生成异常] ${safeErrorMessage(e)}`)
     return 1
   }
 }
