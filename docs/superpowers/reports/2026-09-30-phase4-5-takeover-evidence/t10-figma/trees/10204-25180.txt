@@ -1,0 +1,92 @@
+COMPONENT "商品卡片" (10204:25180) 372x268 fill=#FFFFFF stroke=#E6E6E6 sw=0/0/0.5/0 sa=INSIDE layout=V pad=12/15/12/15 gap=9 align=MAX
+  FRAME "Frame 42124" (10204:24215) 342x92 at=15,12 layout=H pad=0/0/0/0 gap=9
+    FRAME "商品图" (25929:18724) 75x75 at=0,0 r=9 clip
+      INSTANCE "其他/汽水02" (25929:18725) 75x75 at=0.5,0 r=9 fill=#FFFFFF clip comp=2971:19207
+        RECTANGLE "image 54" (I25929:18725;3:35) 75x75 at=0,0 fill=IMAGE
+      RECTANGLE "Rectangle 3292" (25929:18726) 75x75 at=0,0 r=9 fill=#000000@0.03
+    FRAME "商品信息" (10204:24217) 258x92 at=84,0 layout=H pad=0/0/0/0 gap=12
+      FRAME "Frame 42121" (10204:24218) 149x92 at=0,0 layout=V pad=0/0/0/0 gap=6
+        TEXT "鲜活罗非鱼" (10204:24219) 149x32 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC lines=2 "元气森林气泡水乳酸菌味 1瓶"
+        TEXT "单价: ¥25.00" (10204:24221) 149x14 at=0,38 fill=#808080 font=11/14/400/0 ff=PingFang SC "处理方式: 清洗干净"
+        TEXT "单价: ¥25.00" (10204:25983) 149x14 at=0,58 fill=#808080 font=11/14/400/0 ff=PingFang SC "单价: ¥17.90/份"
+        FRAME "Frame 42485" (10204:24249) 253x14 at=0,78 layout=H pad=0/0/0/0 gap=3
+          INSTANCE "折扣标签" (10204:24250) 62x14 at=0,0 r=3 stroke=#F9C4C5 sw=0.5 sa=INSIDE layout=V pad=1/3/1/3 gap=0 align=CENTER comp=1:422 props={样式=空心红字}
+            TEXT "限时抢" (I10204:24250;515:4730) 56x12 at=3,1 fill=#FF3133 font=10/12/400/0 ff=PingFang SC "含2件清仓品"
+          FRAME "营销标签" (10204:24251) 55x14 at=65,0 r=3 fill=#F2FBF5 stroke=#B3E9C6 sw=0.5 sa=INSIDE layout=H pad=1/0/1/3 gap=0 align=CENTER
+            TEXT "限时抢" (10204:24252) 40x12 at=3,1 fill=#00B740 font=10/12/400/0 ff=PingFang SC "安全溯源"
+            INSTANCE "Right 4" (10204:25177) 12x12 at=43,1 comp=3432:35256 props={Size=12}
+              GROUP "Right" (I10204:25177;572:26281) 3x7.5 at=4.5,2.25 r=0.6
+                VECTOR "Vector 140" (I10204:25177;572:26282) 3x7.5 at=0,0 r=0.6 stroke=#00B740 sw=0.75 sa=CENTER
+          FRAME "营销标签" (10204:24256) 66x14 at=123,0 r=3 fill=#F5F5F5 stroke=#E1E1E1 sw=0.5 sa=INSIDE layout=V pad=1/3/1/3 gap=0 align=CENTER
+            TEXT "限时抢" (10204:24257) 60x12 at=3,1 fill=#808080 font=10/12/400/0 ff=PingFang SC "不支持开发票"
+      FRAME "Frame 42122" (10204:24258) 97x36 at=161,0 layout=V pad=0/0/0/0 gap=6 align=MAX/MAX
+        TEXT "￥75.00" (10204:24259) 97x16 at=0,0 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC ta=RIGHT "实付￥17.90/份"
+        TEXT "数量: 3" (10204:24260) 44x14 at=53,22 fill=#808080 font=11/14/400/0 ff=PingFang SC ta=RIGHT "数量: 1条"
+  FRAME "btn" (10204:24261) 166x30 at=191,113 layout=H pad=0/0/0/0 gap=6
+    INSTANCE "按钮" (10204:24262) 80x30 at=0,0 layout=V pad=0/0/0/0 gap=0 align=CENTER comp=13750:16734 props={图标_右#3011:0=false; 文案内容#3034:0=申请退款; 图标_左#2881:438=false; 尺寸=Large; 状态=Default; 类型=Primary; 自适应=True; 文案=True; 颜色=绿色}
+      FRAME "Button/_Button Large" (I10204:24262;3036:23571) 80x30 at=0,0 r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12 gap=3 align=CENTER/CENTER
+        INSTANCE "Icon Left" (I10204:24262;3036:23572) 16x16 at=12,7 visible=false comp=12321:29598 props={Size=16}
+          GROUP "Alarm clock" (I10204:24262;3036:23572;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            ELLIPSE "Ellipse 32" (I10204:24262;3036:23572;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24262;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 134" (I10204:24262;3036:23572;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 136" (I10204:24262;3036:23572;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 137" (I10204:24262;3036:23572;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 138" (I10204:24262;3036:23572;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 135" (I10204:24262;3036:23572;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER
+        FRAME "Text" (I10204:24262;3036:23573) 56x18 at=12,6 layout=H pad=1/0/1/0 gap=0 align=CENTER
+          TEXT "Button Text" (I10204:24262;3036:23574) 56x16 at=0,1 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "申请退款"
+        INSTANCE "Icon Right" (I10204:24262;3036:23575) 16x16 at=71,7 visible=false comp=12321:29598 props={Size=16}
+          GROUP "Alarm clock" (I10204:24262;3036:23575;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            ELLIPSE "Ellipse 32" (I10204:24262;3036:23575;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24262;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 134" (I10204:24262;3036:23575;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 136" (I10204:24262;3036:23575;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 137" (I10204:24262;3036:23575;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 138" (I10204:24262;3036:23575;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 135" (I10204:24262;3036:23575;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER
+    INSTANCE "按钮" (10204:24263) 80x30 at=86,0 layout=V pad=0/0/0/0 gap=0 align=CENTER comp=13750:16734 props={图标_右#3011:0=false; 文案内容#3034:0=加购物车; 图标_左#2881:438=false; 尺寸=Large; 状态=Default; 类型=Primary; 自适应=True; 文案=True; 颜色=绿色}
+      FRAME "Button/_Button Large" (I10204:24263;3036:23571) 80x30 at=0,0 r=100 stroke=#CCCCCC sw=0.5 sa=INSIDE layout=H pad=6/12/6/12 gap=3 align=CENTER/CENTER
+        INSTANCE "Icon Left" (I10204:24263;3036:23572) 16x16 at=12,7 visible=false comp=12321:29598 props={Size=16}
+          GROUP "Alarm clock" (I10204:24263;3036:23572;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            ELLIPSE "Ellipse 32" (I10204:24263;3036:23572;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24263;3036:23572;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 134" (I10204:24263;3036:23572;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 136" (I10204:24263;3036:23572;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 137" (I10204:24263;3036:23572;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 138" (I10204:24263;3036:23572;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 135" (I10204:24263;3036:23572;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER
+        FRAME "Text" (I10204:24263;3036:23573) 56x18 at=12,6 layout=H pad=1/0/1/0 gap=0 align=CENTER
+          TEXT "Button Text" (I10204:24263;3036:23574) 56x16 at=0,1 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "加购物车"
+        INSTANCE "Icon Right" (I10204:24263;3036:23575) 16x16 at=71,7 visible=false comp=12321:29598 props={Size=16}
+          GROUP "Alarm clock" (I10204:24263;3036:23575;1041:23580) 10.92x12 at=3,2 radii=0/0/0/0
+            ELLIPSE "Ellipse 32" (I10204:24263;3036:23575;1041:23581) 10.4x10.4 at=0.26,1.3 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 132" (I10204:24263;3036:23575;1041:23582) 1.73x3.47 at=5.46,3.9 radii=0/0/0/0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 134" (I10204:24263;3036:23575;1041:23583) 2.43x1.82 at=8.5,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 136" (I10204:24263;3036:23575;1041:23584) 0x1.3 at=5.46,0 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 137" (I10204:24263;3036:23575;1041:23585) 0.58x1.16 at=8.5,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 138" (I10204:24263;3036:23575;1041:23586) 0.58x1.16 at=1.85,10.84 stroke=#FFFFFF sw=1 sa=CENTER
+            VECTOR "Vector 135" (I10204:24263;3036:23575;1041:23587) 2.43x1.82 at=0,0 stroke=#FFFFFF sw=1 sa=CENTER
+  FRAME "提示" (10204:24266) 342x104 at=15,152 layout=V pad=0/0/0/0 gap=6 align=MAX
+    FRAME "提示条" (10204:24267) 342x32 at=0,0 r=9 fill=#F5F5F5 layout=H pad=9/6/9/6 gap=6 align=CENTER
+      FRAME "标签" (10204:24268) 46x14 at=6,9 r=3 stroke=#FFC1C2 sw=0.5 sa=CENTER layout=H pad=1/3/1/3 gap=10 clip
+        TEXT "缺重退款" (10204:24269) 40x12 at=3,1 fill=#FF3133 font=10/12/400/0 ff=PingFang SC "缺货退款"
+      TEXT "提示文案" (10204:24270) 260x14 at=58,9 fill=#4D4D4D font=12/14/400/0 ff=PingFang SC "该商品缺货3件，退款￥25.00"
+      INSTANCE "Right 4" (10204:24273) 12x12 at=324,10 comp=3432:35256 props={Size=12}
+        GROUP "Right" (I10204:24273;572:26281) 3x7.5 at=4.5,2.25 r=0.6
+          VECTOR "Vector 140" (I10204:24273;572:26282) 3x7.5 at=0,0 r=0.6 stroke=#4D4D4D sw=1 sa=CENTER
+    FRAME "提示条" (10204:24274) 342x32 at=0,38 r=9 fill=#F5F5F5 layout=H pad=9/6/9/6 gap=6 align=CENTER
+      FRAME "标签" (10204:24275) 56x14 at=6,9 r=3 stroke=#FFC1C2 sw=0.5 sa=CENTER layout=H pad=1/3/1/3 gap=10 clip
+        TEXT "缺重退款" (10204:24276) 50x12 at=3,1 fill=#FF3133 font=10/12/400/0 ff=PingFang SC "称重退差价"
+      TEXT "提示文案" (10204:24277) 268x14 at=68,9 fill=#4D4D4D font=12/14/400/0 ff=PingFang SC "因重量误差300g，已退款￥1.99"
+    GROUP "小贴士" (10204:24280) 327x28 at=15,76 radii=0/0/0/0
+      VECTOR "矩形" (10204:24281) 266.63x28 at=60.37,0 radii=0/0/0/0 fill=#F5F5F5
+      INSTANCE "Right 4" (10204:24282) 12.07x12 at=308.89,8 comp=3432:35256 props={Size=12}
+        GROUP "Right" (I10204:24282;572:26281) 3x7.5 at=4.57,2.25 r=0.6
+          VECTOR "Vector 140" (I10204:24282;572:26282) 3x7.5 at=0,0 r=0.6 stroke=#4D4D4D sw=1 sa=CENTER
+      TEXT "距结束: 02:34:34 | 和该订单" (10204:24283) 176.08x14 at=66.41,7 fill=#1A1A1A font=12/14/400/0 ff=PingFang SC "夏天的榴莲放多久才可以拿出来?"
+      VECTOR "Rectangle 2198" (10204:24284) 60.37x28 at=0,0 radii=0/0/0/0 fill=GRADIENT_LINEAR(#FFE9C9→#F8D1B6) [0.46,0→0.7,1],#FFFFFF@0.5
+      GROUP "Group 404" (10204:24285) 40.25x12 at=10.06,8
+        VECTOR "Vector" (10204:24286) 12.05x11.93 at=0,0.07 fill=GRADIENT_LINEAR(#EF8A37→#EA7138) [0.02,0.05→0.28,0.97]
+        VECTOR "Vector" (10204:24287) 12.91x11.94 at=13.83,0.06 fill=GRADIENT_LINEAR(#EF8A37→#EA7138) [0.02,0.05→0.28,0.97]
+        VECTOR "Vector" (10204:24288) 12.6x11.87 at=27.64,0 fill=GRADIENT_LINEAR(#EF8A37→#EA7138) [0.02,0.05→0.28,0.97]

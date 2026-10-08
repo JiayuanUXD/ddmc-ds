@@ -1,0 +1,1 @@
+COMPONENT "尺寸=Medium, 状态=Default, 类型=Primary, 自适应=True, 文案=True" (5303:190815) 66x24 layout=V pad=0/0/0/0 gap=0

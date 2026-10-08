@@ -1,0 +1,1 @@
+COMPONENT_SET "标签/营销" (19277:26575) 324x103 r=5 stroke=#9747FF sw=1 sa=INSIDE clip defs={类型:VARIANT=省[绿色底|省|粉红底|橙色底|蓝色底|近N天低价|绿卡返现|折|疯抢专享价]}

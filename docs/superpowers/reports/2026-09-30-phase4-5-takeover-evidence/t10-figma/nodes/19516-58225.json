@@ -1,0 +1,89 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "19516:58225": {
+   "document": {
+    "id": "19516:58225",
+    "name": "包装费",
+    "type": "COMPONENT_SET",
+    "scrollBehavior": "SCROLLS",
+    "componentPropertyDefinitions": {
+     "Property 1": {
+      "type": "VARIANT",
+      "defaultValue": "强制收取",
+      "variantOptions": [
+       "强制收取",
+       "默认使用",
+       "默认不使用"
+      ]
+     }
+    },
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [],
+    "fills": [],
+    "strokes": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.5921568870544434,
+       "g": 0.27843138575553894,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "cornerRadius": 5,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "strokeDashes": [
+     10,
+     5
+    ],
+    "absoluteBoundingBox": {
+     "x": 22,
+     "y": 653,
+     "width": 379,
+     "height": 217
+    },
+    "absoluteRenderBounds": {
+     "x": 22,
+     "y": 653,
+     "width": 379,
+     "height": 217
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {},
+   "componentSets": {
+    "19516:58225": {
+     "key": "27e43ef2dbe9a04566f33522cfb99afdd6b293b7",
+     "name": "包装费",
+     "description": "",
+     "documentationLinks": []
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

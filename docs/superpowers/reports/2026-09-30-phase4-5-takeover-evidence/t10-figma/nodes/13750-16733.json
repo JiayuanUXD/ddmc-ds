@@ -1,0 +1,153 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "13750:16733": {
+   "document": {
+    "id": "13750:16733",
+    "name": "按钮",
+    "type": "COMPONENT_SET",
+    "scrollBehavior": "SCROLLS",
+    "componentPropertyDefinitions": {
+     "图标_左#2881:438": {
+      "type": "BOOLEAN",
+      "defaultValue": false
+     },
+     "图标_右#3011:0": {
+      "type": "BOOLEAN",
+      "defaultValue": false
+     },
+     "文案内容#3034:0": {
+      "type": "TEXT",
+      "defaultValue": "按钮文案"
+     },
+     "尺寸": {
+      "type": "VARIANT",
+      "defaultValue": "Large",
+      "variantOptions": [
+       "XLarge",
+       "Large",
+       "Medium",
+       "Small"
+      ]
+     },
+     "状态": {
+      "type": "VARIANT",
+      "defaultValue": "Default",
+      "variantOptions": [
+       "Default",
+       "Clicked",
+       "Disabled"
+      ]
+     },
+     "类型": {
+      "type": "VARIANT",
+      "defaultValue": "Primary",
+      "variantOptions": [
+       "Primary",
+       "Secondary"
+      ]
+     },
+     "自适应": {
+      "type": "VARIANT",
+      "defaultValue": "True",
+      "variantOptions": [
+       "True",
+       "False"
+      ]
+     },
+     "文案": {
+      "type": "VARIANT",
+      "defaultValue": "True",
+      "variantOptions": [
+       "False",
+       "True"
+      ]
+     },
+     "颜色": {
+      "type": "VARIANT",
+      "defaultValue": "绿色",
+      "variantOptions": [
+       "绿色"
+      ]
+     }
+    },
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.9764705896377563,
+       "g": 0.9764705896377563,
+       "b": 0.9764705896377563,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.9764705896377563,
+       "g": 0.9764705896377563,
+       "b": 0.9764705896377563,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "cornerRadius": 32,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0.9764705896377563,
+     "g": 0.9764705896377563,
+     "b": 0.9764705896377563,
+     "a": 1
+    },
+    "strokeDashes": [
+     10,
+     5
+    ],
+    "absoluteBoundingBox": {
+     "x": 80,
+     "y": 240,
+     "width": 752,
+     "height": 1400
+    },
+    "absoluteRenderBounds": {
+     "x": 80,
+     "y": 240,
+     "width": 752,
+     "height": 1400
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {},
+   "componentSets": {
+    "13750:16733": {
+     "key": "bba3d02db8e31db680b86ed706db507bf5230f48",
+     "name": "按钮",
+     "description": "",
+     "documentationLinks": []
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

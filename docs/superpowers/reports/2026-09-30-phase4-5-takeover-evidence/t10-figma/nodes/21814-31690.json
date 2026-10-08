@@ -1,0 +1,99 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "21814:31690": {
+   "document": {
+    "id": "21814:31690",
+    "name": "尺寸=XLarge, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "primaryAxisAlignItems": "CENTER",
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 160,
+     "y": 280,
+     "width": 112,
+     "height": 42
+    },
+    "absoluteRenderBounds": {
+     "x": 160,
+     "y": 280,
+     "width": 112,
+     "height": 42
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "HUG",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "21814:31690": {
+     "key": "6bdbbcf23ce03ecf1133cd46e40e6d6ed28fa779",
+     "name": "尺寸=XLarge, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色",
+     "description": "",
+     "remote": true,
+     "componentSetId": "21814:31683",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "21814:31683": {
+     "key": "bba3d02db8e31db680b86ed706db507bf5230f48",
+     "name": "按钮",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

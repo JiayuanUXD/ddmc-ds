@@ -1,0 +1,1 @@
+COMPONENT_SET "标签/02" (1:421) 359x212 r=5 stroke=#7B61FF sw=1 sa=INSIDE clip defs={样式:VARIANT=空心红字[空心红字|实心白字|橙底橙字|透明底白字]}

@@ -1,0 +1,1 @@
+COMPONENT "Property 1=50m<M<100m" (5702:192106) 339x36 r=9 fill=#FFF7F9 layout=H pad=9/0/9/6 gap=6 align=CENTER

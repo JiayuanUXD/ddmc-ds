@@ -1,0 +1,121 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "10137:19073": {
+   "document": {
+    "id": "10137:19073",
+    "name": "类型=单行, 右边=主信息, 左边=主标题",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.9333333373069763,
+       "g": 0.9333333373069763,
+       "b": 0.9333333373069763,
+       "a": 1
+      }
+     }
+    ],
+    "strokeWeight": 1,
+    "individualStrokeWeights": {
+     "top": 0,
+     "right": 0,
+     "bottom": 0.5,
+     "left": 0
+    },
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1
+    },
+    "layoutMode": "HORIZONTAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisAlignItems": "CENTER",
+    "primaryAxisAlignItems": "CENTER",
+    "paddingLeft": 9,
+    "paddingRight": 9,
+    "paddingTop": 12,
+    "paddingBottom": 12,
+    "itemSpacing": 9,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 9581,
+     "y": -4887,
+     "width": 357,
+     "height": 40
+    },
+    "absoluteRenderBounds": {
+     "x": 9581,
+     "y": -4887,
+     "width": 357,
+     "height": 40
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "10137:19073": {
+     "key": "c33141108a5c7067ed49f474e7674d91464b7045",
+     "name": "类型=单行, 右边=主信息, 左边=主标题",
+     "description": "",
+     "remote": true,
+     "componentSetId": "10137:18906",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "10137:18906": {
+     "key": "6c5e3232aa8f107775a86f0e4abfd4ee8034f502",
+     "name": "列表",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

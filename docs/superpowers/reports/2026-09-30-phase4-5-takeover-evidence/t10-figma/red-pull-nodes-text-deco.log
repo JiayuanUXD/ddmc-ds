@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+
+ ❯ test/pull-nodes.test.ts (15 tests | 1 failed) 21ms
+     × 文字层输出删除线与最多行数 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/pull-nodes.test.ts > renderTree > 文字层输出删除线与最多行数
+AssertionError: expected 'TEXT "划线价" (3:1) font=14/16/400/0 "¥1…' to contain 'deco=STRIKETHROUGH'
+
+- Expected
++ Received
+
+- deco=STRIKETHROUGH
++ TEXT "划线价" (3:1) font=14/16/400/0 "¥112"
++
+
+ ❯ test/pull-nodes.test.ts:240:18
+    238|       style: { fontSize: 14, lineHeightPx: 16, fontWeight: 400, textDe…
+    239|     } as FigmaNode)
+    240|     expect(line).toContain('deco=STRIKETHROUGH')
+       |                  ^
+    241|     expect(line).toContain('lines=2')
+    242|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  16:14:33
+   Duration  125ms (transform 27ms, setup 0ms, import 37ms, tests 21ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/pull-nodes.test.ts
+exit=1

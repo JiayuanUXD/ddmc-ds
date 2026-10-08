@@ -1,0 +1,1 @@
+COMPONENT "左边=关闭+文字信息, 右边=按钮, 颜色=白色" (10079:54927) 357x36 r=12 fill=#FFFFFF layout=H pad=6/9/6/9 gap=9 align=CENTER

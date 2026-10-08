@@ -1,0 +1,1 @@
+COMPONENT "Dark Mode=False, Type=Default" (539:50734) 375x44 clip

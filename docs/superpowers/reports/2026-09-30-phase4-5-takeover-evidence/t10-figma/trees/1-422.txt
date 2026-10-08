@@ -1,0 +1,1 @@
+COMPONENT "样式=空心红字" (1:422) 72x28 r=6 fill=#FFFFFF,#FF3333@0.1 stroke=#FF3133@0.4 sw=1 sa=INSIDE layout=V pad=2/6/2/6 gap=0 align=CENTER

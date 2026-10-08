@@ -1,0 +1,5 @@
+$ pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts nodes --file AJikPirZmrpaP59L6Gqhnn --images 'I25708:176004;10204:53729,I25708:176004;10204:53734,25720:188928,25708:176030,25720:188944' --scale 3 --out docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma
+
+取数完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma
+  写出 5 个文件；接口请求 1 次
+exit=0

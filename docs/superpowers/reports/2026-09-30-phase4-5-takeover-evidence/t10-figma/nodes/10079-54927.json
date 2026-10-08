@@ -1,0 +1,105 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "10079:54927": {
+   "document": {
+    "id": "10079:54927",
+    "name": "左边=关闭+文字信息, 右边=按钮, 颜色=白色",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "cornerRadius": 12,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1
+    },
+    "layoutMode": "HORIZONTAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisAlignItems": "CENTER",
+    "paddingLeft": 9,
+    "paddingRight": 9,
+    "paddingTop": 6,
+    "paddingBottom": 6,
+    "itemSpacing": 9,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 17027,
+     "y": -4887,
+     "width": 357,
+     "height": 36
+    },
+    "absoluteRenderBounds": {
+     "x": 17027,
+     "y": -4887,
+     "width": 357,
+     "height": 36
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "10079:54927": {
+     "key": "35dfcd5c79d9ddd888977ce411467dbbdd6f360c",
+     "name": "左边=关闭+文字信息, 右边=按钮, 颜色=白色",
+     "description": "",
+     "remote": true,
+     "componentSetId": "10079:54910",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "10079:54910": {
+     "key": "5748d9e88ec553bdd2cddf384e7911baee331e18",
+     "name": "通知条",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

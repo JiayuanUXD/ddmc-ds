@@ -1,0 +1,1 @@
+COMPONENT "Property 1=开" (19516:58283) 339x50 layout=V pad=12/0/12/0 gap=6 align=CENTER/MAX

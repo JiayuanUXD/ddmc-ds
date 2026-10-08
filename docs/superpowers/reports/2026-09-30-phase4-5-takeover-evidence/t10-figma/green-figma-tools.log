@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+
+
+ Test Files  23 passed (23)
+      Tests  394 passed (394)
+   Start at  16:20:12
+   Duration  826ms (transform 2.19s, setup 0ms, import 3.96s, tests 744ms, environment 1ms)
+
+exit=0

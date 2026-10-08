@@ -1,0 +1,1 @@
+COMPONENT_SET "提单页背景" (21814:32818) 399x556 r=5 stroke=#9747FF sw=1 sa=INSIDE clip defs={Property 1:VARIANT=常规[常规|大促]}

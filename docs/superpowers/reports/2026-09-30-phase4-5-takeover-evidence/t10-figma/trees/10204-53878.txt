@@ -1,0 +1,176 @@
+COMPONENT "小哥面板" (10204:53878) 372x131 r=12 layout=V pad=0/0/0/0 gap=-6 clip
+  FRAME "Frame 42175" (10204:53704) 372x46 at=0,0 fill=#F2FFF4 layout=H pad=9/12/15/12 gap=6 align=CENTER
+    FRAME "Frame 42174" (10204:53705) 85.5x22 at=12,9 layout=H pad=0/0/0/0 gap=3 align=CENTER
+      GROUP "安心配送" (10204:53706) 82x22 at=0,0 radii=0/0/0/0
+        GROUP "安心配送切图" (10204:53707) 82x22 at=0,0 radii=0/0/0/0
+          RECTANGLE "Rectangle 2109" (10204:53708) 82x22 at=0,0 fill=#FFFFFF@0
+          GROUP "Group 66" (10204:53709) 79x22 at=0,0 radii=0/0/0/0
+            TEXT "安心配送" (10204:53710) 56x16 at=23,4 fill=#00BF30 font=14/16.13/400/0 ff=FZLanTingYuanS-B-GB "安心配送"
+            GROUP "Group 55" (10204:53711) 22x22 at=0,0 radii=0/0/0/0
+              RECTANGLE "Rectangle 2098" (10204:53712) 22x22 at=0,0 fill=#FFFFFF@0
+              GROUP "Group 54" (10204:53713) 16x16 at=3,3 radii=0/0/0/0
+                RECTANGLE "Rectangle 2097" (10204:53714) 16x16 at=0,0 fill=#FFFFFF@0
+                GROUP "Group 53" (10204:53715) 13x15 at=2,0.5 radii=0/0/0/0 fx=DROP_SHADOW(1,1,4,0,#00BF30@0.25)
+                  VECTOR "形状" (10204:53716) 13x15 at=0,0 fill=GRADIENT_LINEAR(#50F67A→#03D738 0.46→#00BD30) [-0.18,0.25→0.33,1.1]
+                  GROUP "编组 21" (10204:53717) 6.5x6.5 at=3.25,4.25 r=1
+                    RECTANGLE "矩形" (10204:53718) 1.5x6.5 at=2.5,0 r=1 fill=#FFFFFF
+                    VECTOR "矩形" (10204:53719) 6.5x1.5 at=0,2.5 r=1 fill=#FFFFFF
+      RECTANGLE "矩形" (10204:53720) 0.5x10 at=85,6 fill=#B3E0B6
+    TEXT "骑手已通过以下防疫检测" (10204:53721) 130x18 at=103.5,11 fill=#7DAD85 font=13/18.2/400/0 ff=PingFang SC "骑手每日进行防疫检测"
+  FRAME "Frame 42178" (10204:53722) 372x91 at=0,40 r=6 fill=#FFFFFF layout=V pad=9/15/9/15 gap=12
+    FRAME "Frame 42177" (10204:53723) 342x41 at=15,9 layout=H pad=0/0/0/0 gap=9 align=SPACE_BETWEEN/CENTER
+      FRAME "骑手" (10218:113774) 91x40 at=0,0.5 layout=H pad=0/0/0/0 gap=9 align=CENTER
+        INSTANCE "骑手默认头像" (10204:53724) 40x40 at=0,0 comp=2922:18848
+          GROUP "Group 429" (I10204:53724;1879:9315) 40x40 at=0,0 visible=false radii=0/0/0/0
+            GROUP "矩形" (I10204:53724;2:154) 40x40 at=0,0 radii=0/0/0/0
+              ELLIPSE "蒙版" (I10204:53724;2:155) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
+              ELLIPSE "蒙版" (I10204:53724;2:156) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
+              GROUP "矩形" (I10204:53724;2:157) 29.82x25.09 at=5.09,30.55 radii=0/0/0/0
+                RECTANGLE "蒙版" (I10204:53724;2:158) 29.82x25.09 at=0,0 r=50 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
+                RECTANGLE "蒙版" (I10204:53724;2:159) 29.82x25.09 at=0,0 r=50 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
+                RECTANGLE "矩形" (I10204:53724;2:160) 8x3.64 at=10.91,0.38 op=0.3 radii=0/0/4.42/4.42 fill=#6BC589 fx=INNER_SHADOW(-0.8,0,1.2,0,#38AF60) blend=MULTIPLY
+            GROUP "小哥" (I10204:53724;2:161) 21.09x26.19 at=9.45,7.64 radii=0/0/0/0
+              RECTANGLE "矩形" (I10204:53724;2:162) 6.8x3.06 at=7.14,23.13 radii=0/0/4.42/4.42 fill=#FFB77F fx=INNER_SHADOW(-0.8,0.4,1.2,0,#E6833B)
+              GROUP "路径 4" (I10204:53724;2:163) 17.01x19.73 at=2.04,4.76
+                ELLIPSE "蒙版" (I10204:53724;2:164) 17.01x19.73 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.2,2.4,0,#FFBD8A@0.9)
+                ELLIPSE "蒙版" (I10204:53724;2:165) 17.01x19.73 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.2,2.4,0,#FFBD8A@0.9)
+                VECTOR "路径 4" (I10204:53724;2:166) 18.55x8.5 at=-0.68,2.56 fill=#FFA865 fx=LAYER_BLUR(0,0,1.85,0)
+              GROUP "编组" (I10204:53724;2:167) 16.33x7.11 at=2.36,16.68
+                ELLIPSE "Oval 13" (I10204:53724;2:168) 3.4x2.04 at=6.49,5.07 fill=#892B2C
+                BOOLEAN_OPERATION "形状结合" (I10204:53724;2:169) 16.33x6.74 at=0,0 fill=#892B2C
+                  ELLIPSE "椭圆形" (I10204:53724;2:170) 16.36x14.18 at=-0.01,-7.44 fill=#704343
+                  ELLIPSE "椭圆形" (I10204:53724;2:171) 16.73x15.31 at=-0.17,-9.22 fill=#FFC89B
+                ELLIPSE "Oval 13" (I10204:53724;2:172) 2.72x1.36 at=6.83,5.41 fill=#BC3C3C
+              GROUP "椭圆形" (I10204:53724;2:173) 7.2x3.2 at=6.91,18.55 radii=0/0/0/0
+                VECTOR "蒙版" (I10204:53724;2:174) 7.2x3.2 at=0,0 radii=0/0/0/0 fill=#6A4546
+                VECTOR "蒙版" (I10204:53724;2:175) 7.2x3.2 at=0,0 radii=0/0/0/0 fill=#6A4546
+                VECTOR "矩形" (I10204:53724;2:176) 5.6x2 at=0.8,-1.2 radii=0/0/0/0 fill=#FFFFFF
+                ELLIPSE "椭圆形" (I10204:53724;2:177) 5.6x3.6 at=0.8,2 fill=#FC9E9F
+              GROUP "眼睛" (I10204:53724;2:178) 9.45x0.73 at=5.82,14.55
+                VECTOR "路径" (I10204:53724;2:179) 2.18x0.73 at=0,0 stroke=#6A4546 sw=0.55 sa=CENTER
+                VECTOR "路径备份 2" (I10204:53724;2:180) 2.18x0.73 at=7.27,0 stroke=#6A4546 sw=0.55 sa=CENTER
+              RECTANGLE "矩形" (I10204:53724;2:181) 15.27x8.36 at=2.91,9.45 radii=0/0/2.91/2.91 fill=GRADIENT_LINEAR(#FB5051@0.3→#FFFFFF@0.3 0.67→#FFFFFF@0.76) [0.07,0.15→0.07,1] stroke=GRADIENT_LINEAR(#FFCEA9→#FFCFAB 0.57→#FFFFFF) [0.4,0.27→0.42,1.01] sw=0.25 sa=INSIDE
+              VECTOR "路径" (I10204:53724;2:182) 20.41x17.93 at=0.68,0.68 fill=GRADIENT_LINEAR(#BC3B3C→#FB5051) [0.38,0.1→-0.42,0.84]
+              GROUP "路径 3" (I10204:53724;2:183) 21.09x15.81 at=0,0
+                BOOLEAN_OPERATION "蒙版" (I10204:53724;2:184) 21.09x15.81 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.12,0.31→0.42,0.65]
+                  ELLIPSE "椭圆形" (I10204:53724;2:185) 21.09x18.71 at=0,0 op=0.46 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                  VECTOR "矩形" (I10204:53724;2:186) 15.27x12 at=2.91,10.18 radii=0/0/0/0 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                BOOLEAN_OPERATION "蒙版" (I10204:53724;2:187) 21.09x15.81 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.12,0.31→0.42,0.65]
+                  ELLIPSE "椭圆形" (I10204:53724;2:188) 21.09x18.71 at=0,0 op=0.46 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                  VECTOR "矩形" (I10204:53724;2:189) 15.27x12 at=2.91,10.18 radii=0/0/0/0 fill=#D8D8D8 stroke=#979797 sw=0.28 sa=CENTER
+                VECTOR "矩形" (I10204:53724;2:190) 16x9.82 at=2.55,9.82 visible=false radii=0/0/0/0 fill=GRADIENT_LINEAR(#FEB5B7→#F94C4D) [0.02,0.82→0.73,0.79] fx=LAYER_BLUR(0,0,0.99,0)
+                VECTOR "路径 3" (I10204:53724;2:191) 15.36x22.62 at=11.45,-3.18 fill=GRADIENT_LINEAR(#FF4E50→#ED2E2F) [-0.38,0.45→0.4,0.84] fx=LAYER_BLUR(0,0,6.92,0)
+                VECTOR "路径 5" (I10204:53724;2:192) 12.87x17.18 at=-3.68,-2.01 op=0.76 fill=#FFC1C2 fx=LAYER_BLUR(0,0,3.95,0)
+            BOOLEAN_OPERATION "形状结合" (I10204:53724;2:193) 3.73x5.66 at=18.13,10.49 op=0.7 fill=#C83F41 blend=MULTIPLY
+              VECTOR "路径" (I10204:53724;2:194) 3.73x5.66 at=0,0 fill=#C83F41
+              VECTOR "路径" (I10204:53724;2:195) 2.74x3.3 at=0.5,1.7 fill=#C83F41
+              VECTOR "路径" (I10204:53724;2:196) 0.68x0.87 at=2.02,0.5 fill=#C83F41
+              VECTOR "路径" (I10204:53724;2:197) 0.68x0.87 at=1.04,0.5 fill=#C83F41
+          FRAME "小哥头像" (I10204:53724;1879:11881) 40x40 at=0,0
+            GROUP "绿色背景和身体" (I10204:53724;1879:11882) 40x40 at=0,0 radii=0/0/0/0
+              ELLIPSE "蒙版" (I10204:53724;1879:11883) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
+              ELLIPSE "蒙版" (I10204:53724;1879:11884) 40x40 at=0,0 fill=GRADIENT_LINEAR(#EBF7EF→#C4E9D0) [0,0→0,1]
+              GROUP "身体" (I10204:53724;1879:11885) 33.13x27.88 at=3.43,29.5 radii=0/0/0/0
+                RECTANGLE "蒙版" (I10204:53724;1879:11886) 33.13x27.88 at=0,0 r=62.5 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
+                RECTANGLE "蒙版" (I10204:53724;1879:11887) 33.13x27.88 at=0,0 r=62.5 fill=GRADIENT_LINEAR(#B1E3C1→#3CB966) [0.26,-0.07→0.26,0.42]
+                RECTANGLE "矩形" (I10204:53724;1879:11888) 8.89x4.04 at=12.12,0.42 op=0.3 radii=0/0/5.53/5.53 fill=#6BC589 fx=INNER_SHADOW(-1,0,1.5,0,#38AF60) blend=MULTIPLY
+            GROUP "小哥头部" (I10204:53724;1879:11889) 22.68x28.5 at=8.99,4.64 radii=0/0/0/0
+              RECTANGLE "矩形" (I10204:53724;1879:11890) 7.56x3.4 at=7.23,25.1 radii=0/0/5.53/5.53 fill=#FFB77F fx=INNER_SHADOW(-1,0.5,1.5,0,#E6833B)
+              GROUP "路径 4" (I10204:53724;1879:11891) 18.9x21.92 at=1.56,4.69
+                ELLIPSE "蒙版" (I10204:53724;1879:11892) 18.9x21.92 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.5,3,0,#FFBD8A@0.9)
+                ELLIPSE "蒙版" (I10204:53724;1879:11893) 18.9x21.92 at=0,0 fill=GRADIENT_LINEAR(#FFDDC3→#FFD4B3) [0.25,0.38→0.25,0.88] fx=INNER_SHADOW(0,-1.5,3,0,#FFBD8A@0.9)
+                VECTOR "路径 4" (I10204:53724;1879:11894) 20.61x9.44 at=-0.75,2.85 fill=#FFA865 fx=LAYER_BLUR(0,0,2.31,0)
+              GROUP "编组" (I10204:53724;1879:11895) 18.14x7.91 at=1.9,17.92
+                ELLIPSE "Oval 13" (I10204:53724;1879:11896) 3.78x2.27 at=7.21,5.64 fill=#892B2C
+                BOOLEAN_OPERATION "形状结合" (I10204:53724;1879:11897) 18.14x7.49 at=0,0 fill=#892B2C
+                  ELLIPSE "椭圆形" (I10204:53724;1879:11898) 18.18x15.76 at=-0.01,-8.27 fill=#704343
+                  ELLIPSE "椭圆形" (I10204:53724;1879:11899) 18.59x17.01 at=-0.19,-10.23 fill=#FFC89B
+                ELLIPSE "Oval 13" (I10204:53724;1879:11900) 3.02x1.51 at=7.59,6.02 fill=#BC3C3C
+              GROUP "椭圆形" (I10204:53724;1879:11901) 8x3.56 at=6.97,20 radii=0/0/0/0
+                VECTOR "蒙版" (I10204:53724;1879:11902) 8x3.56 at=0,0 radii=0/0/0/0 fill=#6A4546
+                VECTOR "蒙版" (I10204:53724;1879:11903) 8x3.56 at=0,0 radii=0/0/0/0 fill=#6A4546
+                VECTOR "矩形" (I10204:53724;1879:11904) 6.23x2.22 at=0.89,-1.33 radii=0/0/0/0 fill=#FFFFFF
+                ELLIPSE "椭圆形" (I10204:53724;1879:11905) 6.23x4 at=0.89,2.22 fill=#FC9E9F
+              GROUP "眼睛" (I10204:53724;1879:11906) 10.5x0.81 at=5.75,15.56
+                VECTOR "路径" (I10204:53724;1879:11907) 2.42x0.81 at=0,0 stroke=#6A4546 sw=0.68 sa=CENTER
+                VECTOR "路径备份 2" (I10204:53724;1879:11908) 2.42x0.81 at=8.08,0 stroke=#6A4546 sw=0.68 sa=CENTER
+              RECTANGLE "矩形" (I10204:53724;1879:11909) 16.97x9.29 at=2.52,9.9 radii=0/0/3.64/3.64 fill=GRADIENT_LINEAR(#FB5051@0.3→#FFFFFF@0.3 0.67→#FFFFFF@0.76) [0.07,0.15→0.07,1] stroke=GRADIENT_LINEAR(#FFCEA9→#FFCFAB 0.57→#FFFFFF) [0.4,0.27→0.42,1.01] sw=0.32 sa=INSIDE
+              VECTOR "路径" (I10204:53724;1879:11910) 21.95x19.28 at=0.71,0.69 fill=GRADIENT_LINEAR(#BC3B3C→#FB5051) [0.75,0.5→-0.05,1.07]
+              GROUP "头盔" (I10204:53724;1879:11911) 22.68x20.03 at=0,0
+                VECTOR "蒙版" (I10204:53724;1879:11912) 22.68x20.03 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.29,0.24→0.59,0.5]
+                VECTOR "蒙版" (I10204:53724;1879:11913) 22.68x20.03 at=0,0 fill=GRADIENT_LINEAR(#FD8889→#FB5051) [0.29,0.24→0.59,0.5]
+                VECTOR "路径 3" (I10204:53724;1879:11914) 17.07x25.13 at=12.02,-4.14 fill=GRADIENT_LINEAR(#FF4E50→#ED2E2F) [-0.38,0.45→0.4,0.84] fx=LAYER_BLUR(0,0,8.65,0)
+                VECTOR "路径 5" (I10204:53724;1879:11915) 14.3x19.08 at=-4.8,-2.84 op=0.76 fill=#FFC1C2 fx=LAYER_BLUR(0,0,4.94,0)
+              GROUP "Group 2" (I10204:53724;1879:11916) 4.15x6.13 at=9.19,2.63 op=0.7 blend=MULTIPLY
+                VECTOR "Vector" (I10204:53724;1879:11917) 1.84x1.46 at=1.15,0 fill=#C83F41
+                VECTOR "Vector" (I10204:53724;1879:11918) 4.15x4.88 at=0,1.26 fill=#C83F41
+        TEXT "丁小咚" (10204:53725) 42x16 at=49,12 fill=#1A1A1A font=14/16/400/0 ff=PingFang SC "丁小咚"
+      FRAME "联系方式" (10204:53726) 106x41 at=236,0 layout=H pad=0/0/0/0 gap=18 align=MAX/CENTER
+        GROUP "Group 109" (10204:53727) 44x41 at=0,0
+          FRAME "Frame 42182" (10204:53728) 44x41 at=0,0 layout=V pad=0/0/0/0 gap=3 align=CENTER
+            INSTANCE "其他icon" (10204:53729) 24x24 at=10,0 comp=2922:18933 props={Property 1=在线联系}
+              GROUP "网格" (I10204:53729;1478:11984) 24x24 at=0,0 visible=false
+                RECTANGLE "Grid" (I10204:53729;1478:11985) 24x24 at=0,0 op=0.1 fill=#E50000
+                GROUP "Keyshapes" (I10204:53729;1478:11986) 20x20 at=2,2
+                  RECTANGLE "Rectangle (Vertical)" (I10204:53729;1478:11987) 16x20 at=2,0 op=0.5 stroke=#E50000@0.5 sw=0.05 sa=CENTER
+                  RECTANGLE "Rectangle (Horizontal)" (I10204:53729;1478:11988) 20x16 at=0,2 op=0.5 stroke=#E50000@0.5 sw=0.05 sa=CENTER
+                  RECTANGLE "Square" (I10204:53729;1478:11989) 18x18 at=1,1 op=0.5 stroke=#E50000 sw=0.05 sa=CENTER
+                  ELLIPSE "Circle" (I10204:53729;1478:11990) 20x20 at=0,0 op=0.5 stroke=#E50000 sw=0.05 sa=CENTER
+                RECTANGLE "Trim area" (I10204:53729;1478:11991) 22x22 at=1,1 op=0.1 stroke=#E50000 sw=2 sa=CENTER
+              ELLIPSE "Ellipse 6" (I10204:53729;97:5234) 30x30 at=-3,-3 visible=false
+              GROUP "Group 18" (I10204:53729;97:5235) 16x16 at=4,4
+                RECTANGLE "Rectangle 580" (I10204:53729;97:5236) 16x16 at=0,0
+                VECTOR "路径" (I10204:53729;97:5238) 14.55x13.04 at=0.73,2.18 stroke=#1A1A1A sw=1.5 sa=CENTER
+                VECTOR "路径" (I10204:53729;97:5239) 2.18x2.18 at=2.91,6.55 fill=#1A1A1A
+                VECTOR "路径" (I10204:53729;97:5240) 2.18x2.18 at=6.91,6.55 fill=#1A1A1A
+                VECTOR "路径" (I10204:53729;97:5241) 2.18x2.18 at=10.91,6.55 fill=#1A1A1A
+            TEXT "超时赔偿" (10204:53730) 44x14 at=0,27 fill=#1A1A1A font=11/14/400/0 ff=PingFang SC "在线联系"
+          INSTANCE "badge/数字红点/水平布局/2" (10204:53731) 15x15 at=27,0 comp=1985:17900
+            GROUP "badge" (I10204:53731;317:9266) 15x15 at=0,0 r=7.5
+              RECTANGLE "矩形" (I10204:53731;317:9267) 15x15 at=0,0 r=7.5 fill=#FF4D4D stroke=#FFFFFF sw=1 sa=OUTSIDE
+            FRAME "Frame 398" (I10204:53731;317:9330) 15x15 at=0,0 layout=H pad=0/0/0/0 gap=0 align=CENTER/CENTER
+              GROUP "badge divider" (I10204:53731;317:9270) 4.5x15 at=0,0
+                RECTANGLE "矩形" (I10204:53731;317:9271) 4.5x15 at=0,0
+              TEXT "6备份" (I10204:53731;317:9269) 6x12 at=4.5,1.5 fill=#FFFFFF font=10/12/500/0 ff=PingFang SC "2"
+              GROUP "badge divider备份" (I10204:53731;317:9272) 4.5x15 at=10.5,0
+                RECTANGLE "矩形" (I10204:53731;317:9273) 4.5x15 at=0,0
+        GROUP "Group 110" (10204:53732) 44x41 at=62,0
+          FRAME "Frame 42183" (10204:53733) 44x41 at=0,0 layout=V pad=0/0/0/0 gap=3 align=CENTER
+            INSTANCE "其他icon" (10204:53734) 24x24 at=10,0 comp=2922:18949 props={Property 1=电话联系}
+              GROUP "网格" (I10204:53734;1478:12202) 24x24 at=0,0 visible=false
+                RECTANGLE "Grid" (I10204:53734;1478:12203) 24x24 at=0,0 op=0.1 fill=#E50000
+                GROUP "Keyshapes" (I10204:53734;1478:12204) 20x20 at=2,2
+                  RECTANGLE "Rectangle (Vertical)" (I10204:53734;1478:12205) 16x20 at=2,0 op=0.5 stroke=#E50000@0.5 sw=0.05 sa=CENTER
+                  RECTANGLE "Rectangle (Horizontal)" (I10204:53734;1478:12206) 20x16 at=0,2 op=0.5 stroke=#E50000@0.5 sw=0.05 sa=CENTER
+                  RECTANGLE "Square" (I10204:53734;1478:12207) 18x18 at=1,1 op=0.5 stroke=#E50000 sw=0.05 sa=CENTER
+                  ELLIPSE "Circle" (I10204:53734;1478:12208) 20x20 at=0,0 op=0.5 stroke=#E50000 sw=0.05 sa=CENTER
+                RECTANGLE "Trim area" (I10204:53734;1478:12209) 22x22 at=1,1 op=0.1 stroke=#E50000 sw=2 sa=CENTER
+              ELLIPSE "Ellipse 5" (I10204:53734;97:5631) 30x30 at=-3,-3 visible=false
+              VECTOR "Fill 1 (Stroke)" (I10204:53734;506:6891) 16x14.99 at=4,4.5 fill=#1A1A1A
+              RECTANGLE "Rectangle 580" (I10204:53734;261:10415) 18x18 at=3,3
+            TEXT "超时赔偿" (10204:53735) 44x14 at=0,27 fill=#1A1A1A font=11/14/400/0 ff=PingFang SC "拨打电话"
+    FRAME "Frame 6" (10204:53736) 307x20 at=15,62 layout=H pad=0/0/0/0 gap=9
+      FRAME "Frame 1" (10204:53737) 67x20 at=0,0 r=3 fill=#F2FFF4 layout=H pad=1.5/3/1.5/3 gap=1 align=CENTER
+        INSTANCE "Check 5" (10204:53738) 12x12 at=3,4 comp=2922:18974 props={Size=12}
+          GROUP "Check" (I10204:53738;449:14369) 9x9 at=1.5,1.5
+            ELLIPSE "Ellipse 32" (I10204:53738;449:14370) 9x9 at=0,0 fill=#00BF30
+            VECTOR "Line" (I10204:53738;449:14371) 3.18x3.18 at=3.06,2.44 stroke=#FFFFFF sw=1 sa=CENTER
+        TEXT "体温" (10204:53739) 48x17 at=16,1.5 fill=#2FB157 font=12/16.8/400/0 ff=PingFang SC "体温正常"
+      FRAME "Frame 2" (10204:53740) 67x20 at=76,0 r=3 fill=#F2FFF4 layout=H pad=1.5/3/1.5/3 gap=1 align=CENTER
+        INSTANCE "Check 5" (10204:53741) 12x12 at=3,4 comp=2922:18974 props={Size=12}
+          GROUP "Check" (I10204:53741;449:14369) 9x9 at=1.5,1.5
+            ELLIPSE "Ellipse 32" (I10204:53741;449:14370) 9x9 at=0,0 fill=#00BF30
+            VECTOR "Line" (I10204:53741;449:14371) 3.18x3.18 at=3.06,2.44 stroke=#FFFFFF sw=1 sa=CENTER
+        TEXT "体温" (10204:53742) 48x17 at=16,1.5 fill=#2FB157 font=12/16.8/400/0 ff=PingFang SC "核酸阴性"
+      FRAME "Frame 3" (10204:53743) 79x20 at=152,0 r=3 fill=#F2FFF4 layout=H pad=1.5/3/1.5/3 gap=1 align=CENTER
+        INSTANCE "Check 5" (10204:53744) 12x12 at=3,4 comp=2922:18974 props={Size=12}
+          GROUP "Check" (I10204:53744;449:14369) 9x9 at=1.5,1.5
+            ELLIPSE "Ellipse 32" (I10204:53744;449:14370) 9x9 at=0,0 fill=#00BF30
+            VECTOR "Line" (I10204:53744;449:14371) 3.18x3.18 at=3.06,2.44 stroke=#FFFFFF sw=1 sa=CENTER
+        TEXT "体温" (10204:53745) 60x17 at=16,1.5 fill=#2FB157 font=12/16.8/400/0 ff=PingFang SC "疫苗已接种"
+      FRAME "Frame 4" (10204:53746) 67x20 at=240,0 r=3 fill=#F2FFF4 layout=H pad=1.5/3/1.5/3 gap=1 align=CENTER
+        INSTANCE "Check 5" (10204:53747) 12x12 at=3,4 comp=2922:18974 props={Size=12}
+          GROUP "Check" (I10204:53747;449:14369) 9x9 at=1.5,1.5
+            ELLIPSE "Ellipse 32" (I10204:53747;449:14370) 9x9 at=0,0 fill=#00BF30
+            VECTOR "Line" (I10204:53747;449:14371) 3.18x3.18 at=3.06,2.44 stroke=#FFFFFF sw=1 sa=CENTER
+        TEXT "体温" (10204:53748) 48x17 at=16,1.5 fill=#2FB157 font=12/16.8/400/0 ff=PingFang SC "抗原阴性"

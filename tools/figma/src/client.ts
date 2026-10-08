@@ -175,6 +175,13 @@ export class FigmaClient {
     return result
   }
 
+  /** 不走缓存、不限深度地请求一批节点，原样返回接口 JSON（T10 `pnpm census nodes` 用）；离线模式不可用 */
+  async fetchNodesRaw(fileKey: string, ids: string[]): Promise<NodesResponse & { lastModified?: string; version?: string }> {
+    if (this.offline) throw new Error('离线模式不能请求节点')
+    const params = new URLSearchParams({ ids: ids.join(',') })
+    return this.request(`${API}/v1/files/${fileKey}/nodes?${params}`)
+  }
+
   async getImageUrls(fileKey: string, ids: string[], scale: number): Promise<Record<string, string | null>> {
     const params = new URLSearchParams({ ids: ids.join(','), scale: String(scale), format: 'png' })
     const res = await this.api<{ images?: Record<string, string | null> }>(`/v1/images/${fileKey}?${params}`, null)
@@ -245,7 +252,7 @@ export class FigmaClient {
         await this.sleep(backoff)
         continue
       }
-      if (res.status === 403) throw new Error('Figma 返回 403：令牌无效、已过期，或没有该文件的访问权限。')
+      if (res.status === 403) throw new Error('Figma 返回 403：令牌无效或无权访问该文件（也可能已过期）。')
       if (res.status === 404) throw new Error(`Figma 返回 404：文件或节点不存在（${url.slice(API.length)}）。`)
       if (!res.ok) throw new Error(`Figma 请求失败：HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
       const body = (await res.json()) as T & { err?: string | null }

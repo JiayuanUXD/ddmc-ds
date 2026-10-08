@@ -1,0 +1,98 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "539:50734": {
+   "document": {
+    "id": "539:50734",
+    "name": "Dark Mode=False, Type=Default",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "visible": false,
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0
+    },
+    "absoluteBoundingBox": {
+     "x": -1905,
+     "y": 6609,
+     "width": 375,
+     "height": 44
+    },
+    "absoluteRenderBounds": {
+     "x": -1905,
+     "y": 6609,
+     "width": 375,
+     "height": 44
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "539:50734": {
+     "key": "a5064f761ca327b048a8f9def2eeb6d81b159428",
+     "name": "Dark Mode=False, Type=Default",
+     "description": "",
+     "remote": true,
+     "componentSetId": "539:50733",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "539:50733": {
+     "key": "37f38da343dca8fac1a943511b1c6d132cadc437",
+     "name": "Status Bar / iPhone X (or newer)",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

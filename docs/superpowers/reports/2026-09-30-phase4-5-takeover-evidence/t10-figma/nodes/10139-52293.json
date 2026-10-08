@@ -1,0 +1,123 @@
+{
+ "name": "DDMC APP UI Kits",
+ "lastModified": "2026-10-08T03:29:51Z",
+ "version": "2407877886408224288",
+ "nodes": {
+  "10139:52293": {
+   "document": {
+    "id": "10139:52293",
+    "name": "左边=icon+文字信息, 右边=关闭, 颜色=白色",
+    "type": "COMPONENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+     {
+      "opacity": 0.8999999761581421,
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "fills": [
+     {
+      "opacity": 0.8999999761581421,
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 1,
+       "g": 1,
+       "b": 1,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "cornerRadius": 12,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 0.8999999761581421
+    },
+    "layoutMode": "HORIZONTAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisAlignItems": "CENTER",
+    "paddingLeft": 9,
+    "paddingRight": 9,
+    "paddingTop": 9,
+    "paddingBottom": 9,
+    "itemSpacing": 9,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+     "x": 1656,
+     "y": -2082,
+     "width": 357,
+     "height": 34
+    },
+    "absoluteRenderBounds": {
+     "x": 1656,
+     "y": -2082,
+     "width": 357,
+     "height": 34
+    },
+    "constraints": {
+     "vertical": "TOP",
+     "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "exportSettings": [
+     {
+      "suffix": "",
+      "format": "PNG",
+      "constraint": {
+       "type": "SCALE",
+       "value": 1
+      }
+     }
+    ],
+    "effects": [
+     {
+      "type": "BACKGROUND_BLUR",
+      "visible": true,
+      "radius": 4
+     }
+    ],
+    "interactions": [],
+    "complexStrokeProperties": {
+     "strokeType": "BASIC"
+    }
+   },
+   "components": {
+    "10139:52293": {
+     "key": "7baa947f8f0226ef93c210ee0f3dd4c403d4163f",
+     "name": "左边=icon+文字信息, 右边=关闭, 颜色=白色",
+     "description": "",
+     "remote": true,
+     "componentSetId": "10139:52282",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "10139:52282": {
+     "key": "5748d9e88ec553bdd2cddf384e7911baee331e18",
+     "name": "通知条",
+     "description": "",
+     "remote": true
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

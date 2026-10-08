@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+
+ ❯ test/pull-nodes.test.ts (14 tests | 1 failed) 25ms
+     × 只有部分边有描边时按「上/右/下/左」输出各边粗细 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/pull-nodes.test.ts > renderTree > 只有部分边有描边时按「上/右/下/左」输出各边粗细
+AssertionError: expected 'FRAME "列表" (2:1) stroke=#EEEEEE sw=1\n' to contain 'stroke=#EEEEEE sw=0/0/0.5/0'
+
+- Expected
++ Received
+
+- stroke=#EEEEEE sw=0/0/0.5/0
++ FRAME "列表" (2:1) stroke=#EEEEEE sw=1
++
+
+ ❯ test/pull-nodes.test.ts:241:18
+    239|       individualStrokeWeights: { top: 0, right: 0, bottom: 0.5, left: …
+    240|     } as FigmaNode)
+    241|     expect(line).toContain('stroke=#EEEEEE sw=0/0/0.5/0')
+       |                  ^
+    242|   })
+    243|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  16:14:05
+   Duration  128ms (transform 26ms, setup 0ms, import 36ms, tests 25ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/pull-nodes.test.ts
+exit=1

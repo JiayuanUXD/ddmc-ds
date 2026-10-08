@@ -9,6 +9,7 @@ import { loadCensusConfig, loadToken } from './config.js'
 import { findLatestCensusDir, runCoverage } from './coverage.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
 import { REPO_ROOT, TOOL_ROOT } from './paths.js'
+import { pullNodes } from './pull-nodes.js'
 import { loadSnapRules } from './rules.js'
 import { runCensus, runProxyCensus } from './run.js'
 
@@ -30,7 +31,11 @@ const USAGE = `用法：
                                                       多个文件，每个各自识别格式（嵌套 DTCG／
                                                       Tokens Studio 原生／扁平映射）后合并，与
                                                       dist/figma/{primitive,semantic,component}.json
-                                                      逐条比对，输出缺失/多余/取值不同/别名不同四类差异`
+                                                      逐条比对，输出缺失/多余/取值不同/别名不同四类差异
+  pnpm census nodes --file <key> --ids <id,…> --out <目录> [--images <id,…>] [--scale 3]
+                                                      取指定节点的完整子树（不限深度）：nodes/<id>.json 原始 JSON、
+                                                      trees/<id>.txt 可读树；--images 另导出 PNG 到 images/（下载不带令牌）。
+                                                      文件名里的「:」「;」换成「-」；--out 按敲命令时所在目录解析`
 
 const OPTIONS = {
   offline: { type: 'boolean', default: false },
@@ -39,7 +44,19 @@ const OPTIONS = {
   date: { type: 'string' },
   phase: { type: 'string' },
   census: { type: 'string' },
+  file: { type: 'string' },
+  ids: { type: 'string' },
+  out: { type: 'string' },
+  images: { type: 'string' },
+  scale: { type: 'string' },
 } as const
+
+function splitIds(raw: string | undefined): string[] {
+  return (raw ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
 
 function parseDate(raw: string | undefined): string | null {
   const date = raw ?? localDate()
@@ -56,7 +73,7 @@ export async function main(argv: string[]): Promise<number> {
   try {
     const { positionals, values } = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS })
     const cmd = positionals[0]
-    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy' && cmd !== 'coverage' && cmd !== 'compare-figma') {
+    if (cmd !== 'pages' && cmd !== 'run' && cmd !== 'proxy' && cmd !== 'coverage' && cmd !== 'compare-figma' && cmd !== 'nodes') {
       console.log(USAGE)
       return cmd ? 1 : 0
     }
@@ -79,6 +96,27 @@ export async function main(argv: string[]): Promise<number> {
       const result = compareFigmaFiles(codeDir, filePaths)
       console.log(formatCompareReport(result))
       return hasDifferences(result) ? 1 : 0
+    }
+
+    if (cmd === 'nodes') {
+      const ids = splitIds(values.ids)
+      const images = splitIds(values.images)
+      const scale = values.scale !== undefined ? Number(values.scale) : 3
+      if (!values.file || !values.out || (ids.length === 0 && images.length === 0)) {
+        console.error('缺少参数。用法：pnpm census nodes --file <key> --ids <id,…> --out <目录> [--images <id,…>] [--scale 3]')
+        return 1
+      }
+      if (!(scale >= 0.01 && scale <= 4)) {
+        console.error(`--scale 应在 0.01–4 之间：${values.scale}`)
+        return 1
+      }
+      const outDir = resolve(process.env.INIT_CWD ?? process.cwd(), values.out)
+      const result = await pullNodes({ fileKey: values.file, ids, images, scale, outDir, token: loadToken(REPO_ROOT), log })
+      console.log(`\n取数完成：${outDir}`)
+      console.log(`  写出 ${result.files.length} 个文件；接口请求 ${result.requestCount} 次`)
+      if (result.componentSetIds.length > 0) console.log(`  返回的组件所属组件集：${result.componentSetIds.join(',')}`)
+      if (result.missingImages.length > 0) console.log(`  没有导出地址的切图：${result.missingImages.join(',')}`)
+      return 0
     }
 
     if (cmd === 'coverage') {
