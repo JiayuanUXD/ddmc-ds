@@ -8,9 +8,10 @@ export const sheetProps = z.object({
     label: '高度',
     description: '透传给 ui Sheet 的 height：auto=按内容自适应（默认），max85=固定为设备容器高度的 85%',
   }),
-  placeholder: z.string().optional().meta({
+  placeholder: z.string().min(1).optional().meta({
     label: '占位说明',
-    description: '设置后面板只显示这段中性说明、不渲染 content 插槽，用于尚未实现的功能；页面配置里写明原因（D-6）',
+    description:
+      '设置后面板只显示这段中性说明、不渲染 content 插槽，用于尚未实现的功能；页面配置里写明原因（D-6）；不接受空字符串（不要占位就不传）',
   }),
 })
 

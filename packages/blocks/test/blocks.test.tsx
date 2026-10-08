@@ -262,6 +262,15 @@ describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', ()
   it('SheetTemplate 只提供 content 插槽', () => {
     expect(templates.sheet?.slots).toEqual(['content'])
   })
+
+  // 接手 T6 先做的 T5 遗留小项：placeholder 为空字符串时骨架会渲染一个空 <p>（index.tsx 只判 undefined），
+  // 所以契约直接拒绝空字符串（与页面配置的 source 字段一致：z.string().min(1).optional()）
+  it('SheetTemplate 的 placeholder 不接受空字符串（不传或非空字符串才合法）', () => {
+    const props = templates.sheet!.props
+    expect(props.safeParse({ placeholder: '' }).success).toBe(false)
+    expect(props.safeParse({}).success).toBe(true)
+    expect(props.safeParse({ placeholder: '占位：说明' }).success).toBe(true)
+  })
 })
 
 describe('defineTemplate：ctx.markers（不经过 Sheet/antd-mobile，纯 node 可跑）', () => {
