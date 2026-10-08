@@ -76,19 +76,19 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
     {
       match: '请输入商品名称',
       axis: 'height',
-      reason: '搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
+      reason: '搜索条视觉高 32px，与下面的分类行只隔 5px（ddds 分类页.tsx:261），纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
     },
   ],
   CategoryView: [
     {
       match: '全部',
       axis: 'both',
-      reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）',
+      reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.6（ddds 分类页.tsx:420），视觉约 38×22，两向都扩不到 44px（§8.3/§8.4）',
     },
     {
       match: '崇明好菜',
       axis: 'height',
-      reason: '同上，胶囊视觉高 24px，横向已超过 44px',
+      reason: '同上，胶囊视觉高 22px（ddds 分类页.tsx:431），横向已超过 44px',
     },
     {
       match: '绿叶蔬菜',
@@ -135,7 +135,7 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   // 接手 T11（Q3 订单部分）：OrderActionBar、OrderItemCorridor 按 Figma 节点重做后，全部目标的 5 个探针都落在自己身上，两条例外删除
   // （同步 tools/governance/src/seeds-phase5.ts 的 TOUCH_TARGET_EXCEPTIONS 与治理项 rules.touchTargetExceptions）。
   IngredientNutrition: [
-    { match: '*', axis: 'both', reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束' },
+    { match: '*', axis: 'both', reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束。列表末尾的「营养特征说明」按钮不靠本条：已挂 hit-area-min 扩到 44×44，文件末尾单独钉住 5 个探针' },
   ],
 }
 
@@ -344,4 +344,14 @@ describe('例外放宽不到的目标：5 个探针都落在自己身上（接�
       expect(await missesOf('OrderActionBar', variant, '更多')).toEqual([])
     })
   }
+
+  // 接手整修 A（T15b 第 3 项）：IngredientNutrition 的整楼层例外 '*' 是给配料表里的行内片段（WCAG 2.5.5 Inline）的，
+  // 跟在营养特征列表后面的「营养特征说明」按钮（16×16）不是行内文本，不该靠它放行：按 G8 扩到 44×44，单独钉住
+  it('IngredientNutrition／default：「营养特征说明」（hit-area-min）命中盒 ≥ 44×44，探针没有一个落在别处', async () => {
+    expect(await missesOf('IngredientNutrition', 'default', '营养特征说明')).toEqual([])
+    const el = document.querySelector('[aria-label="营养特征说明"]')!
+    const m = measure(el)
+    expect(m.box.right - m.box.left, '命中盒宽').toBeGreaterThanOrEqual(touchMin() - 0.5)
+    expect(m.box.bottom - m.box.top, '命中盒高').toBeGreaterThanOrEqual(touchMin() - 0.5)
+  })
 })

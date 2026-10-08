@@ -344,10 +344,12 @@ export const ingredientNutritionBlock = defineBlock({
                   // 改用 OptionalPressable：绑定了 infoPress 是原生 <button>（Enter/空格由浏览器处理），没绑定是不可交互的 <span>（G8）。
                   // 名称「营养特征说明」：ddds 这个图标发的事件叫「点击说明」（src/blocks/配料营养/index.tsx:94、:128），紧跟在营养特征
                   // 列表最后一项后面；本楼层契约的事件中文名也是「点击说明」（ingredient-nutrition.contract.ts:66）。
+                  // 接手整修 A（T15b 第 3 项，G8）：图标 16×16，挂 hit-area-min 把热区四周对称扩到 44×44；它跟在列表后面，不是配料表里的行内文本，
+                  // 不靠本楼层的 Inline 例外放行（touch-targets.test.tsx 单独钉住 5 个探针）。四周只有不可交互的营养特征文字（§8.3 允许探入纯展示元素）
                   <OptionalPressable
                     aria-label="营养特征说明"
                     onPress={infoPress && (() => infoPress())}
-                    className="flex text-center"
+                    className="hit-area-min relative flex text-center"
                     style={{ color: vars.color.brand.default, cursor: infoPress ? 'pointer' : undefined }}
                   >
                     <Icon name="Info circle" size={16} />

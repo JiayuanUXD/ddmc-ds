@@ -61,15 +61,17 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
     block: 'CategoryHeader',
     match: '请输入商品名称',
     axis: 'height',
-    reason: '搜索条视觉高 32px，与下面的分类行紧邻，纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
+    reason: '搜索条视觉高 32px，与下面的分类行只隔 5px（ddds 分类页.tsx:261），纵向扩展的下沿会被分类行抢走（§8.3）。横向已超过 44px',
+    note: '接手整修 A 按 ddds 分类页.tsx:261 把搜索区上下内边距由 2 改为 5 后改写原因（原文：与下面的分类行紧邻）',
   },
   {
     block: 'CategoryView',
     match: '全部',
     axis: 'both',
-    reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.2，视觉约 38×24，两向都扩不到 44px（§8.3/§8.4）',
+    reason: '三级胶囊行祖先 overflow-x-auto 会纵向裁剪，胶囊之间只隔 space.6（ddds 分类页.tsx:420），视觉约 38×22，两向都扩不到 44px（§8.3/§8.4）',
+    note: '接手整修 A 按 ddds 分类页.tsx 还原三级标签（高 22、间距 6）后改写原因里的数字（原文：胶囊之间只隔 space.2，视觉约 38×24）',
   },
-  { block: 'CategoryView', match: '崇明好菜', axis: 'height', reason: '同上，胶囊视觉高 24px，横向已超过 44px' },
+  { block: 'CategoryView', match: '崇明好菜', axis: 'height', reason: '同上，胶囊视觉高 22px（ddds 分类页.tsx:431），横向已超过 44px', note: '接手整修 A 改写数字（原文：胶囊视觉高 24px）' },
   { block: 'CategoryView', match: '绿叶蔬菜', axis: 'height', reason: '同上' },
   { block: 'CategoryView', match: '根茎菌菇', axis: 'height', reason: '同上' },
   { block: 'CategoryView', match: '综合', axis: 'width', reason: '排序文字间距 space.16，横向扩到 44px 会互相重叠。纵向已用 hit-area-min-y 扩到 44（§8.3）' },
@@ -88,7 +90,8 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
     block: 'IngredientNutrition',
     match: '*',
     axis: 'both',
-    reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束',
+    reason: 'WCAG 2.5.5「Inline」例外：目标是配料表/营养成分表里的一段连续文本中的行内片段（含行内的放大镜图标），尺寸受行高约束。列表末尾的「营养特征说明」按钮不靠本条：已挂 hit-area-min 扩到 44×44，文件末尾单独钉住 5 个探针',
+    note: '接手整修 A（G8）：「营养特征说明」按钮 16×16 原来靠这条整楼层例外放行、理由不贴切（接手 T4 复审 Minor-2 停放项），改为挂 hit-area-min 扩到 44×44 并单独钉住，本条原因补一句写明它不再靠本条',
   },
 ]
 
@@ -262,7 +265,9 @@ export const PHASE_5: PendingItem[] = [
       'OrderItemCorridor 的标题「送达时间」在帧里不是控件（删掉 titlePress），配送时效按钮把标题区的上内边距 12 放进自己，热区落在卡片上沿与泳道之间；' +
       '接手 T12 按 Figma 收货地址模块 25720:188907 重做 CheckoutAddressDelivery 后删除接手 T4 新增的「选择收货地址」（允许 2 个探针落在别处）一条——' +
       '原来的重叠出在没有设计来源的「未填地址」变体（按 Q7 取 C 删除）与已移到甬道商卡的配送时段行；重做后「站点自提」页签（36 高）挂在不裁切的控件层上、' +
-      '地址行 40 高挂 hit-area-min-y，两者相隔 12，全部探针落在自身' +
+      '地址行 40 高挂 hit-area-min-y，两者相隔 12，全部探针落在自身；' +
+      '接手整修 A 按 ddds 分类页.tsx 还原 CategoryHeader、CategoryView 后改写三条原因里的数字（搜索区与分类行相隔 5、三级标签高 22 间距 6），' +
+      'IngredientNutrition「营养特征说明」按钮（16×16，原来靠整楼层 Inline 例外放行）挂 hit-area-min 扩到 44×44 并单独钉住探针，例外条目本身保留（行内片段仍需要）、原因补写不再覆盖它；条数不变' +
       (addedTouch.length > 0
         ? `；接手任务新增 ${addedTouch.length} 条（${addedTouch.map((e) => `${e.origin}：${e.block}「${e.match}」`).join('、')}；接手 T4 让触控探针遍历全部变体后才量到）`
         : '') +
