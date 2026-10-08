@@ -12,8 +12,8 @@
     "deliveryNotice": "尽快送达（预计 18:30）",
     "totalCount": 10,
     "items": [
-      { "id": "ck1", "title": "崇明生态草莓 500g 精装盒", "image": { "$asset": "cart/product-yuanqi.png" } },
-      { "id": "ck2", "title": "日日鲜冷藏鲜牛奶 950ml", "image": { "$asset": "cart/product-haoxian.png" }, "temperatureTag": "冰鲜" },
+      { "id": "ck1", "title": "元气森林气泡水乳酸菌味 1瓶", "image": { "$asset": "cart/product-yuanqi.png" } },
+      { "id": "ck2", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.png" }, "temperatureTag": "冰鲜" },
       { "id": "ck3", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.png" }, "temperatureTag": "常温" }
     ]
   },

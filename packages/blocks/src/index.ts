@@ -56,6 +56,10 @@ import { cartItemGroupBlock } from './cart-item-group/index.js'
 import { demos as cartItemGroupDemos } from './cart-item-group/cart-item-group.demos.js'
 import { cartSettleBarBlock } from './cart-settle-bar/index.js'
 import { demos as cartSettleBarDemos } from './cart-settle-bar/cart-settle-bar.demos.js'
+import { profileAdRowBlock } from './profile-ad-row/index.js'
+import { demos as profileAdRowDemos } from './profile-ad-row/profile-ad-row.demos.js'
+import { profileBenefitBarBlock } from './profile-benefit-bar/index.js'
+import { demos as profileBenefitBarDemos } from './profile-benefit-bar/profile-benefit-bar.demos.js'
 import { profileHeaderBlock } from './profile-header/index.js'
 import { demos as profileHeaderDemos } from './profile-header/profile-header.demos.js'
 import { profileOrderBeltBlock } from './profile-order-belt/index.js'
@@ -104,7 +108,9 @@ export {
   cartItemGroupBlock,
   cartSettleBarBlock,
   profileHeaderBlock,
+  profileBenefitBarBlock,
   profileOrderBeltBlock,
+  profileAdRowBlock,
   profileServiceGridBlock,
   checkoutAddressDeliveryBlock,
   checkoutPayBarBlock,
@@ -152,7 +158,9 @@ export const blocks: Record<string, Block<any>> = {
   CartItemGroup: cartItemGroupBlock,
   CartSettleBar: cartSettleBarBlock,
   ProfileHeader: profileHeaderBlock,
+  ProfileBenefitBar: profileBenefitBarBlock,
   ProfileOrderBelt: profileOrderBeltBlock,
+  ProfileAdRow: profileAdRowBlock,
   ProfileServiceGrid: profileServiceGridBlock,
   CheckoutAddressDelivery: checkoutAddressDeliveryBlock,
   CheckoutPayBar: checkoutPayBarBlock,
@@ -197,7 +205,9 @@ export const demos: Record<string, Demo[]> = {
   CartItemGroup: cartItemGroupDemos,
   CartSettleBar: cartSettleBarDemos,
   ProfileHeader: profileHeaderDemos,
+  ProfileBenefitBar: profileBenefitBarDemos,
   ProfileOrderBelt: profileOrderBeltDemos,
+  ProfileAdRow: profileAdRowDemos,
   ProfileServiceGrid: profileServiceGridDemos,
   CheckoutAddressDelivery: checkoutAddressDeliveryDemos,
   CheckoutPayBar: checkoutPayBarDemos,

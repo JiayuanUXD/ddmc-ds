@@ -10,8 +10,7 @@
       "activeTab": {
         "$var": "activeTab"
       },
-      "header": "standard",
-      "statusBarTheme": "dark",
+      "header": "none",
       "showTabBar": true,
       "badge": {
         "count": {
@@ -61,6 +60,13 @@
         }
       },
       {
+        "id": "profileBenefitBar",
+        "type": "ProfileBenefitBar",
+        "props": {
+          "$mock": "profile.benefitBar"
+        }
+      },
+      {
         "id": "profileOrderBelt",
         "type": "ProfileOrderBelt",
         "props": {
@@ -69,14 +75,29 @@
         "on": {
           "orderStatusPress": [
             {
-              "action": "toast",
-              "text": "查看对应订单列表"
+              "action": "navigate",
+              "to": "订单列表"
             }
           ],
-          "allOrdersPress": [
+          "trackingPress": [
             {
-              "action": "toast",
-              "text": "进入全部订单列表"
+              "action": "navigate",
+              "to": "order-detail"
+            }
+          ]
+        }
+      },
+      {
+        "id": "profileAdRow",
+        "type": "ProfileAdRow",
+        "props": {
+          "$mock": "profile.adRow"
+        },
+        "on": {
+          "itemPress": [
+            {
+              "action": "navigate",
+              "to": "活动页"
             }
           ]
         }
@@ -90,8 +111,8 @@
         "on": {
           "itemPress": [
             {
-              "action": "toast",
-              "text": "打开对应服务页面"
+              "action": "navigate",
+              "to": "服务页"
             }
           ]
         }
@@ -103,11 +124,11 @@
     "cartCount": 3
   },
   "states": {
-    "regular": {
-      "label": "非会员态",
+    "noOrderBadge": {
+      "label": "订单入口无角标",
       "patch": {
-        "profileHeader": {
-          "$mock": "profile.headerRegular"
+        "profileOrderBelt": {
+          "$mock": "profile.orderBeltNoBadge"
         }
       }
     }

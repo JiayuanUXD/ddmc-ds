@@ -33,7 +33,7 @@ export const COVERED_BLOCKS: readonly string[] = [
   'CartHeader',
   'CartItemGroup',
   'CartSettleBar', 'CouponList', // 接手 T7 加 CouponList（用例在文件末尾 couponListCases，不挪动下面各行的行号）
-  'ProfileHeader',
+  'ProfileHeader', 'ProfileBenefitBar', 'ProfileAdRow', // 接手 T9 新建的两个楼层写在同一行，不挪动下面各行的行号
   'ProfileOrderBelt',
   'ProfileServiceGrid',
   'CheckoutAddressDelivery',
@@ -99,16 +99,16 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'CartSettleBar', variant: 'computed', target: { role: 'checkbox', name: '全选购物车所有商品' }, event: 'checkAll', payload: { checked: true, checkedIds: ['c1', 'c2'] } }, // 接手 T7：computed 只勾了 c1，全选后两件都勾
   { block: 'CartSettleBar', target: { role: 'button', name: '去结算(3)' }, event: 'settle', payload: { count: 3, total: '72.60' } },
 
-  // ProfileHeader（变体 default：绿卡会员）
-  { block: 'ProfileHeader', target: { role: 'button', name: '叮咚优质会员 个人资料' }, event: 'avatarPress', payload: { nickname: '叮咚优质会员' } },
+  // ProfileHeader（变体 default：ddds 我的.tsx 过期会员态，接手 T9 按 ddds 重做；黑金卡、非会员态已按 Q4 删除）
+  { block: 'ProfileHeader', target: { role: 'button', name: '豆芽儿 个人资料' }, event: 'avatarPress', payload: { nickname: '豆芽儿' } },
   { block: 'ProfileHeader', target: { role: 'button', name: '设置' }, event: 'settingsPress' },
-  { block: 'ProfileHeader', target: { role: 'button', name: '绿卡会员 · 尊享8大特权' }, event: 'memberCardPress', payload: { memberType: 'green-card' } },
-
-  // ProfileOrderBelt（变体 default）
-  { block: 'ProfileOrderBelt', target: { role: 'button', name: '待发货' }, event: 'orderStatusPress', payload: { key: 'unshipped', label: '待发货' } },
-  { block: 'ProfileOrderBelt', target: { role: 'button', name: '全部订单' }, event: 'allOrdersPress' },
-
-  // ProfileServiceGrid（变体 default）
+  { block: 'ProfileHeader', target: { role: 'button', name: '立即开通' }, event: 'memberCardPress' },
+  { block: 'ProfileHeader', target: { role: 'button', name: '通知' }, event: 'notificationPress' },
+  // ProfileOrderBelt、ProfileBenefitBar（接手 T9 新建）、ProfileAdRow（接手 T9 新建）、ProfileServiceGrid，变体都是 default；用例正好占原来的 11 行，不挪动下面各条的行号
+  { block: 'ProfileOrderBelt', target: { role: 'button', name: /待发货/ }, event: 'orderStatusPress', payload: { key: 'unshipped', label: '待发货' } },
+  { block: 'ProfileOrderBelt', target: { role: 'button', name: /分拣中/ }, event: 'trackingPress' },
+  { block: 'ProfileBenefitBar', target: { role: 'button', name: /优惠券/ }, event: 'itemPress', payload: { key: 'coupon', label: '优惠券' } },
+  { block: 'ProfileAdRow', target: { role: 'button', name: /福利中心/ }, event: 'itemPress', payload: { key: 'welfare', label: '福利中心' } },
   { block: 'ProfileServiceGrid', target: { role: 'button', name: '收货地址' }, event: 'itemPress', payload: { id: 'address', label: '收货地址' } },
 
   // CheckoutAddressDelivery（变体 default）

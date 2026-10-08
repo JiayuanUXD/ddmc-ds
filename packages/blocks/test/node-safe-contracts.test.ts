@@ -21,10 +21,10 @@ function importContractNames(specifier: string): string[] {
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 34 个楼层与 3 个骨架',
+    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 36 个楼层与 3 个骨架',
     () => {
       const names = importContractNames('@ddmc-ds/blocks/contracts')
-      expect(names).toHaveLength(37)
+      expect(names).toHaveLength(39)
       expect(names).toEqual(
         expect.arrayContaining([
           'ProductGallery',
@@ -52,7 +52,7 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
           'CartHeader',
           'CartItemGroup',
           'CartSettleBar',
-          'ProfileHeader',
+          'ProfileHeader', 'ProfileBenefitBar', 'ProfileAdRow', // 接手 T9 新建
           'ProfileOrderBelt',
           'ProfileServiceGrid',
           'CheckoutAddressDelivery',

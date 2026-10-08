@@ -1,0 +1,140 @@
+Scope: 11 of 12 workspace projects
+packages/tokens test$ vitest run
+packages/tokens test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/tokens
+packages/tokens test:  Test Files  5 passed (5)
+packages/tokens test:       Tests  173 passed (173)
+packages/tokens test:    Start at  15:28:41
+packages/tokens test:    Duration  706ms (transform 352ms, setup 0ms, import 871ms, tests 796ms, environment 0ms)
+packages/tokens test: Done
+tools/token-lint test$ vitest run
+tools/governance test$ vitest run
+packages/ui test$ vitest run
+tools/governance test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/governance
+tools/token-lint test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/token-lint
+packages/ui test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/ui
+tools/governance test:  Test Files  7 passed (7)
+tools/governance test:       Tests  95 passed (95)
+tools/governance test:    Start at  15:28:42
+tools/governance test:    Duration  460ms (transform 1.04s, setup 0ms, import 1.58s, tests 306ms, environment 0ms)
+tools/governance test: Done
+tools/token-lint test:  Test Files  6 passed (6)
+tools/token-lint test:       Tests  124 passed (124)
+tools/token-lint test:    Start at  15:28:42
+tools/token-lint test:    Duration  1.28s (transform 667ms, setup 0ms, import 1.25s, tests 1.47s, environment 0ms)
+tools/token-lint test: Done
+packages/ui test: 3:28:49 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+packages/ui test:  Test Files  47 passed (47)
+packages/ui test:       Tests  1642 passed (1642)
+packages/ui test:    Start at  15:28:42
+packages/ui test:    Duration  20.11s (transform 51.12s, setup 2.39s, import 78.88s, tests 28.32s, environment 2ms)
+packages/ui test: Done
+packages/biz test$ vitest run
+tools/figma test$ vitest run
+tools/figma test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/figma
+packages/biz test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/biz
+tools/figma test:  Test Files  22 passed (22)
+tools/figma test:       Tests  379 passed (379)
+tools/figma test:    Start at  15:29:07
+tools/figma test:    Duration  951ms (transform 2.42s, setup 0ms, import 4.42s, tests 917ms, environment 1ms)
+tools/figma test: Done
+packages/biz test:  Test Files  16 passed (16)
+packages/biz test:       Tests  372 passed (372)
+packages/biz test:    Start at  15:29:07
+packages/biz test:    Duration  8.10s (transform 26.04s, setup 4.06s, import 59.64s, tests 7.03s, environment 0ms)
+packages/biz test: Done
+packages/blocks test$ vitest run
+packages/blocks test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+packages/blocks test:  Test Files  17 passed (17)
+packages/blocks test:       Tests  930 passed (930)
+packages/blocks test:    Start at  15:29:21
+packages/blocks test:    Duration  12.57s (transform 32.55s, setup 3.64s, import 81.89s, tests 17.16s, environment 0ms)
+packages/blocks test: Done
+packages/page test$ vitest run
+tools/structure test$ vitest run
+tools/structure test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/tools/structure
+packages/page test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+tools/structure test:  Test Files  5 passed (5)
+tools/structure test:       Tests  1280 passed (1280)
+tools/structure test:    Start at  15:29:37
+tools/structure test:    Duration  1.04s (transform 1.19s, setup 0ms, import 1.72s, tests 643ms, environment 0ms)
+tools/structure test: Done
+packages/page test: 共 2 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-xF06Zo/tokens.json，请先运行 pnpm tokens:build
+packages/page test:  Test Files  26 passed (26)
+packages/page test:       Tests  393 passed (393)
+packages/page test:    Start at  15:29:38
+packages/page test:    Duration  13.87s (transform 12.69s, setup 2.00s, import 36.81s, tests 19.83s, environment 1ms)
+packages/page test: Done
+apps/docs test$ vitest run
+apps/export test$ vitest run
+apps/export test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/export
+apps/docs test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/apps/docs
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: ✓ 1198 modules transformed.
+apps/export test: ✓ 1295 modules transformed.
+apps/export test: ✓ 1416 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: rendering chunks...
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: computing gzip size...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1362 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1351 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1323 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1249 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1331 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1345 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test:  Test Files  6 passed (6)
+apps/export test:       Tests  75 passed (75)
+apps/export test:    Start at  15:29:52
+apps/export test:    Duration  14.37s (transform 1.19s, setup 0ms, import 2.91s, tests 15.61s, environment 0ms)
+apps/export test: Done
+apps/docs test: 3:30:06 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="Cart" size=24
+apps/docs test: 3:30:06 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+apps/docs test: 3:30:16 PM [vite] (client) [Unhandled error] TypeError: text.replace is not a function
+apps/docs test:  > cell src/pages/components/component-markdown.ts:62:14
+apps/docs test:     60 |  
+apps/docs test:     61 |  function cell(text: string): string {
+apps/docs test:     62 |    return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+apps/docs test:        |                ^
+apps/docs test:     63 |  }
+apps/docs test:     64 |  
+apps/docs test:  > buildComponentMarkdown src/pages/components/component-markdown.ts:113:46
+apps/docs test:  > onClick src/pages/components/CopyMarkdownButton.tsx:17:14
+apps/docs test:  > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+apps/docs test:  > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+apps/docs test:  > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+apps/docs test:  > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+apps/docs test:  > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+apps/docs test:  > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+apps/docs test:  > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+apps/docs test:  Test Files  48 passed (48)
+apps/docs test:       Tests  1078 passed (1078)
+apps/docs test:    Start at  15:29:52
+apps/docs test:    Duration  27.40s (transform 66.01s, setup 41.39s, import 136.09s, tests 190.88s, environment 1ms)
+apps/docs test: Done
+exit=0

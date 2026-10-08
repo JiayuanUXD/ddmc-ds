@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+
+ Test Files  5 passed (5)
+      Tests  441 passed (441)
+   Start at  15:30:31
+   Duration  9.84s (transform 0ms, setup 1.06s, import 10.57s, tests 14.99s, environment 0ms)
+
+exit=0

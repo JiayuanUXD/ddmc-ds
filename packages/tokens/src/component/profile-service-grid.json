@@ -1,0 +1,26 @@
+{
+  "profile-service-grid": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "服务栏·图标容器尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "服务入口图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:476 width: 40, height: 40"
+    },
+    "label-width": {
+      "$type": "dimension",
+      "$value": "71px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "服务栏·入口文字宽度",
+          "provisional": true
+        }
+      },
+      "$description": "服务入口文字宽度：ddds src/dev/pages/我的.tsx:482 width: 71"
+    }
+  }
+}

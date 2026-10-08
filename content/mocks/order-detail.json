@@ -49,23 +49,24 @@
     "items": [
       {
         "id": "od1",
-        "title": "崇明生态草莓 500g 精装盒",
-        "spec": "500g/盒",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "spec": "1瓶",
         "image": {
           "$asset": "cart/product-yuanqi.png"
         },
-        "price": "29.90",
-        "originPrice": "38.00",
+        "price": "8.90",
+        "originPrice": "12.80",
         "showAddToCart": true
       },
       {
         "id": "od2",
-        "title": "日日鲜冷藏鲜牛奶 950ml",
-        "spec": "950ml/瓶",
+        "title": "海鲜捞汁（升级版本）500ml",
+        "spec": "500ml/瓶",
         "image": {
           "$asset": "cart/product-haoxian.png"
         },
-        "price": "12.80",
+        "price": "19.90",
+        "originPrice": "20.89",
         "showAddToCart": true
       },
       {

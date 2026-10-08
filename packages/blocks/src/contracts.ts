@@ -39,6 +39,8 @@ import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
 import { productWaterfallDef } from './product-waterfall/product-waterfall.contract.js'
+import { profileAdRowDef } from './profile-ad-row/profile-ad-row.contract.js'
+import { profileBenefitBarDef } from './profile-benefit-bar/profile-benefit-bar.contract.js'
 import { profileHeaderDef } from './profile-header/profile-header.contract.js'
 import { profileOrderBeltDef } from './profile-order-belt/profile-order-belt.contract.js'
 import { profileServiceGridDef } from './profile-service-grid/profile-service-grid.contract.js'
@@ -82,7 +84,9 @@ export const cartHeaderContract = defineBlockContract(cartHeaderDef)
 export const cartItemGroupContract = defineBlockContract(cartItemGroupDef)
 export const cartSettleBarContract = defineBlockContract(cartSettleBarDef)
 export const profileHeaderContract = defineBlockContract(profileHeaderDef)
+export const profileBenefitBarContract = defineBlockContract(profileBenefitBarDef)
 export const profileOrderBeltContract = defineBlockContract(profileOrderBeltDef)
+export const profileAdRowContract = defineBlockContract(profileAdRowDef)
 export const profileServiceGridContract = defineBlockContract(profileServiceGridDef)
 export const checkoutAddressDeliveryContract = defineBlockContract(checkoutAddressDeliveryDef)
 export const checkoutPayBarContract = defineBlockContract(checkoutPayBarDef)
@@ -123,7 +127,9 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   CartItemGroup: cartItemGroupContract,
   CartSettleBar: cartSettleBarContract,
   ProfileHeader: profileHeaderContract,
+  ProfileBenefitBar: profileBenefitBarContract,
   ProfileOrderBelt: profileOrderBeltContract,
+  ProfileAdRow: profileAdRowContract,
   ProfileServiceGrid: profileServiceGridContract,
   CheckoutAddressDelivery: checkoutAddressDeliveryContract,
   CheckoutPayBar: checkoutPayBarContract,

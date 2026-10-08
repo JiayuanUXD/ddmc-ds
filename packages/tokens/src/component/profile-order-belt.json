@@ -1,0 +1,42 @@
+{
+  "profile-order-belt": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单栏·图标容器尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "订单入口图标容器宽高（触控区，图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:413 width: 40, height: 40"
+    },
+    "tracking-bg": {
+      "$type": "color",
+      "$value": "#FAFAFC",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单栏·订单跟踪卡底色",
+          "provisional": true
+        }
+      },
+      "$description": "订单跟踪卡底色：ddds src/dev/pages/我的.tsx:434 background: '#fafafc'"
+    },
+    "tracking-status-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单栏·跟踪卡状态文字样式",
+          "provisional": true
+        }
+      },
+      "$description": "订单跟踪卡「分拣中」：ddds src/dev/pages/我的.tsx:438 fontSize: 12, fontWeight: 500, lineHeight: '14px'"
+    }
+  }
+}

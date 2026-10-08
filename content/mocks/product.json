@@ -65,7 +65,10 @@
       ],
       "content": "白萝卜非常新鲜，带泥保存，水分很足。炖排骨汤特别清甜，家里老人小孩都爱吃！",
       "images": [
-        { "$asset": "product/评价图1.jpg" }
+        { "$asset": "product/评价图1.jpg" },
+        { "$asset": "product/评价图2.jpg" },
+        { "$asset": "product/评价图3.jpg" },
+        { "$asset": "product/评价图4.jpg" }
       ],
       "date": "2026-09-25",
       "spec": "有机白萝卜 500g/份",
@@ -88,17 +91,28 @@
     "recipes": [
       {
         "cover": { "$asset": "product/菜谱封面-萝卜炖牛腩.jpg" },
-        "coverText": "清甜润燥",
+        "coverText": "原汁原味 超鲜！",
         "hasVideo": true,
         "ingredientImage": { "$asset": "product/灵魂食材-白萝卜.jpg" },
         "ingredientTag": "灵魂食材",
-        "quote": "秋冬喝一碗，暖胃又润燥",
-        "title": "白萝卜排骨养生汤",
-        "cookCount": 2380,
-        "duration": 45,
+        "quote": "“耐煮不散，入口即化，甜味明显”",
+        "title": "超鲜！萝卜炖牛腩",
+        "cookCount": 100,
+        "duration": 20,
         "difficulty": "简单",
         "authorAvatar": { "$asset": "product/菜谱作者头像.png" },
-        "authorName": "美食品鉴官小叮"
+        "authorName": "肖先生的餐桌"
+      },
+      {
+        "cover": { "$asset": "product/菜谱封面-法式萝卜.jpg" },
+        "coverText": "原汁原味 超鲜！",
+        "hasVideo": true,
+        "title": "法式萝卜",
+        "cookCount": 100,
+        "duration": 20,
+        "difficulty": "简单",
+        "authorAvatar": { "$asset": "product/菜谱作者头像.png" },
+        "authorName": "肖先生的餐桌"
       }
     ]
   },

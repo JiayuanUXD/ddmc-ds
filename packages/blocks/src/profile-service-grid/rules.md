@@ -1,23 +1,26 @@
-# 常用服务网格（ProfileServiceGrid）设计与实现规范
+# 服务栏（ProfileServiceGrid）设计与实现规范
+
+> 对应 ddds `src/dev/pages/我的.tsx` 的服务栏（第 470–488 行）：每行 5 个服务入口，两行 10 项（第 41–50 行导入的 Figma 导出素材，第 150–164 行的 svcRows）。
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
-- (a) API：符合。事件 `itemPress`（`{ id, label }`）；
-- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §3.20（第 413 行）只有 1 行，写的出处行号不是服务宫格所在的位置（ddds `src/dev/pages/我的.tsx` 的服务栏从第 470 行起）；
-- (c) 示例：契约变体 1 个（default），示例 1 个（`profile-service-grid.demos.tsx:7`）；
-- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:112`（`itemPress` `{ id: 'address', label: '收货地址' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；
-- 转为 stable 的条件：对照表按 ddds 逐行重做（每个组件至少 5 行、每行可复核）。
+按 P3-R25 四条逐条列事实（接手 T3 建立，接手 T9 按 ddds 重做后整段改写；只写仓库里能核实的内容）：
+- (a) API：符合。参数 `items[]`：`{ id, label, image }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19）；事件 `itemPress`（`{ id, label }`）。ddds 没有「常用工具」标题，原 `title` 参数与 `subLabel`（「3张可用」）删除（接手 T9）；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:262` 起 3 条（卡片内边距与圆角、两行各 5 项与行距 12、40×40 图标容器与文字宽 71），用例名写 ddds 行号；组件值 `profile-service-grid.icon-box-size`、`profile-service-grid.label-width`，描述写 ddds 行号；真实页面图片按素材原尺寸显示（收货地址 17.5×20.5）——`packages/page/test/browser/profile-page.test.tsx:30`；
+- (c) 示例：契约变体 1 个（default），示例 1 个（`profile-service-grid.demos.tsx:22`）。契约变体里的图片写真实页面所用素材的路径（与 ProductGallery 契约同一做法），示例用占位图；
+- (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:112`（`itemPress` `{ id: 'address', label: '收货地址' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；
+- 转为 stable 的条件：全局对照表按 ddds 逐行重做（接手 T14）。
 
-## 1. 结构与排版
-- 白色圆角卡片，内部以 4 列网格（九宫格形式）排列常用工具与服务入口。
-- 每个网格项居中对齐，展示 24px 图标、服务标题与可选的提示小标签（如优惠券张数）。
+## 什么时候用
+「我的」页最下面的服务入口宫格：每行 5 个素材图标 + 文字（商品收藏、菜谱、收货地址、客服与帮助、开具发票、意见反馈、企业采购、微信公众号、人才招募、扫一扫）。
+
+## 常见误用
+- 服务图标必须是素材图（`$asset`），不要换成通用图标；
+- 不要加标题行或「N张可用」小字，ddds 没有。
+
+## 1. 结构与排版（ddds 行号均指 `src/dev/pages/我的.tsx`）
+- 卡片：外边距 9 9 0、白底、圆角 12、内边距 9 1 15（`:471`）；每行 5 项等分，行距 12（`:472-473`）。
+- 每项纵向居中（`:475`）；40×40 图标容器（`:476`），图片按素材原尺寸居中（ddds 写死的显示尺寸 `:152-163` 与素材原尺寸一致，如收货地址 17.5×20.5、微信公众号 20.9×19.1）；文字 12/16 主文字色、宽 71、居中（`:480-483`）。
 
 ## 2. 状态与交互
-- 点击服务项触发 `itemPress` 事件，传递 `{ id, label }`。
-
-## 3. 变量约束
-- 背景使用 `vars.color.bg.card`。
-- 图标尺寸固定使用 24px。
-- 文本使用 `type-header-16 text-primary`、`type-standard-12 text-secondary`、`type-standard-10 text-price`。
-- 尺寸间距统一使用 `vars.space` 变量。
+- 点服务项触发 `itemPress`（`{ id, label }`）。「我的」页绑定 `navigate 服务页`（页面配置的 navigate 目标是固定字符串，不能按点到的项分别跳转；各服务页都不存在，导出页提示「将跳转到 服务页」）。

@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（87 个）
+## 文字样式（94 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -44,6 +44,13 @@
 | 商品图标签-单·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag-single/text | 是 |
 | 商品图标签·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag/text | 是 |
 | 首屏信息区·真诚卡文案 | 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-summary/sincerity-card-text | 是 |
+| 个人中心头部·立即开通文字样式 | 500 12px/17.39px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-header/action-text | 是 |
+| 个人中心头部·会员状态文字样式 | 500 12px/17.39px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-header/status-text | 是 |
+| 个人中心头部·子卡价格说明字样式 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-header/subcard-price-unit | 是 |
+| 个人中心头部·子卡标题文字样式 | 600 14px/20px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-header/subcard-title | 是 |
+| 个人中心头部·会员年限数字样式 | 700 11px/16px DdmcSans, 'PingFang SC', sans-serif | profile-header/years-number-text | 是 |
+| 个人中心头部·会员年限单位样式 | 700 10px/14px DdmcSans, 'PingFang SC', sans-serif | profile-header/years-unit-text | 是 |
+| 订单栏·跟踪卡状态文字样式 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-order-belt/tracking-status-text | 是 |
 | 优惠活动·活动文案 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-activities/item-text | 是 |
 | 促销栏·膨胀艺术字 | 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/surge-label-text | 是 |
 | 促销栏·TOP 艺术字 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/top-label-text | 是 |
@@ -109,7 +116,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（39 个）
+## 渐变（40 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -141,7 +148,8 @@
 | 商品卡片·图片绿色角标渐变 | linear-gradient(105deg, #01784C 2%, #015F42 86%) | product-card/image-badge-gradient-green | 是 |
 | 商品主图区·底部压暗渐变 | linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%) | product-main-image/dim-gradient-bottom | 是 |
 | 商品主图区·顶部压暗渐变 | linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%) | product-main-image/dim-gradient-top | 是 |
-| 个人中心·黑金卡背景渐变 | linear-gradient(135deg, #262320 0%, #181614 100%) | profile-header/black-gold-bg | 是 |
+| 个人中心头部·立即开通按钮渐变 | linear-gradient(93deg, #FFECBE 0%, #F1CE7C 100%) | profile-header/action-bg | 是 |
+| 个人中心头部·子卡底部绿色渐变 | linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%) | profile-header/subcard-bg | 是 |
 | 促销栏·膨胀标签底色渐变 | linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%) | promo-bar/surge-bg | 是 |
 | 促销栏·TOP 标签底色渐变 | linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%) | promo-bar/top-tag-bg | 是 |
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |

@@ -120,8 +120,8 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
       reason: '消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）',
     },
   ],
-  ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' }],
-  ProfileOrderBelt: [{ match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' }],
+  ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）' }],
+  // 接手 T9：ProfileOrderBelt 按 ddds 重做后没有「全部订单」行（第 5 个入口「我的订单」与其它入口等分一行，探针全部命中），原例外删除；ProfileHeader 的原因按新布局改写
   // 接手 T4：探针遍历全部变体后新暴露（原来只量第一个变体 default，那里地址行 54 高）。地址行已加 hit-area-min-y，
   // 仍扩不出不重叠的 44px（两行中心距 41px），按 CONVENTIONS §8.3 登记；提单页按 Figma 帧重做时（接手 T12）重新评估。
   CheckoutAddressDelivery: [

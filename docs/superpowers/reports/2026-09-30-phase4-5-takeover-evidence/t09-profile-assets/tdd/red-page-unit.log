@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page
+
+ ❯ |unit| test/no-toast-only.test.ts (11 tests | 1 failed) 5ms
+     × profile：没有任何只弹 toast 的事件绑定 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/no-toast-only.test.ts > 页面事件绑定：不许只弹 toast 冒充成功（P9、评审 C4 第 6 条） > profile：没有任何只弹 toast 的事件绑定
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "profileOrderBelt.orderStatusPress",
++   "profileOrderBelt.allOrdersPress",
++   "profileServiceGrid.itemPress",
++ ]
+
+ ❯ test/no-toast-only.test.ts:62:49
+     60|     } else {
+     61|       it(`${id}：没有任何只弹 toast 的事件绑定`, () => {
+     62|         expect(toastOnlyBindings(loadPage(id))).toEqual([])
+       |                                                 ^
+     63|       })
+     64|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  15:07:59
+   Duration  82ms (transform 10ms, setup 0ms, import 15ms, tests 5ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/page:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project unit test/no-toast-only.test.ts
+exit=1

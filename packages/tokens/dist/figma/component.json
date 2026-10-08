@@ -2697,28 +2697,298 @@
       }
     }
   },
-  "profile-header": {
-    "black-gold-tag-bg": {
-      "$type": "color",
-      "$value": "#1E1C1A",
-      "$description": "「我的」页黑金角标深黑背景色，来自 ddds 「我的」黑金卡视觉规范",
+  "profile-ad-row": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "广告位图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:452 width: 40, height: 40",
       "$extensions": {
         "com.ddmc": {
-          "label": "个人中心·黑金角标背景",
+          "label": "广告位·图标容器尺寸",
           "provisional": true,
-          "figmaPath": "profile-header/black-gold-tag-bg"
+          "figmaPath": "profile-ad-row/icon-box-size"
         }
       }
     },
-    "black-gold-text": {
+    "indicator-track": {
       "$type": "color",
-      "$value": "{color.member-gold.200}",
-      "$description": "「我的」页黑金会员卡金色文案色，来自 ddds 「我的」黑金卡视觉规范",
+      "$value": "#E8F9EE",
+      "$description": "导航点右半（未选中段）颜色：ddds src/dev/pages/我的.tsx:464 background: '#E8F9EE'",
       "$extensions": {
         "com.ddmc": {
-          "label": "个人中心·黑金卡金色文字",
+          "label": "广告位·导航点未选中段",
           "provisional": true,
-          "figmaPath": "profile-header/black-gold-text"
+          "figmaPath": "profile-ad-row/indicator-track"
+        }
+      }
+    }
+  },
+  "profile-header": {
+    "action-color": {
+      "$type": "color",
+      "$value": "{color.rank-gold.900}",
+      "$description": "「立即开通」文字与箭头色：ddds src/dev/pages/我的.tsx:284 color: '#55331D'（箭头 :286 stroke 同色）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·立即开通文字色",
+          "provisional": true,
+          "figmaPath": "profile-header/action-color"
+        }
+      }
+    },
+    "action-icon-opacity": {
+      "$type": "number",
+      "$value": 0.9,
+      "$description": "右上设置、通知图标不透明度：ddds src/dev/pages/我的.tsx:230 与 :233 opacity: 0.9",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·设置与通知图标不透明度",
+          "provisional": true,
+          "figmaPath": "profile-header/action-icon-opacity"
+        }
+      }
+    },
+    "action-icon-size": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "右上设置、通知图标宽高：ddds src/dev/pages/我的.tsx:230 与 :233 width: 22, height: 22",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·设置与通知图标尺寸",
+          "provisional": true,
+          "figmaPath": "profile-header/action-icon-size"
+        }
+      }
+    },
+    "avatar-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "头像宽高：ddds src/dev/pages/我的.tsx:205 width: 48, height: 48（昵称/账号列同高 :213 height: 48）；size.avatar.md 是 44，不能复用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·头像尺寸",
+          "provisional": true,
+          "figmaPath": "profile-header/avatar-size"
+        }
+      }
+    },
+    "bg-glow-fade": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0)",
+      "$description": "右上光晕 60% 处的终点色（透明白）：ddds src/dev/pages/我的.tsx:186 rgba(255,255,255,0) 60%；左上光晕的终点是不透明白（:187 rgba(255,255,255,1)，用 color.bg.card）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·光晕渐隐终点",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-glow-fade"
+        }
+      }
+    },
+    "bg-glow-green": {
+      "$type": "color",
+      "$value": "#E1FCEC",
+      "$description": "顶栏左上角光晕起点色：ddds src/dev/pages/我的.tsx:187 rgba(225,252,236,1) 0%（at 0% 0%）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·左上绿色光晕",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-glow-green"
+        }
+      }
+    },
+    "bg-glow-height": {
+      "$type": "dimension",
+      "$value": "220px",
+      "$description": "顶栏两层径向渐变的椭圆高：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏光晕高",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-glow-height"
+        }
+      }
+    },
+    "bg-glow-pink": {
+      "$type": "color",
+      "$value": "#FFE4E9",
+      "$description": "顶栏右上角光晕起点色：ddds src/dev/pages/我的.tsx:186 rgba(255,228,233,1) 0%（at 100% 0%）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·右上粉色光晕",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-glow-pink"
+        }
+      }
+    },
+    "bg-glow-width": {
+      "$type": "dimension",
+      "$value": "300px",
+      "$description": "顶栏两层径向渐变的椭圆宽：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏光晕宽",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-glow-width"
+        }
+      }
+    },
+    "bg-height": {
+      "$type": "dimension",
+      "$value": "290px",
+      "$description": "顶栏径向渐变背景层高度：ddds src/dev/pages/我的.tsx:183 height: 290（覆盖状态栏、头像行与会员卡上部）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏渐变区高度",
+          "provisional": true,
+          "figmaPath": "profile-header/bg-height"
+        }
+      }
+    },
+    "bubble-offset": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移：ddds src/dev/pages/我的.tsx:251 top: -13（楼层取负值）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员卡气泡上移",
+          "provisional": true,
+          "figmaPath": "profile-header/bubble-offset"
+        }
+      }
+    },
+    "member-card-height": {
+      "$type": "dimension",
+      "$value": "180px",
+      "$description": "会员卡主体高度：ddds src/dev/pages/我的.tsx:261 height: 180",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员卡高度",
+          "provisional": true,
+          "figmaPath": "profile-header/member-card-height"
+        }
+      }
+    },
+    "notification-badge-offset": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "通知角标相对铃铛容器的右侧偏移：ddds src/dev/pages/我的.tsx:235 right: -7（楼层取负值）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·通知角标右侧外移",
+          "provisional": true,
+          "figmaPath": "profile-header/notification-badge-offset"
+        }
+      }
+    },
+    "status-color": {
+      "$type": "color",
+      "$value": "{color.member-gold.200}",
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色：ddds src/dev/pages/我的.tsx:274 color: '#FFE3A0'",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员状态文字色",
+          "provisional": true,
+          "figmaPath": "profile-header/status-color"
+        }
+      }
+    },
+    "subcard-product-size": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "子卡商品图宽高：ddds src/dev/pages/我的.tsx:314 与 :346 width: 60, height: 60",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡商品图尺寸",
+          "provisional": true,
+          "figmaPath": "profile-header/subcard-product-size"
+        }
+      }
+    },
+    "subcard-tag-bg": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$description": "「低价爆品」标签底色：ddds src/dev/pages/我的.tsx:306 background: '#FFF4CB'",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·低价爆品标签底",
+          "provisional": true,
+          "figmaPath": "profile-header/subcard-tag-bg"
+        }
+      }
+    },
+    "subcard-tag-color": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "「低价爆品」标签文字色：ddds src/dev/pages/我的.tsx:307 color: '#955931'",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·低价爆品标签文字",
+          "provisional": true,
+          "figmaPath": "profile-header/subcard-tag-color"
+        }
+      }
+    },
+    "subcards-top": {
+      "$type": "dimension",
+      "$value": "49px",
+      "$description": "三张子卡容器相对会员卡上沿的位置：ddds src/dev/pages/我的.tsx:294 top: 49",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡区上沿",
+          "provisional": true,
+          "figmaPath": "profile-header/subcards-top"
+        }
+      }
+    }
+  },
+  "profile-order-belt": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "订单入口图标容器宽高（触控区，图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:413 width: 40, height: 40",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单栏·图标容器尺寸",
+          "provisional": true,
+          "figmaPath": "profile-order-belt/icon-box-size"
+        }
+      }
+    },
+    "tracking-bg": {
+      "$type": "color",
+      "$value": "#FAFAFC",
+      "$description": "订单跟踪卡底色：ddds src/dev/pages/我的.tsx:434 background: '#fafafc'",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单栏·订单跟踪卡底色",
+          "provisional": true,
+          "figmaPath": "profile-order-belt/tracking-bg"
+        }
+      }
+    }
+  },
+  "profile-service-grid": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "服务入口图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:476 width: 40, height: 40",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "服务栏·图标容器尺寸",
+          "provisional": true,
+          "figmaPath": "profile-service-grid/icon-box-size"
+        }
+      }
+    },
+    "label-width": {
+      "$type": "dimension",
+      "$value": "71px",
+      "$description": "服务入口文字宽度：ddds src/dev/pages/我的.tsx:482 width: 71",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "服务栏·入口文字宽度",
+          "provisional": true,
+          "figmaPath": "profile-service-grid/label-width"
         }
       }
     }

@@ -528,10 +528,46 @@ export const vars = {
     "specAvatarSize": "var(--product-summary-spec-avatar-size)",
     "specPillHeight": "var(--product-summary-spec-pill-height)"
   },
+  "profileAdRow": {
+    "iconBoxSize": "var(--profile-ad-row-icon-box-size)",
+    "indicatorTrack": "var(--profile-ad-row-indicator-track)"
+  },
   "profileHeader": {
-    "blackGoldBg": "var(--profile-header-black-gold-bg)",
-    "blackGoldTagBg": "var(--profile-header-black-gold-tag-bg)",
-    "blackGoldText": "var(--profile-header-black-gold-text)"
+    "actionBg": "var(--profile-header-action-bg)",
+    "actionColor": "var(--profile-header-action-color)",
+    "actionIconOpacity": "var(--profile-header-action-icon-opacity)",
+    "actionIconSize": "var(--profile-header-action-icon-size)",
+    "actionText": "var(--profile-header-action-text)",
+    "avatarSize": "var(--profile-header-avatar-size)",
+    "bgGlowFade": "var(--profile-header-bg-glow-fade)",
+    "bgGlowGreen": "var(--profile-header-bg-glow-green)",
+    "bgGlowHeight": "var(--profile-header-bg-glow-height)",
+    "bgGlowPink": "var(--profile-header-bg-glow-pink)",
+    "bgGlowWidth": "var(--profile-header-bg-glow-width)",
+    "bgHeight": "var(--profile-header-bg-height)",
+    "bubbleOffset": "var(--profile-header-bubble-offset)",
+    "memberCardHeight": "var(--profile-header-member-card-height)",
+    "notificationBadgeOffset": "var(--profile-header-notification-badge-offset)",
+    "statusColor": "var(--profile-header-status-color)",
+    "statusText": "var(--profile-header-status-text)",
+    "subcardBg": "var(--profile-header-subcard-bg)",
+    "subcardPriceUnit": "var(--profile-header-subcard-price-unit)",
+    "subcardProductSize": "var(--profile-header-subcard-product-size)",
+    "subcardTagBg": "var(--profile-header-subcard-tag-bg)",
+    "subcardTagColor": "var(--profile-header-subcard-tag-color)",
+    "subcardTitle": "var(--profile-header-subcard-title)",
+    "subcardsTop": "var(--profile-header-subcards-top)",
+    "yearsNumberText": "var(--profile-header-years-number-text)",
+    "yearsUnitText": "var(--profile-header-years-unit-text)"
+  },
+  "profileOrderBelt": {
+    "iconBoxSize": "var(--profile-order-belt-icon-box-size)",
+    "trackingBg": "var(--profile-order-belt-tracking-bg)",
+    "trackingStatusText": "var(--profile-order-belt-tracking-status-text)"
+  },
+  "profileServiceGrid": {
+    "iconBoxSize": "var(--profile-service-grid-icon-box-size)",
+    "labelWidth": "var(--profile-service-grid-label-width)"
   },
   "promoActivities": {
     "itemText": "var(--promo-activities-item-text)"
@@ -2137,19 +2173,99 @@ export const values = {
     "specAvatarSize": "29px",
     "specPillHeight": "33px"
   },
+  "profileAdRow": {
+    "iconBoxSize": "40px",
+    "indicatorTrack": "#E8F9EE"
+  },
   "profileHeader": {
-    "blackGoldBg": [
+    "actionBg": [
       {
-        "color": "#262320",
+        "color": "#FFECBE",
         "position": 0
       },
       {
-        "color": "#181614",
+        "color": "#F1CE7C",
         "position": 1
       }
     ],
-    "blackGoldTagBg": "#1E1C1A",
-    "blackGoldText": "#FFE3A0"
+    "actionColor": "#55331D",
+    "actionIconOpacity": 0.9,
+    "actionIconSize": "22px",
+    "actionText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "17.39px",
+      "fontWeight": 500
+    },
+    "avatarSize": "48px",
+    "bgGlowFade": "rgba(255,255,255,0)",
+    "bgGlowGreen": "#E1FCEC",
+    "bgGlowHeight": "220px",
+    "bgGlowPink": "#FFE4E9",
+    "bgGlowWidth": "300px",
+    "bgHeight": "290px",
+    "bubbleOffset": "13px",
+    "memberCardHeight": "180px",
+    "notificationBadgeOffset": "7px",
+    "statusColor": "#FFE3A0",
+    "statusText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "17.39px",
+      "fontWeight": 500
+    },
+    "subcardBg": [
+      {
+        "color": "rgba(254,255,228,0)",
+        "position": 0.82
+      },
+      {
+        "color": "rgba(205,255,207,0.8)",
+        "position": 1
+      }
+    ],
+    "subcardPriceUnit": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400
+    },
+    "subcardProductSize": "60px",
+    "subcardTagBg": "#FFF4CB",
+    "subcardTagColor": "#955931",
+    "subcardTitle": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 600
+    },
+    "subcardsTop": "49px",
+    "yearsNumberText": {
+      "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "fontWeight": 700
+    },
+    "yearsUnitText": {
+      "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "14px",
+      "fontWeight": 700
+    }
+  },
+  "profileOrderBelt": {
+    "iconBoxSize": "40px",
+    "trackingBg": "#FAFAFC",
+    "trackingStatusText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "14px",
+      "fontWeight": 500
+    }
+  },
+  "profileServiceGrid": {
+    "iconBoxSize": "40px",
+    "labelWidth": "71px"
   },
   "promoActivities": {
     "itemText": {
@@ -4409,19 +4525,99 @@ export const values = {
       "specAvatarSize": "29px",
       "specPillHeight": "33px"
     },
+    "profileAdRow": {
+      "iconBoxSize": "40px",
+      "indicatorTrack": "#E8F9EE"
+    },
     "profileHeader": {
-      "blackGoldBg": [
+      "actionBg": [
         {
-          "color": "#262320",
+          "color": "#FFECBE",
           "position": 0
         },
         {
-          "color": "#181614",
+          "color": "#F1CE7C",
           "position": 1
         }
       ],
-      "blackGoldTagBg": "#1E1C1A",
-      "blackGoldText": "#FFE3A0"
+      "actionColor": "#55331D",
+      "actionIconOpacity": 0.9,
+      "actionIconSize": "22px",
+      "actionText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "17.39px",
+        "fontWeight": 500
+      },
+      "avatarSize": "48px",
+      "bgGlowFade": "rgba(255,255,255,0)",
+      "bgGlowGreen": "#E1FCEC",
+      "bgGlowHeight": "220px",
+      "bgGlowPink": "#FFE4E9",
+      "bgGlowWidth": "300px",
+      "bgHeight": "290px",
+      "bubbleOffset": "13px",
+      "memberCardHeight": "180px",
+      "notificationBadgeOffset": "7px",
+      "statusColor": "#FFE3A0",
+      "statusText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "17.39px",
+        "fontWeight": 500
+      },
+      "subcardBg": [
+        {
+          "color": "rgba(254,255,228,0)",
+          "position": 0.82
+        },
+        {
+          "color": "rgba(205,255,207,0.8)",
+          "position": 1
+        }
+      ],
+      "subcardPriceUnit": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "subcardProductSize": "60px",
+      "subcardTagBg": "#FFF4CB",
+      "subcardTagColor": "#955931",
+      "subcardTitle": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 600
+      },
+      "subcardsTop": "49px",
+      "yearsNumberText": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "16px",
+        "fontWeight": 700
+      },
+      "yearsUnitText": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "14px",
+        "fontWeight": 700
+      }
+    },
+    "profileOrderBelt": {
+      "iconBoxSize": "40px",
+      "trackingBg": "#FAFAFC",
+      "trackingStatusText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      }
+    },
+    "profileServiceGrid": {
+      "iconBoxSize": "40px",
+      "labelWidth": "71px"
     },
     "promoActivities": {
       "itemText": {

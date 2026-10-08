@@ -394,8 +394,11 @@ export function generatePageByIntent(
       template: { type: 'primary', props: { activeTab: 'mine', header: 'none', showTabBar: true } },
       slots: {
         content: [
+          // 接手 T9：与真实「我的」页同样的楼层顺序（ddds 我的.tsx 的容器顺序：头部 → 权益栏 → 订单栏 → 广告位 → 服务栏）
           sampleEntry(context, 'ProfileHeader', 'profileHeader'),
+          sampleEntry(context, 'ProfileBenefitBar', 'profileBenefitBar'),
           sampleEntry(context, 'ProfileOrderBelt', 'profileOrderBelt'),
+          sampleEntry(context, 'ProfileAdRow', 'profileAdRow'),
           sampleEntry(context, 'ProfileServiceGrid', 'profileServiceGrid'),
         ],
       },

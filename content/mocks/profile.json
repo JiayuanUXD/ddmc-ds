@@ -1,104 +1,243 @@
 {
   "header": {
-    "nickname": "叮咚优质会员",
+    "nickname": "豆芽儿",
     "avatar": {
       "$asset": "profile/profile/avatar.png"
     },
-    "phone": "138****8888",
-    "memberType": "green-card",
-    "memberTitle": "绿卡会员 · 尊享8大特权",
-    "memberExpire": "2026-12-31 到期",
-    "memberActionText": "立即续费"
+    "memberYears": "18",
+    "phone": "130****8876",
+    "badge": {
+      "count": 1
+    },
+    "memberStatus": "已过期3天，累计已省¥8000.09",
+    "memberActionText": "立即开通",
+    "memberBubbleText": "送20元无门槛券"
+  },
+  "benefitBar": {
+    "items": [
+      {
+        "key": "coupon",
+        "value": "0",
+        "label": "优惠券"
+      },
+      {
+        "key": "points",
+        "value": "0",
+        "label": "福利·积分"
+      },
+      {
+        "key": "balance",
+        "value": "0.00",
+        "label": "余额·充值(元)"
+      }
+    ]
   },
   "orderBelt": {
-    "title": "我的订单",
-    "allOrdersText": "全部订单",
     "items": [
       {
         "key": "unpaid",
         "label": "待支付",
-        "icon": "Credit card",
-        "badge": {
-          "count": 1
+        "image": {
+          "$asset": "profile/order/待支付.svg"
         }
       },
       {
         "key": "unshipped",
         "label": "待发货",
-        "icon": "Box 1"
-      },
-      {
-        "key": "unreceived",
-        "label": "待收货",
-        "icon": "Delivery",
+        "image": {
+          "$asset": "profile/order/待发货.svg"
+        },
         "badge": {
-          "count": 2
+          "count": 5
         }
       },
       {
         "key": "unreviewed",
         "label": "待评价",
-        "icon": "Comment"
+        "image": {
+          "$asset": "profile/order/待评价.svg"
+        }
       },
       {
         "key": "refund",
-        "label": "退款/售后",
-        "icon": "Call"
+        "label": "售后/退款",
+        "image": {
+          "$asset": "profile/order/售后退款.svg"
+        }
+      },
+      {
+        "key": "all",
+        "label": "我的订单",
+        "image": {
+          "$asset": "profile/order/我的订单.svg"
+        }
+      }
+    ],
+    "tracking": {
+      "image": {
+        "$asset": "profile/order/product-thumb.png"
+      },
+      "status": "分拣中",
+      "text": "您的商品正在分拣打包，预计14:30-15:00送达"
+    }
+  },
+  "orderBeltNoBadge": {
+    "items": [
+      {
+        "key": "unpaid",
+        "label": "待支付",
+        "image": {
+          "$asset": "profile/order/待支付.svg"
+        }
+      },
+      {
+        "key": "unshipped",
+        "label": "待发货",
+        "image": {
+          "$asset": "profile/order/待发货.svg"
+        }
+      },
+      {
+        "key": "unreviewed",
+        "label": "待评价",
+        "image": {
+          "$asset": "profile/order/待评价.svg"
+        }
+      },
+      {
+        "key": "refund",
+        "label": "售后/退款",
+        "image": {
+          "$asset": "profile/order/售后退款.svg"
+        }
+      },
+      {
+        "key": "all",
+        "label": "我的订单",
+        "image": {
+          "$asset": "profile/order/我的订单.svg"
+        }
+      }
+    ],
+    "tracking": {
+      "image": {
+        "$asset": "profile/order/product-thumb.png"
+      },
+      "status": "分拣中",
+      "text": "您的商品正在分拣打包，预计14:30-15:00送达"
+    }
+  },
+  "adRow": {
+    "items": [
+      {
+        "key": "fishpond",
+        "label": "叮咚鱼塘",
+        "image": {
+          "$asset": "profile/ad/叮咚鱼塘.svg"
+        }
+      },
+      {
+        "key": "welfare",
+        "label": "福利中心",
+        "image": {
+          "$asset": "profile/ad/福利中心.png"
+        }
+      },
+      {
+        "key": "greencard",
+        "label": "免费领绿卡",
+        "image": {
+          "$asset": "profile/ad/免费领绿卡.svg"
+        }
+      },
+      {
+        "key": "invite",
+        "label": "邀友领红包",
+        "image": {
+          "$asset": "profile/ad/邀友领好礼.png"
+        }
+      },
+      {
+        "key": "orchard",
+        "label": "叮咚果园",
+        "image": {
+          "$asset": "profile/ad/叮咚果园.svg"
+        }
       }
     ]
   },
   "serviceGrid": {
-    "title": "常用工具",
     "items": [
       {
-        "id": "coupon",
-        "label": "优惠券",
-        "icon": "Coupon 1",
-        "subLabel": "3张可用"
+        "id": "favorites",
+        "label": "商品收藏",
+        "image": {
+          "$asset": "profile/service/商品收藏.svg"
+        }
+      },
+      {
+        "id": "recipes",
+        "label": "菜谱",
+        "image": {
+          "$asset": "profile/service/菜谱.svg"
+        }
       },
       {
         "id": "address",
         "label": "收货地址",
-        "icon": "Location"
+        "image": {
+          "$asset": "profile/service/收货地址.svg"
+        }
       },
       {
         "id": "service",
-        "label": "联系客服",
-        "icon": "Call"
+        "label": "客服与帮助",
+        "image": {
+          "$asset": "profile/service/客服与帮助.svg"
+        }
       },
       {
-        "id": "security",
-        "label": "账户安全",
-        "icon": "Lock"
-      },
-      {
-        "id": "history",
-        "label": "我的足迹",
-        "icon": "Time Circle"
+        "id": "invoice",
+        "label": "开具发票",
+        "image": {
+          "$asset": "profile/service/开具发票.svg"
+        }
       },
       {
         "id": "feedback",
         "label": "意见反馈",
-        "icon": "Comment"
+        "image": {
+          "$asset": "profile/service/意见反馈.svg"
+        }
       },
       {
-        "id": "about",
-        "label": "关于叮咚",
-        "icon": "Document"
+        "id": "enterprise",
+        "label": "企业采购",
+        "image": {
+          "$asset": "profile/service/企业采购.svg"
+        }
       },
       {
-        "id": "settings",
-        "label": "系统设置",
-        "icon": "Settings"
+        "id": "wechat",
+        "label": "微信公众号",
+        "image": {
+          "$asset": "profile/service/微信公众号.svg"
+        }
+      },
+      {
+        "id": "recruit",
+        "label": "人才招募",
+        "image": {
+          "$asset": "profile/service/人才招募.svg"
+        }
+      },
+      {
+        "id": "scan",
+        "label": "扫一扫",
+        "image": {
+          "$asset": "profile/service/扫一扫.svg"
+        }
       }
     ]
-  },
-  "headerRegular": {
-    "nickname": "叮咚优质会员",
-    "avatar": {
-      "$asset": "profile/profile/avatar.png"
-    },
-    "phone": "138****8888",
-    "memberType": "regular"
   }
 }

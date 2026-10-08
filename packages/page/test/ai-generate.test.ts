@@ -1,7 +1,10 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
+import { blockContracts, blockDef, defineBlockContract, templateContracts } from '@ddmc-ds/blocks/contracts'
+import { iconNameSchema } from '@ddmc-ds/ui/contracts'
+import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
+import { z } from 'zod'
 import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { loadContent } from '../src/node.js'
 import { validatePage } from '../src/core.js'
@@ -288,11 +291,36 @@ describe('AI 页面生成：携带错误重试的自愈循环（评审 C1 第 3�
   })
 })
 
+// 接手 T9：原来借 ProfileServiceGrid 的 items[].icon（IconName）做探针；按 ddds 重做后「我的」页的订单、服务入口改用素材图（image），
+// 楼层里已经没有 IconName 字段。校验器本身（validate.ts 的 E_ICON_NAME，按契约里 iconNameSchema 的标记查）不变，
+// 这里改用测试里现场定义的探针楼层 IconProbe（items[].icon 用 iconNameSchema），两条断言原样保留。
+const iconProbeContract = defineBlockContract(
+  blockDef({
+    name: 'IconProbe',
+    label: '图标名校验探针（仅测试）',
+    version: '1.0.0',
+    status: 'draft',
+    summary: '只在本测试里注册，用来检查 E_ICON_NAME',
+    source: 'packages/page/test/ai-generate.test.ts',
+    props: z.object({
+      items: z
+        .array(
+          z.object({
+            id: z.string().meta({ label: 'ID' }),
+            label: z.string().meta({ label: '文案' }),
+            icon: iconNameSchema().meta({ label: '图标名称' }),
+          }),
+        )
+        .meta({ label: '条目' }),
+    }),
+    slots: ['content'],
+  }),
+)
+
 describe('页面生成：图标名在 node 端做存在性校验（评审 I6 第 3 条）', () => {
-  const registry = { blocks: blockContracts, templates: templateContracts }
+  const registry = { blocks: { ...blockContracts, IconProbe: iconProbeContract }, templates: templateContracts }
   const content = loadContent(CONTENT_ROOT)
   const tokenManifest = loadLiteTokenManifest()
-  const context = loadAIContext()
 
   const pageWithIcons = (icon: string) =>
     ({
@@ -304,9 +332,8 @@ describe('页面生成：图标名在 node 端做存在性校验（评审 I6 第
         content: [
           {
             id: 'services',
-            type: 'ProfileServiceGrid',
+            type: 'IconProbe',
             props: {
-              title: '常用工具',
               items: [{ id: 'coupon', label: '优惠券', icon }],
             },
           },
@@ -315,7 +342,7 @@ describe('页面生成：图标名在 node 端做存在性校验（评审 I6 第
     }) as never
 
   it('真实存在的图标名通过校验', () => {
-    const realIcon = (context.blocks.ProfileServiceGrid!.sampleProps as { items: { icon: string }[] }).items[0]!.icon
+    const realIcon = ICON_NAMES[0]!
     const issues = validatePage(pageWithIcons(realIcon), registry, content, tokenManifest)
     expect(issues.filter((i) => i.code === 'E_ICON_NAME')).toHaveLength(0)
   })

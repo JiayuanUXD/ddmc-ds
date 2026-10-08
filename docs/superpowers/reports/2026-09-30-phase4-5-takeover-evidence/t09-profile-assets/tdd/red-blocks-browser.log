@@ -1,0 +1,1235 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/profile-blocks.test.tsx (21 tests | 21 failed) 1860ms
+     × 只有 ddds 的过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular） 141ms
+     × 顶栏渐变区高 290px，两层径向渐变：右上 rgb(255,228,233)、左上 rgb(225,252,236)（我的.tsx:183-187） 112ms
+     × 头像 48×48 圆形（我的.tsx:205），昵称 18px/22px 字重 500、#1A1A1A（:217） 98ms
+     × 会员年限角标显示「18年」，DdmcSans 粗体、#808080（我的.tsx:218、:153-156） 77ms
+     × 设置与通知图标 22×22、不透明度 0.9（我的.tsx:230、:233），通知角标高 16、红底、1px 白描边（:234-241） 84ms
+     × 会员卡高 180px、圆角 12px、裁切（我的.tsx:261），状态文字 12px 字重 500、#FFE3A0（:274） 83ms
+     × 「立即开通」高 24px、圆角 15px、93deg 金色渐变 rgb(255,236,190)→rgb(241,206,124)，文字 #55331D（我的.tsx:277-284） 84ms
+     × 三张子卡在卡内 top 49、左右下 9（我的.tsx:292-295），会员日子卡渐变底（:300），商品图 60×60 圆角 12（:314） 83ms
+     × 卡片 margin 9 9 0、圆角 12、白底（我的.tsx:373），上下内边距 9/15（:374） 82ms
+     × 数值 DdmcSans 20px/20px 字重 700、#1A1A1A（我的.tsx:378），标签 12px/16px（:383） 83ms
+     × 三项等分整行（flex: 1，我的.tsx:376、:387、:393） 85ms
+     × 卡片 margin 9 9 0、圆角 12、裁切（我的.tsx:407），订单行上下内边距 9/3（:409） 85ms
+     × 图标容器 40×40（我的.tsx:413），标签 12px/16px #1A1A1A（:428） 81ms
+     × 订单角标在图标容器 top 2 / right 2，高 16、红底、1px 白描边（我的.tsx:417-424） 81ms
+     × 订单跟踪卡：背景 #FAFAFC、圆角 9、内边距 6、外边距 0 3 3（我的.tsx:434），缩略图 44×44 圆角 6（:436），状态 12px 字重 500（:438） 85ms
+     × 卡片 margin 9 9 0、圆角 12、上内边距 9（我的.tsx:447） 82ms
+     × 图标容器 40×40，图片不超出容器（我的.tsx:452-454） 83ms
+     × 导航点 18×3、圆角 1.5，左半 #00B740、右半 #E8F9EE，上下内边距 8（我的.tsx:461-464） 84ms
+     × 卡片内边距 9 1 15、圆角 12、margin 9 9 0（我的.tsx:471） 90ms
+     × 两行各 5 项，行距 12（我的.tsx:472-473、第 25–38 行的 svcRows） 92ms
+     × 图标容器 40×40（我的.tsx:476），标签宽 71、12px/16px #1A1A1A（:480-482） 83ms
+ ❯ |browser (chromium)| test/browser/blocks.test.tsx (96 tests | 1 failed) 6837ms
+     × 契约没有 memberType，默认示例里没有「黑金」「开通绿卡会员」文案，黑金变量不再存在 75ms
+ ❯ |browser (chromium)| test/browser/event-payloads.test.tsx (212 tests | 16 failed) 66835ms
+     × ProfileBenefitBar 是真实存在的楼层契约，且声明了事件 138ms
+     × ProfileAdRow 是真实存在的楼层契约，且声明了事件 51ms
+     × ProfileOrderBelt.allOrdersPress 有用例 65ms
+     × 每条用例的事件都在契约里声明过，有无载荷与契约一致（写错事件名或漏写载荷会在这里报出） 68ms
+     × 点击 ProfileHeader：「豆芽儿 个人资料」→ avatarPress 14978ms
+     × 点击 ProfileHeader：「立即开通」→ memberCardPress 14957ms
+     × 点击 ProfileHeader：「通知」→ notificationPress 14966ms
+     × 点击 ProfileOrderBelt：「/分拣中/」→ trackingPress 14958ms
+     × 点击 ProfileBenefitBar：「/优惠券/」→ itemPress 83ms
+     × 点击 ProfileAdRow：「/福利中心/」→ itemPress 82ms
+     × Enter ProfileHeader：「豆芽儿 个人资料」→ avatarPress 89ms
+     × Enter ProfileHeader：「立即开通」→ memberCardPress 88ms
+     × Enter ProfileHeader：「通知」→ notificationPress 84ms
+     × Enter ProfileOrderBelt：「/分拣中/」→ trackingPress 88ms
+     × Enter ProfileBenefitBar：「/优惠券/」→ itemPress 82ms
+     × Enter ProfileAdRow：「/福利中心/」→ itemPress 86ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/blocks.test.tsx > ProfileHeader：无来源的会员态已删除（Q4 取 A，接手 T9） > 契约没有 memberType，默认示例里没有「黑金」「开通绿卡会员」文案，黑金变量不再存在
+AssertionError: expected [ 'nickname', 'avatar', 'phone', …(4) ] to not include 'memberType'
+
+Failure screenshot:
+  - test/browser/__screenshots__/blocks.test.tsx/ProfileHeader------------Q4---A----T9-------memberType--------------------------------1.png
+
+ ❯ test/browser/blocks.test.tsx:465:63
+    463| describe('ProfileHeader：无来源的会员态已删除（Q4 取 A，接手 T9）', () => {
+    464|   it('契约没有 memberType，默认示例里没有「黑金」「开通绿卡会员」文案，黑金变量不再存在', async () => {
+    465|     expect(Object.keys(blocks.ProfileHeader!.props.shape)).not.toConta…
+       |                                                               ^
+    466|     const variant = contracts.find((c) => c.name === 'ProfileHeader')!…
+    467|     const screen = await render(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 完整性：列入的楼层，契约里的每个事件都有点击用例 > ProfileBenefitBar 是真实存在的楼层契约，且声明了事件
+AssertionError: ProfileBenefitBar 没有对应的契约: expected undefined to be truthy
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/-------------------------ProfileBenefitBar-------------------1.png
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+ ❯ test/browser/event-payloads.test.tsx:204:42
+    202|     const contract = contracts.find((c) => c.name === name)!
+    203|     it(`${name} 是真实存在的楼层契约，且声明了事件`, () => {
+    204|       expect(contract, `${name} 没有对应的契约`).toBeTruthy()
+       |                                          ^
+    205|       expect(contract.events?.length ?? 0).toBeGreaterThan(0)
+    206|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 完整性：列入的楼层，契约里的每个事件都有点击用例 > ProfileAdRow 是真实存在的楼层契约，且声明了事件
+AssertionError: ProfileAdRow 没有对应的契约: expected undefined to be truthy
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/-------------------------ProfileAdRow-------------------1.png
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+ ❯ test/browser/event-payloads.test.tsx:204:42
+    202|     const contract = contracts.find((c) => c.name === name)!
+    203|     it(`${name} 是真实存在的楼层契约，且声明了事件`, () => {
+    204|       expect(contract, `${name} 没有对应的契约`).toBeTruthy()
+       |                                          ^
+    205|       expect(contract.events?.length ?? 0).toBeGreaterThan(0)
+    206|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 完整性：列入的楼层，契约里的每个事件都有点击用例 > ProfileOrderBelt.allOrdersPress 有用例
+AssertionError: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/-------------------------ProfileOrderBelt-allOrdersPress-----1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/event-payloads.test.tsx:208:108
+    206|     })
+    207|     for (const ev of contract?.events ?? []) {
+    208|       it(`${name}.${ev.name} 有用例`, () => expect(CASES.some((c) => c.bl…
+       |                                                                                                            ^
+    209|     }
+    210|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 完整性：列入的楼层，契约里的每个事件都有点击用例 > 每条用例的事件都在契约里声明过，有无载荷与契约一致（写错事件名或漏写载荷会在这里报出）
+Error: 没有契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/---------------------------------------------------------------------1.png
+
+ ❯ contractOf test/browser/event-payloads.test.tsx:173:23
+    171| function contractOf(name: string) {
+    172|   const contract = contracts.find((c) => c.name === name)
+    173|   if (!contract) throw new Error(`没有契约 ${name}`)
+       |                       ^
+    174|   return contract
+    175| }
+ ❯ test/browser/event-payloads.test.tsx:214:23
+ ❯ test/browser/event-payloads.test.tsx:213:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileHeader：「豆芽儿 个人资料」→ avatarPress
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileHeader：「立即开通」→ memberCardPress
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileHeader：「通知」→ notificationPress
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileOrderBelt：「/分拣中/」→ trackingPress
+TimeoutError: locator.click: Timeout 14881ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('__vitest_0__').getByRole('button', { name: '豆芽儿 个人资料' })
+
+
+Failure screenshots:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileHeader-------------avatarPress-1.png
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileHeader---------memberCardPress-1.png
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileHeader-------notificationPress-1.png
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileOrderBelt----------trackingPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:225:19
+    223|     it(`点击 ${caseTitle(c)}`, async () => {
+    224|       const { contract, emit, target } = await renderCase(c)
+    225|       await target.click()
+       |                   ^
+    226|       expectEmitted(c, contract, emit)
+    227|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileBenefitBar：「/优惠券/」→ itemPress
+Error: 没有契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileBenefitBar----------itemPress-1.png
+
+ ❯ contractOf test/browser/event-payloads.test.tsx:173:23
+    171| function contractOf(name: string) {
+    172|   const contract = contracts.find((c) => c.name === name)
+    173|   if (!contract) throw new Error(`没有契约 ${name}`)
+       |                       ^
+    174|   return contract
+    175| }
+ ❯ renderCase test/browser/event-payloads.test.tsx:179:19
+ ❯ test/browser/event-payloads.test.tsx:224:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 真实点击 → 事件与载荷 > 点击 ProfileAdRow：「/福利中心/」→ itemPress
+Error: 没有契约 ProfileAdRow
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/----------------ProfileAdRow-----------itemPress-1.png
+
+ ❯ contractOf test/browser/event-payloads.test.tsx:173:23
+    171| function contractOf(name: string) {
+    172|   const contract = contracts.find((c) => c.name === name)
+    173|   if (!contract) throw new Error(`没有契约 ${name}`)
+       |                       ^
+    174|   return contract
+    175| }
+ ❯ renderCase test/browser/event-payloads.test.tsx:179:19
+ ❯ test/browser/event-payloads.test.tsx:224:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileHeader：「豆芽儿 个人资料」→ avatarPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '豆芽儿 个人资料' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileHeader"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileHeader-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col bg-card overflow-hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-between"[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-12); padding-bottom: var(--space-10);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"叮咚优质会员 个人资料"[39m
+            [33mclass[39m=[32m"flex items-center text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-8);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"叮咚优质会员"[39m
+              [33mclass[39m=[32m"rounded-full object-cover shrink-0 block"[39m
+              [33msrc[39m=[32m"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2215%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BC%9A%E5%91%98%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E"[39m
+              [33mstyle[39m=[32m"width: var(--size-avatar-md); height: var(--size-avatar-md);"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-2);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"设置"[39m
+            [33mclass[39m=[32m"hit-area-min cursor-pointer bg-transparent p-0 text-secondary"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"position: relative;"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-24 h-icon-24"[39m
+              [33mdata-ddmc-component[39m=[32m"Icon"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [0m
+[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-bottom: var(--space-8);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"padding-left: var(--space-12); padding-right: var(--space-12); padding-top: var(--space-8); padding-bottom: var(--space-8); background-color: var(--color-bg-brand-subtle);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-1);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-full flex items-center justify-center"[39m
+              [33mstyle[39m=[32m"height: var(--size-24); padding-left: var(--space-8); padding-right: var(--space-8); background-color: var(--color-bg-brand);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileHeader-------------avatarPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileHeader：「立即开通」→ memberCardPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '立即开通' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileHeader"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileHeader-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col bg-card overflow-hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-between"[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-12); padding-bottom: var(--space-10);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"叮咚优质会员 个人资料"[39m
+            [33mclass[39m=[32m"flex items-center text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-8);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"叮咚优质会员"[39m
+              [33mclass[39m=[32m"rounded-full object-cover shrink-0 block"[39m
+              [33msrc[39m=[32m"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2215%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BC%9A%E5%91%98%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E"[39m
+              [33mstyle[39m=[32m"width: var(--size-avatar-md); height: var(--size-avatar-md);"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-2);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"设置"[39m
+            [33mclass[39m=[32m"hit-area-min cursor-pointer bg-transparent p-0 text-secondary"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"position: relative;"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-24 h-icon-24"[39m
+              [33mdata-ddmc-component[39m=[32m"Icon"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [0m
+[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-bottom: var(--space-8);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"padding-left: var(--space-12); padding-right: var(--space-12); padding-top: var(--space-8); padding-bottom: var(--space-8); background-color: var(--color-bg-brand-subtle);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-1);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-full flex items-center justify-center"[39m
+              [33mstyle[39m=[32m"height: var(--size-24); padding-left: var(--space-8); padding-right: var(--space-8); background-color: var(--color-bg-brand);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileHeader---------memberCardPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileHeader：「通知」→ notificationPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '通知' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileHeader"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileHeader-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col bg-card overflow-hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-between"[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-12); padding-bottom: var(--space-10);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"叮咚优质会员 个人资料"[39m
+            [33mclass[39m=[32m"flex items-center text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-8);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"叮咚优质会员"[39m
+              [33mclass[39m=[32m"rounded-full object-cover shrink-0 block"[39m
+              [33msrc[39m=[32m"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2215%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BC%9A%E5%91%98%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E"[39m
+              [33mstyle[39m=[32m"width: var(--size-avatar-md); height: var(--size-avatar-md);"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-2);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"设置"[39m
+            [33mclass[39m=[32m"hit-area-min cursor-pointer bg-transparent p-0 text-secondary"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"position: relative;"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-24 h-icon-24"[39m
+              [33mdata-ddmc-component[39m=[32m"Icon"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [0m
+[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-bottom: var(--space-8);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"padding-left: var(--space-12); padding-right: var(--space-12); padding-top: var(--space-8); padding-bottom: var(--space-8); background-color: var(--color-bg-brand-subtle);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-1);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-full flex items-center justify-center"[39m
+              [33mstyle[39m=[32m"height: var(--size-24); padding-left: var(--space-8); padding-right: var(--space-8); background-color: var(--color-bg-brand);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileHeader-------notificationPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileOrderBelt：「/分拣中/」→ trackingPress
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: /分拣中/ })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileOrderBelt"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileOrderBelt-payload"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"bg-card rounded-card flex flex-col"[39m
+        [33mstyle[39m=[32m"margin-left: var(--space-9); margin-right: var(--space-9); padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-10); padding-bottom: var(--space-10); gap: var(--space-12);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-between"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"type-header-16 text-primary"[39m
+          [36m>[39m
+            [0m我的订单[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-center text-secondary"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"position: relative; gap: var(--space-2);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary"[39m
+            [36m>[39m
+              [0m全部订单[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-12 h-icon-12"[39m
+              [33mdata-ddmc-component[39m=[32m"Icon"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [0m
+[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-around"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative text-center"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-4);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary whitespace-nowrap"[39m
+            [36m>[39m
+              [0m待支付[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative text-center"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-4);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary whitespace-nowrap"[39m
+            [36m>[39m
+              [0m待发货[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative text-center"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-4);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<div[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary whitespace-nowrap"[39m
+            [36m>[39m
+              [0m待收货[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative text-center"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-4);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary whitespace-nowrap"[39m
+            [36m>[39m
+              [0m待评价[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"hit-area-min flex flex-col items-center cursor-pointer bg-transparent p-0 relative text-center"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-4);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"type-standard-12 text-secondary whitespace-nowrap"[39m
+            [36m>[39m
+              [0m退款/售后[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileOrderBelt----------trackingPress-1.png
+
+ ❯ test/browser/event-payloads.test.tsx:236:24
+    234|     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c…
+    235|       const { contract, emit, target } = await renderCase(c)
+    236|       const el = target.element() as HTMLElement
+       |                        ^
+    237|       el.focus()
+    238|       expect(document.activeElement, '目标要能获得焦点（不能是不可聚焦的 span）').toBe(e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileBenefitBar：「/优惠券/」→ itemPress
+Error: 没有契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileBenefitBar----------itemPress-1.png
+
+ ❯ contractOf test/browser/event-payloads.test.tsx:173:23
+    171| function contractOf(name: string) {
+    172|   const contract = contracts.find((c) => c.name === name)
+    173|   if (!contract) throw new Error(`没有契约 ${name}`)
+       |                       ^
+    174|   return contract
+    175| }
+ ❯ renderCase test/browser/event-payloads.test.tsx:179:19
+ ❯ test/browser/event-payloads.test.tsx:235:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/event-payloads.test.tsx > 键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷 > Enter ProfileAdRow：「/福利中心/」→ itemPress
+Error: 没有契约 ProfileAdRow
+
+Failure screenshot:
+  - test/browser/__screenshots__/event-payloads.test.tsx/------------Enter-checkbox----------------Enter-ProfileAdRow-----------itemPress-1.png
+
+ ❯ contractOf test/browser/event-payloads.test.tsx:173:23
+    171| function contractOf(name: string) {
+    172|   const contract = contracts.find((c) => c.name === name)
+    173|   if (!contract) throw new Error(`没有契约 ${name}`)
+       |                       ^
+    174|   return contract
+    175| }
+ ❯ renderCase test/browser/event-payloads.test.tsx:179:19
+ ❯ test/browser/event-payloads.test.tsx:235:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 只有 ddds 的过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular）
+AssertionError: expected [ 'default', 'regular', 'black-gold' ] to deeply equal [ 'default' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370-----------ddds-------------default---------memberType----Q4---A----black-gold-regular--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "default",[22m
+[31m+   "regular",[39m
+[31m+   "black-gold",[39m
+[2m  ][22m
+
+ ❯ test/browser/profile-blocks.test.tsx:54:50
+     52|   it('只有 ddds 的过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 blac…
+     53|     const contract = contracts.find((c) => c.name === 'ProfileHeader')!
+     54|     expect(contract.variants?.map((v) => v.name)).toEqual(['default'])
+       |                                                  ^
+     55|     expect(Object.keys(blocks.ProfileHeader!.props.shape)).not.toConta…
+     56|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 顶栏渐变区高 290px，两层径向渐变：右上 rgb(255,228,233)、左上 rgb(225,252,236)（我的.tsx:183-187）
+AssertionError: 没有径向渐变背景层: expected undefined to be truthy
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370---------------290px-----------rgb-255-228-233-----rgb-225-252-236-----tsx-183-187--1.png
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+ ❯ test/browser/profile-blocks.test.tsx:61:30
+     59|     const { root } = await renderVariant('ProfileHeader')
+     60|     const glow = [...root.querySelectorAll<HTMLElement>('*')].find((e)…
+     61|     expect(glow, '没有径向渐变背景层').toBeTruthy()
+       |                              ^
+     62|     expect(css(glow!).height).toBe('290px')
+     63|     expect(css(glow!).backgroundImage.match(/radial-gradient/g)?.lengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 头像 48×48 圆形（我的.tsx:205），昵称 18px/22px 字重 500、#1A1A1A（:217）
+AssertionError: expected 44 to be 48 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370-----------48-48-------tsx-205-----18px-22px----500--1A1A1A--217--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 48[39m
+[31m+ 44[39m
+
+ ❯ test/browser/profile-blocks.test.tsx:73:49
+     71|     const avatar = root.querySelector<HTMLImageElement>(`img[src="${St…
+     72|     expect(avatar).toBeTruthy()
+     73|     expect(avatar.getBoundingClientRect().width).toBe(48)
+       |                                                 ^
+     74|     expect(avatar.getBoundingClientRect().height).toBe(48)
+     75|     expect(px(css(avatar).borderTopLeftRadius)).toBeGreaterThanOrEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 会员年限角标显示「18年」，DdmcSans 粗体、#808080（我的.tsx:218、:153-156）
+Error: 没有找到文字「18年」
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370-----------------18---DdmcSans-----808080----tsx-218--153-156--1.png
+
+ ❯ byText test/browser/profile-blocks.test.tsx:44:30
+     42| function byText(root: Element, text: string): HTMLElement {
+     43|   const hit = [...root.querySelectorAll<HTMLElement>('*')].filter((e) …
+     44|   if (hit.length === 0) throw new Error(`没有找到文字「${text}」`)
+       |                              ^
+     45|   return hit[0]!
+     46| }
+ ❯ test/browser/profile-blocks.test.tsx:85:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 设置与通知图标 22×22、不透明度 0.9（我的.tsx:230、:233），通知角标高 16、红底、1px 白描边（:234-241）
+TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370----------------22-22------0-9----tsx-230--233--------16----1px------234-241--1.png
+
+ ❯ test/browser/profile-blocks.test.tsx:95:18
+     93|     for (const name of ['设置', '通知']) {
+     94|       const icon = screen.getByRole('button', { name }).element().quer…
+     95|       expect(icon.getBoundingClientRect().width, name).toBe(22)
+       |                  ^
+     96|       expect(icon.getBoundingClientRect().height, name).toBe(22)
+     97|       expect(css(icon).opacity, name).toBe('0.9')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 会员卡高 180px、圆角 12px、裁切（我的.tsx:261），状态文字 12px 字重 500、#FFE3A0（:274）
+Error: 没有找到文字「已过期3天，累计已省¥8000.09」
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370-------------180px----12px-------tsx-261-------12px----500--FFE3A0--274--1.png
+
+ ❯ byText test/browser/profile-blocks.test.tsx:44:30
+     42| function byText(root: Element, text: string): HTMLElement {
+     43|   const hit = [...root.querySelectorAll<HTMLElement>('*')].filter((e) …
+     44|   if (hit.length === 0) throw new Error(`没有找到文字「${text}」`)
+       |                              ^
+     45|   return hit[0]!
+     46| }
+ ❯ test/browser/profile-blocks.test.tsx:110:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 「立即开通」高 24px、圆角 15px、93deg 金色渐变 rgb(255,236,190)→rgb(241,206,124)，文字 #55331D（我的.tsx:277-284）
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '立即开通' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileHeader"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileHeader-style"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col bg-card overflow-hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center justify-between"[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-top: var(--space-12); padding-bottom: var(--space-10);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"叮咚优质会员 个人资料"[39m
+            [33mclass[39m=[32m"flex items-center text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"gap: var(--space-8);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"叮咚优质会员"[39m
+              [33mclass[39m=[32m"rounded-full object-cover shrink-0 block"[39m
+              [33msrc[39m=[32m"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22whitesmoke%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2215%22%20fill%3D%22gray%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%BC%9A%E5%91%98%E5%A4%B4%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E"[39m
+              [33mstyle[39m=[32m"width: var(--size-avatar-md); height: var(--size-avatar-md);"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-2);"[39m
+            [36m>[39m
+              [36m<div[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"设置"[39m
+            [33mclass[39m=[32m"hit-area-min cursor-pointer bg-transparent p-0 text-secondary"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"position: relative;"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center shrink-0 w-icon-24 h-icon-24"[39m
+              [33mdata-ddmc-component[39m=[32m"Icon"[39m
+              [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [36m>[39m
+              [36m<svg[39m …[36m />[39m
+              [0m
+[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"padding-left: var(--space-9); padding-right: var(--space-9); padding-bottom: var(--space-8);"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"[39m
+            [33mdata-ddmc-component[39m=[32m"Pressable"[39m
+            [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+            [33mstyle[39m=[32m"padding-left: var(--space-12); padding-right: var(--space-12); padding-top: var(--space-8); padding-bottom: var(--space-8); background-color: var(--color-bg-brand-subtle);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col"[39m
+              [33mstyle[39m=[32m"gap: var(--space-1);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-full flex items-center justify-center"[39m
+              [33mstyle[39m=[32m"height: var(--size-24); padding-left: var(--space-8); padding-right: var(--space-8); background-color: var(--color-bg-brand);"[39m
+            [36m>[39m
+              [36m<span[39m …[36m />[39m
+            [36m</div>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370----------------24px----15px-93deg------rgb-255-236-190--rgb-241-206-124------55331D----tsx-277-284--1.png
+
+ ❯ test/browser/profile-blocks.test.tsx:122:64
+    120|   it('「立即开通」高 24px、圆角 15px、93deg 金色渐变 rgb(255,236,190)→rgb(241,206,124…
+    121|     const { screen } = await renderVariant('ProfileHeader')
+    122|     const action = screen.getByRole('button', { name: '立即开通' }).elemen…
+       |                                                                ^
+    123|     expect(css(action).height).toBe('24px')
+    124|     expect(css(action).borderTopLeftRadius).toBe('15px')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileHeader：顶部通栏 + 会员栏（ddds 我的.tsx:179-370，过期会员态） > 三张子卡在卡内 top 49、左右下 9（我的.tsx:292-295），会员日子卡渐变底（:300），商品图 60×60 圆角 12（:314）
+Error: 没有找到文字「绿卡会员日」
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileHeader------------ddds----tsx-179-370----------------top-49-----9----tsx-292-295------------300------60-60----12--314--1.png
+
+ ❯ byText test/browser/profile-blocks.test.tsx:44:30
+     42| function byText(root: Element, text: string): HTMLElement {
+     43|   const hit = [...root.querySelectorAll<HTMLElement>('*')].filter((e) …
+     44|   if (hit.length === 0) throw new Error(`没有找到文字「${text}」`)
+       |                              ^
+     45|   return hit[0]!
+     46| }
+ ❯ test/browser/profile-blocks.test.tsx:131:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileBenefitBar：权益栏（ddds 我的.tsx:372-404，独立容器） > 卡片 margin 9 9 0、圆角 12、白底（我的.tsx:373），上下内边距 9/15（:374）
+Error: 没有楼层契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileBenefitBar-----ddds----tsx-372-404----------margin-9-9-0----12-------tsx-373--------9-15--374--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:149:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileBenefitBar：权益栏（ddds 我的.tsx:372-404，独立容器） > 数值 DdmcSans 20px/20px 字重 700、#1A1A1A（我的.tsx:378），标签 12px/16px（:383）
+Error: 没有楼层契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileBenefitBar-----ddds----tsx-372-404----------DdmcSans-20px-20px----700--1A1A1A----tsx-378-----12px-16px--383--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:160:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileBenefitBar：权益栏（ddds 我的.tsx:372-404，独立容器） > 三项等分整行（flex: 1，我的.tsx:376、:387、:393）
+Error: 没有楼层契约 ProfileBenefitBar
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileBenefitBar-----ddds----tsx-372-404--------------flex--1----tsx-376--387--393--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:170:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileOrderBelt：订单栏（ddds 我的.tsx:406-444） > 卡片 margin 9 9 0、圆角 12、裁切（我的.tsx:407），订单行上下内边距 9/3（:409）
+AssertionError: expected [ '0px', '9px', '9px', '0px' ] to deeply equal [ '9px', '9px', '9px', '0px' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileOrderBelt-----ddds----tsx-406-444-----margin-9-9-0----12-------tsx-407-----------9-3--409--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "9px",[39m
+[31m+   "0px",[39m
+[2m    "9px",[22m
+[2m    "9px",[22m
+[2m    "0px",[22m
+[2m  ][22m
+
+ ❯ test/browser/profile-blocks.test.tsx:180:91
+    178|     const { root } = await renderVariant('ProfileOrderBelt')
+    179|     const c = card(root)
+    180|     expect([css(c).marginTop, css(c).marginLeft, css(c).marginRight, c…
+       |                                                                                           ^
+    181|     expect(css(c).borderTopLeftRadius).toBe('12px')
+    182|     expect(css(c).overflow).toBe('hidden')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileOrderBelt：订单栏（ddds 我的.tsx:406-444） > 图标容器 40×40（我的.tsx:413），标签 12px/16px #1A1A1A（:428）
+TypeError: Cannot read properties of null (reading 'parentElement')
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileOrderBelt-----ddds----tsx-406-444-------40-40----tsx-413-----12px-16px--1A1A1A--428--1.png
+
+ ❯ test/browser/profile-blocks.test.tsx:190:43
+    188|     const { screen } = await renderVariant('ProfileOrderBelt')
+    189|     const item = screen.getByRole('button', { name: /待支付/ }).element()
+    190|     const box = item.querySelector('img')!.parentElement!
+       |                                           ^
+    191|     expect([css(box).width, css(box).height]).toEqual(['40px', '40px'])
+    192|     const label = byText(item, '待支付')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileOrderBelt：订单栏（ddds 我的.tsx:406-444） > 订单角标在图标容器 top 2 / right 2，高 16、红底、1px 白描边（我的.tsx:417-424）
+AssertionError: 待发货没有角标: expected null to be truthy
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileOrderBelt-----ddds----tsx-406-444------------top-2---right-2---16----1px--------tsx-417-424--1.png
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+null
+
+ ❯ test/browser/profile-blocks.test.tsx:200:29
+    198|     const item = screen.getByRole('button', { name: /待发货/ }).element()
+    199|     const badge = item.querySelector<HTMLElement>('[data-ddmc-componen…
+    200|     expect(badge, '待发货没有角标').toBeTruthy()
+       |                             ^
+    201|     expect(css(badge).height).toBe('16px')
+    202|     expect(css(badge).backgroundColor).toBe('rgb(255, 49, 51)')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileOrderBelt：订单栏（ddds 我的.tsx:406-444） > 订单跟踪卡：背景 #FAFAFC、圆角 9、内边距 6、外边距 0 3 3（我的.tsx:434），缩略图 44×44 圆角 6（:436），状态 12px 字重 500（:438）
+Error: 没有找到文字「分拣中」
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileOrderBelt-----ddds----tsx-406-444------------FAFAFC----9-----6-----0-3-3----tsx-434------44-44----6--436-----12px----500--438--1.png
+
+ ❯ byText test/browser/profile-blocks.test.tsx:44:30
+     42| function byText(root: Element, text: string): HTMLElement {
+     43|   const hit = [...root.querySelectorAll<HTMLElement>('*')].filter((e) …
+     44|   if (hit.length === 0) throw new Error(`没有找到文字「${text}」`)
+       |                              ^
+     45|   return hit[0]!
+     46| }
+ ❯ test/browser/profile-blocks.test.tsx:212:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileAdRow：广告位（ddds 我的.tsx:446-467） > 卡片 margin 9 9 0、圆角 12、上内边距 9（我的.tsx:447）
+Error: 没有楼层契约 ProfileAdRow
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileAdRow-----ddds----tsx-446-467-----margin-9-9-0----12------9----tsx-447--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:228:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileAdRow：广告位（ddds 我的.tsx:446-467） > 图标容器 40×40，图片不超出容器（我的.tsx:452-454）
+Error: 没有楼层契约 ProfileAdRow
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileAdRow-----ddds----tsx-446-467-------40-40------------tsx-452-454--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:236:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileAdRow：广告位（ddds 我的.tsx:446-467） > 导航点 18×3、圆角 1.5，左半 #00B740、右半 #E8F9EE，上下内边距 8（我的.tsx:461-464）
+Error: 没有楼层契约 ProfileAdRow
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileAdRow-----ddds----tsx-446-467------18-3----1-5-----00B740-----E8F9EE-------8----tsx-461-464--1.png
+
+ ❯ renderVariant test/browser/profile-blocks.test.tsx:18:23
+     16|   await page.viewport(DEVICE.width, DEVICE.height)
+     17|   const contract = contracts.find((c) => c.name === block)
+     18|   if (!contract) throw new Error(`没有楼层契约 ${block}`)
+       |                       ^
+     19|   const v = contract.variants?.find((x) => x.name === variant)
+     20|   if (!v) throw new Error(`${block} 没有变体 ${variant}`)
+ ❯ test/browser/profile-blocks.test.tsx:246:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileServiceGrid：服务栏（ddds 我的.tsx:470-488） > 卡片内边距 9 1 15、圆角 12、margin 9 9 0（我的.tsx:471）
+AssertionError: expected [ '10px', '9px', '9px', '12px' ] to deeply equal [ '9px', '1px', '1px', '15px' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileServiceGrid-----ddds----tsx-470-488--------9-1-15----12-margin-9-9-0----tsx-471--1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "10px",[39m
+[2m    "9px",[22m
+[32m-   "1px",[39m
+[32m-   "1px",[39m
+[32m-   "15px",[39m
+[31m+   "9px",[39m
+[31m+   "12px",[39m
+[2m  ][22m
+
+ ❯ test/browser/profile-blocks.test.tsx:261:95
+    259|     const { root } = await renderVariant('ProfileServiceGrid')
+    260|     const c = card(root)
+    261|     expect([css(c).paddingTop, css(c).paddingLeft, css(c).paddingRight…
+       |                                                                                               ^
+    262|     expect(css(c).borderTopLeftRadius).toBe('12px')
+    263|     expect([css(c).marginTop, css(c).marginLeft]).toEqual(['9px', '9px…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileServiceGrid：服务栏（ddds 我的.tsx:470-488） > 两行各 5 项，行距 12（我的.tsx:472-473、第 25–38 行的 svcRows）
+VitestBrowserElementError: Cannot find element with locator: page.getByRole('button', { name: '商品收藏' })
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mdata-ddmc-block[39m=[32m"ProfileServiceGrid"[39m
+      [33mdata-ddmc-block-id[39m=[32m"ProfileServiceGrid-style"[39m
+      [33mdata-ddmc-version[39m=[32m"1.0.0"[39m
+    [36m>[39m
+      [36m<div[39m …[36m />[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileServiceGrid-----ddds----tsx-470-488------5------12----tsx-472-473---25-38----svcRows--1.png
+
+ ❯ test/browser/profile-blocks.test.tsx:268:101
+    266|   it('两行各 5 项，行距 12（我的.tsx:472-473、第 25–38 行的 svcRows）', async () => {
+    267|     const { screen } = await renderVariant('ProfileServiceGrid')
+    268|     const rects = ['商品收藏', '开具发票', '意见反馈', '扫一扫'].map((name) => screen…
+       |                                                                                                     ^
+    269|     const [first, fifth, sixth, tenth] = rects as DOMRect[]
+    270|     expect(Math.abs(first!.top - fifth!.top)).toBeLessThanOrEqual(0.5)
+ ❯ test/browser/profile-blocks.test.tsx:268:50
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/38]⎯
+
+ FAIL  |browser (chromium)| test/browser/profile-blocks.test.tsx > ProfileServiceGrid：服务栏（ddds 我的.tsx:470-488） > 图标容器 40×40（我的.tsx:476），标签宽 71、12px/16px #1A1A1A（:480-482）
+TypeError: Cannot read properties of null (reading 'parentElement')
+
+Failure screenshot:
+  - test/browser/__screenshots__/profile-blocks.test.tsx/ProfileServiceGrid-----ddds----tsx-470-488-------40-40----tsx-476------71-12px-16px--1A1A1A--480-482--1.png
+
+ ❯ test/browser/profile-blocks.test.tsx:278:43
+    276|     const { screen } = await renderVariant('ProfileServiceGrid')
+    277|     const item = screen.getByRole('button', { name: '收货地址' }).element()
+    278|     const box = item.querySelector('img')!.parentElement!
+       |                                           ^
+    279|     expect([css(box).width, css(box).height]).toEqual(['40px', '40px'])
+    280|     const label = byText(item, '收货地址')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/38]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  38 failed | 291 passed (329)
+   Start at  15:06:40
+   Duration  69.12s (transform 0ms, setup 412ms, import 4.10s, tests 75.53s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/profile-blocks.test.tsx test/browser/event-payloads.test.tsx test/browser/blocks.test.tsx
+exit=1

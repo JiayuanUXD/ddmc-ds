@@ -3,59 +3,23 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileHeaderBlock } from './index.js'
 
+// 接手 T9：只有 ddds 我的.tsx 的过期会员态（黑金、非会员态已按 Q4 删除）。头像用占位图（真实页面用 $asset profile/profile/avatar.png）。
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '绿卡会员',
+    label: '过期绿卡会员（ddds 我的.tsx）',
     render: () => {
       const ctx = demoBlockContext('profile-header-demo-default')
       return profileHeaderBlock.render(
         {
-          nickname: '叮咚优质会员',
-          avatar: placeholderImage('会员头像', 120, 120),
-          phone: '138****8888',
-          memberType: 'green-card',
-          memberTitle: '绿卡会员 · 尊享8大特权',
-          memberExpire: '2026-12-31 到期',
-          memberActionText: '立即续费',
-        },
-        ctx,
-      )
-    },
-  },
-  {
-    name: 'regular',
-    label: '普通用户开卡引导',
-    render: () => {
-      const ctx = demoBlockContext('profile-header-demo-regular')
-      return profileHeaderBlock.render(
-        {
-          nickname: '叮咚新朋友',
-          avatar: placeholderImage('新用户', 120, 120),
-          phone: '139****1234',
-          memberType: 'regular',
-          memberTitle: '开通绿卡会员 · 年省1280元',
-          memberExpire: '限时 88元/年',
+          nickname: '豆芽儿',
+          avatar: placeholderImage('头像', 96, 96),
+          memberYears: '18',
+          phone: '130****8876',
+          badge: { count: 1 },
+          memberStatus: '已过期3天，累计已省¥8000.09',
           memberActionText: '立即开通',
-        },
-        ctx,
-      )
-    },
-  },
-  {
-    name: 'black-gold',
-    label: '黑金会员',
-    render: () => {
-      const ctx = demoBlockContext('profile-header-demo-black-gold')
-      return profileHeaderBlock.render(
-        {
-          nickname: '黑金尊享客户',
-          avatar: placeholderImage('黑金头像', 120, 120),
-          phone: '136****9999',
-          memberType: 'black-gold',
-          memberTitle: '黑金会员 · 专属管家履约',
-          memberExpire: '专享优先配送与极速退款',
-          memberActionText: '查看特权',
+          memberBubbleText: '送20元无门槛券',
         },
         ctx,
       )

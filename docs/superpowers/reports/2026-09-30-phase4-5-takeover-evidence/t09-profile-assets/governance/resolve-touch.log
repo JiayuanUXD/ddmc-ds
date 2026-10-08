@@ -1,0 +1,3 @@
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.touchTargetExceptions --phase 5 --status accepted --by 'Claude Code（设计负责人授权）' --note '设计负责人授权按推荐执行（2026-09-30）：接手 T9 按 ddds 我的.tsx 重做「我的」页后，删除 ProfileOrderBelt「全部订单」一条（重做后没有这个目标，5 个订单入口的探针全部命中）；ProfileHeader「设置」一条保留 allowMisses 2，原因改为「设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）」；会员卡「立即开通」把圆角裁切做在底图上、不加例外。其余条目不变'
+已记录 1 条决定（accepted）；还剩 0 条待确认。
+exit=0

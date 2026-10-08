@@ -1,33 +1,35 @@
 import { z } from 'zod'
-import { placeholderImage } from '@ddmc-ds/ui/contracts'
+import { badgeDataSchema, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
+// 接手 T9：按 ddds src/dev/pages/我的.tsx（过期会员态，Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，文件第 1–4 行）重做。
+// 楼层边界 = ddds 的顶部通栏（:179-246）+ 会员栏（:248-370）。ddds 只有过期会员态：原来的 memberType 开关、black-gold（黑金）与
+// regular（非会员）变体、「有效绿卡」写法在 ddds 里都没有，按治理项 component.profileMemberStatesWithoutSource（Q4 取 A）删除。
+// 会员卡的三张子卡（绿卡会员日、免费领菜、免配送费）是过期会员态的固定内容，文字与图片都按 ddds 原文写在楼层里，不做成参数。
 export const profileHeaderProps = z.object({
   nickname: z.string().meta({ label: '用户昵称' }),
-  avatar: z.string().meta({ label: '头像图片 URL' }),
-  phone: z.string().optional().meta({ label: '脱敏手机号，如 138****8888' }),
-  memberType: z.enum(['regular', 'green-card', 'black-gold']).default('green-card').meta({
-    label: '会员身份类型',
-    description: 'regular=普通用户；green-card=绿卡会员；black-gold=黑金会员',
-  }),
-  memberTitle: z.string().optional().meta({ label: '会员卡片标题' }),
-  memberExpire: z.string().optional().meta({ label: '会员到期说明或权益提示' }),
-  memberActionText: z.string().optional().meta({ label: '会员操作按钮文案' }),
+  avatar: z.string().meta({ label: '头像图片', description: '页面里用 $asset' }),
+  memberYears: z.string().optional().meta({ label: '会员年限', description: '只写数字，显示为「<数字>年」；不传不显示角标' }),
+  phone: z.string().optional().meta({ label: '脱敏手机号' }),
+  badge: badgeDataSchema.optional().meta({ label: '通知角标', description: '铃铛右上角，Badge 数据形状；不传不显示' }),
+  memberStatus: z.string().meta({ label: '会员状态文案' }),
+  memberActionText: z.string().default('立即开通').meta({ label: '会员卡按钮文案' }),
+  memberBubbleText: z.string().optional().meta({ label: '会员卡气泡文案', description: '不传不显示' }),
 })
 
 export const profileHeaderDef = blockDef({
   name: 'ProfileHeader',
   label: '个人中心头部',
-  version: '1.0.0',
+  version: '2.0.0',
   status: 'draft',
-  summary: '个人中心顶部用户信息、设置入口与绿卡/黑金会员特权卡片',
+  summary: '「我的」页顶部：状态栏、头像昵称与会员年限、设置与通知入口、过期绿卡会员卡（立即开通与三张权益子卡）',
   source: 'packages/blocks/src/profile-header',
   props: profileHeaderProps,
   slots: ['content'],
   events: [
     {
       name: 'avatarPress',
-      label: '点击头像',
+      label: '点击头像与昵称',
       payload: z.object({
         nickname: z.string().meta({ label: '昵称' }),
       }),
@@ -37,51 +39,27 @@ export const profileHeaderDef = blockDef({
       label: '点击设置',
     },
     {
+      name: 'notificationPress',
+      label: '点击通知',
+    },
+    {
       name: 'memberCardPress',
-      label: '点击会员卡片',
-      payload: z.object({
-        memberType: z.string().meta({ label: '会员类型' }),
-      }),
+      label: '点击会员卡「立即开通」',
     },
   ] as const,
   variants: [
     {
       name: 'default',
-      label: '绿卡会员',
+      label: '过期绿卡会员（ddds 我的.tsx）',
       props: {
-        nickname: '叮咚优质会员',
-        avatar: placeholderImage('会员头像', 120, 120),
-        phone: '138****8888',
-        memberType: 'green-card',
-        memberTitle: '绿卡会员 · 尊享8大特权',
-        memberExpire: '2026-12-31 到期',
-        memberActionText: '立即续费',
-      },
-    },
-    {
-      name: 'regular',
-      label: '普通用户开卡引导',
-      props: {
-        nickname: '叮咚新朋友',
-        avatar: placeholderImage('新用户', 120, 120),
-        phone: '139****1234',
-        memberType: 'regular',
-        memberTitle: '开通绿卡会员 · 年省1280元',
-        memberExpire: '限时 88元/年',
+        nickname: '豆芽儿',
+        avatar: placeholderImage('头像', 96, 96),
+        memberYears: '18',
+        phone: '130****8876',
+        badge: { count: 1 },
+        memberStatus: '已过期3天，累计已省¥8000.09',
         memberActionText: '立即开通',
-      },
-    },
-    {
-      name: 'black-gold',
-      label: '黑金会员',
-      props: {
-        nickname: '黑金尊享客户',
-        avatar: placeholderImage('黑金头像', 120, 120),
-        phone: '136****9999',
-        memberType: 'black-gold',
-        memberTitle: '黑金会员 · 专属管家履约',
-        memberExpire: '专享优先配送与极速退款',
-        memberActionText: '查看特权',
+        memberBubbleText: '送20元无门槛券',
       },
     },
   ],

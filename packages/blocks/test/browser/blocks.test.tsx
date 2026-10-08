@@ -456,28 +456,28 @@ describe('CategoryHeader 视觉精准还原（C2）', () => {
   })
 })
 
-describe('ProfileHeader 视觉精准还原（C2）', () => {
-  it('黑金卡背景与文字配色采用黑金系列而非会员绿', async () => {
+// 接手 T9（复验收 §3 C2 第 16 行、§4 严重-2；治理项 component.profileMemberStatesWithoutSource，Q4 取 A）：原来这里断言「黑金卡不是会员绿」，
+// 黑金卡在 ddds 全仓库没有出处（grep -rn 黑金 ~/App/ddds/src 为空），连同非会员态一起删除。改为守住「删干净了」：
+// 契约没有 memberType 开关、渲染里没有黑金/非会员态文案、三个黑金设计变量不再存在。各楼层按 ddds 还原的计算样式断言在
+// test/browser/profile-blocks.test.tsx。本段保持 22 行，不挪动下面各条的行号（各 rules.md 按行号引用）。
+describe('ProfileHeader：无来源的会员态已删除（Q4 取 A，接手 T9）', () => {
+  it('契约没有 memberType，默认示例里没有「黑金」「开通绿卡会员」文案，黑金变量不再存在', async () => {
+    expect(Object.keys(blocks.ProfileHeader!.props.shape)).not.toContain('memberType')
+    const variant = contracts.find((c) => c.name === 'ProfileHeader')!.variants![0]!
     const screen = await render(
-      <>
-        {blocks.ProfileHeader.render(
-          {
-            nickname: '用户',
-            memberType: 'black-gold',
-            memberTitle: '黑金会员',
-            memberSubtitle: '专享权益',
-            memberActionText: '立即续费',
-          },
-          demoBlockContext('prof-1', vi.fn()),
-        )}
-      </>,
+      <>{blocks.ProfileHeader!.render(blocks.ProfileHeader!.props.parse(variant.props), demoBlockContext('prof-1', vi.fn()))}</>,
     )
-    const card = screen.container.querySelector('.rounded-card') as HTMLElement
-    expect(card).not.toBeNull()
-    const cardStyle = window.getComputedStyle(card)
-    expect(cardStyle.backgroundColor).not.toBe('rgb(0, 102, 0)')
+    const text = screen.container.textContent ?? ''
+    expect(text).not.toContain('黑金')
+    expect(text).not.toContain('开通绿卡会员')
+    expect(text).toContain('已过期')
+    const style = getComputedStyle(document.documentElement)
+    for (const name of ['--profile-header-black-gold-bg', '--profile-header-black-gold-text', '--profile-header-black-gold-tag-bg']) {
+      expect(style.getPropertyValue(name), name).toBe('')
+    }
   })
 })
+
 
 // 接手 T4（主会话裁定第 5 条，CONVENTIONS §7）：PrimaryTemplate 的购物车角标改为 badge（Badge 数据形状），原样交给底部 TabBar 的
 // 购物车 Tab（items[].badge），数字与文字角标都能显示。

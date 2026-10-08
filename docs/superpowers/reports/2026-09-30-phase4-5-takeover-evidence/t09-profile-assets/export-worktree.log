@@ -1,0 +1,111 @@
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1323 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BwXpQ_4g.js
+[plugin vite:singlefile] Inlining: style-CZ9q2004.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Xt6g1y/index.html  873.57 kB │ gzip: 365.92 kB
+
+✓ built in 338ms
+✓ cart.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1351 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-EpGoOTer.js
+[plugin vite:singlefile] Inlining: style-DKajJVnQ.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-cOx4Zm/index.html  1,568.59 kB │ gzip: 854.75 kB
+
+✓ built in 726ms
+✓ category.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1331 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BBjnc3d2.js
+[plugin vite:singlefile] Inlining: style-DKajJVnQ.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-1m51S5/index.html  814.23 kB │ gzip: 356.09 kB
+
+✓ built in 244ms
+✓ checkout.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1362 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Dwfj2mwc.js
+[plugin vite:singlefile] Inlining: style-CZ9q2004.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-1GaI50/index.html  2,259.22 kB │ gzip: 1,345.99 kB
+
+✓ built in 964ms
+✓ home.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1345 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Ct7S5PgP.js
+[plugin vite:singlefile] Inlining: style-DKajJVnQ.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-HbfG7N/index.html  826.64 kB │ gzip: 360.10 kB
+
+✓ built in 252ms
+✓ order-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1416 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CydLJszx.js
+[plugin vite:singlefile] Inlining: style-DKajJVnQ.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-oY71Nl/index.html  1,122.73 kB │ gzip: 513.27 kB
+
+✓ built in 234ms
+✓ product-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1249 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-ZeUEwLZc.js
+[plugin vite:singlefile] Inlining: style-DKajJVnQ.css
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-opJEUo/index.html  1,065.41 kB │ gzip: 436.89 kB
+
+✓ built in 349ms
+✓ profile.html
+
+预算检查：
+  ✅ cart.html  853 KB / 2253 KB（余量 1400 KB）
+     JS 555 KB · CSS 68 KB · 图片 230 KB（3 张）· 其它 0 KB · 图标 5 个
+  ✅ category.html  1532 KB / 2253 KB（余量 721 KB）
+     JS 613 KB · CSS 70 KB · 图片 849 KB（31 张）· 其它 0 KB · 图标 5 个
+  ✅ checkout.html  795 KB / 2253 KB（余量 1458 KB）
+     JS 488 KB · CSS 70 KB · 图片 237 KB（3 张）· 其它 0 KB · 图标 6 个
+  ✅ home.html  2206 KB / 2253 KB（余量 47 KB）
+     JS 658 KB · CSS 68 KB · 图片 1480 KB（30 张）· 其它 0 KB · 图标 7 个
+  ✅ order-detail.html  807 KB / 2253 KB（余量 1446 KB）
+     JS 500 KB · CSS 70 KB · 图片 237 KB（3 张）· 其它 0 KB · 图标 9 个
+  ✅ product-detail.html  1096 KB / 2253 KB（余量 1156 KB）
+     JS 653 KB · CSS 70 KB · 图片 374 KB（13 张）· 其它 0 KB · 图标 16 个
+  ✅ profile.html  1040 KB / 2253 KB（余量 1212 KB）
+     JS 688 KB · CSS 70 KB · 图片 282 KB（9 张）· 其它 0 KB · 图标 2 个
+
+✅ 导出完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover/dist-html
+exit=0

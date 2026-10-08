@@ -1,0 +1,26 @@
+{
+  "profile-ad-row": {
+    "icon-box-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "广告位·图标容器尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "广告位图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:452 width: 40, height: 40"
+    },
+    "indicator-track": {
+      "$type": "color",
+      "$value": "#E8F9EE",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "广告位·导航点未选中段",
+          "provisional": true
+        }
+      },
+      "$description": "导航点右半（未选中段）颜色：ddds src/dev/pages/我的.tsx:464 background: '#E8F9EE'"
+    }
+  }
+}

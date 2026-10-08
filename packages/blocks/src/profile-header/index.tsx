@@ -1,187 +1,278 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Badge, Icon, LayerImg, OptionalPressable, StatusBar } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileHeaderDef } from './profile-header.contract.js'
+import { GENDER_LAYER, YEARS_TEXT_INSET } from './assets/layers.js'
+import accountIcon from './assets/icon-account.svg'
+import bellIcon from './assets/icon-bell.svg'
+import greenCardLogo from './assets/greencard-logo.svg'
+import memberCardBg from './assets/member-card-bg.png'
+import yearsBadgeBg from './assets/member-years-badge.svg'
+import productEggs from './assets/product-eggs.png'
+import productFreeVeg from './assets/product-free-veg.png'
+import productLettuce from './assets/product-lettuce.png'
+import settingsIcon from './assets/icon-settings.svg'
+import speechBubble from './assets/speech-bubble.svg'
+import subcardDelivery from './assets/subcard-delivery.png'
+
+// 接手 T9：按 ddds src/dev/pages/我的.tsx 还原（过期会员态）。每处取值后面的「:行」都指这个文件。
+
+/** 顶栏两层径向渐变（:185-188）：右上粉、左上绿，椭圆 300×220，60% 处分别淡到透明白 / 白 */
+const GLOW_BACKGROUND = [
+  `radial-gradient(ellipse ${vars.profileHeader.bgGlowWidth} ${vars.profileHeader.bgGlowHeight} at 100% 0%, ${vars.profileHeader.bgGlowPink} 0%, ${vars.profileHeader.bgGlowFade} 60%)`,
+  `radial-gradient(ellipse ${vars.profileHeader.bgGlowWidth} ${vars.profileHeader.bgGlowHeight} at 0% 0%, ${vars.profileHeader.bgGlowGreen} 0%, ${vars.color.bg.card} 60%)`,
+].join(', ')
+
+/** 子卡标题：14px、字重 600、主文字色（:305、:345、:364） */
+const SUBCARD_TITLE: React.CSSProperties = {
+  font: vars.profileHeader.subcardTitle,
+  color: vars.color.text.primary,
+  whiteSpace: 'nowrap',
+}
+
+/** 子卡里与价格数字搭配的说明字：13px、会员绿（:319、:328、:330） */
+const PRICE_UNIT: React.CSSProperties = { font: vars.profileHeader.subcardPriceUnit, color: vars.color.member.default }
+
+/** 子卡商品图：60×60、圆角 12、灰底（:314-315、:324-325、:346-347） */
+function SubcardProduct({ src }: { src: string }) {
+  return (
+    <div
+      className="overflow-hidden rounded-card shrink-0"
+      style={{ width: vars.profileHeader.subcardProductSize, height: vars.profileHeader.subcardProductSize, backgroundColor: vars.color.bg.page }}
+    >
+      <img src={src} alt="" className="block h-full w-full object-cover" />
+    </div>
+  )
+}
+
+/** 绿卡会员日 / 免费领菜两张子卡共用的底：底部绿色渐变叠在白底上、圆角 12、裁切（:298-302、:338-344） */
+const SUBCARD_BOX: React.CSSProperties = {
+  minWidth: 0,
+  height: '100%',
+  background: `${vars.profileHeader.subcardBg}, ${vars.color.bg.card}`,
+}
+
+/** 会员卡三张子卡（:291-368）：过期会员态的固定内容，文字与图片照 ddds 原文 */
+function MemberSubcards() {
+  return (
+    <div
+      className="absolute flex"
+      style={{ top: vars.profileHeader.subcardsTop, left: vars.space['9'], right: vars.space['9'], bottom: vars.space['9'], gap: vars.space['6'] }}
+    >
+      {/* 子卡 1：绿卡会员日，flex 2（:298-335） */}
+      <div className="relative overflow-hidden rounded-card" style={{ ...SUBCARD_BOX, flex: 2 }}>
+        <div
+          className="flex flex-nowrap items-end"
+          style={{ gap: vars.space['3'], padding: `${vars.space['9']} ${vars.space['3']} 0 ${vars.space['9']}` }}
+        >
+          <span style={SUBCARD_TITLE}>绿卡会员日</span>
+          <div
+            className="flex shrink-0 items-center"
+            style={{
+              height: vars.size['16'],
+              borderRadius: vars.radius['3'],
+              padding: `0 ${vars.space['3']}`,
+              backgroundColor: vars.profileHeader.subcardTagBg,
+            }}
+          >
+            <span className="type-paragraph-11" style={{ color: vars.profileHeader.subcardTagColor }}>
+              低价爆品
+            </span>
+          </div>
+        </div>
+        <div className="flex" style={{ paddingTop: vars.space['3'] }}>
+          <div className="flex flex-1 flex-col items-center" style={{ gap: vars.space['2'] }}>
+            <SubcardProduct src={productLettuce} />
+            <div>
+              <span className="type-price-14" style={{ color: vars.color.member.default }}>5</span>
+              <span style={PRICE_UNIT}>折</span>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col items-center" style={{ gap: vars.space['2'] }}>
+            <SubcardProduct src={productEggs} />
+            <div>
+              <span style={PRICE_UNIT}>满</span>
+              <span className="type-price-14" style={{ color: vars.color.member.default }}>69</span>
+              <span style={PRICE_UNIT}>减</span>
+              <span className="type-price-14" style={{ color: vars.color.member.default }}>30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 子卡 2：免费领菜，flex 1（:338-353） */}
+      <div className="flex flex-col items-center overflow-hidden rounded-card" style={{ ...SUBCARD_BOX, flex: 1, paddingTop: vars.space['9'] }}>
+        <span style={{ ...SUBCARD_TITLE, marginBottom: vars.space['3'] }}>免费领菜</span>
+        <div style={{ marginBottom: vars.space['3'] }}>
+          <SubcardProduct src={productFreeVeg} />
+        </div>
+        <div className="flex items-baseline" style={{ gap: vars.space['3'] }}>
+          <span className="type-price-14" style={{ color: vars.color.member.default }}>¥0</span>
+          <span className="type-standard-11 text-tertiary line-through">¥9.8</span>
+        </div>
+      </div>
+
+      {/* 子卡 3：免配送费，底图拉伸铺满（:356-367） */}
+      <div className="relative overflow-hidden rounded-card" style={{ flex: 1, minWidth: 0, height: '100%' }}>
+        <img src={subcardDelivery} alt="" className="absolute inset-0 block h-full w-full object-fill" />
+        <span className="absolute inset-x-0 text-center" style={{ ...SUBCARD_TITLE, top: vars.space['9'] }}>
+          免配送费
+        </span>
+      </div>
+    </div>
+  )
+}
 
 export const profileHeaderBlock = defineBlock({
   ...profileHeaderDef,
   render: (props, ctx) => {
     const onAvatarPress = ctx.handler('avatarPress')
     const onSettingsPress = ctx.handler('settingsPress')
+    const onNotificationPress = ctx.handler('notificationPress')
     const onMemberCardPress = ctx.handler('memberCardPress')
 
-    const isBlackGold = props.memberType === 'black-gold'
-    const isGreenCard = props.memberType === 'green-card'
+    const actionIcon: React.CSSProperties = {
+      width: vars.profileHeader.actionIconSize,
+      height: vars.profileHeader.actionIconSize,
+      opacity: vars.profileHeader.actionIconOpacity,
+    }
 
     return (
-      <div className="flex flex-col bg-card overflow-hidden">
-        {/* 用户信息栏 */}
+      <div className="relative">
+        {/* 顶栏径向渐变背景层，高 290，覆盖到会员卡上部（:182-189）；在内容之下、不接收指针 */}
         <div
-          className="flex items-center justify-between"
-          style={{
-            paddingLeft: vars.space['9'],
-            paddingRight: vars.space['9'],
-            paddingTop: vars.space['12'],
-            paddingBottom: vars.space['10'],
-          }}
+          className="pointer-events-none absolute inset-x-0 top-0"
+          aria-hidden="true"
+          style={{ height: vars.profileHeader.bgHeight, background: GLOW_BACKGROUND }}
+        />
+
+        {/* 状态栏 59px，深色文字（:191-192） */}
+        <div className="relative">
+          <StatusBar theme="dark" />
+        </div>
+
+        {/* 头像行：上 8、左右 15、下 12，两端对齐（:195-199） */}
+        <div
+          className="relative flex items-center justify-between"
+          style={{ padding: `${vars.space['8']} ${vars.space['15']} ${vars.space['12']}` }}
         >
-          {/* 头像与昵称 */}
           <OptionalPressable
             aria-label={`${props.nickname} 个人资料`}
             onPress={onAvatarPress && (() => onAvatarPress({ nickname: props.nickname }))}
             className="flex items-center text-left"
-            style={{ gap: vars.space['8'] }}
+            style={{ gap: vars.space['9'] }}
           >
-            <img
-              src={props.avatar}
-              alt={props.nickname}
-              className="rounded-full object-cover shrink-0 block"
-              style={{
-                width: vars.size.avatar.md,
-                height: vars.size.avatar.md,
-              }}
-            />
-            <div className="flex flex-col" style={{ gap: vars.space['2'] }}>
-              <div className="flex items-center" style={{ gap: vars.space['4'] }}>
-                <span className="type-header-18 text-primary">{props.nickname}</span>
-                {isGreenCard && (
-                  <span
-                    className="type-standard-10 text-brand rounded-2"
-                    style={{
-                      backgroundColor: vars.color.bg.brandSubtle,
-                      paddingLeft: vars.space['4'],
-                      paddingRight: vars.space['4'],
-                      paddingTop: vars.space['1'],
-                      paddingBottom: vars.space['1'],
-                    }}
-                  >
-                    绿卡
-                  </span>
-                )}
-                {isBlackGold && (
-                  <span
-                    className="type-standard-10 rounded-2"
-                    style={{
-                      backgroundColor: vars.profileHeader.blackGoldTagBg,
-                      color: vars.profileHeader.blackGoldText,
-                      paddingLeft: vars.space['4'],
-                      paddingRight: vars.space['4'],
-                      paddingTop: vars.space['1'],
-                      paddingBottom: vars.space['1'],
-                    }}
-                  >
-                    黑金
-                  </span>
-                )}
-              </div>
-              {props.phone && (
-                <span className="type-standard-12 text-tertiary">{props.phone}</span>
-              )}
-            </div>
-          </OptionalPressable>
-
-          {/* 设置入口 */}
-          <OptionalPressable
-            onPress={onSettingsPress}
-            className="hit-area-min cursor-pointer bg-transparent p-0 text-secondary"
-            style={{ position: 'relative' }}
-            aria-label="设置"
-          >
-            <Icon name="Settings" size={24} />
-          </OptionalPressable>
-        </div>
-
-        {/* 会员权益引导卡片 */}
-        {props.memberTitle && (
-          <div
-            style={{
-              paddingLeft: vars.space['9'],
-              paddingRight: vars.space['9'],
-              paddingBottom: vars.space['8'],
-            }}
-          >
-            <OptionalPressable
-              onPress={onMemberCardPress && (() => onMemberCardPress({ memberType: props.memberType }))}
-              className="appearance-none rounded-card flex w-full items-center justify-between cursor-pointer text-left"
-              style={{
-                paddingLeft: vars.space['12'],
-                paddingRight: vars.space['12'],
-                paddingTop: vars.space['8'],
-                paddingBottom: vars.space['8'],
-                background: isBlackGold
-                  ? vars.profileHeader.blackGoldBg
-                  : undefined,
-                backgroundColor: isBlackGold
-                  ? undefined
-                  : isGreenCard
-                    ? vars.color.bg.brandSubtle
-                    : vars.color.bg.page,
-              }}
+            {/* 头像 48 + 右下性别角标 14（:203-208） */}
+            <span className="relative block shrink-0" style={{ width: vars.profileHeader.avatarSize, height: vars.profileHeader.avatarSize }}>
+              <img src={props.avatar} alt="" className="block h-full w-full rounded-full object-cover" />
+              <LayerImg src={GENDER_LAYER.src} inset={GENDER_LAYER.inset} />
+            </span>
+            {/* 昵称行 + 账号行，撑满 48 高，上下内边距 3（:211-224） */}
+            <span
+              className="flex flex-col justify-between"
+              style={{ height: vars.profileHeader.avatarSize, paddingTop: vars.space['3'], paddingBottom: vars.space['3'] }}
             >
-              <div className="flex flex-col" style={{ gap: vars.space['1'] }}>
-                <span
-                  className={
-                    isBlackGold
-                      ? 'type-header-14'
-                      : isGreenCard
-                        ? 'type-header-14 text-brand'
-                        : 'type-header-14 text-primary'
-                  }
-                  style={{
-                    color: isBlackGold ? vars.profileHeader.blackGoldText : undefined,
-                  }}
-                >
-                  {props.memberTitle}
-                </span>
-                {props.memberExpire && (
-                  <span
-                    className={
-                      isBlackGold
-                        ? 'type-standard-11'
-                        : isGreenCard
-                          ? 'type-standard-11 text-secondary'
-                          : 'type-standard-11 text-tertiary'
-                    }
-                    style={{
-                      color: isBlackGold ? vars.profileHeader.blackGoldText : undefined,
-                    }}
-                  >
-                    {props.memberExpire}
+              <span className="flex items-center" style={{ gap: vars.space['6'] }}>
+                <span className="type-header-18 text-primary whitespace-nowrap">{props.nickname}</span>
+                {props.memberYears && (
+                  <span className="relative block shrink-0">
+                    <img src={yearsBadgeBg} alt="" className="block" />
+                    <span
+                      className="absolute flex items-center justify-center whitespace-nowrap text-tertiary"
+                      style={{ inset: YEARS_TEXT_INSET, font: vars.profileHeader.yearsNumberText }}
+                    >
+                      {props.memberYears}
+                      <span style={{ font: vars.profileHeader.yearsUnitText }}>年</span>
+                    </span>
                   </span>
                 )}
-              </div>
+              </span>
+              {props.phone && (
+                <span className="flex items-center" style={{ gap: vars.space['3'] }}>
+                  <img src={accountIcon} alt="" className="block shrink-0" />
+                  <span className="type-standard-12 text-tertiary">{props.phone}</span>
+                </span>
+              )}
+            </span>
+          </OptionalPressable>
 
-              {props.memberActionText && (
-                <div
-                  className="rounded-full flex items-center justify-center"
-                  style={{
-                    height: vars.size['24'],
-                    paddingLeft: vars.space['8'],
-                    paddingRight: vars.space['8'],
-                    backgroundColor: isBlackGold
-                      ? vars.color.member.gold
-                      : isGreenCard
-                        ? vars.color.bg.brand
-                        : vars.color.bg.card,
-                  }}
-                >
-                  <span
-                    className={
-                      isBlackGold
-                        ? 'type-standard-11 text-primary'
-                        : isGreenCard
-                          ? 'type-standard-11 text-inverse'
-                          : 'type-standard-11 text-primary'
-                    }
-                  >
-                    {props.memberActionText}
-                  </span>
-                </div>
+          {/* 右：设置 22 + 通知 22（带角标），间距 15、底对齐（:228-244） */}
+          <div className="flex items-end" style={{ gap: vars.space['15'] }}>
+            <OptionalPressable onPress={onSettingsPress} aria-label="设置" className="hit-area-min relative block text-center">
+              <img src={settingsIcon} alt="" className="block" style={actionIcon} />
+            </OptionalPressable>
+            <OptionalPressable onPress={onNotificationPress} aria-label="通知" className="hit-area-min relative block text-center" style={{ marginTop: vars.space['3'] }}>
+              <img src={bellIcon} alt="" className="block" style={actionIcon} />
+              {props.badge != null && (
+                <span className="absolute top-0 flex" style={{ right: `calc(${vars.profileHeader.notificationBadgeOffset} * -1)` }}>
+                  <Badge
+                    type={props.badge.type ?? 'count'}
+                    size="large"
+                    bordered
+                    count={props.badge.count}
+                    max={props.badge.max}
+                    showZero={props.badge.showZero}
+                    text={props.badge.text}
+                  />
+                </span>
               )}
             </OptionalPressable>
           </div>
-        )}
+        </div>
+
+        {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（:248-265；ddds 卡片 overflow: hidden，这里的做法见下） */}
+        <div className="relative" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+          {/* 圆角裁切做在底图上，不在卡片上用 overflow-hidden：「立即开通」的 44px 纵向热区上沿要伸出卡片 2px（按钮上沿离卡片上沿 8px），
+              卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与 ddds 的 overflow: hidden 相同 */}
+          <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
+            <img src={memberCardBg} alt="" className="pointer-events-none absolute inset-0 block h-full w-full rounded-card object-fill" />
+
+            {/* 顶部信息行：top 5、left 5、right 9，间距 6（:267-289） */}
+            <div
+              className="absolute flex items-center"
+              style={{ top: vars.space['5'], left: vars.space['5'], right: vars.space['9'], gap: vars.space['6'] }}
+            >
+              <img src={greenCardLogo} alt="绿卡会员" className="block shrink-0" />
+              <span
+                className="flex-1 min-w-0 truncate"
+                style={{ font: vars.profileHeader.statusText, color: vars.profileHeader.statusColor }}
+              >
+                {props.memberStatus}
+              </span>
+              <OptionalPressable
+                onPress={onMemberCardPress}
+                className="hit-area-min-y relative inline-flex shrink-0 items-center text-center"
+                style={{
+                  height: vars.size['24'],
+                  borderRadius: vars.radius['15'],
+                  background: vars.profileHeader.actionBg,
+                  paddingLeft: vars.space['9'],
+                  paddingRight: vars.space['6'],
+                  gap: vars.space['2'],
+                  color: vars.profileHeader.actionColor,
+                }}
+              >
+                <span className="whitespace-nowrap" style={{ font: vars.profileHeader.actionText }}>
+                  {props.memberActionText}
+                </span>
+                <Icon name="Right 2" size={12} />
+              </OptionalPressable>
+            </div>
+
+            <MemberSubcards />
+          </div>
+
+          {/* 气泡：卡片右上方上移 13，在卡片之上（后渲染），不接收指针（:250-258） */}
+          {props.memberBubbleText && (
+            <div className="pointer-events-none absolute right-0" style={{ top: `calc(${vars.profileHeader.bubbleOffset} * -1)` }}>
+              <img src={speechBubble} alt="" className="block" />
+              <span className="type-header-10 text-inverse absolute inset-x-0 text-center" style={{ top: vars.space['2'] }}>
+                {props.memberBubbleText}
+              </span>
+            </div>
+          )}
+        </div>
       </div>
     )
   },

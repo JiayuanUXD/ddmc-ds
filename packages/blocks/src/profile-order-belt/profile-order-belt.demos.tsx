@@ -1,48 +1,31 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileOrderBeltBlock } from './index.js'
+
+// 接手 T9：入口图标用占位图（真实页面用 $asset content/assets/profile/order/ 下 ddds 的 Figma 导出素材）。
+const ITEMS = [
+  { key: 'unpaid', label: '待支付', image: placeholderImage('待支付', 24, 24) },
+  { key: 'unshipped', label: '待发货', image: placeholderImage('待发货', 24, 24), badge: { count: 5 } },
+  { key: 'unreviewed', label: '待评价', image: placeholderImage('待评价', 24, 24) },
+  { key: 'refund', label: '售后/退款', image: placeholderImage('售后', 24, 24) },
+  { key: 'all', label: '我的订单', image: placeholderImage('订单', 24, 24) },
+]
+const TRACKING = { image: placeholderImage('商品', 88, 88), status: '分拣中', text: '您的商品正在分拣打包，预计14:30-15:00送达' }
 
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '带角标常规态',
-    render: () => {
-      const ctx = demoBlockContext('profile-order-belt-demo-default')
-      return profileOrderBeltBlock.render(
-        {
-          title: '我的订单',
-          allOrdersText: '全部订单',
-          items: [
-            { key: 'unpaid', label: '待支付', icon: 'Credit card', badge: { count: 1 } },
-            { key: 'unshipped', label: '待发货', icon: 'Box 1' },
-            { key: 'unreceived', label: '待收货', icon: 'Delivery', badge: { count: 2 } },
-            { key: 'unreviewed', label: '待评价', icon: 'Comment' },
-            { key: 'refund', label: '退款/售后', icon: 'Call' },
-          ],
-        },
-        ctx,
-      )
-    },
+    label: '带角标与跟踪卡（ddds 我的.tsx）',
+    render: () => profileOrderBeltBlock.render({ items: ITEMS, tracking: TRACKING }, demoBlockContext('profile-order-belt-demo-default')),
   },
   {
     name: 'empty-badge',
-    label: '无未读角标',
-    render: () => {
-      const ctx = demoBlockContext('profile-order-belt-demo-empty')
-      return profileOrderBeltBlock.render(
-        {
-          title: '我的订单',
-          allOrdersText: '全部订单',
-          items: [
-            { key: 'unpaid', label: '待支付', icon: 'Credit card' },
-            { key: 'unshipped', label: '待发货', icon: 'Box 1' },
-            { key: 'unreceived', label: '待收货', icon: 'Delivery' },
-            { key: 'unreviewed', label: '待评价', icon: 'Comment' },
-            { key: 'refund', label: '退款/售后', icon: 'Call' },
-          ],
-        },
-        ctx,
-      )
-    },
+    label: '入口无角标',
+    render: () =>
+      profileOrderBeltBlock.render(
+        { items: ITEMS.map(({ badge: _badge, ...item }) => item), tracking: TRACKING },
+        demoBlockContext('profile-order-belt-demo-empty-badge'),
+      ),
   },
 ]

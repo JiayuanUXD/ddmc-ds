@@ -1,47 +1,340 @@
 {
   "profile-header": {
-    "black-gold-bg": {
+    "bg-height": {
+      "$type": "dimension",
+      "$value": "290px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏渐变区高度",
+          "provisional": true
+        }
+      },
+      "$description": "顶栏径向渐变背景层高度：ddds src/dev/pages/我的.tsx:183 height: 290（覆盖状态栏、头像行与会员卡上部）"
+    },
+    "bg-glow-width": {
+      "$type": "dimension",
+      "$value": "300px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏光晕宽",
+          "provisional": true
+        }
+      },
+      "$description": "顶栏两层径向渐变的椭圆宽：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)"
+    },
+    "bg-glow-height": {
+      "$type": "dimension",
+      "$value": "220px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·顶栏光晕高",
+          "provisional": true
+        }
+      },
+      "$description": "顶栏两层径向渐变的椭圆高：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)"
+    },
+    "bg-glow-pink": {
+      "$type": "color",
+      "$value": "#FFE4E9",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·右上粉色光晕",
+          "provisional": true
+        }
+      },
+      "$description": "顶栏右上角光晕起点色：ddds src/dev/pages/我的.tsx:186 rgba(255,228,233,1) 0%（at 100% 0%）"
+    },
+    "bg-glow-green": {
+      "$type": "color",
+      "$value": "#E1FCEC",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·左上绿色光晕",
+          "provisional": true
+        }
+      },
+      "$description": "顶栏左上角光晕起点色：ddds src/dev/pages/我的.tsx:187 rgba(225,252,236,1) 0%（at 0% 0%）"
+    },
+    "bg-glow-fade": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·光晕渐隐终点",
+          "provisional": true
+        }
+      },
+      "$description": "右上光晕 60% 处的终点色（透明白）：ddds src/dev/pages/我的.tsx:186 rgba(255,255,255,0) 60%；左上光晕的终点是不透明白（:187 rgba(255,255,255,1)，用 color.bg.card）"
+    },
+    "avatar-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·头像尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "头像宽高：ddds src/dev/pages/我的.tsx:205 width: 48, height: 48（昵称/账号列同高 :213 height: 48）；size.avatar.md 是 44，不能复用"
+    },
+    "action-icon-size": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·设置与通知图标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "右上设置、通知图标宽高：ddds src/dev/pages/我的.tsx:230 与 :233 width: 22, height: 22"
+    },
+    "action-icon-opacity": {
+      "$type": "number",
+      "$value": 0.9,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·设置与通知图标不透明度",
+          "provisional": true
+        }
+      },
+      "$description": "右上设置、通知图标不透明度：ddds src/dev/pages/我的.tsx:230 与 :233 opacity: 0.9"
+    },
+    "notification-badge-offset": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·通知角标右侧外移",
+          "provisional": true
+        }
+      },
+      "$description": "通知角标相对铃铛容器的右侧偏移：ddds src/dev/pages/我的.tsx:235 right: -7（楼层取负值）"
+    },
+    "bubble-offset": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员卡气泡上移",
+          "provisional": true
+        }
+      },
+      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移：ddds src/dev/pages/我的.tsx:251 top: -13（楼层取负值）"
+    },
+    "member-card-height": {
+      "$type": "dimension",
+      "$value": "180px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员卡高度",
+          "provisional": true
+        }
+      },
+      "$description": "会员卡主体高度：ddds src/dev/pages/我的.tsx:261 height: 180"
+    },
+    "status-color": {
+      "$type": "color",
+      "$value": "{color.member-gold.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员状态文字色",
+          "provisional": true
+        }
+      },
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色：ddds src/dev/pages/我的.tsx:274 color: '#FFE3A0'"
+    },
+    "status-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.17-39}",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员状态文字样式",
+          "provisional": true
+        }
+      },
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」字号字重：ddds src/dev/pages/我的.tsx:274 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
+    },
+    "action-bg": {
       "$type": "gradient",
       "$value": [
         {
-          "color": "#262320",
+          "color": "{color.member-gold.50}",
           "position": 0
         },
         {
-          "color": "#181614",
+          "color": "#F1CE7C",
           "position": 1
         }
       ],
       "$extensions": {
         "com.ddmc": {
-          "label": "个人中心·黑金卡背景渐变",
+          "label": "个人中心头部·立即开通按钮渐变",
           "provisional": true,
-          "angle": 135
+          "angle": 93
         }
       },
-      "$description": "「我的」页黑金会员卡深色背景渐变，来自 ddds 「我的」黑金卡视觉规范"
+      "$description": "会员卡「立即开通」按钮底：ddds src/dev/pages/我的.tsx:279 linear-gradient(93deg, rgb(255,236,190) 0%, rgb(241,206,124) 100%)"
     },
-    "black-gold-text": {
+    "action-color": {
       "$type": "color",
-      "$value": "{color.member-gold.200}",
+      "$value": "{color.rank-gold.900}",
       "$extensions": {
         "com.ddmc": {
-          "label": "个人中心·黑金卡金色文字",
+          "label": "个人中心头部·立即开通文字色",
           "provisional": true
         }
       },
-      "$description": "「我的」页黑金会员卡金色文案色，来自 ddds 「我的」黑金卡视觉规范"
+      "$description": "「立即开通」文字与箭头色：ddds src/dev/pages/我的.tsx:284 color: '#55331D'（箭头 :286 stroke 同色）"
     },
-    "black-gold-tag-bg": {
-      "$type": "color",
-      "$value": "#1E1C1A",
+    "action-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.17-39}",
+        "fontWeight": "{font.weight.medium}"
+      },
       "$extensions": {
         "com.ddmc": {
-          "label": "个人中心·黑金角标背景",
+          "label": "个人中心头部·立即开通文字样式",
           "provisional": true
         }
       },
-      "$description": "「我的」页黑金角标深黑背景色，来自 ddds 「我的」黑金卡视觉规范"
+      "$description": "「立即开通」字号字重：ddds src/dev/pages/我的.tsx:284 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
+    },
+    "subcards-top": {
+      "$type": "dimension",
+      "$value": "49px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡区上沿",
+          "provisional": true
+        }
+      },
+      "$description": "三张子卡容器相对会员卡上沿的位置：ddds src/dev/pages/我的.tsx:294 top: 49"
+    },
+    "subcard-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(254,255,228,0)",
+          "position": 0.82
+        },
+        {
+          "color": "rgba(205,255,207,0.8)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡底部绿色渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：ddds src/dev/pages/我的.tsx:300 与 :340 linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%), #fff"
+    },
+    "subcard-tag-bg": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·低价爆品标签底",
+          "provisional": true
+        }
+      },
+      "$description": "「低价爆品」标签底色：ddds src/dev/pages/我的.tsx:306 background: '#FFF4CB'"
+    },
+    "subcard-tag-color": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·低价爆品标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "「低价爆品」标签文字色：ddds src/dev/pages/我的.tsx:307 color: '#955931'"
+    },
+    "subcard-product-size": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡商品图尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "子卡商品图宽高：ddds src/dev/pages/我的.tsx:314 与 :346 width: 60, height: 60"
+    },
+    "subcard-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡标题文字样式",
+          "provisional": true
+        }
+      },
+      "$description": "「绿卡会员日」「免费领菜」「免配送费」子卡标题：ddds src/dev/pages/我的.tsx:305、:345、:364 fontSize: 14, fontWeight: 600；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）"
+    },
+    "subcard-price-unit": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·子卡价格说明字样式",
+          "provisional": true
+        }
+      },
+      "$description": "子卡价格里的「折」「满」「减」：ddds src/dev/pages/我的.tsx:319、:328、:330 fontSize: 13（常规字重）；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）"
+    },
+    "years-number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.16}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员年限数字样式",
+          "provisional": true
+        }
+      },
+      "$description": "会员年限角标数字「18」：ddds src/dev/pages/我的.tsx:130-131 DdmcSans、fontWeight 700、fontSize 11；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）"
+    },
+    "years-unit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·会员年限单位样式",
+          "provisional": true
+        }
+      },
+      "$description": "会员年限角标单位「年」：ddds src/dev/pages/我的.tsx:130、:132 DdmcSans、fontWeight 700、fontSize 10；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）"
     }
   }
 }

@@ -23,7 +23,7 @@ const REACCEPTANCE = 'docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.
 const T02_README = 'docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/README.md'
 
 /** packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS，逐条照抄（楼层、命中文本、放宽的轴或允许落在
- * 别处的探针数、原因）；note 是接手 T3 的注，origin 写「哪个接手任务新增的」（没有 origin 的是修复波代为登记的），两者都不是测试原文。
+ * 别处的探针数、原因）；note 是接手任务的注（注文自己写明是哪个任务，接手 T9 起不再固定写「接手 T3 注」），origin 写「哪个接手任务新增的」（没有 origin 的是修复波代为登记的），两者都不是测试原文。
  * 接手 T4：OrderActionBar 那条的原因按实情改写（T3 的注因此去掉，内容已写进原因）；探针遍历全部变体后新增 CheckoutAddressDelivery 一条。 */
 export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   block: string
@@ -75,8 +75,13 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   { block: 'CategoryView', match: '价格', axis: 'width', reason: '同上' },
   { block: 'HomeHeader', match: '收货地址', allowMisses: 1, reason: '定位栏与下方搜索栏只隔 space.9，热区下沿有 1 个探针落在搜索按钮上（§8.3）' },
   { block: 'HomeHeader', match: '消息', allowMisses: 3, reason: '消息图标贴在顶栏右上角，44px 热区有探针落在视口外（§8.4）' },
-  { block: 'ProfileHeader', match: '设置', allowMisses: 2, reason: '设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36' },
-  { block: 'ProfileOrderBelt', match: '全部订单', allowMisses: 1, reason: '「全部订单」右边紧挨 5 个订单状态入口，热区右下角被相邻目标抢走（§8.3）' },
+  {
+    block: 'ProfileHeader',
+    match: '设置',
+    allowMisses: 2,
+    reason: '设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）',
+    note: '接手 T9 按 ddds 重做「我的」页后按新布局改写原因（原因原文：设置图标贴着头像行的上沿，热区上沿落在同层容器上，有效命中盒 ≈ 44×36）；同时删除 ProfileOrderBelt「全部订单」一条——重做后没有这个目标',
+  },
   {
     block: 'CheckoutAddressDelivery',
     match: '选择收货地址',
@@ -111,7 +116,7 @@ const AXIS_ZH = { width: '宽可以不足 44px', height: '高可以不足 44px',
 function touchExceptionLine(e: (typeof TOUCH_TARGET_EXCEPTIONS)[number]): string {
   const target = e.match === '*' ? '全部目标' : `「${e.match}」`
   const allowance = [e.axis ? AXIS_ZH[e.axis] : '', e.allowMisses ? `允许 ${e.allowMisses} 个探针落在别的元素上` : ''].filter(Boolean).join('，')
-  return `${e.block} ${target}（${allowance}）：${e.reason}${e.note ? `〔接手 T3 注：${e.note}〕` : ''}${e.origin ? `〔${e.origin} 新增〕` : ''}`
+  return `${e.block} ${target}（${allowance}）：${e.reason}${e.note ? `〔注：${e.note}〕` : ''}${e.origin ? `〔${e.origin} 新增〕` : ''}`
 }
 
 /** 两个订单楼层：它们的例外由接手 T11 按 Figma 重做后重新评估（Q3） */
@@ -127,11 +132,12 @@ const nonOrderFixWaveBlockCount = [...fixWaveTouchBlocks].filter((b) => !ORDER_B
 
 /** 「我的」页没有设计来源的会员态与黑金卡取值（接手 T9 补全其它无来源状态） */
 const profileNoSourceDetail = [
-  '变体 black-gold「黑金会员」：packages/blocks/src/profile-header/profile-header.contract.ts:9（memberType 枚举）、:75（变体）；示例 profile-header.demos.tsx:46；实现 index.tsx:14 起按 isBlackGold 切换',
-  'profile-header.black-gold-bg：#262320 → #181614 渐变（packages/tokens/src/component/profile-header.json:3），描述写「来自 ddds 「我的」黑金卡视觉规范」（:22）',
-  'profile-header.black-gold-text：{color.member-gold.200}（同文件 :24），描述同上（:33）',
-  'profile-header.black-gold-tag-bg：#1E1C1A（同文件 :35），描述同上（:44）',
-].join('\n')
+  '已按 Q4 A 删除（设计负责人授权按推荐执行，接手 T9）：ddds src/dev/pages/我的.tsx 只有过期会员态（文件第 2 行注释），以下状态、变体与变量在 ddds 全仓库没有来源（grep -rn 黑金 ~/App/ddds/src 为空），一并删除：',
+  '变体 black-gold「黑金会员」（profile-header.contract.ts 原第 75 行起，示例 profile-header.demos.tsx 原第 46 行起，实现按 isBlackGold 切换）',
+  '变体 regular「普通用户开卡引导」（原契约 :62 起、示例原 :27 起）与页面状态 regular「非会员态」（content/pages/profile/page.json 原 states.regular，mock profile.headerRegular）',
+  '「有效绿卡」写法：原 default 变体「绿卡会员 · 尊享8大特权 / 2026-12-31 到期 / 立即续费」与页面 mock profile.header 同样的内容，连同参数 memberType（regular | green-card | black-gold）、memberTitle、memberExpire',
+  '设计变量 profile-header.black-gold-bg（#262320 → #181614 渐变）、profile-header.black-gold-text（{color.member-gold.200}）、profile-header.black-gold-tag-bg（#1E1C1A）：阶段 4–5 新增、provisional，删除前 grep 全仓库只有 ProfileHeader 自己用到',
+  '删除后 ProfileHeader 只剩 ddds 的过期会员态（契约 default 一个变体，没有状态开关），按 ddds 我的.tsx:179-370 还原；「我的」页的命名状态改为 ddds 能推出的「订单入口无角标」（我的.tsx:416 的角标条件）'].join('\n')
 
 export const PHASE_5: PendingItem[] = [
   // ── 设计负责人 2026-09-30 的决定 D-1…D-7 ──────────────────────────────────────────
@@ -233,8 +239,9 @@ export const PHASE_5: PendingItem[] = [
     kind: 'rule',
     title: `${touchBlockCount} 个楼层的触控热区例外（修复波代为登记${addedTouch.length > 0 ? `，接手任务增补 ${addedTouch.length} 条` : ''}）`,
     summary:
-      `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记了 ${fixWaveTouchBlocks.size} 个楼层、` +
-      `${fixWaveTouch.length} 条触控热区例外（D-3 要求逐条提请）；接手 T4 把其中 OrderActionBar 那条的原因按实情改写（原写「Figma 与 ddds 一致」不实）` +
+      `现状：阶段 4–5 修复波在 packages/blocks/test/browser/touch-targets.test.tsx 的 TOUCH_EXCEPTIONS 里代为登记的触控热区例外，现仍保留 ${fixWaveTouchBlocks.size} 个楼层、` +
+      `${fixWaveTouch.length} 条（D-3 要求逐条提请）；接手 T4 把其中 OrderActionBar 那条的原因按实情改写（原写「Figma 与 ddds 一致」不实）；` +
+      '接手 T9 按 ddds 我的.tsx 重做「我的」页后删除 ProfileOrderBelt「全部订单」一条（重做后没有这个目标），ProfileHeader「设置」一条按新布局改写原因' +
       (addedTouch.length > 0
         ? `；接手任务新增 ${addedTouch.length} 条（${addedTouch.map((e) => `${e.origin}：${e.block}「${e.match}」`).join('、')}；接手 T4 让触控探针遍历全部变体后才量到）`
         : '') +
@@ -255,12 +262,11 @@ export const PHASE_5: PendingItem[] = [
     kind: 'component',
     title: '「我的」页没有设计来源的会员态与黑金卡取值（Q4）',
     summary:
-      '现状：ProfileHeader 的 black-gold（黑金会员）变体与 3 个组件值 profile-header.black-gold-bg、profile-header.black-gold-text、' +
-      'profile-header.black-gold-tag-bg 在 ddds 全仓库查不到（grep -rn 黑金 ~/App/ddds/src 为空），变量描述却写「来自 ddds 「我的」黑金卡视觉规范」' +
-      '（复验收 C2、§4 严重-2）；ddds 我的.tsx 只有过期会员态（文件第 2 行注释「「我的」页面 — 过期会员态」）。逐项位置见 detail；' +
-      '接手 T9 补全其它没有设计来源的会员态。选项：A 删除无来源的变体、状态与变量；B 保留为 draft、取值标「无出处」；' +
-      'C 设计负责人给参考后按参考还原。建议：C；没有参考就 A。决定前的做法：保留；变量描述与 rules.md 写' +
-      '「无出处（待设计负责人确认，治理项 component.profileMemberStatesWithoutSource）」。',
+      '现状：已按 Q4 取 A 删除（设计负责人授权按推荐执行，接手 T9）——ProfileHeader 的 black-gold（黑金）与 regular（非会员）变体、「有效绿卡」写法与 memberType 开关、' +
+      '页面状态 regular（非会员态）、3 个组件值 profile-header.black-gold-bg、profile-header.black-gold-text、profile-header.black-gold-tag-bg；' +
+      '这些在 ddds 全仓库查不到（grep -rn 黑金 ~/App/ddds/src 为空），变量描述原写「来自 ddds 「我的」黑金卡视觉规范」（复验收 C2、§4 严重-2）；ddds 我的.tsx 只有过期会员态（文件第 2 行注释）。' +
+      '逐项见 detail。选项：A 删除无来源的变体、状态与变量；B 保留为 draft、取值标「无出处」；C 设计负责人给参考后按参考还原。建议：C；没有参考就 A。' +
+      '决定前的做法（已决定 A，作废）：保留；变量描述与 rules.md 写「无出处（待设计负责人确认，治理项 component.profileMemberStatesWithoutSource）」。',
     ref: 'packages/tokens/src/component/profile-header.json',
     detail: profileNoSourceDetail,
     digest: computeItemDigest({ detail: profileNoSourceDetail }),
