@@ -5,7 +5,7 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3 建立，接手 T9 按 ddds 重做后整段改写；只写仓库里能核实的内容）：
-- (a) API：符合。参数 `items[]`：`{ key, label, image, badge? }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19；`badge` 是 Badge 数据形状，CONVENTIONS §7）、`tracking?`：`{ image, status, text }`；事件 `orderStatusPress`（`{ key, label }`）、`trackingPress`（无载荷）。ddds 没有「我的订单 / 全部订单」标题行，原来的 `title`、`allOrdersText` 参数与 `allOrdersPress` 事件删除，第 5 个入口「我的订单」就是全部订单入口（接手 T9）；
+- (a) API：符合。参数 `items[]`：`{ key, label, image, badge? }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19；`badge` 是 Badge 数据形状，CONVENTIONS §7）、`tracking?`：`{ image, status, text }`；事件 `orderStatusPress`（`{ key, label }`）、`trackingPress`（无载荷）。ddds 没有「我的订单 / 全部订单」标题行，原来的 `title`、`allOrdersText` 参数与 `allOrdersPress` 事件删除，第 5 个入口「我的订单」就是全部订单入口（接手 T9，提交 `435a2af`）；
 - (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:181` 起 4 条（卡片与订单行内边距、40×40 图标容器与标签、角标位置与样式、订单跟踪卡），用例名写 ddds 行号；组件值 `profile-order-belt.*` 3 个，描述写 ddds 行号；真实页面图片接线 `packages/page/test/browser/profile-page.test.tsx:30`；
 - (c) 示例：契约变体 2 个（default、empty-badge），示例 2 个（`profile-order-belt.demos.tsx:18`、`:23`），一一对应。契约变体里的图片写真实页面所用素材的路径（与 ProductGallery 契约同一做法），示例用占位图；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:108`、`:109`（`orderStatusPress` `{ key: 'unshipped', label: '待发货' }`、`trackingPress`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；角标形状——`packages/blocks/test/blocks.test.tsx:923`、`:929`；真实页面——`packages/page/test/browser/profile-page.test.tsx:54`（跟踪卡跳转 order-detail）、`:65`（状态「订单入口无角标」）；

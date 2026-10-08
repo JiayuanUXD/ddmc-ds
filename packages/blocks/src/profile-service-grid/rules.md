@@ -5,7 +5,7 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3 建立，接手 T9 按 ddds 重做后整段改写；只写仓库里能核实的内容）：
-- (a) API：符合。参数 `items[]`：`{ id, label, image }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19）；事件 `itemPress`（`{ id, label }`）。ddds 没有「常用工具」标题，原 `title` 参数与 `subLabel`（「3张可用」）删除（接手 T9）；
+- (a) API：符合。参数 `items[]`：`{ id, label, image }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19）；事件 `itemPress`（`{ id, label }`）。ddds 没有「常用工具」标题，原 `title` 参数与 `subLabel`（「3张可用」）删除（接手 T9，提交 `435a2af`）；
 - (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/profile-blocks.test.tsx:262` 起 3 条（卡片内边距与圆角、两行各 5 项与行距 12、40×40 图标容器与文字宽 71），用例名写 ddds 行号；组件值 `profile-service-grid.icon-box-size`、`profile-service-grid.label-width`，描述写 ddds 行号；真实页面图片按素材原尺寸显示（收货地址 17.5×20.5）——`packages/page/test/browser/profile-page.test.tsx:30`；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`profile-service-grid.demos.tsx:22`）。契约变体里的图片写真实页面所用素材的路径（与 ProductGallery 契约同一做法），示例用占位图；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:112`（`itemPress` `{ id: 'address', label: '收货地址' }`），由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；
