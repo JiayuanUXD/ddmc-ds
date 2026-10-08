@@ -1,16 +1,17 @@
 # 交接状态（Claude Code → Antigravity）
 
 <!-- 机器可读区：每行「键: 值」，Antigravity 轮询时读这几行即可 -->
-STATUS: BLOCKED
+STATUS: READY
 HANDOFF_READY: false
 OWNER: Claude Code（设计负责人 2026-09-30 决定接手阶段 4–5 的全部后续工作；Antigravity 停止修改本仓库）
-UPDATED_AT: 2026-10-01 02:15 CST
+UPDATED_AT: 2026-10-09 00:09 CST
 PHASE3: 已关闭（最终评审 + 修复波 Track A–F + 统一复审通过）
-PHASE4: 复验收不通过（见 REACCEPTANCE_DOC）；报告 §7 的修复改由 Claude Code 执行
-PHASE5: 同上
-HEAD_AT_UPDATE: eb98340
+PHASE4: 接手修复完成，待设计负责人验收（见 TAKEOVER_DOC）
+PHASE5: 接手修复完成，待设计负责人验收（见 TAKEOVER_DOC）
+HEAD_AT_UPDATE: fedfbbe
 FIX_WAVE_DOC: docs/superpowers/reports/2026-09-29-phase4-5-fix-wave.md
 REACCEPTANCE_DOC: docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md
+TAKEOVER_DOC: docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md
 HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 <!-- 机器可读区结束 -->
 
@@ -24,6 +25,8 @@ HANDOFF_DOC: docs/handoff/2026-09-28-antigravity-handoff.md
 | `COMPLETED` | 全部阶段已通过最终复验收，门禁全绿 | 阶段目标达成，所有产物已合入 main 分支 |
 
 ## 进展记录（时间倒序）
+
+- 2026-10-09 00:09 CST：**阶段 4–5 接手修复完成，STATUS 由 `BLOCKED` 改为 `READY`（经设计负责人授权，由主会话在 T16 与全分支整体评审通过后应用），待设计负责人验收。** 验收记录 `docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md`。干净检出 `388aee8` 上 P1 全套门禁通过：g0–g9 exit 0；216 个测试文件 / 7,126 个用例，失败 0；7 个导出页 613–2212 KB（预算 2253 KB）；治理检查阶段 4、5 没有待确认项、各阶段无漂移；覆盖率 99.5%（1810/1819）。7 个导出页逐页、逐状态、逐个可交互元素点击记录失败 0（`t16-final/click-through.txt`）。C1 的 3 条 DeepSeek 真实生成已完成（`t15-llm/`）。之后合入 main（文档站跟进轮，合并提交 `fedfbbe`：第三方声明的 BOM 移植到 tools/third-party-notices，治理 phase-1 由 CLI 重新生成，tokens dist 重新生成），在合并结果上重跑：223 个测试文件 / 7,305 个用例全部通过，typecheck、lint:tokens、check:pages、docs:build 通过，7 页导出 ≤ 2215 KB，对照表 422 行 0 FAIL，治理 0–5 无漂移；HEAD_AT_UPDATE 取 `fedfbbe`。设计负责人的决定 D-1…D-7 与授权后由主会话决定的 Q1、Q3–Q10 见验收记录 §6；待设计负责人认可清单见验收记录 §8。
 
 - 2026-10-01 02:15 CST：接手 T4 完成（守卫补强与行为测试基建）：「事件全部未绑定时不渲染可交互控件」守卫与触控探针改为遍历全部变体，biz 加契约推导守卫；阶段 5 与订单楼层补「点击 → 事件载荷」与键盘用例，`tabChange` 有了点击、键盘与真实页面切换测试；加「只弹 toast」页面绑定守卫（待修名单随接手 T7/T9/T12/T13 缩短）与交接 §5.5 的卡片按钮守卫。STATUS 仍为 BLOCKED。
   补充：OrderActionBar「更多」热区扩到 44×44；触控例外的 OrderActionBar 一条改写原因、新增 CheckoutAddressDelivery 一条，治理项 `rules.touchTargetExceptions` 按设计负责人授权重新入账（阶段 5 没有待确认项）。AddToCartBar 回调、ProfileOrderBelt 与 PrimaryTemplate 的角标按 CONVENTIONS 改好，四个一级页的页面配置同步；10 张截图基准因按钮文字由居中改为靠左而更新（逐张说明见证据）。干净检出 `eb98340` 上 P1 全套门禁通过（187 个测试文件 / 6160 个用例，失败 0；覆盖率 99.5%，1810/1819）。证据在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/`。
