@@ -149,6 +149,14 @@ describe('CategoryView：点二级分类真的切换选中并过滤右侧列表'
     expect(screen.container.textContent).toContain('该分类下暂无商品')
   })
 
+  it('空态容器带 data-part="empty-state"（逐页点击脚本据此识别「空态内切换」），有商品时没有它', async () => {
+    const empty = categoryViewProps.parse({ subCategories: [{ id: 'empty', name: '刺身' }], subTags: [], products })
+    const emptyScreen = await render(<>{blocks.CategoryView!.render(empty, noHandlerCtx('category-view-5b'))}</>)
+    expect(emptyScreen.container.querySelector('[data-part="empty-state"]')?.textContent).toContain('该分类下暂无商品')
+    const full = await render(<>{blocks.CategoryView!.render(baseProps, noHandlerCtx('category-view-5c'))}</>)
+    expect(full.container.querySelector('[data-part="empty-state"]')).toBeNull()
+  })
+
   it('接了 subCategoryChange 回调时，切换会同时把载荷发出去（并且仍然是真切换）', async () => {
     const onSubCategoryChange = vi.fn()
     const ctx: BlockContext = {

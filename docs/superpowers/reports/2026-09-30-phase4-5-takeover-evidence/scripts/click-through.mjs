@@ -20,7 +20,8 @@
 //   状态自带打开的模态浮层时（如商详「看优惠」），浮层外的元素在可视区里就按中心点做真实鼠标点击（点到的是浮层面板或遮罩，记下结果），
 //   不在可视区（背后内容区锁定滚动）就不点；都归为「被模态浮层遮住」，不算失败——这些元素在没有浮层的状态里已逐个点过；
 //   单选组里已选中的那一项（tab/radio/option 已 selected/checked、aria-current、同组 aria-pressed=true）再点一次不变，归为「已选中项」，不算失败；
-//   「只有 toast、没有别的变化」「可聚焦/看起来可点却没有任何变化」「Tab 只换选中态、页面内容不变」（整体评审 I-1）判为 FAIL；
+//   「只有 toast、没有别的变化」「可聚焦/看起来可点却没有任何变化」「Tab 只换选中态、页面内容不变」（整体评审 I-1）判为 FAIL——
+//   唯一例外是点之前与之后楼层都处在自己标出的空态（data-part="empty-state"），单列为「空态内切换」；
 // - 点开浮层的元素，再对浮层里新出现的每个候选元素做同样的点击（重新加载 → 打开浮层 → 点击），一层；
 // - 每页每个状态另记：外部请求数、坏图数（<img> 解码失败）、页面错误数（pageerror + console.error）、键盘 Tab 一圈里手机框内获得焦点的元素
 //   有没有可见焦点环（与未聚焦时比较 outline/box-shadow/边框，含 ::before/::after 与父元素）。
@@ -175,7 +176,9 @@ const IN_PAGE = {
     const overlays = [...dev.querySelectorAll('[role=dialog], [data-ddmc-template]')]
       .filter((e, i, all) => (e.getAttribute('role') === 'dialog' || all.filter((x) => x.hasAttribute('data-ddmc-template')).indexOf(e) > 0) && e.getBoundingClientRect().height > 0)
       .map((e) => e.innerText.replace(/\s+/g, ' ').trim().slice(0, 80))
-    return { html: clone.outerHTML, regions, aria, forms, scroll, overlays: [...new Set(overlays)], toast, url: location.href }
+    // 楼层自己标出的空态（data-part="empty-state"，如分类页「该分类下暂无商品」）
+    const emptyState = !!dev.querySelector('[data-part="empty-state"]')
+    return { html: clone.outerHTML, regions, aria, forms, scroll, overlays: [...new Set(overlays)], toast, url: location.href, emptyState }
   },
   images: async () => {
     const imgs = [...document.querySelectorAll('[data-ddmc-device] img')]
@@ -236,7 +239,7 @@ function diff(before, after) {
   if (!changes.length && domChanged) changes.push('DOM 变化（文字与状态属性不变，如图标/样式切换）')
   const overlayOpened = after.overlays.filter((o) => !before.overlays.includes(o))
   const overlayClosed = before.overlays.filter((o) => !after.overlays.includes(o))
-  return { changes, overlayOpened, overlayClosed, toast: after.toast }
+  return { changes, overlayOpened, overlayClosed, toast: after.toast, emptyBoth: before.emptyState && after.emptyState }
 }
 
 function classify(item, d, clickNote) {
@@ -260,6 +263,10 @@ function classify(item, d, clickNote) {
   if (!cats.length && !d.toast && item.selectedBefore) return { cat: '已选中项（再次点击保持不变）', fail: null }
   // 整体评审 I-1：Tab（role=tab）点了只换选中态、页面内容没变（各楼层文字、表单、滚动、地址都不变，也没有跳转提示或浮层）——
   // 界面宣称「已经切过去了」，实际什么都没发生，与只弹 toast 同类，判失败（原来这种记录归为「状态变化」通过，一级页 TabBar 因此漏过）
+  // 例外：点之前与点之后楼层都处在自己标出的空态（data-part="empty-state"）——空态下切分类，内容如实保持为空，单列归类、不判失败
+  if (item.role === 'tab' && cats.length === 1 && cats[0] === '状态变化' && d.changes.every((c) => c.startsWith('状态属性') || c.startsWith('DOM 变化')) && d.emptyBoth) {
+    return { cat: '空态内切换（内容本来就空）', fail: null }
+  }
   if (item.role === 'tab' && cats.length === 1 && cats[0] === '状态变化' && d.changes.every((c) => c.startsWith('状态属性') || c.startsWith('DOM 变化'))) {
     return { cat: '只换选中态', fail: 'Tab 只换了选中态，页面内容没有变化，也没有跳转提示' }
   }

@@ -224,6 +224,8 @@ function CategoryViewBody({
             {/* 空态（D4「单页多状态」）：选中的二级分类下没有商品时给出明确提示，而不是留一片空白 */}
             {visibleProducts.length === 0 && (
               <div
+                // data-part="empty-state"：给逐页点击脚本识别「本来就是空态」用（整体评审修复波：空态下切分类，内容如实保持为空，不是假切换）
+                data-part="empty-state"
                 className="flex flex-col items-center justify-center type-standard-12 text-tertiary"
                 style={{ paddingTop: vars.space['30'], paddingBottom: vars.space['30'], gap: vars.space['4'] }}
               >
