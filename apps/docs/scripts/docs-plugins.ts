@@ -70,9 +70,14 @@ export function guidesMdxPlugins(): PluginOption[] {
     // `.md` 按普通 Markdown 编译（插件默认 format: 'detect'，按扩展名认），所以 figma-writeback.md 里的尖括号、花括号
     // 不会被当成 JSX 或表达式；`include` 限定在 docs/guides，别处的 .md（各组件的 rules.md 按 ?raw 读原文）不受影响。
     // remark-gfm：MDX 默认不带 GFM，没有它管道表格会变成一行行带竖线的文字（figma-writeback.md 与新指南里的表格都受影响，
-    // 实测），任务列表（figma-writeback.md 的验证清单）、删除线、裸网址也一并认。
+    // 实测），任务列表（figma-writeback.md 的验证清单）、删除线、裸网址也一并认。singleTilde: false（遗留 L38）：删除线只认 ~~双波浪线~~，
+    // 中文里「3~5 天」这样用单个波浪线写范围很常见，默认设置会把两个范围之间的文字划掉。
+    // .md 丢原始 HTML（遗留 L38，二选一里选了写明而不是接入）：.md 按普通 Markdown 编译，MDX 不认原始 HTML，<kbd>K</kbd> 这样的标签
+    // 被丢掉、只剩里面的文字（不是转义显示）；要 HTML 就把指南写成 .mdx 用 JSX。不接 rehype-raw 之类：现有 .md 指南（figma-writeback.md）
+    // 一个 HTML 标签也没有，接入要新增依赖并另做消毒（指南正文会进产物），得不偿失。apps/docs/README.md「写指南」一节同样写明；
+    // test/guides.test.ts 钉住这个行为，并检查现有 .md 指南里没有会被丢掉的标签。
     // rehypeHeadingIds：二、三级标题按标题文字写 id（锚点，跟进计划 F4）；rehypeScrollableTables：表格套一层横向滚动容器，见上面的说明。
-    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx'], remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds, rehypeScrollableTables] }) },
+    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx'], remarkPlugins: [[remarkGfm, { singleTilde: false }]], rehypePlugins: [rehypeHeadingIds, rehypeScrollableTables] }) },
     // MDX 编译出来的指南会 `import 'react/jsx-runtime'`，而 docs/guides 在仓库根，往上找不到 react（只有 apps/docs 装了它）：
     // 生产构建里 Rolldown 报「failed to resolve import "react/jsx-runtime"」；开发服务器与测试靠预打包的依赖按名字命中，
     // 所以一直没暴露。dedupe 让 react 一律从文档站自己的项目根解析。
