@@ -148,3 +148,7 @@
 
 `profile-header.*` 26 个（原 3 个黑金变量删除）、`profile-order-belt.*` 3 个、`profile-ad-row.*` 2 个、`profile-service-grid.*` 2 个，描述都写 ddds `src/dev/pages/我的.tsx:行` 与原始取值；四个组名加进 `packages/tokens/test/provenance.test.ts` 的 `CHECKED_GROUPS`。暂定变量数 748 → 778（+33 −3，`governance/seed-phase1.log`）。ddds 没写行高的 6 个文字样式按参考机型视口 Chromium 实测的 normal 行高取已有行高变量（12px→17，取 17.39，差 0.39；14px→20、13px→18、DdmcSans 11px→16、10px→14 相同），描述里写明。覆盖率不变：99.5%（1810/1819）。
 
+
+## 六、P1 门禁（干净检出，P2）
+
+被验证的提交 `9346c72`（主体 `435a2af` + rules.md 补提交号）。g0–g9 exit 0；g3 205 个测试文件、6541 条用例全部通过；g8 profile.html 1040 KB、home.html 2206 KB（余量 47 KB，比 T8 多 3 KB，JS 随楼层增多 +2 KB）；g10 没有「内容已经漂移」「尚未写入阶段」，阶段 5 没有待确认项；g11 99.5%（1810/1819，不变）；g12 为空；没有失败截图。原始输出与汇总见 `gates/`。
