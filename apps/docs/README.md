@@ -3,6 +3,11 @@
 叮咚设计系统文档站。版式照 HeroUI 文档站，颜色和字体用叮咚设计变量（`docs.*` 应用级变量，见
 `packages/tokens/src/app/docs.json`）。Vite + React 19 + React Router 8 + Tailwind 4，指南用 MDX 编译。
 
+文字层级（`docs.text.*`）的汉字比英文小一级（设计负责人 2026-09-30 决定，跟进计划 F3）：中文字号是原字号 × 14/16 取整（正文 16 → 14、一级标题
+28 → 25……，登记在 `docs.font.cjk-size.*`），英文、数字、代码不变，行高不变。实现是只覆盖汉字的字体别名，`@font-face` 由设计变量在构建期生成
+（`@ddmc-ds/tokens/docs-cjk-fonts.css`，`src/docs.css` 引入，说明见 `packages/tokens/README.md`）。只作用于 `docs.text.*`：组件预览、导出页面，以及
+文档站里直接用设计系统文字样式（`type-*` 工具类）的地方（设计变量页的变量行、覆盖率看板、图标库等）不受影响。
+
 ## 栏目
 
 顶部第二行的栏目标签由 `src/layout/sections.ts` 的数据决定：
