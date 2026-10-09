@@ -14,11 +14,11 @@ export const homeIndicatorContract = defineContract({
   props: z.object({
     mode: z.enum(MODES).optional().meta({
       label: '模式',
-      description: 'light=黑色横条（浅色页面，默认），dark=白色横条（深色页面）',
+      description: '不传=跟随页面主题（浅色页面黑条、暗黑模式白条）；light=固定黑色横条（浅色页面），dark=固定白色横条（深色页面），显式传的不随主题变',
     }),
   }),
   variants: [
-    { name: 'light', label: '浅色页面（黑色横条，默认）', props: { mode: 'light' } },
+    { name: 'light', label: '浅色页面（黑色横条）', props: { mode: 'light' } },
     { name: 'dark', label: '深色页面（白色横条）', props: { mode: 'dark' } },
   ],
 })

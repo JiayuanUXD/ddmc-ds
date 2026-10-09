@@ -28,6 +28,8 @@
 - 搜索区上下 `space.5`、左右 `space.9`（区高 42）；搜索条高 `size.32`、圆角 `vars.radius.full`、图标与文字间距 `space.6`，占位字 `type-standard-14 text-tertiary`（#808080）。
 - 一级分类名称 `category-header.label-text`（11/14/500）；「全部」`category-header.all-text`（12/14/500）。头部下内边距 `space.9`（间距层，透明、露出渐变）。
 - 零硬编码像素与字号，全部消费 `@ddmc-ds/tokens`。
+- 暗黑模式（组件暗黑模式 D3）：头部渐变是「背景图」，背景最上面多叠一层纯色压暗（`withImageDim`，`color.overlay.image-dim`：浅色全透明、像素不变，夜间 60% 黑）。
+  夜间稿分类页头部在渐变上叠的是 80% 黑，按对照表规则「背景图叠加60%的黑色」统一取 60%。
 
 ## 触控热区
 

@@ -23,6 +23,8 @@ const TOKENS_MANIFEST = 'packages/tokens/dist/tokens.json'
 const DARK_SPEC = 'Figma J8ggVhfJYKHceGctw21hOo 7256:28010'
 const DARK_FILE_KEY = 'J8ggVhfJYKHceGctw21hOo'
 const REF = 'packages/tokens/README.md'
+/** Icon 组件的 SVG 源文件目录（组件暗黑模式 D3：换成 currentColor 之后仍写死颜色的图标进 tokens.darkDerived） */
+const ICON_SVG_DIR = 'packages/ui/src/icon/svg'
 
 /**
  * 夜间取值的依据：对照表（spec）、夜间设计稿（design，D2 起：色板对比 7768:8135 与各业务页的夜间稿，只用于组件值）、
@@ -138,6 +140,64 @@ function overrideNotes(e: DarkSourceEntry): string {
   return spec + design
 }
 
+/**
+ * Icon 里换成 currentColor 之后仍写死、又看得见的颜色（组件暗黑模式 D3，主会话补充说明裁定 5）：Icon 组件只把 SVG 里的十六进制
+ * fill/stroke 换成 currentColor（packages/ui/src/icon/Icon.tsx 的 toCurrentColor），剩下的具名颜色夜间不会跟着变。
+ * 不算的两种：<mask> 里定义遮罩形状用的颜色（不画出来），只有填充、围不出面积的线段（M x y V/H n Z，画不出像素）。
+ * 与 packages/ui/test/icon-dark.test.tsx 的扫描是同一个判断，两边结论一致（那边钉住名单）。
+ */
+export interface FixedColorIcon {
+  name: string
+  sizes: string[]
+  /** 「颜色（填充 / 描边）」 */
+  colors: string[]
+}
+
+export function iconsWithFixedColors(root: string = REPO_ROOT): FixedColorIcon[] {
+  const dir = join(root, ICON_SVG_DIR)
+  if (!existsSync(dir)) return []
+  const stripMasks = (svg: string): string => {
+    let out = svg
+    for (;;) {
+      const next = out.replace(/<mask\b[^>]*>(?:(?!<mask\b)[\s\S])*?<\/mask>/g, '')
+      if (next === out) return out
+      out = next
+    }
+  }
+  const byName = new Map<string, { sizes: string[]; colors: Set<string> }>()
+  for (const name of readdirSync(dir).sort()) {
+    const sub = join(dir, name)
+    if (!existsSync(sub)) continue
+    for (const file of readdirSync(sub).filter((f) => f.endsWith('.svg')).sort((a, b) => parseInt(a, 10) - parseInt(b, 10))) {
+      const svg = stripMasks(readFileSync(join(sub, file), 'utf8').replace(/(fill|stroke)="#[0-9A-Fa-f]{3,8}"/g, '$1="currentColor"'))
+      const colors = new Set<string>()
+      for (const m of svg.matchAll(/<(\w+)\b([^>]*)>/g)) {
+        const [, tag, attrs] = m
+        for (const a of attrs!.matchAll(/\b(fill|stroke)="([^"]+)"/g)) {
+          const [, prop, value] = a
+          if (value === 'none' || value === 'currentColor' || value!.startsWith('url(')) continue
+          const d = /\bd="([^"]*)"/.exec(attrs!)?.[1]?.trim()
+          if (prop === 'fill' && tag === 'path' && d !== undefined && /^M\s*[-\d.]+[\s,]+[-\d.]+\s*[HV]\s*[-\d.]+\s*Z?$/i.test(d)) continue
+          colors.add(`${value}（${prop === 'fill' ? '填充' : '描边'}）`)
+        }
+      }
+      if (colors.size === 0) continue
+      const entry = byName.get(name) ?? { sizes: [], colors: new Set<string>() }
+      entry.sizes.push(file.replace(/\.svg$/, ''))
+      for (const c of colors) entry.colors.add(c)
+      byName.set(name, entry)
+    }
+  }
+  return [...byName].map(([name, e]) => ({ name, sizes: e.sizes, colors: [...e.colors].sort() })).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+}
+
+/** 写死颜色的图标的处理理由（按图标名）；扫出来却不在这里的，理由写「待核对」——以后新增图标时会在 detail 里显出来 */
+const FIXED_COLOR_ICON_REASONS: Record<string, string> = {
+  'like-filled':
+    `大拇指中间那道白色描边是图标自带的分隔线；Figma ${DARK_FILE_KEY} 里没有这个图标的夜间版（商详评价区点赞后的图标 3210:6822 是橙色渐变、中间一道镂空，不是白线），组件里也没有用到它，保留原样，等设计负责人定（放在深色底上白线很显眼）`,
+  'Dislike-filled': '与 like-filled 同一个图形的倒置版本，同样保留原样，等设计负责人定',
+}
+
 function manifestOf(root: string): Map<string, TokenEntry> {
   return new Map(loadTokenManifest(join(root, TOKENS_MANIFEST)).tokens.map((t) => [t.path, t]))
 }
@@ -190,7 +250,8 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
       '其中 D1 的 #F9F9F9、#515151、#1F1F1F、#0C0C0C 与 D2 的 #272727、#5E4D25、#5A4C28 与已有原始色色差小于自动合并阈值 2（D2 登记 #272727 之后，D1 的 #2D2D2D 与它的色差也小于 2），也按原值登记、不复用——对照表与夜间设计稿都是设计稿明确指定的取值，自动合并只适用于普查里的浅色近似值（主会话 2026-10-09 裁定）；' +
       `白天取值在对照表里有的 ${spec.length} 个设计变量（语义颜色 ${specSemantic}、组件值 ${spec.length - specSemantic}）按对照表原值取夜间值（semantic/color.dark.json 与 component/<组件>.dark.json；tokens.css 输出 [data-theme="dark"] 与跟随系统两块），页面底、卡片底、主要文字分别是 #0C0C0C、#1F1F1F、#F9F9F9；` +
       `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）。` +
-      `取舍顺序是「对照表与规则 → 对照表外的看夜间稿 → 推不出」，夜间稿与对照表不一致的写成反向证据：${entries.filter((e) => e.designOverride && e.basis === 'spec').map((e) => e.path).join('、')} 按对照表取 #735520，夜间稿里 4 处深金标签的描边都是 #7B5A1F（与色板对比 gold (yyy) 一致，色差 ΔE2000 2.38），请设计负责人定。全部标暂定。` +
+      `取舍顺序是「对照表与规则 → 对照表外的看夜间稿 → 推不出」，夜间稿与对照表不一致的写成反向证据：${entries.filter((e) => e.basis === 'spec' && e.designOverride?.endsWith('#7B5A1F')).map((e) => e.path).join('、')} 按对照表取 #735520，夜间稿里 4 处深金标签的描边都是 #7B5A1F（与色板对比 gold (yyy) 一致，色差 ΔE2000 2.38），请设计负责人定；` +
+      `${entries.filter((e) => e.basis === 'spec' && e.designOverride?.endsWith('#F9F9F9')).map((e) => e.path).join('、')}（D3：横条不传 mode 时跟随页面主题）按对照表 #000000 → #FFFFFF 取白条，夜间稿里的横条是 #F9F9F9（与主要文字的夜间值相同），也请设计负责人定。全部标暂定。` +
       '选项：A. 认可现状；B. 调整新档位的命名（如 blue.900 #146498 与 blue.800 明度几乎相同）或个别取值。建议：A，取值与设计稿逐值一致，档位按明度插入、与已有色阶的命名方式一致。' +
       '决定前的做法：按现状实现组件的暗色（D2–D5），取值都经设计变量，改选项只改设计变量、不改组件代码。完整清单见 detail。',
     ref: REF,
@@ -214,7 +275,10 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
   const lowContrast = unresolved.filter((e) => isComponent(e) && e.description.includes('低于 3:1'))
   const line = (tag: string) => (e: DarkSourceEntry) =>
     `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}${overrideNotes(e)}；理由：${e.description}`
-  const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出'))].join('\n')
+  const icons = iconsWithFixedColors(root)
+  const iconLine = (i: FixedColorIcon) =>
+    `[写死颜色的图标] Icon ${i.name}（${i.sizes.join('、')}）：换成 currentColor 之后仍写死了 ${i.colors.join('、')}，夜间不跟着变；理由：${FIXED_COLOR_ICON_REASONS[i.name] ?? '待核对'}`
+  const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出')), ...icons.map(iconLine)].join('\n')
   return {
     id: 'tokens.darkDerived',
     phase: 6,
@@ -239,6 +303,8 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       '——TOP 字样白天也低于 3:1；会员券主色要拆成面额文字与按钮文字两个组件值（D4）；字母键底跟着卡片底变深，键盘要么整套保持浅色、要么出深色键盘稿。' +
       '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D；' +
       '另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；' +
+      `夜间整屏蒙层与背景图压暗（D3）：color.overlay.night-dim、color.overlay.image-dim 白天全透明，夜间按对照表的规则取黑色 16%、60%，夜间稿各处背景的压暗并不统一（54%–80%），统一按规则取 60%。` +
+      `Icon 里写死颜色的图标 ${icons.length} 个（D3：单色图标都换成了 currentColor，夜间跟着颜色变；这几个换完仍写死了颜色，Figma 里没有夜间版，保留原样）：${icons.map((i) => i.name).join('、')}。` +
       '推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
       '会员深绿与会员金两个渐变保留浅色取值；组件值推不出的（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
       '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +

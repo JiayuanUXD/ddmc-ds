@@ -23,6 +23,13 @@
 ## 事件
 - `tabChange`: 底部 Tab 切换事件，载荷为 `{ key: string, page: string }`；点当前已选中的 Tab 不发。页面绑定写 `set activeTab = $event.key` + `navigate { "$event": "page" }`——只切选中态、页面内容不变是假跳页（整体评审 I-1），导出页如实提示「将跳转到 <页>」。
 
+## 暗黑模式（组件暗黑模式 D3）
+
+- 整屏 16% 黑蒙层由页面骨架统一加（设计负责人 2026-10-09）：根节点最后放 `NightDim`（`@ddmc-ds/ui`）。在 `DeviceProvider` 里（页面渲染器）由设备容器
+  统一画一层（`z.night-dim`，盖住状态栏到横条、半屏面板与轻提示之上）；示例单独渲染时就地画在根节点里。不接收指针、`aria-hidden`，浅色下不渲染。
+- 首页头图是「背景图」：头图与黑色渐变遮罩之上再叠一层 `ImageDim`（`color.overlay.image-dim`，夜间 60% 黑，对照表规则「背景图叠加60%的黑色」），浅色下不渲染。
+- 状态栏 `statusBarTheme` 默认 `dark`（深色字）取 `color.text.primary`，暗黑模式下自动变浅色字；底部导航自带的横条不传 `mode`，跟随页面主题。
+
 ## 视觉与实现对照
 - 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），渲染原始多层切图与选中渐变底色效果。
 - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。

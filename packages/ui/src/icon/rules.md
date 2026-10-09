@@ -29,6 +29,19 @@
 
 **只有十六进制颜色会被替换为 `currentColor`**：`Icon` 组件加载 SVG 时只把 `fill="#xxx"`/`stroke="#xxx"` 这类十六进制颜色替换成 `currentColor`（`toCurrentColor`，按正则匹配），不处理具名颜色（如 `fill="white"`、`stroke="white"`）。这是有意为之，不是遗漏：`like`/`Dislike`/`like-filled`/`Dislike-filled` 等图标内部用 `white` 画高光/镂空细节（图标自身设计的一部分，不随外部 `className` 变色），如果连具名颜色也换成 `currentColor`，这些高光会被外部颜色覆盖掉，破坏图标本身的视觉设计。新增图标时如果源文件里出现具名颜色，先确认它是不是这类"图标自带的固定细节"，是的话保留原样，不需要改成十六进制再指望它被替换。
 
+## 暗黑模式
+
+单色图标走 `currentColor`，颜色来自 `icon-*`/`text-*` 工具类背后的语义颜色，暗黑模式下跟着变（例如 `icon-primary` 夜间是 `#F9F9F9`，
+与夜间稿里图标的描边同色），不需要另做夜间版（组件暗黑模式 D3）。
+
+换成 `currentColor` 之后仍写死、又看得见的颜色，夜间不会跟着变。全部 207 个图标、4 个尺寸里只有两处（`test/icon-dark.test.tsx` 逐个扫描、钉住名单）：
+
+| 图标 | 写死的颜色 | 处理 |
+|---|---|---|
+| `like-filled`、`Dislike-filled`（12/16/24/32） | 大拇指中间那道 `white` 描边 | Figma 暗黑模式文件里没有这两个图标的夜间版；组件里没有用到它们。保留原样，列进治理项 `tokens.darkDerived` 等设计负责人定（用在深色底上时白线会很显眼，用在浅色字的 `icon-primary` 上时白线几乎看不出） |
+
+不算在内的两种：`<mask>` 里定义遮罩形状用的 `white`（只决定遮罩范围，不画出来）；`like`、`Dislike` 里只有填充、围不出面积的那段 `white` 线段（画不出任何像素）。
+
 ## 尺寸怎么选
 
 | 使用场景 | size |

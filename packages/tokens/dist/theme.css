@@ -190,6 +190,15 @@
 @utility border-member-text {
   border-color: var(--color-member-text);
 }
+@utility text-overlay-image-dim {
+  color: var(--color-overlay-image-dim);
+}
+@utility bg-overlay-image-dim {
+  background-color: var(--color-overlay-image-dim);
+}
+@utility border-overlay-image-dim {
+  border-color: var(--color-overlay-image-dim);
+}
 @utility text-overlay-mask {
   color: var(--color-overlay-mask);
 }
@@ -198,6 +207,15 @@
 }
 @utility border-overlay-mask {
   border-color: var(--color-overlay-mask);
+}
+@utility text-overlay-night-dim {
+  color: var(--color-overlay-night-dim);
+}
+@utility bg-overlay-night-dim {
+  background-color: var(--color-overlay-night-dim);
+}
+@utility border-overlay-night-dim {
+  border-color: var(--color-overlay-night-dim);
 }
 @utility text-price {
   color: var(--color-price-default);
@@ -467,6 +485,9 @@
 }
 @utility z-image-viewer {
   z-index: var(--z-image-viewer);
+}
+@utility z-night-dim {
+  z-index: var(--z-night-dim);
 }
 @utility z-overlay {
   z-index: var(--z-overlay);

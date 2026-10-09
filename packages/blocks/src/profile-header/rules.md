@@ -35,6 +35,9 @@
 ## 3. 设计变量
 - 组件值 `profile-header.*`（`packages/tokens/src/component/profile-header.json`）：顶栏渐变区高与光晕色、头像尺寸、设置/通知图标尺寸与不透明度、通知角标偏移、会员卡高、气泡偏移、状态文字、按钮渐变与文字、子卡位置/渐变/标签/商品图尺寸、子卡标题与价格说明字、会员年限文字。
 - 复用：`space.*`、`radius.card`/`radius.15`/`radius.3`、`size.16`/`size.24`、`color.text.*`、`color.member.default`（`#218F47`，子卡价格）、`color.bg.page`（商品图灰底，设计稿 `#f5f5f5`）、`text.header.18`、`text.standard.12`、`text.price.14`、`text.paragraph.11`、`text.header.10`。
+- 暗黑模式（组件暗黑模式 D3）：顶栏光晕、会员卡底图、「免配送费」子卡底图是「背景图」，叠 `color.overlay.image-dim`（浅色全透明或不渲染，夜间 60% 黑）——
+  光晕用 `withImageDim`（背景最上面多一层纯色），两张底图后面各放一个 `ImageDim`（在底图之上、卡片内容之下）。「我的」页没有夜间稿，
+  按对照表规则「背景图叠加60%的黑色」取；同类的购物车页头光晕在夜间稿里叠的是 54% 黑。子卡 1、2 的底（卡片底 + 底部浅绿光晕）不是背景图，不叠。
 
 ## 触控热区
 设置、通知都用 `hit-area-min`。两个 22px 图标只隔 15，中心距 37，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（CONVENTIONS §8.3，登记在 `touch-targets.test.tsx` 与治理项 `rules.touchTargetExceptions`）。「立即开通」用 `hit-area-min-y`，探针全部命中。

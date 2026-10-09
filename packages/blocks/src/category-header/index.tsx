@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, withImageDim } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { categoryHeaderDef } from './category-header.contract.js'
 
@@ -15,7 +15,8 @@ export const categoryHeaderBlock = defineBlock({
       <div
         className="shrink-0 flex flex-col relative overflow-hidden"
         style={{
-          background: vars.categoryHeader.bgGradient,
+          // 组件暗黑模式 D3：头部渐变是「背景图」（夜间稿分类页头部在渐变上叠了黑色），暗黑模式下叠 60% 黑，浅色下这一层全透明、像素不变
+          background: withImageDim(vars.categoryHeader.bgGradient),
           paddingTop: vars.statusBar.height,
           // 头部与内容之间留 9（透明间距层、露出渐变）
           paddingBottom: vars.space['9'],

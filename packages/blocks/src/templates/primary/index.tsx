@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { StatusBar, TabBar, useDeviceScrollLocked } from '@ddmc-ds/ui'
+import { ImageDim, NightDim, StatusBar, TabBar, useDeviceScrollLocked } from '@ddmc-ds/ui'
 import type { TabBarItemData } from '@ddmc-ds/ui'
 import { defineTemplate } from '../../define.js'
 import { primaryDef } from './primary.contract.js'
@@ -24,6 +24,8 @@ function ContentArea({ scrollable, children }: { scrollable: boolean; children?:
  * 首页头图（接手 T8，复验收重要-8、§3 C2；Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）：头图层绝对定位在内容最上方
  * （`absolute inset-x-0 top-0`，图片 + 黑色渐变遮罩，不接收指针），插槽内容用 `relative` 包住——后出现的定位元素画在上面，
  * 所以所有楼层都在头图之上，不需要负 z-index；整个外层在可滚动内容区里，头图随内容一起滚动。
+ * 组件暗黑模式 D3：头图是「背景图」，暗黑模式下在头图与遮罩之上再叠一层 60% 黑（ImageDim，对照表规则「背景图叠加60%的黑色」，
+ * 首页夜间帧「背景图」上的蒙版同为 60%），浅色下不渲染。
  */
 function HeroLayer({ image, scrollable, children }: { image: string; scrollable: boolean; children?: ReactNode }) {
   const fill = scrollable ? '' : ' flex flex-1 flex-col min-h-0'
@@ -32,6 +34,7 @@ function HeroLayer({ image, scrollable, children }: { image: string; scrollable:
       <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true" style={{ height: vars.primaryTemplate.heroHeight }}>
         <img src={image} alt="" className="block h-full w-full object-cover" style={{ objectPosition: 'center top' }} />
         <div className="absolute inset-0" style={{ background: vars.primaryTemplate.heroMask }} />
+        <ImageDim />
       </div>
       <div className={`relative${fill}`}>{children}</div>
     </div>
@@ -110,6 +113,8 @@ export const primaryTemplate = defineTemplate({
             />
           </div>
         )}
+        {/* 组件暗黑模式 D3：整屏 16% 黑蒙层由页面骨架统一加（放在最后，盖住状态栏到横条）；在 DeviceProvider 里由设备容器统一画一层，浅色下不渲染 */}
+        <NightDim />
       </div>
     )
   },

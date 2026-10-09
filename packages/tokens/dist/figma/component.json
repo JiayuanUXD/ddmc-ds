@@ -1276,6 +1276,22 @@
     }
   },
   "home-indicator": {
+    "bar-color": {
+      "$type": "color",
+      "$value": "{home-indicator.bar-color-light}",
+      "$description": "HomeIndicator 不传 mode 时的横条颜色（组件暗黑模式 D3）：跟随页面主题——浅色页面是 home-indicator.bar-color-light 的黑条，暗黑模式是 home-indicator.bar-color-dark 的白条，由 tokens.css 的主题块切换、不读 JS；显式传 mode 时仍用那两个固定颜色（页面主动指定）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "横条·跟随页面主题的横条颜色",
+          "provisional": true,
+          "figmaPath": "home-indicator/bar-color",
+          "modes": {
+            "light": "#000000",
+            "dark": "#FFFFFF"
+          }
+        }
+      }
+    },
     "bar-color-dark": {
       "$type": "color",
       "$value": "{color.white.1000}",

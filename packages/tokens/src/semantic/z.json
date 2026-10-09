@@ -87,6 +87,17 @@
         }
       },
       "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
+    },
+    "night-dim": {
+      "$type": "number",
+      "$value": 400,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "层级·夜间整屏蒙层",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D3：整屏夜间蒙层（color.overlay.night-dim）的层级，比轻提示（z.toast）还高——夜间稿里「全局遮罩」是屏帧最上面的图层，盖住半屏面板与它的遮罩（Figma J8ggVhfJYKHceGctw21hOo 2102:33254 里全局遮罩 2102:33468 在底部弹框 2102:33453 与遮罩 2102:33452 之上）。蒙层不接收指针、不进无障碍树，盖在最上层也不挡操作；取值 400 只要求高于现有层级，与组件内联的 z-index 无对应关系，同 z.base 等既有变量的说明"
     }
   }
 }

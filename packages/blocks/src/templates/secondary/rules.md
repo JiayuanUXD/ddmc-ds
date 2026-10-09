@@ -53,6 +53,13 @@ Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 - 标题栏高度：帧里标题行 44，NavBar 保持 42（Q10 取 A，设计负责人授权按推荐执行，治理项 `rules.navBarHeightConflict`）：头部 59 + 42 = 101，比帧（103）少 2，下面的楼层整体比帧高 2。
 - 页面用法（提单页）：`{ "header": "immersive", "title": "确认订单", "titleSize": "large", "headerBackdrop": true }`。
 
+## 暗黑模式（组件暗黑模式 D3）
+
+- 整屏 16% 黑蒙层：根节点最后放 `NightDim`，做法与一级页骨架相同（设备容器统一画一层，示例单独渲染时就地画），浅色下不渲染。
+- 渐变页头是「背景图」：`header-backdrop` 的渐变上再叠一层纯色压暗（`withImageDim`，`color.overlay.image-dim`：浅色全透明、夜间 60% 黑），不加元素、不改层叠。
+  渐变本身的夜间取值是品牌绿 → 夜间页面底（D2 改引用语义颜色），夜间稿提单页渐变页头上叠的是 54% 黑，按对照表规则统一取 60%。
+- 标准页头的状态栏（深色字）暗黑模式下自动变浅色字；沉浸式与渐变页头的白色状态栏两种模式都是白色。横条不传 `mode`，跟随页面主题。
+
 ## 决策：`content` 插槽响应设备容器的滚动锁定信号（Track C，ddmc-ds fix-wave.md）
 
 `content` 插槽（`.overflow-x-hidden.overflow-y-auto`）是这个骨架自己的独立滚动上下文。`@ddmc-ds/ui`

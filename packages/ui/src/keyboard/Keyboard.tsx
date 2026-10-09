@@ -80,7 +80,8 @@ function FnKey({ label, icon, wide = false, grow = false }: { label?: string; ic
  *
  * 底部内置 `<HomeIndicator mode="light">`（对应设计稿键盘底部的黑色横条，
  * `home-indicator/rules.md`"常见误用"一节已经预留了这条迁移说明），调用方不需要、也不应该在
- * `Keyboard` 外面再叠加一个 `<HomeIndicator>`。
+ * `Keyboard` 外面再叠加一个 `<HomeIndicator>`。显式传 `mode="light"`：键盘是浅色系统键盘（暗黑模式下也保持浅色，
+ * 见 packages/tokens 的 keyboard.* 夜间取值说明），横条跟着键盘固定黑色，不随页面主题变（组件暗黑模式 D3）。
  */
 export function Keyboard({ mode = 'upper', ariaLabel = DEFAULT_ARIA_LABEL, className }: KeyboardProps) {
   const isUpper = mode === 'upper'

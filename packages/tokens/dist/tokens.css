@@ -88,7 +88,9 @@
   --color-member-pressed: #006600;
   --color-member-subtle: #EFF7F2;
   --color-member-text: #006600;
+  --color-overlay-image-dim: rgba(0,0,0,0);
   --color-overlay-mask: rgba(0,0,0,0.5);
+  --color-overlay-night-dim: rgba(0,0,0,0);
   --color-price-default: #FF3133;
   --color-price-member: #218F47;
   --color-status-error: #FF3133;
@@ -265,6 +267,7 @@
   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%);
   --gradient-promo-yellow: linear-gradient(90deg, #FFC745 0%, #FFB51C 100%);
   --home-hero-info-spec-chip-text: 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --home-indicator-bar-color: #000000;
   --home-indicator-bar-color-dark: #FFFFFF;
   --home-indicator-bar-color-light: #000000;
   --home-indicator-bar-width: 134px;
@@ -777,6 +780,7 @@
   --z-dialog: 250;
   --z-dropdown: 50;
   --z-image-viewer: 260;
+  --z-night-dim: 400;
   --z-overlay: 100;
   --z-sheet: 200;
   --z-sticky: 10;
@@ -830,6 +834,8 @@
   --color-icon-secondary: #999999;
   --color-icon-tertiary: #999999;
   --color-member-subtle: #16301F;
+  --color-overlay-image-dim: rgba(0,0,0,0.6);
+  --color-overlay-night-dim: rgba(0,0,0,0.16);
   --color-status-error-border: #812425;
   --color-status-error-subtle: #352020;
   --color-status-info-border: #146498;
@@ -852,6 +858,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
   --dingdong-features-tile-text-color: #F9F9F9;
   --faq-card-bg: #272727;
+  --home-indicator-bar-color: #FFFFFF;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
   --icon-grid-card-bg: #1F1F1F;
   --icon-grid-label-color-small: #F9F9F9;
@@ -946,6 +953,8 @@
     --color-icon-secondary: #999999;
     --color-icon-tertiary: #999999;
     --color-member-subtle: #16301F;
+    --color-overlay-image-dim: rgba(0,0,0,0.6);
+    --color-overlay-night-dim: rgba(0,0,0,0.16);
     --color-status-error-border: #812425;
     --color-status-error-subtle: #352020;
     --color-status-info-border: #146498;
@@ -968,6 +977,7 @@
     --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
     --dingdong-features-tile-text-color: #F9F9F9;
     --faq-card-bg: #272727;
+    --home-indicator-bar-color: #FFFFFF;
     --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
     --icon-grid-card-bg: #1F1F1F;
     --icon-grid-label-color-small: #F9F9F9;
@@ -1062,6 +1072,8 @@
   --color-icon-secondary: #4D4D4D;
   --color-icon-tertiary: #808080;
   --color-member-subtle: #EFF7F2;
+  --color-overlay-image-dim: rgba(0,0,0,0);
+  --color-overlay-night-dim: rgba(0,0,0,0);
   --color-status-error-border: #FFC1C2;
   --color-status-error-subtle: #FFF5F5;
   --color-status-info-border: #B3E1FF;
@@ -1084,6 +1096,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%);
   --dingdong-features-tile-text-color: #1A1A1A;
   --faq-card-bg: #FAFAFC;
+  --home-indicator-bar-color: #000000;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);
   --icon-grid-card-bg: rgba(255,255,255,0.97);
   --icon-grid-label-color-small: #333333;

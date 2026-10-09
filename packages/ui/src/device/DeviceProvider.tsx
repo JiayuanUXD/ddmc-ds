@@ -4,6 +4,8 @@ import { ConfigProvider, unstableSetRender } from 'antd-mobile'
 import zhCN from 'antd-mobile/es/locales/zh-CN.js'
 import { createRoot } from 'react-dom/client'
 import { vars } from '@ddmc-ds/tokens'
+import { NightDimLayer } from './dims.js'
+import { NightDimHostContext, type NightDimHostApi } from './night-dim-host.js'
 
 /**
  * antd-mobile 5.43.0 的命令式渲染（`Toast.show` 等）内部用 rc-util 探测 ReactDOM 版本，决定用
@@ -81,6 +83,11 @@ export function getDeviceContainer(): HTMLElement {
 
 export interface DeviceProviderProps {
   children?: ReactNode
+  /**
+   * 页面主题（组件暗黑模式 D3）：写到「手机框」容器（页面根节点）的 `data-theme`，组件只认 CSS 变量，不需要 React 上下文。
+   * 不传就不写这个属性——跟随系统，或由宿主（外层元素上的 data-theme）决定；浮层挂载在这个容器里，跟着一起变。
+   */
+  theme?: 'light' | 'dark'
 }
 
 /**
@@ -91,11 +98,15 @@ export interface DeviceProviderProps {
  *
  * 内部包一层 antd-mobile `ConfigProvider` 统一设置中文语言包：只在这里设置一次，业务代码不需要
  * 各自处理 antd-mobile 组件的 locale。
+ *
+ * 组件暗黑模式 D3：`theme` 写到这个容器的 `data-theme`（页面根节点，不传就跟随系统或宿主）；页面骨架用 `NightDim`（dims.tsx）请求
+ * 整屏夜间蒙层时，在这个容器里统一画一层（设备容器的直接子节点、层级最高），多个骨架同时请求也只有一层。
  */
-export function DeviceProvider({ children }: DeviceProviderProps) {
+export function DeviceProvider({ children, theme }: DeviceProviderProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [container, setContainer] = useState<HTMLElement | null>(null)
   const [lockCount, setLockCount] = useState(0)
+  const [nightDimCount, setNightDimCount] = useState(0)
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -119,15 +130,30 @@ export function DeviceProvider({ children }: DeviceProviderProps) {
   }, [])
   const acquireApi = useMemo<DeviceScrollLockApi>(() => ({ acquire }), [acquire])
 
+  const acquireNightDim = useCallback((): (() => void) => {
+    setNightDimCount((count) => count + 1)
+    let released = false
+    return () => {
+      if (released) return
+      released = true
+      setNightDimCount((count) => count - 1)
+    }
+  }, [])
+  const nightDimApi = useMemo<NightDimHostApi>(() => ({ acquire: acquireNightDim }), [acquireNightDim])
+
   return (
-    <div ref={ref} data-ddmc-device className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+    <div ref={ref} data-ddmc-device data-theme={theme} className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
       <ConfigProvider locale={zhCN}>
         <DeviceContainerContext.Provider value={container}>
           <DeviceScrollAcquireContext.Provider value={acquireApi}>
-            <DeviceScrollLockedContext.Provider value={lockCount > 0}>{children}</DeviceScrollLockedContext.Provider>
+            <DeviceScrollLockedContext.Provider value={lockCount > 0}>
+              <NightDimHostContext.Provider value={nightDimApi}>{children}</NightDimHostContext.Provider>
+            </DeviceScrollLockedContext.Provider>
           </DeviceScrollAcquireContext.Provider>
         </DeviceContainerContext.Provider>
       </ConfigProvider>
+      {/* 整屏夜间蒙层：设备容器的直接子节点、铺满整个「手机框」，层级 z.night-dim 比挂在这里的浮层（半屏面板、弹窗、轻提示）都高 */}
+      {nightDimCount > 0 && <NightDimLayer />}
     </div>
   )
 }

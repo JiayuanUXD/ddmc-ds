@@ -1,0 +1,28 @@
+/*
+ * 只在暗黑模式下显示的图层（组件暗黑模式 D3）：整屏夜间蒙层（NightDim）、背景图压暗（ImageDim），见 dims.tsx。
+ *
+ * 开关是一个 CSS 变量 --ddmc-dark-only-display。下面三条规则与 tokens.css 的组件与语义深色块、跟随系统块、显式浅色块用同一组选择器
+ * （packages/ui/test/browser/dark-runtime.test.tsx 钉住两边一致）：
+ * - 页面根节点（或任意祖先）写 data-theme="dark"：显示；
+ * - 不写 data-theme：跟随系统（系统深色时显示）；
+ * - 写 data-theme="light"：系统深色也不显示；
+ * - 嵌套元素上的 data-theme 管它自己这棵子树，就近的说了算——自定义属性按 DOM 树继承，与颜色变量的层叠方式相同。
+ * 都不满足时变量没有设置，取后备值 none。主题完全由 CSS 决定、与颜色变量同步切换，不需要 JS 去读系统主题。
+ */
+[data-theme='dark'] {
+  --ddmc-dark-only-display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ddmc-dark-only-display: block;
+  }
+}
+
+[data-theme='light'] {
+  --ddmc-dark-only-display: none;
+}
+
+.ddmc-dark-only {
+  display: var(--ddmc-dark-only-display, none);
+}

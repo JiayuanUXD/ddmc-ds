@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Icon, LayerImg, OptionalPressable, StatusBar } from '@ddmc-ds/ui'
+import { Badge, Icon, ImageDim, LayerImg, OptionalPressable, StatusBar, withImageDim } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileHeaderDef } from './profile-header.contract.js'
 import { GENDER_LAYER, YEARS_TEXT_INSET } from './assets/layers.js'
@@ -116,6 +116,8 @@ function MemberSubcards() {
       {/* 子卡 3：免配送费，底图拉伸铺满 */}
       <div className="relative overflow-hidden rounded-card" style={{ flex: 1, minWidth: 0, height: '100%' }}>
         <img src={subcardDelivery} alt="" className="absolute inset-0 block h-full w-full object-fill" />
+        {/* 组件暗黑模式 D3：子卡底图是「背景图」，暗黑模式下叠 60% 黑（在底图之上、标题之下），浅色下不渲染 */}
+        <ImageDim />
         <span className="absolute inset-x-0 text-center" style={{ ...SUBCARD_TITLE, top: vars.space['9'] }}>
           免配送费
         </span>
@@ -140,11 +142,12 @@ export const profileHeaderBlock = defineBlock({
 
     return (
       <div className="relative">
-        {/* 顶栏径向渐变背景层，高 290，覆盖到会员卡上部；在内容之下、不接收指针 */}
+        {/* 顶栏径向渐变背景层，高 290，覆盖到会员卡上部；在内容之下、不接收指针。
+            组件暗黑模式 D3：光晕是「背景图」（夜间稿购物车页头同类光晕上叠了黑色），暗黑模式下叠 60% 黑，浅色下这一层全透明、像素不变 */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0"
           aria-hidden="true"
-          style={{ height: vars.profileHeader.bgHeight, background: GLOW_BACKGROUND }}
+          style={{ height: vars.profileHeader.bgHeight, background: withImageDim(GLOW_BACKGROUND) }}
         />
 
         {/* 状态栏 59px，深色文字 */}
@@ -227,6 +230,8 @@ export const profileHeaderBlock = defineBlock({
               卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与卡片裁切圆角相同 */}
           <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
             <img src={memberCardBg} alt="" className="pointer-events-none absolute inset-0 block h-full w-full rounded-card object-fill" />
+            {/* 组件暗黑模式 D3：会员卡底图是「背景图」，暗黑模式下叠 60% 黑（在底图之上、卡片内容之下），浅色下不渲染 */}
+            <ImageDim className="rounded-card" />
 
             {/* 顶部信息行：top 5、left 5、right 9，间距 6 */}
             <div

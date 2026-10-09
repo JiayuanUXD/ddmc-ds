@@ -109,6 +109,22 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   `undefined`（对运行时行为没有影响），但依赖精确实参列表比较的断言（如 `toHaveBeenCalledWith`）
   会因此意外落空。
 
+## 主题（组件暗黑模式 D3）
+
+`PageView` 接受可选的 `theme?: 'light' | 'dark'`，原样交给 `DeviceProvider`，写到页面根节点（设备容器）的 `data-theme`：
+
+- 传 `'dark'`：页面用暗黑模式；传 `'light'`：用浅色，系统是深色也压得住；
+- 不传：不写这个属性——跟随系统（`@ddmc-ds/tokens` 的 `tokens.css` 有「跟随系统」块），或由宿主在外层元素上写的 `data-theme` 决定
+  （就近的 `data-theme` 说了算，嵌套也成立）。
+
+组件只认 CSS 变量，不需要 React 上下文；浮层（半屏面板、弹窗、轻提示）挂在设备容器里，跟着一起变。
+**页面配置（`page.json`）不加主题字段**：深浅色是查看方式，不是页面内容，由宿主决定（文档站预览跟随站点的深浅色切换、
+导出页面跟随系统并在查看器里提供切换，这两处的接线在暗黑模式计划的 D5）。
+
+暗黑模式下页面骨架（一级页、二级页、半屏面板）在最上层统一叠一层 16% 黑蒙层（`@ddmc-ds/ui` 的 `NightDim`）：`PageView` 里由设备容器
+只画一层——页面骨架与打开的半屏面板都请求时也不会叠两层——盖在半屏面板与它的遮罩之上，不接收指针、不进无障碍树，浅色下不渲染
+（`test/browser/page-theme.test.tsx`）。
+
 ## `template.on` 与 `entry.visible`（阶段 4–5 修复波 Track 7 补写）
 
 页面配置里有两处容易漏掉的声明，此前 README 没有写：

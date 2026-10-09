@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { HomeIndicator, NavBar, StatusBar, useDeviceScrollLocked } from '@ddmc-ds/ui'
+import { HomeIndicator, NavBar, NightDim, StatusBar, useDeviceScrollLocked, withImageDim } from '@ddmc-ds/ui'
 import { defineTemplate } from '../../define.js'
 import { secondaryDef } from './secondary.contract.js'
 
@@ -34,6 +34,8 @@ function ScrollableContent({ children }: { children?: ReactNode }) {
  * 后出现的定位元素画在上面，所以头部与所有楼层都在背景之上；整个外层在可滚动内容区里，背景随内容一起滚动（与一级页 HeroLayer 同样做法）。
  * 帧里头部（25720:188898：StatusBar 25720:188899 + 标题行 25720:188900）是内容列 Frame 59 的第一项、和卡片一起排版，所以这里也把头部放进内容流，
  * 楼层从标题栏下方开始。标题行在帧里高 44，NavBar 保持 42（Q10 取 A，治理项 rules.navBarHeightConflict）。
+ * 组件暗黑模式 D3：渐变页头是「背景图」，暗黑模式下在渐变上再叠一层 60% 黑（withImageDim，对照表规则「背景图叠加60%的黑色」），
+ * 浅色下这一层全透明、像素不变。
  */
 function HeaderBackdrop({ header, children }: { header: ReactNode; children?: ReactNode }) {
   return (
@@ -42,7 +44,7 @@ function HeaderBackdrop({ header, children }: { header: ReactNode; children?: Re
         data-part="header-backdrop"
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0"
-        style={{ height: vars.secondaryTemplate.headerBackdropHeight, backgroundImage: vars.secondaryTemplate.headerBackdrop }}
+        style={{ height: vars.secondaryTemplate.headerBackdropHeight, backgroundImage: withImageDim(vars.secondaryTemplate.headerBackdrop) }}
       />
       <div className="relative">
         {header}
@@ -118,7 +120,10 @@ export const secondaryTemplate = defineTemplate({
           </div>
         )}
         {slots.footer && <div className="shrink-0 bg-card">{slots.footer}</div>}
+        {/* 横条不传 mode：跟随页面主题（浅色黑条、暗黑模式白条） */}
         <HomeIndicator />
+        {/* 组件暗黑模式 D3：整屏 16% 黑蒙层由页面骨架统一加（放在最后，盖住状态栏到横条）；在 DeviceProvider 里由设备容器统一画一层，浅色下不渲染 */}
+        <NightDim />
       </div>
     )
   },

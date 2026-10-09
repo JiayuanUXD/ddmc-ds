@@ -76,7 +76,7 @@ dist/           构建产物（提交进仓库，见下）
 设计依据：设计负责人给的 Figma「暗黑模式」文件，`Figma J8ggVhfJYKHceGctw21hOo 7256:28010`「配色方案及规范」——白天/夜间颜色对照表
 （标题「配色方案(适用于全局叠加16%#000000）」）与几条规则：夜间整屏叠 16% 黑蒙层；背景图叠加 60% 的黑色；文字颜色或透明度需特殊处理；
 所有分割线在暗黑模式下都替换为 6 号色（#2D2D2D）；按钮填充色不变；彩色一组夜间取值不变（由 16% 黑蒙层统一压暗）。
-计划见 `docs/superpowers/plans/2026-10-09-dark-mode.md`；蒙层、背景图遮罩是 D3 的事，组件值的夜间取值是 D2 的事，本节只讲设计变量层。
+计划见 `docs/superpowers/plans/2026-10-09-dark-mode.md`；组件值的夜间取值是 D2 的事，蒙层、背景图遮罩是 D3 的事（设计变量见下方「运行时用到的设计变量」一节），本节只讲设计变量层。
 
 ### tokens.css 的覆盖块
 
@@ -133,13 +133,14 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 语义颜色的夜间取值（`src/semantic/color.dark.json`）
 
-51 个语义颜色（43 个颜色、8 个渐变）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
+53 个语义颜色（45 个颜色、8 个渐变；D1 的 51 个，加 D3 的两个夜间专用图层）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
 
 - `spec`（32 个）：白天取值在对照表里有，夜间取对照表的原值（经上面的原始色），页面底、卡片底、主要文字与主要图标分别是
   `#0C0C0C`、`#1F1F1F`、`#F9F9F9`。
-- `rule`（12 个）：对照表里没有，按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，换 6 号色
+- `rule`（14 个）：对照表里没有，按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，换 6 号色
   `#2D2D2D`；品牌、会员的按下态与 6 个彩色渐变不变（彩色夜间不变）；`color.member.subtle`（`#EFF7F2`）与对照表的绿色浅底色差 1.00，
-  按合并规则取同一夜间值。
+  按合并规则取同一夜间值；D3 的 `color.overlay.night-dim`、`color.overlay.image-dim` 白天全透明，夜间按规则「全局叠加16%#000000」
+  「背景图叠加60%的黑色」取黑色 16%、60%。
 - `unresolved`（7 个）：推不出，先取最接近规则的取值——遮罩（`color.overlay.mask`、`color.bg.mask`）保留黑色 50%；黄色的描边、浅底借对照表里
   最接近的棕色描边、橙色浅底；会员文字深绿 `#006600` 保留（在夜间卡片底 `#1F1F1F` 上对比度约 2.28:1，不到 4.5:1）；会员深绿、会员金两个渐变保留浅色取值。
 
@@ -149,7 +150,7 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 组件值的夜间取值（`src/component/<组件>.dark.json`，组件暗黑模式 D2）
 
-197 个颜色类组件值每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
+198 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
 `shadow` 195 个，加上 `$type` 是 `string`、取值里带颜色的 2 个（`keyboard.key-shadow`、`switch.thumb-shadow` 两个 box-shadow 原始写法）——
 取值里有颜色字面值、或引用了颜色类设计变量的都算（D2 评审 I3）。
 
@@ -159,9 +160,9 @@ dist/           构建产物（提交进仓库，见下）
   **耦合**：其中 9 个营销标签与角标（`faq.question-tag-bg` → 状态·警示，`promo-bar.red-chip-*`、`tag.bg-red-subtle`、`price-estimate.header-bg` → 状态·错误浅底/描边，
   `product-card.tag-blue-*`、`service-bar.delivery-badge-*`、`tag.bg-blue-subtle` → 状态·信息浅底/描边）只是取值与状态语义色相同，角色并不完全对应；
   以后调整状态色时，这些营销标签会跟着变（D2 评审 M7）。
-- **写进 `<组件>.dark.json`**（178 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
+- **写进 `<组件>.dark.json`**（179 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
   **取舍顺序**（主会话裁定 2）：对照表与对照表写明的规则 → 对照表外的看夜间设计稿 → 都没有的推不出。依据比语义层多一种：
-  - `spec`（11 个）：白天取值在对照表里有，夜间取对照表原值；
+  - `spec`（12 个，含 D3 跟随页面主题的横条）：白天取值在对照表里有，夜间取对照表原值；
   - `design`（70 个）：对照表与规则管不到的，照夜间设计稿取——`Figma J8ggVhfJYKHceGctw21hOo 7768:8135`「暗夜模式配色方案 — Light / Dark 色板对比」
     与各业务页的夜间稿，说明写节点（都登记在 `tools/structure/test/fixtures/figma-verified-nodes.json`）；
   - `rule`（58 个）：按对照表写明的规则推出——彩色不变、按钮填充色不变、**所有分割线换 6 号色 `#2D2D2D`**、标签填充色换 6 号色、
@@ -176,9 +177,9 @@ dist/           构建产物（提交进仓库，见下）
   `darkDesignOverride`（「节点 取值」，如分割线夜间稿是 `#515151`、金色描边夜间稿是 `#7B5A1F`）。两种都在治理项里逐行写出来，交设计负责人。
 - **底与字的夜间对比度**：同一组件里成对登记的「字 / 底」（标签、角标、胶囊、按钮上的字与它的底），夜间对比度不低于 3:1（WCAG 非文字内容与
   大号文字的最低标准；小字按正文 4.5:1 浅色稿里本来就有不少达不到，不强求）。达不到的必须列为推不出，说明里写对比度（D2 评审 I1）。
-- 浅色解析值一条都不变：`test/fixtures/component-colors-light.json` 是 D2 之前的产物里全部颜色类组件值的浅色解析值，逐条比对。
+- 浅色解析值一条都不变：`test/fixtures/component-colors-light.json` 是 D2 之前的产物里全部颜色类组件值的浅色解析值，逐条比对；D3 新增的组件值单独钉住浅色解析值。
 
-夜间取值变了的组件值（89 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
+夜间取值变了的组件值（90 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
 其中 6 个带透明度；`rank-gold.860`、`865`、`red.350`、`600`、`yellow.800` 只作透明色的底色登记，不直接引用）：
 
 | 夜间设计稿 | 原始色 | 说明 |
@@ -196,6 +197,22 @@ dist/           构建产物（提交进仓库，见下）
 
 `neutral.825` 与 `neutral.800`、`rank-gold.860` 与 `865` 的色差小于 2，与 D1 的四个一样按原值登记、不复用（夜间稿是设计稿明确指定的取值）。
 组件值的夜间取值同样汇总进阶段 6 的两条待确认项：`spec`、`design` 进 `tokens.darkPalette`，`rule`、`unresolved` 进 `tokens.darkDerived`。
+
+### 运行时用到的设计变量（组件暗黑模式 D3）
+
+暗黑模式在页面上要多画两种图层，颜色都登记成设计变量（`test/dark-runtime.test.ts` 钉住），组件用工具类或 `vars`，不写死：
+
+| 设计变量 | 浅色 | 夜间 | 依据 |
+|---|---|---|---|
+| `color.overlay.night-dim`（遮罩·夜间整屏蒙层，`bg-overlay-night-dim`） | 全透明 | 黑色 16%（`color.neutral.1000-a16`） | 对照表标题「配色方案(适用于全局叠加16%#000000）」；色板对比「全局遮罩」白天 0%、夜间 16%；夜间帧最上层的「全局遮罩」 |
+| `color.overlay.image-dim`（遮罩·背景图压暗，`bg-overlay-image-dim`） | 全透明 | 黑色 60%（`color.neutral.1000-a60`） | 对照表规则「背景图叠加60%的黑色」；色板对比「页面背景图蒙层」白天 0%、夜间 60%（「商品图片蒙层」夜间 0%：商品图、banner 不叠） |
+| `z.night-dim`（层级·夜间整屏蒙层，`z-night-dim`） | 400 | — | 夜间帧里全局遮罩是最上面的图层，盖住半屏面板与它的遮罩；比 `z.toast` 还高 |
+| `home-indicator.bar-color`（横条·跟随页面主题） | 引用 `bar-color-light`（黑） | 引用 `bar-color-dark`（白） | 对照表 `#000000 → #FFFFFF`；夜间稿的横条是 `#F9F9F9`，记 `darkDesignOverride` |
+
+- 两个遮罩的浅色取值是全透明（新原始色 `color.neutral.1000-a0`，说明不写暗黑模式文件，浅色源文件可以引用）；这两层在组件里只在暗黑模式下
+  显示（`@ddmc-ds/ui` 的 `ddmc-dark-only`：开关是一个 CSS 变量，与本包 `tokens.css` 用同一套主题选择器），浅色下不渲染。
+- 夜间稿里各处背景的压暗并不统一（54%–80%），按规则统一取 60%，写在 `color.overlay.image-dim` 的夜间说明里等设计负责人确认。
+- 新登记的两个暗色原始色（`color.neutral.1000-a16`、`color.neutral.1000-a60`，暗黑模式原始色共 37 个）只给夜间取值用；新变量都标暂定。
 
 ## 使用
 

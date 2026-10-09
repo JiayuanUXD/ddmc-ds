@@ -32,7 +32,10 @@
   --color-member-green-700: #006600;
   --color-neutral-100: #E6E6E6;
   --color-neutral-1000: #000000;
+  --color-neutral-1000-a0: rgba(0,0,0,0);
+  --color-neutral-1000-a16: rgba(0,0,0,0.16);
   --color-neutral-1000-a50: rgba(0,0,0,0.5);
+  --color-neutral-1000-a60: rgba(0,0,0,0.6);
   --color-neutral-200: #CCCCCC;
   --color-neutral-25: #F9F9F9;
   --color-neutral-300: #B3B3B3;

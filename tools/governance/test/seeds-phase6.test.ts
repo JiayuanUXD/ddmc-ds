@@ -12,7 +12,8 @@ import { itemSchema } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
 // 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个；
-// D2 按夜间设计稿（色板对比 7768:8135、各业务页夜间稿）又登记 15 个（含 5 个带透明度的），评审修复再登记 4 个（含 1 个带透明度的），共 35 个
+// D2 按夜间设计稿（色板对比 7768:8135、各业务页夜间稿）又登记 15 个（含 5 个带透明度的），评审修复再登记 4 个（含 1 个带透明度的），
+// D3 按对照表的规则登记夜间整屏蒙层、背景图压暗用的黑色 16%、60% 两个（带透明度），共 37 个
 const NEW_PRIMITIVES = [
   'color.neutral.25', 'color.neutral.400', 'color.neutral.650', 'color.neutral.675', 'color.neutral.800', 'color.neutral.850', 'color.neutral.950',
   'color.green.800', 'color.green.900', 'color.red.900', 'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950',
@@ -21,10 +22,13 @@ const NEW_PRIMITIVES = [
   'color.rank-gold.865', 'color.rank-gold.865-a30', 'color.rank-gold.875', 'color.red.350', 'color.red.350-a8', 'color.red.450', 'color.red.600',
   'color.red.600-a8', 'color.orange.350',
   'color.rank-gold.250', 'color.rank-gold.550', 'color.yellow.800', 'color.yellow.800-a40',
+  'color.neutral.1000-a16', 'color.neutral.1000-a60',
 ]
 const RULE = [
   'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.brand.pressed', 'color.member.pressed', 'color.member.subtle',
   'gradient.brand', 'gradient.promo-red', 'gradient.promo-red-strong', 'gradient.promo-orange', 'gradient.promo-yellow', 'gradient.member-green',
+  // D3：夜间整屏蒙层与背景图压暗（对照表的规则「全局叠加16%#000000」「背景图叠加60%的黑色」）
+  'color.overlay.night-dim', 'color.overlay.image-dim',
 ]
 const UNRESOLVED = [
   'color.bg.mask', 'color.overlay.mask', 'color.status.warning-border', 'color.status.warning-subtle', 'color.member.text',
@@ -67,7 +71,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     }
   })
 
-  it('tokens.darkPalette：列出新登记的 35 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
+  it('tokens.darkPalette：列出新登记的 37 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
     const detail = item('tokens.darkPalette').detail!
     expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().sort())
     const semantic = linePaths(detail, '语义 ')
@@ -78,17 +82,17 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(detail).toContain('color.bg.card：浅色 #FFFFFF（{color.white.1000}）→ 夜间 #1F1F1F（{color.neutral.850}）')
     // 语义颜色一条都不复用已有原始色（新原始色自己的说明里会写「按原值登记、不复用」，不在这里查）
     for (const l of detail.split('\n').filter((x) => x.startsWith('语义 '))) expect(l).not.toContain('复用')
-    expect(item('tokens.darkPalette').summary).toContain('35 个')
+    expect(item('tokens.darkPalette').summary).toContain('37 个')
   })
 
   // 组件暗黑模式 D2：组件值按对照表取的、按夜间设计稿取的也列在 tokens.darkPalette（取值来自设计稿，等设计负责人认可）；
-  // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）。评审修复后：对照表 11、夜间设计稿 70
-  it('tokens.darkPalette：另列按对照表取夜间值的 11 个组件值、按夜间设计稿取夜间值的 70 个组件值，各有小标题与个数', () => {
+  // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）。评审修复后：对照表 11、夜间设计稿 70；D3 加跟随页面主题的横条（对照表）1 个
+  it('tokens.darkPalette：另列按对照表取夜间值的 12 个组件值、按夜间设计稿取夜间值的 70 个组件值，各有小标题与个数', () => {
     const detail = item('tokens.darkPalette').detail!
     const component = linePaths(detail, '组件值 ')
-    expect(component).toHaveLength(11 + 70)
+    expect(component).toHaveLength(12 + 70)
     expect(new Set(component).size).toBe(component.length)
-    expect(detail).toMatch(/按对照表取夜间值的设计变量（43 个，语义颜色 32、组件值 11）/)
+    expect(detail).toMatch(/按对照表取夜间值的设计变量（44 个，语义颜色 32、组件值 12）/)
     expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（70 个）/)
     expect(detail).toContain('组件值 product-card.tag-orange-bg：浅色 #FFF8F2（{color.orange.50}）→ 夜间 #392A1C（{color.orange.900}）')
     expect(detail).toContain('组件值 coupon-card.stamp-color：浅色 #F0CB72（{color.member-gold.300}）→ 夜间 #F3DB98（{color.member-gold.250}）')
@@ -100,8 +104,16 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(item('tokens.darkPalette').summary).toContain('#7B5A1F')
   })
 
-  // D2 起组件值按规则推出的、推不出的也列在这里（评审修复后 58、39）；语义颜色的名单不变
-  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 97 个组件值（按规则推出 58、推不出 39），每条带推导理由', () => {
+  // 组件暗黑模式 D3：HomeIndicator 的 mode 不传时跟随页面主题，按对照表 #000000 → #FFFFFF 取白条；夜间稿里的横条是 #F9F9F9（反向证据）
+  it('tokens.darkPalette：跟随页面主题的横条按对照表取白条，detail 写出夜间稿的取值，摘要单独点名这一问（不混进金色描边那一句）', () => {
+    const i = item('tokens.darkPalette')
+    expect(i.detail).toMatch(/组件值 home-indicator\.bar-color：浅色 #000000（\{home-indicator\.bar-color-light\}）→ 夜间 #FFFFFF（\{home-indicator\.bar-color-dark\}）（夜间稿 2102:33438 是 #F9F9F9，没照它取）/)
+    expect(i.summary).toMatch(/home-indicator\.bar-color[^。]*#F9F9F9/)
+    expect(i.summary).not.toMatch(/home-indicator\.bar-color[^。]*#735520/)
+  })
+
+  // D2 起组件值按规则推出的、推不出的也列在这里（评审修复后 58、39）；D3 加两个夜间专用图层（按规则推出）
+  it('tokens.darkDerived：列出对照表里没有的 21 个语义颜色（按规则推出 14、推不出 7）与 97 个组件值（按规则推出 58、推不出 39），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
@@ -110,7 +122,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(rule.filter((p) => !isSemantic(p))).toHaveLength(58)
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(39)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
-    expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 12 个、推不出 7 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 14 个、推不出 7 个/)
     expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 58 个、推不出 39 个/)
   })
 
@@ -146,6 +158,20 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(3 + 13)
     for (const p of ['home-indicator.bar-color-light', 'search-bar.divider-bg', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)
+  })
+
+  // 组件暗黑模式 D3（主会话补充说明裁定 5）：Icon 组件把 SVG 里的十六进制颜色换成 currentColor；换完仍写死颜色、又看得见的图标
+  // 夜间不会跟着变，没有夜间设计的保留，列进 tokens.darkDerived。名单由扫描 packages/ui/src/icon/svg 得出（与 packages/ui/test/icon-dark.test.tsx 同一结论）
+  it('tokens.darkDerived：列出 Icon 里换成 currentColor 后仍写死颜色的图标（like-filled、Dislike-filled 的白色描边），写尺寸、颜色与处理理由；摘要点名', () => {
+    const i = item('tokens.darkDerived')
+    const lines = i.detail!.split('\n').filter((l) => l.startsWith('[写死颜色的图标] '))
+    expect(lines.map((l) => /^\[写死颜色的图标\] Icon (\S+?)（/.exec(l)?.[1])).toEqual(['Dislike-filled', 'like-filled'])
+    for (const l of lines) {
+      expect(l).toContain('（12、16、24、32）')
+      expect(l).toContain('white（描边）')
+      expect(l).toContain('理由：')
+    }
+    expect(i.summary).toMatch(/写死颜色的图标 2 个[^。]*Dislike-filled、like-filled/)
   })
 
   it('import 不读文件：只有访问 SEEDS[6] 才生成（与阶段 1 的 tokens.provisional 一样懒加载）', async () => {

@@ -23,6 +23,18 @@
         }
       },
       "$description": "按规则推出：横条按所在页面的深浅取色（组件的 theme 参数），浅色页面用黑条、深色页面用白条；暗黑模式下页面变深，由 D3 让横条跟页面主题联动改用 bar-color-dark，两个变量本身夜间不变（夜间稿 Figma J8ggVhfJYKHceGctw21hOo 2315:25779「通用设置（深色模式）」 的横条是浅色）"
+    },
+    "bar-color": {
+      "$type": "color",
+      "$value": "{home-indicator.bar-color-dark}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec",
+          "darkDesignOverride": "2102:33438 #F9F9F9"
+        }
+      },
+      "$description": "按对照表 #000000 → #FFFFFF（Figma J8ggVhfJYKHceGctw21hOo 7256:28010）：夜间取 home-indicator.bar-color-dark 的白条。反向证据：夜间稿里的横条是 #F9F9F9（2102:33438、1119:30010，与主要文字的夜间值相同），按「对照表与规则优先」没照它取，交设计负责人"
     }
   }
 }

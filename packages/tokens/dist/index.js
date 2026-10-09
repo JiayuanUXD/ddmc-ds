@@ -129,7 +129,9 @@ export const vars = {
       "text": "var(--color-member-text)"
     },
     "overlay": {
-      "mask": "var(--color-overlay-mask)"
+      "imageDim": "var(--color-overlay-image-dim)",
+      "mask": "var(--color-overlay-mask)",
+      "nightDim": "var(--color-overlay-night-dim)"
     },
     "price": {
       "default": "var(--color-price-default)",
@@ -343,6 +345,7 @@ export const vars = {
     "specChipText": "var(--home-hero-info-spec-chip-text)"
   },
   "homeIndicator": {
+    "barColor": "var(--home-indicator-bar-color)",
     "barColorDark": "var(--home-indicator-bar-color-dark)",
     "barColorLight": "var(--home-indicator-bar-color-light)",
     "barWidth": "var(--home-indicator-bar-width)"
@@ -1019,6 +1022,7 @@ export const vars = {
     "dialog": "var(--z-dialog)",
     "dropdown": "var(--z-dropdown)",
     "imageViewer": "var(--z-image-viewer)",
+    "nightDim": "var(--z-night-dim)",
     "overlay": "var(--z-overlay)",
     "sheet": "var(--z-sheet)",
     "sticky": "var(--z-sticky)",
@@ -1298,7 +1302,10 @@ export const values = {
       "900": "#1A1A1A",
       "950": "#0C0C0C",
       "1000": "#000000",
+      "1000A0": "rgba(0,0,0,0)",
+      "1000A16": "rgba(0,0,0,0.16)",
       "1000A50": "rgba(0,0,0,0.5)",
+      "1000A60": "rgba(0,0,0,0.6)",
       "825A0": "rgba(39,39,39,0)"
     },
     "orange": {
@@ -1313,7 +1320,9 @@ export const values = {
       "900": "#392A1C"
     },
     "overlay": {
-      "mask": "rgba(0,0,0,0.5)"
+      "imageDim": "rgba(0,0,0,0)",
+      "mask": "rgba(0,0,0,0.5)",
+      "nightDim": "rgba(0,0,0,0)"
     },
     "price": {
       "default": "#FF3133",
@@ -1963,6 +1972,7 @@ export const values = {
     }
   },
   "homeIndicator": {
+    "barColor": "#000000",
     "barColorDark": "#FFFFFF",
     "barColorLight": "#000000",
     "barWidth": "134px"
@@ -3295,6 +3305,7 @@ export const values = {
     "dialog": 250,
     "dropdown": 50,
     "imageViewer": 260,
+    "nightDim": 400,
     "overlay": 100,
     "sheet": 200,
     "sticky": 10,
@@ -3361,7 +3372,10 @@ export const values = {
         "900": "#1A1A1A",
         "950": "#0C0C0C",
         "1000": "#000000",
+        "1000A0": "rgba(0,0,0,0)",
+        "1000A16": "rgba(0,0,0,0.16)",
         "1000A50": "rgba(0,0,0,0.5)",
+        "1000A60": "rgba(0,0,0,0.6)",
         "825A0": "rgba(39,39,39,0)"
       },
       "orange": {
@@ -3548,7 +3562,9 @@ export const values = {
         "text": "#006600"
       },
       "overlay": {
-        "mask": "rgba(0,0,0,0.5)"
+        "imageDim": "rgba(0,0,0,0)",
+        "mask": "rgba(0,0,0,0.5)",
+        "nightDim": "rgba(0,0,0,0)"
       },
       "price": {
         "default": "#FF3133",
@@ -4084,6 +4100,7 @@ export const values = {
       "dialog": 250,
       "dropdown": 50,
       "imageViewer": 260,
+      "nightDim": 400,
       "overlay": 100,
       "sheet": 200,
       "sticky": 10,
@@ -4475,6 +4492,7 @@ export const values = {
       }
     },
     "homeIndicator": {
+      "barColor": "#000000",
       "barColorDark": "#FFFFFF",
       "barColorLight": "#000000",
       "barWidth": "134px"

@@ -198,7 +198,8 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
           )
         })}
       </div>
-      {showHomeIndicator && <HomeIndicator mode="light" />}
+      {/* 横条不传 mode：跟随页面主题（浅色黑条、暗黑模式白条，组件暗黑模式 D3），底部导航本身在暗黑模式下是深色 */}
+      {showHomeIndicator && <HomeIndicator />}
     </div>
   )
 }

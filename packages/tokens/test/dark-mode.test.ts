@@ -80,7 +80,7 @@ type Basis = 'spec' | 'rule' | 'unresolved'
 const SAME = Symbol('与浅色相同')
 
 /**
- * 51 个语义颜色（43 个颜色、8 个渐变）的夜间取值（解析后）与依据：
+ * 53 个语义颜色（45 个颜色、8 个渐变）的夜间取值（解析后）与依据（D1 的 51 个，加 D3 的两个夜间专用图层 color.overlay.night-dim、image-dim）：
  * - spec：对照表里有这个白天取值，夜间就是对照表的夜间值（原值，经按原值登记的原始色）；
  * - rule：对照表里没有这个白天取值，按对照表的规则推出（规则写在源文件说明里）；
  * - unresolved：推不出，先取最接近规则的取值，等设计负责人确认（治理项 tokens.darkDerived）。
@@ -129,6 +129,9 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.member.gold': { basis: 'spec', dark: '#D29F24' },
   'color.member.text': { basis: 'unresolved', dark: '#006600' },
   'color.overlay.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
+  // D3：夜间专用图层，浅色全透明（对照表的规则「全局叠加16%#000000」「背景图叠加60%的黑色」，见 dark-runtime.test.ts）
+  'color.overlay.night-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.16)' },
+  'color.overlay.image-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
   'gradient.brand': { basis: 'rule', dark: SAME },
   'gradient.promo-red': { basis: 'rule', dark: SAME },
   'gradient.promo-red-strong': { basis: 'rule', dark: SAME },
@@ -219,8 +222,8 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     dark = sourceTokens(DARK_FILE)
   })
 
-  it('color.light.json 里的 51 个语义颜色（43 个颜色、8 个渐变）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 51 个', () => {
-    expect(light.size).toBe(51)
+  it('color.light.json 里的 53 个语义颜色（45 个颜色、8 个渐变；D3 加了两个夜间专用图层）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 53 个', () => {
+    expect(light.size).toBe(53)
     expect([...dark.keys()].sort()).toEqual([...light.keys()].sort())
     expect(Object.keys(EXPECTED).sort()).toEqual([...light.keys()].sort())
     for (const [path, token] of dark) expect(token.$type, path).toBe(light.get(path)!.$type)
@@ -315,9 +318,9 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     for (const fg of ['#006600', '#218F47']) expect(description, fg).toContain(`${ratio(fg, card)}:1`)
   })
 
-  it('依据计数：对照表 32、按规则推出 12、推不出 7', () => {
+  it('依据计数：对照表 32、按规则推出 14（D1 12 个，D3 两个夜间专用图层）、推不出 7', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([32, 12, 7])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([32, 14, 7])
   })
 })
 
@@ -466,8 +469,9 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
-    // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值）
-    expect(darkPrimitives.size).toBe(35)
+    // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值），
+    // D3 登记黑色 16%、60% 两个（夜间整屏蒙层与背景图压暗，dark-runtime.test.ts 钉住取值）
+    expect(darkPrimitives.size).toBe(37)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

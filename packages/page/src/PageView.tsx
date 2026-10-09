@@ -23,6 +23,11 @@ export interface PageViewProps {
   content: ContentSource
   /** 要展示的命名状态；省略＝默认态。对应 Task 10 单文件导出里 `#state=<name>` 的读取结果 */
   state?: string
+  /**
+   * 页面主题（组件暗黑模式 D3）：写到页面根节点（DeviceProvider 的设备容器）的 `data-theme`；省略＝不写这个属性，跟随系统或由宿主
+   * （外层元素上的 `data-theme`）决定。组件只认 CSS 变量，不需要 React 上下文；页面配置（page.json）不加主题字段——主题是查看方式，不是页面内容。
+   */
+  theme?: 'light' | 'dark'
   onIssue?: (issue: Issue) => void
 }
 
@@ -77,9 +82,9 @@ function computeInitialPageState(config: PageConfig, initialState: string | unde
   }
 }
 
-export function PageView({ config, registry, content, state, onIssue }: PageViewProps) {
+export function PageView({ config, registry, content, state, theme, onIssue }: PageViewProps) {
   return (
-    <DeviceProvider>
+    <DeviceProvider theme={theme}>
       {/* 外部传入的 config/state 变化时用 key 整体重挂载：变量/patch/打开的浮层全部按新状态重新
           初始化，而不是试图把"内部因交互产生的运行时状态"迁移过去（需求 4：状态切换是整体重置）。
           内部动作触发的 setState 走 PageInstance 自己的 useState，不经过这层 key，不会重挂载。 */}
