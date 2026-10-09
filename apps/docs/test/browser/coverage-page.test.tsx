@@ -53,7 +53,9 @@ const FIXTURE_REPORT: CoverageReport = {
   ],
 }
 
-const FIXTURE_EXCEPTIONS: Decision[] = [
+// 解耦修复轮 1（评审 I-4）：真实数据进文档站时已经去掉了标题、摘要等原文字段（scripts/governance-decisions-plugin.ts）；
+// 夹具故意带上这两个字段，证明组件本身也不渲染它们——页面只显示 id、取值、状态与文档站自己的说明。
+const FIXTURE_EXCEPTIONS = [
   {
     id: 'exception.fixture-demo',
     phase: 99,
@@ -63,11 +65,9 @@ const FIXTURE_EXCEPTIONS: Decision[] = [
     ref: 'test/fixture-ref.md',
     values: [{ group: 'spacing', key: '17' }],
     status: 'accepted',
-    note: '',
     decidedAt: '2099-01-01',
-    decidedBy: '主会话（代为决定）',
   },
-]
+] as unknown as Decision[]
 
 describe('普查与覆盖页：读取夹具 coverage.json', () => {
   it('展示夹具的总覆盖率', async () => {
@@ -101,11 +101,18 @@ describe('普查与覆盖页：读取夹具 coverage.json', () => {
     expect(text).not.toContain('#ABCDEF')
   })
 
-  it('已登记例外展示夹具传入的说明', async () => {
+  it('已登记例外显示 id、取值、状态与文档站自己的说明，不显示治理记录的标题与摘要原文', async () => {
     const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={FIXTURE_EXCEPTIONS} />)
-    await expect.element(screen.getByText('夹具例外标题')).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('这是一条只在测试夹具里出现的例外说明文字。')
-    expect(screen.container.textContent).toContain('覆盖 1 条取值')
+    await expect.element(screen.getByText('exception.fixture-demo')).toBeInTheDocument()
+    const text = screen.container.textContent ?? ''
+    expect(text).toContain('[间距] 17')
+    expect(text).toContain('已接受')
+    expect(text).toContain('覆盖 1 条取值')
+    expect(text).toContain('来源：治理记录 governance/decisions/phase-99.json')
+    // 夹具 id 不在文档站的说明表里：显示兜底说明，提示去看治理记录
+    expect(text).toContain('文档站还没有这条例外的说明')
+    expect(text).not.toContain('夹具例外标题')
+    expect(text).not.toContain('这是一条只在测试夹具里出现的例外说明文字。')
   })
 
   it('没有报告数据时给出中文提示，而不是报错或空白', async () => {
@@ -160,23 +167,20 @@ describe('普查与覆盖页：读取夹具 coverage.json', () => {
   it('例外先接受后推翻：latestAcceptedExceptions 过滤后传入，页面不再展示这条例外；仍生效的另一条照常展示', async () => {
     const decisions: Decision[] = [
       {
-        id: 'exception.overturned-demo', phase: 2, kind: 'exception', title: '已被推翻的例外标题',
-        summary: '这条例外后来被推翻，不应该出现在页面上。', ref: 'test/fixture-ref.md',
-        values: [{ group: 'color', key: '#000000' }], status: 'accepted', note: '', decidedAt: '2026-09-26',
+        id: 'exception.overturned-demo', phase: 2, kind: 'exception', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#000000' }], status: 'accepted', decidedAt: '2026-09-26',
       },
       {
-        id: 'exception.overturned-demo', phase: 2, kind: 'exception', title: '已被推翻的例外标题',
-        summary: '这条例外后来被推翻，不应该出现在页面上。', ref: 'test/fixture-ref.md',
-        values: [{ group: 'color', key: '#000000' }], status: 'rejected', note: '推翻', decidedAt: '2026-09-27',
+        id: 'exception.overturned-demo', phase: 2, kind: 'exception', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#000000' }], status: 'rejected', decidedAt: '2026-09-27',
       },
       {
-        id: 'exception.still-active-demo', phase: 2, kind: 'exception', title: '仍然生效的例外标题',
-        summary: '这条例外仍然生效，应该出现在页面上。', ref: 'test/fixture-ref.md',
-        values: [{ group: 'color', key: '#111111' }], status: 'accepted', note: '', decidedAt: '2026-09-26',
+        id: 'exception.still-active-demo', phase: 2, kind: 'exception', ref: 'test/fixture-ref.md',
+        values: [{ group: 'color', key: '#111111' }], status: 'accepted', decidedAt: '2026-09-26',
       },
     ]
     const screen = await render(<CoveragePage report={FIXTURE_REPORT} exceptions={latestAcceptedExceptions(decisions)} />)
-    expect(screen.container.textContent).not.toContain('已被推翻的例外标题')
-    await expect.element(screen.getByText('仍然生效的例外标题')).toBeInTheDocument()
+    expect(screen.container.textContent).not.toContain('exception.overturned-demo')
+    await expect.element(screen.getByText('exception.still-active-demo')).toBeInTheDocument()
   })
 })

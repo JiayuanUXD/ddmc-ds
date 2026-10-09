@@ -6,6 +6,7 @@ import type { PluginOption } from 'vite'
 import { createSlugger } from '../src/layout/heading-slug.js'
 import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
+import { governanceDecisionsPlugin } from './governance-decisions-plugin.js'
 import { guidesPlugin } from './guides-plugin.js'
 import { manifestFieldsPlugin } from './manifest-fields-plugin.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
@@ -100,5 +101,7 @@ export function docsDataPlugins(): PluginOption[] {
     searchIndexPlugin(),
     guidesPlugin(),
     manifestFieldsPlugin(),
+    // 治理决定只带结构化字段进模块（解耦修复轮 1，评审 I-4），见 governance-decisions-plugin.ts
+    governanceDecisionsPlugin(),
   ]
 }

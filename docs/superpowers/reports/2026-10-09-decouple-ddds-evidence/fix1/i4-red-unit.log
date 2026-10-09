@@ -1,0 +1,71 @@
+# 修复轮 1 · I-4 RED：先写测试（构建产物不含旧仓库名；治理决定只带结构化字段；每条生效例外有文档站自己的说明；页面不显示原文）。构建产物里 89 处，全在 coverage chunk（治理例外原文）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/docs
+
+ ❯ |unit| test/coverage.test.ts (0 test)
+ ❯ |unit| test/build-no-legacy-name.test.ts (1 test | 1 failed) 2691ms
+     × dist 里的 js/css/html/json/txt/svg 文件都不含旧仓库名（内联资源 base64 里的偶然组合除外） 2690ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/coverage.test.ts [ test/coverage.test.ts ]
+Error: Cannot find module '../src/data/exception-notes.js' imported from /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/docs/test/coverage.test.ts
+ ❯ test/coverage.test.ts:12:1
+     10|   acceptedExceptions, allDecisions, buildEvidenceIndex, latestAccepted…
+     11| } from '../src/data/coverage.js'
+     12| import { EXCEPTION_NOTES } from '../src/data/exception-notes.js'
+       | ^
+     13|
+     14| function globKey(dirName: string): string {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/build-no-legacy-name.test.ts > 文档站构建产物不出现旧仓库名 > dist 里的 js/css/html/json/txt/svg 文件都不含旧仓库名（内联资源 base64 里的偶然组合除外）
+AssertionError: 共 89 处: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "assets/coverage-BYjrBImA.js: …来源（NoticeBar、优惠券列表区）。共 11 组取值、19 次出现，涉及 ddds「优惠活动」「评价区」「预估价明细」「今日疯抢」「配料营养」「定位」「N…",
++   "assets/coverage-BYjrBImA.js: …e/phase-2-exceptions.md。final-fix-D2：修复 ddds-source.ts 解析标识符引用同文件 const 字面量常量（DD…",
++   "assets/coverage-BYjrBImA.js: …tle:`透明度 0 是二元可见性开关，非需要标准化的取值`,summary:`ddds「关联推荐」子分类选中下划线用 opacity: on ? 1 : 0 …",
++   "assets/coverage-BYjrBImA.js: …在 opacity.* 阶梯里标准化、供多处复用的透明度设计取值。设计上下文与 ddds 源码两处独立来源印证的是同一处实现。代为决定登记为例外，不新增 opa…",
++   "assets/coverage-BYjrBImA.js: ….red.50：ΔE2000=2.19，略高于自动归并阈值`,summary:`ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red.50…",
++   "assets/coverage-BYjrBImA.js: …adge.text 的字族取自设计上下文（Figma 规格 Roboto），但 ddds 组件源码本身没有声明任何 font-family 覆盖（src/com…",
++   "assets/coverage-BYjrBImA.js: …识.tsx 第 22 行），实际渲染继承页面默认 PingFang SC——是 ddds 组件实现与 Figma 规格之间的字族缺口（组件没有显式加载 Robo…",
++   "assets/coverage-BYjrBImA.js: …箭头的 CSS border 三角形技巧，不是描边设计取值`,summary:`ddds「Menu」组件顶部三角箭头用经典的 CSS border 三角形技巧实…",
++   "assets/coverage-BYjrBImA.js: …`1 组取值（group=size.strokeWeight）：7 ×2，来自 ddds src/components/Menu/Menu.tsx 第 22-2…",
++   "assets/coverage-BYjrBImA.js: …Figma 导出的单字符怪异现象`,summary:`「近1个月好评率」标签在 ddds 源码里被拆成两个 span：「近1个月好评」（12px/18px/se…",
++   "assets/coverage-BYjrBImA.js: …-nodes.txt）。仓库现状：status-bar.height = 59（ddds 状态栏 mockup 组件的高度），layout.safe-area.…",
++   "assets/coverage-BYjrBImA.js: …mockup 组件的高度），layout.safe-area.top = 44（ddds DESIGN.md:131）。选项：A 灵动岛 59（保持现状）；B …",
++   "assets/coverage-BYjrBImA.js: …B 刘海 44；C StatusBar 两种都做成变体。建议：A（改动最小，与 ddds 和较新的组件 19359:27982 一致）。决定前的做法：statu…",
++   "assets/coverage-BYjrBImA.js: …目标（允许 2 个探针落在别的元素上）：按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态…",
++   "assets/coverage-BYjrBImA.js: …态标题行或相邻按钮上。横向自身已 ≥80〔接手 T3 注：原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（gr…",
++   "assets/coverage-BYjrBImA.js: …原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（grep -r 订单操作 ~/App/ddds/src 为空，…",
++   "assets/coverage-BYjrBImA.js: …ctionBar 没有 ddds 对应物（grep -r 订单操作 ~/App/ddds/src 为空，复验收 §4 严重-2）〕；OrderItemCorri…",
++   "assets/coverage-BYjrBImA.js: …目标（允许 2 个探针落在别的元素上）：按钮高度固定 30px（Figma 与 ddds 一致），hit-area-min-y 扩到 44 后顶/底探针落在状态…",
++   "assets/coverage-BYjrBImA.js: …态标题行或相邻按钮上。横向自身已 ≥80〔接手 T3 注：原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（gr…",
++   "assets/coverage-BYjrBImA.js: …原写「Figma 与 ddds 一致」不实：OrderActionBar 没有 ddds 对应物（grep -r 订单操作 ~/App/ddds/src 为空，…",
++ ]
+
+ ❯ test/build-no-legacy-name.test.ts:51:65
+     49|         }
+     50|       }
+     51|       expect(offenders.slice(0, 20), `共 ${offenders.length} 处`).toEqua…
+       |                                                                 ^
+     52|     } finally {
+     53|       docsBuild.dispose()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  1 failed (1)
+   Start at  17:06:58
+   Duration  2.84s (transform 102ms, setup 0ms, import 81ms, tests 2.69s, environment 0ms)
+

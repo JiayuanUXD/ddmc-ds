@@ -1,0 +1,5 @@
+# 修复轮 1 · I-4：pnpm docs:build 之后在 apps/docs/dist 里 grep 旧仓库名（大小写不敏感）
+$ pnpm docs:build  → exit 0
+$ grep -roi <旧仓库名> apps/docs/dist | wc -l
+       0
+（修复前评审实测：coverage chunk 里 89 处，全部来自治理例外的标题与摘要原文）

@@ -9,6 +9,7 @@
 // 任务 7 需求 7：覆盖页读取夹具 coverage.json）。
 import type { CoverageCategory, CoverageReport, Decision } from '../../data/coverage.js'
 import { CATEGORY_LABELS, groupLabel } from '../../data/coverage.js'
+import { EXCEPTION_NOTES } from '../../data/exception-notes.js'
 import { DocsHeading } from '../../layout/DocsHeading.js'
 
 function ratioText(ratio: number): string {
@@ -162,6 +163,10 @@ function UncoveredValues({ report }: { report: CoverageReport }) {
   )
 }
 
+const DECISION_STATUS_LABELS: Record<Decision['status'], string> = { accepted: '已接受', rejected: '已推翻', modified: '已修改' }
+
+/** 已登记例外（解耦修复轮 1，评审 I-4）：例外是治理记录，标题、摘要等原文属于历史记录，页面上不渲染；
+ * 这里显示例外 id、取值、状态，说明用文档站自己的数据（data/exception-notes.ts，按 id 对应），并写明来源。 */
 function AcceptedExceptions({ exceptions }: { exceptions: Decision[] }) {
   return (
     <section className="flex flex-col gap-8">
@@ -172,10 +177,19 @@ function AcceptedExceptions({ exceptions }: { exceptions: Decision[] }) {
         <ul className="flex flex-col gap-12">
           {exceptions.map((d) => (
             <li key={d.id} className="flex flex-col gap-4 border-b docs-border py-12">
-              <span className="type-standard-12 docs-fg">{d.title}</span>
-              <p className="type-standard-12 docs-fg-muted">{d.summary}</p>
+              <code className="type-standard-12 docs-fg">{d.id}</code>
+              <p className="type-standard-12 docs-fg-muted">{EXCEPTION_NOTES[d.id] ?? '文档站还没有这条例外的说明，详见治理记录。'}</p>
+              {d.values && d.values.length > 0 && (
+                <ul className="flex flex-wrap gap-x-12 gap-y-4">
+                  {d.values.map((v) => (
+                    <li key={`${v.group}-${v.key}`} className="type-standard-11 docs-fg-subtle">
+                      [{groupLabel(v.group)}] {v.key}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <span className="type-standard-11 docs-fg-subtle">
-                覆盖 {d.values?.length ?? 0} 条取值 · 决定于 {d.decidedAt} · {d.ref}
+                {DECISION_STATUS_LABELS[d.status]} · 覆盖 {d.values?.length ?? 0} 条取值 · 决定于 {d.decidedAt} · 来源：治理记录 governance/decisions/phase-{d.phase}.json
               </span>
             </li>
           ))}

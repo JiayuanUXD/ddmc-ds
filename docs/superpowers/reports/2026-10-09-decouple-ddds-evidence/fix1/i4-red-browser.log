@@ -1,0 +1,95 @@
+# 修复轮 1 · I-4 RED（browser）：新断言对旧的覆盖率页组件（显示例外标题与摘要原文）跑出失败
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/docs
+
+5:08:32 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+ ❯ |browser (chromium)| test/browser/coverage-page.test.tsx (9 tests | 2 failed) 30153ms
+     × 已登记例外显示 id、取值、状态与文档站自己的说明，不显示治理记录的标题与摘要原文 15095ms
+     × 例外先接受后推翻：latestAcceptedExceptions 过滤后传入，页面不再展示这条例外；仍生效的另一条照常展示 15010ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/coverage-page.test.tsx > 普查与覆盖页：读取夹具 coverage.json > 已登记例外显示 id、取值、状态与文档站自己的说明，不显示治理记录的标题与摘要原文
+VitestBrowserElementError: Cannot find element with locator: page.getByText('exception.fixture-demo')
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-32"[39m
+    [36m>[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/coverage-page.test.tsx/------------coverage-json---------id--------------------------------1.png
+
+ ❯ test/browser/coverage-page.test.tsx:106:69
+    104|   it('已登记例外显示 id、取值、状态与文档站自己的说明，不显示治理记录的标题与摘要原文', async () => {
+    105|     const screen = await render(<CoveragePage report={FIXTURE_REPORT} …
+    106|     await expect.element(screen.getByText('exception.fixture-demo')).t…
+       |                                                                     ^
+    107|     const text = screen.container.textContent ?? ''
+    108|     expect(text).toContain('[间距] 17')
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/coverage-page.test.tsx:106:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser (chromium)| test/browser/coverage-page.test.tsx > 普查与覆盖页：读取夹具 coverage.json > 例外先接受后推翻：latestAcceptedExceptions 过滤后传入，页面不再展示这条例外；仍生效的另一条照常展示
+VitestBrowserElementError: Cannot find element with locator: page.getByText('exception.still-active-demo')
+
+[36m<body>[39m
+  [0m
+  
+
+[0m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-32"[39m
+    [36m>[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+      [36m<section[39m …[36m />[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m...
+
+Failure screenshot:
+  - test/browser/__screenshots__/coverage-page.test.tsx/------------coverage-json----------latestAcceptedExceptions------------------------------1.png
+
+ ❯ test/browser/coverage-page.test.tsx:184:74
+    182|     const screen = await render(<CoveragePage report={FIXTURE_REPORT} …
+    183|     expect(screen.container.textContent).not.toContain('exception.over…
+    184|     await expect.element(screen.getByText('exception.still-active-demo…
+       |                                                                          ^
+    185|   })
+    186| })
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/browser/coverage-page.test.tsx:184:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  17:08:31
+   Duration  32.15s (transform 0ms, setup 157ms, import 131ms, tests 30.15s, environment 0ms)
+

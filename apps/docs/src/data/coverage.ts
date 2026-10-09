@@ -1,7 +1,8 @@
 // 普查与覆盖（阶段 2 任务 7 需求 4）：读取 governance/census/<日期>/coverage.json（共享接口 C，
 // tools/figma 的 `pnpm tokens:coverage` 产物）与 governance/decisions/*.json（已提交的治理决定，
 // 包含 kind: 'exception' 的登记例外）。两者都在 apps/docs 自己目录之外，用 `import.meta.glob`
-// 读取（vite.config.ts/vitest.config.ts 的 `server.fs.allow` 已放行仓库根目录），匹配不到文件时
+// 读取（vite.config.ts/vitest.config.ts 的 `server.fs.allow` 已放行仓库根目录；治理决定只带结构化字段进模块，见
+// scripts/governance-decisions-plugin.ts），匹配不到文件时
 // 得到空对象而不是报错——文档站在没运行过 `pnpm census proxy && pnpm tokens:coverage` 时也能
 // 正常构建/展示，只是提示先运行它，与 data/manifest.ts 对 dist-manifest/ 的容错方式一致。
 //
@@ -139,20 +140,16 @@ export interface DecisionValueRef {
   key: string
 }
 
+/** 文档站看到的治理决定：只有结构化字段。标题、摘要、细节、备注是治理记录里的历史原文，加载时就去掉了
+ * （scripts/governance-decisions-plugin.ts，解耦修复轮 1，评审 I-4），页面上的说明用 data/exception-notes.ts。 */
 export interface Decision {
   id: string
   phase: number
   kind: 'scale' | 'component' | 'rule' | 'convention' | 'exception'
-  title: string
-  summary: string
   ref: string
-  digest?: string
-  detail?: string
   values?: DecisionValueRef[]
   status: 'accepted' | 'rejected' | 'modified'
-  note: string
   decidedAt: string
-  decidedBy?: string
 }
 
 interface DecisionFile {

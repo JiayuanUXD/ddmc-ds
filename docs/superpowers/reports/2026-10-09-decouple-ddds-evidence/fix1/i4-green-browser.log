@@ -1,0 +1,11 @@
+# 修复轮 1 · I-4 GREEN（browser：覆盖率页）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/docs
+
+5:08:19 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  17:08:19
+   Duration  1.93s (transform 0ms, setup 134ms, import 114ms, tests 57ms, environment 0ms)
+
