@@ -1,0 +1,7 @@
+# 命令：pnpm governance check --phase 4
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds（提交 ed0c20f）
+# 开始：2026-10-09 17:21:36 CST
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 4
+阶段 4 没有待确认项。
+# 结束：2026-10-09 17:21:37 CST
+exit=0

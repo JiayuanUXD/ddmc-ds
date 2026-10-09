@@ -1,0 +1,11 @@
+# 修复轮 1 验收 grep（提交 ed0c20f）
+## 现行文件（git 跟踪 + 未忽略的新文件，去掉历史记录目录）里提到旧仓库名的文件：只剩逐行白名单所在的 4 个
+packages/blocks/test/browser/touch-targets.test.tsx
+tools/governance/src/seeds-phase1.ts
+tools/governance/src/seeds-phase3.ts
+tools/governance/src/seeds-phase5.ts
+## 本机旧仓库目录路径（~/App/<旧名>、$HOME/App/<旧名>、/Users/*/App/<旧名>）：下面两行都是守卫逐行白名单里的种子原文，不是代码或配置
+tools/governance/src/seeds-phase5.ts:119: '已按 Q4 A 删除（设计负责人授权按推荐执行，接手 T9）：<旧名> src/dev/pages/我的.tsx 只有过期会员态（文件第 2 行注释），以下状态、变体与变量在 <
+tools/governance/src/seeds-phase5.ts:293: '这些在 <旧名> 全仓库查不到（grep -rn 黑金 ~/App/<旧名>/src 为空），变量描述原写「来自 <旧名> 「我的」黑金卡视觉规范」（复验收 C2、§4 严重-2
+## pnpm docs:build 之后 apps/docs/dist 里的旧仓库名次数：0
+## 契约 figma 字段与已核对节点清单不一致的：0（tools/structure/test/figma-nodes.test.ts 3 条通过）

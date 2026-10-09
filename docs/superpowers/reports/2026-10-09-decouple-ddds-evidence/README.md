@@ -34,3 +34,33 @@
 第一次跑全套时 g03 有 1 条失败：`apps/docs/test/manifest-fields-plugin.test.ts`「项目根之外的 dist-manifest/components.json 改了以后……再请求是新内容」——
 开发服务器文件监听 5 秒内没拿到新内容（`expect.poll` 超时，期望「新名字」得到「旧名字」），与本分支改动无关（没碰文档站清单插件）。
 按约定原样重跑一次全套，全部通过（即 `gates/`）；第一次的日志目录建在仓库里、导致 g01b/g12 把它算成未跟踪文件，已删掉重跑，失败详情记在任务报告里。
+
+## 修复轮 1（评审 Needs fixes，fix1/）
+
+| 文件 | 内容 |
+|---|---|
+| `fix1/figma-file-check.md` | 主会话用 Figma API 核对的节点所在文件（原表存档）；测试夹具 `tools/structure/test/fixtures/figma-verified-nodes.json` 由它生成 |
+| `fix1/i1-red-figma-nodes.log`、`fix1/i1-green-figma-nodes.log`、`fix1/i1-key-changes.txt` | I-1：契约与文本的文件 key 测试 RED/GREEN，改正的 64 处 |
+| `fix1/i2-scan-before.txt`、`fix1/i2-scan-after.txt`、`fix1/i2-remaining-design-mentions.txt` | I-2：改前按模式扫出的候选行、改后复扫、剩下仍写「设计稿」的 188 处（逐条看过） |
+| `fix1/i3-counterexamples.sh`、`fix1/i3-red-old-guard-passes.log`、`fix1/i3-new-guard-fails-on-counterexamples.log`、`fix1/i3-green-structure.log` | I-3：副本里写入评审的反证，旧守卫照样通过、新守卫全部报出；真实仓库上新守卫通过 |
+| `fix1/i4-red-unit.log`、`fix1/i4-red-browser.log`、`fix1/i4-green-unit.log`、`fix1/i4-green-browser.log`、`fix1/i4-docs-dist-grep.log` | I-4：构建产物与覆盖率页测试 RED/GREEN；`pnpm docs:build` 后 dist 里 0 处 |
+| `fix1/m7-red.log`、`fix1/m7-green.log`、`fix1/m7-rerun-in-copy.log` | M-7：基线测试 RED/GREEN；副本里真跑一次 `census proxy` 的提示与测试拦截 |
+| `fix1/gates/` | 全套门禁（`p1-gates.sh` g00–g12b，提交 ed0c20f），`run.out` 是各条退出码 |
+| `fix1/home-empty-test.log`（`home-empty-test-first.log` 是第一次） | HOME 指向空目录跑全部测试：重跑一次全部通过；第一次 apps/docs 的 manifest-fields-plugin 开发服务器监听用例 5 秒超时（上一轮门禁也出现过的同一条，与本分支改动无关） |
+| `fix1/final-grep.log` | 验收 grep：现行文件只剩白名单 4 个文件提到旧仓库名；本机路径只出现在白名单的种子原文里；docs dist 0 处 |
+
+`whitelist.md` 已按修复轮 1 重写（逐行白名单 31 行与 sha256，历史目录里提到旧仓库名的文件按文件列出）；`figma-map.md` 顶部加了文件 key 更正说明。
+
+### 门禁结果（fix1/gates/，提交 ed0c20f）
+
+| 门禁 | 结果 |
+|---|---|
+| g00–g02b | exit 0（tokens dist 只差时间戳） |
+| g03 `pnpm -r --no-bail run test` | exit 0；全部通过，7,265 条（上一轮 7,254：figma +3、structure +4、docs +4） |
+| g04 `pnpm lint:tokens` | exit 0，534 个文件无写死数值 |
+| g05–g09 | exit 0；导出 7 页最大 home 2212 KB ≤ 2253 KB |
+| g10 `pnpm governance check --phase 0..5` | 0–3 有待确认项（exit 1，正常），4、5 无待确认；各阶段无「漂移」「尚未写入」 |
+| g11/g11b | 99.5%（1810/1819），按层级 1610/29/130/41，与提交的只差时间戳 |
+| g12/g12b | 工作区干净、没有失败截图 |
+
+同一提交之前的一次全套（提交 cbfaa7a）g04 报 1 处：例外说明里写了色值，已改；那次 coverage.md 随 I-2 改掉的一句说明经 CLI 重写，一并提交（ed0c20f）。

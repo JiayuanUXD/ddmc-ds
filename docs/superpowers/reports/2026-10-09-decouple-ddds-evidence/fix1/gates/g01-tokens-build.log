@@ -1,0 +1,8 @@
+# 命令：pnpm tokens:build
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds（提交 ed0c20f）
+# 开始：2026-10-09 17:19:14 CST
+$ pnpm --filter @ddmc-ds/tokens run build
+$ tsx scripts/build.ts
+设计变量构建完成：packages/tokens/dist/
+# 结束：2026-10-09 17:19:14 CST
+exit=0
