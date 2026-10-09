@@ -32,8 +32,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 - `schema.ts`：页面配置格式（共享接口 D）的 zod 定义：`pageConfigSchema`、`actionSchema`（8 种动作）、
   `jsonValue`（页面 JSON 里任意合法值，四种引用结构上都是它的子集）。
 - `refs.ts`：识别与解析四种引用。`$mock` 支持任意深度的点号路径（`file.a.b`、数组下标
-  `file.list.0`），查到的数据会**递归展开它自己内部的引用**（`$mock`/`$asset`/`$var`，final-fix D2，
-  参照只读的 `~/App/ddds/src/page-engine/resolve.ts` 的 `resolveStatic`）——mock 数据依赖这一点
+  `file.list.0`），查到的数据会**递归展开它自己内部的引用**（`$mock`/`$asset`/`$var`，final-fix D2）
+  ——mock 数据依赖这一点
   （如条目内部用 `$asset` 引用图片），`resolveRefs` 用 `resolving: ReadonlySet<string>` 记录当前展开链
   上的 `$mock` key，同一个 key 在链上重复出现（A→B→A、或直接自引用）报 `E_MOCK_CYCLE` 而不是死递归到
   栈溢出；`$asset` 先过 `isSafeAssetPath`（拒绝绝对路径与任意 `..` 段，防止路径穿越读到
@@ -51,9 +51,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
   「初始值 + 状态自己的 vars」，patch/overlay 整体替换（不与当前运行时状态合并，一个状态描述的是一份
   完整快照）。`applyPatch` 按楼层 id 把 patch 浅合并进原始 props。
 - `validate.ts`：中文校验器 `validatePage(config, registry, content, tokenManifest?): Issue[]`。
-  做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`（先过 zod 结构校验，再逐个骨架/插槽/楼层/
-  动作/状态检查目标是否存在，最后解析引用校验 props），但标识符、错误编号、数据形状都按共享接口 D
-  重写。错误编号见下方"错误编号"一节。也导出 `pointer(parts)`（JSON Pointer 转义，`PageView.tsx`
+  先过 zod 结构校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后解析引用校验 props；
+  标识符、错误编号、数据形状都按共享接口 D。错误编号见下方"错误编号"一节。也导出 `pointer(parts)`（JSON Pointer 转义，`PageView.tsx`
   复用，final-fix D5）与 `PathSegment` 类型。props 校验（`checkProps`）额外做几件事：
   解析后的 props 里有契约没声明的键给 `W_PROP_UNKNOWN`（final-fix D1）；props 通过契约校验后，用
   `@ddmc-ds/ui/contracts` 的 `walkTokenKindFields` 递归找出每一处标了 `tokenKind` 的字段

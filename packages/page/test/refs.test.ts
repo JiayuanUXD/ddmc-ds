@@ -9,7 +9,7 @@ const content: ContentSource = {
       gallery: { images: ['a.jpg', 'b.jpg', 'c.jpg'] },
       nested: { deep: { value: 42 } },
     },
-    // final-fix D2 夹具：mock 数据内部嵌套 $asset/$mock 引用，参照 ddds「推荐.json」条目内部
+    // final-fix D2 夹具：mock 数据内部嵌套 $asset/$mock 引用，即条目内部
     // 用 $asset 引用图片的写法。
     recommend: {
       item: { title: '推荐商品', cover: { $asset: 'radish.png' } },
@@ -87,7 +87,7 @@ describe('resolveRefs：$mock', () => {
   })
 })
 
-describe('resolveRefs：$mock 数据内部的引用会递归解析（final-fix D2，参照 ddds resolveStatic）', () => {
+describe('resolveRefs：$mock 数据内部的引用会递归解析（final-fix D2）', () => {
   it('mock 数据内部嵌套的 $asset 解析成 URL', () => {
     expect(resolveRefs({ $mock: 'recommend.item' }, { content, vars: {} })).toEqual({
       title: '推荐商品',

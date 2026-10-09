@@ -1,9 +1,10 @@
-// 接手 T9（复验收 §3 C3：101 件未引用资产、29 件 ddds 自己的归档、图不对题；计划 Task 9 Step 1）：content/assets 的三条守卫。
+// 接手 T9（复验收 §3 C3：101 件未引用资产、29 件旧素材归档、图不对题；计划 Task 9 Step 1）：content/assets 的三条守卫。
 // 1. 每个图片文件都被某个页面用到：对 content/pages/*/page.json 逐个 collectContentRefs(config, mocks)（与导出插件、运行时同一套收集逻辑），
 //    取并集；没有被任何页面用到的图片必须为空——用不上的素材不入库（楼层自己的固定装饰放在楼层目录的 assets/ 里，不放这里）。
 // 2. 每个图片文件都在 content/assets/PROVENANCE.json 里有条目，条目也都对应真实文件（形状见计划 Task 9 Interfaces）：
-//    { source: ddds 源文件路径或「Figma <文件 key> <节点 id>」, renderedAt: ddds 渲染位置 src/…:行（Figma 导出的写 null）, subject: 图片内容（装饰图写 null） }。
-//    ddds 商品详情页的图片不在 src/ 里渲染，而是页面配置 pages/*.page.json 经 mocks/*.json 引用（如 mocks/评价.json:21），renderedAt 也接受 pages/、mocks/ 开头的 文件:行。
+//    { source: 「Figma <文件 key> <节点 id>」或 null, renderedAt: null, subject: 图片内容（装饰图写 null） }。
+//    2026-10-09 与旧仓库解耦：原来 source 写旧仓库的源文件路径、renderedAt 写旧仓库的渲染位置（文件:行）；现在 source 能对上
+//    Figma 节点的写节点，对不上的写 null；renderedAt 只剩 null（旧仓库的渲染位置不再记录）。「每个文件都登记」与「图文对应」两条不变。
 // 3. 图文对应：递归遍历全部 mock，凡是 { image: { $asset: p }, title } 形状的条目，若 PROVENANCE[p].subject 非空，title 必须包含 subject
 //    （例：cart/product-yuanqi.png 是元气森林气泡水，配「崇明生态草莓」的标题就算图不对题）。灵魂菜谱的封面字段叫 cover（{ cover: { $asset }, title }），
 //    同样检查。
@@ -19,10 +20,11 @@ const ASSETS_DIR = join(CONTENT_ROOT, 'assets')
 const PAGES_DIR = join(CONTENT_ROOT, 'pages')
 const PROVENANCE_FILE = join(ASSETS_DIR, 'PROVENANCE.json')
 const IMAGE = /\.(png|jpe?g|svg|webp)$/i
+const FIGMA_NODE = /^Figma (?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B) I?\d+:\d+/
 
 interface Provenance {
-  source: string
-  renderedAt: string | null
+  source: string | null
+  renderedAt: null
   subject: string | null
 }
 
@@ -89,8 +91,8 @@ describe('content/assets：每件图片都被页面用到、都有出处、图�
     expect(imageFiles.filter((f) => !(f in provenance)), '缺出处的图片').toEqual([])
     expect(Object.keys(provenance).filter((p) => !imageFiles.includes(p)), '没有对应文件的条目').toEqual([])
     for (const [path, entry] of Object.entries(provenance)) {
-      expect(typeof entry.source === 'string' && entry.source.length > 0, `${path}.source`).toBe(true)
-      expect(entry.renderedAt === null || /^(src|pages|mocks)\/.+:\d+/.test(entry.renderedAt), `${path}.renderedAt 要么 null，要么 src/…:行（或 pages/、mocks/ 的 文件:行）：${entry.renderedAt}`).toBe(true)
+      expect(entry.source === null || FIGMA_NODE.test(entry.source), `${path}.source 要么 null，要么「Figma <文件 key> <节点 id>」：${entry.source}`).toBe(true)
+      expect(entry.renderedAt, `${path}.renderedAt 只能是 null（旧仓库的渲染位置不再记录）`).toBeNull()
       expect(entry.subject === null || (typeof entry.subject === 'string' && entry.subject.length > 0), `${path}.subject`).toBe(true)
     }
   })

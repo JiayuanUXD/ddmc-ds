@@ -1,6 +1,6 @@
-// 页面配置格式（共享接口 D）的 zod 定义。参考 ddds `src/page-engine/schema.ts` 的做法重写：
-// 英文标识符、新的动作清单（set/increment/toggle/openOverlay/closeOverlay/toast/setState/navigate，
-// 比 ddds 多了 toggle、少了 dialog——「弹窗」组件尚未迁移到本设计系统），浮层不再是栈而是单个
+// 页面配置格式（共享接口 D）的 zod 定义：
+// 英文标识符、动作清单（set/increment/toggle/openOverlay/closeOverlay/toast/setState/navigate；
+// 没有 dialog——「弹窗」组件尚未接入页面配置），浮层不再是栈而是单个
 // 「当前打开的浮层」（closeOverlay 不带 overlay 字段，见 state.ts/PageView.tsx）。
 //
 // 每个字段都用 `.meta({ description })` 标了中文说明（fix round 1 #4）：`z.toJSONSchema` 会把它
@@ -143,7 +143,7 @@ export const pageConfigSchema = z.strictObject({
     .string()
     .min(1)
     .optional()
-    .meta({ description: '页面的设计来源（ddds 文件路径或 Figma 文件 key 与节点 id），必须能复核' }),
+    .meta({ description: '页面的设计来源（Figma 文件 key 与节点 id），必须能复核' }),
   template: surfaceRefSchema.meta({ description: '页面顶层骨架' }),
   vars: propsRecord.optional().meta({ description: '页面变量的初始值；动作可以读写它们，$var 引用据此解析' }),
   slots: slotsSchema,

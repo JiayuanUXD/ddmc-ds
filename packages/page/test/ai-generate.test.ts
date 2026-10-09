@@ -292,7 +292,7 @@ describe('AI 页面生成：携带错误重试的自愈循环（评审 C1 第 3�
   })
 })
 
-// 接手 T9：原来借 ProfileServiceGrid 的 items[].icon（IconName）做探针；按 ddds 重做后「我的」页的订单、服务入口改用素材图（image），
+// 接手 T9：原来借 ProfileServiceGrid 的 items[].icon（IconName）做探针；重做后「我的」页的订单、服务入口改用素材图（image），
 // 楼层里已经没有 IconName 字段。校验器本身（validate.ts 的 E_ICON_NAME，按契约里 iconNameSchema 的标记查）不变，
 // 这里改用测试里现场定义的探针楼层 IconProbe（items[].icon 用 iconNameSchema），两条断言原样保留。
 const iconProbeContract = defineBlockContract(

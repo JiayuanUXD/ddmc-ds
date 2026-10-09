@@ -1,0 +1,17 @@
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/page
+
+共 2 个错误、0 个警告，涉及 1 个页面中的 1 个。
+共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+共 1 个错误、0 个警告，涉及 2 个页面中的 1 个。
+出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-GSA1oV/tokens.json，请先运行 pnpm tokens:build
+
+ Test Files  30 passed (30)
+      Tests  469 passed (469)
+   Start at  15:28:42
+   Duration  25.77s (transform 27.37s, setup 3.09s, import 74.07s, tests 38.54s, environment 1ms)
+
+exit=0

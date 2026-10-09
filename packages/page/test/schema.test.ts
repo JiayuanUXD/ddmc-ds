@@ -80,7 +80,7 @@ describe('pageConfigSchema：结构校验', () => {
     expect(result.success).toBe(false)
   })
 
-  // 接手 T5（评审 D-2、复验收重要-4）：页面配置可以写顶层 source，标注可复核的设计来源（ddds 文件路径或 Figma 文件 key 与节点 id）
+  // 接手 T5（评审 D-2、复验收重要-4）：页面配置可以写顶层 source，标注可复核的设计来源（Figma 文件 key 与节点 id）
   it('接受带 source（设计来源）的页面配置', () => {
     const result = pageConfigSchema.safeParse({ ...minimalPage, source: 'Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）节点 25720:188895' })
     expect(result.success, result.success ? '' : JSON.stringify(result.error.issues)).toBe(true)

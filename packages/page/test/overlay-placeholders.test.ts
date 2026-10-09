@@ -1,6 +1,8 @@
 // D-6（设计负责人 2026-09-30）：8 个占位浮层保留并标注；浮层说明不再借用业务楼层（Faq）拼装。
 // 占位浮层一律用 SheetTemplate 的 placeholder（中性说明，写明原因），插槽留空；D-6 只覆盖已有的这 8 个，不许新增（P9）。
 // 同时检查页面配置的 source（设计来源，评审 D-2、复验收重要-4）：每个页面都写了、非空，两个按 Figma 帧还原的页面写明节点 id。
+// 2026-10-09 与旧仓库解耦：source 只写 Figma 节点（文件 key + 节点 id），不再写旧仓库的文件路径。7 个页面都对得上 Figma 节点，
+// 所以「每个页面都有非空 source」照旧保留（没有改成可选）。
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,7 +28,7 @@ const TEXTS: Record<string, string> = {
   'checkout/deliveryTime': '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）',
   'order-detail/riderContact': '占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'order-detail/orderTracking': '占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）',
-  'category/allCategories': '占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）',
+  'category/allCategories': '占位：全部分类面板在设计稿分类页里没有，本原型不实现（D-6：浮层保留并标注）',
   'profile/memberBenefits': '占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/settingsPanel': '占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/memberUpgrade': '占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）',
@@ -92,6 +94,15 @@ describe('页面配置的设计来源（source，评审 D-2、复验收重要-4�
       const source = loadPage(id).source
       expect(typeof source).toBe('string')
       expect(source!.trim().length).toBeGreaterThan(0)
+    })
+  }
+
+  for (const id of PAGE_IDS) {
+    it(`${id}：source 是 Figma 节点（文件 key + 节点 id），不写旧仓库文件路径`, () => {
+      const source = loadPage(id).source ?? ''
+      expect(source, source).toMatch(/Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B)[^。]*?\b\d+:\d+\b/)
+      expect(source, source).not.toMatch(new RegExp(['d', 'd', 'd', 's'].join(''), 'i'))
+      expect(source, source).not.toMatch(/(?<![\w/])src\/|\.tsx\b|page\.json/)
     })
   }
 

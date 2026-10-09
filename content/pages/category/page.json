@@ -3,7 +3,7 @@
   "id": "category",
   "title": "分类",
   "dsVersion": "0.1.0",
-  "source": "ddds src/dev/pages/分类页.tsx",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030（分类页）",
   "template": {
     "type": "primary",
     "props": {
@@ -149,7 +149,7 @@
         "props": {
           "title": "全部分类",
           "height": "max85",
-          "placeholder": "占位：全部分类面板在 ddds 分类页里没有，本原型不实现（D-6：浮层保留并标注）"
+          "placeholder": "占位：全部分类面板在设计稿分类页里没有，本原型不实现（D-6：浮层保留并标注）"
         }
       },
       "slots": {

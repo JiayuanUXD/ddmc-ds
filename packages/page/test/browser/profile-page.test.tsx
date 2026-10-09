@@ -1,10 +1,10 @@
-// 接手 T9（复验收 §3 C3：「我的」页用通用图标、图不对题；计划 Task 9 Step 3）：真实「我的」页（content/pages/profile）按 ddds
-// src/dev/pages/我的.tsx 还原后的接线——
-//   1. 楼层顺序与 ddds 容器一致：头部（含会员栏）→ 权益栏 → 订单栏 → 广告位 → 服务栏（:179-488）；
-//   2. 订单、广告、服务的图标都是 ddds 的 Figma 导出素材（$asset，content/assets/profile/…），真的解码出来了，而且按素材原尺寸显示、
-//      不超出 40×40 容器：收货地址 17.5×20.5（我的.tsx:154 w/h，素材 svg 也是这个尺寸）、福利中心 png 120×120 缩到 40×40（:169）；
+// 接手 T9（复验收 §3 C3：「我的」页用通用图标、图不对题；计划 Task 9 Step 3）：真实「我的」页（content/pages/profile）按设计稿
+// 「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）还原后的接线——
+//   1. 楼层顺序与设计稿容器一致：头部（含会员栏）→ 权益栏 → 订单栏 → 广告位 → 服务栏；
+//   2. 订单、广告、服务的图标都是设计稿的 Figma 导出素材（$asset，content/assets/profile/…），真的解码出来了，而且按素材原尺寸显示、
+//      不超出 40×40 容器：收货地址 17.5×20.5（设计稿显示尺寸，素材 svg 也是这个尺寸）、福利中心 png 120×120 缩到 40×40；
 //   3. 页面绑定（P9）：会员卡「立即开通」打开占位浮层，订单跟踪卡跳转订单详情（order-detail），没有去向的通知铃铛不绑定、渲染成不可交互；
-//   4. 状态「订单入口无角标」（ddds 我的.tsx:416 的角标条件）真的去掉了「待发货」的 5。
+//   4. 状态「订单入口无角标」（设计稿的角标条件）真的去掉了「待发货」的 5。
 import { describe, expect, it } from 'vitest'
 import { realContent, renderRealPage } from './real-page.js'
 
@@ -20,8 +20,8 @@ async function decoded(img: HTMLImageElement) {
   await expect.poll(() => img.complete && img.naturalWidth > 0, { timeout: 5000 }).toBe(true)
 }
 
-describe('真实「我的」页（content/pages/profile）：按 ddds 我的.tsx 还原', () => {
-  it('楼层顺序：头部 → 权益栏 → 订单栏 → 广告位 → 服务栏（ddds 我的.tsx:179-488 的容器顺序）', async () => {
+describe('真实「我的」页（content/pages/profile）：按设计稿「我的」页还原', () => {
+  it('楼层顺序：头部 → 权益栏 → 订单栏 → 广告位 → 服务栏（设计稿的容器顺序）', async () => {
     const screen = await renderRealPage('profile')
     const names = [...screen.container.querySelectorAll('[data-ddmc-block]')].map((e) => e.getAttribute('data-ddmc-block'))
     expect(names).toEqual(BLOCK_ORDER)

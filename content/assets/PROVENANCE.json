@@ -1,142 +1,142 @@
 {
   "cart/product-expired.png": {
-    "source": "src/dev/pages/购物车/assets/product-expired.png",
-    "renderedAt": "src/dev/pages/购物车.tsx:244",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
+    "renderedAt": null,
     "subject": "洋葱"
   },
   "cart/product-haoxian.png": {
-    "source": "src/dev/pages/购物车/assets/product-haoxian.png",
-    "renderedAt": "src/dev/pages/购物车.tsx:129",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
+    "renderedAt": null,
     "subject": "海鲜捞汁"
   },
   "cart/product-xiaocong.png": {
-    "source": "src/dev/pages/购物车/assets/product-xiaocong.png",
-    "renderedAt": "src/dev/pages/购物车.tsx:217",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
+    "renderedAt": null,
     "subject": "小葱"
   },
   "cart/product-yuanqi.png": {
-    "source": "src/dev/pages/购物车/assets/product-yuanqi.png",
-    "renderedAt": "src/dev/pages/购物车.tsx:177",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
+    "renderedAt": null,
     "subject": "元气森林"
   },
   "category/normal/个护清洁.png": {
-    "source": "src/dev/pages/分类页/assets/normal/个护清洁.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:71",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/乳品烘焙.png": {
-    "source": "src/dev/pages/分类页/assets/normal/乳品烘焙.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:64",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/快手菜.png": {
-    "source": "src/dev/pages/分类页/assets/normal/快手菜.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:66",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/水产海鲜.png": {
-    "source": "src/dev/pages/分类页/assets/normal/水产海鲜.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:62",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/水果鲜花.png": {
-    "source": "src/dev/pages/分类页/assets/normal/水果鲜花.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:63",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/火锅到家.png": {
-    "source": "src/dev/pages/分类页/assets/normal/火锅到家.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:70",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/熟食卤味.png": {
-    "source": "src/dev/pages/分类页/assets/normal/熟食卤味.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:65",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/粮油调味.png": {
-    "source": "src/dev/pages/分类页/assets/normal/粮油调味.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:68",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/肉禽蛋.png": {
-    "source": "src/dev/pages/分类页/assets/normal/肉禽蛋.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:61",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/蔬菜豆制品.png": {
-    "source": "src/dev/pages/分类页/assets/normal/蔬菜豆制品.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:60",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/速食冻品.png": {
-    "source": "src/dev/pages/分类页/assets/normal/速食冻品.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:67",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/normal/酒水饮料.png": {
-    "source": "src/dev/pages/分类页/assets/normal/酒水饮料.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:69",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/个护清洁.png": {
-    "source": "src/dev/pages/分类页/assets/selected/个护清洁.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:71",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/乳品烘焙.png": {
-    "source": "src/dev/pages/分类页/assets/selected/乳品烘焙.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:64",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/快手菜.png": {
-    "source": "src/dev/pages/分类页/assets/selected/快手菜.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:66",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/水产海鲜.png": {
-    "source": "src/dev/pages/分类页/assets/selected/水产海鲜.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:62",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/水果鲜花.png": {
-    "source": "src/dev/pages/分类页/assets/selected/水果鲜花.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:63",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/火锅到家.png": {
-    "source": "src/dev/pages/分类页/assets/selected/火锅到家.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:70",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/熟食卤味.png": {
-    "source": "src/dev/pages/分类页/assets/selected/熟食卤味.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:65",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/粮油调味.png": {
-    "source": "src/dev/pages/分类页/assets/selected/粮油调味.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:68",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/肉禽蛋.png": {
-    "source": "src/dev/pages/分类页/assets/selected/肉禽蛋.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:61",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/蔬菜豆制品.png": {
-    "source": "src/dev/pages/分类页/assets/selected/蔬菜豆制品.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:60",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/速食冻品.png": {
-    "source": "src/dev/pages/分类页/assets/selected/速食冻品.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:67",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "category/selected/酒水饮料.png": {
-    "source": "src/dev/pages/分类页/assets/selected/酒水饮料.png",
-    "renderedAt": "src/dev/pages/分类页.tsx:69",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19364:84030",
+    "renderedAt": null,
     "subject": null
   },
   "checkout/product-yuanqi-qipaoshui.png": {
@@ -145,258 +145,258 @@
     "subject": "元气森林气泡水"
   },
   "goods/信息流商品图/1.png": {
-    "source": "src/dev/assets/商品图/信息流商品图/1.png",
-    "renderedAt": "src/dev/pages/首页.tsx:90；src/dev/pages/分类页.tsx:97",
+    "source": null,
+    "renderedAt": null,
     "subject": "茼蒿"
   },
   "goods/信息流商品图/4.png": {
-    "source": "src/dev/assets/商品图/信息流商品图/4.png",
-    "renderedAt": "src/dev/pages/首页.tsx:91；src/dev/pages/分类页.tsx:105",
+    "source": null,
+    "renderedAt": null,
     "subject": "生蚝"
   },
   "goods/宝妈严选/01.png": {
-    "source": "src/dev/assets/商品图/宝妈严选/01.png",
-    "renderedAt": "src/dev/pages/首页.tsx:94",
+    "source": null,
+    "renderedAt": null,
     "subject": "奶酪条"
   },
   "goods/宝妈严选/04.png": {
-    "source": "src/dev/assets/商品图/宝妈严选/04.png",
-    "renderedAt": "src/dev/pages/首页.tsx:102",
+    "source": null,
+    "renderedAt": null,
     "subject": "玉兔抱月"
   },
   "goods/紫/车厘子01.png": {
-    "source": "src/dev/assets/商品图/紫/车厘子01.png",
-    "renderedAt": "src/dev/pages/首页.tsx:95",
+    "source": null,
+    "renderedAt": null,
     "subject": "车厘子"
   },
   "goods/自有品牌/叮咚好食光/01.png": {
-    "source": "src/dev/assets/商品图/自有品牌/叮咚好食光/01.png",
-    "renderedAt": "src/dev/pages/首页.tsx:100；src/dev/pages/分类页.tsx:131",
+    "source": null,
+    "renderedAt": null,
     "subject": "沙拉"
   },
   "goods/自有品牌/叮咚好食光/02.png": {
-    "source": "src/dev/assets/商品图/自有品牌/叮咚好食光/02.png",
-    "renderedAt": "src/dev/pages/首页.tsx:93；src/dev/pages/分类页.tsx:140",
+    "source": null,
+    "renderedAt": null,
     "subject": "麻酱凉皮"
   },
   "goods/自有品牌/叮咚好食光/03.png": {
-    "source": "src/dev/assets/商品图/自有品牌/叮咚好食光/03.png",
-    "renderedAt": "src/dev/pages/首页.tsx:101；src/dev/pages/分类页.tsx:148",
+    "source": null,
+    "renderedAt": null,
     "subject": "三明治"
   },
   "goods/自有品牌/良芯匠人/01.png": {
-    "source": "src/dev/assets/商品图/自有品牌/良芯匠人/01.png",
-    "renderedAt": "src/dev/pages/首页.tsx:92；src/dev/pages/分类页.tsx:114",
+    "source": null,
+    "renderedAt": null,
     "subject": "白馒头"
   },
   "goods/自有品牌/良芯匠人/02.png": {
-    "source": "src/dev/assets/商品图/自有品牌/良芯匠人/02.png",
-    "renderedAt": "src/dev/pages/首页.tsx:99；src/dev/pages/分类页.tsx:123",
+    "source": null,
+    "renderedAt": null,
     "subject": "花卷"
   },
   "goods/自有品牌/蔡长青/01.png": {
-    "source": "src/dev/assets/商品图/自有品牌/蔡长青/01.png",
-    "renderedAt": "src/dev/pages/首页.tsx:103；src/dev/pages/分类页.tsx:157",
+    "source": null,
+    "renderedAt": null,
     "subject": "蛋饺"
   },
   "home/hero-bg.png": {
-    "source": "src/dev/pages/首页/assets/hero-bg.png",
-    "renderedAt": "src/dev/pages/首页.tsx:411",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/mask-group.png": {
-    "source": "src/dev/pages/首页/assets/Mask group.png",
-    "renderedAt": "src/dev/pages/首页.tsx:314",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/tab-img-1.png": {
-    "source": "src/dev/pages/首页/assets/tab-img-1.png",
-    "renderedAt": "src/dev/pages/首页.tsx:107",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/tab-img-2.png": {
-    "source": "src/dev/pages/首页/assets/tab-img-2.png",
-    "renderedAt": "src/dev/pages/首页.tsx:108",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/tab-img-3.png": {
-    "source": "src/dev/pages/首页/assets/tab-img-3.png",
-    "renderedAt": "src/dev/pages/首页.tsx:109",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/tab-img-4.png": {
-    "source": "src/dev/pages/首页/assets/tab-img-4.png",
-    "renderedAt": "src/dev/pages/首页.tsx:110",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "home/tab-img-5.png": {
-    "source": "src/dev/pages/首页/assets/tab-img-5.png",
-    "renderedAt": "src/dev/pages/首页.tsx:111",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
+    "renderedAt": null,
     "subject": null
   },
   "product/radish-main.jpg": {
-    "source": "ddds 里没有逐字节相同的文件：画面与 ddds mocks/assets/商品详情/白萝卜主图.jpg 相同（同一张白萝卜主图），尺寸 446×600、字节不同（ddds 原图 1290×1733）；阶段 1 计划 docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md:508 写的是从 ddds mocks/assets/商品详情/ 复制，缩小与重新编码的过程没有记录",
+    "source": null,
     "renderedAt": null,
     "subject": "白萝卜"
   },
   "product/图文详情-长图.jpg": {
-    "source": "mocks/assets/商品详情/图文详情-长图.jpg",
-    "renderedAt": "mocks/详情.json:56",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/灵魂食材-白萝卜.jpg": {
-    "source": "mocks/assets/商品详情/灵魂食材-白萝卜.jpg",
-    "renderedAt": "mocks/菜谱.json:9",
+    "source": null,
+    "renderedAt": null,
     "subject": "白萝卜"
   },
   "product/菜谱作者头像.png": {
-    "source": "mocks/assets/商品详情/菜谱作者头像.png",
-    "renderedAt": "mocks/菜谱.json:16",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/菜谱封面-法式萝卜.jpg": {
-    "source": "mocks/assets/商品详情/菜谱封面-法式萝卜.jpg",
-    "renderedAt": "mocks/菜谱.json:20",
+    "source": null,
+    "renderedAt": null,
     "subject": "法式萝卜"
   },
   "product/菜谱封面-萝卜炖牛腩.jpg": {
-    "source": "mocks/assets/商品详情/菜谱封面-萝卜炖牛腩.jpg",
-    "renderedAt": "mocks/菜谱.json:6",
+    "source": null,
+    "renderedAt": null,
     "subject": "萝卜炖牛腩"
   },
   "product/评价图1.jpg": {
-    "source": "mocks/assets/商品详情/评价图1.jpg",
-    "renderedAt": "mocks/评价.json:21",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/评价图2.jpg": {
-    "source": "mocks/assets/商品详情/评价图2.jpg",
-    "renderedAt": "mocks/评价.json:22",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/评价图3.jpg": {
-    "source": "mocks/assets/商品详情/评价图3.jpg",
-    "renderedAt": "mocks/评价.json:23",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/评价图4.jpg": {
-    "source": "mocks/assets/商品详情/评价图4.jpg",
-    "renderedAt": "mocks/评价.json:24",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "product/评价头像.png": {
-    "source": "mocks/assets/商品详情/评价头像.png",
-    "renderedAt": "mocks/评价.json:11",
+    "source": null,
+    "renderedAt": null,
     "subject": null
   },
   "profile/ad/免费领绿卡.svg": {
-    "source": "src/dev/pages/我的/assets/ad/免费领绿卡.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:170",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/ad/叮咚果园.svg": {
-    "source": "src/dev/pages/我的/assets/ad/叮咚果园.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:172",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/ad/叮咚鱼塘.svg": {
-    "source": "src/dev/pages/我的/assets/ad/叮咚鱼塘.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:168",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/ad/福利中心.png": {
-    "source": "src/dev/pages/我的/assets/ad/福利中心.png",
-    "renderedAt": "src/dev/pages/我的.tsx:169",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/ad/邀友领好礼.png": {
-    "source": "src/dev/pages/我的/assets/ad/邀友领好礼.png",
-    "renderedAt": "src/dev/pages/我的.tsx:171",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/order/product-thumb.png": {
-    "source": "src/dev/pages/我的/assets/order/product-thumb.png",
-    "renderedAt": "src/dev/pages/我的.tsx:435",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": "鸡蛋"
   },
   "profile/order/售后退款.svg": {
-    "source": "src/dev/pages/我的/assets/order/售后退款.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:146",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/order/待发货.svg": {
-    "source": "src/dev/pages/我的/assets/order/待发货.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:144",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/order/待支付.svg": {
-    "source": "src/dev/pages/我的/assets/order/待支付.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:143",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/order/待评价.svg": {
-    "source": "src/dev/pages/我的/assets/order/待评价.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:145",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/order/我的订单.svg": {
-    "source": "src/dev/pages/我的/assets/order/我的订单.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:147",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/profile/avatar.png": {
-    "source": "src/dev/pages/我的/assets/profile/avatar.png",
-    "renderedAt": "src/dev/pages/我的.tsx:204",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/人才招募.svg": {
-    "source": "src/dev/pages/我的/assets/service/人才招募.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:162",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/企业采购.svg": {
-    "source": "src/dev/pages/我的/assets/service/企业采购.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:160",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/商品收藏.svg": {
-    "source": "src/dev/pages/我的/assets/service/商品收藏.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:152",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/客服与帮助.svg": {
-    "source": "src/dev/pages/我的/assets/service/客服与帮助.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:155",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/开具发票.svg": {
-    "source": "src/dev/pages/我的/assets/service/开具发票.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:156",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/微信公众号.svg": {
-    "source": "src/dev/pages/我的/assets/service/微信公众号.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:161",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/意见反馈.svg": {
-    "source": "src/dev/pages/我的/assets/service/意见反馈.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:159",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/扫一扫.svg": {
-    "source": "src/dev/pages/我的/assets/service/扫一扫.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:163",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/收货地址.svg": {
-    "source": "src/dev/pages/我的/assets/service/收货地址.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:154",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   },
   "profile/service/菜谱.svg": {
-    "source": "src/dev/pages/我的/assets/service/菜谱.svg",
-    "renderedAt": "src/dev/pages/我的.tsx:153",
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
+    "renderedAt": null,
     "subject": null
   }
 }
