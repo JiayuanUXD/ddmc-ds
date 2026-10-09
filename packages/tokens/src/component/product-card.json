@@ -227,6 +227,17 @@
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右上角标文字色 #FF4E15，色板无精确对应）"
     },
+    "image-badge-text-dark": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片角标深灰文字",
+          "provisional": true
+        }
+      },
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（设计上下文「商品图-三」图片角标复合文字色 #333333，与 image-badge-text-style/image-badge-mini-text 两个已有文字样式变量同属一处图片角标，分别对应角标上 13px 粗体与 6.5px 半粗体两段文字的颜色，此前只登记了字体样式没有登记颜色；色板无精确对应）"
+    },
     "image-tag-right-gap": {
       "$type": "dimension",
       "$value": "69px",

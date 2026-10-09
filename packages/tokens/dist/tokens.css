@@ -405,6 +405,7 @@
   --product-card-image-badge-mini-text: 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --product-card-image-badge-shadow: 0px 0px 0.5px 0px rgba(39,95,237,0.5);
   --product-card-image-badge-text: #FF4E15;
+  --product-card-image-badge-text-dark: #333333;
   --product-card-image-badge-text-style: 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif;
   --product-card-image-badge-text-style-letter-spacing: -0.13px;
   --product-card-image-tag-right-gap: 69px;

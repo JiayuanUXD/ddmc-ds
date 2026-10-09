@@ -541,6 +541,7 @@ export const vars = {
     "imageBadgeMiniText": "var(--product-card-image-badge-mini-text)",
     "imageBadgeShadow": "var(--product-card-image-badge-shadow)",
     "imageBadgeText": "var(--product-card-image-badge-text)",
+    "imageBadgeTextDark": "var(--product-card-image-badge-text-dark)",
     "imageBadgeTextStyle": "var(--product-card-image-badge-text-style)",
     "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
     "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
@@ -2300,6 +2301,7 @@ export const values = {
       "color": "rgba(39,95,237,0.5)"
     },
     "imageBadgeText": "#FF4E15",
+    "imageBadgeTextDark": "#333333",
     "imageBadgeTextStyle": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
       "fontSize": "13px",
@@ -4749,6 +4751,7 @@ export const values = {
         "color": "rgba(39,95,237,0.5)"
       },
       "imageBadgeText": "#FF4E15",
+      "imageBadgeTextDark": "#333333",
       "imageBadgeTextStyle": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
         "fontSize": "13px",

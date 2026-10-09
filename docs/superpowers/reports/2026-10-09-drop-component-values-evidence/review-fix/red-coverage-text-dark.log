@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/tools/figma
+
+ ❯ test/coverage.test.ts (93 tests | 1 failed | 90 skipped) 48ms
+     × 颜色 #333333（「商品图-三」图片角标两段文字的颜色）主归属是 product-card.image-badge-text-dark，不是缺货胶囊底色 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/coverage.test.ts > 真实仓库数据：最新代理普查里只靠组件值精确命中的取值仍归属原变量（2026-10-09 裁定） > 颜色 #333333（「商品图-三」图片角标两段文字的颜色）主归属是 product-card.image-badge-text-dark，不是缺货胶囊底色
+AssertionError: expected { Object (group, key, ...) } to match object { status: 'exact', …(1) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "status": "exact",
+-   "token": "product-card.image-badge-text-dark",
++   "token": "product-card.out-of-stock-dark-bg",
+  }
+
+ ❯ test/coverage.test.ts:1046:19
+    1044|   it('颜色 #333333（「商品图-三」图片角标两段文字的颜色）主归属是 product-card.image-badge-text…
+    1045|     const value = realReport().values.find((v) => v.group === 'color' …
+    1046|     expect(value).toMatchObject({ status: 'exact', token: 'product-car…
+       |                   ^
+    1047|     expect(value!.tokens).toContain('product-card.image-badge-text-dar…
+    1048|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 90 skipped (93)
+   Start at  11:50:10
+   Duration  290ms (transform 95ms, setup 0ms, import 171ms, tests 48ms, environment 0ms)
+
+exit=1

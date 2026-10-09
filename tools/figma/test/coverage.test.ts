@@ -1019,18 +1019,19 @@ describe('runCoverage：写 coverage.json 与 coverage.md 到普查目录', () =
   })
 })
 
-// 2026-10-09 舍弃文档站「组件值」页时清理无人使用的组件值，主会话对两条删除的裁定：普查取值要归属到原来精确命中的组件值，
-// 不能改靠「出处证据不足」的例外（button.danger-gradient-bg），也不能按 ≤1px 规则巧合地归到语义无关的变量（product-card.image-tag-right-gap
-// → product-card.new-user-content-height）。这里用真实仓库数据（tokens.json、已接受的例外、componentMap）重算最新代理普查，
-// 普查取值复制到临时目录里算，不改仓库里提交的 coverage.json。
-describe('真实仓库数据：最新代理普查里只靠组件值精确命中的两个取值仍归属原变量（2026-10-09 裁定）', () => {
+// 2026-10-09 舍弃文档站「组件值」页时清理无人使用的组件值，主会话对三条删除的裁定：普查取值要归属到原来精确命中的组件值，
+// 不能改靠「出处证据不足」的例外（button.danger-gradient-bg），也不能巧合地归到语义无关的变量（product-card.image-tag-right-gap
+// 按 ≤1px 归到 new-user-content-height；product-card.image-badge-text-dark 删后 #333333 的主归属变成缺货胶囊底色 out-of-stock-dark-bg）。
+// 这里用真实仓库数据（tokens.json、已接受的例外、componentMap）重算最新代理普查，普查取值复制到临时目录里算，不改仓库里提交的 coverage.json。
+describe('真实仓库数据：最新代理普查里只靠组件值精确命中的取值仍归属原变量（2026-10-09 裁定）', () => {
+  const CENSUS = '2026-09-26-proxy-5'
+  const censusSource = join(REPO_ROOT, 'governance', 'census', CENSUS)
+
   function realReport(): CoverageReport {
-    const name = '2026-09-26-proxy-5'
-    const source = join(REPO_ROOT, 'governance', 'census', name)
-    const censusDir = join(mkTmp(), name)
+    const censusDir = join(mkTmp(), CENSUS)
     mkdirSync(censusDir, { recursive: true })
-    for (const file of ['values.json', 'sources.json']) writeFileSync(join(censusDir, file), readFileSync(join(source, file)))
-    return runCoverage({ root: REPO_ROOT, censusDir, censusName: name, rules, log: () => {} }).report
+    for (const file of ['values.json', 'sources.json']) writeFileSync(join(censusDir, file), readFileSync(join(censusSource, file)))
+    return runCoverage({ root: REPO_ROOT, censusDir, censusName: CENSUS, rules, log: () => {} }).report
   }
 
   it('渐变 #FF3133→#EC1212@90 精确命中 button.danger-gradient-bg，间距 69 精确命中 product-card.image-tag-right-gap', () => {
@@ -1040,10 +1041,21 @@ describe('真实仓库数据：最新代理普查里只靠组件值精确命中�
     expect(find('spacing', '69')).toMatchObject({ status: 'exact', tokens: ['product-card.image-tag-right-gap'] })
   })
 
-  it('总覆盖率 1810/1819，已登记例外 41 次、阶段 1 组件层 29 次（与舍弃组件值页之前相同）', () => {
+  it('颜色 #333333（「商品图-三」图片角标两段文字的颜色）主归属是 product-card.image-badge-text-dark，不是缺货胶囊底色', () => {
+    const value = realReport().values.find((v) => v.group === 'color' && v.key === '#333333')
+    expect(value).toMatchObject({ status: 'exact', token: 'product-card.image-badge-text-dark' })
+    expect(value!.tokens).toContain('product-card.image-badge-text-dark')
+  })
+
+  // 评审 Minor 1：不写死总数（1810/1819、例外 41……），和提交的最新普查报告比——以后普查或例外有正当变化，重跑 pnpm tokens:coverage 提交即可，
+  // 这条只在「改了设计变量、例外或普查却没重跑覆盖率」时失败。
+  it('重算结果与提交的最新普查 coverage.json 一致：总数、各类别、各层级，以及每个取值的判定与命中变量', () => {
     const report = realReport()
-    expect(report.total).toMatchObject({ occurrences: 1819, covered: 1810 })
-    expect(report.byTier.exception).toBe(41)
-    expect(report.byTier.componentPhase1).toBe(29)
+    const committed = JSON.parse(readFileSync(join(censusSource, 'coverage.json'), 'utf8')) as CoverageReport
+    expect(report.total).toEqual(committed.total)
+    expect(report.byCategory).toEqual(committed.byCategory)
+    expect(report.byTier).toEqual(committed.byTier)
+    const verdicts = (r: CoverageReport) => r.values.map((v) => ({ group: v.group, key: v.key, count: v.count, status: v.status, tokens: v.tokens ?? [] }))
+    expect(verdicts(report)).toEqual(verdicts(committed))
   })
 })

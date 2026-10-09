@@ -1,5 +1,6 @@
-# 删除的 16 条组件值（2026-10-09，舍弃「设计变量 · 组件值」页）。逐条复核结论见 ../review/review-table.md。
-# 原来删 18 条；主会话裁定后恢复 button.danger-gradient-bg、product-card.image-tag-right-gap（见 ../ruling/README.md），这里已去掉这两行。
+# 删除的 15 条组件值（2026-10-09，舍弃「设计变量 · 组件值」页）。逐条复核结论见 ../review/review-table.md。
+# 原来删 18 条；主会话裁定后恢复 button.danger-gradient-bg、product-card.image-tag-right-gap（见 ../ruling/README.md），
+# 评审后按同一裁定再恢复 product-card.image-badge-text-dark（见 ../review-fix/README.md），这里已去掉这三行。
 # 已弃用别名（13 条）：组件代码早已改用替代变量，弃用别名不参与覆盖率比对（coverage.ts 的 isUsable 排除 deprecated）
 add-to-cart-bar.badge-text
 nav-bar.badge-text
@@ -17,5 +18,3 @@ tab.padding-x-two-col
 # 没人用、普查里也不是只靠它覆盖（2 条）
 icon-grid.badge-font-size
 tag.border-green-subtle
-# 没人用、删掉后普查取值仍由别的组件值精确命中（1 条）：#333333 仍由 product-card.out-of-stock-dark-bg 精确命中
-product-card.image-badge-text-dark

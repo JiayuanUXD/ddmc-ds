@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-09T03:21:31.178Z",
+  "generatedAt": "2026-10-09T03:51:57.660Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -2024,8 +2024,9 @@
       "key": "#333333",
       "count": 3,
       "status": "exact",
-      "token": "product-card.out-of-stock-dark-bg",
+      "token": "product-card.image-badge-text-dark",
       "tokens": [
+        "product-card.image-badge-text-dark",
         "product-card.out-of-stock-dark-bg"
       ],
       "distance": 0,

@@ -32,7 +32,7 @@
 | 11 | `product-card.image-badge-mini-text` | 留·覆盖率 | 同上；普查文字样式 6.5/6.55/600（1 次） | ProductCard 的 rules.md |
 | 12 | `product-card.image-badge-shadow` | 留·覆盖率 | 同上；普查阴影（1 次） | ProductCard 的 rules.md |
 | 13 | `product-card.image-badge-text` | 留·覆盖率 | 同上；普查颜色 #FF4E15（1 次） | ProductCard 的 rules.md |
-| 14 | `product-card.image-badge-text-dark` | 删 | 无人用；普查颜色 #333333（3 次）同时精确命中 `product-card.out-of-stock-dark-bg`，删后仍覆盖 | — |
+| 14 | `product-card.image-badge-text-dark` | 留·覆盖率（主会话裁定） | 无人用；它是「商品图-三」图片角标两段文字（第 15、11 行那两条文字样式所在节点）的颜色。普查颜色 #333333（3 次）主归属是它；删后覆盖率不变，但主归属会变成语义无关的缺货胶囊底色 `product-card.out-of-stock-dark-bg`。初版删除时写成「删后仍覆盖、不影响归属」，这个说法不对（评审 Important 1）；按同一裁定恢复 | ProductCard 的 rules.md |
 | 15 | `product-card.image-badge-text-style` | 留·覆盖率 | 无人用；普查文字样式 DdmcSans 13/17.39/700（1 次）只靠它覆盖 | ProductCard 的 rules.md |
 | 16 | `product-card.image-tag-right-gap` | 留·覆盖率（主会话裁定） | 无人用；普查间距 69（1 次）只靠它精确命中，删后会按 ≤1px 规则巧合地归到语义无关的 `product-card.new-user-content-height`（68px）。初版删除，主会话裁定恢复 | ProductCard 的 rules.md |
 | 17 | `product-card.light-green-badge-bg` | 留·覆盖率 | 无人用；普查颜色 #E6F8EC（1 次）只靠它覆盖 | ProductCard 的 rules.md |
@@ -58,8 +58,9 @@
 | 53 | `tag.border-green-subtle` | 删 | 实现代码零引用；普查颜色 #B3E9C6（8 次）由语义变量 `color.status.success-border` 先命中（语义层优先于组件层），不靠它覆盖 | — |
 | 54–60 | `toast.bg`、`toast.blur`、`toast.max-width`、`toast.min-width`、`toast.padding`、`toast.radius`、`toast.text` | 留·间接使用 | `packages/ui/src/toast/toast.css` 的 antd-mobile 覆盖样式；扫描补上 css 后进入清单（普查颜色 rgba(0,0,0,0.8) 也只靠 `toast.bg` 覆盖） | Toast 页「设计变量」 |
 
-合计：**删 16 条**（弃用别名 13、无人用且不影响覆盖率与归属 3）；**留 44 条**——只为覆盖率 15 条（写进 7 个组件的 rules.md）、其实有人用 29 条
-（扫描补漏 28 条进入使用清单，`menu.arrow-right` 写进 Menu 的 rules.md）。初版是删 18、留 42，第 2、16 行按主会话裁定改为保留（`../ruling/`）。
+合计：**删 15 条**（弃用别名 13、无人用且普查里不靠它们覆盖 2：`icon-grid.badge-font-size`、`tag.border-green-subtle`）；**留 45 条**——只为覆盖率 16 条
+（写进 7 个组件的 rules.md）、其实有人用 29 条（扫描补漏 28 条进入使用清单，`menu.arrow-right` 写进 Menu 的 rules.md）。
+初版是删 18、留 42；第 2、16 行按主会话裁定改为保留（`../ruling/`），第 14 行评审后按同一裁定改为保留（`../review-fix/`）。
 
 4 个「待迁移」组（没有同名契约）：`home-hero-info`（1 条，留·覆盖率）、`product-main-image`（2 条，留·覆盖率）、`product-image-tag-single`（8 条，全部删、删文件）、
 `tab`（1 条，删、删文件）。四组里没有任何一条被组件用到；保留的 3 条路径不改名。
