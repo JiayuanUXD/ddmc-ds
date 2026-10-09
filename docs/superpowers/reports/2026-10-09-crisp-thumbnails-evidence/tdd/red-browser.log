@@ -1,0 +1,340 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/apps/docs
+
+ ❯ |browser (chromium)| test/browser/components-overview.test.tsx (27 tests | 17 failed) 5088ms
+     × 四个分组；Button 卡片带缩略图并链接到详情页；组件栏目标签指向总览 705ms
+     × 每张卡片都有缩略图（地址非空、指向这个契约生成的缩略图）；缩略图是装饰图，alt 为空（名称就在旁边） 200ms
+     × 缩略图框是预览舞台色；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边 566ms
+     × 缩略图框是预览舞台色；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边 233ms
+     × Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 220ms
+     × SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 270ms
+     × Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 246ms
+     × 小组件按真实尺寸显示（缩略图每 docs.overview-thumbnail-density 个像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下 217ms
+     × 每张卡片都是：组件内容居中（±2px）、没有被裁掉 201ms
+     × 内容占满设备框的（整屏浮层、骨架）不加留白、上下只留空隙；别的四周照旧留出空隙加留白 200ms
+     × 每张卡片的组件都不顶到缩略区内沿：四边至少留出缩略区声明的空隙（--thumb-gap），不是整屏的再加留白（--thumb-padding） 199ms
+     × Button（基础组件）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍 185ms
+     × Tag（基础组件）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍 187ms
+     × PromoBar（楼层）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍 212ms
+     × 每张卡片的缩略图都至少是显示尺寸的 2 倍像素 186ms
+     × Button：缩略图四角是透明像素，图里有不透明的组件本身 178ms
+     × Tag：缩略图四角是透明像素，图里有不透明的组件本身 198ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 四个分组；Button 卡片带缩略图并链接到详情页；组件栏目标签指向总览
+AssertionError: expected '/@fs/Users/liujiayuan/App/ddmc-ds/.cl…' to match /\/thumbnails\/Button\.png/thumbnails\
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/----------Button--------------------------1.png
+
+[32m- Expected:[39m
+/\/thumbnails\/Button\.png/
+
+[31m+ Received:[39m
+"/@fs/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/packages/ui/test/browser/__screenshots__/components.test.tsx/button-primary-large-chromium-darwin.png?no-inline"
+
+ ❯ test/browser/components-overview.test.tsx:53:36
+     51|     expect(card).not.toBeNull()
+     52|     const img = card.querySelector('img')!
+     53|     expect(img.getAttribute('src')).toMatch(/\/thumbnails\/Button\.png…
+       |                                    ^
+     54|     await expect.poll(() => img.complete && img.naturalWidth > 0, LAZY…
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 每张卡片都有缩略图（地址非空、指向这个契约生成的缩略图）；缩略图是装饰图，alt 为空（名称就在旁边）
+AssertionError: /components/Button 的缩略图不是它自己生成的那张: expected '/@fs/Users/liujiayuan/App/ddmc-ds/.cl…' to match /\/thumbnails\/Button\.png/thumbnails\
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/------------------------------------------alt------------1.png
+
+[32m- Expected:[39m
+/\/thumbnails\/Button\.png/
+
+[31m+ Received:[39m
+"/@fs/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/packages/ui/test/browser/__screenshots__/components.test.tsx/button-primary-large-chromium-darwin.png?no-inline"
+
+ ❯ test/browser/components-overview.test.tsx:79:65
+     77|       expect(img, `${name} 没有缩略图`).not.toBeNull()
+     78|       expect(img!.getAttribute('src'), `${name} 的缩略图地址是空的`).toBeTruthy…
+     79|       expect(img!.getAttribute('src'), `${name} 的缩略图不是它自己生成的那张`).toMat…
+       |                                                                 ^
+     80|       expect(img!.getAttribute('alt'), `${name} 的缩略图 alt 应该为空：旁边就是名称，重…
+     81|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：light 主题下的缩略图框 > 缩略图框是预览舞台色；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：dark 主题下的缩略图框 > 缩略图框是预览舞台色；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边
+AssertionError: /components/Button 缩略图外面的 .docs-overview-thumb-canvas不该有底色: expected 'rgb(255, 255, 255)' to be 'rgba(0, 0, 0, 0)' // Object.is equality
+
+Failure screenshots:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----light-------------------------------------------------------------------1.png
+  - test/browser/__screenshots__/components-overview.test.tsx/-----dark-------------------------------------------------------------------1.png
+
+Expected: [32m"rgb[7ma(0, 0, 0, 0[27m)"[39m
+Received: [31m"rgb[7m(255, 255, 255[27m)"[39m
+
+ ❯ test/browser/components-overview.test.tsx:177:50
+    175|         const s = getComputedStyle(element)
+    176|         const what = element === img ? `${name} 的缩略图` : `${name} 缩略图外面…
+    177|         expect(s.backgroundColor, `${what}不该有底色`).toBe('rgba(0, 0, 0, …
+       |                                                  ^
+    178|         expect(s.backgroundImage, `${what}不该有底图`).toBe('none')
+    179|         expect([s.borderTopWidth, s.borderRightWidth, s.borderBottomWi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/Button：组件内容的中心与缩略区中心横向差 168.99px: expected 168.9921875 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------Button------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:268:70
+    266|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    267|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    268|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    269|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    270|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:316:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/SoulRecipe：组件内容的中心与缩略区中心横向差 10.06px: expected 10.0625 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------SoulRecipe-----------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:268:70
+    266|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    267|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    268|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    269|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    270|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:316:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/Menu：组件内容的中心与缩略区中心横向差 -130.01px: expected 130.0078125 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------Menu----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:268:70
+    266|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    267|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    268|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    269|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    270|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:316:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 小组件按真实尺寸显示（缩略图每 docs.overview-thumbnail-density 个像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下
+AssertionError: 缩略图像素密度（设计变量 docs.overview-thumbnail-density）: expected NaN to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/------------------------------docs-overview-thumbnail-density-------1---CSS------------------------------------1.png
+
+ ❯ test/browser/components-overview.test.tsx:325:69
+    323|     const root = getComputedStyle(document.documentElement)
+    324|     const density = parseFloat(root.getPropertyValue('--docs-overview-…
+    325|     expect(density, '缩略图像素密度（设计变量 docs.overview-thumbnail-density）').t…
+       |                                                                     ^
+    326|     for (const name of ['Button', 'Menu']) {
+    327|       const card = overviewCard(name)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 每张卡片都是：组件内容居中（±2px）、没有被裁掉
+AssertionError: /components/Button：组件内容的中心与缩略区中心横向差 168.99px: expected 168.9921875 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:268:70
+    266|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    267|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    268|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    269|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    270|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:351:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，组件不顶到缩略区内沿 > 内容占满设备框的（整屏浮层、骨架）不加留白、上下只留空隙；别的四周照旧留出空隙加留白
+AssertionError: 缩略区声明了组件四周的留白: expected NaN to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-------------------------------------------------------------------1.png
+
+ ❯ test/browser/components-overview.test.tsx:398:39
+    396|       const { thumb, gaps } = gapsOf(overviewCard(name))
+    397|       const { gap, padding } = insetsOf(thumb)
+    398|       expect(padding, '缩略区声明了组件四周的留白').toBeGreaterThan(0)
+       |                                       ^
+    399|       for (const [side, value] of Object.entries(gaps)) expect(value, …
+    400|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，组件不顶到缩略区内沿 > 每张卡片的组件都不顶到缩略区内沿：四边至少留出缩略区声明的空隙（--thumb-gap），不是整屏的再加留白（--thumb-padding）
+AssertionError: Button 顶到了缩略区右沿（空隙 -234.66px）: expected -234.65625 to be greater than or equal to 1
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/----------------------------------------------------------thumb-gap--------------thumb-padding--1.png
+
+ ❯ test/browser/components-overview.test.tsx:411:116
+    409|     // 先看有没有顶到（空隙不到 1px），再看空隙是不是缩略区声明的那么大
+    410|     for (const { name, gaps } of measured) {
+    411|       for (const [side, gap] of Object.entries(gaps)) expect(gap, `${n…
+       |                                                                                                                    ^
+    412|     }
+    413|     for (const { name, thumb, gaps } of measured) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图清晰（2 倍屏上不放大像素） > Button（基础组件）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍
+AssertionError: Button：自然像素宽 390，显示宽 390.00: expected 390 to be greater than or equal to 780
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------2-----------Button----------------------------2---1.png
+
+ ❯ expectDense test/browser/components-overview.test.tsx:451:96
+    449|   function expectDense(name: string, img: HTMLImageElement) {
+    450|     const shown = img.getBoundingClientRect()
+    451|     expect(img.naturalWidth, `${name}：自然像素宽 ${img.naturalWidth}，显示宽 ${…
+       |                                                                                                ^
+    452|     expect(img.naturalHeight, `${name}：自然像素高 ${img.naturalHeight}，显示高 …
+    453|   }
+ ❯ test/browser/components-overview.test.tsx:466:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图清晰（2 倍屏上不放大像素） > Tag（基础组件）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍
+AssertionError: Tag：自然像素宽 390，显示宽 390.00: expected 390 to be greater than or equal to 780
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------2-----------Tag----------------------------2---1.png
+
+ ❯ expectDense test/browser/components-overview.test.tsx:451:96
+    449|   function expectDense(name: string, img: HTMLImageElement) {
+    450|     const shown = img.getBoundingClientRect()
+    451|     expect(img.naturalWidth, `${name}：自然像素宽 ${img.naturalWidth}，显示宽 ${…
+       |                                                                                                ^
+    452|     expect(img.naturalHeight, `${name}：自然像素高 ${img.naturalHeight}，显示高 …
+    453|   }
+ ❯ test/browser/components-overview.test.tsx:466:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图清晰（2 倍屏上不放大像素） > PromoBar（楼层）：缩略图的自然像素宽、高至少是显示宽、高的 2 倍
+AssertionError: PromoBar：自然像素宽 390，显示宽 236.14: expected 390 to be greater than or equal to 472.28125
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------2-----------PromoBar--------------------------2---1.png
+
+ ❯ expectDense test/browser/components-overview.test.tsx:451:96
+    449|   function expectDense(name: string, img: HTMLImageElement) {
+    450|     const shown = img.getBoundingClientRect()
+    451|     expect(img.naturalWidth, `${name}：自然像素宽 ${img.naturalWidth}，显示宽 ${…
+       |                                                                                                ^
+    452|     expect(img.naturalHeight, `${name}：自然像素高 ${img.naturalHeight}，显示高 …
+    453|   }
+ ❯ test/browser/components-overview.test.tsx:466:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图清晰（2 倍屏上不放大像素） > 每张卡片的缩略图都至少是显示尺寸的 2 倍像素
+AssertionError: /components/Button：自然像素宽 390，显示宽 390.00: expected 390 to be greater than or equal to 780
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------2-----------------------------2-----1.png
+
+ ❯ expectDense test/browser/components-overview.test.tsx:451:96
+    449|   function expectDense(name: string, img: HTMLImageElement) {
+    450|     const shown = img.getBoundingClientRect()
+    451|     expect(img.naturalWidth, `${name}：自然像素宽 ${img.naturalWidth}，显示宽 ${…
+       |                                                                                                ^
+    452|     expect(img.naturalHeight, `${name}：自然像素高 ${img.naturalHeight}，显示高 …
+    453|   }
+ ❯ test/browser/components-overview.test.tsx:476:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里只有组件本身，没有白底 > Button：缩略图四角是透明像素，图里有不透明的组件本身
+AssertionError: Button 缩略图的四角（左上、右上、左下、右下）: expected [ 255, 255, 255, 255 ] to deeply equal [ +0, +0, +0, +0 ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/---------------------Button------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[2m  ][22m
+
+ ❯ test/browser/components-overview.test.tsx:493:130
+    491|     const { data, width, height } = await pixelsOf(img.currentSrc || i…
+    492|     const alpha = (x: number, y: number) => data[(y * width + x) * 4 +…
+    493|     expect([alpha(0, 0), alpha(width - 1, 0), alpha(0, height - 1), al…
+       |                                                                                                                                  ^
+    494|     let opaque = 0
+    495|     for (let i = 3; i < data.length; i += 4) if (data[i] === 255) opaq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里只有组件本身，没有白底 > Tag：缩略图四角是透明像素，图里有不透明的组件本身
+AssertionError: Tag 缩略图的四角（左上、右上、左下、右下）: expected [ 255, 255, 255, 255 ] to deeply equal [ +0, +0, +0, +0 ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/---------------------Tag------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[31m+   255,[39m
+[2m  ][22m
+
+ ❯ test/browser/components-overview.test.tsx:493:130
+    491|     const { data, width, height } = await pixelsOf(img.currentSrc || i…
+    492|     const alpha = (x: number, y: number) => data[(y * width + x) * 4 +…
+    493|     expect([alpha(0, 0), alpha(width - 1, 0), alpha(0, height - 1), al…
+       |                                                                                                                                  ^
+    494|     let opaque = 0
+    495|     for (let i = 3; i < data.length; i += 4) if (data[i] === 255) opaq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 10 passed (27)
+   Start at  19:09:32
+   Duration  7.20s (transform 0ms, setup 126ms, import 446ms, tests 5.09s, environment 0ms)
+
+exit 1

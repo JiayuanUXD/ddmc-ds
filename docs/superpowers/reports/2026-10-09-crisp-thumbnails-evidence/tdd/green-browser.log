@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/apps/docs
+
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  19:33:04
+   Duration  4.18s (transform 0ms, setup 131ms, import 432ms, tests 2.40s, environment 0ms)
+
+exit 0
