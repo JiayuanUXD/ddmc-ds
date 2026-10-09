@@ -36,6 +36,7 @@
     "@vitest/browser-playwright": "^4.1.11",
     "playwright": "^1.63.0",
     "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",

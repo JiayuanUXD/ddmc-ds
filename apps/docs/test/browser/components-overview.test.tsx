@@ -1,4 +1,5 @@
 // 组件总览（方案 §5.1）：四个分组、卡片缩略图来自第一个示例的截图基准图、本页目录列出分组。
+// 设计负责人 2026-10-09 的要求：缩略图里的组件在缩略区里水平、垂直居中（参照 HeroUI 文档站的组件总览卡片），整屏类（浮层、骨架）居中后不能被裁掉。
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
@@ -150,22 +151,204 @@ describe('组件总览', () => {
 })
 
 // 设计负责人 2026-09-30 看过深色外壳之后的决定：深色外壳里缩略图框原来是一片片白色，现在是深色的预览舞台（docs.color.preview-stage），缩略图（组件自己的浅色截图，
-// 组件只有浅色）落在上面，带 1px 边框与圆角，读起来是一块浅色的屏幕。
+// 组件只有浅色）落在上面的一块浅色画布里。这块画布原来就是缩略图本身，带 1px 边框与 --radius-8 圆角；设计负责人 2026-10-09 要求去掉组件展示画布的描边、
+// 组件居中，画布改成包住组件内容的一块（图片本身与画布都没有边框），浅色下与舞台同色、看不出边界，深色下仍是一块带 --radius-8 圆角的浅色画布。
 describe.each([
   ['light', 'rgb(255, 255, 255)'],
   ['dark', 'rgb(26, 26, 26)'],
 ] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor) => {
-  it('缩略图框是预览舞台色；缩略图是带 1px 边框与 --radius-8 圆角的浅色画布，边框落在舞台上', async () => {
+  it('缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上', async () => {
     const screen = await renderOverview()
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
     await screen.getByRole('radio', { name: theme === 'dark' ? '深色' : '浅色' }).click()
     const card = document.querySelector('[data-docs-article] a.docs-overview-card[href="/components/Button"]')!
     const box = card.querySelector<HTMLElement>('.docs-overview-thumb')!
     const img = box.querySelector('img')!
+    const canvas = img.closest<HTMLElement>('.docs-overview-thumb-canvas')
+    expect(canvas, '缩略图外面包着一块浅色画布').not.toBeNull()
+    expect(box.contains(canvas), '画布在缩略图框里').toBe(true)
     expect(getComputedStyle(box).backgroundColor, '缩略图框').toBe(stageColor)
-    expect(getComputedStyle(img).backgroundColor, '缩略图的浅色画布').toBe('rgb(255, 255, 255)')
-    expect(getComputedStyle(img).borderTopWidth, '缩略图的边框').toBe('1px')
-    expect(getComputedStyle(img).borderTopLeftRadius, '缩略图的圆角是 --radius-8').toBe(getComputedStyle(document.documentElement).getPropertyValue('--radius-8').trim())
-    expect(getComputedStyle(img).backgroundClip, '浅色画布只画到内边距为止，边框落在舞台上').toBe('padding-box')
+    expect(getComputedStyle(canvas!).backgroundColor, '组件的浅色画布').toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(canvas!).borderTopLeftRadius, '画布的圆角是 --radius-8').toBe(getComputedStyle(document.documentElement).getPropertyValue('--radius-8').trim())
+    for (const [name, element] of [['画布', canvas!], ['缩略图', img]] as const) {
+      const s = getComputedStyle(element)
+      expect([s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth], `${name}没有描边`).toEqual(['0px', '0px', '0px', '0px'])
+    }
+  })
+})
+
+// ── 缩略图里组件居中（设计负责人 2026-10-09）────────────────────────────────────────────────
+// 「组件内容」由测试自己量：把卡片用的那张截图基准图铺在浅色画布色（--docs-color-stage，组件截图的底色就是它）上画进 canvas，
+// 与画布色不同的像素围成的矩形就是组件内容的包围盒（原图像素坐标）。不读文档站构建期算好的数据，独立核对；再按 img 元素在页面上的
+// 位置与缩放换算到屏幕上，与缩略区（.docs-overview-thumb）的中心比。
+
+type Rgb = readonly [number, number, number]
+
+/** 浅色画布色（--docs-color-stage）计算出来的 [r, g, b] */
+function stageRgb(): Rgb {
+  const probe = document.createElement('div')
+  probe.style.backgroundColor = 'var(--docs-color-stage)'
+  document.body.append(probe)
+  const css = getComputedStyle(probe).backgroundColor
+  probe.remove()
+  const match = css.match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+  if (!match) throw new Error(`认不出的浅色画布色：${css}`)
+  return [Number(match[1]), Number(match[2]), Number(match[3])]
+}
+
+interface ContentBox {
+  x: number
+  y: number
+  width: number
+  height: number
+  naturalWidth: number
+  naturalHeight: number
+}
+
+/** 截图里组件内容的包围盒（原图像素坐标）：整张图都是画布色时退回整张图 */
+async function contentBoxOf(src: string): Promise<ContentBox> {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+  const { naturalWidth: w, naturalHeight: h } = image
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const context = canvas.getContext('2d', { willReadFrequently: true })!
+  const [r, g, b] = stageRgb()
+  context.fillStyle = `rgb(${r}, ${g}, ${b})`
+  context.fillRect(0, 0, w, h)
+  context.drawImage(image, 0, 0)
+  const data = context.getImageData(0, 0, w, h).data
+  let [x0, y0, x1, y1] = [w, h, -1, -1]
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4
+      if (data[i] === r && data[i + 1] === g && data[i + 2] === b) continue
+      if (x < x0) x0 = x
+      if (x > x1) x1 = x
+      if (y < y0) y0 = y
+      if (y > y1) y1 = y
+    }
+  }
+  if (x1 < 0) return { x: 0, y: 0, width: w, height: h, naturalWidth: w, naturalHeight: h }
+  return { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1, naturalWidth: w, naturalHeight: h }
+}
+
+interface ScreenRect {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+/** 组件内容在屏幕上的矩形与缩放：img 元素的内容框（去掉边框、内边距）就是整张原图画出来的位置 */
+function contentOnScreen(img: HTMLImageElement, box: ContentBox): ScreenRect & { scale: number } {
+  const rect = img.getBoundingClientRect()
+  const s = getComputedStyle(img)
+  const left = rect.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft)
+  const top = rect.top + parseFloat(s.borderTopWidth) + parseFloat(s.paddingTop)
+  const width = rect.width - parseFloat(s.borderLeftWidth) - parseFloat(s.paddingLeft) - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight)
+  const scale = width / box.naturalWidth
+  return { left: left + box.x * scale, top: top + box.y * scale, width: box.width * scale, height: box.height * scale, scale }
+}
+
+/** 一个元素的内边距框（裁切发生的范围） */
+function paddingBox(element: HTMLElement): ScreenRect {
+  const rect = element.getBoundingClientRect()
+  return { left: rect.left + element.clientLeft, top: rect.top + element.clientTop, width: element.clientWidth, height: element.clientHeight }
+}
+
+/** 居中允许的误差（设计负责人 2026-10-09 的验收：±2px）与「没被裁掉」允许的取整误差 */
+const CENTER_TOLERANCE = 2
+const CLIP_TOLERANCE = 1
+
+/** 核对一张卡片：组件内容的中心与缩略区中心对齐，内容整块都在缩略区里、没有被缩略区或它里面任何一层裁切的容器裁掉 */
+async function checkCard(card: HTMLAnchorElement) {
+  const name = card.getAttribute('href')
+  const thumb = card.querySelector<HTMLElement>('.docs-overview-thumb')!
+  const img = thumb.querySelector('img')!
+  const box = await contentBoxOf(img.currentSrc || img.src)
+  const content = contentOnScreen(img, box)
+  const area = thumb.getBoundingClientRect()
+  const dx = content.left + content.width / 2 - (area.left + area.width / 2)
+  const dy = content.top + content.height / 2 - (area.top + area.height / 2)
+  expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).toBeLessThanOrEqual(CENTER_TOLERANCE)
+  expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).toBeLessThanOrEqual(CENTER_TOLERANCE)
+  for (let element: HTMLElement | null = img.parentElement; element; element = element === thumb ? null : element.parentElement) {
+    const s = getComputedStyle(element)
+    if (s.overflowX === 'visible' && s.overflowY === 'visible') continue
+    const clip = paddingBox(element)
+    const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁掉了`
+    expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLIP_TOLERANCE)
+    expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_TOLERANCE)
+    expect(content.left + content.width, where).toBeLessThanOrEqual(clip.left + clip.width + CLIP_TOLERANCE)
+    expect(content.top + content.height, where).toBeLessThanOrEqual(clip.top + clip.height + CLIP_TOLERANCE)
+  }
+  return { box, content }
+}
+
+/** 等卡片的缩略图真的加载出来（img 是 loading="lazy"，滚到附近才请求） */
+async function waitForThumbnail(card: HTMLAnchorElement) {
+  card.scrollIntoView({ block: 'center' })
+  const img = card.querySelector('img')!
+  await expect.poll(() => img.complete && img.naturalWidth > 0, LAZY_WAIT).toBe(true)
+}
+
+const overviewCard = (name: string) => document.querySelector<HTMLAnchorElement>(`[data-docs-article] a.docs-overview-card[href="/components/${name}"]`)!
+
+describe('组件总览：缩略图里组件居中', () => {
+  // 1440 宽：正文最宽（816）、三列，与验收截图同一个宽度
+  beforeEach(async () => {
+    await page.viewport(1440, 900)
+  })
+
+  // 实测的几类（设计负责人 2026-10-09 要求先实测基础组件、楼层、骨架、浮层）：
+  // - Button：小组件，截图是设备宽度的一条，按钮在最左边；
+  // - SoulRecipe（灵魂食谱）：楼层，内容整体偏左上（右边留白比左边多）；
+  // - Menu：不带遮罩的浮层，菜单在整屏截图的右上角；
+  // - Sheet：带整屏遮罩的浮层，遮罩本身就是内容，整屏都要完整显示；
+  // - PrimaryTemplate：骨架，整屏。
+  it.each([
+    ['Button', '小组件'],
+    ['SoulRecipe', '楼层'],
+    ['Menu', '浮层（无遮罩）'],
+    ['Sheet', '浮层（整屏遮罩）'],
+    ['PrimaryTemplate', '骨架'],
+  ] as const)('%s（%s）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉', async (name, _kind) => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const card = overviewCard(name)
+    expect(card, `${name} 的卡片`).not.toBeNull()
+    await waitForThumbnail(card)
+    await checkCard(card)
+  })
+
+  it('小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    for (const name of ['Button', 'Menu']) {
+      const card = overviewCard(name)
+      await waitForThumbnail(card)
+      const { content } = await checkCard(card)
+      expect(content.scale, `${name} 的缩放`).toBeCloseTo(1, 2)
+    }
+    for (const name of ['Sheet', 'PrimaryTemplate']) {
+      const card = overviewCard(name)
+      await waitForThumbnail(card)
+      const { content } = await checkCard(card)
+      expect(content.scale, `${name} 比缩略区高，要缩小`).toBeLessThan(1)
+    }
+  })
+
+  it('每张卡片都是：组件内容居中（±2px）、没有被裁掉', { timeout: 120_000 }, async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const cards = overviewCards()
+    expect(cards.length, '前提：卡片数等于契约数').toBe(allContracts.length)
+    for (const card of cards) {
+      await waitForThumbnail(card)
+      await checkCard(card)
+    }
   })
 })

@@ -1,5 +1,6 @@
 /* 总览页（方案 §5.1、§7.1）：HeroUI All Components 实测——导语到分组标题 32、分组标题到网格 24、
- * 缩略图高 198、圆角 12、1px 边框，缩略图到名称 9，名称 16/28 字重 500（方案 §14）。 */
+ * 缩略图高 198、圆角 12、1px 边框，缩略图到名称 9，名称 16/28 字重 500（方案 §14）。
+ * 缩略图里的组件水平、垂直居中（设计负责人 2026-10-09，参照 HeroUI 的组件总览卡片）。 */
 .docs-overview-section {
   margin-top: var(--space-32);
 }
@@ -26,6 +27,10 @@
 }
 
 .docs-overview-thumb {
+  /* 缩略区里的组件居中、等比缩到放得下要知道缩略区的内框有多大：它是尺寸容器，里面用 100cqw、100cqh 取它的内框宽高（高度是下面的变量，宽度随网格列宽） */
+  container-type: size;
+  /* 浅色画布与缩略区内框之间的留白：画布的内边距，也是算组件最大尺寸时要扣掉的那一圈 */
+  --thumb-canvas-padding: var(--space-16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,16 +43,37 @@
   background-color: var(--docs-color-preview-stage);
 }
 
-/* 缩略图是组件自己的浅色截图（基准图，组件只有浅色）：落在舞台上，带 1px 边框与圆角，读起来是一块浅色的屏幕。浅色画布只画到内边距为止，
- * 边框落在舞台上（深色下边框是半透明白，画在白色画布上就看不见了） */
-.docs-overview-thumb img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border: var(--size-1) solid var(--docs-color-border);
+/* 组件自己的浅色画布（截图基准图的底色就是它，组件只有浅色）：包住裁出来的组件，四周留 --thumb-canvas-padding，在缩略区里居中。
+ * 没有描边（设计负责人 2026-10-09，原来缩略图本身带 1px 边框）：浅色下画布与舞台同色、看不出边界，只看得到组件；深色下是舞台上的一块浅色画布，
+ * 圆角让它不是一块生硬的白方块 */
+.docs-overview-thumb-canvas {
+  padding: var(--thumb-canvas-padding);
   border-radius: var(--radius-8);
   background-color: var(--docs-color-stage);
-  background-clip: padding-box;
+}
+
+/* 裁切框：大小就是组件内容的包围盒（数字由 ComponentsOverview 按截图量好的包围盒给，见 scripts/thumbnails-plugin.ts），宽高比与包围盒相同。
+ * 宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉画布留白、按缩略区内框高度扣掉留白折算的宽度——放得下就是真实尺寸，放不下（整屏的浮层、
+ * 骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉 */
+.docs-overview-thumb-crop {
+  position: relative;
+  overflow: hidden;
+  width: min(
+    var(--thumb-content-natural-width),
+    calc(100cqw - 2 * var(--thumb-canvas-padding)),
+    calc((100cqh - 2 * var(--thumb-canvas-padding)) * var(--thumb-content-width) / var(--thumb-content-height))
+  );
+  aspect-ratio: var(--thumb-content-width) / var(--thumb-content-height);
+}
+
+/* 整张截图按裁切框的缩放铺开，往左上挪到包围盒的左上角对齐裁切框（百分比：left、width 相对裁切框的宽，top 相对裁切框的高） */
+.docs-overview-thumb-crop img {
+  position: absolute;
+  top: calc(var(--thumb-content-y) / var(--thumb-content-height) * -100%);
+  left: calc(var(--thumb-content-x) / var(--thumb-content-width) * -100%);
+  width: calc(var(--thumb-image-width) / var(--thumb-content-width) * 100%);
+  max-width: none;
+  height: auto;
 }
 
 .docs-overview-card-title {
