@@ -371,6 +371,18 @@
       }
     },
     "neutral": {
+      "25": {
+        "$type": "color",
+        "$value": "#F9F9F9",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #1A1A1A → #F9F9F9（文字颜色的夜间色）。按取值排在 neutral.50 (#F5F5F5) 之前（更浅），取 0 与 50 的中间档 25，与最近的原始色 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json）；但对照表是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·25",
+            "provisional": true,
+            "figmaPath": "color/neutral/25"
+          }
+        }
+      },
       "50": {
         "$type": "color",
         "$value": "#F5F5F5",
@@ -458,12 +470,24 @@
       "650": {
         "$type": "color",
         "$value": "#5C5C5C",
-        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #B3B3B3 → #5C5C5C（禁用文字的夜间色）。按取值插在 neutral.600 (#737373) 与 neutral.700 (#4D4D4D) 之间，与最近的原始色 color.neutral.700 (#4D4D4D) 色差 ΔE2000 = 5.27，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #B3B3B3 → #5C5C5C（禁用文字的夜间色）。按取值插在 neutral.600 (#737373) 与 neutral.700 (#4D4D4D) 之间，与最近的原始色 color.neutral.675 (#515151) 色差 ΔE2000 = 3.89，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "中性色·650",
             "provisional": true,
             "figmaPath": "color/neutral/650"
+          }
+        }
+      },
+      "675": {
+        "$type": "color",
+        "$value": "#515151",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #CCCCCC → #515151（#CCCCCC 这一档的夜间色，语义颜色暂未用到）。按取值插在 neutral.650 (#5C5C5C) 与 neutral.700 (#4D4D4D) 之间，取两档的中间档 675，与最近的原始色 color.neutral.700 (#4D4D4D) 色差 ΔE2000 = 1.38，小于自动合并阈值 2（tools/figma/snap-rules.json）；但对照表是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·675",
+            "provisional": true,
+            "figmaPath": "color/neutral/675"
           }
         }
       },
@@ -482,12 +506,24 @@
       "800": {
         "$type": "color",
         "$value": "#2D2D2D",
-        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #E6E6E6 → #2D2D2D、#EDEDED → #2D2D2D（描边与分割线的夜间色——对照表的规则：所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D），复选框填充、标签填充也换这一色）。按取值插在 neutral.700 (#4D4D4D) 与 neutral.900 (#1A1A1A) 之间，与最近的原始色 color.neutral.900 (#1A1A1A) 色差 ΔE2000 = 5.99，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #E6E6E6 → #2D2D2D、#EDEDED → #2D2D2D（描边与分割线的夜间色——对照表的规则：所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D），复选框填充、标签填充也换这一色）。按取值插在 neutral.700 (#4D4D4D) 与 neutral.900 (#1A1A1A) 之间，与最近的原始色 color.neutral.850 (#1F1F1F) 色差 ΔE2000 = 4.42，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "中性色·800",
             "provisional": true,
             "figmaPath": "color/neutral/800"
+          }
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#1F1F1F",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #FFFFFF → #1F1F1F（商卡背景的夜间色）。按取值插在 neutral.800 (#2D2D2D) 与 neutral.900 (#1A1A1A) 之间，取中间档 850，与最近的原始色 color.neutral.900 (#1A1A1A) 色差 ΔE2000 = 1.57，小于自动合并阈值 2（tools/figma/snap-rules.json）；但对照表是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·850",
+            "provisional": true,
+            "figmaPath": "color/neutral/850"
           }
         }
       },
@@ -500,6 +536,18 @@
             "label": "中性色·900",
             "provisional": true,
             "figmaPath": "color/neutral/900"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0C0C0C",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #F5F5F5 → #0C0C0C（页面背景的夜间色）。按取值插在 neutral.900 (#1A1A1A) 与 neutral.1000 (#000000) 之间，取中间档 950，与最近的原始色 color.neutral.1000 (#000000) 色差 ΔE2000 = 1.93，小于自动合并阈值 2（tools/figma/snap-rules.json）；但对照表是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·950",
+            "provisional": true,
+            "figmaPath": "color/neutral/950"
           }
         }
       },

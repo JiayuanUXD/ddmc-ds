@@ -11,9 +11,11 @@ import { computeItemDigest } from '../src/digest.js'
 import { itemSchema } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
+// 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个
 const NEW_PRIMITIVES = [
-  'color.neutral.400', 'color.neutral.650', 'color.neutral.800', 'color.green.800', 'color.green.900', 'color.red.900',
-  'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950', 'color.rank-gold.850',
+  'color.neutral.25', 'color.neutral.400', 'color.neutral.650', 'color.neutral.675', 'color.neutral.800', 'color.neutral.850', 'color.neutral.950',
+  'color.green.800', 'color.green.900', 'color.red.900', 'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950',
+  'color.rank-gold.850',
 ]
 const RULE = [
   'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.brand.pressed', 'color.member.pressed', 'color.member.subtle',
@@ -57,14 +59,18 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     }
   })
 
-  it('tokens.darkPalette：列出新登记的 12 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
+  it('tokens.darkPalette：列出新登记的 16 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
     const detail = item('tokens.darkPalette').detail!
     expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().sort())
     const semantic = linePaths(detail, '语义 ')
     expect(semantic).toHaveLength(32)
     for (const p of [...RULE, ...UNRESOLVED]) expect(semantic, p).not.toContain(p)
-    expect(detail).toContain('color.text.primary：浅色 #1A1A1A（{color.neutral.900}）→ 夜间 #F5F5F5（{color.neutral.50}）')
-    expect(item('tokens.darkPalette').summary).toContain('12 个')
+    expect(detail).toContain('color.text.primary：浅色 #1A1A1A（{color.neutral.900}）→ 夜间 #F9F9F9（{color.neutral.25}）')
+    expect(detail).toContain('color.bg.page：浅色 #F5F5F5（{color.neutral.50}）→ 夜间 #0C0C0C（{color.neutral.950}）')
+    expect(detail).toContain('color.bg.card：浅色 #FFFFFF（{color.white.1000}）→ 夜间 #1F1F1F（{color.neutral.850}）')
+    // 语义颜色一条都不复用已有原始色（新原始色自己的说明里会写「按原值登记、不复用」，不在这里查）
+    for (const l of detail.split('\n').filter((x) => x.startsWith('语义 '))) expect(l).not.toContain('复用')
+    expect(item('tokens.darkPalette').summary).toContain('16 个')
   })
 
   it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色——按规则推出 12、推不出 7，每条带推导理由', () => {

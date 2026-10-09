@@ -3,14 +3,14 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "{color.neutral.50}",
+        "$value": "{color.neutral.25}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
             "darkBasis": "spec"
           }
         },
-        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（文字颜色）。#F9F9F9 与 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.50，不另登记原始色"
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（文字颜色），按原值引用 color.neutral.25"
       },
       "secondary": {
         "$type": "color",
@@ -82,25 +82,25 @@
     "bg": {
       "page": {
         "$type": "color",
-        "$value": "{color.neutral.1000}",
+        "$value": "{color.neutral.950}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
             "darkBasis": "spec"
           }
         },
-        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F5F5F5 → #0C0C0C（页面背景）。#0C0C0C 与 color.neutral.1000 (#000000) 色差 ΔE2000 = 1.93，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.1000，不另登记原始色"
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F5F5F5 → #0C0C0C（页面背景），按原值引用 color.neutral.950"
       },
       "card": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.neutral.850}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
             "darkBasis": "spec"
           }
         },
-        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFFFFF → #1F1F1F（商卡背景）。#1F1F1F 与 color.neutral.900 (#1A1A1A) 色差 ΔE2000 = 1.57，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.900，不另登记原始色"
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFFFFF → #1F1F1F（商卡背景），按原值引用 color.neutral.850"
       },
       "brand": {
         "$type": "color",
@@ -174,14 +174,14 @@
     "icon": {
       "primary": {
         "$type": "color",
-        "$value": "{color.neutral.50}",
+        "$value": "{color.neutral.25}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
             "darkBasis": "spec"
           }
         },
-        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（与文字·主要平行）。#F9F9F9 与 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.50，不另登记原始色"
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（与文字·主要平行），按原值引用 color.neutral.25"
       },
       "secondary": {
         "$type": "color",

@@ -1,7 +1,7 @@
 // 组件暗黑模式 D1（docs/superpowers/plans/2026-10-09-dark-mode.md）：设计变量的暗色模式——原始色补齐、语义颜色的夜间取值、跟随系统。
 // 设计依据：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」（白天/夜间颜色对照表与规则），节点逐个用 Figma API 核对过
 // （docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/）。
-// 色差（ΔE2000）的复算在 tools/figma/test/dark-palette.test.ts（色差算法在 tools/figma），这里只钉取值、出处与产物结构。
+// 新原始色说明里写的色差（ΔE2000）在 tools/figma/test/dark-palette.test.ts 复算（色差算法在 tools/figma），这里只钉取值、出处与产物结构。
 import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -52,19 +52,19 @@ const SPEC: Record<string, string> = {
   '#E3CA9E': '#735520',
 }
 
-/** 对照表的夜间值与已有原始色色差 ΔE2000 < 2（自动合并阈值，tools/figma/snap-rules.json）：复用已有原始色，不另登记 */
-const REUSED: Record<string, string> = {
-  '#F9F9F9': 'color.neutral.50',
-  '#515151': 'color.neutral.700',
-  '#0C0C0C': 'color.neutral.1000',
-  '#1F1F1F': 'color.neutral.900',
-}
-
-/** 新登记的暗色原始色：路径 → 取值、中文标签、对照表里对应的白天取值 */
+/**
+ * 新登记的暗色原始色：路径 → 取值、中文标签、对照表里对应的白天取值。
+ * 主会话裁定（D1 修复轮）：「ΔE2000 < 2 复用已有原始色」只适用于普查里的浅色近似值；对照表是设计稿明确指定的夜间取值，一律按原值登记，
+ * 与已有原始色色差小于 2 的（#F9F9F9、#515151、#0C0C0C、#1F1F1F）也登记成新档位，不复用。
+ */
 const NEW_PRIMITIVES: Record<string, { value: string; label: string; light: string[] }> = {
+  'color.neutral.25': { value: '#F9F9F9', label: '中性色·25', light: ['#1A1A1A'] },
   'color.neutral.400': { value: '#999999', label: '中性色·400', light: ['#4D4D4D', '#808080'] },
   'color.neutral.650': { value: '#5C5C5C', label: '中性色·650', light: ['#B3B3B3'] },
+  'color.neutral.675': { value: '#515151', label: '中性色·675', light: ['#CCCCCC'] },
   'color.neutral.800': { value: '#2D2D2D', label: '中性色·800', light: ['#E6E6E6', '#EDEDED'] },
+  'color.neutral.850': { value: '#1F1F1F', label: '中性色·850', light: ['#FFFFFF'] },
+  'color.neutral.950': { value: '#0C0C0C', label: '中性色·950', light: ['#F5F5F5'] },
   'color.green.800': { value: '#1F723C', label: '绿·800', light: ['#B3E9C6'] },
   'color.green.900': { value: '#16301F', label: '绿·900', light: ['#F2FBF5', '#EBF8F0'] },
   'color.red.900': { value: '#812425', label: '红·900', light: ['#FFC1C2'] },
@@ -81,27 +81,27 @@ const SAME = Symbol('与浅色相同')
 
 /**
  * 51 个语义颜色（43 个颜色、8 个渐变）的夜间取值（解析后）与依据：
- * - spec：对照表里有这个白天取值，夜间就是对照表的夜间值（夜间值与已有原始色 ΔE < 2 时是被复用的那个原始色）；
+ * - spec：对照表里有这个白天取值，夜间就是对照表的夜间值（原值，经按原值登记的原始色）；
  * - rule：对照表里没有这个白天取值，按对照表的规则推出（规则写在源文件说明里）；
  * - unresolved：推不出，先取最接近规则的取值，等设计负责人确认（治理项 tokens.darkDerived）。
  */
 const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
-  'color.text.primary': { basis: 'spec', dark: '#F5F5F5' },
+  'color.text.primary': { basis: 'spec', dark: '#F9F9F9' },
   'color.text.secondary': { basis: 'spec', dark: '#999999' },
   'color.text.tertiary': { basis: 'spec', dark: '#999999' },
   'color.text.disabled': { basis: 'spec', dark: '#5C5C5C' },
   'color.text.inverse': { basis: 'rule', dark: '#FFFFFF' },
   'color.text.brand': { basis: 'spec', dark: '#00B740' },
   'color.text.price': { basis: 'spec', dark: '#FF3133' },
-  'color.bg.page': { basis: 'spec', dark: '#000000' },
-  'color.bg.card': { basis: 'spec', dark: '#1A1A1A' },
+  'color.bg.page': { basis: 'spec', dark: '#0C0C0C' },
+  'color.bg.card': { basis: 'spec', dark: '#1F1F1F' },
   'color.bg.brand': { basis: 'spec', dark: '#00B740' },
   'color.bg.brand-subtle': { basis: 'spec', dark: '#16301F' },
   'color.bg.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
   'color.border.subtle': { basis: 'rule', dark: '#2D2D2D' },
   'color.border.brand': { basis: 'spec', dark: '#00B740' },
-  'color.icon.primary': { basis: 'spec', dark: '#F5F5F5' },
+  'color.icon.primary': { basis: 'spec', dark: '#F9F9F9' },
   'color.icon.secondary': { basis: 'spec', dark: '#999999' },
   'color.icon.tertiary': { basis: 'spec', dark: '#999999' },
   'color.icon.inverse': { basis: 'rule', dark: '#FFFFFF' },
@@ -166,9 +166,17 @@ const manifest = loadTokenManifest(join(DIST, 'tokens.json'))
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 const lightOf = (e: TokenEntry): unknown => e.modes?.light ?? e.value
 const darkOf = (e: TokenEntry): unknown => e.modes?.dark ?? e.value
+/** tokens.css 组件与语义深色块（第二个 [data-theme="dark"] 块）里这个变量的那一行 */
+const tokensCssDarkLine = (cssVar: string): string | undefined => {
+  const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
+  const starts = [...css.matchAll(/^\[data-theme="dark"\] \{$/gm)].map((m) => m.index!)
+  const block = starts[1] === undefined ? '' : css.slice(starts[1], css.indexOf('\n}', starts[1]))
+  return block.split('\n').map((l) => l.trim()).find((l) => l.startsWith(`${cssVar}:`))
+}
 
 describe('原始色补齐：对照表的夜间值', () => {
-  it('新登记 12 个暗色原始色：取值、中文标签、暂定，说明写 Figma 出处与对照表里对应的白天取值', () => {
+  it('新登记 16 个暗色原始色：取值、中文标签、暂定，说明写 Figma 出处与对照表里对应的白天取值', () => {
+    expect(Object.keys(NEW_PRIMITIVES)).toHaveLength(16)
     for (const [path, { value, label, light }] of Object.entries(NEW_PRIMITIVES)) {
       const entry = byPath.get(path)
       expect(entry, `缺原始色 ${path}`).toBeDefined()
@@ -182,16 +190,9 @@ describe('原始色补齐：对照表的夜间值', () => {
     }
   })
 
-  it('对照表里每一个夜间值都有着落：等于某个原始色，或与已有原始色 ΔE2000 < 2 而复用它', () => {
+  it('对照表里每一个夜间值都按原值登记成了原始色（不按色差复用已有原始色）', () => {
     const primitiveValues = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && t.type === 'color').map((t) => String(t.value).toUpperCase()))
-    for (const night of new Set(Object.values(SPEC))) {
-      if (REUSED[night]) {
-        expect(primitiveValues.has(night), `${night} 已复用 ${REUSED[night]}，不应该再另登记一个原始色`).toBe(false)
-        expect(byPath.get(REUSED[night]!)?.tier, REUSED[night]).toBe('primitive')
-      } else {
-        expect(primitiveValues.has(night), `对照表夜间值 ${night} 在原始色层没有`).toBe(true)
-      }
-    }
+    for (const night of new Set(Object.values(SPEC))) expect(primitiveValues.has(night), `对照表夜间值 ${night} 在原始色层没有`).toBe(true)
   })
 
   it('新档位按取值插入：各色相的色阶按档位由浅到深单调（中性、绿、红、橙、蓝、榜单金）', () => {
@@ -238,23 +239,27 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     }
   })
 
-  it('按对照表的（spec）：夜间就是对照表里这个白天取值对应的夜间值；对照表夜间值被复用为已有原始色的，说明写对照表原值与色差', () => {
+  it('按对照表的（spec）：夜间就是对照表里这个白天取值对应的夜间值，原值，不按色差复用', () => {
     for (const [path, { basis, dark: expected }] of Object.entries(EXPECTED)) {
       if (basis !== 'spec') continue
       const entry = byPath.get(path)!
       const lightHex = String(lightOf(entry)).toUpperCase()
       const night = SPEC[lightHex]
       expect(night, `${path} 的白天取值 ${lightHex} 不在对照表里，不能标 spec`).toBeDefined()
-      const reused = REUSED[night!]
       const description = dark.get(path)!.$description ?? ''
       expect(description, `${path} 的说明要写对照表出处`).toContain(FIGMA_SPEC)
       expect(description, `${path} 的说明要写对照表这一行`).toContain(`${lightHex} → ${night}`)
-      if (reused) {
-        expect(expected, `${path}：对照表夜间值 ${night} 复用 ${reused}`).toBe(byPath.get(reused)!.value)
-        expect(description, `${path} 的说明要写复用的原始色与色差`).toMatch(new RegExp(`${night} 与 ${reused.replace(/\./g, '\\.')} \\(#[0-9A-F]{6}\\) 色差 ΔE2000 = \\d+\\.\\d{2}`))
-      } else {
-        expect(expected, path).toBe(night)
-      }
+      expect(description, `${path} 不复用已有原始色`).not.toContain('复用')
+      expect(expected, path).toBe(night)
+    }
+  })
+
+  // 主会话裁定（D1 修复轮）：页面底、卡片底、主要文字与主要图标的夜间值就是对照表原值，不是色差小于 2 的已有原始色（#000000、#1A1A1A、#F5F5F5）
+  it('页面底、卡片底、主要文字、主要图标的夜间解析值等于对照表原值 #0C0C0C、#1F1F1F、#F9F9F9、#F9F9F9', () => {
+    const want: Record<string, string> = { 'color.bg.page': '#0C0C0C', 'color.bg.card': '#1F1F1F', 'color.text.primary': '#F9F9F9', 'color.icon.primary': '#F9F9F9' }
+    for (const [path, hex] of Object.entries(want)) {
+      expect(darkOf(byPath.get(path)!), path).toBe(hex)
+      expect(tokensCssDarkLine(byPath.get(path)!.cssVar), path).toBe(`${byPath.get(path)!.cssVar}: ${hex};`)
     }
   })
 

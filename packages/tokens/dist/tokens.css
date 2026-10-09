@@ -810,12 +810,12 @@
 /* 组件与语义的深色：页面根节点写 data-theme="dark" */
 [data-theme="dark"] {
   --color-bg-brand-subtle: #16301F;
-  --color-bg-card: #1A1A1A;
-  --color-bg-page: #000000;
+  --color-bg-card: #1F1F1F;
+  --color-bg-page: #0C0C0C;
   --color-border-default: #2D2D2D;
   --color-border-subtle: #2D2D2D;
   --color-brand-subtle: #16301F;
-  --color-icon-primary: #F5F5F5;
+  --color-icon-primary: #F9F9F9;
   --color-icon-secondary: #999999;
   --color-icon-tertiary: #999999;
   --color-member-subtle: #16301F;
@@ -828,7 +828,7 @@
   --color-status-warning-border: #735520;
   --color-status-warning-subtle: #392A1C;
   --color-text-disabled: #5C5C5C;
-  --color-text-primary: #F5F5F5;
+  --color-text-primary: #F9F9F9;
   --color-text-secondary: #999999;
   --color-text-tertiary: #999999;
 }
@@ -837,12 +837,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-bg-brand-subtle: #16301F;
-    --color-bg-card: #1A1A1A;
-    --color-bg-page: #000000;
+    --color-bg-card: #1F1F1F;
+    --color-bg-page: #0C0C0C;
     --color-border-default: #2D2D2D;
     --color-border-subtle: #2D2D2D;
     --color-brand-subtle: #16301F;
-    --color-icon-primary: #F5F5F5;
+    --color-icon-primary: #F9F9F9;
     --color-icon-secondary: #999999;
     --color-icon-tertiary: #999999;
     --color-member-subtle: #16301F;
@@ -855,7 +855,7 @@
     --color-status-warning-border: #735520;
     --color-status-warning-subtle: #392A1C;
     --color-text-disabled: #5C5C5C;
-    --color-text-primary: #F5F5F5;
+    --color-text-primary: #F9F9F9;
     --color-text-secondary: #999999;
     --color-text-tertiary: #999999;
   }

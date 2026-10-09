@@ -57,7 +57,7 @@
             "figmaPath": "color/bg/card",
             "modes": {
               "light": "#FFFFFF",
-              "dark": "#1A1A1A"
+              "dark": "#1F1F1F"
             }
           }
         }
@@ -88,7 +88,7 @@
             "figmaPath": "color/bg/page",
             "modes": {
               "light": "#F5F5F5",
-              "dark": "#000000"
+              "dark": "#0C0C0C"
             }
           }
         }
@@ -233,7 +233,7 @@
             "figmaPath": "color/icon/primary",
             "modes": {
               "light": "#1A1A1A",
-              "dark": "#F5F5F5"
+              "dark": "#F9F9F9"
             }
           }
         }
@@ -661,7 +661,7 @@
             "figmaPath": "color/text/primary",
             "modes": {
               "light": "#1A1A1A",
-              "dark": "#F5F5F5"
+              "dark": "#F9F9F9"
             }
           }
         }
