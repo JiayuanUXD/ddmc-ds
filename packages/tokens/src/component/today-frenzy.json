@@ -19,7 +19,7 @@
           "angle": 90
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件索引「首页今日疯抢完整模块」，规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件「首页今日疯抢完整模块」，规划阶段 4 落地"
     },
     "countdown-digit-text": {
       "$type": "typography",

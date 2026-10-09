@@ -32,14 +32,14 @@
 |------|------|------|
 | `press` | 无 | 点击整卡跳转查看更多常见问题 |
 
-## 与设计稿实现对比表
+## 实现说明
 
-| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
-|---------------------------------------------|------------|----------------|--------------|
-| `卡底` | `dark.black4`（近似替代 #FAFAFC） | `vars.faq.cardBg`（精确值 #FAFAFC） | 恢复设计稿精确卡底色，Token 变量化 |
-| `答标签底` | `accentGreen2.hover`（近似替代 #2EB057） | `vars.faq.answerTagBg`（精确值 #2EB057） | 恢复设计稿专属答标绿底，Token 变量化 |
-| `小标签` | 手写 16×16、圆角 4、10/12px medium | `vars.size['16']` + `vars.radius['4']` + `vars.text.header['10']` | 零硬编码，排版 token 规范化 |
-| 外卡 | 硬编码 `onClick={() => ctx.emit('点击')}` | `OptionalPressable` + `ctx.handler('press')` | 符合 P1-R11，未绑定事件时不冒充可交互按钮 |
-| 标题行 | 16/18px 与 12/14px 硬编码 | `vars.text.header['16']` + `vars.text.standard['12']` | 语义化排版变量 |
-| 问题文本 | 14/16px medium 文字 | `vars.text.header['14']` | 语义化标题排版变量 |
-| 回答文本与对齐 | `padding: 3.5px 0`，14/22px 正文 | `vars.faq.answerTagPaddingY` + `vars.text.paragraph['14Loose']` | 严格消除 3.5px 裸长度，采用宽松正文变量 |
+| 部位 | 本仓库实现 | 说明 |
+|---|---|---|
+| 卡底 | `vars.faq.cardBg`（#FAFAFC） | 组件值，不用近似的 `dark.black4` |
+| 「答」标签底 | `vars.faq.answerTagBg`（#2EB057） | 组件值，不用近似的 `accentGreen2.hover` |
+| 小标签 | `vars.size['16']` + `vars.radius['4']` + `vars.text.header['10']` | 尺寸、圆角、排版都走设计变量 |
+| 外卡 | `OptionalPressable` + `ctx.handler('press')` | 符合 P1-R11，未绑定事件时不冒充可交互按钮 |
+| 标题行 | `vars.text.header['16']` + `vars.text.standard['12']` | 语义化排版变量 |
+| 问题文本 | `vars.text.header['14']` | 语义化标题排版变量 |
+| 回答文本与对齐 | `vars.faq.answerTagPaddingY` + `vars.text.paragraph['14Loose']` | 3.5px 内边距登记为组件值，正文用宽松段落变量 |

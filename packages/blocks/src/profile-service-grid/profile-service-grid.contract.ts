@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的服务栏重做——每行 5 项、两行，图标用设计稿的 Figma 导出素材图，
-// 不再用通用图标（复验收 §3 C3、P3-R19）；设计稿没有「常用工具」标题。
+// 接手 T9：「我的」页的服务栏（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）重做——每行 5 项、两行，图标用 Figma 导出素材图，
+// 不再用通用图标（复验收 §3 C3、P3-R19）；没有「常用工具」标题。
 export const serviceGridItemSchema = z.object({
   id: z.string().meta({ label: '服务项 ID' }),
   label: z.string().meta({ label: '服务名称' }),
@@ -49,7 +49,7 @@ export const profileServiceGridDef = blockDef({
   variants: [
     {
       name: 'default',
-      label: '两行 10 项（设计稿「我的」页）',
+      label: '两行 10 项（「我的」页）',
       props: { items: NAMES.map(([id, label]) => ({ id, label, image: placeholderImage(label.slice(0, 2), 24, 24) })) },
     },
   ],

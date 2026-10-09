@@ -18,7 +18,7 @@
 
 ## 决策：信号/WiFi/电池图标不使用 `<Icon>`
 
-`<Icon>` 组件收录的是应用界面图标，不包含 iOS 系统状态栏这类操作系统级图形（信号格数、WiFi、电池）。这三个图标继续沿用设计稿状态栏里的内联 SVG，属于「仅用于 mockup」组件模拟系统外观的例外，不违反「图标必须用 `<Icon>` 组件」的规则（该规则针对应用界面图标）。Dynamic Island 胶囊、时间文字字体（`SF Pro Text`，区别于本设计系统的 `font.family.base`）等也是同样性质的系统外观模拟，相关像素值登记在 `packages/tokens/src/component/status-bar.json`。
+`<Icon>` 组件收录的是应用界面图标，不包含 iOS 系统状态栏这类操作系统级图形（信号格数、WiFi、电池）。这三个图标继续用内联 SVG，属于「仅用于 mockup」组件模拟系统外观的例外，不违反「图标必须用 `<Icon>` 组件」的规则（该规则针对应用界面图标）。Dynamic Island 胶囊、时间文字字体（`SF Pro Text`，区别于本设计系统的 `font.family.base`）等也是同样性质的系统外观模拟，相关像素值登记在 `packages/tokens/src/component/status-bar.json`。
 
 ## 示例
 

@@ -259,7 +259,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 ### 渐变 `gradient.*` / `memberGradient.*` → `gradient.*`（语义层，`$type: gradient`）
 
-**渐变取值形状（阶段 1 final-fix-A 任务 1 修订）**：`$value` 是 DTCG 色标数组 `[{ "color": "#…", "position": 0..1 }, …]`（`position` 是 0~1 的小数，对应 CSS 百分比 ÷ 100）；角度单独放在 `$extensions["com.ddmc"].angle`（单位 deg，CSS `linear-gradient()` 的角度约定：0deg 朝上、90deg 朝右）。构建脚本按 `linear-gradient(<angle>deg, <color> <position×100>%, …)` 拼出 `tokens.css` 里的 CSS 值——**此前的版本不读这两个字段，一律硬编码成 `linear-gradient(90deg, 首色, 尾色)`，把真实角度和色标位置全部丢弃了，现在已改正**。`gradient.brand`（按钮 Primary，`bg-gradient-to-r` 即 90deg）与 `title-tag.gradient.new`（组件值，设计取值也是 `linear-gradient(90deg, …)`）本来就是 90deg，两个色标各占 0%/100%，不受这次修订影响；下表「新角度」为空的几个语义渐变（`promo-red`/`promo-red-strong`/`promo-orange`/`promo-yellow`/`member-green-deep`/`member-green`/`member-gold`）只是色板导出，从未被任何组件真的以渐变形式渲染过，没有可参照的真实角度，方向保留构建默认的 90deg、两个色标各占 0%/100%。
+**渐变取值形状（阶段 1 final-fix-A 任务 1 修订）**：`$value` 是 DTCG 色标数组 `[{ "color": "#…", "position": 0..1 }, …]`（`position` 是 0~1 的小数，对应 CSS 百分比 ÷ 100）；角度单独放在 `$extensions["com.ddmc"].angle`（单位 deg，CSS `linear-gradient()` 的角度约定：0deg 朝上、90deg 朝右）。构建脚本按 `linear-gradient(<angle>deg, <color> <position×100>%, …)` 拼出 `tokens.css` 里的 CSS 值——**此前的版本不读这两个字段，一律硬编码成 `linear-gradient(90deg, 首色, 尾色)`，把真实角度和色标位置全部丢弃了，现在已改正**。`gradient.brand`（按钮 Primary，`bg-gradient-to-r` 即 90deg）与 `title-tag.gradient.new`（组件值，`linear-gradient(90deg, …)`）本来就是 90deg，两个色标各占 0%/100%，不受这次修订影响；下表「新角度」为空的几个语义渐变（`promo-red`/`promo-red-strong`/`promo-orange`/`promo-yellow`/`member-green-deep`/`member-green`/`member-gold`）当时只有色板取值，没有可参照的真实角度，方向保留构建默认的 90deg、两个色标各占 0%/100%（其中 `gradient.promo-red` 后来由购物车结算栏的「去结算」按钮按 90deg 渲染，见 `packages/blocks/src/cart-settle-bar/index.tsx`）。
 
 | 旧名 | 新路径 | 值（首色 → 尾色） | 新角度 | 说明 |
 |---|---|---|---|---|
@@ -284,33 +284,33 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 | 语义路径 | 引用 | 值 |
 |---|---|---|
-| `color.text.primary/secondary/tertiary/disabled/inverse` | `neutral.900/700/500/300` 与 `white.1000` | 对应设计规范颜色使用原则的文字层级 |
+| `color.text.primary/secondary/tertiary/disabled/inverse` | `neutral.900/700/500/300` 与 `white.1000` | 文字层级：主要、次要、辅助、禁用、反白 |
 | `color.text.brand`、`color.text.price` | 别名 `color.brand.default`、`color.price.default` | 见下方「工具类冲突」说明，不单独生成工具类 |
-| `color.bg.page/card` | `neutral.50`、`white.1000` | 对应设计规范 `bg-page`/`bg-card` |
+| `color.bg.page/card` | `neutral.50`、`white.1000` | 页面底与卡片底 |
 | `color.bg.brand`、`color.bg.brand-subtle` | 别名 `color.brand.default`/`.subtle` | `bg.brand-subtle` 单独生成 `bg-brand-subtle`（先出现，见下） |
 | `color.bg.mask` | 别名 `color.overlay.mask` | |
 | `color.border.default/subtle` | `neutral.100`、`neutral.50` | |
 | `color.border.brand` | 别名 `color.brand.default` | |
 | `color.icon.*` | 与 `color.text.*` 平行 | |
 | `color.brand.default/pressed/subtle` | `green.500/700/50` | |
-| `color.price.default` | `red.500` | 「价格」组件用红色（`text-accent-red-primary`），价格用红色而非绿色 |
-| `color.price.member` | `member-green.500` | 色板 `accentGreen2` 标注「会员 (绿卡价)」，会员价用会员绿 |
-| `color.status.success` | `green.500` | 原色板没有独立的成功色，沿用品牌绿 |
-| `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 与设计规范 `warning`/`danger`/`info` 一致 |
+| `color.price.default` | `red.500` | 价格用红色而非绿色 |
+| `color.price.member` | `member-green.500` | 会员价（绿卡价）用会员绿 |
+| `color.status.success` | `green.500` | 成功色沿用品牌绿 |
+| `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 警示、错误、信息三种状态色 |
 | `color.member.default/pressed/subtle/gold/text` | `member-green.500/700/50`、`member-gold.500`、`member-green.700` | |
-| `color.overlay.mask` | `neutral.1000-a50` | 「弹窗」「半屏面板」两处遮罩都是 `rgba(0,0,0,0.5)`；**没有采用阶段方案 §2 建议的默认值 0.6**，以设计取值为准 |
+| `color.overlay.mask` | `neutral.1000-a50` | 「弹窗」「半屏面板」两处遮罩都是 `rgba(0,0,0,0.5)`；**没有采用阶段方案 §2 建议的默认值 0.6** |
 
 **工具类冲突与解决**：`color.text.brand`/`color.bg.brand`/`color.border.brand`/`color.text.price` 分别与 `color.brand.default`/`color.price.default` 是完全同值的别名。按阶段方案 §3.3，`brand`/`price`/`status`/`member`/`overlay` 生成 `text-`/`bg-`/`border-` 三种工具类，`text`/`bg`/`border`/`icon` 各自也生成一种——这两条规则在 `brand`/`price` 上会撞出同名工具类（比如 `color.text.brand` 想要 `text-brand`，`color.brand.default` 也想要 `text-brand`）。构建脚本按「先到先得」（按变量路径的字母序）分配工具类归属，`color.brand.*`/`color.price.*` 侧胜出，`color.text.brand`/`color.text.price`/`color.bg.brand`/`color.border.brand` 不再单独生成工具类（`tokens.json` 里对应条目没有 `utilities` 字段），但变量本身仍然存在，可以在需要区分语义的地方直接用 `vars.color.text.brand`。`color.bg.brand-subtle`（字母序上先于 `color.brand.subtle`）拿到了 `bg-brand-subtle`，`color.brand.subtle` 只保留 `text-brand-subtle`/`border-brand-subtle`。
 
 ## 字体、间距、圆角、阴影等其它取值
 
-- 字体：设计规范的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
-- 间距/尺寸/圆角：`dimension.<n>` 取设计规范的 spacing（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与 rounded（`0/2/4/6/8/12/16/18/24/36`，均已含在上面）取值，并入 Task 4–9 商详组件与楼层中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
+- 字体：`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
+- 间距/尺寸/圆角：`dimension.<n>` 包含间距刻度（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与圆角刻度（`0/2/4/6/8/12/16/18/24/36`，均已含在上面），并入阶段 1 Task 4–9 商详组件与楼层中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
   - **未纳入的一次性数值**：优惠券卡片内部布局（`99`/`102`/`69`/`71`/`78` 等）、标题栏侧栏宽度 `125`、HomeIndicator 横条 `134×5`、状态栏高度 `59`（mockup 专用）等属于单个组件的专属结构尺寸，不具备跨组件复用价值，本阶段没有拉入共享的 `dimension` 阶梯，留给对应组件迁移任务时登记为组件值（`packages/tokens/src/component/`）。
-  - `radius.smoothing`：此前只有三个尺寸的精确 SVG 路径（`SQUIRCLE_18/22/26`），没有单独的数值型「平滑度」常量。取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
-- 阴影：`shadow.level-1..4`，直接取设计规范的四级投影。
+  - `radius.smoothing`：取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
+- 阴影：`shadow.level-1..4`，四级投影。
 - 层级：`z.base/sticky/overlay/sheet/toast` = `0/10/100/200/300`，阶段方案 §2 给定的固定值（与组件内联的 z-index 无对应关系）。
-- 透明度：`opacity.disabled` = `0.4`（「按钮」组件禁用态）；`opacity.mask` = `0.5`（弹窗/半屏面板的设计取值，不是阶段方案建议的 0.6）。
+- 透明度：`opacity.disabled` = `0.4`（「按钮」组件禁用态）；`opacity.mask` = `0.5`（弹窗/半屏面板遮罩，不是阶段方案建议的 0.6）。
 - 模糊：`blur.glass` = `9.7px`（「商品主图区」锚点胶囊）。
 - 版式：`layout.screen.width` × `layout.screen.height` = `390px` × `844px`（设计负责人 2026-09-30 决定 D-7，原为 375×812）、`layout.safe-area.top` = `44px`、`layout.safe-area.bottom` = `34px`（与 HomeIndicator 组件高度一致）。
 

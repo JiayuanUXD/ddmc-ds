@@ -161,8 +161,8 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
             <span className={['pb-14', selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'].join(' ')}>
               {item.label}
             </span>
-            {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（设计稿做法
-             * `marginBottom: -1` 的等效写法）：absolute + bottom:0，按钮自身的 padding box 就是原始
+            {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（相当于
+             * `marginBottom: -1` 的写法）：absolute + bottom:0，按钮自身的 padding box 就是原始
              * 42px 内容高度（触控热区扩展改用 `hit-area-min-y` 的 `::before` 伪元素叠加，不再撑大按钮
              * 自身的 padding box，下划线不需要再额外补偿任何扩展量，见 rules.md「决策：选中态下划线」）。 */}
             {selected && <span aria-hidden className="absolute left-0 bottom-0 w-full bg-brand" style={{ height: vars.size['1'] }} />}

@@ -4,20 +4,20 @@
 ## 组件状态：draft
 
 当前状态说明与转正缺口（依 P3-R25）：
-- 视觉与设计变量勘误（接手 T8，复验收重要-8、§3 C2）：原来的绿色渐变 `home-header.bg-gradient`（#00B740→#00924C）没有出处——设计稿首页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）的头图是一张图片（hero-bg.png），设计稿里没有 #00924C；对照表却标「一致」。已删除该变量（阶段 4 新增、provisional、没有其它消费者），按设计稿改为：头图与遮罩由 PrimaryTemplate `heroImage` 承接，HomeHeader 自身透明、最上方渲染浅色状态栏 `<StatusBar theme="light" />`，测试 `packages/blocks/test/browser/home-header.test.tsx:29`、`:40`；
+- 视觉与设计变量勘误（接手 T8，复验收重要-8、§3 C2）：原来的绿色渐变 `home-header.bg-gradient`（#00B740→#00924C）没有出处，对照表却标「一致」。已删除该变量（阶段 4 新增、provisional、没有其它消费者），改为：头图（一张图片，首页传 `home/hero-bg.png`）与遮罩由 PrimaryTemplate `heroImage` 承接，HomeHeader 自身透明、最上方渲染浅色状态栏 `<StatusBar theme="light" />`，测试 `packages/blocks/test/browser/home-header.test.tsx:29`、`:40`；
 - 示例：`home-header.demos.tsx` 外包一层深色占位背景（只在示例里），否则白色状态栏与定位文字看不见；
 - 转为 stable 的条件：设计变量与视觉背景决议落地，补齐事件交互测试并归档全量测试证据。
 
 ## 视觉与实现对照
 
-| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |
+| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 说明 |
 |---|---|---|---|
-| 首页头图 | PrimaryTemplate `heroImage`（首页传 `home/hero-bg.png`）+ `primary-template.hero-height` | 290px，cover、center top，随内容滚动、在所有楼层之下 | 一致（图片与设计稿逐字节相同） |
-| 头图遮罩 | `primary-template.hero-mask` | `linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)` | 一致 |
-| 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 | 一致 |
-| 定位地址栏 | `<LocationBar />` (`@ddmc-ds/ui`) | 整合地址/站点选择、福利中心与消息入口 | 一致 |
-| 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 | 一致 |
-| 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 | 一致 |
+| 首页头图 | PrimaryTemplate `heroImage`（首页传 `home/hero-bg.png`）+ `primary-template.hero-height` | 290px，cover、center top，随内容滚动、在所有楼层之下 |
+| 头图遮罩 | `primary-template.hero-mask` | `linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)` |  |
+| 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |  |
+| 定位地址栏 | `<LocationBar />` (`@ddmc-ds/ui`) | 整合地址/站点选择、福利中心与消息入口 |  |
+| 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |  |
+| 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |  |
 
 ## 事件交互
 

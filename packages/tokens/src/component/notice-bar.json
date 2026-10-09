@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。出处为 Figma 节点（取值不变）"
+      "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件 NoticeBar（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。"
     },
     "bg-dark": {
       "$type": "color",
@@ -25,7 +25,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：「NoticeBar」深色底 #3C3C3C（类型=一般/倒计时 的底色，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。出处为 Figma 节点（取值不变）"
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底 #3C3C3C（类型=一般/倒计时 的底色，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。"
     },
     "close-icon-inverse": {
       "$type": "color",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；浅色底时为 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。出处为 Figma 节点（取值不变）"
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；浅色底时为 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。"
     },
     "action-text": {
       "$type": "typography",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：「NoticeBar」CTA 按钮文案 12px、字重 medium（500）（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；没有给行高，按钮用固定高 28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。出处为 Figma 节点（取值不变）"
+      "$description": "阶段 3 任务 9：「NoticeBar」CTA 按钮文案 12px、字重 medium（500）（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；没有给行高，按钮用固定高 28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。"
     },
     "min-height": {
       "$type": "dimension",
@@ -63,7 +63,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。出处为 Figma 节点（取值不变）"
+      "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。"
     },
     "white-button-text": {
       "$type": "color",

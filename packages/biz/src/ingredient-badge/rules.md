@@ -16,25 +16,25 @@
 - 商品图上的角标 → 用 `ProductImageTag`
 - 会员等级标识 → 用 `MemberBadge`
 
-## 设计稿对照表
+## 实现取值
 
-基准：Figma AJikPirZmrpaP59L6Gqhnn 25708:143037（此前逐行核对的记录见历史报告）
+设计参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:143037。下表列出各项用的设计变量与解析值；此前的逐项核对记录见历史报告。
 
-| 属性 / 元素 | 设计取值 | 新设计变量 / 实现 | 解析值 | 是否一致 |
-|---|---|---|---|---|
-| 容器高度 | `h-[18px]` | `vars.ingredientBadge.height` | 18px | 一致 |
-| 左内边距 | `pl-[19px]` | `vars.ingredientBadge.contentPaddingLeft` | 19px | 一致 |
-| 右内边距 | `pr-[2px]` | `vars.space['2']` | 2px | 一致 |
-| 上内边距 | `pt-[4px]` | `vars.space['4']` | 4px | 一致（C2 修复） |
-| 绿底背景左偏移 | `left-[9.24px]` | `vars.ingredientBadge.bgOffsetLeft` | 9.24px | 一致 |
-| 绿底背景高度 | `h-[15px]` | `vars.ingredientBadge.bgHeight` | 15px | 一致 |
-| 绿底背景上偏移 | `top-[3px]` | `vars.space['3']` | 3px | 一致 |
-| 盾牌宽度 | `w-[14.5px]` | `vars.ingredientBadge.shieldWidth` | 14.5px | 一致 |
-| 盾牌高度 | `h-[17.06px]` | `vars.ingredientBadge.shieldHeight` | 17.06px | 一致 |
-| 认证文字排版 | 12px/13px semibold | `vars.ingredientBadge.text` | Roboto 12px/13px semibold | 一致 |
-| 认证文字颜色 | `text-light-white` | `vars.color.text.inverse` | #FFFFFF | 一致 |
-| 右箭头图标 | `<Icon name="Right 2" size={12}> scale(0.8333)` | `<Icon name="Right 2" size={12}> scale(0.8333)` | 10px 视觉（C2 修复） | 一致 |
-| 交互容器 | `<div role="button">` | `OptionalPressable`（无 onPress 时为普通 span） | 语义化原生元素 | 改进（消除 P1-R11 假按钮） |
+| 属性 / 元素 | 设计变量 / 实现 | 解析值 | 说明 |
+|---|---|---|---|
+| 容器高度 | `vars.ingredientBadge.height` | 18px |  |
+| 左内边距 | `vars.ingredientBadge.contentPaddingLeft` | 19px |  |
+| 右内边距 | `vars.space['2']` | 2px |  |
+| 上内边距 | `vars.space['4']` | 4px | C2 修复 |
+| 绿底背景左偏移 | `vars.ingredientBadge.bgOffsetLeft` | 9.24px |  |
+| 绿底背景高度 | `vars.ingredientBadge.bgHeight` | 15px |  |
+| 绿底背景上偏移 | `vars.space['3']` | 3px |  |
+| 盾牌宽度 | `vars.ingredientBadge.shieldWidth` | 14.5px |  |
+| 盾牌高度 | `vars.ingredientBadge.shieldHeight` | 17.06px |  |
+| 认证文字排版 | `vars.ingredientBadge.text` | Roboto 12px/13px semibold |  |
+| 认证文字颜色 | `vars.color.text.inverse` | #FFFFFF |  |
+| 右箭头图标 | `<Icon name="Right 2" size={12}> scale(0.8333)` | 10px 视觉（C2 修复） |  |
+| 交互容器 | `OptionalPressable`（无 onPress 时为普通 span） | 语义化原生元素 | 不用假按钮（P1-R11） |
 
 ## 示例
 

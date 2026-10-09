@@ -114,7 +114,7 @@ function MenuItemRow({
 
 /**
  * 自研组件：标题栏右上角"更多"按钮触发的弹出操作菜单。声明式 `visible`+`onClose`，挂载到设备容器
- * （与 Sheet/Toast/Dialog 一致）。与 `弹窗`/`Dialog` 的关键区别（设计稿说明）：深色半透明、
+ * （与 Sheet/Toast/Dialog 一致）。与 `弹窗`/`Dialog` 的关键区别：深色半透明、
  * 无全屏遮罩、不锁定页面滚动。
  *
  * 语义与键盘（task-10-rulings.md 裁决 5）：`role="menu"` 包一组 `role="menuitem"`，roving
@@ -126,7 +126,7 @@ function MenuItemRow({
  * 元素（实践中就是触发这个菜单的"更多"按钮）。
  *
  * 三角箭头（task-10-rulings.md 裁决 5：不用 CSS 边框技巧的写死数值）：用 `clip-path` 画一个真正的
- * 三角形，宽高分别是组件值 `menu.arrow-width`(14px)/`menu.arrow-height`(6px)，与设计稿边框技巧
+ * 三角形，宽高分别是组件值 `menu.arrow-width`(14px)/`menu.arrow-height`(6px)，与边框技巧
  * （7px+7px 透明边框拼出 14px 底边、6px 高的三角）视觉等效，见 rules.md「三角技法」。
  */
 export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelect, onClose, ariaLabel = '更多操作', className }: MenuProps) {
@@ -161,8 +161,8 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
   // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）。
   useEscape(visible, onClose)
 
-  // 点击菜单外部（含三角箭头以外、菜单主体以外的任意区域）关闭——Menu 没有全屏遮罩（设计稿
-  // Menu/rules.md：「遮罩/关闭逻辑由调用方实现」，本组件改为自己监听），只能靠 document 级指针事件
+  // 点击菜单外部（含三角箭头以外、菜单主体以外的任意区域）关闭——Menu 没有全屏遮罩（关闭逻辑
+  // 不交给调用方，本组件自己监听），只能靠 document 级指针事件
   // 判断点击目标是否落在菜单容器内。用 pointerdown 而不是 mousedown（Track C）：触屏/笔/鼠标统一
   // 走同一个事件，比只覆盖鼠标的 mousedown 更完整。
   useEffect(() => {

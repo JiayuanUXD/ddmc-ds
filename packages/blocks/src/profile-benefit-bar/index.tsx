@@ -4,7 +4,7 @@ import { Badge, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileBenefitBarDef } from './profile-benefit-bar.contract.js'
 
-// 接手 T9 新建：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的权益栏还原。取值全部复用已有设计变量，没有组件值。
+// 接手 T9 新建：「我的」页的权益栏（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）。取值全部复用已有设计变量，没有组件值。
 export const profileBenefitBarBlock = defineBlock({
   ...profileBenefitBarDef,
   render: (props, ctx) => {

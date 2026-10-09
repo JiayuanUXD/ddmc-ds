@@ -65,7 +65,7 @@ export const cartHeaderBlock = defineBlock({
             style={{ position: 'relative', gap: vars.space['4'] }}
           >
             <Icon name="Location" size={16} />
-            {/* 站点名按设计稿「配送至：…」12/14 DARK2 #4D4D4D */}
+            {/* 站点名与「配送至：…」同样式：12/14 DARK2 #4D4D4D */}
             <span className="type-standard-12 text-secondary">{props.siteName}</span>
             <Icon name="Right" size={12} />
           </OptionalPressable>

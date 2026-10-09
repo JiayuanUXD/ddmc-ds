@@ -175,8 +175,8 @@ function SmallStepper({
 
 /**
  * 独立于购物车的通用数量输入：大（自由浮动）/小（分段边框）两型，四态（默认/无法减少/无法增加/
- * 禁用，见 rules.md）。设计稿只给出四种状态，没有内置 value/min/max（见 rules.md），
- * 这里补齐受控/非受控与钳制语义（裁决 3）。
+ * 禁用，见 rules.md），
+ * 这里补齐 value/min/max 的受控/非受控与钳制语义（裁决 3）。
  */
 export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, itemLabel, className }: StepperProps) {
   const [internal, setInternal] = useState(() => clampStepperValue(defaultValue ?? min, min, max))

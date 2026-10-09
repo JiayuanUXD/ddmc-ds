@@ -40,7 +40,7 @@ function CategoryViewBody({
   const [internalSubTag, setInternalSubTag] = useState(() => props.subTags[0] ?? '')
   const [internalSort, setInternalSort] = useState<'default' | 'sales' | 'price'>('default')
   const activeSubCategoryId = props.activeSubCategoryId ?? internalSubCategoryId
-  // 接手整修 A：二级分类侧栏按设计稿在楼层里自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
+  // 接手整修 A：二级分类侧栏在楼层里自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
   const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({ length: props.subCategories.length, orientation: 'vertical' })
   const selectedSubIndex = props.subCategories.findIndex((sub) => sub.id === activeSubCategoryId)
   const tabbableSubIndex = selectedSubIndex >= 0 ? selectedSubIndex : 0
@@ -76,7 +76,7 @@ function CategoryViewBody({
   return (
       <div className="flex-1 flex overflow-hidden bg-card">
         {/* 左侧二级分类竖排导航（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）：宽 85、底 #FAFAFA（按 G5 归并为 color.bg.page #F5F5F5）、行高 48、
-            选中行白底（:380）+ 左侧 3×24 绿色标条右侧圆角 2（:389-390）、文字 12/14，选中 #00B740/500、未选中 #1A1A1A/400（:394-397） */}
+            选中行白底 + 左侧 3×24 绿色标条右侧圆角 2、文字 12/14，选中 #00B740/500、未选中 #1A1A1A/400 */}
         <div
           role="tablist"
           aria-label="二级分类"
@@ -201,7 +201,7 @@ function CategoryViewBody({
                       className="hit-area-min-y cursor-pointer bg-transparent p-0"
                       style={{ position: 'relative' }}
                     >
-                      {/* 排序文字 12/14 #4D4D4D（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；设计稿没有选中态，本楼层的选中项只换品牌色 */}
+                      {/* 排序文字 12/14 #4D4D4D；选中项只换品牌色 */}
                       <span className={isSortActive ? 'type-standard-12 text-brand' : 'type-standard-12 text-secondary'}>
                         {sortItem.label}
                       </span>

@@ -8,7 +8,7 @@
 当前状态说明与转正缺口（依 P3-R25）：
 - 底层组件依赖：依赖的 IngredientBadge 处于 draft 状态；
 - 测试（接手 T4 修复轮 1）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:165`–`:168`（`specChange` `{ spec: '每份' }`、`cleanBadgePress`、`infoPress`、`ingredientPress` `{ ingredient: '干酵母' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；
-- 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：设计稿这个图标的事件叫「点击说明」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034），本楼层契约的事件中文名同（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
+- 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：本楼层契约里这个图标的事件中文名是「点击说明」（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
 - 转为 stable 的条件：底层 IngredientBadge 转正后，补「切换规格后表格数值随之更换」的断言（四个事件的点击与键盘用例已由上面补上，原写的「高亮食材点击交互测试」即 `:168`），并归档证据。
 
 ## 什么时候用
@@ -54,20 +54,20 @@
 | `infoPress` | `{}` | 点击营养特征问号/说明图标 |
 | `ingredientPress` | `{ ingredient: string }` | 点击高亮配料项 |
 
-## 与设计稿实现对比表
+## 实现说明
 
-| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
-|---------------------------------------------|------------|----------------|--------------|
-| `卡底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.cardBg`（#FAFAFC） | 精确还原 Figma 卡片底色 |
-| `切换底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.switcherBg`（#F8F8F9） | 精确还原 Figma 规格切换器底色 |
-| `首列分隔` | `dark.black4` | `vars.color.border.subtle` | 语义化描边变量 |
-| `padding: 首列 ? '0 11px 9px 10px' : ...` | 内联硬编码 `11px` | `vars.ingredientNutrition.tableFirstColPaddingRight` | 严格消除硬编码长度 |
-| `borderRight: 0.6px solid ...` | 内联硬编码 `0.6px` | `vars.ingredientNutrition.firstColBorderWidth` | 严格消除硬编码边框宽 |
-| `borderRadius: 13` | 内联硬编码 `13` | `vars.ingredientNutrition.switcherRadius` | 结构化圆角变量 |
-| `borderRadius: on ? 14 : 4` | 内联硬编码 `14` | `vars.ingredientNutrition.switcherActiveRadius` | 结构化圆角变量 |
-| 渐隐遮罩 `width: 40`, `linear-gradient` | 内联渐变与 40 宽度 | `vars.ingredientNutrition.tableFadeWidth` + `vars.ingredientNutrition.rightFadeGradient` | 结构化渐变变量 |
-| `<配料标识 文案={...} />` | 设计稿里是单独的组件 | 复用 `@ddmc-ds/biz` 的 `<IngredientBadge />` | 业务组件下沉复用 |
-| 勾图标 | `./assets/勾.svg` | `./assets/check.svg` | 英文规范化重命名 |
+| 部位 | 本仓库实现 | 说明 |
+|---|---|---|
+| 卡底 | `vars.ingredientNutrition.cardBg`（#FAFAFC） | 组件值，不用近似的 `dark.black4` |
+| 规格切换器底 | `vars.ingredientNutrition.switcherBg`（#F8F8F9） | 组件值，不用近似的 `dark.black4` |
+| 首列分隔 | `vars.color.border.subtle` | 语义化描边变量 |
+| 首列右内边距 | `vars.ingredientNutrition.tableFirstColPaddingRight` | 登记为组件值 |
+| 首列分隔线宽 | `vars.ingredientNutrition.firstColBorderWidth` | 登记为组件值 |
+| 切换器圆角 | `vars.ingredientNutrition.switcherRadius` | 登记为组件值 |
+| 切换器选中项圆角 | `vars.ingredientNutrition.switcherActiveRadius` | 登记为组件值 |
+| 右侧渐隐遮罩 | `vars.ingredientNutrition.tableFadeWidth` + `vars.ingredientNutrition.rightFadeGradient` | 宽度与渐变都登记为组件值 |
+| 配料标识 | 复用 `@ddmc-ds/biz` 的 `<IngredientBadge />` | 业务组件下沉复用 |
+| 勾图标 | `./assets/check.svg` | 英文文件名 |
 
 ## 触控热区
 

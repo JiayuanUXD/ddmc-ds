@@ -99,7 +99,7 @@ import { Icon } from '@ddmc-ds/ui'
 ## 组件状态：draft
 
 视觉尚未整体与设计稿逐项核对：207 个图标里，绝大多数是阶段 1 批量导入的 SVG（没有逐个
-核对几何路径），只有个别族在后续任务里被单独重新推导并核对过几何——如
+核对几何路径），只有个别族在后续任务里被单独重新推导过——如
 `Minuses`（task-6，「加减号」）、`Checks`（task-7，「选择按钮」）、
 `TriangleUp`/`TriangleDown`（task-12）、`Shift`/`Shift filled`/`Backspace`（task-13a，
 「键盘」）。按 task-14-rulings.md 裁决 5「absence of evidence means draft」，这种"少数族逐个

@@ -5,10 +5,10 @@
 // （本仓库 `pnpm lint:tokens` 对百分比字面量放行——见 tools/token-lint/exemptions.json 的
 // `allowPercentages: true`、global-constraints.md「百分比放行」），不走 provisional 组件值流程。
 //
-// 每一层的写法与设计稿「底部导航」（Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561）的分层写法一致：一个 `position:absolute` 的包装
+// 每一层的写法（设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561「底部导航」）：一个 `position:absolute` 的包装
 // div（`inset` 定位）套一个 `alt=""` `aria-hidden` 铺满 100%×100% 的 `<img>`。百分比来源分两种：
-// - 设计取值本来就是百分比 inset 的（首页/分类/吃什么/购物车/我的），原样照抄；
-// - 设计取值是绝对像素定位的（榜单、AI 文字），按控制方裁决换算成"像素 ÷ 容器边长 × 100"，
+// - 原本就按百分比 inset 给出的（首页/分类/吃什么/购物车/我的），原样照抄；
+// - 原本按绝对像素位置给出的（榜单、AI 文字），按控制方裁决换算成"像素 ÷ 容器边长 × 100"，
 //   四舍五入到 4 位小数，注释里写清楚换算前的像素来源。
 import type { LayeredImageLayer } from '../../layered-image.js'
 import type { TabBarIconAssetKey } from './icon-asset-keys.js'
@@ -45,7 +45,7 @@ export type TabBarAssetLayer = LayeredImageLayer
 
 export interface TabBarIconAssetSpec {
   /** 对应设计稿每个图标外层容器是否 `overflow:hidden`——除"吃什么"以外都是 true（Part B 已核实：
-   * 「吃什么」的 Union 轮廓比 30×30 容器略大，设计稿故意不裁切） */
+   * 「吃什么」的 Union 轮廓比 30×30 容器略大，不裁切） */
   overflowHidden: boolean
   default: TabBarAssetLayer[]
   selected: TabBarAssetLayer[]
@@ -69,7 +69,7 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
     ],
   },
   eat: {
-    overflowHidden: false, // 设计稿这里故意不裁切
+    overflowHidden: false, // 这里不裁切
     default: [{ src: eatDefaultSrc, inset: '12.92% 9.58%' }],
     selected: [
       { src: eatSel1Src, inset: '53.33% 13.33% 16.67% 26.67%' },
@@ -79,7 +79,7 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
   },
   rank: {
     overflowHidden: true,
-    // 设计稿像素绝对定位 top:5.09,left:2.95,width:24.1,height:21.8，容器 30×30。
+    // 原像素位置 top:5.09,left:2.95,width:24.1,height:21.8，容器 30×30。
     // 换算：top 5.09/30=16.9667%；left (30-2.95-24.1)/30 恰好也是 2.95/30=9.8333%（24.1 在 30 里
     // 左右对称）；bottom (30-5.09-21.8)/30=3.11/30=10.3667%。default/selected 是同一份绝对定位，
     // 只换图，因此两个状态的 inset 相同。
@@ -105,13 +105,13 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
   },
 }
 
-/** AI 广告位（`variant:'ai'`）：38×38 渐变圆铺满容器（设计稿直接铺满 100%，不是
+/** AI 广告位（`variant:'ai'`）：38×38 渐变圆铺满容器（直接铺满 100%，不是
  * LayerImg 的 inset 写法），"Ai✦" 文字层叠在上面。 */
 export const AI_CIRCLE_SRC: string = aiCircleSrc
 
 export const AI_TEXT_LAYER: TabBarAssetLayer = {
   src: aiTextSrc,
-  // 设计稿像素绝对定位 top:8.99,left:8.24,width:20.994,height:17.012，容器 38×38。
+  // 原像素位置 top:8.99,left:8.24,width:20.994,height:17.012，容器 38×38。
   // 换算：top 8.99/38=23.6579%；left 8.24/38=21.6842%；right (38-8.24-20.994)/38=8.766/38=23.0684%；
   // bottom (38-8.99-17.012)/38=11.998/38=31.5737%。
   inset: '23.6579% 23.0684% 31.5737% 21.6842%',

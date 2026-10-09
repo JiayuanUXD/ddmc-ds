@@ -20,7 +20,7 @@ describe('Notification（SSR 渲染：重要度→样式映射、语义、关闭
     expect(html).toContain('-webkit-backdrop-filter:blur(var(--notification-blur))')
   })
 
-  it('importance="default" 且 leading="tag" 时背景改为纯白、不带模糊（设计稿特例）', () => {
+  it('importance="default" 且 leading="tag" 时背景改为纯白、不带模糊（单独的特例）', () => {
     const html = renderToStaticMarkup(<Notification leading="tag" text="支持7天无理由退换货" />)
     expect(html).toContain('background-color:var(--color-bg-card)')
     expect(html).not.toContain('backdrop-filter')
@@ -38,7 +38,7 @@ describe('Notification（SSR 渲染：重要度→样式映射、语义、关闭
     expect(html).not.toContain('backdrop-filter')
   })
 
-  it('三种重要度都不用 role="alert"：设计说明明确「不打断用户操作」，不满足 alert 的紧迫性', () => {
+  it('三种重要度都不用 role="alert"：通知条不打断用户操作，不满足 alert 的紧迫性', () => {
     for (const importance of ['default', 'general', 'important'] as const) {
       const html = renderToStaticMarkup(<Notification importance={importance} text="文案" />)
       expect(html).not.toContain('role="alert"')
@@ -99,7 +99,7 @@ describe('Notification（SSR 渲染：重要度→样式映射、语义、关闭
     })
   })
 
-  describe('关闭：closable 数据 prop 决定图标是否画出（默认 false，与设计稿一致），onClose 回调决定是否可交互', () => {
+  describe('关闭：closable 数据 prop 决定图标是否画出（默认 false），onClose 回调决定是否可交互', () => {
     it('默认 closable=false：不画出关闭图标', () => {
       const html = renderToStaticMarkup(<Notification text="活动即将结束" onClose={() => {}} />)
       expect(html).not.toContain('关闭通知')

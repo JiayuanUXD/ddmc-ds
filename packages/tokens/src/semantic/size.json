@@ -307,7 +307,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "Icon 组件固定 12/16/24/32px 四档"
       },
       "16": {
         "$type": "dimension",
@@ -318,7 +318,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "Icon 组件固定 12/16/24/32px 四档"
       },
       "24": {
         "$type": "dimension",
@@ -329,7 +329,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "Icon 组件固定 12/16/24/32px 四档"
       },
       "32": {
         "$type": "dimension",
@@ -340,7 +340,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "Icon 组件固定 12/16/24/32px 四档"
       }
     },
     "touch": {

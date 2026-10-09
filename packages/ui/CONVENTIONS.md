@@ -366,7 +366,7 @@ Track A 自己已经按这份约定重新核对过全部当时标记为 `stable`
 
 ## 11. 共享层图渲染 primitive（Track C 产出，`packages/ui/src/layered-image.tsx`）
 
-一组绝对定位、按 `inset` 叠放的纯装饰 `<img>`（按设计稿「底部导航」Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561 的分层写法）
+一组绝对定位、按 `inset` 叠放的纯装饰 `<img>`（如「底部导航」的分层图形，设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561）
 不止一个组件需要：`TabBar` 的 `iconAsset` 精确复刻资产、`LocationBar` 的福利中心装饰图形都是这个
 模式。新组件如果也需要"按 Figma 图层原样叠放若干张静态图片"，用 `LayeredImage`（多层）或 `LayerImg`
 （单层），不要重新写一遍同样的 `position:absolute` + `inset` + `alt=""` + `aria-hidden` 样板。

@@ -40,12 +40,12 @@
 | `favorite` | 点击收藏图标 |
 | `assistant` | 点击 AI 助手图标 |
 
-## 决策：不再保留设计稿的"按钮文案"自定义参数
+## 决策：不提供"按钮文案"自定义参数
 
-设计稿的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）参数。新版 `@ddmc-ds/biz` 的 `AddToCartBar`
+`@ddmc-ds/biz` 的 `AddToCartBar`
 把按钮文案固定为"加入购物车"/"到货提醒"（由 `outOfStock` 决定），不再支持自定义文案（见
 `packages/biz/src/add-to-cart-bar/rules.md` 的决策说明）。本楼层作为 `AddToCartBar` 的薄封装，
-不重新引入这个已经被上游组件废弃的参数。
+不额外引入自定义文案参数。
 
 ## 常见误用
 

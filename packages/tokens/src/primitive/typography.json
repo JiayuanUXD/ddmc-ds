@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范 typography.family-ui"
+        "$description": "界面字族"
       },
       "price": {
         "$type": "fontFamily",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "设计规范 typography.family-price，后备栈取自组件代码 DDMC_SANS 常量"
+        "$description": "价格字族（DdmcSans，字体文件见 packages/ui/src/styles.css 的 @font-face）"
       }
     },
     "size": {

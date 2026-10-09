@@ -158,7 +158,7 @@ describe('TabBar（SSR 渲染：tablist 语义、roving tabindex、Badge 复用�
   })
 })
 
-describe('TabBar：iconAsset 精确复刻设计稿分层图形（fix round 1，P3-R19/P3-R20）', () => {
+describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20）', () => {
   const ITEMS_WITH_ASSET = [
     { key: 'home', label: '首页', icon: 'Home' as const, iconAsset: 'home' as const },
     { key: 'category', label: '分类', icon: 'Category' as const, iconAsset: 'category' as const },
@@ -172,7 +172,7 @@ describe('TabBar：iconAsset 精确复刻设计稿分层图形（fix round 1，P
     expect(cartButtonHtml).toContain('data-ddmc-component="Icon"')
   })
 
-  it('iconAsset 存在且未选中：渲染设计稿 default 层资产（<img>），不再渲染 <Icon>', () => {
+  it('iconAsset 存在且未选中：渲染 default 层资产（<img>），不再渲染 <Icon>', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="cart" onChange={() => {}} />)
     const homeTag = tabOpenTag(html, '首页')
     const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
@@ -181,7 +181,7 @@ describe('TabBar：iconAsset 精确复刻设计稿分层图形（fix round 1，P
     expect(homeButtonHtml).not.toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[0]!.src))
   })
 
-  it('iconAsset 存在且选中：按设计稿层序渲染 selected 的每一层（背景渐变在前、轮廓在后）', () => {
+  it('iconAsset 存在且选中：按登记的层序渲染 selected 的每一层（背景渐变在前、轮廓在后）', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
     const homeTag = tabOpenTag(html, '首页')
     const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
@@ -192,7 +192,7 @@ describe('TabBar：iconAsset 精确复刻设计稿分层图形（fix round 1，P
     expect(homeButtonHtml.indexOf(bgSrc)).toBeLessThan(homeButtonHtml.indexOf(iconSrc))
   })
 
-  it('「吃什么」的资产容器不裁切（设计稿故意不设 overflow:hidden），其余 tab 的容器裁切', () => {
+  it('「吃什么」的资产容器不裁切（不设 overflow:hidden），其余 tab 的容器裁切', () => {
     const items = [{ key: 'eat', label: '吃什么', icon: 'Burger' as const, iconAsset: 'eat' as const }, ...ITEMS_WITH_ASSET.slice(1)]
     const html = renderToStaticMarkup(<TabBar items={items} defaultValue="cart" onChange={() => {}} />)
     const eatTag = tabOpenTag(html, '吃什么')

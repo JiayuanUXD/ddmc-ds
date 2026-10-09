@@ -53,18 +53,18 @@
 | `reviewPress` | `{ nickname: string }` | 点击精选评价卡片查看详情 |
 | `like` | `{ nickname: string }` | 点击点赞图标为评价点赞 |
 
-## 与设计稿实现对比表
+## 实现说明
 
-| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
-|-------------------------------------------|------------|----------------|--------------|
-| `评价卡底` | 手写 `linear-gradient(180deg, rgba(250,250,252,1) 20%, rgba(250,250,252,0) 100%)` | `vars.reviewArea.reviewCardFadeGradient` | Tokenized 为组件级渐变变量 |
-| `会员年限` | 本地手绘会员年限子组件 | `@ddmc-ds/biz` 的 `<MemberBadge>` | 统一业务组件复用，杜绝重复实现 |
-| `评价小标签` | 绿色标签调手写 `<标签>`，橙色手写硬编码颜色 | 绿色调 `<Tag variant="basic" color="green" size="14">`，橙色调 `vars.reviewArea.orangeTagBg/Text` + `vars.text.standard['10']` | 消除硬编码数值与色值 |
-| 标题行 | 硬编码点击事件与行内文字样式 | `OptionalPressable` + `vars.text.header['16']` + `vars.reviewArea.rate*` | 规范化事件与设计变量 |
-| 评价标签 | `<标签 类型="基本" 颜色="标准" 尺寸="28" 圆角>` | `<Tag variant="basic" color="neutral" size="28" pill>` | 对齐 `@ddmc-ds/ui` 标签英文枚举 |
-| 星级展示 | 间距 4.5、未点亮 0.3 透明度 | `vars.reviewArea.starGap`、`vars.reviewArea.starEmptyOpacity` | 间距与透明度全部变量化 |
-| 正文 | 行高 22px 3行截断 | `vars.text.paragraph['14Loose']`（14px/22px） | 语义化段落排版变量 |
-| 点赞按钮 | `ctx.emit('点赞', ...)` 阻止冒泡 | `OptionalPressable` + `ctx.handler('like')`；不靠阻止冒泡，由外层精选评价卡只处理落在卡片自身的点击与 Enter（接手 T4 修复轮 1 更正：原写法的 `stopPropagation` 拿不到事件对象、从未执行，一次点赞同时发出 `reviewPress`，见「组件状态」） | 符合 P1-R11 交互规范；点赞只发 `like` |
+| 部位 | 本仓库实现 | 说明 |
+|---|---|---|
+| 评价卡底 | `vars.reviewArea.reviewCardFadeGradient` | 渐变登记为组件值 |
+| 会员年限 | `@ddmc-ds/biz` 的 `<MemberBadge>` | 复用业务组件，不在楼层里重复实现 |
+| 评价小标签 | 绿色用 `<Tag variant="basic" color="green" size="14">`，橙色用 `vars.reviewArea.orangeTagBg/Text` + `vars.text.standard['10']` | 色值与字号都走设计变量 |
+| 标题行 | `OptionalPressable` + `vars.text.header['16']` + `vars.reviewArea.rate*` | 规范化事件与设计变量 |
+| 评价标签 | `<Tag variant="basic" color="neutral" size="28" pill>` | 用 `@ddmc-ds/ui` 标签的英文枚举 |
+| 星级展示 | `vars.reviewArea.starGap`、`vars.reviewArea.starEmptyOpacity` | 间距与未点亮透明度都变量化 |
+| 正文 | `vars.text.paragraph['14Loose']`（14px/22px），3 行截断 | 语义化段落排版变量 |
+| 点赞按钮 | `OptionalPressable` + `ctx.handler('like')`；不靠阻止冒泡，由外层精选评价卡只处理落在卡片自身的点击与 Enter（接手 T4 修复轮 1 更正：原写法的 `stopPropagation` 拿不到事件对象、从未执行，一次点赞同时发出 `reviewPress`，见「组件状态」） | 符合 P1-R11 交互规范；点赞只发 `like` |
 
 ## 触控热区
 
@@ -76,4 +76,4 @@
 
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|
-| `review-area.green-tag-bg` | `#E8F9EE` | 设计上下文「评价区域」标签的绿色底（节点 25708:143119）；设计稿复用标签「基本·绿色」预设，与这个 Figma 精确值有细微差异 | 普查颜色 #E8F9EE（1 次）只靠它覆盖 |
+| `review-area.green-tag-bg` | `#E8F9EE` | 设计上下文「评价区域」标签的绿色底（节点 25708:143119）；若复用标签「基本·绿色」预设，与这个 Figma 精确值有细微差异 | 普查颜色 #E8F9EE（1 次）只靠它覆盖 |

@@ -42,10 +42,9 @@
 
 ## 决策：过渡动效用 `motion.duration.normal`/`motion.easing.standard`
 
-设计稿的轨道背景色与滑块位移都是 200ms 的 ease 过渡。
-`packages/tokens/src/semantic/motion.json` 里已经预先登记了 `motion.duration.normal`（200ms）——
-它的 `$description` 原文就把开关的这两处过渡列为依据，说明这个语义变量本来就是为
-`Switch` 预留的；`ease` 对应的具体贝塞尔曲线取 `motion.easing.standard`
+轨道背景色与滑块位移都用 200ms 的 ease 过渡。
+`packages/tokens/src/semantic/motion.json` 里已经预先登记了 `motion.duration.normal`（200ms），
+本组件直接用它；`ease` 对应的具体贝塞尔曲线取 `motion.easing.standard`
 （`cubic-bezier(0.4,0,0.2,1)`，其 `$description` 里"大多数没有明确进入/退出方向的过渡（如颜色、
 宽度变化）"正好描述开关的场景——轨道变色/滑块平移都是原地切换，不是元素从屏幕外进入/退出，不适用
 `decelerate`/`accelerate`）。这是仓库里第一处实际消费 `motion.*` 语义变量的组件代码。截图基准

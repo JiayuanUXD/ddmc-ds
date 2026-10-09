@@ -94,7 +94,7 @@ describe('TodayFrenzy 渲染与交互', () => {
     expect(onMorePress).toHaveBeenCalledTimes(1)
   })
 
-  it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through，颜色是设计取值 #C0C0C0（接手 T8）', async () => {
+  it('原价删除线（C2）：使用 <s> 标签、textDecorationLine line-through，颜色是 #C0C0C0（接手 T8）', async () => {
     const screen = await render(
       <TodayFrenzy products={mockProducts} />
     )

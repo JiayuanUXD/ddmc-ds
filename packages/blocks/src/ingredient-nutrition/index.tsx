@@ -342,7 +342,7 @@ export const ingredientNutritionBlock = defineBlock({
                 {i === props.features.length - 1 && (
                   // 接手 T4 修复轮 1（评审 I-1、M-7）：原来是只有图标的 <span role="button">，没有可访问名称（读屏只念「按钮」）。
                   // 改用 OptionalPressable：绑定了 infoPress 是原生 <button>（Enter/空格由浏览器处理），没绑定是不可交互的 <span>（G8）。
-                  // 名称「营养特征说明」：设计稿这个图标发的事件叫「点击说明」，紧跟在营养特征
+                  // 名称「营养特征说明」：契约里这个图标的事件中文名是「点击说明」，紧跟在营养特征
                   // 列表最后一项后面；本楼层契约的事件中文名也是「点击说明」（ingredient-nutrition.contract.ts:66）。
                   // 接手整修 A（T15b 第 3 项，G8）：图标 16×16，挂 hit-area-min 把热区四周对称扩到 44×44；它跟在列表后面，不是配料表里的行内文本，
                   // 不靠本楼层的 Inline 例外放行（touch-targets.test.tsx 单独钉住 5 个探针）。四周只有不可交互的营养特征文字（§8.3 允许探入纯展示元素）

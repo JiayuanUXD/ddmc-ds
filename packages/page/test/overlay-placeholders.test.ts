@@ -28,7 +28,7 @@ const TEXTS: Record<string, string> = {
   'checkout/deliveryTime': '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）',
   'order-detail/riderContact': '占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'order-detail/orderTracking': '占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）',
-  'category/allCategories': '占位：全部分类面板在设计稿分类页里没有，本原型不实现（D-6：浮层保留并标注）',
+  'category/allCategories': '占位：全部分类面板本原型不实现（D-6：浮层保留并标注）',
   'profile/memberBenefits': '占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/settingsPanel': '占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/memberUpgrade': '占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）',

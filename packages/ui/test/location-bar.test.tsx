@@ -75,7 +75,7 @@ describe('LocationBar（SSR 渲染：地址/站点必填、可选交互、非交
     expect(html.split('<button').length - 1).toBe(2)
   })
 
-  it('福利中心装饰图形：按 outer1→outer2→inner 顺序渲染设计稿原始三层资产，不再是 Icon(Gift) 占位（fix round 1，P3-R19）', () => {
+  it('福利中心装饰图形：按 outer1→outer2→inner 顺序渲染原始三层资产，不再是 Icon(Gift) 占位（fix round 1，P3-R19）', () => {
     const html = renderToStaticMarkup(<LocationBar address={DEFAULT_ADDRESS} site={DEFAULT_SITE} />)
     const [outer1, outer2, inner] = WELFARE_LAYERS
     const outer1Src = htmlAttrEscape(outer1!.src)

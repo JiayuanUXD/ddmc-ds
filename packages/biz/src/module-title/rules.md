@@ -21,14 +21,14 @@
 - `variant`：变体选择，目前支持 `today-frenzy`（今日疯抢）
 - `onPress`：点击回调事件，遵循单对象入参规范 `{ variant: ModuleTitleVariant }`
 
-## 设计稿对照表
+## 实现取值
 
-基准：Figma AJikPirZmrpaP59L6Gqhnn 10145:19273（此前逐行核对的记录见历史报告）
+设计参考：Figma AJikPirZmrpaP59L6Gqhnn 10145:19273。下表列出各项用的设计变量与解析值；此前的逐项核对记录见历史报告。
 
-| 属性 / 元素 | 设计取值 | 新设计变量 / 实现 | 解析值 | 是否一致 |
-|---|---|---|---|---|
-| 今日疯抢容器尺寸 | `width: 60, height: 22` | `vars.moduleTitle.frenzyWidth` / `vars.moduleTitle.frenzyHeight` | 60px × 22px | 一致 |
-| 字形与火焰的位置 | 绝对像素 | `assets/layers.ts` 的百分比 inset（P3-R20） | 相对 60×22 容器，火焰另加 `rotate(-11.31deg)` | 一致 |
+| 属性 / 元素 | 设计变量 / 实现 | 解析值 |
+|---|---|---|
+| 今日疯抢容器尺寸 | `vars.moduleTitle.frenzyWidth` / `vars.moduleTitle.frenzyHeight` | 60px × 22px |
+| 字形与火焰的位置 | `assets/layers.ts` 的百分比 inset（P3-R20） | 相对 60×22 容器，火焰另加 `rotate(-11.31deg)` |
 
 ## 示例
 

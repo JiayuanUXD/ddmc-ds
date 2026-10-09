@@ -220,11 +220,11 @@ describe('ProductSummary 交互', () => {
 // （外层 div 是块级元素，永远等于容器减边距，量它测不出 w-full 被删掉的回归，Task 8 复审指出）。
 // 期望宽度 = 楼层标记宽度 − 2×页面边距；页面边距从设计变量 `--space-page-gutter` 的计算值读取，
 // 不在测试里手抄数值。内容故意很短（shrink-wrap 时会比整宽窄得多），回归会被明确捕获。
-// 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——设计稿品控溯源是块级卡片
+// 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——品控溯源卡片要整宽
 // （外边距 9 9 0，整宽减页边距），这里页面边距写在 OptionalPressable 上，
 // 绑定了 press（商品详情页 page.json 绑了）就渲染成 <button> 并收缩到内容宽度（375 下约 262 宽，390 下不变），一并收进这组用例。
-// 接手 T2 修复轮 1（评审 I-1）：Faq 是最后一个把页面边距写在 OptionalPressable 上的楼层（设计稿常见问题同样是块级
-// <div role="button"> + `margin: '9px 9px 0'`）；现有示例的回答很长所以看着是整宽，内容一短就会收缩，这里用短文案量。
+// 接手 T2 修复轮 1（评审 I-1）：Faq 是最后一个把页面边距写在 OptionalPressable 上的楼层（常见问题卡片同样要整宽，
+// 外边距 9 9 0）；现有示例的回答很长所以看着是整宽，内容一短就会收缩，这里用短文案量。
 describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修复轮 1 补）', () => {
   function pageGutterPx(): number {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-page-gutter').trim()
@@ -273,8 +273,8 @@ describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器�
 })
 
 // 接手 T2 修复轮 1（评审 I-1）：OptionalPressable 绑定了事件就渲染成原生 <button>，浏览器默认的 text-align: center 会被卡片里的
-// 文字继承（Tailwind 4 的 preflight 不重置 text-align）——Faq 的回答、SoulRecipe 的菜谱名因此居中。设计稿这三张卡都是块级
-// 卡片，文字靠左（品控溯源、常见问题、灵魂菜谱的菜谱名）。
+// 文字继承（Tailwind 4 的 preflight 不重置 text-align）——Faq 的回答、SoulRecipe 的菜谱名因此居中。这三张卡的文字
+// 都要靠左（品控溯源、常见问题、灵魂菜谱的菜谱名）。
 // 上面的宽度用例量不出对齐，这里直接读卡片 <button> 计算后的 text-align。
 describe('块级 OptionalPressable 卡片的文字靠左，不继承 <button> 默认的居中（接手 T2 修复轮 1）', () => {
   function pressableCardTextAlign(blockName: string): string {
@@ -457,8 +457,8 @@ describe('CategoryHeader 视觉精准还原（C2）', () => {
 })
 
 // 接手 T9（复验收 §3 C2 第 16 行、§4 严重-2；治理项 component.profileMemberStatesWithoutSource，Q4 取 A）：原来这里断言「黑金卡不是会员绿」，
-// 黑金卡在设计稿里没有出处，连同非会员态一起删除。改为守住「删干净了」：
-// 契约没有 memberType 开关、渲染里没有黑金/非会员态文案、三个黑金设计变量不再存在。各楼层按设计稿还原的计算样式断言在
+// 黑金卡没有出处，连同非会员态一起删除。改为守住「删干净了」：
+// 契约没有 memberType 开关、渲染里没有黑金/非会员态文案、三个黑金设计变量不再存在。各楼层的计算样式断言在
 // test/browser/profile-blocks.test.tsx。本段保持 22 行，不挪动下面各条的行号（各 rules.md 按行号引用）。
 describe('ProfileHeader：无来源的会员态已删除（Q4 取 A，接手 T9）', () => {
   it('契约没有 memberType，默认示例里没有「黑金」「开通绿卡会员」文案，黑金变量不再存在', async () => {

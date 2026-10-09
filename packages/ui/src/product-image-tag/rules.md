@@ -46,26 +46,26 @@ import { ProductImageTag } from '@ddmc-ds/ui'
 <ProductImageTag tone="gray">已售罄</ProductImageTag>
 ```
 
-## 设计稿对比
+## 实现取值
 
-此前逐行核对的记录见历史报告。
+下表列出各项用的设计变量与解析值；此前的逐项核对记录见历史报告。
 
-| 属性 | 设计取值 | 新 token | 解析值 | 匹配 |
-|------|------|------|------|------|
-| 高度 | `16` | `size.16` | 16px | ✅ |
-| 水平内边距 | `4` | `space.4` | 4px | ✅ |
-| 圆角 | `2` | `radius.2` | 2px | ✅ |
-| 文字 | 10px / leading-none(10px) / medium | `product-image-tag.text` | 10px/10px/500 | ✅ |
-| pink 底色 | `#FF4D7E` | `product-image-tag.bg-pink` | #FF4D7E | ✅ |
-| orange 底色 | `#FF6B35` | `product-image-tag.bg-orange` | #FF6B35 | ✅ |
-| yellow 底色 | `#FFBB33`（阶段 2 任务 5 预登记时漏收，本任务补齐） | `product-image-tag.bg-yellow` | #FFBB33 | ✅ |
-| green 底色 | `#52C41A` | `product-image-tag.bg-green` | #52C41A | ✅ |
-| pink/orange/yellow/green 文字色 | 白 | `color.text.inverse` | #FFFFFF | ✅ |
-| red 文字/描边色 | `#FF4D4F` | `product-image-tag.text-red`/`border-red` | #FF4D4F | ✅ |
-| gray 文字色 | `#8C8C8C` | `product-image-tag.text-gray` | #8C8C8C | ✅ |
-| gray 描边色 | `#D9D9D9` | `product-image-tag.border-gray` | #D9D9D9 | ✅ |
-| red/gray 底色 | 白 | `color.bg.card` | #FFFFFF | ✅ |
-| red/gray 描边宽度 | Tailwind `border` 默认宽度 1px | `size.1` | 1px | ✅ |
+| 属性 | 设计变量 | 解析值 |
+|---|---|---|
+| 高度 | `size.16` | 16px |
+| 水平内边距 | `space.4` | 4px |
+| 圆角 | `radius.2` | 2px |
+| 文字 | `product-image-tag.text` | 10px/10px/500 |
+| pink 底色 | `product-image-tag.bg-pink` | #FF4D7E |
+| orange 底色 | `product-image-tag.bg-orange` | #FF6B35 |
+| yellow 底色 | `product-image-tag.bg-yellow` | #FFBB33 |
+| green 底色 | `product-image-tag.bg-green` | #52C41A |
+| pink/orange/yellow/green 文字色 | `color.text.inverse` | #FFFFFF |
+| red 文字/描边色 | `product-image-tag.text-red`/`border-red` | #FF4D4F |
+| gray 文字色 | `product-image-tag.text-gray` | #8C8C8C |
+| gray 描边色 | `product-image-tag.border-gray` | #D9D9D9 |
+| red/gray 底色 | `color.bg.card` | #FFFFFF |
+| red/gray 描边宽度 | `size.1` | 1px |
 
 ## 决策：不复用 `Tag`
 
@@ -73,14 +73,14 @@ import { ProductImageTag } from '@ddmc-ds/ui'
 调 `<Tag tone={...}>` 实现。没有这样做，原因是两者的盒模型完全不是同一套数值，套用 `Tag` 的任何
 一档 `size` 都会失真：
 
-| 属性 | ProductImageTag（设计取值） | `Tag size="14"`（最接近的一档） |
+| 属性 | ProductImageTag | `Tag size="14"`（最接近的一档） |
 |------|------|------|
 | 高度 | 16px | 14px（由 lineHeight 12 + paddingY×2 算出） |
 | 水平内边距 | 4px | 3px |
 | 圆角 | 2px | 3px |
 | 文字 | 10px / leading-none(10px) / **medium** | `type-standard-10`：10px / **12px** / **regular** |
 
-行高、字重都对不上，勉强套用会让"限时抢"这类标签比设计稿更高、字更细。因此
+行高、字重都对不上，勉强套用会让"限时抢"这类标签比本组件更高、字更细。因此
 `ProductImageTag` 保持独立组件（与 `TitleTag` 不复用 `Tag` 是同一类决策），直接使用自己的
 `product-image-tag.*` 组件值。
 
@@ -88,7 +88,7 @@ import { ProductImageTag } from '@ddmc-ds/ui'
 
 - 把商品图片上的角标写成行内 `Tag`（缺少图片叠加的定位/尺寸约定）
 - 色调写死 hex 而不用 `tone` 参数
-- 用 `red`/`gray` 之外的白底描边表达其它语义（这两个是设计稿锁定的固定用法，不是任意可扩展的描边色）
+- 用 `red`/`gray` 之外的白底描边表达其它语义（这两个是固定用法，不是任意可扩展的描边色）
 
 ## 可替代组件
 

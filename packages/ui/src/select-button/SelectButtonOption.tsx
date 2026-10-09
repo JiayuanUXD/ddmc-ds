@@ -46,7 +46,7 @@ const MARK_COLORS: Record<SelectButtonTheme, MarkColors> = {
  * 纯视觉的圆点标记（ring + fill + 选中态对勾），不带任何交互语义（`aria-hidden`，没有 `<button>`
  * 包裹）——`SelectButtonOption`（独立复用的原子）与 `SelectButton`（选项组，见 SelectButton.tsx）
  * 各自套上自己的 `<button role="radio">` 语义来复用同一份视觉，避免嵌套 `<button>`（无效 HTML）。
- * 18×18px 固定尺寸：设计稿未选中/不可选的描边圆（r=8.25，描边 1.5）与选中
+ * 18×18px 固定尺寸：未选中/不可选的描边圆（r=8.25，描边 1.5）与选中
  * 态实心填充（r=9）外径都是 18px（8.25+0.75×2=9，直径 18），三态统一用 border-box 圆形 div 复刻，
  * 不用原始 SVG（见 rules.md「决策」）。
  */
@@ -76,7 +76,7 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
         className="relative inline-flex h-18 w-18 shrink-0 items-center justify-center rounded-full"
         style={{ backgroundColor: colors.selectedFill }}
       >
-        {/* 「Checks」是裸对勾图标（P3-R12），几何取自设计稿的对勾路径，按 12px
+        {/* 「Checks」是裸对勾图标（P3-R12），几何取自原对勾路径，按 12px
             图标居中于 18px 圆点换算坐标（见 rules.md「决策」），没有任何多余描边 */}
         <Icon name="Checks" size={12} className="icon-inverse" />
       </span>

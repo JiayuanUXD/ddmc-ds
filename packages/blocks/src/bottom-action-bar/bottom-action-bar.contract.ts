@@ -1,7 +1,6 @@
 // 节点安全的定义数据（不含 render）。参考设计稿「底部加购栏」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143283）。
-// 本楼层是 @ddmc-ds/biz 的 AddToCartBar 的薄封装（透传其 props/events），设计稿原有的"按钮文案"
-// 自定义参数在新版 AddToCartBar 里已不存在（文案固定为"加入购物车"/"到货提醒"，见 biz 的决策说明），
-// 因此不再保留。
+// 本楼层是 @ddmc-ds/biz 的 AddToCartBar 的薄封装（透传其 props/events），不提供"按钮文案"自定义参数
+// （AddToCartBar 的文案固定为"加入购物车"/"到货提醒"，见 biz 的决策说明）。
 import { z } from 'zod'
 import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'

@@ -29,25 +29,25 @@
 - **缺货售罄态**（`outOfStock`）：主图覆盖半透明遮罩（`vars.productCard.outOfStockMask`，解决 P3-R9 遗留），居中展示状态 pill（如“缺货公告”、“补货中”），加购按钮自动切换为禁用/缺货状态。
 - **点击区划分**：卡片整体点击触发 `onPress({ title, price })`；点击加购按钮仅触发 `onCartPress({ title, price })` 并阻止冒泡。
 
-## 设计稿对照表
+## 实现取值
 
-基准：Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295（此前逐行核对的记录见历史报告）
+设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295。下表列出各项用的设计变量与解析值；此前的逐项核对记录见历史报告。
 
-| 属性 / 元素 | 设计取值 | 新设计变量 / 实现 | 解析值 | 是否一致 |
-|---|---|---|---|---|
-| 单列主图尺寸 | `width: 90, height: 90` | `vars.productCard.singleColImageSize` | 90px × 90px | 一致 |
-| 单列卡片内边距 | `padding: 9` | `vars.space['9']` | 9px | 一致 |
-| 双列卡片圆角 | `borderRadius: 12` | `vars.radius['12']` | 12px | 一致 |
-| 标题前标签 | `标题前标签` 尺寸小 | ui `TitleTag` `size="small"` | 类型与文案锁定 | 一致 |
-| 推荐理由 | 设计说明「免费宰杀｜高蛋白｜干净无沙」；定高布局里没有画出 | `recommendReason`，`type-standard-11` | 有值才显示 | 补上设计说明里有、但定高布局没画出来的字段 |
-| 榜单标签 | 金色纯文字 | `rankTag`，`rank-tag-bg` / `rank-tag-text` | #F6EACE / #955931 | 一致 |
-| 双列卡片内边距 | `padding: '6px 9px 9px'` | `vars.space['6']` / `vars.space['9']` | 6px 9px 9px | 一致 |
-| 下单数金色文字 | `ORDER_COUNT_GOLD = '#B28E60'` | `vars.productCard.orderCountText` | #B28E60 | 一致 |
-| 榜单横幅底色 | `rgba(255,199,69,0.1)` | `vars.productCard.rankBannerBg` | rgba(255,199,69,0.1) | 一致 |
-| 绿卡返现渐变 | `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)` | `vars.productCard.greenCashbackGradient` | 绿卡返现左块渐变 | 一致 |
-| 疯抢专享价渐变 | `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)` | `vars.productCard.frenzyPriceGradient` | 疯抢底色渐变 | 一致 |
-| 缺货遮罩底色 | `50% 白色蒙层` (rules.md:43) | `vars.productCard.outOfStockMask` | rgba(255,255,255,0.5) | 一致 |
-| 加购按钮尺寸与状态 | `购物车按钮 尺寸="26px" 按钮状态="默认"` | `<CartButton size="large" />` | 26px 购物车按钮 | 一致 |
+| 属性 / 元素 | 设计变量 / 实现 | 解析值 | 说明 |
+|---|---|---|---|
+| 单列主图尺寸 | `vars.productCard.singleColImageSize` | 90px × 90px |  |
+| 单列卡片内边距 | `vars.space['9']` | 9px |  |
+| 双列卡片圆角 | `vars.radius['12']` | 12px |  |
+| 标题前标签 | ui `TitleTag` `size="small"` | 类型与文案锁定 |  |
+| 推荐理由 | `recommendReason`，`type-standard-11` | 有值才显示 | 可选字段，如「免费宰杀｜高蛋白｜干净无沙」 |
+| 榜单标签 | `rankTag`，`rank-tag-bg` / `rank-tag-text` | #F6EACE / #955931 |  |
+| 双列卡片内边距 | `vars.space['6']` / `vars.space['9']` | 6px 9px 9px |  |
+| 下单数金色文字 | `vars.productCard.orderCountText` | #B28E60 |  |
+| 榜单横幅底色 | `vars.productCard.rankBannerBg` | rgba(255,199,69,0.1) |  |
+| 绿卡返现渐变 | `vars.productCard.greenCashbackGradient` | 绿卡返现左块渐变 |  |
+| 疯抢专享价渐变 | `vars.productCard.frenzyPriceGradient` | 疯抢底色渐变 |  |
+| 缺货遮罩底色 | `vars.productCard.outOfStockMask` | rgba(255,255,255,0.5) |  |
+| 加购按钮尺寸与状态 | `<CartButton size="large" />` | 26px 购物车按钮 |  |
 
 ## 示例
 

@@ -15,7 +15,7 @@
           "provisional": true
         }
       },
-      "$description": "设计规范 shadows.level-1，使用场景：轻微浮起，如需突出的卡片"
+      "$description": "四级投影第 1 档，使用场景：轻微浮起，如需突出的卡片"
     },
     "level-2": {
       "$type": "shadow",
@@ -32,7 +32,7 @@
           "provisional": true
         }
       },
-      "$description": "设计规范 shadows.level-2，使用场景：下拉菜单、浮动操作条"
+      "$description": "四级投影第 2 档，使用场景：下拉菜单、浮动操作条"
     },
     "level-3": {
       "$type": "shadow",
@@ -49,7 +49,7 @@
           "provisional": true
         }
       },
-      "$description": "设计规范 shadows.level-3，使用场景：底部面板、侧滑抽屉"
+      "$description": "四级投影第 3 档，使用场景：底部面板、侧滑抽屉"
     },
     "level-4": {
       "$type": "shadow",
@@ -66,7 +66,7 @@
           "provisional": true
         }
       },
-      "$description": "设计规范 shadows.level-4，使用场景：全屏弹窗、大型浮层"
+      "$description": "四级投影第 4 档，使用场景：全屏弹窗、大型浮层"
     }
   }
 }

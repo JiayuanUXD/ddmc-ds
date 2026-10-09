@@ -15,20 +15,20 @@
 - 通用商品营销角标 → 用 `Tag` 或 `Badge`
 - 配料认证 → 用 `IngredientBadge`
 
-## 设计稿对照表
+## 实现取值
 
-基准：「评价区」里的会员年限角标（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098；此前逐行核对的记录见历史报告）
+设计参考：「评价区」里的会员年限角标（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）。下表列出各项用的设计变量与解析值；此前的逐项核对记录见历史报告。
 
-| 属性 / 元素 | 设计取值 | 新设计变量 / 实现 | 解析值 | 是否一致 |
-|---|---|---|---|---|
-| 图标尺寸 | `width: 16, height: 16` | `vars.size.icon['16']` | 16px × 16px | 一致 |
-| 图标与胶囊间距 | `gap: 0.9` | `vars.memberBadge.iconGap` | 0.9px | 一致 |
-| 胶囊高度 | `height: 9` | `vars.dimension['9']` | 9px | 一致 |
-| 胶囊内边距 | `padding: '0 1px 0 3px'` | `0 / vars.space['1'] / 0 / vars.space['3']` | 0 1px 0 3px | 一致 |
-| 数字排版 | `fontFamily: DdmcSans, fontWeight: 700, fontSize: 9, lineHeight: '8px', letterSpacing: 0.63` | `vars.memberBadge.numberText` | DdmcSans 9px/8px bold, ls: 0.63px | 一致 |
-| 单位字排版 | `fontWeight: 600, fontSize: 8, lineHeight: '8px', letterSpacing: 0.56` | `vars.memberBadge.unitText` | 8px/8px semibold, ls: 0.56px | 一致 |
-| 文字颜色 | `color: accentGreen2.primary` | `vars.color.member.default` | #218F47 | 一致 |
-| 胶囊背景 | `url("${会员年限底Img}")` | `assets/pill-bg.svg` | Figma 专属金色渐变底 | 一致 |
+| 属性 / 元素 | 设计变量 / 实现 | 解析值 |
+|---|---|---|
+| 图标尺寸 | `vars.size.icon['16']` | 16px × 16px |
+| 图标与胶囊间距 | `vars.memberBadge.iconGap` | 0.9px |
+| 胶囊高度 | `vars.dimension['9']` | 9px |
+| 胶囊内边距 | `0 / vars.space['1'] / 0 / vars.space['3']` | 0 1px 0 3px |
+| 数字排版 | `vars.memberBadge.numberText` | DdmcSans 9px/8px bold, ls: 0.63px |
+| 单位字排版 | `vars.memberBadge.unitText` | 8px/8px semibold, ls: 0.56px |
+| 文字颜色 | `vars.color.member.default` | #218F47 |
+| 胶囊背景 | `assets/pill-bg.svg` | Figma 专属金色渐变底 |
 
 ## 示例
 

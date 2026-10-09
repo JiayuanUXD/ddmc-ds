@@ -1,6 +1,6 @@
 // 视觉参考：「搜索栏」（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）的
 // 白色圆角输入区样式（type="search"）；Figma「备注」屏（AJikPirZmrpaP59L6Gqhnn，node 25720:189503，
-// 见 fig.xml）的矩形输入框样式（type="text"，默认）。设计稿没有独立的 Input 组件，两个来源都只是
+// 见 fig.xml）的矩形输入框样式（type="text"，默认）。两个来源都只是
 // "样式参考"，不是现成组件搬运——详细取舍见 rules.md。
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'

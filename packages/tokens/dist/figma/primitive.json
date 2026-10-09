@@ -1194,7 +1194,7 @@
       "base": {
         "$type": "fontFamily",
         "$value": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "$description": "设计规范 typography.family-ui",
+        "$description": "界面字族",
         "$extensions": {
           "com.ddmc": {
             "label": "字族·基础",
@@ -1206,7 +1206,7 @@
       "price": {
         "$type": "fontFamily",
         "$value": "DdmcSans, 'PingFang SC', sans-serif",
-        "$description": "设计规范 typography.family-price，后备栈取自组件代码 DDMC_SANS 常量",
+        "$description": "价格字族（DdmcSans，字体文件见 packages/ui/src/styles.css 的 @font-face）",
         "$extensions": {
           "com.ddmc": {
             "label": "字族·价格",

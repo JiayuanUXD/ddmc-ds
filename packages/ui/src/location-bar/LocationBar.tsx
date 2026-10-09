@@ -47,8 +47,8 @@ const markers = componentMarkers(locationBarMeta)
  * （那是页面楼层，包一层业务逻辑）——task-11-rulings.md 裁决 3。
  *
  * 两个可选交互点都用 `OptionalPressable`（task-11-rulings.md 裁决 3）：`onAddressPress` 缺席时
- * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标，与设计稿一致）视觉不变但不可交互；
- * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形在设计稿里本身没有点击行为（`aria-hidden`，
+ * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标）视觉不变但不可交互；
+ * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形本身没有点击行为（`aria-hidden`，
  * 见 rules.md「决策：福利中心图形简化」），不是可选交互点，不用 `OptionalPressable`。
  */
 export function LocationBar({
@@ -83,7 +83,7 @@ export function LocationBar({
       </OptionalPressable>
 
       <div className="flex shrink-0 items-center gap-12">
-        {/* fix round 1（P3-R19）：福利中心图形改为设计稿原始三层资产（outer1 渐变底 → outer2 白色
+        {/* fix round 1（P3-R19）：福利中心图形改为原始三层资产（outer1 渐变底 → outer2 白色
             遮罩 → inner 蔬果插画），不再是"渐变圆 + Icon(Gift)"的简化占位——见 rules.md「决策：
             福利中心图形」。 */}
         <div aria-hidden className="relative shrink-0" style={{ width: vars.size['24'], height: vars.size['24'] }}>

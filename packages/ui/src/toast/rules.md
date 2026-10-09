@@ -49,8 +49,8 @@ showToast('提交中，请稍候', { duration: 0 }) // 永不自动关闭，需�
 `backdrop-filter: blur(2px)` + 白色文字），对应的设计变量登记在
 `packages/tokens/src/component/toast.json`（`toast.bg`/`.radius`/`.padding`/`.min-width`/
 `.max-width`/`.blur`/`.text`；文字颜色复用现有语义值 `color.text.inverse`，没有重复登记）。
-遮罩本身（`.adm-toast-mask`）保持 antd-mobile 默认的透明、不拦截点击（`opacity: 0`），与设计稿
-「不打断当前操作」的视觉一致，只在 `z-index` 上做了映射（见下）。
+遮罩本身（`.adm-toast-mask`）保持 antd-mobile 默认的透明、不拦截点击（`opacity: 0`），不打断
+当前操作，只在 `z-index` 上做了映射（见下）。
 
 设计稿里的「成功/错误/警告/加载」四种图标类型本阶段未迁移——antd-mobile
 自带的 `icon: 'success' | 'fail' | 'loading'` 用的是 `antd-mobile-icons`，不是本设计系统的

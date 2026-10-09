@@ -1,8 +1,8 @@
-// 接手 T9（复验收 §3 C3「我的」页用通用图标、§3 C2 / 严重-2 黑金卡出处查不到；计划 Task 9 Step 3）：「我的」页各楼层按
-// 设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）还原后的计算样式断言。
-// 楼层边界按设计稿的容器边界：ProfileHeader = 顶部通栏 + 会员栏；ProfileBenefitBar = 权益栏（独立容器）；
+// 接手 T9（复验收 §3 C3「我的」页用通用图标、§3 C2 / 严重-2 黑金卡出处查不到；计划 Task 9 Step 3）：「我的」页各楼层
+// （设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）的计算样式断言。
+// 楼层边界：ProfileHeader = 顶部通栏 + 会员栏；ProfileBenefitBar = 权益栏（独立容器）；
 // ProfileOrderBelt = 订单栏；ProfileAdRow = 广告位；ProfileServiceGrid = 服务栏。
-// 取值一律按设计稿原文写成计算样式（rgb/px），不经设计变量换算——这样变量登记错了也会被发现。
+// 取值一律直接写成计算样式（rgb/px），不经设计变量换算——这样变量登记错了也会被发现。
 import { values } from '@ddmc-ds/tokens'
 import { placeholderImage } from '@ddmc-ds/ui'
 import { describe, expect, it } from 'vitest'
@@ -49,8 +49,8 @@ function byText(root: Element, text: string): HTMLElement {
 /** 楼层根元素下第一个真正有样式的卡片容器（楼层根是 defineBlock 的观测外包，样式在它的第一个子元素上） */
 const card = (root: HTMLElement) => root.firstElementChild as HTMLElement
 
-describe('ProfileHeader：顶部通栏 + 会员栏（设计稿「我的」页，过期会员态）', () => {
-  it('只有设计稿的过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular）', () => {
+describe('ProfileHeader：顶部通栏 + 会员栏（「我的」页，过期会员态）', () => {
+  it('只有过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular）', () => {
     const contract = contracts.find((c) => c.name === 'ProfileHeader')!
     expect(contract.variants?.map((v) => v.name)).toEqual(['default'])
     expect(Object.keys(blocks.ProfileHeader!.props.shape)).not.toContain('memberType')
@@ -115,7 +115,7 @@ describe('ProfileHeader：顶部通栏 + 会员栏（设计稿「我的」页，
     const cardEl = closest(status, root, (e) => css(e).height === '180px')
     expect(cardEl, '状态文字没有落在 180 高的会员卡里').toBeTruthy()
     expect(css(cardEl!).borderTopLeftRadius).toBe('12px')
-    // 设计稿用卡片 overflow: hidden 裁圆角；这里裁在底图上（「立即开通」的热区要伸出卡片上沿，见 profile-header/index.tsx），看起来一样：
+    // 圆角不在卡片上用 overflow: hidden 裁，裁在底图上（「立即开通」的热区要伸出卡片上沿，见 profile-header/index.tsx），看起来一样：
     // 底图铺满整张卡片、圆角同为 12
     const bg = cardEl!.querySelector('img')!
     expect(bg.getBoundingClientRect().width).toBe(cardEl!.getBoundingClientRect().width)
@@ -150,7 +150,7 @@ describe('ProfileHeader：顶部通栏 + 会员栏（设计稿「我的」页，
   })
 })
 
-describe('ProfileBenefitBar：权益栏（设计稿「我的」页，独立容器）', () => {
+describe('ProfileBenefitBar：权益栏（「我的」页，独立容器）', () => {
   it('卡片 margin 9 9 0、圆角 12、白底，上下内边距 9/15', async () => {
     const { root } = await renderVariant('ProfileBenefitBar')
     const c = card(root)
@@ -179,7 +179,7 @@ describe('ProfileBenefitBar：权益栏（设计稿「我的」页，独立容�
   })
 })
 
-describe('ProfileOrderBelt：订单栏（设计稿「我的」页）', () => {
+describe('ProfileOrderBelt：订单栏（「我的」页）', () => {
   it('卡片 margin 9 9 0、圆角 12、裁切，订单行上下内边距 9/3', async () => {
     const { root } = await renderVariant('ProfileOrderBelt')
     const c = card(root)
@@ -229,7 +229,7 @@ describe('ProfileOrderBelt：订单栏（设计稿「我的」页）', () => {
   })
 })
 
-describe('ProfileAdRow：广告位（设计稿「我的」页）', () => {
+describe('ProfileAdRow：广告位（「我的」页）', () => {
   it('卡片 margin 9 9 0、圆角 12、上内边距 9', async () => {
     const { root } = await renderVariant('ProfileAdRow')
     const c = card(root)
@@ -266,7 +266,7 @@ describe('ProfileAdRow：广告位（设计稿「我的」页）', () => {
   })
 })
 
-describe('ProfileServiceGrid：服务栏（设计稿「我的」页）', () => {
+describe('ProfileServiceGrid：服务栏（「我的」页）', () => {
   it('卡片内边距 9 1 15、圆角 12、margin 9 9 0', async () => {
     const { root } = await renderVariant('ProfileServiceGrid')
     const c = card(root)

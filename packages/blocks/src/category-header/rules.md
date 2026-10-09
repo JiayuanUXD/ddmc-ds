@@ -4,7 +4,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；接手 T7 加选中语义后更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `categorySelect`（载荷 `{ id, label }`）、`searchPress`、`allPress`（无载荷）；一级分类行是 `role="tablist"`（`aria-label="一级分类"`），每项 `role="tab"` + `aria-selected`（`index.tsx:55`、`:73`–`:74`，接手 T7：以前只有视觉高亮，读屏与测试都看不出选中了哪个；视觉不变）；
-- (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.1 共 13 行，全部一致：接手整修 A 按设计稿（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）改正 6 处偏差（搜索区上下内边距 2 → 5、图标与文字间距 2 → 6、占位字 #4D4D4D → #808080、名称与「全部」字重 400 → 500（新增组件值 `category-header.label-text`、`category-header.all-text`）、头部下留白 3 → 9），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）；计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 4」（断言写出处）。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
+- (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.1 共 13 行，全部一致：接手整修 A 改正 6 处偏差（搜索区上下内边距 2 → 5、图标与文字间距 2 → 6、占位字 #4D4D4D → #808080、名称与「全部」字重 400 → 500（新增组件值 `category-header.label-text`、`category-header.all-text`）、头部下留白 3 → 9），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）；计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 4」。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；计算样式用例 `packages/blocks/test/browser/blocks.test.tsx:439`（渐变与一级分类行高 70px）；
 - (c) 示例：契约变体 1 个（default），示例 1 个（`category-header.demos.tsx:7`）；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:63`–`:65` 三条用例（`categorySelect` 载荷 `{ id: 'meat', label: '肉禽蛋' }`，目标按 `role="tab"` 找、`searchPress`、`allPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4、T7）；真实页面——`packages/page/test/browser/category-page.test.tsx:42`（点「肉禽蛋」→ 它 `aria-selected="true"`、「水产海鲜」变 false，点回恢复，接手 T7）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），偏差已在接手整修 A 修复；待设计负责人确认。
@@ -21,7 +21,7 @@
 - `categorySelect`: 点击分类胶囊切换当前一级分类，载荷 `{ id, label }`。
 - `searchPress`: 点击搜索框跳转至搜索页。
 - `allPress`: 点击“全部”按钮展开全部分类抽屉/弹窗。
-- 页面里 `allPress` 打开的是占位浮层 `allCategories`（接手 T5，D-6：浮层保留并标注）：全部分类面板在设计稿分类页里没有，本原型不实现，面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/category/page.json`）。
+- 页面里 `allPress` 打开的是占位浮层 `allCategories`（接手 T5，D-6：浮层保留并标注）：全部分类面板本原型不实现，面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/category/page.json`）。
 
 ## 视觉与实现对照
 - 顶层使用 `vars.categoryHeader.bgGradient`（分类页顶部淡色渐变 #E1FCEC → #FFE9ED，Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）作为浸润背景。

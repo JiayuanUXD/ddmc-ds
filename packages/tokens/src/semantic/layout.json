@@ -9,7 +9,7 @@
             "label": "版式·屏宽"
           }
         },
-        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844。不少组件示例按 375 宽绘制，与按 375 宽的设计稿做像素对照时要注明屏宽差异。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）"
+        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）"
       },
       "height": {
         "$type": "dimension",
@@ -43,7 +43,7 @@
             "provisional": true
           }
         },
-        "$description": "与「HomeIndicator」组件高度 34px 一致（Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392）；Figma AJikPirZmrpaP59L6Gqhnn 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34"
+        "$description": "底部安全区高 34：Figma AJikPirZmrpaP59L6Gqhnn 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34"
       }
     }
   }

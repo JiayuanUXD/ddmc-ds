@@ -1,8 +1,7 @@
 # 图片查看器（ImageViewer）使用规则
 
-> 没有全屏看图的设计稿可比对——首页 Banner（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）、商品主图区（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）都只是
-> 静态单图，没有点击放大的交互（同 `swiper/rules.md`「决策：指示点样式的证据来源」）。本组件因此没有
-> 视觉证据表，关闭按钮/遮罩不透明度等取值是本组件新写的最小可用样式，不是从设计稿量出来的。
+> 没有可比对的全屏看图设计，本组件因此没有视觉证据表：关闭按钮/遮罩不透明度等取值是本组件新写的
+> 最小可用样式。
 > 封装 antd-mobile `ImageViewer.Multi`。
 
 ## 什么时候用
@@ -37,7 +36,7 @@ antd-mobile 导出两个组件：`ImageViewer`（单图，`image: string`）与 
 antd-mobile 的 `Slide`/`Slides`（`node_modules/antd-mobile/es/components/image-viewer/{slide,slides}.js`）
 用 `@use-gesture/react` 实现了双指缩放、拖动平移、边界回弹、左右滑动切换——这部分价值高、实现复杂，
 是封装 antd 而不是自研的主要理由（对比 Dialog：`task-10-report.md` 的自研决策成立是因为 antd 的
-`CenterPopup`/`Mask` 除了一个设计稿不需要的入场动效之外没有提供任何有价值的能力）。
+`CenterPopup`/`Mask` 除了一个不需要的入场动效之外没有提供任何有价值的能力）。
 
 ## 决策：无法把观测标记挂到真实弹出的 DOM 上，改用 Toast 的占位 `<span>` 技术
 

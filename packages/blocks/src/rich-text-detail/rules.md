@@ -40,11 +40,11 @@
 |------|------|------|
 | `imagePress` | `{ index: number, url: string }` | 点击某张详情图触发大图查看 |
 
-## 与设计稿实现对比表
+## 实现说明
 
-| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
-|---------------------------------------------|------------|----------------|--------------|
-| `import { 商品信息列表 }` | 设计稿里是单独的组件 | 复用 `@ddmc-ds/biz` 的 `<ProductInfoList />` | 业务组件下沉复用 |
-| `events: ['查看大图']` | 中文事件名与 `{ index }` | 规范化英文事件名 `imagePress`，载荷包含 `{ index, url }` | 遵循单一对象载荷原则与英文命名规范 |
-| `marginTop: 9, borderRadius: 12` | 内联硬编码 `9`、`12` | `vars.space['9']`、`vars.radius['12']` | 严格消除硬编码 |
-| `<img role="button" onClick={...}>` | 无键盘无障碍支持 | 补充 `role`, `tabIndex`, `onKeyDown`, `alt` 可访问性标记 | 无障碍体验对齐设计体系标准 |
+| 部位 | 本仓库实现 | 说明 |
+|---|---|---|
+| 商品信息列表 | 复用 `@ddmc-ds/biz` 的 `<ProductInfoList />` | 业务组件下沉复用 |
+| 查看大图事件 | 英文事件名 `imagePress`，载荷 `{ index, url }` | 单一对象载荷、英文命名 |
+| 间距与圆角 | `vars.space['9']`、`vars.radius['12']` | 走设计变量 |
+| 图片点击 | 补充 `role`、`tabIndex`、`onKeyDown`、`alt` | 键盘可用、有可访问名称 |

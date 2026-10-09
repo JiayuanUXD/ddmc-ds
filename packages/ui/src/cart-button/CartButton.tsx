@@ -36,7 +36,7 @@ interface SizeSpec {
 
 // medium/small 两档按钮（22px/18px）的图标固定用 12px：Icon 组件的尺寸只有 12/16/24/32 四档枚举，
 // 设计稿这两档的图标分别是 14px/11px，都不在这个枚举里；改用最接近的可用尺寸 12px
-// 近似（残留偏差见 rules.md「与设计稿的差异」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
+// 近似（残留偏差见 rules.md「决策：medium/small 两档的图标尺寸近似」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
 const SIZE_SPEC: Record<CartButtonSize, SizeSpec> = {
   large: { sizeVar: vars.cartButton.sizeLarge, iconSize: 16 },
   medium: { sizeVar: vars.cartButton.sizeMedium, iconSize: 12 },
@@ -94,7 +94,7 @@ function CartButtonBackground({ state, disabled }: { state: CartButtonState; dis
 /**
  * 商品卡片右下角的加购入口，首次加购场景专用（见 rules.md）。内部用 `Pressable`（原生 `<button>`）
  * 承担交互；背景用 `Squircle` 实现连续圆角图形，图标与购物车数量角标都是它的兄弟层（不嵌套在
- * `Squircle` 的裁切范围里），角标可以"跳出"背景边界，与设计稿一致。
+ * `Squircle` 的裁切范围里），角标可以"跳出"背景边界。
  */
 export function CartButton({
   size = 'large',

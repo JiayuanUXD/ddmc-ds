@@ -39,7 +39,7 @@ interface TypeStyle {
   closeIcon: string
 }
 
-// 设计稿「NoticeBar」（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）按深色/重要两个条件分支取色，
+// 「NoticeBar」（设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）按深色/重要两种情况取色，
 // 按本任务落地的三种类型改写（红包/倒计时未落地，见 rules.md）。important/green-card 的关闭图标
 // 共用同一档「浅色底」取值（浅色底时固定用 #B3B3B3=color.text.disabled），只有 general
 // （isDark）单独用一档深色底专属反白关闭图标色。
@@ -110,7 +110,7 @@ const actionPillStyle: CSSProperties = {
  * 页面顶部通知条：系统消息、活动提醒、会员续费等（见 rules.md 的类型选择规则）。CTA 按钮与关闭
  * 图标都是「数据 prop 决定画不画，回调 prop 决定能不能交互」——task-9-rulings.md 裁决 2：没有回调
  * 时用 `OptionalPressable` 渲染视觉相同但不可交互的 `<span>`（mockup 场景），不是渲染一个按下去
- * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——设计稿只让关闭图标和 CTA 按钮本身可点，
+ * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——只有关闭图标和 CTA 按钮本身可点，
  * 不是整条通知条可点。
  */
 export function NoticeBar({

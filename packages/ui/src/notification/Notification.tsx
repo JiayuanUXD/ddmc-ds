@@ -30,9 +30,9 @@ export interface NotificationProps {
 
 const DEFAULT_CLOSE_ARIA_LABEL = '关闭通知'
 
-// 设计稿「Notification」（Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108）：importance="default" 且
-// leading="tag" 时背景改为纯白、不带模糊，是设计稿自己的特例（`左侧 === '标签' ?
-// light.white : 'rgba(255,255,255,0.8)'`），不是随 leading 派生的通用规则——下面用一次显式判断
+// 「Notification」（设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108）：importance="default" 且
+// leading="tag" 时背景改为纯白、不带模糊，这是单独的一个特例，
+// 不是随 leading 派生的通用规则——下面用一次显式判断
 // 覆盖这一种组合，而不是让 BG 表本身多一维。
 const BG: Record<NotificationImportance, string> = {
   important: vars.color.status.errorSubtle,

@@ -1,6 +1,6 @@
 # 多行输入（TextArea）使用规则
 
-> 设计稿没有现成的 TextArea 组件。视觉参考 Figma「备注」屏
+> 视觉参考 Figma「备注」屏
 > （UI-Kits 文件 `AJikPirZmrpaP59L6Gqhnn`，node `25720:189511`「右侧操作/国际版」容器与
 > `25720:189513`/`25720:189514` 字数统计文字节点，几何来自
 > `.superpowers/material/2026-09-23-figma-dumps/fig.xml` 的 `get_metadata` 结构性导出——只有
@@ -38,18 +38,17 @@ Figma「备注」屏输入框节点 `25720:189511`（354×80，占位文字容�
 **背景色/圆角有设计依据（不是「备注」屏；来自「弹窗」的输入类结构）**：`get_metadata`
 （fig.xml 的导出方式）确实只给位置/尺寸，不含填充/描边/圆角（工具能力边界，见 `Input` rules.md
 同一段说明）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录，本任务也
-验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。但「弹窗」设计稿（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）
-的输入类结构包裹层是色板 `dark.black4` 底 + 圆角 6：`dark.black4` 是 `#F5F5F5`，
-精确等于本仓库 `color.bg.page`（见 `packages/tokens/src/primitive/color.json` 里 `color.neutral.50`
-的说明「色板 dark.black4 (#F5F5F5)」）；圆角 6 精确等于 `rounded-6`。沿用 `Input`（`type="text"`）同款处理：
-`bg-page`+`rounded-6`，是「弹窗」输入类结构本身的取值，不是没有依据的临时样式（下内边距的对称
+验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。背景与圆角
+沿用 `Input`（`type="text"`）同款处理：`bg-page`（`#F5F5F5`，即色板 `dark.black4`）+`rounded-6`，
+与 Dialog 输入类结构此前的取值相同（见 `dialog/rules.md`「决策：输入类结构使用 Input 组件」），
+不是没有依据的临时样式（下内边距的对称
 假设见上方，是另一件独立的事，不受这次修正影响）。
 
 ## 决策：清除按钮位置（右上角）
 
 `Input` 单行场景下清除按钮天然贴右侧垂直居中；`TextArea` 多行没有这个基准位置，且右下角已经被字数
 统计占用，因此固定在**右上角**（`absolute right-0 top-0`，与容器 9px 内边距对齐，不额外偏移）——
-没有 Figma 证据支撑这个具体位置（设计稿没有对应组件，Figma「备注」屏的 Trash can 图标是删除
+没有 Figma 证据支撑这个具体位置（Figma「备注」屏的 Trash can 图标是删除
 "送达时间"这个建议标签、不是清空整个输入框，语义不同，见下方「决策：备注屏的 Trash can 不是这个
 清除按钮的证据」），是本组件按通用输入框惯例（清除按钮贴靠文字容器一角）做出的实现决策。为避免
 遮挡长文本，`textarea` 在清除按钮出现时额外获得 `paddingRight: size.24`，让文字换行时不会跑到

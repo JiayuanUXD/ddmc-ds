@@ -10,12 +10,12 @@
 
 ## 视觉与实现对照
 
-| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 是否一致 |
+| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 说明 |
 |---|---|---|---|
-| 楼层顶部渐变背景 | `vars.iconGrid.blockBgGradient` | `linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%)`（`light.white` → `dark.black4`，设计稿 `src/tokens/colors.ts:24`） | 一致（接手整修 A 把组件值终点由 #FAFAFC 改为 #F5F5F5、描述改写为这一行；对照表 §3.3，计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 1」） |
-| 顶部圆角 | `vars.radius['12']` | 顶左/顶右 12px 圆角 | 一致 |
-| 顶部外边距 | `vars.space['9']` | `9px` 上方外边距 | 一致 |
-| 金刚位核心组件 | `<IconGrid />` (`@ddmc-ds/biz`) | 5 列宫格、角标、大/小图标、分页指示器 | 一致 |
+| 楼层顶部渐变背景 | `vars.iconGrid.blockBgGradient` | `linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%)`（`light.white` → `dark.black4`） | 接手整修 A 把组件值终点由 #FAFAFC 改为 #F5F5F5（对照表 §3.3，计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 1」） |
+| 顶部圆角 | `vars.radius['12']` | 顶左/顶右 12px 圆角 |  |
+| 顶部外边距 | `vars.space['9']` | `9px` 上方外边距 |  |
+| 金刚位核心组件 | `<IconGrid />` (`@ddmc-ds/biz`) | 5 列宫格、角标、大/小图标、分页指示器 |  |
 
 ## 事件交互
 

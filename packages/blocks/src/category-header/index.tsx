@@ -17,11 +17,11 @@ export const categoryHeaderBlock = defineBlock({
         style={{
           background: vars.categoryHeader.bgGradient,
           paddingTop: vars.statusBar.height,
-          // 头部与内容之间留 9（设计稿：间距层 height: 9，透明、露出渐变）
+          // 头部与内容之间留 9（透明间距层、露出渐变）
           paddingBottom: vars.space['9'],
         }}
       >
-        {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32（设计稿：height: 42, padding: '5px 9px'） */}
+        {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32，左右 9 */}
         <div
           className="box-border"
           style={{
@@ -39,7 +39,7 @@ export const categoryHeaderBlock = defineBlock({
               height: vars.size['32'],
               paddingLeft: vars.space['9'],
               paddingRight: vars.space['9'],
-              // 图标与文字间距 6（设计稿：gap: 6）
+              // 图标与文字间距 6
               gap: vars.space['6'],
             }}
           >

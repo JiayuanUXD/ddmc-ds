@@ -95,11 +95,11 @@ antd 导出的 `CenterPopup` + `Mask` 两个原语自己拼装、自己补 a11y�
 - a11y/焦点缺口在这一层依然成立：上面第二条证据本来就是直接读 `center-popup.js`/`mask.js`
   （不是 `dialog.js`）得出的——`keydown`/`focus()` 两个关键字在这两个文件里都是零匹配。换成直接用
   `CenterPopup`/`Mask` 并不会多出任何现成的 a11y/焦点能力，仍然要从零开始补齐，工作量没有减少。
-- `CenterPopup` 会引入一个设计稿没有的入场/退场动效：`center-popup.js` 第 1、25-33 行用
+- `CenterPopup` 会引入一个不需要的入场/退场动效：`center-popup.js` 第 1、25-33 行用
   `@react-spring/web` 的 `useSpring` 给 `scale`（0.8→1）/`opacity`（0→1）做弹簧过渡
-  （`{mass:1.2, tension:200, friction:25, clamp:true}`）。设计稿的弹窗没有任何入场/退场动画——
-  打开即是最终状态，没有渐显/缩放过程；本组件的自研实现（`Dialog.tsx`）同样没有任何 CSS 过渡，与设计稿一致。走
-  `CenterPopup` 反而要么接受一个设计稿没有的动效，要么再想办法关掉 antd 内置的这个
+  （`{mass:1.2, tension:200, friction:25, clamp:true}`）。本组件不做入场/退场动画——
+  打开即是最终状态，没有渐显/缩放过程；自研实现（`Dialog.tsx`）没有任何 CSS 过渡。走
+  `CenterPopup` 反而要么接受一个不需要的动效，要么再想办法关掉 antd 内置的这个
   `useSpring`，两种都算不上"更薄"的路径。
 - 滚动锁定：本组件用简单的 `document.body.style.overflow = 'hidden'`（`Dialog.tsx` 第 149-157 行的 effect）；
   `CenterPopup` 内部走的是 antd 自己的 `useLockScroll`
@@ -109,9 +109,9 @@ antd 导出的 `CenterPopup` + `Mask` 两个原语自己拼装、自己补 a11y�
   锁定逻辑，还是需要额外决定要不要保留。
 
 综合以上，§5.3 的退出条件（"需要大面积覆盖内部结构"）在"直接用 antd `Dialog`"和"退一步用
-`CenterPopup`+`Mask` 自己拼"这两条路径上都成立：两条路径都要从零补齐 a11y/焦点，且都会引入设计稿
-没有的动效、或更复杂的滚动锁定，除非再花功夫去关掉或覆盖。本组件的自研实现在动效和滚动锁定这两点
-上都和设计稿一致（没有过渡动画；`document.body.style.overflow` 锁定），代价是没有 antd
+`CenterPopup`+`Mask` 自己拼"这两条路径上都成立：两条路径都要从零补齐 a11y/焦点，且都会引入不需要
+的动效、或更复杂的滚动锁定，除非再花功夫去关掉或覆盖。本组件的自研实现在动效和滚动锁定这两点
+上都更简单（没有过渡动画；`document.body.style.overflow` 锁定），代价是没有 antd
 `useLockScroll` 那种 iOS 触摸滚动穿透兼容——这在原型阶段可以接受，阶段 5
 生产化时应该重新评估要不要单独补上。
 

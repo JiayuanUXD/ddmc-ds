@@ -1,8 +1,8 @@
 import type { Demo } from '../contract/index.js'
 import { LocationBar } from './LocationBar.js'
 
-// 首页头图背景色（组件本身文字/图标固定反白，展示时需要叠在深色背景上才看得清，与设计稿
-// 定位/rules.md「常见误用：放在绿色背景之外（文字不可见）」一致）——直接复用品牌绿，不新增取值。
+// 首页头图背景色（组件本身文字/图标固定反白，展示时需要叠在深色背景上才看得清，见本组件
+// rules.md 的常见误用）——直接复用品牌绿，不新增取值。
 const HERO_BG_CLASS = 'bg-brand-pressed'
 
 // Track C（fix-wave.md）：address/site 从"组件自带默认值"改为必填 prop 后，demo 里原来靠不传参数

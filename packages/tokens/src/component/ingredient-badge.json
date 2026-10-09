@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地"
     },
     "height": {
       "$type": "dimension",

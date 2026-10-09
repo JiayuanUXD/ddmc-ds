@@ -4,7 +4,7 @@ import { OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileServiceGridDef } from './profile-service-grid.contract.js'
 
-// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的服务栏还原。
+// 接手 T9：「我的」页的服务栏（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）。
 export const profileServiceGridBlock = defineBlock({
   ...profileServiceGridDef,
   render: (props, ctx) => {

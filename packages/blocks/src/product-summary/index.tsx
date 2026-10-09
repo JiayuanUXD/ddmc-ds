@@ -10,7 +10,7 @@ import specAvatarIcon from './assets/spec-avatar-icon.svg'
 const smallPillBorder = { borderWidth: vars.size['0-5'], borderStyle: 'solid' as const, borderColor: vars.color.border.default }
 const laneFade = `linear-gradient(to right, transparent, ${vars.color.bg.page})`
 
-/** 真诚卡文案：命中 highlight 子串时用品牌绿强调（不区分大小写以外不做特殊匹配，与设计稿一致） */
+/** 真诚卡文案：命中 highlight 子串时用品牌绿强调（不区分大小写以外不做特殊匹配） */
 function SincerityText({ text, highlight }: { text: string; highlight?: string }): ReactNode {
   const i = highlight ? text.indexOf(highlight) : -1
   if (!highlight || i < 0) return <>{text}</>

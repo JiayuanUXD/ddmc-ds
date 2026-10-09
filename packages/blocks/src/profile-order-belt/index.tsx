@@ -4,7 +4,7 @@ import { Badge, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileOrderBeltDef } from './profile-order-belt.contract.js'
 
-// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏还原。
+// 接手 T9：「我的」页的订单栏（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）。
 export const profileOrderBeltBlock = defineBlock({
   ...profileOrderBeltDef,
   render: (props, ctx) => {

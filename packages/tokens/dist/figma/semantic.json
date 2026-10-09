@@ -48,7 +48,7 @@
       "card": {
         "$type": "color",
         "$value": "{color.white.1000}",
-        "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应设计规范 bg-card）",
+        "$description": "卡片背景色，用于卡片/面板等内容容器背景",
         "$extensions": {
           "com.ddmc": {
             "label": "背景·卡片",
@@ -78,7 +78,7 @@
       "page": {
         "$type": "color",
         "$value": "{color.neutral.50}",
-        "$description": "页面级背景色，用于页面最底层背景（对应设计规范 bg-page）",
+        "$description": "页面级背景色，用于页面最底层背景",
         "$extensions": {
           "com.ddmc": {
             "label": "背景·页面",
@@ -343,7 +343,7 @@
       "mask": {
         "$type": "color",
         "$value": "{color.neutral.1000-a50}",
-        "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；非阶段方案 §2 建议的 0.6，以设计取值为准）",
+        "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；非阶段方案 §2 建议的 0.6）",
         "$extensions": {
           "com.ddmc": {
             "label": "遮罩·默认",
@@ -392,7 +392,7 @@
       "error": {
         "$type": "color",
         "$value": "{color.red.500}",
-        "$description": "设计规范 colors.danger",
+        "$description": "错误状态色",
         "$extensions": {
           "com.ddmc": {
             "label": "状态·错误",
@@ -422,7 +422,7 @@
       "error-subtle": {
         "$type": "color",
         "$value": "{color.red.50}",
-        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「设计稿对比」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API",
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「实现取值」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API",
         "$extensions": {
           "com.ddmc": {
             "label": "状态·错误·浅底",
@@ -437,7 +437,7 @@
       "info": {
         "$type": "color",
         "$value": "{color.blue.500}",
-        "$description": "设计规范 colors.info",
+        "$description": "信息状态色",
         "$extensions": {
           "com.ddmc": {
             "label": "状态·信息",
@@ -527,7 +527,7 @@
       "warning": {
         "$type": "color",
         "$value": "{color.yellow.500}",
-        "$description": "设计规范 colors.warning",
+        "$description": "警示状态色",
         "$extensions": {
           "com.ddmc": {
             "label": "状态·警示",
@@ -634,7 +634,7 @@
       "primary": {
         "$type": "color",
         "$value": "{color.neutral.900}",
-        "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应设计规范 颜色使用原则的文字层级）",
+        "$description": "文字层级·主要，用于正文/标题等主要文字内容",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·主要",
@@ -649,7 +649,7 @@
       "secondary": {
         "$type": "color",
         "$value": "{color.neutral.700}",
-        "$description": "文字层级·次要，用于辅助说明文字（对应设计规范 颜色使用原则的文字层级）",
+        "$description": "文字层级·次要，用于辅助说明文字",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·次要",
@@ -664,7 +664,7 @@
       "tertiary": {
         "$type": "color",
         "$value": "{color.neutral.500}",
-        "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应设计规范 颜色使用原则的文字层级）",
+        "$description": "文字层级·辅助，用于弱化的提示/占位文字",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·辅助",
@@ -683,7 +683,7 @@
       "bottom": {
         "$type": "dimension",
         "$value": "34px",
-        "$description": "与「HomeIndicator」组件高度 34px 一致（Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392）；Figma AJikPirZmrpaP59L6Gqhnn 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34",
+        "$description": "底部安全区高 34：Figma AJikPirZmrpaP59L6Gqhnn 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·底部安全区",
@@ -721,7 +721,7 @@
       "width": {
         "$type": "dimension",
         "$value": "390px",
-        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844。不少组件示例按 375 宽绘制，与按 375 宽的设计稿做像素对照时要注明屏宽差异。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）",
+        "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·屏宽",
@@ -737,7 +737,7 @@
       "fast": {
         "$type": "number",
         "$value": 100,
-        "$description": "阶段方案 §4.1 要求补充。依据：按钮按下反馈的透明度过渡 100ms，用于按下态、图标切换等即时反馈。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 100，输出的 CSS 变量因此不是合法的 <time>，拼进 transition 简写会让整条声明失效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
+        "$description": "阶段方案 §4.1 要求补充，用于按下态、图标切换等即时反馈。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 100，输出的 CSS 变量因此不是合法的 <time>，拼进 transition 简写会让整条声明失效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·快",
@@ -749,7 +749,7 @@
       "normal": {
         "$type": "number",
         "$value": 200,
-        "$description": "阶段方案 §4.1 要求补充。依据：多处过渡取此值——开关背景色与滑块位移、金刚位翻页、二级页标题栏底色渐变均为 200ms；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 200，Switch 组件消费时拼出 `var(--motion-duration-normal)ms`，不是合法的 CSS <time>，过渡因此永远不生效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
+        "$description": "阶段方案 §4.1 要求补充。本仓库 Switch 的背景色与滑块位移过渡用它；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 200，Switch 组件消费时拼出 `var(--motion-duration-normal)ms`，不是合法的 CSS <time>，过渡因此永远不生效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·正常",
@@ -761,7 +761,7 @@
       "slow": {
         "$type": "number",
         "$value": 250,
-        "$description": "阶段方案 §4.1 要求补充。依据：半屏面板遮罩淡入淡出与面板滑入、一级页吸顶标题栏淡入均为 .25s；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 250，输出的 CSS 变量因此不是合法的 <time>；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
+        "$description": "阶段方案 §4.1 要求补充。量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 250，输出的 CSS 变量因此不是合法的 <time>；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·时长·慢",
@@ -775,7 +775,7 @@
       "accelerate": {
         "$type": "string",
         "$value": "cubic-bezier(0.4, 0, 1, 1)",
-        "$description": "阶段方案 §4.1 要求补充。此前没有专门用于「退出」方向的独立缓动取值（半屏面板关闭复用了同一条 ease-out）；取 Material Design 标准加速曲线（与 easing.decelerate 对称，先慢后快），供元素退出屏幕时使用，减少未来实现退出动效时又要新造一条曲线",
+        "$description": "阶段方案 §4.1 要求补充。取 Material Design 标准加速曲线（与 easing.decelerate 对称，先慢后快），供元素退出屏幕时使用，减少未来实现退出动效时又要新造一条曲线",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·缓动·加速",
@@ -787,7 +787,7 @@
       "decelerate": {
         "$type": "string",
         "$value": "cubic-bezier(0, 0, 0.2, 1)",
-        "$description": "阶段方案 §4.1 要求补充。依据：半屏面板滑入使用 `ease-out`——先快后慢、在终点趋于静止，正是「减速」缓动的语义；取 Material Design 标准减速曲线的通行数值，用于面板/弹窗等元素进入屏幕",
+        "$description": "阶段方案 §4.1 要求补充。「减速」缓动：先快后慢、在终点趋于静止；取 Material Design 标准减速曲线的通行数值，用于面板/弹窗等元素进入屏幕",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·缓动·减速",
@@ -799,7 +799,7 @@
       "standard": {
         "$type": "string",
         "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "$description": "阶段方案 §4.1 要求补充。fix round 2 核实：已交付组件里没有专门使用这条曲线的例子（此前引用的出处只是开发调试壳层，不是交付组件，不能作为证据）；antd-mobile 自身的过渡也没有统一用这条曲线——大多数交互（透明度、背景色、margin）不显式指定缓动、走浏览器默认的 ease，只有少数组件（Segmented、DropdownItem 的宽度/位移）通过 --transition-time-function 用另一条曲线 cubic-bezier(.645,.045,.355,1)。这里保留 Material Design 的「标准」缓动曲线作为惯用默认值，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）",
+        "$description": "阶段方案 §4.1 要求补充。本仓库 Switch 的过渡用它。antd-mobile 的过渡没有统一用这条曲线——大多数交互（透明度、背景色、margin）不显式指定缓动、走浏览器默认的 ease，只有少数组件（Segmented、DropdownItem 的宽度/位移）通过 --transition-time-function 用另一条曲线 cubic-bezier(.645,.045,.355,1)。这里保留 Material Design 的「标准」缓动曲线作为惯用默认值，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）",
         "$extensions": {
           "com.ddmc": {
             "label": "动效·缓动·标准",
@@ -826,7 +826,7 @@
     "mask": {
       "$type": "number",
       "$value": 0.5,
-      "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），取 0.5（非阶段方案 §2 建议默认值 0.6，以设计取值为准）",
+      "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），取 0.5（非阶段方案 §2 建议默认值 0.6）",
       "$extensions": {
         "com.ddmc": {
           "label": "透明度·遮罩",
@@ -1188,7 +1188,7 @@
     "smoothing": {
       "$type": "number",
       "$value": 0.6,
-      "$description": "此前只有 Figma 精确路径（SQUIRCLE_18/22/26），没有单独的数值型平滑度常量。此处取 Figma/iOS「连续圆角」的通行默认值 60%（0.6）作为暂定值，供后续用 figma-squircle 一类库参数化重绘时使用；阶段 2 普查真实 Figma 节点后应可核实或替换。",
+      "$description": "没有单独的数值型平滑度常量，此处取 Figma/iOS「连续圆角」的通行默认值 60%（0.6）作为暂定值，供后续用 figma-squircle 一类库参数化重绘时使用；阶段 2 普查真实 Figma 节点后应可核实或替换。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·平滑度",
@@ -1541,7 +1541,7 @@
       "12": {
         "$type": "dimension",
         "$value": "{dimension.12}",
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档",
+        "$description": "Icon 组件固定 12/16/24/32px 四档",
         "$extensions": {
           "com.ddmc": {
             "label": "尺寸·图标·12",
@@ -1553,7 +1553,7 @@
       "16": {
         "$type": "dimension",
         "$value": "{dimension.16}",
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档",
+        "$description": "Icon 组件固定 12/16/24/32px 四档",
         "$extensions": {
           "com.ddmc": {
             "label": "尺寸·图标·16",
@@ -1565,7 +1565,7 @@
       "24": {
         "$type": "dimension",
         "$value": "{dimension.24}",
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档",
+        "$description": "Icon 组件固定 12/16/24/32px 四档",
         "$extensions": {
           "com.ddmc": {
             "label": "尺寸·图标·24",
@@ -1577,7 +1577,7 @@
       "32": {
         "$type": "dimension",
         "$value": "{dimension.32}",
-        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档",
+        "$description": "Icon 组件固定 12/16/24/32px 四档",
         "$extensions": {
           "com.ddmc": {
             "label": "尺寸·图标·32",

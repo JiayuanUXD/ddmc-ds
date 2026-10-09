@@ -87,7 +87,7 @@ export const cartSettleBarBlock = defineBlock({
           // 阶段 4–5 修复波 Track 5.3（评审 I4）：固定 44px 高度装不下"合计+已减"两行文字，
           // 小屏上「已减¥18.10」会被截断。改成最小高度 + 纵向内边距，内容多时自然撑高。
           minHeight: vars.size['44'],
-          // 内边距 6/9/6/18（设计稿：padding: '6px 9px 6px 18px'）
+          // 内边距 6/9/6/18
           paddingTop: vars.space['6'],
           paddingBottom: vars.space['6'],
           paddingLeft: vars.space['18'],
@@ -124,7 +124,7 @@ export const cartSettleBarBlock = defineBlock({
             )}
           </div>
 
-          {/* 结算按钮（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red，ΔE2000 0）、全圆角、
+          {/* 结算按钮（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red）、全圆角、
               上下 12 左右 14、文字 16/18 白，高 42。ui Button 的 primary 固定是绿色 gradient.brand、没有红色类型（同 checkout-pay-bar 的「去支付」），
               所以在楼层里用 Pressable 画。没有已选商品时是原生 disabled 按钮并置灰（与原来 ui Button 的 disabled 一致）；没接 settle 时渲染成不可交互的 span（G8） */}
           {(() => {

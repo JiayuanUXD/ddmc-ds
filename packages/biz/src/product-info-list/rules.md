@@ -5,7 +5,7 @@
 ## 组件状态：draft
 
 当前状态说明与转正缺口（依 P3-R25）：
-- 细线颜色校正：已校正虚线边框颜色为 `vars.color.border.default`（#E6E6E6，对齐设计稿的 `dark-black10`）；
+- 细线颜色校正：已校正虚线边框颜色为 `vars.color.border.default`（#E6E6E6，即色板 dark.black10）；
 - 证据：此前逐行核对的记录见历史报告；
 - 转为 stable 的条件：补齐单元与交互测试，归档完整变体与状态截图基准。
 

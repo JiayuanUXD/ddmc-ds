@@ -1,7 +1,7 @@
 // P3-R20：盾牌各层相对 15.75×18 容器的内部比例，不登记成逐层设计变量。
 // 像素与内层 inset 来自设计稿「品控溯源」的盾牌（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。先把「外框 + 内层 inset」折成
 // 相对容器的一块矩形，再换成「像素 ÷ 容器边长 × 100」，四舍五入到 4 位小数。
-// 外框本身就是整块容器，所以它的 inset 与设计稿原文相同。
+// 外框本身就是整块容器，所以它的 inset 不用换算。
 // 容器宽高仍是 `quality-traceability.shield-width/height`。
 import type { LayeredImageLayer } from '@ddmc-ds/ui'
 import shieldBase from './shield-base.svg'
@@ -12,7 +12,7 @@ import shieldInnerBorder from './shield-inner-border.svg'
 import shieldMask from './shield-mask.svg'
 import shieldOuterBorder from './shield-outer-border.svg'
 
-/** 顺序即绘制顺序，与设计稿盾牌的叠放一致。 */
+/** 顺序即绘制顺序（先画的在下面）。 */
 export const SHIELD_LAYERS: LayeredImageLayer[] = [
   // index.tsx:40 外框铺满 15.75×18，内层 inset -0.89% -1.53% -1.34% -1.53%
   { src: shieldFrame, inset: '-0.89% -1.53% -1.34% -1.53%' },

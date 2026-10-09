@@ -53,25 +53,25 @@ import { PriceTextTag } from '@ddmc-ds/ui'
 现价。组件在外层容器加了 `aria-label="原价 ¥23.88，现价 ¥6.5"` 消除歧义；不带原价时现价数字本身
 已经是完整信息，不需要额外的无障碍名称。
 
-## 设计稿对比
+## 实现取值
 
-设计取值出处：Figma AJikPirZmrpaP59L6Gqhnn 10145:67460（此前逐行核对的记录见历史报告）。
+设计参考：Figma AJikPirZmrpaP59L6Gqhnn 10145:67460。下表列出各项用的设计变量；此前的逐项核对记录见历史报告。
 
-| 属性 | 设计取值 | 新实现取值 | 匹配 |
-|------|------|------|------|
-| pinkPrice 药丸高度 | `16` | `size.16` | ✅ |
-| pinkPrice 药丸左右内边距 | `3` | `space.3` | ✅ |
-| pinkPrice 药丸底色 | `#FFEFEF` | `color.status.errorSubtle`（ΔE2000=2.61，见上） | ⚠ 极近似 |
-| pinkPrice 药丸圆角 | `10` | `radius.10` | ✅ |
-| pinkPrice 价格文字 | DdmcSans Bold 12px/14px 红色 | `text.price.12` + `color.price.default` | ✅ |
-| 药丸与原价间距 | `gap: 3` | `space.3` | ✅ |
-| 原价文字 | PingFang 400 11px/14px `#808080` 删除线 | `text.standard.11` + `color.text.tertiary` + `textDecoration: line-through` | ✅ |
-| pinkText/redText 高度 | `16` | `size.16` | ✅ |
-| pinkText/redText 左右内边距 | `4` | `space.4` | ✅ |
-| pinkText/redText 圆角 | `8` | `radius.8` | ✅ |
-| pinkText/redText 文字 | PingFang medium 11px/14px | `price-text-tag.label-text`（新增组件值） | ✅ |
-| redText 底色/文字色 | `#FF3133` / 白 | `color.status.error` / `color.text.inverse` | ✅ |
-| pinkText 文字色 | `#FF3133`（`isRed` 为 false 时） | `color.price.default` | ✅ |
+| 属性 | 设计变量 | 说明 |
+|---|---|---|
+| pinkPrice 药丸高度 | `size.16` |  |
+| pinkPrice 药丸左右内边距 | `space.3` |  |
+| pinkPrice 药丸底色 | `color.status.errorSubtle`（ΔE2000=2.61，见上） | 近似（#FFEFEF 归并为 errorSubtle） |
+| pinkPrice 药丸圆角 | `radius.10` |  |
+| pinkPrice 价格文字 | `text.price.12` + `color.price.default` |  |
+| 药丸与原价间距 | `space.3` |  |
+| 原价文字 | `text.standard.11` + `color.text.tertiary` + `textDecoration: line-through` |  |
+| pinkText/redText 高度 | `size.16` |  |
+| pinkText/redText 左右内边距 | `space.4` |  |
+| pinkText/redText 圆角 | `radius.8` |  |
+| pinkText/redText 文字 | `price-text-tag.label-text`（新增组件值） |  |
+| redText 底色/文字色 | `color.status.error` / `color.text.inverse` |  |
+| pinkText 文字色 | `color.price.default` |  |
 
 ## 可替代组件
 

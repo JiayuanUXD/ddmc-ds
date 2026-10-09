@@ -947,8 +947,8 @@ describe('TabBar 交互', () => {
   })
 
   // fix round 1（P3-R19）：variant:'ai' 的广告位 tab 没有可见文案，用 aria-label 定位；它像其它
-  // 普通 tab 一样参与 onChange/roving tabindex，不需要单独的回调（设计稿里也是
-  // 同一个切换回调）。
+  // 普通 tab 一样参与 onChange/roving tabindex，不需要单独的回调（与其它 tab
+  // 共用同一个切换回调）。
   it('variant "ai"：点击触发 onChange({ key })，与其它 tab 走同一套回调', async () => {
     const onChange = vi.fn()
     const items = [...ITEMS.slice(0, 2), { key: 'ai', label: 'AI', variant: 'ai' as const }, ...ITEMS.slice(2)]
@@ -1176,7 +1176,7 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
   })
 
-  it('排序循环与设计稿一致：default→ascending→descending→default，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
+  it('排序循环：default→ascending→descending→default，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
     const onChange = vi.fn()
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'default' }} onChange={onChange} />)
 

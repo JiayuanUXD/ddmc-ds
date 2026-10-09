@@ -26,7 +26,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 - 首页楼层（6）：HomeHeader、HomeBanner、HomeIconGrid、HomeTodayFrenzy、HomeFeatures、ProductWaterfall；
 - 分类页楼层（2）：CategoryHeader、CategoryView；
 - 购物车楼层（3）：CartHeader、CartItemGroup、CartSettleBar；
-- 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 按设计稿「我的」页的容器边界拆出权益栏与广告位）；
+- 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 拆出权益栏与广告位）；
 - 履约与订单楼层（13）：PageNotice、CheckoutAddressDelivery、CheckoutMemberCard、CheckoutPriceDetail、CheckoutPayBar、OrderStatusHeader、OrderActionBar、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot、OrderItem、OrderItemCorridor（接手 T12 按 Figma 提单页帧新建 PageNotice、CheckoutMemberCard、CheckoutPriceDetail；接手 T13 按 Figma 订单详情帧新建 OrderStatusHeader、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot，并按 Q8 删除没有设计来源的 OrderTimeline）。
 
 **核心业务页面（7）**：首页 `home`、分类页 `category`、购物车页 `cart`、「我的」个人中心 `profile`、商品详情页 `product-detail`、结算提单页 `checkout`、订单详情页 `order-detail`。

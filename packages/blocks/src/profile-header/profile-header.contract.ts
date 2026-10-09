@@ -2,10 +2,10 @@ import { z } from 'zod'
 import { badgeDataSchema, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）重做。
-// 楼层边界 = 设计稿的顶部通栏 + 会员栏。设计稿只有过期会员态：原来的 memberType 开关、black-gold（黑金）与
-// regular（非会员）变体、「有效绿卡」写法在设计稿里都没有，按治理项 component.profileMemberStatesWithoutSource（Q4 取 A）删除。
-// 会员卡的三张子卡（绿卡会员日、免费领菜、免配送费）是过期会员态的固定内容，文字与图片都按设计稿原文写在楼层里，不做成参数。
+// 接手 T9：「我的」页（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）重做。
+// 楼层边界 = 顶部通栏 + 会员栏。只做过期会员态：原来的 memberType 开关、black-gold（黑金）与
+// regular（非会员）变体、「有效绿卡」写法没有来源，按治理项 component.profileMemberStatesWithoutSource（Q4 取 A）删除。
+// 会员卡的三张子卡（绿卡会员日、免费领菜、免配送费）是过期会员态的固定内容，文字与图片都写在楼层里，不做成参数。
 export const profileHeaderProps = z.object({
   nickname: z.string().meta({ label: '用户昵称' }),
   avatar: z.string().meta({ label: '头像图片', description: '页面里用 $asset' }),
@@ -50,7 +50,7 @@ export const profileHeaderDef = blockDef({
   variants: [
     {
       name: 'default',
-      label: '过期绿卡会员（设计稿「我的」页）',
+      label: '过期绿卡会员（「我的」页）',
       props: {
         nickname: '豆芽儿',
         avatar: placeholderImage('头像', 96, 96),

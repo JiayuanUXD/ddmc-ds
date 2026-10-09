@@ -9,7 +9,7 @@
 // 总体架构方案 §5.3 退出条件描述的"需要大面积覆盖内部结构"，因此改为自研，对外接口保持声明式
 // visible+onClose（与 Sheet/Toast 一致）。退一步走更薄的 CenterPopup+Mask 原语自己拼装也一样：
 // 同样的 a11y/焦点缺口在这一层依然成立，还会额外引入 CenterPopup 自带的 useSpring 入场/退场动效
-// （设计稿弹窗没有任何动效，本组件也没有）。详细证据、以及为什么 data-ddmc-component 观测标记不算
+// （本组件不做任何动效）。详细证据、以及为什么 data-ddmc-component 观测标记不算
 // 这里的理由之一（fix round 1，P3-R18 更正），见 rules.md「决策：自研而不是封装 antd-mobile」与
 // task-10-report.md。
 //
@@ -47,7 +47,7 @@ export interface DialogProps {
   /** 正文 */
   description?: string
   /**
-   * 操作按钮。渲染规则（设计稿「actions 布局」）：
+   * 操作按钮。渲染规则（见 rules.md「actions 布局」）：
    *   1 个 → 全宽居中；2 个 + !stackActions → 左右平分（竖分割线）；
    *   2 个 + stackActions → 垂直堆叠；3 个以上 → 垂直堆叠
    */

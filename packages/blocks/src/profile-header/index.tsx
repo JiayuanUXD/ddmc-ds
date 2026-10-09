@@ -16,7 +16,7 @@ import settingsIcon from './assets/icon-settings.svg'
 import speechBubble from './assets/speech-bubble.svg'
 import subcardDelivery from './assets/subcard-delivery.png'
 
-// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）还原（过期会员态）。
+// 接手 T9：「我的」页顶部通栏与会员栏（过期会员态，设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）。
 
 /** 顶栏两层径向渐变：右上粉、左上绿，椭圆 300×220，60% 处分别淡到透明白 / 白 */
 const GLOW_BACKGROUND = [
@@ -53,7 +53,7 @@ const SUBCARD_BOX: React.CSSProperties = {
   background: `${vars.profileHeader.subcardBg}, ${vars.color.bg.card}`,
 }
 
-/** 会员卡三张子卡：过期会员态的固定内容，文字与图片照设计稿原文 */
+/** 会员卡三张子卡：过期会员态的固定内容，文字与图片写在楼层里 */
 function MemberSubcards() {
   return (
     <div
@@ -221,10 +221,10 @@ export const profileHeaderBlock = defineBlock({
           </div>
         </div>
 
-        {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（设计稿卡片 overflow: hidden，这里的做法见下） */}
+        {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（圆角的做法见下） */}
         <div className="relative" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
           {/* 圆角裁切做在底图上，不在卡片上用 overflow-hidden：「立即开通」的 44px 纵向热区上沿要伸出卡片 2px（按钮上沿离卡片上沿 8px），
-              卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与设计稿裁切圆角相同 */}
+              卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与卡片裁切圆角相同 */}
           <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
             <img src={memberCardBg} alt="" className="pointer-events-none absolute inset-0 block h-full w-full rounded-card object-fill" />
 

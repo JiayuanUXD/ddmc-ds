@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-// 接手 T9 新建：设计稿「我的」页的权益栏（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）是独立的白卡容器（自己的 margin 9 9 0、白底、圆角 12），
+// 接手 T9 新建：「我的」页的权益栏（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）是独立的白卡容器（自己的 margin 9 9 0、白底、圆角 12），
 // 不在会员栏里，按计划 Task 9 Step 3 单独成楼层。三项等分：优惠券、福利·积分、余额·充值(元)。
 export const benefitBarItemSchema = z.object({
   key: z.string().meta({ label: '权益项标识' }),
@@ -37,7 +37,7 @@ export const profileBenefitBarDef = blockDef({
   variants: [
     {
       name: 'default',
-      label: '优惠券、积分、余额（设计稿「我的」页）',
+      label: '优惠券、积分、余额（「我的」页）',
       props: {
         items: [
           { key: 'coupon', value: '0', label: '优惠券' },

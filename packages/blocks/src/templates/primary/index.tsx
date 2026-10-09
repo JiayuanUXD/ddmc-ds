@@ -48,9 +48,9 @@ export const primaryTemplate = defineTemplate({
     const isStandard = props.header === 'standard'
     const onTabChange = ctx.handler?.('tabChange')
 
-    // 设计稿默认布局是 **5 个 tab**，中间那个是 AI 广告位（`displayType: '全图片'`）：
-    // `['首页', '分类', '吃什么', '购物车', '我的']`（设计稿「底部导航」
-    // 与本仓库 `tab-bar/assets/icon-asset-keys.ts` 的 6 个资产键）。阶段 4–5 修复波 Track 5（评审 I4）
+    // 底部导航默认 **5 个 tab**，中间那个是 AI 广告位：
+    // `['首页', '分类', '吃什么', '购物车', '我的']`（资产键见
+    // 本仓库 `tab-bar/assets/icon-asset-keys.ts` 的 6 个资产键）。阶段 4–5 修复波 Track 5（评审 I4）
     // 之前这里只渲染了 4 个，把中间的 AI 位漏掉了。
     const tabItems: TabBarItemData[] = [
       { key: 'home', label: '首页', iconAsset: 'home' },

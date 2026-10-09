@@ -80,7 +80,7 @@ export const COMPONENT_RULES_EXCERPT_LIMIT = 200
 const RULES_SECTIONS = ['什么时候用', '常见误用'] as const
 /** 兜底取「一级标题后第一段」时跳过的节：这是治理状态记录（接手 T3 加到每份 rules.md），不是使用规则 */
 const NON_USAGE_SECTION = /^##\s*组件状态/
-/** 兜底同样跳过 Markdown 表格段（以 `|` 开头）：多是设计稿对照表，表头对模型没用（T6 复审 Minor-1）；表格前后的空行按段落切分自然跳过 */
+/** 兜底同样跳过 Markdown 表格段（以 `|` 开头）：多是取值表、对照表，表头对模型没用（T6 复审 Minor-1）；表格前后的空行按段落切分自然跳过 */
 const MARKDOWN_TABLE = /^\|/
 
 function truncate(text: string, limit: number, source: string): string {

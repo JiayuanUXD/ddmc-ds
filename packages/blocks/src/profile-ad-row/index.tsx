@@ -4,7 +4,7 @@ import { OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileAdRowDef } from './profile-ad-row.contract.js'
 
-// 接手 T9 新建：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的广告位还原。
+// 接手 T9 新建：「我的」页的广告位（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）。
 export const profileAdRowBlock = defineBlock({
   ...profileAdRowDef,
   render: (props, ctx) => {

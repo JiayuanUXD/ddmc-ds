@@ -948,7 +948,7 @@
         "lineHeight": "{font.line-height.13}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·认证文字",
@@ -989,7 +989,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。按设计上下文的普查值登记，供阶段 4 核实并统一",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。登记时另一份实现里同位置的标题没有显式设置字重、渲染为默认 400，与设计上下文给出的 600 不一致；按更接近设计意图的普查值登记，供阶段 4 核实并统一（本楼层现在用这个组件值，即 600）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·标题文字",
@@ -1193,7 +1193,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 9：「NoticeBar」CTA 按钮文案 12px、字重 medium（500）（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；没有给行高，按钮用固定高 28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。出处为 Figma 节点（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」CTA 按钮文案 12px、字重 medium（500）（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；没有给行高，按钮用固定高 28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·CTA 按钮文案",
@@ -1210,7 +1210,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。出处为 Figma 节点（取值不变）",
+      "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件 NoticeBar（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·文案",
@@ -1413,7 +1413,7 @@
           "position": 0.86
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件索引「商品卡片」三列布局；按普查原值登记）",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件「商品卡片」三列布局；按普查原值登记）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·图片绿色角标渐变",
@@ -1484,7 +1484,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单角标单字",
@@ -1970,7 +1970,7 @@
         "blur": "8px",
         "spread": "0px"
       },
-      "$description": "设计规范 shadows.level-1，使用场景：轻微浮起，如需突出的卡片",
+      "$description": "四级投影第 1 档，使用场景：轻微浮起，如需突出的卡片",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·1级",
@@ -1988,7 +1988,7 @@
         "blur": "24px",
         "spread": "0px"
       },
-      "$description": "设计规范 shadows.level-2，使用场景：下拉菜单、浮动操作条",
+      "$description": "四级投影第 2 档，使用场景：下拉菜单、浮动操作条",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·2级",
@@ -2006,7 +2006,7 @@
         "blur": "40px",
         "spread": "0px"
       },
-      "$description": "设计规范 shadows.level-3，使用场景：底部面板、侧滑抽屉",
+      "$description": "四级投影第 3 档，使用场景：底部面板、侧滑抽屉",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·3级",
@@ -2024,7 +2024,7 @@
         "blur": "128px",
         "spread": "0px"
       },
-      "$description": "设计规范 shadows.level-4，使用场景：全屏弹窗、大型浮层",
+      "$description": "四级投影第 4 档，使用场景：全屏弹窗、大型浮层",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·4级",
@@ -2903,7 +2903,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件索引「首页今日疯抢完整模块」，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件「首页今日疯抢完整模块」，规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时数字框底色",

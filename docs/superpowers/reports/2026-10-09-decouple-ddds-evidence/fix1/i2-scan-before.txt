@@ -1,0 +1,457 @@
+# 修复轮 1 · I-2 改前扫描：本分支新增行里命中下列模式的行（P1–P8，见 i2-method 说明），共 172 行
+census/proxy/README.md:20 [P5] 一批按同一批设计上下文 1:1 还原实现的组件与楼层源码得到的取值记录，随普查目录一起提交，覆盖率只读
+content/pages/category/page.json:152 [P1] "placeholder": "占位：全部分类面板在设计稿分类页里没有，本原型不实现（D-6：浮层保留并标注）"
+packages/biz/src/add-to-cart-bar/AddToCartBar.tsx:35 [P2] // dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角，与设计稿一致
+packages/biz/src/add-to-cart-bar/rules.md:7 [P4] - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:186` 列了已知视觉差异（收藏态是新增的图标颜色切换，设计稿没有收藏态）；阶段 3 任务 5 报告 `docs/superpowers/reports/2026-09-28-phase3-evidence/task-5-report.md:150` 记录角标改用 Badge 后 4 张截图逐字节不变；
+packages/biz/src/add-to-cart-bar/rules.md:39 [P3] 设计稿「加购栏」本身没有禁用态，设计说明里的"缺货"只是一个建议用法（按钮文案改成"到货提醒"）。本次接口要求 `outOfStock` 是会真正禁用按钮的 prop（缺货时置灰、不触发 `onPress`，原名 `onAdd`）。`Button` 现有的 `disabled` 态（置灰 + 不触发 `onPress`）已经能表达这个需求，本组件直接把 `outOfStock` 转发为 `<Button disabled={outOfStock}>`，不需要新建或改造 `Button`。
+packages/biz/src/add-to-cart-bar/rules.md:47 [P1,P2] 设计稿加购栏本来就是直接用徽标组件（数字类型、小尺寸，没有描边），本组件的购物车角标现在改为 `<Badge type={badge.type ?? 'count'} size="small" count={badge.count} ... />`（不传 `bordered`，默认 `false`）——与设计稿一致地复用同一个组件，不再是本组件自己内联实现的 `CartBadge`。这与 `packages/ui/src/nav-bar` 的购物车角标（`bordered` 传 `true`，额外加了 1px 白色描边）不同，是两处场景各自的选择，不是疏漏。
+packages/biz/src/add-to-cart-bar/rules.md:57 [P2] 沿用已有的 `radius.2`——朝 AI 图标一侧做出"对话气泡"尖角，与设计稿一致
+packages/biz/src/coupon-card/CouponCard.tsx:194 [P2] 与设计稿的两层嵌套一致，见 rules.md */}
+packages/biz/src/coupon-card/rules.md:62 [P2] 两层嵌套结构与设计稿一致，保证有无"使用范围"/"说明"的卡片在列表里高度一致
+packages/biz/src/price/Price.tsx:16 [P3] * 没有小数点时小数部分为空字符串。不做补零/截断——设计说明的拆分规则就是这样
+packages/biz/src/price/rules.md:22 [P3] ## 拆分规则（照设计说明，逐字保留）
+packages/biz/src/product-card/rules.md:42 [P3] | 推荐理由 | 设计说明「免费宰杀｜高蛋白｜干净无沙」；定高布局里没有画出 | `recommendReason`，`type-standard-11` | 有值才显示 | 补上设计说明里有、但定高布局没画出来的字段 |
+packages/biz/src/today-frenzy/rules.md:21 [P3] | 倒计时样式 | `vars.todayFrenzy.countdownDigit*` 组件 tokens 与 `DdmcSans` 价格字体 | 消除硬编码并精准对齐设计规范 |
+packages/biz/test/components.test.tsx:17 [P3] describe('splitPrice（价格拆分规则，与设计说明一致）', () => {
+packages/blocks/src/bottom-action-bar/rules.md:43 [P7] ## 决策：不再保留设计稿的"按钮文案"自定义参数
+packages/blocks/src/cart-header/rules.md:7 [P1,P8] - (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.3 共 6 行（一致 4、偏差 2），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）。接手整修 A 按设计稿改正：站点名按「配送至：…」12/14 #4D4D4D，满减文案与「去凑单」12/14/400；计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 6」。剩下两条偏差：满减条底（设计稿是白卡片里的一行，实现是浅绿独立横条，版式不同）、送达时效 11 vs 12（≤ 2px，按主会话裁定不处理）。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；
+packages/blocks/src/cart-settle-bar/index.tsx:127 [P4] {/* 结算按钮（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red，ΔE2000 0）、全圆角、
+packages/blocks/src/cart-settle-bar/rules.md:7 [P1,P4] - (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.5 共 7 行（一致 6、偏差 1：已减金额字号 11 vs 12，≤ 2px 按主会话裁定不处理），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）。接手整修 A 按设计稿（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）改正：栏内边距 6/9/6/18；「全选」12/14 #1A1A1A；合计与按钮间距 6；结算按钮不再用 ui Button 绿色 Large 30（ui Button 没有红色类型），改为楼层里的 `Pressable`——宽 105（`cart-settle-bar.button-width`）、红色渐变 `gradient.promo-red`（#FF5758→#EF3D3E 向右，与设计稿 ΔE2000 0）、全圆角、上下 12 左右 14、文字 `type-standard-16 text-inverse`，高 42；没有已选商品时是原生 disabled 按钮并置灰（`opacity-disabled`，与原来 ui Button 的 disabled 相同）。计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 6」。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；全选行按接手 T7 的真实行为写（真实页面里全选真的联动，见 (d)）；
+packages/blocks/src/category-header/rules.md:24 [P1] - 页面里 `allPress` 打开的是占位浮层 `allCategories`（接手 T5，D-6：浮层保留并标注）：全部分类面板在设计稿分类页里没有，本原型不实现，面板里只有 SheetTemplate 的 `placeholder` 说明（`content/pages/category/page.json`）。
+packages/blocks/src/category-view/index.tsx:43 [P1] // 接手整修 A：二级分类侧栏按设计稿在楼层里自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
+packages/blocks/src/category-view/rules.md:7 [P4] - (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.2 共 13 行（一致 12、偏差 1；接手 T16 补「选中行阴影」一行：侧栏底色 #FAFAFA 按 G5 复用 `color.bg.page` #F5F5F5，ΔE2000 1.02，小偏差不处理），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）。接手整修 A 按设计稿（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）改正：二级分类侧栏不再用 ui `Tabs`（竖排宽 124、没有选中标条），在楼层里自己实现——宽 85（`category-view.sidebar-width`）、行高 48、选中行白底 + 左侧 3×24 绿色标条（右侧圆角 2）+ 淡阴影（`category-view.sidebar-active-shadow`，接手 T16 补）、文字 12/14（选中 500，`category-view.sidebar-active-text`）；保持 `role="tablist"`/`tab`、`aria-selected`、上下方向键（自动激活，与 ui Tabs 相同，用 ui 的 `useRovingFocus`）。三级标签栏高 40、标签间距 6、标签高 22 圆角 3；排序栏高 32、左右 9、0.5 下分隔线（内侧阴影画）、排序文字 12/14。计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 5」（断言写出处）；T7 的交互用例（`interactions.test.tsx`、`category-page.test.tsx`）不改、全部通过。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；
+packages/blocks/src/category-view/rules.md:10 [P4] - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），偏差已在接手整修 A 修复（侧栏底色 ΔE2000 1.02 按 G5 归并）；待设计负责人确认（复验收 §3 I4「真实页面里右侧列表能滚动」已由接手 T7 完成）。
+packages/blocks/src/coupon-list/rules.md:47 [P1] ## 决策：设计稿的"使用"/"领取"两个事件合并为一个 `claim`（已于接手 T8 按下文拆回）
+packages/blocks/src/coupon-list/rules.md:49 [P1] 设计稿按 `按钮` 字段的取值把点击分成 `使用`/`领取` 两个不同事件（载荷 `{ 标题 }`）。阶段 1 的优惠
+packages/blocks/src/faq/rules.md:35 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/src/home-header/rules.md:15 [P1,P2,P4] | 首页头图 | PrimaryTemplate `heroImage`（首页传 `home/hero-bg.png`）+ `primary-template.hero-height` | 290px，cover、center top，随内容滚动、在所有楼层之下 | 一致（图片与设计稿逐字节相同） |
+packages/blocks/src/ingredient-nutrition/index.tsx:345 [P1] // 名称「营养特征说明」：设计稿这个图标发的事件叫「点击说明」，紧跟在营养特征
+packages/blocks/src/ingredient-nutrition/rules.md:11 [P1] - 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：设计稿这个图标的事件叫「点击说明」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034），本楼层契约的事件中文名同（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
+packages/blocks/src/ingredient-nutrition/rules.md:57 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/src/price-estimate/rules.md:8 [P2] - (a) API：符合。没有事件（与设计稿一致）；
+packages/blocks/src/price-estimate/rules.md:42 [P2] 无（与设计稿一致，`events: []`）。
+packages/blocks/src/price-estimate/rules.md:46 [P1] 设计稿把整块数据包在单个 `明细` 键下（`props.明细.标题`……）。新实现拉平成 `title`/`estimatedPrice`/
+packages/blocks/src/product-gallery/rules.md:34 [P1,P7] ## 决策：`anchors` 用对象数组，不用设计稿的"字符串数组 + 硬编码选中判断"
+packages/blocks/src/product-gallery/rules.md:46 [P2] 全部来自设计变量。裁切百分比（`top: -26.08%`、`height: 136.85%`）与设计稿完全一致——
+packages/blocks/src/product-summary/index.tsx:13 [P2] /** 真诚卡文案：命中 highlight 子串时用品牌绿强调（不区分大小写以外不做特殊匹配，与设计稿一致） */
+packages/blocks/src/product-summary/rules.md:45 [P1] | `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与设计稿 `点击规格`（载荷 `{ 名称 }`）对应 |
+packages/blocks/src/product-summary/rules.md:48 [P1,P5] 心智腰封接事件——复核认定这是遗漏（设计稿原实现就有这两个事件），已按设计稿补齐并接线：规格胶囊
+packages/blocks/src/profile-header/assets/layers.ts:9 [P1] * 会员年限文字叠在灰色角标的胶囊上：角标底图 48×18（member-years-badge.svg，取自设计稿「我的」页的内联 SVG），
+packages/blocks/src/profile-header/index.tsx:227 [P2] 卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与设计稿裁切圆角相同 */}
+packages/blocks/src/profile-header/profile-header.contract.ts:8 [P7] // 会员卡的三张子卡（绿卡会员日、免费领菜、免配送费）是过期会员态的固定内容，文字与图片都按设计稿原文写在楼层里，不做成参数。
+packages/blocks/src/profile-header/rules.md:24 [P1] - 头像行：内边距 8/15/12，头像 48 圆形 + 右下 14 性别角标（叠层位置写在 `assets/layers.ts`），昵称 18/22 字重 500，会员年限灰色角标 48×18（底图取自设计稿的内联 SVG，见 `assets/member-years-badge.svg`；「18年」用 HTML 文字叠在胶囊上），账号图标 13 + 手机号 12/14 次要文字。
+packages/blocks/src/profile-header/rules.md:27 [P1] - 卡片顶部信息行：top 5 / left 5 / right 9、间距 6；绿卡会员 logo 77×30、状态文案 12 字重 500 `#FFE3A0`、「立即开通」24 高、圆角 15、93deg 金色渐变、文字 `#55331D`（箭头用 `<Icon name="Right 2" size={12}>`，设计稿是 5×8 的内联 SVG）。
+packages/blocks/src/profile-order-belt/profile-order-belt.contract.ts:60 [P1] { name: 'default', label: '带角标与跟踪卡（设计稿「我的」页）', props: { items: ITEMS, tracking: TRACKING } },
+packages/blocks/src/profile-service-grid/rules.md:8 [P7] - (a) API：符合。参数 `items[]`：`{ id, label, image }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19）；事件 `itemPress`（`{ id, label }`）。设计稿没有「常用工具」标题，原 `title` 参数与 `subLabel`（「3张可用」）删除（接手 T9，提交 `435a2af`）；
+packages/blocks/src/promo-activities/rules.md:51 [P1] 设计稿的赠品字段是 `名`/`数量`/`图`；新实现改为 `name`/`quantity`/`image`，与本仓库其余楼层的
+packages/blocks/src/promo-activities/rules.md:58 [P1,P2] - 期望标签支持自定义颜色 → 目前固定红色实心，与设计稿一致（设计稿源码里也没有其它颜色的用例）
+packages/blocks/src/promo-bar/rules.md:38 [P1,P7] | 膨胀/加价购类活动 | `surge` | 金色渐变标签；**`label` 需自带"膨胀 "前缀**（如`"膨胀 最高至8元"`），组件不再像设计稿那样在代码里硬编码"膨胀"两个字 |
+packages/blocks/src/promo-bar/rules.md:45 [P2] | `press` | 无 | 点击整卡（不是某一行），与设计稿一致 |
+packages/blocks/src/promo-bar/rules.md:49 [P1] 设计稿的券字段是 `z.union([z.string(), z.object({文字,样式})])`，字符串简写默认红色券。新实现统一用
+packages/blocks/src/promo-bar/rules.md:58 [P1] - **"TOP"/"膨胀"标签文字**：设计稿是斜体+粗体。新实现统一用常规字重、非斜体的 `type-standard-12`/
+packages/blocks/src/quality-traceability/assets/layers.ts:4 [P2] // 外框本身就是整块容器，所以它的 inset 与设计稿原文相同。
+packages/blocks/src/quality-traceability/assets/layers.ts:15 [P2] /** 顺序即绘制顺序，与设计稿盾牌的叠放一致。 */
+packages/blocks/src/quality-traceability/rules.md:30 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/src/review-area/rules.md:56 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/src/rich-text-detail/rules.md:43 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/src/service-bar/rules.md:33 [P2] | `press` | 无 | 点击整卡（不是某一行），与设计稿一致 |
+packages/blocks/src/service-bar/rules.md:37 [P1] 设计稿的服务字段是 `z.union([z.string(), z.object({文字,图标})])`，字符串简写默认盾牌勾图标。新实现
+packages/blocks/src/soul-recipe/rules.md:46 [P1,P6] ## 与设计稿实现对比表
+packages/blocks/test/browser/restore.test.tsx:147 [P4] it('侧栏底色 #FAFAFA按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
+packages/page/test/browser/profile-page.test.tsx:3 [P2] //   1. 楼层顺序与设计稿容器一致：头部（含会员栏）→ 权益栏 → 订单栏 → 广告位 → 服务栏；
+packages/page/test/overlay-placeholders.test.ts:31 [P1] 'category/allCategories': '占位：全部分类面板在设计稿分类页里没有，本原型不实现（D-6：浮层保留并标注）',
+packages/tokens/README.md:143 [P4] **本仓库新增的一档（不来自原色板）**：`color.neutral.600` = `#737373`。设计负责人 2026-09-30 的决定（文档站跟进计划 D2）：文档站里未选中的导航文字用它，对齐 HeroUI 文档站实测（v3.2.6，浅色、深色下都是 #737373）。按取值插在 500（`#808080`）与 700（`#4D4D4D`）之间，与这两档的色差 ΔE2000 分别是 5.13 和 13.92，都超过自动合并阈值 2（`tools/figma/snap-rules.json`），所以登记为新档位，不合并。同样标 `provisional: true`，目前只有 `docs.color.fg-nav` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+packages/tokens/README.md:179 [P4] **本仓库新增的一档（不来自原色板）**：`color.blue.800` = `#005CC5`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的常量色（`docs.color.code-constant`）。取值照 HeroUI 文档站同款 Shiki 配色 github-light 的常量色（heroui.com 实测，2026-10-08），对叮咚代码底 `#E6E6E6` 是 5.04:1；叮咚现有最深的蓝 `blue.700`（`#0088DF`）只有约 2.9:1，不到正文文字要求的 4.5:1。按取值插在 700 之后，与 700 的色差 ΔE2000 = 16.62，超过自动合并阈值 2（`tools/figma/snap-rules.json`），登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-constant` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+packages/tokens/README.md:204 [P4] **本仓库新增的一档（不来自原色板）**：`color.red.800` = `#B31D28`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的关键字色（`docs.color.code-keyword`）。HeroUI 文档站同款 Shiki 配色 github-light 的关键字色 `#D73A49`（heroui.com 实测，2026-10-08）在叮咚代码底 `#E6E6E6` 上只有 3.67:1，叮咚现有的红（最深 `red.700` `#EC1212`）也只有约 3.6:1，都不到正文文字要求的 4.5:1；取同一 Primer 色板深一档的 `#B31D28`（5.39:1）。按取值插在 700 之后，与 700 的色差 ΔE2000 = 13.11，超过自动合并阈值 2，登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-keyword` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+packages/tokens/README.md:287 [P3] | `color.text.primary/secondary/tertiary/disabled/inverse` | `neutral.900/700/500/300` 与 `white.1000` | 对应设计规范颜色使用原则的文字层级 |
+packages/tokens/README.md:289 [P3] | `color.bg.page/card` | `neutral.50`、`white.1000` | 对应设计规范 `bg-page`/`bg-card` |
+packages/tokens/README.md:299 [P3] | `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 与设计规范 `warning`/`danger`/`info` 一致 |
+packages/tokens/README.md:307 [P3] - 字体：设计规范的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
+packages/tokens/README.md:308 [P3] - 间距/尺寸/圆角：`dimension.<n>` 取设计规范的 spacing（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与 rounded（`0/2/4/6/8/12/16/18/24/36`，均已含在上面）取值，并入 Task 4–9 商详组件与楼层中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
+packages/tokens/README.md:311 [P3] - 阴影：`shadow.level-1..4`，直接取设计规范的四级投影。
+packages/tokens/src/app/viewer.json:24 [P3] "$description": "已弃用（D-7，2026-09-30）：参考机型改为 390 后与 layout.screen.width 相同。原说明：单文件导出查看器（apps/export）顶部工具条的屏宽切换选项之一；375 已经是 layout.screen.width，这里补一个 390（设计规范画布宽度用的另一基准），供查看器覆盖 --layout-screen-width 用。查看器本身不是 Figma 节点，登记为组件值而不是通用版式变量"
+packages/tokens/src/component/cart-settle-bar.json:12 [P4] "$description": "「去结算」按钮宽度 105（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；按钮渐变用 gradient.promo-red（#FF5758 → #EF3D3E 向右，ΔE2000 0）"
+packages/tokens/src/component/frenzy-price-tag.json:22 [P4] "$description": "阶段 2 任务 5：按代理普查补充（「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，Figma AJikPirZmrpaP59L6Gqhnn 10145:21485，第二个色标精确对应 color.red.500，标注为 Figma 专属值）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记"
+packages/tokens/src/component/ingredient-badge.json:17 [P3] "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地"
+packages/tokens/src/component/notice-bar.json:17 [P3] "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。出处为 Figma 节点（取值不变）"
+packages/tokens/src/component/product-card.json:17 [P3] "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地"
+packages/tokens/src/component/product-card.json:146 [P3] "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件索引「商品卡片」三列布局；按普查原值登记）"
+packages/tokens/src/component/review-area.json:98 [P4] "$description": "阶段 2 任务 5：按代理普查补充。「评价区」小标签绿色变体若复用「基本·绿色」标签预设，底色与设计上下文标注的 Figma 精确值 #E8F9EE 有细微差异（ΔE 超出自动归并容差），按同 orange 变体的处理方式登记 Figma 精确值，供阶段 4 核实"
+packages/tokens/src/component/today-frenzy.json:22 [P3] "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件索引「首页今日疯抢完整模块」，规划阶段 4 落地"
+packages/tokens/src/primitive/color.json:68 [P4] "$description": "文档站跟进新登记的原始灰，不是原色板取值：设计负责人 2026-09-30 的决定 D2——未选中的导航文字用它，对齐 HeroUI。出处：HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30），侧栏、栏目标签、本页目录里未选中的文字，浅色、深色下都是 #737373。原色板没有这一档，按取值插在 neutral.500 (#808080) 与 neutral.700 (#4D4D4D) 之间；与 neutral.500 色差 ΔE2000 = 5.13、与 neutral.700 色差 13.92，都超过自动合并阈值 2（tools/figma/snap-rules.json），所以登记为新档位，不合并。目前只有 docs.color.fg-nav 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+packages/tokens/src/primitive/color.json:338 [P4] "$description": "文档站跟进新登记的原始蓝，不是原色板取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的常量色（docs.color.code-constant）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：常量与组件名是 #005CC5，对叮咚代码底 #E6E6E6（docs.color.surface-muted）是 5.04:1，达到正文文字要求的 4.5:1；叮咚现有的蓝（最深的 blue.700 #0088DF）只有约 2.9:1，原始色里没有达标的蓝，所以照 HeroUI 原值登记。按取值插在 blue.700 之后（更深）；与 blue.700 色差 ΔE2000 = 16.62，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-constant 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+packages/tokens/src/primitive/color.json:496 [P4] "$description": "文档站跟进新登记的原始红，不是原色板取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的关键字色（docs.color.code-keyword）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：关键字是 #D73A49，落在叮咚代码底 #E6E6E6（docs.color.surface-muted）上只有 3.67:1，不到正文文字要求的 4.5:1；叮咚现有的红（最深的 red.700 #EC1212）也只有约 3.6:1，原始色里没有达标的红。取同一 Primer 色板深一档的 #B31D28，对 #E6E6E6 是 5.39:1。按取值插在 red.700 之后（更深）；与 red.700 色差 ΔE2000 = 13.11、与 HeroUI 的 #D73A49 色差 10.45，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-keyword 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+packages/tokens/src/primitive/typography.json:13 [P3] "$description": "设计规范 typography.family-ui"
+packages/tokens/src/primitive/typography.json:24 [P3] "$description": "设计规范 typography.family-price，后备栈取自组件代码 DDMC_SANS 常量"
+packages/tokens/src/semantic/color.light.json:13 [P3] "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应设计规范 颜色使用原则的文字层级）"
+packages/tokens/src/semantic/color.light.json:24 [P3] "$description": "文字层级·次要，用于辅助说明文字（对应设计规范 颜色使用原则的文字层级）"
+packages/tokens/src/semantic/color.light.json:35 [P3] "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应设计规范 颜色使用原则的文字层级）"
+packages/tokens/src/semantic/color.light.json:92 [P3] "$description": "页面级背景色，用于页面最底层背景（对应设计规范 bg-page）"
+packages/tokens/src/semantic/color.light.json:103 [P3] "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应设计规范 bg-card）"
+packages/tokens/src/semantic/color.light.json:311 [P3] "$description": "设计规范 colors.warning"
+packages/tokens/src/semantic/color.light.json:322 [P3] "$description": "设计规范 colors.danger"
+packages/tokens/src/semantic/color.light.json:333 [P3] "$description": "设计规范 colors.info"
+packages/tokens/src/semantic/color.light.json:388 [P4] "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「设计稿对比」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API"
+packages/tokens/src/semantic/shadow.json:18 [P3] "$description": "设计规范 shadows.level-1，使用场景：轻微浮起，如需突出的卡片"
+packages/tokens/src/semantic/shadow.json:35 [P3] "$description": "设计规范 shadows.level-2，使用场景：下拉菜单、浮动操作条"
+packages/tokens/src/semantic/shadow.json:52 [P3] "$description": "设计规范 shadows.level-3，使用场景：底部面板、侧滑抽屉"
+packages/tokens/src/semantic/shadow.json:69 [P3] "$description": "设计规范 shadows.level-4，使用场景：全屏弹窗、大型浮层"
+packages/tokens/src/semantic/size.json:310 [P3] "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+packages/tokens/src/semantic/size.json:321 [P3] "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+packages/tokens/src/semantic/size.json:332 [P3] "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+packages/tokens/src/semantic/size.json:343 [P3] "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
+packages/ui/src/cart-button/CartButton.tsx:97 [P2] * `Squircle` 的裁切范围里），角标可以"跳出"背景边界，与设计稿一致。
+packages/ui/src/cart-button/rules.md:54 [P2] 设计稿里按钮直径与图标尺寸的搭配是 26↔16、22↔14、18↔11。`Icon` 组件的尺寸是固定的 12/16/24/32 四档枚举，14px、11px 都不在其中。`large`（26px）档直接用 `Icon size={16}`，与设计稿精确一致；`medium`（22px）、`small`（18px）两档统一近似为 `Icon size={12}`（现有枚举里离 14/11 最近的一档），不引入内联 SVG 或 CSS 缩放去凑一个非枚举尺寸。这是一个已知的残留视觉偏差（图标相对按钮的占比与设计稿略有不同），比破坏"图标必须用 `<Icon>`"这条全局规则更可接受。
+packages/ui/src/cell/rules.md:167 [P1] 分割线、间距、字号字重等属性）补一份完整的设计稿 vs 本实现属性级对照表，格式同
+packages/ui/src/dialog/rules.md:101 [P2] 打开即是最终状态，没有渐显/缩放过程；本组件的自研实现（`Dialog.tsx`）同样没有任何 CSS 过渡，与设计稿一致。走
+packages/ui/src/frenzy-price-tag/rules.md:21 [P2] 无变体：只有一档尺寸、一种配色，与设计稿一致。
+packages/ui/src/frenzy-price-tag/rules.md:38 [P2] `space.5`，与设计稿的 5px 相同）。
+packages/ui/src/frenzy-price-tag/rules.md:53 [P4] | 整体底色 | `#FFF0F0` | `color.status.errorSubtle`（= `color.red.50` = `#FFF5F5`，ΔE2000=2.19，已作为例外归并，见 `frenzy-price-tag.json` 说明） | ⚠ 极近似 |
+packages/ui/src/home-indicator/rules.md:21 [P2] 容器总高（34px）复用 `layout.safe-area.bottom`（与设计稿组件高度一致，Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392，语义上就是底部安全区）；横条宽度（134px）是本组件专属的结构尺寸，登记为组件值 `home-indicator.bar-width`；横条高度复用已有的 `5`（dimension 阶梯）。
+packages/ui/src/keyboard/keyboard.contract.ts:2 [P4] // 全部按键/图标都是内联绘制的 SVG/CSS 形状——没有可以按 P3-R19 逐字节搬运
+packages/ui/src/keyboard/rules.md:48 [P4] 内联绘制的 SVG 图形。P3-R19"逐字节搬运导出资产"这条规则的前提
+packages/ui/src/keyboard/rules.md:54 [P1] 设计稿用四个内联 SVG 图形画 Shift、删除、表情、听写。按图标库现状逐一核对：
+packages/ui/src/keyboard/rules.md:58 [P2] | 听写（麦克风） | 复用既有 `Microphone` 图标 | 形状（圆角矩形+弧线+竖线）与设计稿的听写图形一致，无需新增 |
+packages/ui/src/layered-image.tsx:12 [P7] /** CSS `inset` 简写（1~4 段百分比/长度），与设计稿分层图片的 `inset` 写法一致 */
+packages/ui/src/location-bar/LocationBar.tsx:50 [P2] * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标，与设计稿一致）视觉不变但不可交互；
+packages/ui/src/menu/rules.md:91 [P3,P7] 设计稿示例的菜单宽 130，但设计说明明确写着
+packages/ui/src/menu/rules.md:93 [P3] 宽度快照，不是设计约束本身。本组件按设计说明记录的设计意图实现：不设固定 `width`，只设
+packages/ui/src/menu/rules.md:98 [P3] 菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。设计稿的 Menu 本身不做绝对定位（设计说明
+packages/ui/src/nav-bar/rules.md:54 [P1] `Badge` 组件落地后，按裁决 1 的规则：宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={badge.count} />`（`bordered` 保留设计稿始终描边这一点）。`badge` prop 本身是 Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`），CONVENTIONS.md §7：与 `CartButton`/`AddToCartBar`/`TabBar` 统一，原名 `cartBadge`（number）。
+packages/ui/src/notice-bar/rules.md:101 [P7] `green-card` 态同时有 CTA（`actionText`）与关闭图标时（设计稿的「绿卡续费」示例正是这个组合），
+packages/ui/src/notification/rules.md:41 [P2] 默认 `false`（与设计稿一致），用户主动关闭时传 `closable` + `onClose`。
+packages/ui/src/notification/rules.md:64 [P3] 设计说明明确写"固定展示，不打断用户操作"——即使 `importance="important"`（警示/错误
+packages/ui/src/price-text-tag/rules.md:64 [P4] | pinkPrice 药丸底色 | `#FFEFEF` | `color.status.errorSubtle`（ΔE2000=2.61，见上） | ⚠ 极近似 |
+packages/ui/src/product-image-tag/ProductImageTag.tsx:38 [P2] * 调用方需自行用 `className`/`style` 绝对定位到图片上（与设计稿的用法一致，Badge 也是这个模式）。
+packages/ui/src/quantity-control/QuantityControl.tsx:15 [P3] /** 最小值，默认 1（设计说明：购物车最少 1 件）；到达时减号禁用 */
+packages/ui/src/quantity-control/QuantityControl.tsx:17 [P3] /** 最大值，默认 999（设计说明「数量最多 +999」）；到达时加号变灰禁用 */
+packages/ui/src/quantity-control/QuantityControl.tsx:46 [P2] * 设计稿没有删除态，见 rules.md）；加号到达 max 时变灰禁用，图标始终是白色，与设计稿一致。
+packages/ui/src/quantity-control/quantity-control.contract.ts:27 [P3] description: '默认 1（设计说明「购物车最少 1 件」）；到达这个值时减号禁用，不会触发 onChange，也不会变成删除态（设计稿没有删除态，见 rules.md）',
+packages/ui/src/quantity-control/quantity-control.contract.ts:31 [P3] description: '默认 999（设计说明「数量最多 +999」）；到达这个值时加号变灰禁用，不会触发 onChange',
+packages/ui/src/quantity-control/rules.md:18 [P3] 无布局变体，只有到达边界时的状态差异（跟随设计说明「无布局变体，只有状态差异」）：
+packages/ui/src/quantity-control/rules.md:29 [P3] - **`min`**：默认 `1`（设计说明「购物车最少 1 件」）。
+packages/ui/src/quantity-control/rules.md:30 [P3] - **`max`**：默认 `999`（设计说明「数量最多 +999」）。
+packages/ui/src/quantity-control/rules.md:38 [P3] - **无长按连加**：设计说明明确「长按不能连加，每次点击仅 ±1」，这里不做任何长按重复触发（裁决 5，YAGNI）。
+packages/ui/src/quantity-control/rules.md:40 [P3] - **宽度固定不撑开**：69×22 固定尺寸，数量到三位数（如 999）时数字紧贴两侧按钮但不会撑开容器宽度，与设计说明「位数多也不撑开」一致（见 `max-reached` 示例截图）。
+packages/ui/src/quantity-control/rules.md:44 [P3] 裁决 2 给了两个选项：减号变成删除（触发 `onDelete` 之类的独立回调）或禁用。设计稿里减号始终是同一个绿描边视觉，没有删除态；设计说明写的是「减到最小值时减号置灰；再次点击弹 Toast」。
+packages/ui/src/quantity-control/rules.md:46 [P3] 设计稿里没有任何「减号变删除图标」的设计。裁决 2 的落脚点「跟随设计稿」在两个选项之间只有一个有真实依据：**禁用**——它与加号「到达上限时禁用」是同一套机制（原生 `disabled`），只是这里改成由 `min` 内部计算，不需要调用方再手动传一个布尔值。因此选择禁用，不引入 `onDelete`；设计说明提到的「弹 Toast」提示留给调用方（禁用的原生按钮不会再收到点击，调用方如果想在用户点在禁用按钮上时给提示，需要自己在按钮外层再包一层，不是本组件的职责）。
+packages/ui/src/quantity-control/rules.md:63 [P3] 到达 `max` 时加号背景从 `bg-brand`（绿）变成灰色实心填充（`quantity-control.disabled-fill`，同 `cart-button.disabled-fill` 的取值 `#CCCCCC`，两个组件各自登记，见 tokens），**图标始终是白色**（`icon-inverse`），与设计说明「加号图标不论是否禁用始终是白色」完全一致，不随 disabled 变化。
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:62 [P2] * y=[3,9] 之间留出 1px 间隙——与设计稿的 `gap:1` 数值吻合，两个图标各自的透明留白部分互相"借位"，
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:82 [P2] * 排序循环与设计稿完全一致：
+packages/ui/src/segmented-filter/rules.md:30 [P3] `分段筛选器` 在设计说明里明确与"选项卡"的使用场景切割开（"带排序功能的筛选条用分段筛选器，
+packages/ui/src/segmented-filter/rules.md:39 [P2] ## 决策：排序循环与设计稿完全一致
+packages/ui/src/segmented-filter/rules.md:66 [P3] 等于设计说明给出的例子，不会被朗读两遍。未激活/不可排序/`order` 为 `default` 时不这样处理，直接渲染
+packages/ui/src/segmented-filter/rules.md:84 [P2] 图标墨迹 y=[3,9] 之间刚好留出 1px 间隙——与设计稿的 `gap:1` 数值吻合，两个图标各自的透明留白部分
+packages/ui/src/segmented-filter/rules.md:146 [P1] - 期待点击当前选中且不可排序的项也会触发 `onChange`：设计稿这里是原地不动，不发任何回调
+packages/ui/src/status-bar/rules.md:21 [P1,P7] `<Icon>` 组件收录的是应用界面图标，不包含 iOS 系统状态栏这类操作系统级图形（信号格数、WiFi、电池）。这三个图标继续沿用设计稿状态栏里的内联 SVG，属于「仅用于 mockup」组件模拟系统外观的例外，不违反「图标必须用 `<Icon>` 组件」的规则（该规则针对应用界面图标）。Dynamic Island 胶囊、时间文字字体（`SF Pro Text`，区别于本设计系统的 `font.family.base`）等也是同样性质的系统外观模拟，相关像素值登记在 `packages/tokens/src/component/status-bar.json`。
+packages/ui/src/stepper/rules.md:59 [P2] 设计稿大/小两档的图标 **画布**尺寸不同（大 20×20、小 12×12），但实际路径画出来的可见图形几乎一样大（都约 8px 宽的横杠/十字，大档只是画布留白更多）。`Icon` 组件的枚举是 12/16/24/32，`小` 档的 12×12 与 `Icon` 的 12 完美对应；`大` 档为了让两种尺寸下的图标观感与设计稿「两档图形大小接近」保持一致，同样选 12（而不是凑一个视觉上更大但设计稿并不存在的 16），按钮本身的可点击范围仍然是设计稿的 20×20（`w-20 h-20`，正好在通用尺寸阶梯里，不需要新登记组件值）。
+packages/ui/src/swiper/swiper.demos.tsx:9 [P7] * 图片资源）。颜色取自本仓库色板（primitive 层，与设计稿无对应关系，仅用于区分示例中的几张幻灯片），
+packages/ui/src/tab-bar/TabBar.tsx:31 [P7] /** 精确复刻设计稿分层图形（P3-R19，见 rules.md「决策：iconAsset——精确复刻设计稿图形」）。传入后
+packages/ui/src/tab-bar/TabBar.tsx:32 [P7] * 忽略 icon/selectedIcon，改用设计稿原始资产按选中/未选中状态分层渲染；不传时走 icon/selectedIcon
+packages/ui/src/tab-bar/TabBar.tsx:63 [P7] /** `iconAsset` 精确复刻路径：30×30 容器（`size['30']`），按选中/未选中状态渲染设计稿原始分层资产
+packages/ui/src/tab-bar/TabBar.tsx:86 [P2] /** `variant:'ai'` 广告位：38×38 渐变圆铺满容器（非绝对定位，与设计稿一致），
+packages/ui/src/tab-bar/rules.md:21 [P2] | 标准 tab 且需要与设计稿像素级一致（fix round 1） | 该项额外传 `iconAsset`（`home`/`category`/`eat`/`rank`/`cart`/`mine` 之一），忽略 `icon`/`selectedIcon`，见「决策：iconAsset」 |
+packages/ui/src/tab-bar/rules.md:33 [P2] - `showHomeIndicator`：默认 `true`，与设计稿一致
+packages/ui/src/tab-bar/rules.md:78 [P7] 但 P3-R19 的资产搬运裁决指出：设计稿实际渲染的这批分层 SVG（渐变背景层 + 轮廓层等）本身是可以按分层写法
+packages/ui/src/tab-bar/rules.md:83 [P2] （`size['30']`，与设计稿完全一致，不再是 24px）+ 按 `tab-bar/assets/layers.ts` 里登记的层序/百分比
+packages/ui/src/tab-bar/rules.md:84 [P4] `inset` 叠放对应资产，选中/未选中状态对应设计稿的两套图层组合，逐像素还原（见
+packages/ui/src/tab-bar/rules.md:110 [P1] 中间按钮、且它有自己的回调时才实现」——设计稿这里没有自己的回调，不构成"特殊中间
+packages/ui/src/tab-bar/rules.md:116 [P1] **fix round 1 更正：** 上面这段推理的前提本身没有变（设计稿依然没有为 AI 广告位单独发一个回调，`<Icon>`
+packages/ui/src/tab-bar/rules.md:123 [P2] - 渲染 `ai-circle.svg`（38×38，`tab-bar.ai-circle-size` 组件值，铺满容器，与设计稿一致不用绝对定位）
+packages/ui/src/tab-bar/rules.md:127 [P1] 设计稿本来就没有独立回调这件事的直接体现：不需要也不应该为它发明 `onCenterPress`，`commit(index)`
+packages/ui/src/tab-bar/rules.md:164 [P2] 与设计稿像素级一致的应用主框架（`iconAsset` + `variant:'ai'`，fix round 1）：
+packages/ui/src/tab-bar/tab-bar.contract.ts:44 [P2,P7] '传入后忽略 icon/selectedIcon，改用搬运自设计稿的原始分层图形按选中/未选中状态精确渲染（30×30，与设计稿完全一致），仅覆盖设计稿底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻设计稿图形」',
+packages/ui/src/tab-bar/tab-bar.contract.ts:75 [P2] '默认 true（与设计稿一致）。真机上 Home Indicator 由系统渲染，本组件内置的是 mockup 展示用的 <HomeIndicator>；页面外层已经用别的方式提供了这条横条时（比如整页只统一放一次），传 false 避免重复叠加',
+packages/ui/src/tab-bar/tab-bar.contract.ts:108 [P3] label: '购物车角标（设计说明：「购物车 tab 传购物车商品数量」）',
+packages/ui/src/text-area/text-area.contract.ts:18 [P1] // 没有设 figma 字段：component-standard.md 规则 2 只在"设计稿点名了组件节点"时设置这个字段；
+packages/ui/test/browser/components.test.tsx:1179 [P2] it('排序循环与设计稿一致：default→ascending→descending→default，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
+packages/ui/test/notice-bar.test.tsx:47 [P2] it('imageSrc 优先于 iconName（与设计稿一致：有图片就不再画图标）；closable=false 排除关闭图标自己也是 Icon 的干扰', () => {
+packages/ui/test/notification.test.tsx:41 [P3] it('三种重要度都不用 role="alert"：设计说明明确「不打断用户操作」，不满足 alert 的紧迫性', () => {
+packages/ui/test/notification.test.tsx:102 [P1,P2] describe('关闭：closable 数据 prop 决定图标是否画出（默认 false，与设计稿一致），onClose 回调决定是否可交互', () => {
+packages/ui/test/quantity-control.test.tsx:81 [P3] it('默认 min=1、max=999（设计说明「最小值 1」「数量最多 +999」）：中间值时两侧都没有 aria-disabled', () => {
+packages/ui/test/tab-bar.test.tsx:161 [P7] describe('TabBar：iconAsset 精确复刻设计稿分层图形（fix round 1，P3-R19/P3-R20）', () => {
+tools/figma/src/report-coverage.ts:69 [P5] '加上一批组件与楼层源码的静态扫描结果（那批源码当初按同一批设计上下文 1:1 还原实现；扫描结果随普查目录一起提交，' +
+
+# 另：原行写的是另一份实现的代码细节（文件、行号、props、实现、回调等）、新行写成「设计稿」的，共 282 行
+README.md:29 - 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 按设计稿「我的」页的容器边界拆出权益栏与广告位）；
+apps/export/src/viewer/Viewer.tsx:3 // （viewer.screen-width-375）供与按 375 宽绘制的设计稿对照。
+apps/export/src/viewer/viewer.css:18 重新声明成 viewer.screen-width-375，供与按 375 宽绘制的设计稿对照——由 CSS 变量的
+apps/export/test/export.test.ts:171 // 供与按 375 宽绘制的设计稿对照——点它手机框变 375 宽，再点「390」回到参考机型。
+packages/biz/src/add-to-cart-bar/rules.md:43 `Icon` 目前只有一个 "Star" 图标（没有描边/填充两种状态的星形变体），设计稿「加购栏」也没有收藏态。本组件把 `favorited=true` 表现为图标颜色从 `icon-primary` 切换为 `text-price`（价格红），未收藏为默认的深色描边星形。如果后续设计确认需要一个真正的"实心星"图标，应该给 `Icon` 补充对应的图标资源，而不是在本组件里内联一个自定义 SVG。
+packages/biz/src/coupon-card/rules.md:40 对照设计稿，以下两处细节仍然是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
+packages/biz/src/mind-belt/rules.md:7 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；设计稿对应「心智腰封」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142905），本文件「视觉规范」列了高度、圆角与两张资源图的来源；
+packages/biz/src/module-title/ModuleTitle.tsx:45 * 「今日疯抢」：设计稿「模块标题」的今日疯抢变体（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273）由 4 个字形图片拼的就是这四个字；契约变体中文名同（module-title.contract.ts:27）。 */
+packages/biz/src/module-title/assets/layers.ts:2 // 像素来自设计稿「模块标题」（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273），换算是「像素 ÷ 容器边长 × 100」，四舍五入到 4 位小数。
+packages/biz/src/module-title/rules.md:9 - 可访问名称（接手 T4 修复轮 1，评审 M-7）：绑定 `onPress` 后渲染成 `<button>`，里面只有 `aria-hidden` 的字形图片，原来没有可访问名称（读屏只念「按钮」）。现在按变体给 `aria-label`（`ModuleTitle.tsx:46` 的 `TITLE_TEXT`，today-frenzy →「今日疯抢」；`:59`），只在渲染成按钮时生效，视觉不变。名称依据：设计稿「模块标题」（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273）的今日疯抢变体由 4 个字形图片拼成这四个字与契约变体中文名（`module-title.contract.ts:27`）；新增变体时要在 `TITLE_TEXT` 里补一项（类型是 `Record<ModuleTitleVariant, string>`，漏写过不了类型检查）；
+packages/biz/src/price/rules.md:7 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；设计稿对应「价格」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142915），本文件「拆分规则」写明了拆分行为；
+packages/biz/src/product-info-list/rules.md:8 - 细线颜色校正：已校正虚线边框颜色为 `vars.color.border.default`（#E6E6E6，对齐设计稿的 `dark-black10`）；
+packages/biz/src/search-bar/assets/layers.ts:2 // 像素来自设计稿「搜索栏」（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908），换算是「像素 ÷ 32 × 100」，四舍五入到 4 位小数。
+packages/biz/src/search-bar/assets/layers.ts:18 * 火花不铺满 inset 盒。设计稿只给了 inset，图片保持自身 17.6653×9.29925。
+packages/biz/src/today-frenzy/rules.md:3 > 设计来源：设计稿组件「今日疯抢」（没有可对上的 Figma 节点 id）
+packages/biz/test/browser/titles.test.tsx:79 // 读屏读不出这是哪个标题，测试也只能按 role 找（上面两条用的是不带名称的 getByRole('button')）。名称取「今日疯抢」：设计稿「模块标题」
+packages/blocks/src/bottom-action-bar/bottom-action-bar.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「底部加购栏」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143283）。
+packages/blocks/src/bottom-action-bar/bottom-action-bar.contract.ts:2 // 本楼层是 @ddmc-ds/biz 的 AddToCartBar 的薄封装（透传其 props/events），设计稿原有的"按钮文案"
+packages/blocks/src/bottom-action-bar/rules.md:45 设计稿的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）参数。新版 `@ddmc-ds/biz` 的 `AddToCartBar`
+packages/blocks/src/cart-header/index.tsx:68 {/* 站点名按设计稿「配送至：…」12/14 DARK2 #4D4D4D */}
+packages/blocks/src/cart-header/rules.md:6 - (a) API：符合。事件 `sitePress`（`{ siteName }`）、`addMorePress`（`{ neededAmount }`）；接手 T8（T7 评审 Minor 1：「还差 10.5 元」写死、与实时合计矛盾）新增可选 `items`/`quantities`/`checkedIds`（与 CartSettleBar 同形），传了就按整数分算当前金额 = Σ 已选售价 × 数量、差额 = 门槛 − 当前金额，文案「还差 X 元免配送费」/「已免配送费」；`currentAmount`、`notice` 改为可选（不传时同样由组件算出文案），旧变体不变；免配送费门槛 39 元是示例值——设计稿购物车页（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）没有免配送费门槛（只有「满49元享最低7.5折换购，还差49元」与「配送费¥0
+packages/blocks/src/cart-item-group/rules.md:7 - (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.4 共 9 行（一致 8、偏差 1：商品行元素间距 8 vs 9，≤ 2px 按主会话裁定不处理），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`；整修 A 复跑 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）。接手整修 A 按设计稿（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）改正：商品图 75×75（`cart-i
+packages/blocks/src/cart-settle-bar/index.tsx:90 // 内边距 6/9/6/18（设计稿：padding: '6px 9px 6px 18px'）
+packages/blocks/src/category-header/index.tsx:20 // 头部与内容之间留 9（设计稿：间距层 height: 9，透明、露出渐变）
+packages/blocks/src/category-header/index.tsx:24 {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32（设计稿：height: 42, padding: '5px 9px'） */}
+packages/blocks/src/category-header/index.tsx:42 // 图标与文字间距 6（设计稿：gap: 6）
+packages/blocks/src/category-header/rules.md:7 - (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.1 共 13 行，全部一致：接手整修 A 按设计稿（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）改正 6 处偏差（搜索区上下内边距 2 → 5、图标与文字间距 2 → 6、占位字 #4D4D4D → #808080、名称与「全部」字重 400 → 500（新增组件值 `category-header.label-text`、`category-header.all-text`）、头部下留白 3 → 9），`verify-table.mjs` 0 失败（接手 T14 建表，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidenc
+packages/blocks/src/category-view/index.tsx:204 {/* 排序文字 12/14 #4D4D4D（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；设计稿没有选中态，本楼层的选中项只换品牌色 */}
+packages/blocks/src/coupon-list/coupon-list.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「优惠券列表区」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144209）。
+packages/blocks/src/faq/faq.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「常见问题」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）。
+packages/blocks/src/faq/index.tsx:30 // 绑定了 press 时它渲染成原生 <button>，内容一短就收缩到内容宽度，而设计稿常见问题是整宽的块级卡片，整宽减左右页边距
+packages/blocks/src/faq/index.tsx:32 // text-left：<button> 默认文字居中，回答文字会跟着居中，设计稿的回答文字靠左。
+packages/blocks/src/home-header/home-header.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「定位栏」（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。
+packages/blocks/src/home-header/index.tsx:16 // 接手 T8（复验收重要-8、§3 C2）：按设计稿「首页」页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329），首页头部最上方是白色图标的状态栏，随内容滚动；
+packages/blocks/src/home-header/rules.md:7 - 视觉与设计变量勘误（接手 T8，复验收重要-8、§3 C2）：原来的绿色渐变 `home-header.bg-gradient`（#00B740→#00924C）没有出处——设计稿首页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）的头图是一张图片（hero-bg.png），设计稿里没有 #00924C；对照表却标「一致」。已删除该变量（阶段 4 新增、provisional、没有其它消费者），按设计稿改为：头图与遮罩由 PrimaryTemplate `heroImage` 承接，HomeHeader 自身透明、最上方渲染浅色状态栏 `<StatusBar theme="light" />`，测试 `packages/blocks/test/browser/home-header.test.tsx:29`、`:40`；
+packages/blocks/src/home-icon-grid/rules.md:15 | 楼层顶部渐变背景 | `vars.iconGrid.blockBgGradient` | `linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%)`（`light.white` → `dark.black4`，设计稿 `src/tokens/colors.ts:24`） | 一致（接手整修 A 把组件值终点由 #FAFAFC 改为 #F5F5F5、描述改写为这一行；对照表 §3.3，计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 1」） |
+packages/blocks/src/ingredient-nutrition/ingredient-nutrition.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「配料营养」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）。
+packages/blocks/src/price-estimate/price-estimate.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「预估价明细」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144104）。
+packages/blocks/src/product-gallery/product-gallery.contract.ts:1 // 节点安全的定义数据（不含 render，不含图片导入）。参考设计稿「商品主图区」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）。
+packages/blocks/src/product-gallery/rules.md:73 | `product-main-image.dim-gradient-top` | `rgba(0,41,27,0) 69.41% → rgba(0,41,27,0.4) 84.12%` | 设计稿「商品主图区」主图压暗渐变第一层，角度 178.04°（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881） | 普查里这道渐变（1 次）只靠它覆盖 |
+packages/blocks/src/product-summary/product-summary.contract.ts:1 // 节点安全的定义数据（不含 render，不含图片导入）。参考设计稿「首屏信息区」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142904）。
+packages/blocks/src/product-summary/rules.md:44 | `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与设计稿的「点击腰封」对应 |
+packages/blocks/src/product-summary/rules.md:88 | `home-hero-info.spec-chip-text` | `13px/16px · 字重 400` | 设计稿「首屏信息区」关联规格胶囊未选中态文字（Figma AJikPirZmrpaP59L6Gqhnn 25708:142904） | 普查文字样式 13px/16px、字重 400（1 次）只靠它覆盖 |
+packages/blocks/src/profile-ad-row/index.tsx:7 // 接手 T9 新建：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的广告位还原。
+packages/blocks/src/profile-ad-row/profile-ad-row.contract.ts:5 // 接手 T9 新建：设计稿「我的」页的广告位（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）——5 个活动入口（素材图 + 文字）
+packages/blocks/src/profile-ad-row/profile-ad-row.contract.ts:39 label: '5 个活动入口（设计稿「我的」页）',
+packages/blocks/src/profile-ad-row/profile-ad-row.demos.tsx:6 // 接手 T9 新建。广告图标用占位图（真实页面用 $asset content/assets/profile/ad/ 下设计稿的 Figma 导出素材）。
+packages/blocks/src/profile-ad-row/profile-ad-row.demos.tsx:10 label: '5 个活动入口（设计稿「我的」页）',
+packages/blocks/src/profile-ad-row/rules.md:3 > 对应设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的广告位：一行 5 个活动入口（第 35–39 行导入的 Figma 导出素材，第 167–173 行的 adIcons）加两段式导航点（接手 T9 新建）。
+packages/blocks/src/profile-ad-row/rules.md:21 ## 1. 结构与排版（设计稿：Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）
+packages/blocks/src/profile-ad-row/rules.md:23 - 每项等分、纵向居中；40×40 图标容器，图片按素材原尺寸居中、不超出容器（设计稿写死每张图的显示尺寸，与素材原尺寸一致：鱼塘 svg 42×33.4 缩到 40×31.8，福利中心与邀友 png 120×120 缩到 40×40，绿卡 29.8×22，果园 36.1×39.8）；文字 12/16 主文字色。
+packages/blocks/src/profile-benefit-bar/index.tsx:7 // 接手 T9 新建：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的权益栏还原。取值全部复用已有设计变量，没有组件值。
+packages/blocks/src/profile-benefit-bar/profile-benefit-bar.contract.ts:5 // 接手 T9 新建：设计稿「我的」页的权益栏（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）是独立的白卡容器（自己的 margin 9 9 0、白底、圆角 12），
+packages/blocks/src/profile-benefit-bar/profile-benefit-bar.contract.ts:40 label: '优惠券、积分、余额（设计稿「我的」页）',
+packages/blocks/src/profile-benefit-bar/profile-benefit-bar.demos.tsx:8 label: '优惠券、积分、余额（设计稿「我的」页）',
+packages/blocks/src/profile-benefit-bar/rules.md:3 > 对应设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的权益栏。它是独立的白卡容器（自己的 margin 9 9 0、白底、圆角 12），不在会员栏里，所以单独成楼层（接手 T9 新建）。
+packages/blocks/src/profile-benefit-bar/rules.md:21 ## 1. 结构与排版（设计稿：Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）
+packages/blocks/src/profile-benefit-bar/rules.md:24 - 角标：数值右上 top −2 / right −8 的小红点（设计稿条件是优惠券数大于 0；用 `Badge` 小尺寸，`badge` 不传不显示）。设计稿「余额·充值(元)」一项写的是 `alignItems: flex-start` 加文字 `width: 100%` 居中，与另外两项的居中视觉相同，这里统一居中。
+packages/blocks/src/profile-header/assets/layers.ts:5 /** 头像右下角的性别角标：设计稿「我的」页，14×14，bottom 0、right -2，相对 48×48 头像容器（上 34/48、右 −2/48、左 36/48） */
+packages/blocks/src/profile-header/assets/member-years-badge.svg:2 <!-- 会员时长角标（过期态 = 灰色）的底图：路径与渐变逐字取自设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的内联 SVG，去掉了文字层（「18年」由楼层用 HTML 文字叠在胶囊上，年限可配置）。设计稿没有导出这张图，不是 Figma 导出资产。 -->
+packages/blocks/src/profile-header/index.tsx:19 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）还原（过期会员态）。
+packages/blocks/src/profile-header/index.tsx:56 /** 会员卡三张子卡：过期会员态的固定内容，文字与图片照设计稿原文 */
+packages/blocks/src/profile-header/profile-header.contract.ts:5 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）重做。
+packages/blocks/src/profile-header/profile-header.contract.ts:6 // 楼层边界 = 设计稿的顶部通栏 + 会员栏。设计稿只有过期会员态：原来的 memberType 开关、black-gold（黑金）与
+packages/blocks/src/profile-header/profile-header.contract.ts:7 // regular（非会员）变体、「有效绿卡」写法在设计稿里都没有，按治理项 component.profileMemberStatesWithoutSource（Q4 取 A）删除。
+packages/blocks/src/profile-header/profile-header.contract.ts:53 label: '过期绿卡会员（设计稿「我的」页）',
+packages/blocks/src/profile-header/profile-header.demos.tsx:6 // 接手 T9：只有设计稿「我的」页的过期会员态（黑金、非会员态已按 Q4 删除）。头像用占位图（真实页面用 $asset profile/profile/avatar.png）。
+packages/blocks/src/profile-header/profile-header.demos.tsx:10 label: '过期绿卡会员（设计稿「我的」页）',
+packages/blocks/src/profile-header/rules.md:3 > 对应设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的顶部通栏与会员栏（过期会员态）。
+packages/blocks/src/profile-header/rules.md:8 - (a) API：符合。参数 `nickname`、`avatar`、`memberYears`、`phone`、`badge`（Badge 数据形状，CONVENTIONS §7）、`memberStatus`、`memberActionText`、`memberBubbleText`；事件 `avatarPress`（`{ nickname }`）、`settingsPress`、`notificationPress`、`memberCardPress`（后三个无载荷）。原来的 `memberType` 开关、`memberTitle`/`memberExpire` 与 black-gold（黑金）、regular（非会员）变体在设计稿里没有来源，按治理项 `component.profileMemberStatesWithoutSource`（Q4 取 A，设计负责人授权按推荐执行
+packages/blocks/src/profile-header/rules.md:9 - (b) 视觉证据：按设计稿逐项还原，计算样式与契约断言 `packages/blocks/test/browser/profile-blocks.test.tsx:52` 起 9 条（契约只剩过期会员态、顶栏渐变区 290、头像 48、昵称 18/22、会员年限角标、设置与通知 22×22 与角标、会员卡 180、「立即开通」渐变按钮、三张子卡），每条用例名写出处；设计变量 `profile-header.*` 26 个，描述都写设计稿 `src/…:行`（`packages/tokens/test/provenance.test.ts` 守着）。逐项对照见历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.6 共 18 行（一致 18、偏差 0），`verify-table.mjs` 0 失败、不能自动
+packages/blocks/src/profile-header/rules.md:19 - 会员卡只有设计稿的过期会员态，不要用文案拼出「黑金」「有效绿卡」等没有设计来源的会员态。
+packages/blocks/src/profile-header/rules.md:21 ## 1. 结构与排版（设计稿：Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）
+packages/blocks/src/profile-header/rules.md:26 - 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满。设计稿用卡片 `overflow: hidden` 裁圆角，这里把圆角做在底图上（「立即开通」44px 纵向热区上沿要伸出卡片 2px，卡片裁切会把它裁掉，CONVENTIONS §8.4），视觉相同。
+packages/blocks/src/profile-order-belt/index.tsx:7 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏还原。
+packages/blocks/src/profile-order-belt/profile-order-belt.contract.ts:5 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏重做——5 个订单入口用设计稿的 Figma 导出素材图，
+packages/blocks/src/profile-order-belt/profile-order-belt.contract.ts:6 // 不再用通用图标（复验收 §3 C3、P3-R19）；设计稿没有「我的订单 / 全部订单」标题行，第 5 项「我的订单」就是全部订单入口；
+packages/blocks/src/profile-order-belt/profile-order-belt.demos.tsx:6 // 接手 T9：入口图标用占位图（真实页面用 $asset content/assets/profile/order/ 下设计稿的 Figma 导出素材）。
+packages/blocks/src/profile-order-belt/profile-order-belt.demos.tsx:19 label: '带角标与跟踪卡（设计稿「我的」页）',
+packages/blocks/src/profile-order-belt/rules.md:3 > 对应设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏：5 个订单入口（第 28–32 行导入的 Figma 导出素材，第 142–148 行的「订单类型」）与订单跟踪卡。
+packages/blocks/src/profile-order-belt/rules.md:8 - (a) API：符合。参数 `items[]`：`{ key, label, image, badge? }`（`image` 在页面里用 `$asset`，原来的 `icon: IconName` 改为素材图，复验收 §3 C3、P3-R19；`badge` 是 Badge 数据形状，CONVENTIONS §7）、`tracking?`：`{ image, status, text }`；事件 `orderStatusPress`（`{ key, label }`）、`trackingPress`（无载荷）。设计稿没有「我的订单 / 全部订单」标题行，原来的 `title`、`allOrdersText` 参数与 `allOrdersPress` 事件删除，第 5 个入口「我的订单」就是全部订单入口（接手 T9，提交 `435a2af`）；
+packages/blocks/src/profile-order-belt/rules.md:21 ## 1. 结构与排版（设计稿：Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）
+packages/blocks/src/profile-order-belt/rules.md:23 - 每个入口等分、纵向居中；40×40 图标容器，图片按素材原尺寸居中、不超出容器（设计稿每张图的显示尺寸与素材原尺寸一致，只有「待发货」设计稿把 24×24 的素材缩到 21.5×21.5、「售后/退款」把 25×24 显示成 24.5×24，这里按素材原尺寸显示，差 2.5px / 0.5px）；文字 12/16 主文字色。
+packages/blocks/src/profile-service-grid/index.tsx:7 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的服务栏还原。
+packages/blocks/src/profile-service-grid/profile-service-grid.contract.ts:5 // 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的服务栏重做——每行 5 项、两行，图标用设计稿的 Figma 导出素材图，
+packages/blocks/src/profile-service-grid/profile-service-grid.contract.ts:6 // 不再用通用图标（复验收 §3 C3、P3-R19）；设计稿没有「常用工具」标题。
+packages/blocks/src/profile-service-grid/profile-service-grid.contract.ts:52 label: '两行 10 项（设计稿「我的」页）',
+packages/blocks/src/profile-service-grid/profile-service-grid.demos.tsx:6 // 接手 T9：服务图标用占位图（真实页面用 $asset content/assets/profile/service/ 下设计稿的 Figma 导出素材）。
+packages/blocks/src/profile-service-grid/profile-service-grid.demos.tsx:23 label: '两行 10 项（设计稿「我的」页）',
+packages/blocks/src/profile-service-grid/rules.md:3 > 对应设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的服务栏：每行 5 个服务入口，两行 10 项（第 41–50 行导入的 Figma 导出素材，第 150–164 行的 svcRows）。
+packages/blocks/src/profile-service-grid/rules.md:21 ## 1. 结构与排版（设计稿：Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）
+packages/blocks/src/profile-service-grid/rules.md:23 - 每项纵向居中；40×40 图标容器，图片按素材原尺寸居中（设计稿写死的显示尺寸与素材原尺寸一致，如收货地址 17.5×20.5、微信公众号 20.9×19.1）；文字 12/16 主文字色、宽 71、居中。
+packages/blocks/src/promo-activities/promo-activities.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「优惠活动」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144137）。
+packages/blocks/src/promo-activities/rules.md:77 | `promo-activities.item-text` | `13px/18px · 字重 400` | 设计稿「优惠活动」楼层单条活动文案（Figma AJikPirZmrpaP59L6Gqhnn 25708:144137） | 普查文字样式 13px/18px、字重 400（1 次）只靠它覆盖 |
+packages/blocks/src/promo-bar/promo-bar.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「促销栏」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142974）。
+packages/blocks/src/promo-bar/rules.md:85 - **不新增一档 `size`，理由是 Figma 溯源性，不是"加了会破坏基准图"**：设计稿 `标签/rules.md:33-40`
+packages/blocks/src/quality-traceability/assets/layers.ts:2 // 像素与内层 inset 来自设计稿「品控溯源」的盾牌（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。先把「外框 + 内层 inset」折成
+packages/blocks/src/quality-traceability/index.tsx:46 // 绑定了 press 时它渲染成原生 <button>，收缩到内容宽度，而设计稿品控溯源是整宽的块级卡片，整宽减左右页边距
+packages/blocks/src/quality-traceability/index.tsx:48 // text-left：<button> 默认文字居中；设计稿里标题紧跟盾牌靠左。
+packages/blocks/src/quality-traceability/quality-traceability.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「品控溯源」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。
+packages/blocks/src/service-bar/service-bar.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「服务栏」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143012）。
+packages/blocks/src/soul-recipe/index.tsx:39 // 设计稿的菜谱卡是块级卡片，菜谱名靠左
+packages/blocks/src/soul-recipe/rules.md:55 | 食材图描边 | 手写 0.6px 及近似 token `accentGold.hover` | `vars.soulRecipe.imageBorderWidth` + `vars.soulRecipe.imageStroke`（精确值 #FFEAD3） | 精确还原设计稿描边色 |
+packages/blocks/src/soul-recipe/rules.md:56 | 芯片颜色 | 近似色 `accentOrange.opacity30` / `accentGold.brown1` | `vars.soulRecipe.chipBg`（#FFDBB4） + `vars.soulRecipe.chipLabelText`（#763900） | 精确还原设计稿芯片颜色 |
+packages/blocks/src/soul-recipe/rules.md:57 | 封面文字 | `fontSize: 24, fontWeight: 600`，字族 `zihunbudingti` | `vars.soulRecipe.coverText`（24/28/600，接手整修 A 新增组件值）+ 基础字族 | 字号、字重一致（接手整修 A 由 500 改为 600）；**字族未还原**：`zihunbudingti`（字魂布丁体注释「无该字体时回退系统字体」）在设计稿与本仓库都没有字体文件，按约束不引入新字体，沿用基础字族——对照表 §3.10 保留这一条偏差，待设计负责人认可 |
+packages/blocks/src/soul-recipe/rules.md:58 | 引语颜色 | 近似色 `accentGoldMember.gold4` | `vars.soulRecipe.descriptionText`（#FFF4CB） | 精确还原设计稿文字色 |
+packages/blocks/src/soul-recipe/soul-recipe.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「灵魂菜谱」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）。
+packages/blocks/src/templates/primary/index.tsx:51 // 设计稿默认布局是 **5 个 tab**，中间那个是 AI 广告位（`displayType: '全图片'`）：
+packages/blocks/src/templates/primary/index.tsx:52 // `['首页', '分类', '吃什么', '购物车', '我的']`（设计稿「底部导航」
+packages/blocks/src/templates/primary/primary.contract.ts:43 + '随内容滚动、位于所有楼层之下（设计稿首页）。不传不渲染。接手 T8 新增',
+packages/blocks/src/templates/primary/rules.md:6 - (a) API：符合。购物车角标参数叫 `badge`、用 Badge 的数据形状（`primary.contract.ts:22`；接手 T4 按 CONVENTIONS §7 由 `cartBadge: number | string` 改过来，照 SecondaryTemplate；4 个一级页的 page.json 改为 `"badge": { "count": { "$var": "cartCount" } }`，提交 `eb98340`）。事件 `tabChange`（`{ key, page }`；整体评审 I-1 加 `page`：Tab 标识对应的页面，home/category/cart/profile 用页面 id、AI 位写中文页名「吃什么」，映射在 `index.tsx` 的 `TAB_PAGES`；点当前已选中的 Tab 不发事件）符合；接手 T8 新增可选
+packages/blocks/src/templates/primary/rules.md:29 - 首页头图：设计稿首页（hero-bg.png，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。设计稿是把头图压在内容下面，这里改用「头图层在前、内容用 `relative` 包住」的绘制顺序，效果相同、不需要负 z-index（接手 T8）。
+packages/blocks/src/templates/secondary/rules.md:4 注册表键与 `data-ddmc-template` 取值均为 `secondary`。参考设计稿
+packages/blocks/src/templates/secondary/rules.md:11 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；设计稿对应「二级页」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142893）。接手 T12 的渐变页头按 Figma `AJikPirZmrpaP59L6Gqhnn` 提单页帧 `25720:188895` 还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:45` 起 2 条（背景层 196 高、渐变、在内容区里随内容滚动；标题 18/22/600 白、返回箭头白、内容从标题栏下方开始），组件值 2 个 `secondary-template.*`（`packages/tokens/test/provenance.test.
+packages/blocks/src/templates/secondary/secondary.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「二级页」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142893）。
+packages/blocks/src/templates/sheet/rules.md:4 `data-ddmc-template` 取值均为 `sheet`。参考设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。
+packages/blocks/src/templates/sheet/rules.md:10 - (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；视觉由 ui 的 Sheet 负责（Sheet 也是 draft）；设计稿对应「半屏面板」；
+packages/blocks/src/templates/sheet/sheet.contract.ts:1 // 节点安全的定义数据（不含 render）。参考设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。
+packages/blocks/test/browser/blocks.test.tsx:223 // 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——设计稿品控溯源是块级卡片
+packages/blocks/test/browser/blocks.test.tsx:226 // 接手 T2 修复轮 1（评审 I-1）：Faq 是最后一个把页面边距写在 OptionalPressable 上的楼层（设计稿常见问题同样是块级
+packages/blocks/test/browser/blocks.test.tsx:276 // 文字继承（Tailwind 4 的 preflight 不重置 text-align）——Faq 的回答、SoulRecipe 的菜谱名因此居中。设计稿这三张卡都是块级
+packages/blocks/test/browser/event-payloads.test.tsx:102 // ProfileHeader（变体 default：设计稿「我的」页过期会员态，接手 T9 重做；黑金卡、非会员态已按 Q4 删除）
+packages/blocks/test/browser/home-header.test.tsx:2 // 按设计稿首页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）还原首页头部——
+packages/blocks/test/browser/home-header.test.tsx:28 describe('HomeHeader：自带浅色状态栏、自身透明（设计稿首页）', () => {
+packages/blocks/test/browser/home-header.test.tsx:56 describe('PrimaryTemplate heroImage：首页头图与遮罩（设计稿首页）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:2 // 设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156，过期会员态）还原后的计算样式断言。
+packages/blocks/test/browser/profile-blocks.test.tsx:3 // 楼层边界按设计稿的容器边界：ProfileHeader = 顶部通栏 + 会员栏；ProfileBenefitBar = 权益栏（独立容器）；
+packages/blocks/test/browser/profile-blocks.test.tsx:5 // 取值一律按设计稿原文写成计算样式（rgb/px），不经设计变量换算——这样变量登记错了也会被发现。
+packages/blocks/test/browser/profile-blocks.test.tsx:52 describe('ProfileHeader：顶部通栏 + 会员栏（设计稿「我的」页，过期会员态）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:53 it('只有设计稿的过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:153 describe('ProfileBenefitBar：权益栏（设计稿「我的」页，独立容器）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:182 describe('ProfileOrderBelt：订单栏（设计稿「我的」页）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:232 describe('ProfileAdRow：广告位（设计稿「我的」页）', () => {
+packages/blocks/test/browser/profile-blocks.test.tsx:269 describe('ProfileServiceGrid：服务栏（设计稿「我的」页）', () => {
+packages/blocks/test/browser/restore.test.tsx:1 // 接手整修 A（T15b，T14 报告「五、建议修复」第 1–7 条，主会话裁定按设计稿还原）：计算样式断言。
+packages/blocks/test/browser/restore.test.tsx:47 describe('建议修复 1：HomeIconGrid 楼层背景渐变按设计稿金刚位区（light.white → dark.black4 #F5F5F5）', () => {
+packages/blocks/test/browser/restore.test.tsx:58 describe('建议修复 2：QualityTraceability 步骤文案按设计稿品控溯源（12/16 dark.black70）', () => {
+packages/blocks/test/browser/restore.test.tsx:69 describe('建议修复 3：SoulRecipe 封面艺术字按设计稿灵魂菜谱（24 / 600 / 白）', () => {
+packages/blocks/test/browser/restore.test.tsx:80 describe('建议修复 4：CategoryHeader 按设计稿分类页', () => {
+packages/blocks/test/browser/restore.test.tsx:125 describe('建议修复 5：CategoryView 按设计稿分类页', () => {
+packages/blocks/test/browser/restore.test.tsx:234 describe('建议修复 6：购物车三楼层按设计稿购物车页', () => {
+packages/page/src/ai/generator.ts:389 // 接手 T9：与真实「我的」页同样的楼层顺序（设计稿「我的」页的容器顺序：头部 → 权益栏 → 订单栏 → 广告位 → 服务栏）
+packages/page/test/browser/cart-page.test.tsx:5 // mock（content/mocks/cart.json，标题与图片按设计稿购物车页对上）：
+packages/page/test/browser/home-page.test.tsx:4 // （primary-template.hero-height，设计稿首页头图高 290）。
+packages/page/test/browser/home-page.test.tsx:9 it('头图 img 存在，src 解析自 $asset home/hero-bg.png，已解码，计算高度 290px（设计稿首页）', async () => {
+packages/page/test/browser/profile-page.test.tsx:1 // 接手 T9（复验收 §3 C3：「我的」页用通用图标、图不对题；计划 Task 9 Step 3）：真实「我的」页（content/pages/profile）按设计稿
+packages/page/test/browser/profile-page.test.tsx:4 //   2. 订单、广告、服务的图标都是设计稿的 Figma 导出素材（$asset，content/assets/profile/…），真的解码出来了，而且按素材原尺寸显示、
+packages/page/test/browser/profile-page.test.tsx:5 //      不超出 40×40 容器：收货地址 17.5×20.5（设计稿显示尺寸，素材 svg 也是这个尺寸）、福利中心 png 120×120 缩到 40×40；
+packages/page/test/browser/profile-page.test.tsx:7 //   4. 状态「订单入口无角标」（设计稿的角标条件）真的去掉了「待发货」的 5。
+packages/page/test/browser/profile-page.test.tsx:23 describe('真实「我的」页（content/pages/profile）：按设计稿「我的」页还原', () => {
+packages/page/test/browser/profile-page.test.tsx:24 it('楼层顺序：头部 → 权益栏 → 订单栏 → 广告位 → 服务栏（设计稿的容器顺序）', async () => {
+packages/tokens/src/app/viewer.json:12 "$description": "单文件导出查看器的对照屏宽：查看器提供 375/390 两档；参考机型改为 390（D-7）后保留 375 一档，供与按 375 宽绘制的设计稿对照"
+packages/tokens/src/semantic/layout.json:12 "$description": "参考机型屏宽 390（设计负责人 2026-09-30 决定 D-7，原为 375）。出处：Figma DDMC APP UI Kits（AJikPirZmrpaP59L6Gqhnn）帧 25720:188895「提单页」与 25708:175995「订单详情_配送中」均为 390×844。不少组件示例按 375 宽绘制，与按 375 宽的设计稿做像素对照时要注明屏宽差异。取值由设计负责人的决定 D-7 确定，不再是暂定值（接手 T3 去掉 provisional，治理项 rules.referenceDevice）"
+packages/ui/CONVENTIONS.md:369 一组绝对定位、按 `inset` 叠放的纯装饰 `<img>`（按设计稿「底部导航」Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561 的分层写法）
+packages/ui/src/button/rules.md:66 设计稿里，`Primary` 按下时渐变加深、`Secondary` 按下时浅绿底，对应 Figma `状态=Clicked`。这两个按下态的取值在现有设计变量里都没有对应（分别需要一个更深的渐变、一个 9% 透明度的绿色浅底），且任务的测试要求（点击触发 `onPress`、禁用不触发、截图基准）都不依赖按下态视觉。本阶段先不迁移，避免为一个未测试的视觉细节新增多个组件值；如后续页面明确需要，再补充 `button.gradient-pressed` 等组件值。
+packages/ui/src/button/rules.md:117 `Button` 自己的直接测试。**升级为 stable 需要**：(1) 补一份 `Button` 与设计稿「按钮」（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16216）的属性级
+packages/ui/src/cart-button/CartButton.tsx:38 // 设计稿这两档的图标分别是 14px/11px，都不在这个枚举里；改用最接近的可用尺寸 12px
+packages/ui/src/cart-button/CartButton.tsx:39 // 近似（残留偏差见 rules.md「与设计稿的差异」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
+packages/ui/src/cart-button/rules.md:50 Figma variant「尺寸」直接用 `26px`/`22px`/`18px` 作为取值。这类字符串整体就是一个 CSS 长度字面量，会被 `pnpm lint:tokens` 的 `TL_LENGTH` 规则拦下（"禁止写死尺寸或数值"，扫描不区分这是真正的样式值还是一个刚好长得像长度的枚举标签）。按 `Button` 的 `size`（`xlarge`/`large`/`medium`/`small`，同样是把 Figma 变体名改写成抽象英文标识符，不是照抄字面量）的既有约定，这里改用 `large`/`medium`/`small`——变体本身（三个物理尺寸）完全跟随设计稿，只是标识符改写为不触发写死数值检查、也更符合代码习惯的形式。
+packages/ui/src/cell/rules.md:53 onChange={onSwitchChange} aria-label={title} />`。设计稿的「开关」分支固定用
+packages/ui/src/cell/rules.md:59 "预留给 Cell 的原子"（其 rules.md「组 API 决策」早就点名 Cell 是它的第一个真实消费方）。设计稿
+packages/ui/src/cell/rules.md:66 - 设计稿同一组件里的「活动条」（购物车/结算页满减提示条）视觉结构与 `GroupedRow`
+packages/ui/src/dialog/Dialog.tsx:50 * 操作按钮。渲染规则（设计稿「actions 布局」）：
+packages/ui/src/dialog/Dialog.tsx:74 // primary/danger 用 dialog.button-text-strong（字重·半粗 600，对应设计稿
+packages/ui/src/dialog/Dialog.tsx:76 // （字重·常规 400，dark.black90）。颜色分别复用与设计稿数值精确相等
+packages/ui/src/dialog/Dialog.tsx:99 // 设计稿每个按钮都有一条自己的顶部分隔线（无论按钮在
+packages/ui/src/dialog/Dialog.tsx:100 // 哪种布局的哪个位置），border-t 只给出默认宽度，这里覆盖成设计稿的 0.5px 描边。
+packages/ui/src/dialog/rules.md:100 （`{mass:1.2, tension:200, friction:25, clamp:true}`）。设计稿的弹窗没有任何入场/退场动画——
+packages/ui/src/dialog/rules.md:102 `CenterPopup` 反而要么接受一个设计稿没有的动效，要么再想办法关掉 antd 内置的这个
+packages/ui/src/dialog/rules.md:182 设计稿里"文字区"和"输入框"两处宽度都是 272。272 = 卡片宽度
+packages/ui/src/frenzy-price-tag/FrenzyPriceTag.tsx:21 * chevron 造型（左尖角指向价格区），不是 `<Icon>` 图标——设计稿里它本身就是一个裁切出来的色块，没有
+packages/ui/src/frenzy-price-tag/rules.md:35 上直接切出这个形状，没有任何内联 SVG 或图标资产。P3-R10/P3-R12（裸图标族改造）只适用于"设计稿是
+packages/ui/src/icon/rules.md:101 视觉尚未整体与设计稿逐项核对：207 个图标里，绝大多数是阶段 1 批量导入的 SVG（没有逐个
+packages/ui/src/image-viewer/rules.md:3 > 没有全屏看图的设计稿可比对——首页 Banner（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）、商品主图区（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）都只是
+packages/ui/src/image-viewer/rules.md:5 > 视觉证据表，关闭按钮/遮罩不透明度等取值是本组件新写的最小可用样式，不是从设计稿量出来的。
+packages/ui/src/input/rules.md:3 > 设计稿没有现成的 Input 组件，本组件的视觉是"参考"而不是"搬运"：
+packages/ui/src/input/rules.md:55 - **背景/圆角有设计依据（不是「备注」屏，来自「弹窗」的输入类结构）**：`.superpowers/material/2026-09-23-figma-dumps/fig.xml` 是 `get_metadata` 的结构性导出，只有位置/尺寸，确实不含填充色/圆角/描边（工具本身的能力边界，见工具说明"只包含 node IDs、layer types、names、positions and sizes"）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录（尝试过 Figma 桌面应用连接，`get_metadata`/`get_design_context` 均返回"active tab 不是设计文件"，见 task-13a-report.md）。但「弹窗」设计稿（Figma An7YbG0EWIpL2ha3r1Wd0B 
+packages/ui/src/keyboard/Keyboard.tsx:23 // 按键数据：按设计稿「键盘」（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）逐字符原样保留。
+packages/ui/src/keyboard/Keyboard.tsx:35 * （`items-end pb-6`，设计稿小写字母底对齐、下内边距 6，6px 复用既有
+packages/ui/src/keyboard/Keyboard.tsx:81 * 底部内置 `<HomeIndicator mode="light">`（对应设计稿键盘底部的黑色横条，
+packages/ui/src/keyboard/keyboard.contract.ts:1 // 视觉源：Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583。设计稿没有可导出的资产文件，
+packages/ui/src/keyboard/rules.md:47 设计稿「键盘」没有可导出的图片资产——全部图形（Shift 箭头、删除、表情、听写四个图标）都是
+packages/ui/src/keyboard/rules.md:59 | Shift（上箭头/房子形状） | fix round 1（P3-R22 裁决）：**新增** `Shift`（描边，小写/未激活）与 `Shift filled`（实心，大写/激活）两个图标（`src/icon/svg/Shift/`、`src/icon/svg/Shift filled/`，各 4 个尺寸），替换早期版本复用的 `TriangleUp` | 直接从设计稿的 Shift 图形（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583，`viewBox 19×16`，`d="M9.5 0.5L18.5 9.5H13.5V15.5H5.5V9.5H0.5L9.5 0.5Z"`）derive：选 24 作为设计几何原样落地的基准尺寸——19×16 的框居中放进 24×24（水平留 2.5px、垂直留 4px 等宽边），描边宽度直接取设计稿的 1.4px；
+packages/ui/src/keyboard/rules.md:60 | 删除（气泡+叉号） | fix round 1（与 Shift 同批修复，同一套推导方法）：**新增** `Backspace` 图标（`src/icon/svg/Backspace/`，4 个尺寸），替换早期版本复用的 `Close` | 直接从设计稿的删除图形（`viewBox 24×17`：气泡 `d="M8.5 1H23V16H8.5L1 8.5L8.5 1Z"` 描边 1.3px + 内部叉号 `d="M12 5.5L18.5 11.5M18.5 5.5L12 11.5"` 描边 1.5px）derive：原始宽度已经是 24（与图标尺寸阶梯天然吻合），选 24 作为基准，把 17 高的框在 24×24 里居中（垂直各留 3.5px），两条路径的描边宽度都直接取设计原值（1.3/1.5）；12/16/32 三档整体等比缩放（0.5/0.667/1.333） |
+packages/ui/src/keyboard/rules.md:61 | 表情（笑脸） | **新增** `Emoji` 图标（`src/icon/svg/Emoji/`，4 个尺寸） | 图标库里没有任何笑脸/表情类图形；这是唯一真正需要新画的图形。路径数据从设计稿的表情图形（`viewBox 27×27`：圆 `cx=13.5,cy=13.5,r=12`+两个眼睛圆点+一段微笑弧线）按目标尺寸/27 的比例等比缩放到 12/16/24/32 四档（缩放系数 0.4444/0.5926/0.8889/1.1852，与图标库里 `Microphone`/`circle-Close` 等既有图标"每个尺寸单独等比缩放坐标"的做法一致，不是简单换外框尺寸）；描边宽度沿用库内惯例（12/16 省略走默认值 1，24 用 1.5，32 用 1.75，与 `Microphone` 一致） |
+packages/ui/src/keyboard/rules.md:68 `get_metadata`/设计稿能给出精确数值的地方直接登记为组件值（`packages/tokens/src/component/keyboard.json`），citations 见该文件每个字段的 `$description`：
+packages/ui/src/layered-image.tsx:2 // TabBar（tab 图标精确复刻资产、AI 广告位文字层）与 LocationBar（福利中心装饰图形）都照抄设计稿
+packages/ui/src/location-bar/LocationBar.tsx:46 * 反白（`text-inverse`/`icon-inverse`）。对应设计稿组件「定位」（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743），不是楼层「定位栏」
+packages/ui/src/location-bar/LocationBar.tsx:51 * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形在设计稿里本身没有点击行为（`aria-hidden`，
+packages/ui/src/location-bar/LocationBar.tsx:86 {/* fix round 1（P3-R19）：福利中心图形改为设计稿原始三层资产（outer1 渐变底 → outer2 白色
+packages/ui/src/location-bar/assets/layers.ts:5 // 设计稿这三层原本是像素绝对定位（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743），按控制方裁决换算成"像素 ÷ 24 × 100"，
+packages/ui/src/location-bar/location-bar.contract.ts:10 summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应设计稿组件「定位」，不是楼层「定位栏」）',
+packages/ui/src/location-bar/rules.md:3 > 视觉源：Figma AJikPirZmrpaP59L6Gqhnn 22716:7743。**注意消歧义**：对应的是设计稿组件「定位」，
+packages/ui/src/location-bar/rules.md:43 - **站点胶囊**：只是地址按钮内部的一个装饰性文字块（半透明底色 + 文字），设计稿里它和地址文字、下拉
+packages/ui/src/location-bar/rules.md:46 设计稿里不成立，因此没有给它单独的 `onSiteClick` 之类的 API。
+packages/ui/src/location-bar/rules.md:48 - **福利中心装饰图形**（右侧带渐变底的圆形图标）：设计稿里这个元素是纯装饰，从未有过点击行为，本组件的契约里也没有为它设计任何回调——它不是"回调恰好没传"的
+packages/ui/src/location-bar/rules.md:72 ## 决策：福利中心图形——设计稿原始三层资产（fix round 1，P3-R19 更正）
+packages/ui/src/location-bar/rules.md:85 设计稿的像素值（24×24 容器，见 `location-bar/assets/layers.ts` 的换算注释），不再用
+packages/ui/src/location-bar/rules.md:141 - **结论**：两组轮廓在放大对比下是同一个图形概念、同一套相对比例，差异只来自"设计稿单色填充资产"与
+packages/ui/src/location-bar/rules.md:144 - **地图钉尺寸偏差**：设计稿是 15×15，`<Icon>` 只有 12/16/24/32 四档，15 介于
+packages/ui/src/location-bar/rules.md:145 12 和 16 之间但更接近 16——取 `size={16}`，比设计稿大 1px（16 vs 15，偏大方向，约 +6.7%），不是往小
+packages/ui/src/location-bar/rules.md:150 设计稿整条组件高度固定 24px，远低于 44px 触控标准。地址区域的可点击宽度已经
+packages/ui/src/menu/Menu.tsx:77 // 设计稿：只有第一项没有分隔线，其余每项顶部都有一条 0.5px 分隔线
+packages/ui/src/menu/Menu.tsx:117 * （与 Sheet/Toast/Dialog 一致）。与 `弹窗`/`Dialog` 的关键区别（设计稿说明）：深色半透明、
+packages/ui/src/nav-bar/rules.md:47 - **不再用自定义像素定位还原图标**：设计稿里每个图标是手工定位在 24×24 容器内的局部 SVG 切片；新实现统一改用 `<Icon>`（`Left 2`=返回、`Close`=关闭、`Share`=分享、`Cart`=购物车），图标自身已经是居中、自适应尺寸的 24×24 元素，不需要再手工定位。
+packages/ui/src/notice-bar/NoticeBar.tsx:42 // 设计稿「NoticeBar」（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）按深色/重要两个条件分支取色，
+packages/ui/src/notice-bar/rules.md:22 - 「倒计时」需要一个实时刷新的倒计时数字，与 task-9-rulings.md 裁决 1「静态展示...不做设计稿没有的
+packages/ui/src/notice-bar/rules.md:58 30px 圆形，其余 18px（设计稿「绿卡」「红包」两种放大到 30，本任务只剩 `green-card` 一种
+packages/ui/src/notice-bar/rules.md:81 **没有做成整条可点**：设计稿只有 CTA 按钮和关闭图标各自可点，
+packages/ui/src/notice-bar/rules.md:82 没有把整条外层做成可点击——本组件跟随设计稿，容器本身不是 `Pressable`，也不可聚焦
+packages/ui/src/notification/Notification.tsx:33 // 设计稿「Notification」（Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108）：importance="default" 且
+packages/ui/src/notification/Notification.tsx:34 // leading="tag" 时背景改为纯白、不带模糊，是设计稿自己的特例（`左侧 === '标签' ?
+packages/ui/src/price-text-tag/rules.md:42 设计稿的粉底色是 `#FFEFEF`（Figma 专属值，与色板无精确对应）。实测这个值与语义值
+packages/ui/src/product-image-tag/rules.md:3 视觉来源：设计稿组件「商品图标签-单」（没有可对上的 Figma 节点 id）。
+packages/ui/src/quantity-control/rules.md:50 裁决 1 给了两种 WAI-ARIA 模式二选一：数字做成可编辑的 `role="spinbutton"`（配合上下方向键），或者数字只是展示文本、+/- 按钮本身是键盘焦点目标。设计稿里数量是纯展示文本，不是输入框，从未支持过输入/编辑；因此这里选第二种模式：数字是不可交互的纯文本（不聚焦、没有 `role`），加减号是两个 `Pressable`（原生 `<button>`），Enter/Space 原生可用，无障碍名称默认「减少」「增加」（传 `itemLabel` 后带上下文，CONVENTIONS.md §5）；数量变化时通过 `aria-live="polite"`（+`aria-atomic="true"`）让屏幕阅读器读出新值，不需要额外的 `aria-valuenow` 之类的 spinbutton 属性。已在浏览器测试里覆盖点击、Enter/Space、两侧边界 `ar
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:1 // 视觉源：设计稿组件「分段筛选器」（Segmented Control）。没有可对上的 Figma 节点号，契约按
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:18 * 并显示方向箭头（设计稿：可排序项才显示箭头）；
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:40 /** 设计稿的排序循环：
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:53 /** 方向箭头（设计稿的排序箭头）：两个可独立换色的三角形图标堆叠。
+packages/ui/src/segmented-filter/SegmentedFilter.tsx:123 // 设计稿：选中且 sortable 且 order 为默认时，上下箭头都是绿色
+packages/ui/src/segmented-filter/rules.md:3 > 视觉源：设计稿组件「分段筛选器」（只有组件名，没有可对上的 Figma 节点号，契约
+packages/ui/src/segmented-filter/rules.md:71 设计稿的排序箭头是两个可以独立换色的三角形（`upColor`/`downColor`
+packages/ui/src/segmented-filter/rules.md:90 容易看漏的一个细节（设计稿）：
+packages/ui/src/select-button/SelectButton.tsx:12 /** 选项文案（设计稿的选择按钮本身不带文字，见 rules.md「组 API 决策」，标签文案由本组件补齐） */
+packages/ui/src/select-button/SelectButtonOption.tsx:79 {/* 「Checks」是裸对勾图标（P3-R12），几何取自设计稿的对勾路径，按 12px
+packages/ui/src/select-button/rules.md:20 1. **看设计稿怎么用这个组件。** 设计稿的「选择按钮」只是一个 24×24px 的裸圆点，不带任何文字/
+packages/ui/src/select-button/rules.md:78 图形，不是 `选择按钮`/`SelectButton` 本身的一个尺寸变体——设计稿的「选择按钮」固定
+packages/ui/src/select-button/rules.md:99 新增的数据字段，设计稿的裸圆点本身不带任何文字（见上面「组 API 决策」）；`subtitle`/`tag` 用于
+packages/ui/src/select-button/rules.md:100 演示裁决 4 要求的"带副标题/标签"变体（如地址的详细门牌号、配送时段的"最快"标签），不是设计稿
+packages/ui/src/select-button/rules.md:127 设计稿用 SVG 圆画圆点+描边，选中态叠加一段对勾路径。圆点/描边/实心填充都是**真正的正圆**（SVG `circle`，没有"圆角"这个
+packages/ui/src/select-button/rules.md:137 设计稿的对勾是一段裸路径（`M2 7.5L5 11L9 3`，无外框），叠在圆点自己画的
+packages/ui/src/sheet/Sheet.tsx:43 * 视觉（标题行高度、圆角、遮罩颜色）按设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）；
+packages/ui/src/sheet/rules.md:3 封装 antd-mobile `Popup`（`position="bottom"`）。参考：设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）、
+packages/ui/src/sheet/rules.md:143 `Sheet` vs 设计稿「半屏面板」/「弹窗」的属性级对照表
+packages/ui/src/status-bar/StatusBar.tsx:16 // 内部坐标均为 SVG 无单位数值，1:1 保留自设计稿。
+packages/ui/src/stepper/Stepper.tsx:178 * 禁用，见 rules.md）。设计稿只给出四种状态，没有内置 value/min/max（见 rules.md），
+packages/ui/src/stepper/rules.md:37 - **`min`**：默认 `1`。设计稿只给出四种状态，没有内置最小值。这里补上真正的钳制语义，`min` 默认取跟 `QuantityControl` 一致的 `1`（大多数「数量」场景不允许到 0）。
+packages/ui/src/stepper/rules.md:51 裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。设计稿无论大/小类型，数量都是纯展示文本，从未支持输入。选第二种模式，做法与 `QuantityControl` 完全一致：数字不可交互，加减号是 `Pressable`，无障碍名称默认「减少」「增加」（传 `itemLabel` 后变成"减少{itemLabel}数量"/"增加{itemLabel}数量"，CONVENTIONS.md §5），数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
+packages/ui/src/stepper/rules.md:63 设计稿的减号/加号图标都是裸线条（一根横杠、一个十字），没有外框——大档按钮本身透明无边框，小档的边框属于外层分段格，不属于图标：两档的减号、加号四条路径画出来的都只是线条本身，没有任何外框/圆环（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427）。图标库里裸十字有现成的 `Pluses`；裸横杠原本没有对应资产，只有 `Minus`（自带圆角方框 + 横杠）和 `circle-Minus`（自带圆环 + 横杠），两个都会在减号上多画一圈设计稿没有的外框。
+packages/ui/src/stepper/rules.md:67 `QuantityControl` 的减号继续用 `circle-Minus`，不受这次改动影响：它的圆环是有意保留的，对应设计稿减号本身就有的绿色描边（见 `quantity-control/rules.md`「决策」），不是这里说的"多余外框"问题。
+packages/ui/src/stepper/rules.md:71 设计稿的三格分段里，中间数字格标注的宽 24 和左右两格一样，但同时有上下 2、左右 10 的内边距——按 content-box 理解，宽 24 只是内容区宽度，加上内边距后总宽度远超 24px（否则 2 位数常在 24px 里放不下）。这依赖盒模型细节，不是一个可以直接照抄的数值。本仓库（Tailwind preflight 全局 `box-sizing:border-box`）下如果照搬 `width:24` + `padding:'2px 10px'`，内容区反而会被压缩到 4px，数字会被截断。这里选择不给中间格设固定宽度，只保留 `px-10 py-2` 内边距，宽度随展示的数字位数自然撑开——复刻的是「两位数也能放得下、内边距 10px」这个视觉结果，不是恰好依赖 content-box 撑开的实现细节。
+packages/ui/src/swiper/rules.md:122 轮播的指示器取值没有直接的设计依据——设计稿没有真正的图片轮播，指示器的颜色与尺寸取自最接近的同类证据（关联推荐的分页点、商品主图区的浅色叠层色阶），属于有理由的推断而不是直接测量（见 task-13b-report.md 第 6 节与 rules.md「决策」）。task-14-rulings.md 裁决 5 明确把这种「视觉仍含未核实推断」的情况留在 draft。交互、键盘与示例覆盖均已满足；变成 stable 需要：在 Figma 首页 Banner / 商详主图的设计上下文里核对指示器的颜色、尺寸、间距（令牌到位后普查，或 Figma 桌面端取设计上下文）。
+packages/ui/src/switch/rules.md:45 设计稿的轨道背景色与滑块位移都是 200ms 的 ease 过渡。
+packages/ui/src/tab-bar/TabBar.tsx:36 /** 默认标准 tab（图标+文案）。'ai' 对应设计稿的"AI 广告位"（displayType:'全图片'，见 rules.md
+packages/ui/src/tab-bar/TabBar.tsx:64 * （见 rules.md「决策：iconAsset——精确复刻设计稿图形」）。「吃什么」以外的容器都 `overflow:hidden`
+packages/ui/src/tab-bar/TabBar.tsx:65 * （设计稿故意让「吃什么」的 Union 轮廓略微溢出，见 assets/layers.ts 的 `overflowHidden`）。分层渲染
+packages/ui/src/tab-bar/TabBar.tsx:129 // 设计稿底部导航点击任一 tab 都无条件触发切换，即使点的是当前已选中的
+packages/ui/src/tab-bar/assets/layers.ts:8 // 每一层的写法与设计稿「底部导航」（Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561）的分层写法一致：一个 `position:absolute` 的包装
+packages/ui/src/tab-bar/rules.md:50 - **没有 tab panel**：设计稿的 tab 切的是整个路由/页面，不是同一页面里的内容面板，因此不渲染
+packages/ui/src/tab-bar/rules.md:98 设计稿底部导航图标是 30×30px。`<Icon>` 组件固定只有 12/16/24/32 四档
+packages/ui/src/tab-bar/rules.md:101 既有规则执行。**`iconAsset` 存在时不适用这条规则**：那条路径渲染的是搬运自设计稿的原始资产（不经过
+packages/ui/src/tab-bar/rules.md:102 `<Icon>`），容器按设计稿原尺寸 30×30（`size['30']`）精确复刻，见上一条决策。
+packages/ui/src/tab-bar/rules.md:106 **fix round 1 之前的结论（已推翻，原文保留供参考）：** 设计稿底部导航默认布局的中间一格是
+packages/ui/src/tab-bar/rules.md:109 同一个回调，只是视觉不同。task-11-rulings.md 裁决 2 第 4 条明确「特殊中间按钮：只有当设计稿底部导航本身有
+packages/ui/src/tab-bar/rules.md:118 用图标组件这条路径表达，不代表"不能把 `ai-circle.svg`/`ai-text.svg` 这两张设计稿实际渲染的静态图片
+packages/ui/src/tab-bar/rules.md:124 叠 `ai-text.svg`（换算自设计稿像素定位的百分比 `inset`，见
+packages/ui/src/tab-bar/rules.md:134 设计稿底部导航自己画一条横条（`bottom:8, width:134, height:5`），容器总高固定 82px（44 tab 行 +
+packages/ui/src/tab-bar/rules.md:187 组件"）——`iconAsset`/`variant:'ai'` 是例外：它们渲染的是搬运自设计稿、组件内部自带的静态资产，不是
+packages/ui/src/tabs/Tabs.tsx:2 // 明确圈定的范围——横向 2–4 等分列、竖向分类左栏；设计稿的「五列」「滚动」超出本任务范围，见 rules.md
+packages/ui/src/tabs/Tabs.tsx:66 * `aria-controls`（设计稿竖向模式连带画了右侧内容区，这部分不搬——面板内容
+packages/ui/src/tabs/Tabs.tsx:164 {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（设计稿做法
+packages/ui/src/tabs/rules.md:26 设计稿「选项卡」用一个独立的「列数」变体（二列/三列/四列/五列/滚动），但它的取值表格是与 tab 数量
+packages/ui/src/tabs/rules.md:64 常见做法是用 `marginBottom: -1` 把 1px 绿色下划线叠在容器 0.5px 分隔线上（设计稿的效果就是两条线重叠）。本组件
+packages/ui/src/tabs/rules.md:82 设计稿二列布局左右各留白 60px，三列及以上不设内边距——这个值在阶段 2
+packages/ui/src/tabs/rules.md:90 设计稿竖向模式左侧栏固定 124px 宽、每项行高 48px、未选中背景
+packages/ui/src/tabs/rules.md:130 - 5 个及以上横向 tab 仍然强行使用：超出本任务范围（设计稿的"五列"/"滚动"未搬运）
+packages/ui/src/text-area/rules.md:3 > 设计稿没有现成的 TextArea 组件。视觉参考 Figma「备注」屏
+packages/ui/src/text-area/rules.md:41 验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。但「弹窗」设计稿（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）
+packages/ui/src/text-area/text-area.contract.ts:19 // 设计稿没有 TextArea 这个组件，min-height 的 Figma 依据（25720:189511）
+packages/ui/src/title-tag/rules.md:67 补一份 `TitleTag` 各业务类型（疯抢/预售/叮咚甄选等）vs 设计稿「标题前标签」（Figma An7YbG0EWIpL2ha3r1Wd0B 2190:4487）的属性级对照表。
+packages/ui/src/toast/rules.md:48 最小/最大宽度、背景模糊、文字样式全部从 antd-mobile 默认值改成设计稿的取值（深色圆角气泡 +
+packages/ui/src/toast/rules.md:52 遮罩本身（`.adm-toast-mask`）保持 antd-mobile 默认的透明、不拦截点击（`opacity: 0`），与设计稿
+packages/ui/src/toast/rules.md:55 设计稿里的「成功/错误/警告/加载」四种图标类型本阶段未迁移——antd-mobile
+packages/ui/src/toast/toast.css:2 * Toast（轻提示）：antd-mobile Toast 的包装层样式，视觉对齐设计稿
+packages/ui/test/card-buttons.ts:26 去翻牌: '今日疯抢的「去翻牌」按钮按设计固定 51×16，在 80 宽的纵向 flex 里居中（设计稿：容器内容居中、按钮宽 51；设计变量 today-frenzy.flip-btn-width）',
+packages/ui/test/location-bar.test.tsx:78 it('福利中心装饰图形：按 outer1→outer2→inner 顺序渲染设计稿原始三层资产，不再是 Icon(Gift) 占位（fix round 1，P3-R19）', () => {
+packages/ui/test/notice-bar.test.tsx:26 it('不认识 role="alert"：设计稿未表明紧迫性（Notification rules.md 明确「不打断用户操作」，NoticeBar 同理常驻展示），三种类型都用 role="status"', () => {
+packages/ui/test/product-image-tag.test.tsx:1 // 视觉来源：设计稿组件「商品图标签-单」。6 个「类型」变体 1:1 对应 tone。
+packages/ui/test/segmented-filter.test.tsx:33 describe('nextSortOrder（纯函数：设计稿的排序循环）', () => {
+packages/ui/test/segmented-filter.test.tsx:109 it('箭头配色：设计稿——未选中或不可排序时两个箭头都是 text-disabled（灰）', () => {
+packages/ui/test/tab-bar.test.tsx:175 it('iconAsset 存在且未选中：渲染设计稿 default 层资产（<img>），不再渲染 <Icon>', () => {
+packages/ui/test/tab-bar.test.tsx:184 it('iconAsset 存在且选中：按设计稿层序渲染 selected 的每一层（背景渐变在前、轮廓在后）', () => {

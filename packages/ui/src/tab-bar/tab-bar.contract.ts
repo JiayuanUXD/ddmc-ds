@@ -41,7 +41,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '精确复刻资产',
       description:
-        '传入后忽略 icon/selectedIcon，改用搬运自设计稿的原始分层图形按选中/未选中状态精确渲染（30×30，与设计稿完全一致），仅覆盖设计稿底部导航实际存在的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md「决策：iconAsset——精确复刻设计稿图形」',
+        '传入后忽略 icon/selectedIcon，改用搬运来的原始分层图形按选中/未选中状态渲染（30×30），仅覆盖底部导航的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md 的 iconAsset 补充说明',
     }),
   badge: badgeDataSchema.optional().meta({
     label: '角标',
@@ -53,7 +53,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '变体',
       description:
-        '不传即标准 tab（图标+文案）。传 "ai" 对应设计稿的"AI 广告位"（displayType:"全图片"）——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
+        '不传即标准 tab（图标+文案）。传 "ai" 对应底部导航中间的"AI 广告位"——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
     }),
 })
 
@@ -72,7 +72,7 @@ export const tabBarContract = defineContract({
     showHomeIndicator: z.boolean().optional().meta({
       label: '显示 Home Indicator',
       description:
-        '默认 true（与设计稿一致）。真机上 Home Indicator 由系统渲染，本组件内置的是 mockup 展示用的 <HomeIndicator>；页面外层已经用别的方式提供了这条横条时（比如整页只统一放一次），传 false 避免重复叠加',
+        '默认 true。真机上 Home Indicator 由系统渲染，本组件内置的是 mockup 展示用的 <HomeIndicator>；页面外层已经用别的方式提供了这条横条时（比如整页只统一放一次），传 false 避免重复叠加',
     }),
     ariaLabel: z.string().optional().meta({
       label: '无障碍名称',
@@ -105,7 +105,7 @@ export const tabBarContract = defineContract({
     },
     {
       name: 'with-badge',
-      label: '购物车角标（设计说明：「购物车 tab 传购物车商品数量」）',
+      label: '购物车角标（购物车 tab 传购物车商品数量）',
       props: {
         items: [
           { key: 'home', label: '首页', icon: 'Home' },

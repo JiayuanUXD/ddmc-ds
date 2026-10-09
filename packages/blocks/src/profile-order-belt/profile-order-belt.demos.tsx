@@ -3,7 +3,7 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileOrderBeltBlock } from './index.js'
 
-// 接手 T9：入口图标用占位图（真实页面用 $asset content/assets/profile/order/ 下设计稿的 Figma 导出素材）。
+// 接手 T9：入口图标用占位图（真实页面用 $asset content/assets/profile/order/ 下的 Figma 导出素材）。
 const ITEMS = [
   { key: 'unpaid', label: '待支付', image: placeholderImage('待支付', 24, 24) },
   { key: 'unshipped', label: '待发货', image: placeholderImage('待发货', 24, 24), badge: { count: 5 } },
@@ -16,7 +16,7 @@ const TRACKING = { image: placeholderImage('商品', 88, 88), status: '分拣中
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '带角标与跟踪卡（设计稿「我的」页）',
+    label: '带角标与跟踪卡（「我的」页）',
     render: () => profileOrderBeltBlock.render({ items: ITEMS, tracking: TRACKING }, demoBlockContext('profile-order-belt-demo-default')),
   },
   {

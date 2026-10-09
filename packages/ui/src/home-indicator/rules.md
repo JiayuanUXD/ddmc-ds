@@ -18,7 +18,7 @@
 
 ## 关键取值说明
 
-容器总高（34px）复用 `layout.safe-area.bottom`（与设计稿组件高度一致，Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392，语义上就是底部安全区）；横条宽度（134px）是本组件专属的结构尺寸，登记为组件值 `home-indicator.bar-width`；横条高度复用已有的 `5`（dimension 阶梯）。
+容器总高（34px）复用 `layout.safe-area.bottom`（设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392；语义上就是底部安全区）；横条宽度（134px）是本组件专属的结构尺寸，登记为组件值 `home-indicator.bar-width`；横条高度复用已有的 `5`（dimension 阶梯）。
 
 ## 示例
 

@@ -32,7 +32,7 @@ const barStyle: CSSProperties = {
 }
 
 // AI 提示条的非对称圆角：右上/左上/右下三个角用组件值 ai-badge-radius（7px），左下角沿用已有的
-// dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角，与设计稿一致
+// dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角
 const aiBadgeStyle: CSSProperties = {
   font: vars.addToCartBar.aiBadgeText,
   borderTopLeftRadius: vars.addToCartBar.aiBadgeRadius,

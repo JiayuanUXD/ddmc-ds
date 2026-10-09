@@ -41,11 +41,11 @@
 
 | 事件 | 载荷 | 说明 |
 |------|------|------|
-| `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与设计稿的「点击腰封」对应 |
-| `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与设计稿 `点击规格`（载荷 `{ 名称 }`）对应 |
+| `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条） |
+| `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name` |
 
 fix round 1 之前的版本认为任务书事件清单未列出 `ProductSummary` 就是有意省略，因此没有给规格胶囊/
-心智腰封接事件——复核认定这是遗漏（设计稿原实现就有这两个事件），已按设计稿补齐并接线：规格胶囊
+心智腰封接事件——复核认定这是遗漏，已补齐并接线：规格胶囊
 （已经是 `Pressable`）现在真正调用 `onPress`；`MindBelt` 传入 `onPress={() => ctx.emit('beltPress')}`。
 
 ## 视觉简化
@@ -81,7 +81,7 @@ blocks.ProductSummary.render(
 
 ## 已登记、尚未使用的设计变量
 
-下面这条组件值登记在 `packages/tokens/src/component/home-hero-info.json`——组名沿用设计稿「首屏信息区」的旧叫法，没有同名组件（普查的 `census/proxy/config.json` 把「首屏信息区」同时归到 `home-hero-info` 与 `product-summary`），路径不改名。本楼层的规格胶囊文字没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+下面这条组件值登记在 `packages/tokens/src/component/home-hero-info.json`——组名沿用「首屏信息区」这个旧叫法，没有同名组件（普查的 `census/proxy/config.json` 把「首屏信息区」同时归到 `home-hero-info` 与 `product-summary`），路径不改名。本楼层的规格胶囊文字没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
 
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|

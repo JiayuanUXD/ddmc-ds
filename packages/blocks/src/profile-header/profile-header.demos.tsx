@@ -3,11 +3,11 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileHeaderBlock } from './index.js'
 
-// 接手 T9：只有设计稿「我的」页的过期会员态（黑金、非会员态已按 Q4 删除）。头像用占位图（真实页面用 $asset profile/profile/avatar.png）。
+// 接手 T9：只有「我的」页的过期会员态（黑金、非会员态已按 Q4 删除）。头像用占位图（真实页面用 $asset profile/profile/avatar.png）。
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '过期绿卡会员（设计稿「我的」页）',
+    label: '过期绿卡会员（「我的」页）',
     render: () => {
       const ctx = demoBlockContext('profile-header-demo-default')
       return profileHeaderBlock.render(

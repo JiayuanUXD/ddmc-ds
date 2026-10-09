@@ -43,16 +43,16 @@
 |------|------|------|
 | `recipePress` | `{ title: string, index: number }` | 点击某张菜谱卡片触发跳转 |
 
-## 与设计稿实现对比表
+## 实现说明
 
-| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
-|---------------------------------------------|------------|----------------|--------------|
-| `封面压暗` | 手写 linear-gradient 压暗 | `vars.soulRecipe.coverDimGradient` | Token 变量化 |
-| `食材条底` | 手写 80.56deg 黑色渐变 | `vars.soulRecipe.ingredientBarGradient` | Token 变量化 |
-| `引语阴影` | 手写 `0 0 4px rgba(0,0,0,0.3)` | `vars.soulRecipe.quoteTextShadow` | Token 变量化 |
-| `封面文字阴影` | 手写 `0 2px 0 rgb(193,69,0)` | `vars.soulRecipe.coverTextShadow` | Token 变量化 |
-| 结构数值 | 手写 306 宽、230 高、top 98、28.5 图标 | `vars.soulRecipe.cardWidth/coverHeight/coverTextTop/playIconSize` | 结构化空间尺寸变量 |
-| 食材图描边 | 手写 0.6px 及近似 token `accentGold.hover` | `vars.soulRecipe.imageBorderWidth` + `vars.soulRecipe.imageStroke`（精确值 #FFEAD3） | 精确还原设计稿描边色 |
-| 芯片颜色 | 近似色 `accentOrange.opacity30` / `accentGold.brown1` | `vars.soulRecipe.chipBg`（#FFDBB4） + `vars.soulRecipe.chipLabelText`（#763900） | 精确还原设计稿芯片颜色 |
-| 封面文字 | `fontSize: 24, fontWeight: 600`，字族 `zihunbudingti` | `vars.soulRecipe.coverText`（24/28/600，接手整修 A 新增组件值）+ 基础字族 | 字号、字重一致（接手整修 A 由 500 改为 600）；**字族未还原**：`zihunbudingti`（字魂布丁体注释「无该字体时回退系统字体」）在设计稿与本仓库都没有字体文件，按约束不引入新字体，沿用基础字族——对照表 §3.10 保留这一条偏差，待设计负责人认可 |
-| 引语颜色 | 近似色 `accentGoldMember.gold4` | `vars.soulRecipe.descriptionText`（#FFF4CB） | 精确还原设计稿文字色 |
+| 部位 | 本仓库实现 | 说明 |
+|---|---|---|
+| 封面压暗 | `vars.soulRecipe.coverDimGradient` | 登记为组件值 |
+| 食材条底 | `vars.soulRecipe.ingredientBarGradient` | 登记为组件值 |
+| 引语阴影 | `vars.soulRecipe.quoteTextShadow` | 登记为组件值 |
+| 封面文字阴影 | `vars.soulRecipe.coverTextShadow` | 登记为组件值 |
+| 结构数值 | `vars.soulRecipe.cardWidth/coverHeight/coverTextTop/playIconSize` | 结构化尺寸变量 |
+| 食材图描边 | `vars.soulRecipe.imageBorderWidth` + `vars.soulRecipe.imageStroke`（#FFEAD3） | 组件值，不用近似的 `accentGold.hover` |
+| 芯片颜色 | `vars.soulRecipe.chipBg`（#FFDBB4）+ `vars.soulRecipe.chipLabelText`（#763900） | 组件值，不用近似的 `accentOrange.opacity30` / `accentGold.brown1` |
+| 封面文字 | `vars.soulRecipe.coverText`（24/28/600，接手整修 A 新增组件值）+ 基础字族 | 接手整修 A 字重由 500 改为 600；**字族未还原**：`zihunbudingti`（字魂布丁体）本仓库没有字体文件，按约束不引入新字体，沿用基础字族——对照表 §3.10 保留这一条偏差，待设计负责人认可 |
+| 引语颜色 | `vars.soulRecipe.descriptionText`（#FFF4CB） | 组件值，不用近似的 `accentGoldMember.gold4` |

@@ -22,8 +22,7 @@
 | `general` | 浅灰 | 外部容器已是白色，需与背景区分 |
 | `important` | 浅红 | 警示、错误、重要通知 |
 
-> `importance="default"` 且 `leading="tag"` 时背景改为纯白（不带模糊）——这是设计稿自己的特例
-> （`Notification.tsx` 第 25 行 `左侧 === '标签' ? light.white : 'rgba(255,255,255,0.8)'`），
+> `importance="default"` 且 `leading="tag"` 时背景改为纯白（不带模糊）——这是单独的一个特例，
 > 不是随 `leading` 派生的通用规则，本组件按这个特例单独判断，其余 `leading` 取值不受影响。
 
 ### `leading`（左侧修饰）
@@ -38,7 +37,7 @@
 
 ### `closable`
 
-默认 `false`（与设计稿一致），用户主动关闭时传 `closable` + `onClose`。
+默认 `false`，用户主动关闭时传 `closable` + `onClose`。
 
 ## 决策：关闭图标的可选交互（task-9-rulings.md 裁决 2）
 
@@ -61,7 +60,7 @@ Tab 顺序的 `<span>`（mockup 场景）。设计稿本身没有 CTA/箭头这�
 
 ## 决策：语义角色统一用 `role="status"`
 
-设计说明明确写"固定展示，不打断用户操作"——即使 `importance="important"`（警示/错误
+通知条固定展示、不打断用户操作——即使 `importance="important"`（警示/错误
 场景），它仍然是常驻展示、不需要立即处理的静态提示条，不满足 `role="alert"`（assertive live
 region，语义是"打断当前朗读、立即宣读"）的紧迫性。三种重要度统一使用 `role="status"`
 （polite live region），容器本身不可聚焦。

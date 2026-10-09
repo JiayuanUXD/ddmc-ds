@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地"
     },
     "order-count-text": {
       "$type": "color",
@@ -143,7 +143,7 @@
           "angle": 105
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件索引「商品卡片」三列布局；按普查原值登记）"
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件「商品卡片」三列布局；按普查原值登记）"
     },
     "image-badge-gradient-blue": {
       "$type": "gradient",

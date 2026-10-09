@@ -1,5 +1,5 @@
-// 接手整修 A（T15b，T14 报告「五、建议修复」第 1–7 条，主会话裁定按设计稿还原）：计算样式断言。
-// 期望值一律是设计取值，用例名写楼层与出处，数值写死在断言里——改实现不许顺手改这里。
+// 接手整修 A（T15b，T14 报告「五、建议修复」第 1–7 条）：计算样式断言。
+// 期望值写死在断言里，用例名写楼层与取值——改实现不许顺手改这里。
 // 对照表：历史报告 docs/superpowers/reports/2026-09-29-phase4-5-evidence/ 的对照表 §3.3、§3.9、§3.10、§4.1–§4.5、§5.13。
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
@@ -44,7 +44,7 @@ function textEl(container: Element, text: string): HTMLElement {
   return leaf
 }
 
-describe('建议修复 1：HomeIconGrid 楼层背景渐变按设计稿金刚位区（light.white → dark.black4 #F5F5F5）', () => {
+describe('建议修复 1：HomeIconGrid 楼层背景渐变（light.white → dark.black4 #F5F5F5）', () => {
   it('终点色是 #F5F5F5（色板 black4），不是 #FAFAFC', async () => {
     const { root } = await renderBlock('HomeIconGrid')
     const bg = css(root).backgroundImage
@@ -55,7 +55,7 @@ describe('建议修复 1：HomeIconGrid 楼层背景渐变按设计稿金刚位�
   })
 })
 
-describe('建议修复 2：QualityTraceability 步骤文案按设计稿品控溯源（12/16 dark.black70）', () => {
+describe('建议修复 2：QualityTraceability 步骤文案（12/16 dark.black70）', () => {
   it('「基地直采」等步骤：字号 12、行高 16、字重 400、#4D4D4D', async () => {
     const { screen, props } = await renderBlock('QualityTraceability')
     for (const step of props.steps as string[]) {
@@ -66,7 +66,7 @@ describe('建议修复 2：QualityTraceability 步骤文案按设计稿品控溯
   })
 })
 
-describe('建议修复 3：SoulRecipe 封面艺术字按设计稿灵魂菜谱（24 / 600 / 白）', () => {
+describe('建议修复 3：SoulRecipe 封面艺术字（24 / 600 / 白）', () => {
   it('封面文字字号 24、字重 600（字族 zihunbudingti 本仓库没有字体文件，未还原，见 rules.md）', async () => {
     const { screen, props } = await renderBlock('SoulRecipe')
     const cover = (props.recipes as Array<{ coverText?: string }>).find((r) => r.coverText)!.coverText!
@@ -77,8 +77,8 @@ describe('建议修复 3：SoulRecipe 封面艺术字按设计稿灵魂菜谱（
   })
 })
 
-describe('建议修复 4：CategoryHeader 按设计稿分类页', () => {
-  it('搜索区上下内边距 5、左右 9（`height: 42, padding: \'5px 9px\'`）；搜索框高 32、图标与文字间距 6', async () => {
+describe('建议修复 4：CategoryHeader', () => {
+  it('搜索区上下内边距 5、左右 9（区高 42）；搜索框高 32、图标与文字间距 6', async () => {
     const { screen } = await renderBlock('CategoryHeader')
     const search = screen.getByRole('button', { name: '请输入商品名称' }).element()
     const area = search.parentElement!
@@ -116,13 +116,13 @@ describe('建议修复 4：CategoryHeader 按设计稿分类页', () => {
     }
   })
 
-  it('头部下方留 9（间距层 `height: 9`）', async () => {
+  it('头部下方留 9', async () => {
     const { root } = await renderBlock('CategoryHeader')
     expect(css(root).paddingBottom).toBe('9px')
   })
 })
 
-describe('建议修复 5：CategoryView 按设计稿分类页', () => {
+describe('建议修复 5：CategoryView', () => {
   it('二级分类侧栏宽 85；行高 48；选中行白底', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
@@ -144,7 +144,7 @@ describe('建议修复 5：CategoryView 按设计稿分类页', () => {
     }
   })
 
-  it('侧栏底色 #FAFAFA按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
+  it('侧栏底色 #FAFAFA 按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     expect(css(rail).backgroundColor).toBe('rgb(245, 245, 245)')
@@ -231,7 +231,7 @@ describe('建议修复 5（行为保持）：侧栏改为楼层自己实现后�
   })
 })
 
-describe('建议修复 6：购物车三楼层按设计稿购物车页', () => {
+describe('建议修复 6：购物车三楼层', () => {
   it('CartHeader：站点名按「配送至」12/14 DARK2 #4D4D4D；满减文案 12/14 DARK #1A1A1A；「去凑单」12/14 GREEN', async () => {
     const { screen, props } = await renderBlock('CartHeader')
     const site = textEl(screen.container, String(props.siteName))

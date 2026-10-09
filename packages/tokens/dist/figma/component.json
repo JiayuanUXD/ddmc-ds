@@ -217,7 +217,7 @@
     "button-width": {
       "$type": "dimension",
       "$value": "105px",
-      "$description": "「去结算」按钮宽度 105（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；按钮渐变用 gradient.promo-red（#FF5758 → #EF3D3E 向右，ΔE2000 0）",
+      "$description": "「去结算」按钮宽度 105（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；按钮渐变用 gradient.promo-red（#FF5758 → #EF3D3E 向右）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车结算栏·结算按钮宽",
@@ -1835,7 +1835,7 @@
     "height": {
       "$type": "dimension",
       "$value": "42px",
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）是设计给定的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）本身就是固定值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·高度",
@@ -1861,7 +1861,7 @@
     "bg-dark": {
       "$type": "color",
       "$value": "#3C3C3C",
-      "$description": "阶段 3 任务 9：「NoticeBar」深色底 #3C3C3C（类型=一般/倒计时 的底色，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。出处为 Figma 节点（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底 #3C3C3C（类型=一般/倒计时 的底色，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·一般类型深色底",
@@ -1873,7 +1873,7 @@
     "close-icon-inverse": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.6)",
-      "$description": "阶段 3 任务 9：「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；浅色底时为 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。出处为 Figma 节点（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；浅色底时为 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·深色底关闭图标",
@@ -1897,7 +1897,7 @@
     "min-height": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。出处为 Figma 节点（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·最小高度",

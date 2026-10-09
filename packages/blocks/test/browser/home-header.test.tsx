@@ -1,8 +1,8 @@
 // 接手 T8（复验收重要-8：首页没有状态栏；§3 C2：首页渐变 #00B740→#00924C 是编造的，home-header/rules.md 标「一致」）：
-// 按设计稿首页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）还原首页头部——
-//   :411-414 hero-bg.png 头图（absolute、宽 100%、高 290、object-fit: cover、object-position: center top、在内容之下、随内容滚动）
-//   :415-418 黑色渐变遮罩 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)，同样高 290
-//   :420-421 白色图标的状态栏（<状态栏 />），随内容滚动
+// 首页头部（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）——
+//   hero-bg.png 头图（absolute、宽 100%、高 290、object-fit: cover、object-position: center top、在内容之下、随内容滚动）
+//   黑色渐变遮罩 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)，同样高 290
+//   白色图标的状态栏，随内容滚动
 // 头图与遮罩由 PrimaryTemplate 的 heroImage 承接（可滚动内容区最上层之下），状态栏由 HomeHeader 自己渲染（StatusBar theme="light"），
 // HomeHeader 自身不再有背景（透明，透出头图）。
 import { values } from '@ddmc-ds/tokens'
@@ -25,7 +25,7 @@ function homeHeader() {
   return blocks.HomeHeader!.render(props, demoBlockContext('home-header-test'))
 }
 
-describe('HomeHeader：自带浅色状态栏、自身透明（设计稿首页）', () => {
+describe('HomeHeader：自带浅色状态栏、自身透明', () => {
   it('内部渲染 StatusBar，时间文字为白色（浅色主题）', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const screen = await render(<>{homeHeader()}</>)
@@ -53,7 +53,7 @@ function heroImagesOf(root: Element): HTMLImageElement[] {
   return [...root.querySelectorAll('img')].filter((img) => !img.closest('[data-ddmc-block]') && !img.closest('[data-ddmc-component]'))
 }
 
-describe('PrimaryTemplate heroImage：首页头图与遮罩（设计稿首页）', () => {
+describe('PrimaryTemplate heroImage：首页头图与遮罩', () => {
   async function renderHome() {
     await page.viewport(DEVICE.width, DEVICE.height)
     const props = templates.primary!.props.parse({ activeTab: 'home', header: 'none', heroImage: HERO_SRC })

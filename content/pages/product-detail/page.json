@@ -3,7 +3,7 @@
   "id": "product-detail",
   "title": "商品详情",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:142879（商品详情主页）。各楼层出处见各自 rules.md",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:142879（商品详情主页）。本页楼层的取舍与顺序不完全照搬这个节点，各楼层出处见各自 rules.md",
   "template": {
     "type": "secondary",
     "props": {

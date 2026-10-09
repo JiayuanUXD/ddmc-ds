@@ -20,7 +20,7 @@ const DEFAULT_ARIA_LABEL = '键盘（示意）'
 
 const markers = componentMarkers(keyboardMeta)
 
-// 按键数据：按设计稿「键盘」（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）逐字符原样保留。
+// 按键数据（设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。
 const UPPER_ROW_1 = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P']
 const UPPER_ROW_2 = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L']
 const UPPER_ROW_3 = ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
@@ -32,7 +32,7 @@ const SYMBOL_ROW_2 = ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"']
 const SYMBOL_ROW_3 = ['.', ',', '?', '!', "'"]
 
 /** 字母键：大写居中，小写按基线下沉对齐
- * （`items-end pb-6`，设计稿小写字母底对齐、下内边距 6，6px 复用既有
+ * （`items-end pb-6`：小写字母底对齐、下内边距 6，6px 复用既有
  * `space.6`）；圆角/阴影是键盘专属组件值（不在通用阶梯内），字体/字距是键盘专属排版组件值
  * （字族为系统字体字面量，不是本设计系统的中文 UI 字体，见 keyboard.json 说明）。 */
 function LetterKey({ label, lowercase }: { label: string; lowercase: boolean }) {

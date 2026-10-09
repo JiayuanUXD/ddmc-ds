@@ -24,6 +24,6 @@
 - `tabChange`: 底部 Tab 切换事件，载荷为 `{ key: string, page: string }`；点当前已选中的 Tab 不发。页面绑定写 `set activeTab = $event.key` + `navigate { "$event": "page" }`——只切选中态、页面内容不变是假跳页（整体评审 I-1），导出页如实提示「将跳转到 <页>」。
 
 ## 视觉与实现对照
-- 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），1:1 还原设计稿的原始多层切图与选中渐变底色效果。
+- 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），渲染原始多层切图与选中渐变底色效果。
 - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。
-- 首页头图：设计稿首页（hero-bg.png，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。设计稿是把头图压在内容下面，这里改用「头图层在前、内容用 `relative` 包住」的绘制顺序，效果相同、不需要负 z-index（接手 T8）。
+- 首页头图（hero-bg.png，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。头图在所有内容之下：用「头图层在前、内容用 `relative` 包住」的绘制顺序，不需要负 z-index（接手 T8）。

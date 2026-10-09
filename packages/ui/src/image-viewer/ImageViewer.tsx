@@ -1,5 +1,5 @@
-// 没有全屏看图的设计稿可比对（首页 Banner、商品主图区都只是静态单图，见 swiper/rules.md「决策：
-// 指示点样式的证据来源」），因此本组件没有视觉证据表——关闭按钮、遮罩不透明度等取值全部来自
+// 没有可比对的全屏看图设计，
+// 因此本组件没有视觉证据表——关闭按钮、遮罩不透明度等取值全部来自
 // antd-mobile 自己的默认行为或本组件新写的最小可用样式，详见 rules.md。
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { ImageViewer as AntdImageViewer } from 'antd-mobile'

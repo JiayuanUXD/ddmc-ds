@@ -35,7 +35,7 @@ const markers = componentMarkers(productImageTagMeta)
 
 /**
  * 叠加在商品图片上的单个颜色底标签（角标、浮层文字）；见 rules.md 的色调选择规则。组件本身不定位，
- * 调用方需自行用 `className`/`style` 绝对定位到图片上（与设计稿的用法一致，Badge 也是这个模式）。
+ * 调用方需自行用 `className`/`style` 绝对定位到图片上（Badge 也是这个模式）。
  */
 export function ProductImageTag({ tone, children, className }: ProductImageTagProps) {
   const spec = TONE_SPEC[tone]
