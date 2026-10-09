@@ -1,0 +1,379 @@
+{
+  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示两个文件里都没有。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
+  "files": {
+    "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
+    "An7YbG0EWIpL2ha3r1Wd0B": "组件库"
+  },
+  "nodes": [
+    {
+      "node": "1:1",
+      "file": null,
+      "name": null,
+      "basis": "figma-api",
+      "note": "两个文件里都没有这个节点。仓库里出现的「1:1」都是比例写法（与节点 1:1、保持 1:1），不是节点引用"
+    },
+    {
+      "node": "10:30648",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Colors",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10:56427",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "步进器",
+      "basis": "figma-api"
+    },
+    {
+      "node": "248:72583",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Alphabetic Keyboard",
+      "basis": "figma-api"
+    },
+    {
+      "node": "248:73392",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Home Indicator",
+      "basis": "figma-api"
+    },
+    {
+      "node": "811:51043",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Bars/Home Indicator/Home Indicator - On Light",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1083:21827",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Сalculator 2",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1083:21828",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Сalculator 1",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1826:3646",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "金刚位",
+      "basis": "figma-api"
+    },
+    {
+      "node": "2190:4487",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "标签/标题",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3036:23570",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "尺寸=Large, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3036:23571",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Button/_Button Large",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3036:23594",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "尺寸=Large, 状态=Default, 类型=Secondary, 自适应=True, 文案=True, 颜色=绿色",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3036:23595",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Button/_Button Large",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3460:14424",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "选择按钮",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3787:17741",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "徽标",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3815:17862",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "开关",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3873:17915",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "弹窗",
+      "basis": "figma-api"
+    },
+    {
+      "node": "3908:19561",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Property 1=Default",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4030:60946",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "风格=默认",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4079:54295",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "布局方式=单列商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4079:55465",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "布局方式=三列商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4131:63108",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Notification",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4553:38967",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Button/购物车",
+      "basis": "figma-api"
+    },
+    {
+      "node": "8284:16216",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Buttons",
+      "basis": "figma-api"
+    },
+    {
+      "node": "8284:16421",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "NoticeBar",
+      "basis": "figma-api"
+    },
+    {
+      "node": "8284:16424",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Tabs",
+      "basis": "figma-api"
+    },
+    {
+      "node": "8783:9938",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Toast",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10145:19273",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "特色专区标题",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10145:21485",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "清仓/抢购价格标签",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10145:67460",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "价格/文字标签",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10204:23451",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "按钮",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10204:23454",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "按钮",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10479:16891",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "Menu",
+      "basis": "figma-api"
+    },
+    {
+      "node": "14475:13875",
+      "file": "An7YbG0EWIpL2ha3r1Wd0B",
+      "name": "加减号",
+      "basis": "figma-api"
+    },
+    {
+      "node": "19359:28308",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "StatusBar",
+      "basis": "figma-api"
+    },
+    {
+      "node": "22716:7743",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "地址栏",
+      "basis": "figma-api"
+    },
+    {
+      "node": "22716:25478",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "前景图",
+      "basis": "figma-api"
+    },
+    {
+      "node": "22716:25520",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "心智tab",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:142881",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "主图",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:142893",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "顶部操作",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:142904",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "首屏模块+心智腰封",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:142952",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Vega",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:142974",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "促销栏",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143012",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "服务栏",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143034",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "营养成分",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143098",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "评价区域",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143133",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "常见问题",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143149",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "推荐做法/灵魂菜谱",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143256",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "图文详情",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:143259",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "关联推荐",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:144098",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "优惠面板",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:144104",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "预估价明细",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:144137",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "优惠活动",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:144209",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "专享券",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25708:176003",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "订单操作",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25720:188895",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "提单页",
+      "basis": "figma-api"
+    },
+    {
+      "node": "25720:189041",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Home Indicator - On Light",
+      "basis": "figma-api"
+    },
+    {
+      "node": "12321:43156",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "我的（过期会员态）",
+      "basis": "design-link",
+      "note": "没有经 API 核对；文件 key 来自设计稿链接原文，记录见 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/sources-verify.log"
+    },
+    {
+      "node": "19356:26329",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "首页",
+      "basis": "design-link",
+      "note": "没有经 API 核对；文件 key 来自设计稿链接原文（figma.com/design/AJikPirZmrpaP59L6Gqhnn/…?node-id=19356-26329），记录同上"
+    },
+    {
+      "node": "19364:84030",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "分类页",
+      "basis": "design-link",
+      "note": "没有经 API 核对；文件 key 来自设计稿链接原文（figma.com/design/AJikPirZmrpaP59L6Gqhnn/…?node-id=19364-84030），记录同上"
+    }
+  ]
+}

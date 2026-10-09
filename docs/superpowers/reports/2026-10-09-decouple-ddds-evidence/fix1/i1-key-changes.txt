@@ -1,0 +1,106 @@
+# 修复轮 1 · I-1：文件 key 改正清单（git diff -U0，不含 tokens dist）
+# 按 fixtures/figma-verified-nodes.json：只在 AJik 的节点前写的 An7Yb 改成 AJik；另 layout.json:46 给帧 25720:188895 补上 AJik。
+# 「1:1」在仓库里都是比例写法（与节点 1:1、保持 1:1），没有可删的节点引用。
+packages/biz/src/dingdong-features/rules.md
+@@ -3 +3 @@
+packages/biz/src/module-title/ModuleTitle.tsx
+@@ -45 +45 @@ function TodayFrenzyTitle() {
+packages/biz/src/module-title/assets/layers.ts
+@@ -2 +2 @@
+packages/biz/src/module-title/rules.md
+@@ -9 +9 @@
+@@ -26 +26 @@
+packages/biz/test/browser/titles.test.tsx
+@@ -80 +80 @@ describe('ModuleTitle 渲染与交互', () => {
+packages/blocks/src/coupon-list/coupon-list.contract.ts
+@@ -46 +46 @@ export const couponListDef = blockDef({
+packages/blocks/src/faq/faq.contract.ts
+@@ -22 +22 @@ export const faqDef = blockDef({
+packages/blocks/src/ingredient-nutrition/ingredient-nutrition.contract.ts
+@@ -60 +60 @@ export const ingredientNutritionDef = blockDef({
+packages/blocks/src/price-estimate/price-estimate.contract.ts
+@@ -26 +26 @@ export const priceEstimateDef = blockDef({
+packages/blocks/src/product-gallery/product-gallery.contract.ts
+@@ -38 +38 @@ export const productGalleryDef = blockDef({
+packages/blocks/src/product-summary/product-summary.contract.ts
+@@ -42 +42 @@ export const productSummaryDef = blockDef({
+packages/blocks/src/promo-activities/promo-activities.contract.ts
+@@ -28 +28 @@ export const promoActivitiesDef = blockDef({
+packages/blocks/src/promo-bar/promo-bar.contract.ts
+@@ -38 +38 @@ export const promoBarDef = blockDef({
+packages/blocks/src/quality-traceability/quality-traceability.contract.ts
+@@ -17 +17 @@ export const qualityTraceabilityDef = blockDef({
+packages/blocks/src/review-area/review-area.contract.ts
+@@ -54 +54 @@ export const reviewAreaDef = blockDef({
+packages/blocks/src/rich-text-detail/rich-text-detail.contract.ts
+@@ -40 +40 @@ export const richTextDetailDef = blockDef({
+packages/blocks/src/service-bar/service-bar.contract.ts
+@@ -24 +24 @@ export const serviceBarDef = blockDef({
+packages/blocks/src/soul-recipe/soul-recipe.contract.ts
+@@ -38 +38 @@ export const soulRecipeDef = blockDef({
+packages/blocks/src/templates/secondary/secondary.contract.ts
+@@ -43 +43 @@ export const secondaryDef = templateDef({
+packages/blocks/src/templates/sheet/sheet.contract.ts
+@@ -25 +25 @@ export const sheetDef = templateDef({
+packages/tokens/src/component/dingdong-features.json
+@@ -18 +18 @@
+@@ -39 +39 @@
+@@ -60 +60 @@
+@@ -76 +76 @@
+@@ -92 +92 @@
+@@ -103 +103 @@
+@@ -114 +114 @@
+@@ -125 +125 @@
+@@ -136 +136 @@
+@@ -147 +147 @@
+@@ -158 +158 @@
+@@ -169 +169 @@
+@@ -180 +180 @@
+@@ -191 +191 @@
+@@ -202 +202 @@
+@@ -213 +213 @@
+packages/tokens/src/component/frenzy-price-tag.json
+@@ -22 +22 @@
+@@ -33 +33 @@
+@@ -49 +49 @@
+packages/tokens/src/component/location-bar.json
+@@ -12 +12 @@
+@@ -23 +23 @@
+@@ -39 +39 @@
+@@ -55 +55 @@
+@@ -72 +72 @@
+packages/tokens/src/component/module-title.json
+@@ -12 +12 @@
+@@ -23 +23 @@
+packages/tokens/src/component/price-text-tag.json
+@@ -17 +17 @@
+packages/tokens/src/component/status-bar.json
+@@ -62 +62 @@
+packages/tokens/src/primitive/typography.json
+@@ -114 +114 @@
+packages/tokens/src/semantic/layout.json
+@@ -46 +46 @@
+packages/ui/src/frenzy-price-tag/frenzy-price-tag.contract.ts
+@@ -12 +12 @@ export const frenzyPriceTagContract = defineContract({
+packages/ui/src/frenzy-price-tag/rules.md
+@@ -3 +3 @@
+@@ -48 +48 @@ import { FrenzyPriceTag } from '@ddmc-ds/ui'
+packages/ui/src/location-bar/LocationBar.tsx
+@@ -46 +46 @@ const markers = componentMarkers(locationBarMeta)
+packages/ui/src/location-bar/assets/layers.ts
+@@ -5 +5 @@
+packages/ui/src/location-bar/location-bar.contract.ts
+@@ -12 +12 @@ export const locationBarContract = defineContract({
+packages/ui/src/location-bar/rules.md
+@@ -3 +3 @@
+packages/ui/src/price-text-tag/price-text-tag.contract.ts
+@@ -14 +14 @@ export const priceTextTagContract = defineContract({
+packages/ui/src/price-text-tag/rules.md
+@@ -3 +3 @@
+@@ -58 +58 @@ import { PriceTextTag } from '@ddmc-ds/ui'
+packages/ui/src/status-bar/rules.md
+@@ -47 +47 @@
+packages/ui/test/frenzy-price-tag.test.tsx
+@@ -1 +1 @@
+packages/ui/test/price-text-tag.test.tsx
+@@ -1 +1 @@

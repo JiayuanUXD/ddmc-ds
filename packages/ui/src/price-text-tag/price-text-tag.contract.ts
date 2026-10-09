@@ -11,7 +11,7 @@ export const priceTextTagContract = defineContract({
   status: 'stable',
   summary: '"今日疯抢"场景中非标准疯抢价的特殊价格标签（尝鲜价、补贴价等）',
   source: 'packages/ui/src/price-text-tag',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10145:67460' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '10145:67460' },
   props: z.object({
     variant: z.enum(VARIANTS).meta({
       label: '风格',

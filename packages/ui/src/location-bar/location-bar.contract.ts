@@ -9,7 +9,7 @@ export const locationBarContract = defineContract({
   status: 'stable',
   summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应设计稿组件「定位」，不是楼层「定位栏」）',
   source: 'packages/ui/src/location-bar',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '22716:7743' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '22716:7743' },
   props: z.object({
     address: z.string().meta({
       label: '收货地址',

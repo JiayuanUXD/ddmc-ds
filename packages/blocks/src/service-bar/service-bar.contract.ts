@@ -21,7 +21,7 @@ export const serviceBarDef = blockDef({
   status: 'draft',
   summary: '商详首屏的服务信息卡：配送、资质、服务三行，整卡可点击查看详情',
   source: 'packages/blocks/src/service-bar',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143012' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:143012' },
   props: serviceBarProps,
   slots: ['content'],
   events: [{ name: 'press', label: '点击整行' }],

@@ -1,5 +1,5 @@
 // P3-R20：今日疯抢字形的位置是资产相对 60×22 容器的内部比例，不登记成逐层设计变量。
-// 像素来自设计稿「模块标题」（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273），换算是「像素 ÷ 容器边长 × 100」，四舍五入到 4 位小数。
+// 像素来自设计稿「模块标题」（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273），换算是「像素 ÷ 容器边长 × 100」，四舍五入到 4 位小数。
 // 容器宽高仍是 `module-title.frenzy-width/height`，因为框本身要有尺寸，不是某一层的 inset。
 import type { LayeredImageLayer } from '@ddmc-ds/ui'
 import charFeng from './frenzy-char-feng.svg'

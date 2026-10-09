@@ -477,7 +477,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，Figma AJikPirZmrpaP59L6Gqhnn 22716:25478；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮底色渐变",
@@ -496,7 +496,7 @@
         "spread": "0px",
         "color": "rgba(0,0,0,0.3)"
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。「叮咚特色」是首页模块，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）。「叮咚特色」是首页模块，规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮投影",
@@ -513,7 +513,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮文字",
@@ -534,7 +534,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·卡片浅灰渐变底",
@@ -552,7 +552,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.bold}"
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。字族按字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）。字族按字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·功能磁贴文案",
@@ -594,7 +594,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485，第二个色标精确对应 color.red.500，标注为 Figma 专属值）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记",
+      "$description": "阶段 2 任务 5：按代理普查补充（「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，Figma AJikPirZmrpaP59L6Gqhnn 10145:21485，第二个色标精确对应 color.red.500，标注为 Figma 专属值）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标底色渐变",
@@ -612,7 +612,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式",
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（Figma AJikPirZmrpaP59L6Gqhnn 10145:21485）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标文字",
@@ -1082,7 +1082,7 @@
         "lineHeight": "{font.line-height.16}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字：15px/16px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字：15px/16px、字重 medium，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·地址文字",
@@ -1099,7 +1099,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」站点角标文字：13px/14px，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」站点角标文字：13px/14px，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点文字",
@@ -1117,7 +1117,7 @@
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": "-0.5px"
       },
-      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——「定位」福利中心图标下方「免费菜」印章文字：字号 6.5px、字重 700=bold（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。设计取值没有给行高，这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按设计取值原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量",
+      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——「定位」福利中心图标下方「免费菜」印章文字：字号 6.5px、字重 700=bold（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。设计取值没有给行高，这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按设计取值原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·福利中心印章文字排版",
@@ -1296,7 +1296,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:67460）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）",
+      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（Figma AJikPirZmrpaP59L6Gqhnn 10145:67460）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）",
       "$extensions": {
         "com.ddmc": {
           "label": "价格文字标签·文字风格文案",
@@ -2143,7 +2143,7 @@
         "fontWeight": 600,
         "letterSpacing": "-0.41px"
       },
-      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按「状态栏」原样登记（Figma An7YbG0EWIpL2ha3r1Wd0B 19359:28308）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量",
+      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按「状态栏」原样登记（Figma AJikPirZmrpaP59L6Gqhnn 19359:28308）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·时间文字",

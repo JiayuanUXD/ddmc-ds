@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应首页顶部地址栏组件「定位」，不是另一个名字相近的楼层「定位栏」。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应首页顶部地址栏组件「定位」，不是另一个名字相近的楼层「定位栏」。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent"
     },
     "badge-text": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」右上角「免费菜」印章文字色 #3F292A，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）"
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」右上角「免费菜」印章文字色 #3F292A，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）"
     },
     "site-text": {
       "$type": "typography",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」站点角标文字：13px/14px，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」站点角标文字：13px/14px，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent"
     },
     "address-text": {
       "$type": "typography",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字：15px/16px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字：15px/16px、字重 medium，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent"
     },
     "welfare-stamp-text": {
       "$type": "typography",
@@ -69,7 +69,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——「定位」福利中心图标下方「免费菜」印章文字：字号 6.5px、字重 700=bold（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。设计取值没有给行高，这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按设计取值原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量"
+      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——「定位」福利中心图标下方「免费菜」印章文字：字号 6.5px、字重 700=bold（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。设计取值没有给行高，这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按设计取值原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量"
     }
   }
 }

@@ -35,7 +35,7 @@ export const productGalleryDef = blockDef({
   status: 'draft',
   summary: '商详首屏顶部的商品主图，右下角带媒体分类锚点与养护手册入口',
   source: 'packages/blocks/src/product-gallery',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142881' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142881' },
   props: productGalleryProps,
   slots: ['content'],
   events: [

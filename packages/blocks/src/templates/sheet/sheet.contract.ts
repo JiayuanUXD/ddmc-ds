@@ -22,7 +22,7 @@ export const sheetDef = templateDef({
   status: 'draft',
   summary: '浮层骨架：从底部滑出的半屏面板，承载优惠面板等需要在页面内展示的滚动内容',
   source: 'packages/blocks/src/templates/sheet',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144098' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:144098' },
   props: sheetProps,
   slots: ['content'],
   variants: [

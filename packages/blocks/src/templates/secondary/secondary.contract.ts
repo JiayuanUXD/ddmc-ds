@@ -40,7 +40,7 @@ export const secondaryDef = templateDef({
   status: 'draft',
   summary: '二级及以下页面骨架：状态栏 + 标题栏、可滚动内容区、底部固定栏插槽、HomeIndicator',
   source: 'packages/blocks/src/templates/secondary',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142893' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142893' },
   props: secondaryProps,
   slots: ['content', 'footer'],
   events: [

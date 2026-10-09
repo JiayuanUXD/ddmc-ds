@@ -42,7 +42,7 @@ function TodayFrenzyTitle() {
 }
 
 /** 各变体标题读出来的文字（接手 T4 修复轮 1，评审 M-7）：标题是 aria-hidden 的字形图片，绑定 onPress 渲染成 <button> 时要靠它当可访问名称。
- * 「今日疯抢」：设计稿「模块标题」的今日疯抢变体（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）由 4 个字形图片拼的就是这四个字；契约变体中文名同（module-title.contract.ts:27）。 */
+ * 「今日疯抢」：设计稿「模块标题」的今日疯抢变体（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273）由 4 个字形图片拼的就是这四个字；契约变体中文名同（module-title.contract.ts:27）。 */
 const TITLE_TEXT: Record<ModuleTitleVariant, string> = { 'today-frenzy': '今日疯抢' }
 
 export function ModuleTitle({

@@ -35,7 +35,7 @@ export const promoBarDef = blockDef({
   status: 'draft',
   summary: '商详首屏的促销信息卡：活动、领券、榜单等多行促销信息，整卡可点击查看详情',
   source: 'packages/blocks/src/promo-bar',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142974' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142974' },
   props: promoBarProps,
   slots: ['content'],
   events: [{ name: 'press', label: '点击整行' }],

@@ -51,7 +51,7 @@ export const reviewAreaDef = blockDef({
   status: 'draft',
   summary: '商详页评价楼层：好评率、评价分类标签与单条精选评价卡片（含头像、等级、星级、小标签、正文、晒图与点赞）',
   source: 'packages/blocks/src/review-area',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143098' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:143098' },
   props: reviewAreaProps,
   slots: ['content'],
   events: [

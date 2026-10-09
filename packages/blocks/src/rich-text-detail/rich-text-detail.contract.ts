@@ -37,7 +37,7 @@ export const richTextDetailDef = blockDef({
   status: 'draft',
   summary: '商详页图文详情楼层：上方承载商品详细信息参数列表（ProductInfoList），下方顺序通栏堆叠详情长图，支持点击大图预览',
   source: 'packages/blocks/src/rich-text-detail',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143256' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:143256' },
   props: richTextDetailProps,
   slots: ['content'],
   events: [

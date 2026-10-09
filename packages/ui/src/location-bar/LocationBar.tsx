@@ -43,7 +43,7 @@ const markers = componentMarkers(locationBarMeta)
 
 /**
  * 首页顶部地址栏：收货地址 + 站点名称 + 消息入口，叠在首页头图（绿色/深色背景）上，文字/图标固定
- * 反白（`text-inverse`/`icon-inverse`）。对应设计稿组件「定位」（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743），不是楼层「定位栏」
+ * 反白（`text-inverse`/`icon-inverse`）。对应设计稿组件「定位」（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743），不是楼层「定位栏」
  * （那是页面楼层，包一层业务逻辑）——task-11-rulings.md 裁决 3。
  *
  * 两个可选交互点都用 `OptionalPressable`（task-11-rulings.md 裁决 3）：`onAddressPress` 缺席时

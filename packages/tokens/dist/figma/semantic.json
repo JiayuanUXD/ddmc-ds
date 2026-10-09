@@ -683,7 +683,7 @@
       "bottom": {
         "$type": "dimension",
         "$value": "34px",
-        "$description": "与「HomeIndicator」组件高度 34px 一致（Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392）；Figma 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34",
+        "$description": "与「HomeIndicator」组件高度 34px 一致（Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392）；Figma AJikPirZmrpaP59L6Gqhnn 帧 25720:188895 的 Home Indicator 实例 25720:189041（组件 811:51043）为 390×34",
         "$extensions": {
           "com.ddmc": {
             "label": "版式·底部安全区",

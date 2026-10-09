@@ -1,4 +1,4 @@
-// 视觉来源：Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485。今日疯抢场次专属价格标签：
+// 视觉来源：Figma AJikPirZmrpaP59L6Gqhnn 10145:21485。今日疯抢场次专属价格标签：
 // 左侧 ¥价格，右侧渐变红底"抢"角标（chevron 造型，CSS clip-path，不是图标/SVG）。
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'

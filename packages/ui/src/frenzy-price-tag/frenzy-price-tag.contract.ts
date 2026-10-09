@@ -9,7 +9,7 @@ export const frenzyPriceTagContract = defineContract({
   status: 'stable',
   summary: '"今日疯抢"场次专属价格标签：渐变红底价格 + "抢"角标',
   source: 'packages/ui/src/frenzy-price-tag',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10145:21485' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '10145:21485' },
   props: z.object({
     price: z.string().meta({ label: '价格', description: '疯抢价格文字，如 "5.8"、"19.88"、"190.88"；只负责展示，不做数字格式化' }),
   }),

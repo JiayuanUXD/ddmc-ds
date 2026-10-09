@@ -1,0 +1,195 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/structure
+
+ ❯ test/figma-nodes.test.ts (3 tests | 2 failed) 456ms
+     × 契约的 figma 字段：文件 key + 节点出现在清单里，且文件 key 与清单一致 3ms
+     × 现行内容里写到清单中的节点时，前面写的文件 key 与清单一致 450ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/figma-nodes.test.ts > 已核对的 Figma 节点清单 > 契约的 figma 字段：文件 key + 节点出现在清单里，且文件 key 与清单一致
+AssertionError: expected [ …(18) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "FrenzyPriceTag：节点 10145:21485 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "PriceTextTag：节点 10145:67460 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "LocationBar：节点 22716:7743 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "ProductGallery：节点 25708:142881 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "ProductSummary：节点 25708:142904 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "PromoBar：节点 25708:142974 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "ServiceBar：节点 25708:143012 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "PriceEstimate：节点 25708:144104 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "PromoActivities：节点 25708:144137 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "CouponList：节点 25708:144209 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "ReviewArea：节点 25708:143098 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "Faq：节点 25708:143133 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "QualityTraceability：节点 25708:142952 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "SoulRecipe：节点 25708:143149 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "IngredientNutrition：节点 25708:143034 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "RichTextDetail：节点 25708:143256 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "SecondaryTemplate：节点 25708:142893 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++   "SheetTemplate：节点 25708:144098 在 AJikPirZmrpaP59L6Gqhnn，契约写的是 An7YbG0EWIpL2ha3r1Wd0B",
++ ]
+
+ ❯ test/figma-nodes.test.ts:51:23
+     49|       return []
+     50|     })
+     51|     expect(offenders).toEqual([])
+       |                       ^
+     52|   })
+     53|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/figma-nodes.test.ts > 已核对的 Figma 节点清单 > 现行内容里写到清单中的节点时，前面写的文件 key 与清单一致
+AssertionError: expected [ …(122) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packages/biz/src/dingdong-features/rules.md:3 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/src/dingdong-features/rules.md:3 节点 22716:25520 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/src/module-title/ModuleTitle.tsx:45 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/src/module-title/assets/layers.ts:2 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/src/module-title/rules.md:9 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/src/module-title/rules.md:26 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/biz/test/browser/titles.test.tsx:80 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/coupon-list/coupon-list.contract.ts:46 节点 25708:144209 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/faq/faq.contract.ts:22 节点 25708:143133 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/ingredient-nutrition/ingredient-nutrition.contract.ts:60 节点 25708:143034 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/price-estimate/price-estimate.contract.ts:26 节点 25708:144104 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/product-gallery/product-gallery.contract.ts:38 节点 25708:142881 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/product-summary/product-summary.contract.ts:42 节点 25708:142904 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/promo-activities/promo-activities.contract.ts:28 节点 25708:144137 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/promo-bar/promo-bar.contract.ts:38 节点 25708:142974 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/quality-traceability/quality-traceability.contract.ts:17 节点 25708:142952 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/review-area/review-area.contract.ts:54 节点 25708:143098 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/rich-text-detail/rich-text-detail.contract.ts:40 节点 25708:143256 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/service-bar/service-bar.contract.ts:24 节点 25708:143012 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/soul-recipe/soul-recipe.contract.ts:38 节点 25708:143149 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/templates/secondary/secondary.contract.ts:43 节点 25708:142893 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/blocks/src/templates/sheet/sheet.contract.ts:25 节点 25708:144098 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:898 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:910 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:922 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:934 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:946 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:958 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:970 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:982 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:994 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1006 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1018 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1204 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1684 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1696 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1812 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/component.json:1824 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:480 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:499 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:516 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:537 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:555 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:597 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:615 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:1085 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:1102 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:1120 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:1299 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/composite.json:2146 节点 19359:28308 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/figma/primitive.json:1525 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3083 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3094 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3105 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3122 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3138 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3158 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3169 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3180 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3191 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3202 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3213 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3229 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3240 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3251 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3262 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:3273 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:4827 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5012 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5028 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5039 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5929 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5940 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5956 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5967 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:5984 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:6117 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:6128 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:6708 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/dist/tokens.json:10625 节点 19359:28308 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:18 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:39 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:60 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:76 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:92 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:103 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:114 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:125 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:136 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:147 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:158 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:169 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:180 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:191 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:202 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/dingdong-features.json:213 节点 22716:25478 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/frenzy-price-tag.json:22 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/frenzy-price-tag.json:33 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/frenzy-price-tag.json:49 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/location-bar.json:12 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/location-bar.json:23 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/location-bar.json:39 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/location-bar.json:55 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/location-bar.json:72 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/module-title.json:12 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/module-title.json:23 节点 10145:19273 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/price-text-tag.json:17 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/component/status-bar.json:62 节点 19359:28308 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/tokens/src/primitive/typography.json:114 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/frenzy-price-tag/frenzy-price-tag.contract.ts:12 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/frenzy-price-tag/rules.md:3 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/frenzy-price-tag/rules.md:48 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/location-bar/LocationBar.tsx:46 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/location-bar/assets/layers.ts:5 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/location-bar/location-bar.contract.ts:12 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/location-bar/rules.md:3 节点 22716:7743 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/price-text-tag/price-text-tag.contract.ts:14 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/price-text-tag/rules.md:3 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/price-text-tag/rules.md:58 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/src/status-bar/rules.md:47 节点 19359:28308 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/test/frenzy-price-tag.test.tsx:1 节点 10145:21485 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++   "packages/ui/test/price-text-tag.test.tsx:1 节点 10145:67460 写成了 An7YbG0EWIpL2ha3r1Wd0B，应为 AJikPirZmrpaP59L6Gqhnn",
++ ]
+
+ ❯ test/figma-nodes.test.ts:85:23
+     83|       })
+     84|     }
+     85|     expect(offenders).toEqual([])
+       |                       ^
+     86|   })
+     87| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  16:19:25
+   Duration  993ms (transform 298ms, setup 0ms, import 456ms, tests 456ms, environment 0ms)
+

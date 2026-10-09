@@ -44,5 +44,5 @@
 视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。本组件不含用户可交互元素（仅用于 mockup 展示），
-不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `StatusBar` vs 设计稿状态栏（Figma An7YbG0EWIpL2ha3r1Wd0B 19359:28308）
+不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `StatusBar` vs 设计稿状态栏（Figma AJikPirZmrpaP59L6Gqhnn 19359:28308）
 视觉（图标位置、时间文字样式、深浅两色）的属性级对照表。

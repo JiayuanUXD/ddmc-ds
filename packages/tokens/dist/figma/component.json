@@ -895,7 +895,7 @@
     "activity-button-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "活动入口按钮高度 18px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "活动入口按钮高度 18px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮高度",
@@ -907,7 +907,7 @@
     "activity-button-radius": {
       "$type": "dimension",
       "$value": "10.22px",
-      "$description": "活动入口按钮圆角 10.22px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "活动入口按钮圆角 10.22px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮圆角",
@@ -919,7 +919,7 @@
     "logo-height": {
       "$type": "dimension",
       "$value": "26px",
-      "$description": "叮咚特色标题 Logo 高度 26px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "叮咚特色标题 Logo 高度 26px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo高度",
@@ -931,7 +931,7 @@
     "logo-width": {
       "$type": "dimension",
       "$value": "175px",
-      "$description": "叮咚特色标题 Logo 宽度 175px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "叮咚特色标题 Logo 宽度 175px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo宽度",
@@ -943,7 +943,7 @@
     "tile-height": {
       "$type": "dimension",
       "$value": "85px",
-      "$description": "功能磁贴高度 85px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴高度 85px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片高度",
@@ -955,7 +955,7 @@
     "tile-image-radius": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "功能磁贴图片圆角 4px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴图片圆角 4px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片圆角",
@@ -967,7 +967,7 @@
     "tile-image-size": {
       "$type": "dimension",
       "$value": "50px",
-      "$description": "功能磁贴图片尺寸 50px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴图片尺寸 50px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片尺寸",
@@ -979,7 +979,7 @@
     "tile-label-width": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "功能磁贴文案容器宽度 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴文案容器宽度 60px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案宽度",
@@ -991,7 +991,7 @@
     "tile-radius": {
       "$type": "dimension",
       "$value": "9px",
-      "$description": "功能磁贴圆角 9px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴圆角 9px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片圆角",
@@ -1003,7 +1003,7 @@
     "tile-text-color": {
       "$type": "color",
       "$value": "#1A1A1A",
-      "$description": "功能磁贴文案颜色 #1A1A1A（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴文案颜色 #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案颜色",
@@ -1015,7 +1015,7 @@
     "tile-width": {
       "$type": "dimension",
       "$value": "74px",
-      "$description": "功能磁贴宽度 74px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
+      "$description": "功能磁贴宽度 74px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片宽度",
@@ -1201,7 +1201,7 @@
     "badge-width": {
       "$type": "dimension",
       "$value": "31px",
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标固定宽度 31px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸",
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标固定宽度 31px（Figma AJikPirZmrpaP59L6Gqhnn 10145:21485），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标宽度",
@@ -1681,7 +1681,7 @@
     "badge-text": {
       "$type": "color",
       "$value": "#3F292A",
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」右上角「免费菜」印章文字色 #3F292A，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」右上角「免费菜」印章文字色 #3F292A，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·免费菜徽章文字",
@@ -1693,7 +1693,7 @@
     "station-badge-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.3)",
-      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应首页顶部地址栏组件「定位」，不是另一个名字相近的楼层「定位栏」。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，Figma AJikPirZmrpaP59L6Gqhnn 22716:7743）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应首页顶部地址栏组件「定位」，不是另一个名字相近的楼层「定位栏」。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点角标底色",
@@ -1809,7 +1809,7 @@
     "frenzy-height": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "模块标题今日疯抢容器高 22px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）",
+      "$description": "模块标题今日疯抢容器高 22px（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273）",
       "$extensions": {
         "com.ddmc": {
           "label": "模块标题·今日疯抢容器高度",
@@ -1821,7 +1821,7 @@
     "frenzy-width": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "模块标题今日疯抢容器宽 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量",
+      "$description": "模块标题今日疯抢容器宽 60px（Figma AJikPirZmrpaP59L6Gqhnn 10145:19273）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量",
       "$extensions": {
         "com.ddmc": {
           "label": "模块标题·今日疯抢容器宽度",

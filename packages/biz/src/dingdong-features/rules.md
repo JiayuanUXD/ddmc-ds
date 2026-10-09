@@ -1,6 +1,6 @@
 # DingdongFeatures 叮咚特色组件
 
-> 设计来源：Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478（前景图 bar）/ `22716:25520`（心智 tab）
+> 设计来源：Figma AJikPirZmrpaP59L6Gqhnn 22716:25478（前景图 bar）/ `22716:25520`（心智 tab）
 
 ## 组件状态：draft
 

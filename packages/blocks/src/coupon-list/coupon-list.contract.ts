@@ -43,7 +43,7 @@ export const couponListDef = blockDef({
   status: 'draft',
   summary: '优惠面板中展示一组可领取/可使用的优惠券（会员专享券、可用优惠券等）',
   source: 'packages/blocks/src/coupon-list',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144209' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:144209' },
   props: couponListProps,
   slots: ['content'],
   events: [

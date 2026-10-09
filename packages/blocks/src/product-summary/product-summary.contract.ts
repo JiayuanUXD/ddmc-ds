@@ -39,7 +39,7 @@ export const productSummaryDef = blockDef({
   status: 'draft',
   summary: '商详首屏的心智腰封 + 白色信息卡：规格、价格、标题、卖点、基础信息与真诚卡',
   source: 'packages/blocks/src/product-summary',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:142904' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142904' },
   props: productSummaryProps,
   slots: ['content'],
   events: [

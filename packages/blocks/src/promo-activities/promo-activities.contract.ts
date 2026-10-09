@@ -25,7 +25,7 @@ export const promoActivitiesDef = blockDef({
   status: 'draft',
   summary: '优惠面板中展示满减/任选/绿卡专享等优惠活动明细与赠品，底部可查看全部',
   source: 'packages/blocks/src/promo-activities',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144137' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:144137' },
   props: promoActivitiesProps,
   slots: ['content'],
   events: [{ name: 'viewAll', label: '查看全部' }],

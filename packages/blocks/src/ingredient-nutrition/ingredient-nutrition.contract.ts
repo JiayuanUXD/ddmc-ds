@@ -57,7 +57,7 @@ export const ingredientNutritionDef = blockDef({
   status: 'draft',
   summary: '商详页配料与营养成分楼层：包含配料表、配料干净标识、规格切换（每100g/每份）、可横滑营养成分表及营养特征标签',
   source: 'packages/blocks/src/ingredient-nutrition',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143034' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:143034' },
   props: ingredientNutritionProps,
   slots: ['content'],
   events: [

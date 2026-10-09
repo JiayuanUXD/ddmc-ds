@@ -19,7 +19,7 @@ export const faqDef = blockDef({
   status: 'draft',
   summary: '商详页常见问题卡片：标题栏展示问题总数与查看更多箭头，卡片内部展示黄底「问」与绿底「答」及解答内容',
   source: 'packages/blocks/src/faq',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:143133' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:143133' },
   props: faqProps,
   slots: ['content'],
   events: [{ name: 'press', label: '点击常见问题整卡' }],

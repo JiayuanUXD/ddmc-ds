@@ -23,7 +23,7 @@ export const priceEstimateDef = blockDef({
   status: 'draft',
   summary: '优惠面板中展示按购买份数计算的预估单价与减免明细，通常按份数各放一个实例',
   source: 'packages/blocks/src/price-estimate',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '25708:144104' },
+  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:144104' },
   props: priceEstimateProps,
   slots: ['content'],
   variants: [

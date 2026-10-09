@@ -1,5 +1,7 @@
 # 旧仓库文件 → Figma 节点对照（只读查一次的结果，改写用）
 
+> **修复轮 1 更正（2026-10-09）**：下表里「文件 key 按默认取 An7Yb」的行有一部分写错了。主会话用 Figma API 核对后，只在 AJik 的节点（如 `10145:19273`、`10145:21485`、`10145:67460`、`19359:28308`、`22716:7743`、`22716:25478`、`22716:25520`、全部 `25708:*`）在现行内容里已改成 `AJikPirZmrpaP59L6Gqhnn`。以 `fix1/figma-file-check.md` 与 `tools/structure/test/fixtures/figma-verified-nodes.json` 为准，本表保留改写当时的原样。
+
 2026-10-09 在改写期间只读地查了一次 `~/App/ddds`：三条只读命令——(1) 在 `src/`、`mocks/` 里 grep 含「figma / node / 节点」与「数字:数字」的注释行；
 (2) grep 写明 Figma 文件 key 的行；(3) 对 24 个仍缺注释的文件看前 6 行。没有调用 Figma API，没有复制任何文件进仓库。
 查到的注释原文摘录见 `lookup-notes.txt`、`lookup-filekeys.txt`（只列主检出，不含旧仓库里的工作树副本）。改写完成后仓库里没有任何东西再读它。

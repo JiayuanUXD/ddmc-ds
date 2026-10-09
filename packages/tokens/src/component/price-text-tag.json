@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:67460）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）"
+      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（Figma AJikPirZmrpaP59L6Gqhnn 10145:67460）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）"
     }
   }
 }

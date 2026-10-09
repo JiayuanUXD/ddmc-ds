@@ -1,6 +1,6 @@
 # 疯抢价标签（FrenzyPriceTag）使用规则
 
-视觉来源：Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485。
+视觉来源：Figma AJikPirZmrpaP59L6Gqhnn 10145:21485。
 
 ## 什么时候用
 
@@ -45,7 +45,7 @@ import { FrenzyPriceTag } from '@ddmc-ds/ui'
 
 ## 设计稿对比
 
-设计取值出处：Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485（此前逐行核对的记录见历史报告）。
+设计取值出处：Figma AJikPirZmrpaP59L6Gqhnn 10145:21485（此前逐行核对的记录见历史报告）。
 
 | 属性 | 设计取值 | 新实现取值 | 匹配 |
 |------|------|------|------|

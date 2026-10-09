@@ -2,7 +2,7 @@
 // 24×24 容器的内部比例，不是设计变量，不登记 token——写法与 tab-bar/assets/layers.ts 同一套约定
 // （百分比字面量，`pnpm lint:tokens` 的 `allowPercentages: true` 放行）。
 //
-// 设计稿这三层原本是像素绝对定位（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743），按控制方裁决换算成"像素 ÷ 24 × 100"，
+// 设计稿这三层原本是像素绝对定位（Figma AJikPirZmrpaP59L6Gqhnn 22716:7743），按控制方裁决换算成"像素 ÷ 24 × 100"，
 // 四舍五入到 4 位小数，注释里写清楚换算前的像素来源；渲染写法与「底部导航」（Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561）的
 // LayerImg helper（`position:absolute` 包装 div + `alt=""` `aria-hidden` 铺满 100%×100% 的 `<img>`）。
 import type { LayeredImageLayer } from '../../layered-image.js'
