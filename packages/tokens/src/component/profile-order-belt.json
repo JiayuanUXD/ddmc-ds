@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "订单入口图标容器宽高（触控区，图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:413 width: 40, height: 40"
+      "$description": "订单入口图标容器宽高 40×40（触控区，图片按原尺寸居中、不超出容器）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "tracking-bg": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "订单跟踪卡底色：ddds src/dev/pages/我的.tsx:434 background: '#fafafc'"
+      "$description": "订单跟踪卡底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "tracking-status-text": {
       "$type": "typography",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "订单跟踪卡「分拣中」：ddds src/dev/pages/我的.tsx:438 fontSize: 12, fontWeight: 500, lineHeight: '14px'"
+      "$description": "订单跟踪卡「分拣中」：12px/14px、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     }
   }
 }

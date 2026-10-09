@@ -229,7 +229,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「键盘」组件底部内边距 34px，src/components/键盘/键盘.tsx 第 138 行）"
+      "$description": "阶段 2 任务 5：按代理普查补充（「键盘」组件底部内边距 34px，Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）"
     },
     "36": {
       "$type": "dimension",
@@ -307,7 +307,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库商详卡片外边距 9px（如 促销栏/服务栏 margin: \"9px 9px 0\"）"
+        "$description": "商详卡片外边距 9px（如 促销栏/服务栏外边距 9px 9px 0）"
       }
     },
     "card": {
@@ -320,7 +320,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库白色信息卡内边距 9px（首屏信息区/促销栏/服务栏一致）"
+        "$description": "白色信息卡内边距 9px（首屏信息区/促销栏/服务栏一致）"
       }
     },
     "stack": {

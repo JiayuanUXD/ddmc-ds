@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "购物车商品行商品图尺寸，ddds src/dev/pages/购物车.tsx:175 原值 width: 75, height: 75（失效商品图同为 75，:242）"
+      "$description": "购物车商品行商品图尺寸 75×75，失效商品图同为 75（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）"
     },
     "image-overlay": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "购物车商品图上叠的正片叠底色，ddds src/dev/pages/购物车.tsx:178 原值 background: '#f8f8f8', mixBlendMode: 'multiply'（底下是白底 :176）"
+      "$description": "购物车商品图上叠的正片叠底色 #F8F8F8（mix-blend-mode: multiply，底下是白底）（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）"
     }
   }
 }

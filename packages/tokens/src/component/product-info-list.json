@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表左列参数名称宽度 90px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"
+      "$description": "商品信息列表左列参数名称宽度 90px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     },
     "header-padding-bottom": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表标题行下内边距 11px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 12 行"
+      "$description": "商品信息列表标题行下内边距 11px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     },
     "row-padding-y": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表行垂直内边距 9px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
+      "$description": "商品信息列表行垂直内边距 9px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     },
     "row-padding-bottom-with-border": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表带边框行底内边距 8px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行"
+      "$description": "商品信息列表带边框行底内边距 8px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     },
     "title-line-height": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表标题行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 13 行"
+      "$description": "商品信息列表标题行高 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     },
     "label-line-height": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "商品信息列表标签行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行"
+      "$description": "商品信息列表标签行高 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）"
     }
   }
 }

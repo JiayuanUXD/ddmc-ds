@@ -17,7 +17,7 @@
     "ai-badge-radius": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "ddds 加购栏「AI助手」提示条的非对称圆角：右上/左上/右下三个角 7px，左下角是已有的 dimension.2（做出朝向 AI 图标的「对话气泡」尖角），不在通用 dimension 阶梯里",
+      "$description": "加购栏「AI助手」提示条的非对称圆角：右上/左上/右下三个角 7px，左下角是已有的 dimension.2（做出朝向 AI 图标的「对话气泡」尖角），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "加购栏·AI 提示条圆角",
@@ -31,7 +31,7 @@
     "count-padding-x-large": {
       "$type": "dimension",
       "$value": "5.5px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:59（`const px = isLarge ? 5.5 : 3.5`），数字类型多位数（胶囊形）时的左右内边距，单个数字（正方形）时不加这个内边距",
+      "$description": "数字类型多位数（胶囊形）·大尺寸的左右内边距 5.5（小尺寸 3.5，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），单个数字（正方形）时不加这个内边距",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·数字左右内边距-大",
@@ -43,7 +43,7 @@
     "count-padding-x-small": {
       "$type": "dimension",
       "$value": "3.5px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:59，数字类型·小尺寸多位数时的左右内边距",
+      "$description": "数字类型·小尺寸多位数时的左右内边距 3.5（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·数字左右内边距-小",
@@ -55,7 +55,7 @@
     "dot-size-large": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:46（`const size = isLarge ? 8 : 6`），红点类型·大尺寸的直径，不在通用 dimension 阶梯里的组件专属值",
+      "$description": "红点类型·大尺寸的直径 8（小尺寸 6，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），不在通用 dimension 阶梯里的组件专属值",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·红点尺寸-大",
@@ -67,7 +67,7 @@
     "dot-size-small": {
       "$type": "dimension",
       "$value": "6px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:46，红点类型·小尺寸的直径",
+      "$description": "红点类型·小尺寸的直径 6（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·红点尺寸-小",
@@ -79,7 +79,7 @@
     "text-padding-left-large": {
       "$type": "dimension",
       "$value": "3.5px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:81（`plPx = isLarge ? 3.5 : 2.5`），文字类型（左下直角）·大尺寸的左内边距",
+      "$description": "文字类型（左下直角）·大尺寸的左内边距 3.5（小尺寸 2.5，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字左内边距-大",
@@ -91,7 +91,7 @@
     "text-padding-left-small": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:81，文字类型·小尺寸的左内边距",
+      "$description": "文字类型·小尺寸的左内边距 2.5（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字左内边距-小",
@@ -103,7 +103,7 @@
     "text-padding-right-large": {
       "$type": "dimension",
       "$value": "5.5px",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:82（`prPx = isLarge ? 5.5 : 4`），文字类型·大尺寸的右内边距；左右不对称（左下直角的视觉重心偏右）",
+      "$description": "文字类型·大尺寸的右内边距 5.5（小尺寸 4，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；左右不对称（左下直角的视觉重心偏右）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字右内边距-大",
@@ -115,7 +115,7 @@
     "text-padding-right-small": {
       "$type": "dimension",
       "$value": "{dimension.4}",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:82，文字类型·小尺寸的右内边距，取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护",
+      "$description": "文字类型·小尺寸的右内边距 4（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字右内边距-小",
@@ -129,7 +129,7 @@
     "disabled-fill": {
       "$type": "color",
       "$value": "{color.neutral.200}",
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:84（BgLayer 的 fill 三元表达式：状态为「默认」时用 accentGreen.primary，否则用 dark.black20），\"不可选中\"状态的灰色实心填充，与 color.neutral.200（旧仓库 dark.black20，#CCCCCC）同值；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值",
+      "$description": "\"不可选中\"状态的灰色实心填充 dark.black20（「默认」状态为 accentGreen.primary，Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967），与 color.neutral.200（色板 dark.black20，#CCCCCC）同值；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·不可选中填充色",
@@ -141,7 +141,7 @@
     "oos-stroke": {
       "$type": "color",
       "$value": "#DCDCDC",
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:19（`const STROKE_OOS = '#DCDCDC' // 缺货加购描边 — Figma 导出值，不在通用色板中`），\"缺货加购\"状态白底外的 0.5px 描边色；旧仓库当时的做法是在组件顶部定义局部常量，新仓库不允许局部常量/硬编码，登记为组件值",
+      "$description": "\"缺货加购\"状态白底外的 0.5px 描边色 #DCDCDC（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967），Figma 导出值，不在通用色板中；不允许局部常量/硬编码，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·缺货加购描边色",
@@ -153,7 +153,7 @@
     "size-large": {
       "$type": "dimension",
       "$value": "26px",
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:23（sizeMap 常量的 '26px' 档，px 值 26），大尺寸商品卡片（首页推荐、搜索结果）搭配的按钮直径；不在通用 dimension 阶梯里（22/26 都不是既有步长）",
+      "$description": "大尺寸商品卡片（首页推荐、搜索结果）搭配的按钮直径 26（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）；不在通用 dimension 阶梯里（22/26 都不是既有步长）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·尺寸-大",
@@ -165,7 +165,7 @@
     "size-medium": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:24（sizeMap 常量的 '22px' 档，px 值 22），中尺寸商品卡片（分类列表）搭配的按钮直径",
+      "$description": "中尺寸商品卡片（分类列表）搭配的按钮直径 22（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·尺寸-中",
@@ -177,7 +177,7 @@
     "size-small": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:25（sizeMap 常量的 '18px' 档，px 值 18），小尺寸/紧凑列表商品卡片搭配的按钮直径；取值与通用 dimension 阶梯的 18 一致，为与 size-large/size-medium 同组维护，这里仍登记为组件值而不是直接引用 dimension.18",
+      "$description": "小尺寸/紧凑列表商品卡片搭配的按钮直径 18（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）；取值与通用 dimension 阶梯的 18 一致，为与 size-large/size-medium 同组维护，这里仍登记为组件值而不是直接引用 dimension.18",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车按钮·尺寸-小",
@@ -191,7 +191,7 @@
     "image-overlay": {
       "$type": "color",
       "$value": "#F8F8F8",
-      "$description": "购物车商品图上叠的正片叠底色，ddds src/dev/pages/购物车.tsx:178 原值 background: '#f8f8f8', mixBlendMode: 'multiply'（底下是白底 :176）",
+      "$description": "购物车商品图上叠的正片叠底色 #F8F8F8（mix-blend-mode: multiply，底下是白底）（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车商品组·商品图叠色",
@@ -203,7 +203,7 @@
     "image-size": {
       "$type": "dimension",
       "$value": "75px",
-      "$description": "购物车商品行商品图尺寸，ddds src/dev/pages/购物车.tsx:175 原值 width: 75, height: 75（失效商品图同为 75，:242）",
+      "$description": "购物车商品行商品图尺寸 75×75，失效商品图同为 75（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车商品组·商品图边长",
@@ -217,7 +217,7 @@
     "button-width": {
       "$type": "dimension",
       "$value": "105px",
-      "$description": "「去结算」按钮宽度，ddds src/dev/pages/购物车.tsx:535 原值 width: 105（渐变用 gradient.promo-red，原值 linear-gradient(to right, #ff5758, #ef3d3e)，ΔE2000 0）",
+      "$description": "「去结算」按钮宽度 105（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；按钮渐变用 gradient.promo-red（#FF5758 → #EF3D3E 向右，ΔE2000 0）",
       "$extensions": {
         "com.ddmc": {
           "label": "购物车结算栏·结算按钮宽",
@@ -231,7 +231,7 @@
     "all-button-width": {
       "$type": "dimension",
       "$value": "33px",
-      "$description": "右侧固定「全部」按钮宽度，高度撑满 70 行高，ddds src/dev/pages/分类页.tsx:336 原值 height: 70, width: 33",
+      "$description": "右侧固定「全部」按钮宽度 33，高度撑满 70 的行高（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·全部按钮宽",
@@ -243,7 +243,7 @@
     "category-row-height": {
       "$type": "dimension",
       "$value": "70px",
-      "$description": "分类页一级分类横向滚动区域高度，ddds src/dev/pages/分类页.tsx:274 原值 height: 70",
+      "$description": "分类页一级分类横向滚动区域高度 70（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类行高",
@@ -255,7 +255,7 @@
     "icon-box-height": {
       "$type": "dimension",
       "$value": "45px",
-      "$description": "一级分类图标容器固定高度，图标底部对齐，ddds src/dev/pages/分类页.tsx:300 原值 width: 61, height: 45",
+      "$description": "一级分类图标容器固定高度 45（宽 61），图标底部对齐（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类图标容器高",
@@ -267,7 +267,7 @@
     "icon-size": {
       "$type": "dimension",
       "$value": "39px",
-      "$description": "一级分类未选中态图标尺寸，ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 39",
+      "$description": "一级分类未选中态图标尺寸 39（选中态 45）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·未选中态图标尺寸",
@@ -279,7 +279,7 @@
     "icon-size-selected": {
       "$type": "dimension",
       "$value": "45px",
-      "$description": "一级分类选中态图标尺寸（撑满 45 的图标容器），ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 45",
+      "$description": "一级分类选中态图标尺寸 45，撑满 45 的图标容器（未选中 39）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·选中态图标尺寸",
@@ -291,7 +291,7 @@
     "item-gap": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "一级分类图标与文字标签间距，ddds src/dev/pages/分类页.tsx:294 原值 gap: 4",
+      "$description": "一级分类图标与文字标签间距 4（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类图标与文字间距",
@@ -303,7 +303,7 @@
     "item-height": {
       "$type": "dimension",
       "$value": "67px",
-      "$description": "一级分类项固定高度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 67",
+      "$description": "一级分类项固定高度 67（项尺寸 61×67）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类项高",
@@ -315,7 +315,7 @@
     "item-width": {
       "$type": "dimension",
       "$value": "61px",
-      "$description": "一级分类项固定宽度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 61",
+      "$description": "一级分类项固定宽度 61（项尺寸 61×67）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类项宽",
@@ -327,7 +327,7 @@
     "label-height": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "一级分类文字标签容器固定高度，ddds src/dev/pages/分类页.tsx:317 原值 height: 16",
+      "$description": "一级分类文字标签容器固定高度 16（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签高",
@@ -339,7 +339,7 @@
     "label-padding-x": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "一级分类文字标签左右内边距，ddds src/dev/pages/分类页.tsx:319 原值 padding: '0 4px'",
+      "$description": "一级分类文字标签左右内边距 4（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签横向内边距",
@@ -351,7 +351,7 @@
     "label-radius": {
       "$type": "dimension",
       "$value": "30px",
-      "$description": "一级分类文字标签圆角，ddds src/dev/pages/分类页.tsx:319 原值 borderRadius: 30",
+      "$description": "一级分类文字标签圆角 30（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类文字标签圆角",
@@ -363,7 +363,7 @@
     "list-padding-left": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "一级分类横向滚动区左内边距，ddds src/dev/pages/分类页.tsx:280 原值 paddingLeft: 7",
+      "$description": "一级分类横向滚动区左内边距 7（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表左内边距",
@@ -375,7 +375,7 @@
     "list-padding-right": {
       "$type": "dimension",
       "$value": "44px",
-      "$description": "一级分类横向滚动区右内边距（为右侧「全部」按钮留位），ddds src/dev/pages/分类页.tsx:280 原值 paddingRight: 44",
+      "$description": "一级分类横向滚动区右内边距 44，为右侧「全部」按钮留位（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表右内边距",
@@ -387,7 +387,7 @@
     "list-padding-top": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "一级分类横向滚动区上内边距，ddds src/dev/pages/分类页.tsx:281 原值 paddingTop: 3",
+      "$description": "一级分类横向滚动区上内边距 3（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类列表上内边距",
@@ -401,7 +401,7 @@
     "sidebar-row-height": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "二级分类每行高度，ddds src/dev/pages/分类页.tsx:378 原值 height: 48",
+      "$description": "二级分类每行高度 48（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·二级分类行高",
@@ -413,7 +413,7 @@
     "sidebar-width": {
       "$type": "dimension",
       "$value": "85px",
-      "$description": "二级分类侧栏宽度，ddds src/dev/pages/分类页.tsx:368 原值 width: 85（ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现）",
+      "$description": "二级分类侧栏宽度 85（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·二级分类侧栏宽",
@@ -425,7 +425,7 @@
     "sub-tag-bar-height": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "三级标签栏高度，ddds src/dev/pages/分类页.tsx:416 原值 height: 40",
+      "$description": "三级标签栏高度 40（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·三级标签栏高",
@@ -437,7 +437,7 @@
     "sub-tag-height": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "三级标签高度，ddds src/dev/pages/分类页.tsx:431 原值 height: 22",
+      "$description": "三级标签高度 22（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·三级标签高",
@@ -451,7 +451,7 @@
     "avatar-placeholder-bg": {
       "$type": "color",
       "$value": "#353535",
-      "$description": "Figma 专属值——ddds GroupedRow 无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间）；按架构方案 §3.5「不设局部常量例外：确实需要的特殊值，登记为组件值」登记为组件值，而不是就近取整或做成组件内局部常量",
+      "$description": "Figma 专属值——列表行无头像图时的占位背景色，色板里没有精确对应的色阶（介于 neutral.700 #4D4D4D 与 neutral.900 #1A1A1A 之间）；按架构方案 §3.5「不设局部常量例外：确实需要的特殊值，登记为组件值」登记为组件值，而不是就近取整或做成组件内局部常量",
       "$extensions": {
         "com.ddmc": {
           "label": "列表行·头像占位背景",
@@ -663,7 +663,7 @@
     "amount-width": {
       "$type": "dimension",
       "$value": "102px",
-      "$description": "ddds 优惠券卡片左侧面额区固定宽度 102px，决定面额区与右侧信息区的分栏比例，不在通用 dimension 阶梯里；与「已膨胀」印章直径、按钮内边距等纯装饰性数值不同，这是卡片的核心结构尺寸，因此登记为组件值而不是简化省略",
+      "$description": "优惠券卡片左侧面额区固定宽度 102px，决定面额区与右侧信息区的分栏比例，不在通用 dimension 阶梯里；与「已膨胀」印章直径、按钮内边距等纯装饰性数值不同，这是卡片的核心结构尺寸，因此登记为组件值而不是简化省略",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·面额区宽度",
@@ -675,7 +675,7 @@
     "content-min-height": {
       "$type": "dimension",
       "$value": "71px",
-      "$description": "ddds 优惠券卡片右侧信息区里标题/剩余提示/说明这一段的最小高度 71px（min-h-[71px]，不含「使用范围」行），不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片右侧信息区里标题/剩余提示/说明这一段的最小高度 71px（不含「使用范围」行），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·标题信息区最小高度",
@@ -687,7 +687,7 @@
     "content-padding-right-with-button": {
       "$type": "dimension",
       "$value": "78px",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码 pr-[78px]，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里",
+      "$description": "阶段 2 任务 5：按代理普查补充（右内边距 78px，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·信息区含按钮时的右内边距",
@@ -699,7 +699,7 @@
     "divider": {
       "$type": "color",
       "$value": "{color.neutral.200}",
-      "$description": "ddds 优惠券卡片「使用范围」行上方虚线分隔色（dark.black20），精确对应 color.neutral.200；语义层 border.default/subtle 分别别名到 neutral.100/50，都不精确对应",
+      "$description": "优惠券卡片「使用范围」行上方虚线分隔色（dark.black20），精确对应 color.neutral.200；语义层 border.default/subtle 分别别名到 neutral.100/50，都不精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·使用范围分隔线",
@@ -711,7 +711,7 @@
     "expand-arrow-height": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图高度，不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图高度，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀箭头高度",
@@ -723,7 +723,7 @@
     "expand-arrow-left": {
       "$type": "dimension",
       "$value": "57px",
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图的绝对定位左偏移（top 偏移 4px 复用已有 dimension.4），不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图的绝对定位左偏移（top 偏移 4px 复用已有 dimension.4），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀箭头左偏移",
@@ -735,7 +735,7 @@
     "expand-arrow-width": {
       "$type": "dimension",
       "$value": "17px",
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图宽度，不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图宽度，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀箭头宽度",
@@ -747,7 +747,7 @@
     "expand-height": {
       "$type": "dimension",
       "$value": "26px",
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮固定高度 26px（其余两个按钮由内边距撑开，只有这一个按钮因为要给箭头贴图留白而设了固定高度），不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片「立即膨胀」按钮固定高度 26px（其余两个按钮由内边距撑开，只有这一个按钮因为要给箭头贴图留白而设了固定高度），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀按钮高度",
@@ -759,7 +759,7 @@
     "member-accent": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "ddds 优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处在 ddds 源码里是同一个取值，登记为一个组件值复用",
+      "$description": "优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处是同一个取值，登记为一个组件值复用",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券主色",
@@ -771,7 +771,7 @@
     "member-border": {
       "$type": "color",
       "$value": "rgba(229, 163, 0, 0.2)",
-      "$description": "ddds 优惠券卡片会员券卡片描边，Figma 专属半透明值，色板任何色阶都没有精确对应",
+      "$description": "优惠券卡片会员券卡片描边，Figma 专属半透明值，色板任何色阶都没有精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券描边",
@@ -783,7 +783,7 @@
     "member-divider": {
       "$type": "color",
       "$value": "#FFE796",
-      "$description": "ddds 优惠券卡片会员券左右分区虚线颜色，Figma 专属值，色板任何色阶都没有精确对应",
+      "$description": "优惠券卡片会员券左右分区虚线颜色，Figma 专属值，色板任何色阶都没有精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券分隔线",
@@ -795,7 +795,7 @@
     "panel-min-height": {
       "$type": "dimension",
       "$value": "99px",
-      "$description": "ddds 优惠券卡片左侧面额区与右侧信息区的最小高度都是 99px（min-h-[99px]），保证不同内容（有无说明/使用范围）的两张卡片高度一致，不在通用 dimension 阶梯里；左右两处在 ddds 源码里是同一个取值，登记为一个组件值复用",
+      "$description": "优惠券卡片左侧面额区与右侧信息区的最小高度都是 99px，保证不同内容（有无说明/使用范围）的两张卡片高度一致，不在通用 dimension 阶梯里；左右两处是同一个取值，登记为一个组件值复用",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·面额区/信息区最小高度",
@@ -807,7 +807,7 @@
     "regular-border": {
       "$type": "color",
       "$value": "{color.red.150}",
-      "$description": "ddds 优惠券卡片普通券描边与虚线分隔线颜色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；两处在 ddds 源码里是同一个取值，登记为一个组件值复用",
+      "$description": "优惠券卡片普通券描边与虚线分隔线颜色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；两处是同一个取值，登记为一个组件值复用",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·普通券描边",
@@ -819,7 +819,7 @@
     "stamp-color": {
       "$type": "color",
       "$value": "{color.member-gold.300}",
-      "$description": "ddds 优惠券卡片「已膨胀」印章描边/文字色（accentGoldMember.gold2 #F0CB72），精确对应 color.member-gold.300；与会员券主色（rank-gold 色相）不同色相，分开登记",
+      "$description": "优惠券卡片「已膨胀」印章描边/文字色（accentGoldMember.gold2 #F0CB72），精确对应 color.member-gold.300；与会员券主色（rank-gold 色相）不同色相，分开登记",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·已膨胀印章色",
@@ -831,7 +831,7 @@
     "stamp-rotation": {
       "$type": "number",
       "$value": -18.5,
-      "$description": "ddds 优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1deg)) 换算成角度，不写死角度数值",
+      "$description": "优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1deg)) 换算成角度，不写死角度数值",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·已膨胀印章旋转角度",
@@ -843,7 +843,7 @@
     "stamp-size": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "ddds 优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里",
+      "$description": "优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·已膨胀印章直径",
@@ -857,7 +857,7 @@
     "action-row-height": {
       "$type": "dimension",
       "$value": "56px",
-      "$description": "阶段 3 任务 10：两个 action 水平并排时整行的高度，即中间竖分割线本身的高度（ddds 弹窗.tsx 第 111 行 height:56）；ddds 源码里这个高度是靠竖分割线的显式高度撑开整行（两侧按钮用 alignSelf:'stretch'，第 107/115 行，跟着拉伸到同样高度），不是按钮 padding 算出来的，因此单独登记，不能从 button-text 的字号行高+padding 推导出来。不在通用尺寸阶梯范围内，登记为组件值",
+      "$description": "阶段 3 任务 10：两个 action 水平并排时整行的高度 56，即中间竖分割线本身的高度（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）；这个高度是靠竖分割线的显式高度撑开整行（两侧按钮跟着拉伸到同样高度），不是按钮 padding 算出来的，因此单独登记，不能从 button-text 的字号行高+padding 推导出来。不在通用尺寸阶梯范围内，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·双按钮行高度",
@@ -869,7 +869,7 @@
     "description-max-height": {
       "$type": "dimension",
       "$value": "240px",
-      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 192 行 scrollable=true 时正文区 maxHeight:240（超出内部滚动，对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值",
+      "$description": "阶段 3 任务 10：开启描述区可滚动时正文区最大高度 240，超出内部滚动（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·正文可滚动最大高度",
@@ -881,7 +881,7 @@
     "width": {
       "$type": "dimension",
       "$value": "320px",
-      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 147 行卡片固定宽度 320px（src/components/弹窗/弹窗.tsx），三种结构（反馈/确认/输入）共用同一个卡片宽度；不在通用尺寸阶梯（0-72px）范围内，登记为组件值。卡片内文字区/输入框区在 ddds 源码里另外写死 width:272（第 171/211 行），本组件按「320 卡片宽度 - 24×2 内容左右内边距 = 272」用布局（100% 宽度）表达，不重复登记这个可推导的数值，见 rules.md",
+      "$description": "阶段 3 任务 10：弹窗卡片固定宽度 320px（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），三种结构（反馈/确认/输入）共用同一个卡片宽度；不在通用尺寸阶梯（0-72px）范围内，登记为组件值。卡片内文字区/输入框区宽 272，本组件按「320 卡片宽度 - 24×2 内容左右内边距 = 272」用布局（100% 宽度）表达，不重复登记这个可推导的数值，见 rules.md",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·卡片宽度",
@@ -895,7 +895,7 @@
     "activity-button-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "活动入口按钮高度 18px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 33 行",
+      "$description": "活动入口按钮高度 18px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮高度",
@@ -907,7 +907,7 @@
     "activity-button-radius": {
       "$type": "dimension",
       "$value": "10.22px",
-      "$description": "活动入口按钮圆角 10.22px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 32 行",
+      "$description": "活动入口按钮圆角 10.22px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮圆角",
@@ -919,7 +919,7 @@
     "logo-height": {
       "$type": "dimension",
       "$value": "26px",
-      "$description": "叮咚特色标题 Logo 高度 26px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行",
+      "$description": "叮咚特色标题 Logo 高度 26px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo高度",
@@ -931,7 +931,7 @@
     "logo-width": {
       "$type": "dimension",
       "$value": "175px",
-      "$description": "叮咚特色标题 Logo 宽度 175px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行",
+      "$description": "叮咚特色标题 Logo 宽度 175px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·Logo宽度",
@@ -943,7 +943,7 @@
     "tile-height": {
       "$type": "dimension",
       "$value": "85px",
-      "$description": "功能磁贴高度 85px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行",
+      "$description": "功能磁贴高度 85px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片高度",
@@ -955,7 +955,7 @@
     "tile-image-radius": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "功能磁贴图片圆角 4px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行",
+      "$description": "功能磁贴图片圆角 4px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片圆角",
@@ -967,7 +967,7 @@
     "tile-image-size": {
       "$type": "dimension",
       "$value": "50px",
-      "$description": "功能磁贴图片尺寸 50px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行",
+      "$description": "功能磁贴图片尺寸 50px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片图片尺寸",
@@ -979,7 +979,7 @@
     "tile-label-width": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "功能磁贴文案容器宽度 60px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 69 行",
+      "$description": "功能磁贴文案容器宽度 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案宽度",
@@ -991,7 +991,7 @@
     "tile-radius": {
       "$type": "dimension",
       "$value": "9px",
-      "$description": "功能磁贴圆角 9px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 60 行",
+      "$description": "功能磁贴圆角 9px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片圆角",
@@ -1003,7 +1003,7 @@
     "tile-text-color": {
       "$type": "color",
       "$value": "#1A1A1A",
-      "$description": "功能磁贴文案颜色 #1A1A1A，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 67 行",
+      "$description": "功能磁贴文案颜色 #1A1A1A（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案颜色",
@@ -1015,7 +1015,7 @@
     "tile-width": {
       "$type": "dimension",
       "$value": "74px",
-      "$description": "功能磁贴宽度 74px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行",
+      "$description": "功能磁贴宽度 74px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片宽度",
@@ -1029,7 +1029,7 @@
     "diamond-radius": {
       "$type": "dimension",
       "$value": "{radius.0-5}",
-      "$description": "ddds 分隔标题菱形圆角 0.5px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$description": "分隔标题菱形圆角 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·菱形圆角",
@@ -1041,7 +1041,7 @@
     "diamond-size": {
       "$type": "dimension",
       "$value": "{size.4}",
-      "$description": "ddds 分隔标题两侧菱形尺寸 4×4px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$description": "分隔标题两侧菱形尺寸 4×4px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·菱形尺寸",
@@ -1053,7 +1053,7 @@
     "diamond-text-gap-left": {
       "$type": "dimension",
       "$value": "7.17px",
-      "$description": "ddds 分隔标题左侧菱形到文字间距 7.17px（src/components/分隔标题/分隔标题.tsx 第 17 行）",
+      "$description": "分隔标题左侧菱形到文字间距 7.17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·左侧菱形到文字间距",
@@ -1065,7 +1065,7 @@
     "diamond-text-gap-right": {
       "$type": "dimension",
       "$value": "6.83px",
-      "$description": "ddds 分隔标题右侧文字到菱形间距 6.83px（src/components/分隔标题/分隔标题.tsx 第 20 行）",
+      "$description": "分隔标题右侧文字到菱形间距 6.83px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·右侧文字到菱形间距",
@@ -1077,7 +1077,7 @@
     "diamond-top": {
       "$type": "dimension",
       "$value": "17px",
-      "$description": "ddds 分隔标题菱形顶部偏移 17px（src/components/分隔标题/分隔标题.tsx 第 9 行）",
+      "$description": "分隔标题菱形顶部偏移 17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·菱形顶部偏移",
@@ -1089,7 +1089,7 @@
     "height": {
       "$type": "dimension",
       "$value": "{size.36}",
-      "$description": "ddds 分隔标题容器高度 36px（src/components/分隔标题/分隔标题.tsx 第 14 行）",
+      "$description": "分隔标题容器高度 36px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·容器高度",
@@ -1101,7 +1101,7 @@
     "line-diamond-gap-left": {
       "$type": "dimension",
       "$value": "10.83px",
-      "$description": "ddds 分隔标题左侧细线到菱形间距 10.83px（src/components/分隔标题/分隔标题.tsx 第 16 行）",
+      "$description": "分隔标题左侧细线到菱形间距 10.83px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·左侧线到菱形间距",
@@ -1113,7 +1113,7 @@
     "line-diamond-gap-right": {
       "$type": "dimension",
       "$value": "10.17px",
-      "$description": "ddds 分隔标题右侧菱形到细线间距 10.17px（src/components/分隔标题/分隔标题.tsx 第 21 行）",
+      "$description": "分隔标题右侧菱形到细线间距 10.17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·右侧菱形到线间距",
@@ -1125,7 +1125,7 @@
     "line-thickness": {
       "$type": "dimension",
       "$value": "0.5px",
-      "$description": "ddds 分隔标题细线厚度 0.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）",
+      "$description": "分隔标题细线厚度 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·细线厚度",
@@ -1137,7 +1137,7 @@
     "line-top": {
       "$type": "dimension",
       "$value": "18.5px",
-      "$description": "ddds 分隔标题细线顶部偏移 18.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）",
+      "$description": "分隔标题细线顶部偏移 18.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·细线顶部偏移",
@@ -1163,7 +1163,7 @@
     "answer-tag-padding-y": {
       "$type": "dimension",
       "$value": "3.5px",
-      "$description": "常见问题问答卡片中「答」标签微调对齐内边距 3.5px，来自 ddds src/blocks/常见问题/index.tsx 第 40 行",
+      "$description": "常见问题问答卡片中「答」标签微调对齐内边距 3.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）",
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·答标签垂直内边距",
@@ -1175,7 +1175,7 @@
     "card-bg": {
       "$type": "color",
       "$value": "#FAFAFC",
-      "$description": "常见问题问答卡片底色 #FAFAFC，来自 ddds src/blocks/常见问题/index.tsx 第 8 行",
+      "$description": "常见问题问答卡片底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）",
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·问答卡片底色",
@@ -1187,7 +1187,7 @@
     "question-tag-bg": {
       "$type": "color",
       "$value": "#FFB51C",
-      "$description": "常见问题「问」字角标黄色底色 #FFB51C，来自 ddds src/blocks/常见问题/index.tsx 第 37 行",
+      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）",
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·提问角标底色",
@@ -1201,7 +1201,7 @@
     "badge-width": {
       "$type": "dimension",
       "$value": "31px",
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标固定宽度 31px（疯抢价标签.tsx 第 32 行 `width: 31`），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸",
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标固定宽度 31px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标宽度",
@@ -1239,7 +1239,7 @@
     "bar-width": {
       "$type": "dimension",
       "$value": "134px",
-      "$description": "ddds HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（与 ddds 34px 一致）",
+      "$description": "HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（34px）",
       "$extensions": {
         "com.ddmc": {
           "label": "横条·宽度",
@@ -1253,7 +1253,7 @@
     "badge-bg": {
       "$type": "color",
       "$value": "#FF3133",
-      "$description": "金刚位图标右上角红色角标底色，ddds src/components/金刚位/金刚位.tsx:55 原值 '#FF3133'",
+      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
@@ -1265,7 +1265,7 @@
     "badge-line-height": {
       "$type": "dimension",
       "$value": "10px",
-      "$description": "金刚位角标文字行高，ddds src/components/金刚位/金刚位.tsx:69 原值 lineHeight '10px'",
+      "$description": "金刚位角标文字行高 10px（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标行高",
@@ -1277,7 +1277,7 @@
     "badge-padding-x": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "金刚位角标水平内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的左右 3px",
+      "$description": "金刚位角标水平内边距 3px（角标内边距 2.5px 3px 的左右）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标水平内边距",
@@ -1289,7 +1289,7 @@
     "badge-padding-y": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "金刚位角标垂直内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的上下 2.5px",
+      "$description": "金刚位角标垂直内边距 2.5px（角标内边距 2.5px 3px 的上下）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标垂直内边距",
@@ -1301,7 +1301,7 @@
     "badge-radius-round": {
       "$type": "dimension",
       "$value": "7.5px",
-      "$description": "金刚位角标左上/右上/右下圆角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 7.5px",
+      "$description": "金刚位角标左上/右上/右下圆角 7.5px（角标圆角 7.5px 7.5px 7.5px 2px）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标大圆角",
@@ -1313,7 +1313,7 @@
     "badge-radius-sharp": {
       "$type": "dimension",
       "$value": "2px",
-      "$description": "金刚位角标左下角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 2px",
+      "$description": "金刚位角标左下角圆角 2px（角标圆角 7.5px 7.5px 7.5px 2px）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标小圆角",
@@ -1325,7 +1325,7 @@
     "card-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.97)",
-      "$description": "ddds「金刚位」宫格卡片背景，ddds src/components/金刚位/金刚位.tsx:175 原值 'rgba(255,255,255,0.97)'",
+      "$description": "「金刚位」宫格卡片背景 rgba(255,255,255,0.97)（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·卡片背景色",
@@ -1337,7 +1337,7 @@
     "indicator-height": {
       "$type": "dimension",
       "$value": "5px",
-      "$description": "金刚位分页指示器高度，ddds src/components/金刚位/金刚位.tsx:124 原值 height 5",
+      "$description": "金刚位分页指示器高度 5（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页指示器高度",
@@ -1349,7 +1349,7 @@
     "indicator-pill-width": {
       "$type": "dimension",
       "$value": "12.5px",
-      "$description": "金刚位分页指示器滑块宽度，ddds src/components/金刚位/金刚位.tsx:111 原值 pillWidth = 12.5",
+      "$description": "金刚位分页指示器滑块宽度 12.5（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页滑块宽度",
@@ -1361,7 +1361,7 @@
     "indicator-track-width": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "金刚位分页指示器轨道宽度，ddds src/components/金刚位/金刚位.tsx:110 原值 trackWidth = 22",
+      "$description": "金刚位分页指示器轨道宽度 22（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·分页轨道宽度",
@@ -1373,7 +1373,7 @@
     "label-color-small": {
       "$type": "color",
       "$value": "#333333",
-      "$description": "金刚位小图标（38）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #333333（:22 注释「第三行小图标用 Dark/Primary #333」）",
+      "$description": "金刚位小图标（38）文字颜色 #333333（Dark/Primary；标准行用 #4D4D4D）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标标签文字颜色",
@@ -1385,7 +1385,7 @@
     "label-color-standard": {
       "$type": "color",
       "$value": "#4D4D4D",
-      "$description": "金刚位标准图标（48）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #4D4D4D（:22 注释「标准行用 Dark/2 #4D4D4D」）",
+      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
@@ -1397,7 +1397,7 @@
     "small-icon-size": {
       "$type": "dimension",
       "$value": "38px",
-      "$description": "金刚位小图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 38",
+      "$description": "金刚位小图标尺寸 38（标准图标 48）（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·小图标尺寸",
@@ -1409,7 +1409,7 @@
     "standard-icon-size": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "金刚位标准图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 48（组件缺省值同为 48，src/components/金刚位/金刚位.tsx:20）",
+      "$description": "金刚位标准图标尺寸 48（小图标 38 另见 icon-grid.small-icon-size；组件缺省值同为 48）（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准图标尺寸",
@@ -1423,7 +1423,7 @@
     "bg-height": {
       "$type": "dimension",
       "$value": "{dimension.15}",
-      "$description": "阶段 4 任务 2：ddds「配料标识」绿底背景高度 15px（src/components/配料标识/配料标识.tsx 第 20 行）",
+      "$description": "阶段 4 任务 2：「配料标识」绿底背景高度 15px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·底图高度",
@@ -1435,7 +1435,7 @@
     "bg-offset-left": {
       "$type": "dimension",
       "$value": "9.24px",
-      "$description": "阶段 4 任务 2：ddds「配料标识」绿底起始偏移 9.24px（src/components/配料标识/配料标识.tsx 第 20 行，与左侧盾牌精确搭接）",
+      "$description": "阶段 4 任务 2：「配料标识」绿底起始偏移 9.24px，与左侧盾牌精确搭接（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·底图左偏移",
@@ -1447,7 +1447,7 @@
     "content-padding-left": {
       "$type": "dimension",
       "$value": "19px",
-      "$description": "阶段 4 任务 2：ddds「配料标识」文字左内边距 19px（src/components/配料标识/配料标识.tsx 第 17 行，避开左侧盾牌）",
+      "$description": "阶段 4 任务 2：「配料标识」文字左内边距 19px，避开左侧盾牌（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·文案左内边距",
@@ -1459,7 +1459,7 @@
     "height": {
       "$type": "dimension",
       "$value": "{dimension.18}",
-      "$description": "阶段 4 任务 2：ddds「配料标识」容器高度 18px（src/components/配料标识/配料标识.tsx 第 17 行）",
+      "$description": "阶段 4 任务 2：「配料标识」容器高度 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·容器高度",
@@ -1471,7 +1471,7 @@
     "shield-height": {
       "$type": "dimension",
       "$value": "17.06px",
-      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌高度 17.06px（src/components/配料标识/配料标识.tsx 第 26 行）",
+      "$description": "阶段 4 任务 2：「配料标识」左侧盾牌高度 17.06px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·盾牌高度",
@@ -1483,7 +1483,7 @@
     "shield-width": {
       "$type": "dimension",
       "$value": "14.5px",
-      "$description": "阶段 4 任务 2：ddds「配料标识」左侧盾牌宽度 14.5px（src/components/配料标识/配料标识.tsx 第 26 行）",
+      "$description": "阶段 4 任务 2：「配料标识」左侧盾牌宽度 14.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143037）",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·盾牌宽度",
@@ -1497,7 +1497,7 @@
     "card-bg": {
       "$type": "color",
       "$value": "#FAFAFC",
-      "$description": "阶段 4 任务 8：ddds「配料营养」配料卡与营养表底色 #FAFAFC（src/blocks/配料营养/index.tsx 第 11 行）",
+      "$description": "阶段 4 任务 8：「配料营养」配料卡与营养表底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·卡片底色",
@@ -1509,7 +1509,7 @@
     "first-col-border-width": {
       "$type": "dimension",
       "$value": "0.6px",
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右侧分隔边框宽度 0.6px（src/blocks/配料营养/index.tsx 第 49 行）",
+      "$description": "阶段 4 任务 8：「配料营养」表格首列右侧分隔边框宽度 0.6px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·首列右边框宽度",
@@ -1521,7 +1521,7 @@
     "switcher-active-radius": {
       "$type": "dimension",
       "$value": "14px",
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器选中项圆角 14px（src/blocks/配料营养/index.tsx 第 72 行）",
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器激活圆角",
@@ -1533,7 +1533,7 @@
     "switcher-bg": {
       "$type": "color",
       "$value": "#F8F8F9",
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器底色 #F8F8F9（src/blocks/配料营养/index.tsx 第 13 行）",
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器底色 #F8F8F9（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·规格切换器底色",
@@ -1545,7 +1545,7 @@
     "switcher-radius": {
       "$type": "dimension",
       "$value": "13px",
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器外框圆角 13px（src/blocks/配料营养/index.tsx 第 67 行）",
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器外圆角",
@@ -1557,7 +1557,7 @@
     "table-fade-width": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格右侧 40px 渐隐遮罩宽度（src/blocks/配料营养/index.tsx 第 85 行）",
+      "$description": "阶段 4 任务 8：「配料营养」表格右侧 40px 渐隐遮罩宽度（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·表格渐隐遮罩宽度",
@@ -1569,7 +1569,7 @@
     "table-first-col-padding-right": {
       "$type": "dimension",
       "$value": "11px",
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右内边距 11px（src/blocks/配料营养/index.tsx 第 48 行）",
+      "$description": "阶段 4 任务 8：「配料营养」表格首列右内边距 11px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·首列右内边距",
@@ -1583,7 +1583,7 @@
     "backdrop-blur": {
       "$type": "dimension",
       "$value": "54px",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 135-136 行 backdropFilter/WebkitBackdropFilter: 'blur(54px)'；不在通用尺寸阶梯范围内，登记为组件值",
+      "$description": "阶段 3 任务 13a：键盘背景模糊 blur(54px)（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·背景模糊半径",
@@ -1595,7 +1595,7 @@
     "bg": {
       "$type": "color",
       "$value": "rgba(209,213,219,0.9)",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 7 行 KB_BG = 'rgba(209,213,219,0.9)'（配合第 135-136 行 backdropFilter 模糊）。色板/语义值都没有这个半透明浅灰的精确对应，登记为组件值",
+      "$description": "阶段 3 任务 13a：键盘底色 rgba(209,213,219,0.9)，配合背景模糊（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。色板/语义值都没有这个半透明浅灰的精确对应，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·背景",
@@ -1607,7 +1607,7 @@
     "emoji-row-padding-top": {
       "$type": "dimension",
       "$value": "17px",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 188 行 padding: '17px 24px 0'（Emoji/Dictation 行）；不在通用尺寸阶梯范围内，登记为组件值；左右内边距 24px 复用既有 space.24",
+      "$description": "阶段 3 任务 13a：Emoji/Dictation 行上内边距 17px（该行内边距 17px 24px 0，Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值；左右内边距 24px 复用既有 space.24",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·表情/听写行上内边距",
@@ -1619,7 +1619,7 @@
     "fn-key-wide-width": {
       "$type": "dimension",
       "$value": "85.5px",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 182/184 行 FnKey 的 width 参数（85.5，123/ABC 与 return 两个键）；不在通用尺寸阶梯范围内，登记为组件值",
+      "$description": "阶段 3 任务 13a：宽功能键（123/ABC 与 return 两个键）宽度 85.5（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·宽功能键宽度",
@@ -1631,7 +1631,7 @@
     "key-radius": {
       "$type": "dimension",
       "$value": "4.6px",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 11 行 KEY_RADIUS = 4.6；不在通用圆角阶梯范围内，登记为组件值",
+      "$description": "阶段 3 任务 13a：按键圆角 4.6（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用圆角阶梯范围内，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·按键圆角",
@@ -1643,7 +1643,7 @@
     "key-secondary-bg": {
       "$type": "color",
       "$value": "#ADB3BC",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 9 行 KEY_GRAY = '#ADB3BC'（Shift/删除/123/ABC/space/return 等功能键背景）；字母键背景 KEY_WHITE=#FFFFFF 精确等于 color.bg.card，直接复用不重复登记",
+      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景 #FFFFFF 精确等于 color.bg.card，直接复用不重复登记",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·功能键背景",
@@ -1655,7 +1655,7 @@
     "key-shadow": {
       "$type": "string",
       "$value": "0px 1px 0px rgba(0,0,0,0.3)",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 10 行 KEY_SHADOW = '0px 1px 0px rgba(0,0,0,0.3)'。登记为原始 CSS box-shadow 字符串（与 switch.thumb-shadow 同一种做法，见该字段说明），不用结构化 shadow 类型是为了避免引入一次未经验证的 shadow 类型消费路径",
+      "$description": "阶段 3 任务 13a：按键投影 0px 1px 0px rgba(0,0,0,0.3)（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。登记为原始 CSS box-shadow 字符串（与 switch.thumb-shadow 同一种做法，见该字段说明），不用结构化 shadow 类型是为了避免引入一次未经验证的 shadow 类型消费路径",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·按键阴影",
@@ -1667,7 +1667,7 @@
     "key-text": {
       "$type": "color",
       "$value": "{color.neutral.1000}",
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 84/107 行按键文字 color: '#000'——纯黑，还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色。阶段 3 修复轮 Track D：这个纯黑字面量精确对应原始值 color.neutral.1000（dark.black #000000），改为别名，取值不变——product-summary.json/status-bar.json/home-indicator.json 已有同款「纯黑但不等于 text-primary，直接别名 color.neutral.1000」的先例",
+      "$description": "阶段 3 任务 13a：按键文字纯黑 #000（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）——还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色。阶段 3 修复轮 Track D：这个纯黑字面量精确对应原始值 color.neutral.1000（#000000），改为别名，取值不变——product-summary.json/status-bar.json/home-indicator.json 已有同款「纯黑但不等于 text-primary，直接别名 color.neutral.1000」的先例",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·按键文字",
@@ -1681,7 +1681,7 @@
     "badge-text": {
       "$type": "color",
       "$value": "#3F292A",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」右上角「免费菜」印章文字色 #3F292A，第 88 行，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」右上角「免费菜」印章文字色 #3F292A，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743，色板无精确对应）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途仍吻合（福利中心图形上「免费菜」印章文字的颜色），移除 plannedComponent；字号/字重另见新增的 welfare-stamp-text（本组不单独拆出字色，颜色与排版分属不同 $type，与本仓库其它组件的既有做法一致，如 notice-bar.text 只管排版、颜色另引用 color.text.*）",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·免费菜徽章文字",
@@ -1693,7 +1693,7 @@
     "station-badge-bg": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.3)",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，src/components/定位/定位.tsx 第 45 行）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应 ddds src/components/定位（首页顶部地址栏），不是另一个同名相关的区块 src/blocks/定位栏。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址后方站点角标底色 rgba(255,255,255,0.3)，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。「定位」对应总体架构方案 §4.3 导航与布局的候选组件，规划阶段 3 落地；此变量先按普查证据登记。消歧义：location-bar 对应首页顶部地址栏组件「定位」，不是另一个名字相近的楼层「定位栏」。阶段 3 任务 11：LocationBar 落地，检查后名字与用途完全吻合（就是站点角标本身的底色），未触发弃用改名流程，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点角标底色",
@@ -1707,7 +1707,7 @@
     "icon-gap": {
       "$type": "dimension",
       "$value": "0.9px",
-      "$description": "阶段 4 任务 2：ddds「评价区」会员年限角标图标与文字胶囊间距 0.9px（src/blocks/评价区/index.tsx 第 33 行）",
+      "$description": "阶段 4 任务 2：「评价区」会员年限角标图标与文字胶囊间距 0.9px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）",
       "$extensions": {
         "com.ddmc": {
           "label": "会员角标·图标与胶囊间距",
@@ -1721,7 +1721,7 @@
     "arrow-height": {
       "$type": "dimension",
       "$value": "6px",
-      "$description": "阶段 3 任务 10：三角箭头高度。ddds Menu.tsx 第 24 行 borderBottom 设为 6px solid MENU_BG，即三角形高度 6px。与 arrow-width 同一决策，改用 clip-path 表达",
+      "$description": "阶段 3 任务 10：三角箭头高度 6px（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。与 arrow-width 同一决策，改用 clip-path 表达",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·箭头高度",
@@ -1733,7 +1733,7 @@
     "arrow-right": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 10 行 arrowRight 默认值 18（Menu/rules.md 第 16 行「arrowRight：箭头距容器右边的像素偏移（默认 18px），用于对齐页面上的触发按钮位置」）。本组件保留 arrowRight 为可选数据 prop（供调用方对齐自己页面上实际的触发按钮位置），默认值来自这个组件值",
+      "$description": "阶段 3 任务 10：箭头距容器右边的默认偏移 18（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891；用于对齐页面上的触发按钮位置）。本组件保留 arrowRight 为可选数据 prop（供调用方对齐自己页面上实际的触发按钮位置），默认值来自这个组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·箭头右偏移默认值",
@@ -1745,7 +1745,7 @@
     "arrow-width": {
       "$type": "dimension",
       "$value": "14px",
-      "$description": "阶段 3 任务 10：三角箭头底边宽度。ddds Menu.tsx 第 22-23 行用 CSS 边框技巧画三角（borderLeft/borderRight 各 '7px solid transparent'），等效三角底边宽度 7+7=14px。task-10-rulings.md 裁决 5 明确不用这种边框技巧的写死数值，本组件改用 clip-path 三角形（见 Menu/rules.md「三角技法」），宽/高各自登记为组件值，取值与 ddds 视觉保持一致",
+      "$description": "阶段 3 任务 10：三角箭头底边宽度 14px（左右各 7px，Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。task-10-rulings.md 裁决 5 明确不用 CSS 边框技巧画三角的写死数值，本组件改用 clip-path 三角形（见 Menu/rules.md「三角技法」），宽/高各自登记为组件值，视觉保持一致",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·箭头宽度",
@@ -1757,7 +1757,7 @@
     "bg": {
       "$type": "color",
       "$value": "rgba(0, 0, 0, 0.8)",
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 7 行 MENU_BG = rgba(0,0,0,0.8)——深色半透明背景，箭头与菜单主体共用，源码注释自己标注为「Figma 专属值 — 深色菜单背景，不在全局 token 中」。语义色板的黑色不透明度阶梯没有 80% 这一档，登记为组件值。与 toast.bg（packages/tokens/src/component/toast.json）数值恰好相同，但两者各自独立取自 ddds 的不同源文件（Menu.tsx 第 7 行 / Toast.tsx），不是有意复用同一个变量，按组件值各自独立登记的既有原则（toast.bg 登记时同样指出「色板/语义值里都没有精确对应的 80% 透明黑」）分开登记，不跨组件引用",
+      "$description": "阶段 3 任务 10：菜单深色半透明背景 rgba(0,0,0,0.8)，箭头与菜单主体共用，标注为 Figma 专属值、不在全局 token 中（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。语义色板的黑色不透明度阶梯没有 80% 这一档，登记为组件值。与 toast.bg（packages/tokens/src/component/toast.json）数值恰好相同，但两者分别取自不同组件，不是有意复用同一个变量，按组件值各自独立登记的既有原则（toast.bg 登记时同样指出「色板/语义值里都没有精确对应的 80% 透明黑」）分开登记，不跨组件引用",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·背景",
@@ -1769,7 +1769,7 @@
     "divider": {
       "$type": "color",
       "$value": "rgba(255, 255, 255, 0.2)",
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 8 行 DIVIDER = rgba(255,255,255,0.2)，菜单项之间的分隔线颜色（第 42 行 borderTop 按 i>0 条件设为 0.5px solid DIVIDER）。白色不透明度阶梯（color.white.1000-a93/a65/a35/a10/a02）没有 20% 这一档，登记为组件值",
+      "$description": "阶段 3 任务 10：菜单项之间的分隔线颜色 rgba(255,255,255,0.2)（第二项起 0.5px 上边线，Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。白色不透明度阶梯（color.white.1000-a93/a65/a35/a10/a02）没有 20% 这一档，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·分隔线",
@@ -1781,7 +1781,7 @@
     "max-width": {
       "$type": "dimension",
       "$value": "315px",
-      "$description": "阶段 3 任务 10：Menu/rules.md 第 17 行「菜单宽度自适应，最大 315px」——设计意图是自适应内容宽度、不超过 315px。ddds Menu.tsx 第 12/32 行两处写死 width:130，是当时示例内容（分享/添加到小组件/规则三项）测出的一个具体宽度快照，不是设计约束本身；本组件按 rules.md 记录的设计意图实现为「自适应宽度 + 上限」，不复制这个快照值，取舍见 Menu/rules.md",
+      "$description": "阶段 3 任务 10：菜单宽度自适应内容、最大 315px（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。示例内容（分享/添加到小组件/规则三项）测出的宽 130 只是一个具体宽度快照，不是设计约束本身；本组件按「自适应宽度 + 上限」的设计意图实现，不复制这个快照值，取舍见 Menu/rules.md",
       "$extensions": {
         "com.ddmc": {
           "label": "菜单·最大宽度",
@@ -1795,7 +1795,7 @@
     "height": {
       "$type": "dimension",
       "$value": "52px",
-      "$description": "ddds 心智腰封固定高度 52px，不在通用 dimension 阶梯里，登记为组件值",
+      "$description": "心智腰封固定高度 52px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142905），不在通用 dimension 阶梯里，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "心智腰封·高度",
@@ -1809,7 +1809,7 @@
     "frenzy-height": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "ddds 模块标题今日疯抢容器高 22px（src/components/模块标题/模块标题.tsx 第 21 行）",
+      "$description": "模块标题今日疯抢容器高 22px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）",
       "$extensions": {
         "com.ddmc": {
           "label": "模块标题·今日疯抢容器高度",
@@ -1821,7 +1821,7 @@
     "frenzy-width": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "ddds 模块标题今日疯抢容器宽 60px（src/components/模块标题/模块标题.tsx 第 21 行）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量",
+      "$description": "模块标题今日疯抢容器宽 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量",
       "$extensions": {
         "com.ddmc": {
           "label": "模块标题·今日疯抢容器宽度",
@@ -1835,7 +1835,7 @@
     "height": {
       "$type": "dimension",
       "$value": "42px",
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds src/components/标题栏/标题栏.tsx:4 的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）是设计给定的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·高度",
@@ -1847,7 +1847,7 @@
     "side-width": {
       "$type": "dimension",
       "$value": "125px",
-      "$description": "ddds src/components/标题栏/标题栏.tsx:224（左栏 width: 125）、:253（右栏 width: 125）；同文件 :4 注释「三列布局：左(125px) | 中(flex-1) | 右(125px)」。是该组件专属的结构尺寸，tokens/README 已预留为组件值",
+      "$description": "标题栏三列布局「左(125px) | 中(flex-1) | 右(125px)」的左右栏宽度 125（Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）。是该组件专属的结构尺寸，tokens/README 已预留为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·侧栏宽度",
@@ -1861,7 +1861,7 @@
     "bg-dark": {
       "$type": "color",
       "$value": "#3C3C3C",
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」DARK_BG = '#3C3C3C'（src/components/NoticeBar/NoticeBar.tsx:6，类型=一般/倒计时 的底色；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底 #3C3C3C（类型=一般/倒计时 的底色，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。出处为 Figma 节点（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·一般类型深色底",
@@ -1873,7 +1873,7 @@
     "close-icon-inverse": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.6)",
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（src/components/NoticeBar/NoticeBar.tsx:96，isDark 为真时的取值，isDark 为假时取 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。接手 T13：出处改写成 src/…:行 格式（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；浅色底时为 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。出处为 Figma 节点（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·深色底关闭图标",
@@ -1897,7 +1897,7 @@
     "min-height": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」整条最小高度 40px（src/components/NoticeBar/NoticeBar.tsx:36 `minHeight: 40`），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。出处为 Figma 节点（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·最小高度",
@@ -1923,7 +1923,7 @@
     "bg-default": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.8)",
-      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的背景 rgba(255,255,255,.8)（src/components/Notification/Notification.tsx 第 25 行 `'rgba(255,255,255,0.8)'`，叠加 backdrop-blur-sm 用于叠在图片/渐变背景上）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02，没有精确对应的 80%，登记为组件值",
+      "$description": "阶段 3 任务 9：「Notification」重要度=默认（左侧≠标签）的背景 rgba(255,255,255,0.8)（Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108），叠加小档背景模糊，用于叠在图片/渐变背景上。色板白色透明度阶梯只有 a93/a65/a35/a10/a02，没有精确对应的 80%，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "Notification·默认态背景",
@@ -1935,7 +1935,7 @@
     "blur": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的 `backdrop-blur-sm`（src/components/Notification/Notification.tsx 第 32 行），ddds 用的是 Tailwind v3 默认模糊阶梯（`sm`=4px），与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值，与 toast.blur 的登记方式一致",
+      "$description": "阶段 3 任务 9：「Notification」重要度=默认（左侧≠标签）的背景模糊 4px（Tailwind v3 默认模糊阶梯的 sm 档，Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108），与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值，与 toast.blur 的登记方式一致",
       "$extensions": {
         "com.ddmc": {
           "label": "Notification·默认态背景模糊",
@@ -1947,7 +1947,7 @@
     "tag-bg": {
       "$type": "color",
       "$value": "{color.neutral.500}",
-      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度≠重要 时的标签底色 dark.black50=#808080（src/components/Notification/Notification.tsx 第 43 行 `dark.black50`，对应 color.neutral.500）。语义层 bg.* 组没有 neutral-500 深灰底的别名（现有 text.tertiary/icon.tertiary 用的是同一个原始值，但语义是文字/图标，不是背景），登记为组件值，引用同一个原始色阶而不是重复写 hex",
+      "$description": "阶段 3 任务 9：「Notification」左侧=标签、重要度≠重要 时的标签底色 #808080（dark.black50，对应 color.neutral.500，Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108）。语义层 bg.* 组没有 neutral-500 深灰底的别名（现有 text.tertiary/icon.tertiary 用的是同一个原始值，但语义是文字/图标，不是背景），登记为组件值，引用同一个原始色阶而不是重复写 hex",
       "$extensions": {
         "com.ddmc": {
           "label": "Notification·标签默认底色",
@@ -1959,7 +1959,7 @@
     "tag-bg-important": {
       "$type": "color",
       "$value": "#FFE9EA",
-      "$description": "阶段 3 任务 9：ddds「Notification」左侧=标签、重要度=重要 时的标签底色 TAG_IMPORTANT_BG=#FFE9EA（src/components/Notification/Notification.tsx 第 7 行，ddds 自己注释「Figma 专属值 — 重要+标签 的 pill 底色，不在全局 token 中」）。ddmc-ds 不允许组件内局部常量例外（global-constraints.md「不加豁免、不用局部常量」），登记为组件值；色板/语义值都没有精确对应的浅粉（最接近 color.red.150=#FFD6D6 差异明显）",
+      "$description": "阶段 3 任务 9：「Notification」左侧=标签、重要度=重要 时的标签底色 #FFE9EA（Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108；标注为 Figma 专属值，不在全局 token 中）。ddmc-ds 不允许组件内局部常量例外（global-constraints.md「不加豁免、不用局部常量」），登记为组件值；色板/语义值都没有精确对应的浅粉（最接近 color.red.150=#FFD6D6 差异明显）",
       "$extensions": {
         "com.ddmc": {
           "label": "Notification·标签重要态底色",
@@ -2213,7 +2213,7 @@
     "border": {
       "$type": "color",
       "$value": "{color.red.150}",
-      "$description": "ddds 预估价明细卡片 0.5px 描边色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；与 coupon-card.regular-border 同值但分属不同组件，各自登记",
+      "$description": "预估价明细卡片 0.5px 描边色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；与 coupon-card.regular-border 同值但分属不同组件，各自登记",
       "$extensions": {
         "com.ddmc": {
           "label": "预估价明细·卡片描边",
@@ -2225,7 +2225,7 @@
     "header-bg": {
       "$type": "color",
       "$value": "{color.red.50}",
-      "$description": "ddds 预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合",
+      "$description": "预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合",
       "$extensions": {
         "com.ddmc": {
           "label": "预估价明细·头部底色",
@@ -2239,7 +2239,7 @@
     "hero-height": {
       "$type": "dimension",
       "$value": "290px",
-      "$description": "首页头图高度：ddds src/dev/pages/首页.tsx:412 height: 290（hero-bg.png 头图，:411-414；遮罩层 :415 同为 290）",
+      "$description": "首页头图高度 290，遮罩层同为 290（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）",
       "$extensions": {
         "com.ddmc": {
           "label": "一级页·首页头图高度",
@@ -2253,7 +2253,7 @@
     "discount-tag-char-width": {
       "$type": "dimension",
       "$value": "11px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片省/折营销标签单字宽度 11px（src/components/商品卡片/商品卡片.tsx 第 183 行）",
+      "$description": "阶段 4 任务 4：商品卡片省/折营销标签单字宽度 11px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·折扣标签单字宽度",
@@ -2265,7 +2265,7 @@
     "discount-tag-left-padding-x": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片省/折营销标签左块内边距 2.5px（src/components/商品卡片/商品卡片.tsx 第 178 行）",
+      "$description": "阶段 4 任务 4：商品卡片省/折营销标签左块内边距 2.5px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·折扣标签左块横向内边距",
@@ -2277,7 +2277,7 @@
     "frenzy-tag-image-height": {
       "$type": "dimension",
       "$value": "11.094px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价图片高度 11.094px（src/components/商品卡片/商品卡片.tsx 第 270 行）",
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价图片高度 11.094px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价图片高度",
@@ -2289,7 +2289,7 @@
     "frenzy-tag-image-width": {
       "$type": "dimension",
       "$value": "52.572px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价图片宽度 52.572px（src/components/商品卡片/商品卡片.tsx 第 270 行）",
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价图片宽度 52.572px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价图片宽度",
@@ -2301,7 +2301,7 @@
     "frenzy-tag-padding-x": {
       "$type": "dimension",
       "$value": "3.429px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价横向内边距 3.429px（src/components/商品卡片/商品卡片.tsx 第 267 行）",
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价横向内边距 3.429px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价横向内边距",
@@ -2313,7 +2313,7 @@
     "frenzy-tag-radius": {
       "$type": "dimension",
       "$value": "3.429px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价圆角 3.429px（src/components/商品卡片/商品卡片.tsx 第 262 行）",
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价圆角 3.429px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价圆角",
@@ -2325,7 +2325,7 @@
     "green-card-leaf-height": {
       "$type": "dimension",
       "$value": "8.229px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片绿卡返现叶子图标高度 8.229px（src/components/商品卡片/商品卡片.tsx 第 216 行）",
+      "$description": "阶段 4 任务 4：商品卡片绿卡返现叶子图标高度 8.229px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡叶子图标高度",
@@ -2337,7 +2337,7 @@
     "green-card-leaf-width": {
       "$type": "dimension",
       "$value": "11.314px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片绿卡返现叶子图标宽度 11.314px（src/components/商品卡片/商品卡片.tsx 第 216 行）",
+      "$description": "阶段 4 任务 4：商品卡片绿卡返现叶子图标宽度 11.314px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡叶子图标宽度",
@@ -2349,7 +2349,7 @@
     "green-cashback-border": {
       "$type": "color",
       "$value": "{color.rank-gold.300}",
-      "$description": "ddds 商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E），来自 ddds src/components/商品卡片/商品卡片.tsx 第 219 行",
+      "$description": "商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡返现右侧块描边",
@@ -2361,7 +2361,7 @@
     "green-cashback-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "ddds 商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 228 行",
+      "$description": "商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡返现右侧块文字",
@@ -2421,7 +2421,7 @@
     "new-user-content-height": {
       "$type": "dimension",
       "$value": "70px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片新人专区内容区高度 70px（src/components/商品卡片/商品卡片.tsx 第 549 行）",
+      "$description": "阶段 4 任务 4：商品卡片新人专区内容区高度 70px",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·新人专区内容高度",
@@ -2433,7 +2433,7 @@
     "new-user-image-size": {
       "$type": "dimension",
       "$value": "100px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片新人专区布局主图尺寸 100×100px（src/components/商品卡片/商品卡片.tsx 第 545 行）",
+      "$description": "阶段 4 任务 4：商品卡片新人专区布局主图尺寸 100×100px",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·新人专区图片尺寸",
@@ -2445,7 +2445,7 @@
     "order-count-text": {
       "$type": "color",
       "$value": "#B28E60",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码注释「Figma 专属值 — 与色板无精确对应，定义为局部常量」，第 13 行 ORDER_COUNT_GOLD 常量，下单数与榜单横幅文字复用同一取值）；阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（标注为 Figma 专属值、与色板无精确对应，下单数与榜单横幅文字复用同一取值，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）；阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·下单数/榜单文字金色",
@@ -2457,7 +2457,7 @@
     "out-of-stock-dark-bg": {
       "$type": "color",
       "$value": "#333333",
-      "$description": "ddds 商品卡片缺货态「补货中」胶囊深灰背景，来自 ddds src/components/商品卡片/rules.md 第 46 行",
+      "$description": "商品卡片缺货态「补货中」胶囊深灰背景",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·缺货遮罩深灰底色",
@@ -2469,7 +2469,7 @@
     "out-of-stock-mask": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.5)",
-      "$description": "阶段 4 任务 1（解决 P3-R9 遗留与 exception.insufficient-attribution-evidence 残留）：按 ddds「商品卡片」缺货/售罄状态下的半透明遮罩背景 rgba(255,255,255,0.5) 登记",
+      "$description": "阶段 4 任务 1（解决 P3-R9 遗留与 exception.insufficient-attribution-evidence 残留）：「商品卡片」缺货/售罄状态下的半透明遮罩背景 rgba(255,255,255,0.5)",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·缺货遮罩",
@@ -2481,7 +2481,7 @@
     "out-of-stock-overlay-bg": {
       "$type": "color",
       "$value": "rgba(0,0,0,0.5)",
-      "$description": "ddds 商品卡片缺货态「预计到货时间」胶囊半透明黑底，来自 ddds src/components/商品卡片/rules.md 第 47 行",
+      "$description": "商品卡片缺货态「预计到货时间」胶囊半透明黑底",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·缺货遮罩半透明黑底",
@@ -2505,7 +2505,7 @@
     "rank-banner-bg": {
       "$type": "color",
       "$value": "{color.yellow.400-a10}",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，第 296 行，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」与 ddds 源码两处独立来源印证",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」节点有同一取值",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单横幅底色",
@@ -2517,7 +2517,7 @@
     "rank-tag-bg": {
       "$type": "color",
       "$value": "{color.rank-gold.200}",
-      "$description": "ddds 商品卡片榜单标签底色（accentGold.hover #F6EACE），来自 ddds src/components/商品卡片/商品卡片.tsx 第 321 行，精确对应 color.rank-gold.200",
+      "$description": "商品卡片榜单标签底色（accentGold.hover #F6EACE，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295），精确对应 color.rank-gold.200",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单标签底色",
@@ -2529,7 +2529,7 @@
     "rank-tag-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "ddds 商品卡片榜单标签文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 330 行，精确对应 color.rank-gold.800",
+      "$description": "商品卡片榜单标签文字（accentGold.brown2 #955931，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295），精确对应 color.rank-gold.800",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单标签文字",
@@ -2541,7 +2541,7 @@
     "rank-top-width": {
       "$type": "dimension",
       "$value": "19.2px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片榜单横幅 TOP 图标宽度 19.2px（src/components/商品卡片/商品卡片.tsx 第 303 行）",
+      "$description": "阶段 4 任务 4：商品卡片榜单横幅 TOP 图标宽度 19.2px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单横幅TOP图标宽度",
@@ -2553,7 +2553,7 @@
     "single-col-image-size": {
       "$type": "dimension",
       "$value": "90px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片单列布局主图尺寸 90×90px（src/components/商品卡片/商品卡片.tsx 第 399 行）",
+      "$description": "阶段 4 任务 4：商品卡片单列布局主图尺寸 90×90px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·单列图片尺寸",
@@ -2565,7 +2565,7 @@
     "swimlane-image-size": {
       "$type": "dimension",
       "$value": "112px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片泳道布局主图尺寸 112×112px（src/components/商品卡片/商品卡片.tsx 第 513 行）",
+      "$description": "阶段 4 任务 4：商品卡片泳道布局主图尺寸 112×112px",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·泳道图片尺寸",
@@ -2577,7 +2577,7 @@
     "tag-blue-bg": {
       "$type": "color",
       "$value": "{color.blue.50}",
-      "$description": "ddds 商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签底色",
@@ -2589,7 +2589,7 @@
     "tag-blue-border": {
       "$type": "color",
       "$value": "{color.blue.200}",
-      "$description": "ddds 商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签描边",
@@ -2601,7 +2601,7 @@
     "tag-blue-text": {
       "$type": "color",
       "$value": "{color.blue.400}",
-      "$description": "ddds 商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行",
+      "$description": "商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签文字",
@@ -2613,7 +2613,7 @@
     "tag-orange-bg": {
       "$type": "color",
       "$value": "{color.orange.50}",
-      "$description": "ddds 商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$description": "商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·橙色营销标签底色",
@@ -2625,7 +2625,7 @@
     "tag-orange-border": {
       "$type": "color",
       "$value": "{color.orange.200}",
-      "$description": "ddds 商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$description": "商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·橙色营销标签描边",
@@ -2637,7 +2637,7 @@
     "tag-orange-text": {
       "$type": "color",
       "$value": "{color.orange.500}",
-      "$description": "ddds 商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行",
+      "$description": "商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·橙色营销标签文字",
@@ -2649,7 +2649,7 @@
     "three-col-min-height": {
       "$type": "dimension",
       "$value": "209px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片三列布局卡片最小高度 209px（src/components/商品卡片/商品卡片.tsx 第 569 行）",
+      "$description": "阶段 4 任务 4：商品卡片三列布局卡片最小高度 209px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:55465）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·三列卡片最小高度",
@@ -2661,7 +2661,7 @@
     "three-col-width": {
       "$type": "dimension",
       "$value": "120px",
-      "$description": "阶段 4 任务 4：ddds 商品卡片三列布局卡片定宽 120px（src/components/商品卡片/商品卡片.tsx 第 569 行）",
+      "$description": "阶段 4 任务 4：商品卡片三列布局卡片定宽 120px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:55465）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·三列卡片定宽",
@@ -2675,7 +2675,7 @@
     "fade-height": {
       "$type": "dimension",
       "$value": "50px",
-      "$description": "ddds 商品主图区底部渐隐到页面底色的条带高度 50px，不在通用 dimension 阶梯里",
+      "$description": "商品主图区底部渐隐到页面底色的条带高度 50px，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·底部渐隐高度",
@@ -2687,7 +2687,7 @@
     "pill-bg": {
       "$type": "color",
       "$value": "rgba(0,0,0,0.35)",
-      "$description": "ddds 商品主图区锚点/养护手册胶囊的半透明黑底（配合毛玻璃 blur.glass），Figma 专属值",
+      "$description": "商品主图区锚点/养护手册胶囊的半透明黑底（配合毛玻璃 blur.glass），Figma 专属值",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·胶囊底色",
@@ -2699,7 +2699,7 @@
     "pill-selected-bg": {
       "$type": "color",
       "$value": "rgba(0,0,0,0.4)",
-      "$description": "ddds 商品主图区选中锚点在胶囊内再深一级的底色，Figma 专属值，与 pill-bg 接近但分开登记（两处在 ddds 源码里是不同取值）",
+      "$description": "商品主图区选中锚点在胶囊内再深一级的底色，Figma 专属值，与 pill-bg 接近但分开登记（两处是不同取值）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·选中锚点底色",
@@ -2711,7 +2711,7 @@
     "scrim-bottom": {
       "$type": "color",
       "$value": "rgba(0,41,27,0.4)",
-      "$description": "ddds 商品主图区主图上下压暗渐变的底部峰值色（深绿 #00291B 40% 透明），Figma 专属值，色板无对应色阶",
+      "$description": "商品主图区主图上下压暗渐变的底部峰值色（深绿 #00291B 40% 透明），Figma 专属值，色板无对应色阶",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·底部压暗色",
@@ -2723,7 +2723,7 @@
     "scrim-top": {
       "$type": "color",
       "$value": "rgba(0,41,27,0.6)",
-      "$description": "ddds 商品主图区主图上下压暗渐变的顶部峰值色（深绿 #00291B 60% 透明），Figma 专属值，色板无对应色阶；渲染时按 to bottom 方向与 scrim-bottom 组成一个四段渐变，替代 ddds 原本两条独立渐变叠加的写法（视觉效果等价：顶部压暗、中段透明、底部再压暗，供锚点胶囊贴在浅色照片上时保持可读）",
+      "$description": "商品主图区主图上下压暗渐变的顶部峰值色（深绿 #00291B 60% 透明），Figma 专属值，色板无对应色阶；渲染时按 to bottom 方向与 scrim-bottom 组成一个四段渐变，替代上下两条独立渐变叠加的写法（视觉效果等价：顶部压暗、中段透明、底部再压暗，供锚点胶囊贴在浅色照片上时保持可读）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·顶部压暗色",
@@ -2761,7 +2761,7 @@
     "bg-pink": {
       "$type": "color",
       "$value": "#FF4D7E",
-      "$description": "阶段 3 任务 8：组名从 product-image-tag-single 迁到 product-image-tag（与组件目录 packages/ui/src/product-image-tag/ 的 kebab 名一致，见 task-8-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）",
+      "$description": "阶段 3 任务 8：组名从 product-image-tag-single 迁到 product-image-tag（与组件目录 packages/ui/src/product-image-tag/ 的 kebab 名一致，见 task-8-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明（阶段 2 任务 5）：样式按 Figma 规格内联、不做 token 抽象，5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签·粉红底",
@@ -2773,7 +2773,7 @@
     "bg-yellow": {
       "$type": "color",
       "$value": "#FFBB33",
-      "$description": "阶段 3 任务 8：落地 ProductImageTag 时补充——ddds「商品图标签-单」共 6 个「类型」变体（粉红底/橙色底/黄色底/绿色底/白底红字/白底灰字，src/components/商品图标签-单/types.ts），但阶段 2 任务 5 预登记的 product-image-tag-single 组只有 5 个变体色，漏收了「黄色底」（商品图标签-单.tsx 第 12 行 `bg-[#FFBB33] text-white`），这里补齐，同样按字面量登记（色板任何色阶都没有精确对应，与其它 5 个变体色一致处理）",
+      "$description": "阶段 3 任务 8：落地 ProductImageTag 时补充——「商品图标签-单」共 6 个「类型」变体（粉红底/橙色底/黄色底/绿色底/白底红字/白底灰字），但阶段 2 任务 5 预登记的 product-image-tag-single 组只有 5 个变体色，漏收了「黄色底」（#FFBB33 底、白字），这里补齐，同样按字面量登记（色板任何色阶都没有精确对应，与其它 5 个变体色一致处理）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签·黄色底",
@@ -2835,7 +2835,7 @@
     "header-padding-bottom": {
       "$type": "dimension",
       "$value": "11px",
-      "$description": "商品信息列表标题行下内边距 11px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 12 行",
+      "$description": "商品信息列表标题行下内边距 11px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标题行下内边距",
@@ -2847,7 +2847,7 @@
     "label-line-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "商品信息列表标签行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行",
+      "$description": "商品信息列表标签行高 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标签行高",
@@ -2859,7 +2859,7 @@
     "label-width": {
       "$type": "dimension",
       "$value": "90px",
-      "$description": "商品信息列表左列参数名称宽度 90px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 20 行",
+      "$description": "商品信息列表左列参数名称宽度 90px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·左列名称宽度",
@@ -2871,7 +2871,7 @@
     "row-padding-bottom-with-border": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "商品信息列表带边框行底内边距 8px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行",
+      "$description": "商品信息列表带边框行底内边距 8px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·带边框行底内边距",
@@ -2883,7 +2883,7 @@
     "row-padding-y": {
       "$type": "dimension",
       "$value": "9px",
-      "$description": "商品信息列表行垂直内边距 9px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 18 行",
+      "$description": "商品信息列表行垂直内边距 9px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·行垂直内边距",
@@ -2895,7 +2895,7 @@
     "title-line-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "商品信息列表标题行高 18px，来自 ddds src/components/商品信息列表/商品信息列表.tsx 第 13 行",
+      "$description": "商品信息列表标题行高 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143257）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品信息列表·标题行高",
@@ -2909,7 +2909,7 @@
     "attribute-lane-height": {
       "$type": "dimension",
       "$value": "66px",
-      "$description": "ddds 首屏信息区基础信息泳道固定高度 66px，不在通用 dimension 阶梯里",
+      "$description": "首屏信息区基础信息泳道固定高度 66px，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·基础信息泳道高度",
@@ -2921,7 +2921,7 @@
     "attribute-value-text": {
       "$type": "color",
       "$value": "{color.neutral.1000}",
-      "$description": "ddds 首屏信息区基础信息泳道里非首项的属性值文字色，是纯黑 dark.black（#000000），精确对应 color.neutral.1000；与 color.text.primary（neutral.900 #1A1A1A）不是同一个值，ddds 源码特意用纯黑与首项的强调色区分，因此单独登记而不是复用 text-primary",
+      "$description": "首屏信息区基础信息泳道里非首项的属性值文字色，是纯黑 dark.black（#000000），精确对应 color.neutral.1000；与 color.text.primary（neutral.900 #1A1A1A）不是同一个值，特意用纯黑与首项的强调色区分，因此单独登记而不是复用 text-primary",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·属性值文字（非首项）",
@@ -2933,7 +2933,7 @@
     "lane-fade-width": {
       "$type": "dimension",
       "$value": "43px",
-      "$description": "ddds 首屏信息区基础信息泳道右侧渐隐层叠放箭头的宽度 43px，不在通用 dimension 阶梯里",
+      "$description": "首屏信息区基础信息泳道右侧渐隐层叠放箭头的宽度 43px，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·属性泳道右侧渐隐宽度",
@@ -2945,7 +2945,7 @@
     "spec-avatar-size": {
       "$type": "dimension",
       "$value": "29px",
-      "$description": "ddds 首屏信息区关联规格默认头像（无图时的圆形占位图标）直径 29px，不在通用 dimension 阶梯里。新实现用 bg-card + rounded-full 画白色圆形底，不再单独还原 ddds 的「规格图-底」描边圆 SVG（视觉等价，减少一个资源文件）",
+      "$description": "首屏信息区关联规格默认头像（无图时的圆形占位图标）直径 29px，不在通用 dimension 阶梯里。实现用 bg-card + rounded-full 画白色圆形底，不再单独还原「规格图-底」描边圆 SVG（视觉等价，减少一个资源文件）",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·规格默认头像直径",
@@ -2957,7 +2957,7 @@
     "spec-pill-height": {
       "$type": "dimension",
       "$value": "33px",
-      "$description": "ddds 首屏信息区关联规格横向滚动胶囊的固定高度 33px，不在通用 dimension 阶梯里",
+      "$description": "首屏信息区关联规格横向滚动胶囊的固定高度 33px，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·关联规格胶囊高度",
@@ -2971,7 +2971,7 @@
     "icon-box-size": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "广告位图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:452 width: 40, height: 40",
+      "$description": "广告位图标容器宽高 40×40，图片按原尺寸居中、不超出容器（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "广告位·图标容器尺寸",
@@ -2983,7 +2983,7 @@
     "indicator-track": {
       "$type": "color",
       "$value": "#E8F9EE",
-      "$description": "导航点右半（未选中段）颜色：ddds src/dev/pages/我的.tsx:464 background: '#E8F9EE'",
+      "$description": "导航点右半（未选中段）颜色 #E8F9EE（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "广告位·导航点未选中段",
@@ -2997,7 +2997,7 @@
     "action-color": {
       "$type": "color",
       "$value": "{color.rank-gold.900}",
-      "$description": "「立即开通」文字与箭头色：ddds src/dev/pages/我的.tsx:284 color: '#55331D'（箭头 :286 stroke 同色）",
+      "$description": "「立即开通」文字与箭头色 #55331D（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·立即开通文字色",
@@ -3009,7 +3009,7 @@
     "action-icon-opacity": {
       "$type": "number",
       "$value": 0.9,
-      "$description": "右上设置、通知图标不透明度：ddds src/dev/pages/我的.tsx:230 与 :233 opacity: 0.9",
+      "$description": "右上设置、通知图标不透明度 0.9（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·设置与通知图标不透明度",
@@ -3021,7 +3021,7 @@
     "action-icon-size": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "右上设置、通知图标宽高：ddds src/dev/pages/我的.tsx:230 与 :233 width: 22, height: 22",
+      "$description": "右上设置、通知图标宽高 22×22（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·设置与通知图标尺寸",
@@ -3033,7 +3033,7 @@
     "avatar-size": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "头像宽高：ddds src/dev/pages/我的.tsx:205 width: 48, height: 48（昵称/账号列同高 :213 height: 48）；size.avatar.md 是 44，不能复用",
+      "$description": "头像宽高 48×48，昵称/账号列同高 48（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；size.avatar.md 是 44，不能复用",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·头像尺寸",
@@ -3045,7 +3045,7 @@
     "bg-glow-fade": {
       "$type": "color",
       "$value": "rgba(255,255,255,0)",
-      "$description": "右上光晕 60% 处的终点色（透明白）：ddds src/dev/pages/我的.tsx:186 rgba(255,255,255,0) 60%；左上光晕的终点是不透明白（:187 rgba(255,255,255,1)，用 color.bg.card）",
+      "$description": "右上光晕 60% 处的终点色（透明白 rgba(255,255,255,0)）；左上光晕的终点是不透明白，用 color.bg.card（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·光晕渐隐终点",
@@ -3057,7 +3057,7 @@
     "bg-glow-green": {
       "$type": "color",
       "$value": "#E1FCEC",
-      "$description": "顶栏左上角光晕起点色：ddds src/dev/pages/我的.tsx:187 rgba(225,252,236,1) 0%（at 0% 0%）",
+      "$description": "顶栏左上角（0% 0%）光晕起点色 rgba(225,252,236,1)（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·左上绿色光晕",
@@ -3069,7 +3069,7 @@
     "bg-glow-height": {
       "$type": "dimension",
       "$value": "220px",
-      "$description": "顶栏两层径向渐变的椭圆高：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)",
+      "$description": "顶栏两层径向渐变的椭圆高 220（椭圆 300×220）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·顶栏光晕高",
@@ -3081,7 +3081,7 @@
     "bg-glow-pink": {
       "$type": "color",
       "$value": "#FFE4E9",
-      "$description": "顶栏右上角光晕起点色：ddds src/dev/pages/我的.tsx:186 rgba(255,228,233,1) 0%（at 100% 0%）",
+      "$description": "顶栏右上角（100% 0%）光晕起点色 rgba(255,228,233,1)（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·右上粉色光晕",
@@ -3093,7 +3093,7 @@
     "bg-glow-width": {
       "$type": "dimension",
       "$value": "300px",
-      "$description": "顶栏两层径向渐变的椭圆宽：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)",
+      "$description": "顶栏两层径向渐变的椭圆宽 300（椭圆 300×220）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·顶栏光晕宽",
@@ -3105,7 +3105,7 @@
     "bg-height": {
       "$type": "dimension",
       "$value": "290px",
-      "$description": "顶栏径向渐变背景层高度：ddds src/dev/pages/我的.tsx:183 height: 290（覆盖状态栏、头像行与会员卡上部）",
+      "$description": "顶栏径向渐变背景层高度 290，覆盖状态栏、头像行与会员卡上部（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·顶栏渐变区高度",
@@ -3117,7 +3117,7 @@
     "bubble-offset": {
       "$type": "dimension",
       "$value": "13px",
-      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移：ddds src/dev/pages/我的.tsx:251 top: -13（楼层取负值）",
+      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移 13（向上，楼层取负值）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员卡气泡上移",
@@ -3129,7 +3129,7 @@
     "member-card-height": {
       "$type": "dimension",
       "$value": "180px",
-      "$description": "会员卡主体高度：ddds src/dev/pages/我的.tsx:261 height: 180",
+      "$description": "会员卡主体高度 180（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员卡高度",
@@ -3141,7 +3141,7 @@
     "notification-badge-offset": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "通知角标相对铃铛容器的右侧偏移：ddds src/dev/pages/我的.tsx:235 right: -7（楼层取负值）",
+      "$description": "通知角标相对铃铛容器的右侧偏移 7（向外，楼层取负值）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·通知角标右侧外移",
@@ -3153,7 +3153,7 @@
     "status-color": {
       "$type": "color",
       "$value": "{color.member-gold.200}",
-      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色：ddds src/dev/pages/我的.tsx:274 color: '#FFE3A0'",
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色 #FFE3A0（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员状态文字色",
@@ -3165,7 +3165,7 @@
     "subcard-product-size": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "子卡商品图宽高：ddds src/dev/pages/我的.tsx:314 与 :346 width: 60, height: 60",
+      "$description": "子卡商品图宽高 60×60（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·子卡商品图尺寸",
@@ -3177,7 +3177,7 @@
     "subcard-tag-bg": {
       "$type": "color",
       "$value": "#FFF4CB",
-      "$description": "「低价爆品」标签底色：ddds src/dev/pages/我的.tsx:306 background: '#FFF4CB'",
+      "$description": "「低价爆品」标签底色 #FFF4CB（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·低价爆品标签底",
@@ -3189,7 +3189,7 @@
     "subcard-tag-color": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "「低价爆品」标签文字色：ddds src/dev/pages/我的.tsx:307 color: '#955931'",
+      "$description": "「低价爆品」标签文字色 #955931（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·低价爆品标签文字",
@@ -3201,7 +3201,7 @@
     "subcards-top": {
       "$type": "dimension",
       "$value": "49px",
-      "$description": "三张子卡容器相对会员卡上沿的位置：ddds src/dev/pages/我的.tsx:294 top: 49",
+      "$description": "三张子卡容器相对会员卡上沿的位置 49（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·子卡区上沿",
@@ -3215,7 +3215,7 @@
     "icon-box-size": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "订单入口图标容器宽高（触控区，图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:413 width: 40, height: 40",
+      "$description": "订单入口图标容器宽高 40×40（触控区，图片按原尺寸居中、不超出容器）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "订单栏·图标容器尺寸",
@@ -3227,7 +3227,7 @@
     "tracking-bg": {
       "$type": "color",
       "$value": "#FAFAFC",
-      "$description": "订单跟踪卡底色：ddds src/dev/pages/我的.tsx:434 background: '#fafafc'",
+      "$description": "订单跟踪卡底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "订单栏·订单跟踪卡底色",
@@ -3241,7 +3241,7 @@
     "icon-box-size": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "服务入口图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:476 width: 40, height: 40",
+      "$description": "服务入口图标容器宽高 40×40，图片按原尺寸居中、不超出容器（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·图标容器尺寸",
@@ -3253,7 +3253,7 @@
     "label-width": {
       "$type": "dimension",
       "$value": "71px",
-      "$description": "服务入口文字宽度：ddds src/dev/pages/我的.tsx:482 width: 71",
+      "$description": "服务入口文字宽度 71（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·入口文字宽度",
@@ -3267,7 +3267,7 @@
     "discount-bg": {
       "$type": "color",
       "$value": "{color.red.400}",
-      "$description": "ddds 促销栏「满折」活动标签底色（accentRed.hover #FF5F5F），精确对应 color.red.400；与语义层 color.status.error（red.500）不同色阶，是 ddds 源码里促销标签专用的取值，单独登记",
+      "$description": "促销栏「满折」活动标签底色（accentRed.hover #FF5F5F），精确对应 color.red.400；与语义层 color.status.error（red.500）不同色阶，是促销标签专用的取值，单独登记",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·满折标签底色",
@@ -3279,7 +3279,7 @@
     "gold-chip-bg": {
       "$type": "color",
       "$value": "{color.rank-gold.50}",
-      "$description": "ddds 促销栏「金色」优惠券描边标签底色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50",
+      "$description": "促销栏「金色」优惠券描边标签底色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·金色券底色",
@@ -3291,7 +3291,7 @@
     "gold-chip-border": {
       "$type": "color",
       "$value": "{color.rank-gold.300}",
-      "$description": "ddds 促销栏「金色」优惠券描边色（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300",
+      "$description": "促销栏「金色」优惠券描边色（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·金色券描边",
@@ -3303,7 +3303,7 @@
     "gold-chip-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "ddds 促销栏「金色」优惠券文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；与 coupon-card.member-accent 同值但分属不同组件，各自登记，避免跨组件耦合",
+      "$description": "促销栏「金色」优惠券文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；与 coupon-card.member-accent 同值但分属不同组件，各自登记，避免跨组件耦合",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·金色券文字",
@@ -3315,7 +3315,7 @@
     "red-chip-bg": {
       "$type": "color",
       "$value": "{color.red.50}",
-      "$description": "ddds 促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50",
+      "$description": "促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券底色",
@@ -3327,7 +3327,7 @@
     "red-chip-border": {
       "$type": "color",
       "$value": "{color.red.200}",
-      "$description": "ddds 促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记",
+      "$description": "促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券描边",
@@ -3339,7 +3339,7 @@
     "surge-border": {
       "$type": "color",
       "$value": "{color.rank-gold.300}",
-      "$description": "ddds 促销栏「膨胀」标签整体 0.5px 金色描边（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300",
+      "$description": "促销栏「膨胀」标签整体 0.5px 金色描边（accentGold.primary2 #E3CA9E），精确对应 color.rank-gold.300",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·膨胀标签描边",
@@ -3351,7 +3351,7 @@
     "surge-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "ddds 促销栏「膨胀」艺术字颜色实测约 rgb(170,112,64)，ddds 自己的注释即取最接近的 accentGold.brown2，精确对应 color.rank-gold.800",
+      "$description": "促销栏「膨胀」艺术字颜色实测约 rgb(170,112,64)，取最接近的 accentGold.brown2，精确对应 color.rank-gold.800",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·膨胀标签文字",
@@ -3363,7 +3363,7 @@
     "top-tag-text": {
       "$type": "color",
       "$value": "{color.rank-gold.50}",
-      "$description": "ddds 促销栏「TOP」标签文字色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50；与 gold-chip-bg 同值但角色不同（一个是文字色一个是底色），分开登记",
+      "$description": "促销栏「TOP」标签文字色（accentGold.hover2 #FFF9E8），精确对应 color.rank-gold.50；与 gold-chip-bg 同值但角色不同（一个是文字色一个是底色），分开登记",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·TOP 标签文字",
@@ -3377,7 +3377,7 @@
     "card-bg-gradient-1": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.4)",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，第 10 行；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地。final-fix A4：两个色标同色（rgba(255,255,255,0.4) 首尾一致），本质是纯色而不是渐变，改成 $type: color（理由与 title-gradient-overlay 相同：backgroundImage 逗号语法叠加不要求每一层都是真渐变）；本组件尚无任何代码引用，直接改类型不需要走弃用流程",
+      "$description": "阶段 2 任务 5：按代理普查补充（「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地。final-fix A4：两个色标同色（rgba(255,255,255,0.4) 首尾一致），本质是纯色而不是渐变，改成 $type: color（理由与 title-gradient-overlay 相同：backgroundImage 逗号语法叠加不要求每一层都是真渐变）；本组件尚无任何代码引用，直接改类型不需要走弃用流程",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·卡片白色叠加层",
@@ -3389,7 +3389,7 @@
     "card-border-color": {
       "$type": "color",
       "$value": "#FFFFFF",
-      "$description": "品控溯源卡片 0.5px 白色内描边，来自 ddds src/blocks/品控溯源/index.tsx 第 61 行",
+      "$description": "品控溯源卡片 0.5px 白色内描边（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·卡片内描边色",
@@ -3401,7 +3401,7 @@
     "shield-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "品控溯源盾牌图标外框高度 18px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行。各层位置在楼层 assets/layers.ts 里，按 P3-R20 用百分比 inset",
+      "$description": "品控溯源盾牌图标外框高度 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。各层位置在楼层 assets/layers.ts 里，按 P3-R20 用百分比 inset",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌外框高度",
@@ -3413,7 +3413,7 @@
     "shield-width": {
       "$type": "dimension",
       "$value": "15.75px",
-      "$description": "品控溯源盾牌图标外框宽度 15.75px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行",
+      "$description": "品控溯源盾牌图标外框宽度 15.75px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·盾牌外框宽度",
@@ -3425,7 +3425,7 @@
     "timeline-dot-color": {
       "$type": "color",
       "$value": "#21CC46",
-      "$description": "品控溯源时间轴节点圆点与点线颜色 #21CC46，来自 ddds src/blocks/品控溯源/index.tsx 第 24、79 行",
+      "$description": "品控溯源时间轴节点圆点与点线颜色 #21CC46（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴节点颜色",
@@ -3437,7 +3437,7 @@
     "timeline-dot-size": {
       "$type": "dimension",
       "$value": "5px",
-      "$description": "品控溯源时间轴节点圆点尺寸 5px，来自 ddds src/blocks/品控溯源/index.tsx 第 79 行",
+      "$description": "品控溯源时间轴节点圆点尺寸 5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴节点尺寸",
@@ -3449,7 +3449,7 @@
     "timeline-line-height": {
       "$type": "dimension",
       "$value": "0.5px",
-      "$description": "品控溯源时间轴点线高度 0.5px，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行",
+      "$description": "品控溯源时间轴点线高度 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴虚线高度",
@@ -3461,7 +3461,7 @@
     "timeline-line-opacity": {
       "$type": "number",
       "$value": 0.6,
-      "$description": "品控溯源时间轴点线不透明度 0.6，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行",
+      "$description": "品控溯源时间轴点线不透明度 0.6（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·时间轴虚线透明度",
@@ -3473,7 +3473,7 @@
     "title-gradient-overlay": {
       "$type": "color",
       "$value": "rgba(0,0,0,0.6)",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，src/blocks/品控溯源/index.tsx 第 12 行；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例与 ddds 源码两处独立来源印证。「品控溯源」是商详楼层，规划阶段 4 落地。final-fix A4：两个色标同色（rgba(0,0,0,0.6) 首尾一致），本质是纯色而不是渐变，原来按 $type: gradient 登记只是为了在 backgroundImage 里跟 title-gradient-base 用逗号语法叠加——但纯色不需要角度、也不应该占用渐变类型，改成 $type: color；本组件尚无任何代码引用这两个变量，直接改类型不需要走弃用流程",
+      "$description": "阶段 2 任务 5：按代理普查补充（「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例有同一取值。「品控溯源」是商详楼层，规划阶段 4 落地。final-fix A4：两个色标同色（rgba(0,0,0,0.6) 首尾一致），本质是纯色而不是渐变，原来按 $type: gradient 登记只是为了在 backgroundImage 里跟 title-gradient-base 用逗号语法叠加——但纯色不需要角度、也不应该占用渐变类型，改成 $type: color；本组件尚无任何代码引用这两个变量，直接改类型不需要走弃用流程",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·标题黑色叠加层",
@@ -3487,7 +3487,7 @@
     "button-size": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:45,76（减号/加号按钮 `style` 的 width/height），同时复用为整体高度（与按钮高度相同，同一个 22）；不在通用 dimension 阶梯里",
+      "$description": "减号/加号按钮宽高 22，同时复用为整体高度（与按钮高度相同，同一个 22，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875）；不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "加减号·按钮宽高",
@@ -3499,7 +3499,7 @@
     "disabled-fill": {
       "$type": "color",
       "$value": "{color.neutral.200}",
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:25（PlusBg 的 fill 三元表达式：`disabled ? dark.black20 : accentGreen.primary`），加号到达 max 时的灰色实心填充，与 color.neutral.200（旧仓库 dark.black20，#CCCCCC）同值，也与 cart-button.disabled-fill 同值同语义（两个组件各自独立登记，见 component-standard.md 规则 4）；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值",
+      "$description": "加号到达 max 时的灰色实心填充 dark.black20（可用时为 accentGreen.primary，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），与 color.neutral.200（色板 dark.black20，#CCCCCC）同值，也与 cart-button.disabled-fill 同值同语义（两个组件各自独立登记，见 component-standard.md 规则 4）；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "加减号·加号禁用填充色",
@@ -3511,7 +3511,7 @@
     "width": {
       "$type": "dimension",
       "$value": "69px",
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:39-40（外层 div 的行内样式设置宽 69、高 22），固定尺寸，无变体；不在通用 dimension 阶梯里",
+      "$description": "整体固定尺寸 69×22 的宽 69（Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），无变体；不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "加减号·整体宽度",
@@ -3525,7 +3525,7 @@
     "green-tag-bg": {
       "$type": "color",
       "$value": "#E8F9EE",
-      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签绿色变体复用了 <标签 类型=\"基本\" 颜色=\"绿色\"> 预设（第 46 行），但该预设底色与设计上下文标注的 Figma 精确值 #E8F9EE 有细微差异（ΔE 超出自动归并容差），按同 orange 变体的处理方式登记 Figma 精确值，供阶段 4 核实",
+      "$description": "阶段 2 任务 5：按代理普查补充。「评价区」小标签绿色变体若复用「基本·绿色」标签预设，底色与设计上下文标注的 Figma 精确值 #E8F9EE 有细微差异（ΔE 超出自动归并容差），按同 orange 变体的处理方式登记 Figma 精确值，供阶段 4 核实",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·绿色标签底色",
@@ -3537,7 +3537,7 @@
     "orange-tag-bg": {
       "$type": "color",
       "$value": "#FEF2E5",
-      "$description": "阶段 2 任务 5：按代理普查补充。ddds「评价区」小标签的橙色变体没有对应的 <标签> 预设，源码注释明确写「<标签> 无橙色：Figma 底 #FEF2E5 / 字 #BE7022，取最接近 token accentGold.hover2 / accentGold.pressed」（src/blocks/评价区/index.tsx 第 47 行）——即 ddds 当时用近似色顶替，这里按 Figma 精确值登记，供阶段 4 迁移时改用精确值而不是近似值",
+      "$description": "阶段 2 任务 5：按代理普查补充。「评价区」小标签的橙色变体没有对应的标签预设：Figma 底 #FEF2E5 / 字 #BE7022（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098），这里按 Figma 精确值登记，供阶段 4 迁移时用精确值而不是近似色",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·橙色标签底色",
@@ -3549,7 +3549,7 @@
     "orange-tag-text": {
       "$type": "color",
       "$value": "#BE7022",
-      "$description": "阶段 2 任务 5：按代理普查补充，与 orange-tag-bg 同一处 Figma 精确值（ddds 源码同一条注释），文字色 #BE7022",
+      "$description": "阶段 2 任务 5：按代理普查补充，与 orange-tag-bg 同一处 Figma 精确值，文字色 #BE7022",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·橙色标签文字",
@@ -3561,7 +3561,7 @@
     "star-empty-opacity": {
       "$type": "number",
       "$value": 0.3,
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」星级展示里未点亮的星标先转灰阶再叠加 30% 透明度，src/blocks/评价区/index.tsx 第 106 行）。「评价区」是总体架构方案 §4.3 楼层示例之一，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「评价区」星级展示里未点亮的星标先转灰阶再叠加 30% 透明度，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）。「评价区」是总体架构方案 §4.3 楼层示例之一，规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·未点亮星标透明度",
@@ -3573,7 +3573,7 @@
     "star-gap": {
       "$type": "dimension",
       "$value": "4.5px",
-      "$description": "阶段 4 任务 7：ddds「评价区」评价星级间距 4.5px（src/blocks/评价区/index.tsx 第 103 行）",
+      "$description": "阶段 4 任务 7：「评价区」评价星级间距 4.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·星级间距",
@@ -3587,7 +3587,7 @@
     "btn-bg": {
       "$type": "color",
       "$value": "#2F2D30",
-      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx 第 13 行 SEARCH_BTN_BG",
+      "$description": "搜索栏右侧搜索按钮深色底色（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮底色",
@@ -3599,7 +3599,7 @@
     "btn-height": {
       "$type": "dimension",
       "$value": "28px",
-      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 h-[28px]",
+      "$description": "搜索栏右侧搜索按钮高度 28px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮高度",
@@ -3611,7 +3611,7 @@
     "btn-radius": {
       "$type": "dimension",
       "$value": "31.2px",
-      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 rounded-[31.2px]",
+      "$description": "搜索栏右侧搜索按钮圆角 31.2px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮圆角",
@@ -3623,7 +3623,7 @@
     "btn-width": {
       "$type": "dimension",
       "$value": "52px",
-      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 w-[52px]",
+      "$description": "搜索栏右侧搜索按钮宽度 52px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮宽度",
@@ -3635,7 +3635,7 @@
     "divider-bg": {
       "$type": "color",
       "$value": "{color.neutral.200}",
-      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC），来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行",
+      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC，Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·分隔线底色",
@@ -3647,7 +3647,7 @@
     "divider-height": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行",
+      "$description": "搜索栏扫码与输入区之间的分隔线高度（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·分隔线高度",
@@ -3659,7 +3659,7 @@
     "input-height": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 1 行注释「高 32」与第 19 行 AI 入口 size-[32px]",
+      "$description": "搜索栏高度 32，与左侧 AI 入口 32×32 同高（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·容器高度",
@@ -3687,7 +3687,7 @@
     "disabled-fill": {
       "$type": "color",
       "$value": "#F4F4F5",
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:24（DISABLED_FILL = '#F4F4F5'），ddds 自己注明「Figma 导出值（接近 dark.black4/black10 但不完全一致）」，新仓库不允许就近取整代替，登记为组件值",
+      "$description": "禁用态填充 #F4F4F5（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 导出值，接近 dark.black4/black10 但不完全一致，不允许就近取整代替，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "选择按钮·不可选填充色",
@@ -3699,7 +3699,7 @@
     "disabled-stroke": {
       "$type": "color",
       "$value": "#EAEAEB",
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:25（DISABLED_STROKE = '#EAEAEB'），ddds 自己注明「Figma 导出值（接近 dark.black4/black10 但不完全一致）」，登记为组件值",
+      "$description": "禁用态描边 #EAEAEB（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 导出值，接近 dark.black4/black10 但不完全一致，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "选择按钮·不可选描边色",
@@ -3711,7 +3711,7 @@
     "gold-fill": {
       "$type": "color",
       "$value": "#EFD573",
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:21（GOLD_FILL = '#EFD573'），ddds 自己注明「绿卡金色 — Figma 专属值，不在通用色板中」；同时用作「绿卡」类型选中态的实心填充与未选中态的描边色（旧仓库 colorMap「绿卡」的 selectedFill 与 unselectedStroke 是同一个变量），与现有 member.gold（#D29F24）明显不同，不能互相代替",
+      "$description": "绿卡金色 #EFD573（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 专属值，不在通用色板中；同时用作「绿卡」类型选中态的实心填充与未选中态的描边色（两处是同一个取值），与现有 member.gold（#D29F24）明显不同，不能互相代替",
       "$extensions": {
         "com.ddmc": {
           "label": "选择按钮·绿卡类型选中/描边金色",
@@ -3723,7 +3723,7 @@
     "gold-unselected-fill": {
       "$type": "color",
       "$value": "#FFF1BF",
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:22（GOLD_UNSEL = '#FFF1BF'），ddds 自己注明「绿卡金色 — Figma 专属值，不在通用色板中」，登记为组件值",
+      "$description": "绿卡金色未选中态填充 #FFF1BF（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 专属值，不在通用色板中，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "选择按钮·绿卡类型未选中填充色",
@@ -3735,7 +3735,7 @@
     "unselected-stroke": {
       "$type": "color",
       "$value": "{color.neutral.200}",
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:32（colorMap「默认」的 unselectedStroke: dark.black20），与 color.neutral.200（#CCCCCC）同值；语义层没有把这个中性灰暴露成描边色工具类（border.default 是 neutral.100/#E6E6E6，不是这个值），登记为组件值",
+      "$description": "「默认」颜色未选中态描边 dark.black20（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），与 color.neutral.200（#CCCCCC）同值；语义层没有把这个中性灰暴露成描边色工具类（border.default 是 neutral.100/#E6E6E6，不是这个值），登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "选择按钮·默认类型未选中描边色",
@@ -3749,7 +3749,7 @@
     "delivery-badge-bg": {
       "$type": "color",
       "$value": "{color.blue.50}",
-      "$description": "ddds 服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50",
+      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签底色",
@@ -3761,7 +3761,7 @@
     "delivery-badge-border": {
       "$type": "color",
       "$value": "{color.blue.200}",
-      "$description": "ddds 服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200",
+      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签描边",
@@ -3773,7 +3773,7 @@
     "delivery-badge-text": {
       "$type": "color",
       "$value": "{color.blue.400}",
-      "$description": "ddds 服务栏配送行蓝色描边标签文字色（accentBlue.hover #33AFFF），精确对应 color.blue.400；与语义层 color.status.info（blue.500）不同色阶，是 ddds 源码里这个标签专用的取值",
+      "$description": "服务栏配送行蓝色描边标签文字色（accentBlue.hover #33AFFF），精确对应 color.blue.400；与语义层 color.status.info（blue.500）不同色阶，是这个标签专用的取值",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签文字",
@@ -3787,7 +3787,7 @@
     "header-height": {
       "$type": "dimension",
       "$value": "54px",
-      "$description": "旧仓库 半屏面板.tsx 标题行固定高度 54px（居中标题 + 右上角关闭图标），不在通用 space/size 阶梯里，登记为组件值",
+      "$description": "半屏面板标题行固定高度 54px（居中标题 + 右上角关闭图标，Figma AJikPirZmrpaP59L6Gqhnn 25708:144098），不在通用 space/size 阶梯里，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "半屏面板·标题栏高度",
@@ -3799,7 +3799,7 @@
     "max-height": {
       "$type": "number",
       "$value": 0.85,
-      "$description": "height=\"max85\" 时面板高度占设备容器高度的比例；旧仓库 src/page-engine/templates/半屏面板.tsx 的「最大85%」高度模式固定写死 85%（height/maxHeight 均为 '85%'）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem 等长度单位，这个值本身是无单位比例，供 sheet.css 用 calc(var(--sheet-max-height) * 100%) 换算成相对设备容器高度的百分比",
+      "$description": "height=\"max85\" 时面板高度占设备容器高度的比例：「最大85%」高度模式固定为 85%（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem 等长度单位，这个值本身是无单位比例，供 sheet.css 用 calc(var(--sheet-max-height) * 100%) 换算成相对设备容器高度的百分比",
       "$extensions": {
         "com.ddmc": {
           "label": "半屏面板·最大高度比例",
@@ -3813,7 +3813,7 @@
     "card-width": {
       "$type": "dimension",
       "$value": "306px",
-      "$description": "ddds「灵魂菜谱」菜谱卡宽度，ddds src/blocks/灵魂菜谱/index.tsx:45 原值 width: 306",
+      "$description": "「灵魂菜谱」菜谱卡宽度 306（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·菜谱卡宽度",
@@ -3825,7 +3825,7 @@
     "chip-bg": {
       "$type": "color",
       "$value": "#FFDBB4",
-      "$description": "ddds「灵魂菜谱」食材标签底色，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「Figma 底 #FFDBB4 / 字 #763900」（ddds 渲染时用近似色 accentOrange.opacity30 顶替，:64），这里按注释里的 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应",
+      "$description": "「灵魂菜谱」食材标签底色：Figma 底 #FFDBB4 / 字 #763900（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），按 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·芯片底色",
@@ -3837,7 +3837,7 @@
     "chip-label-text": {
       "$type": "color",
       "$value": "#763900",
-      "$description": "ddds「灵魂菜谱」食材标签文字色，与 chip-bg 成对，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「字 #763900」（ddds 渲染时用近似色 accentGold.brown1 顶替，:64）；色板无精确对应",
+      "$description": "「灵魂菜谱」食材标签文字色 #763900，与 chip-bg 成对（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·芯片文字色",
@@ -3849,7 +3849,7 @@
     "cover-height": {
       "$type": "dimension",
       "$value": "230px",
-      "$description": "ddds「灵魂菜谱」菜谱卡封面高度，ddds src/blocks/灵魂菜谱/index.tsx:46 原值 height: 230",
+      "$description": "「灵魂菜谱」菜谱卡封面高度 230（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面高度",
@@ -3861,7 +3861,7 @@
     "cover-text-top": {
       "$type": "dimension",
       "$value": "98px",
-      "$description": "ddds「灵魂菜谱」封面艺术字顶偏移，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 top: 98",
+      "$description": "「灵魂菜谱」封面艺术字顶偏移 98（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面文字顶偏移",
@@ -3873,7 +3873,7 @@
     "description-text": {
       "$type": "color",
       "$value": "#FFF4CB",
-      "$description": "ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），ddds src/blocks/灵魂菜谱/index.tsx:69 注释原值「Figma 字色 #FFF4CB」（ddds 渲染时用近似色 accentGoldMember.gold4 顶替）；色板无精确对应",
+      "$description": "「灵魂菜谱」引语文字色（叠在封面图上的浅色文字）：Figma 字色 #FFF4CB（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·说明文字色",
@@ -3885,7 +3885,7 @@
     "image-border-width": {
       "$type": "dimension",
       "$value": "0.6px",
-      "$description": "ddds「灵魂菜谱」食材图描边宽度，ddds src/blocks/灵魂菜谱/index.tsx:59 原值 border 0.6px solid",
+      "$description": "「灵魂菜谱」食材图描边宽度 0.6px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·配图描边宽度",
@@ -3897,7 +3897,7 @@
     "image-stroke": {
       "$type": "color",
       "$value": "#FFEAD3",
-      "$description": "ddds「灵魂菜谱」食材图描边色，ddds src/blocks/灵魂菜谱/index.tsx:58 注释原值「Figma 描边 #FFEAD3」（ddds 渲染时用近似色 accentGold.hover 顶替，:59）；色板无精确对应",
+      "$description": "「灵魂菜谱」食材图描边色：Figma 描边 #FFEAD3（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·配图描边色",
@@ -3909,7 +3909,7 @@
     "play-icon-size": {
       "$type": "dimension",
       "$value": "28.5px",
-      "$description": "ddds「灵魂菜谱」视频播放按钮尺寸，ddds src/blocks/灵魂菜谱/index.tsx:54 原值 width: 28.5, height: 28.5",
+      "$description": "「灵魂菜谱」视频播放按钮尺寸 28.5×28.5（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·播放按钮尺寸",
@@ -3923,7 +3923,7 @@
     "height": {
       "$type": "dimension",
       "$value": "59px",
-      "$description": "ddds 状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值",
+      "$description": "状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·高度",
@@ -3947,7 +3947,7 @@
     "pill-height": {
       "$type": "dimension",
       "$value": "37px",
-      "$description": "ddds 状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里",
+      "$description": "状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·灵动岛高度",
@@ -3959,7 +3959,7 @@
     "pill-width": {
       "$type": "dimension",
       "$value": "125px",
-      "$description": "ddds 状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记",
+      "$description": "状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·灵动岛宽度",
@@ -3973,7 +3973,7 @@
     "box-bg": {
       "$type": "color",
       "$value": "#F7F7F7",
-      "$description": "旧仓库 src/components/步进器/步进器.tsx:21（`const BOX_BG = '#F7F7F7' // 大型计数框背景（接近 dark.black4 #F5F5F5）`），ddds 自己注明这是 Figma 导出值，与现有 color.bg.page/dark.black4（#F5F5F5）接近但不完全一致；新仓库不允许用局部常量/就近取整代替，登记为组件值",
+      "$description": "大型计数框背景 #F7F7F7（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），Figma 导出值，与现有 color.bg.page/dark.black4（#F5F5F5）接近但不完全一致；不允许用局部常量/就近取整代替，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "步进器·数字框背景色-大",
@@ -3985,7 +3985,7 @@
     "cell-border": {
       "$type": "color",
       "$value": "#EBEBEB",
-      "$description": "旧仓库 src/components/步进器/步进器.tsx:22（`const CELL_BORDER = '#EBEBEB' // 小型边框色（接近 dark.black10 #E6E6E6）`），ddds 自己注明这是 Figma 导出值，与现有 color.border.default（dark.black10，#E6E6E6）接近但不完全一致，登记为组件值",
+      "$description": "小型边框色 #EBEBEB（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），Figma 导出值，与现有 color.border.default（dark.black10，#E6E6E6）接近但不完全一致，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "步进器·分段格描边色-小",
@@ -3997,7 +3997,7 @@
     "cell-height-small": {
       "$type": "dimension",
       "$value": "23px",
-      "$description": "旧仓库 src/components/步进器/步进器.tsx:129-138（类型=小 时 cellStyle 的 height:23），不在通用 dimension 阶梯里；宽度沿用通用阶梯的 24（w-24），中间数字格不设固定宽度（由左右 10px 内边距撑开，跟随展示的位数，见 rules.md「决策」，不复刻 ddds 恰好靠 content-box 撑开这个实现细节）",
+      "$description": "类型=小 时计数格高度 23（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），不在通用 dimension 阶梯里；宽度沿用通用阶梯的 24（w-24），中间数字格不设固定宽度（由左右 10px 内边距撑开，跟随展示的位数，见 rules.md「决策」，不复刻靠 content-box 撑开这个实现细节）",
       "$extensions": {
         "com.ddmc": {
           "label": "步进器·分段格高度-小",
@@ -4009,7 +4009,7 @@
     "count-box-height-large": {
       "$type": "dimension",
       "$value": "26px",
-      "$description": "旧仓库 src/components/步进器/步进器.tsx:94-99（类型=大 时数字框 `style` 的 height:26），不在通用 dimension 阶梯里",
+      "$description": "类型=大 时数字框高 26（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "步进器·数字框高度-大",
@@ -4021,7 +4021,7 @@
     "count-box-width-large": {
       "$type": "dimension",
       "$value": "46px",
-      "$description": "旧仓库 src/components/步进器/步进器.tsx:94-99（类型=大 时数字框 `style` 的 width:46），不在通用 dimension 阶梯里",
+      "$description": "类型=大 时数字框宽 46（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），不在通用 dimension 阶梯里",
       "$extensions": {
         "com.ddmc": {
           "label": "步进器·数字框宽度-大",
@@ -4035,7 +4035,7 @@
     "indicator-active-dot-color": {
       "$type": "color",
       "$value": "{color.white.1000}",
-      "$description": "阶段 3 任务 13b：同 indicator-dot-color 的推理——选中/强调态取同一套 light.* 阶梯里最亮的一档 light.white（100% 不透明白，即 color.white.1000），与商品主图区锚点胶囊文字/图标使用的档位一致（~/App/ddds/src/blocks/商品主图区/index.tsx:42,54）",
+      "$description": "阶段 3 任务 13b：同 indicator-dot-color 的推理——选中/强调态取同一套 light.* 阶梯里最亮的一档 light.white（100% 不透明白，即 color.white.1000），与商品主图区锚点胶囊文字/图标使用的档位一致（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）",
       "$extensions": {
         "com.ddmc": {
           "label": "轮播·指示点颜色（选中）",
@@ -4047,7 +4047,7 @@
     "indicator-dot-color": {
       "$type": "color",
       "$value": "{color.white.1000-a35}",
-      "$description": "阶段 3 任务 13b：关联推荐翻页点未选中色是 dark.black20（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.background 三元表达式），但那是圆点叠在白色卡片上的场景；本组件的轮播叠在照片上（首页头图/商品主图），照搬深色圆点在任意照片背景上对比度不可控。ddds 自己对「叠在照片/深色遮罩之上的元素」有一套专用的半透明白色阶梯（~/App/ddds/src/tokens/colors.ts:27-41 的 light.*，如商品主图区锚点胶囊文字/图标即用 light.white，见 ~/App/ddds/src/blocks/商品主图区/index.tsx:42,54），改用这套阶梯里的 tertiary 档（rgba(255,255,255,0.35)，即 color.white.1000-a35）表示未选中/弱化状态，与该阶梯自身的层级含义一致",
+      "$description": "阶段 3 任务 13b：关联推荐翻页点未选中色是 dark.black20（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），但那是圆点叠在白色卡片上的场景；本组件的轮播叠在照片上（首页头图/商品主图），照搬深色圆点在任意照片背景上对比度不可控。色板对「叠在照片/深色遮罩之上的元素」有一套专用的半透明白色阶梯（light.*，Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648；如商品主图区锚点胶囊文字/图标即用 light.white，Figma AJikPirZmrpaP59L6Gqhnn 25708:142881），改用这套阶梯里的 tertiary 档（rgba(255,255,255,0.35)，即 color.white.1000-a35）表示未选中/弱化状态，与该阶梯自身的层级含义一致",
       "$extensions": {
         "com.ddmc": {
           "label": "轮播·指示点颜色（未选中）",
@@ -4059,7 +4059,7 @@
     "indicator-dot-radius": {
       "$type": "dimension",
       "$value": "{radius.full}",
-      "$description": "阶段 3 任务 13b：ddds 关联推荐翻页点为完全圆形（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.borderRadius:'50%'），复用与其余组件（按钮、标签、HomeIndicator 等）同一个「全圆角」组件值 radius.full（9999px），不新注册一个数值",
+      "$description": "阶段 3 任务 13b：关联推荐翻页点为完全圆形（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），复用与其余组件（按钮、标签、HomeIndicator 等）同一个「全圆角」组件值 radius.full（9999px），不新注册一个数值",
       "$extensions": {
         "com.ddmc": {
           "label": "轮播·指示点圆角",
@@ -4071,7 +4071,7 @@
     "indicator-dot-size": {
       "$type": "dimension",
       "$value": "{size.6}",
-      "$description": "阶段 3 任务 13b：ddds 首页 Banner（~/App/ddds/src/dev/pages/首页.tsx:309-318）与商品主图区（~/App/ddds/src/blocks/商品主图区/index.tsx:30）都只是静态单图，源码没有真正的多图轮播，因此没有专属的指示点几何证据。这里改用 ddds 唯一真实存在的圆点分页指示器——关联推荐区块的翻页点（~/App/ddds/src/blocks/关联推荐/index.tsx:80，style.width/height 均为 6）——作为最接近的同类证据；与既有数值阶梯 size.6 精确相等，直接引用",
+      "$description": "阶段 3 任务 13b：首页 Banner 与商品主图区都是静态单图，没有专属的指示点几何证据。这里改用关联推荐楼层的圆点翻页指示器（6×6，Figma AJikPirZmrpaP59L6Gqhnn 25708:143259）作为最接近的同类证据；与既有数值阶梯 size.6 精确相等，直接引用",
       "$extensions": {
         "com.ddmc": {
           "label": "轮播·指示点直径",
@@ -4083,7 +4083,7 @@
     "indicator-dot-spacing": {
       "$type": "dimension",
       "$value": "{space.6}",
-      "$description": "阶段 3 任务 13b：同 indicator-dot-size，ddds 关联推荐翻页点之间的 gap 为 6（~/App/ddds/src/blocks/关联推荐/index.tsx:77 的 style.gap:6），与既有数值阶梯 space.6 精确相等，直接引用",
+      "$description": "阶段 3 任务 13b：同 indicator-dot-size，关联推荐翻页点之间的间距为 6（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），与既有数值阶梯 space.6 精确相等，直接引用",
       "$extensions": {
         "com.ddmc": {
           "label": "轮播·指示点间距",
@@ -4097,7 +4097,7 @@
     "thumb-shadow": {
       "$type": "string",
       "$value": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
-      "$description": "旧仓库 src/components/开关/开关.tsx:30（THUMB_SHADOW，ddds 注释「2dp+24dp」两层阴影），与现有 shadow.level-1~4（均为单层）都不同，登记为原始 CSS box-shadow 字符串（与 motion.easing.* 用 string 类型保存原始 CSS 值是同一种做法）",
+      "$description": "滑块两层阴影（2dp+24dp，Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），与现有 shadow.level-1~4（均为单层）都不同，登记为原始 CSS box-shadow 字符串（与 motion.easing.* 用 string 类型保存原始 CSS 值是同一种做法）",
       "$extensions": {
         "com.ddmc": {
           "label": "开关·滑块阴影",
@@ -4109,7 +4109,7 @@
     "track-off": {
       "$type": "color",
       "$value": "#E8E8EA",
-      "$description": "旧仓库 src/components/开关/开关.tsx:19（TRACK_OFF = '#E8E8EA'），ddds 自己注明「Figma iOS系统灰，不在通用色板中」，与最接近的 color.neutral.100（#E6E6E6）不完全一致，登记为组件值",
+      "$description": "关闭态轨道色 #E8E8EA（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），Figma iOS 系统灰，不在通用色板中，与最接近的 color.neutral.100（#E6E6E6）不完全一致，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "开关·关闭态轨道背景色",
@@ -4121,7 +4121,7 @@
     "width-large": {
       "$type": "dimension",
       "$value": "56px",
-      "$description": "旧仓库 src/components/开关/开关.tsx:25（sizeMap「大」的 width: 56），不在通用 dimension 阶梯里（阶梯到 44 之后直接跳到 72）",
+      "$description": "「大」尺寸宽 56（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），不在通用 dimension 阶梯里（阶梯到 44 之后直接跳到 72）",
       "$extensions": {
         "com.ddmc": {
           "label": "开关·大尺寸宽度",
@@ -4133,7 +4133,7 @@
     "width-medium": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "旧仓库 src/components/开关/开关.tsx:26（sizeMap「中」的 width: 48），不在通用 dimension 阶梯里；「小」尺寸的宽度 32 已在阶梯里，直接复用 size['32']，不重复登记",
+      "$description": "「中」尺寸宽 48（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），不在通用 dimension 阶梯里；「小」尺寸的宽度 32 已在阶梯里，直接复用 size['32']，不重复登记",
       "$extensions": {
         "com.ddmc": {
           "label": "开关·中尺寸宽度",
@@ -4147,7 +4147,7 @@
     "ai-circle-size": {
       "$type": "dimension",
       "$value": "38px",
-      "$description": "阶段 3 任务 11 fix round 1（P3-R19/P3-R20）：落地 `variant:'ai'` 时补充——ddds「底部导航」AI 广告位（displayType='全图片'）的渐变圆容器 38×38（src/components/底部导航/底部导航.tsx 第 179 行 TabIconAI 的 width:38,height:38）。primitive/dimension.json 在 36 和 42 之间没有 38 这一档，登记为组件专属尺寸；圆内文字层（ai-text.svg）相对这个容器的位置/尺寸是资产自身的内部比例，按控制方裁决 P3-R20 换算成百分比直接写在 packages/ui/src/tab-bar/assets/layers.ts 里，不登记 token",
+      "$description": "阶段 3 任务 11 fix round 1（P3-R19/P3-R20）：落地 `variant:'ai'` 时补充——「底部导航」AI 广告位（全图片展示）的渐变圆容器 38×38（Figma An7YbG0EWIpL2ha3r1Wd0B 3908:19561）。primitive/dimension.json 在 36 和 42 之间没有 38 这一档，登记为组件专属尺寸；圆内文字层（ai-text.svg）相对这个容器的位置/尺寸是资产自身的内部比例，按控制方裁决 P3-R20 换算成百分比直接写在 packages/ui/src/tab-bar/assets/layers.ts 里，不登记 token",
       "$extensions": {
         "com.ddmc": {
           "label": "底部导航·AI 广告位圆形直径",
@@ -4161,7 +4161,7 @@
     "padding-x-two-col": {
       "$type": "dimension",
       "$value": "60px",
-      "$description": "阶段 3 任务 12：Tabs 组件落地，组名从阶段 2 任务 5 预登记的 tab 改为 tabs（与组件目录 packages/ui/src/tabs/ 的 kebab 名一致，task-12-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明：ddds「选项卡」组件二列布局左右内边距各 60px（src/components/选项卡/选项卡.tsx 第 122-123 行）；三列及以上布局不设内边距。",
+      "$description": "阶段 3 任务 12：Tabs 组件落地，组名从阶段 2 任务 5 预登记的 tab 改为 tabs（与组件目录 packages/ui/src/tabs/ 的 kebab 名一致，task-12-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明：「选项卡」组件二列布局左右内边距各 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424）；三列及以上布局不设内边距。",
       "$extensions": {
         "com.ddmc": {
           "label": "选项卡·二列布局左右内边距",
@@ -4173,7 +4173,7 @@
     "vertical-inactive-bg": {
       "$type": "color",
       "$value": "#F3F3F3",
-      "$description": "阶段 3 任务 12：Tabs 竖向模式未选中项的背景色 #F3F3F3（ddds 选项卡.tsx 第 6/181 行 `backgroundColor: isActive ? light.white : '#F3F3F3'`）；与色板任何色阶都不精确匹配（最近的 neutral.50 是 #F5F5F5），按 Figma 字面量登记，不强行对齐。选中态背景复用既有语义色 color.bg.card（与 light.white 同值），不重复登记。",
+      "$description": "阶段 3 任务 12：Tabs 竖向模式未选中项的背景色 #F3F3F3（选中项为白，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424）；与色板任何色阶都不精确匹配（最近的 neutral.50 是 #F5F5F5），按 Figma 字面量登记，不强行对齐。选中态背景复用既有语义色 color.bg.card（与 light.white 同值），不重复登记。",
       "$extensions": {
         "com.ddmc": {
           "label": "选项卡·竖向未选中背景",
@@ -4185,7 +4185,7 @@
     "vertical-rail-width": {
       "$type": "dimension",
       "$value": "124px",
-      "$description": "阶段 3 任务 12：Tabs 竖向模式左侧固定分类栏宽度 124px（ddds src/components/选项卡/选项卡.tsx 第 169 行 `width: 124`）；不在共享尺寸阶梯里（阶梯到 44 后跳到 72），登记为组件值。",
+      "$description": "阶段 3 任务 12：Tabs 竖向模式左侧固定分类栏宽度 124px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424）；不在共享尺寸阶梯里（阶梯到 44 后跳到 72），登记为组件值。",
       "$extensions": {
         "com.ddmc": {
           "label": "选项卡·竖向左侧分类栏宽度",
@@ -4197,7 +4197,7 @@
     "vertical-row-height": {
       "$type": "dimension",
       "$value": "48px",
-      "$description": "阶段 3 任务 12：Tabs 竖向模式每个分类项的行高 48px（ddds 选项卡.tsx 第 177 行 `height: 48`）；已 ≥44px 最小触控尺寸，不需要 touchTargetExpansion 扩展热区。不在共享尺寸阶梯里，登记为组件值。",
+      "$description": "阶段 3 任务 12：Tabs 竖向模式每个分类项的行高 48px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424）；已 ≥44px 最小触控尺寸，不需要 touchTargetExpansion 扩展热区。不在共享尺寸阶梯里，登记为组件值。",
       "$extensions": {
         "com.ddmc": {
           "label": "选项卡·竖向每项行高",
@@ -4211,7 +4211,7 @@
     "bg-blue-subtle": {
       "$type": "color",
       "$value": "{color.blue.50}",
-      "$description": "ddds 标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值",
+      "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·蓝色浅底",
@@ -4223,7 +4223,7 @@
     "bg-red-subtle": {
       "$type": "color",
       "$value": "{color.red.50}",
-      "$description": "ddds 标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值",
+      "$description": "标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·红色浅底",
@@ -4252,7 +4252,7 @@
       "baby": {
         "$type": "color",
         "$value": "#FE6999",
-        "$description": "ddds 标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相",
+        "$description": "标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·宝妈严选色",
@@ -4264,7 +4264,7 @@
       "brand-darkred": {
         "$type": "color",
         "$value": "#EA333E",
-        "$description": "ddds 标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等",
+        "$description": "标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·美麒麟色",
@@ -4276,7 +4276,7 @@
       "frenzy": {
         "$type": "color",
         "$value": "#FC5455",
-        "$description": "ddds 标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）",
+        "$description": "标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·疯抢色",
@@ -4288,7 +4288,7 @@
       "select": {
         "$type": "color",
         "$value": "#C9A856",
-        "$description": "ddds 标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等",
+        "$description": "标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·叮咚心选色",
@@ -4300,7 +4300,7 @@
       "trend": {
         "$type": "color",
         "$value": "#FF8A00",
-        "$description": "ddds 标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等",
+        "$description": "标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·趋势色",
@@ -4315,7 +4315,7 @@
     "bg": {
       "$type": "color",
       "$value": "rgba(0, 0, 0, 0.8)",
-      "$description": "ddds Toast 气泡背景 rgba(0,0,0,.8)（~/App/ddds/src/components/Toast/Toast.tsx），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值",
+      "$description": "Toast 气泡背景 rgba(0,0,0,.8)（Figma An7YbG0EWIpL2ha3r1Wd0B 8783:9938），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·气泡背景",
@@ -4327,7 +4327,7 @@
     "blur": {
       "$type": "dimension",
       "$value": "2px",
-      "$description": "ddds Toast 气泡 backdrop-filter: blur(2px)，与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值",
+      "$description": "Toast 气泡背景模糊 2px，与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·气泡背景模糊",
@@ -4339,7 +4339,7 @@
     "max-width": {
       "$type": "dimension",
       "$value": "240px",
-      "$description": "ddds Toast 气泡 max-width: 240px，数值阶梯里没有匹配值，登记为组件值；antd-mobile 默认值是 204px（不是 ddds 的视觉）",
+      "$description": "Toast 气泡最大宽度 240px，数值阶梯里没有匹配值，登记为组件值；antd-mobile 默认值是 204px（不是设计稿的视觉）",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·最大宽度",
@@ -4351,7 +4351,7 @@
     "min-width": {
       "$type": "dimension",
       "$value": "104px",
-      "$description": "ddds Toast 气泡 min-width: 104px，数值阶梯里没有匹配值，登记为组件值",
+      "$description": "Toast 气泡最小宽度 104px，数值阶梯里没有匹配值，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·最小宽度",
@@ -4363,7 +4363,7 @@
     "padding": {
       "$type": "dimension",
       "$value": "{space.18}",
-      "$description": "ddds Toast「基础」纯文字变体内边距 18px（图标变体的 24px 本阶段未迁移，见 rules.md），与数值阶梯 space.18 精确相等，直接引用",
+      "$description": "Toast「基础」纯文字变体内边距 18px（图标变体的 24px 本阶段未迁移，见 rules.md），与数值阶梯 space.18 精确相等，直接引用",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·内边距",
@@ -4375,7 +4375,7 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.12}",
-      "$description": "ddds Toast 气泡圆角 12px，与数值阶梯 radius.12 精确相等，直接引用",
+      "$description": "Toast 气泡圆角 12px，与数值阶梯 radius.12 精确相等，直接引用",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·圆角",
@@ -4389,7 +4389,7 @@
     "brand-text-color": {
       "$type": "color",
       "$value": "#808080",
-      "$description": "品牌文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 122 行",
+      "$description": "品牌文字颜色 #808080",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌文字颜色",
@@ -4401,7 +4401,7 @@
     "countdown-digit-height": {
       "$type": "dimension",
       "$value": "15px",
-      "$description": "倒计时数字框高度 15px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 22 行",
+      "$description": "倒计时数字框高度 15px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框高度",
@@ -4413,7 +4413,7 @@
     "countdown-digit-radius": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "倒计时数字框圆角 3px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 20 行",
+      "$description": "倒计时数字框圆角 3px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框圆角",
@@ -4425,7 +4425,7 @@
     "countdown-digit-width": {
       "$type": "dimension",
       "$value": "17px",
-      "$description": "倒计时数字框宽度 17px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 21 行",
+      "$description": "倒计时数字框宽度 17px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时框宽度",
@@ -4437,7 +4437,7 @@
     "flip-btn-height": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "去翻牌按钮高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 66 行",
+      "$description": "去翻牌按钮高度 16px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌按钮高度",
@@ -4449,7 +4449,7 @@
     "flip-btn-width": {
       "$type": "dimension",
       "$value": "51px",
-      "$description": "去翻牌按钮宽度 51px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 65 行",
+      "$description": "去翻牌按钮宽度 51px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌按钮宽度",
@@ -4461,7 +4461,7 @@
     "flip-card-image-height": {
       "$type": "dimension",
       "$value": "64px",
-      "$description": "翻牌卡图片高度 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行",
+      "$description": "翻牌卡图片高度 64px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡图片高度",
@@ -4473,7 +4473,7 @@
     "flip-card-image-width": {
       "$type": "dimension",
       "$value": "68px",
-      "$description": "翻牌卡图片宽度 68px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 55 行",
+      "$description": "翻牌卡图片宽度 68px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡图片宽度",
@@ -4485,7 +4485,7 @@
     "flip-card-width": {
       "$type": "dimension",
       "$value": "80px",
-      "$description": "翻牌卡宽度 80px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 53 行",
+      "$description": "翻牌卡宽度 80px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·翻牌卡宽度",
@@ -4497,7 +4497,7 @@
     "item-brand-height": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "品牌行高度 16px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 112 行",
+      "$description": "品牌行高度 16px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌行高度",
@@ -4509,7 +4509,7 @@
     "item-image-size": {
       "$type": "dimension",
       "$value": "64px",
-      "$description": "无品牌普通商品图尺寸 64px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行",
+      "$description": "无品牌普通商品图尺寸 64px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·普通商品图尺寸",
@@ -4521,7 +4521,7 @@
     "item-image-size-with-brand": {
       "$type": "dimension",
       "$value": "52px",
-      "$description": "带品牌商品图尺寸 52px，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 94 行",
+      "$description": "带品牌商品图尺寸 52px",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·带品牌商品图尺寸",
@@ -4533,7 +4533,7 @@
     "module-bg-base": {
       "$type": "color",
       "$value": "{color.white.1000}",
-      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，ddds 写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程",
+      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块纯白底",
@@ -4545,7 +4545,7 @@
     "original-price-text": {
       "$type": "color",
       "$value": "#C0C0C0",
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」划线原价文字色 #C0C0C0，第 160 行，色板无精确对应）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」划线原价文字色 #C0C0C0，色板无精确对应）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·划线原价文字",
@@ -4557,7 +4557,7 @@
     "separator-color": {
       "$type": "color",
       "$value": "#1A1A1A",
-      "$description": "倒计时冒号颜色 #1A1A1A，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 213 行",
+      "$description": "倒计时冒号颜色 #1A1A1A",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时冒号颜色",
@@ -4569,7 +4569,7 @@
     "subtitle-text-color": {
       "$type": "color",
       "$value": "#808080",
-      "$description": "副标题文字颜色 #808080，来自 ddds src/components/今日疯抢/今日疯抢.tsx 第 234 行",
+      "$description": "副标题文字颜色 #808080",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·副标题文字颜色",

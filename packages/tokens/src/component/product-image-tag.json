@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：组名从 product-image-tag-single 迁到 product-image-tag（与组件目录 packages/ui/src/product-image-tag/ 的 kebab 名一致，见 task-8-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」（src/components/商品图标签-单/商品图标签-单.tsx），5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E（第 10 行）"
+      "$description": "阶段 3 任务 8：组名从 product-image-tag-single 迁到 product-image-tag（与组件目录 packages/ui/src/product-image-tag/ 的 kebab 名一致，见 task-8-rulings.md 裁决 1），取值原样保留，不是重新普查。原说明（阶段 2 任务 5）：样式按 Figma 规格内联、不做 token 抽象，5 个变体色全部按 Figma 字面量登记，不强行对齐色板；粉红底 #FF4D7E"
     },
     "bg-orange": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：落地 ProductImageTag 时补充——ddds「商品图标签-单」共 6 个「类型」变体（粉红底/橙色底/黄色底/绿色底/白底红字/白底灰字，src/components/商品图标签-单/types.ts），但阶段 2 任务 5 预登记的 product-image-tag-single 组只有 5 个变体色，漏收了「黄色底」（商品图标签-单.tsx 第 12 行 `bg-[#FFBB33] text-white`），这里补齐，同样按字面量登记（色板任何色阶都没有精确对应，与其它 5 个变体色一致处理）"
+      "$description": "阶段 3 任务 8：落地 ProductImageTag 时补充——「商品图标签-单」共 6 个「类型」变体（粉红底/橙色底/黄色底/绿色底/白底红字/白底灰字），但阶段 2 任务 5 预登记的 product-image-tag-single 组只有 5 个变体色，漏收了「黄色底」（#FFBB33 底、白字），这里补齐，同样按字面量登记（色板任何色阶都没有精确对应，与其它 5 个变体色一致处理）"
     },
     "bg-green": {
       "$type": "color",
@@ -102,7 +102,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类）：ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px（第 29 行 `text-[10px] font-medium leading-none`）"
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类）：「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、行高等于字号 10px"
     }
   }
 }

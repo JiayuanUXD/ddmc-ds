@@ -19,7 +19,7 @@
           "angle": 178.04
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，src/blocks/商品主图区/index.tsx 第 10 行，深绿色 #00291B 半透明，色板无精确对应，源码注释标为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。阶段 4 任务 9：移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，Figma AJikPirZmrpaP59L6Gqhnn 25708:142881，深绿色 #00291B 半透明，色板无精确对应，标注为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。阶段 4 任务 9：移除 plannedComponent"
     },
     "dim-gradient-bottom": {
       "$type": "gradient",

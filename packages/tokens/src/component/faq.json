@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "常见问题「问」字角标黄色底色 #FFB51C，来自 ddds src/blocks/常见问题/index.tsx 第 37 行"
+      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）"
     },
     "card-bg": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "常见问题问答卡片底色 #FAFAFC，来自 ddds src/blocks/常见问题/index.tsx 第 8 行"
+      "$description": "常见问题问答卡片底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）"
     },
     "answer-tag-padding-y": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "常见问题问答卡片中「答」标签微调对齐内边距 3.5px，来自 ddds src/blocks/常见问题/index.tsx 第 40 行"
+      "$description": "常见问题问答卡片中「答」标签微调对齐内边距 3.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）"
     }
   }
 }

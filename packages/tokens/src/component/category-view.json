@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "二级分类侧栏宽度，ddds src/dev/pages/分类页.tsx:368 原值 width: 85（ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现）"
+      "$description": "二级分类侧栏宽度 85（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现"
     },
     "sidebar-row-height": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "二级分类每行高度，ddds src/dev/pages/分类页.tsx:378 原值 height: 48"
+      "$description": "二级分类每行高度 48（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "sub-tag-bar-height": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "三级标签栏高度，ddds src/dev/pages/分类页.tsx:416 原值 height: 40"
+      "$description": "三级标签栏高度 40（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "sub-tag-height": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "三级标签高度，ddds src/dev/pages/分类页.tsx:431 原值 height: 22"
+      "$description": "三级标签高度 22（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "sidebar-active-text": {
       "$type": "typography",
@@ -58,7 +58,7 @@
           "provisional": true
         }
       },
-      "$description": "二级分类选中行文字，ddds src/dev/pages/分类页.tsx:394-397 原值 fontSize: 12, lineHeight: '14px', fontWeight: isSel ? 500 : 400 的 500（未选中用 text.standard.12）；没有 12/14/500 的基础文字样式"
+      "$description": "二级分类选中行文字：12px/14px、字重 500（未选中 400，用 text.standard.12）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 12/14/500 的基础文字样式"
     },
     "sidebar-active-shadow": {
       "$type": "shadow",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "二级分类选中行的淡阴影，ddds src/dev/pages/分类页.tsx:382 原值 boxShadow: isSel ? '-1px 5px 14px -14px rgba(0,0,0,0.38)' : 'none'（扩展 -14 抵掉模糊，几乎只在行下沿留一道很淡的影子；未选中行无阴影）"
+      "$description": "二级分类选中行的淡阴影 -1px 5px 14px -14px rgba(0,0,0,0.38)：扩展 -14 抵掉模糊，几乎只在行下沿留一道很淡的影子；未选中行无阴影（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     }
   }
 }

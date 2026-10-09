@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 7 行 MENU_BG = rgba(0,0,0,0.8)——深色半透明背景，箭头与菜单主体共用，源码注释自己标注为「Figma 专属值 — 深色菜单背景，不在全局 token 中」。语义色板的黑色不透明度阶梯没有 80% 这一档，登记为组件值。与 toast.bg（packages/tokens/src/component/toast.json）数值恰好相同，但两者各自独立取自 ddds 的不同源文件（Menu.tsx 第 7 行 / Toast.tsx），不是有意复用同一个变量，按组件值各自独立登记的既有原则（toast.bg 登记时同样指出「色板/语义值里都没有精确对应的 80% 透明黑」）分开登记，不跨组件引用"
+      "$description": "阶段 3 任务 10：菜单深色半透明背景 rgba(0,0,0,0.8)，箭头与菜单主体共用，标注为 Figma 专属值、不在全局 token 中（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。语义色板的黑色不透明度阶梯没有 80% 这一档，登记为组件值。与 toast.bg（packages/tokens/src/component/toast.json）数值恰好相同，但两者分别取自不同组件，不是有意复用同一个变量，按组件值各自独立登记的既有原则（toast.bg 登记时同样指出「色板/语义值里都没有精确对应的 80% 透明黑」）分开登记，不跨组件引用"
     },
     "divider": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 8 行 DIVIDER = rgba(255,255,255,0.2)，菜单项之间的分隔线颜色（第 42 行 borderTop 按 i>0 条件设为 0.5px solid DIVIDER）。白色不透明度阶梯（color.white.1000-a93/a65/a35/a10/a02）没有 20% 这一档，登记为组件值"
+      "$description": "阶段 3 任务 10：菜单项之间的分隔线颜色 rgba(255,255,255,0.2)（第二项起 0.5px 上边线，Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。白色不透明度阶梯（color.white.1000-a93/a65/a35/a10/a02）没有 20% 这一档，登记为组件值"
     },
     "arrow-width": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：三角箭头底边宽度。ddds Menu.tsx 第 22-23 行用 CSS 边框技巧画三角（borderLeft/borderRight 各 '7px solid transparent'），等效三角底边宽度 7+7=14px。task-10-rulings.md 裁决 5 明确不用这种边框技巧的写死数值，本组件改用 clip-path 三角形（见 Menu/rules.md「三角技法」），宽/高各自登记为组件值，取值与 ddds 视觉保持一致"
+      "$description": "阶段 3 任务 10：三角箭头底边宽度 14px（左右各 7px，Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。task-10-rulings.md 裁决 5 明确不用 CSS 边框技巧画三角的写死数值，本组件改用 clip-path 三角形（见 Menu/rules.md「三角技法」），宽/高各自登记为组件值，视觉保持一致"
     },
     "arrow-height": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：三角箭头高度。ddds Menu.tsx 第 24 行 borderBottom 设为 6px solid MENU_BG，即三角形高度 6px。与 arrow-width 同一决策，改用 clip-path 表达"
+      "$description": "阶段 3 任务 10：三角箭头高度 6px（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。与 arrow-width 同一决策，改用 clip-path 表达"
     },
     "arrow-right": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 10 行 arrowRight 默认值 18（Menu/rules.md 第 16 行「arrowRight：箭头距容器右边的像素偏移（默认 18px），用于对齐页面上的触发按钮位置」）。本组件保留 arrowRight 为可选数据 prop（供调用方对齐自己页面上实际的触发按钮位置），默认值来自这个组件值"
+      "$description": "阶段 3 任务 10：箭头距容器右边的默认偏移 18（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891；用于对齐页面上的触发按钮位置）。本组件保留 arrowRight 为可选数据 prop（供调用方对齐自己页面上实际的触发按钮位置），默认值来自这个组件值"
     },
     "max-width": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：Menu/rules.md 第 17 行「菜单宽度自适应，最大 315px」——设计意图是自适应内容宽度、不超过 315px。ddds Menu.tsx 第 12/32 行两处写死 width:130，是当时示例内容（分享/添加到小组件/规则三项）测出的一个具体宽度快照，不是设计约束本身；本组件按 rules.md 记录的设计意图实现为「自适应宽度 + 上限」，不复制这个快照值，取舍见 Menu/rules.md"
+      "$description": "阶段 3 任务 10：菜单宽度自适应内容、最大 315px（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。示例内容（分享/添加到小组件/规则三项）测出的宽 130 只是一个具体宽度快照，不是设计约束本身；本组件按「自适应宽度 + 上限」的设计意图实现，不复制这个快照值，取舍见 Menu/rules.md"
     }
   }
 }

@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:32（colorMap「默认」的 unselectedStroke: dark.black20），与 color.neutral.200（#CCCCCC）同值；语义层没有把这个中性灰暴露成描边色工具类（border.default 是 neutral.100/#E6E6E6，不是这个值），登记为组件值"
+      "$description": "「默认」颜色未选中态描边 dark.black20（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），与 color.neutral.200（#CCCCCC）同值；语义层没有把这个中性灰暴露成描边色工具类（border.default 是 neutral.100/#E6E6E6，不是这个值），登记为组件值"
     },
     "disabled-fill": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:24（DISABLED_FILL = '#F4F4F5'），ddds 自己注明「Figma 导出值（接近 dark.black4/black10 但不完全一致）」，新仓库不允许就近取整代替，登记为组件值"
+      "$description": "禁用态填充 #F4F4F5（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 导出值，接近 dark.black4/black10 但不完全一致，不允许就近取整代替，登记为组件值"
     },
     "disabled-stroke": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:25（DISABLED_STROKE = '#EAEAEB'），ddds 自己注明「Figma 导出值（接近 dark.black4/black10 但不完全一致）」，登记为组件值"
+      "$description": "禁用态描边 #EAEAEB（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 导出值，接近 dark.black4/black10 但不完全一致，登记为组件值"
     },
     "gold-fill": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:21（GOLD_FILL = '#EFD573'），ddds 自己注明「绿卡金色 — Figma 专属值，不在通用色板中」；同时用作「绿卡」类型选中态的实心填充与未选中态的描边色（旧仓库 colorMap「绿卡」的 selectedFill 与 unselectedStroke 是同一个变量），与现有 member.gold（#D29F24）明显不同，不能互相代替"
+      "$description": "绿卡金色 #EFD573（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 专属值，不在通用色板中；同时用作「绿卡」类型选中态的实心填充与未选中态的描边色（两处是同一个取值），与现有 member.gold（#D29F24）明显不同，不能互相代替"
     },
     "gold-unselected-fill": {
       "$type": "color",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/选择按钮/选择按钮.tsx:22（GOLD_UNSEL = '#FFF1BF'），ddds 自己注明「绿卡金色 — Figma 专属值，不在通用色板中」，登记为组件值"
+      "$description": "绿卡金色未选中态填充 #FFF1BF（Figma An7YbG0EWIpL2ha3r1Wd0B 3460:14424），Figma 专属值，不在通用色板中，登记为组件值"
     }
   }
 }

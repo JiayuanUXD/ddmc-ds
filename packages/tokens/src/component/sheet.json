@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "height=\"max85\" 时面板高度占设备容器高度的比例；旧仓库 src/page-engine/templates/半屏面板.tsx 的「最大85%」高度模式固定写死 85%（height/maxHeight 均为 '85%'）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem 等长度单位，这个值本身是无单位比例，供 sheet.css 用 calc(var(--sheet-max-height) * 100%) 换算成相对设备容器高度的百分比"
+      "$description": "height=\"max85\" 时面板高度占设备容器高度的比例：「最大85%」高度模式固定为 85%（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem 等长度单位，这个值本身是无单位比例，供 sheet.css 用 calc(var(--sheet-max-height) * 100%) 换算成相对设备容器高度的百分比"
     },
     "header-height": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 半屏面板.tsx 标题行固定高度 54px（居中标题 + 右上角关闭图标），不在通用 space/size 阶梯里，登记为组件值"
+      "$description": "半屏面板标题行固定高度 54px（居中标题 + 右上角关闭图标，Figma AJikPirZmrpaP59L6Gqhnn 25708:144098），不在通用 space/size 阶梯里，登记为组件值"
     }
   }
 }

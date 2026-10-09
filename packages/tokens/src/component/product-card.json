@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，src/components/商品卡片/商品卡片.tsx 第 183 行；设计上下文「Content」与 ddds 源码两处独立来源印证）。对应 CLAUDE.md 组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地"
     },
     "order-count-text": {
       "$type": "color",
@@ -25,7 +25,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码注释「Figma 专属值 — 与色板无精确对应，定义为局部常量」，第 13 行 ORDER_COUNT_GOLD 常量，下单数与榜单横幅文字复用同一取值）；阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（标注为 Figma 专属值、与色板无精确对应，下单数与榜单横幅文字复用同一取值，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）；阶段 4 落地"
     },
     "rank-banner-bg": {
       "$type": "color",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，第 296 行，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」与 ddds 源码两处独立来源印证"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单横幅背景 rgba(255,199,69,0.1)，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，精确对应 color.yellow.400 的 10% 透明度，已作为该色阶的新档登记在 primitive/color.json）；设计上下文「Content」节点有同一取值"
     },
     "rank-tag-bg": {
       "$type": "color",
@@ -47,7 +47,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片榜单标签底色（accentGold.hover #F6EACE），来自 ddds src/components/商品卡片/商品卡片.tsx 第 321 行，精确对应 color.rank-gold.200"
+      "$description": "商品卡片榜单标签底色（accentGold.hover #F6EACE，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295），精确对应 color.rank-gold.200"
     },
     "rank-tag-text": {
       "$type": "color",
@@ -58,7 +58,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片榜单标签文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 330 行，精确对应 color.rank-gold.800"
+      "$description": "商品卡片榜单标签文字（accentGold.brown2 #955931，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295），精确对应 color.rank-gold.800"
     },
     "light-green-badge-bg": {
       "$type": "color",
@@ -101,7 +101,7 @@
           "angle": -43.36
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，第 15 行，源码注释标为「Figma 专属值 — 与色板无精确对应」，两个色标都按字面量登记）；阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，标注为 Figma 专属值、与色板无精确对应，两个色标都按字面量登记）；阶段 4 落地"
     },
     "frenzy-price-gradient": {
       "$type": "gradient",
@@ -122,7 +122,7 @@
           "angle": 221.6
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，第 16 行，Figma 专属值，色板无精确对应）；阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，Figma 专属值，色板无精确对应）；阶段 4 落地"
     },
     "image-badge-gradient-green": {
       "$type": "gradient",
@@ -143,7 +143,7 @@
           "angle": 105
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应 CLAUDE.md「商品卡片」三列布局；无 ddds 实现可比对，按普查原值登记）"
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件索引「商品卡片」三列布局；按普查原值登记）"
     },
     "image-badge-gradient-blue": {
       "$type": "gradient",
@@ -258,7 +258,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 1（解决 P3-R9 遗留与 exception.insufficient-attribution-evidence 残留）：按 ddds「商品卡片」缺货/售罄状态下的半透明遮罩背景 rgba(255,255,255,0.5) 登记"
+      "$description": "阶段 4 任务 1（解决 P3-R9 遗留与 exception.insufficient-attribution-evidence 残留）：「商品卡片」缺货/售罄状态下的半透明遮罩背景 rgba(255,255,255,0.5)"
     },
     "single-col-image-size": {
       "$type": "dimension",
@@ -269,7 +269,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片单列布局主图尺寸 90×90px（src/components/商品卡片/商品卡片.tsx 第 399 行）"
+      "$description": "阶段 4 任务 4：商品卡片单列布局主图尺寸 90×90px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "swimlane-image-size": {
       "$type": "dimension",
@@ -280,7 +280,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片泳道布局主图尺寸 112×112px（src/components/商品卡片/商品卡片.tsx 第 513 行）"
+      "$description": "阶段 4 任务 4：商品卡片泳道布局主图尺寸 112×112px"
     },
     "new-user-image-size": {
       "$type": "dimension",
@@ -291,7 +291,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片新人专区布局主图尺寸 100×100px（src/components/商品卡片/商品卡片.tsx 第 545 行）"
+      "$description": "阶段 4 任务 4：商品卡片新人专区布局主图尺寸 100×100px"
     },
     "new-user-content-height": {
       "$type": "dimension",
@@ -302,7 +302,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片新人专区内容区高度 70px（src/components/商品卡片/商品卡片.tsx 第 549 行）"
+      "$description": "阶段 4 任务 4：商品卡片新人专区内容区高度 70px"
     },
     "three-col-width": {
       "$type": "dimension",
@@ -313,7 +313,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片三列布局卡片定宽 120px（src/components/商品卡片/商品卡片.tsx 第 569 行）"
+      "$description": "阶段 4 任务 4：商品卡片三列布局卡片定宽 120px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:55465）"
     },
     "three-col-min-height": {
       "$type": "dimension",
@@ -324,7 +324,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片三列布局卡片最小高度 209px（src/components/商品卡片/商品卡片.tsx 第 569 行）"
+      "$description": "阶段 4 任务 4：商品卡片三列布局卡片最小高度 209px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:55465）"
     },
     "discount-tag-left-padding-x": {
       "$type": "dimension",
@@ -335,7 +335,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片省/折营销标签左块内边距 2.5px（src/components/商品卡片/商品卡片.tsx 第 178 行）"
+      "$description": "阶段 4 任务 4：商品卡片省/折营销标签左块内边距 2.5px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "discount-tag-char-width": {
       "$type": "dimension",
@@ -346,7 +346,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片省/折营销标签单字宽度 11px（src/components/商品卡片/商品卡片.tsx 第 183 行）"
+      "$description": "阶段 4 任务 4：商品卡片省/折营销标签单字宽度 11px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "green-card-leaf-width": {
       "$type": "dimension",
@@ -357,7 +357,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片绿卡返现叶子图标宽度 11.314px（src/components/商品卡片/商品卡片.tsx 第 216 行）"
+      "$description": "阶段 4 任务 4：商品卡片绿卡返现叶子图标宽度 11.314px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "green-card-leaf-height": {
       "$type": "dimension",
@@ -368,7 +368,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片绿卡返现叶子图标高度 8.229px（src/components/商品卡片/商品卡片.tsx 第 216 行）"
+      "$description": "阶段 4 任务 4：商品卡片绿卡返现叶子图标高度 8.229px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "frenzy-tag-radius": {
       "$type": "dimension",
@@ -379,7 +379,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价圆角 3.429px（src/components/商品卡片/商品卡片.tsx 第 262 行）"
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价圆角 3.429px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "frenzy-tag-padding-x": {
       "$type": "dimension",
@@ -390,7 +390,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价横向内边距 3.429px（src/components/商品卡片/商品卡片.tsx 第 267 行）"
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价横向内边距 3.429px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "frenzy-tag-image-width": {
       "$type": "dimension",
@@ -401,7 +401,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价图片宽度 52.572px（src/components/商品卡片/商品卡片.tsx 第 270 行）"
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价图片宽度 52.572px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "frenzy-tag-image-height": {
       "$type": "dimension",
@@ -412,7 +412,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片疯抢专享价图片高度 11.094px（src/components/商品卡片/商品卡片.tsx 第 270 行）"
+      "$description": "阶段 4 任务 4：商品卡片疯抢专享价图片高度 11.094px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "rank-top-width": {
       "$type": "dimension",
@@ -423,7 +423,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 4：ddds 商品卡片榜单横幅 TOP 图标宽度 19.2px（src/components/商品卡片/商品卡片.tsx 第 303 行）"
+      "$description": "阶段 4 任务 4：商品卡片榜单横幅 TOP 图标宽度 19.2px（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-orange-bg": {
       "$type": "color",
@@ -434,7 +434,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+      "$description": "商品卡片橙色营销标签背景色（accentOrange.opacity5 #FFF8F2，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-orange-border": {
       "$type": "color",
@@ -445,7 +445,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+      "$description": "商品卡片橙色营销标签描边色（accentOrange.opacity30 #FFD7B3，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-orange-text": {
       "$type": "color",
@@ -456,7 +456,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00），来自 ddds src/components/商品卡片/商品卡片.tsx 第 150 行"
+      "$description": "商品卡片橙色营销标签文字色（accentOrange.primary #FF7A00，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-blue-bg": {
       "$type": "color",
@@ -467,7 +467,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-blue-border": {
       "$type": "color",
@@ -478,7 +478,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "tag-blue-text": {
       "$type": "color",
@@ -489,7 +489,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF），来自 ddds src/components/商品卡片/商品卡片.tsx 第 151 行"
+      "$description": "商品卡片蓝色营销标签文字色（accentBlue.hover #33AFFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "green-cashback-border": {
       "$type": "color",
@@ -500,7 +500,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E），来自 ddds src/components/商品卡片/商品卡片.tsx 第 219 行"
+      "$description": "商品卡片绿卡返现右侧块描边（accentGold.primary2 #E3CA9E，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "green-cashback-text": {
       "$type": "color",
@@ -511,7 +511,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931），来自 ddds src/components/商品卡片/商品卡片.tsx 第 228 行"
+      "$description": "商品卡片绿卡返现右侧块文字（accentGold.brown2 #955931，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
     },
     "out-of-stock-dark-bg": {
       "$type": "color",
@@ -522,7 +522,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片缺货态「补货中」胶囊深灰背景，来自 ddds src/components/商品卡片/rules.md 第 46 行"
+      "$description": "商品卡片缺货态「补货中」胶囊深灰背景"
     },
     "out-of-stock-overlay-bg": {
       "$type": "color",
@@ -533,7 +533,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品卡片缺货态「预计到货时间」胶囊半透明黑底，来自 ddds src/components/商品卡片/rules.md 第 47 行"
+      "$description": "商品卡片缺货态「预计到货时间」胶囊半透明黑底"
     }
   }
 }

@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（与 ddds 34px 一致）"
+      "$description": "HomeIndicator 横条宽度，tokens/README 已预留为组件值；横条高度 5px 复用已有 dimension.5，容器总高复用 layout.safe-area.bottom（34px）"
     },
     "bar-color-light": {
       "$type": "color",

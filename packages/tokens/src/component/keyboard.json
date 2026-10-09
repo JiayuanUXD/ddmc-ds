@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 7 行 KB_BG = 'rgba(209,213,219,0.9)'（配合第 135-136 行 backdropFilter 模糊）。色板/语义值都没有这个半透明浅灰的精确对应，登记为组件值"
+      "$description": "阶段 3 任务 13a：键盘底色 rgba(209,213,219,0.9)，配合背景模糊（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。色板/语义值都没有这个半透明浅灰的精确对应，登记为组件值"
     },
     "backdrop-blur": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 135-136 行 backdropFilter/WebkitBackdropFilter: 'blur(54px)'；不在通用尺寸阶梯范围内，登记为组件值"
+      "$description": "阶段 3 任务 13a：键盘背景模糊 blur(54px)（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值"
     },
     "key-secondary-bg": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 9 行 KEY_GRAY = '#ADB3BC'（Shift/删除/123/ABC/space/return 等功能键背景）；字母键背景 KEY_WHITE=#FFFFFF 精确等于 color.bg.card，直接复用不重复登记"
+      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景 #FFFFFF 精确等于 color.bg.card，直接复用不重复登记"
     },
     "key-text": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 84/107 行按键文字 color: '#000'——纯黑，还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色。阶段 3 修复轮 Track D：这个纯黑字面量精确对应原始值 color.neutral.1000（dark.black #000000），改为别名，取值不变——product-summary.json/status-bar.json/home-indicator.json 已有同款「纯黑但不等于 text-primary，直接别名 color.neutral.1000」的先例"
+      "$description": "阶段 3 任务 13a：按键文字纯黑 #000（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）——还原 iOS 系统键盘的渲染效果，与本设计系统 color.text.primary（#1A1A1A）不是同一个值，不能复用，登记为组件专属色。阶段 3 修复轮 Track D：这个纯黑字面量精确对应原始值 color.neutral.1000（#000000），改为别名，取值不变——product-summary.json/status-bar.json/home-indicator.json 已有同款「纯黑但不等于 text-primary，直接别名 color.neutral.1000」的先例"
     },
     "key-radius": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 11 行 KEY_RADIUS = 4.6；不在通用圆角阶梯范围内，登记为组件值"
+      "$description": "阶段 3 任务 13a：按键圆角 4.6（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用圆角阶梯范围内，登记为组件值"
     },
     "key-shadow": {
       "$type": "string",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 10 行 KEY_SHADOW = '0px 1px 0px rgba(0,0,0,0.3)'。登记为原始 CSS box-shadow 字符串（与 switch.thumb-shadow 同一种做法，见该字段说明），不用结构化 shadow 类型是为了避免引入一次未经验证的 shadow 类型消费路径"
+      "$description": "阶段 3 任务 13a：按键投影 0px 1px 0px rgba(0,0,0,0.3)（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。登记为原始 CSS box-shadow 字符串（与 switch.thumb-shadow 同一种做法，见该字段说明），不用结构化 shadow 类型是为了避免引入一次未经验证的 shadow 类型消费路径"
     },
     "fn-key-wide-width": {
       "$type": "dimension",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 182/184 行 FnKey 的 width 参数（85.5，123/ABC 与 return 两个键）；不在通用尺寸阶梯范围内，登记为组件值"
+      "$description": "阶段 3 任务 13a：宽功能键（123/ABC 与 return 两个键）宽度 85.5（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值"
     },
     "emoji-row-padding-top": {
       "$type": "dimension",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 188 行 padding: '17px 24px 0'（Emoji/Dictation 行）；不在通用尺寸阶梯范围内，登记为组件值；左右内边距 24px 复用既有 space.24"
+      "$description": "阶段 3 任务 13a：Emoji/Dictation 行上内边距 17px（该行内边距 17px 24px 0，Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；不在通用尺寸阶梯范围内，登记为组件值；左右内边距 24px 复用既有 space.24"
     },
     "letter-upper": {
       "$type": "typography",
@@ -103,7 +103,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为假分支：fontSize 22、letterSpacing 0.35、lineHeight 1（等于字号，第 86 行 lineHeight:1）、字族为系统字体（不别名到 font.family.base——这是还原 iOS 系统键盘本身的字体，不是本设计系统的中文 UI 字体，装饰性/场景专属字面量字族早有先例，见 dingdong-features.tile-label-text）。字色不在本 typography 值内，见 key-text（与 notice-bar.text 的既有做法一致，颜色与排版分属不同 类型）"
+      "$description": "阶段 3 任务 13a：字母键大写态：字号 22、字间距 0.35、行高 1（等于字号）、字族为系统字体（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583；不别名到 font.family.base——这是还原 iOS 系统键盘本身的字体，不是本设计系统的中文 UI 字体，装饰性/场景专属字面量字族早有先例，见 dingdong-features.tile-label-text）。字色不在本 typography 值内，见 key-text（与 notice-bar.text 的既有做法一致，颜色与排版分属不同 类型）"
     },
     "letter-lower": {
       "$type": "typography",
@@ -120,7 +120,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为真分支：fontSize 26、letterSpacing 0.364、lineHeight 1（等于字号）。与 letter-upper 同一个字族，只是字号/字间距不同（ddds 用同一个 LetterKey 组件按 lowercase 布尔切两套数值），因此登记为两个独立的完整 typography 值，不是「基准值+覆盖」（原因同 dialog.button-text/button-text-strong）"
+      "$description": "阶段 3 任务 13a：字母键小写态：字号 26、字间距 0.364、行高 1（等于字号）（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。与 letter-upper 同一个字族，只是字号/字间距不同（同一种字母键按大小写切两套数值），因此登记为两个独立的完整 typography 值，不是「基准值+覆盖」（原因同 dialog.button-text/button-text-strong）"
     },
     "fn-label-short": {
       "$type": "typography",
@@ -137,7 +137,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length<=3 分支（如「123」「ABC」）：fontSize 13、letterSpacing -0.078。ddds 源码没有显式 lineHeight（依赖浏览器默认行高），按本仓库「行高=字号」的紧凑排版先例（location-bar.welfare-stamp-text 同类情形，fix round 1 更正说明）取 13px，不引入新的估算值"
+      "$description": "阶段 3 任务 13a：功能键短文案（3 个字符以内，如「123」「ABC」）：字号 13、字间距 -0.078（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。设计取值没有给行高，按本仓库「行高=字号」的紧凑排版先例（location-bar.welfare-stamp-text 同类情形，fix round 1 更正说明）取 13px，不引入新的估算值"
     },
     "fn-label-long": {
       "$type": "typography",
@@ -154,7 +154,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length>3 分支（如「space」「return」）：fontSize 16、letterSpacing -0.32。lineHeight 取值理由同 fn-label-short"
+      "$description": "阶段 3 任务 13a：功能键长文案（超过 3 个字符，如「space」「return」）：字号 16、字间距 -0.32（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。行高取值理由同 fn-label-short"
     }
   }
 }

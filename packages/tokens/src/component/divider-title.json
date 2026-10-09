@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题容器高度 36px（src/components/分隔标题/分隔标题.tsx 第 14 行）"
+      "$description": "分隔标题容器高度 36px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "diamond-size": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题两侧菱形尺寸 4×4px（src/components/分隔标题/分隔标题.tsx 第 9 行）"
+      "$description": "分隔标题两侧菱形尺寸 4×4px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "diamond-radius": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题菱形圆角 0.5px（src/components/分隔标题/分隔标题.tsx 第 9 行）"
+      "$description": "分隔标题菱形圆角 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "diamond-top": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题菱形顶部偏移 17px（src/components/分隔标题/分隔标题.tsx 第 9 行）"
+      "$description": "分隔标题菱形顶部偏移 17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "line-top": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题细线顶部偏移 18.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）"
+      "$description": "分隔标题细线顶部偏移 18.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "line-thickness": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题细线厚度 0.5px（src/components/分隔标题/分隔标题.tsx 第 10 行）"
+      "$description": "分隔标题细线厚度 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "line-diamond-gap-left": {
       "$type": "dimension",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题左侧细线到菱形间距 10.83px（src/components/分隔标题/分隔标题.tsx 第 16 行）"
+      "$description": "分隔标题左侧细线到菱形间距 10.83px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "diamond-text-gap-left": {
       "$type": "dimension",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题左侧菱形到文字间距 7.17px（src/components/分隔标题/分隔标题.tsx 第 17 行）"
+      "$description": "分隔标题左侧菱形到文字间距 7.17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "diamond-text-gap-right": {
       "$type": "dimension",
@@ -97,7 +97,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题右侧文字到菱形间距 6.83px（src/components/分隔标题/分隔标题.tsx 第 20 行）"
+      "$description": "分隔标题右侧文字到菱形间距 6.83px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "line-diamond-gap-right": {
       "$type": "dimension",
@@ -108,7 +108,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题右侧菱形到细线间距 10.17px（src/components/分隔标题/分隔标题.tsx 第 21 行）"
+      "$description": "分隔标题右侧菱形到细线间距 10.17px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
     "title-text": {
       "$type": "typography",
@@ -124,7 +124,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 分隔标题居中文字排版 16px/22px regular（src/components/分隔标题/分隔标题.tsx 第 17 行）"
+      "$description": "分隔标题居中文字排版 16px/22px regular（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     }
   }
 }

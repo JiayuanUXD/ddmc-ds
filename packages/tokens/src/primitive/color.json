@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black4 (#F5F5F5)"
+        "$description": "色板 dark.black4 (#F5F5F5)"
       },
       "100": {
         "$type": "color",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black10 (#E6E6E6)"
+        "$description": "色板 dark.black10 (#E6E6E6)"
       },
       "200": {
         "$type": "color",
@@ -32,7 +32,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black20 (#CCCCCC)"
+        "$description": "色板 dark.black20 (#CCCCCC)"
       },
       "300": {
         "$type": "color",
@@ -43,7 +43,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black30 (#B3B3B3)"
+        "$description": "色板 dark.black30 (#B3B3B3)"
       },
       "500": {
         "$type": "color",
@@ -54,7 +54,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black50 (#808080)"
+        "$description": "色板 dark.black50 (#808080)"
       },
       "600": {
         "$type": "color",
@@ -65,7 +65,7 @@
             "provisional": true
           }
         },
-        "$description": "文档站跟进新登记的原始灰，不是旧仓库取值：设计负责人 2026-09-30 的决定 D2——未选中的导航文字用它，对齐 HeroUI。出处：HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30），侧栏、栏目标签、本页目录里未选中的文字，浅色、深色下都是 #737373。旧仓库色板没有这一档，按取值插在 neutral.500 (#808080) 与 neutral.700 (#4D4D4D) 之间；与 neutral.500 色差 ΔE2000 = 5.13、与 neutral.700 色差 13.92，都超过自动合并阈值 2（tools/figma/snap-rules.json），所以登记为新档位，不合并。目前只有 docs.color.fg-nav 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "文档站跟进新登记的原始灰，不是原色板取值：设计负责人 2026-09-30 的决定 D2——未选中的导航文字用它，对齐 HeroUI。出处：HeroUI 文档站实测（v3.2.6，1440×900，2026-09-30），侧栏、栏目标签、本页目录里未选中的文字，浅色、深色下都是 #737373。原色板没有这一档，按取值插在 neutral.500 (#808080) 与 neutral.700 (#4D4D4D) 之间；与 neutral.500 色差 ΔE2000 = 5.13、与 neutral.700 色差 13.92，都超过自动合并阈值 2（tools/figma/snap-rules.json），所以登记为新档位，不合并。目前只有 docs.color.fg-nav 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "700": {
         "$type": "color",
@@ -76,7 +76,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black70 (#4D4D4D)"
+        "$description": "色板 dark.black70 (#4D4D4D)"
       },
       "900": {
         "$type": "color",
@@ -87,7 +87,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black90 (#1A1A1A)"
+        "$description": "色板 dark.black90 (#1A1A1A)"
       },
       "1000": {
         "$type": "color",
@@ -98,7 +98,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 dark.black (#000000)"
+        "$description": "色板 dark.black (#000000)"
       },
       "1000-a50": {
         "$type": "color",
@@ -109,7 +109,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 弹窗/半屏面板遮罩 rgba(0,0,0,0.5)（组件代码里的字面量，非 colors.ts 分组）"
+        "$description": "「弹窗」「半屏面板」遮罩 rgba(0,0,0,0.5)（组件里的字面量，不属于色板分组）"
       }
     },
     "white": {
@@ -122,7 +122,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.white (#FFFFFF)"
+        "$description": "色板 light.white (#FFFFFF)"
       },
       "1000-a93": {
         "$type": "color",
@@ -133,7 +133,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.primary (rgba(255,255,255,0.93))"
+        "$description": "色板 light.primary (rgba(255,255,255,0.93))"
       },
       "1000-a65": {
         "$type": "color",
@@ -144,7 +144,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.secondary (rgba(255,255,255,0.65))"
+        "$description": "色板 light.secondary (rgba(255,255,255,0.65))"
       },
       "1000-a35": {
         "$type": "color",
@@ -155,7 +155,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.tertiary (rgba(255,255,255,0.35))"
+        "$description": "色板 light.tertiary (rgba(255,255,255,0.35))"
       },
       "1000-a10": {
         "$type": "color",
@@ -166,7 +166,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.background (rgba(255,255,255,0.10))"
+        "$description": "色板 light.background (rgba(255,255,255,0.10))"
       },
       "1000-a02": {
         "$type": "color",
@@ -177,7 +177,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 light.quaternary (rgba(255,255,255,0.02))"
+        "$description": "色板 light.quaternary (rgba(255,255,255,0.02))"
       }
     },
     "green": {
@@ -190,7 +190,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.opacity5 (#F2FBF5)"
+        "$description": "色板 accentGreen.opacity5 (#F2FBF5)"
       },
       "200": {
         "$type": "color",
@@ -201,7 +201,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.opacity30 (#B3E9C6)"
+        "$description": "色板 accentGreen.opacity30 (#B3E9C6)"
       },
       "300": {
         "$type": "color",
@@ -212,7 +212,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.opacity50 (#80DB9F)"
+        "$description": "色板 accentGreen.opacity50 (#80DB9F)"
       },
       "400": {
         "$type": "color",
@@ -223,7 +223,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.hover (#21CC46)"
+        "$description": "色板 accentGreen.hover (#21CC46)"
       },
       "500": {
         "$type": "color",
@@ -234,7 +234,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.primary (#00B740)"
+        "$description": "色板 accentGreen.primary (#00B740)"
       },
       "700": {
         "$type": "color",
@@ -245,7 +245,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.pressed (#00992B)"
+        "$description": "色板 accentGreen.pressed (#00992B)"
       },
       "500-a9": {
         "$type": "color",
@@ -256,7 +256,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen.opacity9 (rgba(0,183,64,0.09))"
+        "$description": "色板 accentGreen.opacity9 (rgba(0,183,64,0.09))"
       }
     },
     "blue": {
@@ -269,7 +269,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.opacity5 (#F2FAFF)"
+        "$description": "色板 accentBlue.opacity5 (#F2FAFF)"
       },
       "200": {
         "$type": "color",
@@ -280,7 +280,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.opacity30 (#B3E1FF)"
+        "$description": "色板 accentBlue.opacity30 (#B3E1FF)"
       },
       "300": {
         "$type": "color",
@@ -291,7 +291,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.opacity50 (#80CDFF)"
+        "$description": "色板 accentBlue.opacity50 (#80CDFF)"
       },
       "400": {
         "$type": "color",
@@ -302,7 +302,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.hover (#33AFFF)"
+        "$description": "色板 accentBlue.hover (#33AFFF)"
       },
       "500": {
         "$type": "color",
@@ -313,7 +313,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.primary (#009BFF)"
+        "$description": "色板 accentBlue.primary (#009BFF)"
       },
       "700": {
         "$type": "color",
@@ -324,7 +324,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentBlue.pressed (#0088DF)"
+        "$description": "色板 accentBlue.pressed (#0088DF)"
       },
       "800": {
         "$type": "color",
@@ -335,7 +335,7 @@
             "provisional": true
           }
         },
-        "$description": "文档站跟进新登记的原始蓝，不是旧仓库取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的常量色（docs.color.code-constant）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：常量与组件名是 #005CC5，对叮咚代码底 #E6E6E6（docs.color.surface-muted）是 5.04:1，达到正文文字要求的 4.5:1；叮咚现有的蓝（最深的 blue.700 #0088DF）只有约 2.9:1，原始色里没有达标的蓝，所以照 HeroUI 原值登记。按取值插在 blue.700 之后（更深）；与 blue.700 色差 ΔE2000 = 16.62，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-constant 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "文档站跟进新登记的原始蓝，不是原色板取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的常量色（docs.color.code-constant）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：常量与组件名是 #005CC5，对叮咚代码底 #E6E6E6（docs.color.surface-muted）是 5.04:1，达到正文文字要求的 4.5:1；叮咚现有的蓝（最深的 blue.700 #0088DF）只有约 2.9:1，原始色里没有达标的蓝，所以照 HeroUI 原值登记。按取值插在 blue.700 之后（更深）；与 blue.700 色差 ΔE2000 = 16.62，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-constant 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       }
     },
     "orange": {
@@ -348,7 +348,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.opacity5 (#FFF8F2)"
+        "$description": "色板 accentOrange.opacity5 (#FFF8F2)"
       },
       "200": {
         "$type": "color",
@@ -359,7 +359,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.opacity30 (#FFD7B3)"
+        "$description": "色板 accentOrange.opacity30 (#FFD7B3)"
       },
       "300": {
         "$type": "color",
@@ -370,7 +370,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.opacity50 (#FFBC80)"
+        "$description": "色板 accentOrange.opacity50 (#FFBC80)"
       },
       "400": {
         "$type": "color",
@@ -381,7 +381,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.hover (#FF9633)"
+        "$description": "色板 accentOrange.hover (#FF9633)"
       },
       "500": {
         "$type": "color",
@@ -392,7 +392,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.primary (#FF7A00)"
+        "$description": "色板 accentOrange.primary (#FF7A00)"
       },
       "700": {
         "$type": "color",
@@ -403,7 +403,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentOrange.pressed (#EA7000)"
+        "$description": "色板 accentOrange.pressed (#EA7000)"
       }
     },
     "red": {
@@ -416,7 +416,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.opacity5 (#FFF5F5)"
+        "$description": "色板 accentRed.opacity5 (#FFF5F5)"
       },
       "150": {
         "$type": "color",
@@ -427,7 +427,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.opacity20 (#FFD6D6)"
+        "$description": "色板 accentRed.opacity20 (#FFD6D6)"
       },
       "200": {
         "$type": "color",
@@ -438,7 +438,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.opacity30 (#FFC1C2)"
+        "$description": "色板 accentRed.opacity30 (#FFC1C2)"
       },
       "300": {
         "$type": "color",
@@ -449,7 +449,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.opacity50 (#FF9899)"
+        "$description": "色板 accentRed.opacity50 (#FF9899)"
       },
       "400": {
         "$type": "color",
@@ -460,7 +460,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.hover (#FF5F5F)"
+        "$description": "色板 accentRed.hover (#FF5F5F)"
       },
       "500": {
         "$type": "color",
@@ -471,7 +471,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.primary (#FF3133)"
+        "$description": "色板 accentRed.primary (#FF3133)"
       },
       "700": {
         "$type": "color",
@@ -482,7 +482,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentRed.pressed (#EC1212)"
+        "$description": "色板 accentRed.pressed (#EC1212)"
       },
       "800": {
         "$type": "color",
@@ -493,7 +493,7 @@
             "provisional": true
           }
         },
-        "$description": "文档站跟进新登记的原始红，不是旧仓库取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的关键字色（docs.color.code-keyword）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：关键字是 #D73A49，落在叮咚代码底 #E6E6E6（docs.color.surface-muted）上只有 3.67:1，不到正文文字要求的 4.5:1；叮咚现有的红（最深的 red.700 #EC1212）也只有约 3.6:1，原始色里没有达标的红。取同一 Primer 色板深一档的 #B31D28，对 #E6E6E6 是 5.39:1。按取值插在 red.700 之后（更深）；与 red.700 色差 ΔE2000 = 13.11、与 HeroUI 的 #D73A49 色差 10.45，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-keyword 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "文档站跟进新登记的原始红，不是原色板取值：跟进计划 F5（设计负责人 2026-09-30 决定 D6 做代码语法高亮，代为决定 R2），浅色代码高亮的关键字色（docs.color.code-keyword）。取值来自 HeroUI 文档站同款的 Shiki 配色 github-light（Primer 色板）。HeroUI 文档站实测（heroui.com，Playwright，1440×900，2026-10-08，Button 组件页的代码块）：关键字是 #D73A49，落在叮咚代码底 #E6E6E6（docs.color.surface-muted）上只有 3.67:1，不到正文文字要求的 4.5:1；叮咚现有的红（最深的 red.700 #EC1212）也只有约 3.6:1，原始色里没有达标的红。取同一 Primer 色板深一档的 #B31D28，对 #E6E6E6 是 5.39:1。按取值插在 red.700 之后（更深）；与 red.700 色差 ΔE2000 = 13.11、与 HeroUI 的 #D73A49 色差 10.45，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。目前只有 docs.color.code-keyword 引用它。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       }
     },
     "yellow": {
@@ -506,7 +506,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：主会话代为决定的补充值（阶段方案 §4.1 要求的警示色浅底，ddds 未定义）。黄色阶原本从 300 起步，没有浅底档；按其余色相（绿/蓝/红/橙）50 档「近白、带一丝色相」的配色方式推算，不是从某个 Figma 节点直接取样，供设计负责人核对替换"
+        "$description": "阶段 2 任务 5：主会话代为决定的补充值（阶段方案 §4.1 要求的警示色浅底，原色板未定义）。黄色阶原本从 300 起步，没有浅底档；按其余色相（绿/蓝/红/橙）50 档「近白、带一丝色相」的配色方式推算，不是从某个 Figma 节点直接取样，供设计负责人核对替换"
       },
       "300": {
         "$type": "color",
@@ -517,7 +517,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentYellow.scale3 (#FFD86E)"
+        "$description": "色板 accentYellow.scale3 (#FFD86E)"
       },
       "400": {
         "$type": "color",
@@ -528,7 +528,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentYellow.hover (#FFC745)"
+        "$description": "色板 accentYellow.hover (#FFC745)"
       },
       "500": {
         "$type": "color",
@@ -539,7 +539,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentYellow.primary (#FFB51C)"
+        "$description": "色板 accentYellow.primary (#FFB51C)"
       },
       "700": {
         "$type": "color",
@@ -550,7 +550,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentYellow.pressed (#D28C11)"
+        "$description": "色板 accentYellow.pressed (#D28C11)"
       },
       "400-a10": {
         "$type": "color",
@@ -561,7 +561,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单横幅底色 rgba(255,199,69,0.1)，即 color.yellow.400 的 10% 透明度）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单横幅底色 rgba(255,199,69,0.1)，即 color.yellow.400 的 10% 透明度）"
       }
     },
     "member-green": {
@@ -574,7 +574,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.scale6 (#EFF7F2)"
+        "$description": "色板 accentGreen2.scale6 (#EFF7F2)"
       },
       "100": {
         "$type": "color",
@@ -585,7 +585,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.scale5 (#B4E9BF)"
+        "$description": "色板 accentGreen2.scale5 (#B4E9BF)"
       },
       "200": {
         "$type": "color",
@@ -596,7 +596,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.scale4 (#86D299)"
+        "$description": "色板 accentGreen2.scale4 (#86D299)"
       },
       "300": {
         "$type": "color",
@@ -607,7 +607,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.scale3 (#5EBC79)"
+        "$description": "色板 accentGreen2.scale3 (#5EBC79)"
       },
       "400": {
         "$type": "color",
@@ -618,7 +618,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.hover (#3DA55E)"
+        "$description": "色板 accentGreen2.hover (#3DA55E)"
       },
       "500": {
         "$type": "color",
@@ -629,7 +629,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.primary (#218F47)"
+        "$description": "色板 accentGreen2.primary (#218F47)"
       },
       "700": {
         "$type": "color",
@@ -640,7 +640,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2.pressed (#006600)"
+        "$description": "色板 accentGreen2.pressed (#006600)"
       }
     },
     "rank-gold": {
@@ -653,7 +653,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.hover2 (#FFF9E8)"
+        "$description": "色板 accentGold.hover2 (#FFF9E8)"
       },
       "200": {
         "$type": "color",
@@ -664,7 +664,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.hover (#F6EACE)"
+        "$description": "色板 accentGold.hover (#F6EACE)"
       },
       "300": {
         "$type": "color",
@@ -675,7 +675,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.primary2 (#E3CA9E)"
+        "$description": "色板 accentGold.primary2 (#E3CA9E)"
       },
       "500": {
         "$type": "color",
@@ -686,7 +686,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.primary (#D0A874)"
+        "$description": "色板 accentGold.primary (#D0A874)"
       },
       "600": {
         "$type": "color",
@@ -697,7 +697,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.pressed (#AF8049)"
+        "$description": "色板 accentGold.pressed (#AF8049)"
       },
       "800": {
         "$type": "color",
@@ -708,7 +708,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.brown2 (#955931)"
+        "$description": "色板 accentGold.brown2 (#955931)"
       },
       "900": {
         "$type": "color",
@@ -719,7 +719,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGold.brown1 (#55331D)"
+        "$description": "色板 accentGold.brown1 (#55331D)"
       }
     },
     "member-gold": {
@@ -732,7 +732,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGoldMember.gold4 (#FFECBE)"
+        "$description": "色板 accentGoldMember.gold4 (#FFECBE)"
       },
       "200": {
         "$type": "color",
@@ -743,7 +743,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGoldMember.gold3 (#FFE3A0)"
+        "$description": "色板 accentGoldMember.gold3 (#FFE3A0)"
       },
       "300": {
         "$type": "color",
@@ -754,7 +754,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGoldMember.gold2 (#F0CB72)"
+        "$description": "色板 accentGoldMember.gold2 (#F0CB72)"
       },
       "500": {
         "$type": "color",
@@ -765,7 +765,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGoldMember.gold1 (#D29F24)"
+        "$description": "色板 accentGoldMember.gold1 (#D29F24)"
       }
     },
     "member-aux": {
@@ -778,7 +778,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 special.memberAux1 会员辅助色-1 (#0D2B2C)"
+        "$description": "色板 special.memberAux1 会员辅助色-1 (#0D2B2C)"
       }
     }
   }

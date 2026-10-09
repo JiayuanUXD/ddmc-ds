@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「首屏信息区」关联规格胶囊文字：13px/16px，src/blocks/首屏信息区/index.tsx 第 61 行；选中态字重 medium 已由既有变量覆盖，这里登记的是未选中态的 regular）。阶段 4 任务 9：移除 plannedComponent"
+      "$description": "阶段 2 任务 5：按代理普查补充（「首屏信息区」关联规格胶囊文字：13px/16px，Figma AJikPirZmrpaP59L6Gqhnn 25708:142904；选中态字重 medium 已由既有变量覆盖，这里登记的是未选中态的 regular）。阶段 4 任务 9：移除 plannedComponent"
     }
   }
 }

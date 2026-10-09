@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，src/blocks/品控溯源/index.tsx 第 12 行；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例与 ddds 源码两处独立来源印证。「品控溯源」是商详楼层，规划阶段 4 落地。final-fix A4：两个色标同色（rgba(0,0,0,0.6) 首尾一致），本质是纯色而不是渐变，原来按 $type: gradient 登记只是为了在 backgroundImage 里跟 title-gradient-base 用逗号语法叠加——但纯色不需要角度、也不应该占用渐变类型，改成 $type: color；本组件尚无任何代码引用这两个变量，直接改类型不需要走弃用流程"
+      "$description": "阶段 2 任务 5：按代理普查补充（「品控溯源」标题文字用两层渐变叠色实现「黑 60% 正常叠加在深绿渐变上」的效果，这是叠加层，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952；与 title-gradient-base 成对使用，一起构成 backgroundImage 做成文字渐变裁切）。设计上下文「Vega」实例有同一取值。「品控溯源」是商详楼层，规划阶段 4 落地。final-fix A4：两个色标同色（rgba(0,0,0,0.6) 首尾一致），本质是纯色而不是渐变，原来按 $type: gradient 登记只是为了在 backgroundImage 里跟 title-gradient-base 用逗号语法叠加——但纯色不需要角度、也不应该占用渐变类型，改成 $type: color；本组件尚无任何代码引用这两个变量，直接改类型不需要走弃用流程"
     },
     "title-gradient-base": {
       "$type": "gradient",
@@ -41,7 +41,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源卡片 0.5px 白色内描边，来自 ddds src/blocks/品控溯源/index.tsx 第 61 行"
+      "$description": "品控溯源卡片 0.5px 白色内描边（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "card-bg-gradient-1": {
       "$type": "color",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，第 10 行；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地。final-fix A4：两个色标同色（rgba(255,255,255,0.4) 首尾一致），本质是纯色而不是渐变，改成 $type: color（理由与 title-gradient-overlay 相同：backgroundImage 逗号语法叠加不要求每一层都是真渐变）；本组件尚无任何代码引用，直接改类型不需要走弃用流程"
+      "$description": "阶段 2 任务 5：按代理普查补充（「品控溯源」卡片底色由两层渐变叠加而成，这是叠加层，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952；与 card-bg-gradient-2 成对使用）；规划阶段 4 落地。final-fix A4：两个色标同色（rgba(255,255,255,0.4) 首尾一致），本质是纯色而不是渐变，改成 $type: color（理由与 title-gradient-overlay 相同：backgroundImage 逗号语法叠加不要求每一层都是真渐变）；本组件尚无任何代码引用，直接改类型不需要走弃用流程"
     },
     "card-bg-gradient-2": {
       "$type": "gradient",
@@ -90,7 +90,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚品控 安心溯源」标题：13px/18px、字重 bold、字间距 0.6px；ddds 源码注释「Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似」，故字族沿用 font.family.base，与 ddds 实现一致，不新增未内置的字族）。设计上下文「Vega」实例（字族 Alimama FangYuanTi VF）与 ddds 源码（第 67 行）两处独立来源印证同一数值；规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚品控 安心溯源」标题：13px/18px、字重 bold、字间距 0.6px；Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似，故字族沿用 font.family.base，不新增未内置的字族）。设计上下文「Vega」实例（字族 Alimama FangYuanTi VF，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）给出同一数值；规划阶段 4 落地"
     },
     "timeline-dot-color": {
       "$type": "color",
@@ -101,7 +101,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源时间轴节点圆点与点线颜色 #21CC46，来自 ddds src/blocks/品控溯源/index.tsx 第 24、79 行"
+      "$description": "品控溯源时间轴节点圆点与点线颜色 #21CC46（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "timeline-dot-size": {
       "$type": "dimension",
@@ -112,7 +112,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源时间轴节点圆点尺寸 5px，来自 ddds src/blocks/品控溯源/index.tsx 第 79 行"
+      "$description": "品控溯源时间轴节点圆点尺寸 5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "timeline-line-height": {
       "$type": "dimension",
@@ -123,7 +123,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源时间轴点线高度 0.5px，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行"
+      "$description": "品控溯源时间轴点线高度 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "timeline-line-opacity": {
       "$type": "number",
@@ -134,7 +134,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源时间轴点线不透明度 0.6，来自 ddds src/blocks/品控溯源/index.tsx 第 24 行"
+      "$description": "品控溯源时间轴点线不透明度 0.6（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "shield-width": {
       "$type": "dimension",
@@ -145,7 +145,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源盾牌图标外框宽度 15.75px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行"
+      "$description": "品控溯源盾牌图标外框宽度 15.75px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）"
     },
     "shield-height": {
       "$type": "dimension",
@@ -156,7 +156,7 @@
           "provisional": true
         }
       },
-      "$description": "品控溯源盾牌图标外框高度 18px，来自 ddds src/blocks/品控溯源/index.tsx 第 39 行。各层位置在楼层 assets/layers.ts 里，按 P3-R20 用百分比 inset"
+      "$description": "品控溯源盾牌图标外框高度 18px（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。各层位置在楼层 assets/layers.ts 里，按 P3-R20 用百分比 inset"
     }
   }
 }

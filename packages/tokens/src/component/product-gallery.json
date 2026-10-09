@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品主图区主图上下压暗渐变的顶部峰值色（深绿 #00291B 60% 透明），Figma 专属值，色板无对应色阶；渲染时按 to bottom 方向与 scrim-bottom 组成一个四段渐变，替代 ddds 原本两条独立渐变叠加的写法（视觉效果等价：顶部压暗、中段透明、底部再压暗，供锚点胶囊贴在浅色照片上时保持可读）"
+      "$description": "商品主图区主图上下压暗渐变的顶部峰值色（深绿 #00291B 60% 透明），Figma 专属值，色板无对应色阶；渲染时按 to bottom 方向与 scrim-bottom 组成一个四段渐变，替代上下两条独立渐变叠加的写法（视觉效果等价：顶部压暗、中段透明、底部再压暗，供锚点胶囊贴在浅色照片上时保持可读）"
     },
     "scrim-bottom": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品主图区主图上下压暗渐变的底部峰值色（深绿 #00291B 40% 透明），Figma 专属值，色板无对应色阶"
+      "$description": "商品主图区主图上下压暗渐变的底部峰值色（深绿 #00291B 40% 透明），Figma 专属值，色板无对应色阶"
     },
     "pill-bg": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品主图区锚点/养护手册胶囊的半透明黑底（配合毛玻璃 blur.glass），Figma 专属值"
+      "$description": "商品主图区锚点/养护手册胶囊的半透明黑底（配合毛玻璃 blur.glass），Figma 专属值"
     },
     "pill-selected-bg": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品主图区选中锚点在胶囊内再深一级的底色，Figma 专属值，与 pill-bg 接近但分开登记（两处在 ddds 源码里是不同取值）"
+      "$description": "商品主图区选中锚点在胶囊内再深一级的底色，Figma 专属值，与 pill-bg 接近但分开登记（两处是不同取值）"
     },
     "fade-height": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 商品主图区底部渐隐到页面底色的条带高度 50px，不在通用 dimension 阶梯里"
+      "$description": "商品主图区底部渐隐到页面底色的条带高度 50px，不在通用 dimension 阶梯里"
     }
   }
 }

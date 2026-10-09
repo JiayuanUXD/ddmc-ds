@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "「去结算」按钮宽度，ddds src/dev/pages/购物车.tsx:535 原值 width: 105（渐变用 gradient.promo-red，原值 linear-gradient(to right, #ff5758, #ef3d3e)，ΔE2000 0）"
+      "$description": "「去结算」按钮宽度 105（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；按钮渐变用 gradient.promo-red（#FF5758 → #EF3D3E 向右，ΔE2000 0）"
     }
   }
 }

@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "顶栏径向渐变背景层高度：ddds src/dev/pages/我的.tsx:183 height: 290（覆盖状态栏、头像行与会员卡上部）"
+      "$description": "顶栏径向渐变背景层高度 290，覆盖状态栏、头像行与会员卡上部（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bg-glow-width": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "顶栏两层径向渐变的椭圆宽：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)"
+      "$description": "顶栏两层径向渐变的椭圆宽 300（椭圆 300×220）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bg-glow-height": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "顶栏两层径向渐变的椭圆高：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …)"
+      "$description": "顶栏两层径向渐变的椭圆高 220（椭圆 300×220）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bg-glow-pink": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "顶栏右上角光晕起点色：ddds src/dev/pages/我的.tsx:186 rgba(255,228,233,1) 0%（at 100% 0%）"
+      "$description": "顶栏右上角（100% 0%）光晕起点色 rgba(255,228,233,1)（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bg-glow-green": {
       "$type": "color",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "顶栏左上角光晕起点色：ddds src/dev/pages/我的.tsx:187 rgba(225,252,236,1) 0%（at 0% 0%）"
+      "$description": "顶栏左上角（0% 0%）光晕起点色 rgba(225,252,236,1)（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bg-glow-fade": {
       "$type": "color",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "右上光晕 60% 处的终点色（透明白）：ddds src/dev/pages/我的.tsx:186 rgba(255,255,255,0) 60%；左上光晕的终点是不透明白（:187 rgba(255,255,255,1)，用 color.bg.card）"
+      "$description": "右上光晕 60% 处的终点色（透明白 rgba(255,255,255,0)）；左上光晕的终点是不透明白，用 color.bg.card（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "avatar-size": {
       "$type": "dimension",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "头像宽高：ddds src/dev/pages/我的.tsx:205 width: 48, height: 48（昵称/账号列同高 :213 height: 48）；size.avatar.md 是 44，不能复用"
+      "$description": "头像宽高 48×48，昵称/账号列同高 48（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；size.avatar.md 是 44，不能复用"
     },
     "action-icon-size": {
       "$type": "dimension",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "右上设置、通知图标宽高：ddds src/dev/pages/我的.tsx:230 与 :233 width: 22, height: 22"
+      "$description": "右上设置、通知图标宽高 22×22（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "action-icon-opacity": {
       "$type": "number",
@@ -97,7 +97,7 @@
           "provisional": true
         }
       },
-      "$description": "右上设置、通知图标不透明度：ddds src/dev/pages/我的.tsx:230 与 :233 opacity: 0.9"
+      "$description": "右上设置、通知图标不透明度 0.9（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "notification-badge-offset": {
       "$type": "dimension",
@@ -108,7 +108,7 @@
           "provisional": true
         }
       },
-      "$description": "通知角标相对铃铛容器的右侧偏移：ddds src/dev/pages/我的.tsx:235 right: -7（楼层取负值）"
+      "$description": "通知角标相对铃铛容器的右侧偏移 7（向外，楼层取负值）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "bubble-offset": {
       "$type": "dimension",
@@ -119,7 +119,7 @@
           "provisional": true
         }
       },
-      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移：ddds src/dev/pages/我的.tsx:251 top: -13（楼层取负值）"
+      "$description": "「送20元无门槛券」气泡相对会员卡上沿的偏移 13（向上，楼层取负值）（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "member-card-height": {
       "$type": "dimension",
@@ -130,7 +130,7 @@
           "provisional": true
         }
       },
-      "$description": "会员卡主体高度：ddds src/dev/pages/我的.tsx:261 height: 180"
+      "$description": "会员卡主体高度 180（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "status-color": {
       "$type": "color",
@@ -141,7 +141,7 @@
           "provisional": true
         }
       },
-      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色：ddds src/dev/pages/我的.tsx:274 color: '#FFE3A0'"
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」文字色 #FFE3A0（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "status-text": {
       "$type": "typography",
@@ -157,7 +157,7 @@
           "provisional": true
         }
       },
-      "$description": "会员卡「已过期3天，累计已省¥8000.09」字号字重：ddds src/dev/pages/我的.tsx:274 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」字号 12、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
     },
     "action-bg": {
       "$type": "gradient",
@@ -178,7 +178,7 @@
           "angle": 93
         }
       },
-      "$description": "会员卡「立即开通」按钮底：ddds src/dev/pages/我的.tsx:279 linear-gradient(93deg, rgb(255,236,190) 0%, rgb(241,206,124) 100%)"
+      "$description": "会员卡「立即开通」按钮底：93deg，rgb(255,236,190) 0% → rgb(241,206,124) 100%（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "action-color": {
       "$type": "color",
@@ -189,7 +189,7 @@
           "provisional": true
         }
       },
-      "$description": "「立即开通」文字与箭头色：ddds src/dev/pages/我的.tsx:284 color: '#55331D'（箭头 :286 stroke 同色）"
+      "$description": "「立即开通」文字与箭头色 #55331D（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "action-text": {
       "$type": "typography",
@@ -205,7 +205,7 @@
           "provisional": true
         }
       },
-      "$description": "「立即开通」字号字重：ddds src/dev/pages/我的.tsx:284 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
+      "$description": "「立即开通」字号 12、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）"
     },
     "subcards-top": {
       "$type": "dimension",
@@ -216,7 +216,7 @@
           "provisional": true
         }
       },
-      "$description": "三张子卡容器相对会员卡上沿的位置：ddds src/dev/pages/我的.tsx:294 top: 49"
+      "$description": "三张子卡容器相对会员卡上沿的位置 49（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "subcard-bg": {
       "$type": "gradient",
@@ -237,7 +237,7 @@
           "angle": 180
         }
       },
-      "$description": "「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：ddds src/dev/pages/我的.tsx:300 与 :340 linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%), #fff"
+      "$description": "「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：180deg，rgba(254,255,228,0) 82% → rgba(205,255,207,0.8) 100%（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "subcard-tag-bg": {
       "$type": "color",
@@ -248,7 +248,7 @@
           "provisional": true
         }
       },
-      "$description": "「低价爆品」标签底色：ddds src/dev/pages/我的.tsx:306 background: '#FFF4CB'"
+      "$description": "「低价爆品」标签底色 #FFF4CB（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "subcard-tag-color": {
       "$type": "color",
@@ -259,7 +259,7 @@
           "provisional": true
         }
       },
-      "$description": "「低价爆品」标签文字色：ddds src/dev/pages/我的.tsx:307 color: '#955931'"
+      "$description": "「低价爆品」标签文字色 #955931（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "subcard-product-size": {
       "$type": "dimension",
@@ -270,7 +270,7 @@
           "provisional": true
         }
       },
-      "$description": "子卡商品图宽高：ddds src/dev/pages/我的.tsx:314 与 :346 width: 60, height: 60"
+      "$description": "子卡商品图宽高 60×60（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "subcard-title": {
       "$type": "typography",
@@ -286,7 +286,7 @@
           "provisional": true
         }
       },
-      "$description": "「绿卡会员日」「免费领菜」「免配送费」子卡标题：ddds src/dev/pages/我的.tsx:305、:345、:364 fontSize: 14, fontWeight: 600；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）"
+      "$description": "「绿卡会员日」「免费领菜」「免配送费」子卡标题字号 14、字重 600（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）"
     },
     "subcard-price-unit": {
       "$type": "typography",
@@ -302,7 +302,7 @@
           "provisional": true
         }
       },
-      "$description": "子卡价格里的「折」「满」「减」：ddds src/dev/pages/我的.tsx:319、:328、:330 fontSize: 13（常规字重）；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）"
+      "$description": "子卡价格里的「折」「满」「减」字号 13、常规字重（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）"
     },
     "years-number-text": {
       "$type": "typography",
@@ -318,7 +318,7 @@
           "provisional": true
         }
       },
-      "$description": "会员年限角标数字「18」：ddds src/dev/pages/我的.tsx:130-131 DdmcSans、fontWeight 700、fontSize 11；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）"
+      "$description": "会员年限角标数字「18」：DdmcSans、字重 700、字号 11（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）"
     },
     "years-unit-text": {
       "$type": "typography",
@@ -334,7 +334,7 @@
           "provisional": true
         }
       },
-      "$description": "会员年限角标单位「年」：ddds src/dev/pages/我的.tsx:130、:132 DdmcSans、fontWeight 700、fontSize 10；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）"
+      "$description": "会员年限角标单位「年」：DdmcSans、字重 700、字号 10（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）"
     }
   }
 }

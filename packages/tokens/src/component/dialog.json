@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「弹窗」底部按钮文字：16px/24px，src/components/弹窗/弹窗.tsx 第 47 行；粗体/强调态的字重由 fontWeight 参数在组件里动态传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。阶段 3 任务 10 落地：secondary tone 用这个基准值（fontWeight·常规，对应 ddds 弹窗.tsx 第 20 行 secondary 的 fontWeight:400）；primary/danger 两种 tone 改用同宽同高、字重不同的 dialog.button-text-strong（见该字段说明）"
+      "$description": "阶段 2 任务 5：按代理普查补充（「弹窗」底部按钮文字：16px/24px，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；粗体/强调态的字重由组件按 tone 传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。阶段 3 任务 10 落地：secondary tone 用这个基准值（字重·常规 400）；primary/danger 两种 tone 改用同宽同高、字重不同的 dialog.button-text-strong（见该字段说明）"
     },
     "button-text-strong": {
       "$type": "typography",
@@ -30,7 +30,7 @@
           "provisional": true
         }
       },
-      "$description": "primary/danger 两种按钮 tone 的字重：ddds 弹窗.tsx 第 19/21 行 accentGreen.primary/accentRed.primary 两个 tone 的 fontWeight 均为 600（对应 font.weight.semibold），字号行高与 dialog.button-text 完全相同，只有字重不同。登记为独立的完整 typography 组合值，而不是「基准值 + 覆盖字重」，是因为设计变量的 font 简写在构建期已经把字重/字号/行高/字族合并成一个不可拆分的字符串，vars 只暴露组合后的单个 CSS 变量（如 --dialog-button-text），组件运行时没有办法只覆盖其中的字重子属性"
+      "$description": "primary/danger 两种按钮 tone 的字重：accentGreen.primary/accentRed.primary 两个 tone 的字重均为 600（对应 font.weight.semibold，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），字号行高与 dialog.button-text 完全相同，只有字重不同。登记为独立的完整 typography 组合值，而不是「基准值 + 覆盖字重」，是因为设计变量的 font 简写在构建期已经把字重/字号/行高/字族合并成一个不可拆分的字符串，vars 只暴露组合后的单个 CSS 变量（如 --dialog-button-text），组件运行时没有办法只覆盖其中的字重子属性"
     },
     "width": {
       "$type": "dimension",
@@ -41,7 +41,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 147 行卡片固定宽度 320px（src/components/弹窗/弹窗.tsx），三种结构（反馈/确认/输入）共用同一个卡片宽度；不在通用尺寸阶梯（0-72px）范围内，登记为组件值。卡片内文字区/输入框区在 ddds 源码里另外写死 width:272（第 171/211 行），本组件按「320 卡片宽度 - 24×2 内容左右内边距 = 272」用布局（100% 宽度）表达，不重复登记这个可推导的数值，见 rules.md"
+      "$description": "阶段 3 任务 10：弹窗卡片固定宽度 320px（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），三种结构（反馈/确认/输入）共用同一个卡片宽度；不在通用尺寸阶梯（0-72px）范围内，登记为组件值。卡片内文字区/输入框区宽 272，本组件按「320 卡片宽度 - 24×2 内容左右内边距 = 272」用布局（100% 宽度）表达，不重复登记这个可推导的数值，见 rules.md"
     },
     "action-row-height": {
       "$type": "dimension",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：两个 action 水平并排时整行的高度，即中间竖分割线本身的高度（ddds 弹窗.tsx 第 111 行 height:56）；ddds 源码里这个高度是靠竖分割线的显式高度撑开整行（两侧按钮用 alignSelf:'stretch'，第 107/115 行，跟着拉伸到同样高度），不是按钮 padding 算出来的，因此单独登记，不能从 button-text 的字号行高+padding 推导出来。不在通用尺寸阶梯范围内，登记为组件值"
+      "$description": "阶段 3 任务 10：两个 action 水平并排时整行的高度 56，即中间竖分割线本身的高度（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）；这个高度是靠竖分割线的显式高度撑开整行（两侧按钮跟着拉伸到同样高度），不是按钮 padding 算出来的，因此单独登记，不能从 button-text 的字号行高+padding 推导出来。不在通用尺寸阶梯范围内，登记为组件值"
     },
     "description-strong": {
       "$type": "typography",
@@ -68,7 +68,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：反馈类（无标题）弹窗的正文样式：16px/22px、字重·中等（ddds 弹窗/types.ts 第 26 行「正文内容 — 有标题时 Regular 400/22px，无标题时 Medium 500/22px」；弹窗.tsx 第 196 行 fontWeight: hasTitle ? 400 : 500 与第 197/198 行 fontSize:16/lineHeight:'22px' 共同印证）。有标题时的正文改用字重·常规，精确匹配既有语义组合文字样式 text.paragraph.16（16px/22px/regular），直接复用不重复登记；本字段只覆盖「无标题」这一态，因为 16/22/medium 的组合在语义文字样式里没有匹配项"
+      "$description": "阶段 3 任务 10：反馈类（无标题）弹窗的正文样式：16px/22px、字重·中等（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；有标题时正文 Regular 400/22px，无标题时 Medium 500/22px）。有标题时的正文改用字重·常规，精确匹配既有语义组合文字样式 text.paragraph.16（16px/22px/regular），直接复用不重复登记；本字段只覆盖「无标题」这一态，因为 16/22/medium 的组合在语义文字样式里没有匹配项"
     },
     "description-max-height": {
       "$type": "dimension",
@@ -79,7 +79,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 192 行 scrollable=true 时正文区 maxHeight:240（超出内部滚动，对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值"
+      "$description": "阶段 3 任务 10：开启描述区可滚动时正文区最大高度 240，超出内部滚动（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值"
     }
   }
 }

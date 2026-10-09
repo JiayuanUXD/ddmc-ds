@@ -19,7 +19,7 @@
           "angle": 153
         }
       },
-      "$description": "分类页顶部背景淡色渐变，ddds src/dev/pages/分类页.tsx:250 原值 linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%)"
+      "$description": "分类页顶部背景淡色渐变：153deg，#E1FCEC 0% → #FFE9ED 102%（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "category-row-height": {
       "$type": "dimension",
@@ -30,7 +30,7 @@
           "provisional": true
         }
       },
-      "$description": "分类页一级分类横向滚动区域高度，ddds src/dev/pages/分类页.tsx:274 原值 height: 70"
+      "$description": "分类页一级分类横向滚动区域高度 70（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "list-padding-left": {
       "$type": "dimension",
@@ -41,7 +41,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类横向滚动区左内边距，ddds src/dev/pages/分类页.tsx:280 原值 paddingLeft: 7"
+      "$description": "一级分类横向滚动区左内边距 7（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "list-padding-right": {
       "$type": "dimension",
@@ -52,7 +52,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类横向滚动区右内边距（为右侧「全部」按钮留位），ddds src/dev/pages/分类页.tsx:280 原值 paddingRight: 44"
+      "$description": "一级分类横向滚动区右内边距 44，为右侧「全部」按钮留位（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "list-padding-top": {
       "$type": "dimension",
@@ -63,7 +63,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类横向滚动区上内边距，ddds src/dev/pages/分类页.tsx:281 原值 paddingTop: 3"
+      "$description": "一级分类横向滚动区上内边距 3（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "item-width": {
       "$type": "dimension",
@@ -74,7 +74,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类项固定宽度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 61"
+      "$description": "一级分类项固定宽度 61（项尺寸 61×67）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "item-height": {
       "$type": "dimension",
@@ -85,7 +85,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类项固定高度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 67"
+      "$description": "一级分类项固定高度 67（项尺寸 61×67）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "icon-box-height": {
       "$type": "dimension",
@@ -96,7 +96,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类图标容器固定高度，图标底部对齐，ddds src/dev/pages/分类页.tsx:300 原值 width: 61, height: 45"
+      "$description": "一级分类图标容器固定高度 45（宽 61），图标底部对齐（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "icon-size-selected": {
       "$type": "dimension",
@@ -107,7 +107,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类选中态图标尺寸（撑满 45 的图标容器），ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 45"
+      "$description": "一级分类选中态图标尺寸 45，撑满 45 的图标容器（未选中 39）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "icon-size": {
       "$type": "dimension",
@@ -118,7 +118,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类未选中态图标尺寸，ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 39"
+      "$description": "一级分类未选中态图标尺寸 39（选中态 45）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "label-height": {
       "$type": "dimension",
@@ -129,7 +129,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类文字标签容器固定高度，ddds src/dev/pages/分类页.tsx:317 原值 height: 16"
+      "$description": "一级分类文字标签容器固定高度 16（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "label-padding-x": {
       "$type": "dimension",
@@ -140,7 +140,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类文字标签左右内边距，ddds src/dev/pages/分类页.tsx:319 原值 padding: '0 4px'"
+      "$description": "一级分类文字标签左右内边距 4（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "label-radius": {
       "$type": "dimension",
@@ -151,7 +151,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类文字标签圆角，ddds src/dev/pages/分类页.tsx:319 原值 borderRadius: 30"
+      "$description": "一级分类文字标签圆角 30（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "item-gap": {
       "$type": "dimension",
@@ -162,7 +162,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类图标与文字标签间距，ddds src/dev/pages/分类页.tsx:294 原值 gap: 4"
+      "$description": "一级分类图标与文字标签间距 4（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "all-button-width": {
       "$type": "dimension",
@@ -173,7 +173,7 @@
           "provisional": true
         }
       },
-      "$description": "右侧固定「全部」按钮宽度，高度撑满 70 行高，ddds src/dev/pages/分类页.tsx:336 原值 height: 70, width: 33"
+      "$description": "右侧固定「全部」按钮宽度 33，高度撑满 70 的行高（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）"
     },
     "label-text": {
       "$type": "typography",
@@ -189,7 +189,7 @@
           "provisional": true
         }
       },
-      "$description": "一级分类名称文字，ddds src/dev/pages/分类页.tsx:323 原值 fontSize: 11, fontWeight: 500, lineHeight: '14px'；没有 11/14/500 的基础文字样式（text.standard.11 是 400）"
+      "$description": "一级分类名称文字：11px/14px、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 11/14/500 的基础文字样式（text.standard.11 是 400）"
     },
     "all-text": {
       "$type": "typography",
@@ -205,7 +205,7 @@
           "provisional": true
         }
       },
-      "$description": "右侧「全部」按钮文字，ddds src/dev/pages/分类页.tsx:348 原值 fontSize: 12, lineHeight: '14px', fontWeight: 500（颜色 #00B740 用 color.brand.default）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）"
+      "$description": "右侧「全部」按钮文字：12px/14px、字重 500，颜色 #00B740 用 color.brand.default（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）"
     }
   }
 }

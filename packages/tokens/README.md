@@ -2,7 +2,7 @@
 
 设计变量包。源文件是 DTCG 格式的 JSON（`src/{primitive,semantic,component,app}/`），用 [Style Dictionary](https://styledictionary.com/) 5 构建出 `dist/` 下的 CSS 变量、Tailwind v4 主题、TS 常量、设计变量清单与 Figma 回写文件。
 
-**本包的全部取值都标了 `provisional: true`**：暂定值来自旧仓库 `~/App/ddds`（`src/tokens/colors.ts`、`DESIGN.md`、商详相关组件与楼层源码），在阶段 0 的 Figma 普查与设计负责人确认完成之前使用。阶段 2 会用普查结果统一复核并清除这个标记；由于组件只引用设计变量，取值调整不需要改组件代码。
+**本包的全部取值都标了 `provisional: true`**：暂定值是阶段 1 迁移进来的取值（色板、排版与间距规范、商详相关组件与楼层的取值），在阶段 0 的 Figma 普查与设计负责人确认完成之前使用。阶段 2 会用普查结果统一复核并清除这个标记；由于组件只引用设计变量，取值调整不需要改组件代码。
 
 ## 目录结构
 
@@ -122,9 +122,9 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 `dist/` 已提交进仓库（`.gitignore` 用 `!packages/tokens/dist/` 排除在 `dist/` 的全局忽略规则之外），其他包直接消费构建产物，不需要在自己的构建流程里跑一遍 tokens 的构建。`packages/tokens/test/build.test.ts` 有一条产物新鲜度测试，`pnpm --filter @ddmc-ds/tokens test` 会检查提交的 `dist/` 与重新构建的结果逐文件一致（忽略 `generatedAt`）——改了 `src/` 或 `scripts/build.ts` 之后记得重新跑构建再提交。
 
-## 旧仓库 → 新设计变量：颜色映射表
+## 色板 → 设计变量：颜色映射表
 
-来源：`~/App/ddds/src/tokens/colors.ts`（全部分组）。中性色、白色透明、各强调色的阶梯映射规则见阶段方案 §2；本表逐个列出实际取值。
+来源：Figma 色板（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648，全部分组）。中性色、白色透明、各强调色的阶梯映射规则见阶段方案 §2；本表逐个列出实际取值。
 
 ### 中性色 `dark.*` → `color.neutral.*`
 
@@ -138,9 +138,9 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `dark.black20` | `color.neutral.200` | `#CCCCCC` |
 | `dark.black10` | `color.neutral.100` | `#E6E6E6` |
 | `dark.black4` | `color.neutral.50` | `#F5F5F5` |
-| （组件内联，非 colors.ts 分组）弹窗/半屏面板遮罩 `rgba(0,0,0,0.5)` | `color.neutral.1000-a50` | `rgba(0,0,0,0.5)` |
+| （组件内联，不属于色板分组）弹窗/半屏面板遮罩 `rgba(0,0,0,0.5)` | `color.neutral.1000-a50` | `rgba(0,0,0,0.5)` |
 
-**本仓库新增的一档（不来自旧仓库）**：`color.neutral.600` = `#737373`。设计负责人 2026-09-30 的决定（文档站跟进计划 D2）：文档站里未选中的导航文字用它，对齐 HeroUI 文档站实测（v3.2.6，浅色、深色下都是 #737373）。按取值插在 500（`#808080`）与 700（`#4D4D4D`）之间，与这两档的色差 ΔE2000 分别是 5.13 和 13.92，都超过自动合并阈值 2（`tools/figma/snap-rules.json`），所以登记为新档位，不合并。同样标 `provisional: true`，目前只有 `docs.color.fg-nav` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+**本仓库新增的一档（不来自原色板）**：`color.neutral.600` = `#737373`。设计负责人 2026-09-30 的决定（文档站跟进计划 D2）：文档站里未选中的导航文字用它，对齐 HeroUI 文档站实测（v3.2.6，浅色、深色下都是 #737373）。按取值插在 500（`#808080`）与 700（`#4D4D4D`）之间，与这两档的色差 ΔE2000 分别是 5.13 和 13.92，都超过自动合并阈值 2（`tools/figma/snap-rules.json`），所以登记为新档位，不合并。同样标 `provisional: true`，目前只有 `docs.color.fg-nav` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
 
 ### 白色系 `light.*` → `color.white.*`
 
@@ -176,7 +176,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `accentBlue.opacity30` | `color.blue.200` | `#B3E1FF` |
 | `accentBlue.opacity5` | `color.blue.50` | `#F2FAFF` |
 
-**本仓库新增的一档（不来自旧仓库）**：`color.blue.800` = `#005CC5`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的常量色（`docs.color.code-constant`）。取值照 HeroUI 文档站同款 Shiki 配色 github-light 的常量色（heroui.com 实测，2026-10-08），对叮咚代码底 `#E6E6E6` 是 5.04:1；叮咚现有最深的蓝 `blue.700`（`#0088DF`）只有约 2.9:1，不到正文文字要求的 4.5:1。按取值插在 700 之后，与 700 的色差 ΔE2000 = 16.62，超过自动合并阈值 2（`tools/figma/snap-rules.json`），登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-constant` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+**本仓库新增的一档（不来自原色板）**：`color.blue.800` = `#005CC5`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的常量色（`docs.color.code-constant`）。取值照 HeroUI 文档站同款 Shiki 配色 github-light 的常量色（heroui.com 实测，2026-10-08），对叮咚代码底 `#E6E6E6` 是 5.04:1；叮咚现有最深的蓝 `blue.700`（`#0088DF`）只有约 2.9:1，不到正文文字要求的 4.5:1。按取值插在 700 之后，与 700 的色差 ΔE2000 = 16.62，超过自动合并阈值 2（`tools/figma/snap-rules.json`），登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-constant` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
 
 ### 橙 `accentOrange.*` → `color.orange.*`
 
@@ -201,7 +201,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `accentRed.opacity20` | `color.red.150` | `#FFD6D6` |
 | `accentRed.opacity5` | `color.red.50` | `#FFF5F5` |
 
-**本仓库新增的一档（不来自旧仓库）**：`color.red.800` = `#B31D28`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的关键字色（`docs.color.code-keyword`）。HeroUI 文档站同款 Shiki 配色 github-light 的关键字色 `#D73A49`（heroui.com 实测，2026-10-08）在叮咚代码底 `#E6E6E6` 上只有 3.67:1，叮咚现有的红（最深 `red.700` `#EC1212`）也只有约 3.6:1，都不到正文文字要求的 4.5:1；取同一 Primer 色板深一档的 `#B31D28`（5.39:1）。按取值插在 700 之后，与 700 的色差 ΔE2000 = 13.11，超过自动合并阈值 2，登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-keyword` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
+**本仓库新增的一档（不来自原色板）**：`color.red.800` = `#B31D28`。文档站跟进计划 F5（设计负责人 2026-09-30 的决定 D6：做代码语法高亮）：浅色代码高亮的关键字色（`docs.color.code-keyword`）。HeroUI 文档站同款 Shiki 配色 github-light 的关键字色 `#D73A49`（heroui.com 实测，2026-10-08）在叮咚代码底 `#E6E6E6` 上只有 3.67:1，叮咚现有的红（最深 `red.700` `#EC1212`）也只有约 3.6:1，都不到正文文字要求的 4.5:1；取同一 Primer 色板深一档的 `#B31D28`（5.39:1）。按取值插在 700 之后，与 700 的色差 ΔE2000 = 13.11，超过自动合并阈值 2，登记为新档位。标 `provisional: true`，目前只有 `docs.color.code-keyword` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
 
 ### 黄 `accentYellow.*` → `color.yellow.*`
 
@@ -212,7 +212,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `accentYellow.hover` | `color.yellow.400` | `#FFC745` |
 | `accentYellow.scale3` | `color.yellow.300` | `#FFD86E` |
 
-只有 4 档，没有 200/50——旧仓库本来就没有再往下的取值。
+只有 4 档，没有 200/50——原色板本来就没有再往下的取值。
 
 ### 会员绿（绿卡价）`accentGreen2.*` → `color.member-green.*`
 
@@ -259,7 +259,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 
 ### 渐变 `gradient.*` / `memberGradient.*` → `gradient.*`（语义层，`$type: gradient`）
 
-**渐变取值形状（阶段 1 final-fix-A 任务 1 修订）**：`$value` 是 DTCG 色标数组 `[{ "color": "#…", "position": 0..1 }, …]`（`position` 是 0~1 的小数，对应 CSS 百分比 ÷ 100）；角度单独放在 `$extensions["com.ddmc"].angle`（单位 deg，CSS `linear-gradient()` 的角度约定：0deg 朝上、90deg 朝右）。构建脚本按 `linear-gradient(<angle>deg, <color> <position×100>%, …)` 拼出 `tokens.css` 里的 CSS 值——**此前的版本不读这两个字段，一律硬编码成 `linear-gradient(90deg, 首色, 尾色)`，把 ddds 里的真实角度和色标位置全部丢弃了，现在已改正**。`gradient.brand`（按钮 Primary，`bg-gradient-to-r` 即 90deg）与 `title-tag.gradient.new`（组件值，ddds 源码里也是 `linear-gradient(90deg, …)`）本来就是 90deg，两个色标各占 0%/100%，不受这次修订影响；下表「新角度」为空的几个语义渐变（`promo-red`/`promo-red-strong`/`promo-orange`/`promo-yellow`/`member-green-deep`/`member-green`/`member-gold`）在 ddds 里只是色板导出，从未被任何组件真的以渐变形式渲染过，没有可参照的真实角度，方向保留构建默认的 90deg、两个色标各占 0%/100%。
+**渐变取值形状（阶段 1 final-fix-A 任务 1 修订）**：`$value` 是 DTCG 色标数组 `[{ "color": "#…", "position": 0..1 }, …]`（`position` 是 0~1 的小数，对应 CSS 百分比 ÷ 100）；角度单独放在 `$extensions["com.ddmc"].angle`（单位 deg，CSS `linear-gradient()` 的角度约定：0deg 朝上、90deg 朝右）。构建脚本按 `linear-gradient(<angle>deg, <color> <position×100>%, …)` 拼出 `tokens.css` 里的 CSS 值——**此前的版本不读这两个字段，一律硬编码成 `linear-gradient(90deg, 首色, 尾色)`，把真实角度和色标位置全部丢弃了，现在已改正**。`gradient.brand`（按钮 Primary，`bg-gradient-to-r` 即 90deg）与 `title-tag.gradient.new`（组件值，设计取值也是 `linear-gradient(90deg, …)`）本来就是 90deg，两个色标各占 0%/100%，不受这次修订影响；下表「新角度」为空的几个语义渐变（`promo-red`/`promo-red-strong`/`promo-orange`/`promo-yellow`/`member-green-deep`/`member-green`/`member-gold`）只是色板导出，从未被任何组件真的以渐变形式渲染过，没有可参照的真实角度，方向保留构建默认的 90deg、两个色标各占 0%/100%。
 
 | 旧名 | 新路径 | 值（首色 → 尾色） | 新角度 | 说明 |
 |---|---|---|---|---|
@@ -272,46 +272,46 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `memberGradient.green2` | `gradient.member-green` | `#128840` → `#128840` | （默认 90deg） | 会员绿渐变色-2，旧值首尾同色，原样保留 |
 | `memberGradient.gold1` | `gradient.member-gold` | `#FFE4A1` → `#E9BF5D` | （默认 90deg） | 会员金渐变色-1；同上 |
 
-渐变的两个色标不是别名（不引用 `color.*` 色阶）：旧仓库这些渐变色标本身就不精确落在对应色相的阶梯上（例如 `gradient.green02` 的 `#24D64E`/`#2DBA59` 都不等于 `color.green.400`/`.500`），直接保留字面值更准确。
+渐变的两个色标不是别名（不引用 `color.*` 色阶）：色板里这些渐变色标本身就不精确落在对应色相的阶梯上（例如 `gradient.green02` 的 `#24D64E`/`#2DBA59` 都不等于 `color.green.400`/`.500`），直接保留字面值更准确。
 
-**组件值里另有 6 个还原了 ddds 真实角度/色标位置的渐变**（也是这次修订的一部分，登记在各自的组件 JSON 里而不是这张表）：`promo-bar.surge-bg`（180deg）、`promo-bar.top-tag-bg`（180deg，多一个 55% 处的中间色标）、`coupon-card.member-bg`（-1.07deg）、`coupon-card.member-button-bg`（92.53deg）、`coupon-card.regular-bg`（-0.91deg）、`coupon-card.cta-bg`（-70.14deg，第二个色标在 110.95% 处——超过 100% 是合法 CSS，渐变在可见区域内还没到纯色就被截断）、`coupon-card.expand-bg`（-70.66deg）。
+**组件值里另有 6 个还原了设计稿真实角度/色标位置的渐变**（也是这次修订的一部分，登记在各自的组件 JSON 里而不是这张表）：`promo-bar.surge-bg`（180deg）、`promo-bar.top-tag-bg`（180deg，多一个 55% 处的中间色标）、`coupon-card.member-bg`（-1.07deg）、`coupon-card.member-button-bg`（92.53deg）、`coupon-card.regular-bg`（-0.91deg）、`coupon-card.cta-bg`（-70.14deg，第二个色标在 110.95% 处——超过 100% 是合法 CSS，渐变在可见区域内还没到纯色就被截断）、`coupon-card.expand-bg`（-70.66deg）。
 
 ### 曾计划保留为组件局部常量、后改为组件值的颜色
 
-`标题前标签`（TitleTag）组件里的 `FRENZY_RED`（疯抢）、`TREND_ORANGE`（趋势）、`BABY_PINK`（宝妈严选）、`SELECT_GOLD`（叮咚心选）、`BRAND_DARKRED`（美麒麟）、`NEW_FROM`/`NEW_TO`（新品渐变）等，色板里都没有精确对应的色阶（旧仓库自己的注释写明「Figma 专属值 — 与色板无精确对应，定义为局部常量」）。**本节曾经的结论——沿用旧仓库 `CLAUDE.md` 的局部常量例外条款、不登记进 tokens 包——在 Task 4 review 中被推翻**：新仓库架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，旧仓库的例外条款不是新仓库的权威依据。这些取值现已登记为 `packages/tokens/src/component/title-tag.json` 的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`（组件内通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用），`PRESALE_GREEN`（预售）本就与 `color.brand.default` 精确相等，引用语义值即可，未单独登记。
+`标题前标签`（TitleTag）组件里的 `FRENZY_RED`（疯抢）、`TREND_ORANGE`（趋势）、`BABY_PINK`（宝妈严选）、`SELECT_GOLD`（叮咚心选）、`BRAND_DARKRED`（美麒麟）、`NEW_FROM`/`NEW_TO`（新品渐变）等，色板里都没有精确对应的色阶（标注为「Figma 专属值 — 与色板无精确对应」）。**本节曾经的结论——按局部常量例外处理、不登记进 tokens 包——在 Task 4 review 中被推翻**：本仓库架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，局部常量例外不是本仓库的规则。这些取值现已登记为 `packages/tokens/src/component/title-tag.json` 的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`（组件内通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用），`PRESALE_GREEN`（预售）本就与 `color.brand.default` 精确相等，引用语义值即可，未单独登记。
 
 ## 语义颜色一览
 
 | 语义路径 | 引用 | 值 |
 |---|---|---|
-| `color.text.primary/secondary/tertiary/disabled/inverse` | `neutral.900/700/500/300` 与 `white.1000` | 对应 DESIGN.md 颜色使用原则的文字层级 |
+| `color.text.primary/secondary/tertiary/disabled/inverse` | `neutral.900/700/500/300` 与 `white.1000` | 对应设计规范颜色使用原则的文字层级 |
 | `color.text.brand`、`color.text.price` | 别名 `color.brand.default`、`color.price.default` | 见下方「工具类冲突」说明，不单独生成工具类 |
-| `color.bg.page/card` | `neutral.50`、`white.1000` | 对应 DESIGN.md `bg-page`/`bg-card` |
+| `color.bg.page/card` | `neutral.50`、`white.1000` | 对应设计规范 `bg-page`/`bg-card` |
 | `color.bg.brand`、`color.bg.brand-subtle` | 别名 `color.brand.default`/`.subtle` | `bg.brand-subtle` 单独生成 `bg-brand-subtle`（先出现，见下） |
 | `color.bg.mask` | 别名 `color.overlay.mask` | |
 | `color.border.default/subtle` | `neutral.100`、`neutral.50` | |
 | `color.border.brand` | 别名 `color.brand.default` | |
 | `color.icon.*` | 与 `color.text.*` 平行 | |
 | `color.brand.default/pressed/subtle` | `green.500/700/50` | |
-| `color.price.default` | `red.500` | 旧仓库「价格」组件用红色（`text-accent-red-primary`），价格用红色而非绿色 |
-| `color.price.member` | `member-green.500` | 旧仓库 `accentGreen2` 注释明确写「会员 (绿卡价)」，会员价用会员绿 |
-| `color.status.success` | `green.500` | 旧仓库没有独立的成功色，沿用品牌绿 |
-| `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 与 DESIGN.md `warning`/`danger`/`info` 一致 |
+| `color.price.default` | `red.500` | 「价格」组件用红色（`text-accent-red-primary`），价格用红色而非绿色 |
+| `color.price.member` | `member-green.500` | 色板 `accentGreen2` 标注「会员 (绿卡价)」，会员价用会员绿 |
+| `color.status.success` | `green.500` | 原色板没有独立的成功色，沿用品牌绿 |
+| `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 与设计规范 `warning`/`danger`/`info` 一致 |
 | `color.member.default/pressed/subtle/gold/text` | `member-green.500/700/50`、`member-gold.500`、`member-green.700` | |
-| `color.overlay.mask` | `neutral.1000-a50` | 旧仓库「弹窗」「半屏面板」两处遮罩都是 `rgba(0,0,0,0.5)`；**没有采用阶段方案 §2 建议的默认值 0.6**，以 ddds 实际值为准 |
+| `color.overlay.mask` | `neutral.1000-a50` | 「弹窗」「半屏面板」两处遮罩都是 `rgba(0,0,0,0.5)`；**没有采用阶段方案 §2 建议的默认值 0.6**，以设计取值为准 |
 
 **工具类冲突与解决**：`color.text.brand`/`color.bg.brand`/`color.border.brand`/`color.text.price` 分别与 `color.brand.default`/`color.price.default` 是完全同值的别名。按阶段方案 §3.3，`brand`/`price`/`status`/`member`/`overlay` 生成 `text-`/`bg-`/`border-` 三种工具类，`text`/`bg`/`border`/`icon` 各自也生成一种——这两条规则在 `brand`/`price` 上会撞出同名工具类（比如 `color.text.brand` 想要 `text-brand`，`color.brand.default` 也想要 `text-brand`）。构建脚本按「先到先得」（按变量路径的字母序）分配工具类归属，`color.brand.*`/`color.price.*` 侧胜出，`color.text.brand`/`color.text.price`/`color.bg.brand`/`color.border.brand` 不再单独生成工具类（`tokens.json` 里对应条目没有 `utilities` 字段），但变量本身仍然存在，可以在需要区分语义的地方直接用 `vars.color.text.brand`。`color.bg.brand-subtle`（字母序上先于 `color.brand.subtle`）拿到了 `bg-brand-subtle`，`color.brand.subtle` 只保留 `text-brand-subtle`/`border-brand-subtle`。
 
 ## 字体、间距、圆角、阴影等其它取值
 
-- 字体：`~/App/ddds/DESIGN.md` 的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
-- 间距/尺寸/圆角：`dimension.<n>` 取 DESIGN.md 的 spacing（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与 rounded（`0/2/4/6/8/12/16/18/24/36`，均已含在上面）取值，并入 Task 4–9 要迁移的 ddds 商详组件与楼层源码中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
+- 字体：设计规范的 typography 段全量迁移（`font.family.*`、`font.size.*`、`font.line-height.*`、`font.weight.*` 原始值；`text.<standard|header|paragraph|strike|price>.<字号>` 语义组合，共 34 个）。`font.family.price`（`DdmcSans, 'PingFang SC', sans-serif`）对应的 `@font-face`（字体文件、500/700 两个字重）声明在 `packages/ui/src/styles.css`，不在本包——tokens 包只登记字族名，不含字体二进制文件（阶段 1 final-fix-A 任务 2）。
+- 间距/尺寸/圆角：`dimension.<n>` 取设计规范的 spacing（`0/2/3/4/5/6/8/9/10/12/14/15/16/18/20/24/28/30/32/36/42/44/72`）与 rounded（`0/2/4/6/8/12/16/18/24/36`，均已含在上面）取值，并入 Task 4–9 商详组件与楼层中出现的像素值（按钮高度 20/30/42、Tag 内边距、Cell 间距、优惠券卡片内部尺寸中「明显是通用刻度」的部分等）；另加 `0.5`（几乎所有 0.5px 描边）与 `1.5`（标题前标签小尺寸内边距）两个小数值，编码为 `dimension.0-5`/`dimension.1-5`。`space.<n>`/`size.<n>`/`radius.<n>` 对每个 `dimension.<n>` 都生成对应别名。
   - **未纳入的一次性数值**：优惠券卡片内部布局（`99`/`102`/`69`/`71`/`78` 等）、标题栏侧栏宽度 `125`、HomeIndicator 横条 `134×5`、状态栏高度 `59`（mockup 专用）等属于单个组件的专属结构尺寸，不具备跨组件复用价值，本阶段没有拉入共享的 `dimension` 阶梯，留给对应组件迁移任务时登记为组件值（`packages/tokens/src/component/`）。
-  - `radius.smoothing`：旧仓库 `src/utils/squircle.ts` 只导出了三个尺寸的精确 SVG 路径（`SQUIRCLE_18/22/26`），没有单独的数值型「平滑度」常量。取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
-- 阴影：`shadow.level-1..4`，直接取 DESIGN.md 的四级投影。
-- 层级：`z.base/sticky/overlay/sheet/toast` = `0/10/100/200/300`，阶段方案 §2 给定的固定值（与 ddds 组件内联的 z-index 无对应关系）。
-- 透明度：`opacity.disabled` = `0.4`（旧仓库「按钮」组件 disabled 态）；`opacity.mask` = `0.5`（旧仓库弹窗/半屏面板实际值，不是阶段方案建议的 0.6）。
-- 模糊：`blur.glass` = `9.7px`（旧仓库「商品主图区」锚点胶囊）。
+  - `radius.smoothing`：此前只有三个尺寸的精确 SVG 路径（`SQUIRCLE_18/22/26`），没有单独的数值型「平滑度」常量。取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
+- 阴影：`shadow.level-1..4`，直接取设计规范的四级投影。
+- 层级：`z.base/sticky/overlay/sheet/toast` = `0/10/100/200/300`，阶段方案 §2 给定的固定值（与组件内联的 z-index 无对应关系）。
+- 透明度：`opacity.disabled` = `0.4`（「按钮」组件禁用态）；`opacity.mask` = `0.5`（弹窗/半屏面板的设计取值，不是阶段方案建议的 0.6）。
+- 模糊：`blur.glass` = `9.7px`（「商品主图区」锚点胶囊）。
 - 版式：`layout.screen.width` × `layout.screen.height` = `390px` × `844px`（设计负责人 2026-09-30 决定 D-7，原为 375×812）、`layout.safe-area.top` = `44px`、`layout.safe-area.bottom` = `34px`（与 HomeIndicator 组件高度一致）。
 
 ## Tailwind 主题（`dist/theme.css`）

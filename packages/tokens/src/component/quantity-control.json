@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:39-40（外层 div 的行内样式设置宽 69、高 22），固定尺寸，无变体；不在通用 dimension 阶梯里"
+      "$description": "整体固定尺寸 69×22 的宽 69（Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），无变体；不在通用 dimension 阶梯里"
     },
     "button-size": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:45,76（减号/加号按钮 `style` 的 width/height），同时复用为整体高度（与按钮高度相同，同一个 22）；不在通用 dimension 阶梯里"
+      "$description": "减号/加号按钮宽高 22，同时复用为整体高度（与按钮高度相同，同一个 22，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875）；不在通用 dimension 阶梯里"
     },
     "disabled-fill": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/加减号/加减号.tsx:25（PlusBg 的 fill 三元表达式：`disabled ? dark.black20 : accentGreen.primary`），加号到达 max 时的灰色实心填充，与 color.neutral.200（旧仓库 dark.black20，#CCCCCC）同值，也与 cart-button.disabled-fill 同值同语义（两个组件各自独立登记，见 component-standard.md 规则 4）；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值"
+      "$description": "加号到达 max 时的灰色实心填充 dark.black20（可用时为 accentGreen.primary，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），与 color.neutral.200（色板 dark.black20，#CCCCCC）同值，也与 cart-button.disabled-fill 同值同语义（两个组件各自独立登记，见 component-standard.md 规则 4）；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值"
     }
   }
 }

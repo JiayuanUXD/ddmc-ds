@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 气泡背景 rgba(0,0,0,.8)（~/App/ddds/src/components/Toast/Toast.tsx），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值"
+      "$description": "Toast 气泡背景 rgba(0,0,0,.8)（Figma An7YbG0EWIpL2ha3r1Wd0B 8783:9938），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值"
     },
     "blur": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 气泡 backdrop-filter: blur(2px)，与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值"
+      "$description": "Toast 气泡背景模糊 2px，与语义值 blur.glass（9.7px，商品主图区锚点胶囊专用）不同场景，登记为组件值"
     },
     "radius": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 气泡圆角 12px，与数值阶梯 radius.12 精确相等，直接引用"
+      "$description": "Toast 气泡圆角 12px，与数值阶梯 radius.12 精确相等，直接引用"
     },
     "padding": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast「基础」纯文字变体内边距 18px（图标变体的 24px 本阶段未迁移，见 rules.md），与数值阶梯 space.18 精确相等，直接引用"
+      "$description": "Toast「基础」纯文字变体内边距 18px（图标变体的 24px 本阶段未迁移，见 rules.md），与数值阶梯 space.18 精确相等，直接引用"
     },
     "min-width": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 气泡 min-width: 104px，数值阶梯里没有匹配值，登记为组件值"
+      "$description": "Toast 气泡最小宽度 104px，数值阶梯里没有匹配值，登记为组件值"
     },
     "max-width": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 气泡 max-width: 240px，数值阶梯里没有匹配值，登记为组件值；antd-mobile 默认值是 204px（不是 ddds 的视觉）"
+      "$description": "Toast 气泡最大宽度 240px，数值阶梯里没有匹配值，登记为组件值；antd-mobile 默认值是 204px（不是设计稿的视觉）"
     },
     "text": {
       "$type": "typography",
@@ -80,7 +80,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds Toast 文案：14px/18px、字重 regular；现有组合文字样式 text.standard.14 是 14px/16px（行高不同），没有精确匹配的语义值，登记为组件值。文字颜色不在这里——直接复用现有语义值 color.text.inverse（白色反白文字），不重复登记"
+      "$description": "Toast 文案：14px/18px、字重 regular；现有组合文字样式 text.standard.14 是 14px/16px（行高不同），没有精确匹配的语义值，登记为组件值。文字颜色不在这里——直接复用现有语义值 color.text.inverse（白色反白文字），不重复登记"
     }
   }
 }

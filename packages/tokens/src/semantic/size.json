@@ -307,7 +307,7 @@
             "provisional": true
           }
         },
-        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
       },
       "16": {
         "$type": "dimension",
@@ -318,7 +318,7 @@
             "provisional": true
           }
         },
-        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
       },
       "24": {
         "$type": "dimension",
@@ -329,7 +329,7 @@
             "provisional": true
           }
         },
-        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
       },
       "32": {
         "$type": "dimension",
@@ -340,7 +340,7 @@
             "provisional": true
           }
         },
-        "$description": "CLAUDE.md/DESIGN.md：Icon 组件固定 12/16/24/32px 四档"
+        "$description": "设计规范：Icon 组件固定 12/16/24/32px 四档"
       }
     },
     "touch": {
@@ -353,7 +353,7 @@
             "provisional": true
           }
         },
-        "$description": "iOS 人机界面指南最小触控尺寸 44pt，ddds 未显式定义，按行业标准补充"
+        "$description": "iOS 人机界面指南最小触控尺寸 44pt，原色板未显式定义，按行业标准补充"
       }
     },
     "avatar": {
@@ -366,7 +366,7 @@
             "provisional": true
           }
         },
-        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「关联分类」一级分类图 44×44、borderRadius 50%——圆形头像，src/blocks/关联分类/index.tsx 第 23-24 行；设计上下文「一级分类图」节点同一取值印证），别名 size.44/dimension.44。目前只有这一档证据，其余尺寸待后续普查补充"
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（「关联分类」一级分类图 44×44、圆角 50%——圆形头像，Figma AJikPirZmrpaP59L6Gqhnn 25708:143250；设计上下文「一级分类图」节点同一取值），别名 size.44/dimension.44。目前只有这一档证据，其余尺寸待后续普查补充"
       }
     },
     "thumbnail": {
@@ -379,7 +379,7 @@
             "provisional": true
           }
         },
-        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（ddds「灵魂菜谱」食材图 36×36、borderRadius 8、objectFit cover——方形裁切缩略图，与头像的圆形裁切不同，src/blocks/灵魂菜谱/index.tsx 第 59 行；设计上下文「食材图」节点同一取值印证），别名 size.36/dimension.36。目前只有这一档证据，其余尺寸待后续普查补充"
+        "$description": "final-fix-D（D1，spec §4.1 line 57）：按代理普查补充（「灵魂菜谱」食材图 36×36、圆角 8、object-fit: cover——方形裁切缩略图，与头像的圆形裁切不同，Figma AJikPirZmrpaP59L6Gqhnn 25708:143149；设计上下文「食材图」节点同一取值），别名 size.36/dimension.36。目前只有这一档证据，其余尺寸待后续普查补充"
       }
     }
   }

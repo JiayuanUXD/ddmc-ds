@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「金刚位」宫格卡片背景，ddds src/components/金刚位/金刚位.tsx:175 原值 'rgba(255,255,255,0.97)'"
+      "$description": "「金刚位」宫格卡片背景 rgba(255,255,255,0.97)（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "standard-icon-size": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位标准图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 48（组件缺省值同为 48，src/components/金刚位/金刚位.tsx:20）"
+      "$description": "金刚位标准图标尺寸 48（小图标 38 另见 icon-grid.small-icon-size；组件缺省值同为 48）（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）"
     },
     "small-icon-size": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位小图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 38"
+      "$description": "金刚位小图标尺寸 38（标准图标 48）（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）"
     },
     "badge-bg": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位图标右上角红色角标底色，ddds src/components/金刚位/金刚位.tsx:55 原值 '#FF3133'"
+      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "badge-line-height": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标文字行高，ddds src/components/金刚位/金刚位.tsx:69 原值 lineHeight '10px'"
+      "$description": "金刚位角标文字行高 10px（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "badge-padding-y": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标垂直内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的上下 2.5px"
+      "$description": "金刚位角标垂直内边距 2.5px（角标内边距 2.5px 3px 的上下）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "badge-padding-x": {
       "$type": "dimension",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标水平内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的左右 3px"
+      "$description": "金刚位角标水平内边距 3px（角标内边距 2.5px 3px 的左右）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "badge-radius-round": {
       "$type": "dimension",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标左上/右上/右下圆角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 7.5px"
+      "$description": "金刚位角标左上/右上/右下圆角 7.5px（角标圆角 7.5px 7.5px 7.5px 2px）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "badge-radius-sharp": {
       "$type": "dimension",
@@ -97,7 +97,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位角标左下角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 2px"
+      "$description": "金刚位角标左下角圆角 2px（角标圆角 7.5px 7.5px 7.5px 2px）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "indicator-track-width": {
       "$type": "dimension",
@@ -108,7 +108,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器轨道宽度，ddds src/components/金刚位/金刚位.tsx:110 原值 trackWidth = 22"
+      "$description": "金刚位分页指示器轨道宽度 22（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "indicator-pill-width": {
       "$type": "dimension",
@@ -119,7 +119,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器滑块宽度，ddds src/components/金刚位/金刚位.tsx:111 原值 pillWidth = 12.5"
+      "$description": "金刚位分页指示器滑块宽度 12.5（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "indicator-height": {
       "$type": "dimension",
@@ -130,7 +130,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位分页指示器高度，ddds src/components/金刚位/金刚位.tsx:124 原值 height 5"
+      "$description": "金刚位分页指示器高度 5（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "label-color-standard": {
       "$type": "color",
@@ -141,7 +141,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位标准图标（48）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #4D4D4D（:22 注释「标准行用 Dark/2 #4D4D4D」）"
+      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "label-color-small": {
       "$type": "color",
@@ -152,7 +152,7 @@
           "provisional": true
         }
       },
-      "$description": "金刚位小图标（38）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #333333（:22 注释「第三行小图标用 Dark/Primary #333」）"
+      "$description": "金刚位小图标（38）文字颜色 #333333（Dark/Primary；标准行用 #4D4D4D）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
     },
     "block-bg-gradient": {
       "$type": "gradient",
@@ -173,7 +173,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「金刚位区」楼层背景渐变，ddds src/blocks/金刚位区/index.tsx:24 原值 linear-gradient(180deg, light.white 0%, dark.black4 100%)；light.white #FFFFFF、dark.black4 #F5F5F5 见 ddds src/tokens/colors.ts:24（首页内联版 src/dev/pages/首页.tsx:445 同为 #ffffff→#F5F5F5）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向这一行，取值却不是这一行的颜色，T14 对照表 §3.3）"
+      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）"
     }
   }
 }

@@ -19,7 +19,7 @@
           "angle": 90
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，src/components/疯抢价标签/疯抢价标签.tsx 第 10 行，第二个色标精确对应 color.red.500，源码注释标为「Figma 专属值」）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记"
+      "$description": "阶段 2 任务 5：按代理普查补充（「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485，第二个色标精确对应 color.red.500，标注为 Figma 专属值）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记"
     },
     "badge-width": {
       "$type": "dimension",
@@ -30,7 +30,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标固定宽度 31px（疯抢价标签.tsx 第 32 行 `width: 31`），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸"
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标固定宽度 31px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485），chevron 左尖角设计，31 不在通用尺寸阶梯上（28/30/32 都不精确匹配），登记为组件专属尺寸"
     },
     "badge-text": {
       "$type": "typography",
@@ -46,7 +46,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（疯抢价标签.tsx 第 47-52 行）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式"
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式"
     }
   }
 }

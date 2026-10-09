@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds src/components/标题栏/标题栏.tsx:224（左栏 width: 125）、:253（右栏 width: 125）；同文件 :4 注释「三列布局：左(125px) | 中(flex-1) | 右(125px)」。是该组件专属的结构尺寸，tokens/README 已预留为组件值"
+      "$description": "标题栏三列布局「左(125px) | 中(flex-1) | 右(125px)」的左右栏宽度 125（Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）。是该组件专属的结构尺寸，tokens/README 已预留为组件值"
     },
     "height": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds src/components/标题栏/标题栏.tsx:4 的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸"
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）是设计给定的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸"
     },
     "title-large": {
       "$type": "typography",

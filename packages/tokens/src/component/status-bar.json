@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值"
+      "$description": "状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值"
     },
     "pill-width": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记"
+      "$description": "状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记"
     },
     "pill-height": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里"
+      "$description": "状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里"
     },
     "pill-bg": {
       "$type": "color",
@@ -59,7 +59,7 @@
           "provisional": true
         }
       },
-      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按 ddds「状态栏」原样登记（src/components/状态栏/状态栏.tsx 第 62 行 `letterSpacing: -0.41`）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量"
+      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按「状态栏」原样登记（Figma An7YbG0EWIpL2ha3r1Wd0B 19359:28308）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量"
     }
   }
 }

@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应 DESIGN.md 颜色使用原则的文字层级）"
+        "$description": "文字层级·主要，用于正文/标题等主要文字内容（对应设计规范 颜色使用原则的文字层级）"
       },
       "secondary": {
         "$type": "color",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "文字层级·次要，用于辅助说明文字（对应 DESIGN.md 颜色使用原则的文字层级）"
+        "$description": "文字层级·次要，用于辅助说明文字（对应设计规范 颜色使用原则的文字层级）"
       },
       "tertiary": {
         "$type": "color",
@@ -32,7 +32,7 @@
             "provisional": true
           }
         },
-        "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应 DESIGN.md 颜色使用原则的文字层级）"
+        "$description": "文字层级·辅助，用于弱化的提示/占位文字（对应设计规范 颜色使用原则的文字层级）"
       },
       "disabled": {
         "$type": "color",
@@ -89,7 +89,7 @@
             "provisional": true
           }
         },
-        "$description": "页面级背景色，用于页面最底层背景（对应 DESIGN.md bg-page）"
+        "$description": "页面级背景色，用于页面最底层背景（对应设计规范 bg-page）"
       },
       "card": {
         "$type": "color",
@@ -100,7 +100,7 @@
             "provisional": true
           }
         },
-        "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应 DESIGN.md bg-card）"
+        "$description": "卡片背景色，用于卡片/面板等内容容器背景（对应设计规范 bg-card）"
       },
       "brand": {
         "$type": "color",
@@ -273,7 +273,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库「价格」组件：text-accent-red-primary，价格用红色"
+        "$description": "「价格」组件的价格红（text-accent-red-primary，Figma AJikPirZmrpaP59L6Gqhnn 25708:142915）"
       },
       "member": {
         "$type": "color",
@@ -284,7 +284,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 accentGreen2 注释「会员 (绿卡价)」，会员价用会员绿"
+        "$description": "色板 accentGreen2 标注「会员 (绿卡价)」，会员价用会员绿"
       }
     },
     "status": {
@@ -297,7 +297,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 未定义独立的成功色，沿用品牌绿"
+        "$description": "原色板未定义独立的成功色，沿用品牌绿"
       },
       "warning": {
         "$type": "color",
@@ -308,7 +308,7 @@
             "provisional": true
           }
         },
-        "$description": "DESIGN.md colors.warning"
+        "$description": "设计规范 colors.warning"
       },
       "error": {
         "$type": "color",
@@ -319,7 +319,7 @@
             "provisional": true
           }
         },
-        "$description": "DESIGN.md colors.danger"
+        "$description": "设计规范 colors.danger"
       },
       "info": {
         "$type": "color",
@@ -330,7 +330,7 @@
             "provisional": true
           }
         },
-        "$description": "DESIGN.md colors.info"
+        "$description": "设计规范 colors.info"
       },
       "success-subtle": {
         "$type": "color",
@@ -385,7 +385,7 @@
             "provisional": true
           }
         },
-        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（ddds #FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（ddds #FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「ddds 对比」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API"
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「设计稿对比」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API"
       },
       "error-border": {
         "$type": "color",
@@ -488,7 +488,7 @@
             "provisional": true
           }
         },
-        "$description": "旧仓库 弹窗/半屏面板均为 rgba(0,0,0,0.5)（非阶段方案 §2 建议的 0.6，以 ddds 实际值为准）"
+        "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；非阶段方案 §2 建议的 0.6，以设计取值为准）"
       }
     }
   },
@@ -512,7 +512,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变（`bg-gradient-to-r`，即 90deg，首尾各占 0%/100%）"
+      "$description": "色板 gradient.green02（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648），按钮 Primary 类型渐变（向右，即 90deg，首尾各占 0%/100%）"
     },
     "promo-red": {
       "$type": "gradient",
@@ -533,7 +533,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.red01；ddds 里只导出未被任何组件以渐变形式实际渲染，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%"
+      "$description": "原色板的 gradient.red01（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648）；没有组件以渐变形式实际渲染过它，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%"
     },
     "promo-red-strong": {
       "$type": "gradient",
@@ -554,7 +554,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "promo-orange": {
       "$type": "gradient",
@@ -575,7 +575,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "promo-yellow": {
       "$type": "gradient",
@@ -596,7 +596,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-green-deep": {
       "$type": "gradient",
@@ -617,7 +617,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-green": {
       "$type": "gradient",
@@ -638,7 +638,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     },
     "member-gold": {
       "$type": "gradient",
@@ -659,7 +659,7 @@
           "angle": 90
         }
       },
-      "$description": "旧仓库 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
+      "$description": "色板 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%"
     }
   }
 }

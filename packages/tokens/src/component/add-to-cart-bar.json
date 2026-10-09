@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值"
+      "$description": "加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值"
     },
     "ai-badge-radius": {
       "$type": "dimension",
@@ -25,7 +25,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 加购栏「AI助手」提示条的非对称圆角：右上/左上/右下三个角 7px，左下角是已有的 dimension.2（做出朝向 AI 图标的「对话气泡」尖角），不在通用 dimension 阶梯里"
+      "$description": "加购栏「AI助手」提示条的非对称圆角：右上/左上/右下三个角 7px，左下角是已有的 dimension.2（做出朝向 AI 图标的「对话气泡」尖角），不在通用 dimension 阶梯里"
     }
   }
 }

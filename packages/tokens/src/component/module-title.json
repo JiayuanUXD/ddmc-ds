@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 模块标题今日疯抢容器宽 60px（src/components/模块标题/模块标题.tsx 第 21 行）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量"
+      "$description": "模块标题今日疯抢容器宽 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）。各字形的位置在组件 assets/layers.ts 里，按 P3-R20 用百分比 inset，不登记成逐层设计变量"
     },
     "frenzy-height": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 模块标题今日疯抢容器高 22px（src/components/模块标题/模块标题.tsx 第 21 行）"
+      "$description": "模块标题今日疯抢容器高 22px（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）"
     }
   }
 }

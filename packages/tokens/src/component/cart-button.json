@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:23（sizeMap 常量的 '26px' 档，px 值 26），大尺寸商品卡片（首页推荐、搜索结果）搭配的按钮直径；不在通用 dimension 阶梯里（22/26 都不是既有步长）"
+      "$description": "大尺寸商品卡片（首页推荐、搜索结果）搭配的按钮直径 26（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）；不在通用 dimension 阶梯里（22/26 都不是既有步长）"
     },
     "size-medium": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:24（sizeMap 常量的 '22px' 档，px 值 22），中尺寸商品卡片（分类列表）搭配的按钮直径"
+      "$description": "中尺寸商品卡片（分类列表）搭配的按钮直径 22（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）"
     },
     "size-small": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:25（sizeMap 常量的 '18px' 档，px 值 18），小尺寸/紧凑列表商品卡片搭配的按钮直径；取值与通用 dimension 阶梯的 18 一致，为与 size-large/size-medium 同组维护，这里仍登记为组件值而不是直接引用 dimension.18"
+      "$description": "小尺寸/紧凑列表商品卡片搭配的按钮直径 18（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967）；取值与通用 dimension 阶梯的 18 一致，为与 size-large/size-medium 同组维护，这里仍登记为组件值而不是直接引用 dimension.18"
     },
     "disabled-fill": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:84（BgLayer 的 fill 三元表达式：状态为「默认」时用 accentGreen.primary，否则用 dark.black20），\"不可选中\"状态的灰色实心填充，与 color.neutral.200（旧仓库 dark.black20，#CCCCCC）同值；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值"
+      "$description": "\"不可选中\"状态的灰色实心填充 dark.black20（「默认」状态为 accentGreen.primary，Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967），与 color.neutral.200（色板 dark.black20，#CCCCCC）同值；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值"
     },
     "oos-stroke": {
       "$type": "color",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/购物车按钮/购物车按钮.tsx:19（`const STROKE_OOS = '#DCDCDC' // 缺货加购描边 — Figma 导出值，不在通用色板中`），\"缺货加购\"状态白底外的 0.5px 描边色；旧仓库当时的做法是在组件顶部定义局部常量，新仓库不允许局部常量/硬编码，登记为组件值"
+      "$description": "\"缺货加购\"状态白底外的 0.5px 描边色 #DCDCDC（Figma An7YbG0EWIpL2ha3r1Wd0B 4553:38967），Figma 导出值，不在通用色板中；不允许局部常量/硬编码，登记为组件值"
     }
   }
 }

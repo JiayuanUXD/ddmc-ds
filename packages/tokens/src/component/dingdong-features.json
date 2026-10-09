@@ -15,7 +15,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，src/components/叮咚特色/叮咚特色.tsx 第 32 行）。「叮咚特色」是首页模块，规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。「叮咚特色」是首页模块，规划阶段 4 落地"
     },
     "activity-button-gradient": {
       "$type": "gradient",
@@ -36,7 +36,7 @@
           "angle": 90
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，第 27 行；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按 ddds 原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地"
     },
     "card-gradient": {
       "$type": "gradient",
@@ -57,7 +57,7 @@
           "angle": 180
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，第 59 行）；规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地"
     },
     "tile-label-text": {
       "$type": "typography",
@@ -73,7 +73,7 @@
           "provisional": true
         }
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（ddds「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，src/components/叮咚特色/叮咚特色.tsx 第 67 行）。字族按 ddds 源码字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）"
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。字族按字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）"
     },
     "activity-button-text": {
       "$type": "typography",
@@ -89,7 +89,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），第 39 行）；规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地"
     },
     "logo-width": {
       "$type": "dimension",
@@ -100,7 +100,7 @@
           "provisional": true
         }
       },
-      "$description": "叮咚特色标题 Logo 宽度 175px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行"
+      "$description": "叮咚特色标题 Logo 宽度 175px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "logo-height": {
       "$type": "dimension",
@@ -111,7 +111,7 @@
           "provisional": true
         }
       },
-      "$description": "叮咚特色标题 Logo 高度 26px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 24 行"
+      "$description": "叮咚特色标题 Logo 高度 26px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "activity-button-height": {
       "$type": "dimension",
@@ -122,7 +122,7 @@
           "provisional": true
         }
       },
-      "$description": "活动入口按钮高度 18px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 33 行"
+      "$description": "活动入口按钮高度 18px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "activity-button-radius": {
       "$type": "dimension",
@@ -133,7 +133,7 @@
           "provisional": true
         }
       },
-      "$description": "活动入口按钮圆角 10.22px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 32 行"
+      "$description": "活动入口按钮圆角 10.22px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-width": {
       "$type": "dimension",
@@ -144,7 +144,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴宽度 74px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行"
+      "$description": "功能磁贴宽度 74px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-height": {
       "$type": "dimension",
@@ -155,7 +155,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴高度 85px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 58 行"
+      "$description": "功能磁贴高度 85px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-radius": {
       "$type": "dimension",
@@ -166,7 +166,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴圆角 9px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 60 行"
+      "$description": "功能磁贴圆角 9px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-image-size": {
       "$type": "dimension",
@@ -177,7 +177,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴图片尺寸 50px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行"
+      "$description": "功能磁贴图片尺寸 50px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-image-radius": {
       "$type": "dimension",
@@ -188,7 +188,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴图片圆角 4px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 73 行"
+      "$description": "功能磁贴图片圆角 4px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-label-width": {
       "$type": "dimension",
@@ -199,7 +199,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴文案容器宽度 60px，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 69 行"
+      "$description": "功能磁贴文案容器宽度 60px（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     },
     "tile-text-color": {
       "$type": "color",
@@ -210,7 +210,7 @@
           "provisional": true
         }
       },
-      "$description": "功能磁贴文案颜色 #1A1A1A，来自 ddds src/components/叮咚特色/叮咚特色.tsx 第 67 行"
+      "$description": "功能磁贴文案颜色 #1A1A1A（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）"
     }
   }
 }

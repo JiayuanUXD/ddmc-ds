@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。依据：ddds「按钮」组件按下反馈 `transition-opacity duration-100`（src/components/按钮/按钮.tsx 第 71 行），用于按下态、图标切换等即时反馈。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 100，输出的 CSS 变量因此不是合法的 <time>，拼进 transition 简写会让整条声明失效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
+        "$description": "阶段方案 §4.1 要求补充。依据：按钮按下反馈的透明度过渡 100ms，用于按下态、图标切换等即时反馈。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 100，输出的 CSS 变量因此不是合法的 <time>，拼进 transition 简写会让整条声明失效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       },
       "normal": {
         "$type": "duration",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。依据：ddds 多处过渡取此值——「开关」背景色与滑块位移均为 200ms（src/components/开关/开关.tsx 第 54、69 行）、「金刚位」翻页 200ms（第 144 行）、「二级页」标题栏底色渐变 200ms（page-engine/templates/二级页.tsx 第 46、79 行）；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 200，Switch 组件消费时拼出 `var(--motion-duration-normal)ms`，不是合法的 CSS <time>，过渡因此永远不生效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
+        "$description": "阶段方案 §4.1 要求补充。依据：多处过渡取此值——开关背景色与滑块位移、金刚位翻页、二级页标题栏底色渐变均为 200ms；antd-mobile 的下拉菜单箭头旋转、锚点链接等交互过渡也用 .2s（bundle/style.css），用于大多数状态切换、颜色/背景过渡。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 200，Switch 组件消费时拼出 `var(--motion-duration-normal)ms`，不是合法的 CSS <time>，过渡因此永远不生效；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       },
       "slow": {
         "$type": "duration",
@@ -32,7 +32,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。依据：ddds「半屏面板」遮罩淡入淡出与面板滑入均为 .25s（page-engine/templates/半屏面板.tsx 第 38、45 行）、「一级页」吸顶标题栏淡入 .25s（page-engine/templates/一级页.tsx 第 91 行）；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 250，输出的 CSS 变量因此不是合法的 <time>；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
+        "$description": "阶段方案 §4.1 要求补充。依据：半屏面板遮罩淡入淡出与面板滑入、一级页吸顶标题栏淡入均为 .25s；量级上与 antd-mobile 折叠面板 .3s 一致，用于半屏面板、弹窗等较大幅度的进入/退出动效。fix round 1（P3-R11）核实：$type 原为 number、$value 是不带单位的裸数字 250，输出的 CSS 变量因此不是合法的 <time>；改为 duration 类型，$value 直接是带单位的字符串，Figma 回写（dist/figma）仍导出纯毫秒数，数值不变"
       }
     },
     "easing": {
@@ -45,7 +45,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。fix round 2 核实：ddds 已交付组件里没有专门使用这条曲线的例子（此前引用的第 238、304、354 行出自 src/dev/DevShell.tsx，只是开发调试壳层，不是交付组件，不能作为证据）；antd-mobile 自身的过渡也没有统一用这条曲线——大多数交互（透明度、背景色、margin）不显式指定缓动、走浏览器默认的 ease，只有少数组件（Segmented、DropdownItem 的宽度/位移）通过 --transition-time-function 用另一条曲线 cubic-bezier(.645,.045,.355,1)。这里保留 Material Design 的「标准」缓动曲线作为惯用默认值，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）"
+        "$description": "阶段方案 §4.1 要求补充。fix round 2 核实：已交付组件里没有专门使用这条曲线的例子（此前引用的出处只是开发调试壳层，不是交付组件，不能作为证据）；antd-mobile 自身的过渡也没有统一用这条曲线——大多数交互（透明度、背景色、margin）不显式指定缓动、走浏览器默认的 ease，只有少数组件（Segmented、DropdownItem 的宽度/位移）通过 --transition-time-function 用另一条曲线 cubic-bezier(.645,.045,.355,1)。这里保留 Material Design 的「标准」缓动曲线作为惯用默认值，用于大多数没有明确「进入」或「退出」方向的过渡（如颜色、宽度变化）"
       },
       "decelerate": {
         "$type": "string",
@@ -56,7 +56,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。依据：ddds「半屏面板」滑入使用 `ease-out`（page-engine/templates/半屏面板.tsx 第 45 行）——先快后慢、在终点趋于静止，正是「减速」缓动的语义；取 Material Design 标准减速曲线的通行数值，用于面板/弹窗等元素进入屏幕"
+        "$description": "阶段方案 §4.1 要求补充。依据：半屏面板滑入使用 `ease-out`——先快后慢、在终点趋于静止，正是「减速」缓动的语义；取 Material Design 标准减速曲线的通行数值，用于面板/弹窗等元素进入屏幕"
       },
       "accelerate": {
         "$type": "string",
@@ -67,7 +67,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充。ddds 里没有专门用于「退出」方向的独立缓动取值（半屏面板关闭复用了同一条 ease-out）；取 Material Design 标准加速曲线（与 easing.decelerate 对称，先慢后快），供元素退出屏幕时使用，减少未来实现退出动效时又要新造一条曲线"
+        "$description": "阶段方案 §4.1 要求补充。此前没有专门用于「退出」方向的独立缓动取值（半屏面板关闭复用了同一条 ease-out）；取 Material Design 标准加速曲线（与 easing.decelerate 对称，先慢后快），供元素退出屏幕时使用，减少未来实现退出动效时又要新造一条曲线"
       }
     }
   }

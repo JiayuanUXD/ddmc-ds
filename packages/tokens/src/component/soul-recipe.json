@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」食材标签底色，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「Figma 底 #FFDBB4 / 字 #763900」（ddds 渲染时用近似色 accentOrange.opacity30 顶替，:64），这里按注释里的 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应"
+      "$description": "「灵魂菜谱」食材标签底色：Figma 底 #FFDBB4 / 字 #763900（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），按 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应"
     },
     "chip-label-text": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」食材标签文字色，与 chip-bg 成对，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「字 #763900」（ddds 渲染时用近似色 accentGold.brown1 顶替，:64）；色板无精确对应"
+      "$description": "「灵魂菜谱」食材标签文字色 #763900，与 chip-bg 成对（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应"
     },
     "description-text": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），ddds src/blocks/灵魂菜谱/index.tsx:69 注释原值「Figma 字色 #FFF4CB」（ddds 渲染时用近似色 accentGoldMember.gold4 顶替）；色板无精确对应"
+      "$description": "「灵魂菜谱」引语文字色（叠在封面图上的浅色文字）：Figma 字色 #FFF4CB（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应"
     },
     "image-stroke": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」食材图描边色，ddds src/blocks/灵魂菜谱/index.tsx:58 注释原值「Figma 描边 #FFEAD3」（ddds 渲染时用近似色 accentGold.hover 顶替，:59）；色板无精确对应"
+      "$description": "「灵魂菜谱」食材图描边色：Figma 描边 #FFEAD3（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）；色板无精确对应"
     },
     "cover-text-shadow": {
       "$type": "shadow",
@@ -59,7 +59,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」封面艺术字投影，ddds src/blocks/灵魂菜谱/index.tsx:14 原值 '0 2px 0 rgb(193,69,0)'，装饰性艺术字描边效果，与 4 级中性灰阴影都不同色"
+      "$description": "「灵魂菜谱」封面艺术字投影 0 2px 0 rgb(193,69,0)（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），装饰性艺术字描边效果，与 4 级中性灰阴影都不同色"
     },
     "quote-text-shadow": {
       "$type": "shadow",
@@ -76,7 +76,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」引语文字投影，ddds src/blocks/灵魂菜谱/index.tsx:13 原值 '0 0 4px rgba(0,0,0,0.3)'，用于叠在封面图上的白字保持可读"
+      "$description": "「灵魂菜谱」引语文字投影 0 0 4px rgba(0,0,0,0.3)（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），用于叠在封面图上的白字保持可读"
     },
     "ingredient-bar-gradient": {
       "$type": "gradient",
@@ -97,7 +97,7 @@
           "angle": 80.56
         }
       },
-      "$description": "ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变，ddds src/blocks/灵魂菜谱/index.tsx:12 原值 linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)"
+      "$description": "「灵魂菜谱」封面底部灵魂食材文字条黑色渐变：80.56deg，rgba(0,0,0,0.58) 0.24% → rgba(0,0,0,0.05) 99.6%（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "cover-dim-gradient": {
       "$type": "gradient",
@@ -118,7 +118,7 @@
           "angle": 180
         }
       },
-      "$description": "ddds「灵魂菜谱」封面底部压暗渐变，ddds src/blocks/灵魂菜谱/index.tsx:11 原值 linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)，保证叠在封面图上的白字可读"
+      "$description": "「灵魂菜谱」封面底部压暗渐变：180deg，rgba(0,0,0,0) 50% → rgba(0,0,0,0.3) 100%（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），保证叠在封面图上的白字可读"
     },
     "card-width": {
       "$type": "dimension",
@@ -129,7 +129,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」菜谱卡宽度，ddds src/blocks/灵魂菜谱/index.tsx:45 原值 width: 306"
+      "$description": "「灵魂菜谱」菜谱卡宽度 306（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "cover-height": {
       "$type": "dimension",
@@ -140,7 +140,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」菜谱卡封面高度，ddds src/blocks/灵魂菜谱/index.tsx:46 原值 height: 230"
+      "$description": "「灵魂菜谱」菜谱卡封面高度 230（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "cover-text-top": {
       "$type": "dimension",
@@ -151,7 +151,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」封面艺术字顶偏移，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 top: 98"
+      "$description": "「灵魂菜谱」封面艺术字顶偏移 98（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "play-icon-size": {
       "$type": "dimension",
@@ -162,7 +162,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」视频播放按钮尺寸，ddds src/blocks/灵魂菜谱/index.tsx:54 原值 width: 28.5, height: 28.5"
+      "$description": "「灵魂菜谱」视频播放按钮尺寸 28.5×28.5（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "image-border-width": {
       "$type": "dimension",
@@ -173,7 +173,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」食材图描边宽度，ddds src/blocks/灵魂菜谱/index.tsx:59 原值 border 0.6px solid"
+      "$description": "「灵魂菜谱」食材图描边宽度 0.6px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）"
     },
     "cover-text": {
       "$type": "typography",
@@ -189,7 +189,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds「灵魂菜谱」封面艺术字，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 fontSize: 24, fontWeight: 600（ddds 没写行高，沿用 text.header.24 的 28）。字族原文 \"zihunbudingti, 'PingFang SC', sans-serif\"（:18 注释：Figma 用「字魂布丁体」，无该字体时回退系统字体）：ddds 与本仓库都没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）"
+      "$description": "「灵魂菜谱」封面艺术字：字号 24、字重 600（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149；没有给定行高，沿用 text.header.24 的 28）。Figma 字体为「字魂布丁体」（zihunbudingti），本仓库没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）"
     }
   }
 }

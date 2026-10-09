@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50"
+      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50"
     },
     "delivery-badge-border": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200"
+      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200"
     },
     "delivery-badge-text": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 服务栏配送行蓝色描边标签文字色（accentBlue.hover #33AFFF），精确对应 color.blue.400；与语义层 color.status.info（blue.500）不同色阶，是 ddds 源码里这个标签专用的取值"
+      "$description": "服务栏配送行蓝色描边标签文字色（accentBlue.hover #33AFFF），精确对应 color.blue.400；与语义层 color.status.info（blue.500）不同色阶，是这个标签专用的取值"
     }
   }
 }

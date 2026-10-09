@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "DESIGN.md typography.family-ui"
+        "$description": "设计规范 typography.family-ui"
       },
       "price": {
         "$type": "fontFamily",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "DESIGN.md typography.family-price，后备栈取自组件代码 DDMC_SANS 常量"
+        "$description": "设计规范 typography.family-price，后备栈取自组件代码 DDMC_SANS 常量"
       }
     },
     "size": {
@@ -34,7 +34,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标单位文字 8px，src/blocks/评价区/index.tsx 第 40 行）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「评价区」会员年限角标单位文字 8px，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）"
       },
       "9": {
         "$type": "dimension",
@@ -89,7 +89,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「品控溯源」标题、「首屏信息区」规格标签等多处 13px 文字）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「品控溯源」标题、「首屏信息区」规格标签等多处 13px 文字）"
       },
       "14": {
         "$type": "dimension",
@@ -111,7 +111,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字 15px，src/components/定位/定位.tsx 第 39 行）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字 15px，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）"
       },
       "16": {
         "$type": "dimension",
@@ -212,7 +212,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」会员年限角标文字行高 8px，src/blocks/评价区/index.tsx 第 39-40 行）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「评价区」会员年限角标文字行高 8px，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）"
       },
       "10": {
         "$type": "dimension",
@@ -256,7 +256,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「配料标识」认证文字行高 13px）"
+        "$description": "阶段 2 任务 5：按代理普查补充（「配料标识」认证文字行高 13px）"
       },
       "14": {
         "$type": "dimension",
@@ -456,7 +456,7 @@
             "provisional": true
           }
         },
-        "$description": "阶段 2 任务 5：按代理普查补充（ddds「促销栏」膨胀/TOP 艺术字标签 font-weight: 900）；命名沿用 docs/conventions/naming.md §2.3 字重名称表已定义的 heavy"
+        "$description": "阶段 2 任务 5：按代理普查补充（「促销栏」膨胀/TOP 艺术字标签字重 900）；命名沿用 docs/conventions/naming.md §2.3 字重名称表已定义的 heavy"
       }
     }
   }

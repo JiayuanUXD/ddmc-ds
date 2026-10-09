@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:46（`const size = isLarge ? 8 : 6`），红点类型·大尺寸的直径，不在通用 dimension 阶梯里的组件专属值"
+      "$description": "红点类型·大尺寸的直径 8（小尺寸 6，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），不在通用 dimension 阶梯里的组件专属值"
     },
     "dot-size-small": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:46，红点类型·小尺寸的直径"
+      "$description": "红点类型·小尺寸的直径 6（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）"
     },
     "label-text-large": {
       "$type": "typography",
@@ -36,7 +36,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58（数字类型·大：`fontSize = isLarge ? 11 : 10`、`lineH = isLarge ? '14px' : '12px'`，字重 500=medium）；文字类型（左下直角）·大尺寸用的是同一套字号/字重（第 96-98 行），两种类型共用这一个组件值"
+      "$description": "数字类型·大尺寸：字号 11、行高 14px、字重 500=medium（小尺寸为 10/12，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；文字类型（左下直角）·大尺寸用的是同一套字号/字重，两种类型共用这一个组件值"
     },
     "label-text-small": {
       "$type": "typography",
@@ -47,7 +47,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已删除（2026-10-09）的弃用别名 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·10 逐字段完全相同，原先各自独立登记成两份字面量，改为整份别名指向该语义值，消灭重复定义——以后语义层调整这一档文字样式时，这里自动跟着变，不需要记得同步改两处（$description 里不能写字面量花括号语法，构建脚本的引用解析会把它当成真的别名去解析替换，见本次修复的教训）"
+      "$description": "数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；与已删除（2026-10-09）的弃用别名 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·10 逐字段完全相同，原先各自独立登记成两份字面量，改为整份别名指向该语义值，消灭重复定义——以后语义层调整这一档文字样式时，这里自动跟着变，不需要记得同步改两处（$description 里不能写字面量花括号语法，构建脚本的引用解析会把它当成真的别名去解析替换，见本次修复的教训）"
     },
     "count-padding-x-large": {
       "$type": "dimension",
@@ -58,7 +58,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:59（`const px = isLarge ? 5.5 : 3.5`），数字类型多位数（胶囊形）时的左右内边距，单个数字（正方形）时不加这个内边距"
+      "$description": "数字类型多位数（胶囊形）·大尺寸的左右内边距 5.5（小尺寸 3.5，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），单个数字（正方形）时不加这个内边距"
     },
     "count-padding-x-small": {
       "$type": "dimension",
@@ -69,7 +69,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:59，数字类型·小尺寸多位数时的左右内边距"
+      "$description": "数字类型·小尺寸多位数时的左右内边距 3.5（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）"
     },
     "text-padding-left-large": {
       "$type": "dimension",
@@ -80,7 +80,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:81（`plPx = isLarge ? 3.5 : 2.5`），文字类型（左下直角）·大尺寸的左内边距"
+      "$description": "文字类型（左下直角）·大尺寸的左内边距 3.5（小尺寸 2.5，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）"
     },
     "text-padding-right-large": {
       "$type": "dimension",
@@ -91,7 +91,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:82（`prPx = isLarge ? 5.5 : 4`），文字类型·大尺寸的右内边距；左右不对称（左下直角的视觉重心偏右）"
+      "$description": "文字类型·大尺寸的右内边距 5.5（小尺寸 4，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；左右不对称（左下直角的视觉重心偏右）"
     },
     "text-padding-left-small": {
       "$type": "dimension",
@@ -102,7 +102,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:81，文字类型·小尺寸的左内边距"
+      "$description": "文字类型·小尺寸的左内边距 2.5（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）"
     },
     "text-padding-right-small": {
       "$type": "dimension",
@@ -113,7 +113,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:82，文字类型·小尺寸的右内边距，取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护"
+      "$description": "文字类型·小尺寸的右内边距 4（Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741），取值与通用 dimension 阶梯的 4 一致，按别名登记便于维护"
     }
   }
 }

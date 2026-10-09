@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "服务入口图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:476 width: 40, height: 40"
+      "$description": "服务入口图标容器宽高 40×40，图片按原尺寸居中、不超出容器（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "label-width": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "服务入口文字宽度：ddds src/dev/pages/我的.tsx:482 width: 71"
+      "$description": "服务入口文字宽度 71（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     }
   }
 }

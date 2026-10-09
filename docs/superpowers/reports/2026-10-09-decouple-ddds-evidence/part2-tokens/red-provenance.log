@@ -1,0 +1,2405 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/tokens
+
+ ❯ test/provenance.test.ts (170 tests | 98 failed) 19ms
+     × primary-template.hero-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 2ms
+     × primary-template.hero-mask：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.action-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.action-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.action-icon-opacity：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.action-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.action-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.avatar-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-glow-fade：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-glow-green：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-glow-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-glow-pink：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-glow-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bg-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.bubble-offset：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.member-card-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.notification-badge-offset：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.status-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.status-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-price-unit：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-product-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-tag-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-tag-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcard-title：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.subcards-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.years-number-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-header.years-unit-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-order-belt.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-order-belt.tracking-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-order-belt.tracking-status-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-ad-row.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-ad-row.indicator-track：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-service-grid.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × profile-service-grid.label-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × nav-bar.height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × nav-bar.side-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × notice-bar.action-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × notice-bar.bg-dark：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × notice-bar.close-icon-inverse：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × notice-bar.min-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × notice-bar.text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-line-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-padding-x：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-padding-y：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-radius-round：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.badge-radius-sharp：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.block-bg-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.card-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.indicator-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.indicator-pill-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.indicator-track-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.label-color-small：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.label-color-standard：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.small-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × icon-grid.standard-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.card-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.chip-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.chip-label-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.cover-dim-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.cover-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.cover-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.cover-text-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.cover-text-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.description-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.image-border-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.image-stroke：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.ingredient-bar-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.play-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × soul-recipe.quote-text-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.all-button-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.all-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.bg-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.category-row-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.icon-box-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.icon-size-selected：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.item-gap：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.item-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.item-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.label-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.label-padding-x：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.label-radius：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.label-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.list-padding-left：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.list-padding-right：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-header.list-padding-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sidebar-active-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sidebar-active-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sidebar-row-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sidebar-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sub-tag-bar-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × category-view.sub-tag-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × cart-item-group.image-overlay：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × cart-item-group.image-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × cart-settle-bar.button-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」 0ms
+     × 全部设计变量（不只上面这些组）的描述都不写旧仓库名、不写旧仓库「src/…:行」出处 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 98 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > primary-template.hero-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：首页头图高度：ddds src/dev/pages/首页.tsx:412 height: 290（hero-bg.png 头图，:411-414；遮罩层 :415 同为 290）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > primary-template.hero-mask：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：首页头图遮罩：ddds src/dev/pages/首页.tsx:416 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.action-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员卡「立即开通」按钮底：ddds src/dev/pages/我的.tsx:279 linear-gradient(93deg, rgb(255,236,190) 0%, rgb(241,206,124) 100%): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.action-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「立即开通」文字与箭头色：ddds src/dev/pages/我的.tsx:284 color: '#55331D'（箭头 :286 stroke 同色）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.action-icon-opacity：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：右上设置、通知图标不透明度：ddds src/dev/pages/我的.tsx:230 与 :233 opacity: 0.9: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.action-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：右上设置、通知图标宽高：ddds src/dev/pages/我的.tsx:230 与 :233 width: 22, height: 22: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.action-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「立即开通」字号字重：ddds src/dev/pages/我的.tsx:284 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.avatar-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：头像宽高：ddds src/dev/pages/我的.tsx:205 width: 48, height: 48（昵称/账号列同高 :213 height: 48）；size.avatar.md 是 44，不能复用: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-glow-fade：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：右上光晕 60% 处的终点色（透明白）：ddds src/dev/pages/我的.tsx:186 rgba(255,255,255,0) 60%；左上光晕的终点是不透明白（:187 rgba(255,255,255,1)，用 color.bg.card）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-glow-green：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：顶栏左上角光晕起点色：ddds src/dev/pages/我的.tsx:187 rgba(225,252,236,1) 0%（at 0% 0%）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-glow-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：顶栏两层径向渐变的椭圆高：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-glow-pink：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：顶栏右上角光晕起点色：ddds src/dev/pages/我的.tsx:186 rgba(255,228,233,1) 0%（at 100% 0%）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-glow-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：顶栏两层径向渐变的椭圆宽：ddds src/dev/pages/我的.tsx:186-187 radial-gradient(ellipse 300px 220px …): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bg-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：顶栏径向渐变背景层高度：ddds src/dev/pages/我的.tsx:183 height: 290（覆盖状态栏、头像行与会员卡上部）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.bubble-offset：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「送20元无门槛券」气泡相对会员卡上沿的偏移：ddds src/dev/pages/我的.tsx:251 top: -13（楼层取负值）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.member-card-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员卡主体高度：ddds src/dev/pages/我的.tsx:261 height: 180: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.notification-badge-offset：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：通知角标相对铃铛容器的右侧偏移：ddds src/dev/pages/我的.tsx:235 right: -7（楼层取负值）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.status-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员卡「已过期3天，累计已省¥8000.09」文字色：ddds src/dev/pages/我的.tsx:274 color: '#FFE3A0': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.status-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员卡「已过期3天，累计已省¥8000.09」字号字重：ddds src/dev/pages/我的.tsx:274 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：ddds src/dev/pages/我的.tsx:300 与 :340 linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%), #fff: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-price-unit：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：子卡价格里的「折」「满」「减」：ddds src/dev/pages/我的.tsx:319、:328、:330 fontSize: 13（常规字重）；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-product-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：子卡商品图宽高：ddds src/dev/pages/我的.tsx:314 与 :346 width: 60, height: 60: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-tag-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「低价爆品」标签底色：ddds src/dev/pages/我的.tsx:306 background: '#FFF4CB': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-tag-color：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「低价爆品」标签文字色：ddds src/dev/pages/我的.tsx:307 color: '#955931': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcard-title：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「绿卡会员日」「免费领菜」「免配送费」子卡标题：ddds src/dev/pages/我的.tsx:305、:345、:364 fontSize: 14, fontWeight: 600；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.subcards-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：三张子卡容器相对会员卡上沿的位置：ddds src/dev/pages/我的.tsx:294 top: 49: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.years-number-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员年限角标数字「18」：ddds src/dev/pages/我的.tsx:130-131 DdmcSans、fontWeight 700、fontSize 11；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-header.years-unit-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：会员年限角标单位「年」：ddds src/dev/pages/我的.tsx:130、:132 DdmcSans、fontWeight 700、fontSize 10；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-order-belt.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：订单入口图标容器宽高（触控区，图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:413 width: 40, height: 40: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-order-belt.tracking-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：订单跟踪卡底色：ddds src/dev/pages/我的.tsx:434 background: '#fafafc': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-order-belt.tracking-status-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：订单跟踪卡「分拣中」：ddds src/dev/pages/我的.tsx:438 fontSize: 12, fontWeight: 500, lineHeight: '14px': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-ad-row.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：广告位图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:452 width: 40, height: 40: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-ad-row.indicator-track：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：导航点右半（未选中段）颜色：ddds src/dev/pages/我的.tsx:464 background: '#E8F9EE': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-service-grid.icon-box-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：服务入口图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:476 width: 40, height: 40: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > profile-service-grid.label-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：服务入口文字宽度：ddds src/dev/pages/我的.tsx:482 width: 71: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > nav-bar.height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds src/components/标题栏/标题栏.tsx:4 的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > nav-bar.side-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds src/components/标题栏/标题栏.tsx:224（左栏 width: 125）、:253（右栏 width: 125）；同文件 :4 注释「三列布局：左(125px) | 中(flex-1) | 右(125px)」。是该组件专属的结构尺寸，tokens/README 已预留为组件值: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > notice-bar.action-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx:75 className 含 font-medium，src/components/NoticeBar/NoticeBar.tsx:78 行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。接手 T13：出处改写成 src/…:行 格式（取值不变）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > notice-bar.bg-dark：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 3 任务 9：ddds「NoticeBar」DARK_BG = '#3C3C3C'（src/components/NoticeBar/NoticeBar.tsx:6，类型=一般/倒计时 的底色；本任务只落地一般/重要/绿卡三种类型，见 task-9-brief.md）。色板/语义值里没有精确对应的深灰（最接近的 color.neutral.700=#4D4D4D 差异明显），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > notice-bar.close-icon-inverse：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 3 任务 9：ddds「NoticeBar」深色底（类型=一般）关闭图标颜色 rgba(255,255,255,.6)（src/components/NoticeBar/NoticeBar.tsx:96，isDark 为真时的取值，isDark 为假时取 #B3B3B3）。色板白色透明度阶梯只有 a93/a65/a35/a10/a02（packages/tokens/src/primitive/color.json），没有精确对应的 60%，登记为组件值；浅色底分支 #B3B3B3 精确等于 color.text.disabled，直接复用语义值，不重复登记。接手 T13：出处改写成 src/…:行 格式（取值不变）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > notice-bar.min-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 3 任务 9：ddds「NoticeBar」整条最小高度 40px（src/components/NoticeBar/NoticeBar.tsx:36 `minHeight: 40`），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。接手 T13：出处改写成 src/…:行 格式（取值不变）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > notice-bar.text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx:61）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。接手 T13：出处改写成 src/…:行 格式（取值不变）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位图标右上角红色角标底色，ddds src/components/金刚位/金刚位.tsx:55 原值 '#FF3133': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-line-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位角标文字行高，ddds src/components/金刚位/金刚位.tsx:69 原值 lineHeight '10px': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-padding-x：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位角标水平内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的左右 3px: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-padding-y：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位角标垂直内边距，ddds src/components/金刚位/金刚位.tsx:59 原值 padding '2.5px 3px' 的上下 2.5px: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-radius-round：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位角标左上/右上/右下圆角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 7.5px: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.badge-radius-sharp：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位角标左下角，ddds src/components/金刚位/金刚位.tsx:57 原值 borderRadius '7.5px 7.5px 7.5px 2px' 的 2px: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.block-bg-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「金刚位区」楼层背景渐变，ddds src/blocks/金刚位区/index.tsx:24 原值 linear-gradient(180deg, light.white 0%, dark.black4 100%)；light.white #FFFFFF、dark.black4 #F5F5F5 见 ddds src/tokens/colors.ts:24（首页内联版 src/dev/pages/首页.tsx:445 同为 #ffffff→#F5F5F5）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向这一行，取值却不是这一行的颜色，T14 对照表 §3.3）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.card-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「金刚位」宫格卡片背景，ddds src/components/金刚位/金刚位.tsx:175 原值 'rgba(255,255,255,0.97)': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.indicator-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位分页指示器高度，ddds src/components/金刚位/金刚位.tsx:124 原值 height 5: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.indicator-pill-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位分页指示器滑块宽度，ddds src/components/金刚位/金刚位.tsx:111 原值 pillWidth = 12.5: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.indicator-track-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位分页指示器轨道宽度，ddds src/components/金刚位/金刚位.tsx:110 原值 trackWidth = 22: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.label-color-small：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位小图标（38）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #333333（:22 注释「第三行小图标用 Dark/Primary #333」）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.label-color-standard：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位标准图标（48）文字颜色，ddds src/components/金刚位/金刚位.tsx:23 原值 size === 38 ? '#333333' : '#4D4D4D' 的 #4D4D4D（:22 注释「标准行用 Dark/2 #4D4D4D」）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.small-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位小图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 38: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > icon-grid.standard-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：金刚位标准图标尺寸，ddds src/blocks/金刚位区/index.tsx:28 原值 iconSize: i.小图标 ? 38 : 48 的 48（组件缺省值同为 48，src/components/金刚位/金刚位.tsx:20）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.card-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」菜谱卡宽度，ddds src/blocks/灵魂菜谱/index.tsx:45 原值 width: 306: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.chip-bg：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」食材标签底色，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「Figma 底 #FFDBB4 / 字 #763900」（ddds 渲染时用近似色 accentOrange.opacity30 顶替，:64），这里按注释里的 Figma 精确值登记；是卡片本身的 UI 底色，不是封面图的画面颜色，色板无精确对应: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.chip-label-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」食材标签文字色，与 chip-bg 成对，ddds src/blocks/灵魂菜谱/index.tsx:63 注释原值「字 #763900」（ddds 渲染时用近似色 accentGold.brown1 顶替，:64）；色板无精确对应: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.cover-dim-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」封面底部压暗渐变，ddds src/blocks/灵魂菜谱/index.tsx:11 原值 linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)，保证叠在封面图上的白字可读: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.cover-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」菜谱卡封面高度，ddds src/blocks/灵魂菜谱/index.tsx:46 原值 height: 230: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.cover-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」封面艺术字，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 fontSize: 24, fontWeight: 600（ddds 没写行高，沿用 text.header.24 的 28）。字族原文 "zihunbudingti, 'PingFang SC', sans-serif"（:18 注释：Figma 用「字魂布丁体」，无该字体时回退系统字体）：ddds 与本仓库都没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.cover-text-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」封面艺术字投影，ddds src/blocks/灵魂菜谱/index.tsx:14 原值 '0 2px 0 rgb(193,69,0)'，装饰性艺术字描边效果，与 4 级中性灰阴影都不同色: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.cover-text-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」封面艺术字顶偏移，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 top: 98: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.description-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」引语文字色（叠在封面图上的浅色文字），ddds src/blocks/灵魂菜谱/index.tsx:69 注释原值「Figma 字色 #FFF4CB」（ddds 渲染时用近似色 accentGoldMember.gold4 顶替）；色板无精确对应: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.image-border-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」食材图描边宽度，ddds src/blocks/灵魂菜谱/index.tsx:59 原值 border 0.6px solid: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.image-stroke：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」食材图描边色，ddds src/blocks/灵魂菜谱/index.tsx:58 注释原值「Figma 描边 #FFEAD3」（ddds 渲染时用近似色 accentGold.hover 顶替，:59）；色板无精确对应: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.ingredient-bar-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变，ddds src/blocks/灵魂菜谱/index.tsx:12 原值 linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.play-icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」视频播放按钮尺寸，ddds src/blocks/灵魂菜谱/index.tsx:54 原值 width: 28.5, height: 28.5: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > soul-recipe.quote-text-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：ddds「灵魂菜谱」引语文字投影，ddds src/blocks/灵魂菜谱/index.tsx:13 原值 '0 0 4px rgba(0,0,0,0.3)'，用于叠在封面图上的白字保持可读: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.all-button-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：右侧固定「全部」按钮宽度，高度撑满 70 行高，ddds src/dev/pages/分类页.tsx:336 原值 height: 70, width: 33: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.all-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：右侧「全部」按钮文字，ddds src/dev/pages/分类页.tsx:348 原值 fontSize: 12, lineHeight: '14px', fontWeight: 500（颜色 #00B740 用 color.brand.default）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.bg-gradient：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：分类页顶部背景淡色渐变，ddds src/dev/pages/分类页.tsx:250 原值 linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.category-row-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：分类页一级分类横向滚动区域高度，ddds src/dev/pages/分类页.tsx:274 原值 height: 70: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.icon-box-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类图标容器固定高度，图标底部对齐，ddds src/dev/pages/分类页.tsx:300 原值 width: 61, height: 45: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.icon-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类未选中态图标尺寸，ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 39: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.icon-size-selected：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类选中态图标尺寸（撑满 45 的图标容器），ddds src/dev/pages/分类页.tsx:307 原值 width: isSelected ? 45 : 39 的 45: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.item-gap：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类图标与文字标签间距，ddds src/dev/pages/分类页.tsx:294 原值 gap: 4: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.item-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类项固定高度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 67: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.item-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类项固定宽度，ddds src/dev/pages/分类页.tsx:291 原值 width: 61, height: 67 的 61: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.label-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类文字标签容器固定高度，ddds src/dev/pages/分类页.tsx:317 原值 height: 16: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.label-padding-x：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类文字标签左右内边距，ddds src/dev/pages/分类页.tsx:319 原值 padding: '0 4px': expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.label-radius：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类文字标签圆角，ddds src/dev/pages/分类页.tsx:319 原值 borderRadius: 30: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.label-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类名称文字，ddds src/dev/pages/分类页.tsx:323 原值 fontSize: 11, fontWeight: 500, lineHeight: '14px'；没有 11/14/500 的基础文字样式（text.standard.11 是 400）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.list-padding-left：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类横向滚动区左内边距，ddds src/dev/pages/分类页.tsx:280 原值 paddingLeft: 7: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[86/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.list-padding-right：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类横向滚动区右内边距（为右侧「全部」按钮留位），ddds src/dev/pages/分类页.tsx:280 原值 paddingRight: 44: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[87/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-header.list-padding-top：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：一级分类横向滚动区上内边距，ddds src/dev/pages/分类页.tsx:281 原值 paddingTop: 3: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[88/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sidebar-active-shadow：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：二级分类选中行的淡阴影，ddds src/dev/pages/分类页.tsx:382 原值 boxShadow: isSel ? '-1px 5px 14px -14px rgba(0,0,0,0.38)' : 'none'（扩展 -14 抵掉模糊，几乎只在行下沿留一道很淡的影子；未选中行无阴影）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[89/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sidebar-active-text：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：二级分类选中行文字，ddds src/dev/pages/分类页.tsx:394-397 原值 fontSize: 12, lineHeight: '14px', fontWeight: isSel ? 500 : 400 的 500（未选中用 text.standard.12）；没有 12/14/500 的基础文字样式: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[90/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sidebar-row-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：二级分类每行高度，ddds src/dev/pages/分类页.tsx:378 原值 height: 48: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[91/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sidebar-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：二级分类侧栏宽度，ddds src/dev/pages/分类页.tsx:368 原值 width: 85（ui Tabs 竖排的 tabs.vertical-rail-width 是 124，侧栏因此在楼层里自己实现）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[92/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sub-tag-bar-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：三级标签栏高度，ddds src/dev/pages/分类页.tsx:416 原值 height: 40: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[93/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > category-view.sub-tag-height：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：三级标签高度，ddds src/dev/pages/分类页.tsx:431 原值 height: 22: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[94/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > cart-item-group.image-overlay：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：购物车商品图上叠的正片叠底色，ddds src/dev/pages/购物车.tsx:178 原值 background: '#f8f8f8', mixBlendMode: 'multiply'（底下是白底 :176）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[95/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > cart-item-group.image-size：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：购物车商品行商品图尺寸，ddds src/dev/pages/购物车.tsx:175 原值 width: 75, height: 75（失效商品图同为 75，:242）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[96/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > cart-settle-bar.button-width：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…）」之一；不写旧仓库名与旧仓库「src/…:行」
+AssertionError: 描述：「去结算」按钮宽度，ddds src/dev/pages/购物车.tsx:535 原值 width: 105（渐变用 gradient.promo-red，原值 linear-gradient(to right, #ff5758, #ef3d3e)，ΔE2000 0）: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/provenance.test.ts:38:85
+     36|       it(`${entry.path}：描述是 Figma 节点（文件 key + 节点 id）、由已有变量推导或「无出处（…治理项…
+     37|         const d = entry.description ?? ''
+     38|         expect(FIGMA_NODE.test(d) || DERIVED.test(d) || UNKNOWN.test(d…
+       |                                                                                     ^
+     39|         expect(LEGACY_LINE.test(d), `仍是旧仓库「src/…:行」出处：${d}`).toBe(fals…
+     40|         expect(LEGACY_NAME.test(d), `仍提到旧仓库名：${d}`).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[97/98]⎯
+
+ FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10；2026-10-09 起不接受旧仓库出处） > 全部设计变量（不只上面这些组）的描述都不写旧仓库名、不写旧仓库「src/…:行」出处
+AssertionError: expected [ …(430) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "add-to-cart-bar.ai-badge-radius",
++   "add-to-cart-bar.ai-badge-text",
++   "badge.count-padding-x-large",
++   "badge.count-padding-x-small",
++   "badge.dot-size-large",
++   "badge.dot-size-small",
++   "badge.label-text-large",
++   "badge.label-text-small",
++   "badge.text-padding-left-large",
++   "badge.text-padding-left-small",
++   "badge.text-padding-right-large",
++   "badge.text-padding-right-small",
++   "button.label-md",
++   "cart-button.disabled-fill",
++   "cart-button.oos-stroke",
++   "cart-button.size-large",
++   "cart-button.size-medium",
++   "cart-button.size-small",
++   "cart-item-group.image-overlay",
++   "cart-item-group.image-size",
++   "cart-settle-bar.button-width",
++   "category-header.all-button-width",
++   "category-header.all-text",
++   "category-header.bg-gradient",
++   "category-header.category-row-height",
++   "category-header.icon-box-height",
++   "category-header.icon-size",
++   "category-header.icon-size-selected",
++   "category-header.item-gap",
++   "category-header.item-height",
++   "category-header.item-width",
++   "category-header.label-height",
++   "category-header.label-padding-x",
++   "category-header.label-radius",
++   "category-header.label-text",
++   "category-header.list-padding-left",
++   "category-header.list-padding-right",
++   "category-header.list-padding-top",
++   "category-view.sidebar-active-shadow",
++   "category-view.sidebar-active-text",
++   "category-view.sidebar-row-height",
++   "category-view.sidebar-width",
++   "category-view.sub-tag-bar-height",
++   "category-view.sub-tag-height",
++   "cell.avatar-placeholder-bg",
++   "color.overlay.mask",
++   "color.status.error-subtle",
++   "color.status.success",
++   "color.yellow.400-a10",
++   "color.yellow.50",
++   "coupon-card.amount-width",
++   "coupon-card.button-text",
++   "coupon-card.content-min-height",
++   "coupon-card.content-padding-right-with-button",
++   "coupon-card.cta-bg",
++   "coupon-card.divider",
++   "coupon-card.expand-arrow-height",
++   "coupon-card.expand-arrow-left",
++   "coupon-card.expand-arrow-width",
++   "coupon-card.expand-bg",
++   "coupon-card.expand-height",
++   "coupon-card.hint-text",
++   "coupon-card.member-accent",
++   "coupon-card.member-bg",
++   "coupon-card.member-border",
++   "coupon-card.member-button-bg",
++   "coupon-card.member-divider",
++   "coupon-card.panel-min-height",
++   "coupon-card.regular-bg",
++   "coupon-card.regular-border",
++   "coupon-card.stamp-color",
++   "coupon-card.stamp-rotation",
++   "coupon-card.stamp-size",
++   "dialog.action-row-height",
++   "dialog.button-text",
++   "dialog.button-text-strong",
++   "dialog.description-max-height",
++   "dialog.description-strong",
++   "dialog.width",
++   "dimension.34",
++   "dingdong-features.activity-button-gradient",
++   "dingdong-features.activity-button-height",
++   "dingdong-features.activity-button-radius",
++   "dingdong-features.activity-button-shadow",
++   "dingdong-features.activity-button-text",
++   "dingdong-features.card-gradient",
++   "dingdong-features.logo-height",
++   "dingdong-features.logo-width",
++   "dingdong-features.tile-height",
++   "dingdong-features.tile-image-radius",
++   "dingdong-features.tile-image-size",
++   "dingdong-features.tile-label-text",
++   "dingdong-features.tile-label-width",
++   "dingdong-features.tile-radius",
++   "dingdong-features.tile-text-color",
++   "dingdong-features.tile-width",
++   "divider-title.diamond-radius",
++   "divider-title.diamond-size",
++   "divider-title.diamond-text-gap-left",
++   "divider-title.diamond-text-gap-right",
++   "divider-title.diamond-top",
++   "divider-title.height",
++   "divider-title.line-diamond-gap-left",
++   "divider-title.line-diamond-gap-right",
++   "divider-title.line-thickness",
++   "divider-title.line-top",
++   "divider-title.title-text",
++   "faq.answer-tag-padding-y",
++   "faq.card-bg",
++   "faq.question-tag-bg",
++   "font.line-height.13",
++   "font.line-height.8",
++   "font.size.13",
++   "font.size.15",
++   "font.size.8",
++   "font.weight.heavy",
++   "frenzy-price-tag.badge-gradient",
++   "frenzy-price-tag.badge-text",
++   "frenzy-price-tag.badge-width",
++   "gradient.promo-red",
++   "home-hero-info.spec-chip-text",
++   "home-indicator.bar-width",
++   "icon-grid.badge-bg",
++   "icon-grid.badge-line-height",
++   "icon-grid.badge-padding-x",
++   "icon-grid.badge-padding-y",
++   "icon-grid.badge-radius-round",
++   "icon-grid.badge-radius-sharp",
++   "icon-grid.block-bg-gradient",
++   "icon-grid.card-bg",
++   "icon-grid.indicator-height",
++   "icon-grid.indicator-pill-width",
++   "icon-grid.indicator-track-width",
++   "icon-grid.label-color-small",
++   "icon-grid.label-color-standard",
++   "icon-grid.small-icon-size",
++   "icon-grid.standard-icon-size",
++   "ingredient-badge.bg-height",
++   "ingredient-badge.bg-offset-left",
++   "ingredient-badge.content-padding-left",
++   "ingredient-badge.height",
++   "ingredient-badge.shield-height",
++   "ingredient-badge.shield-width",
++   "ingredient-nutrition.card-bg",
++   "ingredient-nutrition.first-col-border-width",
++   "ingredient-nutrition.right-fade-gradient",
++   "ingredient-nutrition.switcher-active-radius",
++   "ingredient-nutrition.switcher-bg",
++   "ingredient-nutrition.switcher-radius",
++   "ingredient-nutrition.table-fade-width",
++   "ingredient-nutrition.table-first-col-padding-right",
++   "ingredient-nutrition.title-text",
++   "keyboard.backdrop-blur",
++   "keyboard.bg",
++   "keyboard.emoji-row-padding-top",
++   "keyboard.fn-key-wide-width",
++   "keyboard.fn-label-long",
++   "keyboard.fn-label-short",
++   "keyboard.key-radius",
++   "keyboard.key-secondary-bg",
++   "keyboard.key-shadow",
++   "keyboard.key-text",
++   "keyboard.letter-lower",
++   "keyboard.letter-upper",
++   "layout.safe-area.bottom",
++   "layout.safe-area.top",
++   "layout.screen.width",
++   "location-bar.address-text",
++   "location-bar.badge-text",
++   "location-bar.site-text",
++   "location-bar.station-badge-bg",
++   "location-bar.welfare-stamp-text",
++   "member-badge.icon-gap",
++   "member-badge.number-text",
++   "menu.arrow-height",
++   "menu.arrow-right",
++   "menu.arrow-width",
++   "menu.bg",
++   "menu.divider",
++   "menu.max-width",
++   "mind-belt.height",
++   "module-title.frenzy-height",
++   "module-title.frenzy-width",
++   "motion.duration.fast",
++   "motion.duration.normal",
++   "motion.duration.slow",
++   "motion.easing.accelerate",
++   "motion.easing.decelerate",
++   "motion.easing.standard",
++   "nav-bar.height",
++   "nav-bar.side-width",
++   "notice-bar.action-text",
++   "notice-bar.bg-dark",
++   "notice-bar.close-icon-inverse",
++   "notice-bar.min-height",
++   "notice-bar.text",
++   "notification.bg-default",
++   "notification.blur",
++   "notification.tag-bg",
++   "notification.tag-bg-important",
++   "opacity.mask",
++   "opacity.pressed",
++   "price-estimate.border",
++   "price-estimate.header-bg",
++   "price-text-tag.label-text",
++   "primary-template.hero-height",
++   "primary-template.hero-mask",
++   "product-card.discount-tag-char-width",
++   "product-card.discount-tag-left-padding-x",
++   "product-card.frenzy-price-gradient",
++   "product-card.frenzy-tag-image-height",
++   "product-card.frenzy-tag-image-width",
++   "product-card.frenzy-tag-padding-x",
++   "product-card.frenzy-tag-radius",
++   "product-card.green-card-leaf-height",
++   "product-card.green-card-leaf-width",
++   "product-card.green-cashback-border",
++   "product-card.green-cashback-gradient",
++   "product-card.green-cashback-text",
++   "product-card.image-badge-gradient-green",
++   "product-card.new-user-content-height",
++   "product-card.new-user-image-size",
++   "product-card.order-count-text",
++   "product-card.out-of-stock-dark-bg",
++   "product-card.out-of-stock-mask",
++   "product-card.out-of-stock-overlay-bg",
++   "product-card.rank-badge-char-text",
++   "product-card.rank-banner-bg",
++   "product-card.rank-tag-bg",
++   "product-card.rank-tag-text",
++   "product-card.rank-top-width",
++   "product-card.single-col-image-size",
++   "product-card.swimlane-image-size",
++   "product-card.tag-blue-bg",
++   "product-card.tag-blue-border",
++   "product-card.tag-blue-text",
++   "product-card.tag-orange-bg",
++   "product-card.tag-orange-border",
++   "product-card.tag-orange-text",
++   "product-card.three-col-min-height",
++   "product-card.three-col-width",
++   "product-gallery.fade-height",
++   "product-gallery.pill-bg",
++   "product-gallery.pill-selected-bg",
++   "product-gallery.scrim-bottom",
++   "product-gallery.scrim-top",
++   "product-image-tag.bg-pink",
++   "product-image-tag.bg-yellow",
++   "product-image-tag.text",
++   "product-info-list.header-padding-bottom",
++   "product-info-list.label-line-height",
++   "product-info-list.label-width",
++   "product-info-list.row-padding-bottom-with-border",
++   "product-info-list.row-padding-y",
++   "product-info-list.title-line-height",
++   "product-main-image.dim-gradient-top",
++   "product-summary.attribute-lane-height",
++   "product-summary.attribute-value-text",
++   "product-summary.lane-fade-width",
++   "product-summary.sincerity-card-text",
++   "product-summary.spec-avatar-size",
++   "product-summary.spec-pill-height",
++   "profile-ad-row.icon-box-size",
++   "profile-ad-row.indicator-track",
++   "profile-header.action-bg",
++   "profile-header.action-color",
++   "profile-header.action-icon-opacity",
++   "profile-header.action-icon-size",
++   "profile-header.action-text",
++   "profile-header.avatar-size",
++   "profile-header.bg-glow-fade",
++   "profile-header.bg-glow-green",
++   "profile-header.bg-glow-height",
++   "profile-header.bg-glow-pink",
++   "profile-header.bg-glow-width",
++   "profile-header.bg-height",
++   "profile-header.bubble-offset",
++   "profile-header.member-card-height",
++   "profile-header.notification-badge-offset",
++   "profile-header.status-color",
++   "profile-header.status-text",
++   "profile-header.subcard-bg",
++   "profile-header.subcard-price-unit",
++   "profile-header.subcard-product-size",
++   "profile-header.subcard-tag-bg",
++   "profile-header.subcard-tag-color",
++   "profile-header.subcard-title",
++   "profile-header.subcards-top",
++   "profile-header.years-number-text",
++   "profile-header.years-unit-text",
++   "profile-order-belt.icon-box-size",
++   "profile-order-belt.tracking-bg",
++   "profile-order-belt.tracking-status-text",
++   "profile-service-grid.icon-box-size",
++   "profile-service-grid.label-width",
++   "promo-activities.item-text",
++   "promo-bar.discount-bg",
++   "promo-bar.gold-chip-bg",
++   "promo-bar.gold-chip-border",
++   "promo-bar.gold-chip-text",
++   "promo-bar.red-chip-bg",
++   "promo-bar.red-chip-border",
++   "promo-bar.surge-bg",
++   "promo-bar.surge-border",
++   "promo-bar.surge-text",
++   "promo-bar.top-tag-bg",
++   "promo-bar.top-tag-text",
++   "quality-traceability.card-bg-gradient-1",
++   "quality-traceability.card-border-color",
++   "quality-traceability.shield-height",
++   "quality-traceability.shield-width",
++   "quality-traceability.timeline-dot-color",
++   "quality-traceability.timeline-dot-size",
++   "quality-traceability.timeline-line-height",
++   "quality-traceability.timeline-line-opacity",
++   "quality-traceability.title-gradient-overlay",
++   "quality-traceability.title-text",
++   "quantity-control.button-size",
++   "quantity-control.disabled-fill",
++   "quantity-control.width",
++   "review-area.green-tag-bg",
++   "review-area.orange-tag-bg",
++   "review-area.orange-tag-text",
++   "review-area.rate-label-text",
++   "review-area.rate-value-text",
++   "review-area.review-card-fade-gradient",
++   "review-area.star-empty-opacity",
++   "review-area.star-gap",
++   "search-bar.btn-bg",
++   "search-bar.btn-height",
++   "search-bar.btn-radius",
++   "search-bar.btn-width",
++   "search-bar.divider-bg",
++   "search-bar.divider-height",
++   "search-bar.input-height",
++   "select-button.disabled-fill",
++   "select-button.disabled-stroke",
++   "select-button.gold-fill",
++   "select-button.gold-unselected-fill",
++   "select-button.unselected-stroke",
++   "service-bar.delivery-badge-bg",
++   "service-bar.delivery-badge-border",
++   "service-bar.delivery-badge-text",
++   "size.avatar.md",
++   "size.thumbnail.md",
++   "size.touch.min",
++   "soul-recipe.card-width",
++   "soul-recipe.chip-bg",
++   "soul-recipe.chip-label-text",
++   "soul-recipe.cover-dim-gradient",
++   "soul-recipe.cover-height",
++   "soul-recipe.cover-text",
++   "soul-recipe.cover-text-shadow",
++   "soul-recipe.cover-text-top",
++   "soul-recipe.description-text",
++   "soul-recipe.image-border-width",
++   "soul-recipe.image-stroke",
++   "soul-recipe.ingredient-bar-gradient",
++   "soul-recipe.play-icon-size",
++   "soul-recipe.quote-text-shadow",
++   "space.34",
++   "status-bar.height",
++   "status-bar.pill-height",
++   "status-bar.pill-width",
++   "status-bar.time-text",
++   "stepper.box-bg",
++   "stepper.cell-border",
++   "stepper.cell-height-small",
++   "stepper.count-box-height-large",
++   "stepper.count-box-width-large",
++   "swiper.indicator-active-dot-color",
++   "swiper.indicator-dot-color",
++   "swiper.indicator-dot-radius",
++   "swiper.indicator-dot-size",
++   "swiper.indicator-dot-spacing",
++   "switch.thumb-shadow",
++   "switch.track-off",
++   "switch.width-large",
++   "switch.width-medium",
++   "tab-bar.ai-circle-size",
++   "tabs.padding-x-two-col",
++   "tabs.vertical-inactive-bg",
++   "tabs.vertical-rail-width",
++   "tabs.vertical-row-height",
++   "tag.bg-blue-subtle",
++   "tag.bg-red-subtle",
++   "text.price.14-tight",
++   "text.standard.12-tight",
++   "title-tag.color.baby",
++   "title-tag.color.brand-darkred",
++   "title-tag.color.frenzy",
++   "title-tag.color.select",
++   "title-tag.color.trend",
++   "title-tag.gradient.new",
++   "title-tag.text-lg",
++   "title-tag.text-sm",
++   "toast.bg",
++   "toast.blur",
++   "toast.max-width",
++   "toast.min-width",
++   "toast.padding",
++   "toast.radius",
++   "toast.text",
++   "today-frenzy.brand-text-color",
++   "today-frenzy.countdown-digit-bg",
++   "today-frenzy.countdown-digit-height",
++   "today-frenzy.countdown-digit-radius",
++   "today-frenzy.countdown-digit-width",
++   "today-frenzy.flip-btn-height",
++   "today-frenzy.flip-btn-width",
++   "today-frenzy.flip-card-image-height",
++   "today-frenzy.flip-card-image-width",
++   "today-frenzy.flip-card-width",
++   "today-frenzy.item-brand-height",
++   "today-frenzy.item-image-size",
++   "today-frenzy.item-image-size-with-brand",
++   "today-frenzy.module-bg-base",
++   "today-frenzy.module-bg-fade",
++   "today-frenzy.original-price-text",
++   "today-frenzy.separator-color",
++   "today-frenzy.subtitle-text-color",
++   "viewer.screen-width-375",
++   "z.base",
++   "z.dialog",
++   "z.dropdown",
++   "z.image-viewer",
++   "z.overlay",
++   "z.sheet",
++   "z.sticky",
++   "z.toast",
++ ]
+
+ ❯ test/provenance.test.ts:47:23
+     45|   it('全部设计变量（不只上面这些组）的描述都不写旧仓库名、不写旧仓库「src/…:行」出处', () => {
+     46|     const offenders = tokens.filter((t) => LEGACY_NAME.test(t.descript…
+     47|     expect(offenders).toEqual([])
+       |                       ^
+     48|   })
+     49| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[98/98]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  98 failed | 72 passed (170)
+   Start at  14:55:47
+   Duration  237ms (transform 20ms, setup 0ms, import 56ms, tests 19ms, environment 0ms)
+
+exit=1

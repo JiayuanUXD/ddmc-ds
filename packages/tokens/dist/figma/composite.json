@@ -8,7 +8,7 @@
         "lineHeight": "{font.line-height.10}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+      "$description": "加购栏 AI 入口右上角「AI助手」提示条文字：9px/10px、字重 medium；语义层 text.standard.9 是同尺寸的 regular，没有 medium 变体，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "加购栏·AI 入口提示条文字",
@@ -27,7 +27,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58（数字类型·大：`fontSize = isLarge ? 11 : 10`、`lineH = isLarge ? '14px' : '12px'`，字重 500=medium）；文字类型（左下直角）·大尺寸用的是同一套字号/字重（第 96-98 行），两种类型共用这一个组件值",
+      "$description": "数字类型·大尺寸：字号 11、行高 14px、字重 500=medium（小尺寸为 10/12，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；文字类型（左下直角）·大尺寸用的是同一套字号/字重，两种类型共用这一个组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字样式-大",
@@ -39,7 +39,7 @@
     "label-text-small": {
       "$type": "typography",
       "$value": "{text.header.10}",
-      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已删除（2026-10-09）的弃用别名 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·10 逐字段完全相同，原先各自独立登记成两份字面量，改为整份别名指向该语义值，消灭重复定义——以后语义层调整这一档文字样式时，这里自动跟着变，不需要记得同步改两处（$description 里不能写字面量花括号语法，构建脚本的引用解析会把它当成真的别名去解析替换，见本次修复的教训）",
+      "$description": "数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium，Figma An7YbG0EWIpL2ha3r1Wd0B 3787:17741）；与已删除（2026-10-09）的弃用别名 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·10 逐字段完全相同，原先各自独立登记成两份字面量，改为整份别名指向该语义值，消灭重复定义——以后语义层调整这一档文字样式时，这里自动跟着变，不需要记得同步改两处（$description 里不能写字面量花括号语法，构建脚本的引用解析会把它当成真的别名去解析替换，见本次修复的教训）",
       "$extensions": {
         "com.ddmc": {
           "label": "徽标·文字样式-小",
@@ -80,7 +80,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值",
+      "$description": "按钮 Medium 尺寸文案：12px/14px、字重 medium；现有 text.header.*（14 起）与 text.standard.12（字重 regular）都无法覆盖这个 12px+medium 的组合，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "按钮·文字·中号",
@@ -99,7 +99,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "右侧「全部」按钮文字，ddds src/dev/pages/分类页.tsx:348 原值 fontSize: 12, lineHeight: '14px', fontWeight: 500（颜色 #00B740 用 color.brand.default）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）",
+      "$description": "右侧「全部」按钮文字：12px/14px、字重 500，颜色 #00B740 用 color.brand.default（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 12/14/500 的基础文字样式（text.standard.12 是 400）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·「全部」文字",
@@ -120,7 +120,7 @@
           "position": 1
         }
       ],
-      "$description": "分类页顶部背景淡色渐变，ddds src/dev/pages/分类页.tsx:250 原值 linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%)",
+      "$description": "分类页顶部背景淡色渐变：153deg，#E1FCEC 0% → #FFE9ED 102%（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·背景渐变",
@@ -138,7 +138,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "一级分类名称文字，ddds src/dev/pages/分类页.tsx:323 原值 fontSize: 11, fontWeight: 500, lineHeight: '14px'；没有 11/14/500 的基础文字样式（text.standard.11 是 400）",
+      "$description": "一级分类名称文字：11px/14px、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 11/14/500 的基础文字样式（text.standard.11 是 400）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页头部·一级分类名称文字",
@@ -158,7 +158,7 @@
         "blur": "14px",
         "spread": "-14px"
       },
-      "$description": "二级分类选中行的淡阴影，ddds src/dev/pages/分类页.tsx:382 原值 boxShadow: isSel ? '-1px 5px 14px -14px rgba(0,0,0,0.38)' : 'none'（扩展 -14 抵掉模糊，几乎只在行下沿留一道很淡的影子；未选中行无阴影）",
+      "$description": "二级分类选中行的淡阴影 -1px 5px 14px -14px rgba(0,0,0,0.38)：扩展 -14 抵掉模糊，几乎只在行下沿留一道很淡的影子；未选中行无阴影（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·二级分类选中行阴影",
@@ -175,7 +175,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "二级分类选中行文字，ddds src/dev/pages/分类页.tsx:394-397 原值 fontSize: 12, lineHeight: '14px', fontWeight: isSel ? 500 : 400 的 500（未选中用 text.standard.12）；没有 12/14/500 的基础文字样式",
+      "$description": "二级分类选中行文字：12px/14px、字重 500（未选中 400，用 text.standard.12）（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；没有 12/14/500 的基础文字样式",
       "$extensions": {
         "com.ddmc": {
           "label": "分类页主视图·二级分类选中文字",
@@ -274,7 +274,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合",
+      "$description": "优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·按钮文字",
@@ -295,7 +295,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）",
+      "$description": "优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），两处是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·去使用/立即领取按钮背景渐变",
@@ -317,7 +317,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度",
+      "$description": "优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·立即膨胀按钮背景渐变",
@@ -335,7 +335,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值",
+      "$description": "优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·剩余提示文字",
@@ -356,7 +356,7 @@
           "position": 0.635
         }
       ],
-      "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置",
+      "$description": "优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券左侧背景渐变",
@@ -378,7 +378,7 @@
           "position": 0.9918
         }
       ],
-      "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置",
+      "$description": "优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·会员券按钮背景渐变",
@@ -400,7 +400,7 @@
           "position": 0.635
         }
       ],
-      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整",
+      "$description": "优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠券卡片·普通券左侧背景渐变",
@@ -420,7 +420,7 @@
         "lineHeight": "{font.line-height.24}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「弹窗」底部按钮文字：16px/24px，src/components/弹窗/弹窗.tsx 第 47 行；粗体/强调态的字重由 fontWeight 参数在组件里动态传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。阶段 3 任务 10 落地：secondary tone 用这个基准值（fontWeight·常规，对应 ddds 弹窗.tsx 第 20 行 secondary 的 fontWeight:400）；primary/danger 两种 tone 改用同宽同高、字重不同的 dialog.button-text-strong（见该字段说明）",
+      "$description": "阶段 2 任务 5：按代理普查补充（「弹窗」底部按钮文字：16px/24px，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；粗体/强调态的字重由组件按 tone 传入，不同状态复用同一套字号行高，登记为常规字重的基准值）。阶段 3 任务 10 落地：secondary tone 用这个基准值（字重·常规 400）；primary/danger 两种 tone 改用同宽同高、字重不同的 dialog.button-text-strong（见该字段说明）",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·按钮文字",
@@ -437,7 +437,7 @@
         "lineHeight": "{font.line-height.24}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "primary/danger 两种按钮 tone 的字重：ddds 弹窗.tsx 第 19/21 行 accentGreen.primary/accentRed.primary 两个 tone 的 fontWeight 均为 600（对应 font.weight.semibold），字号行高与 dialog.button-text 完全相同，只有字重不同。登记为独立的完整 typography 组合值，而不是「基准值 + 覆盖字重」，是因为设计变量的 font 简写在构建期已经把字重/字号/行高/字族合并成一个不可拆分的字符串，vars 只暴露组合后的单个 CSS 变量（如 --dialog-button-text），组件运行时没有办法只覆盖其中的字重子属性",
+      "$description": "primary/danger 两种按钮 tone 的字重：accentGreen.primary/accentRed.primary 两个 tone 的字重均为 600（对应 font.weight.semibold，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），字号行高与 dialog.button-text 完全相同，只有字重不同。登记为独立的完整 typography 组合值，而不是「基准值 + 覆盖字重」，是因为设计变量的 font 简写在构建期已经把字重/字号/行高/字族合并成一个不可拆分的字符串，vars 只暴露组合后的单个 CSS 变量（如 --dialog-button-text），组件运行时没有办法只覆盖其中的字重子属性",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·按钮文字（强调）",
@@ -454,7 +454,7 @@
         "lineHeight": "{font.line-height.22}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 10：反馈类（无标题）弹窗的正文样式：16px/22px、字重·中等（ddds 弹窗/types.ts 第 26 行「正文内容 — 有标题时 Regular 400/22px，无标题时 Medium 500/22px」；弹窗.tsx 第 196 行 fontWeight: hasTitle ? 400 : 500 与第 197/198 行 fontSize:16/lineHeight:'22px' 共同印证）。有标题时的正文改用字重·常规，精确匹配既有语义组合文字样式 text.paragraph.16（16px/22px/regular），直接复用不重复登记；本字段只覆盖「无标题」这一态，因为 16/22/medium 的组合在语义文字样式里没有匹配项",
+      "$description": "阶段 3 任务 10：反馈类（无标题）弹窗的正文样式：16px/22px、字重·中等（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；有标题时正文 Regular 400/22px，无标题时 Medium 500/22px）。有标题时的正文改用字重·常规，精确匹配既有语义组合文字样式 text.paragraph.16（16px/22px/regular），直接复用不重复登记；本字段只覆盖「无标题」这一态，因为 16/22/medium 的组合在语义文字样式里没有匹配项",
       "$extensions": {
         "com.ddmc": {
           "label": "弹窗·正文（无标题强调态）",
@@ -477,7 +477,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，第 27 行；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按 ddds 原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮底色 `linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478；两个色标的不透明色值精确对应 color.red.500/700，但整体带 90% 透明度，按原样保留为字面量渐变，不强行拆成别名 + 透明度）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮底色渐变",
@@ -496,7 +496,7 @@
         "spread": "0px",
         "color": "rgba(0,0,0,0.3)"
       },
-      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（ddds「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，src/components/叮咚特色/叮咚特色.tsx 第 32 行）。「叮咚特色」是首页模块，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：阴影覆盖率 0/5 的补全之一。按代理普查补充（「叮咚特色」活动入口按钮投影 `0 1px 4px rgba(0,0,0,0.3)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。「叮咚特色」是首页模块，规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮投影",
@@ -513,7 +513,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），第 39 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮文字",
@@ -534,7 +534,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，第 59 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」卡片背景渐变 `linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·卡片浅灰渐变底",
@@ -552,7 +552,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.bold}"
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（ddds「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，src/components/叮咚特色/叮咚特色.tsx 第 67 行）。字族按 ddds 源码字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
+      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:25478）。字族按字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·功能磁贴文案",
@@ -571,7 +571,7 @@
         "lineHeight": "{font.line-height.22}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "ddds 分隔标题居中文字排版 16px/22px regular（src/components/分隔标题/分隔标题.tsx 第 17 行）",
+      "$description": "分隔标题居中文字排版 16px/22px regular（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
       "$extensions": {
         "com.ddmc": {
           "label": "分隔标题·标题文字",
@@ -594,7 +594,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，src/components/疯抢价标签/疯抢价标签.tsx 第 10 行，第二个色标精确对应 color.red.500，源码注释标为「Figma 专属值」）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记",
+      "$description": "阶段 2 任务 5：按代理普查补充（「疯抢价标签」右侧「抢」角标底色 `linear-gradient(90deg, #FF8080 0%, #FF3133 100%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485，第二个色标精确对应 color.red.500，标注为 Figma 专属值）。该组件底色 #FFF0F0 与 color.red.50（ΔE2000=2.19）非常接近，已作为例外归并，落地时复用语义值 color.status.errorSubtle（= color.red.50），未在此单独登记",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标底色渐变",
@@ -612,7 +612,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——ddds「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（疯抢价标签.tsx 第 47-52 行）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式",
+      "$description": "阶段 3 任务 8：落地 FrenzyPriceTag 时补充——「抢」角标文字：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:21485）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢价标签·抢角标文字",
@@ -635,7 +635,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变（`bg-gradient-to-r`，即 90deg，首尾各占 0%/100%）",
+      "$description": "色板 gradient.green02（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648），按钮 Primary 类型渐变（向右，即 90deg，首尾各占 0%/100%）",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·品牌",
@@ -669,7 +669,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 memberGradient.gold1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员金",
@@ -703,7 +703,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 memberGradient.green2（首尾同色）；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员绿",
@@ -737,7 +737,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 memberGradient.green1；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·会员绿·深",
@@ -771,7 +771,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 gradient.orange02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销橙",
@@ -805,7 +805,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 gradient.red01；ddds 里只导出未被任何组件以渐变形式实际渲染，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%",
+      "$description": "原色板的 gradient.red01（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648）；没有组件以渐变形式实际渲染过它，没有可参照的真实角度，方向保留构建默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销红",
@@ -839,7 +839,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 gradient.red02；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销红·强",
@@ -873,7 +873,7 @@
           "position": 1
         }
       ],
-      "$description": "旧仓库 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
+      "$description": "色板 gradient.yellow；同 promo-red，未被实际渲染过，无可参照角度，保留默认 90deg、首尾各占 0%/100%",
       "$extensions": {
         "com.ddmc": {
           "label": "渐变·促销黄",
@@ -905,7 +905,7 @@
         "lineHeight": "{font.line-height.16}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「首屏信息区」关联规格胶囊文字：13px/16px，src/blocks/首屏信息区/index.tsx 第 61 行；选中态字重 medium 已由既有变量覆盖，这里登记的是未选中态的 regular）。阶段 4 任务 9：移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「首屏信息区」关联规格胶囊文字：13px/16px，Figma AJikPirZmrpaP59L6Gqhnn 25708:142904；选中态字重 medium 已由既有变量覆盖，这里登记的是未选中态的 regular）。阶段 4 任务 9：移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·关联规格胶囊文字",
@@ -928,7 +928,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds「金刚位区」楼层背景渐变，ddds src/blocks/金刚位区/index.tsx:24 原值 linear-gradient(180deg, light.white 0%, dark.black4 100%)；light.white #FFFFFF、dark.black4 #F5F5F5 见 ddds src/tokens/colors.ts:24（首页内联版 src/dev/pages/首页.tsx:445 同为 #ffffff→#F5F5F5）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向这一行，取值却不是这一行的颜色，T14 对照表 §3.3）",
+      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·楼层背景渐变",
@@ -948,7 +948,7 @@
         "lineHeight": "{font.line-height.13}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应 CLAUDE.md 组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「配料干净」认证标识文字：12px/13px、字重 semibold、字族 Roboto）。字族是 Figma 专属值，直接写字面量而不是别名到 font.family.base/price——Roboto 是这一个认证徽标沿用的第三方标识字体，不是 ddmc 品牌字族的一部分。对应组件索引「配料标识」（商详配料表标题右侧的「配料干净」认证标识），规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "配料标识·认证文字",
@@ -971,7 +971,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」表格右侧渐隐提示，暗示可横向滚动）。对应 ddds「配料营养」楼层（src/blocks/配料营养/index.tsx），是同一个楼层在 Figma 侧与 ddds 实现侧的两个名字；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」表格右侧渐隐提示，暗示可横向滚动）。对应「配料营养」楼层（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034），「营养成分」与「配料营养」是同一个楼层的两个名字；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·右侧遮罩渐变",
@@ -989,7 +989,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。ddds「配料营养」楼层的同位置标题（第 43 行「标题样式」）没有显式设置字重，渲染为默认 400——与设计上下文给出的 600 不一致，按更接近设计意图的普查值登记，供阶段 4 核实并统一",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。按设计上下文的普查值登记，供阶段 4 核实并统一",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·标题文字",
@@ -1009,7 +1009,7 @@
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "-0.32px"
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length>3 分支（如「space」「return」）：fontSize 16、letterSpacing -0.32。lineHeight 取值理由同 fn-label-short",
+      "$description": "阶段 3 任务 13a：功能键长文案（超过 3 个字符，如「space」「return」）：字号 16、字间距 -0.32（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。行高取值理由同 fn-label-short",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·功能键文字（长文案）",
@@ -1027,7 +1027,7 @@
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "-0.078px"
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 93-114 行 FnKey 组件，label.length<=3 分支（如「123」「ABC」）：fontSize 13、letterSpacing -0.078。ddds 源码没有显式 lineHeight（依赖浏览器默认行高），按本仓库「行高=字号」的紧凑排版先例（location-bar.welfare-stamp-text 同类情形，fix round 1 更正说明）取 13px，不引入新的估算值",
+      "$description": "阶段 3 任务 13a：功能键短文案（3 个字符以内，如「123」「ABC」）：字号 13、字间距 -0.078（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。设计取值没有给行高，按本仓库「行高=字号」的紧凑排版先例（location-bar.welfare-stamp-text 同类情形，fix round 1 更正说明）取 13px，不引入新的估算值",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·功能键文字（短文案）",
@@ -1045,7 +1045,7 @@
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "0.364px"
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为真分支：fontSize 26、letterSpacing 0.364、lineHeight 1（等于字号）。与 letter-upper 同一个字族，只是字号/字间距不同（ddds 用同一个 LetterKey 组件按 lowercase 布尔切两套数值），因此登记为两个独立的完整 typography 值，不是「基准值+覆盖」（原因同 dialog.button-text/button-text-strong）",
+      "$description": "阶段 3 任务 13a：字母键小写态：字号 26、字间距 0.364、行高 1（等于字号）（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）。与 letter-upper 同一个字族，只是字号/字间距不同（同一种字母键按大小写切两套数值），因此登记为两个独立的完整 typography 值，不是「基准值+覆盖」（原因同 dialog.button-text/button-text-strong）",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·小写字母键文字",
@@ -1063,7 +1063,7 @@
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "0.35px"
       },
-      "$description": "阶段 3 任务 13a：ddds 键盘.tsx 第 82-88 行 LetterKey 组件，lowercase 为假分支：fontSize 22、letterSpacing 0.35、lineHeight 1（等于字号，第 86 行 lineHeight:1）、字族为系统字体（不别名到 font.family.base——这是还原 iOS 系统键盘本身的字体，不是本设计系统的中文 UI 字体，装饰性/场景专属字面量字族早有先例，见 dingdong-features.tile-label-text）。字色不在本 typography 值内，见 key-text（与 notice-bar.text 的既有做法一致，颜色与排版分属不同 类型）",
+      "$description": "阶段 3 任务 13a：字母键大写态：字号 22、字间距 0.35、行高 1（等于字号）、字族为系统字体（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583；不别名到 font.family.base——这是还原 iOS 系统键盘本身的字体，不是本设计系统的中文 UI 字体，装饰性/场景专属字面量字族早有先例，见 dingdong-features.tile-label-text）。字色不在本 typography 值内，见 key-text（与 notice-bar.text 的既有做法一致，颜色与排版分属不同 类型）",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·大写字母键文字",
@@ -1082,7 +1082,7 @@
         "lineHeight": "{font.line-height.16}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」地址文字：15px/16px、字重 medium，第 39 行）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」地址文字：15px/16px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·地址文字",
@@ -1099,7 +1099,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「定位」站点角标文字：13px/14px，第 51 行）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「定位」站点角标文字：13px/14px，Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）。阶段 3 任务 11：LocationBar 落地，检查后名字与用途吻合，移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·站点文字",
@@ -1117,7 +1117,7 @@
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": "-0.5px"
       },
-      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——ddds「定位」福利中心图标下方「免费菜」印章文字：fontSize 6.5px、字重 700=bold（src/components/定位/定位.tsx 第 88-91 行）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。ddds 源码没有显式 lineHeight（依赖浏览器默认行高），这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 第 77 行同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按 定位.tsx 第 89-90 行原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量",
+      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——「定位」福利中心图标下方「免费菜」印章文字：字号 6.5px、字重 700=bold（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版。设计取值没有给行高，这里按本仓库「行高=字号」的紧凑排版先例（如 text.standard.12-tight）取 6.5px，不引入新的估算值；字色不在本 token 内，复用 badge-text（颜色与排版分属不同 $type，与 notice-bar.text 的既有做法一致）。fix round 1（P3-R19）更正：Task 11 原稿认为 `letterSpacing`「本仓库的 typography 组合样式没有这个字段」、衬线字族「本仓库未注册，不能用字面量」，两条都是没查证据就下的结论，均为假——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`，阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过），装饰性字体字面量也早有先例（`dingdong-features.tile-label-text` 同一个 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`）。现在按设计取值原样登记：`fontFamily` 直接写字面量（不别名到 font.family.base），`letterSpacing` 补上 -0.5px；读取方式对称于 `font`：`vars.locationBar.welfareStampText` 取 font 简写，`vars.locationBar.welfareStampTextLetterSpacing` 单独取字间距变量",
       "$extensions": {
         "com.ddmc": {
           "label": "定位·福利中心印章文字排版",
@@ -1137,7 +1137,7 @@
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": "0.63px"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（会员年限角标「3 年」这类文案里的数字部分：9px/8px、字重 bold、字间距 0.63px，字族沿用 DdmcSans）。两处独立来源印证同一样式：设计上下文专门的「会员角标」参考实例，以及 ddds「评价区」内部的会员年限子组件（src/blocks/评价区/index.tsx 第 39 行）。「会员角标」不在总体架构方案 §4.3 的组件示例名单里，但与「价格」「优惠券」同属会员/价格类展示，规划阶段 4 随业务组件一起落地；此变量先按普查证据登记",
+      "$description": "阶段 2 任务 5：按代理普查补充（会员年限角标「3 年」这类文案里的数字部分：9px/8px、字重 bold、字间距 0.63px，字族沿用 DdmcSans）。设计上下文专门的「会员角标」参考实例与「评价区」里的会员年限角标（Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）是同一样式。「会员角标」不在总体架构方案 §4.3 的组件示例名单里，但与「价格」「优惠券」同属会员/价格类展示，规划阶段 4 随业务组件一起落地；此变量先按普查证据登记",
       "$extensions": {
         "com.ddmc": {
           "label": "会员角标·年限数字",
@@ -1193,7 +1193,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 9：ddds「NoticeBar」CTA 按钮文案 12px、font-medium（500）（src/components/NoticeBar/NoticeBar.tsx:75 className 含 font-medium，src/components/NoticeBar/NoticeBar.tsx:78 行内样式 fontSize:12，未显式指定行高，按钮用固定 height:28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。接手 T13：出处改写成 src/…:行 格式（取值不变）",
+      "$description": "阶段 3 任务 9：「NoticeBar」CTA 按钮文案 12px、字重 medium（500）（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421；没有给行高，按钮用固定高 28 + flex 居中，行高数值不影响视觉）。现有语义组合文字样式没有「12px/medium」这一档（text.header 组从 10 跳到 14，缺 12），登记为组件值；行高取 14px 与 text.standard.12（12/14/regular）保持一致的字号-行高比例。出处为 Figma 节点（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·CTA 按钮文案",
@@ -1210,7 +1210,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「NoticeBar」文案区：12px/18px，src/components/NoticeBar/NoticeBar.tsx:61）。对应 CLAUDE.md 组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。接手 T13：出处改写成 src/…:行 格式（取值不变）",
+      "$description": "阶段 2 任务 5：按代理普查补充（「NoticeBar」文案区：12px/18px，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）。对应组件索引「NoticeBar」（页面顶部通知条）。阶段 3 任务 9：组件已落地，移除 plannedComponent。出处为 Figma 节点（取值不变）",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·文案",
@@ -1296,7 +1296,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——ddds「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（价格文字标签.tsx 第 79-84/95-100 行）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）",
+      "$description": "阶段 3 任务 8：落地 PriceTextTag 时补充——「价格文字标签」粉底文字/红底文字两个风格共用的文案样式：11px、行高 14px、字重 medium、PingFang SC（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:67460）。语义阶梯 text.standard 组没有「11px/14/medium」这一档（standard.11 是 regular），登记为组件专属文字样式，与 frenzy-price-tag.badge-text 数值相同但分属不同组件，各自登记（同 promo-bar.json 里 gold-chip-text 与 coupon-card.member-accent 同值分开登记的先例）",
       "$extensions": {
         "com.ddmc": {
           "label": "价格文字标签·文字风格文案",
@@ -1323,7 +1323,7 @@
           "position": 0.55
         }
       ],
-      "$description": "首页头图遮罩：ddds src/dev/pages/首页.tsx:416 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)",
+      "$description": "首页头图遮罩：180deg，rgba(0,0,0,0.45) 0% → rgba(0,0,0,0.12) 28% → rgba(0,0,0,0) 55%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）",
       "$extensions": {
         "com.ddmc": {
           "label": "一级页·首页头图遮罩",
@@ -1347,7 +1347,7 @@
           "position": 0.9252
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，第 16 行，Figma 专属值，色板无精确对应）；阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」疯抢专享价背景渐变 `linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，Figma 专属值，色板无精确对应）；阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·疯抢专享价底色渐变",
@@ -1369,7 +1369,7 @@
           "position": 0.5473
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，第 15 行，源码注释标为「Figma 专属值 — 与色板无精确对应」，两个色标都按字面量登记）；阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」绿卡返现左块渐变 `linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%)`，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295，标注为 Figma 专属值、与色板无精确对应，两个色标都按字面量登记）；阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·绿卡返现底色渐变",
@@ -1413,7 +1413,7 @@
           "position": 0.86
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应 CLAUDE.md「商品卡片」三列布局；无 ddds 实现可比对，按普查原值登记）",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」变体的图片角标绿色渐变，对应组件索引「商品卡片」三列布局；按普查原值登记）",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·图片绿色角标渐变",
@@ -1484,7 +1484,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，src/components/商品卡片/商品卡片.tsx 第 183 行；设计上下文「Content」与 ddds 源码两处独立来源印证）。对应 CLAUDE.md 组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品卡片」榜单角标里的单字文案：11px/11px、字重 medium，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295；设计上下文「Content」节点有同一取值）。对应组件索引「商品卡片」，属于总体架构方案 §4.3 业务组件示例，阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·榜单角标单字",
@@ -1503,7 +1503,7 @@
         "lineHeight": "{font.line-height.10}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类）：ddds「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、leading-none 即行高等于字号 10px（第 29 行 `text-[10px] font-medium leading-none`）",
+      "$description": "阶段 3 任务 8：组名迁移（同 bg-pink），取值原样保留。原说明（final-fix-D D3，ruling P2-R6 第②类）：「商品图标签-单」全部 6 个变体共用的基础文字样式：10px、字重 medium、行高等于字号 10px",
       "$extensions": {
         "com.ddmc": {
           "label": "商品图标签·文字样式",
@@ -1548,7 +1548,7 @@
           "position": 0.8412
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，src/blocks/商品主图区/index.tsx 第 10 行，深绿色 #00291B 半透明，色板无精确对应，源码注释标为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。阶段 4 任务 9：移除 plannedComponent",
+      "$description": "阶段 2 任务 5：按代理普查补充（「商品主图区」主图上下压暗渐变的第一层 `linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%)`，Figma AJikPirZmrpaP59L6Gqhnn 25708:142881，深绿色 #00291B 半透明，色板无精确对应，标注为 Figma 专属值）；与 dim-gradient-bottom 叠加使用。阶段 4 任务 9：移除 plannedComponent",
       "$extensions": {
         "com.ddmc": {
           "label": "商品主图区·顶部压暗渐变",
@@ -1568,7 +1568,7 @@
         "lineHeight": "{font.line-height.22}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "ddds 首屏信息区真诚卡文案：14px/22px、字重 regular；语义层 text.paragraph.14 是同字号的 14/18，行高不同，登记为组件值",
+      "$description": "首屏信息区真诚卡文案：14px/22px、字重 regular；语义层 text.paragraph.14 是同字号的 14/18，行高不同，登记为组件值",
       "$extensions": {
         "com.ddmc": {
           "label": "首屏信息区·真诚卡文案",
@@ -1591,7 +1591,7 @@
           "position": 1
         }
       ],
-      "$description": "会员卡「立即开通」按钮底：ddds src/dev/pages/我的.tsx:279 linear-gradient(93deg, rgb(255,236,190) 0%, rgb(241,206,124) 100%)",
+      "$description": "会员卡「立即开通」按钮底：93deg，rgb(255,236,190) 0% → rgb(241,206,124) 100%（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·立即开通按钮渐变",
@@ -1609,7 +1609,7 @@
         "lineHeight": "{font.line-height.17-39}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "「立即开通」字号字重：ddds src/dev/pages/我的.tsx:284 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）",
+      "$description": "「立即开通」字号 12、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·立即开通文字样式",
@@ -1626,7 +1626,7 @@
         "lineHeight": "{font.line-height.17-39}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "会员卡「已过期3天，累计已省¥8000.09」字号字重：ddds src/dev/pages/我的.tsx:274 fontSize: 12, fontWeight: 500；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）",
+      "$description": "会员卡「已过期3天，累计已省¥8000.09」字号 12、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 17px），取已有行高 font.line-height.17-39（差 0.39px，G5 ≤1px 复用）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员状态文字样式",
@@ -1647,7 +1647,7 @@
           "position": 1
         }
       ],
-      "$description": "「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：ddds src/dev/pages/我的.tsx:300 与 :340 linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%), #fff",
+      "$description": "「绿卡会员日」「免费领菜」子卡底部渐变（叠在白底上）：180deg，rgba(254,255,228,0) 82% → rgba(205,255,207,0.8) 100%（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·子卡底部绿色渐变",
@@ -1665,7 +1665,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "子卡价格里的「折」「满」「减」：ddds src/dev/pages/我的.tsx:319、:328、:330 fontSize: 13（常规字重）；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）",
+      "$description": "子卡价格里的「折」「满」「减」字号 13、常规字重（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 18px），取已有行高 font.line-height.18（相同）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·子卡价格说明字样式",
@@ -1682,7 +1682,7 @@
         "lineHeight": "{font.line-height.20}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "「绿卡会员日」「免费领菜」「免配送费」子卡标题：ddds src/dev/pages/我的.tsx:305、:345、:364 fontSize: 14, fontWeight: 600；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）",
+      "$description": "「绿卡会员日」「免费领菜」「免配送费」子卡标题字号 14、字重 600（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 20px），取已有行高 font.line-height.20（相同）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·子卡标题文字样式",
@@ -1699,7 +1699,7 @@
         "lineHeight": "{font.line-height.16}",
         "fontWeight": "{font.weight.bold}"
       },
-      "$description": "会员年限角标数字「18」：ddds src/dev/pages/我的.tsx:130-131 DdmcSans、fontWeight 700、fontSize 11；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）",
+      "$description": "会员年限角标数字「18」：DdmcSans、字重 700、字号 11（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 16px），取已有行高 font.line-height.16（相同）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员年限数字样式",
@@ -1716,7 +1716,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.bold}"
       },
-      "$description": "会员年限角标单位「年」：ddds src/dev/pages/我的.tsx:130、:132 DdmcSans、fontWeight 700、fontSize 10；ddds 没写行高（浏览器 normal，参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）",
+      "$description": "会员年限角标单位「年」：DdmcSans、字重 700、字号 10（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）；没有给定行高（按浏览器 normal 在参考机型视口 Chromium 实测 14px），取已有行高 font.line-height.14（相同）",
       "$extensions": {
         "com.ddmc": {
           "label": "个人中心头部·会员年限单位样式",
@@ -1735,7 +1735,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "订单跟踪卡「分拣中」：ddds src/dev/pages/我的.tsx:438 fontSize: 12, fontWeight: 500, lineHeight: '14px'",
+      "$description": "订单跟踪卡「分拣中」：12px/14px、字重 500（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）",
       "$extensions": {
         "com.ddmc": {
           "label": "订单栏·跟踪卡状态文字样式",
@@ -1754,7 +1754,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「优惠活动」楼层单条活动文案：13px/18px，src/blocks/优惠活动/index.tsx 第 26 行）。packages/blocks/src/promo-activities 目录已存在（阶段 1 起），但还没有专属的组件值文件；这是该楼层的第一条组件值，按普查证据补上，供后续复核该楼层实现是否已覆盖",
+      "$description": "阶段 2 任务 5：按代理普查补充（「优惠活动」楼层单条活动文案：13px/18px，Figma AJikPirZmrpaP59L6Gqhnn 25708:144137）。packages/blocks/src/promo-activities 目录已存在（阶段 1 起），但还没有专属的组件值文件；这是该楼层的第一条组件值，按普查证据补上，供后续复核该楼层实现是否已覆盖",
       "$extensions": {
         "com.ddmc": {
           "label": "优惠活动·活动文案",
@@ -1777,7 +1777,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds 促销栏「膨胀」标签左段渐变底：`linear-gradient(180deg, rgb(255,239,200) 0%, rgb(255,225,158) 100%)`，Figma 专属值，已还原真实角度；新实现简化为纯色渐变胶囊，不再还原原本的火焰箭头贴图（clip-path 绘制的装饰性图形，见 promo-bar/rules.md 的视觉简化说明）",
+      "$description": "促销栏「膨胀」标签左段渐变底：`linear-gradient(180deg, rgb(255,239,200) 0%, rgb(255,225,158) 100%)`，Figma 专属值，已还原真实角度；实现简化为纯色渐变胶囊，不还原火焰箭头贴图（clip-path 绘制的装饰性图形，见 promo-bar/rules.md 的视觉简化说明）",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·膨胀标签底色渐变",
@@ -1803,7 +1803,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds 促销栏「TOP」榜单标签金色渐变底：`linear-gradient(180deg, rgb(236,222,200) 0%, rgb(189,156,114) 55%, rgb(189,156,114) 100%)`（55% 后纯色平铺），Figma 专属值，已还原真实角度与三个色标",
+      "$description": "促销栏「TOP」榜单标签金色渐变底：`linear-gradient(180deg, rgb(236,222,200) 0%, rgb(189,156,114) 55%, rgb(189,156,114) 100%)`（55% 后纯色平铺），Figma 专属值，已还原真实角度与三个色标",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·TOP 标签底色渐变",
@@ -1868,7 +1868,7 @@
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": "0.6px"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚品控 安心溯源」标题：13px/18px、字重 bold、字间距 0.6px；ddds 源码注释「Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似」，故字族沿用 font.family.base，与 ddds 实现一致，不新增未内置的字族）。设计上下文「Vega」实例（字族 Alimama FangYuanTi VF）与 ddds 源码（第 67 行）两处独立来源印证同一数值；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚品控 安心溯源」标题：13px/18px、字重 bold、字间距 0.6px；Figma 字体为 Alimama FangYuanTi Bold-Round（项目未内置），以粗体近似，故字族沿用 font.family.base，不新增未内置的字族）。设计上下文「Vega」实例（字族 Alimama FangYuanTi VF，Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）给出同一数值；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "品控溯源·标题文字",
@@ -1887,7 +1887,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」「近 1 个月好评率」标签文字：12px/18px、字重 semibold，第 71 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「评价区」「近 1 个月好评率」标签文字：12px/18px、字重 semibold，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·好评率标签",
@@ -1904,7 +1904,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」「近 1 个月好评率」后面的百分比数值：13px/18px、字重 medium、字族 DdmcSans，第 72 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「评价区」「近 1 个月好评率」后面的百分比数值：13px/18px、字重 medium、字族 DdmcSans，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·好评率数值",
@@ -1925,7 +1925,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「评价区」单条评价卡背景自上而下渐隐为透明 `linear-gradient(180deg, rgba(250,250,252,1) 20%, rgba(250,250,252,0) 100%)`，第 14 行）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「评价区」单条评价卡背景自上而下渐隐为透明 `linear-gradient(180deg, rgba(250,250,252,1) 20%, rgba(250,250,252,0) 100%)`，Figma AJikPirZmrpaP59L6Gqhnn 25708:143098）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "评价区·评价卡渐隐底色",
@@ -1970,7 +1970,7 @@
         "blur": "8px",
         "spread": "0px"
       },
-      "$description": "DESIGN.md shadows.level-1，使用场景：轻微浮起，如需突出的卡片",
+      "$description": "设计规范 shadows.level-1，使用场景：轻微浮起，如需突出的卡片",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·1级",
@@ -1988,7 +1988,7 @@
         "blur": "24px",
         "spread": "0px"
       },
-      "$description": "DESIGN.md shadows.level-2，使用场景：下拉菜单、浮动操作条",
+      "$description": "设计规范 shadows.level-2，使用场景：下拉菜单、浮动操作条",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·2级",
@@ -2006,7 +2006,7 @@
         "blur": "40px",
         "spread": "0px"
       },
-      "$description": "DESIGN.md shadows.level-3，使用场景：底部面板、侧滑抽屉",
+      "$description": "设计规范 shadows.level-3，使用场景：底部面板、侧滑抽屉",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·3级",
@@ -2024,7 +2024,7 @@
         "blur": "128px",
         "spread": "0px"
       },
-      "$description": "DESIGN.md shadows.level-4，使用场景：全屏弹窗、大型浮层",
+      "$description": "设计规范 shadows.level-4，使用场景：全屏弹窗、大型浮层",
       "$extensions": {
         "com.ddmc": {
           "label": "阴影·4级",
@@ -2047,7 +2047,7 @@
           "position": 1
         }
       ],
-      "$description": "ddds「灵魂菜谱」封面底部压暗渐变，ddds src/blocks/灵魂菜谱/index.tsx:11 原值 linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)，保证叠在封面图上的白字可读",
+      "$description": "「灵魂菜谱」封面底部压暗渐变：180deg，rgba(0,0,0,0) 50% → rgba(0,0,0,0.3) 100%（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），保证叠在封面图上的白字可读",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面底部压暗渐变",
@@ -2065,7 +2065,7 @@
         "lineHeight": "{font.line-height.28}",
         "fontWeight": "{font.weight.semibold}"
       },
-      "$description": "ddds「灵魂菜谱」封面艺术字，ddds src/blocks/灵魂菜谱/index.tsx:50 原值 fontSize: 24, fontWeight: 600（ddds 没写行高，沿用 text.header.24 的 28）。字族原文 \"zihunbudingti, 'PingFang SC', sans-serif\"（:18 注释：Figma 用「字魂布丁体」，无该字体时回退系统字体）：ddds 与本仓库都没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）",
+      "$description": "「灵魂菜谱」封面艺术字：字号 24、字重 600（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149；没有给定行高，沿用 text.header.24 的 28）。Figma 字体为「字魂布丁体」（zihunbudingti），本仓库没有这个字体文件，字族沿用 font.family.base，字族未还原（对照表 §3.10 保留偏差行）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面艺术字",
@@ -2083,7 +2083,7 @@
         "spread": "0px",
         "color": "#C14500"
       },
-      "$description": "ddds「灵魂菜谱」封面艺术字投影，ddds src/blocks/灵魂菜谱/index.tsx:14 原值 '0 2px 0 rgb(193,69,0)'，装饰性艺术字描边效果，与 4 级中性灰阴影都不同色",
+      "$description": "「灵魂菜谱」封面艺术字投影 0 2px 0 rgb(193,69,0)（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），装饰性艺术字描边效果，与 4 级中性灰阴影都不同色",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·封面艺术字投影",
@@ -2104,7 +2104,7 @@
           "position": 0.996
         }
       ],
-      "$description": "ddds「灵魂菜谱」封面底部灵魂食材文字条黑色渐变，ddds src/blocks/灵魂菜谱/index.tsx:12 原值 linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%)",
+      "$description": "「灵魂菜谱」封面底部灵魂食材文字条黑色渐变：80.56deg，rgba(0,0,0,0.58) 0.24% → rgba(0,0,0,0.05) 99.6%（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·灵魂食材条渐变底",
@@ -2123,7 +2123,7 @@
         "spread": "0px",
         "color": "rgba(0,0,0,0.3)"
       },
-      "$description": "ddds「灵魂菜谱」引语文字投影，ddds src/blocks/灵魂菜谱/index.tsx:13 原值 '0 0 4px rgba(0,0,0,0.3)'，用于叠在封面图上的白字保持可读",
+      "$description": "「灵魂菜谱」引语文字投影 0 0 4px rgba(0,0,0,0.3)（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149），用于叠在封面图上的白字保持可读",
       "$extensions": {
         "com.ddmc": {
           "label": "灵魂菜谱·引语投影",
@@ -2143,7 +2143,7 @@
         "fontWeight": 600,
         "letterSpacing": "-0.41px"
       },
-      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按 ddds「状态栏」原样登记（src/components/状态栏/状态栏.tsx 第 62 行 `letterSpacing: -0.41`）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量",
+      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按「状态栏」原样登记（Figma An7YbG0EWIpL2ha3r1Wd0B 19359:28308）。更正（P3-PARK-3）：此前这里称字间距因 typography 组合不支持该字段而省略，这一说法不成立——`typography` 组合早就支持可选的 `letterSpacing` 字段（`packages/tokens/scripts/build.ts` 的 `typographyLetterSpacing()`），阶段 2 任务 5 就为 `member-badge.number-text`/`unit-text` 登记过字间距（`product-card.image-badge-text-style`、`quality-traceability.title-text` 同理），阶段 3 任务 11 fix round 1 更正 `location-bar.welfare-stamp-text` 依据的也是同一先例。读取方式对称于 `font`：`vars.statusBar.timeText` 取 font 简写，`vars.statusBar.timeTextLetterSpacing` 单独取字间距变量",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·时间文字",
@@ -2609,7 +2609,7 @@
           "lineHeight": "{font.line-height.14}",
           "fontWeight": "{font.weight.bold}"
         },
-        "$description": "阶段 2 任务 5：按代理普查补充——泳道/紧凑商卡里行高收紧到与字号相等（14/14）的价格数字样式，与 text.price.14（14/16）分属不同档位；ddds「商品卡片」价格与价格含原价两个子组件、及设计上下文「第一行」样例均使用同一取值",
+        "$description": "阶段 2 任务 5：按代理普查补充——泳道/紧凑商卡里行高收紧到与字号相等（14/14）的价格数字样式，与 text.price.14（14/16）分属不同档位；「商品卡片」价格与价格含原价两个子组件、及设计上下文「第一行」样例均使用同一取值",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·price·14-tight",
@@ -2764,7 +2764,7 @@
           "lineHeight": "{font.line-height.12}",
           "fontWeight": "{font.weight.regular}"
         },
-        "$description": "阶段 2 任务 5：按代理普查补充——行高等于字号（12/12）的紧凑文案，与 text.standard.12（12/14）分属不同档位；至少由 ddds「今日疯抢」商品卡与「商品信息列表」备注两处独立来源印证，登记为语义阶梯新档而非组件值",
+        "$description": "阶段 2 任务 5：按代理普查补充——行高等于字号（12/12）的紧凑文案，与 text.standard.12（12/14）分属不同档位；「今日疯抢」商品卡与「商品信息列表」备注两处都用，登记为语义阶梯新档而非组件值",
         "$extensions": {
           "com.ddmc": {
             "label": "文字·standard·12-tight",
@@ -2825,7 +2825,7 @@
             "position": 1
           }
         ],
-        "$description": "ddds 标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等",
+        "$description": "标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等",
         "$extensions": {
           "com.ddmc": {
             "label": "标题前标签·新品渐变",
@@ -2844,7 +2844,7 @@
         "lineHeight": "{font.line-height.14}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 标题前标签「大」尺寸（商详页）：12px/14px、字重 medium",
+      "$description": "标题前标签「大」尺寸（商详页）：12px/14px、字重 medium",
       "$extensions": {
         "com.ddmc": {
           "label": "标题前标签·文字·大",
@@ -2861,7 +2861,7 @@
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.medium}"
       },
-      "$description": "ddds 标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合",
+      "$description": "标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合",
       "$extensions": {
         "com.ddmc": {
           "label": "标题前标签·文字·小",
@@ -2880,7 +2880,7 @@
         "lineHeight": "{font.line-height.18}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "ddds Toast 文案：14px/18px、字重 regular；现有组合文字样式 text.standard.14 是 14px/16px（行高不同），没有精确匹配的语义值，登记为组件值。文字颜色不在这里——直接复用现有语义值 color.text.inverse（白色反白文字），不重复登记",
+      "$description": "Toast 文案：14px/18px、字重 regular；现有组合文字样式 text.standard.14 是 14px/16px（行高不同），没有精确匹配的语义值，登记为组件值。文字颜色不在这里——直接复用现有语义值 color.text.inverse（白色反白文字），不重复登记",
       "$extensions": {
         "com.ddmc": {
           "label": "轻提示·文字",
@@ -2903,7 +2903,7 @@
           "position": 1
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，src/components/今日疯抢/今日疯抢.tsx 第 18 行，第二个色标精确对应 color.red.500）。「今日疯抢」对应 CLAUDE.md 组件索引「首页今日疯抢完整模块」，规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」倒计时数字框底色 `linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%)`，第二个色标精确对应 color.red.500）。「今日疯抢」对应组件索引「首页今日疯抢完整模块」，规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时数字框底色",
@@ -2959,7 +2959,7 @@
           "position": 0.27
         }
       ],
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「今日疯抢」整个模块背景由两层渐变叠加：这是叠在最上面的顶部粉色渐隐层 `linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%)`，第 193 行；与 module-bg-base 成对使用）；规划阶段 4 落地",
+      "$description": "阶段 2 任务 5：按代理普查补充（「今日疯抢」整个模块背景由两层渐变叠加：这是叠在最上面的顶部粉色渐隐层 `linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%)`；与 module-bg-base 成对使用）；规划阶段 4 落地",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块顶部粉色渐隐",

@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处在 ddds 源码里是同一个取值，登记为一个组件值复用"
+      "$description": "优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处是同一个取值，登记为一个组件值复用"
     },
     "member-border": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片会员券卡片描边，Figma 专属半透明值，色板任何色阶都没有精确对应"
+      "$description": "优惠券卡片会员券卡片描边，Figma 专属半透明值，色板任何色阶都没有精确对应"
     },
     "member-divider": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片会员券左右分区虚线颜色，Figma 专属值，色板任何色阶都没有精确对应"
+      "$description": "优惠券卡片会员券左右分区虚线颜色，Figma 专属值，色板任何色阶都没有精确对应"
     },
     "member-bg": {
       "$type": "gradient",
@@ -46,7 +46,7 @@
           "angle": -1.07
         }
       },
-      "$description": "ddds 优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置"
+      "$description": "优惠券卡片会员券左侧面额区背景渐变：`linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%)`，已还原真实角度与两个色标位置"
     },
     "member-button-bg": {
       "$type": "gradient",
@@ -61,7 +61,7 @@
           "angle": 92.53
         }
       },
-      "$description": "ddds 优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置"
+      "$description": "优惠券卡片会员券「去使用」按钮背景渐变：`linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%)`，已还原真实角度与两个色标位置"
     },
     "regular-border": {
       "$type": "color",
@@ -72,7 +72,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片普通券描边与虚线分隔线颜色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；两处在 ddds 源码里是同一个取值，登记为一个组件值复用"
+      "$description": "优惠券卡片普通券描边与虚线分隔线颜色（accentRed.opacity20 #FFD6D6），精确对应 color.red.150；两处是同一个取值，登记为一个组件值复用"
     },
     "regular-bg": {
       "$type": "gradient",
@@ -87,7 +87,7 @@
           "angle": -0.91
         }
       },
-      "$description": "ddds 优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
+      "$description": "优惠券卡片普通券左侧面额区背景渐变：`linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%)`，已还原真实角度与两个色标位置。角度 -0.91 为 Figma 测量的小数值，本阶段按代理普查原样登记，待真机令牌到位、REST 普查复核后可能调整"
     },
     "cta-bg": {
       "$type": "gradient",
@@ -102,7 +102,7 @@
           "angle": -70.14
         }
       },
-      "$description": "ddds 优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），在 ddds 源码里是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）"
+      "$description": "优惠券卡片「去使用」（普通券）与「立即领取」（不区分类型）两处按钮背景渐变：`linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%)`（第二个色标超过 100%，渐变在可见区域内还没到达纯色就被截断，属于合法 CSS，已按原样还原），两处是同一个取值（去使用底、领取底），登记为一个组件值复用。第二个色标的 position（1.1095）超过 DTCG 规定的 0..1 范围：CSS 渲染（tokens.css）保留这个真实值，Figma 回写文件（dist/figma/composite.json）里按 DTCG 要求截断为 1，两条路径分别处理（final-fix A4）"
     },
     "expand-bg": {
       "$type": "gradient",
@@ -117,7 +117,7 @@
           "angle": -70.66
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度"
+      "$description": "优惠券卡片「立即膨胀」按钮背景渐变：`linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%)`，已还原真实角度"
     },
     "stamp-color": {
       "$type": "color",
@@ -128,7 +128,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「已膨胀」印章描边/文字色（accentGoldMember.gold2 #F0CB72），精确对应 color.member-gold.300；与会员券主色（rank-gold 色相）不同色相，分开登记"
+      "$description": "优惠券卡片「已膨胀」印章描边/文字色（accentGoldMember.gold2 #F0CB72），精确对应 color.member-gold.300；与会员券主色（rank-gold 色相）不同色相，分开登记"
     },
     "stamp-size": {
       "$type": "dimension",
@@ -139,7 +139,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片「已膨胀」印章直径 40px，不在通用 dimension 阶梯里"
     },
     "amount-width": {
       "$type": "dimension",
@@ -150,7 +150,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片左侧面额区固定宽度 102px，决定面额区与右侧信息区的分栏比例，不在通用 dimension 阶梯里；与「已膨胀」印章直径、按钮内边距等纯装饰性数值不同，这是卡片的核心结构尺寸，因此登记为组件值而不是简化省略"
+      "$description": "优惠券卡片左侧面额区固定宽度 102px，决定面额区与右侧信息区的分栏比例，不在通用 dimension 阶梯里；与「已膨胀」印章直径、按钮内边距等纯装饰性数值不同，这是卡片的核心结构尺寸，因此登记为组件值而不是简化省略"
     },
     "divider": {
       "$type": "color",
@@ -161,7 +161,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「使用范围」行上方虚线分隔色（dark.black20），精确对应 color.neutral.200；语义层 border.default/subtle 分别别名到 neutral.100/50，都不精确对应"
+      "$description": "优惠券卡片「使用范围」行上方虚线分隔色（dark.black20），精确对应 color.neutral.200；语义层 border.default/subtle 分别别名到 neutral.100/50，都不精确对应"
     },
     "hint-text": {
       "$type": "typography",
@@ -177,7 +177,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值"
+      "$description": "优惠券卡片「剩余提示」（如「剩 3 天」）文字：11px/14px、字重 medium；语义层 text.standard.11 是同尺寸的 regular，没有 medium 变体，登记为组件值"
     },
     "stamp-rotation": {
       "$type": "number",
@@ -188,7 +188,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1deg)) 换算成角度，不写死角度数值"
+      "$description": "优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1deg)) 换算成角度，不写死角度数值"
     },
     "expand-height": {
       "$type": "dimension",
@@ -199,7 +199,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮固定高度 26px（其余两个按钮由内边距撑开，只有这一个按钮因为要给箭头贴图留白而设了固定高度），不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片「立即膨胀」按钮固定高度 26px（其余两个按钮由内边距撑开，只有这一个按钮因为要给箭头贴图留白而设了固定高度），不在通用 dimension 阶梯里"
     },
     "expand-arrow-width": {
       "$type": "dimension",
@@ -210,7 +210,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图宽度，不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图宽度，不在通用 dimension 阶梯里"
     },
     "expand-arrow-height": {
       "$type": "dimension",
@@ -221,7 +221,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图高度，不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图高度，不在通用 dimension 阶梯里"
     },
     "expand-arrow-left": {
       "$type": "dimension",
@@ -232,7 +232,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片「立即膨胀」按钮内箭头贴图的绝对定位左偏移（top 偏移 4px 复用已有 dimension.4），不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片「立即膨胀」按钮内箭头贴图的绝对定位左偏移（top 偏移 4px 复用已有 dimension.4），不在通用 dimension 阶梯里"
     },
     "panel-min-height": {
       "$type": "dimension",
@@ -243,7 +243,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片左侧面额区与右侧信息区的最小高度都是 99px（min-h-[99px]），保证不同内容（有无说明/使用范围）的两张卡片高度一致，不在通用 dimension 阶梯里；左右两处在 ddds 源码里是同一个取值，登记为一个组件值复用"
+      "$description": "优惠券卡片左侧面额区与右侧信息区的最小高度都是 99px，保证不同内容（有无说明/使用范围）的两张卡片高度一致，不在通用 dimension 阶梯里；左右两处是同一个取值，登记为一个组件值复用"
     },
     "content-min-height": {
       "$type": "dimension",
@@ -254,7 +254,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片右侧信息区里标题/剩余提示/说明这一段的最小高度 71px（min-h-[71px]，不含「使用范围」行），不在通用 dimension 阶梯里"
+      "$description": "优惠券卡片右侧信息区里标题/剩余提示/说明这一段的最小高度 71px（不含「使用范围」行），不在通用 dimension 阶梯里"
     },
     "button-text": {
       "$type": "typography",
@@ -270,7 +270,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合"
+      "$description": "优惠券卡片三种按钮（去使用/立即领取/立即膨胀）文案统一为 12px/14px、字重 medium；与 button.label-md（同尺寸组合，属于按钮组件）分属不同组件，各自登记，避免跨组件耦合"
     },
     "content-padding-right-with-button": {
       "$type": "dimension",
@@ -281,7 +281,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds 源码 pr-[78px]，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里"
+      "$description": "阶段 2 任务 5：按代理普查补充（右内边距 78px，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里"
     }
   }
 }

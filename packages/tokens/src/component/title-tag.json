@@ -10,7 +10,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）"
+        "$description": "标题前标签「疯抢」类型的背景色，Figma 专属值，色板任何色阶都没有精确对应（不是别名，直接保留字面值）"
       },
       "trend": {
         "$type": "color",
@@ -21,7 +21,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等"
+        "$description": "标题前标签「趋势」类型的背景色，Figma 专属值，与 color.orange.500(#FF7A00)/.400(#FF9633) 都不精确相等"
       },
       "baby": {
         "$type": "color",
@@ -32,7 +32,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相"
+        "$description": "标题前标签「宝妈严选」类型的背景色，Figma 专属值，色板没有粉色色相"
       },
       "select": {
         "$type": "color",
@@ -43,7 +43,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等"
+        "$description": "标题前标签「叮咚心选」类型的背景色，Figma 专属值，与 rank-gold/member-gold 色阶都不精确相等"
       },
       "brand-darkred": {
         "$type": "color",
@@ -54,7 +54,7 @@
             "provisional": true
           }
         },
-        "$description": "ddds 标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等"
+        "$description": "标题前标签「美麒麟」类型的背景色，Figma 专属值，与 color.red.700(#EC1212)/.500(#FF3133) 都不精确相等"
       }
     },
     "gradient": {
@@ -71,7 +71,7 @@
             "angle": 90
           }
         },
-        "$description": "ddds 标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等"
+        "$description": "标题前标签「新品」类型的渐变背景（`linear-gradient(90deg, ...)`，首尾各占 0%/100%），两个色标都是 Figma 专属值（不是别名），与语义层 gradient.* 各条目均不相等"
       }
     },
     "text-sm": {
@@ -88,7 +88,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合"
+      "$description": "标题前标签「小」尺寸（商品卡片）：10px/11px、字重 medium，现有组合文字样式没有覆盖这个字号+行高+字重组合"
     },
     "text-lg": {
       "$type": "typography",
@@ -104,7 +104,7 @@
           "provisional": true
         }
       },
-      "$description": "ddds 标题前标签「大」尺寸（商详页）：12px/14px、字重 medium"
+      "$description": "标题前标签「大」尺寸（商详页）：12px/14px、字重 medium"
     }
   }
 }

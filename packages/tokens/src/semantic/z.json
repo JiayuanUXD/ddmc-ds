@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+      "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
     },
     "sticky": {
       "$type": "number",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+      "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
     },
     "dropdown": {
       "$type": "number",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §4.1 要求核对补充的下拉菜单层级（如 <Menu> 标题栏右上角弹出操作菜单）。ddds 组件内联的 z-index 与这套语义层级无对应关系（见 z.base 等既有变量的说明）；取值介于 z.sticky（10）与 z.overlay（100）之间——下拉菜单需要盖住吸顶元素，但不应盖过全屏浮层/半屏面板/轻提示"
+      "$description": "阶段方案 §4.1 要求核对补充的下拉菜单层级（如 <Menu> 标题栏右上角弹出操作菜单）。组件内联的 z-index 与这套语义层级无对应关系（见 z.base 等既有变量的说明）；取值介于 z.sticky（10）与 z.overlay（100）之间——下拉菜单需要盖住吸顶元素，但不应盖过全屏浮层/半屏面板/轻提示"
     },
     "overlay": {
       "$type": "number",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+      "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
     },
     "sheet": {
       "$type": "number",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+      "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
     },
     "dialog": {
       "$type": "number",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10 补充的弹窗层级：取值介于 z.sheet（200）与 z.toast（300）之间——弹窗（如从半屏面板内触发的二次确认）需要能盖住半屏面板，但仍低于轻提示（sheet/rules.md「层级」一节已确立 Toast 始终位于最上层的策略，弹窗延续同一策略，不单独盖过 Toast）。ddds 弹窗.tsx 第 135 行的内联 zIndex:1000 与这套语义层级无对应关系，同 z.base 等既有变量的说明"
+      "$description": "阶段 3 任务 10 补充的弹窗层级：取值介于 z.sheet（200）与 z.toast（300）之间——弹窗（如从半屏面板内触发的二次确认）需要能盖住半屏面板，但仍低于轻提示（sheet/rules.md「层级」一节已确立 Toast 始终位于最上层的策略，弹窗延续同一策略，不单独盖过 Toast）。弹窗内联的 zIndex 1000 与这套语义层级无对应关系，同 z.base 等既有变量的说明"
     },
     "image-viewer": {
       "$type": "number",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b 补充的全屏看图层级：取值介于 z.dialog（250）与 z.toast（300）之间——ImageViewer 是覆盖整个设备容器的全屏浮层，语义上应该盖过弹窗/半屏面板等局部浮层，但仍延续 Toast 始终位于最上层的既有策略（sheet/rules.md「层级」一节），不盖过 Toast。ddds 没有对应的全屏看图组件，这里没有可比对的内联 z-index，同 z.base 等既有变量的说明"
+      "$description": "阶段 3 任务 13b 补充的全屏看图层级：取值介于 z.dialog（250）与 z.toast（300）之间——ImageViewer 是覆盖整个设备容器的全屏浮层，语义上应该盖过弹窗/半屏面板等局部浮层，但仍延续 Toast 始终位于最上层的既有策略（sheet/rules.md「层级」一节），不盖过 Toast。此前没有对应的全屏看图组件，没有可比对的内联 z-index，同 z.base 等既有变量的说明"
     },
     "toast": {
       "$type": "number",
@@ -86,7 +86,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段方案 §2 固定层级值（与 ddds 组件内联的 z-index 无对应关系，属于新定的语义层级系统）"
+      "$description": "阶段方案 §2 固定层级值（新定的语义层级系统，与各组件内联的 z-index 无对应关系）"
     }
   }
 }

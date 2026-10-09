@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "广告位图标容器宽高（图片按原尺寸居中、不超出容器）：ddds src/dev/pages/我的.tsx:452 width: 40, height: 40"
+      "$description": "广告位图标容器宽高 40×40，图片按原尺寸居中、不超出容器（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
     "indicator-track": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "导航点右半（未选中段）颜色：ddds src/dev/pages/我的.tsx:464 background: '#E8F9EE'"
+      "$description": "导航点右半（未选中段）颜色 #E8F9EE（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     }
   }
 }

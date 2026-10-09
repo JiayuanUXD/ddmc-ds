@@ -14,7 +14,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（ddds「优惠活动」楼层单条活动文案：13px/18px，src/blocks/优惠活动/index.tsx 第 26 行）。packages/blocks/src/promo-activities 目录已存在（阶段 1 起），但还没有专属的组件值文件；这是该楼层的第一条组件值，按普查证据补上，供后续复核该楼层实现是否已覆盖"
+      "$description": "阶段 2 任务 5：按代理普查补充（「优惠活动」楼层单条活动文案：13px/18px，Figma AJikPirZmrpaP59L6Gqhnn 25708:144137）。packages/blocks/src/promo-activities 目录已存在（阶段 1 起），但还没有专属的组件值文件；这是该楼层的第一条组件值，按普查证据补上，供后续复核该楼层实现是否已覆盖"
     }
   }
 }

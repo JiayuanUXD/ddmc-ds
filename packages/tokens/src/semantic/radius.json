@@ -295,7 +295,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库商详卡片圆角 12px"
+      "$description": "商详卡片圆角 12px"
     },
     "full": {
       "$type": "dimension",
@@ -306,7 +306,7 @@
           "provisional": true
         }
       },
-      "$description": "胶囊/全圆角；旧仓库多处用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯"
+      "$description": "胶囊/全圆角；多处设计用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯"
     },
     "smoothing": {
       "$type": "number",
@@ -317,7 +317,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/utils/squircle.ts 只导出了 Figma 精确路径（SQUIRCLE_18/22/26），没有单独的数值型平滑度常量。此处取 Figma/iOS「连续圆角」的通行默认值 60%（0.6）作为暂定值，供后续用 figma-squircle 一类库参数化重绘时使用；阶段 2 普查真实 Figma 节点后应可核实或替换。"
+      "$description": "此前只有 Figma 精确路径（SQUIRCLE_18/22/26），没有单独的数值型平滑度常量。此处取 Figma/iOS「连续圆角」的通行默认值 60%（0.6）作为暂定值，供后续用 figma-squircle 一类库参数化重绘时使用；阶段 2 普查真实 Figma 节点后应可核实或替换。"
     }
   }
 }

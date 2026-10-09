@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "首页头图高度：ddds src/dev/pages/首页.tsx:412 height: 290（hero-bg.png 头图，:411-414；遮罩层 :415 同为 290）"
+      "$description": "首页头图高度 290，遮罩层同为 290（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）"
     },
     "hero-mask": {
       "$type": "gradient",
@@ -34,7 +34,7 @@
           "angle": 180
         }
       },
-      "$description": "首页头图遮罩：ddds src/dev/pages/首页.tsx:416 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)"
+      "$description": "首页头图遮罩：180deg，rgba(0,0,0,0.45) 0% → rgba(0,0,0,0.12) 28% → rgba(0,0,0,0) 55%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）"
     }
   }
 }

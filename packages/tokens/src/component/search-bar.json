@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮深色底色，来自 ddds src/components/搜索栏/搜索栏.tsx 第 13 行 SEARCH_BTN_BG"
+      "$description": "搜索栏右侧搜索按钮深色底色（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "btn-width": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮宽度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 w-[52px]"
+      "$description": "搜索栏右侧搜索按钮宽度 52px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "btn-height": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 h-[28px]"
+      "$description": "搜索栏右侧搜索按钮高度 28px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "btn-radius": {
       "$type": "dimension",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏右侧搜索按钮圆角，来自 ddds src/components/搜索栏/搜索栏.tsx 第 34 行 rounded-[31.2px]"
+      "$description": "搜索栏右侧搜索按钮圆角 31.2px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "input-height": {
       "$type": "dimension",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 1 行注释「高 32」与第 19 行 AI 入口 size-[32px]"
+      "$description": "搜索栏高度 32，与左侧 AI 入口 32×32 同高（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "divider-height": {
       "$type": "dimension",
@@ -64,7 +64,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏扫码与输入区之间的分隔线高度，来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行"
+      "$description": "搜索栏扫码与输入区之间的分隔线高度（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     },
     "divider-bg": {
       "$type": "color",
@@ -75,7 +75,7 @@
           "provisional": true
         }
       },
-      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC），来自 ddds src/components/搜索栏/搜索栏.tsx 第 29 行"
+      "$description": "搜索栏扫码与输入区之间的分隔线颜色（dark.black20 #CCCCCC，Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）"
     }
   }
 }

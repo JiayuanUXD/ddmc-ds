@@ -61,7 +61,7 @@
       "200": {
         "$type": "color",
         "$value": "#B3E1FF",
-        "$description": "旧仓库 accentBlue.opacity30 (#B3E1FF)",
+        "$description": "色板 accentBlue.opacity30 (#B3E1FF)",
         "$extensions": {
           "com.ddmc": { "label": "蓝·200", "provisional": true, "figmaPath": "color/blue/200" }
         }
@@ -98,7 +98,7 @@
     "ai-badge-radius": {
       "$type": "dimension",
       "$value": "7px",
-      "$description": "ddds 加购栏「AI助手」提示条的非对称圆角……",
+      "$description": "加购栏「AI助手」提示条的非对称圆角……",
       "$extensions": {
         "com.ddmc": { "label": "加购栏·AI 提示条圆角", "provisional": true, "figmaPath": "add-to-cart-bar/ai-badge-radius" }
       }
@@ -118,7 +118,7 @@
         { "color": "#24D64E", "position": 0 },
         { "color": "#2DBA59", "position": 1 }
       ],
-      "$description": "旧仓库 gradient.green02，按钮 Primary 类型渐变",
+      "$description": "色板 gradient.green02（Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648），按钮 Primary 类型渐变",
       "$extensions": {
         "com.ddmc": { "label": "渐变·品牌", "provisional": true, "figmaPath": "gradient/brand", "angle": 90 }
       }

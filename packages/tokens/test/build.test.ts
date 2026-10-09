@@ -285,11 +285,11 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(space9?.modes).toBeUndefined()
   })
 
-  it('渐变变量还原 ddds 的真实角度与色标位置，不再统一按 90deg/两段生成（阶段 1 任务 1）', () => {
+  it('渐变变量还原设计稿的真实角度与色标位置，不再统一按 90deg/两段生成（阶段 1 任务 1）', () => {
     const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
     // 语义层：按钮品牌渐变实测就是 90deg（bg-gradient-to-r），首尾各占 0%/100%
     expect(css).toContain('--gradient-brand: linear-gradient(90deg, #24D64E 0%, #2DBA59 100%);')
-    // 促销栏「膨胀」「TOP」：ddds 是 180deg 竖向渐变，TOP 还有一个 55% 的中间色标
+    // 促销栏「膨胀」「TOP」：设计取值是 180deg 竖向渐变，TOP 还有一个 55% 的中间色标
     expect(css).toContain('--promo-bar-surge-bg: linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%);')
     expect(css).toContain('--promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);')
     // 优惠券卡片：斜向小角度渐变与非对称色标位置，cta-bg 的第二个色标超过 100%（合法 CSS，原样还原）
@@ -298,7 +298,7 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     expect(css).toContain('--coupon-card-regular-bg: linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%);')
     expect(css).toContain('--coupon-card-cta-bg: linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%);')
     expect(css).toContain('--coupon-card-expand-bg: linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%);')
-    // 标题前标签「新品」渐变：ddds 也是 90deg
+    // 标题前标签「新品」渐变：设计取值也是 90deg
     expect(css).toContain('--title-tag-gradient-new: linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%);')
   })
 

@@ -19,7 +19,7 @@
           "angle": 270
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」表格右侧渐隐提示，暗示可横向滚动）。对应 ddds「配料营养」楼层（src/blocks/配料营养/index.tsx），是同一个楼层在 Figma 侧与 ddds 实现侧的两个名字；规划阶段 4 落地"
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」表格右侧渐隐提示，暗示可横向滚动）。对应「配料营养」楼层（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034），「营养成分」与「配料营养」是同一个楼层的两个名字；规划阶段 4 落地"
     },
     "title-text": {
       "$type": "typography",
@@ -35,7 +35,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。ddds「配料营养」楼层的同位置标题（第 43 行「标题样式」）没有显式设置字重，渲染为默认 400——与设计上下文给出的 600 不一致，按更接近设计意图的普查值登记，供阶段 4 核实并统一"
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「营养成分」标题：16px/18px、字重 semibold）。按设计上下文的普查值登记，供阶段 4 核实并统一"
     },
     "card-bg": {
       "$type": "color",
@@ -46,7 +46,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」配料卡与营养表底色 #FAFAFC（src/blocks/配料营养/index.tsx 第 11 行）"
+      "$description": "阶段 4 任务 8：「配料营养」配料卡与营养表底色 #FAFAFC（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "switcher-bg": {
       "$type": "color",
@@ -57,7 +57,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器底色 #F8F8F9（src/blocks/配料营养/index.tsx 第 13 行）"
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器底色 #F8F8F9（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "table-fade-width": {
       "$type": "dimension",
@@ -68,7 +68,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格右侧 40px 渐隐遮罩宽度（src/blocks/配料营养/index.tsx 第 85 行）"
+      "$description": "阶段 4 任务 8：「配料营养」表格右侧 40px 渐隐遮罩宽度（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "switcher-radius": {
       "$type": "dimension",
@@ -79,7 +79,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器外框圆角 13px（src/blocks/配料营养/index.tsx 第 67 行）"
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "switcher-active-radius": {
       "$type": "dimension",
@@ -90,7 +90,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」规格切换器选中项圆角 14px（src/blocks/配料营养/index.tsx 第 72 行）"
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "first-col-border-width": {
       "$type": "dimension",
@@ -101,7 +101,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右侧分隔边框宽度 0.6px（src/blocks/配料营养/index.tsx 第 49 行）"
+      "$description": "阶段 4 任务 8：「配料营养」表格首列右侧分隔边框宽度 0.6px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     },
     "table-first-col-padding-right": {
       "$type": "dimension",
@@ -112,7 +112,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：ddds「配料营养」表格首列右内边距 11px（src/blocks/配料营养/index.tsx 第 48 行）"
+      "$description": "阶段 4 任务 8：「配料营养」表格首列右内边距 11px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
     }
   }
 }

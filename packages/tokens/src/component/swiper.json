@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b：ddds 首页 Banner（~/App/ddds/src/dev/pages/首页.tsx:309-318）与商品主图区（~/App/ddds/src/blocks/商品主图区/index.tsx:30）都只是静态单图，源码没有真正的多图轮播，因此没有专属的指示点几何证据。这里改用 ddds 唯一真实存在的圆点分页指示器——关联推荐区块的翻页点（~/App/ddds/src/blocks/关联推荐/index.tsx:80，style.width/height 均为 6）——作为最接近的同类证据；与既有数值阶梯 size.6 精确相等，直接引用"
+      "$description": "阶段 3 任务 13b：首页 Banner 与商品主图区都是静态单图，没有专属的指示点几何证据。这里改用关联推荐楼层的圆点翻页指示器（6×6，Figma AJikPirZmrpaP59L6Gqhnn 25708:143259）作为最接近的同类证据；与既有数值阶梯 size.6 精确相等，直接引用"
     },
     "indicator-dot-spacing": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b：同 indicator-dot-size，ddds 关联推荐翻页点之间的 gap 为 6（~/App/ddds/src/blocks/关联推荐/index.tsx:77 的 style.gap:6），与既有数值阶梯 space.6 精确相等，直接引用"
+      "$description": "阶段 3 任务 13b：同 indicator-dot-size，关联推荐翻页点之间的间距为 6（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），与既有数值阶梯 space.6 精确相等，直接引用"
     },
     "indicator-dot-radius": {
       "$type": "dimension",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b：ddds 关联推荐翻页点为完全圆形（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.borderRadius:'50%'），复用与其余组件（按钮、标签、HomeIndicator 等）同一个「全圆角」组件值 radius.full（9999px），不新注册一个数值"
+      "$description": "阶段 3 任务 13b：关联推荐翻页点为完全圆形（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），复用与其余组件（按钮、标签、HomeIndicator 等）同一个「全圆角」组件值 radius.full（9999px），不新注册一个数值"
     },
     "indicator-dot-color": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b：关联推荐翻页点未选中色是 dark.black20（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.background 三元表达式），但那是圆点叠在白色卡片上的场景；本组件的轮播叠在照片上（首页头图/商品主图），照搬深色圆点在任意照片背景上对比度不可控。ddds 自己对「叠在照片/深色遮罩之上的元素」有一套专用的半透明白色阶梯（~/App/ddds/src/tokens/colors.ts:27-41 的 light.*，如商品主图区锚点胶囊文字/图标即用 light.white，见 ~/App/ddds/src/blocks/商品主图区/index.tsx:42,54），改用这套阶梯里的 tertiary 档（rgba(255,255,255,0.35)，即 color.white.1000-a35）表示未选中/弱化状态，与该阶梯自身的层级含义一致"
+      "$description": "阶段 3 任务 13b：关联推荐翻页点未选中色是 dark.black20（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259），但那是圆点叠在白色卡片上的场景；本组件的轮播叠在照片上（首页头图/商品主图），照搬深色圆点在任意照片背景上对比度不可控。色板对「叠在照片/深色遮罩之上的元素」有一套专用的半透明白色阶梯（light.*，Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648；如商品主图区锚点胶囊文字/图标即用 light.white，Figma AJikPirZmrpaP59L6Gqhnn 25708:142881），改用这套阶梯里的 tertiary 档（rgba(255,255,255,0.35)，即 color.white.1000-a35）表示未选中/弱化状态，与该阶梯自身的层级含义一致"
     },
     "indicator-active-dot-color": {
       "$type": "color",
@@ -53,7 +53,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13b：同 indicator-dot-color 的推理——选中/强调态取同一套 light.* 阶梯里最亮的一档 light.white（100% 不透明白，即 color.white.1000），与商品主图区锚点胶囊文字/图标使用的档位一致（~/App/ddds/src/blocks/商品主图区/index.tsx:42,54）"
+      "$description": "阶段 3 任务 13b：同 indicator-dot-color 的推理——选中/强调态取同一套 light.* 阶梯里最亮的一档 light.white（100% 不透明白，即 color.white.1000），与商品主图区锚点胶囊文字/图标使用的档位一致（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）"
     }
   }
 }

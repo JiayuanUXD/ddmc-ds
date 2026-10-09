@@ -9,7 +9,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/开关/开关.tsx:25（sizeMap「大」的 width: 56），不在通用 dimension 阶梯里（阶梯到 44 之后直接跳到 72）"
+      "$description": "「大」尺寸宽 56（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），不在通用 dimension 阶梯里（阶梯到 44 之后直接跳到 72）"
     },
     "width-medium": {
       "$type": "dimension",
@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/开关/开关.tsx:26（sizeMap「中」的 width: 48），不在通用 dimension 阶梯里；「小」尺寸的宽度 32 已在阶梯里，直接复用 size['32']，不重复登记"
+      "$description": "「中」尺寸宽 48（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），不在通用 dimension 阶梯里；「小」尺寸的宽度 32 已在阶梯里，直接复用 size['32']，不重复登记"
     },
     "track-off": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/开关/开关.tsx:19（TRACK_OFF = '#E8E8EA'），ddds 自己注明「Figma iOS系统灰，不在通用色板中」，与最接近的 color.neutral.100（#E6E6E6）不完全一致，登记为组件值"
+      "$description": "关闭态轨道色 #E8E8EA（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），Figma iOS 系统灰，不在通用色板中，与最接近的 color.neutral.100（#E6E6E6）不完全一致，登记为组件值"
     },
     "thumb-shadow": {
       "$type": "string",
@@ -42,7 +42,7 @@
           "provisional": true
         }
       },
-      "$description": "旧仓库 src/components/开关/开关.tsx:30（THUMB_SHADOW，ddds 注释「2dp+24dp」两层阴影），与现有 shadow.level-1~4（均为单层）都不同，登记为原始 CSS box-shadow 字符串（与 motion.easing.* 用 string 类型保存原始 CSS 值是同一种做法）"
+      "$description": "滑块两层阴影（2dp+24dp，Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862），与现有 shadow.level-1~4（均为单层）都不同，登记为原始 CSS box-shadow 字符串（与 motion.easing.* 用 string 类型保存原始 CSS 值是同一种做法）"
     }
   }
 }
