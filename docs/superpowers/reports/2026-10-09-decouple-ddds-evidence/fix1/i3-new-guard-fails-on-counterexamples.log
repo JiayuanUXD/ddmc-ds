@@ -1,0 +1,68 @@
+# 修复轮 1 · I-3：新守卫在同一个副本（已写入评审的反证）里失败，逐条列出反证
+
+ RUN  v4.1.11 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/fix1/guard-copy/tools/structure
+
+ ❯ test/independent-repo.test.ts (4 tests | 2 failed) 418ms
+     × 文件路径与文件内容都不出现旧仓库名（大小写不敏感），只有逐行白名单里的行例外 269ms
+     × 没有任何代码、脚本或配置引用本机的旧仓库目录（白名单里的行也查带引号的路径字面量） 145ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/independent-repo.test.ts > 与旧仓库解耦：现行内容不再提它 > 文件路径与文件内容都不出现旧仓库名（大小写不敏感），只有逐行白名单里的行例外
+AssertionError: expected [ '.github/workflows/ci.yml:4', …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".github/workflows/ci.yml:4",
++   "CLAUDE.md:2",
++   "extra.json:1",
++   "package.json:25",
++   "packages/blocks/test/browser/touch-targets.test.tsx:360",
++   "scripts/sync.sh:2",
++   "tools/governance/src/seeds-phase1.ts:61",
++ ]
+
+ ❯ test/independent-repo.test.ts:110:23
+    108|       if (hits.length > 0) offenders.push(`${rel}:${hits.slice(0, 5).j…
+    109|     }
+    110|     expect(offenders).toEqual([])
+       |                       ^
+    111|   })
+    112|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/independent-repo.test.ts > 与旧仓库解耦：现行内容不再提它 > 没有任何代码、脚本或配置引用本机的旧仓库目录（白名单里的行也查带引号的路径字面量）
+AssertionError: expected [ '.github/workflows/ci.yml:4', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".github/workflows/ci.yml:4",
++   "CLAUDE.md:2",
++   "extra.json:1",
++   "package.json:25",
++   "scripts/sync.sh:2",
++ ]
+
+ ❯ test/independent-repo.test.ts:140:23
+    138|       })
+    139|     }
+    140|     expect(offenders).toEqual([])
+       |                       ^
+    141|   })
+    142| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  17:02:46
+   Duration  695ms (transform 16ms, setup 0ms, import 209ms, tests 418ms, environment 0ms)
+
