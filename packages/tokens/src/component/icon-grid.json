@@ -44,17 +44,6 @@
       },
       "$description": "金刚位图标右上角红色角标底色，ddds src/components/金刚位/金刚位.tsx:55 原值 '#FF3133'"
     },
-    "badge-font-size": {
-      "$type": "dimension",
-      "$value": "9px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "金刚位·角标字号",
-          "provisional": true
-        }
-      },
-      "$description": "金刚位角标文字字号，ddds src/components/金刚位/金刚位.tsx:66 原值 fontSize 9"
-    },
     "badge-line-height": {
       "$type": "dimension",
       "$value": "10px",

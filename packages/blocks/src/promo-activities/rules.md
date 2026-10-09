@@ -67,3 +67,11 @@ blocks.PromoActivities.render(
   demoBlockContext('promo-activities-1'),
 )
 ```
+
+## 已登记、尚未使用的设计变量
+
+下面这条组件值登记在 `packages/tokens/src/component/promo-activities.json`，本楼层的活动文案没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+
+| 设计变量 | 取值 | 出处 | 为什么保留 |
+|---|---|---|---|
+| `promo-activities.item-text` | `13px/18px · 字重 400` | ddds「优惠活动」楼层单条活动文案（src/blocks/优惠活动/index.tsx 第 26 行） | 普查文字样式 13px/18px、字重 400（1 次）只靠它覆盖 |

@@ -155,3 +155,11 @@ function MoreMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 | 场景 | 替代组件 |
 |------|---------|
 | 需要全屏遮罩的操作确认 | `Dialog` |
+
+## 间接使用的设计变量
+
+下面这条组件值本组件确实用到，但用法在组件目录之外，`pnpm manifest` 的静态扫描（只读组件目录里的代码）看不到，所以本页「设计变量」一节里没有它。2026-10-09 舍弃文档站「设计变量 · 组件值」页时补记（原来只有那个页面列得出它）。
+
+| 设计变量 | 取值 | 用在哪里 | 为什么「设计变量」一节列不出 |
+|---|---|---|---|
+| `menu.arrow-right` | `18px` | `packages/ui/src/token-values.ts` 把它解析成数字 `MENU_ARROW_RIGHT_PX`，作 `arrowRight` 的默认值（见上面 Props 表） | `arrowRight` 要参与 `paddingRight` 的数值运算，只能在 `token-values.ts`（允许读解析后取值的少数文件之一）里取数字；Menu 目录里只有 `MENU_ARROW_RIGHT_PX`，没有变量路径 |

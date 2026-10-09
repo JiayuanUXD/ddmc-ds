@@ -63,3 +63,12 @@ blocks.ProductGallery.render(
 ## 触控热区
 
 锚点胶囊同一行、间距 9px，横向扩到 44px 会重叠（CONVENTIONS §8.3）。用 `hit-area-min-y` 只加高，视觉宽可以小于 44px。纵向命中高 44px。
+
+## 已登记、尚未使用的设计变量
+
+下面这些组件值登记在 `packages/tokens/src/component/product-main-image.json`——组名沿用 ddds「商品主图区」的旧叫法，没有同名组件，路径不改名。本楼层按上面「视觉简化」把两条斜向压暗渐变合并成 `product-gallery.scrim-top`/`scrim-bottom`，没有用到它们，所以本页「设计变量」一节（只列实现真正用到的）里没有它们。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这两道渐变只靠它们精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它们）。
+
+| 设计变量 | 取值 | 出处 | 为什么保留 |
+|---|---|---|---|
+| `product-main-image.dim-gradient-top` | `rgba(0,41,27,0) 69.41% → rgba(0,41,27,0.4) 84.12%` | ddds「商品主图区」主图压暗渐变第一层，角度 178.04°（src/blocks/商品主图区/index.tsx 第 10 行） | 普查里这道渐变（1 次）只靠它覆盖 |
+| `product-main-image.dim-gradient-bottom` | `rgba(0,41,27,0.6) 13.12% → rgba(0,41,27,0) 33.97%` | 同一处的第二层，角度 176.21°（第 11 行） | 普查里这道渐变（1 次）只靠它覆盖 |

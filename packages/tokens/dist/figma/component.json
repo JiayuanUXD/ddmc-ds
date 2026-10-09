@@ -1262,18 +1262,6 @@
         }
       }
     },
-    "badge-font-size": {
-      "$type": "dimension",
-      "$value": "9px",
-      "$description": "金刚位角标文字字号，ddds src/components/金刚位/金刚位.tsx:66 原值 fontSize 9",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "金刚位·角标字号",
-          "provisional": true,
-          "figmaPath": "icon-grid/badge-font-size"
-        }
-      }
-    },
     "badge-line-height": {
       "$type": "dimension",
       "$value": "10px",
@@ -2394,30 +2382,6 @@
         }
       }
     },
-    "image-badge-text-dark": {
-      "$type": "color",
-      "$value": "#333333",
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类）：按代理普查补充（设计上下文「商品图-三」图片角标复合文字色 #333333，与 image-badge-text-style/image-badge-mini-text 两个已有文字样式变量同属一处图片角标，分别对应角标上 13px 粗体与 6.5px 半粗体两段文字的颜色，此前只登记了字体样式没有登记颜色；色板无精确对应）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品卡片·图片角标深灰文字",
-          "provisional": true,
-          "figmaPath": "product-card/image-badge-text-dark"
-        }
-      }
-    },
-    "image-tag-right-gap": {
-      "$type": "dimension",
-      "$value": "69px",
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右标签相关间距 69px，不在通用 dimension 阶梯里）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品卡片·图片右侧标签间距",
-          "provisional": true,
-          "figmaPath": "product-card/image-tag-right-gap"
-        }
-      }
-    },
     "light-green-badge-bg": {
       "$type": "color",
       "$value": "#E6F8EC",
@@ -2741,92 +2705,6 @@
           "label": "商品主图区·顶部压暗色",
           "provisional": true,
           "figmaPath": "product-gallery/scrim-top"
-        }
-      }
-    }
-  },
-  "product-image-tag-single": {
-    "bg-green": {
-      "$type": "color",
-      "$value": "{product-image-tag.bg-green}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-green。原说明：绿色底 #52C41A（第 13 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·绿色底",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/bg-green"
-        }
-      }
-    },
-    "bg-orange": {
-      "$type": "color",
-      "$value": "{product-image-tag.bg-orange}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.bg-orange。原说明：橙色底 #FF6B35（第 11 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·橙色底",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/bg-orange"
-        }
-      }
-    },
-    "bg-pink": {
-      "$type": "color",
-      "$value": "{product-image-tag.bg-pink}",
-      "$description": "已废弃（阶段 3 任务 8）：ProductImageTag 组件落地，组名从 product-image-tag-single 改为 product-image-tag（与组件目录 kebab 名一致，见 task-8-rulings.md 裁决 1），按弃用流程走（不直接改名）：这里只保留别名，取值改为指向 product-image-tag.bg-pink，两者数值相同。原说明（阶段 2 任务 5）：ddds 源码文件头部注释明确写「Styles are inlined per Figma spec — no token abstraction」，5 个变体色全部按 Figma 字面量登记；粉红底 #FF4D7E（src/components/商品图标签-单/商品图标签-单.tsx 第 10 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·粉红底",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/bg-pink"
-        }
-      }
-    },
-    "border-gray": {
-      "$type": "color",
-      "$value": "{product-image-tag.border-gray}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-gray。原说明：白底灰字变体的描边色 #D9D9D9（第 15 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·白底灰字描边",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/border-gray"
-        }
-      }
-    },
-    "border-red": {
-      "$type": "color",
-      "$value": "{product-image-tag.border-red}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.border-red。原说明：与 text-red 同一行的描边色（第 14 行，`border border-[#FF4D4F]`）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·白底红字描边",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/border-red"
-        }
-      }
-    },
-    "text-gray": {
-      "$type": "color",
-      "$value": "{product-image-tag.text-gray}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-gray。原说明：白底灰字变体的文字色 #8C8C8C（第 15 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·白底灰字",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/text-gray"
-        }
-      }
-    },
-    "text-red": {
-      "$type": "color",
-      "$value": "{product-image-tag.text-red}",
-      "$description": "已废弃（阶段 3 任务 8）：同 bg-pink 的组名迁移说明，指向 product-image-tag.text-red。原说明：第 6 个变体「白底红字」的文字色 #FF4D4F（第 14 行）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "商品图标签-单·白底红字",
-          "provisional": true,
-          "figmaPath": "product-image-tag-single/text-red"
         }
       }
     }
@@ -4255,20 +4133,6 @@
       }
     }
   },
-  "tab": {
-    "padding-x-two-col": {
-      "$type": "dimension",
-      "$value": "{tabs.padding-x-two-col}",
-      "$description": "已废弃（阶段 3 任务 12）：Tabs 组件落地，组名从 tab 改为 tabs（与组件目录 kebab 名一致，见 task-12-rulings.md 裁决 1），按弃用流程走（不直接改名）：这里只保留别名，取值改为指向 tabs.padding-x-two-col，两者数值相同。原说明（阶段 2 任务 5）：ddds「选项卡」组件二列布局左右内边距各 60px（src/components/选项卡/选项卡.tsx 第 122-123 行；三列及以上布局不设内边距）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "选项卡·二列布局左右内边距",
-          "provisional": true,
-          "figmaPath": "tab/padding-x-two-col"
-        }
-      }
-    }
-  },
   "tabs": {
     "padding-x-two-col": {
       "$type": "dimension",
@@ -4341,18 +4205,6 @@
           "label": "标签·红色浅底",
           "provisional": true,
           "figmaPath": "tag/bg-red-subtle"
-        }
-      }
-    },
-    "border-green-subtle": {
-      "$type": "color",
-      "$value": "{color.green.200}",
-      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「关联推荐」商品卡「标签/营销」描边色 #B3E9C6，精确对应 color.green.200；命中 8 次，出现在同一推荐卡片的 5 个重复实例里）。与既有 bg-red-subtle/bg-blue-subtle 同一套「标签浅底」体系，补上绿色描边这一档；配套底色 #F2FBF5 已由 color.green.50 覆盖，不单独登记",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "标签·绿色浅底描边",
-          "provisional": true,
-          "figmaPath": "tag/border-green-subtle"
         }
       }
     }

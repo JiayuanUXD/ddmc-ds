@@ -4,12 +4,11 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（102 个）
+## 文字样式（97 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 加购栏·AI 入口提示条文字 | 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/ai-badge-text | 是 |
-| 加购栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | add-to-cart-bar/badge-text | 是 |
 | 徽标·文字样式-大 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-large | 是 |
 | 徽标·文字样式-小 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | badge/label-text-small | 是 |
 | 按钮·文字·中号 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | button/label-md | 是 |
@@ -39,7 +38,6 @@
 | 定位·福利中心印章文字排版 | 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif，字间距 -0.5px | location-bar/welfare-stamp-text | 是 |
 | 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
-| 标题栏·购物车角标文字 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/badge-text | 是 |
 | 标题栏·大号标题 | 600 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/title-large | 是 |
 | NoticeBar·CTA 按钮文案 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/action-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
@@ -48,7 +46,6 @@
 | 商品卡片·图片缩略角标文字 | 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/image-badge-mini-text | 是 |
 | 商品卡片·图片角标文字 | 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif，字间距 -0.13px | product-card/image-badge-text-style | 是 |
 | 商品卡片·榜单角标单字 | 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/rank-badge-char-text | 是 |
-| 商品图标签-单·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag-single/text | 是 |
 | 商品图标签·文字样式 | 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-image-tag/text | 是 |
 | 首屏信息区·真诚卡文案 | 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-summary/sincerity-card-text | 是 |
 | 个人中心头部·立即开通文字样式 | 500 12px/17.39px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-header/action-text | 是 |
@@ -59,8 +56,6 @@
 | 个人中心头部·会员年限单位样式 | 700 10px/14px DdmcSans, 'PingFang SC', sans-serif | profile-header/years-unit-text | 是 |
 | 订单栏·跟踪卡状态文字样式 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-order-belt/tracking-status-text | 是 |
 | 优惠活动·活动文案 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-activities/item-text | 是 |
-| 促销栏·膨胀艺术字 | 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/surge-label-text | 是 |
-| 促销栏·TOP 艺术字 | 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-bar/top-label-text | 是 |
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
@@ -126,11 +121,10 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（43 个）
+## 渐变（42 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
-| 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |

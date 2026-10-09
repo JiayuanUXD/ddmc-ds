@@ -60,7 +60,7 @@ function collectTokenPathsFromDir(dir: string): Set<string> {
 // （两份独立字面量凑巧相同时同样"相等"），这里额外钉住"确实改成了别名写法"这件事本身，源文件里不应该
 // 再各自维护一份独立字面量。typography 是复合类型，本仓库的既有惯例是整份 $value 用一个字符串别名
 // （而不是逐字段分别别名——那是弃用流程"新旧两个不同路径需要分别核对"时才用的写法，见
-// product-image-tag-single.json 的 text 字段；这里是"消灭重复定义"，两者语义完全相同，直接整份
+// 已删除（2026-10-09）的 product-image-tag-single.json 的 text 字段；这里是"消灭重复定义"，两者语义完全相同，直接整份
 // 别名最简单、构建期 Style Dictionary 原生支持解析出同一个对象）。
 describe('组件值字面量去重：badge.label-text-small / keyboard.key-text 改为别名（Track D，源文件层面）', () => {
   it('badge.json 的 label-text-small.$value 是字符串别名 "{text.header.10}"，不是独立的字面量对象', () => {

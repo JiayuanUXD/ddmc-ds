@@ -22,23 +22,6 @@
       },
       "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。ddds src/components/标题栏/标题栏.tsx:4 的注释直接写明「高度 42px（px-9 + 24px 内容）」——这是源码自己声明的值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸"
     },
-    "badge-text": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.10}",
-        "lineHeight": "{font.line-height.12}",
-        "fontWeight": "{font.weight.medium}"
-      },
-      "$extensions": {
-        "com.ddmc": {
-          "label": "标题栏·购物车角标文字",
-          "provisional": true,
-          "deprecated": { "replacedBy": "badge.label-text-small", "since": "2026-09-27" }
-        }
-      },
-      "$description": "已废弃（阶段 3 任务 5）：NavBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值是 ddds 标题栏自绘角标的 9px/10px/字重 semibold（src/components/标题栏/标题栏.tsx:84；现有组合文字样式没有这个字号，当时登记为组件值）；ddds 标题栏这个自绘角标既不匹配 Badge/徽标的「大」变体（16px/11px/500）也不匹配「小」变体（12px/10px/500），Badge 落地时按裁决 1 取最接近的「小」变体近似（残留的尺寸/字重偏差见 task-5-report.md 对比表），故这里改写为与 badge.label-text-small 一致的取值，只作为已废弃别名保留"
-    },
     "title-large": {
       "$type": "typography",
       "$value": {

@@ -53,7 +53,7 @@ ddds 标题栏（`TitleBar`）的购物车角标是自己手绘的 `CartBadge`�
 
 `Badge` 组件落地后，按裁决 1 的规则：ddds 宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={badge.count} />`（`bordered` 保留 ddds 始终描边这一点）。`badge` prop 本身是 Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`），CONVENTIONS.md §7：与 `CartButton`/`AddToCartBar`/`TabBar` 统一，原名 `cartBadge`（number）。
 
-**这会让 `NavBar` 的角标基准图产生可见变化**（直径 14px→12px，字重 semibold→medium，字号 9px→10px、行高 10px→12px），已在 task-5-report.md 的基准图变化清单里列出；`nav-bar.badge-text` 随之标记为已弃用（见 `packages/tokens/src/component/nav-bar.json`），组件代码不再引用它。
+**这会让 `NavBar` 的角标基准图产生可见变化**（直径 14px→12px，字重 semibold→medium，字号 9px→10px、行高 10px→12px），已在 task-5-report.md 的基准图变化清单里列出；`nav-bar.badge-text` 随之标记为已弃用，组件代码不再引用它；这个弃用别名 2026-10-09 已从 `packages/tokens/src/component/nav-bar.json` 删除。
 
 ## 关键 Props 与约定
 

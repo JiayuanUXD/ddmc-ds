@@ -47,6 +47,15 @@ dist/           构建产物（提交进仓库，见下）
 
 本阶段（含任务 5「按覆盖率补全设计变量」）没有对任何真实变量做阶梯合并/改名，没有任何真实变量被弃用；机制与测试已就位，供后续阶段真的需要合并/改名某个阶梯档位时使用。
 
+弃用别名在引用全部迁走后可以删除：2026-10-09 舍弃文档站「设计变量 · 组件值」页时，阶段 3 留下的 13 条组件值弃用别名
+（`tab.*`、`product-image-tag-single.*` 两组整组，以及 `add-to-cart-bar.badge-text`、`nav-bar.badge-text`、`promo-bar.surge-label-text`、
+`promo-bar.top-label-text`）已经没有任何引用，一并删除（弃用别名本来就不参与覆盖率比对）。清单与逐条复核见
+`docs/superpowers/reports/2026-10-09-drop-component-values-evidence/`。
+
+组件值（`src/component/`）在文档站只出现在组件页上：「设计变量」一节列组件实现真正用到的（`pnpm manifest` 的使用清单），
+实现没用到、又要保留的（比如普查里有取值只靠它覆盖），写进所属组件 `rules.md` 的「已登记、尚未使用的设计变量」一节；
+`apps/docs/test/component-token-visibility.test.ts` 守着「每一条组件值都在其中一处」。
+
 ## 模式（阶段 2 任务 4 需求 6）
 
 语义颜色文件按 `<名>.<模式>.json` 命名声明所属模式，`light` 是默认模式，取值随主流程解析、写入

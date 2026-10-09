@@ -96,3 +96,11 @@ import { CouponCard } from '@ddmc-ds/biz'
   onScopePress={showScope}
 />
 ```
+
+## 已登记、尚未使用的设计变量
+
+下面这条组件值登记在 `packages/tokens/src/component/coupon-card.json`，本组件按上面「决策：两处布局细节做了简化」没有还原它对应的布局，实现里没有用到，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里间距 78 只靠它精确命中，删掉设计变量覆盖率就会下降；以后要像素级还原时直接引用。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+
+| 设计变量 | 取值 | 出处 | 为什么保留 |
+|---|---|---|---|
+| `coupon-card.content-padding-right-with-button` | `78px` | ddds 优惠券卡片带按钮时信息区的 `pr-[78px]`（src/components/优惠券卡片/优惠券卡片.tsx 第 72 行） | 普查间距 78（1 次）只靠它覆盖 |

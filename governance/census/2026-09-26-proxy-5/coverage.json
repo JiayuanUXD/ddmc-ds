@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-29T11:48:17.614Z",
+  "generatedAt": "2026-10-09T02:52:09.981Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -55,9 +55,9 @@
   },
   "byTier": {
     "semantic": 1610,
-    "componentPhase1": 29,
+    "componentPhase1": 28,
     "componentPhase2": 130,
-    "exception": 41
+    "exception": 42
   },
   "coverageWithoutPhase2Components": 0.9236,
   "values": [
@@ -2024,9 +2024,8 @@
       "key": "#333333",
       "count": 3,
       "status": "exact",
-      "token": "product-card.image-badge-text-dark",
+      "token": "product-card.out-of-stock-dark-bg",
       "tokens": [
-        "product-card.image-badge-text-dark",
         "product-card.out-of-stock-dark-bg"
       ],
       "distance": 0,
@@ -3610,12 +3609,7 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
       "count": 1,
-      "status": "exact",
-      "token": "button.danger-gradient-bg",
-      "tokens": [
-        "button.danger-gradient-bg"
-      ],
-      "distance": 0,
+      "status": "exception",
       "samples": [
         {
           "source": "设计上下文",
@@ -4209,12 +4203,12 @@
       "group": "spacing",
       "key": "69",
       "count": 1,
-      "status": "exact",
-      "token": "product-card.image-tag-right-gap",
+      "status": "snapped",
+      "token": "product-card.new-user-content-height",
       "tokens": [
-        "product-card.image-tag-right-gap"
+        "product-card.new-user-content-height"
       ],
-      "distance": 0,
+      "distance": 1,
       "samples": [
         {
           "source": "设计上下文",

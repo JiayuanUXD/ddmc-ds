@@ -5,8 +5,7 @@ export const vars = {
   },
   "addToCartBar": {
     "aiBadgeRadius": "var(--add-to-cart-bar-ai-badge-radius)",
-    "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)",
-    "badgeText": "var(--add-to-cart-bar-badge-text)"
+    "aiBadgeText": "var(--add-to-cart-bar-ai-badge-text)"
   },
   "badge": {
     "countPaddingXLarge": "var(--badge-count-padding-x-large)",
@@ -24,7 +23,6 @@ export const vars = {
     "glass": "var(--blur-glass)"
   },
   "button": {
-    "dangerGradientBg": "var(--button-danger-gradient-bg)",
     "labelMd": "var(--button-label-md)"
   },
   "cartButton": {
@@ -349,7 +347,6 @@ export const vars = {
   },
   "iconGrid": {
     "badgeBg": "var(--icon-grid-badge-bg)",
-    "badgeFontSize": "var(--icon-grid-badge-font-size)",
     "badgeLineHeight": "var(--icon-grid-badge-line-height)",
     "badgePaddingX": "var(--icon-grid-badge-padding-x)",
     "badgePaddingY": "var(--icon-grid-badge-padding-y)",
@@ -456,7 +453,6 @@ export const vars = {
     }
   },
   "navBar": {
-    "badgeText": "var(--nav-bar-badge-text)",
     "height": "var(--nav-bar-height)",
     "sideWidth": "var(--nav-bar-side-width)",
     "titleLarge": "var(--nav-bar-title-large)"
@@ -544,10 +540,8 @@ export const vars = {
     "imageBadgeMiniText": "var(--product-card-image-badge-mini-text)",
     "imageBadgeShadow": "var(--product-card-image-badge-shadow)",
     "imageBadgeText": "var(--product-card-image-badge-text)",
-    "imageBadgeTextDark": "var(--product-card-image-badge-text-dark)",
     "imageBadgeTextStyle": "var(--product-card-image-badge-text-style)",
     "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
-    "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
     "lightGreenBadgeBg": "var(--product-card-light-green-badge-bg)",
     "newUserContentHeight": "var(--product-card-new-user-content-height)",
     "newUserImageSize": "var(--product-card-new-user-image-size)",
@@ -578,16 +572,6 @@ export const vars = {
     "pillSelectedBg": "var(--product-gallery-pill-selected-bg)",
     "scrimBottom": "var(--product-gallery-scrim-bottom)",
     "scrimTop": "var(--product-gallery-scrim-top)"
-  },
-  "productImageTagSingle": {
-    "bgGreen": "var(--product-image-tag-single-bg-green)",
-    "bgOrange": "var(--product-image-tag-single-bg-orange)",
-    "bgPink": "var(--product-image-tag-single-bg-pink)",
-    "borderGray": "var(--product-image-tag-single-border-gray)",
-    "borderRed": "var(--product-image-tag-single-border-red)",
-    "text": "var(--product-image-tag-single-text)",
-    "textGray": "var(--product-image-tag-single-text-gray)",
-    "textRed": "var(--product-image-tag-single-text-red)"
   },
   "productImageTag": {
     "bgGreen": "var(--product-image-tag-bg-green)",
@@ -673,9 +657,7 @@ export const vars = {
     "redChipBorder": "var(--promo-bar-red-chip-border)",
     "surgeBg": "var(--promo-bar-surge-bg)",
     "surgeBorder": "var(--promo-bar-surge-border)",
-    "surgeLabelText": "var(--promo-bar-surge-label-text)",
     "surgeText": "var(--promo-bar-surge-text)",
-    "topLabelText": "var(--promo-bar-top-label-text)",
     "topTagBg": "var(--promo-bar-top-tag-bg)",
     "topTagText": "var(--promo-bar-top-tag-text)"
   },
@@ -913,9 +895,6 @@ export const vars = {
   "tabBar": {
     "aiCircleSize": "var(--tab-bar-ai-circle-size)"
   },
-  "tab": {
-    "paddingXTwoCol": "var(--tab-padding-x-two-col)"
-  },
   "tabs": {
     "paddingXTwoCol": "var(--tabs-padding-x-two-col)",
     "verticalInactiveBg": "var(--tabs-vertical-inactive-bg)",
@@ -924,8 +903,7 @@ export const vars = {
   },
   "tag": {
     "bgBlueSubtle": "var(--tag-bg-blue-subtle)",
-    "bgRedSubtle": "var(--tag-bg-red-subtle)",
-    "borderGreenSubtle": "var(--tag-border-green-subtle)"
+    "bgRedSubtle": "var(--tag-bg-red-subtle)"
   },
   "textArea": {
     "minHeight": "var(--text-area-min-height)"
@@ -1055,12 +1033,6 @@ export const values = {
       "fontSize": "9px",
       "lineHeight": "10px",
       "fontWeight": 500
-    },
-    "badgeText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "10px",
-      "lineHeight": "12px",
-      "fontWeight": 500
     }
   },
   "badge": {
@@ -1089,16 +1061,6 @@ export const values = {
     "glass": "9.7px"
   },
   "button": {
-    "dangerGradientBg": [
-      {
-        "color": "#FF3133",
-        "position": 0
-      },
-      {
-        "color": "#EC1212",
-        "position": 1
-      }
-    ],
     "labelMd": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
@@ -1957,7 +1919,6 @@ export const values = {
   },
   "iconGrid": {
     "badgeBg": "#FF3133",
-    "badgeFontSize": "9px",
     "badgeLineHeight": "10px",
     "badgePaddingX": "3px",
     "badgePaddingY": "2.5px",
@@ -2137,12 +2098,6 @@ export const values = {
     }
   },
   "navBar": {
-    "badgeText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "10px",
-      "lineHeight": "12px",
-      "fontWeight": 500
-    },
     "height": "42px",
     "sideWidth": "125px",
     "titleLarge": {
@@ -2333,7 +2288,6 @@ export const values = {
       "color": "rgba(39,95,237,0.5)"
     },
     "imageBadgeText": "#FF4E15",
-    "imageBadgeTextDark": "#333333",
     "imageBadgeTextStyle": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
       "fontSize": "13px",
@@ -2341,7 +2295,6 @@ export const values = {
       "fontWeight": 700,
       "letterSpacing": "-0.13px"
     },
-    "imageTagRightGap": "69px",
     "lightGreenBadgeBg": "#E6F8EC",
     "newUserContentHeight": "70px",
     "newUserImageSize": "100px",
@@ -2377,21 +2330,6 @@ export const values = {
     "pillSelectedBg": "rgba(0,0,0,0.4)",
     "scrimBottom": "rgba(0,41,27,0.4)",
     "scrimTop": "rgba(0,41,27,0.6)"
-  },
-  "productImageTagSingle": {
-    "bgGreen": "#52C41A",
-    "bgOrange": "#FF6B35",
-    "bgPink": "#FF4D7E",
-    "borderGray": "#D9D9D9",
-    "borderRed": "#FF4D4F",
-    "text": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "10px",
-      "lineHeight": "10px",
-      "fontWeight": 500
-    },
-    "textGray": "#8C8C8C",
-    "textRed": "#FF4D4F"
   },
   "productImageTag": {
     "bgGreen": "#52C41A",
@@ -2572,19 +2510,7 @@ export const values = {
       }
     ],
     "surgeBorder": "#E3CA9E",
-    "surgeLabelText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "11px",
-      "lineHeight": "14px",
-      "fontWeight": 400
-    },
     "surgeText": "#955931",
-    "topLabelText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "12px",
-      "lineHeight": "14px",
-      "fontWeight": 400
-    },
     "topTagBg": [
       {
         "color": "#ECDEC8",
@@ -2950,9 +2876,6 @@ export const values = {
   "tabBar": {
     "aiCircleSize": "38px"
   },
-  "tab": {
-    "paddingXTwoCol": "60px"
-  },
   "tabs": {
     "paddingXTwoCol": "60px",
     "verticalInactiveBg": "#F3F3F3",
@@ -2961,8 +2884,7 @@ export const values = {
   },
   "tag": {
     "bgBlueSubtle": "#F2FAFF",
-    "bgRedSubtle": "#FFF5F5",
-    "borderGreenSubtle": "#B3E9C6"
+    "bgRedSubtle": "#FFF5F5"
   },
   "textArea": {
     "minHeight": "80px"
@@ -4092,12 +4014,6 @@ export const values = {
         "fontSize": "9px",
         "lineHeight": "10px",
         "fontWeight": 500
-      },
-      "badgeText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "10px",
-        "lineHeight": "12px",
-        "fontWeight": 500
       }
     },
     "badge": {
@@ -4123,16 +4039,6 @@ export const values = {
       "textPaddingRightSmall": "4px"
     },
     "button": {
-      "dangerGradientBg": [
-        {
-          "color": "#FF3133",
-          "position": 0
-        },
-        {
-          "color": "#EC1212",
-          "position": 1
-        }
-      ],
       "labelMd": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
@@ -4478,7 +4384,6 @@ export const values = {
     },
     "iconGrid": {
       "badgeBg": "#FF3133",
-      "badgeFontSize": "9px",
       "badgeLineHeight": "10px",
       "badgePaddingX": "3px",
       "badgePaddingY": "2.5px",
@@ -4636,12 +4541,6 @@ export const values = {
       "frenzyWidth": "60px"
     },
     "navBar": {
-      "badgeText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "10px",
-        "lineHeight": "12px",
-        "fontWeight": 500
-      },
       "height": "42px",
       "sideWidth": "125px",
       "titleLarge": {
@@ -4827,7 +4726,6 @@ export const values = {
         "color": "rgba(39,95,237,0.5)"
       },
       "imageBadgeText": "#FF4E15",
-      "imageBadgeTextDark": "#333333",
       "imageBadgeTextStyle": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
         "fontSize": "13px",
@@ -4835,7 +4733,6 @@ export const values = {
         "fontWeight": 700,
         "letterSpacing": "-0.13px"
       },
-      "imageTagRightGap": "69px",
       "lightGreenBadgeBg": "#E6F8EC",
       "newUserContentHeight": "70px",
       "newUserImageSize": "100px",
@@ -4871,21 +4768,6 @@ export const values = {
       "pillSelectedBg": "rgba(0,0,0,0.4)",
       "scrimBottom": "rgba(0,41,27,0.4)",
       "scrimTop": "rgba(0,41,27,0.6)"
-    },
-    "productImageTagSingle": {
-      "bgGreen": "#52C41A",
-      "bgOrange": "#FF6B35",
-      "bgPink": "#FF4D7E",
-      "borderGray": "#D9D9D9",
-      "borderRed": "#FF4D4F",
-      "text": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "10px",
-        "lineHeight": "10px",
-        "fontWeight": 500
-      },
-      "textGray": "#8C8C8C",
-      "textRed": "#FF4D4F"
     },
     "productImageTag": {
       "bgGreen": "#52C41A",
@@ -5066,19 +4948,7 @@ export const values = {
         }
       ],
       "surgeBorder": "#E3CA9E",
-      "surgeLabelText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "11px",
-        "lineHeight": "14px",
-        "fontWeight": 400
-      },
       "surgeText": "#955931",
-      "topLabelText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "12px",
-        "lineHeight": "14px",
-        "fontWeight": 400
-      },
       "topTagBg": [
         {
           "color": "#ECDEC8",
@@ -5292,9 +5162,6 @@ export const values = {
     "tabBar": {
       "aiCircleSize": "38px"
     },
-    "tab": {
-      "paddingXTwoCol": "60px"
-    },
     "tabs": {
       "paddingXTwoCol": "60px",
       "verticalInactiveBg": "#F3F3F3",
@@ -5303,8 +5170,7 @@ export const values = {
     },
     "tag": {
       "bgBlueSubtle": "#F2FAFF",
-      "bgRedSubtle": "#FFF5F5",
-      "borderGreenSubtle": "#B3E9C6"
+      "bgRedSubtle": "#FFF5F5"
     },
     "textArea": {
       "minHeight": "80px"

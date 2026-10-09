@@ -51,7 +51,7 @@ ddds 加购栏本来就是直接调用徽标组件（`<徽标 类型="数字" �
 - 三个图标入口间距 18px，图标尺寸均为 24px；三个图标入口都用 `Pressable`（原生 `<button>`），
   键盘 Tab 能依次聚焦、Enter/Space 能触发，不是手写 `role="button"` 的 span
 - 顶部 0.5px 分隔线，颜色 `color.border.subtle`
-- 购物车数量徽标文字用 `add-to-cart-bar.badge-text`（10px/12px medium，语义层没有这个尺寸的 medium 变体）
+- 购物车数量徽标由 `Badge` 渲染，文字样式是 `badge.label-text-small`（10px/12px medium）；早先登记的 `add-to-cart-bar.badge-text` 改用 `Badge` 后弃用，2026-10-09 已删除
 - AI 提示条文字用 `add-to-cart-bar.ai-badge-text`（9px/10px medium，同样语义层没有对应变体）
 - AI 提示条圆角是非对称的：右上/左上/右下三个角用 `add-to-cart-bar.ai-badge-radius`（7px），左下角
   沿用已有的 `radius.2`——朝 AI 图标一侧做出"对话气泡"尖角，与 ddds 一致

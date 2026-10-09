@@ -78,3 +78,11 @@ blocks.ProductSummary.render(
 ## 触控热区
 
 规格胶囊在 `overflow-x-auto` 行里，腰封「有机汇」在 `overflow-hidden` 的 52px 腰封内，下沿又被上叠的信息卡盖住。纵向扩到 44px 会被裁掉或点到标题（CONVENTIONS §8.4）。这两类目标保持视觉高度（胶囊约 14–33px，腰封入口约 14px），横向都超过 44px。探针见 `touch-targets.test.tsx`。
+
+## 已登记、尚未使用的设计变量
+
+下面这条组件值登记在 `packages/tokens/src/component/home-hero-info.json`——组名沿用 ddds「首屏信息区」的旧叫法，没有同名组件（普查的 `census/proxy/config.json` 把「首屏信息区」同时归到 `home-hero-info` 与 `product-summary`），路径不改名。本楼层的规格胶囊文字没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+
+| 设计变量 | 取值 | 出处 | 为什么保留 |
+|---|---|---|---|
+| `home-hero-info.spec-chip-text` | `13px/16px · 字重 400` | ddds「首屏信息区」关联规格胶囊未选中态文字（src/blocks/首屏信息区/index.tsx 第 61–62 行） | 普查文字样式 13px/16px、字重 400（1 次）只靠它覆盖 |

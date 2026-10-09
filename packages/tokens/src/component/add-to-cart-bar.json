@@ -1,22 +1,5 @@
 {
   "add-to-cart-bar": {
-    "badge-text": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.10}",
-        "lineHeight": "{font.line-height.12}",
-        "fontWeight": "{font.weight.medium}"
-      },
-      "$extensions": {
-        "com.ddmc": {
-          "label": "加购栏·购物车角标文字",
-          "provisional": true,
-          "deprecated": { "replacedBy": "badge.label-text-small", "since": "2026-09-27" }
-        }
-      },
-      "$description": "已废弃（阶段 3 任务 5）：AddToCartBar 改用 Badge 组件渲染购物车角标后不再引用这个字段。原值对应 ddds 徽标 类型=数字 尺寸=小（10px/12px/medium），与 Badge 组件的 badge.label-text-small 取值完全一致，Badge 落地后由它统一提供，这里只作为已废弃别名保留"
-    },
     "ai-badge-text": {
       "$type": "typography",
       "$value": {

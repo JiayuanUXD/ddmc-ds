@@ -83,7 +83,8 @@ tab 的热区重叠——"贴边"本身就是等分列的预期效果，不是"�
 
 ddds 二列布局左右各留白 60px（选项卡.tsx 第 122-123 行），三列及以上不设内边距——这个值在阶段 2
 任务 5 就已经按普查证据预登记为 `tab.padding-x-two-col`，本任务落地时按弃用流程改名
-`tabs.padding-x-two-col`（组名与组件目录 kebab 名一致，task-12-rulings.md 裁决 1），取值原样保留。
+`tabs.padding-x-two-col`（组名与组件目录 kebab 名一致，task-12-rulings.md 裁决 1），取值原样保留；旧名留下的弃用别名
+`tab.padding-x-two-col` 没有任何引用，2026-10-09 已删除。
 `items.length === 2` 时应用这个内边距，3/4 时不应用，直接对应 ddds 的列数表格。
 
 ## 决策：竖向模式的新组件值——rail 宽度、行高、未选中背景
