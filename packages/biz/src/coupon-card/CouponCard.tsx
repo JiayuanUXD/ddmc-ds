@@ -119,7 +119,7 @@ const markers = componentMarkers(couponCardMeta)
  * 「使用范围」行与右侧按钮都用 `OptionalPressable`：`onScopePress`/`onButtonPress` 提供时是原生
  * button（键盘可达），缺席时是视觉相同但不可交互的 span（P1-R11，见
  * packages/ui/src/pressable/rules.md）——`scope`/`button` 只控制"要不要显示这一行/这个按钮"，
- * 不代表它一定可交互，两件事分开判断。对比 ddds 仍保留两处简化：「使用范围」分隔线不用负外边距
+ * 不代表它一定可交互，两件事分开判断。对比设计稿仍保留两处简化：「使用范围」分隔线不用负外边距
  * 延伸到按钮下方、「立即领取」按钮不固定 `w-[69px]`——评审已确认可以接受，详见 rules.md 的决策记录。
  */
 export function CouponCard({
@@ -191,7 +191,7 @@ export function CouponCard({
       <div className="flex min-w-0 flex-1 items-center gap-9 bg-card px-9">
         {/* 外层 min-h（panel-min-height）与左侧面额区一致，保证有无「使用范围」行的卡片同高；
             内层 min-h（content-min-height）只包住标题/剩余提示/说明这一段，不含「使用范围」——
-            与 ddds 的两层嵌套一致，见 rules.md */}
+            与设计稿的两层嵌套一致，见 rules.md */}
         <div className="flex min-w-0 flex-1 flex-col justify-center" style={{ minHeight: vars.couponCard.panelMinHeight }}>
           <div className="flex flex-col justify-center gap-6 py-15" style={{ minHeight: vars.couponCard.contentMinHeight }}>
             <div className="flex items-center gap-6">

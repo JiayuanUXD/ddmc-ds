@@ -260,7 +260,7 @@ function ProductItem({
         <s
           className="type-strike-10"
           style={{
-            // 接手 T8（复验收重要-1）：恢复 ddds #C0C0C0（src/components/今日疯抢/今日疯抢.tsx:160），不是 text.tertiary 的 #808080
+            // 接手 T8（复验收重要-1）：恢复设计取值 #C0C0C0，不是 text.tertiary 的 #808080
             color: vars.todayFrenzy.originalPriceText,
             textDecoration: 'line-through',
             marginTop: vars.space['3'],

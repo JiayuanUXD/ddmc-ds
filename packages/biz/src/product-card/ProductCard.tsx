@@ -116,7 +116,7 @@ function TitleRow({
   )
 }
 
-/** 榜单标签：金色纯文字（ddds 商品卡片.tsx:317-334） */
+/** 榜单标签：金色纯文字（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295） */
 function RankTag({ text }: { text: string }) {
   return (
     <span

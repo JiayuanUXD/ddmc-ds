@@ -32,7 +32,7 @@ const barStyle: CSSProperties = {
 }
 
 // AI 提示条的非对称圆角：右上/左上/右下三个角用组件值 ai-badge-radius（7px），左下角沿用已有的
-// dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角，与 ddds 一致
+// dimension.2 阶梯值（radius['2']）——朝向 AI 图标一侧做出"对话气泡"尖角，与设计稿一致
 const aiBadgeStyle: CSSProperties = {
   font: vars.addToCartBar.aiBadgeText,
   borderTopLeftRadius: vars.addToCartBar.aiBadgeRadius,
@@ -47,7 +47,7 @@ const markers = componentMarkers(addToCartBarMeta)
  * 商详底部固定操作栏：左侧购物车/收藏/AI 助手三个图标入口，右侧加入购物车主按钮（见 rules.md）。
  * 三个图标入口用 `OptionalPressable`：回调提供时是原生 `<button>`（键盘 Tab 能聚焦、Enter/Space
  * 能触发），回调缺席时是视觉相同但不可交互的 `<span>`（P1-R11，不允许出现看起来能点、其实是空操作
- * 的可聚焦控件；见 packages/ui/src/pressable/rules.md）。AI 入口用 ddds 迁移来的品牌资源图
+ * 的可聚焦控件；见 packages/ui/src/pressable/rules.md）。AI 入口用设计导出的品牌资源图
  * （`assets/ai.svg`），不是 `Icon` 集合里的通用图标。
  */
 export function AddToCartBar({

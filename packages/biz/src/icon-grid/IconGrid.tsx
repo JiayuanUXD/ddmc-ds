@@ -8,7 +8,7 @@ export interface IconGridItem {
   id: string
   label: string
   icon: string
-  /** 角标数据（CONVENTIONS §7）：与 Badge 共用的数据形状；本组件按 ddds 金刚位的自有变量
+  /** 角标数据（CONVENTIONS §7）：与 Badge 共用的数据形状；本组件按设计稿金刚位的自有变量
    * （`icon-grid.badge-*`）渲染，不复用 Badge 的视觉。 */
   badge?: BadgeData
   iconSize?: '48' | '38'

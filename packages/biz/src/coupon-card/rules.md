@@ -4,7 +4,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
 - (a) API：符合。回调 `onButtonPress`、`onScopePress` 可选、没有载荷（`CouponCard.tsx:34`–`:35`），是 CONVENTIONS §2 列举的写法；枚举 `type`（member/regular）、`button`（use/claim/expand/none）都是英文键；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「决策：两处布局细节做了简化」「视觉规范」写了与 ddds 的差异与已还原的取值；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:185` 把「去掉按钮列负外边距叠压」列为已知视觉差异；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；本文件「决策：两处布局细节做了简化」「视觉规范」写了与设计稿的差异与已还原的取值；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:185` 把「去掉按钮列负外边距叠压」列为已知视觉差异；
 - (c) 示例：契约变体 4 个（regular-use、regular-claim、member-use、member-expanded），示例 4 个（`coupon-card.demos.tsx:9`、`:27`、`:43`、`:62`），一一对应；`button="none"` 没有变体也没有示例；
 - (d) 测试：点击——本组件自身没有（`onButtonPress` 只有 `packages/biz/test/components.test.tsx:108` 的静态渲染检查；CouponList 的 `packages/blocks/test/browser/blocks.test.tsx:376`、`:393` 经由本组件点到「去使用」与「使用范围」）；键盘——`packages/biz/test/browser/components.test.tsx:95`（Tab + Enter 触发 `onScopePress`），`onButtonPress` 没有键盘测试；
 - 转为 stable 的条件：补逐项对照表；补 `onButtonPress` 在本组件层面的点击与键盘测试。
@@ -37,9 +37,9 @@
 
 ## 决策：两处布局细节做了简化（fix round 1 复核后维持）
 
-对照 ddds 源码，以下两处细节仍然是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
+对照设计稿，以下两处细节仍然是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
 
-1. **"使用范围"分隔线不延伸到按钮下方**：ddds 用负外边距（`mr-[-69px]` + `pr-[78px]`）让分隔线
+1. **"使用范围"分隔线不延伸到按钮下方**：设计稿用负外边距（右 -69px + 右内边距 78px）让分隔线
    视觉上延伸到按钮列下面；`69`/`78` 都不在 `dimension` 阶梯里，且这只影响分隔线右端在按钮下方
    露出的几像素。本组件用信息列（`flex-1`）与按钮列（`shrink-0`）两个普通 flex 兄弟节点，分隔线
    在信息列边界处结束。
@@ -53,17 +53,17 @@
 
 - 会员券（金色系）与普通券（红色系）的描边、分隔线、背景渐变、按钮渐变全部来自
   `packages/tokens/src/component/coupon-card.json` 登记的组件值，具体取值与登记理由见该文件
-- 渐变已还原 ddds 原始的斜向角度与真实色标位置（`member-bg`/`regular-bg` 的 -1.07deg/-0.91deg、
+- 渐变已还原设计稿原始的斜向角度与真实色标位置（`member-bg`/`regular-bg` 的 -1.07deg/-0.91deg、
   `member-button-bg` 的 92.53deg、`cta-bg`/`expand-bg` 的 -70.14deg/-70.66deg），
   不再统一按构建默认的 90deg 简化，具体取值见 `packages/tokens/src/component/coupon-card.json`
 - 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸
 - **卡片/信息区最小高度**：面额区与信息区外层都引用 `coupon-card.panel-min-height`（99px），信息区
   里标题/剩余提示/说明这一段（不含"使用范围"）引用 `coupon-card.content-min-height`（71px），
-  两层嵌套结构与 ddds 一致，保证有无"使用范围"/"说明"的卡片在列表里高度一致
+  两层嵌套结构与设计稿一致，保证有无"使用范围"/"说明"的卡片在列表里高度一致
 - **"已膨胀"印章旋转**：`coupon-card.stamp-rotation` 登记为不带单位的 `number`（-18.5，DTCG 没有
   角度 `$type`），组件里用 `rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))` 换算成角度，
   参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
-- **"立即膨胀"按钮的箭头贴图**：`assets/expand-arrow.svg`（迁移自 ddds `assets/膨胀箭头.svg`），
+- **"立即膨胀"按钮的箭头贴图**：`assets/expand-arrow.svg`（来自设计导出的「膨胀箭头」），
   尺寸/偏移登记为 `coupon-card.expand-arrow-{width,height,left}`，按钮固定高度
   `coupon-card.expand-height`（26px，其余两个按钮由内边距撑开）
 
@@ -103,4 +103,4 @@ import { CouponCard } from '@ddmc-ds/biz'
 
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|
-| `coupon-card.content-padding-right-with-button` | `78px` | ddds 优惠券卡片带按钮时信息区的 `pr-[78px]`（src/components/优惠券卡片/优惠券卡片.tsx 第 72 行） | 普查间距 78（1 次）只靠它覆盖 |
+| `coupon-card.content-padding-right-with-button` | `78px` | 优惠券卡片带按钮时信息区的右内边距 78px（Figma AJikPirZmrpaP59L6Gqhnn 25708:144224） | 普查间距 78（1 次）只靠它覆盖 |

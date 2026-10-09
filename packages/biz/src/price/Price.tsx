@@ -13,8 +13,8 @@ export interface PriceProps {
 
 /**
  * 按小数点拆分价格：整数部分不含小数点，小数部分保留前导的点（如 ".76"）。
- * 没有小数点时小数部分为空字符串。不做补零/截断——ddds 的 `splitPrice` 就是这个规则
- * （`"9.9"` → `["9", ".9"]`，不是 `["9", ".90"]`），本组件按 ddds 原样迁移。
+ * 没有小数点时小数部分为空字符串。不做补零/截断——设计说明的拆分规则就是这样
+ * （`"9.9"` → `["9", ".9"]`，不是 `["9", ".90"]`），本组件原样照做。
  */
 export function splitPrice(value: string): [string, string] {
   const i = value.indexOf('.')

@@ -14,7 +14,7 @@ function expectMarkers(html: string, contract: { name: string; version: string }
   expect(html).toContain(`data-ddmc-version="${contract.version}"`)
 }
 
-describe('splitPrice（价格拆分规则，与 ddds 一致）', () => {
+describe('splitPrice（价格拆分规则，与设计说明一致）', () => {
   it('按小数点拆分，小数部分保留前导的点，不做补零/截断', () => {
     expect(splitPrice('38.76')).toEqual(['38', '.76'])
     expect(splitPrice('9.9')).toEqual(['9', '.9'])

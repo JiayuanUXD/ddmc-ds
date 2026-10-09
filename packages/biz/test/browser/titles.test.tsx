@@ -76,8 +76,8 @@ describe('ModuleTitle 渲染与交互', () => {
 })
 
 // 接手 T4 修复轮 1（评审 M-7）：绑定 onPress 后 ModuleTitle 渲染成 <button>，里面只有 aria-hidden 的字形图片，原来没有可访问名称——
-// 读屏读不出这是哪个标题，测试也只能按 role 找（上面两条用的是不带名称的 getByRole('button')）。名称取「今日疯抢」：ddds
-// src/components/模块标题/模块标题.tsx:5「今日疯抢变体：…4 个字形图片」拼的就是这四个字，契约变体中文名也是「今日疯抢」（module-title.contract.ts:27）。
+// 读屏读不出这是哪个标题，测试也只能按 role 找（上面两条用的是不带名称的 getByRole('button')）。名称取「今日疯抢」：设计稿「模块标题」
+// 的今日疯抢变体（Figma An7YbG0EWIpL2ha3r1Wd0B 10145:19273）由 4 个字形图片拼的就是这四个字，契约变体中文名也是「今日疯抢」（module-title.contract.ts:27）。
 describe('ModuleTitle 绑定 onPress 后的按钮有可访问名称（接手 T4 修复轮 1）', () => {
   it('按 role + 名称「今日疯抢」找得到，点击触发 onPress({ variant })', async () => {
     const onPress = vi.fn()

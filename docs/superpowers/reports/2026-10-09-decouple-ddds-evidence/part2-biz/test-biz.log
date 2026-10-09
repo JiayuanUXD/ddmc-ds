@@ -1,0 +1,11 @@
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/biz
+
+
+ Test Files  16 passed (16)
+      Tests  373 passed (373)
+   Start at  15:17:32
+   Duration  8.98s (transform 29.39s, setup 3.27s, import 70.05s, tests 7.94s, environment 0ms)
+
+exit=0
