@@ -1,0 +1,8 @@
+# 命令：pnpm tokens:build
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values（提交 975461f）
+# 开始：2026-10-09 11:23:28 CST
+$ pnpm --filter @ddmc-ds/tokens run build
+$ tsx scripts/build.ts
+设计变量构建完成：packages/tokens/dist/
+# 结束：2026-10-09 11:23:29 CST
+exit=0
