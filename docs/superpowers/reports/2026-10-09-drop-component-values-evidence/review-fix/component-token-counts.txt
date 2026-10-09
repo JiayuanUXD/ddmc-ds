@@ -1,0 +1,22 @@
+设计变量总数 909；按层级 {"component":470,"semantic":215,"primitive":138,"app":86}
+组件值 470 条、74 组；其中已弃用 0 条
+component/*.json 文件 74 个
+没有同名契约的分组 2 个：home-hero-info、product-main-image
+不在任何组件/楼层使用清单（components.json、blocks.json 的 tokens）里的组件值 17 条：
+  button.danger-gradient-bg
+  coupon-card.content-padding-right-with-button
+  home-hero-info.spec-chip-text
+  menu.arrow-right
+  product-card.image-badge-gradient-blue
+  product-card.image-badge-gradient-green
+  product-card.image-badge-mini-text
+  product-card.image-badge-shadow
+  product-card.image-badge-text
+  product-card.image-badge-text-dark
+  product-card.image-badge-text-style
+  product-card.image-tag-right-gap
+  product-card.light-green-badge-bg
+  product-main-image.dim-gradient-bottom
+  product-main-image.dim-gradient-top
+  promo-activities.item-text
+  review-area.green-tag-bg
