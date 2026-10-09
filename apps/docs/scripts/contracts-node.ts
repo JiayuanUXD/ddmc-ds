@@ -1,4 +1,4 @@
-// Node 端读取三个包的契约（node 安全入口），供导航索引、缩略图、楼层用法、搜索索引几个插件共用。
+// Node 端读取三个包的契约（node 安全入口），供导航索引、楼层用法、搜索索引几个插件与缩略图生成脚本（scripts/thumbnails.ts）共用。
 // tsImport 的原因见 nav-index-plugin.ts 顶部注释（按 tsx 规则解析 .js→.ts）。
 import { tsImport } from 'tsx/esm/api'
 

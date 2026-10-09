@@ -1,0 +1,258 @@
+// 组件总览缩略图（设计负责人 2026-10-09 第二次调整：卡片上的组件不清楚、去掉组件外围的白色背景）。
+// 缩略图不再直接用各包 1 倍像素的截图基准图，改由 `pnpm docs:thumbnails`（scripts/generate-thumbnails.ts）按设计变量 docs.overview-thumbnail-density
+// 的像素密度、透明背景渲染每个契约的第一个示例，裁到组件内容的包围盒，提交在 apps/docs/src/thumbnails/。
+// 这里守着三件事：
+// 1. 缩略图与契约、示例一一对应，且不过期——生成时记下了第一个示例的源码与它截图基准图的哈希，示例或组件外观（截图基准图）改了没重新生成就失败；
+// 2. 产物本身：无损 WebP、带透明通道、裁到内容、像素尺寸 = CSS 尺寸 × 密度（太高的按高度上限缩小）；
+// 3. 裁切算法（cropThumbnail）本身，用画出来的小图核对。
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
+import { describe, expect, it } from 'vitest'
+import { loadNodeContracts } from '../scripts/contracts-node.js'
+import { extractDemoSources } from '../scripts/demo-source.js'
+import {
+  THUMBNAIL_EXTENSION,
+  THUMBNAIL_MANIFEST_FILE,
+  THUMBNAIL_SOURCES_FILE,
+  THUMBNAILS_DIR,
+  cropThumbnail,
+  readThumbnailSettings,
+  resolveThumbnailSources,
+} from '../scripts/thumbnails.js'
+import type { ThumbnailEntry, ThumbnailSettings, ThumbnailSourcesFile } from '../scripts/thumbnails.js'
+
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+const DIR = join(REPO_ROOT, THUMBNAILS_DIR)
+const REGENERATE = '运行 pnpm docs:thumbnails 重新生成'
+
+function readJson<T>(file: string): T {
+  expect(existsSync(file), `${file} 不存在，${REGENERATE}`).toBe(true)
+  return JSON.parse(readFileSync(file, 'utf8')) as T
+}
+
+const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
+
+/** WebP（RIFF 容器）里各个块的类型：从第 12 字节起，每块是 4 字节类型、4 字节长度（小端）、数据（奇数长度补一个字节） */
+function webpChunks(file: Buffer): string[] {
+  expect(file.toString('latin1', 0, 4) + file.toString('latin1', 8, 12), '是 RIFF / WEBP 文件').toBe('RIFFWEBP')
+  const chunks: string[] = []
+  for (let offset = 12; offset + 8 <= file.length; ) {
+    const size = file.readUInt32LE(offset + 4)
+    chunks.push(file.toString('latin1', offset, offset + 4))
+    offset += 8 + size + (size % 2)
+  }
+  return chunks
+}
+
+/** 设计变量清单里一个变量的取值（独立读 tokens.json，不经过被测的 readThumbnailSettings） */
+function tokenValue(path: string): unknown {
+  const manifest = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/dist/tokens.json'), 'utf8')) as { tokens: { path: string; value: unknown }[] }
+  return manifest.tokens.find((t) => t.path === path)?.value
+}
+
+describe('缩略图与契约、示例一一对应且不过期', () => {
+  it('总览用的清单与生成记录，键恰好都是全部契约名', async () => {
+    const { all } = await loadNodeContracts()
+    const names = all.map((c) => c.name).sort()
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    expect(Object.keys(manifest).sort(), `总览清单与契约不一致，${REGENERATE}`).toEqual(names)
+    expect(Object.keys(sources.thumbnails).sort(), `生成记录与契约不一致，${REGENERATE}`).toEqual(names)
+  })
+
+  it('每个契约一张 <契约名>.webp，缩略图目录里没有多余的图（也没有别的格式的图）', async () => {
+    const { all } = await loadNodeContracts()
+    expect(THUMBNAIL_EXTENSION).toBe('.webp')
+    const images = readdirSync(DIR).filter((f) => /\.(png|webp|jpe?g|avif|gif)$/.test(f)).sort()
+    expect(images).toEqual(all.map((c) => `${c.name}.webp`).sort())
+  })
+
+  it('每张缩略图取自它的第一个示例；示例源码与截图基准图的哈希与生成时一致（改了没重新生成就失败）', async () => {
+    const { all } = await loadNodeContracts()
+    const recorded = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE)).thumbnails
+    const current = await resolveThumbnailSources(REPO_ROOT)
+    for (const contract of all) {
+      // 第一个示例与它的源码哈希由测试独立算一遍，不只信 resolveThumbnailSources
+      const kebab = contract.source.split('/').at(-1)!
+      const demosFile = join(REPO_ROOT, contract.source, `${kebab}.demos.tsx`)
+      const [first] = extractDemoSources(readFileSync(demosFile, 'utf8'), demosFile)
+      expect(current[contract.name]!.demo, `${contract.name} 的缩略图示例`).toBe(first!.name)
+      expect(current[contract.name]!.demoHash, `${contract.name} 的示例源码哈希`).toBe(sha256(first!.code))
+      expect(current[contract.name]!.baselineHash, `${contract.name} 的截图基准图哈希`).toBe(sha256(readFileSync(join(REPO_ROOT, current[contract.name]!.baseline))))
+      const { demo, baseline, demoHash, baselineHash } = recorded[contract.name]!
+      expect({ demo, baseline, demoHash, baselineHash }, `${contract.name} 的缩略图过期了（第一个示例、示例源码或截图基准图变了），${REGENERATE}`).toEqual({
+        demo: current[contract.name]!.demo,
+        baseline: current[contract.name]!.baseline,
+        demoHash: current[contract.name]!.demoHash,
+        baselineHash: current[contract.name]!.baselineHash,
+      })
+    }
+  })
+
+  it('生成时的像素密度、高度上限、设备框就是现在的设计变量（docs.overview-thumbnail-density、docs.overview-thumbnail-height、layout.screen）', () => {
+    const px = (path: string) => {
+      const value = tokenValue(path)
+      expect(value, path).toMatch(/^\d+px$/)
+      return parseFloat(String(value))
+    }
+    const expected: ThumbnailSettings = {
+      density: tokenValue('docs.overview-thumbnail-density') as number,
+      maxHeight: px('docs.overview-thumbnail-height'),
+      screen: { width: px('layout.screen.width'), height: px('layout.screen.height') },
+    }
+    expect(Number.isInteger(expected.density) && expected.density >= 2, '像素密度是不小于 2 的整数（2 倍屏上不放大像素）').toBe(true)
+    expect(readThumbnailSettings(REPO_ROOT)).toEqual(expected)
+    expect(readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE)).settings, `设计变量改了，${REGENERATE}`).toEqual(expected)
+  })
+})
+
+describe('缩略图产物：透明背景、裁到组件内容、按密度出图', () => {
+  // 无损：WebP 的图像数据块是 VP8L（无损编码，透明通道在里面）；有损编码是「VP8 」块，有损带透明还会多一个 ALPH 块。
+  // 透明通道：组件铺满自己包围盒的（通栏的条、整块的卡片）每个像素都不透明，编码器不写透明通道，这时核对像素确实都不透明
+  it('每张都是无损 WebP，带透明通道（组件铺满包围盒、没有一个透明像素的除外）；像素尺寸 = CSS 尺寸 × 密度，比高度上限高的按上限缩小，宽高比不变；CSS 尺寸是整数', async () => {
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    const { settings, thumbnails } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    for (const [name, entry] of Object.entries(manifest)) {
+      const file = readFileSync(join(DIR, `${name}.webp`))
+      const meta = await sharp(file).metadata()
+      expect(meta.format, name).toBe('webp')
+      if (!meta.hasAlpha) {
+        const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+        let transparent = 0
+        for (let i = 3; i < data.length; i += info.channels) if (data[i] !== 255) transparent++
+        expect(transparent, `${name} 没有透明通道，那每个像素都应该不透明`).toBe(0)
+      }
+      expect(webpChunks(file), `${name} 要是无损编码（只有 VP8L 图像块）`).toEqual(expect.arrayContaining(['VP8L']))
+      expect(webpChunks(file).filter((chunk) => chunk === 'VP8 ' || chunk === 'ALPH'), `${name} 不能有有损编码的块`).toEqual([])
+      expect(Number.isInteger(entry.width) && Number.isInteger(entry.height), `${name} 的 CSS 尺寸 ${entry.width}×${entry.height}`).toBe(true)
+      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸与生成记录一致`).toEqual({ width: thumbnails[name]!.pixelWidth, height: thumbnails[name]!.pixelHeight })
+      const shownHeight = Math.min(entry.height, settings.maxHeight)
+      expect(meta.height, `${name} 的像素高`).toBe(shownHeight * settings.density)
+      if (entry.height <= settings.maxHeight) expect(meta.width, `${name} 的像素宽`).toBe(entry.width * settings.density)
+      else expect(Math.abs(meta.width! / meta.height! - entry.width / entry.height), `${name} 按高度上限缩小后宽高比不变`).toBeLessThan(1 / meta.height!)
+    }
+  })
+
+  // 整屏的取整张设备框（见下面算法用例「整屏」），最底下可以是透明的，不查下边
+  it('裁到组件内容：每张图四条边最外一个 CSS 像素宽的带子里都有不透明的像素（不留透明的空边；整屏的不查下边）', async () => {
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    for (const [name, entry] of Object.entries(manifest)) {
+      const { data, info } = await sharp(join(DIR, `${name}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+      const band = Math.ceil(info.height / entry.height)
+      const alphaAt = (x: number, y: number) => data[(y * info.width + x) * 4 + 3]!
+      const anyIn = (x0: number, y0: number, x1: number, y1: number) => {
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (alphaAt(x, y) > 0) return true
+        return false
+      }
+      expect(anyIn(0, 0, info.width, band), `${name} 上边`).toBe(true)
+      if (!entry.fillsScreen) expect(anyIn(0, info.height - band, info.width, info.height), `${name} 下边`).toBe(true)
+      expect(anyIn(0, 0, band, info.height), `${name} 左边`).toBe(true)
+      expect(anyIn(info.width - band, 0, info.width, info.height), `${name} 右边`).toBe(true)
+    }
+  })
+
+  // 原来在 shell-data.test.ts（按截图基准图量包围盒），截图基准图换成透明背景的缩略图后搬到这里，判断相同：
+  // 内容占满设备框的（整屏遮罩的浮层、ImageViewer、三个骨架）是整屏，别的不是；小组件只占设备宽度的一小段
+  it('整屏的恰好是整屏遮罩的浮层、ImageViewer 与三个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    const { settings } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    const fills = Object.entries(manifest).filter(([, entry]) => entry.fillsScreen).map(([name]) => name).sort()
+    expect(fills).toEqual(['Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'Sheet', 'SheetTemplate'])
+    for (const name of fills) expect({ width: manifest[name]!.width, height: manifest[name]!.height }, `${name} 是整个设备框`).toEqual(settings.screen)
+    for (const name of ['Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(manifest[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
+    expect(manifest.Button!.width, 'Button 只占设备宽度的一小段').toBeLessThan(settings.screen.width / 2)
+    expect(manifest.Menu!.width, 'Menu 只剩菜单本身').toBeLessThan(settings.screen.width / 2)
+  })
+})
+
+// ── 裁切算法 ─────────────────────────────────────────────────────────────────────────────
+// 截图是透明背景（omitBackground）：完全透明的像素是背景，其余（包括淡阴影这样的半透明像素）都是组件画出来的东西。
+describe('裁切算法 cropThumbnail', () => {
+  type Rgba = { r: number; g: number; b: number; alpha: number }
+  const RED: Rgba = { r: 255, g: 0, b: 0, alpha: 1 }
+  const CLEAR: Rgba = { r: 0, g: 0, b: 0, alpha: 0 }
+  /** 测试用的设置：密度 3、高度上限 20、设备框 10 × 30（CSS 像素） */
+  const SETTINGS: ThumbnailSettings = { density: 3, maxHeight: 20, screen: { width: 10, height: 30 } }
+
+  /** 画一张透明底的 PNG 截图（像素坐标），上面几块别的颜色 */
+  async function draw(width: number, height: number, blocks: { left: number; top: number; width: number; height: number; color: Rgba }[], base: Rgba = CLEAR) {
+    const composites = await Promise.all(
+      blocks.map(async (b) => ({
+        input: await sharp({ create: { width: b.width, height: b.height, channels: 4, background: b.color } }).png().toBuffer(),
+        left: b.left,
+        top: b.top,
+      })),
+    )
+    return sharp({ create: { width, height, channels: 4, background: base } }).composite(composites).png().toBuffer()
+  }
+
+  async function alphaOf(image: Buffer) {
+    const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    return { at: (x: number, y: number) => data[(y * info.width + x) * 4 + 3]!, width: info.width, height: info.height }
+  }
+
+  it('不透明像素围成的矩形按 CSS 像素向外对齐；两块分开的内容合成一个包围盒', async () => {
+    const shot = await draw(30, 15, [
+      { left: 4, top: 3, width: 2, height: 2, color: RED },
+      { left: 16, top: 7, width: 5, height: 4, color: RED },
+    ])
+    const result = await cropThumbnail(shot, SETTINGS)
+    // 像素包围盒 x 4..20、y 3..10，按 3 个像素一格向外对齐成 x 3..20、y 3..11：CSS 6 × 3
+    expect(result.entry).toEqual({ width: 6, height: 3, fillsScreen: false })
+    expect({ width: result.pixelWidth, height: result.pixelHeight }).toEqual({ width: 18, height: 9 })
+    const alpha = await alphaOf(result.webp)
+    expect({ width: alpha.width, height: alpha.height }).toEqual({ width: 18, height: 9 })
+    expect(alpha.at(0, 0), '对齐时多出来的边是透明的').toBe(0)
+    expect(alpha.at(1, 0), '第一块内容在裁出来的图里挪到 (1, 0)').toBe(255)
+    expect(alpha.at(17, 7), '第二块内容的右下角').toBe(255)
+    expect(alpha.at(17, 8), '对齐时多出来的最后一行是透明的').toBe(0)
+  })
+
+  it('半透明的像素（淡阴影）也是内容，完全透明的才是背景', async () => {
+    const faint: Rgba = { r: 0, g: 0, b: 0, alpha: 0.02 }
+    const shot = await draw(30, 15, [
+      { left: 6, top: 6, width: 3, height: 3, color: RED },
+      { left: 21, top: 9, width: 3, height: 3, color: faint },
+    ])
+    const result = await cropThumbnail(shot, SETTINGS)
+    expect(result.entry).toEqual({ width: 6, height: 2, fillsScreen: false })
+  })
+
+  it('什么也没画出来（整张透明）时报错，不出一张空图', async () => {
+    await expect(cropThumbnail(await draw(30, 15, []), SETTINGS)).rejects.toThrow(/没有画出任何东西/)
+  })
+
+  it('宽高不是密度整数倍的截图：贴边的内容向外补透明像素，CSS 尺寸仍是整数', async () => {
+    const shot = await draw(31, 16, [{ left: 27, top: 12, width: 4, height: 4, color: RED }])
+    const result = await cropThumbnail(shot, SETTINGS)
+    expect(result.entry).toEqual({ width: 2, height: 2, fillsScreen: false })
+    const alpha = await alphaOf(result.webp)
+    expect({ width: alpha.width, height: alpha.height }).toEqual({ width: 6, height: 6 })
+    expect(alpha.at(3, 3), '原图的内容').toBe(255)
+    expect(alpha.at(5, 5), '补出来的像素是透明的').toBe(0)
+  })
+
+  it('整屏：截图就是整个设备框、内容从顶上起铺满宽度的取整张图（最底下几行透明也不截掉），比高度上限高的按上限缩小，CSS 尺寸仍是设备框', async () => {
+    const shot = await draw(30, 90, [{ left: 0, top: 0, width: 30, height: 80, color: RED }])
+    const result = await cropThumbnail(shot, SETTINGS)
+    expect(result.entry).toEqual({ width: 10, height: 30, fillsScreen: true })
+    // 30 高超过上限 20：像素高 = 20 × 3 = 60，宽按比例 30 × 60 / 90 = 20
+    expect({ width: result.pixelWidth, height: result.pixelHeight }).toEqual({ width: 20, height: 60 })
+  })
+
+  it('截图是整个设备框、内容只在右上角的（没有遮罩的浮层）只裁出内容，不是整屏', async () => {
+    const shot = await draw(30, 90, [{ left: 18, top: 6, width: 12, height: 9, color: RED }])
+    const result = await cropThumbnail(shot, SETTINGS)
+    expect(result.entry).toEqual({ width: 4, height: 3, fillsScreen: false })
+  })
+
+  it('不是整屏、但比高度上限高的：像素高按上限缩小，CSS 尺寸是原来的', async () => {
+    const shot = await draw(30, 75, [{ left: 0, top: 0, width: 30, height: 75, color: RED }])
+    const result = await cropThumbnail(shot, SETTINGS)
+    expect(result.entry).toEqual({ width: 10, height: 25, fillsScreen: false })
+    expect({ width: result.pixelWidth, height: result.pixelHeight }).toEqual({ width: 24, height: 60 })
+  })
+})

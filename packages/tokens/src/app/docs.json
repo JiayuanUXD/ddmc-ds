@@ -102,6 +102,12 @@
       "$extensions": { "com.ddmc": { "label": "文档站·总览缩略图高度", "provisional": true } },
       "$description": "组件总览卡片缩略图区域高度，HeroUI All Components 页实测（方案 §14）"
     },
+    "overview-thumbnail-density": {
+      "$type": "number",
+      "$value": 3,
+      "$extensions": { "com.ddmc": { "label": "文档站·总览缩略图像素密度", "provisional": true } },
+      "$description": "组件总览缩略图的出图倍数：pnpm docs:thumbnails 按这个设备像素比渲染每个契约的第一个示例，1 个 CSS 像素出 3 个图像像素，2 倍屏、3 倍屏上都不放大像素（设计负责人 2026-10-09：卡片上的组件有些模糊）。比缩略图区域（docs.overview-thumbnail-height）高的组件按这个高度乘以倍数的像素高出图（反正只会缩小显示）。无单位的倍数，登记为 number"
+    },
     "overview-card-min-width": {
       "$type": "dimension",
       "$value": "200px",

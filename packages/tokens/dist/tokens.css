@@ -222,6 +222,7 @@
   --docs-header-row-height: 60px;
   --docs-overview-card-min-width: 200px;
   --docs-overview-grid-row-gap: 40px;
+  --docs-overview-thumbnail-density: 3;
   --docs-overview-thumbnail-height: 198px;
   --docs-search-dialog-max-height: 545px;
   --docs-search-dialog-offset-top: 200px;
