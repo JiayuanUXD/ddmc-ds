@@ -27,8 +27,9 @@ const FILE_KEYS = Object.keys(verified.files)
 const byNode = new Map(verified.nodes.map((n) => [n.node, n]))
 
 describe('已核对的 Figma 节点清单', () => {
-  it('清单本身格式正确：节点不重复，文件 key 只能是两个已知文件之一或 null（两个文件里都没有）', () => {
-    expect(FILE_KEYS.sort()).toEqual(['AJikPirZmrpaP59L6Gqhnn', 'An7YbG0EWIpL2ha3r1Wd0B'])
+  // 组件暗黑模式 D1（2026-10-09）：加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo（设计负责人给的暗色配色方案与白天/夜间成对设计稿）
+  it('清单本身格式正确：节点不重复，文件 key 只能是三个已知文件之一或 null（前两个文件里都没有）', () => {
+    expect(FILE_KEYS.sort()).toEqual(['AJikPirZmrpaP59L6Gqhnn', 'An7YbG0EWIpL2ha3r1Wd0B', 'J8ggVhfJYKHceGctw21hOo'])
     expect(verified.nodes.length).toBeGreaterThan(50)
     expect(byNode.size).toBe(verified.nodes.length)
     for (const n of verified.nodes) {
@@ -82,6 +83,37 @@ describe('已核对的 Figma 节点清单', () => {
         }
       })
     }
+    expect(offenders).toEqual([])
+  })
+
+  // 组件暗黑模式 D1：暗黑模式文件是新加的，现行内容里写到它的节点一律要先核对、登记进清单（Global Constraints），
+  // 不只是「登记过的节点文件 key 要对」——写一个没登记的节点同样算错。
+  it('现行内容里写在暗黑模式文件 J8ggVhfJYKHceGctw21hOo 后面的节点，都在清单里且属于这个文件', () => {
+    const DARK_KEY = 'J8ggVhfJYKHceGctw21hOo'
+    const NODE_RE = /(?<![\w:;.\-/])(\d+:\d+)(?![\d:])/g
+    const files = listFiles().filter((f) => f !== FIXTURE)
+    const offenders: string[] = []
+    let mentions = 0
+    for (const rel of files) {
+      const text = readText(rel)
+      if (text === null || !text.includes(DARK_KEY)) continue
+      text.split('\n').forEach((line, i) => {
+        let from = line.indexOf(DARK_KEY)
+        while (from !== -1) {
+          const start = from + DARK_KEY.length
+          const stop = line.slice(start).search(/[。；;]/)
+          const scope = line.slice(start, stop === -1 ? line.length : start + stop)
+          for (const m of scope.matchAll(NODE_RE)) {
+            mentions++
+            const entry = byNode.get(m[1]!)
+            if (!entry) offenders.push(`${rel}:${i + 1} 节点 ${m[1]} 不在已核对清单里`)
+            else if (entry.file !== DARK_KEY) offenders.push(`${rel}:${i + 1} 节点 ${m[1]} 在清单里属于 ${entry.file}`)
+          }
+          from = line.indexOf(DARK_KEY, start)
+        }
+      })
+    }
+    expect(mentions, '前提：现行内容里写到了暗黑模式文件的节点').toBeGreaterThan(0)
     expect(offenders).toEqual([])
   })
 })

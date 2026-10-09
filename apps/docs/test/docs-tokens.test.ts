@@ -53,13 +53,23 @@ describe('文档站设计变量', () => {
     }
   })
 
-  it('tokens.css 的 [data-theme="dark"] 覆盖块只覆盖 --docs-* 变量', () => {
-    const start = tokensCss.indexOf('[data-theme="dark"]')
-    expect(start, '没有生成深色覆盖块').toBeGreaterThan(-1)
-    const block = tokensCss.slice(start, tokensCss.indexOf('}', start))
-    const overridden = [...block.matchAll(/^\s+(--[a-z0-9-]+):/gm)].map((m) => m[1]!)
-    expect(overridden).toContain('--docs-color-bg')
-    for (const name of overridden) expect(name.startsWith('--docs-'), `${name} 不是文档站变量`).toBe(true)
+  // 组件暗黑模式 D1 起 tokens.css 有两个 [data-theme="dark"] 块：第一个是文档站外壳等 app 自己的深色（只有 --docs-*），第二个是组件与语义的深色；
+  // 另有一个跟随系统的 @media (prefers-color-scheme: dark) 块，只有组件与语义变量——文档站外壳只认 <html data-theme>，不跟随系统。
+  it('tokens.css 的第一个 [data-theme="dark"] 覆盖块（文档站外壳）只覆盖 --docs-* 变量；组件与语义的深色块、跟随系统块里没有 --docs-*', () => {
+    const declared = (block: string) => [...block.matchAll(/^\s+(--[a-z0-9-]+):/gm)].map((m) => m[1]!)
+    const starts = [...tokensCss.matchAll(/^\[data-theme="dark"\] \{$/gm)].map((m) => m.index!)
+    expect(starts, '应该有两个 [data-theme="dark"] 块：文档站外壳、组件与语义').toHaveLength(2)
+    const shell = declared(tokensCss.slice(starts[0], tokensCss.indexOf('\n}', starts[0])))
+    expect(shell).toContain('--docs-color-bg')
+    for (const name of shell) expect(name.startsWith('--docs-'), `${name} 不是文档站变量`).toBe(true)
+    const components = declared(tokensCss.slice(starts[1], tokensCss.indexOf('\n}', starts[1])))
+    expect(components.length).toBeGreaterThan(0)
+    for (const name of components) expect(name.startsWith('--docs-'), `${name} 是文档站变量，不该在组件与语义的深色块里`).toBe(false)
+    const systemStart = tokensCss.indexOf('@media (prefers-color-scheme: dark) {')
+    expect(systemStart, '没有跟随系统块').toBeGreaterThan(-1)
+    const system = declared(tokensCss.slice(systemStart, tokensCss.indexOf('\n}', systemStart)))
+    expect(system.length).toBeGreaterThan(0)
+    for (const name of system) expect(name.startsWith('--docs-'), `${name} 是文档站变量，不该跟随系统`).toBe(false)
   })
 
   it('版式实测值已登记（方案 §14）', () => {

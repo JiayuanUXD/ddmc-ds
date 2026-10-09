@@ -40,7 +40,8 @@
             "provisional": true,
             "figmaPath": "color/bg/brand-subtle",
             "modes": {
-              "light": "#F2FBF5"
+              "light": "#F2FBF5",
+              "dark": "#16301F"
             }
           }
         }
@@ -55,7 +56,8 @@
             "provisional": true,
             "figmaPath": "color/bg/card",
             "modes": {
-              "light": "#FFFFFF"
+              "light": "#FFFFFF",
+              "dark": "#1A1A1A"
             }
           }
         }
@@ -85,7 +87,8 @@
             "provisional": true,
             "figmaPath": "color/bg/page",
             "modes": {
-              "light": "#F5F5F5"
+              "light": "#F5F5F5",
+              "dark": "#000000"
             }
           }
         }
@@ -117,7 +120,8 @@
             "provisional": true,
             "figmaPath": "color/border/default",
             "modes": {
-              "light": "#E6E6E6"
+              "light": "#E6E6E6",
+              "dark": "#2D2D2D"
             }
           }
         }
@@ -132,7 +136,8 @@
             "provisional": true,
             "figmaPath": "color/border/subtle",
             "modes": {
-              "light": "#F5F5F5"
+              "light": "#F5F5F5",
+              "dark": "#2D2D2D"
             }
           }
         }
@@ -179,7 +184,8 @@
             "provisional": true,
             "figmaPath": "color/brand/subtle",
             "modes": {
-              "light": "#F2FBF5"
+              "light": "#F2FBF5",
+              "dark": "#16301F"
             }
           }
         }
@@ -226,7 +232,8 @@
             "provisional": true,
             "figmaPath": "color/icon/primary",
             "modes": {
-              "light": "#1A1A1A"
+              "light": "#1A1A1A",
+              "dark": "#F5F5F5"
             }
           }
         }
@@ -241,7 +248,8 @@
             "provisional": true,
             "figmaPath": "color/icon/secondary",
             "modes": {
-              "light": "#4D4D4D"
+              "light": "#4D4D4D",
+              "dark": "#999999"
             }
           }
         }
@@ -256,7 +264,8 @@
             "provisional": true,
             "figmaPath": "color/icon/tertiary",
             "modes": {
-              "light": "#808080"
+              "light": "#808080",
+              "dark": "#999999"
             }
           }
         }
@@ -318,7 +327,8 @@
             "provisional": true,
             "figmaPath": "color/member/subtle",
             "modes": {
-              "light": "#EFF7F2"
+              "light": "#EFF7F2",
+              "dark": "#16301F"
             }
           }
         }
@@ -414,7 +424,8 @@
             "provisional": true,
             "figmaPath": "color/status/error-border",
             "modes": {
-              "light": "#FFC1C2"
+              "light": "#FFC1C2",
+              "dark": "#812425"
             }
           }
         }
@@ -429,7 +440,8 @@
             "provisional": true,
             "figmaPath": "color/status/error-subtle",
             "modes": {
-              "light": "#FFF5F5"
+              "light": "#FFF5F5",
+              "dark": "#352020"
             }
           }
         }
@@ -459,7 +471,8 @@
             "provisional": true,
             "figmaPath": "color/status/info-border",
             "modes": {
-              "light": "#B3E1FF"
+              "light": "#B3E1FF",
+              "dark": "#146498"
             }
           }
         }
@@ -474,7 +487,8 @@
             "provisional": true,
             "figmaPath": "color/status/info-subtle",
             "modes": {
-              "light": "#F2FAFF"
+              "light": "#F2FAFF",
+              "dark": "#1A2B36"
             }
           }
         }
@@ -504,7 +518,8 @@
             "provisional": true,
             "figmaPath": "color/status/success-border",
             "modes": {
-              "light": "#B3E9C6"
+              "light": "#B3E9C6",
+              "dark": "#1F723C"
             }
           }
         }
@@ -519,7 +534,8 @@
             "provisional": true,
             "figmaPath": "color/status/success-subtle",
             "modes": {
-              "light": "#F2FBF5"
+              "light": "#F2FBF5",
+              "dark": "#16301F"
             }
           }
         }
@@ -549,7 +565,8 @@
             "provisional": true,
             "figmaPath": "color/status/warning-border",
             "modes": {
-              "light": "#FFD86E"
+              "light": "#FFD86E",
+              "dark": "#735520"
             }
           }
         }
@@ -564,7 +581,8 @@
             "provisional": true,
             "figmaPath": "color/status/warning-subtle",
             "modes": {
-              "light": "#FFF9E5"
+              "light": "#FFF9E5",
+              "dark": "#392A1C"
             }
           }
         }
@@ -596,7 +614,8 @@
             "provisional": true,
             "figmaPath": "color/text/disabled",
             "modes": {
-              "light": "#B3B3B3"
+              "light": "#B3B3B3",
+              "dark": "#5C5C5C"
             }
           }
         }
@@ -641,7 +660,8 @@
             "provisional": true,
             "figmaPath": "color/text/primary",
             "modes": {
-              "light": "#1A1A1A"
+              "light": "#1A1A1A",
+              "dark": "#F5F5F5"
             }
           }
         }
@@ -656,7 +676,8 @@
             "provisional": true,
             "figmaPath": "color/text/secondary",
             "modes": {
-              "light": "#4D4D4D"
+              "light": "#4D4D4D",
+              "dark": "#999999"
             }
           }
         }
@@ -671,7 +692,8 @@
             "provisional": true,
             "figmaPath": "color/text/tertiary",
             "modes": {
-              "light": "#808080"
+              "light": "#808080",
+              "dark": "#999999"
             }
           }
         }

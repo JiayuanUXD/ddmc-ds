@@ -1,0 +1,209 @@
+// 阶段 6：组件暗黑模式（docs/superpowers/plans/2026-10-09-dark-mode.md）的待确认项，D1 登记。
+//
+// 设计依据是设计负责人给的 Figma「暗黑模式」文件里的配色方案（白天/夜间颜色对照表与规则）；对照表没有直接给出、由执行方推出或
+// 推不出的夜间取值，都要等设计负责人认可。两项都按 P7 写现状、选项、建议、决定前的做法：
+// - tokens.darkPalette：新登记的暗色原始色，以及按对照表取夜间值的语义颜色（白天 → 夜间）；
+// - tokens.darkDerived：对照表里没有的夜间取值——按规则推出的，与推不出、先取最接近规则的取值的，逐条带理由。
+//
+// 与阶段 1 的 tokens.provisional 一样是动态项：detail 每次从源文件（组件与语义层的 *.dark.json，按 $extensions["com.ddmc"].darkBasis
+// 分类）与构建产物（packages/tokens/dist/tokens.json，解析后的取值）重新生成，digest 按 detail 计算——D2 给组件值补夜间取值、或改了
+// 任何一条夜间取值却没重跑 `pnpm governance seed --phase 6`，tools/governance/test/repo-drift.test.ts 会报漂移。
+// app 层级的 *.dark.json（文档站外壳的 docs.dark.json）不算：它们不是设计变量全量，不进治理（与 tokens.provisional 的口径一致）。
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { basename, dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { loadTokenManifest, type TokenEntry } from '@ddmc-ds/tokens/manifest'
+import { computeItemDigest } from './digest.js'
+import type { PendingItem } from './pending.js'
+
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+const TOKENS_SRC = 'packages/tokens/src'
+const TOKENS_MANIFEST = 'packages/tokens/dist/tokens.json'
+/** 设计依据：Figma「暗黑模式」文件里的配色方案组件实例 */
+const DARK_SPEC = 'Figma J8ggVhfJYKHceGctw21hOo 7256:28010'
+const DARK_FILE_KEY = 'J8ggVhfJYKHceGctw21hOo'
+const REF = 'packages/tokens/README.md'
+
+/** 夜间取值的依据：对照表（spec）、按对照表的规则推出（rule）、推不出而先取最接近规则的取值（unresolved） */
+export type DarkBasis = 'spec' | 'rule' | 'unresolved'
+const BASES: readonly DarkBasis[] = ['spec', 'rule', 'unresolved']
+
+export interface DarkSourceEntry {
+  path: string
+  /** 相对仓库根 */
+  file: string
+  basis: DarkBasis
+  /** 夜间取值的原始写法（别名保留原样） */
+  darkRaw: unknown
+  /** 白天取值的原始写法（同一路径在浅色源文件里的写法） */
+  lightRaw: unknown
+  description: string
+}
+
+type Leaf = { $value: unknown; $description?: string; $extensions?: { 'com.ddmc'?: { darkBasis?: unknown } } }
+
+function leaves(file: string): Map<string, Leaf> {
+  const out = new Map<string, Leaf>()
+  const walk = (node: unknown, prefix: string[]): void => {
+    if (!node || typeof node !== 'object') return
+    if ('$value' in (node as Record<string, unknown>)) {
+      out.set(prefix.join('.'), node as Leaf)
+      return
+    }
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) if (!k.startsWith('$')) walk(v, [...prefix, k])
+  }
+  walk(JSON.parse(readFileSync(file, 'utf8')), [])
+  return out
+}
+
+function listDarkFiles(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  const out: string[] = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...listDarkFiles(full))
+    else if (entry.isFile() && entry.name.endsWith('.dark.json')) out.push(full)
+  }
+  return out.sort()
+}
+
+/** <名>.dark.json 对应的浅色源文件：<名>.light.json，没有就是 <名>.json */
+function lightFileOf(darkFile: string): string {
+  const stem = basename(darkFile).replace(/\.dark\.json$/, '')
+  const candidates = [join(dirname(darkFile), `${stem}.light.json`), join(dirname(darkFile), `${stem}.json`)]
+  const found = candidates.find((f) => existsSync(f))
+  if (!found) throw new Error(`找不到 ${darkFile} 对应的浅色源文件（${candidates.join(' 或 ')}）`)
+  return found
+}
+
+/** 组件与语义层（含原始色层，如果以后有）全部 *.dark.json 的条目；缺依据（darkBasis）或依据不认识时报中文错误 */
+export function loadDarkSourceEntries(root: string = REPO_ROOT): DarkSourceEntry[] {
+  const out: DarkSourceEntry[] = []
+  for (const tier of ['primitive', 'semantic', 'component']) {
+    for (const darkFile of listDarkFiles(join(root, TOKENS_SRC, tier))) {
+      const light = leaves(lightFileOf(darkFile))
+      for (const [path, leaf] of leaves(darkFile)) {
+        const basis = leaf.$extensions?.['com.ddmc']?.darkBasis
+        if (typeof basis !== 'string' || !(BASES as readonly string[]).includes(basis)) {
+          throw new Error(
+            `${relative(root, darkFile)} 里 ${path} 的夜间取值没有标依据：$extensions["com.ddmc"].darkBasis 应该是 ${BASES.join('、')} 之一，实际是 ${JSON.stringify(basis)}`,
+          )
+        }
+        out.push({
+          path,
+          file: relative(root, darkFile),
+          basis: basis as DarkBasis,
+          darkRaw: leaf.$value,
+          lightRaw: light.get(path)?.$value,
+          description: leaf.$description ?? '',
+        })
+      }
+    }
+  }
+  return out.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+}
+
+/** 取值的文字写法：颜色原样；渐变写成「渐变 色标 位置、色标 位置」 */
+function formatValue(v: unknown): string {
+  if (typeof v === 'string') return v
+  if (Array.isArray(v)) return `渐变 ${v.map((s: { color: string; position: number }) => `${s.color} ${Math.round(s.position * 100 * 1e6) / 1e6}%`).join('、')}`
+  return JSON.stringify(v)
+}
+
+/** 「浅色 X（别名）→ 夜间 Y（别名）」：别名只在原始写法是别名时写 */
+function transition(entry: DarkSourceEntry, manifestEntry: TokenEntry): string {
+  const lightValue = manifestEntry.modes?.light ?? manifestEntry.value
+  const darkValue = manifestEntry.modes?.dark ?? manifestEntry.value
+  const alias = (raw: unknown) => (typeof raw === 'string' && raw.startsWith('{') ? raw : undefined)
+  const lightAlias = alias(entry.lightRaw)
+  const darkAlias = alias(entry.darkRaw)
+  const lightPart = lightAlias ? `${formatValue(lightValue)}（${lightAlias}）` : `${formatValue(lightValue)} `
+  const darkPart = darkAlias ? `${formatValue(darkValue)}（${darkAlias}）` : formatValue(darkValue)
+  return `浅色 ${lightPart}→ 夜间 ${darkPart}`
+}
+
+function manifestOf(root: string): Map<string, TokenEntry> {
+  return new Map(loadTokenManifest(join(root, TOKENS_MANIFEST)).tokens.map((t) => [t.path, t]))
+}
+
+function entryOf(byPath: Map<string, TokenEntry>, path: string): TokenEntry {
+  const e = byPath.get(path)
+  if (!e) throw new Error(`${path} 在 ${TOKENS_MANIFEST} 里不存在，请先运行 pnpm tokens:build`)
+  return e
+}
+
+/** 对照表里语义颜色没用到、也不对应新原始色的几行（新原始色各自的说明里已经写了对应的白天取值） */
+const OTHER_SPEC_ROWS = [
+  '复用 #515151 与 color.neutral.700 (#4D4D4D) 色差 ΔE2000 = 1.38，小于自动合并阈值 2：对照表 #CCCCCC → #515151 的夜间值复用 color.neutral.700，不另登记原始色（语义颜色没用到，组件值的夜间取值在 D2 引用）',
+  '对照表 #000000 → #FFFFFF：即 color.white.1000；#955931、#D29F24 夜间不变：即 color.rank-gold.800、color.member-gold.500',
+  '对照表里标「待定」的四个色块（#16261D、#143822、#31191B、#4A1B1E）在设计稿里是隐藏的，没有登记',
+]
+
+export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
+  const byPath = manifestOf(root)
+  const added = [...byPath.values()]
+    .filter((t) => t.tier === 'primitive' && (t.description ?? '').includes(DARK_FILE_KEY))
+    .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+  const spec = loadDarkSourceEntries(root).filter((e) => e.basis === 'spec')
+  const detail = [
+    `新登记的暗色原始色（${added.length} 个，设计负责人认可前暂定）：`,
+    ...added.map((t) => `原始色 ${t.path}：${formatValue(t.value)}（${t.label}）；${t.description ?? ''}`),
+    `按对照表取夜间值的设计变量（${spec.length} 个）：`,
+    ...spec.map((e) => {
+      const entry = entryOf(byPath, e.path)
+      return `${entry.tier === 'component' ? '组件值' : '语义'} ${e.path}：${transition(e, entry)}；${e.description}`
+    }),
+    '对照表的其余几行：',
+    ...OTHER_SPEC_ROWS,
+  ].join('\n')
+  return {
+    id: 'tokens.darkPalette',
+    phase: 6,
+    kind: 'scale',
+    title: '暗色原始色与语义映射',
+    summary:
+      `组件暗黑模式按设计负责人给的配色方案（${DARK_SPEC}「配色方案及规范」，白天/夜间颜色对照表与规则）补了暗色模式。` +
+      `现状：原始色层新登记 ${added.length} 个暗色原始色（对照表的夜间值在原始色层没有、与已有原始色色差 ΔE2000 不小于自动合并阈值 2 的，按取值插进各自色阶）；` +
+      '对照表里有 4 个夜间值与已有原始色色差小于 2，按合并规则复用已有原始色（#F9F9F9 用 neutral.50、#0C0C0C 用 neutral.1000、#1F1F1F 用 neutral.900、#515151 用 neutral.700），' +
+      '所以主要文字、页面底、卡片底的夜间取值是 #F5F5F5、#000000、#1A1A1A，与对照表原值差一点；' +
+      `白天取值在对照表里有的 ${spec.length} 个设计变量按对照表取夜间值（semantic/color.dark.json；tokens.css 输出 [data-theme="dark"] 与跟随系统两块）。全部标暂定。` +
+      '选项：A. 认可现状；B. 复用的四个夜间值改按对照表原值登记新档位（如 #0C0C0C、#1F1F1F、#F9F9F9 各占一档），页面底、卡片底、主要文字与设计稿逐值一致；' +
+      'C. 调整新档位的命名或个别取值。建议：A，与仓库的自动合并规则（tools/figma/snap-rules.json）一致，色差都在 2 以内，肉眼几乎分不出；设计负责人要求逐值一致时取 B。' +
+      '决定前的做法：按现状实现组件的暗色（D2–D5），取值都经设计变量，改选项只改设计变量、不改组件代码。完整清单见 detail。',
+    ref: REF,
+    detail,
+    digest: computeItemDigest({ detail }),
+  }
+}
+
+export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
+  const byPath = manifestOf(root)
+  const entries = loadDarkSourceEntries(root)
+  const rule = entries.filter((e) => e.basis === 'rule')
+  const unresolved = entries.filter((e) => e.basis === 'unresolved')
+  const line = (tag: string) => (e: DarkSourceEntry) => `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}；理由：${e.description}`
+  const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出'))].join('\n')
+  return {
+    id: 'tokens.darkDerived',
+    phase: 6,
+    kind: 'scale',
+    title: '对照表里没有的暗色取值',
+    summary:
+      `组件暗黑模式的夜间取值里，配色方案（${DARK_SPEC}）的对照表没有直接给出的。` +
+      `现状：共 ${rule.length + unresolved.length} 个——按规则推出 ${rule.length} 个、推不出 ${unresolved.length} 个（D1 时只有语义颜色，D2 起组件值的夜间取值也列在这里）。` +
+      '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D、色差小于 2 视为同一颜色；' +
+      '推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
+      '会员深绿与会员金两个渐变保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
+      '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +
+      `建议：先看「推不出」的 ${unresolved.length} 条，尤其会员文字的对比度与遮罩深浅；按规则推出的建议认可。` +
+      '决定前的做法：按 detail 的取值实现，取值都经设计变量，改值不改组件代码。',
+    ref: REF,
+    detail,
+    digest: computeItemDigest({ detail }),
+  }
+}
+
+/** 阶段 6 的固定项（seeds.ts 里懒加载：只有访问 SEEDS[6] 才读文件） */
+export function buildPhase6(root: string = REPO_ROOT): PendingItem[] {
+  return [buildDarkPaletteItem(root), buildDarkDerivedItem(root)]
+}

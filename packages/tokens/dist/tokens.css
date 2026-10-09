@@ -783,6 +783,7 @@
   --z-toast: 300;
 }
 
+/* app 自己的深色（文档站外壳等）：只认 data-theme，由 app 自己切换，不跟随系统 */
 [data-theme="dark"] {
   --docs-color-accent-subtle: rgba(0,183,64,0.09);
   --docs-color-bg: #000000;
@@ -804,4 +805,58 @@
   --docs-color-segmented-selected: #4D4D4D;
   --docs-color-surface: #1A1A1A;
   --docs-color-surface-muted: rgba(255,255,255,0.10);
+}
+
+/* 组件与语义的深色：页面根节点写 data-theme="dark" */
+[data-theme="dark"] {
+  --color-bg-brand-subtle: #16301F;
+  --color-bg-card: #1A1A1A;
+  --color-bg-page: #000000;
+  --color-border-default: #2D2D2D;
+  --color-border-subtle: #2D2D2D;
+  --color-brand-subtle: #16301F;
+  --color-icon-primary: #F5F5F5;
+  --color-icon-secondary: #999999;
+  --color-icon-tertiary: #999999;
+  --color-member-subtle: #16301F;
+  --color-status-error-border: #812425;
+  --color-status-error-subtle: #352020;
+  --color-status-info-border: #146498;
+  --color-status-info-subtle: #1A2B36;
+  --color-status-success-border: #1F723C;
+  --color-status-success-subtle: #16301F;
+  --color-status-warning-border: #735520;
+  --color-status-warning-subtle: #392A1C;
+  --color-text-disabled: #5C5C5C;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #999999;
+  --color-text-tertiary: #999999;
+}
+
+/* 跟随系统：系统是深色、页面又没有写 data-theme="light" 时，用同一套深色取值 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-brand-subtle: #16301F;
+    --color-bg-card: #1A1A1A;
+    --color-bg-page: #000000;
+    --color-border-default: #2D2D2D;
+    --color-border-subtle: #2D2D2D;
+    --color-brand-subtle: #16301F;
+    --color-icon-primary: #F5F5F5;
+    --color-icon-secondary: #999999;
+    --color-icon-tertiary: #999999;
+    --color-member-subtle: #16301F;
+    --color-status-error-border: #812425;
+    --color-status-error-subtle: #352020;
+    --color-status-info-border: #146498;
+    --color-status-info-subtle: #1A2B36;
+    --color-status-success-border: #1F723C;
+    --color-status-success-subtle: #16301F;
+    --color-status-warning-border: #735520;
+    --color-status-warning-subtle: #392A1C;
+    --color-text-disabled: #5C5C5C;
+    --color-text-primary: #F5F5F5;
+    --color-text-secondary: #999999;
+    --color-text-tertiary: #999999;
+  }
 }

@@ -1,8 +1,9 @@
 {
-  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示两个文件里都没有。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
+  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
   "files": {
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
-    "An7YbG0EWIpL2ha3r1Wd0B": "组件库"
+    "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
+    "J8ggVhfJYKHceGctw21hOo": "暗黑模式"
   },
   "nodes": [
     {
@@ -374,6 +375,20 @@
       "name": "分类页",
       "basis": "figma-api",
       "note": "2026-10-09 主会话用 Figma API 核对：节点在 AJikPirZmrpaP59L6Gqhnn 中存在（图层名「分类页」）"
+    },
+    {
+      "node": "7256:26439",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "我的-收藏（rn）",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D1 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），配色方案组件实例 7256:28010 在这一页上"
+    },
+    {
+      "node": "7256:28010",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "配色方案及规范",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D1 用 Figma API 核对：组件实例（INSTANCE），白天/夜间颜色对照表「配色方案(适用于全局叠加16%#000000）」与规则说明；两组标「待定」的色块在设计稿里是隐藏的"
     }
   ]
 }

@@ -55,7 +55,8 @@ function driftOf(root: string, phase: number) {
 }
 
 describe('仓库里的治理记录与最新种子一致（改了设计变量或种子文案一定要重跑 pnpm governance seed）', () => {
-  for (const phase of [0, 1, 2, 3, 4, 5]) {
+  // 阶段 6：组件暗黑模式 D1 新增（tokens.darkPalette、tokens.darkDerived，见 seeds-phase6.ts）
+  for (const phase of [0, 1, 2, 3, 4, 5, 6]) {
     it(`阶段 ${phase}：固定待确认项都已写入，摘要没有漂移，待确认项的文字与最新种子一致`, () => {
       const { unseeded, digestDrift, textDrift } = driftOf(REPO_ROOT, phase)
       expect(unseeded, '有固定项还没 seed').toEqual([])

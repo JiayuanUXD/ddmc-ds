@@ -279,7 +279,10 @@ describe('build（真实源目录 → 临时输出目录）', () => {
   it('语义颜色条目都带 modes.light（阶段 2 任务 4 需求 6：color.light.json 命名的模式文件）', () => {
     const manifest = tokenManifestSchema.parse(JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')))
     const textPrimary = manifest.tokens.find((t) => t.path === 'color.text.primary')
-    expect(textPrimary?.modes).toEqual({ light: textPrimary?.value })
+    // 组件暗黑模式 D1 起有了 semantic/color.dark.json：modes 恰好是 light、dark 两键，light 就是主流程（:root）的取值；
+    // dark 的具体取值由 test/dark-mode.test.ts 按对照表钉住
+    expect(textPrimary?.modes?.light).toBe(textPrimary?.value)
+    expect(Object.keys(textPrimary?.modes ?? {}).sort()).toEqual(['dark', 'light'])
     // 没有模式后缀文件的普通阶梯变量不该带 modes 字段
     const space9 = manifest.tokens.find((t) => t.path === 'space.9')
     expect(space9?.modes).toBeUndefined()
@@ -1167,6 +1170,90 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
           light: '#123456',
           dark: '#000000',
         })
+      },
+    )
+  })
+
+  // 组件暗黑模式 D1（计划 docs/superpowers/plans/2026-10-09-dark-mode.md，补充裁定 1）：组件与语义层的深色既写进 [data-theme="dark"]，
+  // 也写进跟随系统的块（系统深色、且页面没有显式写 data-theme="light" 时生效）；app 层级（文档站外壳等）的深色只认 data-theme——
+  // app 自己有主题切换（文档站的浅色/深色/跟随系统三态写 <html data-theme>），不能被系统深色绕过。app 块排在最前面。
+  it('暗黑模式 D1：组件/语义层的深色同时进 [data-theme="dark"] 与跟随系统块；app 层级的只进 [data-theme="dark"]，排在最前面', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/base.light.json': {
+          sem: { color: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·基础色' } }, $description: '测试夹具：跟随系统——基础语义色' } },
+        },
+        'semantic/base.dark.json': {
+          sem: { color: { $type: 'color', $value: '#000000', $description: '测试夹具：跟随系统——基础语义色（深色）' } },
+        },
+        'component/widget.json': {
+          widget: { bg: { $type: 'color', $value: '{sem.color}', $extensions: { 'com.ddmc': { label: '示例·组件背景' } }, $description: '测试夹具：跟随系统——组件别名' } },
+        },
+        'app/site.json': {
+          site: { bg: { $type: 'color', $value: '{sem.color}', $extensions: { 'com.ddmc': { label: '示例·站点背景' } } } },
+        },
+        'app/site.dark.json': {
+          site: { bg: { $type: 'color', $value: '#111111' } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).toBe(
+          ':root {\n  --sem-color: #123456;\n  --site-bg: #123456;\n  --widget-bg: #123456;\n}\n' +
+            '\n/* app 自己的深色（文档站外壳等）：只认 data-theme，由 app 自己切换，不跟随系统 */\n' +
+            '[data-theme="dark"] {\n  --site-bg: #111111;\n}\n' +
+            '\n/* 组件与语义的深色：页面根节点写 data-theme="dark" */\n' +
+            '[data-theme="dark"] {\n  --sem-color: #000000;\n  --widget-bg: #000000;\n}\n' +
+            '\n/* 跟随系统：系统是深色、页面又没有写 data-theme="light" 时，用同一套深色取值 */\n' +
+            '@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    --sem-color: #000000;\n    --widget-bg: #000000;\n  }\n}\n',
+        )
+      },
+    )
+  })
+
+  it('暗黑模式 D1：只有 app 层级有深色时，不产出组件/语义深色块与跟随系统块', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'app/site.json': {
+          site: { bg: { $type: 'color', $value: '{color.ok}', $extensions: { 'com.ddmc': { label: '示例·站点背景' } } } },
+        },
+        'app/site.dark.json': {
+          site: { bg: { $type: 'color', $value: '#111111' } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).toContain('[data-theme="dark"] {\n  --site-bg: #111111;\n}\n')
+        expect(css).not.toContain('prefers-color-scheme')
+        expect(css.match(/\[data-theme="dark"\] \{/g)).toHaveLength(1)
+      },
+    )
+  })
+
+  it('暗黑模式 D1：渐变的深色取值带上角度（与浅色同一个角度），不是 linear-gradient(undefineddeg, …)', async () => {
+    await withTmpBuild(
+      {
+        ...OK_COLOR,
+        'semantic/grad.light.json': {
+          grad: {
+            main: {
+              $type: 'gradient',
+              $value: [{ color: '#111111', position: 0 }, { color: '#222222', position: 1 }],
+              $extensions: { 'com.ddmc': { label: '示例·渐变', angle: 135 } },
+              $description: '测试夹具：渐变的深色取值',
+            },
+          },
+        },
+        'semantic/grad.dark.json': {
+          grad: { main: { $type: 'gradient', $value: [{ color: '#333333', position: 0 }, { color: '#444444', position: 1 }], $description: '测试夹具：渐变的深色取值（深色）' } },
+        },
+      },
+      (outDir) => {
+        const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+        expect(css).not.toContain('undefineddeg')
+        expect(css).toContain('[data-theme="dark"] {\n  --grad-main: linear-gradient(135deg, #333333 0%, #444444 100%);\n}')
       },
     )
   })

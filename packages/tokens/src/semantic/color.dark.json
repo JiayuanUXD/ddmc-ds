@@ -1,0 +1,657 @@
+{
+  "color": {
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（文字颜色）。#F9F9F9 与 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.50，不另登记原始色"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#4D4D4D → #999999"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#808080 → #999999（辅助文字、图标）"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.650}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#B3B3B3 → #5C5C5C"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "对照表里没有文字用的白色，按规则推出：反白文字用在品牌绿、价格红等彩色填充上（按钮、标签），对照表的规则「按钮填充色不变」、彩色夜间不变，底色不变，反白文字也不变。对照表的 #FFFFFF → #1F1F1F 是「商卡背景」，不适用于文字"
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.brand.default"
+      },
+      "price": {
+        "$type": "color",
+        "$value": "{color.price.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FF3133 → #FF3133（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.price.default"
+      }
+    },
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F5F5F5 → #0C0C0C（页面背景）。#0C0C0C 与 color.neutral.1000 (#000000) 色差 ΔE2000 = 1.93，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.1000，不另登记原始色"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFFFFF → #1F1F1F（商卡背景）。#1F1F1F 与 color.neutral.900 (#1A1A1A) 色差 ΔE2000 = 1.57，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.900，不另登记原始色"
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.brand.default"
+      },
+      "brand-subtle": {
+        "$type": "color",
+        "$value": "{color.brand.subtle}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F2FBF5 → #16301F（绿色浅底）。别名，跟随 color.brand.subtle"
+      },
+      "mask": {
+        "$type": "color",
+        "$value": "{color.overlay.mask}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "unresolved"
+          }
+        },
+        "$description": "推不出：别名，跟随 color.overlay.mask——对照表没有遮罩的夜间取值，暂保留浅色取值（黑色 50% 半透明），见 color.overlay.mask"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E6E6E6 → #2D2D2D；与对照表的规则「所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D）」一致"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "按规则推出：浅色取值 #F5F5F5 在对照表里对应的是页面背景（#F5F5F5 → #0C0C0C），但这个变量用作分割线（购物车结算栏、分类页、弹窗按钮行等处的分隔线），按对照表的规则「所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D）」取 #2D2D2D（color.neutral.800），与描边·默认相同"
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.brand.default"
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（与文字·主要平行）。#F9F9F9 与 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.50，不另登记原始色"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#4D4D4D → #999999（与文字·次要平行）"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#808080 → #999999（辅助文字、图标）"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.white.1000}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "对照表里没有图标用的白色，按规则推出：与文字·反白相同，反白图标用在彩色填充上，对照表的规则「按钮填充色不变」、彩色夜间不变，反白图标也不变"
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.brand.default}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.brand.default"
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "#00992B 不在对照表里，按规则推出：对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗（品牌绿 #00B740 不变），按下态的深绿同理不变"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.green.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F2FBF5 → #16301F（绿色浅底）"
+      }
+    },
+    "price": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.red.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FF3133 → #FF3133（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "member": {
+        "$type": "color",
+        "$value": "{color.member-green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#218F47 → #218F47（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.yellow.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFB51C → #FFB51C（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FF3133 → #FF3133（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#009BFF → #009BFF（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{color.green.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F2FBF5 → #16301F（绿色浅底）"
+      },
+      "success-border": {
+        "$type": "color",
+        "$value": "{color.green.800}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#B3E9C6 → #1F723C（绿色描边）"
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{color.orange.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "unresolved"
+          }
+        },
+        "$description": "推不出：对照表没有黄色浅底。暂取对照表里与浅色取值最接近的浅底：浅色取值 #FFF9E5 与对照表的白天取值 #FFF8F2 色差 ΔE2000 = 6.28（橙色浅底），取它的夜间值 #392A1C（color.orange.900），等设计负责人定"
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{color.rank-gold.850}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "unresolved"
+          }
+        },
+        "$description": "推不出：对照表没有黄色的浅底与描边。暂取对照表里与浅色取值最接近、同为描边的一行：浅色取值 #FFD86E 与对照表的白天取值 #E3CA9E 色差 ΔE2000 = 11.66（补充的棕色，绿卡营销标签描边），取它的夜间值 #735520（color.rank-gold.850），等设计负责人定"
+      },
+      "error-subtle": {
+        "$type": "color",
+        "$value": "{color.red.950}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFF5F5 → #352020（红色浅底）"
+      },
+      "error-border": {
+        "$type": "color",
+        "$value": "{color.red.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFC1C2 → #812425（红色描边）"
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.950}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#F2FAFF → #1A2B36（蓝色浅底）"
+      },
+      "info-border": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#B3E1FF → #146498（蓝色描边）"
+      }
+    },
+    "member": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.member-green.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#218F47 → #218F47（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "#006600 不在对照表里，按规则推出：对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗（会员绿 #218F47 不变），按下态的深绿同理不变"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.green.900}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule"
+          }
+        },
+        "$description": "#EFF7F2 不在对照表里，按合并规则推出：浅色取值 #EFF7F2 与对照表的白天取值 #F2FBF5 色差 ΔE2000 = 1.00，小于自动合并阈值 2，视为同一种绿色浅底，取它的夜间值 #16301F（color.green.900）"
+      },
+      "gold": {
+        "$type": "color",
+        "$value": "{color.member-gold.500}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "spec"
+          }
+        },
+        "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#D29F24 → #D29F24（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.member-green.700}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "unresolved"
+          }
+        },
+        "$description": "推不出：对照表的规则「文字颜色或透明度需特殊处理」，会员文字的深绿 #006600 不在对照表里。暂按「彩色夜间不变」保留 #006600；它在夜间卡片底 #1A1A1A 上对比度只有约 2.40:1，不到正文文字要求的 4.5:1（对照表里最近的会员绿 #218F47 约 4.21:1，也不到），等设计负责人定"
+      }
+    },
+    "overlay": {
+      "mask": {
+        "$type": "color",
+        "$value": "{color.neutral.1000-a50}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "unresolved"
+          }
+        },
+        "$description": "推不出：对照表没有弹窗、半屏面板遮罩的夜间取值。暂保留浅色取值（黑色 50% 半透明）：黑色遮罩叠在夜间更深的内容上仍起压暗作用，只是不如白天明显；要不要加深（例如与「背景图叠加60%的黑色」同为 60%）等设计负责人定"
+      }
+    }
+  },
+  "gradient": {
+    "brand": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#24D64E",
+          "position": 0
+        },
+        {
+          "color": "#2DBA59",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：按钮 Primary 类型的渐变，对照表的规则「按钮填充色不变」，夜间不变"
+    },
+    "promo-red": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5758",
+          "position": 0
+        },
+        {
+          "color": "#EF3D3E",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：两个色标都是饱和的红，对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗，夜间不变"
+    },
+    "promo-red-strong": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5F5F",
+          "position": 0
+        },
+        {
+          "color": "#FF3333",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：两个色标都是饱和的红，对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗，夜间不变"
+    },
+    "promo-orange": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF9633",
+          "position": 0
+        },
+        {
+          "color": "#FF7A00",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：两个色标都是饱和的橙，对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗，夜间不变"
+    },
+    "promo-yellow": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFC745",
+          "position": 0
+        },
+        {
+          "color": "#FFB51C",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：两个色标都是饱和的黄，对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗，夜间不变"
+    },
+    "member-green-deep": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#075A57",
+          "position": 0
+        },
+        {
+          "color": "#071919",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：会员绿深色渐变（#075A57 → #071919）本身就很深，对照表没有它的夜间取值；按「彩色夜间不变」保留时尾端在夜间页面底上几乎看不出边界。暂保留浅色取值，等设计负责人定（目前没有组件渲染它）"
+    },
+    "member-green": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#128840",
+          "position": 0
+        },
+        {
+          "color": "#128840",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：会员绿 #128840（首尾同色）是饱和的彩色，对照表的规则是彩色夜间不变，由整屏 16% 黑蒙层统一压暗，夜间不变"
+    },
+    "member-gold": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFE4A1",
+          "position": 0
+        },
+        {
+          "color": "#E9BF5D",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：会员金渐变（#FFE4A1 → #E9BF5D）首端接近浅底，可能按「彩色夜间不变」保留，也可能像浅底一样变暗，对照表没有说明。暂保留浅色取值，等设计负责人定（目前没有组件渲染它）"
+    }
+  }
+}

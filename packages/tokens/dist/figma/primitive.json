@@ -84,6 +84,30 @@
             "figmaPath": "color/blue/800"
           }
         }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#146498",
+        "$description": "暗黑模式新登记的原始蓝（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」蓝色 #B3E1FF → #146498（蓝色描边的夜间色）。按取值插在 blue.800 (#005CC5) 之后（明度与 blue.800 几乎相同，略深），与最近的原始色 color.blue.800 (#005CC5) 色差 ΔE2000 = 7.21，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·900",
+            "provisional": true,
+            "figmaPath": "color/blue/900"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1A2B36",
+        "$description": "暗黑模式新登记的原始蓝（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」蓝色 #F2FAFF → #1A2B36（蓝色浅底的夜间色）。按取值插在 blue.900 之后（更深），与最近的原始色 color.neutral.800 (#2D2D2D) 色差 ΔE2000 = 8.64，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "蓝·950",
+            "provisional": true,
+            "figmaPath": "color/blue/950"
+          }
+        }
       }
     },
     "green": {
@@ -156,6 +180,30 @@
             "label": "绿·700",
             "provisional": true,
             "figmaPath": "color/green/700"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1F723C",
+        "$description": "暗黑模式新登记的原始绿（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」绿色 #B3E9C6 → #1F723C（绿色描边的夜间色）。按取值插在 green.700 (#00992B) 之后（更深），与最近的原始色 color.member-green.700 (#006600) 色差 ΔE2000 = 8.76，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·800",
+            "provisional": true,
+            "figmaPath": "color/green/800"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#16301F",
+        "$description": "暗黑模式新登记的原始绿（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」绿色 #F2FBF5 → #16301F、#EBF8F0 → #16301F（绿色浅底的夜间色）。按取值插在 green.800 之后（更深），与最近的原始色 color.member-aux.900 (#0D2B2C) 色差 ΔE2000 = 9.64，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿·900",
+            "provisional": true,
+            "figmaPath": "color/green/900"
           }
         }
       },
@@ -371,6 +419,18 @@
           }
         }
       },
+      "400": {
+        "$type": "color",
+        "$value": "#999999",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #4D4D4D → #999999、#808080 → #999999（文字次要、辅助文字与图标的夜间色）。按取值插在 neutral.300 (#B3B3B3) 与 neutral.500 (#808080) 之间，与最近的原始色 color.neutral.300 (#B3B3B3) 色差 ΔE2000 = 7.69，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·400",
+            "provisional": true,
+            "figmaPath": "color/neutral/400"
+          }
+        }
+      },
       "500": {
         "$type": "color",
         "$value": "#808080",
@@ -395,6 +455,18 @@
           }
         }
       },
+      "650": {
+        "$type": "color",
+        "$value": "#5C5C5C",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #B3B3B3 → #5C5C5C（禁用文字的夜间色）。按取值插在 neutral.600 (#737373) 与 neutral.700 (#4D4D4D) 之间，与最近的原始色 color.neutral.700 (#4D4D4D) 色差 ΔE2000 = 5.27，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·650",
+            "provisional": true,
+            "figmaPath": "color/neutral/650"
+          }
+        }
+      },
       "700": {
         "$type": "color",
         "$value": "#4D4D4D",
@@ -404,6 +476,18 @@
             "label": "中性色·700",
             "provisional": true,
             "figmaPath": "color/neutral/700"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2D2D2D",
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #E6E6E6 → #2D2D2D、#EDEDED → #2D2D2D（描边与分割线的夜间色——对照表的规则：所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D），复选框填充、标签填充也换这一色）。按取值插在 neutral.700 (#4D4D4D) 与 neutral.900 (#1A1A1A) 之间，与最近的原始色 color.neutral.900 (#1A1A1A) 色差 ΔE2000 = 5.99，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·800",
+            "provisional": true,
+            "figmaPath": "color/neutral/800"
           }
         }
       },
@@ -516,6 +600,30 @@
             "figmaPath": "color/orange/700"
           }
         }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#975415",
+        "$description": "暗黑模式新登记的原始橙（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」橙色 #FFD7B3 → #975415（橙色描边的夜间色）。按取值插在 orange.700 (#EA7000) 之后（更深），与最近的原始色 color.rank-gold.800 (#955931) 色差 ΔE2000 = 4.94，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·800",
+            "provisional": true,
+            "figmaPath": "color/orange/800"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#392A1C",
+        "$description": "暗黑模式新登记的原始橙（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」橙色 #FFF8F2 → #392A1C（橙色浅底的夜间色）。按取值插在 orange.800 之后（更深），与最近的原始色 color.rank-gold.900 (#55331D) 色差 ΔE2000 = 8.98，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·900",
+            "provisional": true,
+            "figmaPath": "color/orange/900"
+          }
+        }
       }
     },
     "rank-gold": {
@@ -588,6 +696,18 @@
             "label": "榜单金·800",
             "provisional": true,
             "figmaPath": "color/rank-gold/800"
+          }
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#735520",
+        "$description": "暗黑模式新登记的原始棕（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」补充的棕色 #E3CA9E → #735520（绿卡营销标签描边的夜间色，#E3CA9E 即 rank-gold.300）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.orange.800 (#975415) 色差 ΔE2000 = 11.10，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·850",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/850"
           }
         }
       },
@@ -698,6 +818,30 @@
             "label": "红·800",
             "provisional": true,
             "figmaPath": "color/red/800"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#812425",
+        "$description": "暗黑模式新登记的原始红（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」红色 #FFC1C2 → #812425（红色描边的夜间色）。按取值插在 red.800 (#B31D28) 之后（更深），与最近的原始色 color.red.800 (#B31D28) 色差 ΔE2000 = 9.73，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·900",
+            "provisional": true,
+            "figmaPath": "color/red/900"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#352020",
+        "$description": "暗黑模式新登记的原始红（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」红色 #FFF5F5 → #352020（红色浅底的夜间色）。按取值插在 red.900 之后（更深），与最近的原始色 color.orange.900 (#392A1C) 色差 ΔE2000 = 9.75，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·950",
+            "provisional": true,
+            "figmaPath": "color/red/950"
           }
         }
       }

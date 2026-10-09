@@ -57,6 +57,8 @@ interface ExtShape {
 // 产出一个没人预期的 [data-theme="v2"] 覆盖块，且这个文件里的路径只要与浅色不同名就会走到"模式
 // 只能覆盖已有路径"的报错，报错信息却在说"路径不存在"而不是"这不是一个模式"，容易让人摸不着头脑。
 const KNOWN_MODES = new Set(['light', 'dark'])
+/** tokens.css 覆盖块注释里的模式中文名 */
+const MODE_LABEL: Record<string, string> = { dark: '深色' }
 
 function modeOfFile(filePath: string): string | null {
   const base = basename(filePath).replace(/\.json$/, '')
@@ -456,14 +458,37 @@ export async function build(options: BuildOptions): Promise<void> {
   })
   let tokensCss = `:root {\n${tokensCssLines.join('\n')}\n}\n`
 
-  // ── 模式覆盖块（阶段 2 任务 4 需求 6）：真实源码今天没有任何非 light 模式文件，altModes 是空
-  // 集合，这个循环不会追加任何内容，tokensCss 与改动前逐字节一致；带 [data-theme="dark"] 之类
-  // 夹具的测试用来验证机制本身。只输出真的带这个模式取值的条目，不是所有非原始值变量都覆盖。
+  // ── 模式覆盖块（阶段 2 任务 4 需求 6）：只输出真的带这个模式取值的条目，不是所有非原始值变量都覆盖；
+  // :root 块只由主流程（light）决定，模式文件不会改动它。
+  //
+  // 组件暗黑模式 D1（docs/superpowers/plans/2026-10-09-dark-mode.md，补充裁定 1）：按层级分两类输出——
+  // - app 层级（文档站外壳的 docs.dark.json 等）：只进 [data-theme="<模式>"]。app 自己有主题切换（文档站的浅色/深色/跟随系统三态
+  //   写 <html data-theme>），不能被系统深色绕过；这一块排在最前面，与 D1 之前的位置、内容都一样。
+  // - 组件与语义层（semantic/color.dark.json，以及顺着别名受影响的组件值）：进 [data-theme="<模式>"]；dark 模式再原样进一份
+  //   「跟随系统」块 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }——页面不写 data-theme 时跟随系统，
+  //   显式写 data-theme="light" 时不跟随。两块取值相同，谁先谁后不影响结果。
+  // 渐变的模式取值沿用浅色那一条的角度（模式文件不改角度；D1 之前这里漏传角度，会算出 linear-gradient(undefineddeg, …)）。
   const altModes = new Set<string>()
   for (const e of nonPrimitive) for (const m of Object.keys(e.modes ?? {})) if (m !== 'light') altModes.add(m)
   for (const mode of [...altModes].sort()) {
-    const lines = nonPrimitive.filter((e) => e.modes && mode in e.modes).map((e) => `  ${e.cssVar}: ${cssValue(e.modes![mode], e.type)};`)
-    tokensCss += `\n[data-theme="${mode}"] {\n${lines.join('\n')}\n}\n`
+    const modeLabel = MODE_LABEL[mode] ?? mode
+    const inMode = nonPrimitive.filter((e) => e.modes && mode in e.modes)
+    const declaration = (e: TokenEntry) =>
+      `${e.cssVar}: ${cssValue(e.modes![mode], e.type, e.type === 'gradient' ? gradientAngleByPath.get(e.path) : undefined)};`
+    const appLines = inMode.filter((e) => e.tier === 'app').map(declaration)
+    const dsLines = inMode.filter((e) => e.tier !== 'app').map(declaration)
+    if (appLines.length > 0) {
+      tokensCss += `\n/* app 自己的${modeLabel}（文档站外壳等）：只认 data-theme，由 app 自己切换，不跟随系统 */\n`
+      tokensCss += `[data-theme="${mode}"] {\n${appLines.map((l) => `  ${l}`).join('\n')}\n}\n`
+    }
+    if (dsLines.length > 0) {
+      tokensCss += `\n/* 组件与语义的${modeLabel}：页面根节点写 data-theme="${mode}" */\n`
+      tokensCss += `[data-theme="${mode}"] {\n${dsLines.map((l) => `  ${l}`).join('\n')}\n}\n`
+      if (mode === 'dark') {
+        tokensCss += `\n/* 跟随系统：系统是${modeLabel}、页面又没有写 data-theme="light" 时，用同一套${modeLabel}取值 */\n`
+        tokensCss += `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${dsLines.map((l) => `    ${l}`).join('\n')}\n  }\n}\n`
+      }
+    }
   }
 
   // ── primitives.css：只含原始值，供文档站设计变量页使用 ──────────

@@ -3,6 +3,7 @@ import { buildTokensProvisionalItem } from './seeds-phase1.js'
 import { PHASE_2 } from './seeds-phase2.js'
 import { PHASE_3 } from './seeds-phase3.js'
 import { PHASE_5 } from './seeds-phase5.js'
+import { buildPhase6 } from './seeds-phase6.js'
 
 const PHASE_0: PendingItem[] = [
     {
@@ -82,3 +83,6 @@ function buildPhase1(): PendingItem[] {
  */
 export const SEEDS: Record<number, PendingItem[]> = { 0: PHASE_0, 2: PHASE_2, 3: PHASE_3, 5: PHASE_5 }
 Object.defineProperty(SEEDS, 1, { enumerable: true, configurable: true, get: buildPhase1 })
+// 阶段 6（组件暗黑模式 D1，seeds-phase6.ts）：tokens.darkPalette、tokens.darkDerived 与阶段 1 的 tokens.provisional 一样读源文件与
+// tokens.json，同样挂 getter 懒加载——只有 `pnpm governance seed/list/check --phase 6` 才会读。
+Object.defineProperty(SEEDS, 6, { enumerable: true, configurable: true, get: () => buildPhase6() })

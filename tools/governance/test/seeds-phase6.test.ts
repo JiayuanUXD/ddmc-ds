@@ -1,0 +1,115 @@
+// 组件暗黑模式 D1（docs/superpowers/plans/2026-10-09-dark-mode.md）：阶段 6 的待确认项。
+// tokens.darkPalette（暗色原始色与语义映射，等设计负责人认可）、tokens.darkDerived（按规则推出、对照表里没有的取值清单）
+// 都按 P7 写现状、选项、建议、决定前的做法；detail 从源文件（*.dark.json 的 darkBasis 与说明）与构建产物（tokens.json）生成，
+// digest 按 detail 计算——改了暗色取值却没重新 seed，tools/governance/test/repo-drift.test.ts 会报漂移。
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, expect, it, vi } from 'vitest'
+import { run } from '../src/cli.js'
+import { computeItemDigest } from '../src/digest.js'
+import { itemSchema } from '../src/pending.js'
+import { SEEDS } from '../src/seeds.js'
+
+const NEW_PRIMITIVES = [
+  'color.neutral.400', 'color.neutral.650', 'color.neutral.800', 'color.green.800', 'color.green.900', 'color.red.900',
+  'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950', 'color.rank-gold.850',
+]
+const RULE = [
+  'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.brand.pressed', 'color.member.pressed', 'color.member.subtle',
+  'gradient.brand', 'gradient.promo-red', 'gradient.promo-red-strong', 'gradient.promo-orange', 'gradient.promo-yellow', 'gradient.member-green',
+]
+const UNRESOLVED = [
+  'color.bg.mask', 'color.overlay.mask', 'color.status.warning-border', 'color.status.warning-subtle', 'color.member.text',
+  'gradient.member-green-deep', 'gradient.member-gold',
+]
+
+const items = () => SEEDS[6] ?? []
+const item = (id: string) => items().find((i) => i.id === id)!
+/** detail 里以「路径：」开头的行（路径在行首，后面跟全角冒号） */
+const linePaths = (detail: string, prefix = '') =>
+  detail
+    .split('\n')
+    .filter((l) => l.startsWith(prefix))
+    .map((l) => /^(?:\[[^\]]+\] )?([a-z][a-z0-9.-]+)：/.exec(l.slice(prefix.length))?.[1])
+    .filter((p): p is string => p !== undefined)
+
+describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
+  it('SEEDS[6] 恰好是 tokens.darkPalette、tokens.darkDerived；都符合 itemSchema，phase 是 6，kind 是 scale', () => {
+    expect(items().map((i) => i.id)).toEqual(['tokens.darkPalette', 'tokens.darkDerived'])
+    for (const i of items()) {
+      expect(itemSchema.safeParse(i).success, i.id).toBe(true)
+      expect(i.phase).toBe(6)
+      expect(i.kind).toBe('scale')
+    }
+  })
+
+  it('说明写了现状、选项、建议与决定前的做法（P7），并点名设计依据 Figma J8ggVhfJYKHceGctw21hOo 7256:28010', () => {
+    for (const i of items()) {
+      for (const word of ['现状', '选项', '建议', '决定前', 'Figma J8ggVhfJYKHceGctw21hOo 7256:28010']) expect(i.summary, `${i.id} 缺「${word}」`).toContain(word)
+    }
+  })
+
+  it('detail 非空，digest 按 detail 计算（内容会随 D2 补组件值的暗色取值而变，改了 detail 才会重新提请确认）', () => {
+    for (const i of items()) {
+      expect(i.detail, `${i.id} 缺 detail`).toBeTruthy()
+      expect(i.digest, i.id).toBe(computeItemDigest({ detail: i.detail }))
+    }
+  })
+
+  it('tokens.darkPalette：列出新登记的 12 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
+    const detail = item('tokens.darkPalette').detail!
+    expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().sort())
+    const semantic = linePaths(detail, '语义 ')
+    expect(semantic).toHaveLength(32)
+    for (const p of [...RULE, ...UNRESOLVED]) expect(semantic, p).not.toContain(p)
+    expect(detail).toContain('color.text.primary：浅色 #1A1A1A（{color.neutral.900}）→ 夜间 #F5F5F5（{color.neutral.50}）')
+    expect(item('tokens.darkPalette').summary).toContain('12 个')
+  })
+
+  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色——按规则推出 12、推不出 7，每条带推导理由', () => {
+    const detail = item('tokens.darkDerived').detail!
+    expect(linePaths(detail, '[按规则推出] ').sort()).toEqual(RULE.slice().sort())
+    expect(linePaths(detail, '[推不出] ').sort()).toEqual(UNRESOLVED.slice().sort())
+    for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
+    expect(item('tokens.darkDerived').summary).toMatch(/按规则推出 12 个、推不出 7 个/)
+  })
+
+  it('import 不读文件：只有访问 SEEDS[6] 才生成（与阶段 1 的 tokens.provisional 一样懒加载）', async () => {
+    vi.resetModules()
+    const buildPhase6 = vi.fn(() => {
+      throw new Error('不应该在 import 阶段就被调用')
+    })
+    vi.doMock('../src/seeds-phase6.js', () => ({ buildPhase6 }))
+    try {
+      const { SEEDS: fresh } = await import('../src/seeds.js')
+      expect(buildPhase6).not.toHaveBeenCalled()
+      expect(fresh[0]!.length).toBeGreaterThan(0)
+      expect(buildPhase6).not.toHaveBeenCalled()
+      expect(() => fresh[6]).toThrow('不应该在 import 阶段就被调用')
+    } finally {
+      vi.doUnmock('../src/seeds-phase6.js')
+      vi.resetModules()
+    }
+  })
+
+  it('pnpm governance seed --phase 6 之后，check --phase 6 列出这两项并以非零退出', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gov-phase6-'))
+    try {
+      const logs: string[] = []
+      const out = { log: (s: string) => logs.push(s), error: (s: string) => logs.push(s) }
+      expect(run(['check', '--phase', '6'], root, out, () => '2026-10-09')).toBe(1)
+      expect(logs.join('\n')).toContain('尚未写入阶段 6 的固定待确认项')
+      logs.length = 0
+      expect(run(['seed', '--phase', '6'], root, out, () => '2026-10-09')).toBe(0)
+      logs.length = 0
+      expect(run(['check', '--phase', '6'], root, out, () => '2026-10-09')).toBe(1)
+      const text = logs.join('\n')
+      expect(text).toContain('阶段 6 还有 2 条待确认')
+      expect(text).toContain('tokens.darkPalette')
+      expect(text).toContain('tokens.darkDerived')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+})

@@ -67,10 +67,79 @@ dist/           构建产物（提交进仓库，见下）
 凭空新增路径会报错。`tokens.json` 与 `dist/figma/semantic.json` 的对应条目都带 `modes`
 （Figma 语义集合的 `$extensions["com.ddmc"].modes`），供设计负责人核对每个模式的取值。
 
-**本阶段没有任何非 light 模式文件**（深色模式的真实取值不在本阶段范围内，见阶段方案 §4.4）：
-`src/` 下只有 `light`，机制与测试（含一份带 `.dark.json` 的夹具）已就位，供后续阶段直接复用。
-`values`/`vars`（`index.js`）与 `theme.css` 不感知模式——它们仍然只反映 `light` 的取值，模式
-切换是 CSS 层面（`data-theme` 属性）的事，本阶段不涉及运行时切换模式的组件/hook。
+阶段 2 只有机制；现在有两份 `dark` 模式文件：文档站外壳的 `src/app/docs.dark.json`，与组件暗黑模式 D1 的
+`src/semantic/color.dark.json`（见下方「暗色模式」一节）。`values`/`vars`（`index.js`）与 `theme.css` 不感知模式——它们仍然只反映
+`light` 的取值，模式切换是 CSS 层面（`data-theme` 属性、系统深色）的事，不需要 React 上下文或 hook。
+
+## 暗色模式（组件暗黑模式 D1）
+
+设计依据：设计负责人给的 Figma「暗黑模式」文件，`Figma J8ggVhfJYKHceGctw21hOo 7256:28010`「配色方案及规范」——白天/夜间颜色对照表
+（标题「配色方案(适用于全局叠加16%#000000）」）与几条规则：夜间整屏叠 16% 黑蒙层；背景图叠加 60% 的黑色；文字颜色或透明度需特殊处理；
+所有分割线在暗黑模式下都替换为 6 号色（#2D2D2D）；按钮填充色不变；彩色一组夜间取值不变（由 16% 黑蒙层统一压暗）。
+计划见 `docs/superpowers/plans/2026-10-09-dark-mode.md`；蒙层、背景图遮罩是 D3 的事，组件值的夜间取值是 D2 的事，本节只讲设计变量层。
+
+### tokens.css 的覆盖块
+
+```
+:root { …浅色… }                                         主流程，与没有暗色时逐字节相同
+[data-theme="dark"] { --docs-…… }                        app 层级（文档站外壳）的深色：只认 data-theme
+[data-theme="dark"] { --color-…… }                       组件与语义的深色
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --color-…… }         跟随系统：与上一块逐行相同
+}
+```
+
+- 页面根节点写 `data-theme="dark"`：组件与语义变量用深色；不写：跟随系统；写 `data-theme="light"`：系统是深色也用浅色。
+- app 层级的深色只进 `[data-theme]` 块：app 自己有主题切换（文档站的浅色/深色/跟随系统三态写 `<html data-theme>`），不能被系统深色绕过。
+  所以系统深色、页面又没写 `data-theme` 时，`--docs-*` 仍是浅色（`packages/ui/test/browser/dark-mode-tokens.test.tsx` 钉住四种组合）。
+- 模式文件不改 `:root`：去掉 `color.dark.json` 再构建，`:root` 块、`primitives.css`、`theme.css`、Figma 回写（去掉 `modes`）都逐字节相同
+  （`test/dark-mode.test.ts`）。渐变的深色取值沿用浅色那一条的角度。
+- `docs.color.stage`（文档站设备框里组件自己的浅色画布）的深色取值改为引用原始白 `color.white.1000`：语义卡片底有了深色取值，
+  原来引用的 `color.bg.card` 会把这块画布一起变深；取值仍是 `#FFFFFF`，文档站深色块逐字节不变。
+
+### 原始色补齐
+
+对照表的夜间值在原始色层没有时：与已有原始色色差 ΔE2000 < 2（自动合并阈值，`tools/figma/snap-rules.json`）就复用那个原始色，
+否则按取值插进各自色阶登记新档位（中文标签、说明写 Figma 出处与最近原始色的色差、`provisional: true`）。色差由
+`tools/figma/test/dark-palette.test.ts` 复算。
+
+| 对照表（白天 → 夜间） | 原始色 | 说明 |
+|---|---|---|
+| `#4D4D4D`、`#808080` → `#999999` | `color.neutral.400` | 新档位，插在 300 与 500 之间 |
+| `#B3B3B3` → `#5C5C5C` | `color.neutral.650` | 新档位，插在 600 与 700 之间 |
+| `#E6E6E6`、`#EDEDED` → `#2D2D2D` | `color.neutral.800` | 新档位，插在 700 与 900 之间（分割线的 6 号色） |
+| `#B3E9C6` → `#1F723C` | `color.green.800` | 新档位 |
+| `#F2FBF5`、`#EBF8F0` → `#16301F` | `color.green.900` | 新档位 |
+| `#FFC1C2` → `#812425` | `color.red.900` | 新档位（800 已被文档站代码高亮占用） |
+| `#FFF5F5` → `#352020` | `color.red.950` | 新档位 |
+| `#FFD7B3` → `#975415` | `color.orange.800` | 新档位 |
+| `#FFF8F2` → `#392A1C` | `color.orange.900` | 新档位 |
+| `#B3E1FF` → `#146498` | `color.blue.900` | 新档位（明度与 blue.800 几乎相同、略深） |
+| `#F2FAFF` → `#1A2B36` | `color.blue.950` | 新档位 |
+| `#E3CA9E` → `#735520` | `color.rank-gold.850` | 新档位，插在 800 与 900 之间 |
+| `#1A1A1A` → `#F9F9F9` | 复用 `color.neutral.50`（`#F5F5F5`） | ΔE2000 = 0.81 |
+| `#CCCCCC` → `#515151` | 复用 `color.neutral.700`（`#4D4D4D`） | ΔE2000 = 1.38 |
+| `#F5F5F5` → `#0C0C0C` | 复用 `color.neutral.1000`（`#000000`） | ΔE2000 = 1.93 |
+| `#FFFFFF` → `#1F1F1F` | 复用 `color.neutral.900`（`#1A1A1A`） | ΔE2000 = 1.57 |
+| `#000000` → `#FFFFFF` | `color.white.1000` | 已有 |
+
+对照表里两组标「待定」的色块（`#16261D`、`#143822`、`#31191B`、`#4A1B1E`）在设计稿里是隐藏的，没有登记。
+
+### 语义颜色的夜间取值（`src/semantic/color.dark.json`）
+
+51 个语义颜色（43 个颜色、8 个渐变）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
+
+- `spec`（32 个）：白天取值在对照表里有，夜间取对照表的值（经上面的原始色）。页面底、卡片底、主要文字与主要图标用的是被复用的原始色，
+  所以夜间是 `#000000`、`#1A1A1A`、`#F5F5F5`，与对照表原值差一点（色差都小于 2）。
+- `rule`（12 个）：对照表里没有，按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，换 6 号色
+  `#2D2D2D`；品牌、会员的按下态与 6 个彩色渐变不变（彩色夜间不变）；`color.member.subtle`（`#EFF7F2`）与对照表的绿色浅底色差 1.00，
+  按合并规则取同一夜间值。
+- `unresolved`（7 个）：推不出，先取最接近规则的取值——遮罩（`color.overlay.mask`、`color.bg.mask`）保留黑色 50%；黄色的描边、浅底借对照表里
+  最接近的棕色描边、橙色浅底；会员文字深绿 `#006600` 保留（夜间对比度约 2.40:1，不到 4.5:1）；会员深绿、会员金两个渐变保留浅色取值。
+
+每条的取值与理由写在源文件说明里，汇总成阶段 6 的两条待确认项：`tokens.darkPalette`（新原始色与按对照表的映射）、`tokens.darkDerived`
+（按规则推出与推不出的清单），用 `pnpm governance check --phase 6` 查看；源文件或取值变了要重跑 `pnpm governance seed --phase 6`。
+组件值目前都直接引用原始色或写字面值，没有一个跟着语义颜色变深——这是 D2 的事。
 
 ## 使用
 
