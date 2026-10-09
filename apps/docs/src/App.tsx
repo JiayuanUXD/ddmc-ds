@@ -103,16 +103,6 @@ export function App() {
           </ShellRoute>
         }
       />
-      {/* 已舍弃的「设计变量 · 组件值」页（2026-10-09，设计负责人同意：与各组件页的「设计变量」一节重复）：旧地址跳到组件总览，
-          组件值都在各组件页上。写在 /tokens/:category 前面只是为了好读，静态路径本来就比参数路径优先 */}
-      <Route
-        path="/tokens/component"
-        element={
-          <ShellRoute>
-            <Navigate replace to="/components" />
-          </ShellRoute>
-        }
-      />
       <Route
         path="/tokens/:category"
         element={

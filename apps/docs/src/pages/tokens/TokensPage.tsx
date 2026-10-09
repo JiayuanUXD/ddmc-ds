@@ -1,11 +1,11 @@
 // 路由 `/tokens/:category`：设计变量栏目十一个类别（颜色/文字/间距/尺寸/圆角/阴影/透明度/层级/
 // 模糊/动效/版式）按 category 分发给对应子页，外加「普查与覆盖」（category: 'coverage'）。原来还有
 // 「组件值」（category: 'component'，阶段 2 任务 7 修复轮 1 新增），2026-10-09 舍弃——组件值在各组件页的
-// 「设计变量」一节与使用规则里，旧地址 /tokens/component 由 App.tsx 跳到组件总览。顶部常驻一个全局搜索框
+// 「设计变量」一节与使用规则里，旧地址 /tokens/component 在这里替换跳转到组件总览（见 RETIRED_CATEGORY_REDIRECTS）。顶部常驻一个全局搜索框
 // （TokenSearch，需求 3）：输入非空时，页面主体换成跨全部类别的搜索结果（TokenSearchResults），
 // 而不是当前类别的内容；普查与覆盖页不参与搜索（它展示的不是逐条设计变量，搜索框对它没有意义）。
 import { useState } from 'react'
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import { acceptedExceptions, latestCoverage } from '../../data/coverage.js'
 import { TOKEN_CATEGORY_LABELS } from '../../data/token-categories.js'
 import { BlurScale } from './BlurScale.js'
@@ -25,12 +25,20 @@ import { ZIndexScale } from './ZIndexScale.js'
 const TOKENS_LEAD = '设计变量是全部颜色、字号、间距、圆角等取值的唯一来源，这里按类别列出每一项的路径、中文名与取值；只服务某一个组件的组件值列在各组件页的「设计变量」一节。'
 const COVERAGE_LEAD = '普查到的取值里，有多少已经有对应的设计变量：总覆盖率、分类覆盖率、未覆盖的取值与已登记的例外。'
 
+/** 已舍弃的类别 → 替换跳转的去处。「组件值」页（/tokens/component）2026-10-09 舍弃（设计负责人同意：与各组件页的「设计变量」一节
+ * 重复），旧地址可能还在书签、聊天记录里，跳到组件总览，不显示「未知类别」。跳转写在这个按需加载的页面里、不在 App.tsx 的路由表里：
+ * 写成一条路由会让首屏入口多 74 字节（实测），首屏入口不能比删页之前大；代价是打开旧地址时先下载这一页的 chunk 再跳走。 */
+const RETIRED_CATEGORY_REDIRECTS: Record<string, string> = { component: '/components' }
+
 export function TokensPage() {
   const { category } = useParams<{ category: string }>()
   const [query, setQuery] = useState('')
   const label = category ? TOKEN_CATEGORY_LABELS[category] : undefined
   const isCoverage = category === 'coverage'
   const trimmedQuery = query.trim()
+
+  const retiredTo = category ? RETIRED_CATEGORY_REDIRECTS[category] : undefined
+  if (retiredTo) return <Navigate replace to={retiredTo} />
 
   return (
     <div className="flex flex-col gap-24">

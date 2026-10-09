@@ -9,8 +9,6 @@ export const ROUTE_PATHS = {
   home: '/',
   tokens: '/tokens',
   tokenCategory: '/tokens/:category',
-  /** 已舍弃的「设计变量 · 组件值」页的旧地址，跳到组件总览（2026-10-09） */
-  retiredComponentTokens: '/tokens/component',
   components: '/components',
   component: '/components/:name',
   pages: '/pages',
