@@ -121,10 +121,11 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（42 个）
+## 渐变（43 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
+| 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |

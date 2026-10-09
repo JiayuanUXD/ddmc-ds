@@ -23,6 +23,7 @@ export const vars = {
     "glass": "var(--blur-glass)"
   },
   "button": {
+    "dangerGradientBg": "var(--button-danger-gradient-bg)",
     "labelMd": "var(--button-label-md)"
   },
   "cartButton": {
@@ -542,6 +543,7 @@ export const vars = {
     "imageBadgeText": "var(--product-card-image-badge-text)",
     "imageBadgeTextStyle": "var(--product-card-image-badge-text-style)",
     "imageBadgeTextStyleLetterSpacing": "var(--product-card-image-badge-text-style-letter-spacing)",
+    "imageTagRightGap": "var(--product-card-image-tag-right-gap)",
     "lightGreenBadgeBg": "var(--product-card-light-green-badge-bg)",
     "newUserContentHeight": "var(--product-card-new-user-content-height)",
     "newUserImageSize": "var(--product-card-new-user-image-size)",
@@ -1061,6 +1063,16 @@ export const values = {
     "glass": "9.7px"
   },
   "button": {
+    "dangerGradientBg": [
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#EC1212",
+        "position": 1
+      }
+    ],
     "labelMd": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
@@ -2295,6 +2307,7 @@ export const values = {
       "fontWeight": 700,
       "letterSpacing": "-0.13px"
     },
+    "imageTagRightGap": "69px",
     "lightGreenBadgeBg": "#E6F8EC",
     "newUserContentHeight": "70px",
     "newUserImageSize": "100px",
@@ -4039,6 +4052,16 @@ export const values = {
       "textPaddingRightSmall": "4px"
     },
     "button": {
+      "dangerGradientBg": [
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#EC1212",
+          "position": 1
+        }
+      ],
       "labelMd": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
@@ -4733,6 +4756,7 @@ export const values = {
         "fontWeight": 700,
         "letterSpacing": "-0.13px"
       },
+      "imageTagRightGap": "69px",
       "lightGreenBadgeBg": "#E6F8EC",
       "newUserContentHeight": "70px",
       "newUserImageSize": "100px",

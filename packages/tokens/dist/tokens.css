@@ -13,6 +13,7 @@
   --badge-text-padding-right-large: 5.5px;
   --badge-text-padding-right-small: 4px;
   --blur-glass: 9.7px;
+  --button-danger-gradient-bg: linear-gradient(90deg, #FF3133 0%, #EC1212 100%);
   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --cart-button-disabled-fill: #CCCCCC;
   --cart-button-oos-stroke: #DCDCDC;
@@ -406,6 +407,7 @@
   --product-card-image-badge-text: #FF4E15;
   --product-card-image-badge-text-style: 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif;
   --product-card-image-badge-text-style-letter-spacing: -0.13px;
+  --product-card-image-tag-right-gap: 69px;
   --product-card-light-green-badge-bg: #E6F8EC;
   --product-card-new-user-content-height: 70px;
   --product-card-new-user-image-size: 100px;

@@ -1,0 +1,3 @@
+$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 5
+阶段 5 没有待确认项。
+exit=0

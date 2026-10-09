@@ -20,7 +20,7 @@
 | # | 设计变量 | 结论 | 依据 | 现在在哪里看得到 |
 |---|---|---|---|---|
 | 1 | `add-to-cart-bar.badge-text` | 删 | 已弃用（→ `badge.label-text-small`，2026-09-27）；实现代码零引用（命中的 `badgeText` 都是别的组件的同名字段/prop）；弃用别名不参与覆盖率比对 | — |
-| 2 | `button.danger-gradient-bg` | 删 | 实现代码零引用；普查渐变 `#FF3133→#EC1212@90`（1 次）原来精确命中它，删掉后落到已接受例外 `exception.insufficient-attribution-evidence`，总覆盖率不变（例外 41→42、阶段 1 组件层 29→28） | — |
+| 2 | `button.danger-gradient-bg` | 留·覆盖率（主会话裁定） | 实现代码零引用；普查渐变 `#FF3133→#EC1212@90`（1 次）只靠它精确命中，删掉后总覆盖率不变，但会落到以「出处证据不足」为由的已接受例外 `exception.insufficient-attribution-evidence`（例外 41→42）。初版删除，主会话裁定恢复、保留精确归属 | Button 的 rules.md |
 | 3 | `checkout-price-detail.tag-border` | 留·间接使用 | `CheckoutPriceDetail` 把路径字符串传给 `Tag tone={{ border: 'checkout-price-detail.tag-border' }}`；扫描补上「路径字符串」后进入清单 | CheckoutPriceDetail 页「设计变量」 |
 | 4 | `coupon-card.content-padding-right-with-button` | 留·覆盖率 | 实现按 rules.md「两处布局细节做了简化」没用它；普查间距 78（1 次）只靠它覆盖，删后未覆盖 | CouponCard 的 rules.md |
 | 5 | `home-hero-info.spec-chip-text` | 留·覆盖率 | 「待迁移」组，没有同名契约，组内唯一一条；无人用；普查文字样式 13/16/400（1 次）只靠它覆盖。路径不改名 | ProductSummary 的 rules.md |
@@ -34,7 +34,7 @@
 | 13 | `product-card.image-badge-text` | 留·覆盖率 | 同上；普查颜色 #FF4E15（1 次） | ProductCard 的 rules.md |
 | 14 | `product-card.image-badge-text-dark` | 删 | 无人用；普查颜色 #333333（3 次）同时精确命中 `product-card.out-of-stock-dark-bg`，删后仍覆盖 | — |
 | 15 | `product-card.image-badge-text-style` | 留·覆盖率 | 无人用；普查文字样式 DdmcSans 13/17.39/700（1 次）只靠它覆盖 | ProductCard 的 rules.md |
-| 16 | `product-card.image-tag-right-gap` | 删 | 无人用；普查间距 69（1 次）删后按 ≤1px 规则归并到 `product-card.new-user-content-height`（68px），仍覆盖 | — |
+| 16 | `product-card.image-tag-right-gap` | 留·覆盖率（主会话裁定） | 无人用；普查间距 69（1 次）只靠它精确命中，删后会按 ≤1px 规则巧合地归到语义无关的 `product-card.new-user-content-height`（68px）。初版删除，主会话裁定恢复 | ProductCard 的 rules.md |
 | 17 | `product-card.light-green-badge-bg` | 留·覆盖率 | 无人用；普查颜色 #E6F8EC（1 次）只靠它覆盖 | ProductCard 的 rules.md |
 | 18–25 | `product-image-tag-single.*`（bg-green、bg-orange、bg-pink、border-gray、border-red、text、text-gray、text-red） | 删 | 「待迁移」组，整组 8 条都是已弃用别名（→ `product-image-tag.*`）；命中的 `vars.productImageTag.*` 是替代组，不是它们；弃用别名不参与覆盖率；componentMap 早已不指向它。整份文件删掉 | — |
 | 26 | `product-main-image.dim-gradient-bottom` | 留·覆盖率 | 「待迁移」组，无同名契约；ProductGallery 按「视觉简化」用 `product-gallery.scrim-*`，没用它；普查渐变（1 次）只靠它覆盖。路径不改名 | ProductGallery 的 rules.md |
@@ -58,8 +58,8 @@
 | 53 | `tag.border-green-subtle` | 删 | 实现代码零引用；普查颜色 #B3E9C6（8 次）由语义变量 `color.status.success-border` 先命中（语义层优先于组件层），不靠它覆盖 | — |
 | 54–60 | `toast.bg`、`toast.blur`、`toast.max-width`、`toast.min-width`、`toast.padding`、`toast.radius`、`toast.text` | 留·间接使用 | `packages/ui/src/toast/toast.css` 的 antd-mobile 覆盖样式；扫描补上 css 后进入清单（普查颜色 rgba(0,0,0,0.8) 也只靠 `toast.bg` 覆盖） | Toast 页「设计变量」 |
 
-合计：**删 18 条**（弃用别名 13、无人用且不影响覆盖率 5）；**留 42 条**——只为覆盖率 13 条（写进 6 个组件的 rules.md）、其实有人用 29 条
-（扫描补漏 28 条进入使用清单，`menu.arrow-right` 写进 Menu 的 rules.md）。
+合计：**删 16 条**（弃用别名 13、无人用且不影响覆盖率与归属 3）；**留 44 条**——只为覆盖率 15 条（写进 7 个组件的 rules.md）、其实有人用 29 条
+（扫描补漏 28 条进入使用清单，`menu.arrow-right` 写进 Menu 的 rules.md）。初版是删 18、留 42，第 2、16 行按主会话裁定改为保留（`../ruling/`）。
 
 4 个「待迁移」组（没有同名契约）：`home-hero-info`（1 条，留·覆盖率）、`product-main-image`（2 条，留·覆盖率）、`product-image-tag-single`（8 条，全部删、删文件）、
 `tab`（1 条，删、删文件）。四组里没有任何一条被组件用到；保留的 3 条路径不改名。

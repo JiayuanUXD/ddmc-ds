@@ -1018,3 +1018,32 @@ describe('runCoverage：写 coverage.json 与 coverage.md 到普查目录', () =
     expect(report.byCategory.opacity).toEqual({ occurrences: 3, covered: 3, ratio: 1 })
   })
 })
+
+// 2026-10-09 舍弃文档站「组件值」页时清理无人使用的组件值，主会话对两条删除的裁定：普查取值要归属到原来精确命中的组件值，
+// 不能改靠「出处证据不足」的例外（button.danger-gradient-bg），也不能按 ≤1px 规则巧合地归到语义无关的变量（product-card.image-tag-right-gap
+// → product-card.new-user-content-height）。这里用真实仓库数据（tokens.json、已接受的例外、componentMap）重算最新代理普查，
+// 普查取值复制到临时目录里算，不改仓库里提交的 coverage.json。
+describe('真实仓库数据：最新代理普查里只靠组件值精确命中的两个取值仍归属原变量（2026-10-09 裁定）', () => {
+  function realReport(): CoverageReport {
+    const name = '2026-09-26-proxy-5'
+    const source = join(REPO_ROOT, 'governance', 'census', name)
+    const censusDir = join(mkTmp(), name)
+    mkdirSync(censusDir, { recursive: true })
+    for (const file of ['values.json', 'sources.json']) writeFileSync(join(censusDir, file), readFileSync(join(source, file)))
+    return runCoverage({ root: REPO_ROOT, censusDir, censusName: name, rules, log: () => {} }).report
+  }
+
+  it('渐变 #FF3133→#EC1212@90 精确命中 button.danger-gradient-bg，间距 69 精确命中 product-card.image-tag-right-gap', () => {
+    const report = realReport()
+    const find = (group: string, key: string) => report.values.find((v) => v.group === group && v.key === key)
+    expect(find('gradient', 'GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90')).toMatchObject({ status: 'exact', tokens: ['button.danger-gradient-bg'] })
+    expect(find('spacing', '69')).toMatchObject({ status: 'exact', tokens: ['product-card.image-tag-right-gap'] })
+  })
+
+  it('总覆盖率 1810/1819，已登记例外 41 次、阶段 1 组件层 29 次（与舍弃组件值页之前相同）', () => {
+    const report = realReport()
+    expect(report.total).toMatchObject({ occurrences: 1819, covered: 1810 })
+    expect(report.byTier.exception).toBe(41)
+    expect(report.byTier.componentPhase1).toBe(29)
+  })
+})

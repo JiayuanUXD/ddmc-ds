@@ -832,20 +832,22 @@ F8 只改文档（验收记录、两份 README、方案注记），没有改代�
 
 **只在那个页面上看得到的组件值**：485 条组件值里有 60 条不在任何组件/楼层的使用清单里，逐条复核（`review/review-table.md`）：
 
-- **删 18 条**（清单 `deletion/deleted-tokens.txt`）：13 条阶段 3 留下的弃用别名（`tab`、`product-image-tag-single` 两组整组，删文件），
-  2 条没人用、普查里也不靠它们覆盖的（`icon-grid.badge-font-size`、`tag.border-green-subtle`），3 条没人用、删掉后普查取值仍算已覆盖的
-  （`product-card.image-badge-text-dark`、`button.danger-gradient-bg`、`product-card.image-tag-right-gap`）。
-- **留 13 条只为覆盖率**：没人用，但最新代理普查里有取值只靠它们精确命中。写进所属组件 rules.md 的「已登记、尚未使用的设计变量」一节
-  （ProductCard 7 条、CouponCard、ProductSummary、ProductGallery 2 条、PromoActivities、ReviewArea），在组件页的「使用规则」里可见。
+- **删 16 条**（清单 `deletion/deleted-tokens.txt`）：13 条阶段 3 留下的弃用别名（`tab`、`product-image-tag-single` 两组整组，删文件），
+  2 条没人用、普查里也不靠它们覆盖的（`icon-grid.badge-font-size`、`tag.border-green-subtle`），1 条没人用、普查取值仍由别的组件值精确命中的
+  （`product-card.image-badge-text-dark`）。
+- **留 15 条只为覆盖率**：没人用，但最新代理普查里有取值只靠它们精确命中。写进所属组件 rules.md 的「已登记、尚未使用的设计变量」一节
+  （ProductCard 8 条、Button、CouponCard、ProductSummary、ProductGallery 2 条、PromoActivities、ReviewArea），在组件页的「使用规则」里可见。
+  其中 `button.danger-gradient-bg`、`product-card.image-tag-right-gap` 初版删了（删后覆盖率数字不变，但取值分别改靠「出处证据不足」例外、
+  按 ≤1px 归到语义无关的变量），主会话裁定恢复，保留精确归属。
   其中 `home-hero-info`、`product-main-image` 是没有同名契约的「待迁移」组，路径不改名。
 - **留 29 条其实有人用**：28 条是 `pnpm manifest` 的静态扫描漏看了（组件目录里的 .css、带数字段的 `vars` 访问、以路径字符串传给 `Tag`），
   修了扫描（提交 `b055dc9`）后进入使用清单，在组件页的「设计变量」一节可见；`menu.arrow-right` 经 `packages/ui/src/token-values.ts` 间接用到，
   扫描看不到，写进 Menu 的 rules.md「间接使用的设计变量」一节。
 - `apps/docs/test/component-token-visibility.test.ts` 守着「每一条组件值都在使用清单或 rules.md 这两节之一」，并核对两节里写的取值与设计变量一致。
 
-**覆盖率**：前后都是 99.5%（1810/1819）。按层级：阶段 1 组件层 29→28、已登记例外 41→42（`button.danger-gradient-bg` 的那个渐变取值落回
-已接受例外 `exception.insufficient-attribution-evidence`），间距 69 改为按 ≤1px 规则归并到 `product-card.new-user-content-height`。
-最新普查的 `coverage.json`/`coverage.md` 已重新生成；暂定设计变量从 823 条变为 818 条（`pnpm governance seed --phase 1`）。
+**覆盖率**：前后都是 99.5%（1810/1819），按层级也不变（语义 1610、阶段 1 组件层 29、阶段 2 组件层 130、已登记例外 41）；唯一的变化是
+#333333 的命中列表少了已删的 `product-card.image-badge-text-dark`。最新普查的 `coverage.json`/`coverage.md` 已重新生成；暂定设计变量从 823 条变为
+820 条（`pnpm governance seed --phase 1`）。
 
 **文档站的改动**（提交 `4da473a`、`6e36eb3`）：删掉页面与数据模块；设计变量目录与类别中文名表不再有「组件值」；旧地址 `/tokens/component` 替换跳转到组件总览
 `/components`（跳转写在按需加载的设计变量页里，写进 App.tsx 路由表会让首屏入口多 74 字节）；组件值不再属于任何类别，设计变量栏目的搜索与全站搜索索引都不再收组件值（栏目导语与搜索空结果提示组件值在各组件页的「设计变量」一节）。

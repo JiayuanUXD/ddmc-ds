@@ -2382,6 +2382,18 @@
         }
       }
     },
+    "image-tag-right-gap": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右标签相关间距 69px，不在通用 dimension 阶梯里）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右侧标签间距",
+          "provisional": true,
+          "figmaPath": "product-card/image-tag-right-gap"
+        }
+      }
+    },
     "light-green-badge-bg": {
       "$type": "color",
       "$value": "#E6F8EC",

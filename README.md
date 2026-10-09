@@ -9,7 +9,7 @@
   - 阶段 3「基础组件」验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`；
   - 阶段 4、5 的原验收记录（`docs/superpowers/reports/2026-09-29-phase4-acceptance.md`、`2026-09-29-phase5-acceptance.md`）已加勘误，事实以修复波记录 `2026-09-29-phase4-5-fix-wave.md`（含接手时的勘误）与复验收报告 `2026-09-30-phase4-5-reacceptance.md` 为准；
   - 单文件 HTML 导出预算 2.2 MB（设计负责人 2026-09-30 决定 D-5，原为 2 MB）；
-  - 接手终验（含整体评审修复波，干净检出 `388aee8`，命令原始输出在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/`）：216 个测试文件、7,126 个用例全部通过；896 个设计变量，代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7；7 个导出页 613 KB（提单）～ 2212 KB（首页），预算 2253 KB。
+  - 接手终验（含整体评审修复波，干净检出 `388aee8`，命令原始输出在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/`）：216 个测试文件、7,126 个用例全部通过；设计变量 908 个（2026-10-09 按现状重新数：`packages/tokens/dist/tokens.json` 里 `tokens` 数组的条目总数，含组件值 469、语义值 215、原始值 138、app 层 86；`388aee8` 当时是 896 个），代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7；7 个导出页 613 KB（提单）～ 2212 KB（首页），预算 2253 KB。
 
 ## 核心组件与楼层清单
 

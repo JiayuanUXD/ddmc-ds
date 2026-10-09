@@ -227,6 +227,17 @@
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右上角标文字色 #FF4E15，色板无精确对应）"
     },
+    "image-tag-right-gap": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡片·图片右侧标签间距",
+          "provisional": true
+        }
+      },
+      "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「商品图-三」右标签相关间距 69px，不在通用 dimension 阶梯里）"
+    },
     "out-of-stock-mask": {
       "$type": "color",
       "$value": "rgba(255,255,255,0.5)",

@@ -1,0 +1,60 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/tools/figma
+
+ ❯ test/coverage.test.ts (92 tests | 2 failed | 90 skipped) 38ms
+     × 渐变 #FF3133→#EC1212@90 精确命中 button.danger-gradient-bg，间距 69 精确命中 product-card.image-tag-right-gap 26ms
+     × 总覆盖率 1810/1819，已登记例外 41 次、阶段 1 组件层 29 次（与舍弃组件值页之前相同） 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/coverage.test.ts > 真实仓库数据：最新代理普查里只靠组件值精确命中的两个取值仍归属原变量（2026-10-09 裁定） > 渐变 #FF3133→#EC1212@90 精确命中 button.danger-gradient-bg，间距 69 精确命中 product-card.image-tag-right-gap
+AssertionError: expected { group: 'gradient', …(4) } to match object { status: 'exact', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": "exact",
+-   "tokens": [
+-     "button.danger-gradient-bg",
+-   ],
++   "status": "exception",
+  }
+
+ ❯ test/coverage.test.ts:1039:72
+    1037|     const report = realReport()
+    1038|     const find = (group: string, key: string) => report.values.find((v…
+    1039|     expect(find('gradient', 'GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90'))…
+       |                                                                        ^
+    1040|     expect(find('spacing', '69')).toMatchObject({ status: 'exact', tok…
+    1041|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/coverage.test.ts > 真实仓库数据：最新代理普查里只靠组件值精确命中的两个取值仍归属原变量（2026-10-09 裁定） > 总覆盖率 1810/1819，已登记例外 41 次、阶段 1 组件层 29 次（与舍弃组件值页之前相同）
+AssertionError: expected 42 to be 41 // Object.is equality
+
+- Expected
++ Received
+
+- 41
++ 42
+
+ ❯ test/coverage.test.ts:1046:37
+    1044|     const report = realReport()
+    1045|     expect(report.total).toMatchObject({ occurrences: 1819, covered: 1…
+    1046|     expect(report.byTier.exception).toBe(41)
+       |                                     ^
+    1047|     expect(report.byTier.componentPhase1).toBe(29)
+    1048|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 90 skipped (92)
+   Start at  11:21:16
+   Duration  290ms (transform 102ms, setup 0ms, import 170ms, tests 38ms, environment 0ms)
+
+exit=1

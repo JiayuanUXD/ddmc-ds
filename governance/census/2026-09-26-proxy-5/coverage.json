@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-09T02:52:09.981Z",
+  "generatedAt": "2026-10-09T03:21:31.178Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -55,9 +55,9 @@
   },
   "byTier": {
     "semantic": 1610,
-    "componentPhase1": 28,
+    "componentPhase1": 29,
     "componentPhase2": 130,
-    "exception": 42
+    "exception": 41
   },
   "coverageWithoutPhase2Components": 0.9236,
   "values": [
@@ -3609,7 +3609,12 @@
       "group": "gradient",
       "key": "GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90",
       "count": 1,
-      "status": "exception",
+      "status": "exact",
+      "token": "button.danger-gradient-bg",
+      "tokens": [
+        "button.danger-gradient-bg"
+      ],
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
@@ -4203,12 +4208,12 @@
       "group": "spacing",
       "key": "69",
       "count": 1,
-      "status": "snapped",
-      "token": "product-card.new-user-content-height",
+      "status": "exact",
+      "token": "product-card.image-tag-right-gap",
       "tokens": [
-        "product-card.new-user-content-height"
+        "product-card.image-tag-right-gap"
       ],
-      "distance": 1,
+      "distance": 0,
       "samples": [
         {
           "source": "设计上下文",
