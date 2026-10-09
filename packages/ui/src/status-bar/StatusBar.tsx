@@ -13,7 +13,7 @@ export interface StatusBarProps {
 }
 
 // 模拟 iOS 系统状态栏图标（信号/WiFi/电池），不是应用图标，不使用 <Icon>（见 rules.md 的决策说明）。
-// 内部坐标均为 SVG 无单位数值，1:1 保留自 ddds 参考实现。
+// 内部坐标均为 SVG 无单位数值，1:1 保留自设计稿。
 function SignalIcon({ color }: { color: string }) {
   return (
     <svg width="17" height="12" viewBox="0 0 17 12" fill="none" xmlns="http://www.w3.org/2000/svg">

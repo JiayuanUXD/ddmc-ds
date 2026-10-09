@@ -9,13 +9,13 @@ import type { SelectButtonTheme } from './SelectButtonOption.js'
 export interface SelectButtonOptionData {
   /** 选项值，onChange 与 value/defaultValue 都以它为准 */
   value: string
-  /** 选项文案（ddds 的 选择按钮 本身不带文字，见 rules.md「组 API 决策」，标签文案由本组件补齐） */
+  /** 选项文案（设计稿的选择按钮本身不带文字，见 rules.md「组 API 决策」，标签文案由本组件补齐） */
   label: string
   /** 副标题，展示在文案下方（如地址的详细门牌号） */
   subtitle?: string
   /** 标签文案，展示在文案右侧（如配送时段的「最快」） */
   tag?: string
-  /** 禁用（不可选）：ddds「不可选」状态，如已售罄规格、不支持的配送时段 */
+  /** 禁用（不可选）：Figma「不可选」状态，如已售罄规格、不支持的配送时段 */
   disabled?: boolean
 }
 
@@ -23,7 +23,7 @@ export interface SelectButtonProps {
   options: SelectButtonOptionData[]
   /** 选中值（受控）：传入后组件不再维护内部选中状态，以它为准；需配合 onChange 使用 */
   value?: string
-  /** 默认选中值（非受控）：仅用于首次渲染；不传表示初始未选中（ddds「未选中」状态） */
+  /** 默认选中值（非受控）：仅用于首次渲染；不传表示初始未选中（Figma「未选中」状态） */
   defaultValue?: string
   /** 类型：default=默认绿色（默认），green-card=绿卡会员金色；整组统一，不支持单个选项单独换主题 */
   type?: SelectButtonTheme

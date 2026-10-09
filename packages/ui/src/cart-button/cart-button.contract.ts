@@ -38,7 +38,7 @@ export const cartButtonContract = defineContract({
     'aria-label': z.string().optional().meta({
       label: '无障碍名称',
       description:
-        '图标按钮没有可读文字，默认按 state 给出中文名（default="加入购物车"，out-of-stock="到货提醒"，与是否 disabled 无关）；ddds 规则里不同状态语义不同（到货提醒 ≠ 加购），可传入覆盖',
+        '图标按钮没有可读文字，默认按 state 给出中文名（default="加入购物车"，out-of-stock="到货提醒"，与是否 disabled 无关）；不同状态语义不同（到货提醒 ≠ 加购），可传入覆盖',
     }),
   }),
   callbacks: [

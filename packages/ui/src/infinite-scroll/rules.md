@@ -1,7 +1,7 @@
 # 无限滚动（InfiniteScroll）使用规则
 
-> ddds 没有无限滚动组件可比对。文案（"加载中…"/"没有更多了"）是本任务的确定值（task-13-rulings.md
-> 13b 裁决 4），不是从 ddds 量出来的。封装 antd-mobile `InfiniteScroll`。
+> 没有无限滚动的设计稿可比对。文案（"加载中…"/"没有更多了"）是本任务的确定值（task-13-rulings.md
+> 13b 裁决 4），不是从设计稿量出来的。封装 antd-mobile `InfiniteScroll`。
 
 ## 什么时候用
 
@@ -86,7 +86,7 @@ antd-mobile 的 `InfiniteScroll`（`infinite-scroll.js`）内部用 `getScrollPa
 
 ## 组件状态：draft
 
-无限滚动没有可比对的 ddds 证据（task-13b-report.md 明确记录），加载中/没有更多了/加载失败的文案与样式沿用 antd-mobile 并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft。交互与示例覆盖已满足；变成 stable 需要：在 Figma 列表页的设计上下文里核对底部加载状态的文案与样式。
+无限滚动没有可比对的设计证据（task-13b-report.md 明确记录），加载中/没有更多了/加载失败的文案与样式沿用 antd-mobile 并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft。交互与示例覆盖已满足；变成 stable 需要：在 Figma 列表页的设计上下文里核对底部加载状态的文案与样式。
 
 ## 示例
 

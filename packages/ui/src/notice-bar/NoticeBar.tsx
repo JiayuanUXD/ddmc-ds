@@ -39,9 +39,9 @@ interface TypeStyle {
   closeIcon: string
 }
 
-// ddds 源码：src/components/NoticeBar/NoticeBar.tsx 第 24-29 行的 isDark/isImportant 分支，
+// 设计稿「NoticeBar」（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421）按深色/重要两个条件分支取色，
 // 按本任务落地的三种类型改写（红包/倒计时未落地，见 rules.md）。important/green-card 的关闭图标
-// 共用同一档「浅色底」取值（isDark 为假时 ddds 固定用 #B3B3B3=color.text.disabled），只有 general
+// 共用同一档「浅色底」取值（浅色底时固定用 #B3B3B3=color.text.disabled），只有 general
 // （isDark）单独用一档深色底专属反白关闭图标色。
 const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   general: { bg: vars.noticeBar.bgDark, text: vars.color.text.inverse, closeIcon: vars.noticeBar.closeIconInverse },
@@ -65,7 +65,7 @@ const rowStyle: CSSProperties = {
 
 // 接手 T12：white 类型的版式按帧实例 25720:188906——r=12（radius.card）、四周内边距 9、左组（图标 + 文字）与关闭之间 9
 // （I25720:188906;4566:38509 gap 9）、图标与文字之间 3（I25720:188906;4566:38519 gap 3）、文字 12/14/400（type-standard-12）；
-// 高度由内容撑出 9 + 16 + 9 = 34，不套 notice-bar.min-height（40，ddds 的值）。其余三种类型的版式不变。
+// 高度由内容撑出 9 + 16 + 9 = 34，不套 notice-bar.min-height（40，其它类型的值）。其余三种类型的版式不变。
 const whiteRowStyle: CSSProperties = {
   borderRadius: vars.radius.card,
   padding: vars.space['9'],
@@ -110,7 +110,7 @@ const actionPillStyle: CSSProperties = {
  * 页面顶部通知条：系统消息、活动提醒、会员续费等（见 rules.md 的类型选择规则）。CTA 按钮与关闭
  * 图标都是「数据 prop 决定画不画，回调 prop 决定能不能交互」——task-9-rulings.md 裁决 2：没有回调
  * 时用 `OptionalPressable` 渲染视觉相同但不可交互的 `<span>`（mockup 场景），不是渲染一个按下去
- * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——ddds 只让关闭图标和 CTA 按钮本身可点，
+ * 没反应的假按钮。整条容器本身不可聚焦、不包一层 Pressable——设计稿只让关闭图标和 CTA 按钮本身可点，
  * 不是整条通知条可点。
  */
 export function NoticeBar({

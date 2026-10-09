@@ -1,6 +1,6 @@
 # 弹窗（Dialog）使用规则
 
-> ddds 参考：`~/App/ddds/src/components/弹窗/`（Figma node `3873:17915`）。自研组件，不封装
+> 设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915。自研组件，不封装
 > antd-mobile（见下方「决策：自研而不是封装 antd-mobile」）。
 
 ## 什么时候用
@@ -13,7 +13,7 @@
 - 需要在页面内展示一组内容/操作，但不需要打断到必须先做选择才能继续 → 用 `Sheet`
 - 标题栏右上角弹出的操作列表 → 用 `Menu`
 
-## 三种结构（ddds 弹窗/rules.md）
+## 三种结构
 
 | 结构 | 使用场景 | 关键 props |
 |------|---------|-----------|
@@ -65,7 +65,7 @@ task-10-brief.md 原定 `base: 'antd-mobile/Dialog'`。实际验证 antd-mobile 
 - `CenterPopup`/`Mask` 全文（`center-popup.js`/`mask.js`）没有任何 `keydown` 监听、没有任何
   `focus()` 调用——Escape 关闭、打开时焦点移入、Tab 焦点陷阱、关闭后焦点归还，antd 一个都没做。
 - `DialogActionButton`（`dialog-action-button.js` 第 18 行）硬编码
-  `color: action.danger ? 'danger' : 'primary'`：非 danger 的按钮永远是绿色 primary，没有 ddds
+  `color: action.danger ? 'danger' : 'primary'`：非 danger 的按钮永远是绿色 primary，没有设计稿
   `secondary`（黑色）tone 的公开入口。
 
 要在这些缺口上补齐 a11y/焦点要求，唯一办法是绕开 antd 的封装边界、直接用 `querySelector` 操作它
@@ -95,37 +95,35 @@ antd 导出的 `CenterPopup` + `Mask` 两个原语自己拼装、自己补 a11y�
 - a11y/焦点缺口在这一层依然成立：上面第二条证据本来就是直接读 `center-popup.js`/`mask.js`
   （不是 `dialog.js`）得出的——`keydown`/`focus()` 两个关键字在这两个文件里都是零匹配。换成直接用
   `CenterPopup`/`Mask` 并不会多出任何现成的 a11y/焦点能力，仍然要从零开始补齐，工作量没有减少。
-- `CenterPopup` 会引入一个 ddds 没有的入场/退场动效：`center-popup.js` 第 1、25-33 行用
+- `CenterPopup` 会引入一个设计稿没有的入场/退场动效：`center-popup.js` 第 1、25-33 行用
   `@react-spring/web` 的 `useSpring` 给 `scale`（0.8→1）/`opacity`（0→1）做弹簧过渡
-  （`{mass:1.2, tension:200, friction:25, clamp:true}`）。ddds `弹窗.tsx` 全文没有
-  `transition`/`animation`/`useSpring` 等任何入场/退场动画的痕迹——弹窗打开即是最终状态，没有渐显/
-  缩放过程；本组件的自研实现（`Dialog.tsx`）同样没有任何 CSS 过渡，与 ddds 严格一致。走
-  `CenterPopup` 反而要么接受一个 ddds 没有的动效，要么再想办法关掉 antd 内置的这个
+  （`{mass:1.2, tension:200, friction:25, clamp:true}`）。设计稿的弹窗没有任何入场/退场动画——
+  打开即是最终状态，没有渐显/缩放过程；本组件的自研实现（`Dialog.tsx`）同样没有任何 CSS 过渡，与设计稿一致。走
+  `CenterPopup` 反而要么接受一个设计稿没有的动效，要么再想办法关掉 antd 内置的这个
   `useSpring`，两种都算不上"更薄"的路径。
-- 滚动锁定：本组件与 ddds 逐行一致，都是 `document.body.style.overflow = 'hidden'`（本组件
-  `Dialog.tsx` 第 149-157 行的 effect，ddds `弹窗.tsx` 第 76-81 行——两段代码结构、变量名都对得上）；
+- 滚动锁定：本组件用简单的 `document.body.style.overflow = 'hidden'`（`Dialog.tsx` 第 149-157 行的 effect）；
   `CenterPopup` 内部走的是 antd 自己的 `useLockScroll`
   （`center-popup.js` 第 52 行），是一个监听 `touchmove`、专门处理 iOS 12 滚动穿透的实现
-  （`utils/use-lock-scroll.js` 注释原话"we have to compatible with iOS 12"），比 ddds 这种简单的
-  body overflow 锁定复杂得多——走 `CenterPopup` 又会引入一段 ddds 没有对应实现、行为更复杂的滚动
+  （`utils/use-lock-scroll.js` 注释原话"we have to compatible with iOS 12"），比这种简单的
+  body overflow 锁定复杂得多——走 `CenterPopup` 又会引入一段行为更复杂的滚动
   锁定逻辑，还是需要额外决定要不要保留。
 
 综合以上，§5.3 的退出条件（"需要大面积覆盖内部结构"）在"直接用 antd `Dialog`"和"退一步用
-`CenterPopup`+`Mask` 自己拼"这两条路径上都成立：两条路径都要从零补齐 a11y/焦点，且都会引入 ddds
+`CenterPopup`+`Mask` 自己拼"这两条路径上都成立：两条路径都要从零补齐 a11y/焦点，且都会引入设计稿
 没有的动效、或更复杂的滚动锁定，除非再花功夫去关掉或覆盖。本组件的自研实现在动效和滚动锁定这两点
-上都和 ddds 1:1 一致（没有过渡动画；`document.body.style.overflow` 锁定），代价是没有 antd
-`useLockScroll` 那种 iOS 触摸滚动穿透兼容——这在原型阶段可以接受（ddds 本身也没有这个能力），阶段 5
+上都和设计稿一致（没有过渡动画；`document.body.style.overflow` 锁定），代价是没有 antd
+`useLockScroll` 那种 iOS 触摸滚动穿透兼容——这在原型阶段可以接受，阶段 5
 生产化时应该重新评估要不要单独补上。
 
 ## 决策：遮罩点击行为
 
-没有自定义内容（`children`，即反馈类/确认类结构）时点击遮罩触发 `onClose`——ddds 弹窗/rules.md
-的反馈类、确认类示例都传了 `onMaskClick`。有自定义内容（`children`，即输入类结构）时点击遮罩
-**不**触发 `onClose`，避免用户已经输入的内容被一次误触清空——ddds 弹窗/rules.md 的三个示例里，
-唯一没有传 `onMaskClick` 的恰好就是输入类示例（修改备注）。
+没有自定义内容（`children`，即反馈类/确认类结构）时点击遮罩触发 `onClose`——反馈类、确认类的
+用法示例都允许点遮罩关闭。有自定义内容（`children`，即输入类结构）时点击遮罩
+**不**触发 `onClose`，避免用户已经输入的内容被一次误触清空——三个用法示例里，
+唯一不允许点遮罩关闭的恰好就是输入类示例（修改备注）。
 
-这个判断依据"是否有 `children`"而不是"是否是确认类"：ddds 自己的确认类示例（删除确认）也传了
-`onMaskClick`，会在点遮罩时关闭。如果之后需要"确认类也不许点遮罩关闭"的更严格规则，需要重新评估
+这个判断依据"是否有 `children`"而不是"是否是确认类"：确认类示例（删除确认）也允许
+点遮罩关闭。如果之后需要"确认类也不许点遮罩关闭"的更严格规则，需要重新评估
 （见 task-10-report.md 的 concerns）。
 
 ## 决策：焦点管理
@@ -173,15 +171,15 @@ focus-trap 库——antd 没有提供任何可复用的部分（见上方自研�
 
 ## 决策：字重通过两个完整的 typography 组件值表达，不是"基准值+覆盖"
 
-`primary`/`danger` 两个 tone 的按钮字重（600，对应 ddds 弹窗.tsx 第 19/21 行）和 `secondary` 的
-字重（400，第 20 行）size/行高完全相同，只有字重不同。设计变量的 `font` 简写在构建期已经把字重
+`primary`/`danger` 两个 tone 的按钮字重（600，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）和 `secondary` 的
+字重（400）size/行高完全相同，只有字重不同。设计变量的 `font` 简写在构建期已经把字重
 /字号/行高/字族合并成一个不可拆分的字符串（`vars.dialog.buttonText` 只暴露一个 CSS 变量），组件
 运行时没办法"引用基准值、只覆盖字重"，因此登记为两个完整的组件值：`dialog.button-text`
 （常规基准，secondary 用）与 `dialog.button-text-strong`（半粗，primary/danger 用）。
 
 ## 决策：卡片内文字区/输入框宽度不重复登记
 
-ddds 弹窗.tsx 里"文字区"和"输入框"两处都写死 `width: 272`（第 171/211 行）。272 = 卡片宽度
+设计稿里"文字区"和"输入框"两处宽度都是 272。272 = 卡片宽度
 320（`dialog.width`）− 左右内边距 24×2（`space.24`），是一个可以从其它已登记数值推导出来的宽度，
 不是独立的设计决策。本组件用布局表达（内容区 `width: 100%`），不重复登记这个可推导值。
 

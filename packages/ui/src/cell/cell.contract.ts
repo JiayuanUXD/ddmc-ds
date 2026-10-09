@@ -17,33 +17,33 @@ export const cellContract = defineContract({
   summary: '通用设置/信息列表行（地址列表、订单条目、设置项）',
   source: 'packages/ui/src/cell',
   props: z.object({
-    avatar: z.boolean().optional().meta({ label: '显示头像', description: '对应 ddds showAvatar' }),
+    avatar: z.boolean().optional().meta({ label: '显示头像', description: '左侧显示头像' }),
     avatarSrc: z.string().optional().meta({ label: '头像图片', description: '不传时显示占位背景' }),
     title: z.string().meta({ label: '主标题' }),
-    infoIcon: z.boolean().optional().meta({ label: '显示说明图标', description: '主标题后的信息图标，对应 ddds showInfo' }),
+    infoIcon: z.boolean().optional().meta({ label: '显示说明图标', description: '主标题后的信息图标' }),
     subtitle: z.string().optional().meta({ label: '副标题', description: '主标题同行展示' }),
     description: z.string().optional().meta({ label: '说明文案', description: '独立一行展示' }),
     trailing: z.enum(TRAILING).optional().meta({
       label: '右侧类型',
       description:
-        'default=文字+箭头（原「默认」），button=按钮（原「按钮」），switch=开关，select-button=单选按钮；默认 default（ddds GroupedRow 的「活动条」左侧类型仍不在范围内，见 rules.md）',
+        'default=文字+箭头（原「默认」），button=按钮（原「按钮」），switch=开关，select-button=单选按钮；默认 default（「活动条」这种左侧类型仍不在范围内，见 rules.md）',
     }),
-    trailingText: z.string().optional().meta({ label: '右副信息', description: '仅 trailing=default 时展示，对应 ddds 右副信息' }),
+    trailingText: z.string().optional().meta({ label: '右副信息', description: '仅 trailing=default 时展示，即右副信息' }),
     trailingTitle: z.string().optional().meta({ label: '右标题', description: '仅 trailing=default 时展示' }),
     trailingDescription: z.string().optional().meta({ label: '右说明文案', description: '仅 trailing=default 时展示' }),
     showArrow: z.boolean().optional().meta({ label: '显示箭头', description: '仅 trailing=default 时生效，默认 true' }),
     buttonText: z.string().optional().meta({ label: '按钮文案', description: '仅 trailing=button 时使用' }),
     switchChecked: z.boolean().optional().meta({
       label: '开关选中态',
-      description: '仅 trailing=switch 时使用，受控，默认 false；需配合 onSwitchChange 使用，对应 ddds GroupedRow 的 开关Active',
+      description: '仅 trailing=switch 时使用，受控，默认 false；需配合 onSwitchChange 使用',
     }),
     radioState: z.enum(RADIO_STATES).optional().meta({
       label: '单选按钮状态',
-      description: '仅 trailing=select-button 时使用：unselected=未选中（默认）、selected=已选中、disabled=不可选；对应 ddds GroupedRow 的 单选状态',
+      description: '仅 trailing=select-button 时使用：unselected=未选中（默认）、selected=已选中、disabled=不可选',
     }),
     radioTheme: z.enum(RADIO_THEMES).optional().meta({
       label: '单选按钮类型',
-      description: '仅 trailing=select-button 时使用：default=默认绿色（默认），green-card=绿卡会员金色；对应 ddds GroupedRow 的 单选类型',
+      description: '仅 trailing=select-button 时使用：default=默认绿色（默认），green-card=绿卡会员金色',
     }),
   }),
   callbacks: [
@@ -51,10 +51,10 @@ export const cellContract = defineContract({
     {
       name: 'onSwitchChange',
       label: '开关切换回调',
-      description: '仅 trailing=switch 时触发，对象参数 onSwitchChange({ checked })，对应 ddds 的 on开关Change',
+      description: '仅 trailing=switch 时触发，对象参数 onSwitchChange({ checked })',
       payload: cellOnSwitchChangePayload,
     },
-    { name: 'onRadioPress', label: '单选按钮点击回调', description: '仅 trailing=select-button 时触发，radioState=disabled 时不触发，对应 ddds 的 on单选Click' },
+    { name: 'onRadioPress', label: '单选按钮点击回调', description: '仅 trailing=select-button 时触发，radioState=disabled 时不触发' },
     { name: 'onPress', label: '整行点击回调', description: 'trailing 是 switch/select-button 时不生效（那个控件自己是整行唯一的交互元素），其余情况下整行是唯一的交互元素时触发' },
   ],
   variants: [

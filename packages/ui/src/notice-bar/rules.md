@@ -1,6 +1,6 @@
 # 通知条（NoticeBar）使用规则
 
-> ddds 参考：`~/App/ddds/src/components/NoticeBar/`（Figma node `8284:16421`）
+> 设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421
 
 ## 用这个组件的条件
 
@@ -14,13 +14,13 @@
 
 ## 决策：只落地一般/重要/绿卡三种类型
 
-ddds 的 `NoticeBar类型` 有五种：一般/重要/绿卡/红包/倒计时。`task-9-brief.md` 明确本任务只落地
+设计稿 NoticeBar 的「类型」有五种：一般/重要/绿卡/红包/倒计时。`task-9-brief.md` 明确本任务只落地
 **一般（`general`）/ 重要（`important`）/ 绿卡（`green-card`）** 三种：
 
 - 「红包」与「绿卡」共用同一套视觉（浅灰底 + 品牌 logo 图 + CTA），落地绿卡即覆盖了这套视觉的
   组件能力；红包需要专属的红包图片资源，本阶段不引入。
-- 「倒计时」需要一个实时刷新的倒计时数字，与 task-9-rulings.md 裁决 1「静态展示...没有 ddds 没
-  实现的跑马灯/自动滚动」（YAGNI）同一类判断——本组件目前不做任何自我刷新的状态，倒计时文案
+- 「倒计时」需要一个实时刷新的倒计时数字，与 task-9-rulings.md 裁决 1「静态展示...不做设计稿没有的
+  跑马灯/自动滚动」（YAGNI）同一类判断——本组件目前不做任何自我刷新的状态，倒计时文案
   需要调用方自己拼接计时逻辑，超出这次静态展示的范围。
 
 如果以后需要红包/倒计时，`type` 联合类型可以直接扩展，不影响现有三种类型的实现。
@@ -39,7 +39,7 @@ ddds 的 `NoticeBar类型` 有五种：一般/重要/绿卡/红包/倒计时。`
 
 Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139:52293`「左边=icon+文字信息, 右边=关闭, 颜色=白色」，
 以提单页帧实例 `25720:188906` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 #FFFFFF（`color.bg.card`；母版是 #FFFFFF@0.9 +
-背景模糊 4，实例覆盖成实白）、`radius.card`、四周内边距 `space.9`、高 9 + 16 + 9 = 34（不套 `notice-bar.min-height` 40，那是 ddds 的值）；
+背景模糊 4，实例覆盖成实白）、`radius.card`、四周内边距 `space.9`、高 9 + 16 + 9 = 34（不套 `notice-bar.min-height` 40，那是其它类型的值）；
 图标与文字间距 `space.3`、左组与关闭间距 `space.9`；Notice 16 与文字 `type-standard-12` 都是 `color.text.brand`；关闭 16 `color.text.tertiary`。
 新增类型、默认不变，其余三种类型的版式与截图不变（按主会话既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。
 测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾
@@ -48,26 +48,25 @@ Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139
 
 ## 决策：`white-button` 类型按 Figma 通知条 10079:54927（接手 T13）
 
-Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white-button"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾「NoticeBar type="white-button"」；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述的 ddds 出处改写成 `src/components/NoticeBar/NoticeBar.tsx:行`（取值不变）。
+Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white-button"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾「NoticeBar type="white-button"」；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述补写了可复核的出处（现为 Figma 节点，取值不变）。
 
 ## 关键 Props
 
 - `text`：单行展示，超出宽度用省略号截断，不换行、不自动滚动（裁决 1）
-- `iconName`：适用于 `general`/`important`；与 `imageSrc` 同传时 `imageSrc` 优先（与 ddds
-  `{iconSrc && <img/>}` 在前、`{iconName && !iconSrc && <Icon/>}` 在后的判断顺序一致）
+- `iconName`：适用于 `general`/`important`；与 `imageSrc` 同传时 `imageSrc` 优先（有图片就不再画图标）
 - `imageSrc`：适用于 `general` 的自定义图、`green-card` 的会员卡 logo；`green-card` 态显示为
-  30px 圆形，其余 18px（ddds 源码按「绿卡/红包」二选一放大到 30，本任务只剩 `green-card` 一种
+  30px 圆形，其余 18px（设计稿「绿卡」「红包」两种放大到 30，本任务只剩 `green-card` 一种
   触发条件）
 - `actionText` + `onAction`：CTA 按钮，见下方「决策：CTA 按钮与关闭图标的可选交互」
 - `closable`（默认 `true`）+ `onClose`：关闭图标，同上
 
 ## 决策：CTA 按钮与关闭图标的可选交互（task-9-rulings.md 裁决 2）
 
-ddds 源码里 CTA 按钮（`按钮文案`/`onButtonClick`）和关闭图标（`可关闭`/`onClose`）都是普通
-`<button onClick={...}>`——如果直接照抄，缺回调时会变成一个点了没反应的假按钮（P1-R11）。
+CTA 按钮和关闭图标如果直接做成普通
+`<button onClick={...}>`，缺回调时会变成一个点了没反应的假按钮（P1-R11）。
 本组件改为两条独立的判断：
 
-1. **数据 prop 决定画不画**：`actionText` 有值就画出 CTA 胶囊；`closable`（默认 `true`，与 ddds
+1. **数据 prop 决定画不画**：`actionText` 有值就画出 CTA 胶囊；`closable`（默认 `true`，与设计稿
    `可关闭` 默认值一致）为真就画出关闭图标。两者与是否传了对应回调完全无关。
 2. **回调 prop 决定能不能交互**：`onAction`/`onClose` 决定这块区域是不是 `OptionalPressable`——
    有回调时是一个可聚焦、Enter/Space 可激活、无障碍名称正确的按钮；没有回调时是视觉相同、但不
@@ -79,28 +78,27 @@ ddds 源码里 CTA 按钮（`按钮文案`/`onButtonClick`）和关闭图标（`
 的可见文字就是 `actionText`，无障碍名称自动取自内部文字（与 `Pressable`/`Button` 处理"内容本身就是
 文字"时的做法一致）。
 
-**没有做成整条可点**：ddds 的 `NoticeBar` 本身是一个 `<div>`，只有 CTA 按钮和关闭图标各自是
-`<button>`，没有把整条外层包一层可点击——本组件跟随 ddds，容器本身不是 `Pressable`，也不可聚焦
+**没有做成整条可点**：设计稿只有 CTA 按钮和关闭图标各自可点，
+没有把整条外层做成可点击——本组件跟随设计稿，容器本身不是 `Pressable`，也不可聚焦
 （`role="status"` 的容器不应该同时是一个可聚焦控件）。
 
 ## 决策：触控热区扩展但不改变视觉（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
-ddds 的关闭图标视觉上就是裸 16px 图标（无内边距），CTA 按钮固定 `height: 28`（对应设计变量
+设计稿的关闭图标视觉上就是裸 16px 图标（无内边距），CTA 按钮固定 `height: 28`（对应设计变量
 `notice-bar.min-height` 40 减去内边距后的可视高度）——两者都小于 `size.touch.min`（44px）。
 两者都用 `packages/ui/src/styles.css` 的 `hit-area-*` 工具类（一个居中/靠边的透明 `::before`，
 `max(100%, var(--size-touch-min))`），不需要 JS 算出"这个图标是 16px"这类字面量：
 
 - **CTA 按钮**：`hit-area-min-y`——只纵向扩到 44px，横向保持 100%（宿主自身宽度）不变。宿主是
   外层透明 `OptionalPressable`，内层普通 `<span>` 才是原来 28px 高、绿底白字的胶囊，撑大的是
-  外层的命中盒，不是胶囊本身的可见尺寸。横向不需要额外扩展——12px 两侧内边距（对应 ddds
-  `px-3` 在 Tailwind v3 默认阶梯下实际是 12px，不是字面的 3）加上"去续费"/"去下单"这类 2-4 字
+  外层的命中盒，不是胶囊本身的可见尺寸。横向不需要额外扩展——12px 两侧内边距（设计取值）加上"去续费"/"去下单"这类 2-4 字
   文案，胶囊本身宽度已经稳超 44px。
 - **关闭图标**：`hit-area-min-e`——纵向对称扩展，横向只往右（末尾方向）扩，左边钉死在图标自身
   左缘、零扩展，见下方「决策：关闭图标只往右扩，不与 CTA 重叠」。
 
 ## 决策：关闭图标只往右扩，不与 CTA 重叠
 
-`green-card` 态同时有 CTA（`actionText`）与关闭图标时（ddds 的「绿卡续费」示例正是这个组合），
+`green-card` 态同时有 CTA（`actionText`）与关闭图标时（设计稿的「绿卡续费」示例正是这个组合），
 两者之间只有 `space.8`（8px）的可见间距。如果关闭图标四周对称扩展（`hit-area-min`），向左扩展
 的热区会侵入 CTA 胶囊右边缘——这正是 fix-wave.md Track B「Before You Begin」点名的
 neighbour-constrained 案例。**用 `hit-area-min-e` 而不是对称扩展**：热区左缘钉死在图标自身左缘
@@ -116,14 +114,14 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 
 ## 决策：语义角色统一用 `role="status"`
 
-ddds 没有为「重要」类型标注任何"打断用户操作"的行为——它和「一般」一样是常驻展示在页面顶部的
+设计稿没有为「重要」类型标注任何"打断用户操作"的行为——它和「一般」一样是常驻展示在页面顶部的
 静态通知条，不是弹出式的、需要立即处理的警报。`role="alert"`（assertive live region）语义上
 是"打断屏幕阅读器当前朗读、立即宣读"，与"常驻通知条"的展示方式不匹配。三种类型统一使用
 `role="status"`（polite live region），容器本身不可聚焦（没有 `tabIndex`）。
 
 ## 决策：颜色取值——尽量复用语义值，缺口才登记组件值
 
-| 属性 | ddds 取值 | 解析 |
+| 属性 | 设计取值 | 解析 |
 |------|-----------|------|
 | `general` 底色 | `#3C3C3C` | 无匹配语义值，登记 `notice-bar.bg-dark` |
 | `general`/`important`/`green-card` 文字色 | `#FFFFFF`/`#FFB51C`/`#1A1A1A` | 精确等于 `color.text.inverse`/`color.status.warning`/`color.text.primary`，直接复用 |
@@ -132,7 +130,7 @@ ddds 没有为「重要」类型标注任何"打断用户操作"的行为——�
 | `important`/`green-card` 关闭图标 | `#B3B3B3` | 精确等于 `color.text.disabled`，直接复用 |
 | CTA 按钮底色/文字色 | `#00B740`/`#FFFFFF` | 精确等于 `color.brand.default`/`color.text.inverse`，直接复用 |
 
-详细的 ddds 对照表（含 file:line）见 `task-9-report.md`。
+逐行对照记录见历史报告 `task-9-report.md`。
 
 ## 示例
 

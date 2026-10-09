@@ -1,6 +1,6 @@
 // Track C（fix-wave.md、final-review.md minor「层图助手在 TabBar 与 LocationBar 里各写一份」）：
-// TabBar（tab 图标精确复刻资产、AI 广告位文字层）与 LocationBar（福利中心装饰图形）都照抄 ddds
-// `底部导航.tsx:51-55` 的同一个 LayerImg 写法——一个 `position:absolute` 的包装 div（`inset` 定位）
+// TabBar（tab 图标精确复刻资产、AI 广告位文字层）与 LocationBar（福利中心装饰图形）都照抄设计稿
+// 「底部导航」的同一种分层写法——一个 `position:absolute` 的包装 div（`inset` 定位）
 // 套一个 `alt=""` `aria-hidden` 铺满 100%×100% 的 `<img>`。收口成这一份共享实现，两处改用它。
 //
 // 不放进 `behavior/`（那个目录是交互行为 hook，不是渲染 helper）；也不放进 `assets/`（那里目前只放
@@ -9,7 +9,7 @@
 // contract/demos/rules.md）。
 export interface LayeredImageLayer {
   src: string
-  /** CSS `inset` 简写（1~4 段百分比/长度），与 ddds LayerImg 的 `inset` 参数同一种写法 */
+  /** CSS `inset` 简写（1~4 段百分比/长度），与设计稿分层图片的 `inset` 写法一致 */
   inset: string
 }
 

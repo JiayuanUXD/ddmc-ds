@@ -20,7 +20,7 @@ const DEFAULT_ARIA_LABEL = '键盘（示意）'
 
 const markers = componentMarkers(keyboardMeta)
 
-// 按键数据：ddds 键盘.tsx 第 15-23 行，逐字符原样保留。
+// 按键数据：按设计稿「键盘」（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）逐字符原样保留。
 const UPPER_ROW_1 = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P']
 const UPPER_ROW_2 = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L']
 const UPPER_ROW_3 = ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
@@ -31,8 +31,8 @@ const SYMBOL_ROW_1 = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
 const SYMBOL_ROW_2 = ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"']
 const SYMBOL_ROW_3 = ['.', ',', '?', '!', "'"]
 
-/** 字母键：ddds 键盘.tsx 第 72-91 行 LetterKey。大写居中，小写按基线下沉对齐
- * （`items-end pb-6`，ddds 第 77-79 行 `alignItems:'flex-end', paddingBottom:6`，6px 复用既有
+/** 字母键：大写居中，小写按基线下沉对齐
+ * （`items-end pb-6`，设计稿小写字母底对齐、下内边距 6，6px 复用既有
  * `space.6`）；圆角/阴影是键盘专属组件值（不在通用阶梯内），字体/字距是键盘专属排版组件值
  * （字族为系统字体字面量，不是本设计系统的中文 UI 字体，见 keyboard.json 说明）。 */
 function LetterKey({ label, lowercase }: { label: string; lowercase: boolean }) {
@@ -48,10 +48,9 @@ function LetterKey({ label, lowercase }: { label: string; lowercase: boolean }) 
   )
 }
 
-/** 功能键：ddds 键盘.tsx 第 93-114 行 FnKey。`wide` 对应 123/ABC/return 三个键的 85.5px 宽度；
- * `grow` 对应 space 键的 flex:1；不传两者时是 42px 见方（与字母键同高，见 ddds 第 156/159/171 行
- * width:42 的左右两侧功能键）。文案长度 >3 时切到「长文案」排版档（ddds 第 106 行
- * `label.length <=3 ? 13 : 16`），`icon` 存在时忽略 `label`（Shift/删除两个功能键用图标代替文字，
+/** 功能键：`wide` 对应 123/ABC/return 三个键的 85.5px 宽度；
+ * `grow` 对应 space 键的 flex:1；不传两者时是 42px 见方（与字母键同高，即左右两侧宽 42 的功能键）。
+ * 文案长度 >3 时切到「长文案」排版档（3 个字符以内 13px，更长 16px），`icon` 存在时忽略 `label`（Shift/删除两个功能键用图标代替文字，
  * 见「决策：功能键图标」）。 */
 function FnKey({ label, icon, wide = false, grow = false }: { label?: string; icon?: ReactNode; wide?: boolean; grow?: boolean }) {
   const isLong = label != null && label.length > 3
@@ -79,7 +78,7 @@ function FnKey({ label, icon, wide = false, grow = false }: { label?: string; ic
  * （task-13-rulings.md 13a 裁决 6）——双重保险：一些辅助技术即使遇到 `role="img"` 也可能下钻子树，
  * `aria-hidden` 确保内部键位文字/图标不会被逐个朗读。
  *
- * 底部内置 `<HomeIndicator mode="light">`（对应 ddds 键盘.tsx 第 196-203 行的黑色横条，
+ * 底部内置 `<HomeIndicator mode="light">`（对应设计稿键盘底部的黑色横条，
  * `home-indicator/rules.md`"常见误用"一节已经预留了这条迁移说明），调用方不需要、也不应该在
  * `Keyboard` 外面再叠加一个 `<HomeIndicator>`。
  */

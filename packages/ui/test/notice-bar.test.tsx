@@ -23,7 +23,7 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
     expect(html).toContain('color:var(--color-text-primary)')
   })
 
-  it('不认识 role="alert"：ddds 未表明紧迫性（Notification rules.md 明确「不打断用户操作」，NoticeBar 同理常驻展示），三种类型都用 role="status"', () => {
+  it('不认识 role="alert"：设计稿未表明紧迫性（Notification rules.md 明确「不打断用户操作」，NoticeBar 同理常驻展示），三种类型都用 role="status"', () => {
     for (const type of ['general', 'important', 'green-card'] as const) {
       const html = renderToStaticMarkup(<NoticeBar type={type} text="文案" />)
       expect(html).not.toContain('role="alert"')
@@ -44,7 +44,7 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
     expect(html).toContain('whitespace-nowrap')
   })
 
-  it('imageSrc 优先于 iconName（与 ddds 一致：iconSrc && ... ，iconName && !iconSrc && ...）；closable=false 排除关闭图标自己也是 Icon 的干扰', () => {
+  it('imageSrc 优先于 iconName（与设计稿一致：有图片就不再画图标）；closable=false 排除关闭图标自己也是 Icon 的干扰', () => {
     const html = renderToStaticMarkup(<NoticeBar text="文案" iconName="Notice" imageSrc="https://example.com/logo.png" closable={false} />)
     expect(html).toContain('<img')
     expect(html).not.toContain('data-ddmc-component="Icon"')

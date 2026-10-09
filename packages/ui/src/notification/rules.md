@@ -1,6 +1,6 @@
 # 页内提示（Notification）使用规则
 
-> ddds 参考：`~/App/ddds/src/components/Notification/`（Figma node `4131:63108`）
+> 设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 4131:63108
 
 ## 用这个组件的条件
 
@@ -22,7 +22,7 @@
 | `general` | 浅灰 | 外部容器已是白色，需与背景区分 |
 | `important` | 浅红 | 警示、错误、重要通知 |
 
-> `importance="default"` 且 `leading="tag"` 时背景改为纯白（不带模糊）——这是 ddds 自己的特例
+> `importance="default"` 且 `leading="tag"` 时背景改为纯白（不带模糊）——这是设计稿自己的特例
 > （`Notification.tsx` 第 25 行 `左侧 === '标签' ? light.white : 'rgba(255,255,255,0.8)'`），
 > 不是随 `leading` 派生的通用规则，本组件按这个特例单独判断，其余 `leading` 取值不受影响。
 
@@ -38,14 +38,14 @@
 
 ### `closable`
 
-默认 `false`（与 ddds 一致），用户主动关闭时传 `closable` + `onClose`。
+默认 `false`（与设计稿一致），用户主动关闭时传 `closable` + `onClose`。
 
 ## 决策：关闭图标的可选交互（task-9-rulings.md 裁决 2）
 
 与 `NoticeBar` 同一套规则：`closable` 这个数据 prop 决定关闭图标画不画（默认 `false`），
 `onClose` 这个回调 prop 决定它能不能交互——有回调时是 `OptionalPressable` 渲染出的真实按钮
 （`aria-label={closeAriaLabel}`，可聚焦、Enter/Space 可激活）；没有回调时是视觉相同、不可交互、不进
-Tab 顺序的 `<span>`（mockup 场景）。ddds 本身没有 CTA/箭头这类第二个交互点，`Notification`
+Tab 顺序的 `<span>`（mockup 场景）。设计稿本身没有 CTA/箭头这类第二个交互点，`Notification`
 只有关闭这一个可选交互区域。
 
 **无障碍名称**：`closeAriaLabel?: string`，默认「关闭通知」，可覆盖（CONVENTIONS.md §5，Track B
@@ -53,7 +53,7 @@ Tab 顺序的 `<span>`（mockup 场景）。ddds 本身没有 CTA/箭头这类�
 
 ## 决策：触控热区扩展但不改变视觉（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
-关闭图标视觉上是裸 16px 图标（ddds 关闭按钮 `padding: 0`），小于 `size.touch.min`（44px）。
+关闭图标视觉上是裸 16px 图标（设计稿关闭按钮无内边距），小于 `size.touch.min`（44px）。
 四周都有富余空间（左边是文案，右边是行内边距），用对称的 `hit-area-min` 工具类（居中的透明
 `::before`，`max(100%, var(--size-touch-min))`）把命中盒扩到 44×44——不需要 JS 知道"这个图标
 是 16px"，也不会撑开旁边的文案或让容器看起来变宽。与 `NoticeBar` 关闭图标用的是同一个工具类
@@ -61,14 +61,14 @@ Tab 顺序的 `<span>`（mockup 场景）。ddds 本身没有 CTA/箭头这类�
 
 ## 决策：语义角色统一用 `role="status"`
 
-ddds `rules.md` 明确写"固定展示，不打断用户操作"——即使 `importance="important"`（警示/错误
+设计说明明确写"固定展示，不打断用户操作"——即使 `importance="important"`（警示/错误
 场景），它仍然是常驻展示、不需要立即处理的静态提示条，不满足 `role="alert"`（assertive live
 region，语义是"打断当前朗读、立即宣读"）的紧迫性。三种重要度统一使用 `role="status"`
 （polite live region），容器本身不可聚焦。
 
 ## 决策：颜色取值——尽量复用语义值，缺口才登记组件值
 
-| 属性 | ddds 取值 | 解析 |
+| 属性 | 设计取值 | 解析 |
 |------|-----------|------|
 | `important` 底色 | `accentRed.opacity5` = `#FFF5F5` | 精确等于 `color.status.error-subtle`，直接复用 |
 | `general` 底色 | `dark.black4` = `#F5F5F5` | 精确等于 `color.bg.page`，直接复用 |
@@ -79,10 +79,10 @@ region，语义是"打断当前朗读、立即宣读"）的紧迫性。三种重
 | icon 颜色 | `dark.black90` | 精确等于 `color.icon.primary`，直接复用 |
 | 标签（非 important）底色 | `dark.black50` = `#808080` | 精确等于 `color.neutral.500`，但语义层没有"背景用途"的别名（`text.tertiary`/`icon.tertiary` 是文字/图标语义），登记 `notification.tag-bg`（引用同一原始色阶） |
 | 标签（非 important）文字色 | `light.white` | 精确等于 `color.text.inverse`，直接复用 |
-| 标签（important）底色 | `TAG_IMPORTANT_BG` = `#FFE9EA` | ddds 自己注释"Figma 专属值，不在全局 token 中"；ddmc-ds 不允许局部常量例外，登记 `notification.tag-bg-important` |
+| 标签（important）底色 | `TAG_IMPORTANT_BG` = `#FFE9EA` | 标注为"Figma 专属值，不在全局 token 中"；ddmc-ds 不允许局部常量例外，登记 `notification.tag-bg-important` |
 | 标签（important）文字色 | `accentRed.primary` = `#FF3133` | 精确等于 `color.status.error`，直接复用 |
 
-详细的 ddds 对照表（含 file:line）见 `task-9-report.md`。
+逐行对照记录见历史报告 `task-9-report.md`。
 
 ## 示例
 

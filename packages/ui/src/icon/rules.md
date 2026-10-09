@@ -98,11 +98,11 @@ import { Icon } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-视觉尚未整体与 ddds 逐项核对：207 个图标里，绝大多数是阶段 1 从 ddds 批量导入的 SVG（没有逐个
-核对几何路径），只有个别族在后续任务里被单独重新推导并引用了具体的 ddds 路径/行号——如
-`Minuses`（task-6，`加减号.tsx`）、`Checks`（task-7，`选择按钮.tsx` 第 46 行）、
+视觉尚未整体与设计稿逐项核对：207 个图标里，绝大多数是阶段 1 批量导入的 SVG（没有逐个
+核对几何路径），只有个别族在后续任务里被单独重新推导并核对过几何——如
+`Minuses`（task-6，「加减号」）、`Checks`（task-7，「选择按钮」）、
 `TriangleUp`/`TriangleDown`（task-12）、`Shift`/`Shift filled`/`Backspace`（task-13a，
-`键盘.tsx`）。按 task-14-rulings.md 裁决 5「absence of evidence means draft」，这种"少数族逐个
+「键盘」）。按 task-14-rulings.md 裁决 5「absence of evidence means draft」，这种"少数族逐个
 核对、多数图标批量导入未核对"的现状不足以让整个 `Icon` 契约标 stable。**升级为 stable 需要**：
-对批量导入的图标做一次抽样或全量的 ddds 几何核对（至少覆盖高频使用的图标），并在报告里给出
+对批量导入的图标做一次抽样或全量的几何核对（至少覆盖高频使用的图标），并在报告里给出
 覆盖范围。

@@ -1,5 +1,5 @@
-// 视觉源：ddds `src/components/选项卡/选项卡.tsx`（Figma node 8284:16424）。只搬运 task-12-brief.md
-// 明确圈定的范围——横向 2–4 等分列、竖向分类左栏；ddds 的「五列」「滚动」超出本任务范围，见 rules.md
+// 视觉源：Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424。只搬运 task-12-brief.md
+// 明确圈定的范围——横向 2–4 等分列、竖向分类左栏；设计稿的「五列」「滚动」超出本任务范围，见 rules.md
 // 「决策：横向列数——不设 columns prop，2–4 项按 items.length 派生」。
 import type { KeyboardEvent } from 'react'
 import { useState } from 'react'
@@ -40,11 +40,10 @@ const markers = componentMarkers(tabsMeta)
  * 在多个组件目录各自出现一遍、在 `export *` 桶里撞出 TS2308。 */
 export { wrapIndex } from '../behavior/roving-focus.js'
 
-// 横向 tab 内容高度 42px（paddingTop 12 + 文字行高 16 + paddingBottom 14，ddds 选项卡.tsx 第 32/42/
-// 50-51 行）不足 44px 触控最小值；用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）在不改变
+// 横向 tab 内容高度 42px（paddingTop 12 + 文字行高 16 + paddingBottom 14，设计取值）不足 44px 触控最小值；用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）在不改变
 // 视觉的前提下纵向扩展点击热区（只扩纵向：横向 tab 彼此贴边等分列宽，扩横向会跟相邻 tab 的热区
 // 重叠——task-12-rulings.md 裁决 4 明确"adjacent targets must not overlap"，贴边本身就是等分列的
-// 预期效果，不是"没扩到"的缺口）。竖向分类行高 48px（ddds 选项卡.tsx 第 177 行）已经 ≥44px，同一个
+// 预期效果，不是"没扩到"的缺口）。竖向分类行高 48px 已经 ≥44px，同一个
 // 工具类在这里是天然的 no-op（`max(100%, 44px)` 取 100%）——两种朝向统一套用同一个类，不需要按行高
 // 分支判断要不要加。
 
@@ -64,7 +63,7 @@ export { wrapIndex } from '../behavior/roving-focus.js'
  *   实现，Track C）。
  *
  * 只渲染标签条本身，不渲染内容面板（裁决 2「Tabs renders only the strip」），因此不出现
- * `aria-controls`（ddds 竖向模式在 `选项卡.tsx` 里连带渲染了右侧 content 区，这部分不搬——面板内容
+ * `aria-controls`（设计稿竖向模式连带画了右侧内容区，这部分不搬——面板内容
  * 由调用方自己组合，与 `TabBar` 不渲染路由页面是同一层次的取舍）。
  */
 export function Tabs({ items, orientation = 'horizontal', value, defaultValue, onChange, 'aria-label': ariaLabel, className }: TabsProps) {
@@ -140,7 +139,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
         borderBottomWidth: vars.size['0-5'],
         borderBottomStyle: 'solid',
         borderBottomColor: vars.color.border.default,
-        // 二列布局左右各留白 60px（组件值 tabs.padding-x-two-col，ddds 选项卡.tsx 第 122-123 行）；
+        // 二列布局左右各留白 60px（组件值 tabs.padding-x-two-col）；
         // 三/四列不设内边距——与 items.length 一一对应，不额外发明 columns prop（见 rules.md）。
         ...(items.length === 2 ? { paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol } : {}),
       }}
@@ -162,7 +161,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
             <span className={['pb-14', selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'].join(' ')}>
               {item.label}
             </span>
-            {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（ddds 选项卡.tsx 第 59-60 行
+            {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（设计稿做法
              * `marginBottom: -1` 的等效写法）：absolute + bottom:0，按钮自身的 padding box 就是原始
              * 42px 内容高度（触控热区扩展改用 `hit-area-min-y` 的 `::before` 伪元素叠加，不再撑大按钮
              * 自身的 padding box，下划线不需要再额外补偿任何扩展量，见 rules.md「决策：选中态下划线」）。 */}

@@ -15,7 +15,7 @@ export const demos: Demo[] = [
   },
   {
     name: 'search',
-    label: '白色圆角样式（ddds 搜索栏参考）',
+    label: '白色圆角样式（参考搜索栏）',
     render: () => (
       <div className="bg-brand-pressed p-9">
         <Input type="search" placeholder="搜索商品" aria-label="搜索" onChange={() => {}} />

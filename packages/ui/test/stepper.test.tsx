@@ -83,7 +83,7 @@ describe('Stepper（SSR 渲染：controlled/uncontrolled、四态、大小两型
       expect(buttonAttrs(html, '减少')).not.toMatch(disabledRe)
     })
 
-    it('禁用（ddds「无法修改」）：加减都禁用，与是否到达 min/max 无关', () => {
+    it('禁用（Figma「无法修改」）：加减都禁用，与是否到达 min/max 无关', () => {
       const html = renderToStaticMarkup(<Stepper value={5} disabled onChange={() => {}} />)
       expect(buttonAttrs(html, '减少')).toMatch(disabledRe)
       expect(buttonAttrs(html, '增加')).toMatch(disabledRe)

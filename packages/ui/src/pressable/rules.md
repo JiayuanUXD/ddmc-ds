@@ -131,10 +131,10 @@ import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-`Pressable`/`OptionalPressable` 没有对应的 ddds 组件——它是阶段 1 新引入的抽象（替代项目里过去
-常见的 `<span role="button" onClick={...}>` 写法），样式完全空白、由调用方决定，因此"视觉与 ddds
+`Pressable`/`OptionalPressable` 没有对应的设计稿组件——它是阶段 1 新引入的抽象（替代项目里过去
+常见的 `<span role="button" onClick={...}>` 写法），样式完全空白、由调用方决定，因此"视觉与设计稿
 对照过"这一项天然没有可比较的对象。即便如此，task-14-rulings.md 裁决 5 是按契约统一套用
-「absence of evidence means draft」，不为"视觉无 ddds 源"这种情况单独开例外，因此仍然保持 draft——
+「absence of evidence means draft」，不为"视觉无设计稿来源"这种情况单独开例外，因此仍然保持 draft——
 交互与键盘测试（`test/browser/components.test.tsx` 的「Pressable 交互」）、示例覆盖两项都已满足。
-**升级为 stable 需要**：设计负责人明确"没有 ddds 视觉源的基础工具组件"是否可以豁免属性级对照表
+**升级为 stable 需要**：设计负责人明确"没有设计稿视觉源的基础工具组件"是否可以豁免属性级对照表
 这一项要求；若可以豁免，本组件在满足这个豁免条件后即可标 stable。

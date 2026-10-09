@@ -92,7 +92,7 @@ export function Cell({
 
   function renderTrailing(): ReactNode {
     if (trailing === 'button') {
-      // ddds Cell.tsx:60-66「按钮」分支：<按钮 尺寸="Medium" 类型="Primary">。这里直接复用 Button
+      // 「按钮」分支：Medium 尺寸、Primary 类型的按钮。这里直接复用 Button
       // 在没有 onPress 时自动降级为不可聚焦 <span>（视觉不变）的既有逻辑（button/Button.tsx，
       // P1-R11(a)），不用自己重新实现一遍"没有回调就不可交互"——
       // - 整行有 onPress 时，把这里的 onPress 强制置空：按钮永远只是视觉标签，绝不会是一个嵌套的
@@ -106,14 +106,13 @@ export function Cell({
       )
     }
     if (trailing === 'switch') {
-      // ddds Cell.tsx:67-73「开关」分支固定用「中」尺寸：<开关 尺寸="中" active={开关Active}
-      // onChange={on开关Change} />。无障碍名称取整行标题（裁决 2「an accessible name taken from
+      // 「开关」分支固定用「中」尺寸，开关状态受控。无障碍名称取整行标题（裁决 2「an accessible name taken from
       // the row title」）——这一行本身没有独立的通用 icon/文字字段可以复用，开关是唯一的交互元素。
       return <Switch size="medium" checked={switchChecked} onChange={onSwitchChange} aria-label={title} />
     }
     if (trailing === 'select-button') {
-      // ddds Cell.tsx:74-80「单选按钮」分支：<选择按钮 状态={单选状态} 类型={单选类型} />，默认值
-      // 分别是 Cell.tsx:53「未选中」、Cell.tsx:54「默认」。无障碍名称同样取整行标题——SelectButtonOption
+      // 「单选按钮」分支：选择按钮，状态与类型由参数给出，默认值
+      // 分别是「未选中」「默认」。无障碍名称同样取整行标题——SelectButtonOption
       // 自己不带任何文字，脱离外部容器时没有名称（select-button/SelectButtonOption.tsx）。
       return <SelectButtonOption state={radioState} type={radioTheme} onPress={onRadioPress} aria-label={title} />
     }

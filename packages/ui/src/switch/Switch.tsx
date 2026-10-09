@@ -28,7 +28,7 @@ interface SwitchSizeSpec {
   translateX: string
 }
 
-// 数值出自旧仓库 src/components/开关/开关.tsx 的 sizeMap（大/中/小），见 rules.md 对照表；
+// 数值出自设计稿「开关」（Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862）的大/中/小三档，见 rules.md 对照表；
 // width 的「大/中」两档不在通用 dimension 阶梯里，登记为组件值（switch.width-large/width-medium），
 // 其余（height/thumbSize/thumbOffset/translateX 的每一档）都复用通用尺寸阶梯 vars.size[...]。
 const SIZE_SPEC: Record<SwitchSize, SwitchSizeSpec> = {

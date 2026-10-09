@@ -29,7 +29,7 @@ export const badgeContract = defineContract({
   props: z.object({
     type: z.enum(TYPES).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」：count=数字（默认）、dot=红点、text=文字（对应 ddds「左下直角」，左下角为直角，用于卡片状态角标）',
+      description: 'Figma variant「类型」：count=数字（默认）、dot=红点、text=文字（对应 Figma 变体「左下直角」，左下角为直角，用于卡片状态角标）',
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',

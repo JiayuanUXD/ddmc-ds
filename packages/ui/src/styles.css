@@ -3,8 +3,7 @@
 @import '@ddmc-ds/tokens/tokens.css';
 
 /* DdmcSans：叮咚专属价格字体，供 font.family.price（text.price.* 组合样式，type-price-* 工具类）
-   使用；两个字重对应 font.weight.medium(500)/font.weight.bold(700)，与 ddds 原始声明一致
-   （~/App/ddds/src/styles/globals.css）。字体文件很小（各 ~2.7KB，只含数字/¥/%/+/−/,/. 等价格
+   使用；两个字重对应 font.weight.medium(500)/font.weight.bold(700)，与设计取值一致。字体文件很小（各 ~2.7KB，只含数字/¥/%/+/−/,/. 等价格
    场景字符），Vite 默认 4KB 内联阈值会把它们转成 data: URI 直接打进产物 CSS，单文件导出不需要
    额外配置就能带着字体走。font-weight/src 里的 url() 这类 @font-face 描述符不支持 CSS 自定义
    属性（没有级联可言），字面量是唯一合法写法，不是写死数值。 */

@@ -1,7 +1,7 @@
 # 轮播（Swiper）使用规则
 
-> ddds 参考：首页 Banner（`~/App/ddds/src/dev/pages/首页.tsx:309-318`、`src/blocks/Banner/index.tsx`）、
-> 商品主图区（`~/App/ddds/src/blocks/商品主图区/index.tsx`，对应 `packages/blocks/src/product-gallery/`）。
+> 设计参考：首页 Banner（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）、
+> 商品主图区（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881，对应 `packages/blocks/src/product-gallery/`）。
 > 封装 antd-mobile `Swiper`。
 
 ## 什么时候用
@@ -34,30 +34,30 @@
 
 ## 决策：指示点样式的证据来源
 
-ddds 首页 Banner 与商品主图区**都没有真正实现多图轮播**：
+首页 Banner 与商品主图区**都只有静态单图，没有多图轮播**：
 
-- 首页 Banner（`~/App/ddds/src/dev/pages/首页.tsx:309-318`）是一张静态 `<img>`，没有任何切换/指示点。
-- 商品主图区（`~/App/ddds/src/blocks/商品主图区/index.tsx:30`）只渲染 `p.图片[0]`；对应的新仓库骨架
+- 首页 Banner 是一张静态图，没有任何切换/指示点。
+- 商品主图区只展示第一张图；对应的本仓库楼层
   `product-gallery/rules.md:13` 明确写着"当前只展示 `images[0]`，其余留待后续阶段实现轮播"。
 
-因此 ddds 没有专属于"图片轮播指示点"的几何/颜色证据。改用 ddds 里唯一真实存在的圆点分页指示器——
-关联推荐区块翻页点（`~/App/ddds/src/blocks/关联推荐/index.tsx:76-80`）——作为最接近的同类证据：
+因此没有专属于"图片轮播指示点"的几何/颜色证据。改用唯一真实存在的圆点分页指示器——
+关联推荐楼层的翻页点（Figma AJikPirZmrpaP59L6Gqhnn 25708:143259）——作为最接近的同类证据：
 
-- **几何**：直径 6（`index.tsx:80` 的 `width:6, height:6`）、间距 6（`index.tsx:77` 的 `gap:6`）、
-  全圆角（`index.tsx:80` 的 `borderRadius:'50%'`）。分别精确匹配既有阶梯 `size.6`/`space.6`，圆角复用
+- **几何**：直径 6、间距 6、
+  全圆角。分别精确匹配既有阶梯 `size.6`/`space.6`，圆角复用
   既有组件值 `radius.full`，均不新注册数值。选中态与未选中态**大小相同**，只有颜色不同——因此
   `swiper.css` 把 `--active-dot-size` 显式设成与 `--dot-size` 相同的变量，不使用 antd-mobile 默认的
   "选中态更宽的胶囊"效果。
-- **颜色**：关联推荐的圆点未选中色是 `dark.black20`、选中色是 `dark.black50`（`index.tsx:80`），但那是
+- **颜色**：关联推荐的圆点未选中色是 `dark.black20`、选中色是 `dark.black50`，但那是
   圆点叠在**白色卡片**上的场景。本组件的轮播叠在**照片**上（首页头图、商品主图），照搬深色圆点在
-  任意照片背景上的对比度不可控。ddds 自己对"叠在照片/深色遮罩之上的元素"有一套专用的半透明白色阶梯
-  （`~/App/ddds/src/tokens/colors.ts:27-41` 的 `light.*`）——商品主图区锚点胶囊的文字/图标就是用这套
-  阶梯里最亮的 `light.white`（`~/App/ddds/src/blocks/商品主图区/index.tsx:42,54`）。指示点颜色改用
+  任意照片背景上的对比度不可控。色板对"叠在照片/深色遮罩之上的元素"有一套专用的半透明白色阶梯
+  （`light.*`，Figma An7YbG0EWIpL2ha3r1Wd0B 10:30648）——商品主图区锚点胶囊的文字/图标就是用这套
+  阶梯里最亮的 `light.white`。指示点颜色改用
   同一套阶梯：选中态取 `light.white`（100% 不透明白，`color.white.1000`），未选中态取 `light.tertiary`
   （35% 透明白，`color.white.1000-a35`）——与该阶梯自身"越往后越弱化"的层级含义一致。这两个值都是
   已经登记好的 primitive token（阶段 2 普查产出），不是新引入的十六进制字面量。
 
-指示点的**位置**（水平轮播默认贴底 6px）保留 antd-mobile 自己的默认值，没有改——ddds 两处证据都不含
+指示点的**位置**（水平轮播默认贴底 6px）保留 antd-mobile 自己的默认值，没有改——两处证据都不含
 可比对的指示点位置信息。
 
 ## 决策：carousel 语义靠外层包装元素补齐，不是覆盖 antd 内部结构
@@ -119,7 +119,7 @@ antd-mobile 的 `Swiper`（`node_modules/antd-mobile/es/components/swiper/swiper
 
 ## 组件状态：draft
 
-轮播的指示器取值没有 ddds 的直接依据——ddds 没有真正的图片轮播实现，指示器的颜色与尺寸取自最接近的同类证据（关联推荐的分页点、商品主图区的浅色叠层色阶），属于有理由的推断而不是直接测量（见 task-13b-report.md 第 6 节与 rules.md「决策」）。task-14-rulings.md 裁决 5 明确把这种「视觉仍含未核实推断」的情况留在 draft。交互、键盘与示例覆盖均已满足；变成 stable 需要：在 Figma 首页 Banner / 商详主图的设计上下文里核对指示器的颜色、尺寸、间距（令牌到位后普查，或 Figma 桌面端取设计上下文）。
+轮播的指示器取值没有直接的设计依据——设计稿没有真正的图片轮播，指示器的颜色与尺寸取自最接近的同类证据（关联推荐的分页点、商品主图区的浅色叠层色阶），属于有理由的推断而不是直接测量（见 task-13b-report.md 第 6 节与 rules.md「决策」）。task-14-rulings.md 裁决 5 明确把这种「视觉仍含未核实推断」的情况留在 draft。交互、键盘与示例覆盖均已满足；变成 stable 需要：在 Figma 首页 Banner / 商详主图的设计上下文里核对指示器的颜色、尺寸、间距（令牌到位后普查，或 Figma 桌面端取设计上下文）。
 
 ## 示例
 

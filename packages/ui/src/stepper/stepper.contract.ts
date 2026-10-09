@@ -30,12 +30,12 @@ export const stepperContract = defineContract({
     }),
     min: z.number().optional().meta({
       label: '最小值',
-      description: '默认 1；到达这个值时减号禁用（ddds「无法减少」状态）',
+      description: '默认 1；到达这个值时减号禁用（Figma「无法减少」状态）',
     }),
     max: z.number().optional().meta({
       label: '最大值',
       description:
-        '默认无上限（ddds 本身没有内置上限，由外部状态驱动，见 rules.md，没有可参照的默认值依据）；传入后到达这个值时加号禁用（ddds「无法增加」状态），调用方应按业务库存/上限显式传入',
+        '默认无上限（设计上没有内置上限，见 rules.md，没有可参照的默认值依据）；传入后到达这个值时加号禁用（Figma「无法增加」状态），调用方应按业务库存/上限显式传入',
     }),
     step: z.number().optional().meta({
       label: '步长',
@@ -43,7 +43,7 @@ export const stepperContract = defineContract({
     }),
     disabled: z.boolean().optional().meta({
       label: '禁用',
-      description: 'ddds「无法修改」状态：加减都禁用，用于只读展示，与到达 min/max 的单侧禁用相互独立（两者可以同时成立）',
+      description: 'Figma「无法修改」状态：加减都禁用，用于只读展示，与到达 min/max 的单侧禁用相互独立（两者可以同时成立）',
     }),
     itemLabel: z.string().optional().meta({
       label: '条目上下文',

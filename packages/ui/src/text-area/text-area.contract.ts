@@ -1,5 +1,5 @@
 // 视觉参考：Figma「备注」屏（UI-Kits 文件 AJikPirZmrpaP59L6Gqhnn，node 25720:189503/189511，见
-// fig.xml）——占位文字、字数统计两个文字节点的几何位置；ddds 没有 Input/TextArea 组件，背景/圆角
+// fig.xml）——占位文字、字数统计两个文字节点的几何位置；设计稿没有 Input/TextArea 组件，背景/圆角
 // 沿用 Input（type="text"）同款处理，详细取舍见 rules.md。
 import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
@@ -15,9 +15,9 @@ export const textAreaContract = defineContract({
   status: 'stable',
   summary: '多行文本输入：受控/非受控、占位、清除按钮、字数统计（showCount+maxLength）、禁用',
   source: 'packages/ui/src/text-area',
-  // 没有设 figma 字段：component-standard.md 规则 2 只在"ddds 源码点名节点"时设置这个字段；
-  // TextArea 没有 ddds 源码（ddds 没有这个组件），min-height 的 Figma 依据（25720:189511）
-  // 只是几何参考，不是"ddds 命名的节点"，节点引用放在 rules.md 与 text-area.json 的说明里。
+  // 没有设 figma 字段：component-standard.md 规则 2 只在"设计稿点名了组件节点"时设置这个字段；
+  // 设计稿没有 TextArea 这个组件，min-height 的 Figma 依据（25720:189511）
+  // 只是几何参考，不是这个组件的节点，节点引用放在 rules.md 与 text-area.json 的说明里。
   props: z.object({
     value: z.string().optional().meta({
       label: '受控值',

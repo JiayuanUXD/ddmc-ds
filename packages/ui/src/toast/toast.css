@@ -1,6 +1,6 @@
 /*
- * Toast（轻提示）：antd-mobile Toast 的包装层样式，视觉对齐 ddds 参考实现
- * （~/App/ddds/src/components/Toast/Toast.tsx 的「基础」纯文字变体：深色圆角气泡 + 背景模糊 +
+ * Toast（轻提示）：antd-mobile Toast 的包装层样式，视觉对齐设计稿
+ * （Figma An7YbG0EWIpL2ha3r1Wd0B 8783:9938 的「基础」纯文字变体：深色圆角气泡 + 背景模糊 +
  * 白色文字；图标变体本阶段未迁移，见 rules.md）。
  *
  * antd-mobile 的 `Toast.show`/`<Toast>` 都没有暴露气泡本体（.adm-toast-main）的 className 入口——

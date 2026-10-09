@@ -40,7 +40,7 @@ const markers = componentMarkers(sheetMeta)
 /**
  * 半屏面板：封装 antd-mobile `Popup`（`position="bottom"`）。浮层挂载到 `DeviceProvider` 的
  * 「手机框」容器（`useDeviceContainer()`），不是 `document.body`，预览/导出裁切时表现正确。
- * 视觉（标题行高度、圆角、遮罩颜色）按 ddds `src/page-engine/templates/半屏面板.tsx`；
+ * 视觉（标题行高度、圆角、遮罩颜色）按设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）；
  * antd-mobile 的 CSS 变量到设计变量的映射与其余样式覆盖集中写在 `sheet.css`（`.ddmc-sheet` 作用域）。
  *
  * 不使用 `Popup` 自带的 `showCloseButton`（内部用 antd-mobile-icons 渲染，不是本设计系统的 `<Icon>`），

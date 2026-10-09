@@ -1,6 +1,6 @@
 # 选项卡（Tabs）使用规则
 
-> 视觉源：ddds `src/components/选项卡/`（Figma node `8284:16424`）
+> 视觉源：Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424
 
 ## 什么时候用
 
@@ -23,17 +23,17 @@
 
 **横向列数：不设 `columns` prop，直接由 `items.length` 决定等分列数。**
 
-ddds `选项卡` 用一个独立的 `列数` prop（二列/三列/四列/五列/滚动），但它的取值表格是与 tab 数量
+设计稿「选项卡」用一个独立的「列数」变体（二列/三列/四列/五列/滚动），但它的取值表格是与 tab 数量
 1:1 对应的（2 个→二列，3 个→三列……），从未出现"3 个 tab 却选四列"这种不匹配的真实用法。本组件
 不重复发明这个冗余 prop，直接用 `items.length` 派生等分列数，`items` 是唯一的真相来源。
 
-task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，ddds 的"五列"与"滚动"（6 个及以上）不在本次
+task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，设计稿的"五列"与"滚动"（6 个及以上）不在本次
 搬运范围内：当前实现对 5 个及以上 tab 的横向布局没有特殊处理（不会崩溃，但视觉/热区未验证），
-不建议使用；确有需要时按 ddds 的"滚动"变体单独排期。
+不建议使用；确有需要时按设计稿的"滚动"变体单独排期。
 
 ## 关键 Props
 
-- `items: { key, label }[]`：ddds 没有 badge，本组件也不支持——与 `TabBar`（有 `badge`）不同
+- `items: { key, label }[]`：设计稿没有 badge，本组件也不支持——与 `TabBar`（有 `badge`）不同
 - `value`/`defaultValue` + `onChange?({ key })`：受控/非受控选中值，与 `SelectButton`/`TabBar` 同一套约定；
   `onChange` 可选（CONVENTIONS.md §3）——不传时仍可通过 `defaultValue` 切换（非受控），只是调用方收不到通知
 - `orientation`：默认 `horizontal`
@@ -59,9 +59,9 @@ task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，ddds 的"五
   `activeIndex` state + `useEffect` 去追踪两者的偏离——`tabbableIndex` 直接从当前选中值算出即可，
   实现上比 `TabBar` 更简单。
 
-## 决策：横向选中态下划线——absolute 定位而不是 ddds 的负 margin 重叠
+## 决策：横向选中态下划线——absolute 定位而不是负 margin 重叠
 
-ddds `选项卡.tsx` 第 37-61 行用 `marginBottom: -1` 把 1px 绿色下划线叠在容器 0.5px 分隔线上。本组件
+常见做法是用 `marginBottom: -1` 把 1px 绿色下划线叠在容器 0.5px 分隔线上（设计稿的效果就是两条线重叠）。本组件
 改用 `position: absolute` + `bottom: 0`：Track B 之前，触控热区扩展是靠"padding + 负 margin"撑大
 按钮自身的 padding box，下划线的 `bottom` 需要额外补偿这层扩展量；Track B 改用纯 CSS 的
 `hit-area-min-y` 工具类（见下一条决策）后，热区扩展完全靠一个不参与布局的 `::before` 伪元素叠加，
@@ -70,30 +70,28 @@ ddds `选项卡.tsx` 第 37-61 行用 `marginBottom: -1` 把 1px 绿色下划线
 
 ## 决策：触控热区——只纵向扩展，不横向扩展（task-12-rulings.md 裁决 4；Track B 改为纯 CSS 机制）
 
-横向 tab 内容高度 42px（`paddingTop 12 + 文字行高 16 + paddingBottom 14`，ddds 选项卡.tsx 第
-32/42/50-51 行）不足 44px 触控最小值。用 `packages/ui/src/styles.css` 的 `hit-area-min-y` 工具类
+横向 tab 内容高度 42px（`paddingTop 12 + 文字行高 16 + paddingBottom 14`，设计取值）不足 44px 触控最小值。用 `packages/ui/src/styles.css` 的 `hit-area-min-y` 工具类
 （CONVENTIONS.md §8）——一个纵向对称扩展、横向保持 100%（按钮自身宽度）不变的透明 `::before`，
 `max(100%, var(--size-touch-min))`——**不**横向扩展：横向 tab 彼此贴边等分列宽，扩横向会跟相邻
-tab 的热区重叠——"贴边"本身就是等分列的预期效果，不是"没扩到"的缺口。竖向分类行高 48px（选项卡.tsx
-第 177 行）已经 ≥44px，同一个工具类在这里是 `max()` 天然的 no-op；两种朝向统一套用 `hit-area-min-y`
+tab 的热区重叠——"贴边"本身就是等分列的预期效果，不是"没扩到"的缺口。竖向分类行高 48px（设计取值）已经 ≥44px，同一个工具类在这里是 `max()` 天然的 no-op；两种朝向统一套用 `hit-area-min-y`
 （不像旧的 `touchTargetExpansion(HORIZONTAL_CONTENT_HEIGHT_PX)`，需要在 JS 里手动拼出"42px 内容
 高度"这个字面量，也需要按朝向分支判断要不要调用）。
 
 ## 决策：二列布局左右留白复用预登记组件值，三/四列不设内边距
 
-ddds 二列布局左右各留白 60px（选项卡.tsx 第 122-123 行），三列及以上不设内边距——这个值在阶段 2
+设计稿二列布局左右各留白 60px，三列及以上不设内边距——这个值在阶段 2
 任务 5 就已经按普查证据预登记为 `tab.padding-x-two-col`，本任务落地时按弃用流程改名
 `tabs.padding-x-two-col`（组名与组件目录 kebab 名一致，task-12-rulings.md 裁决 1），取值原样保留；旧名留下的弃用别名
 `tab.padding-x-two-col` 没有任何引用，2026-10-09 已删除。
-`items.length === 2` 时应用这个内边距，3/4 时不应用，直接对应 ddds 的列数表格。
+`items.length === 2` 时应用这个内边距，3/4 时不应用，直接对应设计稿的列数表格。
 
 ## 决策：竖向模式的新组件值——rail 宽度、行高、未选中背景
 
-ddds 竖向模式左侧栏固定 124px 宽（选项卡.tsx 第 169 行）、每项行高 48px（第 177 行）、未选中背景
-`#F3F3F3`（第 6/181 行）。三个值都不在共享的尺寸/颜色阶梯里（尺寸阶梯到 44 后跳到 72；`#F3F3F3`
+设计稿竖向模式左侧栏固定 124px 宽、每项行高 48px、未选中背景
+`#F3F3F3`。三个值都不在共享的尺寸/颜色阶梯里（尺寸阶梯到 44 后跳到 72；`#F3F3F3`
 不精确匹配任何中性色阶，最接近的 `neutral.50` 是 `#F5F5F5`），按规则登记为新的组件值
 `tabs.vertical-rail-width`/`tabs.vertical-row-height`/`tabs.vertical-inactive-bg`。选中态背景
-复用既有语义色 `color.bg.card`（与 ddds 的 `light.white` 同值），不重复登记。
+复用既有语义色 `color.bg.card`（与设计稿的 `light.white` 同值），不重复登记。
 
 ## 示例
 
@@ -129,7 +127,7 @@ import { Tabs } from '@ddmc-ds/ui'
   （如果需要"只浏览、不跳转"的语义，那是 `TabBar` 的场景）
 - 给 `items` 传 `content` 字段指望组件帮忙渲染面板：`Tabs` 只渲染标签条，面板内容由调用方自己组合
 - 用 `Tabs` 替代应用主框架的底部 Tab 导航（`TabBar` 有专属组件，手动激活语义也不同）
-- 5 个及以上横向 tab 仍然强行使用：超出本任务范围（ddds 的"五列"/"滚动"未搬运）
+- 5 个及以上横向 tab 仍然强行使用：超出本任务范围（设计稿的"五列"/"滚动"未搬运）
 
 ## 可替代组件
 

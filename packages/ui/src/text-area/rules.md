@@ -1,6 +1,6 @@
 # 多行输入（TextArea）使用规则
 
-> ddds 没有现成的 TextArea 组件（CLAUDE.md 组件索引里没有这一项）。视觉参考 Figma「备注」屏
+> 设计稿没有现成的 TextArea 组件。视觉参考 Figma「备注」屏
 > （UI-Kits 文件 `AJikPirZmrpaP59L6Gqhnn`，node `25720:189511`「右侧操作/国际版」容器与
 > `25720:189513`/`25720:189514` 字数统计文字节点，几何来自
 > `.superpowers/material/2026-09-23-figma-dumps/fig.xml` 的 `get_metadata` 结构性导出——只有
@@ -35,23 +35,21 @@ Figma「备注」屏输入框节点 `25720:189511`（354×80，占位文字容�
 - 容器高度 80px 不在通用尺寸阶梯（0-72px）范围内，登记为组件值 `text-area.min-height`
   （`packages/tokens/src/component/text-area.json`）
 
-**背景色/圆角有 ddds 依据（不是 Figma；来自 `Dialog` 输入类结构切换前的实现）**：`get_metadata`
+**背景色/圆角有设计依据（不是「备注」屏；来自「弹窗」的输入类结构）**：`get_metadata`
 （fig.xml 的导出方式）确实只给位置/尺寸，不含填充/描边/圆角（工具能力边界，见 `Input` rules.md
 同一段说明）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录，本任务也
-验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。但 ddds
-`~/App/ddds/src/components/弹窗/弹窗.tsx:212-214` 的输入类结构包裹层写了
-`backgroundColor: dark.black4`（第 212 行）+ `borderRadius: 6`（第 213 行）：`dark.black4`
-（`~/App/ddds/src/tokens/colors.ts:24`）是 `#F5F5F5`，精确等于本仓库 `color.bg.page`（血缘见
-`packages/tokens/src/primitive/color.json:4-13`，`$description` 写明"旧仓库 dark.black4
-(#F5F5F5)"）；`borderRadius: 6` 精确等于 `rounded-6`。沿用 `Input`（`type="text"`）同款处理：
-`bg-page`+`rounded-6`，是 ddds 这处输入类结构本身的取值，不是没有依据的临时样式（下内边距的对称
+验证过 Figma 桌面应用连接不可用（"active tab 不是设计文件"）。但「弹窗」设计稿（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）
+的输入类结构包裹层是色板 `dark.black4` 底 + 圆角 6：`dark.black4` 是 `#F5F5F5`，
+精确等于本仓库 `color.bg.page`（见 `packages/tokens/src/primitive/color.json` 里 `color.neutral.50`
+的说明「色板 dark.black4 (#F5F5F5)」）；圆角 6 精确等于 `rounded-6`。沿用 `Input`（`type="text"`）同款处理：
+`bg-page`+`rounded-6`，是「弹窗」输入类结构本身的取值，不是没有依据的临时样式（下内边距的对称
 假设见上方，是另一件独立的事，不受这次修正影响）。
 
 ## 决策：清除按钮位置（右上角）
 
 `Input` 单行场景下清除按钮天然贴右侧垂直居中；`TextArea` 多行没有这个基准位置，且右下角已经被字数
 统计占用，因此固定在**右上角**（`absolute right-0 top-0`，与容器 9px 内边距对齐，不额外偏移）——
-没有 ddds/Figma 证据支撑这个具体位置（ddds 没有对应组件，Figma「备注」屏的 Trash can 图标是删除
+没有 Figma 证据支撑这个具体位置（设计稿没有对应组件，Figma「备注」屏的 Trash can 图标是删除
 "送达时间"这个建议标签、不是清空整个输入框，语义不同，见下方「决策：备注屏的 Trash can 不是这个
 清除按钮的证据」），是本组件按通用输入框惯例（清除按钮贴靠文字容器一角）做出的实现决策。为避免
 遮挡长文本，`textarea` 在清除按钮出现时额外获得 `paddingRight: size.24`，让文字换行时不会跑到
@@ -76,7 +74,7 @@ Trash can 节点搬运视觉。
 ## 决策：字数统计
 
 - 样式：`type-standard-12`（12px/14px/regular）+ `text-tertiary`，与本仓库"次要说明文字"的既有
-  用法一致（如 `select-button/SelectButton.tsx` 的 `subtitle`）；ddds/Figma 都没有这个文字样式的
+  用法一致（如 `select-button/SelectButton.tsx` 的 `subtitle`）；Figma 没有这个文字样式的
   颜色依据（`get_metadata` 不含颜色），选用现有语义值而不是新增组件值。
 - 位置：右下角（`self-end`），与 Figma 节点 `25720:189513` 的水平右对齐（`x=301,w=35` 贴右边缘）
   一致；垂直位置因为改用 flex 布局（textarea 用 `flex-1` 撑满剩余高度，统计行紧跟其后）而不是

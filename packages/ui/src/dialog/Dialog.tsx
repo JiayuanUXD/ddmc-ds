@@ -1,4 +1,4 @@
-// 视觉源：~/App/ddds/src/components/弹窗/弹窗.tsx（Figma node 3873:17915）。
+// 视觉源：Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915。
 //
 // antd-vs-自研：antd-mobile 的 Dialog（内部是 CenterPopup + Mask）完全没有暴露 aria-modal、
 // aria-labelledby/aria-describedby、焦点移入/陷阱/归还、Escape 关闭的任何 props 或扩展点
@@ -9,12 +9,12 @@
 // 总体架构方案 §5.3 退出条件描述的"需要大面积覆盖内部结构"，因此改为自研，对外接口保持声明式
 // visible+onClose（与 Sheet/Toast 一致）。退一步走更薄的 CenterPopup+Mask 原语自己拼装也一样：
 // 同样的 a11y/焦点缺口在这一层依然成立，还会额外引入 CenterPopup 自带的 useSpring 入场/退场动效
-// （ddds 弹窗没有任何动效，本组件也没有）。详细证据、以及为什么 data-ddmc-component 观测标记不算
+// （设计稿弹窗没有任何动效，本组件也没有）。详细证据、以及为什么 data-ddmc-component 观测标记不算
 // 这里的理由之一（fix round 1，P3-R18 更正），见 rules.md「决策：自研而不是封装 antd-mobile」与
 // task-10-report.md。
 //
 // antd 的 Action 模型也不支持三种 tone：dialog-action-button.js 第 18 行硬编码
-// `color: action.danger ? 'danger' : 'primary'`，非 danger 的按钮永远是绿色，没有 ddds 的
+// `color: action.danger ? 'danger' : 'primary'`，非 danger 的按钮永远是绿色，没有设计稿的
 // secondary（黑色）tone 的公开入口——这一点单独看还能靠 NativeProps 加 className 覆盖，但连同上面
 // 的 a11y/焦点缺口一起，足以确认这个组件应该自研。
 import type { CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
@@ -47,7 +47,7 @@ export interface DialogProps {
   /** 正文 */
   description?: string
   /**
-   * 操作按钮。渲染规则（ddds 弹窗/rules.md「actions 布局」）：
+   * 操作按钮。渲染规则（设计稿「actions 布局」）：
    *   1 个 → 全宽居中；2 个 + !stackActions → 左右平分（竖分割线）；
    *   2 个 + stackActions → 垂直堆叠；3 个以上 → 垂直堆叠
    */
@@ -71,9 +71,9 @@ interface ToneStyle {
   font: string
 }
 
-// primary/danger 用 dialog.button-text-strong（字重·半粗 600，对应 ddds 弹窗.tsx 第 19/21 行
-// accentGreen.primary/accentRed.primary 的 fontWeight:600）；secondary 用 dialog.button-text
-// （字重·常规 400，对应第 20 行 dark.black90 的 fontWeight:400）。颜色分别复用与 ddds 数值精确相等
+// primary/danger 用 dialog.button-text-strong（字重·半粗 600，对应设计稿
+// accentGreen.primary/accentRed.primary 两种按钮，Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）；secondary 用 dialog.button-text
+// （字重·常规 400，dark.black90）。颜色分别复用与设计稿数值精确相等
 // 的语义值：accentGreen.primary(#00B740)=color.brand.default，dark.black90(#1A1A1A)=
 // color.text.primary，accentRed.primary(#FF3133)=color.status.error（详细对照见 rules.md）。
 const TONE_STYLE: Record<DialogActionTone, ToneStyle> = {
@@ -96,8 +96,8 @@ function ActionButton({ action, onSelect, fill }: { action: DialogAction; onSele
     paddingBottom: vars.space['12'],
     paddingLeft: vars.space['24'],
     paddingRight: vars.space['24'],
-    // ddds 每个按钮都有一条自己的顶部分隔线（弹窗.tsx 第 44 行 borderTop: DIVIDER，无论按钮在
-    // 哪种布局的哪个位置），border-t 只给出默认宽度，这里覆盖成 ddds 的 0.5px 描边。
+    // 设计稿每个按钮都有一条自己的顶部分隔线（无论按钮在
+    // 哪种布局的哪个位置），border-t 只给出默认宽度，这里覆盖成设计稿的 0.5px 描边。
     borderTopWidth: vars.size['0-5'],
     font: style.font,
   }
@@ -116,8 +116,8 @@ function ActionButton({ action, onSelect, fill }: { action: DialogAction; onSele
  * 自研弹窗（对外接口与 antd 封装组件一致：声明式 `visible`+`onClose`，挂载到设备容器）。
  *
  * 遮罩行为决策（task-10-rulings.md 裁决 3）：没有自定义内容（`children`，即非输入类结构）时点击
- * 遮罩触发 `onClose`——ddds 弹窗/rules.md 的反馈类、确认类示例都传了 `onMaskClick`；有自定义内容
- * （输入类结构）时点击遮罩不触发，保护用户已输入但未提交的内容——ddds 弹窗/rules.md 的输入类示例
+ * 遮罩触发 `onClose`——反馈类、确认类的用法示例都允许点遮罩关闭；有自定义内容
+ * （输入类结构）时点击遮罩不触发，保护用户已输入但未提交的内容——输入类的用法示例
  * 恰好是唯一没有传 `onMaskClick` 的例子。详细取舍见 rules.md「决策：遮罩点击行为」。
  *
  * 焦点管理（task-10-rulings.md 裁决 3）：打开时，有自定义内容（`children`，即输入类结构）且内容里
@@ -142,8 +142,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   // useOverlayFocus 的 getInitialFocus。
   const hasCustomContent = children != null
 
-  // 锁定页面滚动：真实页面（没有 DeviceProvider 包裹）里锁 document.body，与 ddds 弹窗.tsx 第
-  // 76-81 行行为一致；额外请求设备容器的滚动锁定信号（Track C）——预览/测试的"手机框"内，
+  // 锁定页面滚动：真实页面（没有 DeviceProvider 包裹）里锁 document.body；额外请求设备容器的滚动锁定信号（Track C）——预览/测试的"手机框"内，
   // `document.body` 之外还有页面模板自己的 `.overflow-y-auto` 内容区是一个独立滚动上下文，body 锁
   // 不到它，`useDeviceScrollLock` 让消费这个信号的模板自己决定怎么把 overflow 切成 hidden（见
   // device/DeviceProvider.tsx、templates/secondary/index.tsx）。两者同时生效，互不冲突。
@@ -209,7 +208,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
 
   if (!visible) return null
 
-  // !!title（而不是 title != null）：与 ddds 弹窗.tsx 第 93 行 hasTitle = !!title 一致，空字符串
+  // !!title（而不是 title != null）：空标题与没有标题同样处理，空字符串
   // 也当作"没有标题"处理（避免渲染一个空的、却仍然占用 aria-labelledby 的标题行）。
   const hasTitle = !!title
   const useHorizontal = actions.length === 2 && !stackActions
@@ -226,7 +225,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
         <div className="flex w-full overflow-hidden">
           <ActionButton action={left} onSelect={onSelect} fill={false} />
           {/* 竖分割线：高度即 dialog.action-row-height，两侧按钮靠 flex 默认 align-items:stretch
-           * 拉伸到同样高度（ddds 弹窗.tsx 第 107/115 行 alignSelf:'stretch'），不是按钮 padding
+           * 拉伸到同样高度，不是按钮 padding
            * 撑出来的，见 dialog.json 里 action-row-height 的说明。 */}
           <div aria-hidden className="flex items-center justify-center border-t border-subtle" style={{ width: vars.size['1'], borderTopWidth: vars.size['0-5'] }}>
             <div style={{ width: vars.size['1'], height: vars.dialog.actionRowHeight, backgroundColor: vars.color.border.subtle }} />

@@ -8,7 +8,7 @@
 
 - 需要展示商品图片+价格+加购 → 用 `商品卡片`（尚未迁移）
 - 页面级主操作 → 用 `Button`
-- 购物车/结算页底部的满减活动提示条 → 对应 ddds「活动条」，本阶段未迁移（见下方决策）
+- 购物车/结算页底部的满减活动提示条 → 对应设计稿「活动条」，本阶段未迁移（见下方决策）
 
 ## 变体选择
 
@@ -50,23 +50,22 @@
 移除）；两个组件均已在 Task 7 落地，这里补齐：
 
 - **`trailing="switch"`**：内部用 `<Switch size="medium" checked={switchChecked}
-  onChange={onSwitchChange} aria-label={title} />`。ddds `Cell.tsx:67-73` 的「开关」分支固定用
-  「中」尺寸（`<开关 尺寸="中" active={开关Active} onChange={on开关Change} />`），无障碍名称取整行
+  onChange={onSwitchChange} aria-label={title} />`。设计稿的「开关」分支固定用
+  「中」尺寸，无障碍名称取整行
   标题（裁决 2「an accessible name taken from the row title」）——开关本身不带文字，脱离行标题就
   没有名称。
 - **`trailing="select-button"`**：内部用 `<SelectButtonOption state={radioState} type={radioTheme}
   onPress={onRadioPress} aria-label={title} />`，复用 `select-button/SelectButtonOption.tsx` 这个
-  "预留给 Cell 的原子"（其 rules.md「组 API 决策」早就点名 Cell 是它的第一个真实消费方）。ddds
-  `Cell.tsx:74-80` 的「单选按钮」分支：`<选择按钮 状态={单选状态} 类型={单选类型} />`，默认值分别是
-  `Cell.tsx:53` 的「未选中」（`radioState` 默认 `unselected`）与 `Cell.tsx:54` 的「默认」
+  "预留给 Cell 的原子"（其 rules.md「组 API 决策」早就点名 Cell 是它的第一个真实消费方）。设计稿
+  的「单选按钮」分支，默认值分别是「未选中」（`radioState` 默认 `unselected`）与「默认」
   （`radioTheme` 默认 `default`）。无障碍名称同样取整行标题；`SelectButtonOption` 因此新增了一个
   可选的 `aria-label` prop（原来没有，因为在这之前没有真实消费方，见其 rules.md）。
-- ddds 源码里这两个分支各自在外面包一层 `<div onClick={e => e.stopPropagation()}>` 防止事件冒泡到
+- 常见做法是给这两个分支各自包一层阻止冒泡的容器（`onClick={e => e.stopPropagation()}`），防止事件冒泡到
   整行的 `onClick`；新结构不需要这个技巧——`switch`/`select-button` 类型下整行永远不接 `onClick`，
   没有可以冒泡到的目标，因此不复刻这层 `stopPropagation` div。
-- ddds `GroupedRow` 同一份源码里的「活动条」（购物车/结算页满减提示条）视觉结构与 `GroupedRow`
+- 设计稿同一组件里的「活动条」（购物车/结算页满减提示条）视觉结构与 `GroupedRow`
   差异较大，且阶段 1 的促销栏/服务栏/优惠活动楼层（Task 8+）经核实并不直接复用它，仍然不在本次
-  迁移范围内（与开关/单选按钮两种右侧类型无关，是完全不同的 ddds 导出）；后续如果有页面需要，
+  迁移范围内（与开关/单选按钮两种右侧类型无关，是完全不同的设计导出）；后续如果有页面需要，
   再单独评估。
 
 ## 决策：`switch`/`select-button` 整行包一层 `<label>`（Track B：final-review.md PARK-4）
@@ -158,12 +157,12 @@ import { Cell } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1（`GroupedRow` 的 `default`/`button`/`avatar` 三种既有
+视觉尚未与设计稿逐项核对：本组件源自阶段 1（`GroupedRow` 的 `default`/`button`/`avatar` 三种既有
 形态），阶段 1 没有产出逐项对照表这类记录（`docs/superpowers/reports/2026-09-25-phase1-acceptance.md`
-只记录验收命令输出与代为决定清单，不含属性级 ddds 对照），按 task-14-rulings.md 裁决 5「absence of
+只记录验收命令输出与代为决定清单，不含属性级对照），按 task-14-rulings.md 裁决 5「absence of
 evidence means draft」保持 draft。本次任务新增的部分已有对照证据：交互结构重做（P1-R11/裁决 1）与
-新增的 `switch`/`select-button` 两种右侧类型均引用了 ddds 具体行号（见上面两节「决策」），并补齐了
+新增的 `switch`/`select-button` 两种右侧类型均有对应的设计取值（见上面两节「决策」），并补齐了
 浏览器交互/键盘测试（`test/browser/components.test.tsx` 的「Cell 交互」「Cell trailing=…」两个
 describe 块）。**升级为 stable 需要**：为 `default`/`button`/`avatar` 三种既有形态（含头像占位色、
-分割线、间距、字号字重等属性）补一份完整的 ddds vs 新实现属性级对照表，格式同
-`component-standard.md` 规则 5（属性 → ddds 取值/行号 → 新变量 → 解析值 → 是否吻合）。
+分割线、间距、字号字重等属性）补一份完整的设计稿 vs 本实现属性级对照表，格式同
+`component-standard.md` 规则 5（属性 → 设计取值/Figma 节点 → 新变量 → 解析值 → 是否吻合）。

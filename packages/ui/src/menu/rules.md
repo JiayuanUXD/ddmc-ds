@@ -1,6 +1,6 @@
 # 菜单（Menu）使用规则
 
-> ddds 参考：`~/App/ddds/src/components/Menu/`（Figma node `10479:16891`）。自研组件——Menu 从未
+> 设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891。自研组件——Menu 从未
 > 出现在总体架构方案 §5.3 的 antd-mobile 封装候选名单里，也没有被任何任务简报指定 `base`，从一开始
 > 就按自研组件设计（不是"评估后放弃 antd"，是"从来没打算用 antd"）。
 
@@ -73,42 +73,42 @@ Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠�
 
 ## 决策：三角技法——clip-path 三角形，不用 CSS 边框技巧
 
-ddds Menu.tsx 第 20-24 行用经典的 CSS 边框技巧画三角（`borderLeft`/`borderRight` 各
+常见实现用经典的 CSS 边框技巧画三角（`borderLeft`/`borderRight` 各
 `7px solid transparent`、`borderBottom` `6px solid` 背景色），这是一种把边框宽度当三角形边长
 使用的写死数值技巧，不是设计变量能直接表达的属性。task-10-rulings.md 裁决 5 明确不允许这种写法。
 
 本组件改用 `clip-path: polygon(50% 0%, 0% 100%, 100% 100%)` 裁出一个真正的三角形，宽高各自登记
-为组件值：`menu.arrow-width`(14px，对应 ddds 两侧透明边框之和 7+7)、`menu.arrow-height`(6px，
-对应 ddds 的 `borderBottom` 高度)。两种技法在这个宽高比下视觉等效，但 `clip-path` 的尺寸是两个
+为组件值：`menu.arrow-width`(14px，即两侧各 7)、`menu.arrow-height`(6px，
+即三角高度)。两种技法在这个宽高比下视觉等效，但 `clip-path` 的尺寸是两个
 真正的、可以被设计变量表达的 `width`/`height`，不是"用边框宽度伪装三角形边长"。
 
 （另一种常见替代技法是"旋转 45° 的正方形，让一个角伸出来当箭头"——但那种技法天然是等宽等高的
-45° 三角，无法还原 ddds 这种更扁的三角形（14 宽 × 6 高），所以本组件选择 `clip-path` 而不是
+45° 三角，无法还原设计稿这种更扁的三角形（14 宽 × 6 高），所以本组件选择 `clip-path` 而不是
 旋转正方形，见 task-10-rulings.md 裁决 5 给出的两个可选技法。）
 
-## 决策：菜单宽度——自适应+上限，不复制 ddds 写死的 130px 快照
+## 决策：菜单宽度——自适应+上限，不复制 130px 的宽度快照
 
-ddds Menu.tsx 第 12/32 行两处写死 `width: 130`，但同一个组件的 `rules.md`（第 17 行）明确写着
+设计稿示例的菜单宽 130，但设计说明明确写着
 "菜单宽度自适应，最大 315px"——130 是当时示例内容（分享/添加到小组件/规则三项）测出的一个具体
-宽度快照，不是设计约束本身。本组件按 `rules.md` 记录的设计意图实现：不设固定 `width`，只设
+宽度快照，不是设计约束本身。本组件按设计说明记录的设计意图实现：不设固定 `width`，只设
 `max-width`（组件值 `menu.max-width`，315px），菜单实际宽度随 `items` 的内容自适应。
 
 ## 决策：顶部偏移——由 layout.safe-area.top + nav-bar.height 算出，不单独登记组件值（fix round 1，P3-R18）
 
-菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。ddds Menu 组件本身不做绝对定位（Menu/
-rules.md 第 18-19 行"通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现"），没有给出这个偏移量本身
-的具体像素值，但两个加数各自都有 ddds 直接数值，不需要推算：`layout.safe-area.top`（44px，状态栏
-高度）+ 标题栏高度——ddds `标题栏.tsx` 第 4 行的注释直接写着"高度 42px（px-9 + 24px 内容）"，这是
-源码自己声明的值。
+菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。设计稿的 Menu 本身不做绝对定位（设计说明
+"通常配合绝对定位使用...遮罩/关闭逻辑由调用方实现"），没有给出这个偏移量本身
+的具体像素值，但两个加数各自都有直接数值，不需要推算：`layout.safe-area.top`（44px，状态栏
+高度）+ 标题栏高度——「标题栏」（Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）的高度是 42px（上下内边距 9 + 24px 内容），这是
+设计给定的值。
 
 fix round 1 之前，标题栏高度这部分没有对应的组件值，本组件按 `NavBar` 的内部布局公式
 （2×`space.9` + `size.24` = 42px）反推出同一个 42px，再把两个加数相加的结果（86px）另外登记成一个
 新的组件值 `menu.top`，rules.md 当时把这个 86px 描述成"本任务里唯一一个需要推算的取值"——这个描述
-不准确：42px 本身就是 ddds 源码直接声明的值，不是反推出来的，只是当时没有把它登记成组件值，才需要
+不准确：42px 本身就是设计给定的值，不是反推出来的，只是当时没有把它登记成组件值，才需要
 在 Menu 这边绕一圈用内部布局公式重新算一次。
 
 fix round 1（P3-R18）把标题栏高度登记为 `nav-bar.height`（`packages/tokens/src/component/nav-bar.json`，
-引用 `标题栏.tsx` 第 4 行），`menu.top` 随之直接删除（不保留废弃别名——它是本任务内部新增的值，
+出处见其描述），`menu.top` 随之直接删除（不保留废弃别名——它是本任务内部新增的值，
 除了本组件没有其它消费方）。本组件现在用 `calc(var(--layout-safe-area-top) + var(--nav-bar-height))`
 （`Menu.tsx` 里的 `MENU_TOP`）直接算出顶部偏移，86px 这个具体像素值不再出现在任何 JSON 或组件源码
 里；`calc()` 求值结果不变，菜单的实际渲染位置和截图基准都不受影响。

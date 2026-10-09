@@ -63,7 +63,7 @@
 
 ## 决策：按压态视觉本阶段未迁移
 
-ddds 参考实现里，`Primary` 按下时渐变加深、`Secondary` 按下时浅绿底，对应 Figma `状态=Clicked`。这两个按下态的取值在现有设计变量里都没有对应（分别需要一个更深的渐变、一个 9% 透明度的绿色浅底），且任务的测试要求（点击触发 `onPress`、禁用不触发、截图基准）都不依赖按下态视觉。本阶段先不迁移，避免为一个未测试的视觉细节新增多个组件值；如后续页面明确需要，再补充 `button.gradient-pressed` 等组件值。
+设计稿里，`Primary` 按下时渐变加深、`Secondary` 按下时浅绿底，对应 Figma `状态=Clicked`。这两个按下态的取值在现有设计变量里都没有对应（分别需要一个更深的渐变、一个 9% 透明度的绿色浅底），且任务的测试要求（点击触发 `onPress`、禁用不触发、截图基准）都不依赖按下态视觉。本阶段先不迁移，避免为一个未测试的视觉细节新增多个组件值；如后续页面明确需要，再补充 `button.gradient-pressed` 等组件值。
 
 ## 决策：secondary 的 0.5px 描边用内侧阴影画（接手整修 A，改了视觉）
 
@@ -108,13 +108,13 @@ import { Button, Icon } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。交互测试也有缺口：
 `test/browser/components.test.tsx` 的「Button 交互」只测了点击（含 disabled 不触发），没有单独的
 Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与 `Pressable` 结构相同但各自独立
 实现），「Pressable 交互」证明了同结构在本测试环境下 Enter/Space 确实生效，但这是旁证，不是
-`Button` 自己的直接测试。**升级为 stable 需要**：(1) 补一份 `Button` vs ddds `按钮.tsx` 的属性级
+`Button` 自己的直接测试。**升级为 stable 需要**：(1) 补一份 `Button` 与设计稿「按钮」（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16216）的属性级
 对照表（四档尺寸的高度/内边距/字号、primary/secondary 两种类型的颜色与描边）；(2) 给
 `Button` 补一条独立的 Enter/Space 键盘测试。
 

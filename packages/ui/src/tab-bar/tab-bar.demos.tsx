@@ -34,8 +34,8 @@ export const demos: Demo[] = [
     render: () => <TabBar items={DEFAULT_ITEMS} defaultValue="mine" onChange={() => {}} />,
   },
   {
-    name: 'ddds-six-tab',
-    label: 'ddds 6-tab 全标签（iconAsset 精确复刻，fix round 1）',
+    name: 'six-tab',
+    label: '6-tab 全标签（iconAsset 精确复刻，fix round 1）',
     render: () => (
       <TabBar
         items={[
@@ -52,8 +52,8 @@ export const demos: Demo[] = [
     ),
   },
   {
-    name: 'ddds-with-ai-slot',
-    label: 'ddds 5-tab 含 AI 广告位（fix round 1）',
+    name: 'with-ai-slot',
+    label: '5-tab 含 AI 广告位（fix round 1）',
     render: () => (
       <TabBar
         items={[

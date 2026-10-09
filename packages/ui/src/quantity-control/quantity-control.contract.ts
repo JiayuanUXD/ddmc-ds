@@ -24,15 +24,15 @@ export const quantityControlContract = defineContract({
     }),
     min: z.number().optional().meta({
       label: '最小值',
-      description: '默认 1（ddds「购物车最少 1 件」）；到达这个值时减号禁用，不会触发 onChange，也不会变成删除态（ddds 没有实现删除态，见 rules.md）',
+      description: '默认 1（设计说明「购物车最少 1 件」）；到达这个值时减号禁用，不会触发 onChange，也不会变成删除态（设计稿没有删除态，见 rules.md）',
     }),
     max: z.number().optional().meta({
       label: '最大值',
-      description: '默认 999（ddds「数量最多 +999」）；到达这个值时加号变灰禁用，不会触发 onChange',
+      description: '默认 999（设计说明「数量最多 +999」）；到达这个值时加号变灰禁用，不会触发 onChange',
     }),
     step: z.number().optional().meta({
       label: '步长',
-      description: '每次点击加/减号变化的数量，默认 1（ddds 没有长按连加，每次点击仅 ±1，见 rules.md）',
+      description: '每次点击加/减号变化的数量，默认 1（设计上没有长按连加，每次点击仅 ±1，见 rules.md）',
     }),
     itemLabel: z.string().optional().meta({
       label: '条目上下文',

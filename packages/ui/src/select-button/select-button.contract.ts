@@ -47,15 +47,15 @@ export const selectButtonContract = defineContract({
     }),
     defaultValue: z.string().optional().meta({
       label: '默认选中值（非受控）',
-      description: '非受控用法：仅用于首次渲染的初始选中项；不传表示初始未选中（ddds「未选中」状态）；传入 value 后这个字段被忽略',
+      description: '非受控用法：仅用于首次渲染的初始选中项；不传表示初始未选中（Figma「未选中」状态）；传入 value 后这个字段被忽略',
     }),
     type: z.enum(THEMES).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」（旧仓库 选择按钮.tsx 的圆点主题）：default=默认绿色（默认），green-card=绿卡会员金色；整组统一取值，不支持单个选项单独换主题',
+      description: 'Figma variant「类型」（圆点主题）：default=默认绿色（默认），green-card=绿卡会员金色；整组统一取值，不支持单个选项单独换主题',
     }),
     disabled: z.boolean().optional().meta({
       label: '整组禁用',
-      description: '整组禁用：任何选项都不可点击、不触发 onChange；与单个选项自己的 disabled（ddds「不可选」状态，如已售罄规格、不支持的配送时段）相互独立，可以同时成立',
+      description: '整组禁用：任何选项都不可点击、不触发 onChange；与单个选项自己的 disabled（Figma「不可选」状态，如已售罄规格、不支持的配送时段）相互独立，可以同时成立',
     }),
     'aria-label': z.string().meta({
       label: '无障碍名称',

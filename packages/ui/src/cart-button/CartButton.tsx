@@ -35,8 +35,8 @@ interface SizeSpec {
 }
 
 // medium/small 两档按钮（22px/18px）的图标固定用 12px：Icon 组件的尺寸只有 12/16/24/32 四档枚举，
-// ddds 原本这两档分别用 14px/11px（sizeMap.iconPx），都不在这个枚举里；改用最接近的可用尺寸 12px
-// 近似（残留偏差见 rules.md「与 ddds 的差异」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
+// 设计稿这两档的图标分别是 14px/11px，都不在这个枚举里；改用最接近的可用尺寸 12px
+// 近似（残留偏差见 rules.md「与设计稿的差异」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
 const SIZE_SPEC: Record<CartButtonSize, SizeSpec> = {
   large: { sizeVar: vars.cartButton.sizeLarge, iconSize: 16 },
   medium: { sizeVar: vars.cartButton.sizeMedium, iconSize: 12 },
@@ -66,7 +66,7 @@ function ColorFill({ color }: { color: string }) {
 
 /** 背景形状层：`disabled` 时单层灰色填充，与 `state` 无关（CONVENTIONS.md §6，与旧枚举成员
  * `state="disabled"` 视觉一致）；否则默认态是单层 Squircle 实心填充，缺货加购是"外层描边色 + 内层
- * 白色"两层同心 Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟 ddds 的 0.5px
+ * 白色"两层同心 Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟设计稿的 0.5px
  * 描边——Squircle 组件本身不暴露 border/stroke，用两层同色块叠出一个视觉上的圆环。 */
 function CartButtonBackground({ state, disabled }: { state: CartButtonState; disabled: boolean }) {
   if (disabled) {
@@ -94,7 +94,7 @@ function CartButtonBackground({ state, disabled }: { state: CartButtonState; dis
 /**
  * 商品卡片右下角的加购入口，首次加购场景专用（见 rules.md）。内部用 `Pressable`（原生 `<button>`）
  * 承担交互；背景用 `Squircle` 实现连续圆角图形，图标与购物车数量角标都是它的兄弟层（不嵌套在
- * `Squircle` 的裁切范围里），角标可以"跳出"背景边界，与 ddds 一致。
+ * `Squircle` 的裁切范围里），角标可以"跳出"背景边界，与设计稿一致。
  */
 export function CartButton({
   size = 'large',

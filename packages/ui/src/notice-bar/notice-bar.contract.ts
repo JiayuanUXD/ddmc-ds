@@ -17,7 +17,7 @@ export const noticeBarContract = defineContract({
     type: z.enum(TYPES).optional().meta({
       label: '类型',
       description:
-        'ddds NoticeBar「类型」变体的子集（task-9-brief.md 只落地一般/重要/绿卡三种）：general=深色底白字（原「一般」，默认），important=浅黄底警示色字（原「重要」），green-card=浅灰底深字（原「绿卡」）。「红包」「倒计时」两种未落地（需要倒计时实时刷新与专属图片资源，超出本任务静态展示范围，见 rules.md）。' +
+        '设计稿 NoticeBar「类型」变体的子集（task-9-brief.md 只落地一般/重要/绿卡三种）：general=深色底白字（原「一般」，默认），important=浅黄底警示色字（原「重要」），green-card=浅灰底深字（原「绿卡」）。「红包」「倒计时」两种未落地（需要倒计时实时刷新与专属图片资源，超出本任务静态展示范围，见 rules.md）。' +
         'white=白底品牌绿字、r=12、内边距 9、高 34（接手 T12 新增：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「颜色=白色」，提单页帧实例 25720:188906）。' +
         'white-button=白底深灰字、关闭在左、右侧渐变按钮（actionText）、内边距 6/9、高 36（接手 T13 新增：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002）',
     }),

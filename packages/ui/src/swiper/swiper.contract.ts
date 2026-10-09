@@ -28,7 +28,7 @@ export const swiperContract = defineContract({
     }),
     loop: z.boolean().optional().meta({
       label: '是否循环',
-      description: '滑到最后一张后是否可以继续滑回第一张；默认 false（ddds 首页 Banner/商品主图区均为静态单图，未见循环轮播证据，此项为通用能力，默认关闭）',
+      description: '滑到最后一张后是否可以继续滑回第一张；默认 false（首页 Banner/商品主图区均为静态单图，未见循环轮播证据，此项为通用能力，默认关闭）',
     }),
     autoplay: z.boolean().optional().meta({
       label: '是否自动播放',

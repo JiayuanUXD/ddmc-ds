@@ -7,7 +7,7 @@ import { WELFARE_LAYERS, WELFARE_STAMP_TOP_PERCENT } from './assets/layers.js'
 import { locationBarMeta } from './location-bar.meta.js'
 
 export interface LocationBarProps {
-  /** 收货地址文案。必填——Track C（fix-wave.md）之前有一个 ddds 示例默认值，调用方忘记传时会
+  /** 收货地址文案。必填——Track C（fix-wave.md）之前有一个示例默认值，调用方忘记传时会
    * 静默展示一个看起来真实的地址，掩盖"这里少传了数据"这个问题（见 rules.md「决策：移除
    * address/site 的默认值」） */
   address: string
@@ -37,18 +37,18 @@ const markers = componentMarkers(locationBarMeta)
 // 24 抓到，见 task-11-report.md；`hit-area-min-y` 用不参与布局的 `::before` 伪元素叠加，天然不受
 // 这个问题影响）。横向不额外扩展：地址区域 `flex-1` 占满剩余空间，本身已经远宽于 44px。
 //
-// 消息图标本身是 24×24（定位.tsx 第 101 行），四边对称扩展（`hit-area-min`）——右侧是组件外缘，
+// 消息图标本身是 24×24（设计取值），四边对称扩展（`hit-area-min`）——右侧是组件外缘，
 // 左侧离福利中心装饰图形还有 space.12 的间距，扩展量（10px）小于这个间距，不会侵入福利中心的可见
 // 范围，也不存在"相邻可交互目标重叠"的问题（福利中心本身不是可交互目标）。
 
 /**
  * 首页顶部地址栏：收货地址 + 站点名称 + 消息入口，叠在首页头图（绿色/深色背景）上，文字/图标固定
- * 反白（`text-inverse`/`icon-inverse`）。对应 ddds `src/components/定位`，不是楼层「定位栏」
- * （`src/blocks/定位栏`，那是页面楼层，包一层业务逻辑）——task-11-rulings.md 裁决 3。
+ * 反白（`text-inverse`/`icon-inverse`）。对应设计稿组件「定位」（Figma An7YbG0EWIpL2ha3r1Wd0B 22716:7743），不是楼层「定位栏」
+ * （那是页面楼层，包一层业务逻辑）——task-11-rulings.md 裁决 3。
  *
  * 两个可选交互点都用 `OptionalPressable`（task-11-rulings.md 裁决 3）：`onAddressPress` 缺席时
- * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标，与 ddds 一致）视觉不变但不可交互；
- * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形 ddds 本身没有点击回调（`aria-hidden`，
+ * 地址区域（地址文字 + 站点胶囊 + 下拉箭头，是同一个点击目标，与设计稿一致）视觉不变但不可交互；
+ * `onMessagePress` 缺席时消息图标同理。右侧的福利中心装饰图形在设计稿里本身没有点击行为（`aria-hidden`，
  * 见 rules.md「决策：福利中心图形简化」），不是可选交互点，不用 `OptionalPressable`。
  */
 export function LocationBar({
@@ -83,7 +83,7 @@ export function LocationBar({
       </OptionalPressable>
 
       <div className="flex shrink-0 items-center gap-12">
-        {/* fix round 1（P3-R19）：福利中心图形改为 ddds 原始三层资产（outer1 渐变底 → outer2 白色
+        {/* fix round 1（P3-R19）：福利中心图形改为设计稿原始三层资产（outer1 渐变底 → outer2 白色
             遮罩 → inner 蔬果插画），不再是"渐变圆 + Icon(Gift)"的简化占位——见 rules.md「决策：
             福利中心图形」。 */}
         <div aria-hidden className="relative shrink-0" style={{ width: vars.size['24'], height: vars.size['24'] }}>

@@ -17,11 +17,11 @@ export const notificationContract = defineContract({
   props: z.object({
     importance: z.enum(IMPORTANCES).optional().meta({
       label: '重要度',
-      description: 'ddds「重要度」变体：default=白色半透明+模糊（默认，适合叠在图片/渐变背景上），general=浅灰底（适合外部容器已是白色的场景），important=浅红底（警示/错误/重要通知）',
+      description: 'Figma「重要度」变体：default=白色半透明+模糊（默认，适合叠在图片/渐变背景上），general=浅灰底（适合外部容器已是白色的场景），important=浅红底（警示/错误/重要通知）',
     }),
     leading: z.enum(LEADINGS).optional().meta({
       label: '左侧修饰',
-      description: 'ddds「左侧」变体：default=仅文案（默认），icon=图标+文案，tag=pill 标签+文案；三者互斥',
+      description: 'Figma「左侧」变体：default=仅文案（默认），icon=图标+文案，tag=pill 标签+文案；三者互斥',
     }),
     text: z.string().meta({ label: '文案', description: '单行展示，不换行，超出宽度用省略号截断' }),
     iconName: z

@@ -28,12 +28,12 @@ export interface TabBarItemData {
    * 强制，与本仓库其它 item 数据形状一贯的"扁平可选字段"写法一致，见 menu/Menu.tsx 的 menuItemSchema） */
   icon?: IconName
   selectedIcon?: IconName
-  /** 精确复刻 ddds 分层图形（P3-R19，见 rules.md「决策：iconAsset——精确复刻 ddds 图形」）。传入后
-   * 忽略 icon/selectedIcon，改用 ddds 原始资产按选中/未选中状态分层渲染；不传时走 icon/selectedIcon
+  /** 精确复刻设计稿分层图形（P3-R19，见 rules.md「决策：iconAsset——精确复刻设计稿图形」）。传入后
+   * 忽略 icon/selectedIcon，改用设计稿原始资产按选中/未选中状态分层渲染；不传时走 icon/selectedIcon
    * 的通用配色路径（文档化为"generic path"）。 */
   iconAsset?: TabBarIconAssetKey
   badge?: TabBarBadgeData
-  /** 默认标准 tab（图标+文案）。'ai' 对应 ddds 的"AI 广告位"（displayType:'全图片'，见 rules.md
+  /** 默认标准 tab（图标+文案）。'ai' 对应设计稿的"AI 广告位"（displayType:'全图片'，见 rules.md
    * 「决策：AI 广告位」）：38×38 渐变圆 + "Ai✦" 文字，没有 label/badge，无障碍名称改用 aria-label。 */
   variant?: 'ai'
 }
@@ -60,9 +60,9 @@ const markers = componentMarkers(tabBarMeta)
  * ——见 tabs/index.ts 顶部注释同一个理由。 */
 export { wrapIndex } from '../behavior/roving-focus.js'
 
-/** `iconAsset` 精确复刻路径：30×30 容器（`size['30']`），按选中/未选中状态渲染 ddds 原始分层资产
- * （见 rules.md「决策：iconAsset——精确复刻 ddds 图形」）。「吃什么」以外的容器都 `overflow:hidden`
- * （ddds 故意让「吃什么」的 Union 轮廓略微溢出，见 assets/layers.ts 的 `overflowHidden`）。分层渲染
+/** `iconAsset` 精确复刻路径：30×30 容器（`size['30']`），按选中/未选中状态渲染设计稿原始分层资产
+ * （见 rules.md「决策：iconAsset——精确复刻设计稿图形」）。「吃什么」以外的容器都 `overflow:hidden`
+ * （设计稿故意让「吃什么」的 Union 轮廓略微溢出，见 assets/layers.ts 的 `overflowHidden`）。分层渲染
  * 用共享的 `LayeredImage`（Track C：与 LocationBar 的福利中心图形共用同一份实现，不再各自维护一份
  * LayerImg 拷贝，见 `src/layered-image.tsx`）。 */
 function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey; selected: boolean }) {
@@ -83,7 +83,7 @@ function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey;
   )
 }
 
-/** `variant:'ai'` 广告位：38×38 渐变圆铺满容器（非绝对定位，与 ddds `底部导航.tsx:181` 一致），
+/** `variant:'ai'` 广告位：38×38 渐变圆铺满容器（非绝对定位，与设计稿一致），
  * "Ai✦" 文字层叠在上面；同一张图不区分选中态（见 rules.md「决策：AI 广告位」）。 */
 function TabBarAIIcon() {
   return (
@@ -102,7 +102,7 @@ function TabBarAIIcon() {
  *   不调用 `onChange`——Tab 是应用级导航，焦点移动不应该连带触发页面跳转。Enter/Space 由原生
  *   `<button>` 自带行为触发下面的 `onClick={() => commit(index)}`，不需要手动分支处理（与
  *   select-button/SelectButton.tsx 同样的理由）；
- * - 没有 tab panel：不渲染 `aria-controls`（裁决 1 第 8 条，ddds 底部导航切的是整页路由，不是
+ * - 没有 tab panel：不渲染 `aria-controls`（裁决 1 第 8 条，设计稿底部导航切的是整页路由，不是
  *   同页 tabpanel）。
  *
  * `activeIndex`（roving tabindex 的落点）与"当前选中值"是两件事分开维护的状态：选中值变化时
@@ -126,7 +126,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
     if (selectedIndex >= 0) setActiveIndex(selectedIndex)
   }, [selectedIndex])
 
-  // ddds 底部导航.tsx 的 onClick={() => onTabChange(tab)} 无条件调用，即使点的是当前已选中的
+  // 设计稿底部导航点击任一 tab 都无条件触发切换，即使点的是当前已选中的
   // tab（不像 select-button 的 commit 会跳过"点击已选中项"）——保留这个差异，不额外发明去重逻辑。
   function commit(index: number): void {
     const item = items[index]

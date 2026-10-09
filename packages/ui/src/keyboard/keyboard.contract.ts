@@ -1,5 +1,5 @@
-// 视觉源：ddds `src/components/键盘/键盘.tsx`（Figma node `248:72583`）。ddds 没有导出资产文件夹
-// （`assets/`），全部按键/图标都是 ddds 自己手写的内联 SVG/CSS 形状——没有可以按 P3-R19 逐字节搬运
+// 视觉源：Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583。设计稿没有可导出的资产文件，
+// 全部按键/图标都是内联绘制的 SVG/CSS 形状——没有可以按 P3-R19 逐字节搬运
 // 的导出产物，本组件按新约定重绘（字母键用文字，功能键图标复用/新增到共享 Icon 库，禁止内联 SVG，
 // 见 rules.md「决策：功能键图标」）。
 import { z } from 'zod'

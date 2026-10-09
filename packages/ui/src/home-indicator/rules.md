@@ -18,7 +18,7 @@
 
 ## 关键取值说明
 
-容器总高（34px）复用 `layout.safe-area.bottom`（与 ddds 组件高度一致，语义上就是底部安全区）；横条宽度（134px）是本组件专属的结构尺寸，登记为组件值 `home-indicator.bar-width`；横条高度复用已有的 `5`（dimension 阶梯）。
+容器总高（34px）复用 `layout.safe-area.bottom`（与设计稿组件高度一致，Figma An7YbG0EWIpL2ha3r1Wd0B 248:73392，语义上就是底部安全区）；横条宽度（134px）是本组件专属的结构尺寸，登记为组件值 `home-indicator.bar-width`；横条高度复用已有的 `5`（dimension 阶梯）。
 
 ## 示例
 
@@ -42,8 +42,8 @@
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。本组件不含用户可交互元素（仅用于 mockup 展示），
-不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `HomeIndicator` vs ddds 对应 Home
+不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `HomeIndicator` vs 设计稿 Home
 Indicator 视觉（宽度、高度、圆角、深浅两色）的属性级对照表。

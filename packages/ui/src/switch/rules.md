@@ -1,6 +1,6 @@
 # 开关（Switch）使用规则
 
-> ddds Figma node：`3815:17862`
+> 设计参考：Figma An7YbG0EWIpL2ha3r1Wd0B 3815:17862
 
 ## 什么时候用
 
@@ -42,9 +42,9 @@
 
 ## 决策：过渡动效用 `motion.duration.normal`/`motion.easing.standard`
 
-ddds 的 `开关.tsx` 给轨道背景色与滑块位移都写了 `transition: '... 200ms ease'`（第 54、69 行）。
+设计稿的轨道背景色与滑块位移都是 200ms 的 ease 过渡。
 `packages/tokens/src/semantic/motion.json` 里已经预先登记了 `motion.duration.normal`（200ms）——
-它的 `$description` 原文就点名引用了这两行 ddds 代码作为依据，说明这个语义变量本来就是为
+它的 `$description` 原文就把开关的这两处过渡列为依据，说明这个语义变量本来就是为
 `Switch` 预留的；`ease` 对应的具体贝塞尔曲线取 `motion.easing.standard`
 （`cubic-bezier(0.4,0,0.2,1)`，其 `$description` 里"大多数没有明确进入/退出方向的过渡（如颜色、
 宽度变化）"正好描述开关的场景——轨道变色/滑块平移都是原地切换，不是元素从屏幕外进入/退出，不适用
@@ -54,7 +54,7 @@ ddds 的 `开关.tsx` 给轨道背景色与滑块位移都写了 `transition: '.
 
 ## 决策：滑块阴影登记为 `$type: "string"` 的原始 CSS 值，不是结构化 `shadow` 类型
 
-ddds 的滑块阴影是两层叠加（`0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px
+设计稿的滑块阴影是两层叠加（`0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px
 rgba(0,0,0,0.08)`，注释"2dp+24dp"），与 `packages/tokens/src/semantic/shadow.json` 已有的
 `level-1`~`level-4`（都是单层）都不一致，不能用"就近取整"的方式复用（不允许就近取整代替，登记为
 组件值）。没有直接把它写成结构化的 `$type: "shadow"`（DTCG 的 shadow 类型每个 token 只对应一层
@@ -63,7 +63,7 @@ rgba(0,0,0,0.08)`，注释"2dp+24dp"），与 `packages/tokens/src/semantic/shad
 
 ## 决策：轨道/滑块用纯 CSS 圆形，不用 `Squircle`
 
-ddds 的轨道（`borderRadius: 100`）与滑块（`borderRadius: '50%'`）都是真正的胶囊/正圆，没有
+设计稿的轨道（圆角 100）与滑块（圆角 50%）都是真正的胶囊/正圆，没有
 squircle 连续圆角平滑的需求，与 `select-button/rules.md`"决策：圆点视觉用 CSS 圆形 div"同样的
 理由——直接用 Tailwind `rounded-full`，不引入 `Squircle` 的测量/裁切开销。
 

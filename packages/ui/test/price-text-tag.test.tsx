@@ -1,4 +1,4 @@
-// 视觉来源：~/App/ddds/src/components/价格文字标签/（只读）。今日疯抢场景中非标准疯抢价的特殊
+// 视觉来源：Figma An7YbG0EWIpL2ha3r1Wd0B 10145:67460。今日疯抢场景中非标准疯抢价的特殊
 // 价格标签，3 种风格：pinkPrice=粉底价格（可带划线原价）、pinkText=粉底文字、redText=红底文字。
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'

@@ -1,7 +1,6 @@
-// 视觉源：ddds 首页 Banner（~/App/ddds/src/dev/pages/首页.tsx:309-318 的 Banner区块、
-// src/blocks/Banner/index.tsx）与商品主图区（~/App/ddds/src/blocks/商品主图区/index.tsx:30，
+// 视觉源：首页 Banner（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）与商品主图区（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881，
 // packages/blocks/src/product-gallery/rules.md:13）——两处目前都只是静态单图，源码明确写着
-// "其余留待后续阶段实现轮播"，因此 ddds 没有真正的多图轮播/指示点样式可比对（详见 rules.md
+// "其余留待后续阶段实现轮播"，因此没有真正的多图轮播/指示点样式可比对（详见 rules.md
 // 「决策：指示点样式的证据来源」）。
 import type { CSSProperties, ReactNode } from 'react'
 import { Children, forwardRef, useImperativeHandle, useRef, useState } from 'react'

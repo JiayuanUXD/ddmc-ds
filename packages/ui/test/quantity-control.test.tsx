@@ -78,7 +78,7 @@ describe('QuantityControl（SSR 渲染：controlled/uncontrolled 的展示值、
     expect(buttonAttrs(html, '减少')).not.toMatch(/aria-disabled="true"/)
   })
 
-  it('默认 min=1、max=999（ddds「最小值 1」「数量最多 +999」）：中间值时两侧都没有 aria-disabled', () => {
+  it('默认 min=1、max=999（设计说明「最小值 1」「数量最多 +999」）：中间值时两侧都没有 aria-disabled', () => {
     const html = renderToStaticMarkup(<QuantityControl value={500} onChange={() => {}} />)
     expect(buttonAttrs(html, '减少')).not.toMatch(/aria-disabled="true"/)
     expect(buttonAttrs(html, '增加')).not.toMatch(/aria-disabled="true"/)

@@ -1,5 +1,5 @@
-// ddds 没有无限滚动组件可比对，"加载中…"/"没有更多了"两句文案是本任务给定的确定值（task-13-rulings.md
-// 13b 裁决 4），不是从 ddds 量出来的。
+// 没有无限滚动的设计稿可比对，"加载中…"/"没有更多了"两句文案是本任务给定的确定值（task-13-rulings.md
+// 13b 裁决 4），不是从设计稿量出来的。
 import { InfiniteScroll as AntdInfiniteScroll, useConfig } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
 import { Pressable } from '../pressable/Pressable.js'

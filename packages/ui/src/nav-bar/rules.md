@@ -44,14 +44,14 @@
 - **不迁移「图片」标题样式**（用图片替代文字标题，如品牌 Logo 头）：同样不是本阶段商详页需要的场景。
 - **不迁移「小程序」入口按钮**：87×32 的整张图片资源，属于特定业务场景，不在商详纵向切片范围内。
 - **沉浸式的滚动渐变行为放到阶段 4**：`appearance="immersive"` 目前只做静态的透明背景+反白图标；标题栏叠在主图上、随滚动渐变过渡到 `standard` 外观的交互行为按阶段方案 §4.1 放到阶段 4 实现。
-- **不再用自定义像素定位还原图标**：ddds 参考实现里每个图标是手工定位在 24×24 容器内的局部 SVG 切片；新实现统一改用 `<Icon>`（`Left 2`=返回、`Close`=关闭、`Share`=分享、`Cart`=购物车），图标自身已经是居中、自适应尺寸的 24×24 元素，不需要再手工定位。
+- **不再用自定义像素定位还原图标**：设计稿里每个图标是手工定位在 24×24 容器内的局部 SVG 切片；新实现统一改用 `<Icon>`（`Left 2`=返回、`Close`=关闭、`Share`=分享、`Cart`=购物车），图标自身已经是居中、自适应尺寸的 24×24 元素，不需要再手工定位。
 - **左侧/分享/购物车三个图标入口用 `<Pressable>` 包裹**（而不是手写 `<span onClick>`），并各自带 `aria-label`（"返回"/"关闭"/"分享"/"购物车"）：图标本身没有可读文字，`Pressable` 是原生 `<button>`，键盘 Tab 能聚焦、Enter/Space 能触发，`aria-label` 供屏幕阅读器朗读。右侧文案（`rightText`）本身是文字，`Pressable` 不需要再传 `aria-label`。
 
 ## 决策：购物车角标改用 `Badge`（阶段 3 任务 5），视觉有残留偏差
 
-ddds 标题栏（`TitleBar`）的购物车角标是自己手绘的 `CartBadge`（14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边），既不是调用 ddds 徽标组件，视觉上也不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-text`（9px/10px/字重 semibold）。
+设计稿标题栏的购物车角标是单独绘制的（14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边），既不是徽标组件，视觉上也不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-text`（9px/10px/字重 semibold）。
 
-`Badge` 组件落地后，按裁决 1 的规则：ddds 宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={badge.count} />`（`bordered` 保留 ddds 始终描边这一点）。`badge` prop 本身是 Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`），CONVENTIONS.md §7：与 `CartButton`/`AddToCartBar`/`TabBar` 统一，原名 `cartBadge`（number）。
+`Badge` 组件落地后，按裁决 1 的规则：宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={badge.count} />`（`bordered` 保留设计稿始终描边这一点）。`badge` prop 本身是 Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`），CONVENTIONS.md §7：与 `CartButton`/`AddToCartBar`/`TabBar` 统一，原名 `cartBadge`（number）。
 
 **这会让 `NavBar` 的角标基准图产生可见变化**（直径 14px→12px，字重 semibold→medium，字号 9px→10px、行高 10px→12px），已在 task-5-report.md 的基准图变化清单里列出；`nav-bar.badge-text` 随之标记为已弃用，组件代码不再引用它；这个弃用别名 2026-10-09 已从 `packages/tokens/src/component/nav-bar.json` 删除。
 
@@ -99,19 +99,19 @@ import { NavBar } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-两条都不满足：(1) 视觉尚未与 ddds 逐项核对——本组件源自阶段 1，阶段 1 没有产出属性级对照表
+两条都不满足：(1) 视觉尚未与设计稿逐项核对——本组件源自阶段 1，阶段 1 没有产出属性级对照表
 （见 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`）；(2) 交互与键盘测试缺失——
 `test/components.test.tsx` 的「NavBar」只用 `renderToStaticMarkup`（SSR）验证了"有/没有回调时是否
 渲染出 `<button>`"这类静态结构（P1-R11 sweep），从未在真实浏览器里派发点击或键盘事件断言
 `onBack`/`onRightTextPress`/`onCartPress`/`onSharePress` 四个回调真的被调用。按
 task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft；这是本次审计发现的一处
 真实缺口，已记入报告 Concerns，不在本任务范围内补（Task 14 的 brief/rulings 都没有点名 `NavBar`）。
-**升级为 stable 需要**：(1) 补 ddds `标题栏` 属性级对照表；(2) 在
+**升级为 stable 需要**：(1) 补设计稿「标题栏」（Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）属性级对照表；(2) 在
 `test/browser/components.test.tsx` 里给 `NavBar` 补一组真实的点击/键盘浏览器交互测试。
 
 接手 T12：新增可选参数 `titleSize`（`medium` 默认 16/18/500，`large` 18/22/600 = 组件值 `nav-bar.title-large`，Figma `AJikPirZmrpaP59L6Gqhnn`
 提单页标题 `25720:188904`），默认不变；示例 `large-title`，计算样式测试在 `packages/ui/test/browser/components.test.tsx` 末尾
-「NavBar titleSize="large"」。同时把 `nav-bar` 组三条旧描述改成可复核的 ddds `src/components/标题栏/标题栏.tsx:行`（`packages/tokens/test/provenance.test.ts`
+「NavBar titleSize="large"」。同时给 `nav-bar` 组三条旧描述补上可复核的出处（现为 Figma 节点；`packages/tokens/test/provenance.test.ts`
 从本任务起检查 `nav-bar` 组）。提单页帧的标题行高 44（`25720:188900`），本组件保持 42（Q10 取 A，治理项 `rules.navBarHeightConflict`）。
 
 接手 T13：新增可选参数 `showService` 与回调 `onServicePress`（Figma `AJikPirZmrpaP59L6Gqhnn` 订单详情标题栏 `25708:176038` 右侧 `Headphones` 24，`25708:176044`），图标与购物车、分享同样排在右侧区里（gap 18、pad 9），颜色随 `appearance`；没有回调时图标仍画出但不可交互（`OptionalPressable`，元素带 `data-part="service"` 便于定位）。默认不变；示例 `service`，计算样式与可交互形态测试在 `packages/ui/test/browser/components.test.tsx` 末尾「NavBar showService」。同一标题栏右侧的红包（`25708:176045`）本任务没有做：它是帧里可见、没有还原的元素，不属于治理项 `rules.orderPagesStatesSource`（Q7 只管状态与去向），已单列在对照表 §6，交 T16 待设计负责人认可（接手 T14）。

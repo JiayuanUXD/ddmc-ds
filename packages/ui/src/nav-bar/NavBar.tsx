@@ -46,7 +46,7 @@ const markers = componentMarkers(navBarMeta)
  *
  * 本组件的实际高度由 `py-9`（`space.9`，上下各一份）+ 图标 `size.24` 撑出（42px），不是一个显式
  * `height` 样式——组件值 `nav-bar.height`（fix round 1，P3-R18，`packages/tokens/src/component/
- * nav-bar.json`，引用 ddds `标题栏.tsx` 第 4 行）目前只供 `Menu`（菜单顶部偏移）消费，本组件自身
+ * nav-bar.json`，出处见其描述）目前只供 `Menu`（菜单顶部偏移）消费，本组件自身
  * 的布局不引用它，也不需要因为多了这个 token 而改动。以后如果本组件自己也需要引用高度（比如页面
  * 布局要在 NavBar 下方留出确切间距），可以直接复用这个 token，不用另外登记。
  */

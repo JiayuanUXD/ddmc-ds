@@ -11,7 +11,7 @@ function htmlAttrEscape(raw: string): string {
   return raw.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
-// Track C（fix-wave.md）：address/site 从"组件自带 ddds 示例默认值"改为必填 prop——不传时以前会
+// Track C（fix-wave.md）：address/site 从"组件自带示例默认值"改为必填 prop——不传时以前会
 // 静默展示一个看起来真实的地址/站点，掩盖"调用方忘记传数据"这个问题。本文件大多数用例并不关心
 // address/site 具体是什么（测的是消息图标/福利图形/观测标记等其它东西），改用这个共享常量显式传参，
 // 而不是让每条用例各自重复写一遍同一对字面量。
@@ -75,7 +75,7 @@ describe('LocationBar（SSR 渲染：地址/站点必填、可选交互、非交
     expect(html.split('<button').length - 1).toBe(2)
   })
 
-  it('福利中心装饰图形：按 outer1→outer2→inner 顺序渲染 ddds 原始三层资产，不再是 Icon(Gift) 占位（fix round 1，P3-R19）', () => {
+  it('福利中心装饰图形：按 outer1→outer2→inner 顺序渲染设计稿原始三层资产，不再是 Icon(Gift) 占位（fix round 1，P3-R19）', () => {
     const html = renderToStaticMarkup(<LocationBar address={DEFAULT_ADDRESS} site={DEFAULT_SITE} />)
     const [outer1, outer2, inner] = WELFARE_LAYERS
     const outer1Src = htmlAttrEscape(outer1!.src)

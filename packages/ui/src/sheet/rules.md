@@ -1,7 +1,7 @@
 # 半屏面板（Sheet）使用规则
 
-封装 antd-mobile `Popup`（`position="bottom"`）。参考：ddds `src/page-engine/templates/半屏面板.tsx`、
-`src/components/弹窗/`。
+封装 antd-mobile `Popup`（`position="bottom"`）。参考：设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）、
+「弹窗」（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）。
 
 ## 什么时候用
 
@@ -46,7 +46,7 @@
 `Sheet` 固定 `showCloseButton={false}`，改为在头部自己用 `<Pressable aria-label="关闭">` 包一个
 `<Icon name="Close" size={16}>`——`Pressable` 内部是原生 `<button>`，键盘 Tab 能聚焦到、Enter/Space
 能触发 `onClose`，不是手写 `role="button"` 的 span/div。标题栏结构（54px 高、标题居中、关闭图标
-`top:18/right:12`）按 ddds 半屏面板视觉还原。
+`top:18/right:12`）按设计稿半屏面板视觉还原。
 
 ## 决策：关闭按钮触控热区扩到 44px（Track B：CONVENTIONS.md §8，纯 CSS 机制）
 
@@ -134,11 +134,11 @@ function CouponPanel({ open, onClose }: { open: boolean; onClose: () => void }) 
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。交互与键盘测试齐全（`test/browser/overlays.test.tsx`
 的「Sheet（半屏面板）」describe 块，含触控热区测试与 Track C 新增的 Escape/焦点移入/陷阱/归还测试）。
 Track C 曾让 `packages/blocks` 的 3 张 `template-sheet-*` 截图基准多出关闭图标上的 `:focus-visible`
 描边；改为聚焦标题后这 3 张基准已与 Track C 之前逐字节一致。**升级为 stable 需要**：补一份
-`Sheet` vs ddds `src/page-engine/templates/半屏面板.tsx`/`src/components/弹窗/` 的属性级对照表
+`Sheet` vs 设计稿「半屏面板」/「弹窗」的属性级对照表
 （标题行高度、圆角、遮罩颜色、`max85` 高度比例等），格式同 `component-standard.md` 规则 5。

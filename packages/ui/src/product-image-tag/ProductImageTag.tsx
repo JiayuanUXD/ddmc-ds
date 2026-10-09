@@ -7,7 +7,7 @@ import { productImageTagMeta } from './product-image-tag.meta.js'
 export type ProductImageTagTone = 'pink' | 'orange' | 'yellow' | 'green' | 'red' | 'gray'
 
 export interface ProductImageTagProps {
-  /** 色调：pink/orange/yellow/green=纯色底+白字；red/gray=白底+描边+对应色文字，1:1 对应 ddds 的 6 个「类型」 */
+  /** 色调：pink/orange/yellow/green=纯色底+白字；red/gray=白底+描边+对应色文字，1:1 对应设计稿的 6 个「类型」 */
   tone: ProductImageTagTone
   children: ReactNode
   className?: string
@@ -35,7 +35,7 @@ const markers = componentMarkers(productImageTagMeta)
 
 /**
  * 叠加在商品图片上的单个颜色底标签（角标、浮层文字）；见 rules.md 的色调选择规则。组件本身不定位，
- * 调用方需自行用 `className`/`style` 绝对定位到图片上（与 ddds 源码同样的约定，Badge 也是这个模式）。
+ * 调用方需自行用 `className`/`style` 绝对定位到图片上（与设计稿的用法一致，Badge 也是这个模式）。
  */
 export function ProductImageTag({ tone, children, className }: ProductImageTagProps) {
   const spec = TONE_SPEC[tone]

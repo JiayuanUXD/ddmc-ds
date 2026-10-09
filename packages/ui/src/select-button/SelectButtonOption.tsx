@@ -5,7 +5,7 @@ export type SelectButtonOptionState = 'unselected' | 'selected' | 'disabled'
 export type SelectButtonTheme = 'default' | 'green-card'
 
 export interface SelectButtonOptionProps {
-  /** 状态：unselected=未选中（默认）、selected=已选中、disabled=不可选（ddds「不可选」，如已售罄规格） */
+  /** 状态：unselected=未选中（默认）、selected=已选中、disabled=不可选（Figma「不可选」，如已售罄规格） */
   state?: SelectButtonOptionState
   /** 类型：default=默认绿色（默认），green-card=绿卡会员金色 */
   type?: SelectButtonTheme
@@ -37,7 +37,7 @@ const MARK_COLORS: Record<SelectButtonTheme, MarkColors> = {
   'green-card': {
     selectedFill: vars.selectButton.goldFill,
     unselectedFill: vars.selectButton.goldUnselectedFill,
-    // ddds 的 colorMap「绿卡」未选中态描边与选中态填充是同一个变量（GOLD_FILL），见 rules.md
+    // 设计稿「绿卡」未选中态描边与选中态填充是同一个颜色，见 rules.md
     unselectedStroke: vars.selectButton.goldFill,
   },
 }
@@ -46,7 +46,7 @@ const MARK_COLORS: Record<SelectButtonTheme, MarkColors> = {
  * 纯视觉的圆点标记（ring + fill + 选中态对勾），不带任何交互语义（`aria-hidden`，没有 `<button>`
  * 包裹）——`SelectButtonOption`（独立复用的原子）与 `SelectButton`（选项组，见 SelectButton.tsx）
  * 各自套上自己的 `<button role="radio">` 语义来复用同一份视觉，避免嵌套 `<button>`（无效 HTML）。
- * 18×18px 固定尺寸：旧仓库 选择按钮.tsx 的未选中/不可选描边路径（r=8.25, strokeWidth=1.5）与选中
+ * 18×18px 固定尺寸：设计稿未选中/不可选的描边圆（r=8.25，描边 1.5）与选中
  * 态实心填充（r=9）外径都是 18px（8.25+0.75×2=9，直径 18），三态统一用 border-box 圆形 div 复刻，
  * 不用原始 SVG（见 rules.md「决策」）。
  */
@@ -76,7 +76,7 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
         className="relative inline-flex h-18 w-18 shrink-0 items-center justify-center rounded-full"
         style={{ backgroundColor: colors.selectedFill }}
       >
-        {/* 「Checks」是裸对勾图标（P3-R12），几何取自 ddds 选择按钮.tsx 第 46 行的对勾路径，按 12px
+        {/* 「Checks」是裸对勾图标（P3-R12），几何取自设计稿的对勾路径，按 12px
             图标居中于 18px 圆点换算坐标（见 rules.md「决策」），没有任何多余描边 */}
         <Icon name="Checks" size={12} className="icon-inverse" />
       </span>
@@ -99,8 +99,8 @@ export function SelectButtonMark({ state, type }: { state: SelectButtonOptionSta
 }
 
 /**
- * 独立的选择按钮原子：24×24px 命中区域包裹 18px 圆点标记，默认 `role="radio"` + `aria-checked` 语义与
- * 旧仓库 1:1（选择按钮.tsx 第 72-74 行本身就无条件带这两个属性）。第一个真实消费方是 `Cell` 的
+ * 独立的选择按钮原子：24×24px 命中区域包裹 18px 圆点标记，默认 `role="radio"` + `aria-checked` 语义
+ * （单选按钮的标准语义）。第一个真实消费方是 `Cell` 的
  * 「单选按钮」右侧类型（task-14-rulings.md 裁决 2；`cell/rules.md`「Cell 交互结构」），它把整行
  * 标题透传为这里的 `aria-label`——它不参与 `SelectButton`（选项组）内部的每行渲染：组内每一行的
  * 可聚焦元素是整行的 `<button role="radio">`（见 SelectButton.tsx），不能在其中再嵌套这个组件

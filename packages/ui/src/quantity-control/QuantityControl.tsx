@@ -12,11 +12,11 @@ export interface QuantityControlProps {
   value?: number
   /** 默认数量（非受控）：仅用于首次渲染的初始值，默认 1（与 min 的默认值一致） */
   defaultValue?: number
-  /** 最小值，默认 1（ddds 购物车最少 1 件）；到达时减号禁用 */
+  /** 最小值，默认 1（设计说明：购物车最少 1 件）；到达时减号禁用 */
   min?: number
-  /** 最大值，默认 999（ddds「数量最多 +999」）；到达时加号变灰禁用 */
+  /** 最大值，默认 999（设计说明「数量最多 +999」）；到达时加号变灰禁用 */
   max?: number
-  /** 步长，默认 1（ddds 没有长按连加，每次仅 ±1） */
+  /** 步长，默认 1（设计上没有长按连加，每次仅 ±1） */
   step?: number
   /** 数量发生真实变化时触发（到达边界、禁用时不触发） */
   onChange?: (payload: { value: number }) => void
@@ -43,7 +43,7 @@ export function clampQuantity(value: number, min: number, max: number): number {
 /**
  * 购物车内已加购商品的数量调整控件，固定 69×22px（见 rules.md）。减号固定是白底绿描边（用
  * `circle-Minus` 图标自带的圆环代替描边，见 rules.md「决策」），到达 min 时禁用（不是变删除，
- * ddds 本身没有实现删除态，见 rules.md）；加号到达 max 时变灰禁用，图标始终是白色，与 ddds 一致。
+ * 设计稿没有删除态，见 rules.md）；加号到达 max 时变灰禁用，图标始终是白色，与设计稿一致。
  */
 export function QuantityControl({ value, defaultValue, min = 1, max = 999, step = 1, onChange, itemLabel, className }: QuantityControlProps) {
   const [internal, setInternal] = useState(() => clampQuantity(defaultValue ?? min, min, max))

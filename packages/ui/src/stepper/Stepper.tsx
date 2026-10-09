@@ -15,13 +15,13 @@ export interface StepperProps {
   value?: number
   /** 默认数量（非受控）：仅用于首次渲染的初始值，默认取 min（通常是 1） */
   defaultValue?: number
-  /** 最小值，默认 1；到达时减号禁用（ddds「无法减少」状态） */
+  /** 最小值，默认 1；到达时减号禁用（Figma「无法减少」状态） */
   min?: number
-  /** 最大值，默认无上限（ddds 没有内置上限依据）；传入后到达时加号禁用（ddds「无法增加」状态） */
+  /** 最大值，默认无上限（设计上没有上限依据）；传入后到达时加号禁用（Figma「无法增加」状态） */
   max?: number
   /** 步长，默认 1 */
   step?: number
-  /** 禁用：加减都禁用（ddds「无法修改」状态，只读展示），与到达 min/max 的单侧禁用相互独立 */
+  /** 禁用：加减都禁用（Figma「无法修改」状态，只读展示），与到达 min/max 的单侧禁用相互独立 */
   disabled?: boolean
   /** 数量发生真实变化时触发（到达边界、禁用时不触发） */
   onChange?: (payload: { value: number }) => void
@@ -46,7 +46,7 @@ function iconColorClass(disabled: boolean): string {
 /** 到达 min/max 边界时的减/加号改用 `aria-disabled` 而不是原生 `disabled`（fix round，CONVENTIONS.md
  * §4）：原生 `disabled` 会让聚焦在这个按钮上的键盘用户在数量恰好到达边界的那一刻被浏览器强制把焦点
  * 甩到 `document.body`（原生 `<button disabled>` 的标准行为），边界之后又想往回调的话还得重新 Tab
- * 一遍——体验上比"按钮还在原地、只是这次点击不生效"更差。整个控件的 `disabled`（ddds「无法修改」，
+ * 一遍——体验上比"按钮还在原地、只是这次点击不生效"更差。整个控件的 `disabled`（Figma「无法修改」，
  * 只读展示）不属于这个问题：那种场景下两个按钮本来就该整体从 Tab 顺序里消失，因此仍然使用原生
  * `disabled`。`commit()` 内部已经会在钳制后与当前值相同时直接返回、不触发 `onChange`（见
  * `Stepper()`），所以边界态即使仍然可点击/可键盘激活，也不会产生任何可观察的副作用——`aria-disabled`
@@ -109,8 +109,8 @@ function LargeStepper({
   )
 }
 
-/** 小：三格合一分段边框，每格 0.5px 描边，相邻格用 -0.5px 负边距叠合边框避免出现双线（ddds 的
- * `marginRight: -0.5` 技巧）；左右两格各自只圆一侧的角，中间格不圆角。 */
+/** 小：三格合一分段边框，每格 0.5px 描边，相邻格用 -0.5px 负边距叠合边框避免出现双线
+ * （`marginRight: -0.5` 技巧）；左右两格各自只圆一侧的角，中间格不圆角。 */
 function SmallStepper({
   current,
   disabled,
@@ -175,7 +175,7 @@ function SmallStepper({
 
 /**
  * 独立于购物车的通用数量输入：大（自由浮动）/小（分段边框）两型，四态（默认/无法减少/无法增加/
- * 禁用，见 rules.md）。ddds 本身没有内置 value/min/max（由外部状态驱动，见 步进器 rules.md），
+ * 禁用，见 rules.md）。设计稿只给出四种状态，没有内置 value/min/max（见 rules.md），
  * 这里补齐受控/非受控与钳制语义（裁决 3）。
  */
 export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, itemLabel, className }: StepperProps) {

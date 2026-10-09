@@ -20,7 +20,7 @@ export interface BadgeData {
 }
 
 export interface BadgeProps {
-  /** 类型：count=数字（默认）、dot=红点、text=文字（对应 ddds「左下直角」，左下角为直角） */
+  /** 类型：count=数字（默认）、dot=红点、text=文字（对应 Figma 变体「左下直角」，左下角为直角） */
   type?: BadgeType
   /** 尺寸：large=大（默认，搭配 24px 及以上图标）、small=小（搭配 18px 及以下图标） */
   size?: BadgeSize

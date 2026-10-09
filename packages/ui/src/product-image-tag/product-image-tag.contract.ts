@@ -15,7 +15,7 @@ export const productImageTagContract = defineContract({
     tone: z.enum(TONES).meta({
       label: '色调',
       description:
-        '1:1 对应 ddds「商品图标签-单」的 6 个「类型」变体：pink=粉红底（促销/抢购）、orange=橙色底（特色/买过）、yellow=黄色底（活动/奖励）、green=绿色底（自营/新鲜），以上四个是纯色底+白字；red=白底红字、gray=白底灰字，这两个是白底+对应色描边',
+        '1:1 对应设计稿「商品图标签-单」的 6 个「类型」变体：pink=粉红底（促销/抢购）、orange=橙色底（特色/买过）、yellow=黄色底（活动/奖励）、green=绿色底（自营/新鲜），以上四个是纯色底+白字；red=白底红字、gray=白底灰字，这两个是白底+对应色描边',
     }),
     children: z.custom<unknown>().meta({ label: '标签文字' }),
   }),

@@ -30,7 +30,7 @@ function sliceButtonFrom(html: string, openTag: string): string {
   return html.slice(start, end + '</button>'.length)
 }
 
-describe('nextSortOrder（纯函数：ddds 分段筛选器.tsx 第 48-49 行的排序循环）', () => {
+describe('nextSortOrder（纯函数：设计稿的排序循环）', () => {
   it('默认 → 升序', () => {
     expect(nextSortOrder('default')).toBe('ascending')
   })
@@ -106,7 +106,7 @@ describe('SegmentedFilter（SSR 渲染：不是 tablist，每项是真正的 but
     expect(iconCount).toBe(2)
   })
 
-  it('箭头配色：ddds 分段筛选器.tsx 第 67-78 行——未选中或不可排序时两个箭头都是 text-disabled（灰）', () => {
+  it('箭头配色：设计稿——未选中或不可排序时两个箭头都是 text-disabled（灰）', () => {
     const html = renderToStaticMarkup(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={() => {}} />)
     const priceButton = sliceButtonFrom(html, buttonOpenTag(html, '价格'))
     expect(priceButton).not.toContain('icon-brand')

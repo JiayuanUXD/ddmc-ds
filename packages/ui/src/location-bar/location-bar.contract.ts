@@ -7,17 +7,17 @@ export const locationBarContract = defineContract({
   label: '定位',
   layer: 'ui',
   status: 'stable',
-  summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应 ddds src/components/定位，不是楼层「定位栏」）',
+  summary: '首页顶部地址栏：收货地址 + 站点名称，含消息入口（对应设计稿组件「定位」，不是楼层「定位栏」）',
   source: 'packages/ui/src/location-bar',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '22716:7743' },
   props: z.object({
     address: z.string().meta({
       label: '收货地址',
-      description: '必填；单行展示，超出宽度用省略号截断。Track C：移除了 ddds 示例默认值——不传会静默展示一个看起来真实的地址，掩盖调用方忘记传数据的问题',
+      description: '必填；单行展示，超出宽度用省略号截断。Track C：移除了示例默认值——不传会静默展示一个看起来真实的地址，掩盖调用方忘记传数据的问题',
     }),
     site: z.string().meta({
       label: '站点名称',
-      description: '必填，展示在地址右侧的半透明胶囊里。Track C：移除了 ddds 示例默认值，理由同 address',
+      description: '必填，展示在地址右侧的半透明胶囊里。Track C：移除了示例默认值，理由同 address',
     }),
     addressPrefixLabel: z.string().optional().meta({
       label: '地址无障碍前缀',
@@ -37,7 +37,7 @@ export const locationBarContract = defineContract({
     },
   ],
   variants: [
-    { name: 'default', label: '默认（ddds 示例地址/站点）', props: { address: '张建创业工坊', site: '唐镇站' } },
+    { name: 'default', label: '默认（示例地址/站点）', props: { address: '张建创业工坊', site: '唐镇站' } },
     {
       name: 'long-address',
       label: '超长地址（截断）',

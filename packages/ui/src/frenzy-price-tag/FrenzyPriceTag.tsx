@@ -10,16 +10,16 @@ export interface FrenzyPriceTagProps {
   className?: string
 }
 
-// ddds「抢」角标左尖角内缩 5px（clip-path polygon 的第 1/4 个点），复用通用间距阶梯 space.5，
-// 不新增组件值——见 rules.md「ddds 对比」。
+// 「抢」角标左尖角内缩 5px（clip-path polygon 的第 1/4 个点），复用通用间距阶梯 space.5，
+// 不新增组件值——见 rules.md「设计稿对比」。
 const CHEVRON_INSET = spaceToPx('5')
 
 const markers = componentMarkers(frenzyPriceTagMeta)
 
 /**
  * "今日疯抢"场次专属价格标签：左侧 ¥ 价格，右侧渐变红底"抢"角标。角标是 CSS `clip-path` 画出的
- * chevron 造型（左尖角指向价格区），不是 `<Icon>` 图标——ddds 源码本身就是纯 CSS 实现，没有内联
- * SVG 图形，不适用「裸图标族」的图标化改造（见 task-8-rulings.md 裁决 4）。
+ * chevron 造型（左尖角指向价格区），不是 `<Icon>` 图标——设计稿里它本身就是一个裁切出来的色块，没有
+ * 内联 SVG 图形，不适用「裸图标族」的图标化改造（见 task-8-rulings.md 裁决 4）。
  */
 export function FrenzyPriceTag({ price, className }: FrenzyPriceTagProps) {
   const containerStyle: CSSProperties = {

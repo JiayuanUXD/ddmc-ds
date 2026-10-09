@@ -18,7 +18,7 @@
 
 ## 决策：信号/WiFi/电池图标不使用 `<Icon>`
 
-`<Icon>` 组件收录的是应用界面图标，不包含 iOS 系统状态栏这类操作系统级图形（信号格数、WiFi、电池）。这三个图标继续沿用 ddds 参考实现里的内联 SVG，属于「仅用于 mockup」组件模拟系统外观的例外，不违反「图标必须用 `<Icon>` 组件」的规则（该规则针对应用界面图标）。Dynamic Island 胶囊、时间文字字体（`SF Pro Text`，区别于本设计系统的 `font.family.base`）等也是同样性质的系统外观模拟，相关像素值登记在 `packages/tokens/src/component/status-bar.json`。
+`<Icon>` 组件收录的是应用界面图标，不包含 iOS 系统状态栏这类操作系统级图形（信号格数、WiFi、电池）。这三个图标继续沿用设计稿状态栏里的内联 SVG，属于「仅用于 mockup」组件模拟系统外观的例外，不违反「图标必须用 `<Icon>` 组件」的规则（该规则针对应用界面图标）。Dynamic Island 胶囊、时间文字字体（`SF Pro Text`，区别于本设计系统的 `font.family.base`）等也是同样性质的系统外观模拟，相关像素值登记在 `packages/tokens/src/component/status-bar.json`。
 
 ## 示例
 
@@ -41,8 +41,8 @@
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`），按 task-14-rulings.md 裁决 5
 「absence of evidence means draft」保持 draft。本组件不含用户可交互元素（仅用于 mockup 展示），
-不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `StatusBar` vs ddds 对应状态栏
+不适用「交互与键盘测试」这一项。**升级为 stable 需要**：补一份 `StatusBar` vs 设计稿状态栏（Figma An7YbG0EWIpL2ha3r1Wd0B 19359:28308）
 视觉（图标位置、时间文字样式、深浅两色）的属性级对照表。

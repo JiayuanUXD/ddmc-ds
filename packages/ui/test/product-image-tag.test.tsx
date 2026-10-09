@@ -1,4 +1,4 @@
-// 视觉来源：~/App/ddds/src/components/商品图标签-单/（只读）。6 个「类型」变体 1:1 对应 tone。
+// 视觉来源：设计稿组件「商品图标签-单」。6 个「类型」变体 1:1 对应 tone。
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ProductImageTag } from '../src/product-image-tag/ProductImageTag.js'

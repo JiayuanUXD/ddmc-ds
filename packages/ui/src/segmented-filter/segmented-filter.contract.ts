@@ -10,7 +10,7 @@ const segmentedFilterItemSchema = z.object({
   sortable: z.boolean().optional().meta({
     label: '可排序',
     description:
-      'true 时，这一项被选中后再次点击会在 default（默认）→ascending（升序）→descending（降序）→default 之间循环切换，并显示方向箭头（分段筛选器.tsx 第 48-49 行）；不传或 false 时点击只切换选中项，不显示箭头',
+      'true 时，这一项被选中后再次点击会在 default（默认）→ascending（升序）→descending（降序）→default 之间循环切换，并显示方向箭头；不传或 false 时点击只切换选中项，不显示箭头',
   }),
 })
 
@@ -46,7 +46,7 @@ export const segmentedFilterContract = defineContract({
       name: 'onChange',
       label: '切换回调',
       description:
-        '点击某一项触发：不是当前选中项时，切到它并把排序状态复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→default 之间循环（分段筛选器.tsx 第 42-51 行）；是当前选中项但不 sortable 时不触发。可选，不传时仍可通过 defaultValue 切换（非受控）',
+        '点击某一项触发：不是当前选中项时，切到它并把排序状态复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→default 之间循环；是当前选中项但不 sortable 时不触发。可选，不传时仍可通过 defaultValue 切换（非受控）',
       payload: segmentedFilterValueSchema,
     },
   ],

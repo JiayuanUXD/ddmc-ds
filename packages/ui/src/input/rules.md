@@ -1,8 +1,7 @@
 # 输入框（Input）使用规则
 
-> ddds 没有现成的 Input 组件（CLAUDE.md 组件索引里没有这一项），本组件的视觉是"参考"而不是"搬运"：
-> `type="search"` 参考 ddds `搜索栏`（`~/App/ddds/src/components/搜索栏/搜索栏.tsx`，Figma 参考实例
-> `25699:17908`）的白色圆角输入区；`type="text"`（默认）参考 Figma「备注」屏
+> 设计稿没有现成的 Input 组件，本组件的视觉是"参考"而不是"搬运"：
+> `type="search"` 参考「搜索栏」（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）的白色圆角输入区；`type="text"`（默认）参考 Figma「备注」屏
 > （UI-Kits 文件 `AJikPirZmrpaP59L6Gqhnn`，node `25720:189503`／`25720:189511`，几何来自
 > `.superpowers/material/2026-09-23-figma-dumps/fig.xml` 的 `get_metadata` 结构性导出，
 > 不含颜色/字体——只对内边距等布局数值有约束力，见下方「决策」）。详细取舍见下方各节。
@@ -23,7 +22,7 @@
 | 弹窗输入类结构、表单字段 | `text`（默认，矩形样式） |
 | 首页头图等深色/图片背景上的搜索入口 | `search`（白色圆角胶囊样式） |
 
-**`type="search"` 不等于 ddds 的「搜索栏」业务组件**：本组件只提供白色圆角输入区这一段视觉（背景、形状、内边距、字号），不包含 AI 入口、扫码图标、右侧"搜索"按钮——那些是更高层业务组件的组合职责，`Input` 是通用的单行文本输入原语。
+**`type="search"` 不等于「搜索栏」业务组件**：本组件只提供白色圆角输入区这一段视觉（背景、形状、内边距、字号），不包含 AI 入口、扫码图标、右侧"搜索"按钮——那些是更高层业务组件的组合职责，`Input` 是通用的单行文本输入原语。
 
 ## 关键 Props
 
@@ -43,17 +42,17 @@
 
 ## 决策：type="text" 与 type="search" 的取值来源
 
-**`type="search"`**（ddds 搜索栏.tsx 第 25 行白色输入区）：
-- 背景：`bg-card`（`color.bg.card`，精确等于 ddds `light.white` #FFFFFF）
-- 形状：`rounded-16`（`radius.16`，精确等于 ddds `rounded-[16px]`）
-- 高度：`size.32`（ddds 该行内边距 `py-2` + 最高子元素"搜索"按钮 `h-28` = 32，第 25/34 行）
-- 水平内边距：`px-9`（`space.9`，取自 ddds 左侧内边距 `pl-[9px]`，第 25 行）。ddds 右侧只有 `pr-[2px]`——那是因为"搜索"按钮贴着圆角右边缘；本组件没有这个按钮（AI 入口/扫码/搜索按钮都是更高层业务组件的组合职责，见上方"什么时候用"），两侧统一改用左侧这个 9px，视觉上对称、也不依赖一个本组件根本没有的按钮才成立的数值。
-- 文字：`type-standard-14`（14px/16px/regular），精确等于 ddds `text-[14px] leading-[16px]`（第 30 行热词文案）。
+**`type="search"`**（「搜索栏」白色输入区，Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）：
+- 背景：`bg-card`（`color.bg.card`，精确等于色板 `light.white` #FFFFFF）
+- 形状：`rounded-16`（`radius.16`，精确等于设计取值 16）
+- 高度：`size.32`（该行上下内边距 2 + 最高子元素"搜索"按钮高 28 = 32）
+- 水平内边距：`px-9`（`space.9`，取自左侧内边距 9）。右侧只有 2——那是因为"搜索"按钮贴着圆角右边缘；本组件没有这个按钮（AI 入口/扫码/搜索按钮都是更高层业务组件的组合职责，见上方"什么时候用"），两侧统一改用左侧这个 9px，视觉上对称、也不依赖一个本组件根本没有的按钮才成立的数值。
+- 文字：`type-standard-14`（14px/16px/regular），精确等于热词文案的 14px/16px。
 
 **`type="text"`**（默认，Figma「备注」屏参考）：
 - 内边距：`px-9 py-9`（`space.9`）。取自 fig.xml 对备注屏输入框的几何测量：占位文字节点 `25720:189512`（"可以告诉我们您的特殊需求"）位于父容器 `25720:189511`（354×80）内的 `x=9,y=9`；字数行 `25720:189514` 右边距 `354-(9+301+35)=9`——左、上、右三边一致测得 9px，下边同取 9px（对称假设，理由见 `TextArea` rules.md「决策：内边距」）。
-- 文字：`type-standard-14`，与 `search` 类型同一档——依据是 fig.xml 测得占位文字节点高度 16px，与 `text.standard.14`（14/16）的行高精确吻合，和 ddds 搜索栏的独立来源互相印证。
-- **背景/圆角有 ddds 依据（不是 Figma，来自 `Dialog` 输入类结构切换前的实现）**：`.superpowers/material/2026-09-23-figma-dumps/fig.xml` 是 `get_metadata` 的结构性导出，只有位置/尺寸，确实不含填充色/圆角/描边（工具本身的能力边界，见工具说明"只包含 node IDs、layer types、names、positions and sizes"）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录（尝试过 Figma 桌面应用连接，`get_metadata`/`get_design_context` 均返回"active tab 不是设计文件"，见 task-13a-report.md）。但 ddds `~/App/ddds/src/components/弹窗/弹窗.tsx:212-214` 的输入类结构包裹层写了 `backgroundColor: dark.black4`（第 212 行）+ `borderRadius: 6`（第 213 行）：`dark.black4`（`~/App/ddds/src/tokens/colors.ts:24`）是 `#F5F5F5`，精确等于本仓库 `color.bg.page`（血缘见 `packages/tokens/src/primitive/color.json:4-13`，`$description` 写明"旧仓库 dark.black4 (#F5F5F5)"）；`borderRadius: 6` 精确等于 `rounded-6`。延续 `Dialog` 输入类结构切换前的这两个取值（`bg-page` + `rounded-6`，均为既有语义值，非新增 token）不是"没有依据的临时样式"，是 ddds 这处输入类结构本身的取值（padding 12px→9px 的差异已经单独用 Figma「备注」屏证据说明，见上方，这里不重复）。
+- 文字：`type-standard-14`，与 `search` 类型同一档——依据是 fig.xml 测得占位文字节点高度 16px，与 `text.standard.14`（14/16）的行高精确吻合，和「搜索栏」的取值互相印证。
+- **背景/圆角有设计依据（不是「备注」屏，来自「弹窗」的输入类结构）**：`.superpowers/material/2026-09-23-figma-dumps/fig.xml` 是 `get_metadata` 的结构性导出，只有位置/尺寸，确实不含填充色/圆角/描边（工具本身的能力边界，见工具说明"只包含 node IDs、layer types、names、positions and sizes"）；census/material 目录下也没有这个屏幕更丰富的 `get_design_context` 记录（尝试过 Figma 桌面应用连接，`get_metadata`/`get_design_context` 均返回"active tab 不是设计文件"，见 task-13a-report.md）。但「弹窗」设计稿（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915）的输入类结构包裹层是色板 `dark.black4` 底 + 圆角 6：`dark.black4` 是 `#F5F5F5`，精确等于本仓库 `color.bg.page`（见 `packages/tokens/src/primitive/color.json` 里 `color.neutral.50` 的说明「色板 dark.black4 (#F5F5F5)」）；圆角 6 精确等于 `rounded-6`。延续这两个取值（`bg-page` + `rounded-6`，均为既有语义值，非新增 token）不是"没有依据的临时样式"，是「弹窗」输入类结构本身的取值（padding 12px→9px 的差异已经单独用 Figma「备注」屏证据说明，见上方，这里不重复）。
 
 ## 决策：禁用态
 

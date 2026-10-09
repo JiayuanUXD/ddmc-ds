@@ -31,7 +31,7 @@
 
 ## 决策：6 个业务色登记为组件设计变量，不用局部常量例外
 
-`frenzy`/`trend`/`momSelect`/`dingdongPick`/`meiQiLin` 的背景色与「新品」渐变的两个色标，在色板里都没有精确对应的色阶（ddds 源码本身就注释「Figma 专属值 — 与色板无精确对应」）。新仓库的架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，旧仓库 `CLAUDE.md` 的局部常量例外条款不是新仓库的权威依据。这 6 个取值已登记为 `packages/tokens/src/component/title-tag.json` 里的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`，组件内统一通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用，不出现字面量颜色。`presale`（预售）的绿色与品牌色完全一致（`#00B740`），引用 `color.brand.default`；两种文字色（白/深色）也都精确对应 `color.text.inverse`/`color.text.primary`，同样引用语义值，没有单独登记组件值。
+`frenzy`/`trend`/`momSelect`/`dingdongPick`/`meiQiLin` 的背景色与「新品」渐变的两个色标，在色板里都没有精确对应的色阶（标注为「Figma 专属值 — 与色板无精确对应」）。本仓库的架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，局部常量例外不是本仓库的规则。这 6 个取值已登记为 `packages/tokens/src/component/title-tag.json` 里的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`，组件内统一通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用，不出现字面量颜色。`presale`（预售）的绿色与品牌色完全一致（`#00B740`），引用 `color.brand.default`；两种文字色（白/深色）也都精确对应 `color.text.inverse`/`color.text.primary`，同样引用语义值，没有单独登记组件值。
 
 ## 示例
 
@@ -59,9 +59,9 @@ import { TitleTag } from '@ddmc-ds/ui'
 
 ## 组件状态：draft
 
-视觉尚未与 ddds 逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
+视觉尚未与设计稿逐项核对：本组件源自阶段 1，阶段 1 没有产出属性级对照表（见
 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md`）。注意与同为标签族的 `Tag` 的区别：
 `Tag` 在 Task 8 做了扩展（自定义色调/渐变）并产出了对照表（`task-8-report.md`「Tag（扩展部分）」），
 因此已标 stable；`TitleTag` 没有被 Task 8 或任何后续任务改动过，仍然只有阶段 1 的实现，按
 task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft。**升级为 stable 需要**：
-补一份 `TitleTag` 各业务类型（疯抢/预售/叮咚甄选等）vs ddds `标题前标签.tsx` 的属性级对照表。
+补一份 `TitleTag` 各业务类型（疯抢/预售/叮咚甄选等）vs 设计稿「标题前标签」（Figma An7YbG0EWIpL2ha3r1Wd0B 2190:4487）的属性级对照表。

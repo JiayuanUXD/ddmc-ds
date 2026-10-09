@@ -1,9 +1,8 @@
 # 图片查看器（ImageViewer）使用规则
 
-> ddds 没有全屏看图组件可比对——首页 Banner（`~/App/ddds/src/dev/pages/首页.tsx:309-318`）、商品
-> 主图区（`~/App/ddds/src/blocks/商品主图区/index.tsx:30`）都只是静态单图，没有点击放大的交互（同
-> `swiper/rules.md`「决策：指示点样式的证据来源」引用的同一处证据）。本组件因此没有 ddds 视觉
-> 证据表，关闭按钮/遮罩不透明度等取值是本组件新写的最小可用样式，不是从 ddds 量出来的。
+> 没有全屏看图的设计稿可比对——首页 Banner（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）、商品主图区（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）都只是
+> 静态单图，没有点击放大的交互（同 `swiper/rules.md`「决策：指示点样式的证据来源」）。本组件因此没有
+> 视觉证据表，关闭按钮/遮罩不透明度等取值是本组件新写的最小可用样式，不是从设计稿量出来的。
 > 封装 antd-mobile `ImageViewer.Multi`。
 
 ## 什么时候用
@@ -38,7 +37,7 @@ antd-mobile 导出两个组件：`ImageViewer`（单图，`image: string`）与 
 antd-mobile 的 `Slide`/`Slides`（`node_modules/antd-mobile/es/components/image-viewer/{slide,slides}.js`）
 用 `@use-gesture/react` 实现了双指缩放、拖动平移、边界回弹、左右滑动切换——这部分价值高、实现复杂，
 是封装 antd 而不是自研的主要理由（对比 Dialog：`task-10-report.md` 的自研决策成立是因为 antd 的
-`CenterPopup`/`Mask` 除了一个 ddds 不需要的入场动效之外没有提供任何有价值的能力）。
+`CenterPopup`/`Mask` 除了一个设计稿不需要的入场动效之外没有提供任何有价值的能力）。
 
 ## 决策：无法把观测标记挂到真实弹出的 DOM 上，改用 Toast 的占位 `<span>` 技术
 
@@ -116,7 +115,7 @@ Playwright 的可操作性检查等它进入视口，等不到就超时，正是
 ## 决策：单图隐藏计数器
 
 `Slides`（`slides.js`）不管 `images.length` 是多少，都无条件渲染 `.adm-image-viewer-indicator`
-（"N / M" 文案）。只有 1 张图片时没有"切换到第几张"这个概念，显示"1 / 1"没有信息量——ddds 没有
+（"N / M" 文案）。只有 1 张图片时没有"切换到第几张"这个概念，显示"1 / 1"没有信息量——设计稿没有
 对应证据，这是纯粹的可用性判断。`classNames.body` 在单图时额外附加一个
 `ddmc-image-viewer-body-single` 类，`image-viewer.css` 用它隐藏 `.adm-image-viewer-indicator`。
 
@@ -124,7 +123,7 @@ Playwright 的可操作性检查等它进入视口，等不到就超时，正是
 
 antd-mobile 的 `ImageViewer.Multi` 没有内置任何关闭按钮，只提供 `renderFooter(image, index)` 一个
 插槽（渲染进 `.adm-image-viewer-footer`，固定贴底）。没有能在顶部/右上角插入自定义内容的公开入口，
-ddds 也没有真实的全屏看图组件可参考"关闭按钮应该在哪"，因此关闭控件（图标 + "关闭" 文字，白色，
+设计稿里也没有全屏看图可参考"关闭按钮应该在哪"，因此关闭控件（图标 + "关闭" 文字，白色，
 最小触控 44px）放在底部 `renderFooter` 里，这是 antd 公开 API 唯一给出的插入点，不是刻意的视觉
 选择。
 
@@ -162,7 +161,7 @@ antd-mobile 默认的 `Slide`（`slide.js`）渲染 `<img src={image} alt={image
 
 ## 组件状态：draft
 
-图片查看器没有可比对的 ddds 或 Figma 证据（task-13b-report.md 的对照表逐项为「不存在」），视觉沿用 antd-mobile 默认并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft（与 Pressable 同样不开例外）。交互、键盘（Escape、焦点进出）与示例覆盖均已满足；变成 stable 需要：取得商详「看大图」相关的 Figma 设计上下文并逐项核对。
+图片查看器没有可比对的 Figma 证据（task-13b-report.md 的对照表逐项为「不存在」），视觉沿用 antd-mobile 默认并映射设计变量。按 task-14-rulings.md 裁决 5「没有证据即 draft」保持 draft（与 Pressable 同样不开例外）。交互、键盘（Escape、焦点进出）与示例覆盖均已满足；变成 stable 需要：取得商详「看大图」相关的 Figma 设计上下文并逐项核对。
 
 ## 示例
 
