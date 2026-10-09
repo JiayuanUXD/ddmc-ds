@@ -1177,7 +1177,7 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
   // 组件暗黑模式 D1（计划 docs/superpowers/plans/2026-10-09-dark-mode.md，补充裁定 1）：组件与语义层的深色既写进 [data-theme="dark"]，
   // 也写进跟随系统的块（系统深色、且页面没有显式写 data-theme="light" 时生效）；app 层级（文档站外壳等）的深色只认 data-theme——
   // app 自己有主题切换（文档站的浅色/深色/跟随系统三态写 <html data-theme>），不能被系统深色绕过。app 块排在最前面。
-  it('暗黑模式 D1：组件/语义层的深色同时进 [data-theme="dark"] 与跟随系统块；app 层级的只进 [data-theme="dark"]，排在最前面', async () => {
+  it('暗黑模式 D1：组件/语义层的深色同时进 [data-theme="dark"] 与跟随系统块，再写一份 [data-theme="light"] 浅色块；app 层级的只进 [data-theme="dark"]，排在最前面', async () => {
     await withTmpBuild(
       {
         ...OK_COLOR,
@@ -1206,13 +1206,16 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
             '\n/* 组件与语义的深色：页面根节点写 data-theme="dark" */\n' +
             '[data-theme="dark"] {\n  --sem-color: #000000;\n  --widget-bg: #000000;\n}\n' +
             '\n/* 跟随系统：系统是深色、页面又没有写 data-theme="light" 时，用同一套深色取值 */\n' +
-            '@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    --sem-color: #000000;\n    --widget-bg: #000000;\n  }\n}\n',
+            '@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    --sem-color: #000000;\n    --widget-bg: #000000;\n  }\n}\n' +
+            // D1 评审 I1：同一组变量再写一份浅色取值，嵌套元素上的 data-theme="light" 才能压住外层的深色与系统深色（:root 只作用在根节点）
+            '\n/* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */\n' +
+            '[data-theme="light"] {\n  --sem-color: #123456;\n  --widget-bg: #123456;\n}\n',
         )
       },
     )
   })
 
-  it('暗黑模式 D1：只有 app 层级有深色时，不产出组件/语义深色块与跟随系统块', async () => {
+  it('暗黑模式 D1：只有 app 层级有深色时，不产出组件/语义深色块、跟随系统块与浅色块', async () => {
     await withTmpBuild(
       {
         ...OK_COLOR,
@@ -1227,6 +1230,7 @@ describe('build：模式结构（阶段 2 任务 4 需求 6）', () => {
         const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
         expect(css).toContain('[data-theme="dark"] {\n  --site-bg: #111111;\n}\n')
         expect(css).not.toContain('prefers-color-scheme')
+        expect(css).not.toContain('[data-theme="light"] {')
         expect(css.match(/\[data-theme="dark"\] \{/g)).toHaveLength(1)
       },
     )

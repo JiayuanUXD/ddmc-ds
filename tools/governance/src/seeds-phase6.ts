@@ -38,9 +38,11 @@ export interface DarkSourceEntry {
   /** 白天取值的原始写法（同一路径在浅色源文件里的写法） */
   lightRaw: unknown
   description: string
+  /** 白天取值在对照表里有、按用途故意没照它取时，被偏离的那一行（如 "#FFFFFF → #1F1F1F"，源文件的 darkSpecOverride） */
+  specOverride?: string
 }
 
-type Leaf = { $value: unknown; $description?: string; $extensions?: { 'com.ddmc'?: { darkBasis?: unknown } } }
+type Leaf = { $value: unknown; $description?: string; $extensions?: { 'com.ddmc'?: { darkBasis?: unknown; darkSpecOverride?: unknown } } }
 
 function leaves(file: string): Map<string, Leaf> {
   const out = new Map<string, Leaf>()
@@ -96,6 +98,7 @@ export function loadDarkSourceEntries(root: string = REPO_ROOT): DarkSourceEntry
           darkRaw: leaf.$value,
           lightRaw: light.get(path)?.$value,
           description: leaf.$description ?? '',
+          ...(typeof leaf.$extensions?.['com.ddmc']?.darkSpecOverride === 'string' ? { specOverride: leaf.$extensions['com.ddmc'].darkSpecOverride } : {}),
         })
       }
     }
@@ -178,17 +181,23 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
   const entries = loadDarkSourceEntries(root)
   const rule = entries.filter((e) => e.basis === 'rule')
   const unresolved = entries.filter((e) => e.basis === 'unresolved')
-  const line = (tag: string) => (e: DarkSourceEntry) => `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}；理由：${e.description}`
+  const overridden = [...rule, ...unresolved].filter((e) => e.specOverride)
+  const line = (tag: string) => (e: DarkSourceEntry) =>
+    `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}${e.specOverride ? `（对照表有 ${e.specOverride}，按用途没照它取）` : ''}；理由：${e.description}`
   const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出'))].join('\n')
   return {
     id: 'tokens.darkDerived',
     phase: 6,
     kind: 'scale',
-    title: '对照表里没有的暗色取值',
+    title: '没有照对照表逐值取的暗色取值',
     summary:
-      `组件暗黑模式的夜间取值里，配色方案（${DARK_SPEC}）的对照表没有直接给出的。` +
+      `组件暗黑模式的夜间取值里，没有照配色方案（${DARK_SPEC}）的对照表逐值取的。` +
       `现状：共 ${rule.length + unresolved.length} 个——按规则推出 ${rule.length} 个、推不出 ${unresolved.length} 个（D1 时只有语义颜色，D2 起组件值的夜间取值也列在这里）。` +
-      '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D、色差小于 2 视为同一颜色；' +
+      `其中 ${overridden.length} 条的白天取值对照表里有，是按用途故意没照表取的，请单独看：` +
+      overridden.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
+      '——反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景。' +
+      '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D；' +
+      '另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；' +
       '推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
       '会员深绿与会员金两个渐变保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
       '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +

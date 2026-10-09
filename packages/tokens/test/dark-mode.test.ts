@@ -2,7 +2,7 @@
 // 设计依据：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」（白天/夜间颜色对照表与规则），节点逐个用 Figma API 核对过
 // （docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/）。
 // 新原始色说明里写的色差（ΔE2000）在 tools/figma/test/dark-palette.test.ts 复算（色差算法在 tools/figma），这里只钉取值、出处与产物结构。
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -144,7 +144,7 @@ interface SourceToken {
   $type?: string
   $value: unknown
   $description?: string
-  $extensions?: { 'com.ddmc'?: { provisional?: boolean; darkBasis?: string; label?: string } }
+  $extensions?: { 'com.ddmc'?: { provisional?: boolean; darkBasis?: string; darkSpecOverride?: string; label?: string } }
 }
 
 /** 源文件里的全部设计变量（叶子），按路径 */
@@ -281,6 +281,40 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     }
   })
 
+  // D1 评审 M2：rule / unresolved 里有 3 条的白天取值在对照表里有，只是按用途故意没照表取（反白文字、反白图标：表里 #FFFFFF → #1F1F1F 是商卡背景；
+  // 浅描边：表里 #F5F5F5 → #0C0C0C 是页面背景，这里按分割线规则取 #2D2D2D）。源文件用 darkSpecOverride 记下被偏离的那一行，治理项单独点出来。
+  it('白天取值在对照表里有、却没标 spec 的，源文件写了 darkSpecOverride（被偏离的那一行）；白天取值不在表里的不写', () => {
+    const overridden: string[] = []
+    for (const [path, { basis }] of Object.entries(EXPECTED)) {
+      const override = dark.get(path)!.$extensions?.['com.ddmc']?.darkSpecOverride
+      const light = lightOf(byPath.get(path)!)
+      const row = typeof light === 'string' && SPEC[light.toUpperCase()] ? `${light.toUpperCase()} → ${SPEC[light.toUpperCase()]}` : undefined
+      if (basis === 'spec' || row === undefined) {
+        expect(override, path).toBeUndefined()
+        continue
+      }
+      expect(override, `${path} 的白天取值在对照表里有（${row}），要写 darkSpecOverride`).toBe(row)
+      overridden.push(path)
+    }
+    expect(overridden.sort()).toEqual(['color.border.subtle', 'color.icon.inverse', 'color.text.inverse'])
+  })
+
+  // D1 评审 M1：卡片底按原值改成 #1F1F1F 之后，会员文字说明里的对比度要跟着改
+  it('会员文字的说明写的对比度，是按当前夜间卡片底算出来的（#006600 与对照表的会员绿 #218F47 各一个）', () => {
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+    }
+    const ratio = (a: string, b: string) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+      return ((hi! + 0.05) / (lo! + 0.05)).toFixed(2)
+    }
+    const card = String(darkOf(byPath.get('color.bg.card')!))
+    const description = dark.get('color.member.text')!.$description ?? ''
+    expect(description).toContain(`夜间卡片底 ${card}`)
+    for (const fg of ['#006600', '#218F47']) expect(description, fg).toContain(`${ratio(fg, card)}:1`)
+  })
+
   it('依据计数：对照表 32、按规则推出 12、推不出 7', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
     expect([count('spec'), count('rule'), count('unresolved')]).toEqual([32, 12, 7])
@@ -316,24 +350,32 @@ function cssBlocks(css: string): CssBlock[] {
 }
 const declaredVars = (b: CssBlock) => b.lines.map((l) => l.slice(0, l.indexOf(':')))
 
-describe('tokens.css：浅色 :root、两个深色覆盖块、跟随系统块', () => {
+describe('tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块', () => {
   const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
   const blocks = cssBlocks(css)
 
-  it('依次是 :root、文档站等 app 自己的 [data-theme="dark"]、组件与语义的 [data-theme="dark"]、跟随系统的 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }', () => {
+  // D1 评审 I1：最后再写一份 [data-theme="light"]，嵌套元素上的显式 light 才能压住外层的深色与系统深色（层叠顺序由 packages/ui 的浏览器测试钉住）
+  it('依次是 :root、文档站等 app 自己的 [data-theme="dark"]、组件与语义的 [data-theme="dark"]、跟随系统的 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }、显式浅色的 [data-theme="light"]', () => {
     expect(blocks.map((b) => (b.inner ? `${b.head} ${b.inner}` : b.head))).toEqual([
       ':root',
       '[data-theme="dark"]',
       '[data-theme="dark"]',
       '@media (prefers-color-scheme: dark) :root:not([data-theme="light"])',
+      '[data-theme="light"]',
     ])
   })
 
-  it('app 级别的深色块只有 --docs-*；组件与语义的深色块、跟随系统块里没有 --docs-*（文档站外壳只认 data-theme，不跟随系统）', () => {
-    const [, app, ds, system] = blocks
+  it('app 级别的深色块只有 --docs-*；组件与语义的深色块、跟随系统块、显式浅色块里没有 --docs-*（文档站外壳只认 data-theme，不跟随系统）', () => {
+    const [, app, ds, system, light] = blocks
     expect(declaredVars(app!).length).toBeGreaterThan(0)
     for (const v of declaredVars(app!)) expect(v.startsWith('--docs-'), v).toBe(true)
-    for (const v of [...declaredVars(ds!), ...declaredVars(system!)]) expect(v.startsWith('--docs-'), v).toBe(false)
+    for (const v of [...declaredVars(ds!), ...declaredVars(system!), ...declaredVars(light!)]) expect(v.startsWith('--docs-'), v).toBe(false)
+  })
+
+  it('显式浅色块与组件/语义的深色块是同一组变量、同样的顺序，取值是 :root 里的浅色取值', () => {
+    const [root, , ds, , light] = blocks
+    expect(declaredVars(light!)).toEqual(declaredVars(ds!))
+    for (const line of light!.lines) expect(root!.lines, line).toContain(line)
   })
 
   it('跟随系统块与组件/语义的深色块逐行相同', () => {
@@ -412,5 +454,27 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉 color.
       expect(modes?.light, path).toBe(lightOf(entry))
       if (expected !== SAME && expected !== lightOf(entry)) expect(modes?.dark, path).toBe(expected)
     }
+  })
+})
+
+// D1 评审 M4：暗黑模式新登记的原始色（neutral.25/675/850/950 与 50/700/900/1000 色差只有 0.81–1.93，肉眼几乎分不出）只给夜间取值用，
+// 浅色取值（所有不是 *.dark.json 的源文件）不许引用它们，免得以后有人在浅色里选错一档。
+describe('暗色原始色只给夜间取值用', () => {
+  it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
+    const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
+    expect(darkPrimitives.size).toBe(16)
+    const offenders: string[] = []
+    const walkDir = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name)
+        if (entry.isDirectory()) walkDir(full)
+        else if (entry.name.endsWith('.json') && !entry.name.endsWith('.dark.json')) {
+          const text = readFileSync(full, 'utf8')
+          for (const m of text.matchAll(/\{(color\.[a-z0-9.-]+)\}/g)) if (darkPrimitives.has(m[1]!)) offenders.push(`${full.slice(REAL_SRC.length + 1)}：${m[1]}`)
+        }
+      }
+    }
+    walkDir(REAL_SRC)
+    expect(offenders).toEqual([])
   })
 })

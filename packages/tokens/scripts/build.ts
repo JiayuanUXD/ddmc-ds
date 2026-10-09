@@ -487,6 +487,13 @@ export async function build(options: BuildOptions): Promise<void> {
       if (mode === 'dark') {
         tokensCss += `\n/* 跟随系统：系统是${modeLabel}、页面又没有写 data-theme="light" 时，用同一套${modeLabel}取值 */\n`
         tokensCss += `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${dsLines.map((l) => `    ${l}`).join('\n')}\n  }\n}\n`
+        // D1 评审 I1：:root 只作用在根节点，嵌套元素上的 data-theme="light" 本来压不住外层的深色与系统深色（它们会继承下来）。
+        // 同一组变量再写一份浅色取值（就是 :root 里的那一行，只写有深色取值的这些），写在哪个元素上就管哪棵子树：
+        // 系统深色 + 嵌套 light → 浅色；外层 light + 嵌套 dark → 深色；外层 dark + 嵌套 light → 浅色（packages/ui 的浏览器测试钉住）。
+        // 与 [data-theme="dark"] 同为一个属性选择器的优先级，两者不会同时命中同一个元素，先后无关。
+        const lightLines = inMode.filter((e) => e.tier !== 'app').map((e) => `${e.cssVar}: ${entryCssValue(e)};`)
+        tokensCss += `\n/* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的${modeLabel}与系统${modeLabel} */\n`
+        tokensCss += `[data-theme="light"] {\n${lightLines.map((l) => `  ${l}`).join('\n')}\n}\n`
       }
     }
   }

@@ -81,6 +81,22 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(item('tokens.darkDerived').summary).toMatch(/按规则推出 12 个、推不出 7 个/)
   })
 
+  // D1 评审 M2：3 条的白天取值对照表里有，只是按用途故意没照表取——摘要单独点出来，免得设计负责人当成「表里没有」略过；
+  // 「色差小于 2」只用来把浅色取值归到对照表的某一行（color.member.subtle），夜间值仍取那一行的原值，与「暗色色板不按色差复用」不矛盾
+  it('tokens.darkDerived：摘要单独点出对照表里有、按用途故意没照表取的 3 条，detail 里这 3 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+    const i = item('tokens.darkDerived')
+    expect(i.summary).toContain('3 条')
+    for (const p of ['color.text.inverse', 'color.icon.inverse', 'color.border.subtle']) expect(i.summary, p).toContain(p)
+    const lines = i.detail!.split('\n')
+    for (const [p, row] of [['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C']]) {
+      const line = lines.find((l) => l.includes(` ${p}：`))
+      expect(line, p).toBeDefined()
+      expect(line, p).toContain(`对照表有 ${row}，按用途没照它取`)
+    }
+    expect(lines.filter((l) => l.includes('按用途没照它取'))).toHaveLength(3)
+    expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)
+  })
+
   it('import 不读文件：只有访问 SEEDS[6] 才生成（与阶段 1 的 tokens.provisional 一样懒加载）', async () => {
     vi.resetModules()
     const buildPhase6 = vi.fn(() => {

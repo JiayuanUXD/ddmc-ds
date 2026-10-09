@@ -55,7 +55,7 @@ describe('文档站设计变量', () => {
 
   // 组件暗黑模式 D1 起 tokens.css 有两个 [data-theme="dark"] 块：第一个是文档站外壳等 app 自己的深色（只有 --docs-*），第二个是组件与语义的深色；
   // 另有一个跟随系统的 @media (prefers-color-scheme: dark) 块，只有组件与语义变量——文档站外壳只认 <html data-theme>，不跟随系统。
-  it('tokens.css 的第一个 [data-theme="dark"] 覆盖块（文档站外壳）只覆盖 --docs-* 变量；组件与语义的深色块、跟随系统块里没有 --docs-*', () => {
+  it('tokens.css 的第一个 [data-theme="dark"] 覆盖块（文档站外壳）只覆盖 --docs-* 变量；组件与语义的深色块、跟随系统块、显式浅色块里没有 --docs-*', () => {
     const declared = (block: string) => [...block.matchAll(/^\s+(--[a-z0-9-]+):/gm)].map((m) => m[1]!)
     const starts = [...tokensCss.matchAll(/^\[data-theme="dark"\] \{$/gm)].map((m) => m.index!)
     expect(starts, '应该有两个 [data-theme="dark"] 块：文档站外壳、组件与语义').toHaveLength(2)
@@ -70,6 +70,12 @@ describe('文档站设计变量', () => {
     const system = declared(tokensCss.slice(systemStart, tokensCss.indexOf('\n}', systemStart)))
     expect(system.length).toBeGreaterThan(0)
     for (const name of system) expect(name.startsWith('--docs-'), `${name} 是文档站变量，不该跟随系统`).toBe(false)
+    // D1 评审 I1：最后的 [data-theme="light"] 块（嵌套元素上的显式浅色）只重写组件与语义变量，文档站外壳的深浅仍只由 <html data-theme> 决定
+    const lightStart = tokensCss.search(/^\[data-theme="light"\] \{$/m)
+    expect(lightStart, '没有显式浅色块').toBeGreaterThan(-1)
+    const light = declared(tokensCss.slice(lightStart, tokensCss.indexOf('\n}', lightStart)))
+    expect(light.length).toBeGreaterThan(0)
+    for (const name of light) expect(name.startsWith('--docs-'), `${name} 是文档站变量，不该在显式浅色块里`).toBe(false)
   })
 
   it('版式实测值已登记（方案 §14）', () => {

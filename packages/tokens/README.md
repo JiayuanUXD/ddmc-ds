@@ -87,11 +87,16 @@ dist/           构建产物（提交进仓库，见下）
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --color-…… }         跟随系统：与上一块逐行相同
 }
+[data-theme="light"] { --color-…… }                      显式浅色：同一组变量的浅色取值，嵌套元素用
 ```
 
 - 页面根节点写 `data-theme="dark"`：组件与语义变量用深色；不写：跟随系统；写 `data-theme="light"`：系统是深色也用浅色。
+  `data-theme` 也可以写在任意嵌套元素上（`PageView` 这类不是文档根节点的容器），管它自己这棵子树：系统深色下嵌套 light 是浅色、
+  外层 light 里嵌套 dark 是深色、外层 dark 里嵌套 light 是浅色——靠最后那块 `[data-theme="light"]`（`:root` 只作用在根节点，
+  嵌套元素本来会继承外层的深色）。
 - app 层级的深色只进 `[data-theme]` 块：app 自己有主题切换（文档站的浅色/深色/跟随系统三态写 `<html data-theme>`），不能被系统深色绕过。
-  所以系统深色、页面又没写 `data-theme` 时，`--docs-*` 仍是浅色（`packages/ui/test/browser/dark-mode-tokens.test.tsx` 钉住四种组合）。
+  所以系统深色、页面又没写 `data-theme` 时，`--docs-*` 仍是浅色；显式浅色块也只含组件与语义变量（`packages/ui/test/browser/dark-mode-tokens.test.tsx`
+  钉住根节点的四种组合与嵌套的各种组合）。
 - 模式文件不改 `:root`：去掉 `color.dark.json` 再构建，`:root` 块、`primitives.css`、`theme.css`、Figma 回写（去掉 `modes`）都逐字节相同
   （`test/dark-mode.test.ts`）。渐变的深色取值沿用浅色那一条的角度。
 - `docs.color.stage`（文档站设备框里组件自己的浅色画布）的深色取值改为引用原始白 `color.white.1000`：语义卡片底有了深色取值，
@@ -136,7 +141,7 @@ dist/           构建产物（提交进仓库，见下）
   `#2D2D2D`；品牌、会员的按下态与 6 个彩色渐变不变（彩色夜间不变）；`color.member.subtle`（`#EFF7F2`）与对照表的绿色浅底色差 1.00，
   按合并规则取同一夜间值。
 - `unresolved`（7 个）：推不出，先取最接近规则的取值——遮罩（`color.overlay.mask`、`color.bg.mask`）保留黑色 50%；黄色的描边、浅底借对照表里
-  最接近的棕色描边、橙色浅底；会员文字深绿 `#006600` 保留（夜间对比度约 2.40:1，不到 4.5:1）；会员深绿、会员金两个渐变保留浅色取值。
+  最接近的棕色描边、橙色浅底；会员文字深绿 `#006600` 保留（在夜间卡片底 `#1F1F1F` 上对比度约 2.28:1，不到 4.5:1）；会员深绿、会员金两个渐变保留浅色取值。
 
 每条的取值与理由写在源文件说明里，汇总成阶段 6 的两条待确认项：`tokens.darkPalette`（新原始色与按对照表的映射）、`tokens.darkDerived`
 （按规则推出与推不出的清单），用 `pnpm governance check --phase 6` 查看；源文件或取值变了要重跑 `pnpm governance seed --phase 6`。

@@ -860,3 +860,29 @@
     --color-text-tertiary: #999999;
   }
 }
+
+/* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */
+[data-theme="light"] {
+  --color-bg-brand-subtle: #F2FBF5;
+  --color-bg-card: #FFFFFF;
+  --color-bg-page: #F5F5F5;
+  --color-border-default: #E6E6E6;
+  --color-border-subtle: #F5F5F5;
+  --color-brand-subtle: #F2FBF5;
+  --color-icon-primary: #1A1A1A;
+  --color-icon-secondary: #4D4D4D;
+  --color-icon-tertiary: #808080;
+  --color-member-subtle: #EFF7F2;
+  --color-status-error-border: #FFC1C2;
+  --color-status-error-subtle: #FFF5F5;
+  --color-status-info-border: #B3E1FF;
+  --color-status-info-subtle: #F2FAFF;
+  --color-status-success-border: #B3E9C6;
+  --color-status-success-subtle: #F2FBF5;
+  --color-status-warning-border: #FFD86E;
+  --color-status-warning-subtle: #FFF9E5;
+  --color-text-disabled: #B3B3B3;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #4D4D4D;
+  --color-text-tertiary: #808080;
+}
