@@ -279,3 +279,74 @@ Figma 组件/组合回写逐字节相同，primitives.css 只新增 16 行。没
 
 **仍待处理的疑虑**：2 已知，D2–D5 完成前不合入 main；3（组件值在 D1 一条都没跟着变深）、4（推不出的 7 条）、5（border.subtle 按分割线规则）、
 6（文档站组件画布改引用原始白）、7（既有断言的改动）照上文记录；8 见上。
+
+## 10. 评审修复（`.superpowers/sdd/dark-mode/review-D1.md`，主会话裁定；提交 `73c436ae`）
+
+评审结论：Spec ✅（51 个夜间值与对照表逐条一致，0 处不符），质量 Needs fixes（1 条 Important、5 条 Minor）。
+
+### I1：嵌套元素上的 `data-theme` 也要生效（按评审推荐方案 a）
+
+**问题**：之前只有 `[data-theme="dark"]` 与 `:root:not([data-theme="light"])`，没有任何 `[data-theme="light"]` 规则。`:root` 只作用在根节点，
+嵌套元素会继承外层的深色——系统深色或 `<html data-theme="dark">` 下，嵌套 `<div data-theme="light">` 仍是深色；写 dark 却生效，两边不对称。
+`PageView`（计划 D3 让它写 `data-theme`）在文档站、导出查看器、宿主应用里都不是文档根节点。
+
+**改动**（`packages/tokens/scripts/build.ts`）：在组件与语义的深色块、跟随系统块之后，再写一块
+
+```
+/* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */
+[data-theme="light"] { …22 个有深色取值的组件与语义变量，取值就是 :root 里那一行… }
+```
+
+- 优先级：`[data-theme="light"]` 与 `[data-theme="dark"]` 同为 (0,1,0)，不会同时命中同一个元素，先后无关；`:root:not([data-theme="light"])` (0,2,0) 只命中根节点。
+  所以写在哪个元素上就管哪棵子树，最近的 `data-theme` 说了算。
+- 只含组件与语义变量；文档站外壳的 `--docs-*` 仍只由 `<html data-theme>` 决定（不加进这块）。
+- `:root` 块、文档站深色块与改动前（`5c3f70b3`）逐字节相同（再比过一次）；浅色截图基准不变（ui 1691、biz 373、blocks 1167 全部通过，没有改动的 png）。
+  文档站浅色模式下 `<html data-theme="light">` 会命中这块，取值与 `:root` 相同，没有可见变化（文档站全套 1272 条通过）。
+
+**浏览器测试**（`packages/ui/test/browser/dark-mode-tokens.test.tsx`，6 → 14 条，新增 8 条，读最里层嵌套元素上的变量）：
+
+| 场景 | 预期 | RED 时 |
+|---|---|---|
+| 系统深色、根不写、嵌套 light | 浅色 | 失败 |
+| 系统浅色 / 深色、外层 light、嵌套 dark | 深色 | 通过（原来就对） |
+| 系统浅色 / 深色、外层 dark、嵌套 light | 浅色 | 两条都失败 |
+| 系统浅色 / 深色、外层 dark、嵌套 light、再嵌套 dark | 深色 | 通过 |
+| 外层 dark、嵌套 light 时的 `--docs-*` | 仍是深色（显式浅色块只含组件与语义变量） | 通过 |
+
+**导出体积**：同一份代码先用改动前（`028b00cd`）的 tokens.css、再用改动后的各跑一次 `pnpm export`，逐页比字节：7 个页面每页都多 **714 字节**（压缩后；
+未压缩的 tokens.css 多 938 字节，这块本身 817 字节）。home.html 2214 KB / 2253 KB，余量 39 KB（KB 取整后与上次相同）；D1 全部改动合计每页多 2164 字节。
+
+### Minor
+
+- **M1**（已改）：会员文字说明里的对比度按夜间卡片底 `#1F1F1F` 更正为 `#006600` 约 **2.28:1**、`#218F47` 约 **3.99:1**（原来按 `#1A1A1A` 算的 2.40、4.21 已过时），
+  `packages/tokens/README.md` 同步。新增测试按当前卡片底的夜间解析值现算对比度，与说明里的数字比对，以后卡片底再变就会失败。
+- **M2**（已改）：`color.text.inverse`、`color.icon.inverse`、`color.border.subtle` 三条的白天取值对照表里有，只是按用途故意没照表取。源文件给这三条加
+  `$extensions["com.ddmc"].darkSpecOverride`（被偏离的那一行：`#FFFFFF → #1F1F1F`、`#FFFFFF → #1F1F1F`、`#F5F5F5 → #0C0C0C`）。新增测试：白天取值在表里、却没标 spec 的
+  必须写这个字段，不在表里的不许写，名单恰好这三条。`tokens.darkDerived` 的标题改为「没有照对照表逐值取的暗色取值」；摘要单独点出这 3 条与被偏离的行，并写清
+  「浅色取值与对照表某一行色差小于 2 时归到这一行」只用来找对照表的行（`color.member.subtle`），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；
+  detail 里这 3 行多写「（对照表有 X → Y，按用途没照它取）」。用 `pnpm governance seed --phase 6` 重新写入（阶段 1 重新 seed 后没有变化）。
+- **M3**（记录，交给 D5）：文档站主页面的 `<html>` 总带 `data-theme`，文档站切到深色时 `--color-*` 已在主页面变深：设计变量页的语义色块（`ColorPalette.tsx` 用
+  `var(--color-*)`）会显示夜间值，旁边的文字（`TokenRow.tsx` 的 `formatTokenValue`）却还是浅色取值；预览 iframe 的根节点不写 `data-theme`，系统深色时会半深半浅。
+  D5 的清单要包含设计变量页色块的显示。
+- **M4**（顺手做了）：新增守卫：不是 `*.dark.json` 的源文件里，任何取值都不许引用暗黑模式新登记的 16 个原始色（说明里带 `J8ggVhfJYKHceGctw21hOo` 的），
+  免得以后在浅色里把 neutral.850 误当 neutral.900 用。现在 0 处。
+- **M5**（记录）：blue.900 比 blue.800 只暗约 1%（相对亮度 0.1154 / 0.1168），色阶单调测试刚好通过；以后调整 blue.800（文档站代码高亮色）时这条测试可能翻转。
+
+### 测试改动
+
+- `packages/tokens/test/build.test.ts`：夹具「组件/语义进两块、app 只进 `[data-theme]`」的逐字节预期在末尾加上显式浅色块（用例名随之改）；
+  「只有 app 层级有深色时」加断言「也没有 `[data-theme="light"]` 块」。
+- `packages/tokens/test/dark-mode.test.ts`（339 → 343 条）：块顺序预期加第五块 `[data-theme="light"]`；「没有 `--docs-*`」的检查扩到显式浅色块；新增：显式浅色块与深色块
+  是同一组变量、同样顺序、取值都等于 `:root` 里那一行；`darkSpecOverride` 名单；会员文字对比度现算；M4 守卫。
+- `apps/docs/test/docs-tokens.test.ts`：同一条用例加断言——显式浅色块存在、非空、没有 `--docs-*`（原断言都保留，`[data-theme="dark"]` 块仍恰好两个）。
+- `tools/governance/test/seeds-phase6.test.ts`（108 → 109 条）：新增 `tokens.darkDerived` 摘要点名 3 条、detail 里这 3 行写出被偏离的行、写清色差小于 2 只用于找对照表的行。
+- 没有放宽任何断言。
+
+**RED**（原始输出在 `red-fix2/`）：tokens 6 failed（块顺序、`--docs-*` 检查、浅色块、夹具逐字节、`darkSpecOverride`、对比度）、ui 浏览器 3 failed（三个嵌套 light 场景）、
+governance 1 failed、docs-tokens 1 failed。M4 守卫在 RED 时就通过（作为守卫保留）。失败截图已删除。
+
+**重跑的门禁**：tokens 343（含产物新鲜度与「去掉 color.dark.json」结构性比对）、`pnpm lint:tokens`（537 个文件没有写死数值）、`pnpm -r typecheck`、ui 浏览器 dark-mode-tokens 14、
+ui 1691 / biz 373 / blocks 1167（含 286 张截图基准）、文档站全套 1272（含 docs-tokens 31，文档站深色块逐字节不变）、governance 109、`pnpm governance check --phase 0..6`
+（阶段 0–3 是原有的待确认项，4、5 没有待确认项，6 是 2 条，都没有漂移提示）、tools/figma 346（覆盖率重算与提交的 coverage.json 一致：99.5%，1810/1819，例外 41）、
+tools/structure 1370、导出 7 页都在预算内。
+

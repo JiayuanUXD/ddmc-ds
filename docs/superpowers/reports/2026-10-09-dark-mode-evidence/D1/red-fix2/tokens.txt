@@ -1,0 +1,136 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens
+
+ ❯ test/dark-mode.test.ts (22 tests | 5 failed) 325ms
+     × 白天取值在对照表里有、却没标 spec 的，源文件写了 darkSpecOverride（被偏离的那一行）；白天取值不在表里的不写 2ms
+     × 会员文字的说明写的对比度，是按当前夜间卡片底算出来的（#006600 与对照表的会员绿 #218F47 各一个） 1ms
+     × 依次是 :root、文档站等 app 自己的 [data-theme="dark"]、组件与语义的 [data-theme="dark"]、跟随系统的 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }、显式浅色的 [data-theme="light"] 1ms
+     × app 级别的深色块只有 --docs-*；组件与语义的深色块、跟随系统块、显式浅色块里没有 --docs-*（文档站外壳只认 data-theme，不跟随系统） 0ms
+     × 显式浅色块与组件/语义的深色块是同一组变量、同样的顺序，取值是 :root 里的浅色取值 0ms
+ ❯ test/build.test.ts (66 tests | 1 failed) 441ms
+     × 暗黑模式 D1：组件/语义层的深色同时进 [data-theme="dark"] 与跟随系统块，再写一份 [data-theme="light"] 浅色块；app 层级的只进 [data-theme="dark"]，排在最前面 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/build.test.ts > build：模式结构（阶段 2 任务 4 需求 6） > 暗黑模式 D1：组件/语义层的深色同时进 [data-theme="dark"] 与跟随系统块，再写一份 [data-theme="light"] 浅色块；app 层级的只进 [data-theme="dark"]，排在最前面
+AssertionError: expected ':root {\n  --sem-color: #123456;\n  -…' to be ':root {\n  --sem-color: #123456;\n  -…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -21,11 +21,5 @@
+      --sem-color: #000000;
+      --widget-bg: #000000;
+    }
+  }
+
+- /* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */
+- [data-theme="light"] {
+-   --sem-color: #123456;
+-   --widget-bg: #123456;
+- }
+-
+
+ ❯ test/build.test.ts:1202:21
+    1200|       (outDir) => {
+    1201|         const css = readFileSync(join(outDir, 'tokens.css'), 'utf8')
+    1202|         expect(css).toBe(
+       |                     ^
+    1203|           ':root {\n  --sem-color: #123456;\n  --site-bg: #123456;\n  …
+    1204|             '\n/* app 自己的深色（文档站外壳等）：只认 data-theme，由 app 自己切换，不跟随系统 */\…
+ ❯ withTmpBuild test/build.test.ts:470:18
+ ❯ test/build.test.ts:1181:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 白天取值在对照表里有、却没标 spec 的，源文件写了 darkSpecOverride（被偏离的那一行）；白天取值不在表里的不写
+AssertionError: color.text.inverse 的白天取值在对照表里有（#FFFFFF → #1F1F1F），要写 darkSpecOverride: expected undefined to be '#FFFFFF → #1F1F1F' // Object.is equality
+
+- Expected:
+"#FFFFFF → #1F1F1F"
+
++ Received:
+undefined
+
+ ❯ test/dark-mode.test.ts:296:75
+    294|         continue
+    295|       }
+    296|       expect(override, `${path} 的白天取值在对照表里有（${row}），要写 darkSpecOverrid…
+       |                                                                           ^
+    297|       overridden.push(path)
+    298|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 会员文字的说明写的对比度，是按当前夜间卡片底算出来的（#006600 与对照表的会员绿 #218F47 各一个）
+AssertionError: expected '推不出：对照表的规则「文字颜色或透明度需特殊处理」，会员文字的深绿 #00…' to contain '夜间卡片底 #1F1F1F'
+
+Expected: "夜间卡片底 #1F1F1F"
+Received: "推不出：对照表的规则「文字颜色或透明度需特殊处理」，会员文字的深绿 #006600 不在对照表里。暂按「彩色夜间不变」保留 #006600；它在夜间卡片底 #1A1A1A 上对比度只有约 2.40:1，不到正文文字要求的 4.5:1（对照表里最近的会员绿 #218F47 约 4.21:1，也不到），等设计负责人定"
+
+ ❯ test/dark-mode.test.ts:314:25
+    312|     const card = String(darkOf(byPath.get('color.bg.card')!))
+    313|     const description = dark.get('color.member.text')!.$description ??…
+    314|     expect(description).toContain(`夜间卡片底 ${card}`)
+       |                         ^
+    315|     for (const fg of ['#006600', '#218F47']) expect(description, fg).t…
+    316|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/dark-mode.test.ts > tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块 > 依次是 :root、文档站等 app 自己的 [data-theme="dark"]、组件与语义的 [data-theme="dark"]、跟随系统的 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }、显式浅色的 [data-theme="light"]
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+  [
+    ":root",
+    "[data-theme=\"dark\"]",
+    "[data-theme=\"dark\"]",
+    "@media (prefers-color-scheme: dark) :root:not([data-theme=\"light\"])",
+-   "[data-theme=\"light\"]",
+  ]
+
+ ❯ test/dark-mode.test.ts:359:76
+    357|   // D1 评审 I1：最后再写一份 [data-theme="light"]，嵌套元素上的显式 light 才能压住外层的深色与系统深…
+    358|   it('依次是 :root、文档站等 app 自己的 [data-theme="dark"]、组件与语义的 [data-theme="d…
+    359|     expect(blocks.map((b) => (b.inner ? `${b.head} ${b.inner}` : b.hea…
+       |                                                                            ^
+    360|       ':root',
+    361|       '[data-theme="dark"]',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/dark-mode.test.ts > tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块 > app 级别的深色块只有 --docs-*；组件与语义的深色块、跟随系统块、显式浅色块里没有 --docs-*（文档站外壳只认 data-theme，不跟随系统）
+TypeError: Cannot read properties of undefined (reading 'lines')
+ ❯ declaredVars test/dark-mode.test.ts:351:41
+    349|   return blocks
+    350| }
+    351| const declaredVars = (b: CssBlock) => b.lines.map((l) => l.slice(0, l.…
+       |                                         ^
+    352|
+    353| describe('tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块', () => {
+ ❯ test/dark-mode.test.ts:372:73
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/dark-mode.test.ts > tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块 > 显式浅色块与组件/语义的深色块是同一组变量、同样的顺序，取值是 :root 里的浅色取值
+TypeError: Cannot read properties of undefined (reading 'lines')
+ ❯ declaredVars test/dark-mode.test.ts:351:41
+    349|   return blocks
+    350| }
+    351| const declaredVars = (b: CssBlock) => b.lines.map((l) => l.slice(0, l.…
+       |                                         ^
+    352|
+    353| describe('tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块', () => {
+ ❯ test/dark-mode.test.ts:377:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 82 passed (88)
+   Start at  20:57:32
+   Duration  702ms (transform 142ms, setup 0ms, import 384ms, tests 766ms, environment 0ms)
+
