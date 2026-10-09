@@ -1,0 +1,119 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-preview-polish/apps/docs
+
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 四个分组；Button 卡片带缩略图并链接到详情页；组件栏目标签指向总览 563ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 每个契约恰好一张卡片：卡片数等于契约数，每个契约名各出现一次 52ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 每张卡片都有缩略图（地址非空、指向基准图）；缩略图是装饰图，alt 为空（名称就在旁边） 50ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 草稿组件的卡片带「草稿」标记，其余的没有 49ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 卡片网格随正文宽度减列：桌面宽度三列，窄屏少于三列 86ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 左侧目录最上面是「总览 > 全部组件」，在总览页高亮 48ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 「全部组件」只在总览页本身高亮，在组件详情页上不高亮 32ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 本页目录列出四个分组，每一项都指向正文里对应的分组标题 82ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：light 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 310ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：dark 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 142ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 53ms
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 267ms
+   → /components/SoulRecipe：组件内容被 .docs-overview-thumb 裁掉了: expected 299.8957532051282 to be greater than or equal to 332
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 69ms
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Sheet（浮层（整屏遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 214ms
+   → /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > PrimaryTemplate（骨架）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 201ms
+   → /components/PrimaryTemplate：组件内容被 .docs-overview-thumb 裁掉了: expected 422.015625 to be greater than or equal to 569
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下 217ms
+   → /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 每张卡片都是：组件内容居中（±2px）、没有被裁掉 186ms
+   → /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/SoulRecipe：组件内容被 .docs-overview-thumb 裁掉了: expected 299.8957532051282 to be greater than or equal to 332
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------SoulRecipe-----------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:284:31
+    282|     const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁…
+    283|     expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLI…
+    284|     expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_…
+       |                               ^
+    285|     expect(content.left + content.width, where).toBeLessThanOrEqual(cl…
+    286|     expect(content.top + content.height, where).toBeLessThanOrEqual(cl…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Sheet（浮层（整屏遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------Sheet-----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:284:31
+    282|     const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁…
+    283|     expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLI…
+    284|     expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_…
+       |                               ^
+    285|     expect(content.left + content.width, where).toBeLessThanOrEqual(cl…
+    286|     expect(content.top + content.height, where).toBeLessThanOrEqual(cl…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > PrimaryTemplate（骨架）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/PrimaryTemplate：组件内容被 .docs-overview-thumb 裁掉了: expected 422.015625 to be greater than or equal to 569
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------PrimaryTemplate-----------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:284:31
+    282|     const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁…
+    283|     expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLI…
+    284|     expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_…
+       |                               ^
+    285|     expect(content.left + content.width, where).toBeLessThanOrEqual(cl…
+    286|     expect(content.top + content.height, where).toBeLessThanOrEqual(cl…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下
+AssertionError: /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/----------------------------1------1---CSS------------------------------------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:284:31
+    282|     const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁…
+    283|     expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLI…
+    284|     expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_…
+       |                               ^
+    285|     expect(content.left + content.width, where).toBeLessThanOrEqual(cl…
+    286|     expect(content.top + content.height, where).toBeLessThanOrEqual(cl…
+ ❯ test/browser/components-overview.test.tsx:339:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 每张卡片都是：组件内容居中（±2px）、没有被裁掉
+AssertionError: /components/Sheet：组件内容被 .docs-overview-thumb 裁掉了: expected 157.9375 to be greater than or equal to 302
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:284:31
+    282|     const where = `${name}：组件内容被 .${element.className.split(' ')[0]} 裁…
+    283|     expect(content.left, where).toBeGreaterThanOrEqual(clip.left - CLI…
+    284|     expect(content.top, where).toBeGreaterThanOrEqual(clip.top - CLIP_…
+       |                               ^
+    285|     expect(content.left + content.width, where).toBeLessThanOrEqual(cl…
+    286|     expect(content.top + content.height, where).toBeLessThanOrEqual(cl…
+ ❯ test/browser/components-overview.test.tsx:351:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  14:41:26
+   Duration  4.39s (transform 0ms, setup 128ms, import 452ms, tests 2.62s, environment 0ms)
+

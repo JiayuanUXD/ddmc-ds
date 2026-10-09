@@ -41,7 +41,7 @@ export function ExamplePreview({ contractName, demoName, isTemplate, title }: Ex
   const frameHeight = isTemplate ? vars.layout.screen.height : height !== undefined ? `${height}px` : vars.docs.componentPreviewMinHeight
 
   return (
-    // 槽就是设备框（.docs-preview-device：浅色画布、1px 边框、圆角，见 styles/component-page.css）：宽度是设备宽度、高度是内容高度，
+    // 槽就是设备框（.docs-preview-device：浅色画布、圆角，没有描边，见 styles/component-page.css）：宽度是设备宽度、高度是内容高度，
     // 都来自 layout.screen，不在文档站里另写设备尺寸。flexShrink: 0：预览区窄于设备宽度时槽保持设备宽度（预览区横向滚动），
     // iframe 还没挂载、槽还是空的时候也不被压窄
     <div

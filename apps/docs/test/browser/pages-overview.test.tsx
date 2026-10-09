@@ -465,13 +465,14 @@ describe('页面预览页：套着新外壳', () => {
     expect(typographyOf(article.querySelector('header > p')!), '副标题与总览页的导语同一套间距').toEqual(typographyOfClass('p', 'docs-page-lead docs-text-nav docs-fg-muted'))
   })
 
-  // 设计负责人 2026-09-30 看过深色外壳之后的决定：预览页里设备框外面的一圈是预览舞台（浅色白、深色 #1A1A1A），设备框（浅色画布、1px 边框、圆角）居中；
-  // 边框在设备框上，iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压窄两个像素，当时的设备宽度 375 只剩 373）。尺寸来自 layout.screen
+  // 设计负责人 2026-09-30 看过深色外壳之后的决定：预览页里设备框外面的一圈是预览舞台（浅色白、深色 #1A1A1A），设备框（浅色画布、圆角）居中；
+  // iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压窄两个像素，当时的设备宽度 375 只剩 373）。尺寸来自 layout.screen。
+  // 设备框原来还有 1px 边框，与组件页共用同一个设备框（.docs-preview-device），设计负责人 2026-10-09 要求去掉描边，这里一并没有了
   describe.each([
     ['light', 'rgb(255, 255, 255)'],
     ['dark', 'rgb(26, 26, 26)'],
   ] as const)('%s 主题下的舞台与设备框', (theme, stageColor) => {
-    it('舞台是预览舞台色，设备框是浅色画布、带 1px 边框与圆角，iframe 保持设备整宽整高', async () => {
+    it('舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
       await page.viewport(DESKTOP.width, DESKTOP.height)
       const entry = allPageNav[0]!
       const screen = await renderAt(`/pages/${entry.id}`)
@@ -486,7 +487,7 @@ describe('页面预览页：套着新外壳', () => {
       expect(getComputedStyle(stage).backgroundColor, '舞台').toBe(stageColor)
       expect(getComputedStyle(stage).borderTopWidth, '舞台的边框').toBe('1px')
       expect(getComputedStyle(device).backgroundColor, '设备框的浅色画布').toBe('rgb(255, 255, 255)')
-      expect(getComputedStyle(device).borderTopWidth, '设备框的边框').toBe('1px')
+      expect(getComputedStyle(device).borderTopWidth, '设备框没有描边（设计负责人 2026-10-09）').toBe('0px')
       expect(getComputedStyle(device).borderTopLeftRadius, '设备框的圆角是 --radius-12').toBe(root.getPropertyValue('--radius-12').trim())
       expect(getComputedStyle(iframe).borderTopWidth, 'iframe 自己没有边框').toBe('0px')
       expect(iframe.clientWidth, 'iframe 内容宽度是 layout.screen.width').toBe(parseFloat(root.getPropertyValue('--layout-screen-width')))

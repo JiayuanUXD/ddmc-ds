@@ -213,16 +213,16 @@ describe.each(['light', 'dark'] as const)('%s 主题下的表面与导航文字�
     expect(style(current).backgroundColor, '当前项悬停时还是当前项的底色，不换成悬停浅底').toBe(want.selected)
   })
 
-  it('示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，边框落在舞台上看得见', async () => {
+  // 设计负责人 2026-10-09 的要求：设备框去掉描边（原来是 1px 边框，边框色与分隔线同色、浅色画布只画到内边距为止）。四条边都没有边框；
+  // 浅色下画布与舞台同色、没有边界，深色下浅色画布本身在深色舞台上看得见
+  it('示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边', async () => {
     await renderButtonPage()
     const stage = first('.docs-example-preview')
     expect(style(stage).backgroundColor, '舞台：深色下不再是一大块白色').toBe(want.previewStage)
     const device = first('.docs-preview-device')
     expect(style(device).backgroundColor, '设备框里组件自己的浅色画布（组件只有浅色）').toBe(want.canvas)
-    expect(style(device).borderTopWidth, '设备框有 1px 边框').toBe('1px')
-    expect(style(device).borderTopColor, '边框与分隔线同色').toBe(want.divider)
-    // 浅色画布只画到内边距为止：边框落在舞台上。深色下边框是半透明白，画在白色画布上就看不见了
-    expect(style(device).backgroundClip).toBe('padding-box')
+    const s = style(device)
+    expect([s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth], '设备框四条边都没有边框').toEqual(['0px', '0px', '0px', '0px'])
   })
 
   it('代码块、参数表的表头、链接小标签、复制为 Markdown 按钮都是「内凹」的一档', async () => {

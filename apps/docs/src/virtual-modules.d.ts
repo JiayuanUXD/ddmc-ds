@@ -24,8 +24,23 @@ declare module 'virtual:ddmc-nav-index' {
 }
 
 declare module 'virtual:ddmc-thumbnails' {
+  /** 一张截图基准图里组件内容的包围盒，原图像素坐标（截图 1 像素 = 1 个 CSS 像素）。这是这个类型唯一的声明：插件（scripts/thumbnails-plugin.ts）直接引用它 */
+  export interface ThumbnailBox {
+    /** 原图的宽、高 */
+    imageWidth: number
+    imageHeight: number
+    /** 组件内容（与浅色画布色 docs.color.stage 不同的像素）的左上角与宽、高；整张图都是画布色时、整屏时就是整张图 */
+    x: number
+    y: number
+    width: number
+    height: number
+    /** 整屏：截图就是整个设备框（layout.screen），内容从顶上起铺满宽度（整屏遮罩的浮层、ImageViewer、骨架）。总览对它不加画布留白 */
+    fillsScreen: boolean
+  }
   /** 契约名 → 第一张示例截图基准图，相对仓库根 */
   export const thumbnailPaths: Record<string, string>
+  /** 契约名 → 那张基准图里组件内容的包围盒（总览卡片按它把组件居中，设计负责人 2026-10-09） */
+  export const thumbnailBoxes: Record<string, ThumbnailBox>
 }
 
 declare module 'virtual:ddmc-block-usage' {

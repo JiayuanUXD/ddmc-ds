@@ -195,7 +195,8 @@ describe('组件详情页', () => {
     expect(paintsDark(getComputedStyle(previewDocument.body).backgroundColor), '预览文档的 body 没有画深色底').toBe(false)
   })
 
-  it('浅色外壳里，舞台与设备框的画布都是白色；设备框在舞台里带 1px 边框', async () => {
+  // 设计负责人 2026-10-09 的要求：设备框去掉描边（原来这里断言「带 1px 边框」）。浅色下画布与舞台同色，不再有边界
+  it('浅色外壳里，舞台与设备框的画布都是白色；设备框没有描边', async () => {
     const screen = await renderAt('/components/Button')
     await screen.getByRole('radio', { name: '浅色' }).click()
     const iframe = screen.getByTitle('组件预览')
@@ -204,7 +205,7 @@ describe('组件详情页', () => {
     const device = iframe.element().closest('.docs-preview-device') as HTMLElement
     expect(getComputedStyle(stage).backgroundColor).toBe('rgb(255, 255, 255)')
     expect(getComputedStyle(device).backgroundColor).toBe('rgb(255, 255, 255)')
-    expect(getComputedStyle(device).borderTopWidth).toBe('1px')
+    expect(getComputedStyle(device).borderTopWidth).toBe('0px')
   })
 
   it('不存在的组件：显示未找到，外壳照常', async () => {
@@ -214,13 +215,14 @@ describe('组件详情页', () => {
   })
 })
 
-// 设备框（设计负责人 2026-09-30 看过深色外壳之后的决定）：预览槽就是设备框——浅色画布、设备宽度、内容高度、1px 边框、--radius-12 圆角，深色的舞台上读起来是一块
-// 浅色的手机屏幕。尺寸一律来自 layout.screen（参考机型现在是 390×844，设计负责人 2026-09-30 决定 D-7，原为 375×812），文档站里不另写设备尺寸，所以预览要自己跟着变。
+// 设备框（设计负责人 2026-09-30 看过深色外壳之后的决定）：预览槽就是设备框——浅色画布、设备宽度、内容高度、--radius-12 圆角，深色的舞台上读起来是一块
+// 浅色的手机屏幕。原来还有 1px 边框，设计负责人 2026-10-09 要求去掉。尺寸一律来自 layout.screen（参考机型现在是 390×844，设计负责人 2026-09-30 决定 D-7，
+// 原为 375×812），文档站里不另写设备尺寸，所以预览要自己跟着变。
 describe('预览区的设备框：尺寸来自 layout.screen', () => {
   const root = () => document.documentElement
   const cssVar = (name: string) => getComputedStyle(root()).getPropertyValue(name).trim()
 
-  it('iframe 保持设备整宽（边框在设备框上，不吃 iframe 的宽度）；设备框带 1px 边框与 --radius-12 圆角', async () => {
+  it('iframe 保持设备整宽；设备框没有描边、外宽就是设备宽度，带 --radius-12 圆角', async () => {
     const screen = await renderAt('/components/Button')
     const iframe = screen.getByTitle('组件预览')
     await expect.element(iframe).toBeInTheDocument()
@@ -230,8 +232,8 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
     expect(frame.getBoundingClientRect().width, 'iframe 的宽度就是设备宽度').toBe(deviceWidth)
     expect(frame.clientWidth, 'iframe 里的内容也是设备整宽（自带边框会把它压窄两个像素）').toBe(deviceWidth)
     const border = parseFloat(getComputedStyle(device).borderTopWidth)
-    expect(border).toBe(1)
-    expect(device.getBoundingClientRect().width, '设备框外宽 = 设备宽度加两侧边框').toBe(deviceWidth + 2 * border)
+    expect(border, '设备框没有描边（设计负责人 2026-10-09）').toBe(0)
+    expect(device.getBoundingClientRect().width, '设备框外宽 = 设备宽度（没有边框）').toBe(deviceWidth)
     expect(getComputedStyle(device).borderTopLeftRadius, '圆角是 --radius-12').toBe(cssVar('--radius-12'))
     expect(getComputedStyle(device).overflow, '圆角要裁住里面的 iframe').toBe('hidden')
   })

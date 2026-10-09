@@ -99,14 +99,16 @@ describe('构建期数据插件登记依赖文件（开发服务器下改动后�
     expectExistingAbsolutePaths('指南列表', watched)
   })
 
-  it('缩略图映射：每个契约的示例文件与解析到的截图基准图', async () => {
+  // 设计负责人 2026-10-09 起缩略图映射还量每张图里组件内容的包围盒，判断背景要读浅色画布色（docs.color.stage，在设计变量清单 tokens.json 里），
+  // 清单也要登记：画布色改了，包围盒跟着重算
+  it('缩略图映射：每个契约的示例文件与解析到的截图基准图，以及量包围盒时读的设计变量清单', async () => {
     const watched = await watchedFilesOf(thumbnailsPlugin(), THUMBNAILS_VIRTUAL_ID)
     const { all } = await loadNodeContracts()
     const map = await resolveThumbnailPaths(REPO_ROOT)
     const demoFiles = all.map((c) => join(REPO_ROOT, c.source, `${c.source.split('/').at(-1)}.demos.tsx`))
     const baselines = Object.values(map).map((rel) => join(REPO_ROOT, rel))
     expect(baselines.length).toBe(all.length)
-    expect(watched).toEqual(expect.arrayContaining([...demoFiles, ...baselines]))
+    expect(watched).toEqual(expect.arrayContaining([...demoFiles, ...baselines, join(REPO_ROOT, 'packages/tokens/dist/tokens.json')]))
     expectExistingAbsolutePaths('缩略图映射', watched)
   })
 

@@ -1,0 +1,19 @@
+ M README.md
+ M apps/docs/README.md
+ M apps/docs/package.json
+ M apps/docs/scripts/thumbnails-plugin.ts
+ M apps/docs/src/data/thumbnails.ts
+ M apps/docs/src/pages/components/ComponentsOverview.tsx
+ M apps/docs/src/pages/components/ExampleCard.tsx
+ M apps/docs/src/pages/pages/PagePreview.tsx
+ M apps/docs/src/styles/component-page.css
+ M apps/docs/src/styles/overview.css
+ M apps/docs/src/virtual-modules.d.ts
+ M apps/docs/test/browser/component-page.test.tsx
+ M apps/docs/test/browser/components-overview.test.tsx
+ M apps/docs/test/browser/pages-overview.test.tsx
+ M apps/docs/test/browser/surface-layers.test.tsx
+ M apps/docs/test/plugin-watch-files.test.ts
+ M apps/docs/test/shell-data.test.ts
+ M pnpm-lock.yaml
+?? docs/superpowers/reports/2026-10-09-preview-polish-evidence/

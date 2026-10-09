@@ -7,7 +7,11 @@
 //   （gzip 8.5 kB）。开发服务器里地址后面会多一段 ?no-inline，只是文字上的差别。
 // - glob 是 eager 的：dist 里带着匹配到的全部基准图（265 张，内容相同的合并后 250 个文件、约 3.7 MB），但它们不进首屏
 //   （总览页按需加载），浏览器也只请求页面上引用到的那些（img 是 loading="lazy"，靠近视口才请求）。
-import { thumbnailPaths } from 'virtual:ddmc-thumbnails'
+// - thumbnailBoxes 是每张图里组件内容的包围盒（构建期量好，见 scripts/thumbnails-plugin.ts），总览卡片按它把组件裁出来、居中（设计负责人 2026-10-09）。
+import { thumbnailBoxes, thumbnailPaths } from 'virtual:ddmc-thumbnails'
+import type { ThumbnailBox } from 'virtual:ddmc-thumbnails'
+
+export type { ThumbnailBox }
 
 const urls = import.meta.glob('../../../../packages/*/test/browser/__screenshots__/**/*-chromium-darwin.png', {
   eager: true,
@@ -18,4 +22,8 @@ const urls = import.meta.glob('../../../../packages/*/test/browser/__screenshots
 export function thumbnailUrl(contractName: string): string | undefined {
   const rel = thumbnailPaths[contractName]
   return rel ? urls[`../../../../${rel}`] : undefined
+}
+
+export function thumbnailBox(contractName: string): ThumbnailBox | undefined {
+  return thumbnailBoxes[contractName]
 }
