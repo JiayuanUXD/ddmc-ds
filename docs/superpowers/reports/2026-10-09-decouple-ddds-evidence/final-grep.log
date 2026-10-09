@@ -1,0 +1,12 @@
+# 命令：grep -rIli ddds packages apps tools content census README.md docs/guides docs/conventions --exclude-dir=node_modules --exclude-dir=dist
+packages/blocks/test/browser/touch-targets.test.tsx
+tools/governance/src/seeds-phase1.ts
+tools/governance/src/seeds-phase3.ts
+tools/governance/src/seeds-phase5.ts
+exit=0
+
+# 命令：grep -rnE "homedir|App/ddds|dddsRoot|DDDS_DIR|DDDS_ROOT" 代码与配置（.ts .tsx .mjs .js .json），排除 node_modules、dist
+tools/governance/src/seeds-phase5.ts:119:  '已按 Q4 A 删除（设计负责人授权按推荐执行，接手 T9）：ddds src/dev/pages/我的.tsx 只有过期会员态（文件第 2 行注释），以下状态、变体与变量在 ddds 全仓库没有来源（grep -rn 黑金 ~/App/ddds/src 为空），一并删除：',
+tools/governance/src/seeds-phase5.ts:293:      '这些在 ddds 全仓库查不到（grep -rn 黑金 ~/App/ddds/src 为空），变量描述原写「来自 ddds 「我的」黑金卡视觉规范」（复验收 C2、§4 严重-2）；ddds 我的.tsx 只有过期会员态（文件第 2 行注释）。' +
+tools/structure/test/independent-repo.test.ts:112:      // join(homedir(), 'App/<旧仓库>') 或 join(…, 'App', '<旧仓库>')
+exit=0

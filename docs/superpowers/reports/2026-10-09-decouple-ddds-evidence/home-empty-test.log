@@ -1,0 +1,146 @@
+# 命令：HOME=<空目录> PLAYWRIGHT_BROWSERS_PATH=/Users/liujiayuan/Library/Caches/ms-playwright pnpm -r --no-bail run test
+# 空 HOME：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/empty-home（运行前 ls -A 为空：       0 项）；检出提交 b1a1561
+# 开始：2026-10-09 15:39:06 CST
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.7.0.tgz
+Scope: 12 of 13 workspace projects
+packages/tokens test$ vitest run
+packages/tokens test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/tokens
+packages/tokens test:  Test Files  6 passed (6)
+packages/tokens test:       Tests  318 passed (318)
+packages/tokens test:    Start at  15:43:00
+packages/tokens test:    Duration  742ms (transform 515ms, setup 0ms, import 1.18s, tests 1.07s, environment 0ms)
+packages/tokens test: Done
+tools/token-lint test$ vitest run
+tools/governance test$ vitest run
+packages/ui test$ vitest run
+tools/governance test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/governance
+tools/token-lint test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/token-lint
+packages/ui test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/ui
+tools/governance test:  Test Files  7 passed (7)
+tools/governance test:       Tests  100 passed (100)
+tools/governance test:    Start at  15:43:01
+tools/governance test:    Duration  454ms (transform 1.31s, setup 0ms, import 1.76s, tests 337ms, environment 0ms)
+tools/governance test: Done
+tools/token-lint test:  Test Files  6 passed (6)
+tools/token-lint test:       Tests  125 passed (125)
+tools/token-lint test:    Start at  15:43:01
+tools/token-lint test:    Duration  1.58s (transform 597ms, setup 0ms, import 1.12s, tests 1.77s, environment 0ms)
+tools/token-lint test: Done
+packages/ui test: 3:43:09 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+packages/ui test:  Test Files  48 passed (48)
+packages/ui test:       Tests  1677 passed (1677)
+packages/ui test:    Start at  15:43:01
+packages/ui test:    Duration  21.09s (transform 58.58s, setup 3.32s, import 91.90s, tests 28.61s, environment 2ms)
+packages/ui test: Done
+packages/biz test$ vitest run
+tools/figma test$ vitest run
+tools/figma test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/figma
+packages/biz test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/biz
+tools/figma test:  Test Files  22 passed (22)
+tools/figma test:       Tests  341 passed (341)
+tools/figma test:    Start at  15:43:28
+tools/figma test:    Duration  659ms (transform 2.45s, setup 0ms, import 3.66s, tests 765ms, environment 1ms)
+tools/figma test: Done
+packages/biz test:  Test Files  16 passed (16)
+packages/biz test:       Tests  373 passed (373)
+packages/biz test:    Start at  15:43:28
+packages/biz test:    Duration  8.35s (transform 27.67s, setup 5.50s, import 62.65s, tests 7.10s, environment 0ms)
+packages/biz test: Done
+packages/blocks test$ vitest run
+packages/blocks test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/blocks
+packages/blocks test:  Test Files  21 passed (21)
+packages/blocks test:       Tests  1167 passed (1167)
+packages/blocks test:    Start at  15:43:41
+packages/blocks test:    Duration  15.58s (transform 38.54s, setup 4.49s, import 108.26s, tests 22.79s, environment 0ms)
+packages/blocks test: Done
+tools/structure test$ vitest run
+packages/page test$ vitest run
+tools/structure test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/structure
+packages/page test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/packages/page
+tools/structure test:  Test Files  6 passed (6)
+tools/structure test:       Tests  1365 passed (1365)
+tools/structure test:    Start at  15:44:00
+tools/structure test:    Duration  1.16s (transform 1.35s, setup 0ms, import 2.15s, tests 1.02s, environment 0ms)
+tools/structure test: Done
+packages/page test: 共 2 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 1 个页面中的 1 个。
+packages/page test: 共 1 个错误、0 个警告，涉及 2 个页面中的 1 个。
+packages/page test: 出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-kUsScy/tokens.json，请先运行 pnpm tokens:build
+packages/page test:  Test Files  30 passed (30)
+packages/page test:       Tests  469 passed (469)
+packages/page test:    Start at  15:44:00
+packages/page test:    Duration  23.38s (transform 22.84s, setup 3.47s, import 65.58s, tests 34.57s, environment 1ms)
+packages/page test: Done
+apps/docs test$ vitest run
+apps/export test$ vitest run
+apps/export test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/export
+apps/docs test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/apps/docs
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: transforming...
+apps/export test: ✓ 1421 modules transformed.
+apps/export test: ✓ 1199 modules transformed.
+apps/export test: ✓ 1296 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: rendering chunks...
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: computing gzip size...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1363 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1352 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1324 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1250 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1250 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/export test: transforming...
+apps/export test: ✓ 1265 modules transformed.
+apps/export test: rendering chunks...
+apps/export test: computing gzip size...
+apps/docs test: 3:44:39 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="Cart" size=24
+apps/docs test: 3:44:39 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+apps/export test:  Test Files  7 passed (7)
+apps/export test:       Tests  81 passed (81)
+apps/export test:    Start at  15:44:24
+apps/export test:    Duration  16.19s (transform 1.34s, setup 0ms, import 3.15s, tests 16.87s, environment 0ms)
+apps/export test: Done
+apps/docs test: 3:44:50 PM [vite] (client) [Unhandled error] TypeError: text.replace is not a function
+apps/docs test:  > cell src/pages/components/component-markdown.ts:62:14
+apps/docs test:     60 |  
+apps/docs test:     61 |  function cell(text: string): string {
+apps/docs test:     62 |    return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+apps/docs test:        |                ^
+apps/docs test:     63 |  }
+apps/docs test:     64 |  
+apps/docs test:  > buildComponentMarkdown src/pages/components/component-markdown.ts:113:46
+apps/docs test:  > onClick src/pages/components/CopyMarkdownButton.tsx:17:14
+apps/docs test:  > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+apps/docs test:  > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+apps/docs test:  > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+apps/docs test:  > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+apps/docs test:  > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+apps/docs test:  > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+apps/docs test:  > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+apps/docs test:  Test Files  54 passed (54)
+apps/docs test:       Tests  1238 passed (1238)
+apps/docs test:    Start at  15:44:24
+apps/docs test:    Duration  29.68s (transform 76.70s, setup 41.77s, import 156.57s, tests 248.86s, environment 2ms)
+apps/docs test: Done
+exit=0
+# 结束：2026-10-09 15:44:54 CST

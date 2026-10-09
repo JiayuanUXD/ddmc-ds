@@ -1,0 +1,8 @@
+# 命令：pnpm install --frozen-lockfile
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds（提交 b1a1561）
+# 开始：2026-10-09 15:35:54 CST
+Scope: all 13 workspace projects
+Already up to date
+Done in 168ms using pnpm v11.7.0
+# 结束：2026-10-09 15:35:55 CST
+exit=0

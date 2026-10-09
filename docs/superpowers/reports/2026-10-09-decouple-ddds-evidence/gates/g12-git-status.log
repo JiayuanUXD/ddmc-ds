@@ -1,0 +1,10 @@
+# 命令：git status --short（之前先 git restore 只有时间戳变化的文件）
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds（提交 b1a1561）
+# 开始：2026-10-09 15:38:20 CST
+# git restore -- governance/census/2026-09-26-proxy-5/coverage.json
+# git restore -- governance/census/2026-09-26-proxy-5/coverage.md
+# git restore -- packages/tokens/dist/tokens-lite.json
+# git restore -- packages/tokens/dist/tokens.json
+# git status --short 输出为空
+# 结束：2026-10-09 15:38:20 CST
+exit=0

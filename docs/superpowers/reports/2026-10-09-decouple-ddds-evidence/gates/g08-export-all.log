@@ -1,0 +1,129 @@
+# 命令：pnpm export
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds（提交 b1a1561）
+# 开始：2026-10-09 15:38:06 CST
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1324 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-B9FJT-ef.js
+[plugin vite:singlefile] Inlining: style-Dc4pATPr.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-aPLiJd/third-party-notices.txt   23.45 kB │ gzip:   2.29 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-aPLiJd/index.html               881.09 kB │ gzip: 367.92 kB
+
+✓ built in 319ms
+✓ cart.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1352 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CCtsBxN8.js
+[plugin vite:singlefile] Inlining: style-C2P6_BxM.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dsFha7/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dsFha7/index.html               1,574.38 kB │ gzip: 856.87 kB
+
+✓ built in 765ms
+✓ category.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1250 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-B5rZLaGK.js
+[plugin vite:singlefile] Inlining: style-C2P6_BxM.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-PY02dJ/third-party-notices.txt   26.13 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-PY02dJ/index.html               628.06 kB │ gzip: 198.56 kB
+
+✓ built in 253ms
+✓ checkout.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1363 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-C_TuzsY3.js
+[plugin vite:singlefile] Inlining: style-Dc4pATPr.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-vXr6my/third-party-notices.txt     23.44 kB │ gzip:     2.28 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-vXr6my/index.html               2,265.90 kB │ gzip: 1,347.76 kB
+
+✓ built in 1.04s
+✓ home.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1265 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BdElS3wK.js
+[plugin vite:singlefile] Inlining: style-C2P6_BxM.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-NcCJtu/third-party-notices.txt   26.14 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-NcCJtu/index.html               920.09 kB │ gzip: 416.48 kB
+
+✓ built in 316ms
+✓ order-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1421 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-9gjstz7N.js
+[plugin vite:singlefile] Inlining: style-C2P6_BxM.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-LyuGHY/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-LyuGHY/index.html               1,134.90 kB │ gzip: 517.03 kB
+
+✓ built in 294ms
+✓ product-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1250 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-zZMGfzvg.js
+[plugin vite:singlefile] Inlining: style-C2P6_BxM.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Zu7Vw3/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Zu7Vw3/index.html               1,071.92 kB │ gzip: 438.30 kB
+
+✓ built in 349ms
+✓ profile.html
+
+预算检查：
+  ✅ cart.html  860 KB / 2253 KB（余量 1392 KB）
+     JS 559 KB · CSS 71 KB · 图片 230 KB（3 张）· 其它 0 KB · 图标 5 个
+  ✅ category.html  1537 KB / 2253 KB（余量 715 KB）
+     JS 616 KB · CSS 73 KB · 图片 849 KB（31 张）· 其它 0 KB · 图标 5 个
+  ✅ checkout.html  613 KB / 2253 KB（余量 1639 KB）
+     JS 528 KB · CSS 73 KB · 图片 12 KB（5 张）· 其它 0 KB · 图标 9 个
+  ✅ home.html  2213 KB / 2253 KB（余量 40 KB）
+     JS 661 KB · CSS 71 KB · 图片 1480 KB（30 张）· 其它 0 KB · 图标 7 个
+  ✅ order-detail.html  899 KB / 2253 KB（余量 1354 KB）
+     JS 526 KB · CSS 73 KB · 图片 299 KB（14 张）· 其它 0 KB · 图标 9 个
+  ✅ product-detail.html  1108 KB / 2253 KB（余量 1144 KB）
+     JS 661 KB · CSS 73 KB · 图片 374 KB（13 张）· 其它 0 KB · 图标 17 个
+  ✅ profile.html  1047 KB / 2253 KB（余量 1206 KB）
+     JS 691 KB · CSS 73 KB · 图片 282 KB（9 张）· 其它 0 KB · 图标 2 个
+
+✅ 导出完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/dist-html
+# 结束：2026-10-09 15:38:11 CST
+exit=0
