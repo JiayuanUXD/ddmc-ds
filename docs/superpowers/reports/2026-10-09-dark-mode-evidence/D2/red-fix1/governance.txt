@@ -1,0 +1,118 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/tools/governance
+
+ ❯ test/seeds-phase6.test.ts (10 tests | 5 failed) 206ms
+     × tokens.darkPalette：列出新登记的 35 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的 18ms
+     × tokens.darkPalette：另列按对照表取夜间值的 11 个组件值、按夜间设计稿取夜间值的 72 个组件值，各有小标题与个数 16ms
+     × tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 95 个组件值（按规则推出 56、推不出 39），每条带推导理由 16ms
+     × tokens.darkDerived：夜间稿另有取值、按规则没照它取的分割线 4 条，detail 写出夜间稿的节点与取值，摘要提出「分割线夜间是 #2D2D2D 还是 #515151」 15ms
+     × tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 3 条与组件值 13 条，detail 里这 16 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/seeds-phase6.test.ts > 阶段 6 固定项（组件暗黑模式 D1） > tokens.darkPalette：列出新登记的 35 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的
+AssertionError: expected [ 'color.blue.900', …(30) ] to deeply equal [ 'color.blue.900', …(34) ]
+
+- Expected
++ Received
+
+@@ -14,12 +14,10 @@
+    "color.neutral.850",
+    "color.neutral.950",
+    "color.orange.350",
+    "color.orange.800",
+    "color.orange.900",
+-   "color.rank-gold.250",
+-   "color.rank-gold.550",
+    "color.rank-gold.825",
+    "color.rank-gold.850",
+    "color.rank-gold.860",
+    "color.rank-gold.860-a30",
+    "color.rank-gold.865",
+@@ -30,8 +28,6 @@
+    "color.red.450",
+    "color.red.600",
+    "color.red.600-a8",
+    "color.red.900",
+    "color.red.950",
+-   "color.yellow.800",
+-   "color.yellow.800-a40",
+  ]
+
+ ❯ test/seeds-phase6.test.ts:72:39
+     70|   it('tokens.darkPalette：列出新登记的 35 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），…
+     71|     const detail = item('tokens.darkPalette').detail!
+     72|     expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().s…
+       |                                       ^
+     73|     const semantic = linePaths(detail, '语义 ')
+     74|     expect(semantic).toHaveLength(32)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/seeds-phase6.test.ts > 阶段 6 固定项（组件暗黑模式 D1） > tokens.darkPalette：另列按对照表取夜间值的 11 个组件值、按夜间设计稿取夜间值的 72 个组件值，各有小标题与个数
+AssertionError: expected [ …(93) ] to have a length of 83 but got 93
+
+- Expected
++ Received
+
+- 83
++ 93
+
+ ❯ test/seeds-phase6.test.ts:89:23
+     87|     const detail = item('tokens.darkPalette').detail!
+     88|     const component = linePaths(detail, '组件值 ')
+     89|     expect(component).toHaveLength(11 + 72)
+       |                       ^
+     90|     expect(new Set(component).size).toBe(component.length)
+     91|     expect(detail).toMatch(/按对照表取夜间值的设计变量（43 个，语义颜色 32、组件值 11）/)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/seeds-phase6.test.ts > 阶段 6 固定项（组件暗黑模式 D1） > tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 95 个组件值（按规则推出 56、推不出 39），每条带推导理由
+AssertionError: expected [ 'button.danger-gradient-bg', …(47) ] to have a length of 56 but got 48
+
+- Expected
++ Received
+
+- 56
++ 48
+
+ ❯ test/seeds-phase6.test.ts:110:48
+    108|     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
+    109|     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.sl…
+    110|     expect(rule.filter((p) => !isSemantic(p))).toHaveLength(56)
+       |                                                ^
+    111|     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(39)
+    112|     for (const line of detail.split('\n').filter((l) => l.startsWith('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/seeds-phase6.test.ts > 阶段 6 固定项（组件暗黑模式 D1） > tokens.darkDerived：夜间稿另有取值、按规则没照它取的分割线 4 条，detail 写出夜间稿的节点与取值，摘要提出「分割线夜间是 #2D2D2D 还是 #515151」
+AssertionError: order-info-rows.divider: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/seeds-phase6.test.ts:123:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/seeds-phase6.test.ts > 阶段 6 固定项（组件暗黑模式 D1） > tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 3 条与组件值 13 条，detail 里这 16 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行
+AssertionError: expected '组件暗黑模式的夜间取值里，没有照配色方案（Figma J8ggVhfJYK…' to contain '组件值 13 条'
+
+Expected: "组件值 13 条"
+Received: "组件暗黑模式的夜间取值里，没有照配色方案（Figma J8ggVhfJYKHceGctw21hOo 7256:28010）的对照表逐值取的。现状：共 102 个——语义颜色按规则推出 12 个、推不出 7 个（D1）；组件值按规则推出 48 个、推不出 35 个（D2，按规则推出的多数是夜间不变：彩色、按钮底、商品图与背景图上的遮罩、黑色投影）。其中白天取值对照表里有、按用途故意没照表取的，请单独看：语义颜色 3 条——color.border.subtle（对照表有 #F5F5F5 → #0C0C0C）、color.icon.inverse（对照表有 #FFFFFF → #1F1F1F）、color.text.inverse（对照表有 #FFFFFF → #1F1F1F），反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景；组件值 8 条——home-indicator.bar-color-dark（对照表有 #FFFFFF → #1F1F1F）、home-indicator.bar-color-light（对照表有 #000000 → #FFFFFF）、notification.tag-bg（对照表有 #808080 → #999999）、quantity-control.disabled-fill（对照表有 #CCCCCC → #515151）、search-bar.divider-bg（对照表有 #CCCCCC → #515151）、status-bar.pill-bg（对照表有 #000000 → #FFFFFF）、swiper.indicator-active-dot-color（对照表有 #FFFFFF → #1F1F1F）、keyboard.key-text（对照表有 #000000 → #FFFFFF），横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则「所有分割线换 6 号色」「标签填充色换 6 号色」取 #2D2D2D。按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D；另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，会员深绿与会员金两个渐变保留浅色取值；组件值推不出的（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。每条的取值与理由见 detail，全部标暂定。选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。建议：先看「推不出」的 42 条，尤其会员文字的对比度与遮罩深浅；按规则推出的建议认可。决定前的做法：按 detail 的取值实现，取值都经设计变量，改值不改组件代码。"
+
+ ❯ test/seeds-phase6.test.ts:138:23
+    136|     const i = item('tokens.darkDerived')
+    137|     expect(i.summary).toContain('语义颜色 3 条')
+    138|     expect(i.summary).toContain('组件值 13 条')
+       |                       ^
+    139|     for (const p of ['color.text.inverse', 'color.icon.inverse', 'colo…
+    140|     const lines = i.detail!.split('\n')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed (10)
+   Start at  22:48:35
+   Duration  362ms (transform 54ms, setup 0ms, import 91ms, tests 206ms, environment 0ms)
+

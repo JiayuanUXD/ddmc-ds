@@ -1,0 +1,54 @@
+## pnpm governance check --phase 0
+阶段 0 还有 1 条待确认：
+  - conventions.naming  命名规范 v1：代码标识用英文、中文作显示名；设计变量路径「类别.用途.变体.状态」；各平台名字转�
+阶段 0 有 2 条代为决定、待设计负责人追认：
+  - rules.snap（当前状态：已接受；说明：证据：本阶段用这套取舍规则跑代理普查（governance/census/2026-09-26-proxy/），最终覆
+  - rules.lintExemptions（当前状态：已接受；说明：证据：阶段 2 Task 4 已按这份豁免清单实际跑通 pnpm lint:tokens（新增 TL_PRIMIT
+## pnpm governance check --phase 1
+阶段 1 还有 3 条待确认：
+  - conventions.namingRevision  命名规范 dimension 修订：阶段 1 对命名规范 v1（阶段 0 待确认项 conventions.naming）做了一处修订（�
+  - rules.figmaWriteback  Figma 回写插件验证：回写文件 packages/tokens/dist/figma/{primitive,semantic,component,composite}.json（阶段 1 final-fix-
+  - tokens.provisional  暂定设计变量：阶段 0 的真实普查因等待设计负责人提供 Figma 令牌尚未执行（任务被阻塞），阶段 1 全
+## pnpm governance check --phase 2
+阶段 2 还有 5 条待确认：
+  - conventions.modes  模式结构确认：语义颜色文件按 <名>.<模式>.json 命名声明所属模式：light 是默认模式，取值随主流程解�
+  - rules.deprecationFlow  弃用流程确认：阶梯改名/合并不直接改名（会波及所有引用它的组件），改走弃用流程：源文件给要
+  - rules.figmaCompare  Figma 变量核对的实际核对：核对工具 pnpm tokens:compare-figma <文件1> [文件2 …] 已就位：自动识别嵌套 DTCG�
+  - rules.phase2Exceptions  例外清单确认：阶段 2 代为决定登记的覆盖率例外需要设计负责人逐条确认：当前有效的例外以 gover
+  - tokens.yellow50Placeholder  color.yellow.50 是推算值，不是普查取样，等待设计负责人核对：color.yellow.50（#FFF9E5）是本任务代为
+阶段 2 有 19 条代为决定、待设计负责人追认：
+  - exception.typography-auto-line-height（当前状态：已接受）  文字样式行高为 auto 的取值登记为例外：这些取值行高均为 auto（�
+  - exception.radius-full-round（当前状态：已接受）  归并到 radius.full：有限数值实现全圆角：radius.full（9999px）的既有说明已�
+  - exception.spacing-space-between-artifact（当前状态：已接受）  227px 间距是 Figma 自动布局 space-between 的派生值：设计上下文「�
+  - exception.opacity-binary-visibility（当前状态：已接受）  透明度 0 是二元可见性开关，非需要标准化的取值：ddds「关联推荐�
+  - exception.soul-recipe-illustration-colors（当前状态：已推翻；说明：final-fix-C（C7）：重新核对后确认这 4 个取值是界面 UI 颜�
+  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯
+  - scale.color（当前状态：已接受；说明：证据：候选色板 12 个候选色，低频 31 个，候选覆盖率 85.9%（governance/census/2026-09-
+  - scale.gradient（当前状态：已接受；说明：证据：代理普查未能自动聚出候选渐变——各渐变角度/色标高度个体化，29 个
+  - scale.opacity（当前状态：已修改；说明：证据：代理普查里图层透明度取值仅 4 次，均低于最低候选出现次数 3，未能自
+  - scale.radius（当前状态：已接受；说明：证据：候选圆角阶梯 1.69/2/3/4/6/8/9/12/14/100，以 3 为基数覆盖 64.0%，候选覆盖率 95
+  - scale.shadow（当前状态：已接受；说明：证据：代理普查里阴影取值仅 5 次，未达最低候选出现次数 3，未能自动聚类（g
+  - scale.size.strokeWeight（当前状态：已接受；说明：证据：候选描边宽度阶梯 0.5/0.6/1，候选覆盖率 94.0%（governance/census/2026-0
+  - scale.spacing（当前状态：已接受；说明：证据：候选间距阶梯（19 个值：1/1.5/2/2.5/3/3.5/4/5/6/8/9/10/11/12/14/15/16/18/24），以 3
+  - scale.textStyles（当前状态：已接受；说明：证据：候选文字样式 22 个组合（字号 9/10/11/12/13/14/16/20/24；字重 400/500/600/700�
+  - exception.approximate-or-missing-font-family（当前状态：已接受）  近似或缺失字族替换，归并到已有组件变量：2 组取值都是「
+  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度
+  - exception.fzcuyuan-decorative-one-off-font（当前状态：已接受）  FZCuYuan 手写体，商品卡片图片角标一次性装饰字体：「商品图-
+  - exception.menu-triangle-border-css-hack（当前状态：已接受）  Menu 三角箭头的 CSS border 三角形技巧，不是描边设计取值：ddds「M
+  - exception.review-area-rate-label-tracking-glyph（当前状态：已接受）  评价区好评率标签单字符异常字距，Figma 导出的单字符怪�
+## pnpm governance check --phase 3
+阶段 3 还有 6 条待确认：
+  - component.candidates  候选组件识别：代理普查的结构指纹没有产生候选组件（governance/census/2026-09-26-proxy-5/structures.json 的 ca
+  - component.derivedIconFamilies  衍生图标族（非 Figma 图标库资产）：阶段 3 新增了 8 个不在 Figma 图标库（DDMC APP UI Kits 组件库�
+  - component.visualNormalizations  视觉归一化——设计负责人可能想推翻的裁决：阶段 3 有三处主会话代为裁决的视觉归一化，�
+  - rules.antdWrappers  antd-mobile 封装组件名单与退出条件：总体方案 §5.3 的候选清单（日期选择、级联选择、选择器、下拉刷
+  - rules.componentStatus  组件 status 标注规则：契约 v2 的 status 字段如实标注（阶段方案 §3）：ui 层组件必须同时满足三条才�
+  - rules.contractV2Migration  契约 v2 迁移确认：契约从 v1 一次性迁移到 v2，不留兼容层（阶段方案 §3）：事件带载荷定义（eve
+## pnpm governance check --phase 4
+阶段 4 没有待确认项。
+## pnpm governance check --phase 5
+阶段 5 没有待确认项。
+## pnpm governance check --phase 6
+阶段 6 还有 2 条待确认：
+  - tokens.darkDerived  没有照对照表逐值取的暗色取值：组件暗黑模式的夜间取值里，没有照配色方案（Figma J8ggVhfJYKHceGctw21hOo
+  - tokens.darkPalette  暗色原始色与语义映射：组件暗黑模式按设计负责人给的配色方案（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配�

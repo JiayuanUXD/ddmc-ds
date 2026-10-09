@@ -1,7 +1,10 @@
 # D2 用到的 Figma 节点（文件「暗黑模式」，Figma API 逐个核对）
 
-2026-10-09 用 Figma REST API 读了下面 15 个页面（CANVAS）的完整节点树（令牌只经环境变量使用、只发往 api.figma.com），在里面找夜间稿；其中我的页、选择收货地址、新品、疯抢、绿卡会员五页没有找到用得上的夜间稿（我的页只有浅色稿）。
-另外 96 个节点是组件值夜间取值的说明里写到的，都在读到的节点树里、可见（visible）。全部 111 个已登记进 tools/structure/test/fixtures/figma-verified-nodes.json（文件 J8ggVhfJYKHceGctw21hOo，basis=figma-api）。
+2026-10-09 用 Figma REST API 读了下面 15 个页面（CANVAS）的完整节点树（令牌只经环境变量使用、只发往 api.figma.com），在里面找夜间稿。
+我的页只有浅色稿；选择收货地址（6 个夜间屏）、新品（4 个）、绿卡会员（13 个，会员中心本来就是深色卡面）有夜间屏，但没有与组件值对应的图层；
+疯抢（18 个夜间屏）里有两组用得上——金色营销标签（3777:76557 等，底 #4D452D、描边 #7B5A1F、字 #CEA066）与榜单标签（3764:24828 等，底 #1F1F1F、描边 #E3CA9E、字 #AF8049），
+第一版漏看了，评审 M1 指出后补上（评审修复）。
+另外 105 个节点是组件值夜间取值的说明里写到的，都在读到的节点树里、可见（visible），各自的原始取值见 node-values.md。全部 120 个已登记进 tools/structure/test/fixtures/figma-verified-nodes.json（文件 J8ggVhfJYKHceGctw21hOo，basis=figma-api）。
 
 ## 页面
 
@@ -123,3 +126,12 @@
 | 895:38057 | System/Keyboards/iPhone/Light/Alphabetic | 2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 keyboard.bg 的夜间取值说明里 |
 | 895:38510 | 后4位重复 | 2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 keyboard.bg 的夜间取值说明里 |
 | 895:38585 | Numeric Keyboard | 2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 keyboard.bg 的夜间取值说明里 |
+| 2315:25794 | Toggle | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「深色模式开关」页的 INSTANCE；用在 switch.thumb-shadow 的夜间取值说明里 |
+| 3758:14198 | 营销标签 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 FRAME；用在 product-card.rank-tag-bg 的夜间取值说明里 |
+| 3764:24828 | 营销标签 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 FRAME；用在 product-card.rank-tag-text 的夜间取值说明里 |
+| 3777:66965 | 标签/营销 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 promo-bar.gold-chip-border、promo-bar.surge-border 的夜间取值说明里 |
+| 3777:76557 | 标签/营销 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 color.rank-gold.550、product-card.rank-tag-bg、product-card.rank-tag-text、promo-bar.gold-chip-border、promo-bar.gold-chip-text、promo-bar.surge-bg、promo-bar.surge-border、promo-bar.surge-text 的夜间取值说明里 |
+| 4755:14969 | 详细信息 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 coupon-card.divider 的夜间取值说明里 |
+| 4755:15039 | coupon | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「我的优惠券列表」页的 INSTANCE；用在 color.rank-gold.250、color.yellow.800、color.yellow.800-a40、profile-header.subcard-tag-bg、profile-header.subcard-tag-color 的夜间取值说明里 |
+| 4953:44772 | 标签/营销 | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 color.rank-gold.550、promo-bar.gold-chip-border、promo-bar.gold-chip-text、promo-bar.surge-border 的夜间取值说明里 |
+| 7768:8534 | Rectangle | 2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「Brown2」一行的夜间色块；用在 color.rank-gold.250、profile-header.subcard-tag-color 的夜间取值说明里 |
