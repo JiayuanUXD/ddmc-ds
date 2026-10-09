@@ -61,7 +61,8 @@ export function PreviewComponent() {
   const name = searchParams.get('name')
   const demoName = searchParams.get('demo')
   const contract = name ? allContracts.find((c) => c.name === name) : undefined
-  const demo = name ? allDemos[name]?.find((d) => d.name === demoName) : undefined
+  // 只认示例表自己的键（Object.hasOwn）：name=constructor 这类查询参数会顺着原型链查到函数，再调它的 .find 就崩了（评审 Minor 3 的同类写法）
+  const demo = name && Object.hasOwn(allDemos, name) ? allDemos[name]!.find((d) => d.name === demoName) : undefined
   const measureRef = useRef<HTMLDivElement>(null)
 
   useReportContentHeight(measureRef)

@@ -30,14 +30,20 @@ const COVERAGE_LEAD = '普查到的取值里，有多少已经有对应的设计
  * 写成一条路由会让首屏入口多 74 字节（实测），首屏入口不能比删页之前大；代价是打开旧地址时先下载这一页的 chunk 再跳走。 */
 const RETIRED_CATEGORY_REDIRECTS: Record<string, string> = { component: '/components' }
 
+/** 用地址里的类别名查表：只认表自己的键（Object.hasOwn）。直接 `table[category]` 会顺着原型链查到 constructor、toString 这类
+ * 函数——标题变成「设计变量 · 」、跳转表拿函数当跳转地址，正文一片空白（评审 Minor 3，2026-10-09） */
+function ownEntry(table: Record<string, string>, key: string | undefined): string | undefined {
+  return key !== undefined && Object.hasOwn(table, key) ? table[key] : undefined
+}
+
 export function TokensPage() {
   const { category } = useParams<{ category: string }>()
   const [query, setQuery] = useState('')
-  const label = category ? TOKEN_CATEGORY_LABELS[category] : undefined
+  const label = ownEntry(TOKEN_CATEGORY_LABELS, category)
   const isCoverage = category === 'coverage'
   const trimmedQuery = query.trim()
 
-  const retiredTo = category ? RETIRED_CATEGORY_REDIRECTS[category] : undefined
+  const retiredTo = ownEntry(RETIRED_CATEGORY_REDIRECTS, category)
   if (retiredTo) return <Navigate replace to={retiredTo} />
 
   return (

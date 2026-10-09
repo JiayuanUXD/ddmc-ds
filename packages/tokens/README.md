@@ -53,8 +53,10 @@ dist/           构建产物（提交进仓库，见下）
 `docs/superpowers/reports/2026-10-09-drop-component-values-evidence/`。
 
 组件值（`src/component/`）在文档站只出现在组件页上：「设计变量」一节列组件实现真正用到的（`pnpm manifest` 的使用清单），
-实现没用到、又要保留的（比如普查里有取值只靠它覆盖），写进所属组件 `rules.md` 的「已登记、尚未使用的设计变量」一节；
-`apps/docs/test/component-token-visibility.test.ts` 守着「每一条组件值都在其中一处」。
+实现没用到、又要保留的（比如普查里有取值只靠它覆盖），写进所属组件 `rules.md` 的「已登记、尚未使用的设计变量」一节；组件确实用到、
+但用法在组件目录之外（清单只扫组件目录，比如 Menu 经 `packages/ui/src/token-values.ts` 用 `menu.arrow-right`），写进「间接使用的设计变量」一节。
+两节都是表格：第一列 `` `变量路径` ``、第二列 `` `取值` ``（写法与文档站设计变量栏目显示的一致）。`apps/docs/test/component-token-visibility.test.ts`
+守着「每一条组件值都在使用清单或这两节之一」，并核对两节里的取值与设计变量一致、两节里的变量不在使用清单里。
 
 ## 模式（阶段 2 任务 4 需求 6）
 

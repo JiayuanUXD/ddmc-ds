@@ -65,6 +65,19 @@ describe('楼层预览：ProductGallery 的正方形主图与绝对定位锚点�
   })
 })
 
+// 评审 Minor 3 的同类写法（2026-10-09）：查询参数 name 拿去查示例表（普通对象），name=constructor 会查到 Object 构造函数，
+// 再调用它的 .find 直接抛错、预览应用崩掉；应与查不到的名字一样显示「未找到示例。」
+describe('组件预览：查询参数里的组件名不是契约名', () => {
+  it.each(['constructor', 'toString', 'NoSuchComponent'])('name=%s：显示「未找到示例。」，不崩', async (name) => {
+    const screen = await render(
+      <MemoryRouter initialEntries={[`/?kind=component&name=${name}&demo=default`]}>
+        <PreviewComponent />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByText('未找到示例。')).toBeInTheDocument()
+  })
+})
+
 describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', () => {
   it('沉浸式头部 position:absolute 贴顶，HomeIndicator 贴住设备框底部（设备框整屏高 = layout.screen.height）', async () => {
     await render(

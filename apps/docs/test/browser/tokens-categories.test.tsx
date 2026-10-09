@@ -108,6 +108,15 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
   // 原有 4 条「组件值」用例（已迁移分组与组件页链接、tab→tabs 弃用组、home-hero-info「待迁移」、PendingBadge 的「阶段 N」）随
   // 「设计变量 · 组件值」页一起删掉（2026-10-09，设计负责人同意舍弃该页）：旧地址跳转与导航里没有入口见 shell.test.tsx「栏目入口地址」。
 
+  // 评审 Minor 3（2026-10-09）：地址里的类别名拿去查普通对象，constructor、toString 这类名字会查到 Object.prototype 上的函数——
+  // 标题变成「设计变量 · 」（React 报「Functions are not valid as a React child」），已舍弃类别的跳转表还会拿函数当跳转地址，正文一片空白。
+  // 应与 /tokens/no-such-category 一样显示站内的「未找到」提示。
+  it.each(['constructor', 'toString', 'hasOwnProperty', 'no-such-category'])('地址类别名 %s 不是设计变量类别：显示「未知类别」与未找到提示，不跳走', async (name) => {
+    const screen = await renderCategory(name)
+    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 未知类别' })).toBeInTheDocument()
+    await expect.element(screen.getByText(`未找到「${name}」这个设计变量类别。`)).toBeInTheDocument()
+  })
+
   it('普查与覆盖：展示总覆盖率与至少一个分类', async () => {
     const screen = await renderCategory('coverage')
     expect(screen.container.textContent).toContain('总覆盖率')

@@ -3,7 +3,7 @@
 // 结果的类别标签，原来还比另外两处少了 coverage）各自维护一份内容相近但不完全相同的 Record/数组，
 // 新增一个类别（当时是「组件值」）要同步改三处、容易漏改。现在三处都从这里派生。
 // 「组件值」类别（/tokens/component）2026-10-09 舍弃（设计负责人同意：与各组件页的「设计变量」一节重复），
-// 旧地址在 App.tsx 里跳到组件总览。
+// 旧地址由 pages/tokens/TokensPage.tsx 的 RETIRED_CATEGORY_REDIRECTS 替换跳转到组件总览（放在按需加载的页面里，首屏入口不增加）。
 //
 // 单独成一个文件、不放进 data/tokens.ts：Sidebar/TopNav 是常驻外壳（不懒加载，需求 5），只需要
 // 这份类别中文名列表，不需要 data/tokens.ts 里其它任何东西——而 data/tokens.ts 会 `import
