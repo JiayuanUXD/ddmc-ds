@@ -178,7 +178,7 @@ describe.each([
 })
 
 // ── 缩略图里组件居中（设计负责人 2026-10-09）────────────────────────────────────────────────
-// 「组件内容」由测试自己量：把卡片用的那张截图基准图铺在浅色画布色（--docs-color-stage，组件截图的底色就是它）上画进 canvas，
+// 「组件内容」由测试自己量：把卡片用的那张截图基准图铺在浅色画布色（--docs-color-stage；截图的白底来自测试页面的默认背景，与它同值）上画进 canvas，
 // 与画布色不同的像素围成的矩形就是组件内容的包围盒（原图像素坐标）。不读文档站构建期算好的数据，独立核对；再按 img 元素在页面上的
 // 位置与缩放换算到屏幕上，与缩略区（.docs-overview-thumb）的中心比。
 
@@ -349,6 +349,78 @@ describe('组件总览：缩略图里组件居中', () => {
     for (const card of cards) {
       await waitForThumbnail(card)
       await checkCard(card)
+    }
+  })
+})
+
+// ── 留白只在需要时加（评审 Minor 5，2026-10-09）──────────────────────────────────────────────
+// 内容已占满设备框的（整屏遮罩的浮层、ImageViewer、骨架：截图就是整个设备框，内容从顶上起铺满整个宽度）本身就是一块屏幕，浅色画布不再在四周加留白——
+// 原来加了 16 的留白，浅色下白压白看不见，整屏缩略图白白小了约 15%；别的（裁出来的小组件、浮层、楼层）照旧有留白。
+// 不管哪一类，浅色画布都不顶到缩略区的内沿：深色下画布是舞台上的一块白，原来按高度放不下的（整屏类、高的楼层）上下沿正好顶到缩略区内沿。
+describe('组件总览：整屏类不加留白，画布不顶到缩略区内沿', () => {
+  beforeEach(async () => {
+    await page.viewport(1440, 900)
+  })
+
+  /** 内容占满设备框的：整屏遮罩的浮层、ImageViewer、三个骨架 */
+  const FILLS_SCREEN = ['Sheet', 'Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']
+  /** 照旧有留白的：小组件、通栏组件、不带遮罩的浮层、楼层 */
+  const PADDED = ['Button', 'NavBar', 'Menu', 'Toast', 'SoulRecipe', 'HomeHeader']
+
+  const canvasOf = (card: HTMLAnchorElement) => card.querySelector<HTMLElement>('.docs-overview-thumb-canvas')!
+  const paddings = (element: HTMLElement) => {
+    const s = getComputedStyle(element)
+    return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat)
+  }
+
+  it('内容占满设备框的（整屏浮层、骨架）浅色画布不加留白；别的照旧四周有留白', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    for (const name of FILLS_SCREEN) expect(paddings(canvasOf(overviewCard(name))), `${name} 的画布留白`).toEqual([0, 0, 0, 0])
+    for (const name of PADDED) {
+      for (const value of paddings(canvasOf(overviewCard(name)))) expect(value, `${name} 的画布要有留白`).toBeGreaterThan(0)
+    }
+  })
+
+  it('每张卡片的浅色画布都不顶到缩略区内沿：四边至少留出缩略区声明的空隙（--thumb-gap）', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const cards = overviewCards()
+    expect(cards.length, '前提：卡片数等于契约数').toBe(allContracts.length)
+    const measured = cards.map((card) => {
+      const thumb = card.querySelector<HTMLElement>('.docs-overview-thumb')!
+      const inner = paddingBox(thumb)
+      const canvas = canvasOf(card).getBoundingClientRect()
+      const gaps = {
+        上: canvas.top - inner.top,
+        右: inner.left + inner.width - canvas.right,
+        下: inner.top + inner.height - canvas.bottom,
+        左: canvas.left - inner.left,
+      }
+      return { name: card.getAttribute('href'), thumb, gaps }
+    })
+    // 先看有没有顶到（空隙不到 1px），再看空隙是不是缩略区声明的那么大
+    for (const { name, gaps } of measured) {
+      for (const [side, gap] of Object.entries(gaps)) expect(gap, `${name} 的浅色画布顶到了缩略区${side}沿（空隙 ${gap.toFixed(2)}px）`).toBeGreaterThanOrEqual(CLIP_TOLERANCE)
+    }
+    for (const { name, thumb, gaps } of measured) {
+      const declared = parseFloat(getComputedStyle(thumb).getPropertyValue('--thumb-gap'))
+      expect(declared, '缩略区声明了画布与内沿之间的空隙').toBeGreaterThan(0)
+      for (const [side, gap] of Object.entries(gaps)) expect(gap, `${name} 的画布与缩略区${side}沿的空隙`).toBeGreaterThanOrEqual(declared - CLIP_TOLERANCE)
+    }
+  })
+
+  it('整屏类按缩略区内框高度扣掉上下空隙放到最大（不再扣画布留白）', async () => {
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    for (const name of FILLS_SCREEN) {
+      const card = overviewCard(name)
+      await waitForThumbnail(card)
+      const { box, content } = await checkCard(card)
+      const thumb = card.querySelector<HTMLElement>('.docs-overview-thumb')!
+      const gap = parseFloat(getComputedStyle(thumb).getPropertyValue('--thumb-gap')) || 0
+      const shown = content.scale * box.naturalHeight
+      expect(shown, `${name} 整屏显示的高度`).toBeCloseTo(thumb.clientHeight - 2 * gap, 0)
     }
   })
 })

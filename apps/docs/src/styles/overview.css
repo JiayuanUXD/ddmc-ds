@@ -29,7 +29,10 @@
 .docs-overview-thumb {
   /* 缩略区里的组件居中、等比缩到放得下要知道缩略区的内框有多大：它是尺寸容器，里面用 100cqw、100cqh 取它的内框宽高（高度是下面的变量，宽度随网格列宽） */
   container-type: size;
-  /* 浅色画布与缩略区内框之间的留白：画布的内边距，也是算组件最大尺寸时要扣掉的那一圈 */
+  /* 浅色画布与缩略区内沿之间至少留的空隙（评审 Minor 5）：深色下画布是舞台上的一块白，按宽度或高度放不下的组件不至于让它顶到边沿。
+   * 取值是代为决定的（已有阶梯 --space-8），记在验收记录 §12 */
+  --thumb-gap: var(--space-8);
+  /* 浅色画布自己的留白（画布的内边距）：裁出来的组件四周露一圈画布。整屏的不加（见下面的 data-fills-screen）。取值代为决定（--space-16），记在验收记录 §12 */
   --thumb-canvas-padding: var(--space-16);
   display: flex;
   align-items: center;
@@ -43,25 +46,32 @@
   background-color: var(--docs-color-preview-stage);
 }
 
-/* 组件自己的浅色画布（截图基准图的底色就是它，组件只有浅色）：包住裁出来的组件，四周留 --thumb-canvas-padding，在缩略区里居中。
- * 没有描边（设计负责人 2026-10-09，原来缩略图本身带 1px 边框）：浅色下画布与舞台同色、看不出边界，只看得到组件；深色下是舞台上的一块浅色画布，
- * 圆角让它不是一块生硬的白方块 */
+/* 组件的浅色画布（docs.color.stage，组件只有浅色；与截图基准图的白底同值，见 scripts/thumbnails-plugin.ts）：包住裁出来的组件，四周留 --thumb-canvas-padding，
+ * 在缩略区里居中。没有描边（设计负责人 2026-10-09，原来缩略图本身带 1px 边框）：浅色下画布与舞台同色、看不出边界，只看得到组件；深色下是舞台上的一块浅色画布，
+ * 圆角（--radius-8，代为决定）让它不是一块生硬的白方块；整屏的画布就是屏幕本身，overflow 把屏幕的四角裁成同样的圆角 */
 .docs-overview-thumb-canvas {
+  overflow: hidden;
   padding: var(--thumb-canvas-padding);
   border-radius: var(--radius-8);
   background-color: var(--docs-color-stage);
 }
 
+/* 整屏（内容占满设备框：整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕，不加留白（评审 Minor 5）。原来加了 16 的留白，浅色下白压白看不见，
+ * 整屏缩略图白白小了约 15% */
+.docs-overview-thumb-canvas[data-fills-screen] {
+  --thumb-canvas-padding: var(--space-0);
+}
+
 /* 裁切框：大小就是组件内容的包围盒（数字由 ComponentsOverview 按截图量好的包围盒给，见 scripts/thumbnails-plugin.ts），宽高比与包围盒相同。
- * 宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉画布留白、按缩略区内框高度扣掉留白折算的宽度——放得下就是真实尺寸，放不下（整屏的浮层、
- * 骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉 */
+ * 宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉两侧空隙与画布留白、按缩略区内框高度扣掉上下空隙与留白折算的宽度——放得下就是真实尺寸，
+ * 放不下（整屏的浮层、骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉，画布也不会顶到缩略区内沿 */
 .docs-overview-thumb-crop {
   position: relative;
   overflow: hidden;
   width: min(
     var(--thumb-content-natural-width),
-    calc(100cqw - 2 * var(--thumb-canvas-padding)),
-    calc((100cqh - 2 * var(--thumb-canvas-padding)) * var(--thumb-content-width) / var(--thumb-content-height))
+    calc(100cqw - 2 * (var(--thumb-gap) + var(--thumb-canvas-padding))),
+    calc((100cqh - 2 * (var(--thumb-gap) + var(--thumb-canvas-padding))) * var(--thumb-content-width) / var(--thumb-content-height))
   );
   aspect-ratio: var(--thumb-content-width) / var(--thumb-content-height);
 }

@@ -29,11 +29,13 @@ declare module 'virtual:ddmc-thumbnails' {
     /** 原图的宽、高 */
     imageWidth: number
     imageHeight: number
-    /** 组件内容（与浅色画布色 docs.color.stage 不同的像素）的左上角与宽、高；整张图都是画布色时就是整张图 */
+    /** 组件内容（与浅色画布色 docs.color.stage 不同的像素）的左上角与宽、高；整张图都是画布色时、整屏时就是整张图 */
     x: number
     y: number
     width: number
     height: number
+    /** 整屏：截图就是整个设备框（layout.screen），内容从顶上起铺满宽度（整屏遮罩的浮层、ImageViewer、骨架）。总览对它不加画布留白 */
+    fillsScreen: boolean
   }
   /** 契约名 → 第一张示例截图基准图，相对仓库根 */
   export const thumbnailPaths: Record<string, string>

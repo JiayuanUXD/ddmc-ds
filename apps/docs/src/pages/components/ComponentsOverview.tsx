@@ -33,7 +33,8 @@ function OverviewThumbnail({ name }: { name: string }) {
     '--thumb-content-natural-width': `${box.width}px`,
   } as CSSProperties
   return (
-    <div className="docs-overview-thumb-canvas">
+    // 整屏（内容占满设备框）本身就是一块屏幕，画布不加留白（data-fills-screen，样式见 overview.css）
+    <div className="docs-overview-thumb-canvas" data-fills-screen={box.fillsScreen ? '' : undefined}>
       <div className="docs-overview-thumb-crop" style={crop}>
         <img src={src} alt="" loading="lazy" width={box.imageWidth} height={box.imageHeight} />
       </div>

@@ -63,7 +63,7 @@ describe('缩略图映射', () => {
 })
 
 // 设计负责人 2026-10-09：总览卡片里的组件居中，按每张截图里组件内容的包围盒裁出来（scripts/thumbnails-plugin.ts）。
-// 「内容」是铺在浅色画布色（docs.color.stage）上之后与画布色不同的像素。
+// 「内容」是铺在浅色画布色（docs.color.stage）上之后与画布色不同的像素（截图的白底来自测试页面的默认背景，与它同值）。
 describe('缩略图里组件内容的包围盒', () => {
   /** 在临时目录里画一张小图：画布色的底（可以带透明），上面几块别的颜色 */
   async function withImage(
@@ -130,6 +130,20 @@ describe('缩略图里组件内容的包围盒', () => {
     }
     expect(boxes.Button!.width, 'Button 只占设备宽度的一小段').toBeLessThan(boxes.Button!.imageWidth / 2)
     for (const name of ['Sheet', 'Dialog', 'PrimaryTemplate']) expect(boxes[name]!.width, `${name} 的遮罩或页面底占满整个宽度`).toBe(boxes[name]!.imageWidth)
+  })
+
+  // 评审 Minor 5：内容占满设备框的（截图就是整个设备框 layout.screen，内容从顶上起铺满整个宽度）标成整屏，包围盒就是整张图——Sheet 面板最底下
+  // 几行与画布同色，不能因此把整屏截掉一截；总览对整屏的不加画布留白
+  it('整屏：截图就是整个设备框、内容从顶上起铺满宽度的，包围盒取整张图；别的不是整屏', async () => {
+    const paths = await resolveThumbnailPaths(REPO_ROOT)
+    const boxes = await resolveThumbnailBoxes(REPO_ROOT, paths)
+    const fills = Object.entries(boxes).filter(([, box]) => box.fillsScreen).map(([name]) => name).sort()
+    expect(fills).toEqual(['Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'Sheet', 'SheetTemplate'])
+    for (const name of fills) {
+      const box = boxes[name]!
+      expect({ x: box.x, y: box.y, width: box.width, height: box.height }, `${name} 的包围盒是整张图`).toEqual({ x: 0, y: 0, width: box.imageWidth, height: box.imageHeight })
+    }
+    for (const name of ['Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(boxes[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
   })
 })
 
