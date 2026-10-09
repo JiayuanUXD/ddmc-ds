@@ -1,7 +1,7 @@
-// 全局搜索（阶段 2 任务 7 需求 3）：按路径、中文名、取值过滤「设计变量」栏目覆盖的全部变量（阶段 2
-// 任务 7 修复轮 1起，覆盖除 app 层外的全部变量——十一个类别 + dimension.*/font.* 原始值 + 全部
-// 组件值，见 data/tokens.ts 的 allCategorizedTokens 注释），不局限于当前所在的类别——搜索结果按
-// 类别分组展示，点进某一条会跳到它所在的类别页。类别中文名改从 data/token-categories.ts 的
+// 全局搜索（阶段 2 任务 7 需求 3）：按路径、中文名、取值过滤「设计变量」栏目覆盖的全部变量（十一个类别 +
+// dimension.*/font.* 原始值，见 data/tokens.ts 的 allCategorizedTokens 注释；阶段 2 任务 7 修复轮 1 起曾经还包括全部
+// 组件值，2026-10-09 舍弃「组件值」页后组件值只在各组件页上，这里搜不到时提示去组件页看），不局限于当前所在的类别——
+// 搜索结果按类别分组展示，点进某一条会跳到它所在的类别页。类别中文名改从 data/token-categories.ts 的
 // TOKEN_CATEGORY_LABELS 派生（修复轮 1，minor 3.1：单一定义，不再在这里另维护一份）。
 import { Link } from 'react-router'
 import { categoryRouteFor, formatTokenValue, searchTokens } from '../../data/tokens.js'
@@ -31,7 +31,7 @@ export function TokenSearchResults({ query }: { query: string }) {
   const results = searchTokens(query)
 
   if (results.length === 0) {
-    return <p className="type-standard-14 docs-fg-muted">没有找到匹配「{query}」的设计变量。</p>
+    return <p className="type-standard-14 docs-fg-muted">没有找到匹配「{query}」的设计变量。组件值在各组件页的「设计变量」一节。</p>
   }
 
   return (

@@ -13,7 +13,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
-import { componentTokenGroups } from '../../src/data/component-tokens.js'
 import { loadGuide } from '../../src/data/guides.js'
 import { DocsHeading } from '../../src/layout/DocsHeading.js'
 import { createSlugger } from '../../src/layout/heading-slug.js'
@@ -209,8 +208,9 @@ describe('标题 id 稳定（裁定 3）', () => {
     for (const h of document.querySelectorAll('[data-docs-article] h2')) expect(h.id, headingText(h)).not.toBe('')
   })
 
-  it('同一页的 id 不重复：设计变量的组件值页（几十个分组标题）与覆盖率页', async () => {
-    for (const path of ['/tokens/component', '/tokens/coverage', '/coverage']) {
+  // 原来还查「设计变量 · 组件值」页（几十个分组标题），该页 2026-10-09 舍弃，从列表里去掉
+  it('同一页的 id 不重复：设计变量的普查与覆盖页与覆盖率页', async () => {
+    for (const path of ['/tokens/coverage', '/coverage']) {
       const screen = await renderAt([path])
       await expect.poll(() => document.querySelectorAll('[data-docs-article] h2').length, LAZY_WAIT).toBeGreaterThan(2)
       const ids = [...document.querySelectorAll('[id]')].map((e) => e.id)
@@ -222,7 +222,7 @@ describe('标题 id 稳定（裁定 3）', () => {
   })
 })
 
-describe('标题 id 去重与组件值分组（F4 评审 Minor 3、4）', () => {
+describe('标题 id 去重（F4 评审 Minor 3）', () => {
   it('DocsHeading 不传 id：同一页里重名的标题与构建期同一规则去重（第一个不加序号，之后 -2、-3），锚点链接跟着 id 走；已被别的元素占用的 id 让开', async () => {
     const screen = await render(
       <MemoryRouter>
@@ -262,13 +262,6 @@ describe('标题 id 去重与组件值分组（F4 评审 Minor 3、4）', () => 
     // 前面那个移除后，剩下的顺延回不带序号的 id
     await screen.getByRole('button', { name: '插入或移除' }).click()
     await expect.poll(() => [...document.querySelectorAll('h2')].map((h) => h.id)).toEqual(['参数'])
-  })
-
-  it('设计变量组件值页：分组标题的 id 就是 kebab 组件名（不带中文名、规划说明）', async () => {
-    await renderAt(['/tokens/component'])
-    await expect.poll(() => document.querySelectorAll('[data-docs-article] h2').length, LAZY_WAIT).toBeGreaterThan(2)
-    const ids = [...document.querySelectorAll('[data-docs-article] h2')].map((h) => h.id)
-    expect(ids).toEqual(componentTokenGroups().map((group) => group.kebabName))
   })
 })
 

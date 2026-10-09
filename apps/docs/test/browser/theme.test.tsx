@@ -332,14 +332,4 @@ describe('深色外壳里的设计变量演示块不跟着变（方案 §4：演
     expect(tiles.length).toBeGreaterThan(0)
     for (const tile of tiles) expect(getComputedStyle(tile).backgroundColor).toBe(WHITE)
   })
-
-  it('组件值页：阴影类变量的演示块和舞台在深色下都是白底', async () => {
-    await renderCategoryInDark('component')
-    const swatches = [...document.querySelectorAll<HTMLElement>('[style*="box-shadow"]')]
-    expect(swatches.length).toBeGreaterThan(0)
-    for (const swatch of swatches) {
-      expect(getComputedStyle(swatch).backgroundColor).toBe(WHITE)
-      expect(getComputedStyle(swatch.parentElement!).backgroundColor).toBe(WHITE)
-    }
-  })
 })

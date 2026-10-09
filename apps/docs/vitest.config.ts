@@ -104,7 +104,7 @@ export default defineConfig({
     projects: [
       {
         ...uiVitestPreset,
-        // Track F：component-tokens.test.ts 会 import data/contracts.ts，后者依赖
+        // Track F：component-token-visibility.test.ts 等会 import data/contracts.ts，后者依赖
         // navIndexPlugin() 的虚拟模块 `virtual:ddmc-nav-index`——即使这是 "node" environment，
         // Vitest 底层仍然用 Vite/vite-node 做模块解析，没有注册这个插件的话这个说明符会
         // 解析不到，报 "Failed to resolve import"。navIndexPlugin() 现在与其它构建期数据插件

@@ -362,9 +362,10 @@ describe('换页回到顶部', () => {
     await expect.poll(() => document.getElementById('token-color.text.primary'), LAZY_WAIT).not.toBeNull()
     window.scrollTo(0, 1500)
     await expect.poll(() => window.scrollY, LAZY_WAIT).toBeGreaterThan(1000)
-    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '组件值', exact: true }).click()
-    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/component')
-    // 新页面（组件值：几十个分组）足够长，不会因为页面变短而被浏览器自己夹回顶部
+    // 目标原来是「组件值」页（2026-10-09 舍弃），换成同样很长的「文字」页（语义文字样式阶梯 + 原始值一节）
+    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '文字', exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/typography')
+    // 新页面足够长，不会因为页面变短而被浏览器自己夹回顶部
     await expect.poll(() => document.documentElement.scrollHeight, LAZY_WAIT).toBeGreaterThan(window.innerHeight + 1500)
     expect(window.scrollY).toBe(0)
   })
@@ -389,9 +390,9 @@ describe('换页回到顶部', () => {
     window.scrollTo(0, 1500)
     await expect.poll(() => window.scrollY, LAZY_WAIT).toBeGreaterThan(1000)
     layoutScrollLog.length = 0
-    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '组件值', exact: true }).click()
-    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/component')
-    const entry = layoutScrollLog.find((e) => e.pathname === '/tokens/component')
+    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '文字', exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/typography')
+    const entry = layoutScrollLog.find((e) => e.pathname === '/tokens/typography')
     expect(entry, 'LayoutScrollProbe 应该记到这次换页').toBeDefined()
     expect(entry!.y, '外壳的 layout effect 跑完时就该已经在顶部').toBe(0)
   })
@@ -401,8 +402,8 @@ describe('换页回到顶部', () => {
   it('后退（POP）时不强制回到顶部', async () => {
     const screen = await renderAt('/tokens/color')
     await expect.poll(() => document.getElementById('token-color.text.primary'), LAZY_WAIT).not.toBeNull()
-    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '组件值', exact: true }).click()
-    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/component')
+    await screen.getByRole('navigation', { name: '设计变量目录' }).getByRole('link', { name: '文字', exact: true }).click()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/typography')
     await expect.poll(() => document.documentElement.scrollHeight, LAZY_WAIT).toBeGreaterThan(window.innerHeight + 1500)
     window.scrollTo(0, 1200)
     await expect.poll(() => window.scrollY).toBe(1200)
@@ -808,6 +809,31 @@ describe('栏目入口地址', () => {
     await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
   })
 
+  // 2026-10-09 设计负责人同意舍弃「设计变量 · 组件值」页（与各组件页的「设计变量」一节重复）：旧地址可能还留在书签、聊天记录里，
+  // 跳到组件总览（组件值都在各组件页上），不显示「未知类别」；是替换，后退回到来的页面
+  it('旧地址 /tokens/component（已舍弃的「组件值」页）跳到组件总览 /components；是替换，后退回到来的页面', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/', '/tokens/component']} initialIndex={1}>
+        <App />
+        <LocationProbe />
+        <NavigateProbe />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/components$/)
+    await expect.element(screen.getByRole('navigation', { name: '组件目录' }).getByRole('link', { name: '全部组件' })).toHaveAttribute('aria-current', 'page')
+    expect(document.body.textContent).not.toContain('未知类别')
+    navigateHandle!(-1)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+  })
+
+  it('设计变量目录里没有「组件值」，也没有任何指向 /tokens/component 的链接', async () => {
+    const screen = await renderAt('/tokens/color')
+    const nav = screen.getByRole('navigation', { name: '设计变量目录' })
+    await expect.element(nav.getByRole('link', { name: '颜色' })).toBeInTheDocument()
+    expect(nav.element().textContent).not.toContain('组件值')
+    expect(document.querySelector('a[href^="/tokens/component"]')).toBeNull()
+  })
+
   it('/guides 跳到第一篇指南；「指南」栏目标签也指向第一篇（取自指南列表，不写死）', async () => {
     const first = allGuides[0]!
     const screen = await renderAt('/guides')
@@ -977,16 +1003,9 @@ describe('手机宽度（紧凑模式）', () => {
     expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
   })
 
-  // 最终评审复查（裁决 P35）：下面三个页面在 375 宽下仍然横向滚动，原因都是里面有一块东西比一行正文还宽——组件值页里 9999px 的全圆角值
-  // 画成的横条、文字页 32 号字的样张、页面预览里固定设备宽度（layout.screen.width，390）的手机框（放在两侧各 16 的边距里）。改成各在自己的框里收窄、换行或滚动。
-  it('375 宽打开「设计变量 · 组件值」：页面没有横向滚动（全圆角值画成的横条不再把整页撑到一万多像素）', async () => {
-    await page.viewport(PHONE.width, PHONE.height)
-    const screen = await renderAt('/tokens/component')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 组件值' })).toBeInTheDocument()
-    await twoFrames()
-    expect(pageWidths()).toEqual({ scrollWidth: PHONE.width, clientWidth: PHONE.width })
-  })
-
+  // 最终评审复查（裁决 P35）：下面两个页面（当时还有「设计变量 · 组件值」页里 9999px 的全圆角值画成的横条，该页 2026-10-09 舍弃，用例随之删掉）
+  // 在 375 宽下仍然横向滚动，原因都是里面有一块东西比一行正文还宽——文字页 32 号字的样张、页面预览里固定设备宽度（layout.screen.width，390）
+  // 的手机框（放在两侧各 16 的边距里）。改成各在自己的框里收窄、换行或滚动。
   it('375 宽打开「设计变量 · 文字」：页面没有横向滚动（最大号的文字样张比一行还宽）', async () => {
     await page.viewport(PHONE.width, PHONE.height)
     const screen = await renderAt('/tokens/typography')
@@ -1134,16 +1153,5 @@ describe('桌面宽度的段落与列表里的行内代码', () => {
     await expect.poll(() => new Set(codes().map((code) => code.textContent)).size, LAZY_WAIT).toBe(tokens.length)
     await twoFrames()
     for (const code of codes()) expect(code.getClientRects().length, `「${code.textContent}」占了几行`).toBe(1)
-  })
-})
-
-// 最终评审复查（裁决 P35）：组件值页里 `swiper.indicator-dot-radius` 是 9999px 的全圆角值，画成横条就有一万多像素宽，任何宽度下整页都能横向滚动
-describe('桌面宽度的组件值页', () => {
-  it('1440 宽打开「设计变量 · 组件值」：页面没有横向滚动', async () => {
-    await page.viewport(1440, 900)
-    const screen = await renderAt('/tokens/component')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量 · 组件值' })).toBeInTheDocument()
-    await twoFrames()
-    expect(pageWidths()).toEqual({ scrollWidth: 1440, clientWidth: 1440 })
   })
 })

@@ -1,7 +1,9 @@
-// 「设计变量」栏目全部类别 +「组件值」+「普查与覆盖」的中文名，唯一定义（阶段 2 任务 7 修复轮 1，
+// 「设计变量」栏目全部类别 +「普查与覆盖」的中文名，唯一定义（阶段 2 任务 7 修复轮 1，
 // minor 3.1）：此前 Sidebar.tsx（侧边栏顺序）、TokensPage.tsx（页面标题）、TokenSearch.tsx（搜索
 // 结果的类别标签，原来还比另外两处少了 coverage）各自维护一份内容相近但不完全相同的 Record/数组，
-// 新增一个类别（这次的「组件值」）要同步改三处、容易漏改。现在三处都从这里派生。
+// 新增一个类别（当时是「组件值」）要同步改三处、容易漏改。现在三处都从这里派生。
+// 「组件值」类别（/tokens/component）2026-10-09 舍弃（设计负责人同意：与各组件页的「设计变量」一节重复），
+// 旧地址在 App.tsx 里跳到组件总览。
 //
 // 单独成一个文件、不放进 data/tokens.ts：Sidebar/TopNav 是常驻外壳（不懒加载，需求 5），只需要
 // 这份类别中文名列表，不需要 data/tokens.ts 里其它任何东西——而 data/tokens.ts 会 `import
@@ -32,7 +34,6 @@ export const TOKEN_CATEGORIES: TokenCategoryMeta[] = [
   { category: 'blur', label: '模糊' },
   { category: 'motion', label: '动效' },
   { category: 'layout', label: '版式' },
-  { category: 'component', label: '组件值' },
   { category: 'coverage', label: '普查与覆盖' },
 ]
 

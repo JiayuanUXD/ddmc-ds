@@ -3,6 +3,8 @@
 // 路由对应页面实际渲染的数据集合里（不只是"理论上映射到了某个路由名字"，而是"那个路由的页面
 // 数据选择里真的有这条变量"，两者可能因为筛选条件漏改而不同步）。这条测试就是防止 data/tokens.ts
 // 的 categoryRouteFor（分类映射）与各个 xxxTokens 筛选（实际渐染依据）今后重新出现分歧的回归网。
+// 2026-10-09 舍弃「设计变量 · 组件值」页：组件值（tier: component）不再属于设计变量栏目的任何类别（categoryRouteFor 给
+// undefined），它们在各组件页上能不能看到由 component-token-visibility.test.ts 守着；这里只管其余的非 app 层变量。
 import { describe, expect, it } from 'vitest'
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
 import type { TokenEntry } from '../src/data/tokens.js'
@@ -10,7 +12,6 @@ import {
   blurTokens,
   categoryRouteFor,
   colorTokens,
-  componentTokens,
   dimensionTokens,
   fontTokens,
   gradientTokens,
@@ -43,14 +44,14 @@ const ROUTE_TOKEN_LISTS: Record<string, TokenEntry[]> = {
   blur: blurTokens,
   motion: motionTokens,
   layout: layoutTokens,
-  component: componentTokens,
 }
 
-describe('设计变量：非 app 层变量都能在某个类别页/组件值页找到（孤儿检查）', () => {
-  it('tokens.json 里每一条非 app 层变量都有 categoryRouteFor，且确实出现在该路由对应页面实际渲染的数据集合里', () => {
-    const nonApp = allTokens.filter((t) => t.tier !== 'app')
-    // 防止这条测试本身因为清单突然变空而"假通过"（没有变量可遍历，循环体一次都不执行）。
-    expect(nonApp.length).toBeGreaterThan(400)
+describe('设计变量：非 app 层、非组件值的变量都能在某个类别页找到（孤儿检查）', () => {
+  it('tokens.json 里每一条非 app 层、非组件值的变量都有 categoryRouteFor，且确实出现在该路由对应页面实际渲染的数据集合里', () => {
+    const nonApp = allTokens.filter((t) => t.tier !== 'app' && t.tier !== 'component')
+    // 防止这条测试本身因为清单突然变空而"假通过"（没有变量可遍历，循环体一次都不执行）。2026-10-09 起不含组件值，
+    // 剩下的语义值与原始值共 353 条（原来连组件值一起要求 > 400）。
+    expect(nonApp.length).toBeGreaterThan(300)
 
     for (const token of nonApp) {
       const route = categoryRouteFor(token)
@@ -63,6 +64,13 @@ describe('设计变量：非 app 层变量都能在某个类别页/组件值页�
         `${token.path} 的路由是 "${route}"，但没有出现在该类别页实际渐染的数据集合里——分类映射与页面筛选条件不同步`,
       ).toBe(true)
     }
+  })
+
+  it('组件值不属于设计变量栏目的任何类别（舍弃「组件值」页之后，它们只在各组件页上，见 component-token-visibility.test.ts）', () => {
+    const componentTier = allTokens.filter((t) => t.tier === 'component')
+    expect(componentTier.length).toBeGreaterThan(0)
+    const routed = componentTier.filter((t) => categoryRouteFor(t) !== undefined).map((t) => `${t.path} → ${categoryRouteFor(t)}`)
+    expect(routed).toEqual([])
   })
 
   it('app 层变量不参与上面的可达性要求（文档站/查看器自用值，不对外展示）', () => {

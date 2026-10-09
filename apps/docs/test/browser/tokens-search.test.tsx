@@ -59,7 +59,9 @@ describe('设计变量：全局搜索', () => {
     await expect.element(screen.getByText('dimension.16')).toBeInTheDocument()
   })
 
-  it('修复轮 1：搜索组件值（tier: component）也能命中，标注「组件值」类别并给出「查看类别」链接', async () => {
+  // 2026-10-09 舍弃「设计变量 · 组件值」页：组件值（tier: component）不再属于设计变量栏目的任何类别，只在各组件页上；
+  // 这里的搜索只搜各类别页上的变量，搜不到时提示组件值去组件页看（原用例「搜索组件值也能命中，标注『组件值』类别」随页面一起删掉）。
+  it('搜索组件值的中文名不再命中，也不出现指向 /tokens/component 的链接；空结果提示组件值在各组件页的「设计变量」一节', async () => {
     const screen = await render(
       <MemoryRouter initialEntries={['/tokens/color']}>
         <App />
@@ -71,9 +73,10 @@ describe('设计变量：全局搜索', () => {
     // 「AI 提示条」只出现在 add-to-cart-bar.ai-badge-radius/ai-badge-text 两条组件值的中文名里。
     await input.fill('AI 提示条')
 
-    await expect.element(screen.getByText('add-to-cart-bar.ai-badge-radius')).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('组件值')
-    expect(screen.container.textContent).toContain('查看类别')
+    await expect.element(screen.getByText(/没有找到匹配「AI 提示条」的设计变量/)).toBeInTheDocument()
+    expect(screen.container.textContent).toContain('组件值在各组件页的「设计变量」一节')
+    expect(screen.container.textContent).not.toContain('add-to-cart-bar.ai-badge-radius')
+    expect(screen.container.querySelector('a[href^="/tokens/component"]')).toBeNull()
   })
 
   it('搜索取值文本（十六进制颜色值）也能命中', async () => {

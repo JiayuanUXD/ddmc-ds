@@ -126,7 +126,7 @@ export interface TokenRowProps {
    * 系数，type: number，不是边框圆角像素值）用到。 */
   note?: ReactNode
   /** 依赖注入（阶段 2 任务 7 修复轮 1，重要项 2）：以下四个都是可选项，默认取 data/manifest.ts、
-   * data/coverage.ts 的真实模块级数据——各类别页（ColorPalette/TypeScale/…/ComponentTokens）
+   * data/coverage.ts 的真实模块级数据——各类别页（ColorPalette/TypeScale/…）
    * 一律不传，走默认值，行为与改动前完全一致。测试传入构造好的替身，覆盖「清单/普查数据缺失」
    * 「数据存在但查不到这条变量」「数据存在且查到了」几种分支，不需要真的在磁盘上摆一份
    * dist-manifest/、governance/census/，也不用 mock 整个模块（mock 模块级 import.meta.glob
@@ -151,11 +151,11 @@ export function TokenRow({
   return (
     <div id={`token-${token.path}`} className="flex flex-col gap-12 border-b docs-border py-16">
       <div className="flex flex-wrap items-start gap-16">
-        {/* 预览槽最宽是一行的宽度（评审复查，裁决 P35）：比一行还宽的预览（组件值页里 9999px 的全圆角值画成的横条、手机宽度下最大号的
+        {/* 预览槽最宽是一行的宽度（评审复查，裁决 P35）：比一行还宽的预览（当时组件值页里 9999px 的全圆角值画成的横条——该页 2026-10-09 已舍弃——、手机宽度下最大号的
             文字样张）在这一行里收窄、换行，不再撑宽整页。只限最大宽度，不加 overflow：阴影演示的投影画在自己的盒子外面，会被容器裁掉 */}
         <div className="flex max-w-full shrink-0 items-center justify-center">{preview}</div>
         {/* 说明文字这一列至少 72 宽（原来是 min-w-0，基础宽度是 0）：预览比较宽、旁边只剩一条窄缝时，这一列放不下就换到预览下面一行，
-            不再被挤成一条缝、文字伸出行外（评审复查，裁决 P35：375 宽下「文字」页 header·32 那一行、「组件值」页 dialog.width 那一行都是这样多出横向滚动） */}
+            不再被挤成一条缝、文字伸出行外（评审复查，裁决 P35：375 宽下「文字」页 header·32 那一行、当时「组件值」页 dialog.width 那一行都是这样多出横向滚动） */}
         <div className="flex min-w-72 flex-1 flex-col gap-4">
           <div className="flex flex-wrap items-center gap-8">
             <span className="type-standard-12 docs-fg">{token.label}</span>

@@ -6,7 +6,6 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
-import { PendingBadge } from '../../src/pages/tokens/ComponentTokens.js'
 
 async function renderCategory(category: string) {
   const screen = await render(
@@ -106,54 +105,8 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('layout.safe-area.top')
   })
 
-  it(
-    '组件值（修复轮 1 新增）：已迁移组件按契约中文名分组，能跳到组件页（如 AddToCartBar、ProductCard）',
-    async () => {
-      const screen = await renderCategory('component')
-      // 已迁移：add-to-cart-bar 与 product-card 均有对应契约（加购栏、商品卡片）。
-      expect(screen.container.textContent).toContain('add-to-cart-bar')
-      expect(screen.container.textContent).toContain('加购栏')
-      expect(screen.container.textContent).toContain('add-to-cart-bar.ai-badge-radius')
-      expect(screen.container.querySelector('a[href="/components/AddToCartBar"]')).not.toBeNull()
-      expect(screen.container.textContent).toContain('product-card')
-      expect(screen.container.textContent).toContain('商品卡片')
-      expect(screen.container.querySelector('a[href="/components/ProductCard"]')).not.toBeNull()
-    },
-  )
-
-  it('组件值：阶段 3 任务 12 的 tab→tabs 迁移——tabs 已迁移（Tabs/选项卡），tab 是没有 plannedComponent 的孤儿弃用组（仍显示「待迁移」，但不带阶段号）', async () => {
-    const screen = await renderCategory('component')
-    expect(screen.container.textContent).toContain('选项卡')
-    expect(screen.container.querySelector('a[href="/components/Tabs"]')).not.toBeNull()
-    expect(screen.container.textContent).toContain('tabs.vertical-rail-width')
-    // 弃用别名仍然存在（迁移流程不直接改名，只打标记+指向替代变量），但不再带 plannedComponent，
-    // 因此不会出现"（规划为 Tab）"这类文案——组名本身（kebabToPascal("tab") = "Tab"）也确实没有
-    // 对应的真实契约。
-    expect(screen.container.textContent).toContain('tab.padding-x-two-col')
-    expect(screen.container.textContent).toContain('替代变量：tabs.padding-x-two-col')
-    expect(screen.container.textContent).not.toContain('规划为 Tab）')
-  })
-
-  // 接手 T4（评审 M7：「待迁移（阶段 N）」没有断言）。M7 原说「home-hero-info、product-main-image 等仍带 plannedComponent」——
-  // ec2de0d、0ebfd28、fc29499 的 packages/tokens/dist/tokens.json 里带 plannedComponent 的变量都是 0 个（这几处只在 $description
-  // 的文字里写着「移除 plannedComponent」），「（阶段 N）」分支没有真实数据可测，所以用下面的组件级用例补；这里先守住真实数据的
-  // 「待迁移」：home-hero-info 没有同名契约（HomeHeroInfo），它的分组显示不带阶段号的「待迁移」。
-  it('组件值（真实数据）：home-hero-info 分组没有同名契约，显示「待迁移」（不带阶段号），不显示「已迁移」', async () => {
-    const screen = await renderCategory('component')
-    const heading = [...screen.container.querySelectorAll('h2')].find((h) => h.textContent?.startsWith('home-hero-info'))
-    expect(heading, '前提：组件值页有 home-hero-info 分组').toBeDefined()
-    const badges = [...heading!.parentElement!.children].filter((el) => el !== heading).map((el) => el.textContent)
-    expect(badges).toContain('待迁移')
-    expect(badges).not.toContain('已迁移')
-  })
-
-  it('组件值：「待迁移」徽标带规划阶段时写「待迁移（阶段 N）」，没有规划元数据时只写「待迁移」（组件级，补 M7 的「阶段 N」分支）', async () => {
-    const planned = await render(<PendingBadge plannedComponent={{ name: 'Foo', phase: 6 }} />)
-    expect(planned.container.textContent).toBe('待迁移（阶段 6）')
-    await planned.unmount()
-    const bare = await render(<PendingBadge plannedComponent={undefined} />)
-    expect(bare.container.textContent).toBe('待迁移')
-  })
+  // 原有 4 条「组件值」用例（已迁移分组与组件页链接、tab→tabs 弃用组、home-hero-info「待迁移」、PendingBadge 的「阶段 N」）随
+  // 「设计变量 · 组件值」页一起删掉（2026-10-09，设计负责人同意舍弃该页）：旧地址跳转与导航里没有入口见 shell.test.tsx「栏目入口地址」。
 
   it('普查与覆盖：展示总覆盖率与至少一个分类', async () => {
     const screen = await renderCategory('coverage')
