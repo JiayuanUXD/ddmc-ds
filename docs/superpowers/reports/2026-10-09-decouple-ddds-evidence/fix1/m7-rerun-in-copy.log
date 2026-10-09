@@ -1,0 +1,28 @@
+# 修复轮 1 · M-7：在副本（rsync 工作树，去掉 node_modules、.git）里重跑代理普查，看命令提示与测试拦截
+$ tsx src/cli.ts proxy   # 等同 pnpm census proxy
+分析取值与结构…
+以下待确认项内容发生变化，已重新提请确认：scale.color、scale.textStyles、scale.spacing、scale.radius、scale.size.strokeWeight、scale.opacity、scale.gradient、scale.shadow
+
+代理普查完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/fix1/m7-copy/governance/census/2026-10-09-proxy
+  来源：设计上下文；取值 836 次；候选覆盖率 90.9%
+  候选色 12 个；文字样式 11 个
+  待确认项 13 条（governance/pending/phase-2.json）
+
+注意：本次输出 governance/census/2026-10-09-proxy 不是覆盖率基线。基线是已提交的 governance/census/2026-09-26-proxy-5（另含当时源码扫描的取值记录），
+  本次只有设计上下文一个来源，取值次数会更少；`pnpm tokens:coverage` 不带 --census、以及文档站，都会改用最新的普查目录，基线随之变化。
+  要沿用基线：pnpm tokens:coverage --census 2026-09-26-proxy-5。不要提交本次目录，除非设计负责人决定更换基线
+  （tools/figma/test/census-baseline.test.ts 会拦住）。
+
+$ ls governance/census
+2026-09-26-proxy
+2026-09-26-proxy-3
+2026-09-26-proxy-5
+2026-10-09-proxy
+
+$ vitest run test/census-baseline.test.ts
+     × governance/census/ 下最新的普查目录就是基线 2026-09-26-proxy-5（新目录会让 tokens:coverage 与文档站改用它） 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '2026-10-09-proxy' to be '2026-09-26-proxy-5' // Object.is equality
+Expected: "2026-09-26-proxy-5"
+Received: "2026-10-09-proxy"
+      Tests  1 failed | 2 passed (3)

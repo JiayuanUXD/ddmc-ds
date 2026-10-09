@@ -34,7 +34,7 @@ function paint(color: FigmaColor, bound: boolean): FigmaPaint {
 /**
  * 按顶层逗号切分（不切括号内的逗号），供渐变函数列表、渐变色标共用。
  */
-export function splitTopLevel(s: string, sep = ','): string[] {
+function splitTopLevel(s: string, sep = ','): string[] {
   const out: string[] = []
   let depth = 0
   let start = 0
@@ -54,14 +54,14 @@ export function splitTopLevel(s: string, sep = ','): string[] {
 /**
  * CSS 渐变角度（0deg=向上，顺时针）归一化为设计系统约定的 0–359 整数——与 paint.ts 的 gradientAngle 同一套约定。
  */
-export function normalizeAngle(deg: number): number {
+function normalizeAngle(deg: number): number {
   return Math.round(((deg % 360) + 360) % 360)
 }
 
 /**
  * 反推一组把手位置，使现有 gradientAngle() 重新算出同一个角度——这样渐变可以复用未改动的 REST 抽取逻辑。
  */
-export function anglesToHandles(deg: number): { x: number; y: number }[] {
+function anglesToHandles(deg: number): { x: number; y: number }[] {
   const rad = (deg * Math.PI) / 180
   return [
     { x: 0.5, y: 0.5 },
@@ -135,7 +135,7 @@ function parseShadowToken(content: string): ParsedShadow | null {
 /**
  * font-['Family:Weight'] 或 font-["Family:Weight",fallback]：字重关键字必须按此顺序匹配（Semibold 也包含 "bold」子串）。
  */
-export function parseFontToken(inner: string): { family: string; weight: number } {
+function parseFontToken(inner: string): { family: string; weight: number } {
   const [family, weightWord] = inner.split(':')
   const w = (weightWord ?? '').toLowerCase()
   const weight = w.includes('semibold') ? 600 : w.includes('bold') ? 700 : w.includes('medium') ? 500 : 400
@@ -501,7 +501,7 @@ export interface FontCtx {
   letterSpacing?: number
   fills?: FigmaPaint[]
 }
-export const EMPTY_FONT_CTX: FontCtx = {}
+const EMPTY_FONT_CTX: FontCtx = {}
 
 interface Frame {
   tagName: string

@@ -1,0 +1,60 @@
+# 修复轮 1 · M-7 RED：先写测试（基线常量、重跑后的提示），实现之前跑
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/figma
+
+ ❯ test/census-baseline.test.ts (3 tests | 3 failed) 4ms
+     × governance/census/ 下最新的普查目录就是基线 2026-09-26-proxy-5（新目录会让 tokens:coverage 与文档站改用它） 2ms
+     × 重跑代理普查后的提示：写明新目录不是基线、要沿用基线就带 --census、不要提交新目录 0ms
+     × 输出目录就是基线目录本身时不提示 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/census-baseline.test.ts > 覆盖率基线（已提交的代理普查） > governance/census/ 下最新的普查目录就是基线 2026-09-26-proxy-5（新目录会让 tokens:coverage 与文档站改用它）
+AssertionError: expected undefined to be '2026-09-26-proxy-5' // Object.is equality
+
+- Expected:
+"2026-09-26-proxy-5"
+
++ Received:
+undefined
+
+ ❯ test/census-baseline.test.ts:16:38
+     14| describe('覆盖率基线（已提交的代理普查）', () => {
+     15|   it('governance/census/ 下最新的普查目录就是基线 2026-09-26-proxy-5（新目录会让 tokens:…
+     16|     expect(COVERAGE_BASELINE_CENSUS).toBe('2026-09-26-proxy-5')
+       |                                      ^
+     17|     expect(findLatestCensusDir(join(REPO_ROOT, 'governance', 'census')…
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/census-baseline.test.ts > 覆盖率基线（已提交的代理普查） > 重跑代理普查后的提示：写明新目录不是基线、要沿用基线就带 --census、不要提交新目录
+TypeError: coverageBaselineNotice is not a function
+ ❯ test/census-baseline.test.ts:21:20
+     19|
+     20|   it('重跑代理普查后的提示：写明新目录不是基线、要沿用基线就带 --census、不要提交新目录', () => {
+     21|     const notice = coverageBaselineNotice('governance/census/2026-10-0…
+       |                    ^
+     22|     expect(notice).toContain('governance/census/2026-10-09-proxy')
+     23|     expect(notice).toContain(COVERAGE_BASELINE_CENSUS)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/census-baseline.test.ts > 覆盖率基线（已提交的代理普查） > 输出目录就是基线目录本身时不提示
+TypeError: coverageBaselineNotice is not a function
+ ❯ test/census-baseline.test.ts:29:12
+     27|
+     28|   it('输出目录就是基线目录本身时不提示', () => {
+     29|     expect(coverageBaselineNotice(`governance/census/${COVERAGE_BASELI…
+       |            ^
+     30|   })
+     31| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  17:12:10
+   Duration  272ms (transform 134ms, setup 0ms, import 196ms, tests 4ms, environment 0ms)
+

@@ -188,7 +188,7 @@ function semanticColorRole(path: string): ColorRole {
 
 /**
  * final-fix-C（C2）：从取值的出处（samples，最多 5 条代表性样本）推出「这条取值可能属于哪些组件」——
- * 源码扫描来源（已提交的代理普查里的「旧仓库源码」）的 frameName 是相对文件路径（如
+ * 源码扫描来源（已提交的代理普查里的源码扫描记录，来源名是普查当时的标签）的 frameName 是相对文件路径（如
  * `src/components/商品图标签-单/商品图标签-单.tsx`），取 `src/components/` 或 `src/blocks/` 之后的第一段目录名；设计上下文（dc）来源的 frameName 本身就是
  * 屏的中文名。两种名字都通过 componentMap（census/proxy/config.json）映射到设计变量的组件 kebab
  * 名；不在 componentMap 里（未映射）的样本不贡献任何组件——整条取值的组件层候选因此可能是空集，
@@ -650,6 +650,25 @@ export function loadAcceptedExceptionKeys(root: string): Set<string> {
 export type { ParsedCensusDirName } from './browser.js'
 export { compareCensusSuffixDesc, parseCensusDirName, pickLatestCensusDirName } from './browser.js'
 import { pickLatestCensusDirName } from './browser.js'
+
+/**
+ * 覆盖率基线（解耦修复轮 1，评审 M-7）：已提交的这份代理普查除了设计上下文，还带着当时源码扫描的取值记录。
+ * 源码扫描功能已删除，之后重跑 `pnpm census proxy` 只会生成一个只有设计上下文的新目录；`pnpm tokens:coverage`
+ * 不带 --census、以及文档站，都取「最新」的普查目录，新目录一提交基线就变了。test/census-baseline.test.ts 要求
+ * 最新的普查目录就是这一份；换基线由设计负责人决定，再同步改这里。
+ */
+export const COVERAGE_BASELINE_CENSUS = '2026-09-26-proxy-5'
+
+/** 重跑代理普查后打印的提示；输出目录就是基线目录时返回空串 */
+export function coverageBaselineNotice(outDirRel: string): string {
+  if (outDirRel.replace(/\\/g, '/').endsWith(`governance/census/${COVERAGE_BASELINE_CENSUS}`)) return ''
+  return [
+    `注意：本次输出 ${outDirRel} 不是覆盖率基线。基线是已提交的 governance/census/${COVERAGE_BASELINE_CENSUS}（另含当时源码扫描的取值记录），`,
+    '  本次只有设计上下文一个来源，取值次数会更少；`pnpm tokens:coverage` 不带 --census、以及文档站，都会改用最新的普查目录，基线随之变化。',
+    `  要沿用基线：pnpm tokens:coverage --census ${COVERAGE_BASELINE_CENSUS}。不要提交本次目录，除非设计负责人决定更换基线`,
+    '  （tools/figma/test/census-baseline.test.ts 会拦住）。',
+  ].join('\n')
+}
 
 export function findLatestCensusDir(censusRoot: string): string {
   if (!existsSync(censusRoot)) throw new Error(`普查根目录不存在：${censusRoot}`)

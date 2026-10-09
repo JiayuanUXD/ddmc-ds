@@ -76,7 +76,7 @@ export interface ComponentSetMeta { key: string; name: string; remote?: boolean 
 
 // ─── 普查数据 ───
 
-/** 'proxy'：代理普查（离线来源，如设计上下文、旧仓库源码），不区分组件库/页面 */
+/** 'proxy'：代理普查（离线来源，如设计上下文；已提交的普查里另有一份源码扫描记录），不区分组件库/页面 */
 export type SourceRole = 'library' | 'pages' | 'proxy'
 
 /** 一个 Figma 页面抓取后的节点树 */

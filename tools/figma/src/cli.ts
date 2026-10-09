@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { localDate } from '@ddmc-ds/governance'
 import { FigmaClient, RateLimitError } from './client.js'
 import { compareFigmaFiles, formatCompareReport, hasDifferences } from './compare-figma.js'
 import { loadCensusConfig, loadToken } from './config.js'
-import { findLatestCensusDir, runCoverage } from './coverage.js'
+import { coverageBaselineNotice, findLatestCensusDir, runCoverage } from './coverage.js'
 import { describeSourcesTolerant } from './fetch-sources.js'
 import { REPO_ROOT, TOOL_ROOT } from './paths.js'
 import { pullNodes } from './pull-nodes.js'
@@ -198,6 +198,8 @@ export async function main(argv: string[]): Promise<number> {
       console.log(`  来源：${r.sources.map((s) => s.label).join('、') || '无'}；取值 ${r.occurrenceCount} 次；候选覆盖率 ${(r.snap.overall * 100).toFixed(1)}%`)
       console.log(`  候选色 ${r.candidates.colors.clusters.length} 个；文字样式 ${r.candidates.typography.styles.length} 个`)
       console.log(`  待确认项 ${outcome.pendingCount} 条（governance/pending/phase-${phase}.json）`)
+      const notice = coverageBaselineNotice(relative(REPO_ROOT, outcome.outDir))
+      if (notice) console.log(`\n${notice}`)
       return 0
     }
 
