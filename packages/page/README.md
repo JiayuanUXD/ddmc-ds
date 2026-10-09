@@ -185,7 +185,11 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 表（数据来自 `packages/tokens/README.md`），命中后剩余部分当 `themeKey.key` 去查
 （`p-9`→spacing/9、`rounded-t-12`→radius/12、`w-icon-24`→spacing/icon-24）。`space.<n>`/`size.<n>`
 是同一个 `dimension.<n>` 的别名、`themeKey` 完全相同，两者都命中时按 path 字母序取第一个
-（"size" < "space"，两者取值/cssVar 完全一样，只是清单里显示哪个名字的问题）。`components.json`/
+（"size" < "space"，两者取值/cssVar 完全一样，只是清单里显示哪个名字的问题）。2026-10-09（舍弃文档站「设计变量 · 组件值」页，
+组件值从此只在组件页的「设计变量」一节与使用规则里出现）补了三处漏看：`vars.*` 访问链改为按 `pathToAccessor` 算出的访问路径匹配
+（原来把驼峰还原成连字符再按 `path` 查，`vars.qualityTraceability.cardBgGradient1`、`vars.shadow.level1` 这类带数字段的访问对不上）；
+实现代码里值恰好等于某条变量 `path` 的字符串字面量（用 TypeScript 解析，注释不算）算用到——`Tag` 的 `tone`/`gradient` 收的就是
+设计变量路径；组件目录里 `.css` 文件的 `var(--…)` 引用按 `cssVar` 匹配（antd-mobile 包装层 Toast、Swiper、Sheet）。`components.json`/
 `blocks.json` 条目新增 `states`（契约声明的状态列表）；`pages.json` 每个页面新增 `tokens`
 （页面用到的每个骨架/楼层/ui/biz 组件各自「用到的设计变量」的并集）。
 

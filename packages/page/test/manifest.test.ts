@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { buildTokenIndex, resolveThemeKeyClass, type TokenEntry, type TokenManifest } from '../scripts/manifest.js'
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -378,6 +378,77 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     // 消歧规则），product-detail 好几个楼层都用了 px-page-gutter，稳定会出现在并集里。
     expect(pd!.tokens.map((t) => t.path)).toContain('space.page.gutter')
   }, 30000)
+})
+
+// 舍弃文档站「设计变量 · 组件值」页（2026-10-09，设计负责人同意）之前，组件页的「设计变量」一节必须列得出组件真正用到的组件值——
+// 原来的静态扫描有三处漏看，这些组件值只能在组件值页上看到：
+//   1. 组件目录里的 .css 文件（antd-mobile 包装层：Toast、Swiper、Sheet 都在 css 里用 var(--…)）；
+//   2. 带数字段的 vars 访问（vars.qualityTraceability.cardBgGradient1：把驼峰还原成连字符只能得到 card-bg-gradient1，对不上 card-bg-gradient-1）；
+//   3. 以设计变量路径字符串传给 Tag 的 tone/gradient（PromoBar、CheckoutPriceDetail、订单楼层）。
+// 注释里出现的路径不算用到（Tag.tsx 的 JSDoc 举例写了 "promo-bar.discount-bg"，NavBar.tsx 的注释写了 `nav-bar.height`）。
+describe('manifest：「用到的设计变量」补上 css 文件、带数字段的 vars 访问与路径字符串（舍弃组件值页）', () => {
+  let outDir = ''
+  beforeAll(() => {
+    outDir = mkdtempSync(join(tmpdir(), 'ddmc-manifest-scan-'))
+    runManifest(outDir)
+  }, 30000)
+  afterAll(() => {
+    if (outDir) rmSync(outDir, { recursive: true, force: true })
+  })
+
+  function tokensOf(file: 'components.json' | 'blocks.json', name: string): string[] {
+    const entries = JSON.parse(readFileSync(join(outDir, file), 'utf8')) as Array<{ name: string; tokens: Array<{ path: string }> }>
+    const entry = entries.find((e) => e.name === name)
+    expect(entry, `前提：${file} 里有 ${name}`).toBeDefined()
+    return entry!.tokens.map((t) => t.path)
+  }
+
+  it('组件目录里的 css 文件：Toast（toast.css）、Swiper（swiper.css）、Sheet（sheet.css）列出 var(--…) 引用的设计变量', () => {
+    expect(tokensOf('components.json', 'Toast')).toEqual(
+      expect.arrayContaining(['toast.bg', 'toast.blur', 'toast.max-width', 'toast.min-width', 'toast.padding', 'toast.radius', 'toast.text', 'color.text.inverse']),
+    )
+    expect(tokensOf('components.json', 'Swiper')).toEqual(
+      expect.arrayContaining([
+        'swiper.indicator-active-dot-color',
+        'swiper.indicator-dot-color',
+        'swiper.indicator-dot-radius',
+        'swiper.indicator-dot-size',
+        'swiper.indicator-dot-spacing',
+      ]),
+    )
+    expect(tokensOf('components.json', 'Sheet')).toEqual(expect.arrayContaining(['sheet.header-height', 'sheet.max-height', 'z.sheet', 'color.overlay.mask']))
+  })
+
+  it('带数字段的 vars 访问：QualityTraceability 列出 card-bg-gradient-1/-2，ProductCard 列出 shadow.level-1', () => {
+    expect(tokensOf('blocks.json', 'QualityTraceability')).toEqual(
+      expect.arrayContaining(['quality-traceability.card-bg-gradient-1', 'quality-traceability.card-bg-gradient-2']),
+    )
+    expect(tokensOf('components.json', 'ProductCard')).toContain('shadow.level-1')
+  })
+
+  it('以路径字符串传给 Tag 的设计变量：PromoBar 的 11 条促销栏组件值、CheckoutPriceDetail 的配送费标签描边', () => {
+    expect(tokensOf('blocks.json', 'PromoBar')).toEqual(
+      expect.arrayContaining([
+        'promo-bar.discount-bg',
+        'promo-bar.gold-chip-bg',
+        'promo-bar.gold-chip-border',
+        'promo-bar.gold-chip-text',
+        'promo-bar.red-chip-bg',
+        'promo-bar.red-chip-border',
+        'promo-bar.surge-bg',
+        'promo-bar.surge-border',
+        'promo-bar.surge-text',
+        'promo-bar.top-tag-bg',
+        'promo-bar.top-tag-text',
+      ]),
+    )
+    expect(tokensOf('blocks.json', 'CheckoutPriceDetail')).toContain('checkout-price-detail.tag-border')
+  })
+
+  it('注释里出现的路径不算用到：Tag 不列 promo-bar.discount-bg，NavBar 不列 nav-bar.height', () => {
+    expect(tokensOf('components.json', 'Tag')).not.toContain('promo-bar.discount-bg')
+    expect(tokensOf('components.json', 'NavBar')).not.toContain('nav-bar.height')
+  })
 })
 
 describe('manifest：space/size 归属按类名前缀族区分（final-fix D2 需求 1）', () => {

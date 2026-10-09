@@ -1,0 +1,144 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/packages/page
+
+出错：找不到设计变量清单：/var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-no-tokens-hVuI1P/tokens.json，请先运行 pnpm tokens:build
+ ❯ |unit| test/manifest.test.ts (29 tests | 3 failed) 13012ms
+     × 组件目录里的 css 文件：Toast（toast.css）、Swiper（swiper.css）、Sheet（sheet.css）列出 var(--…) 引用的设计变量 6ms
+     × 带数字段的 vars 访问：QualityTraceability 列出 card-bg-gradient-1/-2，ProductCard 列出 shadow.level-1 3ms
+     × 以路径字符串传给 Tag 的设计变量：PromoBar 的 11 条促销栏组件值、CheckoutPriceDetail 的配送费标签描边 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/manifest.test.ts > manifest：「用到的设计变量」补上 css 文件、带数字段的 vars 访问与路径字符串（舍弃组件值页） > 组件目录里的 css 文件：Toast（toast.css）、Swiper（swiper.css）、Sheet（sheet.css）列出 var(--…) 引用的设计变量
+AssertionError: expected [ 'z.toast' ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "toast.bg",
+-   "toast.blur",
+-   "toast.max-width",
+-   "toast.min-width",
+-   "toast.padding",
+-   "toast.radius",
+-   "toast.text",
+-   "color.text.inverse",
++ [
++   "z.toast",
+  ]
+
+ ❯ test/manifest.test.ts:407:50
+    405|
+    406|   it('组件目录里的 css 文件：Toast（toast.css）、Swiper（swiper.css）、Sheet（sheet.cs…
+    407|     expect(tokensOf('components.json', 'Toast')).toEqual(
+       |                                                  ^
+    408|       expect.arrayContaining(['toast.bg', 'toast.blur', 'toast.max-wid…
+    409|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| test/manifest.test.ts > manifest：「用到的设计变量」补上 css 文件、带数字段的 vars 访问与路径字符串（舍弃组件值页） > 带数字段的 vars 访问：QualityTraceability 列出 card-bg-gradient-1/-2，ProductCard 列出 shadow.level-1
+AssertionError: expected [ 'color.text.secondary', …(29) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "quality-traceability.card-bg-gradient-1",
+-   "quality-traceability.card-bg-gradient-2",
++ [
++   "color.text.secondary",
++   "color.text.tertiary",
++   "quality-traceability.card-border-color",
++   "quality-traceability.shield-height",
++   "quality-traceability.shield-width",
++   "quality-traceability.timeline-dot-color",
++   "quality-traceability.timeline-dot-size",
++   "quality-traceability.timeline-line-height",
++   "quality-traceability.timeline-line-opacity",
++   "quality-traceability.title-gradient-base",
++   "quality-traceability.title-gradient-overlay",
++   "quality-traceability.title-text",
++   "radius.card",
++   "radius.full",
++   "size.0",
++   "size.0-5",
++   "size.18",
++   "size.5",
++   "space.1",
++   "space.10",
++   "space.12",
++   "space.14",
++   "space.2",
++   "space.3",
++   "space.4",
++   "space.6",
++   "space.9",
++   "space.card.padding",
++   "space.page.gutter",
++   "text.paragraph.12",
+  ]
+
+ ❯ test/manifest.test.ts:423:60
+    421|
+    422|   it('带数字段的 vars 访问：QualityTraceability 列出 card-bg-gradient-1/-2，Produ…
+    423|     expect(tokensOf('blocks.json', 'QualityTraceability')).toEqual(
+       |                                                            ^
+    424|       expect.arrayContaining(['quality-traceability.card-bg-gradient-1…
+    425|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| test/manifest.test.ts > manifest：「用到的设计变量」补上 css 文件、带数字段的 vars 访问与路径字符串（舍弃组件值页） > 以路径字符串传给 Tag 的设计变量：PromoBar 的 11 条促销栏组件值、CheckoutPriceDetail 的配送费标签描边
+AssertionError: expected [ 'color.bg.card', …(13) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "promo-bar.discount-bg",
+-   "promo-bar.gold-chip-bg",
+-   "promo-bar.gold-chip-border",
+-   "promo-bar.gold-chip-text",
+-   "promo-bar.red-chip-bg",
+-   "promo-bar.red-chip-border",
+-   "promo-bar.surge-bg",
+-   "promo-bar.surge-border",
+-   "promo-bar.surge-text",
+-   "promo-bar.top-tag-bg",
+-   "promo-bar.top-tag-text",
++ [
++   "color.bg.card",
++   "color.icon.tertiary",
++   "color.text.primary",
++   "color.text.secondary",
++   "radius.card",
++   "size.0",
++   "size.28",
++   "size.32",
++   "size.36",
++   "space.24",
++   "space.6",
++   "space.card.padding",
++   "space.page.gutter",
++   "text.standard.14",
+  ]
+
+ ❯ test/manifest.test.ts:430:49
+    428|
+    429|   it('以路径字符串传给 Tag 的设计变量：PromoBar 的 11 条促销栏组件值、CheckoutPriceDetail 的配送…
+    430|     expect(tokensOf('blocks.json', 'PromoBar')).toEqual(
+       |                                                 ^
+    431|       expect.arrayContaining([
+    432|         'promo-bar.discount-bg',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 26 passed (29)
+   Start at  10:46:43
+   Duration  13.53s (transform 286ms, setup 0ms, import 435ms, tests 13.01s, environment 0ms)
+
+exit=1

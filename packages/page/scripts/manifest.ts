@@ -24,11 +24,20 @@
 //      w/h/size/min-w/… → spacing；rounded/rounded-t/…→ radius；shadow → shadow；blur/backdrop-blur
 //      → blur；font → font），前缀之后剩下的部分当作 themeKey.key 去查（如 `p-9` → spacing/9，
 //      `rounded-t-12` → radius/12，`w-icon-24` → spacing/icon-24）。
-//   3. 同时提取源码里形如 `vars.aaa.bbb['c-d']` 的属性访问链，把每一段按 tokens 构建脚本
-//      `segmentToCamel` 的相反操作把驼峰还原成连字符（例如 promoBar → promo-bar），拼成
-//      "aaa.bbb.c-d" 去匹配 tokens.json 条目的 `path`（覆盖组件值，它们没有生成 utilities，
-//      只能通过 vars.* 内联样式消费）。
-//   三种途径命中的条目取并集，按 path 排序去重。`space.<n>`/`size.<n>` 是同一个 `dimension.<n>`
+//   3. 同时提取源码里形如 `vars.aaa.bbb['c-d']` 的属性访问链，各段原样用点号拼成访问路径（如
+//      "promoBar.surgeBg"、"size.0-5"），去匹配每条变量按 tokens 构建脚本生成 vars 时用的同一个
+//      `pathToAccessor`（@ddmc-ds/tokens/path-utils）算出的访问路径（覆盖组件值，它们没有生成 utilities，
+//      只能通过 vars.* 内联样式消费）。2026-10-09 之前是反过来把驼峰还原成连字符再按 path 查，带数字段的
+//      访问（vars.qualityTraceability.cardBgGradient1 → card-bg-gradient1 ≠ card-bg-gradient-1、
+//      vars.shadow.level1 → level1 ≠ level-1）因此漏掉。
+//   4. 实现代码里值恰好等于某条变量 path 的字符串字面量（用 TypeScript 解析，只看真正的字符串与不带插值的
+//      模板字符串，注释不算）：Tag 的 tone/gradient 收的就是设计变量路径（如 PromoBar 的
+//      `tone={{ bg: 'promo-bar.discount-bg', … }}`），这样传进去的变量也算调用方用到（2026-10-09 起）。
+//   5. 组件目录里 .css 文件的 `var(--…)` 引用，按 cssVar 匹配（2026-10-09 起）：antd-mobile 的包装层
+//      （Toast、Swiper、Sheet）在 css 里把设计变量映射到 antd 的 CSS 变量，原来完全看不到。
+//   以上途径命中的条目取并集，按 path 排序去重。第 3–5 条是舍弃文档站「设计变量 · 组件值」页时补的：
+//   那个页面去掉以后，组件值只在组件页的「设计变量」一节（读本清单）与使用规则（rules.md）里出现，
+//   扫描漏掉的组件值就哪里都看不到了。`space.<n>`/`size.<n>` 是同一个 `dimension.<n>`
 //   的两个别名、themeKey 完全相同（如 `space.9`/`size.9` 都是 spacing/9），仅凭 themeKey 反查不出
 //   内容作者当初写的是哪个别名——但类名前缀本身携带着这个信息：padding/gap/margin/inset/translate
 //   这类"间距"前缀（`p`/`px`/…/`gap`/…/`m`/…/`inset`/…/`top`/…/`translate-x`/…）应该归到
@@ -55,7 +64,9 @@ import { blockContracts, templateContracts } from '@ddmc-ds/blocks/contracts'
 import { loadTokenManifest, type ThemeKey, type TokenEntry, type TokenManifest } from '@ddmc-ds/tokens/manifest'
 import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractCallback, ContractEvent, ContractFigmaRef, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
-import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, readImplementationSourceText } from './component-scan.js'
+import { pathToAccessor } from '@ddmc-ds/tokens/path-utils'
+import ts from 'typescript'
+import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, isImplementationSourceFile, readImplementationSourceText } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -94,18 +105,15 @@ function parseArgs(argv: string[]): { root: string; outDir: string; tokensPath: 
 // CLI 集成测试流程，导入路径不用跟着改。
 export type { ThemeKey, TokenEntry, TokenManifest }
 
-// ── 「用到的设计变量」：类名 token 匹配 utilities，vars. 访问路径匹配 path ─────────
+// ── 「用到的设计变量」：类名 token 匹配 utilities，vars. 访问路径匹配 accessor，路径字符串匹配 path，
+// css 的 var(--…) 匹配 cssVar ─────────
 // （buildComponentDirIndex/readDirSourceText/extractStringLiterals 已抽到
 // component-scan.ts 共享，见文件顶部 import）
 
-/** segmentToCamel（packages/tokens/scripts/build.ts）的逆操作：大写字母前插入连字符再转小写；
- * "0-5" 这类纯数字-连字符段没有大写字母，原样返回，与构建脚本的特例保持对称。 */
-function kebabFromCamelSegment(seg: string): string {
-  return seg.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
-}
-
-function extractVarsPaths(source: string): string[] {
-  const paths: string[] = []
+/** 源码里每一处 `vars.aaa.bbb['c-d']` 访问链，各段原样用点号拼起来（"aaa.bbb.c-d"）——与 tokens 构建脚本生成 vars 时
+ * 用的 `pathToAccessor` 同一种写法，直接拿去查 `TokenIndex.accessorMap`，不再把驼峰还原成连字符（还原不了数字段，见文件头第 3 条）。 */
+function extractVarsAccessors(source: string): string[] {
+  const accessors: string[] = []
   const re = /\bvars((?:\.[A-Za-z_$][\w$]*|\[['"][^'"]+['"]\])+)/g
   let m: RegExpExecArray | null
   while ((m = re.exec(source))) {
@@ -114,9 +122,50 @@ function extractVarsPaths(source: string): string[] {
     const segments: string[] = []
     let sm: RegExpExecArray | null
     while ((sm = segRe.exec(chain))) segments.push((sm[1] ?? sm[2])!)
-    paths.push(segments.map(kebabFromCamelSegment).join('.'))
+    accessors.push(segments.join('.'))
   }
-  return paths
+  return accessors
+}
+
+/** 目录下「实现代码」（与 readImplementationSourceText 同一个过滤器）里每个字符串字面量的值：普通字符串（含 JSX 属性值）与不带插值的
+ * 模板字符串。用 TypeScript 解析而不是正则——注释里举例写的路径（如 Tag.tsx 的 JSDoc）不算用到。目录不存在时返回空数组。 */
+function implementationStringValues(dir: string): string[] {
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  const values: string[] = []
+  for (const entry of entries) {
+    if (!entry.isFile() || !isImplementationSourceFile(entry.name)) continue
+    const file = join(dir, entry.name)
+    const kind = entry.name.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+    const sourceFile = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, kind)
+    const visit = (node: ts.Node): void => {
+      if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) values.push(node.text)
+      ts.forEachChild(node, visit)
+    }
+    visit(sourceFile)
+  }
+  return values
+}
+
+/** 目录下（只看这一层，与实现代码的读取范围一致）.css 文件里 `var(--name…)` 引用的 CSS 变量名；块注释先去掉，注释里提到的变量不算。 */
+function cssVarReferences(dir: string): string[] {
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  const names: string[] = []
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.css')) continue
+    const css = readFileSync(join(dir, entry.name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    for (const m of css.matchAll(/var\(\s*(--[A-Za-z0-9_-]+)/g)) names.push(m[1]!)
+  }
+  return names
 }
 
 // ── themeKey 反查表（final-fix D3；数据来自 packages/tokens/README.md 「themeKey」一节的
@@ -217,14 +266,22 @@ export interface TokenIndex {
   utilityMap: Map<string, TokenEntry>
   pathMap: Map<string, TokenEntry>
   themeKeyMap: Map<string, TokenEntry[]>
+  /** `pathToAccessor(path)` → 条目：源码里 `vars.<访问路径>` 的反查（文件头第 3 条） */
+  accessorMap: Map<string, TokenEntry>
+  /** `cssVar`（如 `--toast-bg`）→ 条目：组件目录 css 文件里 `var(--…)` 的反查（文件头第 5 条） */
+  cssVarMap: Map<string, TokenEntry>
 }
 
 export function buildTokenIndex(tokenManifest: TokenManifest): TokenIndex {
   const utilityMap = new Map<string, TokenEntry>()
   const pathMap = new Map<string, TokenEntry>()
   const themeKeyMap = new Map<string, TokenEntry[]>()
+  const accessorMap = new Map<string, TokenEntry>()
+  const cssVarMap = new Map<string, TokenEntry>()
   for (const t of tokenManifest.tokens) {
     pathMap.set(t.path, t)
+    accessorMap.set(pathToAccessor(t.path), t)
+    cssVarMap.set(t.cssVar, t)
     for (const utility of t.utilities ?? []) utilityMap.set(utility, t)
     if (t.themeKey) {
       const key = `${t.themeKey.namespace}::${t.themeKey.key}`
@@ -233,7 +290,7 @@ export function buildTokenIndex(tokenManifest: TokenManifest): TokenIndex {
       else themeKeyMap.set(key, [t])
     }
   }
-  return { utilityMap, pathMap, themeKeyMap }
+  return { utilityMap, pathMap, themeKeyMap, accessorMap, cssVarMap }
 }
 
 /** 在同一个 `namespace::key` 的候选（0~2 个）里按族选一个。`family` 未指定（radius/shadow/blur/
@@ -276,8 +333,16 @@ function tokensUsedIn(dir: string | undefined, index: TokenIndex): TokenEntry[] 
       if (themeHit) found.set(themeHit.path, themeHit)
     }
   }
-  for (const path of extractVarsPaths(source)) {
-    const hit = index.pathMap.get(path)
+  for (const accessor of extractVarsAccessors(source)) {
+    const hit = index.accessorMap.get(accessor)
+    if (hit) found.set(hit.path, hit)
+  }
+  for (const value of implementationStringValues(dir)) {
+    const hit = index.pathMap.get(value)
+    if (hit) found.set(hit.path, hit)
+  }
+  for (const name of cssVarReferences(dir)) {
+    const hit = index.cssVarMap.get(name)
     if (hit) found.set(hit.path, hit)
   }
   return [...found.values()].sort((a, b) => a.path.localeCompare(b.path))
