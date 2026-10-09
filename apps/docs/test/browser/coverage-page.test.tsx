@@ -32,7 +32,10 @@ const FIXTURE_REPORT: CoverageReport = {
       key: '17',
       count: 33,
       status: 'uncovered',
-      samples: [{ source: '夹具来源', ref: '夹具节点 A（fixture:1）' }],
+      samples: [
+        { source: '夹具来源', ref: '夹具节点 A（fixture:1）' },
+        { source: '源码扫描', ref: 'src/blocks/夹具/index.tsx / 第46行' },
+      ],
     },
     {
       group: 'radius',
@@ -95,6 +98,8 @@ describe('普查与覆盖页：读取夹具 coverage.json', () => {
     expect(text).toContain('间距 · 17')
     expect(text).toContain('圆角 · 7')
     expect(text).toContain('夹具节点 A（fixture:1）')
+    // 普查当时的源码扫描样本记的是另一个代码仓库的文件路径：本仓库独立以后不展示代码位置（2026-10-09 设计负责人：两个项目不再有关系）
+    expect(text).not.toContain('src/blocks/夹具/index.tsx')
     // 出现次数 33 的那条应该排在次数 12 的前面。
     expect(text.indexOf('间距 · 17')).toBeLessThan(text.indexOf('圆角 · 7'))
     // 状态是 exact（已命中）的取值不属于"未覆盖"，不应该出现在这一节。

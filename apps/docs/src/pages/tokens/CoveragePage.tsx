@@ -149,7 +149,7 @@ function UncoveredValues({ report }: { report: CoverageReport }) {
                 <span className="type-standard-12 docs-fg-muted">出现 {v.count} 次</span>
               </div>
               <ul className="flex flex-col gap-2">
-                {v.samples.slice(0, 3).map((s, i) => (
+                {v.samples.filter((s) => !isCodeLocation(s.ref)).slice(0, 3).map((s, i) => (
                   <li key={i} className="type-standard-11 docs-fg-subtle">
                     {s.source} · {s.ref}
                   </li>
@@ -206,6 +206,12 @@ export interface CoveragePageProps {
    * 真实数据是 TokensPage.tsx 渲染这个组件时的责任，不是这个组件自己的责任。 */
   report: CoverageReport | undefined
   exceptions: Decision[]
+}
+
+/** 普查当时的源码扫描样本记的是另一个代码仓库里的文件路径（如「src/…/index.tsx / 第46行」）。本仓库与它不再有关系
+ * （设计负责人 2026-10-09），页面上不展示这类代码位置，只展示设计稿里的出现位置；已提交的普查数据原样保留。 */
+function isCodeLocation(ref: string): boolean {
+  return /(^|\s)src\/\S+\.(?:[jt]sx?|css)\b/.test(ref)
 }
 
 export function CoveragePage({ report, exceptions }: CoveragePageProps) {

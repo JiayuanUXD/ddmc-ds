@@ -29,7 +29,7 @@
 基线就跟着变了。所以：
 
 - 重跑代理普查后，命令会打印提示；要在基线上重算覆盖率，写 `pnpm tokens:coverage --census 2026-09-26-proxy-5`。
-- 不要提交重跑出来的新目录。`tools/figma/test/census-baseline.test.ts` 要求最新的普查目录就是基线，提交了会失败。
+- 不要提交重跑出来的新目录。`tools/figma/test/census-baseline.test.ts` 要求最新的普查目录就是基线——新目录一生成（不必提交），这条测试、覆盖率命令与文档站就会改用它；用完删掉。
 - 真要换基线（例如拿到真实的 REST 普查），由设计负责人决定，再同步改 `tools/figma/src/coverage.ts` 的
   `COVERAGE_BASELINE_CENSUS`。
 

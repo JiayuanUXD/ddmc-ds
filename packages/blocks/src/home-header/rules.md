@@ -10,14 +10,14 @@
 
 ## 视觉与实现对照
 
-| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 说明 |
-|---|---|---|---|
+| 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |
+|---|---|---|
 | 首页头图 | PrimaryTemplate `heroImage`（首页传 `home/hero-bg.png`）+ `primary-template.hero-height` | 290px，cover、center top，随内容滚动、在所有楼层之下 |
-| 头图遮罩 | `primary-template.hero-mask` | `linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)` |  |
-| 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |  |
-| 定位地址栏 | `<LocationBar />` (`@ddmc-ds/ui`) | 整合地址/站点选择、福利中心与消息入口 |  |
-| 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |  |
-| 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |  |
+| 头图遮罩 | `primary-template.hero-mask` | `linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)` |
+| 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |
+| 定位地址栏 | `<LocationBar />` (`@ddmc-ds/ui`) | 整合地址/站点选择、福利中心与消息入口 |
+| 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |
+| 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |
 
 ## 事件交互
 

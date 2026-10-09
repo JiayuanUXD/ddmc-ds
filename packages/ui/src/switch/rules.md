@@ -54,7 +54,7 @@
 ## 决策：滑块阴影登记为 `$type: "string"` 的原始 CSS 值，不是结构化 `shadow` 类型
 
 设计稿的滑块阴影是两层叠加（`0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px
-rgba(0,0,0,0.08)`，注释"2dp+24dp"），与 `packages/tokens/src/semantic/shadow.json` 已有的
+rgba(0,0,0,0.08)`），与 `packages/tokens/src/semantic/shadow.json` 已有的
 `level-1`~`level-4`（都是单层）都不一致，不能用"就近取整"的方式复用（不允许就近取整代替，登记为
 组件值）。没有直接把它写成结构化的 `$type: "shadow"`（DTCG 的 shadow 类型每个 token 只对应一层
 阴影，这里需要两层），改用 `$type: "string"` 保存完整的原始 CSS `box-shadow` 值——与
@@ -62,7 +62,7 @@ rgba(0,0,0,0.08)`，注释"2dp+24dp"），与 `packages/tokens/src/semantic/shad
 
 ## 决策：轨道/滑块用纯 CSS 圆形，不用 `Squircle`
 
-设计稿的轨道（圆角 100）与滑块（圆角 50%）都是真正的胶囊/正圆，没有
+轨道与滑块都是真正的胶囊/正圆，没有
 squircle 连续圆角平滑的需求，与 `select-button/rules.md`"决策：圆点视觉用 CSS 圆形 div"同样的
 理由——直接用 Tailwind `rounded-full`，不引入 `Squircle` 的测量/裁切开销。
 

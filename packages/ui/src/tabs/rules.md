@@ -61,8 +61,8 @@ task-12-brief.md 明确把范围限定在"横向 2–4 等分列"，设计稿的
 
 ## 决策：横向选中态下划线——absolute 定位而不是负 margin 重叠
 
-常见做法是用 `marginBottom: -1` 把 1px 绿色下划线叠在容器 0.5px 分隔线上（设计稿的效果就是两条线重叠）。本组件
-改用 `position: absolute` + `bottom: 0`：Track B 之前，触控热区扩展是靠"padding + 负 margin"撑大
+视觉上 1px 绿色下划线与容器 0.5px 分隔线重叠。本组件
+用 `position: absolute` + `bottom: 0`：Track B 之前，触控热区扩展是靠"padding + 负 margin"撑大
 按钮自身的 padding box，下划线的 `bottom` 需要额外补偿这层扩展量；Track B 改用纯 CSS 的
 `hit-area-min-y` 工具类（见下一条决策）后，热区扩展完全靠一个不参与布局的 `::before` 伪元素叠加，
 按钮自身的 padding box 就是原始的 42px 内容高度，下划线的 `bottom:0` 天然落在这条线上，不需要再算

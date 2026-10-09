@@ -60,9 +60,8 @@
   按钮的默认值分别是「未选中」（`radioState` 默认 `unselected`）与「默认」
   （`radioTheme` 默认 `default`）。无障碍名称同样取整行标题；`SelectButtonOption` 因此新增了一个
   可选的 `aria-label` prop（原来没有，因为在这之前没有真实消费方，见其 rules.md）。
-- 常见做法是给这两个分支各自包一层阻止冒泡的容器（`onClick={e => e.stopPropagation()}`），防止事件冒泡到
-  整行的 `onClick`；新结构不需要这个技巧——`switch`/`select-button` 类型下整行永远不接 `onClick`，
-  没有可以冒泡到的目标，因此不复刻这层 `stopPropagation` div。
+- 不需要给这两个分支包一层阻止冒泡的容器：`switch`/`select-button` 类型下整行永远不接 `onClick`，
+  没有可以冒泡到的目标。
 - 「活动条」（购物车/结算页满减提示条）视觉结构与 `GroupedRow`
   差异较大，且阶段 1 的促销栏/服务栏/优惠活动楼层（Task 8+）经核实并不直接复用它，仍然不在本次
   迁移范围内（与开关/单选按钮两种右侧类型无关，是完全不同的设计导出）；后续如果有页面需要，

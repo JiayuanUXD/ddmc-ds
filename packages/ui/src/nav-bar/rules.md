@@ -49,7 +49,7 @@
 
 ## 决策：购物车角标改用 `Badge`（阶段 3 任务 5），视觉有残留偏差
 
-设计稿标题栏的购物车角标是单独绘制的（14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边），既不是徽标组件，视觉上也不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-text`（9px/10px/字重 semibold）。
+标题栏的购物车角标视觉是 14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边，不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-text`（9px/10px/字重 semibold）。
 
 `Badge` 组件落地后，按裁决 1 的规则：宿主自绘角标、且徽标本身没有匹配变体时，用能复用的 `Badge` 变体近似，不为了迁就一个孤立宿主去新增 `Badge` 尺寸。综合直径（14px 介于 12/16 之间，两档都差 2px）与字体（9px/600/10px 更接近「小」档的 10px/500/12px，而不是「大」档的 11px/500/14px）判断，选择 `<Badge type="count" size="small" bordered count={badge.count} />`（`bordered` 保留设计稿始终描边这一点）。`badge` prop 本身是 Badge 数据形状（`{ type?, count?, max?, showZero?, text? }`），CONVENTIONS.md §7：与 `CartButton`/`AddToCartBar`/`TabBar` 统一，原名 `cartBadge`（number）。
 
