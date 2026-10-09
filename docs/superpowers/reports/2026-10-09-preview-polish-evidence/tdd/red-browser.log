@@ -1,0 +1,244 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-preview-polish/apps/docs
+
+ ❯ |browser (chromium)| test/browser/pages-overview.test.tsx (19 tests | 2 failed) 2956ms
+       × 舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高 247ms
+       × 舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高 216ms
+ ❯ |browser (chromium)| test/browser/components-overview.test.tsx (17 tests | 7 failed) 3968ms
+     × 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 719ms
+     × 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 313ms
+     × Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 255ms
+     × SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 279ms
+     × Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 369ms
+     × 小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下 232ms
+     × 每张卡片都是：组件内容居中（±2px）、没有被裁掉 311ms
+2:31:21 PM [vite] (client) [Unhandled error] TypeError: text.replace is not a function
+ > cell src/pages/components/component-markdown.ts:62:14
+    60 |  
+    61 |  function cell(text: string): string {
+    62 |    return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+       |                ^
+    63 |  }
+    64 |  
+ > buildComponentMarkdown src/pages/components/component-markdown.ts:113:46
+ > onClick src/pages/components/CopyMarkdownButton.tsx:17:14
+ > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+ > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+ > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+ > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+ > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+
+ ❯ |browser (chromium)| test/browser/surface-layers.test.tsx (26 tests | 2 failed) 7843ms
+     × 示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边 584ms
+     × 示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边 417ms
+ ❯ |browser (chromium)| test/browser/component-page.test.tsx (54 tests | 2 failed) 8550ms
+     × 浅色外壳里，舞台与设备框的画布都是白色；设备框没有描边 328ms
+     × iframe 保持设备整宽；设备框没有描边、外宽就是设备宽度，带 --radius-12 圆角 178ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/component-page.test.tsx > 组件详情页 > 浅色外壳里，舞台与设备框的画布都是白色；设备框没有描边
+AssertionError: expected '1px' to be '0px' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/component-page.test.tsx/----------------------------------1.png
+
+Expected: [32m"[7m0[27mpx"[39m
+Received: [31m"[7m1[27mpx"[39m
+
+ ❯ test/browser/component-page.test.tsx:208:52
+    206|     expect(getComputedStyle(stage).backgroundColor).toBe('rgb(255, 255…
+    207|     expect(getComputedStyle(device).backgroundColor).toBe('rgb(255, 25…
+    208|     expect(getComputedStyle(device).borderTopWidth).toBe('0px')
+       |                                                    ^
+    209|   })
+    210|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/component-page.test.tsx > 预览区的设备框：尺寸来自 layout.screen > iframe 保持设备整宽；设备框没有描边、外宽就是设备宽度，带 --radius-12 圆角
+AssertionError: 设备框没有描边（设计负责人 2026-10-09）: expected 1 to be +0 // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/component-page.test.tsx/-------------layout-screen-iframe-----------------------------radius-12----1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ test/browser/component-page.test.tsx:235:48
+    233|     expect(frame.clientWidth, 'iframe 里的内容也是设备整宽（自带边框会把它压窄两个像素）').toBe…
+    234|     const border = parseFloat(getComputedStyle(device).borderTopWidth)
+    235|     expect(border, '设备框没有描边（设计负责人 2026-10-09）').toBe(0)
+       |                                                ^
+    236|     expect(device.getBoundingClientRect().width, '设备框外宽 = 设备宽度（没有边框）')…
+    237|     expect(getComputedStyle(device).borderTopLeftRadius, '圆角是 --radius…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：light 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：dark 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上
+AssertionError: 缩略图外面包着一块浅色画布: expected null not to be null
+
+Failure screenshots:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----light------------------------------------radius-8----------1.png
+  - test/browser/__screenshots__/components-overview.test.tsx/-----dark------------------------------------radius-8----------1.png
+
+ ❯ test/browser/components-overview.test.tsx:168:40
+    166|     const img = box.querySelector('img')!
+    167|     const canvas = img.closest<HTMLElement>('.docs-overview-thumb-canv…
+    168|     expect(canvas, '缩略图外面包着一块浅色画布').not.toBeNull()
+       |                                        ^
+    169|     expect(box.contains(canvas), '画布在缩略图框里').toBe(true)
+    170|     expect(getComputedStyle(box).backgroundColor, '缩略图框').toBe(stageCo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/Button：组件内容的中心与缩略区中心横向差 -111.51px: expected 111.50885416666665 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------Button------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:276:70
+    274|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    275|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    276|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    277|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    278|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/SoulRecipe：组件内容的中心与缩略区中心横向差 -11.95px: expected 11.946274038461524 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------SoulRecipe-----------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:276:70
+    274|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    275|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    276|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    277|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    278|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉
+AssertionError: /components/Menu：组件内容的中心与缩略区中心横向差 29.88px: expected 29.88020833333337 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/--------------Menu----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:276:70
+    274|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    275|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    276|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    277|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    278|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:324:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下
+AssertionError: /components/Button：组件内容的中心与缩略区中心横向差 -111.51px: expected 111.50885416666665 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/----------------------------1------1---CSS------------------------------------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:276:70
+    274|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    275|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    276|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    277|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    278|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:333:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 每张卡片都是：组件内容居中（±2px）、没有被裁掉
+AssertionError: /components/Button：组件内容的中心与缩略区中心横向差 -111.51px: expected 111.50885416666665 to be less than or equal to 2
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-----------------------------2px--------1.png
+
+ ❯ checkCard test/browser/components-overview.test.tsx:276:70
+    274|   const dx = content.left + content.width / 2 - (area.left + area.widt…
+    275|   const dy = content.top + content.height / 2 - (area.top + area.heigh…
+    276|   expect(Math.abs(dx), `${name}：组件内容的中心与缩略区中心横向差 ${dx.toFixed(2)}px`).…
+       |                                                                      ^
+    277|   expect(Math.abs(dy), `${name}：组件内容的中心与缩略区中心纵向差 ${dy.toFixed(2)}px`).…
+    278|   for (let element: HTMLElement | null = img.parentElement; element; e…
+ ❯ test/browser/components-overview.test.tsx:351:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/pages-overview.test.tsx > 页面预览页：套着新外壳 > light 主题下的舞台与设备框 > 舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高
+ FAIL  |browser (chromium)| test/browser/pages-overview.test.tsx > 页面预览页：套着新外壳 > dark 主题下的舞台与设备框 > 舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高
+AssertionError: 设备框没有描边（设计负责人 2026-10-09）: expected '1px' to be '0px' // Object.is equality
+
+Failure screenshots:
+  - test/browser/__screenshots__/pages-overview.test.tsx/------------light---------------------------------------iframe----------1.png
+  - test/browser/__screenshots__/pages-overview.test.tsx/------------dark---------------------------------------iframe----------1.png
+
+Expected: [32m"[7m0[27mpx"[39m
+Received: [31m"[7m1[27mpx"[39m
+
+ ❯ test/browser/pages-overview.test.tsx:490:83
+    488|       expect(getComputedStyle(stage).borderTopWidth, '舞台的边框').toBe('1p…
+    489|       expect(getComputedStyle(device).backgroundColor, '设备框的浅色画布').toB…
+    490|       expect(getComputedStyle(device).borderTopWidth, '设备框没有描边（设计负责人 2…
+       |                                                                                   ^
+    491|       expect(getComputedStyle(device).borderTopLeftRadius, '设备框的圆角是 --…
+    492|       expect(getComputedStyle(iframe).borderTopWidth, 'iframe 自己没有边框')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |browser (chromium)| test/browser/surface-layers.test.tsx > light 主题下的表面与导航文字（组件页 /components/Button） > 示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边
+ FAIL  |browser (chromium)| test/browser/surface-layers.test.tsx > dark 主题下的表面与导航文字（组件页 /components/Button） > 示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边
+AssertionError: 设备框四条边都没有边框: expected [ '1px', '1px', '1px', '1px' ] to deeply equal [ '0px', '0px', '0px', '0px' ]
+
+Failure screenshots:
+  - test/browser/__screenshots__/surface-layers.test.tsx/light------------------components-Button----------------------------------------1.png
+  - test/browser/__screenshots__/surface-layers.test.tsx/dark------------------components-Button----------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "0px",[39m
+[32m-   "0px",[39m
+[32m-   "0px",[39m
+[32m-   "0px",[39m
+[31m+   "1px",[39m
+[31m+   "1px",[39m
+[31m+   "1px",[39m
+[31m+   "1px",[39m
+[2m  ][22m
+
+ ❯ test/browser/surface-layers.test.tsx:225:106
+    223|     expect(style(device).backgroundColor, '设备框里组件自己的浅色画布（组件只有浅色）').toB…
+    224|     const s = style(device)
+    225|     expect([s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth,…
+       |                                                                                                          ^
+    226|   })
+    227|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  13 failed | 103 passed (116)
+   Start at  14:31:11
+   Duration  12.50s (transform 0ms, setup 654ms, import 3.78s, tests 23.32s, environment 0ms)
+
