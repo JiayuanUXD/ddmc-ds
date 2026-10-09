@@ -11,7 +11,7 @@ export const EXCEPTION_NOTES: Record<string, string> = {
     '「常见问题」标题行导出的 227px 间距，是弹性布局在一个实例宽度下的具体结果，不是可复用的间距档位。',
   'exception.opacity-binary-visibility': '透明度 0 只用来在选中与未选中之间隐藏元素，是二元开关，不是需要进阶梯的透明度取值。',
   'exception.snap-frenzy-price-tag-bg-to-red-50':
-    '疯抢价标签底色 #FFF0F0 与 color.red.50（#FFF5F5）的色差 ΔE2000 = 2.19，略高于自动归并阈值，视为同一个极浅红底，归并到 color.red.50。',
+    '疯抢价标签的底色与 color.red.50 的色差 ΔE2000 = 2.19，略高于自动归并阈值，视为同一个极浅红底，归并到 color.red.50。',
   'exception.approximate-or-missing-font-family':
     '两组文字样式的 Figma 规格字族与普查读到的字族不同（未内置字体的近似替换、默认字族的继承），归并到已有的组件变量。',
   'exception.fzcuyuan-decorative-one-off-font': '「商品图-三」图片角标上的 FZCuYuan 手写体只在这一处使用，是一次性的装饰字体。',
