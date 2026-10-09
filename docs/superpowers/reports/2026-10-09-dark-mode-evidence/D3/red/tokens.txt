@@ -1,0 +1,883 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens
+
+ ❯ test/dark-runtime.test.ts (9 tests | 9 failed) 11ms
+     × color.overlay.night-dim：浅色全透明 rgba(0,0,0,0)（{color.neutral.1000-a0}），夜间 rgba(0,0,0,0.16)（{color.neutral.1000-a16}）；中文标签「遮罩·夜间整屏蒙层」、暂定 2ms
+     × color.overlay.night-dim：夜间取值标「按规则推出」（darkBasis rule），说明写对照表的规则与 Figma 节点（7768:8368、2102:33468） 1ms
+     × color.overlay.image-dim：浅色全透明 rgba(0,0,0,0)（{color.neutral.1000-a0}），夜间 rgba(0,0,0,0.6)（{color.neutral.1000-a60}）；中文标签「遮罩·背景图压暗」、暂定 0ms
+     × color.overlay.image-dim：夜间取值标「按规则推出」（darkBasis rule），说明写对照表的规则与 Figma 节点（7768:8352、1119:36097） 0ms
+     × 新原始色：neutral.1000-a0（全透明，浅色取值用，说明不写暗黑模式文件）、neutral.1000-a16、neutral.1000-a60（夜间取值用，说明写 Figma 暗黑模式文件与治理项 tokens.darkPalette） 0ms
+     × z.night-dim 比其它所有层级都高（盖过吸顶、下拉菜单、浮层、半屏面板、弹窗、看图、轻提示），说明写夜间帧里全局遮罩在最上层 0ms
+     × home-indicator.bar-color（mode 不传时跟随页面主题）：浅色引用 bar-color-light（#000000），夜间引用 bar-color-dark（#FFFFFF），按对照表 #000000 → #FFFFFF；夜间稿的横条是 #F9F9F9，记成反向证据 0ms
+     × tokens.css：:root 与显式浅色块是透明与黑条，组件与语义的深色块、跟随系统块是 16%、60% 黑与白条（z.night-dim 只在 :root） 1ms
+     × theme.css 生成 bg-overlay-night-dim、bg-overlay-image-dim、z-night-dim 三个工具类（组件用工具类，不写死数值） 6ms
+ ❯ test/dark-components.test.ts (19 tests | 6 failed) 19ms
+     × 颜色类组件值共 198 个（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3 新增的浅色解析值与预期相同 3ms
+     × <组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变 0ms
+     × 每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 12（D2 11 个，D3 跟随页面主题的横条 1 个）、夜间设计稿 70、按规则推出 58、推不出 39 3ms
+     × 夜间稿另有取值、按对照表与规则没照它取的，写 darkDesignOverride（「节点 取值」）；名单恰好是这 7 条（D2 6 条，D3 横条 1 条），节点写在说明里，取值与实际夜间值不同 1ms
+     × 处理方式：改引用语义 19、新增夜间取值 53（D2 52 个，D3 跟随页面主题的横条 1 个）、夜间不变 87、待确认（推不出）39 0ms
+     × 夜间取值变了的组件值（90 个：D2 89 个，D3 横条 1 个）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进 3ms
+ ❯ test/dark-mode.test.ts (22 tests | 8 failed) 335ms
+     × color.light.json 里的 53 个语义颜色（45 个颜色、8 个渐变；D3 加了两个夜间专用图层）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 53 个 2ms
+     × 每个语义颜色的夜间取值（解析后）与预期一致；与浅色相同的，清单里不记夜间取值（构建只记变了的） 1ms
+     × 对照表里没有白天取值的（rule、unresolved）：不能标 spec；说明写推导理由——rule 写所依据的规则，unresolved 写「推不出」 0ms
+     × 源文件逐条标了依据（$extensions["com.ddmc"].darkBasis）且与预期一致，都标暂定（provisional: true） 1ms
+     × 白天取值在对照表里有、却没标 spec 的，源文件写了 darkSpecOverride（被偏离的那一行）；白天取值不在表里的不写 0ms
+     × 夜间取值变了的语义颜色都在组件/语义的深色块里，取值是夜间值；没变的不在 0ms
+     × Figma 回写的语义集合：夜间变了的语义颜色带 modes.dark，且 modes.light 是浅色取值 1ms
+     × 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：守卫（每个颜色类组件值都有着落） > 颜色类组件值共 198 个（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3 新增的浅色解析值与预期相同
+AssertionError: expected [ 'button.danger-gradient-bg', …(196) ] to have a length of 198 but got 197
+
+- Expected
++ Received
+
+- 198
++ 197
+
+ ❯ test/dark-components.test.ts:234:23
+    232|
+    233|   it('颜色类组件值共 198 个（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 stri…
+    234|     expect(colorLike).toHaveLength(198)
+       |                       ^
+    235|     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Obje…
+    236|     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：守卫（每个颜色类组件值都有着落） > <组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变
+AssertionError: expected 178 to be 179 // Object.is equality
+
+- Expected
++ Received
+
+- 179
++ 178
+
+ ❯ test/dark-components.test.ts:264:29
+    262|
+    263|   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变',…
+    264|     expect(darkLeaves.size).toBe(198 - Object.keys(SEMANTIC_REPOINT).l…
+       |                             ^
+    265|     for (const [p, { leaf, file }] of darkLeaves) {
+    266|       const light = lightLeaves.get(p)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：依据（darkBasis） > 每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 12（D2 11 个，D3 跟随页面主题的横条 1 个）、夜间设计稿 70、按规则推出 58、推不出 39
+AssertionError: expected { rule: 58, unresolved: 39, …(2) } to deeply equal { Object (spec, design, ...) }
+
+- Expected
++ Received
+
+  {
+    "design": 70,
+    "rule": 58,
+-   "spec": 12,
++   "spec": 11,
+    "unresolved": 39,
+  }
+
+ ❯ test/dark-components.test.ts:311:19
+    309|       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
+    310|     }
+    311|     expect(count).toEqual({ spec: 12, design: 70, rule: 58, unresolved…
+       |                   ^
+    312|   })
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：依据（darkBasis） > 夜间稿另有取值、按对照表与规则没照它取的，写 darkDesignOverride（「节点 取值」）；名单恰好是这 7 条（D2 6 条，D3 横条 1 条），节点写在说明里，取值与实际夜间值不同
+AssertionError: expected { …(6) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+  {
+    "coupon-card.divider": "4755:14969 #515151",
+    "coupon-card.member-divider": "4755:14957 #515151",
+    "coupon-card.regular-border": "4755:15487 #515151",
+-   "home-indicator.bar-color": "2102:33438 #F9F9F9",
+    "order-info-rows.divider": "6009:20832 #515151",
+    "promo-bar.gold-chip-border": "3777:76557 #7B5A1F",
+    "promo-bar.surge-border": "3777:76557 #7B5A1F",
+  }
+
+ ❯ test/dark-components.test.ts:367:23
+    365|       expect(['spec', 'rule'], `${p}：夜间稿被压下去，只能是因为对照表或规则优先`).toContain…
+    366|     }
+    367|     expect(overrides).toEqual(DESIGN_OVERRIDES)
+       |                       ^
+    368|   })
+    369|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：处理方式计数与产物 > 处理方式：改引用语义 19、新增夜间取值 53（D2 52 个，D3 跟随页面主题的横条 1 个）、夜间不变 87、待确认（推不出）39
+AssertionError: expected { '改引用语义': 19, '新增夜间取值': 52, …(2) } to deeply equal { '改引用语义': 19, '新增夜间取值': 53, …(2) }
+
+- Expected
++ Received
+
+  {
+    "夜间不变": 87,
+    "待确认": 39,
+    "改引用语义": 19,
+-   "新增夜间取值": 53,
++   "新增夜间取值": 52,
+  }
+
+ ❯ test/dark-components.test.ts:433:19
+    431|       else kinds.新增夜间取值++
+    432|     }
+    433|     expect(kinds).toEqual({ 改引用语义: 19, 新增夜间取值: 53, 夜间不变: 87, 待确认: 39 })
+       |                   ^
+    434|   })
+    435|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：处理方式计数与产物 > 夜间取值变了的组件值（90 个：D2 89 个，D3 横条 1 个）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进
+AssertionError: expected 89 to be 90 // Object.is equality
+
+- Expected
++ Received
+
+- 90
++ 89
+
+ ❯ test/dark-components.test.ts:459:21
+    457|       expect(inLight, p).toBeDefined()
+    458|     }
+    459|     expect(changed).toBe(90)
+       |                     ^
+    460|   })
+    461|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > color.light.json 里的 53 个语义颜色（45 个颜色、8 个渐变；D3 加了两个夜间专用图层）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 53 个
+AssertionError: expected 51 to be 53 // Object.is equality
+
+- Expected
++ Received
+
+- 53
++ 51
+
+ ❯ test/dark-mode.test.ts:226:24
+    224|
+    225|   it('color.light.json 里的 53 个语义颜色（45 个颜色、8 个渐变；D3 加了两个夜间专用图层）在 color.…
+    226|     expect(light.size).toBe(53)
+       |                        ^
+    227|     expect([...dark.keys()].sort()).toEqual([...light.keys()].sort())
+    228|     expect(Object.keys(EXPECTED).sort()).toEqual([...light.keys()].sor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 每个语义颜色的夜间取值（解析后）与预期一致；与浅色相同的，清单里不记夜间取值（构建只记变了的）
+TypeError: Cannot read properties of undefined (reading 'modes')
+ ❯ darkOf test/dark-mode.test.ts:171:46
+    169| const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
+    170| const lightOf = (e: TokenEntry): unknown => e.modes?.light ?? e.value
+    171| const darkOf = (e: TokenEntry): unknown => e.modes?.dark ?? e.value
+       |                                              ^
+    172| /** tokens.css 组件与语义深色块（第二个 [data-theme="dark"] 块）里这个变量的那一行 */
+    173| const tokensCssDarkLine = (cssVar: string): string | undefined => {
+ ❯ test/dark-mode.test.ts:239:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 对照表里没有白天取值的（rule、unresolved）：不能标 spec；说明写推导理由——rule 写所依据的规则，unresolved 写「推不出」
+TypeError: Cannot read properties of undefined (reading '$description')
+ ❯ test/dark-mode.test.ts:272:41
+    270|     for (const [path, { basis }] of Object.entries(EXPECTED)) {
+    271|       if (basis === 'spec') continue
+    272|       const description = dark.get(path)!.$description ?? ''
+       |                                         ^
+    273|       expect(description.length, `${path} 缺推导理由`).toBeGreaterThan(20)
+    274|       if (basis === 'rule') expect(description, `${path} 要写依据的规则`).toM…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 源文件逐条标了依据（$extensions["com.ddmc"].darkBasis）且与预期一致，都标暂定（provisional: true）
+TypeError: Cannot read properties of undefined (reading '$extensions')
+ ❯ test/dark-mode.test.ts:281:33
+    279|   it('源文件逐条标了依据（$extensions["com.ddmc"].darkBasis）且与预期一致，都标暂定（provisio…
+    280|     for (const [path, { basis }] of Object.entries(EXPECTED)) {
+    281|       const ext = dark.get(path)!.$extensions?.['com.ddmc']
+       |                                 ^
+    282|       expect(ext?.darkBasis, path).toBe(basis)
+    283|       expect(ext?.provisional, path).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 白天取值在对照表里有、却没标 spec 的，源文件写了 darkSpecOverride（被偏离的那一行）；白天取值不在表里的不写
+TypeError: Cannot read properties of undefined (reading '$extensions')
+ ❯ test/dark-mode.test.ts:292:38
+    290|     const overridden: string[] = []
+    291|     for (const [path, { basis }] of Object.entries(EXPECTED)) {
+    292|       const override = dark.get(path)!.$extensions?.['com.ddmc']?.dark…
+       |                                      ^
+    293|       const light = lightOf(byPath.get(path)!)
+    294|       const row = typeof light === 'string' && SPEC[light.toUpperCase(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  test/dark-mode.test.ts > tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、显式浅色块 > 夜间取值变了的语义颜色都在组件/语义的深色块里，取值是夜间值；没变的不在
+TypeError: Cannot read properties of undefined (reading 'cssVar')
+ ❯ test/dark-mode.test.ts:393:64
+    391|     for (const [path, { dark: expected }] of Object.entries(EXPECTED))…
+    392|       const entry = byPath.get(path)!
+    393|       const line = ds!.lines.find((l) => l.startsWith(`${entry.cssVar}…
+       |                                                                ^
+    394|       if (expected === SAME || expected === lightOf(entry)) expect(lin…
+    395|       else expect(line, path).toBe(`${entry.cssVar}: ${expected};`)
+ ❯ test/dark-mode.test.ts:393:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 浅色产物与文档站外壳不受组件暗色影响（去掉语义与组件层的全部 *.dark.json 再构建一次比对） > Figma 回写的语义集合：夜间变了的语义颜色带 modes.dark，且 modes.light 是浅色取值
+TypeError: Cannot read properties of undefined (reading '$extensions')
+ ❯ test/dark-mode.test.ts:460:29
+    458|       if (path.startsWith('gradient.')) continue
+    459|       const entry = byPath.get(path)!
+    460|       const modes = at(path).$extensions['com.ddmc'].modes
+       |                             ^
+    461|       expect(modes?.light, path).toBe(lightOf(entry))
+    462|       if (expected !== SAME && expected !== lightOf(entry)) expect(mod…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  test/dark-mode.test.ts > 暗色原始色只给夜间取值用 > 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色
+AssertionError: expected 35 to be 37 // Object.is equality
+
+- Expected
++ Received
+
+- 37
++ 35
+
+ ❯ test/dark-mode.test.ts:474:33
+    472|     // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-componen…
+    473|     // D3 登记黑色 16%、60% 两个（夜间整屏蒙层与背景图压暗，dark-runtime.test.ts 钉住取值）
+    474|     expect(darkPrimitives.size).toBe(37)
+       |                                 ^
+    475|     const offenders: string[] = []
+    476|     const walkDir = (dir: string): void => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > color.overlay.night-dim：浅色全透明 rgba(0,0,0,0)（{color.neutral.1000-a0}），夜间 rgba(0,0,0,0.16)（{color.neutral.1000-a16}）；中文标签「遮罩·夜间整屏蒙层」、暂定
+AssertionError: 缺设计变量 color.overlay.night-dim: expected undefined to be defined
+ ❯ entry test/dark-runtime.test.ts:37:27
+     35| const entry = (p: string): TokenEntry => {
+     36|   const e = byPath.get(p)
+     37|   expect(e, `缺设计变量 ${p}`).toBeDefined()
+       |                           ^
+     38|   return e!
+     39| }
+ ❯ test/dark-runtime.test.ts:84:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > color.overlay.night-dim：夜间取值标「按规则推出」（darkBasis rule），说明写对照表的规则与 Figma 节点（7768:8368、2102:33468）
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > color.overlay.image-dim：夜间取值标「按规则推出」（darkBasis rule），说明写对照表的规则与 Figma 节点（7768:8352、1119:36097）
+TypeError: Cannot read properties of undefined (reading '$extensions')
+ ❯ test/dark-runtime.test.ts:97:19
+     95|     it(`${l.path}：夜间取值标「按规则推出」（darkBasis rule），说明写对照表的规则与 Figma 节点（${l…
+     96|       const dark = leafOf('semantic/color.dark.json', l.path)!
+     97|       expect(dark.$extensions?.['com.ddmc']?.darkBasis).toBe('rule')
+       |                   ^
+     98|       expect(dark.$extensions?.['com.ddmc']?.provisional).toBe(true)
+     99|       expect(dark.$extensions?.['com.ddmc']?.darkSpecOverride).toBeUnd…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > color.overlay.image-dim：浅色全透明 rgba(0,0,0,0)（{color.neutral.1000-a0}），夜间 rgba(0,0,0,0.6)（{color.neutral.1000-a60}）；中文标签「遮罩·背景图压暗」、暂定
+AssertionError: 缺设计变量 color.overlay.image-dim: expected undefined to be defined
+ ❯ entry test/dark-runtime.test.ts:37:27
+     35| const entry = (p: string): TokenEntry => {
+     36|   const e = byPath.get(p)
+     37|   expect(e, `缺设计变量 ${p}`).toBeDefined()
+       |                           ^
+     38|   return e!
+     39| }
+ ❯ test/dark-runtime.test.ts:84:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > 新原始色：neutral.1000-a0（全透明，浅色取值用，说明不写暗黑模式文件）、neutral.1000-a16、neutral.1000-a60（夜间取值用，说明写 Figma 暗黑模式文件与治理项 tokens.darkPalette）
+AssertionError: 缺设计变量 color.neutral.1000-a0: expected undefined to be defined
+ ❯ entry test/dark-runtime.test.ts:37:27
+     35| const entry = (p: string): TokenEntry => {
+     36|   const e = byPath.get(p)
+     37|   expect(e, `缺设计变量 ${p}`).toBeDefined()
+       |                           ^
+     38|   return e!
+     39| }
+ ❯ test/dark-runtime.test.ts:116:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > z.night-dim 比其它所有层级都高（盖过吸顶、下拉菜单、浮层、半屏面板、弹窗、看图、轻提示），说明写夜间帧里全局遮罩在最上层
+AssertionError: 缺设计变量 z.night-dim: expected undefined to be defined
+ ❯ entry test/dark-runtime.test.ts:37:27
+     35| const entry = (p: string): TokenEntry => {
+     36|   const e = byPath.get(p)
+     37|   expect(e, `缺设计变量 ${p}`).toBeDefined()
+       |                           ^
+     38|   return e!
+     39| }
+ ❯ test/dark-runtime.test.ts:130:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > home-indicator.bar-color（mode 不传时跟随页面主题）：浅色引用 bar-color-light（#000000），夜间引用 bar-color-dark（#FFFFFF），按对照表 #000000 → #FFFFFF；夜间稿的横条是 #F9F9F9，记成反向证据
+AssertionError: 缺设计变量 home-indicator.bar-color: expected undefined to be defined
+ ❯ entry test/dark-runtime.test.ts:37:27
+     35| const entry = (p: string): TokenEntry => {
+     36|   const e = byPath.get(p)
+     37|   expect(e, `缺设计变量 ${p}`).toBeDefined()
+       |                           ^
+     38|   return e!
+     39| }
+ ❯ test/dark-runtime.test.ts:141:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > tokens.css：:root 与显式浅色块是透明与黑条，组件与语义的深色块、跟随系统块是 16%、60% 黑与白条（z.night-dim 只在 :root）
+AssertionError: --color-overlay-night-dim: expected [ '--ad-slot-height: 75px;', …(781) ] to include '--color-overlay-night-dim: rgba(0,0,0…'
+ ❯ test/dark-runtime.test.ts:170:28
+    168|       ['--home-indicator-bar-color', '#000000', '#FFFFFF'],
+    169|     ] as const) {
+    170|       expect(root, cssVar).toContain(`${cssVar}: ${lightValue};`)
+       |                            ^
+    171|       expect(light, cssVar).toContain(`${cssVar}: ${lightValue};`)
+    172|       expect(ds, cssVar).toContain(`${cssVar}: ${darkValue};`)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  test/dark-runtime.test.ts > 夜间专用图层的设计变量（组件暗黑模式 D3） > theme.css 生成 bg-overlay-night-dim、bg-overlay-image-dim、z-night-dim 三个工具类（组件用工具类，不写死数值）
+AssertionError: expected '@theme {\n  --*: initial;\n\n  --spac…' to contain '@utility bg-overlay-night-dim {\n  ba…'
+
+- Expected
++ Received
+
+- @utility bg-overlay-night-dim {
+-   background-color: var(--color-overlay-night-dim);
++ @theme {
++   --*: initial;
++
++   --spacing-0: 0px;
++   --spacing-0-5: 0.5px;
++   --spacing-0-6: 0.6px;
++   --spacing-1: 1px;
++   --spacing-1-5: 1.5px;
++   --spacing-10: 10px;
++   --spacing-12: 12px;
++   --spacing-14: 14px;
++   --spacing-15: 15px;
++   --spacing-16: 16px;
++   --spacing-18: 18px;
++   --spacing-2: 2px;
++   --spacing-20: 20px;
++   --spacing-24: 24px;
++   --spacing-28: 28px;
++   --spacing-3: 3px;
++   --spacing-30: 30px;
++   --spacing-32: 32px;
++   --spacing-36: 36px;
++   --spacing-4: 4px;
++   --spacing-42: 42px;
++   --spacing-44: 44px;
++   --spacing-5: 5px;
++   --spacing-6: 6px;
++   --spacing-72: 72px;
++   --spacing-8: 8px;
++   --spacing-9: 9px;
++   --spacing-avatar-md: 44px;
++   --spacing-icon-12: 12px;
++   --spacing-icon-16: 16px;
++   --spacing-icon-24: 24px;
++   --spacing-icon-32: 32px;
++   --spacing-thumbnail-md: 36px;
++   --spacing-touch-min: 44px;
++   --spacing-34: 34px;
++   --spacing-card-padding: 9px;
++   --spacing-inline-lg: 12px;
++   --spacing-inline-md: 9px;
++   --spacing-inline-sm: 6px;
++   --spacing-inline-xs: 3px;
++   --spacing-page-gutter: 9px;
++   --spacing-stack-lg: 12px;
++   --spacing-stack-md: 9px;
++   --spacing-stack-sm: 6px;
++   --spacing-stack-xs: 3px;
++
++   --radius-0: 0px;
++   --radius-0-5: 0.5px;
++   --radius-1: 1px;
++   --radius-1-5: 1.5px;
++   --radius-10: 10px;
++   --radius-12: 12px;
++   --radius-14: 14px;
++   --radius-15: 15px;
++   --radius-16: 16px;
++   --radius-18: 18px;
++   --radius-2: 2px;
++   --radius-20: 20px;
++   --radius-24: 24px;
++   --radius-28: 28px;
++   --radius-3: 3px;
++   --radius-30: 30px;
++   --radius-32: 32px;
++   --radius-36: 36px;
++   --radius-4: 4px;
++   --radius-42: 42px;
++   --radius-44: 44px;
++   --radius-5: 5px;
++   --radius-6: 6px;
++   --radius-72: 72px;
++   --radius-8: 8px;
++   --radius-9: 9px;
++   --radius-card: 12px;
++   --radius-full: 9999px;
++
++   --shadow-level-1: 0px 2px 8px 0px rgba(0,0,0,0.08);
++   --shadow-level-2: 0px 6px 24px 0px rgba(0,0,0,0.10);
++   --shadow-level-3: 0px 10px 40px 0px rgba(0,0,0,0.12);
++   --shadow-level-4: 0px 24px 128px 0px rgba(0,0,0,0.14);
++
++   --blur-glass: 9.7px;
++
++   --font-base: PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --font-price: DdmcSans, 'PingFang SC', sans-serif;
++
++ }
++
++ @utility bg-brand-subtle {
++   background-color: var(--color-bg-brand-subtle);
++ }
++ @utility bg-card {
++   background-color: var(--color-bg-card);
++ }
++ @utility bg-mask {
++   background-color: var(--color-bg-mask);
++ }
++ @utility bg-page {
++   background-color: var(--color-bg-page);
++ }
++ @utility border-default {
++   border-color: var(--color-border-default);
++ }
++ @utility border-subtle {
++   border-color: var(--color-border-subtle);
++ }
++ @utility text-brand {
++   color: var(--color-brand-default);
++ }
++ @utility bg-brand {
++   background-color: var(--color-brand-default);
++ }
++ @utility border-brand {
++   border-color: var(--color-brand-default);
++ }
++ @utility text-brand-pressed {
++   color: var(--color-brand-pressed);
++ }
++ @utility bg-brand-pressed {
++   background-color: var(--color-brand-pressed);
++ }
++ @utility border-brand-pressed {
++   border-color: var(--color-brand-pressed);
++ }
++ @utility text-brand-subtle {
++   color: var(--color-brand-subtle);
++ }
++ @utility border-brand-subtle {
++   border-color: var(--color-brand-subtle);
++ }
++ @utility icon-brand {
++   color: var(--color-icon-brand);
++ }
++ @utility icon-inverse {
++   color: var(--color-icon-inverse);
++ }
++ @utility icon-primary {
++   color: var(--color-icon-primary);
++ }
++ @utility icon-secondary {
++   color: var(--color-icon-secondary);
++ }
++ @utility icon-tertiary {
++   color: var(--color-icon-tertiary);
++ }
++ @utility text-member {
++   color: var(--color-member-default);
++ }
++ @utility bg-member {
++   background-color: var(--color-member-default);
++ }
++ @utility border-member {
++   border-color: var(--color-member-default);
++ }
++ @utility text-member-gold {
++   color: var(--color-member-gold);
++ }
++ @utility bg-member-gold {
++   background-color: var(--color-member-gold);
++ }
++ @utility border-member-gold {
++   border-color: var(--color-member-gold);
++ }
++ @utility text-member-pressed {
++   color: var(--color-member-pressed);
++ }
++ @utility bg-member-pressed {
++   background-color: var(--color-member-pressed);
++ }
++ @utility border-member-pressed {
++   border-color: var(--color-member-pressed);
++ }
++ @utility text-member-subtle {
++   color: var(--color-member-subtle);
++ }
++ @utility bg-member-subtle {
++   background-color: var(--color-member-subtle);
++ }
++ @utility border-member-subtle {
++   border-color: var(--color-member-subtle);
++ }
++ @utility text-member-text {
++   color: var(--color-member-text);
++ }
++ @utility bg-member-text {
++   background-color: var(--color-member-text);
++ }
++ @utility border-member-text {
++   border-color: var(--color-member-text);
++ }
++ @utility text-overlay-mask {
++   color: var(--color-overlay-mask);
++ }
++ @utility bg-overlay-mask {
++   background-color: var(--color-overlay-mask);
++ }
++ @utility border-overlay-mask {
++   border-color: var(--color-overlay-mask);
++ }
++ @utility text-price {
++   color: var(--color-price-default);
++ }
++ @utility bg-price {
++   background-color: var(--color-price-default);
++ }
++ @utility border-price {
++   border-color: var(--color-price-default);
++ }
++ @utility text-price-member {
++   color: var(--color-price-member);
++ }
++ @utility bg-price-member {
++   background-color: var(--color-price-member);
++ }
++ @utility border-price-member {
++   border-color: var(--color-price-member);
++ }
++ @utility text-status-error {
++   color: var(--color-status-error);
++ }
++ @utility bg-status-error {
++   background-color: var(--color-status-error);
++ }
++ @utility border-status-error {
++   border-color: var(--color-status-error);
++ }
++ @utility text-status-error-border {
++   color: var(--color-status-error-border);
++ }
++ @utility bg-status-error-border {
++   background-color: var(--color-status-error-border);
++ }
++ @utility border-status-error-border {
++   border-color: var(--color-status-error-border);
++ }
++ @utility text-status-error-subtle {
++   color: var(--color-status-error-subtle);
++ }
++ @utility bg-status-error-subtle {
++   background-color: var(--color-status-error-subtle);
++ }
++ @utility border-status-error-subtle {
++   border-color: var(--color-status-error-subtle);
++ }
++ @utility text-status-info {
++   color: var(--color-status-info);
++ }
++ @utility bg-status-info {
++   background-color: var(--color-status-info);
++ }
++ @utility border-status-info {
++   border-color: var(--color-status-info);
++ }
++ @utility text-status-info-border {
++   color: var(--color-status-info-border);
++ }
++ @utility bg-status-info-border {
++   background-color: var(--color-status-info-border);
++ }
++ @utility border-status-info-border {
++   border-color: var(--color-status-info-border);
++ }
++ @utility text-status-info-subtle {
++   color: var(--color-status-info-subtle);
++ }
++ @utility bg-status-info-subtle {
++   background-color: var(--color-status-info-subtle);
++ }
++ @utility border-status-info-subtle {
++   border-color: var(--color-status-info-subtle);
++ }
++ @utility text-status-success {
++   color: var(--color-status-success);
++ }
++ @utility bg-status-success {
++   background-color: var(--color-status-success);
++ }
++ @utility border-status-success {
++   border-color: var(--color-status-success);
++ }
++ @utility text-status-success-border {
++   color: var(--color-status-success-border);
++ }
++ @utility bg-status-success-border {
++   background-color: var(--color-status-success-border);
++ }
++ @utility border-status-success-border {
++   border-color: var(--color-status-success-border);
++ }
++ @utility text-status-success-subtle {
++   color: var(--color-status-success-subtle);
++ }
++ @utility bg-status-success-subtle {
++   background-color: var(--color-status-success-subtle);
++ }
++ @utility border-status-success-subtle {
++   border-color: var(--color-status-success-subtle);
++ }
++ @utility text-status-warning {
++   color: var(--color-status-warning);
++ }
++ @utility bg-status-warning {
++   background-color: var(--color-status-warning);
++ }
++ @utility border-status-warning {
++   border-color: var(--color-status-warning);
++ }
++ @utility text-status-warning-border {
++   color: var(--color-status-warning-border);
++ }
++ @utility bg-status-warning-border {
++   background-color: var(--color-status-warning-border);
++ }
++ @utility border-status-warning-border {
++   border-color: var(--color-status-warning-border);
++ }
++ @utility text-status-warning-subtle {
++   color: var(--color-status-warning-subtle);
++ }
++ @utility bg-status-warning-subtle {
++   background-color: var(--color-status-warning-subtle);
++ }
++ @utility border-status-warning-subtle {
++   border-color: var(--color-status-warning-subtle);
++ }
++ @utility text-disabled {
++   color: var(--color-text-disabled);
++ }
++ @utility text-inverse {
++   color: var(--color-text-inverse);
++ }
++ @utility text-primary {
++   color: var(--color-text-primary);
++ }
++ @utility text-secondary {
++   color: var(--color-text-secondary);
++ }
++ @utility text-tertiary {
++   color: var(--color-text-tertiary);
++ }
++
++ @utility type-header-10 {
++   font: var(--text-header-10);
++ }
++ @utility type-header-14 {
++   font: var(--text-header-14);
++ }
++ @utility type-header-16 {
++   font: var(--text-header-16);
++ }
++ @utility type-header-18 {
++   font: var(--text-header-18);
++ }
++ @utility type-header-20 {
++   font: var(--text-header-20);
++ }
++ @utility type-header-24 {
++   font: var(--text-header-24);
++ }
++ @utility type-header-28 {
++   font: var(--text-header-28);
++ }
++ @utility type-header-32 {
++   font: var(--text-header-32);
++ }
++ @utility type-paragraph-10 {
++   font: var(--text-paragraph-10);
++ }
++ @utility type-paragraph-11 {
++   font: var(--text-paragraph-11);
++ }
++ @utility type-paragraph-12 {
++   font: var(--text-paragraph-12);
++ }
++ @utility type-paragraph-14 {
++   font: var(--text-paragraph-14);
++ }
++ @utility type-paragraph-14-loose {
++   font: var(--text-paragraph-14-loose);
++ }
++ @utility type-paragraph-16 {
++   font: var(--text-paragraph-16);
++ }
++ @utility type-paragraph-18 {
++   font: var(--text-paragraph-18);
++ }
++ @utility type-paragraph-20 {
++   font: var(--text-paragraph-20);
++ }
++ @utility type-paragraph-24 {
++   font: var(--text-paragraph-24);
++ }
++ @utility type-price-10 {
++   font: var(--text-price-10);
++ }
++ @utility type-price-12 {
++   font: var(--text-price-12);
++ }
++ @utility type-price-12-medium {
++   font: var(--text-price-12-medium);
++ }
++ @utility type-price-14 {
++   font: var(--text-price-14);
++ }
++ @utility type-price-14-tight {
++   font: var(--text-price-14-tight);
++ }
++ @utility type-price-16 {
++   font: var(--text-price-16);
++ }
++ @utility type-price-20 {
++   font: var(--text-price-20);
++ }
++ @utility type-price-24 {
++   font: var(--text-price-24);
++ }
++ @utility type-price-28 {
++   font: var(--text-price-28);
++ }
++ @utility type-price-36 {
++   font: var(--text-price-36);
++ }
++ @utility type-standard-10 {
++   font: var(--text-standard-10);
++ }
++ @utility type-standard-11 {
++   font: var(--text-standard-11);
++ }
++ @utility type-standard-12 {
++   font: var(--text-standard-12);
++ }
++ @utility type-standard-12-tight {
++   font: var(--text-standard-12-tight);
++ }
++ @utility type-standard-14 {
++   font: var(--text-standard-14);
++ }
++ @utility type-standard-16 {
++   font: var(--text-standard-16);
++ }
++ @utility type-standard-20 {
++   font: var(--text-standard-20);
++ }
++ @utility type-standard-24 {
++   font: var(--text-standard-24);
++ }
++ @utility type-standard-9 {
++   font: var(--text-standard-9);
++ }
++ @utility type-strike-10 {
++   font: var(--text-strike-10);
++ }
++ @utility type-strike-12 {
++   font: var(--text-strike-12);
++ }
++
++ @utility z-base {
++   z-index: var(--z-base);
++ }
++ @utility z-dialog {
++   z-index: var(--z-dialog);
++ }
++ @utility z-dropdown {
++   z-index: var(--z-dropdown);
++ }
++ @utility z-image-viewer {
++   z-index: var(--z-image-viewer);
++ }
++ @utility z-overlay {
++   z-index: var(--z-overlay);
++ }
++ @utility z-sheet {
++   z-index: var(--z-sheet);
++ }
++ @utility z-sticky {
++   z-index: var(--z-sticky);
++ }
++ @utility z-toast {
++   z-index: var(--z-toast);
++ }
++
++ @utility opacity-disabled {
++   opacity: var(--opacity-disabled);
++ }
++ @utility opacity-mask {
++   opacity: var(--opacity-mask);
++ }
++ @utility opacity-pressed {
++   opacity: var(--opacity-pressed);
++ }
++
+
+ ❯ test/dark-runtime.test.ts:181:19
+    179|   it('theme.css 生成 bg-overlay-night-dim、bg-overlay-image-dim、z-night-d…
+    180|     const theme = readFileSync(join(DIST, 'theme.css'), 'utf8')
+    181|     expect(theme).toContain('@utility bg-overlay-night-dim {\n  backgr…
+       |                   ^
+    182|     expect(theme).toContain('@utility bg-overlay-image-dim {\n  backgr…
+    183|     expect(theme).toContain('@utility z-night-dim {\n  z-index: var(--…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  23 failed | 27 passed (50)
+   Start at  23:41:58
+   Duration  592ms (transform 131ms, setup 0ms, import 379ms, tests 366ms, environment 0ms)
+

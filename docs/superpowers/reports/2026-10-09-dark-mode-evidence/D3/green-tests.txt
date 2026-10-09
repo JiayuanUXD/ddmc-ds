@@ -1,0 +1,54 @@
+# D3 实现之后的全套测试（逐个包 npx vitest run，2026-10-09/10 在工作树 .claude/worktrees/dark-mode 里跑；原始输出的末尾几行）
+
+## packages/tokens
+ Test Files  9 passed (9)
+      Tests  371 passed (371)
+
+## packages/ui（unit + browser，含 179 张截图基准）
+ Test Files  51 passed (51)
+      Tests  1723 passed (1723)
+
+## packages/biz（含 34 张截图基准）
+ Test Files  16 passed (16)
+      Tests  373 passed (373)
+
+## packages/blocks（含 73 张截图基准）
+ Test Files  22 passed (22)
+      Tests  1185 passed (1185)
+
+## packages/page
+ Test Files  31 passed (31)
+      Tests  473 passed (473)
+
+## tools/governance
+ Test Files  8 passed (8)
+      Tests  113 passed (113)
+
+## tools/token-lint
+ Test Files  6 passed (6)
+      Tests  125 passed (125)
+
+## tools/figma（含覆盖率重算与提交的 coverage.json 一致）
+ Test Files  24 passed (24)
+      Tests  346 passed (346)
+
+## tools/structure
+ Test Files  7 passed (7)
+      Tests  1374 passed (1374)
+
+## apps/docs（含首屏预算 build-lazy）
+ Test Files  56 passed (56)
+      Tests  1272 passed (1272)
+
+## apps/export
+ Test Files  7 passed (7)
+      Tests  81 passed (81)
+
+## pnpm -r typecheck
+12 个包全部 Done（tools/third-party-notices、packages/tokens、tools/token-lint、tools/governance、packages/ui、tools/figma、packages/biz、packages/blocks、tools/structure、packages/page、apps/export、apps/docs）
+
+## pnpm lint:tokens
+检查了 540 个文件，没有发现写死的数值。
+
+## 截图基准
+286 张 *-chromium-darwin.png（ui 179、biz 34、blocks 73），git status 里没有改动或新增的 png；失败截图（__screenshots__ 下的 -N.png 与 .vitest-attachments）跑完即删。

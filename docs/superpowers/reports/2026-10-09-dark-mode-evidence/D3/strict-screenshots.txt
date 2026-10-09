@@ -1,0 +1,49 @@
+# 浅色截图基准的严格比对（临时把比较器改成 threshold 0、includeAA true，不提交）
+
+测试里的 toMatchScreenshot 默认用 pixelmatch：逐像素色差阈值 0.1，不计抗锯齿像素，允许 0 个不一致像素。为了确认 D3 在浅色下逐像素不变，
+临时把 ui、biz、blocks 全部 13 处 toMatchScreenshot 改成 { comparatorName: "pixelmatch", comparatorOptions: { threshold: 0, includeAA: true } }，
+分别在 D3 改动之后与 D3 之前（同一工作树里临时把改过的源文件与 tokens 产物换回 6717163d 的版本）各跑一次，比较「与基准图不一致的像素数」。
+跑完把测试文件换回、把 D3 的改动恢复（tar 快照），失败截图删掉。
+
+## D3 之后：ui（components、overlays、swiper、infinite-scroll）、biz（components）、blocks（blocks）
+
+### ui
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 394 passed (395)
+- toast：basic	5374 pixels (ratio 0.02) differ.
+
+### biz
+      Tests  46 passed (46)
+
+### blocks
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 96 passed (103)
+- soul-recipe：default	806 pixels (ratio 0.01) differ.
+- ingredient-nutrition：default	244 pixels (ratio 0.01) differ.
+- home-icon-grid：default	17764 pixels (ratio 0.56) differ.
+- category-view：default	398 pixels (ratio 0.01) differ.
+- profile-header：default	80 pixels (ratio 0.01) differ.
+- order-item-corridor：default	14961 pixels (ratio 0.37) differ.
+- order-item-corridor：with-tags	11395 pixels (ratio 0.23) differ.
+
+## D3 之前（6717163d 的源文件与产物）：ui（overlays）、blocks（blocks）
+
+### ui
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 66 passed (67)
+- toast：basic	5374 pixels (ratio 0.02) differ.
+
+### blocks
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 96 passed (103)
+- soul-recipe：default	806 pixels (ratio 0.01) differ.
+- ingredient-nutrition：default	244 pixels (ratio 0.01) differ.
+- home-icon-grid：default	17764 pixels (ratio 0.56) differ.
+- category-view：default	398 pixels (ratio 0.01) differ.
+- profile-header：default	80 pixels (ratio 0.01) differ.
+- order-item-corridor：default	14961 pixels (ratio 0.37) differ.
+- order-item-corridor：with-tags	11395 pixels (ratio 0.23) differ.
+
+结论：严格比对下 D3 前后不一致的是同样 8 张、像素数逐张相同（基准图当初在默认阈值下生成，这 8 张本来就有阈值以内的差别，与 D3 无关）；
+其余 278 张在阈值 0、计入抗锯齿像素时也与基准逐像素相同。D3 碰过的骨架（一级页 4 张、二级页 5 张、半屏面板 4 张）、分类页头部、横条、状态栏、底部导航都在其中；
+「我的」页头部在 D3 前后都是同样的 80 个像素（与基准图的既有差别）。
