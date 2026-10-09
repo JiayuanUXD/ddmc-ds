@@ -21,7 +21,7 @@ function ContentArea({ scrollable, children }: { scrollable: boolean; children?:
 }
 
 /**
- * 首页头图（接手 T8，复验收重要-8、§3 C2；ddds src/dev/pages/首页.tsx:411-418）：头图层绝对定位在内容最上方
+ * 首页头图（接手 T8，复验收重要-8、§3 C2；Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）：头图层绝对定位在内容最上方
  * （`absolute inset-x-0 top-0`，图片 + 黑色渐变遮罩，不接收指针），插槽内容用 `relative` 包住——后出现的定位元素画在上面，
  * 所以所有楼层都在头图之上，不需要负 z-index；整个外层在可滚动内容区里，头图随内容一起滚动。
  */
@@ -48,8 +48,8 @@ export const primaryTemplate = defineTemplate({
     const isStandard = props.header === 'standard'
     const onTabChange = ctx.handler?.('tabChange')
 
-    // ddds 默认布局是 **5 个 tab**，中间那个是 AI 广告位（`displayType: '全图片'`）：
-    // `['首页', '分类', '吃什么', '购物车', '我的']`（ddds `src/components/底部导航/底部导航.tsx:9-10`
+    // 设计稿默认布局是 **5 个 tab**，中间那个是 AI 广告位（`displayType: '全图片'`）：
+    // `['首页', '分类', '吃什么', '购物车', '我的']`（设计稿「底部导航」
     // 与本仓库 `tab-bar/assets/icon-asset-keys.ts` 的 6 个资产键）。阶段 4–5 修复波 Track 5（评审 I4）
     // 之前这里只渲染了 4 个，把中间的 AI 位漏掉了。
     const tabItems: TabBarItemData[] = [

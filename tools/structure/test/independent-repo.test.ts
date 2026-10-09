@@ -29,6 +29,21 @@ const ALLOWLIST: Record<string, string> = {
   'tools/governance/src/seeds-phase5.ts': '阶段 5 触控热区例外、黑金卡删除、状态栏高度、标题栏高度、订单时间轴等决定与待确认项的原文',
 }
 
+/**
+ * 逐行白名单：触控热区例外表里的 `reason` 字符串必须与治理种子 seeds-phase5.ts 的 TOUCH_TARGET_EXCEPTIONS
+ * 逐字相同（tools/governance/test/seeds-phase5.test.ts 逐条比对），种子不改，这几条原因也就不能改。
+ * 只放行「reason 字符串原文也出现在种子文件里」的行，同一文件的其它行照常检查。
+ */
+const LINE_ALLOWLIST: Record<string, { reason: string; allows: (line: string) => boolean }> = {
+  'packages/blocks/test/browser/touch-targets.test.tsx': {
+    reason: '触控热区例外的原因字符串与治理种子 seeds-phase5.ts 逐字相同（seeds-phase5.test.ts 比对）',
+    allows: (line) => {
+      const m = /reason: '([^']+)'/.exec(line)
+      return m !== null && readFileSync(join(REPO_ROOT, 'tools/governance/src/seeds-phase5.ts'), 'utf8').includes(m[1]!)
+    },
+  },
+}
+
 function listFiles(): string[] {
   const out = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...SCOPE], {
     cwd: REPO_ROOT,
@@ -67,7 +82,8 @@ describe('与旧仓库解耦：现行目录不再提它', () => {
       const text = readText(rel)
       if (text === null) continue
       const lines = text.split('\n')
-      const hits = lines.flatMap((line, i) => (NAME_RE.test(line) ? [i + 1] : []))
+      const lineAllow = LINE_ALLOWLIST[rel]
+      const hits = lines.flatMap((line, i) => (NAME_RE.test(line) && !lineAllow?.allows(line) ? [i + 1] : []))
       if (hits.length > 0) offenders.push(`${rel}:${hits.slice(0, 5).join(',')}${hits.length > 5 ? ` 等 ${hits.length} 行` : ''}`)
     }
     expect(offenders).toEqual([])
@@ -77,6 +93,14 @@ describe('与旧仓库解耦：现行目录不再提它', () => {
     for (const rel of Object.keys(ALLOWLIST)) {
       expect(files, rel).toContain(rel)
       expect(NAME_RE.test(readText(rel) ?? ''), rel).toBe(true)
+    }
+  })
+
+  it('逐行白名单确实还用得上：每个文件里都有被放行的行（用不上了就该删掉这条白名单）', () => {
+    for (const [rel, entry] of Object.entries(LINE_ALLOWLIST)) {
+      const lines = (readText(rel) ?? '').split('\n').filter((line) => NAME_RE.test(line))
+      expect(lines.length, rel).toBeGreaterThan(0)
+      expect(lines.every((line) => entry.allows(line)), `${rel} 里有不在逐行白名单范围内的行`).toBe(true)
     }
   })
 

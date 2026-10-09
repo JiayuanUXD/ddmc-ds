@@ -1,13 +1,13 @@
 # 底部加购栏（BottomActionBar）使用规则
 
-参考：ddds `src/blocks/底部加购栏/index.tsx`。是 `@ddmc-ds/biz` `AddToCartBar` 的薄封装
+参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:143283。是 `@ddmc-ds/biz` `AddToCartBar` 的薄封装
 （透传全部 props 与事件），本身不做额外渲染逻辑。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `add`、`cart`、`favorite`、`assistant`，都没有载荷；透传的 AddToCartBar 回调已按 CONVENTIONS §2 改名（`onPress`、`onCartPress`、`onFavoritePress`、`onAssistantPress`，`index.tsx:22`–`:25`，接手 T4）；楼层事件名是页面配置的公开接口，没有改；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；视觉全部由 AddToCartBar 负责；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；视觉全部由 AddToCartBar 负责；
 - (c) 示例：契约变体 2 个（default、out-of-stock），示例 2 个（`bottom-action-bar.demos.tsx:7`、`:12`），一一对应；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:57`–`:60`（`add`、`cart`、`favorite`、`assistant` 各一条），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；另有 `packages/blocks/test/browser/blocks.test.tsx:103`（add）、`:110`（cart）两条点击用例；
 - 转为 stable 的条件：随 AddToCartBar 补逐项对照表。
@@ -40,9 +40,9 @@
 | `favorite` | 点击收藏图标 |
 | `assistant` | 点击 AI 助手图标 |
 
-## 决策：不再保留 ddds 的"按钮文案"自定义参数
+## 决策：不再保留设计稿的"按钮文案"自定义参数
 
-ddds 的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）参数。新版 `@ddmc-ds/biz` 的 `AddToCartBar`
+设计稿的 `底部加购栏` 有一个 `按钮文案`（默认"加入购物车"）参数。新版 `@ddmc-ds/biz` 的 `AddToCartBar`
 把按钮文案固定为"加入购物车"/"到货提醒"（由 `outOfStock` 决定），不再支持自定义文案（见
 `packages/biz/src/add-to-cart-bar/rules.md` 的决策说明）。本楼层作为 `AddToCartBar` 的薄封装，
 不重新引入这个已经被上游组件废弃的参数。

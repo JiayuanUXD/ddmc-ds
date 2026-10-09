@@ -40,14 +40,14 @@ export const primaryProps = z.object({
     description:
       '图片地址（页面里写 { "$asset": "home/hero-bg.png" }）。设置后在可滚动内容区最上层之下渲染头图：宽铺满、'
       + '高 primary-template.hero-height、object-fit: cover、object-position: center top，叠加 primary-template.hero-mask 黑色渐变遮罩，'
-      + '随内容滚动、位于所有楼层之下（ddds src/dev/pages/首页.tsx:411-418）。不传不渲染。接手 T8 新增',
+      + '随内容滚动、位于所有楼层之下（设计稿首页）。不传不渲染。接手 T8 新增',
   }),
   scrollContent: z.boolean().optional().default(true).meta({
     label: '内容区整体滚动',
     description:
       'true（默认）=整个内容区作为一个滚动容器；false=内容区只做等高容器，滚动由楼层自己管——'
-      + '分类页需要它（ddds 分类页是固定头部 + 左侧二级导航与右侧商品列表各自独立滚动，'
-      + '见 src/dev/pages/分类页.tsx 第 254、363-409 行）。阶段 4–5 修复波 Track 5（评审 I4）新增。',
+      + '分类页需要它（设计稿分类页是固定头部 + 左侧二级导航与右侧商品列表各自独立滚动，'
+      + '）。阶段 4–5 修复波 Track 5（评审 I4）新增。',
   }),
 })
 

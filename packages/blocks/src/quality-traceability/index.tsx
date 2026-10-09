@@ -43,9 +43,9 @@ export const qualityTraceabilityBlock = defineBlock({
     const press = ctx.handler('press')
 
     // 接手 T2（同 promo-bar/index.tsx 的 fix round 1 #1，裁决 P3-R15）：页面边距不能写在 OptionalPressable 自己身上——
-    // 绑定了 press 时它渲染成原生 <button>，收缩到内容宽度，而 ddds 品控溯源是块级 <div>，整宽减左右页边距
-    // （~/App/ddds/src/blocks/品控溯源/index.tsx:62 `margin: '9px 9px 0'`）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
-    // text-left：<button> 默认文字居中；ddds 品控溯源/index.tsx:60 的根节点是块级 <div>（默认左对齐），第 67 行的标题紧跟盾牌靠左。
+    // 绑定了 press 时它渲染成原生 <button>，收缩到内容宽度，而设计稿品控溯源是整宽的块级卡片，整宽减左右页边距
+    // （外边距 9 9 0）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
+    // text-left：<button> 默认文字居中；设计稿里标题紧跟盾牌靠左。
     return (
       <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
         <OptionalPressable

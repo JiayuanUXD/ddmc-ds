@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/常见问题/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「常见问题」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）。
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 

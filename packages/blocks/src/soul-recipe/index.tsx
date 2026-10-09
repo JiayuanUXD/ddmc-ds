@@ -36,7 +36,7 @@ export const soulRecipeBlock = defineBlock({
         >
           {props.recipes.map((c, i) => (
             // 接手 T2 修复轮 1（评审 I-1）：text-left——绑定了 recipePress 时菜谱卡渲染成原生 <button>，默认文字居中，菜谱名跟着居中；
-            // ddds 灵魂菜谱/index.tsx:44 的菜谱卡是块级 <div role="button">，第 79 行的菜谱名默认靠左
+            // 设计稿的菜谱卡是块级卡片，菜谱名靠左
             <OptionalPressable
               key={`${c.title}-${i}`}
               onPress={recipePress && (() => recipePress({ title: c.title, index: i }))}

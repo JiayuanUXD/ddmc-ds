@@ -3,7 +3,7 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileServiceGridBlock } from './index.js'
 
-// 接手 T9：服务图标用占位图（真实页面用 $asset content/assets/profile/service/ 下 ddds 的 Figma 导出素材）。
+// 接手 T9：服务图标用占位图（真实页面用 $asset content/assets/profile/service/ 下设计稿的 Figma 导出素材）。
 const NAMES: [string, string][] = [
   ['favorites', '商品收藏'],
   ['recipes', '菜谱'],
@@ -20,7 +20,7 @@ const NAMES: [string, string][] = [
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '两行 10 项（ddds 我的.tsx）',
+    label: '两行 10 项（设计稿「我的」页）',
     render: () =>
       profileServiceGridBlock.render(
         { items: NAMES.map(([id, label]) => ({ id, label, image: placeholderImage(label.slice(0, 2), 24, 24) })) },

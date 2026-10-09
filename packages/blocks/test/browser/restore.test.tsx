@@ -1,6 +1,6 @@
-// 接手整修 A（T15b，T14 报告「五、建议修复」第 1–7 条，主会话裁定按 ddds/Figma 还原）：计算样式断言。
-// 期望值一律取自 ddds 源码（~/App/ddds，只读）或 Figma 节点，用例名与注释写出处行号/节点 id，数值写死在断言里——改实现不许顺手改这里。
-// 对照表：docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md §3.3、§3.9、§3.10、§4.1–§4.5、§5.13。
+// 接手整修 A（T15b，T14 报告「五、建议修复」第 1–7 条，主会话裁定按设计稿还原）：计算样式断言。
+// 期望值一律是设计取值，用例名写楼层与出处，数值写死在断言里——改实现不许顺手改这里。
+// 对照表：历史报告 docs/superpowers/reports/2026-09-29-phase4-5-evidence/ 的对照表 §3.3、§3.9、§3.10、§4.1–§4.5、§5.13。
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
@@ -30,7 +30,7 @@ function variantProps(block: string, variant: string): Record<string, unknown> {
 async function renderBlock(block: string, variant = 'default') {
   await page.viewport(DEVICE.width, DEVICE.height)
   const props = blocks[block]!.props.parse(variantProps(block, variant))
-  const screen = await render(<div style={{ width: `${DEVICE.width}px` }}>{blocks[block]!.render(props, demoBlockContext(`${block}-${variant}-ddds-restore`))}</div>)
+  const screen = await render(<div style={{ width: `${DEVICE.width}px` }}>{blocks[block]!.render(props, demoBlockContext(`${block}-${variant}-restore`))}</div>)
   const host = screen.container.firstElementChild as HTMLElement
   const root = host.firstElementChild!.firstElementChild as HTMLElement
   return { screen, host, root, props: props as Record<string, unknown> }
@@ -44,8 +44,8 @@ function textEl(container: Element, text: string): HTMLElement {
   return leaf
 }
 
-describe('建议修复 1：HomeIconGrid 楼层背景渐变按 ddds 金刚位区/index.tsx:24（light.white → dark.black4 #F5F5F5）', () => {
-  it('终点色是 #F5F5F5（ddds src/tokens/colors.ts:24 black4），不是 #FAFAFC', async () => {
+describe('建议修复 1：HomeIconGrid 楼层背景渐变按设计稿金刚位区（light.white → dark.black4 #F5F5F5）', () => {
+  it('终点色是 #F5F5F5（色板 black4），不是 #FAFAFC', async () => {
     const { root } = await renderBlock('HomeIconGrid')
     const bg = css(root).backgroundImage
     expect(bg).toContain('linear-gradient')
@@ -55,7 +55,7 @@ describe('建议修复 1：HomeIconGrid 楼层背景渐变按 ddds 金刚位区/
   })
 })
 
-describe('建议修复 2：QualityTraceability 步骤文案按 ddds 品控溯源/index.tsx:82（12/16 dark.black70）', () => {
+describe('建议修复 2：QualityTraceability 步骤文案按设计稿品控溯源（12/16 dark.black70）', () => {
   it('「基地直采」等步骤：字号 12、行高 16、字重 400、#4D4D4D', async () => {
     const { screen, props } = await renderBlock('QualityTraceability')
     for (const step of props.steps as string[]) {
@@ -66,8 +66,8 @@ describe('建议修复 2：QualityTraceability 步骤文案按 ddds 品控溯源
   })
 })
 
-describe('建议修复 3：SoulRecipe 封面艺术字按 ddds 灵魂菜谱/index.tsx:50（24 / 600 / 白）', () => {
-  it('封面文字字号 24、字重 600（字族 zihunbudingti 仓库与 ddds 都没有字体文件，未还原，见 rules.md）', async () => {
+describe('建议修复 3：SoulRecipe 封面艺术字按设计稿灵魂菜谱（24 / 600 / 白）', () => {
+  it('封面文字字号 24、字重 600（字族 zihunbudingti 本仓库没有字体文件，未还原，见 rules.md）', async () => {
     const { screen, props } = await renderBlock('SoulRecipe')
     const cover = (props.recipes as Array<{ coverText?: string }>).find((r) => r.coverText)!.coverText!
     const el = textEl(screen.container, cover)
@@ -77,8 +77,8 @@ describe('建议修复 3：SoulRecipe 封面艺术字按 ddds 灵魂菜谱/index
   })
 })
 
-describe('建议修复 4：CategoryHeader 按 ddds dev/pages/分类页.tsx:261-361', () => {
-  it('搜索区上下内边距 5、左右 9（:261 `height: 42, padding: \'5px 9px\'`）；搜索框高 32、图标与文字间距 6（:263-264）', async () => {
+describe('建议修复 4：CategoryHeader 按设计稿分类页', () => {
+  it('搜索区上下内边距 5、左右 9（`height: 42, padding: \'5px 9px\'`）；搜索框高 32、图标与文字间距 6', async () => {
     const { screen } = await renderBlock('CategoryHeader')
     const search = screen.getByRole('button', { name: '请输入商品名称' }).element()
     const area = search.parentElement!
@@ -89,14 +89,14 @@ describe('建议修复 4：CategoryHeader 按 ddds dev/pages/分类页.tsx:261-3
     expect(css(search).columnGap).toBe('6px')
   })
 
-  it('占位文字 14/16、#808080（:267）', async () => {
+  it('占位文字 14/16、#808080', async () => {
     const { screen } = await renderBlock('CategoryHeader')
     const el = textEl(screen.container, '请输入商品名称')
     expect(font(el)).toEqual(['14px', '16px', '400'])
     expect(css(el).color).toBe('rgb(128, 128, 128)')
   })
 
-  it('一级分类名称 11/14/500（:323），选中白字、未选中 #1A1A1A（:325）', async () => {
+  it('一级分类名称 11/14/500，选中白字、未选中 #1A1A1A', async () => {
     const { screen } = await renderBlock('CategoryHeader')
     const tabs = [...screen.container.querySelectorAll('[role="tab"]')]
     expect(tabs.length).toBeGreaterThan(1)
@@ -107,7 +107,7 @@ describe('建议修复 4：CategoryHeader 按 ddds dev/pages/分类页.tsx:261-3
     }
   })
 
-  it('「全部」两个字 12/14/500 #00B740（:348）', async () => {
+  it('「全部」两个字 12/14/500 #00B740', async () => {
     const { screen } = await renderBlock('CategoryHeader')
     for (const ch of ['全', '部']) {
       const el = textEl(screen.container, ch)
@@ -116,14 +116,14 @@ describe('建议修复 4：CategoryHeader 按 ddds dev/pages/分类页.tsx:261-3
     }
   })
 
-  it('头部下方留 9（:361 间距层 `height: 9`）', async () => {
+  it('头部下方留 9（间距层 `height: 9`）', async () => {
     const { root } = await renderBlock('CategoryHeader')
     expect(css(root).paddingBottom).toBe('9px')
   })
 })
 
-describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470', () => {
-  it('二级分类侧栏宽 85（:368）；行高 48（:378）；选中行白底（:380）', async () => {
+describe('建议修复 5：CategoryView 按设计稿分类页', () => {
+  it('二级分类侧栏宽 85；行高 48；选中行白底', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     expect(rail.getBoundingClientRect().width).toBeCloseTo(85, 1)
@@ -133,7 +133,7 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     }
   })
 
-  it('选中行淡阴影 -1px 5px 14px -14px rgba(0,0,0,0.38)（:382，T16 补整修 A 评审 Minor-1）；未选中行没有阴影', async () => {
+  it('选中行淡阴影 -1px 5px 14px -14px rgba(0,0,0,0.38)（T16 补整修 A 评审 Minor-1）；未选中行没有阴影', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     const tabs = [...rail.querySelectorAll('[role="tab"]')]
@@ -144,13 +144,13 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     }
   })
 
-  it('侧栏底色 #FAFAFA（:368）按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
+  it('侧栏底色 #FAFAFA按 G5 归并为 color.bg.page #F5F5F5（ΔE2000 < 2，见对照表 §4.2）', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     expect(css(rail).backgroundColor).toBe('rgb(245, 245, 245)')
   })
 
-  it('选中行左侧绿色标条 3×24、#00B740、右侧圆角 2（:389-390），竖直居中；未选中行没有标条', async () => {
+  it('选中行左侧绿色标条 3×24、#00B740、右侧圆角 2，竖直居中；未选中行没有标条', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     for (const tab of rail.querySelectorAll('[role="tab"]')) {
@@ -171,7 +171,7 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     }
   })
 
-  it('侧栏文字 12/14（:394）：选中 #00B740 / 500，未选中 #1A1A1A / 400（:396-397）', async () => {
+  it('侧栏文字 12/14：选中 #00B740 / 500，未选中 #1A1A1A / 400', async () => {
     const { screen } = await renderBlock('CategoryView')
     const rail = screen.getByRole('tablist', { name: '二级分类' }).element()
     for (const tab of rail.querySelectorAll('[role="tab"]')) {
@@ -182,7 +182,7 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     }
   })
 
-  it('三级标签栏高 40（:416）、左内边距 9、标签间距 6（:420-421）；标签高 22、左右 8、圆角 3（:431）', async () => {
+  it('三级标签栏高 40、左内边距 9、标签间距 6；标签高 22、左右 8、圆角 3', async () => {
     const { screen, props } = await renderBlock('CategoryView')
     const first = (props.subTags as string[])[0]!
     const tag = textEl(screen.container, first).closest('button, span[class*="rounded"]') as HTMLElement
@@ -196,7 +196,7 @@ describe('建议修复 5：CategoryView 按 ddds dev/pages/分类页.tsx:364-470
     expect(s.borderTopLeftRadius).toBe('3px')
   })
 
-  it('排序栏高 32、左右 9（:460-461）、下分隔 0.5 #F5F5F5（:462，内侧阴影画，Chromium 1 倍屏会把 0.5 的 border 取整成 1）；排序文字 12/14 #4D4D4D（:469），排序项间距 16（:467）', async () => {
+  it('排序栏高 32、左右 9、下分隔 0.5 #F5F5F5（内侧阴影画，Chromium 1 倍屏会把 0.5 的 border 取整成 1）；排序文字 12/14 #4D4D4D，排序项间距 16', async () => {
     const { screen } = await renderBlock('CategoryView')
     const sales = textEl(screen.container, '销量')
     const bar = sales.closest('[data-part="sort-bar"]') as HTMLElement
@@ -231,8 +231,8 @@ describe('建议修复 5（行为保持）：侧栏改为楼层自己实现后�
   })
 })
 
-describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', () => {
-  it('CartHeader：站点名按「配送至」12/14 DARK2 #4D4D4D（:389）；满减文案 12/14 DARK #1A1A1A（:406）；「去凑单」12/14 GREEN（:409）', async () => {
+describe('建议修复 6：购物车三楼层按设计稿购物车页', () => {
+  it('CartHeader：站点名按「配送至」12/14 DARK2 #4D4D4D；满减文案 12/14 DARK #1A1A1A；「去凑单」12/14 GREEN', async () => {
     const { screen, props } = await renderBlock('CartHeader')
     const site = textEl(screen.container, String(props.siteName))
     expect(font(site)).toEqual(['12px', '14px', '400'])
@@ -245,7 +245,7 @@ describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', 
     expect(css(more).color).toBe('rgb(0, 183, 64)')
   })
 
-  it('CartItemGroup：商品图 75×75（:175）、圆角 9、白底（:176），上叠 #F8F8F8 正片叠底（:178）；商品名 14/16/400 #1A1A1A（:183）', async () => {
+  it('CartItemGroup：商品图 75×75、圆角 9、白底，上叠 #F8F8F8 正片叠底；商品名 14/16/400 #1A1A1A', async () => {
     const { screen, props } = await renderBlock('CartItemGroup')
     const item = (props.items as Array<{ title: string }>)[0]!
     const image = screen.getByRole('button', { name: `查看${item.title}` }).element()
@@ -261,7 +261,7 @@ describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', 
     expect(css(title).color).toBe('rgb(26, 26, 26)')
   })
 
-  it('CartItemGroup：划线价 12/14 GRAY #808080、删除线（:194）', async () => {
+  it('CartItemGroup：划线价 12/14 GRAY #808080、删除线', async () => {
     const { screen } = await renderBlock('CartItemGroup')
     const strike = screen.container.querySelector('s')!
     expect(strike, '有划线价').not.toBeNull()
@@ -270,7 +270,7 @@ describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', 
     expect(css(strike).textDecorationLine).toBe('line-through')
   })
 
-  it('CartItemGroup／with-expired：失效区标题 14/16/400 DARK（:451）；「清空失效商品」14/16/400 RED #FF3133（:452）', async () => {
+  it('CartItemGroup／with-expired：失效区标题 14/16/400 DARK；「清空失效商品」14/16/400 RED #FF3133', async () => {
     const { screen } = await renderBlock('CartItemGroup', 'with-expired')
     const clear = screen.getByRole('button', { name: '清空失效商品' }).element()
     expect(font(clear)).toEqual(['14px', '16px', '400'])
@@ -280,7 +280,7 @@ describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', 
     expect(css(title).color).toBe('rgb(26, 26, 26)')
   })
 
-  it('CartSettleBar：栏内边距 6/9/6/18（:511）；「全选」12/14 #1A1A1A（:514）；合计与按钮间距 6（:516）', async () => {
+  it('CartSettleBar：栏内边距 6/9/6/18；「全选」12/14 #1A1A1A；合计与按钮间距 6', async () => {
     const { screen, root } = await renderBlock('CartSettleBar')
     const s = css(root)
     expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual(['6px', '9px', '6px', '18px'])
@@ -291,7 +291,7 @@ describe('建议修复 6：购物车三楼层按 ddds dev/pages/购物车.tsx', 
     expect(css(button.parentElement!).columnGap).toBe('6px')
   })
 
-  it('CartSettleBar：结算按钮红色渐变 #ff5758→#ef3d3e 向右（:535）、宽 105、全圆角（:536）、上下 12 左右 14（:537）、文字 16/18 白（:539），高 42', async () => {
+  it('CartSettleBar：结算按钮红色渐变 #ff5758→#ef3d3e 向右、宽 105、全圆角、上下 12 左右 14、文字 16/18 白，高 42', async () => {
     const { screen } = await renderBlock('CartSettleBar')
     const button = [...screen.container.querySelectorAll('button')].find((b) => b.textContent?.startsWith('去结算'))!
     const s = css(button)

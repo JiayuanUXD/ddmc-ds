@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-// 接手 T9 新建：ddds src/dev/pages/我的.tsx 广告位（:446-467）——5 个活动入口（素材图 + 文字，:35-39 导入、:167-173 的 adIcons）
-// 加下面的两段式导航点（:460-466，左半选中、右半未选中，固定装饰，不可切换）。
+// 接手 T9 新建：设计稿「我的」页的广告位（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）——5 个活动入口（素材图 + 文字）
+// 加下面的两段式导航点（左半选中、右半未选中，固定装饰，不可切换）。
 export const adRowItemSchema = z.object({
   key: z.string().meta({ label: '广告项标识' }),
   label: z.string().meta({ label: '广告文案' }),
@@ -36,7 +36,7 @@ export const profileAdRowDef = blockDef({
   variants: [
     {
       name: 'default',
-      label: '5 个活动入口（ddds 我的.tsx）',
+      label: '5 个活动入口（设计稿「我的」页）',
       props: {
         items: [
           { key: 'fishpond', label: '叮咚鱼塘', image: placeholderImage('鱼塘', 40, 40) },

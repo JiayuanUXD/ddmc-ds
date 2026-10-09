@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/品控溯源/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「品控溯源」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142952）。
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 

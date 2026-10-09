@@ -1,12 +1,12 @@
 # 预估价明细（PriceEstimate）使用规则
 
-参考：ddds `src/blocks/预估价明细/index.tsx`（Figma 25708:144104 / 25708:144117）。
+参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:144104（另见 25708:144117）。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
-- (a) API：符合。没有事件（与 ddds 一致）；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」写了字号就近取值（ddds 13px 取 12px、11px 取 10px）；
+- (a) API：符合。没有事件（与设计稿一致）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」写了字号就近取值（设计稿 13px 取 12px、11px 取 10px）；
 - (c) 示例：契约变体 2 个（default、multi），示例 2 个（`price-estimate.demos.tsx:7`、`:23`），一一对应；
 - (d) 测试：不可交互（没有事件），不需要点击、键盘测试；渲染测试见 `packages/blocks/test/blocks.test.tsx:399`–`:426`；
 - 转为 stable 的条件：补逐项对照表，并在表里逐条说明「视觉简化」列出的字号差异。
@@ -39,21 +39,21 @@
 
 ## 事件
 
-无（与 ddds 一致，`events: []`）。
+无（与设计稿一致，`events: []`）。
 
 ## 决策：`明细` 单键包装被拉平
 
-ddds 把整块数据包在单个 `明细` 键下（`props.明细.标题`……）。新实现拉平成 `title`/`estimatedPrice`/
+设计稿把整块数据包在单个 `明细` 键下（`props.明细.标题`……）。新实现拉平成 `title`/`estimatedPrice`/
 `total`/`rows` 四个顶层字段，与 `ServiceBar` 拉平 `服务` 键的处理方式一致（阶段 1 既有约定）：mock
 数据里每个购买份数是一个独立对象（`estimate.single`/`estimate.multi`），不再需要中间的包装键。
 
 ## 视觉简化
 
 - 卡片头部底色/描边使用新增组件值 `price-estimate.header-bg`（别名 `color.red.50`）、
-  `price-estimate.border`（别名 `color.red.150`），与 ddds 的 `accentRed.opacity5`/`opacity20`
+  `price-estimate.border`（别名 `color.red.150`），与设计稿的 `accentRed.opacity5`/`opacity20`
   精确对应（同一色板色阶，不是近似值）。
-- 标题（ddds fontSize 13）、明细行（ddds fontSize 13）在本系统字号阶梯里就近取 `type-standard-12`
-  （12px），划线原值（ddds fontSize 11）取 `type-strike-10`（10px）；颜色全部精确对应现有语义值，
+- 标题（设计稿 fontSize 13）、明细行（设计稿 fontSize 13）在本系统字号阶梯里就近取 `type-standard-12`
+  （12px），划线原值（设计稿 fontSize 11）取 `type-strike-10`（10px）；颜色全部精确对应现有语义值，
   不需要新增组件值：black90→`text-primary`、black70→`text-secondary`、black30→`text-disabled`
   （均是同一色阶 neutral.300/700/900 的既有映射）。
 

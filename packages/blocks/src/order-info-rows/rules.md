@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T13 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `rows`（`{ label, value }[]`，至少 1 行）；纯展示，帧里没有可点的控件，所以没有事件（也因此不列入 `event-payloads.test.tsx` 的 `COVERED_BLOCKS`——那里要求列入的楼层至少有一个事件）；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:164`、`:174` 两条（白底 r=12、页面边距、行高 46/62；标题与内容的字号颜色、右对齐、分隔线），用例名写节点 id。组件值 `order-info-rows.divider`、`order-info-rows.value-text`。逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.8 共 6 行（一致 6、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:164`、`:174` 两条（白底 r=12、页面边距、行高 46/62；标题与内容的字号颜色、右对齐、分隔线），用例名写节点 id。组件值 `order-info-rows.divider`、`order-info-rows.value-text`。逐项对照见历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §5.8 共 6 行（一致 6、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：没有事件；真实订单详情页的位置与 mock 时间自洽——`packages/page/test/browser/order-detail-page.test.tsx:55`、`:81`；
 - 转为 stable 的条件：对照表 §5.8 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；

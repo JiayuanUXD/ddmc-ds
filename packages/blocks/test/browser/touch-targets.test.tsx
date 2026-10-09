@@ -121,7 +121,7 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
     },
   ],
   ProfileHeader: [{ match: '设置', allowMisses: 2, reason: '设置与通知两个 22px 图标只隔 space.15（ddds 我的.tsx:228），中心距 37px，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（§8.3）' }],
-  // 接手 T9：ProfileOrderBelt 按 ddds 重做后没有「全部订单」行（第 5 个入口「我的订单」与其它入口等分一行，探针全部命中），原例外删除；ProfileHeader 的原因按新布局改写
+  // 接手 T9：ProfileOrderBelt 重做后没有「全部订单」行（第 5 个入口「我的订单」与其它入口等分一行，探针全部命中），原例外删除；ProfileHeader 的原因按新布局改写
   // 接手 T12：CheckoutAddressDelivery 按 Figma 收货地址模块 25720:188907 重做后，原来的例外（未填地址时地址行与配送时段行热区重叠）删除——
   // 「未填地址」变体没有设计来源（Q7 取 C 删除），配送时段也移到了甬道商卡；现在的两个目标：「站点自提」页签（36 高，挂在不裁切的控件层上，
   // 热区向上下各伸出 4）、地址（40 高，hit-area-min-y），两者之间隔 12，热区不重叠，全部探针落在自身，不需要例外。

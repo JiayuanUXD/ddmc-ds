@@ -4,7 +4,7 @@ import { Badge, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileOrderBeltDef } from './profile-order-belt.contract.js'
 
-// 接手 T9：按 ddds src/dev/pages/我的.tsx 订单栏（:406-444）还原。每处取值后面的「:行」都指这个文件。
+// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏还原。
 export const profileOrderBeltBlock = defineBlock({
   ...profileOrderBeltDef,
   render: (props, ctx) => {
@@ -13,9 +13,9 @@ export const profileOrderBeltBlock = defineBlock({
     const iconBox: React.CSSProperties = { width: vars.profileOrderBelt.iconBoxSize, height: vars.profileOrderBelt.iconBoxSize }
 
     return (
-      // 卡片：外边距 9 9 0、白底、圆角 12、裁切（:407）
+      // 卡片：外边距 9 9 0、白底、圆角 12、裁切
       <div className="overflow-hidden rounded-card bg-card" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
-        {/* 5 个入口等分一行，上 9、下 3（:409-411） */}
+        {/* 5 个入口等分一行，上 9、下 3 */}
         <div className="flex" style={{ paddingTop: vars.space['9'], paddingBottom: vars.space['3'] }}>
           {props.items.map((item) => (
             <OptionalPressable
@@ -23,7 +23,7 @@ export const profileOrderBeltBlock = defineBlock({
               onPress={onOrderStatusPress && (() => onOrderStatusPress({ key: item.key, label: item.label }))}
               className="flex flex-1 flex-col items-center text-center"
             >
-              {/* 40×40 图标容器，图片按素材原尺寸居中、不超出容器；角标在容器 top 2 / right 2（:413-426） */}
+              {/* 40×40 图标容器，图片按素材原尺寸居中、不超出容器；角标在容器 top 2 / right 2 */}
               <span className="relative flex items-center justify-center" style={iconBox}>
                 <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
                 {item.badge != null && (
@@ -45,7 +45,7 @@ export const profileOrderBeltBlock = defineBlock({
           ))}
         </div>
 
-        {/* 订单跟踪卡：外边距 0 3 3；底 #fafafc、圆角 9、内边距 6、间距 6（:433-443） */}
+        {/* 订单跟踪卡：外边距 0 3 3；底 #fafafc、圆角 9、内边距 6、间距 6 */}
         {props.tracking && (
           <div style={{ margin: `0 ${vars.space['3']} ${vars.space['3']}` }}>
             <OptionalPressable

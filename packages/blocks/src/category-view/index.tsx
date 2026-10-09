@@ -40,7 +40,7 @@ function CategoryViewBody({
   const [internalSubTag, setInternalSubTag] = useState(() => props.subTags[0] ?? '')
   const [internalSort, setInternalSort] = useState<'default' | 'sales' | 'price'>('default')
   const activeSubCategoryId = props.activeSubCategoryId ?? internalSubCategoryId
-  // 接手整修 A：二级分类侧栏按 ddds 自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
+  // 接手整修 A：二级分类侧栏按设计稿在楼层里自己实现（ui Tabs 竖排宽 124、没有选中标条），保持 tablist/tab + aria-selected 与方向键（同 ui Tabs，自动激活）
   const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({ length: props.subCategories.length, orientation: 'vertical' })
   const selectedSubIndex = props.subCategories.findIndex((sub) => sub.id === activeSubCategoryId)
   const tabbableSubIndex = selectedSubIndex >= 0 ? selectedSubIndex : 0
@@ -75,7 +75,7 @@ function CategoryViewBody({
 
   return (
       <div className="flex-1 flex overflow-hidden bg-card">
-        {/* 左侧二级分类竖排导航（ddds 分类页.tsx:366-404）：宽 85、底 #FAFAFA（:368，按 G5 归并为 color.bg.page #F5F5F5）、行高 48（:378）、
+        {/* 左侧二级分类竖排导航（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）：宽 85、底 #FAFAFA（按 G5 归并为 color.bg.page #F5F5F5）、行高 48、
             选中行白底（:380）+ 左侧 3×24 绿色标条右侧圆角 2（:389-390）、文字 12/14，选中 #00B740/500、未选中 #1A1A1A/400（:394-397） */}
         <div
           role="tablist"
@@ -136,7 +136,7 @@ function CategoryViewBody({
         <div className="flex-1 flex flex-col overflow-hidden bg-card">
           {/* 三级分类筛选胶囊与排序栏 */}
           <div className="shrink-0 flex flex-col">
-            {/* 三级类目标签栏：高 40（ddds 分类页.tsx:416）、左内边距 9、标签间距 6（:420-421） */}
+            {/* 三级类目标签栏：高 40（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）、左内边距 9、标签间距 6 */}
             {props.subTags.length > 0 && (
               <div
                 className="flex items-center overflow-x-auto"
@@ -157,7 +157,7 @@ function CategoryViewBody({
                       className="shrink-0 flex items-center justify-center cursor-pointer rounded-3 text-center"
                       style={{
                         position: 'relative',
-                        // 标签高 22、左右 8、圆角 3（ddds 分类页.tsx:431）
+                        // 标签高 22、左右 8、圆角 3（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）
                         height: vars.categoryView.subTagHeight,
                         paddingLeft: vars.space['8'],
                         paddingRight: vars.space['8'],
@@ -172,7 +172,7 @@ function CategoryViewBody({
               </div>
             )}
 
-            {/* 排序栏：高 32、左右 9（ddds 分类页.tsx:460-461）；下分隔 0.5 #F5F5F5（:462）用内侧阴影画——
+            {/* 排序栏：高 32、左右 9（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；下分隔 0.5 #F5F5F5用内侧阴影画——
                 Chromium 在 1 倍屏上会把 0.5px 的 border 取整成 1px（同 order-button.tsx 的描边） */}
             <div
               data-part="sort-bar"
@@ -201,7 +201,7 @@ function CategoryViewBody({
                       className="hit-area-min-y cursor-pointer bg-transparent p-0"
                       style={{ position: 'relative' }}
                     >
-                      {/* 排序文字 12/14 #4D4D4D（ddds 分类页.tsx:469）；ddds 没有选中态，本楼层的选中项只换品牌色 */}
+                      {/* 排序文字 12/14 #4D4D4D（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）；设计稿没有选中态，本楼层的选中项只换品牌色 */}
                       <span className={isSortActive ? 'type-standard-12 text-brand' : 'type-standard-12 text-secondary'}>
                         {sortItem.label}
                       </span>

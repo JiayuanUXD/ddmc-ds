@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/灵魂菜谱/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「灵魂菜谱」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143149）。
 import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'

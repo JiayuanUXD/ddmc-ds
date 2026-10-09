@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/定位栏/index.tsx` 与 `src/blocks/搜索栏区/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「定位栏」（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 

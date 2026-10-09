@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/page-engine/templates/二级页.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「二级页」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142893）。
 import { z } from 'zod'
 import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { templateDef } from '../../define.js'

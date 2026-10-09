@@ -1,5 +1,5 @@
 <svg width="48" height="18" viewBox="0 0 48 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- 会员时长角标（过期态 = 灰色）的底图：路径与渐变逐字取自 ddds src/dev/pages/我的.tsx:91-136 的内联 SVG（MemberYearsBadge，第 92-134 行），去掉第 130-133 行的文字层（「18年」由楼层用 HTML 文字叠在胶囊上，年限可配置）。ddds 没有导出这张图，不是 Figma 导出资产。 -->
+<!-- 会员时长角标（过期态 = 灰色）的底图：路径与渐变逐字取自设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的内联 SVG，去掉了文字层（「18年」由楼层用 HTML 文字叠在胶囊上，年限可配置）。设计稿没有导出这张图，不是 Figma 导出资产。 -->
 <defs>
 <linearGradient id="shieldGrad" x1="7.72" y1="1.05" x2="18.76" y2="15.95" gradientUnits="userSpaceOnUse">
 <stop stop-color="#E8E8E8"/><stop offset="1" stop-color="#C6C5C5"/>

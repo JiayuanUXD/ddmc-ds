@@ -1,13 +1,13 @@
 # 首屏信息区（ProductSummary）使用规则
 
-参考：ddds `src/blocks/首屏信息区/index.tsx`（Figma 首屏模块+心智腰封 25708:142904）。内部复用
+参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:142904（首屏模块+心智腰封）。内部复用
 `@ddmc-ds/biz` 的 `MindBelt`（心智腰封）与 `Price`（价格），以及 `@ddmc-ds/ui` 的 `Tag`（角标/时令标签）。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `beltPress`（无载荷）、`specPress`（载荷 `{ spec }`）；参数 `badge` 是价格行右侧 Tag 的文字，不是 CONVENTIONS §7 说的叠在图标上的角标；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」写了规格默认头像与真诚卡行高的处理；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；本文件「视觉简化」写了规格默认头像与真诚卡行高的处理；
 - (c) 示例：契约变体 2 个（default、minimal），示例 2 个（`product-summary.demos.tsx:7`、`:39`），一一对应；
 - (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:185`（beltPress）、`:201`（specPress 载荷）；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:154`、`:155`（`beltPress`、`specPress` `{ spec: '元气绿洲0蔗糖红豆薏米水 680g/杯' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4 修复轮 1）；
 - 转为 stable 的条件：补逐项对照表。内部用到的 MindBelt、Price 也还是 draft。
@@ -41,19 +41,19 @@
 
 | 事件 | 载荷 | 说明 |
 |------|------|------|
-| `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与 ddds `点击腰封` 对应 |
-| `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与 ddds `点击规格`（载荷 `{ 名称 }`）对应 |
+| `beltPress` | 无 | 点击心智腰封（`MindBelt` 整条），与设计稿的「点击腰封」对应 |
+| `specPress` | `{ spec: string }` | 点击某个关联规格胶囊，`spec` 为该规格的 `name`，与设计稿 `点击规格`（载荷 `{ 名称 }`）对应 |
 
 fix round 1 之前的版本认为任务书事件清单未列出 `ProductSummary` 就是有意省略，因此没有给规格胶囊/
-心智腰封接事件——复核认定这是遗漏（ddds 原实现就有这两个事件），已按 ddds 补齐并接线：规格胶囊
+心智腰封接事件——复核认定这是遗漏（设计稿原实现就有这两个事件），已按设计稿补齐并接线：规格胶囊
 （已经是 `Pressable`）现在真正调用 `onPress`；`MindBelt` 传入 `onPress={() => ctx.emit('beltPress')}`。
 
 ## 视觉简化
 
-- **规格默认头像**：ddds 用两张叠放的 SVG（白色描边圆「规格图-底」+ 灰色图标「规格图-图标」）。
+- **规格默认头像**：设计稿用两张叠放的 SVG（白色描边圆「规格图-底」+ 灰色图标「规格图-图标」）。
   新实现只保留图标 SVG（`assets/spec-avatar-icon.svg`），白色圆形底改用 `bg-card + rounded-full`
   画出（`product-summary.spec-avatar-size` 组件值控制直径），视觉等价，少一个资源文件。
-- **真诚卡文案行高**：ddds 是 14px/22px；语义层最接近的 `text.paragraph.14` 是 14px/18px。
+- **真诚卡文案行高**：设计稿是 14px/22px；语义层最接近的 `text.paragraph.14` 是 14px/18px。
   为保持像素级还原，登记了组件值 `product-summary.sincerity-card-text`（14/22 regular）而不是
   直接复用语义值——细节见该 token 的 `$description`。
 - 其余数值（真诚卡区域"40 高"、基础信息泳道"66 高"、规格胶囊"33 高"、默认头像"29 直径"、
@@ -81,8 +81,8 @@ blocks.ProductSummary.render(
 
 ## 已登记、尚未使用的设计变量
 
-下面这条组件值登记在 `packages/tokens/src/component/home-hero-info.json`——组名沿用 ddds「首屏信息区」的旧叫法，没有同名组件（普查的 `census/proxy/config.json` 把「首屏信息区」同时归到 `home-hero-info` 与 `product-summary`），路径不改名。本楼层的规格胶囊文字没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+下面这条组件值登记在 `packages/tokens/src/component/home-hero-info.json`——组名沿用设计稿「首屏信息区」的旧叫法，没有同名组件（普查的 `census/proxy/config.json` 把「首屏信息区」同时归到 `home-hero-info` 与 `product-summary`），路径不改名。本楼层的规格胶囊文字没有用它，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里这个文字样式只靠它精确命中，删掉设计变量覆盖率就会下降。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
 
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|
-| `home-hero-info.spec-chip-text` | `13px/16px · 字重 400` | ddds「首屏信息区」关联规格胶囊未选中态文字（src/blocks/首屏信息区/index.tsx 第 61–62 行） | 普查文字样式 13px/16px、字重 400（1 次）只靠它覆盖 |
+| `home-hero-info.spec-chip-text` | `13px/16px · 字重 400` | 设计稿「首屏信息区」关联规格胶囊未选中态文字（Figma AJikPirZmrpaP59L6Gqhnn 25708:142904） | 普查文字样式 13px/16px、字重 400（1 次）只靠它覆盖 |

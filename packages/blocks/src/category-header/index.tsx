@@ -17,11 +17,11 @@ export const categoryHeaderBlock = defineBlock({
         style={{
           background: vars.categoryHeader.bgGradient,
           paddingTop: vars.statusBar.height,
-          // 头部与内容之间留 9（ddds 分类页.tsx:361 间距层 height: 9，透明、露出渐变）
+          // 头部与内容之间留 9（设计稿：间距层 height: 9，透明、露出渐变）
           paddingBottom: vars.space['9'],
         }}
       >
-        {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32（ddds 分类页.tsx:261 height: 42, padding: '5px 9px'） */}
+        {/* 搜索栏：区高 42 = 上下 5 + 搜索框 32（设计稿：height: 42, padding: '5px 9px'） */}
         <div
           className="box-border"
           style={{
@@ -39,12 +39,12 @@ export const categoryHeaderBlock = defineBlock({
               height: vars.size['32'],
               paddingLeft: vars.space['9'],
               paddingRight: vars.space['9'],
-              // 图标与文字间距 6（ddds 分类页.tsx:264 gap: 6）
+              // 图标与文字间距 6（设计稿：gap: 6）
               gap: vars.space['6'],
             }}
           >
             <Icon name="Search" size={16} />
-            {/* 占位文字 14/16 #808080（ddds 分类页.tsx:267） */}
+            {/* 占位文字 14/16 #808080（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030） */}
             <span className="type-standard-14 text-tertiary">
               {props.searchPlaceholder}
             </span>
@@ -114,7 +114,7 @@ export const categoryHeaderBlock = defineBlock({
                       backgroundColor: isSelected ? vars.color.bg.brand : 'transparent',
                     }}
                   >
-                    {/* 名称 11/14/500（ddds 分类页.tsx:323），选中白字、未选中 #1A1A1A（:325） */}
+                    {/* 名称 11/14/500（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030），选中白字、未选中 #1A1A1A */}
                     <span
                       className={isSelected ? 'whitespace-nowrap text-inverse' : 'whitespace-nowrap text-primary'}
                       style={{ font: vars.categoryHeader.labelText }}
@@ -133,7 +133,7 @@ export const categoryHeaderBlock = defineBlock({
             className="hit-area-min-s absolute right-0 top-0 bottom-0 flex flex-col items-center justify-center cursor-pointer bg-card shadow-level-1 text-center text-brand"
             style={{
               width: vars.categoryHeader.allButtonWidth,
-              // 「全部」12/14/500 #00B740（ddds 分类页.tsx:348）
+              // 「全部」12/14/500 #00B740（Figma AJikPirZmrpaP59L6Gqhnn 19364:84030）
               font: vars.categoryHeader.allText,
             }}
           >

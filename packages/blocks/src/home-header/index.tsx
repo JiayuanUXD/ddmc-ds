@@ -13,8 +13,8 @@ export const homeHeaderBlock = defineBlock({
     const scan = ctx.handler('scan')
     const aiPress = ctx.handler('aiPress')
 
-    // 接手 T8（复验收重要-8、§3 C2）：按 ddds src/dev/pages/首页.tsx:420-421，首页头部最上方是白色图标的状态栏，随内容滚动；
-    // 自身没有背景——透出 PrimaryTemplate heroImage 渲染的头图与遮罩（:411-418）。原来的绿色渐变 home-header.bg-gradient 没有出处，已删除。
+    // 接手 T8（复验收重要-8、§3 C2）：按设计稿「首页」页（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329），首页头部最上方是白色图标的状态栏，随内容滚动；
+    // 自身没有背景——透出 PrimaryTemplate heroImage 渲染的头图与遮罩。原来的绿色渐变 home-header.bg-gradient 没有出处，已删除。
     return (
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <StatusBar theme="light" />

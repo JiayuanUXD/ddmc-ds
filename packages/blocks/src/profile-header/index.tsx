@@ -16,25 +16,25 @@ import settingsIcon from './assets/icon-settings.svg'
 import speechBubble from './assets/speech-bubble.svg'
 import subcardDelivery from './assets/subcard-delivery.png'
 
-// 接手 T9：按 ddds src/dev/pages/我的.tsx 还原（过期会员态）。每处取值后面的「:行」都指这个文件。
+// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）还原（过期会员态）。
 
-/** 顶栏两层径向渐变（:185-188）：右上粉、左上绿，椭圆 300×220，60% 处分别淡到透明白 / 白 */
+/** 顶栏两层径向渐变：右上粉、左上绿，椭圆 300×220，60% 处分别淡到透明白 / 白 */
 const GLOW_BACKGROUND = [
   `radial-gradient(ellipse ${vars.profileHeader.bgGlowWidth} ${vars.profileHeader.bgGlowHeight} at 100% 0%, ${vars.profileHeader.bgGlowPink} 0%, ${vars.profileHeader.bgGlowFade} 60%)`,
   `radial-gradient(ellipse ${vars.profileHeader.bgGlowWidth} ${vars.profileHeader.bgGlowHeight} at 0% 0%, ${vars.profileHeader.bgGlowGreen} 0%, ${vars.color.bg.card} 60%)`,
 ].join(', ')
 
-/** 子卡标题：14px、字重 600、主文字色（:305、:345、:364） */
+/** 子卡标题：14px、字重 600、主文字色 */
 const SUBCARD_TITLE: React.CSSProperties = {
   font: vars.profileHeader.subcardTitle,
   color: vars.color.text.primary,
   whiteSpace: 'nowrap',
 }
 
-/** 子卡里与价格数字搭配的说明字：13px、会员绿（:319、:328、:330） */
+/** 子卡里与价格数字搭配的说明字：13px、会员绿 */
 const PRICE_UNIT: React.CSSProperties = { font: vars.profileHeader.subcardPriceUnit, color: vars.color.member.default }
 
-/** 子卡商品图：60×60、圆角 12、灰底（:314-315、:324-325、:346-347） */
+/** 子卡商品图：60×60、圆角 12、灰底 */
 function SubcardProduct({ src }: { src: string }) {
   return (
     <div
@@ -46,21 +46,21 @@ function SubcardProduct({ src }: { src: string }) {
   )
 }
 
-/** 绿卡会员日 / 免费领菜两张子卡共用的底：底部绿色渐变叠在白底上、圆角 12、裁切（:298-302、:338-344） */
+/** 绿卡会员日 / 免费领菜两张子卡共用的底：底部绿色渐变叠在白底上、圆角 12、裁切 */
 const SUBCARD_BOX: React.CSSProperties = {
   minWidth: 0,
   height: '100%',
   background: `${vars.profileHeader.subcardBg}, ${vars.color.bg.card}`,
 }
 
-/** 会员卡三张子卡（:291-368）：过期会员态的固定内容，文字与图片照 ddds 原文 */
+/** 会员卡三张子卡：过期会员态的固定内容，文字与图片照设计稿原文 */
 function MemberSubcards() {
   return (
     <div
       className="absolute flex"
       style={{ top: vars.profileHeader.subcardsTop, left: vars.space['9'], right: vars.space['9'], bottom: vars.space['9'], gap: vars.space['6'] }}
     >
-      {/* 子卡 1：绿卡会员日，flex 2（:298-335） */}
+      {/* 子卡 1：绿卡会员日，flex 2 */}
       <div className="relative overflow-hidden rounded-card" style={{ ...SUBCARD_BOX, flex: 2 }}>
         <div
           className="flex flex-nowrap items-end"
@@ -101,7 +101,7 @@ function MemberSubcards() {
         </div>
       </div>
 
-      {/* 子卡 2：免费领菜，flex 1（:338-353） */}
+      {/* 子卡 2：免费领菜，flex 1 */}
       <div className="flex flex-col items-center overflow-hidden rounded-card" style={{ ...SUBCARD_BOX, flex: 1, paddingTop: vars.space['9'] }}>
         <span style={{ ...SUBCARD_TITLE, marginBottom: vars.space['3'] }}>免费领菜</span>
         <div style={{ marginBottom: vars.space['3'] }}>
@@ -113,7 +113,7 @@ function MemberSubcards() {
         </div>
       </div>
 
-      {/* 子卡 3：免配送费，底图拉伸铺满（:356-367） */}
+      {/* 子卡 3：免配送费，底图拉伸铺满 */}
       <div className="relative overflow-hidden rounded-card" style={{ flex: 1, minWidth: 0, height: '100%' }}>
         <img src={subcardDelivery} alt="" className="absolute inset-0 block h-full w-full object-fill" />
         <span className="absolute inset-x-0 text-center" style={{ ...SUBCARD_TITLE, top: vars.space['9'] }}>
@@ -140,19 +140,19 @@ export const profileHeaderBlock = defineBlock({
 
     return (
       <div className="relative">
-        {/* 顶栏径向渐变背景层，高 290，覆盖到会员卡上部（:182-189）；在内容之下、不接收指针 */}
+        {/* 顶栏径向渐变背景层，高 290，覆盖到会员卡上部；在内容之下、不接收指针 */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0"
           aria-hidden="true"
           style={{ height: vars.profileHeader.bgHeight, background: GLOW_BACKGROUND }}
         />
 
-        {/* 状态栏 59px，深色文字（:191-192） */}
+        {/* 状态栏 59px，深色文字 */}
         <div className="relative">
           <StatusBar theme="dark" />
         </div>
 
-        {/* 头像行：上 8、左右 15、下 12，两端对齐（:195-199） */}
+        {/* 头像行：上 8、左右 15、下 12，两端对齐 */}
         <div
           className="relative flex items-center justify-between"
           style={{ padding: `${vars.space['8']} ${vars.space['15']} ${vars.space['12']}` }}
@@ -163,12 +163,12 @@ export const profileHeaderBlock = defineBlock({
             className="flex items-center text-left"
             style={{ gap: vars.space['9'] }}
           >
-            {/* 头像 48 + 右下性别角标 14（:203-208） */}
+            {/* 头像 48 + 右下性别角标 14 */}
             <span className="relative block shrink-0" style={{ width: vars.profileHeader.avatarSize, height: vars.profileHeader.avatarSize }}>
               <img src={props.avatar} alt="" className="block h-full w-full rounded-full object-cover" />
               <LayerImg src={GENDER_LAYER.src} inset={GENDER_LAYER.inset} />
             </span>
-            {/* 昵称行 + 账号行，撑满 48 高，上下内边距 3（:211-224） */}
+            {/* 昵称行 + 账号行，撑满 48 高，上下内边距 3 */}
             <span
               className="flex flex-col justify-between"
               style={{ height: vars.profileHeader.avatarSize, paddingTop: vars.space['3'], paddingBottom: vars.space['3'] }}
@@ -197,7 +197,7 @@ export const profileHeaderBlock = defineBlock({
             </span>
           </OptionalPressable>
 
-          {/* 右：设置 22 + 通知 22（带角标），间距 15、底对齐（:228-244） */}
+          {/* 右：设置 22 + 通知 22（带角标），间距 15、底对齐 */}
           <div className="flex items-end" style={{ gap: vars.space['15'] }}>
             <OptionalPressable onPress={onSettingsPress} aria-label="设置" className="hit-area-min relative block text-center">
               <img src={settingsIcon} alt="" className="block" style={actionIcon} />
@@ -221,14 +221,14 @@ export const profileHeaderBlock = defineBlock({
           </div>
         </div>
 
-        {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（:248-265；ddds 卡片 overflow: hidden，这里的做法见下） */}
+        {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（设计稿卡片 overflow: hidden，这里的做法见下） */}
         <div className="relative" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
           {/* 圆角裁切做在底图上，不在卡片上用 overflow-hidden：「立即开通」的 44px 纵向热区上沿要伸出卡片 2px（按钮上沿离卡片上沿 8px），
-              卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与 ddds 的 overflow: hidden 相同 */}
+              卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与设计稿裁切圆角相同 */}
           <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
             <img src={memberCardBg} alt="" className="pointer-events-none absolute inset-0 block h-full w-full rounded-card object-fill" />
 
-            {/* 顶部信息行：top 5、left 5、right 9，间距 6（:267-289） */}
+            {/* 顶部信息行：top 5、left 5、right 9，间距 6 */}
             <div
               className="absolute flex items-center"
               style={{ top: vars.space['5'], left: vars.space['5'], right: vars.space['9'], gap: vars.space['6'] }}
@@ -263,7 +263,7 @@ export const profileHeaderBlock = defineBlock({
             <MemberSubcards />
           </div>
 
-          {/* 气泡：卡片右上方上移 13，在卡片之上（后渲染），不接收指针（:250-258） */}
+          {/* 气泡：卡片右上方上移 13，在卡片之上（后渲染），不接收指针 */}
           {props.memberBubbleText && (
             <div className="pointer-events-none absolute right-0" style={{ top: `calc(${vars.profileHeader.bubbleOffset} * -1)` }}>
               <img src={speechBubble} alt="" className="block" />

@@ -2,9 +2,9 @@ import { z } from 'zod'
 import { badgeDataSchema, placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
-// 接手 T9：按 ddds src/dev/pages/我的.tsx 订单栏（:406-444）重做——5 个订单入口用 ddds 的 Figma 导出素材图（:28-32 导入，
-// :142-148 的「订单类型」），不再用通用图标（复验收 §3 C3、P3-R19）；ddds 没有「我的订单 / 全部订单」标题行，第 5 项「我的订单」就是全部订单入口；
-// 下面的订单跟踪卡（:433-443）一并收进来。
+// 接手 T9：按设计稿「我的」页（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）的订单栏重做——5 个订单入口用设计稿的 Figma 导出素材图，
+// 不再用通用图标（复验收 §3 C3、P3-R19）；设计稿没有「我的订单 / 全部订单」标题行，第 5 项「我的订单」就是全部订单入口；
+// 下面的订单跟踪卡一并收进来。
 export const orderBeltItemSchema = z.object({
   key: z.string().meta({ label: '订单入口标识' }),
   label: z.string().meta({ label: '入口文案' }),
@@ -57,7 +57,7 @@ export const profileOrderBeltDef = blockDef({
     },
   ] as const,
   variants: [
-    { name: 'default', label: '带角标与跟踪卡（ddds 我的.tsx）', props: { items: ITEMS, tracking: TRACKING } },
+    { name: 'default', label: '带角标与跟踪卡（设计稿「我的」页）', props: { items: ITEMS, tracking: TRACKING } },
     {
       name: 'empty-badge',
       label: '入口无角标',

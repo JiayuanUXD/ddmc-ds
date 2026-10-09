@@ -3,11 +3,11 @@ import { placeholderImage } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { profileAdRowBlock } from './index.js'
 
-// 接手 T9 新建。广告图标用占位图（真实页面用 $asset content/assets/profile/ad/ 下 ddds 的 Figma 导出素材）。
+// 接手 T9 新建。广告图标用占位图（真实页面用 $asset content/assets/profile/ad/ 下设计稿的 Figma 导出素材）。
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '5 个活动入口（ddds 我的.tsx）',
+    label: '5 个活动入口（设计稿「我的」页）',
     render: () =>
       profileAdRowBlock.render(
         {

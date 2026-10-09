@@ -1,14 +1,14 @@
 # 二级页骨架（secondary）使用规则
 
 契约名 `SecondaryTemplate`（避免与 ui 层 `NavBar`/`StatusBar` 等组件在文档站路由/清单里撞名），
-注册表键与 `data-ddmc-template` 取值均为 `secondary`。参考 ddds
-`src/page-engine/templates/二级页.tsx`（Figma 顶部操作 25708:142893）。
+注册表键与 `data-ddmc-template` 取值均为 `secondary`。参考设计稿
+Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
 - (a) API：符合。角标用 `badge` + Badge 数据形状（CONVENTIONS §7）；事件 `back`、`cart`、`share` 都没有载荷；接手 T12 新增可选参数 `titleSize`（透传 NavBar）与 `headerBackdrop`（渐变页头），默认不变；接手 T13 新增可选参数 `showService`（透传 NavBar 的客服图标）与事件 `service`（没有载荷），默认不变（主体提交号见本节末行）；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；ddds 对应 `src/page-engine/templates/二级页.tsx`。接手 T12 的渐变页头按 Figma `AJikPirZmrpaP59L6Gqhnn` 提单页帧 `25720:188895` 还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:45` 起 2 条（背景层 196 高、渐变、在内容区里随内容滚动；标题 18/22/600 白、返回箭头白、内容从标题栏下方开始），组件值 2 个 `secondary-template.*`（`packages/tokens/test/provenance.test.ts` 守着）；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；设计稿对应「二级页」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142893）。接手 T12 的渐变页头按 Figma `AJikPirZmrpaP59L6Gqhnn` 提单页帧 `25720:188895` 还原，计算样式断言 `packages/blocks/test/browser/checkout-blocks.test.tsx:45` 起 2 条（背景层 196 高、渐变、在内容区里随内容滚动；标题 18/22/600 白、返回箭头白、内容从标题栏下方开始），组件值 2 个 `secondary-template.*`（`packages/tokens/test/provenance.test.ts` 守着）；
 - (c) 示例：契约变体 4 个（immersive、standard、none、immersive-backdrop），示例 5 个（`secondary.demos.tsx:87`、`:94`、`:99`、`:104`、`:110`）：多一个 default，内容与 immersive 相同（`:92`–`:93` 的注释）；
 - (d) 测试：点击——无（`packages/blocks/test/blocks.test.tsx:247` 只断言未绑定时返回按钮不可交互）；键盘测试：无；
 - 转为 stable 的条件：补逐项对照表；补 `back`、`cart`、`share` 的点击与键盘测试；
@@ -69,9 +69,9 @@
 `<ScrollableContent>` 作为 JSX 元素出现在 `render` 返回的树里，`slots.content` 通过 `children`
 传入，这样调用就落在了 React reconcile 这棵树、真正把它当组件调用的时机，满足 Hook 规则。
 
-## 决策：不做 ddds 的"沉浸式随滚动渐变过渡到标准态"
+## 决策：不做设计稿的"沉浸式随滚动渐变过渡到标准态"
 
-ddds 的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超过阈值后渐变为白底。`@ddmc-ds/ui` 的
+设计稿的二级页骨架会监听滚动位置，让沉浸式标题栏在滚动超过阈值后渐变为白底。`@ddmc-ds/ui` 的
 `NavBar` 自己的 `rules.md` 已经明确把这个交互放到阶段 4（"`appearance="immersive"` 目前只做静态的
 透明背景+反白图标"）。本骨架据此保持静态：`immersive` 时标题栏用绝对定位叠在内容区之上、透明背景，
 不随滚动变化；`standard` 时标题栏正常占位（不叠加），白底。两种模式都不依赖滚动事件，简化了实现。

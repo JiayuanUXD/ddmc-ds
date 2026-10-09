@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/促销栏/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「促销栏」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142974）。
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 

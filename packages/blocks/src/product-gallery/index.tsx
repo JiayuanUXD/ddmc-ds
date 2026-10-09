@@ -3,7 +3,7 @@ import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { productGalleryDef } from './product-gallery.contract.js'
 
-// Figma 主图上下压暗渐变（25708:142881）的简化重制：ddds 原本是两条独立的斜向渐变叠加
+// Figma 主图上下压暗渐变（25708:142881）的简化重制：设计稿原本是两条独立的斜向渐变叠加
 // （178.04deg 与 176.21deg，四个不同的停靠点），这里合并成一条竖直四段渐变，视觉效果等价
 // （顶部压暗、中段透明、底部再压暗，让锚点胶囊贴在浅色照片上时仍然可读），颜色全部来自组件值。
 const scrim = [

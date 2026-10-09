@@ -5,7 +5,7 @@ import { profileBenefitBarBlock } from './index.js'
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '优惠券、积分、余额（ddds 我的.tsx）',
+    label: '优惠券、积分、余额（设计稿「我的」页）',
     render: () =>
       profileBenefitBarBlock.render(
         {

@@ -1,13 +1,13 @@
 # 半屏面板骨架（sheet）使用规则
 
 契约名 `SheetTemplate`（避免与 `@ddmc-ds/ui` 的 `Sheet` 组件在文档站路由/清单里撞名），注册表键与
-`data-ddmc-template` 取值均为 `sheet`。参考 ddds `src/page-engine/templates/半屏面板.tsx`。
+`data-ddmc-template` 取值均为 `sheet`。参考设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
 - (a) API：符合。没有事件；关闭走页面的 `closeOverlay`（`index.tsx:13`）；`height` 是英文键（auto/max85）；可选 `placeholder`（占位说明，接手 T5 按 D-6 新增；接手 T6 起契约为 `z.string().min(1).optional()`，空字符串被契约拒绝，不会渲染出空 `<p>`）：设置后面板正文只渲染这段说明（`index.tsx:16`–`:22`，`<p>`，只用已有设计变量 `text.standard.14`、`color.text.tertiary`、`space.15`），不渲染 `content` 插槽；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；视觉由 ui 的 Sheet 负责（Sheet 也是 draft）；ddds 对应 `src/page-engine/templates/半屏面板.tsx`；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；视觉由 ui 的 Sheet 负责（Sheet 也是 draft）；设计稿对应「半屏面板」；
 - (c) 示例：契约变体 3 个（auto、max85、placeholder），示例 4 个（`sheet.demos.tsx:7`、`:23`、`:36`、`:51`）：多一个 default，内容与 auto 相同（`:21`–`:22` 的注释）；placeholder 示例（接手 T5）的文案与提单页 `deliveryTime` 浮层一致，截图基准 `packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-sheet-placeholder-chromium-darwin.png`（390×844）；
 - (d) 测试：点击——无（关闭按钮触发 `closeOverlay` 没有用例；`packages/page/test/browser/page-view.test.tsx` 的 closeOverlay 用例用的是测试夹具骨架）；键盘测试：无。占位说明（接手 T5）：`packages/blocks/test/browser/blocks.test.tsx:551`（带 `placeholder` 时面板里有一段正好是该说明的 `<p>`，传入的 `content` 插槽不渲染）、`:570`（不带时照常渲染插槽）；页面侧 `packages/page/test/overlay-placeholders.test.ts` 检查 8 个占位浮层都用 `placeholder`、插槽为空、不含 Faq；
 - 契约：`packages/blocks/test/blocks.test.tsx` 的「SheetTemplate 的 placeholder 不接受空字符串」（接手 T6）；

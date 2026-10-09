@@ -99,7 +99,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'CartSettleBar', variant: 'computed', target: { role: 'checkbox', name: '全选购物车所有商品' }, event: 'checkAll', payload: { checked: true, checkedIds: ['c1', 'c2'] } }, // 接手 T7：computed 只勾了 c1，全选后两件都勾
   { block: 'CartSettleBar', target: { role: 'button', name: '去结算(3)' }, event: 'settle', payload: { count: 3, total: '72.60' } },
 
-  // ProfileHeader（变体 default：ddds 我的.tsx 过期会员态，接手 T9 按 ddds 重做；黑金卡、非会员态已按 Q4 删除）
+  // ProfileHeader（变体 default：设计稿「我的」页过期会员态，接手 T9 重做；黑金卡、非会员态已按 Q4 删除）
   { block: 'ProfileHeader', target: { role: 'button', name: '豆芽儿 个人资料' }, event: 'avatarPress', payload: { nickname: '豆芽儿' } },
   { block: 'ProfileHeader', target: { role: 'button', name: '设置' }, event: 'settingsPress' },
   { block: 'ProfileHeader', target: { role: 'button', name: '立即开通' }, event: 'memberCardPress' },

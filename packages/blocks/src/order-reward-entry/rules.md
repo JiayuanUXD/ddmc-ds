@@ -6,7 +6,7 @@
 
 按 P3-R25 四条逐条列事实（接手 T13 新建；只写仓库里能核实的内容）：
 - (a) API：符合。参数 `title`、`text`（必填）、`highlight`、`icon`；事件 `press` 没有载荷；
-- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:189`、`:204` 两条（白底 r=12、高 45、内边距、图标 27 与间距 6；文字与红色数量），用例名写节点 id。组件值 `order-reward-entry.icon-size`。逐项对照见对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §5.9 共 7 行（一致 7、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
+- (b) 视觉证据：计算样式断言 `packages/blocks/test/browser/order-detail-blocks.test.tsx:189`、`:204` 两条（白底 r=12、高 45、内边距、图标 27 与间距 6；文字与红色数量），用例名写节点 id。组件值 `order-reward-entry.icon-size`。逐项对照见历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §5.9 共 7 行（一致 7、偏差 0），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列；
 - (c) 示例：契约变体 1 个（`default`），示例 1 个同名、props 相同；
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:290`，由同文件「真实点击」（`:221`）与「键盘触发」（`:231`）两组执行；真实订单详情页不绑定、不是控件——`packages/page/test/browser/order-detail-page.test.tsx:146`；无处理器守卫、触控热区探针、卡片按钮守卫都遍历全部变体；
 - 转为 stable 的条件：去向有设计（Q7）；对照表 §5.9 的「偏差」行由设计负责人认可或修复（全局对照表已在接手 T14 重做）；

@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/page-engine/templates/半屏面板.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「半屏面板」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144098）。
 import { z } from 'zod'
 import { templateDef } from '../../define.js'
 

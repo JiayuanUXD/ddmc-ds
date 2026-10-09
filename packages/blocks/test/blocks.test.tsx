@@ -918,7 +918,7 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
 // （badgeDataSchema，与 TabBar/NavBar/AddToCartBar 统一）；PrimaryTemplate 的 cartBadge（number | string）改名 badge、改形状，
 // 照 SecondaryTemplate 的改法（templates/secondary/rules.md 第 34 行），浏览器端的渲染断言在 test/browser/blocks.test.tsx。
 describe('角标统一用 Badge 数据形状（CONVENTIONS §7，接手 T4）', () => {
-  const beltItem = { key: 'unpaid', label: '待支付', image: 'unpaid.svg' } // 接手 T9：订单项图标改为 ddds 的素材图（image），不再是 IconName
+  const beltItem = { key: 'unpaid', label: '待支付', image: 'unpaid.svg' } // 接手 T9：订单项图标改为设计导出的素材图（image），不再是 IconName
 
   it('ProfileOrderBelt：items[].badge 接受 Badge 数据形状，不再接受裸数字', () => {
     expect(blocks.ProfileOrderBelt.props.safeParse({ items: [{ ...beltItem, badge: { count: 3 } }] }).success).toBe(true)

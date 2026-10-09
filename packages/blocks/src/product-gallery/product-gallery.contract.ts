@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render，不含图片导入）。参考 ddds `src/blocks/商品主图区/index.tsx`。
+// 节点安全的定义数据（不含 render，不含图片导入）。参考设计稿「商品主图区」（Figma AJikPirZmrpaP59L6Gqhnn 25708:142881）。
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 

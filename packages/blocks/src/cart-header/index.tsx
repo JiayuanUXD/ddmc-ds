@@ -65,7 +65,7 @@ export const cartHeaderBlock = defineBlock({
             style={{ position: 'relative', gap: vars.space['4'] }}
           >
             <Icon name="Location" size={16} />
-            {/* 站点名按 ddds「配送至：…」12/14 DARK2 #4D4D4D（购物车.tsx:389） */}
+            {/* 站点名按设计稿「配送至：…」12/14 DARK2 #4D4D4D */}
             <span className="type-standard-12 text-secondary">{props.siteName}</span>
             <Icon name="Right" size={12} />
           </OptionalPressable>
@@ -86,7 +86,7 @@ export const cartHeaderBlock = defineBlock({
           }}
         >
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-            {/* 满减文案 12/14 DARK #1A1A1A（ddds 购物车.tsx:406） */}
+            {/* 满减文案 12/14 DARK #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322） */}
             <span className="type-standard-12 text-primary">{notice}</span>
             {props.extraTip && (
               <span className="type-standard-11 text-secondary">{props.extraTip}</span>
@@ -98,7 +98,7 @@ export const cartHeaderBlock = defineBlock({
               className="hit-area-min-y flex items-center cursor-pointer bg-transparent p-0 text-center"
               style={{ position: 'relative', gap: vars.space['2'] }}
             >
-              {/* 「去凑单」12/14 GREEN #00B740（ddds 购物车.tsx:409） */}
+              {/* 「去凑单」12/14 GREEN #00B740（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322） */}
               <span className="type-standard-12 text-brand">去凑单</span>
               <Icon name="Right" size={12} />
             </OptionalPressable>

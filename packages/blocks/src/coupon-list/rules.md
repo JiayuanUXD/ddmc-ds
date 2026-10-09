@@ -1,13 +1,13 @@
 # 优惠券列表区（CouponList）使用规则
 
-参考：ddds `src/blocks/优惠券列表区/index.tsx`（Figma 专享券 25708:144209 / 可用优惠券
+参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:144209（专享券；可用优惠券
 25708:144220）。内部渲染 `@ddmc-ds/biz` 的 `CouponCard` 列表。
 
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；接手 T7 加 `claimedIds`、接手 T8 拆出 `use` 后更新；只写仓库里能核实的内容）：
 - (a) API：符合。事件 `claim`（载荷 `{ couponId, claimedIds }`，`claimedIds` 是点击之后全部已领取的券 id，接手 T7；只在按钮为「立即领取」「立即膨胀」时发出）、`use`（载荷 `{ couponId }`，按钮为「去使用」时发出，含领取之后变成「去使用」的券，接手 T8，T7 评审 Minor 2）、`scopePress`（载荷 `{ couponId }`）；`coupons[].type`、`coupons[].button` 是英文键；新增可选 prop `claimedIds`，在其中的券按钮显示为「去使用」（`index.tsx:19`–`:35`，接手 T7/T8）；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜ddds 文件:行｜设计变量｜解析值｜是否一致」表）；券的视觉由 CouponCard 负责；
+- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；券的视觉由 CouponCard 负责；
 - (c) 示例：契约变体 2 个（member、available），示例 2 个（`coupon-list.demos.tsx:7`、`:31`），一一对应；
 - (d) 测试：点击——`packages/blocks/test/browser/blocks.test.tsx:376`（「去使用」发 use 载荷，接手 T8）、`:393`（scopePress 载荷）；点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:250`、`:251`（member 变体 `claim` `{ couponId: 'member-8', claimedIds: ['member-8'] }`、`scopePress` `{ couponId: 'member-8' }`）、`:261`、`:263`（available 变体「去使用」→ `use` `{ couponId: 'available-6' }`；member 变体已领 member-8 后「去使用」→ `use` `{ couponId: 'member-8' }`，接手 T8），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组执行（接手 T7 加入 `COVERED_BLOCKS`）；真实页面——`packages/page/test/browser/product-detail-coupons.test.tsx:7`（商详优惠浮层点「立即膨胀」后这一张变「去使用」，接手 T7）、`:22`、`:30`（点「去使用」→ 提示「将跳转到 category」，含领取后变成「去使用」的那一张，接手 T8）；
 - 转为 stable 的条件：随 CouponCard 补逐项对照表。
@@ -44,9 +44,9 @@
 | `use` | `{ couponId: string }` | 点击按钮为"去使用"的券（没写 `button`、`button: 'use'`，或已在 `claimedIds` 里），`couponId` 为该券的 `id`（接手 T8，T7 评审 Minor 2：原来「去使用」也发 `claim`、写回同一个值，点了没反应）。商详页绑定 `navigate category`（去逛商品；没有「适用商品」页面，分类页是现有页面 id，P9） |
 | `scopePress` | `{ couponId: string }` | 点击某张券的"使用范围"行，`couponId` 为该券的 `id`（fix round 1 #2：之前没有事件时，`CouponCard` 会把这一行渲染成一个按下去没反应的可聚焦按钮；现在要么真的接了这个事件，要么——`scope` 字段本来就没传的券——`CouponCard` 根本不渲染这一行，两种情况都不会出现"看起来能点、其实是空操作"的控件） |
 
-## 决策：ddds 的"使用"/"领取"两个事件合并为一个 `claim`（已于接手 T8 按下文拆回）
+## 决策：设计稿的"使用"/"领取"两个事件合并为一个 `claim`（已于接手 T8 按下文拆回）
 
-ddds 按 `按钮` 字段的取值把点击分成 `使用`/`领取` 两个不同事件（载荷 `{ 标题 }`）。阶段 1 的优惠
+设计稿按 `按钮` 字段的取值把点击分成 `使用`/`领取` 两个不同事件（载荷 `{ 标题 }`）。阶段 1 的优惠
 面板没有真实的领取/核销后端，页面侧目前不需要区分这两种意图；新实现统一成一个 `claim` 事件，载荷
 换成更适合跨页面追踪的 `{ couponId }`（而不是容易重复的标题文案）。如果后续阶段需要区分领取与
 使用两种流程，应在这里拆回两个事件，而不是让页面配置自己解析 `couponId` 反推按钮类型。

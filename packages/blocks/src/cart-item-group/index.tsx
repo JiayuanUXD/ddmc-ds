@@ -88,7 +88,7 @@ export const cartItemGroupBlock = defineBlock({
                     className="z-sticky"
                   />
 
-                  {/* 商品图：75×75（ddds 购物车.tsx:175）、白底圆角 9（:176）、图片按 contain 铺（:177），上叠 #F8F8F8 正片叠底（:178） */}
+                  {/* 商品图：75×75（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）、白底圆角 9、图片按 contain 铺，上叠 #F8F8F8 正片叠底 */}
                   <OptionalPressable
                     aria-label={`查看${item.title}`}
                     onPress={onItemPress && (() => onItemPress({ id: item.id }))}
@@ -111,14 +111,14 @@ export const cartItemGroupBlock = defineBlock({
                     />
                   </OptionalPressable>
 
-                  {/* 商品右侧详情与控制（高与商品图相同，ddds 购物车.tsx:181） */}
+                  {/* 商品右侧详情与控制（高与商品图相同，Figma AJikPirZmrpaP59L6Gqhnn 21895:86322） */}
                   <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ height: vars.cartItemGroup.imageSize }}>
                     <div className="flex flex-col" style={{ gap: vars.space['2'] }}>
                       <OptionalPressable
                         onPress={onItemPress && (() => onItemPress({ id: item.id }))}
                         className="hit-area-min-y relative text-left cursor-pointer bg-transparent p-0"
                       >
-                        {/* 商品名 14/16/400 DARK（ddds 购物车.tsx:183） */}
+                        {/* 商品名 14/16/400 DARK（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322） */}
                         <span className="type-standard-14 text-primary line-clamp-1 block">
                           {item.title}
                         </span>
@@ -147,7 +147,7 @@ export const cartItemGroupBlock = defineBlock({
                       <div className="flex items-baseline" style={{ gap: vars.space['4'] }}>
                         <Price value={item.price} />
                         {item.originPrice && (
-                          // 划线价 12/14 GRAY #808080、删除线（ddds 购物车.tsx:194）
+                          // 划线价 12/14 GRAY #808080、删除线（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）
                           <s className="type-strike-12 text-tertiary">¥{item.originPrice}</s>
                         )}
                       </div>
@@ -181,7 +181,7 @@ export const cartItemGroupBlock = defineBlock({
             }}
           >
             <div className="flex items-center justify-between" style={{ paddingBottom: vars.space['8'] }}>
-              {/* 失效区标题 14/16 DARK #1A1A1A（ddds 购物车.tsx:451） */}
+              {/* 失效区标题 14/16 DARK #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322） */}
               <span className="type-standard-14 text-primary">
                 失效商品 ({props.expiredItems.length})
               </span>
@@ -192,7 +192,7 @@ export const cartItemGroupBlock = defineBlock({
               <OptionalPressable
                 onPress={onClearExpired && (() => onClearExpired({ count: props.expiredItems!.length }))}
                 className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-14"
-                // 「清空失效商品」14/16 RED #FF3133（ddds 购物车.tsx:452）；红字表示破坏性操作，取 color.status.error
+                // 「清空失效商品」14/16 RED #FF3133（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；红字表示破坏性操作，取 color.status.error
                 style={{ position: 'relative', color: vars.color.status.error }}
               >
                 清空失效商品

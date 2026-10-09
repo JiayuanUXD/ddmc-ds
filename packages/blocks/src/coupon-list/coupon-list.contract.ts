@@ -1,4 +1,4 @@
-// 节点安全的定义数据（不含 render）。参考 ddds `src/blocks/优惠券列表区/index.tsx`。
+// 节点安全的定义数据（不含 render）。参考设计稿「优惠券列表区」（Figma AJikPirZmrpaP59L6Gqhnn 25708:144209）。
 //
 // 优惠券项 schema 直接复用 @ddmc-ds/biz 的 CouponCard 契约字段定义（同一个 zod 实例，
 // final-fix-C C2）：CouponCard 每个字段有什么取值范围、什么中文说明，只在

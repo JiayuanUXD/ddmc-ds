@@ -3,11 +3,11 @@
 ## 组件状态：draft
 
 按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；(d) 等由接手 T4 同日按新增的测试更新；接手 T8 加 `heroImage` 后更新 (a)(c)(d)；只写仓库里能核实的内容）：
-- (a) API：符合。购物车角标参数叫 `badge`、用 Badge 的数据形状（`primary.contract.ts:22`；接手 T4 按 CONVENTIONS §7 由 `cartBadge: number | string` 改过来，照 SecondaryTemplate；4 个一级页的 page.json 改为 `"badge": { "count": { "$var": "cartCount" } }`，提交 `eb98340`）。事件 `tabChange`（`{ key, page }`；整体评审 I-1 加 `page`：Tab 标识对应的页面，home/category/cart/profile 用页面 id、AI 位写中文页名「吃什么」，映射在 `index.tsx` 的 `TAB_PAGES`；点当前已选中的 Tab 不发事件）符合；接手 T8 新增可选 `heroImage: string`（`primary.contract.ts:32`，页面里写 `$asset`）：设置后在可滚动内容区最上层之下渲染 ddds 首页头图（`src/dev/pages/首页.tsx:411-414`）与黑色渐变遮罩（`:415-418`），高 `primary-template.hero-height`（290px）、遮罩 `primary-template.hero-mask`，随内容滚动、在所有楼层之下（`index.tsx:28`，`HeroLayer`）；不传不渲染，其它一级页不变。首页 `content/pages/home/page.json` 传 `{ "$asset": "home/hero-bg.png" }`（与 ddds `首页/assets/hero-bg.png` 逐字节相同）；
-- (b) 视觉证据：对照表 `docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md` §4.11 共 9 行（一致 8、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；
+- (a) API：符合。购物车角标参数叫 `badge`、用 Badge 的数据形状（`primary.contract.ts:22`；接手 T4 按 CONVENTIONS §7 由 `cartBadge: number | string` 改过来，照 SecondaryTemplate；4 个一级页的 page.json 改为 `"badge": { "count": { "$var": "cartCount" } }`，提交 `eb98340`）。事件 `tabChange`（`{ key, page }`；整体评审 I-1 加 `page`：Tab 标识对应的页面，home/category/cart/profile 用页面 id、AI 位写中文页名「吃什么」，映射在 `index.tsx` 的 `TAB_PAGES`；点当前已选中的 Tab 不发事件）符合；接手 T8 新增可选 `heroImage: string`（`primary.contract.ts:32`，页面里写 `$asset`）：设置后在可滚动内容区最上层之下渲染设计稿首页头图（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）与黑色渐变遮罩，高 `primary-template.hero-height`（290px）、遮罩 `primary-template.hero-mask`，随内容滚动、在所有楼层之下（`index.tsx:28`，`HeroLayer`）；不传不渲染，其它一级页不变。首页 `content/pages/home/page.json` 传 `{ "$asset": "home/hero-bg.png" }`（设计导出的首页头图）；
+- (b) 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §4.11 共 9 行（一致 8、偏差 1），`verify-table.mjs` 0 失败、不能自动核对的行有人工结论（接手 T14，证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/`）；偏差逐行写在表的「结论」列。旧表（复验收逐行核对 `docs/superpowers/reports/2026-09-30-phase4-5-reacceptance-evidence/ra-logs/table-verify.txt` 判为不符的行）已整篇替换；
 - (c) 示例：契约变体 4 个（home、category、cart、mine），示例 4 个（`primary.demos.tsx:7`、`:25`、`:43`、`:61`），一一对应；`heroImage` 没有单独的变体与示例——楼层包不能引用 `content/assets` 的图片，示例 home 的说明文字写明真实首页另传 `heroImage`（接手 T8）；头图效果的截图在真实首页（文档站预览与导出页）；
 - (d) 测试：点击——`packages/blocks/test/browser/template-events.test.tsx:23`（点「分类」→ 恰好一次、`{ key: 'category' }`）、`:42`（不绑定时点击不抛错）；真实页面——`packages/page/test/browser/tab-change.test.tsx:12`、`:25`（购物车页、首页点「分类」后选中项真的切换）；键盘——`template-events.test.tsx:31`（聚焦「分类」按 Enter）；角标——`packages/blocks/test/blocks.test.tsx:928`、`packages/blocks/test/browser/blocks.test.tsx:494`（接手 T4）；头图——`packages/blocks/test/browser/home-header.test.tsx:71`（只有一张头图 img，高 290px、object-fit: cover）、`:79`（遮罩含 rgba(0, 0, 0, 0.45)）、`:87`（第一个楼层中点 `elementFromPoint` 命中楼层而不是头图）、`:97`（随内容滚动）、`:112`（不传不渲染）（接手 T8）；
-- 转为 stable 的条件：对照表已按 ddds 逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复。
+- 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复。
 
 ## 设计目标
 为移动端 App 一级常驻 Tab 页面（首页、分类、购物车、我的）提供标准化容器骨架，统一参考机型视口 layout.screen（390×844，设计负责人 2026-09-30 决定 D-7）、顶部状态栏排版、内容区独立滚动锁、底部常驻 TabBar 与 iOS HomeIndicator。
@@ -24,6 +24,6 @@
 - `tabChange`: 底部 Tab 切换事件，载荷为 `{ key: string, page: string }`；点当前已选中的 Tab 不发。页面绑定写 `set activeTab = $event.key` + `navigate { "$event": "page" }`——只切选中态、页面内容不变是假跳页（整体评审 I-1），导出页如实提示「将跳转到 <页>」。
 
 ## 视觉与实现对照
-- 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），1:1 还原 `~/App/ddds` 的原始多层切图与选中渐变底色效果。
+- 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），1:1 还原设计稿的原始多层切图与选中渐变底色效果。
 - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。
-- 首页头图：ddds `src/dev/pages/首页.tsx:411-414`（hero-bg.png，`height: 290`、`objectFit: 'cover'`、`objectPosition: 'center top'`）→ `heroImage` + `primary-template.hero-height`；遮罩 `:416`（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。ddds 用 `zIndex: -1` 把头图压到内容下面，这里改用「头图层在前、内容用 `relative` 包住」的绘制顺序，效果相同、不需要负 z-index（接手 T8）。
+- 首页头图：设计稿首页（hero-bg.png，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。设计稿是把头图压在内容下面，这里改用「头图层在前、内容用 `relative` 包住」的绘制顺序，效果相同、不需要负 z-index（接手 T8）。

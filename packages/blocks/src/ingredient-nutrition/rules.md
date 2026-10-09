@@ -1,6 +1,6 @@
 # 配料营养（IngredientNutrition）使用规则
 
-参考：ddds `src/blocks/配料营养/index.tsx`（Figma 25708:143034）。
+参考：Figma AJikPirZmrpaP59L6Gqhnn 25708:143034。
 
 
 ## 组件状态：draft
@@ -8,7 +8,7 @@
 当前状态说明与转正缺口（依 P3-R25）：
 - 底层组件依赖：依赖的 IngredientBadge 处于 draft 状态；
 - 测试（接手 T4 修复轮 1）：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:165`–`:168`（`specChange` `{ spec: '每份' }`、`cleanBadgePress`、`infoPress`、`ingredientPress` `{ ingredient: '干酵母' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约；
-- 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：ddds 这个图标发的事件叫「点击说明」（`src/blocks/配料营养/index.tsx:94`、`:128`），本楼层契约的事件中文名同（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
+- 说明按钮的可访问名称（接手 T4 修复轮 1，评审 I-1）：营养特征最后一项后面的说明图标原来是只有图标的 `<span role="button">`，没有可访问名称（读屏只念「按钮」），键盘处理是手写的。现在改用 `OptionalPressable`（`index.tsx:347`）：绑定 `infoPress` 时是原生 `<button>`（Enter/空格由浏览器处理），没绑定时是不可交互的 `<span>`（G8）；`aria-label="营养特征说明"`。名称依据：设计稿这个图标的事件叫「点击说明」（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034），本楼层契约的事件中文名同（`ingredient-nutrition.contract.ts:66`）；它紧跟在营养特征列表之后，所以写成「营养特征说明」。上面 `:167` 按 role + 名称找它，点击与键盘各一条；
 - 转为 stable 的条件：底层 IngredientBadge 转正后，补「切换规格后表格数值随之更换」的断言（四个事件的点击与键盘用例已由上面补上，原写的「高亮食材点击交互测试」即 `:168`），并归档证据。
 
 ## 什么时候用
@@ -54,20 +54,20 @@
 | `infoPress` | `{}` | 点击营养特征问号/说明图标 |
 | `ingredientPress` | `{ ingredient: string }` | 点击高亮配料项 |
 
-## 与 ddds 实现对比表
+## 与设计稿实现对比表
 
-| ddds 源码位置（src/blocks/配料营养/index.tsx） | ddds 原实现 | ddmc-ds 新实现 | 差异与决策理由 |
+| 属性 | 设计取值 | ddmc-ds 新实现 | 差异与决策理由 |
 |---------------------------------------------|------------|----------------|--------------|
-| 第 11 行 `卡底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.cardBg`（#FAFAFC） | 精确还原 Figma 卡片底色 |
-| 第 14 行 `切换底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.switcherBg`（#F8F8F9） | 精确还原 Figma 规格切换器底色 |
-| 第 17 行 `首列分隔` | `dark.black4` | `vars.color.border.subtle` | 语义化描边变量 |
-| 第 48 行 `padding: 首列 ? '0 11px 9px 10px' : ...` | 内联硬编码 `11px` | `vars.ingredientNutrition.tableFirstColPaddingRight` | 严格消除硬编码长度 |
-| 第 49 行 `borderRight: 0.6px solid ...` | 内联硬编码 `0.6px` | `vars.ingredientNutrition.firstColBorderWidth` | 严格消除硬编码边框宽 |
-| 第 67 行 `borderRadius: 13` | 内联硬编码 `13` | `vars.ingredientNutrition.switcherRadius` | 结构化圆角变量 |
-| 第 72 行 `borderRadius: on ? 14 : 4` | 内联硬编码 `14` | `vars.ingredientNutrition.switcherActiveRadius` | 结构化圆角变量 |
-| 第 85 行 渐隐遮罩 `width: 40`, `linear-gradient` | 内联渐变与 40 宽度 | `vars.ingredientNutrition.tableFadeWidth` + `vars.ingredientNutrition.rightFadeGradient` | 结构化渐变变量 |
-| 第 99 行 `<配料标识 文案={...} />` | ddds 独立私有组件 | 复用 `@ddmc-ds/biz` 的 `<IngredientBadge />` | 业务组件下沉复用 |
-| 第 125 行 勾图标 | `./assets/勾.svg` | `./assets/check.svg` | 英文规范化重命名 |
+| `卡底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.cardBg`（#FAFAFC） | 精确还原 Figma 卡片底色 |
+| `切换底` | 手写近似 token `dark.black4` | `vars.ingredientNutrition.switcherBg`（#F8F8F9） | 精确还原 Figma 规格切换器底色 |
+| `首列分隔` | `dark.black4` | `vars.color.border.subtle` | 语义化描边变量 |
+| `padding: 首列 ? '0 11px 9px 10px' : ...` | 内联硬编码 `11px` | `vars.ingredientNutrition.tableFirstColPaddingRight` | 严格消除硬编码长度 |
+| `borderRight: 0.6px solid ...` | 内联硬编码 `0.6px` | `vars.ingredientNutrition.firstColBorderWidth` | 严格消除硬编码边框宽 |
+| `borderRadius: 13` | 内联硬编码 `13` | `vars.ingredientNutrition.switcherRadius` | 结构化圆角变量 |
+| `borderRadius: on ? 14 : 4` | 内联硬编码 `14` | `vars.ingredientNutrition.switcherActiveRadius` | 结构化圆角变量 |
+| 渐隐遮罩 `width: 40`, `linear-gradient` | 内联渐变与 40 宽度 | `vars.ingredientNutrition.tableFadeWidth` + `vars.ingredientNutrition.rightFadeGradient` | 结构化渐变变量 |
+| `<配料标识 文案={...} />` | 设计稿里是单独的组件 | 复用 `@ddmc-ds/biz` 的 `<IngredientBadge />` | 业务组件下沉复用 |
+| 勾图标 | `./assets/勾.svg` | `./assets/check.svg` | 英文规范化重命名 |
 
 ## 触控热区
 

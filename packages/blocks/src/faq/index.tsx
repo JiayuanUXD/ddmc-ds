@@ -27,9 +27,9 @@ export const faqBlock = defineBlock({
     const press = ctx.handler('press')
 
     // 接手 T2 修复轮 1（评审 I-1；同 promo-bar/index.tsx 的 fix round 1 #1，裁决 P3-R15）：页面边距不能写在 OptionalPressable 自己身上——
-    // 绑定了 press 时它渲染成原生 <button>，内容一短就收缩到内容宽度，而 ddds 常见问题是块级 <div role="button">，整宽减左右页边距
-    // （~/App/ddds/src/blocks/常见问题/index.tsx:25-26 `margin: '9px 9px 0'`）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
-    // text-left：<button> 默认文字居中，回答文字会跟着居中，ddds 同文件第 41 行的回答 <p> 在块级 <div> 里默认靠左。
+    // 绑定了 press 时它渲染成原生 <button>，内容一短就收缩到内容宽度，而设计稿常见问题是整宽的块级卡片，整宽减左右页边距
+    // （外边距 9 9 0）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
+    // text-left：<button> 默认文字居中，回答文字会跟着居中，设计稿的回答文字靠左。
     return (
       <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
         <OptionalPressable
