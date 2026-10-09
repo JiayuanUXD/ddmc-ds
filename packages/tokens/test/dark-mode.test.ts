@@ -466,8 +466,8 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
-    // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个（dark-components.test.ts 钉住取值）
-    expect(darkPrimitives.size).toBe(31)
+    // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值）
+    expect(darkPrimitives.size).toBe(35)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

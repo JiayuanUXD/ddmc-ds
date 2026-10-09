@@ -22,14 +22,16 @@
     },
     "divider": {
       "$type": "color",
-      "$value": "{color.neutral.675}",
+      "$value": "{color.border.default}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "rule",
+          "darkSpecOverride": "#CCCCCC → #515151",
+          "darkDesignOverride": "4755:14969 #515151"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#CCCCCC → #515151。优惠券夜间稿 4755:14942 的「详细信息」上边线同为 #515151"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）。对照表有 #CCCCCC → #515151（中性灰一行），这里按用途（分割线）没照它取。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14969「详细信息」，会员券「使用范围」行的上边线）是 #515151；按裁定 2 先取规则，交设计负责人定"
     },
     "expand-bg": {
       "$type": "gradient",
@@ -60,7 +62,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：这个变量同时用于会员券的面额文字与「去使用」按钮文字，优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14942「客户端」）把两处拆成两个取值——面额文字 #FFF4CB（色板对比 7768:8542「Brown3」）、按钮文字 #77553A（4755:14981，7768:8550「Brown4」），一个变量给不出两个夜间值。暂保留浅色取值（与对照表 #955931 → #955931 彩色不变一致），等拆分或认可"
+      "$description": "推不出：这个变量同时用于会员券的面额文字与「去使用」按钮文字，优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14942「客户端」）把两处拆成两个取值——面额文字 #FFF4CB（色板对比 7768:8542「Brown3」）、按钮文字 #77553A（4755:14981，7768:8550「Brown4」），一个变量给不出两个夜间值。暂保留浅色取值（与对照表 #955931 → #955931 彩色不变一致），等拆分或认可。夜间对比度：面额区底（#5E4D25 30%、#5A4C28 30% 叠在夜间卡片底 #1F1F1F 上，约 #322D21、#312C22）与 #955931 只有 2.45–2.48:1，低于 3:1；拆成两个组件值（D4）之后面额文字取 #FFF4CB（约 12.4:1），按钮文字取 #77553A（写在不变的金色按钮上，4.41–5.72:1）"
     },
     "member-bg": {
       "$type": "gradient",
@@ -115,14 +117,15 @@
     },
     "member-divider": {
       "$type": "color",
-      "$value": "{color.neutral.675}",
+      "$value": "{color.border.default}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "rule",
+          "darkDesignOverride": "4755:14957 #515151"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14957「Line 64」，会员券左右分区虚线）是 #515151"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14957「Line 64」，会员券左右分区虚线）是 #515151；按裁定 2 先取规则，交设计负责人定"
     },
     "regular-bg": {
       "$type": "gradient",
@@ -146,14 +149,15 @@
     },
     "regular-border": {
       "$type": "color",
-      "$value": "{color.neutral.675}",
+      "$value": "{color.border.default}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "rule",
+          "darkDesignOverride": "4755:15487 #515151"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15487「Line 64」，普通券左右分区虚线；白天是 #FFD6D6）是 #515151；普通券卡片本身在夜间稿里没有画描边"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）（本变量同时用于普通券描边与左右分区虚线；夜间稿里普通券卡片本身没有画描边）。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15487「Line 64」，普通券左右分区虚线，白天是 #FFD6D6）是 #515151；按裁定 2 先取规则，交设计负责人定"
     },
     "stamp-color": {
       "$type": "color",

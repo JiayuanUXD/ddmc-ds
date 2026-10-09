@@ -28,31 +28,33 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "spec",
+          "darkDesignOverride": "3777:76557 #7B5A1F"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520。色板对比 7768:8400「gold (yyy)」把 #E3CA9E 给成 #7B5A1F，与对照表不一致，按对照表取，列入报告疑虑"
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520。色板对比 7768:8400「gold (yyy)」把 #E3CA9E 给成 #7B5A1F，与对照表不一致，按对照表取，列入报告疑虑。反向证据：夜间稿里 4 处深金标签（6105:6064、3777:76557、3777:66965、4953:44772）的描边都是 #7B5A1F，与色板对比 7768:8400「gold (yyy)」一致，与对照表的 #735520 色差 ΔE2000 2.38；按裁定先取对照表，交设计负责人定"
     },
     "gold-chip-text": {
       "$type": "color",
-      "$value": "{color.rank-gold.800}",
+      "$value": "{color.rank-gold.550}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "design",
+          "darkSpecOverride": "#955931 → #955931"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 3777:76557「标签/营销」，疯抢页夜间屏的金色营销标签：底 #4D452D、描边 #7B5A1F、字 #CEA066；4953:44772 同值）取浅金字 #CEA066。白天同一类标签的底 #FFF9E8、描边 #E3CA9E 与本组件相同，字是 #B28E60（本组件 #955931）；按对照表「#955931 → #955931 彩色不变」，字放在变深的金底 #4D452D 上对比度只有 1.70:1，按夜间稿取 #CEA066 后约 4.01:1"
     },
     "surge-bg": {
       "$type": "gradient",
       "$value": [
         {
-          "color": "#FFEFC8",
+          "color": "{color.rank-gold.875}",
           "position": 0
         },
         {
-          "color": "#FFE19E",
+          "color": "{color.rank-gold.875}",
           "position": 1
         }
       ],
@@ -62,7 +64,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：商详夜间稿的膨胀券（Figma J8ggVhfJYKHceGctw21hOo 2835:11924「膨胀券」）仍是浅色，没有改；暂保留浅色取值"
+      "$description": "推不出：商详夜间稿的膨胀券（Figma J8ggVhfJYKHceGctw21hOo 2835:11924「膨胀券」）仍是浅色，没有改。为了与同一栏的金色券（promo-bar.gold-chip-*）一致、底与字成套，两个色标暂取金色浅底的夜间值 #4D452D（色板对比 7768:8408「gold (yyy)」Opacity 005；疯抢页夜间稿 3777:76557 的金色标签底同值）"
     },
     "surge-border": {
       "$type": "color",
@@ -70,21 +72,23 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "spec",
+          "darkDesignOverride": "3777:76557 #7B5A1F"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520"
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520。反向证据：夜间稿里 4 处深金标签（6105:6064、3777:76557、3777:66965、4953:44772）的描边都是 #7B5A1F，与色板对比 7768:8400「gold (yyy)」一致，与对照表的 #735520 色差 ΔE2000 2.38；按裁定先取对照表，交设计负责人定"
     },
     "surge-text": {
       "$type": "color",
-      "$value": "{color.rank-gold.800}",
+      "$value": "{color.rank-gold.550}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#955931 → #955931"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+      "$description": "推不出：膨胀券没有夜间稿（见 promo-bar.surge-bg）。底暂取 #4D452D 之后，对照表的「#955931 → #955931 彩色不变」在上面对比度只有 1.70:1；按同一栏金色券的夜间稿（Figma J8ggVhfJYKHceGctw21hOo 3777:76557「标签/营销」）暂取浅金字 #CEA066，对比度约 4.01:1"
     },
     "top-tag-bg": {
       "$type": "gradient",
@@ -116,10 +120,10 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "unresolved"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8159「TOP标签」）TOP 字样仍是浅金白，写在金色渐变上，夜间不变"
+      "$description": "推不出：夜间稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8159「TOP标签」，商详促销栏的 TOP 标签）与白天相同；TOP 字样 #FFF9E8 与金色渐变底的对比度只有 1.26–2.45:1（白天也是，夜间没有变差），低于 3:1，请设计负责人确认要不要调。暂保留浅色取值"
     }
   }
 }

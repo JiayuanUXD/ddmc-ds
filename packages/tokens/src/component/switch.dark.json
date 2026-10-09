@@ -10,6 +10,17 @@
         }
       },
       "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 892:32296「开关」，提单页夜间稿里关闭状态的开关）轨道是 #515151、圆钮白色"
+    },
+    "thumb-shadow": {
+      "$type": "string",
+      "$value": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：滑块两层黑色投影叠在更深的夜间底上自然变淡，夜间稿里同类投影都保持原值（Figma J8ggVhfJYKHceGctw21hOo 2315:25794「Toggle」，深色模式开关页夜间屏的圆钮投影与白天相同）。夜间不变"
     }
   }
 }

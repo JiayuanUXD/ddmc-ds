@@ -41,11 +41,13 @@ export interface DarkSourceEntry {
   /** 白天取值的原始写法（同一路径在浅色源文件里的写法） */
   lightRaw: unknown
   description: string
-  /** 白天取值在对照表里有、按用途故意没照它取时，被偏离的那一行（如 "#FFFFFF → #1F1F1F"，源文件的 darkSpecOverride） */
+  /** 白天取值在对照表里有、故意没照它取时，被偏离的那一行（如 "#FFFFFF → #1F1F1F"，源文件的 darkSpecOverride） */
   specOverride?: string
+  /** 夜间稿另有取值、按「对照表与规则优先」没照它取时，夜间稿的节点与取值（如 "6009:20832 #515151"，源文件的 darkDesignOverride；D2 评审修复） */
+  designOverride?: string
 }
 
-type Leaf = { $value: unknown; $description?: string; $extensions?: { 'com.ddmc'?: { darkBasis?: unknown; darkSpecOverride?: unknown } } }
+type Leaf = { $value: unknown; $description?: string; $extensions?: { 'com.ddmc'?: { darkBasis?: unknown; darkSpecOverride?: unknown; darkDesignOverride?: unknown } } }
 
 function leaves(file: string): Map<string, Leaf> {
   const out = new Map<string, Leaf>()
@@ -102,6 +104,7 @@ export function loadDarkSourceEntries(root: string = REPO_ROOT): DarkSourceEntry
           lightRaw: light.get(path)?.$value,
           description: leaf.$description ?? '',
           ...(typeof leaf.$extensions?.['com.ddmc']?.darkSpecOverride === 'string' ? { specOverride: leaf.$extensions['com.ddmc'].darkSpecOverride } : {}),
+          ...(typeof leaf.$extensions?.['com.ddmc']?.darkDesignOverride === 'string' ? { designOverride: leaf.$extensions['com.ddmc'].darkDesignOverride } : {}),
         })
       }
     }
@@ -126,6 +129,13 @@ function transition(entry: DarkSourceEntry, manifestEntry: TokenEntry): string {
   const lightPart = lightAlias ? `${formatValue(lightValue)}（${lightAlias}）` : `${formatValue(lightValue)} `
   const darkPart = darkAlias ? `${formatValue(darkValue)}（${darkAlias}）` : formatValue(darkValue)
   return `浅色 ${lightPart}→ 夜间 ${darkPart}`
+}
+
+/** 没照对照表或夜间稿取的，在 detail 那一行写出被偏离的取值：「（对照表有 X，没照它取）」「（夜间稿 节点 是 取值，没照它取）」 */
+function overrideNotes(e: DarkSourceEntry): string {
+  const spec = e.specOverride ? `（对照表有 ${e.specOverride}，没照它取）` : ''
+  const design = e.designOverride ? `（夜间稿 ${e.designOverride.replace(' ', ' 是 ')}，没照它取）` : ''
+  return spec + design
 }
 
 function manifestOf(root: string): Map<string, TokenEntry> {
@@ -156,8 +166,7 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
   const specSemantic = spec.filter((e) => tierOf(e) !== 'component').length
   const line = (e: DarkSourceEntry) => {
     const entry = entryOf(byPath, e.path)
-    const override = e.specOverride ? `（对照表有 ${e.specOverride}，按夜间稿没照它取）` : ''
-    return `${entry.tier === 'component' ? '组件值' : '语义'} ${e.path}：${transition(e, entry)}${override}；${e.description}`
+    return `${entry.tier === 'component' ? '组件值' : '语义'} ${e.path}：${transition(e, entry)}${overrideNotes(e)}；${e.description}`
   }
   const d1Added = added.filter((t) => (t.description ?? '').includes(DARK_SPEC)).length
   const detail = [
@@ -177,10 +186,11 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
     title: '暗色原始色与语义映射',
     summary:
       `组件暗黑模式按设计负责人给的配色方案（${DARK_SPEC}「配色方案及规范」，白天/夜间颜色对照表与规则）补了暗色模式。` +
-      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（D1 按对照表 ${d1Added} 个，D2 按夜间设计稿 ${added.length - d1Added} 个，其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950）；` +
+      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（D1 按对照表 ${d1Added} 个，D2 按夜间设计稿 ${added.length - d1Added} 个（含评审修复补的深金底上的浅字、黄色 40% 标签底），其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950）；` +
       '其中 D1 的 #F9F9F9、#515151、#1F1F1F、#0C0C0C 与 D2 的 #272727、#5E4D25、#5A4C28 与已有原始色色差小于自动合并阈值 2（D2 登记 #272727 之后，D1 的 #2D2D2D 与它的色差也小于 2），也按原值登记、不复用——对照表与夜间设计稿都是设计稿明确指定的取值，自动合并只适用于普查里的浅色近似值（主会话 2026-10-09 裁定）；' +
       `白天取值在对照表里有的 ${spec.length} 个设计变量（语义颜色 ${specSemantic}、组件值 ${spec.length - specSemantic}）按对照表原值取夜间值（semantic/color.dark.json 与 component/<组件>.dark.json；tokens.css 输出 [data-theme="dark"] 与跟随系统两块），页面底、卡片底、主要文字分别是 #0C0C0C、#1F1F1F、#F9F9F9；` +
-      `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）。全部标暂定。` +
+      `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）。` +
+      `取舍顺序是「对照表与规则 → 对照表外的看夜间稿 → 推不出」，夜间稿与对照表不一致的写成反向证据：${entries.filter((e) => e.designOverride && e.basis === 'spec').map((e) => e.path).join('、')} 按对照表取 #735520，夜间稿里 4 处深金标签的描边都是 #7B5A1F（与色板对比 gold (yyy) 一致，色差 ΔE2000 2.38），请设计负责人定。全部标暂定。` +
       '选项：A. 认可现状；B. 调整新档位的命名（如 blue.900 #146498 与 blue.800 明度几乎相同）或个别取值。建议：A，取值与设计稿逐值一致，档位按明度插入、与已有色阶的命名方式一致。' +
       '决定前的做法：按现状实现组件的暗色（D2–D5），取值都经设计变量，改选项只改设计变量、不改组件代码。完整清单见 detail。',
     ref: REF,
@@ -200,8 +210,10 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
   const componentCount = (list: DarkSourceEntry[]) => list.filter(isComponent).length
   const overriddenSemantic = overridden.filter((e) => !isComponent(e))
   const overriddenComponent = overridden.filter(isComponent)
+  const designOverridden = [...rule, ...unresolved].filter((e) => e.designOverride)
+  const lowContrast = unresolved.filter((e) => isComponent(e) && e.description.includes('低于 3:1'))
   const line = (tag: string) => (e: DarkSourceEntry) =>
-    `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}${e.specOverride ? `（对照表有 ${e.specOverride}，按用途没照它取）` : ''}；理由：${e.description}`
+    `[${tag}] ${e.path}：${transition(e, entryOf(byPath, e.path))}${overrideNotes(e)}；理由：${e.description}`
   const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出'))].join('\n')
   return {
     id: 'tokens.darkDerived',
@@ -212,12 +224,19 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       `组件暗黑模式的夜间取值里，没有照配色方案（${DARK_SPEC}）的对照表逐值取的。` +
       `现状：共 ${rule.length + unresolved.length} 个——语义颜色按规则推出 ${semanticCount(rule)} 个、推不出 ${semanticCount(unresolved)} 个（D1）；` +
       `组件值按规则推出 ${componentCount(rule)} 个、推不出 ${componentCount(unresolved)} 个（D2，按规则推出的多数是夜间不变：彩色、按钮底、商品图与背景图上的遮罩、黑色投影）。` +
-      `其中白天取值对照表里有、按用途故意没照表取的，请单独看：语义颜色 ${overriddenSemantic.length} 条——` +
+      `其中白天取值对照表里有、故意没照表取的，请单独看：语义颜色 ${overriddenSemantic.length} 条——` +
       overriddenSemantic.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
       '，反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景；' +
       `组件值 ${overriddenComponent.length} 条——` +
       overriddenComponent.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
-      '，横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则「所有分割线换 6 号色」「标签填充色换 6 号色」取 #2D2D2D。' +
+      '，横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则「所有分割线换 6 号色」「标签填充色换 6 号色」取 #2D2D2D，' +
+      '棕字 #955931 放在变深的金底上对比度不够（1.70–1.94:1），按同文件夜间稿暂取浅金字 #CEA066、浅棕字 #DCD3B7（D2 评审修复）。' +
+      `夜间稿另有取值、按规则没照它取的 ${designOverridden.length} 条——` +
+      designOverridden.map((e) => `${e.path}（夜间稿 ${e.designOverride!.replace(' ', ' 是 ')}）`).join('、') +
+      '：对照表的规则是「所有分割线换 6 号色」，这几处夜间稿却是 #515151（订单页夜间屏里同款单元格都是），按裁定先取规则，请设计负责人定「分割线夜间是 #2D2D2D 还是 #515151」。' +
+      `同一组件里成对的「字 / 底」夜间对比度低于 3:1、列为推不出的 ${lowContrast.length} 条（底线 3:1 取 WCAG 非文字内容与大号文字的标准）：` +
+      lowContrast.map((e) => e.path).join('、') +
+      '——TOP 字样白天也低于 3:1；会员券主色要拆成面额文字与按钮文字两个组件值（D4）；字母键底跟着卡片底变深，键盘要么整套保持浅色、要么出深色键盘稿。' +
       '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D；' +
       '另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；' +
       '推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +

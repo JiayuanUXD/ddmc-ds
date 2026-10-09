@@ -6,11 +6,11 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design",
+          "darkBasis": "rule",
           "darkSpecOverride": "#CCCCCC → #515151"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 560:44862「Button/购物车」，购物车换购弹层里不可选中的加购按钮）仍是 #CCCCCC，与规则「按钮填充色不变」一致，夜间不变"
+      "$description": "按规则推出：对照表的规则「按钮填充色不变」，不可选中的灰色实心填充夜间不变；夜间稿也是这样（Figma J8ggVhfJYKHceGctw21hOo 560:44862「Button/购物车」，购物车换购弹层里不可选中的加购按钮仍是 #CCCCCC）。对照表有 #CCCCCC → #515151（中性灰一行），按用途没照它取"
     },
     "oos-stroke": {
       "$type": "color",

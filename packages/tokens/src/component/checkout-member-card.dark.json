@@ -9,18 +9,18 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）。浅金底 #FFF2DB 暂按最接近的金色浅底一行取夜间值：Figma J8ggVhfJYKHceGctw21hOo 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」 的「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D（色差 3.48）"
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）。浅金底 #FFF2DB 暂按最接近的金色浅底一行取夜间值：Figma J8ggVhfJYKHceGctw21hOo 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」 的「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D（色差 3.48）。与角条文字 checkout-member-card.badge-text 成套暂取（字暂取品牌绿，见那一条）"
     },
     "badge-text": {
       "$type": "color",
-      "$value": "#018751",
+      "$value": "{color.brand.default}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）；角条文字深绿 #018751 写在金色角条上，暂保留浅色取值"
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）。角条底暂取 #4D452D 之后，深绿字 #018751 在上面对比度只有 2.08:1；暂取品牌绿 #00B740（对照表里彩色不变的那一档绿），对比度约 3.56:1"
     },
     "bg": {
       "$type": "gradient",

@@ -12,7 +12,7 @@ import { itemSchema } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
 // 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个；
-// D2 按夜间设计稿（色板对比 7768:8135、各业务页夜间稿）又登记 15 个（含 5 个带透明度的），共 31 个
+// D2 按夜间设计稿（色板对比 7768:8135、各业务页夜间稿）又登记 15 个（含 5 个带透明度的），评审修复再登记 4 个（含 1 个带透明度的），共 35 个
 const NEW_PRIMITIVES = [
   'color.neutral.25', 'color.neutral.400', 'color.neutral.650', 'color.neutral.675', 'color.neutral.800', 'color.neutral.850', 'color.neutral.950',
   'color.green.800', 'color.green.900', 'color.red.900', 'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950',
@@ -20,6 +20,7 @@ const NEW_PRIMITIVES = [
   'color.neutral.825', 'color.neutral.825-a0', 'color.member-gold.250', 'color.rank-gold.825', 'color.rank-gold.860', 'color.rank-gold.860-a30',
   'color.rank-gold.865', 'color.rank-gold.865-a30', 'color.rank-gold.875', 'color.red.350', 'color.red.350-a8', 'color.red.450', 'color.red.600',
   'color.red.600-a8', 'color.orange.350',
+  'color.rank-gold.250', 'color.rank-gold.550', 'color.yellow.800', 'color.yellow.800-a40',
 ]
 const RULE = [
   'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.brand.pressed', 'color.member.pressed', 'color.member.subtle',
@@ -66,7 +67,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     }
   })
 
-  it('tokens.darkPalette：列出新登记的 31 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
+  it('tokens.darkPalette：列出新登记的 35 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
     const detail = item('tokens.darkPalette').detail!
     expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().sort())
     const semantic = linePaths(detail, '语义 ')
@@ -77,54 +78,72 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(detail).toContain('color.bg.card：浅色 #FFFFFF（{color.white.1000}）→ 夜间 #1F1F1F（{color.neutral.850}）')
     // 语义颜色一条都不复用已有原始色（新原始色自己的说明里会写「按原值登记、不复用」，不在这里查）
     for (const l of detail.split('\n').filter((x) => x.startsWith('语义 '))) expect(l).not.toContain('复用')
-    expect(item('tokens.darkPalette').summary).toContain('31 个')
+    expect(item('tokens.darkPalette').summary).toContain('35 个')
   })
 
-  // 组件暗黑模式 D2：组件值按对照表取的 16 个、按夜间设计稿取的 77 个也列在 tokens.darkPalette（取值来自设计稿，等设计负责人认可）；
-  // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）
-  it('tokens.darkPalette：另列按对照表取夜间值的 16 个组件值、按夜间设计稿取夜间值的 77 个组件值，各有小标题与个数', () => {
+  // 组件暗黑模式 D2：组件值按对照表取的、按夜间设计稿取的也列在 tokens.darkPalette（取值来自设计稿，等设计负责人认可）；
+  // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）。评审修复后：对照表 11、夜间设计稿 70
+  it('tokens.darkPalette：另列按对照表取夜间值的 11 个组件值、按夜间设计稿取夜间值的 70 个组件值，各有小标题与个数', () => {
     const detail = item('tokens.darkPalette').detail!
     const component = linePaths(detail, '组件值 ')
-    expect(component).toHaveLength(16 + 77)
+    expect(component).toHaveLength(11 + 70)
     expect(new Set(component).size).toBe(component.length)
-    expect(detail).toMatch(/按对照表取夜间值的设计变量（48 个，语义颜色 32、组件值 16）/)
-    expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（77 个）/)
+    expect(detail).toMatch(/按对照表取夜间值的设计变量（43 个，语义颜色 32、组件值 11）/)
+    expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（70 个）/)
     expect(detail).toContain('组件值 product-card.tag-orange-bg：浅色 #FFF8F2（{color.orange.50}）→ 夜间 #392A1C（{color.orange.900}）')
     expect(detail).toContain('组件值 coupon-card.stamp-color：浅色 #F0CB72（{color.member-gold.300}）→ 夜间 #F3DB98（{color.member-gold.250}）')
-    // 按夜间稿取、白天取值又在对照表里的（不可选中的加购按钮 #CCCCCC 夜间不变），写出被偏离的那一行
-    expect(detail).toMatch(/组件值 cart-button\.disabled-fill：[^\n]*（对照表有 #CCCCCC → #515151，按夜间稿没照它取）/)
-    expect(item('tokens.darkPalette').summary).toMatch(/77 个组件值按夜间设计稿/)
+    // 按夜间稿取、白天取值又在对照表里的（促销栏金色券的字，对比度不够，按疯抢页夜间稿取浅金字），写出被偏离的那一行
+    expect(detail).toMatch(/组件值 promo-bar\.gold-chip-text：[^\n]*（对照表有 #955931 → #955931，没照它取）/)
+    // 评审修复：按对照表取、夜间稿另有取值的（金色描边夜间稿是 #7B5A1F），写出反向证据
+    expect(detail).toMatch(/组件值 promo-bar\.gold-chip-border：[^\n]*（夜间稿 3777:76557 是 #7B5A1F，没照它取）/)
+    expect(item('tokens.darkPalette').summary).toMatch(/70 个组件值按夜间设计稿/)
+    expect(item('tokens.darkPalette').summary).toContain('#7B5A1F')
   })
 
-  // D2 起组件值按规则推出的 48 个、推不出的 35 个也列在这里；语义颜色的名单不变
-  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 83 个组件值（按规则推出 48、推不出 35），每条带推导理由', () => {
+  // D2 起组件值按规则推出的、推不出的也列在这里（评审修复后 58、39）；语义颜色的名单不变
+  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 97 个组件值（按规则推出 58、推不出 39），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(48)
-    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(35)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(58)
+    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(39)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 12 个、推不出 7 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 48 个、推不出 35 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 58 个、推不出 39 个/)
+  })
+
+  // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据——detail 里那几行写出夜间稿的节点与取值，摘要点名这个待定问题
+  it('tokens.darkDerived：夜间稿另有取值、按规则没照它取的分割线 4 条，detail 写出夜间稿的节点与取值，摘要提出「分割线夜间是 #2D2D2D 还是 #515151」', () => {
+    const i = item('tokens.darkDerived')
+    const lines = i.detail!.split('\n')
+    for (const [p, ev] of [['order-info-rows.divider', '6009:20832 是 #515151'], ['coupon-card.divider', '4755:14969 是 #515151'], ['coupon-card.member-divider', '4755:14957 是 #515151'], ['coupon-card.regular-border', '4755:15487 是 #515151']]) {
+      const line = lines.find((l) => l.includes(` ${p}：`))
+      expect(line, p).toContain(`（夜间稿 ${ev}，没照它取）`)
+    }
+    expect(lines.filter((l) => /（夜间稿 \d+:\d+ 是 #[0-9A-F]{6}，没照它取）/.test(l))).toHaveLength(4)
+    expect(i.summary).toContain('#2D2D2D 还是 #515151')
+    // 评审修复 I1：对比度不足、列为推不出的组合在摘要里点名
+    for (const p of ['coupon-card.member-accent', 'keyboard.key-text', 'promo-bar.top-tag-text']) expect(i.summary, p).toContain(p)
   })
 
   // D1 评审 M2：3 条的白天取值对照表里有，只是按用途故意没照表取——摘要单独点出来，免得设计负责人当成「表里没有」略过；
   // 「色差小于 2」只用来把浅色取值归到对照表的某一行（color.member.subtle），夜间值仍取那一行的原值，与「暗色色板不按色差复用」不矛盾
-  // D2 起组件值也有 8 条：横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则取 6 号色
-  it('tokens.darkDerived：摘要单独点出对照表里有、按用途故意没照表取的语义颜色 3 条与组件值 8 条，detail 里这 11 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+  // D2 起组件值也有：横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则取 6 号色；
+  // 评审修复后又有 3 条棕字（#955931）放在深金底上对比度不够，暂取浅字——共 13 条
+  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 3 条与组件值 13 条，detail 里这 16 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
     const i = item('tokens.darkDerived')
     expect(i.summary).toContain('语义颜色 3 条')
-    expect(i.summary).toContain('组件值 8 条')
+    expect(i.summary).toContain('组件值 13 条')
     for (const p of ['color.text.inverse', 'color.icon.inverse', 'color.border.subtle']) expect(i.summary, p).toContain(p)
     const lines = i.detail!.split('\n')
     for (const [p, row] of [['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C']]) {
       const line = lines.find((l) => l.includes(` ${p}：`))
       expect(line, p).toBeDefined()
-      expect(line, p).toContain(`对照表有 ${row}，按用途没照它取`)
+      expect(line, p).toContain(`对照表有 ${row}，没照它取`)
     }
-    expect(lines.filter((l) => l.includes('按用途没照它取'))).toHaveLength(3 + 8)
+    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(3 + 13)
     for (const p of ['home-indicator.bar-color-light', 'search-bar.divider-bg', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)
   })

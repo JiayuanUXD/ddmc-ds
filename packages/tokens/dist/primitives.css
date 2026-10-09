@@ -59,9 +59,11 @@
   --color-orange-800: #975415;
   --color-orange-900: #392A1C;
   --color-rank-gold-200: #F6EACE;
+  --color-rank-gold-250: #DCD3B7;
   --color-rank-gold-300: #E3CA9E;
   --color-rank-gold-50: #FFF9E8;
   --color-rank-gold-500: #D0A874;
+  --color-rank-gold-550: #CEA066;
   --color-rank-gold-600: #AF8049;
   --color-rank-gold-800: #955931;
   --color-rank-gold-825: #77553A;
@@ -99,6 +101,8 @@
   --color-yellow-50: #FFF9E5;
   --color-yellow-500: #FFB51C;
   --color-yellow-700: #D28C11;
+  --color-yellow-800: #8A650F;
+  --color-yellow-800-a40: rgba(138,101,15,0.4);
   --dimension-0: 0px;
   --dimension-0-5: 0.5px;
   --dimension-0-6: 0.6px;

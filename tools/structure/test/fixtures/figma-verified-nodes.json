@@ -1166,6 +1166,69 @@
       "name": "绿卡会员",
       "basis": "figma-api",
       "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "2315:25794",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Toggle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「深色模式开关」页的 INSTANCE；用在 switch.thumb-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "3758:14198",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "营销标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 FRAME；用在 product-card.rank-tag-bg 的夜间取值说明里"
+    },
+    {
+      "node": "3764:24828",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "营销标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 FRAME；用在 product-card.rank-tag-text 的夜间取值说明里"
+    },
+    {
+      "node": "3777:66965",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/营销",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 promo-bar.gold-chip-border、promo-bar.surge-border 的夜间取值说明里"
+    },
+    {
+      "node": "3777:76557",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/营销",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 color.rank-gold.550、product-card.rank-tag-bg、product-card.rank-tag-text、promo-bar.gold-chip-border、promo-bar.gold-chip-text、promo-bar.surge-bg、promo-bar.surge-border、promo-bar.surge-text 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14969",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "详细信息",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 coupon-card.divider 的夜间取值说明里"
+    },
+    {
+      "node": "4755:15039",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "coupon",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「我的优惠券列表」页的 INSTANCE；用在 color.rank-gold.250、color.yellow.800、color.yellow.800-a40、profile-header.subcard-tag-bg、profile-header.subcard-tag-color 的夜间取值说明里"
+    },
+    {
+      "node": "4953:44772",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/营销",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「疯抢」页的 INSTANCE；用在 color.rank-gold.550、promo-bar.gold-chip-border、promo-bar.gold-chip-text、promo-bar.surge-border 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8534",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 评审修复用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「Brown2」一行的夜间色块；用在 color.rank-gold.250、profile-header.subcard-tag-color 的夜间取值说明里"
     }
   ]
 }

@@ -32,7 +32,18 @@
           "darkSpecOverride": "#000000 → #FFFFFF"
         }
       },
-      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），按键文字仍是黑色；暂保留浅色取值"
+      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），按键文字仍是黑色；暂保留浅色取值。夜间对比度：字母键底用的是语义颜色 卡片底（夜间 #1F1F1F），黑字在上面只有 1.27:1，低于 3:1（功能键底 #ADB3BC 不变，9.95:1）；要么整套键盘保持浅色、字母键底改用固定白（D4），要么出深色键盘稿"
+    },
+    "key-shadow": {
+      "$type": "string",
+      "$value": "0px 1px 0px rgba(0,0,0,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：按键底部的黑色投影叠在更深的夜间底上自然变淡，夜间稿里同类投影都保持原值（Figma J8ggVhfJYKHceGctw21hOo 895:38585「Numeric Keyboard」，提单页夜间屏数字键盘的按键投影仍是 #000000 30%）。夜间不变"
     }
   }
 }

@@ -17,10 +17,10 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "rule"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5929「列表」，提单页「小计」行）上分隔线 #2D2D2D，两端遮线的内阴影换成夜间卡片底 #1F1F1F；与规则「所有分割线换 6 号色」一致，取语义颜色 描边·默认 的夜间值"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）；夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5929「列表」，提单页「小计」行）也是 #2D2D2D，两端遮线的内阴影换成夜间卡片底 #1F1F1F"
     },
     "tag-border": {
       "$type": "color",

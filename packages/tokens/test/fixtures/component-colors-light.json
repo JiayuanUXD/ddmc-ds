@@ -1,5 +1,5 @@
 {
-  "说明": "组件暗黑模式 D2 之前（提交 50ee73bf）全部颜色类组件值（color、gradient、shadow 共 195 个）的浅色解析值，取自当时的 packages/tokens/dist/tokens.json。D2 把部分浅色取值改成引用语义颜色、给其余的写夜间取值，浅色解析值一条都不许变（packages/tokens/test/dark-components.test.ts 逐条比对）。",
+  "说明": "组件暗黑模式 D2 之前（提交 50ee73bf）全部颜色类组件值（color、gradient、shadow 共 195 个，加上值里带颜色的 string 2 个：keyboard.key-shadow、switch.thumb-shadow，D2 评审修复补进来，共 197 个）的浅色解析值，取自当时的 packages/tokens/dist/tokens.json。D2 把部分浅色取值改成引用语义颜色、给其余的写夜间取值，浅色解析值一条都不许变（packages/tokens/test/dark-components.test.ts 逐条比对）。",
   "values": {
     "button.danger-gradient-bg": [
       {
@@ -188,6 +188,7 @@
     "ingredient-nutrition.switcher-bg": "#F8F8F9",
     "keyboard.bg": "rgba(209,213,219,0.9)",
     "keyboard.key-secondary-bg": "#ADB3BC",
+    "keyboard.key-shadow": "0px 1px 0px rgba(0,0,0,0.3)",
     "keyboard.key-text": "#000000",
     "location-bar.badge-text": "#3F292A",
     "location-bar.station-badge-bg": "rgba(255,255,255,0.3)",
@@ -510,6 +511,7 @@
     "stepper.cell-border": "#EBEBEB",
     "swiper.indicator-active-dot-color": "#FFFFFF",
     "swiper.indicator-dot-color": "rgba(255,255,255,0.35)",
+    "switch.thumb-shadow": "0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08)",
     "switch.track-off": "#E8E8EA",
     "tabs.vertical-inactive-bg": "#F3F3F3",
     "tag.bg-blue-subtle": "#F2FAFF",

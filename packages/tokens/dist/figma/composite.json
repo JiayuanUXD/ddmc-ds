@@ -1959,7 +1959,29 @@
           "label": "促销栏·膨胀标签底色渐变",
           "provisional": true,
           "figmaPath": "promo-bar/surge-bg",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFEFC8",
+                "position": 0
+              },
+              {
+                "color": "#FFE19E",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#4D452D",
+                "position": 0
+              },
+              {
+                "color": "#4D452D",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -3207,7 +3229,29 @@
           "label": "今日疯抢·模块顶部粉色渐隐",
           "provisional": true,
           "figmaPath": "today-frenzy/module-bg-fade",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFD8D8",
+                "position": 0.06
+              },
+              {
+                "color": "rgba(255,255,255,0)",
+                "position": 0.27
+              }
+            ],
+            "dark": [
+              {
+                "color": "#352020",
+                "position": 0.06
+              },
+              {
+                "color": "rgba(39,39,39,0)",
+                "position": 0.27
+              }
+            ]
+          }
         }
       }
     },

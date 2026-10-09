@@ -564,7 +564,11 @@
         "com.ddmc": {
           "label": "绿卡会员·角条文字色",
           "provisional": true,
-          "figmaPath": "checkout-member-card/badge-text"
+          "figmaPath": "checkout-member-card/badge-text",
+          "modes": {
+            "light": "#018751",
+            "dark": "#00B740"
+          }
         }
       }
     },
@@ -743,7 +747,7 @@
           "figmaPath": "coupon-card/divider",
           "modes": {
             "light": "#CCCCCC",
-            "dark": "#515151"
+            "dark": "#2D2D2D"
           }
         }
       }
@@ -831,7 +835,7 @@
           "figmaPath": "coupon-card/member-divider",
           "modes": {
             "light": "#FFE796",
-            "dark": "#515151"
+            "dark": "#2D2D2D"
           }
         }
       }
@@ -859,7 +863,7 @@
           "figmaPath": "coupon-card/regular-border",
           "modes": {
             "light": "#FFD6D6",
-            "dark": "#515151"
+            "dark": "#2D2D2D"
           }
         }
       }
@@ -1854,7 +1858,11 @@
         "com.ddmc": {
           "label": "菜单·分隔线",
           "provisional": true,
-          "figmaPath": "menu/divider"
+          "figmaPath": "menu/divider",
+          "modes": {
+            "light": "rgba(255, 255, 255, 0.2)",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -2107,7 +2115,7 @@
           "figmaPath": "order-info-rows/divider",
           "modes": {
             "light": "#EEEEEE",
-            "dark": "#515151"
+            "dark": "#2D2D2D"
           }
         }
       }
@@ -2670,7 +2678,11 @@
         "com.ddmc": {
           "label": "商品卡片·榜单标签文字",
           "provisional": true,
-          "figmaPath": "product-card/rank-tag-text"
+          "figmaPath": "product-card/rank-tag-text",
+          "modes": {
+            "light": "#955931",
+            "dark": "#CEA066"
+          }
         }
       }
     },
@@ -3346,7 +3358,11 @@
         "com.ddmc": {
           "label": "个人中心头部·低价爆品标签底",
           "provisional": true,
-          "figmaPath": "profile-header/subcard-tag-bg"
+          "figmaPath": "profile-header/subcard-tag-bg",
+          "modes": {
+            "light": "#FFF4CB",
+            "dark": "rgba(138,101,15,0.4)"
+          }
         }
       }
     },
@@ -3358,7 +3374,11 @@
         "com.ddmc": {
           "label": "个人中心头部·低价爆品标签文字",
           "provisional": true,
-          "figmaPath": "profile-header/subcard-tag-color"
+          "figmaPath": "profile-header/subcard-tag-color",
+          "modes": {
+            "light": "#955931",
+            "dark": "#DCD3B7"
+          }
         }
       }
     },
@@ -3488,7 +3508,11 @@
         "com.ddmc": {
           "label": "促销栏·金色券文字",
           "provisional": true,
-          "figmaPath": "promo-bar/gold-chip-text"
+          "figmaPath": "promo-bar/gold-chip-text",
+          "modes": {
+            "light": "#955931",
+            "dark": "#CEA066"
+          }
         }
       }
     },
@@ -3548,7 +3572,11 @@
         "com.ddmc": {
           "label": "促销栏·膨胀标签文字",
           "provisional": true,
-          "figmaPath": "promo-bar/surge-text"
+          "figmaPath": "promo-bar/surge-text",
+          "modes": {
+            "light": "#955931",
+            "dark": "#CEA066"
+          }
         }
       }
     },

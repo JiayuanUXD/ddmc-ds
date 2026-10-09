@@ -17,10 +17,10 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "unresolved"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5846「透明渐变」，提单页商品泳道「查看更多」左侧的阴影）仍是 #CCCCCC、图层不透明度 0.6，夜间不变"
+      "$description": "推不出：提单页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5846「透明渐变」，商品泳道「查看更多」左侧的阴影）仍是 #CCCCCC、图层不透明度 0.6，与白天相同，像是没有改——违背对照表（#CCCCCC → #515151），也没有规则支持；按对照表应是 #515151 60%，要不要这样改等设计负责人定。暂保留浅色取值"
     },
     "temperature-tag-gradient": {
       "$type": "gradient",

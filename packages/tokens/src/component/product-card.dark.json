@@ -227,18 +227,19 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：夜间商卡组件库里的复合标签位（Figma J8ggVhfJYKHceGctw21hOo 509:46057「_复合标签位」）榜单标签仍是浅色 #F6EACE，没有改。暂按最接近的金色浅底一行取：色板对比 7768:8408「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D（色差 5.07）"
+      "$description": "推不出：夜间商卡组件库里的复合标签位（Figma J8ggVhfJYKHceGctw21hOo 509:46057「_复合标签位」）榜单标签仍是浅色 #F6EACE，疯抢页的同款榜单标签（3758:14198）也只有白天稿。与标签文字成套，暂按疯抢页夜间屏的金色营销标签（3777:76557）取深金底 #4D452D（色板对比 7768:8408「gold (yyy)」Opacity 005 同值，与 #F6EACE 色差 5.07）"
     },
     "rank-tag-text": {
       "$type": "color",
-      "$value": "{color.rank-gold.800}",
+      "$value": "{color.rank-gold.550}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#955931 → #955931"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+      "$description": "推不出：榜单标签没有夜间稿（见 product-card.rank-tag-bg）。底暂取 #4D452D 之后，对照表的「#955931 → #955931 彩色不变」在上面对比度只有 1.70:1；按疯抢页夜间屏的金色营销标签（Figma J8ggVhfJYKHceGctw21hOo 3777:76557「标签/营销」）暂取浅金字 #CEA066，对比度约 4.01:1。疯抢页另有白底榜单标签的夜间稿（3764:24828：底换成卡片底 #1F1F1F，描边 #E3CA9E 与字 #AF8049 不变），照它把底换成 #1F1F1F、字 #955931 不变只有 2.94:1，没采用"
     },
     "tag-blue-text": {
       "$type": "color",

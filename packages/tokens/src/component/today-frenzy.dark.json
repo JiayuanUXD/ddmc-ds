@@ -24,11 +24,11 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "#FFD8D8",
+          "color": "{color.red.950}",
           "position": 0.06
         },
         {
-          "color": "rgba(255,255,255,0)",
+          "color": "{color.neutral.825-a0}",
           "position": 0.27
         }
       ],
@@ -38,7 +38,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：首页夜间稿的今日疯抢模块（Figma J8ggVhfJYKHceGctw21hOo 1119:29568「今日疯抢」）仍是白底加粉色渐隐，没有改。底色已改引用卡片底（module-bg-base），粉色渐隐 #FFD8D8 叠在夜间卡片底上要不要保留等设计负责人定；暂保留浅色取值"
+      "$description": "推不出：首页夜间稿的今日疯抢模块（Figma J8ggVhfJYKHceGctw21hOo 1119:29568「今日疯抢」）仍是白底加粉色渐隐，没有改。模块底已改引用卡片底（夜间 #1F1F1F），渐隐若保留浅粉会在深底上留一条粉带；与模块底成套，粉色 #FFD8D8 暂按用途取对照表红色浅底一行的夜间值 #352020（#FFD8D8 与 #FFF5F5 色差 10.96、与红色描边 #FFC1C2 6.87），渐隐终点取透明（#272727 透明度 0；CSS 渐变按预乘透明度插值，终点的颜色不影响效果）"
     },
     "original-price-text": {
       "$type": "color",

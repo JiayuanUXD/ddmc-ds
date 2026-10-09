@@ -2,14 +2,15 @@
   "order-info-rows": {
     "divider": {
       "$type": "color",
-      "$value": "{color.neutral.675}",
+      "$value": "{color.border.default}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "rule",
+          "darkDesignOverride": "6009:20832 #515151"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单详情「预约时间」行）下边线是 #515151。注意与规则「所有分割线换 6 号色 #2D2D2D」不一致：夜间稿特意把这条线从浅灰改成了 #515151，按夜间稿取，列入报告疑虑"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）；白天 #EEEEEE 与对照表「分割线」#EDEDED 色差 0.21，那一行也是 #2D2D2D。反向证据：订单详情夜间稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单页夜间屏里同款单元格都是）这条线是 #515151，与规则不一致；按裁定 2 先取规则，交设计负责人定「分割线夜间是 #2D2D2D 还是 #515151」"
     },
     "value-text": {
       "$type": "color",

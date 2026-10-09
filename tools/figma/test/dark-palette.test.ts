@@ -51,13 +51,13 @@ describe('暗色原始色补齐的色差（暗黑模式 D1）', () => {
 
   // D2 又按夜间设计稿登记了 10 个不透明的暗色原始色（另有 5 个带透明度的，不在这里比色差）；它们插进来之后，D1 的 neutral.800、blue.950、
   // rank-gold.850 的最近原始色变了，说明随之更新，neutral.800 与新的 neutral.825 色差 1.90，也进了「小于合并阈值、按原值登记」的名单
-  it('暗黑模式登记的 26 个不透明原始色（D1 16 个、D2 10 个）：说明写与最近原始色的色差，按 ΔE2000 复算一致；色差小于合并阈值的 8 个，说明写明按原值登记、为什么不复用', () => {
+  it('暗黑模式登记的 29 个不透明原始色（D1 16 个、D2 13 个）：说明写与最近原始色的色差，按 ΔE2000 复算一致；色差小于合并阈值的 8 个，说明写明按原值登记、为什么不复用', () => {
     const added = primitives.filter((t) => (t.description ?? '').includes(FIGMA_KEY))
     expect(added.map((t) => t.path).sort()).toEqual([
       'color.blue.900', 'color.blue.950', 'color.green.800', 'color.green.900', 'color.member-gold.250', 'color.neutral.25', 'color.neutral.400',
       'color.neutral.650', 'color.neutral.675', 'color.neutral.800', 'color.neutral.825', 'color.neutral.850', 'color.neutral.950', 'color.orange.350',
-      'color.orange.800', 'color.orange.900', 'color.rank-gold.825', 'color.rank-gold.850', 'color.rank-gold.860', 'color.rank-gold.865',
-      'color.rank-gold.875', 'color.red.350', 'color.red.450', 'color.red.600', 'color.red.900', 'color.red.950',
+      'color.orange.800', 'color.orange.900', 'color.rank-gold.250', 'color.rank-gold.550', 'color.rank-gold.825', 'color.rank-gold.850', 'color.rank-gold.860',
+      'color.rank-gold.865', 'color.rank-gold.875', 'color.red.350', 'color.red.450', 'color.red.600', 'color.red.900', 'color.red.950', 'color.yellow.800',
     ])
     const belowMerge: string[] = []
     for (const t of added) {

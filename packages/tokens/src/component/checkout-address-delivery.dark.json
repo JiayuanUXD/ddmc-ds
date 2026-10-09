@@ -6,10 +6,10 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "design"
+          "darkBasis": "rule"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5813「Frame 42504」，提单页「配送备注」行）上边线 #2D2D2D，与规则「所有分割线在暗黑模式下都替换为6号色」一致，取语义颜色 描边·默认 的夜间值"
+      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）；夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5813「Frame 42504」，提单页「配送备注」行的上边线）也是 #2D2D2D"
     },
     "tab-shadow": {
       "$type": "shadow",
