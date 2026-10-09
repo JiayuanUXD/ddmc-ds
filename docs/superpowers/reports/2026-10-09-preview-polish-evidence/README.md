@@ -52,3 +52,36 @@
 
 没有新增或改动设计变量（只用了已有的 `--space-16`、`--radius-8`、`--radius-12`、`docs.color.stage`），所以没有跑 `pnpm tokens:build`，`packages/tokens/dist` 不变；
 各包的截图基准图没有变化。
+
+## 决定与取舍
+
+- **设备框圆角两个主题都保留 `--radius-12`**：组件示例的内容离画布四角有空白，浅色下圆角看不出、也无害；骨架示例与页面预览铺满设备框，页面底灰在四角被裁成圆角，
+  浅色下看得出，仍读成一块手机屏幕（`screenshots/supplement/`）；深色下浅色画布可见，有圆角比直角柔和（试过直角，更生硬）。没有分主题做，免得为一个圆角登记分主题的变量。
+- **页面预览受影响**：`/pages/:id` 用的是同一个 `.docs-preview-device`，一并没有描边；舞台 `.docs-page-frame` 自己的外框不变。
+- **总览缩略图**：原来缩略图本身带 1px 边框与 `--radius-8`（另一道描边），去掉了；裁出来的组件外面包一块无描边的浅色画布（留白 `--space-16`、圆角 `--radius-8`），
+  浅色下与舞台同色，深色下组件不会带着白色直角边贴在深色舞台上。留白与圆角是代为决定的取值，用的都是已有阶梯变量。
+- 新增 devDependency `sharp@^0.35.4`（与 `apps/export` 同版本，锁文件只多 importer 一条），只在构建期的缩略图插件里用，不进产物。
+
+## 断言的增删改
+
+改（按新要求把旧值换成新值，没有放宽）：
+
+1. `component-page.test.tsx`「浅色外壳里…设备框在舞台里带 1px 边框」→「…设备框没有描边」：`borderTopWidth` `'1px'` → `'0px'`。
+2. `component-page.test.tsx`「iframe 保持设备整宽…设备框带 1px 边框与 --radius-12 圆角」：边框 `1` → `0`；「外宽 = 设备宽度加两侧边框」→「外宽 = 设备宽度」；圆角、overflow 两条不变。
+3. `surface-layers.test.tsx`（浅色、深色各一）：`borderTopWidth === '1px'` → 四条边都是 `'0px'`。
+4. `pages-overview.test.tsx`（浅色、深色各一）：设备框 `borderTopWidth` `'1px'` → `'0px'`。
+5. `components-overview.test.tsx` 主题用例（浅色、深色各一）：原来断言缩略图 img 白底、1px 边框、`--radius-8` 圆角；改为缩略图外有一块浅色画布（在缩略框里）、画布白底、
+   画布圆角 `--radius-8`、画布与 img 四条边都是 `0px`；「缩略框是舞台色」不变。
+6. `plugin-watch-files.test.ts` 缩略图那条：登记的依赖文件除示例文件、基准图外还要有 `packages/tokens/dist/tokens.json`（加强）。
+
+删（对应的东西不存在了）：
+
+- `surface-layers.test.tsx` 的「边框与分隔线同色」（`borderTopColor`）与 `backgroundClip === 'padding-box'`，两个主题各两条；
+- `components-overview.test.tsx` 主题用例里 img 的 `backgroundClip === 'padding-box'`（img 白底挪到画布上，见上面第 5 条）。
+
+增：
+
+- `components-overview.test.tsx`「组件总览：缩略图里组件居中」：Button、SoulRecipe、Menu、Sheet、PrimaryTemplate 各一条（内容中心与缩略区中心差 ≤ 2px，内容没被任何一层裁切容器裁掉）；
+  「Button、Menu 缩放为 1，Sheet、PrimaryTemplate 缩放 < 1」一条；「每张卡片都居中、不被裁」一条。内容包围盒由测试自己从截图量（画进 canvas，与 `--docs-color-stage` 不同的像素），不读插件的数据。
+- `shell-data.test.ts`「缩略图里组件内容的包围盒」4 条：画布色来自 `docs.color.stage`；两块内容合成一个包围盒；透明像素算背景、全画布色退回整张图；95 个契约的包围盒都在原图内，
+  Button 只占一小段，Sheet、Dialog、PrimaryTemplate 占满宽度。
