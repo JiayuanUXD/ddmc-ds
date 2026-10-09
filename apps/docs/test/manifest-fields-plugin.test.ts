@@ -5,7 +5,7 @@
 //   再请求拿到新内容。F6 第一版漏了这一步（评审在 Vite 8.3.0 上实测：没有 change 事件，一直是旧内容）。
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -69,6 +69,10 @@ describe('开发服务器：重新生成清单后拿到新内容', () => {
         const id = `/@fs${manifestFile}${MANIFEST_FIELDS_QUERY}`
         const load = async () => ((await server.ssrLoadModule(id)) as { default: { label: string }[] }).default[0]!.label
         expect(await load()).toBe('旧名字')
+        // 先等文件真的进了监听列表再改它：load 里 addWatchFile 登记后，监听器开始盯这个文件是异步的；机器忙时（整套测试并行）
+        // 若在监听生效前就写文件，这次改动不会产生 change 事件，下面的轮询就永远等不到新内容——那是测试自己的竞态，不是插件的问题
+        const isWatched = () => (server.watcher.getWatched()[dirname(manifestFile)] ?? []).includes(basename(manifestFile))
+        await expect.poll(isWatched, { timeout: 5000, interval: 50 }).toBe(true)
         writeFileSync(manifestFile, JSON.stringify([fullEntry('新名字')]))
         await expect.poll(load, { timeout: 5000, interval: 100 }).toBe('新名字')
       } finally {
