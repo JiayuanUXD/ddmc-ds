@@ -181,24 +181,34 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
           `产物里应该有 chunk 含 ${PAGES_GLOB_KEY}（data/content.ts 的 glob 键，页面预览需要），否则上面的否定断言是空转`,
         ).toBe(true)
 
-        // 组件总览缩略图（任务 7 修复轮 1，评审 I1）：基准图是按需的总览页用 ?url&no-inline 引入的独立文件。
+        // 组件总览缩略图（任务 7 修复轮 1，评审 I1）：缩略图是按需的总览页用 ?url&no-inline 引入的独立文件。
         // (1) 不进首屏；(2) 不能被 Vite 内联成 base64 塞进 chunk——默认 4 KB 以下的图会被内联，曾让总览页 chunk 涨到
-        // 366 kB，其中约 240 KB 是没有任何卡片显示的内联图；(3) 基准图确实作为独立文件进了产物。
-        // 按基准图路径的后缀找 chunk（thumbnailPaths 与 glob 的键里都有），不按 chunk 文件名找：文件名是 Rollup 按模块起的。
+        // 366 kB，其中约 240 KB 是没有任何卡片显示的内联图；(3) 缩略图确实作为独立文件进了产物。
+        // 设计负责人 2026-10-09 第二次调整起，缩略图不再是各包的截图基准图，而是 pnpm docs:thumbnails 生成、提交在 src/thumbnails/ 的透明缩略图
+        // （每个契约一张 <契约名>.webp，无损 WebP，见 data/thumbnails.ts；内联检查因此也查 data:image/webp）：按它的 glob 键 '../thumbnails/' 找 chunk（不按 chunk 文件名找：文件名是 Rollup 按模块起的），
+        // 每个契约的缩略图都要作为带哈希的独立文件进产物；截图基准图不再进产物（原来 glob 了全部 265 张，约 3.7 MB，只有 95 张被卡片引用）。
+        // 原来的宽断言（首屏入口里没有基准图后缀）保留，它没有正向对照了。
         const BASELINE_SUFFIX = '-chromium-darwin.png'
         expect(entryContent, '首屏入口不应该包含缩略图基准图的路径——总览页按需加载').not.toContain(BASELINE_SUFFIX)
-        const baselineChunks = allJsFiles.filter((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(BASELINE_SUFFIX))
-        expect(baselineChunks.length, `产物里应该有 chunk 含 ${BASELINE_SUFFIX}（总览页），否则下面的否定断言是空转`).toBeGreaterThan(0)
-        for (const f of baselineChunks) {
-          expect(
-            readFileSync(join(distDir, 'assets', f), 'utf8'),
-            `${f} 里不应该有内联的 PNG（data:image/png）——缩略图要用 ?url&no-inline 引入，见 data/thumbnails.ts`,
-          ).not.toContain('data:image/png')
+        const THUMBNAIL_GLOB_KEY = '../thumbnails/'
+        expect(entryContent, `首屏入口不应该包含缩略图（glob 键 ${THUMBNAIL_GLOB_KEY}）——总览页按需加载`).not.toContain(THUMBNAIL_GLOB_KEY)
+        const thumbnailChunks = allJsFiles.filter((f) => readFileSync(join(distDir, 'assets', f), 'utf8').includes(THUMBNAIL_GLOB_KEY))
+        expect(thumbnailChunks.length, `产物里应该有 chunk 含 ${THUMBNAIL_GLOB_KEY}（总览页），否则上下两条否定断言是空转`).toBeGreaterThan(0)
+        for (const f of thumbnailChunks) {
+          const text = readFileSync(join(distDir, 'assets', f), 'utf8')
+          expect(text, `${f} 里不应该有内联的 PNG（data:image/png）——缩略图要用 ?url&no-inline 引入，见 data/thumbnails.ts`).not.toContain('data:image/png')
+          expect(text, `${f} 里不应该有内联的 WebP（data:image/webp）——缩略图要用 ?url&no-inline 引入，见 data/thumbnails.ts`).not.toContain('data:image/webp')
         }
-        expect(
-          readdirSync(join(distDir, 'assets')).some((f) => /-chromium-darwin-.+\.png$/.test(f)),
-          '基准图应该作为带哈希的独立文件进产物',
-        ).toBe(true)
+        // 按内容核对（不按文件名）：内容完全相同的两张（AddToCartBar 与 BottomActionBar）Vite 只输出一个文件
+        const assetFiles = readdirSync(join(distDir, 'assets'))
+        const emitted = new Set(assetFiles.filter((f) => f.endsWith('.webp')).map((f) => readFileSync(join(distDir, 'assets', f)).toString('base64')))
+        const thumbnailNames = Object.keys(JSON.parse(readFileSync(join(APP_ROOT, 'src/thumbnails/manifest.json'), 'utf8')) as Record<string, unknown>)
+        expect(thumbnailNames.length, '前提：缩略图清单不是空的').toBeGreaterThan(0)
+        for (const name of thumbnailNames) {
+          const source = readFileSync(join(APP_ROOT, 'src/thumbnails', `${name}.webp`)).toString('base64')
+          expect(emitted.has(source), `${name} 的缩略图应该作为带哈希的独立文件进产物`).toBe(true)
+        }
+        expect(assetFiles.filter((f) => /-chromium-darwin-.+\.png$/.test(f)), '各包的截图基准图不应该再进产物').toEqual([])
 
         // HeroUI 外壳（任务 11，方案 §9）：按需加载的新模块都不应该出现在首屏入口里。判断依据是这些模块的字符串内容，
         // 压缩不会改写它们（对象键、函数名会被压缩，所以不用它们）：

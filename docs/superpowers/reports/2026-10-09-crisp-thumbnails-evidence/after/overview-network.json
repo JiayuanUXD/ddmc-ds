@@ -1,0 +1,589 @@
+{
+  "cards": 95,
+  "requestCount": 96,
+  "imageCount": 94,
+  "imageBytes": 2302006,
+  "scriptCount": 2,
+  "scriptBytes": 15073,
+  "other": [],
+  "scripts": [
+    {
+      "url": "/assets/DocsHeading-DKI16sBM.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1412
+    },
+    {
+      "url": "/assets/ComponentsOverview-BaqFFtuA.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 13661
+    }
+  ],
+  "images": [
+    {
+      "url": "/assets/Button-DWmKBuAS.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 5890
+    },
+    {
+      "url": "/assets/Sheet-_TTDmfIQ.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3116
+    },
+    {
+      "url": "/assets/Tag-dxzkq1XC.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 4474
+    },
+    {
+      "url": "/assets/NavBar-CGKVj1oQ.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3446
+    },
+    {
+      "url": "/assets/TitleTag-Bcffhxiw.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 15114
+    },
+    {
+      "url": "/assets/Stepper-CusxFqty.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 754
+    },
+    {
+      "url": "/assets/Dialog-cv_mIbap.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3420
+    },
+    {
+      "url": "/assets/Menu-Cs1xbbY3.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 6470
+    },
+    {
+      "url": "/assets/Squircle-CEQzUuZU.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 826
+    },
+    {
+      "url": "/assets/TabBar-Bj6EECHo.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 7730
+    },
+    {
+      "url": "/assets/LocationBar-Byw8oWRU.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 10230
+    },
+    {
+      "url": "/assets/TextArea-Bx2NrDl0.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 4606
+    },
+    {
+      "url": "/assets/SegmentedFilter-D1V8Qpt5.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3428
+    },
+    {
+      "url": "/assets/FrenzyPriceTag-BNFy8qWY.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 11366
+    },
+    {
+      "url": "/assets/CartButton-DB9Zfs0P.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1208
+    },
+    {
+      "url": "/assets/HomeIndicator-CEQJQ_JR.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 202
+    },
+    {
+      "url": "/assets/Badge-BEZ-osVc.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 792
+    },
+    {
+      "url": "/assets/QuantityControl-B5gU9dQr.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3218
+    },
+    {
+      "url": "/assets/PriceTextTag-BTQhKouV.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 8014
+    },
+    {
+      "url": "/assets/Keyboard-aRKQCD_j.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 38508
+    },
+    {
+      "url": "/assets/Switch-CkZitTBy.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2768
+    },
+    {
+      "url": "/assets/Pressable-B4a8tzGr.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 638
+    },
+    {
+      "url": "/assets/Cell-uDr-R1N3.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 5884
+    },
+    {
+      "url": "/assets/Swiper-_kAmWhU5.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 6310
+    },
+    {
+      "url": "/assets/Toast-CpJ1M5P0.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2014
+    },
+    {
+      "url": "/assets/ProductImageTag-DALI_n2f.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 6998
+    },
+    {
+      "url": "/assets/Input-CuS9j2yq.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2264
+    },
+    {
+      "url": "/assets/NoticeBar-BzOgUJ9f.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 5022
+    },
+    {
+      "url": "/assets/Icon-DhoJO_nE.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3396
+    },
+    {
+      "url": "/assets/ImageViewer-wIPJfYr_.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2692
+    },
+    {
+      "url": "/assets/InfiniteScroll-UEhyQmuE.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1096
+    },
+    {
+      "url": "/assets/Tabs-DBSg6MmX.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1954
+    },
+    {
+      "url": "/assets/SelectButton-CrlgYGnT.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2394
+    },
+    {
+      "url": "/assets/Notification-CBCskjpF.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3694
+    },
+    {
+      "url": "/assets/StatusBar-Dh9oRwsL.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3554
+    },
+    {
+      "url": "/assets/DingdongFeatures-DNIQsAlY.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 37272
+    },
+    {
+      "url": "/assets/DividerTitle-Nu-e6dbe.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2388
+    },
+    {
+      "url": "/assets/MemberBadge-BLgUIoqf.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3280
+    },
+    {
+      "url": "/assets/Price-dIySXVjX.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3166
+    },
+    {
+      "url": "/assets/ModuleTitle-_c623ZC5.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2396
+    },
+    {
+      "url": "/assets/AddToCartBar-B4IXChj6.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 21926
+    },
+    {
+      "url": "/assets/IconGrid-Vfv8XvDs.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 20370
+    },
+    {
+      "url": "/assets/TodayFrenzy-DZ2rNzFN.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 54012
+    },
+    {
+      "url": "/assets/IngredientBadge-Dx7mHK5q.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 4682
+    },
+    {
+      "url": "/assets/ProductCard-BPkYNarK.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 22872
+    },
+    {
+      "url": "/assets/ProductInfoList-DXA2AP5r.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 37802
+    },
+    {
+      "url": "/assets/SearchBar-BTtQ2SaX.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 15622
+    },
+    {
+      "url": "/assets/MindBelt-DvuOdB3p.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 24708
+    },
+    {
+      "url": "/assets/CouponCard-BrY4jsVI.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 26226
+    },
+    {
+      "url": "/assets/Faq-7Zy3ou0N.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 23624
+    },
+    {
+      "url": "/assets/PromoBar-B3ot6KgM.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 25468
+    },
+    {
+      "url": "/assets/OrderRewardEntry-B3H51QSt.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 14660
+    },
+    {
+      "url": "/assets/ProfileOrderBelt-OZA7Sj48.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 16930
+    },
+    {
+      "url": "/assets/OrderItem-Cjd3nfmB.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 31874
+    },
+    {
+      "url": "/assets/OrderActionBar-Cu9hGvcl.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 41958
+    },
+    {
+      "url": "/assets/OrderInfoRows-C6tyiLMm.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 14396
+    },
+    {
+      "url": "/assets/OrderStatusHeader-Bq2AlAuY.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2604
+    },
+    {
+      "url": "/assets/CategoryHeader-Dhvn5fbM.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 102644
+    },
+    {
+      "url": "/assets/CategoryView-BQGqQNIX.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 46468
+    },
+    {
+      "url": "/assets/ServiceBar-BaZ1JSuO.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 20828
+    },
+    {
+      "url": "/assets/ProfileServiceGrid-DeN82zue.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 17456
+    },
+    {
+      "url": "/assets/CartSettleBar-Ck-NJL2D.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 15780
+    },
+    {
+      "url": "/assets/CartItemGroup-XlZ1w2AD.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 52332
+    },
+    {
+      "url": "/assets/CartHeader-Cj5slu7k.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 14302
+    },
+    {
+      "url": "/assets/ProfileHeader-D2kaY3vF.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 201430
+    },
+    {
+      "url": "/assets/ProfileAdRow-Cqst73Sn.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 10670
+    },
+    {
+      "url": "/assets/AdSlot-CoKmst89.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2872
+    },
+    {
+      "url": "/assets/SoulRecipe-PDKgiExc.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 32672
+    },
+    {
+      "url": "/assets/IngredientNutrition-DaUCB1Km.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 63446
+    },
+    {
+      "url": "/assets/ReviewArea-xuGqsZCd.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 82884
+    },
+    {
+      "url": "/assets/QualityTraceability-B__uAyQ6.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 51722
+    },
+    {
+      "url": "/assets/ProfileBenefitBar-DVZk0Lnv.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 6880
+    },
+    {
+      "url": "/assets/ProductSummary-BUaVLdZk.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 104196
+    },
+    {
+      "url": "/assets/HomeFeatures-DDVfdJ4D.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 41512
+    },
+    {
+      "url": "/assets/ProductGallery-B2dVM6qG.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 274640
+    },
+    {
+      "url": "/assets/HomeHeader-CH0cZe-H.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 26940
+    },
+    {
+      "url": "/assets/HomeBanner-DVSiHojy.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3128
+    },
+    {
+      "url": "/assets/HomeTodayFrenzy-Cca77_1J.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 54138
+    },
+    {
+      "url": "/assets/HomeIconGrid-0IIGnEiM.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 18514
+    },
+    {
+      "url": "/assets/ProductWaterfall-D7c6SyZs.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 38358
+    },
+    {
+      "url": "/assets/CheckoutPriceDetail-D2C7A7EK.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 41908
+    },
+    {
+      "url": "/assets/CheckoutMemberCard-BA8yrA2n.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 48500
+    },
+    {
+      "url": "/assets/CheckoutAddressDelivery-lx44-Kt7.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 30552
+    },
+    {
+      "url": "/assets/OrderItemCorridor-CbnI7ykp.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 12760
+    },
+    {
+      "url": "/assets/CheckoutPayBar-Cs1yiL9F.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 13008
+    },
+    {
+      "url": "/assets/RichTextDetail-CoDtNx69.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 12584
+    },
+    {
+      "url": "/assets/OrderRiderPanel-CSpCBdu0.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 17224
+    },
+    {
+      "url": "/assets/PromoActivities-CiNjFx_k.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 23036
+    },
+    {
+      "url": "/assets/PageNotice-D4A4L-iJ.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 6552
+    },
+    {
+      "url": "/assets/CouponList-BETTeQO1.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 39250
+    },
+    {
+      "url": "/assets/PriceEstimate-CmNLbh7Y.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 14544
+    },
+    {
+      "url": "/assets/SheetTemplate-Ib1QXVGV.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2734
+    },
+    {
+      "url": "/assets/SecondaryTemplate-Ci5P3Noo.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 113908
+    },
+    {
+      "url": "/assets/PrimaryTemplate-CzD4vehY.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 9908
+    }
+  ]
+}

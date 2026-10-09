@@ -1,0 +1,477 @@
+{
+  "AdSlot": {
+    "width": 372,
+    "height": 75,
+    "fillsScreen": false
+  },
+  "AddToCartBar": {
+    "width": 390,
+    "height": 55,
+    "fillsScreen": false
+  },
+  "Badge": {
+    "width": 16,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "BottomActionBar": {
+    "width": 390,
+    "height": 55,
+    "fillsScreen": false
+  },
+  "Button": {
+    "width": 52,
+    "height": 30,
+    "fillsScreen": false
+  },
+  "CartButton": {
+    "width": 26,
+    "height": 26,
+    "fillsScreen": false
+  },
+  "CartHeader": {
+    "width": 390,
+    "height": 66,
+    "fillsScreen": false
+  },
+  "CartItemGroup": {
+    "width": 372,
+    "height": 233,
+    "fillsScreen": false
+  },
+  "CartSettleBar": {
+    "width": 390,
+    "height": 63,
+    "fillsScreen": false
+  },
+  "CategoryHeader": {
+    "width": 390,
+    "height": 180,
+    "fillsScreen": false
+  },
+  "CategoryView": {
+    "width": 390,
+    "height": 322,
+    "fillsScreen": false
+  },
+  "Cell": {
+    "width": 390,
+    "height": 102,
+    "fillsScreen": false
+  },
+  "CheckoutAddressDelivery": {
+    "width": 372,
+    "height": 182,
+    "fillsScreen": false
+  },
+  "CheckoutMemberCard": {
+    "width": 372,
+    "height": 76,
+    "fillsScreen": false
+  },
+  "CheckoutPayBar": {
+    "width": 390,
+    "height": 54,
+    "fillsScreen": false
+  },
+  "CheckoutPriceDetail": {
+    "width": 376,
+    "height": 307,
+    "fillsScreen": false
+  },
+  "CouponCard": {
+    "width": 372,
+    "height": 111,
+    "fillsScreen": false
+  },
+  "CouponList": {
+    "width": 372,
+    "height": 123,
+    "fillsScreen": false
+  },
+  "Dialog": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "DingdongFeatures": {
+    "width": 390,
+    "height": 142,
+    "fillsScreen": false
+  },
+  "DividerTitle": {
+    "width": 390,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "Faq": {
+    "width": 372,
+    "height": 169,
+    "fillsScreen": false
+  },
+  "FrenzyPriceTag": {
+    "width": 241,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "HomeBanner": {
+    "width": 372,
+    "height": 112,
+    "fillsScreen": false
+  },
+  "HomeFeatures": {
+    "width": 381,
+    "height": 118,
+    "fillsScreen": false
+  },
+  "HomeHeader": {
+    "width": 390,
+    "height": 133,
+    "fillsScreen": false
+  },
+  "HomeIconGrid": {
+    "width": 390,
+    "height": 82,
+    "fillsScreen": false
+  },
+  "HomeIndicator": {
+    "width": 390,
+    "height": 34,
+    "fillsScreen": false
+  },
+  "HomeTodayFrenzy": {
+    "width": 372,
+    "height": 150,
+    "fillsScreen": false
+  },
+  "Icon": {
+    "width": 183,
+    "height": 20,
+    "fillsScreen": false
+  },
+  "IconGrid": {
+    "width": 390,
+    "height": 189,
+    "fillsScreen": false
+  },
+  "ImageViewer": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "InfiniteScroll": {
+    "width": 47,
+    "height": 13,
+    "fillsScreen": false
+  },
+  "IngredientBadge": {
+    "width": 82,
+    "height": 18,
+    "fillsScreen": false
+  },
+  "IngredientNutrition": {
+    "width": 372,
+    "height": 322,
+    "fillsScreen": false
+  },
+  "Input": {
+    "width": 390,
+    "height": 34,
+    "fillsScreen": false
+  },
+  "Keyboard": {
+    "width": 390,
+    "height": 291,
+    "fillsScreen": false
+  },
+  "LocationBar": {
+    "width": 390,
+    "height": 42,
+    "fillsScreen": false
+  },
+  "MemberBadge": {
+    "width": 34,
+    "height": 13,
+    "fillsScreen": false
+  },
+  "Menu": {
+    "width": 130,
+    "height": 128,
+    "fillsScreen": false
+  },
+  "MindBelt": {
+    "width": 372,
+    "height": 52,
+    "fillsScreen": false
+  },
+  "ModuleTitle": {
+    "width": 60,
+    "height": 15,
+    "fillsScreen": false
+  },
+  "NavBar": {
+    "width": 390,
+    "height": 42,
+    "fillsScreen": false
+  },
+  "NoticeBar": {
+    "width": 390,
+    "height": 40,
+    "fillsScreen": false
+  },
+  "Notification": {
+    "width": 390,
+    "height": 48,
+    "fillsScreen": false
+  },
+  "OrderActionBar": {
+    "width": 372,
+    "height": 177,
+    "fillsScreen": false
+  },
+  "OrderInfoRows": {
+    "width": 372,
+    "height": 108,
+    "fillsScreen": false
+  },
+  "OrderItem": {
+    "width": 372,
+    "height": 701,
+    "fillsScreen": false
+  },
+  "OrderItemCorridor": {
+    "width": 372,
+    "height": 106,
+    "fillsScreen": false
+  },
+  "OrderRewardEntry": {
+    "width": 372,
+    "height": 45,
+    "fillsScreen": false
+  },
+  "OrderRiderPanel": {
+    "width": 372,
+    "height": 59,
+    "fillsScreen": false
+  },
+  "OrderStatusHeader": {
+    "width": 372,
+    "height": 24,
+    "fillsScreen": false
+  },
+  "PageNotice": {
+    "width": 372,
+    "height": 34,
+    "fillsScreen": false
+  },
+  "Pressable": {
+    "width": 23,
+    "height": 20,
+    "fillsScreen": false
+  },
+  "Price": {
+    "width": 85,
+    "height": 23,
+    "fillsScreen": false
+  },
+  "PriceEstimate": {
+    "width": 372,
+    "height": 123,
+    "fillsScreen": false
+  },
+  "PriceTextTag": {
+    "width": 227,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "PrimaryTemplate": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "ProductCard": {
+    "width": 182,
+    "height": 285,
+    "fillsScreen": false
+  },
+  "ProductGallery": {
+    "width": 390,
+    "height": 390,
+    "fillsScreen": false
+  },
+  "ProductImageTag": {
+    "width": 242,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "ProductInfoList": {
+    "width": 390,
+    "height": 250,
+    "fillsScreen": false
+  },
+  "ProductSummary": {
+    "width": 372,
+    "height": 345,
+    "fillsScreen": false
+  },
+  "ProductWaterfall": {
+    "width": 372,
+    "height": 289,
+    "fillsScreen": false
+  },
+  "ProfileAdRow": {
+    "width": 372,
+    "height": 84,
+    "fillsScreen": false
+  },
+  "ProfileBenefitBar": {
+    "width": 372,
+    "height": 72,
+    "fillsScreen": false
+  },
+  "ProfileHeader": {
+    "width": 390,
+    "height": 316,
+    "fillsScreen": false
+  },
+  "ProfileOrderBelt": {
+    "width": 372,
+    "height": 127,
+    "fillsScreen": false
+  },
+  "ProfileServiceGrid": {
+    "width": 372,
+    "height": 148,
+    "fillsScreen": false
+  },
+  "PromoActivities": {
+    "width": 371,
+    "height": 149,
+    "fillsScreen": false
+  },
+  "PromoBar": {
+    "width": 372,
+    "height": 126,
+    "fillsScreen": false
+  },
+  "QualityTraceability": {
+    "width": 372,
+    "height": 84,
+    "fillsScreen": false
+  },
+  "QuantityControl": {
+    "width": 69,
+    "height": 22,
+    "fillsScreen": false
+  },
+  "ReviewArea": {
+    "width": 372,
+    "height": 344,
+    "fillsScreen": false
+  },
+  "RichTextDetail": {
+    "width": 390,
+    "height": 838,
+    "fillsScreen": false
+  },
+  "SearchBar": {
+    "width": 390,
+    "height": 48,
+    "fillsScreen": false
+  },
+  "SecondaryTemplate": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "SegmentedFilter": {
+    "width": 390,
+    "height": 43,
+    "fillsScreen": false
+  },
+  "SelectButton": {
+    "width": 69,
+    "height": 90,
+    "fillsScreen": false
+  },
+  "ServiceBar": {
+    "width": 372,
+    "height": 126,
+    "fillsScreen": false
+  },
+  "Sheet": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "SheetTemplate": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "SoulRecipe": {
+    "width": 372,
+    "height": 390,
+    "fillsScreen": false
+  },
+  "Squircle": {
+    "width": 72,
+    "height": 72,
+    "fillsScreen": false
+  },
+  "StatusBar": {
+    "width": 390,
+    "height": 59,
+    "fillsScreen": false
+  },
+  "Stepper": {
+    "width": 82,
+    "height": 26,
+    "fillsScreen": false
+  },
+  "Swiper": {
+    "width": 390,
+    "height": 280,
+    "fillsScreen": false
+  },
+  "Switch": {
+    "width": 68,
+    "height": 32,
+    "fillsScreen": false
+  },
+  "TabBar": {
+    "width": 390,
+    "height": 79,
+    "fillsScreen": false
+  },
+  "Tabs": {
+    "width": 390,
+    "height": 43,
+    "fillsScreen": false
+  },
+  "Tag": {
+    "width": 186,
+    "height": 24,
+    "fillsScreen": false
+  },
+  "TextArea": {
+    "width": 390,
+    "height": 80,
+    "fillsScreen": false
+  },
+  "TitleTag": {
+    "width": 268,
+    "height": 13,
+    "fillsScreen": false
+  },
+  "Toast": {
+    "width": 104,
+    "height": 54,
+    "fillsScreen": false
+  },
+  "TodayFrenzy": {
+    "width": 390,
+    "height": 174,
+    "fillsScreen": false
+  }
+}

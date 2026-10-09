@@ -78,11 +78,13 @@ describe('文档站设计变量', () => {
 
   // 总览页卡片网格（overview.css 的 .docs-overview-grid）：每列不小于卡片最小宽度，放得下几列就几列。
   // 最小宽度取 200：正文最宽（正文列最大宽度减两侧内边距 = 816）时正好三列（HeroUI 实测），第四列放不下；正文不足 632 才减列。
-  it('总览页版式已登记（方案 §14）：行距 40、缩略图高 198、卡片最小宽 200；正文最宽时是三列，不是四列', () => {
+  // 缩略图像素密度（设计负责人 2026-10-09 第二次调整：卡片上的组件要清晰，2 倍屏上不放大像素）：pnpm docs:thumbnails 按 3 倍像素渲染，无单位的倍数登记成 number
+  it('总览页版式已登记（方案 §14）：行距 40、缩略图高 198、卡片最小宽 200、缩略图像素密度 3；正文最宽时是三列，不是四列', () => {
     const value = (path: string) => byPath.get(path)?.value
     expect(value('docs.overview-grid-row-gap')).toBe('40px')
     expect(value('docs.overview-thumbnail-height')).toBe('198px')
     expect(value('docs.overview-card-min-width')).toBe('200px')
+    expect(byPath.get('docs.overview-thumbnail-density')).toMatchObject({ type: 'number', value: 3 })
 
     const px = (path: string) => parseFloat(String(value(path)))
     const columnGap = px('space.16')

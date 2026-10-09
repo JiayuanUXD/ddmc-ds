@@ -29,11 +29,11 @@
 .docs-overview-thumb {
   /* 缩略区里的组件居中、等比缩到放得下要知道缩略区的内框有多大：它是尺寸容器，里面用 100cqw、100cqh 取它的内框宽高（高度是下面的变量，宽度随网格列宽） */
   container-type: size;
-  /* 浅色画布与缩略区内沿之间至少留的空隙（评审 Minor 5）：深色下画布是舞台上的一块白，按宽度或高度放不下的组件不至于让它顶到边沿。
-   * 取值是代为决定的（已有阶梯 --space-8），记在验收记录 §12 */
+  /* 组件与缩略区内沿之间至少留的空隙（评审 Minor 5）：按宽度或高度放不下的组件不顶到边沿。取值是代为决定的（已有阶梯 --space-8），记在验收记录 §12 */
   --thumb-gap: var(--space-8);
-  /* 浅色画布自己的留白（画布的内边距）：裁出来的组件四周露一圈画布。整屏的不加（见下面的 data-fills-screen）。取值代为决定（--space-16），记在验收记录 §12 */
-  --thumb-canvas-padding: var(--space-16);
+  /* 不是整屏的组件四周再多留的一圈（--space-16，代为决定，记在验收记录 §12）。原来是垫在组件下面的浅色画布的内边距；设计负责人 2026-10-09 第二次调整
+   * 去掉了那块画布（组件外围不要白色背景），这段距离照旧留着，组件在卡片里的大小与去掉画布前一样。整屏的不加（见下面的 data-fills-screen） */
+  --thumb-padding: var(--space-16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,48 +42,32 @@
   border-width: var(--size-1);
   border-style: solid;
   border-radius: var(--radius-12);
-  /* 预览舞台（docs.color.preview-stage）：深色下是深色，缩略图不再是一整块白色 */
+  /* 预览舞台（docs.color.preview-stage）：深色下是深色。缩略图是透明背景（组件以外的像素透明），组件外围看到的就是它 */
   background-color: var(--docs-color-preview-stage);
 }
 
-/* 组件的浅色画布（docs.color.stage，组件只有浅色；与截图基准图的白底同值，见 scripts/thumbnails-plugin.ts）：包住裁出来的组件，四周留 --thumb-canvas-padding，
- * 在缩略区里居中。没有描边（设计负责人 2026-10-09，原来缩略图本身带 1px 边框）：浅色下画布与舞台同色、看不出边界，只看得到组件；深色下是舞台上的一块浅色画布，
- * 圆角（--radius-8，代为决定）让它不是一块生硬的白方块；整屏的画布就是屏幕本身，overflow 把屏幕的四角裁成同样的圆角 */
-.docs-overview-thumb-canvas {
-  overflow: hidden;
-  padding: var(--thumb-canvas-padding);
-  border-radius: var(--radius-8);
-  background-color: var(--docs-color-stage);
-}
-
-/* 整屏（内容占满设备框：整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕，不加留白（评审 Minor 5）。原来加了 16 的留白，浅色下白压白看不见，
- * 整屏缩略图白白小了约 15% */
-.docs-overview-thumb-canvas[data-fills-screen] {
-  --thumb-canvas-padding: var(--space-0);
-}
-
-/* 裁切框：大小就是组件内容的包围盒（数字由 ComponentsOverview 按截图量好的包围盒给，见 scripts/thumbnails-plugin.ts），宽高比与包围盒相同。
- * 宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉两侧空隙与画布留白、按缩略区内框高度扣掉上下空隙与留白折算的宽度——放得下就是真实尺寸，
- * 放不下（整屏的浮层、骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉，画布也不会顶到缩略区内沿 */
-.docs-overview-thumb-crop {
-  position: relative;
-  overflow: hidden;
+/* 缩略图（scripts/thumbnails.ts）：透明背景、只有组件本身，直接放在缩略区里，没有画布、没有描边（设计负责人 2026-10-09 第二次调整：去掉组件的白色背景；
+ * 组件自己的底色在图里）。图按 docs.overview-thumbnail-density 的像素密度出图，组件的真实尺寸由 ComponentsOverview 给（--thumb-width、--thumb-height、
+ * --thumb-natural-width，生成缩略图时量的），宽高比与它相同。宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉两侧的空隙与留白、
+ * 按缩略区内框高度扣掉上下的空隙与留白折算的宽度——放得下就是真实尺寸，放不下（整屏的浮层、骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉，
+ * 也不会顶到缩略区内沿 */
+.docs-overview-thumb-image {
+  --thumb-inset: calc(var(--thumb-gap) + var(--thumb-padding));
+  flex: none;
   width: min(
-    var(--thumb-content-natural-width),
-    calc(100cqw - 2 * (var(--thumb-gap) + var(--thumb-canvas-padding))),
-    calc((100cqh - 2 * (var(--thumb-gap) + var(--thumb-canvas-padding))) * var(--thumb-content-width) / var(--thumb-content-height))
+    var(--thumb-natural-width),
+    calc(100cqw - 2 * var(--thumb-inset)),
+    calc((100cqh - 2 * var(--thumb-inset)) * var(--thumb-width) / var(--thumb-height))
   );
-  aspect-ratio: var(--thumb-content-width) / var(--thumb-content-height);
+  height: auto;
+  aspect-ratio: var(--thumb-width) / var(--thumb-height);
 }
 
-/* 整张截图按裁切框的缩放铺开，往左上挪到包围盒的左上角对齐裁切框（百分比：left、width 相对裁切框的宽，top 相对裁切框的高） */
-.docs-overview-thumb-crop img {
-  position: absolute;
-  top: calc(var(--thumb-content-y) / var(--thumb-content-height) * -100%);
-  left: calc(var(--thumb-content-x) / var(--thumb-content-width) * -100%);
-  width: calc(var(--thumb-image-width) / var(--thumb-content-width) * 100%);
-  max-width: none;
-  height: auto;
+/* 整屏（内容占满设备框：整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕，不加留白（评审 Minor 5），与缩略区内沿只留空隙。
+ * 屏幕四角裁成 --radius-8（代为决定，记在验收记录 §12；原来是包住整屏的浅色画布的圆角，画布去掉后留在屏幕上） */
+.docs-overview-thumb-image[data-fills-screen] {
+  --thumb-inset: var(--thumb-gap);
+  border-radius: var(--radius-8);
 }
 
 .docs-overview-card-title {

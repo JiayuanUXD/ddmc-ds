@@ -11,7 +11,6 @@ import { guidesPlugin } from './guides-plugin.js'
 import { manifestFieldsPlugin } from './manifest-fields-plugin.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
 import { searchIndexPlugin } from './search-index-plugin.js'
-import { thumbnailsPlugin } from './thumbnails-plugin.js'
 
 /** hast（MDX 编译中间的 HTML 语法树）节点的最小形状：只用到这几个字段，不为它另装 @types/hast */
 interface HastNode {
@@ -96,7 +95,6 @@ export function docsDataPlugins(): PluginOption[] {
     ...guidesMdxPlugins(),
     navIndexPlugin(),
     demoSourcePlugin(),
-    thumbnailsPlugin(),
     blockUsagePlugin(),
     searchIndexPlugin(),
     guidesPlugin(),

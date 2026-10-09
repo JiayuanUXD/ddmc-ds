@@ -1,0 +1,56 @@
+{
+  "entryScripts": [
+    "/assets/main-Dy0vwsdd.js",
+    "/assets/docs-DRButt3-.js",
+    "/assets/client-03Ypfwz_.js"
+  ],
+  "entryBytes": 307648,
+  "overviewChunks": [
+    {
+      "file": "ComponentsOverview-BaqFFtuA.js",
+      "bytes": 13661,
+      "gzip": 3890
+    }
+  ],
+  "pngCount": 65,
+  "pngBytes": 31771470,
+  "baselinePngCount": 0,
+  "css": [
+    {
+      "file": "Sheet-Detsj22K.css",
+      "bytes": 2073
+    },
+    {
+      "file": "TokensPage-Cv4QMNmn.css",
+      "bytes": 3566
+    },
+    {
+      "file": "docs--EA_D1CL.css",
+      "bytes": 108012
+    },
+    {
+      "file": "es-Cpm4sYMw.css",
+      "bytes": 2264
+    },
+    {
+      "file": "image-viewer-C8B3EJWI.css",
+      "bytes": 1542
+    },
+    {
+      "file": "infinite-scroll-D8xUKhrX.css",
+      "bytes": 263
+    },
+    {
+      "file": "mask-D9OZn9WM.css",
+      "bytes": 272
+    },
+    {
+      "file": "swiper-D9nuJlOV.css",
+      "bytes": 2960
+    },
+    {
+      "file": "toast-BZrp4ou5.css",
+      "bytes": 1584
+    }
+  ]
+}

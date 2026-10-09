@@ -1,0 +1,80 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/apps/docs
+
+ ❯ |unit| test/docs-tokens.test.ts (31 tests | 1 failed) 17ms
+     × 总览页版式已登记（方案 §14）：行距 40、缩略图高 198、卡片最小宽 200、缩略图像素密度 3；正文最宽时是三列，不是四列 3ms
+ ❯ |unit| test/shell-data.test.ts (0 test)
+ ❯ |unit| test/thumbnails.test.ts (0 test)
+ ❯ |unit| test/build-lazy.test.ts (2 tests | 1 failed) 6295ms
+     × 首屏不包含 defineContract（契约构造机制），JS 总体积低于阈值 3081ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/shell-data.test.ts [ test/shell-data.test.ts ]
+Error: Cannot find module '../scripts/thumbnails.js' imported from /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/apps/docs/test/shell-data.test.ts
+ ❯ test/shell-data.test.ts:9:1
+      7| import { loadNodeContracts } from '../scripts/contracts-node.js'
+      8| import { collectPageNav, readDsVersion } from '../scripts/nav-index-pl…
+      9| import { resolveThumbnailSources } from '../scripts/thumbnails.js'
+       | ^
+     10|
+     11| const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| test/thumbnails.test.ts [ test/thumbnails.test.ts ]
+Error: Cannot find module '../scripts/thumbnails.js' imported from /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/crisp-thumbnails/apps/docs/test/thumbnails.test.ts
+ ❯ test/thumbnails.test.ts:16:1
+     14| import { loadNodeContracts } from '../scripts/contracts-node.js'
+     15| import { extractDemoSources } from '../scripts/demo-source.js'
+     16| import {
+       | ^
+     17|   THUMBNAIL_MANIFEST_FILE,
+     18|   THUMBNAIL_SOURCES_FILE,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/build-lazy.test.ts > 构建产物冒烟检查：按路由懒加载后首屏入口的结构与体积 > 首屏不包含 defineContract（契约构造机制），JS 总体积低于阈值
+AssertionError: 产物里应该有 chunk 含 ../thumbnails/（总览页），否则上下两条否定断言是空转: expected 0 to be greater than 0
+ ❯ test/build-lazy.test.ts:196:99
+    194|         expect(entryContent, `首屏入口不应该包含缩略图（glob 键 ${THUMBNAIL_GLOB_KEY…
+    195|         const thumbnailChunks = allJsFiles.filter((f) => readFileSync(…
+    196|         expect(thumbnailChunks.length, `产物里应该有 chunk 含 ${THUMBNAIL_GLO…
+       |                                                                                                   ^
+    197|         for (const f of thumbnailChunks) {
+    198|           expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| test/docs-tokens.test.ts > 文档站设计变量 > 总览页版式已登记（方案 §14）：行距 40、缩略图高 198、卡片最小宽 200、缩略图像素密度 3；正文最宽时是三列，不是四列
+AssertionError: expected undefined to match object { type: 'number', value: 3 }
+
+- Expected:
+{
+  "type": "number",
+  "value": 3,
+}
+
++ Received:
+undefined
+
+ ❯ test/docs-tokens.test.ts:87:59
+     85|     expect(value('docs.overview-thumbnail-height')).toBe('198px')
+     86|     expect(value('docs.overview-card-min-width')).toBe('200px')
+     87|     expect(byPath.get('docs.overview-thumbnail-density')).toMatchObjec…
+       |                                                           ^
+     88|
+     89|     const px = (path: string) => parseFloat(String(value(path)))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  2 failed | 37 passed (39)
+   Start at  19:09:19
+   Duration  6.50s (transform 284ms, setup 0ms, import 264ms, tests 7.41s, environment 0ms)
+
+exit 1

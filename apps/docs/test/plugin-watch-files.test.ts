@@ -1,6 +1,9 @@
 // 构建期数据插件登记依赖文件：开发服务器下，改 content/pages/*/page.json、packages/ui/package.json、
-// 示例文件、截图基准图、设计变量清单或 docs/guides 下的指南后，导航索引、缩略图映射、楼层用法、搜索索引、
-// 指南列表这几个虚拟模块要跟着重新求值——Vite 靠 this.addWatchFile 知道虚拟模块依赖了哪些磁盘文件。
+// 设计变量清单或 docs/guides 下的指南后，导航索引、楼层用法、搜索索引、指南列表这几个虚拟模块要跟着重新求值
+// ——Vite 靠 this.addWatchFile 知道虚拟模块依赖了哪些磁盘文件。
+// 组件总览的缩略图原来也是虚拟模块（登记示例文件、截图基准图与设计变量清单）；设计负责人 2026-10-09 第二次调整起缩略图改由
+// pnpm docs:thumbnails 生成、提交在 apps/docs/src/thumbnails/（PNG 与 JSON，页面直接 import，Vite 自己监视），没有插件要登记了，
+// 是否过期由 test/thumbnails.test.ts 守着。
 //
 // 必须在 transform() 里登记，不能在 load() 里（Vite 8.3 实测，见 scripts/virtual-module-deps.ts 顶部注释）：
 // 模块首次求值时，load() 返回之后 Vite 才建模块图节点，load() 里登记的文件挂不到模块上，改文件不会触发
@@ -14,12 +17,10 @@ import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { describe, expect, it } from 'vitest'
 import { BLOCK_USAGE_VIRTUAL_ID, blockUsagePlugin } from '../scripts/block-usage-plugin.js'
-import { loadNodeContracts } from '../scripts/contracts-node.js'
 import { GUIDES_VIRTUAL_ID, guidesPlugin } from '../scripts/guides-plugin.js'
 import { collectGuides } from '../scripts/guides-source.js'
 import { NAV_INDEX_VIRTUAL_ID, navIndexPlugin } from '../scripts/nav-index-plugin.js'
 import { SEARCH_INDEX_VIRTUAL_ID, searchIndexPlugin } from '../scripts/search-index-plugin.js'
-import { THUMBNAILS_VIRTUAL_ID, resolveThumbnailPaths, thumbnailsPlugin } from '../scripts/thumbnails-plugin.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const PAGES_DIR = join(REPO_ROOT, 'content/pages')
@@ -97,19 +98,6 @@ describe('构建期数据插件登记依赖文件（开发服务器下改动后�
     expect(guideFiles.some((file) => file.endsWith('.mdx'))).toBe(true)
     expect(watched).toEqual(expect.arrayContaining(guideFiles))
     expectExistingAbsolutePaths('指南列表', watched)
-  })
-
-  // 设计负责人 2026-10-09 起缩略图映射还量每张图里组件内容的包围盒，判断背景要读浅色画布色（docs.color.stage，在设计变量清单 tokens.json 里），
-  // 清单也要登记：画布色改了，包围盒跟着重算
-  it('缩略图映射：每个契约的示例文件与解析到的截图基准图，以及量包围盒时读的设计变量清单', async () => {
-    const watched = await watchedFilesOf(thumbnailsPlugin(), THUMBNAILS_VIRTUAL_ID)
-    const { all } = await loadNodeContracts()
-    const map = await resolveThumbnailPaths(REPO_ROOT)
-    const demoFiles = all.map((c) => join(REPO_ROOT, c.source, `${c.source.split('/').at(-1)}.demos.tsx`))
-    const baselines = Object.values(map).map((rel) => join(REPO_ROOT, rel))
-    expect(baselines.length).toBe(all.length)
-    expect(watched).toEqual(expect.arrayContaining([...demoFiles, ...baselines, join(REPO_ROOT, 'packages/tokens/dist/tokens.json')]))
-    expectExistingAbsolutePaths('缩略图映射', watched)
   })
 
   it('transform() 只处理自己的虚拟模块，别的模块不登记任何文件', async () => {
