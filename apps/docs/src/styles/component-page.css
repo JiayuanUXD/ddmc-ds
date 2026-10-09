@@ -92,16 +92,15 @@
 }
 
 /* 设备框：组件预览的浅色画布，宽度是设备宽度（layout.screen.width，由外面的行内样式给，随 layout.screen 变，不在这里写死）、高度是内容高度，
- * 加 1px 边框与 --radius-12 圆角，深色的舞台上读起来是一块浅色的手机屏幕。
- * content-box：宽高只算内容，里面的 iframe 保持设备的整宽（预览按这个宽度排版），边框不吃它一像素。
- * 浅色画布只画到内边距为止（padding-box），边框落在舞台上——深色下边框是半透明白，画在白色画布上就看不见了 */
+ * 带 --radius-12 圆角，深色的舞台上读起来是一块浅色的手机屏幕。页面预览页（/pages/:id）用的也是它。
+ * 没有描边（设计负责人 2026-10-09）：原来的 1px 边框是为了让浅色画布在深色舞台上读成一块屏幕，去掉以后浅色下画布与舞台同色、没有边界，
+ * 深色下浅色画布本身在深色舞台上仍看得见。没有边框，iframe 自然是设备整宽，不再需要 content-box 与 padding-box。
+ * 圆角两个主题都保留：深色下浅色画布看得见，圆角让它仍读成一块屏幕；浅色下组件示例的内容离画布四角有一段空白，圆角看不出来也无害，
+ * 而骨架示例与页面预览铺满整个设备框，内容自己的底色（如页面底灰）在四角被裁成圆角，浅色下也读成一块屏幕 */
 .docs-preview-device {
-  box-sizing: content-box;
   overflow: hidden;
-  border: var(--size-1) solid var(--docs-color-border);
   border-radius: var(--radius-12);
   background-color: var(--docs-color-stage);
-  background-clip: padding-box;
 }
 
 .docs-preview-frame {
