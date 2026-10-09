@@ -847,8 +847,10 @@ F8 只改文档（验收记录、两份 README、方案注记），没有改代�
 已接受例外 `exception.insufficient-attribution-evidence`），间距 69 改为按 ≤1px 规则归并到 `product-card.new-user-content-height`。
 最新普查的 `coverage.json`/`coverage.md` 已重新生成；暂定设计变量从 823 条变为 818 条（`pnpm governance seed --phase 1`）。
 
-**文档站的改动**（提交 `4da473a`）：删掉页面与数据模块；设计变量目录与类别中文名表不再有「组件值」；旧地址 `/tokens/component` 替换跳转到组件总览
-`/components`；组件值不再属于任何类别，设计变量栏目的搜索与全站搜索索引都不再收组件值（栏目导语与搜索空结果提示组件值在各组件页的「设计变量」一节）。
+**文档站的改动**（提交 `4da473a`、`6e36eb3`）：删掉页面与数据模块；设计变量目录与类别中文名表不再有「组件值」；旧地址 `/tokens/component` 替换跳转到组件总览
+`/components`（跳转写在按需加载的设计变量页里，写进 App.tsx 路由表会让首屏入口多 74 字节）；组件值不再属于任何类别，设计变量栏目的搜索与全站搜索索引都不再收组件值（栏目导语与搜索空结果提示组件值在各组件页的「设计变量」一节）。
 §3.1 表格里的「外加『组件值』『普查与覆盖』」、§5.2 P6 里的「组件值页」从此只是历史记录。
 
-**门禁**：全部命令的原始输出在证据目录 `gates/`，汇总见该目录 `summary.md`。
+**门禁**（提交 `6e36eb3`，原始输出与汇总在证据目录 `gates/`）：tokens:build、typecheck、lint:tokens、check:pages、manifest、export（7 页最大 2213 KB ≤ 2253 KB）、
+docs:build 全部 exit 0；`pnpm -r run test` 223 个文件、7,294 条全部通过；首屏入口 307,653 字节（删页前 307,694）；覆盖率 99.5%（1810/1819）；
+governance check 阶段 4、5 没有待确认项、各阶段无漂移；对照表 422 行 FAIL 0。

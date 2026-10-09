@@ -1,0 +1,6 @@
+# 命令：find packages apps -path '*/__screenshots__/*' -name '*-[0-9].png'；另查 -name '*-[0-9][0-9].png'
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values（提交 6e36eb3）
+# 开始：2026-10-09 11:16:31 CST
+# 没有失败截图
+# 结束：2026-10-09 11:16:31 CST
+exit=0

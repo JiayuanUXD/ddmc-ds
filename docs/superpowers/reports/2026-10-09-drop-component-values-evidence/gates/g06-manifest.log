@@ -1,0 +1,7 @@
+# 命令：pnpm manifest
+# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values（提交 6e36eb3）
+# 开始：2026-10-09 11:16:15 CST
+$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
+已生成 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/dist-manifest/：tokens.json（906 个设计变量）、components.json（49 个组件）、blocks.json（46 个楼层/骨架）、pages.json（7 个页面）
+# 结束：2026-10-09 11:16:16 CST
+exit=0
