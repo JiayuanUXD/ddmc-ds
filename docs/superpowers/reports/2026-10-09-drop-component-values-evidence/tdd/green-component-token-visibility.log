@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/apps/docs
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:54:47
+   Duration  1.08s (transform 74ms, setup 0ms, import 104ms, tests 899ms, environment 0ms)
+
+exit=0

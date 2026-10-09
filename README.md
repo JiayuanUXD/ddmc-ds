@@ -38,7 +38,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 `apps/docs`（Vite + React Router），版式照 HeroUI 文档站，颜色和字体用叮咚设计变量。这一版在分支 `docs/heroui-shell` 上完成，已合并到 main：方案 `docs/superpowers/specs/2026-09-29-docs-heroui-shell-design.md`，验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md`（含与 HeroUI 的并排截图、已知差异、设计负责人的决定与落实，§9 是 2026-09-30 起的跟进轮，§10 是待设计负责人认可的事项）。跟进轮的计划是 `docs/superpowers/plans/2026-09-30-docs-heroui-followups.md`。
 
 - **栏目**（顶部第二行的标签）：
-  - 设计变量：各类别的取值，外加「组件值」「普查与覆盖」；
+  - 设计变量：各类别的取值，外加「普查与覆盖」（「组件值」页 2026-10-09 舍弃，组件值见各组件页的「设计变量」一节与使用规则，旧地址跳到组件总览）；
   - 组件：总览（缩略图取自截图基准图）和 95 个组件、楼层、骨架的详情页（基础组件 35、业务组件 14、楼层 43、骨架 3，即 ui、biz、blocks 三个包 `contracts` 的条目数，与文档站导航索引同源；用法、示例、使用规则、API 参考、设计变量，可「复制为 Markdown」贴给 AI）；
   - 页面：总览（缩小的实时预览）和 7 个页面的预览；
   - 指南：`docs/guides/` 下的 4 篇（快速上手、设计变量怎么用、写页面配置、Figma 变量回写操作说明）；

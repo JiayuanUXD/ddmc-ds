@@ -821,3 +821,34 @@ F8 只改文档（验收记录、两份 README、方案注记），没有改代�
 8. **Figma 回写待办**：`neutral.600`、`red.800`、`blue.800` 三个新原始色（本轮没有做回写，按 R4 记为待办）；`docs.*` 是 app 层变量，不进 Figma。
 9. **`ahooks` 没有许可证文件**：`ahooks` 3.10.0 的 npm 包里没有任何许可证文件（`package.json` 声明 MIT）。生产构建生成的 `third-party-notices.txt` 里如实写了「包里没有许可证文件」，没有编造。**对外发布前需要从上游仓库补上它的许可证全文**，或确认它是否真的需要。
    同样要在对外发布前补齐：Shiki 打包进来的 tsx、json、shellscript 三份语法文件各自上游作者的版权行（`@shikijs/langs` 包只带一份 Shiki 作者署名的 LICENSE），以及 lucide 声明里提到的 Feather（MIT）部分的许可证全文（文档站整体评审 Minor 1）。
+
+---
+
+## 11. 后续：舍弃「设计变量 · 组件值」页（2026-10-09）
+
+**为什么删**：「组件值」页（`/tokens/component`，§3.1）按组件分组列出全部 tier: component 的变量，与每个组件页的「设计变量」一节
+（读 `pnpm manifest` 的使用清单）重复。设计负责人 2026-10-09 同意主会话的方案：先清理只能在那个页面上看到的组件值，再删页面。
+分支 `chore/drop-component-values-page`，证据目录 `docs/superpowers/reports/2026-10-09-drop-component-values-evidence/`。
+
+**只在那个页面上看得到的组件值**：485 条组件值里有 60 条不在任何组件/楼层的使用清单里，逐条复核（`review/review-table.md`）：
+
+- **删 18 条**（清单 `deletion/deleted-tokens.txt`）：13 条阶段 3 留下的弃用别名（`tab`、`product-image-tag-single` 两组整组，删文件），
+  2 条没人用、普查里也不靠它们覆盖的（`icon-grid.badge-font-size`、`tag.border-green-subtle`），3 条没人用、删掉后普查取值仍算已覆盖的
+  （`product-card.image-badge-text-dark`、`button.danger-gradient-bg`、`product-card.image-tag-right-gap`）。
+- **留 13 条只为覆盖率**：没人用，但最新代理普查里有取值只靠它们精确命中。写进所属组件 rules.md 的「已登记、尚未使用的设计变量」一节
+  （ProductCard 7 条、CouponCard、ProductSummary、ProductGallery 2 条、PromoActivities、ReviewArea），在组件页的「使用规则」里可见。
+  其中 `home-hero-info`、`product-main-image` 是没有同名契约的「待迁移」组，路径不改名。
+- **留 29 条其实有人用**：28 条是 `pnpm manifest` 的静态扫描漏看了（组件目录里的 .css、带数字段的 `vars` 访问、以路径字符串传给 `Tag`），
+  修了扫描（提交 `b055dc9`）后进入使用清单，在组件页的「设计变量」一节可见；`menu.arrow-right` 经 `packages/ui/src/token-values.ts` 间接用到，
+  扫描看不到，写进 Menu 的 rules.md「间接使用的设计变量」一节。
+- `apps/docs/test/component-token-visibility.test.ts` 守着「每一条组件值都在使用清单或 rules.md 这两节之一」，并核对两节里写的取值与设计变量一致。
+
+**覆盖率**：前后都是 99.5%（1810/1819）。按层级：阶段 1 组件层 29→28、已登记例外 41→42（`button.danger-gradient-bg` 的那个渐变取值落回
+已接受例外 `exception.insufficient-attribution-evidence`），间距 69 改为按 ≤1px 规则归并到 `product-card.new-user-content-height`。
+最新普查的 `coverage.json`/`coverage.md` 已重新生成；暂定设计变量从 823 条变为 818 条（`pnpm governance seed --phase 1`）。
+
+**文档站的改动**（提交 `4da473a`）：删掉页面与数据模块；设计变量目录与类别中文名表不再有「组件值」；旧地址 `/tokens/component` 替换跳转到组件总览
+`/components`；组件值不再属于任何类别，设计变量栏目的搜索与全站搜索索引都不再收组件值（栏目导语与搜索空结果提示组件值在各组件页的「设计变量」一节）。
+§3.1 表格里的「外加『组件值』『普查与覆盖』」、§5.2 P6 里的「组件值页」从此只是历史记录。
+
+**门禁**：全部命令的原始输出在证据目录 `gates/`，汇总见该目录 `summary.md`。

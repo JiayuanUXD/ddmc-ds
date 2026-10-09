@@ -1,0 +1,957 @@
+== add-to-cart-bar.badge-text
+  -- docs (8)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-5-report.md:156:- `add-to-cart-bar.badge-text` → replaced by `badge.label-text-small`
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/tdd/1-red-status-pass.log:345:+ - 购物车数量徽标文字用 `add-to-cart-bar.badge-text`（10px/12px medium，语义层没有这个尺寸的 medium 变体）
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:56:| 10/12/500 | `I10204:53731;317:9269` | `text.header.10` / `add-to-cart-bar.badge-text` / `badge.label-text-small`（行高 12） | 相同，复用 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:72:| 10/12/500 | `I25708:176004;10204:53731;317:9269` | `text.header.10` / `add-to-cart-bar.badge-text` / `badge.label-text-small`（行高 12） | 相同，复用 |
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/red-p9.log:412:+   示例入参: {"badgeText":"续费绿卡会员享优惠","title":"14天后过期，立即续费年卡会员","price":"¥299/年","originalPrice":"￥380","note":"续费最高送价值39.99元好礼","noteHighlight":"39.99元
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/red-p9.log:413:+   参数结构（JSON Schema）: {"type":"object","properties":{"badgeText":{"type":"string","label":"左上角条文案，如「续费绿卡会员享优惠」"},"title":{"type":"string","label":"主
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/red-2-stub.log:355:+   示例入参: {"badgeText":"续费绿卡会员享优惠","title":"14天后过期，立即续费年卡会员","price":"¥299/年","originalPrice":"￥380","note":"续费最高送价值39.99元好礼","noteHighlight":"39.99元",
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/red-2-stub.log:356:+   参数结构（JSON Schema）: {"type":"object","properties":{"badgeText":{"type":"string","label":"左上角条文案，如「续费绿卡会员享优惠」"},"title":{"type":"string","label":"主文案
+  -- census/governance (2)
+     [path] governance/census/2026-09-26-proxy/coverage.json:1470:      "token": "add-to-cart-bar.badge-text",
+     [path] governance/census/2026-09-26-proxy/coverage.json:4220:      "token": "add-to-cart-bar.badge-text",
+  -- src (13)
+     [path] packages/biz/src/add-to-cart-bar/rules.md:54:- 购物车数量徽标文字用 `add-to-cart-bar.badge-text`（10px/12px medium，语义层没有这个尺寸的 medium 变体）
+     [leaf] packages/biz/src/icon-grid/IconGrid.tsx:34:function badgeText(badge: BadgeData): string | undefined {
+     [leaf] packages/biz/src/icon-grid/IconGrid.tsx:144:            const itemBadgeText = item.badge ? badgeText(item.badge) : undefined
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.contract.ts:8:  badgeText: z.string().meta({ label: '左上角条文案，如「续费绿卡会员享优惠」' }),
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.contract.ts:37:        badgeText: '续费绿卡会员享优惠',
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.demos.tsx:13:          badgeText: '续费绿卡会员享优惠',
+     [leaf] packages/blocks/src/checkout-member-card/index.tsx:67:            <span style={{ font: vars.checkoutMemberCard.badgeLabel, color: vars.checkoutMemberCard.badgeText }}>
+     [leaf] packages/blocks/src/checkout-member-card/index.tsx:68:              {props.badgeText}
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:8:- (a) API：符合。参数 `badgeText`、`title`、`price`、`originalPrice`、`note`、`noteHighlight`、`checked`（默认 true）、`checkLabel`；事件 `checkChange`，载荷 `{ checked }`（点击之后的状态）（接手 T12，主体提交号见本节末行）；
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:25:| `badgeText` | `string` | 左上角条文案 |
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:57:  "badgeText": "续费绿卡会员享优惠",
+     [leaf] packages/ui/src/frenzy-price-tag/FrenzyPriceTag.tsx:59:  const badgeTextStyle: CSSProperties = { font: vars.frenzyPriceTag.badgeText, color: vars.color.text.inverse, whiteSpace: 'nowrap' }
+     [leaf] packages/ui/src/location-bar/LocationBar.tsx:99:              color: vars.locationBar.badgeText,
+  -- token-src (1)
+     [path] packages/tokens/src/component/badge.json:50:      "$description": "旧仓库 src/components/徽标/徽标.tsx:57-58，数字/文字两种类型·小尺寸共用的字号/字重组合（10px/12px/medium）；与已废弃的 add-to-cart-bar.badge-text 取值相同，Badge 组件落地后由这个组件值统一提供。阶段 3 修复轮 Track D：这份组合与语义层文字·header·1
+  -- other (3)
+     [leaf] content/mocks/checkout.json:82:    "badgeText": "续费绿卡会员享优惠",
+     [leaf] content/pages/checkout/page.json:106:          "badgeText": {
+     [leaf] content/pages/checkout/page.json:107:            "$mock": "checkout.memberCard.badgeText"
+  -- test (1)
+     [leaf] packages/blocks/test/browser/checkout-blocks.test.tsx:186:    const badge = screen.getByText(String(props.badgeText), { exact: true }).element()
+== button.danger-gradient-bg
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/fix-wave-report.md:884:  "gradient": { "label": "自定义渐变背景", "type": "string", "tokenKind": "gradient", "enum": ["button.danger-gradient-bg", "…（34 条）"] }
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:292:| gradient | `#FF3133:0,#EC1212:1@90` | 1 | exception | exact → `button.danger-gradient-bg` | 例外 2 残留值之一，`componentMap` 补全后可归属 |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:336:2. `"23635:8897": "button"`——`button.danger-gradient-bg` 的 `$description` 原文写着"设计上下文
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/q5-coverage-sim.log:12:  gradient GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90：现状 exact（button.danger-gradient-bg） → 模拟 exact（button.danger-gradient-bg）
+  -- census/governance (4)
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3614:      "token": "button.danger-gradient-bg",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3616:        "button.danger-gradient-bg"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3210:      "token": "button.danger-gradient-bg",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== checkout-price-detail.tag-border
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:640:| 配送费标签 | `figma:25720:188956` | `r=3 stroke=#CCCCCC sw=0.5` | `checkout-price-detail.tag-border`、`size.0-5` | #CCCCCC、0.5px | 一致 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/verify-table.mjs:88:  // vars 访问、CSS 变量名、以字符串传给组件的设计变量路径（如 ui Tag 的 tone={{ border: 'checkout-price-detail.tag-border' }}）
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/red-p9.log:422:+   参数结构（JSON Schema）: {"type":"object","properties":{"rows":{"type":"array","items":{"type":"object","properties":{"label":{"type":"string","label":
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/red-2-stub.log:365:+   参数结构（JSON Schema）: {"type":"object","properties":{"rows":{"type":"array","items":{"type":"object","properties":{"label":{"type":"string","label":"行
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (3)
+     [path] packages/blocks/src/checkout-price-detail/checkout-price-detail.contract.ts:14:  tag: z.string().optional().meta({ label: '标题右侧的描边标签（10/12 text.tertiary，描边 checkout-price-detail.tag-border），如「满39元已免基础配送费」' }),
+     [path] packages/blocks/src/checkout-price-detail/index.tsx:77:                    <Tag size="14" tone={{ border: 'checkout-price-detail.tag-border', text: 'color.text.tertiary' }}>
+     [path] packages/blocks/src/checkout-price-detail/rules.md:52:  - 左侧间距 `space.3`：标题 `type-standard-14 text-primary`；副标题 `type-standard-12`、`checkout-price-detail.subtitle-text`（#999999）；标签 ui Tag 14，描边 `checkout-price-detail.tag-border`（由 color.neu
+== coupon-card.content-padding-right-with-button
+  -- docs (30)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:289:| spacing | `78` | 1 | exception | exact → `coupon-card.content-padding-right-with-button` | 例外 1，同上 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/baseline/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/final/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/cli/04-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/nu
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/verify/2-governance-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/01-check-p2-before.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/03-check-p2-after.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numbe
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 di
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t06-ai/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t07-interactions/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t08-visual/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t11-order-blocks/gates/g10-governance-check.log:48:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dime
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/fix1/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t13-order-detail/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g10-governance-phase2.log:24:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates-593ad0d/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+  -- census/governance (7)
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4250:      "token": "coupon-card.content-padding-right-with-button",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4252:        "coupon-card.content-padding-right-with-button"
+     [path] governance/decisions/phase-2.json:360:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:496:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:528:      "note": "阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/number 组件值，按 componentMap 归属，与颜色/文字/阴影/渐变已有的分档一致）；渐变类别新增全部色标同色的伪渐变退回按颜色比对。本例外登记的 7 条取值（gradient #000000@0.6×2、gradient #FFFFFF@0.4×
+     [path] governance/evidence/phase-2-exceptions.md:206:| `spacing` | `78` | 1 | `coupon-card.content-padding-right-with-button` = 78px |
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== home-hero-info.spec-chip-text
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:4:ec2de0d 变量 754 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:5:0ebfd28 变量 768 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:6:fc29499 变量 814 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:7:b815b30 变量 821 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4296:      "token": "home-hero-info.spec-chip-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4298:        "home-hero-info.spec-chip-text"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4470:      "token": "home-hero-info.spec-chip-text",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4472:        "home-hero-info.spec-chip-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4142:      "token": "home-hero-info.spec-chip-text",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== icon-grid.badge-font-size
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== menu.arrow-right
+  -- src (17)
+     [css,chain,leaf] packages/ui/src/token-values.ts:41: * 不能直接用 `vars.menu.arrowRight` 拿到的 `var(--menu-arrow-right)` 引用字符串。 */
+     [chain,leaf] packages/ui/src/token-values.ts:3:// 到 space/radius 两个数字阶梯与 menu.arrowRight 一个具体值，`numeric` 是构建脚本
+     [chain,leaf] packages/ui/src/token-values.ts:42:export const MENU_ARROW_RIGHT_PX: number = Number.parseFloat(numeric.menu.arrowRight)
+     [path] packages/ui/src/menu/Menu.tsx:33:  /** 箭头距菜单右边的像素偏移，用于对齐页面上实际的触发按钮位置；默认 18px（组件值 menu.arrow-right） */
+     [path] packages/ui/src/menu/menu.contract.ts:30:      description: '箭头距菜单右边的像素偏移，用于对齐页面上实际的触发按钮位置；默认 18px（组件值 menu.arrow-right）',
+     [path,leaf] packages/ui/src/menu/rules.md:22:| `arrowRight` | `number` | 组件值 `menu.arrow-right`（18px） | 箭头距菜单右边的像素偏移，用于对齐页面上实际的触发按钮位置 |
+     [path,leaf] packages/ui/src/token-values.ts:39:/** menu.arrow-right（18px，阶段 3 任务 10 登记）解析成数字，供 `Menu` 的 `arrowRight` prop
+     [leaf] packages/blocks/src/checkout-address-delivery/index.tsx:5:import arrowRight from './assets/arrow-right.png'
+     [leaf] packages/blocks/src/checkout-address-delivery/index.tsx:78:                  <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
+     [leaf] packages/blocks/src/checkout-address-delivery/index.tsx:124:                <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
+     [leaf] packages/blocks/src/checkout-price-detail/index.tsx:4:import arrowRight from '../checkout-address-delivery/assets/arrow-right.png'
+     [leaf] packages/blocks/src/checkout-price-detail/index.tsx:92:                  {row.arrow && <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />}
+     [leaf] packages/ui/src/menu/Menu.tsx:34:  arrowRight?: number
+     [leaf] packages/ui/src/menu/Menu.tsx:132:export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelect, onClose, ariaLabel = '更多操作', className }: MenuProps) {
+     [leaf] packages/ui/src/menu/Menu.tsx:190:      <div className="flex w-full justify-end" style={{ paddingRight: arrowRight }}>
+     [leaf] packages/ui/src/menu/menu.contract.ts:28:    arrowRight: z.number().optional().meta({
+     [leaf] packages/ui/src/token-values.ts:40: * 未传入时作为默认值——`arrowRight` 参与 `paddingRight` 数值运算（渲染时才拼进 style 对象），
+  -- docs (5)
+     [chain,leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/fix-wave-report.md:1607:`values.menu.arrowRight`（一个具体值）三样东西，却要 `import { values }` 整份原始取值——608 个
+     [chain,leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-10-report.md:155:`packages/ui/src/token-values.ts`: added `MENU_ARROW_RIGHT_PX` (parses `values.menu.arrowRight` to a number for the `arrowRight` prop default) — required because `pnp
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/fix-wave-report.md:1610:（`NUMERIC_MODULE_GROUPS = ['space','radius']`、`NUMERIC_MODULE_LEAF_PATHS = ['menu.arrow-right']`）
+     [path,leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-10-report.md:119:| Arrow default offset | `arrowRight = 18` — Menu.tsx:10 | `menu.arrow-right` (new) | 18px | exact |
+     [leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-10-report.md:8:- **`Menu`** (`packages/ui/src/menu/`) — nav-bar "more" dropdown, `items`/`arrowRight` data props, `onSelect({key})`/`onClose` callbacks. Self-built from the start (nev
+  -- test (5)
+     [chain,leaf] packages/tokens/test/build.test.ts:114:  // values.radius/values.menu.arrowRight 这几个数值，却要 import 整份 values（~70KB，含全部
+     [chain,leaf] packages/tokens/test/build.test.ts:129:    it('space/radius 子树与完整 values 里的对应子树逐字段一致，menu.arrowRight 也一致——不是另外维护一份、可能漂移的副本', async () => {
+     [chain,leaf] packages/tokens/test/build.test.ts:138:      expect(numericMod.numeric.menu).toEqual({ arrowRight: full.values.menu.arrowRight })
+     [leaf] packages/tokens/test/build.test.ts:131:        values: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+     [leaf] packages/tokens/test/build.test.ts:134:        numeric: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- other (2)
+     [path] packages/tokens/scripts/build.ts:768:// packages/ui/src/token-values.ts 只需要这几个数值分组（space 阶梯、radius 阶梯、menu.arrow-right
+     [path] packages/tokens/scripts/build.ts:774:const NUMERIC_MODULE_LEAF_PATHS: readonly string[] = ['menu.arrow-right']
+  -- token-src (1)
+     [leaf] packages/tokens/src/component/menu.json:56:      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 10 行 arrowRight 默认值 18（Menu/rules.md 第 16 行「arrowRight：箭头距容器右边的像素偏移（默认 18px），用于对齐页面上的触发按钮位置」）。本组件保留 arrowRight 为可选数据 prop（供调用方对齐自己页面上实际的触发按钮位置），默认值
+== nav-bar.badge-text
+  -- docs (7)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-5-report.md:155:- `nav-bar.badge-text` → replaced by `badge.label-text-small` (value rewritten to match the replacement exactly, per the token-build's consistency check)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/tdd/red-provenance.log:6:     × nav-bar.badge-text：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 ddds 就给出 src/…:行 1ms
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/tdd/red-provenance.log:30: FAIL  test/provenance.test.ts > 设计变量出处格式（Review Focus 2，G10） > nav-bar.badge-text：描述是 ddds src/…:行、Figma 节点 id、由已有变量推导或「无出处（…治理项…）」之一；提到 
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/red-p9.log:412:+   示例入参: {"badgeText":"续费绿卡会员享优惠","title":"14天后过期，立即续费年卡会员","price":"¥299/年","originalPrice":"￥380","note":"续费最高送价值39.99元好礼","noteHighlight":"39.99元
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/red-p9.log:413:+   参数结构（JSON Schema）: {"type":"object","properties":{"badgeText":{"type":"string","label":"左上角条文案，如「续费绿卡会员享优惠」"},"title":{"type":"string","label":"主
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/red-2-stub.log:355:+   示例入参: {"badgeText":"续费绿卡会员享优惠","title":"14天后过期，立即续费年卡会员","price":"¥299/年","originalPrice":"￥380","note":"续费最高送价值39.99元好礼","noteHighlight":"39.99元",
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/red-2-stub.log:356:+   参数结构（JSON Schema）: {"type":"object","properties":{"badgeText":{"type":"string","label":"左上角条文案，如「续费绿卡会员享优惠」"},"title":{"type":"string","label":"主文案
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4533:      "token": "nav-bar.badge-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4535:        "nav-bar.badge-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4382:      "token": "nav-bar.badge-text",
+  -- src (14)
+     [path] packages/ui/src/nav-bar/rules.md:52:ddds 标题栏（`TitleBar`）的购物车角标是自己手绘的 `CartBadge`（14px 直径、9px/字重 600/行高 10px、始终 1px 白色描边），既不是调用 ddds 徽标组件，视觉上也不匹配徽标/`Badge` 的「大」（16px/11px/500）或「小」（12px/10px/500）任何一档——阶段 1 迁移时曾按这个自绘视觉登记了专属组件值 `nav-bar.badge-t
+     [path] packages/ui/src/nav-bar/rules.md:56:**这会让 `NavBar` 的角标基准图产生可见变化**（直径 14px→12px，字重 semibold→medium，字号 9px→10px、行高 10px→12px），已在 task-5-report.md 的基准图变化清单里列出；`nav-bar.badge-text` 随之标记为已弃用（见 `packages/tokens/src/component/nav-bar.json`），组件代码不再
+     [leaf] packages/biz/src/icon-grid/IconGrid.tsx:34:function badgeText(badge: BadgeData): string | undefined {
+     [leaf] packages/biz/src/icon-grid/IconGrid.tsx:144:            const itemBadgeText = item.badge ? badgeText(item.badge) : undefined
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.contract.ts:8:  badgeText: z.string().meta({ label: '左上角条文案，如「续费绿卡会员享优惠」' }),
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.contract.ts:37:        badgeText: '续费绿卡会员享优惠',
+     [leaf] packages/blocks/src/checkout-member-card/checkout-member-card.demos.tsx:13:          badgeText: '续费绿卡会员享优惠',
+     [leaf] packages/blocks/src/checkout-member-card/index.tsx:67:            <span style={{ font: vars.checkoutMemberCard.badgeLabel, color: vars.checkoutMemberCard.badgeText }}>
+     [leaf] packages/blocks/src/checkout-member-card/index.tsx:68:              {props.badgeText}
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:8:- (a) API：符合。参数 `badgeText`、`title`、`price`、`originalPrice`、`note`、`noteHighlight`、`checked`（默认 true）、`checkLabel`；事件 `checkChange`，载荷 `{ checked }`（点击之后的状态）（接手 T12，主体提交号见本节末行）；
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:25:| `badgeText` | `string` | 左上角条文案 |
+     [leaf] packages/blocks/src/checkout-member-card/rules.md:57:  "badgeText": "续费绿卡会员享优惠",
+     [leaf] packages/ui/src/frenzy-price-tag/FrenzyPriceTag.tsx:59:  const badgeTextStyle: CSSProperties = { font: vars.frenzyPriceTag.badgeText, color: vars.color.text.inverse, whiteSpace: 'nowrap' }
+     [leaf] packages/ui/src/location-bar/LocationBar.tsx:99:              color: vars.locationBar.badgeText,
+  -- other (3)
+     [leaf] content/mocks/checkout.json:82:    "badgeText": "续费绿卡会员享优惠",
+     [leaf] content/pages/checkout/page.json:106:          "badgeText": {
+     [leaf] content/pages/checkout/page.json:107:            "$mock": "checkout.memberCard.badgeText"
+  -- test (1)
+     [leaf] packages/blocks/test/browser/checkout-blocks.test.tsx:186:    const badge = screen.getByText(String(props.badgeText), { exact: true }).element()
+== product-card.image-badge-gradient-blue
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3348:      "token": "product-card.image-badge-gradient-blue",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3350:        "product-card.image-badge-gradient-blue"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3512:      "token": "product-card.image-badge-gradient-blue",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3514:        "product-card.image-badge-gradient-blue"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3126:      "token": "product-card.image-badge-gradient-blue",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-gradient-green
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3314:      "token": "product-card.image-badge-gradient-green",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3316:        "product-card.image-badge-gradient-green"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3478:      "token": "product-card.image-badge-gradient-green",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3480:        "product-card.image-badge-gradient-green"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3098:      "token": "product-card.image-badge-gradient-green",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-mini-text
+  -- census/governance (7)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4487:      "token": "product-card.image-badge-mini-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4489:        "product-card.image-badge-mini-text"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4654:      "token": "product-card.image-badge-mini-text",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4656:        "product-card.image-badge-mini-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4006:      "token": "product-card.image-badge-mini-text",
+     [path] governance/evidence/phase-2-exceptions.md:261:`product-card.image-badge-mini-text` 6.5px semibold）——`FZCuYuan-M03S` 全仓库唯一一处使用，是
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-shadow
+  -- census/governance (8)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3862:      "token": "product-card.image-badge-shadow",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3864:        "product-card.image-badge-shadow"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4048:      "token": "product-card.image-badge-shadow",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4050:        "product-card.image-badge-shadow"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3582:      "token": "product-card.image-badge-shadow",
+     [path] governance/decisions/phase-2.json:404:      "detail": "1 组取值（group=typography）：FZCuYuan-M03S|400|10|10.5|0 ×1，来自设计上下文「商品图-三」图片角标（text-shadow 0px 0px 0.5px rgba(39,95,237,0.5)，与 product-card.image-badge-shadow 同一处角标）。",
+     [path] governance/evidence/phase-2-exceptions.md:267:图片角标（`text-shadow: 0px 0px 0.5px rgba(39,95,237,0.5)`，与 `product-card.image-badge-shadow`
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-text
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3101:      "token": "product-card.image-badge-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3103:        "product-card.image-badge-text"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3250:      "token": "product-card.image-badge-text",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3252:        "product-card.image-badge-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2910:      "token": "product-card.image-badge-text",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-text-dark
+  -- docs (3)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md:225:**直接复用（取值相同）**：`#1A1A1A` `text.primary`；`#FFFFFF` `bg.card`/`text.inverse`；`#808080` `text.tertiary`；`#4D4D4D` `text.secondary`；`#B3B3B3` `text.disabl
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:22:| `#333333` | `I10204:23444;2936:10713` | `icon-grid.label-color-small` / `product-card.image-badge-text-dark` / `product-card.out-of-stock-
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:10:| `#333333` | `I25720:188923;918:13185`、`I25720:188944;741:34075`、`I25720:188944;741:34076` 等 11 处 | `icon-grid.label-color-small` / `product-card.imag
+  -- census/governance (4)
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2027:      "token": "product-card.image-badge-text-dark",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2029:        "product-card.image-badge-text-dark",
+     [path] governance/evidence/phase-2-exceptions.md:172:`product-card.image-badge-text-dark`、`product-image-tag-single.text`/`text-red`/`border-red`、
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.image-badge-text-style
+  -- docs (2)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-11-report.md:122:`member-badge.number-text`/`unit-text`, `product-card.image-badge-text-style`,
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-11-report.md:527:  `member-badge.number-text`/`unit-text`, `product-card.image-badge-text-style`,
+  -- census/governance (7)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4134:      "token": "product-card.image-badge-text-style",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4136:        "product-card.image-badge-text-style"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4313:      "token": "product-card.image-badge-text-style",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4315:        "product-card.image-badge-text-style"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3814:      "token": "product-card.image-badge-text-style",
+     [path] governance/evidence/phase-2-exceptions.md:260:与该角标已登记的另外两段文字样式不同（`product-card.image-badge-text-style` 13px bold、
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- token-src (2)
+     [path] packages/tokens/src/component/location-bar.json:72:      "$description": "阶段 3 任务 11：落地 LocationBar 时补充——ddds「定位」福利中心图标下方「免费菜」印章文字：fontSize 6.5px、字重 700=bold（src/components/定位/定位.tsx 第 88-91 行）；6.5px 不在通用字号阶梯上（最小已有阶梯是 font.size.9），登记为组件专属排版
+     [path] packages/tokens/src/component/status-bar.json:62:      "$description": "模拟 iOS 系统状态栏时间文字，字族为 SF Pro Text（区别于本设计系统的 font.family.base），Figma 专属值，登记为组件值而不进入通用文字样式阶梯。字间距 -0.41px 按 ddds「状态栏」原样登记（src/components/状态栏/状态栏.tsx 第 62 行 `letterSpacing: 
+  -- src (1)
+     [path] packages/ui/src/location-bar/rules.md:108:  `unit-text`、`product-card.image-badge-text-style`、`quality-traceability.title-text` 登记过
+== product-card.image-tag-right-gap
+  -- docs (30)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:288:| spacing | `69` | 1 | exception | exact → `product-card.image-tag-right-gap` | 例外 1，同上 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/baseline/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/final/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/cli/04-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/nu
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/verify/2-governance-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/01-check-p2-before.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/03-check-p2-after.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numbe
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 di
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t06-ai/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t07-interactions/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t08-visual/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t11-order-blocks/gates/g10-governance-check.log:48:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dime
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/fix1/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t13-order-detail/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g10-governance-phase2.log:24:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates-593ad0d/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+  -- census/governance (7)
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4213:      "token": "product-card.image-tag-right-gap",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4215:        "product-card.image-tag-right-gap"
+     [path] governance/decisions/phase-2.json:360:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:496:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:528:      "note": "阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/number 组件值，按 componentMap 归属，与颜色/文字/阴影/渐变已有的分档一致）；渐变类别新增全部色标同色的伪渐变退回按颜色比对。本例外登记的 7 条取值（gradient #000000@0.6×2、gradient #FFFFFF@0.4×
+     [path] governance/evidence/phase-2-exceptions.md:205:| `spacing` | `69` | 1 | `product-card.image-tag-right-gap` = 69px |
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-card.light-green-badge-bg
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2947:      "token": "product-card.light-green-badge-bg",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2949:        "product-card.light-green-badge-bg"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3096:      "token": "product-card.light-green-badge-bg",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3098:        "product-card.light-green-badge-bg"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2784:      "token": "product-card.light-green-badge-bg",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-image-tag-single.bg-green
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2838:      "token": "product-image-tag-single.bg-green",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2840:        "product-image-tag-single.bg-green"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2702:      "token": "product-image-tag-single.bg-green",
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:29:  green: { background: vars.productImageTag.bgGreen, color: vars.color.text.inverse },
+== product-image-tag-single.bg-orange
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3118:      "token": "product-image-tag-single.bg-orange",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3120:        "product-image-tag-single.bg-orange"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2924:      "token": "product-image-tag-single.bg-orange",
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:27:  orange: { background: vars.productImageTag.bgOrange, color: vars.color.text.inverse },
+== product-image-tag-single.bg-pink
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3084:      "token": "product-image-tag-single.bg-pink",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3086:        "product-image-tag-single.bg-pink"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2896:      "token": "product-image-tag-single.bg-pink",
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:26:  pink: { background: vars.productImageTag.bgPink, color: vars.color.text.inverse },
+== product-image-tag-single.border-gray
+  -- docs (1)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:22:| `#D9D9D9` | `25720:188912` | `product-image-tag-single.border-gray` / `product-image-tag.border-gray`（0.00，0.00） | 相同，复用 |
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2930:      "token": "product-image-tag-single.border-gray",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2932:        "product-image-tag-single.border-gray"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2770:      "token": "product-image-tag-single.border-gray",
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:31:  gray: { background: vars.color.bg.card, color: vars.productImageTag.textGray, borderColor: vars.productImageTag.borderGray },
+== product-image-tag-single.border-red
+  -- docs (2)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:32:| `#FF4D4D` | `I10204:53731;317:9267` | `product-image-tag-single.border-red` / `product-image-tag-single.text-red` / `product-image-tag.bor
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:33:| `#FF4D4D` | `I25708:176004;10204:53731;317:9267` | `product-image-tag-single.border-red` / `product-image-tag-single.text-red` / `product-image-tag.b
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:30:  red: { background: vars.color.bg.card, color: vars.productImageTag.textRed, borderColor: vars.productImageTag.borderRed },
+== product-image-tag-single.text
+  -- census/governance (1)
+     [path] governance/evidence/phase-2-exceptions.md:172:`product-card.image-badge-text-dark`、`product-image-tag-single.text`/`text-red`/`border-red`、
+== product-image-tag-single.text-gray
+  -- docs (2)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:19:| `#889A8E` | `25720:188943`、`I25720:188947;1041:23561`、`I25720:188947;2936:10713` | `product-image-tag-single.text-gray` / `product-image-tag.text-gra
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:20:| `#999999` | `I25720:188950;3981:60331`、`I25708:176002;4566:38500;1041:23656` | `product-image-tag-single.text-gray` / `product-image-tag.text-gray`（4
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2867:      "token": "product-image-tag-single.text-gray",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2869:        "product-image-tag-single.text-gray"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2728:      "token": "product-image-tag-single.text-gray",
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:31:  gray: { background: vars.color.bg.card, color: vars.productImageTag.textGray, borderColor: vars.productImageTag.borderGray },
+== product-image-tag-single.text-red
+  -- docs (2)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:32:| `#FF4D4D` | `I10204:53731;317:9267` | `product-image-tag-single.border-red` / `product-image-tag-single.text-red` / `product-image-tag.bor
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:33:| `#FF4D4D` | `I25708:176004;10204:53731;317:9267` | `product-image-tag-single.border-red` / `product-image-tag-single.text-red` / `product-image-tag.b
+  -- src (1)
+     [leaf] packages/ui/src/product-image-tag/ProductImageTag.tsx:30:  red: { background: vars.color.bg.card, color: vars.productImageTag.textRed, borderColor: vars.productImageTag.borderRed },
+== product-main-image.dim-gradient-bottom
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:4:ec2de0d 变量 754 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:5:0ebfd28 变量 768 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:6:fc29499 变量 814 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:7:b815b30 变量 821 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3297:      "token": "product-main-image.dim-gradient-bottom",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3299:        "product-main-image.dim-gradient-bottom"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3461:      "token": "product-main-image.dim-gradient-bottom",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3463:        "product-main-image.dim-gradient-bottom"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3084:      "token": "product-main-image.dim-gradient-bottom",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== product-main-image.dim-gradient-top
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:4:ec2de0d 变量 754 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:5:0ebfd28 变量 768 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:6:fc29499 变量 814 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/tdd/m7-planned-component-count.log:7:b815b30 变量 821 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-botto
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3280:      "token": "product-main-image.dim-gradient-top",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3282:        "product-main-image.dim-gradient-top"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3444:      "token": "product-main-image.dim-gradient-top",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3446:        "product-main-image.dim-gradient-top"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3070:      "token": "product-main-image.dim-gradient-top",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== promo-activities.item-text
+  -- docs (1)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:55:| 13/18.2/400 | `10204:53721` | `profile-header.subcard-price-unit` / `promo-activities.item-text`（行高 18） | 行高差 0.2px，可归并（G5） |
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4313:      "token": "promo-activities.item-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4315:        "promo-activities.item-text"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4487:      "token": "promo-activities.item-text",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:4489:        "promo-activities.item-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4156:      "token": "promo-activities.item-text",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== promo-bar.discount-bg
+  -- test (13)
+     [css] packages/ui/test/tag.test.tsx:87:    expect(html).toContain('background:var(--promo-bar-discount-bg)')
+     [css,path] packages/ui/test/token-ref.test.ts:69:    expect(resolveTokenVar('promo-bar.discount-bg')).toBe('var(--promo-bar-discount-bg)')
+     [path] packages/tokens/test/build.test.ts:171:    expect(colorPaths).toEqual(expect.arrayContaining(['"promo-bar.discount-bg"', '"promo-bar.surge-text"', '"color.text.inverse"']))
+     [path] packages/tokens/test/manifest.test.ts:292:    byType: { color: ['color.brand.default', 'promo-bar.discount-bg'], gradient: ['promo-bar.surge-bg'] },
+     [path] packages/ui/test/tag-token-path-types.test.ts:19:  acceptTone({ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' })
+     [path] packages/ui/test/tag.test.tsx:12:      tone: { bg: 'promo-bar.discount-bg', text: 'color.text.inverse' },
+     [path] packages/ui/test/tag.test.tsx:83:      <Tag color="green" tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }}>
+     [path] packages/ui/test/tag.test.tsx:103:    const html = renderToStaticMarkup(<Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }}>满折</Tag>)
+     [path] packages/ui/test/tag.test.tsx:118:    const html = renderToStaticMarkup(<Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }}>满折</Tag>)
+     [path] packages/ui/test/token-ref.test.ts:26:      expect(schema.safeParse('promo-bar.discount-bg').success).toBe(true)
+     [path] packages/ui/test/token-ref.test.ts:86:    expect(isTokenOfKind(manifest, 'promo-bar.discount-bg', 'color')).toBe(true)
+     [path] packages/ui/test/token-ref.test.ts:155:    const value = { tone: { bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }, gradient: 'promo-bar.surge-bg' }
+     [path] packages/ui/test/token-ref.test.ts:159:        { path: ['tone', 'bg'], kind: 'color', value: 'promo-bar.discount-bg' },
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:52:- 每个字段是一个**设计变量路径字符串**（如 `"color.brand.default"`、`"promo-bar.discount-bg"`），
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:320:里的 `<Tag tone={{ bg: 'promo-bar.discount-bg', ... }}>` 是楼层源码里的字面量，不是从
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:425:正常标识符出现）在导出产物里也都是 0 次。`promo-bar.discount-bg`/`promo-bar.surge-bg` 这类
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:427:tone={{ bg: 'promo-bar.discount-bg', ... }}>`），是这个楼层自身逻辑的一部分，不是清单泄漏，
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (9)
+     [path] packages/blocks/src/promo-bar/index.tsx:31:    <Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }} size="18" className="shrink-0">
+     [path] packages/ui/src/contract/token-ref.ts:48:// 点号分隔的小写短横线路径，至少两段（如 "color.brand.default"、"promo-bar.discount-bg"、
+     [path] packages/ui/src/contract/token-ref.ts:151: * 把设计变量路径（如 `"color.brand.default"`、`"promo-bar.discount-bg"`）解析成对应的 CSS 变量
+     [path] packages/ui/src/tag/Tag.tsx:12: * "promo-bar.discount-bg"）。传入后完全覆盖 `color` 预设——见 rules.md「决策：自定义色调何时用」。
+     [path] packages/ui/src/tag/rules.md:58:- 三个字段的取值必须是**已登记的设计变量路径**（如 `"color.brand.default"`、`"promo-bar.discount-bg"`），
+     [path] packages/ui/src/tag/rules.md:87:| 页面/楼层有一个 Figma 精确指定、预设四色都对不上的具体色阶 | 自定义 `tone`（如 `promo-bar.discount-bg` 是 `color.red.400`，不是预设 `red` 的 `color.status.error`） |
+     [path] packages/ui/src/tag/rules.md:95:<Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }} size="18">满折</Tag>
+     [path] packages/ui/src/tag/tag.contract.ts:69:      props: { tone: { bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }, children: '满折' },
+     [path] packages/ui/src/tag/tag.demos.tsx:84:      <Tag tone={{ bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }}>满折</Tag>
+== promo-bar.gold-chip-bg
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:43:          ? { bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }
+  -- test (1)
+     [path] packages/ui/test/tag.test.tsx:95:      <Tag tone={{ bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }}>满55减4</Tag>,
+== promo-bar.gold-chip-border
+  -- test (2)
+     [css] packages/ui/test/tag.test.tsx:97:    expect(html).toContain('border-color:var(--promo-bar-gold-chip-border)')
+     [path] packages/ui/test/tag.test.tsx:95:      <Tag tone={{ bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }}>满55减4</Tag>,
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:43:          ? { bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }
+== promo-bar.gold-chip-text
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:43:          ? { bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }
+  -- test (1)
+     [path] packages/ui/test/tag.test.tsx:95:      <Tag tone={{ bg: 'promo-bar.gold-chip-bg', border: 'promo-bar.gold-chip-border', text: 'promo-bar.gold-chip-text' }}>满55减4</Tag>,
+== promo-bar.red-chip-bg
+  -- docs (29)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/baseline/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/final/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 col
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 co
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/cli/04-check-p2.log:18:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.r
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/verify/2-governance-check-p2.log:18:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/01-check-p2-before.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/03-check-p2-after.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red.
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/fix1/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 co
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #F
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t06-ai/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t07-interactions/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t08-visual/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 co
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FF
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/fix1/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 col
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t11-order-blocks/gates/g10-governance-check.log:38:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/fix1/gates/g10-governance.log:33:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 colo
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/gates/g10-governance.log:33:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t13-order-detail/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 col
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g10-governance-phase2.log:14:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 colo
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates-593ad0d/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/g10-governance-check-p2.log:17:  - exception.snap-frenzy-price-tag-bg-to-red-50（当前状态：已接受）  归并到 color.red.50：ΔE2000=2.19，略高于自动归并阈值：ddds「疯抢价标签」底色 #FFF0F0 与既有变量 col
+  -- census/governance (3)
+     [path] governance/decisions/phase-2.json:169:      "summary": "ddds「疯抢价标签」底色 #FFF0F0 与既有变量 color.red.50（#FFF5F5，已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用）的 ΔE2000 为 2.19，略高于自动归并阈值 2（工具因此判定未命中），但视觉上是同一个「极浅红底」，
+     [path] governance/evidence/phase-2-exceptions.md:160:`tag.bg-red-subtle`/`promo-bar.red-chip-bg`/`price-estimate.header-bg` 等多处组件值引用）的
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:44:          : { bg: 'promo-bar.red-chip-bg', border: 'promo-bar.red-chip-border', text: 'color.price.default' }
+  -- token-src (2)
+     [path] packages/tokens/src/component/price-estimate.json:12:      "$description": "ddds 预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合"
+     [path] packages/tokens/src/semantic/color.light.json:388:        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/
+== promo-bar.red-chip-border
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:21:| `#FFC1C2` | `10204:24268`、`10204:24275` | `color.status.error-border` / `color.red.200` / `promo-bar.red-chip-border`（0.00，0.00） | 相同，复用 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:25:| `#F9C4C5` | `10204:24250` | `color.status.error-border` / `color.red.200` / `promo-bar.red-chip-border`（1.98，0.00） | 可归并（G5），复用并写 ΔE |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:36:| `#F9C4C5` | `I25708:176027;10204:24250` | `color.status.error-border` / `color.red.200` / `promo-bar.red-chip-border`（1.98，0.00） | 可归并（G5），复用并写 ΔE |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:40:| `#FFC1C2` | `I25708:176027;10204:24275` | `color.status.error-border` / `color.red.200` / `promo-bar.red-chip-border`（0.00，0.00） | 相同，复用 |
+  -- census/governance (2)
+     [path] governance/census/2026-09-26-proxy/coverage.json:1050:      "token": "promo-bar.red-chip-border",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:44:          : { bg: 'promo-bar.red-chip-bg', border: 'promo-bar.red-chip-border', text: 'color.price.default' }
+== promo-bar.surge-bg
+  -- test (24)
+     [css] packages/tokens/test/build.test.ts:293:    expect(css).toContain('--promo-bar-surge-bg: linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%);')
+     [css] packages/ui/test/tag.test.tsx:113:    expect(html).toContain('background-image:var(--promo-bar-surge-bg)')
+     [css,path] packages/ui/test/token-ref.test.ts:70:    expect(resolveTokenVar('promo-bar.surge-bg')).toBe('var(--promo-bar-surge-bg)')
+     [path] packages/page/test/validate.test.ts:130: * 是合法颜色路径；`gradient.brand` 是合法渐变路径；故意不登记 `promo-bar.surge-bg`，用来模拟
+     [path] packages/tokens/test/build.test.ts:172:    expect(gradientPaths).toEqual(expect.arrayContaining(['"promo-bar.surge-bg"', '"promo-bar.top-tag-bg"']))
+     [path] packages/tokens/test/manifest.test.ts:274:    const file = writeLiteManifest(dir, { color: ['color.brand.default'], gradient: ['promo-bar.surge-bg'] })
+     [path] packages/tokens/test/manifest.test.ts:278:    expect(manifest.byType.gradient).toEqual(['promo-bar.surge-bg'])
+     [path] packages/tokens/test/manifest.test.ts:292:    byType: { color: ['color.brand.default', 'promo-bar.discount-bg'], gradient: ['promo-bar.surge-bg'] },
+     [path] packages/tokens/test/manifest.test.ts:297:    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'gradient')).toBe(true)
+     [path] packages/tokens/test/manifest.test.ts:301:    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'color')).toBe(false)
+     [path] packages/tokens/test/manifest.test.ts:317:    expect(isTokenOfKind(real, 'promo-bar.surge-bg', 'gradient')).toBe(true)
+     [path] packages/tokens/test/manifest.test.ts:318:    expect(isTokenOfKind(real, 'promo-bar.surge-bg', 'color')).toBe(false)
+     [path] packages/ui/test/tag-token-path-types.test.ts:20:  acceptProps({ gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' })
+     [path] packages/ui/test/tag-token-path-types.test.ts:28:  // @ts-expect-error tone.text 要求颜色类路径，"promo-bar.surge-bg" 是渐变类（$type: gradient）
+     [path] packages/ui/test/tag-token-path-types.test.ts:29:  acceptTone({ text: 'promo-bar.surge-bg' })
+     [path] packages/ui/test/tag.test.tsx:29:    const result = tagContract.props.safeParse({ gradient: 'promo-bar.surge-bg', tone: { text: 'promo-bar.surge-text' }, children: '膨胀' })
+     [path] packages/ui/test/tag.test.tsx:72:    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'color')).toBe(false) // surge-bg 是 $type: gradient
+     [path] packages/ui/test/tag.test.tsx:109:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+     [path] packages/ui/test/token-ref.test.ts:35:      expect(schema.safeParse('promo-bar.surge-bg').success).toBe(true) // 真实存在，但 $type: gradient
+     [path] packages/ui/test/token-ref.test.ts:52:      expect(schema.safeParse('promo-bar.surge-bg').success).toBe(true)
+     [path] packages/ui/test/token-ref.test.ts:90:    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'gradient')).toBe(true)
+     [path] packages/ui/test/token-ref.test.ts:99:    expect(isTokenOfKind(manifest, 'promo-bar.surge-bg', 'color')).toBe(false)
+     [path] packages/ui/test/token-ref.test.ts:155:    const value = { tone: { bg: 'promo-bar.discount-bg', text: 'color.text.inverse' }, gradient: 'promo-bar.surge-bg' }
+     [path] packages/ui/test/token-ref.test.ts:161:        { path: ['gradient'], kind: 'gradient', value: 'promo-bar.surge-bg' },
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:388:- tokenPathSchema('color').safeParse('promo-bar.surge-bg') 期望 true，实际 false
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:425:正常标识符出现）在导出产物里也都是 0 次。`promo-bar.discount-bg`/`promo-bar.surge-bg` 这类
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/tdd/1-red-status-pass.log:610:+   新实现简化为纯色渐变胶囊（`promo-bar.surge-bg` 组件值）+ 常规字重文字，去掉火焰箭头装饰图形——
+     [path] packages/tokens/README.md:266:**组件值里另有 6 个还原了 ddds 真实角度/色标位置的渐变**（也是这次修订的一部分，登记在各自的组件 JSON 里而不是这张表）：`promo-bar.surge-bg`（180deg）、`promo-bar.top-tag-bg`（180deg，多一个 55% 处的中间色标）、`coupon-card.member-bg`（-1.07deg）、`coupon-card.member-button-bg`（
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3593:      "token": "promo-bar.surge-bg",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3595:        "promo-bar.surge-bg"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3767:      "token": "promo-bar.surge-bg",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3769:        "promo-bar.surge-bg"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3336:      "token": "promo-bar.surge-bg",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (5)
+     [path] packages/blocks/src/promo-bar/index.tsx:25:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18" className="shrink-0">
+     [path] packages/blocks/src/promo-bar/rules.md:55:  新实现简化为纯色渐变胶囊（`promo-bar.surge-bg` 组件值）+ 常规字重文字，去掉火焰箭头装饰图形——
+     [path] packages/ui/src/tag/rules.md:98:<Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18">
+     [path] packages/ui/src/tag/tag.contract.ts:74:      props: { gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' },
+     [path] packages/ui/src/tag/tag.demos.tsx:91:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+== promo-bar.surge-border
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (4)
+     [path] packages/blocks/src/promo-bar/index.tsx:25:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18" className="shrink-0">
+     [path] packages/ui/src/tag/rules.md:98:<Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18">
+     [path] packages/ui/src/tag/tag.contract.ts:74:      props: { gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' },
+     [path] packages/ui/src/tag/tag.demos.tsx:91:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+  -- test (2)
+     [path] packages/ui/test/tag-token-path-types.test.ts:20:  acceptProps({ gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' })
+     [path] packages/ui/test/tag.test.tsx:109:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+== promo-bar.surge-label-text
+  -- docs (4)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:81:| `promo-bar.surge-label-text`/`top-label-text` | 标记 `deprecated`，`replacedBy` 分别指向 `text.standard.11`/`text.standard.12` | 任务 8 顺带清理：`git grep` 确认这两个变量从未被 promo-bar 源码
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:49:| 11/14/400 | `10204:24221`、`10204:25983`、`10204:24260` 等 5 处 | `text.standard.11` / `promo-bar.surge-label-text`（行高 14） | 相同，复用 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:58:| 11/14/400 | `I25720:188923;918:13184`、`25720:188946`、`25720:188986` 等 21 处 | `text.standard.11` / `promo-bar.surge-label-text`（行高 14） | 相同，复用 |
+     [leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:265:   用 `git grep -n "surgeLabelText\|topLabelText" -- packages/blocks/src/` 实际确认了零匹配，
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4627:      "token": "promo-bar.surge-label-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4629:        "promo-bar.surge-label-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4466:      "token": "promo-bar.surge-label-text",
+  -- token-src (1)
+     [leaf] packages/tokens/src/component/promo-bar.json:148:      "$description": "已废弃（阶段 3 任务 8）：这个变量登记的是 ddds「膨胀」标签原始的粗斜体艺术字规格，但 promo-bar/rules.md 早在阶段 2 就记录了视觉简化决策——新实现统一用常规字重、非斜体的语义阶梯文字（surge 用 type-standard-11），从未真正引用过这个变量（`git grep` 确认 promo-ba
+== promo-bar.surge-text
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (4)
+     [path] packages/blocks/src/promo-bar/index.tsx:25:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18" className="shrink-0">
+     [path] packages/ui/src/tag/rules.md:98:<Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }} size="18">
+     [path] packages/ui/src/tag/tag.contract.ts:74:      props: { gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' },
+     [path] packages/ui/src/tag/tag.demos.tsx:91:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+  -- test (4)
+     [path] packages/tokens/test/build.test.ts:171:    expect(colorPaths).toEqual(expect.arrayContaining(['"promo-bar.discount-bg"', '"promo-bar.surge-text"', '"color.text.inverse"']))
+     [path] packages/ui/test/tag-token-path-types.test.ts:20:  acceptProps({ gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' })
+     [path] packages/ui/test/tag.test.tsx:29:    const result = tagContract.props.safeParse({ gradient: 'promo-bar.surge-bg', tone: { text: 'promo-bar.surge-text' }, children: '膨胀' })
+     [path] packages/ui/test/tag.test.tsx:109:      <Tag gradient="promo-bar.surge-bg" tone={{ border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }}>
+== promo-bar.top-label-text
+  -- docs (3)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:48:| 12/14/400 | `I10204:23441;918:13207`、`10204:24270`、`10204:24277` 等 6 处 | `text.standard.12` / `text.strike.12` / `promo-bar.top-label-text
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:60:| 12/14/400 | `I25720:188906;4566:38521`、`I25720:188923;918:13185`、`I25720:188929;10232:95919` 等 8 处 | `text.standard.12` / `text.strike.12` / `promo-b
+     [leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-8-report.md:265:   用 `git grep -n "surgeLabelText\|topLabelText" -- packages/blocks/src/` 实际确认了零匹配，
+  -- census/governance (3)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4644:      "token": "promo-bar.top-label-text",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:4646:        "promo-bar.top-label-text"
+     [path] governance/census/2026-09-26-proxy/coverage.json:4480:      "token": "promo-bar.top-label-text",
+== promo-bar.top-tag-bg
+  -- test (3)
+     [css] packages/tokens/test/build.test.ts:294:    expect(css).toContain('--promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);')
+     [path] packages/tokens/test/build.test.ts:172:    expect(gradientPaths).toEqual(expect.arrayContaining(['"promo-bar.surge-bg"', '"promo-bar.top-tag-bg"']))
+     [path] packages/ui/test/tag.test.tsx:34:    const result = tagContract.props.safeParse({ gradient: 'promo-bar.top-tag-bg', tone: { text: 'promo-bar.top-tag-text' }, children: 'TOP' })
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3377:      "token": "promo-bar.top-tag-bg",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:3379:        "promo-bar.top-tag-bg"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3546:      "token": "promo-bar.top-tag-bg",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3548:        "promo-bar.top-tag-bg"
+     [path] governance/census/2026-09-26-proxy/coverage.json:3154:      "token": "promo-bar.top-tag-bg",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:18:      <Tag gradient="promo-bar.top-tag-bg" tone={{ text: 'promo-bar.top-tag-text' }} size="18" className="w-32 shrink-0 justify-center">
+  -- docs (1)
+     [path] packages/tokens/README.md:266:**组件值里另有 6 个还原了 ddds 真实角度/色标位置的渐变**（也是这次修订的一部分，登记在各自的组件 JSON 里而不是这张表）：`promo-bar.surge-bg`（180deg）、`promo-bar.top-tag-bg`（180deg，多一个 55% 处的中间色标）、`coupon-card.member-bg`（-1.07deg）、`coupon-card.member-button-bg`（
+== promo-bar.top-tag-text
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- src (1)
+     [path] packages/blocks/src/promo-bar/index.tsx:18:      <Tag gradient="promo-bar.top-tag-bg" tone={{ text: 'promo-bar.top-tag-text' }} size="18" className="w-32 shrink-0 justify-center">
+  -- test (1)
+     [path] packages/ui/test/tag.test.tsx:34:    const result = tagContract.props.safeParse({ gradient: 'promo-bar.top-tag-bg', tone: { text: 'promo-bar.top-tag-text' }, children: 'TOP' })
+== quality-traceability.card-bg-gradient-1
+  -- src (2)
+     [chain,leaf] packages/blocks/src/quality-traceability/index.tsx:27:const cardBg = `linear-gradient(90deg, ${vars.qualityTraceability.cardBgGradient1} 0%, ${vars.qualityTraceability.cardBgGradient1} 100%), ${vars.qualityTraceability.cardBgGradient2}`
+     [chain,leaf] packages/blocks/src/quality-traceability/rules.md:34:| 第 16 行 `卡片底` | 手写两层 linear-gradient 叠加（rgba(255,255,255,0.4) + -88.62deg 浅绿） | `vars.qualityTraceability.cardBgGradient1/2` | Token 变量化 |
+  -- docs (3)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:285:| gradient | `#FFFFFF@0.4:0,#FFFFFF@0.4:1@90` | 2 | exception | exact → `quality-traceability.card-bg-gradient-1` | 例外 1，同上 |
+     [path] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:318:| 卡片底色（两层渐变） | `ddds:src/blocks/品控溯源/index.tsx:16` | `rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 100%), linear-gradient(-88.62deg, rgb(236,254,243) 31.8
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/verify-table.mjs:76: * （`card-bg-gradient-1` → `cardBgGradient1`），数字之间的保留（`0-5`）；不是合法标识符的键只能用方括号访问 */
+  -- census/governance (7)
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2458:      "token": "quality-traceability.card-bg-gradient-1",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2460:        "quality-traceability.card-bg-gradient-1"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2280:      "token": "quality-traceability.card-bg-gradient-1",
+     [path] governance/decisions/phase-2.json:360:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:496:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/evidence/phase-2-exceptions.md:202:| `gradient` | `GRADIENT_LINEAR\|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90` | 2 | `quality-traceability.card-bg-gradient-1`（`$type: color`，`rgba(255,255,255,0.4)`） |
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== quality-traceability.card-bg-gradient-2
+  -- src (1)
+     [chain,leaf] packages/blocks/src/quality-traceability/index.tsx:27:const cardBg = `linear-gradient(90deg, ${vars.qualityTraceability.cardBgGradient1} 0%, ${vars.qualityTraceability.cardBgGradient1} 100%), ${vars.qualityTraceability.cardBgGradient2}`
+  -- docs (1)
+     [path] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:318:| 卡片底色（两层渐变） | `ddds:src/blocks/品控溯源/index.tsx:16` | `rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 100%), linear-gradient(-88.62deg, rgb(236,254,243) 31.8
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2326:      "token": "quality-traceability.card-bg-gradient-2",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2328:        "quality-traceability.card-bg-gradient-2"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2416:      "token": "quality-traceability.card-bg-gradient-2",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:2418:        "quality-traceability.card-bg-gradient-2"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2244:      "token": "quality-traceability.card-bg-gradient-2",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- other (1)
+     [path] packages/tokens/scripts/build.ts:959:    // cta-bg 1.1095、quality-traceability.card-bg-gradient-2 1.0168）的第二个色标超过 1——这在 CSS
+  -- test (2)
+     [path] packages/tokens/test/figma-writeback.test.ts:199:  // 仓库里 coupon-card.cta-bg（1.1095）、quality-traceability.card-bg-gradient-2（1.0168）两个真实
+     [path] packages/tokens/test/figma-writeback.test.ts:245:  it('真实仓库数据：coupon-card.cta-bg、quality-traceability.card-bg-gradient-2 回写文件里的 position 都落在 0..1，tokens.css 仍渲染真实的超过 100% 的百分比', async () => {
+== review-area.green-tag-bg
+  -- docs (1)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:15:| `#F2FFF4` | `10204:53704`、`10204:53737`、`10204:53740` 等 5 处 | `profile-ad-row.indicator-track` / `review-area.green-tag-bg`（2.02，0.00） | 没
+  -- census/governance (6)
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2964:      "token": "review-area.green-tag-bg",
+     [path] governance/census/2026-09-26-proxy-3/coverage.json:2966:        "review-area.green-tag-bg"
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3113:      "token": "review-area.green-tag-bg",
+     [path] governance/census/2026-09-26-proxy-5/coverage.json:3115:        "review-area.green-tag-bg"
+     [path] governance/census/2026-09-26-proxy/coverage.json:2798:      "token": "review-area.green-tag-bg",
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== sheet.header-height
+  -- src (1)
+     [css] packages/ui/src/sheet/sheet.css:75:  height: var(--sheet-header-height);
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== sheet.max-height
+  -- token-src (3)
+     [css,leaf] packages/tokens/src/component/sheet.json:12:      "$description": "height=\"max85\" 时面板高度占设备容器高度的比例；旧仓库 src/page-engine/templates/半屏面板.tsx 的「最大85%」高度模式固定写死 85%（height/maxHeight 均为 '85%'）。登记为 number 而不是 dimension，因为 DTCG dimension 只接受 px/rem
+     [path] packages/tokens/src/component/coupon-card.json:191:      "$description": "ddds 优惠券卡片「已膨胀」印章旋转角度（transform: rotate(-18.5deg)）。参照 sheet.max-height 的先例登记为不带单位的 number 类型（DTCG 没有角度 $type），组件里用 rotate(calc(var(--coupon-card-stamp-rotation) * 1de
+     [leaf] packages/tokens/src/component/dialog.json:82:      "$description": "阶段 3 任务 10：ddds 弹窗.tsx 第 192 行 scrollable=true 时正文区 maxHeight:240（超出内部滚动，对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值"
+  -- src (9)
+     [css] packages/ui/src/sheet/sheet.css:58:  max-height: calc(var(--sheet-max-height) * 100%);
+     [css] packages/ui/src/sheet/sheet.css:65:  height: calc(var(--sheet-max-height) * 100%);
+     [path] packages/biz/src/coupon-card/CouponCard.tsx:164:    // number 类型组件值（不带单位），按 sheet.max-height 的先例用 calc(... * 1deg) 换算成角度
+     [path] packages/biz/src/coupon-card/rules.md:65:  参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
+     [path] packages/ui/src/sheet/rules.md:34:85% 这个比例登记为组件值 `sheet.max-height`（`packages/tokens/src/component/sheet.json`），不是写死数值。
+     [leaf] packages/blocks/src/profile-ad-row/index.tsx:27:                <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/blocks/src/profile-order-belt/index.tsx:28:                <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/blocks/src/profile-service-grid/index.tsx:32:              <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/ui/src/dialog/Dialog.tsx:273:              <div className={scrollable ? 'w-full overflow-y-auto' : 'w-full'} style={scrollable ? { maxHeight: vars.dialog.descriptionMaxHeight } : undefined}>
+  -- test (2)
+     [chain,leaf] packages/ui/test/browser/overlays.test.tsx:288:    const expectedHeight = Number.parseFloat(values.layout.screen.height) * values.sheet.maxHeight
+     [leaf] apps/docs/test/browser/component-page.test.tsx:608:    const collapsedHeight = parseFloat(getComputedStyle(pre).maxHeight)
+  -- docs (13)
+     [path] docs/superpowers/plans/2026-09-25-phase1-pdp-slice.md:353:4. **行为**：点遮罩、点关闭图标都触发 `onClose`；`height: 'max85'` 时最大高度为容器高度的 85%，这个值登记为组件值 `sheet.max-height`。
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-7-report.md:379:  `review-area.star-empty-opacity`, `sheet.max-height`) — none of those are `type === 'duration'`,
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/tdd/1-red-status-pass.log:248:+   参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
+     [leaf] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:515:| 图标图片 | `ddds:src/dev/pages/我的.tsx:478` | `width: item.w, height: item.h, objectFit: 'contain'` | 楼层内 `<img>` 按原尺寸、`maxWidth: '100%'`、`maxHeight: '100%'`，在 
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/mutation-adrow.log:1:# 变异：ProfileAdRow 的 <img> 把 maxWidth/maxHeight 改成 none（连 Tailwind preflight 的 img max-width:100% 一起取消）并加 shrink-0——图片不再受 40×40 容器约束，
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/mutation-adrow.log:2:# 前两次尝试（只去掉本楼层的 maxWidth/maxHeight、再加 shrink-0）用例仍通过：preflight 的 img { max-width: 100% } 还在起作用，所以变异必须把它也取消
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g13-verify-table.log:264:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddd
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g13-verify-table.log:264:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/manual-check.md:22:| 4.8#4 | ProfileServiceGrid 图标图片 | 实现是 `<img>` 样式 | `packages/blocks/src/profile-service-grid/index.tsx:32`：`<img className="block" style={{ maxWid
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/verify.txt:263:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contain`，结果相
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g13-verify-table.log:265:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/verify.txt:265:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contain`，结果
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/verify-table.txt:266:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contai
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== swiper.indicator-active-dot-color
+  -- docs (2)
+     [css] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:111:| `--active-dot-color` | `--swiper-indicator-active-dot-color` = `color.white.1000` | `#FFFFFF` |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:236:| 指示点选中色 | 关联推荐 `dark.black50`，`~/App/ddds/src/blocks/关联推荐/index.tsx:80` | `swiper.indicator-active-dot-color` = `{color.white.1000}` | `#FFFFFF` | **偏离，有意为之**：同上，取 
+  -- src (1)
+     [css] packages/ui/src/swiper/swiper.css:26:  --active-dot-color: var(--swiper-indicator-active-dot-color);
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== swiper.indicator-dot-color
+  -- docs (2)
+     [css] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:110:| `--dot-color` | `--swiper-indicator-dot-color` = `color.white.1000-a35` | `rgba(255,255,255,0.35)` |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:235:| 指示点未选中色 | 关联推荐 `dark.black20`（白卡片场景），`~/App/ddds/src/blocks/关联推荐/index.tsx:80` | `swiper.indicator-dot-color` = `{color.white.1000-a35}` | `rgba(255,255,255,0.35)`
+  -- src (1)
+     [css] packages/ui/src/swiper/swiper.css:25:  --dot-color: var(--swiper-indicator-dot-color);
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== swiper.indicator-dot-radius
+  -- docs (3)
+     [css] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:113:| `--dot-border-radius` / `--active-dot-border-radius` | `--swiper-indicator-dot-radius` = `radius.full` | `9999px` |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:234:| 指示点圆角 | 关联推荐 `borderRadius:'50%'`，`~/App/ddds/src/blocks/关联推荐/index.tsx:80` | `swiper.indicator-dot-radius` = `{radius.full}` | `9999px` | 等价匹配（`radius.full` 是本设计系
+     [path] docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md:186:**放得下的表格不受影响**：1440 宽 166 张、1024 宽 161 张放得下的表格，有没有外面那层容器，表格的位置、宽高和下方的间距都一样（逐张比对）；169 张表格（使用规则与指南）现在每张外面都有容器；比正文列宽的表格（1440 宽 3 张，1024 宽 8 张，900 宽 4 张，640 宽 34 张）在容器里横向滚动
+  -- src (2)
+     [css] packages/ui/src/swiper/swiper.css:29:  --dot-border-radius: var(--swiper-indicator-dot-radius);
+     [css] packages/ui/src/swiper/swiper.css:30:  --active-dot-border-radius: var(--swiper-indicator-dot-radius);
+  -- test (1)
+     [path] apps/docs/test/browser/shell.test.tsx:1140:// 最终评审复查（裁决 P35）：组件值页里 `swiper.indicator-dot-radius` 是 9999px 的全圆角值，画成横条就有一万多像素宽，任何宽度下整页都能横向滚动
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== swiper.indicator-dot-size
+  -- docs (2)
+     [css] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:112:| `--dot-size` / `--active-dot-size` | `--swiper-indicator-dot-size` = `size.6` | `6px`（两者用同一个变量，见 §2.1 决策 1） |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:232:| 指示点直径 | 关联推荐翻页点 `width:6,height:6`，`~/App/ddds/src/blocks/关联推荐/index.tsx:80` | `swiper.indicator-dot-size` = `{size.6}` | `6px` | 精确匹配（借用同类证据，非本组件专属） |
+  -- src (2)
+     [css] packages/ui/src/swiper/swiper.css:27:  --dot-size: var(--swiper-indicator-dot-size);
+     [css] packages/ui/src/swiper/swiper.css:28:  --active-dot-size: var(--swiper-indicator-dot-size);
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== swiper.indicator-dot-spacing
+  -- docs (2)
+     [css] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:114:| `--dot-spacing` | `--swiper-indicator-dot-spacing` = `space.6` | `6px` |
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-13b-report.md:233:| 指示点间距 | 关联推荐 `gap:6`，`~/App/ddds/src/blocks/关联推荐/index.tsx:77` | `swiper.indicator-dot-spacing` = `{space.6}` | `6px` | 精确匹配（同上） |
+  -- src (1)
+     [css] packages/ui/src/swiper/swiper.css:31:  --dot-spacing: var(--swiper-indicator-dot-spacing);
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== tab.padding-x-two-col
+  -- test (2)
+     [path] apps/docs/test/browser/tokens-categories.test.tsx:132:    expect(screen.container.textContent).toContain('tab.padding-x-two-col')
+     [path] tools/figma/test/coverage.test.ts:83:    // 阶段 3 任务 4 需求 1：选项卡的一次性间距值（真实仓库里的 tab.padding-x-two-col=60px 同款场景）
+  -- docs (32)
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-12-report.md:129:`packages/tokens/src/component/tab.json` 的 `tab.padding-x-two-col`：
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-12-report.md:135:2. 旧的 `tab.padding-x-two-col` 打 `deprecated: { replacedBy: "tabs.padding-x-two-col", since:
+     [path] docs/superpowers/reports/2026-09-28-phase3-evidence/task-4-report.md:287:| spacing | `60` | 2 | exception | exact → `tab.padding-x-two-col` | 例外 1，间距组件层归属 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/baseline/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t01-gates/final/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t02-device/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/cli/04-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/nu
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/fix1/verify/2-governance-check-p2.log:28:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t03-governance/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/01-check-p2-before.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/cli/03-check-p2-after.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numbe
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 di
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t04-guards/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t06-ai/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t07-interactions/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t08-visual/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensi
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t11-order-blocks/gates/g10-governance-check.log:48:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dime
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/fix1/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t12-checkout/gates/g10-governance.log:43:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/numb
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t13-order-detail/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 d
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dim
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/b/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimen
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g10-governance-phase2.log:24:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15fix/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/n
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates-593ad0d/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/g10-governance-check-p2.log:27:  - exception.component-scoped-values-outside-category-matching（当前状态：已推翻；说明：阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimensio
+  -- census/governance (4)
+     [path] governance/decisions/phase-2.json:360:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:496:      "detail": "7 组取值：gradient GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90 ×2（quality-traceability.title-gradient-overlay，$type 已改为 color）；gradient GRADIENT_LINEAR|#FFFFFF@0.4:0,#FFFFFF@0.4:1@90 ×2（
+     [path] governance/decisions/phase-2.json:528:      "note": "阶段 3 任务 4：coverage.ts 的间距/圆角/透明度类别新增组件层候选（一次性 dimension/number 组件值，按 componentMap 归属，与颜色/文字/阴影/渐变已有的分档一致）；渐变类别新增全部色标同色的伪渐变退回按颜色比对。本例外登记的 7 条取值（gradient #000000@0.6×2、gradient #FFFFFF@0.4×
+     [path] governance/evidence/phase-2-exceptions.md:204:| `spacing` | `60` | 2 | `tab.padding-x-two-col` = 60px |
+  -- src (2)
+     [path] packages/ui/src/tabs/rules.md:85:任务 5 就已经按普查证据预登记为 `tab.padding-x-two-col`，本任务落地时按弃用流程改名
+     [leaf] packages/ui/src/tabs/Tabs.tsx:145:        ...(items.length === 2 ? { paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol } : {}),
+== tag.border-green-subtle
+  -- docs (2)
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map-components.md:26:| `#B3E9C6` | `10204:24251` | `color.status.success-border` / `color.green.200` / `tag.border-green-subtle`（0.00，0.00） | 相同，复用 |
+     [path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:38:| `#B3E9C6` | `I25708:176027;10204:24251` | `color.status.success-border` / `color.green.200` / `tag.border-green-subtle`（0.00，0.00） | 相同，复用 |
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+== toast.bg
+  -- src (2)
+     [css] packages/ui/src/toast/toast.css:23:  background-color: var(--toast-bg);
+     [chain,path] packages/ui/src/toast/rules.md:50:`packages/tokens/src/component/toast.json`（`toast.bg`/`.radius`/`.padding`/`.min-width`/
+  -- census/governance (6)
+     [chain,path] governance/census/2026-09-26-proxy-3/coverage.json:2770:      "token": "toast.bg",
+     [chain,path] governance/census/2026-09-26-proxy-3/coverage.json:2772:        "toast.bg"
+     [chain,path] governance/census/2026-09-26-proxy-5/coverage.json:2914:      "token": "toast.bg",
+     [chain,path] governance/census/2026-09-26-proxy-5/coverage.json:2916:        "toast.bg"
+     [chain,path] governance/census/2026-09-26-proxy/coverage.json:2646:      "token": "toast.bg",
+     [chain,path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- token-src (1)
+     [chain,path] packages/tokens/src/component/menu.json:12:      "$description": "阶段 3 任务 10：ddds Menu.tsx 第 7 行 MENU_BG = rgba(0,0,0,0.8)——深色半透明背景，箭头与菜单主体共用，源码注释自己标注为「Figma 专属值 — 深色菜单背景，不在全局 token 中」。语义色板的黑色不透明度阶梯没有 80% 这一档，登记为组件值。与 toast.bg（packages/toke
+  -- test (1)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:973:    expect(style.backgroundColor).toBe(values.toast.bg)
+== toast.blur
+  -- src (2)
+     [css] packages/ui/src/toast/toast.css:26:   * 拆进变量里；被替换的 --toast-blur 仍然是纯 dimension（2px），没有写死数值。 */
+     [css] packages/ui/src/toast/toast.css:30:  backdrop-filter: blur(var(--toast-blur));
+  -- census/governance (1)
+     [chain,path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- token-src (1)
+     [chain,path] packages/tokens/src/component/notification.json:23:      "$description": "阶段 3 任务 9：ddds「Notification」重要度=默认（左侧≠标签）的 `backdrop-blur-sm`（src/components/Notification/Notification.tsx 第 32 行），ddds 用的是 Tailwind v3 默认模糊阶梯（`sm`=4px），与语义值 blur.gla
+  -- test (1)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:981:    expect(style.backdropFilter).toBe(`blur(${values.toast.blur})`)
+== toast.max-width
+  -- src (8)
+     [css] packages/ui/src/toast/toast.css:32:  max-width: var(--toast-max-width);
+     [leaf] packages/biz/src/icon-grid/IconGrid.tsx:216:                    maxWidth: '100%',
+     [leaf] packages/biz/src/today-frenzy/TodayFrenzy.tsx:211:                maxWidth: vars.todayFrenzy.flipCardImageWidth,
+     [leaf] packages/biz/src/today-frenzy/TodayFrenzy.tsx:223:                maxWidth: vars.todayFrenzy.flipCardImageWidth,
+     [leaf] packages/blocks/src/profile-ad-row/index.tsx:27:                <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/blocks/src/profile-order-belt/index.tsx:28:                <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/blocks/src/profile-service-grid/index.tsx:32:              <img src={item.image} alt="" className="block" style={{ maxWidth: '100%', maxHeight: '100%' }} />
+     [leaf] packages/ui/src/menu/Menu.tsx:202:        style={{ backgroundColor: vars.menu.bg, maxWidth: vars.menu.maxWidth }}
+  -- test (1)
+     [chain,leaf] packages/ui/test/browser/overlays.test.tsx:980:    expect(style.maxWidth).toBe(values.toast.maxWidth)
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- docs (14)
+     [leaf] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:515:| 图标图片 | `ddds:src/dev/pages/我的.tsx:478` | `width: item.w, height: item.h, objectFit: 'contain'` | 楼层内 `<img>` 按原尺寸、`maxWidth: '100%'`、`maxHeight: '100%'`，在 
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/mutation-adrow.log:1:# 变异：ProfileAdRow 的 <img> 把 maxWidth/maxHeight 改成 none（连 Tailwind preflight 的 img max-width:100% 一起取消）并加 shrink-0——图片不再受 40×40 容器约束，
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t09-profile-assets/fix1/mutation-adrow.log:2:# 前两次尝试（只去掉本楼层的 maxWidth/maxHeight、再加 shrink-0）用例仍通过：preflight 的 img { max-width: 100% } 还在起作用，所以变异必须把它也取消
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/nodes/10204-23480.json:7042:        "maxWidth": 290,
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/nodes/25708-175995.json:9052:            "maxWidth": 290,
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/nodes/25720-188895.json:12330:                "maxWidth": 211,
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/nodes/4470-134364.json:8108:                    "maxWidth": 120,
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/fix1/gates/g13-verify-table.log:264:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddd
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/gates/g13-verify-table.log:264:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/manual-check.md:22:| 4.8#4 | ProfileServiceGrid 图标图片 | 实现是 `<img>` 样式 | `packages/blocks/src/profile-service-grid/index.tsx:32`：`<img className="block" style={{ maxWid
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t14-table/verify.txt:263:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contain`，结果相
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/gates/g13-verify-table.log:265:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/verify.txt:265:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contain`，结果
+     [leaf] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/verify-table.txt:266:MANUAL 4.8#4 图标图片 实现「楼层内 `<img>` 按原尺寸」不是设计变量；实现「`maxWidth: '100%'`」不是设计变量；实现「`maxHeight: '100%'`，在 40×40 容器里居中」不是设计变量 → 人工结论：一致（ddds 给原宽高加 `contai
+== toast.min-width
+  -- src (12)
+     [css] packages/ui/src/toast/toast.css:37:  min-width: var(--toast-min-width);
+     [leaf] packages/biz/src/product-card/ProductCard.tsx:443:        <div className="flex flex-1 items-start justify-end" style={{ height: vars.size['14'], minWidth: vars.size['1'] }}>
+     [leaf] packages/biz/src/product-info-list/ProductInfoList.tsx:107:                minWidth: vars.size['0'],
+     [leaf] packages/biz/src/search-bar/SearchBar.tsx:74:          minWidth: vars.size['0'],
+     [leaf] packages/biz/src/search-bar/SearchBar.tsx:119:            minWidth: vars.size['0'],
+     [leaf] packages/blocks/src/ingredient-nutrition/index.tsx:98:            minWidth: 0,
+     [leaf] packages/blocks/src/ingredient-nutrition/index.tsx:221:              minWidth: 0,
+     [leaf] packages/blocks/src/product-waterfall/index.tsx:27:        <div style={{ flex: 1, minWidth: vars.size['0'], display: 'flex', flexDirection: 'column', gap: vars.space['9'] }}>
+     [leaf] packages/blocks/src/product-waterfall/index.tsx:48:        <div style={{ flex: 1, minWidth: vars.size['0'], display: 'flex', flexDirection: 'column', gap: vars.space['9'] }}>
+     [leaf] packages/blocks/src/profile-header/index.tsx:51:  minWidth: 0,
+     [leaf] packages/blocks/src/profile-header/index.tsx:117:      <div className="relative overflow-hidden rounded-card" style={{ flex: 1, minWidth: 0, height: '100%' }}>
+     [leaf] packages/blocks/src/quality-traceability/index.tsx:32:  minWidth: 0,
+  -- test (2)
+     [chain,leaf] packages/ui/test/browser/overlays.test.tsx:979:    expect(style.minWidth).toBe(values.toast.minWidth)
+     [leaf] tools/figma/test/proxy-ddds-source.test.ts:855:        "const 标题样式 = { flex: 1, minWidth: 0, fontSize: 16, lineHeight: '18px', color: dark.black90 } as const",
+  -- census/governance (1)
+     [path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- docs (3)
+     [leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-11-report.md:226:| Tab item sizing | `flex:'1 0 0', minWidth:0, height:44` — 底部导航.tsx:258-260 (fix round 1 correction: was mis-cited as 259-261) | `flex-1 min-w-0` + `size['44']` | fl
+     [leaf] docs/superpowers/reports/2026-09-28-phase3-evidence/task-11-report.md:234:| Badge shape (count, small) | `minWidth:12,height:12,padding:'0 3px',radius:8,fontSize:10,lineHeight:12,weight:500` — 底部导航.tsx:281-292 | `<Badge size="small" type="c
+     [leaf] docs/superpowers/reports/2026-09-29-phase4-5-evidence/ddds-comparison-table.md:271:| 列内卡片间距 | `ddds:src/blocks/商品瀑布流/index.tsx:44` | `flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 9` | `size.0`、`space.9` | 0px、9px | 一
+== toast.padding
+  -- src (1)
+     [css] packages/ui/src/toast/toast.css:36:  padding: var(--toast-padding);
+  -- census/governance (1)
+     [chain,path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- test (4)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:975:    expect(style.paddingTop).toBe(values.toast.padding)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:976:    expect(style.paddingRight).toBe(values.toast.padding)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:977:    expect(style.paddingBottom).toBe(values.toast.padding)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:978:    expect(style.paddingLeft).toBe(values.toast.padding)
+== toast.radius
+  -- src (1)
+     [css] packages/ui/src/toast/toast.css:24:  border-radius: var(--toast-radius);
+  -- census/governance (1)
+     [chain,path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- test (1)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:974:    expect(style.borderRadius).toBe(values.toast.radius)
+== toast.text
+  -- src (1)
+     [css] packages/ui/src/toast/toast.css:31:  font: var(--toast-text);
+  -- docs (1)
+     [chain,path] docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/value-map.md:67:| 14/18/400 | `25720:188939` | `text.paragraph.14` / `toast.text`（行高 18） | 相同，复用 |
+  -- census/governance (1)
+     [chain,path] governance/pending/phase-1.json:28:      "detail": "ad-slot.height\nadd-to-cart-bar.ai-badge-radius\nadd-to-cart-bar.ai-badge-text\nbadge.count-padding-x-large\nbadge.count-padding-x-small\nbadge.dot-size-large\nbadge.dot-size-small\nbadge.
+  -- test (3)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:982:    expect(style.fontSize).toBe(values.toast.text.fontSize)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:983:    expect(style.lineHeight).toBe(values.toast.text.lineHeight)
+     [chain,path] packages/ui/test/browser/overlays.test.tsx:984:    expect(style.fontWeight).toBe(String(values.toast.text.fontWeight))
+
+#### SUMMARY
+add-to-cart-bar.badge-text	src=13 test=1 token-src=1 census/governance=2 docs=8 other=3
+button.danger-gradient-bg	src=0 test=0 token-src=0 census/governance=4 docs=4 other=0
+checkout-price-detail.tag-border	src=3 test=0 token-src=0 census/governance=1 docs=4 other=0
+coupon-card.content-padding-right-with-button	src=0 test=0 token-src=0 census/governance=7 docs=30 other=0
+home-hero-info.spec-chip-text	src=0 test=0 token-src=0 census/governance=6 docs=4 other=0
+icon-grid.badge-font-size	src=0 test=0 token-src=0 census/governance=1 docs=0 other=0
+menu.arrow-right	src=17 test=5 token-src=1 census/governance=1 docs=5 other=2
+nav-bar.badge-text	src=14 test=1 token-src=0 census/governance=3 docs=7 other=3
+product-card.image-badge-gradient-blue	src=0 test=0 token-src=0 census/governance=6 docs=0 other=0
+product-card.image-badge-gradient-green	src=0 test=0 token-src=0 census/governance=6 docs=0 other=0
+product-card.image-badge-mini-text	src=0 test=0 token-src=0 census/governance=7 docs=0 other=0
+product-card.image-badge-shadow	src=0 test=0 token-src=0 census/governance=8 docs=0 other=0
+product-card.image-badge-text	src=0 test=0 token-src=0 census/governance=6 docs=0 other=0
+product-card.image-badge-text-dark	src=0 test=0 token-src=0 census/governance=4 docs=3 other=0
+product-card.image-badge-text-style	src=1 test=0 token-src=2 census/governance=7 docs=2 other=0
+product-card.image-tag-right-gap	src=0 test=0 token-src=0 census/governance=7 docs=30 other=0
+product-card.light-green-badge-bg	src=0 test=0 token-src=0 census/governance=6 docs=0 other=0
+product-image-tag-single.bg-green	src=1 test=0 token-src=0 census/governance=3 docs=0 other=0
+product-image-tag-single.bg-orange	src=1 test=0 token-src=0 census/governance=3 docs=0 other=0
+product-image-tag-single.bg-pink	src=1 test=0 token-src=0 census/governance=3 docs=0 other=0
+product-image-tag-single.border-gray	src=1 test=0 token-src=0 census/governance=3 docs=1 other=0
+product-image-tag-single.border-red	src=1 test=0 token-src=0 census/governance=0 docs=2 other=0
+product-image-tag-single.text	src=0 test=0 token-src=0 census/governance=1 docs=0 other=0
+product-image-tag-single.text-gray	src=1 test=0 token-src=0 census/governance=3 docs=2 other=0
+product-image-tag-single.text-red	src=1 test=0 token-src=0 census/governance=0 docs=2 other=0
+product-main-image.dim-gradient-bottom	src=0 test=0 token-src=0 census/governance=6 docs=4 other=0
+product-main-image.dim-gradient-top	src=0 test=0 token-src=0 census/governance=6 docs=4 other=0
+promo-activities.item-text	src=0 test=0 token-src=0 census/governance=6 docs=1 other=0
+promo-bar.discount-bg	src=9 test=13 token-src=0 census/governance=1 docs=4 other=0
+promo-bar.gold-chip-bg	src=1 test=1 token-src=0 census/governance=1 docs=0 other=0
+promo-bar.gold-chip-border	src=1 test=2 token-src=0 census/governance=1 docs=0 other=0
+promo-bar.gold-chip-text	src=1 test=1 token-src=0 census/governance=1 docs=0 other=0
+promo-bar.red-chip-bg	src=1 test=0 token-src=2 census/governance=3 docs=29 other=0
+promo-bar.red-chip-border	src=1 test=0 token-src=0 census/governance=2 docs=4 other=0
+promo-bar.surge-bg	src=5 test=24 token-src=0 census/governance=6 docs=4 other=0
+promo-bar.surge-border	src=4 test=2 token-src=0 census/governance=1 docs=0 other=0
+promo-bar.surge-label-text	src=0 test=0 token-src=1 census/governance=3 docs=4 other=0
+promo-bar.surge-text	src=4 test=4 token-src=0 census/governance=1 docs=0 other=0
+promo-bar.top-label-text	src=0 test=0 token-src=0 census/governance=3 docs=3 other=0
+promo-bar.top-tag-bg	src=1 test=3 token-src=0 census/governance=6 docs=1 other=0
+promo-bar.top-tag-text	src=1 test=1 token-src=0 census/governance=1 docs=0 other=0
+quality-traceability.card-bg-gradient-1	src=2 test=0 token-src=0 census/governance=7 docs=3 other=0
+quality-traceability.card-bg-gradient-2	src=1 test=2 token-src=0 census/governance=6 docs=1 other=1
+review-area.green-tag-bg	src=0 test=0 token-src=0 census/governance=6 docs=1 other=0
+sheet.header-height	src=1 test=0 token-src=0 census/governance=1 docs=0 other=0
+sheet.max-height	src=9 test=2 token-src=3 census/governance=1 docs=13 other=0
+swiper.indicator-active-dot-color	src=1 test=0 token-src=0 census/governance=1 docs=2 other=0
+swiper.indicator-dot-color	src=1 test=0 token-src=0 census/governance=1 docs=2 other=0
+swiper.indicator-dot-radius	src=2 test=1 token-src=0 census/governance=1 docs=3 other=0
+swiper.indicator-dot-size	src=2 test=0 token-src=0 census/governance=1 docs=2 other=0
+swiper.indicator-dot-spacing	src=1 test=0 token-src=0 census/governance=1 docs=2 other=0
+tab.padding-x-two-col	src=2 test=2 token-src=0 census/governance=4 docs=32 other=0
+tag.border-green-subtle	src=0 test=0 token-src=0 census/governance=1 docs=2 other=0
+toast.bg	src=2 test=1 token-src=1 census/governance=6 docs=0 other=0
+toast.blur	src=2 test=1 token-src=1 census/governance=1 docs=0 other=0
+toast.max-width	src=8 test=1 token-src=0 census/governance=1 docs=14 other=0
+toast.min-width	src=12 test=2 token-src=0 census/governance=1 docs=3 other=0
+toast.padding	src=1 test=4 token-src=0 census/governance=1 docs=0 other=0
+toast.radius	src=1 test=1 token-src=0 census/governance=1 docs=0 other=0
+toast.text	src=1 test=3 token-src=0 census/governance=1 docs=1 other=0
