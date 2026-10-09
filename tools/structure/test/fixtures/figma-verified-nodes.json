@@ -358,22 +358,22 @@
       "node": "12321:43156",
       "file": "AJikPirZmrpaP59L6Gqhnn",
       "name": "我的（过期会员态）",
-      "basis": "design-link",
-      "note": "没有经 API 核对；文件 key 来自设计稿链接原文，记录见 docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t05-overlay-placeholders/sources-verify.log"
+      "basis": "figma-api",
+      "note": "2026-10-09 主会话用 Figma API 核对：节点在 AJikPirZmrpaP59L6Gqhnn 中存在（图层名「过期会员」）"
     },
     {
       "node": "19356:26329",
       "file": "AJikPirZmrpaP59L6Gqhnn",
       "name": "首页",
-      "basis": "design-link",
-      "note": "没有经 API 核对；文件 key 来自设计稿链接原文（figma.com/design/AJikPirZmrpaP59L6Gqhnn/…?node-id=19356-26329），记录同上"
+      "basis": "figma-api",
+      "note": "2026-10-09 主会话用 Figma API 核对：节点在 AJikPirZmrpaP59L6Gqhnn 中存在（图层名「方案1」）"
     },
     {
       "node": "19364:84030",
       "file": "AJikPirZmrpaP59L6Gqhnn",
       "name": "分类页",
-      "basis": "design-link",
-      "note": "没有经 API 核对；文件 key 来自设计稿链接原文（figma.com/design/AJikPirZmrpaP59L6Gqhnn/…?node-id=19364-84030），记录同上"
+      "basis": "figma-api",
+      "note": "2026-10-09 主会话用 Figma API 核对：节点在 AJikPirZmrpaP59L6Gqhnn 中存在（图层名「分类页」）"
     }
   ]
 }
