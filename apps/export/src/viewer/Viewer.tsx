@@ -1,6 +1,6 @@
 // 单文件导出的查看器：顶部工具条（状态下拉、屏宽切换、楼层轮廓开关）+ 手机框里的 PageView。
 // 屏宽默认跟随参考机型 layout.screen.width（设计负责人 2026-09-30 决定 D-7 起为 390，按钮文字取自设计变量）；另留一个「375」
-// （viewer.screen-width-375）供与 ddds 组件示例对照——ddds 组件示例多按 375 宽写，ddds 查看器同样提供 375/390 两档。
+// （viewer.screen-width-375）供与按 375 宽绘制的设计稿对照。
 // 页面本身的数据（config/registry/mocks/assets）来自构建时生成的虚拟模块，查看器只负责交互态。
 import { useEffect, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
@@ -9,7 +9,7 @@ import { PageView } from '@ddmc-ds/page'
 import type { Issue } from '@ddmc-ds/page'
 import { assets, config, mocks, registry } from 'virtual:ddmc-page'
 
-/** 'device'：参考机型，跟随 layout.screen.width；'375'：与 ddds 对照用的 375 宽（viewer.screen-width-375，见 viewer.css） */
+/** 'device'：参考机型，跟随 layout.screen.width；'375'：与按 375 宽绘制的设计稿对照用（viewer.screen-width-375，见 viewer.css） */
 type ScreenWidth = 'device' | '375'
 
 /** 按钮文字：从页面上已经生效的设计变量读像素数（根节点上的取值，查看器切到 375 时只覆盖包着 PageView 的容器，不影响这里）。

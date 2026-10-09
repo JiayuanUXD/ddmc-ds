@@ -112,7 +112,7 @@ describe('exception 待确认项与决定（阶段 2 任务 3）', () => {
       phase: 2,
       kind: 'exception',
       title: '遮罩透明度例外',
-      summary: '弹窗遮罩沿用 ddds 实际值，不新增变量',
+      summary: '弹窗遮罩沿用设计取值，不新增变量',
       ref: 'governance/census/2026-09-26-proxy/values.json',
       values: [{ group: 'opacity', key: '0.6' }],
     })

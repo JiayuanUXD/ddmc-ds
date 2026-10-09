@@ -26,12 +26,12 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 - 首页楼层（6）：HomeHeader、HomeBanner、HomeIconGrid、HomeTodayFrenzy、HomeFeatures、ProductWaterfall；
 - 分类页楼层（2）：CategoryHeader、CategoryView；
 - 购物车楼层（3）：CartHeader、CartItemGroup、CartSettleBar；
-- 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 按 ddds 我的.tsx 的容器边界拆出权益栏与广告位）；
+- 「我的」页楼层（5）：ProfileHeader、ProfileBenefitBar、ProfileOrderBelt、ProfileAdRow、ProfileServiceGrid（接手 T9 按设计稿「我的」页的容器边界拆出权益栏与广告位）；
 - 履约与订单楼层（13）：PageNotice、CheckoutAddressDelivery、CheckoutMemberCard、CheckoutPriceDetail、CheckoutPayBar、OrderStatusHeader、OrderActionBar、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot、OrderItem、OrderItemCorridor（接手 T12 按 Figma 提单页帧新建 PageNotice、CheckoutMemberCard、CheckoutPriceDetail；接手 T13 按 Figma 订单详情帧新建 OrderStatusHeader、OrderRiderPanel、OrderInfoRows、OrderRewardEntry、AdSlot，并按 Q8 删除没有设计来源的 OrderTimeline）。
 
 **核心业务页面（7）**：首页 `home`、分类页 `category`、购物车页 `cart`、「我的」个人中心 `profile`、商品详情页 `product-detail`、结算提单页 `checkout`、订单详情页 `order-detail`。
 
-**draft（14，`rules.md`「## 组件状态：draft」小节写明原因）**：按钮 Button、列表行 Cell、横条 HomeIndicator、图标 Icon、图片查看器 ImageViewer、无限滚动 InfiniteScroll、标题栏 NavBar、可按压容器 Pressable、半屏面板 Sheet、超椭圆 Squircle、状态栏 StatusBar、轮播 Swiper、标题前标签 TitleTag、轻提示 Toast。其中 Swiper/ImageViewer/InfiniteScroll 是阶段 4 新增但视觉证据不足/含未核实推断，其余 11 个是阶段 1 遗留（缺与 ddds 逐项对照的证据表，不是阶段 4/5 引入的回归）。
+**draft（14，`rules.md`「## 组件状态：draft」小节写明原因）**：按钮 Button、列表行 Cell、横条 HomeIndicator、图标 Icon、图片查看器 ImageViewer、无限滚动 InfiniteScroll、标题栏 NavBar、可按压容器 Pressable、半屏面板 Sheet、超椭圆 Squircle、状态栏 StatusBar、轮播 Swiper、标题前标签 TitleTag、轻提示 Toast。其中 Swiper/ImageViewer/InfiniteScroll 是阶段 4 新增但视觉证据不足/含未核实推断，其余 11 个是阶段 1 遗留（缺逐项对照的证据表，不是阶段 4/5 引入的回归）。
 
 ## 文档站
 

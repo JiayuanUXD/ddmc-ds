@@ -1,8 +1,7 @@
 // 单文件 HTML 导出：逐页构建，写 dist-html/<id>.html、每页的第三方许可声明 dist-html/<id>.third-party-notices.txt（接手整修 B）
 // 与 dist-html/index.html 索引，打印体积；
 // 单页超过 2.2 MB（D-5，见下面 MAX_BYTES）时报错退出，并列出各部分（JS/CSS/图片/其它）的占用。
-// 参考只读的 ~/App/ddds/scripts/build-html.ts、scripts/html-index.ts 重写：英文标识符，
-// 按本仓库的新架构（@ddmc-ds/page/core 校验、per-page registry、JPEG 压缩）实现。
+// 英文标识符，按本仓库的架构（@ddmc-ds/page/core 校验、per-page registry、JPEG 压缩）实现。
 //
 // 用法：pnpm export [页面 id...]（不传则导出 content/pages/ 下全部页面）
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
