@@ -1,0 +1,30 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/docs
+
+ ❯ |unit| test/docs-tokens.test.ts (31 tests | 1 failed) 13ms
+     × 预览舞台：浅色是白色，深色是深色（#1A1A1A，与 surface 同值）；组件自己的浅色画布 stage 在两个主题下都是白色 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/docs-tokens.test.ts > 浅色底色层次与导航灰度（跟进计划 F1） > 预览舞台：浅色是白色，深色是深色（#1A1A1A，与 surface 同值）；组件自己的浅色画布 stage 在两个主题下都是白色
+AssertionError: 组件只有浅色：画布不跟着变深: expected '#1A1A1A' to be '#FFFFFF' // Object.is equality
+
+Expected: "#FFFFFF"
+Received: "#1A1A1A"
+
+ ❯ test/docs-tokens.test.ts:146:56
+    144|     expect(dark('docs.color.preview-stage'), '深色舞台与页面底分得开').not.toBe(d…
+    145|     expect(light('docs.color.stage')).toBe('#FFFFFF')
+    146|     expect(dark('docs.color.stage'), '组件只有浅色：画布不跟着变深').toBe('#FFFFFF')
+       |                                                        ^
+    147|   })
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  20:23:59
+   Duration  124ms (transform 20ms, setup 0ms, import 33ms, tests 13ms, environment 0ms)
+

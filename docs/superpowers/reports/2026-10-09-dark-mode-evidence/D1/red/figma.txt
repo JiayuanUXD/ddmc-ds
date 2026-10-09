@@ -1,0 +1,73 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/tools/figma
+
+ ❯ test/dark-palette.test.ts (3 tests | 3 failed) 4ms
+     × 复用：说明里写的「夜间值与已有原始色的色差」按 ΔE2000 复算一致且小于合并阈值，这一条确实引用那个原始色 2ms
+     × 新登记的暗色原始色：说明写出处与最近原始色的色差，复算一致且不小于合并阈值（否则应该复用） 2ms
+     × #515151（#CCCCCC 的夜间值，语义颜色没用到）复用 color.neutral.700：写在治理项 tokens.darkPalette 里，色差复算一致且小于合并阈值 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dark-palette.test.ts > 暗色原始色补齐的色差（暗黑模式 D1） > 复用：说明里写的「夜间值与已有原始色的色差」按 ΔE2000 复算一致且小于合并阈值，这一条确实引用那个原始色
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens/src/semantic/color.dark.json'
+ ❯ darkEntries test/dark-palette.test.ts:38:19
+     36|     for (const [k, v] of Object.entries(n)) if (!k.startsWith('$')) wa…
+     37|   }
+     38|   walk(JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/se…
+       |                   ^
+     39|   return out
+     40| }
+ ❯ test/dark-palette.test.ts:44:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/dark-palette.test.ts > 暗色原始色补齐的色差（暗黑模式 D1） > 新登记的暗色原始色：说明写出处与最近原始色的色差，复算一致且不小于合并阈值（否则应该复用）
+AssertionError: expected [] to deeply equal [ 'color.blue.900', …(11) ]
+
+- Expected
++ Received
+
+- [
+-   "color.blue.900",
+-   "color.blue.950",
+-   "color.green.800",
+-   "color.green.900",
+-   "color.neutral.400",
+-   "color.neutral.650",
+-   "color.neutral.800",
+-   "color.orange.800",
+-   "color.orange.900",
+-   "color.rank-gold.850",
+-   "color.red.900",
+-   "color.red.950",
+- ]
++ []
+
+ ❯ test/dark-palette.test.ts:58:45
+     56|   it('新登记的暗色原始色：说明写出处与最近原始色的色差，复算一致且不小于合并阈值（否则应该复用）', () => {
+     57|     const added = primitives.filter((t) => (t.description ?? '').inclu…
+     58|     expect(added.map((t) => t.path).sort()).toEqual([
+       |                                             ^
+     59|       'color.blue.900', 'color.blue.950', 'color.green.800', 'color.gr…
+     60|       'color.neutral.800', 'color.orange.800', 'color.orange.900', 'co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/dark-palette.test.ts > 暗色原始色补齐的色差（暗黑模式 D1） > #515151（#CCCCCC 的夜间值，语义颜色没用到）复用 color.neutral.700：写在治理项 tokens.darkPalette 里，色差复算一致且小于合并阈值
+AssertionError: 缺治理项 tokens.darkPalette: expected undefined to be defined
+ ❯ test/dark-palette.test.ts:78:48
+     76|     // 不写进 neutral.700 自己的说明：那是浅色原始色，改说明会改动 Figma 回写的浅色部分
+     77|     const palette = (SEEDS[6] ?? []).find((i) => i.id === 'tokens.dark…
+     78|     expect(palette, '缺治理项 tokens.darkPalette').toBeDefined()
+       |                                                ^
+     79|     const claim = [...(palette!.detail ?? '').matchAll(REUSE_CLAIM)].f…
+     80|     expect(claim, 'tokens.darkPalette 要写 #515151 复用 color.neutral.700'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  20:20:38
+   Duration  144ms (transform 44ms, setup 0ms, import 81ms, tests 4ms, environment 0ms)
+

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/docs
+
+ ❯ |unit| test/docs-tokens.test.ts (31 tests | 1 failed) 12ms
+     × tokens.css 的第一个 [data-theme="dark"] 覆盖块（文档站外壳）只覆盖 --docs-* 变量；组件与语义的深色块、跟随系统块里没有 --docs-* 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/docs-tokens.test.ts > 文档站设计变量 > tokens.css 的第一个 [data-theme="dark"] 覆盖块（文档站外壳）只覆盖 --docs-* 变量；组件与语义的深色块、跟随系统块里没有 --docs-*
+AssertionError: 应该有两个 [data-theme="dark"] 块：文档站外壳、组件与语义: expected [ 40861 ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/docs-tokens.test.ts:61:63
+     59|     const declared = (block: string) => [...block.matchAll(/^\s+(--[a-…
+     60|     const starts = [...tokensCss.matchAll(/^\[data-theme="dark"\] \{$/…
+     61|     expect(starts, '应该有两个 [data-theme="dark"] 块：文档站外壳、组件与语义').toHaveLe…
+       |                                                               ^
+     62|     const shell = declared(tokensCss.slice(starts[0], tokensCss.indexO…
+     63|     expect(shell).toContain('--docs-color-bg')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  20:20:41
+   Duration  108ms (transform 19ms, setup 0ms, import 28ms, tests 12ms, environment 0ms)
+

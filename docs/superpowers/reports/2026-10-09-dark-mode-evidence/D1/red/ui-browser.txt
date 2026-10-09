@@ -1,0 +1,126 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/ui
+
+ ❯ |browser (chromium)| test/browser/dark-mode-tokens.test.tsx (6 tests | 6 failed) 490ms
+     × 跟随系统块的媒体条件是 (prefers-color-scheme: dark)，选择器是 :root:not([data-theme="light"])，只出现一次 94ms
+     × 系统浅色、不写 data-theme：组件、语义与文档站变量都是浅色取值 73ms
+     × 系统深色、不写 data-theme：组件与语义变量是深色取值；文档站 --docs-* 不跟随系统，仍是浅色 72ms
+     × 系统深色、显式 data-theme="light"：仍是浅色取值（显式属性压住系统深色） 83ms
+     × 系统浅色、显式 data-theme="dark"：组件、语义与文档站变量都是深色取值 83ms
+     × 系统深色、显式 data-theme="dark"：同样是深色取值 85ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 跟随系统块的媒体条件是 (prefers-color-scheme: dark)，选择器是 :root:not([data-theme="light"])，只出现一次
+AssertionError: expected [ Array(1) ] to have a length of 2 but got 1
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1---------------prefers-color-scheme--dark--------root-not--data-theme--light----------1.png
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/browser/dark-mode-tokens.test.tsx:54:47
+     52| describe('tokens.css：深色覆盖块与跟随系统（暗黑模式 D1）', () => {
+     53|   it('跟随系统块的媒体条件是 (prefers-color-scheme: dark)，选择器是 :root:not([data-th…
+     54|     expect(tokensCss.split(SYSTEM_DARK_QUERY)).toHaveLength(2)
+       |                                               ^
+     55|     expect(systemDark()).not.toContain('prefers-color-scheme')
+     56|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 系统浅色、不写 data-theme：组件、语义与文档站变量都是浅色取值
+AssertionError: expected 0 to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1----------data-theme-------------------1.png
+
+ ❯ expectAll test/browser/dark-mode-tokens.test.tsx:48:22
+     46|
+     47| function expectAll(doc: Document, list: Entry[], mode: 'light' | 'dark…
+     48|   expect(list.length).toBeGreaterThan(0)
+       |                      ^
+     49|   for (const e of list) expect(read(doc, e.cssVar), `${e.path}（${mode}…
+     50| }
+ ❯ test/browser/dark-mode-tokens.test.tsx:60:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 系统深色、不写 data-theme：组件与语义变量是深色取值；文档站 --docs-* 不跟随系统，仍是浅色
+AssertionError: expected 0 to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1----------data-theme--------------------docs--------------1.png
+
+ ❯ expectAll test/browser/dark-mode-tokens.test.tsx:48:22
+     46|
+     47| function expectAll(doc: Document, list: Entry[], mode: 'light' | 'dark…
+     48|   expect(list.length).toBeGreaterThan(0)
+       |                      ^
+     49|   for (const e of list) expect(read(doc, e.cssVar), `${e.path}（${mode}…
+     50| }
+ ❯ test/browser/dark-mode-tokens.test.tsx:66:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 系统深色、显式 data-theme="light"：仍是浅色取值（显式属性压住系统深色）
+AssertionError: expected 0 to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1----------data-theme--light---------------------1.png
+
+ ❯ expectAll test/browser/dark-mode-tokens.test.tsx:48:22
+     46|
+     47| function expectAll(doc: Document, list: Entry[], mode: 'light' | 'dark…
+     48|   expect(list.length).toBeGreaterThan(0)
+       |                      ^
+     49|   for (const e of list) expect(read(doc, e.cssVar), `${e.path}（${mode}…
+     50| }
+ ❯ test/browser/dark-mode-tokens.test.tsx:72:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 系统浅色、显式 data-theme="dark"：组件、语义与文档站变量都是深色取值
+AssertionError: expected 0 to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1----------data-theme--dark--------------------1.png
+
+ ❯ expectAll test/browser/dark-mode-tokens.test.tsx:48:22
+     46|
+     47| function expectAll(doc: Document, list: Entry[], mode: 'light' | 'dark…
+     48|   expect(list.length).toBeGreaterThan(0)
+       |                      ^
+     49|   for (const e of list) expect(read(doc, e.cssVar), `${e.path}（${mode}…
+     50| }
+ ❯ test/browser/dark-mode-tokens.test.tsx:78:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-mode-tokens.test.tsx > tokens.css：深色覆盖块与跟随系统（暗黑模式 D1） > 系统深色、显式 data-theme="dark"：同样是深色取值
+AssertionError: expected 0 to be greater than 0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-mode-tokens.test.tsx/tokens-css-----------------D1----------data-theme--dark----------1.png
+
+ ❯ expectAll test/browser/dark-mode-tokens.test.tsx:48:22
+     46|
+     47| function expectAll(doc: Document, list: Entry[], mode: 'light' | 'dark…
+     48|   expect(list.length).toBeGreaterThan(0)
+       |                      ^
+     49|   for (const e of list) expect(read(doc, e.cssVar), `${e.path}（${mode}…
+     50| }
+ ❯ test/browser/dark-mode-tokens.test.tsx:84:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  20:20:48
+   Duration  1.44s (transform 0ms, setup 148ms, import 34ms, tests 490ms, environment 0ms)
+

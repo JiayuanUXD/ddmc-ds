@@ -1,0 +1,62 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/tools/structure
+
+ ❯ test/figma-nodes.test.ts (4 tests | 2 failed) 493ms
+     × 清单本身格式正确：节点不重复，文件 key 只能是三个已知文件之一或 null（前两个文件里都没有） 3ms
+     × 现行内容里写在暗黑模式文件 J8ggVhfJYKHceGctw21hOo 后面的节点，都在清单里且属于这个文件 158ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/figma-nodes.test.ts > 已核对的 Figma 节点清单 > 清单本身格式正确：节点不重复，文件 key 只能是三个已知文件之一或 null（前两个文件里都没有）
+AssertionError: expected [ 'AJikPirZmrpaP59L6Gqhnn', …(1) ] to deeply equal [ 'AJikPirZmrpaP59L6Gqhnn', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "AJikPirZmrpaP59L6Gqhnn",
+    "An7YbG0EWIpL2ha3r1Wd0B",
+-   "J8ggVhfJYKHceGctw21hOo",
+  ]
+
+ ❯ test/figma-nodes.test.ts:32:30
+     30|   // 组件暗黑模式 D1（2026-10-09）：加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo（设计负责人给的…
+     31|   it('清单本身格式正确：节点不重复，文件 key 只能是三个已知文件之一或 null（前两个文件里都没有）', () => {
+     32|     expect(FILE_KEYS.sort()).toEqual(['AJikPirZmrpaP59L6Gqhnn', 'An7Yb…
+       |                              ^
+     33|     expect(verified.nodes.length).toBeGreaterThan(50)
+     34|     expect(byNode.size).toBe(verified.nodes.length)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/figma-nodes.test.ts > 已核对的 Figma 节点清单 > 现行内容里写在暗黑模式文件 J8ggVhfJYKHceGctw21hOo 后面的节点，都在清单里且属于这个文件
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packages/tokens/test/dark-mode.test.ts:2 节点 7256:28010 不在已核对清单里",
++   "packages/tokens/test/dark-mode.test.ts:18 节点 7256:28010 不在已核对清单里",
++   "tools/figma/test/dark-palette.test.ts:2 节点 7256:28010 不在已核对清单里",
++   "tools/governance/test/seeds-phase6.test.ts:47 节点 7256:28010 不在已核对清单里",
++   "tools/governance/test/seeds-phase6.test.ts:49 节点 7256:28010 不在已核对清单里",
++ ]
+
+ ❯ test/figma-nodes.test.ts:117:23
+    115|     }
+    116|     expect(mentions, '前提：现行内容里写到了暗黑模式文件的节点').toBeGreaterThan(0)
+    117|     expect(offenders).toEqual([])
+       |                       ^
+    118|   })
+    119| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  20:20:40
+   Duration  919ms (transform 240ms, setup 0ms, import 362ms, tests 493ms, environment 0ms)
+
