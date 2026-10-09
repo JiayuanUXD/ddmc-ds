@@ -1,0 +1,131 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens
+
+ ❯ test/dark-mode.test.ts (18 tests | 7 failed) 275ms
+     × 新登记 16 个暗色原始色：取值、中文标签、暂定，说明写 Figma 出处与对照表里对应的白天取值 2ms
+     × 对照表里每一个夜间值都按原值登记成了原始色（不按色差复用已有原始色） 1ms
+     × 每个语义颜色的夜间取值（解析后）与预期一致；与浅色相同的，清单里不记夜间取值（构建只记变了的） 1ms
+     × 按对照表的（spec）：夜间就是对照表里这个白天取值对应的夜间值，原值，不按色差复用 0ms
+     × 页面底、卡片底、主要文字、主要图标的夜间解析值等于对照表原值 #0C0C0C、#1F1F1F、#F9F9F9、#F9F9F9 0ms
+     × 夜间取值变了的语义颜色都在组件/语义的深色块里，取值是夜间值；没变的不在 0ms
+     × Figma 回写的语义集合：夜间变了的语义颜色带 modes.dark，且 modes.light 是浅色取值 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dark-mode.test.ts > 原始色补齐：对照表的夜间值 > 新登记 16 个暗色原始色：取值、中文标签、暂定，说明写 Figma 出处与对照表里对应的白天取值
+AssertionError: 缺原始色 color.neutral.25: expected undefined to be defined
+ ❯ test/dark-mode.test.ts:182:37
+    180|     for (const [path, { value, label, light }] of Object.entries(NEW_P…
+    181|       const entry = byPath.get(path)
+    182|       expect(entry, `缺原始色 ${path}`).toBeDefined()
+       |                                     ^
+    183|       expect(entry!.tier).toBe('primitive')
+    184|       expect(entry!.value, path).toBe(value)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/dark-mode.test.ts > 原始色补齐：对照表的夜间值 > 对照表里每一个夜间值都按原值登记成了原始色（不按色差复用已有原始色）
+AssertionError: 对照表夜间值 #F9F9F9 在原始色层没有: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/dark-mode.test.ts:195:117
+    193|   it('对照表里每一个夜间值都按原值登记成了原始色（不按色差复用已有原始色）', () => {
+    194|     const primitiveValues = new Set(manifest.tokens.filter((t) => t.ti…
+    195|     for (const night of new Set(Object.values(SPEC))) expect(primitive…
+       |                                                                                                                     ^
+    196|   })
+    197|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 每个语义颜色的夜间取值（解析后）与预期一致；与浅色相同的，清单里不记夜间取值（构建只记变了的）
+AssertionError: color.text.primary: expected '#F5F5F5' to be '#F9F9F9' // Object.is equality
+
+Expected: "#F9F9F9"
+Received: "#F5F5F5"
+
+ ❯ test/dark-mode.test.ts:236:35
+    234|         continue
+    235|       }
+    236|       expect(darkOf(entry), path).toBe(expected)
+       |                                   ^
+    237|       if (expected === lightOf(entry)) expect(entry.modes?.dark, `${pa…
+    238|       else expect(entry.modes?.dark, path).toBe(expected)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 按对照表的（spec）：夜间就是对照表里这个白天取值对应的夜间值，原值，不按色差复用
+AssertionError: color.text.primary 不复用已有原始色: expected '对照表（Figma J8ggVhfJYKHceGctw21hOo 7256…' not to contain '复用'
+
+Expected: "复用"
+Received: "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#1A1A1A → #F9F9F9（文字颜色）。#F9F9F9 与 color.neutral.50 (#F5F5F5) 色差 ΔE2000 = 0.81，小于自动合并阈值 2（tools/figma/snap-rules.json），复用 color.neutral.50，不另登记原始色"
+
+ ❯ test/dark-mode.test.ts:252:51
+    250|       expect(description, `${path} 的说明要写对照表出处`).toContain(FIGMA_SPEC)
+    251|       expect(description, `${path} 的说明要写对照表这一行`).toContain(`${lightHex…
+    252|       expect(description, `${path} 不复用已有原始色`).not.toContain('复用')
+       |                                                   ^
+    253|       expect(expected, path).toBe(night)
+    254|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/dark-mode.test.ts > 语义颜色的夜间取值（semantic/color.dark.json） > 页面底、卡片底、主要文字、主要图标的夜间解析值等于对照表原值 #0C0C0C、#1F1F1F、#F9F9F9、#F9F9F9
+AssertionError: color.bg.page: expected '#000000' to be '#0C0C0C' // Object.is equality
+
+Expected: "#0C0C0C"
+Received: "#000000"
+
+ ❯ test/dark-mode.test.ts:261:47
+    259|     const want: Record<string, string> = { 'color.bg.page': '#0C0C0C',…
+    260|     for (const [path, hex] of Object.entries(want)) {
+    261|       expect(darkOf(byPath.get(path)!), path).toBe(hex)
+       |                                               ^
+    262|       expect(tokensCssDarkLine(byPath.get(path)!.cssVar), path).toBe(`…
+    263|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/dark-mode.test.ts > tokens.css：浅色 :root、两个深色覆盖块、跟随系统块 > 夜间取值变了的语义颜色都在组件/语义的深色块里，取值是夜间值；没变的不在
+AssertionError: color.text.primary: expected '--color-text-primary: #F5F5F5;' to be '--color-text-primary: #F9F9F9;' // Object.is equality
+
+Expected: "--color-text-primary: #F9F9F9;"
+Received: "--color-text-primary: #F5F5F5;"
+
+ ❯ test/dark-mode.test.ts:350:31
+    348|       const line = ds!.lines.find((l) => l.startsWith(`${entry.cssVar}…
+    349|       if (expected === SAME || expected === lightOf(entry)) expect(lin…
+    350|       else expect(line, path).toBe(`${entry.cssVar}: ${expected};`)
+       |                               ^
+    351|     }
+    352|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/dark-mode.test.ts > 浅色产物与文档站外壳不受组件暗色影响（去掉 color.dark.json 再构建一次比对） > Figma 回写的语义集合：夜间变了的语义颜色带 modes.dark，且 modes.light 是浅色取值
+AssertionError: color.text.primary: expected '#F5F5F5' to be '#F9F9F9' // Object.is equality
+
+Expected: "#F9F9F9"
+Received: "#F5F5F5"
+
+ ❯ test/dark-mode.test.ts:413:87
+    411|       const modes = at(path).$extensions['com.ddmc'].modes
+    412|       expect(modes?.light, path).toBe(lightOf(entry))
+    413|       if (expected !== SAME && expected !== lightOf(entry)) expect(mod…
+       |                                                                                       ^
+    414|     }
+    415|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 11 passed (18)
+   Start at  20:37:52
+   Duration  494ms (transform 43ms, setup 0ms, import 152ms, tests 275ms, environment 0ms)
+
