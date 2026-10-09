@@ -1,0 +1,18 @@
+structure  Test Files  7 passed (7)
+structure       Tests  1370 passed (1370)
+figma       Tests  346 passed (346)
+docs  Test Files  56 passed (56)
+docs       Tests  1272 passed (1272)
+tools/third-party-notices typecheck: Done
+packages/tokens typecheck: Done
+tools/token-lint typecheck: Done
+tools/governance typecheck: Done
+packages/ui typecheck: Done
+tools/figma typecheck: Done
+packages/biz typecheck: Done
+packages/blocks typecheck: Done
+tools/structure typecheck: Done
+packages/page typecheck: Done
+apps/export typecheck: Done
+apps/docs typecheck: Done
+检查了 537 个文件，没有发现写死的数值。

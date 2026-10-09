@@ -1,0 +1,601 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens
+
+ ❯ test/dark-components.test.ts (13 tests | 8 failed) 16ms
+     × 每个颜色类组件值要么浅色引用语义颜色，要么在 <组件>.dark.json 里有夜间取值，二者只居其一 4ms
+     × 改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值 1ms
+     × <组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变 0ms
+     × 每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 16、夜间设计稿 77、按规则推出 48、推不出 35 1ms
+     × 白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单恰好是这 9 条，其余不写 0ms
+     × 处理方式：改引用语义 19、新增夜间取值 50、夜间不变 91、待确认（推不出）35 0ms
+     × 夜间取值变了的组件值（80 个）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进 4ms
+     × D2 新登记 15 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette 0ms
+ ❯ test/dark-mode.test.ts (22 tests | 1 failed) 279ms
+     × 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：守卫（每个颜色类组件值都有着落） > 每个颜色类组件值要么浅色引用语义颜色，要么在 <组件>.dark.json 里有夜间取值，二者只居其一
+AssertionError: expected [ …(195) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "button.danger-gradient-bg（既没引用语义颜色也没写夜间取值）",
++   "cart-button.disabled-fill（既没引用语义颜色也没写夜间取值）",
++   "cart-button.oos-stroke（既没引用语义颜色也没写夜间取值）",
++   "cart-item-group.image-overlay（既没引用语义颜色也没写夜间取值）",
++   "category-header.bg-gradient（既没引用语义颜色也没写夜间取值）",
++   "category-view.sidebar-active-shadow（既没引用语义颜色也没写夜间取值）",
++   "cell.avatar-placeholder-bg（既没引用语义颜色也没写夜间取值）",
++   "checkout-address-delivery.remark-border（既没引用语义颜色也没写夜间取值）",
++   "checkout-address-delivery.tab-shadow（既没引用语义颜色也没写夜间取值）",
++   "checkout-address-delivery.tip-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "checkout-address-delivery.tip-text（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.badge-bg（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.badge-text（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.bg（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.muted-text（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.stroke-bottom（既没引用语义颜色也没写夜间取值）",
++   "checkout-member-card.stroke-top（既没引用语义颜色也没写夜间取值）",
++   "checkout-price-detail.subtitle-text（既没引用语义颜色也没写夜间取值）",
++   "checkout-price-detail.subtotal-border（既没引用语义颜色也没写夜间取值）",
++   "checkout-price-detail.tag-border（既没引用语义颜色也没写夜间取值）",
++   "checkout-price-detail.value-dark（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.cta-bg（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.divider（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.expand-bg（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.member-accent（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.member-bg（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.member-border（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.member-button-bg（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.member-divider（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.regular-bg（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.regular-border（既没引用语义颜色也没写夜间取值）",
++   "coupon-card.stamp-color（既没引用语义颜色也没写夜间取值）",
++   "dingdong-features.activity-button-gradient（既没引用语义颜色也没写夜间取值）",
++   "dingdong-features.activity-button-shadow（既没引用语义颜色也没写夜间取值）",
++   "dingdong-features.card-gradient（既没引用语义颜色也没写夜间取值）",
++   "dingdong-features.tile-text-color（既没引用语义颜色也没写夜间取值）",
++   "faq.answer-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "faq.card-bg（既没引用语义颜色也没写夜间取值）",
++   "faq.question-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "frenzy-price-tag.badge-gradient（既没引用语义颜色也没写夜间取值）",
++   "home-indicator.bar-color-dark（既没引用语义颜色也没写夜间取值）",
++   "home-indicator.bar-color-light（既没引用语义颜色也没写夜间取值）",
++   "icon-grid.badge-bg（既没引用语义颜色也没写夜间取值）",
++   "icon-grid.block-bg-gradient（既没引用语义颜色也没写夜间取值）",
++   "icon-grid.card-bg（既没引用语义颜色也没写夜间取值）",
++   "icon-grid.label-color-small（既没引用语义颜色也没写夜间取值）",
++   "icon-grid.label-color-standard（既没引用语义颜色也没写夜间取值）",
++   "ingredient-nutrition.card-bg（既没引用语义颜色也没写夜间取值）",
++   "ingredient-nutrition.right-fade-gradient（既没引用语义颜色也没写夜间取值）",
++   "ingredient-nutrition.switcher-bg（既没引用语义颜色也没写夜间取值）",
++   "keyboard.bg（既没引用语义颜色也没写夜间取值）",
++   "keyboard.key-secondary-bg（既没引用语义颜色也没写夜间取值）",
++   "keyboard.key-text（既没引用语义颜色也没写夜间取值）",
++   "location-bar.badge-text（既没引用语义颜色也没写夜间取值）",
++   "location-bar.station-badge-bg（既没引用语义颜色也没写夜间取值）",
++   "menu.bg（既没引用语义颜色也没写夜间取值）",
++   "menu.divider（既没引用语义颜色也没写夜间取值）",
++   "notice-bar.bg-dark（既没引用语义颜色也没写夜间取值）",
++   "notice-bar.close-icon-inverse（既没引用语义颜色也没写夜间取值）",
++   "notice-bar.close-icon-muted（既没引用语义颜色也没写夜间取值）",
++   "notice-bar.white-button-text（既没引用语义颜色也没写夜间取值）",
++   "notification.bg-default（既没引用语义颜色也没写夜间取值）",
++   "notification.tag-bg（既没引用语义颜色也没写夜间取值）",
++   "notification.tag-bg-important（既没引用语义颜色也没写夜间取值）",
++   "order-action-bar.button-border（既没引用语义颜色也没写夜间取值）",
++   "order-action-bar.tip-icon（既没引用语义颜色也没写夜间取值）",
++   "order-info-rows.divider（既没引用语义颜色也没写夜间取值）",
++   "order-info-rows.value-text（既没引用语义颜色也没写夜间取值）",
++   "order-item-corridor.image-overlay（既没引用语义颜色也没写夜间取值）",
++   "order-item-corridor.more-shadow（既没引用语义颜色也没写夜间取值）",
++   "order-item-corridor.temperature-tag-gradient（既没引用语义颜色也没写夜间取值）",
++   "order-item.image-overlay（既没引用语义颜色也没写夜间取值）",
++   "order-item.tip-label-bg（既没引用语义颜色也没写夜间取值）",
++   "order-rider-panel.check-dot（既没引用语义颜色也没写夜间取值）",
++   "order-rider-panel.check-text（既没引用语义颜色也没写夜间取值）",
++   "order-rider-panel.safety-bg（既没引用语义颜色也没写夜间取值）",
++   "order-rider-panel.safety-divider（既没引用语义颜色也没写夜间取值）",
++   "order-rider-panel.safety-text（既没引用语义颜色也没写夜间取值）",
++   "price-estimate.border（既没引用语义颜色也没写夜间取值）",
++   "price-estimate.header-bg（既没引用语义颜色也没写夜间取值）",
++   "primary-template.hero-mask（既没引用语义颜色也没写夜间取值）",
++   "product-card.frenzy-price-gradient（既没引用语义颜色也没写夜间取值）",
++   "product-card.green-cashback-border（既没引用语义颜色也没写夜间取值）",
++   "product-card.green-cashback-gradient（既没引用语义颜色也没写夜间取值）",
++   "product-card.green-cashback-text（既没引用语义颜色也没写夜间取值）",
++   "product-card.image-badge-gradient-blue（既没引用语义颜色也没写夜间取值）",
++   "product-card.image-badge-gradient-green（既没引用语义颜色也没写夜间取值）",
++   "product-card.image-badge-shadow（既没引用语义颜色也没写夜间取值）",
++   "product-card.image-badge-text（既没引用语义颜色也没写夜间取值）",
++   "product-card.image-badge-text-dark（既没引用语义颜色也没写夜间取值）",
++   "product-card.light-green-badge-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.order-count-text（既没引用语义颜色也没写夜间取值）",
++   "product-card.out-of-stock-dark-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.out-of-stock-mask（既没引用语义颜色也没写夜间取值）",
++   "product-card.out-of-stock-overlay-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.promo-text-border（既没引用语义颜色也没写夜间取值）",
++   "product-card.rank-banner-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.rank-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.rank-tag-text（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-blue-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-blue-border（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-blue-text（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-orange-bg（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-orange-border（既没引用语义颜色也没写夜间取值）",
++   "product-card.tag-orange-text（既没引用语义颜色也没写夜间取值）",
++   "product-gallery.pill-bg（既没引用语义颜色也没写夜间取值）",
++   "product-gallery.pill-selected-bg（既没引用语义颜色也没写夜间取值）",
++   "product-gallery.scrim-bottom（既没引用语义颜色也没写夜间取值）",
++   "product-gallery.scrim-top（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.bg-green（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.bg-orange（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.bg-pink（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.bg-yellow（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.border-gray（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.border-red（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.text-gray（既没引用语义颜色也没写夜间取值）",
++   "product-image-tag.text-red（既没引用语义颜色也没写夜间取值）",
++   "product-main-image.dim-gradient-bottom（既没引用语义颜色也没写夜间取值）",
++   "product-main-image.dim-gradient-top（既没引用语义颜色也没写夜间取值）",
++   "product-summary.attribute-value-text（既没引用语义颜色也没写夜间取值）",
++   "profile-ad-row.indicator-track（既没引用语义颜色也没写夜间取值）",
++   "profile-header.action-bg（既没引用语义颜色也没写夜间取值）",
++   "profile-header.action-color（既没引用语义颜色也没写夜间取值）",
++   "profile-header.bg-glow-fade（既没引用语义颜色也没写夜间取值）",
++   "profile-header.bg-glow-green（既没引用语义颜色也没写夜间取值）",
++   "profile-header.bg-glow-pink（既没引用语义颜色也没写夜间取值）",
++   "profile-header.status-color（既没引用语义颜色也没写夜间取值）",
++   "profile-header.subcard-bg（既没引用语义颜色也没写夜间取值）",
++   "profile-header.subcard-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "profile-header.subcard-tag-color（既没引用语义颜色也没写夜间取值）",
++   "profile-order-belt.tracking-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.discount-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.gold-chip-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.gold-chip-border（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.gold-chip-text（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.red-chip-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.red-chip-border（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.surge-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.surge-border（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.surge-text（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.top-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "promo-bar.top-tag-text（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.card-bg-gradient-1（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.card-bg-gradient-2（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.card-border-color（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.timeline-dot-color（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.title-gradient-base（既没引用语义颜色也没写夜间取值）",
++   "quality-traceability.title-gradient-overlay（既没引用语义颜色也没写夜间取值）",
++   "quantity-control.disabled-fill（既没引用语义颜色也没写夜间取值）",
++   "review-area.green-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "review-area.orange-tag-bg（既没引用语义颜色也没写夜间取值）",
++   "review-area.orange-tag-text（既没引用语义颜色也没写夜间取值）",
++   "review-area.review-card-fade-gradient（既没引用语义颜色也没写夜间取值）",
++   "search-bar.btn-bg（既没引用语义颜色也没写夜间取值）",
++   "search-bar.divider-bg（既没引用语义颜色也没写夜间取值）",
++   "secondary-template.header-backdrop（既没引用语义颜色也没写夜间取值）",
++   "select-button.disabled-fill（既没引用语义颜色也没写夜间取值）",
++   "select-button.disabled-stroke（既没引用语义颜色也没写夜间取值）",
++   "select-button.gold-fill（既没引用语义颜色也没写夜间取值）",
++   "select-button.gold-unselected-fill（既没引用语义颜色也没写夜间取值）",
++   "select-button.unselected-stroke（既没引用语义颜色也没写夜间取值）",
++   "service-bar.delivery-badge-bg（既没引用语义颜色也没写夜间取值）",
++   "service-bar.delivery-badge-border（既没引用语义颜色也没写夜间取值）",
++   "service-bar.delivery-badge-text（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.chip-bg（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.chip-label-text（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.cover-dim-gradient（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.cover-text-shadow（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.description-text（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.image-stroke（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.ingredient-bar-gradient（既没引用语义颜色也没写夜间取值）",
++   "soul-recipe.quote-text-shadow（既没引用语义颜色也没写夜间取值）",
++   "status-bar.pill-bg（既没引用语义颜色也没写夜间取值）",
++   "stepper.box-bg（既没引用语义颜色也没写夜间取值）",
++   "stepper.cell-border（既没引用语义颜色也没写夜间取值）",
++   "swiper.indicator-active-dot-color（既没引用语义颜色也没写夜间取值）",
++   "swiper.indicator-dot-color（既没引用语义颜色也没写夜间取值）",
++   "switch.track-off（既没引用语义颜色也没写夜间取值）",
++   "tabs.vertical-inactive-bg（既没引用语义颜色也没写夜间取值）",
++   "tag.bg-blue-subtle（既没引用语义颜色也没写夜间取值）",
++   "tag.bg-red-subtle（既没引用语义颜色也没写夜间取值）",
++   "title-tag.color.baby（既没引用语义颜色也没写夜间取值）",
++   "title-tag.color.brand-darkred（既没引用语义颜色也没写夜间取值）",
++   "title-tag.color.frenzy（既没引用语义颜色也没写夜间取值）",
++   "title-tag.color.select（既没引用语义颜色也没写夜间取值）",
++   "title-tag.color.trend（既没引用语义颜色也没写夜间取值）",
++   "title-tag.gradient.new（既没引用语义颜色也没写夜间取值）",
++   "toast.bg（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.brand-text-color（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.countdown-digit-bg（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.module-bg-base（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.module-bg-fade（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.original-price-text（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.separator-color（既没引用语义颜色也没写夜间取值）",
++   "today-frenzy.subtitle-text-color（既没引用语义颜色也没写夜间取值）",
++ ]
+
+ ❯ test/dark-components.test.ts:156:23
+    154|       if (semantic === dark) offenders.push(`${p}（${semantic ? '引用了语义颜…
+    155|     }
+    156|     expect(offenders).toEqual([])
+       |                       ^
+    157|   })
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：守卫（每个颜色类组件值都有着落） > 改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值
+AssertionError: expected [ 'button.danger-gradient-bg', …(194) ] to deeply equal [ …(19) ]
+
+- Expected
++ Received
+
+  [
++   "button.danger-gradient-bg",
++   "cart-button.disabled-fill",
++   "cart-button.oos-stroke",
++   "cart-item-group.image-overlay",
++   "category-header.bg-gradient",
++   "category-view.sidebar-active-shadow",
++   "cell.avatar-placeholder-bg",
++   "checkout-address-delivery.remark-border",
++   "checkout-address-delivery.tab-shadow",
++   "checkout-address-delivery.tip-tag-bg",
++   "checkout-address-delivery.tip-text",
++   "checkout-member-card.badge-bg",
++   "checkout-member-card.badge-text",
++   "checkout-member-card.bg",
++   "checkout-member-card.muted-text",
++   "checkout-member-card.stroke-bottom",
++   "checkout-member-card.stroke-top",
++   "checkout-price-detail.subtitle-text",
++   "checkout-price-detail.subtotal-border",
++   "checkout-price-detail.tag-border",
++   "checkout-price-detail.value-dark",
++   "coupon-card.cta-bg",
++   "coupon-card.divider",
++   "coupon-card.expand-bg",
++   "coupon-card.member-accent",
++   "coupon-card.member-bg",
++   "coupon-card.member-border",
++   "coupon-card.member-button-bg",
++   "coupon-card.member-divider",
++   "coupon-card.regular-bg",
++   "coupon-card.regular-border",
++   "coupon-card.stamp-color",
++   "dingdong-features.activity-button-gradient",
++   "dingdong-features.activity-button-shadow",
++   "dingdong-features.card-gradient",
+    "dingdong-features.tile-text-color",
++   "faq.answer-tag-bg",
++   "faq.card-bg",
+    "faq.question-tag-bg",
++   "frenzy-price-tag.badge-gradient",
++   "home-indicator.bar-color-dark",
++   "home-indicator.bar-color-light",
+    "icon-grid.badge-bg",
+    "icon-grid.block-bg-gradient",
++   "icon-grid.card-bg",
++   "icon-grid.label-color-small",
+    "icon-grid.label-color-standard",
++   "ingredient-nutrition.card-bg",
++   "ingredient-nutrition.right-fade-gradient",
++   "ingredient-nutrition.switcher-bg",
++   "keyboard.bg",
++   "keyboard.key-secondary-bg",
++   "keyboard.key-text",
++   "location-bar.badge-text",
++   "location-bar.station-badge-bg",
++   "menu.bg",
++   "menu.divider",
++   "notice-bar.bg-dark",
++   "notice-bar.close-icon-inverse",
++   "notice-bar.close-icon-muted",
++   "notice-bar.white-button-text",
++   "notification.bg-default",
++   "notification.tag-bg",
++   "notification.tag-bg-important",
++   "order-action-bar.button-border",
++   "order-action-bar.tip-icon",
++   "order-info-rows.divider",
++   "order-info-rows.value-text",
++   "order-item-corridor.image-overlay",
++   "order-item-corridor.more-shadow",
++   "order-item-corridor.temperature-tag-gradient",
++   "order-item.image-overlay",
++   "order-item.tip-label-bg",
++   "order-rider-panel.check-dot",
++   "order-rider-panel.check-text",
++   "order-rider-panel.safety-bg",
++   "order-rider-panel.safety-divider",
++   "order-rider-panel.safety-text",
++   "price-estimate.border",
+    "price-estimate.header-bg",
++   "primary-template.hero-mask",
++   "product-card.frenzy-price-gradient",
++   "product-card.green-cashback-border",
++   "product-card.green-cashback-gradient",
++   "product-card.green-cashback-text",
++   "product-card.image-badge-gradient-blue",
++   "product-card.image-badge-gradient-green",
++   "product-card.image-badge-shadow",
++   "product-card.image-badge-text",
++   "product-card.image-badge-text-dark",
++   "product-card.light-green-badge-bg",
++   "product-card.order-count-text",
++   "product-card.out-of-stock-dark-bg",
++   "product-card.out-of-stock-mask",
++   "product-card.out-of-stock-overlay-bg",
++   "product-card.promo-text-border",
++   "product-card.rank-banner-bg",
++   "product-card.rank-tag-bg",
++   "product-card.rank-tag-text",
+    "product-card.tag-blue-bg",
+    "product-card.tag-blue-border",
++   "product-card.tag-blue-text",
++   "product-card.tag-orange-bg",
++   "product-card.tag-orange-border",
++   "product-card.tag-orange-text",
++   "product-gallery.pill-bg",
++   "product-gallery.pill-selected-bg",
++   "product-gallery.scrim-bottom",
++   "product-gallery.scrim-top",
++   "product-image-tag.bg-green",
++   "product-image-tag.bg-orange",
++   "product-image-tag.bg-pink",
++   "product-image-tag.bg-yellow",
++   "product-image-tag.border-gray",
++   "product-image-tag.border-red",
++   "product-image-tag.text-gray",
++   "product-image-tag.text-red",
++   "product-main-image.dim-gradient-bottom",
++   "product-main-image.dim-gradient-top",
++   "product-summary.attribute-value-text",
++   "profile-ad-row.indicator-track",
++   "profile-header.action-bg",
++   "profile-header.action-color",
++   "profile-header.bg-glow-fade",
++   "profile-header.bg-glow-green",
++   "profile-header.bg-glow-pink",
++   "profile-header.status-color",
++   "profile-header.subcard-bg",
++   "profile-header.subcard-tag-bg",
++   "profile-header.subcard-tag-color",
++   "profile-order-belt.tracking-bg",
++   "promo-bar.discount-bg",
++   "promo-bar.gold-chip-bg",
++   "promo-bar.gold-chip-border",
++   "promo-bar.gold-chip-text",
+    "promo-bar.red-chip-bg",
+    "promo-bar.red-chip-border",
++   "promo-bar.surge-bg",
++   "promo-bar.surge-border",
++   "promo-bar.surge-text",
++   "promo-bar.top-tag-bg",
++   "promo-bar.top-tag-text",
++   "quality-traceability.card-bg-gradient-1",
++   "quality-traceability.card-bg-gradient-2",
++   "quality-traceability.card-border-color",
++   "quality-traceability.timeline-dot-color",
++   "quality-traceability.title-gradient-base",
++   "quality-traceability.title-gradient-overlay",
++   "quantity-control.disabled-fill",
++   "review-area.green-tag-bg",
++   "review-area.orange-tag-bg",
++   "review-area.orange-tag-text",
++   "review-area.review-card-fade-gradient",
++   "search-bar.btn-bg",
++   "search-bar.divider-bg",
+    "secondary-template.header-backdrop",
++   "select-button.disabled-fill",
++   "select-button.disabled-stroke",
++   "select-button.gold-fill",
++   "select-button.gold-unselected-fill",
++   "select-button.unselected-stroke",
+    "service-bar.delivery-badge-bg",
+    "service-bar.delivery-badge-border",
++   "service-bar.delivery-badge-text",
++   "soul-recipe.chip-bg",
++   "soul-recipe.chip-label-text",
++   "soul-recipe.cover-dim-gradient",
++   "soul-recipe.cover-text-shadow",
++   "soul-recipe.description-text",
++   "soul-recipe.image-stroke",
++   "soul-recipe.ingredient-bar-gradient",
++   "soul-recipe.quote-text-shadow",
++   "status-bar.pill-bg",
++   "stepper.box-bg",
++   "stepper.cell-border",
++   "swiper.indicator-active-dot-color",
++   "swiper.indicator-dot-color",
++   "switch.track-off",
++   "tabs.vertical-inactive-bg",
+    "tag.bg-blue-subtle",
+    "tag.bg-red-subtle",
++   "title-tag.color.baby",
++   "title-tag.color.brand-darkred",
++   "title-tag.color.frenzy",
++   "title-tag.color.select",
++   "title-tag.color.trend",
++   "title-tag.gradient.new",
++   "toast.bg",
+    "today-frenzy.brand-text-color",
++   "today-frenzy.countdown-digit-bg",
+    "today-frenzy.module-bg-base",
++   "today-frenzy.module-bg-fade",
++   "today-frenzy.original-price-text",
+    "today-frenzy.separator-color",
+    "today-frenzy.subtitle-text-color",
+  ]
+
+ ❯ test/dark-components.test.ts:161:23
+    159|   it('改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+    160|     const repointed = colorLike.filter((p) => !darkLeaves.has(p))
+    161|     expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
+       |                       ^
+    162|     for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
+    163|       const raw = lightLeaves.get(p)!.leaf.$value
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：守卫（每个颜色类组件值都有着落） > <组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变
+AssertionError: expected +0 to be 176 // Object.is equality
+
+- Expected
++ Received
+
+- 176
++ 0
+
+ ❯ test/dark-components.test.ts:172:29
+    170|
+    171|   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变',…
+    172|     expect(darkLeaves.size).toBe(195 - Object.keys(SEMANTIC_REPOINT).l…
+       |                             ^
+    173|     for (const [p, { leaf, file }] of darkLeaves) {
+    174|       const light = lightLeaves.get(p)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：依据（darkBasis） > 每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 16、夜间设计稿 77、按规则推出 48、推不出 35
+AssertionError: expected {} to deeply equal { Object (spec, design, ...) }
+
+- Expected
++ Received
+
+- {
+-   "design": 77,
+-   "rule": 48,
+-   "spec": 16,
+-   "unresolved": 35,
+- }
++ {}
+
+ ❯ test/dark-components.test.ts:211:19
+    209|       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
+    210|     }
+    211|     expect(count).toEqual({ spec: 16, design: 77, rule: 48, unresolved…
+       |                   ^
+    212|   })
+    213|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：依据（darkBasis） > 白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单恰好是这 9 条，其余不写
+AssertionError: expected {} to deeply equal { …(9) }
+
+- Expected
++ Received
+
+- {
+-   "cart-button.disabled-fill": "#CCCCCC → #515151",
+-   "home-indicator.bar-color-dark": "#FFFFFF → #1F1F1F",
+-   "home-indicator.bar-color-light": "#000000 → #FFFFFF",
+-   "keyboard.key-text": "#000000 → #FFFFFF",
+-   "notification.tag-bg": "#808080 → #999999",
+-   "quantity-control.disabled-fill": "#CCCCCC → #515151",
+-   "search-bar.divider-bg": "#CCCCCC → #515151",
+-   "status-bar.pill-bg": "#000000 → #FFFFFF",
+-   "swiper.indicator-active-dot-color": "#FFFFFF → #1F1F1F",
+- }
++ {}
+
+ ❯ test/dark-components.test.ts:251:23
+    249|       if (o) overrides[p] = o
+    250|     }
+    251|     expect(overrides).toEqual(SPEC_OVERRIDES)
+       |                       ^
+    252|   })
+    253| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：处理方式计数与产物 > 处理方式：改引用语义 19、新增夜间取值 50、夜间不变 91、待确认（推不出）35
+AssertionError: expected { '改引用语义': 195, '新增夜间取值': +0, …(2) } to deeply equal { '改引用语义': 19, '新增夜间取值': 50, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "夜间不变": 91,
+-   "待确认": 35,
+-   "改引用语义": 19,
+-   "新增夜间取值": 50,
++   "夜间不变": 0,
++   "待确认": 0,
++   "改引用语义": 195,
++   "新增夜间取值": 0,
+  }
+
+ ❯ test/dark-components.test.ts:264:19
+    262|       else kinds.新增夜间取值++
+    263|     }
+    264|     expect(kinds).toEqual({ 改引用语义: 19, 新增夜间取值: 50, 夜间不变: 91, 待确认: 35 })
+       |                   ^
+    265|   })
+    266|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：处理方式计数与产物 > 夜间取值变了的组件值（80 个）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进
+AssertionError: expected +0 to be 80 // Object.is equality
+
+- Expected
++ Received
+
+- 80
++ 0
+
+ ❯ test/dark-components.test.ts:290:21
+    288|       expect(inLight, p).toBeDefined()
+    289|     }
+    290|     expect(changed).toBe(80)
+       |                     ^
+    291|   })
+    292|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  test/dark-components.test.ts > 组件值的暗色取值：处理方式计数与产物 > D2 新登记 15 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette
+AssertionError: 缺原始色 color.neutral.825: expected undefined to be defined
+ ❯ test/dark-components.test.ts:296:33
+    294|     for (const [path, { value, label }] of Object.entries(NEW_PRIMITIV…
+    295|       const e = byPath.get(path)
+    296|       expect(e, `缺原始色 ${path}`).toBeDefined()
+       |                                 ^
+    297|       expect(e!.tier, path).toBe('primitive')
+    298|       expect(e!.value, path).toBe(value)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  test/dark-mode.test.ts > 暗色原始色只给夜间取值用 > 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色
+AssertionError: expected 16 to be 31 // Object.is equality
+
+- Expected
++ Received
+
+- 31
++ 16
+
+ ❯ test/dark-mode.test.ts:470:33
+    468|     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tie…
+    469|     // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个（dark-components.test.ts 钉…
+    470|     expect(darkPrimitives.size).toBe(31)
+       |                                 ^
+    471|     const offenders: string[] = []
+    472|     const walkDir = (dir: string): void => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 26 passed (35)
+   Start at  22:01:13
+   Duration  506ms (transform 82ms, setup 0ms, import 250ms, tests 295ms, environment 0ms)
+
