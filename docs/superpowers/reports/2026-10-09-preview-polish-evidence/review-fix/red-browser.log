@@ -1,0 +1,97 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-preview-polish/apps/docs
+
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 四个分组；Button 卡片带缩略图并链接到详情页；组件栏目标签指向总览 563ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 每个契约恰好一张卡片：卡片数等于契约数，每个契约名各出现一次 58ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 每张卡片都有缩略图（地址非空、指向基准图）；缩略图是装饰图，alt 为空（名称就在旁边） 51ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 草稿组件的卡片带「草稿」标记，其余的没有 50ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 卡片网格随正文宽度减列：桌面宽度三列，窄屏少于三列 87ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 左侧目录最上面是「总览 > 全部组件」，在总览页高亮 62ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 「全部组件」只在总览页本身高亮，在组件详情页上不高亮 34ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览 > 本页目录列出四个分组，每一项都指向正文里对应的分组标题 82ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：light 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 334ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：dark 主题下的缩略图框 > 缩略图框是预览舞台色；组件落在一块没有描边、带 --radius-8 圆角的浅色画布上 150ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Button（小组件）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 71ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > SoulRecipe（楼层）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 117ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Menu（浮层（无遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 67ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > Sheet（浮层（整屏遮罩））：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 116ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > PrimaryTemplate（骨架）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉 117ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 小组件按真实尺寸显示（截图 1 像素 = 1 个 CSS 像素，不放大也不缩小）；放不下的（整屏的浮层、骨架）等比缩小到放得下 67ms
+ ✓ |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：缩略图里组件居中 > 每张卡片都是：组件内容居中（±2px）、没有被裁掉 133ms
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 内容占满设备框的（整屏浮层、骨架）浅色画布不加留白；别的照旧四周有留白 193ms
+   → Sheet 的画布留白: expected [ 16, 16, 16, 16 ] to deeply equal [ +0, +0, +0, +0 ]
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 每张卡片的浅色画布都不顶到缩略区内沿：四边至少留出缩略区声明的空隙（--thumb-gap） 190ms
+   → /components/Sheet 的浅色画布顶到了缩略区上沿（空隙 0.00px）: expected 0 to be greater than or equal to 1
+ × |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 整屏类按缩略区内框高度扣掉上下空隙放到最大（不再扣画布留白） 200ms
+   → Sheet 整屏显示的高度: expected 165.95961538461538 to be close to 196, received difference is 30.040384615384625, but expected 0.5
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 内容占满设备框的（整屏浮层、骨架）浅色画布不加留白；别的照旧四周有留白
+AssertionError: Sheet 的画布留白: expected [ 16, 16, 16, 16 ] to deeply equal [ +0, +0, +0, +0 ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/------------------------------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[31m+   16,[39m
+[31m+   16,[39m
+[31m+   16,[39m
+[31m+   16,[39m
+[2m  ][22m
+
+ ❯ test/browser/components-overview.test.tsx:379:101
+    377|     const screen = await renderOverview()
+    378|     await expect.element(screen.getByRole('heading', { level: 1, name:…
+    379|     for (const name of FILLS_SCREEN) expect(paddings(canvasOf(overview…
+       |                                                                                                     ^
+    380|     for (const name of PADDED) {
+    381|       for (const value of paddings(canvasOf(overviewCard(name)))) expe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 每张卡片的浅色画布都不顶到缩略区内沿：四边至少留出缩略区声明的空隙（--thumb-gap）
+AssertionError: /components/Sheet 的浅色画布顶到了缩略区上沿（空隙 0.00px）: expected 0 to be greater than or equal to 1
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/------------------------------------------------------------thumb-gap--1.png
+
+ ❯ test/browser/components-overview.test.tsx:404:121
+    402|     // 先看有没有顶到（空隙不到 1px），再看空隙是不是缩略区声明的那么大
+    403|     for (const { name, gaps } of measured) {
+    404|       for (const [side, gap] of Object.entries(gaps)) expect(gap, `${n…
+       |                                                                                                                         ^
+    405|     }
+    406|     for (const { name, thumb, gaps } of measured) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：整屏类不加留白，画布不顶到缩略区内沿 > 整屏类按缩略区内框高度扣掉上下空隙放到最大（不再扣画布留白）
+AssertionError: Sheet 整屏显示的高度: expected 165.95961538461538 to be close to 196, received difference is 30.040384615384625, but expected 0.5
+
+Failure screenshot:
+  - test/browser/__screenshots__/components-overview.test.tsx/-------------------------------------------------------1.png
+
+ ❯ test/browser/components-overview.test.tsx:423:39
+    421|       const gap = parseFloat(getComputedStyle(thumb).getPropertyValue(…
+    422|       const shown = content.scale * box.naturalHeight
+    423|       expect(shown, `${name} 整屏显示的高度`).toBeCloseTo(thumb.clientHeight …
+       |                                       ^
+    424|     }
+    425|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  15:19:48
+   Duration  4.56s (transform 0ms, setup 144ms, import 479ms, tests 2.74s, environment 0ms)
+

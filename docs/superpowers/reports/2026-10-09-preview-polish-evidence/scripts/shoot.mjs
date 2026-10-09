@@ -1,7 +1,13 @@
-// 用法：node shoot.mjs <输出目录> <前缀 before|after> [端口]
-import { createRequire } from 'node:module'
+// 改前改后截图：组件页示例区（/components/Button 示例第一张卡片）与组件总览整页，1440 宽，浅色、深色各一张。
+// 用法（开发服务器先开着）：node shoot.mjs <输出目录> <前缀 before|after> [端口，默认 5191]
+// 输出就是 playwright 直接写的 PNG（无损、不量化），用 lossless-png.mjs 原样复制进证据目录并核对
 import { mkdirSync } from 'node:fs'
-const require = createRequire('/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-preview-polish/apps/docs/package.json')
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+// 仓库根按本文件的位置解析（docs/superpowers/reports/<证据目录>/scripts/ 往上五级），playwright 从文档站的依赖里取，不写死工作树路径
+const REPO_ROOT = fileURLToPath(new URL('../../../../../', import.meta.url))
+const require = createRequire(join(REPO_ROOT, 'apps/docs/package.json'))
 const { chromium } = require('playwright')
 const [outDir, prefix, port = '5191'] = process.argv.slice(2)
 mkdirSync(outDir, { recursive: true })

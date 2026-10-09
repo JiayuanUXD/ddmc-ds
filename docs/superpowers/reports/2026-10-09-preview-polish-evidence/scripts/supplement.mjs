@@ -1,6 +1,11 @@
 // 补充截图（最终代码，不注入样式）：骨架示例（PrimaryTemplate 的用法预览）与页面预览，浅色、深色各一张，1440 宽
+// 用法（开发服务器开在 5191 端口）：node supplement.mjs <输出目录>
 import { createRequire } from 'node:module'
-const require = createRequire('/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-preview-polish/apps/docs/package.json')
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+// 仓库根按本文件的位置解析（docs/superpowers/reports/<证据目录>/scripts/ 往上五级），playwright 从文档站的依赖里取，不写死工作树路径
+const REPO_ROOT = fileURLToPath(new URL('../../../../../', import.meta.url))
+const require = createRequire(join(REPO_ROOT, 'apps/docs/package.json'))
 const { chromium } = require('playwright')
 const [outDir] = process.argv.slice(2)
 const browser = await chromium.launch()

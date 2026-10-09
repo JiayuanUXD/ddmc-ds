@@ -1,0 +1,3 @@
+$ pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts
+检查了 532 个文件，没有发现写死的数值。
+exit 0
