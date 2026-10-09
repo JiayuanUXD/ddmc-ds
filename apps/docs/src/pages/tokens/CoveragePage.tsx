@@ -70,7 +70,7 @@ function ScopeCaveat() {
       <DocsHeading level={2} className="type-header-18 docs-fg">数据范围说明</DocsHeading>
       <p className="type-standard-12 docs-fg-muted">
         本报告基于<strong className="docs-fg">代理普查</strong>：阶段 0 的 Figma REST 普查依赖的个人访问令牌至今未到位，
-        数据来源为 Figma 设计上下文导出与旧仓库 <code>~/App/ddds</code> 的组件/楼层源码。
+        数据来源为 Figma 设计上下文导出，加上一批组件/楼层源码的静态扫描结果（扫描结果随普查目录一起提交）。
       </p>
       <p className="type-standard-12 docs-fg-muted">
         <strong className="docs-fg">范围局限</strong>：取材以<strong className="docs-fg">商品详情</strong>页下半部楼层与其中用到的业务组件、原子组件为主，
@@ -93,10 +93,10 @@ function CountingCaveat() {
       <ul className="flex flex-col gap-6">
         <li className="type-standard-12 docs-fg-muted">
           <strong className="docs-fg">计数颗粒度</strong>：出现次数按「代码位置」计——设计上下文遇到复用的组件/楼层结构时同一处只记一次，
-          旧仓库 ddds 源码按静态扫描到的「行」计，同一行只算一次，不区分运行时会渲染多少次。
+          源码扫描结果按静态扫描到的「行」计，同一行只算一次，不区分运行时会渲染多少次。
         </li>
         <li className="type-standard-12 docs-fg-muted">
-          <strong className="docs-fg">重复计数</strong>：设计上下文与 ddds 源码是两个独立来源，同一个真实设计决策如果两边都能扫到，会被各计一次，
+          <strong className="docs-fg">重复计数</strong>：设计上下文与源码扫描是两个独立来源，同一个真实设计决策如果两边都能扫到，会被各计一次，
           等设计负责人的 Figma 令牌到位、改用单一的 REST 普查后才会消失。
         </li>
         <li className="type-standard-12 docs-fg-muted">

@@ -1,0 +1,60 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/figma
+
+ ❯ test/proxy-run.test.ts (14 tests | 2 failed) 314ms
+     × 仓库提交的 census/proxy/config.json 只剩 componentMap（覆盖率归属用），没有指向仓库外源码目录的字段 3ms
+     × config.json 里即使残留旧版的外部源码目录配置，也不去扫描：来源只有设计上下文，外部目录里的取值不计入 68ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/proxy-run.test.ts > runProxyCensus — 只读 census/proxy/ 下的数据 > 仓库提交的 census/proxy/config.json 只剩 componentMap（覆盖率归属用），没有指向仓库外源码目录的字段
+AssertionError: expected [ 'dddsRoot', 'include', …(2) ] to deeply equal [ 'componentMap' ]
+
+- Expected
++ Received
+
+  [
++   "dddsRoot",
++   "include",
++   "exclude",
+    "componentMap",
+  ]
+
+ ❯ test/proxy-run.test.ts:161:33
+    159|   it('仓库提交的 census/proxy/config.json 只剩 componentMap（覆盖率归属用），没有指向仓库外源码…
+    160|     const config = JSON.parse(readFileSync(join(REPO_ROOT, 'census', '…
+    161|     expect(Object.keys(config)).toEqual(['componentMap'])
+       |                                 ^
+    162|   })
+    163|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/proxy-run.test.ts > runProxyCensus — 只读 census/proxy/ 下的数据 > config.json 里即使残留旧版的外部源码目录配置，也不去扫描：来源只有设计上下文，外部目录里的取值不计入
+AssertionError: expected [ '设计上下文', '旧仓库源码' ] to deeply equal [ '设计上下文' ]
+
+- Expected
++ Received
+
+  [
+    "设计上下文",
++   "旧仓库源码",
+  ]
+
+ ❯ test/proxy-run.test.ts:175:56
+    173|     const outcome = await runProxyCensus({ root, date: '2026-09-26', r…
+    174|
+    175|     expect(outcome.result.sources.map((s) => s.label)).toEqual(['设计上下文…
+       |                                                        ^
+    176|     const sourcesJson = JSON.parse(readFileSync(join(outcome.outDir, '…
+    177|     expect(sourcesJson.sources.map((s) => s.label)).toEqual(['设计上下文'])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  14:34:22
+   Duration  723ms (transform 168ms, setup 0ms, import 339ms, tests 314ms, environment 0ms)
+
+exit=1

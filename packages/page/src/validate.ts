@@ -1,6 +1,5 @@
-// 中文校验器（需求 5）。做法参考只读的 `~/App/ddds/src/page-engine/validate.ts`：先过一遍 zod 结构
-// 校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，最后逐个楼层解析引用并校验 props——
-// 但标识符、错误编号与数据形状都按本仓库的共享接口 D 重写，不搬 ddds 的中文标识符与栈式浮层模型。
+// 中文校验器（需求 5）：先过一遍 zod 结构校验，再逐个骨架/插槽/楼层/动作/状态检查目标是否存在，
+// 最后逐个楼层解析引用并校验 props；标识符、错误编号与数据形状都按本仓库的共享接口 D。
 import { coreOf, TOKEN_KIND_LABEL, walkIconNameFields, walkTokenKindFields, type ContractEvent, type PageCheck, type PageCheckContext } from '@ddmc-ds/ui/contracts'
 import { ICON_NAMES } from '@ddmc-ds/ui/icon-names'
 import { isTokenOfKind } from '@ddmc-ds/tokens/path-utils'

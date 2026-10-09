@@ -188,17 +188,17 @@ function semanticColorRole(path: string): ColorRole {
 
 /**
  * final-fix-C（C2）：从取值的出处（samples，最多 5 条代表性样本）推出「这条取值可能属于哪些组件」——
- * ddds 来源的 frameName 是相对文件路径（如 `src/components/商品图标签-单/商品图标签-单.tsx`），取
- * `src/components/` 或 `src/blocks/` 之后的第一段目录名；设计上下文（dc）来源的 frameName 本身就是
+ * 源码扫描来源（已提交的代理普查里的「旧仓库源码」）的 frameName 是相对文件路径（如
+ * `src/components/商品图标签-单/商品图标签-单.tsx`），取 `src/components/` 或 `src/blocks/` 之后的第一段目录名；设计上下文（dc）来源的 frameName 本身就是
  * 屏的中文名。两种名字都通过 componentMap（census/proxy/config.json）映射到设计变量的组件 kebab
  * 名；不在 componentMap 里（未映射）的样本不贡献任何组件——整条取值的组件层候选因此可能是空集，
  * 这时组件层变量整批不参与比对（简报「unmapped sources → semantic only」）。
  */
-const DDDS_DIR_RE = /^src\/(?:components|blocks)\/([^/]+)\//
+const SOURCE_SCAN_DIR_RE = /^src\/(?:components|blocks)\/([^/]+)\//
 
 /**
  * final-fix-D（D5）：componentMap 的值现在允许是字符串（一对一，原样式）或字符串数组（一对多）——
- * 同一个 ddds 目录/设计上下文根屏可能被拆分成好几个组件层设计变量文件（如「评价区」既对应
+ * 同一个源码目录/设计上下文根屏可能被拆分成好几个组件层设计变量文件（如「评价区」既对应
  * review-area 又对应 member-badge），取值出处映射到其中任意一个都应该参与该组件的比对。
  */
 export type ComponentMapValue = string | string[]
@@ -213,8 +213,8 @@ function sourceComponentNames(samples: SourceRef[], componentMap: Record<string,
   for (const ref of samples) {
     const raw = ref.frameName
     if (!raw) continue
-    const ddds = DDDS_DIR_RE.exec(raw)
-    const key = ddds ? ddds[1]! : raw
+    const dir = SOURCE_SCAN_DIR_RE.exec(raw)
+    const key = dir ? dir[1]! : raw
     for (const kebab of componentNamesOf(componentMap[key])) names.add(kebab)
   }
   return names
@@ -240,7 +240,7 @@ function bestGroup<T>(candidates: Candidate<T>[], diffOf: (c: Candidate<T>) => n
 
 /**
  * 阶段 3 任务 4 需求 1：一条渐变取值的全部色标（含透明度）是否完全同色——这种"伪渐变"视觉与语义上
- * 就是纯色，只是 ddds/设计上下文源码里为了跟另一层渐变用 CSS 逗号语法叠加在同一个 background 上，
+ * 就是纯色，只是源码/设计上下文里为了跟另一层渐变用 CSS 逗号语法叠加在同一个 background 上，
  * 才字面上写成了两个（或更多）色标位置不同、颜色相同的渐变。是就返回这个纯色（供退回按颜色比对），
  * 不是（真正的多色渐变）返回 null。 */
 function soleColorOfGradient(v: GradientValue): ColorValue | null {
@@ -407,7 +407,7 @@ export interface BuildCoverageInput {
   /** 已接受的例外，键为 `${group}|${key}`（见 acceptedExceptionKeysFrom） */
   exceptionKeys: Set<string>
   rules: SnapRules
-  /** final-fix-C（C2）：ddds 组件/楼层目录名、设计上下文根屏中文名 → 设计变量组件 kebab 名
+  /** final-fix-C（C2）：源码扫描的组件/楼层目录名、设计上下文根屏中文名 → 设计变量组件 kebab 名
    *（census/proxy/config.json 的 componentMap）；不传视为空表——这时组件层变量整批不参与比对，
    * 只能命中语义变量（与「未映射来源」的处理方式一致），已有调用方（测试）不用为此改动。
    * final-fix-D（D5）：值现在允许是字符串数组（一对多），见 ComponentMapValue。 */
@@ -497,7 +497,7 @@ export function buildCoverageReport(input: BuildCoverageInput): CoverageReport {
         const componentTier = gradientComponent.filter((c) => allowedComponents.has(topSegment(c.path)))
         verdict = matchExactKeyTiered(stat.key, [gradientSemantic, componentTier])
         // 阶段 3 任务 4 需求 1：gradient-key 精确比对失败时，如果这条渐变取值全部色标同色（本质
-        // 是纯色，只是 ddds/设计上下文里为了跟另一层渐变用逗号语法叠加而写成了渐变），退回按该
+        // 是纯色，只是源码/设计上下文里为了跟另一层渐变用逗号语法叠加而写成了渐变），退回按该
         // 纯色的颜色比对——复用颜色比对已有的角色优先 + componentMap 归属逻辑，不新写一套。替代
         // 例外 exception.component-scoped-values-outside-category-matching 里的 3 条渐变值
         // （对应的组件层变量已经在 final-fix A4 改成 $type: color，不再是 $type: gradient）。
@@ -683,11 +683,10 @@ interface SourcesJson {
 interface ProxyConfigJson { componentMap?: unknown }
 
 /**
- * final-fix-C（C2）：census/proxy/config.json 的 componentMap 字段——ddds 组件/楼层目录名、设计
+ * final-fix-C（C2）：census/proxy/config.json 的 componentMap 字段——源码扫描的组件/楼层目录名、设计
  * 上下文根屏中文名 → 设计变量组件 kebab 名。文件不存在、没有这个字段、或字段本身不是「字符串到
- * 字符串」的映射时都返回空表（不报错）：componentMap 是本命令新增的可选字段，旧的 config.json
- * （只有 dddsRoot/include/exclude，供 census proxy 扫描用）没有它也该继续正常工作，只是组件层
- * 变量整批不参与比对（与「取值出处未映射」的效果一致）。
+ * 字符串」的映射时都返回空表（不报错）：没有它也该继续正常工作，只是组件层变量整批不参与比对
+ * （与「取值出处未映射」的效果一致）。
  */
 /**
  * final-fix-D（D5）：值现在允许是字符串（一对一）或字符串数组（一对多，见 ComponentMapValue）；

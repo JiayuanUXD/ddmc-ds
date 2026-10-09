@@ -1,6 +1,5 @@
-// 四种引用（$mock/$asset/$var/$event）的识别与解析。参考 ddds `src/page-engine/resolve.ts` 的做法
-// 重写：英文标识符，且 `$mock` 支持任意深度的点号路径（`file.a.b`、数组下标 `file.list.0`），
-// 不再局限于 ddds 的两段式 `group/id`（需求 2）。
+// 四种引用（$mock/$asset/$var/$event）的识别与解析。英文标识符，`$mock` 支持任意深度的点号路径
+// （`file.a.b`、数组下标 `file.list.0`），不局限于两段式 `group/id`（需求 2）。
 export interface ContentSource {
   /** 键是 mock 文件名（不含扩展名），值是该文件的 JSON（共享接口 D） */
   mocks: Record<string, unknown>
@@ -124,9 +123,8 @@ function mapDeep(value: unknown, resolve: (ref: RefMatch) => MapResult): unknown
  * 没有提供 `ctx.event` 时（props 解析、校验器）原样保留 `$event` 引用，不尝试解析（裁决 3：
  * 「$event 在 props 里…按解析跳过」）。
  *
- * `$mock` 查到的数据会递归展开它自己内部的引用（final-fix D2；参照只读的
- * `~/App/ddds/src/page-engine/resolve.ts` 的 `resolveStatic`）：ddds 的 mock 数据依赖这一点
- * （如 `推荐.json` 的条目内部用 `$asset` 引用图片），本仓库的导出插件已经会去 mock 数据里找
+ * `$mock` 查到的数据会递归展开它自己内部的引用（final-fix D2）：mock 数据依赖这一点
+ * （条目内部用 `$asset` 引用图片），本仓库的导出插件已经会去 mock 数据里找
  * `$asset` 一起打包，但运行时/校验器此前只把 `lookupMock` 的原始结果原样交给调用方，`{"$asset":…}`
  * 这样的对象会被当成字面量传给楼层，从未真正解析。`resolving` 记录当前展开链上的 `$mock` key，
  * 同一个 key 在链上重复出现（A→B→A，或直接自引用）就是循环，抛 `E_MOCK_CYCLE` 而不是死递归到栈溢出；

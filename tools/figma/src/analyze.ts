@@ -22,18 +22,8 @@ export function unboundByFrame(occurrences: Occurrence[], limit = 50): FrameUnbo
   return [...map.values()].sort((a, b) => b.unbound - a.unbound || a.frameName.localeCompare(b.frameName)).slice(0, limit)
 }
 
-/**
- * extraOccurrences：不来自 FigmaNode 树、但已经是普查取值记录的数据（如 ddds-source.ts 扫描旧仓库源码得到的
- * 结果）——additively 并入取值统计与候选阶梯，但不参与 stats（节点/屏计数）与 structures（候选组件），
- * 这两项本来就是「树」的概念，源码扫描没有对应的节点树。
- */
-export function analyze(
-  trees: SourceTree[],
-  rules: SnapRules,
-  structure: { minOccurrences: number; minNodes: number },
-  extraOccurrences: Occurrence[] = [],
-): AnalysisCore {
-  const occurrences = [...extractOccurrences(trees), ...extraOccurrences]
+export function analyze(trees: SourceTree[], rules: SnapRules, structure: { minOccurrences: number; minNodes: number }): AnalysisCore {
+  const occurrences = extractOccurrences(trees)
   const values = aggregate(occurrences)
   const candidates = buildCandidates(values, rules)
   return {

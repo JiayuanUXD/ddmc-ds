@@ -399,7 +399,7 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: { text: 1, stroke: 1 },
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules, componentMap: {},
@@ -411,7 +411,7 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: { text: 1, stroke: 1 },
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -433,13 +433,13 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
     expect(report.values[0]).toMatchObject({ status: 'exact', token: 'title-tag.color-frenzy' })
   })
 
-  // final-fix-D（D5）：componentMap 现在允许一个来源映射到多个组件（如 ddds「评价区」同时对应
+  // final-fix-D（D5）：componentMap 现在允许一个来源映射到多个组件（如源码扫描的「评价区」同时对应
   // review-area 与 member-badge），取值命中任意一个映射到的组件的变量即可 credit
   it('componentMap 一对多：同一个来源映射到两个组件，取值命中其中任意一个组件的变量都能被 credit', () => {
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 3, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -454,7 +454,7 @@ describe('归属（credit）：角色优先、tokens[] 列全部候选、组件�
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:38', nodeName: '第38行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -473,7 +473,7 @@ describe('组件层归属（credit）：间距/圆角/透明度也按 componentM
   it('间距：语义阶梯没有匹配，但来源归属到的组件有精确匹配的一次性 dimension 值时命中', () => {
     const s: ValueStat = {
       group: 'spacing', key: '60', value: 60, count: 2, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:122', nodeName: '第122行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:122', nodeName: '第122行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -503,7 +503,7 @@ describe('组件层归属（credit）：间距/圆角/透明度也按 componentM
   it('透明度：组件层 number 类型变量也按 componentMap 归属', () => {
     const s: ValueStat = {
       group: 'opacity', key: '0.3', value: 0.3, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:106', nodeName: '第106行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/blocks/评价区/index.tsx', nodeId: 'x:106', nodeName: '第106行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -515,7 +515,7 @@ describe('组件层归属（credit）：间距/圆角/透明度也按 componentM
   it('语义阶梯始终优先于组件层：语义变量能精确命中时，即使 componentMap 也提供了组件层候选，仍然命中语义变量', () => {
     const s: ValueStat = {
       group: 'spacing', key: '9', value: 9, count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0, props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:1', nodeName: '第1行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/选项卡/选项卡.tsx', nodeId: 'x:1', nodeName: '第1行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [s], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -736,7 +736,7 @@ describe('byTier / coverageWithoutPhase2Components', () => {
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 5, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
     }
     const report = buildCoverageReport({
       census: 'x', values: [stat226], manifest, figmaComposite, exceptionKeys: new Set(), rules,
@@ -876,7 +876,7 @@ describe('renderCoverageMarkdown', () => {
     const md = renderCoverageMarkdown(report, {
       sources: [
         { label: '设计上下文', fileKey: 'proxy:dc', fileName: '设计上下文', role: 'proxy', version: '2026-09-23', pages: ['设计上下文'], versions: ['2026-09-23'] },
-        { label: '旧仓库源码', fileKey: 'proxy:ddds', fileName: '旧仓库源码', role: 'proxy', version: 'abc1234', pages: ['src/components'], versions: ['abc1234'] },
+        { label: '旧仓库源码', fileKey: 'proxy:source-scan', fileName: '旧仓库源码', role: 'proxy', version: 'abc1234', pages: ['src/components'], versions: ['abc1234'] },
       ],
       dcFileCount: 24,
     })
@@ -907,7 +907,7 @@ describe('runCoverage：componentMap 从 census/proxy/config.json 读取', () =>
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
     }
     writeFileSync(join(censusDir, 'values.json'), JSON.stringify([stat226]))
     writeFileSync(join(censusDir, 'sources.json'), JSON.stringify({ sources: [] }))
@@ -929,7 +929,7 @@ describe('runCoverage：componentMap 从 census/proxy/config.json 读取', () =>
     const stat226: ValueStat = {
       group: 'color', key: colorKey(C('#FF4D4F', 1)), value: C('#FF4D4F', 1), count: 1, inInstance: 0, boundVariable: 0, boundStyle: 0,
       props: {},
-      samples: [{ fileKey: 'proxy:ddds', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
+      samples: [{ fileKey: 'proxy:source-scan', pageName: '旧仓库源码', frameId: null, frameName: 'src/components/商品图标签-单/商品图标签-单.tsx', nodeId: 'x:14', nodeName: '第14行' }],
     }
     writeFileSync(join(censusDir, 'values.json'), JSON.stringify([stat226]))
     writeFileSync(join(censusDir, 'sources.json'), JSON.stringify({ sources: [] }))

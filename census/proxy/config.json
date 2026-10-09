@@ -1,7 +1,4 @@
 {
-  "dddsRoot": "~/App/ddds",
-  "include": ["src/components", "src/blocks"],
-  "exclude": ["src/blocks/_draft", "src/components/状态栏", "src/components/HomeIndicator", "src/components/键盘"],
   "componentMap": {
     "商品图标签-单": "product-image-tag",
     "优惠券卡片": "coupon-card",

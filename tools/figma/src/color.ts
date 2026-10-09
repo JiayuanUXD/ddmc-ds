@@ -131,7 +131,7 @@ export function deltaEHex(hex1: string, hex2: string): number {
 // 全部通过就是证据），只是解析裸颜色字符串这一步不再各自维护一份。
 export interface ParsedColorToken {
   color: FigmaColor
-  /** 是否解析自 var(--x, 兜底值) 的兜底值——design-context.ts/ddds-source.ts 用来标记「已绑定变量」，
+  /** 是否解析自 var(--x, 兜底值) 的兜底值——design-context.ts 用来标记「已绑定变量」，
    * compare-figma.ts/coverage.ts 不关心这个字段（它们的输入永远不是 var() 引用） */
   bound: boolean
 }

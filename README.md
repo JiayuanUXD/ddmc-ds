@@ -60,7 +60,7 @@ pnpm test                   # 全部包的单元/交互测试
 pnpm typecheck               # 全部包的类型检查
 pnpm census pages           # 列出 Figma 来源文件的页面
 pnpm census run             # 执行普查，输出到 governance/census/<日期>/
-pnpm census proxy           # 离线代理普查：数据来自 census/proxy/（Figma 设计上下文 + 旧仓库 ddds 源码），不需要
+pnpm census proxy           # 离线代理普查：数据只来自 census/proxy/dc/（Figma 设计上下文），不需要
                              #   Figma 令牌，输出到 governance/census/<日期>-proxy/（令牌到位前的过渡方案，见方案 §2）
 pnpm governance check       # 查看当前阶段还有哪些待确认项（默认阶段 0，加 --phase 1/2/3 查看其它阶段；有待确认项时以非 0 退出，
                              #   末尾的 `undefined` 与 ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL 两行是 pnpm --filter exec 自己的输出，不是报错）

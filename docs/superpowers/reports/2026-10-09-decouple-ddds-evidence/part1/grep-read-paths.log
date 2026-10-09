@@ -1,0 +1,28 @@
+# 命令：grep -rnE "homedir|App/ddds|dddsRoot|DDDS_DIR|DDDS_ROOT" --include=*.ts --include=*.tsx --include=*.mjs --include=*.js --include=*.json packages apps tools content census（排除 node_modules、dist）
+packages/blocks/test/browser/blocks.test.tsx:224:// （~/App/ddds/src/blocks/品控溯源/index.tsx:62 `margin: '9px 9px 0'`，整宽减页边距），这里页面边距写在 OptionalPressable 上，
+packages/blocks/test/browser/blocks.test.tsx:460:// 黑金卡在 ddds 全仓库没有出处（grep -rn 黑金 ~/App/ddds/src 为空），连同非会员态一起删除。改为守住「删干净了」：
+packages/blocks/test/browser/restore.test.tsx:2:// 期望值一律取自 ddds 源码（~/App/ddds，只读）或 Figma 节点，用例名与注释写出处行号/节点 id，数值写死在断言里——改实现不许顺手改这里。
+packages/blocks/src/faq/index.tsx:31:    // （~/App/ddds/src/blocks/常见问题/index.tsx:25-26 `margin: '9px 9px 0'`）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
+packages/blocks/src/quality-traceability/index.tsx:47:    // （~/App/ddds/src/blocks/品控溯源/index.tsx:62 `margin: '9px 9px 0'`）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
+packages/ui/test/price-text-tag.test.tsx:1:// 视觉来源：~/App/ddds/src/components/价格文字标签/（只读）。今日疯抢场景中非标准疯抢价的特殊
+packages/ui/test/frenzy-price-tag.test.tsx:1:// 视觉来源：~/App/ddds/src/components/疯抢价标签/（只读）。今日疯抢场次专属价格标签：
+packages/ui/test/product-image-tag.test.tsx:1:// 视觉来源：~/App/ddds/src/components/商品图标签-单/（只读）。6 个「类型」变体 1:1 对应 tone。
+packages/ui/src/swiper/Swiper.tsx:1:// 视觉源：ddds 首页 Banner（~/App/ddds/src/dev/pages/首页.tsx:309-318 的 Banner区块、
+packages/ui/src/swiper/Swiper.tsx:2:// src/blocks/Banner/index.tsx）与商品主图区（~/App/ddds/src/blocks/商品主图区/index.tsx:30，
+packages/ui/src/input/input.contract.ts:1:// 视觉参考：ddds 搜索栏（~/App/ddds/src/components/搜索栏/搜索栏.tsx，Figma 参考实例 25699:17908）的
+packages/ui/src/dialog/Dialog.tsx:1:// 视觉源：~/App/ddds/src/components/弹窗/弹窗.tsx（Figma node 3873:17915）。
+packages/ui/src/menu/Menu.tsx:1:// 视觉源：~/App/ddds/src/components/Menu/Menu.tsx（Figma node 10479:16891）。自研组件——Menu 从未
+packages/tokens/src/component/toast.json:12:      "$description": "ddds Toast 气泡背景 rgba(0,0,0,.8)（~/App/ddds/src/components/Toast/Toast.tsx），与 Sheet 遮罩的 rgba(0,0,0,.5)（color.overlay.mask）不是同一个值，色板/语义值里都没有精确对应的 80% 透明黑，登记为组件值"
+packages/tokens/src/component/swiper.json:12:      "$description": "阶段 3 任务 13b：ddds 首页 Banner（~/App/ddds/src/dev/pages/首页.tsx:309-318）与商品主图区（~/App/ddds/src/blocks/商品主图区/index.tsx:30）都只是静态单图，源码没有真正的多图轮播，因此没有专属的指示点几何证据。这里改用 ddds 唯一真实存在的圆点分页指示器——关联推荐区块的翻页点（~/App/ddds/src/blocks/关联推荐/index.tsx:80，style.width/height 均为 6）——作为最接近的同类证据；与既有数值阶梯 size.6 精确相等，直接引用"
+packages/tokens/src/component/swiper.json:23:      "$description": "阶段 3 任务 13b：同 indicator-dot-size，ddds 关联推荐翻页点之间的 gap 为 6（~/App/ddds/src/blocks/关联推荐/index.tsx:77 的 style.gap:6），与既有数值阶梯 space.6 精确相等，直接引用"
+packages/tokens/src/component/swiper.json:34:      "$description": "阶段 3 任务 13b：ddds 关联推荐翻页点为完全圆形（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.borderRadius:'50%'），复用与其余组件（按钮、标签、HomeIndicator 等）同一个「全圆角」组件值 radius.full（9999px），不新注册一个数值"
+packages/tokens/src/component/swiper.json:45:      "$description": "阶段 3 任务 13b：关联推荐翻页点未选中色是 dark.black20（~/App/ddds/src/blocks/关联推荐/index.tsx:80 的 style.background 三元表达式），但那是圆点叠在白色卡片上的场景；本组件的轮播叠在照片上（首页头图/商品主图），照搬深色圆点在任意照片背景上对比度不可控。ddds 自己对「叠在照片/深色遮罩之上的元素」有一套专用的半透明白色阶梯（~/App/ddds/src/tokens/colors.ts:27-41 的 light.*，如商品主图区锚点胶囊文字/图标即用 light.white，见 ~/App/ddds/src/blocks/商品主图区/index.tsx:42,54），改用这套阶梯里的 tertiary 档（rgba(255,255,255,0.35)，即 color.white.1000-a35）表示未选中/弱化状态，与该阶梯自身的层级含义一致"
+packages/tokens/src/component/swiper.json:56:      "$description": "阶段 3 任务 13b：同 indicator-dot-color 的推理——选中/强调态取同一套 light.* 阶梯里最亮的一档 light.white（100% 不透明白，即 color.white.1000），与商品主图区锚点胶囊文字/图标使用的档位一致（~/App/ddds/src/blocks/商品主图区/index.tsx:42,54）"
+apps/export/scripts/images.ts:2:// 两个值须原样使用）。参考只读的 ~/App/ddds/scripts/vite-plugins/image-compress.ts 重写：
+apps/export/scripts/export.ts:4:// 参考只读的 ~/App/ddds/scripts/build-html.ts、scripts/html-index.ts 重写：英文标识符，
+apps/export/scripts/page-plugin.ts:3:// 不是整个楼层/骨架/模拟数据仓库。参考只读的 ~/App/ddds/scripts/vite-plugins/ddmc-page.ts、
+apps/export/scripts/icon-subset.ts:2:// 参考只读的 ~/App/ddds 提交 e152abd（新增 icon-subset 导出插件）、69b5419（build:html 接入图标
+tools/governance/src/seeds-phase5.ts:119:  '已按 Q4 A 删除（设计负责人授权按推荐执行，接手 T9）：ddds src/dev/pages/我的.tsx 只有过期会员态（文件第 2 行注释），以下状态、变体与变量在 ddds 全仓库没有来源（grep -rn 黑金 ~/App/ddds/src 为空），一并删除：',
+tools/governance/src/seeds-phase5.ts:293:      '这些在 ddds 全仓库查不到（grep -rn 黑金 ~/App/ddds/src 为空），变量描述原写「来自 ddds 「我的」黑金卡视觉规范」（复验收 C2、§4 严重-2）；ddds 我的.tsx 只有过期会员态（文件第 2 行注释）。' +
+tools/structure/test/independent-repo.test.ts:88:      // join(homedir(), 'App/<旧仓库>') 或 join(…, 'App', '<旧仓库>')
+exit=0

@@ -11,13 +11,12 @@ interface ParsedShadow {
 
 // ─── 通用小工具 ───
 // resolveVarRef/parseColorToken 现在从 ../color.js 唯一定义处导入（阶段 3 任务 4 需求 3：颜色解析
-// 合并为一处，coverage.ts/compare-figma.ts/design-context.ts 三处复用）；本文件与 ddds-source.ts
-// 原来各自的调用点不用改，只是导入来源变了。
+// 合并为一处，coverage.ts/compare-figma.ts/design-context.ts 三处复用）；本文件原来的调用点不用改，
+// 只是导入来源变了。
 
 /**
  * 严格的「数字 + px」：不识别百分比、hypot()、min-content 等非字面量单位——这些不是可入普查的具体取值。
  * 另外兼容 Tailwind 间距刻度里两个没有方括号的裸关键字：`px`（固定 1px）与 `0`。
- * 导出给 ddds-source.ts 复用：旧仓库源码里内联样式/CSS 声明的数值取值用同一套解释规则。
  */
 export function parsePx(raw: string): number | null {
   const { value } = resolveVarRef(raw)
@@ -34,7 +33,6 @@ function paint(color: FigmaColor, bound: boolean): FigmaPaint {
 
 /**
  * 按顶层逗号切分（不切括号内的逗号），供渐变函数列表、渐变色标共用。
- * 导出给 ddds-source.ts 复用：旧仓库源码里字面量渐变字符串的色标切分要用同一套规则。
  */
 export function splitTopLevel(s: string, sep = ','): string[] {
   const out: string[] = []
@@ -55,7 +53,6 @@ export function splitTopLevel(s: string, sep = ','): string[] {
 
 /**
  * CSS 渐变角度（0deg=向上，顺时针）归一化为设计系统约定的 0–359 整数——与 paint.ts 的 gradientAngle 同一套约定。
- * 导出给 ddds-source.ts 复用。
  */
 export function normalizeAngle(deg: number): number {
   return Math.round(((deg % 360) + 360) % 360)
@@ -63,7 +60,6 @@ export function normalizeAngle(deg: number): number {
 
 /**
  * 反推一组把手位置，使现有 gradientAngle() 重新算出同一个角度——这样渐变可以复用未改动的 REST 抽取逻辑。
- * 导出给 ddds-source.ts 复用，保证两个来源的渐变角度按同一套规则归一化。
  */
 export function anglesToHandles(deg: number): { x: number; y: number }[] {
   const rad = (deg * Math.PI) / 180
@@ -138,7 +134,6 @@ function parseShadowToken(content: string): ParsedShadow | null {
 
 /**
  * font-['Family:Weight'] 或 font-["Family:Weight",fallback]：字重关键字必须按此顺序匹配（Semibold 也包含 "bold」子串）。
- * 导出给 ddds-source.ts 复用：旧仓库源码里同样写法的 Tailwind 字族类。
  */
 export function parseFontToken(inner: string): { family: string; weight: number } {
   const [family, weightWord] = inner.split(':')
@@ -489,15 +484,14 @@ function extractStyle(attrs: string): string | undefined {
 // ─── 构树：只有带字面量 data-node-id 的元素才成为普查节点；其余元素透明，仅供文本/行高冒泡与继续向下遍历 ───
 
 /**
- * Fix round 2 → final-fix-B1：祖先文字上下文继承，与 ddds-source.ts 的同名概念一致——那边是 JSX 祖先，
- * 这里是「带 data-node-id 的祖先节点或透明包装层」，但规则相同：自己声明的优先，否则沿用祖先；某个
+ * Fix round 2 → final-fix-B1：祖先文字上下文继承——「祖先」指带 data-node-id 的祖先节点或透明
+ * 包装层，规则是：自己声明的优先，否则沿用祖先；某个
  * 字段未定义表示「这层没有继承到任何声明」，交给 toTypography 的缺省值兜底。final-fix-B1 把 Fix round 2
  * 时只有 weight/family 的上下文，扩到完整的文字上下文（字号、行高、字距、颜色），修复子节点因为没有
  * 自己的字号/颜色类而在 toTypography 里判空消失、以及容器自己的文字色被错记成 fill 这两个问题
  * （final-fix-B.md B1）。颜色用 FigmaTypeStyle.fills 表示（与「节点自己声明」的 style.fills 同构），
  * 只有确定这个节点最终是文字叶子时才会被提升为节点级的 node.fills（见 finalizeTextStyle），容器节点
- * （有真实子节点）永远不会因为继承或自己声明的文字色产生一条 fill。导出给 ddds-source.ts 复用，两个
- * 适配器对「祖先」的定义不同，但继承规则本身是同一个概念，用同一个类型能少一处重复。
+ * （有真实子节点）永远不会因为继承或自己声明的文字色产生一条 fill。
  */
 export interface FontCtx {
   weight?: number
