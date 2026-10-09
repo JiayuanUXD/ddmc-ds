@@ -2,25 +2,25 @@
   "service-bar": {
     "delivery-badge-bg": {
       "$type": "color",
-      "$value": "{color.blue.50}",
+      "$value": "{color.status.info-subtle}",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签底色",
           "provisional": true
         }
       },
-      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50"
+      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变"
     },
     "delivery-badge-border": {
       "$type": "color",
-      "$value": "{color.blue.200}",
+      "$value": "{color.status.info-border}",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签描边",
           "provisional": true
         }
       },
-      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200"
+      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-border（解析值相同，#B3E1FF），夜间跟着语义颜色变"
     },
     "delivery-badge-text": {
       "$type": "color",

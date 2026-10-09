@@ -1,0 +1,559 @@
+{
+  "说明": "组件暗黑模式 D2 之前（提交 50ee73bf）全部颜色类组件值（color、gradient、shadow 共 195 个）的浅色解析值，取自当时的 packages/tokens/dist/tokens.json。D2 把部分浅色取值改成引用语义颜色、给其余的写夜间取值，浅色解析值一条都不许变（packages/tokens/test/dark-components.test.ts 逐条比对）。",
+  "values": {
+    "button.danger-gradient-bg": [
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#EC1212",
+        "position": 1
+      }
+    ],
+    "cart-button.disabled-fill": "#CCCCCC",
+    "cart-button.oos-stroke": "#DCDCDC",
+    "cart-item-group.image-overlay": "#F8F8F8",
+    "category-header.bg-gradient": [
+      {
+        "color": "#E1FCEC",
+        "position": 0
+      },
+      {
+        "color": "#FFE9ED",
+        "position": 1.02
+      }
+    ],
+    "category-view.sidebar-active-shadow": {
+      "color": "rgba(0,0,0,0.38)",
+      "offsetX": "-1px",
+      "offsetY": "5px",
+      "blur": "14px",
+      "spread": "-14px"
+    },
+    "cell.avatar-placeholder-bg": "#353535",
+    "checkout-address-delivery.remark-border": "#EBEBEB",
+    "checkout-address-delivery.tab-shadow": {
+      "color": "rgba(0,0,0,0.06)",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "28px",
+      "spread": "0px"
+    },
+    "checkout-address-delivery.tip-tag-bg": "#FFE9EA",
+    "checkout-address-delivery.tip-text": "#333333",
+    "checkout-member-card.badge-bg": "#FFF2DB",
+    "checkout-member-card.badge-text": "#018751",
+    "checkout-member-card.bg": [
+      {
+        "color": "#F9FFFA",
+        "position": 0
+      },
+      {
+        "color": "#EFFFF1",
+        "position": 0.502
+      }
+    ],
+    "checkout-member-card.muted-text": "#889A8E",
+    "checkout-member-card.stroke-bottom": "rgba(60,185,99,0.1)",
+    "checkout-member-card.stroke-top": "rgba(21,130,55,0.75)",
+    "checkout-price-detail.subtitle-text": "#999999",
+    "checkout-price-detail.subtotal-border": "#EBEBEB",
+    "checkout-price-detail.tag-border": "#CCCCCC",
+    "checkout-price-detail.value-dark": "#333333",
+    "coupon-card.cta-bg": [
+      {
+        "color": "#FF0D01",
+        "position": 0
+      },
+      {
+        "color": "#FFA439",
+        "position": 1.1095
+      }
+    ],
+    "coupon-card.divider": "#CCCCCC",
+    "coupon-card.expand-bg": [
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#FFA439",
+        "position": 1
+      }
+    ],
+    "coupon-card.member-accent": "#955931",
+    "coupon-card.member-bg": [
+      {
+        "color": "#FFF4D9",
+        "position": 0.096
+      },
+      {
+        "color": "#FFFAED",
+        "position": 0.635
+      }
+    ],
+    "coupon-card.member-border": "rgba(229, 163, 0, 0.2)",
+    "coupon-card.member-button-bg": [
+      {
+        "color": "#FFECBE",
+        "position": 0.0079
+      },
+      {
+        "color": "#F1CE7C",
+        "position": 0.9918
+      }
+    ],
+    "coupon-card.member-divider": "#FFE796",
+    "coupon-card.regular-bg": [
+      {
+        "color": "#FFEDED",
+        "position": 0.096
+      },
+      {
+        "color": "#FFF0F0",
+        "position": 0.635
+      }
+    ],
+    "coupon-card.regular-border": "#FFD6D6",
+    "coupon-card.stamp-color": "#F0CB72",
+    "dingdong-features.activity-button-gradient": [
+      {
+        "color": "rgba(255,49,51,0.9)",
+        "position": 0
+      },
+      {
+        "color": "rgba(236,18,18,0.9)",
+        "position": 1
+      }
+    ],
+    "dingdong-features.activity-button-shadow": {
+      "offsetX": "0px",
+      "offsetY": "1px",
+      "blur": "4px",
+      "spread": "0px",
+      "color": "rgba(0,0,0,0.3)"
+    },
+    "dingdong-features.card-gradient": [
+      {
+        "color": "#F5F5F5",
+        "position": 0
+      },
+      {
+        "color": "#FDFDFD",
+        "position": 1
+      }
+    ],
+    "dingdong-features.tile-text-color": "#1A1A1A",
+    "faq.answer-tag-bg": "#2EB057",
+    "faq.card-bg": "#FAFAFC",
+    "faq.question-tag-bg": "#FFB51C",
+    "frenzy-price-tag.badge-gradient": [
+      {
+        "color": "#FF8080",
+        "position": 0
+      },
+      {
+        "color": "#FF3133",
+        "position": 1
+      }
+    ],
+    "home-indicator.bar-color-dark": "#FFFFFF",
+    "home-indicator.bar-color-light": "#000000",
+    "icon-grid.badge-bg": "#FF3133",
+    "icon-grid.block-bg-gradient": [
+      {
+        "color": "#FFFFFF",
+        "position": 0
+      },
+      {
+        "color": "#F5F5F5",
+        "position": 1
+      }
+    ],
+    "icon-grid.card-bg": "rgba(255,255,255,0.97)",
+    "icon-grid.label-color-small": "#333333",
+    "icon-grid.label-color-standard": "#4D4D4D",
+    "ingredient-nutrition.card-bg": "#FAFAFC",
+    "ingredient-nutrition.right-fade-gradient": [
+      {
+        "color": "#FAFAFC",
+        "position": 0
+      },
+      {
+        "color": "rgba(250,250,252,0)",
+        "position": 1
+      }
+    ],
+    "ingredient-nutrition.switcher-bg": "#F8F8F9",
+    "keyboard.bg": "rgba(209,213,219,0.9)",
+    "keyboard.key-secondary-bg": "#ADB3BC",
+    "keyboard.key-text": "#000000",
+    "location-bar.badge-text": "#3F292A",
+    "location-bar.station-badge-bg": "rgba(255,255,255,0.3)",
+    "menu.bg": "rgba(0, 0, 0, 0.8)",
+    "menu.divider": "rgba(255, 255, 255, 0.2)",
+    "notice-bar.bg-dark": "#3C3C3C",
+    "notice-bar.close-icon-inverse": "rgba(255,255,255,0.6)",
+    "notice-bar.close-icon-muted": "#999999",
+    "notice-bar.white-button-text": "#333333",
+    "notification.bg-default": "rgba(255,255,255,0.8)",
+    "notification.tag-bg": "#808080",
+    "notification.tag-bg-important": "#FFE9EA",
+    "order-action-bar.button-border": "#CCCCCC",
+    "order-action-bar.tip-icon": "#2EB057",
+    "order-info-rows.divider": "#EEEEEE",
+    "order-info-rows.value-text": "#333333",
+    "order-item-corridor.image-overlay": "#F8F8F8",
+    "order-item-corridor.more-shadow": "rgba(204, 204, 204, 0.6)",
+    "order-item-corridor.temperature-tag-gradient": [
+      {
+        "color": "#3F72F2",
+        "position": 0
+      },
+      {
+        "color": "#265BE1",
+        "position": 1
+      }
+    ],
+    "order-item.image-overlay": "rgba(0, 0, 0, 0.03)",
+    "order-item.tip-label-bg": [
+      {
+        "color": "#FFF4E4",
+        "position": 0
+      },
+      {
+        "color": "#FCE8DB",
+        "position": 1
+      }
+    ],
+    "order-rider-panel.check-dot": "#00BF30",
+    "order-rider-panel.check-text": "#2FB157",
+    "order-rider-panel.safety-bg": "#F2FFF4",
+    "order-rider-panel.safety-divider": "#B3E0B6",
+    "order-rider-panel.safety-text": "#7DAD85",
+    "price-estimate.border": "#FFD6D6",
+    "price-estimate.header-bg": "#FFF5F5",
+    "primary-template.hero-mask": [
+      {
+        "color": "rgba(0,0,0,0.45)",
+        "position": 0
+      },
+      {
+        "color": "rgba(0,0,0,0.12)",
+        "position": 0.28
+      },
+      {
+        "color": "rgba(0,0,0,0)",
+        "position": 0.55
+      }
+    ],
+    "product-card.frenzy-price-gradient": [
+      {
+        "color": "#FF6031",
+        "position": 0.1598
+      },
+      {
+        "color": "#FF2E2E",
+        "position": 0.9252
+      }
+    ],
+    "product-card.green-cashback-border": "#E3CA9E",
+    "product-card.green-cashback-gradient": [
+      {
+        "color": "#0C6C4E",
+        "position": 0
+      },
+      {
+        "color": "#179849",
+        "position": 0.5473
+      }
+    ],
+    "product-card.green-cashback-text": "#955931",
+    "product-card.image-badge-gradient-blue": [
+      {
+        "color": "#3F72F2",
+        "position": 0.18
+      },
+      {
+        "color": "#265BE1",
+        "position": 0.96
+      }
+    ],
+    "product-card.image-badge-gradient-green": [
+      {
+        "color": "#01784C",
+        "position": 0.02
+      },
+      {
+        "color": "#015F42",
+        "position": 0.86
+      }
+    ],
+    "product-card.image-badge-shadow": {
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "0.5px",
+      "spread": "0px",
+      "color": "rgba(39,95,237,0.5)"
+    },
+    "product-card.image-badge-text": "#FF4E15",
+    "product-card.image-badge-text-dark": "#333333",
+    "product-card.light-green-badge-bg": "#E6F8EC",
+    "product-card.order-count-text": "#B28E60",
+    "product-card.out-of-stock-dark-bg": "#333333",
+    "product-card.out-of-stock-mask": "rgba(255,255,255,0.5)",
+    "product-card.out-of-stock-overlay-bg": "rgba(0,0,0,0.5)",
+    "product-card.promo-text-border": "rgba(255,49,51,0.3)",
+    "product-card.rank-banner-bg": "rgba(255,199,69,0.1)",
+    "product-card.rank-tag-bg": "#F6EACE",
+    "product-card.rank-tag-text": "#955931",
+    "product-card.tag-blue-bg": "#F2FAFF",
+    "product-card.tag-blue-border": "#B3E1FF",
+    "product-card.tag-blue-text": "#33AFFF",
+    "product-card.tag-orange-bg": "#FFF8F2",
+    "product-card.tag-orange-border": "#FFD7B3",
+    "product-card.tag-orange-text": "#FF7A00",
+    "product-gallery.pill-bg": "rgba(0,0,0,0.35)",
+    "product-gallery.pill-selected-bg": "rgba(0,0,0,0.4)",
+    "product-gallery.scrim-bottom": "rgba(0,41,27,0.4)",
+    "product-gallery.scrim-top": "rgba(0,41,27,0.6)",
+    "product-image-tag.bg-green": "#52C41A",
+    "product-image-tag.bg-orange": "#FF6B35",
+    "product-image-tag.bg-pink": "#FF4D7E",
+    "product-image-tag.bg-yellow": "#FFBB33",
+    "product-image-tag.border-gray": "#D9D9D9",
+    "product-image-tag.border-red": "#FF4D4F",
+    "product-image-tag.text-gray": "#8C8C8C",
+    "product-image-tag.text-red": "#FF4D4F",
+    "product-main-image.dim-gradient-bottom": [
+      {
+        "color": "rgba(0,41,27,0.6)",
+        "position": 0.1312
+      },
+      {
+        "color": "rgba(0,41,27,0)",
+        "position": 0.3397
+      }
+    ],
+    "product-main-image.dim-gradient-top": [
+      {
+        "color": "rgba(0,41,27,0)",
+        "position": 0.6941
+      },
+      {
+        "color": "rgba(0,41,27,0.4)",
+        "position": 0.8412
+      }
+    ],
+    "product-summary.attribute-value-text": "#000000",
+    "profile-ad-row.indicator-track": "#E8F9EE",
+    "profile-header.action-bg": [
+      {
+        "color": "#FFECBE",
+        "position": 0
+      },
+      {
+        "color": "#F1CE7C",
+        "position": 1
+      }
+    ],
+    "profile-header.action-color": "#55331D",
+    "profile-header.bg-glow-fade": "rgba(255,255,255,0)",
+    "profile-header.bg-glow-green": "#E1FCEC",
+    "profile-header.bg-glow-pink": "#FFE4E9",
+    "profile-header.status-color": "#FFE3A0",
+    "profile-header.subcard-bg": [
+      {
+        "color": "rgba(254,255,228,0)",
+        "position": 0.82
+      },
+      {
+        "color": "rgba(205,255,207,0.8)",
+        "position": 1
+      }
+    ],
+    "profile-header.subcard-tag-bg": "#FFF4CB",
+    "profile-header.subcard-tag-color": "#955931",
+    "profile-order-belt.tracking-bg": "#FAFAFC",
+    "promo-bar.discount-bg": "#FF5F5F",
+    "promo-bar.gold-chip-bg": "#FFF9E8",
+    "promo-bar.gold-chip-border": "#E3CA9E",
+    "promo-bar.gold-chip-text": "#955931",
+    "promo-bar.red-chip-bg": "#FFF5F5",
+    "promo-bar.red-chip-border": "#FFC1C2",
+    "promo-bar.surge-bg": [
+      {
+        "color": "#FFEFC8",
+        "position": 0
+      },
+      {
+        "color": "#FFE19E",
+        "position": 1
+      }
+    ],
+    "promo-bar.surge-border": "#E3CA9E",
+    "promo-bar.surge-text": "#955931",
+    "promo-bar.top-tag-bg": [
+      {
+        "color": "#ECDEC8",
+        "position": 0
+      },
+      {
+        "color": "#BD9C72",
+        "position": 0.55
+      },
+      {
+        "color": "#BD9C72",
+        "position": 1
+      }
+    ],
+    "promo-bar.top-tag-text": "#FFF9E8",
+    "quality-traceability.card-bg-gradient-1": "rgba(255,255,255,0.4)",
+    "quality-traceability.card-bg-gradient-2": [
+      {
+        "color": "#ECFEF3",
+        "position": 0.31842
+      },
+      {
+        "color": "#D9F9E5",
+        "position": 1.0168
+      }
+    ],
+    "quality-traceability.card-border-color": "#FFFFFF",
+    "quality-traceability.timeline-dot-color": "#21CC46",
+    "quality-traceability.title-gradient-base": [
+      {
+        "color": "#007B40",
+        "position": 0
+      },
+      {
+        "color": "#00924C",
+        "position": 1
+      }
+    ],
+    "quality-traceability.title-gradient-overlay": "rgba(0,0,0,0.6)",
+    "quantity-control.disabled-fill": "#CCCCCC",
+    "review-area.green-tag-bg": "#E8F9EE",
+    "review-area.orange-tag-bg": "#FEF2E5",
+    "review-area.orange-tag-text": "#BE7022",
+    "review-area.review-card-fade-gradient": [
+      {
+        "color": "#FAFAFC",
+        "position": 0.2
+      },
+      {
+        "color": "rgba(250,250,252,0)",
+        "position": 1
+      }
+    ],
+    "search-bar.btn-bg": "#2F2D30",
+    "search-bar.divider-bg": "#CCCCCC",
+    "secondary-template.header-backdrop": [
+      {
+        "color": "#00B740",
+        "position": 0.62
+      },
+      {
+        "color": "#F5F5F5",
+        "position": 0.98
+      }
+    ],
+    "select-button.disabled-fill": "#F4F4F5",
+    "select-button.disabled-stroke": "#EAEAEB",
+    "select-button.gold-fill": "#EFD573",
+    "select-button.gold-unselected-fill": "#FFF1BF",
+    "select-button.unselected-stroke": "#CCCCCC",
+    "service-bar.delivery-badge-bg": "#F2FAFF",
+    "service-bar.delivery-badge-border": "#B3E1FF",
+    "service-bar.delivery-badge-text": "#33AFFF",
+    "soul-recipe.chip-bg": "#FFDBB4",
+    "soul-recipe.chip-label-text": "#763900",
+    "soul-recipe.cover-dim-gradient": [
+      {
+        "color": "rgba(0,0,0,0)",
+        "position": 0.5
+      },
+      {
+        "color": "rgba(0,0,0,0.3)",
+        "position": 1
+      }
+    ],
+    "soul-recipe.cover-text-shadow": {
+      "offsetX": "0px",
+      "offsetY": "2px",
+      "blur": "0px",
+      "spread": "0px",
+      "color": "#C14500"
+    },
+    "soul-recipe.description-text": "#FFF4CB",
+    "soul-recipe.image-stroke": "#FFEAD3",
+    "soul-recipe.ingredient-bar-gradient": [
+      {
+        "color": "rgba(0,0,0,0.58)",
+        "position": 0.0024
+      },
+      {
+        "color": "rgba(0,0,0,0.05)",
+        "position": 0.996
+      }
+    ],
+    "soul-recipe.quote-text-shadow": {
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "4px",
+      "spread": "0px",
+      "color": "rgba(0,0,0,0.3)"
+    },
+    "status-bar.pill-bg": "#000000",
+    "stepper.box-bg": "#F7F7F7",
+    "stepper.cell-border": "#EBEBEB",
+    "swiper.indicator-active-dot-color": "#FFFFFF",
+    "swiper.indicator-dot-color": "rgba(255,255,255,0.35)",
+    "switch.track-off": "#E8E8EA",
+    "tabs.vertical-inactive-bg": "#F3F3F3",
+    "tag.bg-blue-subtle": "#F2FAFF",
+    "tag.bg-red-subtle": "#FFF5F5",
+    "title-tag.color.baby": "#FE6999",
+    "title-tag.color.brand-darkred": "#EA333E",
+    "title-tag.color.frenzy": "#FC5455",
+    "title-tag.color.select": "#C9A856",
+    "title-tag.color.trend": "#FF8A00",
+    "title-tag.gradient.new": [
+      {
+        "color": "#9DFF4C",
+        "position": 0
+      },
+      {
+        "color": "#CBF529",
+        "position": 1
+      }
+    ],
+    "toast.bg": "rgba(0, 0, 0, 0.8)",
+    "today-frenzy.brand-text-color": "#808080",
+    "today-frenzy.countdown-digit-bg": [
+      {
+        "color": "#FF7A7A",
+        "position": 0.06
+      },
+      {
+        "color": "#FF3133",
+        "position": 1
+      }
+    ],
+    "today-frenzy.module-bg-base": "#FFFFFF",
+    "today-frenzy.module-bg-fade": [
+      {
+        "color": "#FFD8D8",
+        "position": 0.06
+      },
+      {
+        "color": "rgba(255,255,255,0)",
+        "position": 0.27
+      }
+    ],
+    "today-frenzy.original-price-text": "#C0C0C0",
+    "today-frenzy.separator-color": "#1A1A1A",
+    "today-frenzy.subtitle-text-color": "#808080"
+  }
+}

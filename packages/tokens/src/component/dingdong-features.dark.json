@@ -1,0 +1,61 @@
+{
+  "dingdong-features": {
+    "activity-button-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,49,51,0.9)",
+          "position": 0
+        },
+        {
+          "color": "rgba(236,18,18,0.9)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：活动入口按钮的红色渐变底，对照表的规则「按钮填充色不变」、彩色夜间不变，夜间不变"
+    },
+    "activity-button-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "4px",
+        "spread": "0px",
+        "color": "rgba(0,0,0,0.3)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：黑色半透明投影叠在更深的夜间底上自然变淡，夜间稿里同类投影都保持原值（Figma J8ggVhfJYKHceGctw21hOo 6105:5797「Rectangle 2889」）。夜间不变"
+    },
+    "card-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.neutral.950}",
+          "position": 0
+        },
+        {
+          "color": "{color.neutral.850}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：两个色标逐个查对照表——#F5F5F5 是「页面背景」一行 → #0C0C0C；#FDFDFD 与「商卡背景」#FFFFFF 色差 0.40（小于 2）归到这一行 → #1F1F1F。首页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29254「Frame 1312321285」）的同款卡片仍是浅色，没有改"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "service-bar": {
+    "delivery-badge-text": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：蓝色标签文字 #33AFFF 是饱和蓝，与对照表里的蓝 #009BFF 同为彩色，彩色夜间不变"
+    }
+  }
+}

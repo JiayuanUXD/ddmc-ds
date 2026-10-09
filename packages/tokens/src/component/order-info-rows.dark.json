@@ -1,0 +1,26 @@
+{
+  "order-info-rows": {
+    "divider": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单详情「预约时间」行）下边线是 #515151。注意与规则「所有分割线换 6 号色 #2D2D2D」不一致：夜间稿特意把这条线从浅灰改成了 #515151，按夜间稿取，列入报告疑虑"
+    },
+    "value-text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单详情「预约时间」行的内容文字）是 #F9F9F9，取语义颜色 文字·主要 的夜间值"
+    }
+  }
+}

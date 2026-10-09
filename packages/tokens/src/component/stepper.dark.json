@@ -1,0 +1,26 @@
+{
+  "stepper": {
+    "box-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8208「Rectangle」，色板对比「7 Black4%-回答气泡」#F7F7F7 → #0C0C0C，与本变量白天取值相同）；分类页夜间稿的步进器数字框（Figma J8ggVhfJYKHceGctw21hOo 2102:33453「底部弹框」 里的步进器）也是 #0C0C0C（color.neutral.950）"
+    },
+    "cell-border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：#EBEBEB 与对照表「分割线」#EDEDED 色差 0.42（小于 2）归到这一行，取它的夜间值 #2D2D2D（语义颜色 描边·默认 的夜间值）"
+    }
+  }
+}

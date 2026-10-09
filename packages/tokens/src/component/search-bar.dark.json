@@ -1,0 +1,27 @@
+{
+  "search-bar": {
+    "btn-bg": {
+      "$type": "color",
+      "$value": "#2F2D30",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29968「搜索按钮」，首页夜间稿的搜索按钮）仍是 #2F2D30，与规则「按钮填充色不变」一致，夜间不变"
+    },
+    "divider-bg": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#CCCCCC → #515151"
+        }
+      },
+      "$description": "按规则推出：扫码与输入区之间的分隔线，对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（与描边·默认的夜间值相同）。首页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29967「Vector」）里这条线仍是 #CCCCCC 80%，与白天相同，像是没有改"
+    }
+  }
+}

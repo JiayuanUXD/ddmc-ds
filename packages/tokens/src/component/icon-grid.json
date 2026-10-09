@@ -35,14 +35,14 @@
     },
     "badge-bg": {
       "$type": "color",
-      "$value": "#FF3133",
+      "$value": "{color.status.error}",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
           "provisional": true
         }
       },
-      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
+      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error（解析值相同，#FF3133），夜间跟着语义颜色变"
     },
     "badge-line-height": {
       "$type": "dimension",
@@ -134,14 +134,14 @@
     },
     "label-color-standard": {
       "$type": "color",
-      "$value": "#4D4D4D",
+      "$value": "{color.text.secondary}",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
           "provisional": true
         }
       },
-      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）"
+      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.secondary（解析值相同，#4D4D4D），夜间跟着语义颜色变"
     },
     "label-color-small": {
       "$type": "color",
@@ -158,11 +158,11 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "#FFFFFF",
+          "color": "{color.bg.card}",
           "position": 0
         },
         {
-          "color": "#F5F5F5",
+          "color": "{color.bg.page}",
           "position": 1
         }
       ],
@@ -173,7 +173,7 @@
           "provisional": true
         }
       },
-      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）"
+      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.bg.card、color.bg.page（解析值相同，#FFFFFF → #F5F5F5），夜间跟着语义颜色变"
     }
   }
 }

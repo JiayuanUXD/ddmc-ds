@@ -146,7 +146,11 @@
         "com.ddmc": {
           "label": "购物车按钮·缺货加购描边色",
           "provisional": true,
-          "figmaPath": "cart-button/oos-stroke"
+          "figmaPath": "cart-button/oos-stroke",
+          "modes": {
+            "light": "#DCDCDC",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -482,7 +486,11 @@
         "com.ddmc": {
           "label": "提单地址·收货备注上边线",
           "provisional": true,
-          "figmaPath": "checkout-address-delivery/remark-border"
+          "figmaPath": "checkout-address-delivery/remark-border",
+          "modes": {
+            "light": "#EBEBEB",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -506,7 +514,11 @@
         "com.ddmc": {
           "label": "提单地址·温馨提示标签底色",
           "provisional": true,
-          "figmaPath": "checkout-address-delivery/tip-tag-bg"
+          "figmaPath": "checkout-address-delivery/tip-tag-bg",
+          "modes": {
+            "light": "#FFE9EA",
+            "dark": "#352020"
+          }
         }
       }
     },
@@ -518,7 +530,11 @@
         "com.ddmc": {
           "label": "提单地址·距离提示文案色",
           "provisional": true,
-          "figmaPath": "checkout-address-delivery/tip-text"
+          "figmaPath": "checkout-address-delivery/tip-text",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
         }
       }
     }
@@ -532,7 +548,11 @@
         "com.ddmc": {
           "label": "绿卡会员·左上角条底色",
           "provisional": true,
-          "figmaPath": "checkout-member-card/badge-bg"
+          "figmaPath": "checkout-member-card/badge-bg",
+          "modes": {
+            "light": "#FFF2DB",
+            "dark": "#4D452D"
+          }
         }
       }
     },
@@ -568,7 +588,11 @@
         "com.ddmc": {
           "label": "绿卡会员·划线价与说明文字色",
           "provisional": true,
-          "figmaPath": "checkout-member-card/muted-text"
+          "figmaPath": "checkout-member-card/muted-text",
+          "modes": {
+            "light": "#889A8E",
+            "dark": "#999999"
+          }
         }
       }
     },
@@ -630,7 +654,11 @@
         "com.ddmc": {
           "label": "价格明细·小计上分隔线",
           "provisional": true,
-          "figmaPath": "checkout-price-detail/subtotal-border"
+          "figmaPath": "checkout-price-detail/subtotal-border",
+          "modes": {
+            "light": "#EBEBEB",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -642,7 +670,11 @@
         "com.ddmc": {
           "label": "价格明细·配送费标签描边",
           "provisional": true,
-          "figmaPath": "checkout-price-detail/tag-border"
+          "figmaPath": "checkout-price-detail/tag-border",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -654,7 +686,11 @@
         "com.ddmc": {
           "label": "价格明细·开通绿卡金额色",
           "provisional": true,
-          "figmaPath": "checkout-price-detail/value-dark"
+          "figmaPath": "checkout-price-detail/value-dark",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
         }
       }
     }
@@ -704,7 +740,11 @@
         "com.ddmc": {
           "label": "优惠券卡片·使用范围分隔线",
           "provisional": true,
-          "figmaPath": "coupon-card/divider"
+          "figmaPath": "coupon-card/divider",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -788,7 +828,11 @@
         "com.ddmc": {
           "label": "优惠券卡片·会员券分隔线",
           "provisional": true,
-          "figmaPath": "coupon-card/member-divider"
+          "figmaPath": "coupon-card/member-divider",
+          "modes": {
+            "light": "#FFE796",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -812,7 +856,11 @@
         "com.ddmc": {
           "label": "优惠券卡片·普通券描边",
           "provisional": true,
-          "figmaPath": "coupon-card/regular-border"
+          "figmaPath": "coupon-card/regular-border",
+          "modes": {
+            "light": "#FFD6D6",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -824,7 +872,11 @@
         "com.ddmc": {
           "label": "优惠券卡片·已膨胀印章色",
           "provisional": true,
-          "figmaPath": "coupon-card/stamp-color"
+          "figmaPath": "coupon-card/stamp-color",
+          "modes": {
+            "light": "#F0CB72",
+            "dark": "#F3DB98"
+          }
         }
       }
     },
@@ -1002,13 +1054,17 @@
     },
     "tile-text-color": {
       "$type": "color",
-      "$value": "#1A1A1A",
-      "$description": "功能磁贴文案颜色 #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
+      "$value": "{color.text.primary}",
+      "$description": "功能磁贴文案颜色 #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.primary（解析值相同，#1A1A1A），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案颜色",
           "provisional": true,
-          "figmaPath": "dingdong-features/tile-text-color"
+          "figmaPath": "dingdong-features/tile-text-color",
+          "modes": {
+            "light": "#1A1A1A",
+            "dark": "#F9F9F9"
+          }
         }
       }
     },
@@ -1180,14 +1236,18 @@
         "com.ddmc": {
           "label": "常见问题·问答卡片底色",
           "provisional": true,
-          "figmaPath": "faq/card-bg"
+          "figmaPath": "faq/card-bg",
+          "modes": {
+            "light": "#FAFAFC",
+            "dark": "#272727"
+          }
         }
       }
     },
     "question-tag-bg": {
       "$type": "color",
-      "$value": "#FFB51C",
-      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）",
+      "$value": "{color.status.warning}",
+      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.warning（解析值相同，#FFB51C），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·提问角标底色",
@@ -1252,8 +1312,8 @@
   "icon-grid": {
     "badge-bg": {
       "$type": "color",
-      "$value": "#FF3133",
-      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
+      "$value": "{color.status.error}",
+      "$description": "金刚位图标右上角红色角标底色 #FF3133（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error（解析值相同，#FF3133），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·角标底色",
@@ -1330,7 +1390,11 @@
         "com.ddmc": {
           "label": "金刚位·卡片背景色",
           "provisional": true,
-          "figmaPath": "icon-grid/card-bg"
+          "figmaPath": "icon-grid/card-bg",
+          "modes": {
+            "light": "rgba(255,255,255,0.97)",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -1378,19 +1442,27 @@
         "com.ddmc": {
           "label": "金刚位·小图标标签文字颜色",
           "provisional": true,
-          "figmaPath": "icon-grid/label-color-small"
+          "figmaPath": "icon-grid/label-color-small",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
         }
       }
     },
     "label-color-standard": {
       "$type": "color",
-      "$value": "#4D4D4D",
-      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）",
+      "$value": "{color.text.secondary}",
+      "$description": "金刚位标准图标（48）文字颜色 #4D4D4D（Dark/2；小图标行用 #333333）（Figma An7YbG0EWIpL2ha3r1Wd0B 1826:3646）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.secondary（解析值相同，#4D4D4D），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·标准标签文字颜色",
           "provisional": true,
-          "figmaPath": "icon-grid/label-color-standard"
+          "figmaPath": "icon-grid/label-color-standard",
+          "modes": {
+            "light": "#4D4D4D",
+            "dark": "#999999"
+          }
         }
       }
     },
@@ -1502,7 +1574,11 @@
         "com.ddmc": {
           "label": "营养成分·卡片底色",
           "provisional": true,
-          "figmaPath": "ingredient-nutrition/card-bg"
+          "figmaPath": "ingredient-nutrition/card-bg",
+          "modes": {
+            "light": "#FAFAFC",
+            "dark": "#272727"
+          }
         }
       }
     },
@@ -1538,7 +1614,11 @@
         "com.ddmc": {
           "label": "营养成分·规格切换器底色",
           "provisional": true,
-          "figmaPath": "ingredient-nutrition/switcher-bg"
+          "figmaPath": "ingredient-nutrition/switcher-bg",
+          "modes": {
+            "light": "#F8F8F9",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -1914,7 +1994,11 @@
         "com.ddmc": {
           "label": "NoticeBar·白色带按钮类型文字色",
           "provisional": true,
-          "figmaPath": "notice-bar/white-button-text"
+          "figmaPath": "notice-bar/white-button-text",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
         }
       }
     }
@@ -1928,7 +2012,11 @@
         "com.ddmc": {
           "label": "Notification·默认态背景",
           "provisional": true,
-          "figmaPath": "notification/bg-default"
+          "figmaPath": "notification/bg-default",
+          "modes": {
+            "light": "rgba(255,255,255,0.8)",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -1952,7 +2040,11 @@
         "com.ddmc": {
           "label": "Notification·标签默认底色",
           "provisional": true,
-          "figmaPath": "notification/tag-bg"
+          "figmaPath": "notification/tag-bg",
+          "modes": {
+            "light": "#808080",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -1964,7 +2056,11 @@
         "com.ddmc": {
           "label": "Notification·标签重要态底色",
           "provisional": true,
-          "figmaPath": "notification/tag-bg-important"
+          "figmaPath": "notification/tag-bg-important",
+          "modes": {
+            "light": "#FFE9EA",
+            "dark": "#352020"
+          }
         }
       }
     }
@@ -1978,7 +2074,11 @@
         "com.ddmc": {
           "label": "订单操作·描边按钮的描边色",
           "provisional": true,
-          "figmaPath": "order-action-bar/button-border"
+          "figmaPath": "order-action-bar/button-border",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -2004,7 +2104,11 @@
         "com.ddmc": {
           "label": "预约时间与地址·行分隔线",
           "provisional": true,
-          "figmaPath": "order-info-rows/divider"
+          "figmaPath": "order-info-rows/divider",
+          "modes": {
+            "light": "#EEEEEE",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -2016,7 +2120,11 @@
         "com.ddmc": {
           "label": "预约时间与地址·内容文字色",
           "provisional": true,
-          "figmaPath": "order-info-rows/value-text"
+          "figmaPath": "order-info-rows/value-text",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
         }
       }
     }
@@ -2180,7 +2288,11 @@
         "com.ddmc": {
           "label": "小哥面板·安心配送头部与检测标签底色",
           "provisional": true,
-          "figmaPath": "order-rider-panel/safety-bg"
+          "figmaPath": "order-rider-panel/safety-bg",
+          "modes": {
+            "light": "#F2FFF4",
+            "dark": "#16301F"
+          }
         }
       }
     },
@@ -2192,7 +2304,11 @@
         "com.ddmc": {
           "label": "小哥面板·安心配送头部分隔线",
           "provisional": true,
-          "figmaPath": "order-rider-panel/safety-divider"
+          "figmaPath": "order-rider-panel/safety-divider",
+          "modes": {
+            "light": "#B3E0B6",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -2218,19 +2334,27 @@
         "com.ddmc": {
           "label": "预估价明细·卡片描边",
           "provisional": true,
-          "figmaPath": "price-estimate/border"
+          "figmaPath": "price-estimate/border",
+          "modes": {
+            "light": "#FFD6D6",
+            "dark": "#812425"
+          }
         }
       }
     },
     "header-bg": {
       "$type": "color",
-      "$value": "{color.red.50}",
-      "$description": "预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合",
+      "$value": "{color.status.error-subtle}",
+      "$description": "预估价明细卡片头部（预估单价所在行）背景色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50；与 promo-bar.red-chip-bg 同值但分属不同组件，各自登记，避免跨组件耦合。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-subtle（解析值相同，#FFF5F5），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "预估价明细·头部底色",
           "provisional": true,
-          "figmaPath": "price-estimate/header-bg"
+          "figmaPath": "price-estimate/header-bg",
+          "modes": {
+            "light": "#FFF5F5",
+            "dark": "#352020"
+          }
         }
       }
     }
@@ -2354,7 +2478,11 @@
         "com.ddmc": {
           "label": "商品卡片·绿卡返现右侧块描边",
           "provisional": true,
-          "figmaPath": "product-card/green-cashback-border"
+          "figmaPath": "product-card/green-cashback-border",
+          "modes": {
+            "light": "#E3CA9E",
+            "dark": "#735520"
+          }
         }
       }
     },
@@ -2414,7 +2542,11 @@
         "com.ddmc": {
           "label": "商品卡片·浅绿角标底色",
           "provisional": true,
-          "figmaPath": "product-card/light-green-badge-bg"
+          "figmaPath": "product-card/light-green-badge-bg",
+          "modes": {
+            "light": "#E6F8EC",
+            "dark": "#16301F"
+          }
         }
       }
     },
@@ -2522,7 +2654,11 @@
         "com.ddmc": {
           "label": "商品卡片·榜单标签底色",
           "provisional": true,
-          "figmaPath": "product-card/rank-tag-bg"
+          "figmaPath": "product-card/rank-tag-bg",
+          "modes": {
+            "light": "#F6EACE",
+            "dark": "#4D452D"
+          }
         }
       }
     },
@@ -2576,25 +2712,33 @@
     },
     "tag-blue-bg": {
       "$type": "color",
-      "$value": "{color.blue.50}",
-      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
+      "$value": "{color.status.info-subtle}",
+      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签底色",
           "provisional": true,
-          "figmaPath": "product-card/tag-blue-bg"
+          "figmaPath": "product-card/tag-blue-bg",
+          "modes": {
+            "light": "#F2FAFF",
+            "dark": "#1A2B36"
+          }
         }
       }
     },
     "tag-blue-border": {
       "$type": "color",
-      "$value": "{color.blue.200}",
-      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）",
+      "$value": "{color.status.info-border}",
+      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-border（解析值相同，#B3E1FF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签描边",
           "provisional": true,
-          "figmaPath": "product-card/tag-blue-border"
+          "figmaPath": "product-card/tag-blue-border",
+          "modes": {
+            "light": "#B3E1FF",
+            "dark": "#146498"
+          }
         }
       }
     },
@@ -2618,7 +2762,11 @@
         "com.ddmc": {
           "label": "商品卡片·橙色营销标签底色",
           "provisional": true,
-          "figmaPath": "product-card/tag-orange-bg"
+          "figmaPath": "product-card/tag-orange-bg",
+          "modes": {
+            "light": "#FFF8F2",
+            "dark": "#392A1C"
+          }
         }
       }
     },
@@ -2630,7 +2778,11 @@
         "com.ddmc": {
           "label": "商品卡片·橙色营销标签描边",
           "provisional": true,
-          "figmaPath": "product-card/tag-orange-border"
+          "figmaPath": "product-card/tag-orange-border",
+          "modes": {
+            "light": "#FFD7B3",
+            "dark": "#975415"
+          }
         }
       }
     },
@@ -2926,7 +3078,11 @@
         "com.ddmc": {
           "label": "首屏信息区·属性值文字（非首项）",
           "provisional": true,
-          "figmaPath": "product-summary/attribute-value-text"
+          "figmaPath": "product-summary/attribute-value-text",
+          "modes": {
+            "light": "#000000",
+            "dark": "#FFFFFF"
+          }
         }
       }
     },
@@ -2988,7 +3144,11 @@
         "com.ddmc": {
           "label": "广告位·导航点未选中段",
           "provisional": true,
-          "figmaPath": "profile-ad-row/indicator-track"
+          "figmaPath": "profile-ad-row/indicator-track",
+          "modes": {
+            "light": "#E8F9EE",
+            "dark": "#16301F"
+          }
         }
       }
     }
@@ -3002,7 +3162,11 @@
         "com.ddmc": {
           "label": "个人中心头部·立即开通文字色",
           "provisional": true,
-          "figmaPath": "profile-header/action-color"
+          "figmaPath": "profile-header/action-color",
+          "modes": {
+            "light": "#55331D",
+            "dark": "#77553A"
+          }
         }
       }
     },
@@ -3232,7 +3396,11 @@
         "com.ddmc": {
           "label": "订单栏·订单跟踪卡底色",
           "provisional": true,
-          "figmaPath": "profile-order-belt/tracking-bg"
+          "figmaPath": "profile-order-belt/tracking-bg",
+          "modes": {
+            "light": "#FAFAFC",
+            "dark": "#272727"
+          }
         }
       }
     }
@@ -3272,7 +3440,11 @@
         "com.ddmc": {
           "label": "促销栏·满折标签底色",
           "provisional": true,
-          "figmaPath": "promo-bar/discount-bg"
+          "figmaPath": "promo-bar/discount-bg",
+          "modes": {
+            "light": "#FF5F5F",
+            "dark": "#FF3133"
+          }
         }
       }
     },
@@ -3284,7 +3456,11 @@
         "com.ddmc": {
           "label": "促销栏·金色券底色",
           "provisional": true,
-          "figmaPath": "promo-bar/gold-chip-bg"
+          "figmaPath": "promo-bar/gold-chip-bg",
+          "modes": {
+            "light": "#FFF9E8",
+            "dark": "#4D452D"
+          }
         }
       }
     },
@@ -3296,7 +3472,11 @@
         "com.ddmc": {
           "label": "促销栏·金色券描边",
           "provisional": true,
-          "figmaPath": "promo-bar/gold-chip-border"
+          "figmaPath": "promo-bar/gold-chip-border",
+          "modes": {
+            "light": "#E3CA9E",
+            "dark": "#735520"
+          }
         }
       }
     },
@@ -3314,25 +3494,33 @@
     },
     "red-chip-bg": {
       "$type": "color",
-      "$value": "{color.red.50}",
-      "$description": "促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50",
+      "$value": "{color.status.error-subtle}",
+      "$description": "促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-subtle（解析值相同，#FFF5F5），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券底色",
           "provisional": true,
-          "figmaPath": "promo-bar/red-chip-bg"
+          "figmaPath": "promo-bar/red-chip-bg",
+          "modes": {
+            "light": "#FFF5F5",
+            "dark": "#352020"
+          }
         }
       }
     },
     "red-chip-border": {
       "$type": "color",
-      "$value": "{color.red.200}",
-      "$description": "促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记",
+      "$value": "{color.status.error-border}",
+      "$description": "促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-border（解析值相同，#FFC1C2），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券描边",
           "provisional": true,
-          "figmaPath": "promo-bar/red-chip-border"
+          "figmaPath": "promo-bar/red-chip-border",
+          "modes": {
+            "light": "#FFC1C2",
+            "dark": "#812425"
+          }
         }
       }
     },
@@ -3344,7 +3532,11 @@
         "com.ddmc": {
           "label": "促销栏·膨胀标签描边",
           "provisional": true,
-          "figmaPath": "promo-bar/surge-border"
+          "figmaPath": "promo-bar/surge-border",
+          "modes": {
+            "light": "#E3CA9E",
+            "dark": "#735520"
+          }
         }
       }
     },
@@ -3394,7 +3586,11 @@
         "com.ddmc": {
           "label": "品控溯源·卡片内描边色",
           "provisional": true,
-          "figmaPath": "quality-traceability/card-border-color"
+          "figmaPath": "quality-traceability/card-border-color",
+          "modes": {
+            "light": "#FFFFFF",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -3530,7 +3726,11 @@
         "com.ddmc": {
           "label": "评价区·绿色标签底色",
           "provisional": true,
-          "figmaPath": "review-area/green-tag-bg"
+          "figmaPath": "review-area/green-tag-bg",
+          "modes": {
+            "light": "#E8F9EE",
+            "dark": "#16301F"
+          }
         }
       }
     },
@@ -3542,7 +3742,11 @@
         "com.ddmc": {
           "label": "评价区·橙色标签底色",
           "provisional": true,
-          "figmaPath": "review-area/orange-tag-bg"
+          "figmaPath": "review-area/orange-tag-bg",
+          "modes": {
+            "light": "#FEF2E5",
+            "dark": "#392A1C"
+          }
         }
       }
     },
@@ -3640,7 +3844,11 @@
         "com.ddmc": {
           "label": "搜索栏·分隔线底色",
           "provisional": true,
-          "figmaPath": "search-bar/divider-bg"
+          "figmaPath": "search-bar/divider-bg",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -3692,7 +3900,11 @@
         "com.ddmc": {
           "label": "选择按钮·不可选填充色",
           "provisional": true,
-          "figmaPath": "select-button/disabled-fill"
+          "figmaPath": "select-button/disabled-fill",
+          "modes": {
+            "light": "#F4F4F5",
+            "dark": "#0C0C0C"
+          }
         }
       }
     },
@@ -3704,7 +3916,11 @@
         "com.ddmc": {
           "label": "选择按钮·不可选描边色",
           "provisional": true,
-          "figmaPath": "select-button/disabled-stroke"
+          "figmaPath": "select-button/disabled-stroke",
+          "modes": {
+            "light": "#EAEAEB",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -3740,7 +3956,11 @@
         "com.ddmc": {
           "label": "选择按钮·默认类型未选中描边色",
           "provisional": true,
-          "figmaPath": "select-button/unselected-stroke"
+          "figmaPath": "select-button/unselected-stroke",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
         }
       }
     }
@@ -3748,25 +3968,33 @@
   "service-bar": {
     "delivery-badge-bg": {
       "$type": "color",
-      "$value": "{color.blue.50}",
-      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50",
+      "$value": "{color.status.info-subtle}",
+      "$description": "服务栏配送行蓝色描边标签底色（accentBlue.opacity5 #F2FAFF），精确对应 color.blue.50。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签底色",
           "provisional": true,
-          "figmaPath": "service-bar/delivery-badge-bg"
+          "figmaPath": "service-bar/delivery-badge-bg",
+          "modes": {
+            "light": "#F2FAFF",
+            "dark": "#1A2B36"
+          }
         }
       }
     },
     "delivery-badge-border": {
       "$type": "color",
-      "$value": "{color.blue.200}",
-      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200",
+      "$value": "{color.status.info-border}",
+      "$description": "服务栏配送行蓝色描边标签描边色（accentBlue.opacity30 #B3E1FF），精确对应 color.blue.200。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-border（解析值相同，#B3E1FF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "服务栏·配送标签描边",
           "provisional": true,
-          "figmaPath": "service-bar/delivery-badge-border"
+          "figmaPath": "service-bar/delivery-badge-border",
+          "modes": {
+            "light": "#B3E1FF",
+            "dark": "#146498"
+          }
         }
       }
     },
@@ -3978,7 +4206,11 @@
         "com.ddmc": {
           "label": "步进器·数字框背景色-大",
           "provisional": true,
-          "figmaPath": "stepper/box-bg"
+          "figmaPath": "stepper/box-bg",
+          "modes": {
+            "light": "#F7F7F7",
+            "dark": "#0C0C0C"
+          }
         }
       }
     },
@@ -3990,7 +4222,11 @@
         "com.ddmc": {
           "label": "步进器·分段格描边色-小",
           "provisional": true,
-          "figmaPath": "stepper/cell-border"
+          "figmaPath": "stepper/cell-border",
+          "modes": {
+            "light": "#EBEBEB",
+            "dark": "#2D2D2D"
+          }
         }
       }
     },
@@ -4114,7 +4350,11 @@
         "com.ddmc": {
           "label": "开关·关闭态轨道背景色",
           "provisional": true,
-          "figmaPath": "switch/track-off"
+          "figmaPath": "switch/track-off",
+          "modes": {
+            "light": "#E8E8EA",
+            "dark": "#515151"
+          }
         }
       }
     },
@@ -4178,7 +4418,11 @@
         "com.ddmc": {
           "label": "选项卡·竖向未选中背景",
           "provisional": true,
-          "figmaPath": "tabs/vertical-inactive-bg"
+          "figmaPath": "tabs/vertical-inactive-bg",
+          "modes": {
+            "light": "#F3F3F3",
+            "dark": "#0C0C0C"
+          }
         }
       }
     },
@@ -4210,25 +4454,33 @@
   "tag": {
     "bg-blue-subtle": {
       "$type": "color",
-      "$value": "{color.blue.50}",
-      "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值",
+      "$value": "{color.status.info-subtle}",
+      "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·蓝色浅底",
           "provisional": true,
-          "figmaPath": "tag/bg-blue-subtle"
+          "figmaPath": "tag/bg-blue-subtle",
+          "modes": {
+            "light": "#F2FAFF",
+            "dark": "#1A2B36"
+          }
         }
       }
     },
     "bg-red-subtle": {
       "$type": "color",
-      "$value": "{color.red.50}",
-      "$description": "标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值",
+      "$value": "{color.status.error-subtle}",
+      "$description": "标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-subtle（解析值相同，#FFF5F5），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·红色浅底",
           "provisional": true,
-          "figmaPath": "tag/bg-red-subtle"
+          "figmaPath": "tag/bg-red-subtle",
+          "modes": {
+            "light": "#FFF5F5",
+            "dark": "#352020"
+          }
         }
       }
     }
@@ -4281,7 +4533,11 @@
           "com.ddmc": {
             "label": "标题前标签·疯抢色",
             "provisional": true,
-            "figmaPath": "title-tag/color/frenzy"
+            "figmaPath": "title-tag/color/frenzy",
+            "modes": {
+              "light": "#FC5455",
+              "dark": "#FF3133"
+            }
           }
         }
       },
@@ -4388,13 +4644,17 @@
   "today-frenzy": {
     "brand-text-color": {
       "$type": "color",
-      "$value": "#808080",
-      "$description": "品牌文字颜色 #808080",
+      "$value": "{color.text.tertiary}",
+      "$description": "品牌文字颜色 #808080。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.tertiary（解析值相同，#808080），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌文字颜色",
           "provisional": true,
-          "figmaPath": "today-frenzy/brand-text-color"
+          "figmaPath": "today-frenzy/brand-text-color",
+          "modes": {
+            "light": "#808080",
+            "dark": "#999999"
+          }
         }
       }
     },
@@ -4532,13 +4792,17 @@
     },
     "module-bg-base": {
       "$type": "color",
-      "$value": "{color.white.1000}",
-      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程",
+      "$value": "{color.bg.card}",
+      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.bg.card（解析值相同，#FFFFFF），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块纯白底",
           "provisional": true,
-          "figmaPath": "today-frenzy/module-bg-base"
+          "figmaPath": "today-frenzy/module-bg-base",
+          "modes": {
+            "light": "#FFFFFF",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -4550,31 +4814,43 @@
         "com.ddmc": {
           "label": "今日疯抢·划线原价文字",
           "provisional": true,
-          "figmaPath": "today-frenzy/original-price-text"
+          "figmaPath": "today-frenzy/original-price-text",
+          "modes": {
+            "light": "#C0C0C0",
+            "dark": "#5C5C5C"
+          }
         }
       }
     },
     "separator-color": {
       "$type": "color",
-      "$value": "#1A1A1A",
-      "$description": "倒计时冒号颜色 #1A1A1A",
+      "$value": "{color.text.primary}",
+      "$description": "倒计时冒号颜色 #1A1A1A。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.primary（解析值相同，#1A1A1A），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时冒号颜色",
           "provisional": true,
-          "figmaPath": "today-frenzy/separator-color"
+          "figmaPath": "today-frenzy/separator-color",
+          "modes": {
+            "light": "#1A1A1A",
+            "dark": "#F9F9F9"
+          }
         }
       }
     },
     "subtitle-text-color": {
       "$type": "color",
-      "$value": "#808080",
-      "$description": "副标题文字颜色 #808080",
+      "$value": "{color.text.tertiary}",
+      "$description": "副标题文字颜色 #808080。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.tertiary（解析值相同，#808080），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·副标题文字颜色",
           "provisional": true,
-          "figmaPath": "today-frenzy/subtitle-text-color"
+          "figmaPath": "today-frenzy/subtitle-text-color",
+          "modes": {
+            "light": "#808080",
+            "dark": "#999999"
+          }
         }
       }
     }

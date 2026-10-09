@@ -1,0 +1,15 @@
+{
+  "profile-ad-row": {
+    "indicator-track": {
+      "$type": "color",
+      "$value": "{color.green.900}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有「我的」页（我的页的设计稿都是浅色）。导航点未选中段 #E8F9EE 与对照表绿色浅底 #EBF8F0 色差 2.01，刚超过 2，不能直接归到这一行；暂取这一行的夜间值 #16301F"
+    }
+  }
+}

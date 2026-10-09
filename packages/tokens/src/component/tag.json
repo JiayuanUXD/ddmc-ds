@@ -2,25 +2,25 @@
   "tag": {
     "bg-red-subtle": {
       "$type": "color",
-      "$value": "{color.red.50}",
+      "$value": "{color.status.error-subtle}",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·红色浅底",
           "provisional": true
         }
       },
-      "$description": "标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值"
+      "$description": "标签「基本」类型 · 红色的底色（accentRed.opacity5）；语义层没有对应 status-error 的浅底变体，登记为组件值。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-subtle（解析值相同，#FFF5F5），夜间跟着语义颜色变"
     },
     "bg-blue-subtle": {
       "$type": "color",
-      "$value": "{color.blue.50}",
+      "$value": "{color.status.info-subtle}",
       "$extensions": {
         "com.ddmc": {
           "label": "标签·蓝色浅底",
           "provisional": true
         }
       },
-      "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值"
+      "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变"
     }
   }
 }

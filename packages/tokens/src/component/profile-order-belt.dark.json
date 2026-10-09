@@ -1,0 +1,15 @@
+{
+  "profile-order-belt": {
+    "tracking-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.825}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：订单跟踪卡底 #FAFAFC 是卡片里的浅灰块，夜间稿里同样的 #FAFAFC 浅灰块都是 #272727（Figma J8ggVhfJYKHceGctw21hOo 2835:8345「Frame 1312321598」，商详问答卡片；2835:8241 配料卡同值）"
+    }
+  }
+}

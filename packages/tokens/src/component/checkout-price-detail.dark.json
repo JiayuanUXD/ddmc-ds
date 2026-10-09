@@ -1,0 +1,48 @@
+{
+  "checkout-price-detail": {
+    "subtitle-text": {
+      "$type": "color",
+      "$value": "#999999",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5871「列表」，提单页「商品金额」行的副标题「共10件」）仍是 #999999，与对照表「辅助文字、图标」的夜间值相同，夜间不变"
+    },
+    "subtotal-border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5929「列表」，提单页「小计」行）上分隔线 #2D2D2D，两端遮线的内阴影换成夜间卡片底 #1F1F1F；与规则「所有分割线换 6 号色」一致，取语义颜色 描边·默认 的夜间值"
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#CCCCCC → #515151。提单页夜间稿 6105:5779 的营销标签描边同值"
+    },
+    "value-dark": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5912「开通绿卡」，提单页「开通绿卡」行的金额）是 #F9F9F9，取语义颜色 文字·主要 的夜间值"
+    }
+  }
+}

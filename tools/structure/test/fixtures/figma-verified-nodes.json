@@ -1,5 +1,5 @@
 {
-  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
+  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。组件暗黑模式 D2（2026-10-09）又在这个文件里核对了组件值夜间取值用到的节点（色板对比 7768:8135 与各业务页的夜间稿），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
   "files": {
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
@@ -389,6 +389,783 @@
       "name": "配色方案及规范",
       "basis": "figma-api",
       "note": "2026-10-09 组件暗黑模式 D1 用 Figma API 核对：组件实例（INSTANCE），白天/夜间颜色对照表「配色方案(适用于全局叠加16%#000000）」与规则说明；两组标「待定」的色块在设计稿里是隐藏的"
+    },
+    {
+      "node": "1017:4635",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/标题",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 INSTANCE；用在 promo-bar.discount-bg 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29244",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "首页-新版",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 FRAME；用在 icon-grid.card-bg 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29254",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321285",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 FRAME；用在 dingdong-features.card-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29305",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标题",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 TEXT；用在 icon-grid.label-color-small 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29568",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "今日疯抢",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 FRAME；用在 today-frenzy.module-bg-fade 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29925",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "站点",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 FRAME；用在 location-bar.station-badge-bg 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29951",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 3155",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 RECTANGLE；用在 product-card.green-cashback-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29954",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "免费菜",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 TEXT；用在 location-bar.badge-text 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29967",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Vector ",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 VECTOR；用在 search-bar.divider-bg 的夜间取值说明里"
+    },
+    {
+      "node": "1119:29968",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "搜索按钮",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 FRAME；用在 search-bar.btn-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2102:33453",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "底部弹框",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「分类」页的 FRAME；用在 select-button.disabled-fill、stepper.box-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2315:25779",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "通用设置（深色模式）",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「深色模式开关」页的 FRAME；用在 home-indicator.bar-color-light 的夜间取值说明里"
+    },
+    {
+      "node": "2835:11924",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "膨胀券",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 promo-bar.surge-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:7878",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "主图",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 RECTANGLE；用在 product-gallery.scrim-bottom、product-gallery.scrim-top、product-main-image.dim-gradient-bottom、product-main-image.dim-gradient-top 的夜间取值说明里"
+    },
+    {
+      "node": "2835:7886",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "主图导航",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 product-gallery.pill-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:7888",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "选中",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 product-gallery.pill-selected-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8159",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "TOP标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 promo-bar.top-tag-bg、promo-bar.top-tag-text 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8241",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "清洁标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 color.neutral.825、ingredient-nutrition.card-bg、profile-order-belt.tracking-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8250",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321635",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 ingredient-nutrition.switcher-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8257",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321642",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 ingredient-nutrition.card-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8289",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 34624289",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 RECTANGLE；用在 color.neutral.825、color.neutral.825-a0、ingredient-nutrition.right-fade-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8314",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "评价文案",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 color.neutral.825、color.neutral.825-a0、review-area.review-card-fade-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8323",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 INSTANCE；用在 review-area.green-tag-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8324",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 INSTANCE；用在 review-area.orange-tag-bg、review-area.orange-tag-text 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8345",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321598",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 color.neutral.825、faq.card-bg、profile-order-belt.tracking-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8352",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/02",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 faq.answer-tag-bg 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8355",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "推荐做法",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 soul-recipe.chip-bg、soul-recipe.chip-label-text、soul-recipe.cover-dim-gradient、soul-recipe.cover-text-shadow、soul-recipe.description-text、soul-recipe.image-stroke、soul-recipe.ingredient-bar-gradient、soul-recipe.quote-text-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8367",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321513",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 soul-recipe.ingredient-bar-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8368",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "image 203",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 RECTANGLE；用在 soul-recipe.image-stroke 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8370",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "榜单横幅",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 FRAME；用在 soul-recipe.chip-bg、soul-recipe.chip-label-text 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8375",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "芦笋洗净后切小段，口蘑撕去外皮洗净切片，",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 TEXT；用在 soul-recipe.description-text、soul-recipe.quote-text-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "2835:8376",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "原汁原味 超鲜！",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 TEXT；用在 soul-recipe.cover-text-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "3128:27878",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "榜单背景色改为：#FFC745 10%（不区分白天、暗夜模式）",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「首页+商卡」页的 TEXT；用在 product-card.rank-banner-bg 的夜间取值说明里"
+    },
+    {
+      "node": "3722:5814",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/标题",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 INSTANCE；用在 promo-bar.discount-bg、title-tag.color.frenzy 的夜间取值说明里"
+    },
+    {
+      "node": "3722:6269",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "标签/标题",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「商详（二期）」页的 INSTANCE；用在 promo-bar.discount-bg、title-tag.color.frenzy 的夜间取值说明里"
+    },
+    {
+      "node": "3767:43130",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "全场景",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车ios、rn」页的 FRAME；用在 title-tag.color.brand-darkred 的夜间取值说明里"
+    },
+    {
+      "node": "3767:43131",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "背景",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车ios、rn」页的 GROUP；用在 profile-header.bg-glow-fade、profile-header.bg-glow-green、profile-header.bg-glow-pink 的夜间取值说明里"
+    },
+    {
+      "node": "3767:43134",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "矩形",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车ios、rn」页的 RECTANGLE；用在 profile-header.bg-glow-fade、profile-header.bg-glow-green、profile-header.bg-glow-pink 的夜间取值说明里"
+    },
+    {
+      "node": "4698:134930",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "客户端",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 coupon-card.cta-bg、coupon-card.member-bg 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14942",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "客户端",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 coupon-card.divider、coupon-card.member-accent、coupon-card.member-border 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14955",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "金额",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 color.rank-gold.860、color.rank-gold.860-a30、color.rank-gold.865、color.rank-gold.865-a30、coupon-card.member-bg 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14957",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Line 64",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 LINE；用在 coupon-card.member-divider 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14977",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "button",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 color.orange.350、color.red.450、coupon-card.cta-bg 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14980",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "button",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 coupon-card.member-button-bg、profile-header.action-bg 的夜间取值说明里"
+    },
+    {
+      "node": "4755:14981",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "去使用",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 TEXT；用在 color.rank-gold.825、coupon-card.member-accent、profile-header.action-color 的夜间取值说明里"
+    },
+    {
+      "node": "4755:15008",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "已过期",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 TEXT；用在 color.member-gold.250、coupon-card.stamp-color 的夜间取值说明里"
+    },
+    {
+      "node": "4755:15485",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "金额",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 FRAME；用在 color.red.350、color.red.350-a8、color.red.600、color.red.600-a8、coupon-card.regular-bg 的夜间取值说明里"
+    },
+    {
+      "node": "4755:15487",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Line 64",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「我的优惠券列表」页的 LINE；用在 coupon-card.regular-border 的夜间取值说明里"
+    },
+    {
+      "node": "509:39724",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "布局方式=双列商卡",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 COMPONENT；用在 product-card.order-count-text、product-card.promo-text-border、title-tag.color.frenzy 的夜间取值说明里"
+    },
+    {
+      "node": "509:39734",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "_下单促销位",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 INSTANCE；用在 product-card.order-count-text 的夜间取值说明里"
+    },
+    {
+      "node": "509:45909",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 42418",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 FRAME；用在 product-card.light-green-badge-bg 的夜间取值说明里"
+    },
+    {
+      "node": "509:45918",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "商品图标签-单",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 INSTANCE；用在 product-image-tag.bg-green、product-image-tag.bg-orange、product-image-tag.bg-pink、product-image-tag.bg-yellow、product-image-tag.border-gray、product-image-tag.border-red、product-image-tag.text-gray、product-image-tag.text-red 的夜间取值说明里"
+    },
+    {
+      "node": "509:45919",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "商品图-三",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 INSTANCE；用在 product-card.image-badge-gradient-blue、product-card.image-badge-gradient-green、product-card.image-badge-shadow、product-card.image-badge-text、product-card.image-badge-text-dark 的夜间取值说明里"
+    },
+    {
+      "node": "509:45924",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "缺货商品-双",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 COMPONENT_SET；用在 product-card.out-of-stock-dark-bg、product-card.out-of-stock-mask 的夜间取值说明里"
+    },
+    {
+      "node": "509:45943",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "到货提醒=无",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 COMPONENT；用在 product-card.out-of-stock-overlay-bg 的夜间取值说明里"
+    },
+    {
+      "node": "509:46057",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "_复合标签位",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 COMPONENT_SET；用在 product-card.rank-tag-bg 的夜间取值说明里"
+    },
+    {
+      "node": "514:32389",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Button/购物车",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 COMPONENT_SET；用在 cart-button.oos-stroke 的夜间取值说明里"
+    },
+    {
+      "node": "514:35435",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "_横幅标签位",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 INSTANCE；用在 product-card.rank-banner-bg 的夜间取值说明里"
+    },
+    {
+      "node": "514:43092",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "bg",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「分类」页的 RECTANGLE；用在 category-header.bg-gradient 的夜间取值说明里"
+    },
+    {
+      "node": "514:43114",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "bg",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「分类」页的 RECTANGLE；用在 tabs.vertical-inactive-bg 的夜间取值说明里"
+    },
+    {
+      "node": "514:43123",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "矩形",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「分类」页的 RECTANGLE；用在 category-view.sidebar-active-shadow、tabs.vertical-inactive-bg 的夜间取值说明里"
+    },
+    {
+      "node": "560:44862",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Button/购物车",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车」页的 INSTANCE；用在 cart-button.disabled-fill、quantity-control.disabled-fill 的夜间取值说明里"
+    },
+    {
+      "node": "6009:20795",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "通知条",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「订单页iOS、安卓、rn」页的 INSTANCE；用在 notice-bar.close-icon-muted、notice-bar.white-button-text 的夜间取值说明里"
+    },
+    {
+      "node": "6009:20796",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "状态",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「订单页iOS、安卓、rn」页的 FRAME；用在 order-action-bar.button-border 的夜间取值说明里"
+    },
+    {
+      "node": "6009:20832",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "单元格",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「订单页iOS、安卓、rn」页的 INSTANCE；用在 checkout-address-delivery.tip-text、order-info-rows.divider、order-info-rows.value-text 的夜间取值说明里"
+    },
+    {
+      "node": "6009:20904",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "image 8",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「订单页iOS、安卓、rn」页的 RECTANGLE；用在 order-item.image-overlay 的夜间取值说明里"
+    },
+    {
+      "node": "6009:21012",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 2198",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「订单页iOS、安卓、rn」页的 VECTOR；用在 order-item.tip-label-bg 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5779",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "提单",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 cart-item-group.image-overlay、checkout-price-detail.tag-border、order-item-corridor.image-overlay 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5797",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 2889",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 VECTOR；用在 category-view.sidebar-active-shadow、checkout-address-delivery.tab-shadow、dingdong-features.activity-button-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5813",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 42504",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 checkout-address-delivery.remark-border 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5846",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "透明渐变",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 order-item-corridor.more-shadow 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5871",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "列表",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 checkout-price-detail.subtitle-text 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5912",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "开通绿卡",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 checkout-address-delivery.tip-text、checkout-price-detail.value-dark 的夜间取值说明里"
+    },
+    {
+      "node": "6105:5929",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "列表",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 checkout-price-detail.subtotal-border 的夜间取值说明里"
+    },
+    {
+      "node": "6105:6064",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Frame 1312321457",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 color.rank-gold.875、promo-bar.gold-chip-bg 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8135",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "暗夜模式配色方案 — Light / Dark 色板对比",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 FRAME；用在 checkout-member-card.badge-bg 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8176",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「4 Black30%-划线价文字」一行的夜间色块；用在 today-frenzy.original-price-text 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8208",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「7 Black4%-回答气泡」一行的夜间色块；用在 stepper.box-bg 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8228",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「0-white-透明bg」一行的夜间色块；用在 icon-grid.card-bg、notification.bg-default、product-card.out-of-stock-mask 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8360",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「商品图片蒙层」一行的夜间色块；用在 cart-item-group.image-overlay、order-item-corridor.image-overlay、order-item-corridor.temperature-tag-gradient、order-item.image-overlay、product-card.image-badge-gradient-blue、product-card.image-badge-gradient-green、product-card.image-badge-shadow、product-card.image-badge-text、product-card.image-badge-text-dark、product-card.out-of-stock-dark-bg、product-image-tag.bg-green、product-image-tag.bg-orange、product-image-tag.bg-pink、product-image-tag.bg-yellow、product-image-tag.border-gray、product-image-tag.border-red、product-image-tag.text-gray、product-image-tag.text-red、swiper.indicator-dot-color 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8380",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「会员金-2」一行的夜间色块；用在 color.member-gold.250、coupon-card.stamp-color 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8392",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「gold (yyy)」Primary一行的夜间色块；用在 product-card.order-count-text 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8400",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「gold (yyy)」Opacity 03一行的夜间色块；用在 promo-bar.gold-chip-border 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8408",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「gold (yyy)」Opacity 005一行的夜间色块；用在 color.rank-gold.875、product-card.rank-tag-bg、promo-bar.gold-chip-bg 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8512",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「优惠券（wh）」yellow-opacity02一行的夜间色块；用在 profile-header.subcard-tag-bg、select-button.gold-unselected-fill 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8526",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「Brown1」一行的夜间色块；用在 color.rank-gold.825、profile-header.action-color 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8542",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「Brown3」一行的夜间色块；用在 coupon-card.member-accent 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8550",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「Brown4」一行的夜间色块；用在 color.rank-gold.825、coupon-card.member-accent 的夜间取值说明里"
+    },
+    {
+      "node": "7768:8574",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「模版-验收参考」页的 RECTANGLE，色板对比 7768:8135 里「新品(cjx)」gold1一行的夜间色块；用在 promo-bar.gold-chip-bg 的夜间取值说明里"
+    },
+    {
+      "node": "825:40687",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "送货上门全页面",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 checkout-member-card.bg 的夜间取值说明里"
+    },
+    {
+      "node": "833:14801",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "绿卡会员",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 checkout-member-card.bg 的夜间取值说明里"
+    },
+    {
+      "node": "845:15655",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "温馨提示标签",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 checkout-address-delivery.tip-tag-bg、notification.tag-bg-important 的夜间取值说明里"
+    },
+    {
+      "node": "892:32296",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "开关",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 switch.track-off 的夜间取值说明里"
+    },
+    {
+      "node": "895:38057",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "System/Keyboards/iPhone/Light/Alphabetic",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 keyboard.bg 的夜间取值说明里"
+    },
+    {
+      "node": "895:38510",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "后4位重复",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 FRAME；用在 keyboard.bg 的夜间取值说明里"
+    },
+    {
+      "node": "895:38585",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Numeric Keyboard",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「提单页」页的 INSTANCE；用在 keyboard.bg 的夜间取值说明里"
+    },
+    {
+      "node": "474:32406",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "首页+商卡",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "474:32407",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "分类",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "474:32408",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "商详（二期）",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "504:36240",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "购物车",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "3766:2",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "购物车ios、rn",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "814:22170",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "提单页",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "895:69140",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "订单页iOS、安卓、rn",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "512:43293",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "我的页",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "4696:97247",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "我的优惠券列表",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "68:14325",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "模版-验收参考",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "578:52684",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "深色模式开关",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "6884:4900",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "选择收货地址（ios、android）",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "832:19164",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "新品",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "3756:3",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "疯抢",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
+    },
+    {
+      "node": "4344:2604",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "绿卡会员",
+      "basis": "figma-api",
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：暗黑模式文件里的页面（CANVAS），读了整页节点树找夜间稿"
     }
   ]
 }

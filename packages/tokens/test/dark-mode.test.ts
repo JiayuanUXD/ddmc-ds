@@ -404,14 +404,18 @@ describe('tokens.css：浅色 :root、两个深色覆盖块、跟随系统块、
   })
 })
 
-describe('浅色产物与文档站外壳不受组件暗色影响（去掉 color.dark.json 再构建一次比对）', () => {
+// D2 起组件值也有 <组件>.dark.json：比对时把语义与组件层的 *.dark.json 全部去掉（D1 时只有 semantic/color.dark.json 一个），
+// 文档站外壳的 app/docs.dark.json 保留。
+describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义与组件层的全部 *.dark.json 再构建一次比对）', () => {
   let withDark: string
   let withoutDark: string
   let srcCopy: string
   beforeAll(async () => {
     srcCopy = mkdtempSync(join(tmpdir(), 'ddmc-tokens-nodark-src-'))
     cpSync(REAL_SRC, srcCopy, { recursive: true })
-    rmSync(join(srcCopy, DARK_FILE))
+    for (const tier of ['semantic', 'component']) {
+      for (const f of readdirSync(join(srcCopy, tier))) if (f.endsWith('.dark.json')) rmSync(join(srcCopy, tier, f))
+    }
     withDark = mkdtempSync(join(tmpdir(), 'ddmc-tokens-dark-out-'))
     withoutDark = mkdtempSync(join(tmpdir(), 'ddmc-tokens-nodark-out-'))
     await build({ srcDir: REAL_SRC, outDir: withDark })
@@ -421,7 +425,7 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉 color.
     for (const dir of [srcCopy, withDark, withoutDark]) rmSync(dir, { recursive: true, force: true })
   })
 
-  it(':root 块逐字节相同；app 级别的深色块逐字节相同；没有 color.dark.json 时没有组件/语义深色块与跟随系统块', () => {
+  it(':root 块逐字节相同；app 级别的深色块逐字节相同；没有语义与组件层的 *.dark.json 时没有组件/语义深色块与跟随系统块', () => {
     const a = cssBlocks(readFileSync(join(withDark, 'tokens.css'), 'utf8'))
     const b = cssBlocks(readFileSync(join(withoutDark, 'tokens.css'), 'utf8'))
     expect(a[0]).toEqual(b[0])
@@ -462,7 +466,8 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉 color.
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
-    expect(darkPrimitives.size).toBe(16)
+    // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个（dark-components.test.ts 钉住取值）
+    expect(darkPrimitives.size).toBe(31)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

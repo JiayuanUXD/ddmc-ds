@@ -1,0 +1,28 @@
+{
+  "home-indicator": {
+    "bar-color-dark": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#FFFFFF → #1F1F1F"
+        }
+      },
+      "$description": "按规则推出：深色页面用的白色横条，取值本身夜间不变（见 home-indicator.bar-color-light）"
+    },
+    "bar-color-light": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#000000 → #FFFFFF"
+        }
+      },
+      "$description": "按规则推出：横条按所在页面的深浅取色（组件的 theme 参数），浅色页面用黑条、深色页面用白条；暗黑模式下页面变深，由 D3 让横条跟页面主题联动改用 bar-color-dark，两个变量本身夜间不变（夜间稿 Figma J8ggVhfJYKHceGctw21hOo 2315:25779「通用设置（深色模式）」 的横条是浅色）"
+    }
+  }
+}

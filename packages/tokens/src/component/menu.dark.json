@@ -1,0 +1,26 @@
+{
+  "menu": {
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.8)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有气泡菜单；黑色 80% 本身是深色浮层，叠在夜间页面上与页面底对比变弱，要不要换成卡片底等设计负责人定。暂保留浅色取值"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.2)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有气泡菜单（见 menu.bg）；白色 20% 分隔线画在深色菜单底上，暂保留浅色取值"
+    }
+  }
+}

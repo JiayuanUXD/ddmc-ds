@@ -1,0 +1,57 @@
+{
+  "review-area": {
+    "green-tag-bg": {
+      "$type": "color",
+      "$value": "{color.green.900}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：商详夜间稿的评价标签（Figma J8ggVhfJYKHceGctw21hOo 2835:8323「标签」）仍是浅绿 #E8F9EE，像是没有改。#E8F9EE 与对照表绿色浅底 #EBF8F0 色差 2.01，刚超过 2；暂取这一行的夜间值 #16301F"
+    },
+    "orange-tag-bg": {
+      "$type": "color",
+      "$value": "{color.orange.900}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：商详夜间稿的评价标签（Figma J8ggVhfJYKHceGctw21hOo 2835:8324「标签」）仍是浅橙 #FEF2E5，同一帧别的浅色块都改了，像是没有改。暂按对照表橙色浅底一行（#FFF8F2 → #392A1C，色差 3.41）取 #392A1C"
+    },
+    "orange-tag-text": {
+      "$type": "color",
+      "$value": "#BE7022",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：橙色标签文字 #BE7022 是彩色，彩色夜间不变（商详夜间稿 2835:8324 的标签文字同值）"
+    },
+    "review-card-fade-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.neutral.825}",
+          "position": 0.2
+        },
+        {
+          "color": "{color.neutral.825-a0}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8314「评价文案」，商详评价卡渐隐底）是 #272727 → #272727 透明（白天 #FAFAFC → #FAFAFC 透明）；色标位置沿用浅色"
+    }
+  }
+}

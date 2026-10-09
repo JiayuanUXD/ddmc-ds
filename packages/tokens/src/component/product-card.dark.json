@@ -1,0 +1,288 @@
+{
+  "product-card": {
+    "frenzy-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF6031",
+          "position": 0.1598
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.9252
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：疯抢专享价的红色渐变底，色标都是饱和红，彩色夜间不变（由整屏 16% 黑蒙层统一压暗）"
+    },
+    "green-cashback-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.850}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520（绿卡营销标签描边颜色）"
+    },
+    "green-cashback-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#0C6C4E",
+          "position": 0
+        },
+        {
+          "color": "#179849",
+          "position": 0.5473
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29951「Rectangle 3155」，首页夜间稿的绿卡返现左块）仍是 #0C6C4E → #128840，深绿彩色夜间不变"
+    },
+    "green-cashback-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+    },
+    "image-badge-gradient-blue": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#3F72F2",
+          "position": 0.18
+        },
+        {
+          "color": "#265BE1",
+          "position": 0.96
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45919「商品图-三」，夜间商卡组件库里的商品图角标）与白天相同；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），图上的角标夜间不变"
+    },
+    "image-badge-gradient-green": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#01784C",
+          "position": 0.02
+        },
+        {
+          "color": "#015F42",
+          "position": 0.86
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45919「商品图-三」，夜间商卡组件库里的商品图角标）与白天相同；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），图上的角标夜间不变"
+    },
+    "image-badge-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0.5px",
+        "spread": "0px",
+        "color": "rgba(39,95,237,0.5)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45919「商品图-三」，夜间商卡组件库里的商品图角标）与白天相同；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），图上的角标夜间不变"
+    },
+    "image-badge-text": {
+      "$type": "color",
+      "$value": "#FF4E15",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45919「商品图-三」，夜间商卡组件库里的商品图角标）与白天相同；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），图上的角标夜间不变"
+    },
+    "image-badge-text-dark": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45919「商品图-三」，夜间商卡组件库里的商品图角标）与白天相同；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），图上的角标夜间不变"
+    },
+    "light-green-badge-bg": {
+      "$type": "color",
+      "$value": "{color.bg.brand-subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45909「Frame 42418」，夜间商卡的「五星」浅绿角标）是 #16301F，即对照表绿色浅底一行的夜间值，取语义颜色 背景·品牌浅底 的夜间值"
+    },
+    "order-count-text": {
+      "$type": "color",
+      "$value": "#B28E60",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:39734「_下单促销位」，夜间商卡组件 509:39724 里的「2.1万人已下单」）仍是 #B28E60；色板对比 7768:8392「gold (yyy)」Primary #B28E60 → #B28E60。夜间不变"
+    },
+    "out-of-stock-dark-bg": {
+      "$type": "color",
+      "$value": "#333333",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：缺货胶囊画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的缺货遮罩 509:45924 与白天相同），夜间不变"
+    },
+    "out-of-stock-mask": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.5)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45924「缺货商品-双」，夜间商卡组件库的缺货遮罩）仍是白色 50%，叠在不压暗的商品图上，夜间不变（色板对比 7768:8228 的白色 50% → #1F1F1F 50% 是页面上的半透明白底，不是商品图遮罩）"
+    },
+    "out-of-stock-overlay-bg": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:45943「到货提醒=无」，夜间商卡组件库「补货中」胶囊）仍是黑色 50%，夜间不变"
+    },
+    "promo-text-border": {
+      "$type": "color",
+      "$value": "rgba(255,49,51,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 509:39724「布局方式=双列商卡」，夜间商卡的促销信息框）描边仍是 #FF3333 30%，夜间不变"
+    },
+    "rank-banner-bg": {
+      "$type": "color",
+      "$value": "{color.yellow.400-a10}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "设计稿标注（Figma J8ggVhfJYKHceGctw21hOo 3128:27878「榜单背景色改为：#FFC745 10%（不区分白天、暗夜模式）」）：榜单背景色不区分白天、暗夜模式；夜间商卡组件 514:35435 同值。夜间不变"
+    },
+    "rank-tag-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.875}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间商卡组件库里的复合标签位（Figma J8ggVhfJYKHceGctw21hOo 509:46057「_复合标签位」）榜单标签仍是浅色 #F6EACE，没有改。暂按最接近的金色浅底一行取：色板对比 7768:8408「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D（色差 5.07）"
+    },
+    "rank-tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+    },
+    "tag-blue-text": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：蓝色标签文字 #33AFFF 是饱和蓝，与对照表里的蓝 #009BFF 同为彩色，彩色夜间不变"
+    },
+    "tag-orange-bg": {
+      "$type": "color",
+      "$value": "{color.orange.900}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFF8F2 → #392A1C。夜间商卡组件库的「买过」标签同值"
+    },
+    "tag-orange-border": {
+      "$type": "color",
+      "$value": "{color.orange.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FFD7B3 → #975415"
+    },
+    "tag-orange-text": {
+      "$type": "color",
+      "$value": "{color.orange.500}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#FF7A00 → #FF7A00（彩色夜间不变）"
+    }
+  }
+}

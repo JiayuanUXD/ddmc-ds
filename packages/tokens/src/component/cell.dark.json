@@ -1,0 +1,15 @@
+{
+  "cell": {
+    "avatar-placeholder-bg": {
+      "$type": "color",
+      "$value": "#353535",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有列表行的头像占位；#353535 本身是深灰，叠在夜间卡片底 #1F1F1F 上仍能区分。暂保留浅色取值"
+    }
+  }
+}

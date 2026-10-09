@@ -1,0 +1,55 @@
+{
+  "today-frenzy": {
+    "countdown-digit-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF7A7A",
+          "position": 0.06
+        },
+        {
+          "color": "{color.red.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：倒计时数字框的红色渐变底，色标都是饱和红，彩色夜间不变"
+    },
+    "module-bg-fade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFD8D8",
+          "position": 0.06
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.27
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：首页夜间稿的今日疯抢模块（Figma J8ggVhfJYKHceGctw21hOo 1119:29568「今日疯抢」）仍是白底加粉色渐隐，没有改。底色已改引用卡片底（module-bg-base），粉色渐隐 #FFD8D8 叠在夜间卡片底上要不要保留等设计负责人定；暂保留浅色取值"
+    },
+    "original-price-text": {
+      "$type": "color",
+      "$value": "{color.text.disabled}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：划线原价文字。色板对比把 #B3B3B3 叫「划线价文字」（7768:8176 一行），对照表 #B3B3B3 → #5C5C5C；#C0C0C0 与 #B3B3B3 色差 3.46、与 #CCCCCC 3.01，按用途归到划线价一行，取语义颜色 文字·禁用 的夜间值 #5C5C5C"
+    }
+  }
+}

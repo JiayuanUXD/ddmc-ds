@@ -1,0 +1,46 @@
+{
+  "order-item-corridor": {
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%），商品图保留白底（提单页夜间稿 6105:5779 的「白底」仍是 #FFFFFF）。叠在商品图上的正片叠底色夜间不变"
+    },
+    "more-shadow": {
+      "$type": "color",
+      "$value": "rgba(204, 204, 204, 0.6)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5846「透明渐变」，提单页商品泳道「查看更多」左侧的阴影）仍是 #CCCCCC、图层不透明度 0.6，夜间不变"
+    },
+    "temperature-tag-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#3F72F2",
+          "position": 0
+        },
+        {
+          "color": "#265BE1",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：商品图上的温层标签，色标都是饱和蓝；商品图在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），彩色夜间不变"
+    }
+  }
+}

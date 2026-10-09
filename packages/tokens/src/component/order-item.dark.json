@@ -1,0 +1,35 @@
+{
+  "order-item": {
+    "image-overlay": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.03)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：两份设计稿说法不一——色板对比（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」）说商品图夜间不加蒙层，订单详情夜间稿 6009:20904「image 8」却在商品图上叠了 #000000 16%（与整屏 16% 蒙层同值，可能是提前画进去的整屏蒙层）。暂保留浅色取值 #000000 3%"
+    },
+    "tip-label-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.orange.900}",
+          "position": 0
+        },
+        {
+          "color": "{color.orange.900}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：订单详情夜间稿（Figma J8ggVhfJYKHceGctw21hOo 6009:21012「Rectangle 2198」）的小贴士左块仍是浅色（#FFE9C9 → #F8D1B6 上叠白色 50%，与白天相同），同一帧别的浅色块都改了，像是没有改。暂按对照表橙色浅底一行（#FFF8F2 → #392A1C；两个色标与它的色差 4.31、6.06）两个色标都取 #392A1C"
+    }
+  }
+}

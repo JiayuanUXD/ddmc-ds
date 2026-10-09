@@ -1,0 +1,24 @@
+{
+  "frenzy-price-tag": {
+    "badge-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8080",
+          "position": 0
+        },
+        {
+          "color": "{color.red.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：「抢」角标的红色渐变底，色标都是饱和红，彩色夜间不变（由整屏 16% 黑蒙层统一压暗）"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "product-main-image": {
+    "dim-gradient-bottom": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(0,41,27,0.6)",
+          "position": 0.1312
+        },
+        {
+          "color": "rgba(0,41,27,0)",
+          "position": 0.3397
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7878「主图」，商详夜间稿的主图）上下压暗渐变与白天相同，叠在主图上，夜间不变"
+    },
+    "dim-gradient-top": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(0,41,27,0)",
+          "position": 0.6941
+        },
+        {
+          "color": "rgba(0,41,27,0.4)",
+          "position": 0.8412
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7878「主图」，商详夜间稿的主图）上下压暗渐变与白天相同，叠在主图上，夜间不变"
+    }
+  }
+}

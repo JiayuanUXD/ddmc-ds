@@ -1,0 +1,46 @@
+{
+  "ingredient-nutrition": {
+    "card-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.825}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8241「清洁标签」，商详配料卡）是 #272727；营养表底 2835:8257 同值"
+    },
+    "right-fade-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.neutral.825}",
+          "position": 0
+        },
+        {
+          "color": "{color.neutral.825-a0}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8289「Rectangle 34624289」，商详营养成分表右侧渐隐）是 #272727 → #272727 透明；色标位置沿用浅色"
+    },
+    "switcher-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8250「Frame 1312321635」，商详营养成分「每100g / 每500g」切换器外框）是 #515151，选中块是 #2D2D2D"
+    }
+  }
+}

@@ -460,25 +460,25 @@
     },
     "tag-blue-bg": {
       "$type": "color",
-      "$value": "{color.blue.50}",
+      "$value": "{color.status.info-subtle}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签底色",
           "provisional": true
         }
       },
-      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
+      "$description": "商品卡片蓝色营销标签背景色（accentBlue.opacity5 #F2FAFF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变"
     },
     "tag-blue-border": {
       "$type": "color",
-      "$value": "{color.blue.200}",
+      "$value": "{color.status.info-border}",
       "$extensions": {
         "com.ddmc": {
           "label": "商品卡片·蓝色营销标签描边",
           "provisional": true
         }
       },
-      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）"
+      "$description": "商品卡片蓝色营销标签描边色（accentBlue.opacity30 #B3E1FF，Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-border（解析值相同，#B3E1FF），夜间跟着语义颜色变"
     },
     "tag-blue-text": {
       "$type": "color",

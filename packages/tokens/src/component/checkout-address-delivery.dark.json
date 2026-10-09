@@ -1,0 +1,54 @@
+{
+  "checkout-address-delivery": {
+    "remark-border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5813「Frame 42504」，提单页「配送备注」行）上边线 #2D2D2D，与规则「所有分割线在暗黑模式下都替换为6号色」一致，取语义颜色 描边·默认 的夜间值"
+    },
+    "tab-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.06)",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "28px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6105:5797「Rectangle 2889」，提单页夜间稿「送货上门」选中页签）投影仍是 #000000 6%、模糊 28，夜间不变"
+    },
+    "tip-tag-bg": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 845:15655「温馨提示标签」，提单页甬道商卡的温馨提示标签）底色 #352020、描边 #812425，即红色浅底的夜间值，取语义颜色 状态·错误浅底 的夜间值"
+    },
+    "tip-text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：#333333 是组件库的主要文字灰（Dark/Primary），按对照表「文字颜色」一行（#1A1A1A → #F9F9F9）取主要文字的夜间值；夜间稿里 #333333 的文字都换成了 #F9F9F9（提单页 6105:5912「开通绿卡」金额、订单详情 6009:20832「单元格」内容文字）"
+    }
+  }
+}

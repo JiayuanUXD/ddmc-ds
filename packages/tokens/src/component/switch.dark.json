@@ -1,0 +1,15 @@
+{
+  "switch": {
+    "track-off": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 892:32296「开关」，提单页夜间稿里关闭状态的开关）轨道是 #515151、圆钮白色"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "faq": {
+    "answer-tag-bg": {
+      "$type": "color",
+      "$value": "#2EB057",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8352「标签/02」，商详常见问题「答」角标）仍是 #2EB057，彩色夜间不变"
+    },
+    "card-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.825}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8345「Frame 1312321598」，商详常见问题的问答卡片）是 #272727"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "notification": {
+    "bg-default": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有 Notification；色板对比只给了白色 50% 一档（7768:8228「0-white-透明bg」#FFFFFF/50% → #1F1F1F/50%），没有 80%。暂取商卡背景的夜间值 #1F1F1F（不透明）"
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#808080 → #999999"
+        }
+      },
+      "$description": "按规则推出：对照表的规则「标签填充色换 6 号色 #2D2D2D」，取 #2D2D2D（color.neutral.800）；标签上是白字"
+    },
+    "tag-bg-important": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：同一个浅粉标签底 #FFE9EA 在夜间稿里是 #352020（Figma J8ggVhfJYKHceGctw21hOo 845:15655「温馨提示标签」），即对照表红色浅底一行（#FFF5F5 → #352020）的夜间值，取语义颜色 状态·错误浅底 的夜间值"
+    }
+  }
+}

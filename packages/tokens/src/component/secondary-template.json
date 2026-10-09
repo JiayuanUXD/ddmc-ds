@@ -15,11 +15,11 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "#00B740",
+          "color": "{color.brand.default}",
           "position": 0.62
         },
         {
-          "color": "#F5F5F5",
+          "color": "{color.bg.page}",
           "position": 0.98
         }
       ],
@@ -30,7 +30,7 @@
           "angle": 180
         }
       },
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.brand.default、color.bg.page（解析值相同，#00B740 → #F5F5F5），夜间跟着语义颜色变"
     }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "tabs": {
+    "vertical-inactive-bg": {
+      "$type": "color",
+      "$value": "{color.bg.page}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 514:43114「bg」，分类页夜间稿的二级导航底）是 #0C0C0C，选中项 514:43123 是 #1F1F1F；#F3F3F3 与对照表「页面背景」#F5F5F5 色差 0.41，夜间值也一致。取语义颜色 背景·页面 的夜间值"
+    }
+  }
+}

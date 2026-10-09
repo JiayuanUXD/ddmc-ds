@@ -1,0 +1,26 @@
+{
+  "icon-grid": {
+    "card-bg": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：首页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29244「首页-新版」）的金刚位没有单独的卡片底；色板对比只给了白色 50% 一档（7768:8228「0-white-透明bg」#FFFFFF/50% → #1F1F1F/50%），没有 97%。暂取商卡背景的夜间值 #1F1F1F（不透明）"
+    },
+    "label-color-small": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：#333333 是组件库的主要文字灰（Dark/Primary），按对照表「文字颜色」一行取主要文字的夜间值；首页夜间稿的金刚位文字（Figma J8ggVhfJYKHceGctw21hOo 1119:29305「标题」）就是 #F9F9F9"
+    }
+  }
+}

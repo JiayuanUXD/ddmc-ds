@@ -241,7 +241,29 @@
           "label": "绿卡会员·卡片底色",
           "provisional": true,
           "figmaPath": "checkout-member-card/bg",
-          "angle": 103.31
+          "angle": 103.31,
+          "modes": {
+            "light": [
+              {
+                "color": "#F9FFFA",
+                "position": 0
+              },
+              {
+                "color": "#EFFFF1",
+                "position": 0.502
+              }
+            ],
+            "dark": [
+              {
+                "color": "#16301F",
+                "position": 0
+              },
+              {
+                "color": "#16301F",
+                "position": 0.502
+              }
+            ]
+          }
         }
       }
     }
@@ -301,7 +323,29 @@
           "label": "优惠券卡片·去使用/立即领取按钮背景渐变",
           "provisional": true,
           "figmaPath": "coupon-card/cta-bg",
-          "angle": -70.14
+          "angle": -70.14,
+          "modes": {
+            "light": [
+              {
+                "color": "#FF0D01",
+                "position": 0
+              },
+              {
+                "color": "#FFA439",
+                "position": 1.1095
+              }
+            ],
+            "dark": [
+              {
+                "color": "#FF3A27",
+                "position": 0
+              },
+              {
+                "color": "#FFB95F",
+                "position": 1.1095
+              }
+            ]
+          }
         }
       }
     },
@@ -362,7 +406,29 @@
           "label": "优惠券卡片·会员券左侧背景渐变",
           "provisional": true,
           "figmaPath": "coupon-card/member-bg",
-          "angle": -1.07
+          "angle": -1.07,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFF4D9",
+                "position": 0.096
+              },
+              {
+                "color": "#FFFAED",
+                "position": 0.635
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(94,77,37,0.3)",
+                "position": 0.096
+              },
+              {
+                "color": "rgba(90,76,40,0.3)",
+                "position": 0.635
+              }
+            ]
+          }
         }
       }
     },
@@ -406,7 +472,29 @@
           "label": "优惠券卡片·普通券左侧背景渐变",
           "provisional": true,
           "figmaPath": "coupon-card/regular-bg",
-          "angle": -0.91
+          "angle": -0.91,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFEDED",
+                "position": 0.096
+              },
+              {
+                "color": "#FFF0F0",
+                "position": 0.635
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(186,90,90,0.08)",
+                "position": 0.096
+              },
+              {
+                "color": "rgba(232,151,151,0.08)",
+                "position": 0.635
+              }
+            ]
+          }
         }
       }
     }
@@ -540,7 +628,29 @@
           "label": "叮咚特色·卡片浅灰渐变底",
           "provisional": true,
           "figmaPath": "dingdong-features/card-gradient",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#F5F5F5",
+                "position": 0
+              },
+              {
+                "color": "#FDFDFD",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#0C0C0C",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -920,21 +1030,43 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "#FFFFFF",
+          "color": "{color.bg.card}",
           "position": 0
         },
         {
-          "color": "#F5F5F5",
+          "color": "{color.bg.page}",
           "position": 1
         }
       ],
-      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）",
+      "$description": "「金刚位区」楼层背景渐变：180deg，#FFFFFF 0% → #F5F5F5 100%（Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）。接手整修 A 把终点由 #FAFAFC 改为 #F5F5F5（原描述指向的出处与取值不符，T14 对照表 §3.3）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.bg.card、color.bg.page（解析值相同，#FFFFFF → #F5F5F5），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "金刚位·楼层背景渐变",
           "provisional": true,
           "figmaPath": "icon-grid/block-bg-gradient",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFFFFF",
+                "position": 0
+              },
+              {
+                "color": "#F5F5F5",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0
+              },
+              {
+                "color": "#0C0C0C",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }
@@ -977,7 +1109,29 @@
           "label": "营养成分·右侧遮罩渐变",
           "provisional": true,
           "figmaPath": "ingredient-nutrition/right-fade-gradient",
-          "angle": 270
+          "angle": 270,
+          "modes": {
+            "light": [
+              {
+                "color": "#FAFAFC",
+                "position": 0
+              },
+              {
+                "color": "rgba(250,250,252,0)",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#272727",
+                "position": 0
+              },
+              {
+                "color": "rgba(39,39,39,0)",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -1263,7 +1417,29 @@
           "label": "订单商品项·小贴士左块底色",
           "provisional": true,
           "figmaPath": "order-item/tip-label-bg",
-          "angle": 152.64
+          "angle": 152.64,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFF4E4",
+                "position": 0
+              },
+              {
+                "color": "#FCE8DB",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#392A1C",
+                "position": 0
+              },
+              {
+                "color": "#392A1C",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }
@@ -1833,7 +2009,29 @@
           "label": "品控溯源·卡片浅绿底色",
           "provisional": true,
           "figmaPath": "quality-traceability/card-bg-gradient-2",
-          "angle": -88.62
+          "angle": -88.62,
+          "modes": {
+            "light": [
+              {
+                "color": "#ECFEF3",
+                "position": 0.31842
+              },
+              {
+                "color": "#D9F9E5",
+                "position": 1.0168
+              }
+            ],
+            "dark": [
+              {
+                "color": "#16301F",
+                "position": 0.31842
+              },
+              {
+                "color": "#16301F",
+                "position": 1.0168
+              }
+            ]
+          }
         }
       }
     },
@@ -1931,7 +2129,29 @@
           "label": "评价区·评价卡渐隐底色",
           "provisional": true,
           "figmaPath": "review-area/review-card-fade-gradient",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FAFAFC",
+                "position": 0.2
+              },
+              {
+                "color": "rgba(250,250,252,0)",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#272727",
+                "position": 0.2
+              },
+              {
+                "color": "rgba(39,39,39,0)",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }
@@ -1941,21 +2161,43 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "#00B740",
+          "color": "{color.brand.default}",
           "position": 0.62
         },
         {
-          "color": "#F5F5F5",
+          "color": "{color.bg.page}",
           "position": 0.98
         }
       ],
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.brand.default、color.bg.page（解析值相同，#00B740 → #F5F5F5），夜间跟着语义颜色变",
       "$extensions": {
         "com.ddmc": {
           "label": "二级页·渐变页头背景",
           "provisional": true,
           "figmaPath": "secondary-template/header-backdrop",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#00B740",
+                "position": 0.62
+              },
+              {
+                "color": "#F5F5F5",
+                "position": 0.98
+              }
+            ],
+            "dark": [
+              {
+                "color": "#00B740",
+                "position": 0.62
+              },
+              {
+                "color": "#0C0C0C",
+                "position": 0.98
+              }
+            ]
+          }
         }
       }
     }

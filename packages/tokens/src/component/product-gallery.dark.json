@@ -1,0 +1,48 @@
+{
+  "product-gallery": {
+    "pill-bg": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.35)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7886「主图导航」，商详主图的锚点胶囊）仍是黑色 35%，夜间不变"
+    },
+    "pill-selected-bg": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.4)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7888「选中」，选中锚点）仍是黑色 40%，夜间不变"
+    },
+    "scrim-bottom": {
+      "$type": "color",
+      "$value": "rgba(0,41,27,0.4)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7878「主图」，商详夜间稿的主图）上下压暗仍是 #00291B 60%、40%，叠在主图上，夜间不变"
+    },
+    "scrim-top": {
+      "$type": "color",
+      "$value": "rgba(0,41,27,0.6)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:7878「主图」，商详夜间稿的主图）上下压暗仍是 #00291B 60%、40%，叠在主图上，夜间不变"
+    }
+  }
+}

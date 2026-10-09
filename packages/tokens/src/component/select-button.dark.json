@@ -1,0 +1,59 @@
+{
+  "select-button": {
+    "disabled-fill": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：#F4F4F5 与对照表「页面背景」#F5F5F5 色差 0.57（小于 2）归到这一行，取它的夜间值 #0C0C0C（color.neutral.950）；分类页夜间稿的规格选择弹层里不可选的规格块也是 #0C0C0C（Figma J8ggVhfJYKHceGctw21hOo 2102:33453「底部弹框」）"
+    },
+    "disabled-stroke": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：#EAEAEB 与对照表「分割线」#EDEDED 色差 0.83（小于 2）归到这一行，取它的夜间值 #2D2D2D（语义颜色 描边·默认 的夜间值）"
+    },
+    "gold-fill": {
+      "$type": "color",
+      "$value": "#EFD573",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：绿卡类型的金色实心填充 #EFD573 是彩色，按钮填充色不变、彩色夜间不变"
+    },
+    "gold-unselected-fill": {
+      "$type": "color",
+      "$value": "#FFF1BF",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有绿卡类型的选择按钮。浅金底 #FFF1BF 与色板对比优惠券一组 7768:8512「yellow-opacity02」#FFF4CB（→ #8A650F 40%）色差 2.41，是否适用待定；暂保留浅色取值"
+    },
+    "unselected-stroke": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#CCCCCC → #515151"
+    }
+  }
+}

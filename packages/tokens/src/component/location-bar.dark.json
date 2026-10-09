@@ -1,0 +1,26 @@
+{
+  "location-bar": {
+    "badge-text": {
+      "$type": "color",
+      "$value": "#3F292A",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29954「免费菜」，首页「免费菜」印章）文字仍是 #3F292A，写在印章图形上，夜间不变"
+    },
+    "station-badge-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29925「站点」，首页地址栏的站点角标）仍是白色 30%，叠在页头背景图上，夜间不变"
+    }
+  }
+}

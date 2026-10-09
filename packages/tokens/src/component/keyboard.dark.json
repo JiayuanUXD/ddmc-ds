@@ -1,0 +1,38 @@
+{
+  "keyboard": {
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(209,213,219,0.9)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：提单页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 895:38510「后4位重复」）里的数字键盘 895:38585 仍是浅色系统键盘（底 #D1D5DB 90%、按键白底黑字），895:38057 也是浅色系统键盘组件，可能是没有改；没有深色键盘的设计稿。暂保留浅色取值"
+    },
+    "key-secondary-bg": {
+      "$type": "color",
+      "$value": "#ADB3BC",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），功能键底色暂保留浅色取值"
+    },
+    "key-text": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#000000 → #FFFFFF"
+        }
+      },
+      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），按键文字仍是黑色；暂保留浅色取值"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "category-header": {
+    "bg-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E1FCEC",
+          "position": 0
+        },
+        {
+          "color": "#FFE9ED",
+          "position": 1.02
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 514:43092「bg」）：分类页头部渐变本身不变，上面另叠 #000000 80%。叠黑属于规则「背景图叠加60%的黑色」，由 D3 的背景压暗层统一实现，渐变夜间不变（实现时这个头部要列进 D3 的背景压暗清单）"
+    }
+  }
+}

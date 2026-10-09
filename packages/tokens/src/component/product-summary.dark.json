@@ -1,0 +1,15 @@
+{
+  "product-summary": {
+    "attribute-value-text": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#000000 → #FFFFFF"
+    }
+  }
+}

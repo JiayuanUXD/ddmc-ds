@@ -1,0 +1,15 @@
+{
+  "price-estimate": {
+    "border": {
+      "$type": "color",
+      "$value": "{color.status.error-border}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有预估价明细卡片；浅红描边 #FFD6D6 暂按对照表红色描边一行（#FFC1C2 → #812425，色差 6.23）取 #812425（语义颜色 状态·错误描边 的夜间值）"
+    }
+  }
+}

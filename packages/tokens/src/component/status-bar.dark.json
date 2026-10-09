@@ -1,0 +1,16 @@
+{
+  "status-bar": {
+    "pill-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#000000 → #FFFFFF"
+        }
+      },
+      "$description": "按规则推出：灵动岛是硬件区域，固定纯黑，不随主题切换，夜间不变"
+    }
+  }
+}

@@ -1,0 +1,309 @@
+// 组件暗黑模式 D2（docs/superpowers/plans/2026-10-09-dark-mode.md）：组件值的暗色取值。
+// 设计依据：Figma J8ggVhfJYKHceGctw21hOo——7256:28010「配色方案及规范」（白天/夜间对照表与规则）、7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」
+// 与各业务页的夜间稿；节点逐个用 Figma API 核对过（docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/），登记在
+// tools/structure/test/fixtures/figma-verified-nodes.json（tools/structure 的测试核对说明里写到的节点都在清单里）。
+//
+// 守卫（主会话补充说明裁定 4）：每个颜色类组件值（color、gradient、shadow）要么浅色改成引用语义颜色、夜间跟着语义颜色变，
+// 要么在 <组件>.dark.json 里写了夜间取值并标依据（darkBasis）——对照表（spec）、夜间设计稿（design）、按规则推出（rule）、
+// 推不出（unresolved，进治理项 tokens.darkDerived）；夜间取值与浅色相同的（夜间不变）在说明里写明理由。
+// 浅色解析值一条都不许变：与 D2 之前的产物（fixtures/component-colors-light.json）逐条比对。
+// 新登记暗色原始色说明里写的色差在 tools/figma/test/dark-palette.test.ts 复算。
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { loadTokenManifest, type TokenEntry } from '../src/manifest.js'
+
+const PKG_ROOT = fileURLToPath(new URL('..', import.meta.url))
+const SRC = join(PKG_ROOT, 'src')
+const DIST = join(PKG_ROOT, 'dist')
+const DARK_KEY = 'J8ggVhfJYKHceGctw21hOo'
+const FIGMA_SPEC = `Figma ${DARK_KEY} 7256:28010`
+const COLOR_TYPES = new Set(['color', 'gradient', 'shadow'])
+
+/** 对照表「配色方案(适用于全局叠加16%#000000）」：白天 → 夜间（与 dark-mode.test.ts 同一张表） */
+const SPEC: Record<string, string> = {
+  '#000000': '#FFFFFF', '#1A1A1A': '#F9F9F9', '#4D4D4D': '#999999', '#808080': '#999999', '#B3B3B3': '#5C5C5C', '#CCCCCC': '#515151',
+  '#E6E6E6': '#2D2D2D', '#F5F5F5': '#0C0C0C', '#FFFFFF': '#1F1F1F', '#EDEDED': '#2D2D2D',
+  '#00B740': '#00B740', '#FF3133': '#FF3133', '#218F47': '#218F47', '#009BFF': '#009BFF', '#FF7A00': '#FF7A00', '#FFB51C': '#FFB51C',
+  '#955931': '#955931', '#D29F24': '#D29F24',
+  '#F2FBF5': '#16301F', '#EBF8F0': '#16301F', '#B3E9C6': '#1F723C', '#FFF5F5': '#352020', '#FFC1C2': '#812425',
+  '#FFF8F2': '#392A1C', '#FFD7B3': '#975415', '#F2FAFF': '#1A2B36', '#B3E1FF': '#146498', '#E3CA9E': '#735520',
+}
+
+/** 浅色改成引用语义颜色的 19 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
+const SEMANTIC_REPOINT: Record<string, string | string[]> = {
+  'dingdong-features.tile-text-color': '{color.text.primary}',
+  'faq.question-tag-bg': '{color.status.warning}',
+  'icon-grid.badge-bg': '{color.status.error}',
+  'icon-grid.block-bg-gradient': ['{color.bg.card}', '{color.bg.page}'],
+  'icon-grid.label-color-standard': '{color.text.secondary}',
+  'price-estimate.header-bg': '{color.status.error-subtle}',
+  'product-card.tag-blue-bg': '{color.status.info-subtle}',
+  'product-card.tag-blue-border': '{color.status.info-border}',
+  'promo-bar.red-chip-bg': '{color.status.error-subtle}',
+  'promo-bar.red-chip-border': '{color.status.error-border}',
+  'secondary-template.header-backdrop': ['{color.brand.default}', '{color.bg.page}'],
+  'service-bar.delivery-badge-bg': '{color.status.info-subtle}',
+  'service-bar.delivery-badge-border': '{color.status.info-border}',
+  'tag.bg-blue-subtle': '{color.status.info-subtle}',
+  'tag.bg-red-subtle': '{color.status.error-subtle}',
+  'today-frenzy.brand-text-color': '{color.text.tertiary}',
+  'today-frenzy.module-bg-base': '{color.bg.card}',
+  'today-frenzy.separator-color': '{color.text.primary}',
+  'today-frenzy.subtitle-text-color': '{color.text.tertiary}',
+}
+
+/** 白天取值在对照表里有、夜间却没照那一行取的组件值：源文件写 darkSpecOverride（被偏离的那一行），治理项单独点出 */
+const SPEC_OVERRIDES: Record<string, string> = {
+  'cart-button.disabled-fill': '#CCCCCC → #515151',
+  'home-indicator.bar-color-dark': '#FFFFFF → #1F1F1F',
+  'home-indicator.bar-color-light': '#000000 → #FFFFFF',
+  'keyboard.key-text': '#000000 → #FFFFFF',
+  'notification.tag-bg': '#808080 → #999999',
+  'quantity-control.disabled-fill': '#CCCCCC → #515151',
+  'search-bar.divider-bg': '#CCCCCC → #515151',
+  'status-bar.pill-bg': '#000000 → #FFFFFF',
+  'swiper.indicator-active-dot-color': '#FFFFFF → #1F1F1F',
+}
+
+/** D2 新登记的暗色原始色：路径 → 取值、中文标签（夜间设计稿里的取值，按原值登记） */
+const NEW_PRIMITIVES: Record<string, { value: string; label: string }> = {
+  'color.neutral.825': { value: '#272727', label: '中性色·825' },
+  'color.neutral.825-a0': { value: 'rgba(39,39,39,0)', label: '中性色·825·0%透明' },
+  'color.member-gold.250': { value: '#F3DB98', label: '会员金·250' },
+  'color.rank-gold.825': { value: '#77553A', label: '榜单金·825' },
+  'color.rank-gold.860': { value: '#5E4D25', label: '榜单金·860' },
+  'color.rank-gold.860-a30': { value: 'rgba(94,77,37,0.3)', label: '榜单金·860·30%透明' },
+  'color.rank-gold.865': { value: '#5A4C28', label: '榜单金·865' },
+  'color.rank-gold.865-a30': { value: 'rgba(90,76,40,0.3)', label: '榜单金·865·30%透明' },
+  'color.rank-gold.875': { value: '#4D452D', label: '榜单金·875' },
+  'color.red.350': { value: '#E89797', label: '红·350' },
+  'color.red.350-a8': { value: 'rgba(232,151,151,0.08)', label: '红·350·8%透明' },
+  'color.red.450': { value: '#FF3A27', label: '红·450' },
+  'color.red.600': { value: '#BA5A5A', label: '红·600' },
+  'color.red.600-a8': { value: 'rgba(186,90,90,0.08)', label: '红·600·8%透明' },
+  'color.orange.350': { value: '#FFB95F', label: '橙·350' },
+}
+
+type Basis = 'spec' | 'design' | 'rule' | 'unresolved'
+interface Leaf {
+  $type?: string
+  $value: unknown
+  $description?: string
+  $extensions?: { 'com.ddmc'?: { provisional?: boolean; darkBasis?: string; darkSpecOverride?: string } }
+}
+
+function leaves(file: string): Map<string, Leaf> {
+  const out = new Map<string, Leaf>()
+  const walk = (node: unknown, prefix: string[]): void => {
+    if (!node || typeof node !== 'object') return
+    if ('$value' in (node as Record<string, unknown>)) {
+      out.set(prefix.join('.'), node as Leaf)
+      return
+    }
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) if (!k.startsWith('$')) walk(v, [...prefix, k])
+  }
+  walk(JSON.parse(readFileSync(file, 'utf8')), [])
+  return out
+}
+
+const componentDir = join(SRC, 'component')
+const componentFiles = readdirSync(componentDir).filter((f) => f.endsWith('.json'))
+/** 浅色组件值（不带模式段的源文件）：路径 → 叶子与所在文件 */
+const lightLeaves = new Map<string, { leaf: Leaf; file: string }>()
+for (const f of componentFiles.filter((x) => !x.endsWith('.dark.json'))) for (const [p, leaf] of leaves(join(componentDir, f))) lightLeaves.set(p, { leaf, file: f })
+/** <组件>.dark.json 的夜间取值：路径 → 叶子与所在文件 */
+const darkLeaves = new Map<string, { leaf: Leaf; file: string }>()
+for (const f of componentFiles.filter((x) => x.endsWith('.dark.json'))) for (const [p, leaf] of leaves(join(componentDir, f))) darkLeaves.set(p, { leaf, file: f })
+
+const colorLike = [...lightLeaves].filter(([, { leaf }]) => COLOR_TYPES.has(leaf.$type ?? '')).map(([p]) => p).sort()
+const semanticColorPaths = new Set([...leaves(join(SRC, 'semantic/color.light.json'))].filter(([, l]) => l.$type === 'color').map(([p]) => p))
+
+const manifest = loadTokenManifest(join(DIST, 'tokens.json'))
+const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
+const lightOf = (e: TokenEntry): unknown => e.modes?.light ?? e.value
+const darkOf = (e: TokenEntry): unknown => e.modes?.dark ?? e.value
+const fixture = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/component-colors-light.json'), 'utf8')) as { values: Record<string, unknown> }
+
+/** 一个取值里的全部颜色（颜色本身、渐变的色标、阴影的颜色） */
+function colorsOf(v: unknown): string[] {
+  if (typeof v === 'string') return [v]
+  if (Array.isArray(v)) return v.map((s) => String((s as { color: unknown }).color))
+  if (v && typeof v === 'object' && 'color' in v) return [String((v as { color: unknown }).color)]
+  return []
+}
+const isAlias = (c: string) => /^\{[a-z0-9.-]+\}$/.test(c)
+const basisOf = (p: string) => darkLeaves.get(p)?.leaf.$extensions?.['com.ddmc']?.darkBasis as Basis | undefined
+const isSameAsLight = (p: string) => JSON.stringify(darkLeaves.get(p)!.leaf.$value) === JSON.stringify(lightLeaves.get(p)!.leaf.$value)
+
+describe('组件值的暗色取值：守卫（每个颜色类组件值都有着落）', () => {
+  it('颜色类组件值共 195 个，浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json）', () => {
+    expect(colorLike).toHaveLength(195)
+    expect(colorLike).toEqual(Object.keys(fixture.values).sort())
+    for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(fixture.values[p])
+  })
+
+  it('每个颜色类组件值要么浅色引用语义颜色，要么在 <组件>.dark.json 里有夜间取值，二者只居其一', () => {
+    const offenders: string[] = []
+    for (const p of colorLike) {
+      const raw = lightLeaves.get(p)!.leaf.$value
+      const colors = colorsOf(raw)
+      const semantic = colors.length > 0 && colors.every((c) => isAlias(c) && semanticColorPaths.has(c.slice(1, -1)))
+      const dark = darkLeaves.has(p)
+      if (semantic === dark) offenders.push(`${p}（${semantic ? '引用了语义颜色又写了夜间取值' : '既没引用语义颜色也没写夜间取值'}）`)
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it('改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+    const repointed = colorLike.filter((p) => !darkLeaves.has(p))
+    expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
+    for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
+      const raw = lightLeaves.get(p)!.leaf.$value
+      expect(Array.isArray(want) ? colorsOf(raw) : raw, p).toEqual(want)
+      const targets = Array.isArray(want) ? want : [want]
+      const darkColors = colorsOf(darkOf(byPath.get(p)!))
+      targets.forEach((t, i) => expect(darkColors[i], `${p} 第 ${i + 1} 个颜色`).toBe(darkOf(byPath.get(t.slice(1, -1))!)))
+    }
+  })
+
+  it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
+    expect(darkLeaves.size).toBe(195 - Object.keys(SEMANTIC_REPOINT).length)
+    for (const [p, { leaf, file }] of darkLeaves) {
+      const light = lightLeaves.get(p)
+      expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
+      expect(light!.file, p).toBe(file.replace(/\.dark\.json$/, '.json'))
+      expect(leaf.$type, p).toBe(light!.leaf.$type)
+      const lv = light!.leaf.$value
+      const dv = leaf.$value
+      if (leaf.$type === 'gradient') {
+        expect((dv as { position: number }[]).map((s) => s.position), p).toEqual((lv as { position: number }[]).map((s) => s.position))
+      } else if (leaf.$type === 'shadow') {
+        const strip = (v: unknown) => Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([k]) => k !== 'color'))
+        expect(strip(dv), p).toEqual(strip(lv))
+      }
+    }
+  })
+
+  it('夜间取值与浅色写法相同的（夜间不变）说明写「夜间不变」，推不出而暂取浅色的写「暂保留浅色取值」；与浅色不同的颜色全部引用设计变量，不写死', () => {
+    for (const [p, { leaf }] of darkLeaves) {
+      const d = leaf.$description ?? ''
+      if (isSameAsLight(p)) {
+        if (basisOf(p) === 'unresolved') expect(d, `${p} 要写「暂保留浅色取值」`).toContain('暂保留浅色取值')
+        else expect(d, `${p} 要写「夜间不变」`).toContain('夜间不变')
+        continue
+      }
+      for (const c of colorsOf(leaf.$value)) expect(isAlias(c), `${p} 的夜间取值写死了颜色 ${c}`).toBe(true)
+    }
+  })
+})
+
+describe('组件值的暗色取值：依据（darkBasis）', () => {
+  it('每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 16、夜间设计稿 77、按规则推出 48、推不出 35', () => {
+    const count: Record<string, number> = {}
+    for (const [p, { leaf }] of darkLeaves) {
+      const ext = leaf.$extensions?.['com.ddmc']
+      expect(['spec', 'design', 'rule', 'unresolved'], p).toContain(ext?.darkBasis)
+      expect(ext?.provisional, p).toBe(true)
+      count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
+    }
+    expect(count).toEqual({ spec: 16, design: 77, rule: 48, unresolved: 35 })
+  })
+
+  it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
+    for (const [p, { leaf }] of darkLeaves) {
+      if (basisOf(p) !== 'spec') continue
+      const e = byPath.get(p)!
+      const lights = colorsOf(lightOf(e)).map((c) => c.toUpperCase())
+      const darks = colorsOf(darkOf(e)).map((c) => c.toUpperCase())
+      lights.forEach((c, i) => {
+        expect(SPEC[c], `${p} 的白天取值 ${c} 不在对照表里，不能标 spec`).toBeDefined()
+        expect(darks[i], p).toBe(SPEC[c])
+        expect(leaf.$description, p).toContain(`${c} → ${SPEC[c]}`)
+      })
+      expect(leaf.$description, p).toContain(FIGMA_SPEC)
+    }
+  })
+
+  it('夜间设计稿（design）的说明写 Figma 暗黑模式文件的节点；按规则推出（rule）的写所依据的规则；推不出（unresolved）的写「推不出」', () => {
+    for (const [p, { leaf }] of darkLeaves) {
+      const d = leaf.$description ?? ''
+      const basis = basisOf(p)
+      if (basis === 'design') expect(d, p).toMatch(new RegExp(`Figma ${DARK_KEY} \\d+:\\d+`))
+      if (basis === 'rule') expect(d, p).toContain('规则')
+      if (basis === 'unresolved') expect(d, p).toContain('推不出')
+      expect(d.length, `${p} 说明太短`).toBeGreaterThan(20)
+    }
+  })
+
+  it('白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单恰好是这 9 条，其余不写', () => {
+    const overrides: Record<string, string> = {}
+    for (const [p, { leaf }] of darkLeaves) {
+      const o = leaf.$extensions?.['com.ddmc']?.darkSpecOverride
+      const light = lightOf(byPath.get(p)!)
+      const dark = darkOf(byPath.get(p)!)
+      if (typeof light === 'string' && SPEC[light.toUpperCase()] && String(dark).toUpperCase() !== SPEC[light.toUpperCase()]) {
+        expect(o, `${p} 的白天取值在对照表里，夜间没照它取，要写 darkSpecOverride`).toBe(`${light.toUpperCase()} → ${SPEC[light.toUpperCase()]}`)
+      }
+      if (o) overrides[p] = o
+    }
+    expect(overrides).toEqual(SPEC_OVERRIDES)
+  })
+})
+
+describe('组件值的暗色取值：处理方式计数与产物', () => {
+  it('处理方式：改引用语义 19、新增夜间取值 50、夜间不变 91、待确认（推不出）35', () => {
+    const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
+    for (const p of colorLike) {
+      if (!darkLeaves.has(p)) kinds.改引用语义++
+      else if (basisOf(p) === 'unresolved') kinds.待确认++
+      else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
+      else kinds.新增夜间取值++
+    }
+    expect(kinds).toEqual({ 改引用语义: 19, 新增夜间取值: 50, 夜间不变: 91, 待确认: 35 })
+  })
+
+  it('夜间取值变了的组件值（80 个）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {
+    const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
+    const block = (head: string, nth = 0) => {
+      const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
+      const start = starts[nth]
+      return start === undefined ? [] : css.slice(start, css.indexOf('\n}', start)).split('\n').slice(1).map((l) => l.trim())
+    }
+    const darkBlock = block('[data-theme="dark"]', 1)
+    const lightBlock = block('[data-theme="light"]')
+    let changed = 0
+    for (const p of colorLike) {
+      const e = byPath.get(p)!
+      const inDark = darkBlock.find((l) => l.startsWith(`${e.cssVar}:`))
+      const inLight = lightBlock.find((l) => l.startsWith(`${e.cssVar}:`))
+      if (e.modes?.dark === undefined) {
+        expect(inDark, `${p} 夜间没变，不该进深色块`).toBeUndefined()
+        expect(inLight, p).toBeUndefined()
+        continue
+      }
+      changed++
+      expect(inDark, p).toBeDefined()
+      expect(inLight, p).toBeDefined()
+    }
+    expect(changed).toBe(80)
+  })
+
+  it('D2 新登记 15 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {
+    for (const [path, { value, label }] of Object.entries(NEW_PRIMITIVES)) {
+      const e = byPath.get(path)
+      expect(e, `缺原始色 ${path}`).toBeDefined()
+      expect(e!.tier, path).toBe('primitive')
+      expect(e!.value, path).toBe(value)
+      expect(e!.label, path).toBe(label)
+      expect(e!.provisional, path).toBe(true)
+      expect(e!.description, path).toMatch(new RegExp(`Figma ${DARK_KEY} \\d+:\\d+`))
+      expect(e!.description, path).toContain('tokens.darkPalette')
+    }
+  })
+
+  it('每个 <组件>.dark.json 都有同名浅色源文件', () => {
+    for (const f of componentFiles.filter((x) => x.endsWith('.dark.json'))) expect(existsSync(join(componentDir, f.replace(/\.dark\.json$/, '.json'))), f).toBe(true)
+  })
+})

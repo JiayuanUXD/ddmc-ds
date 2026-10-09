@@ -1,0 +1,122 @@
+{
+  "soul-recipe": {
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFDBB4",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8370「榜单横幅」灵魂食材芯片底仍是 #FFDBB4；这些都画在封面图上，夜间不变"
+    },
+    "chip-label-text": {
+      "$type": "color",
+      "$value": "#763900",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8370 芯片文字仍是 #763900；这些都画在封面图上，夜间不变"
+    },
+    "cover-dim-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 0.5
+        },
+        {
+          "color": "rgba(0,0,0,0.3)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：封面图上的压暗渐变不变；这些都画在封面图上，夜间不变"
+    },
+    "cover-text-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "#C14500"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8376 封面艺术字投影仍是 #C14500；这些都画在封面图上，夜间不变"
+    },
+    "description-text": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8375 引语仍是 #FFF4CB；这些都画在封面图上，夜间不变"
+    },
+    "image-stroke": {
+      "$type": "color",
+      "$value": "#FFEAD3",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8368 配图描边仍是 #FFEAD3 起；这些都画在封面图上，夜间不变"
+    },
+    "ingredient-bar-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.58)",
+          "position": 0.0024
+        },
+        {
+          "color": "rgba(0,0,0,0.05)",
+          "position": 0.996
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8367 灵魂食材条仍是黑色 58% → 5%；这些都画在封面图上，夜间不变"
+    },
+    "quote-text-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "4px",
+        "spread": "0px",
+        "color": "rgba(0,0,0,0.3)"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8355「推荐做法」，商详夜间稿的灵魂菜谱）：2835:8375 引语投影仍是黑色 30%；这些都画在封面图上，夜间不变"
+    }
+  }
+}

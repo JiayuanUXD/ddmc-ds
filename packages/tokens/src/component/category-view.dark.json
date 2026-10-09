@@ -1,0 +1,21 @@
+{
+  "category-view": {
+    "sidebar-active-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.38)",
+        "offsetX": "-1px",
+        "offsetY": "5px",
+        "blur": "14px",
+        "spread": "-14px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：黑色半透明投影叠在更深的夜间底上自然变淡，夜间稿里同类投影都保持原值（Figma J8ggVhfJYKHceGctw21hOo 6105:5797「Rectangle 2889」 页签投影 #000000 6%）；分类页夜间稿 514:43123 的选中行没有画投影。夜间不变"
+    }
+  }
+}

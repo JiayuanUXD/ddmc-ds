@@ -1,0 +1,27 @@
+{
+  "cart-button": {
+    "disabled-fill": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "darkSpecOverride": "#CCCCCC → #515151"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 560:44862「Button/购物车」，购物车换购弹层里不可选中的加购按钮）仍是 #CCCCCC，与规则「按钮填充色不变」一致，夜间不变"
+    },
+    "oos-stroke": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有「缺货加购」状态（Figma J8ggVhfJYKHceGctw21hOo 514:32389「Button/购物车」 只有浅色）。按描边取对照表最接近的一行 #E6E6E6 → #2D2D2D（色差 2.22，超过 2，不能直接归到这一行），暂取 #2D2D2D（与描边·默认的夜间值相同）"
+    }
+  }
+}

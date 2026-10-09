@@ -1,0 +1,26 @@
+{
+  "order-action-bar": {
+    "button-border": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#CCCCCC → #515151。订单详情夜间稿 6009:20796「状态」里描边按钮同为 #515151"
+    },
+    "tip-icon": {
+      "$type": "color",
+      "$value": "#2EB057",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：提示条的绿色图标，彩色夜间不变（由整屏 16% 黑蒙层统一压暗）"
+    }
+  }
+}

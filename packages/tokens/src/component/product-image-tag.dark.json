@@ -1,0 +1,92 @@
+{
+  "product-image-tag": {
+    "bg-green": {
+      "$type": "color",
+      "$value": "#52C41A",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "bg-orange": {
+      "$type": "color",
+      "$value": "#FF6B35",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "bg-pink": {
+      "$type": "color",
+      "$value": "#FF4D7E",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "bg-yellow": {
+      "$type": "color",
+      "$value": "#FFBB33",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "border-gray": {
+      "$type": "color",
+      "$value": "#D9D9D9",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "border-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "text-gray": {
+      "$type": "color",
+      "$value": "#8C8C8C",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    },
+    "text-red": {
+      "$type": "color",
+      "$value": "#FF4D4F",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图标签画在商品图上，商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」「商品图片蒙层」夜间 0%；夜间商卡组件库的「商品图标签-单」509:45918 与白天相同），夜间不变。白底变体的白底要用固定白，不能用会变深的卡片底（D4 核对）"
+    }
+  }
+}

@@ -11,11 +11,15 @@ import { computeItemDigest } from '../src/digest.js'
 import { itemSchema } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
-// 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个
+// 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个；
+// D2 按夜间设计稿（色板对比 7768:8135、各业务页夜间稿）又登记 15 个（含 5 个带透明度的），共 31 个
 const NEW_PRIMITIVES = [
   'color.neutral.25', 'color.neutral.400', 'color.neutral.650', 'color.neutral.675', 'color.neutral.800', 'color.neutral.850', 'color.neutral.950',
   'color.green.800', 'color.green.900', 'color.red.900', 'color.red.950', 'color.orange.800', 'color.orange.900', 'color.blue.900', 'color.blue.950',
   'color.rank-gold.850',
+  'color.neutral.825', 'color.neutral.825-a0', 'color.member-gold.250', 'color.rank-gold.825', 'color.rank-gold.860', 'color.rank-gold.860-a30',
+  'color.rank-gold.865', 'color.rank-gold.865-a30', 'color.rank-gold.875', 'color.red.350', 'color.red.350-a8', 'color.red.450', 'color.red.600',
+  'color.red.600-a8', 'color.orange.350',
 ]
 const RULE = [
   'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.brand.pressed', 'color.member.pressed', 'color.member.subtle',
@@ -25,6 +29,9 @@ const UNRESOLVED = [
   'color.bg.mask', 'color.overlay.mask', 'color.status.warning-border', 'color.status.warning-subtle', 'color.member.text',
   'gradient.member-green-deep', 'gradient.member-gold',
 ]
+
+/** 语义颜色的路径（D2 起 detail 里也有组件值的行，语义颜色的名单按这个前缀挑出来比） */
+const isSemantic = (p: string) => p.startsWith('color.') || p.startsWith('gradient.')
 
 const items = () => SEEDS[6] ?? []
 const item = (id: string) => items().find((i) => i.id === id)!
@@ -59,7 +66,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     }
   })
 
-  it('tokens.darkPalette：列出新登记的 16 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
+  it('tokens.darkPalette：列出新登记的 31 个暗色原始色，以及按对照表取值的 32 个语义颜色（白天 → 夜间），不列推出来的', () => {
     const detail = item('tokens.darkPalette').detail!
     expect(linePaths(detail, '原始色 ')).toEqual(NEW_PRIMITIVES.slice().sort())
     const semantic = linePaths(detail, '语义 ')
@@ -70,22 +77,46 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(detail).toContain('color.bg.card：浅色 #FFFFFF（{color.white.1000}）→ 夜间 #1F1F1F（{color.neutral.850}）')
     // 语义颜色一条都不复用已有原始色（新原始色自己的说明里会写「按原值登记、不复用」，不在这里查）
     for (const l of detail.split('\n').filter((x) => x.startsWith('语义 '))) expect(l).not.toContain('复用')
-    expect(item('tokens.darkPalette').summary).toContain('16 个')
+    expect(item('tokens.darkPalette').summary).toContain('31 个')
   })
 
-  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色——按规则推出 12、推不出 7，每条带推导理由', () => {
+  // 组件暗黑模式 D2：组件值按对照表取的 16 个、按夜间设计稿取的 77 个也列在 tokens.darkPalette（取值来自设计稿，等设计负责人认可）；
+  // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）
+  it('tokens.darkPalette：另列按对照表取夜间值的 16 个组件值、按夜间设计稿取夜间值的 77 个组件值，各有小标题与个数', () => {
+    const detail = item('tokens.darkPalette').detail!
+    const component = linePaths(detail, '组件值 ')
+    expect(component).toHaveLength(16 + 77)
+    expect(new Set(component).size).toBe(component.length)
+    expect(detail).toMatch(/按对照表取夜间值的设计变量（48 个，语义颜色 32、组件值 16）/)
+    expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（77 个）/)
+    expect(detail).toContain('组件值 product-card.tag-orange-bg：浅色 #FFF8F2（{color.orange.50}）→ 夜间 #392A1C（{color.orange.900}）')
+    expect(detail).toContain('组件值 coupon-card.stamp-color：浅色 #F0CB72（{color.member-gold.300}）→ 夜间 #F3DB98（{color.member-gold.250}）')
+    // 按夜间稿取、白天取值又在对照表里的（不可选中的加购按钮 #CCCCCC 夜间不变），写出被偏离的那一行
+    expect(detail).toMatch(/组件值 cart-button\.disabled-fill：[^\n]*（对照表有 #CCCCCC → #515151，按夜间稿没照它取）/)
+    expect(item('tokens.darkPalette').summary).toMatch(/77 个组件值按夜间设计稿/)
+  })
+
+  // D2 起组件值按规则推出的 48 个、推不出的 35 个也列在这里；语义颜色的名单不变
+  it('tokens.darkDerived：列出对照表里没有的 19 个语义颜色（按规则推出 12、推不出 7）与 83 个组件值（按规则推出 48、推不出 35），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
-    expect(linePaths(detail, '[按规则推出] ').sort()).toEqual(RULE.slice().sort())
-    expect(linePaths(detail, '[推不出] ').sort()).toEqual(UNRESOLVED.slice().sort())
+    const rule = linePaths(detail, '[按规则推出] ')
+    const unresolved = linePaths(detail, '[推不出] ')
+    expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
+    expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(48)
+    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(35)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
-    expect(item('tokens.darkDerived').summary).toMatch(/按规则推出 12 个、推不出 7 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 12 个、推不出 7 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 48 个、推不出 35 个/)
   })
 
   // D1 评审 M2：3 条的白天取值对照表里有，只是按用途故意没照表取——摘要单独点出来，免得设计负责人当成「表里没有」略过；
   // 「色差小于 2」只用来把浅色取值归到对照表的某一行（color.member.subtle），夜间值仍取那一行的原值，与「暗色色板不按色差复用」不矛盾
-  it('tokens.darkDerived：摘要单独点出对照表里有、按用途故意没照表取的 3 条，detail 里这 3 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+  // D2 起组件值也有 8 条：横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则取 6 号色
+  it('tokens.darkDerived：摘要单独点出对照表里有、按用途故意没照表取的语义颜色 3 条与组件值 8 条，detail 里这 11 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
     const i = item('tokens.darkDerived')
-    expect(i.summary).toContain('3 条')
+    expect(i.summary).toContain('语义颜色 3 条')
+    expect(i.summary).toContain('组件值 8 条')
     for (const p of ['color.text.inverse', 'color.icon.inverse', 'color.border.subtle']) expect(i.summary, p).toContain(p)
     const lines = i.detail!.split('\n')
     for (const [p, row] of [['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C']]) {
@@ -93,7 +124,8 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
       expect(line, p).toBeDefined()
       expect(line, p).toContain(`对照表有 ${row}，按用途没照它取`)
     }
-    expect(lines.filter((l) => l.includes('按用途没照它取'))).toHaveLength(3)
+    expect(lines.filter((l) => l.includes('按用途没照它取'))).toHaveLength(3 + 8)
+    for (const p of ['home-indicator.bar-color-light', 'search-bar.divider-bg', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)
   })
 

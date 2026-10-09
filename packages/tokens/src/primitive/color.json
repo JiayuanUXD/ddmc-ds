@@ -131,7 +131,29 @@
             "provisional": true
           }
         },
-        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #E6E6E6 → #2D2D2D、#EDEDED → #2D2D2D（描边与分割线的夜间色——对照表的规则：所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D），复选框填充、标签填充也换这一色）。按取值插在 neutral.700 (#4D4D4D) 与 neutral.900 (#1A1A1A) 之间，与最近的原始色 color.neutral.850 (#1F1F1F) 色差 ΔE2000 = 4.42，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "暗黑模式新登记的原始灰（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」中性色 #E6E6E6 → #2D2D2D、#EDEDED → #2D2D2D（描边与分割线的夜间色——对照表的规则：所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D），复选框填充、标签填充也换这一色）。按取值插在 neutral.700 (#4D4D4D) 与 neutral.900 (#1A1A1A) 之间，与最近的原始色 color.neutral.825 (#272727) 色差 ΔE2000 = 1.90（D2 按夜间设计稿登记 neutral.825 之后），小于自动合并阈值 2（tools/figma/snap-rules.json）；但对照表与夜间设计稿都是设计稿明确指定的夜间取值，两者都按原值登记、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "825": {
+        "$type": "color",
+        "$value": "#272727",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·825",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始灰（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8345「Frame 1312321598」）：商详卡片里浅灰块（白天 #FAFAFC）的夜间取值；同一页 2835:8241「清洁标签」、2835:8289「Rectangle 34624289」、2835:8314「评价文案」也是这个值。按取值插在 neutral.800 (#2D2D2D) 与 neutral.850 (#1F1F1F) 之间，取中间档 825，与最近的原始色 color.neutral.800 (#2D2D2D) 色差 ΔE2000 = 1.90，小于自动合并阈值 2（tools/figma/snap-rules.json）；但这是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "825-a0": {
+        "$type": "color",
+        "$value": "rgba(39,39,39,0)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "中性色·825·0%透明",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的带透明度原始色（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8289「Rectangle 34624289」）：商详营养成分表右侧渐隐、2835:8314「评价文案」底的渐变终点 #272727 透明度 0（白天是 #FAFAFC 透明度 0）；即 color.neutral.825 的 0% 透明度。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "850": {
         "$type": "color",
@@ -456,7 +478,7 @@
             "provisional": true
           }
         },
-        "$description": "暗黑模式新登记的原始蓝（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」蓝色 #F2FAFF → #1A2B36（蓝色浅底的夜间色）。按取值插在 blue.900 之后（更深），与最近的原始色 color.neutral.800 (#2D2D2D) 色差 ΔE2000 = 8.64，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "暗黑模式新登记的原始蓝（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」蓝色 #F2FAFF → #1A2B36（蓝色浅底的夜间色）。按取值插在 blue.900 之后（更深），与最近的原始色 color.neutral.825 (#272727) 色差 ΔE2000 = 8.56（D2 登记 neutral.825 之后），超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       }
     },
     "orange": {
@@ -492,6 +514,17 @@
           }
         },
         "$description": "色板 accentOrange.opacity50 (#FFBC80)"
+      },
+      "350": {
+        "$type": "color",
+        "$value": "#FFB95F",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "橙·350",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始橙（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14977「button」）：优惠券「立即膨胀」按钮夜间渐变的终点（白天 #FFA439）。按取值插在 orange.300 (#FFBC80) 与 orange.400 (#FF9633) 之间，取中间档 350，与最近的原始色 color.orange.300 (#FFBC80) 色差 ΔE2000 = 5.98，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "400": {
         "$type": "color",
@@ -594,6 +627,28 @@
         },
         "$description": "色板 accentRed.opacity50 (#FF9899)"
       },
+      "350": {
+        "$type": "color",
+        "$value": "#E89797",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·350",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始红（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第二个色标（叠 8% 透明度用，见 color.red.350-a8）。按取值插在 red.300 (#FF9899) 与 red.400 (#FF5F5F) 之间，取中间档 350，与最近的原始色 color.red.300 (#FF9899) 色差 ΔE2000 = 4.04，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "350-a8": {
+        "$type": "color",
+        "$value": "rgba(232,151,151,0.08)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·350·8%透明",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的带透明度原始色（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第二个色标 #E89797 透明度 8%（白天是 #FFF0F0）；即 color.red.350 的 8% 透明度。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
       "400": {
         "$type": "color",
         "$value": "#FF5F5F",
@@ -605,6 +660,17 @@
         },
         "$description": "色板 accentRed.hover (#FF5F5F)"
       },
+      "450": {
+        "$type": "color",
+        "$value": "#FF3A27",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·450",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始红（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14977「button」）：优惠券「立即膨胀」按钮夜间渐变的起点（白天 #FF0D01）。按取值插在 red.400 (#FF5F5F) 与 red.500 (#FF3133) 之间，取中间档 450，与最近的原始色 color.red.500 (#FF3133) 色差 ΔE2000 = 3.47，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
       "500": {
         "$type": "color",
         "$value": "#FF3133",
@@ -615,6 +681,28 @@
           }
         },
         "$description": "色板 accentRed.primary (#FF3133)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#BA5A5A",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·600",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始红（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第一个色标（叠 8% 透明度用，见 color.red.600-a8）。按取值插在 red.500 (#FF3133) 与 red.700 (#EC1212) 之间，取中间档 600，与最近的原始色 color.red.800 (#B31D28) 色差 ΔE2000 = 12.91，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "600-a8": {
+        "$type": "color",
+        "$value": "rgba(186,90,90,0.08)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "红·600·8%透明",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的带透明度原始色（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第一个色标 #BA5A5A 透明度 8%（白天是 #FFEDED）；即 color.red.600 的 8% 透明度。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "700": {
         "$type": "color",
@@ -875,6 +963,17 @@
         },
         "$description": "色板 accentGold.brown2 (#955931)"
       },
+      "825": {
+        "$type": "color",
+        "$value": "#77553A",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·825",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始棕（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8526「Rectangle」，色板对比「Brown1」#55331D → #77553A；7768:8550「Brown4」同值）；优惠券夜间稿 4755:14981「去使用」金色按钮上的文字同值。按取值插在 rank-gold.800 (#955931) 与 rank-gold.850 (#735520) 之间，取中间档 825，与最近的原始色 color.rank-gold.800 (#955931) 色差 ΔE2000 = 8.13，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
       "850": {
         "$type": "color",
         "$value": "#735520",
@@ -884,7 +983,62 @@
             "provisional": true
           }
         },
-        "$description": "暗黑模式新登记的原始棕（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」补充的棕色 #E3CA9E → #735520（绿卡营销标签描边的夜间色，#E3CA9E 即 rank-gold.300）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.orange.800 (#975415) 色差 ΔE2000 = 11.10，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+        "$description": "暗黑模式新登记的原始棕（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」补充的棕色 #E3CA9E → #735520（绿卡营销标签描边的夜间色，#E3CA9E 即 rank-gold.300）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.rank-gold.860 (#5E4D25) 色差 ΔE2000 = 6.31（D2 登记 rank-gold.860 之后），超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "860": {
+        "$type": "color",
+        "$value": "#5E4D25",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·860",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始棕（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14955「金额」）：会员券左侧面额区夜间渐变的第一个色标（叠 30% 透明度用，见 color.rank-gold.860-a30）。按取值插在 rank-gold.850 (#735520) 与 rank-gold.900 (#55331D) 之间，与同批的 865、875 按明度依次排开，与最近的原始色 color.rank-gold.865 (#5A4C28) 色差 ΔE2000 = 1.65，小于自动合并阈值 2（tools/figma/snap-rules.json）；但这是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "860-a30": {
+        "$type": "color",
+        "$value": "rgba(94,77,37,0.3)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·860·30%透明",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的带透明度原始色（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14955「金额」）：会员券左侧面额区夜间渐变的第一个色标 #5E4D25 透明度 30%（白天是 #FFF4D9）；即 color.rank-gold.860 的 30% 透明度。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "865": {
+        "$type": "color",
+        "$value": "#5A4C28",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·865",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始棕（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14955「金额」）：会员券左侧面额区夜间渐变的第二个色标（叠 30% 透明度用，见 color.rank-gold.865-a30）。按取值插在 rank-gold.860 (#5E4D25) 与 rank-gold.875 (#4D452D) 之间，与最近的原始色 color.rank-gold.860 (#5E4D25) 色差 ΔE2000 = 1.65，小于自动合并阈值 2（tools/figma/snap-rules.json）；但这是设计稿明确指定的夜间取值，按原值登记为新档位、不复用（自动合并只适用于普查里的浅色近似值，主会话 2026-10-09 裁定）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "865-a30": {
+        "$type": "color",
+        "$value": "rgba(90,76,40,0.3)",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·865·30%透明",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的带透明度原始色（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14955「金额」）：会员券左侧面额区夜间渐变的第二个色标 #5A4C28 透明度 30%（白天是 #FFFAED）；即 color.rank-gold.865 的 30% 透明度。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
+      },
+      "875": {
+        "$type": "color",
+        "$value": "#4D452D",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·875",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始棕（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8408「Rectangle」，色板对比「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D）；提单页夜间稿 6105:6064「Frame 1312321457」金色气泡底同值。按取值插在 rank-gold.865 (#5A4C28) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.rank-gold.865 (#5A4C28) 色差 ΔE2000 = 5.10，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "900": {
         "$type": "color",
@@ -920,6 +1074,17 @@
           }
         },
         "$description": "色板 accentGoldMember.gold3 (#FFE3A0)"
+      },
+      "250": {
+        "$type": "color",
+        "$value": "#F3DB98",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "会员金·250",
+            "provisional": true
+          }
+        },
+        "$description": "暗黑模式 D2 新登记的原始会员金（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8380「Rectangle」，色板对比「会员金-2」#F0CB72 → #F3DB98）；优惠券夜间稿 4755:15008「已过期」印章同值。按取值插在 member-gold.200 (#FFE3A0) 与 member-gold.300 (#F0CB72) 之间，取中间档 250，与最近的原始色 color.member-gold.200 (#FFE3A0) 色差 ΔE2000 = 2.27，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档"
       },
       "300": {
         "$type": "color",

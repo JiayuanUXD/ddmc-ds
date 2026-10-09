@@ -97,7 +97,7 @@ dist/           构建产物（提交进仓库，见下）
 - app 层级的深色只进 `[data-theme]` 块：app 自己有主题切换（文档站的浅色/深色/跟随系统三态写 `<html data-theme>`），不能被系统深色绕过。
   所以系统深色、页面又没写 `data-theme` 时，`--docs-*` 仍是浅色；显式浅色块也只含组件与语义变量（`packages/ui/test/browser/dark-mode-tokens.test.tsx`
   钉住根节点的四种组合与嵌套的各种组合）。
-- 模式文件不改 `:root`：去掉 `color.dark.json` 再构建，`:root` 块、`primitives.css`、`theme.css`、Figma 回写（去掉 `modes`）都逐字节相同
+- 模式文件不改 `:root`：去掉语义与组件层的全部 `*.dark.json` 再构建，`:root` 块、`primitives.css`、`theme.css`、Figma 回写（去掉 `modes`）都逐字节相同
   （`test/dark-mode.test.ts`）。渐变的深色取值沿用浅色那一条的角度。
 - `docs.color.stage`（文档站设备框里组件自己的浅色画布）的深色取值改为引用原始白 `color.white.1000`：语义卡片底有了深色取值，
   原来引用的 `color.bg.card` 会把这块画布一起变深；取值仍是 `#FFFFFF`，文档站深色块逐字节不变。
@@ -145,7 +145,44 @@ dist/           构建产物（提交进仓库，见下）
 
 每条的取值与理由写在源文件说明里，汇总成阶段 6 的两条待确认项：`tokens.darkPalette`（新原始色与按对照表的映射）、`tokens.darkDerived`
 （按规则推出与推不出的清单），用 `pnpm governance check --phase 6` 查看；源文件或取值变了要重跑 `pnpm governance seed --phase 6`。
-组件值目前都直接引用原始色或写字面值，没有一个跟着语义颜色变深——这是 D2 的事。
+组件值的夜间取值见下一节（D2）。
+
+### 组件值的夜间取值（`src/component/<组件>.dark.json`，组件暗黑模式 D2）
+
+195 个颜色类组件值（`color`、`gradient`、`shadow`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）：
+
+- **浅色改引用语义颜色**（19 个）：白天取值与某个语义颜色相同、角色也对得上的（主要/次要/辅助文字、卡片底与页面底、红蓝浅底与描边、
+  警示黄、错误红），浅色取值改成引用这个语义颜色，解析值不变；夜间跟着语义颜色的夜间值走，不另写 `.dark.json`。
+  渐变的色标也可以全部改引用（`icon-grid.block-bg-gradient` 是卡片底 → 页面底，`secondary-template.header-backdrop` 是品牌绿 → 页面底）。
+- **写进 `<组件>.dark.json`**（176 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
+  依据比语义层多一种：
+  - `spec`（16 个）：白天取值在对照表里有，夜间取对照表原值；
+  - `design`（77 个）：照夜间设计稿取——`Figma J8ggVhfJYKHceGctw21hOo 7768:8135`「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，
+    说明写节点（都登记在 `tools/structure/test/fixtures/figma-verified-nodes.json`）；
+  - `rule`（48 个）：按对照表写明的规则推出——彩色不变、按钮填充色不变、所有分割线换 6 号色、标签填充色换 6 号色、
+    「背景图叠加60%的黑色」（背景氛围层与图上遮罩本身不变，由 D3 的背景压暗层统一压暗）、色差小于 2 归到对照表的那一行；
+  - `unresolved`（35 个）：推不出（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。
+- 夜间与白天相同的（夜间不变）照抄浅色写法，说明写「夜间不变」（推不出而暂取浅色的写「暂保留浅色取值」）；构建只记变了的，不进覆盖块。
+  夜间与白天不同的，颜色一律引用设计变量（原始色或语义颜色；引用语义颜色时取它的夜间值），不写死。
+- 白天取值在对照表里有、夜间又没照那一行取的（横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，
+  分割线与标签底按规则取 6 号色），写 `darkSpecOverride`（被偏离的那一行），治理项单独点出。
+- 浅色解析值一条都不变：`test/fixtures/component-colors-light.json` 是 D2 之前的产物里全部颜色类组件值的浅色解析值，逐条比对。
+
+夜间取值变了的组件值（80 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（15 个，
+其中 5 个带透明度）：
+
+| 夜间设计稿 | 原始色 | 说明 |
+|---|---|---|
+| 商详卡片里浅灰块 `#FAFAFC` → `#272727`（7768 色板对比没有，见夜间稿 2835:8345） | `color.neutral.825`、`color.neutral.825-a0` | 新档位，插在 800 与 850 之间；`-a0` 是渐隐终点（透明度 0） |
+| 会员金-2 `#F0CB72` → `#F3DB98` | `color.member-gold.250` | 新档位，插在 200 与 300 之间 |
+| Brown1/Brown4 `#55331D`、`#955931` → `#77553A` | `color.rank-gold.825` | 新档位，插在 800 与 850 之间 |
+| 会员券面额区 `#FFF4D9` → `#FFFAED` → `#5E4D25` 30% → `#5A4C28` 30% | `color.rank-gold.860`、`865` 与各自的 `-a30` | 新档位，插在 850 与 900 之间 |
+| gold (yyy) Opacity 005 `#FFF9E8` → `#4D452D` | `color.rank-gold.875` | 新档位，插在 865 与 900 之间 |
+| 普通券面额区 `#FFEDED` → `#FFF0F0` → `#BA5A5A` 8% → `#E89797` 8% | `color.red.600`、`color.red.350` 与各自的 `-a8` | 新档位 |
+| 优惠券「立即膨胀」按钮 `#FF0D01` → `#FFA439` → `#FF3A27` → `#FFB95F` | `color.red.450`、`color.orange.350` | 新档位 |
+
+`neutral.825` 与 `neutral.800`、`rank-gold.860` 与 `865` 的色差小于 2，与 D1 的四个一样按原值登记、不复用（夜间稿是设计稿明确指定的取值）。
+组件值的夜间取值同样汇总进阶段 6 的两条待确认项：`spec`、`design` 进 `tokens.darkPalette`，`rule`、`unresolved` 进 `tokens.darkDerived`。
 
 ## 使用
 

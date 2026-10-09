@@ -46,32 +46,41 @@
     },
     "red-chip-bg": {
       "$type": "color",
-      "$value": "{color.red.50}",
+      "$value": "{color.status.error-subtle}",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券底色",
           "provisional": true
         }
       },
-      "$description": "促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50"
+      "$description": "促销栏「红色」优惠券描边标签底色（accentRed.opacity5 #FFF5F5），精确对应 color.red.50。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-subtle（解析值相同，#FFF5F5），夜间跟着语义颜色变"
     },
     "red-chip-border": {
       "$type": "color",
-      "$value": "{color.red.200}",
+      "$value": "{color.status.error-border}",
       "$extensions": {
         "com.ddmc": {
           "label": "促销栏·红色券描边",
           "provisional": true
         }
       },
-      "$description": "促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记"
+      "$description": "促销栏「红色」优惠券描边色（accentRed.opacity30 #FFC1C2），精确对应 color.red.200；文字色直接复用语义值 color.price.default（accentRed.primary #FF3133 与 red.500 同值），不单独登记。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.error-border（解析值相同，#FFC1C2），夜间跟着语义颜色变"
     },
     "top-tag-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#ECDEC8", "position": 0 },
-        { "color": "#BD9C72", "position": 0.55 },
-        { "color": "#BD9C72", "position": 1 }
+        {
+          "color": "#ECDEC8",
+          "position": 0
+        },
+        {
+          "color": "#BD9C72",
+          "position": 0.55
+        },
+        {
+          "color": "#BD9C72",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -96,8 +105,14 @@
     "surge-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFEFC8", "position": 0 },
-        { "color": "#FFE19E", "position": 1 }
+        {
+          "color": "#FFEFC8",
+          "position": 0
+        },
+        {
+          "color": "#FFE19E",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {

@@ -1,0 +1,15 @@
+{
+  "toast": {
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.8)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有轻提示；黑色 80% 本身是深色气泡，叠在夜间页面上与页面底对比变弱，要不要换成卡片底等设计负责人定。暂保留浅色取值"
+    }
+  }
+}

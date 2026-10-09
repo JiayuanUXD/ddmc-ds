@@ -203,14 +203,14 @@
     },
     "tile-text-color": {
       "$type": "color",
-      "$value": "#1A1A1A",
+      "$value": "{color.text.primary}",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·瓷片文案颜色",
           "provisional": true
         }
       },
-      "$description": "功能磁贴文案颜色 #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）"
+      "$description": "功能磁贴文案颜色 #1A1A1A（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.primary（解析值相同，#1A1A1A），夜间跟着语义颜色变"
     }
   }
 }

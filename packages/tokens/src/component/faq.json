@@ -13,14 +13,14 @@
     },
     "question-tag-bg": {
       "$type": "color",
-      "$value": "#FFB51C",
+      "$value": "{color.status.warning}",
       "$extensions": {
         "com.ddmc": {
           "label": "常见问题·提问角标底色",
           "provisional": true
         }
       },
-      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）"
+      "$description": "常见问题「问」字角标黄色底色 #FFB51C（Figma AJikPirZmrpaP59L6Gqhnn 25708:143133）。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.warning（解析值相同，#FFB51C），夜间跟着语义颜色变"
     },
     "card-bg": {
       "$type": "color",

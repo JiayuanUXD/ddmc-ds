@@ -1,0 +1,88 @@
+{
+  "quality-traceability": {
+    "card-bg-gradient-1": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.4)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有品控溯源楼层；卡片上叠的白色 40% 在夜间会把底色提亮，要不要保留等设计负责人定。暂保留浅色取值"
+    },
+    "card-bg-gradient-2": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.green.900}",
+          "position": 0.31842
+        },
+        {
+          "color": "{color.green.900}",
+          "position": 1.0168
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有品控溯源楼层。浅绿底 #ECFEF3 → #D9F9E5 暂按对照表绿色浅底一行（#EBF8F0 → #16301F，两个色标与它的色差 2.46、7.69）两个色标都取 #16301F"
+    },
+    "card-border-color": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：夜间稿里没有品控溯源楼层。卡片的白色内描边在白天与卡片底同色，暂取商卡背景的夜间值 #1F1F1F"
+    },
+    "timeline-dot-color": {
+      "$type": "color",
+      "$value": "#21CC46",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：时间轴节点的饱和绿，彩色夜间不变（由整屏 16% 黑蒙层统一压暗）"
+    },
+    "title-gradient-base": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#007B40",
+          "position": 0
+        },
+        {
+          "color": "#00924C",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：标题文字的深绿渐变，色标都是饱和深绿，彩色夜间不变"
+    },
+    "title-gradient-overlay": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.6)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：标题文字用「深绿渐变上叠黑色 60%」做出的深绿字，彩色夜间不变（底下的深绿渐变不变），叠加层夜间不变"
+    }
+  }
+}

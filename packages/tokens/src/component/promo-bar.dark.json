@@ -1,0 +1,125 @@
+{
+  "promo-bar": {
+    "discount-bg": {
+      "$type": "color",
+      "$value": "{color.red.500}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 1017:4635「标签/标题」，商详夜间稿 Dark2 促销栏的「满折」标签）是 #FF3133；成对的白天/夜间稿 3722:5814 → 3722:6269 也是同一标签换成 #FF3133"
+    },
+    "gold-chip-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.875}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8408「Rectangle」，色板对比「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D，与本变量白天取值相同）；提单页夜间稿 6105:6064 的金色气泡底同值。色板对比里另有「新品(cjx)」一组 7768:8574 把 #FFF9E8 给成 #3D362D，商详一组优先"
+    },
+    "gold-chip-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.850}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520。色板对比 7768:8400「gold (yyy)」把 #E3CA9E 给成 #7B5A1F，与对照表不一致，按对照表取，列入报告疑虑"
+    },
+    "gold-chip-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+    },
+    "surge-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFC8",
+          "position": 0
+        },
+        {
+          "color": "#FFE19E",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：商详夜间稿的膨胀券（Figma J8ggVhfJYKHceGctw21hOo 2835:11924「膨胀券」）仍是浅色，没有改；暂保留浅色取值"
+    },
+    "surge-border": {
+      "$type": "color",
+      "$value": "{color.rank-gold.850}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520"
+    },
+    "surge-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#955931 → #955931（彩色夜间不变）"
+    },
+    "top-tag-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#ECDEC8",
+          "position": 0
+        },
+        {
+          "color": "#BD9C72",
+          "position": 0.55
+        },
+        {
+          "color": "#BD9C72",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8159「TOP标签」，商详夜间稿促销栏的 TOP 标签）仍是金色渐变，夜间不变"
+    },
+    "top-tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2835:8159「TOP标签」）TOP 字样仍是浅金白，写在金色渐变上，夜间不变"
+    }
+  }
+}

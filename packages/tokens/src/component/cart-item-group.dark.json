@@ -1,0 +1,15 @@
+{
+  "cart-item-group": {
+    "image-overlay": {
+      "$type": "color",
+      "$value": "#F8F8F8",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      },
+      "$description": "夜间设计稿：商品图在夜间不压暗（Figma J8ggVhfJYKHceGctw21hOo 7768:8360「Rectangle」，色板对比「商品图片蒙层」白天 0% → 夜间 0%），商品图保留白底（提单页夜间稿 6105:5779「提单」里商品图下的「白底」仍是 #FFFFFF）。叠在商品图上的正片叠底色夜间不变"
+    }
+  }
+}

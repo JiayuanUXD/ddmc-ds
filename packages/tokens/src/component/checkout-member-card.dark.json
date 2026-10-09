@@ -1,0 +1,79 @@
+{
+  "checkout-member-card": {
+    "badge-bg": {
+      "$type": "color",
+      "$value": "{color.rank-gold.875}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）。浅金底 #FFF2DB 暂按最接近的金色浅底一行取夜间值：Figma J8ggVhfJYKHceGctw21hOo 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」 的「gold (yyy)」Opacity 005 #FFF9E8 → #4D452D（色差 3.48）"
+    },
+    "badge-text": {
+      "$type": "color",
+      "$value": "#018751",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）；角条文字深绿 #018751 写在金色角条上，暂保留浅色取值"
+    },
+    "bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.green.900}",
+          "position": 0
+        },
+        {
+          "color": "{color.green.900}",
+          "position": 0.502
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：提单页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 825:40687「送货上门全页面」）里绿卡会员卡片 833:14801 仍是浅色，没有夜间稿。暂按对照表绿色浅底一行（#F2FBF5 → #16301F；两个色标 #F9FFFA、#EFFFF1 与它的色差 1.71、4.47，与 #EBF8F0 一行 3.77、2.99）两个色标都取 #16301F"
+    },
+    "muted-text": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：划线价与说明文字是辅助文字，按对照表「辅助文字、图标」一行（#4D4D4D、#808080 → #999999）取辅助文字的夜间值"
+    },
+    "stroke-bottom": {
+      "$type": "color",
+      "$value": "rgba(60,185,99,0.1)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）；浅绿 10% 透明描边暂保留浅色取值"
+    },
+    "stroke-top": {
+      "$type": "color",
+      "$value": "rgba(21,130,55,0.75)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员卡片没有夜间稿（见 checkout-member-card.bg）；深绿 75% 透明描边叠在夜间底上仍可见，暂保留浅色取值"
+    }
+  }
+}

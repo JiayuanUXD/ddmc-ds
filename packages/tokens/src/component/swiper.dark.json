@@ -1,0 +1,27 @@
+{
+  "swiper": {
+    "indicator-active-dot-color": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#FFFFFF → #1F1F1F"
+        }
+      },
+      "$description": "按规则推出：轮播选中点叠在照片上，同 swiper.indicator-dot-color，夜间不变"
+    },
+    "indicator-dot-color": {
+      "$type": "color",
+      "$value": "{color.white.1000-a35}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：轮播指示点叠在照片上（首页头图、商品主图），照片在夜间不压暗（色板对比 7768:8360「商品图片蒙层」夜间 0%），白色半透明点夜间不变"
+    }
+  }
+}

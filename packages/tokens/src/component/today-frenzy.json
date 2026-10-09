@@ -92,14 +92,14 @@
     },
     "module-bg-base": {
       "$type": "color",
-      "$value": "{color.white.1000}",
+      "$value": "{color.bg.card}",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·模块纯白底",
           "provisional": true
         }
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程"
+      "$description": "阶段 2 任务 5：按代理普查补充（同 module-bg-fade 的底层 `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 100%)`——两个色标同色，实际效果等同纯白色，写成渐变是为了与上层渐变用逗号语法叠加在同一个 background 属性里）；规划阶段 4 落地。final-fix A4（评审推翻此前「按原样以渐变类型登记」的决定）：两个色标同色，本质是纯色而不是渐变，改成 $type: color，别名 color.white.1000 保持不变；本组件尚无任何代码引用这个变量，直接改类型不需要走弃用流程。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.bg.card（解析值相同，#FFFFFF），夜间跟着语义颜色变"
     },
     "original-price-text": {
       "$type": "color",
@@ -235,36 +235,36 @@
     },
     "brand-text-color": {
       "$type": "color",
-      "$value": "#808080",
+      "$value": "{color.text.tertiary}",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·品牌文字颜色",
           "provisional": true
         }
       },
-      "$description": "品牌文字颜色 #808080"
+      "$description": "品牌文字颜色 #808080。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.tertiary（解析值相同，#808080），夜间跟着语义颜色变"
     },
     "subtitle-text-color": {
       "$type": "color",
-      "$value": "#808080",
+      "$value": "{color.text.tertiary}",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·副标题文字颜色",
           "provisional": true
         }
       },
-      "$description": "副标题文字颜色 #808080"
+      "$description": "副标题文字颜色 #808080。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.tertiary（解析值相同，#808080），夜间跟着语义颜色变"
     },
     "separator-color": {
       "$type": "color",
-      "$value": "#1A1A1A",
+      "$value": "{color.text.primary}",
       "$extensions": {
         "com.ddmc": {
           "label": "今日疯抢·倒计时冒号颜色",
           "provisional": true
         }
       },
-      "$description": "倒计时冒号颜色 #1A1A1A"
+      "$description": "倒计时冒号颜色 #1A1A1A。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.text.primary（解析值相同，#1A1A1A），夜间跟着语义颜色变"
     }
   }
 }
