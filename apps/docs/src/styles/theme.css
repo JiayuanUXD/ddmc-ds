@@ -23,18 +23,8 @@
   color-scheme: light dark;
 }
 
-/* 预览里的设备容器（DeviceProvider 的手机框）在暗黑模式下自成层叠上下文（组件暗黑模式 D3 评审 Minor 6）：整屏夜间蒙层的层级（z.night-dim）关在设备框里，
- * 不压到设备框外面的东西。只在蒙层显示时（预览深色、跟随系统且系统深色）加：浅色下没有蒙层；加在浅色上会改变渲染（导出页实测提单页「立即支付」按钮
- * 一带的抗锯齿变了），浅色外观要逐像素不变。预览只在 <html> 上写 data-theme（src/preview/preview-theme.ts） */
-:root[data-docs-preview][data-theme='dark'] [data-ddmc-device] {
-  isolation: isolate;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-docs-preview]:not([data-theme]) [data-ddmc-device] {
-    isolation: isolate;
-  }
-}
+/* 预览里的设备容器（DeviceProvider 的手机框）在暗黑模式下自成层叠上下文（组件暗黑模式 D3 评审 Minor 6）：规则在 @ddmc-ds/ui 的 device/dark-only.css
+ * （与蒙层的显示开关同一组主题选择器，所有宿主共用；D5 评审 Minor 4 从这里挪过去）。预览只在 <html> 上写 data-theme，开关跟着它 */
 
 .docs-bg { background-color: var(--docs-color-bg); }
 .docs-bg-surface { background-color: var(--docs-color-surface); }

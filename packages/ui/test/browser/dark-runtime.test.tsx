@@ -120,6 +120,53 @@ describe('只在暗黑模式下显示的图层（ddmc-dark-only）', () => {
   })
 })
 
+// D5 评审 Minor 4（D3 评审 Minor 6）：整屏蒙层的层级（z.night-dim，400）比宿主里大多数东西都高，设备容器不建层叠上下文时会压到设备框外面。
+// 设备容器只在暗黑模式下自成层叠上下文（isolation: isolate）——浅色下没有蒙层，用不着；而且加在浅色上会改变渲染（D5 实测导出提单页「立即支付」按钮一带的
+// 抗锯齿变了）。D5 第一轮在文档站预览、导出查看器各写了一份宿主规则，评审要求挪到这里与蒙层的显示开关同一处、同一组选择器，所有宿主共用，
+// 带 DeviceProvider 的暗色截图基准顺带守住
+describe('设备容器只在暗黑模式下自成层叠上下文（isolation: isolate）', () => {
+  /** 独立 iframe：只加载给定的 CSS，最里层是一个设备容器探针 [data-ddmc-device]#probe（可以自己写 data-theme） */
+  async function deviceFrame(css: string, theme?: Theme, nested: Theme[] = [], device?: Theme): Promise<string> {
+    const iframe = document.createElement('iframe')
+    frames.push(iframe)
+    const loaded = new Promise((resolve) => iframe.addEventListener('load', resolve, { once: true }))
+    const open = nested.map((t) => `<div data-theme="${t}">`).join('')
+    const close = nested.map(() => '</div>').join('')
+    iframe.srcdoc = `<!doctype html><html${theme ? ` data-theme="${theme}"` : ''}><head><style>${css}</style></head><body>${open}<div id="probe" data-ddmc-device${device ? ` data-theme="${device}"` : ''}></div>${close}</body></html>`
+    document.body.append(iframe)
+    await loaded
+    const doc = iframe.contentDocument!
+    return doc.defaultView!.getComputedStyle(doc.getElementById('probe')!).isolation
+  }
+
+  it('开关 --ddmc-dark-isolation 与显示开关是同一组规则（深色、跟随系统、显式浅色）；设备容器取这个开关，没设时是 auto', () => {
+    expect(headsSetting(darkOnlyCss, '--ddmc-dark-isolation')).toEqual(headsSetting(darkOnlyCss, '--ddmc-dark-only-display'))
+    expect(darkOnlyCss.replace(/\s+/g, ' ')).toContain('[data-ddmc-device] { isolation: var(--ddmc-dark-isolation, auto); }')
+  })
+
+  it('系统浅色：不写 auto、写 dark isolate、写 light auto；系统深色：不写 isolate、显式 light auto', async () => {
+    expect(await deviceFrame(darkOnlyCss)).toBe('auto')
+    expect(await deviceFrame(darkOnlyCss, 'dark')).toBe('isolate')
+    expect(await deviceFrame(darkOnlyCss, 'light')).toBe('auto')
+    expect(await deviceFrame(systemDark())).toBe('isolate')
+    expect(await deviceFrame(systemDark(), 'light')).toBe('auto')
+  })
+
+  it('就近的 data-theme 说了算：外层 dark、设备写 light → auto；外层 light、设备写 dark → isolate；外层 dark、设备不写 → isolate', async () => {
+    expect(await deviceFrame(darkOnlyCss, 'dark', [], 'light')).toBe('auto')
+    expect(await deviceFrame(darkOnlyCss, 'light', [], 'dark')).toBe('isolate')
+    expect(await deviceFrame(darkOnlyCss, undefined, ['dark'])).toBe('isolate')
+  })
+
+  it('DeviceProvider：theme="dark" 时设备容器 isolate；theme="light"、不传（测试浏览器是系统浅色）时 auto', async () => {
+    for (const [theme, want] of [['dark', 'isolate'], ['light', 'auto'], [undefined, 'auto']] as const) {
+      const screen = await render(<DeviceProvider theme={theme}><span>内容</span></DeviceProvider>)
+      expect(getComputedStyle(screen.container.querySelector('[data-ddmc-device]')!).isolation, `theme=${theme}`).toBe(want)
+      await screen.unmount()
+    }
+  })
+})
+
 describe('DeviceProvider 的 theme：写到设备容器（页面根节点）的 data-theme', () => {
   it('theme="dark"：设备容器写 data-theme="dark"，里面的语义颜色是夜间值（页面底 #0C0C0C）', async () => {
     const screen = await render(<DeviceProvider theme="dark"><div data-testid="inside" className="bg-page">内容</div></DeviceProvider>)

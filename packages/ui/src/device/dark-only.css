@@ -5,6 +5,10 @@
  *   打开时的取值固定是 block——只用在本来就是块级的切图上；
  * - --ddmc-dark-blend：夜间的混合模式。元素写 mix-blend-mode: var(--ddmc-dark-blend, <浅色的混合模式>)，暗黑模式取 normal、浅色回到后备值
  *   （显式浅色块写 initial，变量失效、取后备值）。用在把商品图白底融进浅色卡片的 darken 上（夜间卡片变深，darken 会把商品图压没）。
+ * 组件暗黑模式 D5 评审（Minor 4，D3 评审 Minor 6）又加了一个：
+ * - --ddmc-dark-isolation：设备容器（DeviceProvider 的手机框，[data-ddmc-device]）只在暗黑模式下自成层叠上下文。整屏夜间蒙层的层级 z.night-dim（400）
+ *   比宿主里大多数东西都高，设备容器不建层叠上下文时会压到设备框外面；浅色下没有蒙层，用不着，而且加在浅色上会改变渲染（D5 实测导出提单页「立即支付」
+ *   按钮一带的抗锯齿变了），所以只在暗黑模式下打开。原来文档站预览、导出查看器各写一份宿主规则，挪到这里所有宿主共用。
  *
  * 开关是一个 CSS 变量 --ddmc-dark-only-display。下面三条规则与 tokens.css 的组件与语义深色块、跟随系统块、显式浅色块用同一组选择器
  * （packages/ui/test/browser/dark-runtime.test.tsx 钉住两边一致）：
@@ -18,6 +22,7 @@
   --ddmc-dark-only-display: block;
   --ddmc-light-only-display: none;
   --ddmc-dark-blend: normal;
+  --ddmc-dark-isolation: isolate;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +30,7 @@
     --ddmc-dark-only-display: block;
     --ddmc-light-only-display: none;
     --ddmc-dark-blend: normal;
+    --ddmc-dark-isolation: isolate;
   }
 }
 
@@ -32,6 +38,7 @@
   --ddmc-dark-only-display: none;
   --ddmc-light-only-display: block;
   --ddmc-dark-blend: initial;
+  --ddmc-dark-isolation: auto;
 }
 
 .ddmc-dark-only {
@@ -40,4 +47,8 @@
 
 .ddmc-light-only {
   display: var(--ddmc-light-only-display, block);
+}
+
+[data-ddmc-device] {
+  isolation: var(--ddmc-dark-isolation, auto);
 }
