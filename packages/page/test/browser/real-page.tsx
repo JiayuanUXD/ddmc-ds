@@ -1,9 +1,10 @@
 // 真实页面渲染助手（接手 T4，计划 Task 4 Interfaces）：真实页面的浏览器测试一律放 packages/page/test/browser/ 并用它
 // （packages/blocks 不能依赖 @ddmc-ds/page，依赖方向只能是 blocks ← page）。
 //
-// renderRealPage(pageId, state?)：读 content/pages/<id>/page.json（过 pageConfigSchema），mock 与资产用 import.meta.glob
+// renderRealPage(pageId, state?, { theme }?)：读 content/pages/<id>/page.json（过 pageConfigSchema），mock 与资产用 import.meta.glob
 // 组出 ContentSource（与文档站预览 apps/docs/src/data/content-source.ts 同样的组法），注册表用 @ddmc-ds/blocks 的全部楼层与骨架，
-// 视口设成参考机型后渲染 PageView。渲染时 PageView 报出任何问题（未知楼层、props 不合法、引用缺失……）都直接抛错——
+// 视口设成参考机型后渲染 PageView。theme（组件暗黑模式 D5）原样交给 PageView，写到页面根节点的 data-theme；不传就不写（跟随系统，测试浏览器是浅色）。
+// 渲染时 PageView 报出任何问题（未知楼层、props 不合法、引用缺失……）都直接抛错——
 // 真实页面必须干干净净地渲染出来，测试才有意义（`pnpm check:pages` 在 node 端守同一件事）。
 import { blocks, templates } from '@ddmc-ds/blocks'
 import { values } from '@ddmc-ds/tokens'
@@ -55,16 +56,24 @@ export function realPageRaw(pageId: string): unknown {
   return raw
 }
 
-export async function renderRealPage(pageId: string, state?: string): Promise<RenderResult> {
-  return renderPageConfig(pageConfigSchema.parse(realPageRaw(pageId)), pageId, state)
+/** 渲染选项（组件暗黑模式 D5） */
+export interface RenderPageOptions {
+  /** 页面主题，原样交给 PageView 的 theme（写到页面根节点的 data-theme）；不传就跟随系统 */
+  theme?: 'light' | 'dark'
+}
+
+export async function renderRealPage(pageId: string, state?: string, options: RenderPageOptions = {}): Promise<RenderResult> {
+  return renderPageConfig(pageConfigSchema.parse(realPageRaw(pageId)), pageId, state, options)
 }
 
 /** 用真实注册表与内容源渲染一份页面配置（接手 T14 修复轮：给只在测试里派生的配置用，例如给页面变量挂一个显示位置）；
  * 视口与「渲染时报问题即抛错」的规则与 renderRealPage 相同 */
-export async function renderPageConfig(config: PageConfig, label: string, state?: string): Promise<RenderResult> {
+export async function renderPageConfig(config: PageConfig, label: string, state?: string, options: RenderPageOptions = {}): Promise<RenderResult> {
   await page.viewport(DEVICE.width, DEVICE.height)
   const issues: Issue[] = []
-  const screen = await render(<PageView config={config} registry={realRegistry} content={realContent} state={state} onIssue={(issue) => issues.push(issue)} />)
+  const screen = await render(
+    <PageView config={config} registry={realRegistry} content={realContent} state={state} theme={options.theme} onIssue={(issue) => issues.push(issue)} />,
+  )
   if (issues.length > 0) {
     throw new Error(`页面 ${label}${state ? `（状态 ${state}）` : ''} 渲染时报出 ${issues.length} 个问题：${issues.map((i) => `${i.code} ${i.path} ${i.message}`).join('；')}`)
   }
