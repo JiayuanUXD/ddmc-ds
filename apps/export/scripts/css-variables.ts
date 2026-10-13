@@ -1,15 +1,22 @@
-// 导出页只内联用到的 CSS 变量（组件暗黑模式 D5，主会话补充说明 .superpowers/sdd/dark-mode/D5-notes.md 裁定 3，来自 D2 评审建议）。
+// 导出页只内联用到的 CSS 变量（组件暗黑模式 D5，主会话补充说明 .superpowers/sdd/dark-mode/D5-notes.md 裁定 3，来自 D2 评审建议；D5 评审 I1 补了按路径解析的变量）。
 //
 // 单文件导出把 @ddmc-ds/ui/styles.css 整份内联进来，其中 tokens.css 有浅色 :root、深色、跟随系统、显式浅色四块，每块都是整套设计变量；暗黑模式
 // 让每页多了几 KB，首页离预算（2253 KB）只剩二十几 KB。这里在构建出单文件 HTML 之后，把没用到的自定义属性声明删掉：
-// - 用到的变量 = 产物里实际出现的：CSS 里自定义属性声明以外的地方（普通属性的取值、@property 等 at 规则的开头）出现的 --名字，JS 里出现的 --名字
-//   （vars 映射里的 var(--x) 字符串、getPropertyValue 读的、行内样式写的），再加上这些变量的声明里引用的变量，一层层找下去；
+// - 用到的变量 = 产物里实际出现的，三种来源：
+//   1. CSS 里自定义属性声明以外的地方（普通属性的取值、@property 等 at 规则的开头）出现的 --名字；
+//   2. JS 里出现的 --名字（vars 映射里的 var(--x) 字符串——vars 里实际被引用到的路径都以这种形式出现、getPropertyValue 读的、行内样式写的）；
+//   3. JS 里出现的设计变量路径（语法与页面配置校验同一个 TOKEN_PATH_SYNTAX），按 resolveTokenVar 同一个换算（cssVarFromPathSegments）得到的变量名
+//      （D5 评审 I1）：组件运行时会按路径拼变量名——packages/ui/src/contract/token-ref.ts 的 resolveTokenVar，Tag 的 tone、gradient 就这样取色
+//      （提单页订单商品、价格明细的标签），路径来自组件源码与页面配置（包括 AI 生成的页面），产物里只有路径字符串、没有 var(--x)；
+//   再加上这些变量的声明里引用的变量，一层层找下去；
 // - 其余的自定义属性声明（每一块里的每一处）删掉，规则本身留着（空规则也不删，不改选择器与层叠顺序）。
-// 只看字面上出现的名字：运行时拼出来的变量名（'--' + name）认不出——组件与查看器的源码里没有这种写法（D5 时 grep 过），JS 里出现过的名字都算用到。
+// 第 3 条按字面认：运行时用别的写法拼出来的变量名（比如 '--' + name）认不出来；以后加这类写法，要么也写成设计变量路径、要么在这里加一种来源，
+// 并在 apps/export/test/export.test.ts 里加守卫（现有的守卫：提单页订单商品与价格明细标签的 tone 用到的变量，模拟 vars 映射被摇树之后仍要留下）。
 // 收益有限：每页的 JS 都带着整份 vars 映射（约 800 个 var(--x) 字符串，包括文档站的 docs.*），按「产物里出现的」收集，几乎每个变量都算用到，
-// 实测每页只删掉 40 个左右没用到的声明（约 1 KB，数字见 D5 报告）。
+// 实测每页只删掉 28–29 个没用到的声明（1,249–1,564 字节，多是 antd-mobile 的 --adm-*）；以后让 vars 能按属性摇树，这里才省得多。
 //
 // 扫描自己写：CSS 是 Tailwind 与 Vite 压缩过的产物，要认得出引号、括号、注释里的分号与花括号（url("data:…;…") 里的分号不能结束声明）。
+import { cssVarFromPathSegments, TOKEN_PATH_SYNTAX } from '@ddmc-ds/tokens/path-utils'
 
 /** 一处自定义属性声明：名字、取值（去掉首尾空白）、在 CSS 里的起止（end 含结尾的分号；声明在规则最后、没有分号时停在右花括号之前） */
 export interface CustomPropertyDeclaration {
@@ -103,10 +110,19 @@ export function customPropertyDeclarations(css: string): CustomPropertyDeclarati
 
 const namesIn = (text: string) => text.match(/--[\w-]+/g) ?? []
 
-/** 用到的变量：几段 CSS 里声明以外出现的名字、JS 里出现的名字，再加上它们的声明里引用的（一层层找下去） */
+/** TOKEN_PATH_SYNTAX 去掉首尾锚点、前后不能再接路径字符：在一段文字里找设计变量路径 */
+const TOKEN_PATH_IN_TEXT = new RegExp(`(?<![\\w.-])${TOKEN_PATH_SYNTAX.source.slice(1, -1)}(?![\\w-])`, 'g')
+
+/** JS 里出现的设计变量路径，按 resolveTokenVar 同一个换算（cssVarFromPathSegments）得到的变量名（去重）。认路径只看语法：
+ * 说明文字里提到的路径、对象属性链也会被认出来，多算的只会多留几个声明，不会删错 */
+export function tokenPathVariables(js: string): string[] {
+  return [...new Set((js.match(TOKEN_PATH_IN_TEXT) ?? []).map((path) => cssVarFromPathSegments(path.split('.'))))]
+}
+
+/** 用到的变量：几段 CSS 里声明以外出现的名字、JS 里出现的名字与设计变量路径换算出的名字，再加上它们的声明里引用的（一层层找下去） */
 function usedCustomProperties(cssList: string[], js: string): Set<string> {
   const valuesByName = new Map<string, string[]>()
-  const roots = new Set(namesIn(js))
+  const roots = new Set([...namesIn(js), ...tokenPathVariables(js)])
   for (const css of cssList) {
     let last = 0
     for (const d of customPropertyDeclarations(css)) {
@@ -147,10 +163,11 @@ export function pruneUnusedCustomProperties(css: string, js: string): { css: str
   return { ...result, removedBytes: Buffer.byteLength(css) - Buffer.byteLength(result.css) }
 }
 
-/** 单文件 HTML 上的结果：原来声明过的、原来就悬空的（var() 引用了却没有声明，带后备值的），删掉的名字与字节数 */
+/** 单文件 HTML 上的结果：原来声明过的、原来就悬空的（var() 引用了却没有声明，带后备值的），JS 里设计变量路径换算出的变量名，删掉的名字与字节数 */
 export interface CssVariableReport {
   declaredBefore: string[]
   danglingBefore: string[]
+  tokenPathVariables: string[]
   removed: string[]
   removedBytes: number
 }
@@ -176,6 +193,7 @@ export function pruneHtmlCustomProperties(html: string): { html: string; report:
     report: {
       declaredBefore: [...declaredBefore].sort(),
       danglingBefore: [...referencedBefore].filter((name) => !declaredBefore.has(name)).sort(),
+      tokenPathVariables: tokenPathVariables(js).sort(),
       removed: [...removed].sort(),
       removedBytes: Buffer.byteLength(html) - Buffer.byteLength(pruned),
     },

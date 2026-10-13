@@ -65,6 +65,15 @@ export function accessorRefPattern(accessor: string, flags = 'g'): RegExp {
 }
 
 /**
+ * 设计变量路径的语法：点号分隔的小写短横线路径，至少两段（如 "color.brand.default"、"promo-bar.discount-bg"、
+ * "dimension.0-5"——数字、或数字-数字这类小数编码的段也合法）。只校验「长得像不像一个设计变量路径」，不查清单。
+ * 原来定义在 `packages/ui/src/contract/token-ref.ts`（页面配置里 tokenKind 字段的语法校验），组件暗黑模式 D5 挪到这里做唯一定义：
+ * 导出页「只内联用到的 CSS 变量」（`apps/export/scripts/css-variables.ts`）也要按同一个语法认出产物 JS 里的设计变量路径——组件运行时
+ * 用 `resolveTokenVar` 把这种路径拼成变量名（Tag 的 tone、gradient），产物里只有路径字符串、没有 var(--x)。
+ */
+export const TOKEN_PATH_SYNTAX = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$/
+
+/**
  * 设计变量路径段数组对应的 CSS 变量名（阶段 2 任务 4 需求 5：字族变量命名统一；阶段 3 任务 8：
  * 从 `scripts/build.ts` 的本地函数 `cssVarFor` 挪到这里做唯一定义，`token-ref.ts` 也要用同一份
  * 算法从已校验的设计变量路径直接算出 CSS 变量名，不查表）。

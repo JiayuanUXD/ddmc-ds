@@ -19,7 +19,7 @@ function fakeResult(id: string, title: string): PageBuildResult {
     breakdown: { totalBytes: 0, jsBytes: 0, cssBytes: 0, imageBytes: 0, imageCount: 0, otherBytes: 0 },
     iconCount: 0,
     buildLogs: [],
-    cssVariables: { declaredBefore: [], danglingBefore: [], removed: [], removedBytes: 0 }, // 组件暗黑模式 D5：PageBuildResult 新增字段，夹具补上（不影响本文件断言）
+    cssVariables: { declaredBefore: [], danglingBefore: [], tokenPathVariables: [], removed: [], removedBytes: 0 }, // 组件暗黑模式 D5：PageBuildResult 新增字段，夹具补上（不影响本文件断言）
   }
 }
 

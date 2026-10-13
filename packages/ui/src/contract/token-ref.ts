@@ -35,7 +35,7 @@
 //   文件，不会被打进任何运行时产物，`ui` 依赖 `tokens` 本来就是合法的依赖方向）；
 //   `packages/page`（`check:pages`）需要时也从同一个入口调用，不在多处各自实现一遍。
 import { coreOf } from './define-contract.js'
-import { cssVarFromPathSegments } from '@ddmc-ds/tokens/path-utils'
+import { cssVarFromPathSegments, TOKEN_PATH_SYNTAX } from '@ddmc-ds/tokens/path-utils'
 import { z } from 'zod'
 import type { ZodType } from 'zod'
 
@@ -45,11 +45,10 @@ export type TokenValueKind = 'color' | 'gradient'
  * 不在那边再重复维护一份同样的映射（阶段 3 修复轮 Track D）。 */
 export const TOKEN_KIND_LABEL: Record<TokenValueKind, string> = { color: '颜色', gradient: '渐变' }
 
-// 点号分隔的小写短横线路径，至少两段（如 "color.brand.default"、"promo-bar.discount-bg"、
-// "dimension.0-5"——数字、或数字-数字这类小数编码的段也合法，见 path-utils.ts 顶部注释）。只校验
-// "长得像不像一个设计变量路径"，不校验这个路径是否真的存在、`$type` 是否匹配——那两项需要清单，
-// 属于 node 端权威校验（见上方模块注释）。
-const TOKEN_PATH_SYNTAX = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$/
+// TOKEN_PATH_SYNTAX：点号分隔的小写短横线路径，至少两段（如 "color.brand.default"、"promo-bar.discount-bg"、
+// "dimension.0-5"）。只校验"长得像不像一个设计变量路径"，不校验这个路径是否真的存在、`$type` 是否匹配——那两项需要清单，
+// 属于 node 端权威校验（见上方模块注释）。定义在 @ddmc-ds/tokens/path-utils（组件暗黑模式 D5 挪过去：导出页剪掉没用到的
+// CSS 变量时要按同一个语法认出产物里的设计变量路径，见 apps/export/scripts/css-variables.ts）。
 
 /**
  * 生成一个「设计变量路径」zod 校验：只做语法检查（见上方 `TOKEN_PATH_SYNTAX`），不查清单。

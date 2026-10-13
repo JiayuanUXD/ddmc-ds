@@ -8,7 +8,8 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { customPropertyDeclarations } from '../scripts/css-variables.js'
+import { cssVarFromPathSegments } from '@ddmc-ds/tokens/path-utils'
+import { customPropertyDeclarations, pruneHtmlCustomProperties, tokenPathVariables } from '../scripts/css-variables.js'
 import { buildPage, noticesFileName, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -81,6 +82,16 @@ function expectPrunedVariables(result: PageBuildResult): void {
   const inJs = new Set(js.match(/--[\w-]+/g) ?? [])
   expect([...inJs].filter((name) => declaredBefore.includes(name) && !declared.has(name)), 'JS 里出现的变量都还声明着').toEqual([])
   expect(removed.filter((name) => declared.has(name)), '删掉的名字不再有声明').toEqual([])
+  // D5 评审 I1：按设计变量路径解析的变量（Tag 的 tone、gradient 经 resolveTokenVar 拼变量名），JS 里只有路径字符串
+  expect(tokenPathVariables(js).filter((name) => declaredBefore.includes(name) && !declared.has(name)), 'JS 里以设计变量路径出现的变量都还声明着').toEqual([])
+}
+
+/** 一个楼层源码里 Tag 的 tone 写的设计变量路径（源码里的字面量），按 resolveTokenVar 同一个换算得到变量名；默认是提单页的订单商品（order-item-corridor） */
+function tagToneVariables(block = 'order-item-corridor'): string[] {
+  const source = readFileSync(join(REPO_ROOT, `packages/blocks/src/${block}/index.tsx`), 'utf8')
+  const tones = [...source.matchAll(/tone=\{\{([^}]*)\}\}/g)].map((m) => m[1]!)
+  const paths = tones.flatMap((tone) => [...tone.matchAll(/'([a-z0-9.-]+)'/g)].map((m) => m[1]!))
+  return [...new Set(paths.map((path) => cssVarFromPathSegments(path.split('.'))))]
 }
 
 async function countMissingIcons(page: Page): Promise<number> {
@@ -499,6 +510,30 @@ describe.each([
     } finally {
       await page.close()
     }
+  })
+
+  // D5 评审 I1 的守卫：组件运行时按设计变量路径拼变量名（resolveTokenVar），提单页订单商品的标签（order-item-corridor 的 Tag tone）就是一例。
+  // 这些变量必须留在导出页里——现在每页 JS 带着整份 vars 映射，设计变量名都以 var(--x) 字面出现，碰巧都不会被删；所以再模拟一次
+  // 「vars 映射被摇树、JS 里的 var(--x) 字符串都不在了」重剪一遍，按路径解析的变量仍要全部留下（只靠路径换算才留得住的，提单页有价格明细标签的描边）
+  it.runIf(id === 'checkout')('按设计变量路径解析的变量（订单商品标签的 tone）都在路径换算的结果里、导出页里有声明；JS 里的 var(--x) 都去掉再剪一遍也全部留下', () => {
+    const html = readFileSync(result.file, 'utf8')
+    const corridor = tagToneVariables()
+    expect(corridor.length, '前提：订单商品的标签写了 tone').toBeGreaterThanOrEqual(5)
+    expect(result.cssVariables.tokenPathVariables, '订单商品标签的路径换算出了变量名').toEqual(expect.arrayContaining(corridor))
+    const declaredNow = new Set(customPropertyDeclarations([...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')).map((d) => d.name))
+    expect(corridor.filter((name) => !declaredNow.has(name)), '导出页里没有声明的').toEqual([])
+    // 模拟 vars 映射被摇树：JS 里的 var(--x) 字符串换成一个不存在的名字，再剪一遍
+    const stripped = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/g, (_m, attrs: string, code: string) => `<script${attrs}>${code.replace(/var\(--[\w-]+\)/g, 'var(--stripped)')}</script>`)
+    const repruned = pruneHtmlCustomProperties(stripped)
+    const byPath = repruned.report.tokenPathVariables.filter((name) => declaredNow.has(name))
+    expect(byPath, '前提：提单页 JS 里有按路径解析、在导出页里声明着的变量').toEqual(expect.arrayContaining(corridor))
+    expect(byPath.filter((name) => repruned.report.removed.includes(name)), '按路径解析的变量被删掉了').toEqual([])
+    // 不经过剪枝自己的路径换算、直接按源码核对：订单商品标签、价格明细标签（它的描边 checkout-price-detail.tag-border 在 CSS 里没有别的引用，
+    // 摇树之后只靠路径换算才留得住）的 tone 用到的变量，重剪之后都还有声明
+    const tagVariables = [...corridor, ...tagToneVariables('checkout-price-detail')]
+    const declaredAfter = new Set(customPropertyDeclarations([...repruned.html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')).map((d) => d.name))
+    expect(tagVariables.filter((name) => !declaredAfter.has(name)), '标签 tone 用到、重剪之后没有声明的').toEqual([])
+    expect(repruned.report.removed.length, '前提：模拟摇树之后确实删得多了（这条守卫不是空转）').toBeGreaterThan(result.cssVariables.removed.length)
   })
 
   it('全页没有缺失图标标记（零个 data-ddmc-icon-missing）', async () => {

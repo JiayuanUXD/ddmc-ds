@@ -3,7 +3,8 @@
 // 与 JS 里出现的 --名字，再加上它们的声明里引用的变量（一层层找下去）；其余的自定义属性声明删掉。
 // 这里用手写的小样例核对扫描与取舍；真实产物上的不变量（不新增悬空引用、JS 里出现的变量都还在）在 export.test.ts。
 import { describe, expect, it } from 'vitest'
-import { customPropertyDeclarations, pruneUnusedCustomProperties } from '../scripts/css-variables.js'
+import { cssVarFromPathSegments, TOKEN_PATH_SYNTAX } from '@ddmc-ds/tokens/path-utils'
+import { customPropertyDeclarations, pruneUnusedCustomProperties, tokenPathVariables } from '../scripts/css-variables.js'
 
 describe('customPropertyDeclarations：找出自定义属性声明', () => {
   it('规则里、嵌套的 @media / @layer / @supports 里的声明都找得到；普通属性不算；@property 的名字不算声明', () => {
@@ -57,5 +58,27 @@ describe('pruneUnusedCustomProperties：删掉没用到的自定义属性声明'
     const result = pruneUnusedCustomProperties(css, '')
     expect(result.css).toBe(css)
     expect(result.removed).toEqual([])
+  })
+})
+
+// D5 评审 I1：组件在运行时按设计变量路径拼变量名（packages/ui/src/contract/token-ref.ts 的 resolveTokenVar：Tag 的 tone、gradient），
+// 路径来自组件源码与页面配置（包括 AI 生成的页面），产物 JS 里只有路径字符串、没有 var(--x)。这些路径换算成变量名后也算用到
+describe('按设计变量路径解析出的变量也算用到（resolveTokenVar）', () => {
+  it('JS 里只以设计变量路径出现的变量（组件源码里的 tone、页面配置 JSON 里转义过的、font.family.*）都留下，别处没有引用也不删', () => {
+    const css = ':root{--color-only-path:#fff;--order-x-tag-border:#000;--font-price:a;--nobody:1px}'
+    const js = 'h(Tag,{tone:{bg:"color.only-path"}});const c=JSON.parse("{\\"border\\":\\"order-x.tag-border\\"}");f(\'font.family.price\')'
+    const result = pruneUnusedCustomProperties(css, js)
+    expect(result.removed).toEqual(['--nobody'])
+  })
+
+  it('tokenPathVariables：JS 里符合设计变量路径语法（TOKEN_PATH_SYNTAX，与页面配置校验同一个）的字符串，按 resolveTokenVar 同一个换算（cssVarFromPathSegments）得到变量名', () => {
+    const js = 'x("color.bg.brand-subtle");y={t:"dimension.0-5"};z="font.family.base";w="Not.A.Path";v="single"'
+    const expected = ['color.bg.brand-subtle', 'dimension.0-5', 'font.family.base'].map((p) => {
+      expect(TOKEN_PATH_SYNTAX.test(p), p).toBe(true)
+      return cssVarFromPathSegments(p.split('.'))
+    })
+    expect(tokenPathVariables(js)).toEqual(expect.arrayContaining(expected))
+    expect(tokenPathVariables(js)).not.toContain('--Not-A-Path')
+    expect(tokenPathVariables(js)).not.toContain('--single')
   })
 })
