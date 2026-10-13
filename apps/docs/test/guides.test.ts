@@ -273,6 +273,53 @@ describe('指南里对深浅色切换的描述与控件一致（F2 评审 M6）'
     for (const word of ['太阳', '月亮', '显示器', '浅色', '深色', '跟随系统']) expect(section, `这一节要提到「${word}」`).toContain(word)
     expect(section, '不再写「可以选浅色、深色或跟随系统」（读起来像文字选项）').not.toContain('可以选浅色')
     expect(section, '没有悬停提示，不能写悬停可见名称').not.toMatch(/悬停|提示/)
-    expect(section, '仍说明只影响文档站本身，组件预览始终是浅色').toContain('组件预览始终是浅色')
+  })
+
+  // 组件暗黑模式 D6：这一节原来写「只影响文档站本身。组件预览始终是浅色，因为组件目前只有浅色」，本条原来断言的就是这句话。
+  // D5 起组件与页面预览跟着外壳的深浅色（apps/docs/src/preview/preview-theme.ts），这句话不再成立，改成断言新的事实，并指向暗黑模式指南
+  it('写明组件与页面预览跟着外壳的深浅色（D5 起），不再说预览始终是浅色；指向暗黑模式指南', () => {
+    expect(section, '「组件预览始终是浅色」已过时').not.toContain('始终是浅色')
+    expect(section, '「组件目前只有浅色」已过时').not.toContain('只有浅色')
+    expect(section).toMatch(/组件.*预览.*跟着/)
+    expect(section, '跟随系统时预览自己跟随系统').toContain('跟随系统')
+    expect(section, '链接到暗黑模式指南').toContain('](/guides/dark-mode)')
+  })
+})
+
+// 组件暗黑模式 D6（docs/superpowers/plans/2026-10-09-dark-mode.md D6「新增指南 docs/guides/dark-mode.md（文档站「指南」可见）」）：
+// 暗黑模式指南进栏目，写到计划与主会话补充说明要求的几件事（怎么开启、跟随系统、嵌套优先级、蒙层与背景图压暗、页面与导出的切换、写新组件的规则、
+// 截图基准、待确认清单在哪里看）；指南里点名的代码写法要真的存在，免得代码改了指南还在说旧写法。
+describe('暗黑模式指南（组件暗黑模式 D6）', () => {
+  const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel), 'utf8')
+
+  it('登记在 GUIDE_ORDER 里，文件是 docs/guides/dark-mode.md，标题是「暗黑模式」', () => {
+    expect(GUIDE_ORDER).toContain('dark-mode')
+    const guide = collectGuides(REPO_ROOT).find((g) => g.slug === 'dark-mode')
+    expect(guide?.file).toBe('docs/guides/dark-mode.md')
+    expect(guide?.title).toBe('暗黑模式')
+  })
+
+  it('小节覆盖计划要求的几件事', () => {
+    const headings = collectGuides(REPO_ROOT).find((g) => g.slug === 'dark-mode')?.headings ?? []
+    for (const heading of ['怎么开启', '嵌套与优先级', '整屏蒙层与背景图压暗', '在哪里切换', '写新组件的规则', '截图基准与缩略图', '待设计负责人确认的事项']) {
+      expect(headings, `缺小节「${heading}」`).toContain(heading)
+    }
+  })
+
+  it('点名的写法与命令都写到了，而且在代码里真的存在', () => {
+    const text = read('docs/guides/dark-mode.md')
+    for (const word of ['data-theme="dark"', 'data-theme="light"', 'prefers-color-scheme', 'NightDim', 'ImageDim', 'withImageDim', 'TintedImg', 'theme', 'pnpm docs:thumbnails', 'pnpm governance list --phase 6']) {
+      expect(text, `指南里要写到 ${word}`).toContain(word)
+    }
+    // 指南说的 API 与代码一致
+    expect(read('packages/ui/src/device/index.ts')).toMatch(/export \{[^}]*\bImageDim\b[^}]*\bNightDim\b[^}]*\bwithImageDim\b[^}]*\} from '\.\/dims\.js'/)
+    expect(read('packages/ui/src/layered-image.tsx')).toMatch(/export function TintedImg\(/)
+    expect(read('packages/page/src/PageView.tsx')).toMatch(/theme\?: 'light' \| 'dark'/)
+    expect(read('package.json')).toContain('"docs:thumbnails"')
+    // tokens.css 的覆盖块确实是指南描述的三种选择器（显式深色、跟随系统、显式浅色）
+    const css = read('packages/tokens/dist/tokens.css')
+    expect(css).toContain('[data-theme="dark"]')
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\)/)
+    expect(css).toContain('[data-theme="light"]')
   })
 })

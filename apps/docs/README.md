@@ -69,6 +69,21 @@
 - 每个页面有自己的浏览器标题（「页面 · 栏目 · 叮咚设计系统」）；按需加载的部分下载失败时，正文显示「加载失败，请刷新页面重试。」，
   外壳照常。
 
+## 暗黑模式
+
+组件暗黑模式（使用方法见指南 `docs/guides/dark-mode.md`，验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`）在文档站里的落点：
+
+- **外壳与预览分开取色**：外壳自己的 `docs.*` 设计变量只认外壳写在根节点上的 `data-theme`，不跟随系统（`tokens.css` 的跟随系统块里没有 `--docs-*`），
+  因为外壳有自己的三态切换。组件与页面预览在 iframe 里，根节点按外壳的选择写 `data-theme`（跟随系统时不写），见上面「外壳」一节与 `src/preview/preview-theme.ts`。
+  外壳正文样式按预览根节点上的 `data-docs-preview` 排除预览（`src/styles/theme.css`），预览的正文颜色取组件的主要文字色。
+- **设备框与舞台**：设备框的画布 `docs.color.preview-canvas` 跟着主题（浅色卡片底白色，深色组件的页面底 #0C0C0C，待设计负责人认可）；舞台
+  `docs.color.preview-stage` 不变（要与下面的代码面板连成一块）；`docs.color.stage` 只给设计变量页的阴影、圆角演示块，两种主题都是白色。
+  设备容器只在暗黑模式下自成层叠上下文（`@ddmc-ds/ui` 的 `dark-only.css`），整屏蒙层不会盖到设备框外面。
+- **取值按主题**：设计变量页与组件页「设计变量」一节写当前主题的取值，夜间不同的括号里写另一个；所有行共用一个观察外壳主题的 MutationObserver（`src/theme/useDocsTheme.ts`）。
+- **缩略图**：总览缩略图深浅各一套（`src/thumbnails/`、`src/thumbnails/dark/`），`pnpm docs:thumbnails` 一起生成，按外壳当前主题只加载一套（见上面「栏目」一节）。
+- **测试**：`test/browser/preview-theme.test.tsx` 核对预览跟着外壳切换、首绘前写好主题（iframe 不闪白底）；系统深色下的「跟随系统」单独一个 Vitest project
+  `system-dark`（Playwright 浏览器上下文就是系统深色，用例在 `test/system-dark/`），不在 "browser" project 的页面上临时切系统配色。
+
 ## 命令
 
 - `pnpm docs:dev`（根目录）/ `pnpm dev`（本目录）：启动开发服务器。开发服务器运行期间新建的页面目录、新增的指南文件要重启才出现。
