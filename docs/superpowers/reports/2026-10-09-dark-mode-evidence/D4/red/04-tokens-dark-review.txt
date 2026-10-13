@@ -1,0 +1,136 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens
+
+ ❯ test/dark-review.test.ts (9 tests | 7 failed) 9ms
+     × tab-bar.bg：浅色引用页面底（与原来的 bg-page 相同），夜间按夜间稿 2102:33437 取卡片底 #1F1F1F 2ms
+     × keyboard.key-bg：浅色引用卡片底（白），夜间按夜间稿 895:38585 整套浅色键盘取固定白（推不出，照实标）；key-text 的说明不再是低对比度 1ms
+     × select-button.gold-unselected-fill：夜间先取色板对比 yellow-opacity02 一行的夜间值 #8A650F 40%（推不出，照实标） 2ms
+     × coupon-card：会员券主色拆成面额文字 member-accent 与「去使用」按钮文字 member-use-text，夜间按优惠券夜间稿取 #FFF4CB、#77553A 1ms
+     × profile-header.subcard-bg：夜间先取对照表最接近的一行（#B3E9C6 → #1F723C）同透明度的绿（推不出，照实标） 2ms
+     × quality-traceability.card-bg-gradient-1：白色 40% 提亮层夜间取全透明（推不出，照实标），卡片底就是对照表绿色浅底的夜间值 1ms
+     × product-summary.spec-avatar-icon-color：规格占位图标浅色 #E6E6E6，夜间按对照表 #E6E6E6 → #2D2D2D 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > tab-bar.bg：浅色引用页面底（与原来的 bg-page 相同），夜间按夜间稿 2102:33437 取卡片底 #1F1F1F
+Error: 没有 tab-bar.bg
+ ❯ leaf test/dark-review.test.ts:11:71
+      9|   let node: unknown = file
+     10|   for (const k of path.split('.')) node = (node as Record<string, unkn…
+     11|   if (!node || typeof node !== 'object' || !('$value' in node)) throw …
+       |                                                                       ^
+     12|   return node as Leaf
+     13| }
+ ❯ test/dark-review.test.ts:40:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > keyboard.key-bg：浅色引用卡片底（白），夜间按夜间稿 895:38585 整套浅色键盘取固定白（推不出，照实标）；key-text 的说明不再是低对比度
+Error: 没有 keyboard.key-bg
+ ❯ leaf test/dark-review.test.ts:11:71
+      9|   let node: unknown = file
+     10|   for (const k of path.split('.')) node = (node as Record<string, unkn…
+     11|   if (!node || typeof node !== 'object' || !('$value' in node)) throw …
+       |                                                                       ^
+     12|   return node as Leaf
+     13| }
+ ❯ test/dark-review.test.ts:50:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > select-button.gold-unselected-fill：夜间先取色板对比 yellow-opacity02 一行的夜间值 #8A650F 40%（推不出，照实标）
+AssertionError: expected '#FFF1BF' to be '{color.yellow.800-a40}' // Object.is equality
+
+Expected: "{color.yellow.800-a40}"
+Received: "#FFF1BF"
+
+ ❯ test/dark-review.test.ts:63:25
+     61|   it('select-button.gold-unselected-fill：夜间先取色板对比 yellow-opacity02 一行的…
+     62|     const dark = leaf(comp('select-button', 'dark'), 'select-button.go…
+     63|     expect(dark.$value).toBe('{color.yellow.800-a40}')
+       |                         ^
+     64|     expect(basis(dark)).toBe('unresolved')
+     65|     expect(dark.$description).toContain('7768:8512')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > coupon-card：会员券主色拆成面额文字 member-accent 与「去使用」按钮文字 member-use-text，夜间按优惠券夜间稿取 #FFF4CB、#77553A
+Error: 没有 coupon-card.member-use-text
+ ❯ leaf test/dark-review.test.ts:11:71
+      9|   let node: unknown = file
+     10|   for (const k of path.split('.')) node = (node as Record<string, unkn…
+     11|   if (!node || typeof node !== 'object' || !('$value' in node)) throw …
+       |                                                                       ^
+     12|   return node as Leaf
+     13| }
+ ❯ test/dark-review.test.ts:70:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > profile-header.subcard-bg：夜间先取对照表最接近的一行（#B3E9C6 → #1F723C）同透明度的绿（推不出，照实标）
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "color": "{color.green.800-a0}",
++     "color": "rgba(254,255,228,0)",
+      "position": 0.82,
+    },
+    {
+-     "color": "{color.green.800-a80}",
++     "color": "rgba(205,255,207,0.8)",
+      "position": 1,
+    },
+  ]
+
+ ❯ test/dark-review.test.ts:88:25
+     86|   it('profile-header.subcard-bg：夜间先取对照表最接近的一行（#B3E9C6 → #1F723C）同透明度的绿…
+     87|     const dark = leaf(comp('profile-header', 'dark'), 'profile-header.…
+     88|     expect(dark.$value).toEqual([
+       |                         ^
+     89|       { color: '{color.green.800-a0}', position: 0.82 },
+     90|       { color: '{color.green.800-a80}', position: 1 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > quality-traceability.card-bg-gradient-1：白色 40% 提亮层夜间取全透明（推不出，照实标），卡片底就是对照表绿色浅底的夜间值
+AssertionError: expected 'rgba(255,255,255,0.4)' to be '{color.neutral.1000-a0}' // Object.is equality
+
+Expected: "{color.neutral.1000-a0}"
+Received: "rgba(255,255,255,0.4)"
+
+ ❯ test/dark-review.test.ts:101:25
+     99|   it('quality-traceability.card-bg-gradient-1：白色 40% 提亮层夜间取全透明（推不出，照实标…
+    100|     const dark = leaf(comp('quality-traceability', 'dark'), 'quality-t…
+    101|     expect(dark.$value).toBe('{color.neutral.1000-a0}')
+       |                         ^
+    102|     expect(basis(dark)).toBe('unresolved')
+    103|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/dark-review.test.ts > D4 组件值：暗色截图里的浅色块、看不清的字与图标 > product-summary.spec-avatar-icon-color：规格占位图标浅色 #E6E6E6，夜间按对照表 #E6E6E6 → #2D2D2D
+Error: 没有 product-summary.spec-avatar-icon-color
+ ❯ leaf test/dark-review.test.ts:11:71
+      9|   let node: unknown = file
+     10|   for (const k of path.split('.')) node = (node as Record<string, unkn…
+     11|   if (!node || typeof node !== 'object' || !('$value' in node)) throw …
+       |                                                                       ^
+     12|   return node as Leaf
+     13| }
+ ❯ test/dark-review.test.ts:106:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 2 passed (9)
+   Start at  10:41:13
+   Duration  115ms (transform 14ms, setup 0ms, import 20ms, tests 9ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/tokens:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/dark-review.test.ts

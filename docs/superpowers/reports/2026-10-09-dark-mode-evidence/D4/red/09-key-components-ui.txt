@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/ui
+
+ ❯ |browser (chromium)| test/browser/dark-review.test.tsx (19 tests | 1 failed) 186ms
+     × 7256:27809 灰色标签的填充夜间换 6 号色 #2D2D2D（夜间筛选标签 7256:27740 同值，白天 #F5F5F5），字 #F9F9F9；浅色仍是 #F5F5F5 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 标签 Tag（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏」夜间帧：7256:27743 商卡营销标签、7256:27740 筛选标签；规则 7256:27809「标签-填充色替换为6号色#2D2D2D」） > 7256:27809 灰色标签的填充夜间换 6 号色 #2D2D2D（夜间筛选标签 7256:27740 同值，白天 #F5F5F5），字 #F9F9F9；浅色仍是 #F5F5F5
+AssertionError: expected 'rgb(12, 12, 12)' to be 'rgb(45, 45, 45)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/---Tag-Figma-J8ggVhfJYKHceGctw21hOo-----------7256-27743--------7256-27740---------7256-27809----------6---2D2D2D---7256-27809------------6-----2D2D2D--------7256-27740--------F5F5F5-----F9F9F9-------F5F5F5-1.png
+
+Expected: "rgb(45, 45, 45)"
+Received: "rgb(12, 12, 12)"
+
+ ❯ test/browser/dark-review.test.tsx:229:41
+    227|   it('7256:27809 灰色标签的填充夜间换 6 号色 #2D2D2D（夜间筛选标签 7256:27740 同值，白天 #F5F5…
+    228|     const dark = await tags('dark')
+    229|     expect(dark.neutral.backgroundColor).toBe(rgb('#2D2D2D'))
+       |                                         ^
+    230|     expect(dark.neutral.color).toBe(rgb('#F9F9F9'))
+    231|     await dark.screen.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  11:08:49
+   Duration  1.88s (transform 0ms, setup 162ms, import 705ms, tests 186ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/ui:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/dark-review.test.tsx

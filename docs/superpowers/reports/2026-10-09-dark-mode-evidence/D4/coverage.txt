@@ -1,0 +1,47 @@
+# pnpm tokens:coverage 重算（D4 之后）
+
+重算后 governance/census/2026-09-26-proxy-5/coverage.json、coverage.md 与提交的版本只差生成时间（下面的 git diff），时间戳改动没有提交。
+
+```
+$ pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts coverage
+覆盖率报告已写入：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/governance/census/2026-09-26-proxy-5/coverage.json、/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/governance/census/2026-09-26-proxy-5/coverage.md
+
+覆盖率计算完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/governance/census/2026-09-26-proxy-5
+  总体覆盖率 99.5%（1810/1819 次）
+  color：100.0%（277/277 次）
+  gradient：85.4%（35/41 次）
+  typography：99.0%（310/313 次）
+  spacing：100.0%（950/950 次）
+  radius：100.0%（179/179 次）
+  stroke：100.0%（50/50 次）
+  shadow：100.0%（5/5 次）
+  opacity：100.0%（4/4 次）
+  blur：100.0%（0/0 次）
+```
+
+```diff
+diff --git a/governance/census/2026-09-26-proxy-5/coverage.json b/governance/census/2026-09-26-proxy-5/coverage.json
+index 26fcbdf1..ed98b29c 100644
+--- a/governance/census/2026-09-26-proxy-5/coverage.json
++++ b/governance/census/2026-09-26-proxy-5/coverage.json
+@@ -1,5 +1,5 @@
+ {
+-  "generatedAt": "2026-10-09T06:38:51.461Z",
++  "generatedAt": "2026-10-13T03:25:37.818Z",
+   "census": "2026-09-26-proxy-5",
+   "total": {
+     "occurrences": 1819,
+diff --git a/governance/census/2026-09-26-proxy-5/coverage.md b/governance/census/2026-09-26-proxy-5/coverage.md
+index 46d68966..c00ed8cb 100644
+--- a/governance/census/2026-09-26-proxy-5/coverage.md
++++ b/governance/census/2026-09-26-proxy-5/coverage.md
+@@ -1,6 +1,6 @@
+-# 设计变量覆盖率报告（2026-10-09）
++# 设计变量覆盖率报告（2026-10-13）
+ 
+-> 生成时间 2026-10-09T09:18:34.547Z｜普查目录 `2026-09-26-proxy-5`｜数据文件 `coverage.json`
++> 生成时间 2026-10-13T03:25:37.818Z｜普查目录 `2026-09-26-proxy-5`｜数据文件 `coverage.json`
+ 
+ 本报告基于**代理普查**（阶段 0 的 Figma REST 普查依赖的个人访问令牌至今未到位）：数据来源为 24 份 Figma 设计上下文导出（`census/proxy/dc/`，2026-09-23 从 Figma 桌面 MCP 取得），加上一批组件与楼层源码的静态扫描结果（扫描结果随普查目录一起提交，计算覆盖率时不再读取任何源码目录）。
+ 
+```

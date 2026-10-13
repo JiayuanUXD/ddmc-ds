@@ -1,0 +1,5 @@
+     × 开关 --ddmc-dark-only-display 的三条规则与 tokens.css 的组件与语义深色块、跟随系统块、显式浅色块是同一组选择器 87ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ '.theme-dark', …(3) ] to deeply equal [ …(3) ]
+  - test/browser/__screenshots__/dark-runtime.test.tsx/-------------ddmc-dark-only-------ddmc-dark-only-display--------tokens-css------------------------------1.png
+      Tests  1 failed | 28 passed (29)

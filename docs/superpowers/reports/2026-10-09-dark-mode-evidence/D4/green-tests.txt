@@ -1,0 +1,94 @@
+# 门禁（D4 最后一次整套跑，提交 cabd17e0 之后的工作树：只多出本报告与证据）
+
+```
+tokens exit 0       Tests  388 passed (388)
+ui exit 0       Tests  2101 passed (2101)
+biz exit 0       Tests  448 passed (448)
+blocks exit 0       Tests  1349 passed (1349)
+page exit 0       Tests  473 passed (473)
+governance exit 0       Tests  118 passed (118)
+token-lint exit 0       Tests  125 passed (125)
+figma-tools exit 0       Tests  346 passed (346)
+structure exit 0       Tests  1374 passed (1374)
+docs exit 0       Tests  1272 passed (1272)
+export exit 0       Tests  81 passed (81)
+typecheck exit 0 12 个包
+lint:tokens exit 0 检查了 540 个文件，没有发现写死的数值。
+governance check --phase 0 exit 1
+governance check --phase 1 exit 1
+governance check --phase 2 exit 1
+governance check --phase 3 exit 1
+governance check --phase 4 exit 0
+governance check --phase 5 exit 0
+governance check --phase 6 exit 1
+
+```
+
+governance check 的退出码 1 是阶段 0–3、6 还有待确认项（与 D3 相同），没有漂移提示，见 governance-check.txt。
+
+## tokens
+```
+ Test Files  10 passed (10)
+      Tests  388 passed (388)
+   Duration  830ms (transform 712ms, setup 0ms, import 1.84s, tests 1.62s, environment 0ms)
+```
+## ui
+```
+ Test Files  52 passed (52)
+      Tests  2101 passed (2101)
+   Duration  35.56s (transform 65.88s, setup 7.44s, import 110.87s, tests 44.01s, environment 2ms)
+```
+## biz
+```
+ Test Files  17 passed (17)
+      Tests  448 passed (448)
+   Duration  11.25s (transform 26.71s, setup 5.25s, import 66.71s, tests 10.10s, environment 0ms)
+```
+## blocks
+```
+ Test Files  23 passed (23)
+      Tests  1349 passed (1349)
+   Duration  21.13s (transform 40.50s, setup 7.44s, import 115.37s, tests 30.42s, environment 0ms)
+```
+## page
+```
+ Test Files  31 passed (31)
+      Tests  473 passed (473)
+   Duration  22.94s (transform 23.50s, setup 4.00s, import 72.83s, tests 34.29s, environment 1ms)
+```
+## governance
+```
+ Test Files  8 passed (8)
+      Tests  118 passed (118)
+   Duration  1.51s (transform 493ms, setup 0ms, import 912ms, tests 1.63s, environment 0ms)
+```
+## token-lint
+```
+ Test Files  6 passed (6)
+      Tests  125 passed (125)
+   Duration  1.25s (transform 246ms, setup 0ms, import 652ms, tests 1.30s, environment 0ms)
+```
+## figma-tools
+```
+ Test Files  24 passed (24)
+      Tests  346 passed (346)
+   Duration  474ms (transform 1.62s, setup 0ms, import 2.74s, tests 590ms, environment 1ms)
+```
+## structure
+```
+ Test Files  7 passed (7)
+      Tests  1374 passed (1374)
+   Duration  975ms (transform 945ms, setup 0ms, import 1.69s, tests 1.24s, environment 0ms)
+```
+## docs
+```
+ Test Files  56 passed (56)
+      Tests  1272 passed (1272)
+   Duration  27.21s (transform 67.83s, setup 54.12s, import 129.76s, tests 228.37s, environment 2ms)
+```
+## export
+```
+ Test Files  7 passed (7)
+      Tests  81 passed (81)
+   Duration  9.18s (transform 1.28s, setup 0ms, import 3.05s, tests 9.83s, environment 0ms)
+```

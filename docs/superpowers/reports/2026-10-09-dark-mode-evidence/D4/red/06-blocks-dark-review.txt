@@ -1,0 +1,213 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/dark-review.test.tsx (9 tests | 9 failed) 828ms
+     × 「我的」页头部（没有夜间稿，按对照表）：设置、通知 #1A1A1A → #F9F9F9，账号图标 #808080 → #999999 155ms
+     × 骑手卡片的在线联系、拨打电话（切图 #1A1A1A，没有夜间稿，按对照表 → #F9F9F9） 90ms
+     × 提单页的右箭头（切图 #808080，按对照表 → #999999）：地址模块 2 个、价格明细里每个带箭头的行 84ms
+     × 灵魂菜谱的难度图标（切图 #1A1A1A，按对照表 → #F9F9F9） 83ms
+     × 商详规格的占位图标（切图 #E6E6E6，按对照表 #E6E6E6 → #2D2D2D） 87ms
+     × 6105:5797 中间的异形连接块夜间是卡片底 #1F1F1F（原切图是白块），6105:5792 选中页签底 #1F1F1F，6105:5791 页签条底 #0C0C0C 80ms
+     × 「我的」页子卡底部的浅绿渐变：夜间是 #1F723C 80%（对照表 #B3E9C6 → #1F723C），不再是浅绿 91ms
+     × 品控溯源卡片：白色 40% 提亮层夜间全透明，卡片底就是 #16301F 75ms
+     × 首页头部示例的深色衬底（代替真实首页的头图）两种模式都是 #1A1A1A：原来借主要文字色，夜间翻成浅色、白字看不见 82ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层 > 「我的」页头部（没有夜间稿，按对照表）：设置、通知 #1A1A1A → #F9F9F9，账号图标 #808080 → #999999
+AssertionError: ProfileHeader 夜间单色图层: expected [] to have a length of 2 but got +0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/-------------------------------------------------------------1A1A1A----F9F9F9-------808080----999999-1.png
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ expectTinted test/browser/dark-review.test.tsx:31:42
+     29|   const expected = count ?? [...dark.container.querySelectorAll('img')…
+     30|   expect(expected).toBeGreaterThan(0)
+     31|   expect(darkTints, `${contract} 夜间单色图层`).toHaveLength(expected)
+       |                                          ^
+     32|   for (const t of darkTints) {
+     33|     expect(getComputedStyle(t).display).toBe('block')
+ ❯ test/browser/dark-review.test.tsx:51:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层 > 骑手卡片的在线联系、拨打电话（切图 #1A1A1A，没有夜间稿，按对照表 → #F9F9F9）
+AssertionError: OrderRiderPanel 夜间单色图层: expected [] to have a length of 2 but got +0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/-----------------------------------------------------1A1A1A---------------F9F9F9--1.png
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ expectTinted test/browser/dark-review.test.tsx:31:42
+     29|   const expected = count ?? [...dark.container.querySelectorAll('img')…
+     30|   expect(expected).toBeGreaterThan(0)
+     31|   expect(darkTints, `${contract} 夜间单色图层`).toHaveLength(expected)
+       |                                          ^
+     32|   for (const t of darkTints) {
+     33|     expect(getComputedStyle(t).display).toBe('block')
+ ❯ test/browser/dark-review.test.tsx:56:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层 > 提单页的右箭头（切图 #808080，按对照表 → #999999）：地址模块 2 个、价格明细里每个带箭头的行
+AssertionError: CheckoutAddressDelivery 夜间单色图层: expected [] to have a length of 2 but got +0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/----------------------------------------------808080---------999999-------2----------------1.png
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ expectTinted test/browser/dark-review.test.tsx:31:42
+     29|   const expected = count ?? [...dark.container.querySelectorAll('img')…
+     30|   expect(expected).toBeGreaterThan(0)
+     31|   expect(darkTints, `${contract} 夜间单色图层`).toHaveLength(expected)
+       |                                          ^
+     32|   for (const t of darkTints) {
+     33|     expect(getComputedStyle(t).display).toBe('block')
+ ❯ test/browser/dark-review.test.tsx:60:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层 > 灵魂菜谱的难度图标（切图 #1A1A1A，按对照表 → #F9F9F9）
+AssertionError: SoulRecipe 夜间单色图层: expected [] to have a length of 1 but got +0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/------------------------------------------------1A1A1A---------F9F9F9--1.png
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ expectTinted test/browser/dark-review.test.tsx:31:42
+     29|   const expected = count ?? [...dark.container.querySelectorAll('img')…
+     30|   expect(expected).toBeGreaterThan(0)
+     31|   expect(darkTints, `${contract} 夜间单色图层`).toHaveLength(expected)
+       |                                          ^
+     32|   for (const t of darkTints) {
+     33|     expect(getComputedStyle(t).display).toBe('block')
+ ❯ test/browser/dark-review.test.tsx:65:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层 > 商详规格的占位图标（切图 #E6E6E6，按对照表 #E6E6E6 → #2D2D2D）
+AssertionError: ProductSummary 夜间单色图层: expected [] to have a length of 2 but got +0
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/------------------------------------------------E6E6E6-------E6E6E6----2D2D2D--1.png
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ expectTinted test/browser/dark-review.test.tsx:31:42
+     29|   const expected = count ?? [...dark.container.querySelectorAll('img')…
+     30|   expect(expected).toBeGreaterThan(0)
+     31|   expect(darkTints, `${contract} 夜间单色图层`).toHaveLength(expected)
+       |                                          ^
+     32|   for (const t of darkTints) {
+     33|     expect(getComputedStyle(t).display).toBe('block')
+ ❯ test/browser/dark-review.test.tsx:69:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 提单页地址模块的页签（Figma J8ggVhfJYKHceGctw21hOo 6105:5791 提单页夜间帧的 tab） > 6105:5797 中间的异形连接块夜间是卡片底 #1F1F1F（原切图是白块），6105:5792 选中页签底 #1F1F1F，6105:5791 页签条底 #0C0C0C
+TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/-----------Figma-J8ggVhfJYKHceGctw21hOo-6105-5791---------tab--6105-5797-----------------1F1F1F---------6105-5792--------1F1F1F-6105-5791-------0C0C0C-1.png
+
+ ❯ test/browser/dark-review.test.tsx:77:11
+     75|     const dark = await renderIn('dark', 'CheckoutAddressDelivery')
+     76|     const connector = tints(dark.container).find((t) => srcHas('tab-co…
+     77|     expect(getComputedStyle(connector).backgroundColor).toBe(rgb('#1F1…
+       |           ^
+     78|     expect(getComputedStyle(connector.previousElementSibling!).display…
+     79|     const tabs = dark.container.querySelector<HTMLElement>('[data-part…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 浅色块：推不出的组件值先取对照表或色板对比里最接近一行的夜间值（照实标推不出） > 「我的」页子卡底部的浅绿渐变：夜间是 #1F723C 80%（对照表 #B3E9C6 → #1F723C），不再是浅绿
+AssertionError: expected 'linear-gradient(rgba(254, 255, 228, 0…' to contain 'rgba(31, 114, 60, 0.8)'
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/------------------------------------------------------------1F723C-80-------B3E9C6----1F723C--------1.png
+
+Expected: "rgba(31, 114, 60, 0.8)"
+Received: "linear-gradient(rgba(254, 255, 228, 0) 82%, rgba(205, 255, 207, 0.8) 100%), none"
+
+ ❯ test/browser/dark-review.test.tsx:91:15
+     89|     const sub = [...dark.container.querySelectorAll<HTMLElement>('div.…
+     90|     const bg = getComputedStyle(sub).backgroundImage
+     91|     expect(bg).toContain('rgba(31, 114, 60, 0.8)')
+       |               ^
+     92|     expect(bg).not.toContain('rgba(205, 255, 207')
+     93|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 浅色块：推不出的组件值先取对照表或色板对比里最接近一行的夜间值（照实标推不出） > 品控溯源卡片：白色 40% 提亮层夜间全透明，卡片底就是 #16301F
+AssertionError: expected 'linear-gradient(90deg, rgba(255, 255,…' not to contain 'rgba(255, 255, 255, 0.4)'
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/--------------------------------------------------40------------------16301F-1.png
+
+Expected: "rgba(255, 255, 255, 0.4)"
+Received: "linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%), linear-gradient(-88.62deg, rgb(22, 48, 31) 31.842%, rgb(22, 48, 31) 101.68%)"
+
+ ❯ test/browser/dark-review.test.tsx:99:55
+     97|     const card = [...dark.container.querySelectorAll<HTMLElement>('*')…
+     98|     expect(card).toBeTruthy()
+     99|     expect(getComputedStyle(card).backgroundImage).not.toContain('rgba…
+       |                                                       ^
+    100|     expect(getComputedStyle(card).backgroundImage.startsWith('linear-g…
+    101|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 示例的白底、深底假设 > 首页头部示例的深色衬底（代替真实首页的头图）两种模式都是 #1A1A1A：原来借主要文字色，夜间翻成浅色、白字看不见
+AssertionError: dark: expected 'rgb(249, 249, 249)' to be 'rgb(26, 26, 26)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/-----------------------------------------1A1A1A-----------------------1.png
+
+Expected: "rgb(26, 26, 26)"
+Received: "rgb(249, 249, 249)"
+
+ ❯ test/browser/dark-review.test.tsx:108:122
+    106|     for (const theme of ['dark', 'light'] as const) {
+    107|       const screen = await renderIn(theme, 'HomeHeader')
+    108|       expect(getComputedStyle(screen.container.querySelector<HTMLEleme…
+       |                                                                                                                          ^
+    109|       await screen.unmount()
+    110|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  10:43:50
+   Duration  2.65s (transform 0ms, setup 141ms, import 962ms, tests 828ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/blocks:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/dark-review.test.tsx

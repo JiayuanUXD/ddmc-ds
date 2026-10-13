@@ -1,0 +1,47 @@
+# 浅色截图基准的严格比对（临时把比较器改成 threshold 0、includeAA true，不提交）
+
+做法与 D3 相同（docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/strict-screenshots.txt）：测试里浅色的 13 处 toMatchScreenshot 临时改成
+{ comparatorName: "pixelmatch", comparatorOptions: { threshold: 0, includeAA: true } }（暗色的 13 处不动），整文件跑 ui、biz、blocks 的浏览器测试，
+看「与基准图不一致的像素数」。跑完把测试文件换回（备份在 scratchpad），失败截图与 .vitest-attachments 删掉。
+
+注意：只跑「示例截图基准」那几组（-t 过滤）时，ui overlays 的 menu、image-viewer 两张会多出 576、764 个像素——是关闭按钮、菜单项带上了
+:focus-visible 描边（过滤掉前面的指针交互用例后，输入模态停在键盘），不是 D4 的改动；整文件跑时这两张逐像素相同（下面是整文件跑的结果）。
+
+## D4 之后（整文件）
+
+### ui（components、overlays、swiper、infinite-scroll 等 13 个文件）
+      Tests  1 failed | 675 passed (676)
+- toast：basic	5374 pixels (ratio 0.02) differ.
+
+### biz
+      Tests  183 passed (183)
+
+### blocks
+      Tests  7 failed | 742 passed (749)
+- soul-recipe：default	806 pixels (ratio 0.01) differ.
+- ingredient-nutrition：default	244 pixels (ratio 0.01) differ.
+- home-icon-grid：default	17764 pixels (ratio 0.56) differ.
+- category-view：default	398 pixels (ratio 0.01) differ.
+- profile-header：default	80 pixels (ratio 0.01) differ.
+- order-item-corridor：default	14961 pixels (ratio 0.37) differ.
+- order-item-corridor：with-tags	11395 pixels (ratio 0.23) differ.
+
+与 D3 记录的「D3 之前」「D3 之后」是同样 8 张、像素数逐张相同；其余 278 张在阈值 0、计入抗锯齿时与基准逐像素相同——D4 碰过的组件里，
+底部导航 6 张、键盘 3 张、单选按钮 7 张、标签、优惠券 4 张、今日疯抢标题与模块、叮咚特色、「我的」页头部之外的楼层（骑手、提单页地址与价格明细、商详摘要）、
+一级页骨架 4 张都在这 278 张里。
+
+## D4 改了源文件、又在这 8 张里的两张：前后实际渲染逐像素比对
+
+「我的」页头部（80 个像素）、灵魂菜谱（806 个像素）在 D4 前后像素数相同，但像素数相同不等于像素相同，所以又做了直接比对：
+把这两个楼层的 index.tsx 临时换回 24b8587b 的版本，同样整文件跑一次，把两次 .vitest-attachments 里的 *-actual-chromium-darwin.png 逐像素比较：
+
+category-view-default        相同
+home-icon-grid-default       相同
+ingredient-nutrition-default 相同
+order-item-corridor-default  相同
+order-item-corridor-with-tags 相同
+profile-header-default       相同
+soul-recipe-default          相同
+
+（换回旧源文件那次，暗色的 profile-header、soul-recipe 两张与 D4 的暗色基准差 30、292 个像素——旧代码夜间看不见切图图标，是预期的。）
+跑完把两个文件换回 D4 的版本。
