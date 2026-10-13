@@ -177,3 +177,45 @@ describe('页面预览跟随站点深浅色', () => {
     expect(getComputedStyle(frame).backgroundColor).toBe('rgb(12, 12, 12)')
   })
 })
+
+// 组件暗黑模式整体评审 I1（.superpowers/sdd/dark-mode/final-review.md）：预览 iframe 在外壳 <html> 上登记的 MutationObserver 原来从不断开。
+// 父文档的节点一直持有这次登记，回调属于 iframe 自己的 JS 环境，于是 iframe 被移除后它的 window、文档、React 树都回收不掉（进 10 个组件页
+// 文档数从 1 涨到 42、堆涨到 136 MB）。改成预览文档 pagehide（iframe 被移除、页面离开）时断开，从往返缓存恢复（pageshow 且 persisted）时重新接上。
+// 测试里没法强制垃圾回收，也看不到登记本身；Chromium 对已脱离的文档也不再执行这个回调，所以「脱离的文档有没有被改写」看不出泄漏
+// （先试过，修之前同样通过）。这里改为直接看预览自己的观察者有没有被断开：在预览 window 的 MutationObserver 原型上盯 disconnect。
+describe('预览离开时断开对外壳的监听（整体评审 I1）', () => {
+  it('预览 iframe 被移除时，预览盯外壳用的观察者被断开（移除会在预览里触发 pagehide）', async () => {
+    const screen = await renderAt('/components/Button')
+    await choose(screen, '深色')
+    const { frame } = await loadedPreview(screen, '组件预览')
+    const win = frame.contentWindow as Window & typeof globalThis
+    const disconnect = vi.spyOn(win.MutationObserver.prototype, 'disconnect')
+    let pagehide = 0
+    win.addEventListener('pagehide', () => pagehide++)
+    await screen.unmount()
+    expect(document.querySelector('iframe'), '前提：预览 iframe 已经移除').toBeNull()
+    expect(pagehide, '前提：移除 iframe 时预览里触发了 pagehide').toBe(1)
+    expect(disconnect, '预览盯外壳的观察者在 pagehide 时断开').toHaveBeenCalledTimes(1)
+  })
+
+  it('pagehide 之后不再跟着外壳变；从往返缓存恢复（pageshow persisted）后重新跟上', async () => {
+    const screen = await renderAt('/components/Button')
+    await choose(screen, '深色')
+    const { frame, doc } = await loadedPreview(screen, '组件预览')
+    const win = frame.contentWindow as Window & typeof globalThis
+    // 对照：没离开时跟着变
+    await choose(screen, '浅色')
+    await expect.poll(() => doc.documentElement.dataset.theme).toBe('light')
+
+    win.dispatchEvent(new win.PageTransitionEvent('pagehide', { persisted: true }))
+    await choose(screen, '深色')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    expect(doc.documentElement.dataset.theme, 'pagehide 之后已断开').toBe('light')
+
+    win.dispatchEvent(new win.PageTransitionEvent('pageshow', { persisted: true }))
+    expect(doc.documentElement.dataset.theme, '恢复时按外壳当前的选择写一次').toBe('dark')
+    await choose(screen, '浅色')
+    await expect.poll(() => doc.documentElement.dataset.theme, { message: '恢复后重新跟着外壳变' }).toBe('light')
+  })
+})

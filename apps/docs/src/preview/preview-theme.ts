@@ -44,9 +44,38 @@ export function applyPreviewTheme(root: HTMLElement, host: HTMLElement | undefin
   else delete root.dataset.theme
 }
 
-/** 写一次，并盯住外壳 <html> 的 data-theme、data-theme-mode：外壳切换时跟着改。返回停止盯的函数 */
+/**
+ * 写一次，并盯住外壳 <html> 的 data-theme、data-theme-mode：外壳切换时跟着改。返回停止盯的函数。
+ *
+ * 观察者登记在外壳（父文档）的节点上、回调属于预览自己的 JS 环境：只要登记还在，父文档就一直引用着预览的整个环境——iframe 被移除后
+ * 它的 window、文档、React 树都回收不掉（组件暗黑模式整体评审 I1：进 10 个组件页文档数从 1 涨到 42、堆涨到 136 MB）。所以预览文档
+ * pagehide（iframe 被移除、页面离开都会触发）时断开；从往返缓存恢复（pageshow 且 persisted）时按外壳当前的属性重写一次并重新盯上。
+ * pagehide/pageshow 的监听登记在预览自己的 window 上，随预览一起回收。
+ */
 export function syncPreviewTheme(win: Window = window): () => void {
   const root = win.document.documentElement
+  let stopObserving = observeHost(win, root)
+  const onPageHide = () => {
+    stopObserving()
+    stopObserving = () => {}
+  }
+  const onPageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted) return
+    stopObserving()
+    stopObserving = observeHost(win, root)
+  }
+  win.addEventListener('pagehide', onPageHide)
+  win.addEventListener('pageshow', onPageShow)
+  return () => {
+    stopObserving()
+    stopObserving = () => {}
+    win.removeEventListener('pagehide', onPageHide)
+    win.removeEventListener('pageshow', onPageShow)
+  }
+}
+
+/** 按外壳当前的属性写一次，有外壳时在它的 <html> 上登记观察者；返回断开的函数 */
+function observeHost(win: Window, root: HTMLElement): () => void {
   const host = hostRootOf(win)
   applyPreviewTheme(root, host)
   if (!host) return () => {}
