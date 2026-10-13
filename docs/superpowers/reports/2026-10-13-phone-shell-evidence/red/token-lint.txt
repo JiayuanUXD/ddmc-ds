@@ -1,0 +1,43 @@
+$ pnpm --filter @ddmc-ds/token-lint exec vitest run test/lint.test.ts
+检出：ef15fb39 + 工作区改动（只有测试，还没有实现）
+开始：2026-10-13 19:58:06
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/tools/token-lint
+
+ ❯ test/lint.test.ts (45 tests | 1 failed) 87ms
+     × 手机外壳的样式表 packages/ui/src/device/device-shell.css 可以引用 app 级别变量；同目录别的文件、ui 包其它文件照常报 TL_APP 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/lint.test.ts > TL_APP：app 级别设计变量只能在 apps/*/src 使用（阶段 2 任务 4 需求 1） > 手机外壳的样式表 packages/ui/src/device/device-shell.css 可以引用 app 级别变量；同目录别的文件、ui 包其它文件照常报 TL_APP
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "packages/ui/src/button/button.css:TL_APP",
+    "packages/ui/src/device/dark-only.css:TL_APP",
++   "packages/ui/src/device/device-shell.css:TL_APP",
+  ]
+
+ ❯ test/lint.test.ts:256:72
+    254|     })
+    255|     const result = await lint(root, cfg)
+    256|     expect(result.violations.map((v) => `${v.file}:${v.rule}`).sort())…
+       |                                                                        ^
+    257|   })
+    258|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 44 passed (45)
+   Start at  19:58:07
+   Duration  401ms (transform 70ms, setup 0ms, import 247ms, tests 87ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/tools/token-lint:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/lint.test.ts
+exit=1

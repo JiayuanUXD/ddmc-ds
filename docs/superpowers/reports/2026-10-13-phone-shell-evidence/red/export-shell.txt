@@ -1,0 +1,123 @@
+$ pnpm --filter @ddmc-ds/export exec vitest run test/export.test.ts -t 手机外壳
+检出：ef15fb39 + 工作区改动（只有测试，还没有实现）
+开始：2026-10-13 19:59:12
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/export
+
+transforming...
+✓ 1424 modules transformed.
+rendering chunks...
+computing gzip size...
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CiHkmKmr.js
+[plugin vite:singlefile] Inlining: style-Bj1V69TT.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-6OntbP/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-6OntbP/index.html               1,154.55 kB │ gzip: 519.82 kB
+
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+✓ built in 357ms
+
+ ❯ |export| test/export.test.ts (60 tests | 4 failed | 56 skipped) 1060ms
+     × 手机外壳：设备容器外面包着外壳（机身、刘海、左侧静音键与两个音量键、右侧电源键），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角的真实像素是机身色） 145ms
+     × 手机外壳：刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池 122ms
+     × 手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），刘海仍居中；切回「390」恢复 128ms
+     × 手机外壳：深浅两主题机身与刘海都是黑色，边缘与侧键的颜色两主题相同（系统深色、选「深色」「浅色」都一样） 128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：设备容器外面包着外壳（机身、刘海、左侧静音键与两个音量键、右侧电源键），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角的真实像素是机身色）
+AssertionError: 查看器里有一个手机外壳: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/export.test.ts:325:50
+    323|       await device.waitFor({ state: 'visible' })
+    324|       const shell = page.locator('[data-ddmc-device-shell]')
+    325|       expect(await shell.count(), '查看器里有一个手机外壳').toBe(1)
+       |                                                  ^
+    326|       expect(await shell.locator('[data-ddmc-device]').count(), '设备容器在…
+    327|       for (const name of ['body', 'screen', 'notch']) expect(await she…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池
+AssertionError: 外壳上有刘海: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/export.test.ts:356:100
+    354|       await page.goto(fileUrl)
+    355|       await page.locator('[data-ddmc-device]').first().waitFor({ state…
+    356|       expect(await page.locator('[data-ddmc-device-shell] [data-part="…
+       |                                                                                                    ^
+    357|       const result = await page.evaluate(() => {
+    358|         const rect = (el: Element) => el.getBoundingClientRect()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），刘海仍居中；切回「390」恢复
+AssertionError: 查看器里有一个手机外壳: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/export.test.ts:390:85
+    388|           return { screen: screen.width, body: rect('body').width, not…
+    389|         })
+    390|       expect(await page.locator('[data-ddmc-device-shell]').count(), '…
+       |                                                                                     ^
+    391|       expect(await measure()).toEqual({ screen: DEVICE.width, body: DE…
+    392|       const narrow = Number.parseFloat(values.viewer.screenWidth375)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：深浅两主题机身与刘海都是黑色，边缘与侧键的颜色两主题相同（系统深色、选「深色」「浅色」都一样）
+AssertionError: 查看器里有一个手机外壳: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ colorsOf test/export.test.ts:410:87
+    408|         await page.locator('[data-ddmc-device]').first().waitFor({ sta…
+    409|         await page.getByLabel('主题').selectOption(choice)
+    410|         expect(await page.locator('[data-ddmc-device-shell]').count(),…
+       |                                                                                       ^
+    411|         return await page.locator('[data-ddmc-device-shell]').evaluate…
+    412|           const style = (name: string) => getComputedStyle(shell.query…
+ ❯ test/export.test.ts:419:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 56 skipped (60)
+   Start at  19:59:12
+   Duration  1.78s (transform 301ms, setup 0ms, import 663ms, tests 1.06s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/export:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/export.test.ts -t '手机外壳'
+exit=1

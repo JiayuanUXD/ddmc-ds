@@ -1,0 +1,933 @@
+$ pnpm --filter @ddmc-ds/tokens exec vitest run test/device-shell.test.ts
+检出：ef15fb39 + 工作区改动（只有测试，还没有实现）
+开始：2026-10-13 19:58:06
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens
+
+ ❯ test/device-shell.test.ts (8 tests | 8 failed) 30ms
+     × 登记在 app 层的 src/app/device-shell.json，路径正好是外壳用到的这些，tier 是 app（不进 Figma 回写、暂定清单与覆盖率） 2ms
+     × 每条：中文标签以「手机外壳·」开头、标暂定，说明写出处（设计负责人 2026-10-13 参考图） 0ms
+     × 尺寸写参考机型规格的依据：说明里写 iPhone 12–14 刘海屏代际（与参考机型 layout.screen 390×844 同一代） 0ms
+     × 颜色引用原始色，不写死：机身是纯黑 color.neutral.1000，机身边缘与侧键是深灰（原始灰阶里的一档） 0ms
+     × 深浅两主题取值相同（机身都是黑色）：没有 device-shell 的深色文件，tokens.json 不带 modes，tokens.css 只在 :root 里声明 11ms
+     × 机身外圆角与屏幕圆角同心：外圆角 = 屏幕圆角 + 黑边 + 机身边缘 4ms
+     × 刘海整块盖住页面自己画的灵动岛（状态栏 status-bar.pill-*，上边距 space.10）：比胶囊宽，下沿不高于胶囊下沿 4ms
+     × 侧键按从上到下的顺序排在机身里：静音键在音量键上面，两个音量键不重叠，都落在机身高度以内 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 登记在 app 层的 src/app/device-shell.json，路径正好是外壳用到的这些，tier 是 app（不进 Figma 回写、暂定清单与覆盖率）
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens/src/app/device-shell.json'
+ ❯ source test/device-shell.test.ts:23:63
+     21| }
+     22|
+     23| const source = (): Record<string, SourceToken> => (JSON.parse(readFile…
+       |                                                               ^
+     24| const manifest = () => loadTokenManifest(join(DIST, 'tokens.json'))
+     25| const shellTokens = (): TokenEntry[] => manifest().tokens.filter((t) =…
+ ❯ test/device-shell.test.ts:58:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 每条：中文标签以「手机外壳·」开头、标暂定，说明写出处（设计负责人 2026-10-13 参考图）
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens/src/app/device-shell.json'
+ ❯ source test/device-shell.test.ts:23:63
+     21| }
+     22|
+     23| const source = (): Record<string, SourceToken> => (JSON.parse(readFile…
+       |                                                               ^
+     24| const manifest = () => loadTokenManifest(join(DIST, 'tokens.json'))
+     25| const shellTokens = (): TokenEntry[] => manifest().tokens.filter((t) =…
+ ❯ test/device-shell.test.ts:65:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 尺寸写参考机型规格的依据：说明里写 iPhone 12–14 刘海屏代际（与参考机型 layout.screen 390×844 同一代）
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens/src/app/device-shell.json'
+ ❯ source test/device-shell.test.ts:23:63
+     21| }
+     22|
+     23| const source = (): Record<string, SourceToken> => (JSON.parse(readFile…
+       |                                                               ^
+     24| const manifest = () => loadTokenManifest(join(DIST, 'tokens.json'))
+     25| const shellTokens = (): TokenEntry[] => manifest().tokens.filter((t) =…
+ ❯ test/device-shell.test.ts:74:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 颜色引用原始色，不写死：机身是纯黑 color.neutral.1000，机身边缘与侧键是深灰（原始灰阶里的一档）
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens/src/app/device-shell.json'
+ ❯ source test/device-shell.test.ts:23:63
+     21| }
+     22|
+     23| const source = (): Record<string, SourceToken> => (JSON.parse(readFile…
+       |                                                               ^
+     24| const manifest = () => loadTokenManifest(join(DIST, 'tokens.json'))
+     25| const shellTokens = (): TokenEntry[] => manifest().tokens.filter((t) =…
+ ❯ test/device-shell.test.ts:81:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 深浅两主题取值相同（机身都是黑色）：没有 device-shell 的深色文件，tokens.json 不带 modes，tokens.css 只在 :root 里声明
+AssertionError: device-shell.bezel-width: expected ':root {\n  --ad-slot-height: 75px;\n …' to contain '--device-shell-bezel-width:'
+
+- Expected
++ Received
+
+- --device-shell-bezel-width:
++ :root {
++   --ad-slot-height: 75px;
++   --add-to-cart-bar-ai-badge-radius: 7px;
++   --add-to-cart-bar-ai-badge-text: 500 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --badge-count-padding-x-large: 5.5px;
++   --badge-count-padding-x-small: 3.5px;
++   --badge-dot-size-large: 8px;
++   --badge-dot-size-small: 6px;
++   --badge-label-text-large: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --badge-label-text-small: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --badge-text-padding-left-large: 3.5px;
++   --badge-text-padding-left-small: 2.5px;
++   --badge-text-padding-right-large: 5.5px;
++   --badge-text-padding-right-small: 4px;
++   --blur-glass: 9.7px;
++   --button-danger-gradient-bg: linear-gradient(90deg, #FF3133 0%, #EC1212 100%);
++   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --cart-button-disabled-fill: #CCCCCC;
++   --cart-button-oos-stroke: #DCDCDC;
++   --cart-button-size-large: 26px;
++   --cart-button-size-medium: 22px;
++   --cart-button-size-small: 18px;
++   --cart-item-group-image-overlay: #F8F8F8;
++   --cart-item-group-image-size: 75px;
++   --cart-settle-bar-button-width: 105px;
++   --category-header-all-button-width: 33px;
++   --category-header-all-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --category-header-bg-gradient: linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%);
++   --category-header-category-row-height: 70px;
++   --category-header-icon-box-height: 45px;
++   --category-header-icon-size: 39px;
++   --category-header-icon-size-selected: 45px;
++   --category-header-item-gap: 4px;
++   --category-header-item-height: 67px;
++   --category-header-item-width: 61px;
++   --category-header-label-height: 16px;
++   --category-header-label-padding-x: 4px;
++   --category-header-label-radius: 30px;
++   --category-header-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --category-header-list-padding-left: 7px;
++   --category-header-list-padding-right: 44px;
++   --category-header-list-padding-top: 3px;
++   --category-view-sidebar-active-shadow: -1px 5px 14px -14px rgba(0,0,0,0.38);
++   --category-view-sidebar-active-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --category-view-sidebar-row-height: 48px;
++   --category-view-sidebar-width: 85px;
++   --category-view-sub-tag-bar-height: 40px;
++   --category-view-sub-tag-height: 22px;
++   --cell-avatar-placeholder-bg: #353535;
++   --checkout-address-delivery-arrow-width: 7px;
++   --checkout-address-delivery-remark-border: #EBEBEB;
++   --checkout-address-delivery-tab-connector-width: 50px;
++   --checkout-address-delivery-tab-shadow: 0px 0px 28px 0px rgba(0,0,0,0.06);
++   --checkout-address-delivery-tip-tag-bg: #FFE9EA;
++   --checkout-address-delivery-tip-text: #333333;
++   --checkout-member-card-badge-bg: #FFF2DB;
++   --checkout-member-card-badge-label: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --checkout-member-card-badge-text: #018751;
++   --checkout-member-card-bg: linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%);
++   --checkout-member-card-logo-width: 38px;
++   --checkout-member-card-muted-text: #889A8E;
++   --checkout-member-card-stroke-bottom: rgba(60,185,99,0.1);
++   --checkout-member-card-stroke-top: rgba(21,130,55,0.75);
++   --checkout-price-detail-arrow-width: 7px;
++   --checkout-price-detail-subtitle-text: #999999;
++   --checkout-price-detail-subtotal-amount: 700 22px/20px DdmcSans, 'PingFang SC', sans-serif;
++   --checkout-price-detail-subtotal-border: #EBEBEB;
++   --checkout-price-detail-tag-border: #CCCCCC;
++   --checkout-price-detail-value-dark: #333333;
++   --color-bg-brand: #00B740;
++   --color-bg-brand-subtle: #F2FBF5;
++   --color-bg-card: #FFFFFF;
++   --color-bg-mask: rgba(0,0,0,0.5);
++   --color-bg-page: #F5F5F5;
++   --color-border-brand: #00B740;
++   --color-border-default: #E6E6E6;
++   --color-border-subtle: #F5F5F5;
++   --color-brand-default: #00B740;
++   --color-brand-pressed: #00992B;
++   --color-brand-subtle: #F2FBF5;
++   --color-icon-brand: #00B740;
++   --color-icon-inverse: #FFFFFF;
++   --color-icon-primary: #1A1A1A;
++   --color-icon-secondary: #4D4D4D;
++   --color-icon-tertiary: #808080;
++   --color-member-default: #218F47;
++   --color-member-gold: #D29F24;
++   --color-member-pressed: #006600;
++   --color-member-subtle: #EFF7F2;
++   --color-member-text: #006600;
++   --color-overlay-image-dim: rgba(0,0,0,0);
++   --color-overlay-mask: rgba(0,0,0,0.5);
++   --color-overlay-night-dim: rgba(0,0,0,0);
++   --color-price-default: #FF3133;
++   --color-price-member: #218F47;
++   --color-status-error: #FF3133;
++   --color-status-error-border: #FFC1C2;
++   --color-status-error-subtle: #FFF5F5;
++   --color-status-info: #009BFF;
++   --color-status-info-border: #B3E1FF;
++   --color-status-info-subtle: #F2FAFF;
++   --color-status-success: #00B740;
++   --color-status-success-border: #B3E9C6;
++   --color-status-success-subtle: #F2FBF5;
++   --color-status-warning: #FFB51C;
++   --color-status-warning-border: #FFD86E;
++   --color-status-warning-subtle: #FFF9E5;
++   --color-text-brand: #00B740;
++   --color-text-disabled: #B3B3B3;
++   --color-text-inverse: #FFFFFF;
++   --color-text-price: #FF3133;
++   --color-text-primary: #1A1A1A;
++   --color-text-secondary: #4D4D4D;
++   --color-text-tertiary: #808080;
++   --coupon-card-amount-width: 102px;
++   --coupon-card-button-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --coupon-card-content-min-height: 71px;
++   --coupon-card-content-padding-right-with-button: 78px;
++   --coupon-card-cta-bg: linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%);
++   --coupon-card-divider: #CCCCCC;
++   --coupon-card-expand-arrow-height: 22px;
++   --coupon-card-expand-arrow-left: 57px;
++   --coupon-card-expand-arrow-width: 17px;
++   --coupon-card-expand-bg: linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%);
++   --coupon-card-expand-height: 26px;
++   --coupon-card-hint-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --coupon-card-member-accent: #955931;
++   --coupon-card-member-bg: linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%);
++   --coupon-card-member-border: rgba(229, 163, 0, 0.2);
++   --coupon-card-member-button-bg: linear-gradient(92.53deg, #FFECBE 0.79%, #F1CE7C 99.18%);
++   --coupon-card-member-divider: #FFE796;
++   --coupon-card-member-use-text: #955931;
++   --coupon-card-panel-min-height: 99px;
++   --coupon-card-regular-bg: linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%);
++   --coupon-card-regular-border: #FFD6D6;
++   --coupon-card-stamp-color: #F0CB72;
++   --coupon-card-stamp-rotation: -18.5;
++   --coupon-card-stamp-size: 40px;
++   --dialog-action-row-height: 56px;
++   --dialog-button-text: 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --dialog-button-text-strong: 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --dialog-description-max-height: 240px;
++   --dialog-description-strong: 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --dialog-width: 320px;
++   --dingdong-features-activity-button-gradient: linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%);
++   --dingdong-features-activity-button-height: 18px;
++   --dingdong-features-activity-button-radius: 10.22px;
++   --dingdong-features-activity-button-shadow: 0px 1px 4px 0px rgba(0,0,0,0.3);
++   --dingdong-features-activity-button-text: 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --dingdong-features-card-gradient: linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%);
++   --dingdong-features-logo-height: 26px;
++   --dingdong-features-logo-width: 175px;
++   --dingdong-features-tile-height: 85px;
++   --dingdong-features-tile-image-radius: 4px;
++   --dingdong-features-tile-image-size: 50px;
++   --dingdong-features-tile-label-text: 700 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif;
++   --dingdong-features-tile-label-width: 60px;
++   --dingdong-features-tile-radius: 9px;
++   --dingdong-features-tile-text-color: #1A1A1A;
++   --dingdong-features-tile-width: 74px;
++   --divider-title-diamond-radius: 0.5px;
++   --divider-title-diamond-size: 4px;
++   --divider-title-diamond-text-gap-left: 7.17px;
++   --divider-title-diamond-text-gap-right: 6.83px;
++   --divider-title-diamond-top: 17px;
++   --divider-title-height: 36px;
++   --divider-title-line-diamond-gap-left: 10.83px;
++   --divider-title-line-diamond-gap-right: 10.17px;
++   --divider-title-line-thickness: 0.5px;
++   --divider-title-line-top: 18.5px;
++   --divider-title-title-text: 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-article-padding-x: 48px;
++   --docs-breakpoint-compact: 640px;
++   --docs-breakpoint-sidebar: 1024px;
++   --docs-breakpoint-toc: 1280px;
++   --docs-code-collapsed-height: 146px;
++   --docs-color-accent: #00B740;
++   --docs-color-accent-subtle: #F2FBF5;
++   --docs-color-bg: #F5F5F5;
++   --docs-color-border: #E6E6E6;
++   --docs-color-code-comment: #4D4D4D;
++   --docs-color-code-constant: #005CC5;
++   --docs-color-code-function: #55331D;
++   --docs-color-code-keyword: #B31D28;
++   --docs-color-code-parameter: #1A1A1A;
++   --docs-color-code-punctuation: #1A1A1A;
++   --docs-color-code-string: #006600;
++   --docs-color-code-string-expression: #006600;
++   --docs-color-drawer: #F5F5F5;
++   --docs-color-fg: #1A1A1A;
++   --docs-color-fg-muted: #4D4D4D;
++   --docs-color-fg-nav: #737373;
++   --docs-color-fg-subtle: #808080;
++   --docs-color-nav-hover: #E6E6E6;
++   --docs-color-nav-selected: #FFFFFF;
++   --docs-color-on-accent: #FFFFFF;
++   --docs-color-overlay: rgba(0,0,0,0.5);
++   --docs-color-preview-canvas: #FFFFFF;
++   --docs-color-preview-stage: #FFFFFF;
++   --docs-color-segmented-selected: #FFFFFF;
++   --docs-color-stage: #FFFFFF;
++   --docs-color-surface: #FFFFFF;
++   --docs-color-surface-muted: #E6E6E6;
++   --docs-component-preview-min-height: 96px;
++   --docs-container-max-width: 1400px;
++   --docs-content-max-width: 912px;
++   --docs-example-preview-padding: 40px;
++   --docs-font-cjk-local-medium: PingFangSC-Medium,PingFang SC Medium,MicrosoftYaHei,Microsoft YaHei,NotoSansCJKsc-Medium,Noto Sans CJK SC Medium,SourceHanSansSC-Medium,Source Han Sans SC Medium;
++   --docs-font-cjk-local-regular: PingFangSC-Regular,PingFang SC Regular,MicrosoftYaHei,Microsoft YaHei,NotoSansCJKsc-Regular,Noto Sans CJK SC Regular,SourceHanSansSC-Regular,Source Han Sans SC Regular;
++   --docs-font-cjk-local-semibold: PingFangSC-Semibold,PingFang SC Semibold,MicrosoftYaHei-Bold,Microsoft YaHei Bold,NotoSansCJKsc-Bold,Noto Sans CJK SC Bold,SourceHanSansSC-Bold,Source Han Sans SC Bold;
++   --docs-font-cjk-size-badge: 9px;
++   --docs-font-cjk-size-body: 14px;
++   --docs-font-cjk-size-brand: 14px;
++   --docs-font-cjk-size-button-sm: 11px;
++   --docs-font-cjk-size-card-title: 14px;
++   --docs-font-cjk-size-h1: 25px;
++   --docs-font-cjk-size-h2: 21px;
++   --docs-font-cjk-size-h3: 18px;
++   --docs-font-cjk-size-label: 12px;
++   --docs-font-cjk-size-nav: 12px;
++   --docs-font-cjk-size-search-input: 16px;
++   --docs-font-cjk-size-table: 12px;
++   --docs-font-cjk-size-table-head: 12px;
++   --docs-font-cjk-size-toc: 11px;
++   --docs-font-cjk-unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
++   --docs-header-row-height: 60px;
++   --docs-overview-card-min-width: 200px;
++   --docs-overview-grid-row-gap: 40px;
++   --docs-overview-thumbnail-density: 3;
++   --docs-overview-thumbnail-height: 198px;
++   --docs-search-dialog-max-height: 545px;
++   --docs-search-dialog-offset-top: 200px;
++   --docs-search-dialog-width: 640px;
++   --docs-search-width: 400px;
++   --docs-segmented-item-height: 26px;
++   --docs-sidebar-width: 220px;
++   --docs-tabs-row-height: 40px;
++   --docs-text-badge: 600 10px/20px ddmc-docs-cjk-badge, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-body: 400 16px/24px ddmc-docs-cjk-body, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-brand: 600 16px/24px ddmc-docs-cjk-brand, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-button-sm: 500 12px/16px ddmc-docs-cjk-button-sm, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-card-title: 500 16px/28px ddmc-docs-cjk-card-title, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-code: 400 13px/18.5714px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
++   --docs-text-h1: 600 28px/42px ddmc-docs-cjk-h1, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-h2: 600 24px/32px ddmc-docs-cjk-h2, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-h3: 600 20px/32px ddmc-docs-cjk-h3, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-label: 500 14px/20px ddmc-docs-cjk-label, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-nav: 400 14px/20px ddmc-docs-cjk-nav, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-search-input: 400 18px/28px ddmc-docs-cjk-search-input, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-table: 400 14px/24px ddmc-docs-cjk-table, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-table-head: 600 14px/24px ddmc-docs-cjk-table-head, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-text-toc: 400 13px/19px ddmc-docs-cjk-toc, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --docs-toc-width: 240px;
++   --docs-top-nav-height: 100px;
++   --docs-viewport-height: 100dvh;
++   --faq-answer-tag-bg: #2EB057;
++   --faq-answer-tag-padding-y: 3.5px;
++   --faq-card-bg: #FAFAFC;
++   --faq-question-tag-bg: #FFB51C;
++   --frenzy-price-tag-badge-gradient: linear-gradient(90deg, #FF8080 0%, #FF3133 100%);
++   --frenzy-price-tag-badge-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --frenzy-price-tag-badge-width: 31px;
++   --gradient-brand: linear-gradient(90deg, #24D64E 0%, #2DBA59 100%);
++   --gradient-member-gold: linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%);
++   --gradient-member-green: linear-gradient(90deg, #128840 0%, #128840 100%);
++   --gradient-member-green-deep: linear-gradient(90deg, #075A57 0%, #071919 100%);
++   --gradient-promo-orange: linear-gradient(90deg, #FF9633 0%, #FF7A00 100%);
++   --gradient-promo-red: linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%);
++   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%);
++   --gradient-promo-yellow: linear-gradient(90deg, #FFC745 0%, #FFB51C 100%);
++   --home-hero-info-spec-chip-text: 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --home-indicator-bar-color: #000000;
++   --home-indicator-bar-color-dark: #FFFFFF;
++   --home-indicator-bar-color-light: #000000;
++   --home-indicator-bar-width: 134px;
++   --icon-grid-badge-bg: #FF3133;
++   --icon-grid-badge-line-height: 10px;
++   --icon-grid-badge-padding-x: 3px;
++   --icon-grid-badge-padding-y: 2.5px;
++   --icon-grid-badge-radius-round: 7.5px;
++   --icon-grid-badge-radius-sharp: 2px;
++   --icon-grid-block-bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);
++   --icon-grid-card-bg: rgba(255,255,255,0.97);
++   --icon-grid-indicator-height: 5px;
++   --icon-grid-indicator-pill-width: 12.5px;
++   --icon-grid-indicator-track-width: 22px;
++   --icon-grid-label-color-small: #333333;
++   --icon-grid-label-color-standard: #4D4D4D;
++   --icon-grid-small-icon-size: 38px;
++   --icon-grid-standard-icon-size: 48px;
++   --ingredient-badge-bg-height: 15px;
++   --ingredient-badge-bg-offset-left: 9.24px;
++   --ingredient-badge-content-padding-left: 19px;
++   --ingredient-badge-height: 18px;
++   --ingredient-badge-shield-height: 17.06px;
++   --ingredient-badge-shield-width: 14.5px;
++   --ingredient-badge-text: 600 12px/13px Roboto, sans-serif;
++   --ingredient-nutrition-card-bg: #FAFAFC;
++   --ingredient-nutrition-first-col-border-width: 0.6px;
++   --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%);
++   --ingredient-nutrition-switcher-active-radius: 14px;
++   --ingredient-nutrition-switcher-bg: #F8F8F9;
++   --ingredient-nutrition-switcher-radius: 13px;
++   --ingredient-nutrition-table-fade-width: 40px;
++   --ingredient-nutrition-table-first-col-padding-right: 11px;
++   --ingredient-nutrition-title-text: 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --keyboard-backdrop-blur: 54px;
++   --keyboard-bg: rgba(209,213,219,0.9);
++   --keyboard-emoji-row-padding-top: 17px;
++   --keyboard-fn-key-wide-width: 85.5px;
++   --keyboard-fn-label-long: 400 16px/16px -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
++   --keyboard-fn-label-long-letter-spacing: -0.32px;
++   --keyboard-fn-label-short: 400 13px/13px -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
++   --keyboard-fn-label-short-letter-spacing: -0.078px;
++   --keyboard-key-bg: #FFFFFF;
++   --keyboard-key-radius: 4.6px;
++   --keyboard-key-secondary-bg: #ADB3BC;
++   --keyboard-key-shadow: 0px 1px 0px rgba(0,0,0,0.3);
++   --keyboard-key-text: #000000;
++   --keyboard-letter-lower: 400 26px/26px -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
++   --keyboard-letter-lower-letter-spacing: 0.364px;
++   --keyboard-letter-upper: 400 22px/22px -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
++   --keyboard-letter-upper-letter-spacing: 0.35px;
++   --layout-safe-area-bottom: 34px;
++   --layout-safe-area-top: 44px;
++   --layout-screen-height: 844px;
++   --layout-screen-width: 390px;
++   --location-bar-address-text: 500 15px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --location-bar-badge-text: #3F292A;
++   --location-bar-site-text: 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --location-bar-station-badge-bg: rgba(255,255,255,0.3);
++   --location-bar-welfare-stamp-text: 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif;
++   --location-bar-welfare-stamp-text-letter-spacing: -0.5px;
++   --member-badge-icon-gap: 0.9px;
++   --member-badge-number-text: 700 9px/8px DdmcSans, 'PingFang SC', sans-serif;
++   --member-badge-number-text-letter-spacing: 0.63px;
++   --member-badge-unit-text: 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --member-badge-unit-text-letter-spacing: 0.56px;
++   --menu-arrow-height: 6px;
++   --menu-arrow-right: 18px;
++   --menu-arrow-width: 14px;
++   --menu-bg: rgba(0, 0, 0, 0.8);
++   --menu-divider: rgba(255, 255, 255, 0.2);
++   --menu-max-width: 315px;
++   --mind-belt-height: 52px;
++   --module-title-frenzy-height: 22px;
++   --module-title-frenzy-width: 60px;
++   --motion-duration-fast: 100ms;
++   --motion-duration-normal: 200ms;
++   --motion-duration-slow: 250ms;
++   --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
++   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
++   --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
++   --nav-bar-height: 42px;
++   --nav-bar-side-width: 125px;
++   --nav-bar-title-large: 600 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --notice-bar-bg-dark: #3C3C3C;
++   --notice-bar-close-icon-inverse: rgba(255,255,255,0.6);
++   --notice-bar-close-icon-muted: #999999;
++   --notice-bar-min-height: 40px;
++   --notice-bar-text: 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --notice-bar-white-button-text: #333333;
++   --notification-bg-default: rgba(255,255,255,0.8);
++   --notification-blur: 4px;
++   --notification-tag-bg: #808080;
++   --notification-tag-bg-important: #FFE9EA;
++   --opacity-disabled: 0.4;
++   --opacity-mask: 0.5;
++   --opacity-pressed: 0.7;
++   --order-action-bar-button-border: #CCCCCC;
++   --order-action-bar-tip-icon: #2EB057;
++   --order-info-rows-divider: #EEEEEE;
++   --order-info-rows-value-text: #333333;
++   --order-item-corridor-image-overlay: #F8F8F8;
++   --order-item-corridor-item-size: 54px;
++   --order-item-corridor-more-shadow: rgba(204, 204, 204, 0.6);
++   --order-item-corridor-more-shadow-blur: 7px;
++   --order-item-corridor-temperature-tag-gradient: linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%);
++   --order-item-fee-row-padding-y: 7.5px;
++   --order-item-image-overlay: rgba(0, 0, 0, 0.03);
++   --order-item-image-size: 75px;
++   --order-item-tip-label-bg: linear-gradient(152.64deg, #FFF4E4 0%, #FCE8DB 100%);
++   --order-reward-entry-icon-size: 27px;
++   --order-rider-panel-avatar-size: 40px;
++   --order-rider-panel-check-dot: #00BF30;
++   --order-rider-panel-check-text: #2FB157;
++   --order-rider-panel-safety-badge-height: 22px;
++   --order-rider-panel-safety-bg: #F2FFF4;
++   --order-rider-panel-safety-divider: #B3E0B6;
++   --order-rider-panel-safety-text: #7DAD85;
++   --order-rider-panel-safety-text-font: 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --price-estimate-border: #FFD6D6;
++   --price-estimate-header-bg: #FFF5F5;
++   --price-text-tag-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --primary-template-hero-height: 290px;
++   --primary-template-hero-mask: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%);
++   --product-card-discount-tag-char-width: 11px;
++   --product-card-discount-tag-left-padding-x: 2.5px;
++   --product-card-frenzy-price-gradient: linear-gradient(221.6deg, #FF6031 15.98%, #FF2E2E 92.52%);
++   --product-card-frenzy-tag-image-height: 11.094px;
++   --product-card-frenzy-tag-image-width: 52.572px;
++   --product-card-frenzy-tag-padding-x: 3.429px;
++   --product-card-frenzy-tag-radius: 3.429px;
++   --product-card-green-card-leaf-height: 8.229px;
++   --product-card-green-card-leaf-width: 11.314px;
++   --product-card-green-cashback-border: #E3CA9E;
++   --product-card-green-cashback-gradient: linear-gradient(-43.36deg, #0C6C4E 0%, #179849 54.73%);
++   --product-card-green-cashback-text: #955931;
++   --product-card-image-badge-gradient-blue: linear-gradient(164deg, #3F72F2 18%, #265BE1 96%);
++   --product-card-image-badge-gradient-green: linear-gradient(105deg, #01784C 2%, #015F42 86%);
++   --product-card-image-badge-mini-text: 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --product-card-image-badge-shadow: 0px 0px 0.5px 0px rgba(39,95,237,0.5);
++   --product-card-image-badge-text: #FF4E15;
++   --product-card-image-badge-text-dark: #333333;
++   --product-card-image-badge-text-style: 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif;
++   --product-card-image-badge-text-style-letter-spacing: -0.13px;
++   --product-card-image-tag-right-gap: 69px;
++   --product-card-light-green-badge-bg: #E6F8EC;
++   --product-card-new-user-content-height: 70px;
++   --product-card-new-user-image-size: 100px;
++   --product-card-order-count-text: #B28E60;
++   --product-card-out-of-stock-dark-bg: #333333;
++   --product-card-out-of-stock-mask: rgba(255,255,255,0.5);
++   --product-card-out-of-stock-overlay-bg: rgba(0,0,0,0.5);
++   --product-card-promo-text-border: rgba(255,49,51,0.3);
++   --product-card-rank-badge-char-text: 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --product-card-rank-banner-bg: rgba(255,199,69,0.1);
++   --product-card-rank-tag-bg: #F6EACE;
++   --product-card-rank-tag-text: #955931;
++   --product-card-rank-top-width: 19.2px;
++   --product-card-single-col-image-size: 90px;
++   --product-card-swimlane-image-size: 112px;
++   --product-card-tag-blue-bg: #F2FAFF;
++   --product-card-tag-blue-border: #B3E1FF;
++   --product-card-tag-blue-text: #33AFFF;
++   --product-card-tag-orange-bg: #FFF8F2;
++   --product-card-tag-orange-border: #FFD7B3;
++   --product-card-tag-orange-text: #FF7A00;
++   --product-card-three-col-min-height: 209px;
++   --product-card-three-col-width: 120px;
++   --product-gallery-fade-height: 50px;
++   --product-gallery-pill-bg: rgba(0,0,0,0.35);
++   --product-gallery-pill-selected-bg: rgba(0,0,0,0.4);
++   --product-gallery-scrim-bottom: rgba(0,41,27,0.4);
++   --product-gallery-scrim-top: rgba(0,41,27,0.6);
++   --product-image-tag-bg-green: #52C41A;
++   --product-image-tag-bg-orange: #FF6B35;
++   --product-image-tag-bg-pink: #FF4D7E;
++   --product-image-tag-bg-yellow: #FFBB33;
++   --product-image-tag-border-gray: #D9D9D9;
++   --product-image-tag-border-red: #FF4D4F;
++   --product-image-tag-text: 500 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --product-image-tag-text-gray: #8C8C8C;
++   --product-image-tag-text-red: #FF4D4F;
++   --product-info-list-header-padding-bottom: 11px;
++   --product-info-list-label-line-height: 18px;
++   --product-info-list-label-width: 90px;
++   --product-info-list-row-padding-bottom-with-border: 8px;
++   --product-info-list-row-padding-y: 9px;
++   --product-info-list-title-line-height: 18px;
++   --product-main-image-dim-gradient-bottom: linear-gradient(176.21deg, rgba(0,41,27,0.6) 13.12%, rgba(0,41,27,0) 33.97%);
++   --product-main-image-dim-gradient-top: linear-gradient(178.04deg, rgba(0,41,27,0) 69.41%, rgba(0,41,27,0.4) 84.12%);
++   --product-summary-attribute-lane-height: 66px;
++   --product-summary-attribute-value-text: #000000;
++   --product-summary-lane-fade-width: 43px;
++   --product-summary-sincerity-card-text: 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --product-summary-spec-avatar-icon-color: #E6E6E6;
++   --product-summary-spec-avatar-size: 29px;
++   --product-summary-spec-pill-height: 33px;
++   --profile-ad-row-icon-box-size: 40px;
++   --profile-ad-row-indicator-track: #E8F9EE;
++   --profile-header-account-icon-size: 13px;
++   --profile-header-action-bg: linear-gradient(93deg, #FFECBE 0%, #F1CE7C 100%);
++   --profile-header-action-color: #55331D;
++   --profile-header-action-icon-opacity: 0.9;
++   --profile-header-action-icon-size: 22px;
++   --profile-header-action-text: 500 12px/17.39px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --profile-header-avatar-size: 48px;
++   --profile-header-bg-glow-fade: rgba(255,255,255,0);
++   --profile-header-bg-glow-green: #E1FCEC;
++   --profile-header-bg-glow-height: 220px;
++   --profile-header-bg-glow-pink: #FFE4E9;
++   --profile-header-bg-glow-width: 300px;
++   --profile-header-bg-height: 290px;
++   --profile-header-bubble-offset: 13px;
++   --profile-header-member-card-height: 180px;
++   --profile-header-notification-badge-offset: 7px;
++   --profile-header-status-color: #FFE3A0;
++   --profile-header-status-text: 500 12px/17.39px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --profile-header-subcard-bg: linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%);
++   --profile-header-subcard-price-unit: 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --profile-header-subcard-product-size: 60px;
++   --profile-header-subcard-tag-bg: #FFF4CB;
++   --profile-header-subcard-tag-color: #955931;
++   --profile-header-subcard-title: 600 14px/20px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --profile-header-subcards-top: 49px;
++   --profile-header-years-number-text: 700 11px/16px DdmcSans, 'PingFang SC', sans-serif;
++   --profile-header-years-unit-text: 700 10px/14px DdmcSans, 'PingFang SC', sans-serif;
++   --profile-order-belt-icon-box-size: 40px;
++   --profile-order-belt-tracking-bg: #FAFAFC;
++   --profile-order-belt-tracking-status-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --profile-service-grid-icon-box-size: 40px;
++   --profile-service-grid-label-width: 71px;
++   --promo-activities-item-text: 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --promo-bar-discount-bg: #FF5F5F;
++   --promo-bar-gold-chip-bg: #FFF9E8;
++   --promo-bar-gold-chip-border: #E3CA9E;
++   --promo-bar-gold-chip-text: #955931;
++   --promo-bar-red-chip-bg: #FFF5F5;
++   --promo-bar-red-chip-border: #FFC1C2;
++   --promo-bar-surge-bg: linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%);
++   --promo-bar-surge-border: #E3CA9E;
++   --promo-bar-surge-text: #955931;
++   --promo-bar-top-tag-bg: linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%);
++   --promo-bar-top-tag-text: #FFF9E8;
++   --quality-traceability-card-bg-gradient-1: rgba(255,255,255,0.4);
++   --quality-traceability-card-bg-gradient-2: linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%);
++   --quality-traceability-card-border-color: #FFFFFF;
++   --quality-traceability-shield-height: 18px;
++   --quality-traceability-shield-width: 15.75px;
++   --quality-traceability-timeline-dot-color: #21CC46;
++   --quality-traceability-timeline-dot-size: 5px;
++   --quality-traceability-timeline-line-height: 0.5px;
++   --quality-traceability-timeline-line-opacity: 0.6;
++   --quality-traceability-title-gradient-base: linear-gradient(90deg, #007B40 0%, #00924C 100%);
++   --quality-traceability-title-gradient-overlay: rgba(0,0,0,0.6);
++   --quality-traceability-title-text: 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --quality-traceability-title-text-letter-spacing: 0.6px;
++   --quantity-control-button-size: 22px;
++   --quantity-control-disabled-fill: #CCCCCC;
++   --quantity-control-width: 69px;
++   --radius-0: 0px;
++   --radius-0-5: 0.5px;
++   --radius-1: 1px;
++   --radius-1-5: 1.5px;
++   --radius-10: 10px;
++   --radius-12: 12px;
++   --radius-14: 14px;
++   --radius-15: 15px;
++   --radius-16: 16px;
++   --radius-18: 18px;
++   --radius-2: 2px;
++   --radius-20: 20px;
++   --radius-24: 24px;
++   --radius-28: 28px;
++   --radius-3: 3px;
++   --radius-30: 30px;
++   --radius-32: 32px;
++   --radius-36: 36px;
++   --radius-4: 4px;
++   --radius-42: 42px;
++   --radius-44: 44px;
++   --radius-5: 5px;
++   --radius-6: 6px;
++   --radius-72: 72px;
++   --radius-8: 8px;
++   --radius-9: 9px;
++   --radius-card: 12px;
++   --radius-full: 9999px;
++   --radius-smoothing: 0.6;
++   --review-area-green-tag-bg: #E8F9EE;
++   --review-area-orange-tag-bg: #FEF2E5;
++   --review-area-orange-tag-text: #BE7022;
++   --review-area-rate-label-text: 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --review-area-rate-value-text: 500 13px/18px DdmcSans, 'PingFang SC', sans-serif;
++   --review-area-review-card-fade-gradient: linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%);
++   --review-area-star-empty-opacity: 0.3;
++   --review-area-star-gap: 4.5px;
++   --search-bar-btn-bg: #2F2D30;
++   --search-bar-btn-height: 28px;
++   --search-bar-btn-radius: 31.2px;
++   --search-bar-btn-width: 52px;
++   --search-bar-divider-bg: #CCCCCC;
++   --search-bar-divider-height: 18px;
++   --search-bar-input-height: 32px;
++   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #F5F5F5 98%);
++   --secondary-template-header-backdrop-height: 196px;
++   --select-button-disabled-fill: #F4F4F5;
++   --select-button-disabled-stroke: #EAEAEB;
++   --select-button-gold-fill: #EFD573;
++   --select-button-gold-unselected-fill: #FFF1BF;
++   --select-button-unselected-stroke: #CCCCCC;
++   --service-bar-delivery-badge-bg: #F2FAFF;
++   --service-bar-delivery-badge-border: #B3E1FF;
++   --service-bar-delivery-badge-text: #33AFFF;
++   --shadow-level-1: 0px 2px 8px 0px rgba(0,0,0,0.08);
++   --shadow-level-2: 0px 6px 24px 0px rgba(0,0,0,0.10);
++   --shadow-level-3: 0px 10px 40px 0px rgba(0,0,0,0.12);
++   --shadow-level-4: 0px 24px 128px 0px rgba(0,0,0,0.14);
++   --sheet-header-height: 54px;
++   --sheet-max-height: 0.85;
++   --size-0: 0px;
++   --size-0-5: 0.5px;
++   --size-0-6: 0.6px;
++   --size-1: 1px;
++   --size-1-5: 1.5px;
++   --size-10: 10px;
++   --size-12: 12px;
++   --size-14: 14px;
++   --size-15: 15px;
++   --size-16: 16px;
++   --size-18: 18px;
++   --size-2: 2px;
++   --size-20: 20px;
++   --size-24: 24px;
++   --size-28: 28px;
++   --size-3: 3px;
++   --size-30: 30px;
++   --size-32: 32px;
++   --size-36: 36px;
++   --size-4: 4px;
++   --size-42: 42px;
++   --size-44: 44px;
++   --size-5: 5px;
++   --size-6: 6px;
++   --size-72: 72px;
++   --size-8: 8px;
++   --size-9: 9px;
++   --size-avatar-md: 44px;
++   --size-icon-12: 12px;
++   --size-icon-16: 16px;
++   --size-icon-24: 24px;
++   --size-icon-32: 32px;
++   --size-thumbnail-md: 36px;
++   --size-touch-min: 44px;
++   --soul-recipe-card-width: 306px;
++   --soul-recipe-chip-bg: #FFDBB4;
++   --soul-recipe-chip-label-text: #763900;
++   --soul-recipe-cover-dim-gradient: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%);
++   --soul-recipe-cover-height: 230px;
++   --soul-recipe-cover-text: 600 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --soul-recipe-cover-text-shadow: 0px 2px 0px 0px #C14500;
++   --soul-recipe-cover-text-top: 98px;
++   --soul-recipe-description-text: #FFF4CB;
++   --soul-recipe-image-border-width: 0.6px;
++   --soul-recipe-image-stroke: #FFEAD3;
++   --soul-recipe-ingredient-bar-gradient: linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%);
++   --soul-recipe-play-icon-size: 28.5px;
++   --soul-recipe-quote-text-shadow: 0px 0px 4px 0px rgba(0,0,0,0.3);
++   --space-0: 0px;
++   --space-0-5: 0.5px;
++   --space-1: 1px;
++   --space-1-5: 1.5px;
++   --space-10: 10px;
++   --space-12: 12px;
++   --space-14: 14px;
++   --space-15: 15px;
++   --space-16: 16px;
++   --space-18: 18px;
++   --space-2: 2px;
++   --space-20: 20px;
++   --space-24: 24px;
++   --space-28: 28px;
++   --space-3: 3px;
++   --space-30: 30px;
++   --space-32: 32px;
++   --space-34: 34px;
++   --space-36: 36px;
++   --space-4: 4px;
++   --space-42: 42px;
++   --space-44: 44px;
++   --space-5: 5px;
++   --space-6: 6px;
++   --space-72: 72px;
++   --space-8: 8px;
++   --space-9: 9px;
++   --space-card-padding: 9px;
++   --space-inline-lg: 12px;
++   --space-inline-md: 9px;
++   --space-inline-sm: 6px;
++   --space-inline-xs: 3px;
++   --space-page-gutter: 9px;
++   --space-stack-lg: 12px;
++   --space-stack-md: 9px;
++   --space-stack-sm: 6px;
++   --space-stack-xs: 3px;
++   --status-bar-height: 59px;
++   --status-bar-pill-bg: #000000;
++   --status-bar-pill-height: 37px;
++   --status-bar-pill-width: 125px;
++   --status-bar-time-text: 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif;
++   --status-bar-time-text-letter-spacing: -0.41px;
++   --stepper-box-bg: #F7F7F7;
++   --stepper-cell-border: #EBEBEB;
++   --stepper-cell-height-small: 23px;
++   --stepper-count-box-height-large: 26px;
++   --stepper-count-box-width-large: 46px;
++   --swiper-indicator-active-dot-color: #FFFFFF;
++   --swiper-indicator-dot-color: rgba(255,255,255,0.35);
++   --swiper-indicator-dot-radius: 9999px;
++   --swiper-indicator-dot-size: 6px;
++   --swiper-indicator-dot-spacing: 6px;
++   --switch-thumb-shadow: 0px 2px 4px 0px rgba(0,0,0,0.08), 0px 4px 24px 0px rgba(0,0,0,0.08);
++   --switch-track-off: #E8E8EA;
++   --switch-width-large: 56px;
++   --switch-width-medium: 48px;
++   --tab-bar-ai-circle-size: 38px;
++   --tab-bar-bg: #F5F5F5;
++   --tabs-padding-x-two-col: 60px;
++   --tabs-vertical-inactive-bg: #F3F3F3;
++   --tabs-vertical-rail-width: 124px;
++   --tabs-vertical-row-height: 48px;
++   --tag-bg-blue-subtle: #F2FAFF;
++   --tag-bg-neutral-subtle: #F5F5F5;
++   --tag-bg-red-subtle: #FFF5F5;
++   --text-area-min-height: 80px;
++   --text-header-10: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-14: 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-16: 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-18: 500 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-20: 500 20px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-24: 500 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-28: 500 28px/34px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-header-32: 500 32px/36px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-10: 400 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-11: 400 11px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-12: 400 12px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-14: 400 14px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-14-loose: 400 14px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-16: 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-18: 400 18px/26px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-20: 400 20px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-paragraph-24: 400 24px/34px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-price-10: 700 10px/12px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-12: 700 12px/14px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-12-medium: 500 12px/14px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-14: 700 14px/16px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-14-tight: 700 14px/14px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-16: 700 16px/18px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-20: 700 20px/20px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-24: 700 24px/28px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-28: 700 28px/36px DdmcSans, 'PingFang SC', sans-serif;
++   --text-price-36: 700 36px/44px DdmcSans, 'PingFang SC', sans-serif;
++   --text-standard-10: 400 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-11: 400 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-12: 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-12-tight: 400 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-14: 400 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-16: 400 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-20: 400 20px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-24: 400 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-standard-9: 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-strike-10: 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --text-strike-12: 400 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --title-tag-color-baby: #FE6999;
++   --title-tag-color-brand-darkred: #EA333E;
++   --title-tag-color-frenzy: #FC5455;
++   --title-tag-color-select: #C9A856;
++   --title-tag-color-trend: #FF8A00;
++   --title-tag-gradient-new: linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%);
++   --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --toast-bg: rgba(0, 0, 0, 0.8);
++   --toast-blur: 2px;
++   --toast-max-width: 240px;
++   --toast-min-width: 104px;
++   --toast-padding: 18px;
++   --toast-radius: 12px;
++   --toast-text: 400 14px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --today-frenzy-brand-text-color: #808080;
++   --today-frenzy-countdown-digit-bg: linear-gradient(90deg, #FF7A7A 6%, #FF3133 100%);
++   --today-frenzy-countdown-digit-height: 15px;
++   --today-frenzy-countdown-digit-radius: 3px;
++   --today-frenzy-countdown-digit-text: 500 11px/12px DdmcSans, 'PingFang SC', sans-serif;
++   --today-frenzy-countdown-digit-width: 17px;
++   --today-frenzy-countdown-separator-text: 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --today-frenzy-flip-btn-height: 16px;
++   --today-frenzy-flip-btn-width: 51px;
++   --today-frenzy-flip-card-image-height: 64px;
++   --today-frenzy-flip-card-image-width: 68px;
++   --today-frenzy-flip-card-width: 80px;
++   --today-frenzy-item-brand-height: 16px;
++   --today-frenzy-item-image-size: 64px;
++   --today-frenzy-item-image-size-with-brand: 52px;
++   --today-frenzy-module-bg-base: #FFFFFF;
++   --today-frenzy-module-bg-fade: linear-gradient(180deg, #FFD8D8 6%, rgba(255,255,255,0) 27%);
++   --today-frenzy-original-price-text: #C0C0C0;
++   --today-frenzy-separator-color: #1A1A1A;
++   --today-frenzy-session-text: 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
++   --today-frenzy-subtitle-text-color: #808080;
++   --viewer-outline-color: #FF2D9E;
++   --viewer-screen-width-375: 375px;
++   --viewer-screen-width-390: 390px;
++   --viewer-toolbar-height: 56px;
++   --z-base: 0;
++   --z-dialog: 250;
++   --z-dropdown: 50;
++   --z-image-viewer: 260;
++   --z-night-dim: 400;
++   --z-overlay: 100;
++   --z-sheet: 200;
++   --z-sticky: 10;
++   --z-toast: 300;
++ }
++
+
+ ❯ test/device-shell.test.ts:95:64
+     93|     const rootBlock = css.slice(0, css.indexOf('\n}\n') + 3)
+     94|     expect(rootBlock.startsWith(':root {')).toBe(true)
+     95|     for (const path of EXPECTED_PATHS) expect(rootBlock, path).toConta…
+       |                                                                ^
+     96|     expect(css.slice(rootBlock.length), ':root 之外的主题块里没有 --device-shel…
+     97|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 机身外圆角与屏幕圆角同心：外圆角 = 屏幕圆角 + 黑边 + 机身边缘
+AssertionError: device-shell.body-radius 要有登记: expected undefined to be defined
+ ❯ px test/device-shell.test.ts:28:33
+     26| const px = (path: string): number => {
+     27|   const token = manifest().tokens.find((t) => t.path === path)
+     28|   expect(token, `${path} 要有登记`).toBeDefined()
+       |                                 ^
+     29|   expect(String(token!.value), `${path} 是像素值`).toMatch(/^\d+(?:\.\d+)?…
+     30|   return Number.parseFloat(String(token!.value))
+ ❯ test/device-shell.test.ts:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 刘海整块盖住页面自己画的灵动岛（状态栏 status-bar.pill-*，上边距 space.10）：比胶囊宽，下沿不高于胶囊下沿
+AssertionError: device-shell.notch-width 要有登记: expected undefined to be defined
+ ❯ px test/device-shell.test.ts:28:33
+     26| const px = (path: string): number => {
+     27|   const token = manifest().tokens.find((t) => t.path === path)
+     28|   expect(token, `${path} 要有登记`).toBeDefined()
+       |                                 ^
+     29|   expect(String(token!.value), `${path} 是像素值`).toMatch(/^\d+(?:\.\d+)?…
+     30|   return Number.parseFloat(String(token!.value))
+ ❯ test/device-shell.test.ts:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 侧键按从上到下的顺序排在机身里：静音键在音量键上面，两个音量键不重叠，都落在机身高度以内
+AssertionError: device-shell.bezel-width 要有登记: expected undefined to be defined
+ ❯ px test/device-shell.test.ts:28:33
+     26| const px = (path: string): number => {
+     27|   const token = manifest().tokens.find((t) => t.path === path)
+     28|   expect(token, `${path} 要有登记`).toBeDefined()
+       |                                 ^
+     29|   expect(String(token!.value), `${path} 是像素值`).toMatch(/^\d+(?:\.\d+)?…
+     30|   return Number.parseFloat(String(token!.value))
+ ❯ test/device-shell.test.ts:109:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  19:58:06
+   Duration  171ms (transform 22ms, setup 0ms, import 62ms, tests 30ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/device-shell.test.ts
+exit=1

@@ -1,0 +1,34 @@
+$ pnpm -r run test
+检出：ef15fb39 + 工作区改动（实现）
+开始：2026-10-13 20:09:59
+Scope: 12 of 13 workspace projects
+packages/tokens test$ vitest run
+packages/tokens test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens
+packages/tokens test:  ❯ test/dark-mode.test.ts (22 tests | 1 failed) 402ms
+packages/tokens test:      × 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色 9ms
+packages/tokens test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+packages/tokens test:  FAIL  test/dark-mode.test.ts > 暗色原始色只给夜间取值用 > 不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色
+packages/tokens test: AssertionError: expected [ Array(1) ] to deeply equal []
+packages/tokens test: - Expected
+packages/tokens test: + Received
+packages/tokens test: - []
+packages/tokens test: + [
+packages/tokens test: +   "app/device-shell.json：color.neutral.800",
+packages/tokens test: + ]
+packages/tokens test:  ❯ test/dark-mode.test.ts:494:23
+packages/tokens test:     492|     }
+packages/tokens test:     493|     walkDir(REAL_SRC)
+packages/tokens test:     494|     expect(offenders).toEqual([])
+packages/tokens test:        |                       ^
+packages/tokens test:     495|   })
+packages/tokens test:     496| })
+packages/tokens test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+packages/tokens test:  Test Files  1 failed | 10 passed (11)
+packages/tokens test:       Tests  1 failed | 396 passed (397)
+packages/tokens test:    Start at  20:10:00
+packages/tokens test:    Duration  783ms (transform 898ms, setup 0ms, import 1.86s, tests 1.71s, environment 0ms)
+packages/tokens test: Failed
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ddmc-ds/tokens@0.1.0 test: `vitest run`
+Exit status 1
+exit=1

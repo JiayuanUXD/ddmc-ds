@@ -1,0 +1,7 @@
+$ pnpm tokens:build
+检出：ef15fb39 + 工作区改动（实现，最终）
+开始：2026-10-13 20:15:44
+$ pnpm --filter @ddmc-ds/tokens run build
+$ tsx scripts/build.ts
+设计变量构建完成：packages/tokens/dist/
+exit=0

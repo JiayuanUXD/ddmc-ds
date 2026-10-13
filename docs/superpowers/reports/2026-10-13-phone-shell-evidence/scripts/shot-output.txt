@@ -1,0 +1,5 @@
+page-detail light {"theme":"light","stage":"rgb(255, 255, 255)","body":"rgb(0, 0, 0)","edge":"rgb(77, 77, 77)","button":"rgb(77, 77, 77)","shell":[438,886],"iframe":[390,844]}
+pages-overview light {"theme":"light","thumbHeights":[493],"scale":0.5182648401826484}
+page-detail dark {"theme":"dark","stage":"rgb(26, 26, 26)","body":"rgb(0, 0, 0)","edge":"rgb(77, 77, 77)","button":"rgb(77, 77, 77)","shell":[438,886],"iframe":[390,844]}
+pages-overview dark {"theme":"dark","thumbHeights":[493],"scale":0.5182648401826484}
+export-viewer {"shell":[438,886],"screen":390}

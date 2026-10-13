@@ -1,0 +1,149 @@
+$ pnpm --filter @ddmc-ds/docs exec vitest run --project browser test/browser/device-shell.test.tsx test/browser/pages-overview.test.tsx test/browser/preview-theme.test.tsx
+检出：ef15fb39 + 工作区改动（只有测试，还没有实现）
+开始：2026-10-13 19:58:25
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/docs
+
+ ❯ |browser (chromium)| test/browser/pages-overview.test.tsx (19 tests | 2 failed) 2519ms
+     × 缩略图高度 = 外壳高度 × 缩放比 + 上下留白与边框，缩放比 = 缩略图内容宽 / 外壳宽，按卡片实际宽度算：窗口宽度变了，跟着重新算 151ms
+     × 进入视口的那一张才挂载，指向默认状态的页面预览入口；iframe 不可聚焦、不可点、对读屏隐藏 187ms
+ ❯ |browser (chromium)| test/browser/device-shell.test.tsx (9 tests | 7 failed) 3872ms
+       × 外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、外面是舞台；机身与刘海是黑色 650ms
+       × 屏幕圆角裁住页面：真实页面画出来以后，屏幕四角的真实像素是机身的黑色，屏幕里面是页面 695ms
+       × 外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、外面是舞台；机身与刘海是黑色 147ms
+       × 屏幕圆角裁住页面：真实页面画出来以后，屏幕四角的真实像素是机身的黑色，屏幕里面是页面 403ms
+     × 刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池（真实页面） 531ms
+     × 每张卡片都有外壳；外壳与页面一起缩放（缩放比相同），外壳整个落在缩略图框以内、不裁切，各卡片一样高 434ms
+     × 深浅两主题缩略图里的机身都是黑色 164ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面详情 /pages/:id：大预览外面是手机外壳 > light 主题 > 外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、外面是舞台；机身与刘海是黑色
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面详情 /pages/:id：大预览外面是手机外壳 > dark 主题 > 外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、外面是舞台；机身与刘海是黑色
+AssertionError: 页面预览外面有手机外壳: expected null not to be null
+
+Failure screenshots:
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages--id------------light-----------iframe-iframe--------390-844-------------------------1.png
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages--id------------dark-----------iframe-iframe--------390-844-------------------------1.png
+
+ ❯ test/browser/device-shell.test.tsx:85:39
+     83|       const frame = locator.element() as HTMLIFrameElement
+     84|       const shell = frame.closest<HTMLElement>('[data-ddmc-device-shel…
+     85|       expect(shell, '页面预览外面有手机外壳').not.toBeNull()
+       |                                       ^
+     86|       for (const name of ['body', 'screen', 'notch']) expect(part(shel…
+     87|       expect([...shell!.querySelectorAll<HTMLElement>('[data-part="but…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面详情 /pages/:id：大预览外面是手机外壳 > light 主题 > 屏幕圆角裁住页面：真实页面画出来以后，屏幕四角的真实像素是机身的黑色，屏幕里面是页面
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面详情 /pages/:id：大预览外面是手机外壳 > dark 主题 > 屏幕圆角裁住页面：真实页面画出来以后，屏幕四角的真实像素是机身的黑色，屏幕里面是页面
+TypeError: Cannot read properties of null (reading 'scrollIntoView')
+
+Failure screenshots:
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages--id------------light-----------------------------------------------1.png
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages--id------------dark-----------------------------------------------1.png
+
+ ❯ test/browser/device-shell.test.tsx:121:14
+    119|         await expect.poll(() => frame.contentDocument?.querySelector('…
+    120|         const shell = frame.closest<HTMLElement>('[data-ddmc-device-sh…
+    121|         shell.scrollIntoView({ block: 'start' })
+       |              ^
+    122|         const pixel = await pixelsOf(shell)
+    123|         const shellBox = rectOf(shell)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面详情 /pages/:id：大预览外面是手机外壳 > 刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池（真实页面）
+TypeError: Cannot read properties of null (reading 'querySelector')
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages--id----------------------------------------------1.png
+
+ ❯ part test/browser/device-shell.test.tsx:47:54
+     45|
+     46| const choose = (screen: Screen, label: '浅色' | '深色') => screen.getByRol…
+     47| const part = (root: ParentNode, name: string) => root.querySelector<HT…
+       |                                                      ^
+     48| const rectOf = (element: Element) => element.getBoundingClientRect()
+     49| const intersects = (a: DOMRect, b: DOMRect) => a.left < b.right && b.l…
+ ❯ test/browser/device-shell.test.tsx:151:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面总览 /pages：卡片缩略图外面是同比例缩放的手机外壳 > 每张卡片都有外壳；外壳与页面一起缩放（缩放比相同），外壳整个落在缩略图框以内、不裁切，各卡片一样高
+AssertionError: /pages/cart: expected null not to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages----------------------------------------------------------------------1.png
+
+ ❯ test/browser/device-shell.test.tsx:170:132
+    168|     const all = cards()
+    169|     expect(all.length).toBe(allPageNav.length)
+    170|     for (const card of all) expect(card.querySelector('.docs-page-thum…
+       |                                                                                                                                    ^
+    171|
+    172|     const first = all[0]!
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 页面总览 /pages：卡片缩略图外面是同比例缩放的手机外壳 > 深浅两主题缩略图里的机身都是黑色
+TypeError: Cannot read properties of null (reading 'querySelector')
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/------pages-------------------------------------1.png
+
+ ❯ part test/browser/device-shell.test.tsx:47:54
+     45|
+     46| const choose = (screen: Screen, label: '浅色' | '深色') => screen.getByRol…
+     47| const part = (root: ParentNode, name: string) => root.querySelector<HT…
+       |                                                      ^
+     48| const rectOf = (element: Element) => element.getBoundingClientRect()
+     49| const intersects = (a: DOMRect, b: DOMRect) => a.left < b.right && b.l…
+ ❯ body test/browser/device-shell.test.tsx:201:23
+ ❯ test/browser/device-shell.test.tsx:203:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/pages-overview.test.tsx > 页面总览：缩略图的缩放 > 缩略图高度 = 外壳高度 × 缩放比 + 上下留白与边框，缩放比 = 缩略图内容宽 / 外壳宽，按卡片实际宽度算：窗口宽度变了，跟着重新算
+AssertionError: 缩略图里有手机外壳: expected null not to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/pages-overview.test.tsx/----------------------------------------------------------------------------------1.png
+
+ ❯ test/browser/pages-overview.test.tsx:258:35
+    256|     const thumb = thumbOf(overviewCards()[0]!)
+    257|     const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-…
+    258|     expect(shell, '缩略图里有手机外壳').not.toBeNull()
+       |                                   ^
+    259|     const screenWidth = parseFloat(getComputedStyle(document.documentE…
+    260|     expect(shell!.offsetWidth, '前提：外壳比屏幕宽（量到的是缩放前的外壳）').toBeGreaterTha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |browser (chromium)| test/browser/pages-overview.test.tsx > 页面总览：缩略图 iframe > 进入视口的那一张才挂载，指向默认状态的页面预览入口；iframe 不可聚焦、不可点、对读屏隐藏
+TypeError: Cannot read properties of null (reading 'querySelector')
+
+Failure screenshot:
+  - test/browser/__screenshots__/pages-overview.test.tsx/---------iframe---------------------------iframe----------------1.png
+
+ ❯ test/browser/pages-overview.test.tsx:361:29
+    359|     const thumb = thumbOf(cards[0]!)
+    360|     const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-…
+    361|     const screenRect = shell.querySelector('[data-part="screen"]')!.ge…
+       |                             ^
+    362|     const frameRect = frame.getBoundingClientRect()
+    363|     expect(frameRect.left).toBeCloseTo(screenRect.left, 0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  9 failed | 29 passed (38)
+   Start at  19:58:26
+   Duration  8.42s (transform 0ms, setup 507ms, import 1.84s, tests 12.31s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/docs:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/device-shell.test.tsx test/browser/pages-overview.test.tsx test/browser/preview-theme.test.tsx
+exit=1
