@@ -1,0 +1,42 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| test/browser/zz-mutation.test.tsx > M：cart 一块楼层写成浅色
+AssertionError: cart：CartItemGroup 写成浅色: expected [ …(10) ] to deeply equal []
+[31m+ Received[39m
+[31m+ [[39m
+[31m+   "(39, 158) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(117, 158) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(195, 158) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(273, 158) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(351, 158) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(39, 264) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(117, 264) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(195, 264) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(273, 264) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+   "(351, 264) #D6D6D6 div.bg-card.rounded-card.flex.flex-col",[39m
+[31m+ ][39m
+ FAIL  |browser (chromium)| test/browser/zz-mutation.test.tsx > M：order-detail 一块楼层写成浅色
+AssertionError: order-detail：OrderItem 写成浅色: expected [ …(8) ] to deeply equal []
+[31m+ Received[39m
+[31m+ [[39m
+[31m+   "(117, 686) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(195, 686) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(273, 686) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(351, 686) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(117, 791) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(195, 791) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(273, 791) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+   "(351, 791) #D6D6D6 div.bg-card.flex.flex-col.overflow-hidden",[39m
+[31m+ ][39m
+ FAIL  |browser (chromium)| test/browser/zz-mutation.test.tsx > M：profile 一块楼层写成浅色
+AssertionError: profile：ProfileHeader 写成浅色: expected [ …(7) ] to deeply equal []
+[31m+ Received[39m
+[31m+ [[39m
+[31m+   "(39, 53) #C9D4CE div.relative.flex.flex-col.overflow-hidden",[39m
+[31m+   "(117, 53) #CFD5D2 div.relative.flex.flex-col.overflow-hidden",[39m
+[31m+   "(195, 53) #D6D6D6 div.relative.flex.flex-col.overflow-hidden",[39m
+[31m+   "(273, 53) #D6D1D2 div.relative.flex.flex-col.overflow-hidden",[39m
+[31m+   "(351, 53) #D6C9CB div.relative.flex.flex-col.overflow-hidden",[39m
+[31m+   "(195, 264) #D6D6D6 div.flex.flex-col.items-center.overflow-hidden",[39m
+[31m+   "(273, 264) #D6D6D6 div.flex.flex-col.items-center.overflow-hidden",[39m
+[31m+ ][39m
+      Tests  3 failed (3)

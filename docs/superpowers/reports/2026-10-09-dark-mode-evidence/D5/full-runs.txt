@@ -1,0 +1,109 @@
+# 全量并行跑（pnpm test = pnpm -r run test，各包并行，14 核机器）
+
+## 第一次尝试（dba47bc9 之前）
+run 1 exit 1 141s：文档站 components-overview「一打开就是深色」失败（上一个用例的浅色缩略图请求落在这个用例里，见 README §8），修了用例（dba47bc9）后重来，下面是重来的 7 次。
+apps/docs test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+apps/docs test:  FAIL  |browser (chromium)| test/browser/components-overview.test.tsx > 组件总览：暗色缩略图按主题按需加载 > 一打开就是深色：第一次渲染就是暗色缩略图的地址，一张浅色的都不请求
+apps/docs test:       Tests  1 failed | 1300 passed (1301)
+
+## dba47bc9 之后
+run 1 exit 0 140s
+run 2 exit 0 139s
+run 3 exit 1 83s
+run 4 exit 0 140s
+run 5 exit 0 146s
+run 6 exit 0 146s
+run 7 exit 0 148s
+
+### run 1
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+### run 2
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+### run 3
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1 failed | 1349 passed (1350)
+packages/blocks test:      × profile-header：default 282ms
+packages/blocks test:  FAIL  |browser (chromium)| test/browser/blocks.test.tsx > 楼层示例截图基准（参考机型视口（layout.screen），每个契约的每个示例） > profile-header：default
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ddmc-ds/blocks@0.1.0 test: `vitest run`
+
+### run 4
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+### run 5
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+### run 6
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+### run 7
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2105 passed (2105)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  98 passed (98)
+apps/docs test:       Tests  1301 passed (1301)
+
+run 3：blocks 的「我的」页头部浅色截图基准有一次差 1 个像素（ratio 0.01，比较器重试后保存的实际截图与基准逐像素相同，是机器忙时的一次瞬时渲染），D5 没有改 blocks；pnpm -r 遇到第一个失败就停，文档站那一次没有跑。
+清单监听用例（apps/docs/test/manifest-fields-plugin.test.ts）在文档站跑了的 6 次（run 1、2、4、5、6、7）里都通过。

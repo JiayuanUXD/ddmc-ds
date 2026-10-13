@@ -1,0 +1,410 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/export
+
+ ❯ |export| test/css-variables.test.ts (7 tests | 6 failed) 6ms
+     × 规则里、嵌套的 @media / @layer / @supports 里的声明都找得到；普通属性不算；@property 的名字不算声明 3ms
+     × 取值里的引号、括号里出现的分号与右花括号不会提前结束声明 0ms
+     × 注释里的东西不算 0ms
+     × 普通属性里用到的、它们一层层引用的留下；只在没人用的声明里被引用的一并删掉；同名的每一处声明（深色块、跟随系统块）一起留或一起删 1ms
+     × JS 里出现的名字都算用到（vars 映射、getPropertyValue 读的、行内样式写的） 0ms
+     × 声明在规则最后、没有分号时也删得干净；规则空了留下空规则（不改选择器） 0ms
+transforming...
+✓ 1424 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BCtAasJT.js
+[plugin vite:singlefile] Inlining: style-cIZYDB8p.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-zk4Bq8/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-zk4Bq8/index.html               1,153.32 kB │ gzip: 519.58 kB
+
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+✓ built in 362ms
+
+✓ 1366 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-D5ROgyYu.js
+[plugin vite:singlefile] Inlining: style-vEZKoPJw.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-U29rOy/third-party-notices.txt     23.44 kB │ gzip:     2.28 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-U29rOy/index.html               2,284.47 kB │ gzip: 1,349.85 kB
+
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+✓ built in 1.04s
+
+✓ 1355 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-B5X_29d2.js
+[plugin vite:singlefile] Inlining: style-cIZYDB8p.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Gsypp3/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Gsypp3/index.html               1,593.00 kB │ gzip: 859.21 kB
+
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+✓ built in 747ms
+
+✓ 1327 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-B2BGhMNY.js
+[plugin vite:singlefile] Inlining: style-vEZKoPJw.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-ePcihd/third-party-notices.txt   23.45 kB │ gzip:   2.29 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-ePcihd/index.html               899.58 kB │ gzip: 370.15 kB
+
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+✓ built in 270ms
+
+✓ 1253 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Cld_i310.js
+[plugin vite:singlefile] Inlining: style-cIZYDB8p.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-nqnYZm/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-nqnYZm/index.html               1,090.63 kB │ gzip: 440.45 kB
+
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+✓ built in 363ms
+
+✓ 1253 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-bsZkjpb1.js
+[plugin vite:singlefile] Inlining: style-cIZYDB8p.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-3RUEDR/third-party-notices.txt   26.13 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-3RUEDR/index.html               646.22 kB │ gzip: 200.83 kB
+
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+✓ built in 266ms
+
+✓ 1268 modules transformed.
+rendering chunks...
+computing gzip size...
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DYJkCqXE.js
+[plugin vite:singlefile] Inlining: style-cIZYDB8p.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-TcpKkQ/third-party-notices.txt   26.14 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-TcpKkQ/index.html               938.35 kB │ gzip: 418.77 kB
+
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+✓ built in 344ms
+
+ ❯ |export| test/export.test.ts (51 tests | 10 failed) 68856ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 3ms
+     × 深浅色：「主题」默认是跟随系统，<html> 不写 data-theme——系统浅色时页面底 #F5F5F5、蒙层不显示；系统深色时页面底 #0C0C0C、蒙层显示，工具条与查看器的底也变深 30127ms
+     × 深浅色：选「浅色」写 data-theme="light"（系统深色也压得住）；选「深色」写 dark；选回「跟随系统」去掉 data-theme 30134ms
+     × 设备容器自成层叠上下文（isolation: isolate，D3 评审 Minor 6）：整屏蒙层的层级关在手机框里，不压到手机框外面 140ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 4ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 3ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 2ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 3ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 2ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |export| test/css-variables.test.ts > customPropertyDeclarations：找出自定义属性声明 > 规则里、嵌套的 @media / @layer / @supports 里的声明都找得到；普通属性不算；@property 的名字不算声明
+AssertionError: expected [] to deeply equal [ [ '--a', '1px' ], …(3) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "--a",
+-     "1px",
+-   ],
+-   [
+-     "--b",
+-     "var(--a)",
+-   ],
+-   [
+-     "--a",
+-     "2px",
+-   ],
+-   [
+-     "--d",
+-     "0",
+-   ],
+- ]
++ []
+
+ ❯ test/css-variables.test.ts:11:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  |export| test/css-variables.test.ts > customPropertyDeclarations：找出自定义属性声明 > 取值里的引号、括号里出现的分号与右花括号不会提前结束声明
+AssertionError: expected [] to deeply equal [ [ '--icon', …(1) ], …(2) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "--icon",
+-     "url(\"data:image/svg+xml;utf8,<svg>}</svg>\")",
+-   ],
+-   [
+-     "--font",
+-     "\"a;b\",serif",
+-   ],
+-   [
+-     "--calc",
+-     "calc((1px + 2px) * 3)",
+-   ],
+- ]
++ []
+
+ ❯ test/css-variables.test.ts:21:75
+     19|   it('取值里的引号、括号里出现的分号与右花括号不会提前结束声明', () => {
+     20|     const css = ':root{--icon:url("data:image/svg+xml;utf8,<svg>}</svg…
+     21|     expect(customPropertyDeclarations(css).map((d) => [d.name, d.value…
+       |                                                                           ^
+     22|       ['--icon', 'url("data:image/svg+xml;utf8,<svg>}</svg>")'],
+     23|       ['--font', '"a;b",serif'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  |export| test/css-variables.test.ts > customPropertyDeclarations：找出自定义属性声明 > 注释里的东西不算
+AssertionError: expected [] to deeply equal [ '--y' ]
+
+- Expected
++ Received
+
+- [
+-   "--y",
+- ]
++ []
+
+ ❯ test/css-variables.test.ts:29:87
+     27|
+     28|   it('注释里的东西不算', () => {
+     29|     expect(customPropertyDeclarations(':root{/* --x:1; */--y:2}').map(…
+       |                                                                                       ^
+     30|   })
+     31| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  |export| test/css-variables.test.ts > pruneUnusedCustomProperties：删掉没用到的自定义属性声明 > 普通属性里用到的、它们一层层引用的留下；只在没人用的声明里被引用的一并删掉；同名的每一处声明（深色块、跟随系统块）一起留或一起删
+AssertionError: expected ':root{--used:var(--inner);--inner:1px…' to be ':root{--used:var(--inner);--inner:1px…' // Object.is equality
+
+Expected: ":root{--used:var(--inner);--inner:1px;}[data-theme=dark]{--used:var(--inner-dark);--inner-dark:3px;}.a{width:var(--used)}"
+Received: ":root{--used:var(--inner);--inner:1px;--unused:var(--only-by-unused);--only-by-unused:2px}[data-theme=dark]{--used:var(--inner-dark);--inner-dark:3px;--unused:4px}.a{width:var(--used)}"
+
+ ❯ test/css-variables.test.ts:40:24
+     38|       '.a{width:var(--used)}'
+     39|     const result = pruneUnusedCustomProperties(css, '')
+     40|     expect(result.css).toBe(':root{--used:var(--inner);--inner:1px;}[d…
+       |                        ^
+     41|     expect(result.removed.sort()).toEqual(['--only-by-unused', '--unus…
+     42|     expect(result.removedBytes).toBe(css.length - result.css.length)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  |export| test/css-variables.test.ts > pruneUnusedCustomProperties：删掉没用到的自定义属性声明 > JS 里出现的名字都算用到（vars 映射、getPropertyValue 读的、行内样式写的）
+AssertionError: expected [] to deeply equal [ '--nobody' ]
+
+- Expected
++ Received
+
+- [
+-   "--nobody",
+- ]
++ []
+
+ ❯ test/css-variables.test.ts:48:58
+     46|     const css = ':root{--from-vars:1px;--from-style:2px;--nobody:3px}'
+     47|     const js = 'const v={a:"var(--from-vars)"};el.style.setProperty("-…
+     48|     expect(pruneUnusedCustomProperties(css, js).removed).toEqual(['--n…
+       |                                                          ^
+     49|   })
+     50|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  |export| test/css-variables.test.ts > pruneUnusedCustomProperties：删掉没用到的自定义属性声明 > 声明在规则最后、没有分号时也删得干净；规则空了留下空规则（不改选择器）
+AssertionError: expected '.a{color:red;--x:1}.b{--y:2}' to be '.a{color:red;}.b{}' // Object.is equality
+
+Expected: ".a{color:red;}.b{}"
+Received: ".a{color:red;--x:1}.b{--y:2}"
+
+ ❯ test/css-variables.test.ts:52:81
+     50|
+     51|   it('声明在规则最后、没有分号时也删得干净；规则空了留下空规则（不改选择器）', () => {
+     52|     expect(pruneUnusedCustomProperties('.a{color:red;--x:1}.b{--y:2}',…
+       |                                                                                 ^
+     53|   })
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: Cannot destructure property 'removed' of 'result.cssVariables' as it is undefined.
+ ❯ expectPrunedVariables test/export.test.ts:77:11
+     75|   const declared = new Set(customPropertyDeclarations(css).map((d) => …
+     76|   const referenced = new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].…
+     77|   const { removed, removedBytes, declaredBefore, danglingBefore } = re…
+       |           ^
+     78|   expect(removed.length, '删掉了没用到的变量声明').toBeGreaterThan(0)
+     79|   expect(removedBytes, '删掉的字节数').toBeGreaterThan(0)
+ ❯ test/export.test.ts:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 深浅色：「主题」默认是跟随系统，<html> 不写 data-theme——系统浅色时页面底 #F5F5F5、蒙层不显示；系统深色时页面底 #0C0C0C、蒙层显示，工具条与查看器的底也变深
+TimeoutError: locator.inputValue: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('主题')
+
+ ❯ test/export.test.ts:209:44
+    207|         const device = page.locator('[data-ddmc-device]').first()
+    208|         await device.waitFor({ state: 'visible' })
+    209|         expect(await page.getByLabel('主题').inputValue(), `系统${colorSch…
+       |                                            ^
+    210|         expect(await page.evaluate(() => document.documentElement.hasA…
+    211|         expect(await device.locator('[data-ddmc-template]').first().ev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 深浅色：选「浅色」写 data-theme="light"（系统深色也压得住）；选「深色」写 dark；选回「跟随系统」去掉 data-theme
+TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('主题')
+
+ ❯ test/export.test.ts:231:35
+    229|       const pageBg = () => device.locator('[data-ddmc-template]').firs…
+    230|       const dim = () => device.locator('[data-part="night-dim"]').eval…
+    231|       await page.getByLabel('主题').selectOption('light')
+       |                                   ^
+    232|       await expect.poll(theme).toBe('light')
+    233|       expect(await pageBg(), '系统深色，显式浅色压得住').toBe('rgb(245, 245, 245)')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 设备容器自成层叠上下文（isolation: isolate，D3 评审 Minor 6）：整屏蒙层的层级关在手机框里，不压到手机框外面
+AssertionError: expected 'auto' to be 'isolate' // Object.is equality
+
+Expected: "isolate"
+Received: "auto"
+
+ ❯ test/export.test.ts:253:77
+    251|       const device = page.locator('[data-ddmc-device]').first()
+    252|       await device.waitFor({ state: 'visible' })
+    253|       expect(await device.evaluate((el) => getComputedStyle(el).isolat…
+       |                                                                             ^
+    254|     } finally {
+    255|       await page.close()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 home（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: Cannot destructure property 'removed' of 'result.cssVariables' as it is undefined.
+ ❯ expectPrunedVariables test/export.test.ts:77:11
+     75|   const declared = new Set(customPropertyDeclarations(css).map((d) => …
+     76|   const referenced = new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].…
+     77|   const { removed, removedBytes, declaredBefore, danglingBefore } = re…
+       |           ^
+     78|   expect(removed.length, '删掉了没用到的变量声明').toBeGreaterThan(0)
+     79|   expect(removedBytes, '删掉的字节数').toBeGreaterThan(0)
+ ❯ test/export.test.ts:401:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 'category'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'cart'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'profile'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'checkout'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'order-detail'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: Cannot destructure property 'removed' of 'result.cssVariables' as it is undefined.
+ ❯ expectPrunedVariables test/export.test.ts:77:11
+     75|   const declared = new Set(customPropertyDeclarations(css).map((d) => …
+     76|   const referenced = new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].…
+     77|   const { removed, removedBytes, declaredBefore, danglingBefore } = re…
+       |           ^
+     78|   expect(removed.length, '删掉了没用到的变量声明').toBeGreaterThan(0)
+     79|   expect(removedBytes, '删掉的字节数').toBeGreaterThan(0)
+ ❯ test/export.test.ts:478:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  16 failed | 42 passed (58)
+   Start at  13:17:28
+   Duration  69.66s (transform 357ms, setup 0ms, import 767ms, tests 68.86s, environment 0ms)
+

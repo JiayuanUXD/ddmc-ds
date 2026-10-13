@@ -1,0 +1,11 @@
+== 变异 1：去掉插件里的 addWatchFile（改过的用例）
+     × 项目根之外的 dist-manifest/components.json 改了以后，带查询后缀的模块失效，再请求是新内容 5069ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 2 passed (3)
+== 变异 2：去掉 addWatchFile，并且不查监听列表，只看「反复写」能不能等到新内容
+     × 项目根之外的 dist-manifest/components.json 改了以后，带查询后缀的模块失效，再请求是新内容 5053ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '旧名字' to be '新名字' // Object.is equality
+      Tests  1 failed | 2 skipped (3)
