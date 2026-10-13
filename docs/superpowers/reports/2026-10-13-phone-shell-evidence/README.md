@@ -116,3 +116,58 @@ RED 输出在 `red/`（只有测试、还没有实现时跑的）：
 4. **导出首页余量从约 22 KB 降到约 17 KB**：每页多 4.8 KB，其中约 1 KB 是导出 JS 带着整份 `vars` 映射造成的（app 层变量也在里面）。
 5. **边缘与侧键同为 `#4D4D4D`**：更暗的 `#2D2D2D` 是只给夜间用的原始色，不能用；浅色舞台上这圈深灰比较显眼，要换得另选一档或新登记原始色。
 6. **代为决定的版式**：总览缩略图框里外壳四周留 `--space-16`，框高由约 562 变为 493；页面详情外壳 886 高，比原来的设备框多 42，常见笔记本视口下仍要整页滚动才看得到底部。
+
+## 评审修复（2026-10-13，评审 `.superpowers/sdd/phone-shell/review.md`：Needs fixes，只有 I1）
+
+主会话裁定：I1 照文档站 `useMinWidth` + 断点变量的做法修；M1、M2、M3、M4、M7 修；M5、M6 可选。修复提交 `de9bd498`（在 `67b084d1`、`5891789f` 之后，没有 amend；`gates-review/` 的日志是提交前在同一份工作区上跑的）。
+
+### I1 导出查看器在手机宽度的视口里横向滚动、画假刘海
+
+- 原因：外壳连两侧侧键共 438 宽，查看器根节点居中、外壳 `flex: none`；390–437 宽的视口（在手机上打开导出页）出现 4–24 px 的页面级横向滚动，真手机上还多画一个刘海与圆角。
+- 修法：`packages/tokens/src/app/viewer.json` 登记 `viewer.breakpoint-device-shell` = 470（外壳总宽 438 + 两侧各 `space.16`，留白给可能出现的竖向滚动条；`packages/tokens/test/device-shell.test.ts` 钉住这个等式，外壳尺寸变了它要跟着改）。
+  `Viewer.tsx` 加 `useMinWidth`（与 `apps/docs/src/layout/useMinWidth.ts` 同样：运行时读断点变量拼媒体查询，第一次渲染就按当前视口算，窗口宽度变了跟着变），视口不小于断点才套 `DeviceShell`；
+  窄视口只显示设备容器，并恢复原来的 `shadow-level-2` 投影（与加外壳之前一样）。跨过断点时外壳加上或去掉，页面会重新挂载，状态在地址的 `#state=` 里，不丢。
+- 测试（`apps/export/test/export.test.ts` 新增 1 条，先 RED）：视口 390（参考机型）、469 不画外壳，470、1440 画；四种视口都没有横向滚动、设备容器都是 390 宽；
+  同一页面 390 → 1440 → 390 改窗口大小，外壳跟着出现、消失。RED（`red-review/export-narrow.txt`，断点变量已登记、查看器没改）：「视口 390：外壳 expected 1 to be 0」。
+- 截图：`export-viewer-home-390.png`（390 × 844、2 倍像素）——没有外壳、`scrollWidth` 390 = `innerWidth` 390（`scripts/shot-output.txt`）。
+
+### Minor
+
+- **M1**：`DeviceShell` 去掉没用到的 `className`。
+- **M2**：`TL_APP` 的报错文字改为「……不能在组件库代码里引用（个别按文件登记的例外见 tools/token-lint/exemptions.json，如手机外壳的样式表）」，`lint.ts` 的注释补上这个例外；`lint.test.ts` 那条加断言「报错文字提到 exemptions.json」（先 RED）。
+- **M3**：`packages/page/scripts/manifest.ts` 给 `tokenKind` 字段生成候选（`enum`）时不收 app 层变量——`device-shell.*` 与原来就混进去的 `docs.*`、`viewer.*` 一起排除（它们是 app 自己的展示用变量，组件库不许引用，也不该进 AI 读的 `components.json`）。
+  **改了一条原有断言**：`packages/page/test/manifest.test.ts`「Tag 的 tone.bg/tone.border/tone.text/gradient 都带 tokenKind 与对应类型的全部合法路径」，期望的候选原来是「按 `$type` 的全部路径」，现在是「按 `$type`、不含 app 层的路径」，另加两条：清单里确实有 app 层颜色变量（前提）、四个字段的候选里没有 `docs.`/`viewer.`/`device-shell.` 开头的路径。这是收紧，先 RED（`red-review/page-manifest.txt`）。
+  页面校验器（`E_TOKEN_PATH`，读 `tokens-lite.json`）仍认 app 层路径，没动——不在 AI 上下文里，改它会影响已有页面配置的校验，不在这次范围。
+- **M4**：没有官方尺寸、按参考图目测的 11 个取值（机身边缘、刘海下圆角与两肩、侧键凸出、四个侧键的位置与长度）的说明去掉换算出来的毫米数，改写成「取 N pt，是按参考图目测的近似值」；由公开外观尺寸推出来的（黑边、屏幕圆角、外圆角、刘海宽高）保留毫米依据。`device-shell.test.ts` 新增一条钉住（先 RED）。
+- **M5**（可选，做了）：`apps/docs/test/browser/device-shell.test.tsx` 新增「缩放后的屏幕圆角照样裁切」：页面总览缩略图里，按缩放比换算取样点，屏幕四角的真实像素是机身黑、屏幕中间是画布白。这是给已有行为补的守卫，实现前就通过（`red-review/docs-overview-pixels.txt`）。
+- **M6**（可选，没做）：给屏幕加 `isolation: isolate` 防 WebKit 裁不住被合成的子元素——本机只有 Chromium（不许 `playwright install`），验证不了效果，不加没验证过的改动；留作疑虑。
+- **M7**：`scripts/shot.mjs` 按自己的位置推出仓库根目录，Playwright 从 `apps/docs` 的依赖里解析，输出目录默认是证据目录；用法写在头注释。原有 5 张截图用新脚本重截，像素逐字节相同（git 没有改动）。
+
+### 门禁（`gates-review/`）
+
+| 门禁 | 结果 |
+|---|---|
+| `pnpm tokens:build` | exit 0，dist 提交 |
+| `pnpm -r run typecheck` | exit 0 |
+| `pnpm lint:tokens` | exit 0，545 个文件 |
+| `pnpm -r run test` | exit 0，一次通过、没有重跑：249 个测试文件 8,226 条通过，4 条跳过（原有） |
+| `pnpm docs:build` | exit 0，首屏 308,038 字节（不变） |
+| `pnpm export` | exit 0，7 页都在预算内（下表） |
+| `pnpm governance check --phase 0..6` | 没有漂移，待确认项与之前相同 |
+
+| 页面 | 基线（字节） | 加外壳（67b084d1） | 评审修复后 | 比基线多 | 余量 |
+|---|---|---|---|---|---|
+| cart | 899,444 | 904,240 | 904,776 | 5,332 | 1,402,091 |
+| category | 1,592,618 | 1,597,414 | 1,597,950 | 5,332 | 708,917 |
+| checkout | 645,837 | 650,633 | 651,169 | 5,332 | 1,655,698 |
+| **home** | 2,284,410 | 2,289,206 | **2,289,742** | 5,332 | **17,125** |
+| order-detail | 937,972 | 942,768 | 943,304 | 5,332 | 1,363,563 |
+| product-detail | 1,152,935 | 1,157,731 | 1,158,267 | 5,332 | 1,148,600 |
+| profile | 1,090,253 | 1,095,049 | 1,095,585 | 5,332 | 1,211,282 |
+
+评审修复每页又多 536 字节（查看器里的 `useMinWidth`、断点变量的声明与 `vars` 条目）。
+
+### 疑虑（追加）
+
+7. 查看器跨过 470 断点（拖动窗口宽度）时页面会重新挂载，地址里的状态不丢，但打开着的浮层等临时状态会复位。
+8. M6 没做：WebKit 上圆角裁切是否裁得住 iframe 与缩放中的外壳没有验证。

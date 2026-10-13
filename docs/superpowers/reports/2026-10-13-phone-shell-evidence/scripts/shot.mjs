@@ -1,13 +1,17 @@
-// 手机外壳证据截图（设计负责人 2026-10-13）。用法：
+// 手机外壳证据截图（设计负责人 2026-10-13）。用法（在仓库根目录）：
 //   1. pnpm docs:build，然后在 apps/docs 下 vite preview --port 5193 --host 127.0.0.1；
 //   2. pnpm export（产物在 dist-html/）；
-//   3. node <本文件> <输出目录> <仓库根目录>
+//   3. node docs/superpowers/reports/2026-10-13-phone-shell-evidence/scripts/shot.mjs [输出目录]
+// 仓库根目录按本文件的位置推出来（评审 M7：原来写死了本机工作树的绝对路径），Playwright 从 apps/docs 的依赖里解析；输出目录默认是证据目录本身。
 // Playwright Chromium，1280 宽、2 倍像素，无损 PNG。文档站页面详情与页面总览各截浅色、深色一张（外壳的深浅色切换写 <html data-theme>），
-// 导出查看器截首页（查看器主题跟随系统，浏览器上下文是浅色）。每张都等页面预览真的画出来（iframe 里有页面骨架）再截。
-import { chromium } from '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/docs/node_modules/playwright/index.mjs'
+// 导出查看器截首页（查看器主题跟随系统，浏览器上下文是浅色），另截一张手机宽度（390）的（评审 I1：窄视口不画外壳）。每张都等页面预览真的画出来（iframe 里有页面骨架）再截。
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const OUT = process.argv[2]
-const ROOT = process.argv[3]
+const ROOT = fileURLToPath(new URL('../../../../../', import.meta.url))
+const OUT = process.argv[2] ?? fileURLToPath(new URL('../', import.meta.url))
+const { chromium } = createRequire(join(ROOT, 'apps/docs/package.json'))('playwright')
 const DOCS = 'http://127.0.0.1:5193'
 const browser = await chromium.launch()
 
@@ -78,7 +82,7 @@ for (const theme of ['light', 'dark']) {
 {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2, colorScheme: 'light' })
   const page = await context.newPage()
-  await page.goto(`file://${ROOT}/dist-html/home.html`, { waitUntil: 'load' })
+  await page.goto(`file://${join(ROOT, 'dist-html/home.html')}`, { waitUntil: 'load' })
   await page.locator('[data-ddmc-template]').first().waitFor({ state: 'visible' })
   await page.waitForTimeout(1500)
   const info = await page.evaluate(() => {
@@ -87,6 +91,23 @@ for (const theme of ['light', 'dark']) {
   })
   console.log('export-viewer', JSON.stringify(info))
   await page.screenshot({ path: `${OUT}/export-viewer-home.png`, fullPage: true })
+  await context.close()
+}
+
+// 评审 I1：手机宽度（参考机型 390）打开导出页，不画外壳、没有横向滚动
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'light' })
+  const page = await context.newPage()
+  await page.goto(`file://${join(ROOT, 'dist-html/home.html')}`, { waitUntil: 'load' })
+  await page.locator('[data-ddmc-template]').first().waitFor({ state: 'visible' })
+  await page.waitForTimeout(1500)
+  const info = await page.evaluate(() => ({
+    shells: document.querySelectorAll('[data-ddmc-device-shell]').length,
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }))
+  console.log('export-viewer 390', JSON.stringify(info))
+  await page.screenshot({ path: `${OUT}/export-viewer-home-390.png` })
   await context.close()
 }
 

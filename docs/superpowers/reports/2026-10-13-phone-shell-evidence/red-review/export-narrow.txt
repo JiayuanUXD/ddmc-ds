@@ -1,0 +1,62 @@
+$ pnpm --filter @ddmc-ds/export exec vitest run test/export.test.ts -t 视口窄于
+检出：5891789f + 工作区改动（评审修复的测试 + 已登记断点变量 viewer.breakpoint-device-shell，查看器还没改）
+开始：2026-10-13 20:39:45
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/export
+
+transforming...
+✓ 1426 modules transformed.
+rendering chunks...
+computing gzip size...
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-kYWNL77s.js
+[plugin vite:singlefile] Inlining: style-CKYn_T0N.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-PL7k3O/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-PL7k3O/index.html               1,159.44 kB │ gzip: 520.77 kB
+
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+✓ built in 342ms
+
+ ❯ |export| test/export.test.ts (61 tests | 1 failed | 60 skipped) 654ms
+     × 手机外壳：视口窄于 viewer.breakpoint-device-shell 时不画外壳（手机宽度打开没有横向滚动、没有假刘海），宽了才画；窗口宽度变了跟着切换 148ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：视口窄于 viewer.breakpoint-device-shell 时不画外壳（手机宽度打开没有横向滚动、没有假刘海），宽了才画；窗口宽度变了跟着切换
+AssertionError: 视口 390：外壳: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/export.test.ts:450:90
+    448|         const device = page.locator('[data-ddmc-device]').first()
+    449|         await device.waitFor({ state: 'visible' })
+    450|         expect(await page.locator('[data-ddmc-device-shell]').count(),…
+       |                                                                                          ^
+    451|         expect(await page.evaluate(() => document.documentElement.scro…
+    452|         expect(await device.evaluate((el) => el.getBoundingClientRect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 60 skipped (61)
+   Start at  20:39:45
+   Duration  1.40s (transform 329ms, setup 0ms, import 683ms, tests 654ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/export:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/export.test.ts -t '视口窄于'
+exit=1

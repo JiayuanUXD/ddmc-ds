@@ -1,0 +1,51 @@
+$ pnpm --filter @ddmc-ds/tokens exec vitest run test/device-shell.test.ts
+检出：5891789f + 工作区改动（只有评审修复的测试，还没有改实现）
+开始：2026-10-13 20:39:01
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens
+
+ ❯ test/device-shell.test.ts (10 tests | 2 failed) 82ms
+     × 目测的取值不写毫米数：侧键、机身边缘、刘海圆角与两肩的说明写明「按参考图目测的近似值」 3ms
+     × 导出查看器显示外壳的最小视口宽度 viewer.breakpoint-device-shell = 外壳总宽（屏幕 + 两侧黑边、边缘、侧键）+ 两侧各 space.16 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 目测的取值不写毫米数：侧键、机身边缘、刘海圆角与两肩的说明写明「按参考图目测的近似值」
+AssertionError: edge-width: expected '手机外壳机身最外一圈边缘（从正面看得到的金属中框），用深灰 device-…' to contain '按参考图目测的近似值'
+
+Expected: "按参考图目测的近似值"
+Received: "手机外壳机身最外一圈边缘（从正面看得到的金属中框），用深灰 device-shell.edge-color 画，与黑边一起是屏幕边缘到机身外沿的约 21 pt。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 外观目测约 0.7 mm ≈ 4 pt（没有官方尺寸，近似值）"
+
+ ❯ test/device-shell.test.ts:85:32
+     83|     for (const key of eyeballed) {
+     84|       const description = source()[key]!.$description!
+     85|       expect(description, key).toContain('按参考图目测的近似值')
+       |                                ^
+     86|       expect(description, `${key} 不写毫米数`).not.toMatch(/\d\s*mm/)
+     87|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/device-shell.test.ts > 手机外壳的设计变量（设计负责人 2026-10-13） > 导出查看器显示外壳的最小视口宽度 viewer.breakpoint-device-shell = 外壳总宽（屏幕 + 两侧黑边、边缘、侧键）+ 两侧各 space.16
+AssertionError: viewer.breakpoint-device-shell 要有登记: expected undefined to be defined
+ ❯ px test/device-shell.test.ts:28:33
+     26| const px = (path: string): number => {
+     27|   const token = manifest().tokens.find((t) => t.path === path)
+     28|   expect(token, `${path} 要有登记`).toBeDefined()
+       |                                 ^
+     29|   expect(String(token!.value), `${path} 是像素值`).toMatch(/^\d+(?:\.\d+)?…
+     30|   return Number.parseFloat(String(token!.value))
+ ❯ test/device-shell.test.ts:122:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  20:39:02
+   Duration  209ms (transform 22ms, setup 0ms, import 57ms, tests 82ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/packages/tokens:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/device-shell.test.ts
+exit=1

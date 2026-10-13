@@ -1,0 +1,13 @@
+$ pnpm --filter @ddmc-ds/docs exec vitest run --project browser test/browser/device-shell.test.tsx -t 缩放后的屏幕圆角
+检出：5891789f + 工作区改动（只有评审修复的测试，还没有改实现）
+开始：2026-10-13 20:39:30
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phone-shell/apps/docs
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 9 skipped (10)
+   Start at  20:39:30
+   Duration  2.26s (transform 0ms, setup 131ms, import 427ms, tests 500ms, environment 0ms)
+
+exit=0
