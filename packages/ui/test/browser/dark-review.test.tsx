@@ -359,6 +359,22 @@ describe('示例的衬底（评审 Minor 4）', () => {
     }
   })
 
+  // 组件暗黑模式整体评审 Minor 8：rules.md 把「不传 mode、跟随页面主题」列为普通页面的默认用法，原来 4 个示例都显式传了 mode，
+  // 文档站组件页与截图基准都展示不到推荐用法。补一个不传 mode 的示例（放在数组末尾，不改变已有示例的下标）
+  it('HomeIndicator 有一个不传 mode 的示例（推荐的默认用法）：衬底是页面底，浅色黑条、暗黑模式白条', async () => {
+    const d = demos.HomeIndicator!.find((x) => x.name === 'follow-theme')
+    expect(d, '缺 follow-theme 示例').toBeDefined()
+    expect(demos.HomeIndicator!.at(-1)!.name, '放在数组末尾').toBe('follow-theme')
+    for (const [theme, page, bar] of [['light', '#F5F5F5', '#000000'], ['dark', '#0C0C0C', '#FFFFFF']] as const) {
+      const screen = await render(<div data-theme={theme}>{d!.render()}</div>)
+      const backdrop = screen.container.querySelector<HTMLElement>(`[data-theme="${theme}"] > div`)!
+      expect(backdrop.hasAttribute('data-theme'), '衬底不写 data-theme，跟着外层的主题').toBe(false)
+      expect(getComputedStyle(backdrop).backgroundColor, theme).toBe(rgb(page))
+      expect(getComputedStyle(screen.container.querySelector('[data-ddmc-component="HomeIndicator"] > div')!).backgroundColor, theme).toBe(rgb(bar))
+      await screen.unmount()
+    }
+  })
+
   it('Squircle 的 with-content 示例：占位块与它外面的底两种模式都分得开（夜间不与页面底同色消失）', async () => {
     const d = demos.Squircle!.find((x) => x.name === 'with-content')!
     for (const theme of ['dark', 'light'] as const) {

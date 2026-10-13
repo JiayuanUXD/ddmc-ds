@@ -42,4 +42,15 @@ export const demos: Demo[] = [
       </div>
     ),
   },
+  {
+    // 普通页面的默认用法（rules.md）：不传 mode，跟随页面主题——浅色页面黑条、暗黑模式白条。衬底是页面底，同样跟着主题（组件暗黑模式整体评审 Minor 8）。
+    // 放在数组末尾，不改变已有示例的下标（第一个示例是总览缩略图的来源）。
+    name: 'follow-theme',
+    label: '跟随页面主题（不传 mode，默认用法）',
+    render: () => (
+      <div className="bg-page">
+        <HomeIndicator />
+      </div>
+    ),
+  },
 ]

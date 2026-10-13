@@ -1782,6 +1782,55 @@
       "name": "背景图换切图👇，且暗黑模式下蒙54%的黑色蒙层",
       "basis": "figma-api",
       "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「提单页」页的 TEXT；提单页的标注「背景图换切图，且暗黑模式下蒙54%的黑色蒙层」；用在治理项 tokens.darkDerived 的摘要"
+    },
+    {
+      "node": "3722:5690",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Light",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/pairs.md：商详白天帧，与夜间帧 3722:6142「Dark」逐图层对齐（共同图层 914 个）；D2 报告引用"
+    },
+    {
+      "node": "3722:6142",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Dark",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/pairs.md：商详夜间帧，与白天帧 3722:5690「Light」逐图层对齐；D2 报告引用"
+    },
+    {
+      "node": "540:82079",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "方案1",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/pairs.md：首页白天帧，与夜间帧 1119:29244「首页-新版」逐图层对齐（共同图层 1361 个）；D2 报告引用"
+    },
+    {
+      "node": "578:52828",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "通用设置",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/pairs.md：深色模式开关的白天帧，与夜间帧 2315:25779「通用设置（深色模式）」逐图层对齐（共同图层 55 个）；D2 报告引用"
+    },
+    {
+      "node": "1119:29282",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 34624125",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/node-values.md：首页-新版夜间帧里金刚位楼层底的 RECTANGLE，填充 LINE(#1F1F1F → #0C0C0C)；icon-grid.block-bg-gradient 的依据"
+    },
+    {
+      "node": "6105:5782",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "提单页背景",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D2/figma/node-values.md：提单页夜间帧里渐变页头的 RECTANGLE，填充 LINE(#00B740 → #00B740@0)；EVI/D3/figma/image-masks.md 记它上面叠着压暗层 6105:5784（黑 54%）；secondary-template.header-backdrop 的依据"
+    },
+    {
+      "node": "2102:58015",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "火锅",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D3/figma/global-mask.md：分类页的夜间屏帧「火锅」，全局遮罩 2102:58160（黑 16%）是它的第 3/4 个图层、第 4 个是底部导航"
     }
   ]
 }

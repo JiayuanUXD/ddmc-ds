@@ -31,7 +31,7 @@
 | `data-theme="light"` | `data-theme="dark"` | 深色 |
 | `data-theme="dark"` | 不写 | 深色 |
 
-所以 `PageView` 这类不是文档根节点的容器也能单独指定主题。`tokens.css` 一共有三块覆盖规则：`[data-theme="dark"]`（显式深色）、跟随系统那一块，以及 `[data-theme="light"]`（显式浅色，让嵌套的 light 压得住外层的深色）。整屏蒙层、切图着色这些只在暗黑模式下出现的图层，也用这同一组选择器，所以和颜色总是同时切换。
+所以 `PageView` 这类不是文档根节点的容器也能单独指定主题。组件与语义颜色在 `tokens.css` 里有三块覆盖规则，对应三种选择器：`[data-theme="dark"]`（显式深色）、`@media (prefers-color-scheme: dark)` 里的 `:root:not([data-theme="light"])`（跟随系统），以及 `[data-theme="light"]`（显式浅色，让嵌套的 light 压得住外层的深色）。另有一块 `[data-theme="dark"]` 只放文档站外壳的 `docs.*`，所以文件里一共四块。整屏蒙层、切图着色这些只在暗黑模式下出现的图层，也用这同一组选择器，所以和颜色总是同时切换。
 
 写了 `data-theme` 的元素会重新取一次正文文字色。没写颜色类、靠继承取色的内容（比如不传颜色类的图标）跟着最近的主题变。
 
@@ -78,7 +78,7 @@
 - 外壳选跟随系统时，预览不写，自己跟随系统，结果与外壳相同。
 - 切换时已经加载的预览跟着变，不重新加载。
 
-设备框的画布也跟着主题：浅色是卡片底白色，深色是页面底。设计变量页和组件页「设计变量」一节显示当前主题的取值，夜间取值不同的，括号里写另一个。组件总览的缩略图深浅各一套，按当前主题只加载一套。
+设备框的画布也跟着主题：浅色是卡片底白色，深色是页面底。设计变量页（和设计变量搜索的结果）写当前主题的取值，夜间取值不同的，括号里写另一个；组件页的「设计变量」一节只写当前主题的取值，要看另一个就切换深浅色。组件总览的缩略图深浅各一套，按当前主题只加载一套。
 
 ### 导出页面
 
@@ -88,7 +88,7 @@
 
 1. **颜色只用设计变量**：语义颜色优先（`text-primary`、`bg-card` 这类工具类，或 `vars.color.*`）。语义颜色已经有夜间取值，用它就自动支持暗黑模式。`pnpm lint:tokens` 会拦下写死的颜色。
 2. **不要用 `values.color.*` 给组件上色**：`values` 是浅色的解析值（字符串），不会随主题变。要用 `vars`（CSS 变量引用）或工具类。
-3. **组件值要有夜间取值**：新登记的颜色类组件值，要么浅色取值直接引用语义颜色，要么在 `packages/tokens/src/component/<组件>.dark.json` 里写夜间取值并标依据。取舍顺序是：先看对照表和规则，再看夜间设计稿，都没有就是「推不出」，照实标出来，不要编。`packages/tokens/test/dark-components.test.ts` 守着这一条。同一组件里成对的「字 / 底」，夜间对比度不能低于 3:1，达不到的也要标「推不出」。改完运行 `pnpm tokens:build`，再运行 `pnpm governance seed --phase 6` 更新待确认清单（新登记了设计变量的，还要运行 `--phase 1`，暂定名单在阶段 1），`pnpm governance check` 不能有漂移提示。写法细节见 `packages/tokens/README.md` 的「暗色模式」一节。
+3. **组件值要有夜间取值**：新登记的颜色类组件值，要么浅色取值直接引用语义颜色，要么在 `packages/tokens/src/component/<组件>.dark.json` 里写夜间取值并标依据。取舍顺序是：先看对照表和规则，再看夜间设计稿，都没有就是「推不出」，照实标出来，不要编。`packages/tokens/test/dark-components.test.ts` 守着这一条。同一组件里成对的「字 / 底」（标签、角标、按钮上的字与它的底），夜间对比度不能低于 3:1，达不到的也要标「推不出」；这条只检查登记过的组合，新组件里成对的字与底要自己加进 `packages/tokens/test/dark-components.test.ts` 的 `TEXT_ON_BG` 名单，否则不会被检查。改完运行 `pnpm tokens:build`，再运行 `pnpm governance seed --phase 6` 更新待确认清单（新登记了设计变量的，还要运行 `--phase 1`，暂定名单在阶段 1），`pnpm governance check` 不能有漂移提示。写法细节见 `packages/tokens/README.md` 的「暗色模式」一节。
 4. **不要假设底色是白的**：不要用写死的白底、白色遮罩；白底切图在夜间是一块亮块。商品图用 `mix-blend-mode: darken` 融进白卡片的写法，夜间要换掉：写成 `var(--ddmc-dark-blend, darken)`，暗黑模式下自动取 `normal`。
 5. **颜色画在图片里的单色切图要能着色**：用 `@ddmc-ds/ui` 的 `TintedImg`（或分层切图 `LayerImg` 的 `tint`）。浅色照常画原图；暗黑模式下换成同形状的单色图层，颜色取你传的设计变量（浅色取值要与切图本身的颜色相同）。它只能用在块级的切图上，而且不要在 `style` 里写 `display`。彩色、渐变切图保持原样。
 6. **背景图要压暗**：衬在内容下面的背景图或氛围渐变，用 `ImageDim` 或 `withImageDim`（见上文）。内容图片不压暗。
@@ -96,7 +96,7 @@
 
 ## 截图基准与缩略图
 
-- 每个组件、楼层、骨架的每个示例有两张截图基准，浅色和暗色各一张，放在同一个 `__screenshots__` 目录。暗色那张的文件名是在浅色名后面加 `-dark`，渲染时外层写 `data-theme="dark"`、铺页面底。现在浅色、暗色各 286 张。另外 7 个页面各有一张整页暗色基准（`packages/page/test/browser/page-dark.test.tsx`），页面没有浅色基准。
+- 每个组件、楼层、骨架的每个示例有两张截图基准，浅色和暗色各一张，放在同一个 `__screenshots__` 目录。暗色那张的文件名是在浅色名后面加 `-dark`，渲染时外层写 `data-theme="dark"`、铺页面底。另外 7 个页面各有一张整页暗色基准（`packages/page/test/browser/page-dark.test.tsx`），页面没有浅色基准。
 - 新增示例要同时有两张。各包的 `screenshot-completeness.test.ts` 会检查，少一张就失败。
 - 暗黑模式是新增的模式，不改浅色外观：改组件的暗色时，浅色基准一张都不应该变。
 - 组件总览的缩略图深浅各一套（`apps/docs/src/thumbnails/` 与它下面的 `dark/`）。改了示例或组件外观之后，运行 `pnpm docs:thumbnails` 重新生成，两套一起生成。只能在 macOS 上生成。
@@ -108,4 +108,4 @@
 - `tokens.darkPalette`：新登记的暗色原始色，以及按对照表、夜间设计稿取的夜间值。
 - `tokens.darkDerived`：按规则推出的、推不出的，以及设计稿里有别的取值、但没照着取的（比如分割线夜间是 #2D2D2D 还是 #515151）。
 
-运行 `pnpm governance list --phase 6` 可以看全部内容（`check` 会在有待确认项时以非 0 退出）。设计变量层以外的未还原项（比如分类页头部配置氛围图时顶部是否屏蔽暗黑模式、两张白底切图要不要出夜间版）和逐条的证据位置，见验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`。设计负责人定了之后只改设计变量，不用改组件代码。
+运行 `pnpm governance list --phase 6` 可以看两条的概述（`check` 会在有待确认项时以非 0 退出）；逐条清单在 `governance/pending/phase-6.json` 里每条的 `detail` 字段，CLI 不打印，也可以看验收记录证据里的逐条表 `docs/superpowers/reports/2026-10-09-dark-mode-evidence/D6/pending-tokens.md`。设计变量层以外的未还原项（比如分类页头部配置氛围图时顶部是否屏蔽暗黑模式；「免配送费」子卡底图在夜间是一块中灰、今日疯抢翻牌卡在夜间是一块白色，要不要出夜间版切图）和逐条的证据位置，见验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`。设计负责人定了之后只改设计变量（或换切图），不用改组件代码。

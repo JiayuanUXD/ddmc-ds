@@ -52,8 +52,9 @@
 - 深浅色图标分段切换（太阳 / 月亮 / 显示器，可访问名称是「浅色 / 深色 / 跟随系统」，只有 aria-label、没有悬停提示）。选择存在浏览器本地存储里，
   外壳写 `<html data-theme>`（解析后的浅色或深色）与 `<html data-theme-mode>`（选择本身）。组件暗黑模式 D5 起组件与页面预览（iframe）也跟着：
   预览的根节点在外壳选浅色、深色时写同样的 `data-theme`，选跟随系统时不写、自己跟随系统（`src/preview/preview-theme.ts`；首次绘制前由 `preview.html`
-  里的脚本写一次，预览与外壳的 color-scheme 一致，iframe 里不会先闪一块白底），外壳切换时已经加载的预览跟着变，不重新加载。设计变量页与组件页「设计变量」
-  一节的取值写外壳当前主题的取值，夜间取值不同的括号里写另一个。
+  里的脚本写一次，预览与外壳的 color-scheme 一致，iframe 里不会先闪一块白底），外壳切换时已经加载的预览跟着变，不重新加载。预览盯外壳用的观察者
+  登记在外壳的 `<html>` 上，预览 pagehide（iframe 被移除、页面离开）时断开，否则 iframe 移除后整个预览环境回收不掉（组件暗黑模式整体评审 I1）。
+  设计变量页（和设计变量搜索的结果）写外壳当前主题的取值，夜间取值不同的括号里写另一个；组件页「设计变量」一节只写当前主题的取值（从 CSS 读出），切换后重新读。
 - 外壳与页面上的图标（搜索、菜单、关闭、复制与已复制、外链、本页目录标题、深浅色切换）对齐 HeroUI：heroui.com 的外壳用 lucide，
   HeroUI 自己的组件用 Gravity UI 图标，文档站在同一处用同一个图标——`lucide-react`（ISC，固定 0.533.0，原因见 `src/icons/DocsIcon.tsx`）与
   `@gravity-ui/icons`（MIT），只加在本包里，按名字引入、只打包用到的，经 `DocsIcon` 渲染（对读屏隐藏，尺寸取 `--size-*` 变量）。
@@ -79,7 +80,7 @@
 - **设备框与舞台**：设备框的画布 `docs.color.preview-canvas` 跟着主题（浅色卡片底白色，深色组件的页面底 #0C0C0C，待设计负责人认可）；舞台
   `docs.color.preview-stage` 不变（要与下面的代码面板连成一块）；`docs.color.stage` 只给设计变量页的阴影、圆角演示块，两种主题都是白色。
   设备容器只在暗黑模式下自成层叠上下文（`@ddmc-ds/ui` 的 `dark-only.css`），整屏蒙层不会盖到设备框外面。
-- **取值按主题**：设计变量页与组件页「设计变量」一节写当前主题的取值，夜间不同的括号里写另一个；所有行共用一个观察外壳主题的 MutationObserver（`src/theme/useDocsTheme.ts`）。
+- **取值按主题**：设计变量页与设计变量搜索的结果写当前主题的取值，夜间不同的括号里写另一个（`src/data/tokens.ts` 的 `tokenValueText`）；组件页「设计变量」一节只写当前主题的取值；所有行共用一个观察外壳主题的 MutationObserver（`src/theme/useDocsTheme.ts`）。
 - **缩略图**：总览缩略图深浅各一套（`src/thumbnails/`、`src/thumbnails/dark/`），`pnpm docs:thumbnails` 一起生成，按外壳当前主题只加载一套（见上面「栏目」一节）。
 - **测试**：`test/browser/preview-theme.test.tsx` 核对预览跟着外壳切换、首绘前写好主题（iframe 不闪白底）；系统深色下的「跟随系统」单独一个 Vitest project
   `system-dark`（Playwright 浏览器上下文就是系统深色，用例在 `test/system-dark/`），不在 "browser" project 的页面上临时切系统配色。

@@ -9,7 +9,7 @@
   - 阶段 3「基础组件」验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`；
   - 阶段 4、5 的原验收记录（`docs/superpowers/reports/2026-09-29-phase4-acceptance.md`、`2026-09-29-phase5-acceptance.md`）已加勘误，事实以修复波记录 `2026-09-29-phase4-5-fix-wave.md`（含接手时的勘误）与复验收报告 `2026-09-30-phase4-5-reacceptance.md` 为准；
   - 单文件 HTML 导出预算 2.2 MB（设计负责人 2026-09-30 决定 D-5，原为 2 MB）；
-  - 组件暗黑模式（分支 `feat/dark-mode`，计划 `docs/superpowers/plans/2026-10-09-dark-mode.md`）：D1–D6 完成（2026-10-13），**夜间取值里推不出与设计稿不一致的部分待设计负责人认可**，见下方「暗黑模式」一节与验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`；
+  - 组件暗黑模式（计划 `docs/superpowers/plans/2026-10-09-dark-mode.md`）：全部组件、7 个页面、文档站预览与导出都支持暗黑模式；**夜间取值里推不出的、与设计稿不一致的部分待设计负责人认可**，见下方「暗黑模式」一节与验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`；
   - 接手终验（含整体评审修复波，干净检出 `388aee8`，命令原始输出在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/`）：216 个测试文件、7,126 个用例全部通过；设计变量 909 个（2026-10-09 按现状重新数：`packages/tokens/dist/tokens.json` 里 `tokens` 数组的条目总数，含组件值 470、语义值 215、原始值 138、app 层 86；`388aee8` 当时是 896 个），代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7；7 个导出页 613 KB（提单）～ 2212 KB（首页），预算 2253 KB。
 
 ## 核心组件与楼层清单
@@ -64,7 +64,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 - **页面**：`PageView` 的 `theme` 参数（`'light'`/`'dark'`）写到页面根节点；页面配置（`page.json`）不加主题字段。页面骨架在暗黑模式下统一叠一层 16% 黑蒙层，
   背景图叠 60% 黑，内容图片（商品图、banner、广告位）不压暗。
 - **文档站与导出**：文档站的组件与页面预览跟着外壳的深浅色切换；导出页面默认跟随系统，查看器工具条的「主题」下拉可以切换浅色、深色。
-- **截图基准**：每个示例浅色、暗色各一张（各 286 张，暗色的文件名多一个 `-dark`），另有 7 个页面的整页暗色基准；浅色基准在暗黑模式的全部改动里一张没变。
+- **截图基准**：每个示例浅色、暗色各一张（各 287 张，暗色的文件名多一个 `-dark`），另有 7 个页面的整页暗色基准；暗黑模式之前已有的 286 张浅色基准一张没变（多的一张是横条「跟随页面主题」这个新示例的）。
   组件总览的缩略图深浅各一套，`pnpm docs:thumbnails` 一起生成。
 - **待确认**：夜间取值都登记成设计变量、标暂定。推不出的、设计稿之间说法不一的（如分割线夜间是 `#2D2D2D` 还是 `#515151`）列在治理阶段 6 的
   `tokens.darkPalette`、`tokens.darkDerived` 两项（`pnpm governance list --phase 6`），等设计负责人认可；改值只改设计变量，不改组件代码。
