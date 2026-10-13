@@ -260,7 +260,7 @@ describe('导出 product-detail（单文件 HTML）', () => {
         const device = page.locator('[data-ddmc-device]').first()
         await device.waitFor({ state: 'visible' })
         await page.getByLabel('主题').selectOption(choice)
-        await expect.poll(() => device.evaluate((el) => getComputedStyle(el).isolation), `系统${colorScheme}、主题 ${choice}`).toBe(isolation)
+        await expect.poll(() => device.evaluate((el) => getComputedStyle(el).isolation), { message: `系统${colorScheme}、主题 ${choice}` }).toBe(isolation)
       } finally {
         await context.close()
       }
