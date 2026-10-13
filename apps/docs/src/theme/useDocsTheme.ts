@@ -4,10 +4,25 @@
 import { useSyncExternalStore } from 'react'
 import type { ResolvedTheme } from './theme.js'
 
+// 所有订阅者共用一个观察者（D5 评审 Minor 5：设计变量页一页几百行都订阅，原来每个实例各建一个）：第一个订阅者到来时建，最后一个离开时断开
+const listeners = new Set<() => void>()
+let observer: MutationObserver | undefined
+
 function subscribe(onChange: () => void): () => void {
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => observer.disconnect()
+  listeners.add(onChange)
+  if (!observer) {
+    observer = new MutationObserver(() => {
+      for (const listener of [...listeners]) listener()
+    })
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  }
+  return () => {
+    listeners.delete(onChange)
+    if (listeners.size === 0 && observer) {
+      observer.disconnect()
+      observer = undefined
+    }
+  }
 }
 
 function snapshot(): ResolvedTheme {

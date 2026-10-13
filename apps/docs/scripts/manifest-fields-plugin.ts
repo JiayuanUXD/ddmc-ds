@@ -14,6 +14,7 @@
 // 字面量、引用不了常量，那里写同样的字面量，由 test/manifest-fields-plugin.test.ts 检查两者一致。
 // test/build-lazy.test.ts 钉住产物里清单 chunk 不含 rules 正文、propsSchema、variants。
 import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import type { ManifestEntry } from '../src/data/manifest.js'
 
@@ -33,10 +34,30 @@ export function pickManifestFields(entries: readonly ManifestEntry[]): ManifestE
   }))
 }
 
-export function manifestFieldsPlugin(): Plugin {
+/** 清单目录的默认位置：项目根（文档站 apps/docs）往上两级的 dist-manifest/，即仓库根——与 src/data/manifest.ts 的 import.meta.glob 指向同一处 */
+export function defaultManifestDir(projectRoot: string): string {
+  return resolve(projectRoot, '../../dist-manifest')
+}
+
+/** 两份清单的文件名 */
+const MANIFEST_FILES = ['components.json', 'blocks.json']
+
+export interface ManifestFieldsPluginOptions {
+  /** 清单目录（默认 defaultManifestDir(项目根)）：开发服务器启动时就盯着这里的两份清单 */
+  manifestDir?: string
+}
+
+export function manifestFieldsPlugin(options: ManifestFieldsPluginOptions = {}): Plugin {
   return {
     name: 'ddmc-docs-manifest-fields',
     enforce: 'pre',
+    // 组件暗黑模式 D5 评审 Minor 9：开发服务器一启动就把两份清单加进监听，不等第一次请求时 load 里的 addWatchFile。macOS 上 chokidar 用 FSEvents，
+    // 登记之后系统层的事件流要过一会儿才生效（test/manifest-fields-plugin.test.ts 的说明）；启动时就登记，第一次请求清单、紧接着重新生成清单的情况下
+    // 事件流早已生效。load 里的 addWatchFile 照旧保留（清单目录不在默认位置、或启动时还没有清单文件时靠它）
+    configureServer(server) {
+      const dir = options.manifestDir ?? defaultManifestDir(server.config.root)
+      server.watcher.add(MANIFEST_FILES.map((name) => join(dir, name)))
+    },
     load(id) {
       if (!MANIFEST_ID.test(id)) return
       const file = id.slice(0, -MANIFEST_FIELDS_QUERY.length)

@@ -9,7 +9,7 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
-import { MANIFEST_FIELDS_QUERY, manifestFieldsPlugin, pickManifestFields } from '../scripts/manifest-fields-plugin.js'
+import { defaultManifestDir, MANIFEST_FIELDS_QUERY, manifestFieldsPlugin, pickManifestFields } from '../scripts/manifest-fields-plugin.js'
 
 const MANIFEST_SOURCE = fileURLToPath(new URL('../src/data/manifest.ts', import.meta.url))
 
@@ -95,4 +95,35 @@ describe('开发服务器：重新生成清单后拿到新内容', () => {
     },
     20000,
   )
+})
+
+// D5 评审 Minor 9（选做，做了）：上面那条用例查明的窗口（FSEvents 的事件流比登记晚启动）在真实开发服务器上也在——第一次请求清单时才登记监听，
+// 紧接着重新生成清单就可能收不到事件。插件在开发服务器启动时（configureServer）就把两份清单加进监听，事件流在第一次请求之前就开始启动
+describe('开发服务器一启动就盯着清单', () => {
+  it('还没有任何请求时，dist-manifest/components.json 与 blocks.json 已经在监听列表里（configureServer 登记）', { timeout: 20000 }, async () => {
+    const repo = mkdtempSync(join(tmpdir(), 'ddmc-manifest-watch-'))
+    temps.push(repo)
+    const app = join(repo, 'app')
+    mkdirSync(app, { recursive: true })
+    mkdirSync(join(repo, 'dist-manifest'))
+    for (const name of ['components.json', 'blocks.json']) writeFileSync(join(repo, 'dist-manifest', name), JSON.stringify([fullEntry('名字')]))
+    const server = await createServer({
+      root: app,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [manifestFieldsPlugin({ manifestDir: join(repo, 'dist-manifest') })],
+      server: { fs: { allow: [repo] }, middlewareMode: true, hmr: false },
+    })
+    try {
+      const watched = () => server.watcher.getWatched()[join(repo, 'dist-manifest')] ?? []
+      await expect.poll(watched, { timeout: 5000, interval: 50 }).toEqual(expect.arrayContaining(['components.json', 'blocks.json']))
+    } finally {
+      await server.close()
+    }
+  })
+
+  it('不传 manifestDir 时盯的是项目根往上两级的 dist-manifest（文档站 apps/docs → 仓库根），与 src/data/manifest.ts 的 glob 指向同一处', () => {
+    const glob = readFileSync(MANIFEST_SOURCE, 'utf8').match(/import\.meta\.glob\('([^']+)components\.json'/)![1]!
+    expect(join(dirname(MANIFEST_SOURCE), glob)).toBe(defaultManifestDir(fileURLToPath(new URL('..', import.meta.url))) + '/')
+  })
 })

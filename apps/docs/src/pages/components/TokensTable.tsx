@@ -1,5 +1,6 @@
-// 「设计变量」（方案 §5.2）：这个组件用到的设计变量，取值在运行时从 CSS 变量读出（深色外壳只覆盖 docs.*，
-// 组件用到的变量取值不受影响）；颜色类带色块。
+// 「设计变量」（方案 §5.2）：这个组件用到的设计变量，取值在运行时从外壳 <html> 上的 CSS 变量读出；颜色类带色块。
+// 外壳写的 <html data-theme> 同样决定组件变量的取值（组件暗黑模式 D1 起 tokens.css 的组件与语义深色块按 [data-theme="dark"] 生效）：
+// 深色外壳里读到的是夜间值，所以外壳切换深浅色后要重新读一次（D5）。
 import { useEffect, useState } from 'react'
 import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
 import type { ManifestTokenRef } from '../../data/manifest.js'

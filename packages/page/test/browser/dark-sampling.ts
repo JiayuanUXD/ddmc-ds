@@ -12,8 +12,10 @@
 //    （不透明的 background-color，或每个色标都不透明的渐变）就停下，按 CSS 底色算；半透明的叠层（商品图上的浅灰叠色、主图顶上的渐变暗角）不挡住下面，接着往下找：
 //    - 图片：<img>、<svg>、<canvas>、<video>，带 url() 背景图的元素，用切图当遮罩的单色图层（mask-image）——内容图片不压暗（色板对比「商品图片蒙层」夜间 0%），
 //      保持原样的切图列在治理项 tokens.darkDerived；
-//    - CSS 底色里的品牌色、状态色：底色的 HSV 饱和度不低于 BRAND_SATURATION——品牌绿、价格红、橙、金色按钮的渐变（规则「按钮填充色不变」）都在 0.4 以上，
-//      浅色模式的各种浅底（#F2FBF5、#FFF5F5、#FFF8F2、#F2FAFF、#FFF9E5、#FFF1BF）都不超过 0.26，取 0.3 把两类分开；
+//    - CSS 底色里的品牌色、状态色：底色的 HSV 饱和度不低于 BRAND_SATURATION——品牌绿、价格红、橙、金色按钮的渐变（规则「按钮填充色不变」）实测都在 0.43 以上；
+//      浅色模式的浅底叠上 16% 蒙层后：最浅一档 #F2FBF5、#EBF8F0、#FFF5F5、#FFF8F2、#F2FAFF、#FFF9E5 在 0.04–0.10，第二档 #FFC1C2 0.24、#B3E9C6 0.24、
+//      #FFF1BF 0.25、#FFD7B3 0.30、#B3E1FF 0.30，棕色描边 #E3CA9E 0.30。取两类中间的 0.35（D5 评审 Minor 3：原来取 0.3，第二档浅底只差 0.001）。
+//      高饱和的浅色（如警示描边 #FFD86E，0.57）会被当成品牌色放过，这类颜色只用在描边上，不是大块底色；
 //    - 其余（不饱和的浅色 CSS 底色或渐变，或者一直找不到画东西的元素）都是浅色残留，用例失败。
 // 元素查找用 document.elementsFromPoint：取的时候临时让所有元素接收指针（不接收指针的元素 elementsFromPoint 会跳过），取完就去掉。
 import { page } from 'vitest/browser'
@@ -26,7 +28,7 @@ export const PATCH = 21
 /** 比它亮的底色要说得出来源（相对亮度，0–1） */
 export const LIGHT_LUMINANCE = 0.4
 /** 不低于它的算品牌色、状态色（HSV 饱和度，0–1） */
-export const BRAND_SATURATION = 0.3
+export const BRAND_SATURATION = 0.35
 
 export type SampleKind = 'dark' | 'image' | 'brand' | 'residue'
 

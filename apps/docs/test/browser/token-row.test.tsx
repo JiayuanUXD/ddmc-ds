@@ -257,3 +257,54 @@ describe('组件页「设计变量」一节的取值跟着外壳当前的主题�
     await expect.poll(() => rows().filter(({ path }) => changing.some((c) => c.path === path)).map((r) => r.value)).toEqual(changing.map(({ path }) => modes.get(path)!.light))
   })
 })
+
+// D5 评审 Minor 5：设计变量页一页几百行，每行都跟着外壳主题；原来每个组件实例各建一个 MutationObserver。改成模块里共用一个观察者
+describe('跟着外壳主题的组件共用一个观察者（useDocsTheme）', () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme
+  })
+
+  it('同时挂 60 行 TokenRow：只建一个 MutationObserver；切换主题时每一行都跟着变；全部卸载后观察者断开', async () => {
+    const Original = window.MutationObserver
+    const created: MutationObserver[] = []
+    let disconnected = 0
+    window.MutationObserver = class extends Original {
+      constructor(callback: MutationCallback) {
+        super(callback)
+        created.push(this)
+      }
+      override disconnect(): void {
+        disconnected++
+        super.disconnect()
+      }
+    }
+    try {
+      document.documentElement.dataset.theme = 'light'
+      const token: TokenEntry = {
+        path: 'color.bg.card',
+        cssVar: '--color-bg-card',
+        tier: 'semantic',
+        type: 'color',
+        value: '#FFFFFF',
+        label: '背景·卡片',
+        provisional: true,
+        figmaPath: 'color/bg/card',
+        modes: { light: '#FFFFFF', dark: '#1F1F1F' },
+      }
+      const screen = await render(
+        <div>
+          {Array.from({ length: 60 }, (_, i) => (
+            <TokenRow key={i} token={{ ...token, path: `${token.path}.${i}` }} preview={null} />
+          ))}
+        </div>,
+      )
+      expect(created.length, '60 行共用一个观察者').toBe(1)
+      document.documentElement.dataset.theme = 'dark'
+      await expect.poll(() => [...screen.container.querySelectorAll('[data-docs-token-value]')].every((el) => el.textContent === '#1F1F1F（浅色 #FFFFFF）')).toBe(true)
+      await screen.unmount()
+      expect(disconnected, '全部卸载后断开').toBe(1)
+    } finally {
+      window.MutationObserver = Original
+    }
+  })
+})

@@ -27,6 +27,7 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 import { uiBrowserProject, uiVitestPreset } from '@ddmc-ds/ui/vitest-preset'
 import { docsDataPlugins } from './scripts/docs-plugins.js'
@@ -99,6 +100,23 @@ function iconSubsetBrowserProject(name: string, testFile: string, iconNames: str
   }
 }
 
+/** "system-dark" project（组件暗黑模式 D5 评审 Minor 6）：与 "browser" project 同一套底子，只是浏览器上下文是系统深色（Playwright 的 colorScheme）——
+ * 外壳选「跟随系统」时预览跟随系统深色的路径（color-scheme: light dark 不闪白底、蒙层与 isolation 跟着系统）要在真的系统深色下核对。
+ * 单独一个 project、单独一个浏览器上下文：不在 "browser" project 的页面上临时切换系统配色，免得影响同时在跑的别的用例。
+ * 用例放在 test/system-dark/，"browser" 与 "unit" 都不会捡到。 */
+function systemDarkBrowserProject() {
+  const project = plainBrowserProject()
+  return {
+    ...project,
+    test: {
+      ...project.test,
+      name: 'system-dark',
+      include: ['test/system-dark/**/*.test.tsx'],
+      browser: { ...project.test.browser, provider: playwright({ contextOptions: { viewport: { width: 1280, height: 960 }, colorScheme: 'dark' } }) },
+    },
+  }
+}
+
 export default defineConfig({
   test: {
     projects: [
@@ -119,6 +137,7 @@ export default defineConfig({
         },
       },
       plainBrowserProject(),
+      systemDarkBrowserProject(),
       iconSubsetBrowserProject('icon-safety-net', 'test/icon-safety-net.test.tsx', DOCS_ICON_NAMES),
       iconSubsetBrowserProject(
         'icon-safety-net-counterproof',
