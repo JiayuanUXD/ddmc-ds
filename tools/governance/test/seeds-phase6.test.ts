@@ -198,19 +198,21 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   })
 
   // 组件暗黑模式 D4：直接 <img> 的切图逐个看过暗色截图，单色的换成了颜色取设计变量的单色图层；没换、夜间保持原样的列进 tokens.darkDerived
-  it('tokens.darkDerived：列出夜间保持原样的 6 张切图（路径、颜色、理由），摘要点名个数与处理办法', () => {
+  // D4 评审修复轮：「榜单」未选中图标是纯单色切图，改为着色（I1），移出清单；「免配送费」子卡底图、今日疯抢翻牌卡切图自带白底（Minor 1、2），补进清单
+  it('tokens.darkDerived：列出夜间保持原样的 7 张切图（路径、颜色、理由），摘要点名个数与处理办法', () => {
     const i = item('tokens.darkDerived')
     const lines = i.detail!.split('\n').filter((l) => l.startsWith('[保持原样的切图] '))
     expect(lines.map((l) => /^\[保持原样的切图\] (\S+?)：/.exec(l)?.[1])).toEqual([
-      'packages/ui/src/tab-bar/assets/rank-default.svg',
       'packages/ui/src/tab-bar/assets/rank-selected.svg',
       'packages/biz/src/product-card/assets/tag-expand.svg',
+      'packages/biz/src/today-frenzy/assets/flip-card.svg',
       'packages/blocks/src/profile-header/assets/member-years-badge.svg',
+      'packages/blocks/src/profile-header/assets/subcard-delivery.png',
       'packages/blocks/src/ad-slot/assets/placeholder.png',
       'packages/blocks/src/product-summary/assets/sincerity-card.png',
     ])
     for (const l of lines) expect(l).toMatch(/颜色画在图片里（[^）]+），夜间不跟着变；理由：.{20,}/)
-    expect(i.summary).toMatch(/保持原样、等设计负责人定的 6 张/)
+    expect(i.summary).toMatch(/保持原样、等设计负责人定的 7 张/)
     expect(i.summary).toMatch(/单色图层/)
   })
 
@@ -225,6 +227,9 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     const s = item('tokens.darkDerived').summary
     for (const node of ['6887:1440', '5862:21682', '5834:21113', '5834:21153', '2310:69916', '5834:23108', '5834:21941', '6887:86373', '517:25910', '2310:68625']) expect(s, node).toContain(node)
     expect(s).toMatch(/走查[^。]*先取对照表与规则/)
+    // 评审 Minor 7：标注里带 ✅ 的（走查认为稿里已经改了）要转述出来；分割线一问牵动的设计变量最多，列为合入 main 之前要定的头号问题
+    expect(s).toMatch(/带 ✅[^。]*5862:21682[^。]*5834:21113[^。]*5834:21153[^。]*5834:23108[^。]*5834:21941/)
+    expect(s).toMatch(/合入 main 之前[^。]*分割线夜间是 #2D2D2D 还是 #515151/)
   })
 
   it('import 不读文件：只有访问 SEEDS[6] 才生成（与阶段 1 的 tokens.provisional 一样懒加载）', async () => {

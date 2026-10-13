@@ -55,7 +55,8 @@ export interface TabBarIconAssetSpec {
 /**
  * 组件暗黑模式 D4：线条切图（未选中整张图标、选中时叠在渐变块上的线条，颜色都是 #1A1A1A 画在图片里）夜间换成主要图标色的单色图层
  * （color.icon.primary：浅色 #1A1A1A 与切图相同，夜间 #F9F9F9——Figma J8ggVhfJYKHceGctw21hOo 2102:33436 分类页夜间帧的底部导航，线条与填充都是 #F9F9F9）；
- * 选中的绿色渐变块不变（同一夜间帧里渐变块与白天相同），不着色。榜单（rank）切图是 #333333、选中态还把渐变画在同一张图里，没有夜间稿，骨架也没用到，保持原样。
+ * 选中的绿色渐变块不变（同一夜间帧里渐变块与白天相同），不着色。榜单（rank）未选中的切图是纯单色 #333333，与其余未选中图标同类，同样换成主要图标色
+ * （浅色仍画原切图，像素不变；D4 评审 I1）；选中态把线条与金色渐变奖杯画在同一张图里，换成单色图层会把渐变一起染掉，没有夜间稿，保持原样（tokens.darkDerived）。
  */
 const OUTLINE = vars.color.icon.primary
 
@@ -91,7 +92,7 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
     // 换算：top 5.09/30=16.9667%；left (30-2.95-24.1)/30 恰好也是 2.95/30=9.8333%（24.1 在 30 里
     // 左右对称）；bottom (30-5.09-21.8)/30=3.11/30=10.3667%。default/selected 是同一份绝对定位，
     // 只换图，因此两个状态的 inset 相同。
-    default: [{ src: rankDefaultSrc, inset: '16.9667% 9.8333% 10.3667% 9.8333%' }],
+    default: [{ src: rankDefaultSrc, inset: '16.9667% 9.8333% 10.3667% 9.8333%', tint: OUTLINE }],
     selected: [{ src: rankSelectedSrc, inset: '16.9667% 9.8333% 10.3667% 9.8333%' }],
   },
   cart: {

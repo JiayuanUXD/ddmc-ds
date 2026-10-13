@@ -229,3 +229,14 @@ describe('分割线（Figma J8ggVhfJYKHceGctw21hOo 7256:27929 规则「所有分
   })
 })
 
+describe('订单商品的灰色标签（评审 Minor 3：同一条规则「标签-填充色替换为6号色#2D2D2D」，Figma J8ggVhfJYKHceGctw21hOo 7256:27809）', () => {
+  it('「不支持开发票」灰标签夜间底 #2D2D2D，与 Tag 灰色标签一致；浅色仍是 #F5F5F5', async () => {
+    for (const [theme, bg] of [['dark', '#2D2D2D'], ['light', '#F5F5F5']] as const) {
+      const screen = await renderIn(theme, 'OrderItem')
+      const tag = [...screen.container.querySelectorAll<HTMLElement>('[data-ddmc-component="Tag"]')].find((t) => t.textContent === '不支持开发票')!
+      expect(getComputedStyle(tag).backgroundColor, theme).toBe(rgb(bg))
+      await screen.unmount()
+    }
+  })
+})
+

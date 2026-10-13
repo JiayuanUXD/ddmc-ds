@@ -9,7 +9,7 @@ const SCREEN_WIDTH = Number.parseFloat(values.layout.screen.width)
  * 图片资源）。颜色取自本仓库色板（primitive 层，与设计稿无对应关系，仅用于区分示例中的几张幻灯片），
  * 不是写死的十六进制字面量。宽度取参考机型屏宽，整宽轮播里按 1:1 显示，高度仍是 280。 */
 function placeholderSlide(label: string, bg: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SCREEN_WIDTH}" height="280"><rect width="${SCREEN_WIDTH}" height="280" fill="${bg}"/><text x="50%" y="50%" font-size="28" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">${label}</text></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SCREEN_WIDTH}" height="280"><rect width="${SCREEN_WIDTH}" height="280" fill="${bg}"/><text x="50%" y="50%" font-size="28" fill="${values.color.white['1000']}" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">${label}</text></svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 

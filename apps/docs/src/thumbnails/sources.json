@@ -227,7 +227,7 @@
     "HomeIndicator": {
       "demo": "light-on-light-bg",
       "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/home-indicator-light-on-light-bg-chromium-darwin.png",
-      "demoHash": "bf832c5c4f509bec279acdad86574885a6d4cc99b16469127794380eb90e1120",
+      "demoHash": "d96bc5c06800a91ed4e2825f659df4b0c81e4d3e9b5d6b8dffb690691efa586e",
       "baselineHash": "3bcde435e48d5f4acab40251251b8e877dded5fe767eaa35d0f6e73f237ba647",
       "pixelWidth": 1170,
       "pixelHeight": 102
@@ -251,7 +251,7 @@
     "IconGrid": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/icon-grid-default-chromium-darwin.png",
-      "demoHash": "c517e18d00329fa3453ef7c3908c0b4e3359934c7557a488be731aede2d144ec",
+      "demoHash": "0c5e91527932df7f613564d72915faaee0d40ae1cfe62bcfeacea0093fdd2b3e",
       "baselineHash": "fe7fbcc222dc4a240ee3f0249d0fbbd5b2cca40060698b1716040cc26124fc1d",
       "pixelWidth": 1170,
       "pixelHeight": 567
@@ -499,7 +499,7 @@
     "ProductInfoList": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/product-info-list-default-chromium-darwin.png",
-      "demoHash": "60492cee9b1e438e19905a8d79a75c91c73d5880f7de8d229441c71f9c3aaf8f",
+      "demoHash": "06d01682030af49bc8851b0838c489df0dd373883fac9047117828ce14a3f2f0",
       "baselineHash": "29dd4eb2aceff2aca92d9701a3dfa2511e6706fcce9b5f97712bb52f32009dce",
       "pixelWidth": 927,
       "pixelHeight": 594
@@ -611,7 +611,7 @@
     "SearchBar": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/search-bar-default-chromium-darwin.png",
-      "demoHash": "e02f1152ec235f89e7490ede913fb80a1dfe655d4404d1a4e0bd681ce2a3e36e",
+      "demoHash": "815a516df4020d81f0b86d7430c8e3a6f33c20f542cba0b2e9730d518048f92a",
       "baselineHash": "4f812ca28f0faa30a27b200648949e6c629df046f4d990f9ba8b4ba94586a0a5",
       "pixelWidth": 1170,
       "pixelHeight": 144
@@ -763,7 +763,7 @@
     "TodayFrenzy": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/today-frenzy-default-chromium-darwin.png",
-      "demoHash": "02aaa9f28e8ec8971a74c5f42a097088ef9fe6760f9dc35fa62557f169e815bd",
+      "demoHash": "c00b7c451b4ae70ade026d1f00cd4d0ecadabcd098787b3d01fd5a134b5603a7",
       "baselineHash": "a4454ed9516c53fe9b2d9804c3d9d0f431de69b5cdfb226722dc8ee1f902f8be",
       "pixelWidth": 1170,
       "pixelHeight": 522

@@ -177,3 +177,12 @@ describe('D4 标签：配色说明「标签-填充色替换为6号色#2D2D2D」�
   })
 })
 
+describe('D4 评审修复轮', () => {
+  it('keyboard.key-secondary-bg 的说明写对字母键底的引用（Minor 6：keyboard.key-bg 浅色是 color.white.1000，不是 color.bg.card）', () => {
+    const d = leaf(read('component/keyboard.json'), 'keyboard.key-secondary-bg').$description!
+    expect(d).toContain('keyboard.key-bg')
+    expect(d).toContain('color.white.1000')
+    expect(d).not.toContain('浅色仍引用 color.bg.card')
+  })
+})
+

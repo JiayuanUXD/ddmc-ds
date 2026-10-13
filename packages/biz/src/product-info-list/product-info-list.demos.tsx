@@ -7,7 +7,7 @@ export const demos: Demo[] = [
     name: 'default',
     label: '默认态（含单值、备注、多值与说明）',
     render: () => (
-      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: '#F5F5F5' }}>
+      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: vars.color.bg.page }}>
         <ProductInfoList
           title="详情"
           rows={[

@@ -92,3 +92,26 @@ describe('商卡 ProductCard（Figma J8ggVhfJYKHceGctw21hOo 7256:27749「我的-
   })
 })
 
+describe('示例的衬底跟随主题（评审 I2：原来写死 #F5F5F5 或浅绿渐变，夜间外面一圈浅色）', () => {
+  for (const [contract, name] of [['TodayFrenzy', 'default'], ['IconGrid', 'default'], ['IconGrid', 'with-indicator'], ['ProductInfoList', 'default']] as const) {
+    it(`${contract}/${name}：衬底浅色 #F5F5F5、夜间页面底 #0C0C0C`, async () => {
+      for (const [theme, bg] of [['dark', '#0C0C0C'], ['light', '#F5F5F5']] as const) {
+        const screen = await renderIn(theme, contract, name)
+        expect(getComputedStyle(screen.container.querySelector<HTMLElement>('[data-theme] > div')!).backgroundColor, theme).toBe(rgb(bg))
+        await screen.unmount()
+      }
+    })
+  }
+
+  for (const name of ['default', 'without-ai']) {
+    it(`SearchBar/${name}：衬底代表首页头部的背景（浅绿渐变），按规则「背景图叠加60%的黑色」夜间叠黑 60%、浅色这一层全透明`, async () => {
+      for (const [theme, layer] of [['dark', 'rgba(0, 0, 0, 0.6)'], ['light', 'rgba(0, 0, 0, 0)']] as const) {
+        const screen = await renderIn(theme, 'SearchBar', name)
+        const image = getComputedStyle(screen.container.querySelector<HTMLElement>('[data-theme] > div')!).backgroundImage
+        expect(image.startsWith(`linear-gradient(${layer}, ${layer}), linear-gradient(`), theme).toBe(true)
+        await screen.unmount()
+      }
+    })
+  }
+})
+

@@ -21,8 +21,9 @@ const TAG_TONES = {
   discount: { border: 'color.status.error-border', text: 'color.status.error' },
   // 营销标签 10204:24251：底 #F2FBF5（color.bg.brand-subtle）、描边 #B3E9C6（color.status.success-border）、文字 #00B740（color.brand.default）
   marketing: { bg: 'color.bg.brand-subtle', border: 'color.status.success-border', text: 'color.brand.default' },
-  // 营销标签 10204:24256：底 #F5F5F5（color.bg.page）、描边 #E1E1E1→color.border.default（ΔE 1.10）、文字 #808080（color.text.tertiary）
-  neutral: { bg: 'color.bg.page', border: 'color.border.default', text: 'color.text.tertiary' },
+  // 营销标签 10204:24256：底 #F5F5F5、描边 #E1E1E1→color.border.default（ΔE 1.10）、文字 #808080（color.text.tertiary）。
+  // 底取灰色标签浅底 tag.bg-neutral-subtle（浅色与原来的 color.bg.page 同值）：夜间按「标签-填充色替换为6号色」是 #2D2D2D，与 Tag 灰色标签一致（组件暗黑模式 D4 评审 Minor 3）
+  neutral: { bg: 'tag.bg-neutral-subtle', border: 'color.border.default', text: 'color.text.tertiary' },
 } as const
 
 const hairlineBottom = `${vars.size['0-5']} solid ${vars.color.border.default}`

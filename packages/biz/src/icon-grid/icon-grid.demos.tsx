@@ -22,7 +22,7 @@ export const demos: Demo[] = [
     name: 'default',
     label: '五列十宫格（默认态）',
     render: () => (
-      <div style={{ width: vars.layout.screen.width, padding: '8px 9px', background: '#F5F5F5' }}>
+      <div style={{ width: vars.layout.screen.width, padding: '8px 9px', background: vars.color.bg.page }}>
         <IconGrid items={mockItems} columns={5} onSelect={() => {}} />
       </div>
     ),
@@ -31,7 +31,7 @@ export const demos: Demo[] = [
     name: 'with-indicator',
     label: '带分页指示器',
     render: () => (
-      <div style={{ width: vars.layout.screen.width, padding: '8px 9px', background: '#F5F5F5' }}>
+      <div style={{ width: vars.layout.screen.width, padding: '8px 9px', background: vars.color.bg.page }}>
         <IconGrid items={mockItems} columns={5} activePage={0} totalPages={2} onSelect={() => {}} />
       </div>
     ),

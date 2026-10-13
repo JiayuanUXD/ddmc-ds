@@ -43,9 +43,12 @@ export const demos: Demo[] = [
     name: 'with-content',
     label: '包裹子内容（如商品图占位）',
     render: () => (
-      <Squircle radius="card" className="flex h-72 w-72 items-center justify-center bg-page">
-        <span className="type-standard-12 text-secondary">图片</span>
-      </Squircle>
+      // 占位块放在卡片上（真实场景是卡片里的商品图占位）：浅色白卡上的浅灰块与原来一样，夜间卡片底与页面底不同色，占位块不会与衬底同色消失（D4 评审 Minor 4）
+      <div className="bg-card">
+        <Squircle radius="card" className="flex h-72 w-72 items-center justify-center bg-page">
+          <span className="type-standard-12 text-secondary">图片</span>
+        </Squircle>
+      </div>
     ),
   },
 ]

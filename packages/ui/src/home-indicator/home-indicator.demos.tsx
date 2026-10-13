@@ -6,7 +6,8 @@ export const demos: Demo[] = [
     name: 'light-on-light-bg',
     label: 'light 模式（浅色页面，黑色横条）',
     render: () => (
-      <div className="bg-page">
+      // 示例表示「浅色页面上的黑横条」：衬底写 data-theme="light"，暗黑模式下这一块仍是浅色页面（mode="light" 是页面主动指定，横条不随主题变；D4 评审 Minor 4）
+      <div data-theme="light" className="bg-page">
         <HomeIndicator mode="light" />
       </div>
     ),
@@ -26,7 +27,8 @@ export const demos: Demo[] = [
     name: 'light',
     label: '浅色页面（黑色横条）',
     render: () => (
-      <div className="bg-page">
+      // 示例表示「浅色页面上的黑横条」：衬底写 data-theme="light"，暗黑模式下这一块仍是浅色页面（mode="light" 是页面主动指定，横条不随主题变；D4 评审 Minor 4）
+      <div data-theme="light" className="bg-page">
         <HomeIndicator mode="light" />
       </div>
     ),

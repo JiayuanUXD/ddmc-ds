@@ -72,15 +72,18 @@ export interface TintedImgProps extends ImgHTMLAttributes<HTMLImageElement> {
  * - 浅色：原样画 `<img>`（只多一个 display:none 的兄弟节点，像素与布局都不变）；
  * - 暗黑模式：隐藏 `<img>`，显示一个同尺寸的 `<span>`，背景色取 tint（设计变量），切图当遮罩——形状与抗锯齿跟切图一致，颜色跟着主题变；
  * - 显示与否由 dark-only.css 的两个开关决定（与颜色变量同一套主题选择器：就近的 data-theme 说了算、跟随系统、显式浅色压住系统深色），不读 JS。
- * `<img>` 在浅色下是块级（display 开关打开时取 block）：只用在本来就是块级的切图上（`block` 类，或 flex 容器里被块级化的子项）。
+ * `<img>` 在浅色下是块级（display 开关打开时取 block）：只用在本来就是块级的切图上（`block` 类，或 flex 容器里被块级化的子项）；
+ * 不要在 style 里写 display——内联样式会压过显示开关（两个节点会同时显示或同时隐藏）。传了有意义的 alt 时，夜间由单色图层用 role="img" 朗读。
  * 不增加字节：切图地址只引用一次，两个节点共用。
  */
 export function TintedImg({ src, tint, tintStyle, className, style, ...rest }: TintedImgProps) {
+  // 有意义的 alt（D4 评审 Minor 5）：夜间 <img> 是 display:none、退出无障碍树，单色图层接着用 role="img" + aria-label 朗读同一段文字；alt 为空（装饰图）时单色图层 aria-hidden
+  const label = rest.alt ? { role: 'img', 'aria-label': rest.alt } : { 'aria-hidden': true as const }
   return (
     <>
       <img src={src} {...rest} className={['ddmc-light-only', className].filter(Boolean).join(' ')} style={style} />
       <span
-        aria-hidden="true"
+        {...label}
         data-part="tinted-img"
         className={['ddmc-dark-only', className].filter(Boolean).join(' ')}
         style={{ ...style, ...tintMaskStyle(src, tint, tintStyle?.maskSize as string | undefined), ...tintStyle }}

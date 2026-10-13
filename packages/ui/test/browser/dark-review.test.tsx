@@ -300,3 +300,75 @@ describe('半屏面板 Sheet（Figma J8ggVhfJYKHceGctw21hOo 2102:33254 分类页
   })
 })
 
+// D4 评审修复轮（.superpowers/sdd/dark-mode/review-D4.md）
+const luminance = (rgbText: string) => {
+  const [r, g, b] = rgbText.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi! + 0.05) / (lo! + 0.05)
+}
+
+describe('底部导航每个切图图标夜间都看得见（评审 I1：6-tab 示例里的「榜单」）', () => {
+  it('Figma J8ggVhfJYKHceGctw21hOo 2102:33436；6-tab 示例夜间，每个未选中 tab 的切图都换成单色图层（原切图不显示），与底部导航底的对比不低于 3:1', async () => {
+    const d = demos.TabBar!.find((x) => x.name === 'six-tab')!
+    const screen = await render(<div data-theme="dark">{d.render()}</div>)
+    const bar = screen.container.querySelector<HTMLElement>('[data-ddmc-component="TabBar"]')!
+    const barBg = getComputedStyle(bar).backgroundColor
+    const unselected = [...bar.querySelectorAll<HTMLElement>('[role="tab"][aria-selected="false"]')]
+    expect(unselected.map((t) => t.textContent)).toEqual(['首页', '分类', '榜单', '购物车', '我的'])
+    for (const tab of unselected) {
+      const shown = [...tab.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none')
+      expect(shown, `${tab.textContent} 夜间还显示原切图`).toHaveLength(0)
+      const tints = [...tab.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')].filter((t) => getComputedStyle(t).display !== 'none')
+      expect(tints.length, `${tab.textContent} 没有单色图层`).toBeGreaterThan(0)
+      for (const t of tints) expect(contrast(getComputedStyle(t).backgroundColor, barBg), tab.textContent!).toBeGreaterThanOrEqual(3)
+    }
+  })
+})
+
+describe('TintedImg 有意义的 alt 夜间不丢（评审 Minor 5）', () => {
+  it('传了 alt：浅色由 <img> 朗读；夜间 <img> 隐藏，单色图层带 role="img" 与同样的 aria-label；alt 为空时单色图层仍是 aria-hidden', async () => {
+    const screen = await render(
+      <>
+        <div data-theme="dark" data-testid="dark"><TintedImg src={PNG_1X1} tint="var(--color-icon-primary)" alt="设置" className="block" style={{ width: '16px', height: '16px' }} /></div>
+        <div data-theme="dark" data-testid="decor"><TintedImg src={PNG_1X1} tint="var(--color-icon-primary)" alt="" className="block" style={{ width: '16px', height: '16px' }} /></div>
+      </>,
+    )
+    const dark = screen.container.querySelector('[data-testid="dark"] [data-part="tinted-img"]')!
+    expect(dark.getAttribute('role')).toBe('img')
+    expect(dark.getAttribute('aria-label')).toBe('设置')
+    expect(dark.hasAttribute('aria-hidden')).toBe(false)
+    expect(screen.container.querySelector('[data-testid="dark"] img')!.getAttribute('alt')).toBe('设置')
+    const decor = screen.container.querySelector('[data-testid="decor"] [data-part="tinted-img"]')!
+    expect(decor.getAttribute('aria-hidden')).toBe('true')
+    expect(decor.hasAttribute('role')).toBe(false)
+  })
+})
+
+describe('示例的衬底（评审 Minor 4）', () => {
+  it('HomeIndicator 的 light 两个示例表示「浅色页面上的黑横条」：夜间衬底仍是浅色 #F5F5F5、横条仍是黑色', async () => {
+    for (const name of ['light', 'light-on-light-bg']) {
+      const d = demos.HomeIndicator!.find((x) => x.name === name)!
+      const screen = await render(<div data-theme="dark">{d.render()}</div>)
+      const backdrop = screen.container.querySelector<HTMLElement>('[data-theme="dark"] > div')!
+      expect(getComputedStyle(backdrop).backgroundColor, name).toBe(rgb('#F5F5F5'))
+      expect(getComputedStyle(screen.container.querySelector('[data-ddmc-component="HomeIndicator"] > div')!).backgroundColor, name).toBe(rgb('#000000'))
+      await screen.unmount()
+    }
+  })
+
+  it('Squircle 的 with-content 示例：占位块与它外面的底两种模式都分得开（夜间不与页面底同色消失）', async () => {
+    const d = demos.Squircle!.find((x) => x.name === 'with-content')!
+    for (const theme of ['dark', 'light'] as const) {
+      const screen = await render(<div data-theme={theme} className="bg-page">{d.render()}</div>)
+      const block = screen.container.querySelector<HTMLElement>('[data-ddmc-component="Squircle"]')!
+      let parent = block.parentElement!
+      while (getComputedStyle(parent).backgroundColor === 'rgba(0, 0, 0, 0)') parent = parent.parentElement!
+      expect(getComputedStyle(block).backgroundColor, theme).not.toBe(getComputedStyle(parent).backgroundColor)
+      await screen.unmount()
+    }
+  })
+})
+

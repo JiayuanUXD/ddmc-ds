@@ -10,7 +10,7 @@ const SCREEN = { width: Number.parseFloat(values.layout.screen.width), height: N
  * 资源，见 swiper/rules.md「决策：示例幻灯片用内嵌 SVG data URI」同样的理由）。颜色取自本仓库色板
  * primitive 层，不是写死的十六进制字面量。尺寸是参考机型整屏。 */
 function placeholderImage(label: string, bg: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SCREEN.width}" height="${SCREEN.height}"><rect width="${SCREEN.width}" height="${SCREEN.height}" fill="${bg}"/><text x="50%" y="50%" font-size="28" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">${label}</text></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SCREEN.width}" height="${SCREEN.height}"><rect width="${SCREEN.width}" height="${SCREEN.height}" fill="${bg}"/><text x="50%" y="50%" font-size="28" fill="${values.color.white['1000']}" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">${label}</text></svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 

@@ -47,14 +47,8 @@
     "member-bg": {
       "$type": "gradient",
       "$value": [
-        {
-          "color": "#FFF4D9",
-          "position": 0.096
-        },
-        {
-          "color": "#FFFAED",
-          "position": 0.635
-        }
+        { "color": "#FFF4D9", "position": 0.096 },
+        { "color": "#FFFAED", "position": 0.635 }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -68,14 +62,8 @@
     "member-button-bg": {
       "$type": "gradient",
       "$value": [
-        {
-          "color": "#FFECBE",
-          "position": 0.0079
-        },
-        {
-          "color": "#F1CE7C",
-          "position": 0.9918
-        }
+        { "color": "#FFECBE", "position": 0.0079 },
+        { "color": "#F1CE7C", "position": 0.9918 }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -100,14 +88,8 @@
     "regular-bg": {
       "$type": "gradient",
       "$value": [
-        {
-          "color": "#FFEDED",
-          "position": 0.096
-        },
-        {
-          "color": "#FFF0F0",
-          "position": 0.635
-        }
+        { "color": "#FFEDED", "position": 0.096 },
+        { "color": "#FFF0F0", "position": 0.635 }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -121,14 +103,8 @@
     "cta-bg": {
       "$type": "gradient",
       "$value": [
-        {
-          "color": "#FF0D01",
-          "position": 0
-        },
-        {
-          "color": "#FFA439",
-          "position": 1.1095
-        }
+        { "color": "#FF0D01", "position": 0 },
+        { "color": "#FFA439", "position": 1.1095 }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -142,14 +118,8 @@
     "expand-bg": {
       "$type": "gradient",
       "$value": [
-        {
-          "color": "#FF3133",
-          "position": 0
-        },
-        {
-          "color": "#FFA439",
-          "position": 1
-        }
+        { "color": "#FF3133", "position": 0 },
+        { "color": "#FFA439", "position": 1 }
       ],
       "$extensions": {
         "com.ddmc": {
