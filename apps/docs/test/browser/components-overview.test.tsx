@@ -505,10 +505,12 @@ describe('组件总览：暗色缩略图按主题按需加载', () => {
     await page.viewport(1440, 900)
   })
 
-  /** 这一页请求过的缩略图地址（Resource Timing），按深浅两套分开 */
-  function requestedThumbnails(): { light: string[]; dark: string[] } {
+  /** since（performance.now()）之后发起的缩略图请求（Resource Timing），按深浅两套分开。按发起时间筛，不靠 clearResourceTimings：
+   * 上一个用例里已经发出、还没下载完的请求，会在清空之后才记进来（实测：上一个用例切回浅色时附近几张浅色缩略图的请求，落在了下一个用例里） */
+  function requestedThumbnails(since: number): { light: string[]; dark: string[] } {
     const urls = performance
       .getEntriesByType('resource')
+      .filter((entry) => entry.startTime >= since)
       .map((entry) => entry.name)
       .filter((url) => /\/thumbnails\/(?:dark\/)?[^/?]+\.webp/.test(url))
     return { light: urls.filter((url) => !url.includes('/thumbnails/dark/')), dark: urls.filter((url) => url.includes('/thumbnails/dark/')) }
@@ -523,7 +525,7 @@ describe('组件总览：暗色缩略图按主题按需加载', () => {
   // 浏览器只请求 <img> 上的地址：所以主要看 DOM——当前主题那一套的地址在全部卡片上，另一套一个都没有；另外看 Resource Timing 里没有另一套的请求
   // （同一个测试文档里加载过的图会走内存缓存、不再出现在 Resource Timing 里，所以只断言「另一套没有」，不断言「这一套有多少」）
   it('浅色：全部卡片都是浅色缩略图的地址，暗色的一个都不请求；切到深色后全部换成暗色缩略图（thumbnails/dark/<名>.webp）、浅色的不再请求；切回浅色又是浅色', async () => {
-    performance.clearResourceTimings()
+    let since = performance.now()
     document.documentElement.dataset.theme = 'light'
     const screen = await renderOverview()
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
@@ -532,15 +534,15 @@ describe('组件总览：暗色缩略图按主题按需加载', () => {
     expect(thumbnailSrcs().dark).toEqual([])
     const button = overviewCard('Button')
     await waitForThumbnail(button)
-    expect(requestedThumbnails().dark, '浅色时一张暗色缩略图都不请求').toEqual([])
+    expect(requestedThumbnails(since).dark, '浅色时一张暗色缩略图都不请求').toEqual([])
 
-    performance.clearResourceTimings()
+    since = performance.now()
     await screen.getByRole('radio', { name: '深色' }).click()
     await expect.poll(() => thumbnailSrcs().dark.length).toBe(allContracts.length)
     expect(thumbnailSrcs().light, '深色时没有一张浅色缩略图的地址').toEqual([])
     expect(button.querySelector('img')!.getAttribute('src')).toMatch(/\/thumbnails\/dark\/Button\.webp/)
     await waitForThumbnail(button)
-    expect(requestedThumbnails().light, '深色时不再请求浅色缩略图').toEqual([])
+    expect(requestedThumbnails(since).light, '深色时不再请求浅色缩略图').toEqual([])
 
     await screen.getByRole('radio', { name: '浅色' }).click()
     await expect.poll(() => thumbnailSrcs().light.length).toBe(allContracts.length)
@@ -548,7 +550,7 @@ describe('组件总览：暗色缩略图按主题按需加载', () => {
   })
 
   it('一打开就是深色：第一次渲染就是暗色缩略图的地址，一张浅色的都不请求', async () => {
-    performance.clearResourceTimings()
+    const since = performance.now()
     window.localStorage.setItem(THEME_STORAGE_KEY, 'dark')
     document.documentElement.dataset.theme = 'dark'
     const screen = await renderOverview()
@@ -556,7 +558,7 @@ describe('组件总览：暗色缩略图按主题按需加载', () => {
     expect(thumbnailSrcs().dark, '第一次渲染就是暗色缩略图').toHaveLength(allContracts.length)
     const button = overviewCard('Button')
     await waitForThumbnail(button)
-    expect(requestedThumbnails().light, '深色时一张浅色缩略图都不请求').toEqual([])
+    expect(requestedThumbnails(since).light, '深色时一张浅色缩略图都不请求').toEqual([])
   })
 
   it('深色：每张卡片都用自己的暗色缩略图，组件内容居中（±2px）、没有被裁掉，缩略图至少是显示尺寸的 2 倍像素', { timeout: 120_000 }, async () => {
