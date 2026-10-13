@@ -219,3 +219,33 @@ structure、文档站（含首屏预算 build-lazy、缩略图新鲜度）、exp
 7. 第二个提交的提交信息里节点数写的是 D4 在「暗黑模式」文件里的合计（61），那个提交实际加了 56 个；不能 amend，在这里更正。
 8. 导出首页余量降到 22,562 字节（22 KB），D5 给查看器加深浅切换时要盯住。
 9. `toast-basic` 的暗色基准在两次生成之间有一块 ≤3 级的抖动（浅色同一处也有），默认比较器下稳定；如果以后改成严格比较器会时好时坏。
+
+## 11. 评审修复（`.superpowers/sdd/dark-mode/review-D4.md`，主会话裁定）
+
+评审结论 Spec ❌、Needs fixes：Important 2、Minor 8。全部按裁定处理，推不出的进 `tokens.darkDerived`（经 CLI），没有新增设计变量。先写测试留 RED（`red-fix1/red.txt`：ui 4、biz 6、blocks 1、structure 1、governance 2、tokens 1 条失败），再改；示例颜色守卫的第二条（例外要写理由、例外过期报错）是登记搜索栏那处例外时一起加的，RED 时还没有。
+
+| # | 问题 | 处理 |
+|---|---|---|
+| I1 | 底部导航「榜单」未选中图标夜间看不见（`#333333` 在 `#1F1F1F` 上约 1.4:1） | `rank.default` 加 `tint: OUTLINE`（纯单色切图，与其余未选中图标同类）；选中态线条与渐变画在同一张图里，保持原样。新断言：6-tab 示例夜间每个未选中 tab 都不显示原切图、单色图层与底部导航底的对比不低于 3:1（RED 时「榜单」失败）。`UNTINTED_ASSETS` 去掉 `rank-default.svg`，重新 seed 阶段 6；重录 `tab-bar-six-tab-dark` |
+| I2 | 4 个示例、6 张暗色基准还是浅色衬底 | `today-frenzy`、`icon-grid` ×2、`product-info-list` 的 `#F5F5F5` 改成 `vars.color.bg.page`；`search-bar` ×2 的浅绿渐变代表首页头部背景，改成 `withImageDim(linear-gradient(#E8F5E9, 页面底))`——浅色这一层全透明、像素不变，夜间按「背景图叠加60%的黑色」压暗（`#E8F5E9` 设计变量里没有，登记为例外）。全仓扫一遍：另外两处 `#ffffff`（swiper、image-viewer 示例内容图 SVG 的字色）改用 `values.color.white`；新增守卫 `tools/structure/test/demo-colors.test.ts`：示例代码（去掉注释）里不许有十六进制颜色，例外要写理由、例外过期会报错。补「示例衬底跟随主题」断言 6 条，重录 6 张暗色基准 |
+| M1 | 「免配送费」子卡夜间是 `#666666` 中灰块 | 白底画在切图里、没有夜间稿：进 `UNTINTED_ASSETS`（`tokens.darkDerived`） |
+| M2 | 今日疯抢翻牌卡切图自带白底 | 同上，进 `UNTINTED_ASSETS` |
+| M3 | 订单商品「不支持开发票」灰标签夜间 `#0C0C0C` | 自定义色调的底改用 `tag.bg-neutral-subtle`（浅色同值，夜间 `#2D2D2D`，与 Tag 灰标签同一条规则 7256:27809）；加断言，重录 `order-item-default-dark` |
+| M4 | HomeIndicator 两个 light 示例、Squircle with-content 示例的衬底 | HomeIndicator 的衬底写 `data-theme="light"`（示例表示浅色页面，夜间仍是浅色页面上的黑横条）；Squircle 占位块放进 `bg-card` 容器（真实场景是卡片里的占位，浅色白卡像素不变，夜间分得开）。加断言，重录 3 张 |
+| M5 | `TintedImg` 夜间丢有意义的 alt；内联 `display` 会压过开关 | 传了 alt 时夜间单色图层带 `role="img"` 与同样的 `aria-label`（alt 为空仍 `aria-hidden`），加断言；JSDoc 写明不要在 style 里写 display |
+| M6 | `keyboard.key-secondary-bg` 说明写「浅色仍引用 color.bg.card」 | 改成「浅色写 color.white.1000，与原来引用的 color.bg.card 同值」；加断言 |
+| M7 | 走查标注的 ✅ 没转述 | `tokens.darkDerived` 摘要写明 5862:21682、5834:21113、5834:21153、5834:23108、5834:21941 带 ✅（走查认为稿里已改），分割线一问的证据偏向 `#515151`，建议合入 main 之前请设计负责人先定「分割线夜间是 #2D2D2D 还是 #515151」；加断言 |
+| M8 | `coupon-card.json` 无关的格式改动 | 按 `24b8587b` 的原文重写，只保留 D4 的改动（member-accent 的标签与说明、新增 member-use-text），渐变色标恢复单行写法；取值与 D4 第一轮相同 |
+
+- 保持原样的切图 6 → 7 张（去掉 `rank-default.svg`，加 `subcard-delivery.png`、`flip-card.svg`）；`tokens.darkDerived` 摘要与 detail 随之改，阶段 6 重新 seed；阶段 1 名单不变（872）。
+- 暗色基准重录 11 张（`screenshots/review-fix-sheet.jpg`：浅色 | 修前暗色 | 修后暗色），逐张看过：榜单图标 `#F9F9F9` 可见；4 个示例外圈变成页面底；搜索栏衬底从约 `#585D58` 渐到 `#0A0A0A`；HomeIndicator 两张是浅色页面上的黑横条；Squircle 占位块在卡片底上可见；订单商品灰标签 `#2D2D2D`。其余 275 张暗色基准与 286 张浅色基准在默认比较器下都通过。
+- 浅色严格比对（`review-fix-gates.txt`）：整文件跑，与基准不一致的仍是同样 8 张、像素数逐张相同，本轮碰过的浅色基准都逐像素相同。
+- 测试改动：ui +4、biz +6、blocks +1、tokens +1、structure 新文件 2 条，都是新增；改了已有断言的只有 `seeds-phase6.test.ts` 的「保持原样的切图」一条（D4 第一轮写的）：名单去掉 `rank-default.svg`、加 `flip-card.svg` 与 `subcard-delivery.png`，摘要的「6 张」改「7 张」，仍是精确相等；同一条里新加两条正则（带 ✅ 的 5 个节点、「合入 main 之前」先定分割线）。没有删或放宽任何断言。
+- 缩略图：`pnpm docs:thumbnails` 重新生成，5 个示例的源码哈希变了，95 张 webp 逐字节不变。
+- 门禁：tokens 389、ui 2105（含 179 + 179 张截图）、biz 454（34 + 34）、blocks 1350（73 + 73）、page 473、governance 118、token-lint 125、figma 346、structure 1376、文档站 1272、export 81 都通过；`pnpm -r typecheck` 通过；`pnpm lint:tokens` 没有写死数值；`governance check --phase 0..6` 没有漂移；覆盖率 1810/1819、例外 41 不变（第一次整包跑时 structure、docs 各有 1 条失败：一条是新测试名里的「3:1」被节点守卫当成节点、已改名；一条是文档站清单监听用例的偶发失败，单独连跑 3 次都通过，见 `review-fix-gates.txt`）。
+- 导出每页比 D4 第一轮多 47–55 字节（`TintedImg` 的 alt 处理、榜单着色、订单商品色调），首页 2,284,305 → 2,284,360 字节，余量 **22,507 字节**。
+
+疑虑（本轮）：
+1. 搜索栏示例衬底夜间按「背景图叠加60%的黑色」压暗后，顶端仍是约 `#585D58` 的灰绿，比页面底亮；如果评审认为示例衬底应该直接是页面底，要放弃浅色逐像素相同（`#E8F5E9` 没有设计变量）。
+2. 「免配送费」子卡底图与今日疯抢翻牌卡夜间仍是亮块，只能等设计负责人给透明底或夜间版切图。
+3. 示例颜色守卫只查十六进制；`rgb()` 写法与 `values` 里的固定颜色不在守卫范围里（HomeIndicator 示例改用 `data-theme="light"`，首页头部示例的固定深色是 D4 第一轮有意为之）。

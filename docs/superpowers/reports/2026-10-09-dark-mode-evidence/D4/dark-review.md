@@ -8,7 +8,7 @@
 - 「与夜间稿」一栏：**一致**＝与夜间稿或对照表的规则相符；**第一轮不一致，已修**＝第一轮暗色截图看到问题、D4 改了组件或设计变量；**有偏差，待确认**＝有夜间稿或走查标注与现在不同，
   按裁定没改、交设计负责人；**按对照表与规则（没有夜间稿）**＝这个组件没有夜间稿。
 - 第一轮与修后的对比：`screenshots/round1-vs-fixed-sheet-01..03.jpg`（左第一轮、右修后，只列有变化的），checkbox 与标签、品控溯源标题字是第二轮看到的，
-  见 `screenshots/round2-vs-round3-sheet-01.jpg`。第一轮到最终有变化的暗色截图 57 张（其中 toast-basic 是 ≤3 级的生成抖动）。
+  见 `screenshots/round2-vs-round3-sheet-01.jpg`。第一轮到最终有变化的暗色截图 57 张（其中 toast-basic 是 ≤3 级的生成抖动）；评审修复轮又重录了 11 张（`screenshots/review-fix-sheet.jpg`，浅色 | 修前暗色 | 修后暗色）。
 
 ## 第一轮看到的问题与处理（汇总）
 
@@ -43,7 +43,7 @@
 | CartButton 加购按钮 | 7 张：cart-button-badge-overflow-dark、cart-button-default-dark、cart-button-default-medium-dark、cart-button-default-small-dark、cart-button-disabled-dark、cart-button-out-of-stock-dark、cart-button-with-badge-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 加购绿底不变（夜间商卡 7256:27768）。禁用态的浅灰圆 #CCCCCC 是 D2 按用途保持原值（darkSpecOverride #CCCCCC → #515151，治理项已列）；缺货态灰描边图标在 #1F1F1F 上偏暗但看得见。 |
 | Cell 单元格 | 6 张：cell-avatar-dark、cell-button-dark、cell-default-dark、cell-select-button-dark、cell-switch-dark、cell-with-trailing-info-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 卡片底 #1F1F1F、分割线 #2D2D2D（规则）、主次文字 #F9F9F9/#999999。夜间稿「通用设置」2315:25779 的系统设置列表是 #2D2D2D 底，属于系统设置页样式，不对应。 |
 | FrenzyPriceTag 疯抢价标签 | 4 张：frenzy-price-tag-long-dark、frenzy-price-tag-medium-dark、frenzy-price-tag-overview-dark、frenzy-price-tag-short-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色夜间不变。 |
-| HomeIndicator 横条 | 4 张：home-indicator-dark-dark、home-indicator-dark-on-dark-bg-dark、home-indicator-light-dark、home-indicator-light-on-light-bg-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 不传 mode 时跟随主题取白条 #FFFFFF（对照表），夜间稿 2102:33438 是 #F9F9F9（D3 已记反向证据）；示例里显式 mode="light" 的黑条在深底上看不见，是「页面主动指定」的写法（D3 决定），按设计。 |
+| HomeIndicator 横条 | 4 张：home-indicator-dark-dark、home-indicator-dark-on-dark-bg-dark、home-indicator-light-dark、home-indicator-light-on-light-bg-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 不传 mode 时跟随主题取白条 #FFFFFF（对照表），夜间稿 2102:33438 是 #F9F9F9（D3 已记反向证据）。显式 mode="light" 的两个示例原来衬底用 bg-page，夜间黑横条落在 #0C0C0C 上看不见；评审修复轮把衬底写 data-theme="light"（示例表示浅色页面），夜间仍是浅色页面上的黑横条（D4 评审 Minor 4）。 |
 | Icon 图标 | 4 张：icon-basic-dark、icon-colors-dark、icon-sizes-dark、icon-unknown-fallback-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮 basic、sizes 看不见：不传颜色类时继承 body 的文字色，主题写在里层元素上时 body 不跟着变。修：写了 data-theme 的元素重新取正文文字色（ui styles.css，base 层）。 |
 | Input 输入框 | 5 张：input-controlled-dark、input-disabled-dark、input-search-dark、input-text-dark、input-with-value-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 文字类输入框底跟着页面底 #0C0C0C（对照表 #F5F5F5 → #0C0C0C）；选择收货地址夜间稿的走查标注 6887:86373 写「输入框底色替换为6号色（即 2D2D2D）」，标注不在对照表页的规则里，按裁定先取对照表，标注写进 tokens.darkDerived 等设计负责人定。搜索框底 #1F1F1F。 |
 | Keyboard 键盘 | 3 张：keyboard-lower-dark、keyboard-symbol-dark、keyboard-upper-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮字母键底跟着卡片底变深、黑字 1.27:1。修：新组件值 keyboard.key-bg，夜间整套键盘保持浅色（夜间稿 895:38585 是浅色系统键盘），字母键白底黑字 21:1；要不要出深色键盘仍待确认。 |
@@ -57,22 +57,22 @@
 | QuantityControl 数量加减 | 3 张：quantity-control-default-dark、quantity-control-max-reached-dark、quantity-control-min-reached-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 加号绿底不变；到上限的加号浅灰 #CCCCCC 是 D2 按用途保持原值（darkSpecOverride），治理项已列。购物车夜间帧 505:29010 的加减器是方框描边 #515151 的另一种样式，不对应。 |
 | SegmentedFilter 筛选栏 | 4 张：segmented-filter-ascending-dark、segmented-filter-default-dark、segmented-filter-descending-dark、segmented-filter-selected-sortable-default-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 选中品牌绿、未选中 #F9F9F9/#999999。 |
 | SelectButton 单选/勾选按钮 | 7 张：select-button-disabled-dark、select-button-green-card-dark、select-button-group-disabled-dark、select-button-selected-dark、select-button-unselected-dark、select-button-with-subtitle-dark、select-button-with-tag-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 核对 checkbox 时发现 D2 取错：配色说明「checkbox-描边色替换为3号色#999999」「填充色反色」（7256:27926、7256:28098）、不可选「填充色替换为6号色、描边色替换为4号色」（7256:28007），夜间实例 7256:27830、7256:28062、7256:27949 同值。改为未选中描边 #999999、填充 #1F1F1F，不可选 #2D2D2D/#5C5C5C。绿卡类型未选中的浅金底第一轮是浅色块，先取色板对比 yellow-opacity02 一行 #8A650F 40%（推不出）。dark-review 测试 4 条。 |
-| Squircle 超椭圆 | 5 张：squircle-basic-dark、squircle-full-dark、squircle-radius-steps-dark、squircle-smoothing-dark、squircle-with-content-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 示例色块：彩色不变，浅绿块走对照表绿色浅底。 |
+| Squircle 超椭圆 | 5 张：squircle-basic-dark、squircle-full-dark、squircle-radius-steps-dark、squircle-smoothing-dark、squircle-with-content-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 示例色块：彩色不变，浅绿块走对照表绿色浅底。with-content 的占位块原来夜间与页面底同色消失，评审修复轮把它放在卡片上（真实场景），浅色白卡像素不变，夜间卡片底 #1F1F1F 上的 #0C0C0C 占位块看得见（Minor 4）。 |
 | StatusBar 状态栏 | 4 张：status-bar-dark-dark、status-bar-dark-on-light-bg-dark、status-bar-light-dark、status-bar-light-on-dark-bg-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 深色字的状态栏夜间变 #F9F9F9（夜间稿 2315:25787），白字状态栏两种模式都是白色（D3）。 |
 | Stepper 步进器 | 8 张：stepper-default-dark、stepper-disabled-dark、stepper-max-reached-dark、stepper-min-reached-dark、stepper-small-default-dark、stepper-small-disabled-dark、stepper-small-max-reached-dark、stepper-small-min-reached-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 描边 #2D2D2D（分割线规则）、数字 #F9F9F9。 |
 | Switch 开关 | 8 张：switch-disabled-off-dark、switch-disabled-on-dark、switch-medium-off-dark、switch-medium-on-dark、switch-off-dark、switch-on-dark、switch-small-off-dark、switch-small-on-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 开为品牌绿、关为 #515151（D2 对照表），与夜间稿 2315:25794 Toggle 品牌绿一致。 |
-| TabBar 底部导航 | 6 张：tab-bar-default-dark、tab-bar-no-home-indicator-dark、tab-bar-selected-mine-dark、tab-bar-six-tab-dark、tab-bar-with-ai-slot-dark、tab-bar-with-badge-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮图片切图图标看不见（D3 已知）。修：线条切图换成颜色取 color.icon.primary 的单色图层（夜间 #F9F9F9，2102:33436），渐变块不变；底色新组件值 tab-bar.bg 夜间取卡片底 #1F1F1F（2102:33437）。榜单（rank）切图 #333333 且渐变画在同一张图里，没有夜间稿、骨架没用到，保持原样（治理项已列）。dark-review 测试 3 条。 |
+| TabBar 底部导航 | 6 张：tab-bar-default-dark、tab-bar-no-home-indicator-dark、tab-bar-selected-mine-dark、tab-bar-six-tab-dark、tab-bar-with-ai-slot-dark、tab-bar-with-badge-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮图片切图图标看不见（D3 已知）。修：线条切图换成颜色取 color.icon.primary 的单色图层（夜间 #F9F9F9，2102:33436），渐变块不变；底色新组件值 tab-bar.bg 夜间取卡片底 #1F1F1F（2102:33437）。评审修复轮：「榜单」未选中切图是纯单色 #333333，同样着色（I1），并加断言：6-tab 示例夜间每个未选中图标都是单色图层、与底色对比不低于 3:1；选中态把线条与金色渐变画在同一张图里，保持原样（治理项已列）。dark-review 测试 4 条。 |
 | Tabs 选项卡 | 4 张：tabs-four-column-dark、tabs-three-column-dark、tabs-two-column-dark、tabs-vertical-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 选中品牌绿下划线；竖排左栏未选中 #0C0C0C、选中 #1F1F1F（分类页夜间稿 514:43114，D2）。 |
 | Tag 标签 | 10 张：tag-basic-dark、tag-basic-green-dark、tag-custom-gradient-dark、tag-custom-tone-dark、tag-dashed-neutral-dark、tag-outline-blue-dark、tag-pill-dark、tag-sizes-dark、tag-solid-red-dark、tag-variants-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 彩色标签走对照表（绿 #16301F、红 #352020、蓝 #1A2B36），与夜间商卡 7256:27743 一致；灰色标签第一轮跟着页面底变成 #0C0C0C，按规则「标签-填充色替换为6号色」（7256:27809，夜间筛选标签 7256:27740 同值）改为 #2D2D2D（新组件值 tag.bg-neutral-subtle）。dark-review 测试 2 条。 |
 | TextArea 多行输入 | 4 张：text-area-controlled-dark、text-area-default-dark、text-area-disabled-dark、text-area-with-count-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 底跟着页面底 #0C0C0C（对照表），字 #F9F9F9、占位 #999999；与 Input 同一问（走查标注 6887:86373 写 #2D2D2D）。 |
 | TitleTag 标题标签 | 10 张：title-tag-all-types-dark、title-tag-dingdong-pick-dark、title-tag-frenzy-dark、title-tag-large-dark、title-tag-mei-qi-lin-dark、title-tag-mom-select-dark、title-tag-new-dark、title-tag-presale-dark、title-tag-trend-dark、title-tag-with-title-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色标签夜间不变。 |
 | InfiniteScroll 加载更多 | 2 张：infinite-scroll-loading-dark、infinite-scroll-no-more-dark（`packages/ui/test/browser/__screenshots__/infinite-scroll.test.tsx/`） | 一致 | 辅助文字 #999999。 |
 | Dialog 弹窗 | 6 张：dialog-confirm-dark、dialog-feedback-dark、dialog-input-dark、dialog-multi-actions-dark、dialog-scrollable-dark、dialog-stacked-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 有偏差，待确认 | 弹窗底 #1F1F1F、遮罩黑色 50%（D1 推不出）。订单页走查标注 5834:21941 写弹窗底 1F1F1F、5834:23108 写 2D2D2D，各处遮罩 50%–70% 不统一（D4 回写进 color.overlay.mask 说明与治理项）。 |
-| ImageViewer 看大图 | 2 张：image-viewer-multi-dark、image-viewer-single-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 一致 | 黑底看图，夜间不变。 |
+| ImageViewer 看大图 | 2 张：image-viewer-multi-dark、image-viewer-single-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 一致 | 黑底看图，夜间不变。示例内容图 SVG 的文字色改用设计变量（values.color.white），示例里不再写死十六进制颜色（评审 I2 顺带的守卫）。 |
 | Menu 菜单 | 1 张：menu-default-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 一致 | 菜单底本身是深色（D2 暂保留），落在深色页面上对比偏弱但看得见。 |
 | Sheet 半屏面板 | 2 张：sheet-auto-dark、sheet-max85-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 有偏差，待确认 | 面板底 #1F1F1F、标题 #F9F9F9、遮罩黑色 50%；分类页夜间帧 2102:33453 面板底是 #2D2D2D、遮罩 2102:33452 是 60%（各处不统一：订单页、疯抢页弹窗底 #1F1F1F），取值不改，证据写回 color.overlay.mask 与治理项。dark-review 测试 1 条（4 个断言）。 |
 | Toast 轻提示 | 1 张：toast-basic-dark（`packages/ui/test/browser/__screenshots__/overlays.test.tsx/`） | 一致 | 轻提示底本身是深色（D2 暂保留）。两次生成之间这张有 ≤3 级的抖动（与浅色同一处），默认比较器不受影响。 |
-| Swiper 轮播 | 2 张：swiper-default-dark、swiper-single-dark（`packages/ui/test/browser/__screenshots__/swiper.test.tsx/`） | 一致 | 示例图是内容图片，不压暗；指示点按 D2。 |
+| Swiper 轮播 | 2 张：swiper-default-dark、swiper-single-dark（`packages/ui/test/browser/__screenshots__/swiper.test.tsx/`） | 一致 | 示例图是内容图片，不压暗；指示点按 D2。示例内容图 SVG 的文字色改用设计变量（同上）。 |
 
 ### biz
 
@@ -82,16 +82,16 @@
 | CouponCard 优惠券卡片 | 4 张：coupon-card-member-expanded-dark、coupon-card-member-use-dark、coupon-card-regular-claim-dark、coupon-card-regular-use-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮会员券面额字 #955931 在变深的面额区上只有 2.45:1（D2 待拆）。修：拆成 member-accent（面额与门槛文字，夜间 #FFF4CB，4755:14956）与 member-use-text（「去使用」按钮文字，夜间 #77553A，4755:14981），新原始色 rank-gold.125。dark-review 测试 1 条。 |
 | DingdongFeatures 叮咚特色 | 1 张：dingdong-features-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮商品图看不见：商品图用 darken 把白底融进浅色卡片，夜间卡片变深后整张图被压没；示例的衬底写死 #F5F5F5，夜间是一块浅色底。修：混合模式开关 --ddmc-dark-blend（夜间 normal，商品图不压暗），示例衬底取页面底。首页夜间稿 1119:29254 的同款卡片还是白天配色，卡片底按 D2 的规则推出。dark-review 测试 2 条。 |
 | DividerTitle 分隔标题 | 2 张：divider-title-default-dark、divider-title-recommend-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 横线按规则 #2D2D2D；商详夜间稿的走查说明 3737:6444 第 5 条写「猜你喜欢标题的横线太亮，应该515151」，与「分割线 #2D2D2D 还是 #515151」同一问。 |
-| IconGrid 金刚位 | 2 张：icon-grid-default-dark、icon-grid-with-indicator-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 卡片底与页面底按 D2；图标是内容图片，不压暗。 |
+| IconGrid 金刚位 | 2 张：icon-grid-default-dark、icon-grid-with-indicator-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 卡片底与页面底按 D2；图标是内容图片，不压暗。示例衬底原来写死 #F5F5F5，夜间外面一圈浅色（评审 I2，第一轮漏看）；评审修复轮改取页面底，浅色像素不变。 |
 | IngredientBadge 配料徽章 | 2 张：ingredient-badge-clean-dark、ingredient-badge-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色徽章不变。 |
 | MemberBadge 会员徽章 | 3 张：member-badge-default-dark、member-badge-one-year-dark、member-badge-three-years-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色徽章不变。 |
 | MindBelt 心智腰封 | 1 张：mind-belt-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 通栏绿色渐变不变（商详夜间稿 2835:7906，D3）。 |
 | ModuleTitle 模块标题 | 1 张：module-title-today-frenzy-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮「今日疯抢」字形切图 #1A1A1A 看不见。修：四个字形换成 color.text.primary 的单色图层（对照表 #1A1A1A → #F9F9F9；首页夜间帧 1119:29568 的今日疯抢模块还是白天配色、没有改，不照它取），火焰切图不变。dark-review 测试 1 条。 |
 | Price 价格 | 3 张：price-default-dark、price-integer-dark、price-with-extra-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 红色价格不变，单位 #999999。 |
 | ProductCard 商卡 | 7 张：product-card-default-dark、product-card-double-col-dark、product-card-new-user-dark、product-card-out-of-stock-dark、product-card-single-col-dark、product-card-swimlane-dark、product-card-three-col-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 与「我的-收藏」夜间商卡 7256:27749（白天 7256:27710）一致：卡底 #1F1F1F、标题 #F9F9F9、利益点 #999999、价格 #FF3133、加购绿；商品图白底不压暗（「商品图片蒙层」夜间 0%）；榜单横幅底 #FFC745 10% 两种模式相同（首页标注 3128:27878）。单位「/份」夜间稿是 #B2B2B2，本组件白天就取 #808080（辅助文字），夜间 #999999，属于白天就有的差别。展开箭头切图 #AAAAAA 夜间约 7.1:1，保持原样（治理项已列）。dark-review 测试 2 条。 |
-| ProductInfoList 商品信息列表 | 1 张：product-info-list-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 卡片底 #1F1F1F、分割线 #2D2D2D。 |
-| SearchBar 搜索栏 | 2 张：search-bar-default-dark、search-bar-without-ai-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 搜索框底 #1F1F1F、搜索按钮 #2F2D30（首页夜间稿 1119:29968，D2）。 |
-| TodayFrenzy 今日疯抢 | 1 张：today-frenzy-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 标题字形随 ModuleTitle 修好；模块底按 D2。 |
+| ProductInfoList 商品信息列表 | 1 张：product-info-list-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 卡片底 #1F1F1F、分割线 #2D2D2D。示例衬底原来写死 #F5F5F5，夜间外面一圈浅色（评审 I2，第一轮漏看）；评审修复轮改取页面底。 |
+| SearchBar 搜索栏 | 2 张：search-bar-default-dark、search-bar-without-ai-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 搜索框底 #1F1F1F、搜索按钮 #2F2D30（首页夜间稿 1119:29968，D2）。示例衬底原来是写死的浅绿渐变 #E8F5E9 → #F5F5F5，夜间外面一圈浅色（评审 I2，第一轮漏看）；它代表首页头部的背景，评审修复轮按规则「背景图叠加60%的黑色」用 withImageDim 压暗、底端取页面底：浅色像素不变，夜间从约 #585D58 渐到 #0A0A0A。#E8F5E9 设计变量里没有，登记为示例颜色守卫的唯一例外。 |
+| TodayFrenzy 今日疯抢 | 1 张：today-frenzy-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 标题字形随 ModuleTitle 修好；模块底按 D2。示例衬底原来写死 #F5F5F5（评审 I2，第一轮漏看），评审修复轮改取页面底。第一格的翻牌卡切图自带白底，夜间是一块白色方块，没有夜间版，列进保持原样清单（Minor 2）。 |
 
 ### blocks
 
@@ -119,7 +119,7 @@
 | OrderActionBar 订单操作栏 | 3 张：order-action-bar-delivering-add-items-dark、order-action-bar-delivering-dark、order-action-bar-pending-payment-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 有偏差，待确认 | 次按钮描边按 D2；订单页走查标注「次要按钮描边都改为5号色（即515151）」（5834:21113），写进治理项。 |
 | OrderInfoRows 订单信息 | 1 张：order-info-rows-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 有偏差，待确认 | 分割线按规则 #2D2D2D（夜间稿 6009:20832 与走查标注 5862:21682 都是 #515151，D2 已列）。 |
 | OrderItemCorridor 商品泳道 | 2 张：order-item-corridor-default-dark、order-item-corridor-with-tags-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 按 D2；商品图上的灰色叠层是内容图片的处理，不变。 |
-| OrderItem 订单商品 | 2 张：order-item-default-dark、order-item-with-refund-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 按 D2。 |
+| OrderItem 订单商品 | 2 张：order-item-default-dark、order-item-with-refund-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 按 D2。「不支持开发票」灰标签原来用页面底（夜间 #0C0C0C），与标签填充规则（7256:27809）不一致；评审修复轮改用 tag.bg-neutral-subtle，夜间 #2D2D2D，浅色不变（Minor 3）。 |
 | OrderRewardEntry 鱼塘入口 | 1 张：order-reward-entry-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 彩色图标不变。 |
 | OrderRiderPanel 骑手卡片 | 1 张：order-rider-panel-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 第一轮在线联系、拨打电话切图（#1A1A1A）看不见。修：换成主要图标色的单色图层（没有夜间稿，按对照表 → #F9F9F9）。 |
 | OrderStatusHeader 订单状态头部 | 1 张：order-status-header-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 标题 #F9F9F9。 |
@@ -130,7 +130,7 @@
 | ProductWaterfall 瀑布流 | 1 张：product-waterfall-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 商卡同 ProductCard。 |
 | ProfileAdRow 我的页广告行 | 1 张：profile-ad-row-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 图标是内容图片。 |
 | ProfileBenefitBar 我的页权益栏 | 1 张：profile-benefit-bar-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 底 #1F1F1F、数字 #F9F9F9。 |
-| ProfileHeader 我的页头部与会员卡 | 1 张：profile-header-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 「我的」页没有夜间稿，按对照表与 D3 规则：第一轮设置、通知（#1A1A1A）与账号图标（#808080）看不见，换成主要/辅助图标色的单色图层；子卡底部的浅绿光晕是浅色带，先取对照表最接近的绿色描边一行 #1F723C（推不出）。会员卡底图叠 60%、金色按钮不变、按钮字 #77553A、状态字 #FFE3A0（dark-review 测试 1 条）。会员年限徽章是灰色渐变切图，保持原样（治理项已列）。 |
+| ProfileHeader 我的页头部与会员卡 | 1 张：profile-header-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 「我的」页没有夜间稿，按对照表与 D3 规则：第一轮设置、通知（#1A1A1A）与账号图标（#808080）看不见，换成主要/辅助图标色的单色图层；子卡底部的浅绿光晕是浅色带，先取对照表最接近的绿色描边一行 #1F723C（推不出）。会员卡底图叠 60%、金色按钮不变、按钮字 #77553A、状态字 #FFE3A0（dark-review 测试 1 条）。会员年限徽章是灰色渐变切图；「免配送费」子卡的底图白底画在图里，叠 60% 黑后是一块约 #666666 的中灰块、比旁边两张子卡亮（评审 Minor 1）；两张都没有夜间稿，保持原样（治理项已列）。 |
 | ProfileOrderBelt 我的页订单带 | 2 张：profile-order-belt-default-dark、profile-order-belt-empty-badge-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 按 D2。 |
 | ProfileServiceGrid 我的页服务宫格 | 1 张：profile-service-grid-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 图标是内容图片。 |
 | PromoActivities 优惠活动 | 1 张：promo-activities-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 按 D2。 |
@@ -164,13 +164,15 @@ D2、D3 用的是夜间帧里的图层取值；D4 又在各业务页的夜间稿
 「主色btn 内文字不做 反色」（疯抢 3864:33186）、「浅色模式下的纯白卡片底色，在暗黑模式下都需改为 1F1F1F」（订单页 5834:18325）、「箭头icon色值应为F9F9F9」（订单页 5862:42025）、
 「当头部配置氛围图时，顶部区域屏蔽暗黑模式」（分类页 2308:60006，D3 已记，组件没有这个参数）。
 
-## 保持原样的切图（没有夜间稿，进 tokens.darkDerived）
+## 保持原样的切图（没有夜间稿，进 tokens.darkDerived；评审修复轮后共 7 张）
 
 | 切图 | 颜色 | 理由 |
 |---|---|---|
-| `packages/ui/src/tab-bar/assets/rank-default.svg`、`rank-selected.svg` | `#333333`；选中态线条与金色渐变画在同一张图里 | 底部导航「榜单」tab 没有夜间稿、骨架没用到；选中态换成单色图层会把渐变一起染掉 |
+| `packages/ui/src/tab-bar/assets/rank-selected.svg` | `#333333` 线条与金色渐变奖杯画在同一张图里 | 底部导航「榜单」选中态没有夜间稿、骨架没用到；换成单色图层会把渐变一起染掉（未选中的 `rank-default.svg` 是纯单色，评审修复轮已着色） |
 | `packages/biz/src/product-card/assets/tag-expand.svg` | `#AAAAAA` | 商卡展开箭头，夜间卡片底上约 7.1:1，看得清 |
 | `packages/blocks/src/profile-header/assets/member-years-badge.svg` | 灰色渐变 | 会员年限徽章底，「我的」页没有夜间稿 |
+| `packages/blocks/src/profile-header/assets/subcard-delivery.png` | 白底插画 | 「免配送费」子卡底图，叠 60% 黑后是约 `#666666` 的中灰块，比旁边两张子卡亮；「我的」页没有夜间稿（评审 Minor 1） |
+| `packages/biz/src/today-frenzy/assets/flip-card.svg` | 内嵌位图，白底卡面 | 今日疯抢翻牌卡，夜间是一块白色方块；首页夜间帧的今日疯抢模块没改（评审 Minor 2） |
 | `packages/blocks/src/ad-slot/assets/placeholder.png` | 白底卡片 | 广告位默认占位图，内容图片不压暗（D3），夜间是一块白卡 |
 | `packages/blocks/src/product-summary/assets/sincerity-card.png` | `#F0F0F0` 底 | 「真诚卡」切图，商详走查说明 3737:6444 第 8 条也说效果不好，没有夜间版 |
 
