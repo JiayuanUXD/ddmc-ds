@@ -1831,6 +1831,76 @@
       "name": "火锅",
       "basis": "figma-api",
       "note": "2026-10-13 组件暗黑模式整体评审 Minor 6：没有重新调用 Figma API，按已提交的 API 读数核对后登记——EVI/D3/figma/global-mask.md：分类页的夜间屏帧「火锅」，全局遮罩 2102:58160（黑 16%）是它的第 3/4 个图层、第 4 个是底部导航"
+    },
+    {
+      "node": "2308:60006",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "当头部配置氛围图时，顶部区域屏蔽暗黑模式 （深色背景效果）",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "2835:7906",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "通栏",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "6105:5780",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "提单页背景",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "3864:33186",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "主色btn 内文字不做 反色",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "5834:18325",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "浅色模式下的纯白卡片底色，在暗黑模式下都需改为 1F1F1F✅",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "5834:21145",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "分割线统一改为5号色（即515151）✅",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "5834:21157",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "角标：✅ 填充色为FF3133 描边色为FFFFFF",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "5834:23918",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "这5个弹窗分割线统一改为5号色（即515151）✅",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "5862:42025",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "箭头icon色值应为F9F9F9✅",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "6105:5793",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "送货上门",
+      "basis": "figma-api",
+      "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
     }
   ]
 }
