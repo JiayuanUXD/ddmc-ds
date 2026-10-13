@@ -301,7 +301,7 @@ D5 自己新写的断言，RED 之后改过的（都不是放宽）：
 
 - `docs.dark.json` 的 `docs.color.preview-canvas` 改引用组件的页面底 `color.bg.page`（#0C0C0C）；浅色仍是卡片底白色（像素不变）；舞台 `preview-stage` #1A1A1A 不动（要与下面的代码面板连成一块）。
   深色下画布与舞台对比约 1.12:1，看得出设备框范围，页面预览铺的本来就是页面底。两个设计变量的说明写明「待设计负责人认可」，列进 §11 末尾的待认可清单（交 D6 的验收记录）。
-- 断言改动：文档站的深色画布期望值 `rgb(31, 31, 31)` → `rgb(12, 12, 12)`（`preview-theme`、`component-page`、`surface-layers`、`pages-overview` 五处，真实像素两处）；
+- 断言改动：文档站的深色画布期望值 `rgb(31, 31, 31)` → `rgb(12, 12, 12)` 共 7 处（`preview-theme` 3 处、`component-page` 1 处、`surface-layers` 1 处、`pages-overview` 2 处），真实像素 `[31, 31, 31]` → `[12, 12, 12]` 1 处（`preview-theme`）；
   `docs-tokens.test.ts` 那条改成断言等于 `color.bg.page` 的夜间值、深色文件引用 `{color.bg.page}`，并新增「舞台仍是 #1A1A1A」；
   `packages/tokens/test/dark-mode.test.ts` 的文档站深色块守卫：去掉组件暗色时这一行是页面底的浅色值 #F5F5F5（与浅色画布 #FFFFFF 不同，也进深色块），改成两边都不比这一行、另断言它等于 `color.bg.page` 的夜间值
   （比对范围仍只少这一个变量）。RED：`red-fix1/03-canvas-page.txt`（tokens 1、docs-tokens 1、浏览器 7 条失败）。
@@ -322,7 +322,7 @@ D5 自己新写的断言，RED 之后改过的（都不是放宽）：
 
 ### 对既有断言的改动（本轮）
 
-1. 文档站深色画布期望值 5 处（见上）与 `docs-tokens`、`packages/tokens` 守卫各 1 处——疑虑判定 1 的取值变化，不是放宽；tokens 守卫的比对范围仍只少 `--docs-color-preview-canvas` 这一行。
+1. 文档站深色画布期望值 7 处、真实像素 1 处（见上）与 `docs-tokens`、`packages/tokens` 守卫各 1 处——疑虑判定 1 的取值变化，不是放宽；tokens 守卫的比对范围仍只少 `--docs-color-preview-canvas` 这一行。
 2. `packages/page/test/browser/dark-sampling.ts` 的 `BRAND_SATURATION` 0.3 → 0.35：放过的范围变小（更严）。
 3. `apps/export/test/export.test.ts` 的 `expectPrunedVariables` 多一条断言；`render-index-html.test.ts` 夹具补 `tokenPathVariables` 字段。
 4. 其余都是新增用例：export +2 单元、+1 守卫（只在 checkout 组跑，另 4 组跳过）；ui +4；docs +1（共用观察者）、+4（system-dark）、+2（清单插件）。
