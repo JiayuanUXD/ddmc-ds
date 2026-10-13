@@ -154,14 +154,16 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
   })
 
   // 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）：去掉「深色舞台 + 浅色设备画布」，设备框的画布跟着主题变。浅色取值与原来设备框用的 stage 相同
-  // （浅色像素不变）；深色引用组件的卡片底 color.bg.card，取它的夜间值——与预览里组件自己在暗黑模式下的卡片底一致
-  it('预览画布 preview-canvas：浅色白色（与原来设备框借用的 stage 同值）；深色跟着组件的卡片底 color.bg.card 的夜间取值（#1F1F1F），与舞台 #1A1A1A 不同', () => {
+  // （浅色像素不变）。深色原来引用组件的卡片底 color.bg.card（#1F1F1F），与舞台 #1A1A1A 几乎分不开、看不出设备框的范围；D5 评审裁定只改画布、不改舞台：
+  // 深色引用组件的页面底 color.bg.page（#0C0C0C，与舞台对比约 1.12:1；页面预览铺的本来就是页面底，卡片在画布上也看得出边界），待设计负责人认可
+  it('预览画布 preview-canvas：浅色白色（与原来设备框借用的 stage 同值）；深色是组件的页面底 color.bg.page 的夜间取值（#0C0C0C），与舞台 #1A1A1A 分得开', () => {
     expect(light('docs.color.preview-canvas')).toBe(light('docs.color.stage'))
     expect(light('docs.color.preview-canvas')).toBe('#FFFFFF')
-    expect(dark('docs.color.preview-canvas')).toBe('#1F1F1F')
-    expect(dark('docs.color.preview-canvas'), '等于组件卡片底的夜间取值').toBe(byPath.get('color.bg.card')?.modes?.dark)
+    expect(dark('docs.color.preview-canvas')).toBe('#0C0C0C')
+    expect(dark('docs.color.preview-canvas'), '等于组件页面底的夜间取值').toBe(byPath.get('color.bg.page')?.modes?.dark)
     expect(dark('docs.color.preview-canvas')).not.toBe(dark('docs.color.preview-stage'))
-    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用 color.bg.card，不写死').toMatchObject({ $value: '{color.bg.card}' })
+    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用 color.bg.page，不写死').toMatchObject({ $value: '{color.bg.page}' })
+    expect(dark('docs.color.preview-stage'), '舞台不变（要与下面的代码面板连成一块）').toBe('#1A1A1A')
   })
 
   it('新登记的原始灰 color.neutral.600 = #737373：标暂定，未选中的导航文字（浅色、深色）引用它', () => {

@@ -189,8 +189,8 @@ describe('组件详情页', () => {
     expect(iframe.contentDocument!.documentElement.dataset.theme).toBe('dark')
     // 舞台是深色的（预览舞台色，深色下是 surface 一档），不再是一大块白色
     expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(26, 26, 26)')
-    // 设备框的画布跟着主题：深色是组件的卡片底（color.bg.card 夜间 #1F1F1F）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
-    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(31, 31, 31)')
+    // 设备框的画布跟着主题：深色是组件的页面底（color.bg.page 夜间 #0C0C0C，D5 评审裁定；第一轮是卡片底 #1F1F1F）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(12, 12, 12)')
     expect(paintsDark(getComputedStyle(iframe).backgroundColor), 'iframe 本身没有画深色').toBe(false)
     const previewDocument = iframe.contentDocument!
     expect(getComputedStyle(previewDocument.documentElement).colorScheme, '预览文档是深色方案（与外壳一致）').toBe('dark')
