@@ -156,7 +156,7 @@ D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1
 | 11 | **保持原样的 7 张切图**：榜单选中图标 `rank-selected.svg`、展开箭头 `tag-expand.svg`、今日疯抢翻牌卡 `flip-card.svg`、会员年限徽章 `member-years-badge.svg`、「免配送费」子卡底图 `subcard-delivery.png`、广告位占位图 `placeholder.png`、真诚卡 `sincerity-card.png`。其中**「免配送费」子卡底图**（夜间是一块 `#666666` 中灰）与**翻牌卡**（夜间是一块白色方块）需要夜间版或透明底切图 | 原样显示（彩色、渐变或白底画在图里，没有夜间稿；换成单色图层会染掉渐变） | `tokens.darkDerived` detail「保持原样的切图」；`EVI/D4/README.md` §11 M1、M2；`EVI/D4/dark-review.md` |
 | 12 | 写死颜色的图标 `like-filled`、`Dislike-filled`（大拇指中间的白色描边） | 保留（组件里没用到，Figma 里没有夜间版） | `tokens.darkDerived` detail；`EVI/D3/README.md` §5 |
 | 13 | **分类页「头部配置氛围图时，顶部区域屏蔽暗黑模式」**（分类页夜间稿上的一句文字标注；D3 记的节点号 2308:60006 没有已提交的 API 读数，未登记进已核对节点清单，以标注原文为准） | 没做：楼层没有对应参数，要不要加等设计负责人定 | `EVI/D3/README.md` §9；`EVI/D5/README.md` §11；`process/review-D5.md` 疑虑判定 5 |
-| 14 | 文档站深色下的设备画布取组件的页面底 `#0C0C0C`（舞台 `#1A1A1A` 不动） | D5 评审裁定、代为决定（第一轮取卡片底 `#1F1F1F`，与舞台几乎分不开） | `docs.color.preview-canvas` 的说明；`EVI/D5/README.md` §11「疑虑判定 1」 |
+| 14 | 文档站深色下的设备画布取组件的页面底 `#0C0C0C`（舞台 `#1A1A1A` 不动） | D5 评审裁定、代为决定（第一轮取卡片底 `#1F1F1F`，与舞台几乎分不开）。**设计负责人 2026-10-13 已决定去掉深色画布的黑色底，画布与舞台同色（`#1A1A1A`，`docs.color.preview-canvas` 引用 `docs.color.preview-stage`），取代这条裁定，不再待认可；提交 `ee7e3616`** | `docs.color.preview-canvas` 的说明；`EVI/D5/README.md` §11「疑虑判定 1」 |
 | 15 | AI 离线兜底页的浅灰占位图在深色下是大块亮块 | 按「内容图片不压暗」原样显示（它们是兜底时的占位图，不是真实内容） | `EVI/D5/ai-offline/offline-fruit-light-dark.png` |
 
 另：计划里写的商卡夜间实例 `7256:27710` 用 API 读出来是白天帧里的商卡，D4 用成对的夜间商卡 `7256:27749` 核对（两个节点都已登记）。这条不需要决定，只是计划的笔误。
