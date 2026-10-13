@@ -69,12 +69,26 @@ describe('开发服务器：重新生成清单后拿到新内容', () => {
         const id = `/@fs${manifestFile}${MANIFEST_FIELDS_QUERY}`
         const load = async () => ((await server.ssrLoadModule(id)) as { default: { label: string }[] }).default[0]!.label
         expect(await load()).toBe('旧名字')
-        // 先等文件真的进了监听列表再改它：load 里 addWatchFile 登记后，监听器开始盯这个文件是异步的；机器忙时（整套测试并行）
-        // 若在监听生效前就写文件，这次改动不会产生 change 事件，下面的轮询就永远等不到新内容——那是测试自己的竞态，不是插件的问题
+        // 先等文件进了监听列表：插件的 load 里 addWatchFile 登记了它（被测的行为；不登记的话，项目根之外的文件没人盯）
         const isWatched = () => (server.watcher.getWatched()[dirname(manifestFile)] ?? []).includes(basename(manifestFile))
         await expect.poll(isWatched, { timeout: 5000, interval: 50 }).toBe(true)
-        writeFileSync(manifestFile, JSON.stringify([fullEntry('新名字')]))
-        await expect.poll(load, { timeout: 5000, interval: 100 }).toBe('新名字')
+        // 再改文件，每轮没看到新内容就把同样的新内容再写一次（组件暗黑模式 D5 查明的偶发失败原因）：macOS 上 Vite 自带的 chokidar 用 FSEvents，
+        // 登记时 getWatched 立刻有了这个文件，系统层的事件流却在 fsevents 自己的线程上稍后才启动；在那之前写的改动不产生事件，之后又没有别的改动，
+        // 模块就一直不失效。机器忙时实测（D5 报告）：登记完马上只写一次，30 次里 16 次等不到新内容；改用 fs.watch（useFsEvents: false）或晚 1 秒再写都是 0 次。
+        // 「看到新内容之前再写一次」等于事件流生效之后又改了一次，与真实场景一致（开发服务器开着、过一阵才重新生成清单）；插件没登记监听时怎么写都收不到事件，
+        // 用例照样失败。每轮间隔 100ms，大于 chokidar 对同一文件 change 事件的 50ms 节流
+        const fresh = JSON.stringify([fullEntry('新名字')])
+        writeFileSync(manifestFile, fresh)
+        await expect
+          .poll(
+            async () => {
+              const label = await load()
+              if (label !== '新名字') writeFileSync(manifestFile, fresh)
+              return label
+            },
+            { timeout: 5000, interval: 100 },
+          )
+          .toBe('新名字')
       } finally {
         await server.close()
       }
