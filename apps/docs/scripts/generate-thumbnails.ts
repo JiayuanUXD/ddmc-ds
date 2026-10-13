@@ -5,9 +5,13 @@
 // （scripts/thumbnail-capture/），对 #root 截透明背景的图（omitBackground）。连续两次截图一模一样才算画稳了（浮层的弹出动画是 JS 驱动的，
 // 要等它停下）；动画关掉（animations: 'disabled'：有限的 CSS 动画直接跳到结束，无限循环的停在开头）。截好的图用 cropThumbnail 裁到组件内容，
 // 写成 <契约名>.webp（无损），最后写 manifest.json（总览页用）与 sources.json（生成记录），删掉不再对应任何契约的图。
+// 组件暗黑模式 D5：每个示例再按 data-theme="dark" 截一张，同样裁切、写进 dark/（dark/manifest.json）；生成记录里记每张图的哈希与生成环境。
+// 只在 macOS 上生成（见 thumbnails.ts 的 assertThumbnailPlatform）。
 //
 // 示例或组件外观改了（各包的截图基准图跟着更新）之后要重跑，否则 test/thumbnails.test.ts 报缩略图过期。
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { release } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
@@ -17,12 +21,16 @@ import {
   THUMBNAIL_EXTENSION,
   THUMBNAIL_MANIFEST_FILE,
   THUMBNAIL_SOURCES_FILE,
+  THUMBNAIL_THEMES,
   THUMBNAILS_DIR,
+  assertThumbnailPlatform,
   cropThumbnail,
   readThumbnailSettings,
   resolveThumbnailSources,
+  sha256,
+  thumbnailDir,
 } from './thumbnails.js'
-import type { ThumbnailEntry, ThumbnailSourcesFile } from './thumbnails.js'
+import type { ThumbnailEntry, ThumbnailImageRecord, ThumbnailSourcesFile, ThumbnailTheme } from './thumbnails.js'
 
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -64,11 +72,11 @@ async function openCapturePage(page: Page, url: string, what: string): Promise<v
   if (error !== undefined) throw new Error(error)
 }
 
-/** 打开一个示例的取景页，截到画面稳定为止，返回透明背景的截图（Playwright 截的 PNG） */
-async function capture(page: Page, base: string, name: string, demo: string): Promise<Buffer> {
+/** 打开一个示例的取景页，截到画面稳定为止，返回透明背景的截图（Playwright 截的 PNG）。theme 是 dark 时示例按暗黑模式渲染 */
+async function capture(page: Page, base: string, name: string, demo: string, theme: ThumbnailTheme): Promise<Buffer> {
   const url = new URL(CAPTURE_PAGE, base)
-  url.search = new URLSearchParams({ name, demo }).toString()
-  await openCapturePage(page, url.href, `${name}（示例 ${demo}）`)
+  url.search = new URLSearchParams({ name, demo, ...(theme === 'dark' ? { theme } : {}) }).toString()
+  await openCapturePage(page, url.href, `${name}（示例 ${demo}${theme === 'dark' ? '，暗色' : ''}）`)
   const root = page.locator('#root')
   let previous: Buffer | undefined
   for (let attempt = 0; attempt < STABLE_ATTEMPTS; attempt++) {
@@ -81,10 +89,10 @@ async function capture(page: Page, base: string, name: string, demo: string): Pr
 }
 
 async function main(): Promise<void> {
+  assertThumbnailPlatform(process.platform)
   const settings = readThumbnailSettings(REPO_ROOT)
   const sources = await resolveThumbnailSources(REPO_ROOT)
-  const dir = join(REPO_ROOT, THUMBNAILS_DIR)
-  mkdirSync(dir, { recursive: true })
+  for (const theme of THUMBNAIL_THEMES) mkdirSync(join(REPO_ROOT, thumbnailDir(theme)), { recursive: true })
 
   const server = await createServer({
     root: APP_ROOT,
@@ -103,26 +111,41 @@ async function main(): Promise<void> {
     if (!base) throw new Error('开发服务器没有给出本机地址')
     const context = await browser.newContext({ viewport: settings.screen, deviceScaleFactor: settings.density })
     const page = await context.newPage()
-    const manifest: Record<string, ThumbnailEntry> = {}
-    const records: ThumbnailSourcesFile['thumbnails'] = {}
-    let bytes = 0
+    const manifests: Record<ThumbnailTheme, Record<string, ThumbnailEntry>> = { light: {}, dark: {} }
+    const images: Record<ThumbnailTheme, Record<string, Omit<ThumbnailImageRecord, 'baseline' | 'baselineHash'>>> = { light: {}, dark: {} }
+    const bytes: Record<ThumbnailTheme, number> = { light: 0, dark: 0 }
     for (const name of Object.keys(sources).sort()) {
-      const { demo, baseline, demoHash, baselineHash } = sources[name]!
-      const { webp, entry, pixelWidth, pixelHeight } = await cropThumbnail(await capture(page, base, name, demo), settings)
-      writeFileSync(join(dir, `${name}${THUMBNAIL_EXTENSION}`), webp)
-      manifest[name] = entry
-      records[name] = { demo, baseline, demoHash, baselineHash, pixelWidth, pixelHeight }
-      bytes += webp.length
-      console.log(`${name}（${demo}）：${entry.width}×${entry.height}${entry.fillsScreen ? '（整屏）' : ''}，${pixelWidth}×${pixelHeight} 像素，${webp.length} 字节`)
+      const { demo } = sources[name]!
+      for (const theme of THUMBNAIL_THEMES) {
+        const { webp, entry, pixelWidth, pixelHeight } = await cropThumbnail(await capture(page, base, name, demo, theme), settings)
+        writeFileSync(join(REPO_ROOT, thumbnailDir(theme), `${name}${THUMBNAIL_EXTENSION}`), webp)
+        manifests[theme][name] = entry
+        images[theme][name] = { pixelWidth, pixelHeight, webpHash: sha256(webp) }
+        bytes[theme] += webp.length
+        console.log(`${name}（${demo}，${theme === 'dark' ? '暗色' : '浅色'}）：${entry.width}×${entry.height}${entry.fillsScreen ? '（整屏）' : ''}，${pixelWidth}×${pixelHeight} 像素，${webp.length} 字节`)
+      }
     }
-    // 删掉不再对应任何契约的图（包括换成 WebP 之前的 .png）
-    for (const file of readdirSync(dir)) {
-      if (/\.(png|webp)$/.test(file) && !(file.endsWith(THUMBNAIL_EXTENSION) && Object.hasOwn(manifest, file.slice(0, -THUMBNAIL_EXTENSION.length)))) rmSync(join(dir, file))
+    for (const theme of THUMBNAIL_THEMES) {
+      const dir = join(REPO_ROOT, thumbnailDir(theme))
+      // 删掉不再对应任何契约的图（包括换成 WebP 之前的 .png）
+      for (const file of readdirSync(dir)) {
+        if (/\.(png|webp)$/.test(file) && !(file.endsWith(THUMBNAIL_EXTENSION) && Object.hasOwn(manifests[theme], file.slice(0, -THUMBNAIL_EXTENSION.length)))) rmSync(join(dir, file))
+      }
+      writeFileSync(join(dir, THUMBNAIL_MANIFEST_FILE), `${JSON.stringify(manifests[theme], null, 2)}\n`)
     }
-    writeFileSync(join(dir, THUMBNAIL_MANIFEST_FILE), `${JSON.stringify(manifest, null, 2)}\n`)
-    const record: ThumbnailSourcesFile = { settings, thumbnails: records }
-    writeFileSync(join(dir, THUMBNAIL_SOURCES_FILE), `${JSON.stringify(record, null, 2)}\n`)
-    console.log(`共 ${Object.keys(manifest).length} 张缩略图，${bytes} 字节，写在 ${THUMBNAILS_DIR}/`)
+    const playwrightVersion = (JSON.parse(readFileSync(createRequire(import.meta.url).resolve('playwright/package.json'), 'utf8')) as { version: string }).version
+    const record: ThumbnailSourcesFile = {
+      settings,
+      environment: { platform: process.platform, arch: process.arch, osRelease: release(), playwright: playwrightVersion, chromium: browser.version() },
+      thumbnails: Object.fromEntries(
+        Object.keys(manifests.light).map((name) => {
+          const { demo, baseline, demoHash, baselineHash, darkBaseline, darkBaselineHash } = sources[name]!
+          return [name, { demo, baseline, demoHash, baselineHash, ...images.light[name]!, dark: { baseline: darkBaseline, baselineHash: darkBaselineHash, ...images.dark[name]! } }]
+        }),
+      ),
+    }
+    writeFileSync(join(REPO_ROOT, THUMBNAILS_DIR, THUMBNAIL_SOURCES_FILE), `${JSON.stringify(record, null, 2)}\n`)
+    console.log(`共 ${Object.keys(manifests.light).length} 个契约：浅色 ${bytes.light} 字节，暗色 ${bytes.dark} 字节，写在 ${THUMBNAILS_DIR}/ 与 ${thumbnailDir('dark')}/`)
   } finally {
     await browser.close()
     await server.close()

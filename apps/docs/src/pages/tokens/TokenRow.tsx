@@ -17,9 +17,10 @@ import { censusEvidenceFor as realCensusEvidenceFor, latestCoverage as realLates
 import type { TokenUsage } from '../../data/manifest.js'
 import { manifestAvailable as realManifestAvailable, usersOfToken as realUsersOfToken } from '../../data/manifest.js'
 import type { TokenEntry } from '../../data/tokens.js'
-import { formatTokenValue } from '../../data/tokens.js'
+import { tokenValueText } from '../../data/tokens.js'
 import { useCopy } from '../../hooks/useCopy.js'
 import { DocsIcon } from '../../icons/DocsIcon.js'
+import { useDocsTheme } from '../../theme/useDocsTheme.js'
 
 // 下面两处 Pressable（复制、详情）和 MotionScale 的「播放」都带 docs-pressable：Pressable 渲染的是一个没有样式的原生 <button>，
 // Tailwind 的预设样式给它的光标是箭头，手形光标只能由调用方的类名给（styles/shell.css，遗留问题 L5；不改 packages/ui）
@@ -147,6 +148,8 @@ export function TokenRow({
   censusEvidenceFor = realCensusEvidenceFor,
 }: TokenRowProps) {
   const [expanded, setExpanded] = useState(false)
+  // 取值写外壳当前主题的（组件暗黑模式 D5）：色块用 var() 画，深色外壳里是夜间颜色，取值文字要与它一致
+  const theme = useDocsTheme()
 
   return (
     <div id={`token-${token.path}`} className="flex flex-col gap-12 border-b docs-border py-16">
@@ -162,7 +165,9 @@ export function TokenRow({
             <ProvisionalBadge token={token} />
           </div>
           <div className="break-all type-standard-11 docs-fg-subtle">{token.path}</div>
-          <div className="type-standard-12 docs-fg-muted">{formatTokenValue(token)}</div>
+          <div data-docs-token-value className="type-standard-12 docs-fg-muted">
+            {tokenValueText(token, theme)}
+          </div>
           {note && <div className="type-standard-11 docs-fg-subtle">{note}</div>}
           {token.deprecated && (
             <div className="type-standard-11 docs-fg-subtle">

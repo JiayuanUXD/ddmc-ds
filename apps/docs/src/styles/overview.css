@@ -88,13 +88,14 @@
   background-color: var(--docs-color-preview-stage);
 }
 
-/* 缩放到卡片宽度的整页预览：它自己就是设备屏幕（浅色画布），边框与圆角由外面这个框给（overflow: hidden 加圆角） */
+/* 缩放到卡片宽度的整页预览：它自己就是设备屏幕（画布跟着主题，docs.color.preview-canvas，组件暗黑模式 D5；原来是始终浅色的 stage），
+ * 边框与圆角由外面这个框给（overflow: hidden 加圆角） */
 .docs-page-thumb-frame {
   position: absolute;
   top: 0;
   left: 0;
   border: 0;
-  background-color: var(--docs-color-stage);
+  background-color: var(--docs-color-preview-canvas);
   transform-origin: top left;
   pointer-events: none;
 }

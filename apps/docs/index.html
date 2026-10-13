@@ -5,15 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>叮咚设计系统 · 文档站</title>
     <script>
-      // 首次绘制前按用户的选择（或系统配色）设置 data-theme，避免深色用户刷新时先闪一下浅色。
+      // 首次绘制前按用户的选择（或系统配色）设置 data-theme，避免深色用户刷新时先闪一下浅色。选择本身记在 data-theme-mode 上
+      // （组件暗黑模式 D5：预览 iframe 读它，跟随系统时预览自己跟随系统）。
       // 存储键与媒体查询必须与 src/theme/theme.ts 一致（test/theme.test.ts 核对）。
       ;(function () {
         var mode = 'system'
         try {
           mode = localStorage.getItem('ddmc-docs:theme') || 'system'
         } catch (e) {}
+        if (mode !== 'light' && mode !== 'dark') mode = 'system'
         var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.dataset.themeMode = mode
       })()
     </script>
   </head>

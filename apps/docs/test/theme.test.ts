@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { previewThemeFor } from '../src/preview/preview-theme.js'
 import { DARK_QUERY, readThemeMode, resolveTheme, THEME_STORAGE_KEY, writeThemeMode } from '../src/theme/theme.js'
 import type { ThemeEnvironment } from '../src/theme/theme.js'
 
@@ -55,5 +56,61 @@ describe('深浅色取值规则', () => {
     const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8')
     expect(html).toContain(`'${THEME_STORAGE_KEY}'`)
     expect(html).toContain(`'${DARK_QUERY}'`)
+  })
+
+  it('index.html 的首绘前脚本把选择（浅色、深色、跟随系统）也记在 <html data-theme-mode> 上（组件暗黑模式 D5：预览 iframe 读它）', () => {
+    const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8')
+    expect(html).toContain('document.documentElement.dataset.themeMode = mode')
+  })
+})
+
+// 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）：预览 iframe（preview.html）的根节点按外壳的选择写 data-theme——
+// 外壳选浅色、深色就照写，跟随系统就不写（预览自己跟随系统，与外壳按系统解析的结果相同）；单独打开、没有外壳时不写。
+describe('预览 iframe 的主题', () => {
+  const HOSTS = [
+    undefined,
+    {},
+    { theme: 'dark', themeMode: 'dark' },
+    { theme: 'light', themeMode: 'light' },
+    { theme: 'dark', themeMode: 'system' },
+    { theme: 'light', themeMode: 'system' },
+    // 宿主只写了 data-theme、没写选择（测试里直接改 <html data-theme>，或别的宿主）：照 data-theme
+    { theme: 'dark' },
+    { theme: 'light' },
+    { theme: 'purple', themeMode: 'purple' },
+  ] as const
+
+  it('previewThemeFor：浅色、深色照写；跟随系统、没有外壳、认不出的值都不写', () => {
+    expect(HOSTS.map((host) => previewThemeFor(host))).toEqual([undefined, undefined, 'dark', 'light', undefined, undefined, 'dark', 'light', undefined])
+  })
+
+  const previewHtml = readFileSync(fileURLToPath(new URL('../preview.html', import.meta.url)), 'utf8')
+
+  it('preview.html 的根节点带 data-docs-preview（外壳的正文样式按它排除预览）', () => {
+    expect(previewHtml).toMatch(/<html [^>]*data-docs-preview[\s>]/)
+  })
+
+  it('preview.html 的首绘前脚本与 previewThemeFor 结果一致：逐个外壳状态执行一遍脚本比对；跨源读不到外壳时不写、不报错；没有外壳（单独打开）时不写', () => {
+    const inline = [...previewHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]!)
+    expect(inline, '首绘前脚本只有一段').toHaveLength(1)
+    const run = (parent: 'self' | 'cross-origin' | Record<string, string>) => {
+      const root = { dataset: {} as Record<string, string> }
+      const win: Record<string, unknown> = {}
+      win.parent =
+        parent === 'self'
+          ? win
+          : parent === 'cross-origin'
+            ? {
+                get document(): never {
+                  throw new Error('SecurityError')
+                },
+              }
+            : { document: { documentElement: { dataset: parent } } }
+      new Function('window', 'document', inline[0]!)(win, { documentElement: root })
+      return root.dataset.theme
+    }
+    for (const host of HOSTS.filter((h) => h !== undefined)) expect(run({ ...host }), JSON.stringify(host)).toBe(previewThemeFor(host))
+    expect(run('self'), '单独打开').toBeUndefined()
+    expect(run('cross-origin'), '跨源').toBeUndefined()
   })
 })

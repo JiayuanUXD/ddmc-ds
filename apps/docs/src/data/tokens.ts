@@ -183,22 +183,35 @@ function formatGradientStopPercent(position: number): string {
   return `${pct}%`
 }
 
+/** 这个主题下的取值：浅色是 value；深色有 modes.dark（tokens.json 只给夜间取值变了的变量写 modes）就取它，没有就与浅色相同 */
+export function tokenValueIn(token: TokenEntry, theme: 'light' | 'dark' = 'light'): unknown {
+  return theme === 'dark' && token.modes?.dark !== undefined ? token.modes.dark : token.value
+}
+
+/** 夜间取值与浅色不同（组件暗黑模式 D1 起语义颜色等有 modes.dark） */
+export function hasDarkValue(token: TokenEntry): boolean {
+  return token.modes?.dark !== undefined && JSON.stringify(token.modes.dark) !== JSON.stringify(token.value)
+}
+
+const THEME_LABEL = { light: '浅色', dark: '深色' } as const
+
 /** 「取值」这一列的人类可读文本：按 token.type 分别格式化，同时供 TokenRow 展示与 TokenSearch
  * 按取值过滤使用（两处必须用同一份格式化逻辑，否则搜索框里能搜到的文本和页面上看到的文本不一致，
- * 用户会觉得「明明写着这个值，怎么搜不到」）。 */
-export function formatTokenValue(token: TokenEntry): string {
+ * 用户会觉得「明明写着这个值，怎么搜不到」）。theme 取哪个主题的取值（组件暗黑模式 D5），默认浅色。 */
+export function formatTokenValue(token: TokenEntry, theme: 'light' | 'dark' = 'light'): string {
+  const value = tokenValueIn(token, theme)
   switch (token.type) {
     case 'typography': {
-      const v = token.value as TypographyValue
+      const v = value as TypographyValue
       const ls = v.letterSpacing ? ` · 字间距 ${v.letterSpacing}` : ''
       return `${v.fontSize}/${v.lineHeight} · 字重 ${v.fontWeight}${ls}`
     }
     case 'shadow': {
-      const v = token.value as ShadowValue
+      const v = value as ShadowValue
       return `${v.offsetX} ${v.offsetY} ${v.blur} ${v.spread} ${v.color}`
     }
     case 'gradient': {
-      const stops = token.value as GradientStop[]
+      const stops = value as GradientStop[]
       return stops.map((s) => `${s.color} ${formatGradientStopPercent(s.position)}`).join(' → ')
     }
     case 'color':
@@ -211,10 +224,19 @@ export function formatTokenValue(token: TokenEntry): string {
     // 与 dimension 类型 "4px" 同一种约定），不再需要像以前 number 类型那样手动拼接 "ms" 后缀——
     // 那样拼会在这里变成 "200msms"（$value 本身已经带了单位）。
     case 'duration':
-      return String(token.value)
+      return String(value)
     default:
-      return JSON.stringify(token.value)
+      return JSON.stringify(value)
   }
+}
+
+/** 设计变量页取值一行的文字（组件暗黑模式 D5）：写外壳当前主题的取值（与旁边用 var() 画的色块一致）；夜间取值与浅色不同的，括号里写另一个主题的取值。
+ * 原来一直写浅色取值，深色外壳里色块是夜间颜色、文字却是浅色取值（D1 评审 M3） */
+export function tokenValueText(token: TokenEntry, theme: 'light' | 'dark'): string {
+  const current = formatTokenValue(token, theme)
+  if (!hasDarkValue(token)) return current
+  const other = theme === 'dark' ? 'light' : 'dark'
+  return `${current}（${THEME_LABEL[other]} ${formatTokenValue(token, other)}）`
 }
 
 /** 全局搜索（需求 3）：按路径、中文名、取值文本过滤 allCategorizedTokens；空查询返回全部。
@@ -224,6 +246,11 @@ export function searchTokens(query: string): TokenEntry[] {
   const needle = query.trim().toLowerCase()
   if (!needle) return []
   return allCategorizedTokens.filter(
-    (t) => t.path.toLowerCase().includes(needle) || t.label.toLowerCase().includes(needle) || formatTokenValue(t).toLowerCase().includes(needle),
+    (t) =>
+      t.path.toLowerCase().includes(needle) ||
+      t.label.toLowerCase().includes(needle) ||
+      // 浅色、深色两个取值都能搜到（页面上两个都写着，组件暗黑模式 D5）
+      formatTokenValue(t, 'light').toLowerCase().includes(needle) ||
+      formatTokenValue(t, 'dark').toLowerCase().includes(needle),
   )
 }

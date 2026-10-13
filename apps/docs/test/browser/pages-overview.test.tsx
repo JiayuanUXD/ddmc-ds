@@ -416,8 +416,10 @@ describe('页面总览：排队加载缩略图', () => {
 
 // 设计负责人 2026-09-30 看过深色外壳之后的决定（这条断言的改动经他授权）：组件第一期只有浅色，深色外壳里缩略图框（页面预览还没加载好的时候露出来的舞台）原来是
 // 一整块白色，现在是深色的预览舞台（docs.color.preview-stage）；页面预览本身是浅色的，画在自己的浅色画布上。
+// 组件暗黑模式 D5 改了最后一条：页面预览跟着外壳变深，画布是跟着主题的 docs.color.preview-canvas（深色 #1F1F1F）。原来断言画布是白色，用例名原来是
+// 「……挂载以后的页面预览带浅色画布……」
 describe('页面总览：深色外壳', () => {
-  it('缩略图框是深色的预览舞台（不再是一整块白色）；挂载以后的页面预览带浅色画布，框带 1px 边框与圆角', async () => {
+  it('缩略图框是深色的预览舞台（不再是一整块白色）；挂载以后的页面预览画在跟着主题变深的画布上，框带 1px 边框与圆角', async () => {
     const io = stubIntersectionObserver()
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/pages')
@@ -433,7 +435,7 @@ describe('页面总览：深色外壳', () => {
 
     await io.enter(card)
     await expect.poll(() => frameOf(card), LAZY_WAIT).not.toBeNull()
-    expect(getComputedStyle(frameOf(card)!).backgroundColor, '页面预览是浅色的，画在自己的浅色画布上').toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(frameOf(card)!).backgroundColor, '页面预览画在跟着主题的画布上（深色是组件的卡片底 #1F1F1F）').toBe('rgb(31, 31, 31)')
   })
 
   it('浅色外壳里缩略图框是白色（对照）', async () => {
@@ -467,12 +469,13 @@ describe('页面预览页：套着新外壳', () => {
 
   // 设计负责人 2026-09-30 看过深色外壳之后的决定：预览页里设备框外面的一圈是预览舞台（浅色白、深色 #1A1A1A），设备框（浅色画布、圆角）居中；
   // iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压窄两个像素，当时的设备宽度 375 只剩 373）。尺寸来自 layout.screen。
-  // 设备框原来还有 1px 边框，与组件页共用同一个设备框（.docs-preview-device），设计负责人 2026-10-09 要求去掉描边，这里一并没有了
+  // 设备框原来还有 1px 边框，与组件页共用同一个设备框（.docs-preview-device），设计负责人 2026-10-09 要求去掉描边，这里一并没有了。
+  // 组件暗黑模式 D5 改：设备框的画布跟着主题（docs.color.preview-canvas，浅色白、深色 #1F1F1F），原来两个主题都断言白色；用例名原来是「……设备框是浅色画布……」
   describe.each([
-    ['light', 'rgb(255, 255, 255)'],
-    ['dark', 'rgb(26, 26, 26)'],
-  ] as const)('%s 主题下的舞台与设备框', (theme, stageColor) => {
-    it('舞台是预览舞台色，设备框是浅色画布、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
+    ['light', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
+    ['dark', 'rgb(26, 26, 26)', 'rgb(31, 31, 31)'],
+  ] as const)('%s 主题下的舞台与设备框', (theme, stageColor, canvasColor) => {
+    it('舞台是预览舞台色，设备框是跟着主题的画布、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
       await page.viewport(DESKTOP.width, DESKTOP.height)
       const entry = allPageNav[0]!
       const screen = await renderAt(`/pages/${entry.id}`)
@@ -486,7 +489,7 @@ describe('页面预览页：套着新外壳', () => {
 
       expect(getComputedStyle(stage).backgroundColor, '舞台').toBe(stageColor)
       expect(getComputedStyle(stage).borderTopWidth, '舞台的边框').toBe('1px')
-      expect(getComputedStyle(device).backgroundColor, '设备框的浅色画布').toBe('rgb(255, 255, 255)')
+      expect(getComputedStyle(device).backgroundColor, '设备框的画布（跟着主题）').toBe(canvasColor)
       expect(getComputedStyle(device).borderTopWidth, '设备框没有描边（设计负责人 2026-10-09）').toBe('0px')
       expect(getComputedStyle(device).borderTopLeftRadius, '设备框的圆角是 --radius-12').toBe(root.getPropertyValue('--radius-12').trim())
       expect(getComputedStyle(iframe).borderTopWidth, 'iframe 自己没有边框').toBe('0px')

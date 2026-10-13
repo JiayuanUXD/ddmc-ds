@@ -1,18 +1,32 @@
 /* 文档站颜色与文字类（方案 §4、§3.5）。
  * 外壳和文档站自己的页面只用这里的类取色、取字号：取值来自 docs.* 设计变量，
  * 深色取值由 packages/tokens/src/app/docs.dark.json 生成的 [data-theme="dark"] 覆盖块提供。
- * :root[data-theme] 只在文档站外壳文档里成立（index.html 首绘前脚本与 ThemeToggle 会设置它）；
- * 组件预览 iframe（preview.html）也引入 docs.css，但它不设 data-theme，正文排版不受影响。 */
-:root[data-theme] body {
+ * 外壳文档的 <html> 总带 data-theme（index.html 首绘前脚本与 ThemeToggle 会设置它）。
+ * 组件预览 iframe（preview.html）也引入 docs.css；组件暗黑模式 D5 起它的 <html> 也按外壳的选择写 data-theme（src/preview/preview-theme.ts），
+ * 所以外壳的正文样式要按预览根节点上的 data-docs-preview 把预览排除掉：预览的 <body> 透明、文字色是组件自己的主要文字色
+ * （@ddmc-ds/ui 的 styles.css：:root body 与写了 data-theme 的元素取 color.text.primary）。 */
+:root[data-theme]:not([data-docs-preview]) body {
   font: var(--docs-text-body);
   color: var(--docs-color-fg);
   background-color: var(--docs-color-bg);
 }
 
 /* 深色时告诉浏览器整页是深色方案：滚动条、输入框的清除按钮、下拉选择的弹层这些浏览器自带的控件
- * 也跟着变深，不会在深色页面里冒出一块浅色的。 */
+ * 也跟着变深，不会在深色页面里冒出一块浅色的。外壳与深色的预览 iframe 都是（两边一致，iframe 才不会另画一块不透明的底）。 */
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+/* 预览 iframe 跟随系统（外壳选「跟随系统」，预览根节点不写 data-theme）：color-scheme 也跟随系统，与外壳按系统解析出来的浅色或深色一致。
+ * 预览文档与外壳的 color-scheme 不一致时，浏览器会在 iframe 里画一块不透明的底（深色外壳里是白色，实测），盖住设备框的画布 */
+:root[data-docs-preview]:not([data-theme]) {
+  color-scheme: light dark;
+}
+
+/* 预览里的设备容器（DeviceProvider 的手机框）自成层叠上下文（组件暗黑模式 D3 评审 Minor 6）：整屏夜间蒙层的层级（z.night-dim）关在设备框里，
+ * 不压到设备框外面的东西 */
+:root[data-docs-preview] [data-ddmc-device] {
+  isolation: isolate;
 }
 
 .docs-bg { background-color: var(--docs-color-bg); }

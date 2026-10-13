@@ -81,8 +81,8 @@
   border-bottom: 0;
   border-top-left-radius: var(--radius-12);
   border-top-right-radius: var(--radius-12);
-  /* 预览舞台：浅色下是白色，深色下是深色（docs.color.preview-stage，设计负责人 2026-09-30）。组件只有浅色，不跟着变深，
-   * 它自己的浅色画布只在里面的设备框上（.docs-preview-device） */
+  /* 预览舞台：浅色下是白色，深色下是深色（docs.color.preview-stage，设计负责人 2026-09-30）。设备框的画布在里面的 .docs-preview-device 上，
+   * 组件暗黑模式 D5 起跟着主题变（原来组件只有浅色，设备框始终是浅色画布） */
   background-color: var(--docs-color-preview-stage);
 }
 
@@ -91,16 +91,18 @@
   border-radius: var(--radius-12);
 }
 
-/* 设备框：组件预览的浅色画布，宽度是设备宽度（layout.screen.width，由外面的行内样式给，随 layout.screen 变，不在这里写死）、高度是内容高度，
- * 带 --radius-12 圆角，深色的舞台上读起来是一块浅色的手机屏幕。页面预览页（/pages/:id）用的也是它。
- * 没有描边（设计负责人 2026-10-09）：原来的 1px 边框是为了让浅色画布在深色舞台上读成一块屏幕，去掉以后浅色下画布与舞台同色、没有边界，
- * 深色下浅色画布本身在深色舞台上仍看得见。没有边框，iframe 自然是设备整宽，不再需要 content-box 与 padding-box。
- * 圆角两个主题都保留：深色下浅色画布看得见，圆角让它仍读成一块屏幕；浅色下组件示例的内容离画布四角有一段空白，圆角看不出来也无害，
- * 而骨架示例与页面预览铺满整个设备框，内容自己的底色（如页面底灰）在四角被裁成圆角，浅色下也读成一块屏幕 */
+/* 设备框：组件预览的画布，宽度是设备宽度（layout.screen.width，由外面的行内样式给，随 layout.screen 变，不在这里写死）、高度是内容高度，
+ * 带 --radius-12 圆角。页面预览页（/pages/:id）用的也是它。
+ * 画布跟着主题变（组件暗黑模式 D5，docs.color.preview-canvas：组件的卡片底，浅色白色、深色 #1F1F1F）：原来组件只有浅色，深色外壳里这里是一块
+ * 浅色画布（docs.color.stage），D5 去掉了「深色舞台 + 浅色设备画布」，预览 iframe 里的组件也按外壳的深浅色渲染（src/preview/preview-theme.ts）。
+ * 没有描边（设计负责人 2026-10-09）：浅色下画布与舞台同色、没有边界；深色下画布 #1F1F1F 与舞台 #1A1A1A 只差一点，观感与浅色相同。
+ * 没有边框，iframe 自然是设备整宽，不再需要 content-box 与 padding-box。
+ * 圆角两个主题都保留：组件示例的内容离画布四角有一段空白，圆角看不出来也无害；骨架示例与页面预览铺满整个设备框，内容自己的底色（如页面底）
+ * 在四角被裁成圆角，读成一块屏幕 */
 .docs-preview-device {
   overflow: hidden;
   border-radius: var(--radius-12);
-  background-color: var(--docs-color-stage);
+  background-color: var(--docs-color-preview-canvas);
 }
 
 .docs-preview-frame {

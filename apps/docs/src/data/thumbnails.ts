@@ -6,7 +6,10 @@
 // - ?url&no-inline 是有意的：Vite 默认把 4 KB 以下的图内联成 base64 写进 JS，曾让总览页 chunk 涨到 366 kB；不内联后每张图都是带哈希的独立文件，
 //   浏览器只在卡片靠近视口时请求（img 是 loading="lazy"）。开发服务器里地址后面会多一段 ?no-inline，只是文字上的差别。
 // - glob 是 eager 的，只收这个目录里的 WebP（每个契约一张）。原来 glob 的是各包全部截图基准图（265 张，约 3.7 MB 进 dist，只有 95 张被卡片引用）。
+// 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）：每个契约还有一张暗色缩略图（../thumbnails/dark/，同一套生成，清单是 dark/manifest.json）。
+// 两套的地址都只是字符串（?url&no-inline），总览页按外壳当前的主题只把其中一套放进 <img>，浏览器只请求那一套；切换主题时才请求另一套。
 import manifest from '../thumbnails/manifest.json'
+import darkManifest from '../thumbnails/dark/manifest.json'
 
 /** 总览卡片上的一张缩略图：图的地址、组件的真实尺寸（CSS 像素）、是不是整屏 */
 export interface Thumbnail {
@@ -23,11 +26,20 @@ const urls = import.meta.glob('../thumbnails/*.webp', {
   import: 'default',
 }) as Record<string, string>
 
-const entries = manifest as Record<string, Omit<Thumbnail, 'src'>>
+const darkUrls = import.meta.glob('../thumbnails/dark/*.webp', {
+  eager: true,
+  query: '?url&no-inline',
+  import: 'default',
+}) as Record<string, string>
 
-export function thumbnailOf(contractName: string): Thumbnail | undefined {
+const entries = manifest as Record<string, Omit<Thumbnail, 'src'>>
+const darkEntries = darkManifest as Record<string, Omit<Thumbnail, 'src'>>
+
+/** 一个契约在某个主题下的缩略图（默认浅色）：浅色在 ../thumbnails/，暗色在 ../thumbnails/dark/ */
+export function thumbnailOf(contractName: string, theme: 'light' | 'dark' = 'light'): Thumbnail | undefined {
+  const [table, srcs, dir] = theme === 'dark' ? [darkEntries, darkUrls, '../thumbnails/dark'] : [entries, urls, '../thumbnails']
   // 只认清单自己的键（Object.hasOwn），与 preview/PreviewComponent.tsx 同一写法
-  if (!Object.hasOwn(entries, contractName)) return undefined
-  const src = urls[`../thumbnails/${contractName}.webp`]
-  return src ? { src, ...entries[contractName]! } : undefined
+  if (!Object.hasOwn(table, contractName)) return undefined
+  const src = srcs[`${dir}/${contractName}.webp`]
+  return src ? { src, ...table[contractName]! } : undefined
 }

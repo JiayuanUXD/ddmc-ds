@@ -3,14 +3,17 @@
 import { useEffect, useState } from 'react'
 import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
 import type { ManifestTokenRef } from '../../data/manifest.js'
+import { useDocsTheme } from '../../theme/useDocsTheme.js'
 
 const COLOR_VALUE = /^(#|rgb|hsl)/i
 
 function TokenValueRow({ token }: { token: ManifestTokenRef }) {
   const [value, setValue] = useState('')
+  // 外壳切换深浅色后重新读一次（组件暗黑模式 D5）：色块用 var() 画、跟着主题变，取值文字原来只在挂载时读一次，切换后与色块对不上
+  const theme = useDocsTheme()
   useEffect(() => {
     setValue(getComputedStyle(document.documentElement).getPropertyValue(token.cssVar).trim())
-  }, [token.cssVar])
+  }, [token.cssVar, theme])
   return (
     <tr>
       <td>

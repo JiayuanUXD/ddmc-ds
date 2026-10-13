@@ -1,9 +1,12 @@
 // 组件总览缩略图（设计负责人 2026-10-09 第二次调整：卡片上的组件不清楚、去掉组件外围的白色背景）。
 // 缩略图不再直接用各包 1 倍像素的截图基准图，改由 `pnpm docs:thumbnails`（scripts/generate-thumbnails.ts）按设计变量 docs.overview-thumbnail-density
 // 的像素密度、透明背景渲染每个契约的第一个示例，裁到组件内容的包围盒，提交在 apps/docs/src/thumbnails/。
-// 这里守着三件事：
-// 1. 缩略图与契约、示例一一对应，且不过期——生成时记下了第一个示例的源码与它截图基准图的哈希，示例或组件外观（截图基准图）改了没重新生成就失败；
-// 2. 产物本身：无损 WebP、带透明通道、裁到内容、像素尺寸 = CSS 尺寸 × 密度（太高的按高度上限缩小）；
+// 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）起每个契约还有一张暗色缩略图（dark/<契约名>.webp，同样 3 倍、透明、无损，取自同一个示例在
+// data-theme="dark" 下的渲染，对应暗色截图基准图），总览页按外壳当前的主题只加载其中一套。
+// 这里守着这几件事：
+// 1. 缩略图与契约、示例一一对应，且不过期——生成时记下了第一个示例的源码与它（浅色、暗色）截图基准图的哈希，示例或组件外观（截图基准图）改了没重新生成就失败；
+//    每张 webp 自己的哈希也记下来，图被单独改过、换过（没经过生成脚本）也失败；生成环境（平台、Playwright 与 Chromium 版本）记在生成记录里，只在 macOS 上生成；
+// 2. 产物本身（深浅两套）：无损 WebP、带透明通道、裁到内容、像素尺寸 = CSS 尺寸 × 密度（太高的按高度上限缩小）；
 // 3. 裁切算法（cropThumbnail）本身，用画出来的小图核对。
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -17,15 +20,24 @@ import {
   THUMBNAIL_EXTENSION,
   THUMBNAIL_MANIFEST_FILE,
   THUMBNAIL_SOURCES_FILE,
+  THUMBNAIL_THEMES,
   THUMBNAILS_DIR,
+  assertThumbnailPlatform,
   cropThumbnail,
   readThumbnailSettings,
   resolveThumbnailSources,
+  thumbnailDir,
 } from '../scripts/thumbnails.js'
-import type { ThumbnailEntry, ThumbnailSettings, ThumbnailSourcesFile } from '../scripts/thumbnails.js'
+import type { ThumbnailEntry, ThumbnailSettings, ThumbnailSourcesFile, ThumbnailTheme } from '../scripts/thumbnails.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const DIR = join(REPO_ROOT, THUMBNAILS_DIR)
+/** 暗色缩略图在缩略图目录下的 dark/（组件暗黑模式 D5） */
+const DARK_DIR = join(DIR, 'dark')
+const dirOf = (theme: ThumbnailTheme) => join(REPO_ROOT, thumbnailDir(theme))
+/** 一套缩略图在生成记录里的那一条：浅色是记录本身，暗色是记录里的 dark */
+const recordOf = (sources: ThumbnailSourcesFile, name: string, theme: ThumbnailTheme) =>
+  theme === 'light' ? sources.thumbnails[name]! : sources.thumbnails[name]!.dark
 const REGENERATE = '运行 pnpm docs:thumbnails 重新生成'
 
 function readJson<T>(file: string): T {
@@ -61,12 +73,22 @@ describe('缩略图与契约、示例一一对应且不过期', () => {
     const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     expect(Object.keys(manifest).sort(), `总览清单与契约不一致，${REGENERATE}`).toEqual(names)
     expect(Object.keys(sources.thumbnails).sort(), `生成记录与契约不一致，${REGENERATE}`).toEqual(names)
+    // 暗黑模式 D5：暗色缩略图的清单也恰好是全部契约名
+    const darkManifest = readJson<Record<string, ThumbnailEntry>>(join(DARK_DIR, THUMBNAIL_MANIFEST_FILE))
+    expect(Object.keys(darkManifest).sort(), `暗色缩略图的总览清单与契约不一致，${REGENERATE}`).toEqual(names)
   })
 
   it('每个契约一张 <契约名>.webp，缩略图目录里没有多余的图（也没有别的格式的图）', async () => {
     const { all } = await loadNodeContracts()
     expect(THUMBNAIL_EXTENSION).toBe('.webp')
     const images = readdirSync(DIR).filter((f) => /\.(png|webp|jpe?g|avif|gif)$/.test(f)).sort()
+    expect(images).toEqual(all.map((c) => `${c.name}.webp`).sort())
+  })
+
+  it('暗色缩略图：dark/ 里每个契约一张 <契约名>.webp，没有多余的图（也没有别的格式的图）', async () => {
+    const { all } = await loadNodeContracts()
+    expect(thumbnailDir('dark')).toBe(`${THUMBNAILS_DIR}/dark`)
+    const images = readdirSync(DARK_DIR).filter((f) => /\.(png|webp|jpe?g|avif|gif)$/.test(f)).sort()
     expect(images).toEqual(all.map((c) => `${c.name}.webp`).sort())
   })
 
@@ -92,6 +114,47 @@ describe('缩略图与契约、示例一一对应且不过期', () => {
     }
   })
 
+  // 暗黑模式 D5：暗色缩略图对应同一个示例的暗色截图基准图（浅色名后加 -dark，D4 的 286 张），它的哈希同样记在生成记录里
+  it('暗色缩略图取自同一个示例的暗色截图基准图（<浅色名>-dark-chromium-darwin.png），哈希与生成时一致（组件暗色外观改了没重新生成就失败）', async () => {
+    const { all } = await loadNodeContracts()
+    const recorded = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE)).thumbnails
+    const current = await resolveThumbnailSources(REPO_ROOT)
+    for (const contract of all) {
+      const { baseline, darkBaseline, darkBaselineHash } = current[contract.name]!
+      expect(darkBaseline, `${contract.name} 的暗色截图基准图`).toBe(baseline.replace(/-chromium-darwin\.png$/, '-dark-chromium-darwin.png'))
+      expect(existsSync(join(REPO_ROOT, darkBaseline)), `${darkBaseline} 不存在`).toBe(true)
+      expect(darkBaselineHash).toBe(sha256(readFileSync(join(REPO_ROOT, darkBaseline))))
+      const { baseline: recordedBaseline, baselineHash } = recorded[contract.name]!.dark
+      expect({ baseline: recordedBaseline, baselineHash }, `${contract.name} 的暗色缩略图过期了（暗色截图基准图变了），${REGENERATE}`).toEqual({ baseline: darkBaseline, baselineHash: darkBaselineHash })
+    }
+  })
+
+  // 缩略图评审 Minor：每张 webp 的哈希记进生成记录。示例与截图基准图的哈希只说明「生成时用的是哪份示例、哪张基准图」，图本身被单独改过、换过
+  // （没经过 pnpm docs:thumbnails）它们看不出来
+  it('生成记录里每张 webp（浅色、暗色）的 sha256 与文件一致（图被单独改过、换过就失败）', () => {
+    const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    for (const theme of THUMBNAIL_THEMES) {
+      for (const name of Object.keys(sources.thumbnails)) {
+        const file = join(dirOf(theme), `${name}${THUMBNAIL_EXTENSION}`)
+        expect(recordOf(sources, name, theme).webpHash, `${theme} ${name} 的 webp 哈希，${REGENERATE}`).toBe(sha256(readFileSync(file)))
+      }
+    }
+  })
+
+  // 缩略图评审 Minor：截图基准图是 macOS 上的 Chromium 截的（文件名 -chromium-darwin），字体渲染随平台变，换了平台生成的缩略图与基准图对不上
+  it('生成记录写明生成环境（平台、处理器、系统版本、Playwright 与 Chromium 版本），平台是 macOS', () => {
+    const { environment } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    expect(environment.platform).toBe('darwin')
+    for (const key of ['arch', 'osRelease', 'playwright', 'chromium'] as const) expect(environment[key], `生成环境的 ${key}`).toMatch(/\S/)
+    expect(environment.playwright, 'Playwright 的版本号').toMatch(/^\d+\.\d+\.\d+/)
+    expect(environment.chromium, 'Chromium 的版本号').toMatch(/^\d+\.\d+\.\d+\.\d+$/)
+  })
+
+  it('不在 macOS 上拒绝生成（assertThumbnailPlatform）', () => {
+    expect(() => assertThumbnailPlatform('darwin')).not.toThrow()
+    for (const platform of ['linux', 'win32']) expect(() => assertThumbnailPlatform(platform), platform).toThrow(/macOS/)
+  })
+
   it('生成时的像素密度、高度上限、设备框就是现在的设计变量（docs.overview-thumbnail-density、docs.overview-thumbnail-height、layout.screen）', () => {
     const px = (path: string) => {
       const value = tokenValue(path)
@@ -109,14 +172,16 @@ describe('缩略图与契约、示例一一对应且不过期', () => {
   })
 })
 
-describe('缩略图产物：透明背景、裁到组件内容、按密度出图', () => {
+// 暗黑模式 D5：深浅两套逐套核对（浅色那一套的断言与原来相同）
+describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到组件内容、按密度出图', (theme) => {
   // 无损：WebP 的图像数据块是 VP8L（无损编码，透明通道在里面）；有损编码是「VP8 」块，有损带透明还会多一个 ALPH 块。
   // 透明通道：组件铺满自己包围盒的（通栏的条、整块的卡片）每个像素都不透明，编码器不写透明通道，这时核对像素确实都不透明
   it('每张都是无损 WebP，带透明通道（组件铺满包围盒、没有一个透明像素的除外）；像素尺寸 = CSS 尺寸 × 密度，比高度上限高的按上限缩小，宽高比不变；CSS 尺寸是整数', async () => {
-    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
-    const { settings, thumbnails } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
+    const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    const { settings } = sources
     for (const [name, entry] of Object.entries(manifest)) {
-      const file = readFileSync(join(DIR, `${name}.webp`))
+      const file = readFileSync(join(dirOf(theme), `${name}.webp`))
       const meta = await sharp(file).metadata()
       expect(meta.format, name).toBe('webp')
       if (!meta.hasAlpha) {
@@ -128,7 +193,7 @@ describe('缩略图产物：透明背景、裁到组件内容、按密度出图'
       expect(webpChunks(file), `${name} 要是无损编码（只有 VP8L 图像块）`).toEqual(expect.arrayContaining(['VP8L']))
       expect(webpChunks(file).filter((chunk) => chunk === 'VP8 ' || chunk === 'ALPH'), `${name} 不能有有损编码的块`).toEqual([])
       expect(Number.isInteger(entry.width) && Number.isInteger(entry.height), `${name} 的 CSS 尺寸 ${entry.width}×${entry.height}`).toBe(true)
-      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸与生成记录一致`).toEqual({ width: thumbnails[name]!.pixelWidth, height: thumbnails[name]!.pixelHeight })
+      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸与生成记录一致`).toEqual({ width: recordOf(sources, name, theme).pixelWidth, height: recordOf(sources, name, theme).pixelHeight })
       const shownHeight = Math.min(entry.height, settings.maxHeight)
       expect(meta.height, `${name} 的像素高`).toBe(shownHeight * settings.density)
       if (entry.height <= settings.maxHeight) expect(meta.width, `${name} 的像素宽`).toBe(entry.width * settings.density)
@@ -138,9 +203,9 @@ describe('缩略图产物：透明背景、裁到组件内容、按密度出图'
 
   // 整屏的取整张设备框（见下面算法用例「整屏」），最底下可以是透明的，不查下边
   it('裁到组件内容：每张图四条边最外一个 CSS 像素宽的带子里都有不透明的像素（不留透明的空边；整屏的不查下边）', async () => {
-    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     for (const [name, entry] of Object.entries(manifest)) {
-      const { data, info } = await sharp(join(DIR, `${name}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+      const { data, info } = await sharp(join(dirOf(theme), `${name}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
       const band = Math.ceil(info.height / entry.height)
       const alphaAt = (x: number, y: number) => data[(y * info.width + x) * 4 + 3]!
       const anyIn = (x0: number, y0: number, x1: number, y1: number) => {
@@ -157,7 +222,7 @@ describe('缩略图产物：透明背景、裁到组件内容、按密度出图'
   // 原来在 shell-data.test.ts（按截图基准图量包围盒），截图基准图换成透明背景的缩略图后搬到这里，判断相同：
   // 内容占满设备框的（整屏遮罩的浮层、ImageViewer、三个骨架）是整屏，别的不是；小组件只占设备宽度的一小段
   it('整屏的恰好是整屏遮罩的浮层、ImageViewer 与三个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
-    const manifest = readJson<Record<string, ThumbnailEntry>>(join(DIR, THUMBNAIL_MANIFEST_FILE))
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     const { settings } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     const fills = Object.entries(manifest).filter(([, entry]) => entry.fillsScreen).map(([name]) => name).sort()
     expect(fills).toEqual(['Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'Sheet', 'SheetTemplate'])

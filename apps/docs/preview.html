@@ -1,9 +1,23 @@
 <!doctype html>
-<html lang="zh-CN">
+<!-- 预览 iframe 的入口（组件示例、页面预览）。data-docs-preview：外壳的正文样式按它排除预览（src/styles/theme.css）。 -->
+<html lang="zh-CN" data-docs-preview>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>叮咚设计系统 · 预览</title>
+    <script>
+      // 组件暗黑模式 D5：首次绘制前按外壳的选择写 data-theme（浅色、深色照写，跟随系统、没有外壳、跨源都不写），预览与外壳的 color-scheme 从第一帧就一致，
+      // iframe 里不会先闪一块不透明的白底。规则与 src/preview/preview-theme.ts 的 previewThemeFor 一致（test/theme.test.ts 逐个状态执行比对）；
+      // 之后外壳切换由 syncPreviewTheme 跟着改。
+      ;(function () {
+        var theme
+        try {
+          var host = window.parent !== window ? window.parent.document.documentElement.dataset : undefined
+          if (host && host.themeMode !== 'system' && (host.theme === 'light' || host.theme === 'dark')) theme = host.theme
+        } catch (e) {}
+        if (theme) document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

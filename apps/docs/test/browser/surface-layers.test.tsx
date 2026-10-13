@@ -36,7 +36,7 @@ interface Expected {
   drawer: string
   /** 预览舞台：组件示例、缩略图框的底色（深色下不再是一大块白色） */
   previewStage: string
-  /** 设备框里组件自己的浅色画布（组件只有浅色，两个主题下都是白色） */
+  /** 设备框的画布（docs.color.preview-canvas）：组件暗黑模式 D5 起跟着主题变，浅色白色、深色是组件的卡片底 #1F1F1F（原来组件只有浅色，两个主题下都是白色） */
   canvas: string
 }
 
@@ -65,7 +65,8 @@ const EXPECTED: Record<'light' | 'dark', Expected> = {
     divider: 'rgba(255, 255, 255, 0.1)',
     drawer: 'rgb(0, 0, 0)',
     previewStage: 'rgb(26, 26, 26)',
-    canvas: 'rgb(255, 255, 255)',
+    // 组件暗黑模式 D5 改：原来是 'rgb(255, 255, 255)'（深色舞台里的浅色画布），D5 去掉了「深色舞台 + 浅色设备画布」，画布跟着主题变深
+    canvas: 'rgb(31, 31, 31)',
   },
 }
 
@@ -214,13 +215,13 @@ describe.each(['light', 'dark'] as const)('%s 主题下的表面与导航文字�
   })
 
   // 设计负责人 2026-10-09 的要求：设备框去掉描边（原来是 1px 边框，边框色与分隔线同色、浅色画布只画到内边距为止）。四条边都没有边框；
-  // 浅色下画布与舞台同色、没有边界，深色下浅色画布本身在深色舞台上看得见
-  it('示例预览区（舞台）是预览舞台色，里面的设备框是组件自己的浅色画布，没有描边', async () => {
+  // 浅色下画布与舞台同色、没有边界。组件暗黑模式 D5 起画布跟着主题变（深色 #1F1F1F，舞台 #1A1A1A），用例名原来是「……设备框是组件自己的浅色画布……」
+  it('示例预览区（舞台）是预览舞台色，里面的设备框是跟着主题的画布，没有描边', async () => {
     await renderButtonPage()
     const stage = first('.docs-example-preview')
     expect(style(stage).backgroundColor, '舞台：深色下不再是一大块白色').toBe(want.previewStage)
     const device = first('.docs-preview-device')
-    expect(style(device).backgroundColor, '设备框里组件自己的浅色画布（组件只有浅色）').toBe(want.canvas)
+    expect(style(device).backgroundColor, '设备框的画布跟着主题（docs.color.preview-canvas）').toBe(want.canvas)
     const s = style(device)
     expect([s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth], '设备框四条边都没有边框').toEqual(['0px', '0px', '0px', '0px'])
   })

@@ -496,3 +496,85 @@ describe('组件总览：缩略图里只有组件本身，没有白底', () => {
     expect(opaque, `${name} 的缩略图里应该有不透明的像素（组件本身）`).toBeGreaterThan(0)
   })
 })
+
+// ── 暗色缩略图（组件暗黑模式 D5，主会话补充说明 D5-notes.md 裁定 2）────────────────────────────────────────────
+// 深色外壳里卡片换成暗色缩略图（pnpm docs:thumbnails 同一套生成：3 倍、透明、无损 WebP，取自同一个示例在 data-theme="dark" 下的渲染，放在 thumbnails/dark/）。
+// 深浅两套按外壳当前的主题按需加载：只请求当前主题那一套，切换主题时才请求另一套，不会同时下载两套。
+describe('组件总览：暗色缩略图按主题按需加载', () => {
+  beforeEach(async () => {
+    await page.viewport(1440, 900)
+  })
+
+  /** 这一页请求过的缩略图地址（Resource Timing），按深浅两套分开 */
+  function requestedThumbnails(): { light: string[]; dark: string[] } {
+    const urls = performance
+      .getEntriesByType('resource')
+      .map((entry) => entry.name)
+      .filter((url) => /\/thumbnails\/(?:dark\/)?[^/?]+\.webp/.test(url))
+    return { light: urls.filter((url) => !url.includes('/thumbnails/dark/')), dark: urls.filter((url) => url.includes('/thumbnails/dark/')) }
+  }
+
+  /** 正文里全部卡片的缩略图地址，按深浅两套分开 */
+  function thumbnailSrcs(): { light: string[]; dark: string[] } {
+    const srcs = overviewCards().map((card) => card.querySelector('img')!.getAttribute('src')!)
+    return { light: srcs.filter((src) => !src.includes('/thumbnails/dark/')), dark: srcs.filter((src) => src.includes('/thumbnails/dark/')) }
+  }
+
+  // 浏览器只请求 <img> 上的地址：所以主要看 DOM——当前主题那一套的地址在全部卡片上，另一套一个都没有；另外看 Resource Timing 里没有另一套的请求
+  // （同一个测试文档里加载过的图会走内存缓存、不再出现在 Resource Timing 里，所以只断言「另一套没有」，不断言「这一套有多少」）
+  it('浅色：全部卡片都是浅色缩略图的地址，暗色的一个都不请求；切到深色后全部换成暗色缩略图（thumbnails/dark/<名>.webp）、浅色的不再请求；切回浅色又是浅色', async () => {
+    performance.clearResourceTimings()
+    document.documentElement.dataset.theme = 'light'
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    await screen.getByRole('radio', { name: '浅色' }).click()
+    expect(thumbnailSrcs().light, '浅色时每张卡片都是浅色缩略图').toHaveLength(allContracts.length)
+    expect(thumbnailSrcs().dark).toEqual([])
+    const button = overviewCard('Button')
+    await waitForThumbnail(button)
+    expect(requestedThumbnails().dark, '浅色时一张暗色缩略图都不请求').toEqual([])
+
+    performance.clearResourceTimings()
+    await screen.getByRole('radio', { name: '深色' }).click()
+    await expect.poll(() => thumbnailSrcs().dark.length).toBe(allContracts.length)
+    expect(thumbnailSrcs().light, '深色时没有一张浅色缩略图的地址').toEqual([])
+    expect(button.querySelector('img')!.getAttribute('src')).toMatch(/\/thumbnails\/dark\/Button\.webp/)
+    await waitForThumbnail(button)
+    expect(requestedThumbnails().light, '深色时不再请求浅色缩略图').toEqual([])
+
+    await screen.getByRole('radio', { name: '浅色' }).click()
+    await expect.poll(() => thumbnailSrcs().light.length).toBe(allContracts.length)
+    expect(button.querySelector('img')!.getAttribute('src')).toMatch(/\/thumbnails\/Button\.webp/)
+  })
+
+  it('一打开就是深色：第一次渲染就是暗色缩略图的地址，一张浅色的都不请求', async () => {
+    performance.clearResourceTimings()
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'dark')
+    document.documentElement.dataset.theme = 'dark'
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    expect(thumbnailSrcs().dark, '第一次渲染就是暗色缩略图').toHaveLength(allContracts.length)
+    const button = overviewCard('Button')
+    await waitForThumbnail(button)
+    expect(requestedThumbnails().light, '深色时一张浅色缩略图都不请求').toEqual([])
+  })
+
+  it('深色：每张卡片都用自己的暗色缩略图，组件内容居中（±2px）、没有被裁掉，缩略图至少是显示尺寸的 2 倍像素', { timeout: 120_000 }, async () => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'dark')
+    document.documentElement.dataset.theme = 'dark'
+    const screen = await renderOverview()
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
+    const cards = overviewCards()
+    expect(cards.length, '前提：卡片数等于契约数').toBe(allContracts.length)
+    for (const card of cards) {
+      const name = card.getAttribute('href')!.slice('/components/'.length)
+      const img = card.querySelector('img')!
+      expect(img.getAttribute('src'), `${name} 用暗色缩略图`).toMatch(new RegExp(`/thumbnails/dark/${name}\\.webp`))
+      await waitForThumbnail(card)
+      await checkCard(card)
+      const shown = img.getBoundingClientRect()
+      expect(img.naturalWidth, `${name}：暗色缩略图的自然像素宽`).toBeGreaterThanOrEqual(shown.width * MIN_PIXEL_DENSITY)
+      expect(img.naturalHeight, `${name}：暗色缩略图的自然像素高`).toBeGreaterThanOrEqual(shown.height * MIN_PIXEL_DENSITY)
+    }
+  })
+})

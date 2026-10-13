@@ -195,6 +195,7 @@
   --docs-color-nav-selected: #FFFFFF;
   --docs-color-on-accent: #FFFFFF;
   --docs-color-overlay: rgba(0,0,0,0.5);
+  --docs-color-preview-canvas: #FFFFFF;
   --docs-color-preview-stage: #FFFFFF;
   --docs-color-segmented-selected: #FFFFFF;
   --docs-color-stage: #FFFFFF;
@@ -811,6 +812,7 @@
   --docs-color-fg-muted: rgba(255,255,255,0.65);
   --docs-color-nav-hover: rgba(255,255,255,0.02);
   --docs-color-nav-selected: rgba(255,255,255,0.10);
+  --docs-color-preview-canvas: #1F1F1F;
   --docs-color-preview-stage: #1A1A1A;
   --docs-color-segmented-selected: #4D4D4D;
   --docs-color-surface: #1A1A1A;

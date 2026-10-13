@@ -8,6 +8,8 @@ import { render } from 'vitest-browser-react'
 import type { TokenCensusEvidence } from '../../src/data/coverage.js'
 import type { TokenUsage } from '../../src/data/manifest.js'
 import type { TokenEntry } from '../../src/data/tokens.js'
+import tokensManifest from '@ddmc-ds/tokens/tokens.json'
+import { TokensTable } from '../../src/pages/components/TokensTable.js'
 import { TokenRow } from '../../src/pages/tokens/TokenRow.js'
 
 const PROVISIONAL_TOKEN: TokenEntry = {
@@ -185,5 +187,73 @@ describe('TokenRow：复制按钮', () => {
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
     expect(screen.container.textContent).not.toContain('已复制')
     expect(screen.container.textContent).not.toContain('复制失败')
+  })
+})
+
+// 组件暗黑模式 D5（主会话补充说明 D5-notes.md「现状」第 3 条、D1 评审 M3）：设计变量页的语义色块用 var(--color-*)，深色外壳里显示夜间颜色，
+// 旁边的取值文字原来却一直是浅色取值。改成：取值一行写外壳当前主题的取值（与色块一致），夜间取值与浅色不同的，括号里再写另一个主题的取值；
+// 外壳切换主题时跟着变。组件页「设计变量」一节的取值同理（原来只在挂载时读一次计算样式，切换主题后文字不变、色块变了）。
+describe('取值跟着外壳当前的主题（组件暗黑模式 D5）', () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme
+  })
+
+  const CARD: TokenEntry = {
+    path: 'color.bg.card',
+    cssVar: '--color-bg-card',
+    tier: 'semantic',
+    type: 'color',
+    value: '#FFFFFF',
+    label: '背景·卡片',
+    provisional: true,
+    figmaPath: 'color/bg/card',
+    modes: { light: '#FFFFFF', dark: '#1F1F1F' },
+  }
+  const BRAND: TokenEntry = { ...CARD, path: 'color.brand.primary', cssVar: '--color-brand-primary', value: '#00B740', label: '品牌·主色', modes: undefined }
+
+  const valueLine = (container: HTMLElement) => container.querySelector('[data-docs-token-value]')?.textContent
+
+  it('浅色外壳：写浅色取值，括号里写深色取值；深色外壳：写深色取值，括号里写浅色取值；切换时跟着变', async () => {
+    document.documentElement.dataset.theme = 'light'
+    const screen = await render(<TokenRow token={CARD} preview={null} />)
+    expect(valueLine(screen.container)).toBe('#FFFFFF（深色 #1F1F1F）')
+    document.documentElement.dataset.theme = 'dark'
+    await expect.poll(() => valueLine(screen.container)).toBe('#1F1F1F（浅色 #FFFFFF）')
+    document.documentElement.dataset.theme = 'light'
+    await expect.poll(() => valueLine(screen.container)).toBe('#FFFFFF（深色 #1F1F1F）')
+  })
+
+  it('没有夜间取值（彩色不变）的只写一个取值', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    const screen = await render(<TokenRow token={BRAND} preview={null} />)
+    expect(valueLine(screen.container)).toBe('#00B740')
+  })
+})
+
+describe('组件页「设计变量」一节的取值跟着外壳当前的主题（组件暗黑模式 D5）', () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme
+  })
+
+  it('Tag：夜间取值不同的颜色类组件值，切到深色后取值文字是夜间值，切回浅色是浅色值', async () => {
+    const modes = new Map((tokensManifest.tokens as TokenEntry[]).map((t) => [t.path, t.modes]))
+    document.documentElement.dataset.theme = 'light'
+    const screen = await render(<TokensTable contractName="Tag" />)
+    await expect.poll(() => screen.container.querySelectorAll('tbody tr').length).toBeGreaterThan(0)
+    const rows = () =>
+      [...screen.container.querySelectorAll('tbody tr')].map((row) => ({
+        path: row.querySelector('td code')!.textContent!,
+        value: row.querySelectorAll('td')[2]!.textContent!,
+      }))
+    const changing = rows().filter(({ path }) => {
+      const m = modes.get(path)
+      return typeof m?.dark === 'string' && /^#/.test(m.dark) && m.dark !== m.light
+    })
+    expect(changing.length, '前提：Tag 用到夜间取值不同的颜色').toBeGreaterThan(0)
+    for (const { path, value } of changing) expect(value, `${path} 浅色`).toBe(modes.get(path)!.light)
+    document.documentElement.dataset.theme = 'dark'
+    await expect.poll(() => rows().filter(({ path }) => changing.some((c) => c.path === path)).map((r) => r.value)).toEqual(changing.map(({ path }) => modes.get(path)!.dark))
+    document.documentElement.dataset.theme = 'light'
+    await expect.poll(() => rows().filter(({ path }) => changing.some((c) => c.path === path)).map((r) => r.value)).toEqual(changing.map(({ path }) => modes.get(path)!.light))
   })
 })

@@ -7,8 +7,17 @@
 // - <契约名>.webp：透明背景、裁到组件内容的缩略图。无损 WebP（不是 PNG）：同样无损、带透明通道，字节约为无损 PNG 的一半
 //   （95 张实测 4.63 MB → 2.33 MB），总览页的图片总字节与原来 1 倍像素的截图基准图相当；
 // - manifest.json：总览页用的数据（每张图的 CSS 尺寸、是不是整屏），由 src/data/thumbnails.ts 引入；
-// - sources.json：生成记录（出图设置、取的哪个示例、示例源码与截图基准图的哈希、像素尺寸），不进产物，只给 test/thumbnails.test.ts 判断缩略图有没有过期：
-//   示例改了、组件外观变了（各包的截图测试会逼着更新截图基准图），没重新生成就失败。
+// - sources.json：生成记录（出图设置、生成环境、取的哪个示例、示例源码与截图基准图的哈希、每张 webp 自己的哈希、像素尺寸），不进产物，
+//   只给 test/thumbnails.test.ts 判断缩略图有没有过期：示例改了、组件外观变了（各包的截图测试会逼着更新截图基准图），没重新生成就失败；
+//   图被单独改过、换过（没经过生成脚本）也失败。
+// - dark/：暗色缩略图（组件暗黑模式 D5，主会话补充说明 D5-notes.md 裁定 2）——同一个示例在 data-theme="dark" 下的渲染，同样的密度、透明背景、裁切与无损 WebP，
+//   清单是 dark/manifest.json；生成记录里每条的 dark 记它对应的暗色截图基准图（<浅色名>-dark-chromium-darwin.png，D4）与哈希。总览页按外壳当前的主题只加载一套。
+//
+// 过期判断的局限（缩略图评审 Minor）：示例源码的哈希只覆盖第一个示例自己的代码（demos.tsx 里那一个示例函数），示例引入的组件实现、它们的依赖、设计变量
+// 都不在哈希里。组件外观变了靠截图基准图的哈希间接发现（各包的截图测试会逼着更新基准图）；只在 3 倍像素、或只在透明区域（基准图是不透明的白底或页面底）
+// 才看得出来的变化，基准图不变，这里也就发现不了——改了这类东西要自己重跑 pnpm docs:thumbnails。
+// 只在 macOS 上生成（assertThumbnailPlatform）：截图基准图是 macOS 上的 Chromium 截的（文件名 -chromium-darwin），字体与抗锯齿随平台变，
+// 别的平台生成的缩略图与基准图不是同一套像素；生成环境（平台、处理器、系统版本、Playwright 与 Chromium 版本）记在 sources.json 里。
 //
 // 示例怎么渲染与截图基准图一致（packages/*/test/browser 的截图循环）：参考机型视口（layout.screen）、示例外面包一层 line-height: 0 的 div、对这个 div 截图。
 // 所以截图基准图仍是每个契约第一个示例的出处登记，这里按三个包截图完整性测试的同一套路径规则找到它（只用来算哈希）：
@@ -32,6 +41,24 @@ export const THUMBNAIL_SOURCES_FILE = 'sources.json'
 /** 缩略图文件的扩展名：<契约名>.webp（无损 WebP） */
 export const THUMBNAIL_EXTENSION = '.webp'
 const SCREENSHOT_SUFFIX = '-chromium-darwin.png'
+/** 暗色截图基准图：浅色名后加 -dark（组件暗黑模式 D4 的 286 张） */
+const DARK_SCREENSHOT_SUFFIX = '-dark-chromium-darwin.png'
+
+/** 深浅两套缩略图（组件暗黑模式 D5） */
+export const THUMBNAIL_THEMES = ['light', 'dark'] as const
+export type ThumbnailTheme = (typeof THUMBNAIL_THEMES)[number]
+
+/** 一套缩略图所在的目录（相对仓库根）：浅色在缩略图目录本身，暗色在它下面的 dark/ */
+export function thumbnailDir(theme: ThumbnailTheme): string {
+  return theme === 'dark' ? `${THUMBNAILS_DIR}/dark` : THUMBNAILS_DIR
+}
+
+/** 只在 macOS 上生成：截图基准图是 macOS 上的 Chromium 截的，字体与抗锯齿随平台变（见顶部「过期判断的局限」后一段） */
+export function assertThumbnailPlatform(platform: string): void {
+  if (platform !== 'darwin') {
+    throw new Error(`缩略图只在 macOS 上生成（当前平台 ${platform}）：截图基准图是 macOS 上的 Chromium 截的（-chromium-darwin），别的平台字体与抗锯齿不同，生成的缩略图与基准图对不上`)
+  }
+}
 
 /** 总览页用的一张缩略图：组件内容的 CSS 尺寸（真实尺寸，整数 CSS 像素；图的像素是它乘以密度，太高的按高度上限缩小），是不是整屏 */
 export interface ThumbnailEntry {
@@ -51,24 +78,45 @@ export interface ThumbnailSettings {
   screen: { width: number; height: number }
 }
 
-/** 一张缩略图的出处：第一个示例与它的截图基准图（都相对仓库根），以及两者的 sha256 */
+/** 一张缩略图的出处：第一个示例与它的截图基准图（都相对仓库根），以及两者的 sha256；暗色缩略图对应同一个示例的暗色截图基准图 */
 export interface ThumbnailSource {
   demo: string
   demoFile: string
   baseline: string
   demoHash: string
   baselineHash: string
+  darkBaseline: string
+  darkBaselineHash: string
 }
 
-/** sources.json 的内容 */
+/** 生成环境（缩略图评审 Minor）：平台、处理器、系统版本、Playwright 与 Chromium 的版本 */
+export interface ThumbnailEnvironment {
+  platform: string
+  arch: string
+  osRelease: string
+  playwright: string
+  chromium: string
+}
+
+/** 生成记录里一张图：对应的截图基准图与哈希、图的像素尺寸、图本身的 sha256 */
+export interface ThumbnailImageRecord {
+  baseline: string
+  baselineHash: string
+  pixelWidth: number
+  pixelHeight: number
+  webpHash: string
+}
+
+/** sources.json 的内容：每个契约一条，浅色那一张的记录在条目本身（与 D5 之前的字段相同，另加 webpHash），暗色那一张在 dark */
 export interface ThumbnailSourcesFile {
   settings: ThumbnailSettings
-  thumbnails: Record<string, { demo: string; baseline: string; demoHash: string; baselineHash: string; pixelWidth: number; pixelHeight: number }>
+  environment: ThumbnailEnvironment
+  thumbnails: Record<string, ThumbnailImageRecord & { demo: string; demoHash: string; dark: ThumbnailImageRecord }>
 }
 
-const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
+export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
 
-/** 契约名 → 它第一个示例的出处（示例名、示例文件、截图基准图与两者的哈希） */
+/** 契约名 → 它第一个示例的出处（示例名、示例文件、浅色与暗色截图基准图，以及它们的哈希） */
 export async function resolveThumbnailSources(repoRoot: string): Promise<Record<string, ThumbnailSource>> {
   const { all, templateKeyByName } = await loadNodeContracts()
   const registry = (await tsImport(pathToFileURL(join(repoRoot, 'packages/ui/test/screenshot-registry.ts')).href, import.meta.url)) as {
@@ -88,7 +136,17 @@ export async function resolveThumbnailSources(repoRoot: string): Promise<Record<
           ? `packages/biz/test/browser/__screenshots__/components.test.tsx/${kebab}-${first.name}${SCREENSHOT_SUFFIX}`
           : `packages/blocks/test/browser/__screenshots__/blocks.test.tsx/${templateKey ? `template-${templateKey}` : kebab}-${first.name}${SCREENSHOT_SUFFIX}`
     if (!existsSync(join(repoRoot, baseline))) throw new Error(`${contract.name} 的截图基准图不存在：${baseline}`)
-    result[contract.name] = { demo: first.name, demoFile, baseline, demoHash: sha256(first.code), baselineHash: sha256(readFileSync(join(repoRoot, baseline))) }
+    const darkBaseline = baseline.slice(0, -SCREENSHOT_SUFFIX.length) + DARK_SCREENSHOT_SUFFIX
+    if (!existsSync(join(repoRoot, darkBaseline))) throw new Error(`${contract.name} 的暗色截图基准图不存在：${darkBaseline}`)
+    result[contract.name] = {
+      demo: first.name,
+      demoFile,
+      baseline,
+      demoHash: sha256(first.code),
+      baselineHash: sha256(readFileSync(join(repoRoot, baseline))),
+      darkBaseline,
+      darkBaselineHash: sha256(readFileSync(join(repoRoot, darkBaseline))),
+    }
   }
   return result
 }

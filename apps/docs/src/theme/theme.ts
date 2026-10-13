@@ -1,4 +1,5 @@
-// 文档站深浅色（方案 §4）：只作用于文档站外壳，组件预览 iframe 永远浅色。
+// 文档站深浅色（方案 §4）：外壳按选择写 <html data-theme>。组件暗黑模式 D5 起组件与页面预览（iframe）也跟着外壳：外壳另把选择本身（浅色、深色、跟随系统）
+// 记在 <html data-theme-mode> 上，预览读它决定自己的根节点写不写 data-theme（src/preview/preview-theme.ts）。
 // 取值规则抽成纯函数，读写本地存储、系统配色都经 ThemeEnvironment 注入，node 里可测。
 export type ThemeMode = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
@@ -36,8 +37,10 @@ export function resolveTheme(mode: ThemeMode, env: ThemeEnvironment): ResolvedTh
   return mode
 }
 
-export function applyTheme(resolved: ResolvedTheme, root: HTMLElement = document.documentElement): void {
+/** 写外壳 <html> 的 data-theme（解析后的浅色或深色）；传了 mode 就把选择本身也记在 data-theme-mode 上（预览 iframe 读它：跟随系统时预览自己跟随系统） */
+export function applyTheme(resolved: ResolvedTheme, root: HTMLElement = document.documentElement, mode?: ThemeMode): void {
   root.dataset.theme = resolved
+  if (mode) root.dataset.themeMode = mode
 }
 
 export function browserThemeEnvironment(): ThemeEnvironment {

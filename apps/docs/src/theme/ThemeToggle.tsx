@@ -26,10 +26,10 @@ export function useThemeMode(): [ThemeMode, (mode: ThemeMode) => void] {
 
   useEffect(() => {
     const env = themeEnvironment()
-    applyTheme(resolveTheme(mode, env))
+    applyTheme(resolveTheme(mode, env), document.documentElement, mode)
     if (mode !== 'system') return
     const media = window.matchMedia(DARK_QUERY)
-    const onChange = () => applyTheme(resolveTheme('system', env))
+    const onChange = () => applyTheme(resolveTheme('system', env), document.documentElement, mode)
     media.addEventListener('change', onChange)
     return () => media.removeEventListener('change', onChange)
   }, [mode])
