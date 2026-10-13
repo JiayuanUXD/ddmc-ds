@@ -154,16 +154,31 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
   })
 
   // 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）：去掉「深色舞台 + 浅色设备画布」，设备框的画布跟着主题变。浅色取值与原来设备框用的 stage 相同
-  // （浅色像素不变）。深色原来引用组件的卡片底 color.bg.card（#1F1F1F），与舞台 #1A1A1A 几乎分不开、看不出设备框的范围；D5 评审裁定只改画布、不改舞台：
-  // 深色引用组件的页面底 color.bg.page（#0C0C0C，与舞台对比约 1.12:1；页面预览铺的本来就是页面底，卡片在画布上也看得出边界），待设计负责人认可
-  it('预览画布 preview-canvas：浅色白色（与原来设备框借用的 stage 同值）；深色是组件的页面底 color.bg.page 的夜间取值（#0C0C0C），与舞台 #1A1A1A 分得开', () => {
+  // （浅色像素不变）。深色先后有过两版：第一轮引用卡片底 color.bg.card（#1F1F1F），与舞台 #1A1A1A 几乎分不开；D5 评审裁定改引用页面底 color.bg.page（#0C0C0C），
+  // 让设备框的范围看得出来。设计负责人 2026-10-13 看过深色组件预览后要求去掉深色画布的黑色底（舞台上显出一块 #0C0C0C 的圆角底），取代 D5 评审的这条裁定：
+  // 深色画布引用舞台 docs.color.preview-stage（#1A1A1A），与浅色一样画布与舞台同色、看不出设备框的边界。
+  // 需求变更：原来这里有一条断言「深色画布不等于舞台」（为了看得出设备框），正是被这次要求取消的东西，所以删掉，改为断言两者相等；不是放宽。
+  it('预览画布 preview-canvas：浅色白色（与原来设备框借用的 stage 同值）；深色与舞台 preview-stage 同色（#1A1A1A），画布与舞台看不出边界（设计负责人 2026-10-13）', () => {
     expect(light('docs.color.preview-canvas')).toBe(light('docs.color.stage'))
     expect(light('docs.color.preview-canvas')).toBe('#FFFFFF')
-    expect(dark('docs.color.preview-canvas')).toBe('#0C0C0C')
-    expect(dark('docs.color.preview-canvas'), '等于组件页面底的夜间取值').toBe(byPath.get('color.bg.page')?.modes?.dark)
-    expect(dark('docs.color.preview-canvas')).not.toBe(dark('docs.color.preview-stage'))
-    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用 color.bg.page，不写死').toMatchObject({ $value: '{color.bg.page}' })
+    expect(light('docs.color.preview-canvas'), '浅色下画布与舞台同色').toBe(light('docs.color.preview-stage'))
+    expect(dark('docs.color.preview-canvas')).toBe('#1A1A1A')
+    expect(dark('docs.color.preview-canvas'), '深色下画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底）').toBe(dark('docs.color.preview-stage'))
+    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用舞台 docs.color.preview-stage，不写死、不引用组件的页面底').toMatchObject({ $value: '{docs.color.preview-stage}' })
+    expect(dark('docs.color.preview-canvas'), '不再取组件页面底的夜间值 #0C0C0C').not.toBe(byPath.get('color.bg.page')?.modes?.dark)
     expect(dark('docs.color.preview-stage'), '舞台不变（要与下面的代码面板连成一块）').toBe('#1A1A1A')
+  })
+
+  it('预览画布与预览舞台的说明写明设计负责人 2026-10-13 的要求（去掉深色画布的黑色底，取代 D5 评审裁定的页面底）', () => {
+    const canvasDescription = darkSource.docs.color['preview-canvas']?.$description ?? ''
+    for (const needle of ['2026-10-13', '设计负责人', '黑色底', 'D5 评审']) expect(canvasDescription, `深色 preview-canvas 的说明要写「${needle}」`).toContain(needle)
+    expect(canvasDescription, '说明不再写「待设计负责人认可」（已有决定）').not.toContain('待设计负责人认可')
+    for (const path of ['docs.color.preview-canvas', 'docs.color.preview-stage']) {
+      const description = byPath.get(path)?.description ?? ''
+      expect(description, `${path} 的说明要写设计负责人 2026-10-13 的要求`).toContain('2026-10-13')
+      expect(description, `${path} 的说明不再写深色画布取页面底 #0C0C0C`).not.toContain('#0C0C0C')
+      expect(description, `${path} 的说明不再写「待设计负责人认可」`).not.toContain('待设计负责人认可')
+    }
   })
 
   it('新登记的原始灰 color.neutral.600 = #737373：标暂定，未选中的导航文字（浅色、深色）引用它', () => {

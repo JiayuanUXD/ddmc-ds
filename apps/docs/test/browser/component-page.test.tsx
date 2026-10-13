@@ -177,9 +177,11 @@ describe('组件详情页', () => {
   // 设计负责人 2026-09-30 看过深色外壳之后的决定（这条断言的改动经他授权）：组件只有浅色（方案 §4、总体方案 §7.2），深色外壳里预览区原来是一大块白色的
   // 舞台，现在舞台是深色（docs.color.preview-stage），组件只在里面的设备框里保留自己的浅色画布；预览文档本身仍是浅色的，不带 data-theme。
   // 组件暗黑模式 D5（计划 D5「当前深色舞台 + 浅色设备画布的处理改为设备画布跟随主题」，主会话补充说明 D5-notes.md 裁定 2）改写了这条：组件有了暗色，
-  // 深色外壳里预览文档写 data-theme="dark"、是深色方案，设备框的画布（docs.color.preview-canvas）跟着变深。原来断言的是「预览文档不带 data-theme」
+  // 深色外壳里预览文档写 data-theme="dark"、是深色方案，设备框的画布（docs.color.preview-canvas）跟着主题。原来断言的是「预览文档不带 data-theme」
   // 「设备框是白色」「预览文档不是深色方案」；舞台、iframe 与预览文档自己不画底的断言照旧。跟随系统、切换、真实像素、body 的核对在 preview-theme.test.tsx
-  it('深色外壳里，预览区是深色舞台，设备框画布跟着变深，预览文档写 data-theme="dark"、是深色方案', async () => {
+  // 设计负责人 2026-10-13 的要求（取代 D5 评审的裁定）：深色下设备框的画布不再是比舞台暗一档的 #0C0C0C（在舞台上显出一块黑色圆角底），改成与舞台同色，
+  // 与浅色一样看不出设备框的边界；用例名原来是「……设备框画布跟着变深……」，设备框的断言原来是 rgb(12, 12, 12)
+  it('深色外壳里，预览区是深色舞台，设备框画布与舞台同色（没有另一块黑色底），预览文档写 data-theme="dark"、是深色方案', async () => {
     const screen = await renderAt('/components/Button')
     await screen.getByRole('radio', { name: '深色' }).click()
     const frame = screen.getByTitle('组件预览')
@@ -189,8 +191,10 @@ describe('组件详情页', () => {
     expect(iframe.contentDocument!.documentElement.dataset.theme).toBe('dark')
     // 舞台是深色的（预览舞台色，深色下是 surface 一档），不再是一大块白色
     expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(26, 26, 26)')
-    // 设备框的画布跟着主题：深色是组件的页面底（color.bg.page 夜间 #0C0C0C，D5 评审裁定；第一轮是卡片底 #1F1F1F）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
-    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(12, 12, 12)')
+    // 设备框的画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底，取代 D5 评审裁定的页面底 #0C0C0C）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
+    const stageColor = getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布与舞台同色').toBe(stageColor)
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布：#1A1A1A，不是黑色底').toBe('rgb(26, 26, 26)')
     expect(paintsDark(getComputedStyle(iframe).backgroundColor), 'iframe 本身没有画深色').toBe(false)
     const previewDocument = iframe.contentDocument!
     expect(getComputedStyle(previewDocument.documentElement).colorScheme, '预览文档是深色方案（与外壳一致）').toBe('dark')

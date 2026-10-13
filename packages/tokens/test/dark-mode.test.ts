@@ -428,20 +428,17 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
     for (const dir of [srcCopy, withDark, withoutDark]) rmSync(dir, { recursive: true, force: true })
   })
 
-  // 组件暗黑模式 D5 改了这条：原来断言 app 级别的深色块（文档站外壳）与去掉组件暗色后逐字节相同；D5 让文档站设备框的画布 docs.color.preview-canvas
-  // 有意跟着组件的页面底 color.bg.page 变深（计划 D5「设备画布跟随主题」；D5 第一轮是卡片底 color.bg.card，评审裁定改页面底）。去掉组件暗色时
-  // 这一行取的是页面底的浅色值。现在断言：两边都去掉这一行以后逐字节相同，这一行恰好是 color.bg.page 的夜间值；除它之外文档站外壳仍不受组件暗色影响
-  const TRACKS_COMPONENT_DARK = ['--docs-color-preview-canvas']
-  it(':root 块逐字节相同；app 级别的深色块除了有意跟着组件页面底的预览画布一行（D5）逐字节相同；没有语义与组件层的 *.dark.json 时没有组件/语义深色块与跟随系统块', () => {
+  // 组件暗黑模式 D5 曾改过这条：D5 让文档站设备框的画布 docs.color.preview-canvas 有意跟着组件的页面底 color.bg.page 变深，去掉组件暗色时这一行取的是页面底的
+  // 浅色值，两边的文档站深色块不再逐字节相同，守卫放过这一行（TRACKS_COMPONENT_DARK）。设计负责人 2026-10-13 要求去掉深色画布的黑色底，
+  // preview-canvas 的深色改为引用舞台 docs.color.preview-stage（只引用文档站自己的变量），不再跟着组件暗色：这条守卫恢复成 D5 之前的样子，
+  // app 级别的深色块（文档站外壳）与去掉组件暗色后逐字节相同，不留例外
+  it(':root 块逐字节相同；app 级别的深色块逐字节相同（设计负责人 2026-10-13 起画布不再跟着组件暗色，没有例外）；没有语义与组件层的 *.dark.json 时没有组件/语义深色块与跟随系统块', () => {
     const a = cssBlocks(readFileSync(join(withDark, 'tokens.css'), 'utf8'))
     const b = cssBlocks(readFileSync(join(withoutDark, 'tokens.css'), 'utf8'))
     expect(a[0]).toEqual(b[0])
-    const tracked = (line: string) => TRACKS_COMPONENT_DARK.some((v) => line.startsWith(`${v}:`))
-    expect(a[1]!.head).toBe(b[1]!.head)
-    // 去掉组件暗色时这一行取的是 color.bg.page 的浅色值（#F5F5F5，与浅色画布 #FFFFFF 不同，所以也在深色块里），两边都不比这一行
-    expect(a[1]!.lines.filter((l) => !tracked(l))).toEqual(b[1]!.lines.filter((l) => !tracked(l)))
-    // D5 评审裁定深色画布取页面底（原来是卡片底 color.bg.card）
-    expect(a[1]!.lines.filter(tracked)).toEqual([`--docs-color-preview-canvas: ${byPath.get('color.bg.page')!.modes!.dark};`])
+    expect(a[1]).toEqual(b[1])
+    // 画布这一行两边都在，取值是舞台的深色值
+    expect(a[1]!.lines.filter((l) => l.startsWith('--docs-color-preview-canvas:'))).toEqual([`--docs-color-preview-canvas: ${byPath.get('docs.color.preview-stage')!.modes!.dark};`])
     expect(b.map((x) => x.head)).toEqual([':root', '[data-theme="dark"]'])
   })
 

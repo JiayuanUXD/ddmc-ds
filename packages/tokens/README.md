@@ -103,8 +103,9 @@ dist/           构建产物（提交进仓库，见下）
 - 模式文件不改 `:root`：去掉语义与组件层的全部 `*.dark.json` 再构建，`:root` 块、`primitives.css`、`theme.css`、Figma 回写（去掉 `modes`）都逐字节相同
   （`test/dark-mode.test.ts`）。渐变的深色取值沿用浅色那一条的角度。
 - `docs.color.stage` 的深色取值引用原始白 `color.white.1000`（D1）：语义卡片底有了深色取值，原来引用的 `color.bg.card` 会把它一起变深。
-  D5 起它只是设计变量页阴影、圆角演示块的浅色底；文档站设备框的画布改用跟着主题变的 `docs.color.preview-canvas`（浅色引用卡片底 `color.bg.card`，
-  深色引用页面底 `color.bg.page`，待设计负责人认可）。所以文档站深色块里只有这一行跟着组件的暗色变：`test/dark-mode.test.ts` 比较有、没有组件暗色两种构建，文档站深色块除这一行外逐字节相同。
+  D5 起它只是设计变量页阴影、圆角演示块的浅色底；文档站设备框的画布改用 `docs.color.preview-canvas`（浅色引用卡片底 `color.bg.card`，深色引用文档站自己的舞台
+  `docs.color.preview-stage`——设计负责人 2026-10-13 要求去掉深色画布的黑色底，取代 D5 评审裁定的组件页面底 `color.bg.page`）。所以文档站深色块不跟着组件的暗色变：
+  `test/dark-mode.test.ts` 比较有、没有组件暗色两种构建，文档站深色块逐字节相同，没有例外。
 
 ### 原始色补齐
 

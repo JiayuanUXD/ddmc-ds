@@ -89,6 +89,7 @@
 }
 
 /* 缩放到卡片宽度的整页预览：它自己就是设备屏幕（画布跟着主题，docs.color.preview-canvas，组件暗黑模式 D5；原来是始终浅色的 stage），
+ * 页面还没画出来的时候露出的画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身）。
  * 边框与圆角由外面这个框给（overflow: hidden 加圆角） */
 .docs-page-thumb-frame {
   position: absolute;
