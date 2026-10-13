@@ -164,6 +164,28 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
   }
 })
 
+// 组件暗黑模式 D4（docs/superpowers/plans/2026-10-09-dark-mode.md D4）：同一个示例在暗黑模式下的截图基准，与浅色同一套结构——
+// 同一视口（layout.screen）、同一取景（外层 lineHeight: 0 的 <div>，截 vitest-browser-react 的 container），只是这层 <div> 写
+// data-theme="dark"（与页面根节点、设备容器写主题的做法相同）并铺上页面底（bg-page，夜间 #0C0C0C）。基准名在浅色名后加 -dark，
+// 浅色基准一张不变。 等字体与图片的步骤与浅色相同。
+describe('组件示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  for (const [kebabName, demoList] of demoSets) {
+    for (const demo of demoList) {
+      it(`${kebabName}：${demo.name}（暗色）`, async () => {
+        await page.viewport(DEVICE.width, DEVICE.height)
+        const screen = await render(
+          <div data-theme="dark" className="bg-page" style={{ lineHeight: 0 }}>
+            {demo.render()}
+          </div>,
+        )
+        await ensurePriceFontLoaded()
+        await ensureImagesLoaded()
+        await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}-dark`)
+      })
+    }
+  }
+})
+
 // 接手 T4：AddToCartBar 的回调按 CONVENTIONS §2 改名（onAdd→onPress、onCart→onCartPress、onFavorite→onFavoritePress、onAssistant→onAssistantPress，
 // 上面「AddToCartBar 交互」一组原地改了名字），这里补上原来缺的四条：主按钮键盘、收藏点击、AI 助手点击与键盘（rules.md「组件状态」(d) 列的缺口）。
 // 放在文件末尾，不挪动前面用例的行号（各 rules.md「组件状态」段按行号引用它们）。

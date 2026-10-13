@@ -24,6 +24,29 @@ describe('截图完整性：每个契约的每个示例都有一张基准 PNG（
         const expected = join(SCREENSHOTS_DIR, `${kebabName}-${demo.name}-chromium-darwin.png`)
         expect(existsSync(expected), `缺基准图：${expected}`).toBe(true)
       })
+
+      // 组件暗黑模式 D4：同一个示例在 data-theme="dark" 下的暗色基准（同一个测试文件里的暗色循环生成）
+      it(`${contract.name}／${demo.name} → __screenshots__/components.test.tsx/${kebabName}-${demo.name}-dark-chromium-darwin.png（暗色）`, () => {
+        const expected = join(SCREENSHOTS_DIR, `${kebabName}-${demo.name}-dark-chromium-darwin.png`)
+        expect(existsSync(expected), `缺暗色基准图：${expected}`).toBe(true)
+      })
     }
   }
+})
+
+// 组件暗黑模式 D4：暗色基准名是浅色名加 -dark，不能与另一个示例的浅色名撞车（例如有示例叫 x、另一个叫 x-dark 时两张会写进同一个文件）
+describe('暗色基准名与浅色基准名不撞车', () => {
+  it('没有一个「<组件>-<示例>-dark」恰好等于另一个示例的「<组件>-<示例>」', () => {
+    const light = new Set<string>()
+    const dark: string[] = []
+    for (const contract of contracts) {
+      const kebabName = contract.source.split('/').at(-1)!
+      for (const demo of demos[contract.name] ?? []) {
+        light.add(`${kebabName}-${demo.name}`)
+        dark.push(`${kebabName}-${demo.name}-dark`)
+      }
+    }
+    expect(light.size).toBeGreaterThan(0)
+    expect(dark.filter((n) => light.has(n))).toEqual([])
+  })
 })

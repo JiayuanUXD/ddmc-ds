@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Toast as AntdToast } from 'antd-mobile'
 import { values } from '@ddmc-ds/tokens'
@@ -1115,6 +1116,63 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}`)
+    })
+  }
+})
+
+// 组件暗黑模式 D4（docs/superpowers/plans/2026-10-09-dark-mode.md D4）：同一个示例在暗黑模式下的截图基准，与浅色同一套结构——
+// 同一视口（layout.screen）、同一取景（外层 lineHeight: 0 的 <div>，截 vitest-browser-react 的 container），只是这层 <div> 写
+// data-theme="dark"（与页面根节点、设备容器写主题的做法相同）并铺上页面底（bg-page，夜间 #0C0C0C）。基准名在浅色名后加 -dark，
+// 浅色基准一张不变。
+// 打开态的等待步骤与浅色相同（Toast 等契约标记出现，Dialog 点一下遮罩钉住指针输入模态），见上面浅色循环的注释。
+describe('组件示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  const darkRender = (node: ReactNode) =>
+    render(
+      <div data-theme="dark" className="bg-page" style={{ lineHeight: 0 }}>
+        {node}
+      </div>,
+    )
+
+  for (const demo of sheetDemos) {
+    it(`sheet：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.element(screen.locator).toMatchScreenshot(`sheet-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of toastDemos) {
+    it(`toast：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.poll(() => document.querySelector('[data-ddmc-component="Toast"]') !== null).toBe(true)
+      await expect.element(screen.locator).toMatchScreenshot(`toast-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of dialogDemos) {
+    it(`dialog：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      const mask = document.querySelector('[data-ddmc-dialog-mask]')
+      if (mask) await userEvent.click(mask, { position: { x: 4, y: 4 } })
+      await expect.element(screen.locator).toMatchScreenshot(`dialog-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of menuDemos) {
+    it(`menu：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of imageViewerDemos) {
+    it(`image-viewer：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}-dark`)
     })
   }
 })

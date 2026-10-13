@@ -1,4 +1,5 @@
 import { DeviceProvider, type Demo } from '@ddmc-ds/ui'
+import type { ReactNode } from 'react'
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
@@ -95,6 +96,60 @@ describe('骨架示例截图基准（参考机型视口（layout.screen），每
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
       await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}`)
+    })
+  }
+})
+
+// 组件暗黑模式 D4（docs/superpowers/plans/2026-10-09-dark-mode.md D4）：同一个示例在暗黑模式下的截图基准，与浅色同一套结构——
+// 同一视口（layout.screen）、同一取景（外层 lineHeight: 0 的 <div>，截 vitest-browser-react 的 container），只是这层 <div> 写
+// data-theme="dark"（与页面根节点、设备容器写主题的做法相同）并铺上页面底（bg-page，夜间 #0C0C0C）。基准名在浅色名后加 -dark，
+// 浅色基准一张不变。 等字体与图片的步骤与浅色相同。
+// 骨架示例单独渲染（没有 DeviceProvider），整屏 16% 黑蒙层就地画在骨架根节点里，所以骨架的暗色基准带着蒙层；楼层没有蒙层（只有页面骨架加）。
+const darkRender = (node: ReactNode) =>
+  render(
+    <div data-theme="dark" className="bg-page" style={{ lineHeight: 0 }}>
+      {node}
+    </div>,
+  )
+
+describe('楼层示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  for (const [kebabName, list] of blockDemoSets) {
+    for (const demo of list) {
+      it(`${kebabName}：${demo.name}（暗色）`, async () => {
+        await page.viewport(DEVICE.width, DEVICE.height)
+        const screen = await darkRender(demo.render())
+        await ensurePriceFontLoaded()
+        await ensureImagesLoaded()
+        await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}-dark`)
+      })
+    }
+  }
+})
+
+describe('骨架示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  for (const demo of demos.PrimaryTemplate!) {
+    it(`primary：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-primary-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of demos.SecondaryTemplate!) {
+    it(`secondary：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-secondary-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of demos.SheetTemplate!) {
+    it(`sheet：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}-dark`)
     })
   }
 })
