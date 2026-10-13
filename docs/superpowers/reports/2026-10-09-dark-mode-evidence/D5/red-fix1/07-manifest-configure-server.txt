@@ -1,0 +1,6 @@
+     × 还没有任何请求时，dist-manifest/components.json 与 blocks.json 已经在监听列表里（configureServer 登记） 5008ms
+     × 不传 manifestDir 时盯的是项目根往上两级的 dist-manifest（文档站 apps/docs → 仓库根），与 src/data/manifest.ts 的 glob 指向同一处 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+TypeError: defaultManifestDir is not a function
+      Tests  2 failed | 3 passed (5)

@@ -1,0 +1,282 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/export
+
+ ❯ |export| test/css-variables.test.ts (9 tests | 2 failed | 7 skipped) 4ms
+     × JS 里只以设计变量路径出现的变量（组件源码里的 tone、页面配置 JSON 里转义过的、font.family.*）都留下，别处没有引用也不删 3ms
+     × tokenPathVariables：JS 里符合设计变量路径语法（TOKEN_PATH_SYNTAX，与页面配置校验同一个）的字符串，按 resolveTokenVar 同一个换算（cssVarFromPathSegments）得到变量名 0ms
+transforming...
+✓ 1424 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CiHkmKmr.js
+[plugin vite:singlefile] Inlining: style-CkSb8tTs.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Gv8jLW/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-Gv8jLW/index.html               1,154.56 kB │ gzip: 519.83 kB
+
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+✓ built in 418ms
+
+✓ 1366 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DF-jwC5n.js
+[plugin vite:singlefile] Inlining: style-Bihc1Cq1.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-MSAN5G/third-party-notices.txt     23.44 kB │ gzip:     2.28 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-MSAN5G/index.html               2,285.72 kB │ gzip: 1,350.10 kB
+
+
+stdout | test/export.test.ts > 导出 home（单文件 HTML）
+✓ built in 1.08s
+
+✓ 1355 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-C2jTfzBy.js
+[plugin vite:singlefile] Inlining: style-CkSb8tTs.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-R2Z4Vp/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-R2Z4Vp/index.html               1,594.24 kB │ gzip: 859.46 kB
+
+
+stdout | test/export.test.ts > 导出 'category'（单文件 HTML）
+✓ built in 766ms
+
+✓ 1327 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-5b0A7QOZ.js
+[plugin vite:singlefile] Inlining: style-Bihc1Cq1.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-V7FjNa/third-party-notices.txt   23.45 kB │ gzip:   2.29 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-V7FjNa/index.html               900.83 kB │ gzip: 370.40 kB
+
+
+stdout | test/export.test.ts > 导出 'cart'（单文件 HTML）
+✓ built in 248ms
+
+✓ 1253 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-xbC2VDJf.js
+[plugin vite:singlefile] Inlining: style-CkSb8tTs.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-RdZqqk/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-RdZqqk/index.html               1,091.88 kB │ gzip: 440.71 kB
+
+
+stdout | test/export.test.ts > 导出 'profile'（单文件 HTML）
+✓ built in 354ms
+
+✓ 1253 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Dv9t4hLB.js
+[plugin vite:singlefile] Inlining: style-CkSb8tTs.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dnOHEY/third-party-notices.txt   26.13 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dnOHEY/index.html               647.46 kB │ gzip: 201.08 kB
+
+
+stdout | test/export.test.ts > 导出 'checkout'（单文件 HTML）
+✓ built in 241ms
+
+✓ 1268 modules transformed.
+rendering chunks...
+computing gzip size...
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CKSOjraC.js
+[plugin vite:singlefile] Inlining: style-CkSb8tTs.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dI83xI/third-party-notices.txt   26.14 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-dI83xI/index.html               939.60 kB │ gzip: 419.02 kB
+
+
+stdout | test/export.test.ts > 导出 'order-detail'（单文件 HTML）
+✓ built in 369ms
+
+ ❯ |export| test/export.test.ts (56 tests | 8 failed | 48 skipped) 4591ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 5ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 6ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 4ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 3ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 4ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 3ms
+     × 按设计变量路径解析的变量（订单商品标签的 tone）都在路径换算的结果里、导出页里有声明；JS 里的 var(--x) 都去掉再剪一遍也全部留下 3ms
+     × 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5） 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |export| test/css-variables.test.ts > 按设计变量路径解析出的变量也算用到（resolveTokenVar） > JS 里只以设计变量路径出现的变量（组件源码里的 tone、页面配置 JSON 里转义过的、font.family.*）都留下，别处没有引用也不删
+AssertionError: expected [ '--color-only-path', …(3) ] to deeply equal [ '--nobody' ]
+
+- Expected
++ Received
+
+  [
++   "--color-only-path",
++   "--order-x-tag-border",
++   "--font-price",
+    "--nobody",
+  ]
+
+ ❯ test/css-variables.test.ts:71:28
+     69|     const js = 'h(Tag,{tone:{bg:"color.only-path"}});const c=JSON.pars…
+     70|     const result = pruneUnusedCustomProperties(css, js)
+     71|     expect(result.removed).toEqual(['--nobody'])
+       |                            ^
+     72|   })
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |export| test/css-variables.test.ts > 按设计变量路径解析出的变量也算用到（resolveTokenVar） > tokenPathVariables：JS 里符合设计变量路径语法（TOKEN_PATH_SYNTAX，与页面配置校验同一个）的字符串，按 resolveTokenVar 同一个换算（cssVarFromPathSegments）得到变量名
+TypeError: Cannot read properties of undefined (reading 'test')
+ ❯ test/css-variables.test.ts:77:32
+     75|     const js = 'x("color.bg.brand-subtle");y={t:"dimension.0-5"};z="fo…
+     76|     const expected = ['color.bg.brand-subtle', 'dimension.0-5', 'font.…
+     77|       expect(TOKEN_PATH_SYNTAX.test(p), p).toBe(true)
+       |                                ^
+     78|       return cssVarFromPathSegments(p.split('.'))
+     79|     })
+ ❯ test/css-variables.test.ts:76:85
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: tokenPathVariables is not a function
+ ❯ expectPrunedVariables test/export.test.ts:86:10
+     84|   expect(removed.filter((name) => declared.has(name)), '删掉的名字不再有声明').t…
+     85|   // D5 评审 I1：按设计变量路径解析的变量（Tag 的 tone、gradient 经 resolveTokenVar 拼变量名）…
+     86|   expect(tokenPathVariables(js).filter((name) => declaredBefore.includ…
+       |          ^
+     87| }
+     88|
+ ❯ test/export.test.ts:203:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 home（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: tokenPathVariables is not a function
+ ❯ expectPrunedVariables test/export.test.ts:86:10
+     84|   expect(removed.filter((name) => declared.has(name)), '删掉的名字不再有声明').t…
+     85|   // D5 评审 I1：按设计变量路径解析的变量（Tag 的 tone、gradient 经 resolveTokenVar 拼变量名）…
+     86|   expect(tokenPathVariables(js).filter((name) => declaredBefore.includ…
+       |          ^
+     87| }
+     88|
+ ❯ test/export.test.ts:423:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 'category'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'cart'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'profile'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'checkout'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+ FAIL  |export| test/export.test.ts > 导出 'order-detail'（单文件 HTML） > 只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）
+TypeError: tokenPathVariables is not a function
+ ❯ expectPrunedVariables test/export.test.ts:86:10
+     84|   expect(removed.filter((name) => declared.has(name)), '删掉的名字不再有声明').t…
+     85|   // D5 评审 I1：按设计变量路径解析的变量（Tag 的 tone、gradient 经 resolveTokenVar 拼变量名）…
+     86|   expect(tokenPathVariables(js).filter((name) => declaredBefore.includ…
+       |          ^
+     87| }
+     88|
+ ❯ test/export.test.ts:500:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 'checkout'（单文件 HTML） > 按设计变量路径解析的变量（订单商品标签的 tone）都在路径换算的结果里、导出页里有声明；JS 里的 var(--x) 都去掉再剪一遍也全部留下
+AssertionError: 订单商品标签的路径换算出了变量名: expected undefined to deeply equal ArrayContaining{…}
+
+- Expected:
+ArrayContaining [
+  "--color-bg-brand-subtle",
+  "--color-brand-default",
+  "--color-bg-page",
+  "--color-border-default",
+  "--color-text-tertiary",
+]
+
++ Received:
+undefined
+
+ ❯ test/export.test.ts:522:72
+    520|     const corridor = tagToneVariables()
+    521|     expect(corridor.length, '前提：订单商品的标签写了 tone').toBeGreaterThanOrEqua…
+    522|     expect(result.cssVariables.tokenPathVariables, '订单商品标签的路径换算出了变量名')…
+       |                                                                        ^
+    523|     const declaredNow = new Set(customPropertyDeclarations([...html.ma…
+    524|     expect(corridor.filter((name) => !declaredNow.has(name)), '导出页里没有声…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 55 skipped (65)
+   Start at  14:44:01
+   Duration  5.48s (transform 370ms, setup 0ms, import 836ms, tests 4.60s, environment 0ms)
+

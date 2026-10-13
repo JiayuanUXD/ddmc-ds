@@ -1,0 +1,6 @@
+变异：去掉 theme.css 里跟随系统时预览的 color-scheme: light dark（预览与外壳的 color-scheme 不一致）
+     × 组件预览：外壳解析成深色；预览不写 data-theme、组件取夜间值、color-scheme 是 light dark；iframe 没有先画白底（像素是设备画布 #0C0C0C） 1361ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'normal' to be 'light dark' // Object.is equality
+  - test/system-dark/__screenshots__/preview-system-dark.test.tsx/-------------------------------data-theme--------color-scheme---light-dark-iframe-----------------0C0C0C--1.png
+      Tests  1 failed | 3 passed (4)

@@ -245,7 +245,8 @@ D5 自己新写的断言，RED 之后改过的（都不是放宽）：
 
 ### 门禁
 
-- 全量并行跑（`pnpm test`，即 `pnpm -r run test`，各包并行；`full-runs.txt`）：修完 `dba47bc9` 之后连跑 7 次，**6 次全部通过**（run 1、2、4、5、6、7，每次约 140 秒）：
+- 全量并行跑（`pnpm test`，即 `pnpm -r run test`，各包并行；`full-runs.txt`）：修完 `dba47bc9` 之后连跑 7 次，**6 次全部通过**（run 1、2、4、5、6、7，每次约 140 秒；
+  评审 Minor 8 更正措辞：是 6/7，连续全过最多 4 次（run 4–7），裁定 5 要的「全量并行跑 5 次都通过」严格说没有做到，§11 又补跑了 3 次）：
   tokens 389、token-lint 125、governance 118、ui 2105（含 179 + 179 张截图）、figma 346（含覆盖率重算与提交的 coverage.json 一致）、biz 454（34 + 34）、blocks 1350（73 + 73）、
   structure 1380、page 495（含 7 张页面暗色截图）、export 98、文档站 1301（含首屏预算 build-lazy、缩略图新鲜度、清单监听用例）。
   run 3 在 blocks 停下：「我的」页头部的浅色截图基准有一次差 1 个像素（比较器重试后保存的实际截图与基准逐像素相同，是机器忙时的瞬时渲染；D5 没有改 blocks），`pnpm -r` 遇到第一个失败就停，文档站那次没跑。
@@ -268,8 +269,93 @@ D5 自己新写的断言，RED 之后改过的（都不是放宽）：
 2. 文档站深色下设备画布 #1F1F1F 与舞台 #1A1A1A 几乎分不开，看不出设备框的边界（与浅色时一致，但深色下用户可能更想看到屏幕范围）。
 3. 预览读外壳 `<html>` 的属性靠同源；跨源嵌入或单独打开 `preview.html` 时只能跟随系统。
 4. isolation 只在暗黑模式下加，是因为加在浅色上会改变按钮的抗锯齿；暗色下同一处因此与不加时差 4,910 个通道值，暗色没有导出页基准，没法逐像素守住。
-5. 删没用到的 CSS 变量只省 1.2–1.6 KB；它依赖「运行时不拼变量名」，以后有人写 `'--' + name` 读写变量，被删的声明不会报错、只会悄悄失效（目前源码里没有这种写法）。
+5. 删没用到的 CSS 变量只省 1.2–1.6 KB；它依赖「运行时不拼变量名」，以后有人写 `'--' + name` 读写变量，被删的声明不会报错、只会悄悄失效（~~目前源码里没有这种写法~~——**说法不实，评审 I1 指出**：
+   `resolveTokenVar` 就在按设计变量路径拼变量名，Tag 的 tone、gradient 用它；当时没出问题只是因为每页 JS 带着整份 `vars` 映射。已在 §11 修好并加了守卫）。
 6. 清单监听用例的修法在测试里；真实开发服务器上「登记后马上改文件」同样会丢事件，只是实际不会这么快。
 7. 全量跑时 blocks 的「我的」页头部浅色基准偶发差 1 个像素（与 D5 无关，D4 的严格比对里它本来就是 80 个像素不同的那 8 张之一），以后整套跑可能还会碰到。
 8. 缩略图过期判断仍不覆盖示例引入的组件实现（只写明了局限，没有改机制）。
 9. `2fa48c9b` 提交信息里「D5 每页新增约 1,188 字节」是改 isolation 范围之前量的，最终是 1,313–1,314 字节。
+
+## 11. 评审修复（`.superpowers/sdd/dark-mode/review-D5.md`，主会话裁定）
+
+评审结论 Spec ✅、质量 Needs fixes（Important 1、Minor 9）。主会话裁定：I1 按方案一改；疑虑判定 1（深色设备画布）只改画布不改舞台；Minor 1–9 全部做，做不了的写明原因。
+提交：`7029dba8`（I1）、`06c084d1`（深色画布）、`ad770504`（Minor 4）、`f5610ce4`（Minor 1、3、5、6、9）、本节所在的 docs 提交。证据在 `red-fix1/` 与 `fix1/`。
+
+### I1：剪枝不能依赖「运行时不拼变量名」（`7029dba8`）
+
+- 事实（评审指出、我核对过）：`packages/ui/src/contract/token-ref.ts` 的 `resolveTokenVar(path)` 在运行时按设计变量路径拼 `var(--…)`，`Tag` 的 `tone`、`gradient` 用它取色——提单页订单商品
+  （`order-item-corridor`）与价格明细（`checkout-price-detail`）的标签就是这样，路径来自组件源码与页面配置（包括 AI 生成的页面），产物 JS 里只有路径字符串。
+  第一轮没出问题只是因为每页 JS 带着整份 `vars` 映射，设计变量名都以 `var(--x)` 字面出现。`css-variables.ts` 说明里「源码里没有这种写法」与报告疑虑 5 都不实，已改正（疑虑 5 原地划掉）。
+- 修法（方案一）：用到的变量多一个来源——JS 里符合设计变量路径语法的字符串，按 `resolveTokenVar` 同一个换算（`cssVarFromPathSegments`，`font.family.*` → `--font-*`）得到变量名，一起当作根。
+  语法用页面配置校验的同一个 `TOKEN_PATH_SYNTAX`：从 `packages/ui/src/contract/token-ref.ts` 挪到 `@ddmc-ds/tokens/path-utils` 做唯一定义，`token-ref.ts` 从那里引入（行为不变）。
+  `vars` 映射里实际被引用到的路径本来就以 `var(--x)` 字符串出现，已经算在根里。认路径只看语法，说明文字、对象属性链也会被认出来，多算只会多留几个声明、不会删错（checkout 实测认出 2,349 个候选）。
+  `CssVariableReport` 加 `tokenPathVariables`。说明里「每页删 40 个左右、约 1 KB」改成实测的 28–30 个、1.2–1.6 KB（Minor 2）。
+- 守卫（`apps/export/test/export.test.ts`，只在 checkout 那一组跑）：订单商品标签 tone 的路径（从源码里读出来再换算，5 个变量）都在路径换算的结果里、导出页里有声明；
+  模拟「vars 映射被摇树」——把 JS 里的 `var(--x)` 字符串都换掉再剪一遍——按路径解析的变量一个都不许删，订单商品与价格明细标签 tone 用到的变量（直接按源码核对，不经过剪枝自己的换算）重剪之后都还有声明，
+  并且这次确实删得更多（守卫不空转）。7 页的通用不变量多一条：JS 里以设计变量路径出现、原来声明过的变量都还声明着。单元测试：只以路径出现的变量（含 JSON 转义过的、`font.family.*`）别处没有引用也不删。
+- RED（`red-fix1/01-i1-token-paths.txt`）：10 条失败。**变异**（`red-fix1/02-i1-mutation.txt`）：去掉路径换算，单元测试失败（`--color-only-path`、`--order-x-tag-border`、`--font-price` 被删），
+  checkout 守卫失败——模拟摇树后 `--checkout-price-detail-tag-border`（价格明细标签的描边，CSS 里没有别的引用）等 5 个按路径解析的变量被删。
+- 评审在 checkout 上量的「去掉 var() 字符串再剪会删 708 个声明、48,436 字节」我复核过同一个数（708 个）；加了路径换算后是 703 个，多留的 5 个就是上面那 5 个。
+
+### 疑虑判定 1：深色设备画布只改画布、不改舞台（`06c084d1`）
+
+- `docs.dark.json` 的 `docs.color.preview-canvas` 改引用组件的页面底 `color.bg.page`（#0C0C0C）；浅色仍是卡片底白色（像素不变）；舞台 `preview-stage` #1A1A1A 不动（要与下面的代码面板连成一块）。
+  深色下画布与舞台对比约 1.12:1，看得出设备框范围，页面预览铺的本来就是页面底。两个设计变量的说明写明「待设计负责人认可」，列进 §11 末尾的待认可清单（交 D6 的验收记录）。
+- 断言改动：文档站的深色画布期望值 `rgb(31, 31, 31)` → `rgb(12, 12, 12)`（`preview-theme`、`component-page`、`surface-layers`、`pages-overview` 五处，真实像素两处）；
+  `docs-tokens.test.ts` 那条改成断言等于 `color.bg.page` 的夜间值、深色文件引用 `{color.bg.page}`，并新增「舞台仍是 #1A1A1A」；
+  `packages/tokens/test/dark-mode.test.ts` 的文档站深色块守卫：去掉组件暗色时这一行是页面底的浅色值 #F5F5F5（与浅色画布 #FFFFFF 不同，也进深色块），改成两边都不比这一行、另断言它等于 `color.bg.page` 的夜间值
+  （比对范围仍只少这一个变量）。RED：`red-fix1/03-canvas-page.txt`（tokens 1、docs-tokens 1、浏览器 7 条失败）。
+
+### Minor
+
+| # | 评审意见 | 处理 |
+|---|---|---|
+| 1 | `TokensTable.tsx` 头注释说「深色外壳只覆盖 docs.*，组件变量不受影响」，与事实相反 | 改正：外壳的 `data-theme` 同样决定组件变量的取值，所以切换后要重新读（`f5610ce4`） |
+| 2 | `css-variables.ts` 说「每页删 40 个左右、约 1 KB」 | 随 I1 改成实测数（`7029dba8`） |
+| 3 | 采样 `BRAND_SATURATION = 0.3` 几乎没有余量 | 改 0.35（两类中间）；说明补上第二档浅底：叠上蒙层后 #FFC1C2 0.24、#B3E9C6 0.24、#FFF1BF 0.25、#FFD7B3 0.30、#B3E1FF 0.30、棕色描边 #E3CA9E 0.30（原来 0.3 会把它当品牌色放过）；品牌色与金色按钮最低 0.43。写明局限：高饱和的浅色（警示描边 #FFD86E 0.57）会被放过。7 页仍全部通过（只有「我的」页金色按钮 0.43 被当作品牌色）（`f5610ce4`） |
+| 4 | isolation 规则在文档站、导出各写一份，页面暗色基准没覆盖 | 挪进 `@ddmc-ds/ui` 的 `dark-only.css`：新开关 `--ddmc-dark-isolation`，与蒙层显示开关同一组主题选择器（深色 `isolate`、跟随系统、显式浅色 `auto`，就近的 `data-theme` 说了算），`[data-ddmc-device] { isolation: var(--ddmc-dark-isolation, auto) }`；两份宿主规则删掉。ui 新增 4 条用例（开关与显示开关同一组规则；系统深浅 × 不写/深/浅；嵌套；DeviceProvider 三种写法），RED 见 `red-fix1/04-isolation-ui.txt`。所有带 DeviceProvider 的暗色基准（含 7 张页面暗色基准）现在都在这条规则下渲染。**没有重录**：暗色的 13 处截图在阈值 0、计入抗锯齿的严格比对下，加这条规则与临时去掉它结果完全相同（只有 toast：basic 既有的 5,454 像素抖动），见 `fix1/strict-dark-isolation.txt`——isolation 在测试的渲染环境里不改变任何一张暗色基准；导出提单页那 4,910 个通道值的差别只出现在查看器里（手机框外面套着带阴影的容器），测试截图覆盖不到。所以导出暗色的这一处仍没有基准守着，导出测试只守着 isolation 的取值（四种组合）（`ad770504`） |
+| 5 | `useDocsTheme` 每个实例一个 MutationObserver | 模块里共用一个观察者加监听者集合，第一个订阅时建、最后一个离开时断开。新用例：同时挂 60 行 TokenRow 只建 1 个、切换时每行都变、全部卸载后断开；RED `red-fix1/05-shared-observer.txt`（建了 60 个）（`f5610ce4`） |
+| 6 | 系统深色下的「跟随系统」没有自动化用例 | 没用页面级的 `emulateMedia`（会影响同一页面里并行的别的用例），而是新开一个 Vitest project `system-dark`：与 "browser" 同一套底子，Playwright 上下文 `colorScheme: 'dark'`，用例放在 `test/system-dark/`。4 条：前提（系统深色）；组件预览跟随系统时预览不写 `data-theme`、组件取夜间值、`color-scheme: light dark`、iframe 左上角附近真实像素是画布 #0C0C0C（没闪白底）；页面预览蒙层显示、`isolation: isolate`；外壳选浅色压得住系统深色（像素白、蒙层不显示、`isolation: auto`）。这是补覆盖缺口，行为早就对，写完就通过；用变异核对不空转：去掉跟随系统时预览的 `color-scheme: light dark`，用例失败（`red-fix1/06-system-dark-mutation.txt`）（`f5610ce4`） |
+| 7 | 16 张暗色缩略图与浅色逐字节相同；报告的暗色字节是源文件合计 | 写进报告（本节）：Badge、Button、CartButton、HomeBanner、HomeIndicator、ImageViewer、IngredientBadge、Keyboard、LocationBar、MemberBadge、MindBelt、NoticeBar、Squircle、StatusBar、Swiper、Toast 这 16 张深浅相同（第一个示例本身不随主题变，或显式写了浅色），共 113,046 字节；构建时 Vite 按内容哈希合并成同一个文件，不会重复下载。暗色一套 2,238,742 字节是源文件合计，评审在生产构建上以深色打开总览、滚到底实测传输 2,216,490 字节（16 张与浅色共用）。仓库里多存的这一份没有去重：缩略图目录保持「每个契约深浅各一张」的一一对应，生成、校验（哈希、新鲜度）都按这个结构，去重要在清单里加「同浅色」标记与回退，收益只在仓库体积 |
+| 8 | 门禁措辞；`profile-header` 1 像素 flake 的根因 | 措辞：§8 原地改成「6/7，连续全过最多 4 次」。本轮全部改完后又全量并行跑了 3 次，**3 次全部通过**（`fix1/gates.txt`）。flake 根因**没有查出来**：机器忙（28 个占满 CPU 的进程，14 核）时只跑 profile-header 12 次、整个 `blocks.test.tsx` 10 次，一次都没复现；它与基准在严格比对下本来就有 80 个像素不同，我算了这 80 个像素的 pixelmatch 色差，最大 4.5，只有默认阈值（0.1，对应 352）的 1.3%，不是「卡在阈值边上」；那次失败时保存下来的实际截图与基准逐像素相同，说明是比较时的一帧瞬时画面。下次再出现时要留住差异图：本轮的跑法脚本已经改成失败时把各包的 `.vitest-attachments` 复制出来再删。交 D6 跑门禁前留意 |
+| 9 | 清单监听：真实开发服务器上「登记后马上改文件」的窗口仍在 | 做了：插件在开发服务器启动时（`configureServer`）就把两份清单加进监听（目录默认是项目根往上两级的 `dist-manifest/`，与 `src/data/manifest.ts` 的 glob 同一处，可传 `manifestDir`），事件流在第一次请求之前就开始启动；`load` 里的 `addWatchFile` 保留。新用例：还没有任何请求时两份清单已在监听列表里；默认目录与 glob 指向同一处。RED `red-fix1/07-manifest-configure-server.txt`。原来那条监听用例用默认目录（指不到临时目录），仍然只靠 `addWatchFile`，两种变异照样会失败（`f5610ce4`） |
+
+### 对既有断言的改动（本轮）
+
+1. 文档站深色画布期望值 5 处（见上）与 `docs-tokens`、`packages/tokens` 守卫各 1 处——疑虑判定 1 的取值变化，不是放宽；tokens 守卫的比对范围仍只少 `--docs-color-preview-canvas` 这一行。
+2. `packages/page/test/browser/dark-sampling.ts` 的 `BRAND_SATURATION` 0.3 → 0.35：放过的范围变小（更严）。
+3. `apps/export/test/export.test.ts` 的 `expectPrunedVariables` 多一条断言；`render-index-html.test.ts` 夹具补 `tokenPathVariables` 字段。
+4. 其余都是新增用例：export +2 单元、+1 守卫（只在 checkout 组跑，另 4 组跳过）；ui +4；docs +1（共用观察者）、+4（system-dark）、+2（清单插件）。
+
+### 门禁（全部提交之后）
+
+- `pnpm -r typecheck` 通过；`pnpm lint:tokens` 543 个文件没有写死数值；`governance check --phase 0..6` 没有漂移（`fix1/governance-check.txt`，与第一轮相同）。
+- 全量并行（`pnpm test`）连跑 3 次都通过（`fix1/gates.txt`）：tokens 389、token-lint 125、governance 118、ui 2109、figma 346（含覆盖率重算与提交的 coverage.json 一致：1810/1819、例外 41）、
+  biz 454、blocks 1350、structure 1380、page 495、export 101（另 4 条按页跳过）、文档站 1308（含 system-dark 4 条、首屏预算 build-lazy、缩略图新鲜度、清单监听）。浅色 286 张基准都通过、没有改动的 png。
+- 导出（`fix1/export-budget.txt`）：每页删掉 29–30 个没用到的声明（1,297–1,615 字节；比第一轮多删的是 `--font-price`：Tailwind 自动扫描到 `apps/export/test/css-variables.test.ts` 里的
+  `--font-price` 字样，就把这个主题变量输出了，产物里又没人用，被剪掉），7 页都在预算内：
+
+| 页面 | 第一轮 | 本轮 | 余量 |
+|---|---|---|---|
+| home.html | 2,284,424 | 2,284,410 | **22,457 字节** |
+| category.html | 1,592,635 | 1,592,618 | 714,249 字节 |
+| profile.html | 1,090,270 | 1,090,253 | 1,216,614 字节 |
+| cart.html | 899,461 | 899,444 | 1,407,423 字节 |
+| product-detail.html | 1,152,952 | 1,152,935 | 1,153,932 字节 |
+| order-detail.html | 937,989 | 937,972 | 1,368,895 字节 |
+| checkout.html | 645,854 | 645,837 | 1,661,030 字节 |
+
+- 导出页手机框截图与第一轮逐像素比较（`fix1/export-pixels-vs-round1.txt`）：系统浅色、系统深色 7 页全部相同（第一轮浅色已与 D5 之前逐像素相同）。
+
+### 待设计负责人认可（交 D6 的验收记录）
+
+- 文档站深色设备画布取组件页面底 #0C0C0C（D5 第一轮代为决定取卡片底 #1F1F1F，评审裁定改页面底）。
+- 分类页标注「头部配置氛围图时，顶部区域屏蔽暗黑模式」（D3 记的 2308:60006）没有对应参数，没做，D6 列进未还原项。
+- AI 离线兜底页的浅灰占位图深色下是大块亮块（`ai-offline/offline-fruit-light-dark.png`）：按「内容图片不压暗」符合预期，但它们是兜底生成的占位图、不是真实内容。
+
+### 疑虑（本轮）
+
+1. 路径换算只认得「设计变量路径」这一种运行时拼法；以后若有别的拼法（如直接 `'--' + name`），剪枝仍会悄悄删掉，守卫只覆盖 Tag 的 tone 这一例。
+2. isolation 挪进 ui 后测试截图看不出它的效果，导出提单页那一处暗色差别仍没有基准守着。
+3. `profile-header` 1 像素 flake 的根因没查出来，复现不了。
+4. 深色画布改页面底后，`color.bg.page` 夜间值若再改，文档站画布跟着变（这是引用的本意，但它属于文档站外壳的观感）。

@@ -1,0 +1,4 @@
+     × 同时挂 60 行 TokenRow：只建一个 MutationObserver；切换主题时每一行都跟着变；全部卸载后观察者断开 120ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: 60 行共用一个观察者: expected 60 to be 1 // Object.is equality
+      Tests  1 failed | 16 skipped (17)

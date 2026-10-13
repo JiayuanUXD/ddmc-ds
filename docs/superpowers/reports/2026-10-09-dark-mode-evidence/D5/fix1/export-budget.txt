@@ -1,0 +1,17 @@
+预算检查：
+  ✅ cart.html  878 KB / 2253 KB（余量 1374 KB）
+     JS 562 KB · CSS 86 KB · 图片 230 KB（3 张）· 其它 0 KB · 图标 5 个 · 删掉没用到的 CSS 变量声明 30 个（1373 字节）
+  ✅ category.html  1555 KB / 2253 KB（余量 698 KB）
+     JS 619 KB · CSS 88 KB · 图片 849 KB（31 张）· 其它 0 KB · 图标 5 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ checkout.html  631 KB / 2253 KB（余量 1622 KB）
+     JS 530 KB · CSS 88 KB · 图片 12 KB（5 张）· 其它 0 KB · 图标 9 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ home.html  2231 KB / 2253 KB（余量 22 KB）
+     JS 664 KB · CSS 86 KB · 图片 1480 KB（30 张）· 其它 0 KB · 图标 7 个 · 删掉没用到的 CSS 变量声明 29 个（1297 字节）
+  ✅ order-detail.html  916 KB / 2253 KB（余量 1337 KB）
+     JS 529 KB · CSS 88 KB · 图片 299 KB（14 张）· 其它 0 KB · 图标 9 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ product-detail.html  1126 KB / 2253 KB（余量 1127 KB）
+     JS 664 KB · CSS 88 KB · 图片 374 KB（13 张）· 其它 0 KB · 图标 17 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ profile.html  1065 KB / 2253 KB（余量 1188 KB）
+     JS 695 KB · CSS 88 KB · 图片 282 KB（9 张）· 其它 0 KB · 图标 2 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+
+✅ 导出完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/dist-html

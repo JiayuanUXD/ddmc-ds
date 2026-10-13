@@ -1,0 +1,6 @@
+     × 开关 --ddmc-dark-isolation 与显示开关是同一组规则（深色、跟随系统、显式浅色）；设备容器取这个开关，没设时是 auto 73ms
+     × 系统浅色：不写 auto、写 dark isolate、写 light auto；系统深色：不写 isolate、显式 light auto 81ms
+     × 就近的 data-theme 说了算：外层 dark、设备写 light → auto；外层 light、设备写 dark → isolate；外层 dark、设备不写 → isolate 68ms
+     × DeviceProvider：theme="dark" 时设备容器 isolate；theme="light"、不传（测试浏览器是系统浅色）时 auto 82ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 29 skipped (33)

@@ -1,0 +1,14 @@
+light cart: 390x844 不同的通道值 0
+light category: 390x844 不同的通道值 0
+light checkout: 390x844 不同的通道值 0
+light home: 390x844 不同的通道值 0
+light order-detail: 390x844 不同的通道值 0
+light product-detail: 390x844 不同的通道值 0
+light profile: 390x844 不同的通道值 0
+dark cart: 390x844 不同的通道值 0
+dark category: 390x844 不同的通道值 0
+dark checkout: 390x844 不同的通道值 0
+dark home: 390x844 不同的通道值 0
+dark order-detail: 390x844 不同的通道值 0
+dark product-detail: 390x844 不同的通道值 0
+dark profile: 390x844 不同的通道值 0

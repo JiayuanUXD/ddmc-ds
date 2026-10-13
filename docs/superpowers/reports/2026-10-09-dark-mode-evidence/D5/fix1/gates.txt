@@ -1,0 +1,50 @@
+# 评审修复轮的门禁（全部提交之后）
+
+typecheck exit 0
+lint exit 0
+run 1 exit 0 139s
+run 2 exit 0 137s
+run 3 exit 0 137s
+
+## run 1（pnpm test，各包并行）
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2109 passed (2109)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  101 passed | 4 skipped (105)
+apps/docs test:       Tests  1308 passed (1308)
+
+## run 2（pnpm test，各包并行）
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2109 passed (2109)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  101 passed | 4 skipped (105)
+apps/docs test:       Tests  1308 passed (1308)
+
+## run 3（pnpm test，各包并行）
+packages/tokens test:       Tests  389 passed (389)
+tools/token-lint test:       Tests  125 passed (125)
+tools/governance test:       Tests  118 passed (118)
+packages/ui test:       Tests  2109 passed (2109)
+tools/figma test:       Tests  346 passed (346)
+packages/biz test:       Tests  454 passed (454)
+packages/blocks test:       Tests  1350 passed (1350)
+tools/structure test:       Tests  1380 passed (1380)
+packages/page test:       Tests  495 passed (495)
+apps/export test:       Tests  101 passed | 4 skipped (105)
+apps/docs test:       Tests  1308 passed (1308)
+
+lint:tokens：检查了 543 个文件，没有发现写死的数值。
+
+export 的 4 个 skipped 是只在 checkout 那一组跑的守卫（it.runIf），其余 4 组跳过。
