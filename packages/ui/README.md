@@ -40,7 +40,8 @@ DDMC 设计系统的基础组件包。三个入口：
 - `@ddmc-ds/ui/device-shell`（`src/device/DeviceShell.tsx`）：手机外壳 `DeviceShell`（设计负责人 2026-10-13），App 页面预览的展示层——文档站页面详情、
   页面总览卡片与单文件导出查看器用同一个，组件预览不加。纯 CSS 绘制的 iPhone 刘海屏真机外观：黑色机身（黑边 + 深灰边缘、外圆角）、圆角屏幕（裁切内容）、
   顶部刘海（盖住页面状态栏自己画的灵动岛，不挡时间与电池）、左侧静音键与两个音量键、右侧电源键。外壳加在屏幕外面，屏幕就是内容的大小（页面预览是
-  `layout.screen` 390×844），不缩小页面、不改页面本身。只从这个子路径导出，不进主入口，不登记组件契约，不进组件清单与 AI 上下文。
+  `layout.screen` 390×844），不缩小页面、不改页面本身。要不要套外壳由宿主决定（导出查看器在窄视口里不套）。只从这个子路径导出，不进主入口，
+  不登记组件契约，不进组件清单与 AI 上下文（`device-shell.*` 等 app 层变量也不进 `pnpm manifest` 生成的 `tokenKind` 候选）。
   尺寸与颜色是 app 层的 `device-shell.*` 设计变量（`packages/tokens/src/app/device-shell.json`），只在 `src/device/device-shell.css` 里引用——
   `tools/token-lint/exemptions.json` 的 `TL_APP` 豁免只放行这一份样式表，包里其余代码照常不能引用 app 层变量。测试在 `test/browser/device-shell.test.tsx`。
 

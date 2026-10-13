@@ -77,6 +77,16 @@ describe('手机外壳的设计变量（设计负责人 2026-10-13）', () => {
     }
   })
 
+  // 评审 M4：没有官方尺寸、按参考图目测的取值（侧键、机身边缘、刘海圆角与两肩），说明里只写取的 pt 值与「目测的近似值」，不写换算出来的毫米数（假精度）
+  it('目测的取值不写毫米数：侧键、机身边缘、刘海圆角与两肩的说明写明「按参考图目测的近似值」', () => {
+    const eyeballed = ['edge-width', 'notch-radius', 'notch-ear-radius', 'button-width', 'silent-switch-top', 'silent-switch-height', 'volume-up-top', 'volume-down-top', 'volume-button-height', 'power-button-top', 'power-button-height']
+    for (const key of eyeballed) {
+      const description = source()[key]!.$description!
+      expect(description, key).toContain('按参考图目测的近似值')
+      expect(description, `${key} 不写毫米数`).not.toMatch(/\d\s*mm/)
+    }
+  })
+
   it('颜色引用原始色，不写死：机身是纯黑 color.neutral.1000，机身边缘与侧键是深灰（原始灰阶里的一档）', () => {
     const tokens = source()
     expect(tokens['body-color']!.$value).toBe('{color.neutral.1000}')
@@ -103,6 +113,16 @@ describe('手机外壳的设计变量（设计负责人 2026-10-13）', () => {
   it('刘海整块盖住页面自己画的灵动岛（状态栏 status-bar.pill-*，上边距 space.10）：比胶囊宽，下沿不高于胶囊下沿', () => {
     expect(px('device-shell.notch-width')).toBeGreaterThan(px('status-bar.pill-width'))
     expect(px('device-shell.notch-height')).toBeGreaterThanOrEqual(px('space.10') + px('status-bar.pill-height'))
+  })
+
+  // 评审 I1：导出查看器在视口窄于外壳时不画外壳。断点登记在 viewer 自己的 app 层变量里（媒体查询里不能用 var()，查看器运行时读它拼查询），
+  // 取值钉住为外壳总宽（屏幕 + 两侧黑边、边缘、侧键）再加两侧各 space.16 的留白，外壳尺寸变了它要跟着改
+  it('导出查看器显示外壳的最小视口宽度 viewer.breakpoint-device-shell = 外壳总宽（屏幕 + 两侧黑边、边缘、侧键）+ 两侧各 space.16', () => {
+    const shellWidth = px('layout.screen.width') + 2 * (px('device-shell.bezel-width') + px('device-shell.edge-width') + px('device-shell.button-width'))
+    expect(px('viewer.breakpoint-device-shell')).toBe(shellWidth + 2 * px('space.16'))
+    const token = manifest().tokens.find((t) => t.path === 'viewer.breakpoint-device-shell')!
+    expect(token.tier).toBe('app')
+    expect(token.label).toMatch(/^查看器·/)
   })
 
   it('侧键按从上到下的顺序排在机身里：静音键在音量键上面，两个音量键不重叠，都落在机身高度以内', () => {

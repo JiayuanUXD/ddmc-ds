@@ -1040,6 +1040,7 @@ export const vars = {
     "subtitleTextColor": "var(--today-frenzy-subtitle-text-color)"
   },
   "viewer": {
+    "breakpointDeviceShell": "var(--viewer-breakpoint-device-shell)",
     "outlineColor": "var(--viewer-outline-color)",
     "screenWidth375": "var(--viewer-screen-width-375)",
     "screenWidth390": "var(--viewer-screen-width-390)",
@@ -3354,6 +3355,7 @@ export const values = {
     "subtitleTextColor": "#808080"
   },
   "viewer": {
+    "breakpointDeviceShell": "470px",
     "outlineColor": "#FF2D9E",
     "screenWidth375": "375px",
     "screenWidth390": "390px",
@@ -5685,6 +5687,7 @@ export const values = {
       "viewportHeight": "100dvh"
     },
     "viewer": {
+      "breakpointDeviceShell": "470px",
       "outlineColor": "#FF2D9E",
       "screenWidth375": "375px",
       "screenWidth390": "390px",

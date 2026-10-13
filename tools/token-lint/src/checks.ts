@@ -15,7 +15,7 @@ export const MESSAGES: Record<RuleId, string> = {
   TL_COLOR: '禁止写死颜色，请改用设计变量',
   TL_LENGTH: '禁止写死尺寸或数值，请改用设计变量',
   TL_PRIMITIVE: '不能直接引用原始值，请改用语义值或组件值',
-  TL_APP: 'app 级别设计变量只能在各 app 自己的 apps/*/src 下使用，不能在组件库代码里引用',
+  TL_APP: 'app 级别设计变量只能在各 app 自己的 apps/*/src 下使用，不能在组件库代码里引用（个别按文件登记的例外见 tools/token-lint/exemptions.json，如手机外壳的样式表）',
   TL_DEPRECATED: '引用了已弃用的设计变量或工具类，请改用替代项（不影响退出码，运行 pnpm tokens:migrate 可自动改写）',
   TL_VALUES: '禁止在此处从 @ddmc-ds/tokens 导入 values（原始取值），只允许在白名单路径使用，请改用 vars 或对应工具类',
   TL_UNKNOWN: '未知的工具类，Tailwind 不会为它生成样式，请检查类名是否写错',

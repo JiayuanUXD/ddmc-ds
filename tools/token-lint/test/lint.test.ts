@@ -254,6 +254,8 @@ describe('TL_APP：app 级别设计变量只能在 apps/*/src 使用（阶段 2 
     })
     const result = await lint(root, cfg)
     expect(result.violations.map((v) => `${v.file}:${v.rule}`).sort()).toEqual(['packages/ui/src/button/button.css:TL_APP', 'packages/ui/src/device/dark-only.css:TL_APP'])
+    // 评审 M2：报错文字不再说「只能在 apps/*/src 下使用」就完了，要提到按文件登记的例外在 exemptions.json
+    for (const v of result.violations) expect(v.message, v.file).toContain('exemptions.json')
   })
 
   it('没有引用 app 级别变量的普通代码不受影响', async () => {

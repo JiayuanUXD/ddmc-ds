@@ -14,8 +14,6 @@ import './device-shell.css'
 export interface DeviceShellProps {
   /** 屏幕里的内容：页面预览（文档站是预览 iframe，导出查看器是 PageView）。外壳不给它设尺寸，屏幕就是内容的大小 */
   children: ReactNode
-  /** 外框上额外的类名（宿主排版用） */
-  className?: string
 }
 
 /** 侧键：左侧从上到下是静音键、音量加、音量减，右侧是电源键（位置、长度见 device-shell.css 与 device-shell.* 设计变量） */
@@ -26,9 +24,9 @@ const BUTTONS = [
   { name: 'power', side: 'right' },
 ] as const
 
-export function DeviceShell({ children, className }: DeviceShellProps) {
+export function DeviceShell({ children }: DeviceShellProps) {
   return (
-    <div data-ddmc-device-shell="" className={className ? `ddmc-device-shell ${className}` : 'ddmc-device-shell'}>
+    <div data-ddmc-device-shell="" className="ddmc-device-shell">
       <div data-part="body" className="ddmc-device-shell-body">
         <div data-part="screen" className="ddmc-device-shell-screen">
           <div data-part="content" className="ddmc-device-shell-content">

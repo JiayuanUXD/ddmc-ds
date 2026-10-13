@@ -59,7 +59,8 @@ export async function lint(root: string, cfg: LintConfig, paths: string[] = []):
   const knownClasses = await loadKnownClasses(root, cfg)
   // 每条豁免配置命中的文件集合：提前算好，避免每条 violation 都重新 glob。TL_APP 靠这套既有的
   // 「规则 + 路径」豁免机制实现"只允许 apps/*/src 使用"——exemptions.json 给 TL_APP 登记一条
-  // `apps/*/src/**` 的豁免，规则本身对所有范围内文件生效，豁免路径之外就是禁止；TL_VALUES 的
+  // `apps/*/src/**` 的豁免，规则本身对所有范围内文件生效，豁免路径之外就是禁止；另有按文件登记的例外
+  // （2026-10-13 起只有手机外壳的样式表 packages/ui/src/device/device-shell.css，它放在 ui 包供两个 app 共用）；TL_VALUES 的
   // 白名单（packages/ui/src/token-values.ts、apps/docs/src/pages/tokens/**、tools/**、
   // apps/export/scripts/export.ts）用的是同一套机制。
   const exemptions = cfg.ruleExemptions.map((e) => ({ rule: e.rule, files: new Set(globSync(e.paths, { cwd: root })) }))

@@ -142,9 +142,12 @@ describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-r
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
-    const tokensManifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; type: string }> }
-    const colorPaths = tokensManifest.tokens.filter((t) => t.type === 'color').map((t) => t.path).sort()
-    const gradientPaths = tokensManifest.tokens.filter((t) => t.type === 'gradient').map((t) => t.path).sort()
+    const tokensManifest = JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; type: string; tier: string }> }
+    // 评审 M3（2026-10-13）：enum 不收 app 层变量（文档站的 docs.*、查看器的 viewer.*、手机外壳的 device-shell.*）——它们是 app 自己的展示用变量，
+    // 组件库代码不许引用（TL_APP），也不该进 AI 上下文（components.json 是 AI 生成页面的清单）。原来这里按 $type 取全部路径，含 app 层
+    const colorPaths = tokensManifest.tokens.filter((t) => t.type === 'color' && t.tier !== 'app').map((t) => t.path).sort()
+    const gradientPaths = tokensManifest.tokens.filter((t) => t.type === 'gradient' && t.tier !== 'app').map((t) => t.path).sort()
+    expect(tokensManifest.tokens.some((t) => t.type === 'color' && t.tier === 'app'), '前提：清单里确实有 app 层的颜色变量').toBe(true)
     expect(colorPaths.length).toBeGreaterThan(0)
     expect(gradientPaths.length).toBeGreaterThan(0)
 
@@ -160,6 +163,10 @@ describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-r
     }
     expect(schema.properties.gradient.tokenKind).toBe('gradient')
     expect([...schema.properties.gradient.enum].sort()).toEqual(gradientPaths)
+
+    for (const field of [toneProps.bg, toneProps.border, toneProps.text, schema.properties.gradient]) {
+      expect((field.enum as string[]).filter((p) => /^(docs|viewer|device-shell)\./.test(p)), 'enum 里没有 app 层变量').toEqual([])
+    }
 
     // 不同 kind 不该混进彼此的 enum
     expect(schema.properties.gradient.enum).not.toEqual(expect.arrayContaining(['color.brand.default']))

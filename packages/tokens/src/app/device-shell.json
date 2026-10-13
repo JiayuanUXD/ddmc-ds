@@ -10,7 +10,7 @@
       "$type": "dimension",
       "$value": "4px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·机身边缘宽度", "provisional": true } },
-      "$description": "手机外壳机身最外一圈边缘（从正面看得到的金属中框），用深灰 device-shell.edge-color 画，与黑边一起是屏幕边缘到机身外沿的约 21 pt。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 外观目测约 0.7 mm ≈ 4 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳机身最外一圈边缘（从正面看得到的金属中框），用深灰 device-shell.edge-color 画，与黑边一起是屏幕边缘到机身外沿的约 21 pt。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 4 pt，是按参考图目测的近似值"
     },
     "body-radius": {
       "$type": "dimension",
@@ -40,61 +40,61 @@
       "$type": "dimension",
       "$value": "20px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·刘海下圆角", "provisional": true } },
-      "$description": "手机外壳刘海下沿两角的圆角。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 外观目测约 3.3 mm ≈ 20 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳刘海下沿两角的圆角。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 20 pt，是按参考图目测的近似值"
     },
     "notch-ear-radius": {
       "$type": "dimension",
       "$value": "6px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·刘海两肩圆角", "provisional": true } },
-      "$description": "手机外壳刘海与屏幕上沿相接处向外的内凹小圆角（两肩）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 外观目测约 1 mm ≈ 6 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳刘海与屏幕上沿相接处向外的内凹小圆角（两肩）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 6 pt，是按参考图目测的近似值"
     },
     "button-width": {
       "$type": "dimension",
       "$value": "3px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·侧键凸出宽度", "provisional": true } },
-      "$description": "手机外壳侧键（左侧静音键、两个音量键，右侧电源键）从机身侧面凸出的宽度；外壳左右两侧各把这一段算进自己的尺寸，排版时侧键不会压到旁边的东西。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 外观目测约 0.5 mm ≈ 3 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳侧键（左侧静音键、两个音量键，右侧电源键）从机身侧面凸出的宽度；外壳左右两侧各把这一段算进自己的尺寸，排版时侧键不会压到旁边的东西。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 3 pt，是按参考图目测的近似值"
     },
     "silent-switch-top": {
       "$type": "dimension",
       "$value": "116px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·静音键位置", "provisional": true } },
-      "$description": "手机外壳左侧静音键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 19 mm ≈ 116 pt（没有官方尺寸，近似值，侧键位置待设计负责人看过再定）"
+      "$description": "手机外壳左侧静音键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 116 pt，是按参考图目测的近似值（侧键位置待设计负责人对着参考图看过再定）"
     },
     "silent-switch-height": {
       "$type": "dimension",
       "$value": "32px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·静音键长度", "provisional": true } },
-      "$description": "手机外壳左侧静音键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 5.3 mm ≈ 32 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳左侧静音键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 32 pt，是按参考图目测的近似值"
     },
     "volume-up-top": {
       "$type": "dimension",
       "$value": "180px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量加键位置", "provisional": true } },
-      "$description": "手机外壳左侧音量加键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 29.8 mm ≈ 180 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳左侧音量加键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 180 pt，是按参考图目测的近似值"
     },
     "volume-down-top": {
       "$type": "dimension",
       "$value": "258px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量减键位置", "provisional": true } },
-      "$description": "手机外壳左侧音量减键上沿到机身上沿（含机身边缘）的距离，与音量加键相隔 16。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 42.7 mm ≈ 258 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳左侧音量减键上沿到机身上沿（含机身边缘）的距离，与音量加键相隔 16。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 258 pt，是按参考图目测的近似值"
     },
     "volume-button-height": {
       "$type": "dimension",
       "$value": "62px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量键长度", "provisional": true } },
-      "$description": "手机外壳左侧两个音量键的长度（两个一样长）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 10.3 mm ≈ 62 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳左侧两个音量键的长度（两个一样长）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 62 pt，是按参考图目测的近似值"
     },
     "power-button-top": {
       "$type": "dimension",
       "$value": "210px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·电源键位置", "provisional": true } },
-      "$description": "手机外壳右侧电源键（侧边按钮）上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 34.8 mm ≈ 210 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳右侧电源键（侧边按钮）上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 210 pt，是按参考图目测的近似值"
     },
     "power-button-height": {
       "$type": "dimension",
       "$value": "100px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·电源键长度", "provisional": true } },
-      "$description": "手机外壳右侧电源键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：按 iPhone 12–14 外观比例目测约 16.6 mm ≈ 100 pt（没有官方尺寸，近似值）"
+      "$description": "手机外壳右侧电源键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 100 pt，是按参考图目测的近似值"
     },
     "body-color": {
       "$type": "color",

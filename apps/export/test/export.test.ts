@@ -23,6 +23,8 @@ const MAX_BYTES = 2.2 * 1024 * 1024
 /** 参考机型（layout.screen）与手机外壳屏幕边缘到机身外沿的宽度（黑边 + 机身边缘），都取自设计变量，不写死数字 */
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 const shellFrame = () => Number.parseFloat(values.deviceShell.bezelWidth) + Number.parseFloat(values.deviceShell.edgeWidth)
+/** 桌面窗口（不是参考机型，只用来确认宽视口下画外壳） */
+const DESKTOP = { width: 1440, height: 900 }
 
 /** 整页截图（含视口以外的部分，1 倍像素），按文档坐标取色 */
 async function fullPagePixels(page: Page): Promise<(x: number, y: number) => string> {
@@ -424,6 +426,48 @@ describe('导出 product-detail（单文件 HTML）', () => {
     expect(await colorsOf('dark', 'system'), '系统深色').toEqual(light)
     expect(await colorsOf('light', 'dark'), '选「深色」').toEqual(light)
     expect(await colorsOf('dark', 'light'), '系统深色里选「浅色」').toEqual(light)
+  })
+
+  // 评审 I1（2026-10-13）：外壳连两侧侧键共 438 宽，比参考机型的 390 宽；在手机上打开导出页（390–437 宽的视口）会出现页面级横向滚动，
+  // 还会在真手机上再画一个假刘海与圆角。视口窄于 viewer.breakpoint-device-shell（外壳总宽加两侧留白）时不画外壳，只剩设备容器，与加外壳之前一样；
+  // 宽了才画。窗口宽度变了跟着切换（与文档站 useMinWidth 同样的做法：运行时读断点变量拼媒体查询）。
+  it('手机外壳：视口窄于 viewer.breakpoint-device-shell 时不画外壳（手机宽度打开没有横向滚动、没有假刘海），宽了才画；窗口宽度变了跟着切换', async () => {
+    const breakpoint = Number.parseFloat(values.viewer.breakpointDeviceShell)
+    expect(breakpoint, '前提：断点比参考机型宽').toBeGreaterThan(DEVICE.width)
+    const cases = [
+      { width: DEVICE.width, shell: 0 },
+      { width: breakpoint - 1, shell: 0 },
+      { width: breakpoint, shell: 1 },
+      { width: DESKTOP.width, shell: 1 },
+    ]
+    for (const { width, shell } of cases) {
+      const context = await browser.newContext({ viewport: { width, height: DEVICE.height } })
+      const page = await context.newPage()
+      try {
+        await page.goto(fileUrl)
+        const device = page.locator('[data-ddmc-device]').first()
+        await device.waitFor({ state: 'visible' })
+        expect(await page.locator('[data-ddmc-device-shell]').count(), `视口 ${width}：外壳`).toBe(shell)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `视口 ${width}：没有横向滚动`).toBeLessThanOrEqual(0)
+        expect(await device.evaluate((el) => el.getBoundingClientRect().width), `视口 ${width}：设备容器仍是参考机型宽`).toBe(DEVICE.width)
+      } finally {
+        await context.close()
+      }
+    }
+
+    const context = await browser.newContext({ viewport: { width: DEVICE.width, height: DEVICE.height } })
+    const page = await context.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator('[data-ddmc-device]').first().waitFor({ state: 'visible' })
+      expect(await page.locator('[data-ddmc-device-shell]').count(), '手机宽度：没有外壳').toBe(0)
+      await page.setViewportSize(DESKTOP)
+      await expect.poll(() => page.locator('[data-ddmc-device-shell]').count(), { message: '窗口变宽：画出外壳' }).toBe(1)
+      await page.setViewportSize({ width: DEVICE.width, height: DEVICE.height })
+      await expect.poll(() => page.locator('[data-ddmc-device-shell]').count(), { message: '窗口变窄：去掉外壳' }).toBe(0)
+    } finally {
+      await context.close()
+    }
   })
 
   // Track C 给 @ddmc-ds/ui 加了 "sideEffects": ["**/*.css"]（而不是跟 biz/blocks/page 一样直接

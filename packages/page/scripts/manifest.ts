@@ -548,12 +548,13 @@ export function main(argv: string[], out: Output = console): number {
     writeFileSync(join(outDir, 'tokens.json'), `${JSON.stringify(tokenManifest, null, 2)}\n`)
 
     const tokenIndex = buildTokenIndex(tokenManifest)
-    // tokenKind 字段的 enum 来源（Track D）：按 $type 分组的全部设计变量路径，与 tokens-lite.json
-    // 的 byType 是同一个分组结果（都是"遍历 tokenManifest.tokens 按 .type 分桶"），这里没有直接复用
-    // tokens-lite.json 文件本身——manifest.ts 已经在手上有刚读进来的完整 tokenManifest，没必要为了
-    // 复用一个现成分组结果再多读一份精简清单文件、多引入一个"两份清单要保持同步"的隐性假设。
+    // tokenKind 字段的 enum 来源（Track D）：按 $type 分组的设计变量路径（遍历 tokenManifest.tokens 按 .type 分桶），
+    // 不收 app 层变量（评审 M3，2026-10-13）：文档站的 docs.*、查看器的 viewer.*、手机外壳的 device-shell.* 是 app 自己的展示用变量，
+    // 组件库代码不许引用（token-lint 的 TL_APP），也不该进 AI 上下文（components.json 是 AI 生成页面时读的清单）。所以这里与
+    // tokens-lite.json 的 byType（含 app 层）不再是同一个分组结果；也没有直接复用那个文件——manifest.ts 手上已经有刚读进来的完整
+    // tokenManifest（带 tier），不必多读一份精简清单。
     const pathsByType: Record<string, string[]> = {}
-    for (const t of tokenManifest.tokens) (pathsByType[t.type] ??= []).push(t.path)
+    for (const t of tokenManifest.tokens) if (t.tier !== 'app') (pathsByType[t.type] ??= []).push(t.path)
 
     const dirIndex = buildComponentDirIndex(
       [...uiContracts, ...bizContracts, ...Object.values(blockContracts), ...Object.values(templateContracts)],

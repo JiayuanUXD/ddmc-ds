@@ -201,6 +201,35 @@ describe('页面总览 /pages：卡片缩略图外面是同比例缩放的手机
     expect(heights.size, '各卡片的缩略图一样高').toBe(1)
   })
 
+  // 评审 M5：缩放（transform）+ 圆角裁切（overflow: hidden）+ iframe 是最容易渲染出问题的一处，与页面详情、导出一样用真实像素核对屏幕圆角裁切。
+  // 预览改指到 about:blank，屏幕里露出的是画布（浅色白）；取样点同页面详情（屏幕角沿对角线往里，在圆角以外、黑边以内），按缩放比换算
+  it('缩放后的屏幕圆角照样裁切：屏幕四角的真实像素是机身的黑色，屏幕中间是画布', async () => {
+    lightPreviewFrames()
+    const screen = await renderAt('/pages')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
+    await choose(screen, '浅色')
+    const first = cards()[0]!
+    await expect.poll(() => first.querySelector('iframe'), LAZY_WAIT).not.toBeNull()
+    const thumb = first.querySelector<HTMLElement>('.docs-page-thumb')!
+    const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!
+    const scale = rectOf(shell).width / shell.offsetWidth
+    const pixel = await pixelsOf(thumb)
+    const base = rectOf(thumb)
+    const s = rectOf(part(shell, 'screen'))
+    const left = s.left - base.left
+    const top = s.top - base.top
+    const k = cornerInset() * scale
+    for (const [x, y] of [
+      [left + k, top + k],
+      [left + s.width - 1 - k, top + k],
+      [left + k, top + s.height - 1 - k],
+      [left + s.width - 1 - k, top + s.height - 1 - k],
+    ]) {
+      expect(pixel(x!, y!), `缩放后的屏幕角 (${x}, ${y}) 被裁掉，露出机身黑边`).toBe('rgb(0, 0, 0)')
+    }
+    expect(pixel(left + s.width / 2, top + s.height / 2), '屏幕中间是画布（浅色白）').toBe('rgb(255, 255, 255)')
+  })
+
   it('深浅两主题缩略图里的机身都是黑色', async () => {
     lightPreviewFrames()
     const screen = await renderAt('/pages')
