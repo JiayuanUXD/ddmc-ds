@@ -1,5 +1,5 @@
 {
-  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。组件暗黑模式 D2（2026-10-09）又在这个文件里核对了组件值夜间取值用到的节点（色板对比 7768:8135 与各业务页的夜间稿），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/。组件暗黑模式 D3（2026-10-09）又核对了运行时用到的节点（色板对比的蒙层两行、夜间帧的全局遮罩与背景图蒙版、横条、状态栏），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
+  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。组件暗黑模式 D2（2026-10-09）又在这个文件里核对了组件值夜间取值用到的节点（色板对比 7768:8135 与各业务页的夜间稿），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/。组件暗黑模式 D3（2026-10-09）又核对了运行时用到的节点（色板对比的蒙层两行、夜间帧的全局遮罩与背景图蒙版、横条、状态栏），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/。组件暗黑模式 D4（2026-10-13）又核对了组件逐个核对用到的节点（重点组件的夜间实例与夜间帧、弹框遮罩与面板底、底部导航切图），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D4/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
   "files": {
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
@@ -1348,6 +1348,48 @@
       "name": "product_detail_comment_like@2x 1",
       "basis": "figma-api",
       "note": "2026-10-09 组件暗黑模式 D3 用 Figma API 核对：「商详（二期）」页的切图（FRAME）：点赞后的图标是橙色渐变、中间一道镂空（Subtract），不是白线；用在治理项 tokens.darkDerived 里 like-filled 的处理理由"
+    },
+    {
+      "node": "3644:29752",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "弹层",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「购物车」页的 RECTANGLE；夜间帧「赠品无法单独配送弹窗」里的弹框遮罩，黑色 60%；用在 color.overlay.mask 的夜间说明（遮罩各处不统一）"
+    },
+    {
+      "node": "5821:12000",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "抽屉",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「订单页iOS、安卓、rn」页的 FRAME；夜间帧「绿卡省钱明细」里的弹框遮罩，黑色 60%；用在 color.overlay.mask 的夜间说明"
+    },
+    {
+      "node": "4852:33245",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "Rectangle 2839",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「我的优惠券列表」页的 RECTANGLE；夜间帧「客户端」里的弹框遮罩，黑色 70%；用在 color.overlay.mask 的夜间说明"
+    },
+    {
+      "node": "2018:4502",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "矩形",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「深色模式开关」页的 RECTANGLE；夜间帧「搜索 - 选择国家或地区」里的遮罩，黑色 50%；用在 color.overlay.mask 的夜间说明"
+    },
+    {
+      "node": "919:100025",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "弹窗",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「订单页iOS、安卓、rn」页的 FRAME；夜间帧「常规订单列表」里的弹窗，底 #1F1F1F；用在 color.overlay.mask 的夜间说明（弹窗底与卡片底相同）"
+    },
+    {
+      "node": "3808:52476",
+      "file": "J8ggVhfJYKHceGctw21hOo",
+      "name": "弹窗",
+      "basis": "figma-api",
+      "note": "2026-10-13 组件暗黑模式 D4 用 Figma API 核对：「疯抢」页的 FRAME；夜间屏弹窗，底 #1F1F1F；用在 color.overlay.mask 的夜间说明（弹窗底与卡片底相同）"
     }
   ]
 }

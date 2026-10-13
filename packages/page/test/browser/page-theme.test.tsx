@@ -25,6 +25,28 @@ async function renderPage(pageId: string, opts: { theme?: 'light' | 'dark'; stat
 }
 const nightDims = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-part="night-dim"]')]
 
+/**
+ * 某一点上从上到下的全部元素（按实际绘制顺序，document.elementsFromPoint）。蒙层本身不接收指针，elementFromPoint 永远跳过它，
+ * 拿来证明「谁画在上面」是空的（D3 评审 Minor 1）——这里临时让这一层接收指针、取完再还原。
+ */
+function stackAt(layer: HTMLElement, x: number, y: number): Element[] {
+  const before = layer.style.pointerEvents
+  layer.style.pointerEvents = 'auto'
+  try {
+    return document.elementsFromPoint(x, y)
+  } finally {
+    layer.style.pointerEvents = before
+  }
+}
+/** 在 stack 里，layer 画在 target（或它的子孙）之上 */
+function expectAbove(stack: Element[], layer: Element, target: Element, label: string) {
+  const layerAt = stack.indexOf(layer)
+  const targetAt = stack.findIndex((e) => e === target || target.contains(e))
+  expect(layerAt, `${label}：这一点上没有这一层`).toBeGreaterThanOrEqual(0)
+  expect(targetAt, `${label}：这一点上没有目标元素`).toBeGreaterThanOrEqual(0)
+  expect(layerAt, `${label}：这一层应画在目标之上`).toBeLessThan(targetAt)
+}
+
 describe('PageView 的 theme（组件暗黑模式 D3）', () => {
   it('theme="dark"：页面根节点（设备容器）写 data-theme="dark"，页面底是夜间的 #0C0C0C；整屏蒙层一层、显示、黑色 16%', async () => {
     const { device } = await renderPage('cart', { theme: 'dark' })
@@ -62,9 +84,17 @@ describe('PageView 的 theme（组件暗黑模式 D3）', () => {
       { timeout: 5000 },
     )
     expect(nightDims(device)).toHaveLength(1)
-    const dimZ = Number(getComputedStyle(nightDims(device)[0]!).zIndex)
+    const dim = nightDims(device)[0]!
+    const dimZ = Number(getComputedStyle(dim).zIndex)
     for (const sel of ['.ddmc-sheet', '.ddmc-sheet .adm-mask', '.ddmc-sheet-body']) expect(dimZ, sel).toBeGreaterThan(Number(getComputedStyle(device.querySelector(sel)!).zIndex))
+    // 实际绘制顺序（D3 评审 Minor 1：z-index 数字在不同的层叠上下文里没有可比性）：关闭按钮、面板正文、面板上方的遮罩都在蒙层下面
     const r = close.getBoundingClientRect()
+    const body = device.querySelector<HTMLElement>('.ddmc-sheet-body')!
+    const b = body.getBoundingClientRect()
+    const d = device.getBoundingClientRect()
+    expectAbove(stackAt(dim, r.left + r.width / 2, r.top + r.height / 2), dim, close, '关闭按钮')
+    expectAbove(stackAt(dim, b.left + b.width / 2, b.top + b.height / 2), dim, body, '面板正文')
+    expectAbove(stackAt(dim, d.left + d.width / 2, d.top + 1), dim, device.querySelector('.ddmc-sheet .adm-mask')!, '面板上方的遮罩')
     const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
     expect(hit === close || close.contains(hit)).toBe(true)
     await page.elementLocator(close).click()

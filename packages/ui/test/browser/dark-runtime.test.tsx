@@ -52,12 +52,36 @@ function headsSetting(css: string, prop: string): string[] {
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
 
+/**
+ * 某一点上从上到下的全部元素（按实际绘制顺序，document.elementsFromPoint）。蒙层本身不接收指针，elementFromPoint 永远跳过它，
+ * 拿来证明「谁画在上面」是空的（D3 评审 Minor 1）——这里临时让这一层接收指针、取完再还原。
+ */
+function stackAt(layer: HTMLElement, x: number, y: number): Element[] {
+  const before = layer.style.pointerEvents
+  layer.style.pointerEvents = 'auto'
+  try {
+    return document.elementsFromPoint(x, y)
+  } finally {
+    layer.style.pointerEvents = before
+  }
+}
+/** 在 stack 里，layer 画在 target（或它的子孙）之上 */
+function expectAbove(stack: Element[], layer: Element, target: Element, label: string) {
+  const layerAt = stack.indexOf(layer)
+  const targetAt = stack.findIndex((e) => e === target || target.contains(e))
+  expect(layerAt, `${label}：这一点上没有这一层`).toBeGreaterThanOrEqual(0)
+  expect(targetAt, `${label}：这一点上没有目标元素`).toBeGreaterThanOrEqual(0)
+  expect(layerAt, `${label}：这一层应画在目标之上`).toBeLessThan(targetAt)
+}
+
 describe('只在暗黑模式下显示的图层（ddmc-dark-only）', () => {
   it('开关 --ddmc-dark-only-display 的三条规则与 tokens.css 的组件与语义深色块、跟随系统块、显式浅色块是同一组选择器', () => {
     const heads = headsSetting(darkOnlyCss, '--ddmc-dark-only-display')
     expect(heads).toEqual(['[data-theme="dark"]', '@media (prefers-color-scheme: dark) :root:not([data-theme="light"])', '[data-theme="light"]'])
     const tokenHeads = headsSetting(tokensCss, '--color-bg-page')
     for (const h of heads) expect(tokenHeads, h).toContain(h)
+    // 反方向（D3 评审 Minor 4）：tokens.css 里切换颜色的主题块（去掉浅色默认的 :root）也必须都在开关里——构建脚本以后新增一种主题块，这里会失败
+    expect([...new Set(tokenHeads.filter((h) => h !== ':root'))].sort()).toEqual([...heads].sort())
     // 类本身：开关没设（系统浅色、页面没写 data-theme）时不显示
     expect(darkOnlyCss.replace(/\s+/g, ' ')).toContain('.ddmc-dark-only { display: var(--ddmc-dark-only-display, none); }')
   })
@@ -218,12 +242,20 @@ describe('整屏夜间蒙层 NightDim（16% 黑）', () => {
       if (!el) throw new Error('面板还没渲染出来')
       return el
     })
-    const dimZ = Number(getComputedStyle(dimsIn(screen.container)[0]!).zIndex)
+    const dim = dimsIn(screen.container)[0]!
+    const dimZ = Number(getComputedStyle(dim).zIndex)
     for (const sel of ['.ddmc-sheet', '.ddmc-sheet .adm-mask', '.ddmc-sheet-body']) {
       const z = Number(getComputedStyle(document.querySelector(sel)!).zIndex)
       expect(dimZ, sel).toBeGreaterThan(z)
     }
+    // 实际绘制顺序（D3 评审 Minor 1：z-index 数字在不同的层叠上下文里没有可比性）：关闭按钮、面板正文、面板上方的遮罩，三处都在蒙层下面
     const r = close.getBoundingClientRect()
+    const body = document.querySelector<HTMLElement>('.ddmc-sheet-body')!.getBoundingClientRect()
+    const mask = document.querySelector<HTMLElement>('.ddmc-sheet .adm-mask')!
+    const device = screen.container.querySelector<HTMLElement>('[data-ddmc-device]')!.getBoundingClientRect()
+    expectAbove(stackAt(dim, r.left + r.width / 2, r.top + r.height / 2), dim, close, '关闭按钮')
+    expectAbove(stackAt(dim, body.left + body.width / 2, body.top + body.height / 2), dim, document.querySelector('.ddmc-sheet-body')!, '面板正文')
+    expectAbove(stackAt(dim, device.left + device.width / 2, device.top + 1), dim, mask, '面板上方的遮罩')
     const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
     expect(hit === close || close.contains(hit)).toBe(true)
   })

@@ -174,6 +174,21 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(i.summary).toMatch(/写死颜色的图标 2 个[^。]*Dislike-filled、like-filled/)
   })
 
+  // 组件暗黑模式 D4（主会话补充说明必做 4，D3 评审 Minor 3）：原始色的来源计数按「对照表与规则」算，D3 按规则登记的两个遮罩黑不再算成「D1 按对照表」
+  it('tokens.darkPalette 摘要：对照表与规则 18 个拆成 D1 按对照表 16 个、D3 按规则 2 个（两个遮罩黑）', () => {
+    const s = item('tokens.darkPalette').summary
+    expect(s).toMatch(/对照表与规则 18 个（D1 按对照表 16 个，D3 按规则 2 个：color\.neutral\.1000-a16、color\.neutral\.1000-a60）/)
+    expect(s).not.toContain('D1 按对照表 18 个')
+  })
+
+  // 组件暗黑模式 D4（D3 评审 Minor 2）：半屏面板遮罩的夜间稿证据回写到治理项——取值仍按推不出处理，不擅改
+  it('tokens.darkDerived 摘要：遮罩写出夜间稿的证据（分类页底部弹框遮罩 2102:33452 60%，各处 50%–70% 不统一）与面板底 #2D2D2D vs 卡片底 #1F1F1F', () => {
+    const s = item('tokens.darkDerived').summary
+    expect(s).toMatch(/遮罩保留黑色 50%[^。]*2102:33452[^。]*60%/)
+    expect(s).toMatch(/50%–70%/)
+    expect(s).toMatch(/面板底[^。]*2102:33453[^。]*#2D2D2D[^。]*#1F1F1F/)
+  })
+
   it('import 不读文件：只有访问 SEEDS[6] 才生成（与阶段 1 的 tokens.provisional 一样懒加载）', async () => {
     vi.resetModules()
     const buildPhase6 = vi.fn(() => {

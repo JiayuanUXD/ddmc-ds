@@ -228,7 +228,9 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
     const entry = entryOf(byPath, e.path)
     return `${entry.tier === 'component' ? '组件值' : '语义'} ${e.path}：${transition(e, entry)}${overrideNotes(e)}；${e.description}`
   }
-  const d1Added = added.filter((t) => (t.description ?? '').includes(DARK_SPEC)).length
+  // 说明引用对照表（7256:28010）的：D1 按对照表登记的（说明以「暗黑模式新登记」开头），与 D3 按对照表写明的规则登记的遮罩黑（D3 评审 Minor 3：原来都算成「D1 按对照表」）
+  const specAdded = added.filter((t) => (t.description ?? '').includes(DARK_SPEC))
+  const d1Added = specAdded.filter((t) => (t.description ?? '').startsWith('暗黑模式新登记'))
   const detail = [
     `新登记的暗色原始色（${added.length} 个，设计负责人认可前暂定）：`,
     ...added.map((t) => `原始色 ${t.path}：${formatValue(t.value)}（${t.label}）；${t.description ?? ''}`),
@@ -246,7 +248,7 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
     title: '暗色原始色与语义映射',
     summary:
       `组件暗黑模式按设计负责人给的配色方案（${DARK_SPEC}「配色方案及规范」，白天/夜间颜色对照表与规则）补了暗色模式。` +
-      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（D1 按对照表 ${d1Added} 个，D2 按夜间设计稿 ${added.length - d1Added} 个（含评审修复补的深金底上的浅字、黄色 40% 标签底），其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950）；` +
+      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（对照表与规则 ${specAdded.length} 个（D1 按对照表 ${d1Added.length} 个，D3 按规则 ${specAdded.length - d1Added.length} 个：${specAdded.filter((t) => !d1Added.includes(t)).map((t) => t.path).join('、')}），夜间设计稿 ${added.length - specAdded.length} 个（D2，含评审修复补的深金底上的浅字、黄色 40% 标签底），其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950）；` +
       '其中 D1 的 #F9F9F9、#515151、#1F1F1F、#0C0C0C 与 D2 的 #272727、#5E4D25、#5A4C28 与已有原始色色差小于自动合并阈值 2（D2 登记 #272727 之后，D1 的 #2D2D2D 与它的色差也小于 2），也按原值登记、不复用——对照表与夜间设计稿都是设计稿明确指定的取值，自动合并只适用于普查里的浅色近似值（主会话 2026-10-09 裁定）；' +
       `白天取值在对照表里有的 ${spec.length} 个设计变量（语义颜色 ${specSemantic}、组件值 ${spec.length - specSemantic}）按对照表原值取夜间值（semantic/color.dark.json 与 component/<组件>.dark.json；tokens.css 输出 [data-theme="dark"] 与跟随系统两块），页面底、卡片底、主要文字分别是 #0C0C0C、#1F1F1F、#F9F9F9；` +
       `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）。` +
@@ -305,7 +307,7 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       '另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；' +
       `夜间整屏蒙层与背景图压暗（D3）：color.overlay.night-dim、color.overlay.image-dim 白天全透明，夜间按对照表的规则取黑色 16%、60%，夜间稿各处背景的压暗并不统一（54%–80%），统一按规则取 60%。` +
       `Icon 里写死颜色的图标 ${icons.length} 个（D3：单色图标都换成了 currentColor，夜间跟着颜色变；这几个换完仍写死了颜色，Figma 里没有夜间版，保留原样）：${icons.map((i) => i.name).join('、')}。` +
-      '推不出的先取最接近规则的取值：遮罩保留黑色 50%，黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
+      '推不出的先取最接近规则的取值：遮罩保留黑色 50%（夜间稿的弹框遮罩各处 50%–70% 不统一，分类页底部弹框的遮罩 2102:33452 是 60%；同一帧的面板底 2102:33453 是 #2D2D2D，Sheet 用的卡片底夜间是 #1F1F1F，订单页、疯抢页夜间稿的弹窗底也是 #1F1F1F，D4 回写），黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
       '会员深绿与会员金两个渐变保留浅色取值；组件值推不出的（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
       '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +
       `建议：先看「推不出」的 ${unresolved.length} 条，尤其会员文字的对比度与遮罩深浅；按规则推出的建议认可。` +

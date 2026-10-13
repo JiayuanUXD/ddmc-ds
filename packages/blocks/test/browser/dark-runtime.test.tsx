@@ -37,6 +37,32 @@ const DIM_60 = 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6))'
 const DIM_0 = 'linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))'
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
 
+/**
+ * 某一点上从上到下的全部元素（按实际绘制顺序，document.elementsFromPoint）。压暗层、蒙层本身不接收指针，elementFromPoint 永远跳过它们，
+ * 拿来证明「谁画在上面」是空的（D3 评审 Minor 1）——这里临时让这一层接收指针、取完再还原。
+ */
+function stackAt(layers: HTMLElement | HTMLElement[], x: number, y: number): Element[] {
+  const list = Array.isArray(layers) ? layers : [layers]
+  const before = list.map((l) => l.style.pointerEvents)
+  for (const l of list) l.style.pointerEvents = 'auto'
+  try {
+    return document.elementsFromPoint(x, y)
+  } finally {
+    list.forEach((l, i) => (l.style.pointerEvents = before[i]!))
+  }
+}
+/** 在 stack 里，upper 画在 lower（或它们的子孙）之上；两者都必须在这一点上 */
+function expectAbove(stack: Element[], upper: Element, lower: Element, label: string) {
+  const at = (el: Element) => stack.findIndex((e) => e === el || el.contains(e))
+  expect(at(upper), `${label}：这一点上没有上层元素`).toBeGreaterThanOrEqual(0)
+  expect(at(lower), `${label}：这一点上没有下层元素`).toBeGreaterThanOrEqual(0)
+  expect(at(upper), `${label}：上下顺序不对`).toBeLessThan(at(lower))
+}
+const center = (el: Element) => {
+  const r = el.getBoundingClientRect()
+  return [r.left + r.width / 2, r.top + r.height / 2] as const
+}
+
 describe('整屏 16% 黑蒙层：页面骨架', () => {
   for (const [contract, name, key] of [['PrimaryTemplate', 'home', 'primary'], ['PrimaryTemplate', 'category', 'primary'], ['SecondaryTemplate', 'default', 'secondary'], ['SecondaryTemplate', 'immersive-backdrop', 'secondary']] as const) {
     it(`${contract}/${name} 单独渲染（没有 DeviceProvider）：骨架根节点里就地一层，铺满整屏（状态栏到横条），黑色 16%、在最上层`, async () => {
@@ -75,13 +101,20 @@ describe('整屏 16% 黑蒙层：页面骨架', () => {
     const screen = await renderIn('dark', demo('SheetTemplate', 'default').render())
     const device = screen.container.querySelector<HTMLElement>('[data-ddmc-device]')!
     await expect.poll(() => nightDims(device).length).toBe(1)
-    const dimZ = Number(getComputedStyle(nightDims(device)[0]!).zIndex)
+    const dim = nightDims(device)[0]!
+    const dimZ = Number(getComputedStyle(dim).zIndex)
     const close = await vi.waitFor(() => {
       const el = document.querySelector<HTMLElement>('.ddmc-sheet-close')
       if (!el) throw new Error('面板还没渲染出来')
       return el
     })
     for (const sel of ['.ddmc-sheet', '.ddmc-sheet .adm-mask', '.ddmc-sheet-body']) expect(dimZ, sel).toBeGreaterThan(Number(getComputedStyle(document.querySelector(sel)!).zIndex))
+    // 实际绘制顺序（D3 评审 Minor 1：z-index 数字在不同的层叠上下文里没有可比性）：关闭按钮、面板正文、面板上方的遮罩都在蒙层下面
+    const body = document.querySelector<HTMLElement>('.ddmc-sheet-body')!
+    const d = device.getBoundingClientRect()
+    expectAbove(stackAt(dim, ...center(close)), dim, close, '关闭按钮')
+    expectAbove(stackAt(dim, ...center(body)), dim, body, '面板正文')
+    expectAbove(stackAt(dim, d.left + d.width / 2, d.top + 1), dim, document.querySelector('.ddmc-sheet .adm-mask')!, '面板上方的遮罩')
     const r = close.getBoundingClientRect()
     const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
     expect(hit === close || close.contains(hit)).toBe(true)
@@ -160,6 +193,12 @@ describe('背景图 60% 黑', () => {
     const r = status.getBoundingClientRect()
     const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
     expect(hit === status || status.contains(hit)).toBe(true)
+    // 上面这条在压暗层不接收指针时永远成立（D3 评审 Minor 1）；实际绘制顺序：让会员卡的压暗层临时接收指针，文字在它之上、底图在它之下
+    const cardDim = dims.find((d) => d.className.includes('rounded-card'))!
+    const cardImg = cardDim.previousElementSibling as HTMLElement
+    const stack = stackAt([cardDim, cardImg], ...center(status))
+    expectAbove(stack, status, cardDim, '会员卡文字与压暗层')
+    expectAbove(stack, cardDim, cardImg, '压暗层与会员卡底图')
   })
 
   it('内容图片不叠：首页 banner、广告位、商品主图的楼层里没有压暗层，背景也不加压暗', async () => {
