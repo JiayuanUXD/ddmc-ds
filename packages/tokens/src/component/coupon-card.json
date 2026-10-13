@@ -5,11 +5,22 @@
       "$value": "{color.rank-gold.800}",
       "$extensions": {
         "com.ddmc": {
-          "label": "优惠券卡片·会员券主色",
+          "label": "优惠券卡片·会员券主色（面额文字）",
           "provisional": true
         }
       },
-      "$description": "优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处是同一个取值，登记为一个组件值复用"
+      "$description": "优惠券卡片会员券主色：面额、门槛与说明文字（accentGold.brown2 #955931），精确对应 color.rank-gold.800。组件暗黑模式 D4 起「去使用」按钮文字单独登记为 coupon-card.member-use-text（白天同值，夜间稿把两处分成两个取值）"
+    },
+    "member-use-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·会员券按钮文字色",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D4：会员券「去使用」按钮的文字与箭头色（accentGold.brown2 #955931，与面额文字白天同值，精确对应 color.rank-gold.800）。原来与面额文字共用 coupon-card.member-accent；优惠券夜间稿把两处分成两个取值（见 coupon-card.dark.json），拆成两个组件值"
     },
     "member-border": {
       "$type": "color",
@@ -36,8 +47,14 @@
     "member-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFF4D9", "position": 0.096 },
-        { "color": "#FFFAED", "position": 0.635 }
+        {
+          "color": "#FFF4D9",
+          "position": 0.096
+        },
+        {
+          "color": "#FFFAED",
+          "position": 0.635
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -51,8 +68,14 @@
     "member-button-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFECBE", "position": 0.0079 },
-        { "color": "#F1CE7C", "position": 0.9918 }
+        {
+          "color": "#FFECBE",
+          "position": 0.0079
+        },
+        {
+          "color": "#F1CE7C",
+          "position": 0.9918
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -77,8 +100,14 @@
     "regular-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFEDED", "position": 0.096 },
-        { "color": "#FFF0F0", "position": 0.635 }
+        {
+          "color": "#FFEDED",
+          "position": 0.096
+        },
+        {
+          "color": "#FFF0F0",
+          "position": 0.635
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -92,8 +121,14 @@
     "cta-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF0D01", "position": 0 },
-        { "color": "#FFA439", "position": 1.1095 }
+        {
+          "color": "#FF0D01",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1.1095
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -107,8 +142,14 @@
     "expand-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF3133", "position": 0 },
-        { "color": "#FFA439", "position": 1 }
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {

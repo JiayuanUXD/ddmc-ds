@@ -99,6 +99,17 @@
       },
       "$description": "右上设置、通知图标不透明度 0.9（Figma AJikPirZmrpaP59L6Gqhnn 12321:43156）"
     },
+    "account-icon-size": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·账号图标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D4：账号行手机图标 13×13（Figma AJikPirZmrpaP59L6Gqhnn 15974:24340「Frame 9152」，切图 icon-account.svg 靠自身尺寸撑开，浅色没有写宽高）。夜间换成同形状的单色图层时，单色图层要同样大小的盒子；不在通用尺寸阶梯范围内，登记为组件值"
+    },
     "notification-badge-offset": {
       "$type": "dimension",
       "$value": "7px",

@@ -150,7 +150,7 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 组件值的夜间取值（`src/component/<组件>.dark.json`，组件暗黑模式 D2）
 
-198 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
+203 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`、D4 的 5 个，见下方「组件逐个核对时补的设计变量」一节）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
 `shadow` 195 个，加上 `$type` 是 `string`、取值里带颜色的 2 个（`keyboard.key-shadow`、`switch.thumb-shadow` 两个 box-shadow 原始写法）——
 取值里有颜色字面值、或引用了颜色类设计变量的都算（D2 评审 I3）。
 
@@ -160,15 +160,16 @@ dist/           构建产物（提交进仓库，见下）
   **耦合**：其中 9 个营销标签与角标（`faq.question-tag-bg` → 状态·警示，`promo-bar.red-chip-*`、`tag.bg-red-subtle`、`price-estimate.header-bg` → 状态·错误浅底/描边，
   `product-card.tag-blue-*`、`service-bar.delivery-badge-*`、`tag.bg-blue-subtle` → 状态·信息浅底/描边）只是取值与状态语义色相同，角色并不完全对应；
   以后调整状态色时，这些营销标签会跟着变（D2 评审 M7）。
-- **写进 `<组件>.dark.json`**（179 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
+- **写进 `<组件>.dark.json`**（184 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
   **取舍顺序**（主会话裁定 2）：对照表与对照表写明的规则 → 对照表外的看夜间设计稿 → 都没有的推不出。依据比语义层多一种：
-  - `spec`（12 个，含 D3 跟随页面主题的横条）：白天取值在对照表里有，夜间取对照表原值；
-  - `design`（70 个）：对照表与规则管不到的，照夜间设计稿取——`Figma J8ggVhfJYKHceGctw21hOo 7768:8135`「暗夜模式配色方案 — Light / Dark 色板对比」
+  - `spec`（12 个，含 D3 跟随页面主题的横条、D4 商详规格占位图标；D4 把勾选按钮未选中描边改按 checkbox 规则，移到 `rule`）：白天取值在对照表里有，夜间取对照表原值；
+  - `design`（73 个，D4 加底部导航底、会员券面额文字与按钮文字）：对照表与规则管不到的，照夜间设计稿取——`Figma J8ggVhfJYKHceGctw21hOo 7768:8135`「暗夜模式配色方案 — Light / Dark 色板对比」
     与各业务页的夜间稿，说明写节点（都登记在 `tools/structure/test/fixtures/figma-verified-nodes.json`）；
   - `rule`（58 个）：按对照表写明的规则推出——彩色不变、按钮填充色不变、**所有分割线换 6 号色 `#2D2D2D`**、标签填充色换 6 号色、
+    checkbox 描边换 3 号色 `#999999`、不可选的 checkbox 填充换 6 号色 `#2D2D2D`、描边换 4 号色 `#5C5C5C`（对照表所在页的配色说明，D4 核对时补上）、
     「背景图叠加60%的黑色」（背景氛围层与图上遮罩本身不变，由 D3 的背景压暗层统一压暗）、色差小于 2 归到对照表的那一行；
     色差超过 2 的，只有用途明确对得上色板对比里写了用途的那一行（如 7768:8176「划线价文字」）才按用途归行，用途优先于色差（D2 评审 M6）；
-  - `unresolved`（39 个）：推不出（夜间稿里没有，或夜间稿明显没改），浅底有对照表或色板对比里相近一行的先取那一行的夜间值，其余暂保留浅色取值；
+  - `unresolved`（41 个）：推不出（夜间稿里没有，或夜间稿明显没改），浅底有对照表或色板对比里相近一行的先取那一行的夜间值，其余暂保留浅色取值；
     同一组件里的推不出项要成套取（底变深、字也跟着换），不要底深字浅混用。
 - 夜间与白天相同的（夜间不变）照抄浅色写法，说明写「夜间不变」（推不出而暂取浅色的写「暂保留浅色取值」）；构建只记变了的，不进覆盖块。
   反过来，说明写了这两句的，写法必须真的与浅色相同（以后浅色改了而夜间没跟着改会报错）。
@@ -179,7 +180,7 @@ dist/           构建产物（提交进仓库，见下）
   大号文字的最低标准；小字按正文 4.5:1 浅色稿里本来就有不少达不到，不强求）。达不到的必须列为推不出，说明里写对比度（D2 评审 I1）。
 - 浅色解析值一条都不变：`test/fixtures/component-colors-light.json` 是 D2 之前的产物里全部颜色类组件值的浅色解析值，逐条比对；D3 新增的组件值单独钉住浅色解析值。
 
-夜间取值变了的组件值（90 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
+夜间取值变了的组件值（100 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
 其中 6 个带透明度；`rank-gold.860`、`865`、`red.350`、`600`、`yellow.800` 只作透明色的底色登记，不直接引用）：
 
 | 夜间设计稿 | 原始色 | 说明 |
@@ -212,7 +213,29 @@ dist/           构建产物（提交进仓库，见下）
 - 两个遮罩的浅色取值是全透明（新原始色 `color.neutral.1000-a0`，说明不写暗黑模式文件，浅色源文件可以引用）；这两层在组件里只在暗黑模式下
   显示（`@ddmc-ds/ui` 的 `ddmc-dark-only`：开关是一个 CSS 变量，与本包 `tokens.css` 用同一套主题选择器），浅色下不渲染。
 - 夜间稿里各处背景的压暗并不统一（54%–80%），按规则统一取 60%，写在 `color.overlay.image-dim` 的夜间说明里等设计负责人确认。
-- 新登记的两个暗色原始色（`color.neutral.1000-a16`、`color.neutral.1000-a60`，暗黑模式原始色共 37 个）只给夜间取值用；新变量都标暂定。
+- 新登记的两个暗色原始色（`color.neutral.1000-a16`、`color.neutral.1000-a60`，到 D3 为止暗黑模式原始色共 37 个，D4 再登记 3 个、共 40 个）只给夜间取值用；新变量都标暂定。
+
+### 组件逐个核对时补的设计变量（组件暗黑模式 D4）
+
+D4 把 ui、biz、blocks 与骨架的每个示例在暗黑模式下截图逐张看过、对照夜间稿核对了重点组件，补了下面这些（`test/dark-review.test.ts` 钉住）。
+取舍顺序不变（对照表与规则 → 夜间稿 → 推不出），推不出的照实标 `unresolved`、进治理项 `tokens.darkDerived`。
+
+| 设计变量 | 浅色 | 夜间 | 依据 |
+|---|---|---|---|
+| `tab-bar.bg`（新） | `#F5F5F5`（与原来的 bg-page 同值） | 卡片底 `#1F1F1F` | 夜间稿 2102:33437 底部导航底板 |
+| `keyboard.key-bg`（新） | 白（与原来的 bg-card 同值） | 白（暂保留） | 推不出：夜间稿 895:38585 只有浅色系统键盘；不再跟着卡片底变深（黑字原来只有 1.27:1） |
+| `coupon-card.member-use-text`（新，从 `member-accent` 拆出） | `#955931` | `#77553A` | 优惠券夜间稿 4755:14981；`member-accent` 夜间改按 4755:14956 取 `#FFF4CB`（新原始色 `color.rank-gold.125`） |
+| `product-summary.spec-avatar-icon-color`（新） | `#E6E6E6` | `#2D2D2D` | 对照表 `#E6E6E6 → #2D2D2D`（规格占位图标的切图颜色） |
+| `tag.bg-neutral-subtle`（新） | `#F5F5F5`（与原来的页面底同值） | `#2D2D2D` | 规则「标签-填充色替换为6号色」（7256:27809） |
+| `select-button.unselected-stroke`、`disabled-fill`、`disabled-stroke` | 不变 | `#999999`、`#2D2D2D`、`#5C5C5C` | checkbox 规则（7256:27926、7256:28098、7256:28007），D2 曾按中性灰一行与「色差小于 2」取值 |
+| `select-button.gold-unselected-fill` | 不变 | `#8A650F` 40% | 推不出：先取色板对比 yellow-opacity02 一行（原来保留浅色，夜间是浅金色圆点） |
+| `profile-header.subcard-bg` | 不变 | `#1F723C` 0% → 80% | 推不出：先取对照表最接近的绿色描边一行（新原始色 `color.green.800-a0`、`-a80`） |
+| `quality-traceability.card-bg-gradient-1`、`title-gradient-base`、`title-gradient-overlay` | 不变 | 全透明、品牌绿、全透明 | 推不出：白色提亮层夜间会成浅色块；卡片底变深后近黑深绿标题字看不清，先取品牌绿（5.31:1） |
+| `profile-header.account-icon-size`（新，尺寸） | 13px | — | 账号图标切图的自身尺寸（夜间单色图层要同样大的盒子） |
+
+颜色画在图片里的单色切图（底部导航、今日疯抢标题字、「我的」页设置与通知与账号图标、骑手联系图标、提单页箭头与页签连接块、灵魂菜谱难度图标、
+商详规格占位图标）夜间换成同形状、颜色取设计变量的单色图层（`@ddmc-ds/ui` 的 `TintedImg`、`LayerImg` 的 `tint`）；浅色照旧画原切图，像素不变。
+没有换、夜间保持原样的 6 张切图列在 `tokens.darkDerived`。
 
 ## 使用
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, Tag, TintedImg } from '@ddmc-ds/ui'
 import { MindBelt, Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { productSummaryDef } from './product-summary.contract.js'
@@ -65,7 +65,14 @@ export const productSummaryBlock = defineBlock({
                       className="flex shrink-0 items-center justify-center rounded-full bg-card"
                       style={{ width: vars.productSummary.specAvatarSize, height: vars.productSummary.specAvatarSize }}
                     >
-                      <img src={specAvatarIcon} alt="" />
+                      {/* 占位图标切图 #E6E6E6：夜间换成同形状的单色图层（product-summary.spec-avatar-icon-color，对照表 #E6E6E6 → #2D2D2D，组件暗黑模式 D4）。
+                          切图靠自身尺寸撑开：单色图层铺满圆、遮罩按切图自身尺寸居中 */}
+                      <TintedImg
+                        src={specAvatarIcon}
+                        tint={vars.productSummary.specAvatarIconColor}
+                        alt=""
+                        tintStyle={{ width: '100%', height: '100%', maskSize: 'auto' }}
+                      />
                     </span>
                   )}
                   {spec.name}

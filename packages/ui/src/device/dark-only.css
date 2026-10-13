@@ -1,5 +1,10 @@
 /*
  * 只在暗黑模式下显示的图层（组件暗黑模式 D3）：整屏夜间蒙层（NightDim）、背景图压暗（ImageDim），见 dims.tsx。
+ * 组件暗黑模式 D4 在同一组选择器上又加了两个开关：
+ * - --ddmc-light-only-display：只在浅色下显示（切图图标的原图，暗黑模式换成同形状的单色图层，见 layered-image.tsx 的 TintedImg、LayerImg 的 tint）。
+ *   打开时的取值固定是 block——只用在本来就是块级的切图上；
+ * - --ddmc-dark-blend：夜间的混合模式。元素写 mix-blend-mode: var(--ddmc-dark-blend, <浅色的混合模式>)，暗黑模式取 normal、浅色回到后备值
+ *   （显式浅色块写 initial，变量失效、取后备值）。用在把商品图白底融进浅色卡片的 darken 上（夜间卡片变深，darken 会把商品图压没）。
  *
  * 开关是一个 CSS 变量 --ddmc-dark-only-display。下面三条规则与 tokens.css 的组件与语义深色块、跟随系统块、显式浅色块用同一组选择器
  * （packages/ui/test/browser/dark-runtime.test.tsx 钉住两边一致）：
@@ -11,18 +16,28 @@
  */
 [data-theme='dark'] {
   --ddmc-dark-only-display: block;
+  --ddmc-light-only-display: none;
+  --ddmc-dark-blend: normal;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --ddmc-dark-only-display: block;
+    --ddmc-light-only-display: none;
+    --ddmc-dark-blend: normal;
   }
 }
 
 [data-theme='light'] {
   --ddmc-dark-only-display: none;
+  --ddmc-light-only-display: block;
+  --ddmc-dark-blend: initial;
 }
 
 .ddmc-dark-only {
   display: var(--ddmc-dark-only-display, none);
+}
+
+.ddmc-light-only {
+  display: var(--ddmc-light-only-display, block);
 }

@@ -179,6 +179,7 @@ export const vars = {
     "memberBorder": "var(--coupon-card-member-border)",
     "memberButtonBg": "var(--coupon-card-member-button-bg)",
     "memberDivider": "var(--coupon-card-member-divider)",
+    "memberUseText": "var(--coupon-card-member-use-text)",
     "panelMinHeight": "var(--coupon-card-panel-min-height)",
     "regularBg": "var(--coupon-card-regular-bg)",
     "regularBorder": "var(--coupon-card-regular-border)",
@@ -396,6 +397,7 @@ export const vars = {
     "fnLabelLongLetterSpacing": "var(--keyboard-fn-label-long-letter-spacing)",
     "fnLabelShort": "var(--keyboard-fn-label-short)",
     "fnLabelShortLetterSpacing": "var(--keyboard-fn-label-short-letter-spacing)",
+    "keyBg": "var(--keyboard-key-bg)",
     "keyRadius": "var(--keyboard-key-radius)",
     "keySecondaryBg": "var(--keyboard-key-secondary-bg)",
     "keyShadow": "var(--keyboard-key-shadow)",
@@ -608,6 +610,7 @@ export const vars = {
     "attributeValueText": "var(--product-summary-attribute-value-text)",
     "laneFadeWidth": "var(--product-summary-lane-fade-width)",
     "sincerityCardText": "var(--product-summary-sincerity-card-text)",
+    "specAvatarIconColor": "var(--product-summary-spec-avatar-icon-color)",
     "specAvatarSize": "var(--product-summary-spec-avatar-size)",
     "specPillHeight": "var(--product-summary-spec-pill-height)"
   },
@@ -616,6 +619,7 @@ export const vars = {
     "indicatorTrack": "var(--profile-ad-row-indicator-track)"
   },
   "profileHeader": {
+    "accountIconSize": "var(--profile-header-account-icon-size)",
     "actionBg": "var(--profile-header-action-bg)",
     "actionColor": "var(--profile-header-action-color)",
     "actionIconOpacity": "var(--profile-header-action-icon-opacity)",
@@ -900,7 +904,8 @@ export const vars = {
     "widthMedium": "var(--switch-width-medium)"
   },
   "tabBar": {
-    "aiCircleSize": "var(--tab-bar-ai-circle-size)"
+    "aiCircleSize": "var(--tab-bar-ai-circle-size)",
+    "bg": "var(--tab-bar-bg)"
   },
   "tabs": {
     "paddingXTwoCol": "var(--tabs-padding-x-two-col)",
@@ -910,6 +915,7 @@ export const vars = {
   },
   "tag": {
     "bgBlueSubtle": "var(--tag-bg-blue-subtle)",
+    "bgNeutralSubtle": "var(--tag-bg-neutral-subtle)",
     "bgRedSubtle": "var(--tag-bg-red-subtle)"
   },
   "textArea": {
@@ -1249,7 +1255,9 @@ export const values = {
       "700": "#00992B",
       "800": "#1F723C",
       "900": "#16301F",
-      "500A9": "rgba(0,183,64,0.09)"
+      "500A9": "rgba(0,183,64,0.09)",
+      "800A0": "rgba(31,114,60,0)",
+      "800A80": "rgba(31,114,60,0.8)"
     },
     "icon": {
       "brand": "#00B740",
@@ -1330,6 +1338,7 @@ export const values = {
     },
     "rankGold": {
       "50": "#FFF9E8",
+      "125": "#FFF4CB",
       "200": "#F6EACE",
       "250": "#DCD3B7",
       "300": "#E3CA9E",
@@ -1469,6 +1478,7 @@ export const values = {
       }
     ],
     "memberDivider": "#FFE796",
+    "memberUseText": "#955931",
     "panelMinHeight": "99px",
     "regularBg": [
       {
@@ -2061,6 +2071,7 @@ export const values = {
       "fontWeight": 400,
       "letterSpacing": "-0.078px"
     },
+    "keyBg": "#FFFFFF",
     "keyRadius": "4.6px",
     "keySecondaryBg": "#ADB3BC",
     "keyShadow": "0px 1px 0px rgba(0,0,0,0.3)",
@@ -2449,6 +2460,7 @@ export const values = {
       "lineHeight": "22px",
       "fontWeight": 400
     },
+    "specAvatarIconColor": "#E6E6E6",
     "specAvatarSize": "29px",
     "specPillHeight": "33px"
   },
@@ -2457,6 +2469,7 @@ export const values = {
     "indicatorTrack": "#E8F9EE"
   },
   "profileHeader": {
+    "accountIconSize": "13px",
     "actionBg": [
       {
         "color": "#FFECBE",
@@ -2936,7 +2949,8 @@ export const values = {
     "widthMedium": "48px"
   },
   "tabBar": {
-    "aiCircleSize": "38px"
+    "aiCircleSize": "38px",
+    "bg": "#F5F5F5"
   },
   "tabs": {
     "paddingXTwoCol": "60px",
@@ -2946,6 +2960,7 @@ export const values = {
   },
   "tag": {
     "bgBlueSubtle": "#F2FAFF",
+    "bgNeutralSubtle": "#F5F5F5",
     "bgRedSubtle": "#FFF5F5"
   },
   "textArea": {
@@ -3333,7 +3348,9 @@ export const values = {
         "700": "#00992B",
         "800": "#1F723C",
         "900": "#16301F",
-        "500A9": "rgba(0,183,64,0.09)"
+        "500A9": "rgba(0,183,64,0.09)",
+        "800A0": "rgba(31,114,60,0)",
+        "800A80": "rgba(31,114,60,0.8)"
       },
       "memberAux": {
         "900": "#0D2B2C"
@@ -3391,6 +3408,7 @@ export const values = {
       },
       "rankGold": {
         "50": "#FFF9E8",
+        "125": "#FFF4CB",
         "200": "#F6EACE",
         "250": "#DCD3B7",
         "300": "#E3CA9E",
@@ -4349,6 +4367,7 @@ export const values = {
         }
       ],
       "memberDivider": "#FFE796",
+      "memberUseText": "#955931",
       "panelMinHeight": "99px",
       "regularBg": [
         {
@@ -4581,6 +4600,7 @@ export const values = {
         "fontWeight": 400,
         "letterSpacing": "-0.078px"
       },
+      "keyBg": "#FFFFFF",
       "keyRadius": "4.6px",
       "keySecondaryBg": "#ADB3BC",
       "keyShadow": "0px 1px 0px rgba(0,0,0,0.3)",
@@ -4942,6 +4962,7 @@ export const values = {
         "lineHeight": "22px",
         "fontWeight": 400
       },
+      "specAvatarIconColor": "#E6E6E6",
       "specAvatarSize": "29px",
       "specPillHeight": "33px"
     },
@@ -4950,6 +4971,7 @@ export const values = {
       "indicatorTrack": "#E8F9EE"
     },
     "profileHeader": {
+      "accountIconSize": "13px",
       "actionBg": [
         {
           "color": "#FFECBE",
@@ -5277,7 +5299,8 @@ export const values = {
       "widthMedium": "48px"
     },
     "tabBar": {
-      "aiCircleSize": "38px"
+      "aiCircleSize": "38px",
+      "bg": "#F5F5F5"
     },
     "tabs": {
       "paddingXTwoCol": "60px",
@@ -5287,6 +5310,7 @@ export const values = {
     },
     "tag": {
       "bgBlueSubtle": "#F2FAFF",
+      "bgNeutralSubtle": "#F5F5F5",
       "bgRedSubtle": "#FFF5F5"
     },
     "textArea": {

@@ -31,7 +31,18 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景 #FFFFFF 精确等于 color.bg.card，直接复用不重复登记"
+      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景见 keyboard.key-bg（D4 起单独登记，浅色仍引用 color.bg.card）"
+    },
+    "key-bg": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·字母键背景",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D4：字母键背景 #FFFFFF（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583），即 color.white.1000（原来直接用 bg-card 类，同值，像素不变）。夜间整套系统键盘保持浅色（见 keyboard.dark.json），字母键底不能跟着卡片底变深，所以登记为组件值"
     },
     "key-text": {
       "$type": "color",

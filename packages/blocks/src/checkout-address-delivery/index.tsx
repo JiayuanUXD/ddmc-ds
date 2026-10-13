@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable, TintedImg } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import arrowRight from './assets/arrow-right.png'
 import tabConnector from './assets/tab-connector.png'
@@ -21,6 +21,7 @@ import { checkoutAddressDeliveryDef } from './checkout-address-delivery.contract
 //   收货备注 25720:188924：上边线 0.5 #EBEBEB 内侧（remark-border，inset box-shadow）、pad 12/0、gap 6；「收货备注」14/16/500 #1A1A1A；
 //   内容 14/16/400 #1A1A1A 右对齐 + 右箭头。帧里备注行的箭头没有去向设计，不做成控件（同 OrderItem 小贴士的处理）。
 
+// 右箭头切图 #808080：夜间换成辅助图标色的单色图层（TintedImg，对照表 #808080 → #999999，组件暗黑模式 D4）
 const arrowStyle = { width: vars.checkoutAddressDelivery.arrowWidth, height: vars.size['16'] }
 
 function highlightText(text: string, highlight: string | undefined) {
@@ -50,7 +51,15 @@ export const checkoutAddressDeliveryBlock = defineBlock({
               <span className="flex flex-1 items-center justify-center bg-card" style={{ boxShadow: vars.checkoutAddressDelivery.tabShadow }}>
                 <span className="type-header-16 text-primary">{props.deliveryTabText}</span>
               </span>
-              <img src={tabConnector} alt="" aria-hidden="true" className="block shrink-0" style={{ width: vars.checkoutAddressDelivery.tabConnectorWidth, height: vars.size['36'] }} />
+              {/* 异形连接块切图是白色（选中页签的延伸）：夜间换成卡片底的单色图层（Figma J8ggVhfJYKHceGctw21hOo 6105:5797 提单页夜间帧里是 #1F1F1F，组件暗黑模式 D4） */}
+              <TintedImg
+                src={tabConnector}
+                tint={vars.color.bg.card}
+                alt=""
+                aria-hidden="true"
+                className="block shrink-0"
+                style={{ width: vars.checkoutAddressDelivery.tabConnectorWidth, height: vars.size['36'] }}
+              />
               <span className="flex-1" />
             </div>
             <div className="relative flex h-full">
@@ -75,7 +84,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
               >
                 <span className="flex w-full items-center justify-between" style={{ gap: vars.space['6'] }}>
                   <span className="type-header-16 text-primary min-w-0 flex-1 truncate">{props.address}</span>
-                  <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
+                  <TintedImg src={arrowRight} tint={vars.color.icon.tertiary} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
                 </span>
                 <span className="type-standard-14 text-tertiary">{props.contact}</span>
               </OptionalPressable>
@@ -121,7 +130,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
               <span className="type-header-14 text-primary shrink-0">{props.remarkLabel}</span>
               <span className="flex min-w-0 flex-1 items-center justify-end" style={{ gap: vars.space['6'] }}>
                 {props.remark && <span className="type-standard-14 text-primary min-w-0 truncate text-right">{props.remark}</span>}
-                <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
+                <TintedImg src={arrowRight} tint={vars.color.icon.tertiary} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />
               </span>
             </div>
           </div>

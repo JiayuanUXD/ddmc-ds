@@ -55,6 +55,16 @@
   color: var(--color-text-primary);
 }
 
+/* 组件暗黑模式 D4：写了 data-theme 的元素（页面根节点、设备容器、示例的外层）重新取一次正文文字色。body 的文字色按 :root 上的主题
+ * 解析——主题写在里层元素上（PageView/DeviceProvider 的 theme、暗色截图的外层）时 body 不跟着变，不带颜色类、靠继承取色的内容
+ * （不传颜色类的 Icon、页头里的定位图标与箭头）在暗黑模式下会停在浅色模式的深色字，暗色截图里看不见。就近的 data-theme 说了算，
+ * 与颜色变量的层叠方式一致。放在 base 层：元素自己的颜色类（utilities 层）照样优先。浅色截图都不写 data-theme，像素不变。 */
+@layer base {
+  [data-theme] {
+    color: var(--color-text-primary);
+  }
+}
+
 /* 触控热区（CONVENTIONS.md §8）：给一个可见尺寸小于 size.touch.min（44px）的可交互元素叠一个
  * 居中/靠边的透明 ::before，用 `max(100%, var(--size-touch-min))` 把命中盒撑到至少 44px——
  * `100%` 由浏览器按宿主元素实际渲染尺寸解析，不需要任何 JS 常量复述"这个图标是 16px"这类会跟渲染

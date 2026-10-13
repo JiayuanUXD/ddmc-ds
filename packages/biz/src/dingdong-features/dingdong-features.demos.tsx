@@ -8,7 +8,8 @@ export const demos: Demo[] = [
     name: 'default',
     label: '默认态（品质之爱磁贴）',
     render: () => (
-      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: '#F5F5F5' }}>
+      // 衬底取页面底（原来写死 #F5F5F5，夜间是一块浅色底；组件暗黑模式 D4）
+      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: vars.color.bg.page }}>
         <DingdongFeatures
           activityText="天天赢免单"
           tiles={[

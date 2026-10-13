@@ -163,7 +163,7 @@
     "DingdongFeatures": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/dingdong-features-default-chromium-darwin.png",
-      "demoHash": "74ed32852ead2a503e9e72c17d9f9a057878246c8e8835e213809430684fd657",
+      "demoHash": "6383e7645cc0f1353b7552a9e25ca98c248c6c3bdd7f53d72f7aadbacd1b847e",
       "baselineHash": "d1041646c3ec8df2656da487324986c1d1e9fb4942549aaf83b6147d95e800bd",
       "pixelWidth": 1170,
       "pixelHeight": 426
@@ -211,7 +211,7 @@
     "HomeHeader": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/home-header-default-chromium-darwin.png",
-      "demoHash": "cb964eb1a3213d4b68191b9d68c163979f0ae4d25879e40baf87030c948b88cc",
+      "demoHash": "98964f3fae12f40301ee74946c06d3b2faa50dc9f9e2a29ebe2c92f08c94b6b2",
       "baselineHash": "edf592093e42556b1251d6b849c20e3896688e57cef5da992f6a042faf1dafb5",
       "pixelWidth": 1170,
       "pixelHeight": 399

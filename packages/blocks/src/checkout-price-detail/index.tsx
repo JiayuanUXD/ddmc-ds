@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Switch, Tag } from '@ddmc-ds/ui'
+import { Icon, Switch, Tag, TintedImg } from '@ddmc-ds/ui'
 import arrowRight from '../checkout-address-delivery/assets/arrow-right.png'
 import { defineBlock } from '../define.js'
 import { checkoutPriceDetailDef } from './checkout-price-detail.contract.js'
@@ -22,6 +22,7 @@ import { checkoutPriceDetailDef } from './checkout-price-detail.contract.js'
 //   「¥」14/16/700 DdmcSans（type-price-14）+「17」22/20/700 DdmcSans（subtotal-amount）；帧里各段靠各自的上内边距（4/3/6/0）
 //   把底边对齐到 20 高的行底，这里用底对齐（items-end），行高 20、整行 44。左侧「包装费」op=0 的占位层不还原。
 
+// 右箭头切图 #808080：夜间换成辅助图标色的单色图层（TintedImg，对照表 #808080 → #999999，组件暗黑模式 D4）
 const arrowStyle = { width: vars.checkoutPriceDetail.arrowWidth, height: vars.size['16'] }
 
 const VALUE_TONE = {
@@ -89,7 +90,7 @@ export const checkoutPriceDetailBlock = defineBlock({
                   >
                     {row.value}
                   </span>
-                  {row.arrow && <img src={arrowRight} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />}
+                  {row.arrow && <TintedImg src={arrowRight} tint={vars.color.icon.tertiary} alt="" aria-hidden="true" className="block shrink-0" style={arrowStyle} />}
                 </span>
               </div>
               {row.note && <span className="type-standard-11 text-tertiary">{row.note}</span>}

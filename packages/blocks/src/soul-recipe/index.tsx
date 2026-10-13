@@ -1,5 +1,5 @@
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, TintedImg } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { soulRecipeDef } from './soul-recipe.contract.js'
 import difficultyIcon from './assets/difficulty.svg'
@@ -184,8 +184,10 @@ export const soulRecipeBlock = defineBlock({
                         color: vars.color.text.primary,
                       }}
                     >
-                      <img
+                      {/* 难度图标切图 #1A1A1A：夜间换成主要图标色的单色图层（没有夜间稿，按对照表 #1A1A1A → #F9F9F9，组件暗黑模式 D4） */}
+                      <TintedImg
                         src={difficultyIcon}
+                        tint={vars.color.icon.primary}
                         alt=""
                         style={{
                           width: vars.size['14'],

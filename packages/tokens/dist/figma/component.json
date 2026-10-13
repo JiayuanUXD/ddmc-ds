@@ -803,12 +803,16 @@
     "member-accent": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "优惠券卡片会员券主色/「去使用」按钮文字色（accentGold.brown2 #955931），精确对应 color.rank-gold.800；两处是同一个取值，登记为一个组件值复用",
+      "$description": "优惠券卡片会员券主色：面额、门槛与说明文字（accentGold.brown2 #955931），精确对应 color.rank-gold.800。组件暗黑模式 D4 起「去使用」按钮文字单独登记为 coupon-card.member-use-text（白天同值，夜间稿把两处分成两个取值）",
       "$extensions": {
         "com.ddmc": {
-          "label": "优惠券卡片·会员券主色",
+          "label": "优惠券卡片·会员券主色（面额文字）",
           "provisional": true,
-          "figmaPath": "coupon-card/member-accent"
+          "figmaPath": "coupon-card/member-accent",
+          "modes": {
+            "light": "#955931",
+            "dark": "#FFF4CB"
+          }
         }
       }
     },
@@ -836,6 +840,22 @@
           "modes": {
             "light": "#FFE796",
             "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "member-use-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "组件暗黑模式 D4：会员券「去使用」按钮的文字与箭头色（accentGold.brown2 #955931，与面额文字白天同值，精确对应 color.rank-gold.800）。原来与面额文字共用 coupon-card.member-accent；优惠券夜间稿把两处分成两个取值（见 coupon-card.dark.json），拆成两个组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·会员券按钮文字色",
+          "provisional": true,
+          "figmaPath": "coupon-card/member-use-text",
+          "modes": {
+            "light": "#955931",
+            "dark": "#77553A"
           }
         }
       }
@@ -1728,6 +1748,18 @@
         }
       }
     },
+    "key-bg": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$description": "组件暗黑模式 D4：字母键背景 #FFFFFF（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583），即 color.white.1000（原来直接用 bg-card 类，同值，像素不变）。夜间整套系统键盘保持浅色（见 keyboard.dark.json），字母键底不能跟着卡片底变深，所以登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "键盘·字母键背景",
+          "provisional": true,
+          "figmaPath": "keyboard/key-bg"
+        }
+      }
+    },
     "key-radius": {
       "$type": "dimension",
       "$value": "4.6px",
@@ -1743,7 +1775,7 @@
     "key-secondary-bg": {
       "$type": "color",
       "$value": "#ADB3BC",
-      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景 #FFFFFF 精确等于 color.bg.card，直接复用不重复登记",
+      "$description": "阶段 3 任务 13a：功能键（Shift/删除/123/ABC/space/return 等）背景 #ADB3BC（Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）；字母键背景见 keyboard.key-bg（D4 起单独登记，浅色仍引用 color.bg.card）",
       "$extensions": {
         "com.ddmc": {
           "label": "键盘·功能键背景",
@@ -3126,6 +3158,22 @@
         }
       }
     },
+    "spec-avatar-icon-color": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "组件暗黑模式 D4：关联规格没有图片时的占位图标（切图 spec-avatar-icon.svg）颜色 #E6E6E6，精确对应 color.neutral.100。切图颜色画在图片里，夜间换成同形状的单色图层时取这个变量",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品摘要·规格占位图标色",
+          "provisional": true,
+          "figmaPath": "product-summary/spec-avatar-icon-color",
+          "modes": {
+            "light": "#E6E6E6",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
     "spec-avatar-size": {
       "$type": "dimension",
       "$value": "29px",
@@ -3182,6 +3230,18 @@
     }
   },
   "profile-header": {
+    "account-icon-size": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "组件暗黑模式 D4：账号行手机图标 13×13（Figma AJikPirZmrpaP59L6Gqhnn 15974:24340「Frame 9152」，切图 icon-account.svg 靠自身尺寸撑开，浅色没有写宽高）。夜间换成同形状的单色图层时，单色图层要同样大小的盒子；不在通用尺寸阶梯范围内，登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "个人中心头部·账号图标尺寸",
+          "provisional": true,
+          "figmaPath": "profile-header/account-icon-size"
+        }
+      }
+    },
     "action-color": {
       "$type": "color",
       "$value": "{color.rank-gold.900}",
@@ -3618,7 +3678,11 @@
         "com.ddmc": {
           "label": "品控溯源·卡片白色叠加层",
           "provisional": true,
-          "figmaPath": "quality-traceability/card-bg-gradient-1"
+          "figmaPath": "quality-traceability/card-bg-gradient-1",
+          "modes": {
+            "light": "rgba(255,255,255,0.4)",
+            "dark": "rgba(0,0,0,0)"
+          }
         }
       }
     },
@@ -3718,7 +3782,11 @@
         "com.ddmc": {
           "label": "品控溯源·标题黑色叠加层",
           "provisional": true,
-          "figmaPath": "quality-traceability/title-gradient-overlay"
+          "figmaPath": "quality-traceability/title-gradient-overlay",
+          "modes": {
+            "light": "rgba(0,0,0,0.6)",
+            "dark": "rgba(0,0,0,0)"
+          }
         }
       }
     }
@@ -3947,7 +4015,7 @@
           "figmaPath": "select-button/disabled-fill",
           "modes": {
             "light": "#F4F4F5",
-            "dark": "#0C0C0C"
+            "dark": "#2D2D2D"
           }
         }
       }
@@ -3963,7 +4031,7 @@
           "figmaPath": "select-button/disabled-stroke",
           "modes": {
             "light": "#EAEAEB",
-            "dark": "#2D2D2D"
+            "dark": "#5C5C5C"
           }
         }
       }
@@ -3988,7 +4056,11 @@
         "com.ddmc": {
           "label": "选择按钮·绿卡类型未选中填充色",
           "provisional": true,
-          "figmaPath": "select-button/gold-unselected-fill"
+          "figmaPath": "select-button/gold-unselected-fill",
+          "modes": {
+            "light": "#FFF1BF",
+            "dark": "rgba(138,101,15,0.4)"
+          }
         }
       }
     },
@@ -4003,7 +4075,7 @@
           "figmaPath": "select-button/unselected-stroke",
           "modes": {
             "light": "#CCCCCC",
-            "dark": "#515151"
+            "dark": "#999999"
           }
         }
       }
@@ -4439,6 +4511,22 @@
           "figmaPath": "tab-bar/ai-circle-size"
         }
       }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$description": "组件暗黑模式 D4：底部导航的底色。浅色 #F5F5F5（color.neutral.50，与原来的 bg-page 类同值，像素不变）；夜间稿里底部导航的底是卡片底（见 tab-bar.dark.json），与页面底不同，所以登记为组件值（浅色写原始色：组件值要么浅色引用语义颜色、夜间跟着走，要么单独写夜间取值，二者只居其一）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "底部导航·底色",
+          "provisional": true,
+          "figmaPath": "tab-bar/bg",
+          "modes": {
+            "light": "#F5F5F5",
+            "dark": "#1F1F1F"
+          }
+        }
+      }
     }
   },
   "tabs": {
@@ -4508,6 +4596,22 @@
           "modes": {
             "light": "#F2FAFF",
             "dark": "#1A2B36"
+          }
+        }
+      }
+    },
+    "bg-neutral-subtle": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$description": "组件暗黑模式 D4：灰色（neutral）标签的浅底 #F5F5F5，即 color.neutral.50（原来直接用语义颜色 背景·页面，同值，像素不变）。夜间按配色说明「标签-填充色替换为6号色」取 #2D2D2D（见 tag.dark.json），与页面底的夜间值不同，所以登记为组件值",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标签·灰色浅底",
+          "provisional": true,
+          "figmaPath": "tag/bg-neutral-subtle",
+          "modes": {
+            "light": "#F5F5F5",
+            "dark": "#2D2D2D"
           }
         }
       }

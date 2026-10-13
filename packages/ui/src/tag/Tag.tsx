@@ -46,7 +46,8 @@ const COLOR_TOKENS: Record<TagColor, { primary: string; subtleBg: string }> = {
   green: { primary: vars.color.brand.default, subtleBg: vars.color.brand.subtle },
   red: { primary: vars.color.status.error, subtleBg: vars.tag.bgRedSubtle },
   blue: { primary: vars.color.status.info, subtleBg: vars.tag.bgBlueSubtle },
-  neutral: { primary: vars.color.text.primary, subtleBg: vars.color.bg.page },
+  // 灰色浅底单独登记为 tag.bg-neutral-subtle：浅色与页面底同值，夜间按「标签-填充色替换为6号色」取 #2D2D2D（组件暗黑模式 D4）
+  neutral: { primary: vars.color.text.primary, subtleBg: vars.tag.bgNeutralSubtle },
 }
 
 interface SizeSpec {

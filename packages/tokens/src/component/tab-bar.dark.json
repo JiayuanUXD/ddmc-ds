@@ -1,0 +1,16 @@
+{
+  "tab-bar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "darkSpecOverride": "#F5F5F5 → #0C0C0C"
+        }
+      },
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2102:33437「bg」，分类页夜间帧底部导航的底板）是 #1F1F1F、上边线 #2D2D2D（522:39268 同款），取语义颜色 背景·卡片 的夜间值；没照对照表「页面背景」#F5F5F5 → #0C0C0C 取（白天这里用的是页面底，夜间稿给的是卡片底）。上边线仍是 描边·默认（夜间 #2D2D2D）"
+    }
+  }
+}

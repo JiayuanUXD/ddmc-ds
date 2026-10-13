@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, OptionalPressable } from '@ddmc-ds/ui'
+import { Badge, OptionalPressable, TintedImg } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import contactChat from './assets/contact-chat.png'
 import contactPhone from './assets/contact-phone.png'
@@ -83,7 +83,8 @@ export const orderRiderPanelBlock = defineBlock({
                     style={{ width: vars.size['44'], gap: vars.space['3'] }}
                   >
                     <span className="relative block" style={{ width: vars.size['24'], height: vars.size['24'] }}>
-                      <img src={c.icon} alt="" className="block h-full w-full" />
+                      {/* 切图 #1A1A1A：夜间换成主要图标色的单色图层（没有夜间稿，按对照表 #1A1A1A → #F9F9F9，组件暗黑模式 D4） */}
+                      <TintedImg src={c.icon} tint={vars.color.icon.primary} alt="" className="block h-full w-full" />
                       {c.badge != null && c.badge > 0 && <Badge count={c.badge} bordered className="absolute top-0 left-16" />}
                     </span>
                     <span className="type-standard-11 text-primary whitespace-nowrap">{c.label}</span>

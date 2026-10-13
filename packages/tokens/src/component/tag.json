@@ -21,6 +21,17 @@
         }
       },
       "$description": "标签「基本」类型 · 蓝色的底色（accentBlue.opacity5）；语义层没有对应 status-info 的浅底变体，登记为组件值。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.status.info-subtle（解析值相同，#F2FAFF），夜间跟着语义颜色变"
+    },
+    "bg-neutral-subtle": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标签·灰色浅底",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D4：灰色（neutral）标签的浅底 #F5F5F5，即 color.neutral.50（原来直接用语义颜色 背景·页面，同值，像素不变）。夜间按配色说明「标签-填充色替换为6号色」取 #2D2D2D（见 tag.dark.json），与页面底的夜间值不同，所以登记为组件值"
     }
   }
 }

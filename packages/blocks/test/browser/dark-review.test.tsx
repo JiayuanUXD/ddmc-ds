@@ -1,0 +1,231 @@
+// 组件暗黑模式 D4（docs/superpowers/plans/2026-10-09-dark-mode.md D4；主会话补充说明 .superpowers/sdd/dark-mode/D4-notes.md）：
+// 楼层逐张看暗色截图找出来的问题（切图图标夜间看不见、浅色块、白底假设），以及重点楼层对照夜间稿的计算样式断言（用例名写 Figma 夜间节点）。
+// 暗黑模式用外层 <div data-theme="dark"> 显式指定（与暗色截图基准、页面根节点的写法相同）。
+import { values } from '@ddmc-ds/tokens'
+import { describe, expect, it } from 'vitest'
+import { page } from 'vitest/browser'
+import { render } from 'vitest-browser-react'
+import { demos } from '../../src/index.js'
+
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
+const demo = (contract: string, name = 'default') => {
+  const d = demos[contract]?.find((x) => x.name === name)
+  if (!d) throw new Error(`没有示例 ${contract}/${name}`)
+  return d
+}
+async function renderIn(theme: 'light' | 'dark', contract: string, name = 'default') {
+  await page.viewport(DEVICE.width, DEVICE.height)
+  return render(<div data-theme={theme}>{demo(contract, name).render()}</div>)
+}
+const tints = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')]
+
+/**
+ * 夜间：楼层里的单色切图都换成单色图层（颜色按 expected 计数）、原切图隐藏；浅色：原切图显示、单色图层不渲染。
+ * 按单色图层的颜色计数，不按切图地址认：小的 SVG 在测试与导出里内联成 data: 地址，地址里没有文件名。
+ */
+async function expectTints(contract: string, expected: Record<string, number>) {
+  const dark = await renderIn('dark', contract)
+  const darkTints = tints(dark.container)
+  const byColor: Record<string, number> = {}
+  for (const t of darkTints) {
+    expect(getComputedStyle(t).display).toBe('block')
+    expect(t.previousElementSibling?.tagName, '单色图层紧跟在原切图后面').toBe('IMG')
+    expect(getComputedStyle(t.previousElementSibling!).display, '原切图隐藏').toBe('none')
+    const c = getComputedStyle(t).backgroundColor
+    byColor[c] = (byColor[c] ?? 0) + 1
+  }
+  expect(byColor, `${contract} 夜间单色图层的颜色与个数`).toEqual(Object.fromEntries(Object.entries(expected).map(([hex, n]) => [rgb(hex), n])))
+  await dark.unmount()
+  const light = await renderIn('light', contract)
+  const lightTints = tints(light.container)
+  expect(lightTints).toHaveLength(darkTints.length)
+  for (const t of lightTints) {
+    expect(getComputedStyle(t).display).toBe('none')
+    expect(getComputedStyle(t.previousElementSibling!).display, '浅色画原切图').toBe('block')
+  }
+  await light.unmount()
+}
+const countImgs = async (contract: string, test: (img: HTMLImageElement) => boolean) => {
+  const screen = await renderIn('light', contract)
+  const n = [...screen.container.querySelectorAll('img')].filter(test).length
+  await screen.unmount()
+  return n
+}
+
+describe('切图图标夜间看不见（颜色画在图片里）：换成颜色取设计变量的单色图层', () => {
+  it('「我的」页头部（没有夜间稿，按对照表）：设置、通知 #1A1A1A → #F9F9F9，账号图标 #808080 → #999999', async () => {
+    await expectTints('ProfileHeader', { '#F9F9F9': 2, '#999999': 1 })
+  })
+
+  it('骑手卡片的在线联系、拨打电话（切图 #1A1A1A，没有夜间稿，按对照表 → #F9F9F9）', async () => {
+    await expectTints('OrderRiderPanel', { '#F9F9F9': 2 })
+  })
+
+  it('提单页的右箭头（切图 #808080，按对照表 → #999999）：地址模块 2 个（另有页签连接块，见下）、价格明细里每个带箭头的行', async () => {
+    await expectTints('CheckoutAddressDelivery', { '#999999': 2, '#1F1F1F': 1 })
+    const arrows = await countImgs('CheckoutPriceDetail', (i) => i.getAttribute('aria-hidden') === 'true')
+    expect(arrows).toBeGreaterThan(0)
+    await expectTints('CheckoutPriceDetail', { '#999999': arrows })
+  })
+
+  it('灵魂菜谱的难度图标（切图 #1A1A1A，按对照表 → #F9F9F9）', async () => {
+    await expectTints('SoulRecipe', { '#F9F9F9': 1 })
+  })
+
+  it('商详规格的占位图标（切图 #E6E6E6，按对照表 #E6E6E6 → #2D2D2D）：示例的两个关联规格都没有图片', async () => {
+    await expectTints('ProductSummary', { '#2D2D2D': 2 })
+  })
+})
+
+describe('提单页地址模块的页签（Figma J8ggVhfJYKHceGctw21hOo 6105:5791 提单页夜间帧的 tab）', () => {
+  it('6105:5797 中间的异形连接块夜间是卡片底 #1F1F1F（原切图是白块），6105:5792 选中页签底 #1F1F1F，6105:5791 页签条底 #0C0C0C', async () => {
+    const dark = await renderIn('dark', 'CheckoutAddressDelivery')
+    // 页签条里只有这一张切图
+    const connector = tints(dark.container.querySelector('[data-part="tabs"]')!)[0]!
+    expect(getComputedStyle(connector).backgroundColor).toBe(rgb('#1F1F1F'))
+    expect(getComputedStyle(connector.previousElementSibling!).display).toBe('none')
+    const tabs = dark.container.querySelector<HTMLElement>('[data-part="tabs"]')!
+    expect(getComputedStyle(tabs).backgroundColor).toBe(rgb('#0C0C0C'))
+    const selected = tabs.querySelector<HTMLElement>('span.bg-card')!
+    expect(getComputedStyle(selected).backgroundColor).toBe(rgb('#1F1F1F'))
+  })
+})
+
+describe('浅色块：推不出的组件值先取对照表或色板对比里最接近一行的夜间值（照实标推不出）', () => {
+  it('「我的」页子卡底部的浅绿渐变：夜间是 #1F723C 80%（对照表 #B3E9C6 → #1F723C），不再是浅绿', async () => {
+    const dark = await renderIn('dark', 'ProfileHeader')
+    const sub = [...dark.container.querySelectorAll<HTMLElement>('div.rounded-card')].find((d) => d.textContent?.includes('绿卡会员日') && d.style.flex.startsWith('2'))!
+    const bg = getComputedStyle(sub).backgroundImage
+    expect(bg).toContain('rgba(31, 114, 60, 0.8)')
+    expect(bg).not.toContain('rgba(205, 255, 207')
+  })
+
+  it('品控溯源卡片：白色 40% 提亮层夜间全透明，卡片底就是 #16301F', async () => {
+    const dark = await renderIn('dark', 'QualityTraceability')
+    const card = [...dark.container.querySelectorAll<HTMLElement>('*')].find((d) => getComputedStyle(d).backgroundImage.includes('rgb(22, 48, 31)'))!
+    expect(card).toBeTruthy()
+    expect(getComputedStyle(card).backgroundImage).not.toContain('rgba(255, 255, 255, 0.4)')
+    expect(getComputedStyle(card).backgroundImage.startsWith('linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%)')).toBe(true)
+  })
+})
+
+describe('品控溯源标题字（第二轮看图：卡片底改深之后，白天的近黑深绿标题字在夜间看不清）', () => {
+  it('夜间标题字的渐变是品牌绿 #00B740、上面的黑色 60% 叠加层全透明（推不出，照实标）；浅色不变', async () => {
+    for (const [theme, expected] of [
+      ['dark', 'linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(90deg, rgb(0, 183, 64) 0%, rgb(0, 183, 64) 100%)'],
+      ['light', 'linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(90deg, rgb(0, 123, 64) 0%, rgb(0, 146, 76) 100%)'],
+    ] as const) {
+      const screen = await renderIn(theme, 'QualityTraceability')
+      const title = [...screen.container.querySelectorAll<HTMLElement>('span')].find((s) => s.style.backgroundClip === 'text' || s.style.webkitBackgroundClip === 'text')!
+      expect(getComputedStyle(title).backgroundImage, theme).toBe(expected)
+      await screen.unmount()
+    }
+  })
+})
+
+describe('示例的白底、深底假设', () => {
+  it('首页头部示例的深色衬底（代替真实首页的头图）两种模式都是 #1A1A1A：原来借主要文字色，夜间翻成浅色、白字看不见', async () => {
+    for (const theme of ['dark', 'light'] as const) {
+      const screen = await renderIn(theme, 'HomeHeader')
+      expect(getComputedStyle(screen.container.querySelector<HTMLElement>('[data-theme] > div')!).backgroundColor, theme).toBe(rgb('#1A1A1A'))
+      await screen.unmount()
+    }
+  })
+})
+
+const bgOf = (el: Element) => getComputedStyle(el).backgroundColor
+const colorOf = (el: Element) => getComputedStyle(el).color
+const byText = (root: ParentNode, text: string) => [...root.querySelectorAll<HTMLElement>('span, p, div')].find((e) => e.childElementCount === 0 && e.textContent?.trim() === text)!
+
+describe('购物车商品行与结算栏（Figma J8ggVhfJYKHceGctw21hOo 505:28790 购物车夜间帧：505:29009 商品卡片、505:29010 商品行、505:29190 结算栏）', () => {
+  it('505:29009 卡片底 #1F1F1F；505:29010 商品标题 #F9F9F9、规格 #999999、价格 #FF3133；选中的勾选按钮品牌绿不变', async () => {
+    const screen = await renderIn('dark', 'CartItemGroup')
+    const block = screen.container.querySelector<HTMLElement>('[data-ddmc-block="CartItemGroup"]')!
+    expect(bgOf(block.querySelector('.bg-card')!)).toBe(rgb('#1F1F1F'))
+    expect(colorOf(byText(block, '崇明生态草莓 500g 精装盒'))).toBe(rgb('#F9F9F9'))
+    expect(colorOf(byText(block, '500g/盒'))).toBe(rgb('#999999'))
+    expect(colorOf(byText(block, '29'))).toBe(rgb('#FF3133'))
+    expect(bgOf(block.querySelector('[role="checkbox"][aria-checked="true"] span.rounded-full, [aria-checked="true"] span.rounded-full')!)).toBe(rgb('#00B740'))
+  })
+
+  it('505:29191 结算栏底 #1F1F1F；505:29194「全选」#F9F9F9；510:29814 未选中的全选按钮描边 #999999（checkbox 规则）；505:29216 去结算按钮的红色渐变不变', async () => {
+    const dark = await renderIn('dark', 'CartSettleBar', 'computed')
+    const block = dark.container.querySelector<HTMLElement>('[data-ddmc-block="CartSettleBar"]')!
+    const surface = [block, ...block.querySelectorAll<HTMLElement>('*')].find((el) => bgOf(el) !== 'rgba(0, 0, 0, 0)')!
+    expect(bgOf(surface)).toBe(rgb('#1F1F1F'))
+    expect(colorOf(byText(block, '全选'))).toBe(rgb('#F9F9F9'))
+    expect(getComputedStyle(block.querySelector('[aria-label="全选购物车所有商品"] span.rounded-full')!).borderTopColor).toBe(rgb('#999999'))
+    const darkButton = getComputedStyle([...block.querySelectorAll<HTMLElement>('*')].find((e) => getComputedStyle(e).backgroundImage.includes('gradient'))!).backgroundImage
+    await dark.unmount()
+    const light = await renderIn('light', 'CartSettleBar', 'computed')
+    const lightBlock = light.container.querySelector<HTMLElement>('[data-ddmc-block="CartSettleBar"]')!
+    const lightButton = getComputedStyle([...lightBlock.querySelectorAll<HTMLElement>('*')].find((e) => getComputedStyle(e).backgroundImage.includes('gradient'))!).backgroundImage
+    expect(darkButton).toBe(lightButton)
+  })
+})
+
+describe('提单页模块（Figma J8ggVhfJYKHceGctw21hOo 6105:5779 提单页夜间帧）', () => {
+  it('6105:5790 收货地址卡片底 #1F1F1F、地址文字 #F9F9F9、联系人 #999999', async () => {
+    const screen = await renderIn('dark', 'CheckoutAddressDelivery')
+    const block = screen.container.querySelector<HTMLElement>('[data-ddmc-block="CheckoutAddressDelivery"]')!
+    expect(bgOf(block.querySelector('.bg-card')!)).toBe(rgb('#1F1F1F'))
+    expect(colorOf(byText(block, '上海市浦东新区鑫智慧企业园2号楼11'))).toBe(rgb('#F9F9F9'))
+    expect(colorOf(byText(block, '叮小咚  16660654099'))).toBe(rgb('#999999'))
+  })
+
+  it('6105:5870 价格明细卡片底 #1F1F1F、行标题 #F9F9F9、立减金额红色 #FF3133（彩色不变）', async () => {
+    const screen = await renderIn('dark', 'CheckoutPriceDetail')
+    const block = screen.container.querySelector<HTMLElement>('[data-ddmc-block="CheckoutPriceDetail"]')!
+    expect(bgOf(block.querySelector('.bg-card')!)).toBe(rgb('#1F1F1F'))
+    expect(colorOf(byText(block, '商品金额'))).toBe(rgb('#F9F9F9'))
+    expect(colorOf(byText(block, '-¥50'))).toBe(rgb('#FF3133'))
+  })
+
+  it('6105:5789 通知条底 #1F1F1F（白天白底）、文字与图标品牌绿不变', async () => {
+    const screen = await renderIn('dark', 'PageNotice')
+    const block = screen.container.querySelector<HTMLElement>('[data-ddmc-block="PageNotice"]')!
+    const surface = [block, ...block.querySelectorAll<HTMLElement>('*')].find((el) => bgOf(el) !== 'rgba(0, 0, 0, 0)')!
+    expect(bgOf(surface)).toBe(rgb('#1F1F1F'))
+    expect(colorOf(surface)).toBe(rgb('#00B740'))
+    expect(colorOf(block.querySelector('span.type-standard-12')!)).toBe(rgb('#00B740'))
+  })
+})
+
+describe('「我的」页会员卡（「我的」页没有夜间稿：按色板对比 Figma J8ggVhfJYKHceGctw21hOo 7768:8352「页面背景图蒙层」与优惠券夜间稿的金色按钮 4755:14980）', () => {
+  it('7768:8352 会员卡底图上叠 60% 黑；4755:14980 金色按钮渐变不变、4755:14981 按钮文字 #77553A；会员状态文字 #FFE3A0 不变', async () => {
+    const dark = await renderIn('dark', 'ProfileHeader')
+    const block = dark.container.querySelector<HTMLElement>('[data-ddmc-block="ProfileHeader"]')!
+    const cardDim = block.querySelector<HTMLElement>('[data-part="image-dim"].rounded-card')!
+    expect(getComputedStyle(cardDim).display).toBe('block')
+    expect(bgOf(cardDim)).toBe('rgba(0, 0, 0, 0.6)')
+    const action = byText(block, '立即开通')
+    expect(colorOf(action)).toBe(rgb('#77553A'))
+    const darkGradient = getComputedStyle(action.closest('button')!).backgroundImage
+    expect(colorOf(byText(block, '已过期3天，累计已省¥8000.09'))).toBe(rgb('#FFE3A0'))
+    await dark.unmount()
+    const light = await renderIn('light', 'ProfileHeader')
+    const lightGradient = getComputedStyle(byText(light.container, '立即开通').closest('button')!).backgroundImage
+    expect(darkGradient).toBe(lightGradient)
+  })
+})
+
+describe('分割线（Figma J8ggVhfJYKHceGctw21hOo 7256:27929 规则「所有分割线在暗黑模式下都替换为6号色（即#2D2D2D）」）', () => {
+  it('购物车商品行之间的分割线、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #2D2D2D', async () => {
+    const cart = await renderIn('dark', 'CartItemGroup')
+    expect(getComputedStyle(cart.container.querySelector('.border-b')!).borderBottomColor).toBe(rgb('#2D2D2D'))
+    await cart.unmount()
+    const insetColor = (el: Element) => /rgb\(\d+, \d+, \d+\)/.exec(getComputedStyle(el).boxShadow)?.[0]
+    const address = await renderIn('dark', 'CheckoutAddressDelivery')
+    const remark = [...address.container.querySelectorAll<HTMLElement>('div')].find((d) => getComputedStyle(d).boxShadow.includes('inset'))!
+    expect(insetColor(remark)).toBe(rgb('#2D2D2D'))
+    await address.unmount()
+    const price = await renderIn('dark', 'CheckoutPriceDetail')
+    expect(insetColor(price.container.querySelector('[data-part="subtotal"]')!)).toBe(rgb('#2D2D2D'))
+    await price.unmount()
+    const info = await renderIn('dark', 'OrderInfoRows')
+    const row = [...info.container.querySelectorAll<HTMLElement>('div')].find((d) => getComputedStyle(d).boxShadow.includes('inset'))!
+    expect(insetColor(row)).toBe(rgb('#2D2D2D'))
+  })
+})
+

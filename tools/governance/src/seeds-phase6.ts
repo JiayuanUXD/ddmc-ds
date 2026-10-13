@@ -198,6 +198,48 @@ const FIXED_COLOR_ICON_REASONS: Record<string, string> = {
   'Dislike-filled': '与 like-filled 同一个图形的倒置版本，同样保留原样，等设计负责人定',
 }
 
+/**
+ * 组件里直接 <img> 的切图（颜色画在图片里，CSS 变量改不了），组件暗黑模式 D4 逐个看过暗色截图：单色的深色、浅灰切图都换成了颜色取设计变量的
+ * 单色图层（@ddmc-ds/ui 的 TintedImg、LayerImg 的 tint）；下面这些没有换、夜间保持原样，等设计负责人定。路径相对仓库根，文件不存在时报错（改名或删掉切图要同步这里）。
+ */
+const UNTINTED_ASSETS: { path: string; colors: string; reason: string }[] = [
+  {
+    path: 'packages/ui/src/tab-bar/assets/rank-default.svg',
+    colors: '#333333',
+    reason: '底部导航「榜单」未选中图标；没有夜间稿，页面骨架的底部导航也没用到（只在 6-tab 示例里），与选中态成套保持原样',
+  },
+  {
+    path: 'packages/ui/src/tab-bar/assets/rank-selected.svg',
+    colors: '#333333 线条与金色渐变奖杯，画在同一张图里',
+    reason: '线条与渐变在同一张切图里，换成单色图层会把渐变一起染掉；没有夜间稿，骨架没用到，保持原样',
+  },
+  {
+    path: 'packages/biz/src/product-card/assets/tag-expand.svg',
+    colors: '#AAAAAA',
+    reason: '商卡标签行的展开箭头；中灰在夜间卡片底 #1F1F1F 上对比度约 7.1:1，看得清，没有夜间稿，保持原样',
+  },
+  {
+    path: 'packages/blocks/src/profile-header/assets/member-years-badge.svg',
+    colors: '#E8E8E8、#C6C5C5 等灰色渐变',
+    reason: '「我的」页昵称旁的会员年限徽章底，多层灰色渐变；「我的」页没有夜间稿，夜间是一枚浅灰徽章，保持原样',
+  },
+  {
+    path: 'packages/blocks/src/ad-slot/assets/placeholder.png',
+    colors: '白底卡片 + 浅灰字标，#F0F0F0 为主',
+    reason: '广告位没传图片时的默认占位图，属于内容图片（色板对比「商品图片蒙层」夜间 0%，D3 不压暗）；夜间是一块白卡，要不要出夜间版占位图等设计负责人定',
+  },
+  {
+    path: 'packages/blocks/src/product-summary/assets/sincerity-card.png',
+    colors: '#F0F0F0 底 +「真诚卡」字标',
+    reason: `商详「真诚卡」切图（浅底、文字画在图里）；商详夜间稿的走查说明（Figma ${DARK_FILE_KEY} 3737:6444 第 8 条）记了真诚卡的文字没反色、效果不好，但没有给夜间版切图，保持原样`,
+  },
+]
+
+export function untintedAssets(root: string = REPO_ROOT): typeof UNTINTED_ASSETS {
+  for (const a of UNTINTED_ASSETS) if (!existsSync(join(root, a.path))) throw new Error(`保持原样的切图 ${a.path} 不存在：改名或删掉切图时同步 tools/governance/src/seeds-phase6.ts 的 UNTINTED_ASSETS`)
+  return UNTINTED_ASSETS
+}
+
 function manifestOf(root: string): Map<string, TokenEntry> {
   return new Map(loadTokenManifest(join(root, TOKENS_MANIFEST)).tokens.map((t) => [t.path, t]))
 }
@@ -228,9 +270,14 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
     const entry = entryOf(byPath, e.path)
     return `${entry.tier === 'component' ? '组件值' : '语义'} ${e.path}：${transition(e, entry)}${overrideNotes(e)}；${e.description}`
   }
-  // 说明引用对照表（7256:28010）的：D1 按对照表登记的（说明以「暗黑模式新登记」开头），与 D3 按对照表写明的规则登记的遮罩黑（D3 评审 Minor 3：原来都算成「D1 按对照表」）
-  const specAdded = added.filter((t) => (t.description ?? '').includes(DARK_SPEC))
-  const d1Added = specAdded.filter((t) => (t.description ?? '').startsWith('暗黑模式新登记'))
+  // 按登记的任务分组（D3 评审 Minor 3：原来按说明里有没有对照表节点计数，把 D3 的两个遮罩黑算成「D1 按对照表」）：
+  // D1 按对照表（说明以「暗黑模式新登记」开头）、D2 按夜间设计稿（「暗黑模式 D2」）、D4 逐个核对组件时登记的（「暗黑模式 D4」），其余是 D3 按对照表的规则登记的遮罩黑
+  const byTask = (prefix: string) => added.filter((t) => (t.description ?? '').startsWith(prefix))
+  const d1Added = byTask('暗黑模式新登记')
+  const d2Added = byTask('暗黑模式 D2')
+  const d4Added = byTask('暗黑模式 D4')
+  const d3Added = added.filter((t) => !d1Added.includes(t) && !d2Added.includes(t) && !d4Added.includes(t))
+  const designOverSpec = design.filter((e) => e.specOverride)
   const detail = [
     `新登记的暗色原始色（${added.length} 个，设计负责人认可前暂定）：`,
     ...added.map((t) => `原始色 ${t.path}：${formatValue(t.value)}（${t.label}）；${t.description ?? ''}`),
@@ -248,10 +295,11 @@ export function buildDarkPaletteItem(root: string = REPO_ROOT): PendingItem {
     title: '暗色原始色与语义映射',
     summary:
       `组件暗黑模式按设计负责人给的配色方案（${DARK_SPEC}「配色方案及规范」，白天/夜间颜色对照表与规则）补了暗色模式。` +
-      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（对照表与规则 ${specAdded.length} 个（D1 按对照表 ${d1Added.length} 个，D3 按规则 ${specAdded.length - d1Added.length} 个：${specAdded.filter((t) => !d1Added.includes(t)).map((t) => t.path).join('、')}），夜间设计稿 ${added.length - specAdded.length} 个（D2，含评审修复补的深金底上的浅字、黄色 40% 标签底），其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950）；` +
+      `现状：对照表与夜间设计稿的夜间值在原始色层没有的，一律按原值登记，原始色层新登记 ${added.length} 个暗色原始色（对照表与规则 ${d1Added.length + d3Added.length} 个（D1 按对照表 ${d1Added.length} 个，D3 按规则 ${d3Added.length} 个：${d3Added.map((t) => t.path).join('、')}），夜间设计稿 ${d2Added.length} 个（D2，含评审修复补的深金底上的浅字、黄色 40% 标签底），D4 逐个核对组件时 ${d4Added.length} 个（${d4Added.map((t) => t.path).join('、')}：会员券面额文字按优惠券夜间稿登记；「我的」页子卡光晕推不出，先取对照表最接近的绿色描边一行、透明度沿用白天），其中带透明度的 ${added.filter((t) => !/^#[0-9A-F]{6}$/i.test(String(t.value))).length} 个），按取值插进各自色阶（插在两档之间取中间档，如 neutral.25、675、825、850、950、rank-gold.125）；` +
       '其中 D1 的 #F9F9F9、#515151、#1F1F1F、#0C0C0C 与 D2 的 #272727、#5E4D25、#5A4C28 与已有原始色色差小于自动合并阈值 2（D2 登记 #272727 之后，D1 的 #2D2D2D 与它的色差也小于 2），也按原值登记、不复用——对照表与夜间设计稿都是设计稿明确指定的取值，自动合并只适用于普查里的浅色近似值（主会话 2026-10-09 裁定）；' +
       `白天取值在对照表里有的 ${spec.length} 个设计变量（语义颜色 ${specSemantic}、组件值 ${spec.length - specSemantic}）按对照表原值取夜间值（semantic/color.dark.json 与 component/<组件>.dark.json；tokens.css 输出 [data-theme="dark"] 与跟随系统两块），页面底、卡片底、主要文字分别是 #0C0C0C、#1F1F1F、#F9F9F9；` +
-      `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）。` +
+      `另有 ${design.length} 个组件值按夜间设计稿取夜间值（Figma ${DARK_FILE_KEY} 7768:8135「暗夜模式配色方案 — Light / Dark 色板对比」与各业务页的夜间稿，逐条写了节点；其中一半以上是夜间稿里与白天相同的，如商品图上的角标与遮罩、按钮底色）；` +
+      `其中 ${designOverSpec.length} 个的白天取值在对照表里、夜间稿给了别的取值，按组件自己的夜间稿取（detail 里写出被偏离的那一行）：${designOverSpec.map((e) => e.path).join('、')}——金色券与会员券上的棕字在变深的底上对比度不够，夜间稿换成了浅字（D4 把会员券主色拆成面额文字与按钮文字两个组件值，按优惠券夜间稿取 #FFF4CB、#77553A），底部导航的底夜间稿是卡片底 #1F1F1F（白天是页面底）。` +
       `取舍顺序是「对照表与规则 → 对照表外的看夜间稿 → 推不出」，夜间稿与对照表不一致的写成反向证据：${entries.filter((e) => e.basis === 'spec' && e.designOverride?.endsWith('#7B5A1F')).map((e) => e.path).join('、')} 按对照表取 #735520，夜间稿里 4 处深金标签的描边都是 #7B5A1F（与色板对比 gold (yyy) 一致，色差 ΔE2000 2.38），请设计负责人定；` +
       `${entries.filter((e) => e.basis === 'spec' && e.designOverride?.endsWith('#F9F9F9')).map((e) => e.path).join('、')}（D3：横条不传 mode 时跟随页面主题）按对照表 #000000 → #FFFFFF 取白条，夜间稿里的横条是 #F9F9F9（与主要文字的夜间值相同），也请设计负责人定。全部标暂定。` +
       '选项：A. 认可现状；B. 调整新档位的命名（如 blue.900 #146498 与 blue.800 明度几乎相同）或个别取值。建议：A，取值与设计稿逐值一致，档位按明度插入、与已有色阶的命名方式一致。' +
@@ -280,7 +328,9 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
   const icons = iconsWithFixedColors(root)
   const iconLine = (i: FixedColorIcon) =>
     `[写死颜色的图标] Icon ${i.name}（${i.sizes.join('、')}）：换成 currentColor 之后仍写死了 ${i.colors.join('、')}，夜间不跟着变；理由：${FIXED_COLOR_ICON_REASONS[i.name] ?? '待核对'}`
-  const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出')), ...icons.map(iconLine)].join('\n')
+  const assets = untintedAssets(root)
+  const assetLine = (a: (typeof assets)[number]) => `[保持原样的切图] ${a.path}：颜色画在图片里（${a.colors}），夜间不跟着变；理由：${a.reason}`
+  const detail = [...rule.map(line('按规则推出')), ...unresolved.map(line('推不出')), ...icons.map(iconLine), ...assets.map(assetLine)].join('\n')
   return {
     id: 'tokens.darkDerived',
     phase: 6,
@@ -295,19 +345,22 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       '，反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景；' +
       `组件值 ${overriddenComponent.length} 条——` +
       overriddenComponent.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
-      '，横条、灵动岛、键盘文字、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则「所有分割线换 6 号色」「标签填充色换 6 号色」取 #2D2D2D，' +
+      '，横条、灵动岛、键盘文字与字母键底（整套浅色键盘，D4）、按钮与加号的禁用填充、轮播选中点按用途保持原值，分割线与标签底按规则「所有分割线换 6 号色」「标签填充色换 6 号色」取 #2D2D2D，勾选按钮的未选中描边按配色说明的 checkbox 规则「checkbox-描边色替换为3号色」取 #999999（D4 核对 checkbox 时改正，D2 曾按中性灰一行取 #515151），' +
       '棕字 #955931 放在变深的金底上对比度不够（1.70–1.94:1），按同文件夜间稿暂取浅金字 #CEA066、浅棕字 #DCD3B7（D2 评审修复）。' +
       `夜间稿另有取值、按规则没照它取的 ${designOverridden.length} 条——` +
       designOverridden.map((e) => `${e.path}（夜间稿 ${e.designOverride!.replace(' ', ' 是 ')}）`).join('、') +
       '：对照表的规则是「所有分割线换 6 号色」，这几处夜间稿却是 #515151（订单页夜间屏里同款单元格都是），按裁定先取规则，请设计负责人定「分割线夜间是 #2D2D2D 还是 #515151」。' +
+      `D4 逐个核对组件时又在各业务页的夜间稿上读到设计走查的文字标注（Figma ${DARK_FILE_KEY} 选择收货地址 6887:1440、订单页 5862:21682「全局分割线均替换为5号色（即515151）」，订单页 5834:21113 次要按钮描边、5834:21153 提示条底也是 515151，购物车 2310:69916「所有背景色为#f5f5f5的弹窗，暗黑模式下背景色替换为6号色」而订单页 5834:23108 写弹窗底 2D2D2D、5834:21941 写 1F1F1F，选择收货地址 6887:86373「输入框底色替换为6号色」，购物车 517:25910、提单页 2310:68625「背景图…暗黑模式下蒙54%的黑色蒙层」）` +
+      '：这些标注写在业务页上、没有写进对照表页的规则，与对照表或它的规则不一致的按裁定先取对照表与规则（分割线 #2D2D2D、弹窗与卡片底 #1F1F1F、输入框底按页面底 #0C0C0C、背景图压暗 60%），标注作为证据一并请设计负责人定。' +
       `同一组件里成对的「字 / 底」夜间对比度低于 3:1、列为推不出的 ${lowContrast.length} 条（底线 3:1 取 WCAG 非文字内容与大号文字的标准）：` +
       lowContrast.map((e) => e.path).join('、') +
-      '——TOP 字样白天也低于 3:1；会员券主色要拆成面额文字与按钮文字两个组件值（D4）；字母键底跟着卡片底变深，键盘要么整套保持浅色、要么出深色键盘稿。' +
+      '——TOP 字样白天也低于 3:1。D2 时另有两组，D4 已修：会员券主色拆成面额文字与按钮文字两个组件值、按优惠券夜间稿取色（面额文字 12.43:1）；字母键底单独登记为 keyboard.key-bg、夜间整套键盘保持浅色（黑字 21:1），要不要出深色键盘稿仍等设计负责人定。' +
       '按规则推出的依据是对照表写明的规则：彩色夜间不变（由整屏 16% 黑蒙层统一压暗）、按钮填充色不变、所有分割线换 6 号色 #2D2D2D；' +
       '另有一条「浅色取值与对照表某一行色差小于 2 时，把它归到对照表的这一行」，只用来找对照表的行（color.member.subtle），夜间值仍取那一行的原值，与暗色色板不按色差复用不矛盾；' +
       `夜间整屏蒙层与背景图压暗（D3）：color.overlay.night-dim、color.overlay.image-dim 白天全透明，夜间按对照表的规则取黑色 16%、60%，夜间稿各处背景的压暗并不统一（54%–80%），统一按规则取 60%。` +
       `Icon 里写死颜色的图标 ${icons.length} 个（D3：单色图标都换成了 currentColor，夜间跟着颜色变；这几个换完仍写死了颜色，Figma 里没有夜间版，保留原样）：${icons.map((i) => i.name).join('、')}。` +
-      '推不出的先取最接近规则的取值：遮罩保留黑色 50%（夜间稿的弹框遮罩各处 50%–70% 不统一，分类页底部弹框的遮罩 2102:33452 是 60%；同一帧的面板底 2102:33453 是 #2D2D2D，Sheet 用的卡片底夜间是 #1F1F1F，订单页、疯抢页夜间稿的弹窗底也是 #1F1F1F，D4 回写），黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
+      `组件里直接用的切图（D4）：单色的深色、浅灰切图（底部导航、今日疯抢标题字、「我的」页设置与通知与账号图标、骑手联系图标、提单页箭头与页签连接块、灵魂菜谱难度图标、商详规格占位图标）夜间换成同形状、颜色取设计变量的单色图层；保持原样、等设计负责人定的 ${assets.length} 张：${assets.map((a) => a.path.split('/').at(-1)).join('、')}（榜单图标、展开箭头、会员年限徽章、广告位占位图、真诚卡）。` +
+      '推不出的先取最接近规则的取值（D4 把暗色截图里三处浅色块也改成这样：绿卡单选未选中底取色板对比 yellow-opacity02 一行 #8A650F 40%，「我的」页子卡光晕取对照表绿色描边一行 #1F723C、透明度沿用白天，品控溯源卡片的白色提亮层取全透明，卡片底变深后近黑深绿的标题字看不清，标题字取品牌绿 #00B740、黑色叠加层取全透明）：遮罩保留黑色 50%（夜间稿的弹框遮罩各处 50%–70% 不统一，分类页底部弹框的遮罩 2102:33452 是 60%；同一帧的面板底 2102:33453 是 #2D2D2D，Sheet 用的卡片底夜间是 #1F1F1F，订单页、疯抢页夜间稿的弹窗底也是 #1F1F1F，D4 回写），黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，会员文字深绿 #006600 保留但对比度不足，' +
       '会员深绿与会员金两个渐变保留浅色取值；组件值推不出的（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
       '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +
       `建议：先看「推不出」的 ${unresolved.length} 条，尤其会员文字的对比度与遮罩深浅；按规则推出的建议认可。` +

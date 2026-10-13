@@ -10,6 +10,7 @@
 // - 原本就按百分比 inset 给出的（首页/分类/吃什么/购物车/我的），原样照抄；
 // - 原本按绝对像素位置给出的（榜单、AI 文字），按控制方裁决换算成"像素 ÷ 容器边长 × 100"，
 //   四舍五入到 4 位小数，注释里写清楚换算前的像素来源。
+import { vars } from '@ddmc-ds/tokens'
 import type { LayeredImageLayer } from '../../layered-image.js'
 import type { TabBarIconAssetKey } from './icon-asset-keys.js'
 import aiCircleSrc from './ai-circle.svg'
@@ -51,30 +52,37 @@ export interface TabBarIconAssetSpec {
   selected: TabBarAssetLayer[]
 }
 
+/**
+ * 组件暗黑模式 D4：线条切图（未选中整张图标、选中时叠在渐变块上的线条，颜色都是 #1A1A1A 画在图片里）夜间换成主要图标色的单色图层
+ * （color.icon.primary：浅色 #1A1A1A 与切图相同，夜间 #F9F9F9——Figma J8ggVhfJYKHceGctw21hOo 2102:33436 分类页夜间帧的底部导航，线条与填充都是 #F9F9F9）；
+ * 选中的绿色渐变块不变（同一夜间帧里渐变块与白天相同），不着色。榜单（rank）切图是 #333333、选中态还把渐变画在同一张图里，没有夜间稿，骨架也没用到，保持原样。
+ */
+const OUTLINE = vars.color.icon.primary
+
 export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSpec> = {
   home: {
     overflowHidden: true,
-    default: [{ src: homeDefaultSrc, inset: '15.74% 15.83% 14.17% 15.83%' }],
+    default: [{ src: homeDefaultSrc, inset: '15.74% 15.83% 14.17% 15.83%', tint: OUTLINE }],
     selected: [
       { src: homeSelBgSrc, inset: '23.33% 19.17% 15.5% 28.33%' },
-      { src: homeSelIconSrc, inset: '15.74% 15.83% 14.17% 15.83%' },
+      { src: homeSelIconSrc, inset: '15.74% 15.83% 14.17% 15.83%', tint: OUTLINE },
     ],
   },
   category: {
     overflowHidden: true,
-    default: [{ src: cateDefaultSrc, inset: '16.07% 13.85% 12.36% 14.47%' }],
+    default: [{ src: cateDefaultSrc, inset: '16.07% 13.85% 12.36% 14.47%', tint: OUTLINE }],
     selected: [
       { src: cateSelBgSrc, inset: '30% 16.67% 15% 28.33%' },
-      { src: cateSelIconSrc, inset: '16.07% 13.85% 12.36% 14.47%' },
+      { src: cateSelIconSrc, inset: '16.07% 13.85% 12.36% 14.47%', tint: OUTLINE },
     ],
   },
   eat: {
     overflowHidden: false, // 这里不裁切
-    default: [{ src: eatDefaultSrc, inset: '12.92% 9.58%' }],
+    default: [{ src: eatDefaultSrc, inset: '12.92% 9.58%', tint: OUTLINE }],
     selected: [
       { src: eatSel1Src, inset: '53.33% 13.33% 16.67% 26.67%' },
       { src: eatSel2Src, inset: '23.33% 16.67% 51.67% 33.33%' },
-      { src: eatSelUnionSrc, inset: '13.33% 10%' },
+      { src: eatSelUnionSrc, inset: '13.33% 10%', tint: OUTLINE },
     ],
   },
   rank: {
@@ -88,19 +96,19 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
   },
   cart: {
     overflowHidden: true,
-    default: [{ src: cartDefaultSrc, inset: '16.67% 11.36% 15.33% 10%' }],
+    default: [{ src: cartDefaultSrc, inset: '16.67% 11.36% 15.33% 10%', tint: OUTLINE }],
     selected: [
       { src: cartSelSubSrc, inset: '36.67% 13.33% 26.67% 29.16%' },
-      { src: cartSelBodySrc, inset: '16.67% 11.37% 15.33% 10%' },
+      { src: cartSelBodySrc, inset: '16.67% 11.37% 15.33% 10%', tint: OUTLINE },
     ],
   },
   mine: {
     overflowHidden: true,
-    default: [{ src: mineDefaultSrc, inset: '15% 21.67% 15.54% 21.67%' }],
+    default: [{ src: mineDefaultSrc, inset: '15% 21.67% 15.54% 21.67%', tint: OUTLINE }],
     selected: [
       { src: mineSelInterSrc, inset: '58.53% 23.37% 16.67% 31.67%' },
       { src: mineSelGroupSrc, inset: '16.67% 31.12% 46.12% 31.67%' },
-      { src: mineSelUnionSrc, inset: '15% 21.67% 15.54% 21.67%' },
+      { src: mineSelUnionSrc, inset: '15% 21.67% 15.54% 21.67%', tint: OUTLINE },
     ],
   },
 }

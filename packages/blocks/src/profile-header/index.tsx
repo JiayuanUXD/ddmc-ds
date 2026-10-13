@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Icon, ImageDim, LayerImg, OptionalPressable, StatusBar, withImageDim } from '@ddmc-ds/ui'
+import { Badge, Icon, ImageDim, LayerImg, OptionalPressable, StatusBar, TintedImg, withImageDim } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { profileHeaderDef } from './profile-header.contract.js'
 import { GENDER_LAYER, YEARS_TEXT_INSET } from './assets/layers.js'
@@ -193,7 +193,14 @@ export const profileHeaderBlock = defineBlock({
               </span>
               {props.phone && (
                 <span className="flex items-center" style={{ gap: vars.space['3'] }}>
-                  <img src={accountIcon} alt="" className="block shrink-0" />
+                  {/* 切图颜色画在图片里：夜间换成辅助图标色的单色图层（对照表 #808080 → #999999，组件暗黑模式 D4） */}
+                  <TintedImg
+                    src={accountIcon}
+                    tint={vars.color.icon.tertiary}
+                    alt=""
+                    className="block shrink-0"
+                    tintStyle={{ width: vars.profileHeader.accountIconSize, height: vars.profileHeader.accountIconSize }}
+                  />
                   <span className="type-standard-12 text-tertiary">{props.phone}</span>
                 </span>
               )}
@@ -203,10 +210,11 @@ export const profileHeaderBlock = defineBlock({
           {/* 右：设置 22 + 通知 22（带角标），间距 15、底对齐 */}
           <div className="flex items-end" style={{ gap: vars.space['15'] }}>
             <OptionalPressable onPress={onSettingsPress} aria-label="设置" className="hit-area-min relative block text-center">
-              <img src={settingsIcon} alt="" className="block" style={actionIcon} />
+              {/* 设置、通知切图 #1A1A1A：夜间换成主要图标色的单色图层（对照表 #1A1A1A → #F9F9F9；「我的」页没有夜间稿，组件暗黑模式 D4） */}
+              <TintedImg src={settingsIcon} tint={vars.color.icon.primary} alt="" className="block" style={actionIcon} />
             </OptionalPressable>
             <OptionalPressable onPress={onNotificationPress} aria-label="通知" className="hit-area-min relative block text-center" style={{ marginTop: vars.space['3'] }}>
-              <img src={bellIcon} alt="" className="block" style={actionIcon} />
+              <TintedImg src={bellIcon} tint={vars.color.icon.primary} alt="" className="block" style={actionIcon} />
               {props.badge != null && (
                 <span className="absolute top-0 flex" style={{ right: `calc(${vars.profileHeader.notificationBadgeOffset} * -1)` }}>
                   <Badge

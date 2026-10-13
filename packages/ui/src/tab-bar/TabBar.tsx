@@ -144,8 +144,9 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
   return (
     <div
       {...markers}
-      className={['flex w-full shrink-0 flex-col bg-page', className].filter(Boolean).join(' ')}
-      style={{ borderTopWidth: vars.size['0-5'], borderTopStyle: 'solid', borderTopColor: vars.color.border.default }}
+      className={['flex w-full shrink-0 flex-col', className].filter(Boolean).join(' ')}
+      // 底色 tab-bar.bg：浅色是页面底（与原来的 bg-page 同值），夜间按夜间稿是卡片底（组件暗黑模式 D4）
+      style={{ backgroundColor: vars.tabBar.bg, borderTopWidth: vars.size['0-5'], borderTopStyle: 'solid', borderTopColor: vars.color.border.default }}
     >
       <div role="tablist" aria-label={ariaLabel} className="flex w-full" style={{ height: vars.size['44'] }}>
         {items.map((item, index) => {

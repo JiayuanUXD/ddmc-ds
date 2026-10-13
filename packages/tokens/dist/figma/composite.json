@@ -1829,7 +1829,29 @@
           "label": "个人中心头部·子卡底部绿色渐变",
           "provisional": true,
           "figmaPath": "profile-header/subcard-bg",
-          "angle": 180
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(254,255,228,0)",
+                "position": 0.82
+              },
+              {
+                "color": "rgba(205,255,207,0.8)",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(31,114,60,0)",
+                "position": 0.82
+              },
+              {
+                "color": "rgba(31,114,60,0.8)",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },
@@ -2075,7 +2097,29 @@
           "label": "品控溯源·标题深绿底色",
           "provisional": true,
           "figmaPath": "quality-traceability/title-gradient-base",
-          "angle": 90
+          "angle": 90,
+          "modes": {
+            "light": [
+              {
+                "color": "#007B40",
+                "position": 0
+              },
+              {
+                "color": "#00924C",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#00B740",
+                "position": 0
+              },
+              {
+                "color": "#00B740",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     },

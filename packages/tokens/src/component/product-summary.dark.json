@@ -10,6 +10,17 @@
         }
       },
       "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#000000 → #FFFFFF"
+    },
+    "spec-avatar-icon-color": {
+      "$type": "color",
+      "$value": "{color.neutral.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "spec"
+        }
+      },
+      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E6E6E6 → #2D2D2D，按原值引用 color.neutral.800。占位图标白天是白底圆上的浅灰，夜间是卡片底圆上的 #2D2D2D，同样是不抢眼的占位"
     }
   }
 }

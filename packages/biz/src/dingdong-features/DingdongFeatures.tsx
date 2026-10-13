@@ -164,7 +164,9 @@ export function DingdongFeatures({
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  mixBlendMode: 'darken',
+                  // darken 把商品图的白底融进浅色卡片底；夜间卡片底变深（dingdong-features.card-gradient），darken 会把商品图整个压没，
+                  // 改回 normal（商品图不压暗：色板对比「商品图片蒙层」夜间 0%）。开关见 @ddmc-ds/ui 的 dark-only.css（组件暗黑模式 D4）
+                  mixBlendMode: 'var(--ddmc-dark-blend, darken)' as CSSProperties['mixBlendMode'],
                 }}
               />
             </div>

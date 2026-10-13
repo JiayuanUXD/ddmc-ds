@@ -44,6 +44,17 @@
       },
       "$description": "首屏信息区关联规格默认头像（无图时的圆形占位图标）直径 29px，不在通用 dimension 阶梯里。实现用 bg-card + rounded-full 画白色圆形底，不再单独还原「规格图-底」描边圆 SVG（视觉等价，减少一个资源文件）"
     },
+    "spec-avatar-icon-color": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品摘要·规格占位图标色",
+          "provisional": true
+        }
+      },
+      "$description": "组件暗黑模式 D4：关联规格没有图片时的占位图标（切图 spec-avatar-icon.svg）颜色 #E6E6E6，精确对应 color.neutral.100。切图颜色画在图片里，夜间换成同形状的单色图层时取这个变量"
+    },
     "attribute-lane-height": {
       "$type": "dimension",
       "$value": "66px",

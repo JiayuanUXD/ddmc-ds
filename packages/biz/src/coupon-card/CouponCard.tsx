@@ -60,7 +60,7 @@ const THEME: Record<CouponCardType, ThemeSpec> = {
     divider: vars.couponCard.memberDivider,
     bg: vars.couponCard.memberBg,
     useBg: vars.couponCard.memberButtonBg,
-    useText: vars.couponCard.memberAccent,
+    useText: vars.couponCard.memberUseText,
   },
   regular: {
     accent: vars.color.price.default,

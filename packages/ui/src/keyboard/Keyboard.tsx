@@ -40,8 +40,9 @@ function LetterKey({ label, lowercase }: { label: string; lowercase: boolean }) 
   const letterSpacing = lowercase ? vars.keyboard.letterLowerLetterSpacing : vars.keyboard.letterUpperLetterSpacing
   return (
     <span
-      className={['flex h-42 min-w-0 flex-1 justify-center bg-card', lowercase ? 'items-end pb-6' : 'items-center'].join(' ')}
-      style={{ borderRadius: vars.keyboard.keyRadius, boxShadow: vars.keyboard.keyShadow }}
+      className={['flex h-42 min-w-0 flex-1 justify-center', lowercase ? 'items-end pb-6' : 'items-center'].join(' ')}
+      // 字母键底 keyboard.key-bg：浅色是卡片底白（与原来的 bg-card 同值）；夜间整套键盘保持浅色，字母键底取固定白（组件暗黑模式 D4）
+      style={{ backgroundColor: vars.keyboard.keyBg, borderRadius: vars.keyboard.keyRadius, boxShadow: vars.keyboard.keyShadow }}
     >
       <span style={{ font, letterSpacing }}>{label}</span>
     </span>

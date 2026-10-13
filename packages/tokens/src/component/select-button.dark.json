@@ -2,25 +2,25 @@
   "select-button": {
     "disabled-fill": {
       "$type": "color",
-      "$value": "{color.neutral.950}",
+      "$value": "{color.neutral.800}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
           "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：#F4F4F5 与对照表「页面背景」#F5F5F5 色差 0.57（小于 2）归到这一行，取它的夜间值 #0C0C0C（color.neutral.950）；分类页夜间稿的规格选择弹层里不可选的规格块也是 #0C0C0C（Figma J8ggVhfJYKHceGctw21hOo 2102:33453「底部弹框」）"
+      "$description": "按规则推出：「我的-收藏」页配色说明写明「checkbox-填充色替换为6号色#2D2D2D」（Figma J8ggVhfJYKHceGctw21hOo 7256:28007），同页夜间帧不可选的勾选按钮 7256:27949 填充 #2D2D2D（白天 7256:27984 是 #F5F5F5）；取 color.neutral.800。D2 曾按「#F4F4F5 归到页面背景一行」取 #0C0C0C，D4 核对 checkbox 时按这条更具体的规则改正"
     },
     "disabled-stroke": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.neutral.650}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
           "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：#EAEAEB 与对照表「分割线」#EDEDED 色差 0.83（小于 2）归到这一行，取它的夜间值 #2D2D2D（语义颜色 描边·默认 的夜间值）"
+      "$description": "按规则推出：「我的-收藏」页配色说明写明「checkbox-描边色替换为4号色#5C5C5C」（Figma J8ggVhfJYKHceGctw21hOo 7256:28007），同页夜间帧不可选的勾选按钮 7256:27949 描边 #5C5C5C（白天 7256:27984 是 #E6E6E6）；取 color.neutral.650。D2 曾按「#EAEAEB 归到分割线一行」取 #2D2D2D，D4 核对 checkbox 时按这条更具体的规则改正"
     },
     "gold-fill": {
       "$type": "color",
@@ -35,25 +35,26 @@
     },
     "gold-unselected-fill": {
       "$type": "color",
-      "$value": "#FFF1BF",
+      "$value": "{color.yellow.800-a40}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：夜间稿里没有绿卡类型的选择按钮。浅金底 #FFF1BF 与色板对比优惠券一组 7768:8512「yellow-opacity02」#FFF4CB（→ #8A650F 40%）色差 2.41，是否适用待定；暂保留浅色取值"
+      "$description": "推不出：夜间稿里没有绿卡类型的选择按钮。浅金底 #FFF1BF 与色板对比优惠券一组（Figma J8ggVhfJYKHceGctw21hOo 7768:8512「Rectangle」「yellow-opacity02」#FFF4CB → #8A650F 40%）色差 2.41，先取这一行的夜间值 #8A650F 40%（D4：原来保留浅色时，夜间是一块浅金色圆点）；这一行属于优惠券组，用在单选按钮上是否适用待定"
     },
     "unselected-stroke": {
       "$type": "color",
-      "$value": "{color.neutral.675}",
+      "$value": "{color.neutral.400}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "rule",
+          "darkSpecOverride": "#CCCCCC → #515151"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#CCCCCC → #515151"
+      "$description": "按规则推出：对照表所在的「我的-收藏」页配色说明写明「checkbox-描边色替换为3号色#999999」（Figma J8ggVhfJYKHceGctw21hOo 7256:27926、7256:28098），同页夜间帧未选中的勾选按钮 7256:27830 描边就是 #999999（白天 7256:27888 是 #CCCCCC）；取 color.neutral.400。checkbox 的规则比对照表中性灰一行 #CCCCCC → #515151 更具体，没照那一行取（D2 曾按那一行取 #515151，D4 核对 checkbox 时改正）"
     }
   }
 }

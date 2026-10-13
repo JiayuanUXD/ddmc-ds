@@ -22,6 +22,18 @@
       },
       "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），功能键底色暂保留浅色取值"
     },
+    "key-bg": {
+      "$type": "color",
+      "$value": "{color.white.1000}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#FFFFFF → #1F1F1F"
+        }
+      },
+      "$description": "推不出：夜间稿里只有浅色系统键盘（Figma J8ggVhfJYKHceGctw21hOo 895:38585「Numeric Keyboard」，提单页夜间屏的数字键盘按键仍是白底黑字），没有深色键盘稿；整套键盘暂保持浅色，暂保留浅色取值（固定白），不再跟随卡片底变深成 #1F1F1F（那样黑字只有 1.27:1，D2 列为低对比度），没照对照表 #FFFFFF → #1F1F1F 取。要不要出深色键盘等设计负责人定"
+    },
     "key-text": {
       "$type": "color",
       "$value": "{color.neutral.1000}",
@@ -32,7 +44,7 @@
           "darkSpecOverride": "#000000 → #FFFFFF"
         }
       },
-      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），按键文字仍是黑色；暂保留浅色取值。夜间对比度：字母键底用的是语义颜色 卡片底（夜间 #1F1F1F），黑字在上面只有 1.27:1，低于 3:1（功能键底 #ADB3BC 不变，9.95:1）；要么整套键盘保持浅色、字母键底改用固定白（D4），要么出深色键盘稿"
+      "$description": "推不出：夜间稿里只有浅色系统键盘（见 keyboard.bg），按键文字仍是黑色；暂保留浅色取值。整套键盘夜间保持浅色，对比度：字母键底固定白（keyboard.key-bg，D4）上 21:1，功能键底 #ADB3BC 不变、9.95:1。要不要出深色键盘等设计负责人定"
     },
     "key-shadow": {
       "$type": "string",
