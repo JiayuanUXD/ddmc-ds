@@ -1,0 +1,16 @@
+# 命令：pnpm exec vitest run --project unit test/guides.test.ts test/search-index.test.ts；pnpm exec vitest run --project browser test/browser/guides.test.tsx test/browser/anchors.test.tsx test/browser/shell.test.tsx（apps/docs，指南与「快速上手」改完之后）
+# 时间：2026-10-13 15:26:05 CST
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  15:26:05
+   Duration  907ms (transform 139ms, setup 0ms, import 443ms, tests 871ms, environment 0ms)
+
+exit=0
+
+ Test Files  3 passed (3)
+      Tests  131 passed (131)
+   Start at  15:26:07
+   Duration  12.78s (transform 0ms, setup 770ms, import 1.57s, tests 23.62s, environment 0ms)
+
+exit=0

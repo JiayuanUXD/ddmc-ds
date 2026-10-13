@@ -1,0 +1,181 @@
+# 命令：pnpm exec vitest run --project unit test/guides.test.ts（apps/docs，指南文件与「快速上手」改动之前；GUIDE_ORDER 已登记 dark-mode）
+# 时间：2026-10-13 15:23:59 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/docs
+
+ ❯ |unit| test/guides.test.ts (25 tests | 11 failed) 26ms
+     × 仓库里的指南与 GUIDE_ORDER 一一对应，标题与小节标题取自文件 2ms
+     × 每个指南文件恰好报告一次，都是绝对路径，与返回的 file 字段对得上；不传 onRead 照常工作 0ms
+     × 导出 guides：与 GUIDE_ORDER 同序，每项恰好是 { slug, title }，不含小节标题、文件路径或正文 0ms
+     × docs/guides 下的每个文件都能编译：.mdx 按 MDX，.md 按普通 Markdown（现有的 figma-writeback.md 原地不动） 0ms
+     × 管道表格（GFM）编译成 table 元素，任务列表、删除线也认（.md 与 .mdx 都是） 0ms
+     × .md 里的原始 HTML 标签被丢掉（只留文字），现有 .md 指南里没有这样的标签 1ms
+     × 构建通过；每篇指南各自成一个 chunk（按需加载），入口 chunk 里没有任何一篇的正文 0ms
+     × 写明组件与页面预览跟着外壳的深浅色（D5 起），不再说预览始终是浅色；指向暗黑模式指南 1ms
+     × 登记在 GUIDE_ORDER 里，文件是 docs/guides/dark-mode.md，标题是「暗黑模式」 0ms
+     × 小节覆盖计划要求的几件事 0ms
+     × 点名的写法与命令都写到了，而且在代码里真的存在 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| test/guides.test.ts > collectGuides > 仓库里的指南与 GUIDE_ORDER 一一对应，标题与小节标题取自文件
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:34:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > collectGuides：报告读过的文件（onRead） > 每个指南文件恰好报告一次，都是绝对路径，与返回的 file 字段对得上；不传 onRead 照常工作
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:88:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > virtual:ddmc-guides（外壳常驻，只带 slug 与标题） > 导出 guides：与 GUIDE_ORDER 同序，每项恰好是 { slug, title }，不含小节标题、文件路径或正文
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ scripts/guides-plugin.ts:26:51
+ ❯ Object.track scripts/virtual-module-deps.ts:27:28
+ ❯ Object.load scripts/guides-plugin.ts:26:33
+ ❯ test/guides.test.ts:103:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > MDX 编译 > docs/guides 下的每个文件都能编译：.mdx 按 MDX，.md 按普通 Markdown（现有的 figma-writeback.md 原地不动）
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:140:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > MDX 编译 > 管道表格（GFM）编译成 table 元素，任务列表、删除线也认（.md 与 .mdx 都是）
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:153:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > MDX 编译 > .md 里的原始 HTML 标签被丢掉（只留文字），现有 .md 指南里没有这样的标签
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:214:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > 指南的生产构建 > 构建通过；每篇指南各自成一个 chunk（按需加载），入口 chunk 里没有任何一篇的正文
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:233:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > 指南里对深浅色切换的描述与控件一致（F2 评审 M6） > 写明组件与页面预览跟着外壳的深浅色（D5 起），不再说预览始终是浅色；指向暗黑模式指南
+AssertionError: 「组件预览始终是浅色」已过时: expected '\n右上角是三个图标：太阳是浅色，月亮是深色，显示器是跟随系统（按系统设置…' not to contain '始终是浅色'
+
+- Expected
++ Received
+
+- 始终是浅色
++
++ 右上角是三个图标：太阳是浅色，月亮是深色，显示器是跟随系统（按系统设置）。只影响文档站本身。组件预览始终是浅色，因为组件目前只有浅色。
++
+
+ ❯ test/guides.test.ts:281:43
+    279|   // D5 起组件与页面预览跟着外壳的深浅色（apps/docs/src/preview/preview-theme.ts），这句话不再…
+    280|   it('写明组件与页面预览跟着外壳的深浅色（D5 起），不再说预览始终是浅色；指向暗黑模式指南', () => {
+    281|     expect(section, '「组件预览始终是浅色」已过时').not.toContain('始终是浅色')
+       |                                           ^
+    282|     expect(section, '「组件目前只有浅色」已过时').not.toContain('只有浅色')
+    283|     expect(section).toMatch(/组件.*预览.*跟着/)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > 暗黑模式指南（组件暗黑模式 D6） > 登记在 GUIDE_ORDER 里，文件是 docs/guides/dark-mode.md，标题是「暗黑模式」
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:297:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > 暗黑模式指南（组件暗黑模式 D6） > 小节覆盖计划要求的几件事
+Error: docs/guides 与 GUIDE_ORDER 对不上：多出 无，缺少 dark-mode（apps/docs/src/data/guides-order.ts）
+ ❯ collectGuides scripts/guides-source.ts:57:11
+     55|   const missing = order.filter((slug) => !files.has(slug))
+     56|   if (extra.length > 0 || missing.length > 0) {
+     57|     throw new Error(`docs/guides 与 GUIDE_ORDER 对不上：多出 ${extra.join('、'…
+       |           ^
+     58|   }
+     59|   return order.map((slug) => {
+ ❯ test/guides.test.ts:303:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  |unit| test/guides.test.ts > 暗黑模式指南（组件暗黑模式 D6） > 点名的写法与命令都写到了，而且在代码里真的存在
+Error: ENOENT: no such file or directory, open '/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/docs/guides/dark-mode.md'
+ ❯ read test/guides.test.ts:293:41
+    291| // 截图基准、待确认清单在哪里看）；指南里点名的代码写法要真的存在，免得代码改了指南还在说旧写法。
+    292| describe('暗黑模式指南（组件暗黑模式 D6）', () => {
+    293|   const read = (rel: string): string => readFileSync(join(REPO_ROOT, r…
+       |                                         ^
+    294|
+    295|   it('登记在 GUIDE_ORDER 里，文件是 docs/guides/dark-mode.md，标题是「暗黑模式」', () =>…
+ ❯ test/guides.test.ts:310:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 14 passed (25)
+   Start at  15:24:00
+   Duration  406ms (transform 67ms, setup 0ms, import 308ms, tests 26ms, environment 0ms)
+
+exit=1
