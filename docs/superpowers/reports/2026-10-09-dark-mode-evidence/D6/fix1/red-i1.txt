@@ -1,0 +1,53 @@
+# 命令：pnpm exec vitest run --project browser test/browser/preview-theme.test.tsx（apps/docs，修 I1 之前；第一版的「已脱离文档不被改写」用例修前也通过，看不出泄漏，已改成盯 disconnect，说明见用例注释）
+# 时间：2026-10-13 16:06:07 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/apps/docs
+
+ ❯ |browser (chromium)| test/browser/preview-theme.test.tsx (10 tests | 2 failed) 5922ms
+     × 预览 iframe 被移除时，预览盯外壳用的观察者被断开（移除会在预览里触发 pagehide） 487ms
+     × pagehide 之后不再跟着外壳变；从往返缓存恢复（pageshow persisted）后重新跟上 751ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/preview-theme.test.tsx > 预览离开时断开对外壳的监听（整体评审 I1） > 预览 iframe 被移除时，预览盯外壳用的观察者被断开（移除会在预览里触发 pagehide）
+AssertionError: 预览盯外壳的观察者在 pagehide 时断开: expected "disconnect" to be called 1 times, but got 0 times
+
+Failure screenshot:
+  - test/browser/__screenshots__/preview-theme.test.tsx/-------------------I1-----iframe------------------------------pagehide--1.png
+
+ ❯ test/browser/preview-theme.test.tsx:198:50
+    196|     expect(document.querySelector('iframe'), '前提：预览 iframe 已经移除').toBe…
+    197|     expect(pagehide, '前提：移除 iframe 时预览里触发了 pagehide').toBe(1)
+    198|     expect(disconnect, '预览盯外壳的观察者在 pagehide 时断开').toHaveBeenCalledTime…
+       |                                                  ^
+    199|   })
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser (chromium)| test/browser/preview-theme.test.tsx > 预览离开时断开对外壳的监听（整体评审 I1） > pagehide 之后不再跟着外壳变；从往返缓存恢复（pageshow persisted）后重新跟上
+AssertionError: pagehide 之后已断开: expected 'dark' to be 'light' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/preview-theme.test.tsx/-------------------I1--pagehide-------------------pageshow-persisted-------1.png
+
+Expected: [32m"light"[39m
+Received: [31m"dark"[39m
+
+ ❯ test/browser/preview-theme.test.tsx:214:64
+    212|     expect(document.documentElement.dataset.theme).toBe('dark')
+    213|     await new Promise((resolve) => requestAnimationFrame(() => request…
+    214|     expect(doc.documentElement.dataset.theme, 'pagehide 之后已断开').toBe('…
+       |                                                                ^
+    215|
+    216|     win.dispatchEvent(new win.PageTransitionEvent('pageshow', { persis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  16:06:08
+   Duration  8.18s (transform 0ms, setup 148ms, import 503ms, tests 5.92s, environment 0ms)
+
+exit=1

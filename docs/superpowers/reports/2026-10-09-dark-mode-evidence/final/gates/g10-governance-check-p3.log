@@ -1,6 +1,6 @@
 # 命令：pnpm governance check --phase 3
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean（提交 4fd97eb0）
-# 开始：2026-10-13 15:35:52 CST
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
+# 开始：2026-10-13 16:17:28 CST
 $ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 3
 阶段 3 还有 6 条待确认：
   - component.candidates  候选组件识别：代理普查的结构指纹没有产生候选组件（governance/census/2026-09-26-proxy-5/structures.json 的 candidates 为空：24 份设计上下文各是不同节点，达不到总体方案 §5.4「结构指纹一致且出现 ≥3 次」的门槛）。本阶段的组件优先级改用全链路 53 屏的组件使用频次代替（阶段方案 §2、§6），原因、替代做法与局限见 governance/evidence/phase-3-candidates.md。真正的候选组件识别（结构指纹聚类）留到 REST 普查到位、pnpm census run 基于全链路页面重新计算后再做；发现候选组件后按总体方案 §5.4 的流程处理（设计负责人批量决定：组件化，或维持现状）。（见 governance/evidence/phase-3-candidates.md）
@@ -10,8 +10,8 @@ $ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 3
   - rules.componentStatus  组件 status 标注规则：契约 v2 的 status 字段如实标注（阶段方案 §3）：ui 层组件必须同时满足三条才能标 stable——(a) 视觉已与 ddds 逐项对照（证据是各任务报告里的对照表，或阶段 1 证据；找不到对照证据即为 draft）；(b) 示例覆盖每个变体/状态（目录测试强制）；(c) 可交互组件有点击与键盘的浏览器测试。视觉仍含未核实推断的组件（如轮播指示器的颜色/尺寸取自最相近的同类证据而非直接测量）同样保持 draft；已有明确裁决记录的视觉归一化（如 P3-R8、P3-R13、P3-R18 与已记录的图标尺寸偏差）不因此阻塞 stable。biz、blocks 契约在阶段 3一律保持 draft（业务组件与楼层的验收留到阶段 4）。按这条规则逐一核对 packages/ui/src/**/*.contract.ts 的status 字段得到的最终结果是 21 个 stable、14 个 draft（35 个 ui 契约全部覆盖），每个 draft 契约的 rules.md都有「## 组件状态：draft」小节写明缺什么证据、如何才能转 stable；完整清单见验收记录（docs/superpowers/reports/2026-09-28-phase3-acceptance.md）。设计负责人确认这套标准是否符合预期，尤其是「完全没有 ddds/Figma 视觉来源的抽象组件（如 Pressable）是否也要受此规则约束」这一悬而未决的问题。（见 docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md）
   - rules.contractV2Migration  契约 v2 迁移确认：契约从 v1 一次性迁移到 v2，不留兼容层（阶段方案 §3）：事件带载荷定义（events[].payload，$event 引用按载荷字段校验，新增错误编号 E_EVENT_FIELD）；状态改为带中文名的对象（states[].label，可带 props，示例按状态自动覆盖）；回调从 props 拆分为独立的 callbacks[]（className/style 不再进契约，只有回调名与中文 label/说明）；嵌套参数递归检查每层都有中文 label；新增 source 字段（组件目录，供清单生成与图标子集直接读取，不再靠正则猜测目录）；status 如实标注（见 rules.componentStatus）。全部现有 ui/biz/blocks 契约（Task 1）与本阶段新增的全部契约均已是 v2；页面配置校验器、清单生成、文档站参数表（参数/回调/事件三块）均已随之更新。设计负责人确认这套契约结构是否符合预期，或是否需要进一步调整字段。（见 docs/superpowers/specs/2026-09-27-phase3-ui-components-design.md）
 undefined
-/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean/tools/governance:
+/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean/tools/governance:
 [ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: tsx src/cli.ts check --phase 3
 [ELIFECYCLE] Command failed with exit code 1.
-# 结束：2026-10-13 15:35:53 CST
+# 结束：2026-10-13 16:17:29 CST
 exit=1

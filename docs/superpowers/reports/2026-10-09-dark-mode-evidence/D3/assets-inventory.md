@@ -1,5 +1,7 @@
 # 组件里用图片资源画的图标与底图：夜间表现清单（交 D4）
 
+> 2026-10-13 补注（组件暗黑模式整体评审 Minor 6）：文中标「未经 API 核对」的节点号，已提交的证据里没有它们的 API 读数，没有登记进已核对节点清单 `tools/structure/test/fixtures/figma-verified-nodes.json`；引用它们的说法以标注原文与截图为准。
+
 D3 的 Icon 一项只管 `<Icon>` 组件（207 个图标走 `currentColor`，换完仍写死颜色的只有 `like-filled`、`Dislike-filled`，见 README §5）。
 组件里还有不少直接 `<img src=…>` 的切图，颜色画在图片里，CSS 变量改不了；它们在暗黑模式下的样子属于 D4「组件逐个核对」（计划 D4 的
 「不经设计变量、靠白色/浅色背景假设才成立的写法逐个修」与重点组件「底部导航」）。这里按 2026-10-09 的代码扫描列全，标出颜色与能找到的夜间稿，
@@ -38,5 +40,5 @@ D3 不改。扫描方法：列出 packages/ui、biz、blocks 源码里 import �
 
 绿卡相关（`green-card-badge`、`greencard-logo`、`green-card-logo.png`、`tag-green-card-leaf`、`badge.svg`）、AI 入口（`ai-circle`、`ai.svg`，以及叠在彩色圆上的白色
 `ai-glyph`、`ai-spark`、`ai-text`）、疯抢火焰 `frenzy-flame`、福利图标 `welfare-*`、溯源盾牌 `shield-*`、营销标签（`tag-frenzy-price`、`tag-low-price-icon`、`rank-top`、
-`rank-arrow`）、心智腰封 `mind-belt` 的底与 logo（商详夜间稿 2835:7906 的通栏绿色渐变不变）、成分徽章、会员徽章底、评价星 `star`、勾选 `check`、播放 `play`、气泡
+`rank-arrow`）、心智腰封 `mind-belt` 的底与 logo（商详夜间稿 2835:7906（未经 API 核对） 的通栏绿色渐变不变）、成分徽章、会员徽章底、评价星 `star`、勾选 `check`、播放 `play`、气泡
 `speech-bubble`、优惠券展开箭头 `expand-arrow`，以及商品图、骑手头像、鱼塘图标、加购商品、免运费角标、翻牌按钮、小贴士标签、安心配送角标等内容图片。

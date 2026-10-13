@@ -1,5 +1,7 @@
 # 组件暗黑模式 D4：组件逐个核对与暗色截图基准
 
+> 2026-10-13 补注（组件暗黑模式整体评审 Minor 6）：文中标「未经 API 核对」的节点号，已提交的证据里没有它们的 API 读数，没有登记进已核对节点清单 `tools/structure/test/fixtures/figma-verified-nodes.json`；引用它们的说法以标注原文与截图为准。
+
 - 计划：`docs/superpowers/plans/2026-10-09-dark-mode.md`（Spec、Global Constraints、D4、Review Focus）；主会话补充说明 `.superpowers/sdd/dark-mode/D4-notes.md`（必做 1–5）；
   D3 评审 `.superpowers/sdd/dark-mode/review-D3.md`（Minor 1–5）。
 - 分支 `feat/dark-mode`，工作树 `.claude/worktrees/dark-mode`，起点 `24b8587b`。没有在主检出 `/Users/liujiayuan/App/ddmc-ds` 里运行任何命令。没有派子代理。
@@ -20,7 +22,7 @@
 | 2 | 半屏面板遮罩的夜间稿证据没回写到设计变量与治理 | `color.overlay.mask`、`color.bg.mask` 的夜间说明写出夜间稿：分类页底部弹框的遮罩 2102:33452 是 60%（图层不透明度 0.6），购物车 3644:29752、订单 5821:12000 也是 60%，我的优惠券 4852:33245 是 70%，深色模式开关 2018:4502 是 50%（各处不统一）；同一帧的面板底 2102:33453 是 `#2D2D2D`，订单页 919:100025、疯抢页 3808:52476 的弹窗底是 `#1F1F1F`。取值不改（仍是推不出的黑色 50%），`tokens.darkDerived` 摘要同步 | `packages/tokens/test/dark-review.test.ts`、`tools/governance/test/seeds-phase6.test.ts` 先 RED（`red/01-d3-minor2-3.txt`） |
 | 3 | `tokens.darkPalette` 摘要把 D3 的两个遮罩黑算成「D1 按对照表」 | 原始色按登记的任务分组（说明开头「暗黑模式新登记」= D1、「暗黑模式 D2」= D2、「暗黑模式 D4」= D4，其余是 D3 按规则登记的遮罩黑）：「对照表与规则 18 个（D1 按对照表 16 个，D3 按规则 2 个：color.neutral.1000-a16、color.neutral.1000-a60）」 | 同上 RED |
 | 4 | 主题选择器同步测试只查一个方向 | 反方向也查：`tokens.css` 里设置 `--color-bg-page` 的规则头去掉 `:root` 后，与开关的规则头集合相等 | M4：在 `tokens.css` 末尾临时加一块 `.theme-dark { --color-bg-page: … }`，测试失败 |
-| 5 | 二级页渐变页头压暗后盒底有一道硬边 | **记录不改**：提单页夜间稿里压暗层 6105:5784（黑 54%）与渐变层 6105:5782（`#00B740` → 透明）是同一个 375×188 的盒子（API 读 6105:5780 子树），盒底同样从「压暗后的页面底」跳回页面底——硬边在设计稿里就有，现在的实现与它一致 | — |
+| 5 | 二级页渐变页头压暗后盒底有一道硬边 | **记录不改**：提单页夜间稿里压暗层 6105:5784（黑 54%）与渐变层 6105:5782（`#00B740` → 透明）是同一个 375×188 的盒子（API 读 6105:5780（未经 API 核对） 子树），盒底同样从「压暗后的页面底」跳回页面底——硬边在设计稿里就有，现在的实现与它一致 | — |
 
 ## 2. 暗色截图基准（`cabd17e0`）
 

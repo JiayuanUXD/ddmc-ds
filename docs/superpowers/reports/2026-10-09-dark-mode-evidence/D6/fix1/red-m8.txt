@@ -1,0 +1,33 @@
+# 命令：pnpm exec vitest run --project browser test/browser/dark-review.test.tsx -t 'HomeIndicator 有一个不传 mode'（packages/ui，补示例之前）
+# 时间：2026-10-13 16:08:40 CST
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/ui
+
+ ❯ |browser (chromium)| test/browser/dark-review.test.tsx (24 tests | 1 failed | 23 skipped) 84ms
+     × HomeIndicator 有一个不传 mode 的示例（推荐的默认用法）：衬底是页面底，浅色黑条、暗黑模式白条 83ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 示例的衬底（评审 Minor 4） > HomeIndicator 有一个不传 mode 的示例（推荐的默认用法）：衬底是页面底，浅色黑条、暗黑模式白条
+AssertionError: 缺 follow-theme 示例: expected undefined to be defined
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/---------Minor-4--HomeIndicator-------mode---------------------------------1.png
+
+ ❯ test/browser/dark-review.test.tsx:366:35
+    364|   it('HomeIndicator 有一个不传 mode 的示例（推荐的默认用法）：衬底是页面底，浅色黑条、暗黑模式白条', async…
+    365|     const d = demos.HomeIndicator!.find((x) => x.name === 'follow-them…
+    366|     expect(d, '缺 follow-theme 示例').toBeDefined()
+       |                                   ^
+    367|     expect(demos.HomeIndicator!.at(-1)!.name, '放在数组末尾').toBe('follow-t…
+    368|     for (const [theme, page, bar] of [['light', '#F5F5F5', '#000000'],…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  16:08:41
+   Duration  1.58s (transform 0ms, setup 154ms, import 618ms, tests 84ms, environment 0ms)
+
+exit=1

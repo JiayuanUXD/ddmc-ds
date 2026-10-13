@@ -1,10 +1,10 @@
 # 命令：pnpm tokens:coverage
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean（提交 4fd97eb0）
-# 开始：2026-10-13 15:35:55 CST
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
+# 开始：2026-10-13 16:17:31 CST
 $ pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts coverage
-覆盖率报告已写入：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean/governance/census/2026-09-26-proxy-5/coverage.json、/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean/governance/census/2026-09-26-proxy-5/coverage.md
+覆盖率报告已写入：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean/governance/census/2026-09-26-proxy-5/coverage.json、/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean/governance/census/2026-09-26-proxy-5/coverage.md
 
-覆盖率计算完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean/governance/census/2026-09-26-proxy-5
+覆盖率计算完成：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean/governance/census/2026-09-26-proxy-5
   总体覆盖率 99.5%（1810/1819 次）
   color：100.0%（277/277 次）
   gradient：85.4%（35/41 次）
@@ -15,5 +15,5 @@ $ pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts coverage
   shadow：100.0%（5/5 次）
   opacity：100.0%（4/4 次）
   blur：100.0%（0/0 次）
-# 结束：2026-10-13 15:35:56 CST
+# 结束：2026-10-13 16:17:31 CST
 exit=0

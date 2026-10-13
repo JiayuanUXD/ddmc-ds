@@ -2,17 +2,18 @@
 
 > 日期：2026-10-13 ｜ 执行：Claude Code（计划 D6 实现方）｜ 分支 `feat/dark-mode`（工作树 `.claude/worktrees/dark-mode`；起点 main `a699c45` + 计划提交 `4dba85e3`，开工前合入 main → `5c3f70b3`）
 > 依据：计划 `docs/superpowers/plans/2026-10-09-dark-mode.md`（Global Constraints、D1–D6、Review Focus）；主会话补充说明与台账、各任务评审（复制入库在 `EVI/process/`）；各任务报告 `EVI/D1/README.md` … `EVI/D5/README.md`。
-> 证据：`docs/superpowers/reports/2026-10-09-dark-mode-evidence/`（下称 `EVI`）。本任务的在 `final/`（门禁脚本 `p1-gates.sh`、每条命令的原始输出 `gates/`、`commit.txt`）、`process/`（派发说明、台账、评审）、`D6/`（指南的 RED/GREEN、逐条待认可表）。
-> 本记录的数字取自干净检出 `4fd97eb0` 上的命令输出（`git bundle` 克隆到会话 scratchpad，跑完删除）。`4fd97eb0` 之后的提交只有证据与本记录，不改代码。
+> 证据：`docs/superpowers/reports/2026-10-09-dark-mode-evidence/`（下称 `EVI`）。本任务的在 `final/`（门禁脚本 `p1-gates.sh`、每条命令的原始输出 `gates/`、`commit.txt`；第一轮 `4fd97eb0` 的输出留在 `gates-4fd97eb0/`）、`process/`（派发说明、台账、评审，含整体评审 `final-review.md`）、`D6/`（指南的 RED/GREEN、逐条待认可表；`fix1/` 是整体评审修复的 RED 与内存复测）。
+> 本记录的数字取自干净检出 `0e05c346`（整体评审修复之后）上的命令输出（`git bundle` 克隆到会话 scratchpad，跑完删除）。`0e05c346` 之后的提交只有证据与本记录，不改代码。整体评审的结论与修复见 §10。
 
 ## 1. 结论
 
 **组件暗黑模式 D1–D6 完成；干净检出上 P1 全套门禁通过；夜间取值里推不出的、设计稿之间说法不一的，按「最接近的规则」实现并标暂定，提请设计负责人逐条认可（§7）。**
 
-- 门禁（§4）：install、tokens:build、typecheck、manifest、全部测试（246 个测试文件、8,183 条用例：8,179 条通过、4 条按页跳过、0 条失败）、lint:tokens、check:pages、导出、docs:build 都是 exit 0；
+- 门禁（§4）：install、tokens:build、typecheck、manifest、全部测试（246 个测试文件、8,192 条用例：8,188 条通过、4 条按页跳过、0 条失败）、lint:tokens、check:pages、导出、docs:build 都是 exit 0；
   治理阶段 0–6 都没有漂移，阶段 6 是 2 条待确认项；覆盖率 99.5%（1810/1819）、例外 41，与暗黑模式之前相同；跑完工作区干净（只还原了只有时间戳变化的文件），没有失败截图。
-- 浅色外观不变（Review Focus 1）：自 `5c3f70b3` 起没有改过、删过任何一个 png，只新增（§5）；浅色截图基准仍是 286 张。
-- 截图基准：浅色 286、暗色 286、页面整页暗色 7（§5）。
+- 浅色外观不变（Review Focus 1）：自 `5c3f70b3` 起没有改过、删过任何一个 png，只新增（§5）；暗黑模式之前已有的 286 张浅色基准一张没变。
+- 截图基准：浅色 287、暗色 287、页面整页暗色 7（§5；比暗黑模式之前多的那张浅色是整体评审 Minor 8 给横条补的「跟随页面主题」示例）。
+- 整体评审（§10）：Important 1 条（预览 iframe 在外壳上的观察者不断开，iframe 移除后整个预览环境回收不掉）已修，修后进 10 个组件页再进指南页，文档数回到 1、JS 堆 20.7 MB，与暗黑模式之前相同；Minor 9 条都已处理。
 - 预算：导出 7 页都在 2253 KB 以内，首页 2,284,410 字节、余量 22,457 字节；文档站首屏 307,959 字节（预算 600,000）（§6）。
 - 合入 main 并推送是计划 D6 的最后一步，由主会话做：本地 main 仍是 `0e863707`（就是本分支的合并基础），目前可以快进。
 
@@ -24,11 +25,11 @@
 |---|---|---|
 | 设计变量 | 原始色补齐（新登记 41 个，其中 40 个只给夜间用、1 个是浅色用的全透明黑）；53 个语义颜色写夜间取值（`semantic/color.dark.json`）；203 个颜色类组件值每个都有着落（19 个浅色改引用语义颜色、184 个写进 `<组件>.dark.json`）；`tokens.css` 产出显式深色、跟随系统、显式浅色三块覆盖规则 | D1、D2 |
 | 运行时 | 主题入口 `data-theme`（`PageView`/`DeviceProvider` 的 `theme`）；页面骨架整屏 16% 黑蒙层（`NightDim`）；背景图 60% 压暗（`ImageDim`、`withImageDim`）；状态栏、横条跟随主题；图标走 `currentColor` | D3 |
-| 组件 | ui、biz、blocks 与骨架每个示例的暗色截图基准 286 张，逐张看过；修了 14 个组件与示例衬底；单色切图夜间着色（`TintedImg`、`LayerImg` 的 `tint`）；11 个重点组件对照夜间稿各 ≥3 条计算样式断言 | D4 |
+| 组件 | ui、biz、blocks 与骨架每个示例的暗色截图基准 286 张（整体评审修复后 287 张），逐张看过；修了 14 个组件与示例衬底；单色切图夜间着色（`TintedImg`、`LayerImg` 的 `tint`）；11 个重点组件对照夜间稿各 ≥3 条计算样式断言 | D4 |
 | 页面、文档站、导出 | 7 个页面暗色渲染与采样、7 张整页暗色基准；文档站预览跟随外壳、设备画布跟随主题、取值按主题、暗色缩略图一套；导出查看器「主题」三态、只内联用到的 CSS 变量 | D5 |
 | 收尾 | 指南 `docs/guides/dark-mode.md`；README 三份补暗黑模式一节；本验收记录；干净检出全套门禁 | D6 |
 
-Figma 节点：已核对清单 `tools/structure/test/fixtures/figma-verified-nodes.json` 新增「暗黑模式」文件 200 个节点（另有组件库文件 1 个，D4），都由 Figma API 读过（basis=figma-api）。
+Figma 节点：已核对清单 `tools/structure/test/fixtures/figma-verified-nodes.json` 新增「暗黑模式」文件 207 个节点（D1–D5 用 Figma API 核对的 200 个，加整体评审修复时按已提交的 API 读数登记的 7 个，见 §10），另有 DDMC APP UI Kits 文件（`AJikPirZmrpaP59L6Gqhnn`）1 个（D4，账号图标 15974:24340），basis 都是 figma-api。
 
 ## 3. 各任务的提交与评审结论
 
@@ -41,9 +42,9 @@ Figma 节点：已核对清单 `tools/structure/test/fixtures/figma-verified-nod
 | D3 运行时 | `f419075b` 实现、`24b8587b` 报告 | Spec ✅、Approved；Minor 6 | Minor 1–5 交 D4、Minor 6（设备容器 isolation）交 D5，都已处理 |
 | D4 组件核对与暗色基准 | `7797777e`（D3 遗留）、`5ee8d99f` 组件修复、`cabd17e0` 暗色基准 286 张、`e15da11e` 报告；评审修复 `05c647f7`、`87c69d51` | Spec ❌：底部导航「榜单」图标夜间看不见、4 个示例浅色衬底；Needs fixes：Important 2、Minor 8 | 榜单着色并加对比度断言；示例衬底改设计变量并加示例颜色守卫（`tools/structure/test/demo-colors.test.ts`）；保持原样的切图 7 张进治理项。主会话核对后接受 |
 | D5 页面、文档站与导出 | `d2d2eab8`、`1c7a33e8`、`2fa48c9b`、`1cbb4648`、`b97b12c8`、`dba47bc9`、`a0f78098`；评审修复 `7029dba8`、`06c084d1`、`ad770504`、`f5610ce4`、`2b51e485`、`0b7ebba2` | Spec ✅；Needs fixes：I1 导出剪枝依赖「运行时不拼变量名」不成立（Tag 按设计变量路径取色），Minor 9 | 剪枝把 JS 里的设计变量路径换算成变量名一起当作用到并加守卫；深色设备画布改页面底；isolation 挪进 ui 共用；system-dark 测试项目；清单插件启动即监听。全量并行 3 次通过，主会话核对后接受 |
-| D6 收尾 | `4fd97eb0` 指南与 README；本记录与证据的提交 | — | 见 §8 |
+| D6 收尾 | `4fd97eb0` 指南与 README、`27dfb61b` 验收记录与证据；整体评审修复 `f67d6fd8`（I1）、`0e05c346`（Minor）；本记录更新与证据的提交 | 整体评审（全分支，含 D6）：Needs fixes，Important 1、Minor 9 | 见 §8、§10 |
 
-## 4. 门禁（干净检出 `4fd97eb0`）
+## 4. 门禁（干净检出 `0e05c346`）
 
 执行 `bash EVI/final/p1-gates.sh <检出> <日志目录>`。脚本沿用接手计划的 P1 脚本（g00–g12b），治理检查扩到阶段 0–6，另加 g13–g16 四项测量；g17 是同一个克隆切到 `5c3f70b3` 后的对照测量。
 环境：arm64、Node v24.14.0、pnpm 11.7.0（`gates/arch.txt`）；不用 timeout 包装，不运行 playwright install，依次执行。每条日志末行是 `exit=`。
@@ -65,10 +66,10 @@ Figma 节点：已核对清单 `tools/structure/test/fixtures/figma-verified-nod
 | `g12-git-status` | 0 | 还原只有时间戳变化的 4 个文件后 `git status --short` | 输出为空 |
 | `g12b-failure-screenshots` | 0 | 找 `*-数字.png` | 没有失败截图 |
 | `g13-first-screen` | 0 | 首屏字节（与 `build-lazy.test.ts` 同一算法） | 307,959 字节（3 个文件） |
-| `g14-screenshots` | 0 | 截图基准计数；`git diff --name-status 5c3f70b3..HEAD -- '*.png'` | 浅色 286、暗色 286、页面暗色 7；png 只有新增 |
+| `g14-screenshots` | 0 | 截图基准计数；`git diff --name-status 5c3f70b3..HEAD -- '*.png'` | 浅色 287、暗色 287、页面暗色 7；png 只有新增（297 个） |
 | `g15-export-bytes` | 0 | `dist-html/*.html` 字节 | 见 §6 |
 | `g16-thumbnail-bytes` | 0 | 缩略图字节 | 见 §6 |
-| `g17-baseline-5c3f70b3` | 0 | 克隆切到 `5c3f70b3`，install、export、docs:build | 暗黑模式之前的导出与首屏字节（§6） |
+| `g17-baseline-5c3f70b3` | 0 | 克隆切到 `5c3f70b3`，install、export、docs:build（第一轮跑的，日志在 `final/gates-4fd97eb0/`） | 暗黑模式之前的导出与首屏字节（§6） |
 
 `g03-test` 各包（日志里的原始行）：
 
@@ -77,30 +78,31 @@ Figma 节点：已核对清单 `tools/structure/test/fixtures/figma-verified-nod
 | packages/tokens | 10 | 389 |
 | tools/token-lint | 6 | 125 |
 | tools/governance | 8 | 118 |
-| packages/ui | 52 | 2,109（含浅色 179、暗色 179 张截图） |
+| packages/ui | 52 | 2,115（含浅色 180、暗色 180 张截图） |
 | tools/figma | 24 | 346（含覆盖率重算与提交的 coverage.json 一致） |
 | packages/biz | 17 | 454（34 + 34） |
 | packages/blocks | 23 | 1,350（73 + 73） |
 | tools/structure | 8 | 1,380（现行内容不出现旧仓库名、Figma 节点、示例颜色守卫） |
 | packages/page | 32 | 495（含 7 张页面暗色基准） |
 | apps/export | 8 | 105（101 通过、4 条按页跳过：checkout 专用的守卫在另 4 组跳过，设计如此） |
-| apps/docs | 58 | 1,312（含 system-dark 4 条、首屏预算、缩略图新鲜度、清单监听、本任务新增的指南 4 条） |
-| 合计 | 246 | 8,183 |
+| apps/docs | 58 | 1,315（含 system-dark 4 条、首屏预算、缩略图新鲜度、清单监听、本任务新增的指南 4 条与预览断开监听 2 条） |
+| 合计 | 246 | 8,192 |
 
-D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1 个像素、文档站清单监听用例。本次全量一次通过，两处都没有出现。
+D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1 个像素、文档站清单监听用例。两次干净检出（`4fd97eb0`、`0e05c346`）的全量都一次通过，两处都没有出现。
 
 ## 5. 截图基准
 
 | 包 | 浅色 | 暗色 | 位置 |
 |---|---|---|---|
-| ui | 179 | 179 | `packages/ui/test/browser/__screenshots__/`（components、overlays、swiper、infinite-scroll） |
+| ui | 180 | 180 | `packages/ui/test/browser/__screenshots__/`（components、overlays、swiper、infinite-scroll） |
 | biz | 34 | 34 | `packages/biz/test/browser/__screenshots__/components.test.tsx/` |
 | blocks | 73 | 73 | `packages/blocks/test/browser/__screenshots__/blocks.test.tsx/` |
 | page | — | 7 | `packages/page/test/browser/__screenshots__/page-dark.test.tsx/`（整页，页面级没有浅色基准） |
-| 合计 | **286** | **286 + 7** | |
+| 合计 | **287** | **287 + 7** | |
 
 - 暗色基准名是浅色名加 `-dark`，与浅色放在同一个目录；`g14` 按「去掉 `-dark` 后浅色孪生存在」数暗色（`home-indicator-dark`、`status-bar-dark` 两张是名叫 dark 的示例的浅色基准，不算暗色）。
-- 浅色不变：`5c3f70b3..4fd97eb0` 的 png 改动全是新增（295 个 = 暗色 286 + 页面暗色 7 + D5 证据里的 2 张 AI 离线兜底页对照图），没有修改、没有删除。
+- 浅色不变：`5c3f70b3..0e05c346` 的 png 改动全是新增（297 个 = 暗色 287 + 页面暗色 7 + 新示例 `home-indicator-follow-theme` 的浅色 1 张 + D5 证据里的 2 张 AI 离线兜底页对照图），没有修改、没有删除；暗黑模式之前已有的 286 张浅色基准一张没变。
+  整体评审在 HEAD 上把 13 处浅色截图临时改成阈值 0、计入抗锯齿重比了一次，结果与 D4 的严格比对逐张相同（`process/final-review.md` Strengths 1）。
   D3、D4 另用阈值 0 的严格比较器核对过浅色像素（`EVI/D3/strict-screenshots.txt`、`EVI/D4/strict-screenshots.txt`）；D5 逐像素比过导出 7 页的浅色手机框（`EVI/D5/fix1/export-pixels-vs-round1.txt`，第一轮已与 D5 之前逐像素相同）。
 - 完整性守卫：三个包的 `screenshot-completeness.test.ts` 要求每个契约的每个示例都有浅色与暗色基准，暗色名不与别的浅色名撞车。
 
@@ -153,7 +155,7 @@ D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1
 |---|---|---|---|
 | 11 | **保持原样的 7 张切图**：榜单选中图标 `rank-selected.svg`、展开箭头 `tag-expand.svg`、今日疯抢翻牌卡 `flip-card.svg`、会员年限徽章 `member-years-badge.svg`、「免配送费」子卡底图 `subcard-delivery.png`、广告位占位图 `placeholder.png`、真诚卡 `sincerity-card.png`。其中**「免配送费」子卡底图**（夜间是一块 `#666666` 中灰）与**翻牌卡**（夜间是一块白色方块）需要夜间版或透明底切图 | 原样显示（彩色、渐变或白底画在图里，没有夜间稿；换成单色图层会染掉渐变） | `tokens.darkDerived` detail「保持原样的切图」；`EVI/D4/README.md` §11 M1、M2；`EVI/D4/dark-review.md` |
 | 12 | 写死颜色的图标 `like-filled`、`Dislike-filled`（大拇指中间的白色描边） | 保留（组件里没用到，Figma 里没有夜间版） | `tokens.darkDerived` detail；`EVI/D3/README.md` §5 |
-| 13 | **分类页「头部配置氛围图时，顶部区域屏蔽暗黑模式」**（夜间稿标注 2308:60006） | 没做：楼层没有对应参数，要不要加等设计负责人定 | `EVI/D3/README.md` §9；`EVI/D5/README.md` §11；`process/review-D5.md` 疑虑判定 5 |
+| 13 | **分类页「头部配置氛围图时，顶部区域屏蔽暗黑模式」**（分类页夜间稿上的一句文字标注；D3 记的节点号 2308:60006 没有已提交的 API 读数，未登记进已核对节点清单，以标注原文为准） | 没做：楼层没有对应参数，要不要加等设计负责人定 | `EVI/D3/README.md` §9；`EVI/D5/README.md` §11；`process/review-D5.md` 疑虑判定 5 |
 | 14 | 文档站深色下的设备画布取组件的页面底 `#0C0C0C`（舞台 `#1A1A1A` 不动） | D5 评审裁定、代为决定（第一轮取卡片底 `#1F1F1F`，与舞台几乎分不开） | `docs.color.preview-canvas` 的说明；`EVI/D5/README.md` §11「疑虑判定 1」 |
 | 15 | AI 离线兜底页的浅灰占位图在深色下是大块亮块 | 按「内容图片不压暗」原样显示（它们是兜底时的占位图，不是真实内容） | `EVI/D5/ai-offline/offline-fruit-light-dark.png` |
 
@@ -173,6 +175,8 @@ D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1
 - `apps/docs/test/guides.test.ts` 新增「暗黑模式指南」3 条：登记与标题；小节覆盖计划要求的 7 件事；指南点名的写法与命令都写到了，而且代码里真的有（`@ddmc-ds/ui` 导出 `ImageDim`、`NightDim`、`withImageDim`、`TintedImg`，`PageView` 的 `theme?: 'light' | 'dark'`，`docs:thumbnails` 命令，`tokens.css` 的三种覆盖选择器）。
 - **对既有断言的改动 1 处**：同一文件「指南里对深浅色切换的描述与控件一致」里原来断言「快速上手」那一节**包含**「组件预览始终是浅色」。这句话 D5 起不再成立，改成单独一条断言新的事实：不再说「始终是浅色」「只有浅色」，写明组件预览跟着外壳、跟随系统，并链到 `/guides/dark-mode`。同一条里其余断言（三个图标、不写悬停提示）不变。不是放宽：旧断言要求的是一句已经不实的话。
 
+本次的门禁（§4）跑在整体评审修复之后的 `0e05c346` 上；第一轮 `4fd97eb0` 的门禁同样全部通过（`final/gates-4fd97eb0/`，246 个文件、8,183 条用例）。
+
 ## 9. 疑虑与已知局限
 
 1. 导出首页余量只剩 22,457 字节，之后任何往 `tokens.css` 或页面脚本里加内容的改动都要先量。
@@ -181,3 +185,41 @@ D5 评审提过两处偶发失败：「我的」页头部浅色基准偶发差 1
 4. 「我的」页头部浅色基准偶发差 1 个像素的根因没查出来（D5 复现不了）；本次全量没有出现。`toast-basic` 在严格比较器下有既有抖动，不要把它换成严格比较器。
 5. 缩略图的过期判断不覆盖示例引入的组件实现（只写明了局限）；页面暗色采样只取格点，小于格距的浅色小块会漏。
 6. 待确认项多数靠「最接近的规则」：§7 第 1 条（分割线）牵动的设计变量最多，评审与实现方都建议合入 main 之前先请设计负责人定；如果要等，合入后改值也只动设计变量。
+7. I1 的用例看的是「预览盯外壳的观察者在 pagehide 时被断开」，没法在测试里强制垃圾回收、直接证明 iframe 环境被回收；回收与否靠 §10 的内存复测（生产构建、CDP 强制回收后读文档数与堆），这项复测没有进自动化测试。
+
+## 10. 整体评审与修复（`EVI/process/final-review.md`）
+
+整体评审覆盖全分支（含没有单独评审过的 D6），结论 **Needs fixes**：Important 1 条（合入前必修）、Minor 9 条。评审复核了本记录的 32 项数字与说法，只有 1 处不实（Minor 5）。Review Focus 1–5 都判定满足。
+
+### 10.1 Important 1：预览 iframe 在外壳上的观察者从不断开（`f67d6fd8`）
+
+- 问题：D5 让预览 iframe 盯外壳 `<html>` 的 `data-theme`、`data-theme-mode`（`apps/docs/src/preview/preview-theme.ts` 的 `syncPreviewTheme`，`main-preview.tsx` 在模块顶层调用，停止函数丢掉了）。观察者登记在父文档的节点上、回调属于预览自己的 JS 环境，父文档一直引用着它，iframe 被移除后预览的 window、文档、React 树都回收不掉。组件示例、用法预览、页面预览、页面总览的实时缩略都是这种 iframe。
+- 修法：`syncPreviewTheme` 在预览 pagehide（iframe 被移除、页面离开都会触发）时断开；从往返缓存恢复（pageshow 且 persisted）时按外壳当前的属性重写一次、重新盯上。pagehide/pageshow 的监听登记在预览自己的 window 上，随预览一起回收。
+  同类排查：预览代码里登记在外壳上的只有这一个观察者——别处对外壳只有读根节点（`hostRootOf`）与 `postMessage` 发示例高度；外壳自己接收高度的 `message` 监听在示例卸载时移除；预览里没有媒体查询监听。
+- 测试（`apps/docs/test/browser/preview-theme.test.tsx` 新增 2 条，先 RED：`EVI/D6/fix1/red-i1.txt`，2 条失败）：移除预览 iframe 时预览里触发 pagehide、盯外壳的观察者被断开（在预览 window 的 `MutationObserver.prototype.disconnect` 上盯）；pagehide 之后不再跟着外壳变、pageshow persisted 之后重新跟上。
+  第一版用例写的是「iframe 移除后外壳再切换，已脱离的预览文档不被改写」，修前也通过——Chromium 对已脱离的文档不再执行这个回调，看不出泄漏——所以改成直接看断开。
+- 内存复测（`EVI/D6/fix1/run-memory.sh` + `preview-memory.mjs`，同一份干净检出依次构建三个提交、`vite preview` 起服务；单页应用里点左侧目录依次进 10 个组件页，再进指南页；每步等预览加载完、CDP 强制回收两次后读数，日志 `EVI/D6/fix1/memory-*.log`）：
+
+| 构建 | 第 1 个组件页 | 第 10 个组件页 | 进指南页（没有预览 iframe） |
+|---|---|---|---|
+| `27dfb61b`（修前） | 文档 4、堆 24.1 MB | 文档 30、堆 126.6 MB | **文档 30、堆 120.9 MB**（不回落） |
+| `0e05c346`（修后） | 文档 4、堆 24.1 MB | 文档 4、堆 34.3 MB | **文档 1、堆 20.7 MB** |
+| `5c3f70b3`（暗黑模式之前） | 文档 4、堆 24.1 MB | 文档 4、堆 29.6 MB | 文档 1、堆 20.7 MB |
+
+  修后与暗黑模式之前一致：10 个组件页里文档数不超过 5、堆 24–34 MB，离开后回到 1 个文档。评审在 HEAD 上量的是文档 42、136 MB（页面与等待方式不同，趋势相同）。首屏不受影响（预览入口不在首屏，`g13` 仍是 307,959 字节）。
+
+### 10.2 Minor 1–9
+
+| # | 评审意见 | 处理 |
+|---|---|---|
+| 1 | 指南说 `pnpm governance list --phase 6` 能看「全部内容」，实际只打印概述；「两张白底切图」不准 | 改成「list 看概述，逐条清单在 `governance/pending/phase-6.json` 的 `detail` 字段或 `EVI/D6/pending-tokens.md`」；切图照 §7 第 11 条写（「免配送费」子卡夜间是中灰、翻牌卡是白色）（`0e05c346`） |
+| 2 | 「组件页设计变量一节，夜间不同的括号里写另一个」不属实 | 改文档：括号里写另一个主题取值的只有设计变量页与设计变量搜索结果（`tokenValueText`），组件页「设计变量」一节只写当前主题的取值；指南、`apps/docs/README.md` 两处（`0e05c346`） |
+| 3 | 指南说 `tokens.css`「三块覆盖规则」，实际四块 | 改成：组件与语义颜色有三块、对应三种选择器，另有一块 `[data-theme="dark"]` 只放 `docs.*`，一共四块（`0e05c346`） |
+| 4 | 对比度守卫只核对手工名单 | 规则里写明只检查 `TEXT_ON_BG` 登记的组合，新组件要自己加进名单（`0e05c346`） |
+| 5 | 多登记的 1 个节点不在「组件库文件」 | §2 改为 DDMC APP UI Kits 文件（`AJikPirZmrpaP59L6Gqhnn`）的 15974:24340（本记录） |
+| 6 | 验收记录与证据引用了未登记的节点 | 没有调用 Figma API。按已提交的 API 读数核对、登记 7 个：商详白天/夜间帧 3722:5690「Light」、3722:6142「Dark」，首页白天帧 540:82079「方案1」，深色模式开关白天帧 578:52828「通用设置」（`EVI/D2/figma/pairs.md`），首页夜间金刚位楼层底 1119:29282、提单页渐变页头 6105:5782（`EVI/D2/figma/node-values.md`），分类页夜间帧 2102:58015「火锅」（`EVI/D3/figma/global-mask.md`）（`0e05c346`）。证据里没有 API 读数的 10 个（2308:60006、2835:7906、6105:5780、3864:33186、5834:18325、5834:21145、5834:21157、5834:23918、5862:42025、6105:5793）不登记：D3、D4、D5 的报告与 dark-review 在引用处标「未经 API 核对」、文件开头加补注；本记录 §7 第 13 条改写成以标注原文为准。各报告 `figma/` 目录下的 API 读数文件本身列的子图层节点不是「引用」，不登记 |
+| 7 | 导出剪枝注释的数字过时 | `apps/export/scripts/css-variables.ts` 改为每页 29–30 个、1,297–1,615 字节（`0e05c346`） |
+| 8 | HomeIndicator 推荐的默认用法没有示例 | 补示例 `follow-theme`（不传 `mode`，衬底页面底，放在数组末尾，第一个示例与总览缩略图不变）；新增浅色、暗色截图基准各 1 张；断言浅色黑条、暗色白条（`packages/ui/test/browser/dark-review.test.tsx`，先 RED：`EVI/D6/fix1/red-m8.txt`）。已有的截图基准一张没变（`27dfb61b..0e05c346` 的 png 只有这两张新增）（`0e05c346`） |
+| 9 | 根 README 的状态行合入后会过时 | 去掉「分支 `feat/dark-mode`」「D1–D6 完成」，改写成不随合入过时的说法；截图数改为各 287（`0e05c346`） |
+
+评审的「观察」两条没有改动：分割线一问是否等设计负责人答复再合入，由主会话或用户决定；Tailwind 自动扫描读到测试文件里的 `--font-price`、由剪枝兜住，记在这里，以后可以考虑用 `@source not` 排除测试目录。

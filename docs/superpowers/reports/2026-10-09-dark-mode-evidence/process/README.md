@@ -4,7 +4,8 @@
 
 - `D1-notes.md` … `D6-notes.md`：主会话给每个任务的补充说明（现状、裁定、约束）；
 - `progress.md`：主会话台账（每个任务的派发、实现方结论与提交、评审结论、修复轮、主会话裁定）；
-- `review-D1.md` … `review-D5.md`：各任务的评审（Spec 符合性、Issues、对实现方疑虑的裁定）。
+- `review-D1.md` … `review-D5.md`：各任务的评审（Spec 符合性、Issues、对实现方疑虑的裁定）；
+- `final-review.md`：全分支的整体评审（含 D6），复制于整体评审修复时。
 
 精简：评审时打的 diff 包（`review-D*.diff`，每个 0.3–0.75 MB）没有复制，内容等于对应提交区间的 `git diff`，评审文件开头写了区间。
 

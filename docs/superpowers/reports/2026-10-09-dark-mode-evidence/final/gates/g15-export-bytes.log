@@ -1,6 +1,6 @@
 # 命令：导出 7 页的字节（dist-html/*.html；预算是 apps/export/scripts/export.ts 的 MAX_BYTES = 2.2 × 1024 × 1024 ≈ 2,306,867 字节，CLI 显示为 2253 KB）
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean（提交 4fd97eb0）
-# 开始：2026-10-13 15:35:57 CST
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
+# 开始：2026-10-13 16:17:32 CST
 cart.html	899444	余量 1407423
 category.html	1592618	余量 714249
 checkout.html	645837	余量 1661030
@@ -8,5 +8,5 @@ home.html	2284410	余量 22457
 order-detail.html	937972	余量 1368895
 product-detail.html	1152935	余量 1153932
 profile.html	1090253	余量 1216614
-# 结束：2026-10-13 15:35:57 CST
+# 结束：2026-10-13 16:17:32 CST
 exit=0

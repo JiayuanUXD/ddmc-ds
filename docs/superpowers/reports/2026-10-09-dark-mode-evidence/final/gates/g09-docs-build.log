@@ -1,6 +1,6 @@
 # 命令：pnpm docs:build
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates/clean（提交 4fd97eb0）
-# 开始：2026-10-13 15:35:47 CST
+# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
+# 开始：2026-10-13 16:17:23 CST
 $ pnpm --filter @ddmc-ds/docs build
 $ vite build
 vite v8.3.0 building client environment for production...
@@ -374,7 +374,6 @@ dist/assets/profile-order-belt.demos-CaC_ADEa.js                0.34 kB │ gzip
 dist/assets/order-info-rows.demos-tK2xIgo7.js                   0.34 kB │ gzip:   0.30 kB
 dist/assets/status-bar.demos-BTVDvofo.js                        0.35 kB │ gzip:   0.16 kB
 dist/assets/mind-belt.demos-BpxqYrFb.js                         0.39 kB │ gzip:   0.32 kB
-dist/assets/home-indicator.demos-C03TE2wb.js                    0.40 kB │ gzip:   0.17 kB
 dist/assets/product-gallery.demos-CSJYcnUJ.js                   0.40 kB │ gzip:   0.27 kB
 dist/assets/bottom-action-bar.demos-DPiSQ6ld.js                 0.40 kB │ gzip:   0.28 kB
 dist/assets/checkout-member-card.demos-B1feTTJu.js              0.43 kB │ gzip:   0.33 kB
@@ -387,6 +386,7 @@ dist/assets/text-area.demos-DHjzap16.js                         0.45 kB │ gzip
 dist/assets/promo-activities.demos-LomFDiej.js                  0.46 kB │ gzip:   0.34 kB
 dist/assets/search-bar.demos-iU8IYQOc.js                        0.46 kB │ gzip:   0.27 kB
 dist/assets/swiper.demos-C6Rq0a8Y.js                            0.47 kB │ gzip:   0.23 kB
+dist/assets/home-indicator.demos-DCrApZ8G.js                    0.47 kB │ gzip:   0.18 kB
 dist/assets/price.demos-0jYuDI7w.js                             0.47 kB │ gzip:   0.34 kB
 dist/assets/cart-button.demos-BlRoJE-3.js                       0.47 kB │ gzip:   0.19 kB
 dist/assets/useDocsTheme-DXT4jn-0.js                            0.48 kB │ gzip:   0.31 kB
@@ -440,7 +440,6 @@ dist/assets/member-badge.contract-DbX7ltdL.js                   0.80 kB │ gzip
 dist/assets/location-bar.demos-sYeqbzfM.js                      0.80 kB │ gzip:   0.51 kB
 dist/assets/rules-CVhQnJlj.js                                   0.80 kB │ gzip:   0.63 kB
 dist/assets/rich-text-detail.demos-wF6gapvL.js                  0.81 kB │ gzip:   0.45 kB
-dist/assets/home-indicator.demos-BpE7sUhB.js                    0.82 kB │ gzip:   0.36 kB
 dist/assets/dims-WoWIMx3y.js                                    0.82 kB │ gzip:   0.44 kB
 dist/assets/home-indicator.contract-ByhjSI2p.js                 0.82 kB │ gzip:   0.55 kB
 dist/assets/cart-settle-bar.demos-zzLSlms1.js                   0.83 kB │ gzip:   0.48 kB
@@ -465,6 +464,7 @@ dist/assets/divider-title.contract-s8LaZ8EK.js                  0.96 kB │ gzip
 dist/assets/price-text-tag.demos-Dw6_NX6b.js                    0.96 kB │ gzip:   0.47 kB
 dist/assets/notice-bar.demos-DRmanRGM.js                        0.96 kB │ gzip:   0.50 kB
 dist/assets/quality-traceability.contract-uAdgQzpH.js           0.96 kB │ gzip:   0.67 kB
+dist/assets/home-indicator.demos-CHR0JLwP.js                    0.97 kB │ gzip:   0.41 kB
 dist/assets/select-button.demos-dylkToXG.js                     0.98 kB │ gzip:   0.37 kB
 dist/assets/cart-button.demos-25EuHHIy.js                       0.98 kB │ gzip:   0.49 kB
 dist/assets/usePreviewLoadSlot-Bx6vJ3eo.js                      0.98 kB │ gzip:   0.56 kB
@@ -523,7 +523,7 @@ dist/assets/profile-ad-row.contract-DLfWywZu.js                 1.36 kB │ gzip
 dist/assets/title-tag.demos-URZcfvSa.js                         1.38 kB │ gzip:   0.65 kB
 dist/assets/tab-bar.demos-DPt96ZEe.js                           1.38 kB │ gzip:   0.46 kB
 dist/assets/title-tag.contract-DPo6lZ--.js                      1.38 kB │ gzip:   0.78 kB
-dist/assets/DocsHeading-M6vhfo-F.js                             1.41 kB │ gzip:   0.83 kB
+dist/assets/DocsHeading-BpkjsO79.js                             1.41 kB │ gzip:   0.83 kB
 dist/assets/profile-service-grid.contract-BrQ36mSb.js           1.42 kB │ gzip:   0.84 kB
 dist/assets/PriceTextTag-DtNTgRHQ.js                            1.42 kB │ gzip:   0.69 kB
 dist/assets/sheet.contract-DjjY4f7W.js                          1.43 kB │ gzip:   0.90 kB
@@ -589,7 +589,7 @@ dist/assets/QuantityControl-DImmsjNT.js                         2.00 kB │ gzip
 dist/assets/promo-bar-BSqW1F4a.js                               2.01 kB │ gzip:   0.80 kB
 dist/assets/CartButton-DhSjPcO2.js                              2.01 kB │ gzip:   0.94 kB
 dist/assets/price-estimate.demos-384YiTn9.js                    2.01 kB │ gzip:   0.89 kB
-dist/assets/PagesOverview-CZ07PZbr.js                           2.02 kB │ gzip:   1.04 kB
+dist/assets/PagesOverview-kF5rkTlL.js                           2.02 kB │ gzip:   1.04 kB
 dist/assets/AddToCartBar-CbkkWqu3.js                            2.03 kB │ gzip:   0.98 kB
 dist/assets/ProductInfoList-C5l1z6ZO.js                         2.04 kB │ gzip:   0.82 kB
 dist/assets/product-waterfall.demos-BhUJ_791.js                 2.06 kB │ gzip:   0.96 kB
@@ -628,7 +628,7 @@ dist/assets/MindBelt-DG-ITq0x.js                                2.61 kB │ gzip
 dist/assets/faq.demos-CaEyKARZ.js                               2.64 kB │ gzip:   1.16 kB
 dist/assets/rules-CRUndKA-.js                                   2.64 kB │ gzip:   1.66 kB
 dist/assets/rules-N0hl7i5L.js                                   2.65 kB │ gzip:   1.61 kB
-dist/assets/GuidePage-CCxTjOY8.js                               2.66 kB │ gzip:   1.33 kB
+dist/assets/GuidePage-CinjnYI6.js                               2.66 kB │ gzip:   1.33 kB
 dist/assets/coupon-card.contract-DIbSxrow.js                    2.68 kB │ gzip:   1.18 kB
 dist/assets/product-card.demos-B1X7cGOl.js                      2.71 kB │ gzip:   1.12 kB
 dist/assets/rules-COTcytiN.js                                   2.73 kB │ gzip:   1.80 kB
@@ -722,7 +722,7 @@ dist/assets/toast.demos-DyMfqKkU.js                             5.92 kB │ gzip
 dist/assets/rules-CpNyMcM1.js                                   5.94 kB │ gzip:   3.07 kB
 dist/assets/tokens-CdochQNO.js                                  6.02 kB │ gzip:   2.12 kB
 dist/assets/rules-BgLYs882.js                                   6.07 kB │ gzip:   2.99 kB
-dist/assets/CoveragePage-DUBdCqJ_.js                            6.14 kB │ gzip:   1.69 kB
+dist/assets/CoveragePage-Dnp2b16g.js                            6.14 kB │ gzip:   1.69 kB
 dist/assets/category-view.demos-BmZmIM1S.js                     6.16 kB │ gzip:   2.58 kB
 dist/assets/rules-BPwQS2Bb.js                                   6.16 kB │ gzip:   3.32 kB
 dist/assets/dialog.demos-l68okR4J.js                            6.17 kB │ gzip:   2.56 kB
@@ -783,32 +783,32 @@ dist/assets/quality-traceability.demos-IQnjiJum.js             14.42 kB │ gzip
 dist/assets/rules-CpfBOcOc.js                                  14.49 kB │ gzip:   7.35 kB
 dist/assets/rules-Z5RttakB.js                                  15.05 kB │ gzip:   7.44 kB
 dist/assets/rules-Dtk0czfv.js                                  16.35 kB │ gzip:   7.97 kB
-dist/assets/dark-mode-Dtp75CUp.js                              17.08 kB │ gzip:   5.86 kB
 dist/assets/content-BuSEQyir.js                                17.47 kB │ gzip:   4.64 kB
 dist/assets/profile-header.demos-BzF6HOe_.js                   17.53 kB │ gzip:   5.58 kB
 dist/assets/rules-CQX2UFiG.js                                  17.63 kB │ gzip:   8.56 kB
+dist/assets/dark-mode-DJ5_0V5A.js                              18.23 kB │ gzip:   6.21 kB
 dist/assets/image-viewer.demos-CZmZ6yct.js                     18.77 kB │ gzip:   6.86 kB
 dist/assets/_virtual_ddmc-block-usage-aI_tMT8N.js              20.89 kB │ gzip:   3.25 kB
-dist/assets/main-B_RJOZOZ.js                                   23.74 kB │ gzip:   8.55 kB
+dist/assets/main-DPTvl3U6.js                                   23.74 kB │ gzip:   8.55 kB
 dist/assets/use-gesture-react.esm-CSF1QFPQ.js                  25.84 kB │ gzip:   8.35 kB
 dist/assets/ProductCard-DtTl8y53.js                            26.01 kB │ gzip:   6.13 kB
-dist/assets/ComponentsOverview-B8nG3DQy.js                     26.22 kB │ gzip:   5.63 kB
+dist/assets/ComponentsOverview-BpFOTkL4.js                     26.22 kB │ gzip:   5.63 kB
 dist/assets/TabBar-D8YMqWCf.js                                 28.34 kB │ gzip:   7.53 kB
 dist/assets/schemas-2U71G_z2.js                                29.79 kB │ gzip:   8.43 kB
 dist/assets/figma-writeback-BCVw10j0.js                        32.10 kB │ gzip:  10.46 kB
 dist/assets/react-spring-web.esm-D7SQFlRF.js                   43.14 kB │ gzip:  17.19 kB
 dist/assets/message-CKNRyQdA.js                                66.95 kB │ gzip:  20.45 kB
 dist/assets/docs-B3xyRlps.js                                   77.43 kB │ gzip:  27.40 kB
-dist/assets/preview-Q7tzGfcT.js                                81.49 kB │ gzip:  31.38 kB
-dist/assets/SearchDialog-DgqYcMZo.js                           89.21 kB │ gzip:  19.60 kB
+dist/assets/preview-BZYm0IRg.js                                81.74 kB │ gzip:  31.48 kB
+dist/assets/SearchDialog-oYgdWpOA.js                           89.21 kB │ gzip:  19.60 kB
 dist/assets/Icon-Bzv2vELT.js                                   95.42 kB │ gzip:  22.58 kB
 dist/assets/dist-Qo714_u5.js                                  112.82 kB │ gzip:  24.39 kB
-dist/assets/ComponentPage-CHimtvrq.js                         140.91 kB │ gzip:  33.07 kB
+dist/assets/ComponentPage-Buv1sP_e.js                         140.91 kB │ gzip:  33.07 kB
 dist/assets/manifest-BEcSoYR-.js                              155.42 kB │ gzip:  18.06 kB
 dist/assets/client-BbvO2QZF.js                                206.78 kB │ gzip:  64.76 kB
 dist/assets/coverage-DlDB6jEB.js                              267.60 kB │ gzip:  29.94 kB
 dist/assets/HighlightedCode-BeGTTHGp.js                       386.10 kB │ gzip:  77.65 kB
-dist/assets/TokensPage-D7U64Dh4.js                            483.52 kB │ gzip:  98.24 kB
+dist/assets/TokensPage-BcvwxmEz.js                            483.52 kB │ gzip:  98.23 kB
 dist/assets/all-svgs-lazy-CIUpX8gg.js                         613.36 kB │ gzip: 150.93 kB
 
 [plugin builtin:vite-reporter] 
@@ -816,6 +816,6 @@ dist/assets/all-svgs-lazy-CIUpX8gg.js                         613.36 kB │ gzip
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 1.93s
-# 结束：2026-10-13 15:35:50 CST
+✓ built in 2.01s
+# 结束：2026-10-13 16:17:26 CST
 exit=0

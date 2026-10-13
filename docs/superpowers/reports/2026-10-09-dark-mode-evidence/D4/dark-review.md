@@ -1,5 +1,7 @@
 # 组件暗黑模式 D4：逐个组件的暗色截图核对
 
+> 2026-10-13 补注（组件暗黑模式整体评审 Minor 6）：文中标「未经 API 核对」的节点号，已提交的证据里没有它们的 API 读数，没有登记进已核对节点清单 `tools/structure/test/fixtures/figma-verified-nodes.json`；引用它们的说法以标注原文与截图为准。
+
 - 范围：ui、biz、blocks 与骨架的每个示例在 `data-theme="dark"` 下的截图基准，共 **286 张**（与浅色基准一一对应，名字在浅色名后加 `-dark`，与浅色基准放在同一个
   `__screenshots__/<测试文件>/` 目录里）。浅色 286 张一张没变（见 README §7）。
 - 看法：每张暗色截图都与它的浅色截图并排看过（联系表 `screenshots/`，第一轮整套看、修完再整套生成后看有变化的），找「浅色残留块」「看不清的字或图标」「白底假设」；
@@ -38,7 +40,7 @@
 
 | 组件 | 暗色截图（张数，目录） | 与夜间稿 | 偏差与处理 |
 |---|---|---|---|
-| Badge 徽标 | 8 张：badge-bordered-dark、badge-count-large-dark、badge-count-overflow-dark、badge-count-small-dark、badge-dot-large-dark、badge-dot-small-dark、badge-text-large-dark、badge-text-small-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 红底白字彩色不变；带描边的白描边与订单页夜间稿走查标注「角标：填充色为FF3133 描边色为FFFFFF」（5834:21157）一致。 |
+| Badge 徽标 | 8 张：badge-bordered-dark、badge-count-large-dark、badge-count-overflow-dark、badge-count-small-dark、badge-dot-large-dark、badge-dot-small-dark、badge-text-large-dark、badge-text-small-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 红底白字彩色不变；带描边的白描边与订单页夜间稿走查标注「角标：填充色为FF3133 描边色为FFFFFF」（5834:21157（未经 API 核对））一致。 |
 | Button 按钮 | 11 张：button-default-dark、button-disabled-dark、button-icon-only-dark、button-primary-large-dark、button-primary-medium-dark、button-primary-small-dark、button-primary-xlarge-dark、button-primary-xlarge-fullwidth-dark、button-secondary-large-dark、button-secondary-medium-dark、button-with-icons-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 主按钮绿色渐变、次按钮绿描边绿字夜间不变（规则「按钮填充色不变」，购物车夜间帧去结算按钮 505:29216 同理）；禁用底 #1F723C（对照表 #B3E9C6 → #1F723C）。dark-review 测试 2 条。 |
 | CartButton 加购按钮 | 7 张：cart-button-badge-overflow-dark、cart-button-default-dark、cart-button-default-medium-dark、cart-button-default-small-dark、cart-button-disabled-dark、cart-button-out-of-stock-dark、cart-button-with-badge-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 有偏差，待确认 | 加购绿底不变（夜间商卡 7256:27768）。禁用态的浅灰圆 #CCCCCC 是 D2 按用途保持原值（darkSpecOverride #CCCCCC → #515151，治理项已列）；缺货态灰描边图标在 #1F1F1F 上偏暗但看得见。 |
 | Cell 单元格 | 6 张：cell-avatar-dark、cell-button-dark、cell-default-dark、cell-select-button-dark、cell-switch-dark、cell-with-trailing-info-dark（`packages/ui/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 卡片底 #1F1F1F、分割线 #2D2D2D（规则）、主次文字 #F9F9F9/#999999。夜间稿「通用设置」2315:25779 的系统设置列表是 #2D2D2D 底，属于系统设置页样式，不对应。 |
@@ -85,7 +87,7 @@
 | IconGrid 金刚位 | 2 张：icon-grid-default-dark、icon-grid-with-indicator-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 卡片底与页面底按 D2；图标是内容图片，不压暗。示例衬底原来写死 #F5F5F5，夜间外面一圈浅色（评审 I2，第一轮漏看）；评审修复轮改取页面底，浅色像素不变。 |
 | IngredientBadge 配料徽章 | 2 张：ingredient-badge-clean-dark、ingredient-badge-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色徽章不变。 |
 | MemberBadge 会员徽章 | 3 张：member-badge-default-dark、member-badge-one-year-dark、member-badge-three-years-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 彩色徽章不变。 |
-| MindBelt 心智腰封 | 1 张：mind-belt-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 通栏绿色渐变不变（商详夜间稿 2835:7906，D3）。 |
+| MindBelt 心智腰封 | 1 张：mind-belt-default-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 通栏绿色渐变不变（商详夜间稿 2835:7906（未经 API 核对），D3）。 |
 | ModuleTitle 模块标题 | 1 张：module-title-today-frenzy-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 第一轮不一致，已修 | 第一轮「今日疯抢」字形切图 #1A1A1A 看不见。修：四个字形换成 color.text.primary 的单色图层（对照表 #1A1A1A → #F9F9F9；首页夜间帧 1119:29568 的今日疯抢模块还是白天配色、没有改，不照它取），火焰切图不变。dark-review 测试 1 条。 |
 | Price 价格 | 3 张：price-default-dark、price-integer-dark、price-with-extra-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 红色价格不变，单位 #999999。 |
 | ProductCard 商卡 | 7 张：product-card-default-dark、product-card-double-col-dark、product-card-new-user-dark、product-card-out-of-stock-dark、product-card-single-col-dark、product-card-swimlane-dark、product-card-three-col-dark（`packages/biz/test/browser/__screenshots__/components.test.tsx/`） | 一致 | 与「我的-收藏」夜间商卡 7256:27749（白天 7256:27710）一致：卡底 #1F1F1F、标题 #F9F9F9、利益点 #999999、价格 #FF3133、加购绿；商品图白底不压暗（「商品图片蒙层」夜间 0%）；榜单横幅底 #FFC745 10% 两种模式相同（首页标注 3128:27878）。单位「/份」夜间稿是 #B2B2B2，本组件白天就取 #808080（辅助文字），夜间 #999999，属于白天就有的差别。展开箭头切图 #AAAAAA 夜间约 7.1:1，保持原样（治理项已列）。dark-review 测试 2 条。 |
@@ -104,7 +106,7 @@
 | CartSettleBar 结算栏 | 3 张：cart-settle-bar-computed-dark、cart-settle-bar-default-dark、cart-settle-bar-empty-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 与 505:29190 一致：栏底 #1F1F1F、「全选」#F9F9F9、未选中描边 #999999（510:29814）、去结算红色渐变不变（505:29216）。dark-review 测试 1 条。 |
 | CategoryHeader 分类页头部 | 1 张：category-header-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 有偏差，待确认 | 搜索图标第一轮看不见（继承色），已修；渐变压暗 60%，分类页夜间稿 514:43092 是 80%（D3 已记，待确认）。 |
 | CategoryView 分类主视图 | 1 张：category-view-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 左栏、商品列表按 D2（514:43114）。 |
-| CheckoutAddressDelivery 收货地址 | 1 张：checkout-address-delivery-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 第一轮页签中间的连接切图是白块。修：换成 color.bg.card 的单色图层（提单页夜间帧 6105:5797 是 #1F1F1F），右箭头切图 #808080 换成辅助图标色（夜间 #999999）。与 6105:5790/5791/5792 一致（卡片 #1F1F1F、页签条 #0C0C0C、选中页签 #1F1F1F）；「送货上门」夜间稿 6105:5793 是 #FFFFFF，这里按对照表取 #F9F9F9。dark-review 测试 2 条。 |
+| CheckoutAddressDelivery 收货地址 | 1 张：checkout-address-delivery-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 第一轮页签中间的连接切图是白块。修：换成 color.bg.card 的单色图层（提单页夜间帧 6105:5797 是 #1F1F1F），右箭头切图 #808080 换成辅助图标色（夜间 #999999）。与 6105:5790/5791/5792 一致（卡片 #1F1F1F、页签条 #0C0C0C、选中页签 #1F1F1F）；「送货上门」夜间稿 6105:5793（未经 API 核对） 是 #FFFFFF，这里按对照表取 #F9F9F9。dark-review 测试 2 条。 |
 | CheckoutMemberCard 绿卡开通卡片 | 1 张：checkout-member-card-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 按 D2（绿描边与浅字）。 |
 | CheckoutPayBar 支付栏 | 1 张：checkout-pay-bar-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 一致 | 栏底 #1F1F1F、红色按钮不变。 |
 | CheckoutPriceDetail 价格明细 | 1 张：checkout-price-detail-default-dark（`packages/blocks/test/browser/__screenshots__/blocks.test.tsx/`） | 第一轮不一致，已修 | 右箭头切图换成辅助图标色（#999999）；与 6105:5870 一致（卡片 #1F1F1F、行标题 #F9F9F9、立减红字）。dark-review 测试 1 条。 |
@@ -152,7 +154,7 @@ D2、D3 用的是夜间帧里的图层取值；D4 又在各业务页的夜间稿
 
 | 标注 | 节点 | 现在 |
 |---|---|---|
-| 「全局分割线均替换为5号色（即515151）」 | 选择收货地址 6887:1440、订单页 5862:21682（另有 5834:21145、5834:23918 等同义标注） | 按对照表页的规则「所有分割线在暗黑模式下都替换为6号色」取 `#2D2D2D`（D2 已提「#2D2D2D 还是 #515151」） |
+| 「全局分割线均替换为5号色（即515151）」 | 选择收货地址 6887:1440、订单页 5862:21682（另有 5834:21145（未经 API 核对）、5834:23918（未经 API 核对） 等同义标注） | 按对照表页的规则「所有分割线在暗黑模式下都替换为6号色」取 `#2D2D2D`（D2 已提「#2D2D2D 还是 #515151」） |
 | 「次要按钮描边都改为5号色（即515151）」 | 订单页 5834:21113 | 按 D2 |
 | 「此类提示条的底色为5号色（即515151）」 | 订单页 5834:21153 | 深色通知条按 D2 暂保留 |
 | 「所有背景色为#f5f5f5的弹窗，暗黑模式下背景色替换为6号色」；「弹窗背景色应为6号色」「弹窗背景色应为1F1F1F」 | 购物车 2310:69916；订单页 5834:23108、5834:21941 | 弹窗、半屏面板底取卡片底 `#1F1F1F`（白天是白底，不是 `#F5F5F5`） |
@@ -161,8 +163,8 @@ D2、D3 用的是夜间帧里的图层取值；D4 又在各业务页的夜间稿
 | 「猜你喜欢标题的横线太亮，应该515151」（商详走查说明第 5 条） | 3737:6444 | 分隔标题的横线按规则 `#2D2D2D` |
 
 与现在一致、作为佐证的标注：「榜单背景色改为：#FFC745 10%（不区分白天、暗夜模式）」（首页 3128:27878，商卡榜单横幅底两种模式相同）、
-「主色btn 内文字不做 反色」（疯抢 3864:33186）、「浅色模式下的纯白卡片底色，在暗黑模式下都需改为 1F1F1F」（订单页 5834:18325）、「箭头icon色值应为F9F9F9」（订单页 5862:42025）、
-「当头部配置氛围图时，顶部区域屏蔽暗黑模式」（分类页 2308:60006，D3 已记，组件没有这个参数）。
+「主色btn 内文字不做 反色」（疯抢 3864:33186（未经 API 核对））、「浅色模式下的纯白卡片底色，在暗黑模式下都需改为 1F1F1F」（订单页 5834:18325（未经 API 核对））、「箭头icon色值应为F9F9F9」（订单页 5862:42025（未经 API 核对））、
+「当头部配置氛围图时，顶部区域屏蔽暗黑模式」（分类页 2308:60006（未经 API 核对），D3 已记，组件没有这个参数）。
 
 ## 保持原样的切图（没有夜间稿，进 tokens.darkDerived；评审修复轮后共 7 张）
 
