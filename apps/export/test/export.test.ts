@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { customPropertyDeclarations } from '../scripts/css-variables.js'
 import { buildPage, noticesFileName, type PageBuildResult } from '../scripts/export.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -60,6 +61,26 @@ function expectExportNotices(result: PageBuildResult, pageId: string): void {
     expect(names.has(name), `${name} 只在构建时用，没有进 ${pageId}.html`).toBe(false)
   }
   expect(text).toContain(`${sections.length} package`)
+}
+
+/**
+ * 只内联用到的 CSS 变量（组件暗黑模式 D5，主会话补充说明 D5-notes.md 裁定 3）：buildPage 把产物里没用到的自定义属性声明删掉了（scripts/css-variables.ts）。
+ * 在真实产物上核对：确实删掉了一些；删完没有新增悬空引用（var(--x) 引用了却没有声明的，只能是删之前就悬空的）；JS 里出现的变量（vars 映射、读写行内样式）
+ * 只要原来声明过就还声明着；删掉的名字不再有声明。
+ */
+function expectPrunedVariables(result: PageBuildResult): void {
+  const html = readFileSync(result.file, 'utf8')
+  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
+  const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n')
+  const declared = new Set(customPropertyDeclarations(css).map((d) => d.name))
+  const referenced = new Set([...css.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]!))
+  const { removed, removedBytes, declaredBefore, danglingBefore } = result.cssVariables
+  expect(removed.length, '删掉了没用到的变量声明').toBeGreaterThan(0)
+  expect(removedBytes, '删掉的字节数').toBeGreaterThan(0)
+  expect([...referenced].filter((name) => !declared.has(name) && !danglingBefore.includes(name)), '删完没有新增悬空引用').toEqual([])
+  const inJs = new Set(js.match(/--[\w-]+/g) ?? [])
+  expect([...inJs].filter((name) => declaredBefore.includes(name) && !declared.has(name)), 'JS 里出现的变量都还声明着').toEqual([])
+  expect(removed.filter((name) => declared.has(name)), '删掉的名字不再有声明').toEqual([])
 }
 
 async function countMissingIcons(page: Page): Promise<number> {
@@ -164,6 +185,85 @@ describe('导出 product-detail（单文件 HTML）', () => {
       expect(await memberCoupons.isVisible()).toBe(true)
     } finally {
       await page.close()
+    }
+  })
+
+  it('只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）', () => {
+    expectPrunedVariables(result)
+  })
+
+  // 组件暗黑模式 D5（计划 D5「查看器加一个深浅色切换（写 data-theme），默认跟随系统」；主会话补充说明 D5-notes.md 裁定 3）：
+  // 工具条「主题」三态——跟随系统（<html> 不写 data-theme，tokens.css 的跟随系统块与组件的显示开关按系统）、浅色、深色（写 <html data-theme>）。
+  it('深浅色：「主题」默认是跟随系统，<html> 不写 data-theme——系统浅色时页面底 #F5F5F5、蒙层不显示；系统深色时页面底 #0C0C0C、蒙层显示，工具条与查看器的底也变深', async () => {
+    const cases = [
+      { colorScheme: 'light', pageBg: 'rgb(245, 245, 245)', dim: 'none', toolbar: 'rgb(255, 255, 255)' },
+      { colorScheme: 'dark', pageBg: 'rgb(12, 12, 12)', dim: 'block', toolbar: 'rgb(31, 31, 31)' },
+    ] as const
+    for (const { colorScheme, pageBg, dim, toolbar } of cases) {
+      const context = await browser.newContext({ colorScheme })
+      const page = await context.newPage()
+      try {
+        await page.goto(fileUrl)
+        const device = page.locator('[data-ddmc-device]').first()
+        await device.waitFor({ state: 'visible' })
+        expect(await page.getByLabel('主题').inputValue(), `系统${colorScheme}：默认跟随系统`).toBe('system')
+        expect(await page.evaluate(() => document.documentElement.hasAttribute('data-theme')), '跟随系统时不写 data-theme').toBe(false)
+        expect(await device.locator('[data-ddmc-template]').first().evaluate((el) => getComputedStyle(el).backgroundColor), `系统${colorScheme}：页面底`).toBe(pageBg)
+        await expect.poll(() => device.locator('[data-part="night-dim"]').evaluate((el) => getComputedStyle(el).display)).toBe(dim)
+        expect(await page.locator('[data-viewer-toolbar]').evaluate((el) => getComputedStyle(el).backgroundColor), `系统${colorScheme}：工具条底`).toBe(toolbar)
+        expect(await page.locator('[data-viewer-root]').evaluate((el) => getComputedStyle(el).backgroundColor), `系统${colorScheme}：查看器的底`).toBe(pageBg)
+      } finally {
+        await context.close()
+      }
+    }
+  })
+
+  it('深浅色：选「浅色」写 data-theme="light"（系统深色也压得住）；选「深色」写 dark；选回「跟随系统」去掉 data-theme', async () => {
+    const context = await browser.newContext({ colorScheme: 'dark' })
+    const page = await context.newPage()
+    try {
+      await page.goto(fileUrl)
+      const device = page.locator('[data-ddmc-device]').first()
+      await device.waitFor({ state: 'visible' })
+      const theme = () => page.evaluate(() => document.documentElement.getAttribute('data-theme'))
+      const pageBg = () => device.locator('[data-ddmc-template]').first().evaluate((el) => getComputedStyle(el).backgroundColor)
+      const dim = () => device.locator('[data-part="night-dim"]').evaluate((el) => getComputedStyle(el).display)
+      await page.getByLabel('主题').selectOption('light')
+      await expect.poll(theme).toBe('light')
+      expect(await pageBg(), '系统深色，显式浅色压得住').toBe('rgb(245, 245, 245)')
+      await expect.poll(dim).toBe('none')
+      await page.getByLabel('主题').selectOption('dark')
+      await expect.poll(theme).toBe('dark')
+      expect(await pageBg()).toBe('rgb(12, 12, 12)')
+      await expect.poll(dim).toBe('block')
+      await page.getByLabel('主题').selectOption('system')
+      await expect.poll(theme).toBeNull()
+      expect(await pageBg(), '回到跟随系统（系统深色）').toBe('rgb(12, 12, 12)')
+    } finally {
+      await context.close()
+    }
+  })
+
+  // 只在蒙层显示时加：加在浅色上实测会改变提单页「立即支付」按钮一带的抗锯齿，浅色外观要逐像素不变（D5 报告）
+  it('暗黑模式下设备容器自成层叠上下文（isolation: isolate，D3 评审 Minor 6），整屏蒙层的层级关在手机框里；浅色下不加（浅色渲染不变）', async () => {
+    const cases = [
+      { colorScheme: 'light', choice: 'system', isolation: 'auto' },
+      { colorScheme: 'dark', choice: 'system', isolation: 'isolate' },
+      { colorScheme: 'dark', choice: 'light', isolation: 'auto' },
+      { colorScheme: 'light', choice: 'dark', isolation: 'isolate' },
+    ] as const
+    for (const { colorScheme, choice, isolation } of cases) {
+      const context = await browser.newContext({ colorScheme })
+      const page = await context.newPage()
+      try {
+        await page.goto(fileUrl)
+        const device = page.locator('[data-ddmc-device]').first()
+        await device.waitFor({ state: 'visible' })
+        await page.getByLabel('主题').selectOption(choice)
+        await expect.poll(() => device.evaluate((el) => getComputedStyle(el).isolation), `系统${colorScheme}、主题 ${choice}`).toBe(isolation)
+      } finally {
+        await context.close()
+      }
     }
   })
 
@@ -308,6 +408,10 @@ describe('导出 home（单文件 HTML）', () => {
     expectExportNotices(result, 'home')
   })
 
+  it('只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）', () => {
+    expectPrunedVariables(result)
+  })
+
   it('打印了本页图标子集的数量，且远小于全量 199 个', () => {
     expect(result.iconCount).toBeGreaterThan(0)
     expect(result.iconCount).toBeLessThan(60)
@@ -379,6 +483,10 @@ describe.each([
   it('产物是单个文件且小于 2.2 MB 预算（D-5）', () => {
     expect(fileSize).toBeGreaterThan(0)
     expect(fileSize).toBeLessThan(MAX_BYTES)
+  })
+
+  it('只内联用到的 CSS 变量：删掉了没用到的声明，没有新增悬空引用，JS 里出现的变量都还在（组件暗黑模式 D5）', () => {
+    expectPrunedVariables(result)
   })
 
   it(`能找到核心楼层 [data-ddmc-block="${block}"]`, async () => {

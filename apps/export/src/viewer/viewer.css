@@ -20,3 +20,31 @@
 [data-viewer-screen='375'] {
   --layout-screen-width: var(--viewer-screen-width-375);
 }
+
+/* 主题（组件暗黑模式 D5）：查看器写 <html data-theme>（浅色、深色），跟随系统时不写。color-scheme 跟着，工具条里的下拉框、滚动条这些浏览器自带的控件
+   与页面一致；跟随系统时是 light dark，按系统 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root:not([data-theme]) {
+  color-scheme: light dark;
+}
+
+/* 手机框（DeviceProvider 的设备容器）在暗黑模式下自成层叠上下文（组件暗黑模式 D3 评审 Minor 6）：整屏夜间蒙层的层级（z.night-dim）关在手机框里，
+   不压到手机框外面的工具条等。只在蒙层显示时（深色、跟随系统且系统深色）加：浅色下没有蒙层，用不着；而且实测加在浅色上会改变渲染——提单页「立即支付」
+   按钮一带的抗锯齿变了（浅色截图 5,942 个通道值不同），浅色外观要逐像素不变。选择器与蒙层的显示开关（@ddmc-ds/ui 的 dark-only.css）同一套：
+   查看器只在 <html> 上写 data-theme */
+:root[data-theme='dark'] [data-ddmc-device] {
+  isolation: isolate;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-ddmc-device] {
+    isolation: isolate;
+  }
+}

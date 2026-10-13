@@ -150,13 +150,15 @@ describe('页面预览跟随站点深浅色', () => {
     expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor).toBe('rgb(31, 31, 31)')
   })
 
-  it('浅色：页面底 #F5F5F5、蒙层不显示', async () => {
+  it('浅色：页面底 #F5F5F5、蒙层不显示、设备容器不另建层叠上下文', async () => {
     const screen = await renderAt('/pages/cart')
     await choose(screen, '浅色')
     const { doc } = await loadedPreview(screen, '页面预览')
     expect(doc.documentElement.dataset.theme).toBe('light')
     expect(getComputedStyle(doc.querySelector('[data-ddmc-template]')!).backgroundColor).toBe('rgb(245, 245, 245)')
     await expect.poll(() => doc.querySelector('[data-part="night-dim"]') && getComputedStyle(doc.querySelector('[data-part="night-dim"]')!).display, LAZY_WAIT).toBe('none')
+    // 浅色下没有蒙层，设备容器不另建层叠上下文（加了会改变浅色渲染，见 styles/theme.css）
+    expect(getComputedStyle(doc.querySelector('[data-ddmc-device]')!).isolation).toBe('auto')
   })
 
   it('页面总览的缩略图框：预览没挂载时露出的画布跟着主题（浅色白、深色 #1F1F1F）', async () => {

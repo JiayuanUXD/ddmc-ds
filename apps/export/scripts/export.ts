@@ -14,6 +14,7 @@ import react from '@vitejs/plugin-react'
 import { build } from 'vite'
 import type { Logger } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import { pruneHtmlCustomProperties, type CssVariableReport } from './css-variables.js'
 import { collectPageIconNames, iconSubsetPlugin } from './icon-subset.js'
 import { imageCompressPlugin } from './images.js'
 import { ddmcPagePlugin, planPage } from './page-plugin.js'
@@ -89,6 +90,8 @@ export interface PageBuildResult {
    * "externalized for browser compatibility"（fix round 1 #1）；同时也会照常打到标准输出，
    * 不会让原有的构建可见性变差 */
   buildLogs: string[]
+  /** 只内联用到的 CSS 变量（组件暗黑模式 D5，见 css-variables.ts）：原来声明过的、原来就悬空的、删掉的名字与字节数 */
+  cssVariables: CssVariableReport
 }
 
 /** 把 vite build 的每一条日志既收集起来（供断言）又照常打印（保留 CLI 下的可见性） */
@@ -146,7 +149,8 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
       ],
       build: { outDir: tmpDir, emptyOutDir: true },
     })
-    const html = readFileSync(join(tmpDir, 'index.html'), 'utf8')
+    // 组件暗黑模式 D5：删掉产物里没用到的 CSS 变量声明（css-variables.ts），再做离线检查、写盘、算体积
+    const { html, report: cssVariables } = pruneHtmlCustomProperties(readFileSync(join(tmpDir, 'index.html'), 'utf8'))
     assertNoRemoteAssets(html, pageId)
     const builtNotices = join(tmpDir, NOTICES_FILE_NAME)
     if (!existsSync(builtNotices)) throw new Error(`页面「${pageId}」的构建产物里没有第三方许可声明（${NOTICES_FILE_NAME}）`)
@@ -155,7 +159,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
     writeFileSync(file, html)
     const noticesFile = join(outDir, noticesFileName(pageId))
     writeFileSync(noticesFile, readFileSync(builtNotices, 'utf8'))
-    return { id: pageId, title: plan.config.title, file, noticesFile, breakdown: analyzeHtml(html), iconCount: iconNames.length, buildLogs: logs }
+    return { id: pageId, title: plan.config.title, file, noticesFile, breakdown: analyzeHtml(html), iconCount: iconNames.length, buildLogs: logs, cssVariables }
   } finally {
     rmSync(tmpDir, { recursive: true, force: true })
   }
@@ -250,7 +254,7 @@ export async function main(argv: string[]): Promise<number> {
     console.log(
       `     JS ${formatKb(r.breakdown.jsBytes)} · CSS ${formatKb(r.breakdown.cssBytes)} · ` +
         `图片 ${formatKb(r.breakdown.imageBytes)}（${r.breakdown.imageCount} 张）· 其它 ${formatKb(r.breakdown.otherBytes)} · ` +
-        `图标 ${r.iconCount} 个`,
+        `图标 ${r.iconCount} 个 · 删掉没用到的 CSS 变量声明 ${r.cssVariables.removed.length} 个（${r.cssVariables.removedBytes} 字节）`,
     )
   }
   console.log(failed ? '\n❌ 导出未通过体积预算' : `\n✅ 导出完成：${OUT_DIR}`)

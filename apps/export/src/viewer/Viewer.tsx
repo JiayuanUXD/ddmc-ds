@@ -1,4 +1,7 @@
-// 单文件导出的查看器：顶部工具条（状态下拉、屏宽切换、楼层轮廓开关）+ 手机框里的 PageView。
+// 单文件导出的查看器：顶部工具条（状态下拉、主题下拉、屏宽切换、楼层轮廓开关）+ 手机框里的 PageView。
+// 主题（组件暗黑模式 D5，计划 D5「查看器加一个深浅色切换（写 data-theme），默认跟随系统」）：跟随系统 / 浅色 / 深色，写在 <html> 上——
+// 跟随系统时不写，tokens.css 的跟随系统块与组件的显示开关（蒙层、单色图层）按系统；浅色、深色写 data-theme，查看器自己的底与工具条也跟着变。
+// 不记住选择（单个 HTML 文件，打开就是跟随系统）。
 // 屏宽默认跟随参考机型 layout.screen.width（设计负责人 2026-09-30 决定 D-7 起为 390，按钮文字取自设计变量）；另留一个「375」
 // （viewer.screen-width-375）作对照屏宽。
 // 页面本身的数据（config/registry/mocks/assets）来自构建时生成的虚拟模块，查看器只负责交互态。
@@ -21,6 +24,14 @@ function screenWidthLabel(cssVar: string): string {
 
 const content = { mocks, assetUrl: (path: string) => assets[path] }
 
+/** 主题：'system' 不写 data-theme（跟随系统） */
+type ThemeChoice = 'system' | 'light' | 'dark'
+const THEME_OPTIONS: { value: ThemeChoice; label: string }[] = [
+  { value: 'system', label: '跟随系统' },
+  { value: 'light', label: '浅色' },
+  { value: 'dark', label: '深色' },
+]
+
 /** `#state=<名>`：hash 只有这一种用途，直接整体当作 `state=` 的值读（需要时再 decode） */
 function readStateFromHash(): string | undefined {
   const raw = window.location.hash.replace(/^#/, '')
@@ -42,6 +53,13 @@ export function Viewer() {
     { value: 'device', label: screenWidthLabel('--layout-screen-width') },
   ])
   const [showOutline, setShowOutline] = useState(false)
+  const [theme, setTheme] = useState<ThemeChoice>('system')
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'system') delete root.dataset.theme
+    else root.dataset.theme = theme
+  }, [theme])
 
   useEffect(() => {
     const onHashChange = () => setStateName(readStateFromHash())
@@ -57,8 +75,8 @@ export function Viewer() {
   const stateEntries = Object.entries(config.states ?? {})
 
   return (
-    <div className="flex min-h-screen flex-col items-center gap-16 bg-page py-16">
-      <div className="flex w-full flex-wrap items-center justify-center gap-24 bg-card px-16" style={{ height: vars.viewer.toolbarHeight }}>
+    <div data-viewer-root className="flex min-h-screen flex-col items-center gap-16 bg-page py-16">
+      <div data-viewer-toolbar className="flex w-full flex-wrap items-center justify-center gap-24 bg-card px-16" style={{ height: vars.viewer.toolbarHeight }}>
         <label className="flex items-center gap-6 type-standard-12 text-secondary">
           状态
           <select
@@ -70,6 +88,21 @@ export function Viewer() {
             {stateEntries.map(([name, state]) => (
               <option key={name} value={name}>
                 {state.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="flex items-center gap-6 type-standard-12 text-secondary">
+          主题
+          <select
+            className="rounded-8 border border-default bg-card px-9 py-4 type-standard-12 text-primary"
+            value={theme}
+            onChange={(e) => setTheme(e.target.value as ThemeChoice)}
+          >
+            {THEME_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
               </option>
             ))}
           </select>
