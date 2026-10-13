@@ -77,33 +77,49 @@
   gap: var(--space-8);
 }
 
-/* 页面缩略图：整页实时预览按卡片宽度缩放，左上角对齐，不可交互 */
+/* 页面缩略图：整页实时预览装在手机外壳里（设计负责人 2026-10-13，@ddmc-ds/ui/device-shell），外壳与页面一起按卡片宽度缩放，不可交互。
+ * 外壳在缩略图框里水平居中，四周留 --space-16（代为决定）；外壳宽（含两侧侧键）缩到框的内容宽，高度跟着缩放后的外壳走，外壳整个在框里、不裁切。
+ * 缩放比由 PagesOverview 量（外壳缩放前的尺寸），量好之前框是兜底高度（docs.overview-thumbnail-height）、裁掉放不下的外壳 */
 .docs-page-thumb {
-  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-16);
   overflow: hidden;
   border-width: var(--size-1);
   border-style: solid;
   border-radius: var(--radius-12);
-  /* 预览舞台（docs.color.preview-stage）：iframe 还没挂载（排队等加载名额）的时候露出来，深色下不再是一整块白色 */
+  /* 预览舞台（docs.color.preview-stage）：外壳外面露出来的就是它，深色下是深色 */
   background-color: var(--docs-color-preview-stage);
 }
 
-/* 缩放到卡片宽度的整页预览：它自己就是设备屏幕（画布跟着主题，docs.color.preview-canvas，组件暗黑模式 D5；原来是始终浅色的 stage），
- * 页面还没画出来的时候露出的画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身）。
- * 边框与圆角由外面这个框给（overflow: hidden 加圆角） */
+/* 按缩放后的外壳宽高占位（行内样式给），外壳的缩放用 transform，不改变布局尺寸 */
+.docs-page-thumb-fit {
+  flex: none;
+}
+
+.docs-page-thumb-shell {
+  width: max-content;
+  transform-origin: top left;
+}
+
+/* 外壳的屏幕里：整屏大小（行内样式给，layout.screen）。页面预览还没挂载（排队等加载名额）的时候露出的是画布（docs.color.preview-canvas），
+ * 两个主题下都与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身） */
+.docs-page-thumb-screen {
+  background-color: var(--docs-color-preview-canvas);
+}
+
+/* 整页预览：就是设备屏幕，画布同上。缩放在外层的外壳上，iframe 自己按整屏尺寸排版 */
 .docs-page-thumb-frame {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
   border: 0;
   background-color: var(--docs-color-preview-canvas);
-  transform-origin: top left;
   pointer-events: none;
 }
 
-/* 页面预览页（/pages/:id）里设备框外面的舞台：与组件页的示例预览区同一套——预览舞台底色（docs.color.preview-stage，深色下是深色）、1px 边框、
- * 圆角与内边距，设备框居中（评审复查，裁决 P35；设计负责人 2026-09-30）。设备框是固定的真机宽度，手机宽度下（紧凑模式，正文两侧各留 16）比正文列
- * 还宽：safe 对齐让它装不下时靠起点，在这一层里横向滚动，不撑宽整页 */
+/* 页面预览页（/pages/:id）里手机外壳外面的舞台：与组件页的示例预览区同一套——预览舞台底色（docs.color.preview-stage，深色下是深色）、1px 边框、
+ * 圆角与内边距，外壳居中（评审复查，裁决 P35；设计负责人 2026-09-30；外壳是设计负责人 2026-10-13 加的）。外壳里是固定真机宽度的设备框，外壳本身不被压窄
+ * （@ddmc-ds/ui 的 device-shell.css：flex: none），手机宽度下（紧凑模式，正文两侧各留 16）比正文列还宽：safe 对齐让它装不下时靠起点，在这一层里横向滚动，
+ * 不撑宽整页。外壳比视口高时整页竖向滚动，不缩放 */
 .docs-page-frame {
   display: flex;
   justify-content: center;
@@ -113,9 +129,4 @@
   border: var(--size-1) solid var(--docs-color-border);
   border-radius: var(--radius-12);
   background-color: var(--docs-color-preview-stage);
-}
-
-/* 设备框在舞台里不被压窄（预览按设备宽度排版） */
-.docs-page-frame > .docs-preview-device {
-  flex-shrink: 0;
 }

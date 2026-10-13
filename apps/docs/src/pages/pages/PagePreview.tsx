@@ -1,8 +1,11 @@
-// 路由 `/pages/:id`：页面预览——手机框（iframe，指向独立预览入口 preview.html）+ 外部状态切换。
+// 路由 `/pages/:id`：页面预览——手机外壳里的预览 iframe（指向独立预览入口 preview.html）+ 外部状态切换。
 // 切换状态会改写 iframe 的地址（`&state=`），预览走一次干净的整体重挂载，与单文件导出查看器的
 // 做法一致。iframe 目标不再是文档站外壳 SPA 内的子路由，见 src/preview/PreviewComponent.tsx
 // 顶部注释说明原因。
+// 手机外壳（设计负责人 2026-10-13，@ddmc-ds/ui/device-shell）：App 页面预览加 iPhone 刘海屏真机外观的外壳，与页面总览卡片、导出查看器同一个；
+// 组件页的示例预览不加。外壳加在屏幕外面，iframe 仍是参考机型的整宽整高。
 import { vars } from '@ddmc-ds/tokens'
+import { DeviceShell } from '@ddmc-ds/ui/device-shell'
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { findPage } from '../../data/content.js'
@@ -46,19 +49,22 @@ export function PagePreview() {
         </select>
       </label>
 
-      {/* 舞台（.docs-page-frame，预览舞台底色，深色下是深色）里放设备框（.docs-preview-device：跟着主题的画布、圆角，与组件页共用，设计负责人 2026-10-09
-          起没有描边）。设备框固定是真机宽度（预览按这个宽度排版，不能缩，来自 layout.screen）：手机宽度下比两侧各留 16 的正文列还宽，舞台自己横向滚动，
-          不撑宽整页（评审复查，裁决 P35；样式见 styles/overview.css）。iframe 用 block：放进设备框后行内的 iframe 下面会多出一截基线空隙。
+      {/* 舞台（.docs-page-frame，预览舞台底色，深色下是深色）里居中放手机外壳（设计负责人 2026-10-13），外壳的屏幕里是设备框（.docs-preview-device：跟着主题的画布，
+          与组件页共用，设计负责人 2026-10-09 起没有描边；它自己的圆角在外壳屏幕的大圆角里面，看不出来）。设备框固定是真机宽度（预览按这个宽度排版，不能缩，
+          来自 layout.screen）：外壳比它再宽一圈，手机宽度下比两侧各留 16 的正文列还宽，舞台自己横向滚动，不撑宽整页（评审复查，裁决 P35；样式见 styles/overview.css）。
+          外壳比视口高时（外壳约 886 高）整页竖向滚动，不缩放，与加外壳之前一样。iframe 用 block：放进设备框后行内的 iframe 下面会多出一截基线空隙。
           iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压窄两个像素，当时的设备宽度 375 只剩 373） */}
       <div className="docs-page-frame">
-        <div className="docs-preview-device" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
-          <iframe
-            title="页面预览"
-            src={src}
-            style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
-            className="block"
-          />
-        </div>
+        <DeviceShell>
+          <div className="docs-preview-device" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+            <iframe
+              title="页面预览"
+              src={src}
+              style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+              className="block"
+            />
+          </div>
+        </DeviceShell>
       </div>
     </div>
   )

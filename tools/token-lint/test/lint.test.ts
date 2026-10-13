@@ -243,6 +243,19 @@ describe('TL_APP：app 级别设计变量只能在 apps/*/src 使用（阶段 2 
     expect(result.violations.map((v) => `${v.file}:${v.rule}`)).toEqual(['packages/ui/src/x.tsx:TL_APP'])
   })
 
+  // 设计负责人 2026-10-13：手机外壳 DeviceShell（App 页面预览的展示层）放在 @ddmc-ds/ui，供文档站与导出查看器共用，它的样式表引用 app 级别的 device-shell.*。
+  // exemptions.json 只放行这一份样式表，同目录别的文件、ui 包其它文件照常报
+  it('手机外壳的样式表 packages/ui/src/device/device-shell.css 可以引用 app 级别变量；同目录别的文件、ui 包其它文件照常报 TL_APP', async () => {
+    const root = repo({
+      'packages/ui/src/device/device-shell.css': '.a { padding: var(--device-shell-bezel-width); }',
+      'packages/ui/src/device/dark-only.css': '.b { padding: var(--device-shell-bezel-width); }',
+      'packages/ui/src/button/button.css': '.c { padding: var(--device-shell-bezel-width); }',
+      'packages/tokens/dist/tokens.json': manifestJson([{ path: 'device-shell.bezel-width', cssVar: '--device-shell-bezel-width', tier: 'app' }]),
+    })
+    const result = await lint(root, cfg)
+    expect(result.violations.map((v) => `${v.file}:${v.rule}`).sort()).toEqual(['packages/ui/src/button/button.css:TL_APP', 'packages/ui/src/device/dark-only.css:TL_APP'])
+  })
+
   it('没有引用 app 级别变量的普通代码不受影响', async () => {
     const root = repo({
       'packages/ui/src/x.tsx': 'export const ok = 1',

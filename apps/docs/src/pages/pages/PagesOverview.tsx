@@ -1,27 +1,41 @@
 // 页面总览（方案 §7.1）：页面默认状态缩小后的实时预览（iframe，进入视口才挂载、不可点内部），下方标题、
-// id、状态数、骨架类型。缩放比 = 卡片宽 / 设备宽，运行时按卡片实际宽度算，不写死数值。
+// id、状态数、骨架类型。整页预览外面是手机外壳（设计负责人 2026-10-13，@ddmc-ds/ui/device-shell，与页面详情、导出查看器同一个），
+// 外壳与页面一起缩放：缩放比 = 缩略图框里放外壳的宽度 / 外壳宽（含两侧侧键），运行时按卡片实际宽度与外壳实际尺寸量，不写死数值。
 // 网格用总览页共用的 .docs-overview-grid（组件总览也用它：列宽下限、列距、行距都在 overview.css 里，随正文宽度减列）。
 // 进入视口附近的缩略图在全站共用的预览队列里排队加载（每张都是完整的预览应用，一起开会撑爆浏览器的请求上限，见 hooks/usePreviewLoadSlot.ts）。
 import { vars } from '@ddmc-ds/tokens'
-import { useLayoutEffect, useState } from 'react'
+import { DeviceShell } from '@ddmc-ds/ui/device-shell'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { allPageNav, TEMPLATE_TYPE_LABELS } from '../../data/pages.js'
 import type { PageNavEntry } from '../../data/pages.js'
 import { useInView } from '../../hooks/useInView.js'
 import { usePreviewLoadSlot } from '../../hooks/usePreviewLoadSlot.js'
 
+/** 外壳缩放前的尺寸（offsetWidth/offsetHeight，不受 transform 影响）与缩放比 */
+interface ShellFit {
+  scale: number
+  width: number
+  height: number
+}
+
 function PageThumb({ id }: { id: string }) {
   const [ref, inView] = useInView<HTMLDivElement>()
-  const [scale, setScale] = useState<number>()
-  // 量到了有效的缩放比才用它：0（元素没有宽度，比如整个被藏起来了）、NaN（读不到设备宽度）都当作还没量到，
-  // 不能让 `scale && …` 把一个 0 渲染成文字
-  const measured = scale !== undefined && scale > 0
+  const shellRef = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState<ShellFit>()
+  // 量到了有效的缩放比才用它：0 或负数（元素没有宽度，比如整个被藏起来了）、NaN 与无穷大（量不到外壳的尺寸）都当作还没量到
+  const measured = fit !== undefined && Number.isFinite(fit.scale) && fit.scale > 0
 
+  // 在绘制之前量好（useLayoutEffect）：缩略图第一次画出来就是最终高度，不先带着兜底高度画一帧再跳
   useLayoutEffect(() => {
     const element = ref.current
-    if (!element) return
-    const screenWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width'))
-    const update = () => setScale(element.clientWidth / screenWidth)
+    const shell = shellRef.current?.firstElementChild
+    if (!element || !(shell instanceof HTMLElement)) return
+    const update = () => {
+      const style = getComputedStyle(element)
+      const available = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      setFit({ scale: available / shell.offsetWidth, width: shell.offsetWidth, height: shell.offsetHeight })
+    }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
@@ -32,23 +46,29 @@ function PageThumb({ id }: { id: string }) {
   // 卸载时归还名额或取消排队
   const { granted, onLoad } = usePreviewLoadSlot(inView && measured)
 
+  // 量好之前用兜底高度（组件总览的缩略图高度），外壳按原尺寸放在里面、被裁掉；量好之后缩略图高度跟着缩放后的外壳走（高度自适应，见 overview.css）。
+  // 缩放用 transform（不改变布局尺寸），外面一层按缩放后的宽高占位
   return (
-    <div
-      ref={ref}
-      className="docs-page-thumb docs-border"
-      style={{ height: measured ? `calc(${vars.layout.screen.height} * ${scale})` : vars.docs.overviewThumbnailHeight }}
-    >
-      {granted && (
-        <iframe
-          title={`页面缩略图：${id}`}
-          src={`/preview.html?${new URLSearchParams({ kind: 'page', id })}`}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="docs-page-thumb-frame"
-          style={{ width: vars.layout.screen.width, height: vars.layout.screen.height, transform: `scale(${scale})` }}
-          onLoad={onLoad}
-        />
-      )}
+    <div ref={ref} className="docs-page-thumb docs-border" style={measured ? undefined : { height: vars.docs.overviewThumbnailHeight }}>
+      <div className="docs-page-thumb-fit" style={measured ? { width: fit.width * fit.scale, height: fit.height * fit.scale } : undefined}>
+        <div ref={shellRef} className="docs-page-thumb-shell" style={measured ? { transform: `scale(${fit.scale})` } : undefined}>
+          <DeviceShell>
+            <div className="docs-page-thumb-screen" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+              {granted && (
+                <iframe
+                  title={`页面缩略图：${id}`}
+                  src={`/preview.html?${new URLSearchParams({ kind: 'page', id })}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="docs-page-thumb-frame"
+                  style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
+                  onLoad={onLoad}
+                />
+              )}
+            </div>
+          </DeviceShell>
+        </div>
+      </div>
     </div>
   )
 }

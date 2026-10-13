@@ -247,16 +247,25 @@ describe('页面总览：缩略图的缩放', () => {
     await page.viewport(DESKTOP.width, DESKTOP.height)
   })
 
-  it('缩略图高度 = 整屏高度 × 卡片宽 / 设备宽，按卡片实际宽度算：窗口宽度变了，跟着重新算', async () => {
+  // 设计负责人 2026-10-13：缩略图里的整页预览外面加了手机外壳（@ddmc-ds/ui/device-shell），外壳与页面一起缩放。这条原来是「缩略图高度 = 整屏高度 × 卡片宽 / 设备宽」
+  // （iframe 铺满边框以内，缩放比 = 缩略图内宽 / 设备宽）；现在缩放的是整个外壳：缩放比 = 缩略图边框、留白以内的宽度 / 外壳宽（含两侧侧键），
+  // 缩略图高度 = 外壳高 × 缩放比 + 上下留白与边框。外壳的宽高用 offsetWidth/offsetHeight 量（缩放前的布局尺寸）
+  it('缩略图高度 = 外壳高度 × 缩放比 + 上下留白与边框，缩放比 = 缩略图内容宽 / 外壳宽，按卡片实际宽度算：窗口宽度变了，跟着重新算', async () => {
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     const thumb = thumbOf(overviewCards()[0]!)
-    const root = getComputedStyle(document.documentElement)
-    const screenWidth = parseFloat(root.getPropertyValue('--layout-screen-width'))
-    const screenHeight = parseFloat(root.getPropertyValue('--layout-screen-height'))
-    expect(screenWidth, '前提：设备宽度变量有取值').toBeGreaterThan(0)
-    // clientWidth 不含边框：iframe 铺在边框以内，缩放比就是这个宽度除以设备宽度
-    const heightMatches = () => Math.abs(thumb.getBoundingClientRect().height - (screenHeight * thumb.clientWidth) / screenWidth) <= 1
+    const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')
+    expect(shell, '缩略图里有手机外壳').not.toBeNull()
+    const screenWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width'))
+    expect(shell!.offsetWidth, '前提：外壳比屏幕宽（量到的是缩放前的外壳）').toBeGreaterThan(screenWidth)
+    const style = getComputedStyle(thumb)
+    const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+    const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+    const heightMatches = () => {
+      const scale = (thumb.clientWidth - paddingX) / shell!.offsetWidth
+      const border = thumb.offsetHeight - thumb.clientHeight
+      return Math.abs(thumb.getBoundingClientRect().height - (shell!.offsetHeight * scale + paddingY + border)) <= 1
+    }
     expect(heightMatches(), '桌面宽度').toBe(true)
 
     const desktopWidth = thumb.clientWidth
@@ -345,13 +354,18 @@ describe('页面总览：缩略图 iframe', () => {
     expect(frame.getAttribute('aria-hidden'), '缩略图只是装饰，名称就在旁边').toBe('true')
     expect(getComputedStyle(frame).pointerEvents).toBe('none')
 
-    // 缩放之后，iframe 在页面上从缩略图（边框以内）的左上角开始，宽度正好是缩略图的内宽
+    // 设计负责人 2026-10-13 起 iframe 在手机外壳的屏幕里，外壳与页面一起缩放。这里原来断言「iframe 在页面上从缩略图（边框以内）的左上角开始，宽度正好是缩略图的内宽」；
+    // 现在：iframe 正好铺满外壳的屏幕（左上角对齐、同宽同高），外壳的宽度正好是缩略图边框、留白以内的宽度
     const thumb = thumbOf(cards[0]!)
-    const thumbRect = thumb.getBoundingClientRect()
+    const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!
+    const screenRect = shell.querySelector('[data-part="screen"]')!.getBoundingClientRect()
     const frameRect = frame.getBoundingClientRect()
-    expect(frameRect.left).toBeCloseTo(thumbRect.left + thumb.clientLeft, 0)
-    expect(frameRect.top).toBeCloseTo(thumbRect.top + thumb.clientTop, 0)
-    expect(frameRect.width).toBeCloseTo(thumb.clientWidth, 0)
+    expect(frameRect.left).toBeCloseTo(screenRect.left, 0)
+    expect(frameRect.top).toBeCloseTo(screenRect.top, 0)
+    expect(frameRect.width).toBeCloseTo(screenRect.width, 0)
+    expect(frameRect.height).toBeCloseTo(screenRect.height, 0)
+    const thumbStyle = getComputedStyle(thumb)
+    expect(shell.getBoundingClientRect().width).toBeCloseTo(thumb.clientWidth - parseFloat(thumbStyle.paddingLeft) - parseFloat(thumbStyle.paddingRight), 0)
     expect(frame.style.width, '设备的整屏尺寸（变量），缩放靠 transform').toBe('var(--layout-screen-width)')
     expect(frame.style.height).toBe('var(--layout-screen-height)')
 

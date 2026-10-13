@@ -190,7 +190,8 @@ describe('页面预览跟随站点深浅色', () => {
     expect(getComputedStyle(frame).backgroundColor).toBe('rgb(255, 255, 255)')
     document.documentElement.dataset.theme = 'dark'
     expect(getComputedStyle(frame).backgroundColor).toBe('rgb(26, 26, 26)')
-    expect(getComputedStyle(frame.parentElement!).backgroundColor, '缩略图框的舞台').toBe('rgb(26, 26, 26)')
+    // 设计负责人 2026-10-13 起 iframe 在手机外壳的屏幕里，不再是缩略图框的直接子节点：原来取 frame.parentElement，现在按类名找缩略图框
+    expect(getComputedStyle(frame.closest('.docs-page-thumb')!).backgroundColor, '缩略图框的舞台').toBe('rgb(26, 26, 26)')
   })
 })
 

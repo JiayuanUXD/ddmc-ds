@@ -187,6 +187,27 @@ export const vars = {
     "stampRotation": "var(--coupon-card-stamp-rotation)",
     "stampSize": "var(--coupon-card-stamp-size)"
   },
+  "deviceShell": {
+    "bezelWidth": "var(--device-shell-bezel-width)",
+    "bodyColor": "var(--device-shell-body-color)",
+    "bodyRadius": "var(--device-shell-body-radius)",
+    "buttonColor": "var(--device-shell-button-color)",
+    "buttonWidth": "var(--device-shell-button-width)",
+    "edgeColor": "var(--device-shell-edge-color)",
+    "edgeWidth": "var(--device-shell-edge-width)",
+    "notchEarRadius": "var(--device-shell-notch-ear-radius)",
+    "notchHeight": "var(--device-shell-notch-height)",
+    "notchRadius": "var(--device-shell-notch-radius)",
+    "notchWidth": "var(--device-shell-notch-width)",
+    "powerButtonHeight": "var(--device-shell-power-button-height)",
+    "powerButtonTop": "var(--device-shell-power-button-top)",
+    "screenRadius": "var(--device-shell-screen-radius)",
+    "silentSwitchHeight": "var(--device-shell-silent-switch-height)",
+    "silentSwitchTop": "var(--device-shell-silent-switch-top)",
+    "volumeButtonHeight": "var(--device-shell-volume-button-height)",
+    "volumeDownTop": "var(--device-shell-volume-down-top)",
+    "volumeUpTop": "var(--device-shell-volume-up-top)"
+  },
   "dialog": {
     "actionRowHeight": "var(--dialog-action-row-height)",
     "buttonText": "var(--dialog-button-text)",
@@ -1495,6 +1516,27 @@ export const values = {
     "stampColor": "#F0CB72",
     "stampRotation": -18.5,
     "stampSize": "40px"
+  },
+  "deviceShell": {
+    "bezelWidth": "17px",
+    "bodyColor": "#000000",
+    "bodyRadius": "68px",
+    "buttonColor": "#4D4D4D",
+    "buttonWidth": "3px",
+    "edgeColor": "#4D4D4D",
+    "edgeWidth": "4px",
+    "notchEarRadius": "6px",
+    "notchHeight": "47px",
+    "notchRadius": "20px",
+    "notchWidth": "162px",
+    "powerButtonHeight": "100px",
+    "powerButtonTop": "210px",
+    "screenRadius": "47px",
+    "silentSwitchHeight": "32px",
+    "silentSwitchTop": "116px",
+    "volumeButtonHeight": "62px",
+    "volumeDownTop": "258px",
+    "volumeUpTop": "180px"
   },
   "dialog": {
     "actionRowHeight": "56px",
@@ -5423,6 +5465,27 @@ export const values = {
     }
   },
   "app": {
+    "deviceShell": {
+      "bezelWidth": "17px",
+      "bodyColor": "#000000",
+      "bodyRadius": "68px",
+      "buttonColor": "#4D4D4D",
+      "buttonWidth": "3px",
+      "edgeColor": "#4D4D4D",
+      "edgeWidth": "4px",
+      "notchEarRadius": "6px",
+      "notchHeight": "47px",
+      "notchRadius": "20px",
+      "notchWidth": "162px",
+      "powerButtonHeight": "100px",
+      "powerButtonTop": "210px",
+      "screenRadius": "47px",
+      "silentSwitchHeight": "32px",
+      "silentSwitchTop": "116px",
+      "volumeButtonHeight": "62px",
+      "volumeDownTop": "258px",
+      "volumeUpTop": "180px"
+    },
     "docs": {
       "articlePaddingX": "48px",
       "breakpointCompact": "640px",

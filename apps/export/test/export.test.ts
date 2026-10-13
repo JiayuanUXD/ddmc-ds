@@ -8,7 +8,9 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { values } from '@ddmc-ds/tokens'
 import { cssVarFromPathSegments } from '@ddmc-ds/tokens/path-utils'
+import sharp from 'sharp'
 import { customPropertyDeclarations, pruneHtmlCustomProperties, tokenPathVariables } from '../scripts/css-variables.js'
 import { buildPage, noticesFileName, type PageBuildResult } from '../scripts/export.js'
 
@@ -17,6 +19,19 @@ const APP_ROOT = fileURLToPath(new URL('../', import.meta.url))
 // 与 apps/export/scripts/export.ts 的预算保持一致：单文件 2.2 MB，设计负责人 2026-09-30 决定（复验收报告 §1.1 D-5；
 // 原为 2 MB，修复波首页迁到 PrimaryTemplate 后实测 2125 KB 超出旧预算）。
 const MAX_BYTES = 2.2 * 1024 * 1024
+
+/** 参考机型（layout.screen）与手机外壳屏幕边缘到机身外沿的宽度（黑边 + 机身边缘），都取自设计变量，不写死数字 */
+const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+const shellFrame = () => Number.parseFloat(values.deviceShell.bezelWidth) + Number.parseFloat(values.deviceShell.edgeWidth)
+
+/** 整页截图（含视口以外的部分，1 倍像素），按文档坐标取色 */
+async function fullPagePixels(page: Page): Promise<(x: number, y: number) => string> {
+  const { data, info } = await sharp(await page.screenshot({ fullPage: true })).raw().toBuffer({ resolveWithObject: true })
+  return (x, y) => {
+    const offset = (Math.round(y) * info.width + Math.round(x)) * info.channels
+    return `rgb(${data[offset]}, ${data[offset + 1]}, ${data[offset + 2]})`
+  }
+}
 
 /**
  * 第三方许可声明（接手整修 B 第 3 项）：导出的单文件 HTML 带着 React、react-dom、antd-mobile 等第三方代码，许可证要求随代码附上声明。
@@ -295,6 +310,120 @@ describe('导出 product-detail（单文件 HTML）', () => {
     } finally {
       await page.close()
     }
+  })
+
+  // 设计负责人 2026-10-13：App 页面预览加手机外壳（iPhone 刘海屏真机外观，@ddmc-ds/ui/device-shell 的 DeviceShell），查看器的设备容器外面也包一层，
+  // 与文档站页面详情、页面总览卡片是同一个外壳。外壳加在屏幕外面：屏幕里仍是参考机型 390×844（layout.screen），屏幕圆角裁住页面；
+  // 屏宽切换「375」时外壳跟着变窄；深浅两主题机身都是黑色。外壳本身的渲染细节在 packages/ui/test/browser/device-shell.test.tsx。
+  it('手机外壳：设备容器外面包着外壳（机身、刘海、左侧静音键与两个音量键、右侧电源键），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色）', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      const device = page.locator('[data-ddmc-device]').first()
+      await device.waitFor({ state: 'visible' })
+      const shell = page.locator('[data-ddmc-device-shell]')
+      expect(await shell.count(), '查看器里有一个手机外壳').toBe(1)
+      expect(await shell.locator('[data-ddmc-device]').count(), '设备容器在外壳里面').toBe(1)
+      for (const name of ['body', 'screen', 'notch']) expect(await shell.locator(`[data-part="${name}"]`).count(), name).toBe(1)
+      expect(await shell.locator('[data-part="button"]').evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.button))).toEqual(['silent', 'volume-up', 'volume-down', 'power'])
+      const screenBox = await shell.locator('[data-part="screen"]').evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }
+      })
+      expect([screenBox.width, screenBox.height], '屏幕里是参考机型（layout.screen）').toEqual([DEVICE.width, DEVICE.height])
+      expect(await device.evaluate((el) => [el.getBoundingClientRect().width, el.getBoundingClientRect().height])).toEqual([DEVICE.width, DEVICE.height])
+      expect(await shell.locator('[data-part="body"]').evaluate((el) => getComputedStyle(el).backgroundColor), '机身是黑色').toBe('rgb(0, 0, 0)')
+
+      const pixel = await fullPagePixels(page)
+      // 取样点：屏幕四角沿对角线往里 k 像素，在屏幕圆角以外、机身黑边以内（离圆角圆心「屏幕圆角 + 黑边一半」，与 ui 包的外壳测试同一算法）
+      const radius = Number.parseFloat(values.deviceShell.screenRadius)
+      const k = Math.round(radius - (radius + Number.parseFloat(values.deviceShell.bezelWidth) / 2) / Math.SQRT2)
+      const corners = [
+        [screenBox.x + k, screenBox.y + k],
+        [screenBox.x + screenBox.width - 1 - k, screenBox.y + k],
+        [screenBox.x + k, screenBox.y + screenBox.height - 1 - k],
+        [screenBox.x + screenBox.width - 1 - k, screenBox.y + screenBox.height - 1 - k],
+      ]
+      for (const [x, y] of corners) expect(pixel(x!, y!), `屏幕角 (${x}, ${y}) 被裁掉，露出机身黑边`).toBe('rgb(0, 0, 0)')
+      expect(pixel(screenBox.x + screenBox.width / 2, screenBox.y + screenBox.height / 2), '屏幕中间是页面').not.toBe('rgb(0, 0, 0)')
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('手机外壳：刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator('[data-ddmc-device]').first().waitFor({ state: 'visible' })
+      expect(await page.locator('[data-ddmc-device-shell] [data-part="notch"]').count(), '外壳上有刘海').toBe(1)
+      const result = await page.evaluate(() => {
+        const rect = (el: Element) => el.getBoundingClientRect()
+        const intersects = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+        const notch = rect(document.querySelector('[data-ddmc-device-shell] [data-part="notch"]')!)
+        const statusBar = document.querySelector('[data-ddmc-component="StatusBar"]')!
+        const pill = rect(statusBar.children[1]!.firstElementChild!)
+        const icons = [...statusBar.children[2]!.querySelectorAll('svg')]
+        return {
+          pillInside: pill.left >= notch.left && pill.right <= notch.right && pill.top >= notch.top && pill.bottom <= notch.bottom,
+          timeText: statusBar.querySelector('span')!.textContent,
+          timeCovered: intersects(rect(statusBar.querySelector('span')!), notch),
+          iconCount: icons.length,
+          iconsCovered: icons.some((icon) => intersects(rect(icon), notch)),
+        }
+      })
+      expect(result).toEqual({ pillInside: true, timeText: '9:41', timeCovered: false, iconCount: 3, iconsCovered: false })
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），刘海仍居中；切回「390」恢复', async () => {
+    const page = await browser.newPage()
+    try {
+      await page.goto(fileUrl)
+      await page.locator('[data-ddmc-device]').first().waitFor({ state: 'visible' })
+      const measure = () =>
+        page.locator('[data-ddmc-device-shell]').evaluate((shell) => {
+          const rect = (name: string) => shell.querySelector(`[data-part="${name}"]`)!.getBoundingClientRect()
+          const screen = rect('screen')
+          const notch = rect('notch')
+          return { screen: screen.width, body: rect('body').width, notchOffset: notch.left - screen.left - (screen.right - notch.right) }
+        })
+      expect(await page.locator('[data-ddmc-device-shell]').count(), '查看器里有一个手机外壳').toBe(1)
+      expect(await measure()).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), notchOffset: 0 })
+      const narrow = Number.parseFloat(values.viewer.screenWidth375)
+      await page.getByRole('button', { name: '375', exact: true }).click()
+      await expect.poll(measure).toEqual({ screen: narrow, body: narrow + 2 * shellFrame(), notchOffset: 0 })
+      await page.getByRole('button', { name: '390', exact: true }).click()
+      await expect.poll(measure).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), notchOffset: 0 })
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('手机外壳：深浅两主题机身与刘海都是黑色，边缘与侧键的颜色两主题相同（系统深色、选「深色」「浅色」都一样）', async () => {
+    const colorsOf = async (colorScheme: 'light' | 'dark', choice: 'system' | 'light' | 'dark') => {
+      const context = await browser.newContext({ colorScheme })
+      const page = await context.newPage()
+      try {
+        await page.goto(fileUrl)
+        await page.locator('[data-ddmc-device]').first().waitFor({ state: 'visible' })
+        await page.getByLabel('主题').selectOption(choice)
+        expect(await page.locator('[data-ddmc-device-shell]').count(), '查看器里有一个手机外壳').toBe(1)
+        return await page.locator('[data-ddmc-device-shell]').evaluate((shell) => {
+          const style = (name: string) => getComputedStyle(shell.querySelector(`[data-part="${name}"]`)!)
+          return { body: style('body').backgroundColor, notch: style('notch').backgroundColor, edge: style('body').borderTopColor, button: style('button').backgroundColor }
+        })
+      } finally {
+        await context.close()
+      }
+    }
+    const light = await colorsOf('light', 'system')
+    expect([light.body, light.notch]).toEqual(['rgb(0, 0, 0)', 'rgb(0, 0, 0)'])
+    expect(await colorsOf('dark', 'system'), '系统深色').toEqual(light)
+    expect(await colorsOf('light', 'dark'), '选「深色」').toEqual(light)
+    expect(await colorsOf('dark', 'light'), '系统深色里选「浅色」').toEqual(light)
   })
 
   // Track C 给 @ddmc-ds/ui 加了 "sideEffects": ["**/*.css"]（而不是跟 biz/blocks/page 一样直接

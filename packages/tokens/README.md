@@ -18,7 +18,9 @@ src/
                 的命名方式新增文件
   app/          app 级别（阶段 2 任务 4 需求 1）：只给某个 app 自己用、不对应任何 Figma 节点的值——
                 目前是文档站的 docs.json、导出查看器的 viewer.json（阶段 1 起就有，本阶段从
-                component/ 移到这里单独分层）。新增 app 级别变量时同样按 app 名新增文件。
+                component/ 移到这里单独分层），以及两个 app 共用的手机外壳 device-shell.json（设计负责人
+                2026-10-13，App 页面预览的 iPhone 刘海屏外壳，两个主题取值相同）。新增 app 级别变量时同样按 app 名
+                （或用途）新增文件。
 scripts/
   build.ts      构建脚本，导出 build({ srcDir, outDir })，命令行直接执行会用 src/ → dist/
   docs-cjk-fonts.ts  文档站「只缩小汉字」的字体别名生成器（build.ts 调用，产出 dist/docs-cjk-fonts.css，见下）
@@ -30,7 +32,8 @@ dist/           构建产物（提交进仓库，见下）
 （即便源文件仍标了 `provisional: true`）、也不计入 `pnpm tokens:coverage` 的覆盖率——它们不是
 "设计变量全量"要普查、要跟 Figma 对齐的东西，只是几个 app 自己的实现细节。`tools/token-lint`
 只允许 `apps/*/src` 下的代码引用 `app` 级别变量（`TL_APP` 规则），组件库代码（`packages/*/src`）
-引用会报错。
+引用会报错。唯一的例外是手机外壳的样式表 `packages/ui/src/device/device-shell.css`：外壳放在 ui 包供文档站与导出查看器共用，
+`exemptions.json` 只放行这一份文件引用 `device-shell.*`（`tools/token-lint/test/lint.test.ts` 钉住范围）。
 
 ## 弃用（阶段 2 任务 4 需求 2）
 

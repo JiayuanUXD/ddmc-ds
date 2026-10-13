@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./contracts": "./src/contracts.ts",
+    "./device-shell": "./src/device/DeviceShell.tsx",
     "./icon-names": "./src/icon/names.ts",
     "./icon-registry": "./src/icon/registry.ts",
     "./icon-registry-all": "./src/icon/all-svgs-lazy.ts",

@@ -1,4 +1,6 @@
-// 单文件导出的查看器：顶部工具条（状态下拉、主题下拉、屏宽切换、楼层轮廓开关）+ 手机框里的 PageView。
+// 单文件导出的查看器：顶部工具条（状态下拉、主题下拉、屏宽切换、楼层轮廓开关）+ 手机外壳里的 PageView。
+// 手机外壳（设计负责人 2026-10-13，@ddmc-ds/ui/device-shell）：iPhone 刘海屏真机外观，与文档站页面详情、页面总览卡片同一个；包在设备容器（PageView 里的
+// DeviceProvider「手机框」）外面，屏幕就是设备容器的大小，屏宽切到「375」时外壳跟着变窄。外壳是展示层，不改页面本身。
 // 主题（组件暗黑模式 D5，计划 D5「查看器加一个深浅色切换（写 data-theme），默认跟随系统」）：跟随系统 / 浅色 / 深色，写在 <html> 上——
 // 跟随系统时不写，tokens.css 的跟随系统块与组件的显示开关（蒙层、单色图层）按系统；浅色、深色写 data-theme，查看器自己的底与工具条也跟着变。
 // 不记住选择（单个 HTML 文件，打开就是跟随系统）。
@@ -8,6 +10,7 @@
 import { useEffect, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Button } from '@ddmc-ds/ui'
+import { DeviceShell } from '@ddmc-ds/ui/device-shell'
 import { PageView } from '@ddmc-ds/page'
 import type { Issue } from '@ddmc-ds/page'
 import { assets, config, mocks, registry } from 'virtual:ddmc-page'
@@ -122,9 +125,12 @@ export function Viewer() {
         </Button>
       </div>
 
-      <div data-viewer-screen={screenWidth === '375' ? '375' : undefined} data-ddmc-outline={showOutline ? '' : undefined} className="shadow-level-2">
-        <PageView config={config} registry={registry} content={content} state={stateName} onIssue={handleIssue} />
-      </div>
+      {/* 原来这一层带 shadow-level-2 的投影（手机框浮在查看器底上）；加了外壳以后它在屏幕里面、被屏幕的圆角裁掉，看不见，去掉，由外壳的黑色机身与深灰边缘区分开查看器的底 */}
+      <DeviceShell>
+        <div data-viewer-screen={screenWidth === '375' ? '375' : undefined} data-ddmc-outline={showOutline ? '' : undefined}>
+          <PageView config={config} registry={registry} content={content} state={stateName} onIssue={handleIssue} />
+        </div>
+      </DeviceShell>
     </div>
   )
 }

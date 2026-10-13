@@ -16,7 +16,8 @@
    packages/tokens/dist/index.js）。默认不覆盖，手机框就是参考机型 layout.screen.width
    （设计负责人 2026-09-30 决定 D-7 起为 390）。选「375」时在包着 PageView 的容器上把这个变量
    重新声明成 viewer.screen-width-375（对照屏宽）——由 CSS 变量的
-   层叠机制让容器内的手机框跟着变窄，不需要改 @ddmc-ds/ui 或 @ddmc-ds/blocks。 */
+   层叠机制让容器内的手机框跟着变窄，不需要改 @ddmc-ds/ui 或 @ddmc-ds/blocks。手机外壳（DeviceShell，设计负责人 2026-10-13）包在这个
+   容器外面，屏幕就是容器的大小，外壳跟着一起变窄。 */
 [data-viewer-screen='375'] {
   --layout-screen-width: var(--viewer-screen-width-375);
 }

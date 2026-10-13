@@ -37,6 +37,13 @@ DDMC 设计系统的基础组件包。三个入口：
   内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
   断言的就是这个前提。
 
+- `@ddmc-ds/ui/device-shell`（`src/device/DeviceShell.tsx`）：手机外壳 `DeviceShell`（设计负责人 2026-10-13），App 页面预览的展示层——文档站页面详情、
+  页面总览卡片与单文件导出查看器用同一个，组件预览不加。纯 CSS 绘制的 iPhone 刘海屏真机外观：黑色机身（黑边 + 深灰边缘、外圆角）、圆角屏幕（裁切内容）、
+  顶部刘海（盖住页面状态栏自己画的灵动岛，不挡时间与电池）、左侧静音键与两个音量键、右侧电源键。外壳加在屏幕外面，屏幕就是内容的大小（页面预览是
+  `layout.screen` 390×844），不缩小页面、不改页面本身。只从这个子路径导出，不进主入口，不登记组件契约，不进组件清单与 AI 上下文。
+  尺寸与颜色是 app 层的 `device-shell.*` 设计变量（`packages/tokens/src/app/device-shell.json`），只在 `src/device/device-shell.css` 里引用——
+  `tools/token-lint/exemptions.json` 的 `TL_APP` 豁免只放行这一份样式表，包里其余代码照常不能引用 app 层变量。测试在 `test/browser/device-shell.test.tsx`。
+
 ## 浏览器测试约定：antd-mobile 封装组件的既有独立测试文件（不再强制新组件遵守）
 
 antd-mobile 的 ESM 入口（`es/index.js` 第 1 行 `import './global'`）会向整个页面注入全局样式
