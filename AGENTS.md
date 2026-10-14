@@ -65,6 +65,16 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 - 组件只引用 CSS 变量，不判断主题。新组件只用语义颜色或带夜间取值的组件值。
 - 分割线用 `border-divider`，外框描边用描边·默认。细节见 [docs/guides/dark-mode.md](docs/guides/dark-mode.md)。
 
+### 图片素材
+
+- 体积规则（`tools/structure/src/images.ts`，由 `tools/structure/test/image-assets.test.ts` 把关，页面素材和各包源码里的切图都查）：
+  - 单张不超过 500 KB；
+  - 照片等没有透明像素的图存 JPEG；PNG 只用于需要透明、或 100 KB 以内的小图；需要透明的大图存 WebP；
+  - 宽不超过 1200px（参考机型 390 宽的 3 倍，按 3 倍图导出即可，不要更大）。
+- **新增或替换图片后先跑 `pnpm images:optimize <文件或目录>`**：把不合规的图压到合规；扩展名变了的（如 `.png` → `.jpg`）会删掉旧文件，并自动改好 `content/` 下全部 JSON 里的引用（页面配置、模拟数据、来源清单）。命令最后列出的其它还提到旧文件名的地方，逐个改掉，再跑 `pnpm check:pages`。
+- 页面素材放 `content/assets/<页面>/`，每张都要被某个页面用到，并在 `content/assets/PROVENANCE.json` 登记出处（Figma 节点）；组件切图放组件目录的 `assets/`。
+- 不要为了过检查去改规则数值。确实不能压缩的（如必须和 Figma 导出逐字节一致的切图），在 `image-assets.test.ts` 的 `EXCEPTIONS` 里写明理由并列为待设计负责人决定。
+
 ### 截图基准
 
 - 测试视口取 `layout.screen`（390×844），截图像素 1:1。基准图文件名以 `-chromium-darwin.png` 结尾，**只能在 Apple 芯片 Mac 上生成**。

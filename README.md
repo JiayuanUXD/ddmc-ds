@@ -76,6 +76,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 ```bash
 pnpm install
 pnpm gates                  # 门禁全套（约 3 分钟）：提合并请求前本地跑通，CI 跑的是同一份（tools/ci/gates.mjs）
+pnpm images:optimize <文件或目录>   # 把超标的位图压到合规（单张 ≤ 500 KB、照片存 JPEG、宽 ≤ 1200px），并改好 content/ 里的引用
 pnpm test                   # 全部包的单元/交互测试
 pnpm typecheck               # 全部包的类型检查
 pnpm census pages           # 列出 Figma 来源文件的页面

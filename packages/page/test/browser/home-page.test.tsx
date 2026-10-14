@@ -1,14 +1,14 @@
-// 接手 T9 先做的 T8 遗留小项 3（task-T8-review.md Minor 3）：首页头图的接线——page.json 的 heroImage `$asset home/hero-bg.png`
+// 接手 T9 先做的 T8 遗留小项 3（task-T8-review.md Minor 3）：首页头图的接线——page.json 的 heroImage `$asset home/hero-bg.jpg`
 // 经 ContentSource.assetUrl 解析成 URL，再由 PrimaryTemplate 渲染成头图层里的 <img>。楼层测试（home-header.test.tsx）用的是 data URI，
-// 这里在真实首页上钉住：头图 img 存在、src 就是 hero-bg.png 解析出的 URL、图片真的解码出来了、计算高度 290px
+// 这里在真实首页上钉住：头图 img 存在、src 就是 hero-bg.jpg 解析出的 URL、图片真的解码出来了、计算高度 290px
 // （primary-template.hero-height，290）。
 import { describe, expect, it } from 'vitest'
 import { realContent, renderRealPage } from './real-page.js'
 
 describe('真实首页（content/pages/home）：头图接线', () => {
-  it('头图 img 存在，src 解析自 $asset home/hero-bg.png，已解码，计算高度 290px', async () => {
+  it('头图 img 存在，src 解析自 $asset home/hero-bg.jpg，已解码，计算高度 290px', async () => {
     const screen = await renderRealPage('home')
-    const expected = realContent.assetUrl('home/hero-bg.png')
+    const expected = realContent.assetUrl('home/hero-bg.jpg')
     expect(expected).toBeTruthy()
     const template = screen.container.querySelector('[data-ddmc-template]') ?? screen.container
     const imgs = [...template.querySelectorAll('img')].filter((img) => img.getAttribute('src') === expected)

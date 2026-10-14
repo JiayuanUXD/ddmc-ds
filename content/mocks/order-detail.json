@@ -59,7 +59,7 @@
         "id": "od2",
         "title": "崇明小葱 200g 现摘",
         "image": {
-          "$asset": "cart/product-xiaocong.png"
+          "$asset": "cart/product-xiaocong.webp"
         },
         "options": ["处理方式: 清洗干净"],
         "unitPrice": "单价: ¥3.90/把",
@@ -82,7 +82,7 @@
         "id": "od4",
         "title": "海鲜捞汁（升级版本）500ml",
         "image": {
-          "$asset": "cart/product-haoxian.png"
+          "$asset": "cart/product-haoxian.jpg"
         },
         "unitPrice": "单价: ¥19.90/瓶",
         "paidPrice": "赠品",
@@ -102,7 +102,7 @@
         "id": "od6",
         "title": "崇明小葱 500g 称重装",
         "image": {
-          "$asset": "cart/product-xiaocong.png"
+          "$asset": "cart/product-xiaocong.webp"
         },
         "unitPrice": "单价: ¥5.00/份",
         "tags": [

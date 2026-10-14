@@ -10,11 +10,13 @@
     "@ddmc-ds/biz": "workspace:*",
     "@ddmc-ds/blocks": "workspace:*",
     "@ddmc-ds/ui": "workspace:*",
+    "sharp": "^0.35.4",
     "tinyglobby": "^0.2.17",
     "typescript": "~5.9.3"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
     "vite": "^8.3.0",
     "vitest": "^4.1.11"
   }

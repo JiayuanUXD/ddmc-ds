@@ -2,11 +2,11 @@
   "features": {
     "activityText": "天天赢免单",
     "tiles": [
-      { "label": "寻味中国", "image": { "$asset": "home/tab-img-1.png" } },
-      { "label": "有机汇", "image": { "$asset": "home/tab-img-2.png" } },
-      { "label": "澳洲直达", "image": { "$asset": "home/tab-img-3.png" } },
-      { "label": "配料干净", "image": { "$asset": "home/tab-img-4.png" } },
-      { "label": "减脂", "image": { "$asset": "home/tab-img-5.png" } }
+      { "label": "寻味中国", "image": { "$asset": "home/tab-img-1.jpg" } },
+      { "label": "有机汇", "image": { "$asset": "home/tab-img-2.jpg" } },
+      { "label": "澳洲直达", "image": { "$asset": "home/tab-img-3.jpg" } },
+      { "label": "配料干净", "image": { "$asset": "home/tab-img-4.jpg" } },
+      { "label": "减脂", "image": { "$asset": "home/tab-img-5.jpg" } }
     ]
   },
   "iconGrid": {
@@ -38,11 +38,11 @@
     "subtitle": "金秋甜柚 低至¥2.8/个",
     "flipCount": 3,
     "products": [
-      { "image": { "$asset": "goods/自有品牌/良芯匠人/02.png" }, "price": "7.8", "originalPrice": "16.9" },
-      { "image": { "$asset": "goods/自有品牌/叮咚好食光/01.png" }, "price": "12.8", "originalPrice": "22.0" },
-      { "image": { "$asset": "goods/自有品牌/叮咚好食光/03.png" }, "price": "15.8", "originalPrice": "28.0" },
+      { "image": { "$asset": "goods/自有品牌/良芯匠人/02.jpg" }, "price": "7.8", "originalPrice": "16.9" },
+      { "image": { "$asset": "goods/自有品牌/叮咚好食光/01.jpg" }, "price": "12.8", "originalPrice": "22.0" },
+      { "image": { "$asset": "goods/自有品牌/叮咚好食光/03.jpg" }, "price": "15.8", "originalPrice": "28.0" },
       { "image": { "$asset": "goods/宝妈严选/04.png" }, "price": "9.9", "originalPrice": "18.8" },
-      { "image": { "$asset": "goods/自有品牌/蔡长青/01.png" }, "price": "6.5", "originalPrice": "14.9" }
+      { "image": { "$asset": "goods/自有品牌/蔡长青/01.jpg" }, "price": "6.5", "originalPrice": "14.9" }
     ]
   },
   "waterfall": {
@@ -71,7 +71,7 @@
         "price": "12.80",
         "unit": "/袋",
         "benefitPoint": "反复揉搓｜传统工艺",
-        "image": { "$asset": "goods/自有品牌/良芯匠人/01.png" },
+        "image": { "$asset": "goods/自有品牌/良芯匠人/01.jpg" },
         "mktTags": [{ "type": "save", "text": "省2.0元" }]
       },
       {
@@ -80,7 +80,7 @@
         "price": "9.90",
         "unit": "/份",
         "benefitPoint": "现做即食｜麻酱足料",
-        "image": { "$asset": "goods/自有品牌/叮咚好食光/02.png" },
+        "image": { "$asset": "goods/自有品牌/叮咚好食光/02.jpg" },
         "mktTags": [{ "type": "pink", "text": "限时抢" }]
       },
       {
@@ -98,7 +98,7 @@
         "price": "38.80",
         "unit": "/盒",
         "benefitPoint": "智利进口｜粒粒饱满",
-        "image": { "$asset": "goods/紫/车厘子01.png" },
+        "image": { "$asset": "goods/紫/车厘子01.jpg" },
         "mktTags": [{ "type": "discount", "text": "8折" }]
       }
     ]

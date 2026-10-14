@@ -75,7 +75,7 @@
     ],
     "tracking": {
       "image": {
-        "$asset": "profile/order/product-thumb.png"
+        "$asset": "profile/order/product-thumb.jpg"
       },
       "status": "分拣中",
       "text": "您的商品正在分拣打包，预计14:30-15:00送达"
@@ -121,7 +121,7 @@
     ],
     "tracking": {
       "image": {
-        "$asset": "profile/order/product-thumb.png"
+        "$asset": "profile/order/product-thumb.jpg"
       },
       "status": "分拣中",
       "text": "您的商品正在分拣打包，预计14:30-15:00送达"
